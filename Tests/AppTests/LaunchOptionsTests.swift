@@ -25,7 +25,8 @@ import Testing
 
     @Test func refusesWhatItCantDo() {
         for line in ["--render", "--render a.png --readout", "--readout --control", "--date 2026-02-30",
-                     "--view side", "--size 0x10", "--size 640", "--frobnicate"] {
+                     "--view side", "--render a.png --size 0x10", "--render a.png --size 640", "--frobnicate",
+                     "--size 640x400", "--readout --view back"] {
             #expect(parse(line) == nil, "\(line)")
         }
     }

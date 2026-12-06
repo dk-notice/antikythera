@@ -76,6 +76,13 @@ struct LaunchOptions: Equatable {
                 return .failure(CommandError("unknown option \(argument)"))
             }
         }
+        // Options the action wouldn't use are refused, not ignored, so none seems to take effect.
+        if render == nil && arguments.contains("--size") {
+            return .failure(CommandError("--size is for --render only"))
+        }
+        if readout && arguments.contains("--view") {
+            return .failure(CommandError("--readout has no view"))
+        }
         let actions = [render != nil, readout, control != nil].filter { $0 }.count
         guard actions <= 1 else {
             return .failure(CommandError("--render, --readout and --control can't be combined"))

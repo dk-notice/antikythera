@@ -16,8 +16,16 @@ final class ControlChannel: Sendable {
 
     let path: String
     private let listener: Int32
+    /// The socket file's inode, so `close` removes only the file this channel made, not one a
+    /// later window has put at the same path.
+    private let inode: ino_t
 
-    /// Starts listening at `path`, replacing any socket file left there by an earlier run, and
+    /// How long a connection may take to send its line before it is dropped, so a client that
+    /// connects and sends nothing can't hold up the commands after it.
+    static let readTimeout = timeval(tv_sec: 5, tv_usec: 0)
+
+    /// Starts listening at `path`, replacing a socket file left there by an earlier run (but not
+    /// one another window is still listening on: that is refused), and
     /// hands each line received to `respond`, which runs wherever it likes (the window's commands
     /// run on the main actor) and returns the reply.
     init(path: String, respond: @escaping @Sendable (String) async -> String) throws {
@@ -31,9 +39,17 @@ final class ControlChannel: Sendable {
             buffer.copyBytes(from: path.utf8)
             buffer[path.utf8.count] = 0
         }
+        // A client that hangs up before its reply (a window checking whether this path is in
+        // use does) must not kill the app: writing to it would raise SIGPIPE, whose default is to
+        // end the process. Ignored, the write just fails. SO_NOSIGPIPE on each connection was
+        // tried first and didn't stop it (step 1).
+        signal(SIGPIPE, SIG_IGN)
+        if Self.someoneIsListening(at: address) {
+            throw CommandError("another window is already listening at \(path): quit it, or use --control <other path>")
+        }
         let listener = socket(AF_UNIX, SOCK_STREAM, 0)
         guard listener >= 0 else { throw CommandError("couldn't make a socket: \(Self.lastError)") }
-        unlink(path)
+        unlink(path)  // a file left by a run that ended without closing
         let bound = withUnsafePointer(to: &address) {
             $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
                 bind(listener, $0, socklen_t(MemoryLayout<sockaddr_un>.size))
@@ -44,8 +60,11 @@ final class ControlChannel: Sendable {
             Darwin.close(listener)
             throw CommandError("couldn't listen at \(path): \(error)")
         }
+        var status = stat()
+        stat(path, &status)
         self.path = path
         self.listener = listener
+        self.inode = status.st_ino
 
         // Accepting blocks, so it has a thread of its own. Each command's reply is awaited in a
         // task, so a slow command (a capture) doesn't stop the next connection being accepted.
@@ -56,6 +75,8 @@ final class ControlChannel: Sendable {
                     if errno == EINTR { continue }
                     return  // closed: stop listening
                 }
+                var timeout = Self.readTimeout
+                setsockopt(connection, SOL_SOCKET, SO_RCVTIMEO, &timeout, socklen_t(MemoryLayout<timeval>.size))
                 let line = Self.readLine(connection)
                 Task {
                     let reply = await respond(line)
@@ -71,11 +92,27 @@ final class ControlChannel: Sendable {
     /// Stops listening and removes the socket file. Connections already accepted still get their
     /// reply.
     func close() {
+        // Shutting down wakes the thread blocked in accept(); closing alone may not on Darwin.
+        shutdown(listener, SHUT_RDWR)
         Darwin.close(listener)
-        unlink(path)
+        var status = stat()
+        if stat(path, &status) == 0 && status.st_ino == inode { unlink(path) }
     }
 
-    /// Reads until a newline or the end of the input, whichever comes first.
+    /// Whether a running program answers at the socket address.
+    private static func someoneIsListening(at address: sockaddr_un) -> Bool {
+        let probe = socket(AF_UNIX, SOCK_STREAM, 0)
+        guard probe >= 0 else { return false }
+        defer { Darwin.close(probe) }
+        var address = address
+        return withUnsafePointer(to: &address) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                connect(probe, $0, socklen_t(MemoryLayout<sockaddr_un>.size)) == 0
+            }
+        }
+    }
+
+    /// Reads until a newline, the end of the input or the read timeout, whichever comes first.
     private static func readLine(_ connection: Int32) -> String {
         var bytes: [UInt8] = []
         var byte: UInt8 = 0

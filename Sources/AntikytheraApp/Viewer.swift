@@ -32,6 +32,10 @@ final class Viewer {
         case .view(let view):
             camera = OrbitCamera(view)
             return "view \(view.rawValue)"
+        case .camera(let requested):
+            camera = requested.limited
+            return String(format: "camera %.2f %.2f %.1f", camera.yaw * 180 / .pi, camera.pitch * 180 / .pi,
+                          camera.distance)
         case .capture(let path):
             let image = try renderer.renderOffscreen(scene.scene(at: moment, camera: camera.camera),
                                                      width: drawableSize.width, height: drawableSize.height)

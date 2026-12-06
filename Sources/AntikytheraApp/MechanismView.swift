@@ -22,24 +22,30 @@ struct MechanismView: NSViewRepresentable {
     func updateNSView(_ view: OrbitingMTKView, context: Context) {}
 }
 
-/// An `MTKView` that passes mouse and trackpad input to the viewer's camera.
+/// An `MTKView` that turns mouse and trackpad input into the viewer's `camera` command, the one
+/// the control channel sends too.
 final class OrbitingMTKView: MTKView {
     var viewer: Viewer?
 
     override func mouseDragged(with event: NSEvent) {
         // Dragging right turns the mechanism to the right, as if pushing its near side.
-        viewer?.camera.drag(dx: -Double(event.deltaX), dy: -Double(event.deltaY))
+        move { $0.dragged(dx: -Double(event.deltaX), dy: -Double(event.deltaY)) }
     }
 
     override func scrollWheel(with event: NSEvent) {
         // A trackpad sends many small precise deltas, a mouse wheel a few coarse ones.
         let perPoint = event.hasPreciseScrollingDeltas ? 0.01 : 0.1
-        viewer?.camera.zoom(by: exp(Double(event.scrollingDeltaY) * perPoint))
+        move { $0.zoomed(by: exp(Double(event.scrollingDeltaY) * perPoint)) }
     }
 
     override func magnify(with event: NSEvent) {
         // exp, not 1 + magnification: always positive, however fast the pinch.
-        viewer?.camera.zoom(by: exp(Double(event.magnification)))
+        move { $0.zoomed(by: exp(Double(event.magnification))) }
+    }
+
+    private func move(_ change: (OrbitCamera) -> OrbitCamera) {
+        guard let viewer else { return }
+        _ = try? viewer.perform(.camera(change(viewer.camera)))  // a camera change can't fail
     }
 }
 

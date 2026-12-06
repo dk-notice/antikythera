@@ -14,6 +14,8 @@ public enum MainDrive {
     /// epoch (chosen: not published, step 1; step 2 settles it). The whole turns are taken off
     /// exactly first, so the angle is as precise in 500 BC as at the epoch.
     public static func angle(at moment: Moment) -> Double {
-        turns(at: moment).fractionalPart.doubleValue * 2 * .pi
+        let angle = turns(at: moment).fractionalPart.doubleValue * 2 * .pi
+        // A part of a turn within about 1e-16 of a whole one rounds up to it as a double.
+        return angle < 2 * .pi ? angle : 0
     }
 }

@@ -43,16 +43,23 @@ struct OrbitCamera: Equatable {
     /// Pitch stops at straight above and straight below, so dragging never flips the picture.
     static let pitchRange = -Double.pi / 2...Double.pi / 2
 
-    /// A drag: yaw follows horizontal movement, pitch vertical.
-    mutating func drag(dx: Double, dy: Double) {
+    /// After a drag: yaw follows horizontal movement, pitch vertical.
+    func dragged(dx: Double, dy: Double) -> OrbitCamera {
         let radiansPerPoint = 0.01
-        yaw += dx * radiansPerPoint
-        pitch = min(max(pitch + dy * radiansPerPoint, Self.pitchRange.lowerBound), Self.pitchRange.upperBound)
+        return OrbitCamera(yaw: yaw + dx * radiansPerPoint, pitch: pitch + dy * radiansPerPoint, distance: distance)
+            .limited
     }
 
-    /// Zooms by a factor: above 1 moves closer.
-    mutating func zoom(by factor: Double) {
-        distance = min(max(distance / factor, Self.distanceRange.lowerBound), Self.distanceRange.upperBound)
+    /// Zoomed by a factor: above 1 moves closer.
+    func zoomed(by factor: Double) -> OrbitCamera {
+        OrbitCamera(yaw: yaw, pitch: pitch, distance: distance / factor).limited
+    }
+
+    /// The same, with pitch and distance held in their ranges and yaw brought into −180° ... 180°.
+    var limited: OrbitCamera {
+        OrbitCamera(yaw: remainder(yaw, 2 * .pi),
+                    pitch: min(max(pitch, Self.pitchRange.lowerBound), Self.pitchRange.upperBound),
+                    distance: min(max(distance, Self.distanceRange.lowerBound), Self.distanceRange.upperBound))
     }
 
     /// The renderer's camera. The offset from the target is +Z turned by pitch about X, then yaw

@@ -7,16 +7,19 @@ import Mechanism
 /// runs without the window").
 ///
 ///     date <date>          show that moment (`-204-05-12`, `2026-12-06T18:30`, UT)
-///     view front|back      look straight at a face
+///     view front|back      look at a face
+///     camera <yaw> <pitch> <distance>   orbit and zoom: degrees, degrees, millimeters (what
+///                          dragging and scrolling in the window do)
 ///     capture <file.png>   save the window's frame as a PNG (an absolute path)
 ///     readout              the moment and every dial's reading, as `--readout` prints them
 enum ControlCommand: Equatable {
     case date(CalendarDate)
     case view(OrbitCamera.View)
+    case camera(OrbitCamera)
     case capture(path: String)
     case readout
 
-    static let usage = "commands: date <date>, view front|back, capture <absolute path.png>, readout"
+    static let usage = "commands: date <date>, view front|back, camera <yaw°> <pitch°> <distance mm>, capture <absolute path.png>, readout"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -34,6 +37,13 @@ enum ControlCommand: Equatable {
                 return .failure(CommandError("not a view: \"\(argument)\" (front or back)"))
             }
             return .success(.view(view))
+        case "camera":
+            let numbers = argument.split(separator: " ").compactMap { Double($0) }.filter(\.isFinite)
+            guard numbers.count == 3, argument.split(separator: " ").count == 3 else {
+                return .failure(CommandError("camera needs <yaw°> <pitch°> <distance mm>, e.g. camera 30 20 300"))
+            }
+            return .success(.camera(OrbitCamera(yaw: numbers[0] * .pi / 180, pitch: numbers[1] * .pi / 180,
+                                                distance: numbers[2])))
         case "capture":
             guard argument.hasPrefix("/"), argument.hasSuffix(".png") else {
                 return .failure(CommandError("capture needs an absolute path ending in .png"))

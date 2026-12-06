@@ -7,8 +7,9 @@ import Renderer
 /// The control channel end to end: a real socket, commands sent as `scripts/control.sh` sends
 /// them, run by the same `Viewer` a window uses.
 @MainActor @Suite(.serialized) struct ControlChannelTests {
-    /// Sends one line and returns everything the channel writes back before it closes.
-    nonisolated static func send(_ line: String, to path: String) async throws -> String {
+    /// Sends one line and returns everything the channel writes back before it closes; with
+    /// `hangUp`, closes without waiting for the reply.
+    nonisolated static func send(_ line: String, hangUp: Bool = false, to path: String) async throws -> String {
         try await Task.detached {
             let fd = socket(AF_UNIX, SOCK_STREAM, 0)
             guard fd >= 0 else { throw CommandError("socket") }
@@ -27,6 +28,7 @@ import Renderer
             guard connected == 0 else { throw CommandError("connect: \(String(cString: strerror(errno)))") }
             let bytes = Array((line + "\n").utf8)
             _ = bytes.withUnsafeBytes { write(fd, $0.baseAddress, $0.count) }
+            if hangUp { return "" }
             var reply: [UInt8] = []
             var buffer = [UInt8](repeating: 0, count: 4096)
             while true {
@@ -54,6 +56,10 @@ import Renderer
         #expect(readout.contains("b1 angle: 90.0000° clockwise from the front"))
         #expect(try await Self.send("view back", to: path) == "view back\n")
         #expect(viewer.camera == OrbitCamera(.back))
+        // Orbit and zoom, as dragging and scrolling do; held in range (pitch at most 90°).
+        #expect(try await Self.send("camera 30 120 250", to: path) == "camera 30.00 90.00 250.0\n")
+        #expect(abs(viewer.camera.yaw - .pi / 6) < 1e-12 && viewer.camera.distance == 250)
+        _ = try await Self.send("view back", to: path)
 
         let image = FileManager.default.temporaryDirectory.appendingPathComponent("capture-\(getpid()).png")
         defer { try? FileManager.default.removeItem(at: image) }
@@ -70,10 +76,25 @@ import Renderer
         let channel = try ControlChannel(path: path) { line in await viewer.respond(to: line) }
         defer { channel.close() }
 
-        for line in ["frobnicate", "date 2026-02-30", "view side", "capture relative.png"] {
+        for line in ["frobnicate", "date 2026-02-30", "view side", "capture relative.png", "camera 1 2",
+                     "camera 1 2 x", "camera 1 2 nan"] {
             #expect(try await Self.send(line, to: path).hasPrefix("error: "), "\(line)")
         }
         #expect(viewer.moment == Epoch.moment)
+        // A client that hangs up before its reply (as a second window checking the path does)
+        // once killed the app with SIGPIPE when the reply was written.
+        _ = try await Self.send("", hangUp: true, to: path)
+        try await Task.sleep(for: .milliseconds(200))
         #expect(try await Self.send("date 2026-12-06", to: path) == "date 2026-12-06 00:00:00\n")
+    }
+
+    /// A second channel at a path where one is listening is refused, rather than taking the
+    /// socket file over, and the first keeps working.
+    @Test func secondChannelAtTheSamePathIsRefused() async throws {
+        let path = "/tmp/antikythera-test-\(getpid())-c.sock"
+        let first = try ControlChannel(path: path) { _ in "first" }
+        defer { first.close() }
+        #expect(throws: CommandError.self) { try ControlChannel(path: path) { _ in "second" } }
+        #expect(try await Self.send("readout", to: path) == "first\n")
     }
 }
