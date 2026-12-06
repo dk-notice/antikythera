@@ -1,0 +1,57 @@
+import Foundation
+import simd
+
+/// How a surface reflects light, in the parameters of Filament's standard material model
+/// (google.github.io/filament/Filament.md.html, "Parameterization"): a base color, how metallic it
+/// is, how rough, and, for non-metals, how much light the clear surface itself reflects. Adapted
+/// from Lepine, without its finishes, films and clear materials.
+public struct Material: Sendable, Equatable {
+    /// Linear RGB, 0...1. A metal's reflection color; a non-metal's diffuse color.
+    public var baseColor: SIMD3<Float>
+    /// 1 for a metal, 0 for anything else.
+    public var metallic: Float
+    /// Perceptual roughness, 0 (mirror) ... 1 (fully matte); squared before use, as in Filament.
+    public var roughness: Float
+    /// Non-metals only: reflectance at normal incidence is 0.16 · reflectance² (Filament), so
+    /// 0.5 gives the 4% of glass and most plastics.
+    public var reflectance: Float
+
+    public init(baseColor: SIMD3<Float>, metallic: Float, roughness: Float, reflectance: Float = 0.5) {
+        self.baseColor = baseColor
+        self.metallic = metallic
+        self.roughness = roughness
+        self.reflectance = reflectance
+    }
+
+    public static func metal(_ color: SIMD3<Float>, roughness: Float) -> Material {
+        Material(baseColor: color, metallic: 1, roughness: roughness)
+    }
+
+    /// Bronze as newly made and polished, not as found: the plain look of Part 1. Chosen by eye,
+    /// not measured (step 1): a golden brown, darker and less pink than Filament's copper, sRGB
+    /// (0.95, 0.64, 0.54); sRGB (0.89, 0.69, 0.47) and (0.80, 0.58, 0.36) were tried and looked
+    /// pale and peach-colored in the studio light.
+    public static let bronze = metal(linear(fromSRGB: [0.74, 0.52, 0.30]), roughness: 0.3)
+
+    /// What's impossible about this material, empty if nothing. The shader takes every value as
+    /// given, so a roughness past 1 would draw something odd without any error;
+    /// `FrameRenderer.renderFrame` refuses such a scene.
+    public var problems: [String] {
+        var found: [String] = []
+        func unit(_ value: Float, _ name: String) {
+            if !(0...1).contains(value) { found.append("\(name) \(value) is outside 0...1") }
+        }
+        for i in 0..<3 { unit(baseColor[i], "baseColor[\(i)]") }
+        unit(metallic, "metallic")
+        unit(roughness, "roughness")
+        unit(reflectance, "reflectance")
+        return found
+    }
+
+    /// The standard sRGB decoding curve (IEC 61966-2-1), for colors given in sRGB.
+    public static func linear(fromSRGB c: SIMD3<Float>) -> SIMD3<Float> {
+        SIMD3(c.indices.map { i -> Float in
+            c[i] <= 0.04045 ? c[i] / 12.92 : pow((c[i] + 0.055) / 1.055, 2.4)
+        })
+    }
+}

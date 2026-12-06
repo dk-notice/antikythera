@@ -1,0 +1,91 @@
+import AppKit
+import Mechanism
+import Renderer
+import SwiftUI
+
+/// The window app: one window showing the mechanism at a moment, with the date and b1's angle in
+/// a corner. Drag to orbit, scroll or pinch to zoom. With `--control`, commands sent to the
+/// control channel change what it shows.
+struct AntikytheraApp: App {
+    /// The window's size on first launch, in points; also `--render`'s default size in pixels.
+    nonisolated static let defaultSize = (width: 1280, height: 800)
+
+    /// Set by `AntikytheraMain` before the app starts.
+    @MainActor static var launchOptions = LaunchOptions()
+
+    @NSApplicationDelegateAdaptor private var appDelegate: AppDelegate
+    /// One renderer, scene and viewer for the one window. If Metal can't start, the window says
+    /// why instead of staying blank.
+    @State private var viewer = Result { () throws -> Viewer in
+        let renderer = try FrameRenderer()
+        let options = AntikytheraApp.launchOptions
+        return Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+                      moment: options.moment, view: options.view)
+    }
+
+    var body: some Scene {
+        Window("Antikythera", id: "mechanism") {
+            switch viewer {
+            case .success(let viewer):
+                MechanismView(viewer: viewer)
+                    .ignoresSafeArea()
+                    .overlay(alignment: .bottomLeading) { MomentLabel(viewer: viewer) }
+                    .task { appDelegate.startControlChannel(for: viewer) }
+            case .failure(let error):
+                Text("Antikythera can't draw: \(String(describing: error))")
+                    .padding()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+        .defaultSize(width: CGFloat(Self.defaultSize.width), height: CGFloat(Self.defaultSize.height))
+    }
+}
+
+/// The moment shown and b1's angle, in the window's corner.
+private struct MomentLabel: View {
+    let viewer: Viewer
+
+    var body: some View {
+        let date = CalendarDate(viewer.moment)
+        let degrees = MainDrive.angle(at: viewer.moment) * 180 / .pi
+        VStack(alignment: .leading, spacing: 2) {
+            Text("\(date.description) UT · \(date.historicalYear)")
+            Text("b1 \(String(format: "%.2f", degrees))°")
+        }
+        .font(.system(size: 12).monospacedDigit())
+        .foregroundStyle(.white.opacity(0.85))
+        .padding(10)
+        .allowsHitTesting(false)
+    }
+}
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var channel: ControlChannel?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        // Run from `swift run` or the bare executable there is no app bundle, so macOS would treat
+        // it as a background tool: no Dock icon and the window behind the terminal.
+        NSApp.setActivationPolicy(.regular)
+        NSApp.activate()
+    }
+
+    /// Listens for commands if `--control` asked for it; once only.
+    func startControlChannel(for viewer: Viewer) {
+        guard channel == nil, case .window(let path?) = AntikytheraApp.launchOptions.action else { return }
+        do {
+            channel = try ControlChannel(path: path) { line in
+                await viewer.respond(to: line)
+            }
+            print("Listening for commands at \(path)")
+        } catch {
+            FileHandle.standardError.write(Data("Antikythera: \(error)\n".utf8))
+        }
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        channel?.close()
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+}

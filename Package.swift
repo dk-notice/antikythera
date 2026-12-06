@@ -14,8 +14,16 @@ let package = Package(
         .target(name: "Mechanism"),
         .target(name: "Geometry", dependencies: ["Mechanism"]),
         // Renderer knows meshes and materials, not gears: it uses Geometry's types only.
-        .target(name: "Renderer", dependencies: ["Geometry"]),
+        // The studio image lighting the scene is copied into the module's bundle as it is.
+        .target(name: "Renderer", dependencies: ["Geometry"],
+                resources: [.copy("Resources/studio_small_09_2k.hdr")]),
         .executableTarget(name: "AntikytheraApp", dependencies: ["Mechanism", "Geometry", "Renderer"]),
+        .testTarget(name: "MechanismTests", dependencies: ["Mechanism"]),
+        .testTarget(name: "GeometryTests", dependencies: ["Geometry", "Mechanism"]),
+        // The whole app as `--render`, `--readout` and the control channel run it. Stored
+        // reference images are read from References/ by path, not bundled.
+        .testTarget(name: "AppTests", dependencies: ["AntikytheraApp", "Mechanism", "Renderer"],
+                    exclude: ["References"]),
         // Reads the source files as text; depends on no module.
         .testTarget(name: "ArchitectureTests"),
     ],

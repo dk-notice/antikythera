@@ -4,8 +4,8 @@ import Testing
 @testable import Geometry
 import Mechanism
 
-/// b1's shape: a closed solid with its published teeth, and spokes under every feature measured
-/// on them.
+/// b1's shape: a closed solid with its published teeth, spokes where Fragment A has them, and
+/// metal or a hole under every feature measured on them [F2021-SI Fig. S12].
 @Suite struct GearShapeTests {
     let outline = GearShape.outline(for: .b1, spokes: .b1)
 
@@ -27,30 +27,46 @@ import Mechanism
         #expect(radii.count == 446)
     }
 
-    /// The features measured on b1's spokes [F2021-SI Fig. S12] all sit on metal: Spoke A's
-    /// 10.5 × 10.3 mm flat at 31.6 mm and countersink at 41.4 mm, B's hole at 27.0 mm, C's hole at
-    /// 25.6 mm and raised flat at 46.2 mm, D's block at 31.8 mm. Spokes A to D are taken in turn
-    /// from 12 o'clock; which is which doesn't matter here, as all four are alike.
-    @Test func everyMeasuredSpokeFeatureSitsOnASpoke() {
-        let features: [(spoke: Int, radius: Double)] = [(0, 31.6), (0, 41.4), (1, 27.0), (2, 25.6), (2, 46.2), (3, 31.8)]
-        for (spoke, radius) in features {
-            let angle = Double.pi / 2 + Double(spoke) * Double.pi / 2
-            let along = SIMD2(cos(angle), sin(angle))
-            #expect(isMaterial(radius * along), "spoke \(spoke) at \(radius) mm")
-        }
-        // The flat's corners: 10.3 mm along the spoke, 10.5 mm across it.
-        for (dr, dx) in [(-5.15, -5.25), (-5.15, 5.25), (5.15, -5.25), (5.15, 5.25)] {
-            #expect(isMaterial(SIMD2(dx, 31.6 + dr)), "flat corner \(dr), \(dx)")
+    /// Spokes A to D at 1, 4, 7 and 10 o'clock seen from the front [F2021-SI §5.1]: metal along
+    /// each, open midway between them.
+    @Test func spokesPointAt1And4And7And10OClock() {
+        for hour in [1, 4, 7, 10] {
+            #expect(isMaterial(at: 20, hour: Double(hour)), "spoke at \(hour) o'clock")
+            #expect(!isMaterial(at: 35, hour: Double(hour) + 1.5), "opening after \(hour) o'clock")
         }
     }
 
-    /// The openings really are open: a point midway between two spokes, halfway out, is not metal.
-    @Test func spokesHaveOpeningsBetweenThem() {
-        let r = (SpokeLayout.b1.hubRadius + SpokeLayout.b1.rimInnerRadius) / 2
-        for k in 0..<4 {
-            let angle = Double.pi / 2 + Double.pi / 4 + Double(k) * Double.pi / 2
-            #expect(!isMaterial(SIMD2(r * cos(angle), r * sin(angle))), "opening \(k)")
+    /// Each measured feature sits on metal (its corners, for the flats), and the round holes in
+    /// Spokes B and C are open [F2021-SI Fig. S12].
+    @Test func everyMeasuredSpokeFeatureHasASpokeUnderIt() {
+        // (spoke's hour, distance from the axis, width across, length along)
+        let flats: [(Double, Double, Double, Double)] = [
+            (1, 31.6, 10.5, 10.3),   // A: depressed flat
+            (7, 46.2, 14.2, 12.0),   // C: raised flat
+        ]
+        for (hour, r, width, length) in flats {
+            for (along, across) in [(-1.0, -1.0), (-1, 1), (1, -1), (1, 1)] {
+                let p = spokePoint(r + along * length / 2, hour: hour, across: across * width / 2)
+                #expect(isMaterial(p), "flat on the \(Int(hour)) o'clock spoke, corner \(along), \(across)")
+            }
         }
+        #expect(isMaterial(at: 41.4, hour: 1), "A: circular indentation")
+        #expect(isMaterial(at: 31.8, hour: 10), "D: block")
+        #expect(!isMaterial(at: 27.0, hour: 4), "B: hole")
+        #expect(!isMaterial(at: 25.6, hour: 7), "C: hole")
+        // Only those two holes: the same places on the other spokes are metal.
+        #expect(isMaterial(at: 27.0, hour: 1) && isMaterial(at: 27.0, hour: 10))
+    }
+
+    /// A point `r` from the axis towards `hour` o'clock seen from the front, moved `across`
+    /// clockwise at right angles to that line.
+    func spokePoint(_ r: Double, hour: Double, across: Double = 0) -> SIMD2<Double> {
+        let a = Double.pi / 2 - hour / 12 * 2 * Double.pi
+        return r * SIMD2(cos(a), sin(a)) + across * SIMD2(sin(a), -cos(a))
+    }
+
+    func isMaterial(at r: Double, hour: Double) -> Bool {
+        isMaterial(spokePoint(r, hour: hour))
     }
 
     func isMaterial(_ p: SIMD2<Double>) -> Bool {

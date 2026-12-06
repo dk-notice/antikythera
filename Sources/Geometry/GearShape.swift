@@ -17,10 +17,12 @@ public enum GearShape {
         Extrusion.mesh(of: outline(for: gear, spokes: spokes), thickness: gear.thickness)
     }
 
-    /// Unturned, tooth 0's tip points along +y (12 o'clock seen from the front) and, with spokes,
-    /// the first spoke too.
+    /// Unturned, tooth 0's tip points along +y (12 o'clock seen from the front); spokes and
+    /// bearings are where `spokes` puts them.
     public static func outline(for gear: GearSpec, spokes: SpokeLayout?) -> Outline {
-        Outline(outer: teeth(gear), holes: spokes.map { windows(between: $0, count: gear.spokes) } ?? [])
+        guard let spokes else { return Outline(outer: teeth(gear)) }
+        return Outline(outer: teeth(gear), holes: windows(between: spokes, count: gear.spokes)
+                       + bearings(spokes, count: gear.spokes))
     }
 
     /// Counterclockwise: for each tooth, its tip, then the root halfway to the next tooth.
@@ -41,13 +43,22 @@ public enum GearShape {
         let (hub, rim) = (spokes.hubRadius, spokes.rimInnerRadius)
         let atHub = asin(halfWidth / hub), atRim = asin(halfWidth / rim)
         return (0..<count).map { k in
-            let first = Double.pi / 2 + 2 * Double.pi * Double(k) / Double(count)
+            let first = spokes.spokeAngle(k, of: count)
             let next = first + 2 * Double.pi / Double(count)
             // Counterclockwise round the opening: out along the first spoke, round the rim,
             // in along the next spoke, back round the hub; then reversed into a hole.
             let rimArc = arc(radius: rim, from: first + atRim, to: next - atRim)
             let hubArc = arc(radius: hub, from: next - atHub, to: first + atHub)
             return Array((rimArc + hubArc).reversed())
+        }
+    }
+
+    /// The round holes in the spokes, each a clockwise circle (a hole).
+    static func bearings(_ spokes: SpokeLayout, count: Int) -> [[SIMD2<Double>]] {
+        spokes.bearings.map { bearing in
+            let center = point(bearing.radius, spokes.spokeAngle(bearing.spoke, of: count))
+            return Outline.circle(radius: spokes.bearingDiameter / 2, maxStep: 2 * Double.pi / 24)
+                .reversed().map { center + $0 }
         }
     }
 
@@ -62,22 +73,41 @@ public enum GearShape {
     }
 }
 
-/// How a spoked gear's rim, spokes and hub are proportioned. Not published as numbers: chosen
-/// to look like the photographs and to carry the features measured on b1's spokes.
+/// How a spoked gear's rim, spokes and hub are proportioned, where the spokes point, and the
+/// round holes (bearings) in them.
 public struct SpokeLayout: Sendable, Equatable {
+    public struct Bearing: Sendable, Equatable {
+        /// Which spoke, counted clockwise seen from the front from the first.
+        public let spoke: Int
+        /// Center's distance from the gear's axis.
+        public let radius: Double
+    }
+
     public let rimInnerRadius: Double
     public let spokeWidth: Double
     public let hubRadius: Double
+    /// Where the first spoke points when the gear is unturned: radians clockwise from 12 o'clock
+    /// seen from the front. The others follow clockwise at equal spacing.
+    public let firstSpoke: Double
+    public let bearings: [Bearing]
+    public let bearingDiameter: Double
 
-    public init(rimInnerRadius: Double, spokeWidth: Double, hubRadius: Double) {
-        self.rimInnerRadius = rimInnerRadius
-        self.spokeWidth = spokeWidth
-        self.hubRadius = hubRadius
+    /// The first spoke's direction and the others', as angles counterclockwise from +x (the
+    /// outline's own measure): clockwise from 12 o'clock is the opposite way round from +y.
+    func spokeAngle(_ k: Int, of count: Int) -> Double {
+        Double.pi / 2 - firstSpoke - 2 * Double.pi * Double(k) / Double(count)
     }
 
-    /// b1: chosen, not published (step 1). The spokes are wider than Spoke A's 10.5 mm flat and
-    /// the rim's inside is beyond Spoke C's raised flat at 46.2 mm [F2021-SI Fig. S12], so every
-    /// measured spoke feature has a spoke under it; step 3 checks these against the fragment
-    /// images.
-    public static let b1 = SpokeLayout(rimInnerRadius: 57.0, spokeWidth: 12.0, hubRadius: 9.0)
+    /// b1's spokes A, B, C, D, at 1, 4, 7 and 10 o'clock as Fragment A shows them [F2021-SI §5.1,
+    /// Fig. S9]; unturned b1 is drawn that way (chosen: step 2 sets b1's angle at the epoch). The
+    /// round holes in Spokes B and C at 27.0 and 25.6 mm from the axis [F2021-SI Fig. S12].
+    ///
+    /// Chosen, not published (step 1): the rim's width, the spokes' width, the hub and the holes'
+    /// diameter. The spokes are wider than the widest feature measured on them, Spoke C's 14.2 mm
+    /// raised flat, and the rim's inside is beyond that flat's outer end (46.2 + 6.0 mm)
+    /// [F2021-SI Fig. S12]; step 3 checks them against the fragment images.
+    public static let b1 = SpokeLayout(
+        rimInnerRadius: 57.0, spokeWidth: 15.0, hubRadius: 9.0, firstSpoke: Double.pi / 6,
+        bearings: [Bearing(spoke: 1, radius: 27.0), Bearing(spoke: 2, radius: 25.6)],  // [F2021-SI Fig. S12]
+        bearingDiameter: 2.0)
 }
