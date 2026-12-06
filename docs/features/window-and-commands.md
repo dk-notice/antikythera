@@ -1,0 +1,114 @@
+# Window, render and commands
+
+## What it does
+
+The app shows the mechanism in a window, lit by a photographed studio, at a chosen moment, with
+the date and b1's angle in the bottom left corner. Drag to orbit, scroll or pinch to zoom.
+Everything it does can also be done without the window, or sent to a running window:
+
+- `--render` draws one frame offscreen and saves it as a PNG;
+- `--readout` prints the moment and every dial's reading;
+- `--control` makes the window listen for commands on a local socket, which
+  `scripts/control.sh` sends.
+
+## How to use it
+
+```
+.build/release/Antikythera                                   # the window, now, from the front
+.build/release/Antikythera --date -204-05-12 --view back     # at the epoch, from the back
+.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--size 1920x1080]
+.build/release/Antikythera --readout --date -204-05-12
+.build/release/Antikythera --control                         # the window, listening for commands
+scripts/make-app.sh && open build/Antikythera.app            # as an ordinary Mac app
+```
+
+With a window started with `--control`:
+
+```
+scripts/control.sh date -204-08-11T07:30     # show that moment
+scripts/control.sh view back                 # look at a face: front or back
+scripts/control.sh camera 30 20 300          # orbit and zoom: yaw°, pitch°, distance in mm
+scripts/control.sh capture frame.png         # save the window's frame
+scripts/control.sh readout                   # as --readout prints it
+```
+
+Each prints the window's one-line reply (`date -0204-08-11 07:30:00`), or a line starting
+`error:` and exits 1. Options a command doesn't use (`--size` without `--render`, `--view` with
+`--readout`) and unknown commands are refused rather than ignored.
+
+The views `front` and `back` look at a face from 20° below, 300 mm from b1's center, with a 30°
+field of view; dragging turns the view about the vertical and tilts it up to straight above or
+below; zooming goes from 40 to 1200 mm.
+
+## How it works
+
+- **One path for every action.** Each thing the window does is a `ControlCommand` run by
+  `Viewer.perform`: dragging and scrolling send `camera`, and the control channel sends any of
+  them. `--render` and the window draw through the same `MechanismScene` and `FrameRenderer`.
+- **Drawing** (`FrameRenderer`, adapted from Lepine): each part is lit by the studio image alone,
+  as image-based lighting with Filament's material model, into a high-range image with 4 samples
+  a pixel; the samples are averaged, tone-mapped (Khronos PBR Neutral) and blended over a dark
+  gray background by how much of the pixel the parts cover. No part shadows or reflects another.
+  Lepine's ray tracing, ambient occlusion and depth of field were left out (Part 2).
+- **Bronze** (`Material.bronze`): a metal of sRGB base color (0.74, 0.52, 0.30), roughness 0.3,
+  chosen by eye.
+- **Control channel** (`ControlChannel`): a Unix-domain socket at `/tmp/antikythera-<user id>.sock`
+  (or the path after `--control`). One connection per command: a line in, a reply out. A
+  connection that sends nothing for 5 s is dropped; a client that hangs up early can't stop the
+  app; a second window can't take over a socket a window is still listening on.
+- **Capture** draws the window's current scene again, offscreen, at the window's size in pixels
+  (2560 × 1600 for a 1280 × 800 window on a Retina screen), through the same renderer: the same
+  picture as the window, without the date label.
+
+## Files
+
+- `Sources/AntikytheraApp/`: `AntikytheraMain.swift` (entry), `LaunchOptions.swift`,
+  `AntikytheraApp.swift` (window, date label), `MechanismView.swift`, `Viewer.swift`,
+  `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismScene.swift`,
+  `Readout.swift`
+- `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`, `Material.swift`,
+  `Camera.swift`, `OffscreenImage.swift`, `RenderScene.swift`, `GPUMesh.swift`, and the studio
+  light (`StudioEnvironment.swift`, `Environment.metal`, `EnvironmentMapping.h`, the `.hdr` file
+  in `Resources/`)
+- `scripts/control.sh`, `scripts/make-app.sh`
+
+## How it was checked
+
+- `ControlChannelTests`: over a real socket, `date`, `readout`, `view`, `camera` (held in
+  range) and `capture` (a PNG of the window's size); bad commands answered `error:` with nothing
+  changed; a client that hangs up before its reply leaves the channel working; a second channel
+  at a taken path is refused.
+- `LaunchOptionsTests`, `ReadoutTests`, `ReferenceImageTests` (two stored frames).
+- Removing the SIGPIPE guard made `ControlChannelTests` crash the test run (one-off, step 1).
+- `build/Antikythera.app` started with `--control` and driven with `scripts/control.sh`:
+  readout, date, view, capture and a refused view all answered as expected, and the captures
+  showed b1 turned a quarter from the epoch, from front and back; quitting removed the socket
+  file. A second copy started with `--control` was refused and the first kept answering; a client
+  holding a connection open delayed the next command by 4.5 s, then it was answered (one-off,
+  step 1).
+
+## Not checked
+
+- How dragging, scrolling and pinching feel, and the date label's look: by hand.
+- Whether the bronze and the studio light look right to the eye: by hand.
+
+## Known limits
+
+- One window; no date picker or crank yet (step 8). The window's date changes only through the
+  control channel.
+- The window draws every display refresh, even when nothing changes.
+- `capture` doesn't include the date label.
+
+## Decisions
+
+- Only Lepine's plain studio-lit drawing is adapted; its ray tracing, ambient occlusion and depth
+  of field wait for Part 2 (owner, 2026-12-06).
+- Edges smoothed by 4× multisampling rather than Lepine's temporal antialiasing: it needs no
+  history between frames, so a still and a window frame are drawn the same way (step 1).
+- No keyboard controls for the date in step 1; the control channel is enough until step 8
+  (owner, 2026-12-06).
+- The named views look from 20° below rather than straight on: straight on, the flat bronze faces
+  reflect one patch of the studio and read as a flat disc (step 1).
+- The control channel ignores SIGPIPE for the whole process: setting `SO_NOSIGPIPE` on each
+  connection didn't stop a hung-up client killing the app (step 1).
+- Lepine's studio turn (1.0 rad) and exposure (1.15) are kept as they were chosen there (step 1).

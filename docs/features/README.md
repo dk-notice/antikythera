@@ -20,3 +20,6 @@ For the terms and how the code is laid out, see [how-it-works.md](../how-it-work
 
 | Page | Covers |
 |---|---|
+| [Dates and time](dates-and-time.md) | Calendar dates to and from exact Julian days; the epoch |
+| [Main drive wheel (b1)](main-drive-wheel.md) | b1's angle from the date, and its shape |
+| [Window, render and commands](window-and-commands.md) | The window, `--render`, `--readout`, the control channel, the studio-lit bronze |

@@ -15,6 +15,12 @@ papers behind them), see [research.md](research.md).
   (astronomical year −204) May 12 [F2014].
 - **Faithful / re-anchored:** faithful runs the gears on from the epoch, keeping the real
   machine's drift; re-anchored resets the dials to look right on a chosen date.
+- **Julian day:** days since noon UT on 1 January 4713 BC (Julian calendar), the astronomers'
+  continuous count; every moment is one, held as an exact fraction (`Moment`).
+- **Spokes A to D:** b1's four spokes, at 1, 4, 7 and 10 o'clock as Fragment A shows them
+  [F2021-SI §5.1].
+- **Control channel:** a local socket a running window listens on (`--control`), through which
+  `scripts/control.sh` sends it commands.
 - **Hypothetical:** a part with no physical evidence, reconstructed from what the dials needed
   (the planet trains, the Dragon Hand, the Callippic gearing).
 
@@ -22,12 +28,12 @@ papers behind them), see [research.md](research.md).
 
 | Folder | Holds |
 |---|---|
-| `Sources/Mechanism/` | Placeholder until step 1 |
-| `Sources/Geometry/` | Placeholder until step 1 |
-| `Sources/Renderer/` | Placeholder until step 1 |
-| `Sources/AntikytheraApp/` | Placeholder until step 1: prints one line |
-| `Tests/ArchitectureTests/` | The architecture test |
-| `scripts/` | `test.sh` (build and test), `check-docs.py` (doc checks), `template.py` (shared template text) |
+| `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch, gear specs (`GearSpec`), b1's motion (`MainDrive`) |
+| `Sources/Geometry/` | Meshes: `GearShape` (teeth, spokes, holes), and from Lepine `Outline`, `Triangulation`, `Extrusion`, `Mesh` |
+| `Sources/Renderer/` | Metal: `FrameRenderer`, shaders, materials, the studio light and its `.hdr` image, offscreen images |
+| `Sources/AntikytheraApp/` | The window, the command line (`LaunchOptions`), the commands (`ControlCommand`, run by `Viewer`), the control channel, the camera, the scene |
+| `Tests/<Module>Tests/` | One test target per module, plus `ArchitectureTests`; `Tests/AppTests/References/` holds the stored frames |
+| `scripts/` | `test.sh` (build and test), `make-app.sh` (`build/Antikythera.app`), `control.sh` (commands to a running window), `check-docs.py` (doc checks), `template.py` (shared template text) |
 | `reference/` | Papers and other material kept on this machine only (ignored by git): `ASSETS.md` |
 
 ## Layers
