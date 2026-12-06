@@ -153,12 +153,12 @@ Gear ratios fix rates; these fix starting angles. Back dials and the Moon have p
 
 | Output | Starting condition | Source |
 | --- | --- | --- |
-| Saros dial | Month 1 starts at first crescent; first full moon FM1 = −204 May 12 (205 BC). Descending node point at 66 eclipse-year units after dial start | \[F2014\] |
+| Saros dial | Month 1 starts at first crescent; first full moon FM1 = −204 May 12 (205 BC), 13:21 UT \[F2014-SI Table S6\]. Descending node point at 66 eclipse-year units after dial start | \[F2014\] |
 | Lunar anomaly | Lunar apogee at FM1 | \[F2014\] |
 | Sun (for eclipse times) | Mean Sun at FM1 = 46.53° in the model (46.75° by ephemeris); solar anomaly parameter 346 days before FM1 | \[F2014\] |
 | Synchronizing eclipses | Total lunar −207 Feb 16 19:14 UT; partial solar −206 Jul 17 15:50 UT; location Epirus, UT+1.3 h. Model errors −16 min and +5 min | \[F2014\] |
-| Metonic / Olympiad | Both pointers straight down at the start of Metonic year 1 (hypothesis) | \[F2008-SI p.24\] |
-| Calendar epoch | Conjunction of 23 Aug 205 BC starts Corinthian year 205/204; Olympiad year 1 = 204/203 | \[I2017, J2020\] via research notes |
+| Metonic / Olympiad | Both pointers straight down at the start of Metonic year 1 (hypothesis) | \[F2008-SI p.21\] |
+| Calendar epoch | Conjunction of 23 Aug 205 BC starts Corinthian year 205/204, which is year 1 on the Games dial (204/203 is year 1 of the 144th Olympiad; its games fell at the end of 205/204) | \[I2017, J2020\] via research notes |
 | Metonic months | Phoinikaios, Kraneios, Lanotropios, Machaneus, Dodekateus, Eukleios, Artemisios, Psydreus, Gameilios, Agrianios, Panamos, Apellaios; month IV repeated in years 1, 3, 6, 9, 11, 14, 17 (235 months). Months start at first crescent | \[F2008-SI; J2017\] |
 | Callippic | 27,759 days = 4 × 6,940 − 1; lost day handled by the leap-day scheme | \[F2021-SI p.53; F2008-SI\] |
 | Planets | Procedure: set each pin gear to the planet's phase on a calibration date, then the pointer to its observed longitude. Settable only in whole-tooth steps of the fixed gear | \[FJ2012 §3.9\] |

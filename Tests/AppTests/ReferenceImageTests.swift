@@ -23,8 +23,8 @@ import Renderer
     /// 92 days after the epoch (b1 turned about 90.7°), so a wheel drawn unturned, turned the wrong
     /// way or seen from the wrong side all fail.
     nonisolated static let cases = [
-        Case(name: "front-quarter-year", date: "-204-08-12", view: .front),
-        Case(name: "back-quarter-year", date: "-204-08-12", view: .back),
+        Case(name: "front-quarter-year", date: "-204-08-12T13:21", view: .front),
+        Case(name: "back-quarter-year", date: "-204-08-12T13:21", view: .back),
     ]
 
     /// Small enough to keep the stored files small, large enough to show the spokes' holes.

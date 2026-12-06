@@ -9,18 +9,27 @@ import Mechanism
         text.split(separator: "\n").first { $0.hasPrefix(name + ":") }.map(String.init)
     }
 
-    @Test func epochReadsAsMay12Of205BCWithB1AtZero() throws {
-        let text = Readout.text(at: try #require(CalendarDate("-204-05-12")).moment)
-        #expect(line("date", in: text) == "date: -0204-05-12 00:00:00 UT (Julian calendar, 205 BC)")
-        #expect(line("julian day", in: text) == "julian day: 1646678.50000")
+    @Test func epochReadsAsTheFirstFullMoonWithB1AtZero() throws {
+        let text = Readout.text(at: try #require(CalendarDate("-204-05-12T13:21")).moment)
+        #expect(line("date", in: text) == "date: -0204-05-12 13:21:00 UT (Julian calendar, 205 BC)")
+        #expect(line("julian day", in: text) == "julian day: 1646679.05625")
         #expect(line("b1 angle", in: text) == "b1 angle: 0.0000° clockwise from the front")
+        #expect(line("mean sun longitude", in: text) == "mean sun longitude: 46.5300°")
+        #expect(line("saros", in: text) == "saros: cell 1 of 223, 0.4473 through")
     }
 
     /// A quarter of 365¼ days is 91 days 7½ hours after the epoch.
     @Test func aQuarterYearLaterB1HasTurned90Degrees() throws {
-        let text = Readout.text(at: try #require(CalendarDate("-204-08-11T07:30")).moment)
+        let text = Readout.text(at: try #require(CalendarDate("-204-08-11T20:51")).moment)
         #expect(line("b1 turns since epoch", in: text) == "b1 turns since epoch: 0.250000")
         #expect(line("b1 angle", in: text) == "b1 angle: 90.0000° clockwise from the front")
+    }
+
+    /// A pointer a moment before the end of its cell reads 0.9999 through it, not 1.0000: the
+    /// readout cuts decimals rather than rounding them, so it never names the wrong cell's end.
+    @Test func cellsReadUpToButNotPastTheirEnd() {
+        #expect(Readout.cell(Fraction(234) + Fraction(99_999, 100_000), of: 235) == "cell 235 of 235, 0.9999 through")
+        #expect(Readout.decimal(Fraction(-1, 3), places: 2) == "-0.34")
     }
 
     /// The clock's date comes in as whole seconds of UT: 2000-01-01 12:00 UT is JD 2451545.

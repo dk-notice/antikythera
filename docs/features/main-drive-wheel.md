@@ -3,19 +3,19 @@
 ## What it does
 
 b1, the big four-spoked wheel the crank turns, drawn in bronze and turned to where the date puts
-it: one turn every 365¼ days, clockwise seen from the front. Every other gear will be driven from
-it (step 2 on).
+it: one turn every 365¼ days, clockwise seen from the front. The back arbors are driven from
+it (`BackGearing`, [back-gearing.md](back-gearing.md)).
 
 ![b1 from the front, 92 days after the epoch](../../Tests/AppTests/References/front-quarter-year.png)
 
-*From the front, 205 BC August 12, 92 days after the epoch (b1 turned about 90.7°): the two
+*From the front, 205 BC August 12, 13:21 UT, 92 days after the epoch (b1 turned about 90.7°): the two
 spokes with round holes have moved from 4 and 7 o'clock to 7 and 10 o'clock.*
 
 ## How to use it
 
 ```
-.build/release/Antikythera --readout --date -204-08-11T07:30     # "b1 angle: 90.0000° ..."
-.build/release/Antikythera --render b1.png --date -204-08-12 --view back
+.build/release/Antikythera --readout --date -204-08-11T20:51     # "b1 angle: 90.0000° ..."
+.build/release/Antikythera --render b1.png --date -204-08-12T13:21 --view back
 ```
 
 ## How it works
@@ -24,7 +24,8 @@ spokes with round holes have moved from 4 and 7 o'clock to 7 and 10 o'clock.*
   fraction [F2021-SI p.53]; `angle(at:)` takes off the whole turns exactly, then turns what is
   left into radians, clockwise seen from the front [F2021-SI §4.1.2]. At the epoch the angle is
   0, which draws b1 with its spokes as Fragment A shows them. That starting angle is a placeholder:
-  step 2's epoch check settles it.
+  b1's reading is the mean Sun's longitude, 46.53° at the epoch
+  ([back-gearing.md](back-gearing.md)), and step 3 places the zodiac it is read against.
 - **Shape:** `GearShape` draws 223 even triangular teeth from the root circle (63.8 mm) to the
   tip circle (65.0 mm), 2.7 mm thick [F2021-SI Table S8]. The four spokes A to D stand at 1, 4, 7
   and 10 o'clock [F2021-SI §5.1], and Spokes B and C have round holes 27.0 and 25.6 mm from the
@@ -52,7 +53,7 @@ spokes with round holes have moved from 4 and 7 o'clock to 7 and 10 o'clock.*
 - `GearShapeTests`: a closed solid whose volume is its area times its thickness; 223 tips and
   roots on the published circles; spokes at 1, 4, 7 and 10 o'clock; every feature of
   [F2021-SI Fig. S12] on metal and the two holes open.
-- `ReferenceImageTests`: front and back on 205 BC August 12, 92 days after the epoch.
+- `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, 92 days after the epoch.
 - A 1° error planted in b1's angle made both reference images fail, with about 1.9% of pixels
   changed against 0.2% allowed (one-off, step 1).
 - Rendered and looked at by eye at the epoch and a quarter year later, front and back: the
@@ -71,8 +72,8 @@ spokes with round holes have moved from 4 and 7 o'clock to 7 and 10 o'clock.*
 
 ## Decisions
 
-- Unturned b1 has its spokes at 1, 4, 7 and 10 o'clock, as in Fragment A, until step 2 sets its
-  angle at the epoch (step 1).
+- Unturned b1 has its spokes at 1, 4, 7 and 10 o'clock, as in Fragment A, until step 3 sets its
+  angle against the zodiac (step 1; moved from step 2 to step 3, owner, 2026-12-06).
 - The round holes in Spokes B and C are drawn from step 1, so a turn of b1 can be seen (step 1).
 - b1's tooth circles are its own published radii [F2021-SI Table S8], not worked out from the
   papers' average module of 0.5, which would make it too small (step 1).

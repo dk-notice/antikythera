@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-06 (step 1 done: b1 turning with the date; step 2 is next)
+Updated: 2026-12-06 (step 2a done: back trains and the epoch check; step 2b is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,20 +21,25 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–1 are done;
-  step 2 (the gear engine, opening with the epoch check) is next: start it with `/next-step`.
-- What exists: b1 alone, turning with the date, in a window, from `--render` and `--readout`,
-  and over the control channel (`docs/features/`). Lepine (`dk-notice/lepine`, beside this
-  project) is still the source for anything more of its renderer (ray tracing in Part 2);
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0, 1 and 2a are
+  done; step 2b (the Moon's pin-and-slot, longitude and phase, and the back dials' readings by
+  name) is next: start it with `/next-step`.
+- What exists: b1 drawn and turning with the date, in a window, from `--render` and `--readout`,
+  and over the control channel; every back arbor's exact turns and each back pointer's reading
+  (numbers, not yet names) in `--readout` (`docs/features/`). Lepine (`dk-notice/lepine`, beside
+  this project) is still the source for anything more of its renderer (ray tracing in Part 2);
   Foldscape (`dk-notice/foldscape`) is the model for video export (`MovieWriter.swift`, its
   `docs/features/timeline-and-video.md`).
-- Placeholders that step 2 replaces: the epoch taken at 0h UT, and b1's angle there taken as 0
-  (spokes as Fragment A shows them). Both are marked in `Epoch.swift` and `GearSpec.swift`.
-- The two stored reference images (`Tests/AppTests/References/`) are approved by the owner
-  (owner, 2026-12-06).
-- Step 2 opens with the epoch check: each published starting condition turned into the arbor
-  angle it requires and compared through the gearing; the aim is a measured fit, not a perfect
-  one (`docs/plan.md`, step 2).
+- The epoch check is done: every published starting condition is met, the two comparable with
+  the sky within their sources' ranges (table in `docs/features/back-gearing.md`). It left two
+  checks for step 3: Saros and Exeligmos pointers nearly parallel at Metonic year 1 [J2020 §5],
+  and the fragments' setting about 143 months later (Carman, cited in [J2020 §5]).
+- Placeholders still standing: b1 drawn with its spokes as Fragment A shows them at the epoch
+  (step 3 places the zodiac b1 is read against); every arbor's own angle 0 at the epoch (step 4
+  sets them so the teeth mesh).
+- For step 2b: the pin-and-slot's geometry (pin offset about 1.1 mm [F2006]) needs checking in
+  F2006 and F2006-SN before use; the anomaly's phase and its zero at FM1 are already in
+  `BackDials`.
 - Step 3 (layout) places every arbor and dial before anything is drawn: no paper gives the back
   arbors' positions or the dials' sizes as numbers, so they are measured from the papers in
   `reference/papers/` (F2006, F2008, F2008-SI, FJ2012, F2021-SI, IAM2016, ASCE2014, V2025-ZOD)
@@ -42,7 +47,8 @@ Keeping it short without losing anything:
   step 4.
 - All 28 papers the plan uses are in `reference/papers/` (`ASSETS.md`); none is still wanted.
   The brief in `docs/research.md` was written before the papers were in hand: check each number
-  against its paper when it is first used.
+  against its paper when it is first used (step 2a corrected two: F2008-SI's page for the
+  pointers-down hypothesis, and which Corinthian year is Games-dial year 1).
 
 ### Part 1 is done when (owner, 2026-12-06)
 
@@ -99,6 +105,9 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-1 proposal (owner, 2026-12-06): calendar conversion lives in step 1;
   only Lepine's plain studio-lit drawing is adapted (ray tracing, ambient occlusion and depth of
   field wait for Part 2); no keyboard date controls before step 8.
+- Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
+  FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
+  b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
 
 ### Rules a step in any area can break
 
@@ -108,6 +117,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   (`ControlChannelTests`).
 - Published numbers about a gear (teeth, radii, spokes, bearings) go in Mechanism's `GearSpec`;
   Geometry holds only chosen proportions (`SpokeLayout`).
+- Every arbor's rate comes from its tooth counts in `BackGearing`, and every dial reading from
+  its arbor's turns plus its `Epoch` starting reading (`BackGearingTests`, `EpochTests`): a dial
+  never gets a rate of its own.
 
 ### Owner decided: ask before changing
 
@@ -125,6 +137,7 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 ## Known limits
 
 - Only b1 is drawn; the window's date changes only through the control channel until step 8.
+- The back readings are numbers: month names, years and Games come in step 2b.
 
 ## Workflow changes to upstream
 

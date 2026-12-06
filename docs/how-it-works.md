@@ -11,8 +11,22 @@ papers behind them), see [research.md](research.md).
   number for its place on it.
 - **Arbor:** an axle and the gears fixed to it, turning together.
 - **Train:** a chain of meshing gears from b1 to one output; its ratio is an exact fraction.
-- **Epoch:** the moment the dials start from: the first full moon of the Saros dial, 205 BC
-  (astronomical year −204) May 12 [F2014].
+- **Epoch (FM1):** the moment the dials start from: the first full moon of the Saros dial, 205 BC
+  (astronomical year −204) May 12, 13:21 UT [F2014]. Where each pointer stands then was settled by
+  the epoch check ([features/back-gearing.md](features/back-gearing.md)).
+- **Synodic month:** new moon to new moon, about 29.53 days. The back spirals count these in
+  cells, each month starting at first crescent.
+- **Metonic:** the 19-year cycle of 235 months; the upper back spiral (5 turns, 235 cells) shows
+  its calendar.
+- **Callippic:** four Metonic cycles less a day, 76 years; a small dial inside the Metonic spiral
+  (hypothetical).
+- **Olympiad (Games dial):** the 4-year cycle of the Panhellenic games; a small dial inside the
+  Metonic spiral, turning the other way.
+- **Saros:** 223 months, after which eclipses repeat; the lower back spiral (4 turns, 223 cells).
+- **Exeligmos:** three Saros cycles, after which eclipses repeat at nearly the same time of day; a
+  small dial inside the Saros spiral adds 0, 8 or 16 hours.
+- **Lunar anomaly:** the Moon's varying speed, fastest at perigee and slowest at apogee; the
+  pin-and-slot on the e3/e4 table reproduces it.
 - **Faithful / re-anchored:** faithful runs the gears on from the epoch, keeping the real
   machine's drift; re-anchored resets the dials to look right on a chosen date.
 - **Julian day:** days since noon UT on 1 January 4713 BC (Julian calendar), the astronomers'
@@ -28,7 +42,7 @@ papers behind them), see [research.md](research.md).
 
 | Folder | Holds |
 |---|---|
-| `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch, gear specs (`GearSpec`), b1's motion (`MainDrive`) |
+| `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch and starting readings (`Epoch`), gear specs (`GearSpec`), b1's motion (`MainDrive`), the back arbors' rates (`BackGearing`) and the back pointers' readings (`BackDials`) |
 | `Sources/Geometry/` | Meshes: `GearShape` (teeth, spokes, holes), and from Lepine `Outline`, `Triangulation`, `Extrusion`, `Mesh` |
 | `Sources/Renderer/` | Metal: `FrameRenderer`, shaders, materials, the studio light and its `.hdr` image, offscreen images |
 | `Sources/AntikytheraApp/` | The window, the command line (`LaunchOptions`), the commands (`ControlCommand`, run by `Viewer`), the control channel, the camera, the scene |

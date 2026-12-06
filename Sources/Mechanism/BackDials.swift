@@ -1,0 +1,48 @@
+/// Where each back pointer stands on its dial at a moment, and the mean Sun's longitude: its
+/// arbor's exact turns since the epoch (`BackGearing`) added to its starting reading (`Epoch`).
+///
+/// Readings are in the dial's own units, counted the way the dial runs: cells from the start of
+/// cell 1 for the spirals, turns from the dial's start for the subsidiary dials. Which way each
+/// dial's start faces on the plate is layout (step 3). The back dials are read from the back, so
+/// an arbor turning anticlockwise seen from the front (negative) moves its pointer clockwise there.
+public struct BackDials: Sendable, Equatable {
+    /// Metonic spiral: 235 month cells in 5 turns, 19 years; 0 ..< 235.
+    public let metonicCell: Fraction
+    /// Saros spiral: 223 month cells in 4 turns; 0 ..< 223.
+    public let sarosCell: Fraction
+    /// Callippic dial: one turn in 76 years, from straight down; 0 ..< 1. Hypothetical.
+    public let callippicTurns: Fraction
+    /// Olympiad (Games) dial: one turn in 4 years, from straight down, running anticlockwise
+    /// seen from the back as its years do [F2008-SI p.22]; 0 ..< 1.
+    public let olympiadTurns: Fraction
+    /// Exeligmos dial: one turn in 3 Saros cycles, from its zero; 0 ..< 1.
+    public let exeligmosTurns: Fraction
+    /// The mean Sun's ecliptic longitude, degrees, as b1 carries it; 0 ..< 360.
+    public let meanSunLongitude: Fraction
+    /// Turns of the lunar anomaly since apogee: the pin-and-slot's phase, at its mean rate (the
+    /// k arbors on the e3/e4 table turn with e2 relative to the table); 0 ..< 1.
+    public let lunarAnomalyTurns: Fraction
+
+    public init(at moment: Moment) {
+        let one = Fraction(1)
+        // Turns of each pointer's arbor seen from the back: the sign flips.
+        metonicCell = (Epoch.metonicCell - BackGearing.n.turns(at: moment) * Self.metonicCellsPerTurn)
+            .modulo(Fraction(235))
+        sarosCell = (Epoch.sarosCell - BackGearing.g.turns(at: moment) * Self.sarosCellsPerTurn)
+            .modulo(Fraction(223))
+        callippicTurns = (Epoch.callippicTurns - BackGearing.callippic.turns(at: moment)).modulo(one)
+        // The Olympiad arbor turns clockwise from the front, so anticlockwise from the back.
+        olympiadTurns = (Epoch.olympiadTurns + BackGearing.o.turns(at: moment)).modulo(one)
+        exeligmosTurns = (Epoch.exeligmosTurns - BackGearing.i.turns(at: moment)).modulo(one)
+        meanSunLongitude = (Epoch.meanSunLongitude + BackGearing.b.turns(at: moment) * Fraction(360))
+            .modulo(Fraction(360))
+        // The pin on k1 is turned by e5 (on e2) relative to the table e3 carrying it.
+        let anomaly = BackGearing.e3.turns(at: moment) - BackGearing.e2.turns(at: moment)
+        lunarAnomalyTurns = (Epoch.lunarAnomalyTurns + anomaly).modulo(one)
+    }
+
+    /// 235 cells in 5 turns [F2008].
+    public static let metonicCellsPerTurn = Fraction(235, 5)
+    /// 223 cells in 4 turns [F2006].
+    public static let sarosCellsPerTurn = Fraction(223, 4)
+}

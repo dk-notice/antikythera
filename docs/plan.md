@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–1 done; step 2 is next.
+**Status:** Part 1 (steps 1–9); steps 0–1 and 2a done; step 2b is next.
 
 ## Finished steps
 
@@ -13,6 +13,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 |---|---|
 | 0 | Project set up from the template: architecture, test script and architecture test, Part 1 plan, research brief and asset sources |
 | 1 | Skeleton: b1 turning with the date in a window, `--render`, `--readout`, the control channel, calendar dates, `scripts/make-app.sh` |
+| 2a | Back trains as exact fractions, the epoch check (FM1 at 13:21 UT), each back pointer's reading in `--readout` |
 
 ## Batch-end checks
 
@@ -39,22 +40,35 @@ conversions against published dates; one `--render` reference image; a control-c
 
 ### 2 — The gear engine
 
-Exact fractions
-for every back train and the Moon ([docs/research.md](research.md#back-trains-and-the-moon-rates-in-turns-per-year-b1--1)),
-with the lunar anomaly's pin-and-slot; the 205 BC epoch [F2014]. `--readout` prints every back dial:
-Metonic year, month (by name) and cell, Callippic, Olympiad year and games, Saros cell, Exeligmos
-sector, and the Moon's longitude and phase. Nothing new is drawn.
+Split into 2a and 2b (owner, 2026-12-06): one session each. The epoch moves from 0h UT to the
+real time of the first full moon, 13:21 UT [F2014-SI Table S6] (owner, 2026-12-06).
 
-**Epoch check, before anything else in the step:** every published starting condition (Saros
-and first full moon, lunar apogee, mean Sun [F2014]; Metonic year 1 [I2017, J2020]; Metonic and
-Olympiad pointers straight down [F2008-SI]; Exeligmos at zero [CE2014]) is turned into the arbor
-angle it requires, and checked against the others through the gearing. The aim is not a perfect
-fit but a measured one: a table on the feature page saying which conditions are met exactly,
-which are off and by how much, and which arbors nothing constrains (chosen, and marked so). A
-conflict that is more than the sources' own uncertainty goes to the owner. The settled starting
-state then becomes a test. Tested: each train's fraction
-equals its published period relation; the starting state matches the epoch table; each cycle closes (Saros 223 months, Metonic 235 months with
-month IV repeated in the published years, Callippic 27,759 days).
+#### 2a — Back trains and the epoch check
+
+Exact fractions for every back train and the Moon's mean rate
+([docs/research.md](research.md#back-trains-and-the-moon-rates-in-turns-per-year-b1--1)): every
+arbor's turns since the epoch, and each back pointer's position on its dial (Metonic, Callippic,
+Olympiad, Saros, Exeligmos), the mean Sun's longitude and the lunar anomaly's mean phase. `--readout` prints them. Nothing new is
+drawn.
+
+**Epoch check, before anything else:** every published starting condition (Saros and first full
+moon, lunar apogee, mean Sun [F2014]; Metonic year 1 [I2017, J2020]; Metonic and Olympiad
+pointers straight down [F2008-SI]; Exeligmos at zero [CE2014]) is turned into the dial reading it
+requires and checked against the others through the gearing. Which way each dial's start faces
+on the plate, and b1's angle against the zodiac, are layout (step 3); intermediate arbors'
+starting angles are chosen in step 4 so the teeth mesh (owner, 2026-12-06). The aim is a measured
+fit, not a perfect one: a table on the feature page saying which conditions are met exactly, which
+are off and by how much, and which are chosen. A conflict larger than the sources' own
+uncertainty goes to the owner. Tested: each train's fraction equals its published period
+relation; the starting state matches the epoch table; each cycle closes (Saros 223 months,
+Metonic 235 months, Callippic 27,759 days).
+
+#### 2b — The Moon and the named readings
+
+The lunar anomaly's pin-and-slot, the Moon's longitude and phase, and every back dial's reading
+by name: Metonic year, month (by name) and cell, Callippic, Olympiad year and games, Saros cell,
+Exeligmos sector. Tested: the Metonic calendar closes after 235 months with month IV repeated in
+the published years.
 
 ### 3 — Layout of both faces
 
@@ -65,13 +79,16 @@ the subsidiary dials' sizes and places, and the plates' outlines. Measured from 
 [F2008-SI], [FJ2012], [F2021-SI] and the fragment images, scaled by gears of known size; where no
 measurement settles a number it is chosen, and each number is marked measured or chosen. The
 owner sees `docs/features/layout.md` with a flat drawing of each face made from those numbers,
-and approves it before step 4. Tested: every meshing pair's center distance fits its teeth;
+and approves it before step 4. This includes which way each dial's start faces and b1's angle
+against the zodiac (from step 2a), checked against two conditions step 2a left: the Saros and
+Exeligmos pointers nearly parallel at the start of Metonic year 1, the Exeligmos zero at 1 o'clock
+[J2020 §5], and the fragments' setting about 143 months later (Carman, cited in [J2020 §5]). Tested: every meshing pair's center distance fits its teeth;
 each dial's center is its arbor's axis; nothing overlaps or leaves its plate.
 
 ### 4 — Back gearing drawn
 
 Every gear behind b1 with even triangular teeth at its own module, on the arbors placed in step
-3; the meshes spaced loosely as triangular teeth need [F2021-SI §4.1.1]; the pin-and-slot on the
+3, each arbor's starting angle chosen so the teeth mesh (from step 2a); the meshes spaced loosely as triangular teeth need [F2021-SI §4.1.1]; the pin-and-slot on the
 e3/e4 table. Each plate can be shown or hidden (View → Plates, `--plates`). Tested: no two gears
 overlap; the pin stays in its slot through a turn.
 
