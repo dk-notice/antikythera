@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-06 (step 0 done; step 1 is next)
+Updated: 2026-12-06 (step 0 done, decisions and papers settled; step 1 is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -28,12 +28,17 @@ Keeping it short without losing anything:
   adapt from: renderer, studio light, orbit camera, `scripts/make-app.sh`, reference-image tests.
   Foldscape (`dk-notice/foldscape`) is the model for video export (`MovieWriter.swift`, its
   `docs/features/timeline-and-video.md`).
+- Step 2 opens with the epoch check: each published starting condition turned into the arbor
+  angle it requires and compared through the gearing; the aim is a measured fit, not a perfect
+  one (`docs/plan.md`, step 2).
 - Step 3 (layout) places every arbor and dial before anything is drawn: no paper gives the back
   arbors' positions or the dials' sizes as numbers, so they are measured from the papers in
-  `reference/papers/` (F2006, F2008, F2008-SI, FJ2012, F2021-SI) and the fragment images, or
-  chosen, each marked which; the owner approves the drawings before step 4.
-- Papers still wanted (none blocks a step): see "Open questions". Open-access sources are fetched
-  by the step that needs them ([docs/research.md](docs/research.md#what-is-still-missing)).
+  `reference/papers/` (F2006, F2008, F2008-SI, FJ2012, F2021-SI, IAM2016, ASCE2014, V2025-ZOD)
+  and the fragment images, or chosen, each marked which; the owner approves the drawings before
+  step 4.
+- All 28 papers the plan uses are in `reference/papers/` (`ASSETS.md`); none is still wanted.
+  The brief in `docs/research.md` was written before the papers were in hand: check each number
+  against its paper when it is first used.
 
 ### Part 1 is done when (owner, 2026-12-06)
 
@@ -103,7 +108,7 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 
 ## Open questions
 
-- Papers that would still help: the list in [docs/research.md](docs/research.md#papers-still-wanted).
+- None open. The epoch check (step 2) may raise one if two sources' starting conditions conflict.
 
 ## Known limits
 
