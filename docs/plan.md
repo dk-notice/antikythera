@@ -29,13 +29,16 @@ The app opens a window showing the main drive wheel b1 (223 teeth, its own modul
 Table S8]) turning with the date. Lepine's renderer, studio light and orbit camera are adapted in.
 `--render` writes a PNG, `--readout` prints the date and b1's angle, and `--control` starts the
 control channel, with `scripts/control.sh` sending it `date`, `view` and `capture` (the window
-saves its own frame as a PNG). `scripts/make-app.sh` builds `build/Antikythera.app`. The owner sees:
-a bronze wheel that turns once a year as the date changes. Tested: b1's angle from the date; one
-`--render` reference image; a control-channel round trip.
+saves its own frame as a PNG). Dates are converted to and from Julian days here (Julian and Gregorian
+calendars, BC years included [Meeus ch. 7]), since `--date` needs them (moved from step 2,
+owner, 2026-12-06). Only Lepine's plain studio-lit drawing is adapted; its ray tracing,
+ambient occlusion and depth of field wait for Part 2 (owner, 2026-12-06). `scripts/make-app.sh` builds `build/Antikythera.app`. The owner sees:
+a bronze wheel that turns once a year as the date changes. Tested: b1's angle from the date; calendar
+conversions against published dates; one `--render` reference image; a control-channel round trip.
 
-### 2 — Dates and the gear engine
+### 2 — The gear engine
 
-Julian days to and from Julian and Gregorian calendar dates, BC years included; exact fractions
+Exact fractions
 for every back train and the Moon ([docs/research.md](research.md#back-trains-and-the-moon-rates-in-turns-per-year-b1--1)),
 with the lunar anomaly's pin-and-slot; the 205 BC epoch [F2014]. `--readout` prints every back dial:
 Metonic year, month (by name) and cell, Callippic, Olympiad year and games, Saros cell, Exeligmos
@@ -50,8 +53,7 @@ which are off and by how much, and which arbors nothing constrains (chosen, and 
 conflict that is more than the sources' own uncertainty goes to the owner. The settled starting
 state then becomes a test. Tested: each train's fraction
 equals its published period relation; the starting state matches the epoch table; each cycle closes (Saros 223 months, Metonic 235 months with
-month IV repeated in the published years, Callippic 27,759 days); calendar conversions against
-published dates.
+month IV repeated in the published years, Callippic 27,759 days).
 
 ### 3 — Layout of both faces
 
