@@ -30,8 +30,8 @@ Keeping it short without losing anything:
   `docs/features/timeline-and-video.md`).
 - Placeholders that step 2 replaces: the epoch taken at 0h UT, and b1's angle there taken as 0
   (spokes as Fragment A shows them). Both are marked in `Epoch.swift` and `GearSpec.swift`.
-- The two stored reference images (`Tests/AppTests/References/`) were approved by Claude on
-  sight in step 1; the owner hasn't seen them yet.
+- The two stored reference images (`Tests/AppTests/References/`) are approved by the owner
+  (owner, 2026-12-06).
 - Step 2 opens with the epoch check: each published starting condition turned into the arbor
   angle it requires and compared through the gearing; the aim is a measured fit, not a perfect
   one (`docs/plan.md`, step 2).
