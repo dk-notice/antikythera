@@ -34,5 +34,8 @@ and the open ones are large and better linked than committed.
 | `V2025-ZOD.pdf` | V2025-ZOD | Voulgaris 2025, "Reconstructing the Antikythera Mechanism's central front dial parts – division and placement of the zodiac dial ring" (23 pp.) | arXiv; not redistributed | [arXiv:2505.08484](https://arxiv.org/abs/2505.08484) |
 | `SA2025.pdf` | SA2025 | Szigety & Arenas, "The Impact of Triangular-Toothed Gears on the Functionality of the Antikythera Mechanism" (19 pp.) | arXiv; not redistributed | [arXiv:2504.00327](https://arxiv.org/abs/2504.00327) |
 | `PAK2018.pdf` | PAK2018 | Pakzad et al. 2018, "Improved X-ray computed tomography reconstruction of the largest fragment of the Antikythera Mechanism", *PLOS ONE* (11 pp.) | CC BY 4.0 | doi:10.1371/journal.pone.0207430 |
+| `CET2012.pdf` | CET2012 | Carman, Thorndike & Evans 2012, "On the pin-and-slot device of the Antikythera Mechanism, with a new application to the superior planets", *JHA* 43(1) (24 pp.) | Author's copy, CC BY-NC-SA 2.5 AR per the repository; not redistributed | [CONICET Digital](https://ri.conicet.gov.ar/handle/11336/194736) |
+| `ASCE2014.pdf` | ASCE2014 | Anastasiou, Seiradakis, Carman & Efstathiou 2014, "The Antikythera Mechanism: the construction of the Metonic pointer and the back plate spirals", *JHA* 45(4) (26 pp.) | Author's copy in CONICET's open repository; not redistributed | [CONICET Digital](https://ri.conicet.gov.ar/handle/11336/33797) |
+| `C2017.pdf` | C2017 | Carman 2017, "The Final Date of the Antikythera Mechanism", *JHA* 48(3):312–323 | Author's copy in CONICET's open repository; not redistributed | [CONICET Digital](https://ri.conicet.gov.ar/handle/11336/72114) |
 
 On a new machine, download them from these links into `reference/papers/` under the names above.
