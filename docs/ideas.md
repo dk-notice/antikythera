@@ -22,8 +22,17 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 ## Look
 
 - **Ray tracing,** as in Lepine: bronze reflecting bronze, the stones' sparkle (Part 2).
-- **"As found":** the fragments' corroded green bronze, referenced from the NYU scans [NYU-FRAG]
-  (Part 2).
+- **Evidence view:** a switch that colors every part by how well it is attested: survives (the
+  30 gears of [F2021-SI Table S8]), forced by the evidence (the authors' "forced by the data":
+  Metonic, Saros and lunar-anomaly gearing), or hypothetical (planet trains, Dragon Hand,
+  Callippic gearing) [F2021-SI p.3]. Shows at a glance how much of the machine is reconstruction
+  (owner's idea, 2026-12-06; Part 2).
+- **Fragments in place:** the real fragments' scans (A, B, C, G-1, CC BY 4.0 [NYU-FRAG])
+  superimposed on the model where they belong, semi-transparent, aligned to their gears. Needs
+  each scan fitted into place; only those four fragments are scanned openly (owner's idea,
+  2026-12-06; Part 2, after the evidence view).
+- **Used patina:** slight darkening in recesses and wear on edges, as a working instrument would
+  have; a material setting on the plain bronze.
 - **The case and the Greek inscriptions:** front and back covers, month names, glyph letters,
   the Parapegma (Part 2).
 
@@ -40,3 +49,7 @@ Suggestions (from reviews, outside readers, earlier sessions) that were weighed 
 each with the reason, so they aren't raised again without a new one.
 
 ## Not wanted
+
+- **The whole reconstruction corroded "as found":** it would show something that never existed
+  and read as a green mess; the evidence view and the fragments in place tell the same story
+  honestly (owner, 2026-12-06).
