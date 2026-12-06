@@ -1,0 +1,301 @@
+# Antikythera Mechanism: project research brief
+
+Compiled 2026-12-06.
+
+Everything gathered before step 0 for building a real-time, date-driven Metal model of the Antikythera Mechanism the way [Lepine](https://github.com/dk-notice/lepine) models a watch movement. All gear counts for the recommended reconstruction are sourced and their ratios verified; the gaps left are drawing details and owner decisions. Sources are cited by short tags like \[F2021-SI\]; the full list with links and licences is to be added at the end of this page.
+
+## At a glance
+
+Build the Freeth et al. 2021 reconstruction \[F2021, F2021-SI\]: the only one whose every gear train is openly published. It has 69 gears: 30 survive, 5 more are reconstructed behind the main wheel, 34 in front of it.
+
+| Item | Value |
+| --- | --- |
+| Goal | Real-time Metal rendering of the whole mechanism, every part positioned from the input date through real gear ratios |
+| Reconstruction | Freeth et al. 2021 (front Cosmos) + Freeth et al. 2006/2008 back gearing, as the 2021 paper adopts |
+| Input | A date. Main drive wheel b1 = 1 turn per (mean) year; year = 365¼ days via the leap-day scheme \[F2021-SI p.53\] |
+| Outputs, front | Zodiac, Egyptian calendar, mean and true Sun, Moon position and phase, Mercury, Venus, Mars, Jupiter, Saturn rings, Dragon Hand (nodes), Date pointer |
+| Outputs, back | Metonic spiral (5 turns), Callippic, Olympiad, Saros spiral (4 turns), Exeligmos |
+| Platform | Mac (M4 Max); reuses Lepine's gear engine and Metal ray tracer. Linux/4090 not needed |
+| Licence of data | 2021 paper and SI: CC BY 4.0. Numbers are facts; don't copy figures or the CC BY-NC videos into the app |
+
+**Principles carried over from Lepine**
+
+- Every angle is a pure function of the date; nothing accumulates frame to frame.
+- Gear ratios as exact fractions. Several wheels turn a non-integer number of times per year, so angles need rational arithmetic, not floats stepped in time.
+- Tests check against published facts and the real sky, not the code's own constants.
+- Every number in code cites its source tag from this document.
+
+**A key difference from Lepine:** a watch is right by design; this machine was wrong in specific, published ways. The strongest tests prove the app is wrong in exactly those ways and no others (see Testing).
+
+## Owner decisions
+
+These are the owner's to make; none is settled by the evidence. Recommendations are marked, not presumed.
+
+| Decision | Options | Trade-off | Suggested |
+| --- | --- | --- | --- |
+| Time behaviour | Faithful (gears run continuously from the epoch) / Re-anchored to a chosen date / Both, switchable | Faithful shows the real machine's drift: by today about 10 days on the Metonic dial, and 2–19° of mean-motion drift on the planets (from the Tables S5–S6 rates over \~2,230 years), on top of their epicyclic errors. Re-anchored looks right for tonight's sky but hides the drift | Both, with faithful as the reference the tests use |
+| Calendar ring | 365 holes (as the 2021 model: movable Egyptian calendar, stepped back a day each leap year) / 354 (lunar calendar, later studies) / Switch | 365 is the model as published; 354 is better supported by hole counts since 2020 \[BTDR2020, WB2024\] but changes what the ring means | Switch, default 354, documented as a post-2021 correction |
+| Epoch | 205 BC / 178 BC | 205 BC is the majority view, reached independently twice \[F2014, CE2014, J2020\]; 178 BC is a minority preprint \[VVL2022\] | 205 BC |
+| Dragon Hand (nodes) | Include / Omit / Optional | No physical evidence; the authors call it an option \[F2021-SI p.9\] | Optional, off by default, labelled hypothetical |
+| Planets | 2021 rings / hide / alternatives later | All five front trains are reconstructions; Venus best supported (Fragment D) | 2021 rings, labelled hypothetical |
+| Planet calibration date | Any date | The original was calibrated to the sky on a chosen date, in whole-tooth steps \[FJ2012 §3.9\] | 205 BC epoch, so all outputs share one start |
+| Tooth quantization of calibration | Exact / Whole-tooth steps (360°/56 ≈ 6.4° on the 2021 superior planets) | Whole-tooth is how the original could be set; exact is cleaner | Whole-tooth, as a setting |
+| Test strictness | Two-sided (fail if too accurate too) / One-sided | Two-sided catches a hidden modern ephemeris; needs error bands, partly unsourced | Two-sided where bands are sourced |
+| Case size | 315 × 190 × 100 mm \[F2006\] / 34 × 18 × 9 cm (Wikipedia) | Both uncertain; cosmetic | A setting |
+
+## The mechanism
+
+A hand-cranked bronze box: a contrate input gear a1 turns the main drive wheel b1 once per year. Gearing behind b1 drives the back dials and the Moon; epicyclic gearing in front of b1 drives the Sun, planets and nodes. Only about a third survives, in 82 fragments; 27 of the 30 surviving gears are in Fragment A \[F2021-SI p.1–2\].
+
+**Front face (Cosmos display)** \[F2021-SI pp.5–10, 52–53\]
+
+- Outer rings: a zodiac scale (360°) and a movable Egyptian calendar scale (365 days in the 2021 model), with a Parapegma (star calendar) inscribed above and below.
+- Concentric output rings, inside out, in the "customary cosmological order": Moon, Mercury, Venus, Sun, Mars, Jupiter, Saturn. Planets are "little spheres" on rings; the Sun a golden sphere with a ray pointer; the Moon a \~6 mm half-black, half-silver phase sphere on a pointer \[BCI lines 15–25, via F2021-SI\].
+- Dragon Hand (hypothetical, double-ended) for the lunar nodes; Date pointer on an outermost date ring.
+- Nine nested coaxial output tubes on the central axis.
+- Structure in front of b1: four short pillars carry the Strap (gearing for mean Sun, nodes, Mercury, Venus between b1 and Strap, nine layers in 15.0 mm); four long pillars carry the Circular Plate (true Sun, Mars, Jupiter, Saturn, five layers in 9.7 mm).
+
+**Back face** \[F2006, F2008-SI\]
+
+- Upper: Metonic spiral, 5 turns, 235 month cells (19 years), with a Callippic subsidiary dial (76 years, hypothetical, no physical evidence) and an Olympiad dial (4 years, anticlockwise, sectors tilted \~8°).
+- Lower: Saros spiral, 4 turns, 223 month cells with eclipse glyphs (type, time, index letter), and an Exeligmos subsidiary dial (adds 8 h per Saros).
+- Each quarter-turn of the Saros pointer is one Full Moon Cycle, so its angle within a turn shows the Moon's apparent size at an eclipse \[F2008-SI §4.7\].
+
+**Evidence grades, in the authors' own words** \[F2021-SI p.3\]: Metonic, Saros and lunar-anomaly gearing are "forced by the data"; Callippic dial a strong conjecture; Venus "strongly indicated" by Fragment D; Mercury "very good"; Dragon Hand an option with no physical evidence.
+
+## Surviving gears
+
+All 30 surviving gears, measured on the 2005 X-ray CT. Teeth, pitch radius, thickness and module are the final 2021 values \[F2021-SI Table S8, p.24\]; the last two columns are the 2006 CT best fit and limits, i.e. how sure the count is \[F2006-SN Notes 3, p.13\]. Mean module 0.495; teeth are roughly triangular. Use each gear's own module: b1's is 0.578, not 0.5.
+
+| Gear | Teeth | Pitch r (mm) | Thick (mm) | Module | Meshes with | 2006 best fit | 2006 limits |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| a1 | 48 (contrate) | – | – | – | b1 | 48 | definite |
+| b1 | 223 | 64.4 | 2.7 | 0.578 | a1 | 223 | 223/224 |
+| b2 | 64 | 15.3 | 2.3 | 0.479 | c1, l1 | 64 | 64–66 |
+| b3 | 32 | 8.7 | 1.3 | 0.546 | e1 | 32 | definite |
+| c1 | 38 | 9.8 | 1.5 | 0.517 | b2 | 38 | 38/39 |
+| c2 | 48 | 10.7 | 1.3 | 0.447 | d1 | 47/48 | 47–49 |
+| d1 | 24 | 5.4 | 2.4 | 0.452 | c2 | 24 | definite |
+| d2 | 127 | 31.2 | 1.3 | 0.491 | e2 | 127 | definite |
+| e1 | 32 | 9.2 | 1.3 | 0.572 | b3 | 32 | definite |
+| e2 | 32 | 7.4 | 1.0 | 0.465 | d2 | 32 | definite |
+| e3 | 223 | 51.9 | 1.4 | 0.466 | (m3) | 220–225 | 217–235 |
+| e4 | 188 | 49.5 | 1.5 | 0.526 | f1 | 187–191 | 180–192 |
+| e5 | 50 | 12.6 | 0.5 | 0.505 | k1 | 52 | 50–52 |
+| e6 | 50 | 13.4 | 0.6 | 0.536 | k2 | 50 | 49/50 |
+| f1 | 53 | 13.2 | 1.3 | 0.499 | e4 | 53 | 53/54 |
+| f2 | 30 | 7.8 | 1.2 | 0.522 | g1 | 30 | definite |
+| g1 | 54 | 13.9 | 1.5 | 0.513 | f2 | 54 | 54–56 |
+| g2 | 20 | 4.5 | 1.6 | 0.451 | h1 | 20 | definite |
+| h1 | 60 | 13.4 | 1.0 | 0.445 | g2 | 60–64 | 60–64 |
+| h2 | 15 | 3.4 | 1.4 | 0.454 | i1 | 15 | definite |
+| i1 | 60 | 12.9 | 1.2 | 0.429 | h2 | 60 | 59–62 |
+| k1 | 50 | 13.0 | 0.6 | 0.519 | e5 | 49/50 | 48–51 |
+| k2 | 50 | 13.5 | 0.5 | 0.541 | e6 | 50 | 48–52 |
+| l1 | 38 | 8.6 | 1.5 | 0.455 | b2 | 38 | definite |
+| l2 | 53 | 12.9 | 1.5 | 0.487 | m1 | 53 | definite |
+| m1 | 96 | 24.1 | 2.0 | 0.503 | l2 | 96/97 | 96–99 |
+| m2 | 15 | 3.9 | 1.8 | 0.514 | (n1) | 15 | definite |
+| o1 | 60 | 12.5 | 1.1 | 0.417 | (n3) | 60 | 57–61 |
+| q1 | 20 (contrate) | – | – | – | – | 20 | definite |
+| r1 | 63 | 16.4 | 1.6 | 0.521 | (Venus idler 26) | 63 | definite |
+
+Meshing partners in brackets are hypothetical gears. Tip and root radii are also in Table S8 (e.g. b1 65.0 / 63.8 mm). r1 is the Fragment D gear; 61 of its teeth survive, which fixes 63 \[FJ2012 p.\~38; F2021-SI p.35\]. Where 2006 and 2021 differ (e5: best fit 52 in 2006, 50 in 2021), the 2021 count is the one the model uses.
+
+## Gear trains
+
+Notation \[F2021-SI §4.1\]: fixed gear first; "\~" meshes; "+" same arbor; "⊕" pin-and-slot or pin-and-follower. Convention: rotation clockwise as seen from the front is positive. Laws used throughout: meshing gears g1, g2 satisfy g1·ω(g1) + g2·ω(g2) = 0; on an epicyclic table S, ω(g) = ω(g|S) + ω(S). Every ratio below was recomputed exactly with fractions in this research.
+
+### Back trains and the Moon (rates in turns per year, b1 = 1)
+
+| Output | Train | Rate | What it means |
+| --- | --- | --- | --- |
+| Moon, sidereal | b2 64 \~ c1 38; c2 48 \~ d1 24; d2 127 \~ e2 32 | 254/19 | 254 sidereal months in 19 years |
+| Lunar anomaly | on e3/e4 table: e5 50 \~ k1 50 ⊕ k2 50 \~ e6 50; then e1 32 \~ b3 32 to the front | variable | Pin-and-slot on axes about 1.1 mm apart \[F2006\]; models the Moon's varying speed |
+| Metonic (axis n) | b2 64 \~ l1 38; l2 53 \~ m1 96; m2 15 \~ n1 53\* | 5/19 | 5 spiral turns per 19 years |
+| Olympiad | Metonic, then n3 57\* \~ o1 60 | 1/4 | 4-year dial, anticlockwise \[F2008-SI §3.6\] |
+| Callippic | Metonic, then n2 15\* \~ p1 60\* + p2 12\* \~ 60\* | 1/76 | 76-year dial (hypothetical) |
+| Saros (axis g) | … m1 arbor m3 27\* \~ e3 223; e4 188 \~ f1 53; f2 30 \~ g1 54 | 940/4237 | 4 turns per 223 synodic months, exactly |
+| Exeligmos (axis i) | Saros, then g2 20 \~ h1 60; h2 15 \~ i1 60 | 235/12711 | Exactly 1/12 of the Saros rate |
+
+\* hypothetical gears, from the 2008 revised gearing diagram \[F2008-SI Fig.14, p.25\]; n1/n2/p1/p2 were Wright's proposals \[F2006-SN Notes 3\]. Moon phase: a two-gear differential subtracting the Sun from the Moon, with input b0 20\* from the mean Sun \[F2021-SI §6.2.4; disputed, see Disputes\].
+
+### Front trains (2021 Cosmos) \[F2021-SI Figs. S21, S23, pp.48, 51\]
+
+| Output | Train | Mult. | Period relation (synodic cycles, years) | Mounted |
+| --- | --- | --- | --- | --- |
+| Mean Sun | bar and tube on Spoke D block | – | 1 | b1 |
+| Nodes (Dragon Hand) | 49 \~ 62 + 64 \~ 48 | ×32 | output −5/93 turns/yr (18.6 yr) | b1, Spoke B bearing at 27.0 mm |
+| Mercury | 51 \~ 72 + 89 \~ 40 \~ 20 ⊕ follower | ×3 | (1513, 480) | b1, Spoke A flat at 31.6 mm |
+| Venus | 51 \~ 44 + 34 \~ 26 \~ 63 ⊕ follower | ×6 | (289, 462), read on the Front Cover Inscription | b1, Spoke C; 63 = Fragment D gear r1 |
+| True Sun | 56 \~ 52 \~ 56 ⊕ follower | ×56 | (1, 1) | Circular Plate |
+| Mars | 56 \~ 64 + 38 \~ 40 \~ 71 ⊕ 80 \~ 80 | ×16 | (133, 284), Babylonian ACT 500 | Circular Plate |
+| Jupiter | 56 \~ 64 + 45 \~ 40 \~ 43 ⊕ 65 \~ 65 | ×8 | (315, 344) | Circular Plate |
+| Saturn | 56 \~ 52 + 61 \~ 40 \~ 68 ⊕ 86 \~ 86 | ×8 | (427, 442), read on the Front Cover Inscription | Circular Plate |
+
+Checks: 51·89/(72·20) = 1513/480; 51·34/(44·63) = 289/462; 1 − 49·64/(62·48) = −5/93; 56·38/(64·71) = 133/284; 56·45/(64·43) = 315/344; 56·61/(52·68) = 427/442. Shared gears: 51 (Mercury, Venus), 52 (true Sun, Saturn), 64 (Mars, Jupiter); one fixed 56 drives all Circular Plate trains. The 40s and the 26 are idlers sized for geometry. Inferior planets use direct mechanisms with a pin and slotted follower; superior planets use indirect 7-gear mechanisms (pin-and-slot between eccentric gears, then an equal output gear) \[F2021-SI §4.2–4.3\]. For Jupiter, (315, 344) is the authors' choice among three candidates with a factor 7 \[F2021-SI p.22\].
+
+### Pin geometry of the planet mechanisms \[F2021-SI Table S9, p.30\]
+
+| Planet | Distance from Sun (AU) | i (centre to epicycle) or o (pin-to-slot offset), mm | Pin distance d, mm |
+| --- | --- | --- | --- |
+| Mercury | 0.39 | i = 36.0 | 14.04 |
+| Venus | 0.72 | i = 27.8 | 20.01 |
+| Mars | 1.52 | o = 6.58 | 10.00 |
+| Jupiter | 5.20 | o = 1.58 | 8.22 |
+| Saturn | 9.58 | o = 1.50 | 14.37 |
+
+Rule: inferior d = p × i; superior d = p × o. Computed from modern distances; could equally come from ancient epicycle sizes.
+
+## Epoch and calibration
+
+Gear ratios fix rates; these fix starting angles. Back dials and the Moon have published starting points; the planets have a published calibration procedure rather than numbers.
+
+| Output | Starting condition | Source |
+| --- | --- | --- |
+| Saros dial | Month 1 starts at first crescent; first full moon FM1 = −204 May 12 (205 BC). Descending node point at 66 eclipse-year units after dial start | \[F2014\] |
+| Lunar anomaly | Lunar apogee at FM1 | \[F2014\] |
+| Sun (for eclipse times) | Mean Sun at FM1 = 46.53° in the model (46.75° by ephemeris); solar anomaly parameter 346 days before FM1 | \[F2014\] |
+| Synchronizing eclipses | Total lunar −207 Feb 16 19:14 UT; partial solar −206 Jul 17 15:50 UT; location Epirus, UT+1.3 h. Model errors −16 min and +5 min | \[F2014\] |
+| Metonic / Olympiad | Both pointers straight down at the start of Metonic year 1 (hypothesis) | \[F2008-SI p.24\] |
+| Calendar epoch | Conjunction of 23 Aug 205 BC starts Corinthian year 205/204; Olympiad year 1 = 204/203 | \[I2017, J2020\] via research notes |
+| Metonic months | Phoinikaios, Kraneios, Lanotropios, Machaneus, Dodekateus, Eukleios, Artemisios, Psydreus, Gameilios, Agrianios, Panamos, Apellaios; month IV repeated in years 1, 3, 6, 9, 11, 14, 17 (235 months). Months start at first crescent | \[F2008-SI; J2017\] |
+| Callippic | 27,759 days = 4 × 6,940 − 1; lost day handled by the leap-day scheme | \[F2021-SI p.53; F2008-SI\] |
+| Planets | Procedure: set each pin gear to the planet's phase on a calibration date, then the pointer to its observed longitude. Settable only in whole-tooth steps of the fixed gear | \[FJ2012 §3.9\] |
+
+For the app: take the planets' longitudes on the chosen calibration date from JPL Horizons (DE441) and solve each mechanism's pin phase; optionally round to whole teeth (360°/56 ≈ 6.4° for the 2021 superior planets; 360°/51 for Mercury and Venus). Record the date and method as a decision, since the original values are unknown. Mechanisms were designed with outputs aligned to b1's four spokes to make calibration easier \[F2021-SI §6.2.5\].
+
+## Eclipse prediction
+
+The Saros dial's glyphs can be generated by a published integer rule (the Eclipse Year Model, EYM) rather than copied from a table \[F2014\]. It reproduces all surviving glyphs and index letters: 51 glyphs carrying 38 lunar and 28 solar predictions, in the Babylonian 8-7-8-7-8 pattern.
+
+1. Divide each lunar month into 38 eclipse-year units (EYu, about 0.78 days); one eclipse year = 446 EYu; node points are 223 EYu apart.
+2. Position of the nth full moon: 38(n−1) + 17 (mod 446); nth new moon: 38(n−1) + 36 (mod 446), in EYu from the eclipse-year start. Months start at first crescent, 2 EYu after new moon.
+3. Node points at 66 EYu (descending) and 66 + 223 = 289 EYu after the dial start.
+4. Lunar glyph if a full moon is within 20 EYu of a node point. Solar glyph if a new moon is within 20 EYu of a node point when north of the node, or within 7 EYu when south.
+5. Consecutive-month rule: no second lunar prediction in the month after one.
+
+Glyph contents: S (Moon) or H (Sun), the hour (from sunrise or sunset), H\\M = "of the day" for a lunar eclipse in daytime, N\\Y = "of the night" for a solar eclipse at night, and an index letter pointing to inscriptions describing colour, magnitude and direction. Predictions are eclipse possibilities, not observable eclipses.
+
+**Glyph times** are a separate, second model (the ZigZag Model) that matches inscribed times to 1.7 h rms (lunar 1.4 h, solar 1.9 h) \[F2014\]. The readable times in \[F2008-SI Figs. 21–22\] (12 lunar, 10 solar) are provisional: \[F2014\] revised several readings in its supporting information (Note S4, Table S3), which has not been retrieved. The Exeligmos dial adds 8 hours per Saros cycle, because a Saros is about 6585⅓ days.
+
+## Testing
+
+Four layers, from cheapest to strongest. Tolerances come from the mechanism's known errors, because the reference data is far more accurate than the machine.
+
+1. **Ratio facts.** Each train's exact fraction equals its published period relation (tables in Gear trains). No floating point.
+2. **Cycle closure.** Saros pointer returns after 223 months; Exeligmos advances a third per Saros; Metonic months run in order with month IV repeated in years 1, 3, 6, 9, 11, 14, 17; Callippic period 27,759 days.
+3. **Known errors against the sky.** Compare day by day with JPL Horizons (DE441) over 205–150 BC. Assert the residuals have the expected signature and fail if the model is too accurate as well as too inaccurate, which catches a modern ephemeris slipped in by mistake.
+4. **Eclipses.** Every generated glyph matches a NASA catalog eclipse within ±1 day (penumbral lunar matches flagged); the two synchronizing eclipses as regression cases; glyph times within about 2.5 h rms once the 2014 readings are in hand.
+
+**Reference data** \[JPL; NASA-EC; ESP\]
+
+| Source | Use | Notes |
+| --- | --- | --- |
+| JPL Horizons, DE441 | Sun, Moon, planet positions for any date | Covers −13,200 to +17,191; use barycenters for planets. Dates before 1582 are Julian; 205 BC = astronomical year −204 |
+| NASA Five Millennium Canon (Espenak & Meeus) | Eclipse dates, times, types | One HTML table per century; built on VSOP87/ELP-2000/82 |
+| ΔT (TT − UT) | Converting to local clock times | About 3.55 h at 200 BC, uncertainty about 5 min (computed from NASA's polynomial) |
+
+**The mechanism's built-in errors** (computed against modern mean values in this research; treat as expected signatures, verify before hard-coding)
+
+| Cycle | Error |
+| --- | --- |
+| Metonic (235 months vs 19 years) | 2.08 h per cycle |
+| Saros remainder | 7.7 h, hence the Exeligmos's 8 h shift |
+| Saros vs 242 draconic months | 0.87 h (about 0.48° node slip per Saros) |
+| Saros vs 239 anomalistic months | 5.2 h (about 2.8° per Saros) |
+| Callippic (27,759 days) | +5.9 h vs 940 months; +14.3 h vs 76 years |
+| Eclipse times | rms 1.7 h vs modern \[F2014\]; Jones gives σ = 1.85 h, growing \~0.24 h per Saros \[J2020\] |
+| Planets, from period relations | Drift per year \[F2021-SI Tables S5–S6\]: Mercury −0.0050°, Venus +0.0086°, Mars −0.0044°, Jupiter +0.0008°, Saturn +0.0042° (0.1–0.9° per century). These replace an earlier unsourced estimate of 0.5–1.6° |
+| Planets, from epicyclic theory itself | Large: Mars can be wrong by up to 38° within two years \[F2021-SI p.12, citing Freeth 2002\] |
+| Moon | Pin-and-slot omits evection (\~1.3°) and variation (\~0.7°); expect a 2–3° residual with a \~31.8-day pattern |
+
+The period-relation errors per synodic cycle and per year are tabulated for every candidate relation in \[F2021-SI Tables S5–S6\], which are the sourced values to use for the planet drift tests.
+
+## Dimensions and rendering references
+
+**Measured and modelled dimensions**
+
+| Item | Value | Source |
+| --- | --- | --- |
+| Case | 315 × 190 × 100 mm (uncertain); width estimated 184 mm from inscriptions | \[F2006\]; \[FJ2012\] |
+| b1 | tip radius 65.0 mm, pitch radius 64.4 mm, 223 teeth, 2.7 mm thick, four dovetailed spokes | \[F2021-SI S8\] |
+| Gear thickness | 1.0–2.7 mm, average 1.3–1.4 mm; gears packed face to face (five layers in \~8 mm in Fragment A) | \[F2021-SI §5.5.2; FJ2012\] |
+| Tooth form | Roughly equilateral triangles, pitch \~1.6 mm (module \~0.5); dividing visibly uneven on some gears | \[F2006; FJ2012\] |
+| Pillars on b1 | Long 32.0 mm (27.5 to shoulder), four, at 90° on the rim; short 20.4 mm (16.2 to shoulder), four, near Spokes B and D | \[F2021-SI §6.2.2\] |
+| Plates | Strap \~1.6 mm, inclined 11° to the spokes; Circular Plate \~2.0 mm; b1 central disk 1.2 mm | \[F2021-SI pp.37, 46\] |
+| Layer spaces | b1 to Strap 15.0 mm (nine layers); Strap to Circular Plate 9.7 mm (five layers) | \[F2021-SI p.46\] |
+| Spoke features | A: flat 10.5 × 10.3 mm at 31.6 mm, countersink at 41.4 mm; B: hole at 27.0 mm; C: hole at 25.6 mm, raised flat at 46.2 mm; D: pierced block at 31.8 mm | \[F2021-SI Fig. S12\] |
+| Fragment D | Gear r1 radii 15.9/16.9 mm, 1.5 mm; riveted disk radius 21.5 mm, 1.0 mm; D-plate 25.3 mm wide, 1.0 mm | \[F2021-SI p.37\] |
+| Moon phase sphere | About 6 mm diameter | \[F2021-SI p.9\] |
+| Front Cover plate | 128.8 mm square (proposed), framed by a 38.3 mm moulding (Fragment 3) | \[F2021-SI p.12\] |
+| Pointers (2012 model) | 68.7 × 2.0 × 1.2 mm; surviving Saros pointer fragment 55.0 × 4.2 × 2.2 mm | \[FJ2012\] |
+| Olympiad gearing | o1 pitch radius 12.5 mm; axes n to o 24.4 mm apart | \[F2008-SI §3.6\] |
+| Inscriptions | Letters 1.2–2.7 mm high | \[FJ2012\] |
+
+**Look and materials**
+
+- Bronze throughout, gears and plates; pinned and riveted, with solder for some plates and spacers \[F2021-SI §5.5\].
+- Planet markers in the 2021 model are polished cabochon stones, following an ancient astrologer's board: Sun gold, Moon silver, Saturn obsidian, Mars reddish onyx, Venus lapis lazuli veined with gold, Mercury turquoise, Jupiter a whitish crystal-like stone \[F2021-SI §2.3.2\]. Small stones mark oppositions on the superior planet rings.
+- Two looks worth offering: the reconstruction as new (polished bronze, stones) and the fragments as found (corroded, green). For the second, the fragment scans below are the reference.
+
+**3D scans and models**
+
+| Item | Licence | Use |
+| --- | --- | --- |
+| Fragments A, B, C, G-1, photogrammetry OBJ (A. Jones, NYU Faculty Digital Archive) | CC BY 4.0 | Visual and scale reference for the "as found" look |
+| Fragment A surface model from CT (A. Pakzad, Sketchfab) | CC BY 4.0 | Same |
+| Fragment A corrected CT volume, 54 µm (Harvard Dataverse doi:10.7910/DVN/UCXZWU) | Dataset licence not confirmed | Measuring arbor positions on the back |
+| 2005 PTM surface images, 82 fragments (NYU) | No item licence shown | Reading the back dials' spiral geometry |
+| Shambaugh SolidWorks CAD (2014) | CC BY-NC-SA 4.0 | Cross-check only: follows 2006/2012 not 2021, has errors (k2 drawn 52), involute teeth |
+| Spinellis emulator (Squeak EToys) | MIT | Cross-check of the 2006/2008 back gearing |
+
+No openly licensed model of the 2021 reconstruction exists, so the app should generate its own geometry from the numbers here.
+
+## Disputes and alternative reconstructions
+
+Broadly agreed: the back gearing (Metonic, Saros and their subsidiaries), the Sun–Moon gearing with the lunar pin-and-slot, a 205 BC epoch, and that the planets were shown somehow. Everything else below is open.
+
+| Topic | Positions | Status |
+| --- | --- | --- |
+| Planet display | None (Price 1974; Voulgaris et al. 2026); coaxial pointers on epicyclic trains (Wright 2002); pin-and-slot units on b1 (Carman, Evans & Thorndike 2012; Freeth & Jones 2012); rings with compound trains (Freeth et al. 2021) | Open. 2021 is the only full gear table; Wright's per-planet counts are paywalled |
+| Calendar ring | 365 (2021 model, movable for leap years); 354 lunar (Budiselic et al. 2020, 347–367 range); 355.24 or 354.08 holes, 360 strongly disfavoured, 365 not plausible (Woan & Bayley 2024) | Shifted to 354 since 2020 |
+| Zodiac scale | Deliberately non-uniform to show solar anomaly (Evans, Carman & Thorndike 2010; Carman & Evans 2019) vs accidental unevenness (Freeth 2021) | Open; 2021 rejects non-uniform |
+| Moon phase | Two-gear differential, crown gear reversed (Wright 2006; Freeth 2021) vs four-gear with tiny pin-and-slot (Carman & Di Cocco 2016) | Open; effect barely visible |
+| Nodes | Dragon Hand on −5/93 train (Freeth 2021, no evidence) vs Draconic gearing on Fragment D / r1 (Voulgaris et al.) | Open |
+| Epoch | 205 BC (Freeth 2014; Carman & Evans 2014; Jones 2020) vs 22/23 Dec 178 BC (Voulgaris et al. preprint 2022) | 205 BC majority |
+| Saros gear | 222 (Price/Karakalos) vs 223 (Wright, then all later work) | 223 settled |
+| Mechanical reliability | Triangular teeth alone cause negligible error, but with Edmunds' error estimates jamming becomes likely (Szigety & Arenas 2025 preprint, called speculative) | Interesting, not needed |
+
+If the app ever offers switchable reconstructions, the calibre design can hold them: shared back gearing, different front modules. The blocker is data, not code: only the 2021 front has a complete open gear table.
+
+## Pitfalls for the code
+
+- **"q1" means two different gears.** In \[F2006-SN\] and \[F2021-SI Table S8\], q1 is a real, surviving 20-tooth contrate gear. The 2008 gearing diagram \[F2008-SI Fig.14\] labels the hypothetical 60-tooth Callippic output gear "q1" too. Give the Callippic gear its own name.
+- **Mercury's last gear is 20, not 24.** The caption of \[F2021-SI Fig. S22(e)\] says "40 \~ 24 for Mercury"; Fig. S21, the main text and the arithmetic require 20 (with 24 the ratio would be 1513/576).
+- **Gear names changed over time.** Price, Wright and Freeth labels differ; the table in \[F2006-SN Notes 3\] maps them side by side. 2008 relabelled the "Callippic" dial as the Olympiad dial and placed a new Callippic dial beside it. Use the 2021 labels and keep a mapping table.
+- **Non-integer turns.** Several outputs turn a fractional number of times per year (Saros 940/4237, Exeligmos 235/12711, Mercury's 1513/480 relation). Lepine's whole-beats-per-turn precondition will not hold; use exact fractions with a common time unit (days, with the 365¼-day year).
+- **Sign conventions.** Clockwise seen from the front is positive \[F2021-SI §4.1.2\]. Back dials are seen from the back, so the Metonic pointer's −5/19 is clockwise on the back \[F2008-SI p.22\]; the Olympiad dial turns anticlockwise on purpose.
+- **Uniform module is wrong.** Assuming module 0.5 makes b1 too small (111.5 mm vs \~129 mm). Use the per-gear modules in Table S8; for hypothetical gears, the authors pick modules to make axes coincide (e.g. nodes train 0.482/0.478, Venus 0.53/0.54) \[F2021-SI pp.25, 36\].
+- **Loose meshing.** Triangular teeth need extra centre distance beyond (z1·m1 + z2·m2)/2 or the gears bind \[F2021-SI §4.1.1\]. Matters for geometry, not kinematics.
+- **Dates.** Before 1582, Horizons and NASA eclipse tables use the Julian calendar; 205 BC is astronomical year −204. Ancient months start at first crescent, not conjunction.
+- **Two calendars on one machine.** The Egyptian calendar ring (365 days, movable) and the Metonic lunisolar calendar (235 months) are separate systems; don't derive one from the other.
+- **Wikipedia disagrees with the papers** in places (e.g. labelling Fragment D's gear, the Olympiad pointer direction, case size). Prefer the primary sources tagged here.
+
+## What is still missing
+
+Nothing below blocks the core: the gear engine, ratios, calibration and astronomy tests can be built from what is here. The gaps affect drawing fidelity and one set of test values.
+
+| Gap | Affects | Where it could come from |
+| --- | --- | --- |
+| Back-plate arbor positions (x, y) | Drawing the back gearing; not the kinematics | Meshing pairs fix centre distances (sums of pitch radii); angles must be measured from \[F2006\] gearing figures, the CT volume (Harvard Dataverse) or the fragment scans, or chosen and documented. One published distance: axes n–o 24.4 mm |
+| Dial dimensions: zodiac, calendar and planet ring radii; spiral pitch and cell spacing of the Metonic and Saros dials; subsidiary dial sizes and positions | Drawing the dials | Measure from Fragment C (front) and the PTM images of the back (Fragments A, B, E, F), scaled by known gears |
+| Freeth 2014 supporting information (Tables S1–S6, Note S4) | Index-letter tables and revised glyph-time readings for the eclipse tests | Open access on PLOS ONE, same page as the main article |
+| Planet calibration values | Starting phases of the five planets | Not published as numbers; becomes an owner decision using the procedure in Epoch and calibration |
+| Other reconstructions' tooth counts (Wright; Freeth & Jones 2012 front; Voulgaris Draconic gearing) | Only if alternatives are wanted | Wright's papers (paywalled: Antiquarian Horology 2003–07, Almagest 2013); \[FJ2012\] (have) for the 2012 front |
+| Licence of the Harvard Dataverse CT dataset | Only if the CT volume is used directly | The dataset's page |
+| Hypothetical back gears' modules | Exact drawing of n1–n3, p1–p2, m3, the Callippic gear | Choose modules that close each centre distance, as the 2021 authors do for theirs |
+
+## Sources
+
+The source list (tags, links, licences) is not yet copied here.
