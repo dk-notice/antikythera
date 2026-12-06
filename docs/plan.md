@@ -67,8 +67,11 @@ Metonic 235 months, Callippic 27,759 days).
 
 The lunar anomaly's pin-and-slot, the Moon's longitude and phase, and every back dial's reading
 by name: Metonic year, month (by name) and cell, Callippic, Olympiad year and games, Saros cell,
-Exeligmos sector. Tested: the Metonic calendar closes after 235 months with month IV repeated in
-the published years.
+Exeligmos sector. The pin-and-slot's geometry is F2006's (axes 1.1 mm apart, pin 9.6 mm out); the
+Moon starts opposite the mean Sun at FM1, a full moon at apogee; the Moon's phase is the 2021
+two-gear one, Moon minus mean Sun (the Carman & Di Cocco setting waits for step 6) (owner,
+2026-12-06). Tested: the Metonic calendar closes after 235 months with month IV repeated in the
+published years, and every month name surviving on the dial falls in its cell [J2020 Table 3].
 
 ### 3 — Layout of both faces
 
