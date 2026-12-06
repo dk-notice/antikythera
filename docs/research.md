@@ -323,7 +323,7 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 | J2020 | Jones, "The Epoch Dates of the Antikythera Mechanism (With an Appendix on its Authenticity)", [*ISAW Papers* 17](https://dlib.nyu.edu/awdl/isaw/isaw-papers/17) (2020) | Yes | Confirms 205 BC; time error σ 1.85 h, +0.24 h per Saros |
 | J2017 | Jones, *A Portable Cosmos: Revealing the Antikythera Mechanism, Scientific Wonder of the Ancient World*, Oxford University Press (2017) | Yes | General reference; Metonic calendar |
 | I2017 | Iversen, "The Calendar on the Antikythera Mechanism and the Corinthian Family of Calendars", *Hesperia* 86(1):129–203 (2017) | Yes | Calendar epoch 23 Aug 205 BC |
-| BTDR2020 | Budiselic, Thoeni, Dubno & Ramsey, "The Antikythera Mechanism – Evidence of a Lunar Calendar", parts 1 and 2, *Horological Journal* (digital December 2020, print March 2021) | – | Calendar ring \~354 holes (347–367) |
+| BTDR2020 | Budiselic, Thoeni, Dubno & Ramsey, "The Antikythera Mechanism – Evidence of a Lunar Calendar", parts 1 and 2, *Horological Journal* (digital December 2020, print March 2021) | Yes | Calendar ring \~354 holes (347–367) |
 | WB2024 | Woan & Bayley, "An improved calendar ring hole-count for the Antikythera mechanism", *Horological Journal* (27 June 2024); [arXiv:2403.00040](https://arxiv.org/abs/2403.00040) | Yes | 355.24 or 354.08 holes; 365 not plausible |
 | VVL2022 | Voulgaris, Mouratidis & Vossinakis, "The Initial Calibration Date of the Antikythera Mechanism after the Saros spiral mechanical Apokatastasis", [arXiv:2203.15045](https://arxiv.org/abs/2203.15045) (later published in *Almagest*) | Yes | Alternative 178 BC start |
 | V2026 | Voulgaris et al., *Heritage* (28 Feb 2026) | – | No-planets reconstruction; critique of the Dragon Hand |
@@ -355,11 +355,7 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 
 ### Papers still wanted
 
-None blocks a step. In order of use:
-
-| Tag | Paper | Would help with |
-|---|---|---|
-| BTDR2020 | Budiselic, C., Thoeni, A., Dubno, M. & Ramsey, A. T. "The Antikythera Mechanism – Evidence of a Lunar Calendar," parts 1 and 2. *Horological Journal* (2020/2021). In the British Horological Institute's members-only digital archive; not found elsewhere | The 354-hole setting; WB2024, in hand, already gives the count |
+None: every source in this list that the plan uses is in hand.
 
 ### Research notes behind this brief
 
