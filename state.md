@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-06 (step 0 done, decisions and papers settled; step 1 is next)
+Updated: 2026-12-06 (step 1 done: b1 turning with the date; step 2 is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,13 +21,17 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Step 0 is done; step 1
-  (skeleton) is next: start it with `/next-step`.
-- The package exists with four placeholder modules and `ArchitectureTests`; there is no app code
-  yet. Lepine (`dk-notice/lepine`, checked out beside this project) is the source to copy and
-  adapt from: renderer, studio light, orbit camera, `scripts/make-app.sh`, reference-image tests.
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–1 are done;
+  step 2 (the gear engine, opening with the epoch check) is next: start it with `/next-step`.
+- What exists: b1 alone, turning with the date, in a window, from `--render` and `--readout`,
+  and over the control channel (`docs/features/`). Lepine (`dk-notice/lepine`, beside this
+  project) is still the source for anything more of its renderer (ray tracing in Part 2);
   Foldscape (`dk-notice/foldscape`) is the model for video export (`MovieWriter.swift`, its
   `docs/features/timeline-and-video.md`).
+- Placeholders that step 2 replaces: the epoch taken at 0h UT, and b1's angle there taken as 0
+  (spokes as Fragment A shows them). Both are marked in `Epoch.swift` and `GearSpec.swift`.
+- The two stored reference images (`Tests/AppTests/References/`) were approved by Claude on
+  sight in step 1; the owner hasn't seen them yet.
 - Step 2 opens with the epoch check: each published starting condition turned into the arbor
   angle it requires and compared through the gearing; the aim is a measured fit, not a perfect
   one (`docs/plan.md`, step 2).
@@ -92,10 +96,18 @@ Only what a step in any area must respect, one line each, with who decided and w
   - Arbor and dial positions: measured where the evidence is clear, chosen where not, each marked
     (step 3).
   - Plates: each can be shown or hidden, to see the gearing.
+- Agreed with the step-1 proposal (owner, 2026-12-06): calendar conversion lives in step 1;
+  only Lepine's plain studio-lit drawing is adapted (ray tracing, ambient occlusion and depth of
+  field wait for Part 2); no keyboard date controls before step 8.
 
 ### Rules a step in any area can break
 
 - Module boundaries and "Mechanism never reads the clock": `ArchitectureTests`.
+- Every window action is a `ControlCommand` run by `Viewer.perform` (dragging and zooming send
+  `camera`); a new control goes the same way, so the control channel can check it
+  (`ControlChannelTests`).
+- Published numbers about a gear (teeth, radii, spokes, bearings) go in Mechanism's `GearSpec`;
+  Geometry holds only chosen proportions (`SpokeLayout`).
 
 ### Owner decided: ask before changing
 
@@ -112,7 +124,7 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 
 ## Known limits
 
-- No app yet: step 1 builds it.
+- Only b1 is drawn; the window's date changes only through the control channel until step 8.
 
 ## Workflow changes to upstream
 

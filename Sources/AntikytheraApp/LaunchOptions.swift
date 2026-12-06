@@ -1,0 +1,104 @@
+import Foundation
+import Mechanism
+
+/// What the command line asks for:
+///
+///     Antikythera [--date <date>] [--view front|back] [--control [<socket path>]]
+///         opens the window; --control also listens for commands (`ControlChannel`)
+///     Antikythera --render <file.png> [--date <date>] [--view front|back] [--size <w>x<h>]
+///         draws one frame without a window and saves it
+///     Antikythera --readout [--date <date>]
+///         prints the moment and every dial's reading
+///
+/// Dates are UT, Julian calendar before 15 October 1582: `-204-05-12`, `2026-12-06T18:30`.
+/// Without `--date`, now.
+struct LaunchOptions: Equatable {
+    enum Action: Equatable {
+        case window(controlPath: String?)
+        case render(path: String, width: Int, height: Int)
+        case readout
+    }
+
+    var action = Action.window(controlPath: nil)
+    /// Nil: now, read from the clock when the action runs.
+    var date: CalendarDate?
+    var view = OrbitCamera.View.front
+
+    static let usage = """
+        usage: Antikythera [--date <date>] [--view front|back] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back] [--size <width>x<height>]
+               Antikythera --readout [--date <date>]
+        dates are UT, Julian calendar before 1582-10-15: -204-05-12, 2026-12-06T18:30
+        """
+
+    /// The options, or why they can't be used.
+    static func parse(_ arguments: [String]) -> Result<LaunchOptions, CommandError> {
+        var options = LaunchOptions()
+        var render: String?
+        var size = AntikytheraApp.defaultSize
+        var readout = false
+        var control: String??
+        var rest = arguments[...]
+        while let argument = rest.popFirst() {
+            switch argument {
+            case "--render":
+                guard let path = rest.popFirst(), !path.hasPrefix("--") else {
+                    return .failure(CommandError("--render needs a file name"))
+                }
+                render = path
+            case "--readout":
+                readout = true
+            case "--control":
+                if let path = rest.first, !path.hasPrefix("--") {
+                    rest.removeFirst()
+                    control = .some(path)
+                } else {
+                    control = .some(nil)
+                }
+            case "--date":
+                guard let text = rest.popFirst(), let date = CalendarDate(text) else {
+                    return .failure(CommandError("--date needs a date such as -204-05-12 or 2026-12-06T18:30"))
+                }
+                options.date = date
+            case "--view":
+                guard let text = rest.popFirst(), let view = OrbitCamera.View(rawValue: text) else {
+                    return .failure(CommandError("--view needs front or back"))
+                }
+                options.view = view
+            case "--size":
+                let parts = rest.popFirst()?.split(separator: "x") ?? []
+                guard parts.count == 2, let w = Int(parts[0]), let h = Int(parts[1]),
+                      (1...16_384).contains(w), (1...16_384).contains(h) else {
+                    return .failure(CommandError("--size needs <width>x<height>, each 1 to 16384"))
+                }
+                size = (w, h)
+            default:
+                return .failure(CommandError("unknown option \(argument)"))
+            }
+        }
+        // Options the action wouldn't use are refused, not ignored, so none seems to take effect.
+        if render == nil && arguments.contains("--size") {
+            return .failure(CommandError("--size is for --render only"))
+        }
+        if readout && arguments.contains("--view") {
+            return .failure(CommandError("--readout has no view"))
+        }
+        let actions = [render != nil, readout, control != nil].filter { $0 }.count
+        guard actions <= 1 else {
+            return .failure(CommandError("--render, --readout and --control can't be combined"))
+        }
+        if let render {
+            options.action = .render(path: render, width: size.width, height: size.height)
+        } else if readout {
+            options.action = .readout
+        } else {
+            options.action = .window(controlPath: control.map { $0 ?? ControlChannel.defaultPath })
+        }
+        return .success(options)
+    }
+
+    /// The moment asked for, or now.
+    var moment: Moment {
+        date?.moment ?? Moment(Date())
+    }
+}

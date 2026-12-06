@@ -13,9 +13,12 @@ Wojcik ("A Model of the Cosmos in the ancient Greek Antikythera Mechanism", *Sci
 position is computed from the published tooth counts as exact fractions, so the model is wrong in
 exactly the ways the original was, no more and no less. Parts with no surviving evidence (the
 planet gearing, the Dragon Hand) are labelled hypothetical. Every part is generated from code; no
-outside models or images are included.
+outside models or images of the mechanism are included.
 
-**Status:** being built; nothing to see yet. The plan is in [docs/plan.md](docs/plan.md).
+**Status:** being built. So far: the main drive wheel b1, turning with the date, in a window,
+from the command line, and over a control channel. The plan is in [docs/plan.md](docs/plan.md).
+
+![The main drive wheel b1, from the front](Tests/AppTests/References/front-quarter-year.png)
 
 ## Requirements
 
@@ -28,10 +31,26 @@ From the repository root:
 
 ```
 swift build -c release
-.build/release/Antikythera
+.build/release/Antikythera                                 # the window, at the moment it starts
 ```
 
-Until step 1 this only prints a line. Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)).
+Or `scripts/make-app.sh`, then `open build/Antikythera.app`, for an ordinary Mac app.
+Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)).
+
+## Using it
+
+```
+.build/release/Antikythera --date -204-05-12               # the window at 205 BC May 12 (UT)
+.build/release/Antikythera --render b1.png --date -204-08-12 --view back
+.build/release/Antikythera --readout --date -204-05-12     # the date and every reading, as text
+.build/release/Antikythera --control                       # the window, listening for commands
+scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from a terminal
+```
+
+Drag to orbit, scroll or pinch to zoom. Dates are UT, on the Julian calendar before
+15 October 1582; years are astronomical (205 BC is −204). Details:
+[Window, render and commands](docs/features/window-and-commands.md),
+[Dates and time](docs/features/dates-and-time.md).
 
 ## Documentation
 
@@ -48,6 +67,7 @@ The reconstruction and its numbers come from the papers listed in
 [docs/research.md](docs/research.md#sources), above all the work of Tony Freeth and the
 Antikythera Mechanism Research Project and of the UCL Antikythera Research Team. The rendering
 and gear-engine approach come from [Lepine](https://github.com/dk-notice/lepine), a sister
-project. Built with [Claude Code](https://claude.com/claude-code).
+project. The studio light is "Studio Small 09" by Sergej Majboroda (Poly Haven, CC0). Built with
+[Claude Code](https://claude.com/claude-code).
 
 Code: MIT license ([LICENSE](LICENSE)).

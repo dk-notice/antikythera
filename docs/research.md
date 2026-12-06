@@ -352,6 +352,7 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 | SKF-A | Pakzad, Fragment A CT surface model, [Sketchfab](https://sketchfab.com/models/d7f48c8999c5406db1a9edba8a350a47) | CC BY 4.0 | Visual reference |
 | SHAM | Shambaugh, [SolidWorks CAD](https://theshamblog.com/cad-files-for-the-antikythera-mechanism/) (2014) | CC BY-NC-SA 4.0 | Cross-check only (2006/2012 model, known errors) |
 | SPIN | Spinellis, [Antikythera emulator](https://www.spinellis.gr/sw/ameso/index.en.html) | MIT | Cross-check of back gearing |
+| M1998 | Meeus, *Astronomical Algorithms*, 2nd ed. (Willmann-Bell, 1998), ch. 7 "Julian Day" | Book (algorithm and worked examples are facts) | Calendar dates to and from Julian days, Julian calendar before 15 Oct 1582; the examples in its Table 7.a test the conversion |
 
 ### Papers still wanted
 

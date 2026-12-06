@@ -1,0 +1,33 @@
+import Testing
+@testable import AntikytheraApp
+
+/// The command line: which action it asks for, and the mistakes it refuses rather than guessing.
+@Suite struct LaunchOptionsTests {
+    func parse(_ line: String) -> LaunchOptions? {
+        try? LaunchOptions.parse(line.split(separator: " ").map(String.init)).get()
+    }
+
+    @Test func renderTakesItsSizeDateAndView() throws {
+        let options = try #require(parse("--render out.png --size 640x400 --date -204-05-12 --view back"))
+        #expect(options.action == .render(path: "out.png", width: 640, height: 400))
+        #expect(options.date?.year == -204)
+        #expect(options.view == .back)
+    }
+
+    /// `--control` alone uses the default socket; followed by another option it still does, and
+    /// doesn't take that option for a path.
+    @Test func controlTakesAnOptionalPath() {
+        #expect(parse("--control")?.action == .window(controlPath: ControlChannel.defaultPath))
+        #expect(parse("--control --view back")?.action == .window(controlPath: ControlChannel.defaultPath))
+        #expect(parse("--control /tmp/x.sock")?.action == .window(controlPath: "/tmp/x.sock"))
+        #expect(parse("")?.action == .window(controlPath: nil))
+    }
+
+    @Test func refusesWhatItCantDo() {
+        for line in ["--render", "--render a.png --readout", "--readout --control", "--date 2026-02-30",
+                     "--view side", "--render a.png --size 0x10", "--render a.png --size 640", "--frobnicate",
+                     "--size 640x400", "--readout --view back"] {
+            #expect(parse(line) == nil, "\(line)")
+        }
+    }
+}

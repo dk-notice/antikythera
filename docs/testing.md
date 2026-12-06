@@ -22,17 +22,26 @@ The plan is four layers, from cheapest to strongest ([research.md](research.md#t
    wrong in exactly its known ways, so the tolerance is two-sided.
 4. **Eclipses:** the generated glyphs against the surviving ones and NASA's eclipse canon.
 
-Besides these: **architecture** (which module may import what), **geometry** (no overlaps,
-meshing distances), **reference images** of rendered frames, and the **commands** through the
-control channel.
+Besides these: **architecture** (which module may import what), **geometry** (closed solids, and
+later no overlaps and meshing distances), **reference images** of rendered frames, and the
+**commands** through the control channel.
+
+A reference image that no longer matches writes the new frame and a difference image to
+`build/reference-images/`. Look at them; a stored image is replaced only after the owner has seen
+the new one.
 
 ## What each area's tests cover
 
 | Suite | Covers |
 |---|---|
 | `ArchitectureTests` | Each module imports only what `CLAUDE.md`'s table allows; Mechanism never reads the system clock; every folder under `Sources/` is in the table; the import reader understands every form of `import` |
+| `MechanismTests` | `FractionTests` (exact arithmetic), `CalendarDateTests` (Meeus's examples both ways, every day from 600 BC to AD 2200, the 1582 reform, leap days, the written form), `MainDriveTests` (b1's turns and angle from the date) |
+| `GeometryTests` | `GearShapeTests`: b1 is a closed solid with its published teeth, spokes and holes |
+| `AppTests` | `ReadoutTests`, `LaunchOptionsTests`, `ReferenceImageTests` (stored frames of b1, front and back, in `Tests/AppTests/References/`), `ControlChannelTests` (commands over a real socket) |
 
-Not tested yet: everything else; there is no app code until step 1.
+`RendererTests` doesn't exist yet: the renderer is tested through `ReferenceImageTests`. Not
+tested: how the window feels (dragging, zooming) and whether the look is right, which are
+checked by hand ([howto.md](howto.md#checking-it-works)).
 
 ## Opt-in tests
 

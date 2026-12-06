@@ -1,0 +1,101 @@
+// Shaders for drawing meshes: physically based materials lit by the studio environment, drawn
+// into a high-range image, then tone-mapped to the screen. Adapted from Lepine's studio-lit path.
+//
+// The materials follow Filament's standard model (google.github.io/filament/Filament.md.html):
+// base color, metallic, roughness and reflectance; the light is image-based only, the
+// environment prefiltered by Environment.metal. No part shadows or reflects another.
+#include <metal_stdlib>
+#include "EnvironmentMapping.h"
+#include "MeshShading.h"
+using namespace metal;
+
+vertex Fragment meshVertex(uint id [[vertex_id]],
+                           const device MeshVertex *vertices [[buffer(0)]],
+                           constant FrameUniforms &frame [[buffer(1)]],
+                           constant DrawUniforms &draw [[buffer(2)]]) {
+    MeshVertex v = vertices[id];
+    float4 world = draw.model * float4(float3(v.position), 1);
+    Fragment out;
+    out.position = frame.viewProjection * world;
+    out.worldPosition = world.xyz;
+    out.normal = (draw.model * float4(float3(v.normal), 0)).xyz;
+    return out;
+}
+
+// Light in the scene's own units; alpha 1 marks a covered sample, so after the multisample
+// resolve alpha is how much of the pixel the parts cover.
+fragment float4 meshFragment(Fragment in [[stage_in]],
+                             constant FrameUniforms &frame [[buffer(1)]],
+                             constant DrawUniforms &draw [[buffer(2)]],
+                             constant float4 *irradianceTerms [[buffer(3)]],
+                             texture2d<float> prefiltered [[texture(0)]],
+                             texture2d<float> dfgTable [[texture(1)]]) {
+    constexpr sampler environment(filter::linear, mip_filter::linear, s_address::repeat, t_address::clamp_to_edge);
+    constexpr sampler table(filter::linear, address::clamp_to_edge);
+    float3 n = normalize(in.normal);
+    float3 v = normalize(frame.cameraPosition - in.worldPosition);
+    float NoV = max(dot(n, v), 1e-4);
+
+    float roughness = clampedRoughness(filteredRoughness(draw.roughness, n));
+    float3 r = reflect(-v, n);
+    float3 f0 = specularColor(draw.baseColor, draw.metallic, draw.reflectance);
+    float3 albedo = diffuseColor(draw.baseColor, draw.metallic);
+
+    // Split-sum specular with Filament's energy compensation for light scattered more than once
+    // among the microfacets, which keeps rough metals from going dark.
+    float2 dfg = dfgTable.sample(table, float2(NoV, roughness)).xy;
+    float3 reflected = mix(dfg.xxx, dfg.yyy, f0);
+    float3 energyCompensation = 1 + f0 * (1 / dfg.y - 1);
+    float lod = roughness * (frame.prefilteredLevels - 1);
+    float3 specular = reflected * energyCompensation
+        * prefiltered.sample(environment, equirectFromDirection(inStudio(r, frame.environmentTurn)), level(lod)).rgb;
+    float3 diffuse = albedo * (1 - reflected) * irradiance(inStudio(n, frame.environmentTurn), irradianceTerms);
+    return float4(diffuse + specular, 1);
+}
+
+// The tone-mapping pass: one triangle covering the screen.
+struct ScreenFragment {
+    float4 position [[position]];
+};
+
+vertex ScreenFragment screenVertex(uint id [[vertex_id]]) {
+    float2 corner = float2((id << 1) & 2, id & 2);
+    ScreenFragment out;
+    out.position = float4(corner * 2 - 1, 0, 1);
+    return out;
+}
+
+struct ToneUniforms {
+    float exposure;
+    float3 background;  // linear RGB, shown where nothing was drawn
+};
+
+// Khronos PBR Neutral tone mapping (Khronos 3D Commerce, 2024): colors below about 0.76 pass
+// unchanged, so base colors read as authored, and brighter ones roll off towards white instead
+// of clipping.
+static float3 pbrNeutral(float3 color) {
+    const float startCompression = 0.8 - 0.04;
+    const float desaturation = 0.15;
+    float x = min(color.r, min(color.g, color.b));
+    float offset = x < 0.08 ? x - 6.25 * x * x : 0.04;
+    color -= offset;
+    float peak = max(color.r, max(color.g, color.b));
+    if (peak < startCompression) return color;
+    const float d = 1 - startCompression;
+    float newPeak = 1 - d * d / (peak + d - startCompression);
+    color *= newPeak / peak;
+    float g = 1 - 1 / (desaturation * (peak - newPeak) + 1);
+    return mix(color, float3(newPeak), g);
+}
+
+// The resolved light holds each pixel's covered samples averaged with zeros for the uncovered
+// ones, and alpha the share covered. The parts' own light is tone-mapped, then blended over the
+// background by that share, so edges blend smoothly into the background (step 1).
+fragment float4 toneMapFragment(ScreenFragment in [[stage_in]],
+                                texture2d<float, access::read> scene [[texture(0)]],
+                                constant ToneUniforms &tone [[buffer(0)]]) {
+    float4 light = scene.read(uint2(in.position.xy));
+    if (light.a <= 0) return float4(tone.background, 1);
+    float3 parts = pbrNeutral(max(light.rgb / light.a, 0.0) * tone.exposure);
+    return float4(mix(tone.background, parts, min(light.a, 1.0)), 1);
+}

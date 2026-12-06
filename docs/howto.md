@@ -5,12 +5,15 @@
 Needs Xcode 27 with its Metal toolchain (the README's requirements). From the repository root:
 
 ```
-swift build -c release            # an optimized build
-.build/release/Antikythera        # run it
+swift build -c release                         # an optimized build
+.build/release/Antikythera                     # the window
+.build/release/Antikythera --render out.png --date -204-05-12 --view back --size 640x400
+.build/release/Antikythera --readout --date -204-05-12
+.build/release/Antikythera --control           # the window, listening for scripts/control.sh
+scripts/make-app.sh                            # build/Antikythera.app, for open or Finder
 ```
 
-Step 0 has no app yet: the program only prints a line. Step 1 adds the window and the
-`--render`, `--readout` and `--control` options, and lists them here. `swift build` builds into
+All the options: [Window, render and commands](features/window-and-commands.md). `swift build` builds into
 `.build/` (ignored by git); `scripts/test.sh` builds into `build/spm`. For the owner to try a
 change: after the merge, on `main`, build with `swift build -c release` and give the command that
 runs the built program (`.build/release/Antikythera …` with its full path), not `swift run`, which
@@ -81,9 +84,14 @@ permission; computer use is the last resort.
    at it. Use dates that make mistakes obvious: the epoch (−204 May 12, first full moon of the
    Saros dial), a known eclipse, a date when the planets are spread apart.
 3. **The live window:** start the app with `--control`, then `scripts/control.sh <command>` sends
-   it commands (`date`, `view`, `crank`, `capture <file.png>`) over a local socket; `capture`
-   saves the window's own frame, so animation, controls and the window's look are checked without
-   screen access.
+   it commands (`date`, `view`, `camera`, `capture <file.png>`, `readout`; `crank` from step 8) over a local socket; `capture`
+   draws the window's current scene at its size, so the window's state and look are checked
+   without screen access (it leaves out the date label). `camera <yaw> <pitch> <distance>` does
+   what dragging and zooming do. Start the window as the app (`open build/Antikythera.app --args
+   --control`) or as `.build/release/Antikythera --control &`, and quit it when done (`osascript -e
+   'quit app "Antikythera"'` for the app; quitting removes the socket file, while a program stopped with `kill` leaves it
+   for the next `--control` to replace). A window started with `--control <path>` is reached with
+   `scripts/control.sh --socket <path> …`.
 
 What Claude can't check: how the controls feel (dragging the crank, orbiting), and whether the
 look is right to the eye. List those for the owner to try by hand.

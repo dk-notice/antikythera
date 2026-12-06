@@ -1,0 +1,81 @@
+import MetalKit
+import Renderer
+import SwiftUI
+
+/// The Metal view that fills the window, drawn by the `FrameRenderer` on every display refresh at
+/// the viewer's moment and camera. Drag to orbit, scroll or pinch to zoom. Adapted from Lepine.
+struct MechanismView: NSViewRepresentable {
+    let viewer: Viewer
+
+    func makeCoordinator() -> WindowRenderer { WindowRenderer(viewer: viewer) }
+
+    func makeNSView(context: Context) -> OrbitingMTKView {
+        let view = OrbitingMTKView(frame: .zero, device: viewer.renderer.device)
+        view.colorPixelFormat = FrameRenderer.colorPixelFormat
+        view.depthStencilPixelFormat = .invalid  // the renderer keeps its own depth
+        view.preferredFramesPerSecond = 120
+        view.delegate = context.coordinator
+        view.viewer = viewer
+        return view
+    }
+
+    func updateNSView(_ view: OrbitingMTKView, context: Context) {}
+}
+
+/// An `MTKView` that turns mouse and trackpad input into the viewer's `camera` command, the one
+/// the control channel sends too.
+final class OrbitingMTKView: MTKView {
+    var viewer: Viewer?
+
+    override func mouseDragged(with event: NSEvent) {
+        // Dragging right turns the mechanism to the right, as if pushing its near side.
+        move { $0.dragged(dx: -Double(event.deltaX), dy: -Double(event.deltaY)) }
+    }
+
+    override func scrollWheel(with event: NSEvent) {
+        // A trackpad sends many small precise deltas, a mouse wheel a few coarse ones.
+        let perPoint = event.hasPreciseScrollingDeltas ? 0.01 : 0.1
+        move { $0.zoomed(by: exp(Double(event.scrollingDeltaY) * perPoint)) }
+    }
+
+    override func magnify(with event: NSEvent) {
+        // exp, not 1 + magnification: always positive, however fast the pinch.
+        move { $0.zoomed(by: exp(Double(event.magnification))) }
+    }
+
+    private func move(_ change: (OrbitCamera) -> OrbitCamera) {
+        guard let viewer else { return }
+        _ = try? viewer.perform(.camera(change(viewer.camera)))  // a camera change can't fail
+    }
+}
+
+/// Hands the viewer's scene to the renderer each frame. Holds no drawing or mechanism logic.
+@MainActor
+final class WindowRenderer: NSObject, MTKViewDelegate {
+    let viewer: Viewer
+    /// The render error last logged, so a failure repeated every frame is logged once.
+    private var loggedError: String?
+
+    init(viewer: Viewer) {
+        self.viewer = viewer
+    }
+
+    func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {}
+
+    func draw(in view: MTKView) {
+        guard let drawable = view.currentDrawable else { return }
+        let texture = drawable.texture
+        viewer.drawableSize = (texture.width, texture.height)
+        do {
+            try viewer.renderer.renderFrame(viewer.scene.scene(at: viewer.moment, camera: viewer.camera.camera),
+                                            into: texture, drawable: drawable)
+            loggedError = nil
+        } catch {
+            let text = "\(error)"
+            if text != loggedError {
+                NSLog("Antikythera: \(text) (logged once while it repeats)")
+                loggedError = text
+            }
+        }
+    }
+}
