@@ -39,8 +39,17 @@ Julian days to and from Julian and Gregorian calendar dates, BC years included; 
 for every back train and the Moon ([docs/research.md](research.md#back-trains-and-the-moon-rates-in-turns-per-year-b1--1)),
 with the lunar anomaly's pin-and-slot; the 205 BC epoch [F2014]. `--readout` prints every back dial:
 Metonic year, month (by name) and cell, Callippic, Olympiad year and games, Saros cell, Exeligmos
-sector, and the Moon's longitude and phase. Nothing new is drawn. Tested: each train's fraction
-equals its published period relation; each cycle closes (Saros 223 months, Metonic 235 months with
+sector, and the Moon's longitude and phase. Nothing new is drawn.
+
+**Epoch check, before anything else in the step:** every published starting condition (Saros
+and first full moon, lunar apogee, mean Sun [F2014]; Metonic year 1 [I2017, J2020]; Metonic and
+Olympiad pointers straight down [F2008-SI]; Exeligmos at zero [CE2014]) is turned into the arbor
+angle it requires, and checked against the others through the gearing. The aim is not a perfect
+fit but a measured one: a table on the feature page saying which conditions are met exactly,
+which are off and by how much, and which arbors nothing constrains (chosen, and marked so). A
+conflict that is more than the sources' own uncertainty goes to the owner. The settled starting
+state then becomes a test. Tested: each train's fraction
+equals its published period relation; the starting state matches the epoch table; each cycle closes (Saros 223 months, Metonic 235 months with
 month IV repeated in the published years, Callippic 27,759 days); calendar conversions against
 published dates.
 

@@ -18,6 +18,14 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Eclipse glyph times** by the ZigZag Model [F2014], once F2014's supporting information is in
   hand, tested to about 2.5 h rms.
 
+- **True-sky overlay:** ghost markers on the front rings showing where the Sun, Moon and planets
+  really were on the chosen date, and optionally the real eclipses beside the Saros glyphs, so the
+  machine's errors are visible as it runs. Positions from published modern series (VSOP87 for the
+  planets, ELP for the Moon), in a module of its own (say `Sky`) that the architecture test forbids
+  Mechanism to import; a new module needs the owner's OK when it's built. Before about 500 BC the
+  uncertainty in Earth's rotation (ΔT) blurs the Moon by a fraction of a degree (owner's
+  request, 2026-12-06; Part 2).
+
 ## Look
 
 - **Ray tracing,** as in Lepine: bronze reflecting bronze, the stones' sparkle (Part 2).
