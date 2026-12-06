@@ -16,6 +16,25 @@ import Mechanism
         #expect(line("b1 angle", in: text) == "b1 angle: 0.0000° clockwise from the front")
         #expect(line("mean sun longitude", in: text) == "mean sun longitude: 46.5300°")
         #expect(line("saros", in: text) == "saros: cell 1 of 223, 0.4473 through")
+        #expect(line("moon longitude", in: text) == "moon longitude: 226.5300° (mean 226.5300°, pin-and-slot +0.0000°)")
+        #expect(line("moon phase", in: text) == "moon phase: 180.0000° (full)")
+    }
+
+    /// Three quarters of an hour into Metonic year 1, every back dial reads its first division by
+    /// name.
+    @Test func metonicYearOneReadsByName() throws {
+        let text = Readout.text(at: try #require(CalendarDate("-204-08-25T12:00")).moment)
+        #expect(line("metonic", in: text) == "metonic: year 1, month I Phoinikaios; cell 1 of 235, 0.0010 through")
+        #expect(line("games", in: text)?.hasPrefix("games: year 1, Isthmia and Olympia; ") == true)
+        #expect(line("callippic", in: text)?.hasPrefix("callippic: period 1 of 4 (19 years each); ") == true)
+        #expect(line("exeligmos", in: text)?.hasPrefix("exeligmos: sector 1 of 3, add 0 hours; ") == true)
+    }
+
+    /// A small negative correction keeps its sign, and a vanishing one reads +0.0000.
+    @Test func correctionsKeepTheirSign() {
+        #expect(Readout.signed(-6.54321) == "-6.5432")
+        #expect(Readout.signed(-0.00001) == "+0.0000")
+        #expect(Readout.angle(359.999_999) == "359.9999")
     }
 
     /// A quarter of 365¼ days is 91 days 7½ hours after the epoch.

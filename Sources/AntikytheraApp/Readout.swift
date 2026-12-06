@@ -3,26 +3,42 @@ import Mechanism
 
 /// What `--readout` and the control channel's `readout` print: the moment and every dial's
 /// reading, as plain text, one `name: value` per line, so a script or a test can pick out a line.
-/// Step 2a prints the back pointers' positions as numbers; step 2b names them (months, years).
+/// Each back dial reads both by name (as its inscriptions would) and by position.
 enum Readout {
     static func text(at moment: Moment) -> String {
         let date = CalendarDate(moment)
         let calendar = date.isJulian ? "Julian" : "Gregorian"
         let degrees = MainDrive.angle(at: moment) * 180 / .pi
         let dials = BackDials(at: moment)
+        let moon = Moon(at: moment)
+        let month = dials.metonicMonth
         return """
             date: \(date) UT (\(calendar) calendar, \(date.historicalYear))
             julian day: \(String(format: "%.5f", moment.julianDay.doubleValue))
             b1 turns since epoch: \(String(format: "%.6f", MainDrive.turns(at: moment).doubleValue))
             b1 angle: \(String(format: "%.4f", degrees))° clockwise from the front
             mean sun longitude: \(decimal(dials.meanSunLongitude, places: 4))°
-            metonic: \(cell(dials.metonicCell, of: 235))
+            moon longitude: \(angle(moon.longitude))° (mean \(decimal(moon.meanLongitude, places: 4))°, pin-and-slot \(signed(moon.anomalyCorrection))°)
+            moon phase: \(angle(moon.phase))° (\(moon.phaseName))
+            lunar anomaly: \(turns(moon.anomalyTurns)) of a turn since apogee
+            metonic: year \(month.year), month \(month); \(cell(dials.metonicCell, of: 235))
             saros: \(cell(dials.sarosCell, of: 223))
-            callippic: \(turns(dials.callippicTurns)) of a turn from straight down (76 years a turn; hypothetical)
-            olympiad: \(turns(dials.olympiadTurns)) of a turn from straight down (4 years a turn)
-            exeligmos: \(turns(dials.exeligmosTurns)) of a turn from zero (3 Saros a turn)
-            lunar anomaly: \(turns(dials.lunarAnomalyTurns)) of a turn since apogee (mean rate)
+            callippic: period \(dials.callippicPeriod) of 4 (19 years each); \(turns(dials.callippicTurns)) of a turn from straight down (hypothetical)
+            games: year \(dials.gamesYear), \(dials.gamesFestivals.joined(separator: " and ")); \(turns(dials.olympiadTurns)) of a turn from straight down
+            exeligmos: sector \(dials.exeligmosSector) of 3, add \(dials.exeligmosHours) hours; \(turns(dials.exeligmosTurns)) of a turn from zero
             """
+    }
+
+    /// Degrees to 4 places, cut like the dials so 359.99999° never reads 360.0000°.
+    static func angle(_ degrees: Double) -> String {
+        let cut = (degrees * 10_000).rounded(.down) / 10_000
+        return String(format: "%.4f", cut)
+    }
+
+    /// A correction with its sign: "+3.2000", "-6.5000", cut towards zero.
+    static func signed(_ degrees: Double) -> String {
+        let cut = (degrees * 10_000).rounded(.towardZero) / 10_000
+        return String(format: "%+.4f", cut == 0 ? 0 : cut)
     }
 
     /// "cell 1 of 223, 0.4474 through": cells are numbered from 1, as on the dial.
