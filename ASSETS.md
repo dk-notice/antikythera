@@ -17,6 +17,7 @@ and the open ones are large and better linked than committed.
 |---|---|---|---|---|
 | `F2021-SI.pdf` | F2021-SI | Supplementary Information to Freeth et al. 2021, *Scientific Reports* 11:5821 (59 pp.), corrected version of August 2021 | CC BY 4.0 | [Springer](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-021-84310-w/MediaObjects/41598_2021_84310_MOESM4_ESM.pdf) |
 | `F2021-SI-original-2021-03.pdf` | F2021-SI | The same, as first published (March 2021). Differs only in the Greek letters the Author Correction [F2021-C] fixed | CC BY 4.0 | Attached to the Author Correction, doi:10.1038/s41598-021-96382-9 |
+| `F2006.pdf` | F2006 | Freeth et al. 2006, "Decoding the ancient Greek astronomical calculator known as the Antikythera Mechanism", *Nature* 444:587–591 (5 pp.) | Publisher terms | Nature, doi:10.1038/nature05357 |
 | `F2006-SN.pdf` | F2006-SN | Supplementary Notes to Freeth et al. 2006, *Nature* 444:587 (24 pp.) | Publisher terms | Nature, doi:10.1038/nature05357 |
 | `F2008-SI.pdf` | F2008-SI | Supplementary Information to Freeth, Jones, Steele & Bitsakis 2008, *Nature* 454:614 (45 pp., with correction notice) | Publisher terms | Nature, doi:10.1038/nature07130 |
 | `F2014.pdf` | F2014 | Freeth 2014, "Eclipse Prediction on the Ancient Greek Astronomical Calculating Machine…", *PLOS ONE* 9(7):e103275 (main article; supporting information not yet fetched) | CC BY | doi:10.1371/journal.pone.0103275 |

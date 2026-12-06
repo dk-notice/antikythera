@@ -15,3 +15,7 @@ build/
 # This project's own entries go below.
 # Reference material (papers, scans) that isn't ours to redistribute: see ASSETS.md.
 reference/
+
+# SwiftPM build folder when run without scripts/test.sh (e.g. `swift build -c release`)
+.build/
+__pycache__/

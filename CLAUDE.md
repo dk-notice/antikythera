@@ -1,6 +1,10 @@
-# <Project> — instructions for Claude Code
+# Antikythera — instructions for Claude Code
 
-<!-- step 0: one or two sentences: what the project is, platform, license, public or private. -->
+Antikythera is a macOS app (Swift and Metal) that shows the Antikythera Mechanism as Freeth et
+al. reconstructed it in 2021: pick a date, and every gear, pointer and dial, front and back, moves
+to where the ancient machine would put it, computed from the published tooth counts. Open source
+(MIT license, `LICENSE`), in a public GitHub repository. The research behind it, with every
+source tag the code cites, is [docs/research.md](docs/research.md).
 
 <!-- template:start rules -->
 <!-- Shared by every project made from dk-notice/claude-project-template; /update-from-template
@@ -132,29 +136,68 @@ covers:
 
 ## Architecture (fixed)
 
-<!-- step 0: the layers or modules, one row each, with the rule that keeps them apart. Fixed means
-a session doesn't change it without the owner's OK. Example shape:
+Fixed means a session doesn't change it without the owner's OK. One Swift package, four modules.
+Each may import only the modules above it in this table, and only the frameworks its row allows.
 
-| Layer | Folder | Rules |
+| Module | Folder | Rules |
 |---|---|---|
-| Model | `src/model/` | Plain data, no UI or I/O imports. The single source of truth. |
-| ... | ... | ... |
+| Mechanism | `Sources/Mechanism/` | The reconstruction as numbers: every gear's tooth count, module and arbor; the trains as exact fractions; the epoch and calibration; and, for a given moment, the angle of every arbor and the reading of every dial (Metonic month, Saros cell and eclipse glyph, Moon phase, planet longitudes). Foundation only: no Metal, AppKit or SwiftUI. Never reads the system clock: the moment is an input. The single source of truth for what turns and how far. |
+| Geometry | `Sources/Geometry/` | Turns Mechanism's specs into triangle meshes: triangular teeth, plates, pillars, dial rings, spirals, pointers. Foundation, simd, Core Graphics and Core Text (letter outlines) only. Meshes are built once, not per frame. |
+| Renderer | `Sources/Renderer/` | Metal: GPU buffers, shaders, materials, lighting, drawing a frame, rendering offscreen to an image. Adapted from Lepine's renderer. Knows meshes, transforms and materials, not gears. No AppKit, SwiftUI or AVFoundation. |
+| App | `Sources/AntikytheraApp/` | The window, the date and crank controls, the camera, the command-line options (`--render`, `--readout`, `--video`, `--control`) and the control channel, and movie writing (AVFoundation). Connects the other three; holds no astronomy of its own. |
 
-Then: platform and language versions, dependency policy (e.g. "no third-party dependencies
-without the owner's OK"), and anything a new file must respect. -->
+- **Every action runs without the window** (owner, 2026-12-06). Each thing a user can do in the
+  window is a command in the App module that the window calls, and the same command can be run
+  from the command line or sent to a running window over the control channel (a local socket,
+  `--control`, driven by `scripts/control.sh`). So a feature is checked by running it, and tests
+  drive the same code a user's action does.
+- **Exact arithmetic.** Every train's ratio is an exact fraction, and every angle is computed
+  from the moment through those fractions with 128-bit integers, then turned into a floating-point
+  angle last. Nothing is added up frame by frame, so no dial can drift from the gearing.
+- **Time.** The input is a moment in Julian days (UT). Dates before 15 October 1582 are Julian
+  calendar dates; years are astronomical (205 BC is year −204). The main drive wheel b1 turns once
+  per 365¼ days [F2021-SI p.53].
+- **Sign convention:** a positive angle is clockwise seen from the front [F2021-SI §4.1.2]. Back
+  dials are seen from the back, so their pointers' signs flip there.
+- **Units:** millimeters for lengths, radians for angles in code, days for time. The center of b1
+  is the origin; +Z points from the back face towards the front face.
+- Platform: macOS 27 or later on Apple silicon, Swift 6 language mode with strict concurrency.
+  Metal 3 API, as in Lepine. No third-party dependencies without the owner's OK: Apple frameworks
+  only (video through AVFoundation, no ffmpeg).
+- Outside material: see `ASSETS.md`. Published numbers go into the code with their source tag;
+  figures, photographs and videos from the papers are never copied in. The papers stay in
+  `reference/` (ignored by git).
 
-The table's rules are enforced by a test: <!-- step 0: name the test, e.g.
-`tests/architecture_test.py`, which fails when a folder imports one it may not. --> A failure
-there means the change is in the wrong place, not that the test is wrong. A new folder or layer
-is added to the table and to the test in the same commit, with the owner's OK.
+The table's rules are enforced by `Tests/ArchitectureTests/ArchitectureTests.swift`: it fails when
+a module imports a module or framework its row forbids, when Mechanism reads the system clock, or
+when a folder under `Sources/` isn't in the table. A failure there means the change is in the wrong
+place, not that the test is wrong. A new folder or layer is added to the table and to the test in
+the same commit, with the owner's OK.
 
 ## Code style for this project
 
-<!-- step 0: language-specific rules (formatter, naming, spelling of user-facing text). -->
+- Swift: Apple's API design guidelines for naming. Gears use their 2021 labels from [F2021-SI]
+  (`b1`, `e3`, `k2`); dials and cycles use the papers' names (`metonic`, `saros`, `exeligmos`,
+  `callippic`), each defined in `docs/how-it-works.md` the first time it appears. The hypothetical
+  Callippic output gear never takes the label "q1", which also names a real surviving gear
+  ([docs/research.md](docs/research.md#pitfalls-for-the-code)).
+- Every number from a source carries a comment with its tag from
+  [docs/research.md](docs/research.md#sources) and the page or table: `// [F2021-SI Table S8]`.
+  A number chosen rather than published says so: `// chosen: not published (step 3)`.
+- A hypothetical part (one with no physical evidence: the Dragon Hand, the planet trains, the
+  Callippic gearing) is marked so in code and labelled so in the app.
+- US spelling in user-facing text, docs and identifiers ("color", "center", "license") (owner,
+  2026-12-06). `docs/research.md` keeps the research's own spelling.
 
 ## Testing in this project
 
-<!-- step 0: whether the project has CI on GitHub ("CI: yes" or "No CI (owner, date): why"). -->
-
-<!-- step 0: what the chosen test tool changes: where tests live, how a group or a test is named
-for scripts/test.sh, opt-in suites. -->
+- No CI (owner, 2026-12-06): GitHub's Macs are slow, virtual and have no real GPU, as found in
+  Lepine. `scripts/test.sh` on the Mac before each merge is the check.
+- Tests use Swift Testing (`import Testing`), not XCTest, one test target per module
+  (`Tests/<Module>Tests/`) plus `ArchitectureTests`. A suite or a single test is named for
+  `scripts/test.sh` as `<Suite>` or `<Suite>/<test>`.
+- The strongest tests compare the mechanism with the real sky and the eclipse record, and check
+  that it is wrong in exactly the published ways: a two-sided tolerance, so a test also fails if
+  the model is too accurate (a modern ephemeris slipped in). Reference data (JPL Horizons, NASA's
+  eclipse canon) is fetched once by a script and committed as small files; tolerances name their
+  source.
