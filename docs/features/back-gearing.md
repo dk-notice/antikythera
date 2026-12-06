@@ -1,0 +1,143 @@
+# Back gearing and the epoch
+
+## What it does
+
+Works out, for any moment, how far every arbor behind b1 has turned since the epoch, exactly,
+and where each back pointer stands on its dial: the Metonic and Saros spirals, the Callippic,
+Olympiad and Exeligmos dials, the mean Sun's longitude, and the phase of the Moon's anomaly. The
+starting readings come from the epoch check below. Nothing is drawn yet (steps 4 and 5).
+
+```
+$ .build/release/Antikythera --readout --date -204-08-25T12:00
+...
+mean sun longitude: 149.9653°
+metonic: cell 1 of 235, 0.0010 through
+saros: cell 5 of 223, 0.0010 through
+callippic: 0.000001 of a turn from straight down (76 years a turn; hypothetical)
+olympiad: 0.000021 of a turn from straight down (4 years a turn)
+exeligmos: 0.005980 of a turn from zero (3 Saros a turn)
+lunar anomaly: 0.808672 of a turn since apogee (mean rate)
+```
+
+*Three quarters of an hour after Metonic year 1 began: the Metonic, Olympiad and Callippic pointers have just
+left their starts, and the Saros pointer has just entered cell 5.*
+
+## How to use it
+
+`--readout --date <date>`, or `scripts/control.sh readout` for a running window. Cells are
+numbered from 1, as on the dials; "0.4473 through" is how far the pointer has crossed that cell.
+Decimals are cut, not rounded, so a pointer just before a cell's end reads 0.9999, never 1.0000.
+Month names, years and Games come in step 2b.
+
+## How it works
+
+- **Trains** (`BackGearing`): each arbor's rate is its driver's rate times −(driver teeth / driven
+  teeth) for each mesh, as an exact `Fraction`, in turns per turn of b1 (that is, per year of
+  365¼ days), clockwise from the front positive:
+
+  | Arbor | Gears | Rate | Drives |
+  |---|---|---|---|
+  | b | b1, b2 | 1 | everything |
+  | c, d | c1 c2, d1 d2 | −32/19, 64/19 | the Moon's input |
+  | e2 | e2, e5 | −254/19 | the pin-and-slot (254 sidereal months in 19 years) |
+  | l, m | l1 l2, m1 m2 m3* | −32/19, 53/57 | the Metonic and Saros trains |
+  | n | n1* n2* n3* | −5/19 | Metonic pointer |
+  | o | o1 | 1/4 | Olympiad pointer |
+  | p, callippic | p1* p2*, a 60-tooth gear* | 5/76, −1/76 | Callippic pointer |
+  | e3 | e3, e4 | −1431/12711 | the table carrying the pin-and-slot |
+  | f, g | f1 f2, g1 g2 | 1692/4237, −940/4237 | Saros pointer |
+  | h, i | h1 h2, i1 | 940/12711, −235/12711 | Exeligmos pointer |
+
+  \* hypothetical gears [F2008-SI Fig. 14]; the rest survive [F2021-SI Table S8]. The Callippic
+  output gear is called "callippic", never "q1" ([research.md](../research.md#pitfalls-for-the-code)).
+- **Dials** (`BackDials`): a pointer's reading is its starting reading plus its arbor's turns since
+  the epoch, in the dial's own units (cells for the spirals, turns for the small dials), taken
+  modulo the dial's length. The back is seen from behind, so an arbor turning anticlockwise from
+  the front (negative) moves its pointer forward; the Olympiad dial runs the other way on purpose.
+- **Both spirals count the same month**: 235 months in 19 years. So the Metonic and Saros cells
+  stay in step for ever, and Metonic cell 1 starts exactly where a Saros cell does.
+- **Lunar anomaly**: the pin on k1 is turned by e5 relative to the table e3 that carries it, so its
+  phase runs at e3 − e2 = 56165/4237 turns a year, 239 per Saros. Here only its mean phase; the
+  pin-and-slot's uneven motion and the Moon itself come in step 2b.
+- **Starting readings** (`Epoch`): set at FM1 by the epoch check. Every arbor's own angle is taken
+  as 0 at the epoch; step 4 sets each one so the teeth mesh.
+
+## The epoch check
+
+Each published starting condition, turned into the reading it requires. The gearing ties only the
+dials' rates: when the machine was put together each mesh could be engaged at any tooth, so each
+pointer's start can be set on its own to within a tooth's step (step 4 picks the teeth). What can
+conflict is time: conditions on dials that count the same months or years must name moments that
+agree. All of them do. The two that can be compared with the sky are both within the sources'
+own ranges, so nothing went to the owner.
+
+| Condition | Source | Reading it requires | Result |
+|---|---|---|---|
+| FM1, the first full moon of the Saros dial, 205 BC May 12, 13:21 UT | [F2014-SI Table S6] | the epoch moment | Met exactly |
+| At FM1 the Saros pointer is 17/38 through cell 1 (full moon 17 of a month's 38 units after first crescent) | [F2014] | Saros 17/38 at FM1 | Met exactly. Cell 1 then starts April 29, 08:17 UT, 1.34 days after the true conjunction of April 28, 00:01 UT [F2014-SI Table S6]: where first crescent should be |
+| Exeligmos dial reads zero for the Saros cycle starting at FM1 | [CE2014, abstract] | Exeligmos 0 when Saros cell 1 starts | Met exactly |
+| Mean Sun at FM1: 46.53° in the model | [F2014; F2014-SI Table S5] | mean Sun 46.53° | Met exactly; the sky's mean Sun was 46.75°, so the model is 0.22° behind it |
+| Moon at apogee at FM1 | [F2014; CE2014] | lunar anomaly 0 at FM1 | Met exactly; checked against the sky in step 6 |
+| Metonic year 1 begins with the month of the conjunction of 205 BC August 23, "or one or two days later" | [I2017 via J2020 §5] | Metonic cell 1 starts where Saros cell 5 does | Met: cell 1 starts August 25, 11:15 UT, about 1.6 days after that conjunction (about 21:00 UT on the 23rd, estimated from the May 27 new moon [F2014-SI Table S6] plus three mean months). Not exact: the dials run on mean months |
+| Metonic and Olympiad pointers straight down at the start of Metonic year 1 (a hypothesis) | [F2008-SI p.21; J2020 §5] | both 0 then | Met exactly |
+| Callippic pointer down at the same moment (a suggestion) | [J2020 §5] | Callippic 0 then | Met exactly; the dial is hypothetical |
+| Games-dial year 1 is the Corinthian year 205/204 BC, since the Olympic games of 204 BC fell at its end | [J2020 §5] | Olympiad year 1 starts with Metonic year 1 | Met (step 2b names the years) |
+
+For step 3 (layout), not checkable before then:
+- Saros and Exeligmos pointers nearly parallel at the start of Metonic year 1, the Exeligmos dial's
+  zero at 1 o'clock [J2020 §5]. Then the Saros pointer is 4 cells (25.8°) past its start and the
+  Exeligmos pointer 0.006 of a turn (2.2°) past its zero.
+- The surviving fragments sit about 143 months after that moment (Carman, cited in [J2020 §5]): a check
+  on where b1 and the back pointers are drawn.
+
+## Files
+
+- `Sources/Mechanism/BackGearing.swift` (`Arbor`, `BackGearing`), `BackDials.swift`, `Epoch.swift`,
+  `Fraction.swift` (`modulo`)
+- `Sources/AntikytheraApp/Readout.swift`
+
+## How it was checked
+
+- `BackGearingTests`: each pointer's rate against its period relation: Metonic −5/19, Olympiad
+  1/4, Callippic −1/76, Saros 4 turns in 223 months (−940/4237), Exeligmos a twelfth of Saros, the
+  Moon's input −254/19, and 239 anomalistic months per Saros [F2006]; which arbors are
+  hypothetical; no "q1".
+- `EpochTests`: each row of the epoch check that has a moment: FM1 at 13:21 UT; Saros, mean Sun
+  and anomaly exactly at FM1, Exeligmos in its first sector; Saros and Exeligmos both at zero when
+  cell 1 starts, 0.5 to 2.5 days after the April conjunction;
+  Metonic year 1 starting with Olympiad, Callippic at zero and Saros in cell 5, 0 to 3 days after
+  August 23.
+- `BackDialsTests`: Saros closes after 223 months and not 222; Metonic after 235 months and 19
+  years; Callippic after 27,759 days; Olympiad after 1,461 days; Exeligmos after 669 months, a
+  third of a turn per Saros; the two spirals' months in step up to 2,600 years on; the mean Sun once
+  a year.
+- `ReadoutTests`: the mean Sun and Saros lines at the epoch, and decimals cut rather than
+  rounded (`cellsReadUpToButNotPastTheirEnd`).
+- A Saros gear e3 of 222 teeth planted in place of 223 failed 15 tests; Metonic year 1 started one
+  month early failed `metonicYearOneBeginsAtTheAugustConjunction` (one-off, step 2a).
+- The mean Sun for 2026 December 6 reads 237.7° against the real Sun's 254°, about 16° behind:
+  close to the 17 days a 365¼-day year loses over 2,230 years, the rest being the real Sun's own
+  unevenness (one-off, step 2a).
+
+## Not checked
+
+- Nothing against an ephemeris yet: the Moon and Sun against JPL come in step 6.
+- The hypothetical gears' tooth counts beyond their ratios: only the ratios are checked.
+
+## Known limits
+
+- The Moon's uneven motion (the pin-and-slot) and its longitude and phase: step 2b.
+- Readings are numbers, not names: month names, years and Games in step 2b.
+- No drawing: step 4 (gears) and step 5 (dials).
+
+## Decisions
+
+- Starting conditions are dial readings, not arbor angles; which way each dial's start faces is
+  layout (step 3), and intermediate arbors' starting angles are chosen in step 4 so the teeth mesh
+  (owner, 2026-12-06).
+- The epoch is FM1's real time, 13:21 UT, not 0h UT [F2014-SI Table S6] (owner, 2026-12-06).
+- Metonic year 1 starts exactly at the start of Saros cell 5: both spirals count the same mean
+  months from first crescent, so their cells are made to coincide (step 2a).
+- Mean Sun at FM1 is the model's 46.53°, not the sky's 46.75°: the mechanism as designed (step 2a).
+- The Callippic dial starts down with the Metonic and Olympiad ones, as Jones suggests; it is
+  hypothetical either way (step 2a).

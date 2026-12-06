@@ -26,8 +26,8 @@ public struct GearSpec: Sendable, Equatable {
     /// The main drive wheel: turned by the crank through the contrate gear a1, once per year.
     /// Teeth and sizes [F2021-SI Table S8, p.24]. Its four spokes A, B, C, D stand at 1, 4, 7 and
     /// 10 o'clock in Fragment A [F2021-SI §5.1, Fig. S9], and unturned b1 is taken that way
-    /// (chosen: step 2 sets b1's angle at the epoch). Spokes B and C have round holes 27.0 and
-    /// 25.6 mm from the axis [F2021-SI Fig. S12].
+    /// (chosen: step 3 sets b1's angle against the zodiac). Spokes B and C have round holes 27.0
+    /// and 25.6 mm from the axis [F2021-SI Fig. S12].
     public static let b1 = GearSpec(
         label: "b1", teeth: 223, module: 0.578, pitchRadius: 64.4, tipRadius: 65.0, rootRadius: 63.8,
         thickness: 2.7, spokes: 4, firstSpoke: Double.pi / 6,                     // [F2021-SI Table S8, §5.1]

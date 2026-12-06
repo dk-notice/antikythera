@@ -15,7 +15,7 @@ Everything it does can also be done without the window, or sent to a running win
 
 ```
 .build/release/Antikythera                                   # the window, now, from the front
-.build/release/Antikythera --date -204-05-12 --view back     # at the epoch, from the back
+.build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
 .build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--size 1920x1080]
 .build/release/Antikythera --readout --date -204-05-12
 .build/release/Antikythera --control                         # the window, listening for commands
@@ -25,14 +25,14 @@ scripts/make-app.sh && open build/Antikythera.app            # as an ordinary Ma
 With a window started with `--control`:
 
 ```
-scripts/control.sh date -204-08-11T07:30     # show that moment
+scripts/control.sh date -204-08-11T20:51     # show that moment
 scripts/control.sh view back                 # look at a face: front or back
 scripts/control.sh camera 30 20 300          # orbit and zoom: yaw°, pitch°, distance in mm
 scripts/control.sh capture frame.png         # save the window's frame
 scripts/control.sh readout                   # as --readout prints it
 ```
 
-Each prints the window's reply (one line, `date -0204-08-11 07:30:00`; four for `readout`), or a
+Each prints the window's reply (one line, `date -0204-08-11 20:51:00`; one per reading for `readout`), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render`, `--view` with

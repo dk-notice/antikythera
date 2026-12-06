@@ -16,7 +16,8 @@ planet gearing, the Dragon Hand) are labelled hypothetical. Every part is genera
 outside models or images of the mechanism are included.
 
 **Status:** being built. So far: the main drive wheel b1, turning with the date, in a window,
-from the command line, and over a control channel. The plan is in [docs/plan.md](docs/plan.md).
+from the command line, and over a control channel; and every back dial's reading (Metonic,
+Saros, Callippic, Olympiad, Exeligmos) worked out from the gearing in `--readout`, not yet drawn. The plan is in [docs/plan.md](docs/plan.md).
 
 ![The main drive wheel b1, from the front](Tests/AppTests/References/front-quarter-year.png)
 
@@ -41,7 +42,7 @@ Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)).
 
 ```
 .build/release/Antikythera --date -204-05-12               # the window at 205 BC May 12 (UT)
-.build/release/Antikythera --render b1.png --date -204-08-12 --view back
+.build/release/Antikythera --render b1.png --date -204-08-12T13:21 --view back
 .build/release/Antikythera --readout --date -204-05-12     # the date and every reading, as text
 .build/release/Antikythera --control                       # the window, listening for commands
 scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from a terminal

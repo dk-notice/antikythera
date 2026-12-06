@@ -37,8 +37,8 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
   constants 365.25 and 30.6001 become 1461/4 and 306001/10000, and his "integer part" is a floor
   division, which matters for negative quantities. Going back from a moment, it rounds to the
   nearest second.
-- **`Epoch`** is 205 BC May 12, the first full moon of the Saros dial [F2014], taken at 0h UT:
-  Julian day 1646678.5.
+- **`Epoch`** is 205 BC May 12, 13:21 UT, the first full moon of the Saros dial [F2014;
+  F2014-SI Table S6]: Julian day 1646679.05625. What else it holds: [back-gearing.md](back-gearing.md).
 - Mechanism never reads the clock (`ArchitectureTests`). The App turns the system clock into a
   moment (`Moment(Date)` in `Readout.swift`) when no date is given.
 
@@ -56,9 +56,12 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
   boundaries.
 - `gregorianReformSkipsTenDays`, `leapDaysFollowEachCalendarsRule`,
   `readsAndWritesTheCommandLineForm`, `roundsToTheNearestSecondAcrossMidnight`.
+- `EpochTests/epochIsTheFirstFullMoonAt1321UT` and
+  `ReadoutTests/epochReadsAsTheFirstFullMoonWithB1AtZero`: the epoch is −204-05-12 13:21 UT, JD
+  1646679.05625.
 - `FractionTests`: lowest terms, floors of negative numbers, exact arithmetic.
 - `ReadoutTests/systemDatesBecomeJulianDays`: 2000-01-01 12:00 UT from the clock is JD 2451545.
-- The epoch's Julian day, 1646678.5, worked by hand from Meeus's year −122 January 1
+- The epoch date's 0h Julian day, 1646678.5, worked by hand from Meeus's year −122 January 1
   (123 BC, JD 1676497.5): 29,951 days back to −204 January 1 (82 years, 21 of them leap), then
   132 days on to May 12 (one-off, step 1).
 
@@ -78,5 +81,4 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
   2026-12-06).
 - Exact fractions, not floating point, for every moment: no dial can drift from rounding
   (`CLAUDE.md`, "Exact arithmetic").
-- The epoch is taken at 0h UT; the time of day is a placeholder until step 2's epoch check
-  (step 1).
+- The epoch is FM1's real time, 13:21 UT, not 0h UT (owner, 2026-12-06).

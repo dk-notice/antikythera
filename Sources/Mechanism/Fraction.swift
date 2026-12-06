@@ -40,7 +40,8 @@ public struct Fraction: Sendable, Hashable, Comparable, CustomStringConvertible 
     /// What is left after taking off whole multiples of `divisor` (positive): always in
     /// 0 ..< divisor, also for negative numbers. A dial's reading, given its count of cells.
     public func modulo(_ divisor: Fraction) -> Fraction {
-        self - divisor * Fraction((self / divisor).floor)
+        precondition(divisor > Fraction(0), "Fraction.modulo: divisor must be positive")
+        return self - divisor * Fraction((self / divisor).floor)
     }
 
     public var doubleValue: Double {

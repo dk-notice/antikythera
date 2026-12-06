@@ -18,7 +18,7 @@ enum Readout {
             mean sun longitude: \(decimal(dials.meanSunLongitude, places: 4))°
             metonic: \(cell(dials.metonicCell, of: 235))
             saros: \(cell(dials.sarosCell, of: 223))
-            callippic: \(turns(dials.callippicTurns)) of a turn from straight down (76 years a turn)
+            callippic: \(turns(dials.callippicTurns)) of a turn from straight down (76 years a turn; hypothetical)
             olympiad: \(turns(dials.olympiadTurns)) of a turn from straight down (4 years a turn)
             exeligmos: \(turns(dials.exeligmosTurns)) of a turn from zero (3 Saros a turn)
             lunar anomaly: \(turns(dials.lunarAnomalyTurns)) of a turn since apogee (mean rate)
