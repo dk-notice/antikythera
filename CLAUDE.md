@@ -1,0 +1,142 @@
+# <Project> — instructions for Claude Code
+
+<!-- step 0: one or two sentences: what the project is, platform, licence, public or private. -->
+
+<!-- template:start rules -->
+<!-- Shared by every project made from dk-notice/claude-project-template; /update-from-template
+replaces this block. Don't edit it here: this project's own rules go below the block, and a change
+meant for every project goes under "Workflow changes to upstream" in state.md. -->
+
+The owner does not read or review the code. They decide *what* gets built and check results by
+using it. Claude owns *how*. So the code's real reader is the next Claude session: keep the project
+organised enough that a fresh session can pick it up cleanly.
+
+Read `state.md` at the start of every session. Start a step with `/next-step`
+(`.claude/skills/next-step/`): it holds the whole process, from reading to merging. The rules below
+hold in every session, with or without it. Small work (tweaks, small bugs) starts with
+`/light-step` instead: Claude reads, offers a menu, and the owner picks. A new project starts with
+`/start-project`.
+
+## How we work
+
+- **One step or sub-step** from `docs/plan.md` per session. Never start the next one unasked.
+- **Plan first:** before writing code, explain in plain language what will change and what the
+  owner will see when it's done, then wait for approval. Code-level details are Claude's call.
+- Keep commits small, so any bad change can be undone cleanly.
+- **Worktrees only for parallel work.** One session at a time works in the main checkout on a step
+  branch. In parallel work, the orchestrating session gives each file-editing subagent its own
+  worktree and merges their branches. Read-only agents don't need one. While a step is in
+  progress the main checkout is on the step branch, so the owner shouldn't build or run the
+  project from it until the merge.
+- **Side sessions** (a `/btw` side chat or a fork beside a step session) don't edit `.claude/`,
+  `CLAUDE.md`, code or docs: they share the checkout, and `.claude/` edits are blocked there. They
+  send what they found or decided (ideas, bugs, tweaks, research, a workflow change, written out
+  exactly) to the step session with SendMessage, and the step session commits it. Don't ask the
+  owner which.
+- **A step is done when** it works the way a user would use it (checked by Claude: `docs/howto.md`,
+  "Checking it works"), the tests pass, it has had a review, and the docs are current (below).
+  Then tell the owner what changed and what to try.
+- **Review before merging:** no human reviews the code, so every step's changes get a review
+  (`/code-review` for bugs, `/simplify` for messy or duplicated code; which level: `/next-step`,
+  step 5) and what's real is fixed.
+- **Nothing outside the step gets built.** Ideas in `docs/ideas.md` are not part of the plan: don't
+  build them unasked; if one fits the current step well, suggest promoting it. A bug noticed in
+  passing goes in `docs/bugs.md`, a tiny change in `docs/tweaks.md`; neither is fixed mid-step
+  unasked. A request from the owner that belongs to a later planned step is not built now and
+  doesn't change that step yet: add one line under that step in `docs/plan.md`, "Owner asked
+  (date), not yet agreed: …", with what is still to settle; that step's proposal raises it, and
+  once agreed the line is rewritten into the step.
+- **Git:** `main` plus one branch per step, deleted after its merge (`git branch -d`, never `-D`).
+  Claude pushes `main` only after a merge whose tests passed. Never force-push. If GitHub refuses
+  a push (secret scanning, say), stop and tell the owner; never bypass it. The merge commands
+  and their order: `/next-step`, step 5.
+- **Report only what happened.** Tell the owner which checks ran and which didn't; never report a
+  check that didn't run as passed. Never present partial or placeholder behaviour as working, in
+  the app or in a report.
+- **Two tries, then stop.** If two different fixes for the same failing test or check haven't
+  worked, stop and tell the owner what fails and what was tried.
+- **Buttons for choices.** When the owner has to approve, choose, or pick what comes next, ask
+  with the question tool (clickable options) if the session has one: two to four options, the
+  recommended one first and marked "(Recommended)", each a short label with a one-line effect.
+  Ask in plain text only when there's no such tool or the answer is open-ended (a name, a
+  description). Don't hand the owner a prompt to copy unless it's meant for a different session.
+- If a decision is needed that `state.md` doesn't settle, ask. Don't guess.
+- Record the owner's decisions with a date ("owner, 2026-12-04") where they're kept, so a later
+  session knows not to reopen them without a new reason.
+
+## Code style
+
+- Plain over clever. No abstractions (interfaces, generics, plugins) until a second concrete case
+  exists. Duplicating once is fine; abstract on the third copy.
+- One concept per file, named in domain terms. No `Manager`, `Helper` or `Utils`.
+- Comments explain *why* and what the logic *means*, not what each line does. Note where a
+  technique came from when it was borrowed.
+- Debugging aids (debug views, verbose modes, inspection commands) are first-class: keep them
+  working.
+
+## Documentation
+
+- The docs are for a stranger reading on GitHub first, organised by feature; a fresh Claude
+  session is the second reader. Update a doc in the same commit as the change that would make it
+  wrong.
+- Which doc a step must update, how decisions are recorded, and the fact-check before merging:
+  `docs/howto.md`, "Docs for a step". There are no per-step notes: the merge commit's message is
+  the step's record.
+- Name only tests that exist, and label guesses as guesses.
+- Writing style: short, plain language, an example instead of a paragraph. Delete out-of-date text
+  instead of adding caveats. No filler, no marketing tone.
+
+## Testing
+
+- Build and test: **always `scripts/test.sh`** (one group or one test: see its header). Never run
+  the underlying tool by hand: the script prints a short summary, keeps the full log in
+  `build/test.log`, and guards against the traps listed in its header.
+- A failed snapshot or reference comparison means "look at it", not "it's broken". Re-approve a
+  stored reference only after showing the owner.
+- **Never delete, weaken, skip or mark as expected-to-fail a test to make a check pass.** Removing
+  a test is a change of its own, agreed with the owner, that names each test removed.
+- How to write a good test: `docs/howto.md`, "Writing a test". What is tested and what isn't:
+  `docs/testing.md`.
+- **CI:** every push and pull request on GitHub runs `scripts/test.sh` and
+  `scripts/check-docs.py` (`.github/workflows/ci.yml`), on GitHub's machines. Its result is the
+  independent check that the tests pass. A red run on `main` is fixed before anything else.
+
+## Where things are
+
+`state.md` ("Where things are") lists the main docs and what each holds. Read before the work it
+covers:
+
+- `docs/plan.md` (the step's own section) before a step; `docs/how-it-works.md` before a step that
+  touches code you haven't read. `/next-step` lists the reading by kind of step.
+- `docs/howto.md`: before testing, checking it works, or extending the project in a way it
+  documents.
+<!-- template:end rules -->
+
+<!-- Everything below is this project's own: /update-from-template never changes it. -->
+
+## Architecture (fixed)
+
+<!-- step 0: the layers or modules, one row each, with the rule that keeps them apart. Fixed means
+a session doesn't change it without the owner's OK. Example shape:
+
+| Layer | Folder | Rules |
+|---|---|---|
+| Model | `src/model/` | Plain data, no UI or I/O imports. The single source of truth. |
+| ... | ... | ... |
+
+Then: platform and language versions, dependency policy (e.g. "no third-party dependencies
+without the owner's OK"), and anything a new file must respect. -->
+
+The table's rules are enforced by a test: <!-- step 0: name the test, e.g.
+`tests/architecture_test.py`, which fails when a folder imports one it may not. --> A failure
+there means the change is in the wrong place, not that the test is wrong. A new folder or layer
+is added to the table and to the test in the same commit, with the owner's OK.
+
+## Code style for this project
+
+<!-- step 0: language-specific rules (formatter, naming, spelling of user-facing text). -->
+
+## Testing in this project
+
+<!-- step 0: what the chosen test tool changes: where tests live, how a group or a test is named
+for scripts/test.sh, opt-in suites. -->
