@@ -12,10 +12,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Switchable reconstructions:** shared back gearing, different front modules (Freeth & Jones
   2012, Wright, Voulgaris et al.'s draconic gearing). Blocked by data: only the 2021 front has an
   open gear table ([research.md](research.md#disputes-and-alternative-reconstructions)).
-- **Non-uniform zodiac** as an option (Evans, Carman & Thorndike 2010), against 2021's uniform
-  scale.
-- **Four-gear moon phase** (Carman & Di Cocco 2016) as an option beside the two-gear
-  differential.
+- **Uneven zodiac** as a setting (Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
+  2021's even scale. Needs the sign lengths from one of those papers (not in hand).
 - **Eclipse glyph times** by the ZigZag Model [F2014], once F2014's supporting information is in
   hand, tested to about 2.5 h rms.
 
@@ -47,6 +45,11 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 Suggestions (from reviews, outside readers, earlier sessions) that were weighed and turned down,
 each with the reason, so they aren't raised again without a new one.
+
+- **Freeth's four-gear moon phase** as a setting: it gives exactly the two-gear output, so there
+  is nothing to see (owner, 2026-12-06). Carman & Di Cocco's version of it is a setting.
+- **Uneven tooth dividing:** the X-rays show it, but no paper gives it tooth by tooth, so it would
+  be invented (owner, 2026-12-06).
 
 ## Not wanted
 
