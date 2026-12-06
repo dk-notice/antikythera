@@ -13,7 +13,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   2012, Wright, Voulgaris et al.'s draconic gearing). Blocked by data: only the 2021 front has an
   open gear table ([research.md](research.md#disputes-and-alternative-reconstructions)).
 - **Uneven zodiac** as a setting (Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
-  2021's even scale. Needs the sign lengths from one of those papers (not in hand).
+  2021's even scale. ECT2010 (in hand) gives the measured zodiac marks against the calendar's
+  days (its Table 1) and a fit to Hipparchus's solar theory.
 - **Eclipse glyph times** by the ZigZag Model [F2014], once F2014's supporting information is in
   hand, tested to about 2.5 h rms.
 
