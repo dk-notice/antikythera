@@ -32,13 +32,19 @@ scripts/control.sh capture frame.png         # save the window's frame
 scripts/control.sh readout                   # as --readout prints it
 ```
 
-Each prints the window's one-line reply (`date -0204-08-11 07:30:00`), or a line starting
-`error:` and exits 1. Options a command doesn't use (`--size` without `--render`, `--view` with
-`--readout`) and unknown commands are refused rather than ignored.
+Each prints the window's reply (one line, `date -0204-08-11 07:30:00`; four for `readout`), or a
+line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
+itself takes only an absolute path ending in `.png`. For a window started with
+`--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render`, `--view` with
+`--readout`) and unknown commands are refused rather than ignored: a bad option prints the usage
+and exits 2, a failed `--render` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
+says otherwise (1 to 16384 a side). Without `--date` the window opens at the moment it was
+started and stays there; it doesn't follow the clock.
 
 The views `front` and `back` look at a face from 20° below, 300 mm from b1's center, with a 30°
 field of view; dragging turns the view about the vertical and tilts it up to straight above or
-below; zooming goes from 40 to 1200 mm.
+below; zooming goes from 40 to 1200 mm. In `camera`, yaw 0 is the front and 180 the back;
+positive pitch puts the camera below b1, looking up.
 
 ## How it works
 
@@ -82,8 +88,8 @@ below; zooming goes from 40 to 1200 mm.
 - Removing the SIGPIPE guard made `ControlChannelTests` crash the test run (one-off, step 1).
 - `build/Antikythera.app` started with `--control` and driven with `scripts/control.sh`:
   readout, date, view, capture and a refused view all answered as expected, and the captures
-  showed b1 turned a quarter from the epoch, from front and back; quitting removed the socket
-  file. A second copy started with `--control` was refused and the first kept answering; a client
+  showed b1 turned a quarter from the epoch, from front and back; quitting the app removed the
+  socket file (a program stopped with `kill` leaves it, and the next `--control` replaces it). A second copy started with `--control` was refused and the first kept answering; a client
   holding a connection open delayed the next command by 4.5 s, then it was answered (one-off,
   step 1).
 

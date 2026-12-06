@@ -32,7 +32,7 @@ papers behind them), see [research.md](research.md).
 | `Sources/Geometry/` | Meshes: `GearShape` (teeth, spokes, holes), and from Lepine `Outline`, `Triangulation`, `Extrusion`, `Mesh` |
 | `Sources/Renderer/` | Metal: `FrameRenderer`, shaders, materials, the studio light and its `.hdr` image, offscreen images |
 | `Sources/AntikytheraApp/` | The window, the command line (`LaunchOptions`), the commands (`ControlCommand`, run by `Viewer`), the control channel, the camera, the scene |
-| `Tests/<Module>Tests/` | One test target per module, plus `ArchitectureTests`; `Tests/AppTests/References/` holds the stored frames |
+| `Tests/<Module>Tests/` | `MechanismTests`, `GeometryTests`, `AppTests` and `ArchitectureTests` (no `RendererTests` yet); `Tests/AppTests/References/` holds the stored frames |
 | `scripts/` | `test.sh` (build and test), `make-app.sh` (`build/Antikythera.app`), `control.sh` (commands to a running window), `check-docs.py` (doc checks), `template.py` (shared template text) |
 | `reference/` | Papers and other material kept on this machine only (ignored by git): `ASSETS.md` |
 

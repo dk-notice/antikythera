@@ -89,7 +89,9 @@ permission; computer use is the last resort.
    without screen access (it leaves out the date label). `camera <yaw> <pitch> <distance>` does
    what dragging and zooming do. Start the window as the app (`open build/Antikythera.app --args
    --control`) or as `.build/release/Antikythera --control &`, and quit it when done (`osascript -e
-   'quit app "Antikythera"'` for the app; quitting removes the socket file).
+   'quit app "Antikythera"'` for the app; quitting removes the socket file, while a program stopped with `kill` leaves it
+   for the next `--control` to replace). A window started with `--control <path>` is reached with
+   `scripts/control.sh --socket <path> …`.
 
 What Claude can't check: how the controls feel (dragging the crank, orbiting), and whether the
 look is right to the eye. List those for the owner to try by hand.

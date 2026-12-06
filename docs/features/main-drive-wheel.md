@@ -6,10 +6,10 @@ b1, the big four-spoked wheel the crank turns, drawn in bronze and turned to whe
 it: one turn every 365¼ days, clockwise seen from the front. Every other gear will be driven from
 it (step 2 on).
 
-![b1 from the front, a quarter year after the epoch](../../Tests/AppTests/References/front-quarter-year.png)
+![b1 from the front, 92 days after the epoch](../../Tests/AppTests/References/front-quarter-year.png)
 
-*From the front, 205 BC August 12, a quarter year after the epoch: the two spokes with round holes
-have moved from 4 and 7 o'clock to 7 and 10 o'clock.*
+*From the front, 205 BC August 12, 92 days after the epoch (b1 turned about 90.7°): the two
+spokes with round holes have moved from 4 and 7 o'clock to 7 and 10 o'clock.*
 
 ## How to use it
 
@@ -32,7 +32,7 @@ have moved from 4 and 7 o'clock to 7 and 10 o'clock.*
   turn of four equal spokes would look like none. The outline (teeth outside, the openings between
   spokes and the holes inside) is filled with triangles and pushed out to a solid (`Extrusion`).
 - **Numbers chosen, not published** (`SpokeLayout.b1`): rim inside radius 57.0 mm, spokes
-  15.0 mm wide, hub 9.0 mm, holes 2.0 mm across. The spokes are wider than Spoke C's 14.2 mm
+  15.0 mm wide, hub radius 9.0 mm, holes 2.0 mm across. The spokes are wider than Spoke C's 14.2 mm
   raised flat, the widest feature measured on them, and the rim starts beyond its outer end.
 - **Where the numbers live:** published ones (teeth, radii, thickness, spoke directions,
   bearings) in Mechanism's `GearSpec.b1`; chosen proportions in Geometry's `SpokeLayout.b1`.
@@ -52,7 +52,7 @@ have moved from 4 and 7 o'clock to 7 and 10 o'clock.*
 - `GearShapeTests`: a closed solid whose volume is its area times its thickness; 223 tips and
   roots on the published circles; spokes at 1, 4, 7 and 10 o'clock; every feature of
   [F2021-SI Fig. S12] on metal and the two holes open.
-- `ReferenceImageTests`: front and back a quarter year after the epoch.
+- `ReferenceImageTests`: front and back on 205 BC August 12, 92 days after the epoch.
 - A 1° error planted in b1's angle made both reference images fail, with about 1.9% of pixels
   changed against 0.2% allowed (one-off, step 1).
 - Rendered and looked at by eye at the epoch and a quarter year later, front and back: the

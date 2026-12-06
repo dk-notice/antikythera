@@ -20,7 +20,7 @@ import Renderer
         var testDescription: String { name }
     }
 
-    /// A quarter year after the epoch (b1 turned 91°), so a wheel drawn unturned, turned the wrong
+    /// 92 days after the epoch (b1 turned about 90.7°), so a wheel drawn unturned, turned the wrong
     /// way or seen from the wrong side all fail.
     nonisolated static let cases = [
         Case(name: "front-quarter-year", date: "-204-08-12", view: .front),

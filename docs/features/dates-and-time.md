@@ -58,8 +58,9 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
   `readsAndWritesTheCommandLineForm`, `roundsToTheNearestSecondAcrossMidnight`.
 - `FractionTests`: lowest terms, floors of negative numbers, exact arithmetic.
 - `ReadoutTests/systemDatesBecomeJulianDays`: 2000-01-01 12:00 UT from the clock is JD 2451545.
-- The epoch's Julian day, 1646678.5, worked by hand from Meeus's 122 BC January 1
-  (JD 1676497.5) back 82 Julian years (one-off, step 1).
+- The epoch's Julian day, 1646678.5, worked by hand from Meeus's year −122 January 1
+  (123 BC, JD 1676497.5): 29,951 days back to −204 January 1 (82 years, 21 of them leap), then
+  132 days on to May 12 (one-off, step 1).
 
 ## Not checked
 

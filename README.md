@@ -31,7 +31,7 @@ From the repository root:
 
 ```
 swift build -c release
-.build/release/Antikythera                                 # the window, at the current time
+.build/release/Antikythera                                 # the window, at the moment it starts
 ```
 
 Or `scripts/make-app.sh`, then `open build/Antikythera.app`, for an ordinary Mac app.
