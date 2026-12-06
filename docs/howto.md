@@ -2,16 +2,56 @@
 
 ## Build and run
 
-<!-- step 0 -->
+Needs Xcode 27 with its Metal toolchain (the README's requirements). From the repository root:
+
+```
+swift build -c release            # an optimized build
+.build/release/Antikythera        # run it
+```
+
+Step 0 has no app yet: the program only prints a line. Step 1 adds the window and the
+`--render`, `--readout` and `--control` options, and lists them here. `swift build` builds into
+`.build/` (ignored by git); `scripts/test.sh` builds into `build/spm`. For the owner to try a
+change: after the merge, on `main`, build with `swift build -c release` and give the command that
+runs the built program (`.build/release/Antikythera …` with its full path), not `swift run`, which
+makes them wait for a build.
 
 ## Tests
 
-Always `scripts/test.sh` (`CLAUDE.md`, "Testing"). <!-- step 0: the forms for one group and one
-test, where the log and results go, traps the script guards against. -->
+Always `scripts/test.sh` (`CLAUDE.md`, "Testing"):
+
+```
+scripts/test.sh                                                  # all tests
+scripts/test.sh ArchitectureTests                                # one suite
+scripts/test.sh ArchitectureTests/mechanismNeverReadsTheClock    # one test
+scripts/test.sh --debug ArchitectureTests                        # built without optimization
+```
+
+Tests are built optimized, with asserts kept on. When a test crashes, the script says so and
+suggests `--debug`, whose crash report points at the exact line. The argument is passed to
+`swift test --filter`, a regular expression matched against `<Module>.<Suite>/<test>()`. On
+screen: each failed expectation and the summary line. Full output in `build/test.log`; SwiftPM's
+build folder is `build/spm`. Exit code 0 only if the build succeeded, at least one test ran and
+all passed.
+
+Traps it guards against (details in the script's header): running from the wrong folder, a filter
+that matches nothing being reported as success, mixed XCTest and Swift Testing summaries, and
+build output outside `build/`. There is no CI: [testing.md](testing.md#no-ci).
 
 ## Writing a test
 
-<!-- step 0: framework, where tests live, naming, helpers. Grows as the project does. -->
+- Swift Testing (`import Testing`, `@Test`, `#expect`), not XCTest.
+- Tests live in `Tests/<Module>Tests/`, one test target per module (`MechanismTests`,
+  `GeometryTests`, `RendererTests`, and `AppTests`, which reaches the app with
+  `@testable import AntikytheraApp`), plus `ArchitectureTests`. One `@Suite` per concept, named
+  after it (`SarosDialTests`).
+- Test functions are named as a sentence in lowerCamelCase: `sarosPointerReturnsAfter223Months`.
+- Moments in tests are fixed dates written out (`-204-05-12`, Julian calendar), never "now".
+- Ratios are compared as exact fractions with `==`. Angles are compared with a tolerance; against
+  the sky, the tolerance is the mechanism's own error band, two-sided, with its source tag
+  (`CLAUDE.md`, "Testing in this project").
+- A test that reads reference data (JPL Horizons, NASA eclipses) reads the committed file, never
+  the network.
 
 <!-- template:start writing-a-test -->
 - A test checks behavior a user would notice or a rule a later change could break silently. Name
@@ -31,10 +71,22 @@ test, where the log and results go, traps the script guards against. -->
 
 ## Checking it works
 
-<!-- step 0: how Claude uses the result the way a user would. For example: computer use on a
-desktop app (ask the owner for access first; what it can and can't do), a browser on a local web
-page, running a command and reading its output. List what Claude can't check, so the owner knows
-what to try by hand. -->
+Three ways, from the step that adds each (step 1 for all three). None needs the owner's
+permission; computer use is the last resort.
+
+1. **Numbers:** `--readout --date <date>` prints every dial reading as text. The main check for
+   anything the mechanism computes: compare with the date's known sky, a published example, or
+   the eclipse canon.
+2. **Pictures:** `--render <file.png> --date <date> --view <view>` draws a frame offscreen; look
+   at it. Use dates that make mistakes obvious: the epoch (−204 May 12, first full moon of the
+   Saros dial), a known eclipse, a date when the planets are spread apart.
+3. **The live window:** start the app with `--control`, then `scripts/control.sh <command>` sends
+   it commands (`date`, `view`, `crank`, `capture <file.png>`) over a local socket; `capture`
+   saves the window's own frame, so animation, controls and the window's look are checked without
+   screen access.
+
+What Claude can't check: how the controls feel (dragging the crank, orbiting), and whether the
+look is right to the eye. List those for the owner to try by hand.
 
 ## Reading by kind of step
 
@@ -168,7 +220,7 @@ and the rules a step must respect.
 
 ### Project-specific checks
 
-<!-- step 0 or later: e.g. a validation or sanitizer run of the whole suite, a dependency audit. -->
+None yet.
 
 ## Project additions
 
