@@ -2,7 +2,7 @@
 
 Compiled 2026-12-06.
 
-Everything gathered before step 0 for building a real-time, date-driven Metal model of the Antikythera Mechanism the way [Lepine](https://github.com/dk-notice/lepine) models a watch movement. All gear counts for the recommended reconstruction are sourced and their ratios verified; the gaps left are drawing details and owner decisions. Sources are cited by short tags like \[F2021-SI\]; the full list with links and licences is to be added at the end of this page.
+Everything gathered before step 0 for building a real-time, date-driven Metal model of the Antikythera Mechanism the way [Lepine](https://github.com/dk-notice/lepine) models a watch movement. All gear counts for the recommended reconstruction are sourced and their ratios verified; the gaps left are drawing details and owner decisions. Sources are cited by short tags like \[F2021-SI\]; the full list with links and licences is in [Sources](#sources) at the end.
 
 ## At a glance
 
@@ -298,4 +298,56 @@ Nothing below blocks the core: the gear engine, ratios, calibration and astronom
 
 ## Sources
 
-The source list (tags, links, licences) is not yet copied here.
+Tags used in the brief. "Have" = a copy of the PDF is kept with the project's reference material (not in git). Licences as stated by the publisher; numbers (tooth counts, ratios, dates) are facts and can be used freely with credit, figures and videos cannot be copied without checking.
+
+### Primary: the recommended reconstruction
+
+| Tag | Source | Licence | Have | Used for |
+| --- | --- | --- | --- | --- |
+| F2021 | Freeth, Higgon, Dacanalis, MacDonald, Georgakopoulou & Wojcik, "A Model of the Cosmos in the ancient Greek Antikythera Mechanism", *Scientific Reports* 11:5821 (2021). [Article](https://www.nature.com/articles/s41598-021-84310-w) | CC BY 4.0 | – | The 2021 model, 69 gears, front Cosmos |
+| F2021-SI | Supplementary Information 4 to F2021 (59 pp., corrected Aug 2021). [PDF](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-021-84310-w/MediaObjects/41598_2021_84310_MOESM4_ESM.pdf) | CC BY 4.0 (videos CC BY-NC) | Yes | Table S8 surviving gears; Figs. S21, S23 front trains; Table S9 pin geometry; Tables S5–S6 period-relation errors; dimensions; calendar and leap-day scheme |
+| F2021-C | Author Correction to F2021, *Scientific Reports* 11:17361 (2021). [doi:10.1038/s41598-021-96382-9](https://doi.org/10.1038/s41598-021-96382-9) | CC BY 4.0 | – | Confirms changes are typographical only (ϒ vs Ψ; fractions −12/223, −5/93) |
+| F2006 | Freeth et al., "Decoding the ancient Greek astronomical calculator known as the Antikythera Mechanism", *Nature* 444:587–591 (2006). doi:10.1038/nature05357 | Publisher terms | – | Back gearing, lunar anomaly pin-and-slot, case size |
+| F2006-SN | Supplementary Notes to F2006 (24 pp.) | Publisher terms | Yes | CT tooth-count table with ranges and the Price/Karakalos/Wright mapping (Notes 3, p.13); tooth-counting method |
+| F2008 | Freeth, Jones, Steele & Bitsakis, "Calendars with Olympiad display and eclipse prediction on the Antikythera Mechanism", *Nature* 454:614–617 (2008). doi:10.1038/nature07130 | Publisher terms | – | Metonic calendar, Olympiad dial |
+| F2008-SI | Supplementary Information to F2008 (45 pp.) | Publisher terms | Yes | Revised gearing diagram with hypothetical back gears (Fig. 14, p.25); Metonic months and excluded days; Olympiad setup; provisional glyph times (Figs. 21–22); four-turn Saros rationale |
+| F2014 | Freeth, "Eclipse Prediction on the Ancient Greek Astronomical Calculating Machine Known as the Antikythera Mechanism", *PLOS ONE* 9(7):e103275 (2014). [doi:10.1371/journal.pone.0103275](https://doi.org/10.1371/journal.pone.0103275) | CC BY | Yes (main article only) | Eclipse Year Model; 205 BC epoch; FM1 −204 May 12; synchronizing eclipses; glyph-time errors |
+| F2014-SI | Supporting information to F2014 (Tables S1–S6, Notes S1–S5) | CC BY | **No** | Index-letter tables, revised glyph times. Still to fetch |
+| FJ2012 | Freeth & Jones, "The Cosmos in the Antikythera Mechanism", *ISAW Papers* 4 (2012). [Online](http://dlib.nyu.edu/awdl/isaw/isaw-papers/4/) | Open (NYU ISAW) | Yes | Calibration procedure (§3.9); spoke and pillar measurements; pointer and inscription sizes; 2012 front model for comparison |
+
+### Epoch, calendar and other reconstructions
+
+| Tag | Source | Have | Used for |
+| --- | --- | --- | --- |
+| CE2014 | Carman & Evans, "On the epoch of the Antikythera mechanism and its eclipse predictor", *Archive for History of Exact Sciences* (2014). doi:10.1007/s00407-014-0145-5 (volume/pages unverified) | – | Independent 205 BC epoch |
+| J2020 | Jones, *ISAW Papers* 17 (2020), on the Saros dial epoch | – | Confirms 205 BC; time error σ 1.85 h, +0.24 h per Saros |
+| J2017 | Jones, *A Portable Cosmos*, Oxford University Press (2017) | – | General reference; Metonic calendar |
+| I2017 | Iversen, on the Corinthian family of calendars (2017), as cited in the research notes; title not verified | – | Calendar epoch 23 Aug 205 BC |
+| BTDR2020 | Budiselic, Thoeni, Dubno & Ramsey, *Horological Journal* (2020) | – | Calendar ring \~354 holes (347–367) |
+| WB2024 | Woan & Bayley, *Horological Journal* (27 June 2024); [arXiv:2403.00040](https://arxiv.org/abs/2403.00040) | – | 355.24 or 354.08 holes; 365 not plausible |
+| VVL2022 | Voulgaris et al., [arXiv:2203.15045](https://arxiv.org/abs/2203.15045) (preprint) | – | Alternative 178 BC start |
+| V2026 | Voulgaris et al., *Heritage* (28 Feb 2026) | – | No-planets reconstruction; critique of the Dragon Hand |
+| W2002 | Wright, "A Planetarium Display for the Antikythera Mechanism", *Horological Journal* 144(5):169–173 (2002), and later papers to 2013 | – | Epicyclic pointer reconstruction (counts paywalled) |
+| CET2012 | Carman, Thorndike & Evans, "On the pin-and-slot device of the Antikythera Mechanism", *JHA* 43:93–116 (2012) | – | Indirect superior-planet mechanisms |
+| ECT2010 / CE2019 | Evans, Carman & Thorndike, *JHA* 41:1–40 (2010); Carman & Evans, *AHES* 73:619–659 (2019) | – | Non-uniform zodiac argument |
+| CDC2016 | Carman & Di Cocco, "The Moon Phase Anomaly in the Antikythera Mechanism", [*ISAW Papers* 11](http://dlib.nyu.edu/awdl/isaw/isaw-papers/11/) (2016) | – | Alternative moon-phase gearing |
+| P1974 | Price, *Gears from the Greeks* (1974) | – | Historical baseline |
+| SA2025 | Szigety & Arenas, [arXiv:2504.00327](https://arxiv.org/abs/2504.00327) (preprint) | – | Triangular-teeth error and jamming |
+
+### Reference data, scans and models
+
+| Tag | Source | Licence | Used for |
+| --- | --- | --- | --- |
+| JPL | [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), DE441 ephemeris | Public | Sun, Moon, planets for test dates |
+| NASA-EC | [NASA Eclipse website](https://eclipse.gsfc.nasa.gov/), Five Millennium Canon (Espenak & Meeus) | Public | Eclipse dates and types |
+| PAK2018 | Pakzad et al., improved CT of Fragment A, *PLOS ONE* (2018), [doi:10.1371/journal.pone.0207430](https://doi.org/10.1371/journal.pone.0207430); data [doi:10.7910/DVN/UCXZWU](https://doi.org/10.7910/DVN/UCXZWU) | Paper CC BY 4.0; dataset licence unconfirmed | Measuring back arbor positions |
+| NYU-FRAG | A. Jones, photogrammetry models of Fragments A, B, C, G-1, [NYU Faculty Digital Archive](https://archive.nyu.edu/handle/2451/60402) | CC BY 4.0 | "As found" look, scale |
+| NYU-PTM | 2005 HP PTM surface images, 82 fragments, [NYU](https://archive.nyu.edu/handle/2451/44191) | Not shown | Reading dial geometry |
+| SKF-A | Pakzad, Fragment A CT surface model, [Sketchfab](https://sketchfab.com/models/d7f48c8999c5406db1a9edba8a350a47) | CC BY 4.0 | Visual reference |
+| SHAM | Shambaugh, [SolidWorks CAD](https://theshamblog.com/cad-files-for-the-antikythera-mechanism/) (2014) | CC BY-NC-SA 4.0 | Cross-check only (2006/2012 model, known errors) |
+| SPIN | Spinellis, [Antikythera emulator](https://www.spinellis.gr/sw/ameso/index.en.html) | MIT | Cross-check of back gearing |
+
+### Research notes behind this brief
+
+- "Antikythera reconstructions compared" (report, with two addenda): comparison of reconstructions, test-data research, and the extractions from F2021-SI and the four later papers. All ratios in the brief were recomputed exactly with fractions during that research.
+- Values marked "computed" in the brief (cycle errors, ΔT) were calculated in that research from NASA formulas and modern mean periods; verify before hard-coding.
