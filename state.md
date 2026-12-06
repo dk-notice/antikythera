@@ -21,19 +21,19 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–8: the whole mechanism, plain look. Step 0 is done; step 1
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Step 0 is done; step 1
   (skeleton) is next: start it with `/next-step`.
 - The package exists with four placeholder modules and `ArchitectureTests`; there is no app code
   yet. Lepine (`dk-notice/lepine`, checked out beside this project) is the source to copy and
   adapt from: renderer, studio light, orbit camera, `scripts/make-app.sh`, reference-image tests.
   Foldscape (`dk-notice/foldscape`) is the model for video export (`MovieWriter.swift`, its
   `docs/features/timeline-and-video.md`).
-- Step 3 needs the back arbors' positions, which no paper gives as numbers: measure from [F2006]
-  (`reference/papers/F2006.pdf`) and the fragment scans, or choose, and record each as a decision.
-- Papers the owner may still find (step 3 benefits most): Freeth et al. 2008, *Nature* 454:614
-  (main article; the supplement is in hand); optional: Carman & Evans 2014, Budiselic et al.
-  2020, Jones 2017 (*A Portable Cosmos*). Open-access sources are fetched by the step that needs
-  them ([docs/research.md](docs/research.md#what-is-still-missing)).
+- Step 3 (layout) places every arbor and dial before anything is drawn: no paper gives the back
+  arbors' positions or the dials' sizes as numbers, so they are measured from the papers in
+  `reference/papers/` (F2006, F2008, F2008-SI, FJ2012, F2021-SI) and the fragment images, or
+  chosen, each marked which; the owner approves the drawings before step 4.
+- Papers still wanted (none blocks a step): see "Open questions". Open-access sources are fetched
+  by the step that needs them ([docs/research.md](docs/research.md#what-is-still-missing)).
 
 ### Part 1 is done when (owner, 2026-12-06)
 
@@ -73,6 +73,20 @@ Only what a step in any area must respect, one line each, with who decided and w
   sky tests two-sided wherever the error band is sourced; the case in Part 2.
 - Papers and other outside material stay in `reference/` (ignored by git); `ASSETS.md` lists
   them.
+- Mechanics settled before building (owner, 2026-12-06), each a setting where it says so, all in
+  one options value (`CLAUDE.md`, "Architecture"):
+  - Moon phase: the 2021 two-gear differential by default; Carman & Di Cocco's pin-and-slot
+    [CDC2016] as a setting, its Earth–Moon : Earth–Sun ratio defaulting to Aristarchus's 19:1.
+    Freeth's four-gear version (same output as two gears) is not offered.
+  - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) only as a parked idea, needing
+    the sign lengths from [ECT2010] or [CE2019].
+  - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
+    "reset needed" and a control, as on the original.
+  - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.
+  - Teeth: even triangles. No uneven dividing: nobody has published it tooth by tooth.
+  - Arbor and dial positions: measured where the evidence is clear, chosen where not, each marked
+    (step 3).
+  - Plates: each can be shown or hidden, to see the gearing.
 
 ### Rules a step in any area can break
 
@@ -89,7 +103,7 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 
 ## Open questions
 
-- The back arbors' positions (step 3): measured from which figures, or chosen.
+- Papers that would still help: the list in [docs/research.md](docs/research.md#papers-still-wanted).
 
 ## Known limits
 

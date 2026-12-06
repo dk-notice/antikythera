@@ -154,6 +154,11 @@ Each may import only the modules above it in this table, and only the frameworks
 - **Exact arithmetic.** Every train's ratio is an exact fraction, and every angle is computed
   from the moment through those fractions with 128-bit integers, then turned into a floating-point
   angle last. Nothing is added up frame by frame, so no dial can drift from the gearing.
+- **Reconstruction options are data** (owner, 2026-12-06). Every choice the user can switch (Moon
+  phase gearing, Dragon Hand, calendar ring holes, pointer reset, leap-year step, time faithful or
+  re-anchored, planet calibration) is a field of one options value passed into Mechanism with the
+  moment; Mechanism never reads a setting any other way. A test covers each option wherever its
+  output differs from the default.
 - **Time.** The input is a moment in Julian days (UT). Dates before 15 October 1582 are Julian
   calendar dates; years are astronomical (205 BC is year −204). The main drive wheel b1 turns once
   per 365¼ days [F2021-SI p.53].

@@ -290,7 +290,7 @@ Nothing below blocks the core: the gear engine, ratios, calibration and astronom
 | --- | --- | --- |
 | Back-plate arbor positions (x, y) | Drawing the back gearing; not the kinematics | Meshing pairs fix centre distances (sums of pitch radii); angles must be measured from \[F2006\] gearing figures, the CT volume (Harvard Dataverse) or the fragment scans, or chosen and documented. One published distance: axes n–o 24.4 mm |
 | Dial dimensions: zodiac, calendar and planet ring radii; spiral pitch and cell spacing of the Metonic and Saros dials; subsidiary dial sizes and positions | Drawing the dials | Measure from Fragment C (front) and the PTM images of the back (Fragments A, B, E, F), scaled by known gears |
-| Freeth 2014 supporting information (Tables S1–S6, Note S4) | Index-letter tables and revised glyph-time readings for the eclipse tests | Open access on PLOS ONE, same page as the main article |
+| Freeth 2014 supporting information (Tables S1–S6, Note S4) | Index-letter tables and revised glyph-time readings for the eclipse tests | Now in hand \[F2014-SI\] |
 | Planet calibration values | Starting phases of the five planets | Not published as numbers; becomes an owner decision using the procedure in Epoch and calibration |
 | Other reconstructions' tooth counts (Wright; Freeth & Jones 2012 front; Voulgaris Draconic gearing) | Only if alternatives are wanted | Wright's papers (paywalled: Antiquarian Horology 2003–07, Almagest 2013); \[FJ2012\] (have) for the 2012 front |
 | Licence of the Harvard Dataverse CT dataset | Only if the CT volume is used directly | The dataset's page |
@@ -304,35 +304,38 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 
 | Tag | Source | Licence | Have | Used for |
 | --- | --- | --- | --- | --- |
-| F2021 | Freeth, Higgon, Dacanalis, MacDonald, Georgakopoulou & Wojcik, "A Model of the Cosmos in the ancient Greek Antikythera Mechanism", *Scientific Reports* 11:5821 (2021). [Article](https://www.nature.com/articles/s41598-021-84310-w) | CC BY 4.0 | – | The 2021 model, 69 gears, front Cosmos |
+| F2021 | Freeth, Higgon, Dacanalis, MacDonald, Georgakopoulou & Wojcik, "A Model of the Cosmos in the ancient Greek Antikythera Mechanism", *Scientific Reports* 11:5821 (2021). [Article](https://www.nature.com/articles/s41598-021-84310-w) | CC BY 4.0 | Yes | The 2021 model, 69 gears, front Cosmos |
 | F2021-SI | Supplementary Information 4 to F2021 (59 pp., corrected Aug 2021). [PDF](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-021-84310-w/MediaObjects/41598_2021_84310_MOESM4_ESM.pdf) | CC BY 4.0 (videos CC BY-NC) | Yes | Table S8 surviving gears; Figs. S21, S23 front trains; Table S9 pin geometry; Tables S5–S6 period-relation errors; dimensions; calendar and leap-day scheme |
 | F2021-C | Author Correction to F2021, *Scientific Reports* 11:17361 (2021). [doi:10.1038/s41598-021-96382-9](https://doi.org/10.1038/s41598-021-96382-9) | CC BY 4.0 | – | Confirms changes are typographical only (ϒ vs Ψ; fractions −12/223, −5/93) |
-| F2006 | Freeth et al., "Decoding the ancient Greek astronomical calculator known as the Antikythera Mechanism", *Nature* 444:587–591 (2006). doi:10.1038/nature05357 | Publisher terms | – | Back gearing, lunar anomaly pin-and-slot, case size |
+| F2006 | Freeth et al., "Decoding the ancient Greek astronomical calculator known as the Antikythera Mechanism", *Nature* 444:587–591 (2006). doi:10.1038/nature05357 | Publisher terms | Yes | Back gearing, lunar anomaly pin-and-slot, case size |
 | F2006-SN | Supplementary Notes to F2006 (24 pp.) | Publisher terms | Yes | CT tooth-count table with ranges and the Price/Karakalos/Wright mapping (Notes 3, p.13); tooth-counting method |
-| F2008 | Freeth, Jones, Steele & Bitsakis, "Calendars with Olympiad display and eclipse prediction on the Antikythera Mechanism", *Nature* 454:614–617 (2008). doi:10.1038/nature07130 | Publisher terms | – | Metonic calendar, Olympiad dial |
+| F2008 | Freeth, Jones, Steele & Bitsakis, "Calendars with Olympiad display and eclipse prediction on the Antikythera Mechanism", *Nature* 454:614–617 (2008). doi:10.1038/nature07130 | Publisher terms | Yes | Metonic calendar, Olympiad dial |
 | F2008-SI | Supplementary Information to F2008 (45 pp.) | Publisher terms | Yes | Revised gearing diagram with hypothetical back gears (Fig. 14, p.25); Metonic months and excluded days; Olympiad setup; provisional glyph times (Figs. 21–22); four-turn Saros rationale |
-| F2014 | Freeth, "Eclipse Prediction on the Ancient Greek Astronomical Calculating Machine Known as the Antikythera Mechanism", *PLOS ONE* 9(7):e103275 (2014). [doi:10.1371/journal.pone.0103275](https://doi.org/10.1371/journal.pone.0103275) | CC BY | Yes (main article only) | Eclipse Year Model; 205 BC epoch; FM1 −204 May 12; synchronizing eclipses; glyph-time errors |
-| F2014-SI | Supporting information to F2014 (Tables S1–S6, Notes S1–S5) | CC BY | **No** | Index-letter tables, revised glyph times. Still to fetch |
+| F2014 | Freeth, "Eclipse Prediction on the Ancient Greek Astronomical Calculating Machine Known as the Antikythera Mechanism", *PLOS ONE* 9(7):e103275 (2014). [doi:10.1371/journal.pone.0103275](https://doi.org/10.1371/journal.pone.0103275) | CC BY | Yes | Eclipse Year Model; 205 BC epoch; FM1 −204 May 12; synchronizing eclipses; glyph-time errors |
+| F2014-SI | Supporting information to F2014: Figures S1–S21, Tables S1–S6, Notes S1–S5 (32 files, kept joined as one 59-page PDF) | CC BY | Yes | Index-letter tables, revised glyph times (Note S4, Table S3) |
 | FJ2012 | Freeth & Jones, "The Cosmos in the Antikythera Mechanism", *ISAW Papers* 4 (2012). [Online](http://dlib.nyu.edu/awdl/isaw/isaw-papers/4/) | Open (NYU ISAW) | Yes | Calibration procedure (§3.9); spoke and pillar measurements; pointer and inscription sizes; 2012 front model for comparison |
 
 ### Epoch, calendar and other reconstructions
 
 | Tag | Source | Have | Used for |
 | --- | --- | --- | --- |
-| CE2014 | Carman & Evans, "On the epoch of the Antikythera mechanism and its eclipse predictor", *Archive for History of Exact Sciences* (2014). doi:10.1007/s00407-014-0145-5 (volume/pages unverified) | – | Independent 205 BC epoch |
-| J2020 | Jones, *ISAW Papers* 17 (2020), on the Saros dial epoch | – | Confirms 205 BC; time error σ 1.85 h, +0.24 h per Saros |
+| CE2014 | Carman & Evans, "On the epoch of the Antikythera mechanism and its eclipse predictor", *Archive for History of Exact Sciences* 68(6):693–774 (2014). doi:10.1007/s00407-014-0145-5 | Yes | Independent 205 BC epoch |
+| J2020 | Jones, "The Epoch Dates of the Antikythera Mechanism (With an Appendix on its Authenticity)", [*ISAW Papers* 17](https://dlib.nyu.edu/awdl/isaw/isaw-papers/17) (2020) | Yes | Confirms 205 BC; time error σ 1.85 h, +0.24 h per Saros |
 | J2017 | Jones, *A Portable Cosmos*, Oxford University Press (2017) | – | General reference; Metonic calendar |
-| I2017 | Iversen, on the Corinthian family of calendars (2017), as cited in the research notes; title not verified | – | Calendar epoch 23 Aug 205 BC |
-| BTDR2020 | Budiselic, Thoeni, Dubno & Ramsey, *Horological Journal* (2020) | – | Calendar ring \~354 holes (347–367) |
-| WB2024 | Woan & Bayley, *Horological Journal* (27 June 2024); [arXiv:2403.00040](https://arxiv.org/abs/2403.00040) | – | 355.24 or 354.08 holes; 365 not plausible |
-| VVL2022 | Voulgaris et al., [arXiv:2203.15045](https://arxiv.org/abs/2203.15045) (preprint) | – | Alternative 178 BC start |
+| I2017 | Iversen, "The Calendar on the Antikythera Mechanism and the Corinthian Family of Calendars", *Hesperia* 86(1):129–203 (2017) | – | Calendar epoch 23 Aug 205 BC |
+| BTDR2020 | Budiselic, Thoeni, Dubno & Ramsey, "The Antikythera Mechanism – Evidence of a Lunar Calendar", parts 1 and 2, *Horological Journal* (digital December 2020, print March 2021) | – | Calendar ring \~354 holes (347–367) |
+| WB2024 | Woan & Bayley, "An improved calendar ring hole-count for the Antikythera mechanism", *Horological Journal* (27 June 2024); [arXiv:2403.00040](https://arxiv.org/abs/2403.00040) | Yes | 355.24 or 354.08 holes; 365 not plausible |
+| VVL2022 | Voulgaris, Mouratidis & Vossinakis, "The Initial Calibration Date of the Antikythera Mechanism after the Saros spiral mechanical Apokatastasis", [arXiv:2203.15045](https://arxiv.org/abs/2203.15045) (later published in *Almagest*) | Yes | Alternative 178 BC start |
 | V2026 | Voulgaris et al., *Heritage* (28 Feb 2026) | – | No-planets reconstruction; critique of the Dragon Hand |
 | W2002 | Wright, "A Planetarium Display for the Antikythera Mechanism", *Horological Journal* 144(5):169–173 (2002), and later papers to 2013 | – | Epicyclic pointer reconstruction (counts paywalled) |
 | CET2012 | Carman, Thorndike & Evans, "On the pin-and-slot device of the Antikythera Mechanism", *JHA* 43:93–116 (2012) | – | Indirect superior-planet mechanisms |
-| ECT2010 / CE2019 | Evans, Carman & Thorndike, *JHA* 41:1–40 (2010); Carman & Evans, *AHES* 73:619–659 (2019) | – | Non-uniform zodiac argument |
-| CDC2016 | Carman & Di Cocco, "The Moon Phase Anomaly in the Antikythera Mechanism", [*ISAW Papers* 11](http://dlib.nyu.edu/awdl/isaw/isaw-papers/11/) (2016) | – | Alternative moon-phase gearing |
+| ECT2010 / CE2019 | Evans, Carman & Thorndike, "Solar anomaly and planetary displays in the Antikythera Mechanism", *JHA* 41(1):1–39 (2010); Carman & Evans, "Babylonian solar theory on the Antikythera mechanism", *AHES* 73:619–659 (2019) | – | Non-uniform zodiac argument |
+| IAM2016 | Special issue "The Inscriptions of the Antikythera Mechanism", *Almagest* 7(1) (2016), 311 pp.: the front cover, front dial and parapegma, back dial and back plate, and back cover inscriptions, with dial descriptions ([NYU archive](https://archive.nyu.edu/handle/2451/71597)) | Yes | Dial layouts and inscriptions: step 3 (layout) and the Part 2 inscriptions |
+| IJ2019 | Iversen & Jones, "The Back Plate Inscription and eclipse scheme of the Antikythera Mechanism revisited", *AHES* 73:469–511 (2019) ([NYU archive](https://archive.nyu.edu/bitstream/2451/48012/2/Iversen%20and%20Jones%202019%20BPI%20AHES.pdf)) | Yes | Revised eclipse-scheme readings, for the eclipse tests |
+| V2025-ZOD | Voulgaris, "Reconstructing the Antikythera Mechanism's central front dial parts – division and placement of the zodiac dial ring", *Journal of Astronomical History and Heritage* 28(1):257–279 (2025); [arXiv:2505.08484](https://arxiv.org/abs/2505.08484) | Yes | Zodiac ring division and placement: step 3 (layout) |
+| CDC2016 | Carman & Di Cocco, "The Moon Phase Anomaly in the Antikythera Mechanism", [*ISAW Papers* 11](http://dlib.nyu.edu/awdl/isaw/isaw-papers/11/) (2016); open access, read online | – | Alternative moon-phase gearing |
 | P1974 | Price, *Gears from the Greeks* (1974) | – | Historical baseline |
-| SA2025 | Szigety & Arenas, [arXiv:2504.00327](https://arxiv.org/abs/2504.00327) (preprint) | – | Triangular-teeth error and jamming |
+| SA2025 | Szigety & Arenas, "The Impact of Triangular-Toothed Gears on the Functionality of the Antikythera Mechanism", [arXiv:2504.00327](https://arxiv.org/abs/2504.00327) (preprint) | Yes | Triangular-teeth error and jamming |
 
 ### Reference data, scans and models
 
@@ -346,6 +349,20 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 | SKF-A | Pakzad, Fragment A CT surface model, [Sketchfab](https://sketchfab.com/models/d7f48c8999c5406db1a9edba8a350a47) | CC BY 4.0 | Visual reference |
 | SHAM | Shambaugh, [SolidWorks CAD](https://theshamblog.com/cad-files-for-the-antikythera-mechanism/) (2014) | CC BY-NC-SA 4.0 | Cross-check only (2006/2012 model, known errors) |
 | SPIN | Spinellis, [Antikythera emulator](https://www.spinellis.gr/sw/ameso/index.en.html) | MIT | Cross-check of back gearing |
+
+### Papers still wanted
+
+None blocks a step. In order of use:
+
+| Tag | Paper | Would help with |
+|---|---|---|
+| ECT2010 | Evans, J., Carman, C. C. & Thorndike, A. S. "Solar anomaly and planetary displays in the Antikythera Mechanism." *Journal for the History of Astronomy* 41(1), 1–39 (2010). A free copy may be on the [University of Puget Sound repository](https://soundideas.pugetsound.edu/faculty_pubs/65) | The uneven zodiac setting (sign lengths); the case against 2021's even scale |
+| CE2019 | Carman, C. C. & Evans, J. "Babylonian solar theory on the Antikythera mechanism." *Archive for History of Exact Sciences* 73, 619–659 (2019) | The same, refined |
+| I2017 | Iversen, P. A. "The Calendar on the Antikythera Mechanism and the Corinthian Family of Calendars." *Hesperia* 86(1), 129–203 (2017) | Step 2: the Metonic calendar's months and its start, 23 Aug 205 BC, from the primary source |
+| W2006 | Wright, M. T. "The Antikythera Mechanism and the early history of the Moon-phase display." *Antiquarian Horology* 29(3), 319–329 (2006) | Step 6: the two-gear moon phase as first proposed (CDC2016 already gives the Fragment C measurements) |
+| BTDR2020 | Budiselic, C., Thoeni, A., Dubno, M. & Ramsey, A. T. "The Antikythera Mechanism – Evidence of a Lunar Calendar," parts 1 and 2. *Horological Journal* (2020/2021) | The 354-hole setting; WB2024, in hand, already gives the count |
+| CET2012 | Carman, C. C., Thorndike, A. S. & Evans, J. "On the pin-and-slot device of the Antikythera Mechanism, with a new application to the superior planets." *Journal for the History of Astronomy* 43(1), 93–116 (2012) | Only for alternative planet mechanisms |
+| J2017 | Jones, A. *A Portable Cosmos: Revealing the Antikythera Mechanism, Scientific Wonder of the Ancient World.* Oxford University Press (2017) | General reference; IAM2016 covers most of what Part 2 needs |
 
 ### Research notes behind this brief
 
