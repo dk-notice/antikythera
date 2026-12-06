@@ -328,7 +328,9 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 | VVL2022 | Voulgaris, Mouratidis & Vossinakis, "The Initial Calibration Date of the Antikythera Mechanism after the Saros spiral mechanical Apokatastasis", [arXiv:2203.15045](https://arxiv.org/abs/2203.15045) (later published in *Almagest*) | Yes | Alternative 178 BC start |
 | V2026 | Voulgaris et al., *Heritage* (28 Feb 2026) | – | No-planets reconstruction; critique of the Dragon Hand |
 | W2002 | Wright, "A Planetarium Display for the Antikythera Mechanism", *Horological Journal* 144(5):169–173 (2002), and later papers to 2013 | – | Epicyclic pointer reconstruction (counts paywalled) |
-| CET2012 | Carman, Thorndike & Evans, "On the pin-and-slot device of the Antikythera Mechanism", *JHA* 43:93–116 (2012) | – | Indirect superior-planet mechanisms |
+| CET2012 | Carman, Thorndike & Evans, "On the pin-and-slot device of the Antikythera Mechanism, with a new application to the superior planets", *JHA* 43(1):93–116 (2012) | Yes | Indirect superior-planet mechanisms |
+| ASCE2014 | Anastasiou, Seiradakis, Carman & Efstathiou, "The Antikythera Mechanism: the construction of the Metonic pointer and the back plate spirals", *JHA* 45(4) (2014) | Yes | The back spirals' geometry and the Metonic pointer's follower: step 3 (layout) and step 5 |
+| C2017 | Carman, "The Final Date of the Antikythera Mechanism", *JHA* 48(3):312–323 (2017) | Yes | Dating argument; background |
 | ECT2010 / CE2019 | Evans, Carman & Thorndike, "Solar anomaly and planetary displays in the Antikythera Mechanism", *JHA* 41(1):1–39 (2010); Carman & Evans, "Babylonian solar theory on the Antikythera mechanism", *AHES* 73:619–659 (2019) | – | Non-uniform zodiac argument |
 | IAM2016 | Special issue "The Inscriptions of the Antikythera Mechanism", *Almagest* 7(1) (2016), 311 pp.: the front cover, front dial and parapegma, back dial and back plate, and back cover inscriptions, with dial descriptions ([NYU archive](https://archive.nyu.edu/handle/2451/71597)) | Yes | Dial layouts and inscriptions: step 3 (layout) and the Part 2 inscriptions |
 | IJ2019 | Iversen & Jones, "The Back Plate Inscription and eclipse scheme of the Antikythera Mechanism revisited", *AHES* 73:469–511 (2019) ([NYU archive](https://archive.nyu.edu/bitstream/2451/48012/2/Iversen%20and%20Jones%202019%20BPI%20AHES.pdf)) | Yes | Revised eclipse-scheme readings, for the eclipse tests |
@@ -357,11 +359,10 @@ None blocks a step. In order of use:
 | Tag | Paper | Would help with |
 |---|---|---|
 | ECT2010 | Evans, J., Carman, C. C. & Thorndike, A. S. "Solar anomaly and planetary displays in the Antikythera Mechanism." *Journal for the History of Astronomy* 41(1), 1–39 (2010). A free copy may be on the [University of Puget Sound repository](https://soundideas.pugetsound.edu/faculty_pubs/65) | The uneven zodiac setting (sign lengths); the case against 2021's even scale |
-| CE2019 | Carman, C. C. & Evans, J. "Babylonian solar theory on the Antikythera mechanism." *Archive for History of Exact Sciences* 73, 619–659 (2019) | The same, refined |
+| CE2019 | Carman, C. C. & Evans, J. "Babylonian solar theory on the Antikythera mechanism." *Archive for History of Exact Sciences* 73, 619–659 (2019). CONICET's repository lists it but its file is restricted | The same, refined |
 | I2017 | Iversen, P. A. "The Calendar on the Antikythera Mechanism and the Corinthian Family of Calendars." *Hesperia* 86(1), 129–203 (2017) | Step 2: the Metonic calendar's months and its start, 23 Aug 205 BC, from the primary source |
 | W2006 | Wright, M. T. "The Antikythera Mechanism and the early history of the Moon-phase display." *Antiquarian Horology* 29(3), 319–329 (2006) | Step 6: the two-gear moon phase as first proposed (CDC2016 already gives the Fragment C measurements) |
 | BTDR2020 | Budiselic, C., Thoeni, A., Dubno, M. & Ramsey, A. T. "The Antikythera Mechanism – Evidence of a Lunar Calendar," parts 1 and 2. *Horological Journal* (2020/2021) | The 354-hole setting; WB2024, in hand, already gives the count |
-| CET2012 | Carman, C. C., Thorndike, A. S. & Evans, J. "On the pin-and-slot device of the Antikythera Mechanism, with a new application to the superior planets." *Journal for the History of Astronomy* 43(1), 93–116 (2012) | Only for alternative planet mechanisms |
 | J2017 | Jones, A. *A Portable Cosmos: Revealing the Antikythera Mechanism, Scientific Wonder of the Ancient World.* Oxford University Press (2017) | General reference; IAM2016 covers most of what Part 2 needs |
 
 ### Research notes behind this brief
