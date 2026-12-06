@@ -30,7 +30,7 @@ Table S8]) turning with the date. Lepine's renderer, studio light and orbit came
 `--render` writes a PNG, `--readout` prints the date and b1's angle, and `--control` starts the
 control channel, with `scripts/control.sh` sending it `date`, `view` and `capture` (the window
 saves its own frame as a PNG). Dates are converted to and from Julian days here (Julian and Gregorian
-calendars, BC years included [Meeus ch. 7]), since `--date` needs them (moved from step 2,
+calendars, BC years included [M1998 ch. 7]), since `--date` needs them (moved from step 2,
 owner, 2026-12-06). Only Lepine's plain studio-lit drawing is adapted; its ray tracing,
 ambient occlusion and depth of field wait for Part 2 (owner, 2026-12-06). `scripts/make-app.sh` builds `build/Antikythera.app`. The owner sees:
 a bronze wheel that turns once a year as the date changes. Tested: b1's angle from the date; calendar
