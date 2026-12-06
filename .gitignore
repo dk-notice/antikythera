@@ -13,3 +13,5 @@ build/
 # template:end basics
 
 # This project's own entries go below.
+# Reference material (papers, scans) that isn't ours to redistribute: see ASSETS.md.
+reference/
