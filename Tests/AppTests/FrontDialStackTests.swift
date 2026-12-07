@@ -1,6 +1,7 @@
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Renderer
 
 /// The front dial's parts lie in layers front to back (`FrontDial`). Each turns about the center
 /// on its own, so two parts can meet only if their depths overlap where their reaches do: each
@@ -50,5 +51,16 @@ import Mechanism
     @Test func defaultStackIsNotLifted() {
         let lifts = FrontDial.lifts(lunarDay: false, dragonHand: false)
         #expect(lifts.dragonHand == 0 && lifts.sunAndMoon == 0)
+    }
+
+    /// The Dragon Hand and the eclipse-limit triangles are drawn only when the hand is fitted: two
+    /// more parts, the hand with the pointers and the triangles with the plate.
+    @Test func handAndTrianglesOnlyWhenFitted() throws {
+        let dial = try FrontDial(renderer: try FrameRenderer())
+        let moment = try #require(CalendarDate("-204-12-20T00:54")).moment
+        var fitted = ReconstructionOptions.standard
+        fitted.dragonHand = true
+        #expect(dial.items(at: moment, options: fitted).count == dial.items(at: moment, options: .standard).count + 1)
+        #expect(dial.plateItems(at: moment, options: fitted).count == dial.plateItems(at: moment, options: .standard).count + 1)
     }
 }

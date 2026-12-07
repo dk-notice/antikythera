@@ -102,7 +102,7 @@ struct FrontDial {
     private let eclipseLimits: Part
     /// Each planet's stone on its ring and, for the superior planets, the small opposition stone.
     private let stones: [Planet.Name: Part]
-    private let oppositionStone: Part
+    private let oppositionStone: MeshHandle
     private let dragonHand: Part
     /// The pointers, each with a riser joining it to its disc for the Date, the
     /// golden sphere, the Moon pointer, the phase sphere's two halves, and the central arbor.
@@ -176,9 +176,8 @@ struct FrontDial {
         stones = Dictionary(uniqueKeysWithValues: Planet.Name.allCases.map { planet in
             (planet, Part(mesh: stone, z: Self.discMiddle(planet.rawValue) + Self.discThickness / 2, material: Self.stoneMaterial(planet)))
         })
-        oppositionStone = Part(mesh: try renderer.upload(SphereShape.cabochon(diameter: FrontDialLayout.oppositionStoneDiameter,
-                                                                               height: FrontDialLayout.oppositionStoneHeight)),
-                               z: 0, material: .bronze)  // z and material from the planet's stone
+        oppositionStone = try renderer.upload(SphereShape.cabochon(diameter: FrontDialLayout.oppositionStoneDiameter,
+                                                                    height: FrontDialLayout.oppositionStoneHeight))
         dragonHand = Part(mesh: try renderer.upload(PointerShape.dragonHandMesh()), z: Self.dragonMiddle, material: .darkPaleBronze)
         sunPointer = Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.sunPointer)), z: Self.sunMiddle,
                           material: .darkPaleBronze)
@@ -215,7 +214,8 @@ struct FrontDial {
             items.append(DrawItem(mesh: eclipseLimits.mesh, transform: Self.turned(dials: dials.sunPointer, z: eclipseLimits.z),
                                   material: eclipseLimits.material))
         }
-        for (planet, ring) in planetRings {
+        for planet in Planet.Name.allCases {
+            let ring = planetRings[planet]!
             items.append(DrawItem(mesh: ring.mesh, transform: Self.turned(dials: dials.planets[planet]!, z: ring.z), material: ring.material))
         }
         return items
@@ -254,11 +254,12 @@ struct FrontDial {
         }
         // The stones lie on their rings, so they stay with the pointers when the plate is hidden,
         // as the spheres do; each opposition stone half way round from its planet's.
-        for (planet, stone) in stones {
+        for planet in Planet.Name.allCases {
+            let stone = stones[planet]!
             let direction = dials.planets[planet]!, out = FrontDialLayout.stoneRadiusOut(planet)
             items.append(DrawItem(mesh: stone.mesh, transform: Self.turned(dials: direction, z: stone.z, out: out), material: stone.material))
             if FrontDialLayout.hasOppositionStone(planet) {
-                items.append(DrawItem(mesh: oppositionStone.mesh, transform: Self.turned(dials: direction + 180, z: stone.z, out: out),
+                items.append(DrawItem(mesh: oppositionStone, transform: Self.turned(dials: direction + 180, z: stone.z, out: out),
                                       material: stone.material))
             }
         }
