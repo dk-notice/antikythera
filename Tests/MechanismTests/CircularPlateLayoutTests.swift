@@ -80,6 +80,12 @@ import Testing
             parts.append(Part(name: "tube \(tube)", footprint: .circle(origin, FrontGearLayout.tubeRadius(tube)),
                               depth: layout.strapFront...top, isCentral: true))
         }
+        // The short pillars' tenons stand above the Strap, into the first layers behind the plate.
+        for pillar in FrontLayout.shortPillars {
+            let body = (pillar.width * pillar.width + pillar.depth * pillar.depth).squareRoot() / 2
+            parts.append(Part(name: "tenon \(pillar.name)", footprint: .circle(pillar.position, body / 2),
+                              depth: layout.strapFront...(FrontGearLayout.b1Front + pillar.height)))
+        }
         for pillar in FrontLayout.longPillars {
             let body = (pillar.width * pillar.width + pillar.depth * pillar.depth).squareRoot() / 2
             parts.append(Part(name: "pillar \(pillar.name)", footprint: .circle(pillar.position, body),

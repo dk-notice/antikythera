@@ -125,6 +125,12 @@ public struct SpokeLayout: Sendable, Equatable {
             return SpokeLayout(rimInnerRadius: gear.rootRadius - 4, spokeWidth: 0, hubRadius: 0,
                                bearingDiameter: 0, count: 0)  // chosen (step 4a)
         }
+        // The Circular Plate's fixed 56 has a hole through its center big enough for all the
+        // nested output tubes [F2021-SI p.50]: a solid ring round the Date tube (step 7d).
+        if gear.label == "fixed 56" {
+            return SpokeLayout(rimInnerRadius: CircularPlateLayout.boreRadius, spokeWidth: 0, hubRadius: 0,
+                               bearingDiameter: 0, count: 0)  // [F2021-SI p.50]; bore chosen (step 7d)
+        }
         guard gear.rootRadius >= 12 else { return nil }  // chosen (step 4a)
         // k1 carries the pin and k2 the slot, both within 11 mm of their axes, where spokes'
         // openings would be: solid discs (step 4b).
