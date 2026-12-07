@@ -134,10 +134,10 @@ date.
   (one-off, step 8d).
 - In the running window: `anchor`, `readout`, `capture`, `step 1 year` and `anchor faithful` over
   the control channel. A year on, the re-anchored Moon read first quarter (one-off, step 8d).
+- Used by hand in the window (owner, 2026-12-07): the Time group re-anchors the dials.
 
 ## Not checked
 
-- The Time group in the Settings panel, by eye and by hand.
 - Anchor dates outside JPL's two windows are checked only through ModernSky's published accuracy.
 
 ## Known limits
