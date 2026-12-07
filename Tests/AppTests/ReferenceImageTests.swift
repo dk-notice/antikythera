@@ -18,6 +18,7 @@ import Renderer
         let date: String
         let view: OrbitCamera.View
         var ring = ReconstructionOptions.CalendarRingKind.egyptian365
+        var dragonHand = false
         var testDescription: String { name }
     }
 
@@ -29,6 +30,9 @@ import Renderer
         Case(name: "back-quarter-year", date: "-204-08-12T13:21", view: .back),
         // The 354-day lunar ring with its lunar-day pointer (step 6c).
         Case(name: "front-lunar-ring", date: "-204-08-12T13:21", view: .front, ring: .lunar354),
+        // The Dragon Hand and the eclipse-limit triangles at the new moon of Saros cell 8's solar
+        // glyph, the hand's Head 11° from the Sun, inside the wider limit (step 7b).
+        Case(name: "front-dragon-hand", date: "-204-12-20T00:54", view: .front, dragonHand: true),
     ]
 
     /// Small enough to keep the stored files small, large enough to show the spokes' holes.
@@ -53,6 +57,7 @@ import Renderer
         options.date = try #require(CalendarDate(testCase.date))
         options.view = testCase.view
         options.calendarRing = testCase.ring
+        options.dragonHand = testCase.dragonHand
         let image = try AntikytheraMain.frame(options, width: Self.size.width, height: Self.size.height)
 
         try FileManager.default.createDirectory(at: Self.outputFolder, withIntermediateDirectories: true)
