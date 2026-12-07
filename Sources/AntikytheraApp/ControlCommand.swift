@@ -2,11 +2,18 @@ import Foundation
 import Mechanism
 
 /// One thing a user can do to a running window, as the control channel receives it: a line of
-/// text such as `date -204-05-12`. The window's own controls will run the same commands (step 8),
-/// so a feature checked through the channel is the feature a user gets (CLAUDE.md, "Every action
-/// runs without the window").
+/// text such as `date -204-05-12`. The window's own controls run the same commands, so a feature
+/// checked through the channel is the feature a user gets (CLAUDE.md, "Every action runs without
+/// the window").
 ///
-///     date <date>          show that moment (`-204-05-12`, `2026-12-06T18:30`, UT)
+///     date <date>          show that moment (`-204-05-12`, `205 BC May 12 13:21`,
+///                          `2026-12-06T18:30`, UT: `DateEntry`)
+///     step <n> day|month|year   move by whole days, or by calendar months or years keeping the
+///                          day and time; negative moves back
+///     now                  show the moment the clock reads now
+///     run <days a second>  run on at that speed (`1`, `0.5`, `1/24`; negative runs backwards;
+///                          at most `Running.fastest` either way)
+///     stop                 stop running where it has got to
 ///     view front|back      look at a face
 ///     camera <yaw> <pitch> <distance>   orbit and zoom: degrees, degrees, millimeters (what
 ///                          dragging and scrolling in the window do)
@@ -32,6 +39,10 @@ import Mechanism
 ///     dragon-hand on|off   whether the hypothetical Dragon Hand is fitted
 enum ControlCommand: Equatable {
     case date(CalendarDate)
+    case step(count: Int, unit: StepUnit)
+    case now
+    case run(daysPerSecond: Fraction)
+    case stop
     case view(OrbitCamera.View)
     case camera(OrbitCamera)
     case plates(Set<Plate>)
@@ -49,7 +60,12 @@ enum ControlCommand: Equatable {
     /// True: fitted.
     case dragonHand(Bool)
 
-    static let usage = "commands: date <date>, view front|back, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off"
+    /// What `step` counts.
+    enum StepUnit: String, CaseIterable {
+        case day, month, year
+    }
+
+    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, view front|back, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -58,10 +74,28 @@ enum ControlCommand: Equatable {
         let argument = trimmed.dropFirst(name.count).trimmingCharacters(in: .whitespaces)
         switch name {
         case "date":
-            guard let date = CalendarDate(argument) else {
-                return .failure(CommandError("not a date: \"\(argument)\" (e.g. -204-05-12 or 2026-12-06T18:30)"))
+            guard let date = DateEntry.parse(argument) else {
+                return .failure(CommandError("not a date: \"\(argument)\" (e.g. \(DateEntry.example))"))
             }
             return .success(.date(date))
+        case "step":
+            let words = argument.split(separator: " ")
+            // "1 days" reads as well as "1 day".
+            guard words.count == 2, let count = Int(words[0]), (-100_000...100_000).contains(count), count != 0,
+                  let unit = StepUnit(rawValue: words[1].hasSuffix("s") ? String(words[1].dropLast()) : String(words[1]))
+            else {
+                return .failure(CommandError("step needs a whole number (not 0) and day, month or year, e.g. step -1 month"))
+            }
+            return .success(.step(count: count, unit: unit))
+        case "now" where argument.isEmpty:
+            return .success(.now)
+        case "run":
+            guard let speed = Running.speed(argument) else {
+                return .failure(CommandError("run needs days a second, not 0, at most \(Running.fastest) either way: e.g. run 1, run -0.5, run 1/24"))
+            }
+            return .success(.run(daysPerSecond: speed))
+        case "stop" where argument.isEmpty:
+            return .success(.stop)
         case "view":
             guard let view = OrbitCamera.View(rawValue: argument) else {
                 return .failure(CommandError("not a view: \"\(argument)\" (front or back)"))

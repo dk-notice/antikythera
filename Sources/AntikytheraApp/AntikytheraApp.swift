@@ -20,9 +20,11 @@ struct AntikytheraApp: App {
         let renderer = try FrameRenderer()
         let options = AntikytheraApp.launchOptions
         let moment = options.moment
-        return Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
-                      moment: moment, view: options.view, plates: options.plates,
-                      options: options.reconstruction(at: moment))
+        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+                            moment: moment, view: options.view, plates: options.plates,
+                            options: options.reconstruction(at: moment))
+        if let speed = options.run { _ = try viewer.perform(.run(daysPerSecond: speed)) }
+        return viewer
     }
 
     var body: some Scene {

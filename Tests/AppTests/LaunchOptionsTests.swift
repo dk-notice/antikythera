@@ -112,4 +112,14 @@ import Mechanism
             #expect(parse(line) == nil, "\(line)")
         }
     }
+
+    /// `--run` starts the window running; nothing else runs. `--date` takes the historians' form.
+    @Test func runIsForTheWindowAndDatesTakeBothForms() throws {
+        #expect(parse("--run -1/24")?.run == Fraction(-1, 24))
+        #expect(parse("--run 0") == nil)
+        #expect(parse("--readout --run 1") == nil)
+        #expect(parse("--render out.png --run 1") == nil)
+        let options = try #require(try? LaunchOptions.parse(["--date", "205 BC May 12 13:21"]).get())
+        #expect(options.date == CalendarDate("-204-05-12T13:21"))
+    }
 }

@@ -14,10 +14,16 @@ final class Viewer {
     /// The reconstruction options shown; under the manual pointer reset, the window keeps the
     /// moment of the last reset here.
     var options: ReconstructionOptions
+    /// Set while the window runs on by itself (`run`); nil while it stands still.
+    var running: Running?
+    /// The speed the window last ran at, or 1 day a second: what Play starts at.
+    var speed = Fraction(1)
     /// The window's drawable size in pixels, so a capture matches what is on screen. Before the
     /// window draws, the default size.
     @ObservationIgnored var drawableSize = (width: AntikytheraApp.defaultSize.width,
                                             height: AntikytheraApp.defaultSize.height)
+    /// The app's monotonic clock, which a run is timed by; a test sets its own.
+    @ObservationIgnored var clock: () -> ContinuousClock.Instant = { .now }
     @ObservationIgnored let renderer: FrameRenderer
     @ObservationIgnored let scene: MechanismScene
 
@@ -29,6 +35,35 @@ final class Viewer {
         self.camera = OrbitCamera(view)
         self.plates = plates
         self.options = options
+    }
+
+    /// The earliest moment shown: the start of the first day `CalendarDate` can name, 1 January
+    /// 4713 BC. A run backwards stops there.
+    static let earliest = CalendarDate(year: -4712, month: 1, day: 1)!.moment
+
+    /// While running, brings the moment up to where the run has got to: the window calls this
+    /// before each frame, and `perform` before each command.
+    func advance() {
+        guard let running else { return }
+        let reached = running.moment(at: clock())
+        if reached < Self.earliest {
+            moment = Self.earliest
+            self.running = nil
+        } else if reached != moment {
+            moment = reached
+        }
+    }
+
+    /// Shows `target`; a run carries on from there at the same speed.
+    private func show(_ target: Moment) throws -> String {
+        guard !(target < Self.earliest) else {
+            throw CommandError("before \(CalendarDate(Self.earliest)), the earliest date shown")
+        }
+        moment = target
+        if let running {
+            self.running = Running(from: target, startedAt: clock(), daysPerSecond: running.daysPerSecond)
+        }
+        return "date \(CalendarDate(target))"
     }
 
     /// The dials' readings now, with the options shown.
@@ -47,10 +82,30 @@ final class Viewer {
 
     /// Runs one command and returns the reply: what it did, or the readout.
     func perform(_ command: ControlCommand) throws -> String {
+        advance()
         switch command {
         case .date(let date):
-            moment = date.moment
-            return "date \(date)"
+            return try show(date.moment)
+        case .step(let count, let unit):
+            switch unit {
+            case .day:
+                return try show(moment.adding(days: Fraction(count)))
+            case .month, .year:
+                guard let date = CalendarDate(moment).adding(months: unit == .year ? count * 12 : count) else {
+                    throw CommandError("before \(CalendarDate(Self.earliest)), the earliest date shown")
+                }
+                return try show(date.moment)
+            }
+        case .now:
+            return try show(Moment(Date()))
+        case .run(let daysPerSecond):
+            running = Running(from: moment, startedAt: clock(), daysPerSecond: daysPerSecond)
+            speed = daysPerSecond
+            return "running \(daysPerSecond) days a second from \(CalendarDate(moment))"
+        case .stop:
+            guard running != nil else { return "not running; date \(CalendarDate(moment))" }
+            running = nil
+            return "stopped at \(CalendarDate(moment))"
         case .view(let view):
             camera = OrbitCamera(view)
             return "view \(view.rawValue)"
