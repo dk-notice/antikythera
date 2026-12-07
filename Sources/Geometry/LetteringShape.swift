@@ -1,0 +1,163 @@
+import CoreGraphics
+import CoreText
+import Foundation
+import Mechanism
+
+/// Engraved letters on a plate (`Lettering`), as one mesh in plate millimeters: each letter's
+/// outline from a system font through Core Text, flattened into straight pieces and filled, a
+/// slab `depth` thick centered on z = 0, laid on the plate like the engraved lines
+/// (`EngravingShape`). A barred line gets a bar over it, as an engraved strip.
+public enum LetteringShape {
+    /// Helvetica has the Greek capitals, and a plain, even stroke like an inscription's.
+    static let fontName = "Helvetica"
+    /// Curves are cut into straight pieces at most this long.
+    static let maxCurveStep = 0.05  // millimeters; chosen (step 5c)
+
+    public static func mesh(_ lines: [Lettering], depth: Double) -> Mesh {
+        var mesh = Mesh()
+        for line in lines {
+            for outline in outlines(of: line) {
+                mesh.append(Extrusion.mesh(of: outline, thickness: depth))
+            }
+            if line.barred, let bar = bar(over: line) {
+                mesh.append(EngravingShape.mesh(lines: [bar], width: line.height * 0.12, depth: depth))
+            }
+        }
+        return mesh
+    }
+
+    /// The line's letters as filled outlines on the plate.
+    public static func outlines(of line: Lettering) -> [Outline] {
+        let loops = letterLoops(line.text, height: line.height).map { $0.map { place($0, on: line) } }
+        return outlines(from: loops)
+    }
+
+    /// The bar over a line: just above its capitals, as wide as its letters.
+    static func bar(over line: Lettering) -> [PlanePoint]? {
+        let points = letterLoops(line.text, height: line.height).flatMap { $0 }
+        guard let left = points.map(\.x).min(), let right = points.map(\.x).max() else { return nil }
+        let y = line.height * 0.82  // above the capitals' middle, clear of their tops
+        return [place(SIMD2(left, y), on: line), place(SIMD2(right, y), on: line)]
+    }
+
+    /// The letters' outlines in the text's own frame, millimeters: x along the line, y up, the
+    /// origin halfway along and halfway up the capitals. Each loop is a closed run of points.
+    static func letterLoops(_ text: String, height: Double) -> [[SIMD2<Double>]] {
+        let unit = CTFontCreateWithName(fontName as CFString, 1, nil)
+        let font = CTFontCreateWithName(fontName as CFString, height / CTFontGetCapHeight(unit), nil)
+        let attributed = NSAttributedString(string: text, attributes: [.init(kCTFontAttributeName as String): font])
+        let ctLine = CTLineCreateWithAttributedString(attributed)
+        let width = CTLineGetTypographicBounds(ctLine, nil, nil, nil)
+        let offset = SIMD2(-width / 2, -CTFontGetCapHeight(font) / 2)
+        var loops: [[SIMD2<Double>]] = []
+        for run in CTLineGetGlyphRuns(ctLine) as! [CTRun] {
+            let count = CTRunGetGlyphCount(run)
+            var glyphs = [CGGlyph](repeating: 0, count: count)
+            var positions = [CGPoint](repeating: .zero, count: count)
+            CTRunGetGlyphs(run, CFRange(location: 0, length: count), &glyphs)
+            CTRunGetPositions(run, CFRange(location: 0, length: count), &positions)
+            let runFont = (CTRunGetAttributes(run) as NSDictionary)[kCTFontAttributeName as String] as! CTFont
+            for (glyph, position) in zip(glyphs, positions) {
+                guard let path = CTFontCreatePathForGlyph(runFont, glyph, nil) else { continue }
+                let shift = SIMD2(Double(position.x), Double(position.y)) + offset
+                loops += flatten(path).map { $0.map { $0 + shift } }
+            }
+        }
+        return loops
+    }
+
+    /// A path's closed loops as runs of points, its curves cut into short straight pieces.
+    static func flatten(_ path: CGPath) -> [[SIMD2<Double>]] {
+        var loops: [[SIMD2<Double>]] = []
+        var current: [SIMD2<Double>] = []
+        func point(_ p: CGPoint) -> SIMD2<Double> { SIMD2(Double(p.x), Double(p.y)) }
+        func curve(_ control: [SIMD2<Double>]) {
+            guard let start = current.last, let end = control.last else { return }
+            let all = [start] + control
+            var length = 0.0
+            for (a, b) in zip(all, all.dropFirst()) { length += ((b - a) * (b - a)).sum().squareRoot() }
+            let steps = max(2, Int((length / maxCurveStep).rounded(.up)))
+            for i in 1...steps {
+                let t = Double(i) / Double(steps)
+                // de Casteljau: repeatedly interpolate between neighboring control points.
+                var level = all
+                while level.count > 1 { level = zip(level, level.dropFirst()).map { $0 + ($1 - $0) * t } }
+                current.append(i == steps ? end : level[0])
+            }
+        }
+        func close() {
+            if current.count > 1, current.first == current.last { current.removeLast() }
+            if current.count >= 3 { loops.append(current) }
+            current = []
+        }
+        path.applyWithBlock { element in
+            let e = element.pointee
+            switch e.type {
+            case .moveToPoint:
+                close()
+                current = [point(e.points[0])]
+            case .addLineToPoint:
+                current.append(point(e.points[0]))
+            case .addQuadCurveToPoint:
+                curve([point(e.points[0]), point(e.points[1])])
+            case .addCurveToPoint:
+                curve([point(e.points[0]), point(e.points[1]), point(e.points[2])])
+            case .closeSubpath:
+                close()
+            @unknown default:
+                break
+            }
+        }
+        close()
+        // Drop repeated points, which would give the triangulation zero-length edges.
+        return loops.map { loop in
+            loop.enumerated().filter { i, p in
+                let next = loop[(i + 1) % loop.count]
+                return ((next - p) * (next - p)).sum() > 1e-12
+            }.map(\.element)
+        }.filter { $0.count >= 3 }
+    }
+
+    /// A point of the text's frame on the plate. Seen from the back, x runs to the right with the
+    /// letters' tops at `upDegrees`; the plate's own frame is seen from the front, where left and
+    /// right swap (`PlanePoint.movedSeenFromBack`).
+    static func place(_ p: SIMD2<Double>, on line: Lettering) -> PlanePoint {
+        line.center.movedSeenFromBack(p.y, clockwiseFromTwelve: line.upDegrees)
+            .movedSeenFromBack(p.x, clockwiseFromTwelve: line.upDegrees + 90)
+    }
+
+    /// Loops sorted into outlines: a loop inside an even number of others is an outer boundary,
+    /// inside an odd number a hole in the smallest outer boundary around it (the counter of Α or
+    /// Θ). Each outer boundary runs counterclockwise and each hole clockwise, so the material is
+    /// on the left (`Outline`), whatever way the font and the mirroring to the plate left them.
+    static func outlines(from planeLoops: [[PlanePoint]]) -> [Outline] {
+        let loops = planeLoops.map { $0.map { SIMD2($0.x, $0.y) } }
+        let depth = loops.indices.map { i in
+            loops.indices.filter { $0 != i && contains(loops[$0], loops[i][0]) }.count
+        }
+        let outers = loops.indices.filter { depth[$0].isMultiple(of: 2) }
+        var holes = [Int: [[SIMD2<Double>]]]()
+        for i in loops.indices where !depth[i].isMultiple(of: 2) {
+            let around = outers.filter { contains(loops[$0], loops[i][0]) }
+            guard let owner = around.min(by: { abs(area(loops[$0])) < abs(area(loops[$1])) }) else { continue }
+            holes[owner, default: []].append(area(loops[i]) > 0 ? loops[i].reversed() : loops[i])
+        }
+        return outers.map { i in
+            Outline(outer: area(loops[i]) < 0 ? loops[i].reversed() : loops[i], holes: holes[i] ?? [])
+        }
+    }
+
+    /// Signed area: positive for a counterclockwise loop.
+    static func area(_ loop: [SIMD2<Double>]) -> Double {
+        zip(loop, loop.dropFirst() + [loop[0]]).reduce(0) { $0 + ($1.0.x * $1.1.y - $1.1.x * $1.0.y) } / 2
+    }
+
+    /// Whether `p` is inside `loop` (even-odd crossings of a ray to the right).
+    static func contains(_ loop: [SIMD2<Double>], _ p: SIMD2<Double>) -> Bool {
+        var inside = false
+        for (a, b) in zip(loop, loop.dropFirst() + [loop[0]]) where (a.y > p.y) != (b.y > p.y) {
+            if p.x < a.x + (p.y - a.y) / (b.y - a.y) * (b.x - a.x) { inside.toggle() }
+        }
+        return inside
+    }
+}

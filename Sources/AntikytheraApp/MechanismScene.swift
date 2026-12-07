@@ -92,8 +92,12 @@ final class MechanismScene {
                                                                 holeRadius: hole)),
                       offset: SIMD3(0, 0, frontZ)), Material.bronze)
             }
+        // The eclipse glyphs, engraved in their Saros cells like the scales (`BackDialLayout.glyphMark`).
+        let glyphMarks = Part(mesh: try renderer.upload(LetteringShape.mesh(EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark),
+                                                                            depth: BackDialPointers.engravingDepth)),
+                              offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
         plates = [.back: [(backPlate, .bronze), (try scales(hypothetical: false), .engraving),
-                          (try scales(hypothetical: true), .paleBronze)],
+                          (try scales(hypothetical: true), .paleBronze), (glyphMarks, .engraving)],
                   .front: frontPlates]
     }
 

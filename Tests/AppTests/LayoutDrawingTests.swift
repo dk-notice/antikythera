@@ -22,6 +22,9 @@ import Mechanism
         func count(_ kind: String) -> Int { svg.components(separatedBy: "class=\"\(kind)\"").count - 1 }
         #expect(count("divider") == (235 + 1) + (223 + 1))
         #expect(count("pointer") == 5)
+        // A line of text for every line of every glyph mark, as the plate engraves them.
+        #expect(count("glyph") == EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark).count)
+        #expect(svg.contains(#"text-decoration="overline">Α</text>"#))
     }
 }
 

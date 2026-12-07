@@ -1,0 +1,79 @@
+import Foundation
+@testable import Mechanism
+import Testing
+@testable import Geometry
+
+/// The eclipse glyphs engraved in their Saros cells (`BackDialLayout.glyphMark`, `LetteringShape`):
+/// what each mark says, that its letters stay inside its cell, and that the letters are solids.
+@Suite struct GlyphMarkTests {
+    let saros = BackDialLayout.saros
+
+    /// Each glyph's mark reads Σ if lunar, Η if solar, then its index letter, barred in the second
+    /// alphabet [F2014-SI p.5]: one line per prediction and one per glyph.
+    @Test func eachMarkSaysWhatItsGlyphSays() {
+        var lines = 0
+        for glyph in EclipseGlyphs.all {
+            let mark = BackDialLayout.glyphMark(glyph)
+            let expected = [glyph.isLunar ? "Σ" : nil, glyph.isSolar ? "Η" : nil, String(glyph.index.prefix(1))].compactMap { $0 }
+            #expect(mark.map(\.text) == expected, "cell \(glyph.cell)")
+            #expect(mark.dropLast().allSatisfy { !$0.barred })
+            #expect(mark.last?.barred == (glyph.index.count == 2 && glyph.index.hasSuffix("2")), "cell \(glyph.cell)")
+            lines += mark.count
+        }
+        let lunar = EclipseGlyphs.all.filter(\.isLunar).count, solar = EclipseGlyphs.all.filter(\.isSolar).count
+        #expect(lines == lunar + solar + EclipseGlyphs.all.count)
+    }
+
+    /// Every point of every letter (and bar) lies within its cell: between the cell's two lines,
+    /// outside the slot's edge and inside the scale's outer edge, and 0.3 mm clear of both slots.
+    @Test func everyMarkStaysInsideItsCell() {
+        let clearance = BackDialLayout.slotWidth / 2 + BackDialLayout.engravingClearance
+        let perCell = 360 / saros.cellsPerTurn
+        for glyph in EclipseGlyphs.all {
+            let middle = (Double(glyph.cell) - 0.5) * perCell
+            var points: [PlanePoint] = []
+            for line in BackDialLayout.glyphMark(glyph) {
+                points += LetteringShape.outlines(of: line).flatMap { [$0.outer] + $0.holes }.flatMap { $0 }
+                    .map { PlanePoint(x: $0.x, y: $0.y) }
+                if line.barred, let bar = LetteringShape.bar(over: line) { points += bar }
+            }
+            #expect(!points.isEmpty)
+            var worst = (angle: 0.0, slot: Double.infinity, outer: -Double.infinity)
+            for p in points {
+                // The point's direction past the dial's start, unwrapped near the cell's middle.
+                let dx = -(p.x - saros.center.x), dy = p.y - saros.center.y  // seen from the back
+                var off = (atan2(dx, dy) * 180 / .pi - saros.start - middle).truncatingRemainder(dividingBy: 360)
+                if off > 180 { off -= 360 } else if off < -180 { off += 360 }
+                let degrees = middle + off, radius = p.distance(to: saros.center)
+                worst.angle = max(worst.angle, abs(off))
+                worst.slot = min(worst.slot, saros.distanceToSlotLine(p), BackDialLayout.metonic.distanceToSlotLine(p))
+                worst.outer = max(worst.outer, radius - saros.scaleOuterRadius(degreesPastStart: degrees))
+                #expect(radius > saros.slotPoint(degreesPastStart: degrees).distance(to: saros.center), "cell \(glyph.cell)")
+            }
+            #expect(worst.angle < perCell / 2, "cell \(glyph.cell): \(worst.angle)° from the middle of a \(perCell)° cell")
+            #expect(worst.slot >= clearance, "cell \(glyph.cell): \(worst.slot) mm from a slot's center line")
+            #expect(worst.outer < 0, "cell \(glyph.cell): \(worst.outer) mm past the scale's outer edge")
+        }
+    }
+
+    /// Letters with and without counters are closed solids; Θ and Ο have one hole each, Β two;
+    /// a letter's capital height is the height asked for; a bar adds to the mesh.
+    @Test func lettersAreClosedSolidsOfTheRightHeight() {
+        let center = PlanePoint(x: 0, y: 0)
+        for (text, holes) in [("Σ", 0), ("Η", 0), ("Θ", 1), ("Ο", 1), ("Β", 2), ("Α", 1), ("2", 0)] {
+            let line = Lettering(text: text, barred: false, center: center, upDegrees: 0, height: 1.4)
+            let outlines = LetteringShape.outlines(of: line)
+            #expect(outlines.reduce(0) { $0 + $1.holes.count } == holes, "\(text)")
+            #expect(MeshChecks.edgeProblems(LetteringShape.mesh([line], depth: 0.06)).isEmpty, "\(text)")
+            #expect(outlines.allSatisfy { $0.area > 0 }, "\(text)")
+        }
+        // Η's flat top and bottom are the capital height apart (upright, seen from the back: y up),
+        // within 0.03 mm: Helvetica's Greek capitals stand about 1.6% above its cap-height metric.
+        let eta = LetteringShape.outlines(of: Lettering(text: "Η", barred: false, center: center, upDegrees: 0, height: 1.4))
+        let ys = eta.flatMap(\.outer).map(\.y)
+        #expect(abs((ys.max()! - ys.min()!) - 1.4) < 0.03)
+        let plain = LetteringShape.mesh([Lettering(text: "Α", barred: false, center: center, upDegrees: 0, height: 1.4)], depth: 0.06)
+        let barred = LetteringShape.mesh([Lettering(text: "Α", barred: true, center: center, upDegrees: 0, height: 1.4)], depth: 0.06)
+        #expect(barred.triangleCount > plain.triangleCount)
+    }
+}
