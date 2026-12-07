@@ -1,0 +1,260 @@
+import Foundation
+
+/// Where the gearing on b1's front sits: each gear's axis on b1 unturned (it turns with b1), the
+/// layers front to back between b1 and the Strap, and the parts that aren't gears (the mean Sun's
+/// bar on Spoke D's block, the pin gears' disks and pins, the followers, the D-plate, the tubes).
+/// Built in step 7c (docs/features/front-gearing.md). Positions are `PlanePoint`s seen from the
+/// front, depths millimeters along +Z from b1's middle (CLAUDE.md, "Units").
+///
+/// The axes come from b1's spokes [F2021-SI Fig. S12] and the pin distances [F2021-SI Table S9];
+/// the pin gears sit on the Strap's axis, Mercury's at its B end and Venus's at its D end
+/// [F2021-SI Fig. S21]; each idler where it meshes both neighbors, on the side towards the center,
+/// as Fig. S21 draws them. No paper gives the order of the layers: it is chosen here so the
+/// outputs nest in the published order (mean Sun, nodes, Mercury, Venus, from the back
+/// [F2021-SI §6.2.3]) and nothing collides (`FrontGearLayoutTests`).
+public enum FrontGearLayout {
+    // MARK: Axes
+
+    /// The direction of b1's spoke `index` (A = 0, B, C, D) unturned, degrees clockwise from 12.
+    public static func spokeDirection(_ index: Int) -> Double {
+        GearSpec.b1.firstSpoke * 180 / .pi + 90 * Double(index)
+    }
+
+    static let center = PlanePoint(x: 0, y: 0)
+    /// Mercury's 72 + 89 on a fixed arbor at the middle of Spoke A's flat, 31.6 mm out [F2021-SI
+    /// Fig. S12a, p.37].
+    static let mercuryArbor = center.moved(31.6, clockwiseFromTwelve: spokeDirection(0))  // [F2021-SI Fig. S12a]
+    /// The nodes' 62 + 64 in Spoke B's bearing, 27.0 mm out [F2021-SI Fig. S12b, p.25].
+    static let nodesArbor = center.moved(GearSpec.b1.bearings[0].radius, clockwiseFromTwelve: spokeDirection(1))
+    /// Venus's 44 + 34 in Spoke C's bearing, 25.6 mm out [F2021-SI Fig. S12c, p.36].
+    static let venusArbor = center.moved(GearSpec.b1.bearings[1].radius, clockwiseFromTwelve: spokeDirection(2))
+    /// The pin gears, their axes at the distance i from the center [F2021-SI Table S9], on the
+    /// Strap's axis [F2021-SI Fig. S21].
+    static let mercuryPinGear = FrontLayout.strapPoint(along: Planet.Train.of(.mercury).baseDistance, across: 0)
+    static let venusPinGear = FrontLayout.strapPoint(along: -Planet.Train.of(.venus).baseDistance, across: 0)
+    /// The idlers, each where it meshes both neighbors, nearer the center [F2021-SI Fig. S21].
+    static let mercuryIdler = towardsCenter("mercury 40", mercuryArbor, distance("mercury 89", "mercury 40"),
+                                            mercuryPinGear, distance("mercury 40", "mercury 20"))
+    static let venusIdler = towardsCenter("venus 26", venusArbor, distance("venus 34", "venus 26"),
+                                          venusPinGear, distance("venus 26", "r1"))
+    /// The mean Sun's bar is pinned to the pierced block on Spoke D, 31.8 mm out [F2021-SI Fig. S12d, §6.2.6].
+    public static let meanSunBlock = center.moved(31.8, clockwiseFromTwelve: spokeDirection(3))  // [F2021-SI Fig. S12d]
+    /// The block: 5.0 mm high, 5.5 mm long at its base, 3.4 mm deep [F2021-SI Fig. S12d]; its
+    /// length is taken along the spoke (chosen) and its taper left out.
+    public static let blockSize = (height: 5.0, length: 5.5, depth: 3.4)  // [F2021-SI Fig. S12d]
+
+    /// Added to two pitch radii where the paper doesn't fix the distance: as behind b1.
+    static func distance(_ a: String, _ b: String) -> Double {
+        FrontGearing.gear(a).spec.pitchRadius + FrontGearing.gear(b).spec.pitchRadius + BackLayout.meshAllowance
+    }
+
+    static func towardsCenter(_ name: String, _ a: PlanePoint, _ toA: Double, _ b: PlanePoint, _ toB: Double) -> PlanePoint {
+        let left = BackLayout.meeting(name, a, toA, b, toB, left: true)
+        let right = BackLayout.meeting(name, a, toA, b, toB, left: false)
+        return left.distance(to: center) < right.distance(to: center) ? left : right
+    }
+
+    /// Each gear's axis on b1 unturned.
+    public static func center(of gear: String) -> PlanePoint {
+        switch gear {
+        case "51", "nodes 49", "nodes 48", "b0": center
+        case "mercury 72", "mercury 89": mercuryArbor
+        case "mercury 40": mercuryIdler
+        case "mercury 20": mercuryPinGear
+        case "venus 44", "venus 34": venusArbor
+        case "venus 26": venusIdler
+        case "r1": venusPinGear
+        case "nodes 62", "nodes 64": nodesArbor
+        default: preconditionFailure("FrontGearLayout: no axis for \(gear)")
+        }
+    }
+
+    /// The pin gear's axis of an inferior planet on b1 unturned.
+    public static func pinGearCenter(_ planet: Planet.Name) -> PlanePoint {
+        guard let gear = FrontGearing.pinGear(planet) else { preconditionFailure("FrontGearLayout: \(planet) has no pin gear on b1") }
+        return center(of: gear)
+    }
+
+    // MARK: Layers
+
+    /// The layers from b1 to the Strap, back to front, each with its thickness. Three gears share
+    /// the first layer because 51 drives both 72 and 44; the follower of each planet lies behind
+    /// its disk, the pin reaching back into it [F2021 Fig. 5c]; Venus's gears turn in the D-plate,
+    /// which is soldered to the Strap [F2021-SI §5.4]. Mercury's follower and Venus's swing only
+    /// over their own ends of b1 (`followerSwing`), so they don't meet the other planet's gears.
+    public enum Layer: Int, CaseIterable, Sendable {
+        case fixedGears, nodesInput, meanSunBar, nodesOutput, mercuryFollower, mercuryDisk, mercuryGears,
+             venusFollower, venusDisk, venusGears, dPlate
+
+        /// Gears are as thick as `GearSpec.hypothetical`'s, r1 as measured; the Venus disk and the
+        /// D-plate 1.0 mm [F2021-SI p.37]; the bar, followers and Mercury's disk chosen.
+        public var thickness: Double {
+            switch self {
+            case .fixedGears, .nodesInput, .nodesOutput, .mercuryGears: 1.3      // [FJ2012] mean thickness, as GearSpec.hypothetical
+            case .venusGears: FrontGearing.r1.thickness                         // [F2021-SI Table S8]
+            case .venusDisk, .dPlate: 1.0                                       // [F2021-SI p.37]
+            case .mercuryDisk: 1.0                                              // chosen: as Venus's (step 7c)
+            case .meanSunBar: 1.5                                               // chosen: not published (step 7c)
+            case .mercuryFollower, .venusFollower: 0.8                          // chosen: not published (step 7c)
+            }
+        }
+    }
+
+    /// Each gear's layer.
+    public static func layer(of gear: String) -> Layer {
+        switch gear {
+        case "51", "mercury 72", "venus 44": .fixedGears
+        case "nodes 49", "nodes 62": .nodesInput
+        case "nodes 64", "nodes 48": .nodesOutput
+        case "mercury 89", "mercury 40", "mercury 20": .mercuryGears
+        case "venus 34", "venus 26", "r1": .venusGears
+        default: preconditionFailure("FrontGearLayout: no layer for \(gear)")
+        }
+    }
+
+    /// b1's front face, and the space in front of it the gearing starts from: the central disk
+    /// joining the spokes and its rivets stand 1.2 mm proud [F2021-SI §6.2.2].
+    public static let b1Front = GearSpec.b1.thickness / 2
+    public static let stackBottom = b1Front + 1.2  // [F2021-SI §6.2.2]
+    /// The Strap's back face, on the short pillars' shoulders [F2021-SI §6.2.2].
+    public static let strapBack = b1Front + FrontLayout.shortPillars[0].shoulderHeight
+    public static let strapMiddle = strapBack + FrontLayout.strapThickness / 2
+
+    /// The gap left between layers, and between the stack and the Strap: what the 15.0 mm space
+    /// [F2021-SI §6.2.2] leaves once the layers are in, shared evenly.
+    public static let layerGap: Double = {
+        let filled = Layer.allCases.map(\.thickness).reduce(0, +)
+        return (strapBack - stackBottom - filled) / Double(Layer.allCases.count + 1)
+    }()
+
+    /// Each layer's middle plane.
+    public static func middle(of layer: Layer) -> Double {
+        let below = Layer.allCases.prefix(layer.rawValue).map(\.thickness).reduce(0, +)
+        return stackBottom + layerGap * Double(layer.rawValue + 1) + below + layer.thickness / 2
+    }
+
+    public static func middle(ofGear gear: String) -> Double { middle(of: layer(of: gear)) }
+
+    /// The arbors off the center, each with the depths it spans: the planets' and the nodes' first
+    /// arbors stand on b1, in Spoke B's and C's bearings and on Spoke A's flat [F2021-SI Fig. S12],
+    /// up to their top gear; Mercury's idler and pin gear turn in the Strap [F2021 Fig. 5d], Venus's
+    /// in the D-plate [F2021-SI §5.4], down to their gear or disk.
+    public struct Arbor: Sendable, Equatable {
+        public let name: String
+        public let position: PlanePoint
+        public let span: ClosedRange<Double>
+    }
+
+    public static let arborRadius = 0.6  // chosen: not published (step 7c)
+
+    static func top(_ layer: Layer) -> Double { middle(of: layer) + layer.thickness / 2 }
+    static func bottom(_ layer: Layer) -> Double { middle(of: layer) - layer.thickness / 2 }
+
+    public static let arbors: [Arbor] = [
+        Arbor(name: "mercury", position: mercuryArbor, span: b1Front...top(.mercuryGears)),
+        Arbor(name: "nodes", position: nodesArbor, span: b1Front...top(.nodesOutput)),
+        Arbor(name: "venus", position: venusArbor, span: b1Front...top(.venusGears)),
+        Arbor(name: "mercury 40", position: mercuryIdler, span: bottom(.mercuryGears)...strapBack),
+        Arbor(name: "mercury 20", position: mercuryPinGear, span: bottom(.mercuryDisk)...strapBack),
+        Arbor(name: "venus 26", position: venusIdler, span: bottom(.venusGears)...top(.dPlate)),
+        Arbor(name: "r1", position: venusPinGear, span: bottom(.venusDisk)...top(.dPlate)),
+    ]
+
+    /// The arbor a gear turns on or with.
+    public static func arbor(of gear: String) -> String? {
+        switch gear {
+        case "mercury 72", "mercury 89": "mercury"
+        case "nodes 62", "nodes 64": "nodes"
+        case "venus 44", "venus 34": "venus"
+        case "mercury 40", "mercury 20", "venus 26", "r1": gear
+        default: nil
+        }
+    }
+
+    // MARK: Pins, disks and followers
+
+    /// Each inferior planet's disk, riveted to its pin gear, and the pin on it at distance d from
+    /// the gear's axis [F2021-SI Table S9]. Venus's disk is Fragment D's, 21.5 mm [F2021-SI p.37];
+    /// Mercury's leaves the same margin, 1.5 mm, beyond its pin (chosen).
+    public static func diskRadius(_ planet: Planet.Name) -> Double {
+        planet == .venus ? 21.5 : Planet.Train.of(planet).pinDistance + 1.5  // [F2021-SI p.37]; Mercury's chosen (step 7c)
+    }
+    public static let pinRadius = 0.5  // chosen: not published (step 7c)
+
+    public static func diskLayer(_ planet: Planet.Name) -> Layer { planet == .venus ? .venusDisk : .mercuryDisk }
+    public static func followerLayer(_ planet: Planet.Name) -> Layer { planet == .venus ? .venusFollower : .mercuryFollower }
+
+    /// A follower: an arm from a hub on its tube, out past the pin's farthest reach, with a slot
+    /// the pin slides in [F2021-SI §4.2.2].
+    public struct Follower: Sendable, Equatable {
+        public let hubRadius: Double
+        public let length: Double
+        public let width: Double
+        public let slot: ClosedRange<Double>
+        public let slotWidth: Double
+    }
+
+    /// The pin runs between i − d and i + d from the center; the slot leaves a millimeter either
+    /// way, the arm 2 mm beyond. Sizes chosen (step 7c).
+    public static func follower(_ planet: Planet.Name) -> Follower {
+        let train = Planet.Train.of(planet)
+        let near = train.baseDistance - train.pinDistance, far = train.baseDistance + train.pinDistance
+        return Follower(hubRadius: tubeRadius(planet == .venus ? .venus : .mercury) + 1.0, length: far + 2.0, width: 3.0,
+                        slot: (near - 1.0)...(far + 1.0), slotWidth: 2 * pinRadius + 0.2)  // chosen (step 7c)
+    }
+
+    /// How far a follower swings either side of its pin gear's direction: the pin, d from the pin
+    /// gear's axis at distance i, is never more than asin(d / i) off that direction.
+    public static func followerSwing(_ planet: Planet.Name) -> Double {
+        let train = Planet.Train.of(planet)
+        return asin(train.pinDistance / train.baseDistance) * 180 / .pi
+    }
+
+    // MARK: The bar, the D-plate, the tubes
+
+    /// The mean Sun's bar: from its hub on the mean Sun's tube across the fixed gears out to the
+    /// block on Spoke D and 3 mm beyond, 4 mm wide (chosen).
+    public static let barWidth = 4.0  // chosen: not published (step 7c)
+    public static let barLength = 31.8 + 3.0  // to the block [F2021-SI Fig. S12d], 3 mm beyond chosen (step 7c)
+
+    /// The D-plate, soldered under the Strap's D end, carrying r1's and 26's arbors: as wide as
+    /// the Strap [F2021-SI p.36], 1.0 mm thick [F2021-SI p.37], along the Strap from 4 mm beyond
+    /// r1's axis in to 0.3 mm short of the Strap's central hole, round the tubes (chosen).
+    public static var dPlateSpan: ClosedRange<Double> {
+        -(Planet.Train.of(.venus).baseDistance + 4)...(-(strapHole + 0.3))  // chosen (step 7c)
+    }
+
+    /// The tubes on the central axis, each round the one inside it, 0.5 mm walls with 0.1 mm
+    /// clearance (chosen): the Moon's arbor innermost, then the fixed tube that holds 51 and 49
+    /// (from behind b1 to the 49), then each output's from its gear or follower forwards: the mean
+    /// Sun's (on to b0), the nodes', Mercury's and Venus's [F2021-SI §6.2.3].
+    public enum Tube: Sendable, CaseIterable {
+        case fixed, meanSun, nodes, mercury, venus
+    }
+
+    public static func tubeRadius(_ tube: Tube) -> Double {
+        switch tube {
+        case .fixed, .meanSun: 2.1
+        case .nodes: 2.7
+        case .mercury: 3.3
+        case .venus: 3.9
+        }  // chosen: not published (step 7c)
+    }
+
+    /// Where each tube starts, front to back: the fixed tube from b1's back face; each output's
+    /// from its gear's, bar's or follower's middle. The fixed tube ends at the 49's front face.
+    public static func tubeStart(_ tube: Tube) -> Double {
+        switch tube {
+        case .fixed: -b1Front
+        case .meanSun: middle(of: .meanSunBar)
+        case .nodes: middle(of: .nodesOutput)
+        case .mercury: middle(of: .mercuryFollower)
+        case .venus: middle(of: .venusFollower)
+        }
+    }
+
+    public static let fixedTubeEnd = top(.nodesInput)
+
+    /// The Strap's central hole, round the tubes it lets through.
+    public static let strapHole = tubeRadius(.venus) + 0.3  // chosen (step 7c)
+}

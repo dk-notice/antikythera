@@ -1,0 +1,237 @@
+import Foundation
+import Testing
+@testable import Mechanism
+
+/// The gearing on b1's front fits: each gear on its published bearing, meshing gears their pitch
+/// radii apart, the layers inside the 15.0 mm between b1 and the Strap, and no part touching
+/// another it isn't meant to, at any date, though the pins and followers move.
+@Suite struct FrontGearLayoutTests {
+    /// The bearings and pin distances the 2021 model fixes: 72 + 89 on Spoke A's flat 31.6 mm out,
+    /// 62 + 64 in Spoke B's bearing at 27.0, 44 + 34 in Spoke C's at 25.6 [F2021-SI Fig. S12]; the
+    /// pin gears at i from the center, Mercury's 36.0 and Venus's 27.8 [F2021-SI Table S9], on the
+    /// Strap's axis at its B and D ends [F2021-SI Fig. S21].
+    @Test func gearsStandOnTheirBearings() {
+        let center = PlanePoint(x: 0, y: 0)
+        func at(_ gear: String) -> (r: Double, degrees: Double) {
+            let p = FrontGearLayout.center(of: gear)
+            return (p.distance(to: center), FrontGearAngles.direction(of: p))
+        }
+        let spoke = { (k: Int) in FrontGearLayout.spokeDirection(k).truncatingRemainder(dividingBy: 360) }
+        #expect(abs(at("mercury 72").r - 31.6) < 1e-9 && abs(at("mercury 72").degrees - spoke(0)) < 1e-9)
+        #expect(abs(at("nodes 62").r - 27.0) < 1e-9 && abs(at("nodes 62").degrees - spoke(1)) < 1e-9)
+        #expect(abs(at("venus 44").r - 25.6) < 1e-9 && abs(at("venus 44").degrees - spoke(2)) < 1e-9)
+        #expect(abs(at("mercury 20").r - 36.0) < 1e-9 && abs(at("mercury 20").degrees - FrontLayout.strapDirection) < 1e-9)
+        #expect(abs(at("r1").r - 27.8) < 1e-9 && abs(at("r1").degrees - (FrontLayout.strapDirection + 180)) < 1e-9)
+    }
+
+    /// Meshing gears stand at least their pitch radii apart and close enough that each one's teeth
+    /// reach past the other's tips; the paper's bearings fix some distances, the allowance the rest.
+    @Test func meshingGearsAreTheirPitchRadiiApart() {
+        for (a, b) in FrontGearing.meshes {
+            let ga = FrontGearing.gear(a).spec, gb = FrontGearing.gear(b).spec
+            let d = FrontGearLayout.center(of: a).distance(to: FrontGearLayout.center(of: b))
+            #expect(d >= ga.pitchRadius + gb.pitchRadius - 0.02, "\(a) ~ \(b) too close: \(d)")
+            #expect(d < ga.tipRadius + gb.pitchRadius && d < ga.pitchRadius + gb.tipRadius, "\(a) ~ \(b) too far apart to mesh: \(d)")
+        }
+    }
+
+    /// The layers fill the space between b1's central disk and the Strap [F2021-SI §6.2.2] with at
+    /// least 0.15 mm between them, so gears turn without rubbing.
+    @Test func layersFitBetweenB1AndTheStrap() {
+        #expect(FrontGearLayout.layerGap >= 0.15, "gap \(FrontGearLayout.layerGap)")
+        #expect(abs(FrontGearLayout.strapBack - FrontGearLayout.stackBottom - 15.0) < 1e-9)  // [F2021-SI §6.2.2]
+        let last = FrontGearLayout.Layer.dPlate
+        #expect(FrontGearLayout.middle(of: last) + last.thickness / 2 < FrontGearLayout.strapBack)
+    }
+
+    /// Each pin stays inside its follower's slot, and each follower swings only over its own end
+    /// of b1, at most asin(d / i) from its pin gear's direction: Mercury 23°, Venus 46°.
+    @Test func pinsStayInTheirSlots() {
+        for planet in [Planet.Name.mercury, .venus] {
+            let follower = FrontGearLayout.follower(planet)
+            for moment in Self.moments {
+                let pin = FrontGearAngles.pin(planet, at: moment)
+                let r = pin.distance(to: PlanePoint(x: 0, y: 0))
+                #expect(follower.slot.contains(r), "\(planet)'s pin at \(r) mm, outside the slot")
+            }
+        }
+        #expect(abs(FrontGearLayout.followerSwing(.mercury) - 22.95) < 0.01)
+        #expect(abs(FrontGearLayout.followerSwing(.venus) - 46.0) < 0.05)
+    }
+
+    // MARK: Nothing collides
+
+    /// Dates from 500 BC to AD 2100 at an uneven step, so the pins are caught all round.
+    static let moments: [Moment] = [Epoch.moment] + (0..<400).map { k in
+        Moment(julianDay: CalendarDate("-499-01-01")!.moment.julianDay + Fraction(Int128(k) * 2_381_017, 1000))
+    }
+
+    /// A part's footprint seen from the front, on b1 unturned.
+    enum Footprint {
+        case circle(PlanePoint, Double)
+        /// A bar from one point to another, with rounded ends, half its width either side.
+        case bar(PlanePoint, PlanePoint, Double)
+        /// A rectangle along the Strap: its span along the Strap's axis, half its width across.
+        case strapRectangle(ClosedRange<Double>, Double)
+    }
+
+    struct Part {
+        let name: String
+        let footprint: Footprint
+        let depth: ClosedRange<Double>
+        /// On the central axis: a tube of smaller radius passes through it.
+        var isCentral = false
+    }
+
+    static func layerSpan(_ layer: FrontGearLayout.Layer) -> ClosedRange<Double> {
+        (FrontGearLayout.middle(of: layer) - layer.thickness / 2)...(FrontGearLayout.middle(of: layer) + layer.thickness / 2)
+    }
+
+    /// Every part between b1 and the Strap at `moment`, on b1 unturned.
+    static func parts(at moment: Moment) -> [Part] {
+        let origin = PlanePoint(x: 0, y: 0)
+        let b1 = MainDrive.angle(at: moment) * 180 / .pi
+        var parts: [Part] = FrontGearing.gears.filter { $0.group != .meanSun }.map { gear in
+            let label = gear.spec.label
+            let c = FrontGearLayout.center(of: label)
+            return Part(name: label, footprint: .circle(c, gear.spec.tipRadius),
+                        depth: layerSpan(FrontGearLayout.layer(of: label)), isCentral: c == origin)
+        }
+        parts += FrontGearLayout.arbors.map {
+            Part(name: "arbor \($0.name)", footprint: .circle($0.position, FrontGearLayout.arborRadius), depth: $0.span)
+        }
+        for tube in FrontGearLayout.Tube.allCases {
+            let end = tube == .fixed ? FrontGearLayout.fixedTubeEnd : FrontGearLayout.strapBack
+            parts.append(Part(name: "tube \(tube)", footprint: .circle(origin, FrontGearLayout.tubeRadius(tube)),
+                              depth: FrontGearLayout.tubeStart(tube)...end, isCentral: true))
+        }
+        for planet in [Planet.Name.mercury, .venus] {
+            let disk = FrontGearLayout.diskLayer(planet), followerLayer = FrontGearLayout.followerLayer(planet)
+            parts.append(Part(name: "disk \(planet)", footprint: .circle(FrontGearLayout.pinGearCenter(planet), FrontGearLayout.diskRadius(planet)),
+                              depth: layerSpan(disk)))
+            let pin = FrontGearAngles.pin(planet, at: moment).turned(-b1)
+            parts.append(Part(name: "pin \(planet)", footprint: .circle(pin, FrontGearLayout.pinRadius),
+                              depth: layerSpan(followerLayer).lowerBound...layerSpan(disk).lowerBound))
+            let follower = FrontGearLayout.follower(planet)
+            let direction = FrontGearAngles.follower(planet, at: moment) - b1
+            parts.append(Part(name: "follower \(planet)",
+                              footprint: .bar(origin.moved(follower.hubRadius, clockwiseFromTwelve: direction),
+                                              origin.moved(follower.length, clockwiseFromTwelve: direction), follower.width / 2),
+                              depth: layerSpan(followerLayer)))
+            parts.append(Part(name: "follower \(planet) hub", footprint: .circle(origin, follower.hubRadius),
+                              depth: layerSpan(followerLayer), isCentral: true))
+        }
+        let spokeD = FrontGearLayout.spokeDirection(3)
+        parts.append(Part(name: "bar", footprint: .bar(origin, origin.moved(FrontGearLayout.barLength, clockwiseFromTwelve: spokeD),
+                                                       FrontGearLayout.barWidth / 2), depth: layerSpan(.meanSunBar)))
+        let block = FrontGearLayout.blockSize
+        parts.append(Part(name: "block", footprint: .circle(FrontGearLayout.meanSunBlock, (block.length * block.length + block.depth * block.depth).squareRoot() / 2),
+                          depth: FrontGearLayout.b1Front...(FrontGearLayout.b1Front + block.height)))
+        parts.append(Part(name: "D-plate", footprint: .strapRectangle(FrontGearLayout.dPlateSpan, FrontLayout.strapWidth / 2),
+                          depth: layerSpan(.dPlate)))
+        for pillar in FrontLayout.longPillars + FrontLayout.shortPillars {
+            let halfDiagonal = (pillar.width * pillar.width + pillar.depth * pillar.depth).squareRoot() / 2
+            parts.append(Part(name: "pillar \(pillar.name)", footprint: .circle(pillar.position, halfDiagonal),
+                              depth: FrontGearLayout.b1Front...(FrontGearLayout.b1Front + pillar.height)))
+        }
+        return parts
+    }
+
+    /// The pairs that touch on purpose: meshing gears; a gear and its arbor; a pin gear's disk,
+    /// arbor and pin; a pin in its follower's slot; a follower, the bar or a center gear on its
+    /// tube; the bar on its block; Venus's arbors in the D-plate; nested tubes.
+    static func touchOnPurpose(_ a: Part, _ b: Part) -> Bool {
+        let names = Set([a.name, b.name])
+        if FrontGearing.meshes.contains(where: { names == [$0.driver, $0.driven] }) { return true }
+        for gear in FrontGearing.gears.map(\.spec.label) {
+            if let arbor = FrontGearLayout.arbor(of: gear), names == [gear, "arbor \(arbor)"] { return true }
+        }
+        let planetPairs: [Set<String>] = [Planet.Name.mercury, .venus].flatMap { p -> [Set<String>] in
+            let gear = FrontGearing.pinGear(p)!
+            return [["disk \(p)", "arbor \(gear)"], ["disk \(p)", "pin \(p)"], ["pin \(p)", "follower \(p)"],
+                    ["follower \(p)", "follower \(p) hub"], ["follower \(p)", "tube \(p)"], ["follower \(p) hub", "tube \(p)"]]
+        }
+        let others: [Set<String>] = [["51", "tube fixed"], ["nodes 49", "tube fixed"], ["nodes 48", "tube nodes"],
+                                     ["bar", "tube meanSun"], ["bar", "block"],
+                                     ["D-plate", "arbor venus 26"], ["D-plate", "arbor r1"]]
+        if (planetPairs + others).contains(names) { return true }
+        if a.name.hasPrefix("tube") && b.name.hasPrefix("tube") { return true }
+        // A tube passes through the bore of a part on the central axis that is wider than it.
+        for (part, other) in [(a, b), (b, a)] where part.isCentral && other.name.hasPrefix("tube") {
+            if case .circle(_, let r) = other.footprint, case .circle(_, let own) = part.footprint, r < own { return true }
+        }
+        return false
+    }
+
+    /// The gap between two footprints, negative if they overlap.
+    static func gap(_ a: Footprint, _ b: Footprint) -> Double {
+        switch (a, b) {
+        case let (.circle(p, r), .circle(q, s)): return p.distance(to: q) - r - s
+        case let (.circle(p, r), .bar(u, v, w)), let (.bar(u, v, w), .circle(p, r)): return distance(p, u, v) - r - w
+        case let (.circle(p, r), .strapRectangle(span, half)), let (.strapRectangle(span, half), .circle(p, r)):
+            return rectangleDistance(p, span, half) - r
+        case let (.bar(u, v, w), .bar(x, y, z)):
+            return (0...100).map { distance(lerp(u, v, Double($0) / 100), x, y) }.min()! - w - z
+        case let (.bar(u, v, w), .strapRectangle(span, half)), let (.strapRectangle(span, half), .bar(u, v, w)):
+            return (0...100).map { rectangleDistance(lerp(u, v, Double($0) / 100), span, half) }.min()! - w
+        case (.strapRectangle, .strapRectangle): return -1
+        }
+    }
+
+    static func lerp(_ a: PlanePoint, _ b: PlanePoint, _ t: Double) -> PlanePoint {
+        PlanePoint(x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t)
+    }
+
+    /// From `p` to the segment from `a` to `b`.
+    static func distance(_ p: PlanePoint, _ a: PlanePoint, _ b: PlanePoint) -> Double {
+        let dx = b.x - a.x, dy = b.y - a.y
+        let t = max(0, min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy)))
+        return p.distance(to: lerp(a, b, t))
+    }
+
+    /// From `p` to a rectangle along the Strap.
+    static func rectangleDistance(_ p: PlanePoint, _ span: ClosedRange<Double>, _ half: Double) -> Double {
+        let direction = FrontLayout.strapDirection * .pi / 180
+        let along = p.x * sin(direction) + p.y * cos(direction)
+        let across = p.x * cos(direction) - p.y * sin(direction)
+        let dAlong = max(span.lowerBound - along, 0, along - span.upperBound), dAcross = max(abs(across) - half, 0)
+        return (dAlong * dAlong + dAcross * dAcross).squareRoot()
+    }
+
+    /// Venus's idler and pin gear turn in the D-plate, so their arbors stand on it, a millimeter
+    /// or more inside its edges.
+    @Test func venusArborsStandOnTheDPlate() {
+        for gear in ["venus 26", "r1"] {
+            let p = FrontGearLayout.center(of: gear)
+            let direction = FrontLayout.strapDirection * .pi / 180
+            let along = p.x * sin(direction) + p.y * cos(direction), across = p.x * cos(direction) - p.y * sin(direction)
+            let span = FrontGearLayout.dPlateSpan
+            #expect(along > span.lowerBound + 1 && along < span.upperBound - 1, "\(gear) along the Strap at \(along)")
+            #expect(abs(across) < FrontLayout.strapWidth / 2 - 1, "\(gear) across the Strap at \(across)")
+        }
+    }
+
+    @Test func nothingCollides() {
+        var collisions: [String: Double] = [:]
+        for moment in Self.moments {
+            let parts = Self.parts(at: moment)
+            for (i, a) in parts.enumerated() {
+                for b in parts[(i + 1)...] where a.depth.upperBound > b.depth.lowerBound + 1e-9 && b.depth.upperBound > a.depth.lowerBound + 1e-9 {
+                    guard !Self.touchOnPurpose(a, b) else { continue }
+                    let g = Self.gap(a.footprint, b.footprint)
+                    if g <= 0 { collisions["\(a.name) / \(b.name)"] = min(collisions["\(a.name) / \(b.name)"] ?? 0, g) }
+                }
+            }
+        }
+        #expect(collisions.isEmpty, "\(collisions.sorted { $0.key < $1.key }.map { "\($0.key) \(String(format: "%.2f", $0.value)) mm" })")
+    }
+
+    /// The gears and disks reach no further than b1's teeth.
+    @Test func everythingIsOverB1() {
+        for part in Self.parts(at: Epoch.moment) where !part.name.hasPrefix("pillar") {
+            if case .circle(let c, let r) = part.footprint {
+                #expect(c.distance(to: PlanePoint(x: 0, y: 0)) + r <= GearSpec.b1.tipRadius, "\(part.name)")
+            }
+        }
+    }
+}

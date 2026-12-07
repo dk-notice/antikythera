@@ -49,8 +49,14 @@ public enum BackGearAngles {
         guard let a = GearSpec.back(driver), let b = GearSpec.back(driven) else {
             preconditionFailure("BackGearAngles: no gear spec for \(driver) or \(driven)")
         }
+        return meshingAngle(drivenTeeth: b.teeth, driverTeeth: a.teeth, driverAngle: driverAngle, from: from, to: to)
+    }
+
+    /// The same, for gears given by their tooth counts (the front gearing, `FrontGearAngles`).
+    static func meshingAngle(drivenTeeth: Int, driverTeeth: Int, driverAngle: Double,
+                             from: PlanePoint, to: PlanePoint) -> Double {
         let line = atan2(to.x - from.x, to.y - from.y)  // clockwise from 12 seen from the front
-        let toothA = 2 * Double.pi / Double(a.teeth), toothB = 2 * Double.pi / Double(b.teeth)
+        let toothA = 2 * Double.pi / Double(driverTeeth), toothB = 2 * Double.pi / Double(drivenTeeth)
         let f = wrapped((driverAngle - line) / toothA)   // driver's nearest tip past the line, in teeth
         return wrapped((line + .pi) / (2 * .pi) + (-f - 0.5) * toothB / (2 * .pi)) * 2 * .pi
     }
