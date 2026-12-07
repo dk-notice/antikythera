@@ -134,7 +134,7 @@ final class MechanismScene {
         items += pointers.items(at: moment, options: options)
         items += frontDial.items(at: moment, options: options)
         items += frontGears.items(at: moment, options: options)
-        items += circularPlate.items(at: moment, showsPlate: shown.contains(.circular))
+        items += circularPlate.items(at: moment, showsPlate: shown.contains(.circular), options: options)
         if shown.contains(.front) { items += frontDial.plateItems(at: moment, options: options) }
         for plate in Plate.allCases where shown.contains(plate) {
             items += plates[plate, default: []].map {

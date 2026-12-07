@@ -6,8 +6,8 @@ import simd
 /// The gearing on b1's front, placed for a moment: the pillars and the Strap; the gears of the
 /// Dragon Hand's, Mercury's and Venus's trains (`FrontGearing`); the arbors, the pin gears' disks
 /// and pins, the followers; the mean Sun's bar on its block; the D-plate; the fixed tube and
-/// Mercury's and Venus's tubes up to their rings; and the gears in front of the Circular Plate,
-/// whose other parts `CircularPlate` draws. Everything turns with b1 except the fixed gears and the
+/// Mercury's and Venus's tubes up to their rings; and the gears on the Circular Plate, whose other
+/// parts `CircularPlate` draws. Everything turns with b1 except the fixed gears and the
 /// followers, which go their own way. Where each part is and how far it has turned comes from
 /// Mechanism (`FrontGearLayout`, `FrontGearAngles`); this only draws them. The mean Sun's and the
 /// nodes' tubes reach on to the pointers, so `FrontDial` draws them.
@@ -37,9 +37,18 @@ struct FrontGearTrains {
     private let tubes: [(tube: FrontGearLayout.Tube, part: Part)]
 
     init(renderer: FrameRenderer) throws {
+        // A superior planet's slot gear has its slot cut along tooth 0; its pin gear is a solid
+        // disc, so the pin near its rim stands on metal (step 7e).
+        let slotGears = Dictionary(uniqueKeysWithValues: FrontGearing.superiorPlanets.map { (FrontGearing.superiorTrain($0).slotGear, $0) })
+        let pinGears = Set(FrontGearing.superiorPlanets.map { FrontGearing.superiorTrain($0).pinGear })
         gears = try FrontGearing.gears.filter { $0.group != .meanSun }.map { gear in
             let spec = gear.spec
-            let mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: SpokeLayout.back(for: spec)))
+            let shape = if let planet = slotGears[spec.label] {
+                GearShape.mesh(for: spec, slot: CircularPlateLayout.slot(planet), width: CircularPlateLayout.slotWidth)
+            } else {
+                GearShape.mesh(for: spec, spokes: pinGears.contains(spec.label) ? nil : SpokeLayout.back(for: spec))
+            }
+            let mesh = try renderer.upload(shape)
             return (spec.label, Part(mesh: mesh, z: FrontGearLayout.middle(ofGear: spec.label),
                                      material: spec.isHypothetical ? .paleBronze : .bronze), gear.group)
         }
@@ -136,7 +145,7 @@ struct FrontGearTrains {
             let c = FrontGearAngles.center(of: gear.label, at: moment)
             items.append(DrawItem(mesh: gear.part.mesh,
                                   transform: MechanismScene.placed(SIMD3(Float(c.x), Float(c.y), Float(gear.part.z)),
-                                                                   turnedBy: FrontGearAngles.angle(of: gear.label, at: moment)),
+                                                                   turnedBy: FrontGearAngles.angle(of: gear.label, at: moment, options: options)),
                                   material: gear.part.material))
         }
         for (arbor, part) in arbors where arbor.name != "nodes" || options.dragonHand {
