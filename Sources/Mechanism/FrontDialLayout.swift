@@ -1,0 +1,172 @@
+import Foundation
+
+/// The front dial's scales as engraved, and the sizes of what turns over them: the zodiac's
+/// degree marks and sign names on the Dial Plate, the calendar ring's day marks and month names,
+/// the holes under the ring and its peg, and the 2021 ring display's Date ring, true Sun ring,
+/// pointers and spheres. Where each pointer stands at a moment is `FrontDials`.
+///
+/// The Dial Plate has a round cutout about 132 mm across, which the 2021 model fills with its
+/// ring display, and around the zodiac a sink about half the plate deep, 146 to 162 mm across,
+/// in which the calendar ring lies flush with the plate [IAM2016 §3 (2)]. Radii are
+/// `FrontLayout`'s, directions degrees clockwise from 12 seen from the front.
+public enum FrontDialLayout {
+    // MARK: The scales
+
+    /// The short graduation strokes: "about 3 mm" long [IAM2016 §3 (2)].
+    public static let strokeLength = 3.0  // [IAM2016 §3 (2)]
+    /// The sign and month names' letters: 1.8 mm high on average [IAM2016 §3 (2)].
+    public static let letterHeight = 1.8  // [IAM2016 §3 (2)]
+
+    /// The zodiac's and the calendar's strokes meet at the boundary between the two scales, so
+    /// the Date pointer reads both at once, and the names lie on the far side of each scale
+    /// (chosen, as Fragment C shows them; no paper gives it as a number). A shallow groove runs
+    /// along the strokes' outer ends [IAM2016 §3 n.7]: drawn as an engraved circle.
+    static let boundary = FrontLayout.calendarInner
+
+    /// The zodiac's lines on the plate: a divider across the scale at the start of each sign, a
+    /// stroke at every other degree, and the groove. Each line is a run of points.
+    public static func zodiacLines() -> [[PlanePoint]] {
+        let zodiac = FrontLayout.ring("zodiac")
+        let center = PlanePoint(x: 0, y: 0)
+        var lines = (0..<360).map { degree -> [PlanePoint] in
+            let direction = FrontLayout.direction(ofLongitude: Fraction(degree)).doubleValue
+            let inner = degree.isMultiple(of: 30) ? zodiac.innerRadius : boundary - strokeLength
+            return [center.moved(inner, clockwiseFromTwelve: direction), center.moved(boundary, clockwiseFromTwelve: direction)]
+        }
+        lines.append(circle(radius: boundary - strokeLength))
+        return lines
+    }
+
+    /// The calendar ring's lines in the ring's own frame, Thoth 1 beginning straight up: a divider
+    /// across the scale at the start of each month and of the five added days, a stroke at every
+    /// other day, 365 to the turn [IAM2016 §3 (2)], and the groove. The scene turns them with the
+    /// ring (`FrontDials.calendarRing`).
+    public static func calendarLines() -> [[PlanePoint]] {
+        let center = PlanePoint(x: 0, y: 0)
+        let outer = FrontLayout.dialRadius - ringClearance
+        var lines = (0..<365).map { day -> [PlanePoint] in
+            let direction = dayMarkDegrees(Double(day))
+            let reach = monthStarts.contains(day) ? outer : boundary + strokeLength
+            return [center.moved(boundary + ringClearance, clockwiseFromTwelve: direction), center.moved(reach, clockwiseFromTwelve: direction)]
+        }
+        lines.append(circle(radius: boundary + strokeLength))
+        return lines
+    }
+
+    /// Days into the year at which a month (or the added days) begins: 0, 30, … 360.
+    static let monthStarts = Set((0...12).map { $0 * 30 })
+
+    /// The direction on the ring, unturned, of `days` day marks from Thoth 1's start.
+    public static func dayMarkDegrees(_ days: Double) -> Double { days * 360 / 365 }
+
+    /// The zodiac's signs from 0°, as the Mechanism names them: Parthenos, Chelai (the Claws, not
+    /// Zygos), Skorpios and Toxotes survive on Fragment C [IAM2016 §3]; the others are the usual
+    /// Greek names of the same signs.
+    public static let signNames = ["ΚΡΙΟΣ", "ΤΑΥΡΟΣ", "ΔΙΔΥΜΟΙ", "ΚΑΡΚΙΝΟΣ", "ΛΕΩΝ", "ΠΑΡΘΕΝΟΣ",
+                                   "ΧΗΛΑΙ", "ΣΚΟΡΠΙΟΣ", "ΤΟΞΟΤΗΣ", "ΑΙΓΟΚΕΡΩΣ", "ΥΔΡΟΧΟΟΣ", "ΙΧΘΥΕΣ"]  // four: [IAM2016 §3]
+
+    /// The Egyptian months in Greek capitals, in the order of `EgyptianCalendar.monthNames`.
+    /// Pachon, Payni and Epeiph survive [IAM2016 §3]; the others are their usual Greek forms. The
+    /// five added days' sector has no name: none survives, and at 1.8 mm "epagomenai" wouldn't
+    /// fit its 7 mm.
+    public static let monthNames = ["ΘΩΘ", "ΦΑΩΦΙ", "ΑΘΥΡ", "ΧΟΙΑΚ", "ΤΥΒΙ", "ΜΕΧΕΙΡ",
+                                    "ΦΑΜΕΝΩΘ", "ΦΑΡΜΟΥΘΙ", "ΠΑΧΩΝ", "ΠΑΥΝΙ", "ΕΠΕΙΦ", "ΜΕΣΟΡΗ"]  // three: [IAM2016 §3]
+
+    /// The signs' names on the plate, each in the middle of its sign, halfway across the part of
+    /// the scale inside the strokes. They read forward in time, clockwise with their tops facing
+    /// out, as the back dials' inscriptions do [IAM2016 p.174] (chosen for the front: the
+    /// surviving names are too few to show it), so those on the lower half are upside down to a
+    /// reader standing below.
+    public static func signLettering() -> [Lettering] {
+        let radius = (FrontLayout.zodiacInner + boundary - strokeLength) / 2
+        return signNames.enumerated().map { k, name in
+            Lettering(text: name, around: PlanePoint(x: 0, y: 0), radius: radius,
+                      clockwiseFromTwelve: FrontLayout.direction(ofLongitude: Fraction(30 * k + 15)).doubleValue,
+                      height: letterHeight)
+        }
+    }
+
+    /// The months' names on the ring, unturned, each in the middle of its month, halfway across
+    /// the part of the scale outside the strokes.
+    public static func monthLettering() -> [Lettering] {
+        let radius = (boundary + strokeLength + FrontLayout.dialRadius - ringClearance) / 2
+        return monthNames.enumerated().map { k, name in
+            Lettering(text: name, around: PlanePoint(x: 0, y: 0), radius: radius,
+                      clockwiseFromTwelve: dayMarkDegrees(Double(30 * k + 15)), height: letterHeight)
+        }
+    }
+
+    static func circle(radius: Double) -> [PlanePoint] {
+        let steps = 360
+        return (0...steps).map { PlanePoint(x: 0, y: 0).moved(radius, clockwiseFromTwelve: Double($0) * 360 / Double(steps)) }
+    }
+
+    // MARK: The calendar ring in its sink, the holes and the peg
+
+    /// The ring's play in its sink, at each edge (chosen: not published).
+    public static let ringClearance = 0.1  // chosen: not published (step 6b)
+    /// The ring is as thick as the sink is deep: half the plate [IAM2016 §3 (2)].
+    public static let ringThickness = FrontLayout.plateThickness / 2  // [IAM2016 §3 (2)]
+    /// The holes drilled through the sink's floor: 365 of them [IAM2016 §3 (2)]; Budiselic et al.'s
+    /// 354 is step 6c.
+    public static let holeCount = 365  // [IAM2016 §3 (2)]
+    /// "about 0.7–0.8 mm" across [IAM2016 §3 (2)].
+    public static let holeDiameter = 0.75  // [IAM2016 §3 (2)]
+    /// The peg under the ring, at Thoth 1's start, sitting in one hole: as thick as a hole allows.
+    public static let pegDiameter = 0.6  // chosen: not published (step 6b)
+
+    /// The holes' directions, the first nearest straight up. The ring steps a whole hole at a
+    /// time, so they lie where its peg can stand: at the ring's setting before any step, plus
+    /// whole day marks (`CalendarRing.startBeforeSteps`).
+    public static func holeDegrees() -> [Double] {
+        let offset = CalendarRing.startBeforeSteps.doubleValue.truncatingRemainder(dividingBy: 1)
+        return (0..<holeCount).map { dayMarkDegrees(Double($0) + offset) }
+    }
+
+    /// The holes' centers on the plate.
+    public static func holeCenters() -> [PlanePoint] {
+        holeDegrees().map { PlanePoint(x: 0, y: 0).moved(FrontLayout.holeCircleRadius, clockwiseFromTwelve: $0) }
+    }
+
+    /// The peg's center on the ring, unturned: under Thoth 1's start, on the circle of holes.
+    public static let pegOnRing = PlanePoint(x: 0, y: FrontLayout.holeCircleRadius)
+
+    // MARK: The ring display, pointers and spheres
+
+    /// The display's rings and the Dial Plate's cutout are apart by this much (chosen).
+    public static let displayClearance = 0.1  // chosen: not published (step 6b)
+    /// The rings of the display are this thick, their faces flush with the Dial Plate's.
+    public static let displayRingThickness = 1.0  // chosen: not published (step 6b)
+
+    /// A pointer: from `from` to `to` millimeters out from the center, `width` wide, `thickness`
+    /// thick.
+    public struct Pointer: Sendable, Equatable {
+        public let from: Double
+        public let to: Double
+        public let width: Double
+        public let thickness: Double
+    }
+
+    /// The Date pointer: short and detachable, fixed to the narrow Date ring and reaching over the
+    /// zodiac to the calendar scale [F2021-SI §6.4.2], to the end of the calendar's strokes.
+    public static let datePointer = Pointer(from: FrontLayout.ring("date").innerRadius + 0.5, to: boundary + strokeLength,
+                                            width: 2.0, thickness: 0.8)  // sizes chosen (step 6b)
+    /// The true Sun's pointer (the "ray" of the Back Cover Inscription [F2021]): from under its
+    /// sphere on the Sun ring to the zodiac's boundary, where its degrees are read, short of the
+    /// calendar so it isn't taken for the Date pointer. Hypothetical.
+    public static let sunPointer = Pointer(from: sunSphereRadiusOut, to: boundary - 0.3,
+                                           width: 1.6, thickness: 0.8)  // sizes chosen (step 6b)
+    /// The Moon pointer, on the central arbor, from the center to the zodiac's boundary.
+    public static let moonPointer = Pointer(from: 0, to: boundary - 0.3, width: 2.0, thickness: 0.8)  // sizes chosen (step 6b)
+    /// The Moon pointer's round hub at the center.
+    public static let moonHubRadius = 3.0  // chosen (step 6b)
+
+    /// The true Sun's "little golden sphere" [F2021-SI p.5] on the middle of its ring.
+    /// Its size isn't published. Hypothetical.
+    public static let sunSphereDiameter = 3.0  // chosen: not published (step 6b)
+    public static let sunSphereRadiusOut = (FrontLayout.ring("sun").innerRadius + FrontLayout.ring("sun").outerRadius) / 2
+    /// The Moon's phase sphere, half silver and half dark, "about 6 mm" across [F2021-SI p.8], on
+    /// the Moon pointer inside the Moon's central disc.
+    public static let moonSphereDiameter = 6.0  // [F2021-SI p.8]
+    public static let moonSphereRadiusOut = 20.0  // chosen: not published (step 6b)
+}

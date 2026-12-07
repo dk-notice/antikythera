@@ -209,8 +209,10 @@ public enum FrontLayout {
     public static let plateGap = 1.0  // chosen: not published (step 4a)
     /// The front plates' middle plane, millimeters along +Z from b1's middle.
     public static let plateMiddle = GearSpec.b1.thickness / 2 + longHeight + plateGap + plateThickness / 2
-    /// The hole in the Dial Plate for the output tubes: as the Circular Plate's (step 3b).
-    public static let dialPlateHole = circularPlateHole
+    /// The Dial Plate's round cutout, which the ring display fills: "approximately 132 mm" across
+    /// [IAM2016 §3 (2)], taken as the zodiac's inner edge (66.54 mm radius), since the zodiac is
+    /// engraved on the plate round it.
+    public static let dialPlateHole = zodiacInner  // [IAM2016 §3 (2)]
 }
 
 extension PlanePoint {

@@ -122,11 +122,16 @@ public enum LetteringShape {
         }.filter { $0.count >= 3 }
     }
 
-    /// A point of the text's frame on the plate. Seen from the back, x runs to the right with the
-    /// letters' tops at `upDegrees`; the plate's own frame is seen from the front, where left and
-    /// right swap (`PlanePoint.movedSeenFromBack`).
+    /// A point of the text's frame on the plate. A straight line is read from the back: x runs to
+    /// the right with the letters' tops at `upDegrees`, and the plate's own frame is seen from the
+    /// front, where left and right swap (`PlanePoint.movedSeenFromBack`). A curved line is read
+    /// from the front: x runs clockwise round the arc, as far along it as along the straight
+    /// line, and y outward from it.
     static func place(_ p: SIMD2<Double>, on line: Lettering) -> PlanePoint {
-        line.center.movedSeenFromBack(p.y, clockwiseFromTwelve: line.upDegrees)
+        if let arcCenter = line.arcCenter, let radius = line.radius {
+            return arcCenter.moved(radius + p.y, clockwiseFromTwelve: line.upDegrees + p.x / radius * 180 / .pi)
+        }
+        return line.center.movedSeenFromBack(p.y, clockwiseFromTwelve: line.upDegrees)
             .movedSeenFromBack(p.x, clockwiseFromTwelve: line.upDegrees + 90)
     }
 

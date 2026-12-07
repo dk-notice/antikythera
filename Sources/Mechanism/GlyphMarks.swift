@@ -1,16 +1,49 @@
 /// One line of letters engraved on a plate: what it says, where its middle is, and which way is
 /// up. The letters' outlines are Geometry's (`LetteringShape`); this is only where they go.
+///
+/// Two kinds: a straight line read from the back (the eclipse glyphs), and a line read from the
+/// front bent round the dial's center (the front scales' names), its letters' tops facing out
+/// and reading clockwise.
 public struct Lettering: Sendable, Equatable {
     public let text: String
     /// A bar engraved over the line, as on the second alphabet of index letters [F2014-SI p.5].
     public let barred: Bool
     /// The middle of the line: halfway along it, halfway up its capital letters.
     public let center: PlanePoint
-    /// Which way the letters' tops face: degrees clockwise from 12 seen from the back, where the
-    /// back dials are read.
+    /// Which way the letters' tops face at the line's middle: degrees clockwise from 12, seen
+    /// from the back for a straight line, from the front for a curved one.
     public let upDegrees: Double
     /// The capital letters' height, millimeters.
     public let height: Double
+    /// For a curved line, the point its middle line is bent round: the letters' middles lie on a
+    /// circle about it through `center`. Nil for a straight line.
+    public let arcCenter: PlanePoint?
+
+    /// A straight line read from the back.
+    public init(text: String, barred: Bool, center: PlanePoint, upDegrees: Double, height: Double) {
+        self.text = text
+        self.barred = barred
+        self.center = center
+        self.upDegrees = upDegrees
+        self.height = height
+        arcCenter = nil
+    }
+
+    /// A line read from the front, bent round `arcCenter` at `radius` (to the capitals' middle),
+    /// its middle in the direction `clockwiseFromTwelve` (seen from the front), the tops facing
+    /// out and the text running clockwise.
+    public init(text: String, around arcCenter: PlanePoint, radius: Double, clockwiseFromTwelve degrees: Double,
+                height: Double) {
+        self.text = text
+        barred = false
+        center = arcCenter.moved(radius, clockwiseFromTwelve: degrees)
+        upDegrees = degrees
+        self.height = height
+        self.arcCenter = arcCenter
+    }
+
+    /// The radius of a curved line's middle; nil for a straight one.
+    public var radius: Double? { arcCenter.map { center.distance(to: $0) } }
 }
 
 extension BackDialLayout {

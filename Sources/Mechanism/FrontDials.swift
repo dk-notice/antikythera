@@ -1,0 +1,32 @@
+/// Where each front pointer stands at a moment, and how far the calendar ring and the Moon's
+/// phase sphere have turned: directions in degrees clockwise from 12 seen from the front, 0 ..< 360.
+/// Each comes from the part of Mechanism that computes it (`MainDrive`, `Sun`, `Moon`,
+/// `CalendarRing`), placed on the dial by the zodiac's place (`FrontLayout.direction(ofLongitude:)`);
+/// none has a rate of its own.
+public struct FrontDials: Sendable, Equatable {
+    /// The Date pointer, on the Date ring, which turns with b1: the mean Sun.
+    public let datePointer: Double
+    /// The true Sun's pointer and ring (hypothetical).
+    public let sunPointer: Double
+    /// The Moon pointer.
+    public let moonPointer: Double
+    /// How far the phase sphere has turned about the Moon pointer from showing its dark half to
+    /// the front: the phase (`Moon.phase`): 0 new, 180 full.
+    public let moonPhase: Double
+    /// How far the calendar ring is turned from Thoth 1's start standing straight up.
+    public let calendarRing: Double
+
+    public init(at moment: Moment, options: ReconstructionOptions = .standard) {
+        let moon = Moon(at: moment, options: options)
+        datePointer = MainDrive.datePointerDirection(at: moment).doubleValue
+        sunPointer = Self.degrees(FrontLayout.direction(ofLongitude: Fraction(0)).doubleValue + Sun(at: moment).longitude)
+        moonPointer = Self.degrees(FrontLayout.direction(ofLongitude: Fraction(0)).doubleValue + moon.longitude)
+        moonPhase = moon.phase
+        calendarRing = FrontDialLayout.dayMarkDegrees(CalendarRing(at: moment, options: options).start.doubleValue)
+    }
+
+    static func degrees(_ value: Double) -> Double {
+        let d = value.truncatingRemainder(dividingBy: 360)
+        return d < 0 ? d + 360 : d
+    }
+}
