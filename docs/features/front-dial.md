@@ -17,14 +17,17 @@ Draws the front dial as the 2021 model has it, moving with the date:
   - the true Sun's ring with its "little golden sphere" and its pointer (hypothetical, pale
     bronze);
   - the Moon pointer, carrying a phase sphere 6 mm across, half silver and half dark, that turns
-    to show the phase.
+    to show the phase;
+  - the five planets' rings with their stones, and the optional Dragon Hand with the eclipse-limit
+    triangles on the Sun's ring ([planets.md](planets.md)).
 
 ![The front dial at the epoch](front-dial.png)
 
 *205 BC May 12, 13:21 UT, the epoch: full moon. The Moon pointer stands in Skorpios with the
 sphere's silver half to the front, opposite the golden sphere at Tauros 47°. The Date pointer's
-tip, just past the Sun's, is on Pharmouthi 2. Inside the Sun's ring, the Date disc fills the
-display until step 7 adds the planets' rings.*
+tip, just past the Sun's, is on Pharmouthi 2. The planets' stones: Mercury's turquoise beyond
+the golden sphere, Venus, Mars, Jupiter and Saturn bunched past the Sun; their small opposition
+stones on the far side. The bronze in the middle is the Date disc, inside Mercury's ring.*
 
 ## How to use it
 
@@ -52,6 +55,7 @@ works it out, placed on the dial through the zodiac's place (`FrontLayout.direct
 | Moon pointer | `Moon.longitude` |
 | Phase sphere, about the Moon pointer | `Moon.phase`: dark half to the front at 0 (new), silver at 180 (full) |
 | Calendar ring | `CalendarRing.start` day marks, 365 to the turn |
+| Planet rings and stones, Dragon Hand | `Planet`, `DragonHand` ([planets.md](planets.md)) |
 
 The phase sphere turns about the pointer's own line. As the Moon waxes, its silver half comes
 round from the side towards the Sun, anticlockwise of the Moon; as it wanes, from the clockwise
@@ -86,12 +90,18 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 
 - **Depths:** each ring sits 0.3 mm in front of the one outside it, the Date's flush with the
   plate.
-- **The Date disc** is drawn as a whole disc, so it fills the display behind the rings still to
-  come.
-- **The Sun's ring** is drawn as a ring only.
-- **Above the discs:** the Date pointer, held by a post on its disc, then the Sun's pointer with
-  the golden sphere (3 mm, chosen) on it. Then the Moon pointer, high enough to pass over the
-  golden sphere, carrying the phase sphere 20 mm out (chosen).
+- **The Date disc** is drawn as a whole disc, showing inside Mercury's ring.
+- **The Sun's and planets' rings** are drawn as rings only, in pale bronze; each planet's stone
+  (1 mm high) sits on its ring.
+- **Above the stones:** a gap clear of the highest stone (Mercury's, on the frontmost ring), the
+  Date pointer, held by a post on its disc; with the 354 ring the lunar-day pointer, with the
+  Dragon Hand the hand; then the Sun's pointer with the golden sphere (3 mm, chosen) on it. Then
+  the Moon pointer, high enough to pass over the golden sphere, carrying the phase sphere 20 mm
+  out (chosen). Each optional pointer lifts the Sun's and Moon's parts by its thickness and a
+  gap, so without them the stack is as before.
+- **Colors:** the hypothetical pointers that lie over the pale rings (the Sun's, the lunar-day
+  pointer, the Dragon Hand) are a darker gray (`darkPaleBronze`), as the back pointers are dark
+  bronze against bronze; the window's label reads "Pale and gray parts: hypothetical".
 - **The center:** the nested output tubes (8.8 mm [F2021-SI p.19]) fill the Date disc's middle,
   and the Moon's central arbor comes through them.
 
@@ -101,10 +111,11 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   sizes), `FrontDials.swift` (each part's angle at a moment), `GlyphMarks.swift` (`Lettering`,
   curved and read from the front), `FrontLayout.swift` (`dialPlateHole`)
 - `Sources/Geometry/FrontScalesShape.swift`, `RingShape.swift` (rings, the drilled sink floor),
-  `SphereShape.swift`, `PointerShape.swift` (`frontMesh`), `LetteringShape.swift` (curved lines)
+  `SphereShape.swift`, `PointerShape.swift` (`frontMesh`), `LetteringShape.swift` (curved lines);
+  the planets' and Dragon Hand's: [planets.md](planets.md)
 - `Sources/AntikytheraApp/FrontDial.swift` (the parts placed for a moment, their depths),
   `MechanismScene.swift`, `Plate.swift` (both plates shown by default), `LaunchOptions.swift`
-- `Sources/Renderer/Material.swift` (`gold`, `silver`, `phaseDark`)
+- `Sources/Renderer/Material.swift` (`gold`, `silver`, `phaseDark`, `darkPaleBronze`)
 
 ## How it was checked
 
@@ -126,9 +137,12 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   - Γ at the top of the dial isn't mirrored and has its top facing out, and a word reads
     clockwise;
   - every name stays inside its scale's strip and fits its sector.
-- `ReferenceImageTests` (its case `front-quarter-year`), re-approved with the front dial (owner, 2026-12-06);
-  `front-lunar-ring`, the same date with the 354 ring, approved (owner, 2026-12-06)
-  ([lunar-ring.md](lunar-ring.md)).
+- `FrontDialStackTests`: every layer above the discs (the highest stone, the Date pointer, the
+  lunar-day pointer, the Dragon Hand, the Sun's pointer with its sphere, the Moon pointer) clear of
+  the next by a gap, in all four combinations of the optional pointers; none lifted without them.
+- `ReferenceImageTests` (its case `front-quarter-year`) and `front-lunar-ring`, the same date with
+  the 354 ring ([lunar-ring.md](lunar-ring.md)), re-approved with the planets' rings and stones
+  (owner, 2026-12-07); `front-dragon-hand` ([planets.md](planets.md)).
   `ControlChannelTests/platesCommandShowsAndHidesThePlates` (both plates shown at first) and
   `LaunchOptionsTests` (`--render` takes `--leap-step` and `--moon-phase`; both plates by default).
 - Rendered and looked at:
@@ -153,13 +167,10 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 
 ## Known limits
 
-- **Not yet drawn:** the planets' rings and the Dragon Hand (step 7b; their directions are
-  computed, [planets.md](planets.md)), the Circular Plate and the true Sun's gears behind the
-  dial (step 7c). Until then the Date disc fills the display inside the
-  Sun's ring.
-- **Not drawn, and not planned:** the zodiac's index letters for the Parapegma, the Age of the
-  Moon scale and eclipse-limit triangles on the Sun's ring [F2021], and the Earth's dome at the
-  center ([ideas.md](../ideas.md)).
+- **Not yet drawn:** the Circular Plate and the gears behind the dial (step 7c).
+- **Planned for Part 2:** the zodiac's index letters for the Parapegma, the Age of the Moon scale
+  on the Sun's ring and the planets' synodic marks [F2021]. **Not planned:** the Earth's dome at
+  the center ([ideas.md](../ideas.md)).
 - **Sizes chosen:** the display's rings and pointers float on nothing drawn; their depths and the
   spheres' places are chosen.
 - **The scales are even,** as in 2021: the uneven zodiac is a parked idea.
@@ -176,4 +187,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - The display's discs (Date, Sun) are drawn with the front plate, so `plates none` shows the
   gearing from the front; the pointers and spheres always (step 6b).
 - The Date pointer above every disc on a post, the Moon pointer above the golden sphere, so no
-  pointer can hit another or a sphere at any date (step 6b).
+  pointer can hit another or a sphere at any date (step 6b); the whole stack raised a stone's
+  height to clear the planets' stones (owner, 2026-12-07).
+- Hypothetical pointers over the pale rings drawn darker gray, not pale, since pale on pale
+  vanished in the renders (step 7b).

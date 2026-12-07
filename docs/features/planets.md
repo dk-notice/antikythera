@@ -5,8 +5,20 @@
 Works out, for any moment, where the 2021 model's five planet rings point (Mercury, Venus, Mars,
 Jupiter and Saturn) and where its optional Dragon Hand, a double-ended pointer for the Moon's
 nodes, points. Both are hypothetical: no planet gearing survives except perhaps Venus's 63-tooth
-gear in Fragment D, and no trace of the Dragon Hand survives [F2021-SI §5, §6.2.5, §6.2.7]. They are
-numbers only so far: step 7b draws them on the front dial.
+gear in Fragment D, and no trace of the Dragon Hand survives [F2021-SI §5, §6.2.5, §6.2.7].
+
+On the front dial each planet has its own ring, with a polished stone on it as its marker; with
+the Dragon Hand fitted, the hand lies across the dial and small triangles on the true Sun's ring
+mark the eclipse limits [F2021 Fig. 7]. All are hypothetical: the rings in pale bronze, the hand
+in gray.
+
+![The planets and the Dragon Hand at an eclipse](planets.png)
+
+*205 BC December 20, 00:54 UT: the new moon of the solar eclipse glyph in Saros cell 8. The Moon
+pointer, its sphere dark, covers the Sun's; the Dragon Hand's Head (the arrowhead, the ascending
+node) lies between the triangles, 11° from the Sun, inside the wider limit. Stones, inside out:
+Mercury turquoise (hidden under the pointers), Venus blue, Mars red, Jupiter white, Saturn black;
+the small stones opposite Mars, Jupiter and Saturn mark where the Sun stands at their oppositions.*
 
 ```
 $ .build/release/Antikythera --readout --date -204-05-12T13:21 --dragon-hand on
@@ -30,11 +42,13 @@ Mars, Jupiter, Saturn and Venus bunched 38° to 45° past the Sun.*
 .build/release/Antikythera --readout --date -100-03-21 --dragon-hand on
 ```
 
+```
+.build/release/Antikythera --render eclipse.png --date -204-12-20T00:54 --view front --dragon-hand on
+```
+
 `--planet-calibration whole-tooth|exact` (whole-tooth by default) and `--dragon-hand on|off` (off
-by default) work with the window and `--readout`. `--render`, `--glyphs` and `--layout` refuse
-them until step 7b draws the planets. In the window they change only the `readout` command's reply
-so far; neither has a menu item yet (step 8's Settings panel). In a
-running window:
+by default) work with the window, `--render` and `--readout`; `--glyphs` and `--layout` refuse
+them. Neither has a menu item yet (step 8's Settings panel). In a running window:
 
 ```
 scripts/control.sh planet-calibration exact   # reply: planet-calibration at the epoch, pin gears exactly
@@ -94,6 +108,29 @@ Model [F2014]: at FM1 the Sun is 49 of the model's 446 units short of the descen
 descending node is 49/446 of a turn (39.55°) past the mean Sun, at 86.08°, and the ascending node
 at 266.08°. Meeus's mean node, to its T² term, was at 266.73° [M1998 ch.47].
 
+**On the dial** (`FrontDial`, sizes in `FrontDialLayout`). The rings nest inside out Mercury,
+Venus, the true Sun, Mars, Jupiter, Saturn [F2021 Fig. 7], each 0.3 mm in front of the one outside
+it ([front-dial.md](front-dial.md)), each turned to its ring's direction (`FrontDials.planets`).
+
+- **Stones:** a round cabochon (a smooth dome) 3 mm across and 1 mm high on the middle of each
+  ring, in the Astrologer's Board's stones [F2021-SI §2.3.2]: Mercury turquoise, Venus lapis
+  lazuli, Mars reddish onyx, Jupiter a whitish crystal, Saturn obsidian. On Mars's, Jupiter's and
+  Saturn's rings a stone 1.2 mm across opposite the planet's, as F2021-SI Fig. S24 marks
+  oppositions: it points at the Sun when the planet is at opposition. Sizes chosen.
+- **The Dragon Hand:** a bar through the center, reaching the true Sun's ring both ways, just above
+  the Date pointer (above the lunar-day pointer with the 354 ring). The Head, at the ascending node,
+  ends in an arrowhead; the Tail, at the descending node, in a fork. Shape chosen; the Head and
+  Tail are F2021's.
+- **Eclipse-limit triangles:** engraved on the true Sun's ring, turning with its pointer, tips
+  inward, at the glyphs' own limits (`EclipseGlyphs`): 20 of the Eclipse Year Model's 446 units
+  (16.14°) either side for the wider limit, 7 (5.65°) for the narrower, larger triangles for the
+  wider. Lunar eclipses are possible within the wider limit of either end of the hand; solar ones
+  within the wider limit on the side where the Moon is north of the node, the narrower where it is
+  south [F2014]. Drawn only with the Dragon Hand.
+
+The glyphs use the mean Sun, the triangles ride the true Sun: near a limit the two can disagree
+by the Sun's eccentre, up to about 2.5° (as on the 2021 model).
+
 **Over time.** b1 turns once in 365¼ days, so the whole front falls behind the equinox by 0.0076°
 a year (the Sun's drift, [sun-and-calendar.md](sun-and-calendar.md)). On top of that each
 planet's synodic angle drifts by its period relation's error and by the 365¼-day year against the
@@ -105,7 +142,12 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
 
 - `Sources/Mechanism/Planet.swift` (the trains, the synodic angle, the ring's direction,
   calibration), `DragonHand.swift`, `ReconstructionOptions.swift` (`PlanetCalibration`,
-  `dragonHand`), `FrontDials.swift` (`planets`, `dragonHand`: the directions step 7b draws)
+  `dragonHand`), `FrontDials.swift` (`planets`, `dragonHand`: the directions drawn),
+  `FrontDialLayout.swift` (stone sizes, the hand's shape, the eclipse limits and their triangles)
+- `Sources/Geometry/SphereShape.swift` (`cabochon`), `PointerShape.swift` (`dragonHandMesh`),
+  `FrontScalesShape.swift` (`eclipseLimits`); `Sources/Renderer/Material.swift` (the five stones,
+  `darkPaleBronze`); `Sources/AntikytheraApp/FrontDial.swift` (the rings, stones, hand and
+  triangles placed for a moment)
 - `Sources/AntikytheraApp/LaunchOptions.swift` (`--planet-calibration`, `--dragon-hand`),
   `ControlCommand.swift` and `Viewer.swift` (`planet-calibration`, `dragon-hand`), `Readout.swift`
   (the planet and `dragon hand` lines)
@@ -147,8 +189,23 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
     and from 500 BC to AD 2100 off by that plus 0.0135° a year, within 1.5°.
   - `handIsShownOnlyWhenFitted`: `FrontDials` has no Dragon Hand unless fitted.
 - `ReadoutTests/epochReadsThePlanetsWhereTheyWere`, `LaunchOptionsTests`, `ControlChannelTests`:
-  the readout lines at the epoch, the options parsed and their misuses refused, the commands over a
-  socket.
+  the readout lines at the epoch, the options parsed (`--render` takes both) and their misuses
+  refused, the commands over a socket.
+- On the dial:
+  - `FrontDialTests/eclipseLimitTrianglesMarkTheGlyphsLimits`: the triangles at ±20 and ±7 units
+    (16.14°, 5.65°) of the Sun's pointer, tips at the limits pointing at the center, all on the
+    Sun's ring.
+  - `FrontDialTests/stonesFitTheirRings`, `dragonHandReachesTheTriangles`: each stone inside its
+    ring, opposition stones on Mars, Jupiter and Saturn only; the hand's ends over the triangles.
+  - `FrontDialShapeTests/stoneIsAClosedDomeOfItsSize`, `dragonHandIsClosedAndReachesBothWays`.
+  - `FrontDialStackTests`: every front layer, stones to Moon pointer, clear of the next with and
+    without the lunar-day pointer and the hand; the hand and triangles drawn only when fitted.
+  - `ReferenceImageTests` case `front-dragon-hand` (the picture above at 640×400), approved
+    (owner, 2026-12-07).
+- Rendered and looked at: the epoch; the cell 8 eclipse above; the Sun near 0° longitude, at the top, where the
+  triangles point straight down at the center. A live window driven through `dragon-hand on`,
+  `calendar-ring 354`, `planet-calibration exact`, a slanted `camera` and `capture`: every
+  layer apart, nothing touching (one-off, step 7b).
 - Planted faults: Mars's pin gear 72 for 71 failed the period-relation and drift tests; the
   synodic angle run on a sidereal year in place of b1's 365¼ days failed every planet's drift test;
   the Dragon Hand's rate off by a thousandth failed its train, glyph and sky tests (one-off,
@@ -162,7 +219,7 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
 
 ## Not checked
 
-- The planets on the dial: nothing is drawn until step 7b.
+- The stones' colors against real stones: chosen by eye.
 - Calibration dates other than the epoch: the code has only FM1's sky.
 
 ## Known limits
@@ -171,7 +228,9 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   33° off within the first fifty years.
 - The calibration values are this project's (JPL's sky at the epoch), not the ancient maker's,
   which are unknown.
-- The window takes both settings, but until step 7b they change only the `readout` command's reply.
+- Lapis lazuli's gold veins aren't drawn, nor the rings' synodic scale marks and index letters
+  of F2021 Fig. 7 (planned for Part 2, [ideas.md](../ideas.md)).
+- The gearing that turns the rings and the hand isn't drawn until step 7c: they float above b1.
 
 ## Decisions
 
@@ -184,6 +243,13 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   360°/79), but in the 2021 trains it meshes an idler, and re-meshing it there moves it a tooth of
   its own. Counted from conjunction, where the pin lies on the line through the pin gear's axis:
   F2021-SI §6.2.5 lines the outputs up with b1's spokes for calibration (chosen, step 7a).
+- **Stones on the rings, an opposition stone on the superior planets' only,** as F2021-SI
+  Fig. S24; sizes chosen low (1 mm) so the pointers pass over them (step 7b).
+- **The eclipse-limit triangles at the glyphs' limits, both sizes on both sides,** since which
+  side takes a solar eclipse's narrower limit depends on the node and the Moon's side of it;
+  drawn only with the Dragon Hand (step 7b).
+- **The synodic scale marks and index letters not drawn:** planned for Part 2's inscriptions
+  batch with the Front Cover Inscription they index (owner, 2026-12-07).
 - **The Dragon Hand set from the Eclipse Year Model,** so it agrees with the Saros dial's glyphs,
   rather than from the real node, 0.65° away; F2021 publishes no setting (chosen, step 7a).
 - **The sky tests compare the synodic angle,** which the gearing fixes and which needs no

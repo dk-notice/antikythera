@@ -84,7 +84,7 @@ papers behind them), see [research.md](research.md).
   calendar ring; it turns with b1, so it shows the mean Sun on the zodiac.
 - **Pillars, Strap, Circular Plate:** b1 carries four short and four long pillars on its rim; the
   short ones hold the Strap, a narrow plate across b1, and the long ones the Circular Plate in
-  front of it. The front gearing (step 7) sits between them.
+  front of it. The front gearing (step 7c) sits between them.
 - **Parapegma:** a star calendar inscribed on the plates above and below the front dial.
 - **Control channel:** a local socket a running window listens on (`--control`), through which
   `scripts/control.sh` sends it commands.

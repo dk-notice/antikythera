@@ -22,7 +22,8 @@ through it, every cell line engraved, the eclipse glyphs engraved in their cells
 dials, and the five back pointers, the spiral pointers' pins following the slot and reset
 automatically or by hand (`--pointer-reset manual`); the front dial, with the zodiac and the
 movable calendar ring engraved in Greek, the Date pointer, the true Sun's pointer and golden sphere,
-and the Moon pointer with its half-silver phase sphere; and, worked out from the gearing in `--readout`, every back
+the Moon pointer with its half-silver phase sphere, and the five planets' rings with their
+colored stones and the optional Dragon Hand; and, worked out from the gearing in `--readout`, every back
 dial's reading by name (the Metonic calendar's year and
 month, the Saros cell, the Callippic period, the Games dial's year and festivals, the Exeligmos
 hours, and the Saros cell's eclipse glyph), the Moon's longitude and phase, with the pin-and-slot's lunar anomaly

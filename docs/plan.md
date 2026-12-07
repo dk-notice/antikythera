@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–7a done; step 7b is next.
+**Status:** Part 1 (steps 1–9); steps 0–7b done; step 7c is next.
 
 ## Finished steps
 
@@ -26,6 +26,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 6b | The front dial in 3D: the Dial Plate's cutout with the zodiac engraved, the calendar ring in its sink with day marks, Greek month names and its peg in one of 365 holes, stepping back a hole each leap step; the Date ring and pointer, the true Sun's ring, pointer and golden sphere, the Moon pointer and half-silver phase sphere; the front plate shown by default; `--render` takes `--leap-step` and `--moon-phase` |
 | 6c | Budiselic et al.'s 354-day lunar ring as a switch (`--calendar-ring 354`, `calendar-ring`): 354 marks and holes, twelve months of 30 and 29 days, read by their hypothetical lunar-day pointer (235/228 turns per turn of b1); months from the mechanism's mean new moons, named by the civil month they begin in, the ring turned a month at each intercalation, automatically or by hand; no 76-year step |
 | 7a | The planets as numbers: the 2021 trains for Mercury, Venus, Mars, Jupiter and Saturn, each ring's direction from its synodic angle and the mean Sun, calibrated at the epoch to JPL's sky with the pin gears to a whole tooth or exact (`--planet-calibration`); the Dragon Hand's −5/93 train set from the Eclipse Year Model, off by default (`--dragon-hand`); all in `--readout`; JPL's planets in two windows 2,150 years apart, matched two-sided against each planet's drift and missing equation of center |
+| 7b | The planets on the front dial in 3D: the five rings in pale bronze with their stones (turquoise, lapis, red onyx, white crystal, obsidian) and small opposition stones on Mars's, Jupiter's and Saturn's; the Dragon Hand (Head and Tail) and the eclipse-limit triangles on the Sun's ring at the glyphs' 20 and 7 units, both only when fitted; the pointers raised to clear the stones, hypothetical ones in gray; `--render` takes `--planet-calibration` and `--dragon-hand` |
 
 ## Batch-end checks
 

@@ -151,7 +151,7 @@ shown unless the list says otherwise.
 - The slot's clearance (0.3 mm either side of the pin) and the pin's stick-out are wider than a
   working part's, so the pin shows; the motion uses the published 1.1 and 9.6 mm only.
 - The Parapegma Plates are plain slabs (Part 2); no plate has holes for the shafts.
-- The front gearing (Strap, Circular Plate, the true Sun and planet trains) isn't drawn (step 7).
+- The front gearing (Strap, Circular Plate, the true Sun and planet trains) isn't drawn (step 7c).
 - Teeth are even triangles at each gear's own module; gears of slightly different module mesh at
   the line of centers, not perfectly all round.
 
@@ -166,7 +166,7 @@ shown unless the list says otherwise.
   measured (step 4a).
 - Four spokes for a root circle of 12 mm or more, solid below; e4 a ring (step 4a).
 - Hypothetical gears in pale bronze, with a line in the window's label saying what it means
-  (step 4a); since step 5b the label says "Pale parts", as the Callippic dial is pale too.
+  (step 4a); since step 5b the label says "Pale parts", as the Callippic dial is pale too, and since step 7b "Pale and gray parts", for the front's gray hypothetical pointers.
 - The named views 400 mm from b1, to fit the gearing (step 4a).
 - k2's axis straight out from k1's, k1 26.0 mm from e: the only arrangement in which k2, 1.1 mm
   from k1 [F2006], still meshes e6; it leaves e5 ~ k1 0.40 mm and k2 ~ e6 0.20 mm loose
