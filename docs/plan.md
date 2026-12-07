@@ -59,8 +59,8 @@ real time of the first full moon, 13:21 UT [F2014-SI Table S6] (owner, 2026-12-0
 Exact fractions for every back train and the Moon's mean rate
 ([docs/research.md](research.md#back-trains-and-the-moon-rates-in-turns-per-year-b1--1)): every
 arbor's turns since the epoch, and each back pointer's position on its dial (Metonic, Callippic,
-Olympiad, Saros, Exeligmos), the mean Sun's longitude and the lunar anomaly's mean phase. `--readout` prints them. Nothing new is
-drawn.
+Olympiad, Saros, Exeligmos), the mean Sun's longitude and the lunar anomaly's mean phase. `--readout` prints the dials'
+readings, the mean Sun and the anomaly. Nothing new is drawn.
 
 **Epoch check, before anything else:** every published starting condition (Saros and first full
 moon, lunar apogee, mean Sun [F2014]; Metonic year 1 [I2017, J2020]; Metonic and Olympiad
@@ -238,13 +238,25 @@ in whole-tooth steps (exact as a setting). Tested: each train's fraction equals 
 relation; the planets' drift against JPL matches [F2021-SI Tables S5–S6]. To check first: the Front Cover
 text gives Mercury 145 cycles in 46 years [V2026-FCI], the 2021 train 1513 in 480 (1513 synodic cycles in 480 years) (docs/research.md, sources). The Pitfalls there already cover Mercury's last gear (20, not 24) and the front gears' modules.
 
+To check first, too (found by the light session of 2026-12-06):
+- **b1's rim.** `GearSpec.b1` starts the rim 56.0 mm from the axis and makes the spokes 15.0 mm
+  wide, from Spoke C's raised flat as FJ2012 §2.6 measures it (17.8 mm long, from 38.2 mm out).
+  F2021-SI Fig. S12(c) (p.33) measures the same flat 14.2 mm wide and 12.0 mm long, centered
+  46.2 mm out, so ending at 52.2 mm. The pillars stand on that rim: settle with the owner which
+  measurement holds before placing them.
+- **The Moon phase gears.** q1 (20 teeth, surviving [F2021-SI Table S8]) and b0 (20, hypothetical
+  [F2021-SI §6.2.4]) are in no step: `Moon` computes the phase without them. Settle with the
+  owner whether they are drawn here with the front gearing.
+
 ### 8 — Using it
 
 A date picker (BC dates included), cranking by dragging the handle, speed for running it, front
 and back views, orbit and zoom, and the Re-anchor setting (set the dials to look right for a chosen
 date; faithful by default), and one Settings panel for every reconstruction option (see
 `state.md`, "Decisions"). Every control also a command-line option and a control-channel command.
-Tested: the commands, through the control channel.
+Tested: the commands, through the control channel. To settle in the proposal (found by the light
+session of 2026-12-06): the crank's gear a1 (48 teeth, surviving [F2021-SI Table S8]) is in no
+step; whether it is drawn here with the handle.
 
 ### 9 — Video and v1.0
 
