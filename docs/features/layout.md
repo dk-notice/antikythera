@@ -169,8 +169,8 @@ exactly, from the same fractions as the back gearing's mean Sun.
 | Long pillars | four, 45° from the spokes; 32.0 mm tall, 27.5 to the shoulder, 9.1 × 7.0 mm | [FJ2012 §2.7.2, §4.2.2; F2021-SI §6.2.2]; outer face on b1's root circle: chosen |
 | Short pillars | four, in pairs near Spokes B and D; 20.4 mm tall, 16.2 to the shoulder, 5.0 × 4.4 mm | [FJ2012 §2.7.3, §4.2.1; F2021-SI §6.2.2]; one under each corner of the Strap: chosen |
 | Strap | 123.0 × 25.3 mm, 1.6 mm thick, 11° clockwise of Spokes B and D | length [FJ2012 §4.2.1]; width as the D-plate [F2021-SI p.36]; 11° [F2021-SI p.37], side chosen |
-| Circular Plate | 65.0 mm radius, 2.0 mm thick, hole 9.0 mm | radius as the 2012 model's plate [FJ2012 §4.2.2]; thickness [F2021-SI §6.2.2]; hole: the 8.8 mm output tubes [F2021-SI p.19] plus 0.2 mm, chosen |
-| Dial Plate | 170.5 mm wide, 1.5 mm of plate around the dial | [IAM2016 §1.5 (7–8)] |
+| Circular Plate | 65.0 mm radius, 2.0 mm thick, hole radius 9.0 mm | radius as the 2012 model's plate [FJ2012 §4.2.2]; thickness [F2021-SI §6.2.2]; hole: the output tubes' outside, 8.8 mm from the axis [F2021-SI p.19], plus 0.2 mm, chosen |
+| Dial Plate | 170.5 mm wide, 1.5 mm of plate above and below the dial (4.25 mm at the sides) | [IAM2016 §1.5 (7–8)] |
 | Parapegma Plates | above and below the Dial Plate, the face as tall as the back plate | IAM2016 §1.5 (8)'s assumption |
 
 ## Files
@@ -207,8 +207,8 @@ exactly, from the same fractions as the back gearing's mean Sun.
   outer edge 81 mm; the zodiac and calendar in CE2019's proportions, the holes under the calendar
   ring within IAM2016's 74.0 ± 3 mm; Chelai and Skorpios at the lower left; the Date pointer at
   46.53° at the epoch and on the back gearing's mean Sun a quarter year later, in 500 BC and in
-  AD 2100; b1 at 16.53° at the epoch; the long pillars 45° from the spokes, every pillar inside
-  b1's root circle and on its rim; the short pillars in opposite pairs under the Strap, each pair's
+  AD 2100; b1 at 16.53° at the epoch; the long pillars 45° from the spokes, every pillar's outer face on or inside
+  b1's root circle, its corners inside the tip circle, and its inner face on the rim; the short pillars in opposite pairs under the Strap, each pair's
   middle 11° off its spoke; the Circular Plate over the long pillars, everything inside the Dial Plate.
 - `FrontLayoutDrawingTests`: the front drawing is well-formed SVG with every ring, the twelve
   signs and 348 degree marks, the eight pillars, the Strap and the Date pointer.
@@ -230,7 +230,6 @@ exactly, from the same fractions as the back gearing's mean Sun.
 - The planet rings' radii against anything but the 2021 figure: they are the 2021 model's design.
 - The Strap's side (clockwise of the spokes or anticlockwise) and the short pillars' exact places
   against Fragment A's photographs.
-
 - The chosen axes against the CT volume of Fragment A (not downloaded; its license isn't
   confirmed): only their side was checked, by eye, against Fragment A's photograph.
 - How deep each layer is, and whether the gears fit front to back: step 4.

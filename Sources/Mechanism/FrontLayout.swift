@@ -128,7 +128,7 @@ public enum FrontLayout {
 
     /// The four long pillars stand on b1's rim halfway between the spokes, 45° from each
     /// [FJ2012 §2.7.2; F2021-SI §5.2]. Their outer faces are flush with b1's root circle (chosen:
-    /// the rim's width isn't published).
+    /// where on the 7.8 mm rim [FJ2012 §2.6] isn't published).
     public static let longPillars: [Pillar] = (0..<4).map { k in
         let direction = GearSpec.b1.firstSpoke * 180 / .pi + 45 + 90 * Double(k)  // [FJ2012 §2.7.2]
         let radius = GearSpec.b1.rootRadius - longDepth / 2                         // chosen (step 3b)

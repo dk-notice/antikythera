@@ -66,7 +66,8 @@ import Testing
     }
 
     /// The long pillars stand 45° from the spokes and 90° apart [FJ2012 §2.7.2]; every pillar's
-    /// footprint lies on b1 inside its root circle, so none stands on the teeth.
+    /// outer face is on or inside b1's root circle and its corners inside the tip circle, and its
+    /// inner face is on the rim [FJ2012 §2.6], not over the openings between the spokes.
     @Test func pillarsStandOnB1sRim() {
         let spokes = (0..<4).map { GearSpec.b1.firstSpoke * 180 / .pi + 90 * Double($0) }
         for pillar in FrontLayout.longPillars {
@@ -79,7 +80,7 @@ import Testing
             let outerCorner = ((r + pillar.depth / 2) * (r + pillar.depth / 2) + pillar.width * pillar.width / 4).squareRoot()
             #expect(outerCorner <= GearSpec.b1.tipRadius, "\(pillar.name) on b1")
             #expect(r + pillar.depth / 2 <= GearSpec.b1.rootRadius + 1e-9, "\(pillar.name) inside the root circle")
-            #expect(r - pillar.depth / 2 > 50, "\(pillar.name) on the rim, not the spokes")
+            #expect(r - pillar.depth / 2 >= GearSpec.b1.rimInnerRadius!, "\(pillar.name) on the rim, not over the openings")
         }
         #expect(FrontLayout.longPillars.allSatisfy { $0.height == 32.0 && $0.isLong })
         #expect(FrontLayout.shortPillars.allSatisfy { $0.height == 20.4 && !$0.isLong })

@@ -35,8 +35,7 @@ stand at about half past 7 and half past 10.*
   spokes and the holes inside) is filled with triangles and pushed out to a solid (`Extrusion`).
 - **Rim and spokes, measured:** the spokes are 15.0 mm wide and the rim starts 56.0 mm from the
   axis: Spoke C's raised flat is "the full width of the spoke" and runs 17.8 mm from 38.2 mm
-  out "to the circumference ring" [FJ2012 §2.6]. Measured roughly on Fragment A's photograph
-  [F2021-SI Fig. S9], scaled by the 65.0 mm tip, the rim's inside falls at about 54 to 56.5 mm.
+  out "to the circumference ring" [FJ2012 §2.6].
 - **Numbers chosen, not published** (`SpokeLayout.b1`): hub radius 9.0 mm, holes 2.0 mm across.
 - **Where the numbers live:** published ones (teeth, radii, thickness, spoke directions and
   width, the rim, bearings) in Mechanism's `GearSpec.b1`; chosen proportions in Geometry's
@@ -60,6 +59,8 @@ stand at about half past 7 and half past 10.*
 - `GearShapeTests`: a closed solid whose volume is its area times its thickness; 223 tips and
   roots on the published circles; spokes at 1, 4, 7 and 10 o'clock; every feature of
   [F2021-SI Fig. S12] on metal and the two holes open.
+- b1's rim measured roughly on Fragment A's photograph [F2021-SI Fig. S9], scaled by the 65.0 mm
+  tip: its inside at about 54 to 56.5 mm in three directions, against FJ2012's 56.0 (one-off, step 3b).
 - `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, 92 days after the epoch.
 - A 1° error planted in b1's angle made both reference images fail, with about 1.9% of pixels
   changed against 0.2% allowed (one-off, step 1).
@@ -69,6 +70,8 @@ stand at about half past 7 and half past 10.*
 ## Not checked
 
 - The hub's size against Fragment A.
+- `GearShapeTests` still checks Spoke C's raised flat at 14.2 mm wide [F2021-SI Fig. S12], where
+  FJ2012 §2.6 gives it the spoke's full 15.0 mm; the two sources differ by 0.8 mm.
 
 ## Known limits
 

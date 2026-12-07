@@ -50,7 +50,7 @@ Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)).
 .build/release/Antikythera --render b1.png --date -204-08-12T13:21 --view back
 .build/release/Antikythera --readout --date -204-05-12     # the date and every reading, as text
 .build/release/Antikythera --layout back.svg --date -204-08-25   # the back face's layout, as an SVG drawing
-.build/release/Antikythera --layout front.svg --face front --date -204-05-12   # the front face's
+.build/release/Antikythera --layout front.svg --face front --date -204-05-12   # the front face's layout, as an SVG drawing
 .build/release/Antikythera --control                       # the window, listening for commands
 scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from a terminal
 ```
