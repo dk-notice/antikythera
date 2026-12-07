@@ -18,8 +18,9 @@ outside models or images of the mechanism are included.
 **Status:** being built. So far: b1 and every gear behind it, the Moon's pin-and-slot on the
 turning e3 table included, drawn in 3D with their teeth meshing, turning with the date, in a window, from the command line,
 and over a control channel, with the plates shown or hidden; the back plate with both spirals cut
-through it, every cell line engraved, the three small dials, and the five back pointers, the spiral
-pointers' pins following the slot; and, worked out from the gearing in `--readout`, every back
+through it, every cell line engraved, the eclipse glyphs engraved in their cells, the three small
+dials, and the five back pointers, the spiral pointers' pins following the slot and reset
+automatically or by hand (`--pointer-reset manual`); and, worked out from the gearing in `--readout`, every back
 dial's reading by name (the Metonic calendar's year and
 month, the Saros cell, the Callippic period, the Games dial's year and festivals, the Exeligmos
 hours, and the Saros cell's eclipse glyph) and the Moon's longitude and phase, with the pin-and-slot's lunar anomaly; and the layout

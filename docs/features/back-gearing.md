@@ -15,6 +15,7 @@ $ .build/release/Antikythera --readout --date -204-08-25T12:00
 mean sun longitude: 149.9653°
 ...
 lunar anomaly: 0.808672 of a turn since apogee
+...
 metonic: year 1, month I Phoinikaios; cell 1 of 235, 0.0010 through
 saros: cell 5 of 223, 0.0010 through
 callippic: period 1 of 4 (19 years each); 0.000001 of a turn from straight down (hypothetical)
@@ -32,7 +33,8 @@ are on [moon.md](moon.md).
 `--readout --date <date>`, or `scripts/control.sh readout` for a running window. Cells, years,
 periods and sectors are numbered from 1, as on the dials; "0.4473 through" is how far the pointer
 has crossed that cell. Decimals are cut, not rounded, so a pointer just before a cell's end reads
-0.9999, never 1.0000. The repeated month of an intercalary year reads "IV Machaneus (repeated)".
+0.9999, never 1.0000; only a spiral pointer stopped at its slot's end by the manual reset reads
+"1.0000 through" ([pointer-reset.md](pointer-reset.md)). The repeated month of an intercalary year reads "IV Machaneus (repeated)".
 
 ## How it works
 

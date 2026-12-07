@@ -10,9 +10,8 @@ an integer rule, not from a stored table. For any date the app also gives the mo
 assigns to each glyph's full and new moon in the Saros cycle running then.
 
 There are 51 glyphs, carrying 38 lunar and 28 solar predictions. A glyph is a prediction that an
-eclipse is possible, not a record of one that was seen. The Saros dial is drawn
-([back-dials-3d.md](back-dials-3d.md)), but the glyphs are text for now: they are marked in
-their cells in step 5c ([plan](../plan.md)).
+eclipse is possible, not a record of one that was seen. Each glyph is
+engraved in its cell on the Saros dial as Greek letters ([back-dials-3d.md](back-dials-3d.md)).
 
 ## How to use it
 
@@ -130,7 +129,6 @@ committed; the tests never use the network.
   faithful; re-anchoring is step 8.
 - **No times.** The hours inscribed in the glyphs, and the "of the day" and "of the night" marks,
   come from F2014's separate ZigZag Model; that is parked in [ideas.md](../ideas.md).
-- **Not drawn yet.** The glyphs are marked in their cells in step 5c.
 
 ## Decisions
 
