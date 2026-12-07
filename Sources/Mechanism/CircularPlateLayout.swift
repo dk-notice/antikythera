@@ -3,8 +3,8 @@ import Foundation
 /// Where the Circular Plate and its gearing sit: the plate on the long pillars' shoulders; the one
 /// layer of gears in front of it, the fixed 56 among them riveted to the sub-plate; the five
 /// layers between the Strap and the plate; the true Sun's gears, pin and follower; and the output
-/// tubes beyond Venus's. Built in step 7d (docs/features/circular-plate.md); Mars's, Jupiter's and
-/// Saturn's trains join it in step 7e. Positions are `PlanePoint`s on b1 unturned, which carries the
+/// tubes beyond Venus's; Mars's, Jupiter's and Saturn's trains with their pins and slots. Built in
+/// steps 7d and 7e (docs/features/circular-plate.md). Positions are `PlanePoint`s on b1 unturned, which carries the
 /// plate round; depths are millimeters along +Z from b1's middle (CLAUDE.md, "Units").
 ///
 /// The 2021 model has one layer of gearing in front of the plate and five between the Strap and
@@ -34,8 +34,9 @@ public enum CircularPlateLayout {
     public static let subPlateRadius = FrontGearing.fixed56.rootRadius  // chosen (step 7d)
 
     /// The five layers between the Strap and the plate [F2021-SI §6.2.2], numbered from the back,
-    /// each room for a 1.3 mm gear, with what the five leave of the 9.7 mm shared evenly between them. Step 7d
-    /// uses the first two: the true Sun's follower, then the crank carrying its pin [F2021 Fig. 6c].
+    /// each room for a 1.3 mm gear, with what the five leave of the 9.7 mm shared evenly between
+    /// them. The first holds the true Sun's follower, the second the crank carrying its pin [F2021
+    /// Fig. 6c]; the superior planets fill them all (`slotLayer`, `pinLayer`).
     public static let strapFront = FrontGearLayout.strapBack + FrontLayout.strapThickness
     public static let layerCount = 5
     static let layerThickness = 1.3  // as GearSpec.hypothetical
@@ -71,24 +72,172 @@ public enum CircularPlateLayout {
         }!
     }()
 
+    /// The 64 Mars and Jupiter share, measured on F2021 Fig. 6a about 30 mm out, 136° anticlockwise
+    /// of the true Sun's 56 (137° clockwise from the figure's top, the 56 at 273°); set where it
+    /// meshes the fixed 56, 30.25 mm out.
+    static let axis64 = PlanePoint(x: 0, y: 0).moved(FrontGearLayout.distance("fixed 56", "64"),
+                                                     clockwiseFromTwelve: FrontGearLayout.spokeDirection(3) - 136)  // measured on [F2021 Fig. 6a] (step 7e)
+
+    // MARK: The superior planets
+
+    /// The spoke each slot gear stands on. The 2021 model lines the outputs up with b1's spokes
+    /// for calibration [F2021-SI p.51] and has Mars, Jupiter and Saturn clockwise from the true Sun
+    /// seen from the back [F2021-SI p.51; F2021 Fig. 6b]: anticlockwise from Spoke D seen from the
+    /// front, so Spokes C, B and A.
+    public static func spoke(_ planet: Planet.Name) -> Int {
+        switch planet {
+        case .mars: 2
+        case .jupiter: 1
+        case .saturn: 0
+        case .mercury, .venus: preconditionFailure("CircularPlateLayout: \(planet) isn't on the Circular Plate")
+        }  // [F2021-SI p.51; F2021 Fig. 6b]
+    }
+
+    /// The slot gear's axis: on its spoke, where it meshes the output gear at the center.
+    static func slotAxis(_ planet: Planet.Name) -> PlanePoint {
+        let t = FrontGearing.superiorTrain(planet)
+        return PlanePoint(x: 0, y: 0).moved(FrontGearLayout.distance(t.slotGear, t.output),
+                                            clockwiseFromTwelve: FrontGearLayout.spokeDirection(spoke(planet)))
+    }
+
+    /// Which way the pin gear's axis stands from the slot gear's, degrees clockwise from 12 on b1
+    /// unturned: straight out along the spoke for Mars and Saturn; for Jupiter, whose 1.58 mm
+    /// hardly shows, the way that lets its idler clear Mars's 64 and 38 (chosen, step 7e).
+    public static func offsetDirection(_ planet: Planet.Name) -> Double {
+        FrontGearLayout.spokeDirection(spoke(planet)) + (planet == .jupiter ? 235 : 0)  // chosen (step 7e)
+    }
+
+    /// The pin gear's axis: the offset o from the slot gear's [F2021-SI Table S9].
+    static func pinGearAxis(_ planet: Planet.Name) -> PlanePoint {
+        slotAxis(planet).moved(Planet.Train.of(planet).baseDistance, clockwiseFromTwelve: offsetDirection(planet))
+    }
+
+    /// The idler, where it meshes both the third gear and the pin gear, on the side that clears
+    /// the other trains (chosen, step 7e).
+    static func idlerAxis(_ planet: Planet.Name) -> PlanePoint {
+        let t = FrontGearing.superiorTrain(planet)
+        let left = planet != .jupiter  // chosen (step 7e)
+        return BackLayout.meeting(t.idler, center(of: t.second)!, FrontGearLayout.distance(t.third, t.idler),
+                                  pinGearAxis(planet), FrontGearLayout.distance(t.idler, t.pinGear), left: left)
+    }
+
+    /// The layer of a planet's slot and output gears, and of its third gear, idler and pin gear.
+    /// The output tubes nest in the order of the rings, so the output gears go back to front from
+    /// the true Sun's follower: Mars, Jupiter, Saturn. The pin gear is next to its slot gear, and
+    /// Mars's must be in front of it (`studHubRadius`). Of the fourteen ways that leave, this one
+    /// lets the largest gears fit (chosen, step 7e). Jupiter's and Saturn's pin gears share layer 4,
+    /// on opposite sides of the plate.
+    public static func slotLayer(_ planet: Planet.Name) -> Int {
+        switch planet {
+        case .mars: 2
+        case .jupiter: 3
+        default: 5
+        }  // chosen (step 7e)
+    }
+
+    public static func pinLayer(_ planet: Planet.Name) -> Int {
+        switch planet {
+        case .mars: 3
+        default: 4
+        }  // chosen (step 7e)
+    }
+
+    /// Each pin-and-slot pair turns on a stepped stud fixed to the plate: a hub for the gear nearer
+    /// the plate, and on the hub's end, the offset o away, a stud for the other. The hub must hold
+    /// the stud: o plus an arbor's radius plus 0.4 mm (chosen). The pin then has to clear the hub,
+    /// which only the pin gear's own hub allows for Mars, whose pin comes within d − o = 3.42 mm of
+    /// the slot gear's axis; Jupiter's and Saturn's come no nearer than 6.64 and 12.87 mm.
+    public static func studHubRadius(_ planet: Planet.Name) -> Double {
+        Planet.Train.of(planet).baseDistance + FrontGearLayout.arborRadius + 0.4  // chosen (step 7e)
+    }
+
+    /// Whether the pin gear is the one nearer the plate, on the stud's hub.
+    public static func pinGearIsOnHub(_ planet: Planet.Name) -> Bool { pinLayer(planet) > slotLayer(planet) }
+
+    /// The slot in the slot gear, out from its axis: the pin runs between |d − o| and d + o, with
+    /// its radius and 0.3 mm (chosen) to spare either way.
+    public static func slot(_ planet: Planet.Name) -> ClosedRange<Double> {
+        let t = Planet.Train.of(planet), spare = FrontGearLayout.pinRadius + 0.3  // chosen (step 7e)
+        return (abs(t.pinDistance - t.baseDistance) - spare)...(t.pinDistance + t.baseDistance + spare)
+    }
+    public static let slotWidth = 2 * FrontGearLayout.pinRadius + 0.2  // chosen, as the followers' (step 7c)
+
     /// A Circular Plate gear's axis on b1 unturned.
     static func center(of gear: String) -> PlanePoint? {
         switch gear {
-        case "fixed 56": PlanePoint(x: 0, y: 0)
-        case "52": axis52
-        case "true sun 56": trueSunAxis
-        default: nil
+        case "fixed 56": return PlanePoint(x: 0, y: 0)
+        case "52": return axis52
+        case "true sun 56": return trueSunAxis
+        case "64": return axis64
+        default: break
         }
+        for planet in FrontGearing.superiorPlanets {
+            let t = FrontGearing.superiorTrain(planet)
+            switch gear {
+            case t.third: return center(of: t.second)
+            case t.idler: return idlerAxis(planet)
+            case t.pinGear: return pinGearAxis(planet)
+            case t.slotGear: return slotAxis(planet)
+            case t.output: return PlanePoint(x: 0, y: 0)
+            default: continue
+            }
+        }
+        return nil
     }
 
-    /// The arbors through the plate: the 52's and the true Sun's 56's, from the front layer back
-    /// through the plate; the true Sun's on to its crank [F2021-SI p.50]. The 52's carries
-    /// Saturn's 61 behind the plate from step 7e.
-    public static let arbors: [FrontGearLayout.Arbor] = [
-        FrontGearLayout.Arbor(name: "52", position: axis52, span: plateBack...frontLayerTop),
-        FrontGearLayout.Arbor(name: "true sun 56", position: trueSunAxis,
-                              span: (layerMiddle(crankLayer) - crankThickness / 2)...frontLayerTop),
-    ]
+    /// A Circular Plate gear's middle plane: the front layer, or its layer behind the plate.
+    static func middle(ofGear gear: String) -> Double {
+        for planet in FrontGearing.superiorPlanets {
+            let t = FrontGearing.superiorTrain(planet)
+            if [t.slotGear, t.output].contains(gear) { return layerMiddle(slotLayer(planet)) }
+            if [t.third, t.idler, t.pinGear].contains(gear) { return layerMiddle(pinLayer(planet)) }
+        }
+        return frontLayerMiddle
+    }
+
+    static func layerTop(_ n: Int) -> Double { layerMiddle(n) + layerThickness / 2 }
+    static func layerBottom(_ n: Int) -> Double { layerMiddle(n) - layerThickness / 2 }
+
+    /// The arbors through the plate and behind it: the 52's and the 64's, from the front layer back
+    /// to the deepest gear they carry; the true Sun's 56's on to its crank [F2021-SI p.50]; each
+    /// idler's stud from the plate to its layer; each pin-and-slot's stud, its hub from the plate to
+    /// the nearer gear's back face and its offset stud on through the other gear (`studHubRadius`).
+    public static let arbors: [FrontGearLayout.Arbor] = {
+        let saturn = FrontGearing.superiorTrain(.saturn)
+        precondition(saturn.second == "52", "CircularPlateLayout: Saturn's third gear rides on the 52")
+        var arbors = [
+            FrontGearLayout.Arbor(name: "52", position: axis52, span: layerBottom(pinLayer(.saturn))...frontLayerTop),
+            FrontGearLayout.Arbor(name: "64", position: axis64,
+                                  span: layerBottom(min(pinLayer(.mars), pinLayer(.jupiter)))...frontLayerTop),
+            FrontGearLayout.Arbor(name: "true sun 56", position: trueSunAxis,
+                                  span: (layerMiddle(crankLayer) - crankThickness / 2)...frontLayerTop),
+        ]
+        for planet in FrontGearing.superiorPlanets {
+            let t = FrontGearing.superiorTrain(planet)
+            arbors.append(FrontGearLayout.Arbor(name: t.idler, position: idlerAxis(planet), span: layerBottom(pinLayer(planet))...plateBack))
+            let near = max(pinLayer(planet), slotLayer(planet)), far = min(pinLayer(planet), slotLayer(planet))
+            let (hubAxis, studAxis) = pinGearIsOnHub(planet) ? (pinGearAxis(planet), slotAxis(planet)) : (slotAxis(planet), pinGearAxis(planet))
+            arbors.append(FrontGearLayout.Arbor(name: "\(planet) stud", position: studAxis, span: layerBottom(far)...layerBottom(near)))
+            arbors.append(FrontGearLayout.Arbor(name: "\(planet) hub", position: hubAxis, span: layerBottom(near)...plateBack))
+        }
+        return arbors
+    }()
+
+    /// The arbor's radius: the hubs' are `studHubRadius`, the others an ordinary arbor's.
+    public static func radius(of arbor: FrontGearLayout.Arbor) -> Double {
+        for planet in FrontGearing.superiorPlanets where arbor.name == "\(planet) hub" { return studHubRadius(planet) }
+        return FrontGearLayout.arborRadius
+    }
+
+    /// The pin on a superior planet's pin gear stands on the gear's face towards the slot gear and
+    /// reaches to the slot gear's far face, through the slot. The idler's teeth reach over the pin
+    /// gear's rim, so the pin starts at the face, not inside the gear.
+    public static func pinSpan(_ planet: Planet.Name) -> ClosedRange<Double> {
+        let towards = slotLayer(planet) < pinLayer(planet) ? -1.0 : 1.0
+        let face = layerMiddle(pinLayer(planet)) + towards * layerThickness / 2
+        let through = layerMiddle(slotLayer(planet)) + towards * layerThickness / 2
+        return min(face, through)...max(face, through)
+    }
 
     // MARK: The true Sun's pin and follower
 
@@ -112,8 +261,7 @@ public enum CircularPlateLayout {
 
     /// The Circular Plate's outputs, from the inside out in the customary order of the rings
     /// [F2021-SI §6.2.3]: the true Sun's, Mars's, Jupiter's, Saturn's, and outermost the Date's,
-    /// fixed to the plate's front [F2021-SI p.51]. Mars's, Jupiter's and Saturn's are drawn from
-    /// step 7e.
+    /// fixed to the plate's front [F2021-SI p.51].
     public enum Tube: Int, Sendable, CaseIterable {
         case trueSun = 1, mars, jupiter, saturn, date
     }
@@ -126,12 +274,15 @@ public enum CircularPlateLayout {
     }
     public static let tubeWall = 0.5  // chosen (step 7d), as FrontGearLayout's tubes
 
-    /// Where each tube starts: the true Sun's at its follower, the Date's at the plate's front face.
+    /// Where each tube starts: the true Sun's at its follower, each planet's at its output gear,
+    /// the Date's at the plate's front face.
     public static func tubeStart(_ tube: Tube) -> Double {
         switch tube {
         case .trueSun: layerMiddle(followerLayer)
+        case .mars: layerMiddle(slotLayer(.mars))
+        case .jupiter: layerMiddle(slotLayer(.jupiter))
+        case .saturn: layerMiddle(slotLayer(.saturn))
         case .date: plateFront
-        case .mars, .jupiter, .saturn: preconditionFailure("CircularPlateLayout: \(tube)'s tube comes in step 7e")
         }
     }
 

@@ -134,10 +134,10 @@ public enum FrontGearLayout {
         return stackBottom + layerGap * Double(layer.rawValue + 1) + below + layer.thickness / 2
     }
 
-    /// A gear's middle plane: its layer's between b1 and the Strap, or the Circular Plate's front
-    /// layer.
+    /// A gear's middle plane: its layer's between b1 and the Strap, or its layer on the Circular
+    /// Plate.
     public static func middle(ofGear gear: String) -> Double {
-        FrontGearing.gear(gear).group.isOnCircularPlate ? CircularPlateLayout.frontLayerMiddle : middle(of: layer(of: gear))
+        FrontGearing.gear(gear).group.isOnCircularPlate ? CircularPlateLayout.middle(ofGear: gear) : middle(of: layer(of: gear))
     }
 
     /// The arbors off the center, each with the depths it spans: the planets' and the nodes' first

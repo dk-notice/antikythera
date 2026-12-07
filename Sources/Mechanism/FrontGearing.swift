@@ -2,7 +2,7 @@
 /// §6.2.5–6.2.8, Fig. S21] the mean Sun's bar and the gear b0 it carries to the Moon's phase
 /// device, the Dragon Hand's train, and Mercury's and Venus's (step 7c,
 /// docs/features/front-gearing.md); on the Circular Plate [F2021-SI §6.3, Fig. S23] the true Sun's
-/// (step 7d, docs/features/circular-plate.md). Every gear here but r1 (Venus's 63, which survives
+/// (step 7d) and Mars's, Jupiter's and Saturn's (step 7e, docs/features/circular-plate.md). Every gear here but r1 (Venus's 63, which survives
 /// in Fragment D) and q1 (the phase device's crown gear, in Fragment C) is hypothetical.
 ///
 /// The trains ride on b1: each starts from a gear fixed at the center (51 for both planets, 49 for
@@ -22,10 +22,12 @@ public enum FrontGearing {
         case planets
         /// The true Sun's train on the Circular Plate, with the fixed 56 at its center, always drawn.
         case trueSun
+        /// Mars's, Jupiter's and Saturn's trains on the Circular Plate, always drawn.
+        case superiorPlanets
 
         /// Whether the gear turns on the Circular Plate, which the long pillars carry round with b1,
         /// rather than between b1 and the Strap.
-        public var isOnCircularPlate: Bool { self == .trueSun }
+        public var isOnCircularPlate: Bool { self == .trueSun || self == .superiorPlanets }
     }
 
     /// One gear of the front gearing.
@@ -86,6 +88,63 @@ public enum FrontGearing {
     static let shared52 = GearSpec.hypothetical("52", 52, pitch: 52 * 0.5 / 2)               // measured on [F2021 Fig. 6a] (step 7d)
     static let trueSun56 = GearSpec.hypothetical("true sun 56", 56, pitch: 56 * 0.5 / 2)     // measured on [F2021 Fig. 6a] (step 7d)
 
+    /// The 64 that Mars and Jupiter share, in front of the plate [F2021 Fig. 6a]: module 0.5 as
+    /// measured there for the other three (its tip radius about 16.5 mm on the figure).
+    static let shared64 = GearSpec.hypothetical("64", 64, pitch: 64 * 0.5 / 2)  // measured on [F2021 Fig. 6a] (step 7e)
+
+    /// Each superior planet's train behind the plate [F2021-SI Fig. S23]: the third gear on the
+    /// 64's or the 52's arbor, the idler 40, the pin gear, then the slot gear and the equal output
+    /// gear at the center. No module is published. With every gear at 0.5 the three trains don't
+    /// fit in the five layers: the 52 and the 64 stand 27.25 and 30.25 mm out (step 7d), so the
+    /// gears on their arbors overlap the output gears at the center and the slot gears on the
+    /// spokes. Each pin must also stand inside its gear's root circle, which needs Jupiter's 43 and
+    /// Saturn's 68 at 0.39 and 0.43 or more. Mars's 38 and Jupiter's slot gear share a layer beside
+    /// the 64, which keeps those two small; the others are rounded up to what still leaves every
+    /// part at least 0.4 mm clear (`CircularPlateLayoutTests`): 0.38 to 0.50, against 0.42 to 0.58
+    /// for the surviving gears [F2021-SI Table S8].
+    static let superiorModules: [Planet.Name: (train: Double, output: Double)] = [
+        .mars: (0.38, 0.50), .jupiter: (0.48, 0.40), .saturn: (0.48, 0.48),
+    ]  // chosen: not published (step 7e)
+
+    /// The gears of a superior planet's train, labelled by planet and teeth, the output gear as
+    /// "output": "mars 38", "mars 40", "mars 71", "mars 80", "mars output 80".
+    public struct SuperiorTrain: Sendable, Equatable {
+        public let planet: Planet.Name
+        public let third: String, idler: String, pinGear: String, slotGear: String, output: String
+        /// The gear in front of the plate whose arbor carries `third`: the 64 or the 52.
+        public let second: String
+    }
+
+    public static func superiorTrain(_ planet: Planet.Name) -> SuperiorTrain {
+        let t = Planet.Train.of(planet).teeth, out = Planet.Train.of(planet).outputTeeth[0]
+        let name = planet.rawValue
+        return SuperiorTrain(planet: planet, third: "\(name) \(t[2])", idler: "\(name) \(t[3])", pinGear: "\(name) \(t[4])",
+                             slotGear: "\(name) \(out)", output: "\(name) output \(out)", second: "\(t[1])")
+    }
+
+    public static let superiorPlanets: [Planet.Name] = [.mars, .jupiter, .saturn]
+
+    /// The specs of one superior planet's gears behind the plate, from `Planet.Train`'s teeth.
+    static func superiorSpecs(_ planet: Planet.Name) -> [GearSpec] {
+        let train = Planet.Train.of(planet), labels = superiorTrain(planet), m = superiorModules[planet]!
+        let out = train.outputTeeth[0]
+        return [GearSpec.hypothetical(labels.third, train.teeth[2], pitch: Double(train.teeth[2]) * m.train / 2),
+                GearSpec.hypothetical(labels.idler, train.teeth[3], pitch: Double(train.teeth[3]) * m.train / 2),
+                GearSpec.hypothetical(labels.pinGear, train.teeth[4], pitch: Double(train.teeth[4]) * m.train / 2),
+                GearSpec.hypothetical(labels.slotGear, out, pitch: Double(out) * m.output / 2),
+                GearSpec.hypothetical(labels.output, out, pitch: Double(out) * m.output / 2)]  // chosen modules (step 7e)
+    }
+
+    /// A superior planet's gears with their turns relative to b1. The slot gear and the output gear
+    /// turn unevenly (`FrontGearAngles`): what is given for them is their mean, the pin gear's turns
+    /// and the reverse.
+    static func superiorGears(_ planet: Planet.Name) -> [Gear] {
+        let t = Planet.Train.of(planet).teeth
+        let pinGear = turnsOnB1([(t[0], t[1]), (t[2], t[3]), (t[3], t[4])])
+        let turns = [turnsOnB1([(t[0], t[1])]), turnsOnB1([(t[0], t[1]), (t[2], t[3])]), pinGear, pinGear, -pinGear]
+        return zip(superiorSpecs(planet), turns).map { Gear(spec: $0, group: .superiorPlanets, turnsOnB1: $1) }
+    }
+
     /// b0's and q1's pitch radius: as large as fits under the Moon pointer (`FrontGearLayout`).
     static let bevelPitch = 2.9  // chosen: not published (step 7c)
 
@@ -110,7 +169,8 @@ public enum FrontGearing {
         Gear(spec: fixed56, group: .trueSun, turnsOnB1: Fraction(-1)),
         Gear(spec: shared52, group: .trueSun, turnsOnB1: turnsOnB1([(56, 52)])),
         Gear(spec: trueSun56, group: .trueSun, turnsOnB1: turnsOnB1([(56, 52), (52, 56)])),
-    ]
+        Gear(spec: shared64, group: .superiorPlanets, turnsOnB1: turnsOnB1([(56, 64)])),
+    ] + superiorPlanets.flatMap(superiorGears)
 
     /// The gears that stand still: each fixed gear at the center.
     public static let fixedGears = ["51", "nodes 49", "fixed 56"]
@@ -126,8 +186,11 @@ public enum FrontGearing {
         ("51", "mercury 72"), ("mercury 89", "mercury 40"), ("mercury 40", "mercury 20"),
         ("51", "venus 44"), ("venus 34", "venus 26"), ("venus 26", "r1"),
         ("nodes 49", "nodes 62"), ("nodes 64", "nodes 48"),
-        ("fixed 56", "52"), ("52", "true sun 56"),
-    ]  // [F2021-SI Figs. S21, S23]
+        ("fixed 56", "52"), ("52", "true sun 56"), ("fixed 56", "64"),
+    ] + superiorPlanets.flatMap { planet in
+        let t = superiorTrain(planet)
+        return [(t.third, t.idler), (t.idler, t.pinGear), (t.slotGear, t.output)]
+    }  // [F2021-SI Figs. S21, S23]
 
     /// Each inferior planet's pin gear, whose pin its follower tracks.
     public static func pinGear(_ planet: Planet.Name) -> String? {
