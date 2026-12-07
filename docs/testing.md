@@ -35,7 +35,7 @@ the new one.
 | Suite | Covers |
 |---|---|
 | `ArchitectureTests` | Each module imports only what `CLAUDE.md`'s table allows; Mechanism never reads the system clock; every folder under `Sources/` is in the table; the import reader understands every form of `import` |
-| `MechanismTests` | `FractionTests` (exact arithmetic), `CalendarDateTests` (Meeus's examples both ways, every day from 600 BC to AD 2200, the 1582 reform, leap days, the written form), `MainDriveTests` (b1's turns and angle from the date), `BackGearingTests` (each back train's ratio against its period relation), `EpochTests` (the starting state the epoch check settled), `BackDialsTests` (each back dial's cycle closes; the two spirals stay in step) |
+| `MechanismTests` | `FractionTests` (exact arithmetic), `CalendarDateTests` (Meeus's examples both ways, every day from 600 BC to AD 2200, the 1582 reform, leap days, the written form), `MainDriveTests` (b1's turns and angle from the date), `BackGearingTests` (each back train's ratio against its period relation), `EpochTests` (the starting state the epoch check settled), `BackDialsTests` (each back dial's cycle closes; the two spirals stay in step), `MetonicCalendarTests` (the calendar's months against those surviving on the dial; the Games, Callippic and Exeligmos dials by name), `MoonTests` (the pin-and-slot's correction, the Moon's mean motion and phase) |
 | `GeometryTests` | `GearShapeTests`: b1 is a closed solid with its published teeth, spokes and holes |
 | `AppTests` | `ReadoutTests`, `LaunchOptionsTests`, `ReferenceImageTests` (stored frames of b1, front and back, in `Tests/AppTests/References/`), `ControlChannelTests` (commands over a real socket) |
 

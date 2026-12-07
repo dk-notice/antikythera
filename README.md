@@ -16,8 +16,10 @@ planet gearing, the Dragon Hand) are labelled hypothetical. Every part is genera
 outside models or images of the mechanism are included.
 
 **Status:** being built. So far: the main drive wheel b1, turning with the date, in a window,
-from the command line, and over a control channel; and every back dial's reading (Metonic,
-Saros, Callippic, Olympiad, Exeligmos) worked out from the gearing in `--readout`, not yet drawn. The plan is in [docs/plan.md](docs/plan.md).
+from the command line, and over a control channel; and, worked out from the gearing in
+`--readout` but not yet drawn, every back dial's reading by name (the Metonic calendar's year and
+month, the Saros cell, the Callippic period, the Games dial's year and festivals, the Exeligmos
+hours) and the Moon's longitude and phase, with the pin-and-slot's lunar anomaly. The plan is in [docs/plan.md](docs/plan.md).
 
 ![The main drive wheel b1, from the front](Tests/AppTests/References/front-quarter-year.png)
 

@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–1 and 2a done; step 2b is next.
+**Status:** Part 1 (steps 1–9); steps 0–2 done; step 3 is next.
 
 ## Finished steps
 
@@ -14,6 +14,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 0 | Project set up from the template: architecture, test script and architecture test, Part 1 plan, research brief and asset sources |
 | 1 | Skeleton: b1 turning with the date in a window, `--render`, `--readout`, the control channel, calendar dates, `scripts/make-app.sh` |
 | 2a | Back trains as exact fractions, the epoch check (FM1 at 13:21 UT), each back pointer's reading in `--readout` |
+| 2b | The Moon's pin-and-slot, longitude and phase; every back dial read by name (Metonic year and month, Games, Callippic, Exeligmos) |
 
 ## Batch-end checks
 

@@ -17,16 +17,25 @@ papers behind them), see [research.md](research.md).
 - **Synodic month:** new moon to new moon, about 29.53 days. The back spirals count these in
   cells, each month starting at first crescent.
 - **Metonic:** the 19-year cycle of 235 months; the upper back spiral (5 turns, 235 cells) shows
-  its calendar.
+  its calendar, a version of the Corinthian one: twelve months a year, Phoinikaios to Apellaios.
+- **Intercalary year:** a year of 13 months, here with month IV (Machaneus) repeated, which keeps
+  the lunar calendar in step with the seasons; 7 of the 19 years.
 - **Callippic:** four Metonic cycles less a day, 76 years; a small dial inside the Metonic spiral
   (hypothetical).
 - **Olympiad (Games dial):** the 4-year cycle of the Panhellenic games; a small dial inside the
-  Metonic spiral, turning the other way.
+  Metonic spiral, turning the other way, naming two festivals for each year (Isthmia and Olympia
+  in year 1).
 - **Saros:** 223 months, after which eclipses repeat; the lower back spiral (4 turns, 223 cells).
 - **Exeligmos:** three Saros cycles, after which eclipses repeat at nearly the same time of day; a
   small dial inside the Saros spiral adds 0, 8 or 16 hours.
-- **Lunar anomaly:** the Moon's varying speed, fastest at perigee and slowest at apogee; the
-  pin-and-slot on the e3/e4 table reproduces it.
+- **Lunar anomaly:** the Moon's varying speed, fastest at perigee (nearest the Earth) and slowest
+  at apogee (farthest); the pin-and-slot on the e3/e4 table reproduces it.
+- **Pin-and-slot:** two gears, k1 and k2, on axes 1.1 mm apart; a pin on k1 drives k2 through a
+  slot, so k2 runs alternately ahead of and behind k1, by up to about 6.5°.
+- **Mean / true:** a mean position moves evenly (the Moon's from the gear ratio alone); the true
+  one adds the anomaly. The mechanism's Sun on the back dials and in the phase is the mean Sun.
+- **Phase:** the Moon's longitude minus the Sun's: 0° new, 180° full; a half-silver sphere on the
+  front shows it.
 - **Faithful / re-anchored:** faithful runs the gears on from the epoch, keeping the real
   machine's drift; re-anchored resets the dials to look right on a chosen date.
 - **Julian day:** days since noon UT on 1 January 4713 BC (Julian calendar), the astronomers'
@@ -42,7 +51,7 @@ papers behind them), see [research.md](research.md).
 
 | Folder | Holds |
 |---|---|
-| `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch and starting readings (`Epoch`), gear specs (`GearSpec`), b1's motion (`MainDrive`), the back arbors' rates (`BackGearing`) and the back pointers' readings (`BackDials`) |
+| `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch and starting readings (`Epoch`), gear specs (`GearSpec`), b1's motion (`MainDrive`), the back arbors' rates (`BackGearing`), the back pointers' readings (`BackDials`) and the Metonic calendar (`MetonicCalendar`), the Moon (`Moon`, `PinAndSlot`) |
 | `Sources/Geometry/` | Meshes: `GearShape` (teeth, spokes, holes), and from Lepine `Outline`, `Triangulation`, `Extrusion`, `Mesh` |
 | `Sources/Renderer/` | Metal: `FrameRenderer`, shaders, materials, the studio light and its `.hdr` image, offscreen images |
 | `Sources/AntikytheraApp/` | The window, the command line (`LaunchOptions`), the commands (`ControlCommand`, run by `Viewer`), the control channel, the camera, the scene |
