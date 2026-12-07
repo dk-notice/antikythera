@@ -235,7 +235,7 @@ and Saturn, with their rings and colored stone markers; the Dragon Hand (off by 
 labelled hypothetical. Planets calibrated at the epoch by the published procedure [FJ2012 §3.9],
 in whole-tooth steps (exact as a setting). Tested: each train's fraction equals its period
 relation; the planets' drift against JPL matches [F2021-SI Tables S5–S6]. To check first: the Front Cover
-text gives Mercury 145 cycles in 46 years [V2026-FCI], the 2021 train 480 in 1513 (docs/research.md, sources).
+text gives Mercury 145 cycles in 46 years [V2026-FCI], the 2021 train 1513 in 480 (1513 synodic cycles in 480 years) (docs/research.md, sources). The Pitfalls there already cover Mercury's last gear (20, not 24) and the front gears' modules.
 
 ### 8 — Using it
 
