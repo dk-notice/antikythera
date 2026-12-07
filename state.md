@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-06 (step 4b done: the Moon's uneven train on the e3/e4 table in 3D; step 5, the back dials, is next)
+Updated: 2026-12-06 (step 5a done: eclipse glyphs by the Eclipse Year Model; step 5b, the back dials drawn, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,21 +21,24 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–4 are done;
-  step 5 (the back dials: spirals, small dials, pointers, eclipse glyphs) is next: start it with
-  `/next-step`.
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–5a are done;
+  step 5b (the back dials drawn: spirals, small dials, pointers, glyph marks, pointer reset) is
+  next: start it with `/next-step`.
 - What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
   round on e3 with the pin in k2's slot, in a window, from `--render` and over the control channel; the plates shown or
   hidden (`--plates`, `plates`, View → Plates), hidden by default; in `--readout`, every back
-  arbor's exact turns, every back dial by name, and the Moon's longitude and phase; both faces'
+  arbor's exact turns, every back dial by name, the Saros cell's eclipse glyph and the next, and the Moon's
+  longitude and phase; every glyph with its dates (`--glyphs`); both faces'
   layouts as SVG drawings (`--layout`). Lepine (`dk-notice/lepine`, beside this project) is still
   the source for anything more of its renderer (ray tracing in Part 2); Foldscape
   (`dk-notice/foldscape`) is the model for video export (`MovieWriter.swift`, its
   `docs/features/timeline-and-video.md`).
-- For step 5: the back plate (`BackLayout.plate`, hidden by default) gets the spirals and small
+- For step 5b: the back plate (`BackLayout.plate`, hidden by default) gets the spirals and small
   dials; pointers come out on the n, g, o, i and callippic axes (`BackLayout.Axis.carriesDial`),
   whose shafts already reach the plate. Dial shapes and pointer directions are in
-  `BackDialLayout`.
+  `BackDialLayout`; the glyphs to mark are `EclipseGlyphs.all`. Pointer reset is the first field
+  of the reconstruction options value, which 5b creates (none exists yet). Its proposal settles
+  whether the back plate is shown by default once it carries the dials.
 - For steps 6 and 7: the front rings, zodiac and pillars are in `FrontLayout`; the calendar
   ring's rotation, the hole count, and the Sun, Moon and planet pointers are still to do. Check
   the Front Cover's Mercury relation first (`docs/plan.md`, step 7).
@@ -104,6 +107,9 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
+- Agreed with the step-5 proposal (owner, 2026-12-06): step 5 split into 5a (eclipse glyphs) and
+  5b (the dials drawn); "51 surviving glyphs" corrected to 51 generated, with the surviving ones
+  among them.
 - Agreed with the step-4b proposal (owner, 2026-12-06): k2's axis straight out from k1's, k1
   26.0 mm from e, since 1.1 mm from k1 and 27.15 mm from e can't both hold.
 - Agreed with the step-4 proposal (owner, 2026-12-06): step 4 split into 4a (fixed gears, plates)
@@ -146,6 +152,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   `BackGearAngles.angle`; b3 must keep matching `Moon.longitude` and the pin must stay in k2's
   slot (`LunarTableTests`); k1 and k2 must hit nothing as the table turns
   (`BackGearMeshTests/tableGearsHitNothing`).
+- Glyphs come only from the Eclipse Year Model in `EclipseGlyphs` (`EclipseGlyphsTests`); the
+  NASA test expects the one known miss, cell 125 (`EclipseRecordTests`). NASA's canon is
+  committed in `Tests/MechanismTests/Data/` and refetched only with `scripts/fetch-eclipses.py`.
 - Arbor positions, gear layers and the back plate are in `BackLayout`, dial shapes and pointer
   directions in `BackDialLayout`; a moved axis or resized gear must keep `BackLayoutTests`
   passing (meshing distances, no collisions, everything on the plate).
@@ -165,7 +174,7 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 
 ## Known limits
 
-- In 3D: b1 and every back gear; no dials (5) or front gearing (6, 7); the plates are plain
+- In 3D: b1 and every back gear; no dials (5b) or front gearing (6, 7); glyphs only as text; the plates are plain
   slabs. The pin and slot are faint at the window's normal size. The window's date changes only through the control channel
   until step 8.
 - The Moon and dials are checked against the sky only roughly (one-off, against Meeus): JPL in

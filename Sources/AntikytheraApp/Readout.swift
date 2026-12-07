@@ -24,10 +24,45 @@ enum Readout {
             moon train: \(moonTrain(at: moment)) clockwise from the front
             metonic: year \(month.year), month \(month); \(cell(dials.metonicCell, of: 235))
             saros: \(cell(dials.sarosCell, of: 223))
+            saros glyph: \(currentGlyph(dials.sarosCellNumber, at: moment))
+            next saros glyph: \(nextGlyph(after: dials.sarosCellNumber, at: moment))
             callippic: period \(dials.callippicPeriod) of 4 (19 years each); \(turns(dials.callippicTurns)) of a turn from straight down (hypothetical)
             games: year \(dials.gamesYear), \(dials.gamesFestivals.joined(separator: " and ")); \(turns(dials.olympiadTurns)) of a turn from straight down
             exeligmos: sector \(dials.exeligmosSector) of 3, add \(dials.exeligmosHours) hours; \(turns(dials.exeligmosTurns)) of a turn from zero
             """
+    }
+
+    /// The glyph in the pointer's cell, with the dates it predicts in this Saros cycle, or "none".
+    static func currentGlyph(_ cell: Int, at moment: Moment) -> String {
+        guard let glyph = EclipseGlyphs.glyph(inCell: cell) else { return "none" }
+        return glyphLine(glyph, cycle: EclipseGlyphs.cycle(at: moment))
+    }
+
+    /// The next glyph the pointer will reach, in this cycle or, past cell 223, the next.
+    static func nextGlyph(after cell: Int, at moment: Moment) -> String {
+        let glyph = EclipseGlyphs.glyph(after: cell)
+        return glyphLine(glyph, cycle: EclipseGlyphs.cycle(at: moment) + (glyph.cell > cell ? 0 : 1))
+    }
+
+    /// "Σ Η Ζ2 in cell 125: full moon -0194-05-22 09:09:46 UT, new moon -0194-06-06 …": a glyph and
+    /// the moments the dial gives for its full moon (lunar) and new moon (solar).
+    static func glyphLine(_ glyph: EclipseGlyphs.Glyph, cycle: Int) -> String {
+        let dates = [
+            glyph.isLunar ? "full moon \(CalendarDate(EclipseGlyphs.fullMoon(inCell: glyph.cell, cycle: cycle))) UT" : nil,
+            glyph.isSolar ? "new moon \(CalendarDate(EclipseGlyphs.newMoon(inCell: glyph.cell, cycle: cycle))) UT" : nil,
+        ].compactMap { $0 }
+        return "\(glyph) in cell \(glyph.cell): \(dates.joined(separator: ", "))"
+    }
+
+    /// What `--glyphs` prints: every glyph on the Saros dial, with the dates it predicts in the
+    /// Saros cycle running at `moment`. Predictions are possibilities: the lunar glyph in cell 125
+    /// of the cycle beginning in 205 BC had no eclipse [F2014-SI Note S5].
+    static func glyphs(at moment: Moment) -> String {
+        let cycle = EclipseGlyphs.cycle(at: moment)
+        let first = CalendarDate(EclipseGlyphs.fullMoon(inCell: 1, cycle: cycle))
+        let header = "saros cycle \(cycle) (0 starts at the epoch); cell 1's full moon \(first) UT, \(first.historicalYear); "
+            + "\(EclipseGlyphs.all.count) glyphs, Σ lunar at full moon, Η solar at new moon"
+        return ([header] + EclipseGlyphs.all.map { glyphLine($0, cycle: cycle) }).joined(separator: "\n")
     }
 
     /// Each gear of the Moon's uneven train at its angle: "k1 12.3456°, k2 …, b3 …" (`LunarTable`).

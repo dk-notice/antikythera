@@ -25,5 +25,6 @@ For the terms and how the code is laid out, see [how-it-works.md](../how-it-work
 | [Back gearing, the back dials and the epoch](back-gearing.md) | Every back arbor's exact turns, each back dial's reading by name and position, and the epoch check |
 | [The back gearing in 3D](back-gearing-3d.md) | Every fixed-axis gear behind b1 drawn in its layer, teeth meshing at every date; the shafts; the plates shown or hidden |
 | [Layout of both faces](layout.md) | Back: where every arbor stands, the gears' layers, the back plate, the spirals and small dials, each pointer's direction. Front: the dial's rings, the zodiac's place, b1 and the Date pointer against it, the pillars, Strap and plates. The `--layout` drawings |
+| [Eclipse glyphs](eclipse-glyphs.md) | The Saros dial's glyphs from the Eclipse Year Model, their index letters and dates; `--glyphs`; NASA's eclipse canon |
 | [The Moon](moon.md) | The pin-and-slot's lunar anomaly, the Moon's longitude and its phase |
 | [Window, render and commands](window-and-commands.md) | The window, `--render`, `--readout`, the control channel, the studio-lit bronze |
