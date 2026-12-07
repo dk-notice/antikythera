@@ -5,7 +5,7 @@
 Works out, for any moment, where the 2021 model's five planet rings point (Mercury, Venus, Mars,
 Jupiter and Saturn) and where its optional Dragon Hand, a double-ended pointer for the Moon's
 nodes, points. Both are hypothetical: no planet gearing survives except perhaps Venus's 63-tooth
-gear in Fragment D, and no trace of the Dragon Hand survives [F2021-SI §5, §6.2.5]. They are
+gear in Fragment D, and no trace of the Dragon Hand survives [F2021-SI §5, §6.2.5, §6.2.7]. They are
 numbers only so far: step 7b draws them on the front dial.
 
 ```
@@ -32,7 +32,8 @@ Mars, Jupiter, Saturn and Venus bunched 38° to 45° past the Sun.*
 
 `--planet-calibration whole-tooth|exact` (whole-tooth by default) and `--dragon-hand on|off` (off
 by default) work with the window and `--readout`. `--render`, `--glyphs` and `--layout` refuse
-them until step 7b draws the planets. In the window they change only the readout so far. In a
+them until step 7b draws the planets. In the window they change only the `readout` command's reply
+so far; neither has a menu item yet (step 8's Settings panel). In a
 running window:
 
 ```
@@ -41,7 +42,7 @@ scripts/control.sh dragon-hand on             # reply: dragon-hand on (hypotheti
 ```
 
 The `mercury` … `saturn` lines give where each ring's marker stands on the zodiac and the planet's
-synodic angle (below). `dragon hand` gives both of the hand's ends, or `off`.
+synodic angle (below); `planet calibration` says which setting is in use. `dragon hand` gives both of the hand's ends, or `off`.
 
 ## How it works
 
@@ -91,14 +92,14 @@ turns 49·64 / (62·48) = 98/93 of a turn back for each turn of b1, so outside i
 year: once round backwards in 18.6 years. Its start is set from the Saros dial's Eclipse Year
 Model [F2014]: at FM1 the Sun is 49 of the model's 446 units short of the descending node, so the
 descending node is 49/446 of a turn (39.55°) past the mean Sun, at 86.08°, and the ascending node
-at 266.08°. The real mean node was at 266.73° [M1998 ch.47].
+at 266.08°. Meeus's mean node, to its T² term, was at 266.73° [M1998 ch.47].
 
 **Over time.** b1 turns once in 365¼ days, so the whole front falls behind the equinox by 0.0076°
 a year (the Sun's drift, [sun-and-calendar.md](sun-and-calendar.md)). On top of that each
 planet's synodic angle drifts by its period relation's error and by the 365¼-day year against the
 sidereal year: in degrees a year, Mercury +0.017, Venus +0.010, Mars −0.0008, Jupiter −0.0065,
 Saturn −0.0102 (`PlanetSkyTests`). The Dragon Hand runs ahead of the real node by 0.0135° a year.
-So on 7 December 2026 the rings read 7° (Mercury) to 32° (Jupiter) short of the real planets.
+So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° (Jupiter) short of the real planets.
 
 ## Files
 
@@ -135,14 +136,14 @@ So on 7 December 2026 the rings read 7° (Mercury) to 32° (Jupiter) short of th
     the sky's, from Meeus's mean motions [M1998 Table 31.A], within 0.0004° a year. Fitted minus
     expected: Mercury +0.00021, Venus +0.00005, Mars −0.00003, Jupiter +0.00002, Saturn −0.00024.
   - `planetHasNoEquationOfCenter`: the residual keeps each real orbit's equation of center at full
-    size, 2e − e³/4 (Mercury 23.39°, Mars 10.48°, Saturn 7.23°, Jupiter 5.15°, Venus 0.90°) within
+    size, 2e − e³/4 (Mercury 23.39°, Mars 10.47°, Saturn 7.22°, Jupiter 5.15°, Venus 0.90°) within
     0.1°, and the Earth's 2.02° within 0.05°, since the gearing turns everything on circles.
   - `planetIsWrongOnlyInThoseWays`: under 0.2° rms left after that (largest, Saturn, 0.14°).
 - `DragonHandTests`:
   - `trainTurnsTheHandBackOnceIn18Point6Years`: the train gives exactly −5/93.
   - `handsEndsMeetTheSunAtTheGlyphsNodePoints`: at all 38 node points of the first Saros cycle, the
     mean Sun is at the right end of the hand within one of the Eclipse Year Model's units (0.81°).
-  - `handStartsOnTheRealNodeAndDriftsBy18Point6Years`: 0.65° short of Meeus's mean node at FM1,
+  - `handStartsOnTheRealNodeAndDriftsBy18Point6Years`: 0.65° short of Meeus's mean node (to its T² term) at FM1,
     and from 500 BC to AD 2100 off by that plus 0.0135° a year, within 1.5°.
   - `handIsShownOnlyWhenFitted`: `FrontDials` has no Dragon Hand unless fitted.
 - `ReadoutTests/epochReadsThePlanetsWhereTheyWere`, `LaunchOptionsTests`, `ControlChannelTests`:
@@ -150,7 +151,7 @@ So on 7 December 2026 the rings read 7° (Mercury) to 32° (Jupiter) short of th
   socket.
 - Planted faults: Mars's pin gear 72 for 71 failed the period-relation and drift tests; the
   synodic angle run on a sidereal year in place of b1's 365¼ days failed every planet's drift test;
-  the Dragon Hand's rate off by a thousandth failed all three of its sky and glyph tests (one-off,
+  the Dragon Hand's rate off by a thousandth failed its train, glyph and sky tests (one-off,
   step 7a).
 - Every 10 days for 205–150 BC against JPL's geocentric longitudes: the rings were off by at most
   Mercury 27°, Venus 10°, Mars 33°, Jupiter 11°, Saturn 13° (rms 8.5°, 1.9°, 9.6°, 5.6°, 6.6°),
@@ -170,7 +171,7 @@ So on 7 December 2026 the rings read 7° (Mercury) to 32° (Jupiter) short of th
   33° off within the first fifty years.
 - The calibration values are this project's (JPL's sky at the epoch), not the ancient maker's,
   which are unknown.
-- The window takes both settings, but until step 7b they change only its readout.
+- The window takes both settings, but until step 7b they change only the `readout` command's reply.
 
 ## Decisions
 
@@ -178,17 +179,18 @@ So on 7 December 2026 the rings read 7° (Mercury) to 32° (Jupiter) short of th
   lines of the Front Cover text are lost, and 145 in 46 is a preprint's reconstruction of them,
   the Goal-Year period F2021-SI §3.3.3 weighs and does not use (owner, 2026-12-07).
 - **Calibrated at the epoch to JPL's sky,** pin gears to the nearest whole tooth by default, exact
-  as a setting (owner, 2026-12-06). The step is one tooth of the pin gear, since FJ2012 §3.9's step
-  comes from putting the pin gear back in mesh; the research brief's 360°/56 (the fixed gear) was
-  a guess. Counted from conjunction, where the pin lies on the line through the pin gear's axis:
+  as a setting (owner, 2026-12-06). The step is one tooth of the pin gear (chosen): in FJ2012's
+  trains the pin gear meshes the fixed gear, so FJ2012 §3.9 steps by the fixed gear's teeth (Mars
+  360°/79), but in the 2021 trains it meshes an idler, and re-meshing it there moves it a tooth of
+  its own. Counted from conjunction, where the pin lies on the line through the pin gear's axis:
   F2021-SI §6.2.5 lines the outputs up with b1's spokes for calibration (chosen, step 7a).
 - **The Dragon Hand set from the Eclipse Year Model,** so it agrees with the Saros dial's glyphs,
   rather than from the real node, 0.65° away; F2021 publishes no setting (chosen, step 7a).
 - **The sky tests compare the synodic angle,** which the gearing fixes and which needs no
   equinox, rather than the ring's longitude, which mixes in the Sun's drift and both orbits'
   eccentricity. The expected drift comes from Meeus's mean motions, not F2021-SI Tables S5–S6:
-  those take the year as exact, and round Mercury's orbital period to 0.240840 years (it is
-  0.240847), which moves its error by about 0.013° a year. For Mars, Jupiter and Saturn the tables
+  those take the year as exact, and round Mercury's orbital period to 0.240840 years (0.240842
+  in sidereal years, as the tables count), which moves its error by about 0.013° a year. For Mars, Jupiter and Saturn the tables
   plus the 365¼-day year's share agree with Meeus within 0.0001° a year (step 7a).
 - **Mars, Jupiter and Saturn from JPL are their systems' barycenters,** which DE441 covers at
   every date (step 7a).

@@ -66,7 +66,8 @@ public struct ReconstructionOptions: Sendable, Equatable {
     /// How the planets' pin gears were set at the epoch (`Planet.Calibration`).
     public enum PlanetCalibration: Sendable, Equatable {
         /// As on the original: the pin gear goes back where its teeth mesh, so its phase is set
-        /// to the nearest whole tooth [FJ2012 §3.9] (the default, owner, 2026-12-06).
+        /// to the nearest whole tooth [FJ2012 §3.9]; one of its own teeth here (chosen, step 7a) (the
+        /// default, owner, 2026-12-06).
         case wholeTooth
         /// The pin gear set exactly to the planet's phase.
         case exact

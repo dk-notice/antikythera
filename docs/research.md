@@ -163,7 +163,7 @@ Gear ratios fix rates; these fix starting angles. Back dials and the Moon have p
 | Callippic | 27,759 days = 4 × 6,940 − 1; lost day handled by the leap-day scheme | \[F2021-SI p.53; F2008-SI\] |
 | Planets | Procedure: set each pin gear to the planet's phase on a calibration date, then the pointer to its observed longitude. Settable only in whole-tooth steps, where the pin gear meshes | \[FJ2012 §3.9\] |
 
-For the app: take the planets' longitudes on the chosen calibration date from JPL Horizons (DE441) and solve each mechanism's pin phase; optionally round to whole teeth. Done in step 7a: the pin gear rounded to one of its own teeth, the step FJ2012 §3.9 describes, not the fixed gear's 360°/56 or 360°/51 first guessed here ([planets](features/planets.md)). Mechanisms were designed with outputs aligned to b1's four spokes to make calibration easier \[F2021-SI §6.2.5\].
+For the app: take the planets' longitudes on the chosen calibration date from JPL Horizons (DE441) and solve each mechanism's pin phase; optionally round to whole teeth. Done in step 7a: the pin gear rounded to one of its own teeth (chosen): FJ2012 §3.9 steps by the fixed gear's teeth because its pin gears mesh the fixed gear, while the 2021 pin gears mesh an idler ([planets](features/planets.md)). Mechanisms were designed with outputs aligned to b1's four spokes to make calibration easier \[F2021-SI §6.2.5\].
 
 ## Eclipse prediction
 

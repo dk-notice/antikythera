@@ -33,7 +33,7 @@ public struct DragonHand: Sendable, Equatable {
     /// reaches the descending node 66 units in, 446 units making the Sun's turn from a node back
     /// to it [F2014] (`EclipseGlyphs`). So at FM1 the descending node is 49/446 of a turn ahead of
     /// the mean Sun (46.53°, `Epoch`), at 86.08°, and the ascending node opposite, at 266.08°.
-    /// (The real mean node was at 266.73° [M1998 ch.47].) Chosen: F2021 publishes no setting
+    /// (Meeus's mean node, to its T² term, was at 266.73° [M1998 ch.47].) Chosen: F2021 publishes no setting
     /// (step 7a).
     public static let ascendingNodeAtEpoch: Fraction = {
         let unitsToNode = Fraction(Int128(EclipseGlyphs.descendingNode - EclipseGlyphs.fullMoonInMonth))

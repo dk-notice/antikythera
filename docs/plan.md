@@ -253,8 +253,10 @@ whole-tooth steps (exact as a setting, `--planet-calibration`). The Dragon Hand'
 (−5/93 turns a year), set from the Saros dial's eclipse model so it agrees with the glyphs; off by
 default (`--dragon-hand`). Both settings fields of the options value; every output in
 `--readout`. Tested: each train's fraction equals its period relation; each planet's drift
-against JPL, from two windows about 2,150 years apart, matches [F2021-SI Tables S5–S6], two-sided;
-at the calibration moment each planet is within a tooth step of JPL (on it with exact). Nothing new
+against JPL, from two windows about 2,150 years apart, matches its computed size (the period
+relation's error [F2021-SI Tables S5–S6] plus the 365¼-day year's, from Meeus's mean motions),
+two-sided; at the calibration moment every ring reads JPL with either setting, the whole-tooth
+phase within half a tooth of exact. Nothing new
 is drawn.
 
 #### 7b — The planets drawn on the dial

@@ -83,7 +83,8 @@ import Testing
     /// and the mechanism's year, 365¼ days rather than the sidereal year, which those tables
     /// take as exact. For Mars, Jupiter and Saturn the tables' values plus that year's share give
     /// the expected drift within 0.0001° a year; Venus's within about 0.001°, Mercury's not, since the
-    /// tables round Mercury's orbital period to 0.240840 years (it is 0.240847), which shifts its
+    /// tables round Mercury's orbital period to 0.240840 years (0.240842 in sidereal years, as
+    /// the tables count), which shifts its
     /// error by about 0.013° a year. The tolerance, 0.0004° a year (about 0.9° across the two
     /// windows), is chosen for what Meeus's mean elements leave out, mostly Jupiter's and Saturn's
     /// pull on each other (the "great inequality", most of a degree for Saturn over centuries).
@@ -95,8 +96,8 @@ import Testing
 
     /// The gearing turns every planet and the Earth on circles at an even rate, so the residual
     /// keeps both real orbits' equations of center at full size: for a planet, 2e − e³/4 radians
-    /// at first harmonic, with e at 177 BC [M1998 Table 31.A] (Mercury 23.39°, Mars 10.48°,
-    /// Saturn 7.23°, Jupiter 5.15°, Venus 0.90°), and the Earth's 2.02°. The tolerance, 0.1°, is
+    /// at first harmonic, with e at 177 BC [M1998 Table 31.A] (Mercury 23.39°, Mars 10.47°,
+    /// Saturn 7.22°, Jupiter 5.15°, Venus 0.90°), and the Earth's 2.02°. The tolerance, 0.1°, is
     /// chosen: a third of the smallest swing's own size would fail a model with a real orbit.
     @Test(arguments: Planet.Name.allCases) func planetHasNoEquationOfCenter(_ name: Planet.Name) {
         let e = Self.elements[name]!.e0 + Self.elements[name]!.e1 * Self.ancientCenturies

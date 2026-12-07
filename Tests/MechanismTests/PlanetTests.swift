@@ -53,6 +53,7 @@ import Testing
     /// a whole tooth, within half of one of its teeth of it, and a whole number of teeth from
     /// conjunction. Mercury's pin gear has 20 teeth, so its phase can be up to 9° off.
     @Test func wholeToothCalibrationIsWithinHalfAToothOfExact() {
+        #expect(Self.skyAtEpoch.count == 5, "Data/jpl-planets-epoch.csv missing or unreadable: run scripts/fetch-planets.py")
         for (name, sky) in Self.skyAtEpoch {
             let exact = Planet(name, at: Epoch.moment, options: ReconstructionOptions(planetCalibration: .exact))
             let whole = Planet(name, at: Epoch.moment, options: ReconstructionOptions(planetCalibration: .wholeTooth))

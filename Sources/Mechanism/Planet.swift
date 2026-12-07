@@ -134,11 +134,13 @@ public struct Planet: Sendable, Equatable {
             pointerOffset = Moon.degrees(sky.longitude - train.direction(meanSun: meanSun, synodicAngle: synodicAngle) + 180) - 180
         }
 
-        /// The pin gear can only be put back where its teeth mesh, so it is set in steps of one of
-        /// its own teeth [FJ2012 §3.9]. The steps count from conjunction (synodic angle 180°),
-        /// where the pin lies on the line from the center through the pin gear's axis: the 2021
-        /// model makes its outputs line up with b1's spokes for calibration [F2021-SI §6.2.5],
-        /// taken here to mean the gears mesh there (chosen: not published, step 7a).
+        /// The pin gear can only be put back where its teeth mesh. In FJ2012's trains it meshes the
+        /// fixed gear, so its steps are one of that gear's teeth (Mars: 360°/79) [FJ2012 §3.9]; in
+        /// the 2021 trains it meshes an idler, so the step is taken as one of its own teeth
+        /// (chosen, step 7a). The steps count from conjunction (synodic angle 180°), where the pin
+        /// lies on the line from the center through the pin gear's axis: the 2021 model makes its
+        /// outputs line up with b1's spokes for calibration [F2021-SI §6.2.5], taken here to mean
+        /// the gears mesh there (chosen: not published, step 7a).
         static func nearestWholeTooth(_ angle: Double, pinGearTeeth: Int) -> Double {
             let step = 360 / Double(pinGearTeeth)
             return 180 + ((angle - 180) / step).rounded() * step

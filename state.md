@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-06 (step 6c done; a light session checked the docs, the plan and the calculations and fixed what it found; step 7, the planets, is next)
+Updated: 2026-12-07 (step 7a done: the planets and the Dragon Hand as numbers; step 7b, drawing them on the dial, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,8 +21,9 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–6c are done;
-  step 7 (front: planets) is next: start it with `/next-step`.
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–7a are done;
+  step 7 is split into 7a (done), 7b (the planets and Dragon Hand drawn on the dial, with the
+  eclipse-limit triangles) and 7c (the front gearing drawn): start 7b with `/next-step`.
 - What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
   round on e3 with the pin in k2's slot; the back plate with its spirals, scales, small dials,
   glyphs and five pointers; the front dial ([front-dial.md](docs/features/front-dial.md)): the
@@ -32,26 +33,31 @@ Keeping it short without losing anything:
   hypothetical lunar-day pointer ([lunar-ring.md](docs/features/lunar-ring.md)); both plates shown by default (`--plates`, `plates`, View → Plates).
   In a window, from `--render` and over the control channel. In `--readout`: every back
   dial, the Moon's train, the glyphs, the Moon's longitude and phase, the mean and true Sun, the Egyptian date,
-  the lunar ring's reading. Settings: `--pointer-reset`, `--leap-step`, `--moon-phase`,
-  `--calendar-ring` (window, `--render`, `--readout`).
-  The Sun and Moon tested two-sided against JPL Horizons (`SkyTests`); every glyph with its dates
+  the lunar ring's reading, the five planets' longitudes and synodic angles, the Dragon Hand
+  ([planets.md](docs/features/planets.md)). Settings: `--pointer-reset`, `--leap-step`,
+  `--moon-phase`, `--calendar-ring` (window, `--render`, `--readout`); `--planet-calibration`,
+  `--dragon-hand` (window and `--readout`; `--render` refuses them until 7b draws the planets).
+  The Sun and Moon tested two-sided against JPL Horizons (`SkyTests`), the planets too
+  (`PlanetSkyTests`); every glyph with its dates
   (`--glyphs`); both faces' layouts as SVG (`--layout`). Lepine (`dk-notice/lepine`, beside this
   project) is still the source for anything more of its renderer (ray tracing in Part 2);
   Foldscape (`dk-notice/foldscape`) is the model for video export.
 - The reconstruction options value (`ReconstructionOptions`, passed into Mechanism with the moment;
   the window holds it in `Viewer.options`) has the pointer reset, the leap step (which also sets
-  the lunar ring by hand), the Moon phase gearing and the calendar ring; step 7's Dragon Hand and
-  planet calibration join it as fields.
-- For step 7: the lunar-day pointer's six gears (20, 95, 14, 96, 52, 52 on a platform on b1's
+  the lunar ring by hand), the Moon phase gearing, the calendar ring, the planet calibration and
+  the Dragon Hand.
+- For step 7b: `FrontDials.planets` and `FrontDials.dragonHand` already give each ring's and the
+  hand's direction on the dial; draw them at the depths `FrontDial.displayOrder` reserves, then
+  let `--render` take `--planet-calibration` and `--dragon-hand` (now refused there, in
+  `LaunchOptions.parse`).
+- For step 7c: the lunar-day pointer's six gears (20, 95, 14, 96, 52, 52 on a platform on b1's
   lug [BTDR2020 part 2]) have tooth counts in `LunarRing.trainTeeth` but no `GearSpec` or
   positions; draw them with the other front gears. With the 354 ring, `FrontDial` lifts the
   Sun's and Moon's parts 1.1 mm to fit the lunar-day pointer above the Date pointer (`lunarLift`):
-  the planets' pointers must fit that stack too.
-- For step 7: the planets' rings go between the Date disc and the Sun's ring and inside it, at
-  the depths `FrontDial.displayOrder` already reserves; the true Sun's gears (fixed 56, idler 52,
-  pin gear 56) have tooth counts in `Sun` but no `GearSpec` or positions yet.
-- For step 7: three things to check first (`docs/plan.md`, step 7): the Front Cover's Mercury
-  relation, b1's rim, and the Moon phase gears q1 and b0. For step 8: the crank's gear a1.
+  the planets' rings (7b) must fit that stack too.
+- For step 7c: the true Sun's gears (fixed 56, idler 52, pin gear 56) have tooth counts in `Sun`,
+  the planets' in `Planet.Train`, the Dragon Hand's in `DragonHand.teeth`, but none has a
+  `GearSpec` or position yet; q1 and b0 are drawn there too. For step 8: the crank's gear a1.
 - Every paper the plan uses is in `reference/papers/` (`ASSETS.md`), except CDC2016 (open access,
   read online) and two books, the Almagest and Meeus's *Astronomical Algorithms* [M1998]; none is
   still wanted.
@@ -119,6 +125,9 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
+- Agreed with the step-7 proposal (owner, 2026-12-07): step 7 split into 7a, 7b and 7c; Mercury
+  keeps 1513 in 480 (V2026-FCI's 145 in 46 is a reconstruction of lost text); b1's rim stays at
+  56.0 mm [FJ2012 §2.6]; q1 and b0 drawn in 7c; the eclipse-limit triangles promoted into 7b.
 - Agreed with the step-6c proposal (owner, 2026-12-06): a lunar month begins at the mechanism's
   mean new moon and takes the name of the civil month it begins in; no one-hole step every 76
   years, since b1's 365¼-day turn already gives Callippus's month
@@ -196,6 +205,12 @@ Only what a step in any area must respect, one line each, with who decided and w
   angle in `FrontDials` (from `MainDrive`, `Sun`, `Moon`, `CalendarRing`, `LunarRing`): never a
   rate of its own (`FrontDialTests`). The ring's peg must stay in a hole (`pegAlwaysSitsInAHole`,
   `lunarRingSitsInAHoleAndIsRead`).
+- Each planet's synodic angle comes only from its train's teeth in `Planet.Train` and b1's turns,
+  its ring's direction from that and the mean Sun; calibration only at the epoch, to the JPL values
+  in `Planet.Calibration` (`PlanetTests`). A change to a train or to the mean Sun must keep
+  `PlanetSkyTests` passing (two-sided drift and equation of center); JPL's planets are refetched
+  only with `scripts/fetch-planets.py`. The Dragon Hand's start comes from the Eclipse Year Model
+  (`DragonHandTests`).
 - The lunar ring's months come only from `LunarRing`: the pointer from b1 through its train,
   months at mean new moons, the ring at each month's start within half a mark of the pointer
   (`LunarRingTests`).
@@ -221,8 +236,8 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 
 ## Known limits
 
-- In 3D: no planets, Dragon Hand, Circular Plate or front gearing yet (step 7), so the Date disc
-  fills the display inside the Sun's ring; no inscriptions beyond the glyphs and the front scales'
+- In 3D: no planets or Dragon Hand (step 7b), Circular Plate or front gearing (step 7c) yet, so
+  the Date disc fills the display inside the Sun's ring; no inscriptions beyond the glyphs and the front scales'
   names (Part 2); the Parapegma Plates are plain slabs. The pin and
   slot are faint at the window's normal size. The window's date changes only through the control
   channel until step 8, and the settings switch only by command line or control channel until
