@@ -1,0 +1,175 @@
+# The front dial in 3D
+
+## What it does
+
+Draws the front dial as the 2021 model has it, moving with the date:
+
+- **The Dial Plate:** a round cutout for the ring display, with the zodiac engraved around it
+  (360 degree marks, a divider at each sign, the twelve sign names in Greek capitals).
+- **The calendar ring:** lies in a sink round the zodiac, engraved with the Egyptian year (365
+  day marks, the twelve months' names, five added days). A peg under it sits in one of 365 holes
+  drilled through the sink's floor. The ring steps back one hole every fourth year, or stays put
+  until `step-ring` in manual.
+- **The ring display** [F2021 Fig. 7]:
+  - the narrow Date ring with its short Date pointer (the mean Sun), reaching over the zodiac to
+    the calendar;
+  - the true Sun's ring with its "little golden sphere" and its pointer (hypothetical, pale
+    bronze);
+  - the Moon pointer, carrying a phase sphere 6 mm across, half silver and half dark, that turns
+    to show the phase.
+
+![The front dial at the epoch](front-dial.png)
+
+*205 BC May 12, 13:21 UT, the epoch: full moon. The Moon pointer stands in Skorpios with the
+sphere's silver half to the front, opposite the golden sphere at Tauros 47°. The Date pointer's
+tip, just past the Sun's, is on Pharmouthi 2. Inside the Sun's ring, the Date disc fills the
+display until step 7 adds the planets' rings.*
+
+## How to use it
+
+```
+.build/release/Antikythera --render front.png --date -204-05-12T13:21 --view front
+.build/release/Antikythera --render front.png --date -194-09-01 --view front --leap-step manual --last-leap-step -204-05-12
+.build/release/Antikythera --render front.png --date -204-06-03T06:00 --view front --moon-phase carman-di-cocco
+```
+
+The second shows the calendar ring two days behind, as it stands before two missed leap steps
+are made. `--plates none` hides the Dial Plate, the calendar ring and the display's discs, to show
+the gearing; the pointers and spheres stay. In a running window, `date`, `leap-step`, `step-ring`,
+`moon-phase` and `plates` change what is drawn ([sun-and-calendar.md](sun-and-calendar.md),
+[moon.md](moon.md)).
+
+## How it works
+
+**What turns, and by how much** (`FrontDials`): each part takes its angle from the code that
+works it out, placed on the dial through the zodiac's place (`FrontLayout.direction(ofLongitude:)`):
+
+| Part | Angle from |
+|---|---|
+| Date ring and pointer | `MainDrive.datePointerDirection` (the mean Sun) |
+| True Sun's ring, pointer and golden sphere | `Sun.longitude` |
+| Moon pointer | `Moon.longitude` |
+| Phase sphere, about the Moon pointer | `Moon.phase`: dark half to the front at 0 (new), silver at 180 (full) |
+| Calendar ring | `CalendarRing.start` day marks, 365 to the turn |
+
+The phase sphere turns about the pointer's own line. As the Moon waxes, its silver half comes
+round from the side towards the Sun, anticlockwise of the Moon; as it wanes, from the clockwise
+side.
+
+**The scales** (`FrontDialLayout`). Short strokes are 3 mm (2.9 on the ring, less its play), names 1.8 mm high [IAM2016 §3 (2)].
+The two scales' strokes meet at the boundary between them (73.65 mm), so the Date pointer reads
+both at once, and the names lie on the far side of each scale (chosen, as Fragment C shows them).
+An engraved circle runs along the strokes' ends away from the boundary, where IAM2016 §3 n.7
+reports a groove.
+
+- **Zodiac:** sign dividers run right across the scale. The names are Greek capitals, Χηλαί for
+  Libra; Παρθένος, Χηλαί, Σκορπίος and Τοξότης survive [IAM2016 §3].
+- **Calendar ring:** month dividers run across the ring. The months are Θωθ to Μεσορη, with Παχών,
+  Παῦνι and Ἐπείφ surviving [IAM2016 §3]. The five added days' sector carries no name: none
+  survives, and "epagomenai" wouldn't fit its 7 mm.
+- **Reading direction:** all names read clockwise with their tops facing out, as the back dials'
+  inscriptions do [IAM2016 p.174]. So those on the lower half are upside down to a reader below.
+- **Lettering:** each line is bent round the dial's center (`Lettering(text:around:radius:clockwiseFromTwelve:height:)`)
+  and read from the front.
+
+**The holes and the peg.** The sink is half the plate deep, its floor drilled with 365 holes
+0.75 mm across [IAM2016 §3 (2)] on the circle of holes (76.19 mm). The holes lie where the ring's
+peg can stand: at the ring's setting before any step plus whole day marks, so the peg is always
+in one. The peg is under Thoth 1's start. The ring is hidden over the holes, so they show only
+from behind with the gearing hidden.
+
+**The cutout and the ring display.** The Dial Plate's cutout is "approximately 132 mm" across
+[IAM2016 §3 (2)], taken as the zodiac's inner edge: a 66.54 mm radius, 133.1 mm across. The 2021 display fills it with rings
+nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupiter, Saturn, Date
+[F2021 Fig. 7].
+
+- **Depths:** each ring sits 0.3 mm in front of the one outside it, the Date's flush with the
+  plate.
+- **The Date disc** is drawn as a whole disc, so it fills the display behind the rings still to
+  come.
+- **The Sun's ring** is drawn as a ring only.
+- **Above the discs:** the Date pointer, held by a post on its disc, then the Sun's pointer with
+  the golden sphere (3 mm, chosen) on it. Then the Moon pointer, high enough to pass over the
+  golden sphere, carrying the phase sphere 20 mm out (chosen).
+- **The center:** the nested output tubes (8.8 mm [F2021-SI p.19]) fill the Date disc's middle,
+  and the Moon's central arbor comes through them.
+
+## Files
+
+- `Sources/Mechanism/FrontDialLayout.swift` (the scales, names, holes, peg, pointer and sphere
+  sizes), `FrontDials.swift` (each part's angle at a moment), `GlyphMarks.swift` (`Lettering`,
+  curved and read from the front), `FrontLayout.swift` (`dialPlateHole`)
+- `Sources/Geometry/FrontScalesShape.swift`, `RingShape.swift` (rings, the drilled sink floor),
+  `SphereShape.swift`, `PointerShape.swift` (`frontMesh`), `LetteringShape.swift` (curved lines)
+- `Sources/AntikytheraApp/FrontDial.swift` (the parts placed for a moment, their depths),
+  `MechanismScene.swift`, `Plate.swift` (both plates shown by default), `LaunchOptions.swift`
+- `Sources/Renderer/Material.swift` (`gold`, `silver`, `phaseDark`)
+
+## How it was checked
+
+- `FrontDialTests`:
+  - the zodiac has a divider at each sign's longitude and a 3 mm stroke at every other degree,
+    ending at the calendar scale;
+  - the calendar has dividers at days 0, 30, … 360, with Thoth 1 straight up;
+  - each name sits in the middle of its sector, inside its scale; Χηλαί and the three surviving
+    month names are where they belong;
+  - the 365 holes are a day mark apart, and from about 110 years before the epoch to 110 after, in
+    automatic and in manual, the peg sits in a hole; a leap step moves it back exactly one hole;
+  - the Date, Sun and Moon pointers equal the mean Sun, the true Sun and the Moon's longitude, and
+    the sphere's turn the phase, with both phase gearings;
+  - the Date pointer against the turned ring reads `CalendarRing`'s date, automatic and manual;
+  - the pointers reach their scales.
+- `FrontDialShapeTests`:
+  - the sphere and half sphere are closed and within 2% of a true sphere's volume;
+  - the sink floor is a ring less 365 holes, with no material inside any hole;
+  - Γ at the top of the dial isn't mirrored and has its top facing out, and a word reads
+    clockwise;
+  - every name stays inside its scale's strip and fits its sector.
+- `ReferenceImageTests/front-quarter-year`, re-approved with the front dial (owner, 2026-12-06).
+  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (both plates shown at first) and
+  `LaunchOptionsTests` (`--render` takes `--leap-step` and `--moon-phase`; both plates by default).
+- Rendered and looked at:
+  - the epoch: full moon, silver to the front, the Moon in Skorpios opposite the golden sphere
+    at 47°, the Date pointer on Pharmouthi;
+  - a new moon (15 days later): dark sphere, Moon pointer 4° clockwise of the Sun's;
+  - first quarter: silver half towards the Sun, with both phase gearings; Carman & Di Cocco's 11°
+    more is hard to see on the 6 mm sphere, as F2021-SI §6.2.4 says;
+  - an angled view: nothing touches;
+  - `plates none` from the front: the gearing shows, the pointers stay;
+  - the ring two days behind against set right: it turned back two marks, the zodiac still
+    (one-off, step 6b).
+- The live window over the control channel: `date`, `camera`, `moon-phase carman-di-cocco 5`,
+  `leap-step manual`, `step-ring` and `capture`, each reply and frame as expected (one-off,
+  step 6b).
+
+## Not checked
+
+- The scales' layout against Fragment C's images: which side the strokes are on, the names'
+  places and reading direction were chosen from what the fragment and IAM2016 show, not measured.
+- How the dial looks to the eye at the window's normal size: the names are small (1.8 mm).
+
+## Known limits
+
+- **Not yet drawn** (step 7): the planets' rings, the Dragon Hand, the Circular Plate and the
+  true Sun's gears behind the dial. Until then the Date disc fills the display inside the
+  Sun's ring.
+- **Not drawn, and not planned:** the zodiac's index letters for the Parapegma, the Age of the
+  Moon scale and eclipse-limit triangles on the Sun's ring [F2021], and the Earth's dome at the
+  center ([ideas.md](../ideas.md)).
+- **Sizes chosen:** the display's rings and pointers float on nothing drawn; their depths and the
+  spheres' places are chosen.
+- **The scales are even,** as in 2021: the uneven zodiac is a parked idea.
+- **The 354-hole lunar ring** is step 6c.
+
+## Decisions
+
+- The front plate shown by default, now that it carries the dial (owner, 2026-12-06).
+- The sign and month names engraved in Greek capitals now, not in Part 2 (owner, 2026-12-06).
+- The Dial Plate's cutout opened to the zodiac's inner edge, 66.54 mm radius [IAM2016 §3 (2)], in place
+  of step 3b's 9 mm hole, since the ring display fills it (step 6b).
+- The two scales' strokes meet at their boundary, names on the far side; names read clockwise,
+  tops out; the added days' sector unnamed (step 6b).
+- The display's discs (Date, Sun) are drawn with the front plate, so `plates none` shows the
+  gearing from the front; the pointers and spheres always (step 6b).
+- The Date pointer above every disc on a post, the Moon pointer above the golden sphere, so no
+  pointer can hit another or a sphere at any date (step 6b).

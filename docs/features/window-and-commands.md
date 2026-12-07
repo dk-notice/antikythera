@@ -14,9 +14,9 @@ Everything it does can also be done without the window, or sent to a running win
   ([eclipse-glyphs.md](eclipse-glyphs.md));
 - `--layout` writes a flat drawing of one face as an SVG file, the back or, with `--face front`,
   the front ([layout.md](layout.md));
-- `--plates` (and View → Plates in the window) picks the plates to draw: the back plate, which
-  carries the back dials, unless the list says otherwise; the front plate only when asked for
-  ([back-dials-3d.md](back-dials-3d.md));
+- `--plates` (and View → Plates in the window) picks the plates to draw: both, which carry the
+  dials, unless the list says otherwise ([back-dials-3d.md](back-dials-3d.md),
+  [front-dial.md](front-dial.md));
 - `--pointer-reset auto|manual` (with `--last-reset <date>`) picks how the spiral pointers get
   back to the inner end of their slot; View → Reset Spiral Pointers resets them
   ([pointer-reset.md](pointer-reset.md));
@@ -33,7 +33,7 @@ Everything it does can also be done without the window, or sent to a running win
 ```
 .build/release/Antikythera                                   # the window, now, from the front
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
-.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--plates front,back|none] [--size 1920x1080]
+.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--plates front,back|none] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--size 1920x1080]
 .build/release/Antikythera --readout --date -204-05-12
 .build/release/Antikythera --glyphs --date -204-05-12
 .build/release/Antikythera --layout back.svg --date -204-08-25
@@ -65,8 +65,7 @@ itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render`, `--view` with
 `--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
-`--leap-step` or `--moon-phase` with `--render`, `--glyphs` or `--layout` (nothing draws them
-before step 6b), `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
+`--leap-step` or `--moon-phase` with `--glyphs` or `--layout`, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
 `--moon-phase carman-di-cocco`) and unknown commands are refused rather than ignored: a bad option prints the usage
 and exits 2, a failed `--render` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
 says otherwise (1 to 16384 a side). Without `--date` the window opens at the moment it was

@@ -5,7 +5,8 @@
 Works out, for any moment, where the Moon pointer stands on the front zodiac and which way its
 half-silver phase sphere has turned, through the 2021 gearing: the Moon's mean motion, the lunar
 anomaly added by the pin-and-slot, and the phase from a two-gear differential or, as a setting,
-Carman & Di Cocco's pin-and-slot. Nothing is drawn yet (step 6b).
+Carman & Di Cocco's pin-and-slot. The pointer and sphere are drawn on the front dial
+([front-dial.md](front-dial.md)).
 
 ```
 $ .build/release/Antikythera --readout --date -204-08-25T12:00
@@ -27,8 +28,7 @@ longitude minus the mean Sun's:
 0° new, 90° first quarter, 180° full, 270° last quarter. Its name is one of eight, each spanning
 45° around its angle.
 
-The phase gearing is a setting, for the window and `--readout` (`--render` refuses it until the
-sphere is drawn in step 6b):
+The phase gearing is a setting, for the window, `--render` and `--readout`:
 
 ```
 $ .build/release/Antikythera --readout --date -204-08-25T12:00 --moon-phase carman-di-cocco
@@ -124,7 +124,6 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
 
 ## Known limits
 
-- The Moon pointer and phase sphere aren't drawn yet (step 6b).
 - The window can't yet switch the phase gearing from a menu (step 8's Settings panel): start it
   with `--moon-phase` or send `moon-phase`. The gears behind b1 that make the
   motion, k1 and k2 with the pin and slot, and e6, e1 and b3, are drawn

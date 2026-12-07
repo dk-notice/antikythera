@@ -68,9 +68,9 @@ import Renderer
         #expect(FileManager.default.fileExists(atPath: image.path))
     }
 
-    /// `plates` shows and hides the plates, as View → Plates does: the back plate, shown at
-    /// first, hides the gearing behind it; `plates none` shows the gearing, and showing the plates
-    /// again covers it, frame for frame as before.
+    /// `plates` shows and hides the plates, as View → Plates does: both plates, shown at first,
+    /// hide the gearing behind them; `plates none` shows the gearing, and showing the plates again
+    /// covers it, frame for frame as before.
     @Test func platesCommandShowsAndHidesThePlates() async throws {
         let renderer = try FrameRenderer()
         let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
@@ -80,16 +80,17 @@ import Renderer
         defer { channel.close() }
         func frame() throws -> [UInt8] { try renderer.renderOffscreen(viewer.currentScene(), width: 160, height: 100).bgraBytes }
 
-        #expect(viewer.plates == [.back])
+        #expect(viewer.plates == [.back, .front])
         let covered = try frame()
         #expect(try await Self.send("plates none", to: path) == "plates none\n")
         #expect(viewer.plates.isEmpty)
         let gearing = try frame()
         #expect(gearing != covered)
         #expect(try await Self.send("plates back", to: path) == "plates back\n")
-        #expect(try frame() == covered)
+        #expect(viewer.plates == [.back])
         #expect(try await Self.send("plates back,front", to: path) == "plates back,front\n")
         #expect(viewer.plates == [.front, .back])
+        #expect(try frame() == covered)
         #expect(try await Self.send("plates side", to: path).hasPrefix("error"))
     }
 

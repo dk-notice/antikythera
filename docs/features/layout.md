@@ -246,9 +246,9 @@ exactly, from the same fractions as the back gearing's mean Sun.
   stands about 1.3° from its spoke, on the spoke's end at the rim, where FJ2012 §2.7.3 suggests
   the pillars were kept off the dovetail joints. The published numbers allow no other place under
   the Strap's corners.
-- The front drawing shows the circle of holes, not the holes: their count is a setting (step 6).
-- The calendar ring's rotation (it is movable) and the Sun, Moon and planet pointers are steps 6
-  and 7.
+- The front drawing shows the circle of holes, not the 365 holes, and not the calendar ring's
+  rotation or the Sun and Moon pointers: those are in 3D ([front-dial.md](front-dial.md)). The
+  planets are step 7.
 
 ## Decisions
 

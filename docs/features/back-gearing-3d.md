@@ -28,8 +28,8 @@ the slot, riding on e3.*
 scripts/control.sh plates none                                                  # a running window: hide them
 ```
 
-In the window: View → Plates, a checkbox for the front plate and one for the back. The back plate
-is shown unless the list says otherwise; the front plate only when asked for.
+In the window: View → Plates, a checkbox for the front plate and one for the back. Both are
+shown unless the list says otherwise.
 
 ## How it works
 
@@ -65,8 +65,8 @@ is shown unless the list says otherwise; the front plate only when asked for.
   The back plate is 2.0 mm thick, taken as the inscribed back cover plate's "about two
   millimeters" [IAM2016 §5.1].
 - **The front plates** (`FrontLayout.plateMiddle`) stand 1.0 mm in front of the long pillars'
-  tops, the frontmost part on b1, and are 2.0 mm thick (both chosen). The Dial Plate has a 9.0 mm
-  hole for the output tubes, as the Circular Plate does. From the front plates' face to the back
+  tops, the frontmost part on b1, and are 2.0 mm thick (both chosen). The Dial Plate's round
+  cutout holds the front dial's ring display ([front-dial.md](front-dial.md)). From the front plates' face to the back
   plate's back is 58.9 mm, inside the case's "something more than 80 mm from front to back"
   [IAM2016 §1.1].
 - **Spokes** (`SpokeLayout.back`, all chosen: no paper counts the back gears' spokes): four
@@ -115,12 +115,13 @@ is shown unless the list says otherwise; the front plate only when asked for.
 - `BackLayoutTests/gearsInDifferentLayersAreApartFrontToBack`: gears in different layers never
   touch front to back, and all lie behind b1 and in front of the back plate.
   `frontPlatesStandInFrontOfThePillars`.
-- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: the back plate shown at first,
-  `plates none` changes the frame, `plates back` brings back the same frame, `plates side` is
-  refused. `LaunchOptionsTests/onlyTheBackPlateIsShownUnlessListed`, and refusals in
+- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: both plates shown at first,
+  `plates none` changes the frame, `plates back,front` brings back the same frame, `plates side`
+  is refused. `LaunchOptionsTests/bothPlatesAreShownUnlessListed`, and refusals in
   `refusesWhatItCantDo`.
 - `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, re-approved with the
-  Moon's uneven train, and again in step 5b with the back plate shown (owner, 2026-12-06).
+  Moon's uneven train, again in step 5b with the back plate shown, and in step 6b with the front
+  dial (owner, 2026-12-06).
 - Each driven gear left at angle 0 instead of meshed: 10 pairs crossed, most at every moment; the
   layer gap planted as −0.3 mm: `gearsInDifferentLayersAreApartFrontToBack` failed 61 times
   (one-off, step 4a).
@@ -149,9 +150,8 @@ is shown unless the list says otherwise; the front plate only when asked for.
 - The bracket holding k2's axle and the fittings holding e4 to e3 aren't drawn.
 - The slot's clearance (0.3 mm either side of the pin) and the pin's stick-out are wider than a
   working part's, so the pin shows; the motion uses the published 1.1 and 9.6 mm only.
-- The front plates are plain slabs (step 6); no plate has holes for the shafts.
-- The front gearing (Strap, Circular Plate, the Sun, Moon and planet trains) isn't drawn (steps
-  6 and 7).
+- The Parapegma Plates are plain slabs (Part 2); no plate has holes for the shafts.
+- The front gearing (Strap, Circular Plate, the true Sun and planet trains) isn't drawn (step 7).
 - Teeth are even triangles at each gear's own module; gears of slightly different module mesh at
   the line of centers, not perfectly all round.
 
@@ -160,7 +160,7 @@ is shown unless the list says otherwise; the front plate only when asked for.
 - Each gear, not each arbor, gets its own starting angle, so the pointers' starts stay as step 2
   set them (owner, 2026-12-06).
 - Plates hidden by default until they carry dials (owner, 2026-12-06); the back plate shown from
-  step 5b, the front plate from step 6 ([back-dials-3d.md](back-dials-3d.md)).
+  step 5b, the front plate from step 6b ([front-dial.md](front-dial.md)).
 - Layers spaced 0.4 mm, each as thick as its thickest gear; the plates 2.0 mm (step 4a).
 - n1's tips cut back to clear m2's shallow roots rather than moving n or m, whose places are
   measured (step 4a).

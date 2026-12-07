@@ -37,7 +37,7 @@ enum FrontLayoutDrawing {
         body.append(contentsOf: rings())
         body.append(contentsOf: zodiac())
 
-        // The circle of holes under the calendar ring: its count is a setting (step 6), so only the circle.
+        // The circle of holes under the calendar ring: 365 holes, too small to draw one by one at this scale.
         body.append(circle(FrontLayout.holeCircleRadius, color: ink, width: 0.25, dash: "0.4 0.6"))
 
         let pointer = MainDrive.datePointerDirection(at: moment).doubleValue

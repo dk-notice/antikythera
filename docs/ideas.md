@@ -21,6 +21,12 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Eclipse glyph times** by the ZigZag Model [F2014], once F2014's supporting information is in
   hand, tested to about 2.5 h rms.
 
+- **The rest of the 2021 Sun ring and center:** the Age of the Moon scale in days on the true
+  Sun's ring, read by the Moon pointer, and the eclipse-limit triangles beside the Sun's pointer
+  [F2021 Fig. 7], and the Earth's dome at the center. The triangles belong with the Dragon Hand
+  (step 7). Left out of step 6b, which drew the ring, pointer and sphere only.
+- **The zodiac's index letters** for the Parapegma [IAM2016 §3], with the Parapegma inscription
+  (Part 2).
 - **True-sky overlay:** ghost markers on the front rings showing where the Sun, Moon and planets
   really were on the chosen date, and optionally the real eclipses beside the Saros glyphs, so the
   machine's errors are visible as it runs. Positions from published modern series (VSOP87 for the
