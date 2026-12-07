@@ -67,23 +67,21 @@ enum LayoutDrawing {
             """
     }
 
-    /// A spiral: its slot as a 1.5 mm band along the half circles, and its cells' dividers across
-    /// the scale from each turn's slot out to the next turn's.
+    /// A spiral: its slot as a 1.5 mm band along the half circles, its cells' dividers across the
+    /// scale, and the scale's outer edge round the last turn (`BackDialLayout.cellDividers`,
+    /// `scaleOuterEdge`), as the 3D plate engraves them.
     static func drawing(of spiral: BackDialLayout.Spiral) -> [String] {
         var lines: [String] = []
         let end = 360.0 * Double(spiral.turns)
         let points = stride(from: 0.0, through: end, by: 1).map { spiral.slotPoint(degreesPastStart: $0) }
         lines.append(##"<polyline points="\##(points.map { "\(f(x($0))),\(f(y($0)))" }.joined(separator: " "))" fill="none" stroke="#6b5a3a" stroke-width="\##(f(BackDialLayout.slotWidth))"/>"##)
-        let half = BackDialLayout.slotWidth / 2
-        for cell in 0...spiral.cells {
-            let degrees = Double(cell) * 360 / spiral.cellsPerTurn
-            let inner = spiral.slotPoint(degreesPastStart: degrees)
-            let outer = degrees + 360 <= end ? spiral.slotPoint(degreesPastStart: degrees + 360)
-                : spiral.center.movedSeenFromBack(inner.distance(to: spiral.center) + 2 * spiral.halfPitch,
-                                                   clockwiseFromTwelve: spiral.start + degrees)
-            let length = inner.distance(to: outer)
-            let from = towards(inner, outer, half), to = towards(inner, outer, length - half)
-            lines.append(line(from, to, color: "#6b5a3a", width: cell == 0 || cell == spiral.cells ? 0.35 : 0.15, kind: "divider"))
+        let dividers = BackDialLayout.cellDividers(of: spiral)
+        for (cell, divider) in dividers.enumerated() {
+            lines.append(line(divider.inner, divider.outer, color: "#6b5a3a",
+                              width: cell == 0 || cell == spiral.cells ? 0.35 : 0.15, kind: "divider"))
+        }
+        for run in BackDialLayout.scaleOuterEdge(of: spiral) {
+            lines.append(##"<polyline class="scale-edge" points="\##(run.map { "\(f(x($0))),\(f(y($0)))" }.joined(separator: " "))" fill="none" stroke="#6b5a3a" stroke-width="0.15"/>"##)
         }
         let label = spiral.center.movedSeenFromBack(spiral.halfCircles[0].radius * 0.55, clockwiseFromTwelve: spiral.start + 180)
         lines.append(text("\(spiral.name) (\(spiral.cells) cells)", at: PlanePoint(x: label.x + 8, y: label.y), size: 2.8, color: "#6b5a3a"))
