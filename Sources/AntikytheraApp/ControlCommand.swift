@@ -17,6 +17,13 @@ import Mechanism
 ///                          (`ReconstructionOptions.PointerReset`); manual starts freshly reset
 ///     reset                under the manual reset, lift the spiral pointers back: the last reset
 ///                          becomes the moment shown
+///     leap-step auto|manual   how the calendar ring gets its extra day every fourth year
+///                          (`ReconstructionOptions.LeapStep`); manual starts set right
+///     step-ring            under the manual leap step, set the calendar ring right for the moment
+///                          shown, making the steps that have fallen due
+///     moon-phase differential|carman-di-cocco [<sun distance>]   what turns the Moon's phase
+///                          sphere (`ReconstructionOptions.MoonPhase`); Carman & Di Cocco with the
+///                          Sun 2 to 1000 Moon distances away, 19 if not given
 enum ControlCommand: Equatable {
     case date(CalendarDate)
     case view(OrbitCamera.View)
@@ -27,8 +34,12 @@ enum ControlCommand: Equatable {
     /// True: manual.
     case pointerReset(manual: Bool)
     case reset
+    /// True: manual.
+    case leapStep(manual: Bool)
+    case stepRing
+    case moonPhase(ReconstructionOptions.MoonPhase)
 
-    static let usage = "commands: date <date>, view front|back, camera <yaw°> <pitch°> <distance mm>, plates front,back|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset"
+    static let usage = "commands: date <date>, view front|back, camera <yaw°> <pitch°> <distance mm>, plates front,back|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>]"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -72,6 +83,26 @@ enum ControlCommand: Equatable {
             return .success(.pointerReset(manual: manual))
         case "reset" where argument.isEmpty:
             return .success(.reset)
+        case "leap-step":
+            guard let manual = LaunchOptions.pointerReset(argument) else {
+                return .failure(CommandError("leap-step needs auto or manual"))
+            }
+            return .success(.leapStep(manual: manual))
+        case "step-ring" where argument.isEmpty:
+            return .success(.stepRing)
+        case "moon-phase":
+            let words = argument.split(separator: " ").map(String.init)
+            var distance: Fraction?
+            if words.count == 2 {
+                guard words[0] == "carman-di-cocco", let value = LaunchOptions.sunDistance(words[1]) else {
+                    return .failure(CommandError("moon-phase carman-di-cocco takes a Sun distance from 2 to 1000"))
+                }
+                distance = value
+            }
+            guard (1...2).contains(words.count), let phase = LaunchOptions.moonPhase(words[0], sunDistance: distance) else {
+                return .failure(CommandError("moon-phase needs differential or carman-di-cocco [<sun distance>]"))
+            }
+            return .success(.moonPhase(phase))
         default:
             return .failure(CommandError("unknown command \"\(trimmed)\"; \(usage)"))
         }

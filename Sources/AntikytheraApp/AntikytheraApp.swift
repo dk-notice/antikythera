@@ -47,6 +47,8 @@ struct AntikytheraApp: App {
                     Button("Reset Spiral Pointers") { _ = try? viewer.perform(.reset) }
                         .keyboardShortcut("r", modifiers: [.command, .shift])
                         .disabled(viewer.options.pointerReset == .automatic)
+                    Button("Step Calendar Ring") { _ = try? viewer.perform(.stepRing) }
+                        .disabled(viewer.options.leapStep == .automatic)
                 }
             }
         }
@@ -74,7 +76,8 @@ private struct PlatesMenu: View {
 }
 
 /// The moment shown and b1's angle, in the window's corner; under the manual pointer reset, which
-/// spiral pointers are stopped waiting for one.
+/// spiral pointers are stopped waiting for one, and under the manual leap step, how far the
+/// calendar ring is off.
 private struct MomentLabel: View {
     let viewer: Viewer
 
@@ -86,6 +89,10 @@ private struct MomentLabel: View {
             Text("b1 \(String(format: "%.2f", degrees))°")
             if let waiting = Self.resetNeeded(viewer.dials) {
                 Text("Reset needed: \(waiting) (View → Reset Spiral Pointers)")
+                    .foregroundStyle(.orange)
+            }
+            if viewer.calendarRing.stepsDue != 0 {
+                Text("Calendar ring off by \(abs(viewer.calendarRing.stepsDue)) day(s) (View → Step Calendar Ring)")
                     .foregroundStyle(.orange)
             }
             Text("Pale parts: hypothetical, no physical evidence")

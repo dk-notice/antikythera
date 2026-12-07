@@ -18,6 +18,11 @@ import Mechanism
         #expect(line("saros", in: text) == "saros: cell 1 of 223, 0.4473 through")
         #expect(line("moon longitude", in: text) == "moon longitude: 226.5300° (mean 226.5300°, pin-and-slot +0.0000°)")
         #expect(line("moon phase", in: text) == "moon phase: 180.0000° (full)")
+        #expect(line("moon phase gearing", in: text) == "moon phase gearing: 2021 differential")
+        #expect(line("true sun longitude", in: text)?.hasPrefix("true sun longitude: 47.2765° (mean 46.5300°, eccentre +0.7465°") == true)
+        // Thoth 1 fell on 14 October 206 BC, 211 days before, counted from Nabonassar [Almagest III.7].
+        #expect(line("egyptian date", in: text)?.hasPrefix("egyptian date: Pharmouthi 2 (the Date pointer ") == true)
+        #expect(line("calendar ring", in: text)?.hasSuffix("; leap step automatic") == true)
         // e1 is fixed to its arbor at 0 at the epoch (`LunarTable`).
         let train = try #require(line("moon train", in: text))
         #expect(train.hasPrefix("moon train: k1 ") && train.contains(", e1 0.0000°, b3 ") && train.hasSuffix("° clockwise from the front"))
