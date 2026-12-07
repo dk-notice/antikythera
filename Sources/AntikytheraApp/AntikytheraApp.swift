@@ -33,7 +33,12 @@ struct AntikytheraApp: App {
             case .success(let viewer):
                 MechanismView(viewer: viewer)
                     .ignoresSafeArea()
-                    .overlay(alignment: .bottomLeading) { MomentLabel(viewer: viewer) }
+                    .overlay(alignment: .bottom) {
+                        VStack(alignment: .leading, spacing: 0) {
+                            MomentLabel(viewer: viewer)
+                            ControlBar(viewer: viewer)
+                        }
+                    }
                     .task { appDelegate.startControlChannel(for: viewer) }
             case .failure(let error):
                 Text("Antikythera can't draw: \(String(describing: error))")

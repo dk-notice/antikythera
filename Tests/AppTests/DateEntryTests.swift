@@ -17,6 +17,17 @@ import Mechanism
         #expect(DateEntry.parse("205 BC Feb 29") == CalendarDate("-204-02-29"))  // a Julian leap year
     }
 
+    /// The date field shows the historians' form, and reads back what it shows.
+    @Test func showsTheHistoriansFormAndReadsItBack() throws {
+        let epoch = try #require(CalendarDate("-204-05-12T13:21"))
+        #expect(DateEntry.text(epoch) == "205 BC May 12 13:21:00")
+        let today = try #require(CalendarDate("2026-12-07T09:05:03"))
+        #expect(DateEntry.text(today) == "AD 2026 Dec 7 09:05:03")
+        for date in [epoch, today, try #require(CalendarDate("0-01-01")), try #require(CalendarDate("1582-10-15"))] {
+            #expect(DateEntry.parse(DateEntry.text(date)) == date)
+        }
+    }
+
     /// Mistakes are refused rather than guessed at.
     @Test func refusesWhatIsNotADate() {
         for bad in ["", "205 BC", "205 BC Ma 12", "0 BC May 12", "205 BC AD May 12", "205 BC Mai 12",

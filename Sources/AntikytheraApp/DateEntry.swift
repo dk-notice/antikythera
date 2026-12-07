@@ -15,6 +15,14 @@ enum DateEntry {
         return historical(trimmed)
     }
 
+    /// `205 BC May 12 13:21:00`, `AD 2026 Dec 6 18:30:00`: the historians' form, which `parse`
+    /// reads back. The date field shows it.
+    static func text(_ date: CalendarDate) -> String {
+        let month = months[date.month - 1].prefix(3).capitalized
+        let year = date.year <= 0 ? "\(1 - date.year) BC" : "AD \(date.year)"
+        return "\(year) \(month) \(date.day) " + String(format: "%02d:%02d:%02d", date.hour, date.minute, date.second)
+    }
+
     private static let months = ["january", "february", "march", "april", "may", "june", "july",
                                  "august", "september", "october", "november", "december"]
 
