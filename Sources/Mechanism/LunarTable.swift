@@ -70,7 +70,11 @@ public enum LunarTable {
     /// it points away from k2's axis, where k2 runs slowest (`PinAndSlot.correction`): back
     /// towards e, since k2 stands straight out from k1. From there it turns with the anomaly.
     public static func pinDirection(at moment: Moment) -> Double {
-        tableAngle(at: moment) + .pi + BackDials(at: moment).lunarAnomalyTurns.doubleValue * 2 * .pi
+        pinDirection(table: tableAngle(at: moment), anomaly: BackDials(at: moment).lunarAnomalyTurns)
+    }
+
+    static func pinDirection(table: Double, anomaly: Fraction) -> Double {
+        table + .pi + anomaly.doubleValue * 2 * .pi
     }
 
     /// Where the pin's center is.
@@ -84,7 +88,11 @@ public enum LunarTable {
     /// line, and the figure is symmetric about that line, so the correction carries over to
     /// clockwise angles unchanged.
     public static func slotDirection(at moment: Moment) -> Double {
-        pinDirection(at: moment) + PinAndSlot.correction(anomalyTurns: BackDials(at: moment).lunarAnomalyTurns)
+        slotDirection(table: tableAngle(at: moment), anomaly: BackDials(at: moment).lunarAnomalyTurns)
+    }
+
+    static func slotDirection(table: Double, anomaly: Fraction) -> Double {
+        pinDirection(table: table, anomaly: anomaly) + PinAndSlot.correction(anomalyTurns: anomaly)
     }
 
     // MARK: Each gear's angle
@@ -94,14 +102,15 @@ public enum LunarTable {
     /// the angle that sets its teeth in its driver's gaps at the epoch; the meshes are exact
     /// (50 ~ 50, 32 ~ 32, measured on the table for the moving ones), so they stay meshed.
     public static func angle(of gear: String, at moment: Moment) -> Double {
-        let table = tableAngle(at: moment)
+        let table = tableAngle(at: moment), anomaly = BackDials(at: moment).lunarAnomalyTurns
+        let k2 = slotDirection(table: table, anomaly: anomaly)  // the slot is cut at k2's 12 o'clock
         let raw: Double
         switch gear {
-        case "k1": raw = pinDirection(at: moment) - pinOnK1
-        case "k2": raw = slotDirection(at: moment)  // the slot is cut at k2's 12 o'clock
-        case "e6": raw = e6Angle(table: table, k2: slotDirection(at: moment))
-        case "e1": raw = e6Angle(table: table, k2: slotDirection(at: moment)) - start.e6
-        case "b3": raw = start.b3 - (e6Angle(table: table, k2: slotDirection(at: moment)) - start.e6)
+        case "k1": raw = pinDirection(table: table, anomaly: anomaly) - pinOnK1
+        case "k2": raw = k2
+        case "e6": raw = e6Angle(table: table, k2: k2)
+        case "e1": raw = e6Angle(table: table, k2: k2) - start.e6
+        case "b3": raw = start.b3 - (e6Angle(table: table, k2: k2) - start.e6)
         default: preconditionFailure("LunarTable: \(gear) isn't in the Moon's uneven train")
         }
         return BackGearAngles.wrapped(raw / (2 * .pi)) * 2 * .pi

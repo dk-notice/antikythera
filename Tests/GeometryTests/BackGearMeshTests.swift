@@ -80,6 +80,16 @@ import Testing
             // The pin, in k2's layer, passes clear of e6's teeth.
             #expect(LunarTable.pin(at: moment).distance(to: e) - LunarTable.pinRadius > e6Tip)
         }
+        // The pin and k2's axle reach 0.8 mm behind k2, into layer 8: anywhere on their circle
+        // round e (out to k2's axis plus the pin's reach), no gear or shaft of layer 8 is there.
+        let reach = LunarTable.k2Distance + PinAndSlot.pinDistance.doubleValue + PinAndSlot.axisOffset.doubleValue
+            + LunarTable.pinRadius
+        for (other, layer) in BackLayout.layers where layer == 8 {
+            #expect(BackLayout.center(of: other).distance(to: e) - GearSpec.back(other)!.tipRadius > reach, "\(other)")
+        }
+        for axis in BackLayout.axes where axis.name != "e" && BackLayout.shaft(of: axis).contains(BackLayout.layerMiddles[8]) {
+            #expect(axis.position.distance(to: e) - BackLayout.shaftRadius > reach, "shaft \(axis.name)")
+        }
     }
 
     /// k1 and k2 fit their layers front to back: each no thicker than the layer it turns in.

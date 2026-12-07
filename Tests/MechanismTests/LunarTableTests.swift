@@ -70,6 +70,9 @@ import Testing
         let leads = (0...551).map { k in
             lead(Moment(julianDay: Epoch.moment.julianDay + Fraction(Int128(k), 20))) - start
         }
+        // One anomalistic month later (e3 − e2 makes 1 turn): back where it started.
+        let month = (Fraction(1) / (BackGearing.e3.rate - BackGearing.e2.rate)) * MainDrive.daysPerTurn
+        #expect(abs(lead(Moment(julianDay: Epoch.moment.julianDay + month)) - start) < 1e-9)
         let swing = PinAndSlot.largestCorrection
         #expect(abs(leads.max()! - swing) < 0.001 && abs(leads.min()! + swing) < 0.001,
                 "e6 leads e2 by \(leads.min()! * 180 / .pi)° to \(leads.max()! * 180 / .pi)°")
