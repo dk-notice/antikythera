@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–5b done; step 5c is next.
+**Status:** Part 1 (steps 1–9); steps 0–5c done; step 6 is next.
 
 ## Finished steps
 
@@ -21,6 +21,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 4b | The Moon's uneven train in 3D: k1 and k2 riding on e3 (k2 straight out from k1), the pin in k2's slot, e6, e1 and b3 turning unevenly, b3 matching the Moon's longitude; `moon train` in `--readout` |
 | 5a | Eclipse glyphs by the Eclipse Year Model: every Saros cell's lunar and solar predictions and index letters, F2014's table reproduced; the glyph lines in `--readout` and `--glyphs`; NASA's eclipse canon for 210–149 BC, matched by every glyph of the first cycle but cell 125's, as in F2014 |
 | 5b | The back dials in 3D: the back plate with both spirals cut through it as one slot, every cell line engraved, the three small dials, the five pointers with the spiral pointers' followers riding in the slot and reset automatically; the back plate shown by default |
+| 5c | The eclipse glyphs engraved in their Saros cells as Greek letters (Σ, Η, the index letter, the second alphabet barred), also in `--layout`; the reconstruction options value, its first field the spiral pointers' reset: automatic, or manual with the pointer stopped at its slot's end until `reset` (`--pointer-reset`, `--last-reset`, View → Reset Spiral Pointers) |
 
 ## Batch-end checks
 
@@ -168,8 +169,9 @@ The glyphs from 5a shown as marks in their Saros cells (inscriptions in Part 2).
 pointers' reset at the end of their spirals: automatic by default, or manual (`--pointer-reset
 auto|manual`): the follower stops at the end of the slot showing "reset needed" until a reset
 control moves it back, as on the original; the first field of the reconstruction options value.
-To settle in its proposal: the moment of the last reset has to be kept (as a field of the options
-value, held by the window) for the follower to know where it is.
+Agreed with the proposal (owner, 2026-12-06): the glyphs as their Greek letters; the moment of
+the last reset kept in the options value, held by the window; the stopped pointer stops while
+the rest of the gearing runs on.
 
 ### 6 — Front: Sun and Moon
 

@@ -6,10 +6,17 @@
 /// dial's start faces on the plate is `BackDialLayout`. The back dials are read from the back, so
 /// an arbor turning anticlockwise seen from the front (negative) moves its pointer clockwise there.
 public struct BackDials: Sendable, Equatable {
-    /// Metonic spiral: 235 month cells in 5 turns, 19 years; 0 ..< 235.
+    /// Metonic spiral: 235 month cells in 5 turns, 19 years; 0 ..< 235, or exactly 0 or 235 when
+    /// the pointer is stopped at an end of its slot (`metonicStop`).
     public let metonicCell: Fraction
-    /// Saros spiral: 223 month cells in 4 turns; 0 ..< 223.
+    /// Saros spiral: 223 month cells in 4 turns; 0 ..< 223, or exactly 0 or 223 when stopped
+    /// (`sarosStop`).
     public let sarosCell: Fraction
+    /// Where the Metonic pointer is stopped waiting for a reset, under the manual pointer reset;
+    /// nil while it runs.
+    public let metonicStop: SpiralStop?
+    /// Where the Saros pointer is stopped waiting for a reset; nil while it runs.
+    public let sarosStop: SpiralStop?
     /// Callippic dial: one turn in 76 years, from straight down; 0 ..< 1. Hypothetical.
     public let callippicTurns: Fraction
     /// Olympiad (Games) dial: one turn in 4 years, from straight down, running anticlockwise
@@ -23,13 +30,20 @@ public struct BackDials: Sendable, Equatable {
     /// k arbors on the e3/e4 table turn with e2 relative to the table); 0 ..< 1.
     public let lunarAnomalyTurns: Fraction
 
-    public init(at moment: Moment) {
+    /// An end of a spiral's slot, where a pointer waits for a reset under the manual reset.
+    public enum SpiralStop: Sendable, Equatable {
+        /// The last cell's end: a cycle has ended since the last reset.
+        case outerEnd
+        /// The first cell's start: the date is before the cycle of the last reset.
+        case innerEnd
+    }
+
+    public init(at moment: Moment, options: ReconstructionOptions = .standard) {
         let one = Fraction(1)
-        // Turns of each pointer's arbor seen from the back: the sign flips.
-        metonicCell = (Epoch.metonicCell - BackGearing.n.turns(at: moment) * Self.metonicCellsPerTurn)
-            .modulo(Fraction(235))
-        sarosCell = (Epoch.sarosCell - BackGearing.g.turns(at: moment) * Self.sarosCellsPerTurn)
-            .modulo(Fraction(223))
+        (metonicCell, metonicStop) = Self.spiralReading(Self.metonicCellsSinceStart, cells: 235,
+                                                        at: moment, reset: options.pointerReset)
+        (sarosCell, sarosStop) = Self.spiralReading(Self.sarosCellsSinceStart, cells: 223,
+                                                    at: moment, reset: options.pointerReset)
         callippicTurns = (Epoch.callippicTurns - BackGearing.callippic.turns(at: moment)).modulo(one)
         // The Olympiad arbor turns clockwise from the front, so anticlockwise from the back.
         olympiadTurns = (Epoch.olympiadTurns + BackGearing.o.turns(at: moment)).modulo(one)
@@ -41,16 +55,44 @@ public struct BackDials: Sendable, Equatable {
         lunarAnomalyTurns = (Epoch.lunarAnomalyTurns + anomaly).modulo(one)
     }
 
+    /// Cells the Metonic pointer has turned through since the start of cell 1 in the cycle
+    /// running at the epoch, not wrapped: 235 or more in a later cycle, negative in an earlier one.
+    /// Its arbor's turns seen from the back: the sign flips.
+    static func metonicCellsSinceStart(_ moment: Moment) -> Fraction {
+        Epoch.metonicCell - BackGearing.n.turns(at: moment) * metonicCellsPerTurn
+    }
+
+    /// As `metonicCellsSinceStart`, for the Saros pointer.
+    static func sarosCellsSinceStart(_ moment: Moment) -> Fraction {
+        Epoch.sarosCell - BackGearing.g.turns(at: moment) * sarosCellsPerTurn
+    }
+
+    /// A spiral pointer's reading. Automatic reset: the cells wrapped into one cycle. Manual: the
+    /// same within the cycle of the last reset (the follower ran freely through it); after that
+    /// cycle the follower is stopped at the outer end, before it at the inner end. The gearing
+    /// behind it runs on regardless (the real machine would have jammed, which a date can't).
+    static func spiralReading(_ cellsSinceStart: (Moment) -> Fraction, cells: Int, at moment: Moment,
+                              reset: ReconstructionOptions.PointerReset) -> (Fraction, SpiralStop?) {
+        let count = Fraction(cells)
+        let since = cellsSinceStart(moment)
+        guard case .manual(let lastReset) = reset else { return (since.modulo(count), nil) }
+        let cycle = (since / count).floor, resetCycle = (cellsSinceStart(lastReset) / count).floor
+        if cycle > resetCycle { return (count, .outerEnd) }
+        if cycle < resetCycle { return (Fraction(0), .innerEnd) }
+        return (since.modulo(count), nil)
+    }
+
     // MARK: Readings by name, as the dials' inscriptions give them
 
     /// The Metonic pointer's cell, numbered from 1 as on the dial.
-    public var metonicCellNumber: Int { Int(metonicCell.floor) + 1 }
+    /// A pointer stopped at the outer end is at the end of the last cell.
+    public var metonicCellNumber: Int { min(Int(metonicCell.floor) + 1, 235) }
 
     /// The calendar month the Metonic pointer is in: year of the cycle, month and its name.
     public var metonicMonth: MetonicCalendar.Month { MetonicCalendar.month(inCell: metonicCellNumber) }
 
     /// The Saros pointer's cell, numbered from 1 as on the dial.
-    public var sarosCellNumber: Int { Int(sarosCell.floor) + 1 }
+    public var sarosCellNumber: Int { min(Int(sarosCell.floor) + 1, 223) }
 
     /// The Games dial's year, 1 ... 4: the quadrant the pointer is in. The dividers are tilted
     /// 7.5° past straight down and each quarter turn after it (`gamesDividerTilt`), so a year

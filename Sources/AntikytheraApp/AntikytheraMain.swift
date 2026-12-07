@@ -16,7 +16,8 @@ enum AntikytheraMain {
         }
         switch options.action {
         case .readout:
-            print(Readout.text(at: options.moment))
+            let moment = options.moment
+            print(Readout.text(at: moment, options: options.reconstruction(at: moment)))
         case .glyphs:
             print(Readout.glyphs(at: options.moment))
         case .layout(let path, let face):
@@ -58,8 +59,9 @@ enum AntikytheraMain {
                       renderer: FrameRenderer? = nil) throws -> OffscreenImage {
         let renderer = try renderer ?? FrameRenderer()
         let scene = try MechanismScene(renderer: renderer)
-        return try renderer.renderOffscreen(scene.scene(at: options.moment, camera: OrbitCamera(options.view).camera,
-                                                        plates: options.plates),
+        let moment = options.moment
+        return try renderer.renderOffscreen(scene.scene(at: moment, camera: OrbitCamera(options.view).camera,
+                                                        plates: options.plates, options: options.reconstruction(at: moment)),
                                             width: width, height: height)
     }
 }

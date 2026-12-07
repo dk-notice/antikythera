@@ -93,6 +93,34 @@ import Renderer
         #expect(try await Self.send("plates side", to: path).hasPrefix("error"))
     }
 
+    /// `pointer-reset manual` starts freshly reset; a date past a cycle's end stops the pointer
+    /// (the frame changes and the readout says so), and `reset` puts it back where automatic
+    /// would have it, frame for frame.
+    @Test func pointerResetAndResetCommands() async throws {
+        let renderer = try FrameRenderer()
+        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+                            moment: Epoch.moment, view: .back)
+        let path = "/tmp/antikythera-test-reset-\(getpid()).sock"
+        let channel = try ControlChannel(path: path) { line in await viewer.respond(to: line) }
+        defer { channel.close() }
+        func frame() throws -> [UInt8] { try renderer.renderOffscreen(viewer.currentScene(), width: 160, height: 100).bgraBytes }
+
+        #expect(try await Self.send("reset", to: path) == "pointer reset is automatic: nothing to reset\n")
+        #expect(try await Self.send("pointer-reset manual", to: path)
+                == "pointer-reset manual, last reset -0204-05-12 13:21:00 UT\n")
+        _ = try await Self.send("date -185-09-01", to: path)
+        #expect(viewer.dials.metonicStop == .outerEnd && viewer.dials.sarosStop == .outerEnd)
+        #expect(try await Self.send("readout", to: path).contains("reset needed"))
+        let stopped = try frame()
+        #expect(try await Self.send("reset", to: path) == "reset spiral pointers at -0185-09-01 00:00:00 UT\n")
+        #expect(viewer.dials == BackDials(at: viewer.moment))
+        let running = try frame()
+        #expect(running != stopped)
+        #expect(try await Self.send("pointer-reset auto", to: path) == "pointer-reset automatic\n")
+        #expect(try frame() == running)
+        #expect(try await Self.send("pointer-reset sometimes", to: path).hasPrefix("error"))
+    }
+
     @Test func refusesWhatItCantRunAndKeepsListening() async throws {
         let renderer = try FrameRenderer()
         let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),

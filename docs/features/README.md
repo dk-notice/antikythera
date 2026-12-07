@@ -24,8 +24,9 @@ For the terms and how the code is laid out, see [how-it-works.md](../how-it-work
 | [Main drive wheel (b1)](main-drive-wheel.md) | b1's angle from the date, and its shape |
 | [Back gearing, the back dials and the epoch](back-gearing.md) | Every back arbor's exact turns, each back dial's reading by name and position, and the epoch check |
 | [The back gearing in 3D](back-gearing-3d.md) | Every fixed-axis gear behind b1 drawn in its layer, teeth meshing at every date; the shafts; the plates shown or hidden |
-| [The back dials in 3D](back-dials-3d.md) | The back plate with the spirals' slot, the engraved scales and small dials, the five pointers and the spiral pointers' followers; the back plate shown by default |
+| [The back dials in 3D](back-dials-3d.md) | The back plate with the spirals' slot, the engraved scales and small dials, the eclipse glyphs in Greek letters, the five pointers and the spiral pointers' followers; the back plate shown by default |
 | [Layout of both faces](layout.md) | Back: where every arbor stands, the gears' layers, the back plate, the spirals and small dials, each pointer's direction. Front: the dial's rings, the zodiac's place, b1 and the Date pointer against it, the pillars, Strap and plates. The `--layout` drawings |
+| [The pointer reset and the reconstruction options](pointer-reset.md) | The spiral pointers' reset, automatic or manual (`--pointer-reset`, `reset`); the options value every reconstruction switch joins |
 | [Eclipse glyphs](eclipse-glyphs.md) | The Saros dial's glyphs from the Eclipse Year Model, their index letters and dates; `--glyphs`; NASA's eclipse canon |
 | [The Moon](moon.md) | The pin-and-slot's lunar anomaly, the Moon's longitude and its phase |
 | [Window, render and commands](window-and-commands.md) | The window, `--render`, `--readout`, the control channel, the studio-lit bronze |

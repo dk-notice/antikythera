@@ -11,6 +11,9 @@ final class Viewer {
     var camera: OrbitCamera
     /// Which plates are drawn (`Plate`).
     var plates: Set<Plate>
+    /// The reconstruction options shown; under the manual pointer reset, the window keeps the
+    /// moment of the last reset here.
+    var options: ReconstructionOptions
     /// The window's drawable size in pixels, so a capture matches what is on screen. Before the
     /// window draws, the default size.
     @ObservationIgnored var drawableSize = (width: AntikytheraApp.defaultSize.width,
@@ -19,17 +22,21 @@ final class Viewer {
     @ObservationIgnored let scene: MechanismScene
 
     init(renderer: FrameRenderer, scene: MechanismScene, moment: Moment, view: OrbitCamera.View,
-         plates: Set<Plate> = Plate.shownByDefault) {
+         plates: Set<Plate> = Plate.shownByDefault, options: ReconstructionOptions = .standard) {
         self.renderer = renderer
         self.scene = scene
         self.moment = moment
         self.camera = OrbitCamera(view)
         self.plates = plates
+        self.options = options
     }
+
+    /// The dials' readings now, with the options shown.
+    var dials: BackDials { BackDials(at: moment, options: options) }
 
     /// The scene as the window draws it now.
     func currentScene() -> RenderScene {
-        scene.scene(at: moment, camera: camera.camera, plates: plates)
+        scene.scene(at: moment, camera: camera.camera, plates: plates, options: options)
     }
 
     /// Runs one command and returns the reply: what it did, or the readout.
@@ -54,7 +61,21 @@ final class Viewer {
             plates = shown
             return "plates \(Plate.text(shown))"
         case .readout:
-            return Readout.text(at: moment)
+            return Readout.text(at: moment, options: options)
+        case .pointerReset(let manual):
+            // Switching to manual counts as a reset now; asking for manual again keeps the last one.
+            switch (manual, options.pointerReset) {
+            case (false, _): options.pointerReset = .automatic
+            case (true, .automatic): options.pointerReset = .manual(lastReset: moment)
+            case (true, .manual): break
+            }
+            return "pointer-reset \(Readout.pointerReset(options.pointerReset))"
+        case .reset:
+            guard case .manual = options.pointerReset else {
+                return "pointer reset is automatic: nothing to reset"
+            }
+            options.pointerReset = .manual(lastReset: moment)
+            return "reset spiral pointers at \(CalendarDate(moment)) UT"
         }
     }
 }

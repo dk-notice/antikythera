@@ -15,7 +15,8 @@ the same numbers the code uses.
 *205 BC August 25, 12:00 UT, just after Metonic year 1 begins, seen from the back. The Metonic,
 Games and Callippic pointers point straight down. The Saros pointer (4 cells past the top) and
 the Exeligmos pointer (just past its zero at 1 o'clock) are nearly parallel, as J2020 §5 says
-they were meant to be. Grey circles are the gears' pitch circles behind the plate.*
+they were meant to be. Grey circles are the gears' pitch circles behind the plate; the letters in
+the Saros cells are the eclipse glyphs.*
 
 ![The back face on 22 February 193 BC](layout-back-193bc.svg)
 

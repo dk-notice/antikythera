@@ -1,5 +1,6 @@
 import Testing
 @testable import AntikytheraApp
+import Mechanism
 
 /// The command line: which action it asks for, and the mistakes it refuses rather than guessing.
 @Suite struct LaunchOptionsTests {
@@ -28,6 +29,24 @@ import Testing
         #expect(options.action == .layout(path: "back.svg", face: .back))
         #expect(options.date?.month == 8)
         #expect(parse("--layout front.svg --face front")?.action == .layout(path: "front.svg", face: .front))
+    }
+
+    /// `--pointer-reset manual` counts as reset at the date shown, unless `--last-reset` says
+    /// when; automatic by default. Refused where nothing would use it.
+    @Test func pointerResetTakesAModeAndALastReset() throws {
+        let date = try #require(CalendarDate("-185-09-01"))
+        #expect(try #require(parse("--readout")).reconstruction(at: date.moment) == .standard)
+        let manual = try #require(parse("--readout --date -185-09-01 --pointer-reset manual"))
+        #expect(manual.reconstruction(at: date.moment).pointerReset == .manual(lastReset: date.moment))
+        let earlier = try #require(parse("--render x.png --pointer-reset manual --last-reset -204-08-25T12:00"))
+        #expect(earlier.reconstruction(at: date.moment).pointerReset
+                == .manual(lastReset: try #require(CalendarDate("-204-08-25T12:00")).moment))
+        #expect(parse("--pointer-reset auto")?.reconstruction(at: date.moment) == .standard)
+        for refused in ["--pointer-reset sometimes", "--pointer-reset", "--last-reset -204-08-25",
+                        "--pointer-reset auto --last-reset -204-08-25", "--glyphs --pointer-reset manual",
+                        "--layout x.svg --pointer-reset manual", "--pointer-reset manual --last-reset soon"] {
+            #expect(parse(refused) == nil, "\(refused)")
+        }
     }
 
     @Test func glyphsTakesADate() throws {

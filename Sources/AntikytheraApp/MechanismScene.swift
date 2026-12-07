@@ -92,12 +92,17 @@ final class MechanismScene {
                                                                 holeRadius: hole)),
                       offset: SIMD3(0, 0, frontZ)), Material.bronze)
             }
+        // The eclipse glyphs, engraved in their Saros cells like the scales (`BackDialLayout.glyphMark`).
+        let glyphMarks = Part(mesh: try renderer.upload(LetteringShape.mesh(EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark),
+                                                                            depth: BackDialPointers.engravingDepth)),
+                              offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
         plates = [.back: [(backPlate, .bronze), (try scales(hypothetical: false), .engraving),
-                          (try scales(hypothetical: true), .paleBronze)],
+                          (try scales(hypothetical: true), .paleBronze), (glyphMarks, .engraving)],
                   .front: frontPlates]
     }
 
-    func scene(at moment: Moment, camera: Camera, plates shown: Set<Plate> = Plate.shownByDefault) -> RenderScene {
+    func scene(at moment: Moment, camera: Camera, plates shown: Set<Plate> = Plate.shownByDefault,
+               options: ReconstructionOptions = .standard) -> RenderScene {
         var items = gears.map { gear in
             DrawItem(mesh: gear.part.mesh,
                      transform: Self.placed(gear.part.offset, turnedBy: BackGearAngles.angle(of: gear.label, at: moment)),
@@ -116,7 +121,7 @@ final class MechanismScene {
                                   material: .bronze))
         }
         items += shafts.map { DrawItem(mesh: $0.mesh, transform: Self.placed($0.offset, turnedBy: 0), material: .bronze) }
-        items += pointers.items(at: moment)
+        items += pointers.items(at: moment, options: options)
         for plate in Plate.allCases where shown.contains(plate) {
             items += plates[plate, default: []].map {
                 DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: $0.material)

@@ -8,7 +8,7 @@ Everything it does can also be done without the window, or sent to a running win
 
 - `--render` draws one frame offscreen and saves it as a PNG;
 - `--readout` prints the moment, every dial's reading (with the Saros cell's eclipse glyph and the
-  next one), and the angles of the Moon's uneven train (`moon train`: k1, k2, e6, e1, b3);
+  next one, and which pointer reset is in use), and the angles of the Moon's uneven train (`moon train`: k1, k2, e6, e1, b3);
 - `--glyphs` lists every eclipse glyph on the Saros dial with the dates it predicts
   ([eclipse-glyphs.md](eclipse-glyphs.md));
 - `--layout` writes a flat drawing of one face as an SVG file, the back or, with `--face front`,
@@ -16,6 +16,9 @@ Everything it does can also be done without the window, or sent to a running win
 - `--plates` (and View → Plates in the window) picks the plates to draw: the back plate, which
   carries the back dials, unless the list says otherwise; the front plate only when asked for
   ([back-dials-3d.md](back-dials-3d.md));
+- `--pointer-reset auto|manual` (with `--last-reset <date>`) picks how the spiral pointers get
+  back to the inner end of their slot; View → Reset Spiral Pointers resets them
+  ([pointer-reset.md](pointer-reset.md));
 - `--control` makes the window listen for commands on a local socket, which
   `scripts/control.sh` sends.
 
@@ -42,13 +45,16 @@ scripts/control.sh camera 30 20 400          # orbit and zoom: yaw°, pitch°, d
 scripts/control.sh plates back               # which plates to draw: front, back, front,back or none
 scripts/control.sh capture frame.png         # save the window's frame
 scripts/control.sh readout                   # as --readout prints it
+scripts/control.sh pointer-reset manual      # the spiral pointers' reset: auto or manual (from auto, counts as reset now)
+scripts/control.sh reset                     # under manual, reset the spiral pointers now
 ```
 
-Each prints the window's reply (one line, `date -0204-08-11 20:51:00`; one per reading for `readout`), or a
+Each prints the window's reply (one line, `date -0204-08-11 20:51:00`; one per reading for `readout`; the reset commands' replies are in [pointer-reset.md](pointer-reset.md)), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render`, `--view` with
-`--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates` with `--readout`, `--glyphs` or `--layout`) and unknown commands are refused rather than ignored: a bad option prints the usage
+`--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates` with `--readout`, `--glyphs` or `--layout`,
+`--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`) and unknown commands are refused rather than ignored: a bad option prints the usage
 and exits 2, a failed `--render` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
 says otherwise (1 to 16384 a side). Without `--date` the window opens at the moment it was
 started and stays there; it doesn't follow the clock.
@@ -94,7 +100,7 @@ positive pitch puts the camera below b1, looking up.
 ## How it was checked
 
 - `ControlChannelTests`: over a real socket, `date`, `readout`, `view`, `camera` (held in
-  range), `capture` (a PNG of the window's size) and `plates`; bad commands answered `error:` with nothing
+  range), `capture` (a PNG of the window's size), `plates`, `pointer-reset` and `reset`; bad commands answered `error:` with nothing
   changed; a client that hangs up before its reply leaves the channel working; a second channel
   at a taken path is refused.
 - `LaunchOptionsTests`, `ReadoutTests`, `ReferenceImageTests` (two stored frames).
@@ -108,7 +114,8 @@ positive pitch puts the camera below b1, looking up.
 
 ## Not checked
 
-- How dragging, scrolling and pinching feel, the date label's look, and View → Plates: by hand.
+- How dragging, scrolling and pinching feel, the date label's look ("Reset needed" included),
+  View → Plates and View → Reset Spiral Pointers: by hand.
 - Whether the bronze and the studio light look right to the eye: by hand.
 
 ## Known limits

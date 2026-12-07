@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-06 (step 5b done: the back dials in 3D; step 5c, glyph marks and the pointer reset, is next)
+Updated: 2026-12-06 (step 5c done: glyph marks and the pointer reset; step 6, front Sun and Moon, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,13 +21,13 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–5b are done;
-  step 5c (glyph marks in the Saros cells, the manual pointer reset) is next: start it with
-  `/next-step`.
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–5c are done;
+  step 6 (front: Sun and Moon) is next: start it with `/next-step`.
 - What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
   round on e3 with the pin in k2's slot, in a window, from `--render` and over the control channel; the back
-  plate with the spirals' slot, engraved scales and small dials, and the five back pointers, the
-  spiral followers reset automatically; the plates shown or hidden (`--plates`, `plates`,
+  plate with the spirals' slot, engraved scales and small dials, the eclipse glyphs engraved as
+  Greek letters, and the five back pointers, the spiral followers reset automatically or by hand
+  (`--pointer-reset`, `reset`); the plates shown or hidden (`--plates`, `plates`,
   View → Plates), the back one shown by default; in `--readout`, every back
   arbor's exact turns, every back dial by name, the Saros cell's eclipse glyph and the next, and the Moon's
   longitude and phase; every glyph with its dates (`--glyphs`); both faces'
@@ -35,12 +35,10 @@ Keeping it short without losing anything:
   the source for anything more of its renderer (ray tracing in Part 2); Foldscape
   (`dk-notice/foldscape`) is the model for video export (`MovieWriter.swift`, its
   `docs/features/timeline-and-video.md`).
-- For step 5c: the glyphs to mark are `EclipseGlyphs.all`, in the Saros cells whose lines are
-  `BackDialLayout.cellDividers`; they would be engraved like the scales (`BackScalesShape`,
-  `EngravingShape`). The follower's place is `BackDialLayout.followerPoint`, today always from
-  the reading modulo the cycle (the automatic reset). Pointer reset is the first field of the
-  reconstruction options value, which 5c creates (none exists yet); its proposal settles how the
-  moment of the last reset is kept (`docs/plan.md`, step 5c).
+- The reconstruction options value exists (`ReconstructionOptions`, passed to `BackDials` with
+  the moment; the window holds it in `Viewer.options`): step 6's leap-year step and Moon phase
+  gearing, and step 7's Dragon Hand and planet calibration, join it as fields. Engraved letters
+  (`LetteringShape`, from `Lettering`) are ready for the calendar ring's and zodiac's marks.
 - For steps 6 and 7: the front rings, zodiac and pillars are in `FrontLayout`; the calendar
   ring's rotation, the hole count, and the Sun, Moon and planet pointers are still to do. Check
   the Front Cover's Mercury relation first (`docs/plan.md`, step 7).
@@ -109,6 +107,9 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
+- Agreed with the step-5c proposal (owner, 2026-12-06): glyphs marked as their Greek letters;
+  the moment of the last reset kept in the options value; a pointer stopped by the manual reset
+  stops while the rest of the gearing runs on.
 - Agreed with the step-5b proposal (owner, 2026-12-06): 5b split into 5b (the dials drawn) and
   5c (glyph marks, the manual reset); the back plate shown by default once it carries the dials.
 - Agreed with the step-5 proposal (owner, 2026-12-06): step 5 split into 5a (eclipse glyphs) and
@@ -159,8 +160,12 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Glyphs come only from the Eclipse Year Model in `EclipseGlyphs` (`EclipseGlyphsTests`); the
   NASA test expects the one known miss, cell 125 (`EclipseRecordTests`). NASA's canon is
   committed in `Tests/MechanismTests/Data/` and refetched only with `scripts/fetch-eclipses.py`.
-- The back scales' lines, the followers' places and the pointers' sizes are in `BackDialLayout`
-  (`BackScaleTests`); the 3D plate and the `--layout` drawing both draw them from there.
+- The back scales' lines, the followers' places, the pointers' sizes and the glyph marks' places
+  are in `BackDialLayout` (`BackScaleTests`, `GlyphMarkTests`); the 3D plate and the `--layout`
+  drawing both draw them from there.
+- Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
+  (`PointerResetTests` for the pointer reset); a stopped spiral pointer reads exactly 0 or its
+  cell count.
 - Arbor positions, gear layers and the back plate are in `BackLayout`, dial shapes and pointer
   directions in `BackDialLayout`; a moved axis or resized gear must keep `BackLayoutTests`
   passing (meshing distances, no collisions, everything on the plate).
@@ -180,8 +185,8 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 
 ## Known limits
 
-- In 3D: b1, every back gear and the back dials; no front gearing (6, 7); glyphs only as text
-  (5c); no inscriptions (Part 2); the front plates are plain slabs. The pin and slot are faint at the window's normal size. The window's date changes only through the control channel
+- In 3D: b1, every back gear and the back dials; no front gearing (6, 7); no inscriptions beyond
+  the glyphs' letters (Part 2); the front plates are plain slabs. The pin and slot are faint at the window's normal size. The window's date changes only through the control channel
   until step 8.
 - The Moon and dials are checked against the sky only roughly (one-off, against Meeus): JPL in
   step 6.

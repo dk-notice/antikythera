@@ -5,13 +5,16 @@
 Draws the back plate with its dials, and the five back pointers, at any date. The two spirals
 are one continuous slot cut through the plate. Their scales are engraved with a line at every cell boundary:
 236 on the Metonic scale (235 cells) and 224 on the Saros (223 cells). The Games, Exeligmos and Callippic dials have their
-rims and dividers. Each spiral pointer's follower pin rides in the slot, in the turn its reading is
-in. When a cycle ends, the pin goes back from the outer end of the slot to the inner end. The back
-plate is shown by default.
+rims and dividers. The 51 eclipse glyphs are engraved in their Saros cells as Greek letters
+([eclipse-glyphs.md](eclipse-glyphs.md)). Each spiral pointer's follower pin rides in the slot,
+in the turn its reading is in. When a cycle ends, the pin goes back from the outer end of the slot
+to the inner end, by itself or, with the manual reset, when you reset it
+([pointer-reset.md](pointer-reset.md)). The back plate is shown by default.
 
 ![The back dials at the start of Metonic year 1](../../Tests/AppTests/References/back-quarter-year.png)
 
-*205 BC August 12, 13:21 UT, the stored reference picture, seen from the back: thirteen days
+*205 BC August 12, 13:21 UT, the stored reference picture, seen from the back, the glyphs as
+small dark letters in the Saros cells: thirteen days
 before Metonic year 1 begins, so the Metonic pointer's pin is near the end of the outermost turn,
 about to go back to the innermost; the Saros pointer at the upper right of its dial; the
 Callippic dial (upper left) pale, as hypothetical.*
@@ -49,14 +52,28 @@ turn's outer edge (`scaleOuterEdge`); a line the other slot left no room for wou
 0.25 mm wide, lying 0.05 mm proud of the plate (`EngravingShape`). The Callippic dial's lines
 are pale, like its pointer.
 
+**Glyph marks.** Each glyph is drawn as lines of letters, top to bottom: Σ if lunar, Η if
+solar, then the index letter at the bottom [F2014 p.5] (`BackDialLayout.glyphMark`). The papers
+write the two alphabets of index letters "Α1" and "Α2"; on the plate the second alphabet has a
+bar over the letter [F2014-SI p.5], and so it has here. The last three glyphs read 2, 3 and 4.
+The letters' tops face outward: the Saros pointer turns clockwise, and the dials' inscriptions
+are written so they read forward in time [IAM2016 p.174]. Letters are 1.4 mm tall, lines 1.9 mm
+apart, centered in the cell's strip of scale on the line through the middle of the cell (chosen:
+the inscriptions beside the dials average 1.6 mm, 2.5 mm apart [F2014 p.2], which would fill the
+6.7 mm strip with three lines). Each letter's outline comes from Helvetica through Core Text,
+its curves cut into pieces at most 0.05 mm long, and is filled and laid on the plate like the
+lines (`LetteringShape`). The original glyphs also give the hour of the eclipse; that waits for
+the ZigZag Model (parked in [ideas.md](../ideas.md)). The flat `--layout` drawing writes the
+same lines as SVG text.
+
 **The spiral pointers.** The surviving Metonic pointer is about 52 × 4.3 × 2.3 mm, with the
 follower pin at its end. The whole pointer slid through its hub so the pin could follow the slot
 [ASCE2014 §2.1]. The Saros pointer is lost and drawn as a copy of the Metonic one. Here each spiral pointer is a bar 4.3 mm wide and 2.3 mm thick. It is 77.25 mm
 long, enough to reach across its hub (5 mm radius) with the pin in the outermost turn. Its tip and pin stand at
 `BackDialLayout.followerPoint`: in the slot, on the line from the axis at the pointer's angle,
 in the turn the reading is in. The reading wraps from the last cell to the first, so the pin
-jumps back to the inner end. This is the automatic pointer reset (the default; the manual reset
-is step 5c). With the pin on an inner turn, the far end of the bar sticks out past the hub.
+jumps back to the inner end. This is the automatic pointer reset (the default); the manual one
+stops the pin at the slot's end ([pointer-reset.md](pointer-reset.md)). With the pin on an inner turn, the far end of the bar sticks out past the hub.
 
 **The small pointers** turn on their axes: a bar from 3 mm behind the axis to 1 mm short of the
 rim, on a hub of 2 mm radius; 1.6 mm wide and 1 mm thick. No small pointer survives: all
@@ -78,6 +95,8 @@ says "Pale parts: hypothetical, no physical evidence".
   `cellDividers`, `scaleOuterEdge`, the pointers' sizes; `BackDials.pointerAngle(on:)`
 - `Sources/Geometry/BackPlateShape.swift`: the plate with its slot
 - `Sources/Geometry/BackScalesShape.swift`, `EngravingShape.swift`: the engraved lines
+- `Sources/Mechanism/GlyphMarks.swift`: `Lettering`, `BackDialLayout.glyphMark` (where each
+  glyph's letters go); `Sources/Geometry/LetteringShape.swift`: the letters' meshes
 - `Sources/Geometry/PointerShape.swift`: the pointers' meshes
 - `Sources/AntikytheraApp/BackDialPointers.swift`: placing the pointers for a moment, the depths
 - `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift`: the plate's parts and its default
@@ -97,10 +116,21 @@ says "Pale parts: hypothetical, no physical evidence".
   - `cellLinesSpanTheStripBetweenTurns`: more than nine lines in ten span the full strip, and
     none is longer.
   - `spiralPointerReachesAcrossItsHub`.
+- `GlyphMarkTests`:
+  - `eachMarkSaysWhatItsGlyphSays`: every glyph's lines are Σ, Η and its index letter as the
+    glyph has them, the bar only on the second alphabet.
+  - `everyMarkStaysInsideItsCell`: every point of every letter and bar lies between its cell's
+    lines, outside the slot's edge, inside the scale's outer edge, and 0.3 mm clear of both slots.
+  - `lettersAreClosedSolidsOfTheRightHeight`: Σ, Η, Θ, Ο, Β, Α and 2 are closed solids with the
+    right number of holes; Η is 1.4 mm tall (within 0.03 mm); a bar adds to the mesh.
+- `LayoutDrawingTests/drawingShowsEveryAxisCellAndPointer`: a line of SVG text for every line of
+  every glyph mark, and a barred Α.
+- Fault planted: each glyph centered on its cell's line instead of the cell's middle;
+  `GlyphMarkTests` failed (one-off, step 5c).
 - `BackPlateShapeTests`: the plate's area is the rectangle less the slot (within 0.2% of the
   slot's area), and its mesh is closed, with the volume of its area times its thickness.
-- `ReferenceImageTests`: `back-quarter-year` and `front-quarter-year`, re-approved with the back
-  plate shown.
+- `ReferenceImageTests`: `back-quarter-year` and `front-quarter-year`; `back-quarter-year`
+  re-approved with the glyph marks and the Callippic dial's pale lines (owner, 2026-12-06).
 - `LaunchOptionsTests/onlyTheBackPlateIsShownUnlessListed`;
   `ControlChannelTests/platesCommandShowsAndHidesThePlates` (the back plate shown at first, hidden
   and shown again frame for frame).
@@ -114,16 +144,18 @@ says "Pale parts: hypothetical, no physical evidence".
 
 ## Not checked
 
-- Whether the lines, pointers and colors look right to the eye.
-- No test covers the 0.3 mm clearance from the other slot, the last turn's outer edge, the small
+- Whether the lines, letters, pointers and colors look right to the eye. A 3200 × 2000 render
+  was looked at: the letters read upright at 12 o'clock and are not mirrored (one-off, step 5c).
+- No test covers the cell lines' 0.3 mm clearance from the other slot (the glyph letters' is
+  covered by `GlyphMarkTests`), the last turn's outer edge, the small
   dials' engraving, or that the pointers clear each other and the plate front to back; only
   that every cell line keeps 0.75 mm from both slots' center lines.
 - How the pointers look moving in the window (only still frames were looked at).
 
 ## Known limits
 
-- No inscriptions: month names, year numbers, glyphs and the Games dial's names wait for 5c
-  (glyph marks) and Part 2.
+- No inscriptions beyond the glyphs' letters: month names, year numbers, the glyphs' hours and
+  the Games dial's names wait for Part 2.
 - Near the plate's middle the two scales overlap and their lines cross, as the original's
   probably did [IAM2016 p.140]; how its maker handled that isn't known.
 - Through the slot you see whatever is behind the plate: gears, or the background.
@@ -143,3 +175,6 @@ says "Pale parts: hypothetical, no physical evidence".
   textures in the renderer (step 5b).
 - Step 5b split into 5b (the dials drawn) and 5c (glyph marks, the manual pointer reset)
   (owner, 2026-12-06).
+- Glyphs marked as their Greek letters rather than symbols (owner, 2026-12-06); the second
+  alphabet barred as on the plate, not subscripted as in the papers; 1.4 mm letters, under the
+  inscriptions' 1.6 mm, so three lines fit the strip (step 5c).

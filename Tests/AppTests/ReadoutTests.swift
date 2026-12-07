@@ -33,6 +33,27 @@ import Mechanism
         #expect(line("exeligmos", in: text)?.hasPrefix("exeligmos: sector 1 of 3, add 0 hours; ") == true)
     }
 
+    /// Under the manual reset, last done as Metonic year 1 began, the Saros pointer is stopped at
+    /// the outer end once its cycle (from the epoch) has ended, while the Metonic one runs on to
+    /// the end of its 19 years; then both are stopped. Automatic says so and reads as before.
+    @Test func theReadoutSaysWhichPointersNeedAReset() throws {
+        let reset = try #require(CalendarDate("-204-08-25T12:00")).moment
+        let options = ReconstructionOptions(pointerReset: .manual(lastReset: reset))
+        let saros = Readout.text(at: try #require(CalendarDate("-186-07-01")).moment, options: options)
+        #expect(line("pointer reset", in: saros) == "pointer reset: manual, last reset -0204-08-25 12:00:00 UT")
+        #expect(line("saros", in: saros) == "saros: cell 223 of 223, 1.0000 through; reset needed, stopped at the outer end of the slot")
+        #expect(line("metonic", in: saros)?.contains("reset needed") == false)
+        #expect(line("saros glyph", in: saros) == "saros glyph: none until the pointer is reset")
+        #expect(line("next saros glyph", in: saros) == "next saros glyph: none until the pointer is reset")
+        let both = Readout.text(at: try #require(CalendarDate("-185-09-01")).moment, options: options)
+        #expect(line("metonic", in: both) == "metonic: year 19, month XII Apellaios; cell 235 of 235, 1.0000 through; reset needed, stopped at the outer end of the slot")
+        let before = Readout.text(at: try #require(CalendarDate("-210-01-01")).moment, options: options)
+        #expect(line("metonic", in: before)?.hasSuffix("cell 1 of 235, 0.0000 through; reset needed, stopped at the inner end of the slot") == true)
+        let automatic = Readout.text(at: try #require(CalendarDate("-185-09-01")).moment)
+        #expect(line("pointer reset", in: automatic) == "pointer reset: automatic")
+        #expect(!automatic.contains("reset needed"))
+    }
+
     /// At the epoch the pointer is in cell 1, which has no glyph; the next is cell 2's lunar Α1,
     /// a month later. At the synchronizing lunar eclipse, 207 BC February 16, the pointer is in
     /// cell 184 of the cycle before, whose glyph predicts both kinds [F2014].
