@@ -24,6 +24,7 @@ struct AntikytheraApp: App {
                             moment: moment, view: options.view, plates: options.plates,
                             options: options.reconstruction(at: moment))
         if let speed = options.run { _ = try viewer.perform(.run(daysPerSecond: speed)) }
+        viewer.settingsShown = options.settings
         return viewer
     }
 

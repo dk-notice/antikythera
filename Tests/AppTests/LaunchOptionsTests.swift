@@ -120,6 +120,8 @@ import Mechanism
         #expect(parse("--run 0") == nil)
         #expect(parse("--readout --run 1") == nil)
         #expect(parse("--render out.png --run 1") == nil)
+        #expect(parse("--settings")?.settings == true)
+        #expect(parse("--readout --settings") == nil)
         #expect((try? LaunchOptions.parse(["--date", "205 BC May 12 13:21"]).get()) == nil)
     }
 }

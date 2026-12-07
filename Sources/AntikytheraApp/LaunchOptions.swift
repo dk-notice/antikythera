@@ -3,8 +3,9 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--run <days a second>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
-///         opens the window, running from the date if --run says how fast (`Running.speed`);
+///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
+///         opens the window, running from the date if --run says how fast (`Running.speed`),
+///         with its Settings panel shown if --settings asks;
 ///         --control also listens for commands (`ControlChannel`)
 ///     Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
@@ -66,9 +67,11 @@ struct LaunchOptions: Equatable {
     var dragonHand = false
     /// Days a second to run the window at from the start; nil: standing still.
     var run: Fraction?
+    /// Open the window with its Settings panel shown.
+    var settings = false
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--run <days a second>] [--view front|back] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--view front|back] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
                Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--size <width>x<height>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>]
                Antikythera --glyphs [--date <date>]
@@ -133,6 +136,8 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--run needs days a second, not 0, at most 3652.5 (ten years) either way: e.g. --run 1, --run -1/24"))
                 }
                 options.run = speed
+            case "--settings":
+                options.settings = true
             case "--view":
                 guard let text = rest.popFirst(), let view = OrbitCamera.View(rawValue: text) else {
                     return .failure(CommandError("--view needs front or back"))
@@ -202,6 +207,9 @@ struct LaunchOptions: Equatable {
         // Options the action wouldn't use are refused, not ignored, so none seems to take effect.
         if (render != nil || readout || glyphs || layout != nil) && options.run != nil {
             return .failure(CommandError("--run is for the window only"))
+        }
+        if (render != nil || readout || glyphs || layout != nil) && options.settings {
+            return .failure(CommandError("--settings is for the window only"))
         }
         if render == nil && arguments.contains("--size") {
             return .failure(CommandError("--size is for --render only"))
