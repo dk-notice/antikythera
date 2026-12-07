@@ -112,13 +112,23 @@ import Testing
         #expect(shift(9) > 6 && shift(9) > shift(19))
     }
 
-    /// The moment the sphere shows the half moon waxing comes earlier than the mean quarter
-    /// would put it: the setting reaches the Moon's own readings.
+    /// The setting reaches the Moon's own readings: while waxing the sphere runs ahead of the
+    /// elongation, while waning behind it.
     @Test func settingReachesTheMoon() {
-        let moon = Moon(at: somewhen, options: carmanDiCocco(19))
-        let expected = Moon.degrees(moon.elongation + Moon.phaseShift(elongation: moon.elongation,
-                                                                      sunDistanceInMoonDistances: Fraction(19)))
-        #expect(abs(moon.phase - expected) < 1e-9)
-        #expect(moon.elongation == 0 || moon.elongation == 180 || moon.phase != moon.elongation)
+        var waxing = 0, waning = 0
+        for days in stride(from: 0, to: 60, by: 3) {
+            let moment = somewhen.adding(days: Fraction(days))
+            let moon = Moon(at: moment, options: carmanDiCocco(19))
+            let shift = Self.signedDifference(moon.phase, moon.elongation)
+            if moon.elongation > 10 && moon.elongation < 170 { #expect(shift > 0); waxing += 1 }
+            if moon.elongation > 190 && moon.elongation < 350 { #expect(shift < 0); waning += 1 }
+        }
+        #expect(waxing > 3 && waning > 3)
+    }
+
+    /// a − b in degrees, in −180 ..< 180.
+    static func signedDifference(_ a: Double, _ b: Double) -> Double {
+        let d = (a - b).truncatingRemainder(dividingBy: 360)
+        return d >= 180 ? d - 360 : d < -180 ? d + 360 : d
     }
 }

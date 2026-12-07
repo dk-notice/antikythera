@@ -19,7 +19,7 @@ import Testing
     /// Hipparchos' largest equation, 2;23° [Almagest III.4].
     @Test func followerSwingsAbout2Point4Degrees() {
         func correction(atMeanLongitude degrees: Double) -> Double {
-            PinAndSlot.correction(anomaly: (degrees - Sun.apogee.doubleValue) * degree, eccentricity: 1.0 / 24)
+            PinAndSlot.correction(anomaly: (degrees - Sun.apogee.doubleValue) * degree, eccentricity: Sun.eccentricity.doubleValue)
         }
         #expect(abs(correction(atMeanLongitude: 65.5)) < 1e-12)
         #expect(abs(correction(atMeanLongitude: 245.5)) < 1e-12)
