@@ -19,9 +19,8 @@ import Mechanism
         for axis in BackLayout.axes {
             #expect(svg.contains(">\(axis.name)</text>"), "axis \(axis.name)")
         }
-        let dividers = svg.components(separatedBy: ##"stroke="#6b5a3a" stroke-width="0.15""##).count - 1
-            + svg.components(separatedBy: ##"stroke="#6b5a3a" stroke-width="0.35" stroke-linecap"##).count - 1
-        #expect(dividers == (235 + 1) + (223 + 1))
-        #expect(svg.components(separatedBy: ##"stroke="#c0261d""##).count - 1 == 5)
+        func count(_ kind: String) -> Int { svg.components(separatedBy: "class=\"\(kind)\"").count - 1 }
+        #expect(count("divider") == (235 + 1) + (223 + 1))
+        #expect(count("pointer") == 5)
     }
 }

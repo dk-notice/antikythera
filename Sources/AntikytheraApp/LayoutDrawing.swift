@@ -83,7 +83,7 @@ enum LayoutDrawing {
                                                    clockwiseFromTwelve: spiral.start + degrees)
             let length = inner.distance(to: outer)
             let from = towards(inner, outer, half), to = towards(inner, outer, length - half)
-            lines.append(line(from, to, color: "#6b5a3a", width: cell == 0 || cell == spiral.cells ? 0.35 : 0.15))
+            lines.append(line(from, to, color: "#6b5a3a", width: cell == 0 || cell == spiral.cells ? 0.35 : 0.15, kind: "divider"))
         }
         let label = spiral.center.movedSeenFromBack(spiral.halfCircles[0].radius * 0.55, clockwiseFromTwelve: spiral.start + 180)
         lines.append(text("\(spiral.name) (\(spiral.cells) cells)", at: PlanePoint(x: label.x + 8, y: label.y), size: 2.8, color: "#6b5a3a"))
@@ -96,7 +96,7 @@ enum LayoutDrawing {
         let dash = dial.isHypothetical ? ##" stroke-dasharray="1.2 0.8""## : ""
         var lines = [##"<circle cx="\##(f(x(c)))" cy="\##(f(y(c)))" r="\##(f(dial.radius))" fill="#efe3c6" fill-opacity="0.85" stroke="#6b5a3a" stroke-width="0.35"\##(dash)/>"##]
         for divider in dial.dividers {
-            lines.append(line(c, c.movedSeenFromBack(dial.radius, clockwiseFromTwelve: divider), color: "#6b5a3a", width: 0.25))
+            lines.append(line(c, c.movedSeenFromBack(dial.radius, clockwiseFromTwelve: divider), color: "#6b5a3a", width: 0.25, kind: "dial-divider"))
         }
         // The name on the side towards b1's center, where the drawing is least crowded.
         let label = c.y < 0 ? PlanePoint(x: c.x + dial.radius * 0.6, y: c.y + dial.radius + 1.2)
@@ -113,15 +113,15 @@ enum LayoutDrawing {
             spiral.slotPoint(degreesPastStart: cells.doubleValue / spiral.cellsPerTurn * 360)
         }
         var lines = [
-            line(metonic.center, spiralTip(metonic, dials.metonicCell), color: red, width: 0.7),
-            line(saros.center, spiralTip(saros, dials.sarosCell), color: red, width: 0.7),
+            line(metonic.center, spiralTip(metonic, dials.metonicCell), color: red, width: 0.7, kind: "pointer"),
+            line(saros.center, spiralTip(saros, dials.sarosCell), color: red, width: 0.7, kind: "pointer"),
         ]
         let small: [(BackDialLayout.SubsidiaryDial, Double)] = [
             (BackDialLayout.games, dials.gamesPointerAngle), (BackDialLayout.callippic, dials.callippicPointerAngle),
             (BackDialLayout.exeligmos, dials.exeligmosPointerAngle),
         ]
         for (dial, angle) in small {
-            lines.append(line(dial.center, dial.center.movedSeenFromBack(dial.radius * 0.9, clockwiseFromTwelve: angle), color: red, width: 0.5))
+            lines.append(line(dial.center, dial.center.movedSeenFromBack(dial.radius * 0.9, clockwiseFromTwelve: angle), color: red, width: 0.5, kind: "pointer"))
         }
         return lines
     }
@@ -137,8 +137,8 @@ enum LayoutDrawing {
         return PlanePoint(x: a.x + (b.x - a.x) * distance / length, y: a.y + (b.y - a.y) * distance / length)
     }
 
-    static func line(_ a: PlanePoint, _ b: PlanePoint, color: String, width: Double) -> String {
-        ##"<line x1="\##(f(x(a)))" y1="\##(f(y(a)))" x2="\##(f(x(b)))" y2="\##(f(y(b)))" stroke="\##(color)" stroke-width="\##(f(width))" stroke-linecap="round"/>"##
+    static func line(_ a: PlanePoint, _ b: PlanePoint, color: String, width: Double, kind: String) -> String {
+        ##"<line class="\##(kind)" x1="\##(f(x(a)))" y1="\##(f(y(a)))" x2="\##(f(x(b)))" y2="\##(f(y(b)))" stroke="\##(color)" stroke-width="\##(f(width))" stroke-linecap="round"/>"##
     }
 
     static func text(_ string: String, at p: PlanePoint, size: Double, color: String) -> String {

@@ -99,10 +99,10 @@ public enum BackLayout {
 
     /// The point `toA` from `a` and `toB` from `b`; of the two such points, the one on the left
     /// of the line from a to b seen from the front (`left: true`) or on its right.
-    static func meeting(_ a: PlanePoint, _ toA: Double, _ b: PlanePoint, _ toB: Double,
+    static func meeting(_ name: String, _ a: PlanePoint, _ toA: Double, _ b: PlanePoint, _ toB: Double,
                         left: Bool) -> PlanePoint {
         let d = a.distance(to: b)
-        precondition(d <= toA + toB && d >= abs(toA - toB), "BackLayout: these distances can't meet")
+        precondition(d <= toA + toB && d >= abs(toA - toB), "BackLayout: no place for axis \(name): its gears can't reach both neighbors")
         let along = (toA * toA - toB * toB + d * d) / (2 * d)
         let across = (toA * toA - along * along).squareRoot() * (left ? 1 : -1)
         let ux = (b.x - a.x) / d, uy = (b.y - a.y) / d
@@ -124,27 +124,27 @@ public enum BackLayout {
     static let callippic = PlanePoint(x: 24.4, y: 65)  // chosen: mirrors o [J2020 §2] (step 3a)
     /// e (the e3 table, carrying e2) meets b3 ~ e1 and m3 ~ e3; it lies down and to the left seen
     /// from the front, as e3 does in Fragment A [FJ2012 Fig. 1, A-2].
-    static let e = meeting(b, centerDistance("b3", "e1"), m, centerDistance("m3", "e3"), left: true)
+    static let e = meeting("e", b, centerDistance("b3", "e1"), m, centerDistance("m3", "e3"), left: true)
     /// l meets b2 ~ l1 and l2 ~ m1; on the right seen from the front, away from c and d, whose
     /// gears share l2's layer.
-    static let l = meeting(b, centerDistance("b2", "l1"), m, centerDistance("l2", "m1"), left: false)
+    static let l = meeting("l", b, centerDistance("b2", "l1"), m, centerDistance("l2", "m1"), left: false)
     /// c is the one axis with a free direction: 150° (5 o'clock from the front) sits in the
     /// middle of the directions, 135° to 175°, where its gears and d's keep at least 7 mm from
     /// every other gear in their layers.
     static let c = b.moved(centerDistance("b2", "c1"), clockwiseFromTwelve: 150)  // chosen (step 3a)
     /// d meets c2 ~ d1 and d2 ~ e2: the point between c and e on the outside, away from b.
-    static let d = meeting(c, centerDistance("c2", "d1"), e, centerDistance("d2", "e2"), left: true)
+    static let d = meeting("d", c, centerDistance("c2", "d1"), e, centerDistance("d2", "e2"), left: true)
     /// f meets e4 ~ f1 and f2 ~ g1: the point to the right seen from the front, clear of i and h.
-    static let f = meeting(e, centerDistance("e4", "f1"), g, centerDistance("f2", "g1"), left: true)
+    static let f = meeting("f", e, centerDistance("e4", "f1"), g, centerDistance("f2", "g1"), left: true)
     /// The Exeligmos dial's center, 26.4 mm from g, up and right seen from the back: measured on
     /// [F2008 Fig. 2] by its scale bar, and "just inside the right side of the Saros spiral,
     /// practically tangent to the slot, but slightly above the Saros Dial's 3-o'clock" [J2020 §2].
     static let i = PlanePoint(x: g.x - 25.3, y: g.y + 7.6)  // measured [F2008 Fig. 2]
     /// h meets g2 ~ h1 and h2 ~ i1: the point below the line g–i, away from f.
-    static let h = meeting(g, centerDistance("g2", "h1"), i, centerDistance("h2", "i1"), left: true)
+    static let h = meeting("h", g, centerDistance("g2", "h1"), i, centerDistance("h2", "i1"), left: true)
     /// p meets n2 ~ p1 and p2 ~ callippic: the point above the line n–callippic, away from m3,
     /// which shares p2's layer.
-    static let p = meeting(n, centerDistance("n2", "p1"), callippic, centerDistance("p2", "callippic"), left: true)
+    static let p = meeting("p", n, centerDistance("n2", "p1"), callippic, centerDistance("p2", "callippic"), left: true)
 
     /// Every axis behind b1, in the order they're built.
     public static let axes: [Axis] = [
