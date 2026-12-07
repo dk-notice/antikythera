@@ -4,13 +4,14 @@
 
 The app shows the mechanism in a window, lit by a photographed studio, at a chosen moment, with
 the date and b1's angle in the bottom left corner. Drag to orbit, scroll or pinch to zoom. A
-control bar along the bottom moves the date and runs the mechanism on by itself, and its Settings
+control bar along the bottom picks the face or the Side, moves the date, turns the crank
+([crank.md](crank.md)) and runs the mechanism on by itself, and its Settings
 button opens a panel down the window's right side with every reconstruction option and the plates
 (below).
 Everything it does can also be done without the window, or sent to a running window:
 
 - `--render` draws one frame offscreen and saves it as a PNG;
-- `--readout` prints the moment, every dial's reading (with the Saros cell's eclipse glyph and the
+- `--readout` prints the moment, the crank's turns since the epoch, every dial's reading (with the Saros cell's eclipse glyph and the
   next one, and which pointer reset is in use), the mean and true Sun, the Egyptian date on the
   calendar ring, the Moon and its phase, the angles of the Moon's uneven train (`moon train`: k1, k2, e6, e1, b3),
   the five planets and the Dragon Hand;
@@ -208,7 +209,7 @@ positive pitch puts the camera below b1, looking up.
   option fails it until it gets one), and each group's command changes its own option and no
   other. Adding an option to `ReconstructionOptions` without a group made it fail (one-off, step
   8b).
-- `LaunchOptionsTests` (`--settings` too), `ReadoutTests`, `ReferenceImageTests` (three stored frames).
+- `LaunchOptionsTests` (`--settings` too), `ReadoutTests`, `ReferenceImageTests` (four stored frames).
 - Removing the SIGPIPE guard made `ControlChannelTests` crash the test run (one-off, step 1).
 - `build/Antikythera.app` started with `--control` and driven with `scripts/control.sh`:
   readout, date, view, capture and a refused view all answered as expected, and the captures

@@ -11,8 +11,8 @@ on the axle's end, all turning with the date. You turn it with a knob on the con
 ![The crank from the right side](crank.png)
 
 *The Side view at the epoch, 205 BC May 12, 13:21 UT (cropped): the knob with its grip, the axle,
-and behind it a1's back face, with its teeth along the bottom edge meeting b1, seen edge-on to
-the right of it. The front plate is on the left, the back plate on the right.*
+and behind it a1's back face, its teeth meeting b1 (seen edge-on to the right of it) at the
+disc's right edge. The front plate is on the left, the back plate on the right.*
 
 ## How to use it
 
@@ -49,8 +49,8 @@ fall before 4713 BC.
   middle 13.4 mm in front of b1's, so the teeth meet in b1's middle plane.
 - **Size:** 48 teeth [F2021-SI Table S8], 13.8 mm to the tips, the top of the CT's 13.6 ± 0.2
   [F2006-SN Notes 3], on a toothed band 0.8 mm wide; the teeth are b1's depth (module 0.578).
-  On the band's middle they are 1.75 mm apart against b1's 1.81, a 3% mismatch, inside the 4–8%
-  the 2021 authors find between meshing gears [F2021-SI Table S8]. The disc is 1.5 mm thick
+  On the band's middle they are 1.75 mm apart against b1's 1.81, a 3% mismatch, within the 1.0–7.6%
+  (mean 3.7%) the 2021 authors find between meshing gears [F2021-SI Table S8]. The disc is 1.5 mm thick
   (chosen). Drawn by `CrownGearShape`, as q1 is.
 - **Axle and knob:** the axle (1.5 mm radius, chosen) runs from a1 to 12 mm past the front
   plates' edge, where the case's side would be (Part 2). The knob is a disc 18 mm across and
@@ -89,9 +89,10 @@ fall before 4713 BC.
   knob's grip turned about a quarter turn clockwise seen from the right, and `readout` said
   `crank turns since epoch: 0.250000`; one read-only window screenshot showed the knob on the bar
   between Now and the run buttons.
-- `ReferenceImageTests`: the four stored frames now show the crank at the right edge (front) or
-  left edge (back). Without the crank the new frames differed from the old in 30 pixels at the
-  center, within the test's allowance (one-off, step 8c).
+- `ReferenceImageTests`: the four stored frames were drawn again with the crank at the right edge
+  (front) or left edge (back), and re-approved (owner, 2026-12-07). Without the crank the new
+  frames differed from the old in 30 pixels at the center, within the test's allowance (one-off,
+  step 8c).
 
 ## Not checked
 

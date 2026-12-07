@@ -22,7 +22,7 @@ Keeping it short without losing anything:
 ## Now
 
 - Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–8c are done;
-  step 8 is split into 8a–8d (owner, 2026-12-07): 8d (Re-anchor) is next, then 8e (every part
+  step 8 is split into 8a–8e (owner, 2026-12-07): 8d (Re-anchor) is next, then 8e (every part
   held): start it with `/next-step`.
 - What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
   round on e3 with the pin in k2's slot; the back plate with its spirals, scales, small dials,
@@ -40,13 +40,13 @@ Keeping it short without losing anything:
   output tubes to the rings ([circular-plate.md](docs/features/circular-plate.md)); the front, back and Circular Plates
   shown by default (`--plates`, `plates`, View → Plates).
   In a window, from `--render` and over the control channel. The window's control bar
-  ([window-and-commands.md](docs/features/window-and-commands.md)): Front/Back, a day, month or
+  ([window-and-commands.md](docs/features/window-and-commands.md)): Front/Back/Side, a day, month or
   year either way, a typed date (`205 BC May 12 13:21` too), Now, running forwards or backwards
   from an hour to a year a second; keys ←/→, ⇧←/⇧→, space; commands `step`, `now`, `run`,
   `stop`, `--run`. The crank ([crank.md](docs/features/crank.md)): a1 meshing with b1 at 3
   o'clock, its axle and a hypothetical knob, turned by the bar's knob or `crank <turns>`; the Side
   view (`view side`). The bar's Settings button (⌥⌘I, `--settings`) opens a side panel with every
-  reconstruction option and the plates, each control a command (same page). In `--readout`: every back
+  reconstruction option and the plates, each control a command (same page). In `--readout`: the crank's turns, every back
   dial, the Moon's train, the glyphs, the Moon's longitude and phase, the mean and true Sun, the Egyptian date,
   the lunar ring's reading, the five planets' longitudes and synodic angles, the Dragon Hand
   ([planets.md](docs/features/planets.md)). Settings: `--pointer-reset`, `--leap-step`,

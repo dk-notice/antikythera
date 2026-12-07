@@ -27,7 +27,8 @@ colored stones and the optional Dragon Hand; on b1's front, the pillars, the Str
 gearing between them: the mean Sun's bar, the Dragon Hand's train, and Mercury's and Venus's
 trains with their pins and slotted followers, and the crown gear that turns the Moon's phase
 sphere; the Circular Plate on the long pillars, with the true Sun's gearing, pin and follower,
-Mars's, Jupiter's and Saturn's trains with their pin-and-slot devices, and the nested output tubes; and, worked out from the gearing in `--readout`, every back
+Mars's, Jupiter's and Saturn's trains with their pin-and-slot devices, and the nested output tubes; the crank's gear a1 meshing with b1, with its axle and a
+hypothetical knob; and, worked out from the gearing in `--readout`, every back
 dial's reading by name (the Metonic calendar's year and
 month, the Saros cell, the Callippic period, the Games dial's year and festivals, the Exeligmos
 hours, and the Saros cell's eclipse glyph), the Moon's longitude and phase, with the pin-and-slot's lunar anomaly

@@ -6,8 +6,8 @@ import simd
 @testable import AntikytheraApp
 
 /// a1's teeth as drawn mesh with b1's: every tip of a1 in mesh, within b1's thickness and a
-/// tooth either side of 3 o'clock, sits in a gap between two of b1's teeth, at dates from 500 BC
-/// to AD 2100. This checks the drawing's turn and direction (`CrankParts.placement`) as well as
+/// tooth either side of 3 o'clock, sits in a gap between two of b1's teeth, at 60 dates from 500 BC
+/// to about AD 1070. This checks the drawing's turn and direction (`CrankParts.placement`) as well as
 /// `Crank`'s numbers. Further out the tips drift from b1's gaps by about 0.06 of a tooth per tooth,
 /// as a1's teeth are 3% closer than b1's on the band's middle (`Crank.a1`), and leave the mesh.
 @Suite struct CrankMeshTests {

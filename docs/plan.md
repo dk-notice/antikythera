@@ -314,11 +314,11 @@ between the Strap and the Circular Plate and in front of it [F2021-SI §6.3, Fig
 
 ### 8 — Using it
 
-A date picker (BC dates included), cranking by dragging the handle, speed for running it, front
-and back views, orbit and zoom, and the Re-anchor setting (set the dials to look right for a chosen
+A date picker (BC dates included), cranking (by a knob on the bar, 8c), speed for running it,
+front, back and side views, orbit and zoom, and the Re-anchor setting (set the dials to look right for a chosen
 date; faithful by default), and one Settings panel for every reconstruction option (see
 `state.md`, "Decisions"). Every control also a command-line option and a control-channel command.
-Tested: the commands, through the control channel. Split into four sub-steps (owner, 2026-12-07).
+Tested: the commands, through the control channel. Split into sub-steps 8a–8d (owner, 2026-12-07); 8e added by the owner the same day.
 
 #### 8a — Date and running
 

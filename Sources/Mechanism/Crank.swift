@@ -19,8 +19,8 @@ public enum Crank {
     /// crown gear: the teeth stand up from its face, so `tipRadius` is the toothed band's outer
     /// edge and `rootRadius` its inner one. The tooth depth is b1's (module 0.578), so the teeth
     /// match b1's in size. On the band's middle circle (13.4 mm) a1's teeth are 1.75 mm apart
-    /// against b1's 1.81 mm, a 3% mismatch, within the 4–8% the 2021 authors find between
-    /// meshing gears [F2021-SI Table S8]; the CT measures a1's pits, as its tips are worn
+    /// against b1's 1.81 mm, a 3% mismatch, within the 1.0–7.6% (mean 3.7%) the 2021 authors
+    /// find between meshing gears [F2021-SI Table S8]; the CT measures a1's pits, as its tips are worn
     /// [F2006-SN Notes 3].
     public static let a1 = GearSpec(
         label: "a1", teeth: 48, module: GearSpec.b1.module,       // [F2021-SI Table S8]; module chosen: b1's
