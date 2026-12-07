@@ -19,7 +19,8 @@ public enum FrontLayout {
         public let innerRadius: Double
         public let outerRadius: Double
         public let provenance: Provenance
-        /// A ring of the 2021 planet display, which has no physical evidence [F2021-SI p.3].
+        /// A ring with no physical evidence: the 2021 display's planet rings and the true Sun's
+        /// [F2021-SI p.2].
         public let isHypothetical: Bool
     }
 
@@ -62,7 +63,7 @@ public enum FrontLayout {
             Ring(name: "moon", innerRadius: 0, outerRadius: e[0], provenance: figure, isHypothetical: false),
             Ring(name: "mercury", innerRadius: e[0], outerRadius: e[1], provenance: figure, isHypothetical: true),
             Ring(name: "venus", innerRadius: e[1], outerRadius: e[2], provenance: figure, isHypothetical: true),
-            Ring(name: "sun", innerRadius: e[2], outerRadius: e[3], provenance: figure, isHypothetical: false),
+            Ring(name: "sun", innerRadius: e[2], outerRadius: e[3], provenance: figure, isHypothetical: true),
             Ring(name: "mars", innerRadius: e[3], outerRadius: e[4], provenance: figure, isHypothetical: true),
             Ring(name: "jupiter", innerRadius: e[4], outerRadius: e[5], provenance: figure, isHypothetical: true),
             Ring(name: "saturn", innerRadius: e[5], outerRadius: e[6], provenance: figure, isHypothetical: true),

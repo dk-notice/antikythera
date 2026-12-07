@@ -29,8 +29,8 @@ the middle of its blank sector, where the surviving pointers stand.*
 *205 BC May 12, 13:21 UT, the epoch, seen from the front. The Date pointer (red) stands at the
 mean Sun, 46.53°, in Tauros; b1 has turned 16.53° from where Fragment A shows it, so Spoke A,
 which carries the pointer, points the same way. Grey: b1's teeth circle, the Circular Plate and
-its hole, the Strap and the eight pillars, turned with b1. Dashed rings are the 2021 planet
-display (hypothetical).*
+its hole, the Strap and the eight pillars, turned with b1. Dashed rings are the 2021 display's
+planets and true Sun (hypothetical).*
 
 ## How to use it
 
@@ -133,14 +133,15 @@ taken the same at the top [IAM2016 §1.5 (8)]): 314.5 mm tall, from y = −164.5
 |---|---|---|
 | Moon (central disc) | 0 – 34.5 | measured on [F2021 Fig. 7] |
 | Mercury*, Venus* | 34.5 – 38.9, 38.9 – 43.7 | measured on [F2021 Fig. 7] |
-| Sun (true Sun) | 43.7 – 49.9 | measured on [F2021 Fig. 7] |
+| Sun* (true Sun) | 43.7 – 49.9 | measured on [F2021 Fig. 7] |
 | Mars*, Jupiter*, Saturn* | 49.9 – 54.8, 54.8 – 59.6, 59.6 – 64.3 | measured on [F2021 Fig. 7] |
 | Date | 64.3 – 66.54 | measured on [F2021 Fig. 7]; outer edge the zodiac's |
 | Zodiac | 66.54 – 73.65 | CE2019's fit to Fragment C, scaled by IAM2016's 81 mm edge |
 | Calendar | 73.65 – 81.0 | outer edge measured on the CT [IAM2016 §1.5 (7)] |
 | Circle of holes | 76.19 | CE2019, scaled the same (IAM2016: 74.0 ± 3) |
 
-\* hypothetical: the 2021 planet display has no physical evidence [F2021-SI p.3].
+\* hypothetical: the 2021 display's planet rings and true Sun ring have no physical evidence
+[F2021-SI p.2].
 
 Two sources measure Fragment C. CE2019 fits four circles to its X-rays at once (zodiac inner
 edge, zodiac–calendar boundary, calendar outer edge, holes): precise in proportion, but its
@@ -205,7 +206,7 @@ exactly, from the same fractions as the back gearing's mean Sun.
 - `LayoutDrawingTests`: the drawing is well-formed SVG with every axis, a divider at every cell
   boundary of both spirals, and the five pointers. `LaunchOptionsTests` covers `--layout` and `--face`.
 - `FrontLayoutTests`: the rings in the published order, each starting where the last ends, the
-  outer edge 81 mm; the zodiac and calendar in CE2019's proportions, the holes under the calendar
+  outer edge 81 mm; the planets' and the true Sun's rings marked hypothetical; the zodiac and calendar in CE2019's proportions, the holes under the calendar
   ring within IAM2016's 74.0 ± 3 mm; Chelai and Skorpios at the lower left; the Date pointer at
   46.53° at the epoch and on the back gearing's mean Sun a quarter year later, in 500 BC and in
   AD 2100; b1 at 16.53° at the epoch; the long pillars 45° from the spokes, every pillar's outer face on or inside

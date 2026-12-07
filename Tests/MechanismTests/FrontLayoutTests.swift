@@ -20,6 +20,14 @@ import Testing
         #expect(FrontLayout.rings.last?.outerRadius == 81.0)  // [IAM2016 §1.5 (7)]
     }
 
+    /// The rings with no physical evidence are marked so: the five planets' and the true Sun's,
+    /// the whole 2021 display between the Moon and the Date [F2021-SI p.2]. The true Sun's ring
+    /// is as hypothetical as its gearing (`Sun`).
+    @Test func planetAndTrueSunRingsAreHypothetical() {
+        #expect(FrontLayout.rings.filter(\.isHypothetical).map(\.name)
+                == ["mercury", "venus", "sun", "mars", "jupiter", "saturn"])
+    }
+
     /// The zodiac and calendar rings keep CE2019's proportions (its zodiac is 1/9.36 of its inner
     /// radius wide [CE2019 n.9]), the holes lie under the calendar ring within IAM2016's 74.0 ± 3 mm,
     /// and the zodiac starts outside the 2021 display's planet rings.
