@@ -33,6 +33,34 @@ import Mechanism
         #expect(line("exeligmos", in: text)?.hasPrefix("exeligmos: sector 1 of 3, add 0 hours; ") == true)
     }
 
+    /// At the epoch the pointer is in cell 1, which has no glyph; the next is cell 2's lunar Α1,
+    /// a month later. At the synchronizing lunar eclipse, 207 BC February 16, the pointer is in
+    /// cell 184 of the cycle before, whose glyph predicts both kinds [F2014].
+    @Test func theReadoutNamesThisCellsGlyphAndTheNext() throws {
+        let epoch = Readout.text(at: try #require(CalendarDate("-204-05-12T13:21")).moment)
+        #expect(line("saros glyph", in: epoch) == "saros glyph: none")
+        let next = try #require(line("next saros glyph", in: epoch))
+        #expect(next.hasPrefix("next saros glyph: Σ Α1 in cell 2: full moon -0204-06-1"), "\(next)")
+        let eclipse = Readout.text(at: try #require(CalendarDate("-207-02-16T19:14")).moment)
+        let glyph = try #require(line("saros glyph", in: eclipse))
+        #expect(glyph.hasPrefix("saros glyph: Σ Η Σ2 in cell 184: full moon -0207-02-16 "), "\(glyph)")
+        #expect(glyph.contains(", new moon -0207-03-0"), "\(glyph)")
+    }
+
+    /// Past cell 223 the next glyph is cell 2's, in the next Saros cycle: 223 months later.
+    @Test func theNextGlyphAfterTheLastCellIsInTheNextCycle() {
+        let lastCell = EclipseGlyphs.fullMoon(inCell: 223, cycle: 0)
+        #expect(Readout.nextGlyph(after: 223, at: lastCell) == Readout.glyphLine(EclipseGlyphs.all[0], cycle: 1))
+    }
+
+    /// `--glyphs` lists all 51, each with its dates in the cycle running at the date.
+    @Test func glyphsListsEveryGlyphWithItsDates() throws {
+        let lines = Readout.glyphs(at: try #require(CalendarDate("-194-05-21")).moment).split(separator: "\n")
+        #expect(lines.count == 52)
+        #expect(lines[0].hasPrefix("saros cycle 0 from the epoch's (cell 1's full moon -0204-05-12 13:21:00 UT, 205 BC)"))
+        #expect(lines.contains { $0.hasPrefix("Σ Η Ζ2 in cell 125: full moon -0194-05-2") })
+    }
+
     /// A small negative correction keeps its sign, and a vanishing one reads +0.0000.
     @Test func correctionsKeepTheirSign() {
         #expect(Readout.signed(-6.54321) == "-6.5432")

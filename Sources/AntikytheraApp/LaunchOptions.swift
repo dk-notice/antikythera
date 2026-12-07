@@ -9,6 +9,9 @@ import Mechanism
 ///         draws one frame without a window and saves it
 ///     Antikythera --readout [--date <date>]
 ///         prints the moment and every dial's reading
+///     Antikythera --glyphs [--date <date>]
+///         lists every eclipse glyph on the Saros dial, with the dates it predicts in the Saros
+///         cycle running at the date
 ///     Antikythera --layout <file.svg> [--face back|front] [--date <date>]
 ///         writes a flat drawing of one face (the back without --face), pointers at the date
 ///         (`LayoutDrawing`, `FrontLayoutDrawing`)
@@ -23,6 +26,7 @@ struct LaunchOptions: Equatable {
         case window(controlPath: String?)
         case render(path: String, width: Int, height: Int)
         case readout
+        case glyphs
         case layout(path: String, face: OrbitCamera.View)
     }
 
@@ -36,6 +40,7 @@ struct LaunchOptions: Equatable {
         usage: Antikythera [--date <date>] [--view front|back] [--plates front,back|none] [--control [<socket path>]]
                Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates front,back|none] [--size <width>x<height>]
                Antikythera --readout [--date <date>]
+               Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
         dates are UT, Julian calendar before 1582-10-15: -204-05-12, 2026-12-06T18:30
         """
@@ -46,6 +51,7 @@ struct LaunchOptions: Equatable {
         var render: String?
         var size = AntikytheraApp.defaultSize
         var readout = false
+        var glyphs = false
         var layout: String?
         var face = OrbitCamera.View.back
         var control: String??
@@ -59,6 +65,8 @@ struct LaunchOptions: Equatable {
                 render = path
             case "--readout":
                 readout = true
+            case "--glyphs":
+                glyphs = true
             case "--layout":
                 guard let path = rest.popFirst(), !path.hasPrefix("--") else {
                     return .failure(CommandError("--layout needs a file name"))
@@ -106,26 +114,28 @@ struct LaunchOptions: Equatable {
         if render == nil && arguments.contains("--size") {
             return .failure(CommandError("--size is for --render only"))
         }
-        if readout && arguments.contains("--view") {
-            return .failure(CommandError("--readout has no view"))
+        if (readout || glyphs) && arguments.contains("--view") {
+            return .failure(CommandError("--readout and --glyphs have no view"))
         }
         if layout != nil && arguments.contains("--view") {
             return .failure(CommandError("--layout picks its face with --face, not --view"))
         }
-        if (readout || layout != nil) && arguments.contains("--plates") {
+        if (readout || glyphs || layout != nil) && arguments.contains("--plates") {
             return .failure(CommandError("--plates is for the window and --render"))
         }
         if layout == nil && arguments.contains("--face") {
             return .failure(CommandError("--face is for --layout only"))
         }
-        let actions = [render != nil, readout, layout != nil, control != nil].filter { $0 }.count
+        let actions = [render != nil, readout, glyphs, layout != nil, control != nil].filter { $0 }.count
         guard actions <= 1 else {
-            return .failure(CommandError("--render, --readout, --layout and --control can't be combined"))
+            return .failure(CommandError("--render, --readout, --glyphs, --layout and --control can't be combined"))
         }
         if let render {
             options.action = .render(path: render, width: size.width, height: size.height)
         } else if readout {
             options.action = .readout
+        } else if glyphs {
+            options.action = .glyphs
         } else if let layout {
             options.action = .layout(path: layout, face: face)
         } else {

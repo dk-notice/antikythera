@@ -30,6 +30,12 @@ import Testing
         #expect(parse("--layout front.svg --face front")?.action == .layout(path: "front.svg", face: .front))
     }
 
+    @Test func glyphsTakesADate() throws {
+        let options = try #require(parse("--glyphs --date -194-05-21"))
+        #expect(options.action == .glyphs)
+        #expect(options.date?.year == -194)
+    }
+
     @Test func platesAreHiddenUnlessListed() throws {
         #expect(try #require(parse("--render a.png")).plates == [])
         #expect(try #require(parse("--render a.png --plates front,back")).plates == [.front, .back])
@@ -44,7 +50,8 @@ import Testing
                      "--layout", "--layout a.svg --readout", "--layout a.svg --view front",
                      "--layout a.svg --face side", "--layout a.svg --face", "--readout --face front",
                      "--plates side", "--plates", "--plates front,side", "--plates front,", "--readout --plates back",
-                     "--layout a.svg --plates back"] {
+                     "--layout a.svg --plates back", "--glyphs --readout", "--glyphs --view back",
+                     "--glyphs --plates back"] {
             #expect(parse(line) == nil, "\(line)")
         }
     }

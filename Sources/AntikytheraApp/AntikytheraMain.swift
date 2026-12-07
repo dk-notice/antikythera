@@ -1,7 +1,7 @@
 import Foundation
 import Renderer
 
-/// Entry point: `--render`, `--readout` and `--layout` run without a window and exit; anything else opens
+/// Entry point: `--render`, `--readout`, `--glyphs` and `--layout` run without a window and exit; anything else opens
 /// the window (`LaunchOptions` lists the options).
 @main
 enum AntikytheraMain {
@@ -17,6 +17,8 @@ enum AntikytheraMain {
         switch options.action {
         case .readout:
             print(Readout.text(at: options.moment))
+        case .glyphs:
+            print(Readout.glyphs(at: options.moment))
         case .layout(let path, let face):
             let url = URL(fileURLWithPath: path)
             do {
