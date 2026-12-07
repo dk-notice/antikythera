@@ -9,7 +9,8 @@ Draws the front dial as the 2021 model has it, moving with the date:
 - **The calendar ring:** lies in a sink round the zodiac, engraved with the Egyptian year (365
   day marks, the twelve months' names, five added days). A peg under it sits in one of 365 holes
   drilled through the sink's floor. The ring steps back one hole every fourth year, or stays put
-  until `step-ring` in manual.
+  until `step-ring` in manual. With `--calendar-ring 354`, the ring has 354 marks and holes and a
+  lunar-day pointer reads it ([lunar-ring.md](lunar-ring.md)).
 - **The ring display** [F2021 Fig. 7]:
   - the narrow Date ring with its short Date pointer (the mean Sun), reaching over the zodiac to
     the calendar;
@@ -125,7 +126,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   - Γ at the top of the dial isn't mirrored and has its top facing out, and a word reads
     clockwise;
   - every name stays inside its scale's strip and fits its sector.
-- `ReferenceImageTests/front-quarter-year`, re-approved with the front dial (owner, 2026-12-06).
+- `ReferenceImageTests/front-quarter-year` (and `front-lunar-ring`, the same date with the 354
+  ring: [lunar-ring.md](lunar-ring.md)), re-approved with the front dial (owner, 2026-12-06).
   `ControlChannelTests/platesCommandShowsAndHidesThePlates` (both plates shown at first) and
   `LaunchOptionsTests` (`--render` takes `--leap-step` and `--moon-phase`; both plates by default).
 - Rendered and looked at:
@@ -159,7 +161,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - **Sizes chosen:** the display's rings and pointers float on nothing drawn; their depths and the
   spheres' places are chosen.
 - **The scales are even,** as in 2021: the uneven zodiac is a parked idea.
-- **The 354-hole lunar ring** is step 6c.
+- **The 354-day lunar ring** and its pointer: [lunar-ring.md](lunar-ring.md).
 
 ## Decisions
 

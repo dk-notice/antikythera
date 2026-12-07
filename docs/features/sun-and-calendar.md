@@ -20,6 +20,7 @@ $ .build/release/Antikythera --readout --date -204-05-12T13:21
 mean sun longitude: 46.5300°
 true sun longitude: 47.2765° (mean 46.5300°, eccentre +0.7465°; hypothetical)
 egyptian date: Pharmouthi 2 (the Date pointer 0.8780 through its day mark)
+calendar ring kind: 365 days, Egyptian civil (2021 model)
 calendar ring: Thoth 1 at 200.2981 day marks clockwise from 12; leap step automatic
 ```
 
@@ -149,7 +150,7 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
 
 ## Known limits
 
-- The 354-hole lunar ring is step 6c (`docs/plan.md`).
+- The 354-day lunar ring, a switch beside this one: [lunar-ring.md](lunar-ring.md).
 - The Egyptian day is taken from midnight UT. It began at dawn, and Alexandria is about 2 hours
   ahead of UT, so near the turn of a day the readout can name the day before or after.
 - The window can't yet switch between automatic and manual (step 8). Start it with

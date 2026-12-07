@@ -28,7 +28,8 @@ month, the Saros cell, the Callippic period, the Games dial's year and festivals
 hours, and the Saros cell's eclipse glyph), the Moon's longitude and phase, with the pin-and-slot's lunar anomaly
 (the phase by the 2021 gearing or Carman & Di Cocco's, `--moon-phase`), the mean and true Sun,
 and the Egyptian date on the calendar ring, which steps back a day every fourth year by itself or
-by hand (`--leap-step manual`); the Sun and Moon checked against NASA JPL's ephemeris; and the layout
+by hand (`--leap-step manual`), or, as a switch (`--calendar-ring 354`), Budiselic et al.'s 354-day
+lunar ring read by their hypothetical lunar-day pointer; the Sun and Moon checked against NASA JPL's ephemeris; and the layout
 of both faces as flat drawings, `--layout`: on the back every arbor, the spirals and small dials
 and the pointers at a date; on the front the dial's rings and zodiac, the pillars and plates, and
 the Date pointer at a date. The plan is in [docs/plan.md](docs/plan.md).
@@ -68,7 +69,7 @@ scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from 
 
 Drag to orbit, scroll or pinch to zoom. View → Plates shows or hides the front and back plates
 (both are shown at first). Settings for the readout and the picture:
-`--pointer-reset`, `--leap-step` and `--moon-phase` ([commands](docs/features/window-and-commands.md)). Dates are UT, on the Julian calendar before
+`--pointer-reset`, `--leap-step`, `--moon-phase` and `--calendar-ring` ([commands](docs/features/window-and-commands.md)). Dates are UT, on the Julian calendar before
 15 October 1582; years are astronomical (205 BC is −204). Details:
 [Window, render and commands](docs/features/window-and-commands.md),
 [Dates and time](docs/features/dates-and-time.md).
