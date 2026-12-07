@@ -73,7 +73,7 @@ public enum FrontGearAngles {
     }
 
     /// A point's direction from the center, degrees clockwise from 12, 0 ..< 360.
-    static func direction(of p: PlanePoint) -> Double {
+    public static func direction(of p: PlanePoint) -> Double {
         let d = atan2(p.x, p.y) * 180 / .pi
         return d < 0 ? d + 360 : d
     }

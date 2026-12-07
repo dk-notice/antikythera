@@ -53,14 +53,29 @@ import Renderer
         #expect(lifts.dragonHand == 0 && lifts.sunAndMoon == 0)
     }
 
-    /// The Dragon Hand and the eclipse-limit triangles are drawn only when the hand is fitted: two
-    /// more parts, the hand with the pointers and the triangles with the plate.
+    /// The Dragon Hand and the eclipse-limit triangles are drawn only when the hand is fitted: the
+    /// hand and the nodes' tube that carries it with the pointers, the triangles with the plate.
     @Test func handAndTrianglesOnlyWhenFitted() throws {
         let dial = try FrontDial(renderer: try FrameRenderer())
         let moment = try #require(CalendarDate("-204-12-20T00:54")).moment
         var fitted = ReconstructionOptions.standard
         fitted.dragonHand = true
-        #expect(dial.items(at: moment, options: fitted).count == dial.items(at: moment, options: .standard).count + 1)
+        #expect(dial.items(at: moment, options: fitted).count == dial.items(at: moment, options: .standard).count + 2)
         #expect(dial.plateItems(at: moment, options: fitted).count == dial.plateItems(at: moment, options: .standard).count + 1)
+    }
+
+    /// b0 sits under the Moon pointer, meshing q1, and clears the parts on the central axis below
+    /// it, the lunar-day pointer's hub and the Dragon Hand's, with either fitted.
+    @Test(arguments: [(false, false), (true, false), (false, true), (true, true)])
+    func b0ClearsTheHubsBelowIt(_ fitted: (lunarDay: Bool, dragonHand: Bool)) {
+        let lifts = FrontDial.lifts(lunarDay: fitted.lunarDay, dragonHand: fitted.dragonHand)
+        let b0Bottom = FrontDial.b0Middle + lifts.sunAndMoon - FrontGearing.gear("b0").spec.thickness / 2
+        var below = FrontDial.dateMiddle + FrontDialLayout.datePointer.thickness / 2
+        if fitted.lunarDay { below = FrontDial.lunarDayMiddle + FrontDialLayout.lunarDayPointer.thickness / 2 }
+        if fitted.dragonHand { below = FrontDial.dragonMiddle + lifts.dragonHand + FrontDialLayout.dragonHand.thickness / 2 }
+        #expect(b0Bottom - below > FrontDial.gap - 1e-9, "b0 \(b0Bottom - below) mm above the hub below it")
+        // b0's top stays under the Moon pointer's hub.
+        let b0Top = FrontDial.b0Middle + FrontGearing.gear("b0").spec.thickness / 2
+        #expect(b0Top < FrontDial.moonMiddle - FrontDialLayout.moonPointer.thickness / 2)
     }
 }
