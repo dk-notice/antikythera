@@ -120,6 +120,8 @@ import Testing
         #expect(try date("0-12-15").adding(months: 1) == date("1-01-15"))
         #expect(try date("1-01-15").adding(months: -1) == date("0-12-15"))
         #expect(try date("2026-01-31").adding(months: 1) == date("2026-02-28"))
+        #expect(try date("2024-01-31").adding(months: 1) == date("2024-02-29"))   // Gregorian leap year
+        #expect(try date("1900-01-31").adding(months: 1) == date("1900-02-28"))   // Gregorian: not leap
         #expect(try date("-204-01-31").adding(months: 1) == date("-204-02-29"))   // Julian leap year
         #expect(try date("1500-02-29").adding(months: 12) == date("1501-02-28"))
         #expect(try date("1582-09-10").adding(months: 1) == date("1582-10-15"))  // the 10th never happened

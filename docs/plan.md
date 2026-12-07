@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–7e done; step 8 is next.
+**Status:** Part 1 (steps 1–9); steps 0–8a done; step 8b is next.
 
 ## Finished steps
 
@@ -30,6 +30,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 7c | The gearing from b1 to the Strap in 3D: the pillars and the Strap (now 11° anticlockwise of Spokes B and D, as F2021-SI Fig. S21 draws it), the mean Sun's bar on Spoke D's block, the Dragon Hand's train when fitted, Mercury's and Venus's trains with their disks, pins and slotted followers, Fragment D's r1, disk and D-plate, b0 and the crown gear q1 turning the phase sphere; each gear turning from its teeth, the followers agreeing with the rings; the lunar-day pointer's train not drawn (owner, 2026-12-07) |
 | 7d | The Circular Plate in 3D on the long pillars, hidden with the plates setting (`--plates … circular`); the fixed 56 on its sub-plate, the 52 and the true Sun's 56 in front of the plate (module 0.5 and places measured on F2021 Fig. 6a, the 56 on Spoke D's line), the true Sun's crank, pin (Hipparchos' 1/24) and follower behind it, agreeing with the true Sun's pointer; the nested output tubes to their rings in place of one bundle, the Date tube outermost |
 | 7e | Mars's, Jupiter's and Saturn's gearing in 3D: the 64 in front of the Circular Plate; behind it each planet's third gear, idler and pin gear, the slot gear on Spokes C, B and A and the equal output gear at the center, on stepped studs; modules 0.38 to 0.50 and the layer order chosen so everything fits; each output gear agreeing with its ring; their tubes to the rings |
+| 8a | The window's control bar: Front and Back, a day, month or year back and forward, a date field taking `205 BC May 12 13:21` or `-204-05-12T13:21`, Now, run backwards, stop and run forwards from an hour to a year a second, worked out from the run's start; keys ←/→, ⇧←/⇧→, space; commands `step`, `now`, `run`, `stop` and `--run` |
 
 ## Batch-end checks
 
@@ -324,7 +325,7 @@ May 12`) and the time in UT; back and forward a day, a month or a year; Now; pla
 speed from an hour to a year a second, forwards or backwards, the moment computed from the start
 and the time elapsed, never added up frame by frame; Front and Back. Keys: ←/→ a day, ⇧←/→ a
 month, space play or pause. Commands `step`, `run`, `stop`, `now`. Tested through the control
-channel; the bar checked with one read-only screenshot (owner, 2026-12-07).
+channel; the bar checked with a read-only screenshot (owner, 2026-12-07).
 
 #### 8b — Settings panel
 

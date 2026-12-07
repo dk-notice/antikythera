@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-07 (step 7e done: the superior planets' gearing drawn; step 8, using it, is next)
+Updated: 2026-12-07 (step 8a done: the control bar, date and running; step 8b, the Settings panel, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,8 +21,9 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–7e are done;
-  step 8 (using it: date picker, crank, views, Settings panel) is next: start it with `/next-step`.
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–8a are done;
+  step 8 is split into 8a–8d (owner, 2026-12-07): 8b (Settings panel) is next, then 8c (the
+  crank, a1 drawn) and 8d (Re-anchor): start it with `/next-step`.
 - What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
   round on e3 with the pin in k2's slot; the back plate with its spirals, scales, small dials,
   glyphs and five pointers; the front dial ([front-dial.md](docs/features/front-dial.md)): the
@@ -38,7 +39,11 @@ Keeping it short without losing anything:
   trains (the shared 64, pin gears, slot gears, output gears on stepped studs), and the nested
   output tubes to the rings ([circular-plate.md](docs/features/circular-plate.md)); the front, back and Circular Plates
   shown by default (`--plates`, `plates`, View → Plates).
-  In a window, from `--render` and over the control channel. In `--readout`: every back
+  In a window, from `--render` and over the control channel. The window's control bar
+  ([window-and-commands.md](docs/features/window-and-commands.md)): Front/Back, a day, month or
+  year either way, a typed date (`205 BC May 12 13:21` too), Now, running forwards or backwards
+  from an hour to a year a second; keys ←/→, ⇧←/⇧→, space; commands `step`, `now`, `run`,
+  `stop`, `--run`. In `--readout`: every back
   dial, the Moon's train, the glyphs, the Moon's longitude and phase, the mean and true Sun, the Egyptian date,
   the lunar ring's reading, the five planets' longitudes and synodic angles, the Dragon Hand
   ([planets.md](docs/features/planets.md)). Settings: `--pointer-reset`, `--leap-step`,
@@ -53,7 +58,8 @@ Keeping it short without losing anything:
   the window holds it in `Viewer.options`) has the pointer reset, the leap step (which also sets
   the lunar ring by hand), the Moon phase gearing, the calendar ring, the planet calibration and
   the Dragon Hand.
-- For step 8: the crank's gear a1 (in no step yet; settle in the proposal, `docs/plan.md`).
+- For step 8c: whether the crank turns by an on-screen knob (proposed) or by grabbing the 3D
+  handle; for 8d, what "right" is computed from (`docs/plan.md`, 8c and 8d).
 - Every paper the plan uses is in `reference/papers/` (`ASSETS.md`), except CDC2016 (open access,
   read online) and two books, the Almagest and Meeus's *Astronomical Algorithms* [M1998]; none is
   still wanted.
@@ -121,6 +127,9 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
+- Agreed with the step-8a proposal (owner, 2026-12-07): step 8 split into 8a (date and running),
+  8b (Settings panel), 8c (the crank) and 8d (Re-anchor, its proposal first settling where "right"
+  comes from); one read-only screenshot to check the bar (a second was taken after a fix).
 - Agreed with the step-7e proposal (owner, 2026-12-07): the superior planets' gearing as planned,
   the slot gears on b1's spokes. Chosen in the step, not by the owner: modules 0.38–0.50 (the
   proposal said 0.5, which doesn't fit) and the one layer order of fourteen that fits
@@ -179,6 +188,8 @@ Only what a step in any area must respect, one line each, with who decided and w
 ### Rules a step in any area can break
 
 - Module boundaries and "Mechanism never reads the clock": `ArchitectureTests`.
+- A run's moment is worked out from its start by `Running.moment(at:)`, rounded to the
+  millisecond, never added up per frame (`RunningTests`, `ControlChannelTests/stepsRunsAndStops`).
 - Every window action is a `ControlCommand` run by `Viewer.perform` (dragging and zooming send
   `camera`); a new control goes the same way, so the control channel can check it
   (`ControlChannelTests`).
@@ -264,9 +275,9 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
   the sub-plate has nothing fixed holding it
   ([circular-plate.md](docs/features/circular-plate.md)); no inscriptions beyond the glyphs and the front scales'
   names (Part 2); the Parapegma Plates are plain slabs. The pin and
-  slot are faint at the window's normal size. The window's date changes only through the control
-  channel until step 8, and the settings switch only by command line or control channel until
-  step 8's Settings panel.
+  slot are faint at the window's normal size. The settings switch only by command line or control
+  channel until step 8b's Settings panel. `--date` takes only the plain form
+  ([window-and-commands.md](docs/features/window-and-commands.md), Known limits).
 - The Egyptian day is counted from midnight UT, not dawn at Alexandria
   ([sun-and-calendar.md](docs/features/sun-and-calendar.md)).
 
