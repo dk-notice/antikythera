@@ -100,7 +100,8 @@ public enum FrontGearing {
     /// spokes. Each pin must also stand inside its gear's root circle, which needs Jupiter's 43 and
     /// Saturn's 68 at 0.39 and 0.43 or more. Mars's 38 and Jupiter's slot gear share a layer beside
     /// the 64, which keeps those two small; the others are rounded up to what still leaves every
-    /// part at least 0.4 mm clear (`CircularPlateLayoutTests`): 0.38 to 0.50, against 0.42 to 0.58
+    /// part at least 0.4 mm clear (found by a search, step 7e; `CircularPlateLayoutTests` checks nothing
+    /// touches): 0.38 to 0.50, against 0.42 to 0.58
     /// for the surviving gears [F2021-SI Table S8].
     static let superiorModules: [Planet.Name: (train: Double, output: Double)] = [
         .mars: (0.38, 0.50), .jupiter: (0.48, 0.40), .saturn: (0.48, 0.48),

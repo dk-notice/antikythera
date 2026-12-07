@@ -124,8 +124,8 @@ public enum CircularPlateLayout {
     /// The layer of a planet's slot and output gears, and of its third gear, idler and pin gear.
     /// The output tubes nest in the order of the rings, so the output gears go back to front from
     /// the true Sun's follower: Mars, Jupiter, Saturn. The pin gear is next to its slot gear, and
-    /// Mars's must be in front of it (`studHubRadius`). Of the fourteen ways that leave, this one
-    /// lets the largest gears fit (chosen, step 7e). Jupiter's and Saturn's pin gears share layer 4,
+    /// Mars's must be in front of it (`studHubRadius`). Of the fourteen ways that leave, this is the
+    /// only one in which the trains fit at all (chosen, step 7e). Jupiter's and Saturn's pin gears share layer 4,
     /// on opposite sides of the plate.
     public static func slotLayer(_ planet: Planet.Name) -> Int {
         switch planet {
