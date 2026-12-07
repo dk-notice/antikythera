@@ -10,13 +10,26 @@ public enum MainDrive {
         (moment.julianDay - Epoch.moment.julianDay) / daysPerTurn
     }
 
-    /// b1's angle at `moment`, in radians clockwise seen from the front, in 0 ..< 2π. Zero at the
-    /// epoch (chosen: not published, step 1; step 3b sets b1's angle against the zodiac). The
-    /// whole turns are taken off exactly first, so the angle is as precise in 500 BC as at the
-    /// epoch.
+    /// b1's turn at the epoch from where Fragment A shows it (spokes at 1, 4, 7 and 10 o'clock):
+    /// the Date pointer, fixed on b1 along Spoke A, points at the mean Sun on the zodiac, 46.53°
+    /// at the epoch [F2014-SI Table S5]. So the turn is the mean Sun's direction on the plate
+    /// less the pointer's on b1, 16.53° (`FrontLayout`, step 3b).
+    public static let turnsAtEpoch =
+        (FrontLayout.direction(ofLongitude: Epoch.meanSunLongitude) - FrontLayout.datePointerOnB1) / Fraction(360)
+
+    /// b1's angle at `moment`, in radians clockwise seen from the front, in 0 ..< 2π, from the
+    /// spokes' place in Fragment A (`GearSpec.b1`). The whole turns are taken off exactly first,
+    /// so the angle is as precise in 500 BC as at the epoch.
     public static func angle(at moment: Moment) -> Double {
-        let angle = turns(at: moment).fractionalPart.doubleValue * 2 * .pi
+        let angle = (turnsAtEpoch + turns(at: moment)).fractionalPart.doubleValue * 2 * .pi
         // A part of a turn within about 1e-16 of a whole one rounds up to it as a double.
         return angle < 2 * .pi ? angle : 0
+    }
+
+    /// Where the Date pointer points at `moment`: degrees clockwise from 12 seen from the front,
+    /// 0 ..< 360, exactly. It turns with b1, so this is b1's angle plus the pointer's place on it,
+    /// and it reads the mean Sun on the zodiac.
+    public static func datePointerDirection(at moment: Moment) -> Fraction {
+        ((turnsAtEpoch + turns(at: moment)) * Fraction(360) + FrontLayout.datePointerOnB1).modulo(Fraction(360))
     }
 }
