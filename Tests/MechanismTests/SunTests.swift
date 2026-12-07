@@ -31,7 +31,7 @@ import Testing
     }
 
     /// At FM1 the mean Sun is at 46.53° and the Sun is 18.97° short of its apogee, so the true Sun
-    /// is ahead of the mean by arctan of the eccentre's geometry, about 0.78°.
+    /// is ahead of the mean by the eccentre's correction, about 0.75°.
     @Test func atFM1TheTrueSunIsAheadOfTheMean() {
         let sun = Sun(at: Epoch.moment)
         #expect(sun.meanLongitude == Fraction(4653, 100))

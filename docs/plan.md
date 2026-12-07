@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–5c done; step 6 is next.
+**Status:** Part 1 (steps 1–9); steps 0–6a done; step 6b is next.
 
 ## Finished steps
 
@@ -22,6 +22,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 5a | Eclipse glyphs by the Eclipse Year Model: every Saros cell's lunar and solar predictions and index letters, F2014's table reproduced; the glyph lines in `--readout` and `--glyphs`; NASA's eclipse canon for 210–149 BC, matched by every glyph of the first cycle but cell 125's, as in F2014 |
 | 5b | The back dials in 3D: the back plate with both spirals cut through it as one slot, every cell line engraved, the three small dials, the five pointers with the spiral pointers' followers riding in the slot and reset automatically; the back plate shown by default |
 | 5c | The eclipse glyphs engraved in their Saros cells as Greek letters (Σ, Η, the index letter, the second alphabet barred), also in `--layout`; the reconstruction options value, its first field the spiral pointers' reset: automatic, or manual with the pointer stopped at its slot's end until `reset` (`--pointer-reset`, `--last-reset`, View → Reset Spiral Pointers) |
+| 6a | The mean and true Sun (the 2021 three-gear mechanism with Hipparchos' eccentre); the Egyptian date on the movable calendar ring, stepping back a day every fourth year, automatic or manual (`--leap-step`, `step-ring`); the Moon phase gearing as a setting, the 2021 differential or Carman & Di Cocco's pin-and-slot (`--moon-phase`, `--sun-distance`); JPL Horizons' Sun and Moon for 205–150 BC, matched two-sided against the mechanism's known errors |
 
 ## Batch-end checks
 
@@ -78,7 +79,7 @@ The lunar anomaly's pin-and-slot, the Moon's longitude and phase, and every back
 by name: Metonic year, month (by name) and cell, Callippic, Olympiad year and games, Saros cell,
 Exeligmos sector. The pin-and-slot's geometry is F2006's (axes 1.1 mm apart, pin 9.6 mm out); the
 Moon starts opposite the mean Sun at FM1, a full moon at apogee; the Moon's phase is the 2021
-two-gear one, Moon minus mean Sun (the Carman & Di Cocco setting waits for step 6) (owner,
+two-gear one, Moon minus mean Sun (the Carman & Di Cocco setting came in step 6a) (owner,
 2026-12-06). Tested: the Metonic calendar closes after 235 months with month IV repeated in the
 published years, and every month name surviving on the dial falls in its cell [J2020 Table 3].
 
@@ -181,7 +182,7 @@ Split into 6a and 6b (owner, 2026-12-06): one session each.
 
 The true Sun through the 2021 gearing on the Circular Plate (56 ~ 52 ~ 56 and a pin tracked by a
 follower), with Hipparchus's solar theory for the pin's offset (eccentricity 1/24, apogee at
-65.5° [F2014-SI Note S5]), which F2021 doesn't publish; labelled hypothetical. The movable
+65.5° [Almagest III.4; the apogee also F2014-SI Note S5]), which F2021 doesn't publish; labelled hypothetical. The movable
 calendar ring set so the Date pointer reads the Egyptian civil date, stepping back a day each
 leap year: automatically by default, or by a control (`--leap-step auto|manual`). Moon phase
 setting: the 2021 two-gear differential (default) or Carman & Di Cocco's pin-and-slot [CDC2016],

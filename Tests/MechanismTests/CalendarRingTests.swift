@@ -33,7 +33,7 @@ import Testing
             if off > Fraction(365, 2) { off = off - Fraction(365) }
             #expect(off >= Fraction(-1, 2) && off <= Fraction(1, 2))
             #expect(ring.stepsDue == 0)
-            jd = jd + Fraction(1093, 3)  // a third of a day off a whole year, so every time of day comes up
+            jd = jd + Fraction(1093, 3)  // a third of a day off a whole year: noon, 20h and 4h UT in turn
         }
     }
 

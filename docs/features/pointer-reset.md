@@ -12,8 +12,9 @@ whole pointer slid through its hub [ASCE2014 §2.1]. The app does it one of two 
 
 This is the first of the **reconstruction options**: one value holding every choice of
 reconstruction a user can switch (`ReconstructionOptions`), passed into Mechanism with the moment.
-Later steps add their switches to it (the leap-year step, the Moon phase gearing, the Dragon
-Hand…).
+Step 6a added the calendar ring's leap step ([sun-and-calendar.md](sun-and-calendar.md)) and the
+Moon phase gearing ([moon.md](moon.md)); later steps add theirs (the Dragon Hand, the planets'
+calibration…).
 
 ## How to use it
 
