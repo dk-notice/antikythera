@@ -39,7 +39,7 @@ line starting `error:` and exits 1. `capture` makes a relative file name absolut
 itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render`, `--view` with
 `--readout` or `--layout`) and unknown commands are refused rather than ignored: a bad option prints the usage
-and exits 2, a failed `--render` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
+and exits 2, a failed `--render` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
 says otherwise (1 to 16384 a side). Without `--date` the window opens at the moment it was
 started and stays there; it doesn't follow the clock.
 
@@ -73,7 +73,7 @@ positive pitch puts the camera below b1, looking up.
 - `Sources/AntikytheraApp/`: `AntikytheraMain.swift` (entry), `LaunchOptions.swift`,
   `AntikytheraApp.swift` (window, date label), `MechanismView.swift`, `Viewer.swift`,
   `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismScene.swift`,
-  `Readout.swift`
+  `Readout.swift`, `LayoutDrawing.swift` (`--layout`)
 - `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`, `Material.swift`,
   `Camera.swift`, `OffscreenImage.swift`, `RenderScene.swift`, `GPUMesh.swift`, and the studio
   light (`StudioEnvironment.swift`, `Environment.metal`, `EnvironmentMapping.h`, the `.hdr` file

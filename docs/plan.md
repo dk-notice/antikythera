@@ -84,18 +84,18 @@ marked measured (paper and figure, scaled by gears of known size) or chosen.
 
 #### 3a — The back face
 
-The position of every arbor behind b1 (the back dials' centers are arbors: the Metonic dial on
-axis n, the Saros dial on axis g), measured from [F2006], [F2008-SI] and the fragment images, with
-each meshing pair's center distance set by its pitch radii; the back spirals as ASCE2014 measured
-them (half circles from two centers, turns 7.34 mm apart [ASCE2014]), their start and cell
-spacing; the Callippic, Olympiad and Exeligmos dials' sizes and places; the back plate's outline.
-Which way each dial's start faces, and where the Games dial's dividers sit, tilted about 8°
-[F2008] (its named year changes there: step 2b counts quarters from straight down), checked
-against two conditions step 2a left: the Saros and Exeligmos pointers nearly parallel at the start
-of Metonic year 1, the Exeligmos zero at 1 o'clock [J2020 §5], and the fragments' setting about
-143 months later (Carman, cited in [J2020 §5]). Tested: every meshing pair's center distance fits
-its teeth; each dial's center is its arbor's axis; no two gears on one layer overlap and nothing
-leaves the plate; the Games year changes at the tilted dividers.
+Built (step 3a): the position of every arbor behind b1, from the axes IAM2016 §1.5 measures
+(b, n, g, m), o from [F2008-SI p.22; J2020 §2] and i from [F2008 Fig. 2], the rest following from
+each meshing pair's pitch radii plus a 0.25 mm allowance [F2021-SI p.25]; every back gear's spec
+and layer [F2021-SI Table S8; F2008-SI Fig. 14]; the back spirals as half circles from two centers
+with IAM2016's pitches (7.5 and 8.2 mm), the Metonic starting at the bottom and the Saros at the
+top [J2020 §2]; the Callippic, Olympiad and Exeligmos dials' sizes and places; the back plate's
+outline. The Games dial's dividers sit 7.5° past each quarter [J2020 §2], and its named year
+changes there. Checked against the two conditions step 2a left: the Saros and Exeligmos pointers
+nearly parallel at the start of Metonic year 1 [J2020 §5], and the fragments' setting on
+22 February 193 BC [C2017]. Tested: every meshing pair's center distance fits its teeth; each
+dial's center is its arbor's axis; no two gears in one layer overlap, shafts pass clear, and
+nothing leaves the plate; the Games year changes at the tilted dividers.
 
 #### 3b — The front face
 

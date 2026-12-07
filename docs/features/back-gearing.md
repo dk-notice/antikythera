@@ -97,7 +97,7 @@ own ranges, so nothing went to the owner.
 | Metonic year 1 begins with the month of the conjunction of 205 BC August 23, "or one or two days later" | [I2017 via J2020 §5] | Metonic cell 1 starts where Saros cell 5 does | Met: cell 1 starts August 25, 11:15 UT, about 1.6 days after that conjunction (about 21:00 UT on the 23rd, estimated from the May 27 new moon [F2014-SI Table S6] plus three mean months). Not exact: the dials run on mean months |
 | Metonic and Olympiad pointers straight down at the start of Metonic year 1 (a hypothesis) | [F2008-SI p.21; J2020 §5] | both 0 then | Met exactly |
 | Callippic pointer down at the same moment (a suggestion) | [J2020 §5] | Callippic 0 then | Met exactly; the dial is hypothetical |
-| Games-dial year 1 is the Corinthian year 205/204 BC, since the Olympic games of 204 BC fell at its end | [J2020 §5] | Olympiad year 1 starts with Metonic year 1 | Met (step 2b names the years) |
+| Games-dial year 1 is the Corinthian year 205/204 BC, since the Olympic games of 204 BC fell at its end | [J2020 §5] | Olympiad pointer straight down when Metonic year 1 starts | Met: the pointer is down then; its year 1 begins about 30 days later, at the tilted divider (step 3a, [layout.md](layout.md)) |
 
 Two conditions on where the pointers stand on the plate were checked with the layout in step 3a
 ([layout.md](layout.md)): the Saros and Exeligmos pointers nearly parallel at the start of Metonic

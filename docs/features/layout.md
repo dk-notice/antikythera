@@ -36,7 +36,7 @@ browser or any image viewer. The numbers themselves are in `BackLayout` and `Bac
 and the dial angles are seen from the back, where left and right swap. A dial angle is degrees
 clockwise from 12 o'clock seen from the back.
 
-**Axes.** No paper gives the back arbors' positions as numbers. Five are measured; the rest
+**Axes.** No paper gives the back arbors' positions as numbers. Six are measured (b is the origin); the rest
 follow from the gears joining them, since two meshing gears stand their two pitch radii apart
 plus a 0.25 mm allowance (triangular teeth bind when meshed tight: the 2021 authors size their
 node train 0.25 mm loose [F2021-SI p.25]). Where two points would fit, the one Fragment A shows
@@ -52,7 +52,7 @@ or the one that keeps gears apart is taken.
 | callippic | 24.4, 65 | chosen: mirrors o ([J2020 §2] "perhaps symmetrically situated"); hypothetical |
 | e | −15.57, −9.33 | chosen: meets b3 ~ e1 and m3 ~ e3; down and to the right seen from the back, as e3 is in Fragment A [FJ2012 Fig. 1] |
 | l | 18.97, 14.94 | chosen: meets b2 ~ l1 and l2 ~ m1, on the side away from c and d |
-| c | 12.67, −21.95 | chosen: meets b2 ~ c1 at 5 o'clock from the front, the middle of the directions (135° to 175°) that keep its gears and d's at least 7 mm from all others in their layers |
+| c | 12.67, −21.95 | chosen: meets b2 ~ c1 at 5 o'clock from the front, near the middle of the directions (about 131° to 179°) that keep its gears and d's at least 7 mm from all others in their layers |
 | d | 10.48, −38.16 | chosen: meets c2 ~ d1 and d2 ~ e2, away from b |
 | f | 15.58, −64.03 | chosen: meets e4 ~ f1 and f2 ~ g1, clear of h and i |
 | i | −25.3, −71.9 | measured: 26.4 mm from g, up and right seen from the back [F2008 Fig. 2], just inside the Saros spiral's 3 o'clock [J2020 §2] |
@@ -141,7 +141,7 @@ taken the same at the top [IAM2016 §1.5 (8)]): 314.5 mm tall, from y = −164.5
 - The drawings above were looked at against F2008's Fig. 2: the Games dial right of n and the
   Callippic left, the Exeligmos dial up and right of g, the Saros spiral starting at the top
   (one-off, step 3a).
-- Carman's date read out: Metonic cell 143, 0.14 through (day 4 of the month; Carman reads day 6),
+- Carman's date read out: Metonic cell 143, 0.14 through (4.15 days into the month, its 5th day; Carman reads day 6),
   Exeligmos 0.218 of a turn, 78.6° past zero against the blank sector's middle at 60° (one-off,
   step 3a).
 - Planted faults: c at 100° instead of 150° failed `noTwoGearsInOneLayerOverlap`; the Games tilt
@@ -166,9 +166,9 @@ taken the same at the top [IAM2016 §1.5 (8)]): 314.5 mm tall, from y = −164.5
 
 ## Decisions
 
-- Arbor positions follow from five measured axes and the meshes, with a 0.25 mm allowance on every
+- Arbor positions follow from six measured axes and the meshes, with a 0.25 mm allowance on every
   mesh [F2021-SI p.25]; sides chosen as in the table above (step 3a).
-- c's free direction is 150° from the front, the middle of the clear range 135° to 175° (step 3a).
+- c's free direction is 150° from the front, near the middle of the clear range, about 131° to 179° (step 3a).
 - Saros starts at the top, as J2020 §2 and IAM2016's radii (left half larger) require, not at the
   bottom as F2006 had it (step 3a).
 - Both spirals' outer half circles are 72.25 mm, inside IAM2016's ranges, so the slots end at one

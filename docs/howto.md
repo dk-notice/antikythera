@@ -9,6 +9,7 @@ swift build -c release                         # an optimized build
 .build/release/Antikythera                     # the window
 .build/release/Antikythera --render out.png --date -204-05-12 --view back --size 640x400
 .build/release/Antikythera --readout --date -204-05-12
+.build/release/Antikythera --layout back.svg --date -204-08-25   # the back face's layout drawing
 .build/release/Antikythera --control           # the window, listening for scripts/control.sh
 scripts/make-app.sh                            # build/Antikythera.app, for open or Finder
 ```

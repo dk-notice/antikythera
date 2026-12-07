@@ -32,9 +32,10 @@ public enum Provenance: Sendable, Equatable {
 /// Where every arbor behind b1 stands, which layer each gear turns in, which gears mesh, and the
 /// back plate's outline. Built in step 3a (docs/features/layout.md); step 4 draws the gears here.
 ///
-/// No paper gives the back arbors' positions as numbers. Three axes are measured: b (b1's
+/// No paper gives the back arbors' positions as numbers. Six axes are measured: b (b1's
 /// center), n (the Metonic dial's) 65 mm above it and g (the Saros dial's) 79.5 mm below it, all
-/// on one vertical line [IAM2016 §1.5]. Every other axis follows from the gears that join it to
+/// on one vertical line, and m on it 47 mm from b [IAM2016 §1.5]; o beside n [J2020 §2; F2008-SI
+/// p.22]; and i beside g [F2008 Fig. 2]. Every other axis follows from the gears that join it to
 /// these: two meshing gears stand their two pitch radii apart, plus a small allowance, since
 /// triangular teeth bind when meshed tight [F2021-SI pp.23, 25]. Where two positions would fit,
 /// the choice is the one Fragment A shows, or else the one that keeps gears in the same layer
@@ -128,8 +129,8 @@ public enum BackLayout {
     /// l meets b2 ~ l1 and l2 ~ m1; on the right seen from the front, away from c and d, whose
     /// gears share l2's layer.
     static let l = meeting("l", b, centerDistance("b2", "l1"), m, centerDistance("l2", "m1"), left: false)
-    /// c is the one axis with a free direction: 150° (5 o'clock from the front) sits in the
-    /// middle of the directions, 135° to 175°, where its gears and d's keep at least 7 mm from
+    /// c is the one axis with a free direction: 150° (5 o'clock from the front) sits near the
+    /// middle of the directions, about 131° to 179°, where its gears and d's keep at least 7 mm from
     /// every other gear in their layers.
     static let c = b.moved(centerDistance("b2", "c1"), clockwiseFromTwelve: 150)  // chosen (step 3a)
     /// d meets c2 ~ d1 and d2 ~ e2: the point between c and e on the outside, away from b.
