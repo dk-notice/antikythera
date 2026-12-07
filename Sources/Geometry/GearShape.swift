@@ -19,13 +19,15 @@ public enum GearShape {
 
     /// A solid gear with a straight radial slot cut through it, along +y (tooth 0's direction,
     /// 12 o'clock unturned), from `slot.lowerBound` to `slot.upperBound` out from the axis and
-    /// `width` wide: k2, whose slot takes the pin on k1 (step 4b).
-    public static func mesh(for gear: GearSpec, slot: ClosedRange<Double>, width: Double) -> Mesh {
+    /// `width` wide: k2, whose slot takes the pin on k1 (step 4b), and the superior planets' slot
+    /// gears (step 7e). A `bore` cuts a round hole at the center for a hub the gear turns on.
+    public static func mesh(for gear: GearSpec, slot: ClosedRange<Double>, width: Double, bore: Double? = nil) -> Mesh {
         let half = width / 2
         // Clockwise, as a hole runs.
         let hole: [SIMD2<Double>] = [SIMD2(-half, slot.lowerBound), SIMD2(-half, slot.upperBound),
                                      SIMD2(half, slot.upperBound), SIMD2(half, slot.lowerBound)]
-        return Extrusion.mesh(of: Outline(outer: teeth(gear), holes: [hole]), thickness: gear.thickness)
+        let center = bore.map { [Array(Outline.circle(radius: $0, maxStep: maxArcStep).reversed())] } ?? []
+        return Extrusion.mesh(of: Outline(outer: teeth(gear), holes: [hole] + center), thickness: gear.thickness)
     }
 
     /// Unturned, tooth 0's tip points along +y (12 o'clock seen from the front); spokes and
@@ -130,6 +132,12 @@ public struct SpokeLayout: Sendable, Equatable {
         if gear.label == "fixed 56" {
             return SpokeLayout(rimInnerRadius: CircularPlateLayout.boreRadius, spokeWidth: 0, hubRadius: 0,
                                bearingDiameter: 0, count: 0)  // [F2021-SI p.50]; bore chosen (step 7d)
+        }
+        // A superior planet's output gear sits on its own tube, the tubes inside it passing
+        // through: a solid ring round its tube (step 7e).
+        for planet in FrontGearing.superiorPlanets where gear.label == FrontGearing.superiorTrain(planet).output {
+            return SpokeLayout(rimInnerRadius: CircularPlateLayout.outputBore(planet), spokeWidth: 0, hubRadius: 0,
+                               bearingDiameter: 0, count: 0)  // chosen (step 7e)
         }
         guard gear.rootRadius >= 12 else { return nil }  // chosen (step 4a)
         // k1 carries the pin and k2 the slot, both within 11 mm of their axes, where spokes'

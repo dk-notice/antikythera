@@ -158,10 +158,7 @@ public enum FrontGearAngles {
     /// teeth, so it turns back, relative to the plate, as far as the slot gear has turned forward
     /// since the epoch. Nil for every other gear.
     static func superiorUnevenAngle(of gear: String, at moment: Moment, options: ReconstructionOptions) -> Double? {
-        guard let planet = FrontGearing.superiorPlanets.first(where: {
-            let t = FrontGearing.superiorTrain($0)
-            return gear == t.slotGear || gear == t.output
-        }) else { return nil }
+        guard let planet = FrontGearing.unevenGears[gear] else { return nil }
         let t = FrontGearing.superiorTrain(planet)
         let slot = slotDirection(from: center(of: t.slotGear, at: moment), to: superiorPin(planet, at: moment, options: options))
         let b1 = b1Turns(at: moment).fractionalPart.doubleValue * 2 * .pi

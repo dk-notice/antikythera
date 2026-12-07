@@ -44,7 +44,9 @@ struct FrontGearTrains {
         gears = try FrontGearing.gears.filter { $0.group != .meanSun }.map { gear in
             let spec = gear.spec
             let shape = if let planet = slotGears[spec.label] {
-                GearShape.mesh(for: spec, slot: CircularPlateLayout.slot(planet), width: CircularPlateLayout.slotWidth)
+                // A slot gear on its stud's hub (Saturn's) has a bore for the hub.
+                GearShape.mesh(for: spec, slot: CircularPlateLayout.slot(planet), width: CircularPlateLayout.slotWidth,
+                               bore: CircularPlateLayout.pinGearIsOnHub(planet) ? nil : CircularPlateLayout.studHubRadius(planet))
             } else {
                 GearShape.mesh(for: spec, spokes: pinGears.contains(spec.label) ? nil : SpokeLayout.back(for: spec))
             }

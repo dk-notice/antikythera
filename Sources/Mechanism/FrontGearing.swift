@@ -124,6 +124,12 @@ public enum FrontGearing {
 
     public static let superiorPlanets: [Planet.Name] = [.mars, .jupiter, .saturn]
 
+    /// Which superior planet's slot or output gear a label is, looked up once rather than each
+    /// time a gear's angle is asked for.
+    static let unevenGears: [String: Planet.Name] = Dictionary(uniqueKeysWithValues: superiorPlanets.flatMap { planet in
+        [(superiorTrain(planet).slotGear, planet), (superiorTrain(planet).output, planet)]
+    })
+
     /// The specs of one superior planet's gears behind the plate, from `Planet.Train`'s teeth.
     static func superiorSpecs(_ planet: Planet.Name) -> [GearSpec] {
         let train = Planet.Train.of(planet), labels = superiorTrain(planet), m = superiorModules[planet]!

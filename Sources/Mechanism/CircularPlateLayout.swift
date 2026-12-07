@@ -195,7 +195,6 @@ public enum CircularPlateLayout {
         return frontLayerMiddle
     }
 
-    static func layerTop(_ n: Int) -> Double { layerMiddle(n) + layerThickness / 2 }
     static func layerBottom(_ n: Int) -> Double { layerMiddle(n) - layerThickness / 2 }
 
     /// The arbors through the plate and behind it: the 52's and the 64's, from the front layer back
@@ -283,6 +282,16 @@ public enum CircularPlateLayout {
         case .jupiter: layerMiddle(slotLayer(.jupiter))
         case .saturn: layerMiddle(slotLayer(.saturn))
         case .date: plateFront
+        }
+    }
+
+    /// A superior planet's output gear is fixed on its tube: its bore is the tube's outside.
+    public static func outputBore(_ planet: Planet.Name) -> Double {
+        switch planet {
+        case .mars: tubeRadius(.mars)
+        case .jupiter: tubeRadius(.jupiter)
+        case .saturn: tubeRadius(.saturn)
+        case .mercury, .venus: preconditionFailure("CircularPlateLayout: \(planet) has no output gear")
         }
     }
 
