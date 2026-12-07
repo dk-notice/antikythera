@@ -234,7 +234,7 @@ follow the hole setting; this is that. Agreed with the proposal (owner, 2026-12-
 
 The Strap, the Circular Plate, the pillars and the 2021 trains for Mercury, Venus, Mars, Jupiter
 and Saturn, with their rings and colored stone markers; the Dragon Hand (off by default); all
-labelled hypothetical. Split into 7a, 7b and 7c (owner, 2026-12-07): one session each. Settled
+labelled hypothetical. Split into 7a, 7b and 7c (owner, 2026-12-07), 7c later into 7c and 7d (owner, 2026-12-07): one session each. Settled
 with the proposal (owner, 2026-12-07):
 - **Mercury keeps the 2021 relation, 1513 synodic cycles in 480 years.** Mercury's lines of the
   Front Cover text are lost [F2021]; V2026-FCI's 145 in 46 is its reconstruction of them, in a
@@ -269,14 +269,28 @@ Agreed with the proposal (owner, 2026-12-07): the pointers raised to clear the s
 reference pictures re-approved); the planet rings' synodic scale marks and index letters [F2021
 Fig. 7] not drawn now, planned for Part 2's inscriptions batch with the Parapegma letters.
 
-#### 7c — The front gearing drawn
+#### 7c — The gearing from b1 to the Strap drawn
 
-The pillars, the Strap and the Circular Plate in 3D, with every front gear: the mean Sun's bar and
-tube with b0, the Moon phase gear q1, the Dragon Hand's, Mercury's and Venus's trains between b1
-and the Strap, the true Sun's, Mars's, Jupiter's and Saturn's on the Circular Plate, and the
-output tubes. The 354 ring's lunar-day pointer train (20, 95, 14, 96, 52, 52 on a platform on
-b1's lug [BTDR2020 part 2]), drawn with them. The Pitfalls in `docs/research.md` cover Mercury's
-last gear (20, not 24) and the front gears' modules. May split again in its proposal.
+Split from the front gearing (owner, 2026-12-07): 7c is what rides on b1's face, 7d the Circular
+Plate. In 3D: the long and short pillars and the Strap; the mean Sun's bar on Spoke D's block and
+its tube out to b0, which turns q1 at the Moon pointer [F2021-SI §6.2.6] (with the 2021 phase
+gearing; with Carman & Di Cocco's setting they are hidden, their four-gear device parked in
+`docs/ideas.md`); the Dragon Hand's train (49, 62 + 64 in Spoke B's bearing, 48), drawn when the
+hand is fitted; Mercury's (51, 72 + 89 on Spoke A, 40, 20 on the Strap, pin and follower) and
+Venus's (51, 44 + 34 in Spoke C's bearing, 26, 63 on the D-plate, pin and follower); the 354
+ring's lunar-day pointer train (20, 95, 14, 96, 52, 52 on a platform on b1's lug [BTDR2020
+part 2]), drawn with that ring. Every gear's angle from its teeth as exact fractions, in
+Mechanism. Tested: teeth never cross, nothing hits a pillar, the Strap or another layer, all
+fits between b1 and the Strap; each follower, worked out from its pin, points where its planet's
+ring does. The Pitfalls in `docs/research.md` cover Mercury's last gear (20, not 24) and the
+front gears' modules.
+
+#### 7d — The Circular Plate's gearing drawn
+
+The Circular Plate on the long pillars, the fixed 56 on its sub-plate, the true Sun's train (56,
+52, 56 with pin and follower), Mars's, Jupiter's and Saturn's seven-gear trains with their
+pin-and-slot devices, all on the plate [F2021-SI §6.3, Fig. S23], and the nested output tubes.
+Tested as 7c's, each pin-and-slot's output agreeing with its planet's ring.
 
 ### 8 — Using it
 
