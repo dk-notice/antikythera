@@ -91,7 +91,7 @@ import Testing
     static func parts(at moment: Moment) -> [Part] {
         let origin = PlanePoint(x: 0, y: 0)
         let b1 = MainDrive.angle(at: moment) * 180 / .pi
-        var parts: [Part] = FrontGearing.gears.filter { $0.group != .meanSun }.map { gear in
+        var parts: [Part] = FrontGearing.gears.filter { $0.group != .meanSun && !$0.group.isOnCircularPlate }.map { gear in
             let label = gear.spec.label
             let c = FrontGearLayout.center(of: label)
             return Part(name: label, footprint: .circle(c, gear.spec.tipRadius),

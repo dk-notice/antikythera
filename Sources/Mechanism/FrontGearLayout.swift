@@ -65,7 +65,8 @@ public enum FrontGearLayout {
         case "venus 26": venusIdler
         case "r1": venusPinGear
         case "nodes 62", "nodes 64": nodesArbor
-        default: preconditionFailure("FrontGearLayout: no axis for \(gear)")
+        default:
+            if let p = CircularPlateLayout.center(of: gear) { p } else { preconditionFailure("FrontGearLayout: no axis for \(gear)") }
         }
     }
 
@@ -133,7 +134,11 @@ public enum FrontGearLayout {
         return stackBottom + layerGap * Double(layer.rawValue + 1) + below + layer.thickness / 2
     }
 
-    public static func middle(ofGear gear: String) -> Double { middle(of: layer(of: gear)) }
+    /// A gear's middle plane: its layer's between b1 and the Strap, or the Circular Plate's front
+    /// layer.
+    public static func middle(ofGear gear: String) -> Double {
+        FrontGearing.gear(gear).group.isOnCircularPlate ? CircularPlateLayout.frontLayerMiddle : middle(of: layer(of: gear))
+    }
 
     /// The arbors off the center, each with the depths it spans: the planets' and the nodes' first
     /// arbors stand on b1, in Spoke B's and C's bearings and on Spoke A's flat [F2021-SI Fig. S12],

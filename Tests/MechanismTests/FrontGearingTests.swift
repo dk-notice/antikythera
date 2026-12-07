@@ -27,7 +27,7 @@ import Testing
     /// A fixed gear stands still at every date.
     @Test func fixedGearsDontTurn() {
         for moment in Self.moments {
-            for label in ["51", "nodes 49"] {
+            for label in FrontGearing.fixedGears {
                 let a = FrontGearAngles.angle(of: label, at: moment)
                 #expect(min(a, 2 * .pi - a) < 1e-9, "\(label)")
             }
@@ -61,5 +61,27 @@ import Testing
         }
         let spread = offsets.map { min(abs($0 - offsets[0]), 360 - abs($0 - offsets[0])) }.max()!
         #expect(spread < 1e-6)
+    }
+
+    /// The true Sun's 56 keeps one direction in space all year, the period relation (1, 1)
+    /// [F2021-SI Fig. S23]: relative to the plate it turns back once a year, as `Sun` has it.
+    @Test func trueSunPinGearKeepsItsDirection() {
+        #expect(Fraction(1) + FrontGearing.gear("true sun 56").turnsOnB1 == Sun.pinGearTurnsPerYear)
+        let first = FrontGearAngles.angle(of: "true sun 56", at: Self.moments[0])
+        for moment in Self.moments {
+            let a = abs(FrontGearAngles.angle(of: "true sun 56", at: moment) - first)
+            #expect(min(a, 2 * .pi - a) < 1e-9)
+        }
+    }
+
+    /// The true Sun's follower, worked out from where its pin is, keeps the same angle to the
+    /// true Sun's pointer at every date: a wrong pin distance, side or apogee would make the
+    /// pointer wander by up to twice the 2.39° correction.
+    @Test func trueSunFollowerPointsWhereThePointerDoes() {
+        let offsets = Self.moments.map { moment in
+            FrontDials.degrees(FrontGearAngles.trueSunFollower(at: moment) - FrontDials(at: moment).sunPointer)
+        }
+        let spread = offsets.map { min(abs($0 - offsets[0]), 360 - abs($0 - offsets[0])) }.max()!
+        #expect(spread < 1e-6, "the true Sun's pointer wanders \(spread)° from its follower")
     }
 }

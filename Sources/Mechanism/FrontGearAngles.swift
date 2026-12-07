@@ -14,7 +14,7 @@ public enum FrontGearAngles {
         var angles = Dictionary(uniqueKeysWithValues: FrontGearing.gears.map { ($0.spec.label, 0.0) })
         // A fixed gear stands still while b1 has turned to its place at the epoch, so relative to
         // b1 it stands that far back.
-        for label in ["51", "nodes 49"] { angles[label] = -MainDrive.turnsAtEpoch.doubleValue * 2 * .pi }
+        for label in FrontGearing.fixedGears { angles[label] = -MainDrive.turnsAtEpoch.doubleValue * 2 * .pi }
         for (driver, driven) in FrontGearing.meshes {
             angles[driven] = BackGearAngles.meshingAngle(drivenTeeth: FrontGearing.gear(driven).spec.teeth,
                                                          driverTeeth: FrontGearing.gear(driver).spec.teeth,
@@ -70,6 +70,34 @@ public enum FrontGearAngles {
     /// (`FrontGearingTests`).
     public static func follower(_ planet: Planet.Name, at moment: Moment, options: ReconstructionOptions = .standard) -> Double {
         direction(of: pin(planet, at: moment, options: options))
+    }
+
+    // MARK: The true Sun's pin and follower
+
+    /// Where the true Sun's pin stands on its 56, radians clockwise from the gear's tooth 0. The 56
+    /// keeps one direction in space all year (`Sun.pinGearTurnsPerYear`), so the pin always points
+    /// the same way from the gear's axis: towards the apogee, turned as far as the gear's axis
+    /// stands from the Date pointer on b1. The gear's axis goes round with the mean Sun, so the pin
+    /// is the Sun on Hipparchos' eccentre, turned that same fixed angle, and so is the follower
+    /// that points at it (`Sun`; `FrontGearingTests`).
+    static let trueSunPinOnGear: Double = {
+        let axis = direction(of: center(of: "true sun 56", at: Epoch.moment))
+        let alongSpoke = axis - FrontDials(at: Epoch.moment).datePointer
+        let apogee = FrontLayout.direction(ofLongitude: Sun.apogee).doubleValue
+        return (apogee + alongSpoke) * .pi / 180 - angle(of: "true sun 56", at: Epoch.moment)
+    }()
+
+    /// The true Sun's pin at `moment`: on the crank of the 56's arbor, the eccentricity's distance
+    /// from the gear's axis (`CircularPlateLayout.trueSunPinDistance`).
+    public static func trueSunPin(at moment: Moment) -> PlanePoint {
+        let degrees = (angle(of: "true sun 56", at: moment) + trueSunPinOnGear) * 180 / .pi
+        return center(of: "true sun 56", at: moment).moved(CircularPlateLayout.trueSunPinDistance, clockwiseFromTwelve: degrees)
+    }
+
+    /// The true Sun's follower at `moment`, degrees clockwise from 12, 0 ..< 360: it pivots on the
+    /// center and points at the pin. Its tube turns the true Sun's ring and pointer.
+    public static func trueSunFollower(at moment: Moment) -> Double {
+        direction(of: trueSunPin(at: moment))
     }
 
     /// A point's direction from the center, degrees clockwise from 12, 0 ..< 360.

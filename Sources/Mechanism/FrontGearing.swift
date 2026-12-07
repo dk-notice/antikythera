@@ -1,8 +1,9 @@
-/// The gearing on b1's front face, between b1 and the Strap, as the 2021 model has it [F2021-SI
-/// §6.2.5–6.2.8, Fig. S21]: the mean Sun's bar and the gear b0 it carries to the Moon's phase
-/// device, the Dragon Hand's train, and Mercury's and Venus's. Every gear here but r1 (Venus's
-/// 63, which survives in Fragment D) and q1 (the phase device's crown gear, in Fragment C) is
-/// hypothetical. Built in step 7c (docs/features/front-gearing.md).
+/// The gearing on b1's front face, as the 2021 model has it: between b1 and the Strap [F2021-SI
+/// §6.2.5–6.2.8, Fig. S21] the mean Sun's bar and the gear b0 it carries to the Moon's phase
+/// device, the Dragon Hand's train, and Mercury's and Venus's (step 7c,
+/// docs/features/front-gearing.md); on the Circular Plate [F2021-SI §6.3, Fig. S23] the true Sun's
+/// (step 7d, docs/features/circular-plate.md). Every gear here but r1 (Venus's 63, which survives
+/// in Fragment D) and q1 (the phase device's crown gear, in Fragment C) is hypothetical.
 ///
 /// The trains ride on b1: each starts from a gear fixed at the center (51 for both planets, 49 for
 /// the nodes), and a gear carried round it by b1 turns on its own arbor against it. A gear's
@@ -19,6 +20,12 @@ public enum FrontGearing {
         case nodes
         /// Mercury's and Venus's trains, always drawn.
         case planets
+        /// The true Sun's train on the Circular Plate, with the fixed 56 at its center, always drawn.
+        case trueSun
+
+        /// Whether the gear turns on the Circular Plate, which the long pillars carry round with b1,
+        /// rather than between b1 and the Strap.
+        public var isOnCircularPlate: Bool { self == .trueSun }
     }
 
     /// One gear of the front gearing.
@@ -71,6 +78,14 @@ public enum FrontGearing {
     public static let q1 = GearSpec(label: "q1", teeth: 20, module: 2 * bevelPitch / 20, pitchRadius: bevelPitch,
                                     tipRadius: bevelPitch + 2 * bevelPitch / 20, rootRadius: bevelPitch - 2 * bevelPitch / 20,
                                     thickness: 0.8)  // teeth [F2021-SI Table S8]; sizes chosen (step 7c)
+    /// The Circular Plate's gears in front of it [F2021 Fig. 6a]: the fixed 56 at the center, riveted
+    /// to the sub-plate; the 52, shared by the true Sun and Saturn; the true Sun's 56. No module is
+    /// published: all three measure about 0.5 on F2021 Fig. 6a (tip radii 14.2, 12.8 and about
+    /// 14 mm on a 130 mm plate), the "standard module" [F2021-SI p.37].
+    static let fixed56 = GearSpec.hypothetical("fixed 56", 56, pitch: 56 * 0.5 / 2)          // measured on [F2021 Fig. 6a] (step 7d)
+    static let shared52 = GearSpec.hypothetical("52", 52, pitch: 52 * 0.5 / 2)               // measured on [F2021 Fig. 6a] (step 7d)
+    static let trueSun56 = GearSpec.hypothetical("true sun 56", 56, pitch: 56 * 0.5 / 2)     // measured on [F2021 Fig. 6a] (step 7d)
+
     /// b0's and q1's pitch radius: as large as fits under the Moon pointer (`FrontGearLayout`).
     static let bevelPitch = 2.9  // chosen: not published (step 7c)
 
@@ -90,7 +105,15 @@ public enum FrontGearing {
         Gear(spec: nodes64, group: .nodes, turnsOnB1: turnsOnB1([(49, 62)])),
         Gear(spec: nodes48, group: .nodes, turnsOnB1: turnsOnB1([(49, 62), (64, 48)])),
         Gear(spec: b0, group: .meanSun, turnsOnB1: Fraction(0)),
+        // The Circular Plate turns with b1, so its gears' turns relative to b1 are the same as
+        // relative to the plate.
+        Gear(spec: fixed56, group: .trueSun, turnsOnB1: Fraction(-1)),
+        Gear(spec: shared52, group: .trueSun, turnsOnB1: turnsOnB1([(56, 52)])),
+        Gear(spec: trueSun56, group: .trueSun, turnsOnB1: turnsOnB1([(56, 52), (52, 56)])),
     ]
+
+    /// The gears that stand still: each fixed gear at the center.
+    public static let fixedGears = ["51", "nodes 49", "fixed 56"]
 
     /// The gear with this label.
     public static func gear(_ label: String) -> Gear {
@@ -103,7 +126,8 @@ public enum FrontGearing {
         ("51", "mercury 72"), ("mercury 89", "mercury 40"), ("mercury 40", "mercury 20"),
         ("51", "venus 44"), ("venus 34", "venus 26"), ("venus 26", "r1"),
         ("nodes 49", "nodes 62"), ("nodes 64", "nodes 48"),
-    ]  // [F2021-SI Fig. S21]
+        ("fixed 56", "52"), ("52", "true sun 56"),
+    ]  // [F2021-SI Figs. S21, S23]
 
     /// Each inferior planet's pin gear, whose pin its follower tracks.
     public static func pinGear(_ planet: Planet.Name) -> String? {
