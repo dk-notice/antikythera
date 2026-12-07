@@ -91,7 +91,7 @@ enum ControlCommand: Equatable {
             return .success(.now)
         case "run":
             guard let speed = Running.speed(argument) else {
-                return .failure(CommandError("run needs days a second, not 0, at most \(Running.fastest) either way: e.g. run 1, run -0.5, run 1/24"))
+                return .failure(CommandError("run needs days a second, not 0, at most 3652.5 (ten years) either way: e.g. run 1, run -0.5, run 1/24"))
             }
             return .success(.run(daysPerSecond: speed))
         case "stop" where argument.isEmpty:

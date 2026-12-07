@@ -38,8 +38,7 @@ import Mechanism
 /// `--plates` lists the plates to draw from `front`, `back` and `circular`, comma-separated, or `none` (the default, all three:
 /// `Plate.shownByDefault`).
 ///
-/// Dates are UT, Julian calendar before 15 October 1582: `-204-05-12`, `205 BC May 12 13:21`,
-/// `2026-12-06T18:30` (`DateEntry`).
+/// Dates are UT, Julian calendar before 15 October 1582: `-204-05-12`, `2026-12-06T18:30`.
 /// Without `--date`, now.
 struct LaunchOptions: Equatable {
     enum Action: Equatable {
@@ -78,7 +77,7 @@ struct LaunchOptions: Equatable {
         <leap step> is --leap-step auto|manual [--last-leap-step <date>]
         <moon phase> is --moon-phase differential|carman-di-cocco [--sun-distance <2...1000>]
         <planets> is [--planet-calibration whole-tooth|exact] [--dragon-hand on|off]
-        dates are UT, Julian calendar before 1582-10-15: -204-05-12, "205 BC May 12 13:21", 2026-12-06T18:30
+        dates are UT, Julian calendar before 1582-10-15: -204-05-12, 2026-12-06T18:30
         """
 
     /// The options, or why they can't be used.
@@ -122,13 +121,16 @@ struct LaunchOptions: Equatable {
                     control = .some(nil)
                 }
             case "--date":
-                guard let text = rest.popFirst(), let date = DateEntry.parse(text) else {
-                    return .failure(CommandError("--date needs a date such as \(DateEntry.example)"))
+                // Only the command-line form: given at launch, `205 BC May 12 13:21` stopped the
+                // window opening (step 8a), so the historians' form is for the date field and the
+                // `date` command.
+                guard let text = rest.popFirst(), let date = CalendarDate(text) else {
+                    return .failure(CommandError("--date needs a date such as -204-05-12 or 2026-12-06T18:30"))
                 }
                 options.date = date
             case "--run":
                 guard let text = rest.popFirst(), let speed = Running.speed(text) else {
-                    return .failure(CommandError("--run needs days a second, not 0, at most \(Running.fastest) either way: e.g. --run 1, --run -1/24"))
+                    return .failure(CommandError("--run needs days a second, not 0, at most 3652.5 (ten years) either way: e.g. --run 1, --run -1/24"))
                 }
                 options.run = speed
             case "--view":

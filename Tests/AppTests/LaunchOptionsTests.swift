@@ -113,13 +113,13 @@ import Mechanism
         }
     }
 
-    /// `--run` starts the window running; nothing else runs. `--date` takes the historians' form.
-    @Test func runIsForTheWindowAndDatesTakeBothForms() throws {
+    /// `--run` starts the window running; nothing else runs. `--date` takes only the command-line
+    /// form: given at launch, the historians' form stopped the window opening (step 8a).
+    @Test func runIsForTheWindowAndDateTakesThePlainForm() throws {
         #expect(parse("--run -1/24")?.run == Fraction(-1, 24))
         #expect(parse("--run 0") == nil)
         #expect(parse("--readout --run 1") == nil)
         #expect(parse("--render out.png --run 1") == nil)
-        let options = try #require(try? LaunchOptions.parse(["--date", "205 BC May 12 13:21"]).get())
-        #expect(options.date == CalendarDate("-204-05-12T13:21"))
+        #expect((try? LaunchOptions.parse(["--date", "205 BC May 12 13:21"]).get()) == nil)
     }
 }

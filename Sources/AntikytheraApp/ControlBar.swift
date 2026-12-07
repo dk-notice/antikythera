@@ -7,9 +7,10 @@ import SwiftUI
 /// control channel does, so what is checked through the channel is what these buttons do.
 struct ControlBar: View {
     let viewer: Viewer
-    /// What is being typed into the date field; nil while it isn't being edited, when the field
-    /// shows the moment.
-    @State private var draft: String?
+    /// The date field's text: the moment shown, or what is being typed. A plain `@State` the
+    /// moment is copied into: a text field bound to a computed value kept showing the date it
+    /// opened with while the window ran on.
+    @State private var text = ""
     @State private var refused = false
     @FocusState private var editing: Bool
 
@@ -46,9 +47,7 @@ struct ControlBar: View {
     }
 
     private var dateField: some View {
-        TextField("Date", text: Binding(
-            get: { draft ?? DateEntry.text(CalendarDate(viewer.moment)) },
-            set: { draft = $0; refused = false }))
+        TextField("Date", text: $text)
             .focused($editing)
             .frame(width: 190)
             .multilineTextAlignment(.center)
@@ -56,32 +55,39 @@ struct ControlBar: View {
             .help("Type a date in UT and press Return: \(DateEntry.example)")
             .overlay(RoundedRectangle(cornerRadius: 4).stroke(.red, lineWidth: refused ? 1.5 : 0))
             .onSubmit {
-                guard let text = draft else { return }
                 if let date = DateEntry.parse(text), (try? viewer.perform(.date(date))) != nil {
-                    draft = nil
                     editing = false
                 } else {
                     refused = true
                 }
             }
+            .onChange(of: text) { refused = false }
+            .onChange(of: viewer.moment, initial: true) { showMoment() }
             .onChange(of: editing) { _, now in
                 // Leaving the field without Return drops what was typed.
-                if !now { draft = nil; refused = false }
+                if !now { showMoment() }
             }
             .onExitCommand { editing = false }
+    }
+
+    /// Puts the moment into the field, unless someone is typing there.
+    private func showMoment() {
+        guard !editing else { return }
+        text = DateEntry.text(CalendarDate(viewer.moment))
+        refused = false
     }
 
     private var playButtons: some View {
         let running = viewer.running
         let magnitude = viewer.speed < Fraction(0) ? -viewer.speed : viewer.speed
         return HStack(spacing: 4) {
-            Button { run(.run(daysPerSecond: -magnitude)) } label: { Image(systemName: "backward.fill") }
+            Button { run(.run(daysPerSecond: -magnitude)) } label: { Label("Run backwards", systemImage: "backward.fill").labelStyle(.iconOnly) }
                 .help("Run backwards")
                 .disabled(running.map { $0.daysPerSecond < Fraction(0) } ?? false)
-            Button { run(.stop) } label: { Image(systemName: "pause.fill") }
+            Button { run(.stop) } label: { Label("Stop", systemImage: "pause.fill").labelStyle(.iconOnly) }
                 .help("Stop (space plays and stops)")
                 .disabled(running == nil)
-            Button { run(.run(daysPerSecond: magnitude)) } label: { Image(systemName: "play.fill") }
+            Button { run(.run(daysPerSecond: magnitude)) } label: { Label("Run forwards", systemImage: "play.fill").labelStyle(.iconOnly) }
                 .help("Run forwards")
                 .disabled(running.map { Fraction(0) < $0.daysPerSecond } ?? false)
         }

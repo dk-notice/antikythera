@@ -32,13 +32,23 @@ final class OrbitingMTKView: MTKView {
         super.viewDidMoveToWindow()
         if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }
         keyMonitor = nil
-        guard window != nil else { return }
+        guard let window else { return }
+        // Otherwise macOS puts the typing cursor in the control bar's date field at launch, and the
+        // field, being typed in, stops following the moment.
+        window.makeFirstResponder(self)
         // A monitor rather than keyDown: the keys work whichever control was clicked last, except
         // a text field being typed into (`DateKeys.handle` lets those through).
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { @MainActor [weak self] event in
             guard let self, let viewer = self.viewer, event.window === self.window else { return event }
             return DateKeys.handle(event, viewer: viewer) ? nil : event
         }
+    }
+
+    override var acceptsFirstResponder: Bool { true }
+
+    /// A click on the mechanism ends typing in the date field.
+    override func mouseDown(with event: NSEvent) {
+        window?.makeFirstResponder(self)
     }
 
     override func mouseDragged(with event: NSEvent) {
