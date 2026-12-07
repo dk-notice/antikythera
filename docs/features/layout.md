@@ -177,3 +177,4 @@ taken the same at the top [IAM2016 §1.5 (8)]): 314.5 mm tall, from y = −164.5
   first month of Metonic year 1 (step 3a). The Callippic quarters stay straight.
 - The Callippic dial mirrors the Games dial across n (step 3a).
 - `--layout` draws the back face only; `--face front` comes with step 3b.
+- The back face's layout, as drawn here, approved (owner, 2026-12-06).
