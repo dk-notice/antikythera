@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–6c done; step 7 is next.
+**Status:** Part 1 (steps 1–9); steps 0–6c done; step 7a is in progress.
 
 ## Finished steps
 
@@ -232,21 +232,44 @@ follow the hole setting; this is that. Agreed with the proposal (owner, 2026-12-
 
 The Strap, the Circular Plate, the pillars and the 2021 trains for Mercury, Venus, Mars, Jupiter
 and Saturn, with their rings and colored stone markers; the Dragon Hand (off by default); all
-labelled hypothetical. The 354 ring's lunar-day pointer train (20, 95, 14, 96, 52, 52 on a
-platform on b1 [BTDR2020 part 2]), drawn with the other front gears. Planets calibrated at the epoch by the published procedure [FJ2012 §3.9],
-in whole-tooth steps (exact as a setting). Tested: each train's fraction equals its period
-relation; the planets' drift against JPL matches [F2021-SI Tables S5–S6]. To check first: the Front Cover
-text gives Mercury 145 cycles in 46 years [V2026-FCI], the 2021 train 1513 in 480 (1513 synodic cycles in 480 years) (docs/research.md, sources). The Pitfalls there already cover Mercury's last gear (20, not 24) and the front gears' modules.
+labelled hypothetical. Split into 7a, 7b and 7c (owner, 2026-12-07): one session each. Settled
+with the proposal (owner, 2026-12-07):
+- **Mercury keeps the 2021 relation, 1513 synodic cycles in 480 years.** Mercury's lines of the
+  Front Cover text are lost [F2021]; V2026-FCI's 145 in 46 is its reconstruction of them, in a
+  preprint, and is the Goal-Year period F2021-SI §3.3.3 weighs and does not use.
+- **b1's rim stays at 56.0 mm** [FJ2012 §2.6]: FJ2012 measures Spoke C's flat running to the rim,
+  and its 7.8 mm rim [FJ2012 §2.6] gives the same 56.0 from the 63.8 mm root. F2021-SI Fig. S12(c)
+  measures the flat shorter (to 52.2 mm) but not the rim, so nothing conflicts; the pillars stay.
+- **q1 and b0 are drawn in 7c** with the mean Sun's bar and tube they belong to [F2021-SI §6.2.6].
 
-To check first, too (found by the light session of 2026-12-06):
-- **b1's rim.** `GearSpec.b1` starts the rim 56.0 mm from the axis and makes the spokes 15.0 mm
-  wide, from Spoke C's raised flat as FJ2012 §2.6 measures it (17.8 mm long, from 38.2 mm out).
-  F2021-SI Fig. S12(c) (p.33) measures the same flat 14.2 mm wide and 12.0 mm long, centered
-  46.2 mm out, so ending at 52.2 mm. The pillars stand on that rim: settle with the owner which
-  measurement holds before drawing them in 3D (their places in `FrontLayout` may have to move).
-- **The Moon phase gears.** q1 (20 teeth, surviving [F2021-SI Table S8]) and b0 (20, hypothetical
-  [F2021-SI §6.2.4]) are in no step: `Moon` computes the phase without them. Settle with the
-  owner whether they are drawn here with the front gearing.
+#### 7a — The planets and the Dragon Hand, as numbers
+
+Each planet's train as an exact fraction from its teeth [F2021-SI Figs. S21, S23]; Mercury and
+Venus by pin and slotted follower on b1, Mars, Jupiter and Saturn by pin-and-slot on the
+Circular Plate, with Table S9's pin distances; each planet's longitude at a moment. Calibrated at
+the epoch by the published procedure [FJ2012 §3.9] to JPL's positions then, the pin gears in
+whole-tooth steps (exact as a setting, `--planet-calibration`). The Dragon Hand's train
+(−5/93 turns a year), set from the Saros dial's eclipse model so it agrees with the glyphs; off by
+default (`--dragon-hand`). Both settings fields of the options value; every output in
+`--readout`. Tested: each train's fraction equals its period relation; each planet's drift
+against JPL, from two windows about 2,150 years apart, matches [F2021-SI Tables S5–S6], two-sided;
+at the calibration moment each planet is within a tooth step of JPL (on it with exact). Nothing new
+is drawn.
+
+#### 7b — The planets drawn on the dial
+
+The five planet rings with their colored stones [F2021-SI §2.3.2] and the Dragon Hand on the
+front dial in 3D, labelled hypothetical; with the Dragon Hand, the eclipse-limit triangles beside
+the Sun's pointer [F2021 Fig. 7] (promoted from `docs/ideas.md`, owner, 2026-12-07).
+
+#### 7c — The front gearing drawn
+
+The pillars, the Strap and the Circular Plate in 3D, with every front gear: the mean Sun's bar and
+tube with b0, the Moon phase gear q1, the Dragon Hand's, Mercury's and Venus's trains between b1
+and the Strap, the true Sun's, Mars's, Jupiter's and Saturn's on the Circular Plate, and the
+output tubes. The 354 ring's lunar-day pointer train (20, 95, 14, 96, 52, 52 on a platform on
+b1's lug [BTDR2020 part 2]), drawn with them. The Pitfalls in `docs/research.md` cover Mercury's
+last gear (20, not 24) and the front gears' modules. May split again in its proposal.
 
 ### 8 — Using it
 
