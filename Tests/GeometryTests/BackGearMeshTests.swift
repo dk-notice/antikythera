@@ -4,7 +4,8 @@ import Testing
 @testable import Geometry
 
 /// The back gears' teeth, drawn at their angles for a date, never cross: each meshing pair's teeth
-/// sit in each other's gaps at every moment, as `BackGearAngles` sets them at the epoch.
+/// sit in each other's gaps at every moment, as `BackGearAngles` and `LunarTable` set them at the
+/// epoch; and the gears riding on the e3/e4 table hit nothing as it turns.
 @Suite struct BackGearMeshTests {
     /// Moments spread over 500 BC to AD 2097 at an uneven step, so each pair is caught at many
     /// different places within a tooth, plus the epoch.
@@ -17,7 +18,7 @@ import Testing
     static func teeth(_ label: String, at moment: Moment) -> [SIMD2<Double>] {
         let spec = GearSpec.back(label)!
         let angle = -BackGearAngles.angle(of: label, at: moment)  // the outline's turns are anticlockwise
-        let center = BackLayout.center(of: label)
+        let center = LunarTable.center(of: label, at: moment)  // k1 and k2 go round with the table
         return GearShape.teeth(spec).map { p in
             SIMD2(center.x + p.x * cos(angle) - p.y * sin(angle), center.y + p.x * sin(angle) + p.y * cos(angle))
         }
@@ -38,8 +39,8 @@ import Testing
     }
 
     @Test func meshingTeethNeverCross() {
-        let pairs = BackLayout.meshes.filter { BackGearAngles.gears.contains($0.driver) && BackGearAngles.gears.contains($0.driven) }
-        #expect(pairs.count >= 13)
+        let pairs = BackLayout.meshes + LunarTable.meshes
+        #expect(pairs.count == 17)
         for (driver, driven) in pairs {
             let crossesAt = Self.moments.filter { moment in
                 let a = Self.teeth(driver, at: moment), b = Self.teeth(driven, at: moment)
@@ -48,6 +49,43 @@ import Testing
                     || b.enumerated().contains { $0.offset.isMultiple(of: 2) && Self.inside($0.element, a) }
             }
             #expect(crossesAt.isEmpty, "\(driver) and \(driven) cross at \(crossesAt.count) of \(Self.moments.count) moments, first JD \(crossesAt.first.map { $0.julianDay.doubleValue } ?? 0)")
+        }
+    }
+
+    /// k1 and k2 go round with the table, and the pin on k1 reaches back through k2's layer: none
+    /// of them comes within reach of a gear or shaft it doesn't mesh with, at any moment. e4, in
+    /// k1's layer on the same axis, is a toothed ring: k1 and k2 must stay inside its rim.
+    @Test func tableGearsHitNothing() throws {
+        let e = BackLayout.axis("e").position
+        let e4Ring = try #require(SpokeLayout.back(for: GearSpec.back("e4")!)).rimInnerRadius
+        let e6Tip = GearSpec.back("e6")!.tipRadius
+        for moment in Self.moments {
+            for (label, layer) in LunarTable.layers {
+                let gear = GearSpec.back(label)!
+                let center = LunarTable.center(of: label, at: moment)
+                #expect(center.distance(to: e) + gear.tipRadius < e4Ring, "\(label) reaches e4's rim")
+                // Every other gear in its layer, on another axis, except the one it meshes.
+                for (other, otherLayer) in BackLayout.layers where otherLayer == layer {
+                    let spec = GearSpec.back(other)!
+                    let distance = center.distance(to: BackLayout.center(of: other))
+                    guard BackLayout.axisName(of: other) != "e" else { continue }  // e5, e6: its meshing partners; e4 above
+                    #expect(distance > gear.tipRadius + spec.tipRadius, "\(label) hits \(other)")
+                }
+                // Every shaft running through its layer, but e's, which it turns about.
+                for axis in BackLayout.axes where axis.name != "e" && BackLayout.shaft(of: axis).contains(BackLayout.layerMiddles[layer]) {
+                    #expect(center.distance(to: axis.position) > gear.tipRadius + BackLayout.shaftRadius,
+                            "\(label) hits shaft \(axis.name)")
+                }
+            }
+            // The pin, in k2's layer, passes clear of e6's teeth.
+            #expect(LunarTable.pin(at: moment).distance(to: e) - LunarTable.pinRadius > e6Tip)
+        }
+    }
+
+    /// k1 and k2 fit their layers front to back: each no thicker than the layer it turns in.
+    @Test func tableGearsFitTheirLayers() {
+        for (label, layer) in LunarTable.layers {
+            #expect(GearSpec.back(label)!.thickness <= BackLayout.layerThickness(layer), "\(label)")
         }
     }
 }
