@@ -47,4 +47,10 @@ public enum Epoch {
 
     /// The Moon at apogee at FM1: lunar anomaly zero [F2014; CE2014].
     public static let lunarAnomalyTurns = Fraction(0)
+
+    /// The Moon pointer at FM1, degrees: opposite the mean Sun, 226.53°. Not published: it
+    /// follows from FM1 being the Saros dial's full moon with the Moon at apogee, where the
+    /// pin-and-slot adds nothing, and from the phase sphere taking the mean Sun [F2021-SI §6.2.4]
+    /// (step 2b).
+    public static let moonLongitude = meanSunLongitude + Fraction(180)  // follows from FM1: not published (step 2b)
 }

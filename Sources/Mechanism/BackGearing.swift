@@ -26,8 +26,8 @@ public struct Arbor: Sendable, Equatable {
 /// [F2021-SI Table S8], hypothetical ones (*) from the 2008 gearing diagram [F2008-SI Fig. 14].
 ///
 /// Each mesh reverses the direction and scales by driver teeth over driven teeth; gears on one
-/// arbor turn together. The Moon's own arbors (k, e6/e1, b3), whose motion the pin-and-slot
-/// makes uneven, come in step 2b.
+/// arbor turn together. The Moon's own arbors (k, e6/e1, b3) turn unevenly, so they are not
+/// listed here: their effect on the Moon is `PinAndSlot` and `Moon`.
 public enum BackGearing {
     /// One gear of `driver` teeth turning `driven` teeth: the driven gear turns the other way.
     static func mesh(_ driver: Int, _ driven: Int) -> Fraction {

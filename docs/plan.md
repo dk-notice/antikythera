@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–1 and 2a done; step 2b is next.
+**Status:** Part 1 (steps 1–9); steps 0–2 done; step 3 is next.
 
 ## Finished steps
 
@@ -14,6 +14,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 0 | Project set up from the template: architecture, test script and architecture test, Part 1 plan, research brief and asset sources |
 | 1 | Skeleton: b1 turning with the date in a window, `--render`, `--readout`, the control channel, calendar dates, `scripts/make-app.sh` |
 | 2a | Back trains as exact fractions, the epoch check (FM1 at 13:21 UT), each back pointer's reading in `--readout` |
+| 2b | The Moon's pin-and-slot, longitude and phase; every back dial read by name (Metonic year and month, Games, Callippic, Exeligmos) |
 
 ## Batch-end checks
 
@@ -67,8 +68,11 @@ Metonic 235 months, Callippic 27,759 days).
 
 The lunar anomaly's pin-and-slot, the Moon's longitude and phase, and every back dial's reading
 by name: Metonic year, month (by name) and cell, Callippic, Olympiad year and games, Saros cell,
-Exeligmos sector. Tested: the Metonic calendar closes after 235 months with month IV repeated in
-the published years.
+Exeligmos sector. The pin-and-slot's geometry is F2006's (axes 1.1 mm apart, pin 9.6 mm out); the
+Moon starts opposite the mean Sun at FM1, a full moon at apogee; the Moon's phase is the 2021
+two-gear one, Moon minus mean Sun (the Carman & Di Cocco setting waits for step 6) (owner,
+2026-12-06). Tested: the Metonic calendar closes after 235 months with month IV repeated in the
+published years, and every month name surviving on the dial falls in its cell [J2020 Table 3].
 
 ### 3 — Layout of both faces
 
@@ -80,7 +84,8 @@ the subsidiary dials' sizes and places, and the plates' outlines. Measured from 
 measurement settles a number it is chosen, and each number is marked measured or chosen. The
 owner sees `docs/features/layout.md` with a flat drawing of each face made from those numbers,
 and approves it before step 4. This includes which way each dial's start faces and b1's angle
-against the zodiac (from step 2a), checked against two conditions step 2a left: the Saros and
+against the zodiac (from step 2a), and where the Games dial's dividers sit, tilted about 8° [F2008]
+(its named year changes there: step 2b counts quarters from straight down), checked against two conditions step 2a left: the Saros and
 Exeligmos pointers nearly parallel at the start of Metonic year 1, the Exeligmos zero at 1 o'clock
 [J2020 §5], and the fragments' setting about 143 months later (Carman, cited in [J2020 §5]). Tested: every meshing pair's center distance fits its teeth;
 each dial's center is its arbor's axis; nothing overlaps or leaves its plate.

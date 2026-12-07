@@ -41,6 +41,43 @@ public struct BackDials: Sendable, Equatable {
         lunarAnomalyTurns = (Epoch.lunarAnomalyTurns + anomaly).modulo(one)
     }
 
+    // MARK: Readings by name, as the dials' inscriptions give them
+
+    /// The Metonic pointer's cell, numbered from 1 as on the dial.
+    public var metonicCellNumber: Int { Int(metonicCell.floor) + 1 }
+
+    /// The calendar month the Metonic pointer is in: year of the cycle, month and its name.
+    public var metonicMonth: MetonicCalendar.Month { MetonicCalendar.month(inCell: metonicCellNumber) }
+
+    /// The Saros pointer's cell, numbered from 1 as on the dial.
+    public var sarosCellNumber: Int { Int(sarosCell.floor) + 1 }
+
+    /// The Games dial's year, 1 ... 4: its four quarters, each a year of the cycle, counted from
+    /// straight down. The real dial's dividers are tilted about 8° (a month) from that [F2008];
+    /// where they sit is layout (step 3), which will move the change of year by about a month.
+    public var gamesYear: Int { Int((olympiadTurns * Fraction(4)).floor) + 1 }
+
+    /// The two festivals inscribed beside the Games dial's current year.
+    public var gamesFestivals: [String] { Self.festivalsByGamesYear[gamesYear - 1] }
+
+    /// The festivals inscribed beside each year of the Games dial [F2008; J2020 §5, Table 4].
+    /// Halieia (Rhodes) was the one undeciphered in 2008.
+    public static let festivalsByGamesYear = [
+        ["Isthmia", "Olympia"], ["Nemea", "Naa"], ["Isthmia", "Pythia"], ["Nemea", "Halieia"],
+    ]  // [J2020 Table 4]
+
+    /// Which 19-year period of the 76-year Callippic cycle is running, 1 ... 4: the dial's quarters
+    /// counted 19-year periods [J2020 §2, reading the back cover inscription]. Hypothetical: no
+    /// trace of the dial survives.
+    public var callippicPeriod: Int { Int((callippicTurns * Fraction(4)).floor) + 1 }
+
+    /// The Exeligmos sector, 1 ... 3, in the order the pointer reaches them.
+    public var exeligmosSector: Int { Int((exeligmosTurns * Fraction(3)).floor) + 1 }
+
+    /// Hours to add to the Saros dial's glyph times: the first sector is blank (0), the others
+    /// read 8 and 16 [F2008].
+    public var exeligmosHours: Int { (exeligmosSector - 1) * 8 }  // [F2008]
+
     /// 235 cells in 5 turns [F2008].
     public static let metonicCellsPerTurn = Fraction(235, 5)
     /// 223 cells in 4 turns [F2006].

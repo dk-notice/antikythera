@@ -1,33 +1,37 @@
-# Back gearing and the epoch
+# Back gearing, the back dials and the epoch
 
 ## What it does
 
 Works out, for any moment, how far every arbor behind b1 has turned since the epoch, exactly,
-and where each back pointer stands on its dial: the Metonic and Saros spirals, the Callippic,
-Olympiad and Exeligmos dials, the mean Sun's longitude, and the phase of the Moon's anomaly. The
-starting readings come from the epoch check below. Nothing is drawn yet (steps 4 and 5).
+and what each back dial reads, by name as its inscriptions give it and by position: the Metonic
+calendar (year, month and cell), the Saros cell, the Callippic period, the Games dial's year and
+festivals, and the Exeligmos dial's hours; also the mean Sun's longitude and the phase of the
+Moon's anomaly. The starting readings come from the epoch check below. Nothing is drawn yet
+(steps 4 and 5).
 
 ```
 $ .build/release/Antikythera --readout --date -204-08-25T12:00
 ...
 mean sun longitude: 149.9653°
-metonic: cell 1 of 235, 0.0010 through
+...
+lunar anomaly: 0.808672 of a turn since apogee
+metonic: year 1, month I Phoinikaios; cell 1 of 235, 0.0010 through
 saros: cell 5 of 223, 0.0010 through
-callippic: 0.000001 of a turn from straight down (76 years a turn; hypothetical)
-olympiad: 0.000021 of a turn from straight down (4 years a turn)
-exeligmos: 0.005980 of a turn from zero (3 Saros a turn)
-lunar anomaly: 0.808672 of a turn since apogee (mean rate)
+callippic: period 1 of 4 (19 years each); 0.000001 of a turn from straight down (hypothetical)
+games: year 1, Isthmia and Olympia; 0.000021 of a turn from straight down
+exeligmos: sector 1 of 3, add 0 hours; 0.005980 of a turn from zero
 ```
 
-*Three quarters of an hour after Metonic year 1 began: the Metonic, Olympiad and Callippic pointers have just
-left their starts, and the Saros pointer has just entered cell 5.*
+*Three quarters of an hour after Metonic year 1 began: the Metonic, Games and Callippic pointers
+have just left their starts, and the Saros pointer has just entered cell 5.* The Moon's lines
+are on [moon.md](moon.md).
 
 ## How to use it
 
-`--readout --date <date>`, or `scripts/control.sh readout` for a running window. Cells are
-numbered from 1, as on the dials; "0.4473 through" is how far the pointer has crossed that cell.
-Decimals are cut, not rounded, so a pointer just before a cell's end reads 0.9999, never 1.0000.
-Month names, years and Games come in step 2b.
+`--readout --date <date>`, or `scripts/control.sh readout` for a running window. Cells, years,
+periods and sectors are numbered from 1, as on the dials; "0.4473 through" is how far the pointer
+has crossed that cell. Decimals are cut, not rounded, so a pointer just before a cell's end reads
+0.9999, never 1.0000. The repeated month of an intercalary year reads "IV Machaneus (repeated)".
 
 ## How it works
 
@@ -57,8 +61,19 @@ Month names, years and Games come in step 2b.
 - **Both spirals count the same month**: 235 months in 19 years. So the Metonic and Saros cells
   stay in step for ever, and Metonic cell 1 starts exactly where a Saros cell does.
 - **Lunar anomaly**: the pin on k1 is turned by e5 relative to the table e3 that carries it, so its
-  phase runs at e3 − e2 = 56165/4237 turns a year, 239 per Saros. Here only its mean phase; the
-  pin-and-slot's uneven motion and the Moon itself come in step 2b.
+  phase runs at e3 − e2 = 56165/4237 turns a year, 239 per Saros. What the pin-and-slot does with
+  it is on [moon.md](moon.md).
+- **The Metonic calendar** (`MetonicCalendar`): the 235 cells are 19 Corinthian years of the
+  months I Phoinikaios to XII Apellaios [J2020 Table 2], with month IV repeated in the intercalary
+  years 1, 3, 6, 9, 11, 14 and 17 [J2020 §5]: twelve years of 12 months and seven of 13. Cell 1 is
+  year 1, month I.
+- **Games dial**: four quarters, years 1 to 4, each with two festivals: Isthmia and Olympia;
+  Nemea and Naa; Isthmia and Pythia; Nemea and Halieia [J2020 Table 4]. Year 1 starts with
+  Metonic year 1, the pointer straight down.
+- **Callippic dial**: its quarters count the four 19-year periods of the 76-year cycle [J2020 §2];
+  period 1 starts with Metonic year 1, as J2020 suggests. Hypothetical.
+- **Exeligmos dial**: three sectors, blank, 8 and 16, the hours to add to the Saros glyphs' times
+  [F2008]; sector 1 (0 hours) for the Saros cycle that starts with FM1's month [CE2014].
 - **Starting readings** (`Epoch`): set at FM1 by the epoch check. Every arbor's own angle is taken
   as 0 at the epoch; step 4 sets each one so the teeth mesh.
 
@@ -92,8 +107,8 @@ For step 3 (layout), not checkable before then:
 
 ## Files
 
-- `Sources/Mechanism/BackGearing.swift` (`Arbor`, `BackGearing`), `BackDials.swift`, `Epoch.swift`,
-  `Fraction.swift` (`modulo`)
+- `Sources/Mechanism/BackGearing.swift` (`Arbor`, `BackGearing`), `BackDials.swift` (positions and
+  readings by name), `MetonicCalendar.swift`, `Epoch.swift`, `Fraction.swift` (`modulo`)
 - `Sources/AntikytheraApp/Readout.swift`
 
 ## How it was checked
@@ -111,8 +126,15 @@ For step 3 (layout), not checkable before then:
   years; Callippic after 27,759 days; Olympiad after 1,461 days; Exeligmos after 669 months, a
   third of a turn per Saros; the two spirals' months in step up to 2,600 years on; the mean Sun once
   a year.
-- `ReadoutTests`: the mean Sun and Saros lines at the epoch, and decimals cut rather than
-  rounded (`cellsReadUpToButNotPastTheirEnd`).
+- `MetonicCalendarTests`: 235 months with IV repeated in years 1, 3, 6, 9, 11, 14 and 17 only;
+  every run of months surviving on the dial falls in its cells [J2020 Table 3]; the calendar
+  closes after 235 months; the Games dial's years and festivals through four years; the Callippic
+  periods at 19, 57 and 76 years; the Exeligmos hours 0, 8, 16, 0 over four Saros.
+- `ReadoutTests`: the mean Sun and Saros lines at the epoch; every back dial read by name at the
+  start of Metonic year 1; decimals cut rather than rounded (`cellsReadUpToButNotPastTheirEnd`).
+- Intercalary years planted as 1, 4, 6, … failed both month tests; planted as 1, 3, 5, 8, 11, 13,
+  16 (year 8 repeating IV, where the dial shows I to X in order) failed
+  `everySurvivingMonthIsInItsCell` (one-off, step 2b).
 - A Saros gear e3 of 222 teeth planted in place of 223 failed 15 tests; Metonic year 1 started one
   month early failed `metonicYearOneBeginsAtTheAugustConjunction` (one-off, step 2a).
 - The mean Sun for 2026 December 6 reads 237.7° against the real Sun's 254°, about 16° behind:
@@ -126,8 +148,13 @@ For step 3 (layout), not checkable before then:
 
 ## Known limits
 
-- The Moon's uneven motion (the pin-and-slot) and its longitude and phase: step 2b.
-- Readings are numbers, not names: month names, years and Games in step 2b.
+- The Games dial's year changes at exact quarter turns from straight down; the real dial's
+  dividers are tilted about 8° (a month) [F2008], which step 3 places, moving the change of year
+  by about a month. The Callippic quarters likewise.
+- No day within the month: the skipped days of the 29-day months are a parked idea.
+- The surviving months fit other intercalation patterns too: every intercalary year but 11 could
+  move by a year (5 for 6, 10 for 9, 13 for 14, 2 for 1 or 3, 16 or 18 for 17); 1, 3, 6, 9, 11,
+  14, 17 is J2020's evenly spread cycle, which `nineteenYearsHold235MonthsWithIVRepeated` pins.
 - No drawing: step 4 (gears) and step 5 (dials).
 
 ## Decisions
@@ -140,4 +167,9 @@ For step 3 (layout), not checkable before then:
   months from first crescent, so their cells are made to coincide (step 2a).
 - Mean Sun at FM1 is the model's 46.53°, not the sky's 46.75°: the mechanism as designed (step 2a).
 - The Callippic dial starts down with the Metonic and Olympiad ones, as Jones suggests; it is
-  hypothetical either way (step 2a).
+  hypothetical either way (step 2a). Its quarters are the four 19-year periods, period 1 first
+  (step 2b).
+- Intercalary years 1, 3, 6, 9, 11, 14, 17, each repeating month IV: J2020's evenly spread cycle;
+  it fits the one attested intercalation (IV in year 11) and every surviving month (step 2b).
+- The Games dial counts quarter turns from straight down until step 3 places its tilted
+  dividers (step 2b).
