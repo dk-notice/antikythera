@@ -71,9 +71,10 @@ public enum BackDialLayout {
         /// The distance between neighboring turns of the slot.
         public var pitch: Double { 2 * halfPitch }
 
-        /// Where the pointer-follower sits for a reading in cells (0 ..< `cells`): in the slot, on
+        /// Where the pointer-follower sits for a reading in cells (0 ... `cells`): in the slot, on
         /// the line the pointer points along, in the turn the reading is in. A reading that wraps
-        /// from the last cell to the first puts it back on the innermost turn: the pointer reset.
+        /// from the last cell to the first puts it back on the innermost turn: the pointer reset. A
+        /// reading of exactly `cells` is the slot's outer end, where a manual reset stops it.
         public func followerPoint(cells reading: Double) -> PlanePoint {
             slotPoint(degreesPastStart: reading / cellsPerTurn * 360)
         }
