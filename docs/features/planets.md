@@ -99,7 +99,9 @@ JPL Horizons [JPL] (`scripts/fetch-planets.py`, `jpl-planets-epoch.csv`). A pin 
 only where its teeth mesh, so by default its phase is the nearest whole tooth: steps of 18° for
 Mercury's 20-tooth pin gear, 5.1° to 8.4° for the others. With `--planet-calibration exact` it is
 set exactly. Either way every ring reads the sky at the epoch; the two differ afterwards by the
-phase's rounding.
+phase's rounding. Re-anchored ([re-anchor.md](re-anchor.md)), the same procedure is done again on
+the anchor date, to ModernSky's places then: each pin gear moves on by whole teeth (or exactly)
+and each marker is set again, and `planet calibration` says "on the anchor date".
 
 **The Dragon Hand** (`DragonHand`). A fixed 49 at the center drives 62 + 64 on an arbor in
 Spoke B's bearing, and the 64 drives a 48 on the central axis [F2021-SI §4.2.1]. On b1 the 48
@@ -137,7 +139,7 @@ a year (the Sun's drift, [sun-and-calendar.md](sun-and-calendar.md)). On top of 
 planet's synodic angle drifts by its period relation's error and by the 365¼-day year against the
 sidereal year: in degrees a year, Mercury +0.017, Venus +0.010, Mars −0.0008, Jupiter −0.0065,
 Saturn −0.0102 (`PlanetSkyTests`). The Dragon Hand runs ahead of the real node by 0.0135° a year.
-So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° (Jupiter) short of the real planets.
+So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° (Jupiter) short of the real planets, run faithfully.
 
 ## Files
 

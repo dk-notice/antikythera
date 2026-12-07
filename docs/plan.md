@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–8c done; step 8d is next.
+**Status:** Part 1 (steps 1–9); steps 0–8d done; step 8e is next.
 
 ## Finished steps
 
@@ -33,6 +33,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 8a | The window's control bar: Front and Back, a day, month or year back and forward, a date field taking `205 BC May 12 13:21` or `-204-05-12T13:21`, Now, run backwards, stop and run forwards from an hour to a year a second, worked out from the run's start; keys ←/→, ⇧←/⇧→, space; commands `step`, `now`, `run`, `stop` and `--run` |
 | 8b | The Settings panel: a side panel opened from the bar's Settings button (⌥⌘I, View → Show Settings, `--settings`) with every reconstruction option, each labelled hypothetical or a correction where it is one, and the plates; each control a command; settings not saved between launches (owner, 2026-12-07) |
 | 8c | The crank: a1 (48 teeth) meshing with b1 at 3 o'clock, the axle out of the right side and a hypothetical knob, turning with the date; a knob on the control bar to turn it and `crank <turns>`, 78.6 days a turn; a Side view (`view side`, `--view side`); the crank's turns in `--readout` |
+| 8d | Re-anchor: time faithful or re-anchored (`--anchor`, `anchor`, the Settings panel's Time group), the dials set up again on a chosen date as in 205 BC: the Sun, Moon, nodes and back dials by the sky's mean motion since the epoch (the Date pointer and calendar ring by whole holes, k1 by whole teeth), the planets to their places that day; the sky from a new `ModernSky` module Mechanism may not import (ΔT, Meeus's mean motions, Standish's planets; owner, 2026-12-07); checked two-sided against JPL's Sun, Moon and planets for AD 1950–2004 |
 
 ## Batch-end checks
 
@@ -344,9 +345,10 @@ view to watch it.
 
 #### 8d — Re-anchor
 
-The Re-anchor setting: set the dials to look right for a chosen date, faithful by default. Its
-proposal first settles what "right" is computed from (modern sky formulas, which Mechanism must
-not hold, or the two-sided sky tests could no longer catch a modern ephemeris) and where it lives.
+The Re-anchor setting: set the dials to look right for a chosen date, faithful by default. Agreed
+(owner, 2026-12-07): "right" repeats the 205 BC setup on the chosen date (mean motions for the
+Sun, Moon and back dials, real places for the planets), from modern formulas in a separate
+`ModernSky` module that Mechanism may not import. Done: [re-anchor.md](features/re-anchor.md).
 
 #### 8e — Every part held
 

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-07 (step 8c done: the crank; step 8d, Re-anchor, is next)
+Updated: 2026-12-07 (step 8d done: Re-anchor; step 8e, every part held, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,9 +21,9 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–8c are done;
-  step 8 is split into 8a–8e (owner, 2026-12-07): 8d (Re-anchor) is next, then 8e (every part
-  held): start it with `/next-step`.
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–8d are done;
+  step 8 is split into 8a–8e (owner, 2026-12-07): 8e (every part held) is next, then step 9:
+  start it with `/next-step`.
 - What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
   round on e3 with the pin in k2's slot; the back plate with its spirals, scales, small dials,
   glyphs and five pointers; the front dial ([front-dial.md](docs/features/front-dial.md)): the
@@ -45,7 +45,9 @@ Keeping it short without losing anything:
   from an hour to a year a second; keys ←/→, ⇧←/⇧→, space; commands `step`, `now`, `run`,
   `stop`, `--run`. The crank ([crank.md](docs/features/crank.md)): a1 meshing with b1 at 3
   o'clock, its axle and a hypothetical knob, turned by the bar's knob or `crank <turns>`; the Side
-  view (`view side`). The bar's Settings button (⌥⌘I, `--settings`) opens a side panel with every
+  view (`view side`). Re-anchor ([re-anchor.md](docs/features/re-anchor.md)): time faithful or
+  re-anchored to a chosen date (`--anchor`, `anchor`, the Settings panel's Time group), the dials
+  set up again as in 205 BC, the sky from the `ModernSky` module. The bar's Settings button (⌥⌘I, `--settings`) opens a side panel with every
   reconstruction option and the plates, each control a command (same page). In `--readout`: the crank's turns, every back
   dial, the Moon's train, the glyphs, the Moon's longitude and phase, the mean and true Sun, the Egyptian date,
   the lunar ring's reading, the five planets' longitudes and synodic angles, the Dragon Hand
@@ -59,11 +61,10 @@ Keeping it short without losing anything:
   Foldscape (`dk-notice/foldscape`) is the model for video export.
 - The reconstruction options value (`ReconstructionOptions`, passed into Mechanism with the moment;
   the window holds it in `Viewer.options`) has the pointer reset, the leap step (which also sets
-  the lunar ring by hand), the Moon phase gearing, the calendar ring, the planet calibration and
-  the Dragon Hand.
+  the lunar ring by hand), the Moon phase gearing, the calendar ring, the planet calibration,
+  the Dragon Hand and the time (faithful or re-anchored, `Reanchor`).
 - Step 8e (owner, 2026-12-07) connects the parts now drawn floating, before step 9
   (`docs/plan.md`, 8e).
-- For step 8d: what "right" is computed from (`docs/plan.md`, 8d).
 - Every paper the plan uses is in `reference/papers/` (`ASSETS.md`), except CDC2016 (open access,
   read online) and two books, the Almagest and Meeus's *Astronomical Algorithms* [M1998]; none is
   still wanted.
@@ -131,6 +132,12 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
+- Agreed with the step-8d proposal (owner, 2026-12-07): re-anchoring repeats the 205 BC setup on
+  the chosen date (the Sun, Moon, nodes and back dials by mean motion, the planets by their places
+  that day), not exact positions everywhere; the modern formulas in a new module, `ModernSky`,
+  that Mechanism may not import. Chosen in the step: the Date pointer and ring by whole holes, k1
+  by whole teeth, the panel anchoring to the date shown (no date field of its own)
+  ([re-anchor.md](docs/features/re-anchor.md), Decisions).
 - Agreed with the step-8c proposal (owner, 2026-12-07): the crank turned by a knob on the
   control bar; a knob, not a crank handle, on the axle (J2017: cranks unknown in Greco-Roman
   machines); a Side view; one read-only screenshot of the bar
@@ -230,6 +237,11 @@ Only what a step in any area must respect, one line each, with who decided and w
 - The back scales' lines, the followers' places, the pointers' sizes and the glyph marks' places
   are in `BackDialLayout` (`BackScaleTests`, `GlyphMarkTests`); the 3D plate and the `--layout`
   drawing both draw them from there.
+- Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`),
+  each correction a shift in days; `ModernSky` holds the modern formulas and only the App imports it
+  (`ArchitectureTests`). A change to a train or a starting reading must keep `ReanchorTests` and
+  the two-sided `ReanchorSkyTests` passing; JPL's modern Sun and Moon are refetched only with
+  `scripts/fetch-sky.py`.
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   panel (`SettingsPanelTests`); a stopped spiral pointer reads
@@ -292,6 +304,9 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
   names (Part 2); the Parapegma Plates are plain slabs. The pin and
   slot are faint at the window's normal size. `--date` takes only the plain form
   ([window-and-commands.md](docs/features/window-and-commands.md), Known limits).
+- Re-anchored: the mean Sun to the nearest hole (≤ 0.49°), the anomaly to the nearest tooth of k1;
+  b0 and q1 drawn faithfully; the glyphs stay those of the cycles after 205 BC
+  ([re-anchor.md](docs/features/re-anchor.md), Known limits).
 - The Egyptian day is counted from midnight UT, not dawn at Alexandria
   ([sun-and-calendar.md](docs/features/sun-and-calendar.md)).
 
