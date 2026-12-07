@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–2 and 3a done; step 3b is next.
+**Status:** Part 1 (steps 1–9); steps 0–3 done; step 4 is next, after the owner approves the front drawing.
 
 ## Finished steps
 
@@ -16,6 +16,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 2a | Back trains as exact fractions, the epoch check (FM1 at 13:21 UT), each back pointer's reading in `--readout` |
 | 2b | The Moon's pin-and-slot, longitude and phase; every back dial read by name (Metonic year and month, Games, Callippic, Exeligmos) |
 | 3a | The back face's layout: every back arbor placed, gear specs and layers, the back plate, both spirals and the small dials, each pointer's direction; the Games year at its tilted dividers; `--layout` drawing |
+| 3b | The front face's layout: every front ring's radius, the zodiac's 0° straight up, b1 turned so the Date pointer reads the mean Sun, the pillars, Strap, Circular Plate and front plates; b1's rim and spoke width measured; `--layout --face front` drawing |
 
 ## Batch-end checks
 
@@ -99,10 +100,14 @@ nothing leaves the plate; the Games year changes at the tilted dividers.
 
 #### 3b — The front face
 
-The radii of the front rings (zodiac, calendar, planet rings), b1's angle against the zodiac (from
-step 2a), the pillars and the front plates' outlines, measured from [FJ2012], [F2021-SI],
-[V2025-ZOD] and Fragment C. Tested: rings in the published order without overlap; b1's reading
-against the zodiac is the mean Sun.
+Built (step 3b): the zodiac and calendar rings from CE2019's fit to Fragment C, scaled by
+IAM2016's 81 mm dial edge; the planet and Date rings measured on the 2021 display [F2021 Fig. 7];
+the zodiac's 0° straight up, measured on the same figure; the Date pointer on b1 along Spoke A
+and b1 turned 16.53° at the epoch so it reads the mean Sun; the long and short pillars, the Strap
+(11° off Spokes B and D) and the Circular Plate [FJ2012; F2021-SI]; the Dial and Parapegma Plates
+[IAM2016 §1.5]; b1's rim (56.0 mm) and spoke width (15.0 mm) [FJ2012 §2.6]. Tested: rings in
+the published order without overlap; the Date pointer reads the mean Sun; pillars on b1's rim;
+plates inside the front plate.
 
 ### 4 — Back gearing drawn
 
@@ -140,7 +145,8 @@ The Strap, the Circular Plate, the pillars and the 2021 trains for Mercury, Venu
 and Saturn, with their rings and colored stone markers; the Dragon Hand (off by default); all
 labelled hypothetical. Planets calibrated at the epoch by the published procedure [FJ2012 §3.9],
 in whole-tooth steps (exact as a setting). Tested: each train's fraction equals its period
-relation; the planets' drift against JPL matches [F2021-SI Tables S5–S6].
+relation; the planets' drift against JPL matches [F2021-SI Tables S5–S6]. To check first: the Front Cover
+text gives Mercury 145 cycles in 46 years [V2026-FCI], the 2021 train 480 in 1513 (docs/research.md, sources).
 
 ### 8 — Using it
 

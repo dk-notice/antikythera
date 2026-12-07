@@ -1,12 +1,14 @@
-# Layout of the back face
+# Layout of both faces
 
 ## What it does
 
-Places everything on the back of the mechanism before any of it is drawn in 3D: where each arbor
-behind b1 stands, which layer each gear turns in, the back plate's outline, the two spirals and
-the three small dials, and which way each pointer stands for a date. Every number is marked
-measured (with its source) or chosen. The app draws it as a flat picture, from the same numbers
-the code uses. The front face's layout is step 3b.
+Places everything on both faces of the mechanism before any of it is drawn in 3D. On the back:
+where each arbor behind b1 stands, which layer each gear turns in, the back plate's outline, the
+two spirals and the three small dials, and which way each pointer stands for a date. On the
+front: the radius of every ring of the dial, where the zodiac's 0° stands, b1's angle against it,
+the pillars on b1, the Strap and the Circular Plate they carry, and the front plates. Every number
+is marked measured (with its source) or chosen. The app draws each face as a flat picture, from
+the same numbers the code uses.
 
 ![The back face at the start of Metonic year 1](layout-back.svg)
 
@@ -21,16 +23,26 @@ they were meant to be. Grey circles are the gears' pitch circles behind the plat
 in cell 143 (the second month of the fourth turn) and the Exeligmos pointer a little clockwise of
 the middle of its blank sector, where the surviving pointers stand.*
 
+![The front face at the epoch](layout-front.svg)
+
+*205 BC May 12, 13:21 UT, the epoch, seen from the front. The Date pointer (red) stands at the
+mean Sun, 46.53°, in Tauros; b1 has turned 16.53° from where Fragment A shows it, so Spoke A,
+which carries the pointer, points the same way. Grey: b1's teeth circle, the Circular Plate and
+its hole, the Strap and the eight pillars, turned with b1. Dashed rings are the 2021 planet
+display (hypothetical).*
+
 ## How to use it
 
 ```
 .build/release/Antikythera --layout back.svg --date -204-08-25T12:00
+.build/release/Antikythera --layout front.svg --face front --date -204-05-12T13:21
 ```
 
-writes the drawing as an SVG file, pointers at the date (without `--date`, now). Open it in a
-browser or any image viewer. The numbers themselves are in `BackLayout` and `BackDialLayout`.
+writes the drawing as an SVG file, pointers at the date (without `--date`, now; without
+`--face`, the back). Open it in a browser or any image viewer. The numbers themselves are in
+`BackLayout` and `BackDialLayout` for the back, `FrontLayout` for the front.
 
-## How it works
+## How it works: the back face
 
 **Coordinates.** Millimeters from b1's center, seen from the front: +x right, +y up. The drawing
 and the dial angles are seen from the back, where left and right swap. A dial angle is degrees
@@ -112,6 +124,55 @@ divider marks the latest the year can begin.
 plate beyond each spiral's outer slot edge at top and bottom (measured at the bottom on the CT,
 taken the same at the top [IAM2016 §1.5 (8)]): 314.5 mm tall, from y = −164.5 to 150.
 
+## How it works: the front face
+
+**The rings** (`FrontLayout.rings`), from the center out; each starts where the last ends.
+
+| Ring | From, to (mm) | Where it comes from |
+|---|---|---|
+| Moon (central disc) | 0 – 34.5 | measured on [F2021 Fig. 7] |
+| Mercury*, Venus* | 34.5 – 38.9, 38.9 – 43.7 | measured on [F2021 Fig. 7] |
+| Sun (true Sun) | 43.7 – 49.9 | measured on [F2021 Fig. 7] |
+| Mars*, Jupiter*, Saturn* | 49.9 – 54.8, 54.8 – 59.6, 59.6 – 64.3 | measured on [F2021 Fig. 7] |
+| Date | 64.3 – 66.54 | measured on [F2021 Fig. 7]; outer edge the zodiac's |
+| Zodiac | 66.54 – 73.65 | CE2019's fit to Fragment C, scaled by IAM2016's 81 mm edge |
+| Calendar | 73.65 – 81.0 | outer edge measured on the CT [IAM2016 §1.5 (7)] |
+| Circle of holes | 76.19 | CE2019, scaled the same (IAM2016: 74.0 ± 3) |
+
+\* hypothetical: the 2021 planet display has no physical evidence [F2021-SI p.3].
+
+Two sources measure Fragment C. CE2019 fits four circles to its X-rays at once (zodiac inner
+edge, zodiac–calendar boundary, calendar outer edge, holes): precise in proportion, but its
+millimeter scale it calls not "terribly precise" [CE2019 n.9]. IAM2016 fits the dial's outer
+edge on the CT at 81 ± 3 mm. So the radii are CE2019's proportions scaled to 81 mm. The planet
+rings are not published as numbers: they were measured at the dark grooves between the rings of
+the 2021 display [F2021 Fig. 7], along seven directions (agreeing to 2 pixels in 639), scaled by
+the same 81 mm edge. On that figure the zodiac's inner edge and the zodiac–calendar boundary fall
+within 0.15 mm of the CE2019 radii, so the two sources agree.
+
+**The zodiac's place.** 0° (the start of Krios) stands straight up, the signs running clockwise
+seen from the front. Measured on [F2021 Fig. 7]: the middles of the twelve sign names fall on
+average 0.9° from 15°, 45°, … 345°. It puts Chelai and Skorpios at the lower left, where
+Fragment C, the dial's lower left corner, preserves them.
+
+**b1 against the zodiac.** In the 2021 model the Date pointer is fixed to the Circular Plate,
+which the long pillars fix to b1, so the pointer turns with b1 and reads the mean Sun
+[F2021-SI p.51]. Which way it points on b1 isn't published; it is taken along Spoke A. So at the
+epoch, with the mean Sun at 46.53°, b1 has turned 16.53° from where Fragment A shows it
+(`MainDrive.turnsAtEpoch`). `MainDrive.datePointerDirection(at:)` gives the pointer's direction
+exactly, from the same fractions as the back gearing's mean Sun.
+
+**Pillars and plates** (positions on b1 unturned; they turn with it):
+
+| Part | Numbers | Where they come from |
+|---|---|---|
+| Long pillars | four, 45° from the spokes; 32.0 mm tall, 27.5 to the shoulder, 9.1 × 7.0 mm | [FJ2012 §2.7.2, §4.2.2; F2021-SI §6.2.2]; outer face on b1's root circle: chosen |
+| Short pillars | four, in pairs near Spokes B and D; 20.4 mm tall, 16.2 to the shoulder, 5.0 × 4.4 mm | [FJ2012 §2.7.3, §4.2.1; F2021-SI §6.2.2]; one under each corner of the Strap: chosen |
+| Strap | 123.0 × 25.3 mm, 1.6 mm thick, 11° clockwise of Spokes B and D | length [FJ2012 §4.2.1]; width as the D-plate [F2021-SI p.36]; 11° [F2021-SI p.37], side chosen |
+| Circular Plate | 65.0 mm radius, 2.0 mm thick, hole 9.0 mm | radius as the 2012 model's plate [FJ2012 §4.2.2]; thickness [F2021-SI §6.2.2]; hole: the 8.8 mm output tubes [F2021-SI p.19] plus 0.2 mm, chosen |
+| Dial Plate | 170.5 mm wide, 1.5 mm of plate around the dial | [IAM2016 §1.5 (7–8)] |
+| Parapegma Plates | above and below the Dial Plate, the face as tall as the back plate | IAM2016 §1.5 (8)'s assumption |
+
 ## Files
 
 - `Sources/Mechanism/BackLayout.swift`: `PlanePoint`, `Provenance`, the axes, meshes, layers and plate
@@ -119,7 +180,11 @@ taken the same at the top [IAM2016 §1.5 (8)]): 314.5 mm tall, from y = −164.5
   the plate (`BackDials.metonicPointerAngle` and the others), the Games dividers' tilt
 - `Sources/Mechanism/GearSpec.swift`: `GearSpec.back`, every gear behind b1 [F2021-SI Table S8]
   and the hypothetical ones
-- `Sources/AntikytheraApp/LayoutDrawing.swift`: the SVG drawing; `LaunchOptions.swift` (`--layout`)
+- `Sources/Mechanism/FrontLayout.swift`: the front rings, the zodiac's place, the Date
+  pointer on b1, the pillars, the Strap, the Circular Plate and the front plates;
+  `MainDrive.swift`: b1's turn at the epoch and the Date pointer's direction
+- `Sources/AntikytheraApp/LayoutDrawing.swift` (back) and `FrontLayoutDrawing.swift` (front): the
+  SVG drawings; `LaunchOptions.swift` (`--layout`, `--face`)
 
 ## How it was checked
 
@@ -137,7 +202,19 @@ taken the same at the top [IAM2016 §1.5 (8)]): 314.5 mm tall, from y = −164.5
 - `MetonicCalendarTests/gamesYearChangesAtTheTiltedDividers`: the Games year changes 30 to 31 days
   after each quarter turn, not at it.
 - `LayoutDrawingTests`: the drawing is well-formed SVG with every axis, a divider at every cell
-  boundary of both spirals, and the five pointers. `LaunchOptionsTests` covers `--layout`.
+  boundary of both spirals, and the five pointers. `LaunchOptionsTests` covers `--layout` and `--face`.
+- `FrontLayoutTests`: the rings in the published order, each starting where the last ends, the
+  outer edge 81 mm; the zodiac and calendar in CE2019's proportions, the holes under the calendar
+  ring within IAM2016's 74.0 ± 3 mm; Chelai and Skorpios at the lower left; the Date pointer at
+  46.53° at the epoch and on the back gearing's mean Sun a quarter year later, in 500 BC and in
+  AD 2100; b1 at 16.53° at the epoch; the long pillars 45° from the spokes, every pillar inside
+  b1's root circle and on its rim; the short pillars in opposite pairs under the Strap, each pair's
+  middle 11° off its spoke; the Circular Plate over the long pillars, everything inside the Dial Plate.
+- `FrontLayoutDrawingTests`: the front drawing is well-formed SVG with every ring, the twelve
+  signs and 348 degree marks, the eight pillars, the Strap and the Date pointer.
+- The front drawing was looked at, rendered at the epoch and at the summer solstice of 205 BC
+  (June 26): the pointer in Tauros at 46.53° and at 90.33°, the start of Karkinos, with b1 at
+  60.33°; the long pillars at 3, 6, 9 and 12 o'clock at the epoch (one-off, step 3b).
 - The drawings above were looked at against F2008's Fig. 2: the Games dial right of n and the
   Callippic left, the Exeligmos dial up and right of g, the Saros spiral starting at the top
   (one-off, step 3a).
@@ -149,6 +226,10 @@ taken the same at the top [IAM2016 §1.5 (8)]): 314.5 mm tall, from y = −164.5
   Metonic-year-1 pointer test and `theTwoSpiralsEndAtOnePoint` (one-off, step 3a).
 
 ## Not checked
+
+- The planet rings' radii against anything but the 2021 figure: they are the 2021 model's design.
+- The Strap's side (clockwise of the spokes or anticlockwise) and the short pillars' exact places
+  against Fragment A's photographs.
 
 - The chosen axes against the CT volume of Fragment A (not downloaded; its license isn't
   confirmed): only their side was checked, by eye, against Fragment A's photograph.
@@ -163,6 +244,13 @@ taken the same at the top [IAM2016 §1.5 (8)]): 314.5 mm tall, from y = −164.5
 - The cell boundaries are radial lines from the pointer's axis; where the real dividers were
   aimed is not modeled.
 - k1 and k2 are not placed: they turn with the e3/e4 table (step 4).
+- With the Strap 11° off the spokes and as wide as the D-plate, one short pillar of each pair
+  stands about 1.3° from its spoke, on the spoke's end at the rim, where FJ2012 §2.7.3 suggests
+  the pillars were kept off the dovetail joints. The published numbers allow no other place under
+  the Strap's corners.
+- The front drawing shows the circle of holes, not the holes: their count is a setting (step 6).
+- The calendar ring's rotation (it is movable) and the Sun, Moon and planet pointers are steps 6
+  and 7.
 
 ## Decisions
 
@@ -176,5 +264,13 @@ taken the same at the top [IAM2016 §1.5 (8)]): 314.5 mm tall, from y = −164.5
 - The Games year changes at its dividers, 7.5° past each quarter: the dial reads year 4 for the
   first month of Metonic year 1 (step 3a). The Callippic quarters stay straight.
 - The Callippic dial mirrors the Games dial across n (step 3a).
-- `--layout` draws the back face only; `--face front` comes with step 3b.
+- `--layout` draws the back face; `--face front` the front (step 3b).
+- Zodiac and calendar radii: CE2019's proportions scaled to IAM2016's 81 mm edge, not IAM2016's
+  74.0 mm hole circle alone (owner, 2026-12-06). Price's 62.5 mm zodiac edge is not used.
+- Planet ring radii measured on the 2021 display [F2021 Fig. 7], not spaced evenly (owner,
+  2026-12-06).
+- The zodiac's 0° straight up, measured on [F2021 Fig. 7] (step 3b).
+- The Date pointer stands on b1 along Spoke A (chosen: not published); b1's angle follows from it
+  so the pointer reads the mean Sun (owner, 2026-12-06).
+- Short pillars under the Strap's corners, the Strap 11° clockwise of Spokes B and D (step 3b).
 - The back face's layout, as drawn here, approved (owner, 2026-12-06).
