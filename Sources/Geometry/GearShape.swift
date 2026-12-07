@@ -38,12 +38,17 @@ public enum GearShape {
     /// spoke, half the spoke's width off the spoke's center line. At radius r that line is
     /// asin(halfWidth / r) round from the spoke's center line.
     static func windows(_ gear: GearSpec, _ spokes: SpokeLayout) -> [[SIMD2<Double>]] {
+        let count = spokes.count ?? gear.spokes
+        // No spokes: a toothed ring, open inside its rim.
+        guard count > 0 else {
+            return [Outline.circle(radius: spokes.rimInnerRadius, maxStep: maxArcStep).reversed()]
+        }
         let halfWidth = spokes.spokeWidth / 2
         let (hub, rim) = (spokes.hubRadius, spokes.rimInnerRadius)
         let atHub = asin(halfWidth / hub), atRim = asin(halfWidth / rim)
-        return (0..<gear.spokes).map { k in
-            let first = spokeAngle(k, of: gear)
-            let next = first + 2 * Double.pi / Double(gear.spokes)
+        return (0..<count).map { k in
+            let first = spokeAngle(k, count: count, firstSpoke: gear.firstSpoke)
+            let next = first + 2 * Double.pi / Double(count)
             // Counterclockwise round the opening: out along the first spoke, round the rim,
             // in along the next spoke, back round the hub; then reversed into a hole.
             let rimArc = arc(radius: rim, from: first + atRim, to: next - atRim)
@@ -55,7 +60,7 @@ public enum GearShape {
     /// The round holes in the spokes, each a clockwise circle (a hole).
     static func bearings(_ gear: GearSpec, _ spokes: SpokeLayout) -> [[SIMD2<Double>]] {
         gear.bearings.map { bearing in
-            let center = point(bearing.radius, spokeAngle(bearing.spoke, of: gear))
+            let center = point(bearing.radius, spokeAngle(bearing.spoke, count: gear.spokes, firstSpoke: gear.firstSpoke))
             return Outline.circle(radius: spokes.bearingDiameter / 2, maxStep: 2 * Double.pi / 24)
                 .reversed().map { center + $0 }
         }
@@ -64,8 +69,8 @@ public enum GearShape {
     /// Spoke k's direction as an angle counterclockwise from +x (the outline's own measure):
     /// `GearSpec.firstSpoke` and the spokes after it go clockwise from 12 o'clock, the opposite
     /// way round from +y.
-    static func spokeAngle(_ k: Int, of gear: GearSpec) -> Double {
-        Double.pi / 2 - gear.firstSpoke - 2 * Double.pi * Double(k) / Double(gear.spokes)
+    static func spokeAngle(_ k: Int, count: Int, firstSpoke: Double) -> Double {
+        Double.pi / 2 - firstSpoke - 2 * Double.pi * Double(k) / Double(count)
     }
 
     /// Points along a circular arc from angle `from` to `to` (either way round), both ends included.
@@ -87,12 +92,32 @@ public struct SpokeLayout: Sendable, Equatable {
     public let spokeWidth: Double
     public let hubRadius: Double
     public let bearingDiameter: Double
+    /// How many spokes, where the count is chosen rather than published (`GearSpec.spokes`);
+    /// 0 for a toothed ring with no spokes or hub.
+    public let count: Int?
 
-    public init(rimInnerRadius: Double, spokeWidth: Double, hubRadius: Double, bearingDiameter: Double) {
+    public init(rimInnerRadius: Double, spokeWidth: Double, hubRadius: Double, bearingDiameter: Double,
+                count: Int? = nil) {
         self.rimInnerRadius = rimInnerRadius
         self.spokeWidth = spokeWidth
         self.hubRadius = hubRadius
         self.bearingDiameter = bearingDiameter
+        self.count = count
+    }
+
+    /// A back gear's spokes, all chosen: no paper counts the back gears' spokes. Gears whose root
+    /// circle is 12 mm or more get four, so the gearing behind them shows; smaller ones are solid
+    /// discs (nil). e4 shares its layer with e5 on the same axis, so it is a toothed ring with a
+    /// 4 mm rim, held to e3 (by fittings not drawn), leaving room for k1 and k2 inside it (step 4b).
+    public static func back(for gear: GearSpec) -> SpokeLayout? {
+        if gear.label == "e4" {
+            return SpokeLayout(rimInnerRadius: gear.rootRadius - 4, spokeWidth: 0, hubRadius: 0,
+                               bearingDiameter: 0, count: 0)  // chosen (step 4a)
+        }
+        guard gear.rootRadius >= 12 else { return nil }  // chosen (step 4a)
+        let r = gear.rootRadius
+        return SpokeLayout(rimInnerRadius: r - max(1.5, 0.1 * r), spokeWidth: max(1.5, 0.12 * r),
+                           hubRadius: max(2.5, 0.15 * r), bearingDiameter: 0, count: 4)  // chosen (step 4a)
     }
 
     /// b1: the rim and spokes as measured (`GearSpec.b1`, [FJ2012 §2.6]); the hub and the holes

@@ -10,6 +10,8 @@ Everything it does can also be done without the window, or sent to a running win
 - `--readout` prints the moment and every dial's reading;
 - `--layout` writes a flat drawing of one face as an SVG file, the back or, with `--face front`,
   the front ([layout.md](layout.md));
+- `--plates` (and View → Plates in the window) shows the front and back plates, hidden unless
+  asked for ([back-gearing-3d.md](back-gearing-3d.md));
 - `--control` makes the window listen for commands on a local socket, which
   `scripts/control.sh` sends.
 
@@ -18,7 +20,7 @@ Everything it does can also be done without the window, or sent to a running win
 ```
 .build/release/Antikythera                                   # the window, now, from the front
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
-.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--size 1920x1080]
+.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--plates front,back|none] [--size 1920x1080]
 .build/release/Antikythera --readout --date -204-05-12
 .build/release/Antikythera --layout back.svg --date -204-08-25
 .build/release/Antikythera --layout front.svg --face front --date -204-05-12
@@ -31,7 +33,8 @@ With a window started with `--control`:
 ```
 scripts/control.sh date -204-08-11T20:51     # show that moment
 scripts/control.sh view back                 # look at a face: front or back
-scripts/control.sh camera 30 20 300          # orbit and zoom: yaw°, pitch°, distance in mm
+scripts/control.sh camera 30 20 400          # orbit and zoom: yaw°, pitch°, distance in mm
+scripts/control.sh plates back               # which plates to draw: front, back, front,back or none
 scripts/control.sh capture frame.png         # save the window's frame
 scripts/control.sh readout                   # as --readout prints it
 ```
@@ -40,12 +43,12 @@ Each prints the window's reply (one line, `date -0204-08-11 20:51:00`; one per r
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render`, `--view` with
-`--readout` or `--layout`, `--face` without `--layout`) and unknown commands are refused rather than ignored: a bad option prints the usage
+`--readout` or `--layout`, `--face` without `--layout`, `--plates` with `--readout` or `--layout`) and unknown commands are refused rather than ignored: a bad option prints the usage
 and exits 2, a failed `--render` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
 says otherwise (1 to 16384 a side). Without `--date` the window opens at the moment it was
 started and stays there; it doesn't follow the clock.
 
-The views `front` and `back` look at a face from 20° below, 300 mm from b1's center, with a 30°
+The views `front` and `back` look at a face from 20° below, 400 mm from b1's center (enough for the whole back gearing), with a 30°
 field of view; dragging turns the view about the vertical and tilts it up to straight above or
 below; zooming goes from 40 to 1200 mm. In `camera`, yaw 0 is the front and 180 the back;
 positive pitch puts the camera below b1, looking up.
@@ -61,7 +64,8 @@ positive pitch puts the camera below b1, looking up.
   gray background by how much of the pixel the parts cover. No part shadows or reflects another.
   Lepine's ray tracing, ambient occlusion and depth of field were left out (Part 2).
 - **Bronze** (`Material.bronze`): a metal of sRGB base color (0.74, 0.52, 0.30), roughness 0.3,
-  chosen by eye.
+  chosen by eye. Hypothetical parts are `Material.paleBronze`, sRGB (0.70, 0.66, 0.60), roughness
+  0.45, also chosen by eye; the date label's third line says what the paler parts are.
 - **Control channel** (`ControlChannel`): a Unix-domain socket at `/tmp/antikythera-<user id>.sock`
   (or the path after `--control`). One connection per command: a line in, a reply out. A
   connection that sends nothing for 5 s is dropped; a client that hangs up early can't stop the
@@ -74,7 +78,7 @@ positive pitch puts the camera below b1, looking up.
 
 - `Sources/AntikytheraApp/`: `AntikytheraMain.swift` (entry), `LaunchOptions.swift`,
   `AntikytheraApp.swift` (window, date label), `MechanismView.swift`, `Viewer.swift`,
-  `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismScene.swift`,
+  `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismScene.swift`, `Plate.swift`,
   `Readout.swift`, `LayoutDrawing.swift` and `FrontLayoutDrawing.swift` (`--layout`)
 - `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`, `Material.swift`,
   `Camera.swift`, `OffscreenImage.swift`, `RenderScene.swift`, `GPUMesh.swift`, and the studio
@@ -85,7 +89,7 @@ positive pitch puts the camera below b1, looking up.
 ## How it was checked
 
 - `ControlChannelTests`: over a real socket, `date`, `readout`, `view`, `camera` (held in
-  range) and `capture` (a PNG of the window's size); bad commands answered `error:` with nothing
+  range), `capture` (a PNG of the window's size) and `plates`; bad commands answered `error:` with nothing
   changed; a client that hangs up before its reply leaves the channel working; a second channel
   at a taken path is refused.
 - `LaunchOptionsTests`, `ReadoutTests`, `ReferenceImageTests` (two stored frames).
@@ -99,7 +103,7 @@ positive pitch puts the camera below b1, looking up.
 
 ## Not checked
 
-- How dragging, scrolling and pinching feel, and the date label's look: by hand.
+- How dragging, scrolling and pinching feel, the date label's look, and View → Plates: by hand.
 - Whether the bronze and the studio light look right to the eye: by hand.
 
 ## Known limits

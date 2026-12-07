@@ -14,8 +14,8 @@ public struct Arbor: Sendable, Equatable {
     public var isHypothetical: Bool { gears.contains { $0.hasSuffix("*") } }
 
     /// Turns since the epoch, exactly; negative before it. Every arbor starts from 0 at the
-    /// epoch (chosen: not published, step 2a; step 4 sets each one's starting angle so the teeth
-    /// mesh). Where a pointer starts on its dial is `BackDials`' business.
+    /// epoch (chosen: not published, step 2a). Where each gear is fixed on it, so the teeth mesh,
+    /// is `BackGearAngles`' business (step 4a); where a pointer starts on its dial is `BackDials'`.
     public func turns(at moment: Moment) -> Fraction {
         rate * MainDrive.turns(at: moment)
     }

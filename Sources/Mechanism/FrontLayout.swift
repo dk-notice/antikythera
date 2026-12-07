@@ -201,6 +201,16 @@ public enum FrontLayout {
         -plateWidth / 2, plateWidth / 2, dialRadius + dialMargin, BackLayout.plate.maxY)
     public static let lowerParapegmaPlate: (minX: Double, maxX: Double, minY: Double, maxY: Double) = (
         -plateWidth / 2, plateWidth / 2, BackLayout.plate.minY, -(dialRadius + dialMargin))
+
+    /// The front plates' thickness, taken as the back plate's (`BackLayout.plateThickness`).
+    public static let plateThickness = BackLayout.plateThickness  // chosen (step 4a)
+    /// The gap between the long pillars' tops, the frontmost part on b1, and the front plates'
+    /// back face. No paper gives the depth from b1 to the front plates.
+    public static let plateGap = 1.0  // chosen: not published (step 4a)
+    /// The front plates' middle plane, millimeters along +Z from b1's middle.
+    public static let plateMiddle = GearSpec.b1.thickness / 2 + longHeight + plateGap + plateThickness / 2
+    /// The hole in the Dial Plate for the output tubes: as the Circular Plate's (step 3b).
+    public static let dialPlateHole = circularPlateHole
 }
 
 extension PlanePoint {

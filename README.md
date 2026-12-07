@@ -15,8 +15,9 @@ exactly the ways the original was, no more and no less. Parts with no surviving 
 planet gearing, the Dragon Hand) are labelled hypothetical. Every part is generated from code; no
 outside models or images of the mechanism are included.
 
-**Status:** being built. So far: the main drive wheel b1, turning with the date, in a window,
-from the command line, and over a control channel; and, worked out from the gearing in
+**Status:** being built. So far: b1 and every gear behind it that turns about a fixed axis,
+drawn in 3D with their teeth meshing, turning with the date, in a window, from the command line,
+and over a control channel, with the plates shown or hidden; and, worked out from the gearing in
 `--readout` but not yet drawn, every back dial's reading by name (the Metonic calendar's year and
 month, the Saros cell, the Callippic period, the Games dial's year and festivals, the Exeligmos
 hours) and the Moon's longitude and phase, with the pin-and-slot's lunar anomaly; and the layout
@@ -24,7 +25,7 @@ of both faces as flat drawings, `--layout`: on the back every arbor, the spirals
 and the pointers at a date; on the front the dial's rings and zodiac, the pillars and plates, and
 the Date pointer at a date. The plan is in [docs/plan.md](docs/plan.md).
 
-![The main drive wheel b1, from the front](Tests/AppTests/References/front-quarter-year.png)
+![The back gearing, from the back](Tests/AppTests/References/back-quarter-year.png)
 
 ## Requirements
 
@@ -47,7 +48,8 @@ Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)).
 
 ```
 .build/release/Antikythera --date -204-05-12               # the window at 205 BC May 12 (UT)
-.build/release/Antikythera --render b1.png --date -204-08-12T13:21 --view back
+.build/release/Antikythera --render back.png --date -204-08-12T13:21 --view back
+.build/release/Antikythera --render covered.png --view back --plates back   # with the back plate shown
 .build/release/Antikythera --readout --date -204-05-12     # the date and every reading, as text
 .build/release/Antikythera --layout back.svg --date -204-08-25   # the back face's layout, as an SVG drawing
 .build/release/Antikythera --layout front.svg --face front --date -204-05-12   # the front face's layout, as an SVG drawing
@@ -55,7 +57,8 @@ Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)).
 scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from a terminal
 ```
 
-Drag to orbit, scroll or pinch to zoom. Dates are UT, on the Julian calendar before
+Drag to orbit, scroll or pinch to zoom. View → Plates shows or hides the front and back plates
+(hidden at first, so the gearing can be seen). Dates are UT, on the Julian calendar before
 15 October 1582; years are astronomical (205 BC is −204). Details:
 [Window, render and commands](docs/features/window-and-commands.md),
 [Dates and time](docs/features/dates-and-time.md).

@@ -30,7 +30,8 @@ public enum Provenance: Sendable, Equatable {
 }
 
 /// Where every arbor behind b1 stands, which layer each gear turns in, which gears mesh, and the
-/// back plate's outline. Built in step 3a (docs/features/layout.md); step 4 draws the gears here.
+/// back plate's outline, and how deep each layer is. Built in step 3a (docs/features/layout.md);
+/// depths and shafts added in step 4a (docs/features/back-gearing-3d.md).
 ///
 /// No paper gives the back arbors' positions as numbers. Six axes are measured: b (b1's
 /// center), n (the Metonic dial's) 65 mm above it and g (the Saros dial's) 79.5 mm below it, all
@@ -67,8 +68,8 @@ public enum BackLayout {
 
     /// Each gear's layer, counted from b1 (0) towards the back plate (10): the order of the rows
     /// of the 2008 gearing diagram [F2008-SI Fig. 14]. Gears in the same layer turn in one plane,
-    /// so they must not overlap unless they mesh; how deep each layer is, in millimeters, is step 4's.
-    /// k1 and k2 ride on the e3/e4 table and turn with it, so they have no fixed place (step 4).
+    /// so they must not overlap unless they mesh; how deep each layer is: `layerMiddles`.
+    /// k1 and k2 ride on the e3/e4 table and turn with it, so they have no fixed place (step 4b).
     public static let layers: [String: Int] = [
         "b1": 0,
         "b2": 1, "c1": 1, "l1": 1,
@@ -84,6 +85,56 @@ public enum BackLayout {
 
     /// The back plate's layer: pointers on dial axes pass through it.
     public static let plateLayer = 10
+
+    // MARK: Depth: the layers front to back
+
+    /// The gap between one layer's back face and the next layer's front face, so gears in
+    /// neighboring layers turn without rubbing. No paper gives the spacing behind b1; Fragment A
+    /// has gears packed nearly face to face, five layers in about 8 mm [F2021-SI §5.5.2; FJ2012].
+    public static let layerGap = 0.4  // chosen: not published (step 4a)
+
+    /// How thick a layer is: its thickest gear.
+    public static func layerThickness(_ layer: Int) -> Double {
+        layers.filter { $0.value == layer }.compactMap { GearSpec.back($0.key)?.thickness }.max() ?? 0
+    }
+
+    /// Each layer's middle plane, in millimeters along +Z (from the back face towards the front),
+    /// indexed by layer: b1's middle is 0 (CLAUDE.md, "Units"), and each layer after it starts a
+    /// `layerGap` behind the one before. Gears in one layer share its middle plane, so meshing
+    /// gears of different thickness overlap round their middles. Index `plateLayer` is the back
+    /// plate's middle.
+    public static let layerMiddles: [Double] = {
+        var middles = [0.0]
+        var back = -layerThickness(0) / 2
+        for layer in 1...plateLayer {
+            let thickness = layer == plateLayer ? plateThickness : layerThickness(layer)
+            middles.append(back - layerGap - thickness / 2)
+            back -= layerGap + thickness
+        }
+        return middles
+    }()
+
+    /// The back plate's thickness, taken as the inscribed back cover plate's, "about two
+    /// millimeters" [IAM2016 §5.1].
+    public static let plateThickness = 2.0  // chosen from [IAM2016 §5.1] (step 4a)
+
+    /// The middle plane of a gear (its layer's).
+    public static func middle(of gear: String) -> Double {
+        guard let layer = layers[gear] else { preconditionFailure("BackLayout: no layer for \(gear)") }
+        return layerMiddles[layer]
+    }
+
+    /// A shaft's radius: no shaft behind b1 is measured.
+    public static let shaftRadius = 1.0  // chosen: not published (step 3a)
+
+    /// The shaft on an axis: from its frontmost gear's middle to its backmost one's, or on to the
+    /// back plate's middle for a dial's pointer. Z values, back first.
+    public static func shaft(of axis: Axis) -> ClosedRange<Double> {
+        let own = layers.filter { axisName(of: $0.key) == axis.name }.map(\.value)
+        let front = own.min()!
+        let back = axis.carriesDial ? plateLayer : own.max()!
+        return layerMiddles[back]...layerMiddles[front]
+    }
 
     /// The axis a gear turns about: its label's letter, or the Callippic gear's own axis.
     public static func axisName(of gear: String) -> String {

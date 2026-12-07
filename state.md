@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-06 (step 3b done: the front face's layout; step 4, the back gearing drawn, is next)
+Updated: 2026-12-06 (step 4a done: the fixed back gears in 3D and the plates switch; step 4b, the pin-and-slot on the e3/e4 table, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,21 +21,23 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–3 are done;
-  step 4 (the back gearing drawn) is next: start it with `/next-step`.
-- What exists: b1 drawn and turning with the date, in a window, from `--render` and `--readout`,
-  and over the control channel; in `--readout`, every back arbor's exact turns, every back dial
-  read by name and position, and the Moon's longitude and phase; both faces' layouts as numbers
-  and SVG drawings, `--layout [--face front]` (`docs/features/layout.md`). Lepine
-  (`dk-notice/lepine`, beside this project) is still the source for anything more of its renderer
-  (ray tracing in Part 2); Foldscape (`dk-notice/foldscape`) is the model for video export
-  (`MovieWriter.swift`, its `docs/features/timeline-and-video.md`).
-- Both faces' layout drawings are approved (owner, 2026-12-06), so step 4 can start.
-- b1 now stands at its real angle: turned 16.53° from Fragment A's position at the epoch, so the
-  Date pointer along Spoke A reads the mean Sun (`MainDrive.turnsAtEpoch`).
-- For step 4: the gears go on the axes in `BackLayout`; each layer's depth in millimeters, the
-  gears' spokes (`GearSpec.back` has none yet), and k1/k2 on the e3/e4 table are still to do.
-  Every back arbor's own angle is still 0 at the epoch (step 4 sets them so the teeth mesh).
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–3 and 4a are
+  done; step 4b (k1 and k2 on the e3/e4 table, the pin-and-slot, e6/e1 and b3 turning unevenly)
+  is next: start it with `/next-step`.
+- What exists: b1 and every back gear that turns about a fixed axis, drawn meshing and turning
+  with the date, in a window, from `--render` and over the control channel; the plates shown or
+  hidden (`--plates`, `plates`, View → Plates), hidden by default; in `--readout`, every back
+  arbor's exact turns, every back dial by name, and the Moon's longitude and phase; both faces'
+  layouts as SVG drawings (`--layout`). Lepine (`dk-notice/lepine`, beside this project) is still
+  the source for anything more of its renderer (ray tracing in Part 2); Foldscape
+  (`dk-notice/foldscape`) is the model for video export (`MovieWriter.swift`, its
+  `docs/features/timeline-and-video.md`).
+- For step 4b: k1 sits in e5's layer (6) and k2 in e6's (7), inside e4's ring (rim 4 mm inside
+  its root circle, so up to about 45 mm from e); k1's axis 25.85 mm from e (e5 ~ k1), k2's 1.1 mm
+  from k1 [F2006] and 27.15 mm from e (k2 ~ e6), so k2 is not straight out from k1. Where the pin
+  points on k1 must make the anomaly 0 (apogee) at the epoch, as `PinAndSlot.correction` has it.
+  b3's turn must match `Moon.longitude`. The shafts on the e and b axes already span e1, e6 and
+  b3's layers.
 - For steps 6 and 7: the front rings, zodiac and pillars are in `FrontLayout`; the calendar
   ring's rotation, the hole count, and the Sun, Moon and planet pointers are still to do. Check
   the Front Cover's Mercury relation first (`docs/plan.md`, step 7).
@@ -104,6 +106,10 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
+- Agreed with the step-4 proposal (owner, 2026-12-06): step 4 split into 4a (fixed gears, plates)
+  and 4b (pin-and-slot); each gear, not each arbor, gets its own starting angle so the teeth mesh
+  and the pointers' starts stay; plates hidden by default until steps 5 and 6 put dials on them.
+- New reference pictures, with the back gearing, approved (owner, 2026-12-06).
 - Agreed with the step-2b proposal (owner, 2026-12-06): pin-and-slot geometry from F2006 (1.1 mm,
   9.6 mm); the Moon starts opposite the mean Sun at FM1; phase = Moon minus mean Sun (2021); the
   month test checks every surviving month on the dial [J2020 Table 3]; skipped days parked.
@@ -133,6 +139,9 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Front rings, the zodiac's place, the Date pointer on b1, pillars and plates are in
   `FrontLayout`; b1's angle comes from `MainDrive.turnsAtEpoch`, so the Date pointer stays on the
   mean Sun (`FrontLayoutTests`).
+- Each back gear's angle is `BackGearAngles` (its arbor's turns plus a fixed starting angle);
+  a change to a gear's teeth, axis or starting angle must keep `BackGearMeshTests` passing (teeth
+  never cross). Layer depths are `BackLayout.layerMiddles` (`gearsInDifferentLayersAreApartFrontToBack`).
 - Arbor positions, gear layers and the back plate are in `BackLayout`, dial shapes and pointer
   directions in `BackDialLayout`; a moved axis or resized gear must keep `BackLayoutTests`
   passing (meshing distances, no collisions, everything on the plate).
@@ -152,8 +161,9 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 
 ## Known limits
 
-- Only b1 is drawn in 3D; both faces exist as flat layout drawings. The window's date
-  changes only through the control channel until step 8.
+- In 3D: b1 and the fixed back gears only; no Moon train (4b), dials (5) or front gearing (6,
+  7); the plates are plain slabs. The window's date changes only through the control channel
+  until step 8.
 - The Moon and dials are checked against the sky only roughly (one-off, against Meeus): JPL in
   step 6.
 

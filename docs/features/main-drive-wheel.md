@@ -10,7 +10,8 @@ it (`BackGearing`, [back-gearing.md](back-gearing.md)).
 
 *From the front, 205 BC August 12, 13:21 UT, 92 days after the epoch: b1 has turned about 90.7°
 since then, 107.2° from where Fragment A shows it, so the two spokes with round holes (B and C)
-stand at about half past 7 and half past 10.*
+stand at about half past 7 and half past 10. The back gearing shows through the openings between
+the spokes ([back-gearing-3d.md](back-gearing-3d.md)).*
 
 ## How to use it
 

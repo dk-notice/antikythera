@@ -3,15 +3,18 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--view front|back] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--view front|back] [--plates <list>] [--control [<socket path>]]
 ///         opens the window; --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back] [--size <w>x<h>]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates <list>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
 ///     Antikythera --readout [--date <date>]
 ///         prints the moment and every dial's reading
 ///     Antikythera --layout <file.svg> [--face back|front] [--date <date>]
 ///         writes a flat drawing of one face (the back without --face), pointers at the date
 ///         (`LayoutDrawing`, `FrontLayoutDrawing`)
+///
+/// `--plates` lists the plates to draw, `front,back`, `front`, `back` or `none` (the default:
+/// `Plate.shownByDefault`).
 ///
 /// Dates are UT, Julian calendar before 15 October 1582: `-204-05-12`, `2026-12-06T18:30`.
 /// Without `--date`, now.
@@ -27,10 +30,11 @@ struct LaunchOptions: Equatable {
     /// Nil: now, read from the clock when the action runs.
     var date: CalendarDate?
     var view = OrbitCamera.View.front
+    var plates = Plate.shownByDefault
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--view front|back] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back] [--size <width>x<height>]
+        usage: Antikythera [--date <date>] [--view front|back] [--plates front,back|none] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates front,back|none] [--size <width>x<height>]
                Antikythera --readout [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
         dates are UT, Julian calendar before 1582-10-15: -204-05-12, 2026-12-06T18:30
@@ -82,6 +86,11 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--view needs front or back"))
                 }
                 options.view = view
+            case "--plates":
+                guard let text = rest.popFirst(), let plates = Plate.set(from: text) else {
+                    return .failure(CommandError("--plates needs front, back, front,back or none"))
+                }
+                options.plates = plates
             case "--size":
                 let parts = rest.popFirst()?.split(separator: "x") ?? []
                 guard parts.count == 2, let w = Int(parts[0]), let h = Int(parts[1]),
@@ -102,6 +111,9 @@ struct LaunchOptions: Equatable {
         }
         if layout != nil && arguments.contains("--view") {
             return .failure(CommandError("--layout picks its face with --face, not --view"))
+        }
+        if (readout || layout != nil) && arguments.contains("--plates") {
+            return .failure(CommandError("--plates is for the window and --render"))
         }
         if layout == nil && arguments.contains("--face") {
             return .failure(CommandError("--face is for --layout only"))

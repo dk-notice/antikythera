@@ -30,12 +30,21 @@ import Testing
         #expect(parse("--layout front.svg --face front")?.action == .layout(path: "front.svg", face: .front))
     }
 
+    @Test func platesAreHiddenUnlessListed() throws {
+        #expect(try #require(parse("--render a.png")).plates == [])
+        #expect(try #require(parse("--render a.png --plates front,back")).plates == [.front, .back])
+        #expect(try #require(parse("--plates back")).plates == [.back])
+        #expect(try #require(parse("--plates none")).plates == [])
+    }
+
     @Test func refusesWhatItCantDo() {
         for line in ["--render", "--render a.png --readout", "--readout --control", "--date 2026-02-30",
                      "--view side", "--render a.png --size 0x10", "--render a.png --size 640", "--frobnicate",
                      "--size 640x400", "--readout --view back",
                      "--layout", "--layout a.svg --readout", "--layout a.svg --view front",
-                     "--layout a.svg --face side", "--layout a.svg --face", "--readout --face front"] {
+                     "--layout a.svg --face side", "--layout a.svg --face", "--readout --face front",
+                     "--plates side", "--plates", "--plates front,side", "--plates front,", "--readout --plates back",
+                     "--layout a.svg --plates back"] {
             #expect(parse(line) == nil, "\(line)")
         }
     }

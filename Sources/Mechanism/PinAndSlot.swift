@@ -6,7 +6,7 @@ import Foundation
 /// anomaly, in the period of the anomalistic month [F2006; F2006-SN pp.21–22].
 ///
 /// Only the ratio of offset to pin distance matters to the motion; the millimeters are kept for
-/// drawing (step 4).
+/// drawing (step 4b).
 public enum PinAndSlot {
     /// Distance between the axes of k1 and k2, mm: "about 1.1 mm", estimated from the CT
     /// [F2006 Fig. 6].
