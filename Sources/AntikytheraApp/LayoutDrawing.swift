@@ -76,9 +76,9 @@ enum LayoutDrawing {
         let points = stride(from: 0.0, through: end, by: 1).map { spiral.slotPoint(degreesPastStart: $0) }
         lines.append(##"<polyline points="\##(points.map { "\(f(x($0))),\(f(y($0)))" }.joined(separator: " "))" fill="none" stroke="#6b5a3a" stroke-width="\##(f(BackDialLayout.slotWidth))"/>"##)
         let dividers = BackDialLayout.cellDividers(of: spiral)
-        for (cell, divider) in dividers.enumerated() {
+        for divider in dividers {
             lines.append(line(divider.inner, divider.outer, color: "#6b5a3a",
-                              width: cell == 0 || cell == spiral.cells ? 0.35 : 0.15, kind: "divider"))
+                              width: divider.cell == 0 || divider.cell == spiral.cells ? 0.35 : 0.15, kind: "divider"))
         }
         for run in BackDialLayout.scaleOuterEdge(of: spiral) {
             lines.append(##"<polyline class="scale-edge" points="\##(run.map { "\(f(x($0))),\(f(y($0)))" }.joined(separator: " "))" fill="none" stroke="#6b5a3a" stroke-width="0.15"/>"##)

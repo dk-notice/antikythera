@@ -116,9 +116,10 @@ public enum BackDialLayout {
     /// half the slot is drawn from the other center [ASCE2014 §4]. Where the two spirals' scales
     /// overlap, near the plate's middle [IAM2016 p.140], a line stops short of the other slot by
     /// `engravingClearance`.
-    public static func cellDividers(of spiral: Spiral) -> [(inner: PlanePoint, outer: PlanePoint)] {
+    /// A line the other slot would leave no room for is left out.
+    public static func cellDividers(of spiral: Spiral) -> [(cell: Int, inner: PlanePoint, outer: PlanePoint)] {
         let other = spiral == metonic ? saros : metonic
-        return (0...spiral.cells).map { cell in
+        return (0...spiral.cells).compactMap { cell in
             let degrees = Double(cell) * 360 / spiral.cellsPerTurn
             let inner = spiral.slotPoint(degreesPastStart: degrees).distance(to: spiral.center) + slotWidth / 2
             var outer = spiral.scaleOuterRadius(degreesPastStart: degrees)
@@ -126,7 +127,8 @@ public enum BackDialLayout {
                     < slotWidth / 2 + engravingClearance {
                 outer -= 0.05
             }
-            return (spiral.point(radius: inner, degreesPastStart: degrees),
+            guard outer > inner else { return nil }
+            return (cell, spiral.point(radius: inner, degreesPastStart: degrees),
                     spiral.point(radius: outer, degreesPastStart: degrees))
         }
     }
@@ -266,6 +268,16 @@ extension BackDials {
     public var gamesPointerAngle: Double { BackDialLayout.games.pointerAngle(turns: olympiadTurns.doubleValue) }
     public var callippicPointerAngle: Double { BackDialLayout.callippic.pointerAngle(turns: callippicTurns.doubleValue) }
     public var exeligmosPointerAngle: Double { BackDialLayout.exeligmos.pointerAngle(turns: exeligmosTurns.doubleValue) }
+
+    /// Where the pointer of one of `BackDialLayout.subsidiaryDials` points.
+    public func pointerAngle(on dial: BackDialLayout.SubsidiaryDial) -> Double {
+        switch dial {
+        case BackDialLayout.games: gamesPointerAngle
+        case BackDialLayout.callippic: callippicPointerAngle
+        case BackDialLayout.exeligmos: exeligmosPointerAngle
+        default: preconditionFailure("BackDials: no reading for the \(dial.name) dial")
+        }
+    }
 }
 
 extension PlanePoint {

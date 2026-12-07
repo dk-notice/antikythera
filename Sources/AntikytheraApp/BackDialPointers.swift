@@ -20,9 +20,10 @@ struct BackDialPointers {
     /// The engraved lines: 0.25 mm wide, 0.06 mm deep, standing 0.05 mm proud of the plate.
     static let engravingWidth = 0.25   // chosen: not published (step 5b)
     static let engravingDepth = 0.06   // chosen (step 5b)
-    static let engravingMiddle = plateBack - 0.02
+    static let engravingMiddle = plateBack - 0.02  // chosen (step 5b)
 
-    static let smallThickness = 1.0
+    /// The thickest small pointer, so none reaches into the plate or the spiral pointers.
+    static let smallThickness = BackDialLayout.subsidiaryDials.map { BackDialLayout.pointerSize(of: $0).thickness }.max()!
     static var smallMiddle: Double { plateBack - gap - smallThickness / 2 }
     static var spiralMiddle: Double { plateBack - 2 * gap - smallThickness - BackDialLayout.spiralPointer.thickness / 2 }
     static let hubThickness = 1.2  // chosen (step 5b)
@@ -52,10 +53,8 @@ struct BackDialPointers {
         let dials = BackDials(at: moment)
         let plateMiddle = BackLayout.layerMiddles[BackLayout.plateLayer]
         var items: [DrawItem] = []
-        let smallAngles = ["games": dials.gamesPointerAngle, "callippic": dials.callippicPointerAngle,
-                           "exeligmos": dials.exeligmosPointerAngle]
         for (dial, mesh) in small {
-            let angle = smallAngles[dial.name]!
+            let angle = dials.pointerAngle(on: dial)
             items.append(DrawItem(mesh: mesh, transform: Self.placed(dial.center, z: Self.smallMiddle, dialAngle: angle),
                                   material: dial.isHypothetical ? .paleBronze : .darkBronze))
         }

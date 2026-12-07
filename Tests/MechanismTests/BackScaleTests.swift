@@ -68,8 +68,8 @@ import Testing
     @Test func cellLinesCrossTheScaleClearOfTheSlots() {
         let clearance = BackDialLayout.slotWidth / 2
         for spiral in spirals {
-            for (cell, divider) in BackDialLayout.cellDividers(of: spiral).enumerated() {
-                let along = Double(cell) * 360 / spiral.cellsPerTurn
+            for divider in BackDialLayout.cellDividers(of: spiral) {
+                let cell = divider.cell, along = Double(cell) * 360 / spiral.cellsPerTurn
                 #expect(apart(direction(of: divider.inner, from: spiral), spiral.start + along) < 1e-6)
                 #expect(apart(direction(of: divider.outer, from: spiral), spiral.start + along) < 1e-6)
                 #expect(abs(spiral.distanceToSlotLine(divider.inner) - clearance) < 0.01, "\(spiral.name) cell \(cell)")

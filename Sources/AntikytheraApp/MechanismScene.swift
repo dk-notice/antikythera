@@ -6,8 +6,8 @@ import simd
 /// The mechanism as the renderer sees it: every part's mesh uploaded once, and for a given moment
 /// each part placed at its angle. Holds no astronomy: the angles come from Mechanism.
 ///
-/// Hypothetical gears (no physical evidence) are drawn in pale bronze, so they can be told from
-/// the surviving ones (CLAUDE.md, "Code style for this project"); the window's label says so.
+/// Hypothetical parts (no physical evidence: gears, the Callippic dial's pointer and engraved
+/// lines) are drawn in pale bronze, so they can be told from the surviving ones (CLAUDE.md, "Code style for this project"); the window's label says so.
 ///
 /// b1 and every gear behind it that turns about a fixed axis (`BackGearAngles`), each on its axis
 /// (`BackLayout`) in its layer's plane; a shaft on every back axis; the back plate and the front
@@ -76,8 +76,12 @@ final class MechanismScene {
         }
         let backZ = Float(BackLayout.layerMiddles[BackLayout.plateLayer])
         let backPlate = Part(mesh: try renderer.upload(BackPlateShape.mesh()), offset: SIMD3(0, 0, backZ))
-        let scales = Part(mesh: try renderer.upload(BackScalesShape.mesh(width: BackDialPointers.engravingWidth, depth: BackDialPointers.engravingDepth)),
-                          offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
+        func scales(hypothetical: Bool) throws -> Part {
+            Part(mesh: try renderer.upload(BackScalesShape.mesh(width: BackDialPointers.engravingWidth,
+                                                                depth: BackDialPointers.engravingDepth,
+                                                                hypothetical: hypothetical)),
+                 offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
+        }
         pointers = try BackDialPointers(renderer: renderer)
         let frontZ = Float(FrontLayout.plateMiddle)
         let frontPlates = try [(FrontLayout.dialPlate, FrontLayout.dialPlateHole),
@@ -88,7 +92,9 @@ final class MechanismScene {
                                                                 holeRadius: hole)),
                       offset: SIMD3(0, 0, frontZ)), Material.bronze)
             }
-        plates = [.back: [(backPlate, .bronze), (scales, .engraving)], .front: frontPlates]
+        plates = [.back: [(backPlate, .bronze), (try scales(hypothetical: false), .engraving),
+                          (try scales(hypothetical: true), .paleBronze)],
+                  .front: frontPlates]
     }
 
     func scene(at moment: Moment, camera: Camera, plates shown: Set<Plate> = Plate.shownByDefault) -> RenderScene {
