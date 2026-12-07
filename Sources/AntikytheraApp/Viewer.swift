@@ -109,6 +109,8 @@ final class Viewer {
             guard running != nil else { return "not running; date \(CalendarDate(moment))" }
             running = nil
             return "stopped at \(CalendarDate(moment))"
+        case .crank(let turns):
+            return try show(Crank.moment(moment, turnedBy: turns))
         case .view(let view):
             camera = OrbitCamera(view)
             return "view \(view.rawValue)"

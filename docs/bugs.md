@@ -18,7 +18,8 @@ bugs: they are under "Known limits" on the feature's page in
   `scripts/test.sh` say so plainly, or retrying a frame discarded as an "innocent victim".
 - **A date with a huge year can crash the app** (2026-12-07, found by step 8a's review, not
   reproduced): `CalendarDate`'s parser takes any number of digits for the year, so `--date` or
-  the `date` command accept years such as 800000000000000000, and Mechanism's 128-bit fractions,
+  the `date` command accept years such as 800000000000000000 (and repeated `crank 100000`
+  commands, about 21,500 years each, can walk there too, step 8c), and Mechanism's 128-bit fractions,
   which trap on overflow, are then likely to overflow in the gear trains. First guess at a fix:
   refuse years outside a range such as ±1,000,000 in `CalendarDate` (month stepping already
   refuses rather than overflows).

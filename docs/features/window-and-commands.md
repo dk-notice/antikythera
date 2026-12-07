@@ -4,13 +4,14 @@
 
 The app shows the mechanism in a window, lit by a photographed studio, at a chosen moment, with
 the date and b1's angle in the bottom left corner. Drag to orbit, scroll or pinch to zoom. A
-control bar along the bottom moves the date and runs the mechanism on by itself, and its Settings
+control bar along the bottom picks the face or the Side, moves the date, turns the crank
+([crank.md](crank.md)) and runs the mechanism on by itself, and its Settings
 button opens a panel down the window's right side with every reconstruction option and the plates
 (below).
 Everything it does can also be done without the window, or sent to a running window:
 
 - `--render` draws one frame offscreen and saves it as a PNG;
-- `--readout` prints the moment, every dial's reading (with the Saros cell's eclipse glyph and the
+- `--readout` prints the moment, the crank's turns since the epoch, every dial's reading (with the Saros cell's eclipse glyph and the
   next one, and which pointer reset is in use), the mean and true Sun, the Egyptian date on the
   calendar ring, the Moon and its phase, the angles of the Moon's uneven train (`moon train`: k1, k2, e6, e1, b3),
   the five planets and the Dragon Hand;
@@ -45,10 +46,11 @@ Everything it does can also be done without the window, or sent to a running win
 
 | Control | Does | Command |
 |---|---|---|
-| Front, Back | look at a face | `view front`, `view back` |
+| Front, Back, Side | look at a face, or at the right side where the crank comes out | `view front`, `view back`, `view side` |
 | − Year, − Month, − Day, Day +, Month +, Year + | step the date | `step -1 year` … `step 1 year` |
 | the date field | type a date in UT and press Return; Escape or a click elsewhere drops it; a date it can't read turns its border red | `date <date>` |
 | Now | the clock's moment | `now` |
+| the crank knob | drag round it, clockwise to go forward: a turn is 78.6 days ([crank.md](crank.md)) | `crank <turns>` |
 | ◀ ❚❚ ▶ | run backwards, stop, run forwards | `run -<speed>`, `stop`, `run <speed>` |
 | the speed menu | 1 hour, 1 day, 1 week, 30 days or 1 year a second; picking one runs at it, in the last run's direction | `run <days a second>` |
 | ←, → (⇧ for a month) | step a day (a month) | `step ±1 day`, `step ±1 month` |
@@ -91,7 +93,7 @@ line.
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
 .build/release/Antikythera --date -204-05-12T13:21 --run 365.25    # at the epoch, b1 turning once a second
 .build/release/Antikythera --settings --dragon-hand on       # the Settings panel open, the Dragon Hand fitted
-.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--plates front,back,circular|none] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--size 1920x1080]
+.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back|side] [--plates front,back,circular|none] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--size 1920x1080]
 .build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off]
 .build/release/Antikythera --glyphs --date -204-05-12
 .build/release/Antikythera --layout back.svg --date -204-08-25
@@ -109,7 +111,8 @@ scripts/control.sh step -1 month             # step: a whole number of days, mon
 scripts/control.sh now                       # the clock's moment
 scripts/control.sh run 30                    # run on at 30 days a second (negative: backwards)
 scripts/control.sh stop                      # stop where the run has got to
-scripts/control.sh view back                 # look at a face: front or back
+scripts/control.sh crank 1                   # turn the crank: one turn is 78.6 days ([crank.md](crank.md))
+scripts/control.sh view back                 # look at a face: front or back; side looks at the crank
 scripts/control.sh camera 30 20 400          # orbit and zoom: yaw°, pitch°, distance in mm
 scripts/control.sh plates back               # which plates to draw: a list of front, back, circular, or none
 scripts/control.sh capture frame.png         # save the window's frame
@@ -125,7 +128,7 @@ scripts/control.sh dragon-hand on            # the Dragon Hand: on or off
 ```
 
 Each prints the window's reply (one line, `date -0204-08-11 20:51:00`; `step` and `now` answer
-as `date` does, `run 30` with `running 30 days a second from <date>`, `stop` with `stopped at
+as `date` does, `crank` too, `run 30` with `running 30 days a second from <date>`, `stop` with `stopped at
 <date>` or `not running; date <date>`; one per reading for `readout`; the reset commands' replies are in [pointer-reset.md](pointer-reset.md), the leap step's in
 [sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md)), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
@@ -139,7 +142,7 @@ and exits 2, a failed `--render` or `--layout` exits 1. `--render` draws 1280 ×
 says otherwise (1 to 16384 a side). Without `--date` the window opens at the moment it was
 started and stays there; it doesn't follow the clock.
 
-The views `front` and `back` look at a face from 20° below, 400 mm from b1's center (enough for the whole back gearing), with a 30°
+The views `front` and `back` look at a face, and `side` at the right side (yaw 90), from 20° below, 400 mm from b1's center (enough for the whole back gearing), with a 30°
 field of view; dragging turns the view about the vertical and tilts it up to straight above or
 below; zooming goes from 40 to 1200 mm. In `camera`, yaw 0 is the front and 180 the back;
 positive pitch puts the camera below b1, looking up.
@@ -178,7 +181,7 @@ positive pitch puts the camera below b1, looking up.
 - `Sources/AntikytheraApp/`: `AntikytheraMain.swift` (entry), `LaunchOptions.swift`,
   `AntikytheraApp.swift` (window, date label), `MechanismView.swift`, `Viewer.swift`,
   `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismScene.swift`, `Plate.swift`,
-  `ControlBar.swift` (the bar), `SettingsPanel.swift` (the panel), `DateKeys.swift` (the keys), `DateEntry.swift` (typed dates),
+  `ControlBar.swift` (the bar), `CrankKnob.swift` (its crank knob), `SettingsPanel.swift` (the panel), `DateKeys.swift` (the keys), `DateEntry.swift` (typed dates),
   `Running.swift`,
   `Readout.swift`, `LayoutDrawing.swift` and `FrontLayoutDrawing.swift` (`--layout`)
 - `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`, `Material.swift`,
@@ -194,6 +197,7 @@ positive pitch puts the camera below b1, looking up.
   `leap-step`, `step-ring`, `moon-phase` and `calendar-ring`; bad commands answered `error:` with nothing
   changed; a client that hangs up before its reply leaves the channel working; a second channel
   at a taken path is refused.
+- `ControlChannelTests/crankAndSideView`: `crank` and `view side` ([crank.md](crank.md)).
 - `ControlChannelTests/stepsRunsAndStops`: `step`, `now`, `run` and `stop` over the socket with
   the test's own clock: a day a second for 3 s reads three days on, a date change while running
   carries on from it, a run backwards stops at 4713 BC January 1, a step before it is refused.
@@ -205,7 +209,7 @@ positive pitch puts the camera below b1, looking up.
   option fails it until it gets one), and each group's command changes its own option and no
   other. Adding an option to `ReconstructionOptions` without a group made it fail (one-off, step
   8b).
-- `LaunchOptionsTests` (`--settings` too), `ReadoutTests`, `ReferenceImageTests` (three stored frames).
+- `LaunchOptionsTests` (`--settings` too), `ReadoutTests`, `ReferenceImageTests` (four stored frames).
 - Removing the SIGPIPE guard made `ControlChannelTests` crash the test run (one-off, step 1).
 - `build/Antikythera.app` started with `--control` and driven with `scripts/control.sh`:
   readout, date, view, capture and a refused view all answered as expected, and the captures
@@ -234,14 +238,14 @@ positive pitch puts the camera below b1, looking up.
 
 - Clicking the Settings panel's controls (the screenshot only showed it), and how it looks
   and reads: by hand.
-- How dragging, scrolling and pinching feel, the date label's look ("Reset needed" and
+- How dragging, scrolling and pinching feel (the crank knob too), the date label's look ("Reset needed" and
   "Calendar ring off" included), View → Plates, View → Reset Spiral Pointers and View → Step
   Calendar Ring: by hand.
 - Whether the bronze and the studio light look right to the eye: by hand.
 
 ## Known limits
 
-- One window; no crank yet (step 8c).
+- One window.
 - The Settings panel can't be opened or closed over the control channel, only at launch
   (`--settings`) and in the window; `capture` doesn't show it.
 - `--date` takes only the command-line form (`-204-05-12T13:21`): given at launch through `open

@@ -27,7 +27,8 @@ colored stones and the optional Dragon Hand; on b1's front, the pillars, the Str
 gearing between them: the mean Sun's bar, the Dragon Hand's train, and Mercury's and Venus's
 trains with their pins and slotted followers, and the crown gear that turns the Moon's phase
 sphere; the Circular Plate on the long pillars, with the true Sun's gearing, pin and follower,
-Mars's, Jupiter's and Saturn's trains with their pin-and-slot devices, and the nested output tubes; and, worked out from the gearing in `--readout`, every back
+Mars's, Jupiter's and Saturn's trains with their pin-and-slot devices, and the nested output tubes; the crank's gear a1 meshing with b1, with its axle and a
+hypothetical knob; and, worked out from the gearing in `--readout`, every back
 dial's reading by name (the Metonic calendar's year and
 month, the Saros cell, the Callippic period, the Games dial's year and festivals, the Exeligmos
 hours, and the Saros cell's eclipse glyph), the Moon's longitude and phase, with the pin-and-slot's lunar anomaly
@@ -75,8 +76,10 @@ Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)).
 scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from a terminal
 ```
 
-The bar along the window's bottom picks the face (Front, Back), steps the date a day, a month or a
+The bar along the window's bottom picks the face (Front, Back) or the Side, where the crank comes
+out, steps the date a day, a month or a
 year either way, takes a typed date (`205 BC May 12 13:21` or `-204-05-12T13:21`), jumps to Now,
+turns the crank (drag round its knob: a turn is 78.6 days, `crank <turns>` from a script),
 and runs the mechanism on, forwards or backwards, from an hour to a year a second. Keys: ←/→ a
 day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, scroll or pinch to zoom. View → Plates shows or hides the front and back plates
 and the Circular Plate (all three are shown at first). The bar's Settings button (⌥⌘I) opens a panel with every reconstruction option (the calendar

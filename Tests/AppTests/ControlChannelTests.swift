@@ -116,6 +116,40 @@ import Renderer
         }
     }
 
+    /// `crank` turns the date by 17532/223 days a turn, exactly, either way, as the bar's knob
+    /// does; `view side` looks at the crank face on.
+    @Test func crankAndSideView() async throws {
+        let renderer = try FrameRenderer()
+        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+                            moment: Epoch.moment, view: .front)
+        let path = "/tmp/antikythera-test-crank-\(getpid()).sock"
+        let channel = try ControlChannel(path: path) { line in await viewer.respond(to: line) }
+        defer { channel.close() }
+
+        let oneTurn = Epoch.moment.adding(days: Fraction(17532, 223))
+        #expect(try await Self.send("crank 1", to: path) == "date \(CalendarDate(oneTurn))\n")
+        #expect(viewer.moment == oneTurn)
+        #expect(try await Self.send("readout", to: path).contains("crank turns since epoch: 1.000000"))
+        _ = try await Self.send("crank -1", to: path)
+        #expect(viewer.moment == Epoch.moment)
+        // A quarter turn, typed as a decimal or a fraction, then back by four quarters.
+        _ = try await Self.send("crank 0.25", to: path)
+        _ = try await Self.send("crank 1/4", to: path)
+        #expect(viewer.moment == Epoch.moment.adding(days: Fraction(17532, 446)))
+        _ = try await Self.send("crank -2/4", to: path)
+        #expect(viewer.moment == Epoch.moment)
+        // 223 turns are 48 years of 365¼ days: b1 back where it was.
+        _ = try await Self.send("crank 223", to: path)
+        #expect(viewer.moment == Epoch.moment.adding(days: Fraction(48 * 1461, 4)))
+        #expect(MainDrive.angle(at: viewer.moment) == MainDrive.angle(at: Epoch.moment))
+
+        #expect(try await Self.send("view side", to: path) == "view side\n")
+        #expect(viewer.camera == OrbitCamera(.side))
+        for bad in ["crank", "crank 0", "crank x", "crank 1.5.2", "crank 100001", "crank -100001", "crank 1 turn"] {
+            #expect(try await Self.send(bad, to: path).hasPrefix("error"), "\(bad)")
+        }
+    }
+
     /// `plates` shows and hides the plates, as View → Plates does: all three, shown at first,
     /// hide the gearing behind them; `plates none` shows the gearing, and showing the plates again
     /// covers it, frame for frame as before. Seen from the front without the front plate, the
@@ -242,7 +276,7 @@ import Renderer
         let channel = try ControlChannel(path: path) { line in await viewer.respond(to: line) }
         defer { channel.close() }
 
-        for line in ["frobnicate", "date 2026-02-30", "view side", "capture relative.png", "camera 1 2",
+        for line in ["frobnicate", "date 2026-02-30", "view top", "capture relative.png", "camera 1 2",
                      "camera 1 2 x", "camera 1 2 nan"] {
             #expect(try await Self.send(line, to: path).hasPrefix("error: "), "\(line)")
         }

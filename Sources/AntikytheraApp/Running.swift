@@ -42,25 +42,9 @@ struct Running: Equatable {
     /// second, not zero and at most `fastest` either way. Nil otherwise. Decimals are read exactly,
     /// not through floating point.
     static func speed(_ text: String) -> Fraction? {
-        var value: Fraction?
-        let negative = text.hasPrefix("-")
-        let digits = negative ? String(text.dropFirst()) : text
-        let isDigits = { (s: Substring) in !s.isEmpty && s.count <= 12 && s.allSatisfy { $0.isASCII && $0.isNumber } }
-        let fraction = digits.split(separator: "/", omittingEmptySubsequences: false)
-        let decimal = digits.split(separator: ".", omittingEmptySubsequences: false)
-        if fraction.count == 2, isDigits(fraction[0]), isDigits(fraction[1]), let n = Int128(fraction[0]),
-           let d = Int128(fraction[1]), d != 0 {
-            value = Fraction(n, d)
-        } else if decimal.count == 2, isDigits(decimal[0]), isDigits(decimal[1]), let whole = Int128(decimal[0]),
-                  let part = Int128(decimal[1]) {
-            var scale: Int128 = 1
-            for _ in decimal[1] { scale *= 10 }
-            value = Fraction(whole * scale + part, scale)
-        } else if decimal.count == 1, isDigits(decimal[0]), let whole = Int128(decimal[0]) {
-            value = Fraction(whole)
-        }
-        guard let value, value != Fraction(0), !(Running.fastest < value) else { return nil }
-        return negative ? -value : value
+        guard let value = ControlCommand.exactNumber(text), value != Fraction(0),
+              !(Running.fastest < value), !(value < -Running.fastest) else { return nil }
+        return value
     }
 
 }

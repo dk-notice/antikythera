@@ -46,6 +46,8 @@ final class MechanismScene {
     /// The Circular Plate (shown or hidden with the plates), its sub-plate, the true Sun's
     /// follower and the outer tubes (step 7d).
     private let circularPlate: CircularPlate
+    /// a1, the axle and the knob at b1's 3 o'clock (step 8c).
+    private let crank: CrankParts
 
     init(renderer: FrameRenderer) throws {
         gears = try BackGearAngles.gears.map { label in
@@ -102,6 +104,7 @@ final class MechanismScene {
         frontDial = try FrontDial(renderer: renderer)
         frontGears = try FrontGearTrains(renderer: renderer)
         circularPlate = try CircularPlate(renderer: renderer)
+        crank = try CrankParts(renderer: renderer)
         // The eclipse glyphs, engraved in their Saros cells like the scales (`BackDialLayout.glyphMark`).
         let glyphMarks = Part(mesh: try renderer.upload(LetteringShape.mesh(EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark),
                                                                             depth: BackDialPointers.engravingDepth)),
@@ -135,6 +138,7 @@ final class MechanismScene {
         items += frontDial.items(at: moment, options: options)
         items += frontGears.items(at: moment, options: options)
         items += circularPlate.items(at: moment, showsPlate: shown.contains(.circular), options: options)
+        items += crank.items(at: moment)
         if shown.contains(.front) { items += frontDial.plateItems(at: moment, options: options) }
         for plate in Plate.allCases where shown.contains(plate) {
             items += plates[plate, default: []].map {
