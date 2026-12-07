@@ -3,11 +3,11 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--view front|back|side] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
 ///         opens the window, running from the date if --run says how fast (`Running.speed`),
 ///         with its Settings panel shown if --settings asks;
 ///         --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--size <w>x<h>]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
 ///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>]
 ///         prints the moment and every dial's reading
@@ -71,8 +71,8 @@ struct LaunchOptions: Equatable {
     var settings = false
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--view front|back] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--size <width>x<height>]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--view front|back|side] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--size <width>x<height>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
@@ -140,7 +140,7 @@ struct LaunchOptions: Equatable {
                 options.settings = true
             case "--view":
                 guard let text = rest.popFirst(), let view = OrbitCamera.View(rawValue: text) else {
-                    return .failure(CommandError("--view needs front or back"))
+                    return .failure(CommandError("--view needs front, back or side"))
                 }
                 options.view = view
             case "--plates":

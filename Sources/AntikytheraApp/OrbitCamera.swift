@@ -13,9 +13,10 @@ struct OrbitCamera: Equatable {
     var pitch: Double
     var distance: Double
 
-    /// The named views: each looking at one face.
+    /// The named views: each looking at one face, or at the right side, where the crank comes out
+    /// and turns face on (step 8c).
     enum View: String, CaseIterable {
-        case front, back
+        case front, back, side
     }
 
     init(yaw: Double, pitch: Double, distance: Double) {
@@ -28,6 +29,7 @@ struct OrbitCamera: Equatable {
         switch view {
         case .front: self.init(yaw: 0, pitch: Self.tilt, distance: Self.defaultDistance)
         case .back: self.init(yaw: .pi, pitch: Self.tilt, distance: Self.defaultDistance)
+        case .side: self.init(yaw: .pi / 2, pitch: Self.tilt, distance: Self.defaultDistance)
         }
     }
 

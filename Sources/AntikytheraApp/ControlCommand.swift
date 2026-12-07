@@ -14,7 +14,7 @@ import Mechanism
 ///     run <days a second>  run on at that speed (`1`, `0.5`, `1/24`; negative runs backwards;
 ///                          at most `Running.fastest` either way)
 ///     stop                 stop running where it has got to
-///     view front|back      look at a face
+///     view front|back|side   look at a face, or at the right side where the crank is
 ///     camera <yaw> <pitch> <distance>   orbit and zoom: degrees, degrees, millimeters (what
 ///                          dragging and scrolling in the window do)
 ///     plates <list>|none   which plates to draw: front, back, circular, comma-separated
@@ -65,7 +65,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, view front|back, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -98,7 +98,7 @@ enum ControlCommand: Equatable {
             return .success(.stop)
         case "view":
             guard let view = OrbitCamera.View(rawValue: argument) else {
-                return .failure(CommandError("not a view: \"\(argument)\" (front or back)"))
+                return .failure(CommandError("not a view: \"\(argument)\" (front, back or side)"))
             }
             return .success(.view(view))
         case "camera":

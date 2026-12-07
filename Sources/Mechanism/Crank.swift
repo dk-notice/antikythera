@@ -14,19 +14,21 @@
 /// and Freeth's reconstruction draws it there [FJ2012 Fig. 23]. Its teeth face b1's center and
 /// meet b1's teeth at 3 o'clock, at b1's middle plane.
 public enum Crank {
-    /// a1: 48 teeth [F2021-SI Table S8], 13.6 mm from the axis to the tips [F2006-SN Notes 3]. It
-    /// is a crown gear: the teeth stand up from its face, so `tipRadius` is the toothed band's outer
+    /// a1: 48 teeth [F2021-SI Table S8], 13.6 ± 0.2 mm from the axis to the tips [F2006-SN Notes
+    /// 3], taken at 13.8, the top of that range, so its teeth come closest to b1's spacing. It is a
+    /// crown gear: the teeth stand up from its face, so `tipRadius` is the toothed band's outer
     /// edge and `rootRadius` its inner one. The tooth depth is b1's (module 0.578), so the teeth
-    /// match b1's in size. On the band's middle circle (13.0 mm) a1's teeth are 1.70 mm apart
-    /// against b1's 1.81 mm, a 6% mismatch, within the 4–8% the 2021 authors find between
-    /// meshing gears [F2021-SI Table S8]; their CT measures a1's pits, as its tips are worn
+    /// match b1's in size. On the band's middle circle (13.4 mm) a1's teeth are 1.75 mm apart
+    /// against b1's 1.81 mm, a 3% mismatch, within the 4–8% the 2021 authors find between
+    /// meshing gears [F2021-SI Table S8]; the CT measures a1's pits, as its tips are worn
     /// [F2006-SN Notes 3].
     public static let a1 = GearSpec(
         label: "a1", teeth: 48, module: GearSpec.b1.module,       // [F2021-SI Table S8]; module chosen: b1's
-        pitchRadius: 13.6 - faceWidth / 2, tipRadius: 13.6,       // [F2006-SN Notes 3]
-        rootRadius: 13.6 - faceWidth, thickness: 1.5)             // chosen: not published (step 8c)
-    /// The toothed band's width, from the tips' circle inwards.
-    public static let faceWidth = 1.2  // chosen: not published (step 8c)
+        pitchRadius: 13.8 - faceWidth / 2, tipRadius: 13.8,       // [F2006-SN Notes 3]: 13.6 ± 0.2
+        rootRadius: 13.8 - faceWidth, thickness: 1.5)             // chosen: not published (step 8c)
+    /// The toothed band's width, from the tips' circle inwards: narrow, as the band's inner edge
+    /// is where a1's teeth stand closest together.
+    public static let faceWidth = 0.8  // chosen: not published (step 8c)
 
     /// Turns of a1 for one turn of b1: 223/48, as their teeth mesh.
     public static let turnsPerB1Turn = Fraction(223, 48)  // [F2021-SI Table S8]
