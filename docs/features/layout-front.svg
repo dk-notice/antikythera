@@ -416,5 +416,5 @@
 <line class="pointer" x1="0.00" y1="-0.00" x2="55.29" y2="-52.42" stroke="#c0261d" stroke-width="0.70" stroke-linecap="round"/>
 <circle cx="0" cy="0" r="0.9" fill="#222"/>
 <text x="-85.25" y="169.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Front face seen from the front, -0204-05-12 13:21:00 UT. Red: the Date pointer (mean Sun), 46.53°.</text>
-<text x="-85.25" y="173.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Grey: b1's teeth circle, the Circular Plate, the Strap and the pillars, turned with b1. Dashed rings: hypothetical (2021 planets and true Sun).</text>
+<text x="-85.25" y="173.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Gray: b1's teeth circle, the Circular Plate, the Strap and the pillars, turned with b1. Dashed rings: hypothetical (2021 planets and true Sun).</text>
 </svg>

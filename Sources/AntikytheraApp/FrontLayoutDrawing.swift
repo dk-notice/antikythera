@@ -7,11 +7,11 @@ import Mechanism
 /// docs/features/layout.md is this file. The back face is `LayoutDrawing`.
 ///
 /// On the plates: the dial's rings, the zodiac with its signs and degrees, the calendar ring with
-/// its circle of holes, and the Date pointer in red. Grey, under the dial: b1's tip circle, the
+/// its circle of holes, and the Date pointer in red. Gray, under the dial: b1's tip circle, the
 /// Circular Plate, the Strap and the pillars, turned with b1. Hypothetical rings are dashed.
 enum FrontLayoutDrawing {
     static let border = 6.0
-    static let ink = "#6b5a3a", grey = "#9a9a9a", red = "#c0261d"
+    static let ink = "#6b5a3a", gray = "#9a9a9a", red = "#c0261d"
 
     /// The zodiac's signs from 0°, as the mechanism names them [F2021 Fig. 7].
     static let signs = ["Krios", "Tauros", "Didymoi", "Karkinos", "Leon", "Parthenos",
@@ -48,7 +48,7 @@ enum FrontLayoutDrawing {
         let date = CalendarDate(moment)
         let shown = String(format: "%.2f", pointer) == "360.00" ? "0.00" : String(format: "%.2f", pointer)
         let caption = ["Front face seen from the front, \(date) UT. Red: the Date pointer (mean Sun), \(shown)°.",
-                       "Grey: b1's teeth circle, the Circular Plate, the Strap and the pillars, turned with b1. Dashed rings: hypothetical (2021 planets and true Sun)."]
+                       "Gray: b1's teeth circle, the Circular Plate, the Strap and the pillars, turned with b1. Dashed rings: hypothetical (2021 planets and true Sun)."]
         for (row, line) in caption.enumerated() {
             body.append(##"<text x="\##(f(minX))" y="\##(f(-minY + 5 + 4 * Double(row)))" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">\##(LayoutDrawing.escaped(line))</text>"##)
         }
@@ -66,10 +66,10 @@ enum FrontLayoutDrawing {
     /// What lies behind the dial and turns with b1: its tip circle, the Circular Plate and its
     /// hole, the Strap, and the pillars, each turned by b1's angle.
     static func underTheDial(b1Degrees: Double) -> [String] {
-        var lines = [circle(GearSpec.b1.tipRadius, color: grey, width: 0.25, dash: nil),
-                     circle(FrontLayout.circularPlateRadius, color: grey, width: 0.25, dash: "2 1"),
-                     circle(FrontLayout.circularPlateHole, color: grey, width: 0.25, dash: "2 1")]
-        lines.append(polygon(FrontLayout.strapCorners.map { $0.turned(b1Degrees) }, color: grey, kind: "strap"))
+        var lines = [circle(GearSpec.b1.tipRadius, color: gray, width: 0.25, dash: nil),
+                     circle(FrontLayout.circularPlateRadius, color: gray, width: 0.25, dash: "2 1"),
+                     circle(FrontLayout.circularPlateHole, color: gray, width: 0.25, dash: "2 1")]
+        lines.append(polygon(FrontLayout.strapCorners.map { $0.turned(b1Degrees) }, color: gray, kind: "strap"))
         for pillar in FrontLayout.longPillars + FrontLayout.shortPillars {
             let c = pillar.position
             let outward = atan2(c.x, c.y) * 180 / .pi

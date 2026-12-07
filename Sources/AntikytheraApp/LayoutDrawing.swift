@@ -6,7 +6,7 @@ import Mechanism
 /// every pointer where it stands at the moment. The drawing in docs/features/layout.md is this
 /// file, so the picture can't drift from the code.
 ///
-/// Gears behind the plate are drawn as their pitch circles, grey, dashed when hypothetical;
+/// Gears behind the plate are drawn as their pitch circles, gray, dashed when hypothetical;
 /// axes as dots, filled where measured and hollow where chosen. On top: the spirals' slots with
 /// their cell dividers, the small dials, and the pointers in red.
 enum LayoutDrawing {
@@ -52,7 +52,7 @@ enum LayoutDrawing {
 
         let date = CalendarDate(moment)
         let caption = ["Back face seen from the back, \(date) UT. Red: pointers.",
-                       "Grey: pitch circles of the gears behind the plate (dashed: hypothetical). Dots: axes (filled: measured; hollow: chosen)."]
+                       "Gray: pitch circles of the gears behind the plate (dashed: hypothetical). Dots: axes (filled: measured; hollow: chosen)."]
         for (row, line) in caption.enumerated() {
             body.append(##"<text x="\##(f(-plate.maxX))" y="\##(f(-plate.minY + 5 + 4 * Double(row)))" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">\##(escaped(line))</text>"##)
         }

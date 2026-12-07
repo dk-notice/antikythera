@@ -700,5 +700,5 @@
 <line class="pointer" x1="-24.40" y1="-65.00" x2="-24.40" y2="-54.11" stroke="#c0261d" stroke-width="0.50" stroke-linecap="round"/>
 <line class="pointer" x1="25.30" y1="71.90" x2="31.48" y2="62.07" stroke="#c0261d" stroke-width="0.50" stroke-linecap="round"/>
 <text x="-85.50" y="169.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Back face seen from the back, -0204-08-25 12:00:00 UT. Red: pointers.</text>
-<text x="-85.50" y="173.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Grey: pitch circles of the gears behind the plate (dashed: hypothetical). Dots: axes (filled: measured; hollow: chosen).</text>
+<text x="-85.50" y="173.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Gray: pitch circles of the gears behind the plate (dashed: hypothetical). Dots: axes (filled: measured; hollow: chosen).</text>
 </svg>

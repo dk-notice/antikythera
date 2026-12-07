@@ -15,7 +15,7 @@ the same numbers the code uses.
 *205 BC August 25, 12:00 UT, just after Metonic year 1 begins, seen from the back. The Metonic,
 Games and Callippic pointers point straight down. The Saros pointer (4 cells past the top) and
 the Exeligmos pointer (just past its zero at 1 o'clock) are nearly parallel, as J2020 §5 says
-they were meant to be. Grey circles are the gears' pitch circles behind the plate; the letters in
+they were meant to be. Gray circles are the gears' pitch circles behind the plate; the letters in
 the Saros cells are the eclipse glyphs.*
 
 ![The back face on 22 February 193 BC](layout-back-193bc.svg)
@@ -28,7 +28,7 @@ the middle of its blank sector, where the surviving pointers stand.*
 
 *205 BC May 12, 13:21 UT, the epoch, seen from the front. The Date pointer (red) stands at the
 mean Sun, 46.53°, in Tauros; b1 has turned 16.53° from where Fragment A shows it, so Spoke A,
-which carries the pointer, points the same way. Grey: b1's teeth circle, the Circular Plate and
+which carries the pointer, points the same way. Gray: b1's teeth circle, the Circular Plate and
 its hole, the Strap and the eight pillars, turned with b1. Dashed rings are the 2021 display's
 planets and true Sun (hypothetical).*
 

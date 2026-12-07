@@ -33,7 +33,7 @@ public struct Material: Sendable, Equatable {
     /// pale and peach-colored in the studio light.
     public static let bronze = metal(linear(fromSRGB: [0.74, 0.52, 0.30]), roughness: 0.3)
 
-    /// Bronze washed out towards grey, for parts the app shows as hypothetical: the same metal, so
+    /// Bronze washed out towards gray, for parts the app shows as hypothetical: the same metal, so
     /// the scene reads as one machine, but plainly a different part. Chosen by eye (step 4a).
     public static let paleBronze = metal(linear(fromSRGB: [0.70, 0.66, 0.60]), roughness: 0.45)
 
