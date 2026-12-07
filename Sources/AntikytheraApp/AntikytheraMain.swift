@@ -17,11 +17,12 @@ enum AntikytheraMain {
         switch options.action {
         case .readout:
             print(Readout.text(at: options.moment))
-        case .layout(let path):
+        case .layout(let path, let face):
             let url = URL(fileURLWithPath: path)
             do {
-                try LayoutDrawing.svg(at: options.moment).write(to: url, atomically: true, encoding: .utf8)
-                print("Wrote the back face's layout to \(url.path)")
+                let svg = face == .front ? FrontLayoutDrawing.svg(at: options.moment) : LayoutDrawing.svg(at: options.moment)
+                try svg.write(to: url, atomically: true, encoding: .utf8)
+                print("Wrote the \(face.rawValue) face's layout to \(url.path)")
             } catch {
                 FileHandle.standardError.write(Data("Antikythera: \(error)\n".utf8))
                 exit(1)

@@ -95,8 +95,8 @@ public struct SpokeLayout: Sendable, Equatable {
         self.bearingDiameter = bearingDiameter
     }
 
-    /// b1: chosen, not published (step 1). The spokes are wider than the widest feature measured
-    /// on them, Spoke C's 14.2 mm raised flat, and the rim's inside is beyond that flat's outer end
-    /// (46.2 + 6.0 mm) [F2021-SI Fig. S12]; step 3b checks them against the fragment images.
-    public static let b1 = SpokeLayout(rimInnerRadius: 57.0, spokeWidth: 15.0, hubRadius: 9.0, bearingDiameter: 2.0)
+    /// b1: the rim and spokes as measured (`GearSpec.b1`, [FJ2012 §2.6]); the hub and the holes
+    /// chosen, not published (step 1).
+    public static let b1 = SpokeLayout(rimInnerRadius: GearSpec.b1.rimInnerRadius!, spokeWidth: GearSpec.b1.spokeWidth!,
+                                       hubRadius: 9.0, bearingDiameter: 2.0)  // hub and holes chosen (step 1)
 }

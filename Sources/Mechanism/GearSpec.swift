@@ -26,11 +26,15 @@ public struct GearSpec: Sendable, Equatable {
     /// Where the first spoke points with the gear unturned: radians clockwise from 12 o'clock
     /// seen from the front. The others follow clockwise, evenly spaced.
     public let firstSpoke: Double
+    /// How wide each spoke is, and where the rim begins inside the teeth; nil where unmeasured.
+    public let spokeWidth: Double?
+    public let rimInnerRadius: Double?
     public let bearings: [Bearing]
 
     public init(label: String, teeth: Int, module: Double, pitchRadius: Double, tipRadius: Double,
                 rootRadius: Double, thickness: Double, isHypothetical: Bool = false, spokes: Int = 0,
-                firstSpoke: Double = 0, bearings: [Bearing] = []) {
+                firstSpoke: Double = 0, spokeWidth: Double? = nil, rimInnerRadius: Double? = nil,
+                bearings: [Bearing] = []) {
         self.label = label
         self.teeth = teeth
         self.module = module
@@ -41,6 +45,8 @@ public struct GearSpec: Sendable, Equatable {
         self.isHypothetical = isHypothetical
         self.spokes = spokes
         self.firstSpoke = firstSpoke
+        self.spokeWidth = spokeWidth
+        self.rimInnerRadius = rimInnerRadius
         self.bearings = bearings
     }
 
@@ -65,12 +71,16 @@ public struct GearSpec: Sendable, Equatable {
 
     /// The main drive wheel: turned by the crank through the contrate gear a1, once per year.
     /// Teeth and sizes [F2021-SI Table S8, p.24]. Its four spokes A, B, C, D stand at 1, 4, 7 and
-    /// 10 o'clock in Fragment A [F2021-SI §5.1, Fig. S9], and unturned b1 is taken that way
-    /// (chosen: step 3b sets b1's angle against the zodiac). Spokes B and C have round holes 27.0
-    /// and 25.6 mm from the axis [F2021-SI Fig. S12].
+    /// 10 o'clock in Fragment A [F2021-SI §5.1, Fig. S9], and unturned b1 is taken that way;
+    /// `MainDrive.turnsAtEpoch` turns it from there so the Date pointer reads the mean Sun. Spokes
+    /// B and C have round holes 27.0 and 25.6 mm from the axis [F2021-SI Fig. S12]. The spokes are
+    /// 15.0 mm wide, and the rim begins 56.0 mm from the axis: Spoke C's raised flat is "the full
+    /// width of the spoke" and runs 17.8 mm from 38.2 mm out "to the circumference ring" [FJ2012
+    /// §2.6].
     public static let b1 = GearSpec(
         label: "b1", teeth: 223, module: 0.578, pitchRadius: 64.4, tipRadius: 65.0, rootRadius: 63.8,
         thickness: 2.7, spokes: 4, firstSpoke: Double.pi / 6,                     // [F2021-SI Table S8, §5.1]
+        spokeWidth: 15.0, rimInnerRadius: 38.2 + 17.8,                             // [FJ2012 §2.6]
         bearings: [Bearing(spoke: 1, radius: 27.0), Bearing(spoke: 2, radius: 25.6)])  // [F2021-SI Fig. S12]
 
     /// Every gear behind b1 that drives the back dials and the Moon, b1 first: the surviving ones

@@ -1,0 +1,212 @@
+import Foundation
+
+/// The front face as numbers: the radius of every ring of the front dial, where the zodiac's 0°
+/// stands on the plate, which way the Date pointer stands on b1, the pillars on b1, the Strap
+/// and the Circular Plate they carry, and the front plates' outlines. Built in step 3b
+/// (docs/features/layout.md). Positions are `PlanePoint`s seen from the front (CLAUDE.md,
+/// "Units"); directions are degrees clockwise from 12 o'clock seen from the front.
+///
+/// The rings' outer part (zodiac and calendar) is measured on Fragment C: CE2019 fits four
+/// circles to its X-rays at once, precise in proportion but only roughly scaled, and IAM2016
+/// fits the dial's outer edge on the CT at 81 mm. The planet rings inside the zodiac are the 2021
+/// model's, not physical evidence: measured on its display [F2021 Fig. 7], scaled by the same
+/// 81 mm edge. On that figure the zodiac's inner edge and the zodiac–calendar boundary fall within
+/// 0.15 mm of the CE2019 radii, so the two sources agree.
+public enum FrontLayout {
+    /// One ring of the front dial, centered on b1's axis.
+    public struct Ring: Sendable, Equatable {
+        public let name: String
+        public let innerRadius: Double
+        public let outerRadius: Double
+        public let provenance: Provenance
+        /// A ring of the 2021 planet display, which has no physical evidence [F2021-SI p.3].
+        public let isHypothetical: Bool
+    }
+
+    // MARK: Zodiac and calendar, measured on Fragment C
+
+    /// The front dial's outer edge: the calendar ring's outside, fitted on the CT of Fragment C
+    /// [IAM2016 §1.5 (7)]: 81 ± 3 mm (the fit gave 80.5).
+    public static let dialRadius = 81.0  // [IAM2016 §1.5 (7)]
+
+    /// The radii CE2019 fits to Fragment C's X-rays, in its image units: the zodiac's inner edge,
+    /// the zodiac–calendar boundary, the calendar's outer edge, and the circle of holes
+    /// [CE2019 p.633 n.9]. Its own conversion to millimeters it calls not "terribly precise", so
+    /// they are scaled here by IAM2016's outer edge.
+    static let fittedInner = 32.2011, fittedMiddle = 35.6410, fittedOuter = 39.1997, fittedHoles = 36.8718  // [CE2019 p.633 n.9]
+    static let scale = dialRadius / fittedOuter
+
+    /// The zodiac's inner edge, 66.54 mm (Price had 62.5 [ECT2010 p.24]).
+    public static let zodiacInner = fittedInner * scale     // [CE2019 n.9] scaled by [IAM2016 §1.5 (7)]
+    /// The boundary between the zodiac and the calendar ring outside it, 73.65 mm.
+    public static let calendarInner = fittedMiddle * scale  // [CE2019 n.9] scaled by [IAM2016 §1.5 (7)]
+    /// The circle of holes under the calendar ring, which a pin through the ring sits in, 76.19 mm
+    /// (IAM2016 fits 74.0 ± 3 [IAM2016 §1.5 (7)]).
+    public static let holeCircleRadius = fittedHoles * scale  // [CE2019 n.9] scaled by [IAM2016 §1.5 (7)]
+
+    // MARK: The planet rings, measured on the 2021 model's display
+
+    /// The ring edges on [F2021 Fig. 7], in millimeters: measured at the dark grooves between the
+    /// rings along seven directions (they agree to 2 pixels of 639), scaled so the calendar's
+    /// outer edge is 81 mm, and rounded to 0.1 mm. Inside out: the central disc carrying the Moon,
+    /// then the rings of Mercury, Venus, the true Sun, Mars, Jupiter, Saturn and the Date, as
+    /// the cosmological order has them [F2021-SI §2.2; F2021 Fig. 7].
+    static let planetRingEdges = [34.5, 38.9, 43.7, 49.9, 54.8, 59.6, 64.3]  // measured on [F2021 Fig. 7] (step 3b)
+
+    /// Every ring of the front dial, from the center out; each ring's inside is the last one's outside.
+    public static let rings: [Ring] = {
+        let figure = Provenance.measured("F2021 Fig. 7, scaled by the 81 mm dial edge")
+        let fragmentC = Provenance.measured("CE2019 n.9's fit to Fragment C, scaled by IAM2016 §1.5 (7)'s 81 mm edge")
+        let e = planetRingEdges
+        return [
+            Ring(name: "moon", innerRadius: 0, outerRadius: e[0], provenance: figure, isHypothetical: false),
+            Ring(name: "mercury", innerRadius: e[0], outerRadius: e[1], provenance: figure, isHypothetical: true),
+            Ring(name: "venus", innerRadius: e[1], outerRadius: e[2], provenance: figure, isHypothetical: true),
+            Ring(name: "sun", innerRadius: e[2], outerRadius: e[3], provenance: figure, isHypothetical: false),
+            Ring(name: "mars", innerRadius: e[3], outerRadius: e[4], provenance: figure, isHypothetical: true),
+            Ring(name: "jupiter", innerRadius: e[4], outerRadius: e[5], provenance: figure, isHypothetical: true),
+            Ring(name: "saturn", innerRadius: e[5], outerRadius: e[6], provenance: figure, isHypothetical: true),
+            Ring(name: "date", innerRadius: e[6], outerRadius: zodiacInner, provenance: figure, isHypothetical: false),
+            Ring(name: "zodiac", innerRadius: zodiacInner, outerRadius: calendarInner, provenance: fragmentC, isHypothetical: false),
+            Ring(name: "calendar", innerRadius: calendarInner, outerRadius: dialRadius,
+                 provenance: .measured("IAM2016 §1.5 (7); inner edge as the zodiac's outer"), isHypothetical: false),
+        ]
+    }()
+
+    /// The ring with this name.
+    public static func ring(_ name: String) -> Ring {
+        guard let ring = rings.first(where: { $0.name == name }) else {
+            preconditionFailure("FrontLayout: no ring \(name)")
+        }
+        return ring
+    }
+
+    // MARK: The zodiac's place, and b1's against it
+
+    /// Where 0° of longitude (the start of Krios, Aries) stands on the plate, degrees clockwise
+    /// from 12 o'clock seen from the front: straight up. Measured on [F2021 Fig. 7] from the
+    /// twelve sign names, whose middles fall on average 0.9° from 15°, 45°, … 345°. The signs run
+    /// clockwise [F2021 Fig. 7; V2026-FCI-SM §S6.2], so Chelai and Skorpios fall at the lower left, where
+    /// Fragment C, the dial's lower left corner [IAM2016 §1.5 (7)], preserves them.
+    public static let zodiacZero = Fraction(0)  // measured on [F2021 Fig. 7] (step 3b)
+
+    /// The direction on the plate of an ecliptic longitude in degrees: clockwise from 12 seen from
+    /// the front, 0 ..< 360.
+    public static func direction(ofLongitude degrees: Fraction) -> Fraction {
+        (zodiacZero + degrees).modulo(Fraction(360))
+    }
+
+    /// The Date pointer is fixed to the Circular Plate's tube, and the plate to b1 by the long
+    /// pillars, so the pointer turns with b1 and reads the mean Sun [F2021-SI p.51]. Which way it
+    /// points on b1 isn't published: along Spoke A, 30° clockwise from 12 with b1 unturned
+    /// (`GearSpec.b1`), since the 2021 model lines its outputs up with the spokes for calibration
+    /// [F2021-SI p.51].
+    public static let datePointerOnB1 = Fraction(30)  // chosen: not published (step 3b)
+
+    // MARK: The pillars on b1, and the plates they carry
+
+    /// A pillar standing on b1's rim. Its position is on b1 unturned; it turns with b1.
+    public struct Pillar: Sendable, Equatable {
+        public let name: String
+        public let position: PlanePoint
+        public let isLong: Bool
+        /// From b1's front face to the top, and to the shoulder the plate sits on.
+        public let height: Double
+        public let shoulderHeight: Double
+        /// Across the rim (tangential) and along it inwards (radial).
+        public let width: Double
+        public let depth: Double
+        public let provenance: Provenance
+    }
+
+    /// The long pillars [F2021-SI §6.2.2; FJ2012 §4.2.2]: 32.0 mm tall, 27.5 to the shoulder,
+    /// 9.1 mm wide and 7.0 deep.
+    static let longHeight = 32.0, longShoulder = 27.5, longWidth = 9.1, longDepth = 7.0   // [F2021-SI §6.2.2; FJ2012 §4.2.2]
+    /// The short pillars [F2021-SI §6.2.2; FJ2012 §4.2.1]: 20.4 mm tall, 16.2 to the shoulder,
+    /// 5.0 mm wide and 4.4 deep.
+    static let shortHeight = 20.4, shortShoulder = 16.2, shortWidth = 5.0, shortDepth = 4.4  // [F2021-SI §6.2.2; FJ2012 §4.2.1]
+
+    /// The four long pillars stand on b1's rim halfway between the spokes, 45° from each
+    /// [FJ2012 §2.7.2; F2021-SI §5.2]. Their outer faces are flush with b1's root circle (chosen:
+    /// where on the 7.8 mm rim [FJ2012 §2.6] isn't published).
+    public static let longPillars: [Pillar] = (0..<4).map { k in
+        let direction = GearSpec.b1.firstSpoke * 180 / .pi + 45 + 90 * Double(k)  // [FJ2012 §2.7.2]
+        let radius = GearSpec.b1.rootRadius - longDepth / 2                         // chosen (step 3b)
+        return Pillar(name: "long \(k + 1)", position: PlanePoint(x: 0, y: 0).moved(radius, clockwiseFromTwelve: direction),
+                      isLong: true, height: longHeight, shoulderHeight: longShoulder, width: longWidth, depth: longDepth,
+                      provenance: .measured("45° from the spokes [FJ2012 §2.7.2]; radius chosen"))
+    }
+
+    /// The Strap, carried by the short pillars: inclined 11° to the spokes [F2021-SI p.37], here
+    /// to Spokes B and D, turned clockwise from them (which way isn't published: chosen). Its
+    /// width matches the D-plate soldered to it, 25.3 mm, "commensurate with the assumed width of
+    /// the Strap, based on the separation of the short pillars" [F2021-SI p.36]; its length, 123.0
+    /// mm, and thickness are the 2012 model's Date Plate on the same pillars [FJ2012 §4.2.1],
+    /// 1.6 mm in 2021 [F2021-SI §6.2.2].
+    public static let strapDirection = GearSpec.b1.firstSpoke * 180 / .pi + 90 + 11  // [F2021-SI p.37]; side chosen (step 3b)
+    public static let strapWidth = 25.3       // [F2021-SI p.36]
+    public static let strapLength = 123.0     // [FJ2012 §4.2.1]
+    public static let strapThickness = 1.6    // [F2021-SI §6.2.2]
+
+    /// The four short pillars: two pairs on opposite sides of b1, near Spokes B and D but not on
+    /// them [FJ2012 §2.7.3; F2021-SI §5.2], one under each corner of the Strap, flush with its
+    /// ends and long edges (chosen). With the Strap 11° off the spokes, the pair's middle is 11°
+    /// from its spoke, so the pair isn't symmetrical about it, as on b1 [FJ2012 §2.7.3]; one
+    /// pillar of each pair stands about 1.3° from the spoke.
+    public static let shortPillars: [Pillar] = [1.0, -1.0].flatMap { end in
+        [1.0, -1.0].map { side in
+            let across = side * (strapWidth / 2 - shortWidth / 2)
+            let along = end * (strapLength / 2 - shortDepth / 2)
+            let position = strapPoint(along: along, across: across)
+            return Pillar(name: "short \(end > 0 ? "B" : "D")\(side > 0 ? "1" : "2")", position: position,
+                          isLong: false, height: shortHeight, shoulderHeight: shortShoulder, width: shortWidth, depth: shortDepth,
+                          provenance: .chosen("under the Strap's corners, near Spokes B and D [FJ2012 §2.7.3]"))
+        }
+    }
+
+    /// A point on b1 unturned, `along` the Strap's axis from the center (towards Spoke B when
+    /// positive) and `across` it (clockwise of the axis when positive).
+    public static func strapPoint(along: Double, across: Double) -> PlanePoint {
+        PlanePoint(x: 0, y: 0).moved(along, clockwiseFromTwelve: strapDirection)
+            .moved(across, clockwiseFromTwelve: strapDirection + 90)
+    }
+
+    /// The Strap's four corners on b1 unturned.
+    public static var strapCorners: [PlanePoint] {
+        [(1.0, 1.0), (1.0, -1.0), (-1.0, -1.0), (-1.0, 1.0)].map {
+            strapPoint(along: $0.0 * strapLength / 2, across: $0.1 * strapWidth / 2)
+        }
+    }
+
+    /// The Circular Plate, on the long pillars: 130.0 mm across as the 2012 model's plate on the
+    /// same pillars [FJ2012 §4.2.2], so it covers b1 out to its teeth; 2.0 mm thick [F2021-SI
+    /// §6.2.2]. Its hole lets the output tubes through: their outside is 8.8 mm from the axis
+    /// [F2021-SI p.19], plus 0.2 mm clearance (chosen).
+    public static let circularPlateRadius = 65.0     // [FJ2012 §4.2.2]
+    public static let circularPlateThickness = 2.0   // [F2021-SI §6.2.2]
+    public static let circularPlateHole = 9.0        // chosen from [F2021-SI p.19]'s 8.8 mm tubes (step 3b)
+
+    // MARK: The front plates
+
+    /// The Dial Plate around the dial: 170.5 mm wide, IAM2016's preferred width (167 to 174), and
+    /// 1.5 mm of plate below the dial's edge, measured on Fragment C, taken the same above
+    /// [IAM2016 §1.5 (7–8)]. The Parapegma Plates above and below fill the rest of the face, which
+    /// is taken as tall as the back plate, as IAM2016 §1.5 (8) assumes.
+    public static let plateWidth = 170.5      // [IAM2016 §1.5 (8)]
+    public static let dialMargin = 1.5        // [IAM2016 §1.5 (7)]: F3 measured, F1 taken equal
+
+    public static let dialPlate: (minX: Double, maxX: Double, minY: Double, maxY: Double) = (
+        -plateWidth / 2, plateWidth / 2, -(dialRadius + dialMargin), dialRadius + dialMargin)
+    public static let upperParapegmaPlate: (minX: Double, maxX: Double, minY: Double, maxY: Double) = (
+        -plateWidth / 2, plateWidth / 2, dialRadius + dialMargin, BackLayout.plate.maxY)
+    public static let lowerParapegmaPlate: (minX: Double, maxX: Double, minY: Double, maxY: Double) = (
+        -plateWidth / 2, plateWidth / 2, BackLayout.plate.minY, -(dialRadius + dialMargin))
+}
+
+extension PlanePoint {
+    /// This point on b1 unturned, carried round by b1 turned `degrees` clockwise seen from the front.
+    public func turned(_ degrees: Double) -> PlanePoint {
+        let r = degrees * .pi / 180
+        return PlanePoint(x: x * cos(r) + y * sin(r), y: -x * sin(r) + y * cos(r))
+    }
+}

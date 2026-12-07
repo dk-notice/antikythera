@@ -47,6 +47,15 @@ papers behind them), see [research.md](research.md).
   continuous count; every moment is one, held as an exact fraction (`Moment`).
 - **Spokes A to D:** b1's four spokes, at 1, 4, 7 and 10 o'clock as Fragment A shows them
   [F2021-SI §5.1].
+- **Front dial:** rings round b1's axis: in the middle the Moon, then rings for Mercury, Venus,
+  the true Sun, Mars, Jupiter, Saturn and the Date (the 2021 display), then the zodiac (360°,
+  twelve signs from Krios) and the movable Egyptian calendar ring outside it.
+- **Date pointer:** a short pointer fixed to b1 through the Circular Plate, reaching out to the
+  calendar ring; it turns with b1, so it shows the mean Sun on the zodiac.
+- **Pillars, Strap, Circular Plate:** b1 carries four short and four long pillars on its rim; the
+  short ones hold the Strap, a narrow plate across b1, and the long ones the Circular Plate in
+  front of it. The front gearing (step 7) sits between them.
+- **Parapegma:** a star calendar inscribed on the plates above and below the front dial.
 - **Control channel:** a local socket a running window listens on (`--control`), through which
   `scripts/control.sh` sends it commands.
 - **Hypothetical:** a part with no physical evidence, reconstructed from what the dials needed
@@ -56,10 +65,10 @@ papers behind them), see [research.md](research.md).
 
 | Folder | Holds |
 |---|---|
-| `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch and starting readings (`Epoch`), gear specs (`GearSpec`), b1's motion (`MainDrive`), the back arbors' rates (`BackGearing`), the back face's layout (`BackLayout`, `BackDialLayout`), the back pointers' readings (`BackDials`) and the Metonic calendar (`MetonicCalendar`), the Moon (`Moon`, `PinAndSlot`) |
+| `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch and starting readings (`Epoch`), gear specs (`GearSpec`), b1's motion (`MainDrive`), the back arbors' rates (`BackGearing`), the back face's layout (`BackLayout`, `BackDialLayout`), the front face's layout (`FrontLayout`), the back pointers' readings (`BackDials`) and the Metonic calendar (`MetonicCalendar`), the Moon (`Moon`, `PinAndSlot`) |
 | `Sources/Geometry/` | Meshes: `GearShape` (teeth, spokes, holes), and from Lepine `Outline`, `Triangulation`, `Extrusion`, `Mesh` |
 | `Sources/Renderer/` | Metal: `FrameRenderer`, shaders, materials, the studio light and its `.hdr` image, offscreen images |
-| `Sources/AntikytheraApp/` | The window, the command line (`LaunchOptions`), the commands (`ControlCommand`, run by `Viewer`), the control channel, the camera, the scene, the `--layout` drawing (`LayoutDrawing`) |
+| `Sources/AntikytheraApp/` | The window, the command line (`LaunchOptions`), the commands (`ControlCommand`, run by `Viewer`), the control channel, the camera, the scene, the `--layout` drawings (`LayoutDrawing` for the back, `FrontLayoutDrawing` for the front) |
 | `Tests/<Module>Tests/` | `MechanismTests`, `GeometryTests`, `AppTests` and `ArchitectureTests` (no `RendererTests` yet); `Tests/AppTests/References/` holds the stored frames |
 | `scripts/` | `test.sh` (build and test), `make-app.sh` (`build/Antikythera.app`), `control.sh` (commands to a running window), `check-docs.py` (doc checks), `template.py` (shared template text) |
 | `reference/` | Papers and other material kept on this machine only (ignored by git): `ASSETS.md` |
