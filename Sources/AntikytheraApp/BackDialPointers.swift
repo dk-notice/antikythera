@@ -49,8 +49,8 @@ struct BackDialPointers {
         hubShaft = try renderer.upload(ShaftShape.mesh(radius: BackLayout.shaftRadius, length: plateMiddle - Self.hubMiddle))
     }
 
-    func items(at moment: Moment) -> [DrawItem] {
-        let dials = BackDials(at: moment)
+    func items(at moment: Moment, options: ReconstructionOptions) -> [DrawItem] {
+        let dials = BackDials(at: moment, options: options)
         let plateMiddle = BackLayout.layerMiddles[BackLayout.plateLayer]
         var items: [DrawItem] = []
         for (dial, mesh) in small {

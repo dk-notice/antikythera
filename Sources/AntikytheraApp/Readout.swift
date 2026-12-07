@@ -5,11 +5,11 @@ import Mechanism
 /// reading, as plain text, one `name: value` per line, so a script or a test can pick out a line.
 /// Each back dial reads both by name (as its inscriptions would) and by position.
 enum Readout {
-    static func text(at moment: Moment) -> String {
+    static func text(at moment: Moment, options: ReconstructionOptions = .standard) -> String {
         let date = CalendarDate(moment)
         let calendar = date.isJulian ? "Julian" : "Gregorian"
         let degrees = MainDrive.angle(at: moment) * 180 / .pi
-        let dials = BackDials(at: moment)
+        let dials = BackDials(at: moment, options: options)
         let moon = Moon(at: moment)
         let month = dials.metonicMonth
         return """
@@ -22,14 +22,33 @@ enum Readout {
             moon phase: \(angle(moon.phase))° (\(moon.phaseName))
             lunar anomaly: \(turns(moon.anomalyTurns)) of a turn since apogee
             moon train: \(moonTrain(at: moment)) clockwise from the front
-            metonic: year \(month.year), month \(month); \(cell(dials.metonicCell, of: 235))
-            saros: \(cell(dials.sarosCell, of: 223))
+            pointer reset: \(pointerReset(options.pointerReset))
+            metonic: year \(month.year), month \(month); \(cell(dials.metonicCell, of: 235))\(stopped(dials.metonicStop))
+            saros: \(cell(dials.sarosCell, of: 223))\(stopped(dials.sarosStop))
             saros glyph: \(currentGlyph(dials.sarosCellNumber, at: moment))
             next saros glyph: \(nextGlyph(after: dials.sarosCellNumber, at: moment))
             callippic: period \(dials.callippicPeriod) of 4 (19 years each); \(turns(dials.callippicTurns)) of a turn from straight down (hypothetical)
             games: year \(dials.gamesYear), \(dials.gamesFestivals.joined(separator: " and ")); \(turns(dials.olympiadTurns)) of a turn from straight down
             exeligmos: sector \(dials.exeligmosSector) of 3, add \(dials.exeligmosHours) hours; \(turns(dials.exeligmosTurns)) of a turn from zero
             """
+    }
+
+    /// "automatic", or "manual, last reset -0204-05-12 13:21:00 UT".
+    static func pointerReset(_ reset: ReconstructionOptions.PointerReset) -> String {
+        switch reset {
+        case .automatic: "automatic"
+        case .manual(let lastReset): "manual, last reset \(CalendarDate(lastReset)) UT"
+        }
+    }
+
+    /// Nothing while a spiral pointer runs; "; reset needed, stopped at the outer end of the slot"
+    /// while the manual reset holds it.
+    static func stopped(_ stop: BackDials.SpiralStop?) -> String {
+        switch stop {
+        case nil: ""
+        case .outerEnd: "; reset needed, stopped at the outer end of the slot"
+        case .innerEnd: "; reset needed, stopped at the inner end of the slot"
+        }
     }
 
     /// The glyph in the pointer's cell, with the dates it predicts in this Saros cycle, or "none".
@@ -83,9 +102,11 @@ enum Readout {
         return String(format: "%+.4f", cut == 0 ? 0 : cut)
     }
 
-    /// "cell 1 of 223, 0.4474 through": cells are numbered from 1, as on the dial.
+    /// "cell 1 of 223, 0.4474 through": cells are numbered from 1, as on the dial. A pointer
+    /// stopped at the outer end reads "cell 223 of 223, 1.0000 through".
     static func cell(_ position: Fraction, of count: Int) -> String {
-        "cell \(position.floor + 1) of \(count), \(decimal(position.fractionalPart, places: 4)) through"
+        if position == Fraction(count) { return "cell \(count) of \(count), 1.0000 through" }
+        return "cell \(position.floor + 1) of \(count), \(decimal(position.fractionalPart, places: 4)) through"
     }
 
     static func turns(_ value: Fraction) -> String {

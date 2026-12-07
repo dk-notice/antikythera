@@ -19,8 +19,10 @@ struct AntikytheraApp: App {
     @State private var viewer = Result { () throws -> Viewer in
         let renderer = try FrameRenderer()
         let options = AntikytheraApp.launchOptions
+        let moment = options.moment
         return Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
-                      moment: options.moment, view: options.view, plates: options.plates)
+                      moment: moment, view: options.view, plates: options.plates,
+                      options: options.reconstruction(at: moment))
     }
 
     var body: some Scene {
@@ -42,6 +44,9 @@ struct AntikytheraApp: App {
             CommandGroup(after: .toolbar) {
                 if case .success(let viewer) = viewer {
                     PlatesMenu(viewer: viewer)
+                    Button("Reset Spiral Pointers") { _ = try? viewer.perform(.reset) }
+                        .keyboardShortcut("r", modifiers: [.command, .shift])
+                        .disabled(viewer.options.pointerReset == .automatic)
                 }
             }
         }
@@ -68,7 +73,8 @@ private struct PlatesMenu: View {
     }
 }
 
-/// The moment shown and b1's angle, in the window's corner.
+/// The moment shown and b1's angle, in the window's corner; under the manual pointer reset, which
+/// spiral pointers are stopped waiting for one.
 private struct MomentLabel: View {
     let viewer: Viewer
 
@@ -78,12 +84,22 @@ private struct MomentLabel: View {
         VStack(alignment: .leading, spacing: 2) {
             Text("\(date.description) UT · \(date.historicalYear)")
             Text("b1 \(String(format: "%.2f", degrees))°")
+            if let waiting = Self.resetNeeded(viewer.dials) {
+                Text("Reset needed: \(waiting) (View → Reset Spiral Pointers)")
+                    .foregroundStyle(.orange)
+            }
             Text("Pale parts: hypothetical, no physical evidence")
         }
         .font(.system(size: 12).monospacedDigit())
         .foregroundStyle(.white.opacity(0.85))
         .padding(10)
         .allowsHitTesting(false)
+    }
+
+    /// "Metonic", "Saros" or "Metonic and Saros" while stopped; nil while both run.
+    static func resetNeeded(_ dials: BackDials) -> String? {
+        let names = [dials.metonicStop.map { _ in "Metonic" }, dials.sarosStop.map { _ in "Saros" }].compactMap { $0 }
+        return names.isEmpty ? nil : names.joined(separator: " and ")
     }
 }
 

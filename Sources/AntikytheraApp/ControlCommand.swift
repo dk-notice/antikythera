@@ -13,6 +13,10 @@ import Mechanism
 ///     plates front,back|front|back|none   which plates to draw
 ///     capture <file.png>   save the window's frame as a PNG (an absolute path)
 ///     readout              the moment and every dial's reading, as `--readout` prints them
+///     pointer-reset auto|manual   how the spiral pointers get back to the inner end of their slot
+///                          (`ReconstructionOptions.PointerReset`); manual starts freshly reset
+///     reset                under the manual reset, lift the spiral pointers back: the last reset
+///                          becomes the moment shown
 enum ControlCommand: Equatable {
     case date(CalendarDate)
     case view(OrbitCamera.View)
@@ -20,8 +24,11 @@ enum ControlCommand: Equatable {
     case plates(Set<Plate>)
     case capture(path: String)
     case readout
+    /// True: manual.
+    case pointerReset(manual: Bool)
+    case reset
 
-    static let usage = "commands: date <date>, view front|back, camera <yaw°> <pitch°> <distance mm>, plates front,back|none, capture <absolute path.png>, readout"
+    static let usage = "commands: date <date>, view front|back, camera <yaw°> <pitch°> <distance mm>, plates front,back|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -58,6 +65,13 @@ enum ControlCommand: Equatable {
             return .success(.capture(path: argument))
         case "readout" where argument.isEmpty:
             return .success(.readout)
+        case "pointer-reset":
+            guard let manual = LaunchOptions.pointerReset(argument) else {
+                return .failure(CommandError("pointer-reset needs auto or manual"))
+            }
+            return .success(.pointerReset(manual: manual))
+        case "reset" where argument.isEmpty:
+            return .success(.reset)
         default:
             return .failure(CommandError("unknown command \"\(trimmed)\"; \(usage)"))
         }
