@@ -69,8 +69,10 @@ public enum LunarTable {
     /// Which way the pin points from k1's axis, radians clockwise seen from the front. At apogee
     /// it points away from k2's axis, where k2 runs slowest (`PinAndSlot.correction`): back
     /// towards e, since k2 stands straight out from k1. From there it turns with the anomaly.
-    public static func pinDirection(at moment: Moment) -> Double {
-        pinDirection(table: tableAngle(at: moment), anomaly: BackDials(at: moment).lunarAnomalyTurns)
+    /// Re-anchored, k1 is put back on e5 a whole number of teeth on, so the anomaly reads the sky's
+    /// (`Reanchor.anomalyShift`): `options` carries that.
+    public static func pinDirection(at moment: Moment, options: ReconstructionOptions = .standard) -> Double {
+        pinDirection(table: tableAngle(at: moment), anomaly: BackDials(at: moment, options: options).lunarAnomalyTurns)
     }
 
     static func pinDirection(table: Double, anomaly: Fraction) -> Double {
@@ -78,17 +80,17 @@ public enum LunarTable {
     }
 
     /// Where the pin's center is.
-    public static func pin(at moment: Moment) -> PlanePoint {
+    public static func pin(at moment: Moment, options: ReconstructionOptions = .standard) -> PlanePoint {
         center(of: "k1", at: moment).moved(PinAndSlot.pinDistance.doubleValue,
-                                           clockwiseFromTwelve: pinDirection(at: moment) * 180 / .pi)
+                                           clockwiseFromTwelve: pinDirection(at: moment, options: options) * 180 / .pi)
     }
 
     /// Which way k2's slot points from k2's axis: towards the pin, `PinAndSlot.correction` round
     /// from the pin's own direction. Both are measured the same way round from the same apogee
     /// line, and the figure is symmetric about that line, so the correction carries over to
     /// clockwise angles unchanged.
-    public static func slotDirection(at moment: Moment) -> Double {
-        slotDirection(table: tableAngle(at: moment), anomaly: BackDials(at: moment).lunarAnomalyTurns)
+    public static func slotDirection(at moment: Moment, options: ReconstructionOptions = .standard) -> Double {
+        slotDirection(table: tableAngle(at: moment), anomaly: BackDials(at: moment, options: options).lunarAnomalyTurns)
     }
 
     static func slotDirection(table: Double, anomaly: Fraction) -> Double {
@@ -101,8 +103,9 @@ public enum LunarTable {
     /// 12 o'clock, in 0 ..< 2π. As for the fixed gears (`BackGearAngles`), each gear is fixed at
     /// the angle that sets its teeth in its driver's gaps at the epoch; the meshes are exact
     /// (50 ~ 50, 32 ~ 32, measured on the table for the moving ones), so they stay meshed.
-    public static func angle(of gear: String, at moment: Moment) -> Double {
-        let table = tableAngle(at: moment), anomaly = BackDials(at: moment).lunarAnomalyTurns
+    /// Re-anchored, k1 meshes e5 a whole number of teeth on (`pinDirection`), and the rest follow.
+    public static func angle(of gear: String, at moment: Moment, options: ReconstructionOptions = .standard) -> Double {
+        let table = tableAngle(at: moment), anomaly = BackDials(at: moment, options: options).lunarAnomalyTurns
         let k2 = slotDirection(table: table, anomaly: anomaly)  // the slot is cut at k2's 12 o'clock
         let raw: Double
         switch gear {

@@ -36,10 +36,20 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **True-sky overlay:** ghost markers on the front rings showing where the Sun, Moon and planets
   really were on the chosen date, and optionally the real eclipses beside the Saros glyphs, so the
   machine's errors are visible as it runs. Positions from published modern series (VSOP87 for the
-  planets, ELP for the Moon), in a module of its own (say `Sky`) that the architecture test forbids
-  Mechanism to import; a new module needs the owner's OK when it's built. Before about 500 BC the
-  uncertainty in Earth's rotation (ΔT) blurs the Moon by a fraction of a degree (owner's
+  planets, ELP for the Moon), in `ModernSky` (step 8d), which the architecture test forbids
+  Mechanism to import; it holds only mean motions and Keplerian orbits so far. Before about 500 BC
+  the uncertainty in Earth's rotation (ΔT) blurs the Moon by a fraction of a degree (owner's
   request, 2026-12-06; Part 2).
+- **Modern aids for the viewer's location** (owner, 2026-12-07): a city-level location, typed in
+  or from macOS Location Services, never stored in the repository (it is public). It drives
+  clearly labelled modern aids, not the machine: the gearing computes geocentric directions, so
+  no dial or pointer changes with place. Dates and times in the local time zone (cheap); the
+  glyph hours for the viewer's longitude (modest); which predicted lunar eclipses were visible
+  there, the Moon above the horizon (needs more of `ModernSky`); the Parapegma's star dates for
+  the viewer's latitude, with Part 2's inscriptions. Solar eclipse visibility isn't worth it
+  (narrow tracks, eclipse geometry or NASA data for every date; only 210–149 BC is committed).
+  Rejected: making the machine itself "work for" a place; its calendar and games are Greek
+  customs, and recomputing them would make it a modern planetarium.
 
 ## Look
 

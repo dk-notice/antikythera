@@ -25,9 +25,13 @@ public struct Sun: Sendable, Equatable {
     /// Where the true Sun's pointer stands: mean longitude plus the correction, degrees; 0 ..< 360.
     public let longitude: Double
 
-    public init(at moment: Moment) {
-        meanLongitude = BackDials(at: moment).meanSunLongitude
-        anomalyTurns = ((meanLongitude - Self.apogee) / Fraction(360)).modulo(Fraction(1))
+    /// Re-anchored, the Date pointer and the true Sun's pointer are both set on their tubes by
+    /// whole calendar holes (`Reanchor.dateHoles`); the eccentre's pin still rides round with b1,
+    /// so the anomaly is b1's mean Sun's, and the follower still points where the gearing puts it.
+    public init(at moment: Moment, options: ReconstructionOptions = .standard) {
+        meanLongitude = BackDials(at: moment, options: options).meanSunLongitude
+        let geared = BackDials(at: moment).meanSunLongitude
+        anomalyTurns = ((geared - Self.apogee) / Fraction(360)).modulo(Fraction(1))
         anomalyCorrection = PinAndSlot.correction(anomaly: anomalyTurns.doubleValue * 2 * .pi,
                                                   eccentricity: Self.eccentricity.doubleValue) * 180 / .pi
         longitude = Moon.degrees(meanLongitude.doubleValue + anomalyCorrection)

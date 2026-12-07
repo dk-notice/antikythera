@@ -36,6 +36,8 @@ Everything it does can also be done without the window, or sent to a running win
   Moon's phase sphere ([moon.md](moon.md));
 - `--planet-calibration whole-tooth|exact` and `--dragon-hand on|off` pick how the planets were set
   at the epoch and whether the Dragon Hand is fitted ([planets.md](planets.md));
+- `--anchor <date>` re-anchors the dials: set up again to the sky on that date, faithful without it
+  ([re-anchor.md](re-anchor.md));
 - `--settings` opens the window with the Settings panel shown;
 - `--run <days a second>` starts the window running from `--date` (or now): `1`, `0.5`, `1/24`,
   negative to run backwards, at most 3652.5 (ten years a second) either way;
@@ -78,6 +80,7 @@ where it comes from; every control runs the command beside it:
 | Moon phase gearing | 2021 differential; Carman & Di Cocco (hypothetical), with the Sun distance (2 to 1000, read on Return) | `moon-phase …` |
 | Planet calibration | Pin gears to a whole tooth; Pin gears exactly | `planet-calibration whole-tooth\|exact` |
 | Dragon Hand | Fitted (hypothetical) | `dragon-hand on\|off` |
+| Time | Faithful; Re-anchored (to the date shown), with the anchor date and Re-anchor to Date Shown | `anchor faithful\|<date>` |
 | Show | Front, Back and Circular plate | `plates …` |
 
 A setting changed over the control channel shows in the panel at once. Switching to Carman & Di
@@ -93,8 +96,8 @@ line.
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
 .build/release/Antikythera --date -204-05-12T13:21 --run 365.25    # at the epoch, b1 turning once a second
 .build/release/Antikythera --settings --dragon-hand on       # the Settings panel open, the Dragon Hand fitted
-.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back|side] [--plates front,back,circular|none] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--size 1920x1080]
-.build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off]
+.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back|side] [--plates front,back,circular|none] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor <date>] [--size 1920x1080]
+.build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor <date>]
 .build/release/Antikythera --glyphs --date -204-05-12
 .build/release/Antikythera --layout back.svg --date -204-08-25
 .build/release/Antikythera --layout front.svg --face front --date -204-05-12
@@ -125,18 +128,19 @@ scripts/control.sh moon-phase carman-di-cocco 19   # the phase gearing: differen
 scripts/control.sh calendar-ring 354         # the calendar ring: 365 (2021) or 354 (lunar)
 scripts/control.sh planet-calibration exact  # the planets' pin gears: whole-tooth or exact
 scripts/control.sh dragon-hand on            # the Dragon Hand: on or off
+scripts/control.sh anchor 2026-12-07T12:00   # re-anchor the dials to that date's sky; anchor faithful goes back
 ```
 
 Each prints the window's reply (one line, `date -0204-08-11 20:51:00`; `step` and `now` answer
 as `date` does, `crank` too, `run 30` with `running 30 days a second from <date>`, `stop` with `stopped at
 <date>` or `not running; date <date>`; one per reading for `readout`; the reset commands' replies are in [pointer-reset.md](pointer-reset.md), the leap step's in
-[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md)), or a
+[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `anchor`'s in [re-anchor.md](re-anchor.md)), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render`, `--view` with
 `--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
-`--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration` or `--dragon-hand` with `--glyphs` or `--layout`, `--run` or `--settings` with anything but the window, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
+`--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration`, `--dragon-hand` or `--anchor` with `--glyphs` or `--layout`, `--run` or `--settings` with anything but the window, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
 `--moon-phase carman-di-cocco`) and unknown commands are refused rather than ignored: a bad option prints the usage
 and exits 2, a failed `--render` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
 says otherwise (1 to 16384 a side). Without `--date` the window opens at the moment it was

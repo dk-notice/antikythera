@@ -59,7 +59,7 @@ public enum FrontGearAngles {
     static func pinOnGear(_ planet: Planet.Name, options: ReconstructionOptions) -> Double {
         let gear = FrontGearing.pinGear(planet)!
         let axisDirection = direction(of: center(of: gear, at: Epoch.moment))
-        let synodic = Planet.Calibration(planet, options.planetCalibration).synodicAngle
+        let synodic = Planet.Calibration(planet, options).synodicAngle
         let wanted = (axisDirection + 180 + synodic) * .pi / 180
         return wanted - angle(of: gear, at: Epoch.moment)
     }
@@ -126,7 +126,7 @@ public enum FrontGearAngles {
     /// The slot gear's angle relative to b1 at the epoch, radians: its slot, cut along its tooth 0,
     /// points from its axis to the pin.
     static func slotAtEpoch(_ planet: Planet.Name, options: ReconstructionOptions) -> Double {
-        let synodic = Planet.Calibration(planet, options.planetCalibration).synodicAngle
+        let synodic = Planet.Calibration(planet, options).synodicAngle
         let pin = CircularPlateLayout.pinGearAxis(planet).moved(Planet.Train.of(planet).pinDistance,
                                                                clockwiseFromTwelve: superiorPinDirection(planet, synodicAngle: synodic))
         return slotDirection(from: CircularPlateLayout.slotAxis(planet), to: pin)
@@ -141,7 +141,7 @@ public enum FrontGearAngles {
     /// points the way `superiorPinDirection` says at the epoch. Calibrating re-meshes the pin gear,
     /// which the drawing doesn't show, as for Mercury and Venus.
     static func superiorPinOnGear(_ planet: Planet.Name, options: ReconstructionOptions) -> Double {
-        let synodic = Planet.Calibration(planet, options.planetCalibration).synodicAngle
+        let synodic = Planet.Calibration(planet, options).synodicAngle
         let wanted = (superiorPinDirection(planet, synodicAngle: synodic) + MainDrive.angle(at: Epoch.moment) * 180 / .pi) * .pi / 180
         return wanted - angle(of: FrontGearing.superiorTrain(planet).pinGear, at: Epoch.moment)
     }

@@ -136,15 +136,17 @@ covers:
 
 ## Architecture (fixed)
 
-Fixed means a session doesn't change it without the owner's OK. One Swift package, four modules.
-Each may import only the modules above it in this table, and only the frameworks its row allows.
+Fixed means a session doesn't change it without the owner's OK. One Swift package, five modules.
+Each may import only the modules above it in this table, and only the frameworks its row allows,
+except ModernSky: it imports no module, and only App imports it.
 
 | Module | Folder | Rules |
 |---|---|---|
 | Mechanism | `Sources/Mechanism/` | The reconstruction as numbers: every gear's tooth count, module and arbor; the trains as exact fractions; the epoch and calibration; and, for a given moment, the angle of every arbor and the reading of every dial (Metonic month, Saros cell and eclipse glyph, Moon phase, planet longitudes). Foundation only: no Metal, AppKit or SwiftUI. Never reads the system clock: the moment is an input. The single source of truth for what turns and how far. |
+| ModernSky | `Sources/ModernSky/` | The modern sky's formulas, for Re-anchor only: ΔT, the mean Sun and Moon, the planets' orbits (owner, 2026-12-07). Foundation only; imports no module. Mechanism never imports it, so the sky tests can still catch a modern ephemeris slipped into the model; the App turns its numbers into Mechanism's options. |
 | Geometry | `Sources/Geometry/` | Turns Mechanism's specs into triangle meshes: triangular teeth, plates, pillars, dial rings, spirals, pointers. Foundation, simd, Core Graphics and Core Text (letter outlines) only. Meshes are built once, not per frame. |
 | Renderer | `Sources/Renderer/` | Metal: GPU buffers, shaders, materials, lighting, drawing a frame, rendering offscreen to an image. Adapted from Lepine's renderer. Knows meshes, transforms and materials, not gears. No AppKit, SwiftUI or AVFoundation. |
-| App | `Sources/AntikytheraApp/` | The window, the date and crank controls, the camera, the command-line options (`--render`, `--readout`, `--video`, `--control`) and the control channel, and movie writing (AVFoundation). Connects the other three; holds no astronomy of its own. |
+| App | `Sources/AntikytheraApp/` | The window, the date and crank controls, the camera, the command-line options (`--render`, `--readout`, `--video`, `--control`) and the control channel, and movie writing (AVFoundation). Connects the others; holds no astronomy of its own. |
 
 - **Every action runs without the window** (owner, 2026-12-06). Each thing a user can do in the
   window is a command in the App module that the window calls, and the same command can be run

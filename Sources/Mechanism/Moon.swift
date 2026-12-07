@@ -25,10 +25,12 @@ public struct Moon: Sendable, Equatable {
     public let phase: Double
 
     public init(at moment: Moment, options: ReconstructionOptions = .standard) {
-        let dials = BackDials(at: moment)
+        let dials = BackDials(at: moment, options: options)
         // e2 turns anticlockwise from the front; e1 ~ b3 turns the Moon pointer the other way
-        // round, eastward along the zodiac [F2006-SN p.22].
-        meanLongitude = (Epoch.moonLongitude - BackGearing.e2.turns(at: moment) * Fraction(360))
+        // round, eastward along the zodiac [F2006-SN p.22]. Re-anchored, the pointer is set on its
+        // arbor to the Moon's mean motion since the epoch (`Reanchor.moonShift`).
+        let mean = moment.adding(days: options.reanchor?.moonShift ?? Fraction(0))
+        meanLongitude = (Epoch.moonLongitude - BackGearing.e2.turns(at: mean) * Fraction(360))
             .modulo(Fraction(360))
         anomalyTurns = dials.lunarAnomalyTurns
         anomalyCorrection = PinAndSlot.correction(anomalyTurns: anomalyTurns) * 180 / .pi

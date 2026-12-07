@@ -37,7 +37,8 @@ and the Egyptian date on the calendar ring, which steps back a day every fourth 
 by hand (`--leap-step manual`), or, as a switch (`--calendar-ring 354`), Budiselic et al.'s 354-day
 lunar ring read by their hypothetical lunar-day pointer; the five planets on the 2021 model's
 hypothetical trains, calibrated at the epoch (`--planet-calibration`), and the optional Dragon Hand
-(`--dragon-hand on`); the Sun, Moon and planets checked against NASA JPL's ephemeris; and the layout
+(`--dragon-hand on`); the dials run faithfully from 205 BC, drifting as the real machine would, or
+re-anchored to the sky on a chosen date (`--anchor`); the Sun, Moon and planets checked against NASA JPL's ephemeris; and the layout
 of both faces as flat drawings, `--layout`: on the back every arbor, the spirals and small dials
 and the pointers at a date; on the front the dial's rings and zodiac, the pillars and plates, and
 the Date pointer at a date. The plan is in [docs/plan.md](docs/plan.md).
@@ -84,9 +85,9 @@ and runs the mechanism on, forwards or backwards, from an hour to a year a secon
 day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, scroll or pinch to zoom. View → Plates shows or hides the front and back plates
 and the Circular Plate (all three are shown at first). The bar's Settings button (⌥⌘I) opens a panel with every reconstruction option (the calendar
 ring, the leap step, the spiral pointers' reset, the Moon phase gearing, the planets' calibration,
-the Dragon Hand) and the plates, each labelled hypothetical or a correction where it is one; the
+the Dragon Hand, faithful or re-anchored time) and the plates, each labelled hypothetical or a correction where it is one; the
 same settings for the readout and the picture are `--calendar-ring`, `--leap-step`,
-`--pointer-reset`, `--moon-phase`, `--planet-calibration` and `--dragon-hand`
+`--pointer-reset`, `--moon-phase`, `--planet-calibration`, `--dragon-hand` and `--anchor`
 ([commands](docs/features/window-and-commands.md)). Dates are UT, on the Julian calendar before
 15 October 1582; years are astronomical (205 BC is −204). Details:
 [Window, render and commands](docs/features/window-and-commands.md),

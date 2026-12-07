@@ -26,9 +26,10 @@ public enum MainDrive {
         return angle < 2 * .pi ? angle : 0
     }
 
-    /// Where the Date pointer points at `moment`: degrees clockwise from 12 seen from the front,
-    /// 0 ..< 360, exactly. It turns with b1, so this is b1's angle plus the pointer's place on it,
-    /// and it reads the mean Sun on the zodiac.
+    /// Where the Date pointer points at `moment`, run faithfully: degrees clockwise from 12 seen
+    /// from the front, 0 ..< 360, exactly. It turns with b1, so this is b1's angle plus the
+    /// pointer's place on it, and it reads the mean Sun on the zodiac. Re-anchored, the pointer is
+    /// set on its tube whole calendar holes on from this (`Reanchor.dateHoles`, `FrontDials`).
     public static func datePointerDirection(at moment: Moment) -> Fraction {
         ((turnsAtEpoch + turns(at: moment)) * Fraction(360) + FrontLayout.datePointerOnB1).modulo(Fraction(360))
     }

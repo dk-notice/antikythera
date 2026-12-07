@@ -72,7 +72,10 @@ papers behind them), see [research.md](research.md).
   twelve months. An **intercalation** repeats a month's name, about 9 years in 25; the ring is
   turned forward a month for it ([lunar-ring.md](features/lunar-ring.md)).
 - **Faithful / re-anchored:** faithful runs the gears on from the epoch, keeping the real
-  machine's drift; re-anchored resets the dials to look right on a chosen date.
+  machine's drift; re-anchored sets the dials up again on a chosen date, as they were set up at
+  the epoch, so they look right then ([re-anchor.md](features/re-anchor.md)).
+- **ΔT:** the difference between the uniform time of the sky's formulas and UT, which follows the
+  Earth's slowing turn: about 3.6 hours in 205 BC, about a minute today.
 - **Julian day:** days since noon UT on 1 January 4713 BC (Julian calendar), the astronomers'
   continuous count; every moment is one, held as an exact fraction (`Moment`).
 - **Spokes A to D:** b1's four spokes, at 1, 4, 7 and 10 o'clock as Fragment A shows them
@@ -80,8 +83,9 @@ papers behind them), see [research.md](research.md).
 - **Front dial:** rings round b1's axis: in the middle the Moon, then rings for Mercury, Venus,
   the true Sun, Mars, Jupiter, Saturn and the Date (the 2021 display), then the zodiac (360°,
   twelve signs from Krios) and the movable Egyptian calendar ring outside it.
-- **Date pointer:** a short pointer fixed to b1 through the Circular Plate, reaching out to the
-  calendar ring; it turns with b1, so it shows the mean Sun on the zodiac.
+- **Date pointer:** a short pointer on the Date tube, turned by b1 through the Circular Plate,
+  reaching out to the calendar ring; it turns with b1, so it shows the mean Sun on the zodiac.
+  Re-anchoring sets it on its tube by whole calendar holes.
 - **Pillars, Strap, Circular Plate:** b1 carries four short and four long pillars on its rim; the
   short ones hold the Strap, a narrow plate across b1, and the long ones the Circular Plate in
   front of it. The gearing of the mean Sun, the nodes, Mercury and Venus sits between b1 and the
@@ -107,16 +111,17 @@ papers behind them), see [research.md](research.md).
 
 | Folder | Holds |
 |---|---|
-| `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch and starting readings (`Epoch`), gear specs (`GearSpec`), b1's motion (`MainDrive`), the crank's a1 (`Crank`), the back arbors' rates (`BackGearing`) and each back gear's angle (`BackGearAngles`, and `LunarTable` for the Moon's uneven train on the e3/e4 table), the gearing on b1's front (`FrontGearing`, `FrontGearLayout`, `FrontGearAngles`) and on the Circular Plate (`CircularPlateLayout`), the back face's layout (`BackLayout`, `BackDialLayout`), the front face's layout (`FrontLayout`) and its dial (`FrontDialLayout`, and `FrontDials` for where its pointers stand), the back pointers' readings (`BackDials`), the Saros dial's eclipse glyphs (`EclipseGlyphs`) and where their marks go (`GlyphMarks.swift`: `Lettering`, `BackDialLayout.glyphMark`), the reconstruction options (`ReconstructionOptions`), the Sun (`Sun`), the Egyptian calendar and the calendar ring (`EgyptianCalendar`, `CalendarRing`) or the lunar ring (`LunarRing`), and the Metonic calendar (`MetonicCalendar`), the Moon (`Moon`, `PinAndSlot`), the planets (`Planet`) and the Dragon Hand (`DragonHand`) |
+| `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch and starting readings (`Epoch`), gear specs (`GearSpec`), b1's motion (`MainDrive`), the crank's a1 (`Crank`), the back arbors' rates (`BackGearing`) and each back gear's angle (`BackGearAngles`, and `LunarTable` for the Moon's uneven train on the e3/e4 table), the gearing on b1's front (`FrontGearing`, `FrontGearLayout`, `FrontGearAngles`) and on the Circular Plate (`CircularPlateLayout`), the back face's layout (`BackLayout`, `BackDialLayout`), the front face's layout (`FrontLayout`) and its dial (`FrontDialLayout`, and `FrontDials` for where its pointers stand), the back pointers' readings (`BackDials`), the Saros dial's eclipse glyphs (`EclipseGlyphs`) and where their marks go (`GlyphMarks.swift`: `Lettering`, `BackDialLayout.glyphMark`), the reconstruction options (`ReconstructionOptions`) and re-anchoring (`Reanchor`), the Sun (`Sun`), the Egyptian calendar and the calendar ring (`EgyptianCalendar`, `CalendarRing`) or the lunar ring (`LunarRing`), and the Metonic calendar (`MetonicCalendar`), the Moon (`Moon`, `PinAndSlot`), the planets (`Planet`) and the Dragon Hand (`DragonHand`) |
+| `Sources/ModernSky/` | The modern sky's formulas, for re-anchoring only: ΔT (`DeltaT`), the mean Sun, Moon, anomaly and node (`SunAndMoon`), the planets' places (`PlanetOrbits`), the motion between two moments (`SkyMotion`). Mechanism never imports it |
 | `Sources/Geometry/` | Meshes: `GearShape` (teeth, spokes, holes, rings), `PlateShape`, `ShaftShape`, the back plate with its slot (`BackPlateShape`), the engraved scales (`BackScalesShape`, `FrontScalesShape`, `EngravingShape`), flat rings and the drilled sink floor (`RingShape`), the little spheres (`SphereShape`), engraved letters (`LetteringShape`, Core Text outlines), the pointers (`PointerShape`), the crown gears q1 and a1 (`CrownGearShape`), the planets' followers (`FollowerShape`), and from Lepine `Outline`, `Triangulation`, `Extrusion`, `Mesh` |
 | `Sources/Renderer/` | Metal: `FrameRenderer`, shaders, materials, the studio light and its `.hdr` image, offscreen images |
-| `Sources/AntikytheraApp/` | The window, the command line (`LaunchOptions`), the commands (`ControlCommand`, run by `Viewer`), the control bar and date keys (`ControlBar`, `DateKeys`), the bar's crank knob (`CrankKnob`), the crank drawn (`CrankParts`), the Settings panel (`SettingsPanel`), typed dates (`DateEntry`), running on (`Running`), the control channel, the camera, the scene and the plates shown (`MechanismScene`, `Plate`), the back pointers placed for a moment (`BackDialPointers`), the front dial placed for a moment (`FrontDial`), the gearing on b1's front with the pillars and Strap (`FrontGearTrains`), the Circular Plate and what it carries (`CircularPlate`), the text of `--readout` and `--glyphs` (`Readout`), the `--layout` drawings (`LayoutDrawing` for the back, `FrontLayoutDrawing` for the front) |
-| `Tests/<Module>Tests/` | `MechanismTests`, `GeometryTests`, `AppTests` and `ArchitectureTests` (no `RendererTests` yet); `Tests/AppTests/References/` holds the stored frames, `Tests/MechanismTests/Data/` NASA's eclipse canon and JPL Horizons' Sun, Moon and planets |
-| `scripts/` | `test.sh` (build and test), `make-app.sh` (`build/Antikythera.app`), `control.sh` (commands to a running window), `check-docs.py` (doc checks), `fetch-eclipses.py` (NASA's eclipse canon, run once), `fetch-sky.py` (JPL Horizons' Sun and Moon, run once), `fetch-planets.py` (JPL Horizons' planets, run once), `template.py` (shared template text) |
+| `Sources/AntikytheraApp/` | The window, the command line (`LaunchOptions`), the commands (`ControlCommand`, run by `Viewer`), the control bar and date keys (`ControlBar`, `DateKeys`), the bar's crank knob (`CrankKnob`), the crank drawn (`CrankParts`), the Settings panel (`SettingsPanel`), typed dates (`DateEntry`), running on (`Running`), the control channel, the camera, the scene and the plates shown (`MechanismScene`, `Plate`), the back pointers placed for a moment (`BackDialPointers`), the front dial placed for a moment (`FrontDial`), the gearing on b1's front with the pillars and Strap (`FrontGearTrains`), the Circular Plate and what it carries (`CircularPlate`), ModernSky's numbers handed to Mechanism for re-anchoring (`Anchoring`), the text of `--readout` and `--glyphs` (`Readout`), the `--layout` drawings (`LayoutDrawing` for the back, `FrontLayoutDrawing` for the front) |
+| `Tests/<Module>Tests/` | `MechanismTests`, `ModernSkyTests`, `GeometryTests`, `AppTests` and `ArchitectureTests` (no `RendererTests` yet); `Tests/AppTests/References/` holds the stored frames, `Tests/MechanismTests/Data/` NASA's eclipse canon and JPL Horizons' Sun, Moon and planets |
+| `scripts/` | `test.sh` (build and test), `make-app.sh` (`build/Antikythera.app`), `control.sh` (commands to a running window), `check-docs.py` (doc checks), `fetch-eclipses.py` (NASA's eclipse canon, run once), `fetch-sky.py` (JPL Horizons' Sun and Moon in both windows, run once), `fetch-planets.py` (JPL Horizons' planets, run once), `template.py` (shared template text) |
 | `reference/` | Papers and other material kept on this machine only (ignored by git): `ASSETS.md` |
 
 ## Layers
 
 Mechanism → Geometry → Renderer → App, each using only those before it (`CLAUDE.md`,
-"Architecture (fixed)"). A moment flows in at the App (from the command line, the control channel or the window's bar); Mechanism turns it into the angle of every arbor and the reading of every
+"Architecture (fixed)"). ModernSky stands apart: only the App uses it, to re-anchor. A moment flows in at the App (from the command line, the control channel or the window's bar); Mechanism turns it into the angle of every arbor and the reading of every
 dial; Geometry's meshes, built once, are placed at those angles; the Renderer draws them.

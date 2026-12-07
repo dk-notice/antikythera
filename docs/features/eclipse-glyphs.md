@@ -126,7 +126,8 @@ committed; the tests never use the network.
   full moons slip against the sky by about 1.5 hours per 19 years (235 dial months of 29.530851 days
   against the real 29.530589). For a date in AD 2014 the dial's
   full moon in cell 2 falls about a week after the real one. That is the gearing, and it is
-  faithful; re-anchoring is step 8.
+  faithful. Re-anchored ([re-anchor.md](re-anchor.md)), the readout's glyph dates fall on the real
+  months again, but the glyphs themselves stay those of the cycles after 205 BC.
 - **No times.** The hours inscribed in the glyphs, and the "of the day" and "of the night" marks,
   come from F2014's separate ZigZag Model; that is parked in [ideas.md](../ideas.md).
 

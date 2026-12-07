@@ -261,7 +261,14 @@ import Renderer
         #expect(try await Self.send("readout", to: path).contains("dragon hand: off"))
         _ = try await Self.send("planet-calibration whole-tooth", to: path)
         #expect(viewer.options == .standard)
-        for refused in ["leap-step sometimes", "step-ring now", "moon-phase", "moon-phase carman-di-cocco 1",
+        // Re-anchoring: to a date, then back to faithful.
+        #expect(try await Self.send("anchor 2026-12-07T12:00", to: path)
+                == "anchor re-anchored to 2026-12-07 12:00:00 UT (Date pointer and calendar ring 17 holes on)\n")
+        #expect(viewer.options.reanchor?.moment == CalendarDate(year: 2026, month: 12, day: 7, hour: 12, minute: 0)!.moment)
+        #expect(try await Self.send("readout", to: path).contains("time: re-anchored to 2026-12-07 12:00:00 UT"))
+        #expect(try await Self.send("anchor faithful", to: path) == "anchor faithful\n")
+        #expect(viewer.options == .standard)
+        for refused in ["anchor", "anchor someday", "leap-step sometimes", "step-ring now", "moon-phase", "moon-phase carman-di-cocco 1",
                         "moon-phase differential 19", "moon-phase wright", "calendar-ring", "calendar-ring 360",
                         "dragon-hand", "dragon-hand maybe", "planet-calibration", "planet-calibration rounded"] {
             #expect(try await Self.send(refused, to: path).hasPrefix("error"), "\(refused)")

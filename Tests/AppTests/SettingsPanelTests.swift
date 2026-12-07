@@ -13,7 +13,7 @@ import Renderer
         })
     }
 
-    /// A new option added to `ReconstructionOptions` (Re-anchor in step 8d, say) fails here until
+    /// A new option added to `ReconstructionOptions` (as Re-anchor was in step 8d) fails here until
     /// the panel has a group for it.
     @Test func everyReconstructionOptionHasAGroupInThePanel() {
         #expect(Set(Self.fields(.standard).keys) == Set(Setting.allCases.map(\.rawValue)))
@@ -29,6 +29,7 @@ import Renderer
             .moonPhase: .moonPhase(.carmanDiCocco(sunDistanceInMoonDistances: Fraction(19))),
             .planetCalibration: .planetCalibration(.exact),
             .dragonHand: .dragonHand(true),
+            .time: .anchor(CalendarDate(year: 2000, month: 1, day: 1)!),
         ]
         #expect(Set(commands.keys) == Set(Setting.allCases))
         for (setting, command) in commands {

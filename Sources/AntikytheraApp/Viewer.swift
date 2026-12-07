@@ -164,10 +164,13 @@ final class Viewer {
             return "calendar-ring \(Readout.calendarRing(kind))"
         case .planetCalibration(let calibration):
             options.planetCalibration = calibration
-            return "planet-calibration \(Readout.planetCalibration(calibration))"
+            return "planet-calibration \(Readout.planetCalibration(calibration, reanchored: options.reanchor != nil))"
         case .dragonHand(let fitted):
             options.dragonHand = fitted
             return "dragon-hand \(fitted ? "on (hypothetical)" : "off")"
+        case .anchor(let date):
+            options.time = date.map { .reanchored(Anchoring.reanchor(at: $0.moment)) } ?? .faithful
+            return "anchor \(Readout.time(options.time))"
         }
     }
 }
