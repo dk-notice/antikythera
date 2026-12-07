@@ -25,9 +25,9 @@ enum Readout {
             moon phase: \(angle(moon.phase))° (\(moon.phaseName))\(moon.phase == moon.elongation ? "" : "; elongation \(angle(moon.elongation))°")
             moon phase gearing: \(moonPhase(options.moonPhase))
             lunar anomaly: \(turns(moon.anomalyTurns)) of a turn since apogee
+            moon train: \(moonTrain(at: moment)) clockwise from the front
             \(planetLines(at: moment, options: options))
             dragon hand: \(dragonHand(at: moment, fitted: options.dragonHand))
-            moon train: \(moonTrain(at: moment)) clockwise from the front
             pointer reset: \(pointerReset(options.pointerReset))
             metonic: year \(month.year), month \(month); \(cell(dials.metonicCell, of: 235))\(stopped(dials.metonicStop))
             saros: \(cell(dials.sarosCell, of: 223))\(stopped(dials.sarosStop))
@@ -57,7 +57,7 @@ enum Readout {
         }
     }
 
-    /// "off", or "ascending node 266.0806°, descending 86.0806° (hypothetical)" (`DragonHand`).
+    /// "off", or "ascending node 266.0815°, descending 86.0815° (hypothetical)" (`DragonHand`).
     static func dragonHand(at moment: Moment, fitted: Bool) -> String {
         guard fitted else { return "off" }
         let hand = DragonHand(at: moment)

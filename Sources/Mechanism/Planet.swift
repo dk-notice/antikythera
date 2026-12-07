@@ -16,7 +16,7 @@ import Foundation
 ///
 /// What the gearing fixes is the synodic angle, the planet's place round the Sun less the
 /// Earth's, which grows by the train's period relation: Σ synodic cycles in Y of b1's turns
-/// (Mercury 1513 in 480). Everything is set once at the epoch (`calibration`).
+/// (Mercury 1513 in 480). Everything is set once at the epoch (`Calibration`).
 public struct Planet: Sendable, Equatable {
     public enum Name: String, CaseIterable, Sendable {
         case mercury, venus, mars, jupiter, saturn
@@ -36,7 +36,8 @@ public struct Planet: Sendable, Equatable {
         let turns = train.signedSynodicTurnsPerYear * MainDrive.turns(at: moment)
         self.name = name
         synodicAngle = Moon.degrees(calibration.synodicAngle + turns.fractionalPart.doubleValue * 360)
-        let meanSun = BackDials(at: moment).meanSunLongitude.doubleValue
+        // The mean Sun as BackDials reads it, without computing every back dial.
+        let meanSun = (Epoch.meanSunLongitude + BackGearing.b.turns(at: moment) * Fraction(360)).modulo(Fraction(360)).doubleValue
         longitude = Moon.degrees(train.direction(meanSun: meanSun, synodicAngle: synodicAngle) + calibration.pointerOffset)
     }
 
