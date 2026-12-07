@@ -1,0 +1,161 @@
+# The gearing from b1 to the Strap
+
+## What it does
+
+Draws the gearing that rides on b1's front face, as the 2021 model has it [F2021-SI §6.2.5–6.2.8,
+Fig. S21]: the four long and four short pillars, the Strap, the mean Sun's bar, the Dragon Hand's
+train, and Mercury's and Venus's trains with their pins and slotted followers. Every part turns
+with the date, from the same tooth counts that set the front dial's pointers.
+
+![The gearing on b1 at the epoch, plates hidden, Dragon Hand fitted](front-gearing.png)
+
+Between b1 and the Strap, back to front:
+
+| Layer | Parts | Thickness |
+|---|---|---|
+| 1 | fixed 51 (center), Mercury's 72 (Spoke A), Venus's 44 (Spoke C) | 1.3 mm |
+| 2 | the nodes' fixed 49 (center) and 62 (Spoke B) | 1.3 mm |
+| 3 | the mean Sun's bar, from Spoke D's block across the center | 1.5 mm |
+| 4 | the nodes' 64 (Spoke B) and 48 (center) | 1.3 mm |
+| 5 | Mercury's follower | 0.8 mm |
+| 6 | Mercury's disk, carrying its pin | 1.0 mm |
+| 7 | Mercury's 89, idler 40 and pin gear 20 | 1.3 mm |
+| 8 | Venus's follower | 0.8 mm |
+| 9 | Venus's disk (Fragment D's, 21.5 mm), carrying its pin | 1.0 mm |
+| 10 | Venus's 34, idler 26 and pin gear r1 (63, Fragment D's) | 1.6 mm |
+| 11 | the D-plate (Fragment D's), under the Strap's D end | 1.0 mm |
+
+The layers fill the 15.0 mm between b1's central disk and the Strap [F2021-SI §6.2.2], with
+0.175 mm between each pair and at the Strap. At the Moon pointer, b0 on the mean Sun's tube turns
+the crown gear q1 set in the pointer, which turns the phase sphere [F2021-SI §6.2.6; W2006].
+
+## How to use it
+
+Hide the front plate to see the gearing (it is drawn whether or not the plates are shown):
+
+```
+.build/release/Antikythera --render gearing.png --date -204-05-12T13:21 --view front --plates none --dragon-hand on
+scripts/control.sh plates none           # in a window started with --control
+scripts/control.sh camera 30 -30 240     # a three-quarter view from below
+```
+
+The Dragon Hand's train (49, 62, 64, 48) and its tube are drawn only with `--dragon-hand on`; b0
+and q1 only with the 2021 phase gearing (`--moon-phase differential`, the default).
+
+## How it works
+
+**The trains ride on b1.** Each starts from a gear fixed at the center: 51 for both planets, 49
+for the nodes, on a fixed tube that comes through b1 from the Main Plate [F2021-SI §6.2.6]. A gear
+carried round by b1 turns on its arbor against the fixed gear. Relative to b1, the fixed gear goes
+back one turn for each turn of b1, and each mesh multiplies by minus driver over driven
+[F2021-SI §4.1.3]. So Mercury's pin gear turns 51·89 / (72·20) = 1513/480 turns relative to b1
+for each turn, and Venus's 51·34 / (44·63) = 289/462: each planet's synodic cycles a year. The
+nodes' 48 turns 1 − 49·64 / (62·48) = −5/93 turns a year. `FrontGearing` holds these as exact
+fractions, and `FrontGearAngles` turns them into angles from b1's turns since the epoch, so
+nothing drifts.
+
+**Where the gears stand.** The first arbors are on b1's spokes [F2021-SI Fig. S12]: Mercury's
+72 + 89 on Spoke A's flat 31.6 mm out, the nodes' 62 + 64 in Spoke B's bearing at 27.0 mm, and
+Venus's 44 + 34 in Spoke C's at 25.6 mm. The pin gears sit at the published distance i from the
+center [F2021-SI Table S9], on the Strap's axis [F2021-SI Fig. S21]: Mercury's 20 at the B end,
+36.0 mm out, turning in the Strap [F2021 Fig. 5d]; Venus's r1 at the D end, 27.8 mm out, turning
+in the D-plate [F2021-SI §5.4]. Each idler (40, 26) stands where it meshes both neighbors, on the
+side nearer the center, as Fig. S21 draws them. The modules are the paper's: 0.53 for 51, 0.54
+for 44, 0.521 for 34 and 26 (r1's), 0.482 and 0.478 for the nodes' pairs [F2021-SI pp.25, 36];
+0.5 for the rest of Mercury's train. Gears with no published distance stand their pitch radii plus
+0.25 mm apart, as behind b1.
+
+**The pins and followers.** Each pin gear carries a disk with a pin at the distance d from the
+gear's axis [F2021-SI Table S9]: Mercury 14.04 mm, Venus 20.01 mm. A slotted follower pivots on
+the center behind the disk; its slot holds the pin, so it points at the pin. Its tube turns the
+planet's ring. The pin is set at the epoch where the planet's calibration puts it
+([planets.md](planets.md)). With d less than i, the follower never swings more than asin(d / i)
+from its pin gear's direction: 23° for Mercury, 46° for Venus. So each stays over its own end of b1
+and misses the other planet's gears.
+
+**The outputs nest** in the published order, from the back: mean Sun, nodes, Mercury, Venus
+[F2021-SI §6.2.3]. Each tube starts at its bar, gear or follower and runs forward round the one
+inside it: the Moon's arbor (1.5 mm radius), then 2.1 (fixed tube, then the mean Sun's), 2.7, 3.3
+and 3.9 mm. Mercury's and Venus's tubes are drawn to the Strap; from the Strap to the Date disc the
+outputs are drawn as one 8.8 mm bundle until step 7d. The mean Sun's tube runs on to b0 under the
+Moon pointer, the nodes' to the Dragon Hand.
+
+**b0 and q1.** q1, the 20-tooth crown gear found in Fragment C, sits in the Moon pointer with its
+axle along the pointer and its teeth facing the center [W2006; F2021-SI §6.2.4]. b0, 20 teeth on
+the mean Sun's tube [F2021-SI §6.2.6], meshes it from below. As the Moon pointer turns against the
+mean Sun, q1 turns the phase sphere by the Moon's phase.
+
+## Files
+
+- `Sources/Mechanism/FrontGearing.swift`: each gear's spec, which part it belongs to and its turns
+  relative to b1; the meshes; each planet's pin gear.
+- `Sources/Mechanism/FrontGearLayout.swift`: the axes on b1, the layers and their depths, the
+  arbors, disks, pins and followers, the bar and Spoke D's block, the D-plate, the tubes.
+- `Sources/Mechanism/FrontGearAngles.swift`: each gear's angle at a moment, the pins and the
+  followers.
+- `Sources/Geometry/CrownGearShape.swift` (q1), `Sources/Geometry/FollowerShape.swift`.
+- `Sources/AntikytheraApp/FrontGearTrains.swift`: draws the pillars, Strap and gearing;
+  `FrontDial.swift` draws b0, q1 and the mean Sun's and nodes' tubes.
+
+## How it was checked
+
+- `FrontGearingTests`: Mercury's pin gear turns 1513/480 and Venus's 289/462 relative to b1, the
+  same as `Planet.Train`; the 48 turns −5/93 a year, the same as `DragonHand`; the fixed gears
+  stand still; at 61 dates from 500 BC to AD 2100, each follower, worked out from where its pin
+  is, keeps the same angle to its planet's ring, with either calibration, within 1e-6°; the
+  Dragon Hand keeps the same angle to the 48.
+- `FrontGearLayoutTests`: the gears on their published bearings and pin distances; meshing gears
+  at least their pitch radii apart and close enough to mesh; the layers inside the 15.0 mm space
+  with at least 0.15 mm between them; each pin inside its follower's slot at 401 dates; Venus's
+  arbors on the D-plate; at those dates, no gear, arbor, tube, disk, pin, follower, bar, block,
+  D-plate or pillar touching a part it isn't meant to; everything within b1's tip circle.
+- `FrontGearMeshTests`: each meshing pair's teeth, at their angles, never cross at 241 moments.
+- `FrontDialStackTests`: b0 clears the lunar-day pointer's and the Dragon Hand's hubs below it
+  and stays under the Moon pointer, with every combination of the optional pointers.
+- `FrontLayoutTests/shortPillarsCarryTheStrap`: the Strap 11° anticlockwise of Spoke B.
+- A pin set on the wrong side of its gear (180° off) failed `followerPointsWhereTheRingDoes`, the
+  ring wandering up to 79° from its follower (one-off, step 7c).
+- 51 ~ 72 with the paper's 0.1 mm clearance failed `FrontGearMeshTests` at 83 of 241 moments,
+  which is why it uses the 0.25 mm allowance (one-off, step 7c).
+- Looked at, in the window over the control channel with the plates hidden: from the front, three
+  quarters below and edge on (the stack between b1 and the Strap, the long pillars past it), and
+  close on Mercury's 89 and 40 meshing (one-off, step 7c).
+
+## Not checked
+
+- The layer order against the 2021 model's own 3D model, which isn't published: only its
+  outputs' order [F2021-SI §6.2.3] and the evidence pictures [F2021-SI Fig. S22] constrain it.
+- b0's and q1's teeth against each other: their phases aren't set to mesh.
+
+## Known limits
+
+- q1 sits in an opening in the Moon pointer's hub [W2006] that isn't cut, so the crown passes
+  through the hub.
+- The bracket on Spoke C's raised flat that holds Venus's long arbor [F2021-SI §5.4] isn't drawn,
+  nor the countersink on Spoke A, nor the rivets.
+- Spoke D's block is drawn as a box, without its taper or pin hole.
+- Calibrating a pin gear by whole teeth re-meshes it on the original; here the pin moves on its
+  disk and the gear's teeth stay put.
+- The Circular Plate and its gearing (the true Sun, Mars, Jupiter, Saturn) come in step 7d: until
+  then the long pillars stand empty and the outputs between the Strap and the Date disc are one
+  bundle.
+- The 354 ring's lunar-day pointer train is not drawn ([lunar-ring.md](lunar-ring.md)).
+
+## Decisions
+
+- **The Strap's B end turned anticlockwise, towards Spoke A,** as F2021-SI Fig. S21 draws it,
+  which puts both pin gears on its axis; step 3b had chosen clockwise (step 7c).
+- **The layers are chosen** so the outputs nest in the published order and nothing collides:
+  each follower behind its disk [F2021 Fig. 5c], Mercury's gears turning in the Strap and Venus's
+  in the D-plate. No paper gives the order (step 7c).
+- **51 ~ 72 at 0.25 mm beyond the pitch circles,** not the paper's 0.1 mm: with modules 0.53 and
+  0.5 the teeth cross at 0.1. 72's module comes out 0.495 instead of 0.499 (step 7c).
+- **q1 in the Moon pointer, b0 under it,** as W2006 finds the crown gear in Fragment C, its size
+  chosen (2.9 mm pitch radius) to fit under the pointer without lifting the stack; b0 and q1
+  hidden with Carman & Di Cocco's phase setting, whose four gears aren't drawn
+  ([ideas.md](../ideas.md)) (step 7c).
+- **The lunar-day pointer's train isn't drawn:** BTDR2020 mount it on Spoke D's block, which the
+  2021 model uses for the mean Sun's bar, and it needs about three more layers in a space the 2021
+  trains fill (owner, 2026-12-07).
+- **The Strap is drawn pale, as hypothetical:** none survives, only the short pillars it sat on
+  (step 7c).

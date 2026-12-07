@@ -143,11 +143,14 @@ clear it, so the default stack is unchanged.
 
 - The 25-year count is checked against Carlsberg 9's total (9 long years in 25), not against its
   table of dates month by month.
-- Where the lug and the platform sit on b1: the gears aren't drawn yet.
 
 ## Known limits
 
-- **The pointer's six gears** are not drawn: step 7c draws them with the rest of the front gearing.
+- **The pointer's six gears** are not drawn. BTDR2020 mount their platform on b1's lug, Spoke D's
+  block, which the 2021 model uses for the mean Sun's bar, and the 95 and 96 (each about 48 mm
+  across) and a third fixed gear at the center would need about three more layers between b1 and
+  the Strap, which the 2021 trains fill ([front-gearing.md](front-gearing.md)). BTDR2020 drew them
+  on a bare b1, before the 2021 model was published (owner, 2026-12-07).
 - **Which months are full (30 days)** isn't known: alternating from Thoth is chosen.
 - **The day** is counted from midnight UT, as for the civil date
   ([sun-and-calendar.md](sun-and-calendar.md)), so a month whose new moon falls near midnight

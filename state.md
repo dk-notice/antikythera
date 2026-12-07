@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-07 (step 7b done: the planets and the Dragon Hand drawn on the dial; step 7c, the front gearing, is next)
+Updated: 2026-12-07 (step 7c done: the gearing from b1 to the Strap drawn; step 7d, the Circular Plate's gearing, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,8 +21,8 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–7b are done;
-  step 7c (the front gearing drawn) is next: start it with `/next-step`.
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–7c are done;
+  step 7d (the Circular Plate's gearing drawn) is next: start it with `/next-step`.
 - What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
   round on e3 with the pin in k2's slot; the back plate with its spirals, scales, small dials,
   glyphs and five pointers; the front dial ([front-dial.md](docs/features/front-dial.md)): the
@@ -30,7 +30,10 @@ Keeping it short without losing anything:
   holes, the Date ring and pointer, the true Sun's ring, pointer and golden sphere, the Moon
   pointer and phase sphere; the five planets' rings with their stones, and with `--dragon-hand on`
   the Dragon Hand and the eclipse-limit triangles ([planets.md](docs/features/planets.md)); as a switch, Budiselic et al.'s 354-day lunar ring with its
-  hypothetical lunar-day pointer ([lunar-ring.md](docs/features/lunar-ring.md)); both plates shown by default (`--plates`, `plates`, View → Plates).
+  hypothetical lunar-day pointer ([lunar-ring.md](docs/features/lunar-ring.md)); on b1's front the
+  pillars, the Strap and the gearing between them: the mean Sun's bar, the Dragon Hand's train,
+  Mercury's and Venus's trains with pins and followers, b0 and the crown gear q1 at the Moon
+  pointer ([front-gearing.md](docs/features/front-gearing.md)); both plates shown by default (`--plates`, `plates`, View → Plates).
   In a window, from `--render` and over the control channel. In `--readout`: every back
   dial, the Moon's train, the glyphs, the Moon's longitude and phase, the mean and true Sun, the Egyptian date,
   the lunar ring's reading, the five planets' longitudes and synodic angles, the Dragon Hand
@@ -46,15 +49,14 @@ Keeping it short without losing anything:
   the window holds it in `Viewer.options`) has the pointer reset, the leap step (which also sets
   the lunar ring by hand), the Moon phase gearing, the calendar ring, the planet calibration and
   the Dragon Hand.
-- For step 7c: the lunar-day pointer's six gears (20, 95, 14, 96, 52, 52 on a platform on b1's
-  lug [BTDR2020 part 2]) have tooth counts in `LunarRing.trainTeeth` but no `GearSpec` or
-  positions; draw them with the other front gears. With the 354 ring, `FrontDial` lifts the
-  Sun's and Moon's parts 1.1 mm to fit the lunar-day pointer above the Date pointer, and the Dragon
-  Hand lifts them again (`FrontDial.lifts`): the output tubes for every ring and the hand must fit
-  that stack (`FrontDialStackTests`).
-- For step 7c: the true Sun's gears (fixed 56, idler 52, pin gear 56) have tooth counts in `Sun`,
-  the planets' in `Planet.Train`, the Dragon Hand's in `DragonHand.teeth`, but none has a
-  `GearSpec` or position yet; q1 and b0 are drawn there too. For step 8: the crank's gear a1.
+- For step 7d: the true Sun's gears (fixed 56, idler 52, pin gear 56) have tooth counts in `Sun`,
+  Mars's, Jupiter's and Saturn's in `Planet.Train`, but no `GearSpec` or position; the fixed 56 on
+  its sub-plate, the Circular Plate on the long pillars' shoulders (27.5 mm), five layers between
+  the Strap and the plate and one in front of it [F2021-SI §6.2.2, §6.3, Fig. S23]. Extend
+  `FrontGearing`, `FrontGearLayout` and `FrontGearAngles` the way 7c built them; each
+  pin-and-slot's output checked against its ring as `FrontGearingTests` does for the followers.
+  The outputs from the Strap to the Date disc are still one 8.8 mm bundle (`FrontDial.tubes`).
+  For step 8: the crank's gear a1.
 - Every paper the plan uses is in `reference/papers/` (`ASSETS.md`), except CDC2016 (open access,
   read online) and two books, the Almagest and Meeus's *Astronomical Algorithms* [M1998]; none is
   still wanted.
@@ -122,6 +124,10 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
+- Agreed with the step-7c proposal (owner, 2026-12-07): step 7c split into 7c (b1 to the Strap)
+  and 7d (the Circular Plate); only the 2021 phase gears (b0, q1) drawn, hidden with Carman & Di
+  Cocco's setting; the lunar-day pointer's train not drawn, since it can't share b1 with the 2021
+  gearing and has drawn little interest beyond the 354-hole count.
 - Agreed with the step-7b proposal (owner, 2026-12-07): the front pointers raised a stone's height
   to clear the stones, the front reference pictures re-approved; the planet rings' synodic marks
   and index letters planned for Part 2's inscriptions batch, with the Parapegma letters and the
@@ -202,6 +208,11 @@ Only what a step in any area must respect, one line each, with who decided and w
   the automatic step). A change to either, or to the Moon, must keep `SkyTests` passing: they
   fail if the model gets more accurate as well as less. JPL's data is committed in
   `Tests/MechanismTests/Data/` and refetched only with `scripts/fetch-sky.py`.
+- The gearing on b1's front: each gear's turns relative to b1 from its teeth in `FrontGearing`, its
+  axis and layer in `FrontGearLayout`, its angle in `FrontGearAngles`. A change must keep
+  `FrontGearingTests` passing (pin gears at the period relations, each follower agreeing with its
+  ring) and `FrontGearLayoutTests` (bearings, layers in the 15.0 mm, nothing colliding) and
+  `FrontGearMeshTests` (teeth never cross).
 - The front's layers above the discs (stones, Date, lunar-day, Dragon Hand, Sun, Moon pointers)
   come from `FrontDial`'s depths and `FrontDial.lifts`; a new layer or size must keep
   `FrontDialStackTests` passing (each a gap clear of the next).
@@ -240,8 +251,8 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 
 ## Known limits
 
-- In 3D: no Circular Plate or front gearing yet (step 7c), so the front's rings, pointers and
-  Dragon Hand float above b1; no inscriptions beyond the glyphs and the front scales'
+- In 3D: no Circular Plate or its gearing yet (step 7d): the long pillars stand empty, and the
+  true Sun's, Mars's, Jupiter's and Saturn's rings float above b1; no inscriptions beyond the glyphs and the front scales'
   names (Part 2); the Parapegma Plates are plain slabs. The pin and
   slot are faint at the window's normal size. The window's date changes only through the control
   channel until step 8, and the settings switch only by command line or control channel until

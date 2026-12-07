@@ -170,7 +170,7 @@ exactly, from the same fractions as the back gearing's mean Sun.
 |---|---|---|
 | Long pillars | four, 45° from the spokes; 32.0 mm tall, 27.5 to the shoulder, 9.1 × 7.0 mm | [FJ2012 §2.7.2, §4.2.2; F2021-SI §6.2.2]; outer face on b1's root circle: chosen |
 | Short pillars | four, in pairs near Spokes B and D; 20.4 mm tall, 16.2 to the shoulder, 5.0 × 4.4 mm | [FJ2012 §2.7.3, §4.2.1; F2021-SI §6.2.2]; one under each corner of the Strap: chosen |
-| Strap | 123.0 × 25.3 mm, 1.6 mm thick, 11° clockwise of Spokes B and D | length [FJ2012 §4.2.1]; width as the D-plate [F2021-SI p.36]; 11° [F2021-SI p.37], side chosen |
+| Strap | 123.0 × 25.3 mm, 1.6 mm thick, 11° anticlockwise of Spokes B and D | length [FJ2012 §4.2.1]; width as the D-plate [F2021-SI p.36]; 11° [F2021-SI p.37], side as [F2021-SI Fig. S21] |
 | Circular Plate | 65.0 mm radius, 2.0 mm thick, hole radius 9.0 mm | radius as the 2012 model's plate [FJ2012 §4.2.2]; thickness [F2021-SI §6.2.2]; hole: the output tubes' outside, 8.8 mm from the axis [F2021-SI p.19], plus 0.2 mm, chosen |
 | Dial Plate | 170.5 mm wide, 1.5 mm of plate above and below the dial (4.25 mm at the sides) | [IAM2016 §1.5 (7–8)] |
 | Parapegma Plates | above and below the Dial Plate, the face as tall as the back plate | IAM2016 §1.5 (8)'s assumption |
@@ -230,8 +230,7 @@ exactly, from the same fractions as the back gearing's mean Sun.
 ## Not checked
 
 - The planet rings' radii against anything but the 2021 figure: they are the 2021 model's design.
-- The Strap's side (clockwise of the spokes or anticlockwise) and the short pillars' exact places
-  against Fragment A's photographs.
+- The short pillars' exact places against Fragment A's photographs.
 - The chosen axes against the CT volume of Fragment A (not downloaded; its license isn't
   confirmed): only their side was checked, by eye, against Fragment A's photograph.
 
@@ -271,6 +270,7 @@ exactly, from the same fractions as the back gearing's mean Sun.
 - The zodiac's 0° straight up, measured on [F2021 Fig. 7] (step 3b).
 - The Date pointer stands on b1 along Spoke A (chosen: not published); b1's angle follows from it
   so the pointer reads the mean Sun (owner, 2026-12-06).
-- Short pillars under the Strap's corners, the Strap 11° clockwise of Spokes B and D (step 3b).
+- Short pillars under the Strap's corners (step 3b), the Strap 11° anticlockwise of Spokes B and D,
+  its B end towards Spoke A, as [F2021-SI Fig. S21] draws it (step 7c; step 3b had chosen clockwise).
 - The front face's layout, as drawn here, approved (owner, 2026-12-06).
 - The back face's layout, as drawn here, approved (owner, 2026-12-06).
