@@ -16,13 +16,16 @@ import Testing
     static let rules: [String: Rule] = [
         // Plain Swift: the numbers and the date arithmetic. No graphics, no interface.
         "Mechanism": Rule(allowed: ["Foundation"], forbidden: []),
+        // The modern sky's formulas, used only to re-anchor the dials. Mechanism may not import it,
+        // so the sky tests still catch a modern ephemeris slipped into the model.
+        "ModernSky": Rule(allowed: ["Foundation"], forbidden: []),
         // Shapes from numbers. Core Text only for letter outlines.
         "Geometry": Rule(allowed: ["Foundation", "simd", "CoreGraphics", "CoreText", "Mechanism"],
                          forbidden: []),
         // Drawing: knows meshes and materials, not gears, and has no window of its own.
         "Renderer": Rule(allowed: nil,
                          forbidden: ["Mechanism", "AntikytheraApp", "AppKit", "SwiftUI", "AVFoundation"]),
-        // Connects the other three.
+        // Connects the others.
         "AntikytheraApp": Rule(allowed: nil, forbidden: []),
     ]
 
