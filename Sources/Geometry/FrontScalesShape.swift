@@ -16,4 +16,14 @@ public enum FrontScalesShape {
         mesh.append(LetteringShape.mesh(FrontDialLayout.monthLettering(kind), depth: depth))
         return mesh
     }
+
+    /// The eclipse-limit triangles on the true Sun's ring, in its pointer's frame
+    /// (`FrontDialLayout.eclipseLimitTriangles`), engraved `depth` deep.
+    public static func eclipseLimits(depth: Double) -> Mesh {
+        var mesh = Mesh()
+        for triangle in FrontDialLayout.eclipseLimitTriangles() {
+            mesh.append(Extrusion.mesh(of: Outline(outer: triangle.map { SIMD2($0.x, $0.y) }), thickness: depth))
+        }
+        return mesh
+    }
 }

@@ -1,6 +1,7 @@
 import Foundation
 @testable import Mechanism
 import Testing
+import simd
 @testable import Geometry
 
 /// The front dial's shapes: the spheres and the drilled sink floor are closed solids of the
@@ -16,6 +17,29 @@ import Testing
         #expect(abs(MeshChecks.volume(sphere) / (4 / 3 * .pi * r * r * r) - 1) < 0.02)
         #expect(abs(MeshChecks.volume(half) / (2 / 3 * .pi * r * r * r) - 1) < 0.02)
         #expect(half.positions.allSatisfy { $0.z >= 0 })
+    }
+
+    /// A planet's stone: a closed dome as wide and high as asked (a half ellipsoid, 2/3 π r² h,
+    /// within 2%), its base at z = 0; the normals point out of the squashed surface.
+    @Test func stoneIsAClosedDomeOfItsSize() {
+        let d = FrontDialLayout.stoneDiameter, h = FrontDialLayout.stoneHeight
+        let stone = SphereShape.cabochon(diameter: d, height: h)
+        #expect(MeshChecks.edgeProblems(stone).isEmpty)
+        #expect(abs(MeshChecks.volume(stone) / (2 / 3 * .pi * d * d / 4 * h) - 1) < 0.02)
+        #expect(stone.positions.allSatisfy { $0.z >= 0 && $0.z <= Float(h) + 1e-5 })
+        #expect(abs(Double(stone.positions.map(\.z).max()!) - h) < 1e-5)
+        #expect(zip(stone.positions, stone.normals).allSatisfy { p, n in p.z == 0 || simd_dot(SIMD3(p.x, p.y, p.z * Float(d * d / 4 / (h * h))), n) > 0 })
+    }
+
+    /// The Dragon Hand: its bar and hub closed (each edge shared by two faces), reaching to its
+    /// length both ways, the Head's tip and the Tail's prongs.
+    @Test func dragonHandIsClosedAndReachesBothWays() {
+        let hand = PointerShape.dragonHandMesh()
+        let reach = Float(FrontDialLayout.dragonHand.to)
+        #expect(abs(hand.positions.map(\.y).max()! - reach) < 1e-5)
+        #expect(abs(hand.positions.map(\.y).min()! + reach) < 1e-5)
+        #expect(MeshChecks.edgeProblems(hand).isEmpty)
+        #expect(MeshChecks.volume(hand) > 0)
     }
 
     /// The sink's floor: as much bronze as the ring less 365 holes, and every hole where

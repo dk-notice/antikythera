@@ -42,6 +42,11 @@ public struct Material: Sendable, Equatable {
     /// Chosen by eye (step 5b).
     public static let darkBronze = metal(linear(fromSRGB: [0.40, 0.25, 0.12]), roughness: 0.35)
 
+    /// Hypothetical pointers that lie over pale parts (the front's true Sun, Dragon Hand and
+    /// lunar-day pointers over the planets' rings): pale bronze darkened, a gray that reads against
+    /// pale bronze as dark bronze does against bronze. Chosen by eye (step 7b).
+    public static let darkPaleBronze = metal(linear(fromSRGB: [0.36, 0.34, 0.31]), roughness: 0.4)
+
     /// Engraved lines on the plates: a dark, matte brown, as a cut line reads in light that skims
     /// the plate. Chosen by eye (step 5b).
     public static let engraving = Material(baseColor: linear(fromSRGB: [0.16, 0.10, 0.05]), metallic: 0, roughness: 0.8)
@@ -54,6 +59,20 @@ public struct Material: Sendable, Equatable {
     /// a dark, matte half. Chosen by eye (step 6b).
     public static let silver = metal(linear(fromSRGB: [0.96, 0.95, 0.92]), roughness: 0.2)
     public static let phaseDark = Material(baseColor: linear(fromSRGB: [0.05, 0.05, 0.06]), metallic: 0, roughness: 0.6)
+
+    /// The planets' polished stones, as the Astrologer's Board lays them out [F2021-SI §2.3.2]:
+    /// Hermes (Mercury) turquoise, Aphrodite (Venus) lapis lazuli, Ares (Mars) reddish onyx, Zeus
+    /// (Jupiter) a whitish crystalline stone, Kronos (Saturn) obsidian. Polished non-metals; the
+    /// colors chosen by eye (step 7b). Lapis's gold veins aren't drawn.
+    public static let turquoise = stone(linear(fromSRGB: [0.25, 0.72, 0.68]))
+    public static let lapisLazuli = stone(linear(fromSRGB: [0.12, 0.20, 0.58]))
+    public static let redOnyx = stone(linear(fromSRGB: [0.62, 0.16, 0.10]))
+    public static let whiteCrystal = stone(linear(fromSRGB: [0.88, 0.88, 0.86]))
+    public static let obsidian = stone(linear(fromSRGB: [0.03, 0.03, 0.04]))
+
+    static func stone(_ color: SIMD3<Float>) -> Material {
+        Material(baseColor: color, metallic: 0, roughness: 0.15)
+    }
 
     /// What's impossible about this material, empty if nothing. The shader takes every value as
     /// given, so a roughness past 1 would draw something odd without any error;

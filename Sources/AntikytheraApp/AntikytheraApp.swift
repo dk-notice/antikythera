@@ -99,7 +99,7 @@ private struct MomentLabel: View {
                 Text("Lunar ring off by \(abs(viewer.lunarRing.intercalationsDue)) month(s) (View → Step Calendar Ring)")
                     .foregroundStyle(.orange)
             }
-            Text("Pale parts: hypothetical, no physical evidence")
+            Text("Pale and gray parts: hypothetical, no physical evidence")
         }
         .font(.system(size: 12).monospacedDigit())
         .foregroundStyle(.white.opacity(0.85))

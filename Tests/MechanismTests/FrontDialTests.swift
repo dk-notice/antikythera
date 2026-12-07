@@ -156,4 +156,46 @@ import Testing
         #expect(FrontDialLayout.datePointer.from > FrontLayout.ring("date").innerRadius)
         #expect(FrontDialLayout.moonSphereRadiusOut + FrontDialLayout.moonSphereDiameter / 2 < FrontLayout.ring("moon").outerRadius)
     }
+
+    /// The eclipse-limit triangles on the true Sun's ring, in its pointer's frame: at 20 and 7 of
+    /// the Eclipse Year Model's 446 units either side, the glyphs' own limits (`EclipseGlyphs`),
+    /// so about 16.1° and 5.65°; each with its tip at its limit, pointing at the center, its base
+    /// on the ring, the whole triangle on the ring and counterclockwise.
+    @Test func eclipseLimitTrianglesMarkTheGlyphsLimits() {
+        let unit = 360.0 / 446
+        let expected = [-20 * unit, -7 * unit, 7 * unit, 20 * unit]
+        #expect(zip(FrontDialLayout.eclipseLimits.map(\.degrees), expected).allSatisfy { abs($0 - $1) < 1e-12 })
+        #expect(abs(expected[3] - 16.143) < 0.001 && abs(expected[2] - 5.650) < 0.001)
+        let sun = FrontLayout.ring("sun")
+        for (triangle, limit) in zip(FrontDialLayout.eclipseLimitTriangles(), FrontDialLayout.eclipseLimits) {
+            #expect(triangle.count == 3)
+            let (a, tip, b) = (triangle[0], triangle[1], triangle[2])
+            #expect(Self.angleApart(Self.direction(tip), limit.degrees) < 1e-9)
+            #expect(Self.angleApart((Self.direction(a) + Self.direction(b)) / 2, limit.degrees) < 1e-9)
+            let r = [a, tip, b].map { hypot($0.x, $0.y) }
+            #expect(r[1] < r[0] - 1 && abs(r[0] - r[2]) < 1e-9)
+            #expect(r.allSatisfy { $0 > sun.innerRadius && $0 < sun.outerRadius })
+            let area = ((tip.x - a.x) * (b.y - a.y) - (tip.y - a.y) * (b.x - a.x)) / 2
+            #expect(area > 0)
+        }
+    }
+
+    /// Each planet's stones on the middle of its ring, inside it with room to spare; an opposition
+    /// stone only for Mars, Jupiter and Saturn, which come to opposition [F2021-SI Fig. S24].
+    @Test func stonesFitTheirRings() {
+        for planet in Planet.Name.allCases {
+            let ring = FrontLayout.ring(planet.rawValue)
+            let out = FrontDialLayout.stoneRadiusOut(planet)
+            #expect(out - FrontDialLayout.stoneDiameter / 2 > ring.innerRadius + 0.3)
+            #expect(out + FrontDialLayout.stoneDiameter / 2 < ring.outerRadius - 0.3)
+        }
+        #expect(Planet.Name.allCases.filter(FrontDialLayout.hasOppositionStone) == [.mars, .jupiter, .saturn])
+    }
+
+    /// The Dragon Hand reaches the true Sun's ring, where the triangles are, at both ends.
+    @Test func dragonHandReachesTheTriangles() {
+        let sun = FrontLayout.ring("sun")
+        #expect(FrontDialLayout.dragonHand.to > sun.outerRadius - FrontDialLayout.widerLimitTriangle.height)
+        #expect(FrontDialLayout.dragonHand.to < sun.outerRadius)
+    }
 }

@@ -35,6 +35,24 @@ public enum PointerShape {
         return mesh
     }
 
+    /// The Dragon Hand (`FrontDialLayout.dragonHand`): one bar through the center, the Head (the
+    /// ascending node) along +y ending in a broad arrowhead, the Tail along −y ending in a fork;
+    /// a round hub at the center.
+    public static func dragonHandMesh() -> Mesh {
+        let hand = FrontDialLayout.dragonHand
+        let w = hand.width / 2, reach = hand.to
+        let head = FrontDialLayout.dragonHeadWidth / 2, headStart = reach - FrontDialLayout.dragonHeadLength
+        let fork = FrontDialLayout.dragonTailFork
+        // Counterclockwise from the Tail's left prong: the fork's notch is the dip between the prongs.
+        let outer: [SIMD2<Double>] = [[-w, -reach], [0, -(reach - fork)], [w, -reach],
+                                      [w, headStart], [head, headStart], [0, reach], [-head, headStart], [-w, headStart]]
+        var mesh = Extrusion.mesh(of: Outline(outer: outer), thickness: hand.thickness)
+        mesh.append(Extrusion.mesh(of: Outline(outer: Outline.circle(radius: FrontDialLayout.dragonHubRadius,
+                                                                     maxStep: GearShape.maxArcStep * 4)),
+                                   thickness: hand.thickness))
+        return mesh
+    }
+
     /// A bar along y from `from` to `to`, its far end pointed so it reads as a pointer.
     static func bar(from: Double, to: Double, width: Double, thickness: Double) -> Mesh {
         let w = width / 2, point = min(width, (to - from) / 4)

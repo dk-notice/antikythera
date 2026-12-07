@@ -30,8 +30,7 @@ Everything it does can also be done without the window, or sent to a running win
 - `--moon-phase differential|carman-di-cocco` (with `--sun-distance <n>`) picks what turns the
   Moon's phase sphere ([moon.md](moon.md));
 - `--planet-calibration whole-tooth|exact` and `--dragon-hand on|off` pick how the planets were set
-  at the epoch and whether the Dragon Hand is fitted; the window and `--readout` only until step 7b
-  draws them ([planets.md](planets.md));
+  at the epoch and whether the Dragon Hand is fitted ([planets.md](planets.md));
 - `--control` makes the window listen for commands on a local socket, which
   `scripts/control.sh` sends.
 
@@ -40,7 +39,7 @@ Everything it does can also be done without the window, or sent to a running win
 ```
 .build/release/Antikythera                                   # the window, now, from the front
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
-.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--plates front,back|none] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--size 1920x1080]
+.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--plates front,back|none] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--size 1920x1080]
 .build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off]
 .build/release/Antikythera --glyphs --date -204-05-12
 .build/release/Antikythera --layout back.svg --date -204-08-25
@@ -75,7 +74,7 @@ itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render`, `--view` with
 `--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
-`--leap-step`, `--moon-phase` or `--calendar-ring` with `--glyphs` or `--layout`, `--planet-calibration` or `--dragon-hand` with `--render`, `--glyphs` or `--layout`, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
+`--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration` or `--dragon-hand` with `--glyphs` or `--layout`, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
 `--moon-phase carman-di-cocco`) and unknown commands are refused rather than ignored: a bad option prints the usage
 and exits 2, a failed `--render` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
 says otherwise (1 to 16384 a side). Without `--date` the window opens at the moment it was
@@ -98,7 +97,9 @@ positive pitch puts the camera below b1, looking up.
   Lepine's ray tracing, ambient occlusion and depth of field were left out (Part 2).
 - **Bronze** (`Material.bronze`): a metal of sRGB base color (0.74, 0.52, 0.30), roughness 0.3,
   chosen by eye. Hypothetical parts are `Material.paleBronze`, sRGB (0.70, 0.66, 0.60), roughness
-  0.45, also chosen by eye; the date label's third line says what the paler parts are.
+  0.45, also chosen by eye; hypothetical front pointers over the pale rings are
+  `Material.darkPaleBronze`, a gray of sRGB (0.36, 0.34, 0.31), roughness 0.4; the date label's
+  third line says what the pale and gray parts are.
 - **Control channel** (`ControlChannel`): a Unix-domain socket at `/tmp/antikythera-<user id>.sock`
   (or the path after `--control`). One connection per command: a line in, a reply out. A
   connection that sends nothing for 5 s is dropped; a client that hangs up early can't stop the
