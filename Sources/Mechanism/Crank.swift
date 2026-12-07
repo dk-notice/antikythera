@@ -1,0 +1,89 @@
+/// The input: the crown gear a1, on an axle out of the box's right side, turned by hand, driving
+/// b1's 223 teeth [F2021-SI Table S8; F2006-SN Notes 3]. The axle came out "through the right
+/// side as seen from the front" [J2017 p.54], and one clockwise turn of it, seen from that side,
+/// takes the date forward about 78 days [J2017 p.54]: 48/223 of b1's 365¼-day turn.
+///
+/// What was on the axle's end is not known: only "the keyway for the input remains" [FJ2012 §1.4.1].
+/// Jones thinks a simple knob more likely than a crank handle, "though cranks are not known to
+/// have been in use in ancient Greco-Roman machines" [J2017 p.54], so a knob is drawn, marked
+/// hypothetical. The parts are still called "the crank", as the papers speak of cranking the
+/// mechanism.
+///
+/// a1's axis is horizontal, along the line from b1's center to 3 o'clock, in front of b1: Fragment A
+/// shows it beside b1's pillars, one of them corroded onto it [FJ2012 §2.7; F2021-SI Fig. S10–S11],
+/// and Freeth's reconstruction draws it there [FJ2012 Fig. 23]. Its teeth face b1's center and
+/// meet b1's teeth at 3 o'clock, at b1's middle plane.
+public enum Crank {
+    /// a1: 48 teeth [F2021-SI Table S8], 13.6 mm from the axis to the tips [F2006-SN Notes 3]. It
+    /// is a crown gear: the teeth stand up from its face, so `tipRadius` is the toothed band's outer
+    /// edge and `rootRadius` its inner one. The tooth depth is b1's (module 0.578), so the teeth
+    /// match b1's in size. On the band's middle circle (13.0 mm) a1's teeth are 1.70 mm apart
+    /// against b1's 1.81 mm, a 6% mismatch, within the 4–8% the 2021 authors find between
+    /// meshing gears [F2021-SI Table S8]; their CT measures a1's pits, as its tips are worn
+    /// [F2006-SN Notes 3].
+    public static let a1 = GearSpec(
+        label: "a1", teeth: 48, module: GearSpec.b1.module,       // [F2021-SI Table S8]; module chosen: b1's
+        pitchRadius: 13.6 - faceWidth / 2, tipRadius: 13.6,       // [F2006-SN Notes 3]
+        rootRadius: 13.6 - faceWidth, thickness: 1.5)             // chosen: not published (step 8c)
+    /// The toothed band's width, from the tips' circle inwards.
+    public static let faceWidth = 1.2  // chosen: not published (step 8c)
+
+    /// Turns of a1 for one turn of b1: 223/48, as their teeth mesh.
+    public static let turnsPerB1Turn = Fraction(223, 48)  // [F2021-SI Table S8]
+    /// Days for one turn of the crank: 48/223 of b1's 365¼ days, about 78.62.
+    public static let daysPerTurn = MainDrive.daysPerTurn / turnsPerB1Turn
+
+    /// Where a1 stands when b1 stands as in Fragment A: chosen so that a tooth tip of a1 meets a
+    /// gap of b1 at 3 o'clock. b1's tips are 1/223 of a turn apart from 12 o'clock
+    /// (`GearShape`), so at 3 o'clock, 55¾ teeth round, b1 shows a gap when its own turn puts
+    /// 223 × (¼ − turns) a half from a whole number; a1's tip 0 starts at the top of its band,
+    /// tip 24 at the bottom where the teeth meet. Both move a tooth on per tooth, so they stay
+    /// meshed: −1/192 of a turn (a quarter tooth back) sets them so.
+    static let turnsAtFragmentA = Fraction(-1, 192)  // chosen: meshes the teeth (step 8c)
+
+    /// a1's turns, clockwise seen from the right, exactly: b1's turns from Fragment A's position
+    /// (`MainDrive.turnsAtEpoch` plus the turns since the epoch) times 223/48, plus where it stands
+    /// then.
+    public static func turns(at moment: Moment) -> Fraction {
+        (MainDrive.turnsAtEpoch + MainDrive.turns(at: moment)) * turnsPerB1Turn + turnsAtFragmentA
+    }
+
+    /// Turns of the crank since the epoch: how many times someone turned it to get here.
+    public static func turnsSinceEpoch(at moment: Moment) -> Fraction {
+        MainDrive.turns(at: moment) * turnsPerB1Turn
+    }
+
+    /// a1's angle at `moment`, radians clockwise seen from the right, in 0 ..< 2π. The whole turns
+    /// are taken off exactly first, as for b1.
+    public static func angle(at moment: Moment) -> Double {
+        let angle = turns(at: moment).fractionalPart.doubleValue * 2 * .pi
+        return angle < 2 * .pi ? angle : 0
+    }
+
+    /// The moment after turning the crank `turns` times from `moment` (negative: backwards).
+    public static func moment(_ moment: Moment, turnedBy turns: Fraction) -> Moment {
+        moment.adding(days: turns * daysPerTurn)
+    }
+
+    // MARK: Where the parts are
+
+    /// How far a1's tooth tips stand from b1's axis: 0.2 mm outside b1's root circle, so a long
+    /// pillar's outer face, flush with that circle (`FrontLayout.longPillars`), passes them.
+    public static let tipsOut = GearSpec.b1.rootRadius + 0.2  // chosen: not published (step 8c)
+    /// a1's middle: straight out from b1's center towards 3 o'clock, as far as the tips' plane,
+    /// the tooth depth and half the disc; and in front of b1's middle by the band's middle
+    /// radius, so the teeth meet at b1's middle plane.
+    public static var a1Center: (out: Double, front: Double) {
+        (tipsOut + 2 * a1.module + a1.thickness / 2, a1.pitchRadius)
+    }
+    /// The axle: from a1's outer face out past the box's side, which stands somewhere beyond the
+    /// front plates' edge (the case is Part 2).
+    public static let axleRadius = 1.5  // chosen: not published (step 8c)
+    public static var axleSpan: ClosedRange<Double> {
+        (a1Center.out + a1.thickness / 2)...(FrontLayout.plateWidth / 2 + 12.0)  // chosen: not published (step 8c)
+    }
+    /// The knob on the axle's end: a disc with a raised grip across its outer face, so its turn
+    /// shows. Hypothetical: nothing of it survives.
+    public static let knobRadius = 9.0, knobThickness = 4.0                 // chosen: not published (step 8c)
+    public static let gripLength = 16.0, gripWidth = 3.5, gripHeight = 4.0  // chosen: not published (step 8c)
+}
