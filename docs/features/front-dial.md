@@ -103,8 +103,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - **Colors:** the hypothetical pointers that lie over the pale rings (the Sun's, the lunar-day
   pointer, the Dragon Hand) are a darker gray (`darkPaleBronze`), as the back pointers are dark
   bronze against bronze; the window's label reads "Pale and gray parts: hypothetical".
-- **The center:** the nested output tubes (8.8 mm [F2021-SI p.19]), drawn as one from the Strap,
-  fill the Date disc's middle, and the Moon's central arbor comes through them; the mean Sun's
+- **The center:** the nested output tubes, out to the Date tube's 8.8 mm [F2021-SI p.19], each
+  running to its ring ([circular-plate.md](circular-plate.md)), fill the Date disc's middle, and the Moon's central arbor comes through them; the mean Sun's
   tube runs on to b0 under the Moon pointer, which turns the crown gear q1 set in the pointer, and
   q1 the phase sphere ([front-gearing.md](front-gearing.md)).
 
@@ -170,7 +170,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 
 ## Known limits
 
-- **Not yet drawn:** the Circular Plate and the gears behind the dial (step 7c).
+- **Not yet drawn:** Mars's, Jupiter's and Saturn's trains and tubes (step 7e).
 - **Planned for Part 2:** the zodiac's index letters for the Parapegma, the Age of the Moon scale
   on the Sun's ring and the planets' synodic marks [F2021]. **Not planned:** the Earth's dome at
   the center ([ideas.md](../ideas.md)).

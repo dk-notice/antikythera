@@ -77,8 +77,8 @@ and misses the other planet's gears.
 **The outputs nest** in the published order, from the back: mean Sun, nodes, Mercury, Venus
 [F2021-SI §6.2.3]. Each tube starts at its bar, gear or follower and runs forward round the one
 inside it: the Moon's arbor (1.5 mm radius), then 2.1 (fixed tube, then the mean Sun's), 2.7, 3.3
-and 3.9 mm. Mercury's and Venus's tubes are drawn to the Strap; from the Strap to the Date disc the
-outputs are drawn as one bundle of 8.8 mm radius until step 7d. The mean Sun's tube runs on to b0 under the
+and 3.9 mm. Mercury's and Venus's tubes run on through the Strap to their rings, inside the Circular
+Plate's outputs ([circular-plate.md](circular-plate.md)). The mean Sun's tube runs on to b0 under the
 Moon pointer, the nodes' to the Dragon Hand.
 
 **b0 and q1.** q1, the 20-tooth crown gear found in Fragment C, sits in the Moon pointer with its
@@ -145,9 +145,8 @@ D-plate (Fragment D), Spoke D's block, the pillars, and q1 (Fragment C).
 - Spoke D's block is drawn as a box, without its taper or pin hole.
 - Calibrating a pin gear by whole teeth re-meshes it on the original; here the pin moves on its
   disk and the gear's teeth stay put.
-- The Circular Plate and its gearing (the true Sun, Mars, Jupiter, Saturn) come in step 7d: until
-  then the long pillars stand empty and the outputs between the Strap and the Date disc are one
-  bundle.
+- The Circular Plate and the true Sun's gearing are on their own page
+  ([circular-plate.md](circular-plate.md)); Mars's, Jupiter's and Saturn's trains come in step 7e.
 - The 354 ring's lunar-day pointer train is not drawn ([lunar-ring.md](lunar-ring.md)).
 
 ## Decisions

@@ -231,7 +231,8 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
 - Lapis lazuli's gold veins aren't drawn, nor the rings' synodic scale marks and index letters
   of F2021 Fig. 7 (planned for Part 2, [ideas.md](../ideas.md)).
 - Mercury's and Venus's gearing and the Dragon Hand's are drawn ([front-gearing.md](front-gearing.md));
-  Mars's, Jupiter's, Saturn's and the true Sun's, on the Circular Plate, come in step 7d.
+  the true Sun's on the Circular Plate too ([circular-plate.md](circular-plate.md)); Mars's,
+  Jupiter's and Saturn's come in step 7e.
 
 ## Decisions
 

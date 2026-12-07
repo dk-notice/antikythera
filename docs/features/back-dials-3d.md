@@ -131,8 +131,8 @@ says "Pale and gray parts: hypothetical, no physical evidence".
   slot's area), and its mesh is closed, with the volume of its area times its thickness.
 - `ReferenceImageTests`: `back-quarter-year` and `front-quarter-year`; `back-quarter-year`
   re-approved with the glyph marks and the Callippic dial's pale lines (owner, 2026-12-06).
-- `LaunchOptionsTests/bothPlatesAreShownUnlessListed`;
-  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (both plates shown at first, hidden
+- `LaunchOptionsTests/allPlatesAreShownUnlessListed`;
+  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (all plates shown at first, hidden
   and shown again frame for frame).
 - Fault planted: the follower kept on the innermost turn; `BackScaleTests` failed (one-off, step 5b).
 - Pictures looked at: the start of Metonic year 1 (Metonic, Games and Callippic pointers straight

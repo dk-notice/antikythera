@@ -115,9 +115,9 @@ shown unless the list says otherwise.
 - `BackLayoutTests/gearsInDifferentLayersAreApartFrontToBack`: gears in different layers never
   touch front to back, and all lie behind b1 and in front of the back plate.
   `frontPlatesStandInFrontOfThePillars`.
-- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: both plates shown at first,
-  `plates none` changes the frame, `plates back,front` brings back the same frame, `plates side`
-  is refused. `LaunchOptionsTests/bothPlatesAreShownUnlessListed`, and refusals in
+- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: all three plates shown at first,
+  `plates none` changes the frame, `plates front,back,circular` brings back the same frame,
+  `plates side` is refused. `LaunchOptionsTests/allPlatesAreShownUnlessListed`, and refusals in
   `refusesWhatItCantDo`.
 - `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, re-approved with the
   Moon's uneven train, again in step 5b with the back plate shown, and in step 6b with the front
@@ -151,7 +151,8 @@ shown unless the list says otherwise.
 - The slot's clearance (0.3 mm either side of the pin) and the pin's stick-out are wider than a
   working part's, so the pin shows; the motion uses the published 1.1 and 9.6 mm only.
 - The Parapegma Plates are plain slabs (Part 2); no plate has holes for the shafts.
-- The front gearing (Strap, Circular Plate, the true Sun and planet trains) isn't drawn (step 7c).
+- The front gearing is on its own pages ([front-gearing.md](front-gearing.md),
+  [circular-plate.md](circular-plate.md)).
 - Teeth are even triangles at each gear's own module; gears of slightly different module mesh at
   the line of centers, not perfectly all round.
 
