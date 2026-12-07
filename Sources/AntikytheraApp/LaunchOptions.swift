@@ -3,11 +3,11 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [--control [<socket path>]]
 ///         opens the window; --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--size <w>x<h>]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
-///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>]
+///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354]
 ///         prints the moment and every dial's reading
 ///     Antikythera --glyphs [--date <date>]
 ///         lists every eclipse glyph on the Saros dial, with the dates it predicts in the Saros
@@ -25,7 +25,9 @@ import Mechanism
 /// `--last-leap-step <date>` names when it last was. `<moon phase>` is `--moon-phase
 /// differential|carman-di-cocco` (the window, `--render` and `--readout`), with `--sun-distance <n>`
 /// for Carman & Di Cocco: the Sun's distance in the Moon's, a whole number from 2 to 1000 (19, as
-/// Aristarchus, if not given).
+/// Aristarchus, if not given). `--calendar-ring 365|354` (the window, `--render` and `--readout`)
+/// picks the calendar ring: the 2021 Egyptian ring (the default) or Budiselic et al.'s lunar ring
+/// with its lunar-day pointer, whose intercalations `--leap-step` then sets.
 ///
 /// `--plates` lists the plates to draw, `front,back`, `front`, `back` or `none` (the default:
 /// `Plate.shownByDefault`).
@@ -53,11 +55,12 @@ struct LaunchOptions: Equatable {
     /// Nil: at the moment shown.
     var lastLeapStep: CalendarDate?
     var moonPhase = ReconstructionOptions.MoonPhase.differential
+    var calendarRing = ReconstructionOptions.CalendarRingKind.egyptian365
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [<leap step>] [<moon phase>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [<leap step>] [<moon phase>] [--size <width>x<height>]
-               Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>]
+        usage: Antikythera [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [--size <width>x<height>]
+               Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
         <reset> is --pointer-reset auto|manual [--last-reset <date>]
@@ -146,6 +149,11 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--moon-phase needs differential or carman-di-cocco"))
                 }
                 options.moonPhase = phase
+            case "--calendar-ring":
+                guard let text = rest.popFirst(), let kind = calendarRing(text) else {
+                    return .failure(CommandError("--calendar-ring needs 365 or 354"))
+                }
+                options.calendarRing = kind
             case "--sun-distance":
                 guard let text = rest.popFirst(), let distance = sunDistance(text) else {
                     return .failure(CommandError("--sun-distance needs a whole number from 2 to 1000"))
@@ -178,7 +186,7 @@ struct LaunchOptions: Equatable {
         if (glyphs || layout != nil) && arguments.contains("--pointer-reset") {
             return .failure(CommandError("--pointer-reset is for the window, --render and --readout"))
         }
-        if glyphs || layout != nil, let option = ["--leap-step", "--moon-phase"].first(where: arguments.contains) {
+        if glyphs || layout != nil, let option = ["--leap-step", "--moon-phase", "--calendar-ring"].first(where: arguments.contains) {
             return .failure(CommandError("\(option) is for the window, --render and --readout"))
         }
         if options.lastLeapStep != nil && !options.manualLeapStep {
@@ -224,7 +232,16 @@ struct LaunchOptions: Equatable {
     func reconstruction(at moment: Moment) -> ReconstructionOptions {
         ReconstructionOptions(pointerReset: manualPointerReset ? .manual(lastReset: lastReset?.moment ?? moment) : .automatic,
                               leapStep: manualLeapStep ? .manual(lastStep: lastLeapStep?.moment ?? moment) : .automatic,
-                              moonPhase: moonPhase)
+                              moonPhase: moonPhase, calendarRing: calendarRing)
+    }
+
+    /// `365` or `354`; anything else nil. For `--calendar-ring` and the `calendar-ring` command.
+    static func calendarRing(_ text: String) -> ReconstructionOptions.CalendarRingKind? {
+        switch text {
+        case "365": .egyptian365
+        case "354": .lunar354
+        default: nil
+        }
     }
 
     /// `differential`, or `carman-di-cocco` with the Sun `sunDistance` Moon distances away

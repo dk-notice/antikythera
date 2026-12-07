@@ -17,10 +17,13 @@ import Mechanism
 ///                          (`ReconstructionOptions.PointerReset`); manual starts freshly reset
 ///     reset                under the manual reset, lift the spiral pointers back: the last reset
 ///                          becomes the moment shown
-///     leap-step auto|manual   how the calendar ring gets its extra day every fourth year
+///     leap-step auto|manual   how the calendar ring gets its extra day every fourth year, or the
+///                          lunar ring its month at each intercalation
 ///                          (`ReconstructionOptions.LeapStep`); manual starts set right
 ///     step-ring            under the manual leap step, set the calendar ring right for the moment
-///                          shown, making the steps that have fallen due
+///                          shown, making the steps (or intercalations) that have fallen due
+///     calendar-ring 365|354   the 2021 Egyptian ring, or Budiselic et al.'s lunar ring with its
+///                          lunar-day pointer (`ReconstructionOptions.CalendarRingKind`)
 ///     moon-phase differential|carman-di-cocco [<sun distance>]   what turns the Moon's phase
 ///                          sphere (`ReconstructionOptions.MoonPhase`); Carman & Di Cocco with the
 ///                          Sun 2 to 1000 Moon distances away, 19 if not given
@@ -38,8 +41,9 @@ enum ControlCommand: Equatable {
     case leapStep(manual: Bool)
     case stepRing
     case moonPhase(ReconstructionOptions.MoonPhase)
+    case calendarRing(ReconstructionOptions.CalendarRingKind)
 
-    static let usage = "commands: date <date>, view front|back, camera <yaw°> <pitch°> <distance mm>, plates front,back|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>]"
+    static let usage = "commands: date <date>, view front|back, camera <yaw°> <pitch°> <distance mm>, plates front,back|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -103,6 +107,11 @@ enum ControlCommand: Equatable {
                 return .failure(CommandError("moon-phase needs differential or carman-di-cocco [<sun distance>]"))
             }
             return .success(.moonPhase(phase))
+        case "calendar-ring":
+            guard let kind = LaunchOptions.calendarRing(argument) else {
+                return .failure(CommandError("calendar-ring needs 365 or 354"))
+            }
+            return .success(.calendarRing(kind))
         default:
             return .failure(CommandError("unknown command \"\(trimmed)\"; \(usage)"))
         }

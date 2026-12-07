@@ -66,7 +66,10 @@ import Mechanism
         let render = try #require(parse("--render x.png --date -185-09-01 --leap-step manual --moon-phase carman-di-cocco"))
         #expect(render.reconstruction(at: date.moment) == ReconstructionOptions(
             leapStep: .manual(lastStep: date.moment), moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: Fraction(19))))
-        for refused in ["--leap-step sometimes", "--last-leap-step -204-08-25", "--leap-step auto --last-leap-step -204-08-25",
+        #expect(try #require(parse("--readout --calendar-ring 354")).reconstruction(at: date.moment).calendarRing == .lunar354)
+        #expect(parse("--calendar-ring 365")?.reconstruction(at: date.moment) == .standard)
+        for refused in ["--calendar-ring", "--calendar-ring 360", "--glyphs --calendar-ring 354", "--layout x.svg --calendar-ring 354",
+                        "--leap-step sometimes", "--last-leap-step -204-08-25", "--leap-step auto --last-leap-step -204-08-25",
                         "--glyphs --leap-step manual", "--layout x.svg --moon-phase differential",
                         "--moon-phase wright", "--sun-distance 19", "--moon-phase differential --sun-distance 19",
                         "--moon-phase carman-di-cocco --sun-distance 1", "--moon-phase carman-di-cocco --sun-distance 18.5"] {

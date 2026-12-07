@@ -77,7 +77,7 @@ private struct PlatesMenu: View {
 
 /// The moment shown and b1's angle, in the window's corner; under the manual pointer reset, which
 /// spiral pointers are stopped waiting for one, and under the manual leap step, how far the
-/// calendar ring is off.
+/// calendar ring (or the lunar ring) is off.
 private struct MomentLabel: View {
     let viewer: Viewer
 
@@ -91,8 +91,12 @@ private struct MomentLabel: View {
                 Text("Reset needed: \(waiting) (View → Reset Spiral Pointers)")
                     .foregroundStyle(.orange)
             }
-            if viewer.calendarRing.stepsDue != 0 {
+            if viewer.options.calendarRing == .egyptian365, viewer.calendarRing.stepsDue != 0 {
                 Text("Calendar ring off by \(abs(viewer.calendarRing.stepsDue)) day(s) (View → Step Calendar Ring)")
+                    .foregroundStyle(.orange)
+            }
+            if viewer.options.calendarRing == .lunar354, viewer.lunarRing.intercalationsDue != 0 {
+                Text("Lunar ring off by \(abs(viewer.lunarRing.intercalationsDue)) month(s) (View → Step Calendar Ring)")
                     .foregroundStyle(.orange)
             }
             Text("Pale parts: hypothetical, no physical evidence")

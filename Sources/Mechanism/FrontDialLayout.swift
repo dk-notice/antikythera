@@ -37,27 +37,44 @@ public enum FrontDialLayout {
         return lines
     }
 
-    /// The calendar ring's lines in the ring's own frame, Thoth 1 beginning straight up: a divider
-    /// across the scale at the start of each month and of the five added days, a stroke at every
-    /// other day, 365 to the turn [IAM2016 §3 (2)], and the groove. The scene turns them with the
-    /// ring (`FrontDials.calendarRing`).
-    public static func calendarLines() -> [[PlanePoint]] {
+    /// The calendar ring's lines in the ring's own frame, Thoth beginning straight up: a divider
+    /// across the scale at the start of each month (and of the five added days on the 365 ring), a
+    /// stroke at every other day, 365 [IAM2016 §3 (2)] or 354 [BTDR2020] to the turn, and the
+    /// groove. The scene turns them with the ring (`FrontDials.calendarRing`).
+    public static func calendarLines(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365) -> [[PlanePoint]] {
         let center = PlanePoint(x: 0, y: 0)
         let outer = FrontLayout.dialRadius - ringClearance
-        var lines = (0..<365).map { day -> [PlanePoint] in
-            let direction = dayMarkDegrees(Double(day))
-            let reach = monthStarts.contains(day) ? outer : boundary + strokeLength
+        let starts = Set(monthStarts(kind))
+        var lines = (0..<dayCount(kind)).map { day -> [PlanePoint] in
+            let direction = dayMarkDegrees(Double(day), kind)
+            let reach = starts.contains(day) ? outer : boundary + strokeLength
             return [center.moved(boundary + ringClearance, clockwiseFromTwelve: direction), center.moved(reach, clockwiseFromTwelve: direction)]
         }
         lines.append(circle(radius: boundary + strokeLength))
         return lines
     }
 
-    /// Days into the year at which a month (or the added days) begins: 0, 30, … 360.
-    static let monthStarts = Set((0...12).map { $0 * 30 })
+    /// Day marks on the ring, and holes under it: 365 [IAM2016 §3 (2)] or 354 [BTDR2020].
+    public static func dayCount(_ kind: ReconstructionOptions.CalendarRingKind) -> Int {
+        switch kind {
+        case .egyptian365: 365  // [IAM2016 §3 (2)]
+        case .lunar354: LunarRing.holeCount
+        }
+    }
 
-    /// The direction on the ring, unturned, of `days` day marks from Thoth 1's start.
-    public static func dayMarkDegrees(_ days: Double) -> Double { days * 360 / 365 }
+    /// Day marks from Thoth's start at which a month (or the added days) begins: 0, 30, … 360 on
+    /// the 365 ring; 0, 30, 59, … 325 on the 354 ring.
+    static func monthStarts(_ kind: ReconstructionOptions.CalendarRingKind) -> [Int] {
+        switch kind {
+        case .egyptian365: (0...12).map { $0 * 30 }
+        case .lunar354: Array(LunarRing.monthStarts.dropLast())
+        }
+    }
+
+    /// The direction on the ring, unturned, of `days` day marks from Thoth's start.
+    public static func dayMarkDegrees(_ days: Double, _ kind: ReconstructionOptions.CalendarRingKind = .egyptian365) -> Double {
+        days * 360 / Double(dayCount(kind))
+    }
 
     /// The zodiac's signs from 0°, as the Mechanism names them: Parthenos, Chelai (the Claws, not
     /// Zygos), Skorpios and Toxotes survive on Fragment C [IAM2016 §3]; the others are the usual
@@ -88,11 +105,12 @@ public enum FrontDialLayout {
 
     /// The months' names on the ring, unturned, each in the middle of its month, halfway across
     /// the part of the scale outside the strokes.
-    public static func monthLettering() -> [Lettering] {
+    public static func monthLettering(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365) -> [Lettering] {
         let radius = (boundary + strokeLength + FrontLayout.dialRadius - ringClearance) / 2
+        let starts = monthStarts(kind) + [dayCount(kind)]
         return monthNames.enumerated().map { k, name in
             Lettering(text: name, around: PlanePoint(x: 0, y: 0), radius: radius,
-                      clockwiseFromTwelve: dayMarkDegrees(Double(30 * k + 15)), height: letterHeight)
+                      clockwiseFromTwelve: dayMarkDegrees(Double(starts[k] + starts[k + 1]) / 2, kind), height: letterHeight)
         }
     }
 
@@ -107,28 +125,29 @@ public enum FrontDialLayout {
     public static let ringClearance = 0.1  // chosen: not published (step 6b)
     /// The ring is as thick as the sink is deep: half the plate [IAM2016 §3 (2)].
     public static let ringThickness = FrontLayout.plateThickness / 2  // [IAM2016 §3 (2)]
-    /// The holes drilled through the sink's floor: 365 of them [IAM2016 §3 (2)]; Budiselic et al.'s
-    /// 354 is step 6c.
-    public static let holeCount = 365  // [IAM2016 §3 (2)]
     /// "about 0.7–0.8 mm" across [IAM2016 §3 (2)].
     public static let holeDiameter = 0.75  // [IAM2016 §3 (2)]
     /// The peg under the ring, at Thoth 1's start, sitting in one hole: as thick as a hole allows.
     public static let pegDiameter = 0.6  // chosen: not published (step 6b)
 
-    /// The holes' directions, the first nearest straight up. The ring steps a whole hole at a
-    /// time, so they lie where its peg can stand: at the ring's setting before any step, plus
-    /// whole day marks (`CalendarRing.startBeforeSteps`).
-    public static func holeDegrees() -> [Double] {
-        let offset = CalendarRing.startBeforeSteps.doubleValue.truncatingRemainder(dividingBy: 1)
-        return (0..<holeCount).map { dayMarkDegrees(Double($0) + offset) }
+    /// The holes drilled through the sink's floor, one per day mark (`dayCount`), the first nearest
+    /// straight up. The ring steps a whole hole at a time, so they lie where its peg can stand: on
+    /// the 365 ring, at its setting before any step plus whole day marks
+    /// (`CalendarRing.startBeforeSteps`); on the 354 ring, at whole marks from 12 (`LunarRing.start`).
+    public static func holeDegrees(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365) -> [Double] {
+        let offset = switch kind {
+        case .egyptian365: CalendarRing.startBeforeSteps.doubleValue.truncatingRemainder(dividingBy: 1)
+        case .lunar354: 0.0
+        }
+        return (0..<dayCount(kind)).map { dayMarkDegrees(Double($0) + offset, kind) }
     }
 
     /// The holes' centers on the plate.
-    public static func holeCenters() -> [PlanePoint] {
-        holeDegrees().map { PlanePoint(x: 0, y: 0).moved(FrontLayout.holeCircleRadius, clockwiseFromTwelve: $0) }
+    public static func holeCenters(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365) -> [PlanePoint] {
+        holeDegrees(kind).map { PlanePoint(x: 0, y: 0).moved(FrontLayout.holeCircleRadius, clockwiseFromTwelve: $0) }
     }
 
-    /// The peg's center on the ring, unturned: under Thoth 1's start, on the circle of holes.
+    /// The peg's center on the ring, unturned: under Thoth's start, on the circle of holes.
     public static let pegOnRing = PlanePoint(x: 0, y: FrontLayout.holeCircleRadius)
 
     // MARK: The ring display, pointers and spheres
@@ -156,6 +175,12 @@ public enum FrontDialLayout {
     /// calendar so it isn't taken for the Date pointer. Hypothetical.
     public static let sunPointer = Pointer(from: sunSphereRadiusOut, to: boundary - 0.3,
                                            width: 1.6, thickness: 0.8)  // sizes chosen (step 6b)
+    /// Budiselic et al.'s lunar-day pointer, on a shaft through the center from its train on b1
+    /// [BTDR2020 part 2], reaching the calendar's strokes as the Date pointer does. Shown only with
+    /// the 354 ring. Hypothetical.
+    public static let lunarDayPointer = Pointer(from: 0, to: boundary + strokeLength, width: 1.6, thickness: 0.8)  // sizes chosen (step 6c)
+    /// The lunar-day pointer's round hub at the center.
+    public static let lunarDayHubRadius = 2.5  // chosen (step 6c)
     /// The Moon pointer, on the central arbor, from the center to the zodiac's boundary.
     public static let moonPointer = Pointer(from: 0, to: boundary - 0.3, width: 2.0, thickness: 0.8)  // sizes chosen (step 6b)
     /// The Moon pointer's round hub at the center.
