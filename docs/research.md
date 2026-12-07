@@ -186,7 +186,7 @@ Four layers, from cheapest to strongest. Tolerances come from the mechanism's kn
 1. **Ratio facts.** Each train's exact fraction equals its published period relation (tables in Gear trains). No floating point.
 2. **Cycle closure.** Saros pointer returns after 223 months; Exeligmos advances a third per Saros; Metonic months run in order with month IV repeated in years 1, 3, 6, 9, 11, 14, 17; Callippic period 27,759 days.
 3. **Known errors against the sky.** Compare day by day with JPL Horizons (DE441) over 205–150 BC. Assert the residuals have the expected signature and fail if the model is too accurate as well as too inaccurate, which catches a modern ephemeris slipped in by mistake.
-4. **Eclipses.** Every generated glyph matches a NASA catalog eclipse within ±1 day (penumbral lunar matches flagged); the two synchronizing eclipses as regression cases; glyph times within about 2.5 h rms once the 2014 readings are in hand.
+4. **Eclipses.** Every generated glyph of the first Saros cycle matches a NASA catalog eclipse within ±1 day, except the lunar glyph in month 125, which had no eclipse \[F2014-SI Note S5\] (built in step 5a: [eclipse glyphs](features/eclipse-glyphs.md)); the two synchronizing eclipses as regression cases; glyph times within about 2.5 h rms once the 2014 readings are in hand.
 
 **Reference data** \[JPL; NASA-EC; ESP\]
 

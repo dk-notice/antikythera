@@ -20,7 +20,7 @@ turning e3 table included, drawn in 3D with their teeth meshing, turning with th
 and over a control channel, with the plates shown or hidden; and, worked out from the gearing in
 `--readout` but not yet drawn, every back dial's reading by name (the Metonic calendar's year and
 month, the Saros cell, the Callippic period, the Games dial's year and festivals, the Exeligmos
-hours) and the Moon's longitude and phase, with the pin-and-slot's lunar anomaly; and the layout
+hours, and the Saros cell's eclipse glyph) and the Moon's longitude and phase, with the pin-and-slot's lunar anomaly; and the layout
 of both faces as flat drawings, `--layout`: on the back every arbor, the spirals and small dials
 and the pointers at a date; on the front the dial's rings and zodiac, the pillars and plates, and
 the Date pointer at a date. The plan is in [docs/plan.md](docs/plan.md).
@@ -51,6 +51,7 @@ Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)).
 .build/release/Antikythera --render back.png --date -204-08-12T13:21 --view back
 .build/release/Antikythera --render covered.png --view back --plates back   # with the back plate shown
 .build/release/Antikythera --readout --date -204-05-12     # the date and every reading, as text
+.build/release/Antikythera --glyphs --date -204-05-12      # every eclipse glyph on the Saros dial, with its dates
 .build/release/Antikythera --layout back.svg --date -204-08-25   # the back face's layout, as an SVG drawing
 .build/release/Antikythera --layout front.svg --face front --date -204-05-12   # the front face's layout, as an SVG drawing
 .build/release/Antikythera --control                       # the window, listening for commands

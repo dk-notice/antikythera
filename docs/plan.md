@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–4 done; step 5a is in progress.
+**Status:** Part 1 (steps 1–9); steps 0–5a done; step 5b is next.
 
 ## Finished steps
 
@@ -19,6 +19,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 3b | The front face's layout: every front ring's radius, the zodiac's 0° straight up, b1 turned so the Date pointer reads the mean Sun, the pillars, Strap, Circular Plate and front plates; b1's rim and spoke width measured; `--layout --face front` drawing |
 | 4a | The fixed back gears in 3D: each layer's depth, each gear fixed to its arbor so its teeth mesh, chosen spokes, shafts, hypothetical gears in pale bronze; the plates shown or hidden (`--plates`, `plates`, View → Plates) |
 | 4b | The Moon's uneven train in 3D: k1 and k2 riding on e3 (k2 straight out from k1), the pin in k2's slot, e6, e1 and b3 turning unevenly, b3 matching the Moon's longitude; `moon train` in `--readout` |
+| 5a | Eclipse glyphs by the Eclipse Year Model: every Saros cell's lunar and solar predictions and index letters, F2014's table reproduced; the glyph lines in `--readout` and `--glyphs`; NASA's eclipse canon for 210–149 BC, matched by every glyph of the first cycle but cell 125's, as in F2014 |
 
 ## Batch-end checks
 
@@ -146,7 +147,8 @@ glyph and the next one ahead; `--glyphs` lists them all, with the dates they pre
 eclipse canon fetched once by a script and committed. Tested: the model generates exactly the
 51 glyphs (38 lunar, 28 solar predictions) and index letters of [F2014-SI Fig. S10], and every
 surviving glyph [F2014-SI Table S2] and index letter among them; every glyph of the dial's first
-Saros cycle matches a NASA eclipse within ±1 day; the two synchronizing eclipses. Glyph times
+Saros cycle matches a NASA eclipse within ±1 day, except the lunar glyph in cell 125, which had
+none [F2014-SI Note S5]; the two synchronizing eclipses. Glyph times
 (the ZigZag Model) stay parked in `docs/ideas.md`.
 
 #### 5b — The dials drawn
