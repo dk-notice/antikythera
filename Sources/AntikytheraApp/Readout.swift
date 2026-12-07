@@ -44,7 +44,7 @@ enum Readout {
         return glyphLine(glyph, cycle: EclipseGlyphs.cycle(at: moment) + (glyph.cell > cell ? 0 : 1))
     }
 
-    /// "Σ Η Ζ2 in cell 125: full moon -194-05-21 09:14:37 UT, new moon -194-06-05 …": a glyph and
+    /// "Σ Η Ζ2 in cell 125: full moon -0194-05-22 09:09:46 UT, new moon -0194-06-06 …": a glyph and
     /// the moments the dial gives for its full moon (lunar) and new moon (solar).
     static func glyphLine(_ glyph: EclipseGlyphs.Glyph, cycle: Int) -> String {
         let dates = [
