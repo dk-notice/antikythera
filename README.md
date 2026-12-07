@@ -26,7 +26,8 @@ the Moon pointer with its half-silver phase sphere, and the five planets' rings 
 colored stones and the optional Dragon Hand; on b1's front, the pillars, the Strap and the
 gearing between them: the mean Sun's bar, the Dragon Hand's train, and Mercury's and Venus's
 trains with their pins and slotted followers, and the crown gear that turns the Moon's phase
-sphere; and, worked out from the gearing in `--readout`, every back
+sphere; the Circular Plate on the long pillars, with the true Sun's gearing, pin and follower, and
+the nested output tubes; and, worked out from the gearing in `--readout`, every back
 dial's reading by name (the Metonic calendar's year and
 month, the Saros cell, the Callippic period, the Games dial's year and festivals, the Exeligmos
 hours, and the Saros cell's eclipse glyph), the Moon's longitude and phase, with the pin-and-slot's lunar anomaly
@@ -64,7 +65,7 @@ Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)).
 ```
 .build/release/Antikythera --date -204-05-12               # the window at 205 BC May 12 (UT)
 .build/release/Antikythera --render back.png --date -204-08-12T13:21 --view back
-.build/release/Antikythera --render gears.png --view back --plates none      # with both plates hidden, to see the gearing
+.build/release/Antikythera --render gears.png --view back --plates none      # with every plate hidden, to see the gearing
 .build/release/Antikythera --readout --date -204-05-12     # the date and every reading, as text
 .build/release/Antikythera --glyphs --date -204-05-12      # every eclipse glyph on the Saros dial, with its dates
 .build/release/Antikythera --layout back.svg --date -204-08-25   # the back face's layout, as an SVG drawing
@@ -74,7 +75,7 @@ scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from 
 ```
 
 Drag to orbit, scroll or pinch to zoom. View → Plates shows or hides the front and back plates
-(both are shown at first). Settings for the readout and the picture:
+and the Circular Plate (all three are shown at first). Settings for the readout and the picture:
 `--pointer-reset`, `--leap-step`, `--moon-phase` and `--calendar-ring` ([commands](docs/features/window-and-commands.md)). Dates are UT, on the Julian calendar before
 15 October 1582; years are astronomical (205 BC is −204). Details:
 [Window, render and commands](docs/features/window-and-commands.md),

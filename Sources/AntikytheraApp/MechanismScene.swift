@@ -43,6 +43,9 @@ final class MechanismScene {
     private let frontDial: FrontDial
     /// The gearing on b1's front, between b1 and the Strap, with the pillars and the Strap.
     private let frontGears: FrontGearTrains
+    /// The Circular Plate (shown or hidden with the plates), its sub-plate, the true Sun's
+    /// follower and the outer tubes (step 7d).
+    private let circularPlate: CircularPlate
 
     init(renderer: FrameRenderer) throws {
         gears = try BackGearAngles.gears.map { label in
@@ -98,6 +101,7 @@ final class MechanismScene {
         }
         frontDial = try FrontDial(renderer: renderer)
         frontGears = try FrontGearTrains(renderer: renderer)
+        circularPlate = try CircularPlate(renderer: renderer)
         // The eclipse glyphs, engraved in their Saros cells like the scales (`BackDialLayout.glyphMark`).
         let glyphMarks = Part(mesh: try renderer.upload(LetteringShape.mesh(EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark),
                                                                             depth: BackDialPointers.engravingDepth)),
@@ -130,6 +134,7 @@ final class MechanismScene {
         items += pointers.items(at: moment, options: options)
         items += frontDial.items(at: moment, options: options)
         items += frontGears.items(at: moment, options: options)
+        items += circularPlate.items(at: moment, showsPlate: shown.contains(.circular))
         if shown.contains(.front) { items += frontDial.plateItems(at: moment, options: options) }
         for plate in Plate.allCases where shown.contains(plate) {
             items += plates[plate, default: []].map {

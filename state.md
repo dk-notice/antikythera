@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-07 (step 7c done: the gearing from b1 to the Strap drawn; step 7d, the Circular Plate's gearing, is next)
+Updated: 2026-12-07 (step 7d done: the Circular Plate and the true Sun drawn; step 7e, the superior planets' gearing, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,8 +21,8 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–7c are done;
-  step 7d (the Circular Plate's gearing drawn) is next: start it with `/next-step`.
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–7d are done;
+  step 7e (Mars's, Jupiter's and Saturn's gearing drawn) is next: start it with `/next-step`.
 - What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
   round on e3 with the pin in k2's slot; the back plate with its spirals, scales, small dials,
   glyphs and five pointers; the front dial ([front-dial.md](docs/features/front-dial.md)): the
@@ -33,7 +33,10 @@ Keeping it short without losing anything:
   hypothetical lunar-day pointer ([lunar-ring.md](docs/features/lunar-ring.md)); on b1's front the
   pillars, the Strap and the gearing between them: the mean Sun's bar, the Dragon Hand's train,
   Mercury's and Venus's trains with pins and followers, b0 and the crown gear q1 at the Moon
-  pointer ([front-gearing.md](docs/features/front-gearing.md)); both plates shown by default (`--plates`, `plates`, View → Plates).
+  pointer ([front-gearing.md](docs/features/front-gearing.md)); the Circular Plate with the fixed 56
+  on its sub-plate, the true Sun's 52 and 56, pin and follower, and the nested output tubes to the
+  rings ([circular-plate.md](docs/features/circular-plate.md)); the front, back and Circular Plates
+  shown by default (`--plates`, `plates`, View → Plates).
   In a window, from `--render` and over the control channel. In `--readout`: every back
   dial, the Moon's train, the glyphs, the Moon's longitude and phase, the mean and true Sun, the Egyptian date,
   the lunar ring's reading, the five planets' longitudes and synodic angles, the Dragon Hand
@@ -49,13 +52,14 @@ Keeping it short without losing anything:
   the window holds it in `Viewer.options`) has the pointer reset, the leap step (which also sets
   the lunar ring by hand), the Moon phase gearing, the calendar ring, the planet calibration and
   the Dragon Hand.
-- For step 7d: the true Sun's gears (fixed 56, idler 52, pin gear 56) have tooth counts in `Sun`,
-  Mars's, Jupiter's and Saturn's in `Planet.Train`, but no `GearSpec` or position; the fixed 56 on
-  its sub-plate, the Circular Plate on the long pillars' shoulders (27.5 mm), five layers between
-  the Strap and the plate and one in front of it [F2021-SI §6.2.2, §6.3, Fig. S23]. Extend
-  `FrontGearing`, `FrontGearLayout` and `FrontGearAngles` the way 7c built them; each
-  pin-and-slot's output checked against its ring as `FrontGearingTests` does for the followers.
-  The outputs from the Strap to the Date disc are still one bundle of 8.8 mm radius (`FrontDial.tubes`).
+- For step 7e: Mars's, Jupiter's and Saturn's teeth are in `Planet.Train` (with the pin distance d
+  and offset o, Table S9), but no `GearSpec` or place. The fixed 56 and the shared 52 are placed
+  (`CircularPlateLayout`); the 64 measured on F2021 Fig. 6a about 30 mm out, 137° clockwise from
+  the figure's top (the true Sun's 56 at 273°, put on Spoke D), module about 0.5. The second gears
+  (64, and 52 for Saturn) go in front of the plate, the rest in layers 1–5 behind it, with the true
+  Sun's follower in 1 and crank in 2 (move them if needed); the outputs on b1's spokes [F2021-SI
+  p.51]; the tubes' radii are already set (`CircularPlateLayout.Tube`). Each pin-and-slot's output
+  checked against its ring as `FrontGearingTests` does for the true Sun's follower.
   For step 8: the crank's gear a1.
 - Every paper the plan uses is in `reference/papers/` (`ASSETS.md`), except CDC2016 (open access,
   read online) and two books, the Almagest and Meeus's *Astronomical Algorithms* [M1998]; none is
@@ -124,6 +128,10 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
+- Agreed with the step-7d proposal (owner, 2026-12-07): step 7d split into 7d (the Circular Plate,
+  the true Sun, the tubes) and 7e (Mars, Jupiter, Saturn); the gears' places measured on F2021
+  Fig. 6a; the Circular Plate a plate in the plates setting, shown by default; four reference
+  pictures re-approved.
 - Agreed with the step-7c proposal (owner, 2026-12-07): step 7c split into 7c (b1 to the Strap)
   and 7d (the Circular Plate); only the 2021 phase gears (b0, q1) drawn, hidden with Carman & Di
   Cocco's setting; the lunar-day pointer's train not drawn, since it can't share b1 with the 2021
@@ -212,7 +220,10 @@ Only what a step in any area must respect, one line each, with who decided and w
   axis and layer in `FrontGearLayout`, its angle in `FrontGearAngles`. A change must keep
   `FrontGearingTests` passing (pin gears at the period relations, each follower agreeing with its
   ring) and `FrontGearLayoutTests` (bearings, layers in the 15.0 mm, nothing colliding) and
-  `FrontGearMeshTests` (teeth never cross).
+  `FrontGearMeshTests` (teeth never cross). On the Circular Plate the same gears' list holds its
+  gears, `CircularPlateLayout` their places, layers, the true Sun's pin and follower and the tubes;
+  a change must keep `CircularPlateLayoutTests` passing and the true Sun's follower on its pointer
+  (`FrontGearingTests/trueSunFollowerPointsWhereThePointerDoes`).
 - The front's layers above the discs (stones, Date, lunar-day, Dragon Hand, Sun, Moon pointers)
   come from `FrontDial`'s depths and `FrontDial.lifts`; a new layer or size must keep
   `FrontDialStackTests` passing (each a gap clear of the next).
@@ -251,8 +262,9 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 
 ## Known limits
 
-- In 3D: no Circular Plate or its gearing yet (step 7d): the long pillars stand empty, and the
-  true Sun's, Mars's, Jupiter's and Saturn's rings float above b1; no inscriptions beyond the glyphs and the front scales'
+- In 3D: Mars's, Jupiter's and Saturn's gearing not drawn yet (step 7e): their rings have nothing
+  turning them; the sub-plate has nothing fixed holding it
+  ([circular-plate.md](docs/features/circular-plate.md)); no inscriptions beyond the glyphs and the front scales'
   names (Part 2); the Parapegma Plates are plain slabs. The pin and
   slot are faint at the window's normal size. The window's date changes only through the control
   channel until step 8, and the settings switch only by command line or control channel until

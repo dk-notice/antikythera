@@ -103,8 +103,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - **Colors:** the hypothetical pointers that lie over the pale rings (the Sun's, the lunar-day
   pointer, the Dragon Hand) are a darker gray (`darkPaleBronze`), as the back pointers are dark
   bronze against bronze; the window's label reads "Pale and gray parts: hypothetical".
-- **The center:** the nested output tubes (8.8 mm [F2021-SI p.19]), drawn as one from the Strap,
-  fill the Date disc's middle, and the Moon's central arbor comes through them; the mean Sun's
+- **The center:** the nested output tubes, out to the Date tube's 8.8 mm [F2021-SI p.19], each
+  running to its ring ([circular-plate.md](circular-plate.md)), fill the Date disc's middle, and the Moon's central arbor comes through them; the mean Sun's
   tube runs on to b0 under the Moon pointer, which turns the crown gear q1 set in the pointer, and
   q1 the phase sphere ([front-gearing.md](front-gearing.md)).
 
@@ -117,7 +117,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   `SphereShape.swift`, `PointerShape.swift` (`frontMesh`), `LetteringShape.swift` (curved lines);
   the planets' and Dragon Hand's: [planets.md](planets.md)
 - `Sources/AntikytheraApp/FrontDial.swift` (the parts placed for a moment, their depths),
-  `MechanismScene.swift`, `Plate.swift` (both plates shown by default), `LaunchOptions.swift`
+  `MechanismScene.swift`, `Plate.swift` (all three plates shown by default), `LaunchOptions.swift`
 - `Sources/Renderer/Material.swift` (`gold`, `silver`, `phaseDark`, `darkPaleBronze`)
 
 ## How it was checked
@@ -146,8 +146,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - `ReferenceImageTests` (its case `front-quarter-year`) and `front-lunar-ring`, the same date with
   the 354 ring ([lunar-ring.md](lunar-ring.md)), re-approved with the planets' rings and stones
   (owner, 2026-12-07); `front-dragon-hand` ([planets.md](planets.md)).
-  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (both plates shown at first) and
-  `LaunchOptionsTests` (`--render` takes `--leap-step` and `--moon-phase`; both plates by default).
+  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (all plates shown at first) and
+  `LaunchOptionsTests` (`--render` takes `--leap-step` and `--moon-phase`; all plates by default).
 - Rendered and looked at:
   - the epoch: full moon, silver to the front, the Moon in Skorpios opposite the golden sphere
     at 47°, the Date pointer on Pharmouthi;
@@ -170,7 +170,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 
 ## Known limits
 
-- **Not yet drawn:** the Circular Plate and the gears behind the dial (step 7c).
+- **Not yet drawn:** Mars's, Jupiter's and Saturn's trains and tubes (step 7e).
 - **Planned for Part 2:** the zodiac's index letters for the Parapegma, the Age of the Moon scale
   on the Sun's ring and the planets' synodic marks [F2021]. **Not planned:** the Earth's dome at
   the center ([ideas.md](../ideas.md)).

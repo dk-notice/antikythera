@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–7c done; step 7d is next.
+**Status:** Part 1 (steps 1–9); steps 0–7d done; step 7e is next.
 
 ## Finished steps
 
@@ -28,6 +28,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 7a | The planets as numbers: the 2021 trains for Mercury, Venus, Mars, Jupiter and Saturn, each ring's direction from its synodic angle and the mean Sun, calibrated at the epoch to JPL's sky with the pin gears to a whole tooth or exact (`--planet-calibration`); the Dragon Hand's −5/93 train set from the Eclipse Year Model, off by default (`--dragon-hand`); all in `--readout`; JPL's planets in two windows 2,150 years apart, matched two-sided against each planet's drift and missing equation of center |
 | 7b | The planets on the front dial in 3D: the five rings in pale bronze with their stones (turquoise, lapis, red onyx, white crystal, obsidian) and small opposition stones on Mars's, Jupiter's and Saturn's; the Dragon Hand (Head and Tail) and the eclipse-limit triangles on the Sun's ring at the glyphs' 20 and 7 units, both only when fitted; the pointers raised to clear the stones, hypothetical ones in gray; `--render` takes `--planet-calibration` and `--dragon-hand` |
 | 7c | The gearing from b1 to the Strap in 3D: the pillars and the Strap (now 11° anticlockwise of Spokes B and D, as F2021-SI Fig. S21 draws it), the mean Sun's bar on Spoke D's block, the Dragon Hand's train when fitted, Mercury's and Venus's trains with their disks, pins and slotted followers, Fragment D's r1, disk and D-plate, b0 and the crown gear q1 turning the phase sphere; each gear turning from its teeth, the followers agreeing with the rings; the lunar-day pointer's train not drawn (owner, 2026-12-07) |
+| 7d | The Circular Plate in 3D on the long pillars, hidden with the plates setting (`--plates … circular`); the fixed 56 on its sub-plate, the 52 and the true Sun's 56 in front of the plate (module 0.5 and places measured on F2021 Fig. 6a, the 56 on Spoke D's line), the true Sun's crank, pin (Hipparchos' 1/24) and follower behind it, agreeing with the true Sun's pointer; the nested output tubes to their rings in place of one bundle, the Date tube outermost |
 
 ## Batch-end checks
 
@@ -235,7 +236,7 @@ follow the hole setting; this is that. Agreed with the proposal (owner, 2026-12-
 
 The Strap, the Circular Plate, the pillars and the 2021 trains for Mercury, Venus, Mars, Jupiter
 and Saturn, with their rings and colored stone markers; the Dragon Hand (off by default); all
-labelled hypothetical. Split into 7a, 7b and 7c (owner, 2026-12-07), 7c later into 7c and 7d (owner, 2026-12-07): one session each. Settled
+labelled hypothetical. Split into 7a, 7b and 7c (owner, 2026-12-07), 7c later into 7c and 7d and 7d into 7d and 7e (owner, 2026-12-07): one session each. Settled
 with the proposal (owner, 2026-12-07):
 - **Mercury keeps the 2021 relation, 1513 synodic cycles in 480 years.** Mercury's lines of the
   Front Cover text are lost [F2021]; V2026-FCI's 145 in 46 is its reconstruction of them, in a
@@ -287,12 +288,25 @@ layers fit between b1 and the Strap; each follower, worked out from its pin, poi
 ring does. The Pitfalls in `docs/research.md` cover Mercury's last gear (20, not 24) and the
 front gears' modules.
 
-#### 7d — The Circular Plate's gearing drawn
+#### 7d — The Circular Plate and the true Sun drawn
 
-The Circular Plate on the long pillars, the fixed 56 on its sub-plate, the true Sun's train (56,
-52, 56 with pin and follower), Mars's, Jupiter's and Saturn's seven-gear trains with their
-pin-and-slot devices, all on the plate [F2021-SI §6.3, Fig. S23], and the nested output tubes.
-Tested as 7c's, each pin-and-slot's output agreeing with its planet's ring.
+Split from the Circular Plate's gearing (owner, 2026-12-07): 7d is the plate, the true Sun and the
+tubes, 7e the superior planets. The Circular Plate on the long pillars, hidden with the plates
+setting (`--plates front,back,circular`, all three by default); on its front the fixed 56,
+riveted to a fixed sub-plate behind the Front Plate, and the true Sun's 52 and 56; behind it the
+true Sun's pin and its follower, which turns the Sun's ring [F2021-SI §6.3, Fig. S23; F2021 Fig.
+6]; the nested output tubes up to the dials in place of the one 8.8 mm bundle, the
+Date tube outermost, fixed to the plate. The axes measured on F2021 Fig. 6, fitted to the meshing
+distances and the outputs lined up with b1's spokes [F2021-SI p.51]; the 52 placed now, since
+Saturn shares it. Tested as 7c's: the follower, worked out from its pin, agreeing with the Sun's
+ring; the true Sun's pin gear keeping one direction; teeth, collisions and layers.
+
+#### 7e — The superior planets' gearing drawn
+
+Mars's, Jupiter's and Saturn's seven-gear trains (the shared 64; 38, 45 and 61; the idlers 40;
+the pin gears 71, 43, 68; the slot and output gears 80, 65, 86) with their pin-and-slot devices,
+between the Strap and the Circular Plate and in front of it [F2021-SI §6.3, Fig. S23; F2021 Fig.
+6], and their tubes. Tested as 7c's, each pin-and-slot's output agreeing with its planet's ring.
 
 ### 8 — Using it
 

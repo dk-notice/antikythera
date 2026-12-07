@@ -15,9 +15,10 @@ Everything it does can also be done without the window, or sent to a running win
   ([eclipse-glyphs.md](eclipse-glyphs.md));
 - `--layout` writes a flat drawing of one face as an SVG file, the back or, with `--face front`,
   the front ([layout.md](layout.md));
-- `--plates` (and View → Plates in the window) picks the plates to draw: both, which carry the
-  dials, unless the list says otherwise ([back-dials-3d.md](back-dials-3d.md),
-  [front-dial.md](front-dial.md));
+- `--plates` (and View → Plates in the window) picks the plates to draw: `front`, `back`
+  and `circular` (the Circular Plate on b1), all three unless the list says otherwise
+  ([back-dials-3d.md](back-dials-3d.md), [front-dial.md](front-dial.md),
+  [circular-plate.md](circular-plate.md));
 - `--pointer-reset auto|manual` (with `--last-reset <date>`) picks how the spiral pointers get
   back to the inner end of their slot; View → Reset Spiral Pointers resets them
   ([pointer-reset.md](pointer-reset.md));
@@ -39,7 +40,7 @@ Everything it does can also be done without the window, or sent to a running win
 ```
 .build/release/Antikythera                                   # the window, now, from the front
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
-.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--plates front,back|none] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--size 1920x1080]
+.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--plates front,back,circular|none] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--size 1920x1080]
 .build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off]
 .build/release/Antikythera --glyphs --date -204-05-12
 .build/release/Antikythera --layout back.svg --date -204-08-25
@@ -54,7 +55,7 @@ With a window started with `--control`:
 scripts/control.sh date -204-08-11T20:51     # show that moment
 scripts/control.sh view back                 # look at a face: front or back
 scripts/control.sh camera 30 20 400          # orbit and zoom: yaw°, pitch°, distance in mm
-scripts/control.sh plates back               # which plates to draw: front, back, front,back or none
+scripts/control.sh plates back               # which plates to draw: a list of front, back, circular, or none
 scripts/control.sh capture frame.png         # save the window's frame
 scripts/control.sh readout                   # as --readout prints it
 scripts/control.sh pointer-reset manual      # the spiral pointers' reset: auto or manual (from auto, counts as reset now)

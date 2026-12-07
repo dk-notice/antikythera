@@ -1,0 +1,148 @@
+import Foundation
+import Testing
+@testable import Mechanism
+
+/// The Circular Plate's gearing fits: the true Sun's 56 on its spoke, the front layer and the
+/// sub-plate between the plate and the Front Plate, five layers between the Strap and the plate,
+/// the pin in its follower's slot, and no part touching another it isn't meant to, at any date.
+@Suite struct CircularPlateLayoutTests {
+    typealias Part = FrontGearLayoutTests.Part
+    static let origin = PlanePoint(x: 0, y: 0)
+
+    /// The true Sun's 56 stands 41.2 mm out, measured on F2021 Fig. 6a, on Spoke D's line, as the
+    /// 2021 model lines its outputs up with the spokes [F2021-SI p.51]; the 52 between it and the
+    /// fixed 56, clockwise of it as Fig. 6a draws it.
+    @Test func trueSunGearStandsOnSpokeD() {
+        let p = FrontGearLayout.center(of: "true sun 56")
+        #expect(abs(p.distance(to: Self.origin) - 41.2) < 1e-9)
+        #expect(abs(FrontGearAngles.direction(of: p) - FrontGearLayout.spokeDirection(3).truncatingRemainder(dividingBy: 360)) < 1e-9)
+        let ahead = FrontGearAngles.direction(of: FrontGearLayout.center(of: "52")) - FrontGearAngles.direction(of: p)
+        #expect(ahead > 0 && ahead < 90, "52 is \(ahead)° from the true Sun's 56")
+    }
+
+    /// In front of the plate: a gap, the gear layer, then the sub-plate against the Front Plate's
+    /// back face. Behind it: five layers in the 9.7 mm from the Strap [F2021-SI §6.2.2], at least
+    /// 0.15 mm apart.
+    @Test func layersFitAroundThePlate() {
+        let gearBottom = CircularPlateLayout.frontLayerMiddle - FrontGearing.fixed56.thickness / 2
+        #expect(gearBottom > CircularPlateLayout.plateFront + 0.15)
+        #expect(CircularPlateLayout.subPlateSpan.lowerBound >= CircularPlateLayout.frontLayerMiddle + FrontGearing.fixed56.thickness / 2)
+        #expect(CircularPlateLayout.subPlateSpan.upperBound - CircularPlateLayout.subPlateSpan.lowerBound >= 1.0)
+        #expect(abs(CircularPlateLayout.plateBack - CircularPlateLayout.strapFront - 9.7) < 1e-9)  // [F2021-SI §6.2.2]
+        #expect(CircularPlateLayout.layerGap >= 0.15, "gap \(CircularPlateLayout.layerGap)")
+        #expect(CircularPlateLayout.layerMiddle(5) + 0.65 < CircularPlateLayout.plateBack)
+    }
+
+    /// The pin stays inside the follower's slot, and the follower within asin(1/24), 2.39°, of its
+    /// gear's direction, on Spoke D's line.
+    @Test func pinStaysInItsSlot() {
+        let follower = CircularPlateLayout.follower
+        for moment in FrontGearLayoutTests.moments {
+            let r = FrontGearAngles.trueSunPin(at: moment).distance(to: Self.origin)
+            #expect(follower.slot.contains(r), "the true Sun's pin at \(r) mm, outside the slot")
+            let gear = FrontGearAngles.direction(of: FrontGearAngles.center(of: "true sun 56", at: moment))
+            let off = abs(FrontGearAngles.trueSunFollower(at: moment) - gear).truncatingRemainder(dividingBy: 360)
+            #expect(min(off, 360 - off) <= asin(1.0 / 24) * 180 / .pi + 1e-9)
+        }
+        #expect(abs(CircularPlateLayout.trueSunPinDistance - 41.2 / 24) < 1e-9)  // [Almagest III.4]
+    }
+
+    static func layerSpan(_ middle: Double, _ thickness: Double) -> ClosedRange<Double> {
+        (middle - thickness / 2)...(middle + thickness / 2)
+    }
+
+    /// Every part in front of the Strap at `moment`, on b1 unturned (the plate itself is crossed
+    /// on purpose by the arbors and tubes, so it is left out).
+    static func parts(at moment: Moment) -> [Part] {
+        let b1 = MainDrive.angle(at: moment) * 180 / .pi
+        let layout = CircularPlateLayout.self
+        var parts: [Part] = FrontGearing.gears.filter(\.group.isOnCircularPlate).map { gear in
+            let c = FrontGearLayout.center(of: gear.spec.label)
+            return Part(name: gear.spec.label, footprint: .circle(c, gear.spec.tipRadius),
+                        depth: layerSpan(layout.frontLayerMiddle, gear.spec.thickness), isCentral: c == origin)
+        }
+        parts += layout.arbors.map {
+            Part(name: "arbor \($0.name)", footprint: .circle($0.position, FrontGearLayout.arborRadius), depth: $0.span)
+        }
+        parts.append(Part(name: "sub-plate", footprint: .circle(origin, layout.subPlateRadius), depth: layout.subPlateSpan, isCentral: true))
+        let crank = layerSpan(layout.layerMiddle(layout.crankLayer), layout.crankThickness)
+        let followerDepth = layerSpan(layout.layerMiddle(layout.followerLayer), layout.followerThickness)
+        parts.append(Part(name: "crank", footprint: .circle(FrontGearLayout.center(of: "true sun 56"), layout.crankRadius), depth: crank))
+        parts.append(Part(name: "pin", footprint: .circle(FrontGearAngles.trueSunPin(at: moment).turned(-b1), FrontGearLayout.pinRadius),
+                          depth: followerDepth.lowerBound...crank.lowerBound))
+        let follower = layout.follower, direction = FrontGearAngles.trueSunFollower(at: moment) - b1
+        parts.append(Part(name: "follower", footprint: .bar(origin.moved(follower.hubRadius, clockwiseFromTwelve: direction),
+                                                            origin.moved(follower.length, clockwiseFromTwelve: direction), follower.width / 2),
+                          depth: followerDepth))
+        parts.append(Part(name: "follower hub", footprint: .circle(origin, follower.hubRadius), depth: followerDepth, isCentral: true))
+        let top = FrontLayout.plateMiddle
+        for tube in [CircularPlateLayout.Tube.trueSun, .date] {
+            parts.append(Part(name: "tube \(tube)", footprint: .circle(origin, layout.tubeRadius(tube)),
+                              depth: layout.tubeStart(tube)...top, isCentral: true))
+        }
+        for tube in [FrontGearLayout.Tube.mercury, .venus] {
+            parts.append(Part(name: "tube \(tube)", footprint: .circle(origin, FrontGearLayout.tubeRadius(tube)),
+                              depth: layout.strapFront...top, isCentral: true))
+        }
+        // The short pillars' tenons stand above the Strap, into the first layers behind the plate.
+        for pillar in FrontLayout.shortPillars {
+            let body = (pillar.width * pillar.width + pillar.depth * pillar.depth).squareRoot() / 2
+            parts.append(Part(name: "tenon \(pillar.name)", footprint: .circle(pillar.position, body / 2),
+                              depth: layout.strapFront...(FrontGearLayout.b1Front + pillar.height)))
+        }
+        for pillar in FrontLayout.longPillars {
+            let body = (pillar.width * pillar.width + pillar.depth * pillar.depth).squareRoot() / 2
+            parts.append(Part(name: "pillar \(pillar.name)", footprint: .circle(pillar.position, body),
+                              depth: FrontGearLayout.b1Front...(FrontGearLayout.b1Front + pillar.shoulderHeight)))
+            parts.append(Part(name: "tenon \(pillar.name)", footprint: .circle(pillar.position, body / 2),
+                              depth: (FrontGearLayout.b1Front + pillar.shoulderHeight)...(FrontGearLayout.b1Front + pillar.height)))
+        }
+        return parts
+    }
+
+    /// Meshing gears; a gear on its arbor; the crank on the 56's arbor and the pin on the crank;
+    /// the pin in the follower's slot; the follower on its tube; the fixed 56 riveted to the
+    /// sub-plate; nested tubes; a tube through a central part's bore.
+    static func touchOnPurpose(_ a: Part, _ b: Part) -> Bool {
+        let names = Set([a.name, b.name])
+        if FrontGearing.meshes.contains(where: { names == [$0.driver, $0.driven] }) { return true }
+        let pairs: [Set<String>] = [["52", "arbor 52"], ["true sun 56", "arbor true sun 56"], ["crank", "arbor true sun 56"],
+                                    ["crank", "pin"], ["pin", "follower"], ["follower", "follower hub"], ["follower", "tube trueSun"],
+                                    ["follower hub", "tube trueSun"], ["fixed 56", "sub-plate"], ["pillar long 1", "tenon long 1"],
+                                    ["pillar long 2", "tenon long 2"], ["pillar long 3", "tenon long 3"], ["pillar long 4", "tenon long 4"]]
+        if pairs.contains(names) { return true }
+        if a.name.hasPrefix("tube") && b.name.hasPrefix("tube") { return true }
+        for (part, other) in [(a, b), (b, a)] where part.isCentral && other.name.hasPrefix("tube") {
+            if case .circle(_, let r) = other.footprint {
+                let bore = part.name == "fixed 56" || part.name == "sub-plate" ? CircularPlateLayout.boreRadius : FrontGearLayout.tubeRadius(.venus)
+                if part.name == "follower hub" ? r <= CircularPlateLayout.tubeRadius(.trueSun) : r < bore { return true }
+            }
+        }
+        return false
+    }
+
+    @Test func nothingCollides() {
+        var collisions: [String: Double] = [:]
+        for moment in FrontGearLayoutTests.moments {
+            let parts = Self.parts(at: moment)
+            for (i, a) in parts.enumerated() {
+                for b in parts[(i + 1)...] where a.depth.upperBound > b.depth.lowerBound + 1e-9 && b.depth.upperBound > a.depth.lowerBound + 1e-9 {
+                    guard !Self.touchOnPurpose(a, b) else { continue }
+                    let g = FrontGearLayoutTests.gap(a.footprint, b.footprint)
+                    if g <= 0 { collisions["\(a.name) / \(b.name)"] = min(collisions["\(a.name) / \(b.name)"] ?? 0, g) }
+                }
+            }
+        }
+        #expect(collisions.isEmpty, "\(collisions.sorted { $0.key < $1.key }.map { "\($0.key) \(String(format: "%.2f", $0.value)) mm" })")
+    }
+
+    /// Everything on the plate stays inside its edge, and the follower's arm short of it.
+    @Test func everythingIsOnThePlate() {
+        for part in Self.parts(at: Epoch.moment) where !part.name.hasPrefix("pillar") && !part.name.hasPrefix("tenon") {
+            if case .circle(let c, let r) = part.footprint {
+                #expect(c.distance(to: Self.origin) + r <= FrontLayout.circularPlateRadius, "\(part.name)")
+            }
+        }
+        #expect(CircularPlateLayout.follower.length < FrontLayout.circularPlateRadius)
+    }
+}

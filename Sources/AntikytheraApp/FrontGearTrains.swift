@@ -5,8 +5,9 @@ import simd
 
 /// The gearing on b1's front, placed for a moment: the pillars and the Strap; the gears of the
 /// Dragon Hand's, Mercury's and Venus's trains (`FrontGearing`); the arbors, the pin gears' disks
-/// and pins, the followers; the mean Sun's bar on its block; the D-plate; the fixed tube and the
-/// planets' tubes up to the Strap. Everything turns with b1 except the fixed gears and the
+/// and pins, the followers; the mean Sun's bar on its block; the D-plate; the fixed tube and
+/// Mercury's and Venus's tubes up to their rings; and the gears in front of the Circular Plate,
+/// whose other parts `CircularPlate` draws. Everything turns with b1 except the fixed gears and the
 /// followers, which go their own way. Where each part is and how far it has turned comes from
 /// Mechanism (`FrontGearLayout`, `FrontGearAngles`); this only draws them. The mean Sun's and the
 /// nodes' tubes reach on to the pointers, so `FrontDial` draws them.
@@ -111,7 +112,11 @@ struct FrontGearTrains {
                      z: b1Front + size.height / 2, material: .bronze)
         tubes = try [FrontGearLayout.Tube.fixed, .mercury, .venus].map { tube in
             let from = FrontGearLayout.tubeStart(tube)
-            let to = tube == .fixed ? FrontGearLayout.fixedTubeEnd : FrontGearLayout.strapMiddle + FrontLayout.strapThickness / 2
+            let to = switch tube {
+            case .mercury: FrontDial.discMiddle("mercury")
+            case .venus: FrontDial.discMiddle("venus")
+            default: FrontGearLayout.fixedTubeEnd
+            }
             return (tube, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.tubeRadius(tube), length: to - from)),
                                z: (from + to) / 2, material: .paleBronze))
         }
