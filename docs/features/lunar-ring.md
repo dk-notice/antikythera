@@ -126,7 +126,7 @@ clear it, so the default stack is unchanged.
   - the ring moves only at a repeated name, by 29 and 30 holes in turn;
   - every 25 civil years hold 8 or 9 repeats, and 250 years 89 to 91;
   - the manual ring stays where it was set and counts the intercalations due;
-  - the reading is always a day of its month.
+  - the reading is a day of its month (1 to the month's length), sampled over 31 lunations.
 - `FrontDialTests/lunarRingSitsInAHoleAndIsRead`: 354 holes a mark apart, the peg always in one,
   and the lunar-day pointer against the turned ring reading what `LunarRing` reads.
 - `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands` (`calendar-ring`, the readout,

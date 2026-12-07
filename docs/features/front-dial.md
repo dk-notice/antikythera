@@ -126,8 +126,9 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   - Γ at the top of the dial isn't mirrored and has its top facing out, and a word reads
     clockwise;
   - every name stays inside its scale's strip and fits its sector.
-- `ReferenceImageTests/front-quarter-year` (and `front-lunar-ring`, the same date with the 354
-  ring: [lunar-ring.md](lunar-ring.md)), re-approved with the front dial (owner, 2026-12-06).
+- `ReferenceImageTests/front-quarter-year`, re-approved with the front dial (owner, 2026-12-06);
+  `front-lunar-ring`, the same date with the 354 ring, approved (owner, 2026-12-06)
+  ([lunar-ring.md](lunar-ring.md)).
   `ControlChannelTests/platesCommandShowsAndHidesThePlates` (both plates shown at first) and
   `LaunchOptionsTests` (`--render` takes `--leap-step` and `--moon-phase`; both plates by default).
 - Rendered and looked at:
