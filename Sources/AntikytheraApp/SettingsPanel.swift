@@ -1,0 +1,171 @@
+import Mechanism
+import SwiftUI
+
+/// One group of the Settings panel: one for each field of `ReconstructionOptions`, named as the
+/// field is, so `SettingsPanelTests` can check that no option is left without a control.
+enum Setting: String, CaseIterable {
+    case calendarRing, leapStep, pointerReset, moonPhase, planetCalibration, dragonHand
+}
+
+/// The panel down the window's right side (an inspector, step 8b): every reconstruction option,
+/// each labelled hypothetical or a correction where it is one, and the plates. Every control
+/// sends a `ControlCommand` through `Viewer.perform`, as the control channel does, so a setting
+/// checked through the channel is the one a click makes.
+struct SettingsPanel: View {
+    let viewer: Viewer
+    /// The Sun distance being typed; read on Return, as the date field is.
+    @State private var distanceText = ""
+    @State private var distanceRefused = false
+
+    var body: some View {
+        Form {
+            ForEach(Setting.allCases, id: \.self) { setting in
+                section(setting)
+            }
+            Section {
+                ForEach(Plate.allCases, id: \.self) { plate in
+                    Toggle("\(plate.rawValue.capitalized) plate", isOn: Binding(
+                        get: { viewer.plates.contains(plate) },
+                        set: { on in
+                            var shown = viewer.plates
+                            if on { shown.insert(plate) } else { shown.remove(plate) }
+                            run(.plates(shown))
+                        }))
+                }
+            } header: {
+                Text("Show")
+            } footer: {
+                note("Hide a plate to see the gearing behind it.")
+            }
+        }
+        .formStyle(.grouped)
+        .controlSize(.small)
+    }
+
+    @ViewBuilder private func section(_ setting: Setting) -> some View {
+        switch setting {
+        case .calendarRing:
+            Section {
+                Picker("Ring", selection: Binding(
+                    get: { viewer.options.calendarRing },
+                    set: { run(.calendarRing($0)) })) {
+                    Text("365 days, Egyptian (2021 model)").tag(ReconstructionOptions.CalendarRingKind.egyptian365)
+                    Text("354 days, lunar (correction)").tag(ReconstructionOptions.CalendarRingKind.lunar354)
+                }
+                .pickerStyle(.radioGroup)
+                .labelsHidden()
+            } header: {
+                Text("Calendar ring")
+            } footer: {
+                note("365: the Egyptian civil year of the 2021 model. 354: a lunar year, from the ring's hole count (Budiselic et al. 2020, Woan & Bayley 2024), a correction to the 2021 model, read by a hypothetical lunar-day pointer.")
+            }
+        case .leapStep:
+            Section {
+                manualPicker(manual: { if case .manual = $0.leapStep { true } else { false } },
+                             command: { .leapStep(manual: $0) })
+                if case .manual = viewer.options.leapStep {
+                    Button("Set Ring Right Now") { run(.stepRing) }
+                }
+            } header: {
+                Text("Leap step")
+            } footer: {
+                note("The 365 ring is moved back a hole every fourth year; the 354 ring is turned a month at each intercalation. By hand, as on the original, the ring falls behind until someone moves it.")
+            }
+        case .pointerReset:
+            Section {
+                manualPicker(manual: { if case .manual = $0.pointerReset { true } else { false } },
+                             command: { .pointerReset(manual: $0) })
+                if case .manual = viewer.options.pointerReset {
+                    Button("Reset Spiral Pointers Now") { run(.reset) }
+                }
+            } header: {
+                Text("Spiral pointers' reset")
+            } footer: {
+                note("At the end of the Metonic and Saros spirals the follower must go back to the inner end. By hand, as on the original, the pointer stops there until someone lifts it back.")
+            }
+        case .moonPhase:
+            moonPhaseSection
+        case .planetCalibration:
+            Section {
+                Picker("Calibration", selection: Binding(
+                    get: { viewer.options.planetCalibration },
+                    set: { run(.planetCalibration($0)) })) {
+                    Text("Pin gears to a whole tooth").tag(ReconstructionOptions.PlanetCalibration.wholeTooth)
+                    Text("Pin gears exactly").tag(ReconstructionOptions.PlanetCalibration.exact)
+                }
+                .pickerStyle(.radioGroup)
+                .labelsHidden()
+            } header: {
+                Text("Planet calibration")
+            } footer: {
+                note("How the planets' pin gears were set at the epoch, 205 BC: to the nearest whole tooth, as gears that mesh must be, or exactly to each planet. The planets' gearing is hypothetical.")
+            }
+        case .dragonHand:
+            Section {
+                Toggle("Fitted (hypothetical)", isOn: Binding(
+                    get: { viewer.options.dragonHand },
+                    set: { run(.dragonHand($0)) }))
+            } header: {
+                Text("Dragon Hand")
+            } footer: {
+                note("The 2021 model's optional pointer for the Moon's nodes, with the eclipse-limit marks on the Sun's ring. Hypothetical: no physical evidence.")
+            }
+        }
+    }
+
+    private var moonPhaseSection: some View {
+        let carman: Fraction? = if case .carmanDiCocco(let distance) = viewer.options.moonPhase { distance } else { nil }
+        return Section {
+            Picker("Gearing", selection: Binding(
+                get: { carman != nil },
+                set: { pinAndSlot in
+                    run(.moonPhase(pinAndSlot
+                        ? .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio)
+                        : .differential))
+                })) {
+                Text("2021 differential").tag(false)
+                Text("Carman & Di Cocco (hypothetical)").tag(true)
+            }
+            .pickerStyle(.radioGroup)
+            .labelsHidden()
+            if let carman {
+                TextField("Sun distance", text: $distanceText, prompt: Text("2 to 1000"))
+                    .monospacedDigit()
+                    .help("How many times farther the Sun is than the Moon, 2 to 1000; press Return")
+                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(.red, lineWidth: distanceRefused ? 1.5 : 0))
+                    .onSubmit {
+                        if let distance = LaunchOptions.sunDistance(distanceText) {
+                            run(.moonPhase(.carmanDiCocco(sunDistanceInMoonDistances: distance)))
+                        } else {
+                            distanceRefused = true
+                        }
+                    }
+                    .onChange(of: distanceText) { distanceRefused = false }
+                    .onChange(of: carman, initial: true) { distanceText = "\(carman)" }
+            }
+        } header: {
+            Text("Moon phase gearing")
+        } footer: {
+            note("2021: a two-gear differential turns the phase sphere with the Moon's angle from the Sun. Carman & Di Cocco 2016: a pin-and-slot shows the half moon where Aristarchus put it, set by the Sun's distance in Moon distances (his was 19).")
+        }
+    }
+
+    /// Automatic or by hand, for the two settings that are one or the other.
+    private func manualPicker(manual: @escaping (ReconstructionOptions) -> Bool,
+                              command: @escaping (Bool) -> ControlCommand) -> some View {
+        Picker("Mode", selection: Binding(get: { manual(viewer.options) }, set: { run(command($0)) })) {
+            Text("Automatic").tag(false)
+            Text("By hand").tag(true)
+        }
+        .pickerStyle(.radioGroup)
+        .labelsHidden()
+    }
+
+    private func note(_ text: String) -> some View {
+        Text(text).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func run(_ command: ControlCommand) {
+        _ = try? viewer.perform(command)  // these commands can't fail
+    }
+}
