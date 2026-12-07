@@ -131,8 +131,8 @@ says "Pale parts: hypothetical, no physical evidence".
   slot's area), and its mesh is closed, with the volume of its area times its thickness.
 - `ReferenceImageTests`: `back-quarter-year` and `front-quarter-year`; `back-quarter-year`
   re-approved with the glyph marks and the Callippic dial's pale lines (owner, 2026-12-06).
-- `LaunchOptionsTests/onlyTheBackPlateIsShownUnlessListed`;
-  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (the back plate shown at first, hidden
+- `LaunchOptionsTests/bothPlatesAreShownUnlessListed`;
+  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (both plates shown at first, hidden
   and shown again frame for frame).
 - Fault planted: the follower kept on the innermost turn; `BackScaleTests` failed (one-off, step 5b).
 - Pictures looked at: the start of Metonic year 1 (Metonic, Games and Callippic pointers straight
@@ -159,13 +159,11 @@ says "Pale parts: hypothetical, no physical evidence".
 - Near the plate's middle the two scales overlap and their lines cross, as the original's
   probably did [IAM2016 p.140]; how its maker handled that isn't known.
 - Through the slot you see whatever is behind the plate: gears, or the background.
-- With the back plate shown, the front view has bronze behind the gears until step 6 adds the
-  front plate.
 
 ## Decisions
 
-- The back plate is shown by default now that it carries the dials; the front plate stays hidden
-  until step 6 (owner, 2026-12-06).
+- The back plate is shown by default now that it carries the dials (owner, 2026-12-06); the front
+  plate too from step 6b ([front-dial.md](front-dial.md)).
 - The two slots cut as one continuous hole, since the layout makes their ends meet (step 5b).
 - The scale outside the slot, the last strip as wide as the others [IAM2016 p.140]; lines
   stopped 0.3 mm short of the other slot where the scales overlap (step 5b).

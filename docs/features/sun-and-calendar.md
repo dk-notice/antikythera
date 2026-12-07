@@ -11,7 +11,8 @@ pointer reads on the movable calendar ring:
 - **The Egyptian date:** the 365-day Egyptian civil calendar engraved on the movable calendar
   ring, which steps back a day every fourth year, automatically or by hand.
 
-Nothing is drawn yet (step 6b).
+The ring, its holes and the Sun's pointer and sphere are drawn on the front dial
+([front-dial.md](front-dial.md)).
 
 ```
 $ .build/release/Antikythera --readout --date -204-05-12T13:21
@@ -35,8 +36,7 @@ date the second of Pharmouthi, 211 days after Thoth 1 (14 October 206 BC).*
 
 prints `egyptian date: Epeiph 23 (…); ring 2 days behind, step needed`: two steps have fallen due
 since the ring was last set. `--leap-step manual` alone counts as set right at `--date`. Both work
-with the window and `--readout`; `--render`, `--glyphs` and `--layout` refuse them until the
-ring is drawn (step 6b).
+with the window, `--render` and `--readout`; `--glyphs` and `--layout` refuse them.
 
 In a running window:
 
@@ -133,7 +133,7 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
     before the setting.
 - `ReadoutTests`, `LaunchOptionsTests/leapStepAndMoonPhaseTakeTheirSettings` and
   `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands`: the readout lines at the epoch, the
-  options parsed and twelve misuses refused, and the commands over a socket.
+  options parsed and their misuses refused, and the commands over a socket.
 - Planting a modern Sun eccentricity in place of 1/24 failed `sunsYearlySwingIsHipparchos` and
   `sunIsNeverFartherThanItsKnownErrors` (one-off, step 6a).
 - The readout on five dates from 205 to 151 BC against the JPL rows: the true Sun 0.1° to 0.6° from
@@ -149,8 +149,7 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
 
 ## Known limits
 
-- Nothing is drawn: the calendar ring, its holes, the true Sun's pointer and sphere come in step
-  6b, with the 354-hole switch (`docs/plan.md`, step 6b).
+- The 354-hole lunar ring is step 6c (`docs/plan.md`).
 - The Egyptian day is taken from midnight UT. It began at dawn, and Alexandria is about 2 hours
   ahead of UT, so near the turn of a day the readout can name the day before or after.
 - The window can't yet switch between automatic and manual (step 8). Start it with

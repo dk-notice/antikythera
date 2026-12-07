@@ -20,7 +20,9 @@ turning e3 table included, drawn in 3D with their teeth meshing, turning with th
 and over a control channel, with the plates shown or hidden; the back plate with both spirals cut
 through it, every cell line engraved, the eclipse glyphs engraved in their cells, the three small
 dials, and the five back pointers, the spiral pointers' pins following the slot and reset
-automatically or by hand (`--pointer-reset manual`); and, worked out from the gearing in `--readout`, every back
+automatically or by hand (`--pointer-reset manual`); the front dial, with the zodiac and the
+movable calendar ring engraved in Greek, the Date pointer, the true Sun's pointer and golden sphere,
+and the Moon pointer with its half-silver phase sphere; and, worked out from the gearing in `--readout`, every back
 dial's reading by name (the Metonic calendar's year and
 month, the Saros cell, the Callippic period, the Games dial's year and festivals, the Exeligmos
 hours, and the Saros cell's eclipse glyph), the Moon's longitude and phase, with the pin-and-slot's lunar anomaly
@@ -65,7 +67,7 @@ scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from 
 ```
 
 Drag to orbit, scroll or pinch to zoom. View → Plates shows or hides the front and back plates
-(the back plate, which carries the back dials, is shown at first). Settings for the readout:
+(both are shown at first). Settings for the readout and the picture:
 `--pointer-reset`, `--leap-step` and `--moon-phase` ([commands](docs/features/window-and-commands.md)). Dates are UT, on the Julian calendar before
 15 October 1582; years are astronomical (205 BC is −204). Details:
 [Window, render and commands](docs/features/window-and-commands.md),

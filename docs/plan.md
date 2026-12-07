@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–6a done; step 6b is in progress.
+**Status:** Part 1 (steps 1–9); steps 0–6b done; step 6c is next.
 
 ## Finished steps
 
@@ -23,6 +23,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 5b | The back dials in 3D: the back plate with both spirals cut through it as one slot, every cell line engraved, the three small dials, the five pointers with the spiral pointers' followers riding in the slot and reset automatically; the back plate shown by default |
 | 5c | The eclipse glyphs engraved in their Saros cells as Greek letters (Σ, Η, the index letter, the second alphabet barred), also in `--layout`; the reconstruction options value, its first field the spiral pointers' reset: automatic, or manual with the pointer stopped at its slot's end until `reset` (`--pointer-reset`, `--last-reset`, View → Reset Spiral Pointers) |
 | 6a | The mean and true Sun (the 2021 three-gear mechanism with Hipparchos' eccentre); the Egyptian date on the movable calendar ring, stepping back a day every fourth year, automatic or manual (`--leap-step`, `step-ring`); the Moon phase gearing as a setting, the 2021 differential or Carman & Di Cocco's pin-and-slot (`--moon-phase`, `--sun-distance`); JPL Horizons' Sun and Moon for 205–150 BC, matched two-sided against the mechanism's known errors |
+| 6b | The front dial in 3D: the Dial Plate's cutout with the zodiac engraved, the calendar ring in its sink with day marks, Greek month names and its peg in one of 365 holes, stepping back a hole each leap step; the Date ring and pointer, the true Sun's ring, pointer and golden sphere, the Moon pointer and half-silver phase sphere; the front plate shown by default; `--render` takes `--leap-step` and `--moon-phase` |
 
 ## Batch-end checks
 
