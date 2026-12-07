@@ -264,6 +264,9 @@ is drawn.
 The five planet rings with their colored stones [F2021-SI §2.3.2] and the Dragon Hand on the
 front dial in 3D, labelled hypothetical; with the Dragon Hand, the eclipse-limit triangles beside
 the Sun's pointer [F2021 Fig. 7] (promoted from `docs/ideas.md`, owner, 2026-12-07).
+Agreed with the proposal (owner, 2026-12-07): the pointers raised to clear the stones (the front
+reference pictures re-approved); the planet rings' synodic scale marks and index letters [F2021
+Fig. 7] not drawn now, planned for Part 2's inscriptions batch with the Parapegma letters.
 
 #### 7c — The front gearing drawn
 
