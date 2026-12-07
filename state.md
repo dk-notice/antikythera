@@ -250,6 +250,10 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 Changes to how we work that aren't specific to this project, to copy back into
 `dk-notice/claude-project-template`. Delete a line once it's been copied.
 
+- `/next-step` step 5: run the test on `main` as a command of its own, never piped (`| tail`) or
+  chained into `git push` with `&&`: a pipe takes the last command's exit code, so a failed run
+  still pushes (happened in step 7a; the failure was a one-off GPU error and the rerun passed).
+
 ## Where things are
 
 | Doc | Holds |

@@ -8,3 +8,11 @@ fixed bug is deleted from here in the commit that fixes it. Limits accepted on p
 bugs: they are under "Known limits" on the feature's page in
 [features/](features/).
 <!-- template:end intro -->
+
+- **A GPU error once failed two rendering tests** (2026-12-07, `scripts/test.sh` on `main` after
+  step 7a's merge, run while another program was building): `ReferenceImageTests` (front-quarter-year)
+  and `ControlChannelTests/refusesWhatItCantRunAndKeepsListening` threw "The GPU couldn't finish
+  the frame: Discarded (victim of GPU error/recovery)" (`kIOGPUCommandBufferCallbackErrorInnocentVictim`).
+  The next run passed all 202 tests; not reproduced. First guess: another process's GPU work faulted
+  and macOS reset the GPU, discarding our command buffer. If it recurs, consider having
+  `scripts/test.sh` say so plainly, or retrying a frame discarded as an "innocent victim".
