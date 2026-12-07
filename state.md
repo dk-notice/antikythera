@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-06 (step 4a done: the fixed back gears in 3D and the plates switch; step 4b, the pin-and-slot on the e3/e4 table, is next)
+Updated: 2026-12-06 (step 4b done: the Moon's uneven train on the e3/e4 table in 3D; step 5, the back dials, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,23 +21,21 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–3 and 4a are
-  done; step 4b (k1 and k2 on the e3/e4 table, the pin-and-slot, e6/e1 and b3 turning unevenly)
-  is next: start it with `/next-step`.
-- What exists: b1 and every back gear that turns about a fixed axis, drawn meshing and turning
-  with the date, in a window, from `--render` and over the control channel; the plates shown or
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–4 are done;
+  step 5 (the back dials: spirals, small dials, pointers, eclipse glyphs) is next: start it with
+  `/next-step`.
+- What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
+  round on e3 with the pin in k2's slot, in a window, from `--render` and over the control channel; the plates shown or
   hidden (`--plates`, `plates`, View → Plates), hidden by default; in `--readout`, every back
   arbor's exact turns, every back dial by name, and the Moon's longitude and phase; both faces'
   layouts as SVG drawings (`--layout`). Lepine (`dk-notice/lepine`, beside this project) is still
   the source for anything more of its renderer (ray tracing in Part 2); Foldscape
   (`dk-notice/foldscape`) is the model for video export (`MovieWriter.swift`, its
   `docs/features/timeline-and-video.md`).
-- For step 4b: k1 sits in e5's layer (6) and k2 in e6's (7), inside e4's ring (rim 4 mm inside
-  its root circle, so up to about 45 mm from e); k1's axis 25.85 mm from e (e5 ~ k1), k2's 1.1 mm
-  from k1 [F2006] and 27.15 mm from e (k2 ~ e6), so k2 is not straight out from k1. Where the pin
-  points on k1 must make the anomaly 0 (apogee) at the epoch, as `PinAndSlot.correction` has it.
-  b3's turn must match `Moon.longitude`. The shafts on the e and b axes already span e1, e6 and
-  b3's layers.
+- For step 5: the back plate (`BackLayout.plate`, hidden by default) gets the spirals and small
+  dials; pointers come out on the n, g, o, i and callippic axes (`BackLayout.Axis.carriesDial`),
+  whose shafts already reach the plate. Dial shapes and pointer directions are in
+  `BackDialLayout`.
 - For steps 6 and 7: the front rings, zodiac and pillars are in `FrontLayout`; the calendar
   ring's rotation, the hole count, and the Sun, Moon and planet pointers are still to do. Check
   the Front Cover's Mercury relation first (`docs/plan.md`, step 7).
@@ -106,6 +104,8 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
+- Agreed with the step-4b proposal (owner, 2026-12-06): k2's axis straight out from k1's, k1
+  26.0 mm from e, since 1.1 mm from k1 and 27.15 mm from e can't both hold.
 - Agreed with the step-4 proposal (owner, 2026-12-06): step 4 split into 4a (fixed gears, plates)
   and 4b (pin-and-slot); each gear, not each arbor, gets its own starting angle so the teeth mesh
   and the pointers' starts stay; plates hidden by default until steps 5 and 6 put dials on them.
@@ -142,6 +142,10 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Each back gear's angle is `BackGearAngles` (its arbor's turns plus a fixed starting angle);
   a change to a gear's teeth, axis or starting angle must keep `BackGearMeshTests` passing (teeth
   never cross). Layer depths are `BackLayout.layerMiddles` (`gearsInDifferentLayersAreApartFrontToBack`).
+- The Moon's uneven train (k1, k2, e6, e1, b3) is `LunarTable`, reached through
+  `BackGearAngles.angle`; b3 must keep matching `Moon.longitude` and the pin must stay in k2's
+  slot (`LunarTableTests`); k1 and k2 must hit nothing as the table turns
+  (`BackGearMeshTests/tableGearsHitNothing`).
 - Arbor positions, gear layers and the back plate are in `BackLayout`, dial shapes and pointer
   directions in `BackDialLayout`; a moved axis or resized gear must keep `BackLayoutTests`
   passing (meshing distances, no collisions, everything on the plate).
@@ -161,8 +165,8 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 
 ## Known limits
 
-- In 3D: b1 and the fixed back gears only; no Moon train (4b), dials (5) or front gearing (6,
-  7); the plates are plain slabs. The window's date changes only through the control channel
+- In 3D: b1 and every back gear; no dials (5) or front gearing (6, 7); the plates are plain
+  slabs. The pin and slot are faint at the window's normal size. The window's date changes only through the control channel
   until step 8.
 - The Moon and dials are checked against the sky only roughly (one-off, against Meeus): JPL in
   step 6.

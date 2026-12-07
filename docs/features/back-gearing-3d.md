@@ -2,8 +2,10 @@
 
 ## What it does
 
-Draws every gear behind b1 that turns about a fixed axis, with its teeth, in its layer, on the
-axes placed in step 3a, each turned to where the date puts it. Meshing gears' teeth sit in each
+Draws every gear behind b1, with its teeth, in its layer, each turned to where the date puts it:
+the fixed gears on the axes placed in step 3a, k1 and k2 where the turning e3 has carried them. That includes the Moon's uneven train: k1 and k2 ride round on
+e3 with the pin on k1 running in k2's slot, and e6, e1 and b3 turn unevenly, b3 carrying the
+Moon's longitude to the front. Meshing gears' teeth sit in each
 other's gaps at every date. Each axis has a shaft. The back plate and the front plates can be
 shown or hidden, so the gearing behind them can be seen. Hypothetical gears (no physical
 evidence) are drawn in a paler bronze, and the window's corner label says so.
@@ -13,7 +15,8 @@ evidence) are drawn in a paler bronze, and the window's corner label says so.
 *From the back, 205 BC August 12, 13:21 UT. In front is e3, the 223-tooth Saros gear with four
 spokes, and behind it b1. The Metonic train runs up to n, with the Games dial's o1 and the
 hypothetical Callippic gears beside it at the top. The Saros and Exeligmos trains run down to g,
-h and i at the bottom.*
+h and i at the bottom. Between e3's spokes, nearer the viewer, are e6 and k2, the gear with
+the slot, riding on e3.*
 
 ## How to use it
 
@@ -39,6 +42,21 @@ hidden unless asked for.
   is fixed at 0; b1 at its turn from Fragment A's position (`MainDrive.turnsAtEpoch`). The ratios
   are exact, so teeth that mesh at the epoch mesh at every date. The pointers' starting readings
   (`Epoch`) are a separate choice, untouched.
+- **The Moon's uneven train** (`LunarTable`): e5 ~ k1 ⊕ k2 ~ e6, e6 + e1 on e's inner shaft,
+  e1 ~ b3 [F2006 Fig. 6; F2006-SN pp.20–22]. k1's axle sits on e3's first spoke, 26.0 mm from e
+  (chosen); k2's 1.1 mm from k1's [F2006], straight out, away from e. That is the only way k2
+  reaches e6: k2 ~ e6's pitch radii add up to 26.9 mm and e5 ~ k1's to 25.6, so k2's axis can be
+  at most k1's distance + 1.1 mm from e. 26.0 mm leaves e5 ~ k1 0.40 mm loose and k2 ~ e6 0.20 mm.
+  k1 turns on the table by the anomaly (e3 − e2, exact); the pin, 9.6 mm out, points back towards
+  e at apogee, where it is farthest from k2's axis. k2's slot points at the pin, which is
+  `PinAndSlot.correction` round from the pin's own direction, and k2 is fixed with its slot at
+  its 12 o'clock. e6 turns on the table as far as k2 the other way (equal teeth), so
+  e6 = e2 − correction; b3 = −e1 = −e6. Each gear is fixed at the angle that meshes it with its
+  driver at the epoch, as for the fixed gears.
+- **k1 and k2 drawn:** solid discs (spokes' openings would fall where the pin and slot are). The
+  slot runs from 7.7 to 11.5 mm out from k2's axis, 1.6 mm wide; the pin is 1.0 mm across and
+  runs from k1's middle to 0.8 mm behind k2, so it shows from the back. k1's axle runs forward
+  to e3; k2's runs 0.8 mm back, where a bracket (not drawn) would hold it. All chosen.
 - **Depth** (`BackLayout.layerMiddles`): each of the ten layers of [F2008-SI Fig. 14] is as
   thick as its thickest gear, with a 0.4 mm gap after b1 and after each layer (chosen: not
   published; Fragment A packs five layers into about 8 mm [F2021-SI §5.5.2; FJ2012]). Gears share
@@ -68,9 +86,9 @@ hidden unless asked for.
 
 ## Files
 
-- `Sources/Mechanism/BackGearAngles.swift`; `BackLayout.swift` (depths, shafts);
+- `Sources/Mechanism/LunarTable.swift` (the Moon's uneven train), `BackGearAngles.swift`; `BackLayout.swift` (depths, shafts);
   `FrontLayout.swift` (the front plates' place); `GearSpec.swift` (n1's tip)
-- `Sources/Geometry/GearShape.swift` (`SpokeLayout.back`, rings), `PlateShape.swift`,
+- `Sources/Geometry/GearShape.swift` (`SpokeLayout.back`, rings, k2's slot), `PlateShape.swift`,
   `ShaftShape.swift`
 - `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift`; `Viewer.swift`,
   `ControlCommand.swift`, `LaunchOptions.swift`, `AntikytheraApp.swift` (View → Plates, the label)
@@ -82,6 +100,17 @@ hidden unless asked for.
   from 500 BC to AD 2097, no tooth tip of either gear of a meshing pair lies inside the other's
   outline. It found n1's teeth cutting into m2's roots at 206 of the 241 moments, before n1's tips
   were shortened.
+- The same test covers the uneven train's meshes: e5 ~ k1 and k2 ~ e6 with k1 and k2 where the
+  table has carried them, and b3 ~ e1.
+- `LunarTableTests`: the pin's center lies on k2's slot line, between its ends, at the epoch and
+  240 moments from 500 BC to AD 2097 (`pinStaysInItsSlot`); b3's turn since the epoch equals the
+  Moon pointer's to 1e-7° at the same moments (`b3FollowsTheMoonsLongitude`); e6 leads and lags
+  e2 by arcsin(1.1/9.6) within a month and is back after one anomalistic month; k2 1.1 mm from
+  k1, both meshes loose; e1 turns with e6 and b3 against it.
+- `BackGearMeshTests/tableGearsHitNothing`: at the same moments k1 and k2 stay inside e4's ring
+  and clear of every other gear and shaft in their layers, the pin clears e6's teeth, and nothing
+  in layer 8 lies within reach of the pin's stub. `tableGearsFitTheirLayers`.
+- `ReadoutTests`: the `moon train` line at the epoch.
 - `BackLayoutTests/gearsInDifferentLayersAreApartFrontToBack`: gears in different layers never
   touch front to back, and all lie behind b1 and in front of the back plate.
   `frontPlatesStandInFrontOfThePillars`.
@@ -89,12 +118,20 @@ hidden unless asked for.
   frame, `plates none` brings back the same frame, `plates side` is refused.
   `LaunchOptionsTests/platesAreHiddenUnlessListed`, and refusals in `refusesWhatItCantDo`.
 - `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, re-approved with the
-  gearing (owner, 2026-12-06).
+  Moon's uneven train (owner, 2026-12-06).
 - Each driven gear left at angle 0 instead of meshed: 10 pairs crossed, most at every moment; the
   layer gap planted as −0.3 mm: `gearsInDifferentLayersAreApartFrontToBack` failed 61 times
   (one-off, step 4a).
 - Rendered at 4800 × 3000 from the back and looked at close up: the teeth of each visible pair
   sit in each other's gaps (one-off, step 4a).
+- The pin-and-slot's correction planted with its sign reversed: `pinStaysInItsSlot` and
+  `b3FollowsTheMoonsLongitude` failed; k2 planted 1.1 mm inward of k1: `pinStaysInItsSlot` and
+  `tableMeshesStandLoose` failed (one-off, step 4b).
+- Rendered at 4800 × 3000 from the back on 205 BC May 12, 19 and 26: k2's slot, with the pin in
+  it, moved half way round k2 over the two weeks, as half an anomalistic month should turn it.
+  At the window's normal size the pin and slot are faint in the plain lighting (one-off, step 4b).
+- The window over the control channel, from the back, May 12 and 26: the same movement in its
+  captures; `readout` printed the `moon train` line (one-off, step 4b).
 - The window driven over the control channel: a week after the epoch b1 and the Moon's gears had
   turned; `plates back` covered the gearing and `plates none` uncovered it (one-off, step 4a).
 
@@ -102,12 +139,14 @@ hidden unless asked for.
 
 - The chosen depths, spokes and front plate place against the CT of Fragment A.
 - Whether the teeth's flanks cross while both tips stay in gaps: the test checks the tips only.
+- Where k1 and k2 really sit on e3, and how k2's axle is held: chosen, not measured on the CT.
 - How View → Plates looks and feels: by hand.
 
 ## Known limits
 
-- The Moon's uneven train (k1, k2, e6, e1 and b3) is not drawn yet (step 4b), but the shafts on
-  the e and b axes already run through its layers.
+- The bracket holding k2's axle and the fittings holding e4 to e3 aren't drawn.
+- The slot's clearance (0.3 mm either side of the pin) and the pin's stick-out are wider than a
+  working part's, so the pin shows; the motion uses the published 1.1 and 9.6 mm only.
 - The plates are plain slabs: no spiral slots or dials (steps 5 and 6), no holes for the shafts.
 - The front gearing (Strap, Circular Plate, the Sun, Moon and planet trains) isn't drawn (steps
   6 and 7).
@@ -126,3 +165,7 @@ hidden unless asked for.
 - Hypothetical gears in pale bronze, with a line in the window's label saying what it means
   (step 4a).
 - The named views 400 mm from b1, to fit the gearing (step 4a).
+- k2's axis straight out from k1's, k1 26.0 mm from e: the only arrangement in which k2, 1.1 mm
+  from k1 [F2006], still meshes e6; it leaves e5 ~ k1 0.40 mm and k2 ~ e6 0.20 mm loose
+  (owner, 2026-12-06).
+- k1 on e3's first spoke; k1 and k2 solid discs; the pin points back towards e at apogee (step 4b).

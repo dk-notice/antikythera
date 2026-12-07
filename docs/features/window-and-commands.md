@@ -7,7 +7,8 @@ the date and b1's angle in the bottom left corner. Drag to orbit, scroll or pinc
 Everything it does can also be done without the window, or sent to a running window:
 
 - `--render` draws one frame offscreen and saves it as a PNG;
-- `--readout` prints the moment and every dial's reading;
+- `--readout` prints the moment, every dial's reading, and the angles of the Moon's uneven
+  train (`moon train`: k1, k2, e6, e1, b3);
 - `--layout` writes a flat drawing of one face as an SVG file, the back or, with `--face front`,
   the front ([layout.md](layout.md));
 - `--plates` (and View → Plates in the window) shows the front and back plates, hidden unless

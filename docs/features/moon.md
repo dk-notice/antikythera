@@ -49,7 +49,8 @@ degrees on the mechanism's zodiac. The phase is the Moon's longitude minus the m
 
 ## Files
 
-- `Sources/Mechanism/Moon.swift`, `PinAndSlot.swift`, `Epoch.swift` (`moonLongitude`)
+- `Sources/Mechanism/Moon.swift`, `PinAndSlot.swift`, `Epoch.swift` (`moonLongitude`);
+  `LunarTable.swift` for the gears' angles
 - `Sources/AntikytheraApp/Readout.swift`
 
 ## How it was checked
@@ -75,7 +76,10 @@ degrees on the mechanism's zodiac. The phase is the Moon's longitude minus the m
 
 - The Carman & Di Cocco moon phase (a pin-and-slot in the phase gearing) is a setting in step 6;
   only the 2021 two-gear phase exists now.
-- Nothing is drawn: the Moon pointer and phase sphere come in step 6, k1 and k2 in step 4b.
+- The Moon pointer and phase sphere aren't drawn yet (step 6). The gears behind b1 that make the
+  motion, k1 and k2 with the pin and slot, and e6, e1 and b3, are drawn
+  ([back-gearing-3d.md](back-gearing-3d.md)); b3's turn matches this page's longitude
+  (`LunarTableTests/b3FollowsTheMoonsLongitude`).
 
 ## Decisions
 
