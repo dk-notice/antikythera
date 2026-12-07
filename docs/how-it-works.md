@@ -92,6 +92,9 @@ papers behind them), see [research.md](research.md).
   center that b1 carries the train round; for Mercury and Venus the last gear (the pin gear)
   carries a pin on a disk, and a slotted arm pivoted on the center (the follower) tracks the pin
   and turns the planet's ring. Not the back spirals' followers, which ride in the slot.
+- **Slot gear, output gear:** for Mars, Jupiter and Saturn, the pin gear's pin runs in a radial
+  slot in a slot gear whose axis is a little off the pin gear's; the slot gear turns an equal
+  output gear at the center, whose tube turns the ring.
 - **Crown (contrate) gear:** a gear with its teeth standing up from its face, meshing a gear whose
   axis is square to its own: a1, which turns b1, and q1, which turns the Moon's phase sphere.
 - **Parapegma:** a star calendar inscribed on the plates above and below the front dial.

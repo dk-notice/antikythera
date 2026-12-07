@@ -170,7 +170,6 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 
 ## Known limits
 
-- **Not yet drawn:** Mars's, Jupiter's and Saturn's trains and tubes (step 7e).
 - **Planned for Part 2:** the zodiac's index letters for the Parapegma, the Age of the Moon scale
   on the Sun's ring and the planets' synodic marks [F2021]. **Not planned:** the Earth's dome at
   the center ([ideas.md](../ideas.md)).

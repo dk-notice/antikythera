@@ -84,4 +84,35 @@ import Testing
         let spread = offsets.map { min(abs($0 - offsets[0]), 360 - abs($0 - offsets[0])) }.max()!
         #expect(spread < 1e-6, "the true Sun's pointer wanders \(spread)° from its follower")
     }
+
+    /// Each superior planet's pin gear turns at its period relation relative to the plate: σ / Y
+    /// forwards [F2021-SI §4.3.3], the synodic angle running back as fast (`Planet`); the slot and
+    /// output gears' mean turns are the pin gear's and the reverse.
+    @Test func superiorPinGearsTurnAtThePeriodRelations() {
+        for planet in FrontGearing.superiorPlanets {
+            let t = FrontGearing.superiorTrain(planet), train = Planet.Train.of(planet)
+            #expect(FrontGearing.gear(t.pinGear).turnsOnB1 == Fraction(Int128(train.synodicCycles), Int128(train.years)), "\(planet)")
+            #expect(FrontGearing.gear(t.pinGear).turnsOnB1 == -train.signedSynodicTurnsPerYear)
+            #expect(FrontGearing.gear(t.output).turnsOnB1 == -FrontGearing.gear(t.pinGear).turnsOnB1)
+        }
+    }
+
+    /// Each superior planet's output gear, turned by the slot gear its pin drives, keeps the same
+    /// angle to the planet's ring at every date, with either calibration: a wrong pin direction,
+    /// offset or mirror would make the ring wander by tens of degrees.
+    @Test func superiorOutputPointsWhereTheRingDoes() {
+        for planet in FrontGearing.superiorPlanets {
+            for calibration in [ReconstructionOptions.PlanetCalibration.wholeTooth, .exact] {
+                var options = ReconstructionOptions.standard
+                options.planetCalibration = calibration
+                let output = FrontGearing.superiorTrain(planet).output
+                let offsets = Self.moments.map { moment in
+                    FrontDials.degrees(FrontGearAngles.angle(of: output, at: moment, options: options) * 180 / .pi
+                                       - FrontDials(at: moment, options: options).planets[planet]!)
+                }
+                let spread = offsets.map { min(abs($0 - offsets[0]), 360 - abs($0 - offsets[0])) }.max()!
+                #expect(spread < 1e-6, "\(planet) \(calibration): the ring wanders \(spread)° from its output gear")
+            }
+        }
+    }
 }

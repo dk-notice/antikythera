@@ -146,7 +146,7 @@ D-plate (Fragment D), Spoke D's block, the pillars, and q1 (Fragment C).
 - Calibrating a pin gear by whole teeth re-meshes it on the original; here the pin moves on its
   disk and the gear's teeth stay put.
 - The Circular Plate and the true Sun's gearing are on their own page
-  ([circular-plate.md](circular-plate.md)); Mars's, Jupiter's and Saturn's trains come in step 7e.
+  ([circular-plate.md](circular-plate.md)), and so are Mars's, Jupiter's and Saturn's trains.
 - The 354 ring's lunar-day pointer train is not drawn ([lunar-ring.md](lunar-ring.md)).
 
 ## Decisions

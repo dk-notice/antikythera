@@ -20,6 +20,52 @@ import Testing
         #expect(ahead > 0 && ahead < 90, "52 is \(ahead)° from the true Sun's 56")
     }
 
+    /// The 64 where it meshes the fixed 56, 136° anticlockwise of the true Sun's 56 as measured on
+    /// F2021 Fig. 6a; each slot gear on its spoke, Mars C, Jupiter B, Saturn A, anticlockwise from
+    /// the true Sun seen from the front [F2021-SI p.51]; each pin gear the offset o from it
+    /// [F2021-SI Table S9].
+    @Test func superiorGearsStandOnTheirSpokes() {
+        let p64 = FrontGearLayout.center(of: "64")
+        #expect(abs(p64.distance(to: Self.origin) - 30.25) < 1e-9)
+        let behind = FrontGearAngles.direction(of: FrontGearLayout.center(of: "true sun 56")) - FrontGearAngles.direction(of: p64)
+        #expect(abs(behind - 136) < 1e-9)
+        for (planet, spoke) in [(Planet.Name.mars, 2), (.jupiter, 1), (.saturn, 0)] {
+            let t = FrontGearing.superiorTrain(planet)
+            let slot = FrontGearLayout.center(of: t.slotGear), pinGear = FrontGearLayout.center(of: t.pinGear)
+            #expect(abs(FrontGearAngles.direction(of: slot) - FrontGearLayout.spokeDirection(spoke).truncatingRemainder(dividingBy: 360)) < 1e-9)
+            #expect(abs(slot.distance(to: pinGear) - Planet.Train.of(planet).baseDistance) < 1e-9, "\(planet)")  // [F2021-SI Table S9]
+            #expect(abs(FrontGearAngles.direction(of: PlanePoint(x: pinGear.x - slot.x, y: pinGear.y - slot.y))
+                        - CircularPlateLayout.offsetDirection(planet).truncatingRemainder(dividingBy: 360)) < 1e-9)
+            #expect(FrontGearLayout.center(of: t.third) == FrontGearLayout.center(of: t.second))
+        }
+    }
+
+    /// Each superior planet's pin stays in its slot gear's slot, 0.3 mm short of either end.
+    @Test func superiorPinsStayInTheirSlots() {
+        for planet in FrontGearing.superiorPlanets {
+            let t = FrontGearing.superiorTrain(planet), slot = CircularPlateLayout.slot(planet)
+            for moment in FrontGearLayoutTests.moments {
+                let pin = FrontGearAngles.superiorPin(planet, at: moment)
+                let axis = FrontGearAngles.center(of: t.slotGear, at: moment)
+                let r = pin.distance(to: axis)
+                #expect(r - FrontGearLayout.pinRadius >= slot.lowerBound + 0.3 - 1e-9 && r + FrontGearLayout.pinRadius <= slot.upperBound - 0.3 + 1e-9,
+                        "\(planet)'s pin at \(r) mm, outside the slot")
+                // The slot points at the pin.
+                let slotAngle = FrontGearAngles.angle(of: t.slotGear, at: moment)
+                let toPin = atan2(pin.x - axis.x, pin.y - axis.y)
+                let off = abs(remainder(slotAngle - toPin, 2 * .pi))
+                #expect(off < 1e-9)
+            }
+            // The pin stands inside its gear's root circle.
+            #expect(Planet.Train.of(planet).pinDistance <= FrontGearing.gear(t.pinGear).spec.rootRadius, "\(planet)")
+            // The slot stays inside the slot gear's teeth, clear of its stud or hub.
+            let spec = FrontGearing.gear(t.slotGear).spec
+            #expect(slot.upperBound < spec.rootRadius, "\(planet)")
+            let center = CircularPlateLayout.pinGearIsOnHub(planet) ? FrontGearLayout.arborRadius : CircularPlateLayout.studHubRadius(planet)
+            #expect(slot.lowerBound > center, "\(planet)")
+        }
+    }
+
     /// In front of the plate: a gap, the gear layer, then the sub-plate against the Front Plate's
     /// back face. Behind it: five layers in the 9.7 mm from the Strap [F2021-SI §6.2.2], at least
     /// 0.15 mm apart.
@@ -59,10 +105,14 @@ import Testing
         var parts: [Part] = FrontGearing.gears.filter(\.group.isOnCircularPlate).map { gear in
             let c = FrontGearLayout.center(of: gear.spec.label)
             return Part(name: gear.spec.label, footprint: .circle(c, gear.spec.tipRadius),
-                        depth: layerSpan(layout.frontLayerMiddle, gear.spec.thickness), isCentral: c == origin)
+                        depth: layerSpan(FrontGearLayout.middle(ofGear: gear.spec.label), gear.spec.thickness), isCentral: c == origin)
         }
         parts += layout.arbors.map {
-            Part(name: "arbor \($0.name)", footprint: .circle($0.position, FrontGearLayout.arborRadius), depth: $0.span)
+            Part(name: "arbor \($0.name)", footprint: .circle($0.position, layout.radius(of: $0)), depth: $0.span)
+        }
+        for planet in FrontGearing.superiorPlanets {
+            let pin = FrontGearAngles.superiorPin(planet, at: moment).turned(-b1)
+            parts.append(Part(name: "pin \(planet)", footprint: .circle(pin, FrontGearLayout.pinRadius), depth: layout.pinSpan(planet)))
         }
         parts.append(Part(name: "sub-plate", footprint: .circle(origin, layout.subPlateRadius), depth: layout.subPlateSpan, isCentral: true))
         let crank = layerSpan(layout.layerMiddle(layout.crankLayer), layout.crankThickness)
@@ -76,7 +126,7 @@ import Testing
                           depth: followerDepth))
         parts.append(Part(name: "follower hub", footprint: .circle(origin, follower.hubRadius), depth: followerDepth, isCentral: true))
         let top = FrontLayout.plateMiddle
-        for tube in [CircularPlateLayout.Tube.trueSun, .date] {
+        for tube in CircularPlateLayout.Tube.allCases {
             parts.append(Part(name: "tube \(tube)", footprint: .circle(origin, layout.tubeRadius(tube)),
                               depth: layout.tubeStart(tube)...top, isCentral: true))
         }
@@ -106,17 +156,40 @@ import Testing
     static func touchOnPurpose(_ a: Part, _ b: Part) -> Bool {
         let names = Set([a.name, b.name])
         if FrontGearing.meshes.contains(where: { names == [$0.driver, $0.driven] }) { return true }
-        let pairs: [Set<String>] = [["52", "arbor 52"], ["true sun 56", "arbor true sun 56"], ["crank", "arbor true sun 56"],
+        let pairs: [Set<String>] = [["52", "arbor 52"], ["64", "arbor 64"], ["true sun 56", "arbor true sun 56"], ["crank", "arbor true sun 56"],
                                     ["crank", "pin"], ["pin", "follower"], ["follower", "follower hub"], ["follower", "tube trueSun"],
                                     ["follower hub", "tube trueSun"], ["fixed 56", "sub-plate"], ["pillar long 1", "tenon long 1"],
                                     ["pillar long 2", "tenon long 2"], ["pillar long 3", "tenon long 3"], ["pillar long 4", "tenon long 4"]]
         if pairs.contains(names) { return true }
+        if superiorTouchOnPurpose(names) { return true }
         if a.name.hasPrefix("tube") && b.name.hasPrefix("tube") { return true }
         for (part, other) in [(a, b), (b, a)] where part.isCentral && other.name.hasPrefix("tube") {
             if case .circle(_, let r) = other.footprint {
                 let bore = part.name == "fixed 56" || part.name == "sub-plate" ? CircularPlateLayout.boreRadius : FrontGearLayout.tubeRadius(.venus)
-                if part.name == "follower hub" ? r <= CircularPlateLayout.tubeRadius(.trueSun) : r < bore { return true }
+                // An output gear sits on its own tube; the tubes inside it pass through its bore.
+                let outputTube: [String: CircularPlateLayout.Tube] = [FrontGearing.superiorTrain(.mars).output: .mars,
+                                                                      FrontGearing.superiorTrain(.jupiter).output: .jupiter,
+                                                                      FrontGearing.superiorTrain(.saturn).output: .saturn]
+                if let own = outputTube[part.name] {
+                    if r <= CircularPlateLayout.tubeRadius(own) { return true }
+                } else if part.name == "follower hub" ? r <= CircularPlateLayout.tubeRadius(.trueSun) : r < bore { return true }
             }
+        }
+        return false
+    }
+
+    /// A superior planet's gears on their arbors, studs and hub; the pin on its gear and in the
+    /// slot; the output gear on its tube.
+    static func superiorTouchOnPurpose(_ names: Set<String>) -> Bool {
+        for planet in FrontGearing.superiorPlanets {
+            let t = FrontGearing.superiorTrain(planet)
+            let (onHub, onStud) = CircularPlateLayout.pinGearIsOnHub(planet) ? (t.pinGear, t.slotGear) : (t.slotGear, t.pinGear)
+            let pairs: [Set<String>] = [[t.third, "arbor \(t.second)"], [t.idler, "arbor \(t.idler)"],
+                                        [onHub, "arbor \(planet) hub"], [onStud, "arbor \(planet) stud"],
+                                        ["arbor \(planet) hub", "arbor \(planet) stud"],
+                                        ["pin \(planet)", t.pinGear], ["pin \(planet)", t.slotGear],
+                                        [t.output, "tube \(planet)"]]
+            if pairs.contains(names) { return true }
         }
         return false
     }
