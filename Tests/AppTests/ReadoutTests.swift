@@ -43,6 +43,8 @@ import Mechanism
         #expect(line("pointer reset", in: saros) == "pointer reset: manual, last reset -0204-08-25 12:00:00 UT")
         #expect(line("saros", in: saros) == "saros: cell 223 of 223, 1.0000 through; reset needed, stopped at the outer end of the slot")
         #expect(line("metonic", in: saros)?.contains("reset needed") == false)
+        #expect(line("saros glyph", in: saros) == "saros glyph: none until the pointer is reset")
+        #expect(line("next saros glyph", in: saros) == "next saros glyph: none until the pointer is reset")
         let both = Readout.text(at: try #require(CalendarDate("-185-09-01")).moment, options: options)
         #expect(line("metonic", in: both) == "metonic: year 19, month XII Apellaios; cell 235 of 235, 1.0000 through; reset needed, stopped at the outer end of the slot")
         let before = Readout.text(at: try #require(CalendarDate("-210-01-01")).moment, options: options)

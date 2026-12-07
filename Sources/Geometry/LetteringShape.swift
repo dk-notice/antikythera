@@ -10,6 +10,10 @@ import Mechanism
 public enum LetteringShape {
     /// Helvetica has the Greek capitals, and a plain, even stroke like an inscription's.
     static let fontName = "Helvetica"
+    /// The bar over a barred line: its stroke and the height of its middle, as fractions of the
+    /// capitals' height, so it sits just clear of their tops (at 0.5).
+    static let barWidth = 0.12   // chosen: not published (step 5c)
+    static let barHeight = 0.82  // chosen: not published (step 5c)
     /// Curves are cut into straight pieces at most this long.
     static let maxCurveStep = 0.05  // millimeters; chosen (step 5c)
 
@@ -20,7 +24,7 @@ public enum LetteringShape {
                 mesh.append(Extrusion.mesh(of: outline, thickness: depth))
             }
             if line.barred, let bar = bar(over: line) {
-                mesh.append(EngravingShape.mesh(lines: [bar], width: line.height * 0.12, depth: depth))
+                mesh.append(EngravingShape.mesh(lines: [bar], width: line.height * barWidth, depth: depth))
             }
         }
         return mesh
@@ -36,7 +40,7 @@ public enum LetteringShape {
     static func bar(over line: Lettering) -> [PlanePoint]? {
         let points = letterLoops(line.text, height: line.height).flatMap { $0 }
         guard let left = points.map(\.x).min(), let right = points.map(\.x).max() else { return nil }
-        let y = line.height * 0.82  // above the capitals' middle, clear of their tops
+        let y = line.height * barHeight
         return [place(SIMD2(left, y), on: line), place(SIMD2(right, y), on: line)]
     }
 
@@ -126,19 +130,21 @@ public enum LetteringShape {
             .movedSeenFromBack(p.x, clockwiseFromTwelve: line.upDegrees + 90)
     }
 
-    /// Loops sorted into outlines: a loop inside an even number of others is an outer boundary,
+    /// Loops sorted into outlines: a loop inside an even number of others (most of its points
+    /// inside each, so a point lying on another loop's edge can't miscount) is an outer boundary,
     /// inside an odd number a hole in the smallest outer boundary around it (the counter of Α or
     /// Θ). Each outer boundary runs counterclockwise and each hole clockwise, so the material is
     /// on the left (`Outline`), whatever way the font and the mirroring to the plate left them.
     static func outlines(from planeLoops: [[PlanePoint]]) -> [Outline] {
         let loops = planeLoops.map { $0.map { SIMD2($0.x, $0.y) } }
-        let depth = loops.indices.map { i in
-            loops.indices.filter { $0 != i && contains(loops[$0], loops[i][0]) }.count
+        func inside(_ i: Int, _ j: Int) -> Bool {
+            loops[i].filter { contains(loops[j], $0) }.count * 2 > loops[i].count
         }
+        let depth = loops.indices.map { i in loops.indices.filter { $0 != i && inside(i, $0) }.count }
         let outers = loops.indices.filter { depth[$0].isMultiple(of: 2) }
         var holes = [Int: [[SIMD2<Double>]]]()
         for i in loops.indices where !depth[i].isMultiple(of: 2) {
-            let around = outers.filter { contains(loops[$0], loops[i][0]) }
+            let around = outers.filter { inside(i, $0) }
             guard let owner = around.min(by: { abs(area(loops[$0])) < abs(area(loops[$1])) }) else { continue }
             holes[owner, default: []].append(area(loops[i]) > 0 ? loops[i].reversed() : loops[i])
         }

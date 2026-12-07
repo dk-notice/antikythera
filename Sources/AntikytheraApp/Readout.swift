@@ -25,8 +25,8 @@ enum Readout {
             pointer reset: \(pointerReset(options.pointerReset))
             metonic: year \(month.year), month \(month); \(cell(dials.metonicCell, of: 235))\(stopped(dials.metonicStop))
             saros: \(cell(dials.sarosCell, of: 223))\(stopped(dials.sarosStop))
-            saros glyph: \(currentGlyph(dials.sarosCellNumber, at: moment))
-            next saros glyph: \(nextGlyph(after: dials.sarosCellNumber, at: moment))
+            saros glyph: \(dials.sarosStop == nil ? currentGlyph(dials.sarosCellNumber, at: moment) : stoppedGlyph)
+            next saros glyph: \(dials.sarosStop == nil ? nextGlyph(after: dials.sarosCellNumber, at: moment) : stoppedGlyph)
             callippic: period \(dials.callippicPeriod) of 4 (19 years each); \(turns(dials.callippicTurns)) of a turn from straight down (hypothetical)
             games: year \(dials.gamesYear), \(dials.gamesFestivals.joined(separator: " and ")); \(turns(dials.olympiadTurns)) of a turn from straight down
             exeligmos: sector \(dials.exeligmosSector) of 3, add \(dials.exeligmosHours) hours; \(turns(dials.exeligmosTurns)) of a turn from zero
@@ -50,6 +50,10 @@ enum Readout {
         case .innerEnd: "; reset needed, stopped at the inner end of the slot"
         }
     }
+
+    /// A stopped Saros pointer shows no month of the sky: which cycle its cell belongs to is lost
+    /// until it is reset, so no glyph dates are given.
+    static let stoppedGlyph = "none until the pointer is reset"
 
     /// The glyph in the pointer's cell, with the dates it predicts in this Saros cycle, or "none".
     static func currentGlyph(_ cell: Int, at moment: Moment) -> String {
