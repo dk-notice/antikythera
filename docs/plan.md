@@ -209,15 +209,23 @@ now.
 
 #### 6c — The 354-day lunar ring
 
-The calendar ring as Budiselic et al. read it [BTDR2020], a switch beside the 2021 ring: 354 holes
-and 354 day marks in twelve months alternating 30 and 29 days, with the Egyptian month names;
-read by BTDR2020's hypothetical lunar-day pointer, geared from b1 (20, 95, 14, 96, 52, 52 teeth) to
-turn once in twelve Metonic months, while the Date pointer then reads only the zodiac. The ring is
-moved back a hole every 76 years (the Callippic correction) and by a month at each intercalation.
-Owner asked (2026-12-06) for the day marks to follow the hole setting; this is that. To settle in
-the proposal: which month the ring shows (the rule for naming lunar months and when a month is
-repeated), when a month begins (mean new moon, or last visibility as the Egyptian lunar month
-did), and automatic and manual setting, as for the 365 ring.
+The calendar ring as Budiselic et al. read it [BTDR2020], a switch beside the 2021 ring
+(`--calendar-ring 365|354`, 365 by default): 354 holes and 354 day marks in twelve months
+alternating 30 and 29 days, with the Egyptian month names; read by BTDR2020's hypothetical
+lunar-day pointer, geared from b1 (20, 95, 14, 96, 52, 52 teeth) to turn once in twelve of the
+mechanism's months, while the Date pointer then reads only the zodiac. The pointer's six gears are
+drawn in step 7 with the rest of the front gearing. Owner asked (2026-12-06) for the day marks to
+follow the hole setting; this is that. Agreed with the proposal (owner, 2026-12-06):
+- A month begins at the mechanism's mean new moon, as the Egyptian lunar month began at the Moon's
+  morning invisibility [G2024].
+- Each lunar month takes the name of the Egyptian civil month it begins in; one beginning in the
+  five added days takes Thoth's (chosen). When two begin in the same civil month the name repeats:
+  the ring is turned forward a month (29 and 30 holes in turn), as in Papyrus Carlsberg 9's scheme
+  of 309 months in 25 civil years.
+- No one-hole step every 76 years: BTDR2020 add it because a train counting 6,940 days in 19
+  years runs slow, but b1 turns once in 365¼ days, so the mechanism's month already is Callippus's.
+- The ring is set automatically, or by hand with the leap-step setting (`--leap-step manual`),
+  as the 365 ring is.
 
 ### 7 — Front: planets
 
