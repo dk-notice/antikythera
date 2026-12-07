@@ -11,8 +11,9 @@ import simd
 /// Mechanism (`FrontGearLayout`, `FrontGearAngles`); this only draws them. The mean Sun's and the
 /// nodes' tubes reach on to the pointers, so `FrontDial` draws them.
 ///
-/// Hypothetical parts are pale bronze (CLAUDE.md, "Code style for this project"); r1, Fragment D's
-/// gear, and the pillars and Strap, whose evidence survives, are bronze. The Dragon Hand's train
+/// Hypothetical parts are pale bronze (CLAUDE.md, "Code style for this project"), the Strap too:
+/// none survives, it is inferred from the short pillars' shoulders [F2021-SI §6.2.2]. r1 and its
+/// disk and plate (Fragment D), Spoke D's block and the pillars survive and are bronze. The Dragon Hand's train
 /// is drawn only when the hand is fitted.
 @MainActor
 struct FrontGearTrains {
@@ -88,7 +89,7 @@ struct FrontGearTrains {
         let halfWidth = FrontLayout.strapWidth / 2, halfLength = FrontLayout.strapLength / 2
         strap = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -halfWidth, maxX: halfWidth, minY: -halfLength, maxY: halfLength,
                                                                thickness: FrontLayout.strapThickness, holeRadius: FrontGearLayout.strapHole)),
-                     z: FrontGearLayout.strapMiddle, material: .bronze)
+                     z: FrontGearLayout.strapMiddle, material: .paleBronze)
         let span = FrontGearLayout.dPlateSpan
         // Fragment D's plate: bronze.
         dPlate = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -halfWidth, maxX: halfWidth, minY: span.lowerBound, maxY: span.upperBound,
