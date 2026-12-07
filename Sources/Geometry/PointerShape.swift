@@ -1,7 +1,7 @@
 import Foundation
 import Mechanism
 
-/// The back dials' pointers, in their own frame: lying in x, y, pointing along +y (12 o'clock
+/// The dials' pointers, in their own frame: lying in x, y, pointing along +y (12 o'clock
 /// unturned, seen from the front), centered on z = 0 front to back, +z towards the front.
 public enum PointerShape {
     /// A spiral pointer: a bar ending at the origin, where its follower pin stands and pokes
@@ -21,6 +21,17 @@ public enum PointerShape {
         var mesh = bar(from: -tail, to: size.length, width: size.width, thickness: size.thickness)
         mesh.append(Extrusion.mesh(of: Outline(outer: Outline.circle(radius: hubRadius, maxStep: GearShape.maxArcStep * 4)),
                                    thickness: size.thickness))
+        return mesh
+    }
+
+    /// A front pointer (`FrontDialLayout.Pointer`): a bar out from the center, pointed at its tip;
+    /// with a round hub at the center if `hubRadius` is given.
+    public static func frontMesh(_ pointer: FrontDialLayout.Pointer, hubRadius: Double? = nil) -> Mesh {
+        var mesh = bar(from: pointer.from, to: pointer.to, width: pointer.width, thickness: pointer.thickness)
+        if let hubRadius {
+            mesh.append(Extrusion.mesh(of: Outline(outer: Outline.circle(radius: hubRadius, maxStep: GearShape.maxArcStep * 4)),
+                                       thickness: pointer.thickness))
+        }
         return mesh
     }
 
