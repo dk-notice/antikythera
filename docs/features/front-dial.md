@@ -153,8 +153,9 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 
 ## Known limits
 
-- **Not yet drawn** (step 7): the planets' rings, the Dragon Hand, the Circular Plate and the
-  true Sun's gears behind the dial. Until then the Date disc fills the display inside the
+- **Not yet drawn:** the planets' rings and the Dragon Hand (step 7b; their directions are
+  computed, [planets.md](planets.md)), the Circular Plate and the true Sun's gears behind the
+  dial (step 7c). Until then the Date disc fills the display inside the
   Sun's ring.
 - **Not drawn, and not planned:** the zodiac's index letters for the Parapegma, the Age of the
   Moon scale and eclipse-limit triangles on the Sun's ring [F2021], and the Earth's dome at the

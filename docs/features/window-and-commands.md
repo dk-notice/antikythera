@@ -9,7 +9,8 @@ Everything it does can also be done without the window, or sent to a running win
 - `--render` draws one frame offscreen and saves it as a PNG;
 - `--readout` prints the moment, every dial's reading (with the Saros cell's eclipse glyph and the
   next one, and which pointer reset is in use), the mean and true Sun, the Egyptian date on the
-  calendar ring, the Moon and its phase, and the angles of the Moon's uneven train (`moon train`: k1, k2, e6, e1, b3);
+  calendar ring, the Moon and its phase, the angles of the Moon's uneven train (`moon train`: k1, k2, e6, e1, b3),
+  the five planets and the Dragon Hand;
 - `--glyphs` lists every eclipse glyph on the Saros dial with the dates it predicts
   ([eclipse-glyphs.md](eclipse-glyphs.md));
 - `--layout` writes a flat drawing of one face as an SVG file, the back or, with `--face front`,
@@ -28,6 +29,9 @@ Everything it does can also be done without the window, or sent to a running win
   354-day lunar ring with its lunar-day pointer ([lunar-ring.md](lunar-ring.md));
 - `--moon-phase differential|carman-di-cocco` (with `--sun-distance <n>`) picks what turns the
   Moon's phase sphere ([moon.md](moon.md));
+- `--planet-calibration whole-tooth|exact` and `--dragon-hand on|off` pick how the planets were set
+  at the epoch and whether the Dragon Hand is fitted; the window and `--readout` only until step 7b
+  draws them ([planets.md](planets.md));
 - `--control` makes the window listen for commands on a local socket, which
   `scripts/control.sh` sends.
 
@@ -37,7 +41,7 @@ Everything it does can also be done without the window, or sent to a running win
 .build/release/Antikythera                                   # the window, now, from the front
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
 .build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--plates front,back|none] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--size 1920x1080]
-.build/release/Antikythera --readout --date -204-05-12
+.build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off]
 .build/release/Antikythera --glyphs --date -204-05-12
 .build/release/Antikythera --layout back.svg --date -204-08-25
 .build/release/Antikythera --layout front.svg --face front --date -204-05-12
@@ -60,16 +64,18 @@ scripts/control.sh leap-step manual          # the calendar ring's leap step: au
 scripts/control.sh step-ring                 # under manual, set the calendar ring right now
 scripts/control.sh moon-phase carman-di-cocco 19   # the phase gearing: differential, or carman-di-cocco [<sun distance>]
 scripts/control.sh calendar-ring 354         # the calendar ring: 365 (2021) or 354 (lunar)
+scripts/control.sh planet-calibration exact  # the planets' pin gears: whole-tooth or exact
+scripts/control.sh dragon-hand on            # the Dragon Hand: on or off
 ```
 
 Each prints the window's reply (one line, `date -0204-08-11 20:51:00`; one per reading for `readout`; the reset commands' replies are in [pointer-reset.md](pointer-reset.md), the leap step's in
-[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md)), or a
+[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md)), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render`, `--view` with
 `--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
-`--leap-step`, `--moon-phase` or `--calendar-ring` with `--glyphs` or `--layout`, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
+`--leap-step`, `--moon-phase` or `--calendar-ring` with `--glyphs` or `--layout`, `--planet-calibration` or `--dragon-hand` with `--render`, `--glyphs` or `--layout`, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
 `--moon-phase carman-di-cocco`) and unknown commands are refused rather than ignored: a bad option prints the usage
 and exits 2, a failed `--render` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
 says otherwise (1 to 16384 a side). Without `--date` the window opens at the moment it was

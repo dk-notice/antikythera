@@ -32,4 +32,5 @@ For the terms and how the code is laid out, see [how-it-works.md](../how-it-work
 | [Eclipse glyphs](eclipse-glyphs.md) | The Saros dial's glyphs from the Eclipse Year Model, their index letters and dates; `--glyphs`; NASA's eclipse canon |
 | [The front dial in 3D](front-dial.md) | The Dial Plate with the zodiac, the calendar ring in its sink with its holes and peg, the Greek names, the Date ring and pointer, the true Sun's ring, pointer and golden sphere, the Moon pointer and phase sphere; the front plate shown by default |
 | [The Moon](moon.md) | The pin-and-slot's lunar anomaly, the Moon's longitude and its phase, the 2021 differential or Carman & Di Cocco's (`--moon-phase`); the Moon against JPL Horizons |
+| [The planets and the Dragon Hand](planets.md) | The 2021 trains for Mercury, Venus, Mars, Jupiter and Saturn, their synodic angles and ring directions, calibrated at the epoch to JPL's sky (`--planet-calibration`); the optional Dragon Hand (`--dragon-hand`); the planets against JPL Horizons |
 | [Window, render and commands](window-and-commands.md) | The window, `--render`, `--readout`, the control channel, the studio-lit bronze |

@@ -14,8 +14,8 @@ This is the first of the **reconstruction options**: one value holding every cho
 reconstruction a user can switch (`ReconstructionOptions`), passed into Mechanism with the moment.
 Step 6a added the calendar ring's leap step ([sun-and-calendar.md](sun-and-calendar.md)) and the
 Moon phase gearing ([moon.md](moon.md)), step 6c the calendar ring, 365 or 354
-([lunar-ring.md](lunar-ring.md)); later steps add theirs (the Dragon Hand, the planets'
-calibration…).
+([lunar-ring.md](lunar-ring.md)), step 7a the planets' calibration and the Dragon Hand
+([planets.md](planets.md)).
 
 ## How to use it
 
