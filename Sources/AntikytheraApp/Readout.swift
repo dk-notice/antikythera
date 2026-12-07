@@ -60,7 +60,7 @@ enum Readout {
     static func glyphs(at moment: Moment) -> String {
         let cycle = EclipseGlyphs.cycle(at: moment)
         let first = CalendarDate(EclipseGlyphs.fullMoon(inCell: 1, cycle: cycle))
-        let header = "saros cycle \(cycle) from the epoch's (cell 1's full moon \(first) UT, \(first.historicalYear)): "
+        let header = "saros cycle \(cycle) (0 starts at the epoch); cell 1's full moon \(first) UT, \(first.historicalYear); "
             + "\(EclipseGlyphs.all.count) glyphs, Σ lunar at full moon, Η solar at new moon"
         return ([header] + EclipseGlyphs.all.map { glyphLine($0, cycle: cycle) }).joined(separator: "\n")
     }

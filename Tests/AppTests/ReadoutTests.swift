@@ -57,7 +57,7 @@ import Mechanism
     @Test func glyphsListsEveryGlyphWithItsDates() throws {
         let lines = Readout.glyphs(at: try #require(CalendarDate("-194-05-21")).moment).split(separator: "\n")
         #expect(lines.count == 52)
-        #expect(lines[0].hasPrefix("saros cycle 0 from the epoch's (cell 1's full moon -0204-05-12 13:21:00 UT, 205 BC)"))
+        #expect(lines[0].hasPrefix("saros cycle 0 (0 starts at the epoch); cell 1's full moon -0204-05-12 13:21:00 UT, 205 BC; 51 glyphs"))
         #expect(lines.contains { $0.hasPrefix("Σ Η Ζ2 in cell 125: full moon -0194-05-2") })
     }
 

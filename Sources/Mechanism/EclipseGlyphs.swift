@@ -20,19 +20,19 @@
 /// they predict depends on which cycle the pointer is in (`fullMoon(inCell:cycle:)`).
 public enum EclipseGlyphs {
     /// One month: 38 eclipse-year units [F2014].
-    public static let unitsPerMonth = 38  // [F2014]
+    public static let unitsPerMonth = 38  // [F2014; F2014-SI Fig. S10]
     /// One eclipse year: 446 units, so 223 months are 19 eclipse years [F2014].
-    public static let unitsPerEclipseYear = 446  // [F2014]
+    public static let unitsPerEclipseYear = 446  // [F2014; F2014-SI Fig. S10]
     /// Where the full and new moons fall in a month, in units from its first crescent [F2014].
-    public static let fullMoonInMonth = 17  // [F2014]
-    public static let newMoonInMonth = 36  // [F2014]
+    public static let fullMoonInMonth = 17  // [F2014; F2014-SI Fig. S10]
+    public static let newMoonInMonth = 36  // [F2014; F2014-SI Fig. S10]
     /// The node points, in units from the start of the eclipse year [F2014; F2014-SI Table S2].
-    public static let descendingNode = 66  // [F2014]
-    public static let ascendingNode = 289  // [F2014]: 66 + 223
+    public static let descendingNode = 66  // [F2014; F2014-SI Table S2, Fig. S10]
+    public static let ascendingNode = 289  // [F2014; F2014-SI Table S2, Fig. S10]: 66 + 223
     /// How close to a node a full or new moon must be for a glyph, in units [F2014].
-    public static let lunarLimit = 20  // [F2014]
-    public static let solarLimitNorth = 20  // [F2014]
-    public static let solarLimitSouth = 7  // [F2014]
+    public static let lunarLimit = 20  // [F2014; F2014-SI Fig. S10]
+    public static let solarLimitNorth = 20  // [F2014; F2014-SI Fig. S10]
+    public static let solarLimitSouth = 7  // [F2014; F2014-SI Fig. S10]
 
     public struct Glyph: Sendable, Equatable, CustomStringConvertible {
         /// The Saros cell, numbered from 1 as on the dial.
@@ -60,7 +60,7 @@ public enum EclipseGlyphs {
     /// once with subscript 1 and once with 2 [F2014]. The last three glyphs come after Ω2; none of
     /// them survives, and F2014's reconstruction numbers them 2, 3 and 4 [F2014-SI Fig. S10].
     static func indexLetter(_ k: Int) -> String {
-        k < 2 * alphabet.count ? "\(alphabet[k % alphabet.count])\(k / alphabet.count + 1)" : "\(k - 46)"
+        k < 2 * alphabet.count ? "\(alphabet[k % alphabet.count])\(k / alphabet.count + 1)" : "\(k - 2 * alphabet.count + 2)"
     }
 
     /// Where `units` (from the eclipse year's start) is against `node`: negative before it,

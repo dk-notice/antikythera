@@ -34,6 +34,7 @@ import Testing
     }
 
     @Test func theCanonCoversTheFirstSarosCycle() {
+        #expect(!Self.eclipses.isEmpty, "Data/nasa-eclipses.csv missing or unreadable: run scripts/fetch-eclipses.py")
         let first = EclipseGlyphs.fullMoon(inCell: 1, cycle: 0), last = EclipseGlyphs.newMoon(inCell: 223, cycle: 0)
         #expect(Self.eclipses.contains { $0.isLunar && $0.moment < first })
         #expect(Self.eclipses.contains { !$0.isLunar && last < $0.moment })
