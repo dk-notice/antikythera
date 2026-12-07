@@ -152,8 +152,9 @@ For step 3 (layout), not checkable before then:
   dividers are tilted about 8° (a month) [F2008], which step 3 places, moving the change of year
   by about a month. The Callippic quarters likewise.
 - No day within the month: the skipped days of the 29-day months are a parked idea.
-- The surviving months fit other intercalation patterns too (year 5 for 6, 13 for 14, 16 or 18
-  for 17); 1, 3, 6, 9, 11, 14, 17 is J2020's evenly spread cycle, which the test pins.
+- The surviving months fit other intercalation patterns too: every intercalary year but 11 could
+  move by a year (5 for 6, 10 for 9, 13 for 14, 2 for 1 or 3, 16 or 18 for 17); 1, 3, 6, 9, 11,
+  14, 17 is J2020's evenly spread cycle, which `nineteenYearsHold235MonthsWithIVRepeated` pins.
 - No drawing: step 4 (gears) and step 5 (dials).
 
 ## Decisions

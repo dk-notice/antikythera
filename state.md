@@ -119,7 +119,7 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Every arbor's rate comes from its tooth counts in `BackGearing`, and every dial reading from
   its arbor's turns plus its `Epoch` starting reading (`BackGearingTests`, `EpochTests`): a dial
   never gets a rate of its own. The Moon too: mean motion from e2, anomaly from e3 − e2
-  (`MoonTests`).
+  (`MoonTests`, `BackGearingTests`).
 - Published numbers for one gear go in `GearSpec`; the pin-and-slot's two dimensions, which
   belong to a pair of gears, are in `PinAndSlot`.
 

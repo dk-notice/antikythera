@@ -16,7 +16,7 @@ lunar anomaly: 0.808672 of a turn since apogee
 ```
 
 *Two days after the conjunction that began Metonic year 1: a thin crescent, the Moon running
-ahead of its mean place as it nears perigee.*
+ahead of its mean place, past perigee and heading for apogee.*
 
 ## How to use it
 
@@ -80,7 +80,8 @@ degrees on the mechanism's zodiac. The phase is the Moon's longitude minus the m
 ## Decisions
 
 - The pin-and-slot's geometry is F2006's CT estimate, axes 1.1 mm apart and pin 9.6 mm out, not
-  one of Hipparchos's two anomaly values (4.5° or 5.9° here) (owner, 2026-12-06).
+  one of the
+  two swings Hipparchos's anomaly values would need here (5.9° or 4.5° [F2006]) (owner, 2026-12-06).
 - The Moon starts opposite the mean Sun at FM1, a full moon at apogee: not published, derived from
   the epoch (owner, 2026-12-06).
 - The phase is the 2021 two-gear differential, Moon minus *mean* Sun [F2021-SI §6.2.4]; the
