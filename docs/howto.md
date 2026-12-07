@@ -86,7 +86,7 @@ permission; computer use is the last resort.
    at it. Use dates that make mistakes obvious: the epoch (−204 May 12, first full moon of the
    Saros dial), a known eclipse, a date when the planets are spread apart.
 3. **The live window:** start the app with `--control`, then `scripts/control.sh <command>` sends
-   it commands (`date`, `view`, `camera`, `plates`, `capture <file.png>`, `readout`, `step`, `now`, `run`, `stop`, and one for each setting: all are listed in [Window, render and commands](features/window-and-commands.md); `crank` from step 8c) over a local socket; `capture`
+   it commands (`date`, `view`, `camera`, `plates`, `capture <file.png>`, `readout`, `step`, `now`, `run`, `stop`, and one for each setting: all are listed in [Window, render and commands](features/window-and-commands.md), `crank` among them) over a local socket; `capture`
    draws the window's current scene at its size, so the window's state and look are checked
    without screen access (it leaves out the date label). `camera <yaw> <pitch> <distance>` does
    what dragging and zooming do. Start the window as the app (`open build/Antikythera.app --args
@@ -97,7 +97,7 @@ permission; computer use is the last resort.
    for the next `--control` to replace). A window started with `--control <path>` is reached with
    `scripts/control.sh --socket <path> …`.
 
-What Claude can't check: how the controls feel (dragging the crank, orbiting), and whether the
+What Claude can't check: how the controls feel (dragging the crank knob, orbiting), and whether the
 look is right to the eye. List those for the owner to try by hand.
 
 ## Reading by kind of step

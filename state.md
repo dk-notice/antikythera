@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-07 (step 8b done: the Settings panel; step 8c, the crank, is next)
+Updated: 2026-12-07 (step 8c done: the crank; step 8d, Re-anchor, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,9 +21,9 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–8b are done;
-  step 8 is split into 8a–8d (owner, 2026-12-07): 8c (the crank, a1 drawn) is next, then 8d
-  (Re-anchor): start it with `/next-step`.
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–8c are done;
+  step 8 is split into 8a–8d (owner, 2026-12-07): 8d (Re-anchor) is next, then 8e (every part
+  held): start it with `/next-step`.
 - What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
   round on e3 with the pin in k2's slot; the back plate with its spirals, scales, small dials,
   glyphs and five pointers; the front dial ([front-dial.md](docs/features/front-dial.md)): the
@@ -43,7 +43,9 @@ Keeping it short without losing anything:
   ([window-and-commands.md](docs/features/window-and-commands.md)): Front/Back, a day, month or
   year either way, a typed date (`205 BC May 12 13:21` too), Now, running forwards or backwards
   from an hour to a year a second; keys ←/→, ⇧←/⇧→, space; commands `step`, `now`, `run`,
-  `stop`, `--run`. The bar's Settings button (⌥⌘I, `--settings`) opens a side panel with every
+  `stop`, `--run`. The crank ([crank.md](docs/features/crank.md)): a1 meshing with b1 at 3
+  o'clock, its axle and a hypothetical knob, turned by the bar's knob or `crank <turns>`; the Side
+  view (`view side`). The bar's Settings button (⌥⌘I, `--settings`) opens a side panel with every
   reconstruction option and the plates, each control a command (same page). In `--readout`: every back
   dial, the Moon's train, the glyphs, the Moon's longitude and phase, the mean and true Sun, the Egyptian date,
   the lunar ring's reading, the five planets' longitudes and synodic angles, the Dragon Hand
@@ -61,8 +63,7 @@ Keeping it short without losing anything:
   the Dragon Hand.
 - Step 8e (owner, 2026-12-07) connects the parts now drawn floating, before step 9
   (`docs/plan.md`, 8e).
-- For step 8c: whether the crank turns by an on-screen knob (proposed) or by grabbing the 3D
-  handle; for 8d, what "right" is computed from (`docs/plan.md`, 8c and 8d).
+- For step 8d: what "right" is computed from (`docs/plan.md`, 8d).
 - Every paper the plan uses is in `reference/papers/` (`ASSETS.md`), except CDC2016 (open access,
   read online) and two books, the Almagest and Meeus's *Astronomical Algorithms* [M1998]; none is
   still wanted.
@@ -130,6 +131,10 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
+- Agreed with the step-8c proposal (owner, 2026-12-07): the crank turned by a knob on the
+  control bar; a knob, not a crank handle, on the axle (J2017: cranks unknown in Greco-Roman
+  machines); a Side view; one read-only screenshot of the bar
+  ([crank.md](docs/features/crank.md), Decisions).
 - Agreed with the step-8b proposal (owner, 2026-12-07): the Settings panel a side panel in the
   window, not a separate Settings window; the plates in it too; settings not saved between
   launches (parked in `docs/ideas.md`).
@@ -209,6 +214,9 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Front rings, the zodiac's place, the Date pointer on b1, pillars and plates are in
   `FrontLayout`; b1's angle comes from `MainDrive.turnsAtEpoch`, so the Date pointer stays on the
   mean Sun (`FrontLayoutTests`).
+- The crank's a1 turns only from b1's turns through 223/48 (`Crank`); a change to its size, its
+  place or anything on b1's front near its rim must keep `CrankTests` (clear of everything on
+  b1, below the Circular Plate) and `CrankMeshTests` (teeth in b1's gaps) passing.
 - Each back gear's angle is `BackGearAngles` (its arbor's turns plus a fixed starting angle);
   a change to a gear's teeth, axis or starting angle must keep `BackGearMeshTests` passing (teeth
   never cross). Layer depths are `BackLayout.layerMiddles` (`gearsInDifferentLayersAreApartFrontToBack`).

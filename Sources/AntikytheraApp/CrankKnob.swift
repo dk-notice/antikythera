@@ -58,6 +58,10 @@ struct CrankKnob: View {
     private var drag: some Gesture {
         DragGesture(minimumDistance: 0)
             .onChanged { value in
+                // Near the middle the angle swings wildly between nearby points: a drag through
+                // it waits until it is out again, rather than jump up to half a turn.
+                let offset = hypot(value.location.x - Self.size / 2, value.location.y - Self.size / 2)
+                guard offset > Self.size / 6 else { return }
                 let now = Self.angle(of: value.location)
                 defer { lastAngle = now }
                 guard let last = lastAngle else { return }

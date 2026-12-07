@@ -75,8 +75,10 @@ Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)).
 scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from a terminal
 ```
 
-The bar along the window's bottom picks the face (Front, Back), steps the date a day, a month or a
+The bar along the window's bottom picks the face (Front, Back) or the Side, where the crank comes
+out, steps the date a day, a month or a
 year either way, takes a typed date (`205 BC May 12 13:21` or `-204-05-12T13:21`), jumps to Now,
+turns the crank (drag round its knob: a turn is 78.6 days, `crank <turns>` from a script),
 and runs the mechanism on, forwards or backwards, from an hour to a year a second. Keys: ←/→ a
 day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, scroll or pinch to zoom. View → Plates shows or hides the front and back plates
 and the Circular Plate (all three are shown at first). The bar's Settings button (⌥⌘I) opens a panel with every reconstruction option (the calendar
