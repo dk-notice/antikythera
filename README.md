@@ -17,15 +17,17 @@ outside models or images of the mechanism are included.
 
 **Status:** being built. So far: b1 and every gear behind it, the Moon's pin-and-slot on the
 turning e3 table included, drawn in 3D with their teeth meshing, turning with the date, in a window, from the command line,
-and over a control channel, with the plates shown or hidden; and, worked out from the gearing in
-`--readout` but not yet drawn, every back dial's reading by name (the Metonic calendar's year and
+and over a control channel, with the plates shown or hidden; the back plate with both spirals cut
+through it, every cell line engraved, the three small dials, and the five back pointers, the spiral
+pointers' pins following the slot; and, worked out from the gearing in `--readout`, every back
+dial's reading by name (the Metonic calendar's year and
 month, the Saros cell, the Callippic period, the Games dial's year and festivals, the Exeligmos
 hours, and the Saros cell's eclipse glyph) and the Moon's longitude and phase, with the pin-and-slot's lunar anomaly; and the layout
 of both faces as flat drawings, `--layout`: on the back every arbor, the spirals and small dials
 and the pointers at a date; on the front the dial's rings and zodiac, the pillars and plates, and
 the Date pointer at a date. The plan is in [docs/plan.md](docs/plan.md).
 
-![The back gearing, from the back](Tests/AppTests/References/back-quarter-year.png)
+![The back dials, from the back](Tests/AppTests/References/back-quarter-year.png)
 
 ## Requirements
 

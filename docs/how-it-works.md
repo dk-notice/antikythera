@@ -30,6 +30,10 @@ papers behind them), see [research.md](research.md).
 - **Olympiad (Games dial):** the 4-year cycle of the Panhellenic games; a small dial inside the
   Metonic spiral, turning the other way, naming two festivals for each year (Isthmia and Olympia
   in year 1).
+- **Scale, cell lines, follower:** each back spiral is a slot cut through the plate; the scale
+  is the engraved strip outside it, divided by radial cell lines into month cells. A spiral
+  pointer's follower is the pin at its end that rides in the slot, so the pointer slides through
+  its hub to the turn its reading is in, and back to the inner end when the cycle ends.
 - **Saros:** 223 months, after which eclipses repeat; the lower back spiral (4 turns, 223 cells).
 - **Eclipse glyph:** a small inscription in a Saros cell: Σ if a lunar eclipse is possible at that
   month's full moon, Η if a solar one is possible at its new moon, and an index letter (Α1 … Ω2, then 2, 3, 4)
@@ -71,9 +75,9 @@ papers behind them), see [research.md](research.md).
 | Folder | Holds |
 |---|---|
 | `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch and starting readings (`Epoch`), gear specs (`GearSpec`), b1's motion (`MainDrive`), the back arbors' rates (`BackGearing`) and each back gear's angle (`BackGearAngles`, and `LunarTable` for the Moon's uneven train on the e3/e4 table), the back face's layout (`BackLayout`, `BackDialLayout`), the front face's layout (`FrontLayout`), the back pointers' readings (`BackDials`), the Saros dial's eclipse glyphs (`EclipseGlyphs`) and the Metonic calendar (`MetonicCalendar`), the Moon (`Moon`, `PinAndSlot`) |
-| `Sources/Geometry/` | Meshes: `GearShape` (teeth, spokes, holes, rings), `PlateShape`, `ShaftShape`, and from Lepine `Outline`, `Triangulation`, `Extrusion`, `Mesh` |
+| `Sources/Geometry/` | Meshes: `GearShape` (teeth, spokes, holes, rings), `PlateShape`, `ShaftShape`, the back plate with its slot (`BackPlateShape`), the engraved scales (`BackScalesShape`, `EngravingShape`), the pointers (`PointerShape`), and from Lepine `Outline`, `Triangulation`, `Extrusion`, `Mesh` |
 | `Sources/Renderer/` | Metal: `FrameRenderer`, shaders, materials, the studio light and its `.hdr` image, offscreen images |
-| `Sources/AntikytheraApp/` | The window, the command line (`LaunchOptions`), the commands (`ControlCommand`, run by `Viewer`), the control channel, the camera, the scene and the plates shown (`MechanismScene`, `Plate`), the `--layout` drawings (`LayoutDrawing` for the back, `FrontLayoutDrawing` for the front) |
+| `Sources/AntikytheraApp/` | The window, the command line (`LaunchOptions`), the commands (`ControlCommand`, run by `Viewer`), the control channel, the camera, the scene and the plates shown (`MechanismScene`, `Plate`), the back pointers placed for a moment (`BackDialPointers`), the `--layout` drawings (`LayoutDrawing` for the back, `FrontLayoutDrawing` for the front) |
 | `Tests/<Module>Tests/` | `MechanismTests`, `GeometryTests`, `AppTests` and `ArchitectureTests` (no `RendererTests` yet); `Tests/AppTests/References/` holds the stored frames, `Tests/MechanismTests/Data/` NASA's eclipse canon |
 | `scripts/` | `test.sh` (build and test), `make-app.sh` (`build/Antikythera.app`), `control.sh` (commands to a running window), `check-docs.py` (doc checks), `fetch-eclipses.py` (NASA's eclipse canon, run once), `template.py` (shared template text) |
 | `reference/` | Papers and other material kept on this machine only (ignored by git): `ASSETS.md` |

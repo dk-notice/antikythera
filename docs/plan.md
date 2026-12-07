@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–5a done; step 5b is next.
+**Status:** Part 1 (steps 1–9); steps 0–5b done; step 5c is next.
 
 ## Finished steps
 
@@ -20,6 +20,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 4a | The fixed back gears in 3D: each layer's depth, each gear fixed to its arbor so its teeth mesh, chosen spokes, shafts, hypothetical gears in pale bronze; the plates shown or hidden (`--plates`, `plates`, View → Plates) |
 | 4b | The Moon's uneven train in 3D: k1 and k2 riding on e3 (k2 straight out from k1), the pin in k2's slot, e6, e1 and b3 turning unevenly, b3 matching the Moon's longitude; `moon train` in `--readout` |
 | 5a | Eclipse glyphs by the Eclipse Year Model: every Saros cell's lunar and solar predictions and index letters, F2014's table reproduced; the glyph lines in `--readout` and `--glyphs`; NASA's eclipse canon for 210–149 BC, matched by every glyph of the first cycle but cell 125's, as in F2014 |
+| 5b | The back dials in 3D: the back plate with both spirals cut through it as one slot, every cell line engraved, the three small dials, the five pointers with the spiral pointers' followers riding in the slot and reset automatically; the back plate shown by default |
 
 ## Batch-end checks
 
@@ -137,7 +138,8 @@ turns; the pin stays in its slot through a turn; b3 follows the Moon's longitude
 
 ### 5 — Back dials
 
-Split into 5a and 5b (owner, 2026-12-06): one session each.
+Split into 5a and 5b (owner, 2026-12-06), and 5b again into 5b and 5c (owner, 2026-12-06): one
+session each.
 
 #### 5a — Eclipse glyphs
 
@@ -154,12 +156,20 @@ none [F2014-SI Note S5]; the two synchronizing eclipses. Glyph times
 #### 5b — The dials drawn
 
 The back plate with the Metonic spiral (5 turns, 235 cells) and the Saros spiral (4 turns, 223
-cells), the Callippic, Olympiad and Exeligmos dials, and pointers that follow the spirals; the
-glyphs from 5a shown as marks in their cells (inscriptions in Part 2). The spiral pointers'
-reset at the end of their spirals (5 turns Metonic, 4 Saros): automatic by default, or "reset
-needed" with a control, as on the original (`--pointer-reset auto|manual`); the first field of
-the reconstruction options value. To settle in its proposal: whether the back plate is shown by
-default once it carries the dials.
+cells) cut through it as one slot, their scales' cell lines engraved; the Callippic, Olympiad and
+Exeligmos dials; the five pointers, the spiral pointers' followers in the slot at the turn their
+reading is in, reset to the inner end automatically. The back plate shown by default (owner,
+2026-12-06). Tested: the follower in the slot under the pointer and back on the inner end when a
+cycle ends; the cell lines clear of both slots; the plate the rectangle less the slot.
+
+#### 5c — Glyph marks and the pointer reset
+
+The glyphs from 5a shown as marks in their Saros cells (inscriptions in Part 2). The spiral
+pointers' reset at the end of their spirals: automatic by default, or manual (`--pointer-reset
+auto|manual`): the follower stops at the end of the slot showing "reset needed" until a reset
+control moves it back, as on the original; the first field of the reconstruction options value.
+To settle in its proposal: the moment of the last reset has to be kept (as a field of the options
+value, held by the window) for the follower to know where it is.
 
 ### 6 — Front: Sun and Moon
 

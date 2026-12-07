@@ -237,10 +237,9 @@ exactly, from the same fractions as the back gearing's mean Sun.
 
 - The drawing shows pitch circles, not teeth, and the slot as a band without the scale's
   inscriptions.
-- The outermost turn's cell dividers are drawn outward across the joint where the two spirals meet,
-  so a few cross the other spiral's outer turn.
-- The cell boundaries are radial lines from the pointer's axis; where the real dividers were
-  aimed is not modeled.
+- Near the joint where the two spirals meet, the outermost turns' scales overlap the other
+  spiral's, so their lines cross; each stops 0.3 mm short of the other slot (step 5b,
+  [back-dials-3d.md](back-dials-3d.md)).
 - k1 and k2 aren't in the drawing: they turn with the e3/e4 table (`LunarTable`).
 - With the Strap 11° off the spokes and as wide as the D-plate, one short pillar of each pair
   stands about 1.3° from its spoke, on the spoke's end at the rim, where FJ2012 §2.7.3 suggests

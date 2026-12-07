@@ -7,7 +7,7 @@ and what each back dial reads, by name as its inscriptions give it and by positi
 calendar (year, month and cell), the Saros cell, the Callippic period, the Games dial's year and
 festivals, and the Exeligmos dial's hours; also the mean Sun's longitude and the phase of the
 Moon's anomaly. The starting readings come from the epoch check below. The gears are drawn in
-[back-gearing-3d.md](back-gearing-3d.md); the dials come in step 5.
+[back-gearing-3d.md](back-gearing-3d.md); the dials in [back-dials-3d.md](back-dials-3d.md).
 
 ```
 $ .build/release/Antikythera --readout --date -204-08-25T12:00
@@ -155,7 +155,7 @@ Exeligmos pointer a little clockwise of its blank sector's middle).
 - The surviving months fit other intercalation patterns too: every intercalary year but 11 could
   move by a year (5 for 6, 10 for 9, 13 for 14, 2 for 1 or 3, 16 or 18 for 17); 1, 3, 6, 9, 11,
   14, 17 is J2020's evenly spread cycle, which `nineteenYearsHold235MonthsWithIVRepeated` pins.
-- Every back gear is drawn in 3D, the Moon's uneven train too ([back-gearing-3d.md](back-gearing-3d.md)); the dials come in step 5.
+- Every back gear is drawn in 3D, the Moon's uneven train too ([back-gearing-3d.md](back-gearing-3d.md)); the dials are drawn too ([back-dials-3d.md](back-dials-3d.md)).
 
 ## Decisions
 

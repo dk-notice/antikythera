@@ -10,8 +10,8 @@ import simd
 /// lines) are drawn in pale bronze, so they can be told from the surviving ones (CLAUDE.md, "Code style for this project"); the window's label says so.
 ///
 /// b1 and every gear behind it that turns about a fixed axis (`BackGearAngles`), each on its axis
-/// (`BackLayout`) in its layer's plane; a shaft on every back axis; the back plate and the front
-/// plates, each shown only when asked for. The Moon's uneven train (`LunarTable`): k1 and k2 go
+/// (`BackLayout`) in its layer's plane; a shaft on every back axis; the back plate (shown by default)
+/// and the front plates (only when asked for). The Moon's uneven train (`LunarTable`): k1 and k2 go
 /// round with the e3/e4 table, so their places are worked out for each moment; the pin on k1 and
 /// the short axles k1 and k2 turn on go round with them. The back dials' pointers
 /// (`BackDialPointers`) are drawn with or without the plate; the engraved scales only with it.

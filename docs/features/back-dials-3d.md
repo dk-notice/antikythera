@@ -1,0 +1,145 @@
+# The back dials in 3D
+
+## What it does
+
+Draws the back plate with its dials, and the five back pointers, at any date. The two spirals
+are one continuous slot cut through the plate. Their scales are engraved with a line at every cell boundary:
+236 on the Metonic scale (235 cells) and 224 on the Saros (223 cells). The Games, Exeligmos and Callippic dials have their
+rims and dividers. Each spiral pointer's follower pin rides in the slot, in the turn its reading is
+in. When a cycle ends, the pin goes back from the outer end of the slot to the inner end. The back
+plate is shown by default.
+
+![The back dials at the start of Metonic year 1](../../Tests/AppTests/References/back-quarter-year.png)
+
+*205 BC August 12, 13:21 UT, the stored reference picture, seen from the back: thirteen days
+before Metonic year 1 begins, so the Metonic pointer's pin is near the end of the outermost turn,
+about to go back to the innermost; the Saros pointer at the upper right of its dial; the
+Callippic dial (upper left) pale, as hypothetical.*
+
+## How to use it
+
+```
+.build/release/Antikythera --render back.png --view back --date -204-08-25T12:00
+.build/release/Antikythera --render gears.png --view back --plates none --date -204-08-25T12:00
+```
+
+The first draws the dials at the start of Metonic year 1, when the Metonic, Games and Callippic
+pointers point straight down. The second leaves the plate out to show the gearing; the pointers
+stay on their axes. In the window, View → Plates does the same, and over the control channel
+`plates none` and `plates back`.
+
+## How it works
+
+**The slot.** The two spirals' slots end at one point, arriving there head on (`BackDialLayout`,
+[layout](layout.md)), so they are cut as one hole [IAM2016 p.140: "a single continuous slot for
+both spirals"]. The hole runs in from the Metonic slot's inner end to the meeting point and on
+along the Saros slot to its inner end. Its edges are the slot's half circles moved 0.75 mm out and in, each inner end
+rounded (`BackPlateShape`). The slot is 1.5 mm wide [IAM2016 §1.5 (4)].
+
+**The scales.** The scale runs along the outside of the slot. It fills the strip up to the next
+turn, then goes once round outside the last turn [IAM2016 p.140]. That last strip is taken as
+wide as the others. Each cell line runs from the slot's edge across the strip and points at the
+pointer's axis, even in the half drawn from the other center [ASCE2014 §4]
+(`BackDialLayout.cellDividers`). Near the plate's middle, where the two scales overlap
+[IAM2016 p.140], a line stops 0.3 mm short of the other spiral's slot, and so does the last
+turn's outer edge (`scaleOuterEdge`); a line the other slot left no room for would be left out
+(none is today). The flat `--layout` drawing draws the same lines.
+
+**Engraving.** The renderer has no textures, so each engraved line is a thin dark strip,
+0.25 mm wide, lying 0.05 mm proud of the plate (`EngravingShape`). The Callippic dial's lines
+are pale, like its pointer.
+
+**The spiral pointers.** The surviving Metonic pointer is about 52 × 4.3 × 2.3 mm, with the
+follower pin at its end. The whole pointer slid through its hub so the pin could follow the slot
+[ASCE2014 §2.1]. The Saros pointer is lost and drawn as a copy of the Metonic one. Here each spiral pointer is a bar 4.3 mm wide and 2.3 mm thick. It is 77.25 mm
+long, enough to reach across its hub (5 mm radius) with the pin in the outermost turn. Its tip and pin stand at
+`BackDialLayout.followerPoint`: in the slot, on the line from the axis at the pointer's angle,
+in the turn the reading is in. The reading wraps from the last cell to the first, so the pin
+jumps back to the inner end. This is the automatic pointer reset (the default; the manual reset
+is step 5c). With the pin on an inner turn, the far end of the bar sticks out past the hub.
+
+**The small pointers** turn on their axes: a bar from 3 mm behind the axis to 1 mm short of the
+rim, on a hub of 2 mm radius; 1.6 mm wide and 1 mm thick. No small pointer survives: all
+chosen.
+
+**Depths**, front to back behind the plate's back face (`BackDialPointers`): the engraved lines
+(0.05 mm proud); 0.3 mm behind the face, the small pointers (1 mm); another 0.3 mm, the spiral
+pointers (2.3 mm); then their hubs (1.2 mm), each on a short shaft out from the plate. Each spiral
+pointer's pin, 1.0 mm square in the 1.5 mm slot (chosen), reaches forward to the plate's middle.
+
+**Colors.** Pointers are a darker bronze than the plate (`Material.darkBronze`): the renderer
+casts no shadows, and bronze on bronze showed only as a thin edge. Engraved lines are a dark
+matte brown (`Material.engraving`). Hypothetical parts are pale bronze, and the window's legend
+says "Pale parts: hypothetical, no physical evidence".
+
+## Files
+
+- `Sources/Mechanism/BackDialLayout.swift`: `followerPoint`, `distanceToSlotLine`,
+  `cellDividers`, `scaleOuterEdge`, the pointers' sizes; `BackDials.pointerAngle(on:)`
+- `Sources/Geometry/BackPlateShape.swift`: the plate with its slot
+- `Sources/Geometry/BackScalesShape.swift`, `EngravingShape.swift`: the engraved lines
+- `Sources/Geometry/PointerShape.swift`: the pointers' meshes
+- `Sources/AntikytheraApp/BackDialPointers.swift`: placing the pointers for a moment, the depths
+- `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift`: the plate's parts and its default
+- `Sources/Renderer/Material.swift`: `darkBronze`, `engraving`
+
+## How it was checked
+
+- `BackScaleTests`:
+  - `followerIsInTheSlotUnderThePointer`: for readings across every cell, the pin is on the
+    slot's center line and on the pointer's line, and a turn later it is a pitch further out
+    (within 0.05 mm where the half circle is centered off the axis).
+  - `followerGoesBackToTheInnerTurnWhenTheCycleEnds`: half a day before and after the Metonic
+    and Saros cycles end, the pin moves in by the spiral's turns times its pitch, pointing the
+    same way.
+  - `cellLinesCrossTheScaleClearOfTheSlots`: every line starts at its slot's edge, points at the
+    axis, and keeps 0.75 mm from both slots' center lines along its length.
+  - `cellLinesSpanTheStripBetweenTurns`: more than nine lines in ten span the full strip, and
+    none is longer.
+  - `spiralPointerReachesAcrossItsHub`.
+- `BackPlateShapeTests`: the plate's area is the rectangle less the slot (within 0.2% of the
+  slot's area), and its mesh is closed, with the volume of its area times its thickness.
+- `ReferenceImageTests`: `back-quarter-year` and `front-quarter-year`, re-approved with the back
+  plate shown.
+- `LaunchOptionsTests/onlyTheBackPlateIsShownUnlessListed`;
+  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (the back plate shown at first, hidden
+  and shown again frame for frame).
+- Fault planted: the follower kept on the innermost turn; `BackScaleTests` failed (one-off, step 5b).
+- Pictures looked at: the start of Metonic year 1 (Metonic, Games and Callippic pointers straight
+  down, Saros and Exeligmos nearly parallel); 20 July and 5 September 186 BC, either side of the
+  Metonic cycle's end, with the pin in the outermost turn and then the innermost; 22 February
+  193 BC, Carman's date, with the Metonic pin early in the fourth turn and the Exeligmos pointer
+  in its blank sector; the live window over the control channel, with and without the plate
+  (one-off, step 5b).
+
+## Not checked
+
+- Whether the lines, pointers and colors look right to the eye.
+- No test covers the 0.3 mm clearance from the other slot, the last turn's outer edge, the small
+  dials' engraving, or that the pointers clear each other and the plate front to back; only
+  that every cell line keeps 0.75 mm from both slots' center lines.
+- How the pointers look moving in the window (only still frames were looked at).
+
+## Known limits
+
+- No inscriptions: month names, year numbers, glyphs and the Games dial's names wait for 5c
+  (glyph marks) and Part 2.
+- Near the plate's middle the two scales overlap and their lines cross, as the original's
+  probably did [IAM2016 p.140]; how its maker handled that isn't known.
+- Through the slot you see whatever is behind the plate: gears, or the background.
+- With the back plate shown, the front view has bronze behind the gears until step 6 adds the
+  front plate.
+
+## Decisions
+
+- The back plate is shown by default now that it carries the dials; the front plate stays hidden
+  until step 6 (owner, 2026-12-06).
+- The two slots cut as one continuous hole, since the layout makes their ends meet (step 5b).
+- The scale outside the slot, the last strip as wide as the others [IAM2016 p.140]; lines
+  stopped 0.3 mm short of the other slot where the scales overlap (step 5b).
+- Spiral pointers long enough to reach across the hub from the outermost turn, so they stick out
+  past the hub from inner turns, as a sliding pointer must [ASCE2014 §2.1] (step 5b).
+- Pointers in a darker bronze, engraved lines as dark strips laid on the plate: no shadows or
+  textures in the renderer (step 5b).
+- Step 5b split into 5b (the dials drawn) and 5c (glyph marks, the manual pointer reset)
+  (owner, 2026-12-06).
