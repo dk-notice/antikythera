@@ -237,8 +237,8 @@ exactly, from the same fractions as the back gearing's mean Sun.
 
 ## Known limits
 
-- The drawing shows pitch circles, not teeth, and the slot as a band without the scale's
-  inscriptions.
+- The drawing shows pitch circles, not teeth, and the slot as a band with its cell dividers and
+  glyph letters, without the scale's other inscriptions.
 - Near the joint where the two spirals meet, the outermost turns' scales overlap the other
   spiral's, so their lines cross; each stops 0.3 mm short of the other slot (step 5b,
   [back-dials-3d.md](back-dials-3d.md)).

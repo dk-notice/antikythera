@@ -36,7 +36,7 @@ Everything it does can also be done without the window, or sent to a running win
 ```
 .build/release/Antikythera                                   # the window, now, from the front
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
-.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--plates front,back|none] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--size 1920x1080]
+.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--plates front,back|none] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--size 1920x1080]
 .build/release/Antikythera --readout --date -204-05-12
 .build/release/Antikythera --glyphs --date -204-05-12
 .build/release/Antikythera --layout back.svg --date -204-08-25

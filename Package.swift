@@ -18,7 +18,7 @@ let package = Package(
         .target(name: "Renderer", dependencies: ["Geometry"],
                 resources: [.copy("Resources/studio_small_09_2k.hdr")]),
         .executableTarget(name: "AntikytheraApp", dependencies: ["Mechanism", "Geometry", "Renderer"]),
-        // NASA's eclipse canon (Data/) is read by path, not bundled.
+        // NASA's eclipse canon and JPL's Sun and Moon (Data/) are read by path, not bundled.
         .testTarget(name: "MechanismTests", dependencies: ["Mechanism"], exclude: ["Data"]),
         .testTarget(name: "GeometryTests", dependencies: ["Geometry", "Mechanism"]),
         // The whole app as `--render`, `--readout` and the control channel run it. Stored

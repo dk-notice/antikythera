@@ -11,7 +11,7 @@ in the turn its reading is in. When a cycle ends, the pin goes back from the out
 to the inner end, by itself or, with the manual reset, when you reset it
 ([pointer-reset.md](pointer-reset.md)). The back plate is shown by default.
 
-![The back dials at the start of Metonic year 1](../../Tests/AppTests/References/back-quarter-year.png)
+![The back dials thirteen days before Metonic year 1 begins](../../Tests/AppTests/References/back-quarter-year.png)
 
 *205 BC August 12, 13:21 UT, the stored reference picture, seen from the back, the glyphs as
 small dark letters in the Saros cells: thirteen days

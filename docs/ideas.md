@@ -18,8 +18,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Skipped days on the Metonic dial:** each 29-day month's cell names the day left out, at
   intervals of 64 or 65 days [F2008]; a reading of the day within the month, and the numbers on
   the cells (step 5 or later).
-- **Eclipse glyph times** by the ZigZag Model [F2014], once F2014's supporting information is in
-  hand, tested to about 2.5 h rms.
+- **Eclipse glyph times** by the ZigZag Model [F2014; F2014-SI, in hand], tested to about
+  2.5 h rms.
 
 - **The rest of the 2021 Sun ring and center:** the Age of the Moon scale in days on the true
   Sun's ring, read by the Moon pointer, and the eclipse-limit triangles beside the Sun's pointer
@@ -41,7 +41,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Evidence view:** a switch that colors every part by how well it is attested: survives (the
   30 gears of [F2021-SI Table S8]), forced by the evidence (the authors' "forced by the data":
   Metonic, Saros and lunar-anomaly gearing), or hypothetical (planet trains, Dragon Hand,
-  Callippic gearing) [F2021-SI p.3]. Shows at a glance how much of the machine is reconstruction
+  Callippic gearing) [F2021-SI p.2]. Shows at a glance how much of the machine is reconstruction
   (owner's idea, 2026-12-06; Part 2). Extended to inscriptions and markings (owner, 2026-12-06:
   wanted): survivors in one tint, reconstructions in another, hypothetical parts flagged too.
   Data per item: which Metonic month names survive [J2020 Table 3], the 51 surviving eclipse

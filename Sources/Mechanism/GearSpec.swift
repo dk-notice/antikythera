@@ -71,7 +71,7 @@ public struct GearSpec: Sendable, Equatable {
     }
 
     /// The main drive wheel: turned by the crank through the contrate gear a1, once per year.
-    /// Teeth and sizes [F2021-SI Table S8, p.24]. Its four spokes A, B, C, D stand at 1, 4, 7 and
+    /// Teeth and sizes [F2021-SI Table S8, p.23]. Its four spokes A, B, C, D stand at 1, 4, 7 and
     /// 10 o'clock in Fragment A [F2021-SI §5.1, Fig. S9], and unturned b1 is taken that way;
     /// `MainDrive.turnsAtEpoch` turns it from there so the Date pointer reads the mean Sun. Spokes
     /// B and C have round holes 27.0 and 25.6 mm from the axis [F2021-SI Fig. S12]. The spokes are

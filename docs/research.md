@@ -118,7 +118,7 @@ Notation \[F2021-SI §4.1\]: fixed gear first; "\~" meshes; "+" same arbor; "⊕
 | Saros (axis g) | … m1 arbor m3 27\* \~ e3 223; e4 188 \~ f1 53; f2 30 \~ g1 54 | 940/4237 | 4 turns per 223 synodic months, exactly |
 | Exeligmos (axis i) | Saros, then g2 20 \~ h1 60; h2 15 \~ i1 60 | 235/12711 | Exactly 1/12 of the Saros rate |
 
-\* hypothetical gears, from the 2008 revised gearing diagram \[F2008-SI Fig.14, p.25\]; n1/n2/p1/p2 were Wright's proposals \[F2006-SN Notes 3\]. Moon phase: a two-gear differential subtracting the Sun from the Moon, with input b0 20\* from the mean Sun \[F2021-SI §6.2.4; disputed, see Disputes\].
+\* hypothetical gears, from the 2008 revised gearing diagram \[F2008-SI Fig.14, p.22\]; n1/n2/p1/p2 were Wright's proposals \[F2006-SN Notes 3\]. Moon phase: a two-gear differential subtracting the Sun from the Moon, with input b0 20\* from the mean Sun \[F2021-SI §6.2.4; disputed, see Disputes\].
 
 ### Front trains (2021 Cosmos) \[F2021-SI Figs. S21, S23, pp.48, 51\]
 

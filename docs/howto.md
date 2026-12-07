@@ -47,8 +47,8 @@ build output outside `build/`. There is no CI: [testing.md](testing.md#no-ci).
 
 - Swift Testing (`import Testing`, `@Test`, `#expect`), not XCTest.
 - Tests live in `Tests/<Module>Tests/`, one test target per module (`MechanismTests`,
-  `GeometryTests`, `RendererTests`, and `AppTests`, which reaches the app with
-  `@testable import AntikytheraApp`), plus `ArchitectureTests`. One `@Suite` per concept, named
+  `GeometryTests` and `AppTests`, which reaches the app with
+  `@testable import AntikytheraApp`; Renderer has none yet), plus `ArchitectureTests`. One `@Suite` per concept, named
   after it (`SarosDialTests`).
 - Test functions are named as a sentence in lowerCamelCase: `sarosPointerReturnsAfter223Months`.
 - Moments in tests are fixed dates written out (`-204-05-12`, Julian calendar), never "now".
@@ -86,7 +86,7 @@ permission; computer use is the last resort.
    at it. Use dates that make mistakes obvious: the epoch (−204 May 12, first full moon of the
    Saros dial), a known eclipse, a date when the planets are spread apart.
 3. **The live window:** start the app with `--control`, then `scripts/control.sh <command>` sends
-   it commands (`date`, `view`, `camera`, `plates`, `capture <file.png>`, `readout`; `crank` from step 8) over a local socket; `capture`
+   it commands (`date`, `view`, `camera`, `plates`, `capture <file.png>`, `readout`, and one for each setting: all are listed in [Window, render and commands](features/window-and-commands.md); `crank` from step 8) over a local socket; `capture`
    draws the window's current scene at its size, so the window's state and look are checked
    without screen access (it leaves out the date label). `camera <yaw> <pitch> <distance>` does
    what dragging and zooming do. Start the window as the app (`open build/Antikythera.app --args

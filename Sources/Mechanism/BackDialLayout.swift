@@ -206,7 +206,7 @@ public enum BackDialLayout {
         dividers: (0..<4).map { 180 - BackDials.gamesDividerTiltDegrees + 90 * Double($0) },  // [J2020 §2]
         isHypothetical: false)
 
-    /// The Callippic dial: wholly hypothetical [F2021-SI p.3]. Four quarters, its pointer turning
+    /// The Callippic dial: wholly hypothetical [F2021-SI p.2]. Four quarters, its pointer turning
     /// clockwise [J2020 §2], straight down with the Metonic and Games pointers [J2020 §5]; its
     /// dividers' orientation is unknown [J2020 §2], so they are taken straight. The Games dial's size.
     public static let callippic = SubsidiaryDial(

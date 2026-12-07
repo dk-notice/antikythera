@@ -58,7 +58,7 @@ Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)).
 ```
 .build/release/Antikythera --date -204-05-12               # the window at 205 BC May 12 (UT)
 .build/release/Antikythera --render back.png --date -204-08-12T13:21 --view back
-.build/release/Antikythera --render covered.png --view back --plates back   # with the back plate shown
+.build/release/Antikythera --render gears.png --view back --plates none      # with both plates hidden, to see the gearing
 .build/release/Antikythera --readout --date -204-05-12     # the date and every reading, as text
 .build/release/Antikythera --glyphs --date -204-05-12      # every eclipse glyph on the Saros dial, with its dates
 .build/release/Antikythera --layout back.svg --date -204-08-25   # the back face's layout, as an SVG drawing

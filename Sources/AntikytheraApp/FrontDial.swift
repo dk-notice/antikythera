@@ -26,7 +26,7 @@ struct FrontDial {
     static let gap = 0.3  // chosen: not published (step 6b), as on the back
 
     /// The engraving's middle, so it stands 0.05 mm proud of the front face, as on the back.
-    static let engravingMiddle = plateFront + BackDialPointers.engravingDepth / 2 - 0.01
+    static let engravingMiddle = plateFront + BackDialPointers.engravingDepth / 2 - 0.01  // chosen (step 6b)
 
     /// The display's discs, outermost first, in `FrontLayout.rings`' order from the outside in.
     static let displayOrder = ["date", "saturn", "jupiter", "mars", "sun", "venus", "mercury"]
@@ -173,6 +173,7 @@ struct FrontDial {
     func items(at moment: Moment, options: ReconstructionOptions) -> [DrawItem] {
         let dials = FrontDials(at: moment, options: options)
         let lift = dials.lunarDayPointer == nil ? 0 : Self.lunarLift
+        // The Date pointer's riser stands 0.5 mm in from the pointer's inner end (chosen: not published).
         var items = [
             DrawItem(mesh: datePointer.mesh, transform: Self.turned(dials: dials.datePointer, z: datePointer.z), material: datePointer.material),
             DrawItem(mesh: dateRiser.mesh, transform: Self.turned(dials: dials.datePointer, z: dateRiser.z, out: FrontDialLayout.datePointer.from + 0.5),

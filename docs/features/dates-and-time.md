@@ -57,7 +57,7 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
 - `gregorianReformSkipsTenDays`, `leapDaysFollowEachCalendarsRule`,
   `readsAndWritesTheCommandLineForm`, `roundsToTheNearestSecondAcrossMidnight`.
 - `EpochTests/epochIsTheFirstFullMoonAt1321UT` and
-  `ReadoutTests/epochReadsAsTheFirstFullMoonWithB1AtZero`: the epoch is −204-05-12 13:21 UT, JD
+  `ReadoutTests/epochReadsAsTheFirstFullMoonWithTheDatePointerOnTheMeanSun`: the epoch is −204-05-12 13:21 UT, JD
   1646679.05625.
 - `FractionTests`: lowest terms, floors of negative numbers, exact arithmetic.
 - `ReadoutTests/systemDatesBecomeJulianDays`: 2000-01-01 12:00 UT from the clock is JD 2451545.
@@ -72,7 +72,8 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
 ## Known limits
 
 - UT only: no time zones, and no ΔT (the difference between UT and the uniform time the sky
-  follows), which a later comparison with the real sky will need.
+  follows). The sky tests need none: JPL's positions are fetched in UT (`scripts/fetch-sky.py`),
+  and NASA's eclipse canon carries its own ΔT (`EclipseRecordTests`).
 - Whole seconds in dates; a moment itself can be finer.
 
 ## Decisions
