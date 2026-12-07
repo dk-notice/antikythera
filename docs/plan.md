@@ -315,9 +315,34 @@ A date picker (BC dates included), cranking by dragging the handle, speed for ru
 and back views, orbit and zoom, and the Re-anchor setting (set the dials to look right for a chosen
 date; faithful by default), and one Settings panel for every reconstruction option (see
 `state.md`, "Decisions"). Every control also a command-line option and a control-channel command.
-Tested: the commands, through the control channel. To settle in the proposal (found by the light
-session of 2026-12-06): the crank's gear a1 (48 teeth, surviving [F2021-SI Table S8]) is in no
-step; whether it is drawn here with the handle.
+Tested: the commands, through the control channel. Split into four sub-steps (owner, 2026-12-07).
+
+#### 8a — Date and running
+
+A control bar along the window's bottom: a date field taking BC dates (`-204-05-12` or `205 BC
+May 12`) and the time in UT; back and forward a day, a month or a year; Now; play and pause at a
+speed from an hour to a year a second, forwards or backwards, the moment computed from the start
+and the time elapsed, never added up frame by frame; Front and Back. Keys: ←/→ a day, ⇧←/→ a
+month, space play or pause. Commands `step`, `run`, `stop`, `now`. Tested through the control
+channel; the bar checked with one read-only screenshot (owner, 2026-12-07).
+
+#### 8b — Settings panel
+
+One panel for every reconstruction option, each labelled hypothetical or a correction where it is
+one.
+
+#### 8c — The crank
+
+The crank's gear a1 (48 teeth, surviving [F2021-SI Table S8]) and its handle drawn, turning with
+the date; a `crank` command. Proposed (owner to settle in 8c): turned by an on-screen knob rather
+than by grabbing the 3D handle, whose axle is horizontal, so it turns edge-on in the front and back
+views.
+
+#### 8d — Re-anchor
+
+The Re-anchor setting: set the dials to look right for a chosen date, faithful by default. Its
+proposal first settles what "right" is computed from (modern sky formulas, which Mechanism must
+not hold, or the two-sided sky tests could no longer catch a modern ephemeris) and where it lives.
 
 ### 9 — Video and v1.0
 
