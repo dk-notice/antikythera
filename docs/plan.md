@@ -175,18 +175,34 @@ the rest of the gearing runs on.
 
 ### 6 — Front: Sun and Moon
 
-The zodiac ring and the movable calendar ring (365 holes, with a 354-hole switch), the date
-pointer, the mean and true Sun, and the Moon with its half-silver phase sphere, driven through the
-2021 front gearing for the Sun. The calendar ring steps back a day each leap year: automatically
-by default, or by a control (`--leap-step auto|manual`). Moon phase setting: the 2021 two-gear
-differential (default) or Carman & Di Cocco's pin-and-slot [CDC2016], with the half moon shifted
-from quadrature by an ancient Earth–Moon : Earth–Sun distance ratio (Aristarchus's 19:1 by
-default). `--view front`. Tested against JPL Horizons over 205–150 BC: the
-Sun and Moon fall within the mechanism's known error bands, two-sided; with Carman & Di Cocco, the
-half moon falls before first quarter and after last quarter by the setting's angle.
+Split into 6a and 6b (owner, 2026-12-06): one session each.
+
+#### 6a — Sun, calendar ring and Moon phase, as numbers
+
+The true Sun through the 2021 gearing on the Circular Plate (56 ~ 52 ~ 56 and a pin tracked by a
+follower), with Hipparchus's solar theory for the pin's offset (eccentricity 1/24, apogee at
+65.5° [F2014-SI Note S5]), which F2021 doesn't publish; labelled hypothetical. The movable
+calendar ring set so the Date pointer reads the Egyptian civil date, stepping back a day each
+leap year: automatically by default, or by a control (`--leap-step auto|manual`). Moon phase
+setting: the 2021 two-gear differential (default) or Carman & Di Cocco's pin-and-slot [CDC2016],
+with the half moon shifted from quadrature by an ancient Earth–Moon : Earth–Sun distance ratio
+(Aristarchus's 19:1 by default). Each in `--readout`, on the command line and the control
+channel; both settings fields of the options value. JPL Horizons' Sun and Moon for 205–150 BC
+fetched once by a script and committed. Tested: the Sun and Moon fall within the mechanism's known
+error bands against JPL, two-sided; the Date pointer reads the Egyptian date with the automatic
+step; with Carman & Di Cocco, the half moon falls before first quarter and after last quarter by
+the setting's angle. Nothing new is drawn.
+
+#### 6b — The front drawn
+
+The zodiac ring and the calendar ring (365 holes, with a 354-hole switch) with their marks, the
+Date pointer, the true Sun's pointer and golden sphere, and the Moon's pointer with its
+half-silver phase sphere, in 3D; `--view front` shows them.
 
 Owner asked (2026-12-06), not yet agreed: the calendar ring's day marks follow the 365/354 hole
-setting. To settle: how 354 day marks are divided into the Egyptian months' names.
+setting. To settle: how 354 day marks are divided into the Egyptian months' names (BTDR2020
+suggests 12 months alternating 30 and 29 days), and what the Date pointer reads on a 354-day
+ring, since it turns once in 365¼ days and no paper gives the rule for turning the ring by hand.
 
 ### 7 — Front: planets
 
