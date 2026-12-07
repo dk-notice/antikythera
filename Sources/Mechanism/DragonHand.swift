@@ -12,8 +12,11 @@ public struct DragonHand: Sendable, Equatable {
     /// descending-node end is opposite.
     public let ascendingNode: Double
 
-    public init(at moment: Moment) {
-        let turns = Self.turnsPerYear * MainDrive.turns(at: moment)
+    /// Re-anchored, the hand is set on its tube to the nodes' mean motion since the epoch
+    /// (`Reanchor.nodeShift`).
+    public init(at moment: Moment, options: ReconstructionOptions = .standard) {
+        let shifted = moment.adding(days: options.reanchor?.nodeShift ?? Fraction(0))
+        let turns = Self.turnsPerYear * MainDrive.turns(at: shifted)
         ascendingNode = Moon.degrees((Self.ascendingNodeAtEpoch + turns * Fraction(360)).modulo(Fraction(360)).doubleValue)
     }
 

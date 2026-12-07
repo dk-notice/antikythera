@@ -11,13 +11,14 @@ enum Readout {
         let degrees = MainDrive.angle(at: moment) * 180 / .pi
         let dials = BackDials(at: moment, options: options)
         let moon = Moon(at: moment, options: options)
-        let sun = Sun(at: moment)
+        let sun = Sun(at: moment, options: options)
         let month = dials.metonicMonth
         return """
             date: \(date) UT (\(calendar) calendar, \(date.historicalYear))
             julian day: \(String(format: "%.5f", moment.julianDay.doubleValue))
             b1 turns since epoch: \(String(format: "%.6f", MainDrive.turns(at: moment).doubleValue))
             b1 angle: \(String(format: "%.4f", degrees))° clockwise from the front
+            time: \(time(options.time))
             crank turns since epoch: \(String(format: "%.6f", Crank.turnsSinceEpoch(at: moment).doubleValue)) (a1 at \(String(format: "%.4f", Crank.angle(at: moment) * 180 / .pi))° clockwise from the right)
             mean sun longitude: \(decimal(dials.meanSunLongitude, places: 4))°
             true sun longitude: \(angle(sun.longitude))° (mean \(decimal(sun.meanLongitude, places: 4))°, eccentre \(signed(sun.anomalyCorrection))°; hypothetical)
@@ -28,7 +29,7 @@ enum Readout {
             lunar anomaly: \(turns(moon.anomalyTurns)) of a turn since apogee
             moon train: \(moonTrain(at: moment)) clockwise from the front
             \(planetLines(at: moment, options: options))
-            dragon hand: \(dragonHand(at: moment, fitted: options.dragonHand))
+            dragon hand: \(dragonHand(at: moment, options: options))
             pointer reset: \(pointerReset(options.pointerReset))
             metonic: year \(month.year), month \(month); \(cell(dials.metonicCell, of: 235))\(stopped(dials.metonicStop))
             saros: \(cell(dials.sarosCell, of: 223))\(stopped(dials.sarosStop))
@@ -59,10 +60,19 @@ enum Readout {
     }
 
     /// "off", or "ascending node 266.0815°, descending 86.0815° (hypothetical)" (`DragonHand`).
-    static func dragonHand(at moment: Moment, fitted: Bool) -> String {
-        guard fitted else { return "off" }
-        let hand = DragonHand(at: moment)
+    static func dragonHand(at moment: Moment, options: ReconstructionOptions) -> String {
+        guard options.dragonHand else { return "off" }
+        let hand = DragonHand(at: moment, options: options)
         return "ascending node \(angle(hand.ascendingNode))°, descending \(angle(hand.descendingNode))° (hypothetical)"
+    }
+
+    /// "faithful", or "re-anchored to -2025-07-01 00:00:00 UT (Date pointer and calendar ring 17
+    /// holes on)" (`Reanchor`).
+    static func time(_ time: ReconstructionOptions.Time) -> String {
+        switch time {
+        case .faithful: "faithful"
+        case .reanchored(let r): "re-anchored to \(CalendarDate(r.moment)) UT (Date pointer and calendar ring \(r.dateHoles) holes on)"
+        }
     }
 
     /// "automatic", or "manual, last reset -0204-05-12 13:21:00 UT".

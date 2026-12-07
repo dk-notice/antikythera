@@ -74,7 +74,12 @@ import Mechanism
         #expect(parse("--planet-calibration whole-tooth --dragon-hand off")?.reconstruction(at: date.moment) == .standard)
         let drawn = try #require(parse("--render x.png --planet-calibration exact --dragon-hand on"))
         #expect(drawn.reconstruction(at: date.moment) == ReconstructionOptions(planetCalibration: .exact, dragonHand: true))
-        for refused in ["--planet-calibration", "--planet-calibration rounded", "--dragon-hand yes",
+        let anchored = try #require(parse("--readout --anchor 2026-12-07T12:00"))
+        #expect(anchored.reconstruction(at: date.moment).reanchor?.moment == CalendarDate(year: 2026, month: 12, day: 7, hour: 12, minute: 0)!.moment)
+        #expect(try #require(parse("--render x.png --anchor -100-03-21")).reconstruction(at: date.moment).reanchor != nil)
+        #expect(parse("--readout")?.reconstruction(at: date.moment).time == .faithful)
+        for refused in ["--anchor", "--anchor soon", "--glyphs --anchor 2026-12-07", "--layout x.svg --anchor 2026-12-07",
+                        "--planet-calibration", "--planet-calibration rounded", "--dragon-hand yes",
                         "--glyphs --dragon-hand on", "--layout x.svg --planet-calibration exact",
                         "--calendar-ring", "--calendar-ring 360", "--glyphs --calendar-ring 354", "--layout x.svg --calendar-ring 354",
                         "--leap-step sometimes", "--last-leap-step -204-08-25", "--leap-step auto --last-leap-step -204-08-25",

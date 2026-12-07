@@ -37,11 +37,15 @@ public struct LunarRing: Sendable, Equatable {
     public let intercalationsDue: Int
 
     public init(at moment: Moment, options: ReconstructionOptions = .standard) {
+        // Re-anchored, the ring and its pointer keep the back dials' months: everything reads
+        // as the faithful gearing would a little later (`Reanchor.monthShift`).
+        let shift = options.reanchor?.monthShift ?? Fraction(0)
+        let moment = moment.adding(days: shift)
         let lunation = Self.lunation(at: moment)
         let made: Int128
         switch options.leapStep {
         case .automatic: made = Self.intercalations(beforeLunation: lunation)
-        case .manual(let lastSet): made = Self.intercalations(beforeLunation: Self.lunation(at: lastSet))
+        case .manual(let lastSet): made = Self.intercalations(beforeLunation: Self.lunation(at: lastSet.adding(days: shift)))
         }
         intercalationsDue = Int(Self.intercalations(beforeLunation: lunation) - made)
         start = Int(Self.ringStart(afterIntercalations: made))

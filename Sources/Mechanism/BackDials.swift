@@ -40,18 +40,26 @@ public struct BackDials: Sendable, Equatable {
 
     public init(at moment: Moment, options: ReconstructionOptions = .standard) {
         let one = Fraction(1)
-        (metonicCell, metonicStop) = Self.spiralReading(Self.metonicCellsSinceStart, cells: 235,
-                                                        at: moment, reset: options.pointerReset)
-        (sarosCell, sarosStop) = Self.spiralReading(Self.sarosCellsSinceStart, cells: 223,
-                                                    at: moment, reset: options.pointerReset)
-        callippicTurns = (Epoch.callippicTurns - BackGearing.callippic.turns(at: moment)).modulo(one)
+        // Re-anchored, the calendar dials read what the faithful gearing would a little later
+        // (`Reanchor.monthShift`), the mean Sun moves on by whole calendar holes, the anomaly by
+        // whole teeth of k1.
+        let anchor = options.reanchor
+        let months = anchor?.monthShift ?? Fraction(0)
+        let metonic = { (m: Moment) in Self.metonicCellsSinceStart(m.adding(days: months)) }
+        let saros = { (m: Moment) in Self.sarosCellsSinceStart(m.adding(days: months)) }
+        (metonicCell, metonicStop) = Self.spiralReading(metonic, cells: 235, at: moment, reset: options.pointerReset)
+        (sarosCell, sarosStop) = Self.spiralReading(saros, cells: 223, at: moment, reset: options.pointerReset)
+        let calendar = moment.adding(days: months)
+        callippicTurns = (Epoch.callippicTurns - BackGearing.callippic.turns(at: calendar)).modulo(one)
         // The Olympiad arbor turns clockwise from the front, so anticlockwise from the back.
-        olympiadTurns = (Epoch.olympiadTurns + BackGearing.o.turns(at: moment)).modulo(one)
-        exeligmosTurns = (Epoch.exeligmosTurns - BackGearing.i.turns(at: moment)).modulo(one)
-        meanSunLongitude = (Epoch.meanSunLongitude + BackGearing.b.turns(at: moment) * Fraction(360))
+        olympiadTurns = (Epoch.olympiadTurns + BackGearing.o.turns(at: calendar)).modulo(one)
+        exeligmosTurns = (Epoch.exeligmosTurns - BackGearing.i.turns(at: calendar)).modulo(one)
+        let holes = Fraction(Int128(anchor?.dateHoles ?? 0)) * Fraction(360, 365)
+        meanSunLongitude = (Epoch.meanSunLongitude + BackGearing.b.turns(at: moment) * Fraction(360) + holes)
             .modulo(Fraction(360))
         // The pin on k1 is turned by e5 (on e2) relative to the table e3 carrying it.
-        let anomaly = BackGearing.e3.turns(at: moment) - BackGearing.e2.turns(at: moment)
+        let pin = moment.adding(days: anchor?.anomalyShift ?? Fraction(0))
+        let anomaly = BackGearing.e3.turns(at: pin) - BackGearing.e2.turns(at: pin)
         lunarAnomalyTurns = (Epoch.lunarAnomalyTurns + anomaly).modulo(one)
     }
 

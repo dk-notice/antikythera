@@ -79,9 +79,28 @@ public struct ReconstructionOptions: Sendable, Equatable {
     /// Moon's nodes [F2021-SI §6.2.7] (`DragonHand`); off by default (owner, 2026-12-06).
     public var dragonHand: Bool
 
+    /// How the dials keep time with the sky.
+    public enum Time: Sendable, Equatable {
+        /// The gearing runs on from the epoch, set up once in 205 BC, drifting from the sky as the
+        /// real machine would (the default, owner, 2026-12-06).
+        case faithful
+        /// Set up again on a chosen date, so the dials look right then (`Reanchor`).
+        case reanchored(Reanchor)
+    }
+
+    public var time: Time
+
+    /// The re-anchoring, if the dials are re-anchored.
+    public var reanchor: Reanchor? {
+        if case .reanchored(let r) = time { return r }
+        return nil
+    }
+
     public init(pointerReset: PointerReset = .automatic, leapStep: LeapStep = .automatic,
                 moonPhase: MoonPhase = .differential, calendarRing: CalendarRingKind = .egyptian365,
-                planetCalibration: PlanetCalibration = .wholeTooth, dragonHand: Bool = false) {
+                planetCalibration: PlanetCalibration = .wholeTooth, dragonHand: Bool = false,
+                time: Time = .faithful) {
+        self.time = time
         self.pointerReset = pointerReset
         self.calendarRing = calendarRing
         self.leapStep = leapStep

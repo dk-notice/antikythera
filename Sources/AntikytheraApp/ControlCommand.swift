@@ -40,6 +40,8 @@ import Mechanism
 ///     planet-calibration whole-tooth|exact   how the planets' pin gears were set at the epoch
 ///                          (`ReconstructionOptions.PlanetCalibration`)
 ///     dragon-hand on|off   whether the hypothetical Dragon Hand is fitted
+///     anchor faithful|<date>   run the gearing on from the epoch, or re-anchor the dials: set
+///                          up again to the sky on that date (`Reanchor`)
 enum ControlCommand: Equatable {
     case date(CalendarDate)
     case step(count: Int, unit: StepUnit)
@@ -63,13 +65,15 @@ enum ControlCommand: Equatable {
     case planetCalibration(ReconstructionOptions.PlanetCalibration)
     /// True: fitted.
     case dragonHand(Bool)
+    /// Nil: faithful.
+    case anchor(CalendarDate?)
 
     /// What `step` counts.
     enum StepUnit: String, CaseIterable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -171,6 +175,12 @@ enum ControlCommand: Equatable {
                 return .failure(CommandError("dragon-hand needs on or off"))
             }
             return .success(.dragonHand(fitted))
+        case "anchor":
+            if argument == "faithful" { return .success(.anchor(nil)) }
+            guard let date = DateEntry.parse(argument) else {
+                return .failure(CommandError("anchor needs faithful or a date (e.g. \(DateEntry.example))"))
+            }
+            return .success(.anchor(date))
         default:
             return .failure(CommandError("unknown command \"\(trimmed)\"; \(usage)"))
         }

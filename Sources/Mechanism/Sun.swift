@@ -25,8 +25,10 @@ public struct Sun: Sendable, Equatable {
     /// Where the true Sun's pointer stands: mean longitude plus the correction, degrees; 0 ..< 360.
     public let longitude: Double
 
-    public init(at moment: Moment) {
-        meanLongitude = BackDials(at: moment).meanSunLongitude
+    /// Re-anchored, the mean Sun is the Date pointer's, set again on the anchor date
+    /// (`Reanchor.dateHoles`), and Hipparchos' eccentre is applied to it.
+    public init(at moment: Moment, options: ReconstructionOptions = .standard) {
+        meanLongitude = BackDials(at: moment, options: options).meanSunLongitude
         anomalyTurns = ((meanLongitude - Self.apogee) / Fraction(360)).modulo(Fraction(1))
         anomalyCorrection = PinAndSlot.correction(anomaly: anomalyTurns.doubleValue * 2 * .pi,
                                                   eccentricity: Self.eccentricity.doubleValue) * 180 / .pi

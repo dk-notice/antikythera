@@ -26,8 +26,11 @@ public struct CalendarRing: Sendable, Equatable {
         }
         stepsDue = Int(Self.steps(at: moment) - made)
         let year = Fraction(365)
-        start = (Self.startBeforeSteps - Fraction(made)).modulo(year)
-        reading = (Self.datePointerMarks(at: moment) - start).modulo(year)
+        // Re-anchored, the Date pointer and the ring are both turned on by whole holes
+        // (`Reanchor.dateHoles`), so the pointer reads the same Egyptian date.
+        let holes = Fraction(Int128(options.reanchor?.dateHoles ?? 0))
+        start = (Self.startBeforeSteps - Fraction(made) + holes).modulo(year)
+        reading = (Self.datePointerMarks(at: moment) + holes - start).modulo(year)
     }
 
     /// The Egyptian date the Date pointer reads.

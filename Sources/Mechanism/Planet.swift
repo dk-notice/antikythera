@@ -32,13 +32,24 @@ public struct Planet: Sendable, Equatable {
 
     public init(_ name: Name, at moment: Moment, options: ReconstructionOptions = .standard) {
         let train = Train.of(name)
-        let calibration = Calibration(name, options.planetCalibration)
-        let turns = train.signedSynodicTurnsPerYear * MainDrive.turns(at: moment)
+        let calibration = Calibration(name, options)
         self.name = name
-        synodicAngle = Moon.degrees(calibration.synodicAngle + turns.fractionalPart.doubleValue * 360)
-        // The mean Sun as BackDials reads it, without computing every back dial.
-        let meanSun = (Epoch.meanSunLongitude + BackGearing.b.turns(at: moment) * Fraction(360)).modulo(Fraction(360)).doubleValue
-        longitude = Moon.degrees(train.direction(meanSun: meanSun, synodicAngle: synodicAngle) + calibration.pointerOffset)
+        synodicAngle = Self.synodicAngle(train, calibratedTo: calibration.synodicAngle, at: moment)
+        longitude = Moon.degrees(train.direction(meanSun: Self.gearedMeanSun(at: moment), synodicAngle: synodicAngle)
+                                 + calibration.pointerOffset)
+    }
+
+    /// The synodic angle at `moment` of a pin gear set to `epochAngle` at the epoch.
+    static func synodicAngle(_ train: Train, calibratedTo epochAngle: Double, at moment: Moment) -> Double {
+        let turns = train.signedSynodicTurnsPerYear * MainDrive.turns(at: moment)
+        return Moon.degrees(epochAngle + turns.fractionalPart.doubleValue * 360)
+    }
+
+    /// The mean Sun as b1 carries it, which the planets' trains ride on: as `BackDials` reads it
+    /// faithfully, without computing every back dial. Re-anchoring sets the Date pointer, not
+    /// b1, so the trains keep this one.
+    static func gearedMeanSun(at moment: Moment) -> Double {
+        (Epoch.meanSunLongitude + BackGearing.b.turns(at: moment) * Fraction(360)).modulo(Fraction(360)).doubleValue
     }
 
     // MARK: The gear trains
@@ -116,22 +127,64 @@ public struct Planet: Sendable, Equatable {
     /// on its tube to the planet's observed longitude. The date is the epoch, FM1, so all the
     /// outputs share one start (owner, 2026-12-06). F2021 publishes no values; the planets'
     /// places at FM1 are JPL's [JPL], fetched by `scripts/fetch-planets.py`.
+    ///
+    /// Re-anchored, the same procedure is done again on the anchor date, to the planets' places
+    /// then (`Reanchor.Sky.planets`): the pin gear moved on by whole teeth from where the epoch's
+    /// setting has turned it to (or exactly), and the marker set again on its tube.
     public struct Calibration: Sendable, Equatable {
-        /// The synodic angle the pin gear is set to at the epoch, degrees.
+        /// A planet's place in the sky on a calibration date, degrees: its synodic angle (from
+        /// heliocentric longitudes, the planet's less the Earth's) and its geocentric longitude.
+        public struct Place: Sendable, Equatable {
+            public let synodicAngle: Double
+            public let longitude: Double
+
+            public init(synodicAngle: Double, longitude: Double) {
+                self.synodicAngle = synodicAngle
+                self.longitude = longitude
+            }
+        }
+
+        /// The synodic angle the pin gear stands at at the epoch, degrees: set then, or, when
+        /// re-anchored, as the setting on the anchor date carries back to it through the train.
         public let synodicAngle: Double
         /// How far the marker is turned on its tube from where the gearing alone would point it,
-        /// degrees, so the ring reads the observed longitude at the epoch.
+        /// degrees, so the ring reads the observed longitude on the calibration date.
         public let pointerOffset: Double
 
-        public init(_ name: Name, _ setting: ReconstructionOptions.PlanetCalibration) {
+        public init(_ name: Name, _ options: ReconstructionOptions) {
             let train = Train.of(name)
             let sky = Self.skyAtEpoch[name]!
-            synodicAngle = switch setting {
+            let atEpoch: Double = switch options.planetCalibration {
             case .exact: sky.synodicAngle
             case .wholeTooth: Self.nearestWholeTooth(sky.synodicAngle, pinGearTeeth: train.teeth[4])
             }
-            let meanSun = Epoch.meanSunLongitude.doubleValue
-            pointerOffset = Moon.degrees(sky.longitude - train.direction(meanSun: meanSun, synodicAngle: synodicAngle) + 180) - 180
+            guard let anchor = options.reanchor, let place = anchor.sky.planets[name] else {
+                synodicAngle = atEpoch
+                pointerOffset = Self.offset(train, place: sky, meanSun: Epoch.meanSunLongitude.doubleValue, synodicAngle: atEpoch)
+                return
+            }
+            // Where the epoch's setting has turned the pin by the anchor date, and how far the
+            // sky is from it: made up exactly, or by the nearest whole tooth.
+            let running = Planet.synodicAngle(train, calibratedTo: atEpoch, at: anchor.moment)
+            let wanted = Moon.degrees(place.synodicAngle - running + 180) - 180
+            let step = 360 / Double(train.teeth[4])
+            let made = switch options.planetCalibration {
+            case .exact: wanted
+            case .wholeTooth: (wanted / step).rounded() * step
+            }
+            synodicAngle = Moon.degrees(atEpoch + made)
+            pointerOffset = Self.offset(train, place: place, meanSun: Planet.gearedMeanSun(at: anchor.moment),
+                                        synodicAngle: Moon.degrees(running + made))
+        }
+
+        /// The calibration at the epoch with `setting`, faithful.
+        public init(_ name: Name, _ setting: ReconstructionOptions.PlanetCalibration) {
+            self.init(name, ReconstructionOptions(planetCalibration: setting))
+        }
+
+        /// The marker's turn on its tube that makes the ring read `place`'s longitude.
+        static func offset(_ train: Train, place: Place, meanSun: Double, synodicAngle: Double) -> Double {
+            Moon.degrees(place.longitude - train.direction(meanSun: meanSun, synodicAngle: synodicAngle) + 180) - 180
         }
 
         /// The pin gear can only be put back where its teeth mesh. In FJ2012's trains it meshes the
@@ -149,12 +202,12 @@ public struct Planet: Sendable, Equatable {
         /// The planets at FM1, −204 May 12 13:21 UT: the synodic angle from JPL's heliocentric
         /// longitudes (the planet's less the Earth's) and the apparent geocentric longitude,
         /// ecliptic and equinox of date, degrees [JPL] (`Tests/MechanismTests/Data/jpl-planets-epoch.csv`).
-        static let skyAtEpoch: [Name: (synodicAngle: Double, longitude: Double)] = [
-            .mercury: (227.2785, 58.3444),  // [JPL]
-            .venus: (304.8328, 91.7347),    // [JPL]
-            .mars: (242.4191, 86.8890),     // [JPL]
-            .jupiter: (224.0892, 84.7632),  // [JPL]
-            .saturn: (225.7336, 88.8687),   // [JPL]
+        static let skyAtEpoch: [Name: Place] = [
+            .mercury: Place(synodicAngle: 227.2785, longitude: 58.3444),  // [JPL]
+            .venus: Place(synodicAngle: 304.8328, longitude: 91.7347),    // [JPL]
+            .mars: Place(synodicAngle: 242.4191, longitude: 86.8890),     // [JPL]
+            .jupiter: Place(synodicAngle: 224.0892, longitude: 84.7632),  // [JPL]
+            .saturn: Place(synodicAngle: 225.7336, longitude: 88.8687),   // [JPL]
         ]
     }
 }

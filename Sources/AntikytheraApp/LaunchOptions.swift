@@ -3,13 +3,13 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--view front|back|side] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--view front|back|side] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--control [<socket path>]]
 ///         opens the window, running from the date if --run says how fast (`Running.speed`),
 ///         with its Settings panel shown if --settings asks;
 ///         --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--size <w>x<h>]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
-///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>]
+///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>]
 ///         prints the moment and every dial's reading
 ///     Antikythera --glyphs [--date <date>]
 ///         lists every eclipse glyph on the Saros dial, with the dates it predicts in the Saros
@@ -35,6 +35,9 @@ import Mechanism
 /// `--render` and `--readout`): how the planets'
 /// pin gears were set at the epoch (whole-tooth by default), and whether the hypothetical Dragon
 /// Hand is fitted (off by default).
+///
+/// `--anchor <date>` (the window, `--render` and `--readout`) re-anchors the dials: set up again
+/// to the sky on that date (`Reanchor`); without it they run faithfully from the epoch.
 ///
 /// `--plates` lists the plates to draw from `front`, `back` and `circular`, comma-separated, or `none` (the default, all three:
 /// `Plate.shownByDefault`).
@@ -65,15 +68,17 @@ struct LaunchOptions: Equatable {
     var calendarRing = ReconstructionOptions.CalendarRingKind.egyptian365
     var planetCalibration = ReconstructionOptions.PlanetCalibration.wholeTooth
     var dragonHand = false
+    /// The date the dials are re-anchored to; nil: faithful.
+    var anchor: CalendarDate?
     /// Days a second to run the window at from the start; nil: standing still.
     var run: Fraction?
     /// Open the window with its Settings panel shown.
     var settings = false
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--view front|back|side] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--size <width>x<height>]
-               Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--view front|back|side] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--size <width>x<height>]
+               Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
         <reset> is --pointer-reset auto|manual [--last-reset <date>]
@@ -189,6 +194,11 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--dragon-hand needs on or off"))
                 }
                 options.dragonHand = fitted
+            case "--anchor":
+                guard let text = rest.popFirst(), let date = CalendarDate(text) else {
+                    return .failure(CommandError("--anchor needs a date such as 2026-12-06 or -100-03-21T12:00"))
+                }
+                options.anchor = date
             case "--sun-distance":
                 guard let text = rest.popFirst(), let distance = sunDistance(text) else {
                     return .failure(CommandError("--sun-distance needs a whole number from 2 to 1000"))
@@ -228,7 +238,7 @@ struct LaunchOptions: Equatable {
             return .failure(CommandError("--pointer-reset is for the window, --render and --readout"))
         }
         if glyphs || layout != nil, let option = ["--leap-step", "--moon-phase", "--calendar-ring", "--planet-calibration",
-                                                  "--dragon-hand"].first(where: arguments.contains) {
+                                                  "--dragon-hand", "--anchor"].first(where: arguments.contains) {
             return .failure(CommandError("\(option) is for the window, --render and --readout"))
         }
         if options.lastLeapStep != nil && !options.manualLeapStep {
@@ -275,7 +285,8 @@ struct LaunchOptions: Equatable {
         ReconstructionOptions(pointerReset: manualPointerReset ? .manual(lastReset: lastReset?.moment ?? moment) : .automatic,
                               leapStep: manualLeapStep ? .manual(lastStep: lastLeapStep?.moment ?? moment) : .automatic,
                               moonPhase: moonPhase, calendarRing: calendarRing,
-                              planetCalibration: planetCalibration, dragonHand: dragonHand)
+                              planetCalibration: planetCalibration, dragonHand: dragonHand,
+                              time: anchor.map { .reanchored(Anchoring.reanchor(at: $0.moment)) } ?? .faithful)
     }
 
     /// `whole-tooth` or `exact`; anything else nil. For `--planet-calibration` and the

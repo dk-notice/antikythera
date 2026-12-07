@@ -4,7 +4,7 @@ import SwiftUI
 /// One group of the Settings panel: one for each field of `ReconstructionOptions`, named as the
 /// field is, so `SettingsPanelTests` can check that no option is left without a control.
 enum Setting: String, CaseIterable {
-    case calendarRing, leapStep, pointerReset, moonPhase, planetCalibration, dragonHand
+    case calendarRing, leapStep, pointerReset, moonPhase, planetCalibration, dragonHand, time
 }
 
 /// The panel down the window's right side (an inspector, step 8b): every reconstruction option,
@@ -110,6 +110,30 @@ struct SettingsPanel: View {
                 Text("Dragon Hand")
             } footer: {
                 note("The 2021 model's optional pointer for the Moon's nodes, with the eclipse-limit marks on the Sun's ring. Hypothetical: no physical evidence.")
+            }
+        case .time:
+            Section {
+                // Picking Re-anchored anchors to the date shown; picking it again keeps the anchor.
+                Picker("Time", selection: Binding(
+                    get: { viewer.options.reanchor != nil },
+                    set: { reanchored in
+                        guard reanchored != (viewer.options.reanchor != nil) else { return }
+                        run(.anchor(reanchored ? CalendarDate(viewer.moment) : nil))
+                    })) {
+                    Text("Faithful").tag(false)
+                    Text("Re-anchored").tag(true)
+                }
+                .pickerStyle(.radioGroup)
+                .labelsHidden()
+                if let anchor = viewer.options.reanchor {
+                    Text("Set to the sky on \(DateEntry.text(CalendarDate(anchor.moment)))")
+                        .monospacedDigit()
+                    Button("Re-anchor to Date Shown") { run(.anchor(CalendarDate(viewer.moment))) }
+                }
+            } header: {
+                Text("Time")
+            } footer: {
+                note("Faithful: the gears run on from 205 BC, drifting from the sky as the real machine would. Re-anchored: every pointer set again to the sky on one date, the way the machine was first set up, so it looks right then; the drift builds up again either side.")
             }
         }
     }

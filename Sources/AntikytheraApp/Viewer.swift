@@ -168,6 +168,9 @@ final class Viewer {
         case .dragonHand(let fitted):
             options.dragonHand = fitted
             return "dragon-hand \(fitted ? "on (hypothetical)" : "off")"
+        case .anchor(let date):
+            options.time = date.map { .reanchored(Anchoring.reanchor(at: $0.moment)) } ?? .faithful
+            return "anchor \(Readout.time(options.time))"
         }
     }
 }
