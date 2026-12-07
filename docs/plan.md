@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–8a done; step 8b is next.
+**Status:** Part 1 (steps 1–9); steps 0–8b done; step 8c is next.
 
 ## Finished steps
 
@@ -31,6 +31,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 7d | The Circular Plate in 3D on the long pillars, hidden with the plates setting (`--plates … circular`); the fixed 56 on its sub-plate, the 52 and the true Sun's 56 in front of the plate (module 0.5 and places measured on F2021 Fig. 6a, the 56 on Spoke D's line), the true Sun's crank, pin (Hipparchos' 1/24) and follower behind it, agreeing with the true Sun's pointer; the nested output tubes to their rings in place of one bundle, the Date tube outermost |
 | 7e | Mars's, Jupiter's and Saturn's gearing in 3D: the 64 in front of the Circular Plate; behind it each planet's third gear, idler and pin gear, the slot gear on Spokes C, B and A and the equal output gear at the center, on stepped studs; modules 0.38 to 0.50 and the layer order chosen so everything fits; each output gear agreeing with its ring; their tubes to the rings |
 | 8a | The window's control bar: Front and Back, a day, month or year back and forward, a date field taking `205 BC May 12 13:21` or `-204-05-12T13:21`, Now, run backwards, stop and run forwards from an hour to a year a second, worked out from the run's start; keys ←/→, ⇧←/⇧→, space; commands `step`, `now`, `run`, `stop` and `--run` |
+| 8b | The Settings panel: a side panel opened from the bar's Settings button (⌥⌘I, View → Show Settings, `--settings`) with every reconstruction option, each labelled hypothetical or a correction where it is one, and the plates; each control a command; settings not saved between launches (owner, 2026-12-07) |
 
 ## Batch-end checks
 
@@ -330,7 +331,8 @@ channel; the bar checked with a read-only screenshot (owner, 2026-12-07).
 #### 8b — Settings panel
 
 One panel for every reconstruction option, each labelled hypothetical or a correction where it is
-one.
+one. Agreed (owner, 2026-12-07): a side panel in the window, the plates in it too, nothing saved
+between launches.
 
 #### 8c — The crank
 

@@ -53,8 +53,9 @@ automatic`, `reset spiral pointers at -0185-09-01 00:00:00 UT`, and in automatic
 is automatic: nothing to reset`.
 
 In the window, View → Reset Spiral Pointers (⇧⌘R) does what `reset` does, and an orange line
-under the date names the pointers that need it. Switching between automatic and manual in the
-window waits for step 8's Settings panel.
+under the date names the pointers that need it. The Settings panel's "Spiral pointers' reset" group
+switches between automatic and by hand, and has a Reset Spiral Pointers Now button
+([window-and-commands.md](window-and-commands.md#the-settings-panel)).
 
 ## How it works
 
@@ -129,8 +130,6 @@ change of their own.
 - **Both pins at the meeting point.** The two slots meet at their outer ends, so with both pointers
   stopped there the two pins are drawn in the same place; on the original they would have
   collided.
-- The window can't yet switch between automatic and manual (step 8); start it with
-  `--pointer-reset manual` or send `pointer-reset`.
 
 ## Decisions
 

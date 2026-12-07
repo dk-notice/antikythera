@@ -24,6 +24,7 @@ struct AntikytheraApp: App {
                             moment: moment, view: options.view, plates: options.plates,
                             options: options.reconstruction(at: moment))
         if let speed = options.run { _ = try viewer.perform(.run(daysPerSecond: speed)) }
+        viewer.settingsShown = options.settings
         return viewer
     }
 
@@ -39,6 +40,10 @@ struct AntikytheraApp: App {
                             ControlBar(viewer: viewer)
                         }
                     }
+                    .inspector(isPresented: Bindable(viewer).settingsShown) {
+                        SettingsPanel(viewer: viewer)
+                            .inspectorColumnWidth(min: 260, ideal: 300, max: 420)
+                    }
                     .task { appDelegate.startControlChannel(for: viewer) }
             case .failure(let error):
                 Text("Antikythera can't draw: \(String(describing: error))")
@@ -50,6 +55,8 @@ struct AntikytheraApp: App {
         .commands {
             CommandGroup(after: .toolbar) {
                 if case .success(let viewer) = viewer {
+                    Button(viewer.settingsShown ? "Hide Settings" : "Show Settings") { viewer.settingsShown.toggle() }
+                        .keyboardShortcut("i", modifiers: [.command, .option])
                     PlatesMenu(viewer: viewer)
                     Button("Reset Spiral Pointers") { _ = try? viewer.perform(.reset) }
                         .keyboardShortcut("r", modifiers: [.command, .shift])

@@ -38,7 +38,8 @@ moon phase gearing: Carman & Di Cocco pin-and-slot, Sun 19 Moon distances away (
 ```
 
 `--sun-distance <n>` sets how many times farther the Sun is than the Moon, a whole number from 2
-to 1000 (19, Aristarchus's, if not given). In a running window: `scripts/control.sh moon-phase
+to 1000 (19, Aristarchus's, if not given). In the window, the Settings panel's Moon phase gearing group switches it
+([window-and-commands.md](window-and-commands.md#the-settings-panel)); over the control channel: `scripts/control.sh moon-phase
 carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies are
 `moon-phase Carman & Di Cocco pin-and-slot, Sun 12 Moon distances away (hypothetical)` and
 `moon-phase 2021 differential`.
@@ -124,9 +125,7 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
 
 ## Known limits
 
-- The window can't yet switch the phase gearing from a menu (step 8's Settings panel): start it
-  with `--moon-phase` or send `moon-phase`. The gears behind b1 that make the
-  motion, k1 and k2 with the pin and slot, and e6, e1 and b3, are drawn
+- The gears behind b1 that make the motion, k1 and k2 with the pin and slot, and e6, e1 and b3, are drawn
   ([back-gearing-3d.md](back-gearing-3d.md)); b3's turn matches this page's longitude
   (`LunarTableTests/b3FollowsTheMoonsLongitude`).
 

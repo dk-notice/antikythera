@@ -79,8 +79,12 @@ The bar along the window's bottom picks the face (Front, Back), steps the date a
 year either way, takes a typed date (`205 BC May 12 13:21` or `-204-05-12T13:21`), jumps to Now,
 and runs the mechanism on, forwards or backwards, from an hour to a year a second. Keys: ←/→ a
 day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, scroll or pinch to zoom. View → Plates shows or hides the front and back plates
-and the Circular Plate (all three are shown at first). Settings for the readout and the picture:
-`--pointer-reset`, `--leap-step`, `--moon-phase` and `--calendar-ring` ([commands](docs/features/window-and-commands.md)). Dates are UT, on the Julian calendar before
+and the Circular Plate (all three are shown at first). The bar's Settings button (⌥⌘I) opens a panel with every reconstruction option (the calendar
+ring, the leap step, the spiral pointers' reset, the Moon phase gearing, the planets' calibration,
+the Dragon Hand) and the plates, each labelled hypothetical or a correction where it is one; the
+same settings for the readout and the picture are `--calendar-ring`, `--leap-step`,
+`--pointer-reset`, `--moon-phase`, `--planet-calibration` and `--dragon-hand`
+([commands](docs/features/window-and-commands.md)). Dates are UT, on the Julian calendar before
 15 October 1582; years are astronomical (205 BC is −204). Details:
 [Window, render and commands](docs/features/window-and-commands.md),
 [Dates and time](docs/features/dates-and-time.md).

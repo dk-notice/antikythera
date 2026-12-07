@@ -18,6 +18,9 @@ final class Viewer {
     var running: Running?
     /// The speed the window last ran at, or 1 day a second: what Play starts at.
     var speed = Fraction(1)
+    /// Whether the window shows its Settings panel. Only how the window looks, not what it shows,
+    /// so not a command: every setting in the panel is one.
+    var settingsShown = false
     /// The window's drawable size in pixels, so a capture matches what is on screen. Before the
     /// window draws, the default size.
     @ObservationIgnored var drawableSize = (width: AntikytheraApp.defaultSize.width,
