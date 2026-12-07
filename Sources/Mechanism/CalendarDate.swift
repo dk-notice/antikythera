@@ -91,9 +91,11 @@ public struct CalendarDate: Sendable, Hashable, CustomStringConvertible {
     /// before Julian day 0.
     public func adding(months: Int) -> CalendarDate? {
         // Months counted from January of year 0, so BC years divide the same way as AD ones.
-        let total = Int128(year * 12 + (month - 1) + months)
-        let newYear = Int(Self.floorDivide(total, 12))
-        let newMonth = Int(total) - newYear * 12 + 1
+        // In 128 bits, so a huge year or count can't overflow.
+        let total = Int128(year) * 12 + Int128(month - 1) + Int128(months)
+        let years = Self.floorDivide(total, 12)
+        guard let newYear = Int(exactly: years) else { return nil }
+        let newMonth = Int(total - years * 12) + 1
         guard newYear >= -4712 else { return nil }
         var newDay = min(day, Self.daysIn(month: newMonth, year: newYear,
                                           julian: Self.isJulian(year: newYear, month: newMonth, day: 1)))

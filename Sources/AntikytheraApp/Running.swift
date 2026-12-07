@@ -25,11 +25,17 @@ struct Running: Equatable {
         ("1 year a second (b1 turns once a second)", Fraction(1461, 4)),
     ]
 
-    /// The moment the run has reached at `instant`, to the millisecond of our time.
+    /// The moment the run has reached at `instant`, timed to the millisecond of our time and
+    /// rounded to the nearest millisecond of the mechanism's. Rounding once here, from the start,
+    /// adds nothing up; it keeps every moment a run shows on one grid, so its denominator can't
+    /// grow from run to run (a speed such as 1/9999999967 would otherwise carry into the next
+    /// run's start) until Mechanism's 128-bit fractions overflow.
     func moment(at instant: ContinuousClock.Instant) -> Moment {
         let elapsed = startedAt.duration(to: instant).components
         let milliseconds = Int128(elapsed.seconds) * 1000 + Int128(elapsed.attoseconds / 1_000_000_000_000_000)
-        return from.adding(days: daysPerSecond * Fraction(milliseconds, 1000))
+        let reached = from.julianDay + daysPerSecond * Fraction(milliseconds, 1000)
+        let perDay: Int128 = 86_400_000
+        return Moment(julianDay: Fraction((reached * Fraction(perDay) + Fraction(1, 2)).floor, perDay))
     }
 
     /// A speed as typed: a whole number, a decimal (`0.5`) or a fraction (`1/24`), in days a

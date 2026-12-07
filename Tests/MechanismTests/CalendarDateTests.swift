@@ -126,5 +126,8 @@ import Testing
         #expect(try date("1582-09-04").adding(months: 1) == date("1582-10-04"))
         #expect(try date("2026-12-07").adding(months: -24) == date("2024-12-07"))
         #expect(try date("-4712-03-01").adding(months: -3) == nil)                // before Julian day 0
+        #expect(try date("800000000000000000-01-01").adding(months: 1)?.month == 2) // no overflow
+        #expect(try date("2026-12-07").adding(months: .max) != nil)              // absurd but no trap
+        #expect(try date("2026-12-07").adding(months: .min) == nil)
     }
 }
