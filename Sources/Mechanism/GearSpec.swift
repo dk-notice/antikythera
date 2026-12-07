@@ -121,9 +121,10 @@ public struct GearSpec: Sendable, Equatable {
         // match o1 [F2008-SI p.22].
         .hypothetical("m3", 27, pitch: 27 * 0.466 / 2),                                            // chosen: e3's module (step 3a)
         // n1 closes b–m–n: the axes b, m and n lie on one line, b to m 47 mm and b to n 65 mm
-        // [IAM2016 §1.5], less m2's pitch radius and the mesh allowance. m2's measured teeth are
-        // shallow (root 3.7, tip 4.0), so n1's teeth stop 0.1 mm short of m2's root circle rather
-        // than reaching a full module out: with n and m 18 mm apart a module would cut into m2.
+        // [IAM2016 §1.5], less m2's pitch radius (3.9 [F2021-SI Table S8]) and the mesh allowance.
+        // m2's measured teeth are shallow (root 3.7, tip 4.0 [F2021-SI Table S8]), so n1's teeth
+        // stop 0.1 mm short of m2's root circle rather than reaching a full module out: with n and
+        // m 18 mm apart a module would cut into m2 (BackGearMeshTests catches it).
         .hypothetical("n1", 53, pitch: 65 - 47 - 3.9 - BackLayout.meshAllowance,
                       tip: 65 - 47 - 3.7 - 0.1),                                                   // chosen to close [IAM2016 §1.5] (step 3a); tip chosen (step 4a)
         .hypothetical("n2", 15, pitch: 15 * 0.5 / 2),                                              // chosen: module 0.5 (step 3a)

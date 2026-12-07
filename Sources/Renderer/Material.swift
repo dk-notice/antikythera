@@ -33,6 +33,10 @@ public struct Material: Sendable, Equatable {
     /// pale and peach-colored in the studio light.
     public static let bronze = metal(linear(fromSRGB: [0.74, 0.52, 0.30]), roughness: 0.3)
 
+    /// Bronze washed out towards grey, for parts the app shows as hypothetical: the same metal, so
+    /// the scene reads as one machine, but plainly a different part. Chosen by eye (step 4a).
+    public static let paleBronze = metal(linear(fromSRGB: [0.70, 0.66, 0.60]), roughness: 0.45)
+
     /// What's impossible about this material, empty if nothing. The shader takes every value as
     /// given, so a roughness past 1 would draw something odd without any error;
     /// `FrameRenderer.renderFrame` refuses such a scene.

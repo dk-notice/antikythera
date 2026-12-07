@@ -78,6 +78,7 @@ private struct MomentLabel: View {
         VStack(alignment: .leading, spacing: 2) {
             Text("\(date.description) UT · \(date.historicalYear)")
             Text("b1 \(String(format: "%.2f", degrees))°")
+            Text("Pale gears: hypothetical, no physical evidence")
         }
         .font(.system(size: 12).monospacedDigit())
         .foregroundStyle(.white.opacity(0.85))

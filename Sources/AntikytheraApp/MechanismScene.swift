@@ -3,32 +3,11 @@ import Mechanism
 import Renderer
 import simd
 
-/// The plates that can be shown or hidden, so the gearing behind them can be seen.
-enum Plate: String, CaseIterable, Comparable {
-    case front, back
-
-    static func < (a: Plate, b: Plate) -> Bool { a.rawValue < b.rawValue }
-
-    /// Hidden until steps 5 and 6 put dials on them: blank plates would only hide the gearing
-    /// (owner, 2026-12-06).
-    static let shownByDefault: Set<Plate> = []
-
-    /// A list such as `front,back`, or `none`; nil if a name is unknown.
-    static func set(from text: String) -> Set<Plate>? {
-        if text == "none" { return [] }
-        let plates = text.split(separator: ",").map { Plate(rawValue: String($0)) }
-        guard !plates.isEmpty, plates.allSatisfy({ $0 != nil }) else { return nil }
-        return Set(plates.compactMap { $0 })
-    }
-
-    /// The set written as `set(from:)` reads it.
-    static func text(_ plates: Set<Plate>) -> String {
-        plates.isEmpty ? "none" : plates.sorted().map(\.rawValue).joined(separator: ",")
-    }
-}
-
 /// The mechanism as the renderer sees it: every part's mesh uploaded once, and for a given moment
 /// each part placed at its angle. Holds no astronomy: the angles come from Mechanism.
+///
+/// Hypothetical gears (no physical evidence) are drawn in pale bronze, so they can be told from
+/// the surviving ones (CLAUDE.md, "Code style for this project"); the window's label says so.
 ///
 /// b1 and every gear behind it that turns about a fixed axis (`BackGearAngles`), each on its axis
 /// (`BackLayout`) in its layer's plane; a shaft on every back axis; the back plate and the front
@@ -41,7 +20,7 @@ final class MechanismScene {
         let offset: SIMD3<Float>
     }
 
-    private let gears: [(label: String, part: Part)]
+    private let gears: [(label: String, part: Part, isHypothetical: Bool)]
     private let shafts: [Part]
     private let plates: [Plate: [Part]]
 
@@ -51,7 +30,8 @@ final class MechanismScene {
             let spokes = label == "b1" ? SpokeLayout.b1 : SpokeLayout.back(for: spec)
             let center = BackLayout.center(of: label)
             return (label, Part(mesh: try renderer.upload(GearShape.mesh(for: spec, spokes: spokes)),
-                                offset: SIMD3(Float(center.x), Float(center.y), Float(BackLayout.middle(of: label)))))
+                                offset: SIMD3(Float(center.x), Float(center.y), Float(BackLayout.middle(of: label)))),
+                    spec.isHypothetical)
         }
         shafts = try BackLayout.axes.map { axis in
             let span = BackLayout.shaft(of: axis)
@@ -80,7 +60,7 @@ final class MechanismScene {
         var items = gears.map { gear in
             DrawItem(mesh: gear.part.mesh,
                      transform: Self.placed(gear.part.offset, turnedBy: BackGearAngles.angle(of: gear.label, at: moment)),
-                     material: .bronze)
+                     material: gear.isHypothetical ? .paleBronze : .bronze)
         }
         items += shafts.map { DrawItem(mesh: $0.mesh, transform: Self.placed($0.offset, turnedBy: 0), material: .bronze) }
         for plate in Plate.allCases where shown.contains(plate) {

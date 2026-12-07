@@ -43,7 +43,7 @@ import Testing
                      "--size 640x400", "--readout --view back",
                      "--layout", "--layout a.svg --readout", "--layout a.svg --view front",
                      "--layout a.svg --face side", "--layout a.svg --face", "--readout --face front",
-                     "--plates side", "--plates", "--plates front,side", "--readout --plates back",
+                     "--plates side", "--plates", "--plates front,side", "--plates front,", "--readout --plates back",
                      "--layout a.svg --plates back"] {
             #expect(parse(line) == nil, "\(line)")
         }
