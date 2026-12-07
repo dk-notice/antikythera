@@ -8,6 +8,7 @@ Everything it does can also be done without the window, or sent to a running win
 
 - `--render` draws one frame offscreen and saves it as a PNG;
 - `--readout` prints the moment and every dial's reading;
+- `--layout` writes a flat drawing of the back face as an SVG file ([layout.md](layout.md));
 - `--control` makes the window listen for commands on a local socket, which
   `scripts/control.sh` sends.
 
@@ -18,6 +19,7 @@ Everything it does can also be done without the window, or sent to a running win
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
 .build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--size 1920x1080]
 .build/release/Antikythera --readout --date -204-05-12
+.build/release/Antikythera --layout back.svg --date -204-08-25
 .build/release/Antikythera --control                         # the window, listening for commands
 scripts/make-app.sh && open build/Antikythera.app            # as an ordinary Mac app
 ```
@@ -36,7 +38,7 @@ Each prints the window's reply (one line, `date -0204-08-11 20:51:00`; one per r
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render`, `--view` with
-`--readout`) and unknown commands are refused rather than ignored: a bad option prints the usage
+`--readout` or `--layout`) and unknown commands are refused rather than ignored: a bad option prints the usage
 and exits 2, a failed `--render` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
 says otherwise (1 to 16384 a side). Without `--date` the window opens at the moment it was
 started and stays there; it doesn't follow the clock.

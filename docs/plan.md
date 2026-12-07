@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–2 done; step 3 is next.
+**Status:** Part 1 (steps 1–9); steps 0–2 and 3a done; step 3b is next.
 
 ## Finished steps
 
@@ -15,6 +15,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 1 | Skeleton: b1 turning with the date in a window, `--render`, `--readout`, the control channel, calendar dates, `scripts/make-app.sh` |
 | 2a | Back trains as exact fractions, the epoch check (FM1 at 13:21 UT), each back pointer's reading in `--readout` |
 | 2b | The Moon's pin-and-slot, longitude and phase; every back dial read by name (Metonic year and month, Games, Callippic, Exeligmos) |
+| 3a | The back face's layout: every back arbor placed, gear specs and layers, the back plate, both spirals and the small dials, each pointer's direction; the Games year at its tilted dividers; `--layout` drawing |
 
 ## Batch-end checks
 
@@ -78,7 +79,7 @@ published years, and every month name surviving on the dial falls in its cell [J
 
 Split into 3a and 3b (owner, 2026-12-06): one session each. The owner approves both drawings in
 `docs/features/layout.md` before step 4. The drawings are written by the app itself
-(`--layout <file.svg> --face back|front`), from the same numbers the code uses. Each number is
+(`--layout <file.svg>`, the back face; 3b adds `--face front`), from the same numbers the code uses. Each number is
 marked measured (paper and figure, scaled by gears of known size) or chosen.
 
 #### 3a — The back face

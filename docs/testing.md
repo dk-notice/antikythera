@@ -22,8 +22,7 @@ The plan is four layers, from cheapest to strongest ([research.md](research.md#t
    wrong in exactly its known ways, so the tolerance is two-sided.
 4. **Eclipses:** the generated glyphs against the surviving ones and NASA's eclipse canon.
 
-Besides these: **architecture** (which module may import what), **geometry** (closed solids, and
-later no overlaps and meshing distances), **reference images** of rendered frames, and the
+Besides these: **architecture** (which module may import what), **geometry** (closed solids; in the layout, meshing distances and no overlaps), **reference images** of rendered frames, and the
 **commands** through the control channel.
 
 A reference image that no longer matches writes the new frame and a difference image to
@@ -35,9 +34,9 @@ the new one.
 | Suite | Covers |
 |---|---|
 | `ArchitectureTests` | Each module imports only what `CLAUDE.md`'s table allows; Mechanism never reads the system clock; every folder under `Sources/` is in the table; the import reader understands every form of `import` |
-| `MechanismTests` | `FractionTests` (exact arithmetic), `CalendarDateTests` (Meeus's examples both ways, every day from 600 BC to AD 2200, the 1582 reform, leap days, the written form), `MainDriveTests` (b1's turns and angle from the date), `BackGearingTests` (each back train's ratio against its period relation), `EpochTests` (the starting state the epoch check settled), `BackDialsTests` (each back dial's cycle closes; the two spirals stay in step), `MetonicCalendarTests` (the calendar's months against those surviving on the dial; the Games, Callippic and Exeligmos dials by name), `MoonTests` (the pin-and-slot's correction, the Moon's mean motion and phase) |
+| `MechanismTests` | `FractionTests` (exact arithmetic), `CalendarDateTests` (Meeus's examples both ways, every day from 600 BC to AD 2200, the 1582 reform, leap days, the written form), `MainDriveTests` (b1's turns and angle from the date), `BackGearingTests` (each back train's ratio against its period relation), `EpochTests` (the starting state the epoch check settled), `BackDialsTests` (each back dial's cycle closes; the two spirals stay in step), `MetonicCalendarTests` (the calendar's months against those surviving on the dial; the Games, Callippic and Exeligmos dials by name), `MoonTests` (the pin-and-slot's correction, the Moon's mean motion and phase), `BackLayoutTests` (meshing distances, no gears colliding in a layer or across a shaft, everything on the plate, the spirals' slots), `BackPointerTests` (the back pointers' directions at the start of Metonic year 1 and on the fragments' date) |
 | `GeometryTests` | `GearShapeTests`: b1 is a closed solid with its published teeth, spokes and holes |
-| `AppTests` | `ReadoutTests`, `LaunchOptionsTests`, `ReferenceImageTests` (stored frames of b1, front and back, in `Tests/AppTests/References/`), `ControlChannelTests` (commands over a real socket) |
+| `AppTests` | `ReadoutTests`, `LaunchOptionsTests`, `LayoutDrawingTests` (the `--layout` SVG), `ReferenceImageTests` (stored frames of b1, front and back, in `Tests/AppTests/References/`), `ControlChannelTests` (commands over a real socket) |
 
 `RendererTests` doesn't exist yet: the renderer is tested through `ReferenceImageTests`. Not
 tested: how the window feels (dragging, zooming) and whether the look is right, which are

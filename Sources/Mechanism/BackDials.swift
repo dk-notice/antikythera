@@ -3,7 +3,7 @@
 ///
 /// Readings are in the dial's own units, counted the way the dial runs: cells from the start of
 /// cell 1 for the spirals, turns from the dial's start for the subsidiary dials. Which way each
-/// dial's start faces on the plate is layout (step 3). The back dials are read from the back, so
+/// dial's start faces on the plate is `BackDialLayout`. The back dials are read from the back, so
 /// an arbor turning anticlockwise seen from the front (negative) moves its pointer clockwise there.
 public struct BackDials: Sendable, Equatable {
     /// Metonic spiral: 235 month cells in 5 turns, 19 years; 0 ..< 235.
