@@ -68,10 +68,11 @@ public enum BackGearAngles {
     }
 
     /// A gear's angle at `moment`: radians clockwise seen from the front, in 0 ..< 2π. The arbor's
-    /// whole turns are taken off exactly before anything becomes a double.
-    public static func angle(of gear: String, at moment: Moment) -> Double {
+    /// whole turns are taken off exactly before anything becomes a double. `options` matters only
+    /// to the Moon's uneven train, re-meshed when re-anchored (`LunarTable`).
+    public static func angle(of gear: String, at moment: Moment, options: ReconstructionOptions = .standard) -> Double {
         if gear == "b1" { return MainDrive.angle(at: moment) }
-        if LunarTable.gears.contains(gear) { return LunarTable.angle(of: gear, at: moment) }
+        if LunarTable.gears.contains(gear) { return LunarTable.angle(of: gear, at: moment, options: options) }
         guard let arbor = arbors[gear], let start = startingAngles[gear] else {
             preconditionFailure("BackGearAngles: \(gear) doesn't turn about a fixed axis")
         }

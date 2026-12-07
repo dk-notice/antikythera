@@ -19,8 +19,12 @@
 ///
 /// What a person re-setting the bronze machine could do bounds the corrections: the Date pointer
 /// and the calendar ring move together by whole holes, so the Egyptian date stays as it was, and
-/// the Moon's anomaly moves by whole teeth of k1, which carries its pin (chosen, step 8d). The
-/// gears themselves are drawn where the faithful gearing puts them.
+/// the Moon's anomaly moves by whole teeth of k1, which carries its pin (chosen, step 8d). So k1
+/// and the Moon's train after it (`LunarTable`) and the planets' pin gears are re-meshed; every
+/// other gear stays where the faithful gearing puts it, and the pointers, rings and the Dragon
+/// Hand are set on their tubes and arbors: the Moon pointer then stands off b3 by a fixed angle,
+/// and the true Sun's pointer off its follower, as each planet's ring stands off its follower.
+/// The phase sphere's gears (b0, q1) aren't re-meshed in the drawing.
 public struct Reanchor: Sendable, Equatable {
     /// The real sky's motion from the epoch to the anchor date, and the planets' places there,
     /// degrees. The motions are unwrapped: whole turns included.
@@ -87,11 +91,12 @@ public struct Reanchor: Sendable, Equatable {
 
         // The anomaly: k1 turns on the table with e3 − e2 (`BackDials`), and can only be put back
         // where its teeth mesh e5's.
-        let anomalyPerYear = (BackGearing.e3.rate - BackGearing.e2.rate).doubleValue
-        let teeth = Double(GearSpec.back("k1")!.teeth)
-        let anomalyTurns = sky.moonAnomaly / 360 - years.doubleValue * anomalyPerYear
-        let wholeTeeth = (anomalyTurns * teeth).rounded() / teeth
-        anomalyShift = Self.days(wholeTeeth / anomalyPerYear * year.doubleValue)
+        // Exactly, so k1's teeth land exactly in e5's gaps.
+        let anomalyPerYear = BackGearing.e3.rate - BackGearing.e2.rate
+        let teeth = GearSpec.back("k1")!.teeth
+        let anomalyTurns = sky.moonAnomaly / 360 - years.doubleValue * anomalyPerYear.doubleValue
+        let wholeTeeth = Fraction(Int128((anomalyTurns * Double(teeth)).rounded()), Int128(teeth))
+        anomalyShift = wholeTeeth / anomalyPerYear * year
 
         // The nodes: the Dragon Hand's train, −5/93 of a turn a year.
         let nodePerYear = DragonHand.turnsPerYear.doubleValue

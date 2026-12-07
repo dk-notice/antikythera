@@ -27,7 +27,7 @@ let package = Package(
         .testTarget(name: "GeometryTests", dependencies: ["Geometry", "Mechanism"]),
         // The whole app as `--render`, `--readout` and the control channel run it. Stored
         // reference images are read from References/ by path, not bundled.
-        .testTarget(name: "AppTests", dependencies: ["AntikytheraApp", "Mechanism", "Renderer"],
+        .testTarget(name: "AppTests", dependencies: ["AntikytheraApp", "Mechanism", "ModernSky", "Renderer"],
                     exclude: ["References"]),
         // Reads the source files as text; depends on no module.
         .testTarget(name: "ArchitectureTests"),

@@ -27,14 +27,14 @@ enum Readout {
             moon phase: \(angle(moon.phase))° (\(moon.phaseName))\(moon.phase == moon.elongation ? "" : "; elongation \(angle(moon.elongation))°")
             moon phase gearing: \(moonPhase(options.moonPhase))
             lunar anomaly: \(turns(moon.anomalyTurns)) of a turn since apogee
-            moon train: \(moonTrain(at: moment)) clockwise from the front
+            moon train: \(moonTrain(at: moment, options: options)) clockwise from the front
             \(planetLines(at: moment, options: options))
             dragon hand: \(dragonHand(at: moment, options: options))
             pointer reset: \(pointerReset(options.pointerReset))
             metonic: year \(month.year), month \(month); \(cell(dials.metonicCell, of: 235))\(stopped(dials.metonicStop))
             saros: \(cell(dials.sarosCell, of: 223))\(stopped(dials.sarosStop))
-            saros glyph: \(dials.sarosStop == nil ? currentGlyph(dials.sarosCellNumber, at: moment) : stoppedGlyph)
-            next saros glyph: \(dials.sarosStop == nil ? nextGlyph(after: dials.sarosCellNumber, at: moment) : stoppedGlyph)
+            saros glyph: \(dials.sarosStop == nil ? currentGlyph(dials.sarosCellNumber, at: moment, options: options) : stoppedGlyph)
+            next saros glyph: \(dials.sarosStop == nil ? nextGlyph(after: dials.sarosCellNumber, at: moment, options: options) : stoppedGlyph)
             callippic: period \(dials.callippicPeriod) of 4 (19 years each); \(turns(dials.callippicTurns)) of a turn from straight down (hypothetical)
             games: year \(dials.gamesYear), \(dials.gamesFestivals.joined(separator: " and ")); \(turns(dials.olympiadTurns)) of a turn from straight down
             exeligmos: sector \(dials.exeligmosSector) of 3, add \(dials.exeligmosHours) hours; \(turns(dials.exeligmosTurns)) of a turn from zero
@@ -48,14 +48,16 @@ enum Readout {
             let planet = Planet(name, at: moment, options: options)
             return "\(name.rawValue): \(angle(planet.longitude))° (synodic angle \(angle(planet.synodicAngle))°; hypothetical)"
         }
-        return (planets + ["planet calibration: \(planetCalibration(options.planetCalibration))"]).joined(separator: "\n")
+        return (planets + ["planet calibration: \(planetCalibration(options.planetCalibration, reanchored: options.reanchor != nil))"]).joined(separator: "\n")
     }
 
-    /// "at the epoch, pin gears to the nearest whole tooth", or "… exactly".
-    static func planetCalibration(_ calibration: ReconstructionOptions.PlanetCalibration) -> String {
-        switch calibration {
-        case .wholeTooth: "at the epoch, pin gears to the nearest whole tooth"
-        case .exact: "at the epoch, pin gears exactly"
+    /// "at the epoch, pin gears to the nearest whole tooth", or "… exactly"; "on the anchor date"
+    /// when re-anchored, where they were set again (`Planet.Calibration`).
+    static func planetCalibration(_ calibration: ReconstructionOptions.PlanetCalibration, reanchored: Bool = false) -> String {
+        let when = reanchored ? "on the anchor date" : "at the epoch"
+        return switch calibration {
+        case .wholeTooth: "\(when), pin gears to the nearest whole tooth"
+        case .exact: "\(when), pin gears exactly"
         }
     }
 
@@ -170,23 +172,29 @@ enum Readout {
     static let stoppedGlyph = "none until the pointer is reset"
 
     /// The glyph in the pointer's cell, with the dates it predicts in this Saros cycle, or "none".
-    static func currentGlyph(_ cell: Int, at moment: Moment) -> String {
+    /// Re-anchored, the Saros pointer reads the faithful dial `Reanchor.monthShift` later, so its
+    /// cycle is the one running then and each date the dial gives comes that much earlier.
+    static func currentGlyph(_ cell: Int, at moment: Moment, options: ReconstructionOptions = .standard) -> String {
         guard let glyph = EclipseGlyphs.glyph(inCell: cell) else { return "none" }
-        return glyphLine(glyph, cycle: EclipseGlyphs.cycle(at: moment))
+        let shift = options.reanchor?.monthShift ?? Fraction(0)
+        return glyphLine(glyph, cycle: EclipseGlyphs.cycle(at: moment.adding(days: shift)), shift: shift)
     }
 
     /// The next glyph the pointer will reach, in this cycle or, past cell 223, the next.
-    static func nextGlyph(after cell: Int, at moment: Moment) -> String {
+    static func nextGlyph(after cell: Int, at moment: Moment, options: ReconstructionOptions = .standard) -> String {
         let glyph = EclipseGlyphs.glyph(after: cell)
-        return glyphLine(glyph, cycle: EclipseGlyphs.cycle(at: moment) + (glyph.cell > cell ? 0 : 1))
+        let shift = options.reanchor?.monthShift ?? Fraction(0)
+        return glyphLine(glyph, cycle: EclipseGlyphs.cycle(at: moment.adding(days: shift)) + (glyph.cell > cell ? 0 : 1), shift: shift)
     }
 
     /// "Σ Η Ζ2 in cell 125: full moon -0194-05-22 09:09:46 UT, new moon -0194-06-06 …": a glyph and
-    /// the moments the dial gives for its full moon (lunar) and new moon (solar).
-    static func glyphLine(_ glyph: EclipseGlyphs.Glyph, cycle: Int) -> String {
+    /// the moments the dial gives for its full moon (lunar) and new moon (solar), `shift` days
+    /// earlier when re-anchored.
+    static func glyphLine(_ glyph: EclipseGlyphs.Glyph, cycle: Int, shift: Fraction = Fraction(0)) -> String {
+        let back = -shift
         let dates = [
-            glyph.isLunar ? "full moon \(CalendarDate(EclipseGlyphs.fullMoon(inCell: glyph.cell, cycle: cycle))) UT" : nil,
-            glyph.isSolar ? "new moon \(CalendarDate(EclipseGlyphs.newMoon(inCell: glyph.cell, cycle: cycle))) UT" : nil,
+            glyph.isLunar ? "full moon \(CalendarDate(EclipseGlyphs.fullMoon(inCell: glyph.cell, cycle: cycle).adding(days: back))) UT" : nil,
+            glyph.isSolar ? "new moon \(CalendarDate(EclipseGlyphs.newMoon(inCell: glyph.cell, cycle: cycle).adding(days: back))) UT" : nil,
         ].compactMap { $0 }
         return "\(glyph) in cell \(glyph.cell): \(dates.joined(separator: ", "))"
     }
@@ -203,8 +211,8 @@ enum Readout {
     }
 
     /// Each gear of the Moon's uneven train at its angle: "k1 12.3456°, k2 …, b3 …" (`LunarTable`).
-    static func moonTrain(at moment: Moment) -> String {
-        LunarTable.gears.map { "\($0) \(angle(BackGearAngles.angle(of: $0, at: moment) * 180 / .pi))°" }
+    static func moonTrain(at moment: Moment, options: ReconstructionOptions = .standard) -> String {
+        LunarTable.gears.map { "\($0) \(angle(BackGearAngles.angle(of: $0, at: moment, options: options) * 180 / .pi))°" }
             .joined(separator: ", ")
     }
 

@@ -125,11 +125,11 @@ final class MechanismScene {
             let center = LunarTable.center(of: gear.label, at: moment)
             items.append(DrawItem(mesh: gear.mesh,
                                   transform: Self.placed(SIMD3(Float(center.x), Float(center.y), gear.z),
-                                                         turnedBy: BackGearAngles.angle(of: gear.label, at: moment)),
+                                                         turnedBy: BackGearAngles.angle(of: gear.label, at: moment, options: options)),
                                   material: .bronze))
         }
         for part in tableParts {
-            let center = part.on == "pin" ? LunarTable.pin(at: moment) : LunarTable.center(of: part.on, at: moment)
+            let center = part.on == "pin" ? LunarTable.pin(at: moment, options: options) : LunarTable.center(of: part.on, at: moment)
             items.append(DrawItem(mesh: part.mesh, transform: Self.placed(SIMD3(Float(center.x), Float(center.y), part.z), turnedBy: 0),
                                   material: .bronze))
         }

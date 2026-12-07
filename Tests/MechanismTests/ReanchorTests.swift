@@ -125,6 +125,32 @@ import ModernSky
         #expect(abs(moved - moved.rounded()) < 1e-6)
     }
 
+    /// Re-anchored, k1 is put back on e5 by whole teeth, so the Moon's train still meshes and
+    /// the pin stays in k2's slot; b3 turns with the re-anchored anomaly, and the Moon pointer,
+    /// set on its arbor, stands a fixed angle off it. The true Sun's pointer stands a fixed angle
+    /// off its follower, as faithfully.
+    @Test func gearingStaysMeshedAndPointersStayOnTheirArbors() {
+        let options = Self.options(Self.anchor)
+        let k1Tooth = 2 * Double.pi / Double(GearSpec.back("k1")!.teeth)
+        var b3Offsets: [Double] = [], sunOffsets: [Double] = []
+        for days in stride(from: -4_000, through: 4_000, by: 97) {
+            let moment = Self.anchorDate.adding(days: Fraction(days))
+            let teeth = (BackGearAngles.angle(of: "k1", at: moment, options: options) - BackGearAngles.angle(of: "k1", at: moment)) / k1Tooth
+            #expect(abs(teeth - teeth.rounded()) < 1e-6, "k1 moved by part of a tooth")
+            let pin = LunarTable.pin(at: moment, options: options), k2 = LunarTable.center(of: "k2", at: moment)
+            let slot = LunarTable.slotDirection(at: moment, options: options)
+            let across = (pin.x - k2.x) * cos(slot) - (pin.y - k2.y) * sin(slot)
+            #expect(abs(across) < 1e-6, "the pin left k2's slot")
+            let b3 = BackGearAngles.angle(of: "b3", at: moment, options: options) * 180 / .pi
+            b3Offsets.append(FrontDials.degrees(FrontDials(at: moment, options: options).moonPointer - b3))
+            sunOffsets.append(FrontDials.degrees(FrontGearAngles.trueSunFollower(at: moment) - FrontDials(at: moment, options: options).sunPointer))
+        }
+        for offsets in [b3Offsets, sunOffsets] {
+            let spread = offsets.map { min(abs($0 - offsets[0]), 360 - abs($0 - offsets[0])) }.max()!
+            #expect(spread < 1e-6)
+        }
+    }
+
     /// The lunar ring keeps the back dials' months: re-anchored, its pointer reads what the
     /// faithful one reads the month shift later.
     @Test func lunarRingKeepsTheBackDialsMonths() {
