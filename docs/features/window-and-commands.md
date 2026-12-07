@@ -3,7 +3,8 @@
 ## What it does
 
 The app shows the mechanism in a window, lit by a photographed studio, at a chosen moment, with
-the date and b1's angle in the bottom left corner. Drag to orbit, scroll or pinch to zoom.
+the date and b1's angle in the bottom left corner. Drag to orbit, scroll or pinch to zoom. A
+control bar along the bottom moves the date and runs the mechanism on by itself (below).
 Everything it does can also be done without the window, or sent to a running window:
 
 - `--render` draws one frame offscreen and saves it as a PNG;
@@ -32,14 +33,38 @@ Everything it does can also be done without the window, or sent to a running win
   Moon's phase sphere ([moon.md](moon.md));
 - `--planet-calibration whole-tooth|exact` and `--dragon-hand on|off` pick how the planets were set
   at the epoch and whether the Dragon Hand is fitted ([planets.md](planets.md));
+- `--run <days a second>` starts the window running from `--date` (or now): `1`, `0.5`, `1/24`,
+  negative to run backwards, at most 3652.5 (ten years a second) either way;
 - `--control` makes the window listen for commands on a local socket, which
   `scripts/control.sh` sends.
+
+### The control bar and keys
+
+| Control | Does | Command |
+|---|---|---|
+| Front, Back | look at a face | `view front`, `view back` |
+| − Year, − Month, − Day, Day +, Month +, Year + | step the date | `step -1 year` … `step 1 year` |
+| the date field | type a date in UT and press Return; Escape or a click elsewhere drops it; a date it can't read turns its border red | `date <date>` |
+| Now | the clock's moment | `now` |
+| ◀ ❚❚ ▶ | run backwards, stop, run forwards | `run -<speed>`, `stop`, `run <speed>` |
+| the speed menu | 1 hour, 1 day, 1 week, 30 days or 1 year a second; picking one runs at it, in the last run's direction | `run <days a second>` |
+| ←, → (⇧ for a month) | step a day (a month) | `step ±1 day`, `step ±1 month` |
+| space | run at the last speed, or stop | `run <last speed>`, `stop` |
+
+The keys work whatever was clicked last, except while the date field is being typed in. A day
+step moves exactly one day; a month or year step keeps the day and time, a day the month lacks
+becoming its last (31 January + 1 month is 28 or 29 February, `CalendarDate.adding(months:)`).
+The date field shows the moment in historians' form, `205 BC May 12 13:21:00`, and reads that or
+the command-line form; it also takes `May 12 205 BC`, `BCE`/`CE`, and month names cut to three
+letters (`DateEntry`). Nothing earlier than 4713 BC January 1 is shown: a step there is refused
+and a run backwards stops there.
 
 ## How to use it
 
 ```
 .build/release/Antikythera                                   # the window, now, from the front
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
+.build/release/Antikythera --date -204-05-12T13:21 --run 365.25    # at the epoch, b1 turning once a second
 .build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--plates front,back,circular|none] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--size 1920x1080]
 .build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off]
 .build/release/Antikythera --glyphs --date -204-05-12
@@ -53,6 +78,11 @@ With a window started with `--control`:
 
 ```
 scripts/control.sh date -204-08-11T20:51     # show that moment
+scripts/control.sh date "205 BC May 12 13:21"   # the same form the date field takes
+scripts/control.sh step -1 month             # step: a whole number of days, months or years
+scripts/control.sh now                       # the clock's moment
+scripts/control.sh run 30                    # run on at 30 days a second (negative: backwards)
+scripts/control.sh stop                      # stop where the run has got to
 scripts/control.sh view back                 # look at a face: front or back
 scripts/control.sh camera 30 20 400          # orbit and zoom: yaw°, pitch°, distance in mm
 scripts/control.sh plates back               # which plates to draw: a list of front, back, circular, or none
@@ -68,14 +98,16 @@ scripts/control.sh planet-calibration exact  # the planets' pin gears: whole-too
 scripts/control.sh dragon-hand on            # the Dragon Hand: on or off
 ```
 
-Each prints the window's reply (one line, `date -0204-08-11 20:51:00`; one per reading for `readout`; the reset commands' replies are in [pointer-reset.md](pointer-reset.md), the leap step's in
+Each prints the window's reply (one line, `date -0204-08-11 20:51:00`; `step` and `now` answer
+as `date` does, `run 30` with `running 30 days a second from <date>`, `stop` with `stopped at
+<date>` or `not running; date <date>`; one per reading for `readout`; the reset commands' replies are in [pointer-reset.md](pointer-reset.md), the leap step's in
 [sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md)), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render`, `--view` with
 `--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
-`--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration` or `--dragon-hand` with `--glyphs` or `--layout`, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
+`--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration` or `--dragon-hand` with `--glyphs` or `--layout`, `--run` with anything but the window, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
 `--moon-phase carman-di-cocco`) and unknown commands are refused rather than ignored: a bad option prints the usage
 and exits 2, a failed `--render` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
 says otherwise (1 to 16384 a side). Without `--date` the window opens at the moment it was
@@ -87,6 +119,12 @@ below; zooming goes from 40 to 1200 mm. In `camera`, yaw 0 is the front and 180 
 positive pitch puts the camera below b1, looking up.
 
 ## How it works
+
+- **Running** (`Running`): a run keeps where it started, when (on the app's monotonic clock) and
+  its speed. Before each frame and each command the window works the moment out afresh as start
+  plus speed × time elapsed, timed to the millisecond and rounded to the nearest millisecond of
+  the mechanism's time; nothing is added up frame by frame. A date change or step while running
+  starts the run again from there at the same speed.
 
 - **One path for every action.** Each thing the window does is a `ControlCommand` run by
   `Viewer.perform`: dragging and scrolling send `camera`, and the control channel sends any of
@@ -114,6 +152,8 @@ positive pitch puts the camera below b1, looking up.
 - `Sources/AntikytheraApp/`: `AntikytheraMain.swift` (entry), `LaunchOptions.swift`,
   `AntikytheraApp.swift` (window, date label), `MechanismView.swift`, `Viewer.swift`,
   `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismScene.swift`, `Plate.swift`,
+  `ControlBar.swift` (the bar), `DateKeys.swift` (the keys), `DateEntry.swift` (typed dates),
+  `Running.swift`,
   `Readout.swift`, `LayoutDrawing.swift` and `FrontLayoutDrawing.swift` (`--layout`)
 - `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`, `Material.swift`,
   `Camera.swift`, `OffscreenImage.swift`, `RenderScene.swift`, `GPUMesh.swift`, and the studio
@@ -128,6 +168,13 @@ positive pitch puts the camera below b1, looking up.
   `leap-step`, `step-ring`, `moon-phase` and `calendar-ring`; bad commands answered `error:` with nothing
   changed; a client that hangs up before its reply leaves the channel working; a second channel
   at a taken path is refused.
+- `ControlChannelTests/stepsRunsAndStops`: `step`, `now`, `run` and `stop` over the socket with
+  the test's own clock: a day a second for 3 s reads three days on, a date change while running
+  carries on from it, a run backwards stops at 4713 BC January 1, a step before it is refused.
+- `DateEntryTests` (both typed forms, the historians' form shown and read back, mistakes
+  refused), `RunningTests` (speeds read exactly; 2.5 s at a year a second backwards lands exactly
+  2.5 × 365¼ days back; odd speeds stay on the millisecond grid),
+  `CalendarDateTests/addingMonthsKeepsTheDayAndTime`.
 - `LaunchOptionsTests`, `ReadoutTests`, `ReferenceImageTests` (three stored frames).
 - Removing the SIGPIPE guard made `ControlChannelTests` crash the test run (one-off, step 1).
 - `build/Antikythera.app` started with `--control` and driven with `scripts/control.sh`:
@@ -137,8 +184,17 @@ positive pitch puts the camera below b1, looking up.
   holding a connection open delayed the next command by 4.5 s, then it was answered (one-off,
   step 1).
 
+- The bar in the running window, with computer use (one-off, step 8a): the app started with
+  `--control --date -204-05-12T13:21 --run 1`, one window screenshot showed the bar's buttons, the
+  date field and the speed menu, the field reading the same moment as the label while running;
+  `step`, `date` in both forms, `run 365.25` (two readouts about four days apart), `stop`, a
+  refused `run 0` and `now` answered over the channel. The first look found the field stuck at
+  the launch date and holding the typing cursor; fixed, then a second screenshot.
+
 ## Not checked
 
+- Typing into the date field, clicking the bar's buttons and the keys (←/→, ⇧, space), by
+  hand; their commands are tested through the channel. How running looks at each speed.
 - How dragging, scrolling and pinching feel, the date label's look ("Reset needed" and
   "Calendar ring off" included), View → Plates, View → Reset Spiral Pointers and View → Step
   Calendar Ring: by hand.
@@ -146,8 +202,12 @@ positive pitch puts the camera below b1, looking up.
 
 ## Known limits
 
-- One window; no date picker or crank yet (step 8). The window's date changes only through the
-  control channel.
+- One window; no crank yet (step 8c) and no Settings panel (step 8b).
+- `--date` takes only the command-line form (`-204-05-12T13:21`): given at launch through `open
+  … --args`, `205 BC May 12 13:21` stopped the window opening (one-off, step 8a).
+- The date field reads the historians' form with the year first or last: `5 May 12` is read as
+  AD 5 May 12, not 5 May AD 12.
+- While running, the label and the date field are redrawn every frame.
 - The window draws every display refresh, even when nothing changes.
 - `capture` doesn't include the date label.
 
@@ -157,8 +217,16 @@ positive pitch puts the camera below b1, looking up.
   of field wait for Part 2 (owner, 2026-12-06).
 - Edges smoothed by 4× multisampling rather than Lepine's temporal antialiasing: it needs no
   history between frames, so a still and a window frame are drawn the same way (step 1).
-- No keyboard controls for the date in step 1; the control channel is enough until step 8
-  (owner, 2026-12-06).
+- No keyboard controls for the date in step 1; the control channel was enough until step 8
+  (owner, 2026-12-06). Step 8a added ←/→, ⇧←/⇧→ and space (owner, 2026-12-07).
+- A run's moment is worked out from its start, never added up, and rounded to the millisecond so
+  its fraction's denominator can't grow from run to run until Mechanism overflows (step 8a).
+- Speeds up to ten years a second either way, so at 120 frames a second b1 moves less than a third
+  of a turn a frame (chosen, step 8a). The bar's step "month" is a calendar month, not a lunar one
+  (step 8a).
+- The keys come through a window-wide key monitor, not the 3D view's own key handling, so they
+  work after a click on a bar button; the 3D view takes keyboard focus at launch and on a click,
+  or the date field would hold it and stop following the moment (step 8a).
 - The named views look from 20° below rather than straight on: straight on, the flat bronze faces
   reflect one patch of the studio and read as a flat disc (step 1).
 - The control channel ignores SIGPIPE for the whole process: setting `SO_NOSIGPIPE` on each

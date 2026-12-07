@@ -3,8 +3,9 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
-///         opens the window; --control also listens for commands (`ControlChannel`)
+///     Antikythera [--date <date>] [--run <days a second>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
+///         opens the window, running from the date if --run says how fast (`Running.speed`);
+///         --control also listens for commands (`ControlChannel`)
 ///     Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
 ///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>]
@@ -63,9 +64,11 @@ struct LaunchOptions: Equatable {
     var calendarRing = ReconstructionOptions.CalendarRingKind.egyptian365
     var planetCalibration = ReconstructionOptions.PlanetCalibration.wholeTooth
     var dragonHand = false
+    /// Days a second to run the window at from the start; nil: standing still.
+    var run: Fraction?
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--view front|back] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--view front|back] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
                Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--size <width>x<height>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>]
                Antikythera --glyphs [--date <date>]
@@ -118,10 +121,18 @@ struct LaunchOptions: Equatable {
                     control = .some(nil)
                 }
             case "--date":
+                // Only the command-line form: given at launch, `205 BC May 12 13:21` stopped the
+                // window opening (step 8a), so the historians' form is for the date field and the
+                // `date` command.
                 guard let text = rest.popFirst(), let date = CalendarDate(text) else {
                     return .failure(CommandError("--date needs a date such as -204-05-12 or 2026-12-06T18:30"))
                 }
                 options.date = date
+            case "--run":
+                guard let text = rest.popFirst(), let speed = Running.speed(text) else {
+                    return .failure(CommandError("--run needs days a second, not 0, at most 3652.5 (ten years) either way: e.g. --run 1, --run -1/24"))
+                }
+                options.run = speed
             case "--view":
                 guard let text = rest.popFirst(), let view = OrbitCamera.View(rawValue: text) else {
                     return .failure(CommandError("--view needs front or back"))
@@ -189,6 +200,9 @@ struct LaunchOptions: Equatable {
             }
         }
         // Options the action wouldn't use are refused, not ignored, so none seems to take effect.
+        if (render != nil || readout || glyphs || layout != nil) && options.run != nil {
+            return .failure(CommandError("--run is for the window only"))
+        }
         if render == nil && arguments.contains("--size") {
             return .failure(CommandError("--size is for --render only"))
         }

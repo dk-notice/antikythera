@@ -20,9 +20,11 @@ struct AntikytheraApp: App {
         let renderer = try FrameRenderer()
         let options = AntikytheraApp.launchOptions
         let moment = options.moment
-        return Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
-                      moment: moment, view: options.view, plates: options.plates,
-                      options: options.reconstruction(at: moment))
+        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+                            moment: moment, view: options.view, plates: options.plates,
+                            options: options.reconstruction(at: moment))
+        if let speed = options.run { _ = try viewer.perform(.run(daysPerSecond: speed)) }
+        return viewer
     }
 
     var body: some Scene {
@@ -31,7 +33,12 @@ struct AntikytheraApp: App {
             case .success(let viewer):
                 MechanismView(viewer: viewer)
                     .ignoresSafeArea()
-                    .overlay(alignment: .bottomLeading) { MomentLabel(viewer: viewer) }
+                    .overlay(alignment: .bottom) {
+                        VStack(alignment: .leading, spacing: 0) {
+                            MomentLabel(viewer: viewer)
+                            ControlBar(viewer: viewer)
+                        }
+                    }
                     .task { appDelegate.startControlChannel(for: viewer) }
             case .failure(let error):
                 Text("Antikythera can't draw: \(String(describing: error))")

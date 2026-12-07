@@ -23,9 +23,33 @@ struct MechanismView: NSViewRepresentable {
 }
 
 /// An `MTKView` that turns mouse and trackpad input into the viewer's `camera` command, the one
-/// the control channel sends too.
+/// the control channel sends too, and the window's date keys into theirs (`DateKeys`).
 final class OrbitingMTKView: MTKView {
     var viewer: Viewer?
+    private var keyMonitor: Any?
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }
+        keyMonitor = nil
+        guard let window else { return }
+        // Otherwise macOS puts the typing cursor in the control bar's date field at launch, and the
+        // field, being typed in, stops following the moment.
+        window.makeFirstResponder(self)
+        // A monitor rather than keyDown: the keys work whichever control was clicked last, except
+        // a text field being typed into (`DateKeys.handle` lets those through).
+        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { @MainActor [weak self] event in
+            guard let self, let viewer = self.viewer, event.window === self.window else { return event }
+            return DateKeys.handle(event, viewer: viewer) ? nil : event
+        }
+    }
+
+    override var acceptsFirstResponder: Bool { true }
+
+    /// A click on the mechanism ends typing in the date field.
+    override func mouseDown(with event: NSEvent) {
+        window?.makeFirstResponder(self)
+    }
 
     override func mouseDragged(with event: NSEvent) {
         // Dragging right turns the mechanism to the right, as if pushing its near side.
@@ -66,6 +90,7 @@ final class WindowRenderer: NSObject, MTKViewDelegate {
         guard let drawable = view.currentDrawable else { return }
         let texture = drawable.texture
         viewer.drawableSize = (texture.width, texture.height)
+        viewer.advance()
         do {
             try viewer.renderer.renderFrame(viewer.currentScene(),
                                             into: texture, drawable: drawable)

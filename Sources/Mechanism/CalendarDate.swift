@@ -85,6 +85,24 @@ public struct CalendarDate: Sendable, Hashable, CustomStringConvertible {
         return Moment(julianDay: Fraction(dayNumber) - Fraction(1, 2) + Fraction(secondOfDay, 86_400))
     }
 
+    /// The same day and time a number of calendar months later (negative: earlier); a year is 12.
+    /// A day the month lacks becomes its last (31 January + 1 month is 28 or 29 February), and a
+    /// day dropped in October 1582 becomes the 15th, the first day that exists after it. Nil
+    /// before Julian day 0.
+    public func adding(months: Int) -> CalendarDate? {
+        // Months counted from January of year 0, so BC years divide the same way as AD ones.
+        // In 128 bits, so a huge year or count can't overflow.
+        let total = Int128(year) * 12 + Int128(month - 1) + Int128(months)
+        let years = Self.floorDivide(total, 12)
+        guard let newYear = Int(exactly: years) else { return nil }
+        let newMonth = Int(total - years * 12) + 1
+        guard newYear >= -4712 else { return nil }
+        var newDay = min(day, Self.daysIn(month: newMonth, year: newYear,
+                                          julian: Self.isJulian(year: newYear, month: newMonth, day: 1)))
+        if newYear == 1582 && newMonth == 10 && (5...14).contains(newDay) { newDay = 15 }
+        return CalendarDate(year: newYear, month: newMonth, day: newDay, hour: hour, minute: minute, second: second)
+    }
+
     /// Whether the date is on the Julian calendar (before 15 October 1582).
     public var isJulian: Bool {
         Self.isJulian(year: year, month: month, day: day)

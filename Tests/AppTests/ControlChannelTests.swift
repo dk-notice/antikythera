@@ -68,6 +68,54 @@ import Renderer
         #expect(FileManager.default.fileExists(atPath: image.path))
     }
 
+    /// `step`, `now`, `run` and `stop`, as the control bar and its keys send them. Time is the
+    /// test's own clock, moved by hand, so the moment a run reaches is exact.
+    @Test func stepsRunsAndStops() async throws {
+        let renderer = try FrameRenderer()
+        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+                            moment: Epoch.moment, view: .front)
+        var time = ContinuousClock.now
+        viewer.clock = { time }
+        let path = "/tmp/antikythera-test-run-\(getpid()).sock"
+        let channel = try ControlChannel(path: path) { line in await viewer.respond(to: line) }
+        defer { channel.close() }
+
+        #expect(try await Self.send("step 1 day", to: path) == "date -0204-05-13 13:21:00\n")
+        #expect(try await Self.send("step -1 month", to: path) == "date -0204-04-13 13:21:00\n")
+        #expect(try await Self.send("step 205 years", to: path) == "date 0001-04-13 13:21:00\n")
+        #expect(try await Self.send("date 205 BC May 12 13:21", to: path) == "date -0204-05-12 13:21:00\n")
+        #expect(viewer.moment == Epoch.moment)
+
+        // A day a second for 3 s, then 2 s more after a date change; then stopped, time stands still.
+        #expect(try await Self.send("run 1", to: path) == "running 1 days a second from -0204-05-12 13:21:00\n")
+        time += .seconds(3)
+        #expect(try await Self.send("readout", to: path).contains("-0204-05-15 13:21:00"))
+        _ = try await Self.send("date -100-01-01", to: path)
+        time += .seconds(2)
+        #expect(try await Self.send("stop", to: path) == "stopped at -0100-01-03 00:00:00\n")
+        time += .seconds(5)
+        #expect(try await Self.send("stop", to: path) == "not running; date -0100-01-03 00:00:00\n")
+
+        // Running backwards past 4713 BC stops at its first day.
+        _ = try await Self.send("date -4712-01-03", to: path)
+        _ = try await Self.send("run -1", to: path)
+        time += .seconds(10)
+        viewer.advance()
+        #expect(viewer.moment == Viewer.earliest && viewer.running == nil)
+        #expect(try await Self.send("step -1 day", to: path).hasPrefix("error: before -4712-01-01"))
+        #expect(try await Self.send("step -1 year", to: path).hasPrefix("error"))
+        #expect(viewer.moment == Viewer.earliest)
+
+        // Now: the clock's moment, to the second.
+        let before = Moment(Date())
+        _ = try await Self.send("now", to: path)
+        #expect(!(viewer.moment < before) && !(Moment(Date()) < viewer.moment))
+
+        for bad in ["step 0 day", "step 1 week", "step day", "step 1.5 day", "run 0", "run fast", "run 4000", "stop now", "now please"] {
+            #expect(try await Self.send(bad, to: path).hasPrefix("error"), "\(bad)")
+        }
+    }
+
     /// `plates` shows and hides the plates, as View → Plates does: all three, shown at first,
     /// hide the gearing behind them; `plates none` shows the gearing, and showing the plates again
     /// covers it, frame for frame as before. Seen from the front without the front plate, the

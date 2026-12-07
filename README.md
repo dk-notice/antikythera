@@ -64,6 +64,7 @@ Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)).
 
 ```
 .build/release/Antikythera --date -204-05-12               # the window at 205 BC May 12 (UT)
+.build/release/Antikythera --date -204-05-12 --run 1       # ...running on at a day a second
 .build/release/Antikythera --render back.png --date -204-08-12T13:21 --view back
 .build/release/Antikythera --render gears.png --view back --plates none      # with every plate hidden, to see the gearing
 .build/release/Antikythera --readout --date -204-05-12     # the date and every reading, as text
@@ -74,7 +75,10 @@ Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)).
 scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from a terminal
 ```
 
-Drag to orbit, scroll or pinch to zoom. View → Plates shows or hides the front and back plates
+The bar along the window's bottom picks the face (Front, Back), steps the date a day, a month or a
+year either way, takes a typed date (`205 BC May 12 13:21` or `-204-05-12T13:21`), jumps to Now,
+and runs the mechanism on, forwards or backwards, from an hour to a year a second. Keys: ←/→ a
+day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, scroll or pinch to zoom. View → Plates shows or hides the front and back plates
 and the Circular Plate (all three are shown at first). Settings for the readout and the picture:
 `--pointer-reset`, `--leap-step`, `--moon-phase` and `--calendar-ring` ([commands](docs/features/window-and-commands.md)). Dates are UT, on the Julian calendar before
 15 October 1582; years are astronomical (205 BC is −204). Details:

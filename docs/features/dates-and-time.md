@@ -17,7 +17,9 @@ julian day: 1646678.50000
 ## How to use it
 
 Wherever a date is asked for (`--date`, the control channel's `date`), write it as
-`YYYY-MM-DD`, optionally followed by `T` or a space and `HH:MM` or `HH:MM:SS`, in UT:
+`YYYY-MM-DD`, optionally followed by `T` or a space and `HH:MM` or `HH:MM:SS`, in UT. The window's
+date field and the `date` command also take it as historians write it, `205 BC May 12 13:21`
+([window-and-commands.md](window-and-commands.md)).
 
 | Written | Means |
 |---|---|
@@ -39,6 +41,9 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
   nearest second.
 - **`Epoch`** is 205 BC May 12, 13:21 UT, the first full moon of the Saros dial [F2014;
   F2014-SI Table S6]: Julian day 1646679.05625. What else it holds: [back-gearing.md](back-gearing.md).
+- **Calendar months:** `CalendarDate.adding(months:)` moves by whole months keeping the day and
+  time; a day the month lacks becomes its last, a day dropped in October 1582 becomes the 15th.
+  It counts in 128 bits and returns nil before 4713 BC January 1.
 - Mechanism never reads the clock (`ArchitectureTests`). The App turns the system clock into a
   moment (`Moment(Date)` in `Readout.swift`) when no date is given.
 
@@ -54,6 +59,8 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
 - `CalendarDateTests/everyDayRoundTripsAndFollowsTheDayBefore`: every day from 600 BC to AD 2200
   converts back to itself and follows the day before, across month, year, century and calendar
   boundaries.
+- `addingMonthsKeepsTheDayAndTime`: BC to AD, short months, Julian and Gregorian leap years, the
+  1582 gap, before Julian day 0, a huge year without overflow.
 - `gregorianReformSkipsTenDays`, `leapDaysFollowEachCalendarsRule`,
   `readsAndWritesTheCommandLineForm`, `roundsToTheNearestSecondAcrossMidnight`.
 - `EpochTests/epochIsTheFirstFullMoonAt1321UT` and

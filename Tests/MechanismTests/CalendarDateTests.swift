@@ -109,4 +109,27 @@ import Testing
         let date = CalendarDate(midnight.adding(days: -Fraction(1, 200_000)))  // 0.43 s before
         #expect([date.year, date.month, date.day, date.hour, date.minute, date.second] == [2026, 12, 7, 0, 0, 0])
     }
+
+    /// Stepping by calendar months, as the window's month and year buttons do: the day and time
+    /// kept, a day the month lacks becoming its last, across the BC/AD boundary (1 BC is year 0),
+    /// the Julian leap rule before 1582 and the ten days dropped in October 1582.
+    @Test func addingMonthsKeepsTheDayAndTime() throws {
+        func date(_ text: String) throws -> CalendarDate { try #require(CalendarDate(text)) }
+        #expect(try date("-204-05-12T13:21").adding(months: 1) == date("-204-06-12T13:21"))
+        #expect(try date("-204-05-12T13:21").adding(months: -12) == date("-205-05-12T13:21"))
+        #expect(try date("0-12-15").adding(months: 1) == date("1-01-15"))
+        #expect(try date("1-01-15").adding(months: -1) == date("0-12-15"))
+        #expect(try date("2026-01-31").adding(months: 1) == date("2026-02-28"))
+        #expect(try date("2024-01-31").adding(months: 1) == date("2024-02-29"))   // Gregorian leap year
+        #expect(try date("1900-01-31").adding(months: 1) == date("1900-02-28"))   // Gregorian: not leap
+        #expect(try date("-204-01-31").adding(months: 1) == date("-204-02-29"))   // Julian leap year
+        #expect(try date("1500-02-29").adding(months: 12) == date("1501-02-28"))
+        #expect(try date("1582-09-10").adding(months: 1) == date("1582-10-15"))  // the 10th never happened
+        #expect(try date("1582-09-04").adding(months: 1) == date("1582-10-04"))
+        #expect(try date("2026-12-07").adding(months: -24) == date("2024-12-07"))
+        #expect(try date("-4712-03-01").adding(months: -3) == nil)                // before Julian day 0
+        #expect(try date("800000000000000000-01-01").adding(months: 1)?.month == 2) // no overflow
+        #expect(try date("2026-12-07").adding(months: .max) != nil)              // absurd but no trap
+        #expect(try date("2026-12-07").adding(months: .min) == nil)
+    }
 }
