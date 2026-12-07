@@ -194,4 +194,71 @@ public enum FrontDialLayout {
     /// the Moon pointer inside the Moon's central disc.
     public static let moonSphereDiameter = 6.0  // [F2021-SI p.8]
     public static let moonSphereRadiusOut = 20.0  // chosen: not published (step 6b)
+
+    // MARK: The planets' stones, the Dragon Hand and the eclipse limits
+
+    /// Each planet's marker: a polished stone with a smooth domed (cabochon) cut, round, on the
+    /// middle of its ring [F2021-SI §2.3.2]. Its size isn't published: as wide as the golden
+    /// sphere, and low, so the pointers pass over it. Hypothetical.
+    public static let stoneDiameter = 3.0  // chosen: not published (step 7b)
+    public static let stoneHeight = 1.0    // chosen: not published (step 7b)
+    /// On Mars's, Jupiter's and Saturn's rings, "very small stones mark oppositions to distinguish
+    /// between planetary rings" [F2021-SI Fig. S24]: opposite the planet's stone, where the Sun
+    /// stands when the planet is at opposition.
+    public static let oppositionStoneDiameter = 1.2  // chosen: not published (step 7b)
+    public static let oppositionStoneHeight = 0.5    // chosen: not published (step 7b)
+    /// How far out a planet's stones sit: the middle of its ring.
+    public static func stoneRadiusOut(_ planet: Planet.Name) -> Double {
+        let ring = FrontLayout.ring(planet.rawValue)
+        return (ring.innerRadius + ring.outerRadius) / 2
+    }
+    /// The planets with an opposition stone: those that come to opposition.
+    public static func hasOppositionStone(_ planet: Planet.Name) -> Bool {
+        [.mars, .jupiter, .saturn].contains(planet)
+    }
+
+    /// The Dragon Hand, double-ended through the center: the Head at the ascending node, the Tail
+    /// at the descending [F2021 Fig. 7]. Each end reaches the true Sun's ring, where the
+    /// eclipse-limit triangles are, so the hand is read against them. Its shape isn't published:
+    /// the Head ends in a broad arrowhead, the Tail in a fork. Hypothetical.
+    public static let dragonHand = Pointer(from: 0, to: FrontLayout.ring("sun").outerRadius - 0.5,
+                                           width: 1.6, thickness: 0.8)  // sizes chosen (step 7b)
+    public static let dragonHeadWidth = 4.0     // chosen (step 7b)
+    public static let dragonHeadLength = 4.0    // chosen (step 7b)
+    public static let dragonTailFork = 2.0      // chosen (step 7b): the notch's depth
+    public static let dragonHubRadius = 2.5     // chosen (step 7b)
+
+    /// The eclipse-limit triangles on the true Sun's ring, either side of its pointer [F2021
+    /// Fig. 7]: degrees from the pointer, plus clockwise. The limits are the glyphs' own
+    /// (`EclipseGlyphs`): the wider, 20 units of the Eclipse Year Model's 446 to the eclipse year,
+    /// for lunar eclipses and for solar ones with the Moon north of the node; the narrower, 7, for
+    /// solar ones with the Moon south of it [F2014]. Both on each side, since which side a solar
+    /// eclipse's narrower limit falls on depends on the node and the Moon's side of it.
+    public static let eclipseLimits: [(degrees: Double, isWider: Bool)] = {
+        let unit = 360 / Double(EclipseGlyphs.unitsPerEclipseYear)
+        let wider = Double(EclipseGlyphs.lunarLimit) * unit, narrower = Double(EclipseGlyphs.solarLimitSouth) * unit
+        return [(-wider, true), (-narrower, false), (narrower, false), (wider, true)]
+    }()
+    /// The triangles' sizes (chosen): each with its base on the ring's outer edge and its tip
+    /// pointing in, at its limit, narrower than tall so it plainly points; the wider limits'
+    /// triangles larger.
+    public static let widerLimitTriangle = (base: 1.4, height: 2.2)     // chosen (step 7b)
+    public static let narrowerLimitTriangle = (base: 1.0, height: 1.6)  // chosen (step 7b)
+
+    /// The triangles in the true Sun pointer's frame (the pointer straight up), each a closed
+    /// run of three points counterclockwise: base corners on the ring's outer edge, tip inward.
+    public static func eclipseLimitTriangles() -> [[PlanePoint]] {
+        let center = PlanePoint(x: 0, y: 0)
+        let outer = FrontLayout.ring("sun").outerRadius - 0.2  // chosen: a little in from the edge
+        return eclipseLimits.map { limit in
+            let size = limit.isWider ? widerLimitTriangle : narrowerLimitTriangle
+            let halfAngle = size.base / 2 / outer * 180 / .pi
+            let tip = center.moved(outer - size.height, clockwiseFromTwelve: limit.degrees)
+            let a = center.moved(outer, clockwiseFromTwelve: limit.degrees - halfAngle)
+            let b = center.moved(outer, clockwiseFromTwelve: limit.degrees + halfAngle)
+            // Seen from the front: a (anticlockwise of the limit), the tip, b (clockwise of it)
+            // runs counterclockwise round the triangle.
+            return [a, tip, b]
+        }
+    }
 }

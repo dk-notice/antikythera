@@ -5,7 +5,7 @@ import Mechanism
 ///
 ///     Antikythera [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
 ///         opens the window; --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [--size <w>x<h>]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
 ///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>]
 ///         prints the moment and every dial's reading
@@ -29,8 +29,8 @@ import Mechanism
 /// picks the calendar ring: the 2021 Egyptian ring (the default) or Budiselic et al.'s lunar ring
 /// with its lunar-day pointer, whose intercalations `--leap-step` then sets.
 ///
-/// `<planets>` is `--planet-calibration whole-tooth|exact` and `--dragon-hand on|off` (the window
-/// and `--readout`; `--render` takes them once the planets are drawn, step 7b): how the planets'
+/// `<planets>` is `--planet-calibration whole-tooth|exact` and `--dragon-hand on|off` (the window,
+/// `--render` and `--readout`): how the planets'
 /// pin gears were set at the epoch (whole-tooth by default), and whether the hypothetical Dragon
 /// Hand is fitted (off by default).
 ///
@@ -66,7 +66,7 @@ struct LaunchOptions: Equatable {
 
     static let usage = """
         usage: Antikythera [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [--size <width>x<height>]
+               Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--size <width>x<height>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
@@ -204,12 +204,9 @@ struct LaunchOptions: Equatable {
         if (glyphs || layout != nil) && arguments.contains("--pointer-reset") {
             return .failure(CommandError("--pointer-reset is for the window, --render and --readout"))
         }
-        if glyphs || layout != nil, let option = ["--leap-step", "--moon-phase", "--calendar-ring"].first(where: arguments.contains) {
+        if glyphs || layout != nil, let option = ["--leap-step", "--moon-phase", "--calendar-ring", "--planet-calibration",
+                                                  "--dragon-hand"].first(where: arguments.contains) {
             return .failure(CommandError("\(option) is for the window, --render and --readout"))
-        }
-        if render != nil || glyphs || layout != nil,
-           let option = ["--planet-calibration", "--dragon-hand"].first(where: arguments.contains) {
-            return .failure(CommandError("\(option) is for the window and --readout (--render from step 7b, which draws the planets)"))
         }
         if options.lastLeapStep != nil && !options.manualLeapStep {
             return .failure(CommandError("--last-leap-step needs --leap-step manual"))

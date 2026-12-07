@@ -25,6 +25,17 @@ public enum SphereShape {
         return mesh
     }
 
+    /// A planet's stone, cut as a cabochon: a dome `diameter` across and `height` high on +z,
+    /// closed by a flat base at z = 0 facing −z. A half sphere squashed along z; its normals
+    /// follow the squashed surface (scaled by the inverse, as normals transform).
+    public static func cabochon(diameter: Double, height: Double) -> Mesh {
+        let radius = diameter / 2, squash = Float(height / radius)
+        let dome = hemisphere(radius: radius)
+        return Mesh(positions: dome.positions.map { SIMD3($0.x, $0.y, $0.z * squash) },
+                    normals: dome.normals.map { simd_normalize(SIMD3($0.x, $0.y, $0.z / squash)) },
+                    indices: dome.indices)
+    }
+
     /// The sphere's surface between two polar angles from +z, facing out.
     static func cap(radius: Double, fromPolar start: Double, toPolar end: Double) -> Mesh {
         var mesh = Mesh()
