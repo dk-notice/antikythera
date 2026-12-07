@@ -52,7 +52,9 @@ public struct BackDials: Sendable, Equatable {
     /// The Saros pointer's cell, numbered from 1 as on the dial.
     public var sarosCellNumber: Int { Int(sarosCell.floor) + 1 }
 
-    /// The Games dial's year, 1 ... 4: its four quarters, each a year of the cycle.
+    /// The Games dial's year, 1 ... 4: its four quarters, each a year of the cycle, counted from
+    /// straight down. The real dial's dividers are tilted about 8° (a month) from that [F2008];
+    /// where they sit is layout (step 3), which will move the change of year by about a month.
     public var gamesYear: Int { Int((olympiadTurns * Fraction(4)).floor) + 1 }
 
     /// The two festivals inscribed beside the Games dial's current year.

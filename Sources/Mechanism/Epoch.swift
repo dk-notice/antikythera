@@ -52,5 +52,5 @@ public enum Epoch {
     /// follows from FM1 being the Saros dial's full moon with the Moon at apogee, where the
     /// pin-and-slot adds nothing, and from the phase sphere taking the mean Sun [F2021-SI §6.2.4]
     /// (step 2b).
-    public static let moonLongitude = meanSunLongitude + Fraction(180)
+    public static let moonLongitude = meanSunLongitude + Fraction(180)  // follows from FM1: not published (step 2b)
 }

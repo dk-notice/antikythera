@@ -72,5 +72,6 @@ import Testing
         #expect(name(22.5) == "waxing crescent")
         #expect(name(90) == "first quarter")
         #expect(name(270) == "last quarter")
+        #expect(name(-30) == "waning crescent")
     }
 }

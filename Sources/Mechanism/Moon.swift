@@ -37,7 +37,7 @@ public struct Moon: Sendable, Equatable {
     public static func phaseName(_ phase: Double) -> String {
         let names = ["new", "waxing crescent", "first quarter", "waxing gibbous",
                      "full", "waning gibbous", "last quarter", "waning crescent"]
-        return names[Int(((phase + 22.5) / 45).rounded(.down)) % 8]
+        return names[Int(((degrees(phase) + 22.5) / 45).rounded(.down)) % 8]
     }
 
     /// An angle in degrees brought into 0 ..< 360.

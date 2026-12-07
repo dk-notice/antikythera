@@ -83,7 +83,8 @@ the subsidiary dials' sizes and places, and the plates' outlines. Measured from 
 measurement settles a number it is chosen, and each number is marked measured or chosen. The
 owner sees `docs/features/layout.md` with a flat drawing of each face made from those numbers,
 and approves it before step 4. This includes which way each dial's start faces and b1's angle
-against the zodiac (from step 2a), checked against two conditions step 2a left: the Saros and
+against the zodiac (from step 2a), and where the Games dial's dividers sit, tilted about 8° [F2008]
+(its named year changes there: step 2b counts quarters from straight down), checked against two conditions step 2a left: the Saros and
 Exeligmos pointers nearly parallel at the start of Metonic year 1, the Exeligmos zero at 1 o'clock
 [J2020 §5], and the fragments' setting about 143 months later (Carman, cited in [J2020 §5]). Tested: every meshing pair's center distance fits its teeth;
 each dial's center is its arbor's axis; nothing overlaps or leaves its plate.
