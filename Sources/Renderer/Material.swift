@@ -37,6 +37,15 @@ public struct Material: Sendable, Equatable {
     /// the scene reads as one machine, but plainly a different part. Chosen by eye (step 4a).
     public static let paleBronze = metal(linear(fromSRGB: [0.70, 0.66, 0.60]), roughness: 0.45)
 
+    /// The back dials' pointers: a darker bronze, so a pointer reads against the plate it lies on.
+    /// The renderer casts no shadows, and bronze on bronze otherwise shows only as a thin edge.
+    /// Chosen by eye (step 5b).
+    public static let darkBronze = metal(linear(fromSRGB: [0.40, 0.25, 0.12]), roughness: 0.35)
+
+    /// Engraved lines on the plates: a dark, matte brown, as a cut line reads in light that skims
+    /// the plate. Chosen by eye (step 5b).
+    public static let engraving = Material(baseColor: linear(fromSRGB: [0.16, 0.10, 0.05]), metallic: 0, roughness: 0.8)
+
     /// What's impossible about this material, empty if nothing. The shader takes every value as
     /// given, so a roughness past 1 would draw something odd without any error;
     /// `FrameRenderer.renderFrame` refuses such a scene.

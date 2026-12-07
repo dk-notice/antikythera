@@ -1,0 +1,44 @@
+import Foundation
+import Mechanism
+
+/// The back dials' pointers, in their own frame: lying in x, y, pointing along +y (12 o'clock
+/// unturned, seen from the front), centered on z = 0 front to back, +z towards the front.
+public enum PointerShape {
+    /// A spiral pointer: a bar ending at the origin, where its follower pin stands and pokes
+    /// `pinLength` forward into the slot. It is placed with the origin on the follower and slides
+    /// through its hub as the pin moves from turn to turn [ASCE2014 §2.1].
+    public static func spiralMesh(size: BackDialLayout.PointerSize, pinWidth: Double, pinLength: Double) -> Mesh {
+        var mesh = bar(from: -size.length, to: 0, width: size.width, thickness: size.thickness)
+        let pin = Extrusion.mesh(of: Outline(outer: rectangle(minX: -pinWidth / 2, maxX: pinWidth / 2,
+                                                              minY: -pinWidth / 2, maxY: pinWidth / 2)),
+                                 thickness: pinLength)
+        mesh.append(pin.moved(byZ: Float(pinLength / 2)))
+        return mesh
+    }
+
+    /// A small dial's pointer: a bar from `tail` behind its axis to its length, on a round hub.
+    public static func smallMesh(size: BackDialLayout.PointerSize, tail: Double, hubRadius: Double) -> Mesh {
+        var mesh = bar(from: -tail, to: size.length, width: size.width, thickness: size.thickness)
+        mesh.append(Extrusion.mesh(of: Outline(outer: Outline.circle(radius: hubRadius, maxStep: GearShape.maxArcStep * 4)),
+                                   thickness: size.thickness))
+        return mesh
+    }
+
+    /// A bar along y from `from` to `to`, its far end pointed so it reads as a pointer.
+    static func bar(from: Double, to: Double, width: Double, thickness: Double) -> Mesh {
+        let w = width / 2, point = min(width, (to - from) / 4)
+        let outer: [SIMD2<Double>] = [[-w, from], [w, from], [w, to - point], [0, to], [-w, to - point]]
+        return Extrusion.mesh(of: Outline(outer: outer), thickness: thickness)
+    }
+
+    static func rectangle(minX: Double, maxX: Double, minY: Double, maxY: Double) -> [SIMD2<Double>] {
+        [[minX, minY], [maxX, minY], [maxX, maxY], [minX, maxY]]
+    }
+}
+
+extension Mesh {
+    /// The same mesh moved along z.
+    func moved(byZ dz: Float) -> Mesh {
+        Mesh(positions: positions.map { $0 + SIMD3(0, 0, dz) }, normals: normals, indices: indices)
+    }
+}
