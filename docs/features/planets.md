@@ -129,7 +129,7 @@ it ([front-dial.md](front-dial.md)), each turned to its ring's direction (`Front
   south [F2014]. Drawn only with the Dragon Hand.
 
 The glyphs use the mean Sun, the triangles ride the true Sun: near a limit the two can disagree
-by the Sun's eccentre, up to about 2.5° (as on the 2021 model).
+by the Sun's eccentre, up to 2.39° (as on the 2021 model).
 
 **Over time.** b1 turns once in 365¼ days, so the whole front falls behind the equinox by 0.0076°
 a year (the Sun's drift, [sun-and-calendar.md](sun-and-calendar.md)). On top of that each

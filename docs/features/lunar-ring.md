@@ -8,7 +8,7 @@ would be a lunar calendar, not the Egyptian civil year.
 
 - **The ring:** 354 day marks in twelve months, alternating 30 and 29 days, with the Egyptian
   month names (Thoth first). A peg under it sits in one of 354 holes in the sink's floor.
-- **The lunar-day pointer** (hypothetical, pale bronze): BTDR2020's pointer, geared from b1 on a
+- **The lunar-day pointer** (hypothetical, gray): BTDR2020's pointer, geared from b1 on a
   small platform (teeth 20, 95, 14, 96, 52, 52). It turns once in twelve of the mechanism's
   months, so it passes one month of the ring each lunation. The Date pointer then reads only the
   zodiac.
@@ -18,9 +18,10 @@ would be a lunar calendar, not the Egyptian civil year.
 
 ![The 354-day ring at a new moon](lunar-ring.png)
 
-*205 BC May 28, 12:00 UT, the day after a mean new moon. The pale lunar-day pointer has just
+*205 BC May 28, 12:00 UT, the day after a mean new moon. The gray lunar-day pointer has just
 passed the line between ΦΑΜΕΝΩΘ and ΦΑΡΜΟΥΘΙ: it reads Pharmouthi 1. The Moon pointer stands by
-the Date pointer, with the phase sphere's dark half to the front.*
+the Date pointer, with the phase sphere's dark half to the front; inside them, the planets'
+stones on their rings ([planets.md](planets.md)).*
 
 ```
 $ .build/release/Antikythera --readout --date -204-05-28T12:00 --calendar-ring 354
@@ -132,7 +133,7 @@ clear it, so the default stack is unchanged.
 - `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands` (`calendar-ring`, the readout,
   manual and `step-ring` with the lunar ring) and `LaunchOptionsTests` (`--calendar-ring`).
 - `ReferenceImageTests` (its case `front-lunar-ring`): the front at the quarter-year date with the 354 ring,
-  approved (owner, 2026-12-06).
+  approved (owner, 2026-12-06), re-approved with the planets' rings and stones (owner, 2026-12-07).
 - Rendered and looked at: the new moon of 28 May 205 BC, where the pointer has just passed the
   Phamenoth–Pharmouthi line, the Moon pointer is by the Date pointer and the sphere is dark. The
   live window over the control channel: `calendar-ring 354`, `date`, `leap-step manual`,
@@ -146,7 +147,7 @@ clear it, so the default stack is unchanged.
 
 ## Known limits
 
-- **The pointer's six gears** are not drawn: step 7 draws them with the rest of the front gearing.
+- **The pointer's six gears** are not drawn: step 7c draws them with the rest of the front gearing.
 - **Which months are full (30 days)** isn't known: alternating from Thoth is chosen.
 - **The day** is counted from midnight UT, as for the civil date
   ([sun-and-calendar.md](sun-and-calendar.md)), so a month whose new moon falls near midnight

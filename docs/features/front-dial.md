@@ -14,8 +14,8 @@ Draws the front dial as the 2021 model has it, moving with the date:
 - **The ring display** [F2021 Fig. 7]:
   - the narrow Date ring with its short Date pointer (the mean Sun), reaching over the zodiac to
     the calendar;
-  - the true Sun's ring with its "little golden sphere" and its pointer (hypothetical, pale
-    bronze);
+  - the true Sun's ring with its "little golden sphere" and its pointer (hypothetical: the ring
+    pale bronze, the pointer gray);
   - the Moon pointer, carrying a phase sphere 6 mm across, half silver and half dark, that turns
     to show the phase;
   - the five planets' rings with their stones, and the optional Dragon Hand with the eclipse-limit
@@ -38,8 +38,9 @@ stones on the far side. The bronze in the middle is the Date disc, inside Mercur
 ```
 
 The second shows the calendar ring two days behind, as it stands before two missed leap steps
-are made. `--plates none` hides the Dial Plate, the calendar ring and the display's discs, to show
-the gearing; the pointers and spheres stay. In a running window, `date`, `leap-step`, `step-ring`,
+are made. `--plates none` hides the Dial Plate, the calendar ring, the display's discs and rings and the
+eclipse-limit triangles, to show the gearing; the pointers, spheres, planets' stones and Dragon
+Hand stay. In a running window, `date`, `leap-step`, `step-ring`,
 `moon-phase` and `plates` change what is drawn ([sun-and-calendar.md](sun-and-calendar.md),
 [moon.md](moon.md)).
 
@@ -184,8 +185,9 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   of step 3b's 9 mm hole, since the ring display fills it (step 6b).
 - The two scales' strokes meet at their boundary, names on the far side; names read clockwise,
   tops out; the added days' sector unnamed (step 6b).
-- The display's discs (Date, Sun) are drawn with the front plate, so `plates none` shows the
-  gearing from the front; the pointers and spheres always (step 6b).
+- The display's discs and rings (Date, Sun, and since step 7b the planets', with the triangles)
+  are drawn with the front plate, so `plates none` shows the gearing from the front; the pointers,
+  spheres, stones and Dragon Hand always (step 6b, 7b).
 - The Date pointer above every disc on a post, the Moon pointer above the golden sphere, so no
   pointer can hit another or a sphere at any date (step 6b); the whole stack raised a stone's
   height to clear the planets' stones (owner, 2026-12-07).

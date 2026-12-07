@@ -6,12 +6,13 @@ b1, the big four-spoked wheel the crank turns, drawn in bronze and turned to whe
 it: one turn every 365¼ days, clockwise seen from the front. The back arbors are driven from
 it (`BackGearing`, [back-gearing.md](back-gearing.md)).
 
-![b1 from the front, 92 days after the epoch](../../Tests/AppTests/References/front-quarter-year.png)
+![b1 from the front, 92 days after the epoch](main-drive-wheel.png)
 
-*From the front, 205 BC August 12, 13:21 UT, 92 days after the epoch: b1 has turned about 90.7°
-since then, 107.2° from where Fragment A shows it, so the two spokes with round holes (B and C)
-stand at about half past 7 and half past 10. The back plate, with its spiral slot, and some of the
-back gearing show through the openings between the spokes ([back-gearing-3d.md](back-gearing-3d.md)).*
+*From the front with the plates hidden (`--plates none`), 205 BC August 12, 13:21 UT, 92 days after
+the epoch: b1 has turned about 90.7° since then, 107.2° from where Fragment A shows it, so the two
+spokes with round holes (B and C) stand at about half past 7 and half past 10. The back gearing
+shows through the openings between the spokes ([back-gearing-3d.md](back-gearing-3d.md)); the front
+dial's pointers and stones, which stay with the plates hidden, float in front.*
 
 ## How to use it
 
@@ -77,7 +78,7 @@ back gearing show through the openings between the spokes ([back-gearing-3d.md](
 ## Known limits
 
 - The features on the spokes other than the two holes (Spoke A's depressed flat, Spoke C's
-  raised flat, Spoke D's block, the rivets) aren't drawn; they carry the front gearing (step 7).
+  raised flat, Spoke D's block, the rivets) aren't drawn; they carry the front gearing (step 7c).
 - One thickness throughout: the hub's 1.2 mm central disk [F2021-SI p.46] isn't modeled.
 - The spoke openings have sharp corners.
 

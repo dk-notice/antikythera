@@ -249,7 +249,7 @@ exactly, from the same fractions as the back gearing's mean Sun.
   the Strap's corners.
 - The front drawing shows the circle of holes, not the 365 holes, and not the calendar ring's
   rotation or the Sun and Moon pointers: those are in 3D ([front-dial.md](front-dial.md)). The
-  planets are step 7.
+  planets are in 3D only ([planets.md](planets.md)).
 
 ## Decisions
 

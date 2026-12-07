@@ -97,7 +97,9 @@ positive pitch puts the camera below b1, looking up.
   Lepine's ray tracing, ambient occlusion and depth of field were left out (Part 2).
 - **Bronze** (`Material.bronze`): a metal of sRGB base color (0.74, 0.52, 0.30), roughness 0.3,
   chosen by eye. Hypothetical parts are `Material.paleBronze`, sRGB (0.70, 0.66, 0.60), roughness
-  0.45, also chosen by eye; the date label's third line says what the paler parts are.
+  0.45, also chosen by eye; hypothetical front pointers over the pale rings are
+  `Material.darkPaleBronze`, a gray of sRGB (0.36, 0.34, 0.31), roughness 0.4; the date label's
+  third line says what the pale and gray parts are.
 - **Control channel** (`ControlChannel`): a Unix-domain socket at `/tmp/antikythera-<user id>.sock`
   (or the path after `--control`). One connection per command: a line in, a reply out. A
   connection that sends nothing for 5 s is dropped; a client that hangs up early can't stop the
