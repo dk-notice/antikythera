@@ -117,7 +117,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   `SphereShape.swift`, `PointerShape.swift` (`frontMesh`), `LetteringShape.swift` (curved lines);
   the planets' and Dragon Hand's: [planets.md](planets.md)
 - `Sources/AntikytheraApp/FrontDial.swift` (the parts placed for a moment, their depths),
-  `MechanismScene.swift`, `Plate.swift` (both plates shown by default), `LaunchOptions.swift`
+  `MechanismScene.swift`, `Plate.swift` (all three plates shown by default), `LaunchOptions.swift`
 - `Sources/Renderer/Material.swift` (`gold`, `silver`, `phaseDark`, `darkPaleBronze`)
 
 ## How it was checked
@@ -146,8 +146,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - `ReferenceImageTests` (its case `front-quarter-year`) and `front-lunar-ring`, the same date with
   the 354 ring ([lunar-ring.md](lunar-ring.md)), re-approved with the planets' rings and stones
   (owner, 2026-12-07); `front-dragon-hand` ([planets.md](planets.md)).
-  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (both plates shown at first) and
-  `LaunchOptionsTests` (`--render` takes `--leap-step` and `--moon-phase`; both plates by default).
+  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (all plates shown at first) and
+  `LaunchOptionsTests` (`--render` takes `--leap-step` and `--moon-phase`; all plates by default).
 - Rendered and looked at:
   - the epoch: full moon, silver to the front, the Moon in Skorpios opposite the golden sphere
     at 47°, the Date pointer on Pharmouthi;

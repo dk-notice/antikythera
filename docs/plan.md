@@ -295,7 +295,7 @@ tubes, 7e the superior planets. The Circular Plate on the long pillars, hidden w
 setting (`--plates front,back,circular`, all three by default); on its front the fixed 56,
 riveted to a fixed sub-plate behind the Front Plate, and the true Sun's 52 and 56; behind it the
 true Sun's pin and its follower, which turns the Sun's ring [F2021-SI §6.3, Fig. S23; F2021 Fig.
-6]; the nested output tubes from the Strap to the dials in place of the one 8.8 mm bundle, the
+6]; the nested output tubes up to the dials in place of the one 8.8 mm bundle, the
 Date tube outermost, fixed to the plate. The axes measured on F2021 Fig. 6, fitted to the meshing
 distances and the outputs lined up with b1's spokes [F2021-SI p.51]; the 52 placed now, since
 Saturn shares it. Tested as 7c's: the follower, worked out from its pin, agreeing with the Sun's

@@ -34,7 +34,7 @@ public enum CircularPlateLayout {
     public static let subPlateRadius = FrontGearing.fixed56.rootRadius  // chosen (step 7d)
 
     /// The five layers between the Strap and the plate [F2021-SI §6.2.2], numbered from the back,
-    /// each room for a 1.3 mm gear with the 9.7 mm left over shared evenly between them. Step 7d
+    /// each room for a 1.3 mm gear, with what the five leave of the 9.7 mm shared evenly between them. Step 7d
     /// uses the first two: the true Sun's follower, then the crank carrying its pin [F2021 Fig. 6c].
     public static let strapFront = FrontGearLayout.strapBack + FrontLayout.strapThickness
     public static let layerCount = 5

@@ -6,7 +6,7 @@ Draws the Circular Plate on b1's long pillars and the true Sun's gearing on it, 
 has it [F2021-SI §6.3, Fig. S23; F2021 Fig. 6]: the fixed 56 at the center, riveted to a fixed
 sub-plate; the 52 and the true Sun's 56, which the plate carries round it; behind the plate, the
 true Sun's pin and the follower that tracks it and turns the true Sun's ring. The nested output
-tubes run from their gears and followers to their rings, the Date tube outermost. Mars's,
+tubes run from their followers (the Date tube from the plate's front) to their rings, the Date tube outermost. Mars's,
 Jupiter's and Saturn's trains come in step 7e.
 
 ![The Circular Plate at the epoch, front plate hidden](circular-plate.png)
@@ -15,7 +15,7 @@ Front to back, from the Front Plate:
 
 | Depth | Parts | Thickness |
 |---|---|---|
-| sub-plate | fixed, against the Front Plate's back face; 13.0 mm radius, bore 9.0 mm | 1.9 mm |
+| sub-plate | fixed, against the Front Plate's back face; 13.5 mm radius, hole radius 9.0 mm | 1.9 mm |
 | front layer | the fixed 56 (center), the 52, the true Sun's 56 | 1.3 mm |
 | the Circular Plate | on the long pillars' shoulders, 27.5 mm in front of b1 | 2.0 mm |
 | layers 5 to 3 | empty until step 7e | 1.3 mm each |
@@ -29,7 +29,7 @@ Strap and the plate [F2021-SI §6.2.2], 0.53 mm apart.
 ## How to use it
 
 The Circular Plate is a plate like the front and back ones: shown by default, hidden by leaving it
-out of the plates list. The gears in front of it and the sub-plate are drawn either way.
+out of the plates list. Everything else on this page (the gears, the sub-plate, the arbors, crank, pin, follower and tubes) is drawn either way.
 
 ```
 .build/release/Antikythera --render plate.png --date -204-05-12T13:21 --view front --plates back,circular
@@ -67,7 +67,7 @@ allowance as every other mesh. Saturn's 61 will ride on the 52's arbor behind th
 
 **The sub-plate** holds the fixed 56 and is the bearing for the Date tube [F2021-SI p.50]. Its
 radius is the 56's root circle, so the 52 passes clear of it as the plate carries it round. The
-fixed 56 is a solid ring with a 9.0 mm bore, big enough for every output tube.
+fixed 56 is a solid ring with a hole of 9.0 mm radius, big enough for every output tube.
 
 **The tubes.** The Circular Plate's outputs nest outside Venus's in the order of the rings: the
 true Sun's, Mars's, Jupiter's and Saturn's, then the Date tube, fixed to the plate's front, whose
@@ -84,6 +84,9 @@ the Strap to their rings too.
   sub-plate, the five layers behind the plate, the axes, the arbors, the crank, pin and follower,
   the tubes.
 - `Sources/Mechanism/FrontGearAngles.swift`: `trueSunPin`, `trueSunFollower`.
+- `Sources/Mechanism/FrontGearLayout.swift`: the Circular Plate's gears' axes and depth, through
+  `CircularPlateLayout`.
+- `Sources/Geometry/GearShape.swift`: the fixed 56 drawn as a solid ring round its hole.
 - `Sources/AntikytheraApp/CircularPlate.swift`: draws the plate, the sub-plate, the arbors, the
   crank, pin and follower, and the true Sun's and Date tubes. `FrontGearTrains.swift` draws the
   three gears.
@@ -99,8 +102,8 @@ the Strap to their rings too.
 - `FrontGearingTests/fixedGearsDontTurn` covers the fixed 56.
 - `CircularPlateLayoutTests`: the true Sun's 56 on Spoke D at 41.2 mm, with the 52 clockwise of
   it; the front layer and sub-plate between the plate and the Front Plate, the five layers in the
-  9.7 mm; the pin inside the follower's slot at 401 dates; nothing touching what it shouldn't at
-  those dates (gears, arbors, sub-plate, crank, pin, follower, tubes, the long pillars and their
+  9.7 mm; the pin inside the follower's slot and the follower within asin(1/24) of its gear's
+  direction at 401 dates; nothing touching what it shouldn't at those dates (gears, arbors, sub-plate, crank, pin, follower, tubes, the long pillars and their
   tenons, the short pillars' tenons above the Strap); everything inside the plate's edge.
 - `FrontGearLayoutTests/meshingGearsAreTheirPitchRadiiApart` and `FrontGearMeshTests` cover the
   two new meshes.
@@ -124,7 +127,7 @@ the Strap to their rings too.
 
 - Mars's, Jupiter's and Saturn's trains and tubes aren't drawn yet (step 7e): their rings have
   nothing turning them, and layers 3 to 5 behind the plate are empty.
-- The sub-plate sits in the Dial Plate's 66.5 mm cutout with nothing fixed holding it: the paper
+- The sub-plate sits in the Dial Plate's cutout (66.5 mm radius) with nothing fixed holding it: the paper
   doesn't say how it is fixed behind the Front Plate.
 - No holes are cut in the plate for the arbors or the pillars' tenons; the rivets aren't drawn.
 - The true Sun's pin is on a crank whose size is chosen; F2021 Fig. 6c shows a pin on the arbor's

@@ -28,8 +28,8 @@ the slot, riding on e3.*
 scripts/control.sh plates none                                                  # a running window: hide them
 ```
 
-In the window: View → Plates, a checkbox for the front plate and one for the back. Both are
-shown unless the list says otherwise.
+In the window: View → Plates, a checkbox for each plate: front, back and the Circular Plate. All
+are shown unless the list says otherwise.
 
 ## How it works
 

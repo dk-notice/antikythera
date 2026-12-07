@@ -33,12 +33,16 @@ import Testing
         #expect(CircularPlateLayout.layerMiddle(5) + 0.65 < CircularPlateLayout.plateBack)
     }
 
-    /// The pin stays inside the follower's slot, and the follower within 2.4° of Spoke D's line.
+    /// The pin stays inside the follower's slot, and the follower within asin(1/24), 2.39°, of its
+    /// gear's direction, on Spoke D's line.
     @Test func pinStaysInItsSlot() {
         let follower = CircularPlateLayout.follower
         for moment in FrontGearLayoutTests.moments {
             let r = FrontGearAngles.trueSunPin(at: moment).distance(to: Self.origin)
             #expect(follower.slot.contains(r), "the true Sun's pin at \(r) mm, outside the slot")
+            let gear = FrontGearAngles.direction(of: FrontGearAngles.center(of: "true sun 56", at: moment))
+            let off = abs(FrontGearAngles.trueSunFollower(at: moment) - gear).truncatingRemainder(dividingBy: 360)
+            #expect(min(off, 360 - off) <= asin(1.0 / 24) * 180 / .pi + 1e-9)
         }
         #expect(abs(CircularPlateLayout.trueSunPinDistance - 41.2 / 24) < 1e-9)  // [Almagest III.4]
     }
