@@ -60,7 +60,8 @@ moon, lunar apogee, mean Sun [F2014]; Metonic year 1 [I2017, J2020]; Metonic and
 pointers straight down [F2008-SI]; Exeligmos at zero [CE2014]) is turned into the dial reading it
 requires and checked against the others through the gearing. Which way each dial's start faces
 on the plate, and b1's angle against the zodiac, are layout (step 3); intermediate arbors'
-starting angles are chosen in step 4 so the teeth mesh (owner, 2026-12-06). The aim is a measured
+starting angles are chosen in step 4 so the teeth mesh (owner, 2026-12-06); in step 4a, each
+gear's angle on its arbor instead (owner, 2026-12-06). The aim is a measured
 fit, not a perfect one: a table on the feature page saying which conditions are met exactly, which
 are off and by how much, and which are chosen. A conflict larger than the sources' own
 uncertainty goes to the owner. Tested: each train's fraction equals its published period

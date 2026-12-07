@@ -7,14 +7,14 @@ import Mechanism
 ///         opens the window; --control also listens for commands (`ControlChannel`)
 ///     Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates <list>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
-///
-/// `--plates` lists the plates to draw, `front,back`, `front`, `back` or `none` (the default:
-/// `Plate.shownByDefault`).
 ///     Antikythera --readout [--date <date>]
 ///         prints the moment and every dial's reading
 ///     Antikythera --layout <file.svg> [--face back|front] [--date <date>]
 ///         writes a flat drawing of one face (the back without --face), pointers at the date
 ///         (`LayoutDrawing`, `FrontLayoutDrawing`)
+///
+/// `--plates` lists the plates to draw, `front,back`, `front`, `back` or `none` (the default:
+/// `Plate.shownByDefault`).
 ///
 /// Dates are UT, Julian calendar before 15 October 1582: `-204-05-12`, `2026-12-06T18:30`.
 /// Without `--date`, now.

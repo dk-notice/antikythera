@@ -6,7 +6,7 @@ import Testing
 /// The back gears' teeth, drawn at their angles for a date, never cross: each meshing pair's teeth
 /// sit in each other's gaps at every moment, as `BackGearAngles` sets them at the epoch.
 @Suite struct BackGearMeshTests {
-    /// Moments spread over 500 BC to AD 2100 at an uneven step, so each pair is caught at many
+    /// Moments spread over 500 BC to AD 2097 at an uneven step, so each pair is caught at many
     /// different places within a tooth, plus the epoch.
     static let moments: [Moment] = [CalendarDate("-204-05-12T13:21")!.moment] + (0..<240).map { k in
         let start = CalendarDate("-499-01-01")!.moment.julianDay

@@ -18,7 +18,7 @@ h and i at the bottom.*
 ## How to use it
 
 ```
-.build/release/Antikythera --render back.png --date -204-05-12T13:21 --view back
+.build/release/Antikythera --render back.png --date -204-08-12T13:21 --view back
 .build/release/Antikythera --render covered.png --view back --plates back       # the back plate shown
 .build/release/Antikythera --view back --plates front,back                      # the window, both plates shown
 scripts/control.sh plates none                                                  # a running window: hide them
@@ -34,7 +34,7 @@ hidden unless asked for.
   together each gear could be fixed at any angle and each mesh engaged at any tooth. So the angle
   is chosen so a gap of the driven gear faces the driver's tooth on the line between their axes:
   a driver's tip a fraction *f* of a tooth clockwise past that line meets the driven gear *f* of a
-  tooth anticlockwise of its own contact point (counting in teeth, since both gears pass the same
+  tooth counterclockwise of its own contact point (counting in teeth, since both gears pass the same
   number of teeth through the mesh), and a gap is half a tooth past a tip. A gear nothing drives
   is fixed at 0; b1 at its turn from Fragment A's position (`MainDrive.turnsAtEpoch`). The ratios
   are exact, so teeth that mesh at the epoch mesh at every date. The pointers' starting readings
@@ -79,7 +79,7 @@ hidden unless asked for.
 ## How it was checked
 
 - `BackGearMeshTests/meshingTeethNeverCross`: at the epoch and 240 moments about 3,968 days apart
-  from 500 BC to AD 2107, no tooth tip of either gear of a meshing pair lies inside the other's
+  from 500 BC to AD 2097, no tooth tip of either gear of a meshing pair lies inside the other's
   outline. It found n1's teeth cutting into m2's roots at 206 of the 241 moments, before n1's tips
   were shortened.
 - `BackLayoutTests/gearsInDifferentLayersAreApartFrontToBack`: gears in different layers never

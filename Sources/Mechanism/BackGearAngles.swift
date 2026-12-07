@@ -38,7 +38,7 @@ public enum BackGearAngles {
     /// driver's axis to the driven's, ε clockwise) lies at r·ε along the line's clockwise tangent;
     /// on the driven gear, whose contact point lies at ψ + π, the clockwise tangent points the
     /// other way. So a driver's tip a fraction f of a tooth clockwise past the line meets the
-    /// driven gear's teeth a fraction f of a tooth anticlockwise of its contact point (counting in
+    /// driven gear's teeth a fraction f of a tooth counterclockwise of its contact point (counting in
     /// teeth, since both gears pass the same number of teeth through the mesh). The driven gear's
     /// gap there is half a tooth past a tip.
     static func meshingAngle(driven: String, driver: String, driverAngle: Double) -> Double {
