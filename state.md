@@ -31,8 +31,8 @@ Keeping it short without losing anything:
   (`dk-notice/lepine`, beside this project) is still the source for anything more of its renderer
   (ray tracing in Part 2); Foldscape (`dk-notice/foldscape`) is the model for video export
   (`MovieWriter.swift`, its `docs/features/timeline-and-video.md`).
-- The owner approves both layout drawings (`docs/features/layout.md`: back now, front after 3b)
-  before step 4.
+- The back face's layout drawing is approved (owner, 2026-12-06); the front's is approved after
+  step 3b, before step 4.
 - For step 3b: the front rings' radii (IAM2016 §1.5 (7) has the calendar ring's holes at 74.0 mm
   and the dial's outer edge at 81 mm, measured on the CT), b1's angle against the zodiac (b1's
   reading is the mean Sun, 46.53° at the epoch), the pillars and front plates; `--layout` gains
