@@ -6,8 +6,8 @@ Works out, for any moment, how far every arbor behind b1 has turned since the ep
 and what each back dial reads, by name as its inscriptions give it and by position: the Metonic
 calendar (year, month and cell), the Saros cell, the Callippic period, the Games dial's year and
 festivals, and the Exeligmos dial's hours; also the mean Sun's longitude and the phase of the
-Moon's anomaly. The starting readings come from the epoch check below. Nothing is drawn yet
-(steps 4 and 5).
+Moon's anomaly. The starting readings come from the epoch check below. The gears are drawn in
+[back-gearing-3d.md](back-gearing-3d.md); the dials come in step 5.
 
 ```
 $ .build/release/Antikythera --readout --date -204-08-25T12:00
@@ -76,13 +76,14 @@ has crossed that cell. Decimals are cut, not rounded, so a pointer just before a
 - **Exeligmos dial**: three sectors, blank, 8 and 16, the hours to add to the Saros glyphs' times
   [F2008]; sector 1 (0 hours) for the Saros cycle that starts with FM1's month [CE2014].
 - **Starting readings** (`Epoch`): set at FM1 by the epoch check. Every arbor's own angle is taken
-  as 0 at the epoch; step 4 sets each one so the teeth mesh.
+  as 0 at the epoch; each gear is fixed on its arbor at its own angle so the teeth mesh
+  ([back-gearing-3d.md](back-gearing-3d.md)).
 
 ## The epoch check
 
 Each published starting condition, turned into the reading it requires. The gearing ties only the
 dials' rates: when the machine was put together each mesh could be engaged at any tooth, so each
-pointer's start can be set on its own to within a tooth's step (step 4 picks the teeth). What can
+pointer's start can be set on its own to within a tooth's step (step 4a picks the teeth). What can
 conflict is time: conditions on dials that count the same months or years must name moments that
 agree. All of them do. The two that can be compared with the sky are both within the sources'
 own ranges, so nothing went to the owner.
@@ -154,12 +155,12 @@ Exeligmos pointer a little clockwise of its blank sector's middle).
 - The surviving months fit other intercalation patterns too: every intercalary year but 11 could
   move by a year (5 for 6, 10 for 9, 13 for 14, 2 for 1 or 3, 16 or 18 for 17); 1, 3, 6, 9, 11,
   14, 17 is J2020's evenly spread cycle, which `nineteenYearsHold235MonthsWithIVRepeated` pins.
-- Drawn only as a flat layout ([layout.md](layout.md)); the gears in 3D in step 4, the dials in step 5.
+- The fixed gears are drawn in 3D ([back-gearing-3d.md](back-gearing-3d.md)); the Moon's uneven train in step 4b, the dials in step 5.
 
 ## Decisions
 
 - Starting conditions are dial readings, not arbor angles; which way each dial's start faces is
-  layout (step 3a, [layout.md](layout.md)), and intermediate arbors' starting angles are chosen in step 4 so the teeth mesh
+  layout (step 3a, [layout.md](layout.md)), and each gear's angle on its arbor is chosen in step 4a so the teeth mesh
   (owner, 2026-12-06).
 - The epoch is FM1's real time, 13:21 UT, not 0h UT [F2014-SI Table S6] (owner, 2026-12-06).
 - Metonic year 1 starts exactly at the start of Saros cell 5: both spirals count the same mean

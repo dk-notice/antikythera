@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–3 done; step 4a is next.
+**Status:** Part 1 (steps 1–9); steps 0–3 and 4a done; step 4b is next.
 
 ## Finished steps
 
@@ -17,6 +17,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 2b | The Moon's pin-and-slot, longitude and phase; every back dial read by name (Metonic year and month, Games, Callippic, Exeligmos) |
 | 3a | The back face's layout: every back arbor placed, gear specs and layers, the back plate, both spirals and the small dials, each pointer's direction; the Games year at its tilted dividers; `--layout` drawing |
 | 3b | The front face's layout: every front ring's radius, the zodiac's 0° straight up, b1 turned so the Date pointer reads the mean Sun, the pillars, Strap, Circular Plate and front plates; b1's rim and spoke width measured; `--layout --face front` drawing |
+| 4a | The fixed back gears in 3D: each layer's depth, each gear fixed to its arbor so its teeth mesh, chosen spokes, shafts, hypothetical gears in pale bronze; the plates shown or hidden (`--plates`, `plates`, View → Plates) |
 
 ## Batch-end checks
 

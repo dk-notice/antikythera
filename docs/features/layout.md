@@ -71,23 +71,23 @@ or the one that keeps gears apart is taken.
 | h | −16.89, −86.15 | chosen: meets g2 ~ h1 and h2 ~ i1, away from f |
 | p | 12.77, 79.07 | chosen: meets n2 ~ p1 and p2 ~ callippic, away from m3 |
 
-k1 and k2 ride on the e3/e4 table and move with it, so they have no fixed place (step 4).
+k1 and k2 ride on the e3/e4 table and move with it, so they have no fixed place (step 4b).
 
 **Hypothetical gears' sizes** (`GearSpec.back`), chosen so their center distances close:
 
 | Gear | Teeth | Pitch radius (mm) | Why |
 |---|---|---|---|
 | m3 | 27 | 6.29 | e3's tooth size (module 0.466), the gear it drives |
-| n1 | 53 | 13.85 | closes b–m–n: 65 − 47 − m2's 3.9 − 0.25 |
+| n1 | 53 | 13.85 | closes b–m–n: 65 − 47 − m2's 3.9 − 0.25; its tips cut to 14.2 to clear m2's shallow roots ([back-gearing-3d.md](back-gearing-3d.md)) |
 | n3 | 57 | 11.65 | closes n–o's 24.4 mm with o1; F2008-SI notes n3 "might have been made slightly smaller to avoid binding" |
 | n2, p1, p2, callippic | 15, 60, 12, 60 | 3.75, 15, 3, 15 | module 0.5 |
 
-Their teeth reach one module either side of the pitch circle, and they are 1.3 mm thick, the
+Their teeth reach one module either side of the pitch circle (n1's tips less), and they are 1.3 mm thick, the
 surviving gears' average [FJ2012].
 
 **Layers.** Each gear's layer, from b1 (0) to the back plate (10), is its row in the 2008 gearing
 diagram [F2008-SI Fig. 14]. Gears in one layer turn in one plane, so they must not overlap unless
-they mesh. How deep each layer is in millimeters is step 4's.
+they mesh. How deep each layer is in millimeters: [back-gearing-3d.md](back-gearing-3d.md).
 
 **The spirals.** Both are made of half circles [ASCE2014; IAM2016 §1.5]. The half circles of the
 half the spiral starts in are centered half a pitch from the pointer's axis, away from the start;
@@ -232,7 +232,6 @@ exactly, from the same fractions as the back gearing's mean Sun.
   against Fragment A's photographs.
 - The chosen axes against the CT volume of Fragment A (not downloaded; its license isn't
   confirmed): only their side was checked, by eye, against Fragment A's photograph.
-- How deep each layer is, and whether the gears fit front to back: step 4.
 
 ## Known limits
 
@@ -242,7 +241,7 @@ exactly, from the same fractions as the back gearing's mean Sun.
   so a few cross the other spiral's outer turn.
 - The cell boundaries are radial lines from the pointer's axis; where the real dividers were
   aimed is not modeled.
-- k1 and k2 are not placed: they turn with the e3/e4 table (step 4).
+- k1 and k2 are not placed: they turn with the e3/e4 table (step 4b).
 - With the Strap 11° off the spokes and as wide as the D-plate, one short pillar of each pair
   stands about 1.3° from its spoke, on the spoke's end at the rim, where FJ2012 §2.7.3 suggests
   the pillars were kept off the dovetail joints. The published numbers allow no other place under

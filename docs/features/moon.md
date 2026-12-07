@@ -75,7 +75,7 @@ degrees on the mechanism's zodiac. The phase is the Moon's longitude minus the m
 
 - The Carman & Di Cocco moon phase (a pin-and-slot in the phase gearing) is a setting in step 6;
   only the 2021 two-gear phase exists now.
-- Nothing is drawn: the Moon pointer and phase sphere come in step 6, k1 and k2 in step 4.
+- Nothing is drawn: the Moon pointer and phase sphere come in step 6, k1 and k2 in step 4b.
 
 ## Decisions
 

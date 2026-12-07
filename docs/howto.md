@@ -86,7 +86,7 @@ permission; computer use is the last resort.
    at it. Use dates that make mistakes obvious: the epoch (−204 May 12, first full moon of the
    Saros dial), a known eclipse, a date when the planets are spread apart.
 3. **The live window:** start the app with `--control`, then `scripts/control.sh <command>` sends
-   it commands (`date`, `view`, `camera`, `capture <file.png>`, `readout`; `crank` from step 8) over a local socket; `capture`
+   it commands (`date`, `view`, `camera`, `plates`, `capture <file.png>`, `readout`; `crank` from step 8) over a local socket; `capture`
    draws the window's current scene at its size, so the window's state and look are checked
    without screen access (it leaves out the date label). `camera <yaw> <pitch> <distance>` does
    what dragging and zooming do. Start the window as the app (`open build/Antikythera.app --args

@@ -30,7 +30,8 @@ public enum Provenance: Sendable, Equatable {
 }
 
 /// Where every arbor behind b1 stands, which layer each gear turns in, which gears mesh, and the
-/// back plate's outline. Built in step 3a (docs/features/layout.md); step 4 draws the gears here.
+/// back plate's outline, and how deep each layer is. Built in step 3a (docs/features/layout.md);
+/// depths and shafts added in step 4a (docs/features/back-gearing-3d.md).
 ///
 /// No paper gives the back arbors' positions as numbers. Six axes are measured: b (b1's
 /// center), n (the Metonic dial's) 65 mm above it and g (the Saros dial's) 79.5 mm below it, all
@@ -67,8 +68,8 @@ public enum BackLayout {
 
     /// Each gear's layer, counted from b1 (0) towards the back plate (10): the order of the rows
     /// of the 2008 gearing diagram [F2008-SI Fig. 14]. Gears in the same layer turn in one plane,
-    /// so they must not overlap unless they mesh; how deep each layer is, in millimeters, is step 4's.
-    /// k1 and k2 ride on the e3/e4 table and turn with it, so they have no fixed place (step 4).
+    /// so they must not overlap unless they mesh; how deep each layer is: `layerMiddles`.
+    /// k1 and k2 ride on the e3/e4 table and turn with it, so they have no fixed place (step 4b).
     public static let layers: [String: Int] = [
         "b1": 0,
         "b2": 1, "c1": 1, "l1": 1,

@@ -20,8 +20,8 @@ public struct GearSpec: Sendable, Equatable {
     public let thickness: Double
     /// Whether the gear is hypothetical (no physical evidence): its size is then chosen.
     public let isHypothetical: Bool
-    /// Spokes joining the rim to the hub; 0 for a solid disc, and for the back gears until
-    /// step 4 records their spokes.
+    /// Spokes joining the rim to the hub, where published; 0 for a solid disc, and for the back
+    /// gears, whose spokes no paper counts (their chosen spokes are Geometry's `SpokeLayout.back`).
     public let spokes: Int
     /// Where the first spoke points with the gear unturned: radians clockwise from 12 o'clock
     /// seen from the front. The others follow clockwise, evenly spaced.
