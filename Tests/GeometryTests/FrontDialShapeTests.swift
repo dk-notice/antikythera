@@ -29,8 +29,11 @@ import Testing
         let hole = 6 * (d / 2) * (d / 2) * sin(Double.pi / 6)
         let expected = (Double.pi * (outer * outer - inner * inner) - Double(holes.count) * hole) * t
         #expect(abs(MeshChecks.volume(floor) / expected - 1) < 0.0005)
-        for center in FrontDialLayout.holeCenters().prefix(40) {
-            let near = floor.positions.map { PlanePoint(x: Double($0.x), y: Double($0.y)).distance(to: center) }.min()!
+        let points = floor.positions.map { PlanePoint(x: Double($0.x), y: Double($0.y)) }
+        for center in FrontDialLayout.holeCenters() {
+            // Only points near the circle of holes can be inside one.
+            let near = points.lazy.filter { abs($0.y - center.y) < d && abs($0.x - center.x) < d }
+                .map { $0.distance(to: center) }.min() ?? .infinity
             #expect(near > d / 2 * 0.98)
         }
     }

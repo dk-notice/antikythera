@@ -14,9 +14,9 @@ Everything it does can also be done without the window, or sent to a running win
   ([eclipse-glyphs.md](eclipse-glyphs.md));
 - `--layout` writes a flat drawing of one face as an SVG file, the back or, with `--face front`,
   the front ([layout.md](layout.md));
-- `--plates` (and View → Plates in the window) picks the plates to draw: the back plate, which
-  carries the back dials, unless the list says otherwise; the front plate only when asked for
-  ([back-dials-3d.md](back-dials-3d.md));
+- `--plates` (and View → Plates in the window) picks the plates to draw: both, which carry the
+  dials, unless the list says otherwise ([back-dials-3d.md](back-dials-3d.md),
+  [front-dial.md](front-dial.md));
 - `--pointer-reset auto|manual` (with `--last-reset <date>`) picks how the spiral pointers get
   back to the inner end of their slot; View → Reset Spiral Pointers resets them
   ([pointer-reset.md](pointer-reset.md));
@@ -33,7 +33,7 @@ Everything it does can also be done without the window, or sent to a running win
 ```
 .build/release/Antikythera                                   # the window, now, from the front
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
-.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--plates front,back|none] [--size 1920x1080]
+.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--plates front,back|none] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--size 1920x1080]
 .build/release/Antikythera --readout --date -204-05-12
 .build/release/Antikythera --glyphs --date -204-05-12
 .build/release/Antikythera --layout back.svg --date -204-08-25

@@ -56,10 +56,11 @@ The phase sphere turns about the pointer's own line. As the Moon waxes, its silv
 round from the side towards the Sun, anticlockwise of the Moon; as it wanes, from the clockwise
 side.
 
-**The scales** (`FrontDialLayout`). Short strokes are 3 mm, names 1.8 mm high [IAM2016 §3 (2)].
+**The scales** (`FrontDialLayout`). Short strokes are 3 mm (2.9 on the ring, less its play), names 1.8 mm high [IAM2016 §3 (2)].
 The two scales' strokes meet at the boundary between them (73.65 mm), so the Date pointer reads
 both at once, and the names lie on the far side of each scale (chosen, as Fragment C shows them).
-An engraved circle runs along the strokes' outer ends, where IAM2016 §3 n.7 reports a groove.
+An engraved circle runs along the strokes' ends away from the boundary, where IAM2016 §3 n.7
+reports a groove.
 
 - **Zodiac:** sign dividers run right across the scale. The names are Greek capitals, Χηλαί for
   Libra; Παρθένος, Χηλαί, Σκορπίος and Τοξότης survive [IAM2016 §3].
@@ -78,7 +79,7 @@ in one. The peg is under Thoth 1's start. The ring is hidden over the holes, so 
 from behind with the gearing hidden.
 
 **The cutout and the ring display.** The Dial Plate's cutout is "approximately 132 mm" across
-[IAM2016 §3 (2)], taken as the zodiac's inner edge, 66.54 mm. The 2021 display fills it with rings
+[IAM2016 §3 (2)], taken as the zodiac's inner edge: a 66.54 mm radius, 133.1 mm across. The 2021 display fills it with rings
 nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupiter, Saturn, Date
 [F2021 Fig. 7].
 
@@ -112,7 +113,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   - the calendar has dividers at days 0, 30, … 360, with Thoth 1 straight up;
   - each name sits in the middle of its sector, inside its scale; Χηλαί and the three surviving
     month names are where they belong;
-  - the 365 holes are a day mark apart, and from 110 years before the epoch to 110 after, in
+  - the 365 holes are a day mark apart, and from about 110 years before the epoch to 110 after, in
     automatic and in manual, the peg sits in a hole; a leap step moves it back exactly one hole;
   - the Date, Sun and Moon pointers equal the mean Sun, the true Sun and the Moon's longitude, and
     the sphere's turn the phase, with both phase gearings;
@@ -164,7 +165,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 
 - The front plate shown by default, now that it carries the dial (owner, 2026-12-06).
 - The sign and month names engraved in Greek capitals now, not in Part 2 (owner, 2026-12-06).
-- The Dial Plate's cutout opened to the zodiac's inner edge, 66.54 mm [IAM2016 §3 (2)], in place
+- The Dial Plate's cutout opened to the zodiac's inner edge, 66.54 mm radius [IAM2016 §3 (2)], in place
   of step 3b's 9 mm hole, since the ring display fills it (step 6b).
 - The two scales' strokes meet at their boundary, names on the far side; names read clockwise,
   tops out; the added days' sector unnamed (step 6b).
