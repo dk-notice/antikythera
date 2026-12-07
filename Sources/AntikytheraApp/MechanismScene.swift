@@ -11,7 +11,9 @@ import simd
 ///
 /// b1 and every gear behind it that turns about a fixed axis (`BackGearAngles`), each on its axis
 /// (`BackLayout`) in its layer's plane; a shaft on every back axis; the back plate and the front
-/// plates, each shown only when asked for.
+/// plates, each shown only when asked for. The Moon's uneven train (`LunarTable`): k1 and k2 go
+/// round with the e3/e4 table, so their places are worked out for each moment; the pin on k1 and
+/// the short axles k1 and k2 turn on go round with them.
 @MainActor
 final class MechanismScene {
     private struct Part {
@@ -21,6 +23,12 @@ final class MechanismScene {
     }
 
     private let gears: [(label: String, part: Part, isHypothetical: Bool)]
+    /// The Moon's uneven train: each gear's mesh and the depth of its middle; its axis is
+    /// `LunarTable.center`, which moves for k1 and k2.
+    private let moonGears: [(label: String, mesh: MeshHandle, z: Float)]
+    /// The pin on k1 and the axles of k1 and k2: each mesh, its axis (by gear: the pin follows
+    /// `LunarTable.pin`) and the depth of its middle.
+    private let tableParts: [(on: String, mesh: MeshHandle, z: Float)]
     private let shafts: [Part]
     private let plates: [Plate: [Part]]
 
@@ -32,6 +40,27 @@ final class MechanismScene {
             return (label, Part(mesh: try renderer.upload(GearShape.mesh(for: spec, spokes: spokes)),
                                 offset: SIMD3(Float(center.x), Float(center.y), Float(BackLayout.middle(of: label)))),
                     spec.isHypothetical)
+        }
+        func depth(_ gear: String) -> Double {
+            LunarTable.layers[gear].map { BackLayout.layerMiddles[$0] } ?? BackLayout.middle(of: gear)
+        }
+        moonGears = try LunarTable.gears.map { label in
+            guard let spec = GearSpec.back(label) else { preconditionFailure("MechanismScene: no spec for \(label)") }
+            let shape = label == "k2"
+                ? GearShape.mesh(for: spec, slot: LunarTable.slot, width: LunarTable.slotWidth)
+                : GearShape.mesh(for: spec, spokes: SpokeLayout.back(for: spec))
+            return (label, try renderer.upload(shape), Float(depth(label)))
+        }
+        // The pin runs from k1's middle back through k2, 0.8 mm past k2's back face, so it shows
+        // from the back. k1's axle runs forward from k1's middle to e3's, the table it is mounted
+        // on; k2's runs back from its middle as far as the pin, where a bracket (not drawn) would
+        // hold it.
+        let k2Back = depth("k2") - GearSpec.back("k2")!.thickness / 2 - 0.8  // chosen (step 4b)
+        let axleRadius = 0.5  // chosen: not published (step 4b)
+        tableParts = try [("pin", depth("k1"), k2Back, LunarTable.pinRadius),
+                          ("k1", BackLayout.middle(of: "e3"), depth("k1"), axleRadius),
+                          ("k2", depth("k2"), k2Back, axleRadius)].map { on, front, back, radius in
+            (on, try renderer.upload(ShaftShape.mesh(radius: radius, length: front - back)), Float((front + back) / 2))
         }
         shafts = try BackLayout.axes.map { axis in
             let span = BackLayout.shaft(of: axis)
@@ -61,6 +90,18 @@ final class MechanismScene {
             DrawItem(mesh: gear.part.mesh,
                      transform: Self.placed(gear.part.offset, turnedBy: BackGearAngles.angle(of: gear.label, at: moment)),
                      material: gear.isHypothetical ? .paleBronze : .bronze)
+        }
+        for gear in moonGears {
+            let center = LunarTable.center(of: gear.label, at: moment)
+            items.append(DrawItem(mesh: gear.mesh,
+                                  transform: Self.placed(SIMD3(Float(center.x), Float(center.y), gear.z),
+                                                         turnedBy: BackGearAngles.angle(of: gear.label, at: moment)),
+                                  material: .bronze))
+        }
+        for part in tableParts {
+            let center = part.on == "pin" ? LunarTable.pin(at: moment) : LunarTable.center(of: part.on, at: moment)
+            items.append(DrawItem(mesh: part.mesh, transform: Self.placed(SIMD3(Float(center.x), Float(center.y), part.z), turnedBy: 0),
+                                  material: .bronze))
         }
         items += shafts.map { DrawItem(mesh: $0.mesh, transform: Self.placed($0.offset, turnedBy: 0), material: .bronze) }
         for plate in Plate.allCases where shown.contains(plate) {

@@ -71,7 +71,7 @@ or the one that keeps gears apart is taken.
 | h | −16.89, −86.15 | chosen: meets g2 ~ h1 and h2 ~ i1, away from f |
 | p | 12.77, 79.07 | chosen: meets n2 ~ p1 and p2 ~ callippic, away from m3 |
 
-k1 and k2 ride on the e3/e4 table and move with it, so they have no fixed place (step 4b).
+k1 and k2 ride on the e3/e4 table and move with it, so they have no fixed place: where they are at a moment is `LunarTable` ([back-gearing-3d.md](back-gearing-3d.md)).
 
 **Hypothetical gears' sizes** (`GearSpec.back`), chosen so their center distances close:
 
@@ -241,7 +241,7 @@ exactly, from the same fractions as the back gearing's mean Sun.
   so a few cross the other spiral's outer turn.
 - The cell boundaries are radial lines from the pointer's axis; where the real dividers were
   aimed is not modeled.
-- k1 and k2 are not placed: they turn with the e3/e4 table (step 4b).
+- k1 and k2 aren't in the drawing: they turn with the e3/e4 table (`LunarTable`).
 - With the Strap 11° off the spokes and as wide as the D-plate, one short pillar of each pair
   stands about 1.3° from its spoke, on the spoke's end at the rim, where FJ2012 §2.7.3 suggests
   the pillars were kept off the dovetail joints. The published numbers allow no other place under

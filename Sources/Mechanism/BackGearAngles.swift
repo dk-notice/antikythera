@@ -9,7 +9,8 @@ import Foundation
 /// a separate choice and are untouched. The ratios are exact, so teeth that mesh at the epoch
 /// mesh at every moment (step 4a).
 ///
-/// The gears of the Moon's uneven train (k1, k2, e6, e1, b3) are not here: step 4b.
+/// The gears of the Moon's uneven train (k1, k2, e6, e1, b3) are `LunarTable`'s; `angle(of:at:)`
+/// hands them on to it.
 public enum BackGearAngles {
     /// The arbor each gear is fixed to, by label, from `BackGearing`'s arbors.
     static let arbors: [String: Arbor] = Dictionary(uniqueKeysWithValues: BackGearing.all.flatMap { arbor in
@@ -27,12 +28,14 @@ public enum BackGearAngles {
         var angles = Dictionary(uniqueKeysWithValues: gears.map { ($0, 0.0) })
         angles["b1"] = MainDrive.turnsAtEpoch.doubleValue * 2 * .pi
         for (driver, driven) in BackLayout.meshes where arbors[driver] != nil && arbors[driven] != nil {
-            angles[driven] = meshingAngle(driven: driven, driver: driver, driverAngle: angles[driver]!)
+            angles[driven] = meshingAngle(driven: driven, driver: driver, driverAngle: angles[driver]!,
+                                          from: BackLayout.center(of: driver), to: BackLayout.center(of: driven))
         }
         return angles
     }()
 
-    /// The angle that sets a gap of `driven` against `driver`'s teeth at the epoch.
+    /// The angle that sets a gap of `driven` against `driver`'s teeth at the epoch, with their
+    /// axes at `from` and `to` then (the k gears' axes move with the e3/e4 table).
     ///
     /// A point at angle ψ + ε on the driver's pitch circle (ψ the direction of the line from the
     /// driver's axis to the driven's, ε clockwise) lies at r·ε along the line's clockwise tangent;
@@ -41,11 +44,11 @@ public enum BackGearAngles {
     /// driven gear's teeth a fraction f of a tooth counterclockwise of its contact point (counting in
     /// teeth, since both gears pass the same number of teeth through the mesh). The driven gear's
     /// gap there is half a tooth past a tip.
-    static func meshingAngle(driven: String, driver: String, driverAngle: Double) -> Double {
+    static func meshingAngle(driven: String, driver: String, driverAngle: Double,
+                             from: PlanePoint, to: PlanePoint) -> Double {
         guard let a = GearSpec.back(driver), let b = GearSpec.back(driven) else {
             preconditionFailure("BackGearAngles: no gear spec for \(driver) or \(driven)")
         }
-        let from = BackLayout.center(of: driver), to = BackLayout.center(of: driven)
         let line = atan2(to.x - from.x, to.y - from.y)  // clockwise from 12 seen from the front
         let toothA = 2 * Double.pi / Double(a.teeth), toothB = 2 * Double.pi / Double(b.teeth)
         let f = wrapped((driverAngle - line) / toothA)   // driver's nearest tip past the line, in teeth
@@ -62,6 +65,7 @@ public enum BackGearAngles {
     /// whole turns are taken off exactly before anything becomes a double.
     public static func angle(of gear: String, at moment: Moment) -> Double {
         if gear == "b1" { return MainDrive.angle(at: moment) }
+        if LunarTable.gears.contains(gear) { return LunarTable.angle(of: gear, at: moment) }
         guard let arbor = arbors[gear], let start = startingAngles[gear] else {
             preconditionFailure("BackGearAngles: \(gear) doesn't turn about a fixed axis")
         }

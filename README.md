@@ -15,8 +15,8 @@ exactly the ways the original was, no more and no less. Parts with no surviving 
 planet gearing, the Dragon Hand) are labelled hypothetical. Every part is generated from code; no
 outside models or images of the mechanism are included.
 
-**Status:** being built. So far: b1 and every gear behind it that turns about a fixed axis,
-drawn in 3D with their teeth meshing, turning with the date, in a window, from the command line,
+**Status:** being built. So far: b1 and every gear behind it, the Moon's pin-and-slot on the
+turning e3 table included, drawn in 3D with their teeth meshing, turning with the date, in a window, from the command line,
 and over a control channel, with the plates shown or hidden; and, worked out from the gearing in
 `--readout` but not yet drawn, every back dial's reading by name (the Metonic calendar's year and
 month, the Saros cell, the Callippic period, the Games dial's year and festivals, the Exeligmos

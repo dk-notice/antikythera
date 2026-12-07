@@ -155,7 +155,7 @@ Exeligmos pointer a little clockwise of its blank sector's middle).
 - The surviving months fit other intercalation patterns too: every intercalary year but 11 could
   move by a year (5 for 6, 10 for 9, 13 for 14, 2 for 1 or 3, 16 or 18 for 17); 1, 3, 6, 9, 11,
   14, 17 is J2020's evenly spread cycle, which `nineteenYearsHold235MonthsWithIVRepeated` pins.
-- The fixed gears are drawn in 3D ([back-gearing-3d.md](back-gearing-3d.md)); the Moon's uneven train in step 4b, the dials in step 5.
+- Every back gear is drawn in 3D, the Moon's uneven train too ([back-gearing-3d.md](back-gearing-3d.md)); the dials come in step 5.
 
 ## Decisions
 

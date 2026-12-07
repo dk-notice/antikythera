@@ -65,7 +65,7 @@ papers behind them), see [research.md](research.md).
 
 | Folder | Holds |
 |---|---|
-| `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch and starting readings (`Epoch`), gear specs (`GearSpec`), b1's motion (`MainDrive`), the back arbors' rates (`BackGearing`) and each back gear's angle (`BackGearAngles`), the back face's layout (`BackLayout`, `BackDialLayout`), the front face's layout (`FrontLayout`), the back pointers' readings (`BackDials`) and the Metonic calendar (`MetonicCalendar`), the Moon (`Moon`, `PinAndSlot`) |
+| `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch and starting readings (`Epoch`), gear specs (`GearSpec`), b1's motion (`MainDrive`), the back arbors' rates (`BackGearing`) and each back gear's angle (`BackGearAngles`, and `LunarTable` for the Moon's uneven train on the e3/e4 table), the back face's layout (`BackLayout`, `BackDialLayout`), the front face's layout (`FrontLayout`), the back pointers' readings (`BackDials`) and the Metonic calendar (`MetonicCalendar`), the Moon (`Moon`, `PinAndSlot`) |
 | `Sources/Geometry/` | Meshes: `GearShape` (teeth, spokes, holes, rings), `PlateShape`, `ShaftShape`, and from Lepine `Outline`, `Triangulation`, `Extrusion`, `Mesh` |
 | `Sources/Renderer/` | Metal: `FrameRenderer`, shaders, materials, the studio light and its `.hdr` image, offscreen images |
 | `Sources/AntikytheraApp/` | The window, the command line (`LaunchOptions`), the commands (`ControlCommand`, run by `Viewer`), the control channel, the camera, the scene and the plates shown (`MechanismScene`, `Plate`), the `--layout` drawings (`LayoutDrawing` for the back, `FrontLayoutDrawing` for the front) |
