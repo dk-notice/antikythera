@@ -19,7 +19,9 @@ outside models or images of the mechanism are included.
 from the command line, and over a control channel; and, worked out from the gearing in
 `--readout` but not yet drawn, every back dial's reading by name (the Metonic calendar's year and
 month, the Saros cell, the Callippic period, the Games dial's year and festivals, the Exeligmos
-hours) and the Moon's longitude and phase, with the pin-and-slot's lunar anomaly. The plan is in [docs/plan.md](docs/plan.md).
+hours) and the Moon's longitude and phase, with the pin-and-slot's lunar anomaly; and the layout
+of the back face (every arbor, the spirals and small dials, the pointers at a date) as a flat
+drawing, `--layout`. The plan is in [docs/plan.md](docs/plan.md).
 
 ![The main drive wheel b1, from the front](Tests/AppTests/References/front-quarter-year.png)
 
@@ -46,6 +48,7 @@ Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)).
 .build/release/Antikythera --date -204-05-12               # the window at 205 BC May 12 (UT)
 .build/release/Antikythera --render b1.png --date -204-08-12T13:21 --view back
 .build/release/Antikythera --readout --date -204-05-12     # the date and every reading, as text
+.build/release/Antikythera --layout back.svg --date -204-08-25   # the back face's layout, as an SVG drawing
 .build/release/Antikythera --control                       # the window, listening for commands
 scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from a terminal
 ```

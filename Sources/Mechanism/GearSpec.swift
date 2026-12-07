@@ -9,6 +9,8 @@ public struct GearSpec: Sendable, Equatable {
     }
 
     /// The 2021 label [F2021-SI Table S8]: a letter for the arbor, a number for the place on it.
+    /// The hypothetical Callippic output gear is "callippic", never "q1" (docs/research.md,
+    /// "Pitfalls for the code").
     public let label: String
     public let teeth: Int
     public let module: Double
@@ -16,20 +18,111 @@ public struct GearSpec: Sendable, Equatable {
     public let tipRadius: Double
     public let rootRadius: Double
     public let thickness: Double
-    /// Spokes joining the rim to the hub; 0 for a solid disc.
+    /// Whether the gear is hypothetical (no physical evidence): its size is then chosen.
+    public let isHypothetical: Bool
+    /// Spokes joining the rim to the hub; 0 for a solid disc, and for the back gears until
+    /// step 4 records their spokes.
     public let spokes: Int
     /// Where the first spoke points with the gear unturned: radians clockwise from 12 o'clock
     /// seen from the front. The others follow clockwise, evenly spaced.
     public let firstSpoke: Double
     public let bearings: [Bearing]
 
+    public init(label: String, teeth: Int, module: Double, pitchRadius: Double, tipRadius: Double,
+                rootRadius: Double, thickness: Double, isHypothetical: Bool = false, spokes: Int = 0,
+                firstSpoke: Double = 0, bearings: [Bearing] = []) {
+        self.label = label
+        self.teeth = teeth
+        self.module = module
+        self.pitchRadius = pitchRadius
+        self.tipRadius = tipRadius
+        self.rootRadius = rootRadius
+        self.thickness = thickness
+        self.isHypothetical = isHypothetical
+        self.spokes = spokes
+        self.firstSpoke = firstSpoke
+        self.bearings = bearings
+    }
+
+    /// A surviving gear as [F2021-SI Table S8] lists it: teeth, outer (tip), inner (root) and
+    /// pitch radius, thickness, module.
+    static func measured(_ label: String, _ teeth: Int, tip: Double, root: Double, pitch: Double,
+                         thickness: Double, module: Double) -> GearSpec {
+        GearSpec(label: label, teeth: teeth, module: module, pitchRadius: pitch, tipRadius: tip,
+                 rootRadius: root, thickness: thickness)
+    }
+
+    /// A hypothetical gear: its pitch radius is chosen (usually so a center distance closes, as
+    /// the 2021 authors choose theirs [F2021-SI p.25]), its teeth reach one module either side of
+    /// the pitch circle, about as on the surviving gears, and it is 1.3 mm thick, their average
+    /// [FJ2012]. Every number but the teeth is chosen: not published (step 3a).
+    static func hypothetical(_ label: String, _ teeth: Int, pitch: Double) -> GearSpec {
+        let module = 2 * pitch / Double(teeth)
+        return GearSpec(label: label, teeth: teeth, module: module, pitchRadius: pitch,
+                        tipRadius: pitch + module, rootRadius: pitch - module, thickness: 1.3,  // chosen (step 3a); [FJ2012] mean thickness
+                        isHypothetical: true)
+    }
+
     /// The main drive wheel: turned by the crank through the contrate gear a1, once per year.
     /// Teeth and sizes [F2021-SI Table S8, p.24]. Its four spokes A, B, C, D stand at 1, 4, 7 and
     /// 10 o'clock in Fragment A [F2021-SI §5.1, Fig. S9], and unturned b1 is taken that way
-    /// (chosen: step 3 sets b1's angle against the zodiac). Spokes B and C have round holes 27.0
+    /// (chosen: step 3b sets b1's angle against the zodiac). Spokes B and C have round holes 27.0
     /// and 25.6 mm from the axis [F2021-SI Fig. S12].
     public static let b1 = GearSpec(
         label: "b1", teeth: 223, module: 0.578, pitchRadius: 64.4, tipRadius: 65.0, rootRadius: 63.8,
         thickness: 2.7, spokes: 4, firstSpoke: Double.pi / 6,                     // [F2021-SI Table S8, §5.1]
         bearings: [Bearing(spoke: 1, radius: 27.0), Bearing(spoke: 2, radius: 25.6)])  // [F2021-SI Fig. S12]
+
+    /// Every gear behind b1 that drives the back dials and the Moon, b1 first: the surviving ones
+    /// as measured on the CT [F2021-SI Table S8, p.23], the hypothetical ones of the 2008 gearing
+    /// [F2008-SI Fig. 14] sized in step 3a so their center distances close (docs/features/layout.md).
+    public static let back: [GearSpec] = [
+        b1,
+        .measured("b2", 64, tip: 15.7, root: 15.0, pitch: 15.3, thickness: 2.3, module: 0.479),   // [F2021-SI Table S8]
+        .measured("b3", 32, tip: 9.2, root: 8.3, pitch: 8.7, thickness: 1.3, module: 0.546),      // [F2021-SI Table S8]
+        .measured("c1", 38, tip: 10.3, root: 9.4, pitch: 9.8, thickness: 1.5, module: 0.517),     // [F2021-SI Table S8]
+        .measured("c2", 48, tip: 11.0, root: 10.5, pitch: 10.7, thickness: 1.3, module: 0.447),   // [F2021-SI Table S8]
+        .measured("d1", 24, tip: 5.8, root: 5.1, pitch: 5.4, thickness: 2.4, module: 0.452),      // [F2021-SI Table S8]
+        .measured("d2", 127, tip: 31.7, root: 30.6, pitch: 31.2, thickness: 1.3, module: 0.491),  // [F2021-SI Table S8]
+        .measured("e1", 32, tip: 9.7, root: 8.6, pitch: 9.2, thickness: 1.3, module: 0.572),      // [F2021-SI Table S8]
+        .measured("e2", 32, tip: 7.8, root: 7.1, pitch: 7.4, thickness: 1.0, module: 0.465),      // [F2021-SI Table S8]
+        .measured("e3", 223, tip: 52.4, root: 51.5, pitch: 51.9, thickness: 1.4, module: 0.466),  // [F2021-SI Table S8]
+        .measured("e4", 188, tip: 49.9, root: 49.1, pitch: 49.5, thickness: 1.5, module: 0.526),  // [F2021-SI Table S8]
+        .measured("e5", 50, tip: 13.1, root: 12.2, pitch: 12.6, thickness: 0.5, module: 0.505),   // [F2021-SI Table S8]
+        .measured("e6", 50, tip: 13.9, root: 12.9, pitch: 13.4, thickness: 0.6, module: 0.536),   // [F2021-SI Table S8]
+        // The table prints f1's outer radius as 12.9 and its inner as 13.6: swapped, read as the
+        // other way round, since the outer must be the larger and 13.2 lies between.
+        .measured("f1", 53, tip: 13.6, root: 12.9, pitch: 13.2, thickness: 1.3, module: 0.499),   // [F2021-SI Table S8]
+        .measured("f2", 30, tip: 8.2, root: 7.4, pitch: 7.8, thickness: 1.2, module: 0.522),      // [F2021-SI Table S8]
+        .measured("g1", 54, tip: 14.4, root: 13.4, pitch: 13.9, thickness: 1.5, module: 0.513),   // [F2021-SI Table S8]
+        .measured("g2", 20, tip: 4.9, root: 4.1, pitch: 4.5, thickness: 1.6, module: 0.451),      // [F2021-SI Table S8]
+        .measured("h1", 60, tip: 13.7, root: 13.0, pitch: 13.4, thickness: 1.0, module: 0.445),   // [F2021-SI Table S8]
+        .measured("h2", 15, tip: 3.8, root: 3.0, pitch: 3.4, thickness: 1.4, module: 0.454),      // [F2021-SI Table S8]
+        .measured("i1", 60, tip: 13.2, root: 12.6, pitch: 12.9, thickness: 1.2, module: 0.429),   // [F2021-SI Table S8]
+        .measured("k1", 50, tip: 13.3, root: 12.6, pitch: 13.0, thickness: 0.6, module: 0.519),   // [F2021-SI Table S8]
+        .measured("k2", 50, tip: 14.0, root: 13.1, pitch: 13.5, thickness: 0.5, module: 0.541),   // [F2021-SI Table S8]
+        .measured("l1", 38, tip: 9.0, root: 8.3, pitch: 8.6, thickness: 1.5, module: 0.455),      // [F2021-SI Table S8]
+        .measured("l2", 53, tip: 13.3, root: 12.5, pitch: 12.9, thickness: 1.5, module: 0.487),   // [F2021-SI Table S8]
+        .measured("m1", 96, tip: 24.7, root: 23.6, pitch: 24.1, thickness: 2.0, module: 0.503),   // [F2021-SI Table S8]
+        .measured("m2", 15, tip: 4.0, root: 3.7, pitch: 3.9, thickness: 1.8, module: 0.514),      // [F2021-SI Table S8]
+        .measured("o1", 60, tip: 12.8, root: 12.2, pitch: 12.5, thickness: 1.1, module: 0.417),   // [F2021-SI Table S8]
+        // m3 drives e3: the same tooth size as e3 (module 0.466), as the 2008 authors size n3 to
+        // match o1 [F2008-SI p.22].
+        .hypothetical("m3", 27, pitch: 27 * 0.466 / 2),                                            // chosen: e3's module (step 3a)
+        // n1 closes b–m–n: the axes b, m and n lie on one line, b to m 47 mm and b to n 65 mm
+        // [IAM2016 §1.5], less m2's pitch radius and the mesh allowance.
+        .hypothetical("n1", 53, pitch: 65 - 47 - 3.9 - BackLayout.meshAllowance),                 // chosen to close [IAM2016 §1.5] (step 3a)
+        .hypothetical("n2", 15, pitch: 15 * 0.5 / 2),                                              // chosen: module 0.5 (step 3a)
+        // n3 meshes o1 with axes n and o 24.4 mm apart [F2008-SI p.22]; the 2008 authors note it
+        // "might have been made slightly smaller to avoid binding": the mesh allowance.
+        .hypothetical("n3", 57, pitch: 24.4 - 12.5 - BackLayout.meshAllowance),                   // chosen to close [F2008-SI p.22] (step 3a)
+        .hypothetical("p1", 60, pitch: 60 * 0.5 / 2),                                              // chosen: module 0.5 (step 3a)
+        .hypothetical("p2", 12, pitch: 12 * 0.5 / 2),                                              // chosen: module 0.5 (step 3a)
+        .hypothetical("callippic", 60, pitch: 60 * 0.5 / 2),                                       // chosen: module 0.5 (step 3a)
+    ]
+
+    /// The back gear with this label, if there is one.
+    public static func back(_ label: String) -> GearSpec? {
+        back.first { $0.label == label }
+    }
 }

@@ -59,15 +59,30 @@ import Testing
         #expect(repeated.metonicMonth.description == "IV Machaneus (repeated)")
     }
 
-    /// The Games dial starts year 1 (Isthmia and Olympia) with Metonic year 1 and moves on a year
-    /// every 365¼ days, through the festivals of [J2020 Table 4].
+    /// The Games dial's year 1 (Isthmia and Olympia) begins about a month after Metonic year 1, at
+    /// its tilted divider, and it moves on a year every 365¼ days, through the festivals of
+    /// [J2020 Table 4].
     @Test func gamesDialNamesItsYearsFestivals() {
         let festivals = (0..<5).map { year in
-            BackDials(at: yearOne.adding(days: MainDrive.daysPerTurn * Fraction(Int128(year)) + Fraction(1))).gamesFestivals
+            BackDials(at: yearOne.adding(days: MainDrive.daysPerTurn * Fraction(Int128(year)) + Fraction(45))).gamesFestivals
         }
         #expect(festivals == [["Isthmia", "Olympia"], ["Nemea", "Naa"], ["Isthmia", "Pythia"],
                               ["Nemea", "Halieia"], ["Isthmia", "Olympia"]])
         #expect(BackDials(at: yearOne.adding(days: Fraction(-1))).gamesYear == 4)
+    }
+
+    /// The Games year changes where the dial's dividers are, 7.5° (a 48th of a turn, 30.4 days)
+    /// past each quarter turn [J2020 §2], not at the quarter: just after Metonic year 1 begins the
+    /// pointer, straight down, still stands in year 4.
+    @Test func gamesYearChangesAtTheTiltedDividers() {
+        func year(afterYears years: Int, plusDays days: Fraction) -> Int {
+            BackDials(at: yearOne.adding(days: MainDrive.daysPerTurn * Fraction(Int128(years)) + days)).gamesYear
+        }
+        #expect(year(afterYears: 0, plusDays: Fraction(1)) == 4)
+        #expect(year(afterYears: 0, plusDays: Fraction(30)) == 4)
+        #expect(year(afterYears: 0, plusDays: Fraction(31)) == 1)
+        #expect(year(afterYears: 2, plusDays: Fraction(30)) == 2)
+        #expect(year(afterYears: 2, plusDays: Fraction(31)) == 3)
     }
 
     /// The Callippic dial's period 1 starts with Metonic year 1 and each period is one 19-year

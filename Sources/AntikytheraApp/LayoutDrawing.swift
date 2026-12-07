@@ -1,0 +1,153 @@
+import Foundation
+import Mechanism
+
+/// What `--layout` writes: a flat drawing of the back face as an SVG file, seen from the back,
+/// made from the same numbers the code uses (`BackLayout`, `BackDialLayout`, `GearSpec`), with
+/// every pointer where it stands at the moment. The drawing in docs/features/layout.md is this
+/// file, so the picture can't drift from the code.
+///
+/// Gears behind the plate are drawn as their pitch circles, grey, dashed when hypothetical;
+/// axes as dots, filled where measured and hollow where chosen. On top: the spirals' slots with
+/// their cell dividers, the small dials, and the pointers in red.
+enum LayoutDrawing {
+    /// Millimeters of paper around the plate.
+    static let border = 6.0
+
+    static func svg(at moment: Moment) -> String {
+        let plate = BackLayout.plate
+        let width = plate.maxX - plate.minX + 2 * border
+        let height = plate.maxY - plate.minY + 2 * border + 14
+        var body: [String] = []
+
+        body.append(##"<rect x="\##(f(-plate.maxX))" y="\##(f(-plate.maxY))" width="\##(f(plate.maxX - plate.minX))" height="\##(f(plate.maxY - plate.minY))" fill="#f4ecd8" stroke="#6b5a3a" stroke-width="0.4"/>"##)
+
+        // Gears behind the plate, deepest layer first, so the front ones draw over them.
+        let gears = BackLayout.layers.sorted { $0.value > $1.value || ($0.value == $1.value && $0.key < $1.key) }
+        for (label, _) in gears {
+            guard let gear = GearSpec.back(label) else { continue }
+            let c = BackLayout.center(of: label)
+            let dash = gear.isHypothetical ? ##" stroke-dasharray="1.2 0.8""## : ""
+            body.append(##"<circle cx="\##(f(x(c)))" cy="\##(f(y(c)))" r="\##(f(gear.pitchRadius))" fill="none" stroke="#9a9a9a" stroke-width="0.25"\##(dash)/>"##)
+            // The label sits just inside the pitch circle, up and to the right of the axis.
+            let at = PlanePoint(x: c.x - gear.pitchRadius * 0.55, y: c.y + gear.pitchRadius * 0.62)
+            body.append(text(label + (gear.isHypothetical ? "*" : ""), at: at, size: 2.2, color: "#7a7a7a"))
+        }
+
+        for spiral in [BackDialLayout.metonic, BackDialLayout.saros] {
+            body.append(contentsOf: drawing(of: spiral))
+        }
+        for dial in BackDialLayout.subsidiaryDials {
+            body.append(contentsOf: drawing(of: dial))
+        }
+
+        for axis in BackLayout.axes {
+            let filled: Bool
+            if case .measured = axis.provenance { filled = true } else { filled = false }
+            body.append(##"<circle cx="\##(f(x(axis.position)))" cy="\##(f(y(axis.position)))" r="0.9" fill="\##(filled ? "#222" : "#fff")" stroke="#222" stroke-width="0.3"/>"##)
+            let at = PlanePoint(x: axis.position.x - 1.3, y: axis.position.y - 2.6)
+            body.append(text(axis.name, at: at, size: 2.6, color: "#222"))
+        }
+
+        body.append(contentsOf: pointers(BackDials(at: moment)))
+
+        let date = CalendarDate(moment)
+        let caption = ["Back face seen from the back, \(date) UT. Red: pointers.",
+                       "Grey: pitch circles of the gears behind the plate (dashed: hypothetical). Dots: axes (filled: measured; hollow: chosen)."]
+        for (row, line) in caption.enumerated() {
+            body.append(##"<text x="\##(f(-plate.maxX))" y="\##(f(-plate.minY + 5 + 4 * Double(row)))" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">\##(escaped(line))</text>"##)
+        }
+
+        return """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <svg xmlns="http://www.w3.org/2000/svg" width="\(f(width * 4))" height="\(f(height * 4))" viewBox="\(f(-plate.maxX - border)) \(f(-plate.maxY - border)) \(f(width)) \(f(height))">
+            <rect x="\(f(-plate.maxX - border))" y="\(f(-plate.maxY - border))" width="\(f(width))" height="\(f(height))" fill="#ffffff"/>
+            \(body.joined(separator: "\n"))
+            </svg>
+
+            """
+    }
+
+    /// A spiral: its slot as a 1.5 mm band along the half circles, and its cells' dividers across
+    /// the scale from each turn's slot out to the next turn's.
+    static func drawing(of spiral: BackDialLayout.Spiral) -> [String] {
+        var lines: [String] = []
+        let end = 360.0 * Double(spiral.turns)
+        let points = stride(from: 0.0, through: end, by: 1).map { spiral.slotPoint(degreesPastStart: $0) }
+        lines.append(##"<polyline points="\##(points.map { "\(f(x($0))),\(f(y($0)))" }.joined(separator: " "))" fill="none" stroke="#6b5a3a" stroke-width="\##(f(BackDialLayout.slotWidth))"/>"##)
+        let half = BackDialLayout.slotWidth / 2
+        for cell in 0...spiral.cells {
+            let degrees = Double(cell) * 360 / spiral.cellsPerTurn
+            let inner = spiral.slotPoint(degreesPastStart: degrees)
+            let outer = degrees + 360 <= end ? spiral.slotPoint(degreesPastStart: degrees + 360)
+                : spiral.center.movedSeenFromBack(inner.distance(to: spiral.center) + 2 * spiral.halfPitch,
+                                                   clockwiseFromTwelve: spiral.start + degrees)
+            let length = inner.distance(to: outer)
+            let from = towards(inner, outer, half), to = towards(inner, outer, length - half)
+            lines.append(line(from, to, color: "#6b5a3a", width: cell == 0 || cell == spiral.cells ? 0.35 : 0.15, kind: "divider"))
+        }
+        let label = spiral.center.movedSeenFromBack(spiral.halfCircles[0].radius * 0.55, clockwiseFromTwelve: spiral.start + 180)
+        lines.append(text("\(spiral.name) (\(spiral.cells) cells)", at: PlanePoint(x: label.x + 8, y: label.y), size: 2.8, color: "#6b5a3a"))
+        return lines
+    }
+
+    /// A small dial: its circle, dividers and name; hypothetical dials dashed.
+    static func drawing(of dial: BackDialLayout.SubsidiaryDial) -> [String] {
+        let c = dial.center
+        let dash = dial.isHypothetical ? ##" stroke-dasharray="1.2 0.8""## : ""
+        var lines = [##"<circle cx="\##(f(x(c)))" cy="\##(f(y(c)))" r="\##(f(dial.radius))" fill="#efe3c6" fill-opacity="0.85" stroke="#6b5a3a" stroke-width="0.35"\##(dash)/>"##]
+        for divider in dial.dividers {
+            lines.append(line(c, c.movedSeenFromBack(dial.radius, clockwiseFromTwelve: divider), color: "#6b5a3a", width: 0.25, kind: "dial-divider"))
+        }
+        // The name on the side towards b1's center, where the drawing is least crowded.
+        let label = c.y < 0 ? PlanePoint(x: c.x + dial.radius * 0.6, y: c.y + dial.radius + 1.2)
+            : PlanePoint(x: c.x + dial.radius * 0.6, y: c.y - dial.radius - 3.4)
+        lines.append(text(dial.name + (dial.isHypothetical ? " (hypothetical)" : ""), at: label, size: 2.4, color: "#6b5a3a"))
+        return lines
+    }
+
+    /// Every back pointer where it stands: the spirals' to their slot, the small dials' to their rim.
+    static func pointers(_ dials: BackDials) -> [String] {
+        let red = "#c0261d"
+        let metonic = BackDialLayout.metonic, saros = BackDialLayout.saros
+        func spiralTip(_ spiral: BackDialLayout.Spiral, _ cells: Fraction) -> PlanePoint {
+            spiral.slotPoint(degreesPastStart: cells.doubleValue / spiral.cellsPerTurn * 360)
+        }
+        var lines = [
+            line(metonic.center, spiralTip(metonic, dials.metonicCell), color: red, width: 0.7, kind: "pointer"),
+            line(saros.center, spiralTip(saros, dials.sarosCell), color: red, width: 0.7, kind: "pointer"),
+        ]
+        let small: [(BackDialLayout.SubsidiaryDial, Double)] = [
+            (BackDialLayout.games, dials.gamesPointerAngle), (BackDialLayout.callippic, dials.callippicPointerAngle),
+            (BackDialLayout.exeligmos, dials.exeligmosPointerAngle),
+        ]
+        for (dial, angle) in small {
+            lines.append(line(dial.center, dial.center.movedSeenFromBack(dial.radius * 0.9, clockwiseFromTwelve: angle), color: red, width: 0.5, kind: "pointer"))
+        }
+        return lines
+    }
+
+    // MARK: Drawing primitives, seen from the back
+
+    /// Seen from the back x flips; SVG's y runs down.
+    static func x(_ p: PlanePoint) -> Double { -p.x }
+    static func y(_ p: PlanePoint) -> Double { -p.y }
+
+    static func towards(_ a: PlanePoint, _ b: PlanePoint, _ distance: Double) -> PlanePoint {
+        let length = a.distance(to: b)
+        return PlanePoint(x: a.x + (b.x - a.x) * distance / length, y: a.y + (b.y - a.y) * distance / length)
+    }
+
+    static func line(_ a: PlanePoint, _ b: PlanePoint, color: String, width: Double, kind: String) -> String {
+        ##"<line class="\##(kind)" x1="\##(f(x(a)))" y1="\##(f(y(a)))" x2="\##(f(x(b)))" y2="\##(f(y(b)))" stroke="\##(color)" stroke-width="\##(f(width))" stroke-linecap="round"/>"##
+    }
+
+    static func text(_ string: String, at p: PlanePoint, size: Double, color: String) -> String {
+        ##"<text x="\##(f(x(p)))" y="\##(f(y(p)))" font-family="Helvetica, Arial, sans-serif" font-size="\##(f(size))" fill="\##(color)">\##(escaped(string))</text>"##
+    }
+
+    static func escaped(_ string: String) -> String {
+        string.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;")
+    }
+
+    static func f(_ value: Double) -> String { String(format: "%.2f", value) }
+}

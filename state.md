@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-06 (step 2 done: the Moon and the named back readings; step 3 is next)
+Updated: 2026-12-06 (step 3a done: the back face's layout; step 3b, the front face, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,30 +21,30 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–2 are done;
-  step 3 (layout of both faces) is next: start it with `/next-step`.
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–2 and 3a are
+  done; step 3b (the front face's layout) is next: start it with `/next-step`.
 - What exists: b1 drawn and turning with the date, in a window, from `--render` and `--readout`,
   and over the control channel; in `--readout`, every back arbor's exact turns, every back dial
-  read by name and position, and the Moon's longitude and phase with the pin-and-slot
-  (`docs/features/`). Lepine (`dk-notice/lepine`, beside this project) is still the source for
-  anything more of its renderer (ray tracing in Part 2); Foldscape (`dk-notice/foldscape`) is the
-  model for video export (`MovieWriter.swift`, its `docs/features/timeline-and-video.md`).
-- For step 3, left by step 2: the Saros and Exeligmos pointers nearly parallel at Metonic year 1
-  [J2020 §5]; the fragments' setting about 143 months later (Carman, cited in [J2020 §5]); the
-  Games dial's dividers, tilted about 8° [F2008], where its named year changes (step 2b counts
-  quarter turns from straight down). All three are in step 3's section of the plan.
-- Placeholders still standing: b1 drawn with its spokes as Fragment A shows them at the epoch
-  (step 3 places the zodiac b1 is read against); every arbor's own angle 0 at the epoch (step 4
-  sets them so the teeth mesh).
-- Step 3 (layout) places every arbor and dial before anything is drawn: no paper gives the back
-  arbors' positions or the dials' sizes as numbers, so they are measured from the papers in
-  `reference/papers/` (F2006, F2008, F2008-SI, FJ2012, F2021-SI, IAM2016, ASCE2014, V2025-ZOD)
-  and the fragment images, or chosen, each marked which; the owner approves the drawings before
-  step 4.
+  read by name and position, and the Moon's longitude and phase; the back face's layout (every
+  back arbor placed, the gears' specs and layers, the plate, both spirals, the small dials, each
+  pointer's direction) as numbers and as an SVG drawing, `--layout` (`docs/features/`). Lepine
+  (`dk-notice/lepine`, beside this project) is still the source for anything more of its renderer
+  (ray tracing in Part 2); Foldscape (`dk-notice/foldscape`) is the model for video export
+  (`MovieWriter.swift`, its `docs/features/timeline-and-video.md`).
+- The owner approves both layout drawings (`docs/features/layout.md`: back now, front after 3b)
+  before step 4.
+- For step 3b: the front rings' radii (IAM2016 §1.5 (7) has the calendar ring's holes at 74.0 mm
+  and the dial's outer edge at 81 mm, measured on the CT), b1's angle against the zodiac (b1's
+  reading is the mean Sun, 46.53° at the epoch), the pillars and front plates; `--layout` gains
+  `--face front`. Placeholders still standing: b1 drawn with its spokes as Fragment A shows them at
+  the epoch; every arbor's own angle 0 at the epoch (step 4 sets them so the teeth mesh).
+- For step 4: the gears go on the axes in `BackLayout`; each layer's depth in millimeters, the
+  gears' spokes (`GearSpec.back` has none yet), and k1/k2 on the e3/e4 table are still to do.
 - All 28 papers the plan uses are in `reference/papers/` (`ASSETS.md`); none is still wanted.
   The brief in `docs/research.md` was written before the papers were in hand: check each number
   against its paper when it is first used. F2008-SI's PDF has no text layer (`pdftotext` gives
-  nothing): read its pages as images.
+  nothing): read its pages as images. IAM2016 §1.5 ("The Dimensions of the Antikythera
+  Mechanism") holds most measured distances of both faces.
 
 ### Part 1 is done when (owner, 2026-12-06)
 
@@ -107,6 +107,9 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2b proposal (owner, 2026-12-06): pin-and-slot geometry from F2006 (1.1 mm,
   9.6 mm); the Moon starts opposite the mean Sun at FM1; phase = Moon minus mean Sun (2021); the
   month test checks every surviving month on the dial [J2020 Table 3]; skipped days parked.
+- Agreed with the step-3 proposal (owner, 2026-12-06): step 3 split into 3a (back face) and 3b
+  (front face); the drawings are SVG files written by the app (`--layout`) from the code's own
+  numbers, each number marked measured or chosen.
 
 ### Rules a step in any area can break
 
@@ -122,6 +125,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   (`MoonTests`, `BackGearingTests`).
 - Published numbers for one gear go in `GearSpec`; the pin-and-slot's two dimensions, which
   belong to a pair of gears, are in `PinAndSlot`.
+- Arbor positions, gear layers and the back plate are in `BackLayout`, dial shapes and pointer
+  directions in `BackDialLayout`; a moved axis or resized gear must keep `BackLayoutTests`
+  passing (meshing distances, no collisions, everything on the plate).
 
 ### Owner decided: ask before changing
 
@@ -138,7 +144,8 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 
 ## Known limits
 
-- Only b1 is drawn; the window's date changes only through the control channel until step 8.
+- Only b1 is drawn in 3D; the back face exists as a flat layout drawing. The window's date
+  changes only through the control channel until step 8.
 - The Moon and dials are checked against the sky only roughly (one-off, against Meeus): JPL in
   step 6.
 

@@ -11,7 +11,7 @@ public enum MainDrive {
     }
 
     /// b1's angle at `moment`, in radians clockwise seen from the front, in 0 ..< 2π. Zero at the
-    /// epoch (chosen: not published, step 1; step 3 sets b1's angle against the zodiac). The
+    /// epoch (chosen: not published, step 1; step 3b sets b1's angle against the zodiac). The
     /// whole turns are taken off exactly first, so the angle is as precise in 500 BC as at the
     /// epoch.
     public static func angle(at moment: Moment) -> Double {

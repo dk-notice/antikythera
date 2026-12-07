@@ -21,11 +21,11 @@ import Mechanism
     }
 
     /// Three quarters of an hour into Metonic year 1, every back dial reads its first division by
-    /// name.
+    /// name, except the Games dial: its year 1 begins a month later, at its tilted divider.
     @Test func metonicYearOneReadsByName() throws {
         let text = Readout.text(at: try #require(CalendarDate("-204-08-25T12:00")).moment)
         #expect(line("metonic", in: text) == "metonic: year 1, month I Phoinikaios; cell 1 of 235, 0.0010 through")
-        #expect(line("games", in: text)?.hasPrefix("games: year 1, Isthmia and Olympia; ") == true)
+        #expect(line("games", in: text)?.hasPrefix("games: year 4, Nemea and Halieia; ") == true)
         #expect(line("callippic", in: text)?.hasPrefix("callippic: period 1 of 4 (19 years each); ") == true)
         #expect(line("exeligmos", in: text)?.hasPrefix("exeligmos: sector 1 of 3, add 0 hours; ") == true)
     }

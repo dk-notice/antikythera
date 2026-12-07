@@ -9,7 +9,12 @@ papers behind them), see [research.md](research.md).
 - **b1:** the main drive wheel, 223 teeth, turning once per (mean) year. Every gear has a label
   like this from the 2021 reconstruction [F2021-SI Table S8]: a letter for the arbor (axle), a
   number for its place on it.
-- **Arbor:** an axle and the gears fixed to it, turning together.
+- **Arbor:** an axle and the gears fixed to it, turning together. Several arbors can turn about
+  one **axis** (e2 inside e3, on axis e); the layout places axes.
+- **Pitch radius:** the radius at which a gear meshes, half way between its tooth tips and roots;
+  two meshing gears' axes stand their pitch radii apart, plus a small allowance for loose teeth.
+- **Layer:** the plane a gear turns in, counted from b1 back to the back plate; gears in one layer
+  must not overlap unless they mesh.
 - **Train:** a chain of meshing gears from b1 to one output; its ratio is an exact fraction.
 - **Epoch (FM1):** the moment the dials start from: the first full moon of the Saros dial, 205 BC
   (astronomical year −204) May 12, 13:21 UT [F2014]. Where each pointer stands then was settled by
@@ -51,10 +56,10 @@ papers behind them), see [research.md](research.md).
 
 | Folder | Holds |
 |---|---|
-| `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch and starting readings (`Epoch`), gear specs (`GearSpec`), b1's motion (`MainDrive`), the back arbors' rates (`BackGearing`), the back pointers' readings (`BackDials`) and the Metonic calendar (`MetonicCalendar`), the Moon (`Moon`, `PinAndSlot`) |
+| `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch and starting readings (`Epoch`), gear specs (`GearSpec`), b1's motion (`MainDrive`), the back arbors' rates (`BackGearing`), the back face's layout (`BackLayout`, `BackDialLayout`), the back pointers' readings (`BackDials`) and the Metonic calendar (`MetonicCalendar`), the Moon (`Moon`, `PinAndSlot`) |
 | `Sources/Geometry/` | Meshes: `GearShape` (teeth, spokes, holes), and from Lepine `Outline`, `Triangulation`, `Extrusion`, `Mesh` |
 | `Sources/Renderer/` | Metal: `FrameRenderer`, shaders, materials, the studio light and its `.hdr` image, offscreen images |
-| `Sources/AntikytheraApp/` | The window, the command line (`LaunchOptions`), the commands (`ControlCommand`, run by `Viewer`), the control channel, the camera, the scene |
+| `Sources/AntikytheraApp/` | The window, the command line (`LaunchOptions`), the commands (`ControlCommand`, run by `Viewer`), the control channel, the camera, the scene, the `--layout` drawing (`LayoutDrawing`) |
 | `Tests/<Module>Tests/` | `MechanismTests`, `GeometryTests`, `AppTests` and `ArchitectureTests` (no `RendererTests` yet); `Tests/AppTests/References/` holds the stored frames |
 | `scripts/` | `test.sh` (build and test), `make-app.sh` (`build/Antikythera.app`), `control.sh` (commands to a running window), `check-docs.py` (doc checks), `template.py` (shared template text) |
 | `reference/` | Papers and other material kept on this machine only (ignored by git): `ASSETS.md` |

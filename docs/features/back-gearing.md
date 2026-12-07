@@ -18,12 +18,13 @@ lunar anomaly: 0.808672 of a turn since apogee
 metonic: year 1, month I Phoinikaios; cell 1 of 235, 0.0010 through
 saros: cell 5 of 223, 0.0010 through
 callippic: period 1 of 4 (19 years each); 0.000001 of a turn from straight down (hypothetical)
-games: year 1, Isthmia and Olympia; 0.000021 of a turn from straight down
+games: year 4, Nemea and Halieia; 0.000021 of a turn from straight down
 exeligmos: sector 1 of 3, add 0 hours; 0.005980 of a turn from zero
 ```
 
 *Three quarters of an hour after Metonic year 1 began: the Metonic, Games and Callippic pointers
-have just left their starts, and the Saros pointer has just entered cell 5.* The Moon's lines
+have just left their starts, and the Saros pointer has just entered cell 5. The Games dial still
+reads year 4: its year 1 begins a month later, at its tilted divider ([layout.md](layout.md)).* The Moon's lines
 are on [moon.md](moon.md).
 
 ## How to use it
@@ -68,8 +69,8 @@ has crossed that cell. Decimals are cut, not rounded, so a pointer just before a
   years 1, 3, 6, 9, 11, 14 and 17 [J2020 §5]: twelve years of 12 months and seven of 13. Cell 1 is
   year 1, month I.
 - **Games dial**: four quarters, years 1 to 4, each with two festivals: Isthmia and Olympia;
-  Nemea and Naa; Isthmia and Pythia; Nemea and Halieia [J2020 Table 4]. Year 1 starts with
-  Metonic year 1, the pointer straight down.
+  Nemea and Naa; Isthmia and Pythia; Nemea and Halieia [J2020 Table 4]. The pointer is straight down when
+  Metonic year 1 starts; year 1 begins a month later, where the tilted divider is ([layout.md](layout.md)).
 - **Callippic dial**: its quarters count the four 19-year periods of the 76-year cycle [J2020 §2];
   period 1 starts with Metonic year 1, as J2020 suggests. Hypothetical.
 - **Exeligmos dial**: three sectors, blank, 8 and 16, the hours to add to the Saros glyphs' times
@@ -96,14 +97,13 @@ own ranges, so nothing went to the owner.
 | Metonic year 1 begins with the month of the conjunction of 205 BC August 23, "or one or two days later" | [I2017 via J2020 §5] | Metonic cell 1 starts where Saros cell 5 does | Met: cell 1 starts August 25, 11:15 UT, about 1.6 days after that conjunction (about 21:00 UT on the 23rd, estimated from the May 27 new moon [F2014-SI Table S6] plus three mean months). Not exact: the dials run on mean months |
 | Metonic and Olympiad pointers straight down at the start of Metonic year 1 (a hypothesis) | [F2008-SI p.21; J2020 §5] | both 0 then | Met exactly |
 | Callippic pointer down at the same moment (a suggestion) | [J2020 §5] | Callippic 0 then | Met exactly; the dial is hypothetical |
-| Games-dial year 1 is the Corinthian year 205/204 BC, since the Olympic games of 204 BC fell at its end | [J2020 §5] | Olympiad year 1 starts with Metonic year 1 | Met (step 2b names the years) |
+| Games-dial year 1 is the Corinthian year 205/204 BC, since the Olympic games of 204 BC fell at its end | [J2020 §5] | Olympiad pointer straight down when Metonic year 1 starts | Met: the pointer is down then; its year 1 begins about 30 days later, at the tilted divider (step 3a, [layout.md](layout.md)) |
 
-For step 3 (layout), not checkable before then:
-- Saros and Exeligmos pointers nearly parallel at the start of Metonic year 1, the Exeligmos dial's
-  zero at 1 o'clock [J2020 §5]. Then the Saros pointer is 4 cells (25.8°) past its start and the
-  Exeligmos pointer 0.006 of a turn (2.2°) past its zero.
-- The surviving fragments sit about 143 months after that moment (Carman, cited in [J2020 §5]): a check
-  on where b1 and the back pointers are drawn.
+Two conditions on where the pointers stand on the plate were checked with the layout in step 3a
+([layout.md](layout.md)): the Saros and Exeligmos pointers nearly parallel at the start of Metonic
+year 1, the Exeligmos dial's zero at 1 o'clock [J2020 §5] (25.8° and 32.2°, 6.4° apart); and the
+fragments' setting about 143 months later, 22 February 193 BC [C2017] (Metonic cell 143, the
+Exeligmos pointer a little clockwise of its blank sector's middle).
 
 ## Files
 
@@ -148,19 +148,18 @@ For step 3 (layout), not checkable before then:
 
 ## Known limits
 
-- The Games dial's year changes at exact quarter turns from straight down; the real dial's
-  dividers are tilted about 8° (a month) [F2008], which step 3 places, moving the change of year
-  by about a month. The Callippic quarters likewise.
+- The Games dial's year changes at its dividers, 7.5° past each quarter turn [J2020 §2]; the
+  Callippic quarters at exact quarter turns, since where its dividers stood is unknown.
 - No day within the month: the skipped days of the 29-day months are a parked idea.
 - The surviving months fit other intercalation patterns too: every intercalary year but 11 could
   move by a year (5 for 6, 10 for 9, 13 for 14, 2 for 1 or 3, 16 or 18 for 17); 1, 3, 6, 9, 11,
   14, 17 is J2020's evenly spread cycle, which `nineteenYearsHold235MonthsWithIVRepeated` pins.
-- No drawing: step 4 (gears) and step 5 (dials).
+- Drawn only as a flat layout ([layout.md](layout.md)); the gears in 3D in step 4, the dials in step 5.
 
 ## Decisions
 
 - Starting conditions are dial readings, not arbor angles; which way each dial's start faces is
-  layout (step 3), and intermediate arbors' starting angles are chosen in step 4 so the teeth mesh
+  layout (step 3a, [layout.md](layout.md)), and intermediate arbors' starting angles are chosen in step 4 so the teeth mesh
   (owner, 2026-12-06).
 - The epoch is FM1's real time, 13:21 UT, not 0h UT [F2014-SI Table S6] (owner, 2026-12-06).
 - Metonic year 1 starts exactly at the start of Saros cell 5: both spirals count the same mean
@@ -171,5 +170,5 @@ For step 3 (layout), not checkable before then:
   (step 2b).
 - Intercalary years 1, 3, 6, 9, 11, 14, 17, each repeating month IV: J2020's evenly spread cycle;
   it fits the one attested intercalation (IV in year 11) and every surviving month (step 2b).
-- The Games dial counts quarter turns from straight down until step 3 places its tilted
-  dividers (step 2b).
+- The Games dial's year changes at its tilted dividers, a 48th of a turn past each quarter
+  [J2020 §2], so it reads year 4 for the first month of Metonic year 1 (step 3a).

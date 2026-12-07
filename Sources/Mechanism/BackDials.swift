@@ -3,7 +3,7 @@
 ///
 /// Readings are in the dial's own units, counted the way the dial runs: cells from the start of
 /// cell 1 for the spirals, turns from the dial's start for the subsidiary dials. Which way each
-/// dial's start faces on the plate is layout (step 3). The back dials are read from the back, so
+/// dial's start faces on the plate is `BackDialLayout`. The back dials are read from the back, so
 /// an arbor turning anticlockwise seen from the front (negative) moves its pointer clockwise there.
 public struct BackDials: Sendable, Equatable {
     /// Metonic spiral: 235 month cells in 5 turns, 19 years; 0 ..< 235.
@@ -52,10 +52,13 @@ public struct BackDials: Sendable, Equatable {
     /// The Saros pointer's cell, numbered from 1 as on the dial.
     public var sarosCellNumber: Int { Int(sarosCell.floor) + 1 }
 
-    /// The Games dial's year, 1 ... 4: its four quarters, each a year of the cycle, counted from
-    /// straight down. The real dial's dividers are tilted about 8° (a month) from that [F2008];
-    /// where they sit is layout (step 3), which will move the change of year by about a month.
-    public var gamesYear: Int { Int((olympiadTurns * Fraction(4)).floor) + 1 }
+    /// The Games dial's year, 1 ... 4: the quadrant the pointer is in. The dividers are tilted
+    /// 7.5° past straight down and each quarter turn after it (`gamesDividerTilt`), so a year
+    /// begins about a month after the pointer passes the quarter: for that first month after
+    /// Metonic year 1 begins, the dial still shows year 4 [J2020 §5].
+    public var gamesYear: Int {
+        Int(((olympiadTurns - Self.gamesDividerTilt).modulo(Fraction(1)) * Fraction(4)).floor) + 1
+    }
 
     /// The two festivals inscribed beside the Games dial's current year.
     public var gamesFestivals: [String] { Self.festivalsByGamesYear[gamesYear - 1] }

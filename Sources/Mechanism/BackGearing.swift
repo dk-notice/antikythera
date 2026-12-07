@@ -55,7 +55,7 @@ public enum BackGearing {
     public static let p = Arbor(name: "p", gears: ["p1*", "p2*"], rate: n.rate * mesh(15, 60))
     /// The Callippic pointer's arbor: p2 12* ~ a 60-tooth gear*, one turn in 76 years. Wholly
     /// hypothetical: no trace of the dial's gearing survives [F2021-SI p.3].
-    public static let callippic = Arbor(name: "callippic", gears: ["callippic gear 60*"], rate: p.rate * mesh(12, 60))
+    public static let callippic = Arbor(name: "callippic", gears: ["callippic*"], rate: p.rate * mesh(12, 60))
 
     // The Saros train: m3 27* ~ e3 223; e4 188 ~ f1 53; f2 30 ~ g1 54 [F2021-SI Table S8; F2008-SI Fig. 14].
     /// The e3/e4 table, which carries the lunar pin-and-slot: its turning moves the Moon's line

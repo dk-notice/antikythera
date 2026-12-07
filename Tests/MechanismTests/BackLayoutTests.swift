@@ -1,0 +1,192 @@
+import Testing
+@testable import Mechanism
+
+/// The back layout fits together: meshing gears stand their teeth apart, gears in one layer
+/// don't collide, pointers reach the plate clear of other gears, and everything sits on the plate.
+@Suite struct BackLayoutTests {
+    /// Every gear placed in the layout, with its spec.
+    let placed: [GearSpec] = BackLayout.layers.keys.sorted().compactMap { GearSpec.back($0) }
+
+    func layer(_ gear: GearSpec) -> Int { BackLayout.layers[gear.label]! }
+    func center(_ gear: GearSpec) -> PlanePoint { BackLayout.center(of: gear.label) }
+    func meshes(_ a: GearSpec, _ b: GearSpec) -> Bool {
+        BackLayout.meshes.contains { ($0.driver == a.label && $0.driven == b.label) || ($0.driver == b.label && $0.driven == a.label) }
+    }
+
+    /// Two meshing gears' axes stand their pitch radii apart, plus the loose-mesh allowance.
+    @Test func everyMeshStandsItsPitchRadiiApart() throws {
+        for mesh in BackLayout.meshes {
+            let a = try #require(GearSpec.back(mesh.driver)), b = try #require(GearSpec.back(mesh.driven))
+            let distance = center(a).distance(to: center(b))
+            #expect(abs(distance - (a.pitchRadius + b.pitchRadius + BackLayout.meshAllowance)) < 1e-9,
+                    "\(a.label) ~ \(b.label): \(distance) mm")
+        }
+    }
+
+    /// The measured distances hold: n 65 mm above b, g 79.5 mm below it [IAM2016 §1.5]; o 24.4 mm
+    /// from n [F2008-SI p.22].
+    @Test func measuredAxesKeepTheirDistances() {
+        let b = BackLayout.axis("b").position
+        #expect(abs(BackLayout.axis("n").position.distance(to: b) - 65) < 1e-9)
+        #expect(abs(BackLayout.axis("g").position.distance(to: b) - 79.5) < 1e-9)
+        #expect(abs(BackLayout.axis("o").position.distance(to: BackLayout.axis("n").position) - 24.4) < 1e-9)
+    }
+
+    /// The layout's meshes are the trains' meshes: each one turns its driven arbor at the driver's
+    /// rate times −(driver teeth / driven teeth), with the teeth from the gear specs. So the
+    /// layout, the specs and `BackGearing` can't drift apart.
+    @Test func layoutMeshesAreTheTrainsMeshes() throws {
+        func arbor(of gear: String) -> Arbor? {
+            BackGearing.all.first { $0.gears.map { $0.replacingOccurrences(of: "*", with: "") }.contains(gear) }
+        }
+        var checked = 0
+        for mesh in BackLayout.meshes {
+            // b3 ~ e1 returns the Moon to b's axis; e1's arbor turns unevenly and isn't in BackGearing.
+            guard let driver = arbor(of: mesh.driver), let driven = arbor(of: mesh.driven) else { continue }
+            let a = try #require(GearSpec.back(mesh.driver)), b = try #require(GearSpec.back(mesh.driven))
+            #expect(driven.rate == driver.rate * Fraction(-Int128(a.teeth), Int128(b.teeth)),
+                    "\(a.label) ~ \(b.label)")
+            checked += 1
+        }
+        #expect(checked == BackLayout.meshes.count - 1)
+        // Every gear of the trains has a spec and a layer.
+        for gear in BackGearing.all.flatMap(\.gears).map({ $0.replacingOccurrences(of: "*", with: "") }) {
+            #expect(GearSpec.back(gear) != nil && BackLayout.layers[gear] != nil, "\(gear)")
+        }
+    }
+
+    /// Gears turning in the same layer on different axes never touch, unless they mesh.
+    @Test func noTwoGearsInOneLayerOverlap() {
+        for (i, a) in placed.enumerated() {
+            for b in placed[(i + 1)...] where layer(a) == layer(b) && !meshes(a, b) {
+                let distance = center(a).distance(to: center(b))
+                guard distance > 1e-9 else { continue }  // coaxial: on nested arbors
+                #expect(distance > a.tipRadius + b.tipRadius, "\(a.label) and \(b.label) overlap: \(distance) mm")
+            }
+        }
+    }
+
+    /// An arbor's shaft runs from its front gear to its back gear, or on through the back plate for
+    /// a dial's pointer; no other gear in those layers covers it. A shaft is taken as 1 mm in radius.
+    @Test func shaftsPassClearOfOtherGears() {
+        let shaftRadius = 1.0  // chosen: no shaft measured (step 3a)
+        for axis in BackLayout.axes {
+            let own = placed.filter { BackLayout.axisName(of: $0.label) == axis.name }
+            let front = own.map(layer).min()!
+            let back = axis.carriesDial ? BackLayout.plateLayer : own.map(layer).max()!
+            for gear in placed where BackLayout.axisName(of: gear.label) != axis.name && (front...back).contains(layer(gear)) {
+                let distance = center(gear).distance(to: axis.position)
+                guard distance > 1e-9 else { continue }  // coaxial
+                #expect(distance > gear.tipRadius + shaftRadius, "\(gear.label) covers shaft \(axis.name)")
+            }
+        }
+    }
+
+    /// Every gear, both spirals' slots and the small dials lie on the back plate.
+    @Test func everythingLiesOnThePlate() {
+        let plate = BackLayout.plate
+        func onPlate(_ p: PlanePoint, margin: Double) -> Bool {
+            p.x - margin >= plate.minX && p.x + margin <= plate.maxX && p.y - margin >= plate.minY && p.y + margin <= plate.maxY
+        }
+        for gear in placed {
+            #expect(onPlate(center(gear), margin: gear.tipRadius), "\(gear.label)")
+        }
+        for spiral in [BackDialLayout.metonic, BackDialLayout.saros] {
+            for degrees in stride(from: 0.0, through: 360.0 * Double(spiral.turns), by: 1) {
+                #expect(onPlate(spiral.slotPoint(degreesPastStart: degrees), margin: BackDialLayout.slotWidth / 2), "\(spiral.name) at \(degrees)°")
+            }
+        }
+        for dial in BackDialLayout.subsidiaryDials {
+            #expect(onPlate(dial.center, margin: dial.radius), "\(dial.name)")
+        }
+    }
+
+    /// The small dials sit inside their spiral's innermost turn, clear of the slot.
+    @Test func smallDialsSitInsideTheirSpirals() {
+        let pairs = [(BackDialLayout.games, BackDialLayout.metonic), (BackDialLayout.callippic, BackDialLayout.metonic),
+                     (BackDialLayout.exeligmos, BackDialLayout.saros)]
+        for (dial, spiral) in pairs {
+            for degrees in stride(from: 0.0, through: 360.0 * Double(spiral.turns), by: 1) {
+                let gap = spiral.slotPoint(degreesPastStart: degrees).distance(to: dial.center)
+                #expect(gap > dial.radius + BackDialLayout.slotWidth / 2, "\(dial.name) meets the \(spiral.name) slot at \(degrees)°")
+            }
+        }
+        #expect(BackDialLayout.games.center.distance(to: BackDialLayout.callippic.center) > 2 * BackDialLayout.games.radius)
+    }
+
+    /// The slot runs on without a step where one half circle hands over to the next, and in the
+    /// half centered on the axis its turns are a pitch apart.
+    @Test func spiralSlotsAreContinuous() {
+        for spiral in [BackDialLayout.metonic, BackDialLayout.saros] {
+            for k in 1..<(2 * spiral.turns) {
+                let before = spiral.slotPoint(degreesPastStart: 180 * Double(k) - 1e-7)
+                let after = spiral.slotPoint(degreesPastStart: 180 * Double(k) + 1e-7)
+                #expect(before.distance(to: after) < 1e-4, "\(spiral.name) steps at half circle \(k)")
+            }
+            let first = spiral.slotPoint(degreesPastStart: 270), second = spiral.slotPoint(degreesPastStart: 630)
+            #expect(abs(first.distance(to: second) - 2 * spiral.halfPitch) < 1e-9)
+        }
+    }
+
+    /// The Metonic slot's outer end, straight down from n, is the Saros slot's outer end, straight
+    /// up from g: the two slots probably met [J2020 §2].
+    @Test func theTwoSpiralsEndAtOnePoint() {
+        let metonicEnd = BackDialLayout.metonic.slotPoint(degreesPastStart: 360 * 5)
+        let sarosEnd = BackDialLayout.saros.slotPoint(degreesPastStart: 360 * 4)
+        #expect(metonicEnd.distance(to: sarosEnd) < 1e-9)
+    }
+
+    /// Each dial turns about the axis of the arbor `BackDials` reads it from, and that axis comes
+    /// out through the plate.
+    @Test func eachDialCentersOnItsArborsAxis() {
+        let dials: [(axis: String, arbor: Arbor)] = [
+            (BackDialLayout.metonic.axis, BackGearing.n), (BackDialLayout.saros.axis, BackGearing.g),
+            (BackDialLayout.games.axis, BackGearing.o), (BackDialLayout.callippic.axis, BackGearing.callippic),
+            (BackDialLayout.exeligmos.axis, BackGearing.i),
+        ]
+        for dial in dials {
+            #expect(dial.axis == dial.arbor.name)
+            #expect(BackLayout.axis(dial.axis).carriesDial)
+        }
+        #expect(BackLayout.axes.filter(\.carriesDial).count == dials.count)
+    }
+}
+
+/// Where the back pointers stand on the plate at the moments the papers describe.
+@Suite struct BackPointerTests {
+    let month = MainDrive.daysPerTurn / Epoch.monthsPerYear
+    var yearOne: Moment { Epoch.moment.adding(days: Epoch.monthsToMetonicStart * month) }
+
+    /// The difference between two directions, 0 ... 180°.
+    func apart(_ a: Double, _ b: Double) -> Double {
+        let d = abs(a - b).truncatingRemainder(dividingBy: 360)
+        return min(d, 360 - d)
+    }
+
+    /// When Metonic year 1 begins, the upper pointers all point straight down [F2008-SI p.21;
+    /// J2020 §5] and the lower two are nearly parallel: the Saros pointer 4 cells past the top
+    /// (25.8°), the Exeligmos pointer just past its zero at 1 o'clock (32.2°) [J2020 §5].
+    @Test func atMetonicYearOneTheUpperPointersPointDownAndTheLowerOnesAlike() {
+        let dials = BackDials(at: yearOne)
+        #expect(apart(dials.metonicPointerAngle, 180) < 1e-9)
+        #expect(apart(dials.gamesPointerAngle, 180) < 1e-9)
+        #expect(apart(dials.callippicPointerAngle, 180) < 1e-9)
+        #expect(abs(dials.sarosPointerAngle - 4 * 360 / (223.0 / 4)) < 1e-9)
+        #expect(apart(dials.sarosPointerAngle, dials.exeligmosPointerAngle) < 10)
+        #expect(apart(dials.sarosPointerAngle, dials.exeligmosPointerAngle) > 1)
+    }
+
+    /// The fragments' setting: Fragment B's Metonic pointer on day 6 of month 143 and Fragment A's
+    /// Exeligmos pointer "a little clockwise of the middle" of its blank sector, which Carman dates
+    /// to about 22 February 193 BC [C2017; J2020 §5]. That day the layout puts the Metonic pointer
+    /// early in cell 143 and the Exeligmos pointer between the middle of its blank sector (90°
+    /// on the plate) and 30° clockwise of it.
+    @Test func theFragmentsSettingFitsCarmansDate() throws {
+        let dials = BackDials(at: try #require(CalendarDate(year: -192, month: 2, day: 22)).moment)
+        #expect(dials.metonicCellNumber == 143)
+        #expect(dials.metonicCell.fractionalPart.doubleValue < 0.5)
+        #expect(dials.exeligmosSector == 1)
+        let pastMiddle = dials.exeligmosPointerAngle - (BackDialLayout.exeligmos.zero + 60)
+        #expect(pastMiddle > 0 && pastMiddle < 30, "\(pastMiddle)° past the middle of the blank sector")
+    }
+}

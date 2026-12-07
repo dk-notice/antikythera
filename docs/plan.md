@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–2 done; step 3 is next.
+**Status:** Part 1 (steps 1–9); steps 0–2 and 3a done; step 3b is next.
 
 ## Finished steps
 
@@ -15,6 +15,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 1 | Skeleton: b1 turning with the date in a window, `--render`, `--readout`, the control channel, calendar dates, `scripts/make-app.sh` |
 | 2a | Back trains as exact fractions, the epoch check (FM1 at 13:21 UT), each back pointer's reading in `--readout` |
 | 2b | The Moon's pin-and-slot, longitude and phase; every back dial read by name (Metonic year and month, Games, Callippic, Exeligmos) |
+| 3a | The back face's layout: every back arbor placed, gear specs and layers, the back plate, both spirals and the small dials, each pointer's direction; the Games year at its tilted dividers; `--layout` drawing |
 
 ## Batch-end checks
 
@@ -76,19 +77,32 @@ published years, and every month name surviving on the dial falls in its cell [J
 
 ### 3 — Layout of both faces
 
-Where everything sits, decided before any of it is drawn: the position of every arbor (the back
-dials' centers are arbors: the Metonic dial on axis n, the Saros dial on axis g), the radii of
-the front rings (zodiac, calendar, planet rings), the back spirals' pitch, start and cell spacing,
-the subsidiary dials' sizes and places, and the plates' outlines. Measured from [F2006],
-[F2008-SI], [FJ2012], [F2021-SI] and the fragment images, scaled by gears of known size; where no
-measurement settles a number it is chosen, and each number is marked measured or chosen. The
-owner sees `docs/features/layout.md` with a flat drawing of each face made from those numbers,
-and approves it before step 4. This includes which way each dial's start faces and b1's angle
-against the zodiac (from step 2a), and where the Games dial's dividers sit, tilted about 8° [F2008]
-(its named year changes there: step 2b counts quarters from straight down), checked against two conditions step 2a left: the Saros and
-Exeligmos pointers nearly parallel at the start of Metonic year 1, the Exeligmos zero at 1 o'clock
-[J2020 §5], and the fragments' setting about 143 months later (Carman, cited in [J2020 §5]). Tested: every meshing pair's center distance fits its teeth;
-each dial's center is its arbor's axis; nothing overlaps or leaves its plate.
+Split into 3a and 3b (owner, 2026-12-06): one session each. The owner approves both drawings in
+`docs/features/layout.md` before step 4. The drawings are written by the app itself
+(`--layout <file.svg>`, the back face; 3b adds `--face front`), from the same numbers the code uses. Each number is
+marked measured (paper and figure, scaled by gears of known size) or chosen.
+
+#### 3a — The back face
+
+Built (step 3a): the position of every arbor behind b1, from the axes IAM2016 §1.5 measures
+(b, n, g, m), o from [F2008-SI p.22; J2020 §2] and i from [F2008 Fig. 2], the rest following from
+each meshing pair's pitch radii plus a 0.25 mm allowance [F2021-SI p.25]; every back gear's spec
+and layer [F2021-SI Table S8; F2008-SI Fig. 14]; the back spirals as half circles from two centers
+with IAM2016's pitches (7.5 and 8.2 mm), the Metonic starting at the bottom and the Saros at the
+top [J2020 §2]; the Callippic, Olympiad and Exeligmos dials' sizes and places; the back plate's
+outline. The Games dial's dividers sit 7.5° past each quarter [J2020 §2], and its named year
+changes there. Checked against the two conditions step 2a left: the Saros and Exeligmos pointers
+nearly parallel at the start of Metonic year 1 [J2020 §5], and the fragments' setting on
+22 February 193 BC [C2017]. Tested: every meshing pair's center distance fits its teeth; each
+dial's center is its arbor's axis; no two gears in one layer overlap, shafts pass clear, and
+nothing leaves the plate; the Games year changes at the tilted dividers.
+
+#### 3b — The front face
+
+The radii of the front rings (zodiac, calendar, planet rings), b1's angle against the zodiac (from
+step 2a), the pillars and the front plates' outlines, measured from [FJ2012], [F2021-SI],
+[V2025-ZOD] and Fragment C. Tested: rings in the published order without overlap; b1's reading
+against the zodiac is the mean Sun.
 
 ### 4 — Back gearing drawn
 

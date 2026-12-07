@@ -23,5 +23,6 @@ For the terms and how the code is laid out, see [how-it-works.md](../how-it-work
 | [Dates and time](dates-and-time.md) | Calendar dates to and from exact Julian days; the epoch |
 | [Main drive wheel (b1)](main-drive-wheel.md) | b1's angle from the date, and its shape |
 | [Back gearing, the back dials and the epoch](back-gearing.md) | Every back arbor's exact turns, each back dial's reading by name and position, and the epoch check |
+| [Layout of the back face](layout.md) | Where every back arbor stands, the gears' layers, the back plate, the spirals and small dials, each pointer's direction, and the `--layout` drawing |
 | [The Moon](moon.md) | The pin-and-slot's lunar anomaly, the Moon's longitude and its phase |
 | [Window, render and commands](window-and-commands.md) | The window, `--render`, `--readout`, the control channel, the studio-lit bronze |

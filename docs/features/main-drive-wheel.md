@@ -25,7 +25,7 @@ spokes with round holes have moved from 4 and 7 o'clock to 7 and 10 o'clock.*
   left into radians, clockwise seen from the front [F2021-SI §4.1.2]. At the epoch the angle is
   0, which draws b1 with its spokes as Fragment A shows them. That starting angle is a placeholder:
   b1's reading is the mean Sun's longitude, 46.53° at the epoch
-  ([back-gearing.md](back-gearing.md)), and step 3 places the zodiac it is read against.
+  ([back-gearing.md](back-gearing.md)), and step 3b places the zodiac it is read against.
 - **Shape:** `GearShape` draws 223 even triangular teeth from the root circle (63.8 mm) to the
   tip circle (65.0 mm), 2.7 mm thick [F2021-SI Table S8]. The four spokes A to D stand at 1, 4, 7
   and 10 o'clock [F2021-SI §5.1], and Spokes B and C have round holes 27.0 and 25.6 mm from the
@@ -61,7 +61,7 @@ spokes with round holes have moved from 4 and 7 o'clock to 7 and 10 o'clock.*
 
 ## Not checked
 
-- Whether the chosen rim, spoke and hub sizes look like Fragment A: step 3 measures them.
+- Whether the chosen rim, spoke and hub sizes look like Fragment A: step 3b measures them.
 
 ## Known limits
 
@@ -72,7 +72,7 @@ spokes with round holes have moved from 4 and 7 o'clock to 7 and 10 o'clock.*
 
 ## Decisions
 
-- Unturned b1 has its spokes at 1, 4, 7 and 10 o'clock, as in Fragment A, until step 3 sets its
+- Unturned b1 has its spokes at 1, 4, 7 and 10 o'clock, as in Fragment A, until step 3b sets its
   angle against the zodiac (step 1; moved from step 2 to step 3, owner, 2026-12-06).
 - The round holes in Spokes B and C are drawn from step 1, so a turn of b1 can be seen (step 1).
 - b1's tooth circles are its own published radii [F2021-SI Table S8], not worked out from the
