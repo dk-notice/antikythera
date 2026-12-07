@@ -58,6 +58,8 @@ Keeping it short without losing anything:
   the window holds it in `Viewer.options`) has the pointer reset, the leap step (which also sets
   the lunar ring by hand), the Moon phase gearing, the calendar ring, the planet calibration and
   the Dragon Hand.
+- Step 8e (owner, 2026-12-07) connects the parts now drawn floating, before step 9
+  (`docs/plan.md`, 8e).
 - For step 8c: whether the crank turns by an on-screen knob (proposed) or by grabbing the 3D
   handle; for 8d, what "right" is computed from (`docs/plan.md`, 8c and 8d).
 - Every paper the plan uses is in `reference/papers/` (`ASSETS.md`), except CDC2016 (open access,
