@@ -27,6 +27,9 @@ import Mechanism
 ///     moon-phase differential|carman-di-cocco [<sun distance>]   what turns the Moon's phase
 ///                          sphere (`ReconstructionOptions.MoonPhase`); Carman & Di Cocco with the
 ///                          Sun 2 to 1000 Moon distances away, 19 if not given
+///     planet-calibration whole-tooth|exact   how the planets' pin gears were set at the epoch
+///                          (`ReconstructionOptions.PlanetCalibration`)
+///     dragon-hand on|off   whether the hypothetical Dragon Hand is fitted
 enum ControlCommand: Equatable {
     case date(CalendarDate)
     case view(OrbitCamera.View)
@@ -42,8 +45,11 @@ enum ControlCommand: Equatable {
     case stepRing
     case moonPhase(ReconstructionOptions.MoonPhase)
     case calendarRing(ReconstructionOptions.CalendarRingKind)
+    case planetCalibration(ReconstructionOptions.PlanetCalibration)
+    /// True: fitted.
+    case dragonHand(Bool)
 
-    static let usage = "commands: date <date>, view front|back, camera <yaw°> <pitch°> <distance mm>, plates front,back|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354"
+    static let usage = "commands: date <date>, view front|back, camera <yaw°> <pitch°> <distance mm>, plates front,back|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -112,6 +118,16 @@ enum ControlCommand: Equatable {
                 return .failure(CommandError("calendar-ring needs 365 or 354"))
             }
             return .success(.calendarRing(kind))
+        case "planet-calibration":
+            guard let calibration = LaunchOptions.planetCalibration(argument) else {
+                return .failure(CommandError("planet-calibration needs whole-tooth or exact"))
+            }
+            return .success(.planetCalibration(calibration))
+        case "dragon-hand":
+            guard let fitted = LaunchOptions.dragonHand(argument) else {
+                return .failure(CommandError("dragon-hand needs on or off"))
+            }
+            return .success(.dragonHand(fitted))
         default:
             return .failure(CommandError("unknown command \"\(trimmed)\"; \(usage)"))
         }

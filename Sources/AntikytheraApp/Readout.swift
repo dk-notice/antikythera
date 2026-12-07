@@ -25,6 +25,8 @@ enum Readout {
             moon phase: \(angle(moon.phase))° (\(moon.phaseName))\(moon.phase == moon.elongation ? "" : "; elongation \(angle(moon.elongation))°")
             moon phase gearing: \(moonPhase(options.moonPhase))
             lunar anomaly: \(turns(moon.anomalyTurns)) of a turn since apogee
+            \(planetLines(at: moment, options: options))
+            dragon hand: \(dragonHand(at: moment, fitted: options.dragonHand))
             moon train: \(moonTrain(at: moment)) clockwise from the front
             pointer reset: \(pointerReset(options.pointerReset))
             metonic: year \(month.year), month \(month); \(cell(dials.metonicCell, of: 235))\(stopped(dials.metonicStop))
@@ -35,6 +37,31 @@ enum Readout {
             games: year \(dials.gamesYear), \(dials.gamesFestivals.joined(separator: " and ")); \(turns(dials.olympiadTurns)) of a turn from straight down
             exeligmos: sector \(dials.exeligmosSector) of 3, add \(dials.exeligmosHours) hours; \(turns(dials.exeligmosTurns)) of a turn from zero
             """
+    }
+
+    /// One line per planet, inside out, then how they were set: "mercury: 58.3444° (synodic angle
+    /// 227.2785°; hypothetical)" (`Planet`).
+    static func planetLines(at moment: Moment, options: ReconstructionOptions) -> String {
+        let planets = Planet.Name.allCases.map { name in
+            let planet = Planet(name, at: moment, options: options)
+            return "\(name.rawValue): \(angle(planet.longitude))° (synodic angle \(angle(planet.synodicAngle))°; hypothetical)"
+        }
+        return (planets + ["planet calibration: \(planetCalibration(options.planetCalibration))"]).joined(separator: "\n")
+    }
+
+    /// "at the epoch, pin gears to the nearest whole tooth", or "… exactly".
+    static func planetCalibration(_ calibration: ReconstructionOptions.PlanetCalibration) -> String {
+        switch calibration {
+        case .wholeTooth: "at the epoch, pin gears to the nearest whole tooth"
+        case .exact: "at the epoch, pin gears exactly"
+        }
+    }
+
+    /// "off", or "ascending node 266.0806°, descending 86.0806° (hypothetical)" (`DragonHand`).
+    static func dragonHand(at moment: Moment, fitted: Bool) -> String {
+        guard fitted else { return "off" }
+        let hand = DragonHand(at: moment)
+        return "ascending node \(angle(hand.ascendingNode))°, descending \(angle(hand.descendingNode))° (hypothetical)"
     }
 
     /// "automatic", or "manual, last reset -0204-05-12 13:21:00 UT".

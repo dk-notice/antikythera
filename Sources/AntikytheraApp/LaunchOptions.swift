@@ -3,11 +3,11 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
 ///         opens the window; --control also listens for commands (`ControlChannel`)
 ///     Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
-///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354]
+///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>]
 ///         prints the moment and every dial's reading
 ///     Antikythera --glyphs [--date <date>]
 ///         lists every eclipse glyph on the Saros dial, with the dates it predicts in the Saros
@@ -28,6 +28,11 @@ import Mechanism
 /// Aristarchus, if not given). `--calendar-ring 365|354` (the window, `--render` and `--readout`)
 /// picks the calendar ring: the 2021 Egyptian ring (the default) or Budiselic et al.'s lunar ring
 /// with its lunar-day pointer, whose intercalations `--leap-step` then sets.
+///
+/// `<planets>` is `--planet-calibration whole-tooth|exact` and `--dragon-hand on|off` (the window
+/// and `--readout`; `--render` takes them once the planets are drawn, step 7b): how the planets'
+/// pin gears were set at the epoch (whole-tooth by default), and whether the hypothetical Dragon
+/// Hand is fitted (off by default).
 ///
 /// `--plates` lists the plates to draw, `front,back`, `front`, `back` or `none` (the default:
 /// `Plate.shownByDefault`).
@@ -56,16 +61,19 @@ struct LaunchOptions: Equatable {
     var lastLeapStep: CalendarDate?
     var moonPhase = ReconstructionOptions.MoonPhase.differential
     var calendarRing = ReconstructionOptions.CalendarRingKind.egyptian365
+    var planetCalibration = ReconstructionOptions.PlanetCalibration.wholeTooth
+    var dragonHand = false
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [--control [<socket path>]]
+        usage: Antikythera [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
                Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [--size <width>x<height>]
-               Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354]
+               Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
         <reset> is --pointer-reset auto|manual [--last-reset <date>]
         <leap step> is --leap-step auto|manual [--last-leap-step <date>]
         <moon phase> is --moon-phase differential|carman-di-cocco [--sun-distance <2...1000>]
+        <planets> is [--planet-calibration whole-tooth|exact] [--dragon-hand on|off]
         dates are UT, Julian calendar before 1582-10-15: -204-05-12, 2026-12-06T18:30
         """
 
@@ -154,6 +162,16 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--calendar-ring needs 365 or 354"))
                 }
                 options.calendarRing = kind
+            case "--planet-calibration":
+                guard let text = rest.popFirst(), let calibration = planetCalibration(text) else {
+                    return .failure(CommandError("--planet-calibration needs whole-tooth or exact"))
+                }
+                options.planetCalibration = calibration
+            case "--dragon-hand":
+                guard let text = rest.popFirst(), let fitted = dragonHand(text) else {
+                    return .failure(CommandError("--dragon-hand needs on or off"))
+                }
+                options.dragonHand = fitted
             case "--sun-distance":
                 guard let text = rest.popFirst(), let distance = sunDistance(text) else {
                     return .failure(CommandError("--sun-distance needs a whole number from 2 to 1000"))
@@ -188,6 +206,10 @@ struct LaunchOptions: Equatable {
         }
         if glyphs || layout != nil, let option = ["--leap-step", "--moon-phase", "--calendar-ring"].first(where: arguments.contains) {
             return .failure(CommandError("\(option) is for the window, --render and --readout"))
+        }
+        if render != nil || glyphs || layout != nil,
+           let option = ["--planet-calibration", "--dragon-hand"].first(where: arguments.contains) {
+            return .failure(CommandError("\(option) is for the window and --readout (--render from step 7b, which draws the planets)"))
         }
         if options.lastLeapStep != nil && !options.manualLeapStep {
             return .failure(CommandError("--last-leap-step needs --leap-step manual"))
@@ -232,7 +254,27 @@ struct LaunchOptions: Equatable {
     func reconstruction(at moment: Moment) -> ReconstructionOptions {
         ReconstructionOptions(pointerReset: manualPointerReset ? .manual(lastReset: lastReset?.moment ?? moment) : .automatic,
                               leapStep: manualLeapStep ? .manual(lastStep: lastLeapStep?.moment ?? moment) : .automatic,
-                              moonPhase: moonPhase, calendarRing: calendarRing)
+                              moonPhase: moonPhase, calendarRing: calendarRing,
+                              planetCalibration: planetCalibration, dragonHand: dragonHand)
+    }
+
+    /// `whole-tooth` or `exact`; anything else nil. For `--planet-calibration` and the
+    /// `planet-calibration` command.
+    static func planetCalibration(_ text: String) -> ReconstructionOptions.PlanetCalibration? {
+        switch text {
+        case "whole-tooth": .wholeTooth
+        case "exact": .exact
+        default: nil
+        }
+    }
+
+    /// `on` → true, `off` → false, anything else nil. For `--dragon-hand` and the `dragon-hand` command.
+    static func dragonHand(_ text: String) -> Bool? {
+        switch text {
+        case "on": true
+        case "off": false
+        default: nil
+        }
     }
 
     /// `365` or `354`; anything else nil. For `--calendar-ring` and the `calendar-ring` command.
