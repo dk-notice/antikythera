@@ -4,7 +4,9 @@
 
 The app shows the mechanism in a window, lit by a photographed studio, at a chosen moment, with
 the date and b1's angle in the bottom left corner. Drag to orbit, scroll or pinch to zoom. A
-control bar along the bottom moves the date and runs the mechanism on by itself (below).
+control bar along the bottom moves the date and runs the mechanism on by itself, and its Settings
+button opens a panel down the window's right side with every reconstruction option and the plates
+(below).
 Everything it does can also be done without the window, or sent to a running window:
 
 - `--render` draws one frame offscreen and saves it as a PNG;
@@ -16,7 +18,7 @@ Everything it does can also be done without the window, or sent to a running win
   ([eclipse-glyphs.md](eclipse-glyphs.md));
 - `--layout` writes a flat drawing of one face as an SVG file, the back or, with `--face front`,
   the front ([layout.md](layout.md));
-- `--plates` (and View → Plates in the window) picks the plates to draw: `front`, `back`
+- `--plates` (and View → Plates or the Settings panel in the window) picks the plates to draw: `front`, `back`
   and `circular` (the Circular Plate on b1), all three unless the list says otherwise
   ([back-dials-3d.md](back-dials-3d.md), [front-dial.md](front-dial.md),
   [circular-plate.md](circular-plate.md));
@@ -33,6 +35,7 @@ Everything it does can also be done without the window, or sent to a running win
   Moon's phase sphere ([moon.md](moon.md));
 - `--planet-calibration whole-tooth|exact` and `--dragon-hand on|off` pick how the planets were set
   at the epoch and whether the Dragon Hand is fitted ([planets.md](planets.md));
+- `--settings` opens the window with the Settings panel shown;
 - `--run <days a second>` starts the window running from `--date` (or now): `1`, `0.5`, `1/24`,
   negative to run backwards, at most 3652.5 (ten years a second) either way;
 - `--control` makes the window listen for commands on a local socket, which
@@ -50,6 +53,7 @@ Everything it does can also be done without the window, or sent to a running win
 | the speed menu | 1 hour, 1 day, 1 week, 30 days or 1 year a second; picking one runs at it, in the last run's direction | `run <days a second>` |
 | ←, → (⇧ for a month) | step a day (a month) | `step ±1 day`, `step ±1 month` |
 | space | run at the last speed, or stop | `run <last speed>`, `stop` |
+| Settings (⌥⌘I, View → Show Settings) | show or hide the Settings panel | none: `--settings` at launch |
 
 The keys work whatever was clicked last, except while the date field is being typed in. A day
 step moves exactly one day; a month or year step keeps the day and time, a day the month lacks
@@ -59,12 +63,34 @@ the command-line form; it also takes `May 12 205 BC`, `BCE`/`CE`, and month name
 letters (`DateEntry`). Nothing earlier than 4713 BC January 1 is shown: a step there is refused
 and a run backwards stops there.
 
+### The Settings panel
+
+One group for each reconstruction option, then the plates, in this order, each with a line saying what it is and
+where it comes from; every control runs the command beside it:
+
+| Group | Choices | Command |
+|---|---|---|
+| Calendar ring | 365 days, Egyptian (2021 model); 354 days, lunar (correction) | `calendar-ring 365\|354` |
+| Leap step | Automatic; By hand, with Set Ring Right Now | `leap-step auto\|manual`, `step-ring` |
+| Spiral pointers' reset | Automatic; By hand, with Reset Spiral Pointers Now | `pointer-reset auto\|manual`, `reset` |
+| Moon phase gearing | 2021 differential; Carman & Di Cocco (hypothetical), with the Sun distance (2 to 1000, read on Return) | `moon-phase …` |
+| Planet calibration | Pin gears to a whole tooth; Pin gears exactly | `planet-calibration whole-tooth\|exact` |
+| Dragon Hand | Fitted (hypothetical) | `dragon-hand on\|off` |
+| Show | Front, Back and Circular plate | `plates …` |
+
+A setting changed over the control channel shows in the panel at once. Switching to Carman & Di
+Cocco starts at Aristarchus's 19, and picking it again keeps the distance in use; a Sun distance
+outside 2 to 1000 turns the field's border red and isn't used; one typed and left without Return
+is dropped, as in the date field. Nothing is saved between launches: each starts from the defaults and the command
+line.
+
 ## How to use it
 
 ```
 .build/release/Antikythera                                   # the window, now, from the front
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
 .build/release/Antikythera --date -204-05-12T13:21 --run 365.25    # at the epoch, b1 turning once a second
+.build/release/Antikythera --settings --dragon-hand on       # the Settings panel open, the Dragon Hand fitted
 .build/release/Antikythera --render out.png --date -204-05-12 [--view front|back] [--plates front,back,circular|none] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--size 1920x1080]
 .build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off]
 .build/release/Antikythera --glyphs --date -204-05-12
@@ -107,7 +133,7 @@ itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render`, `--view` with
 `--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
-`--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration` or `--dragon-hand` with `--glyphs` or `--layout`, `--run` with anything but the window, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
+`--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration` or `--dragon-hand` with `--glyphs` or `--layout`, `--run` or `--settings` with anything but the window, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
 `--moon-phase carman-di-cocco`) and unknown commands are refused rather than ignored: a bad option prints the usage
 and exits 2, a failed `--render` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
 says otherwise (1 to 16384 a side). Without `--date` the window opens at the moment it was
@@ -152,7 +178,7 @@ positive pitch puts the camera below b1, looking up.
 - `Sources/AntikytheraApp/`: `AntikytheraMain.swift` (entry), `LaunchOptions.swift`,
   `AntikytheraApp.swift` (window, date label), `MechanismView.swift`, `Viewer.swift`,
   `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismScene.swift`, `Plate.swift`,
-  `ControlBar.swift` (the bar), `DateKeys.swift` (the keys), `DateEntry.swift` (typed dates),
+  `ControlBar.swift` (the bar), `SettingsPanel.swift` (the panel), `DateKeys.swift` (the keys), `DateEntry.swift` (typed dates),
   `Running.swift`,
   `Readout.swift`, `LayoutDrawing.swift` and `FrontLayoutDrawing.swift` (`--layout`)
 - `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`, `Material.swift`,
@@ -175,7 +201,11 @@ positive pitch puts the camera below b1, looking up.
   refused), `RunningTests` (speeds read exactly; 2.5 s at a year a second backwards lands exactly
   2.5 × 365¼ days back; odd speeds stay on the millisecond grid),
   `CalendarDateTests/addingMonthsKeepsTheDayAndTime`.
-- `LaunchOptionsTests`, `ReadoutTests`, `ReferenceImageTests` (three stored frames).
+- `SettingsPanelTests`: every field of `ReconstructionOptions` has a group in the panel (a new
+  option fails it until it gets one), and each group's command changes its own option and no
+  other. Adding an option to `ReconstructionOptions` without a group made it fail (one-off, step
+  8b).
+- `LaunchOptionsTests` (`--settings` too), `ReadoutTests`, `ReferenceImageTests` (three stored frames).
 - Removing the SIGPIPE guard made `ControlChannelTests` crash the test run (one-off, step 1).
 - `build/Antikythera.app` started with `--control` and driven with `scripts/control.sh`:
   readout, date, view, capture and a refused view all answered as expected, and the captures
@@ -193,9 +223,17 @@ positive pitch puts the camera below b1, looking up.
 
 - Used by hand in the window (owner, 2026-12-07): every button, the date field, the keys and
   each speed worked.
+- The Settings panel in the running window, with computer use (one-off, step 8b): the app started
+  with `--control --settings`; `dragon-hand on`, `calendar-ring 354`, `moon-phase carman-di-cocco
+  12`, `leap-step manual` and `pointer-reset manual` sent over the channel and read back in
+  `readout`; one read-only window screenshot showed the panel with each of those chosen, the Sun
+  distance 12, the Set Ring Right Now and Reset Spiral Pointers Now buttons, and the 354 ring with
+  its gray lunar-day pointer on the dial.
 
 ## Not checked
 
+- Clicking the Settings panel's controls (the screenshot only showed it), and how it looks
+  and reads: by hand.
 - How dragging, scrolling and pinching feel, the date label's look ("Reset needed" and
   "Calendar ring off" included), View → Plates, View → Reset Spiral Pointers and View → Step
   Calendar Ring: by hand.
@@ -203,7 +241,9 @@ positive pitch puts the camera below b1, looking up.
 
 ## Known limits
 
-- One window; no crank yet (step 8c) and no Settings panel (step 8b).
+- One window; no crank yet (step 8c).
+- The Settings panel can't be opened or closed over the control channel, only at launch
+  (`--settings`) and in the window; `capture` doesn't show it.
 - `--date` takes only the command-line form (`-204-05-12T13:21`): given at launch through `open
   … --args`, `205 BC May 12 13:21` stopped the window opening (one-off, step 8a).
 - The date field reads the historians' form with the year first or last: `5 May 12` is read as
@@ -214,6 +254,13 @@ positive pitch puts the camera below b1, looking up.
 
 ## Decisions
 
+- The Settings panel is a side panel in the window (an inspector), not macOS's separate Settings
+  window: these settings change what the machine shows, so it stays in view beside them. The plates
+  are in it too, so every switch is in one place; settings aren't saved between launches, so the
+  command line and the window can't disagree (owner, 2026-12-07).
+- Showing or hiding the panel is not a command: it changes how the window looks, not what it shows,
+  and every setting inside it is one (step 8b). `--settings` opens it at launch, so the panel can
+  be looked at without clicking.
 - Only Lepine's plain studio-lit drawing is adapted; its ray tracing, ambient occlusion and depth
   of field wait for Part 2 (owner, 2026-12-06).
 - Edges smoothed by 4× multisampling rather than Lepine's temporal antialiasing: it needs no

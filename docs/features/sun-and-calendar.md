@@ -101,7 +101,7 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
   (`metonicStart`), `ReconstructionOptions.swift` (`LeapStep`)
 - `Sources/AntikytheraApp/LaunchOptions.swift` (`--leap-step`, `--last-leap-step`),
   `ControlCommand.swift` and `Viewer.swift` (`leap-step`, `step-ring`), `AntikytheraApp.swift`
-  (the menu item, the orange line), `Readout.swift` (the `true sun longitude`, `egyptian date` and
+  (the menu item, the orange line), `SettingsPanel.swift` (the Leap step group), `Readout.swift` (the `true sun longitude`, `egyptian date` and
   `calendar ring` lines)
 - `scripts/fetch-sky.py`, `Tests/MechanismTests/Data/jpl-sun-moon.csv`
 
@@ -153,8 +153,6 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
 - The 354-day lunar ring, a switch beside this one: [lunar-ring.md](lunar-ring.md).
 - The Egyptian day is taken from midnight UT. It began at dawn, and Alexandria is about 2 hours
   ahead of UT, so near the turn of a day the readout can name the day before or after.
-- The window can't yet switch between automatic and manual (step 8). Start it with
-  `--leap-step manual` or send `leap-step`.
 
 ## Decisions
 

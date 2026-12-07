@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-07 (step 8a done: the control bar, date and running; step 8b, the Settings panel, is next)
+Updated: 2026-12-07 (step 8b done: the Settings panel; step 8c, the crank, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,9 +21,9 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–8a are done;
-  step 8 is split into 8a–8d (owner, 2026-12-07): 8b (Settings panel) is next, then 8c (the
-  crank, a1 drawn) and 8d (Re-anchor): start it with `/next-step`.
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–8b are done;
+  step 8 is split into 8a–8d (owner, 2026-12-07): 8c (the crank, a1 drawn) is next, then 8d
+  (Re-anchor): start it with `/next-step`.
 - What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
   round on e3 with the pin in k2's slot; the back plate with its spirals, scales, small dials,
   glyphs and five pointers; the front dial ([front-dial.md](docs/features/front-dial.md)): the
@@ -43,7 +43,8 @@ Keeping it short without losing anything:
   ([window-and-commands.md](docs/features/window-and-commands.md)): Front/Back, a day, month or
   year either way, a typed date (`205 BC May 12 13:21` too), Now, running forwards or backwards
   from an hour to a year a second; keys ←/→, ⇧←/⇧→, space; commands `step`, `now`, `run`,
-  `stop`, `--run`. In `--readout`: every back
+  `stop`, `--run`. The bar's Settings button (⌥⌘I, `--settings`) opens a side panel with every
+  reconstruction option and the plates, each control a command (same page). In `--readout`: every back
   dial, the Moon's train, the glyphs, the Moon's longitude and phase, the mean and true Sun, the Egyptian date,
   the lunar ring's reading, the five planets' longitudes and synodic angles, the Dragon Hand
   ([planets.md](docs/features/planets.md)). Settings: `--pointer-reset`, `--leap-step`,
@@ -129,6 +130,9 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
+- Agreed with the step-8b proposal (owner, 2026-12-07): the Settings panel a side panel in the
+  window, not a separate Settings window; the plates in it too; settings not saved between
+  launches (parked in `docs/ideas.md`).
 - Agreed with the step-8a proposal (owner, 2026-12-07): step 8 split into 8a (date and running),
   8b (Settings panel), 8c (the crank) and 8d (Re-anchor, its proposal first settling where "right"
   comes from); one read-only screenshot to check the bar (a second was taken after a fix).
@@ -219,7 +223,8 @@ Only what a step in any area must respect, one line each, with who decided and w
   are in `BackDialLayout` (`BackScaleTests`, `GlyphMarkTests`); the 3D plate and the `--layout`
   drawing both draw them from there.
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
-  (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`); a stopped spiral pointer reads
+  (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
+  panel (`SettingsPanelTests`); a stopped spiral pointer reads
   exactly 0 or its cell count.
 - The true Sun comes only from `Sun` (the mean Sun through Hipparchos' eccentre), the Egyptian
   date only from `CalendarRing` (one hole every 1461 days, never more than half a day off with
@@ -277,8 +282,7 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
   the sub-plate has nothing fixed holding it
   ([circular-plate.md](docs/features/circular-plate.md)); no inscriptions beyond the glyphs and the front scales'
   names (Part 2); the Parapegma Plates are plain slabs. The pin and
-  slot are faint at the window's normal size. The settings switch only by command line or control
-  channel until step 8b's Settings panel. `--date` takes only the plain form
+  slot are faint at the window's normal size. `--date` takes only the plain form
   ([window-and-commands.md](docs/features/window-and-commands.md), Known limits).
 - The Egyptian day is counted from midnight UT, not dawn at Alexandria
   ([sun-and-calendar.md](docs/features/sun-and-calendar.md)).

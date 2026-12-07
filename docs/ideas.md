@@ -77,6 +77,9 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   The cards' text is data the window shows, not text in UI code ("every action runs without the
   window"). Tone model: one short plain paragraph per dial, and a history timeline that could
   become an "about" card, as in [AUTH2019]; its wording is copyrighted, a model, not a source.
+- **Remember settings between launches:** the Settings panel's choices kept for the next launch,
+  the command line overriding them. Left out of step 8b so the command line and the window can't
+  disagree about where a setting came from (owner, 2026-12-07).
 - **Gear-train schematic:** every train from b1 to each output as a flat diagram, as in Lin &
   Yan's models [BRU2020 Fig. 14]; an explanatory view beside the 3D model.
 
