@@ -26,7 +26,7 @@ the Date pointer, with the phase sphere's dark half to the front.*
 $ .build/release/Antikythera --readout --date -204-05-28T12:00 --calendar-ring 354
 ...
 egyptian date: Pharmouthi 18 (civil calendar; not on the lunar ring)
-calendar ring kind: 354 days, lunar (Budiselic et al. 2020, a correction published after 2021)
+calendar ring kind: 354 days, lunar (Budiselic et al. 2020, supported by Woan & Bayley 2024: a correction to the 2021 model)
 lunar ring: Pharmouthi 1 (the lunar-day pointer 0.6770 through its day mark; hypothetical)
 calendar ring: Thoth at hole 177 clockwise from 12; intercalation automatic
 ```
@@ -50,8 +50,8 @@ scripts/control.sh leap-step manual     # the ring is turned by hand, counting a
 scripts/control.sh step-ring            # make the intercalations due: set the ring right now
 ```
 
-Replies: `calendar-ring 354 days, lunar (Budiselic et al. 2020, a correction published after
-2021)`, and `calendar-ring 365 days, Egyptian civil (2021 model)`. Under the manual setting, an
+Replies: `calendar-ring 354 days, lunar (Budiselic et al. 2020, supported by Woan & Bayley 2024:
+a correction to the 2021 model)`, and `calendar-ring 365 days, Egyptian civil (2021 model)`. Under the manual setting, an
 orange line in the window's corner says how many months the ring is off. View → Step Calendar Ring
 does what `step-ring` does.
 
@@ -158,7 +158,9 @@ clear it, so the default stack is unchanged.
 
 ## Decisions
 
-- The 365 ring stays the default; 354 is a switch labelled a post-2021 correction (owner,
+- The 365 ring stays the default; 354 is a switch labelled a correction to the 2021 model
+  (owner, 2026-12-06). The label names Budiselic et al. 2020 and Woan & Bayley 2024 and no longer
+  says "published after 2021": BTDR2020 came out in December 2020, before the 2021 paper (owner,
   2026-12-06).
 - A month begins at the mechanism's mean new moon, not with the Metonic dial's months at first
   crescent (owner, 2026-12-06).

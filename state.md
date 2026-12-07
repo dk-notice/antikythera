@@ -90,7 +90,7 @@ Only what a step in any area must respect, one line each, with who decided and w
 - MIT license, public repository, US spelling, no CI (owner, 2026-12-06).
 - Defaults agreed with the step-0 proposal (owner, 2026-12-06): time faithful (gears run on from
   the epoch), with Re-anchor as a setting; epoch 205 BC [F2014]; calendar ring 365 holes as the
-  2021 model has it, with 354 as a switch labelled a post-2021 correction [BTDR2020, WB2024];
+  2021 model has it, with 354 as a switch labelled a correction to the 2021 model [BTDR2020, WB2024];
   Dragon Hand optional, off by default, labelled hypothetical; planets on the 2021 rings,
   labelled hypothetical; planets calibrated at the epoch in whole-tooth steps, exact as a setting;
   sky tests two-sided wherever the error band is sourced; the case in Part 2.

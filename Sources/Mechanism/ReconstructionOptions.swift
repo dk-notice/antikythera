@@ -21,7 +21,8 @@ public struct ReconstructionOptions: Sendable, Equatable {
         /// (`CalendarRing`) (the default).
         case egyptian365
         /// Budiselic et al.'s lunar calendar, 354 days and holes, read by their hypothetical
-        /// lunar-day pointer (`LunarRing`) [BTDR2020]: a correction published after 2021.
+        /// lunar-day pointer (`LunarRing`) [BTDR2020], supported by later hole counts [WB2024]: a
+        /// correction to the 2021 model's ring.
         case lunar354
     }
 
