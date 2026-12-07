@@ -112,7 +112,8 @@ struct LaunchOptions: Equatable {
                 }
                 layout = path
             case "--face":
-                guard let text = rest.popFirst(), let value = OrbitCamera.View(rawValue: text) else {
+                // Only the two faces have a layout drawing: not the side view.
+                guard let text = rest.popFirst(), let value = OrbitCamera.View(rawValue: text), value != .side else {
                     return .failure(CommandError("--face needs front or back"))
                 }
                 face = value

@@ -14,6 +14,9 @@ import Mechanism
 ///     run <days a second>  run on at that speed (`1`, `0.5`, `1/24`; negative runs backwards;
 ///                          at most `Running.fastest` either way)
 ///     stop                 stop running where it has got to
+///     crank <turns>        turn the crank: one turn moves the date 17532/223 days, about 78.6
+///                          (`Crank.daysPerTurn`); `1`, `-0.25`, `1/4`; negative turns it back;
+///                          at most 100,000 turns either way
 ///     view front|back|side   look at a face, or at the right side where the crank is
 ///     camera <yaw> <pitch> <distance>   orbit and zoom: degrees, degrees, millimeters (what
 ///                          dragging and scrolling in the window do)
@@ -43,6 +46,7 @@ enum ControlCommand: Equatable {
     case now
     case run(daysPerSecond: Fraction)
     case stop
+    case crank(turns: Fraction)
     case view(OrbitCamera.View)
     case camera(OrbitCamera)
     case plates(Set<Plate>)
@@ -65,7 +69,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -96,6 +100,11 @@ enum ControlCommand: Equatable {
             return .success(.run(daysPerSecond: speed))
         case "stop" where argument.isEmpty:
             return .success(.stop)
+        case "crank":
+            guard let turns = exactNumber(argument), turns != Fraction(0), !(maximumTurns < turns), !(turns < -maximumTurns) else {
+                return .failure(CommandError("crank needs a number of turns, not 0, at most 100000 either way: e.g. crank 1, crank -0.25, crank 1/4"))
+            }
+            return .success(.crank(turns: turns))
         case "view":
             guard let view = OrbitCamera.View(rawValue: argument) else {
                 return .failure(CommandError("not a view: \"\(argument)\" (front, back or side)"))
@@ -165,6 +174,35 @@ enum ControlCommand: Equatable {
         default:
             return .failure(CommandError("unknown command \"\(trimmed)\"; \(usage)"))
         }
+    }
+}
+
+extension ControlCommand {
+    /// The most turns one `crank` takes either way, about 21,500 years: far enough for any date
+    /// shown, short of the 128-bit arithmetic's limits.
+    static let maximumTurns = Fraction(100_000)
+
+    /// A number written exactly: a whole number, a decimal (`0.25`) or a fraction (`1/24`),
+    /// optionally negative, at most 12 digits a part; nil for anything else.
+    static func exactNumber(_ text: String) -> Fraction? {
+        let negative = text.hasPrefix("-")
+        let digits = negative ? String(text.dropFirst()) : text
+        let isDigits = { (s: Substring) in !s.isEmpty && s.count <= 12 && s.allSatisfy { $0.isASCII && $0.isNumber } }
+        let fraction = digits.split(separator: "/", omittingEmptySubsequences: false)
+        let decimal = digits.split(separator: ".", omittingEmptySubsequences: false)
+        var value: Fraction?
+        if fraction.count == 2, isDigits(fraction[0]), isDigits(fraction[1]), let n = Int128(fraction[0]),
+           let d = Int128(fraction[1]), d != 0 {
+            value = Fraction(n, d)
+        } else if decimal.count == 2, isDigits(decimal[0]), isDigits(decimal[1]), let whole = Int128(decimal[0]),
+                  let part = Int128(decimal[1]) {
+            var scale: Int128 = 1
+            for _ in decimal[1] { scale *= 10 }
+            value = Fraction(whole * scale + part, scale)
+        } else if decimal.count == 1, isDigits(decimal[0]), let whole = Int128(decimal[0]) {
+            value = Fraction(whole)
+        }
+        return value.map { negative ? -$0 : $0 }
     }
 }
 

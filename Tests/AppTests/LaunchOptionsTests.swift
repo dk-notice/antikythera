@@ -13,6 +13,7 @@ import Mechanism
         #expect(options.action == .render(path: "out.png", width: 640, height: 400))
         #expect(options.date?.year == -204)
         #expect(options.view == .back)
+        #expect(parse("--render out.png --view side")?.view == .side)
     }
 
     /// `--control` alone uses the default socket; followed by another option it still does, and
@@ -102,7 +103,7 @@ import Mechanism
 
     @Test func refusesWhatItCantDo() {
         for line in ["--render", "--render a.png --readout", "--readout --control", "--date 2026-02-30",
-                     "--view side", "--render a.png --size 0x10", "--render a.png --size 640", "--frobnicate",
+                     "--view top", "--render a.png --size 0x10", "--render a.png --size 640", "--frobnicate",
                      "--size 640x400", "--readout --view back",
                      "--layout", "--layout a.svg --readout", "--layout a.svg --view front",
                      "--layout a.svg --face side", "--layout a.svg --face", "--readout --face front",
