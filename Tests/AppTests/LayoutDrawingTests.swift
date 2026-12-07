@@ -24,3 +24,29 @@ import Mechanism
         #expect(count("pointer") == 5)
     }
 }
+
+/// What `--layout --face front` writes: a well-formed SVG of the front face with every ring, the
+/// zodiac's signs and degrees, the eight pillars, the Strap and the Date pointer.
+@Suite struct FrontLayoutDrawingTests {
+    let svg = FrontLayoutDrawing.svg(at: Epoch.moment)
+
+    @Test func drawingIsWellFormedSVG() {
+        let parser = XMLParser(data: Data(svg.utf8))
+        #expect(parser.parse(), "\(parser.parserError.map { "\($0)" } ?? "")")
+    }
+
+    @Test func drawingShowsEveryRingSignPillarAndThePointer() {
+        for ring in FrontLayout.rings {
+            #expect(svg.contains(">\(ring.name + (ring.isHypothetical ? "*" : ""))</text>"), "ring \(ring.name)")
+        }
+        for sign in FrontLayoutDrawing.signs {
+            #expect(svg.contains(">\(sign)</text>"), "sign \(sign)")
+        }
+        func count(_ kind: String) -> Int { svg.components(separatedBy: "class=\"\(kind)\"").count - 1 }
+        #expect(count("sign-divider") == 12)
+        #expect(count("degree") == 360 - 12)
+        #expect(count("pillar") == 8)
+        #expect(count("strap") == 1)
+        #expect(count("pointer") == 1)
+    }
+}

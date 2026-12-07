@@ -53,7 +53,7 @@ import Renderer
 
         #expect(try await Self.send("date -204-08-11T20:51", to: path) == "date -0204-08-11 20:51:00\n")
         let readout = try await Self.send("readout", to: path)
-        #expect(readout.contains("b1 angle: 90.0000° clockwise from the front"))
+        #expect(readout.contains("b1 angle: 106.5300° clockwise from the front"))
         #expect(try await Self.send("view back", to: path) == "view back\n")
         #expect(viewer.camera == OrbitCamera(.back))
         // Orbit and zoom, as dragging and scrolling do; held in range (pitch at most 90°).

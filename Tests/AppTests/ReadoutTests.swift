@@ -9,11 +9,11 @@ import Mechanism
         text.split(separator: "\n").first { $0.hasPrefix(name + ":") }.map(String.init)
     }
 
-    @Test func epochReadsAsTheFirstFullMoonWithB1AtZero() throws {
+    @Test func epochReadsAsTheFirstFullMoonWithTheDatePointerOnTheMeanSun() throws {
         let text = Readout.text(at: try #require(CalendarDate("-204-05-12T13:21")).moment)
         #expect(line("date", in: text) == "date: -0204-05-12 13:21:00 UT (Julian calendar, 205 BC)")
         #expect(line("julian day", in: text) == "julian day: 1646679.05625")
-        #expect(line("b1 angle", in: text) == "b1 angle: 0.0000° clockwise from the front")
+        #expect(line("b1 angle", in: text) == "b1 angle: 16.5300° clockwise from the front")
         #expect(line("mean sun longitude", in: text) == "mean sun longitude: 46.5300°")
         #expect(line("saros", in: text) == "saros: cell 1 of 223, 0.4473 through")
         #expect(line("moon longitude", in: text) == "moon longitude: 226.5300° (mean 226.5300°, pin-and-slot +0.0000°)")
@@ -38,10 +38,10 @@ import Mechanism
     }
 
     /// A quarter of 365¼ days is 91 days 7½ hours after the epoch.
-    @Test func aQuarterYearLaterB1HasTurned90Degrees() throws {
+    @Test func aQuarterYearLaterB1HasTurnedAnother90Degrees() throws {
         let text = Readout.text(at: try #require(CalendarDate("-204-08-11T20:51")).moment)
         #expect(line("b1 turns since epoch", in: text) == "b1 turns since epoch: 0.250000")
-        #expect(line("b1 angle", in: text) == "b1 angle: 90.0000° clockwise from the front")
+        #expect(line("b1 angle", in: text) == "b1 angle: 106.5300° clockwise from the front")
     }
 
     /// A pointer a moment before the end of its cell reads 0.9999 through it, not 1.0000: the

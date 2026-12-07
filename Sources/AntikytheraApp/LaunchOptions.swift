@@ -9,8 +9,9 @@ import Mechanism
 ///         draws one frame without a window and saves it
 ///     Antikythera --readout [--date <date>]
 ///         prints the moment and every dial's reading
-///     Antikythera --layout <file.svg> [--date <date>]
-///         writes a flat drawing of the back face, pointers at the date (`LayoutDrawing`)
+///     Antikythera --layout <file.svg> [--face back|front] [--date <date>]
+///         writes a flat drawing of one face (the back without --face), pointers at the date
+///         (`LayoutDrawing`, `FrontLayoutDrawing`)
 ///
 /// Dates are UT, Julian calendar before 15 October 1582: `-204-05-12`, `2026-12-06T18:30`.
 /// Without `--date`, now.
@@ -19,7 +20,7 @@ struct LaunchOptions: Equatable {
         case window(controlPath: String?)
         case render(path: String, width: Int, height: Int)
         case readout
-        case layout(path: String)
+        case layout(path: String, face: OrbitCamera.View)
     }
 
     var action = Action.window(controlPath: nil)
@@ -31,7 +32,7 @@ struct LaunchOptions: Equatable {
         usage: Antikythera [--date <date>] [--view front|back] [--control [<socket path>]]
                Antikythera --render <file.png> [--date <date>] [--view front|back] [--size <width>x<height>]
                Antikythera --readout [--date <date>]
-               Antikythera --layout <file.svg> [--date <date>]
+               Antikythera --layout <file.svg> [--face back|front] [--date <date>]
         dates are UT, Julian calendar before 1582-10-15: -204-05-12, 2026-12-06T18:30
         """
 
@@ -42,6 +43,7 @@ struct LaunchOptions: Equatable {
         var size = AntikytheraApp.defaultSize
         var readout = false
         var layout: String?
+        var face = OrbitCamera.View.back
         var control: String??
         var rest = arguments[...]
         while let argument = rest.popFirst() {
@@ -58,6 +60,11 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--layout needs a file name"))
                 }
                 layout = path
+            case "--face":
+                guard let text = rest.popFirst(), let value = OrbitCamera.View(rawValue: text) else {
+                    return .failure(CommandError("--face needs front or back"))
+                }
+                face = value
             case "--control":
                 if let path = rest.first, !path.hasPrefix("--") {
                     rest.removeFirst()
@@ -94,7 +101,10 @@ struct LaunchOptions: Equatable {
             return .failure(CommandError("--readout has no view"))
         }
         if layout != nil && arguments.contains("--view") {
-            return .failure(CommandError("--layout draws the back face only (the front is step 3b)"))
+            return .failure(CommandError("--layout picks its face with --face, not --view"))
+        }
+        if layout == nil && arguments.contains("--face") {
+            return .failure(CommandError("--face is for --layout only"))
         }
         let actions = [render != nil, readout, layout != nil, control != nil].filter { $0 }.count
         guard actions <= 1 else {
@@ -105,7 +115,7 @@ struct LaunchOptions: Equatable {
         } else if readout {
             options.action = .readout
         } else if let layout {
-            options.action = .layout(path: layout)
+            options.action = .layout(path: layout, face: face)
         } else {
             options.action = .window(controlPath: control.map { $0 ?? ControlChannel.defaultPath })
         }

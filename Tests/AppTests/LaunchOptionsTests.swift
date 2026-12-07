@@ -25,15 +25,17 @@ import Testing
 
     @Test func layoutTakesAFileAndADate() throws {
         let options = try #require(parse("--layout back.svg --date -204-08-25"))
-        #expect(options.action == .layout(path: "back.svg"))
+        #expect(options.action == .layout(path: "back.svg", face: .back))
         #expect(options.date?.month == 8)
+        #expect(parse("--layout front.svg --face front")?.action == .layout(path: "front.svg", face: .front))
     }
 
     @Test func refusesWhatItCantDo() {
         for line in ["--render", "--render a.png --readout", "--readout --control", "--date 2026-02-30",
                      "--view side", "--render a.png --size 0x10", "--render a.png --size 640", "--frobnicate",
                      "--size 640x400", "--readout --view back",
-                     "--layout", "--layout a.svg --readout", "--layout a.svg --view front"] {
+                     "--layout", "--layout a.svg --readout", "--layout a.svg --view front",
+                     "--layout a.svg --face side", "--layout a.svg --face", "--readout --face front"] {
             #expect(parse(line) == nil, "\(line)")
         }
     }
