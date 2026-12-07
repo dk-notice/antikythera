@@ -73,7 +73,7 @@ enum Readout {
     static func calendarRing(_ kind: ReconstructionOptions.CalendarRingKind) -> String {
         switch kind {
         case .egyptian365: "365 days, Egyptian civil (2021 model)"
-        case .lunar354: "354 days, lunar (Budiselic et al. 2020, a correction published after 2021)"
+        case .lunar354: "354 days, lunar (Budiselic et al. 2020, supported by Woan & Bayley 2024: a correction to the 2021 model)"
         }
     }
 

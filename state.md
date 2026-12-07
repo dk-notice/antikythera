@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-06 (step 6c done: the 354-day lunar ring as a switch; step 7, the planets, is next)
+Updated: 2026-12-06 (step 6c done; a light session checked the docs, the plan and the calculations and fixed what it found; step 7, the planets, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -30,8 +30,8 @@ Keeping it short without losing anything:
   holes, the Date ring and pointer, the true Sun's ring, pointer and golden sphere, the Moon
   pointer and phase sphere; as a switch, Budiselic et al.'s 354-day lunar ring with its
   hypothetical lunar-day pointer ([lunar-ring.md](docs/features/lunar-ring.md)); both plates shown by default (`--plates`, `plates`, View → Plates).
-  In a window, from `--render` and over the control channel. In `--readout`: every back arbor
-  and dial, the glyphs, the Moon's longitude and phase, the mean and true Sun, the Egyptian date,
+  In a window, from `--render` and over the control channel. In `--readout`: every back
+  dial, the Moon's train, the glyphs, the Moon's longitude and phase, the mean and true Sun, the Egyptian date,
   the lunar ring's reading. Settings: `--pointer-reset`, `--leap-step`, `--moon-phase`,
   `--calendar-ring` (window, `--render`, `--readout`).
   The Sun and Moon tested two-sided against JPL Horizons (`SkyTests`); every glyph with its dates
@@ -50,8 +50,11 @@ Keeping it short without losing anything:
 - For step 7: the planets' rings go between the Date disc and the Sun's ring and inside it, at
   the depths `FrontDial.displayOrder` already reserves; the true Sun's gears (fixed 56, idler 52,
   pin gear 56) have tooth counts in `Sun` but no `GearSpec` or positions yet.
-- For step 7: check the Front Cover's Mercury relation first (`docs/plan.md`, step 7).
-- Every paper the plan uses is in `reference/papers/` (`ASSETS.md`); none is still wanted.
+- For step 7: three things to check first (`docs/plan.md`, step 7): the Front Cover's Mercury
+  relation, b1's rim, and the Moon phase gears q1 and b0. For step 8: the crank's gear a1.
+- Every paper the plan uses is in `reference/papers/` (`ASSETS.md`), except CDC2016 (open access,
+  read online) and two books, the Almagest and Meeus's *Astronomical Algorithms* [M1998]; none is
+  still wanted.
   The brief in `docs/research.md` was written before the papers were in hand: check each number
   against its paper when it is first used. F2008-SI's PDF has no text layer (`pdftotext` gives
   nothing): read its pages as images. IAM2016 §1.5 ("The Dimensions of the Antikythera
@@ -90,7 +93,7 @@ Only what a step in any area must respect, one line each, with who decided and w
 - MIT license, public repository, US spelling, no CI (owner, 2026-12-06).
 - Defaults agreed with the step-0 proposal (owner, 2026-12-06): time faithful (gears run on from
   the epoch), with Re-anchor as a setting; epoch 205 BC [F2014]; calendar ring 365 holes as the
-  2021 model has it, with 354 as a switch labelled a post-2021 correction [BTDR2020, WB2024];
+  2021 model has it, with 354 as a switch labelled a correction to the 2021 model [BTDR2020, WB2024];
   Dragon Hand optional, off by default, labelled hypothetical; planets on the 2021 rings,
   labelled hypothetical; planets calibrated at the epoch in whole-tooth steps, exact as a setting;
   sky tests two-sided wherever the error band is sourced; the case in Part 2.
@@ -158,14 +161,13 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Every window action is a `ControlCommand` run by `Viewer.perform` (dragging and zooming send
   `camera`); a new control goes the same way, so the control channel can check it
   (`ControlChannelTests`).
-- Published numbers about a gear (teeth, radii, spokes, bearings) go in Mechanism's `GearSpec`;
+- Published numbers about one gear (teeth, radii, spokes, bearings) go in Mechanism's `GearSpec`;
+  the pin-and-slot's two dimensions, which belong to a pair of gears, are in `PinAndSlot`;
   Geometry holds only chosen proportions (`SpokeLayout`).
 - Every arbor's rate comes from its tooth counts in `BackGearing`, and every dial reading from
   its arbor's turns plus its `Epoch` starting reading (`BackGearingTests`, `EpochTests`): a dial
   never gets a rate of its own. The Moon too: mean motion from e2, anomaly from e3 − e2
   (`MoonTests`, `BackGearingTests`).
-- Published numbers for one gear go in `GearSpec`; the pin-and-slot's two dimensions, which
-  belong to a pair of gears, are in `PinAndSlot`.
 - Front rings, the zodiac's place, the Date pointer on b1, pillars and plates are in
   `FrontLayout`; b1's angle comes from `MainDrive.turnsAtEpoch`, so the Date pointer stays on the
   mean Sun (`FrontLayoutTests`).
@@ -202,6 +204,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   passing (meshing distances, no collisions, everything on the plate).
 
 ### Owner decided: ask before changing
+
+- Every dated decision under "Project" above is the owner's: none is reopened without a new
+  reason. Nothing further is listed here.
 
 ## Owner's direction
 

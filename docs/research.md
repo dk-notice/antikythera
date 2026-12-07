@@ -34,7 +34,7 @@ These are the owner's to make; none is settled by the evidence. Recommendations 
 | Decision | Options | Trade-off | Suggested |
 | --- | --- | --- | --- |
 | Time behaviour | Faithful (gears run continuously from the epoch) / Re-anchored to a chosen date / Both, switchable | Faithful shows the real machine's drift: by today about 10 days on the Metonic dial, and 2–19° of mean-motion drift on the planets (from the Tables S5–S6 rates over \~2,230 years), on top of their epicyclic errors. Re-anchored looks right for tonight's sky but hides the drift | Both, with faithful as the reference the tests use |
-| Calendar ring | 365 holes (as the 2021 model: movable Egyptian calendar, stepped back a day each leap year) / 354 (lunar calendar, later studies) / Switch | 365 is the model as published; 354 is better supported by hole counts since 2020 \[BTDR2020, WB2024\] but changes what the ring means | Switch, default 365 (owner, 2026-12-06); 354 labelled a post-2021 correction |
+| Calendar ring | 365 holes (as the 2021 model: movable Egyptian calendar, stepped back a day each leap year) / 354 (lunar calendar, later studies) / Switch | 365 is the model as published; 354 is better supported by hole counts since 2020 \[BTDR2020, WB2024\] but changes what the ring means | Switch, default 365 (owner, 2026-12-06); 354 labelled a correction to the 2021 model |
 | Epoch | 205 BC / 178 BC | 205 BC is the majority view, reached independently twice \[F2014, CE2014, J2020\]; 178 BC is a minority preprint \[VVL2022\] | 205 BC |
 | Dragon Hand (nodes) | Include / Omit / Optional | No physical evidence; the authors call it an option \[F2021-SI p.9\] | Optional, off by default, labelled hypothetical |
 | Planets | 2021 rings / hide / alternatives later | All five front trains are reconstructions; Venus best supported (Fragment D) | 2021 rings, labelled hypothetical |
@@ -65,7 +65,7 @@ A hand-cranked bronze box: a contrate input gear a1 turns the main drive wheel b
 
 ## Surviving gears
 
-All 30 surviving gears, measured on the 2005 X-ray CT. Teeth, pitch radius, thickness and module are the final 2021 values \[F2021-SI Table S8, p.24\]; the last two columns are the 2006 CT best fit and limits, i.e. how sure the count is \[F2006-SN Notes 3, p.13\]. Mean module 0.495; teeth are roughly triangular. Use each gear's own module: b1's is 0.578, not 0.5.
+All 30 surviving gears, measured on the 2005 X-ray CT. Teeth, pitch radius, thickness and module are the final 2021 values \[F2021-SI Table S8, p.23\]; the last two columns are the 2006 CT best fit and limits, i.e. how sure the count is \[F2006-SN Notes 3, p.13\]. Mean module 0.495; teeth are roughly triangular. Use each gear's own module: b1's is 0.578, not 0.5.
 
 | Gear | Teeth | Pitch r (mm) | Thick (mm) | Module | Meshes with | 2006 best fit | 2006 limits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -118,7 +118,7 @@ Notation \[F2021-SI §4.1\]: fixed gear first; "\~" meshes; "+" same arbor; "⊕
 | Saros (axis g) | … m1 arbor m3 27\* \~ e3 223; e4 188 \~ f1 53; f2 30 \~ g1 54 | 940/4237 | 4 turns per 223 synodic months, exactly |
 | Exeligmos (axis i) | Saros, then g2 20 \~ h1 60; h2 15 \~ i1 60 | 235/12711 | Exactly 1/12 of the Saros rate |
 
-\* hypothetical gears, from the 2008 revised gearing diagram \[F2008-SI Fig.14, p.25\]; n1/n2/p1/p2 were Wright's proposals \[F2006-SN Notes 3\]. Moon phase: a two-gear differential subtracting the Sun from the Moon, with input b0 20\* from the mean Sun \[F2021-SI §6.2.4; disputed, see Disputes\].
+\* hypothetical gears, from the 2008 revised gearing diagram \[F2008-SI Fig.14, p.22\]; n1/n2/p1/p2 were Wright's proposals \[F2006-SN Notes 3\]. Moon phase: a two-gear differential subtracting the Sun from the Moon, with input b0 20\* from the mean Sun \[F2021-SI §6.2.4; disputed, see Disputes\].
 
 ### Front trains (2021 Cosmos) \[F2021-SI Figs. S21, S23, pp.48, 51\]
 

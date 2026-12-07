@@ -82,7 +82,7 @@ fourth year the ring is moved back one hole, adding the day [F2021-SI §6.4.2]. 
 every 1461 days exactly, so 19 in a 76-year Callippic cycle.
 
 - **When it steps:** at the start of year 4 of the Callippic cycle and every four years from it
-  (`CalendarRing.firstStep`), counting from the start of Metonic year 1 (24 August 205 BC). Which
+  (`CalendarRing.firstStep`), counting from the start of Metonic year 1 (25 August 205 BC). Which
   year was the first leap year isn't known; year 4 is F2021's example [F2021-SI §6.4.4].
 - **Where it is set:** so the pointer reads half a day ahead of the Egyptian date just after each
   step and half a day behind just before the next. It is never more than half a day off.

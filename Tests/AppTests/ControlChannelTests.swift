@@ -150,7 +150,7 @@ import Renderer
         // The lunar ring: the readout reads it, and under the manual setting step-ring makes the
         // intercalations due.
         #expect(try await Self.send("calendar-ring 354", to: path)
-                == "calendar-ring 354 days, lunar (Budiselic et al. 2020, a correction published after 2021)\n")
+                == "calendar-ring 354 days, lunar (Budiselic et al. 2020, supported by Woan & Bayley 2024: a correction to the 2021 model)\n")
         #expect(viewer.options.calendarRing == .lunar354)
         _ = try await Self.send("date -204-05-28", to: path)
         #expect(try await Self.send("readout", to: path).contains("lunar ring: Pharmouthi 1 "))

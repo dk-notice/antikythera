@@ -38,7 +38,7 @@ public enum Provenance: Sendable, Equatable {
 /// on one vertical line, and m on it 47 mm from b [IAM2016 §1.5]; o beside n [J2020 §2; F2008-SI
 /// p.22]; and i beside g [F2008 Fig. 2]. Every other axis follows from the gears that join it to
 /// these: two meshing gears stand their two pitch radii apart, plus a small allowance, since
-/// triangular teeth bind when meshed tight [F2021-SI pp.23, 25]. Where two positions would fit,
+/// triangular teeth bind when meshed tight [F2021-SI pp.24–25]. Where two positions would fit,
 /// the choice is the one Fragment A shows, or else the one that keeps gears in the same layer
 /// apart; each says which.
 public enum BackLayout {

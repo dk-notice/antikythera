@@ -23,7 +23,7 @@
 <polygon class="pillar" points="-21.82,-58.47 -26.43,-56.54 -24.73,-52.48 -20.12,-54.42" fill="none" stroke="#888" stroke-width="0.3"/>
 <circle cx="0" cy="0" r="34.50" fill="none" stroke="#6b5a3a" stroke-width="0.25" stroke-dasharray="1.2 0.8"/>
 <circle cx="0" cy="0" r="38.90" fill="none" stroke="#6b5a3a" stroke-width="0.25" stroke-dasharray="1.2 0.8"/>
-<circle cx="0" cy="0" r="43.70" fill="none" stroke="#6b5a3a" stroke-width="0.25"/>
+<circle cx="0" cy="0" r="43.70" fill="none" stroke="#6b5a3a" stroke-width="0.25" stroke-dasharray="1.2 0.8"/>
 <circle cx="0" cy="0" r="49.90" fill="none" stroke="#6b5a3a" stroke-width="0.25" stroke-dasharray="1.2 0.8"/>
 <circle cx="0" cy="0" r="54.80" fill="none" stroke="#6b5a3a" stroke-width="0.25" stroke-dasharray="1.2 0.8"/>
 <circle cx="0" cy="0" r="59.60" fill="none" stroke="#6b5a3a" stroke-width="0.25" stroke-dasharray="1.2 0.8"/>
@@ -33,7 +33,7 @@
 <text x="2.07" y="-29.66" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#6b5a3a" stroke="#f4ecd8" stroke-width="0.7" paint-order="stroke">moon</text>
 <text x="2.51" y="-35.84" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#6b5a3a" stroke="#f4ecd8" stroke-width="0.7" paint-order="stroke">mercury*</text>
 <text x="2.83" y="-40.43" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#6b5a3a" stroke="#f4ecd8" stroke-width="0.7" paint-order="stroke">venus*</text>
-<text x="3.21" y="-45.92" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#6b5a3a" stroke="#f4ecd8" stroke-width="0.7" paint-order="stroke">sun</text>
+<text x="3.21" y="-45.92" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#6b5a3a" stroke="#f4ecd8" stroke-width="0.7" paint-order="stroke">sun*</text>
 <text x="3.60" y="-51.45" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#6b5a3a" stroke="#f4ecd8" stroke-width="0.7" paint-order="stroke">mars*</text>
 <text x="3.94" y="-56.29" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#6b5a3a" stroke="#f4ecd8" stroke-width="0.7" paint-order="stroke">jupiter*</text>
 <text x="4.27" y="-61.03" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#6b5a3a" stroke="#f4ecd8" stroke-width="0.7" paint-order="stroke">saturn*</text>
@@ -416,5 +416,5 @@
 <line class="pointer" x1="0.00" y1="-0.00" x2="55.29" y2="-52.42" stroke="#c0261d" stroke-width="0.70" stroke-linecap="round"/>
 <circle cx="0" cy="0" r="0.9" fill="#222"/>
 <text x="-85.25" y="169.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Front face seen from the front, -0204-05-12 13:21:00 UT. Red: the Date pointer (mean Sun), 46.53°.</text>
-<text x="-85.25" y="173.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Grey: b1's teeth circle, the Circular Plate, the Strap and the pillars, turned with b1. Dashed rings: hypothetical (2021 planet display).</text>
+<text x="-85.25" y="173.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Gray: b1's teeth circle, the Circular Plate, the Strap and the pillars, turned with b1. Dashed rings: hypothetical (2021 planets and true Sun).</text>
 </svg>

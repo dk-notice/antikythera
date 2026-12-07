@@ -17,7 +17,7 @@ public enum BackScalesShape {
         }
         for dial in BackDialLayout.subsidiaryDials where dial.isHypothetical == hypothetical {
             lines.append(EngravingShape.circle(center: dial.center, radius: dial.radius))
-            // Dividers from the pointer's hub to the rim.
+            // Dividers from 0.5 mm outside the pointer's hub (chosen: not published) to the rim.
             lines += dial.dividers.map { degrees in
                 [dial.center.movedSeenFromBack(BackDialLayout.smallPointerHubRadius + 0.5, clockwiseFromTwelve: degrees),
                  dial.center.movedSeenFromBack(dial.radius, clockwiseFromTwelve: degrees)]

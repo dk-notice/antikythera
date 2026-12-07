@@ -146,7 +146,6 @@ Exeligmos pointer a little clockwise of its blank sector's middle).
 
 ## Not checked
 
-- Nothing against an ephemeris yet: the Moon and Sun against JPL come in step 6.
 - The hypothetical gears' tooth counts beyond their ratios: only the ratios are checked.
 
 ## Known limits
