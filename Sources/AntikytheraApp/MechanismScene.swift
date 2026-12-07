@@ -6,14 +6,15 @@ import simd
 /// The mechanism as the renderer sees it: every part's mesh uploaded once, and for a given moment
 /// each part placed at its angle. Holds no astronomy: the angles come from Mechanism.
 ///
-/// Hypothetical gears (no physical evidence) are drawn in pale bronze, so they can be told from
-/// the surviving ones (CLAUDE.md, "Code style for this project"); the window's label says so.
+/// Hypothetical parts (no physical evidence: gears, the Callippic dial's pointer and engraved
+/// lines) are drawn in pale bronze, so they can be told from the surviving ones (CLAUDE.md, "Code style for this project"); the window's label says so.
 ///
 /// b1 and every gear behind it that turns about a fixed axis (`BackGearAngles`), each on its axis
-/// (`BackLayout`) in its layer's plane; a shaft on every back axis; the back plate and the front
-/// plates, each shown only when asked for. The Moon's uneven train (`LunarTable`): k1 and k2 go
+/// (`BackLayout`) in its layer's plane; a shaft on every back axis; the back plate (shown by default)
+/// and the front plates (only when asked for). The Moon's uneven train (`LunarTable`): k1 and k2 go
 /// round with the e3/e4 table, so their places are worked out for each moment; the pin on k1 and
-/// the short axles k1 and k2 turn on go round with them.
+/// the short axles k1 and k2 turn on go round with them. The back dials' pointers
+/// (`BackDialPointers`) are drawn with or without the plate; the engraved scales only with it.
 @MainActor
 final class MechanismScene {
     private struct Part {
@@ -30,7 +31,11 @@ final class MechanismScene {
     /// `LunarTable.pin`) and the depth of its middle.
     private let tableParts: [(on: String, mesh: MeshHandle, z: Float)]
     private let shafts: [Part]
-    private let plates: [Plate: [Part]]
+    /// Each plate's parts and what they're made of: the back plate carries its engraved scales.
+    private let plates: [Plate: [(part: Part, material: Material)]]
+    /// The back dials' pointers, each with its dial's name, and where its middle sits front to
+    /// back; placed for each moment (`BackDialPointers`).
+    private let pointers: BackDialPointers
 
     init(renderer: FrameRenderer) throws {
         gears = try BackGearAngles.gears.map { label in
@@ -69,20 +74,27 @@ final class MechanismScene {
                         offset: SIMD3(Float(axis.position.x), Float(axis.position.y),
                                       Float((span.lowerBound + span.upperBound) / 2)))
         }
-        let back = BackLayout.plate
-        let backPlate = Part(mesh: try renderer.upload(PlateShape.mesh(
-            minX: back.minX, maxX: back.maxX, minY: back.minY, maxY: back.maxY, thickness: BackLayout.plateThickness)),
-            offset: SIMD3(0, 0, Float(BackLayout.layerMiddles[BackLayout.plateLayer])))
+        let backZ = Float(BackLayout.layerMiddles[BackLayout.plateLayer])
+        let backPlate = Part(mesh: try renderer.upload(BackPlateShape.mesh()), offset: SIMD3(0, 0, backZ))
+        func scales(hypothetical: Bool) throws -> Part {
+            Part(mesh: try renderer.upload(BackScalesShape.mesh(width: BackDialPointers.engravingWidth,
+                                                                depth: BackDialPointers.engravingDepth,
+                                                                hypothetical: hypothetical)),
+                 offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
+        }
+        pointers = try BackDialPointers(renderer: renderer)
         let frontZ = Float(FrontLayout.plateMiddle)
         let frontPlates = try [(FrontLayout.dialPlate, FrontLayout.dialPlateHole),
                                (FrontLayout.upperParapegmaPlate, nil), (FrontLayout.lowerParapegmaPlate, nil)]
             .map { rect, hole in
-                Part(mesh: try renderer.upload(PlateShape.mesh(minX: rect.minX, maxX: rect.maxX, minY: rect.minY,
-                                                               maxY: rect.maxY, thickness: FrontLayout.plateThickness,
-                                                               holeRadius: hole)),
-                     offset: SIMD3(0, 0, frontZ))
+                (Part(mesh: try renderer.upload(PlateShape.mesh(minX: rect.minX, maxX: rect.maxX, minY: rect.minY,
+                                                                maxY: rect.maxY, thickness: FrontLayout.plateThickness,
+                                                                holeRadius: hole)),
+                      offset: SIMD3(0, 0, frontZ)), Material.bronze)
             }
-        plates = [.back: [backPlate], .front: frontPlates]
+        plates = [.back: [(backPlate, .bronze), (try scales(hypothetical: false), .engraving),
+                          (try scales(hypothetical: true), .paleBronze)],
+                  .front: frontPlates]
     }
 
     func scene(at moment: Moment, camera: Camera, plates shown: Set<Plate> = Plate.shownByDefault) -> RenderScene {
@@ -104,9 +116,10 @@ final class MechanismScene {
                                   material: .bronze))
         }
         items += shafts.map { DrawItem(mesh: $0.mesh, transform: Self.placed($0.offset, turnedBy: 0), material: .bronze) }
+        items += pointers.items(at: moment)
         for plate in Plate.allCases where shown.contains(plate) {
             items += plates[plate, default: []].map {
-                DrawItem(mesh: $0.mesh, transform: Self.placed($0.offset, turnedBy: 0), material: .bronze)
+                DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: $0.material)
             }
         }
         return RenderScene(camera: camera, items: items)

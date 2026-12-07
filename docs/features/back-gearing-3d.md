@@ -10,9 +10,10 @@ other's gaps at every date. Each axis has a shaft. The back plate and the front 
 shown or hidden, so the gearing behind them can be seen. Hypothetical gears (no physical
 evidence) are drawn in a paler bronze, and the window's corner label says so.
 
-![The mechanism from the back, 92 days after the epoch](../../Tests/AppTests/References/back-quarter-year.png)
+![The mechanism from the back, 92 days after the epoch](back-gearing-3d.png)
 
-*From the back, 205 BC August 12, 13:21 UT. In front is e3, the 223-tooth Saros gear with four
+*From the back, 205 BC August 12, 13:21 UT, the back plate left out (`--plates none`); the dark
+bars are the back dials' pointers ([back-dials-3d.md](back-dials-3d.md)). In front is e3, the 223-tooth Saros gear with four
 spokes, and behind it b1. The Metonic train runs up to n, with the Games dial's o1 and the
 hypothetical Callippic gears beside it at the top. The Saros and Exeligmos trains run down to g,
 h and i at the bottom. Between e3's spokes, nearer the viewer, are e6 and k2, the gear with
@@ -21,14 +22,14 @@ the slot, riding on e3.*
 ## How to use it
 
 ```
-.build/release/Antikythera --render back.png --date -204-08-12T13:21 --view back
-.build/release/Antikythera --render covered.png --view back --plates back       # the back plate shown
+.build/release/Antikythera --render back.png --date -204-08-12T13:21 --view back --plates none   # the picture above
+.build/release/Antikythera --render covered.png --view back                     # the back plate shown (the default)
 .build/release/Antikythera --view back --plates front,back                      # the window, both plates shown
 scripts/control.sh plates none                                                  # a running window: hide them
 ```
 
-In the window: View → Plates, a checkbox for the front plate and one for the back. Both are
-hidden unless asked for.
+In the window: View → Plates, a checkbox for the front plate and one for the back. The back plate
+is shown unless the list says otherwise; the front plate only when asked for.
 
 ## How it works
 
@@ -114,11 +115,12 @@ hidden unless asked for.
 - `BackLayoutTests/gearsInDifferentLayersAreApartFrontToBack`: gears in different layers never
   touch front to back, and all lie behind b1 and in front of the back plate.
   `frontPlatesStandInFrontOfThePillars`.
-- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: `plates back,front` changes the
-  frame, `plates none` brings back the same frame, `plates side` is refused.
-  `LaunchOptionsTests/platesAreHiddenUnlessListed`, and refusals in `refusesWhatItCantDo`.
+- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: the back plate shown at first,
+  `plates none` changes the frame, `plates back` brings back the same frame, `plates side` is
+  refused. `LaunchOptionsTests/onlyTheBackPlateIsShownUnlessListed`, and refusals in
+  `refusesWhatItCantDo`.
 - `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, re-approved with the
-  Moon's uneven train (owner, 2026-12-06).
+  Moon's uneven train, and again in step 5b with the back plate shown (owner, 2026-12-06).
 - Each driven gear left at angle 0 instead of meshed: 10 pairs crossed, most at every moment; the
   layer gap planted as −0.3 mm: `gearsInDifferentLayersAreApartFrontToBack` failed 61 times
   (one-off, step 4a).
@@ -147,7 +149,7 @@ hidden unless asked for.
 - The bracket holding k2's axle and the fittings holding e4 to e3 aren't drawn.
 - The slot's clearance (0.3 mm either side of the pin) and the pin's stick-out are wider than a
   working part's, so the pin shows; the motion uses the published 1.1 and 9.6 mm only.
-- The plates are plain slabs: no spiral slots or dials (steps 5 and 6), no holes for the shafts.
+- The front plates are plain slabs (step 6); no plate has holes for the shafts.
 - The front gearing (Strap, Circular Plate, the Sun, Moon and planet trains) isn't drawn (steps
   6 and 7).
 - Teeth are even triangles at each gear's own module; gears of slightly different module mesh at
@@ -157,13 +159,14 @@ hidden unless asked for.
 
 - Each gear, not each arbor, gets its own starting angle, so the pointers' starts stay as step 2
   set them (owner, 2026-12-06).
-- Plates hidden by default until steps 5 and 6 put dials on them (owner, 2026-12-06).
+- Plates hidden by default until they carry dials (owner, 2026-12-06); the back plate shown from
+  step 5b, the front plate from step 6 ([back-dials-3d.md](back-dials-3d.md)).
 - Layers spaced 0.4 mm, each as thick as its thickest gear; the plates 2.0 mm (step 4a).
 - n1's tips cut back to clear m2's shallow roots rather than moving n or m, whose places are
   measured (step 4a).
 - Four spokes for a root circle of 12 mm or more, solid below; e4 a ring (step 4a).
 - Hypothetical gears in pale bronze, with a line in the window's label saying what it means
-  (step 4a).
+  (step 4a); since step 5b the label says "Pale parts", as the Callippic dial is pale too.
 - The named views 400 mm from b1, to fit the gearing (step 4a).
 - k2's axis straight out from k1's, k1 26.0 mm from e: the only arrangement in which k2, 1.1 mm
   from k1 [F2006], still meshes e6; it leaves e5 ~ k1 0.40 mm and k2 ~ e6 0.20 mm loose

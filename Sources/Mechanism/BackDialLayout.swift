@@ -67,7 +67,91 @@ public enum BackDialLayout {
         public func pointerAngle(cells reading: Double) -> Double {
             (start + reading / cellsPerTurn * 360).truncatingRemainder(dividingBy: 360)
         }
+
+        /// The distance between neighboring turns of the slot.
+        public var pitch: Double { 2 * halfPitch }
+
+        /// Where the pointer-follower sits for a reading in cells (0 ..< `cells`): in the slot, on
+        /// the line the pointer points along, in the turn the reading is in. A reading that wraps
+        /// from the last cell to the first puts it back on the innermost turn: the pointer reset.
+        public func followerPoint(cells reading: Double) -> PlanePoint {
+            slotPoint(degreesPastStart: reading / cellsPerTurn * 360)
+        }
+
+        /// The point `radius` from the axis in the direction `degrees` past the start.
+        func point(radius: Double, degreesPastStart degrees: Double) -> PlanePoint {
+            center.movedSeenFromBack(radius, clockwiseFromTwelve: start + degrees)
+        }
+
+        /// How far out the scale reaches in the direction `degrees` past the start, to its outer
+        /// edge. The scale runs along the outside of the slot, filling the strip up to the next turn
+        /// and then once round outside the last turn [IAM2016 p.140]; that last strip is taken as
+        /// wide as the others.
+        func scaleOuterRadius(degreesPastStart degrees: Double) -> Double {
+            let next = degrees + 360 <= 360 * Double(turns)
+                ? slotPoint(degreesPastStart: degrees + 360).distance(to: center)
+                : slotPoint(degreesPastStart: degrees).distance(to: center) + pitch  // chosen: as wide as the others (step 5b)
+            return next - slotWidth / 2
+        }
+
+        /// How far `p` is from the slot's center line.
+        public func distanceToSlotLine(_ p: PlanePoint) -> Double {
+            halfCircles.map { half in
+                // The half circle covers directions `from` ... `from + 180` about its own center, seen
+                // from the back; outside that, the nearest point is one of its ends.
+                let dx = -(p.x - half.center.x), dy = p.y - half.center.y  // seen from the back
+                let direction = (atan2(dx, dy) * 180 / .pi - half.from).truncatingRemainder(dividingBy: 360)
+                let along = direction < 0 ? direction + 360 : direction
+                if along <= 180 { return abs(p.distance(to: half.center) - half.radius) }
+                let ends = [half.from, half.from + 180].map {
+                    half.center.movedSeenFromBack(half.radius, clockwiseFromTwelve: $0)
+                }
+                return min(p.distance(to: ends[0]), p.distance(to: ends[1]))
+            }.min()!
+        }
     }
+
+    /// The engraved radial line at each cell's start and at the last cell's end, across the scale
+    /// from the slot's edge to the scale's outer edge. They point at the pointer's axis, though
+    /// half the slot is drawn from the other center [ASCE2014 §4]. Where the two spirals' scales
+    /// overlap, near the plate's middle [IAM2016 p.140], a line stops short of the other slot by
+    /// `engravingClearance`.
+    /// A line the other slot would leave no room for is left out.
+    public static func cellDividers(of spiral: Spiral) -> [(cell: Int, inner: PlanePoint, outer: PlanePoint)] {
+        let other = spiral == metonic ? saros : metonic
+        return (0...spiral.cells).compactMap { cell in
+            let degrees = Double(cell) * 360 / spiral.cellsPerTurn
+            let inner = spiral.slotPoint(degreesPastStart: degrees).distance(to: spiral.center) + slotWidth / 2
+            var outer = spiral.scaleOuterRadius(degreesPastStart: degrees)
+            while outer > inner, other.distanceToSlotLine(spiral.point(radius: outer, degreesPastStart: degrees))
+                    < slotWidth / 2 + engravingClearance {
+                outer -= 0.05
+            }
+            guard outer > inner else { return nil }
+            return (cell, spiral.point(radius: inner, degreesPastStart: degrees),
+                    spiral.point(radius: outer, degreesPastStart: degrees))
+        }
+    }
+
+    /// The scale's outer edge round the last turn, as runs of points 2° apart, broken where it
+    /// would come within `engravingClearance` of the other spiral's slot.
+    public static func scaleOuterEdge(of spiral: Spiral) -> [[PlanePoint]] {
+        let other = spiral == metonic ? saros : metonic
+        var runs: [[PlanePoint]] = [[]]
+        let last = 360 * Double(spiral.turns - 1)
+        for degrees in stride(from: last, through: last + 360, by: 2) {
+            let p = spiral.point(radius: spiral.scaleOuterRadius(degreesPastStart: degrees), degreesPastStart: degrees)
+            if other.distanceToSlotLine(p) < slotWidth / 2 + engravingClearance {
+                if !runs[runs.count - 1].isEmpty { runs.append([]) }
+            } else {
+                runs[runs.count - 1].append(p)
+            }
+        }
+        return runs.filter { $0.count > 1 }
+    }
+
+    /// How far an engraved line keeps from a slot's edge that isn't its own.
+    public static let engravingClearance = 0.3  // chosen: not published (step 5b)
 
     /// The Metonic spiral: 235 months in 5 turns [F2006; F2008]. It starts straight down, where the
     /// pointer stands when Metonic year 1 begins [F2008-SI p.21; J2020 §5]; turns 7.5 mm apart,
@@ -139,6 +223,36 @@ public enum BackDialLayout {
         isHypothetical: false)
 
     public static let subsidiaryDials = [games, callippic, exeligmos]
+
+    // MARK: Pointers
+
+    /// A pointer's bar: its length, width across and thickness front to back, in millimeters.
+    public struct PointerSize: Sendable, Equatable {
+        public let length: Double
+        public let width: Double
+        public let thickness: Double
+    }
+
+    /// The spiral pointers. The Metonic one survives in part, about 52 × 4.3 × 2.3 mm with the
+    /// follower pin at its end, broken where it met the shaft; the whole pointer slid through its
+    /// hub so the pin could follow the slot [ASCE2014 §2.1]. Its full length isn't known: it is
+    /// taken long enough to reach across the hub with the pin in the outermost turn. The Saros
+    /// pointer is lost; taken the same.
+    public static let spiralPointer = PointerSize(
+        length: metonic.outerRadius + spiralPointerHubRadius,  // chosen: reaches across the hub (step 5b)
+        width: 4.3, thickness: 2.3)                            // [ASCE2014 §2.1]
+
+    /// The hub on a spiral pointer's shaft, which the pointer slides through.
+    public static let spiralPointerHubRadius = 5.0  // chosen: not published (step 5b)
+
+    /// The small dials' pointers, from their axis to a millimeter short of the dial's edge, with a
+    /// short tail. None survives.
+    public static func pointerSize(of dial: SubsidiaryDial) -> PointerSize {
+        PointerSize(length: dial.radius - 1, width: 1.6, thickness: 1.0)  // chosen: not published (step 5b)
+    }
+
+    public static let smallPointerTail = 3.0      // chosen: not published (step 5b)
+    public static let smallPointerHubRadius = 2.0 // chosen: not published (step 5b)
 }
 
 extension BackDials {
@@ -154,6 +268,16 @@ extension BackDials {
     public var gamesPointerAngle: Double { BackDialLayout.games.pointerAngle(turns: olympiadTurns.doubleValue) }
     public var callippicPointerAngle: Double { BackDialLayout.callippic.pointerAngle(turns: callippicTurns.doubleValue) }
     public var exeligmosPointerAngle: Double { BackDialLayout.exeligmos.pointerAngle(turns: exeligmosTurns.doubleValue) }
+
+    /// Where the pointer of one of `BackDialLayout.subsidiaryDials` points.
+    public func pointerAngle(on dial: BackDialLayout.SubsidiaryDial) -> Double {
+        switch dial {
+        case BackDialLayout.games: gamesPointerAngle
+        case BackDialLayout.callippic: callippicPointerAngle
+        case BackDialLayout.exeligmos: exeligmosPointerAngle
+        default: preconditionFailure("BackDials: no reading for the \(dial.name) dial")
+        }
+    }
 }
 
 extension PlanePoint {

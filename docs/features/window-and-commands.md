@@ -13,8 +13,9 @@ Everything it does can also be done without the window, or sent to a running win
   ([eclipse-glyphs.md](eclipse-glyphs.md));
 - `--layout` writes a flat drawing of one face as an SVG file, the back or, with `--face front`,
   the front ([layout.md](layout.md));
-- `--plates` (and View → Plates in the window) shows the front and back plates, hidden unless
-  asked for ([back-gearing-3d.md](back-gearing-3d.md));
+- `--plates` (and View → Plates in the window) picks the plates to draw: the back plate, which
+  carries the back dials, unless the list says otherwise; the front plate only when asked for
+  ([back-dials-3d.md](back-dials-3d.md));
 - `--control` makes the window listen for commands on a local socket, which
   `scripts/control.sh` sends.
 

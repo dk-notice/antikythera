@@ -36,8 +36,10 @@ import Testing
         #expect(options.date?.year == -194)
     }
 
-    @Test func platesAreHiddenUnlessListed() throws {
-        #expect(try #require(parse("--render a.png")).plates == [])
+    /// The back plate, which carries the back dials, is drawn unless the list says otherwise; the
+    /// front plate only when listed.
+    @Test func onlyTheBackPlateIsShownUnlessListed() throws {
+        #expect(try #require(parse("--render a.png")).plates == [.back])
         #expect(try #require(parse("--render a.png --plates front,back")).plates == [.front, .back])
         #expect(try #require(parse("--plates back")).plates == [.back])
         #expect(try #require(parse("--plates none")).plates == [])
