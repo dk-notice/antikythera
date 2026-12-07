@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–3 done; step 4 is next.
+**Status:** Part 1 (steps 1–9); steps 0–3 done; step 4a is next.
 
 ## Finished steps
 
@@ -111,10 +111,25 @@ plates inside the front plate.
 
 ### 4 — Back gearing drawn
 
-Every gear behind b1 with even triangular teeth at its own module, on the arbors placed in step
-3, each arbor's starting angle chosen so the teeth mesh (from step 2a); the meshes spaced loosely as triangular teeth need [F2021-SI §4.1.1]; the pin-and-slot on the
-e3/e4 table. Each plate can be shown or hidden (View → Plates, `--plates`). Tested: no two gears
-overlap; the pin stays in its slot through a turn.
+Split into 4a and 4b (owner, 2026-12-06): one session each.
+
+#### 4a — The fixed gears and the plates
+
+Every gear behind b1 that turns about a fixed axis, with even triangular teeth at its own module,
+on the axes placed in step 3a, each layer at a depth in millimeters; the meshes spaced loosely as
+triangular teeth need [F2021-SI §4.1.1]. Each gear is fixed to its arbor at its own starting
+angle, chosen so its teeth sit in the gaps of the gear driving it; the pointers' starts (step 2)
+are untouched (owner, 2026-12-06). Spokes as published where a source gives them, else chosen;
+small gears solid. The arbors drawn as shafts. Each plate can be shown or hidden (View → Plates,
+`--plates`, the `plates` control command); hidden by default until steps 5 and 6 put dials on
+them (owner, 2026-12-06). Tested: gears in different layers don't overlap front to back; every
+meshing pair has a tip in a gap at every date; the plates switch.
+
+#### 4b — The pin-and-slot on the e3/e4 table
+
+k1 and k2 on the e3/e4 table, turning with it; the pin on k1 and the slot on k2; e6/e1 and b3
+turning unevenly, b3's turn agreeing with `Moon`. Tested: no gear on the table hits another as it
+turns; the pin stays in its slot through a turn; b3 follows the Moon's longitude.
 
 ### 5 — Back dials
 
