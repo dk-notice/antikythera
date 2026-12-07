@@ -11,9 +11,10 @@
 /// (`Planet.Calibration`). From then on the gearing runs as before, so the drift builds up again
 /// either side of the anchor.
 ///
-/// Each output's correction is a shift in time: the output reads, at a moment, what the faithful
-/// gearing would read a fixed number of days later. That keeps every reading an exact function
-/// of the moment, as the gears are. The real sky's motion comes in as plain numbers (`Sky`):
+/// The back dials', the Moon's and the nodes' corrections are shifts in time: the output reads, at
+/// a moment, what the faithful gearing would read a fixed number of days later. That keeps every
+/// reading an exact function of the moment, as the gears are. The Date pointer and the ring move by
+/// whole holes, the planets by `Planet.Calibration`. The real sky's motion comes in as plain numbers (`Sky`):
 /// Mechanism holds no modern formula, so the sky tests can still catch one slipped in (CLAUDE.md,
 /// "Architecture"). The App gets the numbers from ModernSky.
 ///

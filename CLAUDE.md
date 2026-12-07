@@ -137,7 +137,8 @@ covers:
 ## Architecture (fixed)
 
 Fixed means a session doesn't change it without the owner's OK. One Swift package, five modules.
-Each may import only the modules above it in this table, and only the frameworks its row allows.
+Each may import only the modules above it in this table, and only the frameworks its row allows,
+except ModernSky: it imports no module, and only App imports it.
 
 | Module | Folder | Rules |
 |---|---|---|

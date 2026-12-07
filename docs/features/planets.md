@@ -101,7 +101,8 @@ Mercury's 20-tooth pin gear, 5.1° to 8.4° for the others. With `--planet-calib
 set exactly. Either way every ring reads the sky at the epoch; the two differ afterwards by the
 phase's rounding. Re-anchored ([re-anchor.md](re-anchor.md)), the same procedure is done again on
 the anchor date, to ModernSky's places then: each pin gear moves on by whole teeth (or exactly)
-and each marker is set again, and `planet calibration` says "on the anchor date".
+and each marker is set again; the readout's `planet calibration` line and the
+`planet-calibration` command's reply then say "on the anchor date".
 
 **The Dragon Hand** (`DragonHand`). A fixed 49 at the center drives 62 + 64 on an arbor in
 Spoke B's bearing, and the 64 drives a 48 on the central axis [F2021-SI §4.2.1]. On b1 the 48

@@ -29,6 +29,7 @@ now shows. **Faithful** goes back. From the command line and a script:
 ```
 .build/release/Antikythera --readout --date 2026-12-07T12:00 --anchor 2026-12-07T12:00
 .build/release/Antikythera --render now.png --anchor 2026-12-07 --date 2026-12-07
+.build/release/Antikythera --anchor 2026-12-07 --settings   # the window, re-anchored
 scripts/control.sh anchor 2026-12-07T12:00     # "anchor re-anchored to … (Date pointer and calendar ring 17 holes on)"
 scripts/control.sh anchor faithful
 ```
@@ -52,11 +53,14 @@ date.
   into the model. The App's `Anchoring` asks ModernSky for the sky's motion from the epoch to the
   anchor date and the planets' places then, and hands those numbers to Mechanism's `Reanchor`
   inside the options value.
-- **Each correction is a shift in time** (`Reanchor`): an output reads what the faithful gearing
-  would read some days later. So every reading stays an exact function of the moment.
+- **Most corrections are shifts in time** (`Reanchor`): an output reads what the faithful gearing
+  would read some days later, so every reading stays an exact function of the moment. The Date
+  pointer, calendar ring and true Sun instead move by a whole number of holes, and the planets by
+  their pin gears' teeth and their markers' angle (below).
   - The back dials share one shift (`monthShift`), since one train from b1 drives the Metonic,
     Saros, Exeligmos, Games and Callippic pointers. It makes their months the real ones since the
-    epoch: the Moon's mean motion less the Sun's. The 354-day lunar ring keeps the same months.
+    epoch: the Moon's mean motion less the Sun's. The 354-day lunar ring keeps the same months; under its manual
+    intercalation the last-set moment is shifted too.
   - The Moon's mean motion (`moonShift`), its anomaly (`anomalyShift`) and the Dragon Hand
     (`nodeShift`) each have their own shift.
 - **What a person could move** bounds the corrections:
@@ -98,7 +102,8 @@ date.
     Mercury, Venus) to 0.34° (Saturn).
   - Each planet's synodic angle and geocentric longitude at FM1 within 0.4° of JPL's.
 - `ReanchorTests`:
-  - Anchored at the epoch, nothing moves.
+  - Anchored at the epoch, nothing moves but the planets' markers, by under 0.4°: they are set
+    to ModernSky's places rather than JPL's.
   - On a 2026 anchor date: the mean Sun is right to the nearest hole, and the Egyptian date is
     unchanged with the ring 17 holes on.
   - The back dials count the real months, 7.2 days' worth more than faithful.
@@ -108,13 +113,15 @@ date.
   - k1 stays meshed by whole teeth, the pin stays in k2's slot, and the Moon pointer and the true
     Sun's pointer stay a fixed angle off b3 and the true Sun's follower.
   - The lunar ring keeps the back dials' months.
-- `ReanchorSkyTests`, two-sided against JPL for AD 1950–2004, anchored on 1977 May 19:
-  - The Sun is off by exactly the epoch's 0.22° plus the part of a hole the Date pointer couldn't
-    move, and drifts at the epoch's rate. Faithful, it is more than 15° off.
-  - The Moon is within 0.1° of its epoch offset, with its anomaly as nearly in step. Faithful, it
-    is more than 50° off.
-  - Each planet is within 0.4° of JPL's (exact) or half a tooth more (whole tooth). Faithful, Mars
-    is 3.7° off, Jupiter 15.5°, Saturn 19.6°, Venus 24.7° and Mercury 69.4°.
+- `ReanchorSkyTests`, against JPL for AD 1950–2004, anchored on 1977 May 19:
+  - Two-sided: the Sun is off by the epoch's 0.22° plus the part of a hole the Date pointer
+    couldn't move, within 0.05°, and drifts at the epoch's rate. Faithful, it is more than 15° off.
+  - Two-sided: the Moon is within 0.1° of its epoch offset. Its anomaly is at most as far out of
+    step as at the epoch plus half a tooth (one-sided). Faithful, it is more than 50° off.
+  - On the anchor date each planet's synodic angle is within 0.4° of JPL's (exact) or half a
+    tooth more (whole tooth); faithful, each is more than 3° off (measured: Mars 3.7°, Jupiter
+    15.5°, Saturn 19.6°, Venus 24.7°, Mercury 69.4°). The rings' longitudes are checked against
+    ModernSky's places in `ReanchorTests`, not against JPL's.
 - `ReadoutTests/reanchoredGlyphDatesFallOnRealFullAndNewMoons`: re-anchored in 2026, each glyph
   date in the readout falls within 20° of mean elongation of a real full or new moon; faithful,
   each is more than 50° off.
@@ -138,7 +145,11 @@ date.
 - **Rounding.** The mean Sun is set to the nearest whole hole, up to 0.49° off the sky's mean.
   The Moon's anomaly is set to the nearest tooth of k1, up to 3.6° off, which moves the Moon by up
   to 0.4°.
-- **ModernSky's own error.** Its planet places are good to 0.4° at worst (Saturn).
+- **ModernSky's own error.** Its heliocentric planet longitudes are within 0.34° of JPL's in both
+  windows (Saturn worst); its synodic angles and geocentric longitudes within 0.4° at the epoch.
+- **Anchor dates.** Nothing limits them, but Standish's elements hold only from 3000 BC to
+  AD 3000, and before 500 BC ΔT falls back to a long-term parabola; an anchor outside those years
+  is computed from formulas used out of their range.
 - **Glyphs.** The eclipse glyphs are engraved for the Saros cycles after 205 BC. Re-anchored, the
   Saros pointer stands on the right month, but a glyph doesn't say whether that month really has
   an eclipse.
@@ -155,8 +166,8 @@ date.
   everywhere, which would fix that day's errors in as offsets (owner, 2026-12-07).
 - **Where the modern formulas live:** a separate `ModernSky` module that Mechanism may not import
   (owner, 2026-12-07).
-- **Shifts in time, not offsets in angle:** every correction is a fixed number of days, so
-  readings stay exact functions of the moment (step 8d).
+- **Shifts in time where the gearing allows:** the back dials, the Moon and the nodes are
+  corrected by a fixed number of days, so readings stay exact functions of the moment (step 8d).
 - **The Date pointer and the ring move together by whole holes:** the Egyptian date stays exact
   and the peg stays in a hole, at the cost of up to half a degree on the mean Sun (step 8d).
 - **k1 by whole teeth, exactly:** so the Moon's train stays meshed (step 8d).

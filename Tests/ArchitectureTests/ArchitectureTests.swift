@@ -24,7 +24,7 @@ import Testing
                          forbidden: []),
         // Drawing: knows meshes and materials, not gears, and has no window of its own.
         "Renderer": Rule(allowed: nil,
-                         forbidden: ["Mechanism", "AntikytheraApp", "AppKit", "SwiftUI", "AVFoundation"]),
+                         forbidden: ["Mechanism", "ModernSky", "AntikytheraApp", "AppKit", "SwiftUI", "AVFoundation"]),
         // Connects the others.
         "AntikytheraApp": Rule(allowed: nil, forbidden: []),
     ]
