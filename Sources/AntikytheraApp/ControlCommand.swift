@@ -10,16 +10,18 @@ import Mechanism
 ///     view front|back      look at a face
 ///     camera <yaw> <pitch> <distance>   orbit and zoom: degrees, degrees, millimeters (what
 ///                          dragging and scrolling in the window do)
+///     plates front,back|front|back|none   which plates to draw
 ///     capture <file.png>   save the window's frame as a PNG (an absolute path)
 ///     readout              the moment and every dial's reading, as `--readout` prints them
 enum ControlCommand: Equatable {
     case date(CalendarDate)
     case view(OrbitCamera.View)
     case camera(OrbitCamera)
+    case plates(Set<Plate>)
     case capture(path: String)
     case readout
 
-    static let usage = "commands: date <date>, view front|back, camera <yaw°> <pitch°> <distance mm>, capture <absolute path.png>, readout"
+    static let usage = "commands: date <date>, view front|back, camera <yaw°> <pitch°> <distance mm>, plates front,back|none, capture <absolute path.png>, readout"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -44,6 +46,11 @@ enum ControlCommand: Equatable {
             }
             return .success(.camera(OrbitCamera(yaw: numbers[0] * .pi / 180, pitch: numbers[1] * .pi / 180,
                                                 distance: numbers[2])))
+        case "plates":
+            guard let plates = Plate.set(from: argument) else {
+                return .failure(CommandError("plates needs front, back, front,back or none"))
+            }
+            return .success(.plates(plates))
         case "capture":
             guard argument.hasPrefix("/"), argument.hasSuffix(".png") else {
                 return .failure(CommandError("capture needs an absolute path ending in .png"))

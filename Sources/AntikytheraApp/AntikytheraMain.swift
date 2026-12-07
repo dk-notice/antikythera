@@ -56,7 +56,8 @@ enum AntikytheraMain {
                       renderer: FrameRenderer? = nil) throws -> OffscreenImage {
         let renderer = try renderer ?? FrameRenderer()
         let scene = try MechanismScene(renderer: renderer)
-        return try renderer.renderOffscreen(scene.scene(at: options.moment, camera: OrbitCamera(options.view).camera),
+        return try renderer.renderOffscreen(scene.scene(at: options.moment, camera: OrbitCamera(options.view).camera,
+                                                        plates: options.plates),
                                             width: width, height: height)
     }
 }

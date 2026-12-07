@@ -62,10 +62,11 @@ public struct GearSpec: Sendable, Equatable {
     /// the 2021 authors choose theirs [F2021-SI p.25]), its teeth reach one module either side of
     /// the pitch circle, about as on the surviving gears, and it is 1.3 mm thick, their average
     /// [FJ2012]. Every number but the teeth is chosen: not published (step 3a).
-    static func hypothetical(_ label: String, _ teeth: Int, pitch: Double) -> GearSpec {
+    /// `tip` replaces the tip circle where the gear it meshes has shallow teeth (step 4a).
+    static func hypothetical(_ label: String, _ teeth: Int, pitch: Double, tip: Double? = nil) -> GearSpec {
         let module = 2 * pitch / Double(teeth)
         return GearSpec(label: label, teeth: teeth, module: module, pitchRadius: pitch,
-                        tipRadius: pitch + module, rootRadius: pitch - module, thickness: 1.3,  // chosen (step 3a); [FJ2012] mean thickness
+                        tipRadius: tip ?? pitch + module, rootRadius: pitch - module, thickness: 1.3,  // chosen (step 3a); [FJ2012] mean thickness
                         isHypothetical: true)
     }
 
@@ -120,8 +121,11 @@ public struct GearSpec: Sendable, Equatable {
         // match o1 [F2008-SI p.22].
         .hypothetical("m3", 27, pitch: 27 * 0.466 / 2),                                            // chosen: e3's module (step 3a)
         // n1 closes b–m–n: the axes b, m and n lie on one line, b to m 47 mm and b to n 65 mm
-        // [IAM2016 §1.5], less m2's pitch radius and the mesh allowance.
-        .hypothetical("n1", 53, pitch: 65 - 47 - 3.9 - BackLayout.meshAllowance),                 // chosen to close [IAM2016 §1.5] (step 3a)
+        // [IAM2016 §1.5], less m2's pitch radius and the mesh allowance. m2's measured teeth are
+        // shallow (root 3.7, tip 4.0), so n1's teeth stop 0.1 mm short of m2's root circle rather
+        // than reaching a full module out: with n and m 18 mm apart a module would cut into m2.
+        .hypothetical("n1", 53, pitch: 65 - 47 - 3.9 - BackLayout.meshAllowance,
+                      tip: 65 - 47 - 3.7 - 0.1),                                                   // chosen to close [IAM2016 §1.5] (step 3a); tip chosen (step 4a)
         .hypothetical("n2", 15, pitch: 15 * 0.5 / 2),                                              // chosen: module 0.5 (step 3a)
         // n3 meshes o1 with axes n and o 24.4 mm apart [F2008-SI p.22]; the 2008 authors note it
         // "might have been made slightly smaller to avoid binding": the mesh allowance.

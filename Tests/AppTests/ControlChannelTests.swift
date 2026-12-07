@@ -68,6 +68,28 @@ import Renderer
         #expect(FileManager.default.fileExists(atPath: image.path))
     }
 
+    /// `plates` shows and hides the plates, as View → Plates does: a plate shown hides the
+    /// gearing behind it, so the frame changes; `plates none` brings the gearing back.
+    @Test func platesCommandShowsAndHidesThePlates() async throws {
+        let renderer = try FrameRenderer()
+        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+                            moment: Epoch.moment, view: .back)
+        let path = "/tmp/antikythera-test-plates-\(getpid()).sock"
+        let channel = try ControlChannel(path: path) { line in await viewer.respond(to: line) }
+        defer { channel.close() }
+        func frame() throws -> [UInt8] { try renderer.renderOffscreen(viewer.currentScene(), width: 160, height: 100).bgraBytes }
+
+        #expect(viewer.plates.isEmpty)
+        let gearing = try frame()
+        #expect(try await Self.send("plates back,front", to: path) == "plates back,front\n")
+        #expect(viewer.plates == [.front, .back])
+        let covered = try frame()
+        #expect(covered != gearing)
+        #expect(try await Self.send("plates none", to: path) == "plates none\n")
+        #expect(try frame() == gearing)
+        #expect(try await Self.send("plates side", to: path).hasPrefix("error"))
+    }
+
     @Test func refusesWhatItCantRunAndKeepsListening() async throws {
         let renderer = try FrameRenderer()
         let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),

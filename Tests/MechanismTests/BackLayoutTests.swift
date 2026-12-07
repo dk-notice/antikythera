@@ -69,7 +69,7 @@ import Testing
     /// An arbor's shaft runs from its front gear to its back gear, or on through the back plate for
     /// a dial's pointer; no other gear in those layers covers it. A shaft is taken as 1 mm in radius.
     @Test func shaftsPassClearOfOtherGears() {
-        let shaftRadius = 1.0  // chosen: no shaft measured (step 3a)
+        let shaftRadius = BackLayout.shaftRadius
         for axis in BackLayout.axes {
             let own = placed.filter { BackLayout.axisName(of: $0.label) == axis.name }
             let front = own.map(layer).min()!
@@ -80,6 +80,31 @@ import Testing
                 #expect(distance > gear.tipRadius + shaftRadius, "\(gear.label) covers shaft \(axis.name)")
             }
         }
+    }
+
+    /// Front to back, each gear fills its layer's plane, half its thickness either side of the
+    /// middle. Gears in different layers never touch; all lie behind b1 and in front of the back
+    /// plate.
+    @Test func gearsInDifferentLayersAreApartFrontToBack() {
+        func span(_ gear: GearSpec) -> ClosedRange<Double> {
+            let middle = BackLayout.middle(of: gear.label)
+            return (middle - gear.thickness / 2)...(middle + gear.thickness / 2)
+        }
+        let plateFront = BackLayout.layerMiddles[BackLayout.plateLayer] + BackLayout.plateThickness / 2
+        let b1Back = -GearSpec.b1.thickness / 2
+        for (i, a) in placed.enumerated() {
+            if a.label != "b1" { #expect(span(a).upperBound < b1Back && span(a).lowerBound > plateFront, "\(a.label)") }
+            for b in placed[(i + 1)...] where layer(a) != layer(b) {
+                #expect(!span(a).overlaps(span(b)), "\(a.label) and \(b.label) touch front to back")
+            }
+        }
+    }
+
+    /// The front plates stand in front of everything on b1: the long pillars are its tallest part.
+    @Test func frontPlatesStandInFrontOfThePillars() {
+        let plateBack = FrontLayout.plateMiddle - FrontLayout.plateThickness / 2
+        let tallest = FrontLayout.longPillars.map(\.height).max()!
+        #expect(plateBack > GearSpec.b1.thickness / 2 + tallest)
     }
 
     /// Every gear, both spirals' slots and the small dials lie on the back plate.

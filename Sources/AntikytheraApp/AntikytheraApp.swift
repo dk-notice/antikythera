@@ -20,7 +20,7 @@ struct AntikytheraApp: App {
         let renderer = try FrameRenderer()
         let options = AntikytheraApp.launchOptions
         return Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
-                      moment: options.moment, view: options.view)
+                      moment: options.moment, view: options.view, plates: options.plates)
     }
 
     var body: some Scene {
@@ -38,6 +38,33 @@ struct AntikytheraApp: App {
             }
         }
         .defaultSize(width: CGFloat(Self.defaultSize.width), height: CGFloat(Self.defaultSize.height))
+        .commands {
+            CommandGroup(after: .toolbar) {
+                if case .success(let viewer) = viewer {
+                    PlatesMenu(viewer: viewer)
+                }
+            }
+        }
+    }
+}
+
+/// View → Plates: a checkbox for each plate. Each click runs the `plates` command, as the control
+/// channel does.
+private struct PlatesMenu: View {
+    let viewer: Viewer
+
+    var body: some View {
+        Menu("Plates") {
+            ForEach(Plate.allCases, id: \.self) { plate in
+                Toggle("\(plate.rawValue.capitalized) plate", isOn: Binding(
+                    get: { viewer.plates.contains(plate) },
+                    set: { on in
+                        var shown = viewer.plates
+                        if on { shown.insert(plate) } else { shown.remove(plate) }
+                        _ = try? viewer.perform(.plates(shown))
+                    }))
+            }
+        }
     }
 }
 

@@ -67,7 +67,7 @@ final class WindowRenderer: NSObject, MTKViewDelegate {
         let texture = drawable.texture
         viewer.drawableSize = (texture.width, texture.height)
         do {
-            try viewer.renderer.renderFrame(viewer.scene.scene(at: viewer.moment, camera: viewer.camera.camera),
+            try viewer.renderer.renderFrame(viewer.currentScene(),
                                             into: texture, drawable: drawable)
             loggedError = nil
         } catch {

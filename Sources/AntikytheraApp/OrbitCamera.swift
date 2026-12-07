@@ -36,8 +36,9 @@ struct OrbitCamera: Equatable {
     /// Chosen by eye (step 1).
     static let tilt = 20 * Double.pi / 180
 
-    /// Fits b1's 130 mm across in the 30° field of view with a margin.
-    static let defaultDistance = 300.0
+    /// Fits the back gearing, about 200 mm from the top of p1 to the bottom of h1, in the 30°
+    /// field of view with a margin (step 4a; b1 alone fitted at 300).
+    static let defaultDistance = 400.0
     /// Close enough to see single teeth; far enough to see the whole mechanism small.
     static let distanceRange = 40.0...1200.0
     /// Pitch stops at straight above and straight below, so dragging never flips the picture.
