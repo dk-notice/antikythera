@@ -46,7 +46,8 @@ enum FrontLayoutDrawing {
         body.append(##"<circle cx="0" cy="0" r="0.9" fill="#222"/>"##)
 
         let date = CalendarDate(moment)
-        let caption = ["Front face seen from the front, \(date) UT. Red: the Date pointer (mean Sun), \(String(format: "%.2f", pointer))°.",
+        let shown = String(format: "%.2f", pointer) == "360.00" ? "0.00" : String(format: "%.2f", pointer)
+        let caption = ["Front face seen from the front, \(date) UT. Red: the Date pointer (mean Sun), \(shown)°.",
                        "Grey: b1's teeth circle, the Circular Plate, the Strap and the pillars, turned with b1. Dashed rings: hypothetical (2021 planet display)."]
         for (row, line) in caption.enumerated() {
             body.append(##"<text x="\##(f(minX))" y="\##(f(-minY + 5 + 4 * Double(row)))" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">\##(LayoutDrawing.escaped(line))</text>"##)
@@ -98,7 +99,7 @@ enum FrontLayoutDrawing {
             let middle = ring.innerRadius == 0 ? ring.outerRadius - 4 : (ring.innerRadius + ring.outerRadius) / 2
             let size = min(2.2, (ring.outerRadius - ring.innerRadius) * 0.55)
             let at = PlanePoint(x: 0, y: 0).moved(middle - size * 0.35, clockwiseFromTwelve: 4)
-            lines.append(text(ring.name + (ring.isHypothetical ? "*" : ""), at: at, size: size, color: ink))
+            lines.append(text(ring.name + (ring.isHypothetical ? "*" : ""), at: at, size: size, color: ink, halo: true))
         }
         return lines
     }
@@ -118,8 +119,12 @@ enum FrontLayoutDrawing {
             if isSign {
                 let name = signs[degree / 30]
                 let middle = FrontLayout.direction(ofLongitude: Fraction(degree + 15)).doubleValue
-                let at = o.moved(ring.innerRadius + 1.6, clockwiseFromTwelve: middle)
-                lines.append(##"<text x="\##(f(at.x))" y="\##(f(-at.y))" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="\##(ink)" text-anchor="middle" transform="rotate(\##(f(middle)) \##(f(at.x)) \##(f(-at.y)))">\##(name)</text>"##)
+                // Names on the lower half are turned half round, so none reads upside down;
+                // their baseline then sits on the ring's outer side, so they go further in.
+                let flipped = middle > 90 && middle < 270
+                let at = o.moved(flipped ? ring.innerRadius + 3.2 : ring.innerRadius + 1.6, clockwiseFromTwelve: middle)
+                let rotation = flipped ? middle - 180 : middle
+                lines.append(##"<text x="\##(f(at.x))" y="\##(f(-at.y))" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="\##(ink)" text-anchor="middle" transform="rotate(\##(f(rotation)) \##(f(at.x)) \##(f(-at.y)))">\##(name)</text>"##)
             }
         }
         return lines
@@ -140,8 +145,10 @@ enum FrontLayoutDrawing {
         ##"<line class="\##(kind)" x1="\##(f(a.x))" y1="\##(f(-a.y))" x2="\##(f(b.x))" y2="\##(f(-b.y))" stroke="\##(color)" stroke-width="\##(f(width))" stroke-linecap="round"/>"##
     }
 
-    static func text(_ string: String, at p: PlanePoint, size: Double, color: String) -> String {
-        ##"<text x="\##(f(p.x))" y="\##(f(-p.y))" font-family="Helvetica, Arial, sans-serif" font-size="\##(f(size))" fill="\##(color)">\##(LayoutDrawing.escaped(string))</text>"##
+    /// A label; with `halo`, outlined in the plate's color so the turning pillars under it don't hide it.
+    static func text(_ string: String, at p: PlanePoint, size: Double, color: String, halo: Bool = false) -> String {
+        let outline = halo ? ##" stroke="#f4ecd8" stroke-width="0.7" paint-order="stroke""## : ""
+        return ##"<text x="\##(f(p.x))" y="\##(f(-p.y))" font-family="Helvetica, Arial, sans-serif" font-size="\##(f(size))" fill="\##(color)"\##(outline)>\##(LayoutDrawing.escaped(string))</text>"##
     }
 
     static func f(_ value: Double) -> String { LayoutDrawing.f(value) }
