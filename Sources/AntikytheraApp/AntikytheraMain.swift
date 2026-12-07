@@ -1,7 +1,7 @@
 import Foundation
 import Renderer
 
-/// Entry point: `--render` and `--readout` run without a window and exit; anything else opens
+/// Entry point: `--render`, `--readout` and `--layout` run without a window and exit; anything else opens
 /// the window (`LaunchOptions` lists the options).
 @main
 enum AntikytheraMain {
@@ -17,6 +17,15 @@ enum AntikytheraMain {
         switch options.action {
         case .readout:
             print(Readout.text(at: options.moment))
+        case .layout(let path):
+            let url = URL(fileURLWithPath: path)
+            do {
+                try LayoutDrawing.svg(at: options.moment).write(to: url, atomically: true, encoding: .utf8)
+                print("Wrote the back face's layout to \(url.path)")
+            } catch {
+                FileHandle.standardError.write(Data("Antikythera: \(error)\n".utf8))
+                exit(1)
+            }
         case .render(let path, let width, let height):
             exit(MainActor.assumeIsolated { render(options, to: path, width: width, height: height) })
         case .window:

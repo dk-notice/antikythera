@@ -9,6 +9,8 @@ import Mechanism
 ///         draws one frame without a window and saves it
 ///     Antikythera --readout [--date <date>]
 ///         prints the moment and every dial's reading
+///     Antikythera --layout <file.svg> [--date <date>]
+///         writes a flat drawing of the back face, pointers at the date (`LayoutDrawing`)
 ///
 /// Dates are UT, Julian calendar before 15 October 1582: `-204-05-12`, `2026-12-06T18:30`.
 /// Without `--date`, now.
@@ -17,6 +19,7 @@ struct LaunchOptions: Equatable {
         case window(controlPath: String?)
         case render(path: String, width: Int, height: Int)
         case readout
+        case layout(path: String)
     }
 
     var action = Action.window(controlPath: nil)
@@ -28,6 +31,7 @@ struct LaunchOptions: Equatable {
         usage: Antikythera [--date <date>] [--view front|back] [--control [<socket path>]]
                Antikythera --render <file.png> [--date <date>] [--view front|back] [--size <width>x<height>]
                Antikythera --readout [--date <date>]
+               Antikythera --layout <file.svg> [--date <date>]
         dates are UT, Julian calendar before 1582-10-15: -204-05-12, 2026-12-06T18:30
         """
 
@@ -37,6 +41,7 @@ struct LaunchOptions: Equatable {
         var render: String?
         var size = AntikytheraApp.defaultSize
         var readout = false
+        var layout: String?
         var control: String??
         var rest = arguments[...]
         while let argument = rest.popFirst() {
@@ -48,6 +53,11 @@ struct LaunchOptions: Equatable {
                 render = path
             case "--readout":
                 readout = true
+            case "--layout":
+                guard let path = rest.popFirst(), !path.hasPrefix("--") else {
+                    return .failure(CommandError("--layout needs a file name"))
+                }
+                layout = path
             case "--control":
                 if let path = rest.first, !path.hasPrefix("--") {
                     rest.removeFirst()
@@ -83,14 +93,19 @@ struct LaunchOptions: Equatable {
         if readout && arguments.contains("--view") {
             return .failure(CommandError("--readout has no view"))
         }
-        let actions = [render != nil, readout, control != nil].filter { $0 }.count
+        if layout != nil && arguments.contains("--view") {
+            return .failure(CommandError("--layout draws the back face only (the front is step 3b)"))
+        }
+        let actions = [render != nil, readout, layout != nil, control != nil].filter { $0 }.count
         guard actions <= 1 else {
-            return .failure(CommandError("--render, --readout and --control can't be combined"))
+            return .failure(CommandError("--render, --readout, --layout and --control can't be combined"))
         }
         if let render {
             options.action = .render(path: render, width: size.width, height: size.height)
         } else if readout {
             options.action = .readout
+        } else if let layout {
+            options.action = .layout(path: layout)
         } else {
             options.action = .window(controlPath: control.map { $0 ?? ControlChannel.defaultPath })
         }
