@@ -17,6 +17,17 @@ public enum GearShape {
         Extrusion.mesh(of: outline(for: gear, spokes: spokes), thickness: gear.thickness)
     }
 
+    /// A solid gear with a straight radial slot cut through it, along +y (tooth 0's direction,
+    /// 12 o'clock unturned), from `slot.lowerBound` to `slot.upperBound` out from the axis and
+    /// `width` wide: k2, whose slot takes the pin on k1 (step 4b).
+    public static func mesh(for gear: GearSpec, slot: ClosedRange<Double>, width: Double) -> Mesh {
+        let half = width / 2
+        // Clockwise, as a hole runs.
+        let hole: [SIMD2<Double>] = [SIMD2(-half, slot.lowerBound), SIMD2(-half, slot.upperBound),
+                                     SIMD2(half, slot.upperBound), SIMD2(half, slot.lowerBound)]
+        return Extrusion.mesh(of: Outline(outer: teeth(gear), holes: [hole]), thickness: gear.thickness)
+    }
+
     /// Unturned, tooth 0's tip points along +y (12 o'clock seen from the front); spokes and
     /// bearings are where `gear` puts them, sized as `spokes` says.
     public static func outline(for gear: GearSpec, spokes: SpokeLayout?) -> Outline {
@@ -107,7 +118,7 @@ public struct SpokeLayout: Sendable, Equatable {
 
     /// A back gear's spokes, all chosen: no paper counts the back gears' spokes. Gears whose root
     /// circle is 12 mm or more get four, so the gearing behind them shows; smaller ones are solid
-    /// discs (nil). e4 shares its layer with e5 on the same axis, so it is a toothed ring with a
+    /// discs (nil), and so are k1 and k2. e4 shares its layer with e5 on the same axis, so it is a toothed ring with a
     /// 4 mm rim, held to e3 (by fittings not drawn), leaving room for k1 and k2 inside it (step 4b).
     public static func back(for gear: GearSpec) -> SpokeLayout? {
         if gear.label == "e4" {
@@ -115,6 +126,9 @@ public struct SpokeLayout: Sendable, Equatable {
                                bearingDiameter: 0, count: 0)  // chosen (step 4a)
         }
         guard gear.rootRadius >= 12 else { return nil }  // chosen (step 4a)
+        // k1 carries the pin and k2 the slot, both within 11 mm of their axes, where spokes'
+        // openings would be: solid discs (step 4b).
+        if gear.label == "k1" || gear.label == "k2" { return nil }  // chosen (step 4b)
         let r = gear.rootRadius
         return SpokeLayout(rimInnerRadius: r - max(1.5, 0.1 * r), spokeWidth: max(1.5, 0.12 * r),
                            hubRadius: max(2.5, 0.15 * r), bearingDiameter: 0, count: 4)  // chosen (step 4a)

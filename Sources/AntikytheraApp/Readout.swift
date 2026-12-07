@@ -21,12 +21,19 @@ enum Readout {
             moon longitude: \(angle(moon.longitude))° (mean \(decimal(moon.meanLongitude, places: 4))°, pin-and-slot \(signed(moon.anomalyCorrection))°)
             moon phase: \(angle(moon.phase))° (\(moon.phaseName))
             lunar anomaly: \(turns(moon.anomalyTurns)) of a turn since apogee
+            moon train: \(moonTrain(at: moment)) clockwise from the front
             metonic: year \(month.year), month \(month); \(cell(dials.metonicCell, of: 235))
             saros: \(cell(dials.sarosCell, of: 223))
             callippic: period \(dials.callippicPeriod) of 4 (19 years each); \(turns(dials.callippicTurns)) of a turn from straight down (hypothetical)
             games: year \(dials.gamesYear), \(dials.gamesFestivals.joined(separator: " and ")); \(turns(dials.olympiadTurns)) of a turn from straight down
             exeligmos: sector \(dials.exeligmosSector) of 3, add \(dials.exeligmosHours) hours; \(turns(dials.exeligmosTurns)) of a turn from zero
             """
+    }
+
+    /// Each gear of the Moon's uneven train at its angle: "k1 12.3456°, k2 …, b3 …" (`LunarTable`).
+    static func moonTrain(at moment: Moment) -> String {
+        LunarTable.gears.map { "\($0) \(angle(BackGearAngles.angle(of: $0, at: moment) * 180 / .pi))°" }
+            .joined(separator: ", ")
     }
 
     /// Degrees to 4 places, cut like the dials so 359.99999° never reads 360.0000°.

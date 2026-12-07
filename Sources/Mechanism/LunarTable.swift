@@ -41,8 +41,8 @@ public enum LunarTable {
         let pin = PinAndSlot.pinDistance.doubleValue, offset = PinAndSlot.axisOffset.doubleValue
         return (pin - offset - pinRadius - 0.3)...(pin + offset + pinRadius + 0.3)  // ends chosen (step 4b)
     }()
-    /// The slot's width: the pin's, plus 0.1 mm either side.
-    public static let slotWidth = 2 * pinRadius + 0.2  // chosen: not published (step 4b)
+    /// The slot's width: the pin's, plus 0.3 mm either side, so the pin can be seen in it.
+    public static let slotWidth = 2 * pinRadius + 0.6  // chosen: not published (step 4b)
 
     // MARK: Where k1 and k2 are
 

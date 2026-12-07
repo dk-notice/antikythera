@@ -18,6 +18,9 @@ import Mechanism
         #expect(line("saros", in: text) == "saros: cell 1 of 223, 0.4473 through")
         #expect(line("moon longitude", in: text) == "moon longitude: 226.5300° (mean 226.5300°, pin-and-slot +0.0000°)")
         #expect(line("moon phase", in: text) == "moon phase: 180.0000° (full)")
+        // e1 is fixed to its arbor at 0 at the epoch (`LunarTable`).
+        let train = try #require(line("moon train", in: text))
+        #expect(train.hasPrefix("moon train: k1 ") && train.contains(", e1 0.0000°, b3 ") && train.hasSuffix("° clockwise from the front"))
     }
 
     /// Three quarters of an hour into Metonic year 1, every back dial reads its first division by
