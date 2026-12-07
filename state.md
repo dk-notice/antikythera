@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-06 (step 5c done: glyph marks and the pointer reset; step 6, front Sun and Moon, is next)
+Updated: 2026-12-06 (step 6a done: the Sun, the calendar ring and the Moon phase setting, as numbers; step 6b, the front drawn, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,27 +21,35 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–5c are done;
-  step 6 (front: Sun and Moon) is next: start it with `/next-step`.
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–6a are done;
+  step 6b (the front drawn: zodiac and calendar rings with their marks and holes, the Date, true
+  Sun and Moon pointers, the phase sphere) is next: start it with `/next-step`. Its proposal must
+  settle the owner's 354-hole question (`docs/plan.md`, step 6b).
 - What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
   round on e3 with the pin in k2's slot, in a window, from `--render` and over the control channel; the back
   plate with the spirals' slot, engraved scales and small dials, the eclipse glyphs engraved as
   Greek letters, and the five back pointers, the spiral followers reset automatically or by hand
   (`--pointer-reset`, `reset`); the plates shown or hidden (`--plates`, `plates`,
   View → Plates), the back one shown by default; in `--readout`, every back
-  arbor's exact turns, every back dial by name, the Saros cell's eclipse glyph and the next, and the Moon's
-  longitude and phase; every glyph with its dates (`--glyphs`); both faces'
+  arbor's exact turns, every back dial by name, the Saros cell's eclipse glyph and the next, the Moon's
+  longitude and phase (2021 differential or Carman & Di Cocco, `--moon-phase`), the mean and true
+  Sun, and the Egyptian date on the calendar ring with its leap step (`--leap-step`, `step-ring`);
+  the Sun and Moon tested two-sided against JPL Horizons (`SkyTests`, data from
+  `scripts/fetch-sky.py`); every glyph with its dates (`--glyphs`); both faces'
   layouts as SVG drawings (`--layout`). Lepine (`dk-notice/lepine`, beside this project) is still
   the source for anything more of its renderer (ray tracing in Part 2); Foldscape
   (`dk-notice/foldscape`) is the model for video export (`MovieWriter.swift`, its
   `docs/features/timeline-and-video.md`).
-- The reconstruction options value exists (`ReconstructionOptions`, passed to `BackDials` with
-  the moment; the window holds it in `Viewer.options`): step 6's leap-year step and Moon phase
-  gearing, and step 7's Dragon Hand and planet calibration, join it as fields. Engraved letters
-  (`LetteringShape`, from `Lettering`) are ready for the calendar ring's and zodiac's marks.
-- For steps 6 and 7: the front rings, zodiac and pillars are in `FrontLayout`; the calendar
-  ring's rotation, the hole count, and the Sun, Moon and planet pointers are still to do. Check
-  the Front Cover's Mercury relation first (`docs/plan.md`, step 7).
+- The reconstruction options value (`ReconstructionOptions`, passed into Mechanism with the moment;
+  the window holds it in `Viewer.options`) has the pointer reset, the leap step and the Moon phase
+  gearing; step 7's Dragon Hand and planet calibration join it as fields. `--leap-step` and
+  `--moon-phase` are refused by `--render` until 6b draws what they change: widen that check then.
+- For step 6b: the ring's place is `CalendarRing.start` (day marks clockwise from 12), the true
+  Sun's `Sun.longitude`, the phase `Moon.phase`; the rings' radii are in `FrontLayout`; engraved
+  letters (`LetteringShape`, from `Lettering`) are ready for the ring's and zodiac's marks. The
+  true Sun's gears (fixed 56, idler 52, pin gear 56 on the Circular Plate) have tooth counts in
+  `Sun` but no `GearSpec` or positions yet.
+- For step 7: check the Front Cover's Mercury relation first (`docs/plan.md`, step 7).
 - Every paper the plan uses is in `reference/papers/` (`ASSETS.md`); none is still wanted.
   The brief in `docs/research.md` was written before the papers were in hand: check each number
   against its paper when it is first used. F2008-SI's PDF has no text layer (`pdftotext` gives
@@ -107,6 +115,9 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
+- Agreed with the step-6 proposal (owner, 2026-12-06): step 6 split into 6a (numbers) and 6b (the
+  front drawn); the true Sun's pin offset from Hipparchos' solar theory (1/24, apogee 65.5°
+  [Almagest III.4]), labelled hypothetical; the 354-hole question raised in 6b's proposal.
 - Agreed with the step-5c proposal (owner, 2026-12-06): glyphs marked as their Greek letters;
   the moment of the last reset kept in the options value; a pointer stopped by the manual reset
   stops while the rest of the gearing runs on.
@@ -164,8 +175,13 @@ Only what a step in any area must respect, one line each, with who decided and w
   are in `BackDialLayout` (`BackScaleTests`, `GlyphMarkTests`); the 3D plate and the `--layout`
   drawing both draw them from there.
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
-  (`PointerResetTests` for the pointer reset); a stopped spiral pointer reads exactly 0 or its
-  cell count.
+  (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`); a stopped spiral pointer reads
+  exactly 0 or its cell count.
+- The true Sun comes only from `Sun` (the mean Sun through Hipparchos' eccentre), the Egyptian
+  date only from `CalendarRing` (one hole every 1461 days, never more than half a day off with
+  the automatic step). A change to either, or to the Moon, must keep `SkyTests` passing: they
+  fail if the model gets more accurate as well as less. JPL's data is committed in
+  `Tests/MechanismTests/Data/` and refetched only with `scripts/fetch-sky.py`.
 - Arbor positions, gear layers and the back plate are in `BackLayout`, dial shapes and pointer
   directions in `BackDialLayout`; a moved axis or resized gear must keep `BackLayoutTests`
   passing (meshing distances, no collisions, everything on the plate).
@@ -185,11 +201,13 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 
 ## Known limits
 
-- In 3D: b1, every back gear and the back dials; no front gearing (6, 7); no inscriptions beyond
-  the glyphs' letters (Part 2); the front plates are plain slabs. The pin and slot are faint at the window's normal size. The window's date changes only through the control channel
-  until step 8.
-- The Moon and dials are checked against the sky only roughly (one-off, against Meeus): JPL in
-  step 6.
+- In 3D: b1, every back gear and the back dials; nothing of the front dial yet (6b, 7); no
+  inscriptions beyond the glyphs' letters (Part 2); the front plates are plain slabs. The pin and
+  slot are faint at the window's normal size. The window's date changes only through the control
+  channel until step 8, and the settings switch only by command line or control channel until
+  step 8's Settings panel.
+- The Egyptian day is counted from midnight UT, not dawn at Alexandria
+  ([sun-and-calendar.md](docs/features/sun-and-calendar.md)).
 
 ## Workflow changes to upstream
 

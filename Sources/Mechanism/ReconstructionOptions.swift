@@ -1,6 +1,6 @@
 /// Every choice of reconstruction a user can switch, as one value passed into Mechanism with the
 /// moment; Mechanism never reads a setting any other way (CLAUDE.md, "Reconstruction options are
-/// data"). Later steps add their fields here (leap-year step, Moon phase gearing, Dragon Hand, …).
+/// data"). Later steps add their fields here (Dragon Hand, planet calibration, …).
 public struct ReconstructionOptions: Sendable, Equatable {
     /// How the spiral pointers get back from the outer end of their slot to the inner end.
     public enum PointerReset: Sendable, Equatable {
@@ -15,8 +15,42 @@ public struct ReconstructionOptions: Sendable, Equatable {
 
     public var pointerReset: PointerReset
 
-    public init(pointerReset: PointerReset = .automatic) {
+    /// How the calendar ring gets its extra day every fourth year (`CalendarRing`).
+    public enum LeapStep: Sendable, Equatable {
+        /// The ring steps back one hole by itself when each step falls due (the default).
+        case automatic
+        /// As on the original: someone lifts the ring and moves it back a hole. `lastStep` is the
+        /// moment the ring was last set right: it stays where it was then, so the Date pointer
+        /// falls behind the Egyptian date by a day for every step since (`CalendarRing.stepsDue`).
+        case manual(lastStep: Moment)
+    }
+
+    public var leapStep: LeapStep
+
+    /// What turns the Moon's phase sphere (`Moon.phase`).
+    public enum MoonPhase: Sendable, Equatable {
+        /// The 2021 model: a two-gear differential takes the mean Sun from the Moon, so the sphere
+        /// turns with the elongation [F2021-SI §6.2.4] (the default).
+        case differential
+        /// Carman & Di Cocco's pin-and-slot between the differential and the sphere [CDC2016 §3]:
+        /// the sphere shows the half moon where Aristarchus put it, before first quarter and after
+        /// last quarter, by an amount set by how many times farther the Sun is than the Moon
+        /// (`sunDistanceInMoonDistances`; Aristarchus: 19).
+        case carmanDiCocco(sunDistanceInMoonDistances: Fraction)
+    }
+
+    public var moonPhase: MoonPhase
+
+    /// Aristarchus's Earth–Sun distance in Earth–Moon distances: 19, the middle of his bounds 18
+    /// to 20, which follow from his half moon 3° short of quadrature [CDC2016 §3] (the default
+    /// agreed with the owner, 2026-12-06).
+    public static let aristarchusDistanceRatio = Fraction(19)  // [CDC2016 §3]
+
+    public init(pointerReset: PointerReset = .automatic, leapStep: LeapStep = .automatic,
+                moonPhase: MoonPhase = .differential) {
         self.pointerReset = pointerReset
+        self.leapStep = leapStep
+        self.moonPhase = moonPhase
     }
 
     /// Every option at its default.

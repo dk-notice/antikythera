@@ -38,7 +38,8 @@ papers behind them), see [research.md](research.md).
   the inner end when a cycle ends. Automatic (the default) jumps it back by itself; manual stops
   it at the end until a reset, as the original needed.
 - **Reconstruction options:** every choice of reconstruction a user can switch, as one value
-  (`ReconstructionOptions`) passed into Mechanism with the moment. So far: the pointer reset.
+  (`ReconstructionOptions`) passed into Mechanism with the moment. So far: the pointer reset, the
+  calendar ring's leap step and the Moon phase gearing.
 - **Saros:** 223 months, after which eclipses repeat; the lower back spiral (4 turns, 223 cells).
 - **Eclipse glyph:** a small inscription in a Saros cell: Σ if a lunar eclipse is possible at that
   month's full moon, Η if a solar one is possible at its new moon, and an index letter (Α1 … Ω2, then 2, 3, 4)
@@ -54,8 +55,18 @@ papers behind them), see [research.md](research.md).
   slot, so k2 runs alternately ahead of and behind k1, by up to about 6.5°.
 - **Mean / true:** a mean position moves evenly (the Moon's from the gear ratio alone); the true
   one adds the anomaly. The mechanism's Sun on the back dials and in the phase is the mean Sun.
-- **Phase:** the Moon's longitude minus the Sun's: 0° new, 180° full; a half-silver sphere on the
-  front shows it.
+- **True Sun, eccentre:** the Sun with its uneven speed through the year (slowest at its apogee),
+  shown on its own ring by a pin on a gear that keeps its orientation, tracked by a follower on
+  the central axis (hypothetical). This copies Hipparchos' eccentre: the Sun moving evenly on a
+  circle whose center is off the Earth by 1/24 of its radius.
+- **Phase, elongation:** the elongation is the Moon's longitude minus the mean Sun's; the phase is
+  what the half-silver sphere on the front shows, 0° new, 180° full. In the 2021 model they are
+  equal; Carman & Di Cocco's setting shows the half moon a few degrees before first quarter and after
+  last quarter, as Aristarchus held.
+- **Egyptian calendar, calendar ring:** the Egyptian civil year of twelve 30-day months and five
+  added (epagomenal) days, 365 days with no leap day. It is engraved on a movable ring outside the
+  zodiac, set by a peg in one of 365 holes, and moved back a hole every fourth year (the **leap
+  step**) so the Date pointer keeps reading the right day.
 - **Faithful / re-anchored:** faithful runs the gears on from the epoch, keeping the real
   machine's drift; re-anchored resets the dials to look right on a chosen date.
 - **Julian day:** days since noon UT on 1 January 4713 BC (Julian calendar), the astronomers'

@@ -49,6 +49,29 @@ import Mechanism
         }
     }
 
+    /// The leap step and the Moon phase setting reach the options value, for the window and
+    /// `--readout` only: no picture shows them before step 6b.
+    @Test func leapStepAndMoonPhaseTakeTheirSettings() throws {
+        let date = try #require(CalendarDate("-185-09-01"))
+        let manual = try #require(parse("--readout --date -185-09-01 --leap-step manual"))
+        #expect(manual.reconstruction(at: date.moment).leapStep == .manual(lastStep: date.moment))
+        let earlier = try #require(parse("--leap-step manual --last-leap-step -204-08-25T12:00"))
+        #expect(earlier.reconstruction(at: date.moment).leapStep
+                == .manual(lastStep: try #require(CalendarDate("-204-08-25T12:00")).moment))
+        #expect(try #require(parse("--readout --moon-phase carman-di-cocco")).reconstruction(at: date.moment).moonPhase
+                == .carmanDiCocco(sunDistanceInMoonDistances: Fraction(19)))
+        #expect(try #require(parse("--readout --moon-phase carman-di-cocco --sun-distance 9")).reconstruction(at: date.moment).moonPhase
+                == .carmanDiCocco(sunDistanceInMoonDistances: Fraction(9)))
+        #expect(parse("--moon-phase differential --leap-step auto")?.reconstruction(at: date.moment) == .standard)
+        for refused in ["--leap-step sometimes", "--last-leap-step -204-08-25", "--leap-step auto --last-leap-step -204-08-25",
+                        "--render x.png --leap-step manual", "--render x.png --moon-phase carman-di-cocco",
+                        "--glyphs --leap-step manual", "--layout x.svg --moon-phase differential",
+                        "--moon-phase wright", "--sun-distance 19", "--moon-phase differential --sun-distance 19",
+                        "--moon-phase carman-di-cocco --sun-distance 1", "--moon-phase carman-di-cocco --sun-distance 18.5"] {
+            #expect(parse(refused) == nil, "\(refused)")
+        }
+    }
+
     @Test func glyphsTakesADate() throws {
         let options = try #require(parse("--glyphs --date -194-05-21"))
         #expect(options.action == .glyphs)

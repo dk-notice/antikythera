@@ -121,6 +121,36 @@ import Renderer
         #expect(try await Self.send("pointer-reset sometimes", to: path).hasPrefix("error"))
     }
 
+    /// The leap step's switch and the ring's step, and the Moon phase setting, through the
+    /// channel: each reaches the window's options and its readout.
+    @Test func leapStepStepRingAndMoonPhaseCommands() async throws {
+        let renderer = try FrameRenderer()
+        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+                            moment: Epoch.moment, view: .front)
+        let path = "/tmp/antikythera-test-leap-\(getpid()).sock"
+        let channel = try ControlChannel(path: path) { line in await viewer.respond(to: line) }
+        defer { channel.close() }
+
+        #expect(try await Self.send("step-ring", to: path) == "leap step is automatic: the ring steps by itself\n")
+        #expect(try await Self.send("leap-step manual", to: path)
+                == "leap-step manual, last set -0204-05-12 13:21:00 UT\n")
+        _ = try await Self.send("date -194-09-01", to: path)
+        #expect(viewer.calendarRing.stepsDue == 2)
+        #expect(try await Self.send("readout", to: path).contains("ring 2 days behind, step needed"))
+        #expect(try await Self.send("step-ring", to: path) == "calendar ring set right at -0194-09-01 00:00:00 UT\n")
+        #expect(viewer.calendarRing == CalendarRing(at: viewer.moment))
+        #expect(try await Self.send("leap-step auto", to: path) == "leap-step automatic\n")
+
+        #expect(try await Self.send("moon-phase carman-di-cocco 12", to: path)
+                == "moon-phase Carman & Di Cocco pin-and-slot, Sun 12 Moon distances away (hypothetical)\n")
+        #expect(viewer.options.moonPhase == .carmanDiCocco(sunDistanceInMoonDistances: Fraction(12)))
+        #expect(try await Self.send("moon-phase differential", to: path) == "moon-phase 2021 differential\n")
+        for refused in ["leap-step sometimes", "step-ring now", "moon-phase", "moon-phase carman-di-cocco 1",
+                        "moon-phase differential 19", "moon-phase wright"] {
+            #expect(try await Self.send(refused, to: path).hasPrefix("error"), "\(refused)")
+        }
+    }
+
     @Test func refusesWhatItCantRunAndKeepsListening() async throws {
         let renderer = try FrameRenderer()
         let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),

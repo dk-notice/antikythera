@@ -34,6 +34,9 @@ final class Viewer {
     /// The dials' readings now, with the options shown.
     var dials: BackDials { BackDials(at: moment, options: options) }
 
+    /// The calendar ring now, with the options shown.
+    var calendarRing: CalendarRing { CalendarRing(at: moment, options: options) }
+
     /// The scene as the window draws it now.
     func currentScene() -> RenderScene {
         scene.scene(at: moment, camera: camera.camera, plates: plates, options: options)
@@ -76,6 +79,23 @@ final class Viewer {
             }
             options.pointerReset = .manual(lastReset: moment)
             return "reset spiral pointers at \(CalendarDate(moment)) UT"
+        case .leapStep(let manual):
+            // As the pointer reset: switching to manual counts as setting the ring right now.
+            switch (manual, options.leapStep) {
+            case (false, _): options.leapStep = .automatic
+            case (true, .automatic): options.leapStep = .manual(lastStep: moment)
+            case (true, .manual): break
+            }
+            return "leap-step \(Readout.leapStep(options.leapStep))"
+        case .stepRing:
+            guard case .manual = options.leapStep else {
+                return "leap step is automatic: the ring steps by itself"
+            }
+            options.leapStep = .manual(lastStep: moment)
+            return "calendar ring set right at \(CalendarDate(moment)) UT"
+        case .moonPhase(let phase):
+            options.moonPhase = phase
+            return "moon-phase \(Readout.moonPhase(phase))"
         }
     }
 }

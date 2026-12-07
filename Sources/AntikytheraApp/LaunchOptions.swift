@@ -3,11 +3,11 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--view front|back] [--plates <list>] [<reset>] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--control [<socket path>]]
 ///         opens the window; --control also listens for commands (`ControlChannel`)
 ///     Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates <list>] [<reset>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
-///     Antikythera --readout [--date <date>] [<reset>]
+///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>]
 ///         prints the moment and every dial's reading
 ///     Antikythera --glyphs [--date <date>]
 ///         lists every eclipse glyph on the Saros dial, with the dates it predicts in the Saros
@@ -19,6 +19,13 @@ import Mechanism
 /// `<reset>` is `--pointer-reset auto|manual` (the window, `--render` and `--readout`): how the spiral pointers
 /// get back to the inner end of their slot. Manual counts as freshly reset at `--date`, unless
 /// `--last-reset <date>` names when it was last done.
+///
+/// `<leap step>` is `--leap-step auto|manual` (the window and `--readout`): how the calendar ring
+/// gets its extra day every fourth year. Manual counts as set right at `--date`, unless
+/// `--last-leap-step <date>` names when it last was. `<moon phase>` is `--moon-phase
+/// differential|carman-di-cocco` (the window and `--readout`), with `--sun-distance <n>` for
+/// Carman & Di Cocco: the Sun's distance in the Moon's, a whole number from 2 to 1000 (19, as
+/// Aristarchus, if not given). Neither is drawn until step 6b, so `--render` refuses them.
 ///
 /// `--plates` lists the plates to draw, `front,back`, `front`, `back` or `none` (the default:
 /// `Plate.shownByDefault`).
@@ -42,14 +49,20 @@ struct LaunchOptions: Equatable {
     var manualPointerReset = false
     /// Nil: at the moment shown.
     var lastReset: CalendarDate?
+    var manualLeapStep = false
+    /// Nil: at the moment shown.
+    var lastLeapStep: CalendarDate?
+    var moonPhase = ReconstructionOptions.MoonPhase.differential
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [--control [<socket path>]]
+        usage: Antikythera [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [<leap step>] [<moon phase>] [--control [<socket path>]]
                Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [--size <width>x<height>]
-               Antikythera --readout [--date <date>] [<reset>]
+               Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
         <reset> is --pointer-reset auto|manual [--last-reset <date>]
+        <leap step> is --leap-step auto|manual [--last-leap-step <date>]
+        <moon phase> is --moon-phase differential|carman-di-cocco [--sun-distance <2...1000>]
         dates are UT, Julian calendar before 1582-10-15: -204-05-12, 2026-12-06T18:30
         """
 
@@ -63,6 +76,7 @@ struct LaunchOptions: Equatable {
         var layout: String?
         var face = OrbitCamera.View.back
         var control: String??
+        var givenSunDistance: Fraction?
         var rest = arguments[...]
         while let argument = rest.popFirst() {
             switch argument {
@@ -117,6 +131,26 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--last-reset needs a date such as -204-05-12 or 2026-12-06T18:30"))
                 }
                 options.lastReset = date
+            case "--leap-step":
+                guard let text = rest.popFirst(), let manual = pointerReset(text) else {
+                    return .failure(CommandError("--leap-step needs auto or manual"))
+                }
+                options.manualLeapStep = manual
+            case "--last-leap-step":
+                guard let text = rest.popFirst(), let date = CalendarDate(text) else {
+                    return .failure(CommandError("--last-leap-step needs a date such as -204-05-12 or 2026-12-06T18:30"))
+                }
+                options.lastLeapStep = date
+            case "--moon-phase":
+                guard let text = rest.popFirst(), let phase = moonPhase(text, sunDistance: nil) else {
+                    return .failure(CommandError("--moon-phase needs differential or carman-di-cocco"))
+                }
+                options.moonPhase = phase
+            case "--sun-distance":
+                guard let text = rest.popFirst(), let distance = sunDistance(text) else {
+                    return .failure(CommandError("--sun-distance needs a whole number from 2 to 1000"))
+                }
+                givenSunDistance = distance
             case "--size":
                 let parts = rest.popFirst()?.split(separator: "x") ?? []
                 guard parts.count == 2, let w = Int(parts[0]), let h = Int(parts[1]),
@@ -143,6 +177,19 @@ struct LaunchOptions: Equatable {
         }
         if (glyphs || layout != nil) && arguments.contains("--pointer-reset") {
             return .failure(CommandError("--pointer-reset is for the window, --render and --readout"))
+        }
+        if render != nil || glyphs || layout != nil,
+           let option = ["--leap-step", "--moon-phase"].first(where: arguments.contains) {
+            return .failure(CommandError("\(option) is for the window and --readout (nothing shows it in a picture until step 6b)"))
+        }
+        if options.lastLeapStep != nil && !options.manualLeapStep {
+            return .failure(CommandError("--last-leap-step needs --leap-step manual"))
+        }
+        if let givenSunDistance {
+            guard options.moonPhase != .differential else {
+                return .failure(CommandError("--sun-distance needs --moon-phase carman-di-cocco"))
+            }
+            options.moonPhase = .carmanDiCocco(sunDistanceInMoonDistances: givenSunDistance)
         }
         if options.lastReset != nil && !options.manualPointerReset {
             return .failure(CommandError("--last-reset needs --pointer-reset manual"))
@@ -176,7 +223,28 @@ struct LaunchOptions: Equatable {
     /// The reconstruction options asked for, to show at `moment` (manual counts as reset then
     /// without `--last-reset`).
     func reconstruction(at moment: Moment) -> ReconstructionOptions {
-        ReconstructionOptions(pointerReset: manualPointerReset ? .manual(lastReset: lastReset?.moment ?? moment) : .automatic)
+        ReconstructionOptions(pointerReset: manualPointerReset ? .manual(lastReset: lastReset?.moment ?? moment) : .automatic,
+                              leapStep: manualLeapStep ? .manual(lastStep: lastLeapStep?.moment ?? moment) : .automatic,
+                              moonPhase: moonPhase)
+    }
+
+    /// `differential`, or `carman-di-cocco` with the Sun `sunDistance` Moon distances away
+    /// (Aristarchus's 19 if nil); anything else nil. For `--moon-phase` and the `moon-phase` command.
+    static func moonPhase(_ text: String, sunDistance: Fraction?) -> ReconstructionOptions.MoonPhase? {
+        switch text {
+        case "differential": .differential
+        case "carman-di-cocco":
+            .carmanDiCocco(sunDistanceInMoonDistances: sunDistance ?? ReconstructionOptions.aristarchusDistanceRatio)
+        default: nil
+        }
+    }
+
+    /// A whole number from 2 to 1000, or nil. The Sun must be farther than the Moon for the
+    /// pin-and-slot to work; the ancient ratios run from about 5 (Eratosthenes) to 19
+    /// (Aristarchus) [CDC2016 §3].
+    static func sunDistance(_ text: String) -> Fraction? {
+        guard let value = Int(text), (2...1000).contains(value) else { return nil }
+        return Fraction(value)
     }
 
     /// `auto` → false, `manual` → true, anything else nil; for `--pointer-reset` and the

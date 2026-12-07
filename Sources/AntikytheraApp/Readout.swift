@@ -10,7 +10,9 @@ enum Readout {
         let calendar = date.isJulian ? "Julian" : "Gregorian"
         let degrees = MainDrive.angle(at: moment) * 180 / .pi
         let dials = BackDials(at: moment, options: options)
-        let moon = Moon(at: moment)
+        let moon = Moon(at: moment, options: options)
+        let sun = Sun(at: moment)
+        let ring = CalendarRing(at: moment, options: options)
         let month = dials.metonicMonth
         return """
             date: \(date) UT (\(calendar) calendar, \(date.historicalYear))
@@ -18,8 +20,12 @@ enum Readout {
             b1 turns since epoch: \(String(format: "%.6f", MainDrive.turns(at: moment).doubleValue))
             b1 angle: \(String(format: "%.4f", degrees))° clockwise from the front
             mean sun longitude: \(decimal(dials.meanSunLongitude, places: 4))°
+            true sun longitude: \(angle(sun.longitude))° (mean \(decimal(sun.meanLongitude, places: 4))°, eccentre \(signed(sun.anomalyCorrection))°; hypothetical)
+            egyptian date: \(ring.date) (the Date pointer \(decimal(ring.reading.fractionalPart, places: 4)) through its day mark)\(stepsDue(ring.stepsDue))
+            calendar ring: Thoth 1 at \(decimal(ring.start, places: 4)) day marks clockwise from 12; leap step \(leapStep(options.leapStep))
             moon longitude: \(angle(moon.longitude))° (mean \(decimal(moon.meanLongitude, places: 4))°, pin-and-slot \(signed(moon.anomalyCorrection))°)
-            moon phase: \(angle(moon.phase))° (\(moon.phaseName))
+            moon phase: \(angle(moon.phase))° (\(moon.phaseName))\(moon.phase == moon.elongation ? "" : "; elongation \(angle(moon.elongation))°")
+            moon phase gearing: \(moonPhase(options.moonPhase))
             lunar anomaly: \(turns(moon.anomalyTurns)) of a turn since apogee
             moon train: \(moonTrain(at: moment)) clockwise from the front
             pointer reset: \(pointerReset(options.pointerReset))
@@ -38,6 +44,34 @@ enum Readout {
         switch reset {
         case .automatic: "automatic"
         case .manual(let lastReset): "manual, last reset \(CalendarDate(lastReset)) UT"
+        }
+    }
+
+    /// "automatic", or "manual, last set -0204-05-12 13:21:00 UT".
+    static func leapStep(_ step: ReconstructionOptions.LeapStep) -> String {
+        switch step {
+        case .automatic: "automatic"
+        case .manual(let lastStep): "manual, last set \(CalendarDate(lastStep)) UT"
+        }
+    }
+
+    /// "2021 differential", or "Carman & Di Cocco pin-and-slot, Sun 19 Moon distances away (hypothetical)".
+    static func moonPhase(_ phase: ReconstructionOptions.MoonPhase) -> String {
+        switch phase {
+        case .differential: "2021 differential"
+        case .carmanDiCocco(let ratio): "Carman & Di Cocco pin-and-slot, Sun \(ratio) Moon distances away (hypothetical)"
+        }
+    }
+
+    /// Nothing while the calendar ring is set right; "; ring 2 days behind, step needed" while
+    /// steps are due under the manual leap step, or "ahead" before the moment it was set.
+    static func stepsDue(_ steps: Int) -> String {
+        switch steps {
+        case 0: ""
+        case 1: "; ring 1 day behind, step needed"
+        case -1: "; ring 1 day ahead, set before this date"
+        case let n where n > 1: "; ring \(n) days behind, step needed"
+        default: "; ring \(-steps) days ahead, set before this date"
         }
     }
 
