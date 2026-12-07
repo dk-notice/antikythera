@@ -2,8 +2,8 @@ import AppKit
 import Mechanism
 import SwiftUI
 
-/// The bar along the window's bottom: the face to look at, the date (typed, stepped, or now), and
-/// running on by itself. Every control sends a `ControlCommand` through `Viewer.perform`, as the
+/// The bar along the window's bottom: the face or side to look at, the date (typed, stepped, or
+/// now), the crank, and running on by itself. Every control sends a `ControlCommand` through `Viewer.perform`, as the
 /// control channel does, so what is checked through the channel is what these buttons do.
 struct ControlBar: View {
     let viewer: Viewer
@@ -18,11 +18,15 @@ struct ControlBar: View {
         HStack(spacing: 10) {
             Button("Front") { run(.view(.front)) }
             Button("Back") { run(.view(.back)) }
+            Button("Side") { run(.view(.side)) }
+                .help("Look at the right side, where the crank comes out")
             Divider().frame(height: 18)
             stepButtons(back: true)
             dateField
             stepButtons(back: false)
             Button("Now") { run(.now) }
+            Divider().frame(height: 18)
+            CrankKnob(viewer: viewer) { editing = false }
             Divider().frame(height: 18)
             playButtons
             speedMenu
