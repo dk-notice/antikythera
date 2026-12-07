@@ -131,7 +131,8 @@ clear it, so the default stack is unchanged.
   and the lunar-day pointer against the turned ring reading what `LunarRing` reads.
 - `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands` (`calendar-ring`, the readout,
   manual and `step-ring` with the lunar ring) and `LaunchOptionsTests` (`--calendar-ring`).
-- `ReferenceImageTests/front-lunar-ring`: the front at the quarter-year date with the 354 ring.
+- `ReferenceImageTests/front-lunar-ring`: the front at the quarter-year date with the 354 ring,
+  approved (owner, 2026-12-06).
 - Rendered and looked at: the new moon of 28 May 205 BC, where the pointer has just passed the
   Phamenoth–Pharmouthi line, the Moon pointer is by the Date pointer and the sphere is dark. The
   live window over the control channel: `calendar-ring 354`, `date`, `leap-step manual`,
