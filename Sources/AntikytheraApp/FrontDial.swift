@@ -5,7 +5,8 @@ import simd
 
 /// The front dial in 3D, placed for a moment: the Dial Plate round the dial with the zodiac
 /// engraved on it and the sink's drilled floor, the calendar ring turned in its sink with its peg
-/// in a hole (`plateItems`), and the 2021 ring display with its pointers and spheres (`items`).
+/// in a hole, and the 2021 ring display's discs, so hiding the front plate shows the gearing
+/// (`plateItems`); and the pointers and spheres (`items`).
 /// Where each turns to comes from Mechanism (`FrontDials`); this only draws them.
 ///
 /// Depths, back to front, all chosen (step 6b) but the sink's: the Dial Plate, its front face
@@ -61,9 +62,11 @@ struct FrontDial {
     /// Turning with the calendar ring: the ring, its engraving, its peg (placed at `pegOnRing`).
     private let ring: [Part]
     private let peg: Part
-    /// The display, each turning with its pointer: the Date disc and pointer, the Sun disc, pointer
-    /// and sphere, the Moon pointer, the phase sphere's two halves, and the central arbor.
-    private let dateParts: [Part], sunParts: [Part]
+    /// The display's discs, the Date's and the Sun's, each turning with its pointer.
+    private let dateDisc: Part, sunDisc: Part
+    /// The pointers, each with a riser joining it to its disc for the Date (`riserOut`), the
+    /// golden sphere, the Moon pointer, the phase sphere's two halves, and the central arbor.
+    private let datePointer: Part, dateRiser: Part, sunPointer: Part
     private let sunSphere: Part
     private let moonPointer: Part, arbor: Part
     /// The nested output tubes, drawn as one, from b1 to the Date disc.
@@ -101,16 +104,21 @@ struct FrontDial {
 
         let date = FrontLayout.ring("date"), sun = FrontLayout.ring("sun")
         let edge = FrontDialLayout.displayClearance
-        dateParts = [
-            Part(mesh: try renderer.upload(RingShape.mesh(inner: Self.dateDiscHole, outer: date.outerRadius - edge, thickness: Self.discThickness)),
-                 z: Self.discMiddle("date"), material: .bronze),
-            Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.datePointer)), z: Self.dateMiddle, material: .darkBronze),
-        ]
-        sunParts = [
-            Part(mesh: try renderer.upload(RingShape.mesh(inner: sun.innerRadius, outer: sun.outerRadius, thickness: Self.discThickness)),
-                 z: Self.discMiddle("sun"), material: .paleBronze),
-            Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.sunPointer)), z: Self.sunMiddle, material: .paleBronze),
-        ]
+        dateDisc = Part(mesh: try renderer.upload(RingShape.mesh(inner: Self.dateDiscHole, outer: date.outerRadius - edge,
+                                                                  thickness: Self.discThickness)),
+                        z: Self.discMiddle("date"), material: .bronze)
+        datePointer = Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.datePointer)), z: Self.dateMiddle,
+                           material: .darkBronze)
+        // The Date pointer stands above the whole stack of discs, to clear the planets' (step 7):
+        // a post under its inner end holds it on the Date disc.
+        let riserFrom = Self.discMiddle("date") + Self.discThickness / 2
+        let riserTo = Self.dateMiddle - FrontDialLayout.datePointer.thickness / 2
+        dateRiser = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontDialLayout.datePointer.width / 2, length: riserTo - riserFrom)),
+                         z: (riserFrom + riserTo) / 2, material: .darkBronze)
+        sunDisc = Part(mesh: try renderer.upload(RingShape.mesh(inner: sun.innerRadius, outer: sun.outerRadius, thickness: Self.discThickness)),
+                       z: Self.discMiddle("sun"), material: .paleBronze)
+        sunPointer = Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.sunPointer)), z: Self.sunMiddle,
+                          material: .paleBronze)
         sunSphere = Part(mesh: try renderer.upload(SphereShape.mesh(radius: FrontDialLayout.sunSphereDiameter / 2)),
                          z: Self.sunSphereMiddle, material: .gold)
         moonPointer = Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.moonPointer, hubRadius: FrontDialLayout.moonHubRadius)),
@@ -124,21 +132,28 @@ struct FrontDial {
         halfSphere = try renderer.upload(SphereShape.hemisphere(radius: FrontDialLayout.moonSphereDiameter / 2))
     }
 
-    /// The plate round the dial, the zodiac and the calendar ring: drawn with the front plate.
+    /// The plate round the dial, the zodiac, the calendar ring and the display's discs: drawn with
+    /// the front plate, so hiding it shows the gearing.
     func plateItems(at moment: Moment, options: ReconstructionOptions) -> [DrawItem] {
         let dials = FrontDials(at: moment, options: options)
         var items = plate.map { DrawItem(mesh: $0.mesh, transform: Self.turned(dials: 0, z: $0.z), material: $0.material) }
         items += ring.map { DrawItem(mesh: $0.mesh, transform: Self.turned(dials: dials.calendarRing, z: $0.z), material: $0.material) }
         let pegAt = FrontDialLayout.pegOnRing
         items.append(DrawItem(mesh: peg.mesh, transform: Self.turned(dials: dials.calendarRing, z: peg.z, out: pegAt.y), material: peg.material))
+        items.append(DrawItem(mesh: dateDisc.mesh, transform: Self.turned(dials: dials.datePointer, z: dateDisc.z), material: dateDisc.material))
+        items.append(DrawItem(mesh: sunDisc.mesh, transform: Self.turned(dials: dials.sunPointer, z: sunDisc.z), material: sunDisc.material))
         return items
     }
 
-    /// The ring display, pointers and spheres: drawn with or without the plate, as the back pointers are.
+    /// The pointers and spheres: drawn with or without the plate, as the back pointers are.
     func items(at moment: Moment, options: ReconstructionOptions) -> [DrawItem] {
         let dials = FrontDials(at: moment, options: options)
-        var items = dateParts.map { DrawItem(mesh: $0.mesh, transform: Self.turned(dials: dials.datePointer, z: $0.z), material: $0.material) }
-        items += sunParts.map { DrawItem(mesh: $0.mesh, transform: Self.turned(dials: dials.sunPointer, z: $0.z), material: $0.material) }
+        var items = [
+            DrawItem(mesh: datePointer.mesh, transform: Self.turned(dials: dials.datePointer, z: datePointer.z), material: datePointer.material),
+            DrawItem(mesh: dateRiser.mesh, transform: Self.turned(dials: dials.datePointer, z: dateRiser.z, out: FrontDialLayout.datePointer.from + 0.5),
+                     material: dateRiser.material),
+            DrawItem(mesh: sunPointer.mesh, transform: Self.turned(dials: dials.sunPointer, z: sunPointer.z), material: sunPointer.material),
+        ]
         items.append(DrawItem(mesh: sunSphere.mesh, transform: Self.turned(dials: dials.sunPointer, z: sunSphere.z,
                                                                           out: FrontDialLayout.sunSphereRadiusOut),
                               material: sunSphere.material))

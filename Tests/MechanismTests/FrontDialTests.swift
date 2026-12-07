@@ -72,7 +72,7 @@ import Testing
     /// 365 holes a day mark apart on the circle of holes; at any moment, before and after leap
     /// steps and in manual, the ring's peg sits on one of them, and a step moves it back exactly
     /// one hole.
-    @Test func pegAlwaysSitsInAHole() {
+    @Test func pegAlwaysSitsInAHole() throws {
         let holes = FrontDialLayout.holeDegrees()
         #expect(holes.count == 365)
         for (a, b) in zip(holes, holes.dropFirst()) { #expect(abs(b - a - 360.0 / 365) < 1e-9) }
@@ -84,7 +84,7 @@ import Testing
             #expect(pegHole(Epoch.moment.adding(days: Fraction(days))) != nil, "\(days) days from the epoch")
         }
         let step = CalendarRing.firstStep
-        let before = try! #require(pegHole(step.adding(days: Fraction(-1, 10)))), after = try! #require(pegHole(step.adding(days: Fraction(1, 10))))
+        let before = try #require(pegHole(step.adding(days: Fraction(-1, 10)))), after = try #require(pegHole(step.adding(days: Fraction(1, 10))))
         #expect((before - after + 365) % 365 == 1, "back one hole: anticlockwise")
         let manual = ReconstructionOptions(leapStep: .manual(lastStep: Epoch.moment))
         #expect(pegHole(step.adding(days: Fraction(400)), manual) != nil)
