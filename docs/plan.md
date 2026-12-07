@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–6a done; step 6b is next.
+**Status:** Part 1 (steps 1–9); steps 0–6a done; step 6b is in progress.
 
 ## Finished steps
 
@@ -196,14 +196,27 @@ the setting's angle. Nothing new is drawn.
 
 #### 6b — The front drawn
 
-The zodiac ring and the calendar ring (365 holes, with a 354-hole switch) with their marks, the
-Date pointer, the true Sun's pointer and golden sphere, and the Moon's pointer with its
-half-silver phase sphere, in 3D; `--view front` shows them.
+The zodiac ring (360 degree marks, the twelve sign names) and the calendar ring (365 day marks,
+the Egyptian month names and the added days) engraved in Greek capitals from Fragment C's modern
+readings; the plate's 365 holes with the ring's peg in one, so the ring visibly steps back a hole
+every fourth year; the Date pointer, the true Sun's pointer and golden sphere (hypothetical), and
+the Moon's pointer with its half-silver phase sphere, turned by the phase setting; in 3D, with
+the front plate shown by default. `--render` takes `--leap-step` and `--moon-phase`. The true
+Sun's three gears are drawn in step 7 with the Circular Plate they ride on. Agreed with the
+proposal (owner, 2026-12-06): the 354-hole switch is a sub-step of its own, 6c; the names engraved
+now.
 
-Owner asked (2026-12-06), not yet agreed: the calendar ring's day marks follow the 365/354 hole
-setting. To settle: how 354 day marks are divided into the Egyptian months' names (BTDR2020
-suggests 12 months alternating 30 and 29 days), and what the Date pointer reads on a 354-day
-ring, since it turns once in 365¼ days and no paper gives the rule for turning the ring by hand.
+#### 6c — The 354-day lunar ring
+
+The calendar ring as Budiselic et al. read it [BTDR2020], a switch beside the 2021 ring: 354 holes
+and 354 day marks in twelve months alternating 30 and 29 days, with the Egyptian month names;
+read by BTDR2020's hypothetical lunar-day pointer, geared from b1 (20, 95, 14, 96, 52, 52 teeth) to
+turn once in twelve Metonic months, while the Date pointer then reads only the zodiac. The ring is
+moved back a hole every 76 years (the Callippic correction) and by a month at each intercalation.
+Owner asked (2026-12-06) for the day marks to follow the hole setting; this is that. To settle in
+the proposal: which month the ring shows (the rule for naming lunar months and when a month is
+repeated), when a month begins (mean new moon, or last visibility as the Egyptian lunar month
+did), and automatic and manual setting, as for the 365 ring.
 
 ### 7 — Front: planets
 
