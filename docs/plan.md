@@ -243,7 +243,7 @@ To check first, too (found by the light session of 2026-12-06):
   wide, from Spoke C's raised flat as FJ2012 §2.6 measures it (17.8 mm long, from 38.2 mm out).
   F2021-SI Fig. S12(c) (p.33) measures the same flat 14.2 mm wide and 12.0 mm long, centered
   46.2 mm out, so ending at 52.2 mm. The pillars stand on that rim: settle with the owner which
-  measurement holds before placing them.
+  measurement holds before drawing them in 3D (their places in `FrontLayout` may have to move).
 - **The Moon phase gears.** q1 (20 teeth, surviving [F2021-SI Table S8]) and b0 (20, hypothetical
   [F2021-SI §6.2.4]) are in no step: `Moon` computes the phase without them. Settle with the
   owner whether they are drawn here with the front gearing.

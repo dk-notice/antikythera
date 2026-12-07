@@ -50,9 +50,11 @@ Keeping it short without losing anything:
 - For step 7: the planets' rings go between the Date disc and the Sun's ring and inside it, at
   the depths `FrontDial.displayOrder` already reserves; the true Sun's gears (fixed 56, idler 52,
   pin gear 56) have tooth counts in `Sun` but no `GearSpec` or positions yet.
-- For step 7: check the Front Cover's Mercury relation first (`docs/plan.md`, step 7).
+- For step 7: three things to check first (`docs/plan.md`, step 7): the Front Cover's Mercury
+  relation, b1's rim, and the Moon phase gears q1 and b0. For step 8: the crank's gear a1.
 - Every paper the plan uses is in `reference/papers/` (`ASSETS.md`), except CDC2016 (open access,
-  read online) and the Almagest (cited by book and chapter); none is still wanted.
+  read online) and two books, the Almagest and Meeus's *Astronomical Algorithms* [M1998]; none is
+  still wanted.
   The brief in `docs/research.md` was written before the papers were in hand: check each number
   against its paper when it is first used. F2008-SI's PDF has no text layer (`pdftotext` gives
   nothing): read its pages as images. IAM2016 §1.5 ("The Dimensions of the Antikythera

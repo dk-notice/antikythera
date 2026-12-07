@@ -15,6 +15,7 @@ public-domain photograph of a room, used only to light the parts. Every mesh is 
 |---|---|---|---|---|
 | ["Studio Small 09"](https://polyhaven.com/a/studio_small_09) by Sergej Majboroda, Poly Haven | A 360° HDR photograph of a small photo studio (2048 × 1024 Radiance `.hdr`, 6.3 MB), copied from Lepine | CC0 (public domain) | Yes: `Sources/Renderer/Resources/studio_small_09_2k.hdr`, unchanged | Lighting the parts and the reflections in them (step 1). Never drawn as a background; shows nothing of the mechanism |
 | [NASA Five Millennium Canon](https://eclipse.gsfc.nasa.gov/) of lunar and solar eclipses, by Fred Espenak and Jean Meeus, NASA GSFC [NASA-EC] | Date, time (TD), ΔT and type of every eclipse from 210 to 149 BC (289 rows), fetched by `scripts/fetch-eclipses.py` | NASA content, public domain; credit "Eclipse Predictions by Fred Espenak, NASA's GSFC" | Yes: `Tests/MechanismTests/Data/nasa-eclipses.csv` | Testing the eclipse glyphs against the real eclipses (step 5a) |
+| [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), DE441 ephemeris, NASA/JPL [JPL] | The Sun's and the Moon's apparent geocentric ecliptic longitude every 2 days at 12:00 UT from 205 to 150 BC (10,227 rows), fetched by `scripts/fetch-sky.py` | NASA/JPL content, public | Yes: `Tests/MechanismTests/Data/jpl-sun-moon.csv` | Testing the Sun and Moon against the real sky (step 6a) |
 
 ## Papers kept for reference (not in git)
 

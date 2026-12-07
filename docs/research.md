@@ -65,7 +65,7 @@ A hand-cranked bronze box: a contrate input gear a1 turns the main drive wheel b
 
 ## Surviving gears
 
-All 30 surviving gears, measured on the 2005 X-ray CT. Teeth, pitch radius, thickness and module are the final 2021 values \[F2021-SI Table S8, p.24\]; the last two columns are the 2006 CT best fit and limits, i.e. how sure the count is \[F2006-SN Notes 3, p.13\]. Mean module 0.495; teeth are roughly triangular. Use each gear's own module: b1's is 0.578, not 0.5.
+All 30 surviving gears, measured on the 2005 X-ray CT. Teeth, pitch radius, thickness and module are the final 2021 values \[F2021-SI Table S8, p.23\]; the last two columns are the 2006 CT best fit and limits, i.e. how sure the count is \[F2006-SN Notes 3, p.13\]. Mean module 0.495; teeth are roughly triangular. Use each gear's own module: b1's is 0.578, not 0.5.
 
 | Gear | Teeth | Pitch r (mm) | Thick (mm) | Module | Meshes with | 2006 best fit | 2006 limits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
