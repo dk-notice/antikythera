@@ -30,8 +30,7 @@ Keeping it short without losing anything:
   (`dk-notice/lepine`, beside this project) is still the source for anything more of its renderer
   (ray tracing in Part 2); Foldscape (`dk-notice/foldscape`) is the model for video export
   (`MovieWriter.swift`, its `docs/features/timeline-and-video.md`).
-- The back face's layout drawing is approved (owner, 2026-12-06). The front's
-  (`docs/features/layout-front.svg`) waits for the owner's approval before step 4.
+- Both faces' layout drawings are approved (owner, 2026-12-06), so step 4 can start.
 - b1 now stands at its real angle: turned 16.53° from Fragment A's position at the epoch, so the
   Date pointer along Spoke A reads the mean Sun (`MainDrive.turnsAtEpoch`).
 - For step 4: the gears go on the axes in `BackLayout`; each layer's depth in millimeters, the
@@ -111,6 +110,7 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-3 proposal (owner, 2026-12-06): step 3 split into 3a (back face) and 3b
   (front face); the drawings are SVG files written by the app (`--layout`) from the code's own
   numbers, each number marked measured or chosen.
+- b1's reference pictures re-approved at its real angle (owner, 2026-12-06).
 - Agreed with the step-3b proposal (owner, 2026-12-06): zodiac and calendar radii from CE2019's
   proportions scaled to IAM2016's 81 mm edge; planet rings measured on F2021 Fig. 7; the zodiac's
   place added to the step; b1 set so the Date pointer reads the mean Sun; the new papers

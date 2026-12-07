@@ -273,4 +273,5 @@ exactly, from the same fractions as the back gearing's mean Sun.
 - The Date pointer stands on b1 along Spoke A (chosen: not published); b1's angle follows from it
   so the pointer reads the mean Sun (owner, 2026-12-06).
 - Short pillars under the Strap's corners, the Strap 11° clockwise of Spokes B and D (step 3b).
+- The front face's layout, as drawn here, approved (owner, 2026-12-06).
 - The back face's layout, as drawn here, approved (owner, 2026-12-06).
