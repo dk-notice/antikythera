@@ -36,7 +36,12 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   30 gears of [F2021-SI Table S8]), forced by the evidence (the authors' "forced by the data":
   Metonic, Saros and lunar-anomaly gearing), or hypothetical (planet trains, Dragon Hand,
   Callippic gearing) [F2021-SI p.3]. Shows at a glance how much of the machine is reconstruction
-  (owner's idea, 2026-12-06; Part 2).
+  (owner's idea, 2026-12-06; Part 2). Extended to inscriptions and markings (owner, 2026-12-06:
+  wanted): survivors in one tint, reconstructions in another, hypothetical parts flagged too.
+  Data per item: which Metonic month names survive [J2020 Table 3], the 51 surviving eclipse
+  glyphs and index letters [F2014], Fragment C's zodiac and calendar marks [CE2019; ECT2010],
+  about 80 of the calendar holes [V2025-ZOD], 27 of the 30 surviving gears in Fragment A
+  [F2021-SI p.1–2]. A field of the options value, so the command line and control channel have it.
 - **Fragments in place:** the real fragments' scans (A, B, C, G-1, CC BY 4.0 [NYU-FRAG])
   superimposed on the model where they belong, semi-transparent, aligned to their gears. Needs
   each scan fitted into place; only those four fragments are scanned openly (owner's idea,
@@ -44,7 +49,15 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Used patina:** slight darkening in recesses and wear on edges, as a working instrument would
   have; a material setting on the plain bronze.
 - **The case and the Greek inscriptions:** front and back covers, month names, glyph letters,
-  the Parapegma (Part 2).
+  the Parapegma (Part 2). Modern readings of the inscriptions (mostly IAM2016) are used as facts
+  with credit, like the numbers; their figures are never copied (owner, 2026-12-06).
+- **Lettering: both** (owner, 2026-12-06): a setting switching between Greek capitals as
+  inscribed and English labels and transliterations.
+- **Guide mode** (owner, 2026-12-06: would like): explains what each part does and how to read
+  the machine's output, e.g. click or hover a part for an explanation, or a guided tour of the
+  dials. The owner liked the "guide" part of https://cacm.acm.org/research/the-antikythera-mechanism/
+  (not readable here, HTTP 403: the owner will paste it or describe what they liked). The guide's
+  content is data the window shows, not text in UI code ("every action runs without the window").
 
 ## Video
 

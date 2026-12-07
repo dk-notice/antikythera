@@ -139,6 +139,9 @@ default). `--view front`. Tested against JPL Horizons over 205–150 BC: the
 Sun and Moon fall within the mechanism's known error bands, two-sided; with Carman & Di Cocco, the
 half moon falls before first quarter and after last quarter by the setting's angle.
 
+Owner asked (2026-12-06), not yet agreed: the calendar ring's day marks follow the 365/354 hole
+setting. To settle: how 354 day marks are divided into the Egyptian months' names.
+
 ### 7 — Front: planets
 
 The Strap, the Circular Plate, the pillars and the 2021 trains for Mercury, Venus, Mars, Jupiter
