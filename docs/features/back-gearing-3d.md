@@ -120,7 +120,8 @@ shown unless the list says otherwise.
   is refused. `LaunchOptionsTests/bothPlatesAreShownUnlessListed`, and refusals in
   `refusesWhatItCantDo`.
 - `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, re-approved with the
-  Moon's uneven train, and again in step 5b with the back plate shown (owner, 2026-12-06).
+  Moon's uneven train, again in step 5b with the back plate shown, and in step 6b with the front
+  dial (owner, 2026-12-06).
 - Each driven gear left at angle 0 instead of meshed: 10 pairs crossed, most at every moment; the
   layer gap planted as −0.3 mm: `gearsInDifferentLayersAreApartFrontToBack` failed 61 times
   (one-off, step 4a).
