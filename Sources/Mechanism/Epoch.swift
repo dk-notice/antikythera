@@ -32,6 +32,10 @@ public enum Epoch {
     /// Months from FM1 to the start of Metonic year 1: 135/38.
     public static let monthsToMetonicStart = monthsFromSarosToMetonicStart - sarosCell
 
+    /// The start of Metonic year 1, the calendar epoch: 135/38 of the mechanism's months after FM1,
+    /// about 23 August 205 BC.
+    public static let metonicStart = moment.adding(days: monthsToMetonicStart * MainDrive.daysPerTurn / monthsPerYear)
+
     /// The Metonic pointer at FM1, in cells from the start of cell 1: 135/38 months before
     /// year 1 begins, so near the end of the previous 19-year cycle (in cell 232 of 235).
     public static let metonicCell = (-monthsToMetonicStart).modulo(Fraction(235))

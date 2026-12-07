@@ -75,3 +75,50 @@ import Testing
         #expect(name(-30) == "waning crescent")
     }
 }
+
+/// The Moon phase setting (`ReconstructionOptions.MoonPhase`): the 2021 differential by default,
+/// or Carman & Di Cocco's pin-and-slot [CDC2016 §3].
+@Suite struct MoonPhaseTests {
+    let somewhen = Epoch.moment.adding(days: Fraction(9_876, 7))
+
+    func carmanDiCocco(_ ratio: Int) -> ReconstructionOptions {
+        ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: Fraction(ratio)))
+    }
+
+    /// The differential is the default: the sphere shows the elongation, and the Moon's place
+    /// doesn't depend on the setting.
+    @Test func differentialShowsTheElongation() {
+        #expect(ReconstructionOptions.standard.moonPhase == .differential)
+        let moon = Moon(at: somewhen), other = Moon(at: somewhen, options: carmanDiCocco(19))
+        #expect(moon.phase == moon.elongation)
+        #expect(other.longitude == moon.longitude && other.elongation == moon.elongation)
+    }
+
+    /// With 19:1 the sphere shows the half moon at elongation arccos(1/19), 3.0° before first
+    /// quarter, and again 3.0° after last quarter, as Aristarchus has it [CDC2016 §3]; new and full
+    /// stay where they are.
+    @Test func aristarchusPutsTheHalfMoonThreeDegreesFromQuadrature() {
+        let half = acos(1.0 / 19) * 180 / .pi
+        #expect(abs(90 - half - 3.0) < 0.05)
+        let shift = { (eta: Double) in Moon.phaseShift(elongation: eta, sunDistanceInMoonDistances: Fraction(19)) }
+        #expect(abs(half + shift(half) - 90) < 1e-9)
+        #expect(abs((360 - half) + shift(360 - half) - 270) < 1e-9)
+        #expect(abs(shift(0)) < 1e-12 && abs(shift(180)) < 1e-12)
+    }
+
+    /// A nearer Sun shifts the half moon more: Eudoxus's 9:1 by more than 6° [CDC2016 §3].
+    @Test func aNearerSunShiftsTheHalfMoonMore() {
+        let shift = { (ratio: Int) in Moon.phaseShift(elongation: 90, sunDistanceInMoonDistances: Fraction(ratio)) }
+        #expect(shift(9) > 6 && shift(9) > shift(19))
+    }
+
+    /// The moment the sphere shows the half moon waxing comes earlier than the mean quarter
+    /// would put it: the setting reaches the Moon's own readings.
+    @Test func settingReachesTheMoon() {
+        let moon = Moon(at: somewhen, options: carmanDiCocco(19))
+        let expected = Moon.degrees(moon.elongation + Moon.phaseShift(elongation: moon.elongation,
+                                                                      sunDistanceInMoonDistances: Fraction(19)))
+        #expect(abs(moon.phase - expected) < 1e-9)
+        #expect(moon.elongation == 0 || moon.elongation == 180 || moon.phase != moon.elongation)
+    }
+}

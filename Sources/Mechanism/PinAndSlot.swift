@@ -31,8 +31,14 @@ public enum PinAndSlot {
     /// The gearing after k2 (k2 ~ e6, e1 ~ b3, equal teeth) passes it to the Moon unchanged
     /// [F2006-SN p.22].
     public static func correction(anomalyTurns: Fraction) -> Double {
-        let m = anomalyTurns.fractionalPart.doubleValue * 2 * .pi
-        let e = eccentricity.doubleValue
+        correction(anomaly: anomalyTurns.fractionalPart.doubleValue * 2 * .pi, eccentricity: eccentricity.doubleValue)
+    }
+
+    /// The angle a slot pivoted off-center gets ahead of the pin driving it (negative: behind), in
+    /// radians, when the pin is `anomaly` radians past the point farthest from the slot's pivot and
+    /// the pivot's offset is `eccentricity` times the pin's distance from its own center. The
+    /// same geometry as Hipparchos' eccentre: the true Sun's follower (`Sun`) uses it too.
+    static func correction(anomaly m: Double, eccentricity e: Double) -> Double {
         let slot = atan2(sin(m), cos(m) + e)
         // Bring the difference into −π ..< π: both angles are taken from the same apogee line.
         var difference = slot - m
