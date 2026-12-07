@@ -49,8 +49,8 @@ import Mechanism
         }
     }
 
-    /// The leap step and the Moon phase setting reach the options value, for the window and
-    /// `--readout` only: no picture shows them before step 6b.
+    /// The leap step and the Moon phase setting reach the options value, for the window,
+    /// `--render` (since step 6b draws the ring and the phase sphere) and `--readout`.
     @Test func leapStepAndMoonPhaseTakeTheirSettings() throws {
         let date = try #require(CalendarDate("-185-09-01"))
         let manual = try #require(parse("--readout --date -185-09-01 --leap-step manual"))
@@ -63,8 +63,10 @@ import Mechanism
         #expect(try #require(parse("--readout --moon-phase carman-di-cocco --sun-distance 9")).reconstruction(at: date.moment).moonPhase
                 == .carmanDiCocco(sunDistanceInMoonDistances: Fraction(9)))
         #expect(parse("--moon-phase differential --leap-step auto")?.reconstruction(at: date.moment) == .standard)
+        let render = try #require(parse("--render x.png --date -185-09-01 --leap-step manual --moon-phase carman-di-cocco"))
+        #expect(render.reconstruction(at: date.moment) == ReconstructionOptions(
+            leapStep: .manual(lastStep: date.moment), moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: Fraction(19))))
         for refused in ["--leap-step sometimes", "--last-leap-step -204-08-25", "--leap-step auto --last-leap-step -204-08-25",
-                        "--render x.png --leap-step manual", "--render x.png --moon-phase carman-di-cocco",
                         "--glyphs --leap-step manual", "--layout x.svg --moon-phase differential",
                         "--moon-phase wright", "--sun-distance 19", "--moon-phase differential --sun-distance 19",
                         "--moon-phase carman-di-cocco --sun-distance 1", "--moon-phase carman-di-cocco --sun-distance 18.5"] {
@@ -78,10 +80,9 @@ import Mechanism
         #expect(options.date?.year == -194)
     }
 
-    /// The back plate, which carries the back dials, is drawn unless the list says otherwise; the
-    /// front plate only when listed.
-    @Test func onlyTheBackPlateIsShownUnlessListed() throws {
-        #expect(try #require(parse("--render a.png")).plates == [.back])
+    /// Both plates, which carry the dials, are drawn unless the list says otherwise.
+    @Test func bothPlatesAreShownUnlessListed() throws {
+        #expect(try #require(parse("--render a.png")).plates == [.back, .front])
         #expect(try #require(parse("--render a.png --plates front,back")).plates == [.front, .back])
         #expect(try #require(parse("--plates back")).plates == [.back])
         #expect(try #require(parse("--plates none")).plates == [])

@@ -5,7 +5,7 @@ import Mechanism
 ///
 ///     Antikythera [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--control [<socket path>]]
 ///         opens the window; --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates <list>] [<reset>] [--size <w>x<h>]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
 ///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>]
 ///         prints the moment and every dial's reading
@@ -20,12 +20,12 @@ import Mechanism
 /// get back to the inner end of their slot. Manual counts as freshly reset at `--date`, unless
 /// `--last-reset <date>` names when it was last done.
 ///
-/// `<leap step>` is `--leap-step auto|manual` (the window and `--readout`): how the calendar ring
+/// `<leap step>` is `--leap-step auto|manual` (the window, `--render` and `--readout`): how the calendar ring
 /// gets its extra day every fourth year. Manual counts as set right at `--date`, unless
 /// `--last-leap-step <date>` names when it last was. `<moon phase>` is `--moon-phase
-/// differential|carman-di-cocco` (the window and `--readout`), with `--sun-distance <n>` for
-/// Carman & Di Cocco: the Sun's distance in the Moon's, a whole number from 2 to 1000 (19, as
-/// Aristarchus, if not given). Neither is drawn until step 6b, so `--render` refuses them.
+/// differential|carman-di-cocco` (the window, `--render` and `--readout`), with `--sun-distance <n>`
+/// for Carman & Di Cocco: the Sun's distance in the Moon's, a whole number from 2 to 1000 (19, as
+/// Aristarchus, if not given).
 ///
 /// `--plates` lists the plates to draw, `front,back`, `front`, `back` or `none` (the default:
 /// `Plate.shownByDefault`).
@@ -56,7 +56,7 @@ struct LaunchOptions: Equatable {
 
     static let usage = """
         usage: Antikythera [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [<leap step>] [<moon phase>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [--size <width>x<height>]
+               Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [<leap step>] [<moon phase>] [--size <width>x<height>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
@@ -178,9 +178,8 @@ struct LaunchOptions: Equatable {
         if (glyphs || layout != nil) && arguments.contains("--pointer-reset") {
             return .failure(CommandError("--pointer-reset is for the window, --render and --readout"))
         }
-        if render != nil || glyphs || layout != nil,
-           let option = ["--leap-step", "--moon-phase"].first(where: arguments.contains) {
-            return .failure(CommandError("\(option) is for the window and --readout (nothing shows it in a picture until step 6b)"))
+        if glyphs || layout != nil, let option = ["--leap-step", "--moon-phase"].first(where: arguments.contains) {
+            return .failure(CommandError("\(option) is for the window, --render and --readout"))
         }
         if options.lastLeapStep != nil && !options.manualLeapStep {
             return .failure(CommandError("--last-leap-step needs --leap-step manual"))

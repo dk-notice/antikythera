@@ -46,6 +46,15 @@ public struct Material: Sendable, Equatable {
     /// the plate. Chosen by eye (step 5b).
     public static let engraving = Material(baseColor: linear(fromSRGB: [0.16, 0.10, 0.05]), metallic: 0, roughness: 0.8)
 
+    /// The true Sun's "little golden sphere" [F2021-SI p.5]: polished gold. Chosen by eye (step 6b),
+    /// near Filament's gold, sRGB (1.00, 0.77, 0.34).
+    public static let gold = metal(linear(fromSRGB: [1.0, 0.78, 0.36]), roughness: 0.2)
+
+    /// The Moon's phase sphere is half silvered and half dark [F2021-SI p.8]: polished silver, and
+    /// a dark, matte half. Chosen by eye (step 6b).
+    public static let silver = metal(linear(fromSRGB: [0.96, 0.95, 0.92]), roughness: 0.2)
+    public static let phaseDark = Material(baseColor: linear(fromSRGB: [0.05, 0.05, 0.06]), metallic: 0, roughness: 0.6)
+
     /// What's impossible about this material, empty if nothing. The shader takes every value as
     /// given, so a roughness past 1 would draw something odd without any error;
     /// `FrameRenderer.renderFrame` refuses such a scene.

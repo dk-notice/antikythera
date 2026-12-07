@@ -10,11 +10,12 @@ import simd
 /// lines) are drawn in pale bronze, so they can be told from the surviving ones (CLAUDE.md, "Code style for this project"); the window's label says so.
 ///
 /// b1 and every gear behind it that turns about a fixed axis (`BackGearAngles`), each on its axis
-/// (`BackLayout`) in its layer's plane; a shaft on every back axis; the back plate (shown by default)
-/// and the front plates (only when asked for). The Moon's uneven train (`LunarTable`): k1 and k2 go
+/// (`BackLayout`) in its layer's plane; a shaft on every back axis; the back and front plates
+/// (shown by default), the front one carrying the zodiac and the calendar ring (`FrontDial`). The Moon's uneven train (`LunarTable`): k1 and k2 go
 /// round with the e3/e4 table, so their places are worked out for each moment; the pin on k1 and
 /// the short axles k1 and k2 turn on go round with them. The back dials' pointers
-/// (`BackDialPointers`) are drawn with or without the plate; the engraved scales only with it.
+/// (`BackDialPointers`) and the front's ring display and pointers (`FrontDial`) are drawn with or
+/// without the plates; the engraved scales only with them.
 @MainActor
 final class MechanismScene {
     private struct Part {
@@ -36,6 +37,9 @@ final class MechanismScene {
     /// The back dials' pointers, each with its dial's name, and where its middle sits front to
     /// back; placed for each moment (`BackDialPointers`).
     private let pointers: BackDialPointers
+    /// The front dial: the Dial Plate round it and the calendar ring (with the front plate), and
+    /// the ring display, pointers and spheres (always).
+    private let frontDial: FrontDial
 
     init(renderer: FrameRenderer) throws {
         gears = try BackGearAngles.gears.map { label in
@@ -84,21 +88,19 @@ final class MechanismScene {
         }
         pointers = try BackDialPointers(renderer: renderer)
         let frontZ = Float(FrontLayout.plateMiddle)
-        let frontPlates = try [(FrontLayout.dialPlate, FrontLayout.dialPlateHole),
-                               (FrontLayout.upperParapegmaPlate, nil), (FrontLayout.lowerParapegmaPlate, nil)]
-            .map { rect, hole in
-                (Part(mesh: try renderer.upload(PlateShape.mesh(minX: rect.minX, maxX: rect.maxX, minY: rect.minY,
-                                                                maxY: rect.maxY, thickness: FrontLayout.plateThickness,
-                                                                holeRadius: hole)),
-                      offset: SIMD3(0, 0, frontZ)), Material.bronze)
-            }
+        let parapegmaPlates = try [FrontLayout.upperParapegmaPlate, FrontLayout.lowerParapegmaPlate].map { rect in
+            (Part(mesh: try renderer.upload(PlateShape.mesh(minX: rect.minX, maxX: rect.maxX, minY: rect.minY,
+                                                            maxY: rect.maxY, thickness: FrontLayout.plateThickness)),
+                  offset: SIMD3(0, 0, frontZ)), Material.bronze)
+        }
+        frontDial = try FrontDial(renderer: renderer)
         // The eclipse glyphs, engraved in their Saros cells like the scales (`BackDialLayout.glyphMark`).
         let glyphMarks = Part(mesh: try renderer.upload(LetteringShape.mesh(EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark),
                                                                             depth: BackDialPointers.engravingDepth)),
                               offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
         plates = [.back: [(backPlate, .bronze), (try scales(hypothetical: false), .engraving),
                           (try scales(hypothetical: true), .paleBronze), (glyphMarks, .engraving)],
-                  .front: frontPlates]
+                  .front: parapegmaPlates]
     }
 
     func scene(at moment: Moment, camera: Camera, plates shown: Set<Plate> = Plate.shownByDefault,
@@ -122,6 +124,8 @@ final class MechanismScene {
         }
         items += shafts.map { DrawItem(mesh: $0.mesh, transform: Self.placed($0.offset, turnedBy: 0), material: .bronze) }
         items += pointers.items(at: moment, options: options)
+        items += frontDial.items(at: moment, options: options)
+        if shown.contains(.front) { items += frontDial.plateItems(at: moment, options: options) }
         for plate in Plate.allCases where shown.contains(plate) {
             items += plates[plate, default: []].map {
                 DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: $0.material)
