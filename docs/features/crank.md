@@ -89,6 +89,8 @@ fall before 4713 BC.
   knob's grip turned about a quarter turn clockwise seen from the right, and `readout` said
   `crank turns since epoch: 0.250000`; one read-only window screenshot showed the knob on the bar
   between Now and the run buttons.
+- Used by hand in the window (owner, 2026-12-07): the knob, a drag across its middle, and the
+  Side view all worked well.
 - `ReferenceImageTests`: the four stored frames were drawn again with the crank at the right edge
   (front) or left edge (back), and re-approved (owner, 2026-12-07). Without the crank the new
   frames differed from the old in 30 pixels at the center, within the test's allowance (one-off,
@@ -96,7 +98,6 @@ fall before 4713 BC.
 
 ## Not checked
 
-- How dragging the knob feels, and whether 78.6 days a turn is a comfortable rate: by hand.
 - a1's place along b1's rim against Fragment A's CT, beyond "beside the pillars".
 
 ## Known limits
