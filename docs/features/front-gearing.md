@@ -15,18 +15,19 @@ Between b1 and the Strap, back to front:
 |---|---|---|
 | 1 | fixed 51 (center), Mercury's 72 (Spoke A), Venus's 44 (Spoke C) | 1.3 mm |
 | 2 | the nodes' fixed 49 (center) and 62 (Spoke B) | 1.3 mm |
-| 3 | the mean Sun's bar, from Spoke D's block across the center | 1.5 mm |
+| 3 | the mean Sun's bar, from its hub on the mean Sun's tube out to Spoke D's block | 1.5 mm |
 | 4 | the nodes' 64 (Spoke B) and 48 (center) | 1.3 mm |
 | 5 | Mercury's follower | 0.8 mm |
 | 6 | Mercury's disk, carrying its pin | 1.0 mm |
 | 7 | Mercury's 89, idler 40 and pin gear 20 | 1.3 mm |
 | 8 | Venus's follower | 0.8 mm |
-| 9 | Venus's disk (Fragment D's, 21.5 mm), carrying its pin | 1.0 mm |
+| 9 | Venus's disk (Fragment D's, 21.5 mm radius), carrying its pin | 1.0 mm |
 | 10 | Venus's 34, idler 26 and pin gear r1 (63, Fragment D's) | 1.6 mm |
 | 11 | the D-plate (Fragment D's), under the Strap's D end | 1.0 mm |
 
 The layers fill the 15.0 mm between b1's central disk and the Strap [F2021-SI §6.2.2], with
-0.175 mm between each pair and at the Strap. At the Moon pointer, b0 on the mean Sun's tube turns
+0.175 mm above b1's central disk, between each pair, and under the Strap. F2021-SI counts nine
+layers there; the disks, followers and the D-plate are counted here as layers of their own. At the Moon pointer, b0 on the mean Sun's tube turns
 the crown gear q1 set in the pointer, which turns the phase sphere [F2021-SI §6.2.6; W2006].
 
 ## How to use it
@@ -36,7 +37,7 @@ Hide the front plate to see the gearing (it is drawn whether or not the plates a
 ```
 .build/release/Antikythera --render gearing.png --date -204-05-12T13:21 --view front --plates none --dragon-hand on
 scripts/control.sh plates none           # in a window started with --control
-scripts/control.sh camera 30 -30 240     # a three-quarter view from below
+scripts/control.sh camera 30 -30 240     # a three-quarter view from above
 ```
 
 The Dragon Hand's train (49, 62, 64, 48) and its tube are drawn only with `--dragon-hand on`; b0
@@ -77,7 +78,7 @@ and misses the other planet's gears.
 [F2021-SI §6.2.3]. Each tube starts at its bar, gear or follower and runs forward round the one
 inside it: the Moon's arbor (1.5 mm radius), then 2.1 (fixed tube, then the mean Sun's), 2.7, 3.3
 and 3.9 mm. Mercury's and Venus's tubes are drawn to the Strap; from the Strap to the Date disc the
-outputs are drawn as one 8.8 mm bundle until step 7d. The mean Sun's tube runs on to b0 under the
+outputs are drawn as one bundle of 8.8 mm radius until step 7d. The mean Sun's tube runs on to b0 under the
 Moon pointer, the nodes' to the Dragon Hand.
 
 **b0 and q1.** q1, the 20-tooth crown gear found in Fragment C, sits in the Moon pointer with its
@@ -101,14 +102,15 @@ mean Sun, q1 turns the phase sphere by the Moon's phase.
 
 - `FrontGearingTests`: Mercury's pin gear turns 1513/480 and Venus's 289/462 relative to b1, the
   same as `Planet.Train`; the 48 turns −5/93 a year, the same as `DragonHand`; the fixed gears
-  stand still; at 61 dates from 500 BC to AD 2100, each follower, worked out from where its pin
+  stand still; at 61 dates from 500 BC to about AD 2065, each follower, worked out from where its pin
   is, keeps the same angle to its planet's ring, with either calibration, within 1e-6°; the
   Dragon Hand keeps the same angle to the 48.
 - `FrontGearLayoutTests`: the gears on their published bearings and pin distances; meshing gears
   at least their pitch radii apart and close enough to mesh; the layers inside the 15.0 mm space
   with at least 0.15 mm between them; each pin inside its follower's slot at 401 dates; Venus's
   arbors on the D-plate; at those dates, no gear, arbor, tube, disk, pin, follower, bar, block,
-  D-plate or pillar touching a part it isn't meant to; everything within b1's tip circle.
+  D-plate or pillar touching a part it isn't meant to; every gear, disk, arbor and tube within
+  b1's tip circle at the epoch.
 - `FrontGearMeshTests`: each meshing pair's teeth, at their angles, never cross at 241 moments.
 - `FrontDialStackTests`: b0 clears the lunar-day pointer's and the Dragon Hand's hubs below it
   and stays under the Moon pointer, with every combination of the optional pointers.
@@ -118,7 +120,7 @@ mean Sun, q1 turns the phase sphere by the Moon's phase.
 - 51 ~ 72 with the paper's 0.1 mm clearance failed `FrontGearMeshTests` at 83 of 241 moments,
   which is why it uses the 0.25 mm allowance (one-off, step 7c).
 - Looked at, in the window over the control channel with the plates hidden: from the front, three
-  quarters below and edge on (the stack between b1 and the Strap, the long pillars past it), and
+  quarters above and edge on (the stack between b1 and the Strap, the long pillars past it), and
   close on Mercury's 89 and 40 meshing (one-off, step 7c).
 
 ## Not checked
@@ -127,7 +129,14 @@ mean Sun, q1 turns the phase sphere by the Moon's phase.
   outputs' order [F2021-SI §6.2.3] and the evidence pictures [F2021-SI Fig. S22] constrain it.
 - b0's and q1's teeth against each other: their phases aren't set to mesh.
 
+Pale bronze marks the hypothetical parts: the gears but r1, the arbors, pins, followers, Mercury's
+disk, the bar, b0, the tubes and the Strap. Bronze marks what survives: r1, Venus's disk and the
+D-plate (Fragment D), Spoke D's block, the pillars, and q1 (Fragment C).
+
 ## Known limits
+
+- With Carman & Di Cocco's phase setting b0 and q1 are hidden, and the mean Sun's tube ends under
+  the Moon pointer with nothing on it.
 
 - q1 sits in an opening in the Moon pointer's hub [W2006] that isn't cut, so the crown passes
   through the hub.
@@ -149,7 +158,7 @@ mean Sun, q1 turns the phase sphere by the Moon's phase.
   each follower behind its disk [F2021 Fig. 5c], Mercury's gears turning in the Strap and Venus's
   in the D-plate. No paper gives the order (step 7c).
 - **51 ~ 72 at 0.25 mm beyond the pitch circles,** not the paper's 0.1 mm: with modules 0.53 and
-  0.5 the teeth cross at 0.1. 72's module comes out 0.495 instead of 0.499 (step 7c).
+  0.5 the teeth cross at 0.1. 72's module comes out 0.495 instead of about 0.500 (step 7c).
 - **q1 in the Moon pointer, b0 under it,** as W2006 finds the crown gear in Fragment C, its size
   chosen (2.9 mm pitch radius) to fit under the pointer without lifting the stack; b0 and q1
   hidden with Carman & Di Cocco's phase setting, whose four gears aren't drawn

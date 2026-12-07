@@ -43,7 +43,7 @@ public enum FrontGearing {
     /// 72's pitch radius closes 51 ~ 72 at Spoke A's flat, 31.6 mm out [F2021-SI p.37]. The paper
     /// leaves 0.1 mm between the pitch circles; with the two modules unequal (0.53 and about 0.5)
     /// and teeth a module deep, the teeth then cross (`FrontGearMeshTests`), so the 0.25 mm
-    /// allowance of every other mesh is used: module 0.495 rather than 0.499.
+    /// allowance of every other mesh is used: module 0.495 rather than about 0.500.
     static let mercury72 = GearSpec.hypothetical("mercury 72", 72, pitch: 31.6 - 51 * 0.53 / 2 - BackLayout.meshAllowance)  // [F2021-SI p.37]; allowance chosen (step 7c)
     /// The rest of Mercury's train: module 0.5, the "standard module" [F2021-SI p.37] (chosen).
     static let mercury89 = GearSpec.hypothetical("mercury 89", 89, pitch: 89 * 0.5 / 2)  // chosen: module 0.5 (step 7c)

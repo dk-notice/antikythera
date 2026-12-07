@@ -282,8 +282,8 @@ Venus's (51, 44 + 34 in Spoke C's bearing, 26, 63 on the D-plate, pin and follow
 ring's lunar-day pointer train [BTDR2020 part 2] is not drawn (owner, 2026-12-07): its platform
 sits on Spoke D's block, which the 2021 mean Sun's bar uses, and it needs about three more layers
 in a space the 2021 trains fill. Every gear's angle from its teeth as exact fractions, in
-Mechanism. Tested: teeth never cross, nothing hits a pillar, the Strap or another layer, all
-fits between b1 and the Strap; each follower, worked out from its pin, points where its planet's
+Mechanism. Tested: teeth never cross, no part hits a pillar or another part it shouldn't, the
+layers fit between b1 and the Strap; each follower, worked out from its pin, points where its planet's
 ring does. The Pitfalls in `docs/research.md` cover Mercury's last gear (20, not 24) and the
 front gears' modules.
 

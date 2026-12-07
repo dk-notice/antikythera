@@ -55,7 +55,7 @@ Keeping it short without losing anything:
   the Strap and the plate and one in front of it [F2021-SI §6.2.2, §6.3, Fig. S23]. Extend
   `FrontGearing`, `FrontGearLayout` and `FrontGearAngles` the way 7c built them; each
   pin-and-slot's output checked against its ring as `FrontGearingTests` does for the followers.
-  The outputs from the Strap to the Date disc are still one 8.8 mm bundle (`FrontDial.tubes`).
+  The outputs from the Strap to the Date disc are still one bundle of 8.8 mm radius (`FrontDial.tubes`).
   For step 8: the crank's gear a1.
 - Every paper the plan uses is in `reference/papers/` (`ASSETS.md`), except CDC2016 (open access,
   read online) and two books, the Almagest and Meeus's *Astronomical Algorithms* [M1998]; none is
