@@ -16,6 +16,7 @@ struct SettingsPanel: View {
     /// The Sun distance being typed; read on Return, as the date field is.
     @State private var distanceText = ""
     @State private var distanceRefused = false
+    @FocusState private var editingDistance: Bool
 
     var body: some View {
         Form {
@@ -119,6 +120,8 @@ struct SettingsPanel: View {
             Picker("Gearing", selection: Binding(
                 get: { carman != nil },
                 set: { pinAndSlot in
+                    // Picking the gearing already in use keeps its Sun distance.
+                    guard pinAndSlot != (carman != nil) else { return }
                     run(.moonPhase(pinAndSlot
                         ? .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio)
                         : .differential))
@@ -130,24 +133,38 @@ struct SettingsPanel: View {
             .labelsHidden()
             if let carman {
                 TextField("Sun distance", text: $distanceText, prompt: Text("2 to 1000"))
+                    .focused($editingDistance)
                     .monospacedDigit()
                     .help("How many times farther the Sun is than the Moon, 2 to 1000; press Return")
                     .overlay(RoundedRectangle(cornerRadius: 4).stroke(.red, lineWidth: distanceRefused ? 1.5 : 0))
                     .onSubmit {
                         if let distance = LaunchOptions.sunDistance(distanceText) {
                             run(.moonPhase(.carmanDiCocco(sunDistanceInMoonDistances: distance)))
+                            editingDistance = false
                         } else {
                             distanceRefused = true
                         }
                     }
                     .onChange(of: distanceText) { distanceRefused = false }
-                    .onChange(of: carman, initial: true) { distanceText = "\(carman)" }
+                    .onChange(of: carman, initial: true) { showDistance(carman) }
+                    .onChange(of: editingDistance) { _, now in
+                        // Leaving the field without Return drops what was typed, as the date field does.
+                        if !now { showDistance(carman) }
+                    }
+                    .onExitCommand { editingDistance = false }
             }
         } header: {
             Text("Moon phase gearing")
         } footer: {
             note("2021: a two-gear differential turns the phase sphere with the Moon's angle from the Sun. Carman & Di Cocco 2016: a pin-and-slot shows the half moon where Aristarchus put it, set by the Sun's distance in Moon distances (his was 19).")
         }
+    }
+
+    /// Puts the distance in use into the field, unless someone is typing there.
+    private func showDistance(_ distance: Fraction) {
+        guard !editingDistance else { return }
+        distanceText = "\(distance)"
+        distanceRefused = false
     }
 
     /// Automatic or by hand, for the two settings that are one or the other.
