@@ -17,6 +17,7 @@ import Renderer
         let name: String
         let date: String
         let view: OrbitCamera.View
+        var ring = ReconstructionOptions.CalendarRingKind.egyptian365
         var testDescription: String { name }
     }
 
@@ -26,6 +27,8 @@ import Renderer
     nonisolated static let cases = [
         Case(name: "front-quarter-year", date: "-204-08-12T13:21", view: .front),
         Case(name: "back-quarter-year", date: "-204-08-12T13:21", view: .back),
+        // The 354-day lunar ring with its lunar-day pointer (step 6c).
+        Case(name: "front-lunar-ring", date: "-204-08-12T13:21", view: .front, ring: .lunar354),
     ]
 
     /// Small enough to keep the stored files small, large enough to show the spokes' holes.
@@ -49,6 +52,7 @@ import Renderer
         var options = LaunchOptions()
         options.date = try #require(CalendarDate(testCase.date))
         options.view = testCase.view
+        options.calendarRing = testCase.ring
         let image = try AntikytheraMain.frame(options, width: Self.size.width, height: Self.size.height)
 
         try FileManager.default.createDirectory(at: Self.outputFolder, withIntermediateDirectories: true)

@@ -146,8 +146,26 @@ import Renderer
                 == "moon-phase Carman & Di Cocco pin-and-slot, Sun 12 Moon distances away (hypothetical)\n")
         #expect(viewer.options.moonPhase == .carmanDiCocco(sunDistanceInMoonDistances: Fraction(12)))
         #expect(try await Self.send("moon-phase differential", to: path) == "moon-phase 2021 differential\n")
+
+        // The lunar ring: the readout reads it, and under the manual setting step-ring makes the
+        // intercalations due.
+        #expect(try await Self.send("calendar-ring 354", to: path)
+                == "calendar-ring 354 days, lunar (Budiselic et al. 2020, a correction published after 2021)\n")
+        #expect(viewer.options.calendarRing == .lunar354)
+        _ = try await Self.send("date -204-05-28", to: path)
+        #expect(try await Self.send("readout", to: path).contains("lunar ring: Pharmouthi 1 "))
+        _ = try await Self.send("leap-step manual", to: path)
+        _ = try await Self.send("date -199-05-28", to: path)
+        let due = viewer.lunarRing.intercalationsDue
+        #expect(due > 0)
+        #expect(try await Self.send("readout", to: path).contains("months behind, intercalations needed"))
+        _ = try await Self.send("step-ring", to: path)
+        #expect(viewer.lunarRing == LunarRing(at: viewer.moment, options: ReconstructionOptions(calendarRing: .lunar354)))
+        _ = try await Self.send("leap-step auto", to: path)
+        #expect(try await Self.send("calendar-ring 365", to: path) == "calendar-ring 365 days, Egyptian civil (2021 model)\n")
+        #expect(viewer.options == .standard)
         for refused in ["leap-step sometimes", "step-ring now", "moon-phase", "moon-phase carman-di-cocco 1",
-                        "moon-phase differential 19", "moon-phase wright"] {
+                        "moon-phase differential 19", "moon-phase wright", "calendar-ring", "calendar-ring 360"] {
             #expect(try await Self.send(refused, to: path).hasPrefix("error"), "\(refused)")
         }
     }

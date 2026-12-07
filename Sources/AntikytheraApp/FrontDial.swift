@@ -16,7 +16,9 @@ import simd
 /// Date ring is drawn as a whole disc, so it fills the display behind the others; the Sun's as its
 /// ring only, since the inner rings would cover the rest of a disc. Above them, a gap apart:
 /// the Date pointer, the Sun's pointer with its golden sphere on it, then the Moon pointer, high
-/// enough to pass over the golden sphere, carrying the phase sphere.
+/// enough to pass over the golden sphere, carrying the phase sphere. With the 354 ring, the
+/// lunar-day pointer goes just above the Date pointer, and everything above it is lifted by its
+/// thickness and a gap (`lunarLift`), so the default stack is unchanged.
 @MainActor
 struct FrontDial {
     static let plateFront = FrontLayout.plateMiddle + FrontLayout.plateThickness / 2
@@ -50,6 +52,11 @@ struct FrontDial {
         sunSphereMiddle + FrontDialLayout.sunSphereDiameter / 2 + gap + FrontDialLayout.moonPointer.thickness / 2
     }
     static var moonSphereMiddle: Double { moonMiddle + FrontDialLayout.moonPointer.thickness / 2 + FrontDialLayout.moonSphereDiameter / 2 }
+    static var lunarDayMiddle: Double {
+        dateMiddle + FrontDialLayout.datePointer.thickness / 2 + gap + FrontDialLayout.lunarDayPointer.thickness / 2
+    }
+    /// How far the Sun's and Moon's parts are lifted when the lunar-day pointer is drawn.
+    static let lunarLift = FrontDialLayout.lunarDayPointer.thickness + gap
 
     private struct Part {
         let mesh: MeshHandle
@@ -59,8 +66,12 @@ struct FrontDial {
 
     /// Fixed on the plate: the plate round the dial, the zodiac band, the sink's floor, the zodiac's engraving.
     private let plate: [Part]
-    /// Turning with the calendar ring: the ring, its engraving, its peg (placed at `pegOnRing`).
-    private let ring: [Part]
+    /// For each kind of ring, the sink's drilled floor, fixed on the plate.
+    private let sinkFloor: [ReconstructionOptions.CalendarRingKind: Part]
+    /// Turning with the calendar ring: the ring and, for each kind, its engraving; its peg (placed
+    /// at `pegOnRing`).
+    private let ring: Part
+    private let ringEngraving: [ReconstructionOptions.CalendarRingKind: Part]
     private let peg: Part
     /// The display's discs, the Date's and the Sun's, each turning with its pointer.
     private let dateDisc: Part, sunDisc: Part
@@ -69,6 +80,9 @@ struct FrontDial {
     private let datePointer: Part, dateRiser: Part, sunPointer: Part
     private let sunSphere: Part
     private let moonPointer: Part, arbor: Part
+    /// The lunar-day pointer, with the 354 ring only, and the arbor reaching up to it when the
+    /// stack is lifted.
+    private let lunarDayPointer: Part
     /// The nested output tubes, drawn as one, from b1 to the Date disc.
     private let tubes: Part
     private let halfSphere: MeshHandle
@@ -83,22 +97,26 @@ struct FrontDial {
                  z: FrontLayout.plateMiddle, material: .bronze),
             Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontLayout.dialPlateHole, outer: FrontLayout.calendarInner, thickness: t)),
                  z: FrontLayout.plateMiddle, material: .bronze),
-            Part(mesh: try renderer.upload(RingShape.drilled(inner: FrontLayout.calendarInner, outer: FrontLayout.dialRadius,
-                                                             thickness: t - sink, holeCircle: FrontLayout.holeCircleRadius,
-                                                             holeDegrees: FrontDialLayout.holeDegrees(),
-                                                             holeDiameter: FrontDialLayout.holeDiameter)),
-                 z: Self.plateBack + (t - sink) / 2, material: .bronze),
             Part(mesh: try renderer.upload(FrontScalesShape.zodiac(width: engraving, depth: depth)),
                  z: Self.engravingMiddle, material: .engraving),
         ]
+        var floors: [ReconstructionOptions.CalendarRingKind: Part] = [:]
+        var engravings: [ReconstructionOptions.CalendarRingKind: Part] = [:]
+        for kind in [ReconstructionOptions.CalendarRingKind.egyptian365, .lunar354] {
+            floors[kind] = Part(mesh: try renderer.upload(RingShape.drilled(inner: FrontLayout.calendarInner, outer: FrontLayout.dialRadius,
+                                                                            thickness: t - sink, holeCircle: FrontLayout.holeCircleRadius,
+                                                                            holeDegrees: FrontDialLayout.holeDegrees(kind),
+                                                                            holeDiameter: FrontDialLayout.holeDiameter)),
+                                z: Self.plateBack + (t - sink) / 2, material: .bronze)
+            engravings[kind] = Part(mesh: try renderer.upload(FrontScalesShape.calendar(kind, width: engraving, depth: depth)),
+                                    z: Self.engravingMiddle, material: .engraving)
+        }
+        sinkFloor = floors
+        ringEngraving = engravings
         let c = FrontDialLayout.ringClearance
-        ring = [
-            Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontLayout.calendarInner + c, outer: FrontLayout.dialRadius - c,
-                                                          thickness: sink)),
-                 z: Self.plateFront - sink / 2, material: .bronze),
-            Part(mesh: try renderer.upload(FrontScalesShape.calendar(width: engraving, depth: depth)),
-                 z: Self.engravingMiddle, material: .engraving),
-        ]
+        ring = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontLayout.calendarInner + c, outer: FrontLayout.dialRadius - c,
+                                                             thickness: sink)),
+                    z: Self.plateFront - sink / 2, material: .bronze)
         peg = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontDialLayout.pegDiameter / 2, length: t - sink)),
                    z: Self.plateBack + (t - sink) / 2, material: .bronze)
 
@@ -123,6 +141,9 @@ struct FrontDial {
                          z: Self.sunSphereMiddle, material: .gold)
         moonPointer = Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.moonPointer, hubRadius: FrontDialLayout.moonHubRadius)),
                            z: Self.moonMiddle, material: .darkBronze)
+        lunarDayPointer = Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.lunarDayPointer,
+                                                                                hubRadius: FrontDialLayout.lunarDayHubRadius)),
+                               z: Self.lunarDayMiddle, material: .paleBronze)
         let arborFrom = Self.discMiddle("date"), arborTo = Self.moonMiddle
         arbor = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: Self.moonArborRadius, length: arborTo - arborFrom)),
                      z: (arborFrom + arborTo) / 2, material: .bronze)
@@ -136,8 +157,11 @@ struct FrontDial {
     /// the front plate, so hiding it shows the gearing.
     func plateItems(at moment: Moment, options: ReconstructionOptions) -> [DrawItem] {
         let dials = FrontDials(at: moment, options: options)
-        var items = plate.map { DrawItem(mesh: $0.mesh, transform: Self.turned(dials: 0, z: $0.z), material: $0.material) }
-        items += ring.map { DrawItem(mesh: $0.mesh, transform: Self.turned(dials: dials.calendarRing, z: $0.z), material: $0.material) }
+        let kind = options.calendarRing
+        var items = (plate + [sinkFloor[kind]!]).map { DrawItem(mesh: $0.mesh, transform: Self.turned(dials: 0, z: $0.z), material: $0.material) }
+        items += [ring, ringEngraving[kind]!].map {
+            DrawItem(mesh: $0.mesh, transform: Self.turned(dials: dials.calendarRing, z: $0.z), material: $0.material)
+        }
         let pegAt = FrontDialLayout.pegOnRing
         items.append(DrawItem(mesh: peg.mesh, transform: Self.turned(dials: dials.calendarRing, z: peg.z, out: pegAt.y), material: peg.material))
         items.append(DrawItem(mesh: dateDisc.mesh, transform: Self.turned(dials: dials.datePointer, z: dateDisc.z), material: dateDisc.material))
@@ -148,21 +172,30 @@ struct FrontDial {
     /// The pointers and spheres: drawn with or without the plate, as the back pointers are.
     func items(at moment: Moment, options: ReconstructionOptions) -> [DrawItem] {
         let dials = FrontDials(at: moment, options: options)
+        let lift = dials.lunarDayPointer == nil ? 0 : Self.lunarLift
         var items = [
             DrawItem(mesh: datePointer.mesh, transform: Self.turned(dials: dials.datePointer, z: datePointer.z), material: datePointer.material),
             DrawItem(mesh: dateRiser.mesh, transform: Self.turned(dials: dials.datePointer, z: dateRiser.z, out: FrontDialLayout.datePointer.from + 0.5),
                      material: dateRiser.material),
-            DrawItem(mesh: sunPointer.mesh, transform: Self.turned(dials: dials.sunPointer, z: sunPointer.z), material: sunPointer.material),
+            DrawItem(mesh: sunPointer.mesh, transform: Self.turned(dials: dials.sunPointer, z: sunPointer.z + lift), material: sunPointer.material),
         ]
-        items.append(DrawItem(mesh: sunSphere.mesh, transform: Self.turned(dials: dials.sunPointer, z: sunSphere.z,
+        if let lunarDay = dials.lunarDayPointer {
+            items.append(DrawItem(mesh: lunarDayPointer.mesh, transform: Self.turned(dials: lunarDay, z: lunarDayPointer.z),
+                                  material: lunarDayPointer.material))
+        }
+        items.append(DrawItem(mesh: sunSphere.mesh, transform: Self.turned(dials: dials.sunPointer, z: sunSphere.z + lift,
                                                                           out: FrontDialLayout.sunSphereRadiusOut),
                               material: sunSphere.material))
-        items.append(DrawItem(mesh: moonPointer.mesh, transform: Self.turned(dials: dials.moonPointer, z: moonPointer.z), material: moonPointer.material))
-        items += [arbor, tubes].map { DrawItem(mesh: $0.mesh, transform: Self.turned(dials: 0, z: $0.z), material: $0.material) }
+        items.append(DrawItem(mesh: moonPointer.mesh, transform: Self.turned(dials: dials.moonPointer, z: moonPointer.z + lift), material: moonPointer.material))
+        // The central arbor reaches the Moon pointer, so it rises with the lift: stretched along z.
+        var arborPlace = Self.turned(dials: 0, z: arbor.z + lift / 2)
+        arborPlace.columns.2 *= Float((Self.moonMiddle + lift - Self.discMiddle("date")) / (Self.moonMiddle - Self.discMiddle("date")))
+        items.append(DrawItem(mesh: arbor.mesh, transform: arborPlace, material: arbor.material))
+        items.append(DrawItem(mesh: tubes.mesh, transform: Self.turned(dials: 0, z: tubes.z), material: tubes.material))
         // The phase sphere: two half spheres back to back across the plane along the pointer. Its
         // dark half faces the front at new moon; it turns about the pointer by the phase, the
         // silver half coming round from the side towards the Sun, anticlockwise of the Moon.
-        let sphere = Self.turned(dials: dials.moonPointer, z: Self.moonSphereMiddle, out: FrontDialLayout.moonSphereRadiusOut)
+        let sphere = Self.turned(dials: dials.moonPointer, z: Self.moonSphereMiddle + lift, out: FrontDialLayout.moonSphereRadiusOut)
         let phase = simd_float4x4(simd_quatf(angle: Float(dials.moonPhase * .pi / 180), axis: [0, 1, 0]))
         let silverDown = simd_float4x4(simd_quatf(angle: .pi, axis: [0, 1, 0]))  // the dome on −z: towards the back at phase 0
         items.append(DrawItem(mesh: halfSphere, transform: sphere * phase * silverDown, material: .silver))

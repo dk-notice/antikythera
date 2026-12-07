@@ -12,7 +12,6 @@ enum Readout {
         let dials = BackDials(at: moment, options: options)
         let moon = Moon(at: moment, options: options)
         let sun = Sun(at: moment)
-        let ring = CalendarRing(at: moment, options: options)
         let month = dials.metonicMonth
         return """
             date: \(date) UT (\(calendar) calendar, \(date.historicalYear))
@@ -21,8 +20,7 @@ enum Readout {
             b1 angle: \(String(format: "%.4f", degrees))° clockwise from the front
             mean sun longitude: \(decimal(dials.meanSunLongitude, places: 4))°
             true sun longitude: \(angle(sun.longitude))° (mean \(decimal(sun.meanLongitude, places: 4))°, eccentre \(signed(sun.anomalyCorrection))°; hypothetical)
-            egyptian date: \(ring.date) (the Date pointer \(decimal(ring.reading.fractionalPart, places: 4)) through its day mark)\(stepsDue(ring.stepsDue))
-            calendar ring: Thoth 1 at \(decimal(ring.start, places: 4)) day marks clockwise from 12; leap step \(leapStep(options.leapStep))
+            \(calendarLines(at: moment, options: options))
             moon longitude: \(angle(moon.longitude))° (mean \(decimal(moon.meanLongitude, places: 4))°, pin-and-slot \(signed(moon.anomalyCorrection))°)
             moon phase: \(angle(moon.phase))° (\(moon.phaseName))\(moon.phase == moon.elongation ? "" : "; elongation \(angle(moon.elongation))°")
             moon phase gearing: \(moonPhase(options.moonPhase))
@@ -44,6 +42,50 @@ enum Readout {
         switch reset {
         case .automatic: "automatic"
         case .manual(let lastReset): "manual, last reset \(CalendarDate(lastReset)) UT"
+        }
+    }
+
+    /// The calendar ring's lines: with the 365 ring, the Egyptian date the Date pointer reads and
+    /// where the ring is set; with the 354 ring, the civil date (which no pointer then shows), the
+    /// lunar ring's reading by the lunar-day pointer and where it is set.
+    static func calendarLines(at moment: Moment, options: ReconstructionOptions) -> String {
+        switch options.calendarRing {
+        case .egyptian365:
+            let ring = CalendarRing(at: moment, options: options)
+            return """
+                egyptian date: \(ring.date) (the Date pointer \(decimal(ring.reading.fractionalPart, places: 4)) through its day mark)\(stepsDue(ring.stepsDue))
+                calendar ring kind: \(calendarRing(.egyptian365))
+                calendar ring: Thoth 1 at \(decimal(ring.start, places: 4)) day marks clockwise from 12; leap step \(leapStep(options.leapStep))
+                """
+        case .lunar354:
+            let ring = LunarRing(at: moment, options: options)
+            let civil = EgyptianCalendar.Date(daysIntoYear: EgyptianCalendar.dayOfYear(at: moment))
+            return """
+                egyptian date: \(civil) (civil calendar; not on the lunar ring)
+                calendar ring kind: \(calendarRing(.lunar354))
+                lunar ring: \(ring.description) (the lunar-day pointer \(decimal(ring.reading.fractionalPart, places: 4)) through its day mark; hypothetical)\(intercalationsDue(ring.intercalationsDue))
+                calendar ring: Thoth at hole \(ring.start) clockwise from 12; intercalation \(leapStep(options.leapStep))
+                """
+        }
+    }
+
+    /// "365 days, Egyptian civil (2021 model)", or the lunar ring's description.
+    static func calendarRing(_ kind: ReconstructionOptions.CalendarRingKind) -> String {
+        switch kind {
+        case .egyptian365: "365 days, Egyptian civil (2021 model)"
+        case .lunar354: "354 days, lunar (Budiselic et al. 2020, a correction published after 2021)"
+        }
+    }
+
+    /// Nothing while the lunar ring is set right; "; ring 1 month behind, intercalation needed"
+    /// while intercalations are due under the manual setting, or "ahead" before it was set.
+    static func intercalationsDue(_ months: Int) -> String {
+        switch months {
+        case 0: ""
+        case 1: "; ring 1 month behind, intercalation needed"
+        case -1: "; ring 1 month ahead, set before this date"
+        case let n where n > 1: "; ring \(n) months behind, intercalations needed"
+        default: "; ring \(-months) months ahead, set before this date"
         }
     }
 

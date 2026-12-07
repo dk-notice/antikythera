@@ -37,6 +37,9 @@ final class Viewer {
     /// The calendar ring now, with the options shown.
     var calendarRing: CalendarRing { CalendarRing(at: moment, options: options) }
 
+    /// The lunar ring now, with the options shown (read only with the 354 ring chosen).
+    var lunarRing: LunarRing { LunarRing(at: moment, options: options) }
+
     /// The scene as the window draws it now.
     func currentScene() -> RenderScene {
         scene.scene(at: moment, camera: camera.camera, plates: plates, options: options)
@@ -96,6 +99,9 @@ final class Viewer {
         case .moonPhase(let phase):
             options.moonPhase = phase
             return "moon-phase \(Readout.moonPhase(phase))"
+        case .calendarRing(let kind):
+            options.calendarRing = kind
+            return "calendar-ring \(Readout.calendarRing(kind))"
         }
     }
 }

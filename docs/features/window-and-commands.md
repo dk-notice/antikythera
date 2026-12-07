@@ -21,8 +21,11 @@ Everything it does can also be done without the window, or sent to a running win
   back to the inner end of their slot; View → Reset Spiral Pointers resets them
   ([pointer-reset.md](pointer-reset.md));
 - `--leap-step auto|manual` (with `--last-leap-step <date>`) picks how the calendar ring gets its
-  extra day every fourth year; View → Step Calendar Ring sets it right
-  ([sun-and-calendar.md](sun-and-calendar.md));
+  extra day every fourth year, or the 354 ring its month at each intercalation; View → Step
+  Calendar Ring sets it right ([sun-and-calendar.md](sun-and-calendar.md),
+  [lunar-ring.md](lunar-ring.md));
+- `--calendar-ring 365|354` picks the 2021 Egyptian ring (the default) or Budiselic et al.'s
+  354-day lunar ring with its lunar-day pointer ([lunar-ring.md](lunar-ring.md));
 - `--moon-phase differential|carman-di-cocco` (with `--sun-distance <n>`) picks what turns the
   Moon's phase sphere ([moon.md](moon.md));
 - `--control` makes the window listen for commands on a local socket, which
@@ -56,16 +59,17 @@ scripts/control.sh reset                     # under manual, reset the spiral po
 scripts/control.sh leap-step manual          # the calendar ring's leap step: auto or manual (from auto, counts as set now)
 scripts/control.sh step-ring                 # under manual, set the calendar ring right now
 scripts/control.sh moon-phase carman-di-cocco 19   # the phase gearing: differential, or carman-di-cocco [<sun distance>]
+scripts/control.sh calendar-ring 354         # the calendar ring: 365 (2021) or 354 (lunar)
 ```
 
 Each prints the window's reply (one line, `date -0204-08-11 20:51:00`; one per reading for `readout`; the reset commands' replies are in [pointer-reset.md](pointer-reset.md), the leap step's in
-[sun-and-calendar.md](sun-and-calendar.md)), or a
+[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md)), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render`, `--view` with
 `--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
-`--leap-step` or `--moon-phase` with `--glyphs` or `--layout`, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
+`--leap-step`, `--moon-phase` or `--calendar-ring` with `--glyphs` or `--layout`, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
 `--moon-phase carman-di-cocco`) and unknown commands are refused rather than ignored: a bad option prints the usage
 and exits 2, a failed `--render` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
 says otherwise (1 to 16384 a side). Without `--date` the window opens at the moment it was
@@ -113,10 +117,10 @@ positive pitch puts the camera below b1, looking up.
 
 - `ControlChannelTests`: over a real socket, `date`, `readout`, `view`, `camera` (held in
   range), `capture` (a PNG of the window's size), `plates`, `pointer-reset`, `reset`,
-  `leap-step`, `step-ring` and `moon-phase`; bad commands answered `error:` with nothing
+  `leap-step`, `step-ring`, `moon-phase` and `calendar-ring`; bad commands answered `error:` with nothing
   changed; a client that hangs up before its reply leaves the channel working; a second channel
   at a taken path is refused.
-- `LaunchOptionsTests`, `ReadoutTests`, `ReferenceImageTests` (two stored frames).
+- `LaunchOptionsTests`, `ReadoutTests`, `ReferenceImageTests` (three stored frames).
 - Removing the SIGPIPE guard made `ControlChannelTests` crash the test run (one-off, step 1).
 - `build/Antikythera.app` started with `--control` and driven with `scripts/control.sh`:
   readout, date, view, capture and a refused view all answered as expected, and the captures

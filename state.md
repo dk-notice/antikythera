@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-06 (step 6b done: the front dial drawn; step 6c, the 354-day lunar ring, is next)
+Updated: 2026-12-06 (step 6c done: the 354-day lunar ring as a switch; step 7, the planets, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,29 +21,32 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–6b are done;
-  step 6c (the calendar ring as Budiselic et al.'s 354-day lunar ring, with their hypothetical
-  lunar-day pointer) is next: start it with `/next-step`. Its proposal must settle the questions
-  listed under it in `docs/plan.md`.
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–6c are done;
+  step 7 (front: planets) is next: start it with `/next-step`.
 - What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
   round on e3 with the pin in k2's slot; the back plate with its spirals, scales, small dials,
   glyphs and five pointers; the front dial ([front-dial.md](docs/features/front-dial.md)): the
   zodiac and calendar ring engraved in Greek, the ring in its sink with its peg in one of 365
   holes, the Date ring and pointer, the true Sun's ring, pointer and golden sphere, the Moon
-  pointer and phase sphere; both plates shown by default (`--plates`, `plates`, View → Plates).
+  pointer and phase sphere; as a switch, Budiselic et al.'s 354-day lunar ring with its
+  hypothetical lunar-day pointer ([lunar-ring.md](docs/features/lunar-ring.md)); both plates shown by default (`--plates`, `plates`, View → Plates).
   In a window, from `--render` and over the control channel. In `--readout`: every back arbor
-  and dial, the glyphs, the Moon's longitude and phase, the mean and true Sun, the Egyptian date.
-  Settings: `--pointer-reset`, `--leap-step`, `--moon-phase` (window, `--render`, `--readout`).
+  and dial, the glyphs, the Moon's longitude and phase, the mean and true Sun, the Egyptian date,
+  the lunar ring's reading. Settings: `--pointer-reset`, `--leap-step`, `--moon-phase`,
+  `--calendar-ring` (window, `--render`, `--readout`).
   The Sun and Moon tested two-sided against JPL Horizons (`SkyTests`); every glyph with its dates
   (`--glyphs`); both faces' layouts as SVG (`--layout`). Lepine (`dk-notice/lepine`, beside this
   project) is still the source for anything more of its renderer (ray tracing in Part 2);
   Foldscape (`dk-notice/foldscape`) is the model for video export.
 - The reconstruction options value (`ReconstructionOptions`, passed into Mechanism with the moment;
-  the window holds it in `Viewer.options`) has the pointer reset, the leap step and the Moon phase
-  gearing; step 6c's ring choice and step 7's Dragon Hand and planet calibration join it as fields.
-- For step 6c: the 365 ring is `CalendarRing` (where it stands) and `FrontDialLayout` (marks,
-  names, holes, peg); the display's depths are in `FrontDial`. A lunar-day pointer needs a place
-  in that stack.
+  the window holds it in `Viewer.options`) has the pointer reset, the leap step (which also sets
+  the lunar ring by hand), the Moon phase gearing and the calendar ring; step 7's Dragon Hand and
+  planet calibration join it as fields.
+- For step 7: the lunar-day pointer's six gears (20, 95, 14, 96, 52, 52 on a platform on b1's
+  lug [BTDR2020 part 2]) have tooth counts in `LunarRing.trainTeeth` but no `GearSpec` or
+  positions; draw them with the other front gears. With the 354 ring, `FrontDial` lifts the
+  Sun's and Moon's parts 1.1 mm to fit the lunar-day pointer above the Date pointer (`lunarLift`):
+  the planets' pointers must fit that stack too.
 - For step 7: the planets' rings go between the Date disc and the Sun's ring and inside it, at
   the depths `FrontDial.displayOrder` already reserves; the true Sun's gears (fixed 56, idler 52,
   pin gear 56) have tooth counts in `Sun` but no `GearSpec` or positions yet.
@@ -113,6 +116,10 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
+- Agreed with the step-6c proposal (owner, 2026-12-06): a lunar month begins at the mechanism's
+  mean new moon and takes the name of the civil month it begins in; no one-hole step every 76
+  years, since b1's 365¼-day turn already gives Callippus's month
+  ([lunar-ring.md](docs/features/lunar-ring.md), Decisions).
 - Agreed with the step-6b proposal (owner, 2026-12-06): the 354-hole switch split into step 6c
   (Budiselic et al.'s lunar ring with its own pointer); the sign and month names engraved now;
   the front plate shown by default.
@@ -184,8 +191,12 @@ Only what a step in any area must respect, one line each, with who decided and w
   fail if the model gets more accurate as well as less. JPL's data is committed in
   `Tests/MechanismTests/Data/` and refetched only with `scripts/fetch-sky.py`.
 - The front dial's marks, names, holes and sizes are in `FrontDialLayout`, each front part's
-  angle in `FrontDials` (from `MainDrive`, `Sun`, `Moon`, `CalendarRing`): never a rate of its own
-  (`FrontDialTests`). The ring's peg must stay in a hole (`pegAlwaysSitsInAHole`).
+  angle in `FrontDials` (from `MainDrive`, `Sun`, `Moon`, `CalendarRing`, `LunarRing`): never a
+  rate of its own (`FrontDialTests`). The ring's peg must stay in a hole (`pegAlwaysSitsInAHole`,
+  `lunarRingSitsInAHoleAndIsRead`).
+- The lunar ring's months come only from `LunarRing`: the pointer from b1 through its train,
+  months at mean new moons, the ring at each month's start within half a mark of the pointer
+  (`LunarRingTests`).
 - Arbor positions, gear layers and the back plate are in `BackLayout`, dial shapes and pointer
   directions in `BackDialLayout`; a moved axis or resized gear must keep `BackLayoutTests`
   passing (meshing distances, no collisions, everything on the plate).

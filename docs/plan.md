@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–6b done; step 6c is next.
+**Status:** Part 1 (steps 1–9); steps 0–6c done; step 7 is next.
 
 ## Finished steps
 
@@ -24,6 +24,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 5c | The eclipse glyphs engraved in their Saros cells as Greek letters (Σ, Η, the index letter, the second alphabet barred), also in `--layout`; the reconstruction options value, its first field the spiral pointers' reset: automatic, or manual with the pointer stopped at its slot's end until `reset` (`--pointer-reset`, `--last-reset`, View → Reset Spiral Pointers) |
 | 6a | The mean and true Sun (the 2021 three-gear mechanism with Hipparchos' eccentre); the Egyptian date on the movable calendar ring, stepping back a day every fourth year, automatic or manual (`--leap-step`, `step-ring`); the Moon phase gearing as a setting, the 2021 differential or Carman & Di Cocco's pin-and-slot (`--moon-phase`, `--sun-distance`); JPL Horizons' Sun and Moon for 205–150 BC, matched two-sided against the mechanism's known errors |
 | 6b | The front dial in 3D: the Dial Plate's cutout with the zodiac engraved, the calendar ring in its sink with day marks, Greek month names and its peg in one of 365 holes, stepping back a hole each leap step; the Date ring and pointer, the true Sun's ring, pointer and golden sphere, the Moon pointer and half-silver phase sphere; the front plate shown by default; `--render` takes `--leap-step` and `--moon-phase` |
+| 6c | Budiselic et al.'s 354-day lunar ring as a switch (`--calendar-ring 354`, `calendar-ring`): 354 marks and holes, twelve months of 30 and 29 days, read by their hypothetical lunar-day pointer (235/228 turns per turn of b1); months from the mechanism's mean new moons, named by the civil month they begin in, the ring turned a month at each intercalation, automatically or by hand; no 76-year step |
 
 ## Batch-end checks
 
@@ -209,24 +210,33 @@ now.
 
 #### 6c — The 354-day lunar ring
 
-The calendar ring as Budiselic et al. read it [BTDR2020], a switch beside the 2021 ring: 354 holes
-and 354 day marks in twelve months alternating 30 and 29 days, with the Egyptian month names;
-read by BTDR2020's hypothetical lunar-day pointer, geared from b1 (20, 95, 14, 96, 52, 52 teeth) to
-turn once in twelve Metonic months, while the Date pointer then reads only the zodiac. The ring is
-moved back a hole every 76 years (the Callippic correction) and by a month at each intercalation.
-Owner asked (2026-12-06) for the day marks to follow the hole setting; this is that. To settle in
-the proposal: which month the ring shows (the rule for naming lunar months and when a month is
-repeated), when a month begins (mean new moon, or last visibility as the Egyptian lunar month
-did), and automatic and manual setting, as for the 365 ring.
+The calendar ring as Budiselic et al. read it [BTDR2020], a switch beside the 2021 ring
+(`--calendar-ring 365|354`, 365 by default): 354 holes and 354 day marks in twelve months
+alternating 30 and 29 days, with the Egyptian month names; read by BTDR2020's hypothetical
+lunar-day pointer, geared from b1 (20, 95, 14, 96, 52, 52 teeth) to turn once in twelve of the
+mechanism's months, while the Date pointer then reads only the zodiac. The pointer's six gears are
+drawn in step 7 with the rest of the front gearing. Owner asked (2026-12-06) for the day marks to
+follow the hole setting; this is that. Agreed with the proposal (owner, 2026-12-06):
+- A month begins at the mechanism's mean new moon, as the Egyptian lunar month began at the Moon's
+  morning invisibility [G2024].
+- Each lunar month takes the name of the Egyptian civil month it begins in; one beginning in the
+  five added days takes Thoth's (chosen). When two begin in the same civil month the name repeats:
+  the ring is turned forward a month (29 and 30 holes in turn), as in Papyrus Carlsberg 9's scheme
+  of 309 months in 25 civil years.
+- No one-hole step every 76 years: BTDR2020 add it because a train counting 6,940 days in 19
+  years runs slow, but b1 turns once in 365¼ days, so the mechanism's month already is Callippus's.
+- The ring is set automatically, or by hand with the leap-step setting (`--leap-step manual`),
+  as the 365 ring is.
 
 ### 7 — Front: planets
 
 The Strap, the Circular Plate, the pillars and the 2021 trains for Mercury, Venus, Mars, Jupiter
 and Saturn, with their rings and colored stone markers; the Dragon Hand (off by default); all
-labelled hypothetical. Planets calibrated at the epoch by the published procedure [FJ2012 §3.9],
+labelled hypothetical. The 354 ring's lunar-day pointer train (20, 95, 14, 96, 52, 52 on a
+platform on b1 [BTDR2020 part 2]), drawn with the other front gears. Planets calibrated at the epoch by the published procedure [FJ2012 §3.9],
 in whole-tooth steps (exact as a setting). Tested: each train's fraction equals its period
 relation; the planets' drift against JPL matches [F2021-SI Tables S5–S6]. To check first: the Front Cover
-text gives Mercury 145 cycles in 46 years [V2026-FCI], the 2021 train 480 in 1513 (docs/research.md, sources).
+text gives Mercury 145 cycles in 46 years [V2026-FCI], the 2021 train 1513 in 480 (1513 synodic cycles in 480 years) (docs/research.md, sources). The Pitfalls there already cover Mercury's last gear (20, not 24) and the front gears' modules.
 
 ### 8 — Using it
 

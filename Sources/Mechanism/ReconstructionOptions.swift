@@ -15,13 +15,29 @@ public struct ReconstructionOptions: Sendable, Equatable {
 
     public var pointerReset: PointerReset
 
-    /// How the calendar ring gets its extra day every fourth year (`CalendarRing`).
+    /// Which calendar the front ring carries.
+    public enum CalendarRingKind: Sendable, Equatable {
+        /// The 2021 model: the Egyptian civil year, 365 days and holes, read by the Date pointer
+        /// (`CalendarRing`) (the default).
+        case egyptian365
+        /// Budiselic et al.'s lunar calendar, 354 days and holes, read by their hypothetical
+        /// lunar-day pointer (`LunarRing`) [BTDR2020]: a correction published after 2021.
+        case lunar354
+    }
+
+    public var calendarRing: CalendarRingKind
+
+    /// How the calendar ring is reset by hand or by itself: on the 365 ring, the extra day every
+    /// fourth year (`CalendarRing`); on the 354 ring, the month turned at each intercalation
+    /// (`LunarRing`).
     public enum LeapStep: Sendable, Equatable {
-        /// The ring steps back one hole by itself when each step falls due (the default).
+        /// The ring steps back one hole by itself when each step falls due, or the lunar ring
+        /// turns a month at each intercalation (the default).
         case automatic
         /// As on the original: someone lifts the ring and moves it back a hole. `lastStep` is the
         /// moment the ring was last set right: it stays where it was then, so the Date pointer
-        /// falls behind the Egyptian date by a day for every step since (`CalendarRing.stepsDue`).
+        /// falls behind the Egyptian date by a day for every step since (`CalendarRing.stepsDue`),
+        /// or the lunar ring a month for every intercalation since (`LunarRing.intercalationsDue`).
         case manual(lastStep: Moment)
     }
 
@@ -47,8 +63,9 @@ public struct ReconstructionOptions: Sendable, Equatable {
     public static let aristarchusDistanceRatio = Fraction(19)  // [CDC2016 §3]
 
     public init(pointerReset: PointerReset = .automatic, leapStep: LeapStep = .automatic,
-                moonPhase: MoonPhase = .differential) {
+                moonPhase: MoonPhase = .differential, calendarRing: CalendarRingKind = .egyptian365) {
         self.pointerReset = pointerReset
+        self.calendarRing = calendarRing
         self.leapStep = leapStep
         self.moonPhase = moonPhase
     }

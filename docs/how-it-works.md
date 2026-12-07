@@ -39,7 +39,7 @@ papers behind them), see [research.md](research.md).
   it at the end until a reset, as the original needed.
 - **Reconstruction options:** every choice of reconstruction a user can switch, as one value
   (`ReconstructionOptions`) passed into Mechanism with the moment. So far: the pointer reset, the
-  calendar ring's leap step and the Moon phase gearing.
+  calendar ring's leap step, the Moon phase gearing and which calendar ring (365 or 354).
 - **Saros:** 223 months, after which eclipses repeat; the lower back spiral (4 turns, 223 cells).
 - **Eclipse glyph:** a small inscription in a Saros cell: Σ if a lunar eclipse is possible at that
   month's full moon, Η if a solar one is possible at its new moon, and an index letter (Α1 … Ω2, then 2, 3, 4)
@@ -67,6 +67,10 @@ papers behind them), see [research.md](research.md).
   added (epagomenal) days, 365 days with no leap day. It is engraved on a movable ring outside the
   zodiac, set by a peg in one of 365 holes, and moved back a hole every fourth year (the **leap
   step**) so the Date pointer keeps reading the right day.
+- **Lunar ring, lunar-day pointer:** Budiselic et al.'s reading of the same ring [BTDR2020]: 354
+  days in twelve lunar months of 30 and 29, read by a hypothetical pointer geared to turn once in
+  twelve months. An **intercalation** repeats a month's name, about 9 years in 25; the ring is
+  turned forward a month for it ([lunar-ring.md](features/lunar-ring.md)).
 - **Faithful / re-anchored:** faithful runs the gears on from the epoch, keeping the real
   machine's drift; re-anchored resets the dials to look right on a chosen date.
 - **Julian day:** days since noon UT on 1 January 4713 BC (Julian calendar), the astronomers'
@@ -91,7 +95,7 @@ papers behind them), see [research.md](research.md).
 
 | Folder | Holds |
 |---|---|
-| `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch and starting readings (`Epoch`), gear specs (`GearSpec`), b1's motion (`MainDrive`), the back arbors' rates (`BackGearing`) and each back gear's angle (`BackGearAngles`, and `LunarTable` for the Moon's uneven train on the e3/e4 table), the back face's layout (`BackLayout`, `BackDialLayout`), the front face's layout (`FrontLayout`) and its dial (`FrontDialLayout`, and `FrontDials` for where its pointers stand), the back pointers' readings (`BackDials`), the Saros dial's eclipse glyphs (`EclipseGlyphs`) and where their marks go (`GlyphMarks.swift`: `Lettering`, `BackDialLayout.glyphMark`), the reconstruction options (`ReconstructionOptions`) and the Metonic calendar (`MetonicCalendar`), the Moon (`Moon`, `PinAndSlot`) |
+| `Sources/Mechanism/` | Exact fractions, moments and calendar dates, the epoch and starting readings (`Epoch`), gear specs (`GearSpec`), b1's motion (`MainDrive`), the back arbors' rates (`BackGearing`) and each back gear's angle (`BackGearAngles`, and `LunarTable` for the Moon's uneven train on the e3/e4 table), the back face's layout (`BackLayout`, `BackDialLayout`), the front face's layout (`FrontLayout`) and its dial (`FrontDialLayout`, and `FrontDials` for where its pointers stand), the back pointers' readings (`BackDials`), the Saros dial's eclipse glyphs (`EclipseGlyphs`) and where their marks go (`GlyphMarks.swift`: `Lettering`, `BackDialLayout.glyphMark`), the reconstruction options (`ReconstructionOptions`), the Sun (`Sun`), the Egyptian calendar and the calendar ring (`EgyptianCalendar`, `CalendarRing`) or the lunar ring (`LunarRing`), and the Metonic calendar (`MetonicCalendar`), the Moon (`Moon`, `PinAndSlot`) |
 | `Sources/Geometry/` | Meshes: `GearShape` (teeth, spokes, holes, rings), `PlateShape`, `ShaftShape`, the back plate with its slot (`BackPlateShape`), the engraved scales (`BackScalesShape`, `FrontScalesShape`, `EngravingShape`), flat rings and the drilled sink floor (`RingShape`), the little spheres (`SphereShape`), engraved letters (`LetteringShape`, Core Text outlines), the pointers (`PointerShape`), and from Lepine `Outline`, `Triangulation`, `Extrusion`, `Mesh` |
 | `Sources/Renderer/` | Metal: `FrameRenderer`, shaders, materials, the studio light and its `.hdr` image, offscreen images |
 | `Sources/AntikytheraApp/` | The window, the command line (`LaunchOptions`), the commands (`ControlCommand`, run by `Viewer`), the control channel, the camera, the scene and the plates shown (`MechanismScene`, `Plate`), the back pointers placed for a moment (`BackDialPointers`), the front dial placed for a moment (`FrontDial`), the `--layout` drawings (`LayoutDrawing` for the back, `FrontLayoutDrawing` for the front) |

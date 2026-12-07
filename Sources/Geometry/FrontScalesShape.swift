@@ -11,9 +11,9 @@ public enum FrontScalesShape {
         return mesh
     }
 
-    public static func calendar(width: Double, depth: Double) -> Mesh {
-        var mesh = EngravingShape.mesh(lines: FrontDialLayout.calendarLines(), width: width, depth: depth)
-        mesh.append(LetteringShape.mesh(FrontDialLayout.monthLettering(), depth: depth))
+    public static func calendar(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365, width: Double, depth: Double) -> Mesh {
+        var mesh = EngravingShape.mesh(lines: FrontDialLayout.calendarLines(kind), width: width, depth: depth)
+        mesh.append(LetteringShape.mesh(FrontDialLayout.monthLettering(kind), depth: depth))
         return mesh
     }
 }
