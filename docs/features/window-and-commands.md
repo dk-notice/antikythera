@@ -191,11 +191,11 @@ positive pitch puts the camera below b1, looking up.
   refused `run 0` and `now` answered over the channel. The first look found the field stuck at
   the launch date and holding the typing cursor; fixed, then a second screenshot.
 
-- Used by hand in the window (owner, 2026-12-07): changing the date and running faster worked.
+- Used by hand in the window (owner, 2026-12-07): every button, the date field, the keys and
+  each speed worked.
 
 ## Not checked
 
-- Each key (←/→, ⇧, space) and each speed one by one, by hand.
 - How dragging, scrolling and pinching feel, the date label's look ("Reset needed" and
   "Calendar ring off" included), View → Plates, View → Reset Spiral Pointers and View → Step
   Calendar Ring: by hand.
