@@ -1,7 +1,7 @@
 /// Where each front pointer stands at a moment, and how far the calendar ring and the Moon's
 /// phase sphere have turned: directions in degrees clockwise from 12 seen from the front, 0 ..< 360.
 /// Each comes from the part of Mechanism that computes it (`MainDrive`, `Sun`, `Moon`,
-/// `CalendarRing`, `LunarRing`), placed on the dial by the zodiac's place (`FrontLayout.direction(ofLongitude:)`);
+/// `CalendarRing`, `LunarRing`, `Planet`, `DragonHand`), placed on the dial by the zodiac's place (`FrontLayout.direction(ofLongitude:)`);
 /// none has a rate of its own.
 public struct FrontDials: Sendable, Equatable {
     /// The Date pointer, on the Date ring, which turns with b1: the mean Sun.
@@ -17,6 +17,11 @@ public struct FrontDials: Sendable, Equatable {
     public let calendarRing: Double
     /// Budiselic et al.'s lunar-day pointer, with the 354 ring only (`LunarRing`); hypothetical.
     public let lunarDayPointer: Double?
+    /// Each planet's ring marker, inside out: Mercury, Venus, Mars, Jupiter, Saturn
+    /// (`Planet.Name.allCases`); hypothetical.
+    public let planets: [Planet.Name: Double]
+    /// The Dragon Hand's ascending-node end, when it is fitted (`DragonHand`); hypothetical.
+    public let dragonHand: Double?
 
     public init(at moment: Moment, options: ReconstructionOptions = .standard) {
         let moon = Moon(at: moment, options: options)
@@ -24,6 +29,11 @@ public struct FrontDials: Sendable, Equatable {
         sunPointer = Self.degrees(FrontLayout.direction(ofLongitude: Fraction(0)).doubleValue + Sun(at: moment).longitude)
         moonPointer = Self.degrees(FrontLayout.direction(ofLongitude: Fraction(0)).doubleValue + moon.longitude)
         moonPhase = moon.phase
+        planets = Dictionary(uniqueKeysWithValues: Planet.Name.allCases.map {
+            ($0, Self.degrees(FrontLayout.direction(ofLongitude: Fraction(0)).doubleValue + Planet($0, at: moment, options: options).longitude))
+        })
+        dragonHand = options.dragonHand
+            ? Self.degrees(FrontLayout.direction(ofLongitude: Fraction(0)).doubleValue + DragonHand(at: moment).ascendingNode) : nil
         switch options.calendarRing {
         case .egyptian365:
             calendarRing = FrontDialLayout.dayMarkDegrees(CalendarRing(at: moment, options: options).start.doubleValue)

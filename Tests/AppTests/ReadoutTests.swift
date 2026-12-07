@@ -94,6 +94,19 @@ import Mechanism
         #expect(Readout.angle(359.999_999) == "359.9999")
     }
 
+    /// At the epoch every planet reads where it was in the sky [JPL] (`Planet.Calibration`), the
+    /// Dragon Hand only when fitted.
+    @Test func epochReadsThePlanetsWhereTheyWere() throws {
+        let epoch = try #require(CalendarDate("-204-05-12T13:21")).moment
+        let text = Readout.text(at: epoch)
+        #expect(line("venus", in: text)?.hasPrefix("venus: 91.73") == true)
+        #expect(line("saturn", in: text)?.hasPrefix("saturn: 88.86") == true)
+        #expect(line("planet calibration", in: text) == "planet calibration: at the epoch, pin gears to the nearest whole tooth")
+        #expect(line("dragon hand", in: text) == "dragon hand: off")
+        let fitted = Readout.text(at: epoch, options: ReconstructionOptions(dragonHand: true))
+        #expect(line("dragon hand", in: fitted) == "dragon hand: ascending node 266.0815°, descending 86.0815° (hypothetical)")
+    }
+
     /// A quarter of 365¼ days is 91 days 7½ hours after the epoch.
     @Test func aQuarterYearLaterB1HasTurnedAnother90Degrees() throws {
         let text = Readout.text(at: try #require(CalendarDate("-204-08-11T20:51")).moment)

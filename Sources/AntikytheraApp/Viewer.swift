@@ -102,6 +102,12 @@ final class Viewer {
         case .calendarRing(let kind):
             options.calendarRing = kind
             return "calendar-ring \(Readout.calendarRing(kind))"
+        case .planetCalibration(let calibration):
+            options.planetCalibration = calibration
+            return "planet-calibration \(Readout.planetCalibration(calibration))"
+        case .dragonHand(let fitted):
+            options.dragonHand = fitted
+            return "dragon-hand \(fitted ? "on (hypothetical)" : "off")"
         }
     }
 }

@@ -1,6 +1,6 @@
 /// Every choice of reconstruction a user can switch, as one value passed into Mechanism with the
 /// moment; Mechanism never reads a setting any other way (CLAUDE.md, "Reconstruction options are
-/// data"). Later steps add their fields here (Dragon Hand, planet calibration, …).
+/// data").
 public struct ReconstructionOptions: Sendable, Equatable {
     /// How the spiral pointers get back from the outer end of their slot to the inner end.
     public enum PointerReset: Sendable, Equatable {
@@ -63,12 +63,31 @@ public struct ReconstructionOptions: Sendable, Equatable {
     /// agreed with the owner, 2026-12-06).
     public static let aristarchusDistanceRatio = Fraction(19)  // [CDC2016 §3]
 
+    /// How the planets' pin gears were set at the epoch (`Planet.Calibration`).
+    public enum PlanetCalibration: Sendable, Equatable {
+        /// As on the original: the pin gear goes back where its teeth mesh, so its phase is set
+        /// to the nearest whole tooth [FJ2012 §3.9]; one of its own teeth here (chosen, step 7a) (the
+        /// default, owner, 2026-12-06).
+        case wholeTooth
+        /// The pin gear set exactly to the planet's phase.
+        case exact
+    }
+
+    public var planetCalibration: PlanetCalibration
+
+    /// Whether the Dragon Hand is fitted: the 2021 model's optional, hypothetical pointer for the
+    /// Moon's nodes [F2021-SI §6.2.7] (`DragonHand`); off by default (owner, 2026-12-06).
+    public var dragonHand: Bool
+
     public init(pointerReset: PointerReset = .automatic, leapStep: LeapStep = .automatic,
-                moonPhase: MoonPhase = .differential, calendarRing: CalendarRingKind = .egyptian365) {
+                moonPhase: MoonPhase = .differential, calendarRing: CalendarRingKind = .egyptian365,
+                planetCalibration: PlanetCalibration = .wholeTooth, dragonHand: Bool = false) {
         self.pointerReset = pointerReset
         self.calendarRing = calendarRing
         self.leapStep = leapStep
         self.moonPhase = moonPhase
+        self.planetCalibration = planetCalibration
+        self.dragonHand = dragonHand
     }
 
     /// Every option at its default.

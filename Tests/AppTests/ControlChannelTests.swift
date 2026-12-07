@@ -164,8 +164,18 @@ import Renderer
         _ = try await Self.send("leap-step auto", to: path)
         #expect(try await Self.send("calendar-ring 365", to: path) == "calendar-ring 365 days, Egyptian civil (2021 model)\n")
         #expect(viewer.options == .standard)
+        // The planets' settings: the readout shows the Dragon Hand only when it is fitted.
+        #expect(try await Self.send("dragon-hand on", to: path) == "dragon-hand on (hypothetical)\n")
+        #expect(try await Self.send("readout", to: path).contains("dragon hand: ascending node "))
+        #expect(try await Self.send("planet-calibration exact", to: path) == "planet-calibration at the epoch, pin gears exactly\n")
+        #expect(viewer.options == ReconstructionOptions(planetCalibration: .exact, dragonHand: true))
+        #expect(try await Self.send("dragon-hand off", to: path) == "dragon-hand off\n")
+        #expect(try await Self.send("readout", to: path).contains("dragon hand: off"))
+        _ = try await Self.send("planet-calibration whole-tooth", to: path)
+        #expect(viewer.options == .standard)
         for refused in ["leap-step sometimes", "step-ring now", "moon-phase", "moon-phase carman-di-cocco 1",
-                        "moon-phase differential 19", "moon-phase wright", "calendar-ring", "calendar-ring 360"] {
+                        "moon-phase differential 19", "moon-phase wright", "calendar-ring", "calendar-ring 360",
+                        "dragon-hand", "dragon-hand maybe", "planet-calibration", "planet-calibration rounded"] {
             #expect(try await Self.send(refused, to: path).hasPrefix("error"), "\(refused)")
         }
     }

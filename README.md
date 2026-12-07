@@ -29,7 +29,9 @@ hours, and the Saros cell's eclipse glyph), the Moon's longitude and phase, with
 (the phase by the 2021 gearing or Carman & Di Cocco's, `--moon-phase`), the mean and true Sun,
 and the Egyptian date on the calendar ring, which steps back a day every fourth year by itself or
 by hand (`--leap-step manual`), or, as a switch (`--calendar-ring 354`), Budiselic et al.'s 354-day
-lunar ring read by their hypothetical lunar-day pointer; the Sun and Moon checked against NASA JPL's ephemeris; and the layout
+lunar ring read by their hypothetical lunar-day pointer; the five planets on the 2021 model's
+hypothetical trains, calibrated at the epoch (`--planet-calibration`), and the optional Dragon Hand
+(`--dragon-hand on`); the Sun, Moon and planets checked against NASA JPL's ephemeris; and the layout
 of both faces as flat drawings, `--layout`: on the back every arbor, the spirals and small dials
 and the pointers at a date; on the front the dial's rings and zodiac, the pillars and plates, and
 the Date pointer at a date. The plan is in [docs/plan.md](docs/plan.md).

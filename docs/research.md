@@ -39,7 +39,7 @@ These are the owner's to make; none is settled by the evidence. Recommendations 
 | Dragon Hand (nodes) | Include / Omit / Optional | No physical evidence; the authors call it an option \[F2021-SI p.9\] | Optional, off by default, labelled hypothetical |
 | Planets | 2021 rings / hide / alternatives later | All five front trains are reconstructions; Venus best supported (Fragment D) | 2021 rings, labelled hypothetical |
 | Planet calibration date | Any date | The original was calibrated to the sky on a chosen date, in whole-tooth steps \[FJ2012 §3.9\] | 205 BC epoch, so all outputs share one start |
-| Tooth quantization of calibration | Exact / Whole-tooth steps (360°/56 ≈ 6.4° on the 2021 superior planets) | Whole-tooth is how the original could be set; exact is cleaner | Whole-tooth, as a setting |
+| Tooth quantization of calibration | Exact / Whole-tooth steps (one tooth of the pin gear: 5.1° to 18° on the 2021 trains, step 7a) | Whole-tooth is how the original could be set; exact is cleaner | Whole-tooth, as a setting |
 | Test strictness | Two-sided (fail if too accurate too) / One-sided | Two-sided catches a hidden modern ephemeris; needs error bands, partly unsourced | Two-sided where bands are sourced |
 | Case size | 315 × 190 × 100 mm \[F2006\] / 34 × 18 × 9 cm (Wikipedia) | Both uncertain; cosmetic | A setting |
 
@@ -161,9 +161,9 @@ Gear ratios fix rates; these fix starting angles. Back dials and the Moon have p
 | Calendar epoch | Conjunction of 23 Aug 205 BC starts Corinthian year 205/204, which is year 1 on the Games dial (204/203 is year 1 of the 144th Olympiad; its games fell at the end of 205/204) | \[I2017, J2020\] via research notes |
 | Metonic months | Phoinikaios, Kraneios, Lanotropios, Machaneus, Dodekateus, Eukleios, Artemisios, Psydreus, Gameilios, Agrianios, Panamos, Apellaios; month IV repeated in years 1, 3, 6, 9, 11, 14, 17 (235 months). Months start at first crescent | \[F2008-SI; J2017\] |
 | Callippic | 27,759 days = 4 × 6,940 − 1; lost day handled by the leap-day scheme | \[F2021-SI p.53; F2008-SI\] |
-| Planets | Procedure: set each pin gear to the planet's phase on a calibration date, then the pointer to its observed longitude. Settable only in whole-tooth steps of the fixed gear | \[FJ2012 §3.9\] |
+| Planets | Procedure: set each pin gear to the planet's phase on a calibration date, then the pointer to its observed longitude. Settable only in whole-tooth steps, where the pin gear meshes | \[FJ2012 §3.9\] |
 
-For the app: take the planets' longitudes on the chosen calibration date from JPL Horizons (DE441) and solve each mechanism's pin phase; optionally round to whole teeth (360°/56 ≈ 6.4° for the 2021 superior planets; 360°/51 for Mercury and Venus). Record the date and method as a decision, since the original values are unknown. Mechanisms were designed with outputs aligned to b1's four spokes to make calibration easier \[F2021-SI §6.2.5\].
+For the app: take the planets' longitudes on the chosen calibration date from JPL Horizons (DE441) and solve each mechanism's pin phase; optionally round to whole teeth. Done in step 7a: the pin gear rounded to one of its own teeth (chosen): FJ2012 §3.9 steps by the fixed gear's teeth because its pin gears mesh the fixed gear, while the 2021 pin gears mesh an idler ([planets](features/planets.md)). Mechanisms were designed with outputs aligned to b1's four spokes to make calibration easier \[F2021-SI §6.2.5\].
 
 ## Eclipse prediction
 
@@ -291,7 +291,7 @@ Nothing below blocks the core: the gear engine, ratios, calibration and astronom
 | Back-plate arbor positions (x, y) | Drawing the back gearing; not the kinematics | Meshing pairs fix centre distances (sums of pitch radii); angles must be measured from \[F2006\] gearing figures, the CT volume (Harvard Dataverse) or the fragment scans, or chosen and documented. One published distance: axes n–o 24.4 mm. Done in step 3a from IAM2016 §1.5's axis distances: [layout](features/layout.md) |
 | Dial dimensions: zodiac, calendar and planet ring radii; spiral pitch and cell spacing of the Metonic and Saros dials; subsidiary dial sizes and positions | Drawing the dials | Back done in step 3a, front in step 3b: zodiac and calendar from \[CE2019\] scaled by \[IAM2016 §1.5 (7)\], planet rings measured on \[F2021 Fig. 7\]: [layout](features/layout.md) |
 | Freeth 2014 supporting information (Tables S1–S6, Note S4) | Index-letter tables and revised glyph-time readings for the eclipse tests | Now in hand \[F2014-SI\] |
-| Planet calibration values | Starting phases of the five planets | Not published as numbers; becomes an owner decision using the procedure in Epoch and calibration |
+| Planet calibration values | Starting phases of the five planets | Not published as numbers. Done in step 7a from JPL's sky at the epoch: [planets](features/planets.md) |
 | Other reconstructions' tooth counts (Wright; Freeth & Jones 2012 front; Voulgaris Draconic gearing) | Only if alternatives are wanted | Wright's papers (paywalled: Antiquarian Horology 2003–07, Almagest 2013); \[FJ2012\] (have) for the 2012 front |
 | Licence of the Harvard Dataverse CT dataset | Only if the CT volume is used directly | The dataset's page |
 | Hypothetical back gears' modules | Exact drawing of n1–n3, p1–p2, m3, the Callippic gear | Choose modules that close each centre distance, as the 2021 authors do for theirs. Chosen in step 3a: [layout](features/layout.md) |
@@ -358,7 +358,7 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 | SKF-A | Pakzad, Fragment A CT surface model, [Sketchfab](https://sketchfab.com/models/d7f48c8999c5406db1a9edba8a350a47) | CC BY 4.0 | Visual reference |
 | SHAM | Shambaugh, [SolidWorks CAD](https://theshamblog.com/cad-files-for-the-antikythera-mechanism/) (2014) | CC BY-NC-SA 4.0 | Cross-check only (2006/2012 model, known errors) |
 | SPIN | Spinellis, [Antikythera emulator](https://www.spinellis.gr/sw/ameso/index.en.html) | MIT | Cross-check of back gearing |
-| M1998 | Meeus, *Astronomical Algorithms*, 2nd ed. (Willmann-Bell, 1998): ch. 7 "Julian Day", ch. 25 "Solar Coordinates", ch. 47 "Position of the Moon" | Book (algorithm and worked examples are facts) | Ch. 7: calendar dates to and from Julian days, Julian calendar before 15 Oct 1582; the examples in its Table 7.a test the conversion. Ch. 25: the Sun's mean motion and equation of center; ch. 47: the Moon's mean motion and its largest periodic terms (evection, variation, annual equation), the sizes the sky tests expect (step 6a) |
+| M1998 | Meeus, *Astronomical Algorithms*, 2nd ed. (Willmann-Bell, 1998): ch. 7 "Julian Day", ch. 25 "Solar Coordinates", ch. 31 "Elements of the Planetary Orbits", ch. 47 "Position of the Moon" | Book (algorithm and worked examples are facts) | Ch. 7: calendar dates to and from Julian days, Julian calendar before 15 Oct 1582; the examples in its Table 7.a test the conversion. Ch. 25: the Sun's mean motion and equation of center; ch. 47: the Moon's mean motion and its largest periodic terms (evection, variation, annual equation), the sizes the sky tests expect (step 6a); also the Moon's mean node (step 7a). Ch. 31, Table 31.A: the planets' and the Earth's mean longitudes, perihelia and eccentricities, for the planets' expected drift and equations of center (step 7a) |
 
 ### Papers still wanted
 
