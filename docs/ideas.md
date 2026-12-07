@@ -53,11 +53,16 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   with credit, like the numbers; their figures are never copied (owner, 2026-12-06).
 - **Lettering: both** (owner, 2026-12-06): a setting switching between Greek capitals as
   inscribed and English labels and transliterations.
-- **Guide mode** (owner, 2026-12-06: would like): explains what each part does and how to read
-  the machine's output, e.g. click or hover a part for an explanation, or a guided tour of the
-  dials. The owner liked the "guide" part of https://cacm.acm.org/research/the-antikythera-mechanism/
-  (not readable here, HTTP 403: the owner will paste it or describe what they liked). The guide's
-  content is data the window shows, not text in UI code ("every action runs without the window").
+- **Guide mode** (owner, 2026-12-06: would like): a help mode that tints each dial region its own
+  color (front: calendar ring, zodiac, Moon, planets; back: Metonic, Games, Saros, Exeligmos) and
+  shows a side panel with one explanation card per dial in the matching color, plus General help,
+  the other side's description, and Close. Modeled on Skoulatos & Brandl's digital model, the help
+  menus the owner liked in [BRU2020 Figs. 12–13, PDF p.10]; its sidebar "Structure of the
+  Antikythera Mechanism" (PDF p.17) is a plain outline of the dials, a base for the cards' wording.
+  The cards' text is data the window shows, not text in UI code ("every action runs without the
+  window").
+- **Gear-train schematic:** every train from b1 to each output as a flat diagram, as in Lin &
+  Yan's models [BRU2020 Fig. 14]; an explanatory view beside the 3D model.
 
 ## Video
 
