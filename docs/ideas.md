@@ -42,6 +42,9 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   glyphs and index letters [F2014], Fragment C's zodiac and calendar marks [CE2019; ECT2010],
   about 80 of the calendar holes [V2025-ZOD], 27 of the 30 surviving gears in Fragment A
   [F2021-SI p.1–2]. A field of the options value, so the command line and control channel have it.
+- **Evidence-only preset:** one click hides every hypothetical part (planets, Dragon Hand,
+  Callippic gearing), leaving the front with the Sun and Moon only, as the Thessaloniki team's
+  models include only what is proven [AUTH2019]. A companion to the evidence view.
 - **Fragments in place:** the real fragments' scans (A, B, C, G-1, CC BY 4.0 [NYU-FRAG])
   superimposed on the model where they belong, semi-transparent, aligned to their gears. Needs
   each scan fitted into place; only those four fragments are scanned openly (owner's idea,
@@ -60,7 +63,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   menus the owner liked in [BRU2020 Figs. 12–13, PDF p.10]; its sidebar "Structure of the
   Antikythera Mechanism" (PDF p.17) is a plain outline of the dials, a base for the cards' wording.
   The cards' text is data the window shows, not text in UI code ("every action runs without the
-  window").
+  window"). Tone model: one short plain paragraph per dial, and a history timeline that could
+  become an "about" card, as in [AUTH2019]; its wording is copyrighted, a model, not a source.
 - **Gear-train schematic:** every train from b1 to each output as a flat diagram, as in Lin &
   Yan's models [BRU2020 Fig. 14]; an explanatory view beside the 3D model.
 
