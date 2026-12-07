@@ -12,15 +12,15 @@
 <circle cx="0" cy="0" r="65.00" fill="none" stroke="#9a9a9a" stroke-width="0.25"/>
 <circle cx="0" cy="0" r="65.00" fill="none" stroke="#9a9a9a" stroke-width="0.25" stroke-dasharray="2 1"/>
 <circle cx="0" cy="0" r="9.00" fill="none" stroke="#9a9a9a" stroke-width="0.25" stroke-dasharray="2 1"/>
-<polygon class="strap" points="22.34,58.68 43.69,45.09 -22.34,-58.68 -43.69,-45.09" fill="none" stroke="#9a9a9a" stroke-width="0.3"/>
+<polygon class="strap" points="42.70,46.03 57.40,25.44 -42.70,-46.03 -57.40,-25.44" fill="none" stroke="#9a9a9a" stroke-width="0.3"/>
 <polygon class="pillar" points="63.66,6.25 63.90,-2.84 56.90,-3.03 56.66,6.06" fill="none" stroke="#555" stroke-width="0.3"/>
 <polygon class="pillar" points="-6.25,63.66 2.84,63.90 3.03,56.90 -6.06,56.66" fill="none" stroke="#555" stroke-width="0.3"/>
 <polygon class="pillar" points="-63.66,-6.25 -63.90,2.84 -56.90,3.03 -56.66,-6.06" fill="none" stroke="#555" stroke-width="0.3"/>
 <polygon class="pillar" points="6.25,-63.66 -2.84,-63.90 -3.03,-56.90 6.06,-56.66" fill="none" stroke="#555" stroke-width="0.3"/>
-<polygon class="pillar" points="21.82,58.47 26.43,56.54 24.73,52.48 20.12,54.42" fill="none" stroke="#888" stroke-width="0.3"/>
-<polygon class="pillar" points="40.02,47.89 43.73,44.53 40.77,41.27 37.07,44.63" fill="none" stroke="#888" stroke-width="0.3"/>
-<polygon class="pillar" points="-40.02,-47.89 -43.73,-44.53 -40.77,-41.27 -37.07,-44.63" fill="none" stroke="#888" stroke-width="0.3"/>
-<polygon class="pillar" points="-21.82,-58.47 -26.43,-56.54 -24.73,-52.48 -20.12,-54.42" fill="none" stroke="#888" stroke-width="0.3"/>
+<polygon class="pillar" points="42.13,46.04 45.68,42.52 42.59,39.40 39.04,42.92" fill="none" stroke="#888" stroke-width="0.3"/>
+<polygon class="pillar" points="55.05,29.41 57.23,24.91 53.27,22.99 51.09,27.49" fill="none" stroke="#888" stroke-width="0.3"/>
+<polygon class="pillar" points="-55.05,-29.41 -57.23,-24.91 -53.27,-22.99 -51.09,-27.49" fill="none" stroke="#888" stroke-width="0.3"/>
+<polygon class="pillar" points="-42.13,-46.04 -45.68,-42.52 -42.59,-39.40 -39.04,-42.92" fill="none" stroke="#888" stroke-width="0.3"/>
 <circle cx="0" cy="0" r="34.50" fill="none" stroke="#6b5a3a" stroke-width="0.25" stroke-dasharray="1.2 0.8"/>
 <circle cx="0" cy="0" r="38.90" fill="none" stroke="#6b5a3a" stroke-width="0.25" stroke-dasharray="1.2 0.8"/>
 <circle cx="0" cy="0" r="43.70" fill="none" stroke="#6b5a3a" stroke-width="0.25" stroke-dasharray="1.2 0.8"/>

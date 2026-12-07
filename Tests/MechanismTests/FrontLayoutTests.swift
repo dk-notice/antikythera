@@ -95,7 +95,8 @@ import Testing
     }
 
     /// The short pillars come in two pairs on opposite sides, near Spokes B and D, each under the
-    /// Strap; the Strap is inclined 11° to those spokes [F2021-SI p.37].
+    /// Strap; the Strap is inclined 11° to those spokes [F2021-SI p.37], its B end turned
+    /// anticlockwise towards Spoke A [F2021-SI Fig. S21].
     @Test func shortPillarsCarryTheStrap() {
         let pillars = FrontLayout.shortPillars
         #expect(pillars.count == 4)
@@ -120,7 +121,7 @@ import Testing
             #expect(abs(min(Self.degreesApart(bearing, 120), Self.degreesApart(bearing, 300)) - 11) < 1e-9)
         }
         let spokeB = GearSpec.b1.firstSpoke * 180 / .pi + 90
-        #expect(abs(FrontLayout.strapDirection - spokeB) == 11)
+        #expect(FrontLayout.strapDirection == spokeB - 11)
     }
 
     /// The Circular Plate covers the long pillars that carry it, and its hole clears the output

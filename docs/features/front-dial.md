@@ -103,8 +103,10 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - **Colors:** the hypothetical pointers that lie over the pale rings (the Sun's, the lunar-day
   pointer, the Dragon Hand) are a darker gray (`darkPaleBronze`), as the back pointers are dark
   bronze against bronze; the window's label reads "Pale and gray parts: hypothetical".
-- **The center:** the nested output tubes (8.8 mm [F2021-SI p.19]) fill the Date disc's middle,
-  and the Moon's central arbor comes through them.
+- **The center:** the nested output tubes (8.8 mm [F2021-SI p.19]), drawn as one from the Strap,
+  fill the Date disc's middle, and the Moon's central arbor comes through them; the mean Sun's
+  tube runs on to b0 under the Moon pointer, which turns the crown gear q1 set in the pointer, and
+  q1 the phase sphere ([front-gearing.md](front-gearing.md)).
 
 ## Files
 

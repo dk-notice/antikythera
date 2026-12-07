@@ -1,0 +1,65 @@
+import Foundation
+import Testing
+@testable import Mechanism
+
+/// The gearing on b1's front computes what the front dial shows: each pin gear turns at its
+/// planet's period relation, the nodes' output at the Dragon Hand's rate, and each follower,
+/// worked out from where its pin really is, points where the planet's ring does, give or take a
+/// fixed angle, at every date.
+@Suite struct FrontGearingTests {
+    /// Dates from 500 BC to AD 2100, uneven, so the pins are caught all round their gears.
+    static let moments: [Moment] = [Epoch.moment] + (0..<60).map { k in
+        Moment(julianDay: CalendarDate("-499-01-01")!.moment.julianDay + Fraction(Int128(k) * 15_873_271, 1000))
+    }
+
+    /// The pin gear turns, relative to b1, the planet's synodic cycles per year: Mercury 1513/480,
+    /// Venus 289/462 [F2021-SI Fig. S21]; the nodes' 48 turns −5/93 a year [F2021-SI p.25].
+    @Test func trainsTurnAtTheirPeriodRelations() {
+        #expect(FrontGearing.gear("mercury 20").turnsOnB1 == Fraction(1513, 480))
+        #expect(FrontGearing.gear("r1").turnsOnB1 == Fraction(289, 462))
+        for planet in [Planet.Name.mercury, .venus] {
+            #expect(FrontGearing.gear(FrontGearing.pinGear(planet)!).turnsOnB1 == Planet.Train.of(planet).synodicTurnsPerYear)
+        }
+        #expect(Fraction(1) + FrontGearing.gear("nodes 48").turnsOnB1 == DragonHand.turnsPerYear)
+        #expect(Fraction(1) + FrontGearing.gear("nodes 48").turnsOnB1 == Fraction(-5, 93))
+    }
+
+    /// A fixed gear stands still at every date.
+    @Test func fixedGearsDontTurn() {
+        for moment in Self.moments {
+            for label in ["51", "nodes 49"] {
+                let a = FrontGearAngles.angle(of: label, at: moment)
+                #expect(min(a, 2 * .pi - a) < 1e-9, "\(label)")
+            }
+        }
+    }
+
+    /// The follower points at the pin, which the gears turn; the ring's marker is fixed on the
+    /// follower's tube, so it must keep the same angle to the follower at every date, with either
+    /// calibration. A wrong ratio, sign, pin distance or pin gear place would make it wander.
+    @Test func followerPointsWhereTheRingDoes() {
+        for planet in [Planet.Name.mercury, .venus] {
+            for calibration in [ReconstructionOptions.PlanetCalibration.wholeTooth, .exact] {
+                var options = ReconstructionOptions.standard
+                options.planetCalibration = calibration
+                let offsets = Self.moments.map { moment in
+                    let ring = FrontDials(at: moment, options: options).planets[planet]!
+                    return FrontDials.degrees(FrontGearAngles.follower(planet, at: moment, options: options) - ring)
+                }
+                let spread = offsets.map { min(abs($0 - offsets[0]), 360 - abs($0 - offsets[0])) }.max()!
+                #expect(spread < 1e-6, "\(planet) \(calibration): the ring wanders \(spread)° from its follower")
+            }
+        }
+    }
+
+    /// The Dragon Hand is on the 48's tube: it keeps the same angle to the 48 at every date.
+    @Test func dragonHandTurnsWithTheNodesOutput() {
+        var options = ReconstructionOptions.standard
+        options.dragonHand = true
+        let offsets = Self.moments.map { moment in
+            FrontDials.degrees(FrontGearAngles.angle(of: "nodes 48", at: moment) * 180 / .pi - FrontDials(at: moment, options: options).dragonHand!)
+        }
+        let spread = offsets.map { min(abs($0 - offsets[0]), 360 - abs($0 - offsets[0])) }.max()!
+        #expect(spread < 1e-6)
+    }
+}

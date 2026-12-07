@@ -138,13 +138,16 @@ public enum FrontLayout {
                       provenance: .measured("45° from the spokes [FJ2012 §2.7.2]; radius chosen"))
     }
 
-    /// The Strap, carried by the short pillars: inclined 11° to the spokes [F2021-SI p.37], here
-    /// to Spokes B and D, turned clockwise from them (which way isn't published: chosen). Its
+    /// The Strap, carried by the short pillars: inclined 11° to the spokes [F2021-SI p.37], to
+    /// Spokes B and D, its B end turned anticlockwise towards Spoke A, as the 2021 layout draws it
+    /// [F2021-SI Fig. S21]; so Mercury's pin gear at the B end and Venus's at the D end both lie on
+    /// its axis (`FrontGearLayout`). Hypothetical: no Strap survives, only the short pillars'
+    /// shoulders it sat on. Its
     /// width matches the D-plate soldered to it, 25.3 mm, "commensurate with the assumed width of
     /// the Strap, based on the separation of the short pillars" [F2021-SI p.36]; its length, 123.0
     /// mm, and thickness are the 2012 model's Date Plate on the same pillars [FJ2012 §4.2.1],
     /// 1.6 mm in 2021 [F2021-SI §6.2.2].
-    public static let strapDirection = GearSpec.b1.firstSpoke * 180 / .pi + 90 + 11  // [F2021-SI p.37]; side chosen (step 3b)
+    public static let strapDirection = GearSpec.b1.firstSpoke * 180 / .pi + 90 - 11  // [F2021-SI p.37, Fig. S21] (step 7c)
     public static let strapWidth = 25.3       // [F2021-SI p.36]
     public static let strapLength = 123.0     // [FJ2012 §4.2.1]
     public static let strapThickness = 1.6    // [F2021-SI §6.2.2]

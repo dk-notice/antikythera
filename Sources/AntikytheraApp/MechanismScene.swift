@@ -15,7 +15,8 @@ import simd
 /// round with the e3/e4 table, so their places are worked out for each moment; the pin on k1 and
 /// the short axles k1 and k2 turn on go round with them. The back dials' pointers
 /// (`BackDialPointers`) and the front's ring display and pointers (`FrontDial`) are drawn with or
-/// without the plates; the engraved scales only with them.
+/// without the plates; the engraved scales only with them. The gearing on b1's front, its pillars
+/// and the Strap (`FrontGearTrains`), turning with b1, are drawn always, as the back gears are.
 @MainActor
 final class MechanismScene {
     private struct Part {
@@ -40,6 +41,8 @@ final class MechanismScene {
     /// The front dial: the Dial Plate round it and the calendar ring (with the front plate), and
     /// the ring display, pointers and spheres (always).
     private let frontDial: FrontDial
+    /// The gearing on b1's front, between b1 and the Strap, with the pillars and the Strap.
+    private let frontGears: FrontGearTrains
 
     init(renderer: FrameRenderer) throws {
         gears = try BackGearAngles.gears.map { label in
@@ -94,6 +97,7 @@ final class MechanismScene {
                   offset: SIMD3(0, 0, frontZ)), Material.bronze)
         }
         frontDial = try FrontDial(renderer: renderer)
+        frontGears = try FrontGearTrains(renderer: renderer)
         // The eclipse glyphs, engraved in their Saros cells like the scales (`BackDialLayout.glyphMark`).
         let glyphMarks = Part(mesh: try renderer.upload(LetteringShape.mesh(EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark),
                                                                             depth: BackDialPointers.engravingDepth)),
@@ -125,6 +129,7 @@ final class MechanismScene {
         items += shafts.map { DrawItem(mesh: $0.mesh, transform: Self.placed($0.offset, turnedBy: 0), material: .bronze) }
         items += pointers.items(at: moment, options: options)
         items += frontDial.items(at: moment, options: options)
+        items += frontGears.items(at: moment, options: options)
         if shown.contains(.front) { items += frontDial.plateItems(at: moment, options: options) }
         for plate in Plate.allCases where shown.contains(plate) {
             items += plates[plate, default: []].map {
