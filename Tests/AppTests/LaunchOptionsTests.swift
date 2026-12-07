@@ -90,9 +90,11 @@ import Mechanism
         #expect(options.date?.year == -194)
     }
 
-    /// Both plates, which carry the dials, are drawn unless the list says otherwise.
-    @Test func bothPlatesAreShownUnlessListed() throws {
-        #expect(try #require(parse("--render a.png")).plates == [.back, .front])
+    /// All three plates (the two that carry the dials and the Circular Plate) are drawn unless
+    /// the list says otherwise.
+    @Test func allPlatesAreShownUnlessListed() throws {
+        #expect(try #require(parse("--render a.png")).plates == [.back, .front, .circular])
+        #expect(try #require(parse("--render a.png --plates front,circular")).plates == [.front, .circular])
         #expect(try #require(parse("--render a.png --plates front,back")).plates == [.front, .back])
         #expect(try #require(parse("--plates back")).plates == [.back])
         #expect(try #require(parse("--plates none")).plates == [])

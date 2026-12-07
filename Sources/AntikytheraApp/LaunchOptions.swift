@@ -34,7 +34,7 @@ import Mechanism
 /// pin gears were set at the epoch (whole-tooth by default), and whether the hypothetical Dragon
 /// Hand is fitted (off by default).
 ///
-/// `--plates` lists the plates to draw, `front,back`, `front`, `back` or `none` (the default:
+/// `--plates` lists the plates to draw from `front`, `back` and `circular`, comma-separated, or `none` (the default, all three:
 /// `Plate.shownByDefault`).
 ///
 /// Dates are UT, Julian calendar before 15 October 1582: `-204-05-12`, `2026-12-06T18:30`.
@@ -65,8 +65,8 @@ struct LaunchOptions: Equatable {
     var dragonHand = false
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates front,back|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--size <width>x<height>]
+        usage: Antikythera [--date <date>] [--view front|back] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back] [--plates front,back,circular|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--size <width>x<height>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
@@ -129,7 +129,7 @@ struct LaunchOptions: Equatable {
                 options.view = view
             case "--plates":
                 guard let text = rest.popFirst(), let plates = Plate.set(from: text) else {
-                    return .failure(CommandError("--plates needs front, back, front,back or none"))
+                    return .failure(CommandError("--plates needs a list of front, back and circular, or none"))
                 }
                 options.plates = plates
             case "--pointer-reset":

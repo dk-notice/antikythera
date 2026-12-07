@@ -39,8 +39,6 @@ struct FrontDial {
     }
     /// The Date disc's central hole, round the output tubes (8.8 mm [F2021-SI p.19] and 0.2 mm).
     static let dateDiscHole = FrontLayout.circularPlateHole
-    /// The output tubes' outside: 8.8 mm from the axis [F2021-SI p.19].
-    static let tubeRadius = 8.8  // [F2021-SI p.19]
     /// The central Moon arbor, out through the tubes to the Moon pointer.
     static let moonArborRadius = 1.5      // chosen (step 6b)
 
@@ -123,8 +121,6 @@ struct FrontDial {
     /// The lunar-day pointer, with the 354 ring only, and the arbor reaching up to it when the
     /// stack is lifted.
     private let lunarDayPointer: Part
-    /// The nested output tubes, drawn as one, from the Strap to the Date disc.
-    private let tubes: Part
     /// The mean Sun's tube, from its bar to b0, and the nodes' from its 48 to the Dragon Hand: one
     /// millimeter long, stretched to reach (they rise with the lifts).
     private let unitTube: [FrontGearLayout.Tube: MeshHandle]
@@ -207,9 +203,6 @@ struct FrontDial {
         let arborFrom = Self.discMiddle("date"), arborTo = Self.moonMiddle
         arbor = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: Self.moonArborRadius, length: arborTo - arborFrom)),
                      z: (arborFrom + arborTo) / 2, material: .bronze)
-        let tubesFrom = FrontGearLayout.strapMiddle + FrontLayout.strapThickness / 2, tubesTo = Self.discMiddle("date") + Self.discThickness / 2
-        tubes = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: Self.tubeRadius, length: tubesTo - tubesFrom)),
-                     z: (tubesFrom + tubesTo) / 2, material: .bronze)
         halfSphere = try renderer.upload(SphereShape.hemisphere(radius: FrontDialLayout.moonSphereDiameter / 2))
         unitTube = try Dictionary(uniqueKeysWithValues: [FrontGearLayout.Tube.meanSun, .nodes].map {
             ($0, try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.tubeRadius($0), length: 1)))
@@ -300,7 +293,6 @@ struct FrontDial {
         var arborPlace = Self.turned(dials: 0, z: arbor.z + lift / 2)
         arborPlace.columns.2 *= Float((Self.moonMiddle + lift - Self.discMiddle("date")) / (Self.moonMiddle - Self.discMiddle("date")))
         items.append(DrawItem(mesh: arbor.mesh, transform: arborPlace, material: arbor.material))
-        items.append(DrawItem(mesh: tubes.mesh, transform: Self.turned(dials: 0, z: tubes.z), material: tubes.material))
         // The mean Sun's tube reaches b0 under the Moon pointer; the nodes' reaches the Dragon Hand.
         items.append(tube(.meanSun, from: FrontGearLayout.tubeStart(.meanSun), to: Self.b0Middle + lift))
         if dials.dragonHand != nil {

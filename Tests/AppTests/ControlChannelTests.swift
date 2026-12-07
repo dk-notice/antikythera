@@ -68,9 +68,10 @@ import Renderer
         #expect(FileManager.default.fileExists(atPath: image.path))
     }
 
-    /// `plates` shows and hides the plates, as View → Plates does: both plates, shown at first,
+    /// `plates` shows and hides the plates, as View → Plates does: all three, shown at first,
     /// hide the gearing behind them; `plates none` shows the gearing, and showing the plates again
-    /// covers it, frame for frame as before.
+    /// covers it, frame for frame as before. Seen from the front without the front plate, the
+    /// Circular Plate covers b1's gearing until it is hidden too.
     @Test func platesCommandShowsAndHidesThePlates() async throws {
         let renderer = try FrameRenderer()
         let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
@@ -80,7 +81,7 @@ import Renderer
         defer { channel.close() }
         func frame() throws -> [UInt8] { try renderer.renderOffscreen(viewer.currentScene(), width: 160, height: 100).bgraBytes }
 
-        #expect(viewer.plates == [.back, .front])
+        #expect(viewer.plates == [.back, .front, .circular])
         let covered = try frame()
         #expect(try await Self.send("plates none", to: path) == "plates none\n")
         #expect(viewer.plates.isEmpty)
@@ -88,9 +89,14 @@ import Renderer
         #expect(gearing != covered)
         #expect(try await Self.send("plates back", to: path) == "plates back\n")
         #expect(viewer.plates == [.back])
-        #expect(try await Self.send("plates back,front", to: path) == "plates back,front\n")
-        #expect(viewer.plates == [.front, .back])
+        #expect(try await Self.send("plates front,back,circular", to: path) == "plates back,circular,front\n")
+        #expect(viewer.plates == [.front, .back, .circular])
         #expect(try frame() == covered)
+        _ = try await Self.send("view front", to: path)
+        #expect(try await Self.send("plates circular", to: path) == "plates circular\n")
+        let plateShown = try frame()
+        _ = try await Self.send("plates none", to: path)
+        #expect(try frame() != plateShown)
         #expect(try await Self.send("plates side", to: path).hasPrefix("error"))
     }
 

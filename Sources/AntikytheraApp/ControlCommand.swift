@@ -10,7 +10,7 @@ import Mechanism
 ///     view front|back      look at a face
 ///     camera <yaw> <pitch> <distance>   orbit and zoom: degrees, degrees, millimeters (what
 ///                          dragging and scrolling in the window do)
-///     plates front,back|front|back|none   which plates to draw
+///     plates <list>|none   which plates to draw: front, back, circular, comma-separated
 ///     capture <file.png>   save the window's frame as a PNG (an absolute path)
 ///     readout              the moment and every dial's reading, as `--readout` prints them
 ///     pointer-reset auto|manual   how the spiral pointers get back to the inner end of their slot
@@ -49,7 +49,7 @@ enum ControlCommand: Equatable {
     /// True: fitted.
     case dragonHand(Bool)
 
-    static let usage = "commands: date <date>, view front|back, camera <yaw°> <pitch°> <distance mm>, plates front,back|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off"
+    static let usage = "commands: date <date>, view front|back, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -76,7 +76,7 @@ enum ControlCommand: Equatable {
                                                 distance: numbers[2])))
         case "plates":
             guard let plates = Plate.set(from: argument) else {
-                return .failure(CommandError("plates needs front, back, front,back or none"))
+                return .failure(CommandError("plates needs a list of front, back and circular, or none"))
             }
             return .success(.plates(plates))
         case "capture":
