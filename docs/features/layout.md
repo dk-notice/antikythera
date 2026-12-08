@@ -6,9 +6,11 @@ Places everything on both faces of the mechanism before any of it is drawn in 3D
 where each arbor behind b1 stands, which layer each gear turns in, the back plate's outline, the
 two spirals and the three small dials, and which way each pointer stands for a date. On the
 front: the radius of every ring of the dial, where the zodiac's 0° stands, b1's angle against it,
-the pillars on b1, the Strap and the Circular Plate they carry, and the front plates. Every number
-is marked measured (with its source) or chosen. The app draws each face as a flat picture, from
-the same numbers the code uses.
+the pillars on b1, the Strap and the Circular Plate they carry, the gears on b1 and the Circular
+Plate, and the front plates. Every number is marked measured (with its source) or chosen. The app
+draws each face as a flat picture, from the same numbers the code uses, and draws one train on
+its own the same way: only that train's gears, each with its name and teeth, and its table of
+turns.
 
 ![The back face at the start of Metonic year 1](layout-back.svg)
 
@@ -29,8 +31,15 @@ the middle of its blank sector, where the surviving pointers stand.*
 *205 BC May 12, 13:21 UT, the epoch, seen from the front. The Date pointer (red) stands at the
 mean Sun, 46.53°, in Tauros; b1 has turned 16.53° from where Fragment A shows it, so Spoke A,
 which carries the pointer, points the same way. Gray: b1's teeth circle, the Circular Plate and
-its hole, the Strap and the eight pillars, turned with b1. Dashed rings are the 2021 display's
-planets and true Sun (hypothetical).*
+its hole, the Strap, the eight pillars and the pitch circles of the gearing on b1 and the
+Circular Plate, turned with b1 (dashed: hypothetical, all of them but r1). Dashed rings are the
+2021 display's planets and true Sun (hypothetical).*
+
+![The Moon's train at the epoch, on both faces](layout-train-moon.svg)
+
+*The Moon's train at the epoch: behind b1 (left, seen from the back) the gears from b2 through
+l, m, the e3/e4 table with k1 and k2 on it and back to b3; in front (right) b0 and q1, which
+turns the phase sphere, and the Moon pointer in red. Below, the table `--train moon` prints.*
 
 ## How to use it
 
@@ -42,6 +51,16 @@ planets and true Sun (hypothetical).*
 writes the drawing as an SVG file, pointers at the date (without `--date`, now; without
 `--face`, the back). Open it in a browser or any image viewer. The numbers themselves are in
 `BackLayout` and `BackDialLayout` for the back, `FrontLayout` for the front.
+
+```
+.build/release/Antikythera --layout moon.svg --train moon --date -204-05-12T13:21
+```
+
+draws one train instead (the outputs are the ones `--train` takes: [one-train.md](one-train.md)),
+on the face its gears are on: the back dials' trains on the back, the Sun's, Date's, nodes' and
+planets' on the front, the Moon's on both side by side. It takes `--moon-phase` (with
+`--sun-distance`), `--calendar-ring` and `--dragon-hand`, which change which parts there are, and
+refuses `--face`.
 
 ## How it works: the back face
 
@@ -175,7 +194,27 @@ exactly, from the same fractions as the back gearing's mean Sun.
 | Dial Plate | 170.5 mm wide, 1.5 mm of plate above and below the dial (4.25 mm at the sides) | [IAM2016 §1.5 (7–8)] |
 | Parapegma Plates | above and below the Dial Plate, the face as tall as the back plate | IAM2016 §1.5 (8)'s assumption |
 
-## Files
+## How it works: one train
+
+`TrainDrawing` takes the train from Mechanism's `Trains`, as `--train` prints it, and draws:
+
+- **Each gear of the train** as its pitch circle about its axis where it stands at the date, bronze,
+  dashed when hypothetical, labelled "name · teeth". Back gears stand where `BackLayout` puts them
+  (k1 and k2 where the e3/e4 table has carried them, `LunarTable`); front gears where
+  `FrontGearLayout` puts them on b1, turned with b1. a1 and q1 turn on axles lying across the face
+  (the crank's, the Moon pointer's), so they show edge on, as a bar. b1 and a1, which start every
+  train, are on each face shown.
+- **A pin in a slot** as a dashed red line from the gear the pin turns with to the slot's gear, or
+  to b1's axis for a follower on the central tubes (Mercury's, Venus's, the true Sun's).
+- **The output** in red: a back dial's scale and pointer; the Date, Sun or Moon pointer; the Dragon
+  Hand; a planet's ring and stone.
+- **The rest of the face** pale: the plate or dial, the other gears fitted with those options.
+- **The table** `--train` prints, below: each part, its teeth, what drives it, what holds it, turns
+  a year and days a turn (`TrainListing.rows`).
+
+Labels on the same or nearby axes would overprint, so each tries the places round its gear in turn
+(top, bottom, right, left, the diagonals) and takes the first clear of those already placed.
+
 
 - `Sources/Mechanism/BackLayout.swift`: `PlanePoint`, `Provenance`, the axes, meshes, layers and plate
 - `Sources/Mechanism/BackDialLayout.swift`: the spirals, the small dials, each pointer's angle on
@@ -186,7 +225,8 @@ exactly, from the same fractions as the back gearing's mean Sun.
   pointer on b1, the pillars, the Strap, the Circular Plate and the front plates;
   `MainDrive.swift`: b1's turn at the epoch and the Date pointer's direction
 - `Sources/AntikytheraApp/LayoutDrawing.swift` (back) and `FrontLayoutDrawing.swift` (front): the
-  SVG drawings; `LaunchOptions.swift` (`--layout`, `--face`)
+  SVG drawings; `TrainDrawing.swift`: one train's; `LaunchOptions.swift` (`--layout`, `--face`,
+  `--train` with `--layout`)
 
 ## How it was checked
 
@@ -213,7 +253,28 @@ exactly, from the same fractions as the back gearing's mean Sun.
   b1's root circle, its corners inside the tip circle, and its inner face on the rim; the short pillars in opposite pairs under the Strap, each pair's
   middle 11° off its spoke; the Circular Plate over the long pillars, everything inside the Dial Plate.
 - `FrontLayoutDrawingTests`: the front drawing is well-formed SVG with every ring, the twelve
-  signs and 348 degree marks, the eight pillars, the Strap and the Date pointer.
+  signs and 348 degree marks, the eight pillars, the Strap, the Date pointer and a pitch circle
+  for every gear in `FrontGearing.gears`.
+- `TrainDrawingTests`:
+  - `drawsEachGearOfEveryTrainAndItsTable`: every train's drawing is well-formed SVG with a circle
+    or bar and a label for exactly its gears, and a table row for each part.
+  - `eachTrainIsOnTheFacesItsGearsAreOn`: the back dials on the back, the front outputs on the
+    front, the Moon on both, with b1 on both.
+  - `everyMeshInEveryTrainTouches`: the check on paper. Wherever a train has one gear meshing
+    another, the two drawn pitch circles are never nearer than their two radii and at most 0.5 mm
+    further apart. This holds with both moon-phase gearings at two dates. The layouts' 0.25 mm
+    allowance applies where nothing else fixes a place; measured and chosen places stand 0.2 to
+    0.4 mm: Venus's 51 ~ 44 (0.205), the nodes' 64 ~ 48 (0.232), k2 ~ e6 (0.20), e5 ~ k1
+    (0.40). Whether teeth engage is `BackGearMeshTests`' and `FrontGearMeshTests`'; a1 and q1
+    are `CrankMeshTests`' and `PhaseDeviceTests`'.
+  - `launchOptions`: `--layout --train` with the options it takes, and the refusals.
+- l1 moved 2 mm in the drawing failed `everyMeshInEveryTrainTouches` for each of the five back
+  dials' trains (one-off, step 18).
+- Every train's drawing was written from the built program and looked at, converted to PNG: Mars,
+  Mercury, the Moon and Saros at the epoch; the Sun, nodes, Jupiter, Venus and Games dial in
+  100 BC. Labels overprinted on near axes (k1 and k2, Mercury's 72 and 40) until the placement
+  above (one-off, step 18).
+- The back drawing written after the step was byte for byte the stored one (one-off, step 18).
 - The front drawing was looked at, rendered at the epoch and at the summer solstice of 205 BC
   (June 26): the pointer in Tauros at 46.53° and at 90.33°, the start of Karkinos, with b1 at
   60.33°; the long pillars at 3, 6, 9 and 12 o'clock at the epoch (one-off, step 3b).
@@ -229,6 +290,8 @@ exactly, from the same fractions as the back gearing's mean Sun.
 
 ## Not checked
 
+- The train drawings in a web browser: they were looked at through macOS's own SVG reader, and use
+  only what the face drawings already use.
 - The planet rings' radii against anything but the 2021 figure: they are the 2021 model's design.
 - The short pillars' exact places against Fragment A's photographs.
 - The chosen axes against the CT volume of Fragment A (not downloaded; its license isn't
@@ -248,7 +311,12 @@ exactly, from the same fractions as the back gearing's mean Sun.
   the Strap's corners.
 - The front drawing shows the circle of holes, not the 365 holes, and not the calendar ring's
   rotation or the Sun and Moon pointers: those are in 3D ([front-dial.md](front-dial.md)). The
-  planets are in 3D only ([planets.md](planets.md)).
+  planets are in 3D only ([planets.md](planets.md)). The eight gears on b1's own axis are
+  unlabelled, their names running across the drawing; a train's drawing names them.
+- A train's drawing shows pitch circles, not teeth, and not which layer a gear turns in: gears on
+  one axis lie inside one another. Each gear's layer, and the trains as a diagram, are later steps
+  (the exploded view, step 19; the gear-train schematic, step 42).
+- A planet's opposition stone isn't marked in a train's drawing, only its stone.
 
 ## Decisions
 
@@ -274,3 +342,9 @@ exactly, from the same fractions as the back gearing's mean Sun.
   its B end towards Spoke A, as [F2021-SI Fig. S21] draws it (step 7c; step 3b had chosen clockwise).
 - The front face's layout, as drawn here, approved (owner, 2026-12-06).
 - The back face's layout, as drawn here, approved (owner, 2026-12-06).
+- One train's drawing picks its face from the train, the Moon's both side by side, and `--face`
+  is refused with `--train`; each gear is labelled with its name and teeth, and the turns go in the
+  table below, as long fractions beside each circle would bury the drawing (owner, 2026-12-08,
+  step 18 proposal).
+- The check that a train's meshing gears touch allows 0 to 0.5 mm beyond the pitch radii, not
+  exactly the 0.25 mm allowance: measured and chosen places differ (step 18).

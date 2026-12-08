@@ -104,6 +104,7 @@ Everything the window does also runs without it. With the downloaded app, the pr
 .build/release/Antikythera --glyphs --date -204-05-12      # every eclipse glyph on the Saros dial, with its dates
 .build/release/Antikythera --layout back.svg --date -204-08-25   # the back face's layout, as an SVG drawing
 .build/release/Antikythera --layout front.svg --face front --date -204-05-12   # the front face's layout, as an SVG drawing
+.build/release/Antikythera --layout moon.svg --train moon --date -204-05-12    # one train's gears drawn flat, labelled, with its table
 .build/release/Antikythera --connections                   # what drives and holds every part, and what isn't joined yet
 .build/release/Antikythera --train saros                   # the Saros dial's train from the crank, each gear's teeth and turns
 .build/release/Antikythera --render saros.png --view back --train saros   # ...drawn alone

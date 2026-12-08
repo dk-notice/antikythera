@@ -21,7 +21,8 @@ Everything it does can also be done without the window, or sent to a running win
 - `--glyphs` lists every eclipse glyph on the Saros dial with the dates it predicts
   ([eclipse-glyphs.md](eclipse-glyphs.md));
 - `--layout` writes a flat drawing of one face as an SVG file, the back or, with `--face front`,
-  the front ([layout.md](layout.md));
+  the front, or with `--train <output>` that one train on the face its gears are on
+  ([layout.md](layout.md));
 - `--connections` prints what drives and what holds every drawn part, and the known gaps
   ([connections.md](connections.md));
 - `--train <output>` on its own prints one output's train from the crank, with each part's teeth
@@ -169,6 +170,7 @@ read the saved settings: each draws or prints what its command line says, on any
 .build/release/Antikythera --glyphs --date -204-05-12
 .build/release/Antikythera --layout back.svg --date -204-08-25
 .build/release/Antikythera --layout front.svg --face front --date -204-05-12
+.build/release/Antikythera --layout moon.svg --train moon --date -204-05-12 [--moon-phase …] [--calendar-ring 365|354] [--dragon-hand on|off]
 .build/release/Antikythera --control                         # the window, listening for commands
 .build/release/Antikythera --version                         # the version and the credits
 .build/release/Antikythera --connections [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--dragon-hand on|off]
@@ -225,7 +227,7 @@ that holds anything but a socket nobody is listening on, and leaves it alone. Op
 `--duration`, `--fps`, `--format`, `--orbit` or `--caption` without `--video`, `--date` with `--video`, `--view` with
 `--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates`, `--evidence` or `--hypothetical` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
-`--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration`, `--dragon-hand` or `--anchor` with `--glyphs` or `--layout`, `--run`, `--settings`, `--no-bar` or `--defaults` with anything but the window, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
+`--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration`, `--dragon-hand` or `--anchor` with `--glyphs` or `--layout` (but `--layout --train` takes `--moon-phase`, `--calendar-ring` and `--dragon-hand`), `--face` or `--train all` with `--layout --train`, `--run`, `--settings`, `--no-bar` or `--defaults` with anything but the window, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
 `--moon-phase carman-di-cocco`, and any option with `--connections`, or with `--train` without `--render` or `--video`, but `--moon-phase`, `--sun-distance`,
 `--calendar-ring` and `--dragon-hand`; `--train all` on its own, and `--train nodes` with `--dragon-hand off`) and unknown commands are refused rather than ignored: a bad option prints the usage
 and exits 2, a failed `--render`, `--video` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
