@@ -44,6 +44,7 @@ struct AntikytheraApp: App {
                         SettingsPanel(viewer: viewer)
                             .inspectorColumnWidth(min: 260, ideal: 300, max: 420)
                     }
+                    .sheet(isPresented: Bindable(viewer).videoSheetShown) { VideoExportSheet(viewer: viewer) }
                     .task { appDelegate.startControlChannel(for: viewer) }
             case .failure(let error):
                 Text("Antikythera can't draw: \(String(describing: error))")
@@ -53,6 +54,12 @@ struct AntikytheraApp: App {
         }
         .defaultSize(width: CGFloat(Self.defaultSize.width), height: CGFloat(Self.defaultSize.height))
         .commands {
+            CommandGroup(replacing: .importExport) {
+                if case .success(let viewer) = viewer {
+                    Button("Export Video…") { viewer.videoSheetShown = true }
+                        .keyboardShortcut("e", modifiers: .command)
+                }
+            }
             CommandGroup(after: .toolbar) {
                 if case .success(let viewer) = viewer {
                     Button(viewer.settingsShown ? "Hide Settings" : "Show Settings") { viewer.settingsShown.toggle() }

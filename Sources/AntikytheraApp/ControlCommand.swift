@@ -42,6 +42,13 @@ import Mechanism
 ///     dragon-hand on|off   whether the hypothetical Dragon Hand is fitted
 ///     anchor faithful|<date>   run the gearing on from the epoch, or re-anchor the dials: set
 ///                          up again to the sky on that date (`Reanchor`)
+///     video <path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png]
+///                          [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off]
+///                          write a movie of the date range (`Movie`) with the settings and
+///                          plates shown, from the window's camera unless a view is named; replies
+///                          at once and works on while the window runs
+///     video status         how far the movie has got, or how it ended
+///     video cancel         stop it, removing what was written
 enum ControlCommand: Equatable {
     case date(CalendarDate)
     case step(count: Int, unit: StepUnit)
@@ -67,13 +74,17 @@ enum ControlCommand: Equatable {
     case dragonHand(Bool)
     /// Nil: faithful.
     case anchor(CalendarDate?)
+    /// The movie, its camera taken from `view` or, if nil, from the window.
+    case video(Movie, view: OrbitCamera.View?)
+    case videoStatus
+    case videoCancel
 
     /// What `step` counts.
     enum StepUnit: String, CaseIterable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular,display|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular,display|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off], video status, video cancel"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -171,7 +182,7 @@ enum ControlCommand: Equatable {
             }
             return .success(.planetCalibration(calibration))
         case "dragon-hand":
-            guard let fitted = LaunchOptions.dragonHand(argument) else {
+            guard let fitted = LaunchOptions.onOff(argument) else {
                 return .failure(CommandError("dragon-hand needs on or off"))
             }
             return .success(.dragonHand(fitted))
@@ -181,6 +192,12 @@ enum ControlCommand: Equatable {
                 return .failure(CommandError("anchor needs faithful or a date (e.g. \(DateEntry.example))"))
             }
             return .success(.anchor(date))
+        case "video" where argument == "status":
+            return .success(.videoStatus)
+        case "video" where argument == "cancel":
+            return .success(.videoCancel)
+        case "video":
+            return video(argument).map { .video($0.movie, view: $0.view) }
         default:
             return .failure(CommandError("unknown command \"\(trimmed)\"; \(usage)"))
         }
@@ -188,6 +205,80 @@ enum ControlCommand: Equatable {
 }
 
 extension ControlCommand {
+    /// The words `video` takes after its path, each followed by its value.
+    private static let videoWords: Set<String> = ["from", "to", "seconds", "fps", "format", "size", "view", "orbit", "caption"]
+
+    /// `video`'s movie. Its words may come in any order; a date's value runs to the next word,
+    /// so `from 205 BC May 12 to 204 BC May 12` reads as two dates.
+    private static func video(_ argument: String) -> Result<(movie: Movie, view: OrbitCamera.View?), CommandError> {
+        var tokens = argument.split(separator: " ").map(String.init)[...]
+        guard let path = tokens.popFirst(), path.hasPrefix("/") else {
+            return .failure(CommandError("video needs an absolute path, then from <date> to <date>"))
+        }
+        var values: [String: String] = [:]
+        while let word = tokens.popFirst() {
+            guard videoWords.contains(word), values[word] == nil else {
+                return .failure(CommandError("video doesn't know \"\(word)\" here; it takes \(videoWords.sorted().joined(separator: ", ")), each once"))
+            }
+            var value: [String] = []
+            while let next = tokens.first, !videoWords.contains(next) { value.append(next); tokens.removeFirst() }
+            guard !value.isEmpty else { return .failure(CommandError("video's \(word) needs a value")) }
+            values[word] = value.joined(separator: " ")
+        }
+        guard let fromText = values["from"], let from = DateEntry.parse(fromText),
+              let toText = values["to"], let to = DateEntry.parse(toText) else {
+            return .failure(CommandError("video needs from <date> and to <date> (e.g. \(DateEntry.example))"))
+        }
+        var movie = Movie(path: path, from: from.moment, to: to.moment, duration: Movie.defaultDuration)
+        (movie.width, movie.height) = Movie.defaultSize
+        if let text = values["seconds"] {
+            guard let seconds = exactNumber(text), Fraction(0) < seconds else {
+                return .failure(CommandError("video's seconds must be above 0"))
+            }
+            movie.duration = seconds
+        }
+        if let text = values["fps"] {
+            guard let rate = Int(text), Movie.framesPerSecondRange.contains(rate) else {
+                return .failure(CommandError("video's fps must be a whole number from 1 to 120"))
+            }
+            movie.framesPerSecond = rate
+        }
+        if let text = values["format"] {
+            guard let format = Movie.Format(rawValue: text) else {
+                return .failure(CommandError("video's format must be h264, hevc, prores or png"))
+            }
+            movie.format = format
+        }
+        if let text = values["size"] {
+            let parts = text.split(separator: "x")
+            guard parts.count == 2, let w = Int(parts[0]), let h = Int(parts[1]) else {
+                return .failure(CommandError("video's size must be <width>x<height>, e.g. 1920x1080"))
+            }
+            (movie.width, movie.height) = (w, h)
+        }
+        var view: OrbitCamera.View?
+        if let text = values["view"] {
+            guard let named = OrbitCamera.View(rawValue: text) else {
+                return .failure(CommandError("video's view must be front, back or side"))
+            }
+            view = named
+        }
+        if let text = values["orbit"] {
+            guard let turns = exactNumber(text), !(maximumOrbit < turns), !(turns < -maximumOrbit) else {
+                return .failure(CommandError("video's orbit must be turns, at most 100 either way"))
+            }
+            movie.orbit = turns
+        }
+        if let text = values["caption"] {
+            guard let shown = LaunchOptions.onOff(text) else {
+                return .failure(CommandError("video's caption must be on or off"))
+            }
+            movie.caption = shown
+        }
+        if let problem = movie.problem { return .failure(problem) }
+        return .success((movie, view))
+    }
+
     /// The most turns one `crank` takes either way, about 21,500 years: far enough for any date
     /// shown, short of the 128-bit arithmetic's limits.
     static let maximumTurns = Fraction(100_000)

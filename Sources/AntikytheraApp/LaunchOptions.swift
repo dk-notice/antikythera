@@ -150,7 +150,7 @@ struct LaunchOptions: Equatable {
                 }
                 movie.orbit = turns
             case "--caption":
-                guard let text = rest.popFirst(), let shown = dragonHand(text) else {
+                guard let text = rest.popFirst(), let shown = onOff(text) else {
                     return .failure(CommandError("--caption needs on or off"))
                 }
                 movie.caption = shown
@@ -237,7 +237,7 @@ struct LaunchOptions: Equatable {
                 }
                 options.planetCalibration = calibration
             case "--dragon-hand":
-                guard let text = rest.popFirst(), let fitted = dragonHand(text) else {
+                guard let text = rest.popFirst(), let fitted = onOff(text) else {
                     return .failure(CommandError("--dragon-hand needs on or off"))
                 }
                 options.dragonHand = fitted
@@ -372,8 +372,9 @@ struct LaunchOptions: Equatable {
         }
     }
 
-    /// `on` → true, `off` → false, anything else nil. For `--dragon-hand` and the `dragon-hand` command.
-    static func dragonHand(_ text: String) -> Bool? {
+    /// `on` → true, `off` → false, anything else nil. For `--dragon-hand`, `--caption` and their
+    /// commands.
+    static func onOff(_ text: String) -> Bool? {
         switch text {
         case "on": true
         case "off": false

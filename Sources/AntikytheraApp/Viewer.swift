@@ -21,6 +21,10 @@ final class Viewer {
     /// Whether the window shows its Settings panel. Only how the window looks, not what it shows,
     /// so not a command: every setting in the panel is one.
     var settingsShown = false
+    /// Whether the window shows File → Export Video's sheet; as `settingsShown`, not a command.
+    var videoSheetShown = false
+    /// The movie being written or last written (`video`); nil before the first.
+    var video: VideoExport?
     /// The window's drawable size in pixels, so a capture matches what is on screen. Before the
     /// window draws, the default size.
     @ObservationIgnored var drawableSize = (width: AntikytheraApp.defaultSize.width,
@@ -171,6 +175,66 @@ final class Viewer {
         case .anchor(let date):
             options.time = date.map { .reanchored(Anchoring.reanchor(at: $0.moment)) } ?? .faithful
             return "anchor \(Readout.time(options.time))"
+        case .video(var movie, let view):
+            if let video, video.isWriting { throw CommandError("a movie is already being written: video cancel stops it") }
+            movie.camera = view.map(OrbitCamera.init) ?? camera
+            startVideo(movie)
+            return "writing \(movie.summary) to \(movie.path)"
+        case .videoStatus:
+            return video?.status ?? "no movie written yet"
+        case .videoCancel:
+            guard let video, video.isWriting else { return "no movie is being written" }
+            video.task?.cancel()
+            return "cancelling \(video.movie.path)"
+        }
+    }
+
+    /// Writes `movie` with the plates and settings shown now, as a task the window serves between
+    /// frames. Settings changed while it runs don't reach it: a movie is drawn as it was asked for.
+    private func startVideo(_ movie: Movie) {
+        let export = VideoExport(movie: movie)
+        let (plates, options) = (plates, options)
+        video = export
+        export.task = Task { [scene, renderer] in
+            do {
+                try await movie.write(scene: scene, renderer: renderer, plates: plates, options: options) { done in
+                    export.framesDone = done
+                }
+                export.outcome = .finished
+            } catch is CancellationError {
+                export.outcome = .cancelled
+            } catch {
+                export.outcome = .failed(String(describing: error))
+            }
+        }
+    }
+}
+
+/// A movie the window is writing or has written: how far it has got and how it ended, for the
+/// `video status` command and the Export Video sheet.
+@MainActor @Observable
+final class VideoExport {
+    enum Outcome: Equatable {
+        case finished, cancelled
+        case failed(String)
+    }
+
+    let movie: Movie
+    var framesDone = 0
+    /// Nil while writing.
+    var outcome: Outcome?
+    @ObservationIgnored var task: Task<Void, Never>?
+
+    init(movie: Movie) { self.movie = movie }
+
+    var isWriting: Bool { outcome == nil }
+
+    var status: String {
+        switch outcome {
+        case nil: "writing \(framesDone)/\(movie.frameCount) frames to \(movie.path)"
+        case .finished: "finished \(movie.path)"
+        case .cancelled: "cancelled \(movie.path): nothing kept"
+        case .failed(let message): "failed \(movie.path): \(message)"
         }
     }
 }
