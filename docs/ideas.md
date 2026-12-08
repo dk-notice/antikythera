@@ -106,6 +106,12 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **A keyframed camera and date timeline** for videos, like Foldscape's timeline (Part 2; Part 1
   has a fixed or orbiting camera).
 
+## Outreach and education
+
+- Education piece: story, timeline, fun facts and images for lay readers. Sourced outline in
+  docs/education/antikythera-education-outline.md (unverified; see its Status). Part 2 or later
+  (owner, 2026-12-07).
+
 ## Working on the project
 
 ## Not taken
