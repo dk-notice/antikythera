@@ -80,6 +80,7 @@ struct AntikytheraApp: App {
                     Button(viewer.barShown ? "Hide Control Bar" : "Show Control Bar") { viewer.barShown.toggle() }
                         .keyboardShortcut("b", modifiers: [.command, .option])
                     PlatesMenu(viewer: viewer)
+                    Menu("Show Train") { TrainPicker(viewer: viewer).pickerStyle(.inline).labelsHidden() }
                     Toggle("Tint by Evidence", isOn: Binding(get: { viewer.evidence.tint },
                                                              set: { _ = try? viewer.perform(.evidence($0)) }))
                     Toggle("Hide Hypothetical Parts", isOn: Binding(get: { viewer.evidence.hidesHypothetical },
@@ -138,6 +139,9 @@ private struct MomentLabel: View {
             if viewer.options.calendarRing == .lunar354, viewer.lunarRing.intercalationsDue != 0 {
                 Text("Lunar ring off by \(abs(viewer.lunarRing.intercalationsDue)) month(s) (View → Step Calendar Ring)")
                     .foregroundStyle(.orange)
+            }
+            if let train = viewer.train {
+                Text("One train shown: \(TrainListing.label(train, options: viewer.options)), from the crank (View → Show Train)")
             }
             Text(viewer.evidence.legend)
         }

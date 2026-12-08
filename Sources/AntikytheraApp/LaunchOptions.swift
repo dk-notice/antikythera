@@ -24,6 +24,8 @@ import Mechanism
 ///     Antikythera --connections [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
 ///         prints what drives and what holds every part drawn with those options, and the known
 ///         gaps (`ConnectionAudit`)
+///     Antikythera --train <output> [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
+///         prints one output's train from the crank, with each part's teeth and turns (`TrainListing`)
 ///     Antikythera --layout <file.svg> [--face back|front] [--date <date>]
 ///         writes a flat drawing of one face (the back without --face), pointers at the date
 ///         (`LayoutDrawing`, `FrontLayoutDrawing`)
@@ -53,6 +55,10 @@ import Mechanism
 /// and `--video`): whether every part is tinted by its evidence, and whether hypothetical parts are
 /// drawn (`EvidenceView`); off and shown by default.
 ///
+/// `--train <output>|all` (`--render` and `--video`) draws only that output's train (`Trains`):
+/// sun, date, moon, nodes, mercury, venus, mars, jupiter, saturn, metonic, saros, exeligmos, games
+/// or callippic; all, the default, draws every part. On its own it prints the train instead.
+///
 /// `--plates` lists the plates to draw from `front`, `back`, `circular` and `display` (the ring display), comma-separated, or `none` (the default, all four:
 /// `Plate.shownByDefault`).
 ///
@@ -70,6 +76,8 @@ struct LaunchOptions: Equatable {
         case video(Movie)
         case version
         case connections
+        /// `--train <output>` on its own: the train as text.
+        case train(Trains.Output)
     }
 
     var action = Action.window(controlPath: nil)
@@ -80,6 +88,8 @@ struct LaunchOptions: Equatable {
     /// `--evidence on` tints parts by their evidence, `--hypothetical hidden` leaves hypothetical
     /// ones out; both off by default.
     var evidence = EvidenceView.off
+    /// `--train <output>`: only that train drawn; nil, every part.
+    var train: Trains.Output?
     var manualPointerReset = false
     /// Nil: at the moment shown.
     var lastReset: CalendarDate?
@@ -106,13 +116,15 @@ struct LaunchOptions: Equatable {
 
     static let usage = """
         usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display|none] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display|none] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <width>x<height>]
-               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display|none] [--train <output>|all] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <width>x<height>]
+               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
                Antikythera --version
                Antikythera --connections [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
+               Antikythera --train <output> [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
+        <output> is sun, date, moon, nodes, mercury, venus, mars, jupiter, saturn, metonic, saros, exeligmos, games or callippic
         <evidence> is [--evidence on|off] [--hypothetical shown|hidden]
         <reset> is --pointer-reset auto|manual [--last-reset <date>]
         <leap step> is --leap-step auto|manual [--last-leap-step <date>]
@@ -142,6 +154,7 @@ struct LaunchOptions: Equatable {
         var from: CalendarDate?, to: CalendarDate?
         var movie = Movie(path: "", from: Epoch.moment, to: Epoch.moment, duration: Movie.defaultDuration)
         var givenSize: (width: Int, height: Int)?
+        var givenTrain = false
         var rest = arguments[...]
         while let argument = rest.popFirst() {
             switch argument {
@@ -249,6 +262,12 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--hypothetical needs shown or hidden"))
                 }
                 options.evidence.hidesHypothetical = !shown
+            case "--train":
+                guard let text = rest.popFirst(), text == "all" || Trains.Output(rawValue: text) != nil else {
+                    return .failure(CommandError("--train needs all or one of \(Trains.Output.allCases.map(\.rawValue).joined(separator: ", "))"))
+                }
+                options.train = Trains.Output(rawValue: text)
+                givenTrain = true
             case "--pointer-reset":
                 guard let text = rest.popFirst(), let manual = pointerReset(text) else {
                     return .failure(CommandError("--pointer-reset needs auto or manual"))
@@ -319,6 +338,15 @@ struct LaunchOptions: Equatable {
         if connections, let option = arguments.first(where: { $0.hasPrefix("--") && !connectionOptions.contains($0) }) {
             return .failure(CommandError("\(option) isn't for --connections, which takes only --moon-phase, --sun-distance, --calendar-ring and --dragon-hand"))
         }
+        // `--train` with `--render` or `--video` draws it; on its own it prints it, and then takes
+        // only the options that change which parts there are, as `--connections` does.
+        let printsTrain = givenTrain && render == nil && video == nil
+        if printsTrain {
+            if let option = arguments.first(where: { $0.hasPrefix("--") && !connectionOptions.subtracting(["--connections"]).union(["--train"]).contains($0) }) {
+                return .failure(CommandError("\(option) isn't for --train on its own, which prints the train and takes only --moon-phase, --sun-distance, --calendar-ring and --dragon-hand; draw it with --render or --video"))
+            }
+            guard options.train != nil else { return .failure(CommandError("--train all prints nothing: name one output, or draw every part with --render")) }
+        }
         if (render != nil || readout || glyphs || layout != nil) && options.run != nil {
             return .failure(CommandError("--run is for the window only"))
         }
@@ -383,9 +411,12 @@ struct LaunchOptions: Equatable {
         if layout == nil && arguments.contains("--face") {
             return .failure(CommandError("--face is for --layout only"))
         }
-        let actions = [render != nil, video != nil, readout, glyphs, layout != nil, control != nil, connections].filter { $0 }.count
+        let actions = [render != nil, video != nil, readout, glyphs, layout != nil, control != nil, connections, printsTrain].filter { $0 }.count
         guard actions <= 1 else {
-            return .failure(CommandError("--render, --video, --readout, --glyphs, --layout, --connections and --control can't be combined"))
+            return .failure(CommandError("--render, --video, --readout, --glyphs, --layout, --connections, --train on its own and --control can't be combined"))
+        }
+        if let train = options.train, !train.isFitted(options.reconstruction(at: Epoch.moment)) {
+            return .failure(CommandError("the nodes' train needs the Dragon Hand fitted: --dragon-hand on"))
         }
         if let video, let from, let to {
             movie.path = video
@@ -405,6 +436,8 @@ struct LaunchOptions: Equatable {
             options.action = .glyphs
         } else if connections {
             options.action = .connections
+        } else if printsTrain, let train = options.train {
+            options.action = .train(train)
         } else if let layout {
             options.action = .layout(path: layout, face: face)
         } else {

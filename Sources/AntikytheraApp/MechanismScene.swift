@@ -137,9 +137,28 @@ final class MechanismScene {
     }
 
     func scene(at moment: Moment, camera: Camera, plates shown: Set<Plate> = Plate.shownByDefault,
-               options: ReconstructionOptions = .standard, evidence: EvidenceView = .off) -> RenderScene {
-        RenderScene(camera: camera, items: evidence.items(parts(at: moment, plates: shown, options: options)))
+               options: ReconstructionOptions = .standard, evidence: EvidenceView = .off,
+               train: Trains.Output? = nil) -> RenderScene {
+        RenderScene(camera: camera, items: evidence.items(parts(at: moment, plates: shown, options: options, train: train)))
     }
+
+    /// Every part drawn at `moment`, or only one output's train (`Trains`, step 17): the rest left
+    /// out rather than dimmed, as the renderer draws nothing see-through.
+    func parts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
+               options: ReconstructionOptions = .standard, train: Trains.Output?) -> [ScenePart] {
+        let all = parts(at: moment, plates: shown, options: options)
+        guard let train else { return all }
+        // Which parts a train has doesn't change with the date: worked out once per train and
+        // options, not every frame.
+        if trainParts?.train != train || trainParts?.options != options {
+            trainParts = (train, options, Trains.parts(train, options: options))
+        }
+        let names = trainParts!.names
+        return all.filter { names.contains($0.name) }
+    }
+
+    /// The last train's parts, kept while the train and options stay the same.
+    private var trainParts: (train: Trains.Output, options: ReconstructionOptions, names: Set<String>)?
 
     /// Every part drawn at `moment`, with its class.
     func parts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,

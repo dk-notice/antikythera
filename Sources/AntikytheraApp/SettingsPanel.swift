@@ -34,7 +34,7 @@ enum Setting: String, CaseIterable {
 
 /// The panel down the window's right side (an inspector, step 8b): every reconstruction option,
 /// each labelled hypothetical or a correction where it is one, the 2021 model's first and the
-/// alternatives in a section closed by default, then the evidence view and the plates. Every control
+/// alternatives in a section closed by default, then the one train shown, the evidence view and the plates. Every control
 /// sends a `ControlCommand` through `Viewer.perform`, as the control channel does, so a setting
 /// checked through the channel is the one a click makes.
 struct SettingsPanel: View {
@@ -57,6 +57,13 @@ struct SettingsPanel: View {
                 ForEach(Setting.allCases.filter(\.isAlternative), id: \.self) { setting in
                     section(setting)
                 }
+            }
+            Section {
+                TrainPicker(viewer: viewer)
+            } header: {
+                Text("One train")
+            } footer: {
+                note("Only the parts that turn one pointer or ring, from the crank, everything else hidden. On the command line, --train <output> prints the same train with each part's teeth and turns.")
             }
             Section {
                 Toggle("Tint by evidence", isOn: Binding(get: { viewer.evidence.tint }, set: { run(.evidence($0)) }))
@@ -289,5 +296,23 @@ struct SettingsPanel: View {
     private func run(_ command: ControlCommand) {
         // These commands can't fail: the one that can, an anchor out of range, is greyed out first.
         _ = try? viewer.perform(command)
+    }
+}
+
+/// Which train alone is drawn: All, or one output (`Trains`, step 17). The same picker is the
+/// Settings panel's "One train" and View → Show Train; each choice runs the `train` command. The
+/// nodes' train is offered only while the Dragon Hand is fitted; a train with a hypothetical gear
+/// says so.
+struct TrainPicker: View {
+    let viewer: Viewer
+
+    var body: some View {
+        Picker("Show train", selection: Binding(get: { viewer.train }, set: { _ = try? viewer.perform(.train($0)) })) {
+            Text("All parts").tag(Trains.Output?.none)
+            Divider()
+            ForEach(Trains.Output.allCases.filter { $0.isFitted(viewer.options) }, id: \.self) { output in
+                Text(TrainListing.label(output, options: viewer.options)).tag(Trains.Output?.some(output))
+            }
+        }
     }
 }
