@@ -27,7 +27,8 @@ import ModernSky
     static let anchorDate = CalendarDate(year: 2026, month: 12, day: 7, hour: 12, minute: 0)!.moment
     static let anchor = reanchor(at: anchorDate)
     /// A re-anchoring to the same date from fixed numbers (ModernSky's, rounded), for suites that
-    /// check what re-anchoring does to the gearing, not the sky: they don't depend on ModernSky.
+    /// check what re-anchoring does to the gearing, not the sky: its numbers are literals, so a
+    /// change to ModernSky doesn't move it.
     static let fixedAnchor = Reanchor(at: anchorDate, sky: Reanchor.Sky(
         meanSun: 803_009.513, meanMoon: 10_734_847.840, moonAnomaly: 10_644_082.213, ascendingNode: -43_142.562,
         planets: [.mercury: .init(synodicAngle: 133.443, longitude: 241.741),

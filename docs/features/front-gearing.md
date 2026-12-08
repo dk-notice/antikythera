@@ -104,7 +104,8 @@ mean Sun, q1 turns the phase sphere by the Moon's phase.
 - `FrontGearingTests`: Mercury's pin gear turns 1513/480 and Venus's 289/462 relative to b1, the
   same as `Planet.Train`; the 48 turns −5/93 a year, the same as `DragonHand`; the fixed gears
   stand still; at 61 dates from 500 BC to about AD 2065, each follower, worked out from where its pin
-  is, keeps the same angle to its planet's ring, with either calibration, within 1e-6°; the
+  is, keeps the same angle to its planet's ring, with either calibration, faithful or
+  re-anchored, within 1e-6°; the
   Dragon Hand keeps the same angle to the 48.
 - `FrontGearLayoutTests`: the gears on their published bearings and pin distances; meshing gears
   at least their pitch radii apart and close enough to mesh; the layers inside the 15.0 mm space

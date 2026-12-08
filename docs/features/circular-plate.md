@@ -168,7 +168,7 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   to the plate, the synodic angle's rate reversed; each output gear's mean the reverse.
 - `FrontGearingTests/superiorOutputPointsWhereTheRingDoes`: at those 61 dates each output gear,
   worked out from where its pin is in the slot, keeps the same angle to its planet's ring within
-  1e-6°, with either planet calibration.
+  1e-6°, with either planet calibration, faithful or re-anchored.
 - `FrontGearingTests/fixedGearsDontTurn` covers the fixed 56.
 - `CircularPlateLayoutTests`: the true Sun's 56 on Spoke D at 41.2 mm, with the 52 clockwise of
   it; the 64 30.25 mm out, 136° from it; each slot gear on its spoke, each pin gear the offset o
