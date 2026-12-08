@@ -4,7 +4,7 @@ import Testing
 import Mechanism
 
 /// The bar's crank knob turns the date by exactly the turns dragged round it.
-@Suite struct CrankKnobTests {
+@Suite @MainActor struct CrankKnobTests {
     /// Drags a whole circle in `count` moves, starting at `start` radians, clockwise when
     /// `clockwise`, and returns the turns sent.
     static func drag(count: Int, start: Double, clockwise: Bool) -> Fraction {

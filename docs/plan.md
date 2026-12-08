@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v1.0`. Part 2's batch 2 (steps 10–14) chosen; next a `/light-step` for the tweaks, then step 10.
+**Status:** Part 1 (steps 1–9) done, tagged `v1.0`. Part 2's batch 2 (steps 10–14) chosen; next step 10.
 
 ## Finished steps
 

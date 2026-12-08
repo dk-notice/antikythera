@@ -32,7 +32,7 @@ struct ControlBar: View {
             speedMenu
             Divider().frame(height: 18)
             Button { viewer.settingsShown.toggle() } label: { Label("Settings", systemImage: "sidebar.right") }
-                .help("Show or hide the Settings panel (⌥⌘I)")
+                .help("Show or hide the Settings panel (⌃⌘I)")
         }
         .controlSize(.small)
         .padding(.horizontal, 12)

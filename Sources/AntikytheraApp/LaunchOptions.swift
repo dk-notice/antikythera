@@ -3,9 +3,9 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--view front|back|side] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--view front|back|side] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--control [<socket path>]]
 ///         opens the window, running from the date if --run says how fast (`Running.speed`),
-///         with its Settings panel shown if --settings asks;
+///         with its Settings panel shown if --settings asks and its control bar hidden if --no-bar does;
 ///         --control also listens for commands (`ControlChannel`)
 ///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
@@ -80,9 +80,11 @@ struct LaunchOptions: Equatable {
     var run: Fraction?
     /// Open the window with its Settings panel shown.
     var settings = false
+    /// Open the window with its control bar; `--no-bar` hides it (View → Hide Control Bar).
+    var bar = true
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--view front|back|side] [--plates front,back,circular,display|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--control [<socket path>]]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--view front|back|side] [--plates front,back,circular,display|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--control [<socket path>]]
                Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--size <width>x<height>]
                Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>]
@@ -191,6 +193,8 @@ struct LaunchOptions: Equatable {
                 options.run = speed
             case "--settings":
                 options.settings = true
+            case "--no-bar":
+                options.bar = false
             case "--view":
                 guard let text = rest.popFirst(), let view = OrbitCamera.View(rawValue: text) else {
                     return .failure(CommandError("--view needs front, back or side"))
@@ -270,6 +274,9 @@ struct LaunchOptions: Equatable {
         if (render != nil || readout || glyphs || layout != nil) && options.settings {
             return .failure(CommandError("--settings is for the window only"))
         }
+        if (render != nil || readout || glyphs || layout != nil) && !options.bar {
+            return .failure(CommandError("--no-bar is for the window only"))
+        }
         if render == nil && video == nil && arguments.contains("--size") {
             return .failure(CommandError("--size is for --render and --video only"))
         }
@@ -278,8 +285,8 @@ struct LaunchOptions: Equatable {
             return .failure(CommandError("\(option) is for --video only"))
         }
         if video != nil {
-            if options.run != nil || options.settings {
-                return .failure(CommandError("--run and --settings are for the window only"))
+            if options.run != nil || options.settings || !options.bar {
+                return .failure(CommandError("--run, --settings and --no-bar are for the window only"))
             }
             if options.date != nil {
                 return .failure(CommandError("--video takes --from and --to, not --date"))

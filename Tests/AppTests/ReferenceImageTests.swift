@@ -54,7 +54,7 @@ import Renderer
     @Test(arguments: cases)
     func sceneMatchesItsReferenceImage(_ testCase: Case) throws {
         var options = LaunchOptions()
-        options.date = try #require(CalendarDate(testCase.date))
+        options.date = CalendarDate(testCase.date)
         options.view = testCase.view
         options.calendarRing = testCase.ring
         options.dragonHand = testCase.dragonHand

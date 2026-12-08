@@ -120,7 +120,7 @@ import Mechanism
         }
     }
 
-    /// `--run` starts the window running; nothing else runs. `--date` takes only the command-line
+    /// `--run`, `--settings` and `--no-bar` are for the window only. `--date` takes only the command-line
     /// form: given at launch, the historians' form stopped the window opening (step 8a).
     @Test func runIsForTheWindowAndDateTakesThePlainForm() throws {
         #expect(parse("--run -1/24")?.run == Fraction(-1, 24))
@@ -129,6 +129,10 @@ import Mechanism
         #expect(parse("--render out.png --run 1") == nil)
         #expect(parse("--settings")?.settings == true)
         #expect(parse("--readout --settings") == nil)
+        #expect(parse("")?.bar == true)
+        #expect(parse("--no-bar")?.bar == false)
+        #expect(parse("--render x.png --no-bar") == nil)
+        #expect(parse("--video x.mp4 --from -204-05-12 --to -204-06-12 --no-bar") == nil)
         #expect((try? LaunchOptions.parse(["--date", "205 BC May 12 13:21"]).get()) == nil)
     }
 

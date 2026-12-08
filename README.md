@@ -86,7 +86,7 @@ turns the crank (drag round its knob: a turn is 78.6 days, `crank <turns>` from 
 and runs the mechanism on, forwards or backwards, from an hour to a year a second. Keys: ←/→ a
 day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, scroll or pinch to zoom. View → Plates shows or hides the front and back plates,
 the Circular Plate and the front's ring display (all four are shown at first). File → Export
-Video (⌘E) makes a movie of a date range ([Video](docs/features/video.md)). The bar's Settings button (⌥⌘I) opens a panel with every reconstruction option (the calendar
+Video (⌘E) makes a movie of a date range ([Video](docs/features/video.md)). View → Hide Control Bar (⌥⌘B, or `--no-bar` at launch) clears the view. The bar's Settings button (⌃⌘I) opens a panel with every reconstruction option (the calendar
 ring, the leap step, the spiral pointers' reset, the Moon phase gearing, the planets' calibration,
 the Dragon Hand, faithful or re-anchored time) and the plates, each labelled hypothetical or a correction where it is one; the
 same settings for the readout and the picture are `--calendar-ring`, `--leap-step`,

@@ -42,6 +42,7 @@ Everything it does can also be done without the window, or sent to a running win
 - `--anchor <date>` re-anchors the dials: set up again to the sky on that date, faithful without it
   ([re-anchor.md](re-anchor.md));
 - `--settings` opens the window with the Settings panel shown;
+- `--no-bar` opens the window with the control bar hidden;
 - `--run <days a second>` starts the window running from `--date` (or now): `1`, `0.5`, `1/24`,
   negative to run backwards, at most 3652.5 (ten years a second) either way;
 - `--control` makes the window listen for commands on a local socket, which
@@ -60,7 +61,8 @@ Everything it does can also be done without the window, or sent to a running win
 | the speed menu | 1 hour, 1 day, 1 week, 30 days or 1 year a second; picking one runs at it, in the last run's direction | `run <days a second>` |
 | ←, → (⇧ for a month) | step a day (a month) | `step ±1 day`, `step ±1 month` |
 | space | run at the last speed, or stop | `run <last speed>`, `stop` |
-| Settings (⌥⌘I, View → Show Settings) | show or hide the Settings panel | none: `--settings` at launch |
+| Settings (⌃⌘I, View → Show Settings) | show or hide the Settings panel | none: `--settings` at launch |
+| View → Hide Control Bar (⌥⌘B) | hide or show the bar itself; the date label stays at the bottom left, the menus and keys still work, and the bar comes back at the next launch | none: `--no-bar` at launch |
 
 The keys work whatever was clicked last, except while the date field is being typed in. A day
 step moves exactly one day; a month or year step keeps the day and time, a day the month lacks
@@ -227,7 +229,7 @@ positive pitch puts the camera below b1, looking up.
   option fails it until it gets one), and each group's command changes its own option and no
   other. Adding an option to `ReconstructionOptions` without a group made it fail (one-off, step
   8b).
-- `LaunchOptionsTests` (`--settings` too), `ReadoutTests`, `ReferenceImageTests` (four stored frames).
+- `LaunchOptionsTests` (`--settings` and `--no-bar` too), `ReadoutTests`, `ReferenceImageTests` (four stored frames).
 - Removing the SIGPIPE guard made `ControlChannelTests` crash the test run (one-off, step 1).
 - `build/Antikythera.app` started with `--control` and driven with `scripts/control.sh`:
   readout, date, view, capture and a refused view all answered as expected, and the captures
@@ -264,8 +266,8 @@ positive pitch puts the camera below b1, looking up.
 ## Known limits
 
 - One window.
-- The Settings panel can't be opened or closed over the control channel, only at launch
-  (`--settings`) and in the window; `capture` doesn't show it.
+- The Settings panel and the control bar can't be shown or hidden over the control channel, only
+  at launch (`--settings`, `--no-bar`) and in the window; `capture` shows neither.
 - `--date` takes only the command-line form (`-204-05-12T13:21`): given at launch through `open
   … --args`, `205 BC May 12 13:21` stopped the window opening (one-off, step 8a).
 - The date field reads the historians' form with the year first or last: `5 May 12` is read as
@@ -282,7 +284,9 @@ positive pitch puts the camera below b1, looking up.
   command line and the window can't disagree (owner, 2026-12-07).
 - Showing or hiding the panel is not a command: it changes how the window looks, not what it shows,
   and every setting inside it is one (step 8b). `--settings` opens it at launch, so the panel can
-  be looked at without clicking.
+  be looked at without clicking. Hiding the control bar is the same kind of switch, with
+  `--no-bar` at launch; the Settings button stays on the bar, and with the bar hidden the panel
+  is reached by View → Show Settings or ⌃⌘I, the shortcut Foldscape uses (owner, 2026-12-07).
 - Only Lepine's plain studio-lit drawing is adapted; its ray tracing, ambient occlusion and depth
   of field wait for Part 2 (owner, 2026-12-06).
 - Edges smoothed by 4× multisampling rather than Lepine's temporal antialiasing: it needs no

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-07 (Part 2's batches chosen: batch 2, steps 10–14; next a light-step, then step 10)
+Updated: 2026-12-07 (the tweaks' light session done; next step 10)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -27,8 +27,8 @@ Keeping it short without losing anything:
   what Part 1 had to meet: `docs/plan.md`, Part 1. The owner used v1.0 by hand: it works and the
   controls feel good (owner, 2026-12-07).
 - Batch 2 (v1.1), "Honest and explained", is steps 10–14 in `docs/plan.md`; batches 3–6 are
-  outlines there (owner, 2026-12-07). Next: a `/light-step` for `docs/tweaks.md`, then step 10
-  with `/next-step`.
+  outlines there (owner, 2026-12-07). `docs/tweaks.md` was cleared by a light session
+  (2026-12-07). Next: step 10 with `/next-step`.
 - Lepine (`dk-notice/lepine`, beside this project) is still the source for anything more of its
   renderer (ray tracing in Part 2); Foldscape (`dk-notice/foldscape`) was the model for video.
 - Reading the papers: `ASSETS.md`, "Reading the papers".
