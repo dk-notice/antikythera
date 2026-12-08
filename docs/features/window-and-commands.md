@@ -64,6 +64,7 @@ Everything it does can also be done without the window, or sent to a running win
 | − Year, − Month, − Day, Day +, Month +, Year + | step the date | `step -1 year` … `step 1 year` |
 | the date field | type a date in UT and press Return; Escape or a click elsewhere drops it; a date it can't read turns its border red | `date <date>` |
 | Now | the clock's moment | `now` |
+| Epoch | the epoch, 205 BC May 12 13:21 UT: the first full moon of the Saros dial, where the dials start | `epoch` |
 | the crank knob | drag round it, clockwise to go forward: a turn is 78.6 days ([crank.md](crank.md)) | `crank <turns>` |
 | ◀ ❚❚ ▶ | run backwards, stop, run forwards | `run -<speed>`, `stop`, `run <speed>` |
 | the speed menu | 1 hour, 1 day, 1 week, 30 days or 1 year a second; picking one runs at it, in the last run's direction | `run <days a second>` |
@@ -179,6 +180,7 @@ scripts/control.sh date -204-08-11T20:51     # show that moment
 scripts/control.sh date "205 BC May 12 13:21"   # the same form the date field takes
 scripts/control.sh step -1 month             # step: a whole number of days, months or years
 scripts/control.sh now                       # the clock's moment
+scripts/control.sh epoch                     # the epoch, 205 BC May 12 13:21 UT
 scripts/control.sh run 30                    # run on at 30 days a second (negative: backwards)
 scripts/control.sh stop                      # stop where the run has got to
 scripts/control.sh crank 1                   # turn the crank: one turn is 78.6 days ([crank.md](crank.md))
@@ -203,7 +205,7 @@ scripts/control.sh video /tmp/a.mp4 from -204-05-12 to -203-05-12   # write a mo
 scripts/control.sh about                     # the version and credits, as --version prints them; the window shows its About panel
 ```
 
-Each prints the window's reply (one line, `date -0204-08-11 20:51:00`, except `readout` and `about`; `step` and `now` answer
+Each prints the window's reply (one line, `date -0204-08-11 20:51:00`, except `readout` and `about`; `step`, `now` and `epoch` answer
 as `date` does, `crank` too, `run 30` with `running 30 days a second from <date>`, `stop` with `stopped at
 <date>` or `not running; date <date>`; one per reading for `readout`; the reset commands' replies are in [pointer-reset.md](pointer-reset.md), the leap step's in
 [sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `evidence on` and `hypothetical hidden` echoed as given, `anchor`'s in [re-anchor.md](re-anchor.md), `defaults` with `settings at their defaults`, `about` with the text `--version` prints, `video`'s in [video.md](video.md)), or a
@@ -292,9 +294,9 @@ positive pitch puts the camera below b1, looking up.
 - `ControlChannelTests/fileAtThePathIsRefusedAndKept`: `--control` at an ordinary file's path is
   refused and the file kept.
 - `ControlChannelTests/crankAndSideView`: `crank` and `view side` ([crank.md](crank.md)).
-- `ControlChannelTests/stepsRunsAndStops`: `step`, `now`, `run` and `stop` over the socket with
+- `ControlChannelTests/stepsRunsAndStops`: `step`, `now`, `epoch`, `run` and `stop` over the socket with
   the test's own clock: a day a second for 3 s reads three days on, a date change while running
-  carries on from it, a run backwards stops at 4713 BC January 1, a step before it is refused.
+  carries on from it, `epoch` lands exactly on `Epoch.moment` and a run carries on from there, a run backwards stops at 4713 BC January 1, a step before it is refused.
 - `ControlChannelTests/computesAtBothEndsAndRefusesPastTheLatest`: at 4713 BC January 1 and at the
   end of AD 999,999 the readout and the whole scene are computed with the default settings, with
   every setting off its default, and re-anchored there; `date`, `step` and `crank` past the
@@ -318,6 +320,9 @@ positive pitch puts the camera below b1, looking up.
   used; commands that aren't settings keep nothing. Each test keeps its settings in a store of its
   own, never the app's.
 - Removing the line that keeps the Dragon Hand made `SavedSettingsTests` fail (one-off, step 12).
+- The Epoch button in the running window, with computer use (one-off, light session 2026-12-08):
+  started with `--control --defaults`, the button sat after Now on the bar; a click moved the
+  date field to 205 BC May 12 13:21:00 and the caption to `-0204-05-12 13:21:00 UT`.
 - The regrouped panel in the running window, with computer use (one-off, light session
   2026-12-08): started with `--control --defaults --settings`, the panel showed the leap step,
   pointer reset and Dragon Hand (fitted) above a closed Alternative reconstructions row; after
