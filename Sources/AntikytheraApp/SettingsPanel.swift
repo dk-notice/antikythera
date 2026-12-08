@@ -2,13 +2,39 @@ import Mechanism
 import SwiftUI
 
 /// One group of the Settings panel: one for each field of `ReconstructionOptions`, named as the
-/// field is, so `SettingsPanelTests` can check that no option is left without a control.
+/// field is, so `SettingsPanelTests` can check that no option is left without a control. In the
+/// panel's order: the 2021 model's own settings first, then the alternatives.
 enum Setting: String, CaseIterable {
-    case calendarRing, leapStep, pointerReset, moonPhase, planetCalibration, dragonHand, time
+    case leapStep, pointerReset, dragonHand, calendarRing, moonPhase, planetCalibration, time
+
+    /// A group whose only 2021 choice is its default, every other choice departing from the 2021
+    /// model: these go under "Alternative reconstructions", closed by default (owner, 2026-12-08).
+    /// The others are ways of running the 2021 machine (by hand or not), or the Dragon Hand, which
+    /// the 2021 model offers as an option [F2021-SI §6.2.5].
+    var isAlternative: Bool {
+        switch self {
+        case .calendarRing, .moonPhase, .planetCalibration, .time: true
+        case .leapStep, .pointerReset, .dragonHand: false
+        }
+    }
+
+    /// A few words naming the alternative this group has in use, or nil at its 2021 choice; shown
+    /// on the closed section, so an alternative is never in use unseen.
+    func alternativeInUse(_ options: ReconstructionOptions) -> String? {
+        let standard = ReconstructionOptions.standard
+        switch self {
+        case .calendarRing: return options.calendarRing == standard.calendarRing ? nil : "354 ring"
+        case .moonPhase: return options.moonPhase == standard.moonPhase ? nil : "Carman & Di Cocco"
+        case .planetCalibration: return options.planetCalibration == standard.planetCalibration ? nil : "exact calibration"
+        case .time: return options.reanchor == nil ? nil : "re-anchored"
+        case .leapStep, .pointerReset, .dragonHand: return nil
+        }
+    }
 }
 
 /// The panel down the window's right side (an inspector, step 8b): every reconstruction option,
-/// each labelled hypothetical or a correction where it is one, the evidence view, and the plates. Every control
+/// each labelled hypothetical or a correction where it is one, the 2021 model's first and the
+/// alternatives in a section closed by default, then the evidence view and the plates. Every control
 /// sends a `ControlCommand` through `Viewer.perform`, as the control channel does, so a setting
 /// checked through the channel is the one a click makes.
 struct SettingsPanel: View {
@@ -17,11 +43,20 @@ struct SettingsPanel: View {
     @State private var distanceText = ""
     @State private var distanceRefused = false
     @FocusState private var editingDistance: Bool
+    /// Whether "Alternative reconstructions" is open: closed at each launch, so the panel shows the
+    /// 2021 model first.
+    @State private var showsAlternatives = false
 
     var body: some View {
         Form {
-            ForEach(Setting.allCases, id: \.self) { setting in
+            ForEach(Setting.allCases.filter { !$0.isAlternative }, id: \.self) { setting in
                 section(setting)
+            }
+            alternativesHeader
+            if showsAlternatives {
+                ForEach(Setting.allCases.filter(\.isAlternative), id: \.self) { setting in
+                    section(setting)
+                }
             }
             Section {
                 Toggle("Tint by evidence", isOn: Binding(get: { viewer.evidence.tint }, set: { run(.evidence($0)) }))
@@ -105,15 +140,15 @@ struct SettingsPanel: View {
                 Picker("Calibration", selection: Binding(
                     get: { viewer.options.planetCalibration },
                     set: { run(.planetCalibration($0)) })) {
-                    Text("Pin gears to a whole tooth").tag(ReconstructionOptions.PlanetCalibration.wholeTooth)
-                    Text("Pin gears exactly").tag(ReconstructionOptions.PlanetCalibration.exact)
+                    Text("Pin gears to a whole tooth (2021 model)").tag(ReconstructionOptions.PlanetCalibration.wholeTooth)
+                    Text("Pin gears exactly (idealized)").tag(ReconstructionOptions.PlanetCalibration.exact)
                 }
                 .pickerStyle(.radioGroup)
                 .labelsHidden()
             } header: {
                 Text("Planet calibration")
             } footer: {
-                note("How the planets' pin gears were set at the epoch, 205 BC: to the nearest whole tooth, as gears that mesh must be, or exactly to each planet. The planets' gearing is hypothetical.")
+                note("How the planets' pin gears were set at the epoch, 205 BC: to the nearest whole tooth, as gears that mesh must be, or exactly to each planet, which no gearing allows. The planets' gearing is hypothetical.")
             }
         case .dragonHand:
             Section {
@@ -123,7 +158,7 @@ struct SettingsPanel: View {
             } header: {
                 Text("Dragon Hand")
             } footer: {
-                note("The 2021 model's optional pointer for the Moon's nodes, with the eclipse-limit marks on the Sun's ring. Hypothetical: no physical evidence.")
+                note("The 2021 model's pointer for the Moon's nodes, with the eclipse-limit marks on the Sun's ring; its authors offer it as an option. Hypothetical: no physical evidence.")
             }
         case .time:
             // Only a date shown from 3000 BC to AD 3000 can be an anchor (`Anchoring.years`): outside
@@ -137,8 +172,8 @@ struct SettingsPanel: View {
                         guard reanchored != (viewer.options.reanchor != nil) else { return }
                         run(.anchor(reanchored ? CalendarDate(viewer.moment) : nil))
                     })) {
-                    Text("Faithful").tag(false)
-                    Text("Re-anchored").tag(true)
+                    Text("Faithful (2021 model)").tag(false)
+                    Text("Re-anchored (modern sky)").tag(true)
                 }
                 .pickerStyle(.radioGroup)
                 .labelsHidden()
@@ -157,6 +192,20 @@ struct SettingsPanel: View {
             } footer: {
                 note("Faithful: the gears run on from 205 BC, drifting from the sky as the real machine would. Re-anchored: every pointer set again to the sky on one date, the way the machine was first set up, so it looks right then; the drift builds up again either side.")
             }
+        }
+    }
+
+    /// The disclosure row for the alternatives, naming those in use while it is closed.
+    private var alternativesHeader: some View {
+        let inUse = Setting.allCases.compactMap { $0.alternativeInUse(viewer.options) }
+        return Section {
+            DisclosureGroup("Alternative reconstructions", isExpanded: $showsAlternatives) {}
+            if !showsAlternatives && !inUse.isEmpty {
+                Text("In use: \(inUse.joined(separator: ", "))")
+                    .foregroundStyle(.orange)
+            }
+        } footer: {
+            note("The settings above are the 2021 model (Freeth et al. 2021). These are other reconstructions and idealizations: a corrected calendar ring, another Moon phase gearing, exact planet calibration, and re-anchoring to the modern sky.")
         }
     }
 
