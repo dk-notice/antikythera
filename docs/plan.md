@@ -352,15 +352,17 @@ Sun, Moon and back dials, real places for the planets), from modern formulas in 
 
 #### 8e — Every part held
 
-Added by the owner (2026-12-07), before step 9 so videos show a machine held together. Parts now
-drawn joined to nothing get a fixing, each chosen where the papers say nothing and labelled so:
-each planet's and the Sun's ring made a disc fixed to its own output tube, smaller discs in front
-(as the Date disc is drawn; F2021-SI says only that each ring is "turned by" its tube); the plates
-setting hiding the plates only, so the rings and their stones never float (whether to add a
-separate switch to hide the display, settled in the proposal); the Circular Plate's sub-plate
-fixed to the front plate (F2021-SI: the fixed 56 "rivetted to a fixed Sub-Plate (not shown)");
-k2's bracket and the fittings holding e4 to e3; holes and rivets in the plates if they fit, else
-Part 2.
+Added by the owner (2026-12-07), before step 9 so videos show a machine held together. Agreed
+with the proposal (owner, 2026-12-07): each part now joined to nothing gets a fixing, always drawn
+(no switch), in the hypothetical color and described as our interpretation of F2021's words.
+Each planet's and the Sun's ring a disc fixed to its own output tube, smaller discs in front
+(F2021-SI says only that each ring is "turned by" its tube); the true Sun's pointer on a post on
+its ring ("the true Sun ring has a little golden sphere with pointer" [F2021]), the lunar-day
+pointer and the Dragon Hand moved above the golden sphere to clear that post; the plates setting
+hiding the plates only, with `display` a fourth entry in it that hides the discs and everything
+on them; the Circular Plate's sub-plate held by a bar riveted to the Front Plate's back; k2's
+bracket and the posts holding e4 to e3; rivet heads where this step rivets something, holes in
+the plates in Part 2. The Main Plate and frame: Part 2, with the case ([ideas.md](ideas.md)).
 
 ### 9 — Video and v1.0
 
