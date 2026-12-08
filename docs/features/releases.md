@@ -16,11 +16,12 @@ copy made again from it.)
 ## How to use it
 
 ```
-# 1. the version: AboutPanel.version in Sources/AntikytheraApp/AboutPanel.swift says "0.2"
+# 1. the version: AboutPanel.version in Sources/AntikytheraApp/AboutPanel.swift says "0.2",
+#    and CHANGELOG.md has a "## v0.2" section saying what it adds
 git tag -a v0.2 -m "Antikythera 0.2"     # 2. tag the commit to release
 scripts/make-release.sh v0.2             # 3. build, sign, notarize, staple, check, zip
 git push origin v0.2                     # 4. the tag on GitHub
-scripts/publish-release.sh v0.2          # 5. a draft release with the zip and its checksum
+scripts/publish-release.sh v0.2          # 5. a draft release: the zip, its checksum, the notes
 gh release edit v0.2 --draft=false       # 6. publish it (or the Edit button on GitHub)
 ```
 
@@ -60,7 +61,8 @@ Once per Mac, it needs:
 - **Signing.** The renderer's resource bundle first, then the app, which seals it, with the
   hardened runtime (which notarization requires) and a secure timestamp. The certificate is chosen
   by its hash, so a renewed certificate with the same name as the old one is not ambiguous;
-  `IDENTITY` picks one when there are several. The app needs no entitlements: Metal, the local
+  `IDENTITY` picks one when there are several. The signed app must pass `codesign --verify --strict
+  --deep` and must not carry `get-task-allow` (debuggers allowed), which notarization refuses. The app needs no entitlements: Metal, the local
   control socket and writing movies are all allowed under the hardened runtime.
 - **Notarizing and stapling.** The app is zipped under a temporary name and sent to Apple with
   `notarytool submit --wait`; Apple's report is printed either way. Once accepted, the approval
@@ -71,12 +73,16 @@ Once per Mac, it needs:
 - **Publishing.** `publish-release.sh` checks that the zip was built from the commit the tag names
   here, and that the tag on GitHub names the same commit, then makes a draft release with the zip
   and its checksum (`gh release create --draft --verify-tag`, so `gh` never makes a tag of its
-  own). A draft is seen only by people with write access to the repository until it is
-  published. It refuses when the zip, its `.sha256` or its `.commit` file is missing.
+  own). Its notes are a line naming the version, the version's section of `CHANGELOG.md` as the tag
+  has it, not the working copy (from the line that is exactly `## v0.2` to the next `## ` heading), the install instructions and the
+  SHA-256. A draft is seen only by people with write access to the repository until it is
+  published. It refuses when the zip, its `.sha256` or its `.commit` file is missing, or
+  the tag's `CHANGELOG.md` has no section for it, or an empty one.
 
 ## Files
 
 - `scripts/make-release.sh`, `scripts/publish-release.sh`
+- `CHANGELOG.md` (each version's notes)
 - `scripts/make-app.sh` (the bundle, the icon, the version), `scripts/make-icon.swift`
 - `Sources/AntikytheraApp/AboutPanel.swift` (the version and credits)
 
@@ -122,3 +128,6 @@ Once per Mac, it needs:
   no setup (owner, 2026-12-08).
 - The release is built from a tag in a scratch worktree, not from the working copy, as in Lepine:
   the zip is always a commit that GitHub has.
+- What a version adds is written in `CHANGELOG.md`, the common place for it, and
+  `publish-release.sh` copies that section into the notes; text in the script itself would repeat
+  in every release (step 14).

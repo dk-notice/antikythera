@@ -111,6 +111,14 @@ each with the reason, so they aren't raised again without a new one.
   is nothing to see (owner, 2026-12-06). Carman & Di Cocco's version of it is a setting.
 - **Uneven tooth dividing:** the X-rays show it, but no paper gives it tooth by tooth, so it would
   be invented (owner, 2026-12-06).
+- **One moment-rounding grid in Mechanism, used by runs, the crank and movie frames** (fresh-eyes
+  review, step 14): after the arithmetic was made to divide out common factors first, a moment
+  far finer than any grid the App uses works at AD 999,999
+  (`FractionTests/fineMomentsAtTheEndOfTheRangeDontOverflow`), so the grids no longer guard
+  against overflow and a shared one would add a rule without a need.
+- **`SavedSettingsTests` comparing the whole options value after a relaunch** (fresh-eyes review,
+  step 14): `SavedSettings.remember` now lists every command instead of a `default`, so the
+  compiler makes a new command be sorted there; the test's hand-kept list stays.
 
 ## Not wanted
 

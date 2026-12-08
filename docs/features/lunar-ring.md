@@ -121,7 +121,7 @@ unchanged. Its train and shaft aren't drawn, so the pointer is held by nothing d
     27,759/940 days;
   - the ring has twelve months of 29 and 30 days, 354 in all;
   - every 97th lunation from 500 BC to AD 2100 begins at a mean new moon, with the Moon pointer
-    within the pin-and-slot's 6.6° of the mean Sun;
+    within 6.7° of the mean Sun (the pin-and-slot's 6.58° and a margin);
   - each name is the civil month the lunation begins in;
   - at every new moon from 500 BC to AD 2100 the pointer is within half a mark of its month's
     start on the ring;

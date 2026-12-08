@@ -211,6 +211,7 @@ final class Viewer {
             options.dragonHand = fitted
             return "dragon-hand \(fitted ? "on (hypothetical)" : "off")"
         case .anchor(let date):
+            if let date, let refusal = Anchoring.refusal(for: date) { throw refusal }
             options.time = date.map { .reanchored(Anchoring.reanchor(at: $0.moment)) } ?? .faithful
             return "anchor \(Readout.time(options.time))"
         case .defaults:

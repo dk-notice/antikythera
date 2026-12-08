@@ -70,7 +70,7 @@ papers behind them), see [research.md](research.md).
   step**) so the Date pointer keeps reading the right day.
 - **Lunar ring, lunar-day pointer:** Budiselic et al.'s reading of the same ring [BTDR2020]: 354
   days in twelve lunar months of 30 and 29, read by a hypothetical pointer geared to turn once in
-  twelve months. An **intercalation** repeats a month's name, about 9 years in 25; the ring is
+  twelve months. An **intercalation** repeats a month's name, 8 or 9 times in 25 years; the ring is
   turned forward a month for it ([lunar-ring.md](features/lunar-ring.md)).
 - **Faithful / re-anchored:** faithful runs the gears on from the epoch, keeping the real
   machine's drift; re-anchored sets the dials up again on a chosen date, as they were set up at

@@ -44,7 +44,8 @@ Everything it does can also be done without the window, or sent to a running win
   Moon's phase sphere ([moon.md](moon.md));
 - `--planet-calibration whole-tooth|exact` and `--dragon-hand on|off` pick how the planets were set
   at the epoch and whether the Dragon Hand is fitted ([planets.md](planets.md));
-- `--anchor <date>` re-anchors the dials: set up again to the sky on that date; faithful without
+- `--anchor <date>` re-anchors the dials: set up again to the sky on that date (3000 BC to
+  AD 3000 only); faithful without
   it or with `--anchor faithful` ([re-anchor.md](re-anchor.md));
 - `--settings` opens the window with the Settings panel shown;
 - `--no-bar` opens the window with the control bar hidden;
@@ -71,7 +72,8 @@ Everything it does can also be done without the window, or sent to a running win
 | Settings (⌃⌘I, View → Show Settings) | show or hide the Settings panel | none: `--settings` at launch |
 | View → Hide Control Bar (⌥⌘B) | hide or show the bar itself; the date label stays at the bottom left, the menus and keys still work, and the bar comes back at the next launch | none: `--no-bar` at launch |
 
-The keys work whatever was clicked last, except while the date field is being typed in. A day
+The keys work whatever was clicked last, except while a text field (the date field, the Sun distance, the Export Video sheet's) is being
+typed in. A day
 step moves exactly one day; a month or year step keeps the day and time, a day the month lacks
 becoming its last (31 January + 1 month is 28 or 29 February, `CalendarDate.adding(months:)`).
 The date field shows the moment in historians' form, `205 BC May 12 13:21:00`, and reads that or
@@ -228,7 +230,7 @@ positive pitch puts the camera below b1, looking up.
   chosen by eye. Hypothetical parts are `Material.paleBronze`, sRGB (0.70, 0.66, 0.60), roughness
   0.45, also chosen by eye; hypothetical front pointers over the pale rings are
   `Material.darkPaleBronze`, a gray of sRGB (0.36, 0.34, 0.31), roughness 0.4; the date label's
-  third line says what the pale and gray parts are.
+  last line says what the pale and gray parts are.
 - **Control channel** (`ControlChannel`): a Unix-domain socket at `/tmp/antikythera-<user id>.sock`
   (or the path after `--control`). One connection per command: a line in, a reply out. A
   connection that sends nothing for 5 s is dropped; a client that hangs up early can't stop the
@@ -335,17 +337,21 @@ positive pitch puts the camera below b1, looking up.
   at launch (`--settings`, `--no-bar`) and in the window; `capture` shows neither.
 - With the manual pointer reset saved, `--last-reset <date>` on its own is refused: the command
   line is checked alone first, so it still needs `--pointer-reset manual` (`--last-leap-step` the
-  same).
+  same, and `--sun-distance` with Carman & Di Cocco saved still needs `--moon-phase
+  carman-di-cocco`).
 - `--date` takes only the command-line form (`-204-05-12T13:21`): given at launch through `open
   … --args`, `205 BC May 12 13:21` stopped the window opening (one-off, step 8a).
 - The date field reads the historians' form with the year first or last: `5 May 12` is read as
-  AD 5 May 12, not 5 May AD 12.
+  AD 5 May 12, not 5 May AD 12. An era must stand next to the year, so `5 May 12 BC` is refused
+  rather than read as 5 BC May 12 (step 14).
 - While running, the label and the date field are redrawn every frame.
 - The window draws every display refresh, even when nothing changes.
 - `capture` doesn't include the date label.
 
 ## Decisions
 
+- Every action runs without the window, from the command line or over the control channel, a
+  local socket driven by `scripts/control.sh`; no MCP server (owner, 2026-12-06).
 - The Settings panel is a side panel in the window (an inspector), not macOS's separate Settings
   window: these settings change what the machine shows, so it stays in view beside them. The plates
   are in it too, so every switch is in one place (owner, 2026-12-07).

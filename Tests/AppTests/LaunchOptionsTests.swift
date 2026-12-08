@@ -89,7 +89,11 @@ import Mechanism
         #expect(anchored.reconstruction(at: date.moment).reanchor?.moment == CalendarDate(year: 2026, month: 12, day: 7, hour: 12, minute: 0)!.moment)
         #expect(try #require(parse("--render x.png --anchor -100-03-21")).reconstruction(at: date.moment).reanchor != nil)
         #expect(parse("--readout")?.reconstruction(at: date.moment).time == .faithful)
-        for refused in ["--anchor", "--anchor soon", "--glyphs --anchor 2026-12-07", "--layout x.svg --anchor 2026-12-07",
+        // Anchors only where ModernSky's formulas hold, 3000 BC to AD 3000 (`Anchoring.years`).
+        #expect(parse("--readout --anchor -2999-01-01")?.anchor != nil)
+        #expect(parse("--readout --anchor 3000-12-31")?.anchor != nil)
+        for refused in ["--anchor -3000-12-31", "--anchor 3001-01-01", "--anchor 999999-01-01",
+                        "--anchor", "--anchor soon", "--glyphs --anchor 2026-12-07", "--layout x.svg --anchor 2026-12-07",
                         "--planet-calibration", "--planet-calibration rounded", "--dragon-hand yes",
                         "--glyphs --dragon-hand on", "--layout x.svg --planet-calibration exact",
                         "--calendar-ring", "--calendar-ring 360", "--glyphs --calendar-ring 354", "--layout x.svg --calendar-ring 354",

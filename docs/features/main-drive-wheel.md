@@ -18,7 +18,7 @@ pointer and its phase sphere, on the central arbor, stay with the plates hidden.
 
 ```
 .build/release/Antikythera --readout --date -204-08-11T20:51     # "b1 angle: 106.5300° ..."
-.build/release/Antikythera --render b1.png --date -204-08-12T13:21 --view back
+.build/release/Antikythera --render b1.png --date -204-08-12T13:21 --plates none
 ```
 
 ## How it works

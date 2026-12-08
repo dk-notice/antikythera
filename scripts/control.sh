@@ -3,9 +3,9 @@
 #
 #   scripts/control.sh date -204-05-12          show that moment (UT; Julian calendar before 1582-10-15)
 #   scripts/control.sh date 2026-12-06T18:30
-#   scripts/control.sh view front               or back
+#   scripts/control.sh view front               or back, side
 #   scripts/control.sh camera 30 20 400         orbit and zoom: yaw and pitch in degrees, distance in mm
-#   scripts/control.sh plates front,back        which plates to draw: front, back, front,back or none
+#   scripts/control.sh plates front,back        which plates to draw: front, back, circular, display (any of them, by commas) or none
 #   scripts/control.sh capture frame.png        save the window's frame (a relative path is taken
 #                                               from the current folder)
 #   scripts/control.sh readout                  the moment and every dial's reading
@@ -32,7 +32,7 @@ if [ "$1" = --socket ]; then
     shift 2
 fi
 if [ $# -eq 0 ]; then
-    echo "usage: scripts/control.sh [--socket <path>] date <date> | view front|back|side | crank <turns> | camera <yaw> <pitch> <distance> | plates <list> | capture <file.png> | readout | pointer-reset auto|manual | reset | leap-step auto|manual | step-ring | moon-phase <gearing> | calendar-ring 365|354 | video <path> from <date> to <date> … | video status|cancel | about" >&2
+    echo "usage: scripts/control.sh [--socket <path>] date <date> | view front|back|side | crank <turns> | camera <yaw> <pitch> <distance> | plates <list> | capture <file.png> | readout | pointer-reset auto|manual | reset | leap-step auto|manual | step-ring | moon-phase <gearing> | calendar-ring 365|354 | video <path> from <date> to <date> … | video status|cancel | about | … (every command: docs/features/window-and-commands.md)" >&2
     exit 2
 fi
 if [ ! -S "$socket" ]; then

@@ -126,6 +126,9 @@ struct SettingsPanel: View {
                 note("The 2021 model's optional pointer for the Moon's nodes, with the eclipse-limit marks on the Sun's ring. Hypothetical: no physical evidence.")
             }
         case .time:
+            // Only a date shown from 3000 BC to AD 3000 can be an anchor (`Anchoring.years`): outside
+            // it, Re-anchored and Re-anchor to Date Shown are greyed out and a note says why.
+            let refusal = Anchoring.refusal(for: CalendarDate(viewer.moment))
             Section {
                 // Picking Re-anchored anchors to the date shown; picking it again keeps the anchor.
                 Picker("Time", selection: Binding(
@@ -139,10 +142,15 @@ struct SettingsPanel: View {
                 }
                 .pickerStyle(.radioGroup)
                 .labelsHidden()
+                .disabled(refusal != nil && viewer.options.reanchor == nil)
                 if let anchor = viewer.options.reanchor {
                     Text("Set to the sky on \(DateEntry.text(CalendarDate(anchor.moment)))")
                         .monospacedDigit()
                     Button("Re-anchor to Date Shown") { run(.anchor(CalendarDate(viewer.moment))) }
+                        .disabled(refusal != nil)
+                }
+                if refusal != nil {
+                    note("Re-anchoring needs a date shown from 3000 BC to AD 3000, where the modern sky's formulas hold.")
                 }
             } header: {
                 Text("Time")
@@ -221,6 +229,7 @@ struct SettingsPanel: View {
     }
 
     private func run(_ command: ControlCommand) {
-        _ = try? viewer.perform(command)  // these commands can't fail
+        // These commands can't fail: the one that can, an anchor out of range, is greyed out first.
+        _ = try? viewer.perform(command)
     }
 }

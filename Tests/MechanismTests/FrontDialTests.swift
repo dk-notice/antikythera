@@ -18,6 +18,14 @@ import Testing
         return min(d, 360 - d)
     }
 
+    /// A hair below 0° wraps to 0, not to 360: 360 − 1e-14 rounds to 360 as a double (fresh-eyes
+    /// review, step 14).
+    @Test func degreesStayBelow360() {
+        #expect(FrontDials.degrees(-1e-14) == 0)
+        #expect(FrontDials.degrees(-90) == 270)
+        #expect(FrontDials.degrees(720) == 0)
+    }
+
     /// 360 lines and the groove; a divider right across the scale at each sign's start, at the
     /// longitude's place on the plate; every other degree a 3 mm stroke ending at the boundary with
     /// the calendar scale [IAM2016 §3 (2)].
