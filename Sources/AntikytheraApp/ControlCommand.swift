@@ -56,6 +56,8 @@ import Mechanism
 ///                          space: words are split on spaces
 ///     video status         how far the movie has got, or how it ended
 ///     video cancel         stop it, removing what was written
+///     about                the version and credits, as `--version` prints them; the window
+///                          also shows its About panel (`AboutPanel`)
 enum ControlCommand: Equatable {
     case date(CalendarDate)
     case step(count: Int, unit: StepUnit)
@@ -91,13 +93,14 @@ enum ControlCommand: Equatable {
     case video(Movie, view: OrbitCamera.View?)
     case videoStatus
     case videoCancel
+    case about
 
     /// What `step` counts.
     enum StepUnit: String, CaseIterable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off], video status, video cancel"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -217,6 +220,8 @@ enum ControlCommand: Equatable {
             return .success(.anchor(date))
         case "defaults" where argument.isEmpty:
             return .success(.defaults)
+        case "about" where argument.isEmpty:
+            return .success(.about)
         case "video" where argument == "status":
             return .success(.videoStatus)
         case "video" where argument == "cancel":

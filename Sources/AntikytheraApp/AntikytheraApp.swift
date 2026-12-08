@@ -59,6 +59,12 @@ struct AntikytheraApp: App {
         }
         .defaultSize(width: CGFloat(Self.defaultSize.width), height: CGFloat(Self.defaultSize.height))
         .commands {
+            CommandGroup(replacing: .appInfo) {
+                // Through the `about` command, as the control channel sends it.
+                if case .success(let viewer) = viewer {
+                    Button("About Antikythera") { _ = try? viewer.perform(.about) }
+                }
+            }
             CommandGroup(replacing: .importExport) {
                 if case .success(let viewer) = viewer {
                     Button("Export Video…") { viewer.videoSheetShown = true }
