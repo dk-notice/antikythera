@@ -49,6 +49,9 @@ years.
   draws every part.
 - As text: `--train <output>`, with `--moon-phase` (and `--sun-distance`), `--calendar-ring` and
   `--dragon-hand`, the only options that change which parts there are.
+- As a flat drawing: `--layout <file.svg> --train <output>`, each gear's pitch circle where it
+  stands, labelled with its name and teeth, and the same table below
+  ([layout.md](layout.md#how-it-works-one-train)).
 
 The train chosen in the window isn't kept between launches: the window opens on the whole machine.
 `nodes` needs the Dragon Hand fitted; taking the hand off while its train is shown shows every
@@ -96,7 +99,8 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
 
 - `Sources/Mechanism/Trains.swift`: the outputs, each train's parts in order, their turns, and
   which trains are hypothetical.
-- `Sources/AntikytheraApp/TrainListing.swift`: the `--train` text and the labels.
+- `Sources/AntikytheraApp/TrainListing.swift`: the `--train` text, its rows (which the flat
+  drawing reuses) and the labels.
 - `Sources/AntikytheraApp/MechanismScene.swift`, `Viewer.swift`, `ControlCommand.swift`,
   `LaunchOptions.swift`, `AntikytheraMain.swift`, `Movie.swift`, `SavedSettings.swift` (the train
   not kept), `SettingsPanel.swift` (`TrainPicker`), `AntikytheraApp.swift` (View →

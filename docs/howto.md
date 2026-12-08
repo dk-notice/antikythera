@@ -12,6 +12,7 @@ swift build -c release                         # an optimized build
 .build/release/Antikythera --video year.mp4 --from -204-05-12 --to -203-05-12   # a movie
 .build/release/Antikythera --layout back.svg --date -204-08-25   # the back face's layout drawing
 .build/release/Antikythera --layout front.svg --face front --date -204-05-12   # the front face's layout drawing
+.build/release/Antikythera --layout moon.svg --train moon --date -204-05-12   # one train drawn flat
 .build/release/Antikythera --control           # the window, listening for scripts/control.sh
 scripts/make-app.sh                            # build/Antikythera.app, for open or Finder
 scripts/make-release.sh v0.2                   # a signed, notarized zip of a tagged version (features/releases.md)

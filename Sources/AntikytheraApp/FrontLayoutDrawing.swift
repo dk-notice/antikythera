@@ -48,7 +48,7 @@ enum FrontLayoutDrawing {
         let date = CalendarDate(moment)
         let shown = String(format: "%.2f", pointer) == "360.00" ? "0.00" : String(format: "%.2f", pointer)
         let caption = ["Front face seen from the front, \(date) UT. Red: the Date pointer (mean Sun), \(shown)°.",
-                       "Gray: b1's teeth circle, the Circular Plate, the Strap and the pillars, turned with b1. Dashed rings: hypothetical (2021 planets and true Sun)."]
+                       "Gray: b1's teeth circle, the Circular Plate, the Strap, the pillars and the gears' pitch circles, turned with b1. Dashed: hypothetical (the 2021 planets' and true Sun's rings, and every gear but r1)."]
         for (row, line) in caption.enumerated() {
             body.append(##"<text x="\##(f(minX))" y="\##(f(-minY + 5 + 4 * Double(row)))" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">\##(LayoutDrawing.escaped(line))</text>"##)
         }
@@ -78,6 +78,26 @@ enum FrontLayoutDrawing {
                     .moved($0.1 * pillar.width / 2, clockwiseFromTwelve: outward + 90).turned(b1Degrees)
             }
             lines.append(polygon(corners, color: pillar.isLong ? "#555" : "#888", kind: "pillar"))
+        }
+        lines += frontGears(b1Degrees: b1Degrees)
+        return lines
+    }
+
+    /// The gearing that turns with b1 (`FrontGearing.gears`): the gears on b1's front and those
+    /// on the Circular Plate, each as its pitch circle about its axis (`FrontGearLayout`), dashed
+    /// when hypothetical, labelled small. Gears sharing an axis share a label; the eight on b1's
+    /// own axis go unlabelled, as their names would run across the drawing (`--train` names them).
+    static func frontGears(b1Degrees: Double) -> [String] {
+        var lines: [String] = [], labels: [String: (at: PlanePoint, names: [String])] = [:]
+        for gear in FrontGearing.gears.map(\.spec) {
+            let c = FrontGearLayout.center(of: gear.label).turned(b1Degrees)
+            let dash = gear.isHypothetical ? ##" stroke-dasharray="1.2 0.8""## : ""
+            lines.append(##"<circle class="front-gear" cx="\##(f(c.x))" cy="\##(f(-c.y))" r="\##(f(gear.pitchRadius))" fill="none" stroke="\##(gray)" stroke-width="0.2"\##(dash)/>"##)
+            guard c.distance(to: PlanePoint(x: 0, y: 0)) > 0.01 else { continue }
+            labels["\(f(c.x)),\(f(c.y))", default: (c, [])].names.append(gear.label)
+        }
+        for (_, label) in labels.sorted(by: { $0.key < $1.key }) {
+            lines.append(text(label.names.joined(separator: ", "), at: PlanePoint(x: label.at.x + 0.6, y: label.at.y - 0.6), size: 1.3, color: "#777"))
         }
         return lines
     }

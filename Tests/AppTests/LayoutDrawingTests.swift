@@ -51,5 +51,7 @@ import Mechanism
         #expect(count("pillar") == 8)
         #expect(count("strap") == 1)
         #expect(count("pointer") == 1)
+        // The gearing on b1's front and on the Circular Plate (step 18).
+        #expect(count("front-gear") == FrontGearing.gears.count)
     }
 }

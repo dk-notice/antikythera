@@ -108,23 +108,26 @@ enum LayoutDrawing {
 
     /// Every back pointer where it stands: the spirals' to their slot, the small dials' to their rim.
     static func pointers(_ dials: BackDials) -> [String] {
+        [Trains.Output.metonic, .saros, .games, .callippic, .exeligmos].map { pointer($0, dials) }
+    }
+
+    /// One back dial's pointer: a spiral's to its slot, a small dial's to its rim.
+    static func pointer(_ dial: Trains.Output, _ dials: BackDials) -> String {
         let red = "#c0261d"
-        let metonic = BackDialLayout.metonic, saros = BackDialLayout.saros
-        func spiralTip(_ spiral: BackDialLayout.Spiral, _ cells: Fraction) -> PlanePoint {
-            spiral.slotPoint(degreesPastStart: cells.doubleValue / spiral.cellsPerTurn * 360)
+        func spiralTip(_ spiral: BackDialLayout.Spiral, _ cells: Fraction) -> String {
+            line(spiral.center, spiral.slotPoint(degreesPastStart: cells.doubleValue / spiral.cellsPerTurn * 360), color: red, width: 0.7, kind: "pointer")
         }
-        var lines = [
-            line(metonic.center, spiralTip(metonic, dials.metonicCell), color: red, width: 0.7, kind: "pointer"),
-            line(saros.center, spiralTip(saros, dials.sarosCell), color: red, width: 0.7, kind: "pointer"),
-        ]
-        let small: [(BackDialLayout.SubsidiaryDial, Double)] = [
-            (BackDialLayout.games, dials.gamesPointerAngle), (BackDialLayout.callippic, dials.callippicPointerAngle),
-            (BackDialLayout.exeligmos, dials.exeligmosPointerAngle),
-        ]
-        for (dial, angle) in small {
-            lines.append(line(dial.center, dial.center.movedSeenFromBack(dial.radius * 0.9, clockwiseFromTwelve: angle), color: red, width: 0.5, kind: "pointer"))
+        func small(_ dial: BackDialLayout.SubsidiaryDial, _ angle: Double) -> String {
+            line(dial.center, dial.center.movedSeenFromBack(dial.radius * 0.9, clockwiseFromTwelve: angle), color: red, width: 0.5, kind: "pointer")
         }
-        return lines
+        switch dial {
+        case .metonic: return spiralTip(BackDialLayout.metonic, dials.metonicCell)
+        case .saros: return spiralTip(BackDialLayout.saros, dials.sarosCell)
+        case .games: return small(BackDialLayout.games, dials.gamesPointerAngle)
+        case .callippic: return small(BackDialLayout.callippic, dials.callippicPointerAngle)
+        case .exeligmos: return small(BackDialLayout.exeligmos, dials.exeligmosPointerAngle)
+        default: preconditionFailure("LayoutDrawing: \(dial) has no back pointer")
+        }
     }
 
     // MARK: Drawing primitives, seen from the back

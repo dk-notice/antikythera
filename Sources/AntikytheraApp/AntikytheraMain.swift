@@ -30,9 +30,15 @@ enum AntikytheraMain {
         case .layout(let path, let face):
             let url = URL(fileURLWithPath: path)
             do {
-                let svg = face == .front ? FrontLayoutDrawing.svg(at: options.moment) : LayoutDrawing.svg(at: options.moment)
-                try svg.write(to: url, atomically: true, encoding: .utf8)
-                print("Wrote the \(face.rawValue) face's layout to \(url.path)")
+                let moment = options.moment
+                if let train = options.train {
+                    try TrainDrawing.svg(train, at: moment, options: options.reconstruction(at: moment))!.write(to: url, atomically: true, encoding: .utf8)
+                    print("Wrote the \(train.rawValue) train's layout to \(url.path)")
+                } else {
+                    let svg = face == .front ? FrontLayoutDrawing.svg(at: moment) : LayoutDrawing.svg(at: moment)
+                    try svg.write(to: url, atomically: true, encoding: .utf8)
+                    print("Wrote the \(face.rawValue) face's layout to \(url.path)")
+                }
             } catch {
                 FileHandle.standardError.write(Data("Antikythera: \(error)\n".utf8))
                 exit(1)

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 17 done: one train at a time)
+Updated: 2026-12-08 (step 18 done: a single train on the command line)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -23,10 +23,10 @@ Keeping it short without losing anything:
 
 - Batch 3 (v0.3), "How it fits together" (steps 15–21), under way; its outline was re-read with
   the owner and kept as written (owner, 2026-12-08). Steps 15 (the connection audit), 16 (16a,
-  16b: the phase device and b1's spoke fixings; no step-16 gap left in `--connections`) and 17
-  (one train at a time) are done. What exists: the plan's table of finished steps and the
+  16b: the phase device and b1's spoke fixings; no step-16 gap left in `--connections`), 17
+  (one train at a time) and 18 (a single train drawn flat, `--layout --train`) are done. What exists: the plan's table of finished steps and the
   feature pages ([docs/features/README.md](docs/features/README.md)).
-- Next: step 18, a single train on the command line (`docs/plan.md`); it can draw from `Trains`. `v1.0` ends batch 5; the batches' order
+- Next: step 19, seeing inside: 19a, the exploded view, first (`docs/plan.md`). `v1.0` ends batch 5; the batches' order
   and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
 
 ## Decisions that steer future work
@@ -135,6 +135,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   the Developer ID by hash and notarized with the keychain profile `lepine-notary` (owner,
   2026-12-08); nothing secret goes in the repository; a release's notes are its tagged
   `CHANGELOG.md` section, written before tagging ([releases.md](docs/features/releases.md)).
+- A train's flat drawing (`TrainDrawing`) places each gear where the layouts do; a moved axis or
+  a new mesh in a train must keep `TrainDrawingTests/everyMeshInEveryTrainTouches` passing (the
+  two pitch circles 0 to 0.5 mm apart beyond their radii).
 - Each output's train is worked out by `Trains` from `Connections` (drives, plus holders that
   carry a part round; bearings, the back shafts and nested tubes, and fixed holders left out),
   never typed in; its turns come from the teeth and must end at the rate the model gives that
