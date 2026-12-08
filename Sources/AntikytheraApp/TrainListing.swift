@@ -14,13 +14,18 @@ enum TrainListing {
         func width(_ column: (Row) -> String) -> Int { rows.map { column($0).count }.max()! }
         let widths = [width(\.0), width(\.1), width(\.2), width(\.3), width(\.4), width(\.5)]
         func pad(_ text: String, _ width: Int) -> String { text.padding(toLength: width, withPad: " ", startingAt: 0) }
-        var lines = ["\(output.title): its train from the crank (docs/features/one-train.md)",
+        var lines = ["\(label(output, options: options)): its train from the crank (docs/features/one-train.md)",
                      "Turns a year: for one turn of b1 (365¼ days), positive clockwise seen from the front.", ""]
         lines += rows.map { row in
             [pad(row.0, widths[0]), pad(row.1, widths[1]), pad(row.2, widths[2]), pad(row.3, widths[3]),
              pad(row.4, widths[4]), pad(row.5, widths[5]), row.6].joined(separator: "  ").trimmingCharacters(in: .whitespaces)
         }
         return lines.joined(separator: "\n")
+    }
+
+    /// The output's name, marked when a gear in its train is hypothetical: "Mars (hypothetical)".
+    static func label(_ output: Trains.Output, options: ReconstructionOptions) -> String {
+        output.title + (Trains.isHypothetical(output, options: options) ? " (hypothetical)" : "")
     }
 
     typealias Row = (String, String, String, String, String, String, String)

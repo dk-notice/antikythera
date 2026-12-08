@@ -107,4 +107,12 @@ import Testing
         #expect(!moon.contains { $0.part == "q1" })
         #expect(moon.first { $0.part == "phase sphere" }?.turnsPerYear == nil)
     }
+
+    /// The trains with a hypothetical gear are labelled so: the planets', the nodes', the true
+    /// Sun's, the Callippic dial's, and the Moon's through b0; the back dials' through the
+    /// surviving or reconstructed gears are not, nor the Date pointer's, on b1.
+    @Test func hypotheticalTrains() {
+        let hypothetical = Set(Trains.Output.allCases.filter { Trains.isHypothetical($0) })
+        #expect(hypothetical == [.sun, .moon, .nodes, .mercury, .venus, .mars, .jupiter, .saturn, .callippic])
+    }
 }

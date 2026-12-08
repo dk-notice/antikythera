@@ -100,6 +100,8 @@ import Renderer
         #expect(text.contains("254/19 (13.3684)"))
         #expect(text.contains("relative to the Moon pointer, on average"))
         #expect(text.contains("about its own axle"))
+        #expect(text.hasPrefix("Moon (hypothetical): "))
+        #expect(TrainListing.text(.saros, options: .standard)?.hasPrefix("Saros dial: ") == true)
         #expect(TrainListing.text(.nodes, options: ReconstructionOptions(dragonHand: false)) == nil)
     }
 

@@ -88,6 +88,13 @@ public enum Trains {
         }
     }
 
+    /// Whether a gear in the output's train is hypothetical, so the train is (`CLAUDE.md`: a
+    /// hypothetical part is labelled so in the app): the planets', the nodes', the true Sun's,
+    /// the Callippic dial's and the Moon's, whose phase device takes its turns from b0.
+    public static func isHypothetical(_ output: Output, options: ReconstructionOptions = .standard) -> Bool {
+        chain(output, options: options)?.contains { $0.teeth != nil && Connections.evidence(of: $0.part) == .hypothetical } ?? false
+    }
+
     /// The names of the parts in the output's train; empty when it isn't fitted.
     public static func parts(_ output: Output, options: ReconstructionOptions = .standard) -> Set<String> {
         guard output.isFitted(options) else { return [] }

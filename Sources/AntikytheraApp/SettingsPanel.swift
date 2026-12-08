@@ -301,7 +301,8 @@ struct SettingsPanel: View {
 
 /// Which train alone is drawn: All, or one output (`Trains`, step 17). The same picker is the
 /// Settings panel's "One train" and View → Show Train; each choice runs the `train` command. The
-/// nodes' train is offered only while the Dragon Hand is fitted.
+/// nodes' train is offered only while the Dragon Hand is fitted; a train with a hypothetical gear
+/// says so.
 struct TrainPicker: View {
     let viewer: Viewer
 
@@ -310,7 +311,7 @@ struct TrainPicker: View {
             Text("All parts").tag(Trains.Output?.none)
             Divider()
             ForEach(Trains.Output.allCases.filter { $0.isFitted(viewer.options) }, id: \.self) { output in
-                Text(output.title).tag(Trains.Output?.some(output))
+                Text(TrainListing.label(output, options: viewer.options)).tag(Trains.Output?.some(output))
             }
         }
     }
