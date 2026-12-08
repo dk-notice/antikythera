@@ -349,6 +349,8 @@ positive pitch puts the camera below b1, looking up.
 
 ## Decisions
 
+- Every action runs without the window, from the command line or over the control channel, a
+  local socket driven by `scripts/control.sh`; no MCP server (owner, 2026-12-06).
 - The Settings panel is a side panel in the window (an inspector), not macOS's separate Settings
   window: these settings change what the machine shows, so it stays in view beside them. The plates
   are in it too, so every switch is in one place (owner, 2026-12-07).

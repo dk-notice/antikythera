@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 13 done; next step 14)
+Updated: 2026-12-08 (step 14 done: batch 2 ended, `v0.2` released)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,24 +21,12 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (steps 1–9, `docs/plan.md`) is done and tagged `v0.1` (step 9b, 2026-12-07; first
-  tagged `v1.0`, renamed 2026-12-08): the whole mechanism, front and back, driven by the date, in
-  a plain look. What exists: the plan's table of finished steps and the feature pages
-  ([docs/features/README.md](docs/features/README.md)). The owner used it by hand: it works and
-  the controls feel good (owner, 2026-12-07).
-- `v1.0` is the first public release: the whole machine with frame, case and inscriptions,
-  downloadable as a signed app; it ends batch 4. "Explained" (guide mode, schematic, guided
-  tour) is the last batch, after 1.0 (owner, 2026-12-08). The order and why:
-  `docs/plan.md`, Part 2.
-- Batch 2 (v0.2), "Shippable", is steps 10–14. Steps 10 (cleanup), 11 (evidence view:
-  [evidence-view.md](docs/features/evidence-view.md)), 12 (settings remembered between
-  launches: [window-and-commands.md](docs/features/window-and-commands.md#saved-settings)) and
-  13 (release pipeline: [releases.md](docs/features/releases.md)) are done. Next: step 14
-  (batch-end checks, tag `v0.2`, the first GitHub release and the README's Download section)
-  with `/next-step`.
-- Lepine (`dk-notice/lepine`, beside this project) is still the source for anything more of its
-  renderer (ray tracing in Part 2); Foldscape (`dk-notice/foldscape`) was the model for video.
-- Reading the papers: `ASSETS.md`, "Reading the papers".
+- Batch 2 (v0.2), "Shippable", is done (steps 10–14): `v0.2` is tagged and released on GitHub,
+  the first download (signed and notarized). What exists: the plan's table of finished steps and
+  the feature pages ([docs/features/README.md](docs/features/README.md)).
+- Next: batch 3 (v0.3), "Frame and case" (steps 15–17). Re-read its outline in `docs/plan.md`
+  with the owner before starting it, once they've used v0.2. `v1.0` ends batch 4; the batches'
+  order and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
 
 ## Decisions that steer future work
 
@@ -53,18 +41,12 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Part 1 is the whole mechanism in a plain look; ray tracing, the case and Greek inscriptions are
   Part 2 (owner, 2026-12-06). The corroded "as found" look was later turned down for the evidence
   view and the fragments in place (`docs/ideas.md`, "Not wanted").
-- Every action runs without the window: command-line options and a control channel over a local
-  socket (`scripts/control.sh`). No MCP server (owner, 2026-12-06).
-- Video through AVFoundation, as in Foldscape; no ffmpeg (owner, 2026-12-06).
-- MIT license, public repository, US spelling, no CI (owner, 2026-12-06).
 - Defaults agreed with the step-0 proposal (owner, 2026-12-06): time faithful (gears run on from
   the epoch), with Re-anchor as a setting; epoch 205 BC [F2014]; calendar ring 365 holes as the
   2021 model has it, with 354 as a switch labelled a correction to the 2021 model [BTDR2020, WB2024];
   Dragon Hand optional, off by default, labelled hypothetical; planets on the 2021 rings,
   labelled hypothetical; planets calibrated at the epoch in whole-tooth steps, exact as a setting;
   sky tests two-sided wherever the error band is sourced; the case in Part 2.
-- Papers and other outside material stay in `reference/` (ignored by git); `ASSETS.md` lists
-  them.
 - Mechanics settled before building (owner, 2026-12-06), each a setting where it says so, all in
   one options value (`CLAUDE.md`, "Architecture"):
   - Moon phase: the 2021 two-gear differential by default; Carman & Di Cocco's pin-and-slot
@@ -79,16 +61,14 @@ Only what a step in any area must respect, one line each, with who decided and w
   - Arbor and dial positions: measured where the evidence is clear, chosen where not, each marked
     (step 3).
   - Plates: each can be shown or hidden, to see the gearing.
-- What was agreed with each later step's proposal (steps 1–9b): `docs/plan.md`, "Decisions agreed
-  with Part 1's step proposals", and each feature page's Decisions.
 ### Rules a step in any area can break
 
-- Module boundaries and "Mechanism never reads the clock": `ArchitectureTests`.
 - Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `Viewer.earliest`,
   `Viewer.latest`); a run's moments are on the millisecond and a crank's on `Crank.momentGrid`.
-  A new way of moving the date keeps its moments in range and on a fixed grid, or Mechanism's
-  128-bit fractions overflow and trap (`ControlChannelTests/computesAtBothEndsAndRefusesPastTheLatest`,
-  `crankAndSideView`).
+  A new way of moving the date keeps its moments in range and on a fixed grid: Mechanism's
+  128-bit fractions trap on overflow, and a moment ~10⁵ times finer than the crank's grid is the
+  finest tested (`FractionTests/fineMomentsAtTheEndOfTheRangeDontOverflow`,
+  `ControlChannelTests/computesAtBothEndsAndRefusesPastTheLatest`, `crankAndSideView`).
 - A run's moment is worked out from its start by `Running.moment(at:)`, rounded to the
   millisecond, never added up per frame (`RunningTests`, `ControlChannelTests/stepsRunsAndStops`).
 - Every window action is a `ControlCommand` run by `Viewer.perform` (dragging and zooming send
@@ -125,7 +105,8 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`):
   shifts in days, the Date pointer and ring by whole holes (`dateHoles`), the planets by their
   places (`Planet.Calibration`), handed over by the App's `Anchoring`
-  (`ReadoutTests/anchoringCarriesEachOfModernSkysNumbersToItsField`); `ModernSky` holds the modern formulas and only the App imports it
+  (`ReadoutTests/anchoringCarriesEachOfModernSkysNumbersToItsField`); an anchor only from 3000 BC
+  to AD 3000 (`Anchoring.years`, refused by the option and the command); `ModernSky` holds the modern formulas and only the App imports it
   (`ArchitectureTests`). A change to a train or a starting reading must keep `ReanchorTests` and
   the two-sided `ReanchorSkyTests` passing; JPL's modern Sun and Moon are refetched only with
   `scripts/fetch-sky.py`.
@@ -137,12 +118,12 @@ Only what a step in any area must respect, one line each, with who decided and w
   command-line option and value); a new setting gets a line in `SavedSettings.remember` and
   `SavedSettings.options`, and a command in
   `SavedSettingsTests/everySettingComesBackAtTheNextLaunch` (nothing fails without it). Only the window reads them: `--render`, `--video` and `--readout`
-  stay what their command line says (`SavedSettingsTests/onlyTheWindowReadsThem`). Checks that
-  change settings in a live window start it with `--defaults` (`docs/howto.md`).
+  stay what their command line says (`SavedSettingsTests/onlyTheWindowReadsThem`).
 - The version is written once, `AboutPanel.version`; a release's tag must be `v` plus it
   (`scripts/make-release.sh` refuses otherwise). Releases are built only from a tag, signed with
   the Developer ID by hash and notarized with the keychain profile `lepine-notary` (owner,
-  2026-12-08); nothing secret goes in the repository ([releases.md](docs/features/releases.md)).
+  2026-12-08); nothing secret goes in the repository; a release's notes are its tagged
+  `CHANGELOG.md` section, written before tagging ([releases.md](docs/features/releases.md)).
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   panel (`SettingsPanelTests`); a stopped spiral pointer reads
@@ -197,8 +178,8 @@ Only what a step in any area must respect, one line each, with who decided and w
 
 A real-time, date-driven Metal model of the Antikythera Mechanism built "the Lepine way": every
 part positioned from the input date through the real gear ratios, tested against published facts
-and the real sky, and honest about what is reconstructed. Later: the real fragments' scans in
-place, ray tracing, the case and inscriptions, a keyframed camera for videos.
+and the real sky, and honest about what is reconstructed. What comes later: `docs/plan.md`, the
+later batches.
 
 ## Open questions
 
@@ -206,26 +187,13 @@ place, ray tracing, the case and inscriptions, a keyframed camera for videos.
 
 ## Known limits
 
-- In 3D: the superior planets' trains run at modules 0.38–0.50, chosen to fit, not published;
-  the fixings added in step 8e are our interpretation
-  ([circular-plate.md](docs/features/circular-plate.md)); nothing drawn holds b1, the back arbors
-  or the plates (no Main Plate: Part 2); the lunar-day pointer is held by nothing drawn
-  ([lunar-ring.md](docs/features/lunar-ring.md)); no inscriptions beyond the glyphs and the front scales'
-  names (Part 2); the Parapegma Plates are plain slabs. The pin and
-  slot are faint at the window's normal size. `--date` takes only the plain form
-  ([window-and-commands.md](docs/features/window-and-commands.md), Known limits).
-- Re-anchored: the mean Sun to the nearest hole (≤ 0.49°), the anomaly to the nearest tooth of k1;
-  b0 and q1 drawn faithfully; the glyphs stay those of the cycles after 205 BC
-  ([re-anchor.md](docs/features/re-anchor.md), Known limits).
-- The evidence view tints a part whole if any piece survives; in the plain look m3, n1, n3, the
-  Strap, the Circular Plate and the Date tube are pale though reconstructed
-  ([evidence-view.md](docs/features/evidence-view.md), Known limits).
-- Releases: Apple silicon and macOS 27 only; the icon's crop is measured on today's front view
-  ([releases.md](docs/features/releases.md), Known limits).
-- Movies are 8-bit; the `video` command's path can't hold a space
-  ([video.md](docs/features/video.md), Known limits).
-- The Egyptian day is counted from midnight UT, not dawn at Alexandria
-  ([sun-and-calendar.md](docs/features/sun-and-calendar.md)).
+Each feature page's "Known limits" holds them; the ones a stranger meets first:
+[back-gearing-3d.md](docs/features/back-gearing-3d.md) (nothing drawn holds b1, the back arbors
+or the plates: the frame is batch 3), [circular-plate.md](docs/features/circular-plate.md)
+(modules chosen to fit), [re-anchor.md](docs/features/re-anchor.md),
+[evidence-view.md](docs/features/evidence-view.md), [releases.md](docs/features/releases.md)
+(Apple silicon and macOS 27 only), [video.md](docs/features/video.md),
+[window-and-commands.md](docs/features/window-and-commands.md).
 
 ## Workflow changes to upstream
 
@@ -243,16 +211,18 @@ Changes to how we work that aren't specific to this project, to copy back into
 
 | Doc | Holds |
 |---|---|
-| `docs/plan.md` | Finished steps, the current batch, later batches |
+| `docs/plan.md` | Finished steps, batch-end checks' findings, Part 1's decisions agreed with step proposals, the current batch, later batches |
 | `docs/education/` | An outline for teaching material about the mechanism |
 | `docs/history.md` | A timeline of the mechanism's discovery, imaging and decoding, with sources |
 | `docs/research.md` | The research brief: the reconstruction, gear tables, epoch, eclipse model, tests, disputes, gaps, and the sources every tag in the code points to |
 | `docs/features/` | One page per feature, with its Decisions |
 | `docs/how-it-works.md` | Terms, folders, layers |
-| `docs/howto.md` | Testing, checking it works, docs for a step, undoing a step, batch-end checks |
+| `docs/howto.md` | Build and run, testing, writing a test, checking it works, docs for a step, checking a cleanup, undoing a step, batch-end checks |
 | `docs/testing.md` | What's tested and what isn't |
 | `docs/ideas.md`, `docs/bugs.md`, `docs/tweaks.md` | Parked ideas, known bugs, tiny changes |
-| `ASSETS.md` | Outside material, its license, and where the papers in `reference/` come from |
+| `ASSETS.md` | Outside material, its license, where the papers in `reference/` come from, and reading them |
+| `CHANGELOG.md` | What each version adds; its section is the release's notes |
+| Sister projects | Lepine (`dk-notice/lepine`, beside this project): the renderer's source, and for anything more of it (ray tracing). Foldscape (`dk-notice/foldscape`): the model for video |
 
 ## Machine setup
 

@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14): steps 10–13 done; next step 14. `v1.0`, the first public release, ends batch 4.
+**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Next: batch 3, "Frame and case", re-read with the owner first. `v1.0` ends batch 4.
 
 ## Finished steps
 
@@ -41,10 +41,28 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 11 | The evidence view: every drawn part classed as surviving, reconstructed or hypothetical in Mechanism's `Evidence`, with sources; tinted bronze, blue steel or pale (`--evidence`, `evidence`, View → Tint by Evidence) and the hypothetical parts hidden (`--hypothetical hidden`, `hypothetical`, View → Hide Hypothetical Parts), both in the Settings panel and for `--render` and `--video`; every part's plain look unchanged; the Exeligmos pointer's surviving hub found in FJ2012 and research.md's "Saros pointer fragment" corrected to the Metonic's |
 | 12 | Settings remembered between launches: every Settings panel choice kept in macOS's preferences and restored at the window's next launch, the command line winning for one launch and never saved; `--defaults`, Restore Defaults (`defaults`), `--anchor faithful`; `--render`, `--video` and `--readout` never read them; the manual reset and leap step count as set right at launch (owner, 2026-12-08) |
 | 13 | Release pipeline: the app icon (the front dial at the epoch, rendered by the app), the version written once in `AboutPanel`, Antikythera → About Antikythera with credits and license, `--version` and `about`; `scripts/make-release.sh` builds a tag in a scratch worktree, signs it with the Developer ID and the hardened runtime, notarizes, staples, checks the unpacked download with Gatekeeper and zips it; `scripts/publish-release.sh` makes a draft GitHub release; the whole pipeline run on a local tag, Apple accepting it |
+| 14 | Batch-end checks for batch 2: the docs read against the code and corrected; a fresh-eyes review (fractions divide out common factors before multiplying, so far finer moments no longer overflow; anchors only from 3000 BC to AD 3000, greyed out in the Settings panel outside it; `5 May 12 BC` refused, not misread; `FrontDials.degrees` never 360; every command sorted in `SavedSettings.remember`); `state.md` trimmed; the README rewritten for a stranger with a Download section; `CHANGELOG.md`, whose section for a version becomes its release notes; tagged `v0.2` and released on GitHub |
 
 ## Batch-end checks
 
 One line per check: when, what it covered, how many points came back and where each went.
+
+- **End of batch 2 (step 14, 2026-12-08):**
+  - Code-only read of the docs: four agents, 26 docs; 28 points, 26 corrected, 2 left as optional
+    (a sample readout in pointer-reset.md that says "among its lines", and one data-loading test
+    unnamed in eclipse-glyphs.md). The largest: re-anchor.md said q1 turns faithfully, it follows the re-anchored phase; releases.md
+    lacked the new `CHANGELOG.md` step). A fifth agent checked the corrections: 5 more fixes, one
+    undoing a wrong correction (b1's render is from the front).
+  - Fresh-eyes code review: 7 points. 5 fixed with tests: fractions overflowing for moments ~500
+    times finer than the crank's grid (now dividing out common factors first), anchors far out
+    giving NaN planets drawn at 0° (now 3000 BC to AD 3000 only), `5 May 12 BC` read as 5 BC May
+    12, `FrontDials.degrees` returning 360, and the release notes read from the working copy.
+    1 half fixed: `SavedSettings.remember` now lists every command; the test comparing a whole
+    relaunch went to "Not taken" in `ideas.md`, as did a shared moment grid. 1 parked in
+    `bugs.md`: the control socket in the shared `/tmp`.
+  - `state.md` trimmed from 263 to 233 lines: finished steps' detail and lines repeating `CLAUDE.md`
+    cut; "No MCP server" to window-and-commands.md's Decisions, the owner's verdict on Part 1 to
+    Part 1's section here, the sister projects to "Where things are"; Known limits made pointers.
 
 - **End of Part 1 (step 9b, 2026-12-07):**
   - Code-only read of the docs: five agents, 24 feature and general docs; 24 points. 20 corrected
@@ -83,6 +101,8 @@ Part 1 is done when (owner, 2026-12-06):
 - A plain studio-lit bronze look; front and back views; orbit and zoom; pick a date or crank it.
 - Every action also from the command line (`--readout`, `--render`) and the control channel.
 - A video of any date range, rendered from the command line or the window.
+
+The owner used Part 1 by hand (2026-12-07): it works and the controls feel good.
 
 ### 1 — Skeleton
 
@@ -581,7 +601,10 @@ there with it; the icon is the front dial; the notary login is Lepine's `lepine-
 
 ### 14 — Batch-end checks and v0.2
 
-`docs/howto.md`, "Batch-end checks"; tag `v0.2` and publish it as the first public preview:
+Done (2026-12-08). Agreed with the proposal (owner, 2026-12-08): the README's step-by-step status
+paragraph rewritten as a short status and a list of what the app shows; release notes saying what
+the version is, kept in `CHANGELOG.md` (one section per version) so the script's own text stays
+the same for every release. As planned: `docs/howto.md`, "Batch-end checks"; tag `v0.2` and publish it as the first public preview:
 `scripts/make-release.sh v0.2`, push the tag, `scripts/publish-release.sh v0.2`, look at the
 draft, publish it ([releases.md](features/releases.md)). A "Download" section in the README,
 pointing at the release, in the same step.
