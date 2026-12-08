@@ -70,6 +70,7 @@ Tests: `scripts/test.sh` ([docs/testing.md](docs/testing.md)).
 .build/release/Antikythera --date -204-05-12 --run 1       # ...running on at a day a second
 .build/release/Antikythera --render back.png --date -204-08-12T13:21 --view back
 .build/release/Antikythera --render gears.png --view back --plates none      # with every plate hidden, to see the gearing
+.build/release/Antikythera --video year.mp4 --from -204-05-12 --to -203-05-12 --orbit 1   # a 10-second movie of a year
 .build/release/Antikythera --readout --date -204-05-12     # the date and every reading, as text
 .build/release/Antikythera --glyphs --date -204-05-12      # every eclipse glyph on the Saros dial, with its dates
 .build/release/Antikythera --layout back.svg --date -204-08-25   # the back face's layout, as an SVG drawing
@@ -84,7 +85,8 @@ year either way, takes a typed date (`205 BC May 12 13:21` or `-204-05-12T13:21`
 turns the crank (drag round its knob: a turn is 78.6 days, `crank <turns>` from a script),
 and runs the mechanism on, forwards or backwards, from an hour to a year a second. Keys: ←/→ a
 day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, scroll or pinch to zoom. View → Plates shows or hides the front and back plates,
-the Circular Plate and the front's ring display (all four are shown at first). The bar's Settings button (⌥⌘I) opens a panel with every reconstruction option (the calendar
+the Circular Plate and the front's ring display (all four are shown at first). File → Export
+Video (⌘E) makes a movie of a date range ([Video](docs/features/video.md)). The bar's Settings button (⌥⌘I) opens a panel with every reconstruction option (the calendar
 ring, the leap step, the spiral pointers' reset, the Moon phase gearing, the planets' calibration,
 the Dragon Hand, faithful or re-anchored time) and the plates, each labelled hypothetical or a correction where it is one; the
 same settings for the readout and the picture are `--calendar-ring`, `--leap-step`,

@@ -23,3 +23,7 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   `ControlBar.swift`'s help text, the docs). To settle with the owner first: keep the Settings
   button on the bar (recommended; the panel stays reachable by menu and shortcut) or move it
   to a window toolbar, as Foldscape does, so it stays visible with the bar hidden.
+- **Compiler warnings in two test files** (seen 2026-12-07 in step 9a's test log):
+  `CrankKnobTests.swift` calls the main-actor `CrankKnob.turns(from:to:leftOver:)` from
+  nonisolated tests (lines 16–36), and `ReferenceImageTests.swift:57` wraps a non-optional
+  `CalendarDate(…)` in `#require`. To do: mark the suite `@MainActor`, drop the `#require`.

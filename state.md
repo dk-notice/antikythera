@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-07 (step 8e done: every part held; step 9, video and v1.0, is next)
+Updated: 2026-12-07 (step 9a done: video; step 9b, the batch-end checks and v1.0, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,9 +21,10 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–8e are done
-  (step 8 was split into 8a–8e, owner, 2026-12-07); step 9 (video and v1.0, then the batch-end
-  checks and the `v1.0` tag) is next: start it with `/next-step`.
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–9a are done
+  (step 8 was split into 8a–8e, step 9 into 9a and 9b, owner, 2026-12-07); step 9b (the
+  batch-end checks in `docs/howto.md`, what they find dealt with, then the `v1.0` tag) is next:
+  start it with `/next-step`.
 - What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
   round on e3 with the pin in k2's slot; the back plate with its spirals, scales, small dials,
   glyphs and five pointers; the front dial ([front-dial.md](docs/features/front-dial.md)): the
@@ -40,7 +41,8 @@ Keeping it short without losing anything:
   trains (the shared 64, pin gears, slot gears, output gears on stepped studs), and the nested
   output tubes to the rings ([circular-plate.md](docs/features/circular-plate.md)); the front, back and Circular Plates
   shown by default, and the ring display, an entry of the same setting (`--plates`, `plates`,
-  View → Plates). k2's bracket and the posts holding e4 to e3 on the back. Every fixing step 8e
+  View → Plates). k2's bracket and the posts holding e4 to e3 on the back. Movies of any date
+  range ([video.md](docs/features/video.md)): `--video`, File → Export Video, the `video` command. Every fixing step 8e
   added is our interpretation, always drawn, pale.
   In a window, from `--render` and over the control channel. The window's control bar
   ([window-and-commands.md](docs/features/window-and-commands.md)): Front/Back/Side, a day, month or
@@ -61,7 +63,7 @@ Keeping it short without losing anything:
   (`PlanetSkyTests`); every glyph with its dates
   (`--glyphs`); both faces' layouts as SVG (`--layout`). Lepine (`dk-notice/lepine`, beside this
   project) is still the source for anything more of its renderer (ray tracing in Part 2);
-  Foldscape (`dk-notice/foldscape`) is the model for video export.
+  Foldscape (`dk-notice/foldscape`) was the model for video export (step 9a).
 - The reconstruction options value (`ReconstructionOptions`, passed into Mechanism with the moment;
   the window holds it in `Viewer.options`) has the pointer reset, the leap step (which also sets
   the lunar ring by hand), the Moon phase gearing, the calendar ring, the planet calibration,
@@ -133,6 +135,10 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
+- Agreed with the step-9a proposal (owner, 2026-12-07): step 9 split into 9a (video) and 9b
+  (batch-end checks, `v1.0`); four 8-bit formats (H.264, HEVC, ProRes 422, PNG frames), frames
+  encoded directly, no PNG frames in between; the date caption on by default
+  ([video.md](docs/features/video.md), Decisions).
 - Agreed with the step-8e proposal (owner, 2026-12-07): every fixing always drawn, in the
   hypothetical color and described as our interpretation of F2021, not a switch; `display` a
   fourth entry in the plates setting; rivet heads now, holes in Part 2; the Main Plate and frame
@@ -282,6 +288,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   `PlanetSkyTests` passing (two-sided drift and equation of center); JPL's planets are refetched
   only with `scripts/fetch-planets.py`. The Dragon Hand's start comes from the Eclipse Year Model
   (`DragonHandTests`).
+- A movie's frames come only from `Movie.moment(ofFrame:)` and `camera(ofFrame:)` (exact from the
+  range, never added up) and are drawn by the same `MechanismScene` as `--render`; a movie is put
+  at its path only once read back whole (`MovieTests`).
 - The lunar ring's months come only from `LunarRing`: the pointer from b1 through its train,
   months at mean new moons, the ring at each month's start within half a mark of the pointer
   (`LunarRingTests`).
@@ -318,6 +327,8 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 - Re-anchored: the mean Sun to the nearest hole (≤ 0.49°), the anomaly to the nearest tooth of k1;
   b0 and q1 drawn faithfully; the glyphs stay those of the cycles after 205 BC
   ([re-anchor.md](docs/features/re-anchor.md), Known limits).
+- Movies are 8-bit; the `video` command's path can't hold a space
+  ([video.md](docs/features/video.md), Known limits).
 - The Egyptian day is counted from midnight UT, not dawn at Alexandria
   ([sun-and-calendar.md](docs/features/sun-and-calendar.md)).
 

@@ -16,6 +16,8 @@
 #   scripts/control.sh moon-phase carman-di-cocco 19   the phase gearing: differential, or
 #                                               carman-di-cocco [<sun distance>]
 #   scripts/control.sh calendar-ring 354        the calendar ring: 365 (2021) or 354 (lunar)
+#   scripts/control.sh video /tmp/a.mp4 from -204-05-12 to -203-05-12   write a movie (an absolute
+#                                               path); video status, video cancel
 #   scripts/control.sh --socket <path> ...      a window started with --control <path>
 #
 # The script passes any command on; the window knows them (ControlCommand.swift), and
