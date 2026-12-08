@@ -15,7 +15,10 @@ public struct RenderScene {
 
 public struct DrawItem {
     public var mesh: MeshHandle
-    /// Part frame to world: rotation and translation only (the shader turns normals with it).
+    /// Part frame to world: rotation and translation, and at most a stretch along the world's
+    /// z axis (the exploded view lengthens shafts and tubes). The shader turns normals with it
+    /// and normalizes them, which is exact for a stretch only where a normal lies along z or
+    /// across it, as on a cylinder.
     public var transform: simd_float4x4
     public var material: Material
 

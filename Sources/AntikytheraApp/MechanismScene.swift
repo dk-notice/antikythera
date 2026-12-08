@@ -55,8 +55,11 @@ final class MechanismScene {
     private let circularPlate: CircularPlate
     /// a1, the axle and the knob at b1's 3 o'clock (step 8c).
     private let crank: CrankParts
+    /// Kept for the meshes' boxes, which the exploded view measures depths from.
+    private let renderer: FrameRenderer
 
     init(renderer: FrameRenderer) throws {
+        self.renderer = renderer
         gears = try BackGearAngles.gears.map { label in
             guard let spec = GearSpec.back(label) else { preconditionFailure("MechanismScene: no spec for \(label)") }
             let spokes = label == "b1" ? SpokeLayout.b1 : SpokeLayout.back(for: spec)
@@ -138,8 +141,18 @@ final class MechanismScene {
 
     func scene(at moment: Moment, camera: Camera, plates shown: Set<Plate> = Plate.shownByDefault,
                options: ReconstructionOptions = .standard, evidence: EvidenceView = .off,
-               train: Trains.Output? = nil) -> RenderScene {
-        RenderScene(camera: camera, items: evidence.items(parts(at: moment, plates: shown, options: options, train: train)))
+               train: Trains.Output? = nil, exploded: ExplodedView = .assembled) -> RenderScene {
+        RenderScene(camera: camera, items: evidence.items(shownParts(at: moment, plates: shown, options: options,
+                                                                     evidence: evidence, train: train, exploded: exploded)))
+    }
+
+    /// The parts drawn: one train's or all, less those the evidence view hides, pulled apart by
+    /// the exploded view (step 19a) from the parts left, so a train explodes on its own layers.
+    func shownParts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
+                    options: ReconstructionOptions = .standard, evidence: EvidenceView = .off,
+                    train: Trains.Output? = nil, exploded: ExplodedView) -> [ScenePart] {
+        exploded.parts(parts(at: moment, plates: shown, options: options, train: train).filter(evidence.shows),
+                       bounds: renderer.bounds)
     }
 
     /// Every part drawn at `moment`, or only one output's train (`Trains`, step 17): the rest left
