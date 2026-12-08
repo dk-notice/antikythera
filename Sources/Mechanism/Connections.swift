@@ -56,12 +56,13 @@ public enum Connections {
         }
     }
 
-    /// A connection not drawn yet, and the step planned to draw it (docs/plan.md).
+    /// A connection not drawn yet, and the step planned to draw it (docs/plan.md); no step when
+    /// the owner decided to leave it undrawn, which `missing` then says with the decision's date.
     public struct Gap: Sendable, Equatable {
         public let missing: String
-        public let step: Int
+        public let step: Int?
 
-        public init(_ missing: String, step: Int) {
+        public init(_ missing: String, step: Int?) {
             self.missing = missing
             self.step = step
         }
@@ -327,19 +328,24 @@ public enum Connections {
             }
         }
         part("Dragon Hand", .dragonHand, .turnsWith(tube(.nodes)), tube(.nodes))
+        // The phase device (step 16a): b0 on the mean Sun's tube turns q1 in the Moon pointer's
+        // hub, on the axle along the pointer that turns the phase sphere (the 2021 differential,
+        // `FrontGearing`). Under Carman & Di Cocco's gearing b0 and q1 aren't drawn, and nothing
+        // drawn turns the axle.
         part("Moon pointer", .moonPointer, .turnsWith("Moon arbor"), "Moon arbor")
-        // The phase device: b0 on the mean Sun's tube turns q1 in the Moon pointer, q1 the sphere
-        // (the 2021 differential, `FrontGearing`). q1's axle along the pointer isn't drawn.
-        let q1Axle = Gap("q1's axle along the Moon pointer, out to the phase sphere [W2006; F2021-SI §6.2.4]", step: 16)
-        gear("q1", .meshesWith("b0"), nil, [q1Axle])
+        gear("q1", .meshesWith("b0"), "phase sphere axle")
         if case .differential = options.moonPhase {
-            part("phase sphere", .moonPointer, .turnsWith("q1"), nil, [q1Axle])
+            part("phase sphere axle", .moonPointer, .turnsWith("q1"), "Moon pointer")
         } else {
-            part("phase sphere", .moonPointer, nil, nil,
-                 [Gap("Carman & Di Cocco's gears from the mean Sun's tube to the sphere [CDC2016]", step: 34), q1Axle])
+            part("phase sphere axle", .moonPointer, nil, "Moon pointer",
+                 [Gap("Carman & Di Cocco's gears from the mean Sun's tube to the sphere [CDC2016]", step: 34)])
         }
-        part("lunar-day pointer", .lunarDayPointer, nil, nil,
-             [Gap("its train from b1 and a shaft to carry it (the train is left undrawn, owner 2026-12-07); step 16 settles how to hold it", step: 16)])
+        part("phase sphere", .moonPointer, .turnsWith("phase sphere axle"), "phase sphere axle")
+        // The lunar-day pointer's hub rides on the outermost tube passing up through it: the
+        // nodes' on to the Dragon Hand when that is fitted, else the mean Sun's on to b0. Its
+        // train from b1 is left undrawn (`FrontDial`).
+        part("lunar-day pointer", .lunarDayPointer, nil, tube(options.dragonHand ? .nodes : .meanSun),
+             [Gap("its train from b1 [BTDR2020 part 2] (left undrawn, owner, 2026-12-07)", step: nil)])
         return list
     }
 

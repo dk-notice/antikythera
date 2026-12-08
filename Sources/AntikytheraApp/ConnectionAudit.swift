@@ -5,8 +5,8 @@ import Renderer
 /// `--connections`: the connection audit (step 15, docs/features/connections.md) as text. Every
 /// part the scene draws with the options given, every plate shown, with its class, what drives it
 /// and what holds it, from Mechanism's `Connections`; then the known gaps, grouped by the step
-/// that adds what's missing. Holds no data of its own: it builds the scene to learn which parts
-/// are drawn, and reads the rest from Mechanism.
+/// that adds what's missing, and last those the owner decided to leave undrawn. Holds no data of
+/// its own: it builds the scene to learn which parts are drawn, and reads the rest from Mechanism.
 enum ConnectionAudit {
     /// Prints the audit. Returns the exit code.
     @MainActor
@@ -55,8 +55,10 @@ enum ConnectionAudit {
             }
         }
         lines += ["", "Known gaps, by the step that adds what is missing:"]
-        for (gap, parts) in gaps.sorted(by: { $0.gap.step < $1.gap.step }) {
-            lines.append("  step \(gap.step): \(gap.missing): \(parts.joined(separator: ", "))")
+        // The planned ones by step, then those left undrawn by the owner's decision.
+        for (gap, parts) in gaps.sorted(by: { ($0.gap.step ?? .max) < ($1.gap.step ?? .max) }) {
+            let when = gap.step.map { "step \($0)" } ?? "not planned"
+            lines.append("  \(when): \(gap.missing): \(parts.joined(separator: ", "))")
         }
         let notDrawn = Connections.all(options).map(\.part).filter { !drawn.contains($0) }
         if !notDrawn.isEmpty {

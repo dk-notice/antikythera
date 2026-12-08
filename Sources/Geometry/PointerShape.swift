@@ -35,6 +35,45 @@ public enum PointerShape {
         return mesh
     }
 
+    /// The lunar-day pointer (`FrontDialLayout.lunarDayPointer`): a ring for a hub, riding on the
+    /// tube that passes through it (`FrontDialLayout.lunarDayHub`), and a bar from it outwards.
+    public static func lunarDayMesh(hub: ClosedRange<Double>) -> Mesh {
+        let pointer = FrontDialLayout.lunarDayPointer
+        var mesh = bar(from: hub.lowerBound, to: pointer.to, width: pointer.width, thickness: pointer.thickness)
+        mesh.append(ring(hub, at: 0, thickness: pointer.thickness))
+        return mesh
+    }
+
+    /// The Moon pointer (`FrontDialLayout.moonPointer`) with the phase device's openings: a plate
+    /// for a hub with the opening q1 turns in (`q1Opening`, `moonHub`), the bar from it out to a
+    /// ring round the phase sphere (`moonSphereRing`), and the bar on beyond to its point.
+    public static func moonMesh() -> Mesh {
+        let pointer = FrontDialLayout.moonPointer, hub = FrontDialLayout.moonHub, opening = FrontDialLayout.q1Opening
+        let sphereRing = FrontDialLayout.moonSphereRing, out = FrontDialLayout.moonSphereRadiusOut
+        // The bars end inside the ring's wall, at its middle, so they meet it with no gap.
+        let wall = (sphereRing.lowerBound + sphereRing.upperBound) / 2
+        var mesh = Extrusion.mesh(of: Outline(outer: rectangle(minX: -hub.halfWidth, maxX: hub.halfWidth,
+                                                               minY: hub.along.lowerBound, maxY: hub.along.upperBound),
+                                              holes: [Array(rectangle(minX: -opening.halfWidth, maxX: opening.halfWidth,
+                                                                      minY: opening.along.lowerBound, maxY: opening.along.upperBound).reversed())]),
+                                  thickness: pointer.thickness)
+        let w = pointer.width / 2
+        mesh.append(Extrusion.mesh(of: Outline(outer: rectangle(minX: -w, maxX: w, minY: hub.along.upperBound - 0.1, maxY: out - wall)),
+                                   thickness: pointer.thickness))
+        mesh.append(ring(sphereRing, at: out, thickness: pointer.thickness))
+        mesh.append(bar(from: out + wall, to: pointer.to, width: pointer.width, thickness: pointer.thickness))
+        return mesh
+    }
+
+    /// A flat ring centered `out` along y.
+    static func ring(_ radii: ClosedRange<Double>, at out: Double, thickness: Double) -> Mesh {
+        let step = GearShape.maxArcStep * 4
+        func circle(_ r: Double) -> [SIMD2<Double>] { Outline.circle(radius: r, maxStep: step).map { $0 + SIMD2(0, out) } }
+        // A hole runs clockwise, the outer boundary counterclockwise (`Outline`).
+        return Extrusion.mesh(of: Outline(outer: circle(radii.upperBound), holes: [Array(circle(radii.lowerBound).reversed())]),
+                              thickness: thickness)
+    }
+
     /// The Dragon Hand (`FrontDialLayout.dragonHand`): one bar through the center, the Head (the
     /// ascending node) along +y ending in a broad arrowhead, the Tail along −y ending in a fork;
     /// a round hub at the center.

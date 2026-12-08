@@ -1,0 +1,99 @@
+import Foundation
+import Geometry
+import Mechanism
+import Renderer
+import Testing
+import simd
+@testable import AntikytheraApp
+
+/// The Moon's phase device as drawn (step 16a): q1's teeth mesh b0's, and the phase sphere turns
+/// with q1 on its axle.
+@MainActor @Suite struct PhaseDeviceTests {
+    /// 60 moments from 500 BC to about AD 1100.
+    static let moments: [Moment] = {
+        let start = CalendarDate("-499-01-01")!.moment
+        return (0..<60).map { start.adding(days: Fraction(Int128($0) * 9_734_513, 1000)) }
+    }()
+
+    /// Every tip of q1 in mesh, within b0's thickness and a tooth of b0 either side of the Moon
+    /// pointer, reaches between b0's root and pitch circles and sits in a gap between two of its teeth, at
+    /// 60 dates, with the default stack and with the 354 ring's pointer lifting it. Each tip is
+    /// taken at the middle of q1's band of teeth, where b0's pitch circle meets it.
+    @Test(arguments: [ReconstructionOptions.CalendarRingKind.egyptian365, .lunar354])
+    func q1sTipsSitInB0sGaps(_ ring: ReconstructionOptions.CalendarRingKind) throws {
+        let dial = try FrontDial(renderer: try FrameRenderer())
+        var options = ReconstructionOptions.standard
+        options.calendarRing = ring
+        let q1 = FrontGearing.q1, b0 = FrontGearing.gear("b0").spec
+        // q1's tips in its own frame (`CrownGearShape`): tooth k's at 90° + k · 18° counterclockwise
+        // from +x, on the band's middle, one tooth depth above its face.
+        let band = q1.tipRadius - FrontDialLayout.q1FaceWidth / 2, tipHeight = q1.thickness / 2 + 2 * q1.module
+        let tips = (0..<q1.teeth).map { k -> SIMD4<Float> in
+            let a = Double.pi / 2 + 2 * Double.pi * Double(k) / Double(q1.teeth)
+            return SIMD4(Float(band * cos(a)), Float(band * sin(a)), Float(tipHeight), 1)
+        }
+        var checked = 0
+        for moment in Self.moments {
+            let items = dial.items(at: moment, options: options)
+            let q1Place = try #require(items.first { $0.name == "q1" }).item.transform
+            let b0Place = try #require(items.first { $0.name == "b0" }).item.transform
+            let b0Middle = Double(b0Place.columns.3.z)
+            // b0's tooth 0, unturned along +y, is turned to this angle, clockwise from 12.
+            let tooth0 = b0Place * SIMD4(0, 1, 0, 0)
+            let b0Angle = atan2(Double(tooth0.x), Double(tooth0.y))
+            let pointer = FrontDials(at: moment, options: options).moonPointer * .pi / 180
+            var inMesh = 0
+            for tip in tips {
+                let p = q1Place * tip
+                let angle = atan2(Double(p.x), Double(p.y))
+                // The tips in mesh: within b0's thickness and a tooth of b0 either side of the pointer.
+                let fromPointer = (angle - pointer).remainder(dividingBy: 2 * .pi)
+                guard abs(Double(p.z) - b0Middle) < b0.thickness / 2, abs(fromPointer) < 2 * .pi / Double(b0.teeth) else { continue }
+                let r = (Double(p.x) * Double(p.x) + Double(p.y) * Double(p.y)).squareRoot()
+                #expect(r > b0.rootRadius - 0.05 && r < b0.pitchRadius, "q1's tip between b0's root and pitch circles: \(r) mm out")
+                let phase = ((angle - b0Angle) / (2 * .pi) * Double(b0.teeth)).truncatingRemainder(dividingBy: 1)
+                let inTeeth = phase < 0 ? phase + 1 : phase  // 0 at one of b0's tips, ½ in a gap
+                #expect(inTeeth > 0.4 && inTeeth < 0.6, "q1's tip at \(inTeeth) of a tooth from b0's at \(moment)")
+                inMesh += 1
+            }
+            #expect(inMesh >= 1, "no tip of q1 in mesh at \(moment)")
+            checked += inMesh
+        }
+        #expect(checked >= 60)
+    }
+
+    /// The sphere is fixed on q1's axle: q1's turn, set by b0's teeth, and the sphere's, set by the
+    /// Moon's phase (`FrontDials.moonPhase`), keep the same difference at every date. Seen along the
+    /// pointer from the center, q1 turns counterclockwise by its spin and the sphere clockwise by
+    /// the phase, so the two turns about the axle add to a constant.
+    @Test func sphereTurnsWithQ1() {
+        let sums = Self.moments.map { moment in
+            let dials = FrontDials(at: moment)
+            let b0 = FrontGearAngles.angle(of: "b0", at: moment) * 180 / .pi
+            return FrontDial.q1Spin(b0: b0, moonPointer: dials.moonPointer) + dials.moonPhase
+        }
+        for sum in sums {
+            let apart = abs((sum - sums[0]).remainder(dividingBy: 360))
+            #expect(apart < 1e-6, "q1 and the sphere \(apart)° apart from where they started")
+        }
+    }
+
+    /// The axle runs from q1 to the sphere's center, inside the pointer's ring round the sphere and
+    /// clear of the hub's opening; q1 turns in its opening clear of the hub, and the sphere in its
+    /// ring clear of the pointer.
+    @Test func q1AndTheSphereTurnInTheirOpenings() {
+        let q1 = FrontGearing.q1, opening = FrontDialLayout.q1Opening, hub = FrontDialLayout.moonHub
+        let axle = FrontDialLayout.phaseAxleSpan
+        #expect(axle.lowerBound > opening.along.lowerBound && axle.lowerBound < FrontDialLayout.q1Out)
+        #expect(axle.upperBound == FrontDialLayout.moonSphereRadiusOut)
+        // q1's disc and teeth across the pointer and along it, inside the opening with room to turn.
+        #expect(q1.tipRadius < opening.halfWidth)
+        #expect(FrontDialLayout.q1Out - q1.thickness / 2 - 2 * q1.module > opening.along.lowerBound)
+        #expect(FrontDialLayout.q1Out + q1.thickness / 2 < opening.along.upperBound)
+        // The opening stays inside the hub, which holds the arbor at the center.
+        #expect(opening.halfWidth < hub.halfWidth && opening.along.upperBound < hub.along.upperBound)
+        #expect(opening.along.lowerBound > FrontDial.moonArborRadius && hub.along.lowerBound < -FrontDial.moonArborRadius)
+        // The sphere's widest circle inside its ring.
+        #expect(FrontDialLayout.moonSphereDiameter / 2 < FrontDialLayout.moonSphereRing.lowerBound)
+    }
+}
