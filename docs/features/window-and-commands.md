@@ -137,8 +137,14 @@ read the saved settings: each draws or prints what its command line says, on any
 .build/release/Antikythera --layout back.svg --date -204-08-25
 .build/release/Antikythera --layout front.svg --face front --date -204-05-12
 .build/release/Antikythera --control                         # the window, listening for commands
-scripts/make-app.sh && open build/Antikythera.app            # as an ordinary Mac app
+.build/release/Antikythera --version                         # the version and the credits
+scripts/make-app.sh && open build/Antikythera.app            # as an ordinary Mac app, with its icon
 ```
+
+Antikythera → About Antikythera shows the version, what the app is, the credits with links, and
+the license, with the app's icon when it runs as `build/Antikythera.app` (the bare program has
+none). The version is written once, in `AboutPanel.version`: copied into the app's Info.plist,
+and a release's tag is checked against it ([releases.md](releases.md)).
 
 With a window started with `--control`:
 
@@ -168,12 +174,13 @@ scripts/control.sh dragon-hand on            # the Dragon Hand: on or off
 scripts/control.sh anchor 2026-12-07T12:00   # re-anchor the dials to that date's sky; anchor faithful goes back
 scripts/control.sh defaults                  # every setting back to its default, the saved ones forgotten
 scripts/control.sh video /tmp/a.mp4 from -204-05-12 to -203-05-12   # write a movie; video status, video cancel ([video.md](video.md))
+scripts/control.sh about                     # the version and credits, as --version prints them; the window shows its About panel
 ```
 
-Each prints the window's reply (one line, `date -0204-08-11 20:51:00`; `step` and `now` answer
+Each prints the window's reply (one line, `date -0204-08-11 20:51:00`, except `readout` and `about`; `step` and `now` answer
 as `date` does, `crank` too, `run 30` with `running 30 days a second from <date>`, `stop` with `stopped at
 <date>` or `not running; date <date>`; one per reading for `readout`; the reset commands' replies are in [pointer-reset.md](pointer-reset.md), the leap step's in
-[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `evidence on` and `hypothetical hidden` echoed as given, `anchor`'s in [re-anchor.md](re-anchor.md), `defaults` with `settings at their defaults`, `video`'s in [video.md](video.md)), or a
+[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `evidence on` and `hypothetical hidden` echoed as given, `anchor`'s in [re-anchor.md](re-anchor.md), `defaults` with `settings at their defaults`, `about` with the text `--version` prints, `video`'s in [video.md](video.md)), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. `--control <path>` refuses a path
@@ -237,14 +244,19 @@ positive pitch puts the camera below b1, looking up.
   `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismScene.swift`, `Plate.swift`,
   `ControlBar.swift` (the bar), `CrankKnob.swift` (its crank knob), `SettingsPanel.swift` (the panel), `SavedSettings.swift` (settings kept between launches), `DateKeys.swift` (the keys), `DateEntry.swift` (typed dates),
   `Running.swift`,
-  `Readout.swift`, `LayoutDrawing.swift` and `FrontLayoutDrawing.swift` (`--layout`)
+  `Readout.swift`, `LayoutDrawing.swift` and `FrontLayoutDrawing.swift` (`--layout`),
+  `AboutPanel.swift` (the version, the About panel, `--version`)
 - `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`, `Material.swift`,
   `Camera.swift`, `OffscreenImage.swift`, `RenderScene.swift`, `GPUMesh.swift`, and the studio
   light (`StudioEnvironment.swift`, `Environment.metal`, `EnvironmentMapping.h`, the `.hdr` file
   in `Resources/`)
-- `scripts/control.sh`, `scripts/make-app.sh`
+- `scripts/control.sh`, `scripts/make-app.sh` (with `scripts/make-icon.swift`: [releases.md](releases.md))
 
 ## How it was checked
+
+- `LaunchOptionsTests/versionStandsAlone`: `--version` alone, refused with any other option; its
+  text starts with the version and writes the links out. `ControlChannelTests` checks `about`
+  replies with the same text.
 
 - `ControlChannelTests`: over a real socket, `date`, `readout`, `view`, `camera` (held in
   range), `capture` (a PNG of the window's size), `plates`, `pointer-reset`, `reset`,

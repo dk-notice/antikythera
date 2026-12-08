@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 12 done; next step 13)
+Updated: 2026-12-08 (step 13 done; next step 14)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -31,10 +31,11 @@ Keeping it short without losing anything:
   tour) is the last batch, after 1.0 (owner, 2026-12-08). The order and why:
   `docs/plan.md`, Part 2.
 - Batch 2 (v0.2), "Shippable", is steps 10–14. Steps 10 (cleanup), 11 (evidence view:
-  [evidence-view.md](docs/features/evidence-view.md)) and 12 (settings remembered between
-  launches: [window-and-commands.md](docs/features/window-and-commands.md#saved-settings)) are
-  done. Next: step 13 (release pipeline: signing and notarizing with the owner's Apple Developer
-  account, a GitHub release) with `/next-step`.
+  [evidence-view.md](docs/features/evidence-view.md)), 12 (settings remembered between
+  launches: [window-and-commands.md](docs/features/window-and-commands.md#saved-settings)) and
+  13 (release pipeline: [releases.md](docs/features/releases.md)) are done. Next: step 14
+  (batch-end checks, tag `v0.2`, the first GitHub release and the README's Download section)
+  with `/next-step`.
 - Lepine (`dk-notice/lepine`, beside this project) is still the source for anything more of its
   renderer (ray tracing in Part 2); Foldscape (`dk-notice/foldscape`) was the model for video.
 - Reading the papers: `ASSETS.md`, "Reading the papers".
@@ -138,6 +139,10 @@ Only what a step in any area must respect, one line each, with who decided and w
   `SavedSettingsTests/everySettingComesBackAtTheNextLaunch` (nothing fails without it). Only the window reads them: `--render`, `--video` and `--readout`
   stay what their command line says (`SavedSettingsTests/onlyTheWindowReadsThem`). Checks that
   change settings in a live window start it with `--defaults` (`docs/howto.md`).
+- The version is written once, `AboutPanel.version`; a release's tag must be `v` plus it
+  (`scripts/make-release.sh` refuses otherwise). Releases are built only from a tag, signed with
+  the Developer ID by hash and notarized with the keychain profile `lepine-notary` (owner,
+  2026-12-08); nothing secret goes in the repository ([releases.md](docs/features/releases.md)).
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   panel (`SettingsPanelTests`); a stopped spiral pointer reads
@@ -215,6 +220,8 @@ place, ray tracing, the case and inscriptions, a keyframed camera for videos.
 - The evidence view tints a part whole if any piece survives; in the plain look m3, n1, n3, the
   Strap, the Circular Plate and the Date tube are pale though reconstructed
   ([evidence-view.md](docs/features/evidence-view.md), Known limits).
+- Releases: Apple silicon and macOS 27 only; the icon's crop is measured on today's front view
+  ([releases.md](docs/features/releases.md), Known limits).
 - Movies are 8-bit; the `video` command's path can't hold a space
   ([video.md](docs/features/video.md), Known limits).
 - The Egyptian day is counted from midnight UT, not dawn at Alexandria

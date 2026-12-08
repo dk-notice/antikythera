@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14): steps 10–12 done; next step 13. `v1.0`, the first public release, ends batch 4.
+**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14): steps 10–13 done; next step 14. `v1.0`, the first public release, ends batch 4.
 
 ## Finished steps
 
@@ -40,6 +40,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 10 | Cleanup: the re-anchored glyph dates worked out in `EclipseGlyphs` (`cycle`, `fullMoon`, `newMoon` take the options) instead of `Readout`, tested against the re-anchored Saros pointer; `FrontGearingTests`' follower and output gear checks run re-anchored too, from fixed numbers (`ReanchorTests.fixedAnchor`); no fault found, no change on screen |
 | 11 | The evidence view: every drawn part classed as surviving, reconstructed or hypothetical in Mechanism's `Evidence`, with sources; tinted bronze, blue steel or pale (`--evidence`, `evidence`, View → Tint by Evidence) and the hypothetical parts hidden (`--hypothetical hidden`, `hypothetical`, View → Hide Hypothetical Parts), both in the Settings panel and for `--render` and `--video`; every part's plain look unchanged; the Exeligmos pointer's surviving hub found in FJ2012 and research.md's "Saros pointer fragment" corrected to the Metonic's |
 | 12 | Settings remembered between launches: every Settings panel choice kept in macOS's preferences and restored at the window's next launch, the command line winning for one launch and never saved; `--defaults`, Restore Defaults (`defaults`), `--anchor faithful`; `--render`, `--video` and `--readout` never read them; the manual reset and leap step count as set right at launch (owner, 2026-12-08) |
+| 13 | Release pipeline: the app icon (the front dial at the epoch, rendered by the app), the version written once in `AboutPanel`, Antikythera → About Antikythera with credits and license, `--version` and `about`; `scripts/make-release.sh` builds a tag in a scratch worktree, signs it with the Developer ID and the hardened runtime, notarizes, staples, checks the unpacked download with Gatekeeper and zips it; `scripts/publish-release.sh` makes a draft GitHub release; the whole pipeline run on a local tag, Apple accepting it |
 
 ## Batch-end checks
 
@@ -572,15 +573,18 @@ the manual reset and leap step count as set right at launch.
 
 ### 13 — Release pipeline
 
-An app icon, the version number and an About window with credits and license; a script that
-builds the app, signs it with the owner's Developer ID, notarizes and staples it and zips it; a
-GitHub release with the app; a "Download" section in the README. The certificate and the
-notarization password stay in the owner's Keychain: the step gives the owner the commands to
-store them, and nothing secret goes into the repository.
+Done (2026-12-08). The app icon, the version and an About window; `scripts/make-release.sh`
+(sign, notarize, staple, check, zip) and `scripts/publish-release.sh` (a draft GitHub release)
+([releases.md](features/releases.md)). Agreed with the proposal (owner, 2026-12-08): no GitHub
+release in this step, the first is step 14's `v0.2`, and the README's Download section moves
+there with it; the icon is the front dial; the notary login is Lepine's `lepine-notary`.
 
 ### 14 — Batch-end checks and v0.2
 
-`docs/howto.md`, "Batch-end checks"; tag `v0.2` and publish it as the first public preview.
+`docs/howto.md`, "Batch-end checks"; tag `v0.2` and publish it as the first public preview:
+`scripts/make-release.sh v0.2`, push the tag, `scripts/publish-release.sh v0.2`, look at the
+draft, publish it ([releases.md](features/releases.md)). A "Download" section in the README,
+pointing at the release, in the same step.
 
 ## Later batches (outlines)
 

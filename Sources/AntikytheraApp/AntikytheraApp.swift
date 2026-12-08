@@ -59,6 +59,14 @@ struct AntikytheraApp: App {
         }
         .defaultSize(width: CGFloat(Self.defaultSize.width), height: CGFloat(Self.defaultSize.height))
         .commands {
+            CommandGroup(replacing: .appInfo) {
+                // Through the `about` command, as the control channel sends it; directly when
+                // Metal couldn't start, so the version can still be seen.
+                switch viewer {
+                case .success(let viewer): Button("About Antikythera") { _ = try? viewer.perform(.about) }
+                case .failure: Button("About Antikythera") { AboutPanel.showIfRunning() }
+                }
+            }
             CommandGroup(replacing: .importExport) {
                 if case .success(let viewer) = viewer {
                     Button("Export Video…") { viewer.videoSheetShown = true }

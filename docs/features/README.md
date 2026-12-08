@@ -39,4 +39,5 @@ For the terms and how the code is laid out, see [how-it-works.md](../how-it-work
 | [Re-anchor](re-anchor.md) | Faithful or re-anchored time: the dials set up again to the sky on a chosen date, as in 205 BC (`--anchor`, `anchor`); ModernSky's ΔT, mean Sun and Moon and planets; checked two-sided against JPL in AD 1950–2004 |
 | [Video](video.md) | Movies of any date range (`--video`, File → Export Video, `video`): H.264, HEVC, ProRes or PNG frames, the camera still or orbiting, the date caption |
 | [The evidence view](evidence-view.md) | Every part classed as surviving, reconstructed or hypothetical, with sources; tinted by class (`--evidence`, `evidence`) and the hypothetical parts hidden (`--hypothetical hidden`), from View, the Settings panel or a command |
-| [Window, render and commands](window-and-commands.md) | The window, `--render`, `--readout`, the control channel, the studio-lit bronze |
+| [Window, render and commands](window-and-commands.md) | The window, `--render`, `--readout`, the control channel, the studio-lit bronze; the About panel and `--version` |
+| [Releases](releases.md) | The app icon and version; a tagged version built, signed with a Developer ID, notarized, stapled and checked as a download (`scripts/make-release.sh`); a draft GitHub release (`scripts/publish-release.sh`) |

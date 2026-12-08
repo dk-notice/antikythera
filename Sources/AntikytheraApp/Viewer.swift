@@ -229,6 +229,9 @@ final class Viewer {
             guard let video, video.isWriting else { return "no movie is being written" }
             video.task?.cancel()
             return "cancelling \(video.movie.path)"
+        case .about:
+            AboutPanel.showIfRunning()
+            return AboutPanel.text
         }
     }
 

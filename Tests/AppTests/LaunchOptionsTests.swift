@@ -25,6 +25,17 @@ import Mechanism
         #expect(parse("")?.action == .window(controlPath: nil))
     }
 
+    /// `--version` prints the version and credits and does nothing else, so it stands alone.
+    @Test func versionStandsAlone() {
+        #expect(parse("--version")?.action == .version)
+        #expect(parse("--version --readout") == nil)
+        #expect(parse("--date -204-05-12 --version") == nil)
+        #expect(AboutPanel.text.hasPrefix("Antikythera \(AboutPanel.version)\n"))
+        // Links are written out in the plain text, the GitHub one by its address alone.
+        #expect(AboutPanel.text.contains("Scientific Reports 11:5821 (https://doi.org/10.1038/s41598-021-84310-w)"))
+        #expect(AboutPanel.text.contains("\ngithub.com/dk-notice/antikythera\n"))
+    }
+
     @Test func layoutTakesAFileAndADate() throws {
         let options = try #require(parse("--layout back.svg --date -204-08-25"))
         #expect(options.action == .layout(path: "back.svg", face: .back))

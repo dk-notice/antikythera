@@ -19,6 +19,8 @@ import Mechanism
 ///     Antikythera --glyphs [--date <date>]
 ///         lists every eclipse glyph on the Saros dial, with the dates it predicts in the Saros
 ///         cycle running at the date
+///     Antikythera --version
+///         prints the version and the credits (`AboutPanel`)
 ///     Antikythera --layout <file.svg> [--face back|front] [--date <date>]
 ///         writes a flat drawing of one face (the back without --face), pointers at the date
 ///         (`LayoutDrawing`, `FrontLayoutDrawing`)
@@ -63,6 +65,7 @@ struct LaunchOptions: Equatable {
         /// The movie's dates, length, size, format, camera and caption; drawn with the plates and
         /// reconstruction options given, set as at its start (`reconstruction(at:)`).
         case video(Movie)
+        case version
     }
 
     var action = Action.window(controlPath: nil)
@@ -102,6 +105,7 @@ struct LaunchOptions: Equatable {
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
+               Antikythera --version
         <evidence> is [--evidence on|off] [--hypothetical shown|hidden]
         <reset> is --pointer-reset auto|manual [--last-reset <date>]
         <leap step> is --leap-step auto|manual [--last-leap-step <date>]
@@ -113,6 +117,11 @@ struct LaunchOptions: Equatable {
     /// The options, or why they can't be used.
     static func parse(_ arguments: [String]) -> Result<LaunchOptions, CommandError> {
         var options = LaunchOptions()
+        if arguments.contains("--version") {
+            guard arguments == ["--version"] else { return .failure(CommandError("--version takes no other option")) }
+            options.action = .version
+            return .success(options)
+        }
         var render: String?
         var size = AntikytheraApp.defaultSize
         var readout = false
