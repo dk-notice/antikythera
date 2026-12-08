@@ -335,6 +335,7 @@ Changes to how we work that aren't specific to this project, to copy back into
 | Doc | Holds |
 |---|---|
 | `docs/plan.md` | Finished steps, the current batch, later batches |
+| `docs/history.md` | A timeline of the mechanism's discovery, imaging and decoding, with sources |
 | `docs/research.md` | The research brief: the reconstruction, gear tables, epoch, eclipse model, tests, disputes, gaps, and the sources every tag in the code points to |
 | `docs/features/` | One page per feature, with its Decisions |
 | `docs/how-it-works.md` | Terms, folders, layers |

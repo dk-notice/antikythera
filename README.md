@@ -101,6 +101,8 @@ same settings for the readout and the picture are `--calendar-ring`, `--leap-ste
 - [Testing](docs/testing.md): what is tested and what isn't
 - [Research](docs/research.md): the reconstruction, its gear trains, dials, open questions and
   every source the code cites
+- [History of the discoveries](docs/history.md): how the mechanism was found, imaged and decoded,
+  from the wreck to the 2021 model and after
 - [Assets and sources](ASSETS.md): outside material and its licenses
 
 ## Credits and license
