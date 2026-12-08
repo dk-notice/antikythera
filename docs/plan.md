@@ -660,10 +660,23 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
   chain drawn, each gear's pitch circle with its name, tooth count and the running ratio. The
   front layout first draws the front gearing it lacks today (Mercury's and Venus's trains on b1,
   the superior planets' trains behind the Circular Plate).
-- **19 — Exploded view:** the layers pulled apart along their axes so each part sits at its own
-  depth with clear space between, as an amount from 0 (assembled) to 1 (fully apart), so it can
-  be animated. Worked out from each part's layer, not fixed depths, so step 22's frame doesn't
-  break it. Works with one train: one train, exploded, is the main use.
+- **19 — Seeing inside:** two sub-steps, the exploded view first (owner, 2026-12-08).
+  - **19a — Exploded view:** the layers pulled apart along their axes so each part sits at its
+    own depth with clear space between, as an amount from 0 (assembled) to 1 (fully apart), so it
+    can be animated. Worked out from each part's layer, not fixed depths, so step 22's frame
+    doesn't break it. Works with one train: one train, exploded, is the main use.
+  - **19b — Cutaway view** (owner, 2026-12-08): the nested output tubes can't be seen assembled
+    or exploded; a cut through b1's axis shows each tube from its gear to its ring. A half-section
+    (one plane through the axis, everything on one side discarded) and a quarter-section (two
+    planes, a 90° wedge removed), turned to any angle round the axis and animated open and
+    closed, reusing 19a's 0-to-1 amount. Cut faces filled in a flat, clearly modern cut color or
+    hatching: the meshes are closed, so with back-face culling off the back faces seen through
+    the cut are the cut surfaces; a test first checks every drawn mesh is closed. The cut is
+    defined once, as data, so step 29's ray tracer honors the same cut. Works with one train,
+    the exploded view and labels; a setting in the Settings panel, a View menu item, a control
+    command, and flags for `--render` and `--video`. Known limits to record: the back dials'
+    axes are off b1's, so they are cut off-center; where solids overlap (a gear on its tube) the
+    cut shows one patch of cut color across both.
 - **20 — Labels:** each part's name and tooth count engraved on its face, like the original
   inscriptions, turning with the gear ("r1 · 63"), with the text-as-geometry technique the glyph
   letters use; in a clearly modern style (typeface or fill distinct from step 27's Greek
@@ -695,7 +708,7 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
 
 ### Batch 6 (v1.1) — Real light
 
-- **29 — Ray tracing,** from Lepine.
+- **29 — Ray tracing,** from Lepine; honors the cutaway defined in step 19b.
 - **30 — Used patina.**
 - **31 — The fragments' scans in place,** last so they are fitted to the final model and lit as
   it is.
