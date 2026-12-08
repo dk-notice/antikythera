@@ -1,0 +1,347 @@
+import Foundation
+
+/// What drives each drawn part and what holds it (step 15, docs/features/connections.md): one
+/// entry per part the scene draws, by the part's name (a gear by its label, "shaft e", "mercury
+/// follower", "Moon pointer"). Every part the App draws carries one of these names, and takes its
+/// evidence class from here (`Evidence`).
+///
+/// Each entry says how the part moves (`Drive`: fixed, turned by hand, meshing with a gear,
+/// fixed to a part it turns with, or turned by a pin in its slot) and which part holds it in
+/// place (an arbor, stud, tube, plate or bracket). Following the drives from a part leads, gear
+/// by gear, back to the crank's knob (or to something fixed): the chains that step 17 shows one
+/// at a time. Following the holders leads to what nothing drawn holds yet.
+///
+/// A part with no driver or no holder lists a `Gap`, naming what is missing and the step that
+/// adds it, so no part arrives floating and the gaps can only shrink
+/// (`ConnectionAuditTests`). A gap can also note a fixing that is incomplete though its holder is
+/// drawn (a bracket or rivet not drawn).
+///
+/// The names are checked one way: a part is held "by" a named part, never by where it is.
+/// Whether the two actually touch in 3D is the layout tests' business (`BackLayoutTests`,
+/// `FrontGearLayoutTests`, `CircularPlateLayoutTests`, `FrontDialStackTests`).
+public enum Connections {
+    /// How a part is made to move.
+    public enum Drive: Sendable, Equatable {
+        /// It stands still.
+        case fixed
+        /// Turned or set by hand: the crank's knob, the calendar ring.
+        case byHand
+        /// A gear turned by the teeth of this gear.
+        case meshesWith(String)
+        /// Fixed to this part, so it turns with it: a gear on its arbor, a pointer on its tube.
+        case turnsWith(String)
+        /// Turned by this pin, which rides in its slot.
+        case pinAndSlot(String)
+
+        /// The part it takes its motion from, if any.
+        public var source: String? {
+            switch self {
+            case .fixed, .byHand: nil
+            case .meshesWith(let part), .turnsWith(let part), .pinAndSlot(let part): part
+            }
+        }
+
+        /// How it reads in the audit: "meshes with a1".
+        public var text: String {
+            switch self {
+            case .fixed: "fixed"
+            case .byHand: "by hand"
+            case .meshesWith(let part): "meshes with \(part)"
+            case .turnsWith(let part): "turns with \(part)"
+            case .pinAndSlot(let part): "pin and slot: \(part)"
+            }
+        }
+    }
+
+    /// A connection not drawn yet, and the step planned to draw it (docs/plan.md).
+    public struct Gap: Sendable, Equatable {
+        public let missing: String
+        public let step: Int
+
+        public init(_ missing: String, step: Int) {
+            self.missing = missing
+            self.step = step
+        }
+    }
+
+    /// One drawn part: its class, what drives it and what holds it; nil where nothing drawn does,
+    /// which `gaps` then explains.
+    public struct Connection: Sendable, Equatable {
+        public let part: String
+        public let evidence: Evidence
+        public let drive: Drive?
+        public let heldBy: String?
+        public let gaps: [Gap]
+    }
+
+    // MARK: Names shared with the App
+
+    /// The shaft on a back axis (`BackLayout.axes`).
+    public static func shaft(_ axis: String) -> String { "shaft \(axis)" }
+
+    /// An arbor off the center on b1's front or the Circular Plate (`FrontGearLayout.arbors`,
+    /// `CircularPlateLayout.arbors`): "mercury arbor", "52 arbor"; a superior planet's stud and hub
+    /// keep their own names ("mars stud").
+    public static func arbor(_ name: String) -> String {
+        name.hasSuffix(" stud") || name.hasSuffix(" hub") ? name : "\(name) arbor"
+    }
+
+    /// A tube on the central axis.
+    public static func tube(_ tube: FrontGearLayout.Tube) -> String {
+        switch tube {
+        case .fixed: "fixed tube"
+        case .meanSun: "mean Sun tube"
+        case .nodes: "nodes tube"
+        case .mercury: "mercury tube"
+        case .venus: "venus tube"
+        }
+    }
+
+    public static func tube(_ tube: CircularPlateLayout.Tube) -> String {
+        switch tube {
+        case .trueSun: "true sun tube"
+        case .mars: "mars tube"
+        case .jupiter: "jupiter tube"
+        case .saturn: "saturn tube"
+        case .date: "Date tube"
+        }
+    }
+
+    /// A back dial's pointer: "Games pointer", "Metonic pointer".
+    public static func pointer(_ dial: String) -> String { "\(dial.prefix(1).uppercased())\(dial.dropFirst()) pointer" }
+    public static func pointerHub(_ dial: String) -> String { "\(pointer(dial))'s hub" }
+    public static func pointerArbor(_ dial: String) -> String { "\(pointer(dial))'s arbor" }
+
+    /// A planet's parts: "mars pin", "venus disk", "saturn ring".
+    public static func planetPart(_ planet: Planet.Name, _ part: String) -> String { "\(planet.rawValue) \(part)" }
+
+    // MARK: The table
+
+    /// Every drawn part's connection with these options: which parts are drawn changes with them
+    /// (the Dragon Hand's train, the lunar-day pointer, b0 and q1), and so does what drives the
+    /// phase sphere and what Mercury's tube turns on. Every part is listed whether drawn or not.
+    public static func all(_ options: ReconstructionOptions = .standard) -> [Connection] {
+        var list: [Connection] = []
+        func add(_ part: String, _ evidence: Evidence, _ drive: Drive?, _ heldBy: String?, _ gaps: [Gap] = []) {
+            list.append(Connection(part: part, evidence: evidence, drive: drive, heldBy: heldBy, gaps: gaps))
+        }
+        func gear(_ label: String, _ drive: Drive?, _ heldBy: String?, _ gaps: [Gap] = []) {
+            add(label, Evidence.gear(label), drive, heldBy, gaps)
+        }
+        func part(_ name: String, _ kind: Evidence.Part, _ drive: Drive?, _ heldBy: String?, _ gaps: [Gap] = []) {
+            add(name, Evidence.part(kind), drive, heldBy, gaps)
+        }
+        let frame = Gap("the frame that holds the plates and the arbors' bearings (F2021-SI Fig. S16)", step: 22)
+
+        // The back: each arbor's first gear is driven by a mesh, the rest turn with it; each
+        // gear on its axis's shaft but e4, which its posts join to e3 (step 8e).
+        let backDrivers = Dictionary(uniqueKeysWithValues: BackLayout.meshes.map { ($0.driven, $0.driver) })
+        for arbor in BackGearing.all {
+            let gears = arbor.gears.map { $0.filter { $0 != "*" } }
+            for (index, label) in gears.enumerated() {
+                let drive: Drive = index > 0 ? .turnsWith(gears[0]) : label == "b1" ? .meshesWith("a1") : .meshesWith(backDrivers[label]!)
+                gear(label, drive, label == "e4" ? "e4 post" : shaft(BackLayout.axisName(of: label)))
+            }
+        }
+        // The Moon's uneven train on the e3/e4 table (`LunarTable`): k1 turned by e5, k2 by the
+        // pin on k1, then back through e6 and e1 to b3, on b's axis.
+        gear("k1", .meshesWith("e5"), "k1 axle")
+        gear("k2", .pinAndSlot("moon pin"), "k2 axle")
+        gear("e6", .meshesWith("k2"), shaft("e"))
+        gear("e1", .turnsWith("e6"), shaft("e"))
+        gear("b3", .meshesWith("e1"), shaft("b"))
+        part("moon pin", .backArbor, .turnsWith("k1"), "k1")
+        part("k1 axle", .backArbor, .turnsWith("e3"), "e3")
+        part("k2 axle", .backArbor, .turnsWith("k2 bracket"), "k2 bracket")
+        part("k2 bracket", .lunarTableFixing, .turnsWith("k2 bracket post"), "k2 bracket post")
+        part("k2 bracket post", .lunarTableFixing, .turnsWith("e4"), "e4")
+        part("e4 post", .lunarTableFixing, .turnsWith("e3"), "e3")
+        // A shaft turns with the first arbor on its axis; nothing drawn holds it yet.
+        for axis in BackLayout.axes {
+            let first = BackGearing.all.first { BackLayout.axisName(of: $0.gears[0].filter { $0 != "*" }) == axis.name }!
+            part(shaft(axis.name), .backArbor, .turnsWith(first.gears[0].filter { $0 != "*" }), nil, [frame])
+        }
+        part("back plate", .backPlate, .fixed, nil, [frame])
+        part("back dial scales", .backMarkings, .fixed, "back plate")
+        part("eclipse glyphs", .backMarkings, .fixed, "back plate")
+        part("Callippic scale", .callippicScale, .fixed, "back plate")
+        for dial in BackDialLayout.subsidiaryDials {
+            let kind: Evidence.Part = dial.isHypothetical ? .callippicPointer : dial == BackDialLayout.exeligmos ? .exeligmosPointer : .smallPointer
+            part(pointer(dial.name), kind, .turnsWith(shaft(dial.axis)), shaft(dial.axis))
+        }
+        // A spiral pointer slides through its hub, which its arbor carries out through the plate.
+        for (spiral, kind) in [(BackDialLayout.metonic, Evidence.Part.metonicPointer), (BackDialLayout.saros, .sarosPointer)] {
+            part(pointerArbor(spiral.name), .backArbor, .turnsWith(shaft(spiral.axis)), "back plate")
+            part(pointerHub(spiral.name), .spiralPointerHub, .turnsWith(pointerArbor(spiral.name)), pointerArbor(spiral.name))
+            part(pointer(spiral.name), kind, .turnsWith(pointerHub(spiral.name)), pointerHub(spiral.name))
+        }
+
+        // The crank: the knob turned by hand turns the axle and a1, which turns b1.
+        part("crank knob", .crankKnob, .byHand, "crank axle")
+        part("crank axle", .crankAxle, .turnsWith("crank knob"), nil, [Gap("the crank axle's bearing in the case", step: 23)])
+        gear("a1", .turnsWith("crank axle"), "crank axle")
+
+        // On b1's front: what b1 carries round, and the fixed tube the trains start from.
+        part("fixed tube", .frontGearing, .fixed, nil, [frame])
+        part("long pillar", .pillar, .turnsWith("b1"), "b1")
+        part("short pillar", .pillar, .turnsWith("b1"), "b1")
+        part("Strap", .strap, .turnsWith("short pillar"), "short pillar")
+        part("D-plate", .fragmentD, .turnsWith("Strap"), "Strap")
+        part("circular plate", .circularPlate, .turnsWith("long pillar"), "long pillar")
+        part("Spoke D block", .spokeDBlock, .turnsWith("b1"), "b1")
+        part("mean Sun bar", .frontGearing, .turnsWith("Spoke D block"), "Spoke D block")
+        part("Moon arbor", .moonPointer, .turnsWith("b3"), tube(.fixed))
+        part(tube(.meanSun), .frontGearing, .turnsWith("mean Sun bar"), "Moon arbor")
+        part(tube(.nodes), .frontGearing, .turnsWith("nodes 48"), tube(.meanSun))
+        part(tube(.mercury), .frontGearing, .turnsWith(planetPart(.mercury, "follower")), tube(options.dragonHand ? .nodes : .meanSun))
+        part(tube(.venus), .frontGearing, .turnsWith(planetPart(.venus, "follower")), tube(.mercury))
+
+        // The front gearing (`FrontGearing`): a fixed gear stands on its tube or plate; a driven
+        // gear meshes; a gear sharing an arbor with a driven one turns with it.
+        let frontDrivers = Dictionary(uniqueKeysWithValues: FrontGearing.meshes.map { ($0.driven, $0.driver) })
+        let superior = Dictionary(uniqueKeysWithValues: FrontGearing.superiorPlanets.map { ($0, FrontGearing.superiorTrain($0)) })
+        func holder(of label: String) -> String {
+            if let name = FrontGearLayout.arbor(of: label) { return Connections.arbor(name) }
+            switch label {
+            case "51", "nodes 49": return tube(.fixed)
+            case "fixed 56": return "sub-plate"
+            case "nodes 48": return tube(.nodes)
+            case "b0": return tube(.meanSun)
+            case "52", "64", "true sun 56": return Connections.arbor(label)
+            default: break
+            }
+            for (planet, t) in superior {
+                let onHub = CircularPlateLayout.pinGearIsOnHub(planet)
+                switch label {
+                case t.third: return Connections.arbor(t.second)
+                case t.idler: return Connections.arbor(t.idler)
+                case t.pinGear: return planetPart(planet, onHub ? "hub" : "stud")
+                case t.slotGear: return planetPart(planet, onHub ? "stud" : "hub")
+                case t.output: return planetPart(planet, "tube")
+                default: continue
+                }
+            }
+            preconditionFailure("Connections: no holder for \(label)")
+        }
+        func coaxialDriver(of label: String) -> String {
+            if let arbor = FrontGearLayout.arbor(of: label) {
+                return FrontGearing.gears.map(\.spec.label).first { FrontGearLayout.arbor(of: $0) == arbor && frontDrivers[$0] != nil }!
+            }
+            if label == "b0" { return tube(.meanSun) }
+            for t in superior.values where label == t.third { return t.second }
+            preconditionFailure("Connections: nothing drives \(label)")
+        }
+        for frontGear in FrontGearing.gears {
+            let label = frontGear.spec.label
+            let drive: Drive = if FrontGearing.fixedGears.contains(label) {
+                .fixed
+            } else if let driver = frontDrivers[label] {
+                .meshesWith(driver)
+            } else if let t = superior.values.first(where: { $0.slotGear == label }) {
+                .pinAndSlot(planetPart(t.planet, "pin"))
+            } else {
+                .turnsWith(coaxialDriver(of: label))
+            }
+            gear(label, drive, holder(of: label))
+        }
+        // The arbors on b1 turn with their gears in its spokes' bearings; the idlers' and pin
+        // gears' turn in the Strap and the D-plate (`FrontGearLayout.arbors`).
+        let onB1: [String: [Gap]] = [
+            "mercury": [Gap("Spoke A's countersink and the arbor's rivet", step: 16)],
+            "nodes": [],
+            "venus": [Gap("the bracket on Spoke C that holds Venus's long arbor [F2021-SI §5.4]", step: 16)],
+        ]
+        for arbor in FrontGearLayout.arbors {
+            let first = FrontGearing.gears.map(\.spec.label).first { FrontGearLayout.arbor(of: $0) == arbor.name && frontDrivers[$0] != nil }!
+            let holder = onB1[arbor.name] != nil ? "b1" : ["venus 26", "r1"].contains(arbor.name) ? "D-plate" : "Strap"
+            part(Connections.arbor(arbor.name), .frontGearing, .turnsWith(first), holder, onB1[arbor.name] ?? [])
+        }
+        // Mercury's and Venus's pin-and-slot: a disk riveted to the pin gear carries the pin; the
+        // follower tracks it and turns the planet's tube (`FrontGearLayout.follower`).
+        for planet in [Planet.Name.mercury, .venus] {
+            let pinGear = FrontGearing.pinGear(planet)!
+            part(planetPart(planet, "disk"), planet == .venus ? .fragmentD : .frontGearing, .turnsWith(pinGear), pinGear)
+            part(planetPart(planet, "pin"), .frontGearing, .turnsWith(planetPart(planet, "disk")), planetPart(planet, "disk"))
+            part(planetPart(planet, "follower"), .frontGearing, .pinAndSlot(planetPart(planet, "pin")), planetPart(planet, "tube"))
+        }
+
+        // The Circular Plate (`CircularPlateLayout`): the fixed 56 on its sub-plate, held by a bar
+        // riveted to the Front Plate's back; the arbors and studs on the plate; the true Sun's
+        // crank, pin and follower; the superior planets' pins; the tubes, each turning on the one
+        // inside it.
+        part("sub-plate", .frontGearing, .fixed, "sub-plate bar")
+        part("sub-plate bar", .frontGearing, .fixed, "dial plate")
+        part("sub-plate bar rivet", .frontGearing, .fixed, "sub-plate bar")
+        part("fixed 56 rivet", .frontGearing, .fixed, "fixed 56")
+        for arbor in CircularPlateLayout.arbors {
+            let name = Connections.arbor(arbor.name)
+            if ["52", "64", "true sun 56"].contains(arbor.name) {
+                part(name, .frontGearing, .turnsWith(arbor.name), "circular plate")
+            } else if arbor.name.hasSuffix(" stud") {
+                // The offset stud stands on its hub (`CircularPlateLayout.arbors`).
+                part(name, .frontGearing, .turnsWith("circular plate"), arbor.name.replacingOccurrences(of: " stud", with: " hub"))
+            } else {
+                part(name, .frontGearing, .turnsWith("circular plate"), "circular plate")
+            }
+        }
+        part("true sun crank", .frontGearing, .turnsWith(arbor("true sun 56")), arbor("true sun 56"))
+        part("true sun pin", .frontGearing, .turnsWith("true sun crank"), "true sun crank")
+        part("true sun follower", .frontGearing, .pinAndSlot("true sun pin"), tube(.trueSun))
+        for planet in FrontGearing.superiorPlanets {
+            let pinGear = FrontGearing.superiorTrain(planet).pinGear
+            part(planetPart(planet, "pin"), .frontGearing, .turnsWith(pinGear), pinGear)
+        }
+        let insideOf: [CircularPlateLayout.Tube: String] = [.trueSun: tube(.venus), .mars: tube(.trueSun), .jupiter: tube(.mars),
+                                                            .saturn: tube(.jupiter)]
+        part(tube(.trueSun), .frontGearing, .turnsWith("true sun follower"), insideOf[.trueSun]!)
+        let planetTubes: [Planet.Name: CircularPlateLayout.Tube] = [.mars: .mars, .jupiter: .jupiter, .saturn: .saturn]
+        for planet in FrontGearing.superiorPlanets {
+            let t = planetTubes[planet]!
+            part(tube(t), .frontGearing, .turnsWith(FrontGearing.superiorTrain(planet).output), insideOf[t]!)
+        }
+        part(tube(.date), .dateTube, .turnsWith("circular plate"), "circular plate")
+
+        // The front dial (`FrontDial`): the Dial Plate and its scales, the calendar ring in its
+        // sink, the discs on their tubes and what rests on them, the central pointers.
+        part("dial plate", .dialPlate, .fixed, nil, [frame])
+        part("zodiac scale", .dialPlate, .fixed, "dial plate")
+        part("parapegma plate", .parapegmaPlate, .fixed, nil, [frame])
+        part("calendar ring", .calendarRing, .byHand, "dial plate")
+        part("calendar ring scale", .calendarRing, .turnsWith("calendar ring"), "calendar ring")
+        part("calendar ring peg", .calendarRingPeg, .turnsWith("calendar ring"), "calendar ring")
+        part("Date disc", .datePointer, .turnsWith(tube(.date)), tube(.date))
+        part("Date pointer", .datePointer, .turnsWith("Date disc"), "Date disc")
+        part("Sun disc", .trueSun, .turnsWith(tube(.trueSun)), tube(.trueSun))
+        part("Sun pointer", .trueSun, .turnsWith("Sun disc"), "Sun disc")
+        part("golden sphere", .trueSun, .turnsWith("Sun pointer"), "Sun pointer")
+        part("eclipse limits", .trueSun, .turnsWith("Sun disc"), "Sun disc")
+        for planet in Planet.Name.allCases {
+            let planetTube = planet == .mercury ? tube(.mercury) : planet == .venus ? tube(.venus) : planetPart(planet, "tube")
+            part(planetPart(planet, "ring"), .planetRing, .turnsWith(planetTube), planetTube)
+            part(planetPart(planet, "stone"), .planetRing, .turnsWith(planetPart(planet, "ring")), planetPart(planet, "ring"))
+            if FrontDialLayout.hasOppositionStone(planet) {
+                part(planetPart(planet, "opposition stone"), .planetRing, .turnsWith(planetPart(planet, "ring")), planetPart(planet, "ring"))
+            }
+        }
+        part("Dragon Hand", .dragonHand, .turnsWith(tube(.nodes)), tube(.nodes))
+        part("Moon pointer", .moonPointer, .turnsWith("Moon arbor"), "Moon arbor")
+        // The phase device: b0 on the mean Sun's tube turns q1 in the Moon pointer, q1 the sphere
+        // (the 2021 differential, `FrontGearing`). q1's axle along the pointer isn't drawn.
+        let q1Axle = Gap("q1's axle along the Moon pointer, out to the phase sphere [W2006; F2021-SI §6.2.4]", step: 16)
+        gear("q1", .meshesWith("b0"), nil, [q1Axle])
+        if case .differential = options.moonPhase {
+            part("phase sphere", .moonPointer, .turnsWith("q1"), nil, [q1Axle])
+        } else {
+            part("phase sphere", .moonPointer, nil, nil,
+                 [Gap("Carman & Di Cocco's gears from the mean Sun's tube to the sphere [CDC2016]", step: 34), q1Axle])
+        }
+        part("lunar-day pointer", .lunarDayPointer, nil, nil,
+             [Gap("its train from b1 and a shaft to carry it (the train is left undrawn, owner 2026-12-07); step 16 settles how to hold it", step: 16)])
+        return list
+    }
+
+    /// Each part's class, by name; nil for a name not in the table.
+    public static func evidence(of part: String) -> Evidence? { classes[part] }
+
+    private static let classes: [String: Evidence] = Dictionary(all().map { ($0.part, $0.evidence) }, uniquingKeysWith: { first, _ in first })
+}

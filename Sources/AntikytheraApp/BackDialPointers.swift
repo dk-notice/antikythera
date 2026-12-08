@@ -57,20 +57,19 @@ struct BackDialPointers {
             let angle = dials.pointerAngle(on: dial)
             items.append(ScenePart(DrawItem(mesh: mesh, transform: Self.placed(dial.center, z: Self.smallMiddle, dialAngle: angle),
                                             material: dial.isHypothetical ? .paleBronze : .darkBronze),
-                                   Evidence.part(dial.isHypothetical ? .callippicPointer
-                                                 : dial == BackDialLayout.exeligmos ? .exeligmosPointer : .smallPointer)))
+                                   Connections.pointer(dial.name)))
         }
-        let spirals = [(BackDialLayout.metonic, dials.metonicCell.doubleValue, dials.metonicPointerAngle, Evidence.Part.metonicPointer),
-                       (BackDialLayout.saros, dials.sarosCell.doubleValue, dials.sarosPointerAngle, .sarosPointer)]
-        for (layout, reading, angle, pointer) in spirals {
+        let spirals = [(BackDialLayout.metonic, dials.metonicCell.doubleValue, dials.metonicPointerAngle),
+                       (BackDialLayout.saros, dials.sarosCell.doubleValue, dials.sarosPointerAngle)]
+        for (layout, reading, angle) in spirals {
             items.append(ScenePart(DrawItem(mesh: spiral, transform: Self.placed(layout.followerPoint(cells: reading),
                                                                                  z: Self.spiralMiddle, dialAngle: angle),
-                                            material: .darkBronze), Evidence.part(pointer)))
+                                            material: .darkBronze), Connections.pointer(layout.name)))
             items.append(ScenePart(DrawItem(mesh: hub, transform: Self.placed(layout.center, z: Self.hubMiddle, dialAngle: angle),
-                                            material: .darkBronze), Evidence.part(.spiralPointerHub)))
+                                            material: .darkBronze), Connections.pointerHub(layout.name)))
             items.append(ScenePart(DrawItem(mesh: hubShaft, transform: Self.placed(layout.center, z: (plateMiddle + Self.hubMiddle) / 2,
                                                                                    dialAngle: 0),
-                                            material: .bronze), Evidence.part(.backArbor)))
+                                            material: .bronze), Connections.pointerArbor(layout.name)))
         }
         return items
     }

@@ -1,0 +1,155 @@
+import Testing
+@testable import AntikytheraApp
+import Mechanism
+import Renderer
+
+/// The connection audit (step 15): every part the scene draws has an entry in `Connections`
+/// saying what drives it and what holds it, each naming a part drawn beside it, or a gap naming
+/// the step that adds what's missing. So no new part arrives floating, and the gaps only shrink.
+@MainActor @Suite struct ConnectionAuditTests {
+    /// Every set of options that changes what is drawn: the defaults (the Dragon Hand fitted),
+    /// without the Dragon Hand, the 354 ring with its lunar-day pointer, Carman & Di Cocco's phase
+    /// gearing (no b0 or q1).
+    static let optionSets: [ReconstructionOptions] = [
+        .standard,
+        ReconstructionOptions(dragonHand: false),
+        ReconstructionOptions(calendarRing: .lunar354),
+        ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio)),
+    ]
+
+    /// The names drawn with every plate shown, for each set of options, at the epoch and a later date.
+    static func drawn() throws -> [(options: ReconstructionOptions, names: Set<String>)] {
+        let scene = try MechanismScene(renderer: try FrameRenderer())
+        let later = CalendarDate(year: -100, month: 3, day: 1)!.moment
+        return optionSets.map { options in
+            (options, Set([Epoch.moment, later].flatMap { scene.parts(at: $0, plates: Set(Plate.allCases), options: options).map(\.name) }))
+        }
+    }
+
+    @Test func everyDrawnPartHasAnEntry() throws {
+        let listed = Set(Connections.all().map(\.part))
+        for (_, names) in try Self.drawn() {
+            #expect(names.subtracting(listed).isEmpty, "drawn but not in Connections: \(names.subtracting(listed).sorted())")
+        }
+    }
+
+    /// Two-way: an entry for a part that is never drawn is stale.
+    @Test func everyEntryIsDrawnWithSomeOptions() throws {
+        let drawn = try Self.drawn().reduce(into: Set<String>()) { $0.formUnion($1.names) }
+        let listed = Connections.all().map(\.part)
+        #expect(Set(listed).subtracting(drawn).isEmpty, "in Connections but never drawn: \(Set(listed).subtracting(drawn).sorted())")
+        #expect(Set(listed).count == listed.count, "a part is listed twice")
+    }
+
+    /// The heart of the audit: each drawn part's driver and holder are parts drawn in the same
+    /// scene; where there is none, a gap names the step that adds it.
+    @Test func everyDrawnPartIsDrivenAndHeldOrAKnownGap() throws {
+        for (options, names) in try Self.drawn() {
+            for entry in Connections.all(options) where names.contains(entry.part) {
+                if entry.drive == nil || entry.heldBy == nil {
+                    #expect(!entry.gaps.isEmpty, "\(entry.part) has no driver or holder and no gap")
+                }
+                if let source = entry.drive?.source {
+                    #expect(names.contains(source), "\(entry.part) is driven by \(source), which isn't drawn")
+                }
+                if let holder = entry.heldBy {
+                    #expect(names.contains(holder), "\(entry.part) is held by \(holder), which isn't drawn")
+                }
+                for gap in entry.gaps {
+                    #expect(gap.step > 15, "\(entry.part): a gap must name a later step")
+                }
+            }
+        }
+    }
+
+    /// Following the drives from any part never loops, and ends at a part that is fixed, turned
+    /// by hand (only the crank's knob and the calendar ring are) or a known gap (the phase sphere
+    /// under Carman & Di Cocco's gearing, the lunar-day pointer). b1's chain ends at the knob: the
+    /// gearing is one machine turned by one hand.
+    @Test func everyChainOfDrivesEndsAtTheCrankOrSomethingFixed() {
+        for options in Self.optionSets {
+            let entries = Dictionary(uniqueKeysWithValues: Connections.all(options).map { ($0.part, $0) })
+            func end(from start: Connections.Connection) -> Connections.Connection? {
+                var seen: Set<String> = [], part = start
+                while let source = part.drive?.source {
+                    guard seen.insert(part.part).inserted else { Issue.record("the drives from \(start.part) loop"); return nil }
+                    guard let next = entries[source] else { Issue.record("\(part.part) is driven by \(source), not in the table"); return nil }
+                    part = next
+                }
+                return part
+            }
+            for start in entries.values {
+                guard let last = end(from: start) else { continue }
+                switch last.drive {
+                case .byHand: #expect(["crank knob", "calendar ring"].contains(last.part), "\(start.part) ends at \(last.part), by hand")
+                case nil: #expect(!last.gaps.isEmpty, "\(start.part)'s chain stops at \(last.part) without a gap")
+                default: break
+                }
+            }
+            #expect(end(from: entries["b1"]!)?.part == "crank knob")
+        }
+    }
+
+    /// Following the holders never loops, and ends at a part whose holder is a gap: today the
+    /// frame (step 22) and the crank's bearing (step 23).
+    @Test func everyChainOfHoldersEndsAtAKnownGap() {
+        for options in Self.optionSets {
+            let entries = Dictionary(uniqueKeysWithValues: Connections.all(options).map { ($0.part, $0) })
+            for start in entries.values {
+                var seen: Set<String> = [], part = start
+                while let holder = part.heldBy, let next = entries[holder] {
+                    #expect(seen.insert(part.part).inserted, "the holders from \(start.part) loop")
+                    guard seen.count < entries.count else { break }
+                    part = next
+                }
+                #expect(part.heldBy == nil && !part.gaps.isEmpty, "\(start.part)'s holders end at \(part.part)")
+            }
+        }
+    }
+
+    /// Hiding the hypothetical parts takes away some fixings (k2's bracket, e4's posts): every part
+    /// left whose holder is gone is one the audit marks as held by a hypothetical part.
+    @Test func hidingHypotheticalPartsLeavesOnlyMarkedPartsUnheld() throws {
+        let scene = try MechanismScene(renderer: try FrameRenderer())
+        let shown = EvidenceView(hidesHypothetical: true)
+        var unheld: Set<String> = []
+        for options in Self.optionSets {
+            let parts = scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options)
+            let names = Set(parts.filter { shown.shows($0) }.map(\.name))
+            for entry in Connections.all(options) where names.contains(entry.part) {
+                guard let holder = entry.heldBy, !names.contains(holder) else { continue }
+                #expect(ConnectionAudit.isHeldOnlyByHypothetical(entry), "\(entry.part) loses \(holder) and isn't marked")
+                unheld.insert(entry.part)
+            }
+        }
+        #expect(unheld.isSuperset(of: ["e4", "k2 axle"]))
+    }
+
+    /// `--connections` prints a line for each part drawn with the options given, its driver and
+    /// holder, the gaps with their steps, and marks what hiding hypothetical parts leaves unheld.
+    @Test func printsEveryDrawnPartAndItsGaps() throws {
+        let scene = try MechanismScene(renderer: try FrameRenderer())
+        let parsed = try LaunchOptions.parse(["--connections", "--dragon-hand", "off"]).get()
+        #expect(parsed.action == .connections)
+        let options = parsed.reconstruction(at: Epoch.moment)
+        #expect(!options.dragonHand)
+        let drawn = ConnectionAudit.drawn(by: scene, options: options)
+        let lines = ConnectionAudit.text(options: options, drawn: drawn).split(separator: "\n").map(String.init)
+        for name in drawn { #expect(lines.contains { $0.hasPrefix(name + " ") }, "no line for \(name)") }
+        #expect(!lines.contains { $0.hasPrefix("Dragon Hand ") }, "the Dragon Hand isn't drawn with --dragon-hand off")
+        #expect(lines.contains { $0.hasPrefix("Not drawn with these options:") && $0.contains("Dragon Hand") })
+        #expect(lines.contains { $0.hasPrefix("e4 ") && $0.hasSuffix("held only by a hypothetical part") })
+        #expect(lines.contains { $0.hasPrefix("  step 22:") && $0.contains("shaft b") })
+        #expect(lines.contains { $0.hasPrefix("  step 16:") && $0.contains("q1") })
+        // Only the options that change what's drawn: a date means nothing to it.
+        #expect(LaunchOptions.parse(["--connections", "--date", "-204-05-12"]).isFailure)
+        #expect(LaunchOptions.parse(["--connections", "--readout"]).isFailure)
+    }
+}
+
+private extension Result {
+    var isFailure: Bool {
+        if case .failure = self { return true }
+        return false
+    }
+}

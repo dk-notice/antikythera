@@ -35,12 +35,13 @@ final class MechanismScene {
     /// The pin on k1 and the axles of k1 and k2: each mesh, its axis (by gear: the pin follows
     /// `LunarTable.pin`) and the depth of its middle.
     private let tableParts: [(on: String, mesh: MeshHandle, z: Float)]
-    private let shafts: [Part]
+    private let shafts: [(name: String, part: Part)]
     /// k2's bracket and its post, and e4's posts to e3: each mesh and the depth of its middle (step 8e).
     private let k2Bracket: MeshHandle, k2BracketZ: Float
     private let bracketPost: (mesh: MeshHandle, z: Float), e4Post: (mesh: MeshHandle, z: Float)
-    /// Each plate's parts and what they're made of: the back plate carries its engraved scales.
-    private let plates: [Plate: [(part: Part, material: Material, evidence: Evidence)]]
+    /// Each plate's parts, what they're made of and their names (`Connections`): the back plate
+    /// carries its engraved scales.
+    private let plates: [Plate: [(part: Part, material: Material, name: String)]]
     /// The back dials' pointers, each with its dial's name, and where its middle sits front to
     /// back; placed for each moment (`BackDialPointers`).
     private let pointers: BackDialPointers
@@ -79,7 +80,7 @@ final class MechanismScene {
         // is mounted on; k2's runs back from its middle to the back of its bracket
         // (`LunarTable.bracketSpan`).
         let axleRadius = 0.5  // chosen: not published (step 4b)
-        tableParts = try [("pin", depth("k1"), LunarTable.k2BackFace, LunarTable.pinRadius),
+        tableParts = try [("moon pin", depth("k1"), LunarTable.k2BackFace, LunarTable.pinRadius),
                           ("k1", BackLayout.middle(of: "e3"), depth("k1"), axleRadius),
                           ("k2", depth("k2"), LunarTable.bracketSpan.lowerBound, axleRadius)].map { on, front, back, radius in
             (on, try renderer.upload(ShaftShape.mesh(radius: radius, length: front - back)), Float((front + back) / 2))
@@ -99,10 +100,11 @@ final class MechanismScene {
         e4Post = try post(LunarTable.e4PostSpan)
         shafts = try BackLayout.axes.map { axis in
             let span = BackLayout.shaft(of: axis)
-            return Part(mesh: try renderer.upload(ShaftShape.mesh(radius: BackLayout.shaftRadius,
-                                                                  length: span.upperBound - span.lowerBound)),
-                        offset: SIMD3(Float(axis.position.x), Float(axis.position.y),
-                                      Float((span.lowerBound + span.upperBound) / 2)))
+            return (Connections.shaft(axis.name),
+                    Part(mesh: try renderer.upload(ShaftShape.mesh(radius: BackLayout.shaftRadius,
+                                                                   length: span.upperBound - span.lowerBound)),
+                         offset: SIMD3(Float(axis.position.x), Float(axis.position.y),
+                                       Float((span.lowerBound + span.upperBound) / 2))))
         }
         let backZ = Float(BackLayout.layerMiddles[BackLayout.plateLayer])
         let backPlate = Part(mesh: try renderer.upload(BackPlateShape.mesh()), offset: SIMD3(0, 0, backZ))
@@ -117,7 +119,7 @@ final class MechanismScene {
         let parapegmaPlates = try [FrontLayout.upperParapegmaPlate, FrontLayout.lowerParapegmaPlate].map { rect in
             (Part(mesh: try renderer.upload(PlateShape.mesh(minX: rect.minX, maxX: rect.maxX, minY: rect.minY,
                                                             maxY: rect.maxY, thickness: FrontLayout.plateThickness)),
-                  offset: SIMD3(0, 0, frontZ)), Material.bronze, Evidence.part(.parapegmaPlate))
+                  offset: SIMD3(0, 0, frontZ)), Material.bronze, "parapegma plate")
         }
         frontDial = try FrontDial(renderer: renderer)
         frontGears = try FrontGearTrains(renderer: renderer)
@@ -127,10 +129,10 @@ final class MechanismScene {
         let glyphMarks = Part(mesh: try renderer.upload(LetteringShape.mesh(EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark),
                                                                             depth: BackDialPointers.engravingDepth)),
                               offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
-        plates = [.back: [(backPlate, .bronze, Evidence.part(.backPlate)),
-                          (try scales(hypothetical: false), .engraving, Evidence.part(.backMarkings)),
-                          (try scales(hypothetical: true), .paleBronze, Evidence.part(.callippicScale)),
-                          (glyphMarks, .engraving, Evidence.part(.backMarkings))],
+        plates = [.back: [(backPlate, .bronze, "back plate"),
+                          (try scales(hypothetical: false), .engraving, "back dial scales"),
+                          (try scales(hypothetical: true), .paleBronze, "Callippic scale"),
+                          (glyphMarks, .engraving, "eclipse glyphs")],
                   .front: parapegmaPlates]
     }
 
@@ -146,7 +148,7 @@ final class MechanismScene {
             ScenePart(DrawItem(mesh: gear.part.mesh,
                                transform: Self.placed(gear.part.offset, turnedBy: BackGearAngles.angle(of: gear.label, at: moment)),
                                material: gear.isHypothetical ? .paleBronze : .bronze),
-                      Evidence.gear(gear.label))
+                      gear.label)
         }
         for gear in moonGears {
             let center = LunarTable.center(of: gear.label, at: moment)
@@ -154,25 +156,26 @@ final class MechanismScene {
                                             transform: Self.placed(SIMD3(Float(center.x), Float(center.y), gear.z),
                                                                    turnedBy: BackGearAngles.angle(of: gear.label, at: moment, options: options)),
                                             material: .bronze),
-                                   Evidence.gear(gear.label)))
+                                   gear.label))
         }
         for part in tableParts {
-            let center = part.on == "pin" ? LunarTable.pin(at: moment, options: options) : LunarTable.center(of: part.on, at: moment)
+            let pin = part.on == "moon pin"
+            let center = pin ? LunarTable.pin(at: moment, options: options) : LunarTable.center(of: part.on, at: moment)
             items.append(ScenePart(DrawItem(mesh: part.mesh, transform: Self.placed(SIMD3(Float(center.x), Float(center.y), part.z), turnedBy: 0),
-                                            material: .bronze), Evidence.part(.backArbor)))
+                                            material: .bronze), pin ? part.on : "\(part.on) axle"))
         }
         let e = BackLayout.axis("e").position
         items.append(ScenePart(DrawItem(mesh: k2Bracket, transform: Self.placed(SIMD3(Float(e.x), Float(e.y), k2BracketZ),
                                                                                turnedBy: LunarTable.tableAngle(at: moment)),
-                                        material: .paleBronze), Evidence.part(.lunarTableFixing)))
-        let fixings = [(LunarTable.onTable(LunarTable.fixingDistance, 0, at: moment), bracketPost)]
-            + LunarTable.e4PostDirections.map { (LunarTable.onTable(LunarTable.fixingDistance, $0, at: moment), e4Post) }
-        for (p, post) in fixings {
+                                        material: .paleBronze), "k2 bracket"))
+        let fixings = [(LunarTable.onTable(LunarTable.fixingDistance, 0, at: moment), bracketPost, "k2 bracket post")]
+            + LunarTable.e4PostDirections.map { (LunarTable.onTable(LunarTable.fixingDistance, $0, at: moment), e4Post, "e4 post") }
+        for (p, post, name) in fixings {
             items.append(ScenePart(DrawItem(mesh: post.mesh, transform: Self.placed(SIMD3(Float(p.x), Float(p.y), post.z), turnedBy: 0),
-                                            material: .paleBronze), Evidence.part(.lunarTableFixing)))
+                                            material: .paleBronze), name))
         }
-        items += shafts.map { ScenePart(DrawItem(mesh: $0.mesh, transform: Self.placed($0.offset, turnedBy: 0), material: .bronze),
-                                        Evidence.part(.backArbor)) }
+        items += shafts.map { ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: .bronze),
+                                        $0.name) }
         items += pointers.items(at: moment, options: options)
         items += frontDial.items(at: moment, options: options)
         items += frontGears.items(at: moment, options: options)
@@ -183,7 +186,7 @@ final class MechanismScene {
         for plate in Plate.allCases where shown.contains(plate) {
             items += plates[plate, default: []].map {
                 ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: $0.material),
-                          $0.evidence)
+                          $0.name)
             }
         }
         return items

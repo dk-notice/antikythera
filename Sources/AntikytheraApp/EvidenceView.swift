@@ -18,12 +18,17 @@ struct EvidenceView: Equatable {
     /// The draw items for these parts: the hypothetical ones dropped if hidden, each tinted if on.
     func items(_ parts: [ScenePart]) -> [DrawItem] {
         parts.compactMap { part in
-            if hidesHypothetical && part.evidence == .hypothetical { return nil }
+            guard shows(part) else { return nil }
             guard tint else { return part.item }
             var item = part.item
             item.material = Self.tinted(item.material, part.evidence)
             return item
         }
+    }
+
+    /// Whether the part is drawn: not if it is hypothetical and those are hidden.
+    func shows(_ part: ScenePart) -> Bool {
+        !(hidesHypothetical && part.evidence == .hypothetical)
     }
 
     /// The metal parts take their class's color, dark pointers its dark shade, so a pointer still

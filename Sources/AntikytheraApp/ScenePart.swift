@@ -1,14 +1,19 @@
 import Mechanism
 import Renderer
 
-/// A part as the scene draws it, with how well it is attested (`Evidence`), so the evidence view
-/// (`EvidenceView`) can tint it or leave it out.
+/// A part as the scene draws it, with its name in Mechanism's `Connections` (what drives it,
+/// what holds it) and how well it is attested (`Evidence`, from the same entry), so the evidence
+/// view (`EvidenceView`) can tint it or leave it out.
 struct ScenePart {
     var item: DrawItem
+    let name: String
     let evidence: Evidence
 
-    init(_ item: DrawItem, _ evidence: Evidence) {
+    /// A name missing from `Connections` is drawn as hypothetical, the most cautious class, and
+    /// fails `ConnectionAuditTests`.
+    init(_ item: DrawItem, _ name: String) {
         self.item = item
-        self.evidence = evidence
+        self.name = name
+        self.evidence = Connections.evidence(of: name) ?? .hypothetical
     }
 }

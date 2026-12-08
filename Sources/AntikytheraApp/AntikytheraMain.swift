@@ -1,7 +1,8 @@
 import Foundation
+import Mechanism
 import Renderer
 
-/// Entry point: `--render`, `--video`, `--readout`, `--glyphs`, `--layout` and `--version` run without a window and exit; anything else opens
+/// Entry point: `--render`, `--video`, `--readout`, `--glyphs`, `--layout`, `--connections` and `--version` run without a window and exit; anything else opens
 /// the window (`LaunchOptions` lists the options).
 @main
 enum AntikytheraMain {
@@ -22,6 +23,8 @@ enum AntikytheraMain {
             print(Readout.glyphs(at: options.moment))
         case .version:
             print(AboutPanel.text)
+        case .connections:
+            exit(MainActor.assumeIsolated { ConnectionAudit.print(options.reconstruction(at: Epoch.moment)) })
         case .layout(let path, let face):
             let url = URL(fileURLWithPath: path)
             do {

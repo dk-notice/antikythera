@@ -47,13 +47,13 @@ struct CrankParts {
         let gripOut = -(Crank.knobThickness / 2 + Crank.gripHeight / 2)
         return [
             ScenePart(DrawItem(mesh: a1, transform: Self.placement(out: Crank.a1Center.out, at: moment), material: .bronze),
-                      Evidence.gear("a1")),
+                      "a1"),
             ScenePart(DrawItem(mesh: axle, transform: Self.placement(out: (span.lowerBound + span.upperBound) / 2, at: moment),
-                               material: .bronze), Evidence.part(.crankAxle)),
+                               material: .bronze), "crank axle"),
             ScenePart(DrawItem(mesh: knob, transform: Self.placement(out: knobMiddle, at: moment), material: .paleBronze),
-                      Evidence.part(.crankKnob)),
+                      "crank knob"),
             ScenePart(DrawItem(mesh: grip, transform: Self.placement(out: knobMiddle, along: gripOut, at: moment), material: .paleBronze),
-                      Evidence.part(.crankKnob)),
+                      "crank knob"),
         ]
     }
 }
