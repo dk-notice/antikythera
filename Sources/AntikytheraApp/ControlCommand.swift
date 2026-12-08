@@ -192,6 +192,9 @@ extension ControlCommand {
     /// shown, short of the 128-bit arithmetic's limits.
     static let maximumTurns = Fraction(100_000)
 
+    /// The most turns a movie's camera makes round the mechanism, either way: more is a blur.
+    static let maximumOrbit = Fraction(100)
+
     /// A number written exactly: a whole number, a decimal (`0.25`) or a fraction (`1/24`),
     /// optionally negative, at most 12 digits a part; nil for anything else.
     static func exactNumber(_ text: String) -> Fraction? {

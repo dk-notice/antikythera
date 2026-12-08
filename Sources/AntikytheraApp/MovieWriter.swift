@@ -1,0 +1,199 @@
+import AVFoundation
+import CoreVideo
+import Foundation
+import Renderer
+
+/// Writes a `Movie`'s frames as they are drawn: into a movie file with AVFoundation's hardware
+/// encoders, or as PNG files in a folder. Adapted from Foldscape's `MovieWriter`, which encodes
+/// PNG frames saved first because its ray-traced frames take seconds each; ours take
+/// milliseconds, so each goes straight to the encoder.
+///
+/// **Color:** the frames are 8-bit sRGB. The movie is tagged Rec.709 primaries (the same red,
+/// green and blue as sRGB) and matrix, with the **sRGB transfer curve** rather than Rec.709's:
+/// tagged with Rec.709's curve, QuickTime shows mid-tones lighter than the frames (Foldscape
+/// measured this, its step 14b).
+@MainActor
+final class MovieWriter {
+    private let movie: Movie
+    private let url: URL
+    private let writer: AVAssetWriter?
+    private let input: AVAssetWriterInput?
+    /// macOS 27's way to feed the encoder: `append` waits until it is ready.
+    private let receiver: AVAssetWriterInput.PixelBufferReceiver?
+    /// PNG frames written so far, removed if the sequence fails.
+    private var written: [URL] = []
+    /// Whether this writer made the PNG folder, so a failure removes it too.
+    private var madeFolder = false
+
+    /// Opens the output. Replaces a movie file already at the path; a PNG folder is created if
+    /// needed, and frames already in it with the same names are replaced.
+    init(_ movie: Movie) throws {
+        self.movie = movie
+        url = URL(fileURLWithPath: movie.path)
+        guard let codec = Self.codec(movie.format) else {
+            writer = nil; input = nil; receiver = nil
+            var isFolder: ObjCBool = false
+            if FileManager.default.fileExists(atPath: url.path, isDirectory: &isFolder) {
+                guard isFolder.boolValue else { throw CommandError("\(url.path) is a file, not a folder") }
+            } else {
+                try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false)
+                madeFolder = true
+            }
+            return
+        }
+        try? FileManager.default.removeItem(at: url)
+        let writer = try AVAssetWriter(outputURL: url, fileType: url.pathExtension.lowercased() == "mp4" ? .mp4 : .mov)
+        let settings = Self.outputSettings(codec, movie)
+        // Settings the encoder can't take (a size past the hardware's limit) make
+        // AVAssetWriterInput raise an Objective-C exception, which would crash the app.
+        guard writer.canApply(outputSettings: settings, forMediaType: .video) else {
+            throw CommandError("\(movie.width)x\(movie.height) is too big for \(movie.format.label)")
+        }
+        let input = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
+        guard writer.canAdd(input) else { throw CommandError("the movie couldn't be written (unsupported settings)") }
+        let receiver = writer.inputPixelBufferReceiver(for: input, pixelBufferAttributes: CVPixelBufferCreationAttributes(
+            pixelFormatType: CVPixelFormatType(rawValue: kCVPixelFormatType_32BGRA),
+            size: CVImageSize(width: movie.width, height: movie.height)))
+        do {
+            try writer.start()
+        } catch {
+            throw CommandError("the movie couldn't be started (\(error.localizedDescription))")
+        }
+        writer.startSession(atSourceTime: .zero)
+        self.writer = writer
+        self.input = input
+        self.receiver = receiver
+    }
+
+    /// Adds frame `index`, shown from `index ÷ frame rate` seconds.
+    func append(_ image: OffscreenImage, index: Int) async throws {
+        guard let receiver else {
+            let frame = url.appendingPathComponent(Self.pngName(index))
+            try image.writePNG(to: frame)
+            written.append(frame)
+            return
+        }
+        let buffer = try pixelBuffer(image, pool: receiver.pixelBufferPool)
+        try await receiver.append(buffer, with: CMTime(value: Int64(index), timescale: CMTimeScale(movie.framesPerSecond)))
+    }
+
+    /// Ends the movie at frames ÷ rate, so the last frame lasts a whole frame, and checks it
+    /// reads back whole.
+    func finish() async throws {
+        guard let writer, let receiver else { return }
+        receiver.finish()
+        writer.endSession(atSourceTime: CMTime(value: Int64(movie.frameCount), timescale: CMTimeScale(movie.framesPerSecond)))
+        await writer.finishWriting()
+        guard writer.status == .completed else {
+            throw CommandError("the movie didn't finish (\(writer.error?.localizedDescription ?? "unknown"))")
+        }
+        try await Self.check(url, frames: movie.frameCount)
+    }
+
+    /// Removes what was written: the half-made movie, or the PNG frames (and their folder if this
+    /// writer made it).
+    func discard() {
+        if let writer {
+            if writer.status == .writing { writer.cancelWriting() }
+            try? FileManager.default.removeItem(at: url)
+        } else {
+            for frame in written { try? FileManager.default.removeItem(at: frame) }
+            if madeFolder { try? FileManager.default.removeItem(at: url) }
+        }
+    }
+
+    /// `frame-00001.png` for frame 0: numbered from 1, as editors expect.
+    static func pngName(_ index: Int) -> String {
+        "frame-" + String(format: "%05d", index + 1) + ".png"
+    }
+
+    private static func codec(_ format: Movie.Format) -> AVVideoCodecType? {
+        switch format {
+        case .h264: .h264
+        case .hevc: .hevc
+        case .prores: .proRes422
+        case .png: nil
+        }
+    }
+
+    /// The color tags every movie carries (see the type's comment).
+    private static let colorProperties: [String: Any] = [
+        AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2,
+        AVVideoTransferFunctionKey: AVVideoTransferFunction_IEC_sRGB,
+        AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2,
+    ]
+
+    /// Constant quality for H.264 and HEVC, so the file's size follows the picture: Foldscape's
+    /// values (0.85 and 0.75), measured there to leave an invisible error of about 1.7/255.
+    private static func outputSettings(_ codec: AVVideoCodecType, _ movie: Movie) -> [String: Any] {
+        var settings: [String: Any] = [
+            AVVideoCodecKey: codec,
+            AVVideoWidthKey: movie.width,
+            AVVideoHeightKey: movie.height,
+            AVVideoColorPropertiesKey: colorProperties,
+        ]
+        switch codec {
+        case .h264:
+            settings[AVVideoCompressionPropertiesKey] = [
+                AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel,
+                AVVideoQualityKey: 0.85,
+                AVVideoExpectedSourceFrameRateKey: movie.framesPerSecond,
+            ] as [String: Any]
+        case .hevc:
+            settings[AVVideoCompressionPropertiesKey] = [
+                AVVideoQualityKey: 0.75,
+                AVVideoExpectedSourceFrameRateKey: movie.framesPerSecond,
+            ] as [String: Any]
+        default:
+            break
+        }
+        return settings
+    }
+
+    /// One frame copied into a pixel buffer tagged like the movie, so the encoder's RGB → YCbCr
+    /// step uses the Rec.709 matrix and no curve conversion. The frame's bytes are already BGRA.
+    private func pixelBuffer(_ image: OffscreenImage, pool: CVMutablePixelBuffer.Pool?) throws -> CVReadOnlyPixelBuffer {
+        guard let pool else { throw CommandError("the movie couldn't be written (no pixel buffer)") }
+        let made = try pool.makeMutablePixelBuffer()
+        try made.withUnsafeBuffer { buffer in try Self.copy(image, into: buffer) }
+        return CVReadOnlyPixelBuffer(made)
+    }
+
+    private static func copy(_ image: OffscreenImage, into buffer: CVPixelBuffer) throws {
+        CVBufferSetAttachment(buffer, kCVImageBufferColorPrimariesKey, kCVImageBufferColorPrimaries_ITU_R_709_2, .shouldPropagate)
+        CVBufferSetAttachment(buffer, kCVImageBufferTransferFunctionKey, kCVImageBufferTransferFunction_sRGB, .shouldPropagate)
+        CVBufferSetAttachment(buffer, kCVImageBufferYCbCrMatrixKey, kCVImageBufferYCbCrMatrix_ITU_R_709_2, .shouldPropagate)
+        CVPixelBufferLockBaseAddress(buffer, [])
+        defer { CVPixelBufferUnlockBaseAddress(buffer, []) }
+        guard let base = CVPixelBufferGetBaseAddress(buffer) else {
+            throw CommandError("the movie couldn't be written (no pixel buffer)")
+        }
+        let rowBytes = CVPixelBufferGetBytesPerRow(buffer)
+        let imageRow = image.width * 4
+        image.bgraBytes.withUnsafeBytes { source in
+            for row in 0..<image.height {
+                (base + row * rowBytes).copyMemory(from: source.baseAddress! + row * imageRow, byteCount: imageRow)
+            }
+        }
+    }
+
+    /// Opens a finished movie and checks it holds `frames` video frames: read back to the end, so
+    /// a cut-off file fails (Foldscape's check).
+    nonisolated static func check(_ url: URL, frames: Int) async throws {
+        let asset = AVURLAsset(url: url)
+        guard let track = try await asset.loadTracks(withMediaType: .video).first else {
+            throw CommandError("the finished movie has no video track")
+        }
+        let reader = try AVAssetReader(asset: asset)
+        let output = AVAssetReaderTrackOutput(track: track, outputSettings: nil)
+        let provider = reader.outputProvider(for: output)
+        try reader.start()
+        var count = 0
+        while let sample = try await provider.next() {
+            count += sample.withUnsafeSampleBuffer { CMSampleBufferGetNumSamples($0) }
+        }
+        guard count == frames else {
+            throw CommandError("the finished movie holds \(count) of \(frames) frames")
+        }
+    }
+}

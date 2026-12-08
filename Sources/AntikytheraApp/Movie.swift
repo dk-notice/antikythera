@@ -1,0 +1,150 @@
+import Foundation
+import Mechanism
+import Renderer
+
+/// A movie of a date range: what `--video`, the `video` command and File → Export Video make
+/// (step 9a). Each frame's moment is worked out exactly from the start and end dates, never added
+/// up frame by frame, so the movie keeps step with the gearing over any range (CLAUDE.md, "Exact
+/// arithmetic").
+///
+/// Frame 0 shows `from` and the last frame `to`, so the movie's dates are exactly the ones asked
+/// for. With `orbit`, the camera turns that many times round the vertical over the movie, frame
+/// `i` at `i ÷ frames` of the way, so a whole number of turns loops without a repeated frame.
+struct Movie: Equatable {
+    enum Format: String, CaseIterable {
+        /// 8-bit H.264: plays anywhere.
+        case h264
+        /// 8-bit HEVC: about half H.264's size for the same look.
+        case hevc
+        /// ProRes 422: for editing.
+        case prores
+        /// One PNG a frame in a folder, `frame-00001.png` on.
+        case png
+
+        var label: String {
+            switch self {
+            case .h264: "H.264"
+            case .hevc: "HEVC"
+            case .prores: "ProRes 422"
+            case .png: "PNG frames"
+            }
+        }
+
+        /// The file names each format may be written to; the PNG sequence's is a folder.
+        var allowedExtensions: [String] {
+            switch self {
+            case .h264, .hevc: ["mp4", "mov"]
+            case .prores: ["mov"]
+            case .png: [""]
+            }
+        }
+    }
+
+    /// The movie file, or the PNG sequence's folder.
+    var path: String
+    var from: Moment
+    var to: Moment
+    /// Seconds of movie.
+    var duration: Fraction
+    var framesPerSecond = 30
+    var width = 1920
+    var height = 1080
+    var format = Format.h264
+    /// The camera at the first frame.
+    var camera = OrbitCamera(.front)
+    /// Turns round the vertical over the movie; 0 keeps the camera still.
+    var orbit = Fraction(0)
+    /// The date drawn in the bottom left corner (`DateCaption`).
+    var caption = true
+
+    /// Defaults the command line, the command and the dialog share.
+    static let defaultDuration = Fraction(10)
+    static let defaultSize = (width: 1920, height: 1080)
+    static let framesPerSecondRange = 1...120
+    /// About an hour at 30 frames a second: far beyond any use, short of filling a disk by a typo.
+    static let maximumFrames = 108_000
+    /// Hardware encoders stop at 8K; PNG frames could go further but needn't.
+    static let maximumSide = 8192
+
+    /// Whole frames: the duration times the frame rate, rounded to the nearest.
+    var frameCount: Int {
+        Int((duration * Fraction(framesPerSecond) + Fraction(1, 2)).floor)
+    }
+
+    /// The moment of frame `index`: `from`, plus the range's `index ÷ (frames − 1)`.
+    func moment(ofFrame index: Int) -> Moment {
+        let last = frameCount - 1
+        return from.adding(days: (to.julianDay - from.julianDay) * Fraction(Int128(index), Int128(last)))
+    }
+
+    /// The camera at frame `index`.
+    func camera(ofFrame index: Int) -> OrbitCamera {
+        guard orbit != Fraction(0) else { return camera }
+        let turns = orbit.doubleValue * Double(index) / Double(frameCount)
+        return OrbitCamera(yaw: camera.yaw + 2 * .pi * turns, pitch: camera.pitch, distance: camera.distance).limited
+    }
+
+    /// Why this movie can't be made, or nil.
+    var problem: CommandError? {
+        if to == from { return CommandError("the movie's start and end dates are the same") }
+        if from < Viewer.earliest || to < Viewer.earliest {
+            return CommandError("before \(CalendarDate(Viewer.earliest)), the earliest date shown")
+        }
+        if !Self.framesPerSecondRange.contains(framesPerSecond) {
+            return CommandError("frames a second must be 1 to 120")
+        }
+        if frameCount < 2 { return CommandError("the movie needs at least two frames: make it longer") }
+        if frameCount > Self.maximumFrames {
+            return CommandError("the movie would have \(frameCount) frames; at most \(Self.maximumFrames)")
+        }
+        if !(1...Self.maximumSide).contains(width) || !(1...Self.maximumSide).contains(height) {
+            return CommandError("the size must be 1 to \(Self.maximumSide) pixels each way")
+        }
+        // H.264 and HEVC store color at half resolution, two pixels by two.
+        if format != .png && (width % 2 != 0 || height % 2 != 0) {
+            return CommandError("\(format.label) needs an even width and height")
+        }
+        let ext = URL(fileURLWithPath: path).pathExtension.lowercased()
+        if !format.allowedExtensions.contains(ext) {
+            return CommandError(format == .png
+                ? "PNG frames go in a folder: give a name without an extension"
+                : "\(format.label) is written to a \(format.allowedExtensions.map { "." + $0 }.joined(separator: " or ")) file")
+        }
+        return nil
+    }
+
+    /// One line for replies and the dialog: "300 frames (10 s at 30 a second), 1920x1080 H.264".
+    var summary: String {
+        "\(frameCount) frames (\(duration.doubleValue.formatted()) s at \(framesPerSecond) a second), \(width)x\(height) \(format.label)"
+    }
+}
+
+extension Movie {
+    /// Draws every frame and writes the movie, reporting each frame done to `progress`.
+    /// Cancelling the task stops it, and on any failure what was written is removed: a movie is
+    /// either whole or absent. On the main actor, as the scene is; each frame takes milliseconds,
+    /// and the loop yields between frames so a window stays responsive.
+    @MainActor
+    func write(scene: MechanismScene, renderer: FrameRenderer, plates: Set<Plate>, options: ReconstructionOptions,
+               progress: (Int) -> Void = { _ in }) async throws {
+        if let problem { throw problem }
+        let output = try MovieWriter(self)
+        do {
+            for index in 0..<frameCount {
+                try Task.checkCancellation()
+                let moment = moment(ofFrame: index)
+                var image = try renderer.renderOffscreen(
+                    scene.scene(at: moment, camera: camera(ofFrame: index).camera, plates: plates, options: options),
+                    width: width, height: height)
+                if caption { image = DateCaption.drawn(on: image, at: moment) }
+                try await output.append(image, index: index)
+                progress(index + 1)
+                await Task.yield()
+            }
+            try await output.finish()
+        } catch {
+            output.discard()
+            throw error
+        }
+    }
+}

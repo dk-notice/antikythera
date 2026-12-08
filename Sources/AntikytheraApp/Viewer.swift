@@ -42,7 +42,7 @@ final class Viewer {
 
     /// The earliest moment shown: the start of the first day `CalendarDate` can name, 1 January
     /// 4713 BC. A run backwards stops there.
-    static let earliest = CalendarDate(year: -4712, month: 1, day: 1)!.moment
+    nonisolated static let earliest = CalendarDate(year: -4712, month: 1, day: 1)!.moment
 
     /// While running, brings the moment up to where the run has got to: the window calls this
     /// before each frame, and `perform` before each command.
