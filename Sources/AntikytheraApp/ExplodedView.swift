@@ -134,7 +134,7 @@ struct ExplodedView: Equatable {
 
     /// The map from assembled depth to exploded depth, from the layers' spans.
     struct Depths {
-        /// Each layer's span and how far it moves, front to back order by depth.
+        /// Each layer's span and how far it moves, from the back (lowest z) to the front.
         let layers: [(span: ClosedRange<Double>, shift: Double)]
 
         /// Depths closer than this (millimeters) touch: rounding to single precision moves a face

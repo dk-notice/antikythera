@@ -46,7 +46,8 @@ versions
   `--connections` lists what drives and what holds every part, and what isn't joined up yet
   ([connection audit](docs/features/connections.md)). One output's train, from the crank to its
   pointer or ring, can be shown alone, or printed with each gear's teeth and turns
-  ([one train at a time](docs/features/one-train.md)).
+  ([one train at a time](docs/features/one-train.md)). The layers can be pulled apart along the
+  main axis to see each part at its own depth ([exploded view](docs/features/exploded-view.md)).
 - **The readings as text** (from the command line, `--readout` and `--glyphs`): every dial read by
   name, the Sun, Moon and planets' longitudes, the Moon's phase, and the eclipse each glyph
   predicts.
@@ -81,7 +82,7 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
 - **View:** View → Plates shows or hides the front and back plates, the Circular Plate and the
   front's ring display; View → Tint by Evidence colors each part bronze (survives), blue
   (reconstructed) or pale (hypothetical); View → Hide Hypothetical Parts leaves only what the
-  evidence supports; View → Show Train shows one output's train alone, from the crank; View → Hide Control Bar (⌥⌘B) clears the view.
+  evidence supports; View → Show Train shows one output's train alone, from the crank; View → Exploded View (⌥⌘X) pulls the layers apart; View → Hide Control Bar (⌥⌘B) clears the view.
 - **Movies:** File → Export Video (⌘E) makes a movie of a date range ([Video](docs/features/video.md)).
 
 Dates are UT, on the Julian calendar before 15 October 1582; years are astronomical (205 BC is
@@ -114,7 +115,7 @@ scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from 
 
 The settings for the readout, pictures and movies are `--calendar-ring`, `--leap-step`,
 `--pointer-reset`, `--moon-phase`, `--planet-calibration`, `--dragon-hand` and `--anchor`;
-pictures and movies also take `--plates`, `--train`, `--evidence` and `--hypothetical`. Options given at launch count for that launch only;
+pictures and movies also take `--plates`, `--train`, `--explode`, `--evidence` and `--hypothetical`. Options given at launch count for that launch only;
 `--defaults` opens the window with the defaults and keeps nothing
 ([commands](docs/features/window-and-commands.md)).
 
