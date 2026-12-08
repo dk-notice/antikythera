@@ -15,6 +15,8 @@ shaft b                   reconstructed  turns with b1                       not
 …
 
 Known gaps, by the step that adds what is missing:
+  step 16: Spoke A's countersink and the arbor's rivet: mercury arbor
+  step 16: the bracket on Spoke C that holds Venus's long arbor [F2021-SI §5.4]: venus arbor
   step 16: q1's axle along the Moon pointer, out to the phase sphere [W2006; F2021-SI §6.2.4]: q1, phase sphere
   step 22: the frame that holds the plates and the arbors' bearings (F2021-SI Fig. S16): shaft b, shaft n, …, back plate, fixed tube, dial plate, parapegma plate
   step 23: the crank axle's bearing in the case: crank axle
@@ -76,8 +78,10 @@ options (the lunar-day pointer by default).
 
 ## How it was checked
 
-`ConnectionAuditTests`, each run with the default options, without the Dragon Hand, with the 354
-ring and with Carman & Di Cocco's phase gearing, at the epoch and at 101 BC March 1:
+`ConnectionAuditTests`, with four sets of options: the defaults, without the Dragon Hand, with the
+354 ring, and with Carman & Di Cocco's phase gearing. The scene tests draw each at the epoch and
+at 101 BC March 1; the chain tests read only the table; the hiding test draws the epoch; the
+printout test runs `--dragon-hand off`:
 
 - `everyDrawnPartHasAnEntry` and `everyEntryIsDrawnWithSomeOptions`: the table and the scene agree
   both ways, and no name is listed twice.
