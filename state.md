@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-07 (step 9a done: video; step 9b, the batch-end checks and v1.0, is next)
+Updated: 2026-12-07 (step 9b done: batch-end checks, Part 1 tagged v1.0; Part 2's first batch to choose)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,75 +21,15 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–9a are done
-  (step 8 was split into 8a–8e, step 9 into 9a and 9b, owner, 2026-12-07); step 9b (the
-  batch-end checks in `docs/howto.md`, what they find dealt with, then the `v1.0` tag) is next:
-  start it with `/next-step`.
-- What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
-  round on e3 with the pin in k2's slot; the back plate with its spirals, scales, small dials,
-  glyphs and five pointers; the front dial ([front-dial.md](docs/features/front-dial.md)): the
-  zodiac and calendar ring engraved in Greek, the ring in its sink with its peg in one of 365
-  holes, the Date ring and pointer, the true Sun's ring, pointer and golden sphere, the Moon
-  pointer and phase sphere; the five planets' rings with their stones, and with `--dragon-hand on`
-  the Dragon Hand and the eclipse-limit triangles ([planets.md](docs/features/planets.md)); each ring a
-  disc on its own output tube, the true Sun's pointer on a post on its ring (step 8e); as a switch, Budiselic et al.'s 354-day lunar ring with its
-  hypothetical lunar-day pointer ([lunar-ring.md](docs/features/lunar-ring.md)); on b1's front the
-  pillars, the Strap and the gearing between them: the mean Sun's bar, the Dragon Hand's train,
-  Mercury's and Venus's trains with pins and followers, b0 and the crown gear q1 at the Moon
-  pointer ([front-gearing.md](docs/features/front-gearing.md)); the Circular Plate with the fixed 56
-  on its sub-plate (held by a bar riveted to the Front Plate), the true Sun's 52 and 56, pin and follower, Mars's, Jupiter's and Saturn's
-  trains (the shared 64, pin gears, slot gears, output gears on stepped studs), and the nested
-  output tubes to the rings ([circular-plate.md](docs/features/circular-plate.md)); the front, back and Circular Plates
-  shown by default, and the ring display, an entry of the same setting (`--plates`, `plates`,
-  View → Plates). k2's bracket and the posts holding e4 to e3 on the back. Movies of any date
-  range ([video.md](docs/features/video.md)): `--video`, File → Export Video, the `video` command. Every fixing step 8e
-  added is our interpretation, always drawn, pale.
-  In a window, from `--render` and over the control channel. The window's control bar
-  ([window-and-commands.md](docs/features/window-and-commands.md)): Front/Back/Side, a day, month or
-  year either way, a typed date (`205 BC May 12 13:21` too), Now, running forwards or backwards
-  from an hour to a year a second; keys ←/→, ⇧←/⇧→, space; commands `step`, `now`, `run`,
-  `stop`, `--run`. The crank ([crank.md](docs/features/crank.md)): a1 meshing with b1 at 3
-  o'clock, its axle and a hypothetical knob, turned by the bar's knob or `crank <turns>`; the Side
-  view (`view side`). Re-anchor ([re-anchor.md](docs/features/re-anchor.md)): time faithful or
-  re-anchored to a chosen date (`--anchor`, `anchor`, the Settings panel's Time group), the dials
-  set up again as in 205 BC, the sky from the `ModernSky` module. The bar's Settings button (⌥⌘I, `--settings`) opens a side panel with every
-  reconstruction option and the plates, each control a command (same page). In `--readout`: the crank's turns, every back
-  dial, the Moon's train, the glyphs, the Moon's longitude and phase, the mean and true Sun, the Egyptian date,
-  the lunar ring's reading, the five planets' longitudes and synodic angles, the Dragon Hand
-  ([planets.md](docs/features/planets.md)). Settings: `--pointer-reset`, `--leap-step`,
-  `--moon-phase`, `--calendar-ring`, `--planet-calibration`, `--dragon-hand` (window, `--render`,
-  `--readout`).
-  The Sun and Moon tested two-sided against JPL Horizons (`SkyTests`), the planets too
-  (`PlanetSkyTests`); every glyph with its dates
-  (`--glyphs`); both faces' layouts as SVG (`--layout`). Lepine (`dk-notice/lepine`, beside this
-  project) is still the source for anything more of its renderer (ray tracing in Part 2);
-  Foldscape (`dk-notice/foldscape`) was the model for video export (step 9a).
-- The reconstruction options value (`ReconstructionOptions`, passed into Mechanism with the moment;
-  the window holds it in `Viewer.options`) has the pointer reset, the leap step (which also sets
-  the lunar ring by hand), the Moon phase gearing, the calendar ring, the planet calibration,
-  the Dragon Hand and the time (faithful or re-anchored, `Reanchor`).
-- Every paper the plan uses is in `reference/papers/` (`ASSETS.md`), except CDC2016 (open access,
-  read online) and two books, the Almagest and Meeus's *Astronomical Algorithms* [M1998]; none is
-  still wanted.
-  The brief in `docs/research.md` was written before the papers were in hand: check each number
-  against its paper when it is first used. F2008-SI's PDF has no text layer (`pdftotext` gives
-  nothing): read its pages as images. IAM2016 §1.5 ("The Dimensions of the Antikythera
-  Mechanism") holds most measured distances of both faces; FJ2012 §2.6–2.7 and §4.2 the
-  measurements of b1's spokes and pillars.
-
-### Part 1 is done when (owner, 2026-12-06)
-
-- For any date from 500 BC to AD 2100, every gear and pointer, front and back, sits where the 2021
-  model puts it, computed from the date through exact ratios.
-- Back: Metonic (with month names), Callippic, Olympiad, Saros with generated eclipse glyphs, and
-  Exeligmos dials. Front: zodiac, calendar ring, date pointer, Sun, Moon with its phase, the five
-  planets, and the optional Dragon Hand.
-- The tests pass: ratio facts, cycle closure, Sun, Moon and planets against JPL Horizons within
-  their sourced error bands (two-sided), eclipse glyphs against the surviving ones and NASA's
-  canon.
-- A plain studio-lit bronze look; front and back views; orbit and zoom; pick a date or crank it.
-- Every action also from the command line (`--readout`, `--render`) and the control channel.
-- A video of any date range, rendered from the command line or the window.
+- Part 1 (steps 1–9, `docs/plan.md`) is done and tagged `v1.0` (step 9b, 2026-12-07): the whole
+  mechanism, front and back, driven by the date, in a plain look. What exists: the plan's table
+  of finished steps and the feature pages ([docs/features/README.md](docs/features/README.md));
+  what Part 1 had to meet: `docs/plan.md`, Part 1.
+- Next: choose Part 2's first batch with the owner from `docs/ideas.md` and write it into
+  `docs/plan.md` (Part 2's "How it works"), then start its first step with `/next-step`.
+- Lepine (`dk-notice/lepine`, beside this project) is still the source for anything more of its
+  renderer (ray tracing in Part 2); Foldscape (`dk-notice/foldscape`) was the model for video.
+- Reading the papers: `ASSETS.md`, "Reading the papers".
 
 ## Decisions that steer future work
 
@@ -129,94 +69,16 @@ Only what a step in any area must respect, one line each, with who decided and w
   - Arbor and dial positions: measured where the evidence is clear, chosen where not, each marked
     (step 3).
   - Plates: each can be shown or hidden, to see the gearing.
-- Agreed with the step-1 proposal (owner, 2026-12-06): calendar conversion lives in step 1;
-  only Lepine's plain studio-lit drawing is adapted (ray tracing, ambient occlusion and depth of
-  field wait for Part 2); no keyboard date controls before step 8.
-- Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
-  FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
-  b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
-- Agreed with the step-9a proposal (owner, 2026-12-07): step 9 split into 9a (video) and 9b
-  (batch-end checks, `v1.0`); four 8-bit formats (H.264, HEVC, ProRes 422, PNG frames), frames
-  encoded directly, no PNG frames in between; the date caption on by default
-  ([video.md](docs/features/video.md), Decisions).
-- Agreed with the step-8e proposal (owner, 2026-12-07): every fixing always drawn, in the
-  hypothetical color and described as our interpretation of F2021, not a switch; `display` a
-  fourth entry in the plates setting; rivet heads now, holes in Part 2; the Main Plate and frame
-  parked for Part 2 with the case (`docs/ideas.md`). Front reference pictures re-approved.
-- Agreed with the step-8d proposal (owner, 2026-12-07): re-anchoring repeats the 205 BC setup on
-  the chosen date (the Sun, Moon, nodes and back dials by mean motion, the planets by their places
-  that day), not exact positions everywhere; the modern formulas in a new module, `ModernSky`,
-  that Mechanism may not import. Chosen in the step: the Date pointer and ring by whole holes, k1
-  by whole teeth, the panel anchoring to the date shown (no date field of its own)
-  ([re-anchor.md](docs/features/re-anchor.md), Decisions).
-- Agreed with the step-8c proposal (owner, 2026-12-07): the crank turned by a knob on the
-  control bar; a knob, not a crank handle, on the axle (J2017: cranks unknown in Greco-Roman
-  machines); a Side view; one read-only screenshot of the bar
-  ([crank.md](docs/features/crank.md), Decisions).
-- Agreed with the step-8b proposal (owner, 2026-12-07): the Settings panel a side panel in the
-  window, not a separate Settings window; the plates in it too; settings not saved between
-  launches (parked in `docs/ideas.md`).
-- Agreed with the step-8a proposal (owner, 2026-12-07): step 8 split into 8a (date and running),
-  8b (Settings panel), 8c (the crank) and 8d (Re-anchor, its proposal first settling where "right"
-  comes from); one read-only screenshot to check the bar (a second was taken after a fix).
-- Agreed with the step-7e proposal (owner, 2026-12-07): the superior planets' gearing as planned,
-  the slot gears on b1's spokes. Chosen in the step, not by the owner: modules 0.38–0.50 (the
-  proposal said 0.5, which doesn't fit) and the one layer order of fourteen that fits
-  ([circular-plate.md](docs/features/circular-plate.md), Decisions).
-- Agreed with the step-7d proposal (owner, 2026-12-07): step 7d split into 7d (the Circular Plate,
-  the true Sun, the tubes) and 7e (Mars, Jupiter, Saturn); the gears' places measured on F2021
-  Fig. 6a; the Circular Plate a plate in the plates setting, shown by default; four reference
-  pictures re-approved.
-- Agreed with the step-7c proposal (owner, 2026-12-07): step 7c split into 7c (b1 to the Strap)
-  and 7d (the Circular Plate); only the 2021 phase gears (b0, q1) drawn, hidden with Carman & Di
-  Cocco's setting; the lunar-day pointer's train not drawn, since it can't share b1 with the 2021
-  gearing and has drawn little interest beyond the 354-hole count.
-- Agreed with the step-7b proposal (owner, 2026-12-07): the front pointers raised a stone's height
-  to clear the stones, the front reference pictures re-approved; the planet rings' synodic marks
-  and index letters planned for Part 2's inscriptions batch, with the Parapegma letters and the
-  Age of the Moon scale.
-- Agreed with the step-7 proposal (owner, 2026-12-07): step 7 split into 7a, 7b and 7c; Mercury
-  keeps 1513 in 480 (V2026-FCI's 145 in 46 is a reconstruction of lost text); b1's rim stays at
-  56.0 mm [FJ2012 §2.6]; q1 and b0 drawn in 7c; the eclipse-limit triangles promoted into 7b.
-- Agreed with the step-6c proposal (owner, 2026-12-06): a lunar month begins at the mechanism's
-  mean new moon and takes the name of the civil month it begins in; no one-hole step every 76
-  years, since b1's 365¼-day turn already gives Callippus's month
-  ([lunar-ring.md](docs/features/lunar-ring.md), Decisions).
-- Agreed with the step-6b proposal (owner, 2026-12-06): the 354-hole switch split into step 6c
-  (Budiselic et al.'s lunar ring with its own pointer); the sign and month names engraved now;
-  the front plate shown by default.
-- Agreed with the step-6 proposal (owner, 2026-12-06): step 6 split into 6a (numbers) and 6b (the
-  front drawn); the true Sun's pin offset from Hipparchos' solar theory (1/24, apogee 65.5°
-  [Almagest III.4]), labelled hypothetical; the 354-hole question raised in 6b's proposal.
-- Agreed with the step-5c proposal (owner, 2026-12-06): glyphs marked as their Greek letters;
-  the moment of the last reset kept in the options value; a pointer stopped by the manual reset
-  stops while the rest of the gearing runs on.
-- Agreed with the step-5b proposal (owner, 2026-12-06): 5b split into 5b (the dials drawn) and
-  5c (glyph marks, the manual reset); the back plate shown by default once it carries the dials.
-- Agreed with the step-5 proposal (owner, 2026-12-06): step 5 split into 5a (eclipse glyphs) and
-  5b (the dials drawn); "51 surviving glyphs" corrected to 51 generated, with the surviving ones
-  among them.
-- Agreed with the step-4b proposal (owner, 2026-12-06): k2's axis straight out from k1's, k1
-  26.0 mm from e, since 1.1 mm from k1 and 27.15 mm from e can't both hold.
-- Agreed with the step-4 proposal (owner, 2026-12-06): step 4 split into 4a (fixed gears, plates)
-  and 4b (pin-and-slot); each gear, not each arbor, gets its own starting angle so the teeth mesh
-  and the pointers' starts stay; plates hidden by default until steps 5 and 6 put dials on them.
-- New reference pictures, with the back gearing, approved (owner, 2026-12-06).
-- Agreed with the step-2b proposal (owner, 2026-12-06): pin-and-slot geometry from F2006 (1.1 mm,
-  9.6 mm); the Moon starts opposite the mean Sun at FM1; phase = Moon minus mean Sun (2021); the
-  month test checks every surviving month on the dial [J2020 Table 3]; skipped days parked.
-- Agreed with the step-3 proposal (owner, 2026-12-06): step 3 split into 3a (back face) and 3b
-  (front face); the drawings are SVG files written by the app (`--layout`) from the code's own
-  numbers, each number marked measured or chosen.
-- b1's reference pictures re-approved at its real angle (owner, 2026-12-06).
-- Agreed with the step-3b proposal (owner, 2026-12-06): zodiac and calendar radii from CE2019's
-  proportions scaled to IAM2016's 81 mm edge; planet rings measured on F2021 Fig. 7; the zodiac's
-  place added to the step; b1 set so the Date pointer reads the mean Sun; the new papers
-  (V2026-FCI, V2026-FCI-SM, VAL2025) registered, VAL2025 only with peer-reviewed support.
-
+- What was agreed with each later step's proposal (steps 1–9b): `docs/plan.md`, "Decisions agreed
+  with Part 1's step proposals", and each feature page's Decisions.
 ### Rules a step in any area can break
 
 - Module boundaries and "Mechanism never reads the clock": `ArchitectureTests`.
+- Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `Viewer.earliest`,
+  `Viewer.latest`); a run's moments are on the millisecond and a crank's on `Crank.momentGrid`.
+  A new way of moving the date keeps its moments in range and on a fixed grid, or Mechanism's
+  128-bit fractions overflow and trap (`ControlChannelTests/computesAtBothEndsAndRefusesPastTheLatest`,
+  `crankAndSideView`).
 - A run's moment is worked out from its start by `Running.moment(at:)`, rounded to the
   millisecond, never added up per frame (`RunningTests`, `ControlChannelTests/stepsRunsAndStops`).
 - Every window action is a `ControlCommand` run by `Viewer.perform` (dragging and zooming send
@@ -237,7 +99,7 @@ Only what a step in any area must respect, one line each, with who decided and w
   b1, below the Circular Plate) and `CrankMeshTests` (teeth in b1's gaps) passing.
 - Each back gear's angle is `BackGearAngles` (its arbor's turns plus a fixed starting angle);
   a change to a gear's teeth, axis or starting angle must keep `BackGearMeshTests` passing (teeth
-  never cross). Layer depths are `BackLayout.layerMiddles` (`gearsInDifferentLayersAreApartFrontToBack`).
+  never cross). Layer depths are `BackLayout.layerMiddles` (`BackLayoutTests/gearsInDifferentLayersAreApartFrontToBack`).
 - The Moon's uneven train (k1, k2, e6, e1, b3) is `LunarTable`, reached through
   `BackGearAngles.angle`; b3 must keep matching `Moon.longitude` and the pin must stay in k2's
   slot (`LunarTableTests`); k1 and k2 must hit nothing as the table turns
@@ -248,8 +110,10 @@ Only what a step in any area must respect, one line each, with who decided and w
 - The back scales' lines, the followers' places, the pointers' sizes and the glyph marks' places
   are in `BackDialLayout` (`BackScaleTests`, `GlyphMarkTests`); the 3D plate and the `--layout`
   drawing both draw them from there.
-- Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`),
-  each correction a shift in days; `ModernSky` holds the modern formulas and only the App imports it
+- Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`):
+  shifts in days, the Date pointer and ring by whole holes (`dateHoles`), the planets by their
+  places (`Planet.Calibration`), handed over by the App's `Anchoring`
+  (`ReadoutTests/anchoringCarriesEachOfModernSkysNumbersToItsField`); `ModernSky` holds the modern formulas and only the App imports it
   (`ArchitectureTests`). A change to a train or a starting reading must keep `ReanchorTests` and
   the two-sided `ReanchorSkyTests` passing; JPL's modern Sun and Moon are refetched only with
   `scripts/fetch-sky.py`.
@@ -274,10 +138,10 @@ Only what a step in any area must respect, one line each, with who decided and w
 - The front's layers above the discs (stones, Date, Sun with its post, lunar-day, Dragon Hand,
   Moon pointers) come from `FrontDial`'s depths and `FrontDial.lifts`; a new layer or size must
   keep `FrontDialStackTests` passing (each a gap clear of the next, each disc held by its own
-  tube, nothing else at the Sun's post's radius). The central parts above the golden sphere.
+  tube, nothing else at the Sun's post's radius; the central parts above the golden sphere).
 - What holds the table's parts (k2's bracket, e4's posts) is in `LunarTable`; a change to the
   back layers or e-axis gears must keep `BackGearMeshTests/tableFixingsHitNothing` passing. The
-  sub-plate's bar is in `CircularPlateLayout` (`subPlateIsHeldByItsBar`, `nothingCollides`).
+  sub-plate's bar is in `CircularPlateLayout` (`CircularPlateLayoutTests/subPlateIsHeldByItsBar`, `CircularPlateLayoutTests/nothingCollides`).
 - The front dial's marks, names, holes and sizes are in `FrontDialLayout`, each front part's
   angle in `FrontDials` (from `MainDrive`, `Sun`, `Moon`, `CalendarRing`, `LunarRing`): never a
   rate of its own (`FrontDialTests`). The ring's peg must stay in a hole (`pegAlwaysSitsInAHole`,
@@ -346,6 +210,7 @@ Changes to how we work that aren't specific to this project, to copy back into
 | Doc | Holds |
 |---|---|
 | `docs/plan.md` | Finished steps, the current batch, later batches |
+| `docs/education/` | An outline for teaching material about the mechanism |
 | `docs/history.md` | A timeline of the mechanism's discovery, imaging and decoding, with sources |
 | `docs/research.md` | The research brief: the reconstruction, gear tables, epoch, eclipse model, tests, disputes, gaps, and the sources every tag in the code points to |
 | `docs/features/` | One page per feature, with its Decisions |

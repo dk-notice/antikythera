@@ -233,7 +233,11 @@ and the rules a step must respect.
 
 ### Project-specific checks
 
-None yet.
+- **Is the part done?** At the end of a part (Part 1 ended at `v1.0`), go through its "done
+  when" list in `docs/plan.md` and name, for each condition, the test that holds it or the run
+  that shows it; run `--readout` and `--render` (front, back, `--plates none`) at both ends of
+  the stated date range and look at the pictures, and write a short `--video`. A condition with
+  neither is a gap to fix or to raise with the owner before tagging.
 
 ## Project additions
 
