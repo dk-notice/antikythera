@@ -146,7 +146,8 @@ date.
   each is more than 50° off.
 - `ControlChannelTests`, `LaunchOptionsTests`, `SettingsPanelTests`: `anchor <date>` and
   `anchor faithful` over the socket, `--anchor` for `--readout` and `--render`, refused for
-  `--glyphs` and `--layout`; the Time group's command changes only `time`.
+  `--glyphs` and `--layout`, and an anchor outside 3000 BC to AD 3000 refused by both; the Time
+  group's command changes only `time`.
 - Rendered on 2026 December 7, re-anchored to that day: the Sun, the Date pointer and the dark
   (new) Moon together in Sagittarius, Mercury and Venus near the Sun, Mars and Jupiter in Leo,
   Saturn in Pisces, and the calendar ring turned 17 holes. Faithful, the Moon showed last quarter
@@ -166,9 +167,9 @@ date.
   to 0.4°.
 - **ModernSky's own error.** Its heliocentric planet longitudes are within 0.34° of JPL's in both
   windows (Saturn worst); its synodic angles and geocentric longitudes within 0.4° at the epoch.
-- **Anchor dates.** Nothing limits them, but Standish's elements hold only from 3000 BC to
-  AD 3000, and before 500 BC ΔT falls back to a long-term parabola; an anchor outside those years
-  is computed from formulas used out of their range.
+- **Anchor dates.** Only 3000 BC to AD 3000 (`Anchoring.years`), where Standish's elements hold;
+  anything else is refused, by `--anchor`, the `anchor` command and the Settings panel alike.
+  Before 500 BC ΔT falls back to a long-term parabola.
 - **Glyphs.** The eclipse glyphs are engraved for the Saros cycles after 205 BC. Re-anchored, the
   Saros pointer stands on the right month, but a glyph doesn't say whether that month really has
   an eclipse.
@@ -179,6 +180,9 @@ date.
 
 ## Decisions
 
+- **Anchors only from 3000 BC to AD 3000** (step 14): Standish's fitted span. Outside it the
+  formulas drift and, far out, Mars's eccentricity passes 1 and its place came back as NaN, drawn
+  as 0° under "Set to the sky on …" (fresh-eyes review). Refused, not clamped.
 - **The rule:** set up again the way the machine was in 205 BC: the Sun, the Moon, the nodes and
   the back dials by mean motion, the planets by their places that day. Not exact positions
   everywhere, which would fix that day's errors in as offsets (owner, 2026-12-07).

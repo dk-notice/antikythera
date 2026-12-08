@@ -53,20 +53,28 @@ public struct Fraction: Sendable, Hashable, Comparable, CustomStringConvertible 
         denominator == 1 ? "\(numerator)" : "\(numerator)/\(denominator)"
     }
 
+    // Each operation divides out common factors before multiplying (Knuth, TAOCP vol. 2,
+    // §4.5.1), so the intermediate products stay near the size of the result. Multiplying the
+    // full denominators first overflowed 128 bits for moments only ~500 times finer than the
+    // crank's grid (fresh-eyes review, step 14).
+
     public static func + (a: Fraction, b: Fraction) -> Fraction {
-        Fraction(a.numerator * b.denominator + b.numerator * a.denominator, a.denominator * b.denominator)
+        let g = gcd(a.denominator, b.denominator)
+        return Fraction(a.numerator * (b.denominator / g) + b.numerator * (a.denominator / g), a.denominator / g * b.denominator)
     }
 
     public static func - (a: Fraction, b: Fraction) -> Fraction {
-        Fraction(a.numerator * b.denominator - b.numerator * a.denominator, a.denominator * b.denominator)
+        a + -b
     }
 
     public static func * (a: Fraction, b: Fraction) -> Fraction {
-        Fraction(a.numerator * b.numerator, a.denominator * b.denominator)
+        let g1 = gcd(a.numerator, b.denominator), g2 = gcd(b.numerator, a.denominator)
+        return Fraction((a.numerator / g1) * (b.numerator / g2), (a.denominator / g2) * (b.denominator / g1))
     }
 
     public static func / (a: Fraction, b: Fraction) -> Fraction {
-        Fraction(a.numerator * b.denominator, a.denominator * b.numerator)
+        precondition(b.numerator != 0, "Fraction: division by zero")
+        return a * Fraction(b.denominator, b.numerator)
     }
 
     public static prefix func - (a: Fraction) -> Fraction {
@@ -74,6 +82,7 @@ public struct Fraction: Sendable, Hashable, Comparable, CustomStringConvertible 
     }
 
     public static func < (a: Fraction, b: Fraction) -> Bool {
-        a.numerator * b.denominator < b.numerator * a.denominator
+        let g = gcd(a.denominator, b.denominator)
+        return a.numerator * (b.denominator / g) < b.numerator * (a.denominator / g)
     }
 }

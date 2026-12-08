@@ -31,9 +31,10 @@ remote=$(git ls-remote origin "refs/tags/$tag^{}" | cut -f1)
 [ -n "$remote" ] || { echo "Tag $tag isn't on GitHub: git push origin $tag"; exit 1; }
 [ "$here" = "$remote" ] || { echo "Tag $tag names $remote on GitHub but $here here"; exit 1; }
 version=${tag#v}
-# The version's own notes: its section of CHANGELOG.md, from its "## v0.2" heading to the next.
-changes=$(awk -v h="## $tag" '$0 == h { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md)
-[ -n "$(printf %s "$changes" | tr -d '[:space:]')" ] || { echo "No \"## $tag\" section in CHANGELOG.md: write one first"; exit 1; }
+# The version's own notes: its section of the tagged CHANGELOG.md, from its "## v0.2" heading to
+# the next. From the tag, not the working copy, so the notes are what the release's commit says.
+changes=$(git show "refs/tags/$tag:CHANGELOG.md" 2>/dev/null | awk -v h="## $tag" '$0 == h { on = 1; next } /^## / { on = 0 } on')
+[ -n "$(printf %s "$changes" | tr -d '[:space:]')" ] || { echo "No \"## $tag\" section in CHANGELOG.md at tag $tag: write one, commit it, and tag that commit"; exit 1; }
 
 notes=$(cat <<NOTES
 Antikythera $version, for Macs with Apple silicon on macOS 27 or later.

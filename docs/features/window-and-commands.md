@@ -341,7 +341,8 @@ positive pitch puts the camera below b1, looking up.
 - `--date` takes only the command-line form (`-204-05-12T13:21`): given at launch through `open
   … --args`, `205 BC May 12 13:21` stopped the window opening (one-off, step 8a).
 - The date field reads the historians' form with the year first or last: `5 May 12` is read as
-  AD 5 May 12, not 5 May AD 12.
+  AD 5 May 12, not 5 May AD 12. An era must stand next to the year, so `5 May 12 BC` is refused
+  rather than read as 5 BC May 12 (step 14).
 - While running, the label and the date field are redrawn every frame.
 - The window draws every display refresh, even when nothing changes.
 - `capture` doesn't include the date label.

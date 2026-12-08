@@ -284,6 +284,7 @@ struct LaunchOptions: Equatable {
                 guard let text = rest.popFirst(), text == "faithful" || CalendarDate(text) != nil else {
                     return .failure(CommandError("--anchor needs faithful or a date such as 2026-12-06 or -100-03-21T12:00"))
                 }
+                if let date = CalendarDate(text), let refusal = Anchoring.refusal(for: date) { return .failure(refusal) }
                 options.anchor = CalendarDate(text)
             case "--sun-distance":
                 guard let text = rest.popFirst(), let distance = sunDistance(text) else {

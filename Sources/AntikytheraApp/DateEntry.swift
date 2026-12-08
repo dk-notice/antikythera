@@ -40,6 +40,7 @@ enum DateEntry {
             words.removeLast()
         }
         let eras = words.filter { ["bc", "bce", "ad", "ce"].contains($0) }
+        let eraIndex = words.firstIndex { eras.contains($0) }
         words.removeAll { eras.contains($0) }
         guard words.count == 3, eras.count <= 1 else { return nil }
         let era = eras.first
@@ -48,6 +49,10 @@ enum DateEntry {
               let month = months.firstIndex(where: { $0.hasPrefix(words[monthIndex]) }) else { return nil }
         let numbers = words.enumerated().filter { $0.offset != monthIndex }.map(\.element)
         let (yearText, dayText) = monthIndex == 0 ? (numbers[1], numbers[0]) : monthIndex == 1 ? (numbers[0], numbers[1]) : ("", "")
+        // The era stands next to the year: in the first two places when the year comes first, the
+        // last two when it comes last. So `5 May 12 BC` (day first) is refused, not read as 5 BC
+        // May 12 (fresh-eyes review, step 14).
+        if let eraIndex, monthIndex == 1 ? eraIndex > 1 : eraIndex < 2 { return nil }
         guard let written = Int(yearText), written >= 1, let day = Int(dayText) else { return nil }
         let year = era == "bc" || era == "bce" ? 1 - written : written
         return CalendarDate(year: year, month: month + 1, day: day, hour: clock[0], minute: clock[1], second: clock[2])
