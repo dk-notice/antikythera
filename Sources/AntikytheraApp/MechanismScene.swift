@@ -155,8 +155,9 @@ final class MechanismScene {
                        bounds: renderer.bounds)
     }
 
-    /// Every part drawn at `moment`, or only one output's train (`Trains`, step 17): the rest left
-    /// out rather than dimmed, as the renderer draws nothing see-through.
+    /// Every part drawn at `moment`, or only one output's train with the shafts and tubes it turns
+    /// on (`Trains.drawn`, step 17): the rest left out rather than dimmed, as the renderer draws
+    /// nothing see-through.
     func parts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
                options: ReconstructionOptions = .standard, train: Trains.Output?) -> [ScenePart] {
         let all = parts(at: moment, plates: shown, options: options)
