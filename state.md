@@ -204,6 +204,9 @@ Changes to how we work that aren't specific to this project, to copy back into
 - `/next-step` step 5: run the test on `main` as a command of its own, never piped (`| tail`) or
   chained into `git push` with `&&`: a pipe takes the last command's exit code, so a failed run
   still pushes (happened in step 7a; the failure was a one-off GPU error and the rerun passed).
+- `docs/howto.md`, "Batch-end checks": at the end of a part or release, audit its "done when"
+  list condition by condition (a test or a run for each) before tagging; added here as a
+  project-specific check in step 9b, but nothing in it is specific to this project.
 
 ## Where things are
 
