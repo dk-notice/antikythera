@@ -154,8 +154,8 @@ struct FrontDial {
     private let datePointer: Part, dateRiser: Part, sunPointer: Part, sunPost: Part
     private let sunSphere: Part
     private let moonPointer: Part, arbor: Part
-    /// The lunar-day pointer, with the 354 ring only, and the arbor reaching up to it when the
-    /// stack is lifted.
+    /// The lunar-day pointer, with the 354 ring only. Its train and shaft aren't drawn (step 7c),
+    /// so its hub stands round the central tubes held by nothing drawn: a known limit.
     private let lunarDayPointer: Part
     /// The mean Sun's tube, from its bar to b0, and the nodes' from its 48 to the Dragon Hand: one
     /// millimeter long, stretched to reach (they rise with the lifts).

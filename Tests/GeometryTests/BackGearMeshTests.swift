@@ -101,17 +101,27 @@ import Testing
         #expect(LunarTable.k2BackFace - LunarTable.bracketSpan.upperBound >= 0.15)
         #expect(LunarTable.bracketPostSpan.upperBound <= BackLayout.middle(of: "e4") - GearSpec.back("e4")!.thickness / 2 + 1e-9)
         #expect(abs(LunarTable.e4PostSpan.upperBound - (BackLayout.middle(of: "e3") - GearSpec.back("e3")!.thickness / 2)) < 1e-9)
+        // Each span runs back to front, as e3 is in front of e4 and e4 in front of k2's bracket.
+        for span in [LunarTable.bracketSpan, LunarTable.bracketPostSpan, LunarTable.e4PostSpan] {
+            #expect(span.upperBound - span.lowerBound > 0.1)
+        }
         // Everything they sweep: the bracket out to its post's far edge, the posts round their circle.
         let reach = r + post
         let spans = [LunarTable.bracketSpan, LunarTable.bracketPostSpan, LunarTable.e4PostSpan]
         func overlaps(_ a: ClosedRange<Double>, _ b: ClosedRange<Double>) -> Bool {
             a.upperBound > b.lowerBound + 1e-9 && b.upperBound > a.lowerBound + 1e-9
         }
-        for (other, layer) in BackLayout.layers where BackLayout.axisName(of: other) != "e" {
+        for (other, layer) in BackLayout.layers {
             let spec = GearSpec.back(other)!
             let depth = (BackLayout.layerMiddles[layer] - spec.thickness / 2)...(BackLayout.layerMiddles[layer] + spec.thickness / 2)
             guard spans.contains(where: { overlaps($0, depth) }) else { continue }
-            #expect(BackLayout.center(of: other).distance(to: e) - spec.tipRadius > reach, "\(other) in the fixings' way")
+            if BackLayout.axisName(of: other) == "e" {
+                // A gear on e itself turns inside the fixings' circle: it must stay inside it (e4 they hold).
+                guard other != "e4" else { continue }
+                #expect(spec.tipRadius < r - post, "\(other) reaches the fixings")
+            } else {
+                #expect(BackLayout.center(of: other).distance(to: e) - spec.tipRadius > reach, "\(other) in the fixings' way")
+            }
         }
         for axis in BackLayout.axes where axis.name != "e" && spans.contains(where: { overlaps($0, BackLayout.shaft(of: axis)) }) {
             #expect(axis.position.distance(to: e) - BackLayout.shaftRadius > reach, "shaft \(axis.name) in the fixings' way")
