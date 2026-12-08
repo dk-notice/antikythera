@@ -156,4 +156,23 @@ import ModernSky
         let noon = Moment(Date(timeIntervalSince1970: 946_728_000))
         #expect(noon.julianDay == Fraction(2_451_545))
     }
+
+    /// The App's `Anchoring` hands each of ModernSky's numbers to its own field of `Reanchor.Sky`:
+    /// the re-anchor tests in MechanismTests build their `Reanchor` from a copy of it, so this
+    /// checks the code the window runs (step 9b).
+    @Test func anchoringCarriesEachOfModernSkysNumbersToItsField() throws {
+        let moment = try #require(CalendarDate("1977-05-19")).moment
+        let sky = Anchoring.reanchor(at: moment).sky
+        let motion = SkyMotion(fromJulianDayUT: Epoch.moment.julianDay.doubleValue, toJulianDayUT: moment.julianDay.doubleValue)
+        #expect(sky.meanSun == motion.meanSun)
+        #expect(sky.meanMoon == motion.meanMoon)
+        #expect(sky.moonAnomaly == motion.moonAnomaly)
+        #expect(sky.ascendingNode == motion.ascendingNode)
+        for name in Planet.Name.allCases {
+            let body = try #require(PlanetOrbits.Body(rawValue: name.rawValue))
+            let place = try #require(motion.planets[body])
+            #expect(sky.planets[name]?.synodicAngle == place.synodicAngle, "\(name)")
+            #expect(sky.planets[name]?.longitude == place.longitude, "\(name)")
+        }
+    }
 }
