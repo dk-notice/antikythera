@@ -178,8 +178,8 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   the true Sun's pin inside its follower's slot and the follower within asin(1/24) of its gear's
   direction at 401 dates; nothing touching what it shouldn't at those dates (gears, arbors,
   studs, hubs, sub-plate, its bar and every rivet head, crank, pins, follower, tubes, the long
-  pillars and their tenons, the short pillars' tenons above the Strap); everything but the bar's
-  rivets inside the plate's edge. `subPlateIsHeldByItsBar` (step 8e): the bar overlaps the
+  pillars and their tenons, the short pillars' tenons above the Strap); everything but the bar and
+  its rivets inside the plate's edge. `subPlateIsHeldByItsBar` (step 8e): the bar overlaps the
   sub-plate, lies against the Front Plate's back face, at least 0.5 mm thick and a gap over every
   long pillar's top; its rivets on the bar and on solid plate beyond the cutout, b1's teeth and the
   Circular Plate; the 56's rivet heads 0.1 mm or more clear of the plate, between its bore and root.
@@ -188,7 +188,8 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   mesh on the plate, the output gears' included.
 - `ControlChannelTests/platesCommandShowsAndHidesThePlates`: all three plates and the display shown at first;
   hiding the Circular Plate from the front changes the frame.
-- Four reference pictures re-approved in step 7d (owner, 2026-12-07); step 7e left them unchanged,
+- Four reference pictures re-approved in step 7d (owner, 2026-12-07), the three front ones again in
+  step 8e for the ring display's discs (owner, 2026-12-07); step 7e left them unchanged,
   the front plate covering its gearing.
 - The pin set on the wrong side of its gear (180° off) failed
   `trueSunFollowerPointsWhereThePointerDoes`, the pointer wandering 6.3° from its follower

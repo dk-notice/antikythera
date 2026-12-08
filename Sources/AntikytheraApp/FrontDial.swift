@@ -24,8 +24,8 @@ import simd
 /// Sun's pointer on a post under the golden sphere, on the Sun's ring ("the true Sun ring has a
 /// little golden sphere with pointer" [F2021 Fig. 7]); then the parts that turn on the central
 /// axis and so pass over the Sun's post: with the 354 ring the lunar-day pointer, with the Dragon
-/// Hand the hand, then the Moon pointer carrying the phase sphere. Each optional pointer lifts the
-/// Moon's parts by its thickness and a gap (`lunarLift`, `dragonLift`), so the default stack is
+/// Hand the hand, then the Moon pointer carrying the phase sphere. With either optional pointer the
+/// Moon's parts are lifted until b0 clears its hub by a gap (`lifts`), so the default stack is
 /// unchanged by either.
 @MainActor
 struct FrontDial {
