@@ -124,7 +124,7 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
   - `sunsApogeeIsHipparchos`: the yearly term's phase, with the real apogee at 177 BC (about 65.7°
     [M1998 ch.25]) and the model's lag behind the real mean Sun taken out, gives the model's
     apogee measured against the sky: 65.5° within 0.1°. Measured: within 0.02°. Moving the apogee
-    to 66° failed it, measuring 65.99° (one-off, light session 2026-12-07).
+    to 66° failed it, measuring 65.99° (one-off, 2026-12-07).
   - `sunIsNeverFartherThanItsKnownErrors`: never farther than the three together plus 0.1°
     (1.11°), and more than 0.5° somewhere. Largest seen: 1.02°.
 - `CalendarRingTests`:

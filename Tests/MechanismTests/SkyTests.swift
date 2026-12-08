@@ -152,7 +152,7 @@ import Testing
     /// 1.274° sin(2D − M′), variation, 0.658° sin 2D, and the annual equation, −0.186° sin M
     /// [M1998 ch.47], which the model leaves out: they show in the residual at full size. (The
     /// angles are taken from apogee here, from perigee in Meeus, which flips the signs of the
-    /// terms in one anomaly.) Each within 5% of its size or 0.03°, whichever is larger: a term
+    /// terms in one anomaly.) Each within about 5% of its size, at least 0.03°: a term
     /// the model had, rather than missed, would be off by its full size.
     @Test func moonMissesEvectionVariationAndTheAnnualEquation() {
         #expect(abs(Self.moonFit.evection - 1.274) < 0.06)
@@ -180,8 +180,8 @@ import Testing
     }
 
     /// With those parts taken out, what remains is the real Moon's smaller terms, each 0.11° or
-    /// less [M1998 ch.47]: about 0.2° rms. Under 0.3°: a missing variation alone would add
-    /// 0.47° rms (0.658°/√2). And the residual as a whole is never larger than the parts' sizes
+    /// less [M1998 ch.47]: about 0.2° rms. Under 0.3°: an error the fit leaves out, of 0.42°
+    /// (0.3° × √2) or more, would fail it. And the residual as a whole is never larger than the parts' sizes
     /// added up, each at the most its own test allows: 55 years of the expected drift, a 0.2°
     /// start (chosen, as the Sun's 0.22°), the anomaly's 1.65° bound, the three left-out terms,
     /// the second harmonic's excess, and four times the leftover's bound. None comes from the fit
