@@ -10,7 +10,12 @@
 #
 # The bundle holds the program (Contents/MacOS) and the renderer's resources, its compiled shaders
 # and the studio light (Contents/Resources/Antikythera_Renderer.bundle, where SwiftPM's generated
-# `Bundle.module` looks first). It is signed ad hoc, for this Mac only. No icon yet.
+# `Bundle.module` looks first). It is signed ad hoc, for this Mac only; scripts/make-release.sh
+# signs it for other Macs.
+#
+# The icon is rendered by the app itself: the front dial at the epoch, cut out as a disc by
+# scripts/make-icon.swift and packed into AppIcon.icns by iconutil. The version comes from
+# AboutPanel.version, so it is written in one place.
 
 cd "$(dirname "$0")/.." || exit 1
 set -e
@@ -24,6 +29,22 @@ mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$products/Antikythera" "$app/Contents/MacOS/Antikythera"
 cp -R "$products/Antikythera_Renderer.bundle" "$app/Contents/Resources/"
 
+version=$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' Sources/AntikytheraApp/AboutPanel.swift)
+[ -n "$version" ] || { echo "No version found in Sources/AntikytheraApp/AboutPanel.swift"; exit 1; }
+
+icon=build/icon
+rm -rf "$icon"
+mkdir -p "$icon/AppIcon.iconset"
+"$products/Antikythera" --render "$icon/render.png" --size 2048x2048 --view front --date -204-05-12T13:21 >/dev/null
+swift scripts/make-icon.swift "$icon/render.png" "$icon/icon.png"
+for size in 16 32 128 256 512; do
+    sips -z $size $size "$icon/icon.png" --out "$icon/AppIcon.iconset/icon_${size}x${size}.png" >/dev/null
+    double=$((size * 2))
+    sips -z $double $double "$icon/icon.png" --out "$icon/AppIcon.iconset/icon_${size}x${size}@2x.png" >/dev/null
+done
+iconutil -c icns "$icon/AppIcon.iconset" -o "$app/Contents/Resources/AppIcon.icns"
+
+# Unquoted PLIST so $version is filled in: any other $ or backtick added below must be escaped.
 cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -35,10 +56,12 @@ cat > "$app/Contents/Info.plist" <<PLIST
     <string>Antikythera</string>
     <key>CFBundleExecutable</key>
     <string>Antikythera</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>0.1</string>
+    <string>$version</string>
     <key>CFBundleVersion</key>
     <string>1</string>
     <key>LSMinimumSystemVersion</key>

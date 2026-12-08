@@ -15,7 +15,7 @@ enum AboutPanel {
     nonisolated static let creditsMarkdown = """
         The Antikythera Mechanism as Freeth et al. reconstructed it in 2021, every gear, pointer \
         and dial moved from the published tooth counts. Parts with no surviving evidence are \
-        labelled hypothetical.
+        labeled hypothetical.
 
         Reconstruction: T. Freeth, D. Higgon, A. Dacanalis, L. MacDonald, M. Georgakopoulou and \
         A. Wojcik, [Scientific Reports 11:5821](https://doi.org/10.1038/s41598-021-84310-w) (2021), \
