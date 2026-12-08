@@ -61,7 +61,7 @@ A hand-cranked bronze box: a contrate input gear a1 turns the main drive wheel b
 - Lower: Saros spiral, 4 turns, 223 month cells with eclipse glyphs (type, time, index letter), and an Exeligmos subsidiary dial (adds 8 h per Saros).
 - Each quarter-turn of the Saros pointer is one Full Moon Cycle, so its angle within a turn shows the Moon's apparent size at an eclipse \[F2008-SI §4.7\].
 
-**Evidence grades, in the authors' own words** \[F2021-SI p.3\]: Metonic, Saros and lunar-anomaly gearing are "forced by the data"; Callippic dial a strong conjecture; Venus "strongly indicated" by Fragment D; Mercury "very good"; Dragon Hand an option with no physical evidence.
+**Evidence grades, in the authors' own words:** Metonic, Saros and lunar-anomaly gearing are "forced by the data"; the Callippic dial a strong conjecture with no physical evidence \[F2021-SI p.2\]; the Venus and Mercury trains "strongly indicated" by Fragment D \[F2021 p.10; F2021-SI p.49\], Mercury's assessed as "very good" \[F2021-SI p.49\]; the Dragon Hand a hypothetical addition with no direct physical evidence \[F2021 p.6\].
 
 ## Surviving gears
 
