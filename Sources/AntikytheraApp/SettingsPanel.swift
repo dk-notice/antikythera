@@ -199,7 +199,16 @@ struct SettingsPanel: View {
     private var alternativesHeader: some View {
         let inUse = Setting.allCases.compactMap { $0.alternativeInUse(viewer.options) }
         return Section {
-            DisclosureGroup("Alternative reconstructions", isExpanded: $showsAlternatives) {}
+            // A button, not a DisclosureGroup: an empty DisclosureGroup in a grouped Form didn't
+            // open when clicked.
+            Button {
+                showsAlternatives.toggle()
+            } label: {
+                Label("Alternative reconstructions", systemImage: showsAlternatives ? "chevron.down" : "chevron.right")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
             if !showsAlternatives && !inUse.isEmpty {
                 Text("In use: \(inUse.joined(separator: ", "))")
                     .foregroundStyle(.orange)
