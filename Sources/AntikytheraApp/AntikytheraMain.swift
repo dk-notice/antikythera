@@ -38,9 +38,20 @@ enum AntikytheraMain {
         case .render(let path, let width, let height):
             exit(MainActor.assumeIsolated { render(options, to: path, width: width, height: height) })
         case .window:
-            AntikytheraApp.launchOptions = options
+            AntikytheraApp.launchOptions = withSavedSettings(options)
             AntikytheraApp.main()
         }
+    }
+
+    /// The window's options: the settings saved at its last use, replaced by any the command line
+    /// gives (`SavedSettings`); as given under `--defaults`.
+    static func withSavedSettings(_ options: LaunchOptions, saved: SavedSettings = .app,
+                                  arguments: [String] = Array(CommandLine.arguments.dropFirst())) -> LaunchOptions {
+        guard case .window = options.action, options.savedSettings,
+              case .success(let combined) = LaunchOptions.parse(saved.arguments(except: arguments) + arguments) else {
+            return options
+        }
+        return combined
     }
 
     /// Draws one frame offscreen, exactly as the window would, and writes it. Returns the exit code.

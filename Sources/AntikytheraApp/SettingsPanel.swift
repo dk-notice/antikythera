@@ -47,6 +47,11 @@ struct SettingsPanel: View {
             } footer: {
                 note("Hide a plate or the ring display to see the gearing behind it.")
             }
+            Section {
+                Button("Restore Defaults") { run(.defaults) }
+            } footer: {
+                note("These settings are kept for the next launch. Options given on the command line count for that launch only; --defaults starts from the defaults and keeps nothing.")
+            }
         }
         .formStyle(.grouped)
         .controlSize(.small)

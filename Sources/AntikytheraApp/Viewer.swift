@@ -30,6 +30,9 @@ final class Viewer {
     var videoSheetShown = false
     /// The movie being written or last written (`video`); nil before the first.
     var video: VideoExport?
+    /// Where the settings are kept for the next launch; nil keeps nothing (`--defaults`, and
+    /// every test that doesn't set its own).
+    @ObservationIgnored var savedSettings: SavedSettings?
     /// The window's drawable size in pixels, so a capture matches what is on screen. Before the
     /// window draws, the default size.
     @ObservationIgnored var drawableSize = (width: AntikytheraApp.defaultSize.width,
@@ -108,8 +111,15 @@ final class Viewer {
         scene.scene(at: moment, camera: camera.camera, plates: plates, options: options, evidence: evidence)
     }
 
-    /// Runs one command and returns the reply: what it did, or the readout.
+    /// Runs one command and returns the reply: what it did, or the readout. A settings command
+    /// that succeeds is kept for the next launch.
     func perform(_ command: ControlCommand) throws -> String {
+        let reply = try run(command)
+        savedSettings?.remember(command)
+        return reply
+    }
+
+    private func run(_ command: ControlCommand) throws -> String {
         advance()
         switch command {
         case .date(let date):
@@ -203,6 +213,11 @@ final class Viewer {
         case .anchor(let date):
             options.time = date.map { .reanchored(Anchoring.reanchor(at: $0.moment)) } ?? .faithful
             return "anchor \(Readout.time(options.time))"
+        case .defaults:
+            options = .standard
+            evidence = .off
+            plates = Plate.shownByDefault
+            return "settings at their defaults"
         case .video(var movie, let view):
             if let video, video.isWriting { throw CommandError("a movie is already being written: video cancel stops it") }
             movie.camera = view.map(OrbitCamera.init) ?? camera

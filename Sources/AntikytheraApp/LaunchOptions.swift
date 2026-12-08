@@ -3,16 +3,18 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--view front|back|side] [--plates <list>] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates <list>] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
 ///         opens the window, running from the date if --run says how fast (`Running.speed`),
 ///         with its Settings panel shown if --settings asks and its control bar hidden if --no-bar does;
+///         starting from the settings saved at its last use (`SavedSettings`), the options given
+///         here replacing them for this launch, or from the defaults with --defaults;
 ///         --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--size <w>x<h>]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
-///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [<reset>] … [--anchor <date>]
+///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [<reset>] … [--anchor faithful|<date>]
 ///         writes a movie of the date range (`Movie`): 10 seconds at 30 frames a second, 1920x1080
 ///         H.264 with the date caption, unless told otherwise; manual settings count as set right at --from
-///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>]
+///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
 ///         prints the moment and every dial's reading
 ///     Antikythera --glyphs [--date <date>]
 ///         lists every eclipse glyph on the Saros dial, with the dates it predicts in the Saros
@@ -40,7 +42,7 @@ import Mechanism
 /// Hand is fitted (off by default).
 ///
 /// `--anchor <date>` (the window, `--render`, `--video` and `--readout`) re-anchors the dials: set up again
-/// to the sky on that date (`Reanchor`); without it they run faithfully from the epoch.
+/// to the sky on that date (`Reanchor`); without it, or with `--anchor faithful`, they run faithfully from the epoch.
 ///
 /// `<evidence>` is `--evidence on|off` and `--hypothetical shown|hidden` (the window, `--render`
 /// and `--video`): whether every part is tinted by its evidence, and whether hypothetical parts are
@@ -89,12 +91,15 @@ struct LaunchOptions: Equatable {
     var settings = false
     /// Open the window with its control bar; `--no-bar` hides it (View → Hide Control Bar).
     var bar = true
+    /// The window starts from the settings saved at its last use and saves what changes
+    /// (`SavedSettings`); `--defaults` starts it from the defaults and saves nothing.
+    var savedSettings = true
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--view front|back|side] [--plates front,back,circular,display|none] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display|none] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--size <width>x<height>]
-               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>]
-               Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display|none] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display|none] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <width>x<height>]
+               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
+               Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
         <evidence> is [--evidence on|off] [--hypothetical shown|hidden]
@@ -203,6 +208,8 @@ struct LaunchOptions: Equatable {
                 options.settings = true
             case "--no-bar":
                 options.bar = false
+            case "--defaults":
+                options.savedSettings = false
             case "--view":
                 guard let text = rest.popFirst(), let view = OrbitCamera.View(rawValue: text) else {
                     return .failure(CommandError("--view needs front, back or side"))
@@ -264,10 +271,11 @@ struct LaunchOptions: Equatable {
                 }
                 options.dragonHand = fitted
             case "--anchor":
-                guard let text = rest.popFirst(), let date = CalendarDate(text) else {
-                    return .failure(CommandError("--anchor needs a date such as 2026-12-06 or -100-03-21T12:00"))
+                // `faithful` too, so a launch can undo a re-anchoring the window saved (step 12).
+                guard let text = rest.popFirst(), text == "faithful" || CalendarDate(text) != nil else {
+                    return .failure(CommandError("--anchor needs faithful or a date such as 2026-12-06 or -100-03-21T12:00"))
                 }
-                options.anchor = date
+                options.anchor = CalendarDate(text)
             case "--sun-distance":
                 guard let text = rest.popFirst(), let distance = sunDistance(text) else {
                     return .failure(CommandError("--sun-distance needs a whole number from 2 to 1000"))
@@ -294,6 +302,9 @@ struct LaunchOptions: Equatable {
         }
         if (render != nil || readout || glyphs || layout != nil) && !options.bar {
             return .failure(CommandError("--no-bar is for the window only"))
+        }
+        if (render != nil || video != nil || readout || glyphs || layout != nil) && !options.savedSettings {
+            return .failure(CommandError("--defaults is for the window only: the others never use saved settings"))
         }
         if render == nil && video == nil && arguments.contains("--size") {
             return .failure(CommandError("--size is for --render and --video only"))

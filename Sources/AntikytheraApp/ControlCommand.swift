@@ -46,6 +46,8 @@ import Mechanism
 ///     dragon-hand on|off   whether the hypothetical Dragon Hand is fitted
 ///     anchor faithful|<date>   run the gearing on from the epoch, or re-anchor the dials: set
 ///                          up again to the sky on that date (`Reanchor`)
+///     defaults             every setting in the Settings panel back to its default, and the
+///                          saved settings forgotten (`SavedSettings`)
 ///     video <path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png]
 ///                          [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off]
 ///                          write a movie of the date range (`Movie`) with the settings and
@@ -83,6 +85,8 @@ enum ControlCommand: Equatable {
     case dragonHand(Bool)
     /// Nil: faithful.
     case anchor(CalendarDate?)
+    /// Every setting in the panel back to its default (Restore Defaults).
+    case defaults
     /// The movie, its camera taken from `view` or, if nil, from the window.
     case video(Movie, view: OrbitCamera.View?)
     case videoStatus
@@ -93,7 +97,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off], video status, video cancel"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off], video status, video cancel"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -211,6 +215,8 @@ enum ControlCommand: Equatable {
                 return .failure(CommandError("anchor needs faithful or a date (e.g. \(DateEntry.example))"))
             }
             return .success(.anchor(date))
+        case "defaults" where argument.isEmpty:
+            return .success(.defaults)
         case "video" where argument == "status":
             return .success(.videoStatus)
         case "video" where argument == "cancel":
