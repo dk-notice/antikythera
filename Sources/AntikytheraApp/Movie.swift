@@ -56,6 +56,9 @@ struct Movie: Equatable {
     var orbit = Fraction(0)
     /// The date drawn in the bottom left corner (`DateCaption`).
     var caption = true
+    /// How far apart the parts are over the movie (`ExplodedView`, step 19a); nil: as the window
+    /// shows them when it writes the movie, or assembled from the command line.
+    var explode: ExplodedView.Ramp?
 
     /// Defaults the command line, the command and the dialog share.
     static let defaultDuration = Fraction(10)
@@ -82,6 +85,12 @@ struct Movie: Equatable {
         guard orbit != Fraction(0) else { return camera }
         let turns = orbit.doubleValue * Double(index) / Double(frameCount)
         return OrbitCamera(yaw: camera.yaw + 2 * .pi * turns, pitch: camera.pitch, distance: camera.distance).limited
+    }
+
+    /// How far apart the parts are at frame `index`: from the first frame's amount to exactly the
+    /// last's.
+    func exploded(ofFrame index: Int) -> ExplodedView {
+        (explode ?? .still(0)).amount(at: Double(index) / Double(frameCount - 1))
     }
 
     /// Why this movie can't be made, or nil.
@@ -133,7 +142,7 @@ extension Movie {
                 let moment = moment(ofFrame: index)
                 var image = try renderer.renderOffscreen(
                     scene.scene(at: moment, camera: camera(ofFrame: index).camera, plates: plates, options: options,
-                                evidence: evidence, train: train),
+                                evidence: evidence, train: train, exploded: exploded(ofFrame: index)),
                     width: width, height: height)
                 if caption { image = DateCaption.drawn(on: image, at: moment) }
                 try await output.append(image, index: index)

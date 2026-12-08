@@ -112,7 +112,8 @@ enum AntikytheraMain {
         let moment = options.moment
         return try renderer.renderOffscreen(scene.scene(at: moment, camera: OrbitCamera(options.view).camera,
                                                         plates: options.plates, options: options.reconstruction(at: moment),
-                                                        evidence: options.evidence, train: options.train),
+                                                        evidence: options.evidence, train: options.train,
+                                                        exploded: options.exploded),
                                             width: width, height: height)
     }
 }

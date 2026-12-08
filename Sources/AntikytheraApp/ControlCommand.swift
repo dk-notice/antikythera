@@ -30,6 +30,8 @@ import Mechanism
 ///     train <output>|all   draw only one output's train, from the crank to its pointer or ring
 ///                          (`Trains`): sun, date, moon, nodes, mercury, venus, mars, jupiter,
 ///                          saturn, metonic, saros, exeligmos, games, callippic; all draws every part
+///     explode <amount>     pull the parts apart along b1's axis, 0 (assembled) to 1 (fully apart):
+///                          `0.5`; the window eases there over up to a second (`ExplodedView`)
 ///     capture <file.png>   save the window's frame as a PNG (an absolute path)
 ///     readout              the moment and every dial's reading, as `--readout` prints them
 ///     pointer-reset auto|manual   how the spiral pointers get back to the inner end of their slot
@@ -55,8 +57,10 @@ import Mechanism
 ///                          saved settings forgotten (`SavedSettings`)
 ///     video <path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png]
 ///                          [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off]
+///                          [explode <amount>|<from>:<to>]
 ///                          write a movie of the date range (`Movie`) with the settings and
-///                          plates shown, from the window's camera unless a view is named; replies
+///                          plates shown, from the window's camera unless a view is named, as far
+///                          apart as the window shows the parts unless explode is given; replies
 ///                          at once and works on while the window runs. The path can't hold a
 ///                          space: words are split on spaces
 ///     video status         how far the movie has got, or how it ended
@@ -80,6 +84,7 @@ enum ControlCommand: Equatable {
     case hypothetical(Bool)
     /// Nil: every part.
     case train(Trains.Output?)
+    case explode(ExplodedView)
     case capture(path: String)
     case readout
     /// True: manual.
@@ -108,7 +113,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, train <output>|all, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off], video status, video cancel, about"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, train <output>|all, explode <0 to 1>, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [explode <amount>|<from>:<to>], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -173,6 +178,11 @@ enum ControlCommand: Equatable {
                 return .failure(CommandError("hypothetical needs shown or hidden"))
             }
             return .success(.hypothetical(shown))
+        case "explode":
+            guard let ramp = ExplodedView.Ramp(argument), ramp.from == ramp.to else {
+                return .failure(CommandError("explode needs an amount from 0 (assembled) to 1 (fully apart): e.g. explode 0.5"))
+            }
+            return .success(.explode(ExplodedView(amount: ramp.from)))
         case "train":
             if argument == "all" { return .success(.train(nil)) }
             guard let output = Trains.Output(rawValue: argument) else {
@@ -252,7 +262,7 @@ enum ControlCommand: Equatable {
 
 extension ControlCommand {
     /// The words `video` takes after its path, each followed by its value.
-    private static let videoWords: Set<String> = ["from", "to", "seconds", "fps", "format", "size", "view", "orbit", "caption"]
+    private static let videoWords: Set<String> = ["from", "to", "seconds", "fps", "format", "size", "view", "orbit", "caption", "explode"]
 
     /// `video`'s movie. Its words may come in any order; a date's value runs to the next word,
     /// so `from 205 BC May 12 to 204 BC May 12` reads as two dates.
@@ -320,6 +330,12 @@ extension ControlCommand {
                 return .failure(CommandError("video's caption must be on or off"))
             }
             movie.caption = shown
+        }
+        if let text = values["explode"] {
+            guard let ramp = ExplodedView.Ramp(text) else {
+                return .failure(CommandError("video's explode must be an amount from 0 to 1, or <from>:<to> to come apart over the movie"))
+            }
+            movie.explode = ramp
         }
         if let problem = movie.problem { return .failure(problem) }
         return .success((movie, view))

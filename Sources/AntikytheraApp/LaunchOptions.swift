@@ -63,6 +63,10 @@ import Mechanism
 /// or callippic; all, the default, draws every part. With `--layout` it draws the train flat
 /// (one output, not all); on its own it prints the train.
 ///
+/// `--explode <amount>` (`--render` and `--video`) draws the parts pulled apart along b1's axis
+/// (`ExplodedView`), from 0, assembled (the default), to 1, fully apart; `--explode <from>:<to>`
+/// (`--video` only) comes apart, or together, over the movie.
+///
 /// `--plates` lists the plates to draw from `front`, `back`, `circular` and `display` (the ring display), comma-separated, or `none` (the default, all four:
 /// `Plate.shownByDefault`).
 ///
@@ -94,6 +98,9 @@ struct LaunchOptions: Equatable {
     var evidence = EvidenceView.off
     /// `--train <output>`: only that train drawn; nil, every part.
     var train: Trains.Output?
+    /// `--explode <amount>` with `--render`: how far apart the parts are drawn (`ExplodedView`).
+    /// With `--video` the movie holds it, as a ramp.
+    var exploded = ExplodedView.assembled
     var manualPointerReset = false
     /// Nil: at the moment shown.
     var lastReset: CalendarDate?
@@ -120,8 +127,8 @@ struct LaunchOptions: Equatable {
 
     static let usage = """
         usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display|none] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display|none] [--train <output>|all] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <width>x<height>]
-               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display|none] [--train <output>|all] [--explode <0 to 1>] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <width>x<height>]
+               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
@@ -199,6 +206,12 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--orbit needs turns round the mechanism, at most 100 either way: e.g. --orbit 1, --orbit -0.5"))
                 }
                 movie.orbit = turns
+            case "--explode":
+                guard let text = rest.popFirst(), let ramp = ExplodedView.Ramp(text) else {
+                    return .failure(CommandError("--explode needs an amount from 0 (assembled) to 1 (fully apart), or for --video <from>:<to>: e.g. --explode 1, --explode 0:1"))
+                }
+                movie.explode = ramp
+                options.exploded = ExplodedView(amount: ramp.from)
             case "--caption":
                 guard let text = rest.popFirst(), let shown = onOff(text) else {
                     return .failure(CommandError("--caption needs on or off"))
@@ -366,6 +379,12 @@ struct LaunchOptions: Equatable {
         }
         if render == nil && video == nil && arguments.contains("--size") {
             return .failure(CommandError("--size is for --render and --video only"))
+        }
+        if render == nil && video == nil && arguments.contains("--explode") {
+            return .failure(CommandError("--explode is for --render and --video"))
+        }
+        if render != nil, let ramp = movie.explode, ramp.from != ramp.to {
+            return .failure(CommandError("--explode <from>:<to> is for --video: a picture takes one amount"))
         }
         if video == nil, let option = ["--from", "--to", "--duration", "--fps", "--format", "--orbit", "--caption"]
             .first(where: arguments.contains) {
