@@ -1,8 +1,14 @@
 /// The plates that can be shown or hidden, so the gearing behind them can be seen: the front and
 /// back plates, and the Circular Plate on b1's long pillars, which covers the gearing on b1 (step
 /// 7d). The gears on the Circular Plate's front and its sub-plate are drawn either way.
+///
+/// And the front's ring display, which is not a plate but covers the gearing the same way: since
+/// step 8e its rings are discs, each fixed to its tube, so hiding the front plate alone would show
+/// nothing behind them (owner, 2026-12-07). Hidden, it takes with it everything that rests on the
+/// discs (the stones, the Date and Sun pointers, the golden sphere, the eclipse-limit triangles),
+/// so nothing is left floating; the tubes then end bare.
 enum Plate: String, CaseIterable, Comparable {
-    case front, back, circular
+    case front, back, circular, display
 
     static func < (a: Plate, b: Plate) -> Bool { a.rawValue < b.rawValue }
 
@@ -10,9 +16,20 @@ enum Plate: String, CaseIterable, Comparable {
     /// front since step 6b put the zodiac and calendar ring on it (owner, 2026-12-06). Hidden,
     /// they show the gearing behind.
     /// The Circular Plate too, since it was drawn (owner, 2026-12-07).
-    static let shownByDefault: Set<Plate> = [.back, .front, .circular]
+    /// The ring display too, since it was made of discs (step 8e).
+    static let shownByDefault: Set<Plate> = [.back, .front, .circular, .display]
 
-    /// A list such as `front,back,circular`, or `none`; nil if a name is unknown.
+    /// Its name in the View menu and the Settings panel.
+    var label: String {
+        switch self {
+        case .front: "Front plate"
+        case .back: "Back plate"
+        case .circular: "Circular Plate"
+        case .display: "Ring display"
+        }
+    }
+
+    /// A list such as `front,back,circular,display`, or `none`; nil if a name is unknown.
     static func set(from text: String) -> Set<Plate>? {
         if text == "none" { return [] }
         let plates = text.split(separator: ",", omittingEmptySubsequences: false).map { Plate(rawValue: String($0)) }

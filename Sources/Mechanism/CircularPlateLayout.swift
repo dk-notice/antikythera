@@ -33,6 +33,35 @@ public enum CircularPlateLayout {
     public static let subPlateSpan = frontLayerTop...(FrontLayout.plateMiddle - FrontLayout.plateThickness / 2)
     public static let subPlateRadius = FrontGearing.fixed56.rootRadius  // chosen (step 7d)
 
+    /// The bar that holds the sub-plate to the Front Plate (step 8e). F2021-SI says only that the
+    /// fixed 56 is "rivetted to a fixed Sub-Plate (not shown)" behind the Front Plate; with the
+    /// Dial Plate's cutout open for the ring display, something has to reach from the sub-plate out
+    /// to the plate's back face past the cutout. A flat bar, our interpretation, all chosen: it
+    /// lies against the Front Plate's back face, thin enough to pass a gap over the long pillars'
+    /// tops (the only parts below it that reach that far out, turning with b1), and runs straight
+    /// down from the sub-plate to two rivets beyond b1's teeth and the cutout's edge.
+    public static let subPlateBarDirection = 180.0  // chosen: straight down (step 8e)
+    public static let subPlateBarWidth = 6.0        // chosen (step 8e)
+    public static let subPlateBarSpan =
+        (FrontGearLayout.b1Front + FrontLayout.longPillars[0].height + gap)...subPlateSpan.upperBound
+    /// From the center out: from inside the sub-plate's edge, so the two overlap, to past its rivets.
+    public static let subPlateBarReach = (subPlateRadius - 1.0)...(FrontLayout.dialPlateHole + 6.5)  // chosen (step 8e)
+    /// The rivets' heads: low domes, on the back of what they hold.
+    public static let rivetHeadDiameter = 1.6, rivetHeadHeight = 0.15  // chosen (step 8e)
+    /// The bar's two rivets, side by side across it, 4 mm out past the cutout's edge.
+    public static var subPlateBarRivets: [PlanePoint] {
+        let out = PlanePoint(x: 0, y: 0).moved(FrontLayout.dialPlateHole + 4.0, clockwiseFromTwelve: subPlateBarDirection)  // chosen (step 8e)
+        return [-1.0, 1.0].map { side in out.moved(subPlateBarWidth / 4, clockwiseFromTwelve: subPlateBarDirection + 90 * side) }
+    }
+    /// The fixed 56's back face, where its rivets' heads are.
+    public static var fixed56Back: Double { frontLayerMiddle - FrontGearing.fixed56.thickness / 2 }
+    /// The fixed 56's three rivets, their heads on its back face, between its bore and its root
+    /// (chosen, step 8e: the paper gives the riveting, not the rivets).
+    public static var fixed56Rivets: [PlanePoint] {
+        let r = (boreRadius + FrontGearing.fixed56.rootRadius) / 2
+        return [0.0, 120, 240].map { PlanePoint(x: 0, y: 0).moved(r, clockwiseFromTwelve: $0) }
+    }
+
     /// The five layers between the Strap and the plate [F2021-SI §6.2.2], numbered from the back,
     /// each room for a 1.3 mm gear, with what the five leave of the 9.7 mm shared evenly between
     /// them. The first holds the true Sun's follower, the second the crank carrying its pin [F2021

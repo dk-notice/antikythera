@@ -21,17 +21,17 @@ import Renderer
             Layer(name: name, back: middle - thickness / 2, front: middle + thickness / 2)
         }
         let mercuryFace = FrontDial.discMiddle("mercury") + FrontDial.discThickness / 2
+        // The golden sphere sits on the Sun's pointer: one part, from the pointer's back to the sphere's top.
+        let sun = centered("sun pointer", FrontDial.sunMiddle, FrontDialLayout.sunPointer.thickness)
+        let sphere = centered("golden sphere", FrontDial.sunSphereMiddle, FrontDialLayout.sunSphereDiameter)
         var layers = [Layer(name: "highest stone", back: mercuryFace, front: mercuryFace + FrontDialLayout.stoneHeight),
-                      centered("date pointer", FrontDial.dateMiddle, FrontDialLayout.datePointer.thickness)]
+                      centered("date pointer", FrontDial.dateMiddle, FrontDialLayout.datePointer.thickness),
+                      Layer(name: "sun pointer and golden sphere", back: sun.back, front: sphere.front)]
         if lunarDay { layers.append(centered("lunar-day pointer", FrontDial.lunarDayMiddle, FrontDialLayout.lunarDayPointer.thickness)) }
         if dragonHand {
             layers.append(centered("dragon hand", FrontDial.dragonMiddle + lifts.dragonHand, FrontDialLayout.dragonHand.thickness))
         }
-        // The golden sphere sits on the Sun's pointer: one part, from the pointer's back to the sphere's top.
-        let sun = centered("sun pointer", FrontDial.sunMiddle + lifts.sunAndMoon, FrontDialLayout.sunPointer.thickness)
-        let sphere = centered("golden sphere", FrontDial.sunSphereMiddle + lifts.sunAndMoon, FrontDialLayout.sunSphereDiameter)
-        layers.append(Layer(name: "sun pointer and golden sphere", back: sun.back, front: sphere.front))
-        layers.append(centered("moon pointer", FrontDial.moonMiddle + lifts.sunAndMoon, FrontDialLayout.moonPointer.thickness))
+        layers.append(centered("moon pointer", FrontDial.moonMiddle + lifts.moon, FrontDialLayout.moonPointer.thickness))
         return layers
     }
 
@@ -50,18 +50,18 @@ import Renderer
     /// picture is unchanged by the switches' existence.
     @Test func defaultStackIsNotLifted() {
         let lifts = FrontDial.lifts(lunarDay: false, dragonHand: false)
-        #expect(lifts.dragonHand == 0 && lifts.sunAndMoon == 0)
+        #expect(lifts.dragonHand == 0 && lifts.moon == 0)
     }
 
     /// The Dragon Hand and the eclipse-limit triangles are drawn only when the hand is fitted: the
-    /// hand and the nodes' tube that carries it with the pointers, the triangles with the plate.
+    /// hand and the nodes' tube that carries it with the central parts, the triangles with the display.
     @Test func handAndTrianglesOnlyWhenFitted() throws {
         let dial = try FrontDial(renderer: try FrameRenderer())
         let moment = try #require(CalendarDate("-204-12-20T00:54")).moment
         var fitted = ReconstructionOptions.standard
         fitted.dragonHand = true
         #expect(dial.items(at: moment, options: fitted).count == dial.items(at: moment, options: .standard).count + 2)
-        #expect(dial.plateItems(at: moment, options: fitted).count == dial.plateItems(at: moment, options: .standard).count + 1)
+        #expect(dial.displayItems(at: moment, options: fitted).count == dial.displayItems(at: moment, options: .standard).count + 1)
     }
 
     /// b0 sits under the Moon pointer, meshing q1, and clears the parts on the central axis below
@@ -69,13 +69,46 @@ import Renderer
     @Test(arguments: [(false, false), (true, false), (false, true), (true, true)])
     func b0ClearsTheHubsBelowIt(_ fitted: (lunarDay: Bool, dragonHand: Bool)) {
         let lifts = FrontDial.lifts(lunarDay: fitted.lunarDay, dragonHand: fitted.dragonHand)
-        let b0Bottom = FrontDial.b0Middle + lifts.sunAndMoon - FrontGearing.gear("b0").spec.thickness / 2
-        var below = FrontDial.dateMiddle + FrontDialLayout.datePointer.thickness / 2
+        let b0Bottom = FrontDial.b0Middle + lifts.moon - FrontGearing.gear("b0").spec.thickness / 2
+        // At the center, under the optional hubs, only the discs and the central tubes: the Date
+        // and Sun pointers start out at their rings.
+        var below = FrontDial.displayFront
         if fitted.lunarDay { below = FrontDial.lunarDayMiddle + FrontDialLayout.lunarDayPointer.thickness / 2 }
         if fitted.dragonHand { below = FrontDial.dragonMiddle + lifts.dragonHand + FrontDialLayout.dragonHand.thickness / 2 }
         #expect(b0Bottom - below > FrontDial.gap - 1e-9, "b0 \(b0Bottom - below) mm above the hub below it")
         // b0's top stays under the Moon pointer's hub.
-        let b0Top = FrontDial.b0Middle + FrontGearing.gear("b0").spec.thickness / 2
-        #expect(b0Top < FrontDial.moonMiddle - FrontDialLayout.moonPointer.thickness / 2)
+        let b0Top = FrontDial.b0Middle + lifts.moon + FrontGearing.gear("b0").spec.thickness / 2
+        #expect(b0Top < FrontDial.moonMiddle + lifts.moon - FrontDialLayout.moonPointer.thickness / 2)
+    }
+    /// Each display disc is held: its hole is inside its own tube, which ends in it, and clear of
+    /// the tube that passes through it to the discs in front (step 8e). Outer discs sit deeper, so
+    /// each tube, shorter than the one inside it, ends before the discs in front of its own.
+    @Test func eachDiscIsHeldByItsTubeAndClearsTheOneInside() {
+        for (disc, inFront) in zip(FrontDial.displayOrder, FrontDial.displayOrder.dropFirst()) {
+            #expect(FrontDial.discMiddle(inFront) > FrontDial.discMiddle(disc), "\(inFront) in front of \(disc)")
+            #expect(FrontDial.tubeRadius(ofDisc: inFront) < FrontDial.tubeRadius(ofDisc: disc), "\(inFront)'s tube inside \(disc)'s")
+        }
+        for disc in FrontDial.displayOrder {
+            let hole = FrontDial.discHole(disc)
+            #expect(hole < FrontDial.tubeRadius(ofDisc: disc), "\(disc)'s disc reaches its tube")
+            #expect(hole - FrontDial.passingThrough(disc: disc) > 0.05, "\(disc)'s hole clears what passes through it")
+        }
+    }
+
+    /// The Sun's pointer stands on a post on its ring, which rises through the layers between
+    /// the Sun's disc and the pointer. Nothing turning at those depths reaches the post's radius:
+    /// the discs in front of the Sun's end inside it, the planets' stones keep to their own rings,
+    /// and the Date pointer starts out on the Date ring (step 8e).
+    @Test func sunPostStandsWhereNothingElseReaches() {
+        let out = FrontDialLayout.sunSphereRadiusOut, half = FrontDialLayout.sunPointer.width / 2
+        let post = (out - half)...(out + half)
+        #expect(FrontLayout.ring("venus").outerRadius < post.lowerBound)
+        for planet in Planet.Name.allCases {
+            let stoneOut = FrontDialLayout.stoneRadiusOut(planet), r = FrontDialLayout.stoneDiameter / 2
+            #expect(!post.overlaps((stoneOut - r)...(stoneOut + r)), "\(planet)'s stone clear of the Sun's post")
+        }
+        #expect(FrontDialLayout.datePointer.from > post.upperBound)
+        // The central pointers that do reach it pass over the golden sphere, which stands on the post.
+        #expect(FrontDial.lunarDayMiddle > FrontDial.sunSphereTop && FrontDial.dragonMiddle > FrontDial.sunSphereTop)
     }
 }

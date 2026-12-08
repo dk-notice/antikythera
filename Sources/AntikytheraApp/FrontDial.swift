@@ -3,24 +3,30 @@ import Mechanism
 import Renderer
 import simd
 
-/// The front dial in 3D, placed for a moment: the Dial Plate round the dial with the zodiac
-/// engraved on it and the sink's drilled floor, the calendar ring turned in its sink with its peg
-/// in a hole, and the 2021 ring display's discs, so hiding the front plate shows the gearing
-/// (`plateItems`); and the pointers, spheres, the planets' stones and the Dragon Hand (`items`).
-/// Where each turns to comes from Mechanism (`FrontDials`); this only draws them.
+/// The front dial in 3D, placed for a moment, in three groups: with the front plate, the Dial
+/// Plate round the dial with the zodiac engraved on it and the sink's drilled floor, and the
+/// calendar ring turned in its sink with its peg in a hole (`plateItems`); with the ring display
+/// (`Plate.display`), the 2021 display's discs and everything resting on them: the planets'
+/// stones, the eclipse-limit triangles, the Date pointer and the Sun's pointer on their posts, the
+/// golden sphere (`displayItems`); and always, the parts on the central arbor and tubes: the Moon
+/// pointer and phase sphere, the lunar-day pointer, the Dragon Hand, b0 and q1 (`items`). Where
+/// each turns to comes from Mechanism (`FrontDials`); this only draws them.
 ///
 /// Depths, back to front, all chosen (step 6b) but the sink's: the Dial Plate, its front face
 /// flush with the calendar ring's and the Date ring's. The display's rings step forward from the
 /// outside in, each a disc's thickness in front of the last: the Date's deepest, then Saturn's,
-/// Jupiter's and Mars's, then the true Sun's, then Venus's and Mercury's. The Date ring is drawn as
-/// a whole disc, so it fills the display behind the others and shows inside Mercury's; the others
-/// as rings. Each planet's stone sits on its ring's face, so the pointers start a stone's height
-/// above the frontmost ring (`stackBase`). Above that, a gap apart: the Date pointer, the Sun's
-/// pointer with its golden sphere on it, then the Moon pointer, high enough to pass over the
-/// golden sphere, carrying the phase sphere. Each optional pointer goes just above the Date
-/// pointer, lifting everything above it by its thickness and a gap: the lunar-day pointer with the
-/// 354 ring (`lunarLift`), then the Dragon Hand when fitted (`dragonLift`). So the default stack
-/// is unchanged by either.
+/// Jupiter's and Mars's, then the true Sun's, then Venus's and Mercury's. Each ring is a whole
+/// disc fixed to the end of its own output tube, its hole round the tube inside it (step 8e:
+/// F2021-SI says only that each ring is "turned by" its tube). The outer tubes are the shorter
+/// ones, so each disc's tube ends behind the discs in front of it. Each planet's stone sits on its
+/// ring's face, so the pointers start a stone's height above the frontmost ring (`stackBase`).
+/// Above that, a gap apart: the Date pointer on a post at its inner end, on the Date ring; the
+/// Sun's pointer on a post under the golden sphere, on the Sun's ring ("the true Sun ring has a
+/// little golden sphere with pointer" [F2021 Fig. 7]); then the parts that turn on the central
+/// axis and so pass over the Sun's post: with the 354 ring the lunar-day pointer, with the Dragon
+/// Hand the hand, then the Moon pointer carrying the phase sphere. Each optional pointer lifts the
+/// Moon's parts by its thickness and a gap (`lunarLift`, `dragonLift`), so the default stack is
+/// unchanged by either.
 @MainActor
 struct FrontDial {
     static let plateFront = FrontLayout.plateMiddle + FrontLayout.plateThickness / 2
@@ -37,8 +43,29 @@ struct FrontDial {
     static func discMiddle(_ name: String) -> Double {
         plateFront - discThickness / 2 + Double(displayOrder.firstIndex(of: name)!) * discThickness
     }
-    /// The Date disc's central hole, round the output tubes (8.8 mm [F2021-SI p.19] and 0.2 mm).
-    static let dateDiscHole = FrontLayout.circularPlateHole
+    /// The output tube each display disc is fixed on (step 8e).
+    static func tubeRadius(ofDisc name: String) -> Double {
+        switch name {
+        case "date": CircularPlateLayout.tubeRadius(.date)
+        case "saturn": CircularPlateLayout.tubeRadius(.saturn)
+        case "jupiter": CircularPlateLayout.tubeRadius(.jupiter)
+        case "mars": CircularPlateLayout.tubeRadius(.mars)
+        case "sun": CircularPlateLayout.tubeRadius(.trueSun)
+        case "venus": FrontGearLayout.tubeRadius(.venus)
+        case "mercury": FrontGearLayout.tubeRadius(.mercury)
+        default: preconditionFailure("FrontDial: no display disc \(name)")
+        }
+    }
+    /// The outside of whatever passes through a disc's hole: the next disc's tube, or for
+    /// Mercury's, the nodes' tube (the widest of the mean Sun's, the nodes' and the Moon's arbor).
+    static func passingThrough(disc name: String) -> Double {
+        let next = displayOrder.firstIndex(of: name)! + 1
+        return next < displayOrder.count ? tubeRadius(ofDisc: displayOrder[next]) : FrontGearLayout.tubeRadius(.nodes)
+    }
+    /// A disc's central hole: clear of what passes through it, inside its own tube's bore.
+    static func discHole(_ name: String) -> Double {
+        passingThrough(disc: name) + FrontDialLayout.displayClearance
+    }
     /// The central Moon arbor, out through the tubes to the Moon pointer.
     static let moonArborRadius = 1.5      // chosen (step 6b)
 
@@ -51,19 +78,22 @@ struct FrontDial {
     }
     static var sunSphereMiddle: Double { sunMiddle + FrontDialLayout.sunPointer.thickness / 2 + FrontDialLayout.sunSphereDiameter / 2 }
     static var moonMiddle: Double {
-        sunSphereMiddle + FrontDialLayout.sunSphereDiameter / 2 + gap + FrontDialLayout.moonPointer.thickness / 2
+        sunSphereTop + gap + FrontDialLayout.moonPointer.thickness / 2
     }
     static var moonSphereMiddle: Double { moonMiddle + FrontDialLayout.moonPointer.thickness / 2 + FrontDialLayout.moonSphereDiameter / 2 }
+    /// The top of the golden sphere: the central parts above it pass over the Sun's post.
+    static var sunSphereTop: Double { sunSphereMiddle + FrontDialLayout.sunSphereDiameter / 2 }
+    /// The lunar-day pointer just over the golden sphere (step 8e: it was under the Sun's pointer).
     static var lunarDayMiddle: Double {
-        dateMiddle + FrontDialLayout.datePointer.thickness / 2 + gap + FrontDialLayout.lunarDayPointer.thickness / 2
+        sunSphereTop + gap + FrontDialLayout.lunarDayPointer.thickness / 2
     }
-    /// How far the Sun's and Moon's parts are lifted when the lunar-day pointer is drawn.
+    /// How far the Moon's parts are lifted when the lunar-day pointer is drawn.
     static let lunarLift = FrontDialLayout.lunarDayPointer.thickness + gap
-    /// The Dragon Hand just above the Date pointer, or above the lunar-day pointer when that is drawn.
+    /// The Dragon Hand just over the golden sphere, or above the lunar-day pointer when that is drawn.
     static var dragonMiddle: Double {
-        dateMiddle + FrontDialLayout.datePointer.thickness / 2 + gap + FrontDialLayout.dragonHand.thickness / 2
+        sunSphereTop + gap + FrontDialLayout.dragonHand.thickness / 2
     }
-    /// How far the Sun's and Moon's parts are lifted when the Dragon Hand is drawn.
+    /// How far the Moon's parts are lifted when the Dragon Hand is drawn.
     static let dragonLift = FrontDialLayout.dragonHand.thickness + gap
 
     /// q1, the phase device's crown gear, sits in the Moon pointer with its axle along it at the
@@ -78,10 +108,16 @@ struct FrontDial {
     }
 
     /// How far the optional pointers lift what lies above them: the Dragon Hand by the lunar-day
-    /// pointer's room, the Sun's and Moon's parts by both.
-    static func lifts(lunarDay: Bool, dragonHand: Bool) -> (dragonHand: Double, sunAndMoon: Double) {
+    /// pointer's room; the Moon's parts (pointer, phase sphere, b0, q1) until b0, the lowest of
+    /// them at the center, is a gap clear of the highest optional pointer's hub.
+    static func lifts(lunarDay: Bool, dragonHand: Bool) -> (dragonHand: Double, moon: Double) {
         let lunar = lunarDay ? lunarLift : 0
-        return (lunar, lunar + (dragonHand ? dragonLift : 0))
+        var hubsTop: Double?
+        if lunarDay { hubsTop = lunarDayMiddle + FrontDialLayout.lunarDayPointer.thickness / 2 }
+        if dragonHand { hubsTop = dragonMiddle + lunar + FrontDialLayout.dragonHand.thickness / 2 }
+        guard let top = hubsTop else { return (lunar, 0) }
+        let b0Bottom = b0Middle - FrontGearing.gear("b0").spec.thickness / 2
+        return (lunar, max(0, top + gap - b0Bottom))
     }
     /// The eclipse-limit triangles, engraved on the true Sun's ring's face, standing 0.05 mm proud
     /// as the plates' engraving does.
@@ -104,18 +140,18 @@ struct FrontDial {
     private let ring: Part
     private let ringEngraving: [ReconstructionOptions.CalendarRingKind: Part]
     private let peg: Part
-    /// The display's discs, the Date's and the Sun's, each turning with its pointer; the planets'
-    /// rings, each turning with its stone; the eclipse-limit triangles on the Sun's ring.
+    /// The display's discs, the Date's and the Sun's, each turning with its pointer; the planets',
+    /// each turning with its stone; the eclipse-limit triangles on the Sun's ring.
     private let dateDisc: Part, sunDisc: Part
-    private let planetRings: [Planet.Name: Part]
+    private let planetDiscs: [Planet.Name: Part]
     private let eclipseLimits: Part
     /// Each planet's stone on its ring and, for the superior planets, the small opposition stone.
     private let stones: [Planet.Name: Part]
     private let oppositionStone: MeshHandle
     private let dragonHand: Part
-    /// The pointers, each with a riser joining it to its disc for the Date, the
+    /// The pointers, the Date's and the Sun's each with a post joining it to its disc, the
     /// golden sphere, the Moon pointer, the phase sphere's two halves, and the central arbor.
-    private let datePointer: Part, dateRiser: Part, sunPointer: Part
+    private let datePointer: Part, dateRiser: Part, sunPointer: Part, sunPost: Part
     private let sunSphere: Part
     private let moonPointer: Part, arbor: Part
     /// The lunar-day pointer, with the 354 ring only, and the arbor reaching up to it when the
@@ -163,7 +199,7 @@ struct FrontDial {
 
         let date = FrontLayout.ring("date"), sun = FrontLayout.ring("sun")
         let edge = FrontDialLayout.displayClearance
-        dateDisc = Part(mesh: try renderer.upload(RingShape.mesh(inner: Self.dateDiscHole, outer: date.outerRadius - edge,
+        dateDisc = Part(mesh: try renderer.upload(RingShape.mesh(inner: Self.discHole("date"), outer: date.outerRadius - edge,
                                                                   thickness: Self.discThickness)),
                         z: Self.discMiddle("date"), material: .bronze)
         datePointer = Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.datePointer)), z: Self.dateMiddle,
@@ -174,11 +210,18 @@ struct FrontDial {
         let riserTo = Self.dateMiddle - FrontDialLayout.datePointer.thickness / 2
         dateRiser = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontDialLayout.datePointer.width / 2, length: riserTo - riserFrom)),
                          z: (riserFrom + riserTo) / 2, material: .darkBronze)
-        sunDisc = Part(mesh: try renderer.upload(RingShape.mesh(inner: sun.innerRadius, outer: sun.outerRadius, thickness: Self.discThickness)),
+        sunDisc = Part(mesh: try renderer.upload(RingShape.mesh(inner: Self.discHole("sun"), outer: sun.outerRadius,
+                                                                 thickness: Self.discThickness)),
                        z: Self.discMiddle("sun"), material: .paleBronze)
-        planetRings = try Dictionary(uniqueKeysWithValues: Planet.Name.allCases.map { planet in
+        // The Sun's pointer stands over the Date pointer: a post under the golden sphere holds it
+        // on the Sun's disc (step 8e, chosen). Gray, as the pointer: hypothetical.
+        let postFrom = Self.discMiddle("sun") + Self.discThickness / 2
+        let postTo = Self.sunMiddle - FrontDialLayout.sunPointer.thickness / 2
+        sunPost = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontDialLayout.sunPointer.width / 2, length: postTo - postFrom)),
+                       z: (postFrom + postTo) / 2, material: .darkPaleBronze)
+        planetDiscs = try Dictionary(uniqueKeysWithValues: Planet.Name.allCases.map { planet in
             let ring = FrontLayout.ring(planet.rawValue)
-            return (planet, Part(mesh: try renderer.upload(RingShape.mesh(inner: ring.innerRadius, outer: ring.outerRadius,
+            return (planet, Part(mesh: try renderer.upload(RingShape.mesh(inner: Self.discHole(planet.rawValue), outer: ring.outerRadius,
                                                                           thickness: Self.discThickness)),
                                  z: Self.discMiddle(planet.rawValue), material: .paleBronze))
         })
@@ -219,8 +262,7 @@ struct FrontDial {
         return DrawItem(mesh: unitTube[tube]!, transform: place, material: .paleBronze)
     }
 
-    /// The plate round the dial, the zodiac, the calendar ring and the display's discs: drawn with
-    /// the front plate, so hiding it shows the gearing.
+    /// The plate round the dial, the zodiac and the calendar ring: drawn with the front plate.
     func plateItems(at moment: Moment, options: ReconstructionOptions) -> [DrawItem] {
         let dials = FrontDials(at: moment, options: options)
         let kind = options.calendarRing
@@ -230,6 +272,14 @@ struct FrontDial {
         }
         let pegAt = FrontDialLayout.pegOnRing
         items.append(DrawItem(mesh: peg.mesh, transform: Self.turned(dials: dials.calendarRing, z: peg.z, out: pegAt.y), material: peg.material))
+        return items
+    }
+
+    /// The display's discs and everything resting on them: drawn with the ring display, so hiding
+    /// it shows the gearing and leaves nothing floating.
+    func displayItems(at moment: Moment, options: ReconstructionOptions) -> [DrawItem] {
+        let dials = FrontDials(at: moment, options: options)
+        var items: [DrawItem] = []
         items.append(DrawItem(mesh: dateDisc.mesh, transform: Self.turned(dials: dials.datePointer, z: dateDisc.z), material: dateDisc.material))
         items.append(DrawItem(mesh: sunDisc.mesh, transform: Self.turned(dials: dials.sunPointer, z: sunDisc.z), material: sunDisc.material))
         if dials.dragonHand != nil {
@@ -237,8 +287,29 @@ struct FrontDial {
                                   material: eclipseLimits.material))
         }
         for planet in Planet.Name.allCases {
-            let ring = planetRings[planet]!
-            items.append(DrawItem(mesh: ring.mesh, transform: Self.turned(dials: dials.planets[planet]!, z: ring.z), material: ring.material))
+            let disc = planetDiscs[planet]!
+            items.append(DrawItem(mesh: disc.mesh, transform: Self.turned(dials: dials.planets[planet]!, z: disc.z), material: disc.material))
+        }
+        // The Date pointer's riser stands 0.5 mm outward of the pointer's inner end (chosen: not published).
+        items += [
+            DrawItem(mesh: datePointer.mesh, transform: Self.turned(dials: dials.datePointer, z: datePointer.z), material: datePointer.material),
+            DrawItem(mesh: dateRiser.mesh, transform: Self.turned(dials: dials.datePointer, z: dateRiser.z, out: FrontDialLayout.datePointer.from + 0.5),
+                     material: dateRiser.material),
+            DrawItem(mesh: sunPointer.mesh, transform: Self.turned(dials: dials.sunPointer, z: sunPointer.z), material: sunPointer.material),
+            DrawItem(mesh: sunPost.mesh, transform: Self.turned(dials: dials.sunPointer, z: sunPost.z, out: FrontDialLayout.sunSphereRadiusOut),
+                     material: sunPost.material),
+            DrawItem(mesh: sunSphere.mesh, transform: Self.turned(dials: dials.sunPointer, z: sunSphere.z, out: FrontDialLayout.sunSphereRadiusOut),
+                     material: sunSphere.material),
+        ]
+        // The stones lie on their rings; each opposition stone half way round from its planet's.
+        for planet in Planet.Name.allCases {
+            let stone = stones[planet]!
+            let direction = dials.planets[planet]!, out = FrontDialLayout.stoneRadiusOut(planet)
+            items.append(DrawItem(mesh: stone.mesh, transform: Self.turned(dials: direction, z: stone.z, out: out), material: stone.material))
+            if FrontDialLayout.hasOppositionStone(planet) {
+                items.append(DrawItem(mesh: oppositionStone, transform: Self.turned(dials: direction + 180, z: stone.z, out: out),
+                                      material: stone.material))
+            }
         }
         return items
     }
@@ -254,18 +325,12 @@ struct FrontDial {
         }
     }
 
-    /// The pointers and spheres: drawn with or without the plate, as the back pointers are.
+    /// The parts on the central arbor and tubes: drawn always, as the back pointers are.
     func items(at moment: Moment, options: ReconstructionOptions) -> [DrawItem] {
         let dials = FrontDials(at: moment, options: options)
         let lifts = Self.lifts(lunarDay: dials.lunarDayPointer != nil, dragonHand: dials.dragonHand != nil)
-        let lift = lifts.sunAndMoon
-        // The Date pointer's riser stands 0.5 mm outward of the pointer's inner end (chosen: not published).
-        var items = [
-            DrawItem(mesh: datePointer.mesh, transform: Self.turned(dials: dials.datePointer, z: datePointer.z), material: datePointer.material),
-            DrawItem(mesh: dateRiser.mesh, transform: Self.turned(dials: dials.datePointer, z: dateRiser.z, out: FrontDialLayout.datePointer.from + 0.5),
-                     material: dateRiser.material),
-            DrawItem(mesh: sunPointer.mesh, transform: Self.turned(dials: dials.sunPointer, z: sunPointer.z + lift), material: sunPointer.material),
-        ]
+        let lift = lifts.moon
+        var items: [DrawItem] = []
         if let lunarDay = dials.lunarDayPointer {
             items.append(DrawItem(mesh: lunarDayPointer.mesh, transform: Self.turned(dials: lunarDay, z: lunarDayPointer.z),
                                   material: lunarDayPointer.material))
@@ -274,20 +339,6 @@ struct FrontDial {
             items.append(DrawItem(mesh: dragonHand.mesh, transform: Self.turned(dials: hand, z: dragonHand.z + lifts.dragonHand),
                                   material: dragonHand.material))
         }
-        // The stones lie on their rings, so they stay with the pointers when the plate is hidden,
-        // as the spheres do; each opposition stone half way round from its planet's.
-        for planet in Planet.Name.allCases {
-            let stone = stones[planet]!
-            let direction = dials.planets[planet]!, out = FrontDialLayout.stoneRadiusOut(planet)
-            items.append(DrawItem(mesh: stone.mesh, transform: Self.turned(dials: direction, z: stone.z, out: out), material: stone.material))
-            if FrontDialLayout.hasOppositionStone(planet) {
-                items.append(DrawItem(mesh: oppositionStone, transform: Self.turned(dials: direction + 180, z: stone.z, out: out),
-                                      material: stone.material))
-            }
-        }
-        items.append(DrawItem(mesh: sunSphere.mesh, transform: Self.turned(dials: dials.sunPointer, z: sunSphere.z + lift,
-                                                                          out: FrontDialLayout.sunSphereRadiusOut),
-                              material: sunSphere.material))
         items.append(DrawItem(mesh: moonPointer.mesh, transform: Self.turned(dials: dials.moonPointer, z: moonPointer.z + lift), material: moonPointer.material))
         // The central arbor reaches the Moon pointer, so it rises with the lift: stretched along z.
         var arborPlace = Self.turned(dials: 0, z: arbor.z + lift / 2)
