@@ -37,7 +37,10 @@ struct AntikytheraApp: App {
                     .ignoresSafeArea()
                     .overlay(alignment: .bottom) {
                         VStack(alignment: .leading, spacing: 0) {
+                            // The label sits above the bar's left end; with the bar hidden, at
+                            // the window's bottom left rather than centered on its own.
                             MomentLabel(viewer: viewer)
+                                .frame(maxWidth: viewer.barShown ? nil : .infinity, alignment: .leading)
                             if viewer.barShown { ControlBar(viewer: viewer) }
                         }
                     }

@@ -108,8 +108,8 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   - `moonsAnomalyIsNearlyInStep`: the anomaly's first harmonic left in the residual is between 0.25°
     (just under the difference in size, 0.28°) and 1.65°, what a phase up to 15° off would leave. Fitted: 1.18°.
   - `moonIsWrongOnlyInThoseWays`: with those parts taken out, under 0.3° rms remains; the residual
-    as a whole stays under the sum of the parts, each at the most its own test allows (7.9°, none
-    of it taken from the fit). Largest seen: 4.79°.
+    as a whole stays under the sum of the parts: the expected drift and terms, the anomaly's and the
+    leftover's bounds, and a 0.2° start (7.9°, none of it taken from the fit). Largest seen: 4.79°.
   - Planting evection in the model (making it more accurate) failed
     `moonMissesEvectionVariationAndTheAnnualEquation` (one-off, step 6a).
 - `ReadoutTests`: the moon lines at the epoch.

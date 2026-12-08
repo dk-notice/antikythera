@@ -182,9 +182,9 @@ import Testing
     /// With those parts taken out, what remains is the real Moon's smaller terms, each 0.11° or
     /// less [M1998 ch.47]: about 0.2° rms. Under 0.3°: an error the fit leaves out, of 0.42°
     /// (0.3° × √2) or more, would fail it. And the residual as a whole is never larger than the parts' sizes
-    /// added up, each at the most its own test allows: 55 years of the expected drift, a 0.2°
-    /// start (chosen, as the Sun's 0.22°), the anomaly's 1.65° bound, the three left-out terms,
-    /// the second harmonic's excess, and four times the leftover's bound. None comes from the fit
+    /// added up: 55 years of the expected drift, a 0.2° start (chosen, as the Sun's 0.22°), the
+    /// anomaly's 1.65° bound, the three left-out terms and the second harmonic's excess at their
+    /// expected sizes, and four times the leftover's bound. None comes from the fit
     /// itself, so the bound can fail on its own. And more than 2°, the left-out evection and
     /// variation together.
     @Test func moonIsWrongOnlyInThoseWays() {
