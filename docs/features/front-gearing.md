@@ -28,7 +28,7 @@ Between b1 and the Strap, back to front:
 The layers fill the 15.0 mm between b1's central disk and the Strap [F2021-SI §6.2.2], with
 0.175 mm above b1's central disk, between each pair, and under the Strap. F2021-SI counts nine
 layers there; the disks, followers and the D-plate are counted here as layers of their own. At the Moon pointer, b0 on the mean Sun's tube turns
-the crown gear q1 set in the pointer, which turns the phase sphere [F2021-SI §6.2.6; W2006].
+the crown gear q1 set in the pointer, which turns the phase sphere's axle [F2021-SI §6.2.6; W2006].
 
 ## How to use it
 
@@ -86,7 +86,11 @@ Moon pointer, the nodes' to the Dragon Hand.
 **b0 and q1.** q1, the 20-tooth crown gear found in Fragment C, sits in the Moon pointer with its
 axle along the pointer and its teeth facing the center [W2006; F2021-SI §6.2.4]. b0, 20 teeth on
 the mean Sun's tube [F2021-SI §6.2.6], meshes it from below. As the Moon pointer turns against the
-mean Sun, q1 turns the phase sphere by the Moon's phase.
+mean Sun, q1 turns the phase sphere by the Moon's phase. q1 turns in an opening cut in the
+pointer's hub, a plate 8.4 mm wide round the center (chosen), on the sphere's axle (0.6 mm across,
+chosen), which lies half sunk in the pointer's front face from q1 out to the sphere's center
+(step 16a). q1's turn is set from b0's angle and the pointer's, so a tip of q1 always sits in a
+gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
 
 ## Files
 
@@ -96,9 +100,11 @@ mean Sun, q1 turns the phase sphere by the Moon's phase.
   arbors, disks, pins and followers, the bar and Spoke D's block, the D-plate, the tubes.
 - `Sources/Mechanism/FrontGearAngles.swift`: each gear's angle at a moment, the pins and the
   followers.
-- `Sources/Geometry/CrownGearShape.swift` (q1), `Sources/Geometry/FollowerShape.swift`.
+- `Sources/Geometry/CrownGearShape.swift` (q1), `Sources/Geometry/FollowerShape.swift`,
+  `Sources/Geometry/PointerShape.swift` (`moonMesh`: the Moon pointer with q1's opening and the
+  sphere's ring); the phase device's sizes in `Sources/Mechanism/FrontDialLayout.swift`.
 - `Sources/AntikytheraApp/FrontGearTrains.swift`: draws the pillars, Strap and gearing;
-  `FrontDial.swift` draws b0, q1 and the mean Sun's and nodes' tubes.
+  `FrontDial.swift` draws b0, q1, the phase sphere's axle and the mean Sun's and nodes' tubes.
 
 ## How it was checked
 
@@ -125,12 +131,22 @@ mean Sun, q1 turns the phase sphere by the Moon's phase.
 - Looked at, in the window over the control channel with the plates hidden: from the front, three
   quarters above and edge on (the stack between b1 and the Strap, the long pillars past it), and
   close on Mercury's 89 and 40 meshing (one-off, step 7c).
+- `PhaseDeviceTests`: at 60 dates from 500 BC to about AD 1100, with the 365 and 354 rings, every
+  tip of q1 in mesh reaches between b0's root and pitch circles and sits in the middle fifth of
+  a gap of b0's (`q1sTipsSitInB0sGaps`); q1's turn and the sphere's keep the same difference
+  (`sphereTurnsWithQ1`); q1 and the sphere clear in their openings, the axle from q1 to the
+  sphere's center (`q1AndTheSphereTurnInTheirOpenings`). q1 set half a tooth off failed the first;
+  q1 turned the wrong way failed both (one-off, step 16a).
+- Looked at, in the window with the plates hidden: q1 in its opening, the axle along the pointer,
+  the sphere in its ring, and from the side b0 meshing q1 under the hub, the Dragon Hand clear
+  below (one-off, step 16a).
 
 ## Not checked
 
 - The layer order against the 2021 model's own 3D model, which isn't published: only its
   outputs' order [F2021-SI §6.2.3] and the evidence pictures [F2021-SI Fig. S22] constrain it.
-- b0's and q1's teeth against each other: their phases aren't set to mesh.
+- b0's and q1's teeth as solids: the test checks q1's tips sit in b0's gaps, not that the crown's
+  teeth never touch b0's away from the tips.
 
 Pale bronze marks the hypothetical parts: the gears but r1, the arbors, pins, followers, Mercury's
 disk, the bar, b0, the tubes and the Strap. Bronze marks what survives: r1, Venus's disk and the
@@ -141,8 +157,7 @@ D-plate (Fragment D), Spoke D's block, the pillars, and q1 (Fragment C).
 - With Carman & Di Cocco's phase setting b0 and q1 are hidden, and the mean Sun's tube ends under
   the Moon pointer with nothing on it.
 
-- q1 sits in an opening in the Moon pointer's hub [W2006] that isn't cut, so the crown passes
-  through the hub.
+- The axle has no bearings, straps or groove drawn: it lies half sunk in the pointer's front face.
 - The bracket on Spoke C's raised flat that holds Venus's long arbor [F2021-SI §5.4] isn't drawn,
   nor the countersink on Spoke A, nor the rivets.
 - Spoke D's block is drawn as a box, without its taper or pin hole.

@@ -100,8 +100,9 @@ hole step would put the ring's months a day off the Moon every 76 years.
 `FrontDialLayout` with the ring's kind. Both rings' engravings and sink floors are built once, and
 the option picks which is drawn. The lunar-day pointer sits just above the golden sphere, so it
 passes over the post that holds the Sun's pointer on its ring (step 8e). With the 354 ring, the
-Moon pointer, the phase sphere and b0 are lifted until b0 clears its hub, so the default stack is
-unchanged. Its train and shaft aren't drawn, so the pointer is held by nothing drawn.
+Moon's parts (pointer, phase sphere, q1 and b0) are lifted until b0 clears its hub, so the
+default stack is unchanged. Its hub rides on the tube passing up through it, the nodes' with the
+Dragon Hand fitted, else the mean Sun's (step 16a); its train isn't drawn, so nothing drawn turns it.
 
 ## Files
 
@@ -147,7 +148,7 @@ unchanged. Its train and shaft aren't drawn, so the pointer is held by nothing d
 
 ## Known limits
 
-- **The pointer's six gears** are not drawn, nor its shaft, so the pointer is held by nothing drawn. BTDR2020 mount their platform on b1's lug, Spoke D's
+- **The pointer's six gears** are not drawn, so nothing drawn turns the pointer; its hub rides on the tube passing up through it (step 16a). BTDR2020 mount their platform on b1's lug, Spoke D's
   block, which the 2021 model uses for the mean Sun's bar, and the 95 and 96 (each about 48 mm
   across) and a third fixed gear at the center would need about three more layers between b1 and
   the Strap, which the 2021 trains fill ([front-gearing.md](front-gearing.md)). BTDR2020 drew them

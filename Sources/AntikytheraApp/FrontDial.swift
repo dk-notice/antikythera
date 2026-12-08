@@ -24,9 +24,11 @@ import simd
 /// Sun's pointer on a post under the golden sphere, on the Sun's ring ("the true Sun ring has a
 /// little golden sphere with pointer" [F2021 Fig. 7]); then the parts that turn on the central
 /// axis and so pass over the Sun's post: with the 354 ring the lunar-day pointer, with the Dragon
-/// Hand the hand, then the Moon pointer carrying the phase sphere. With either optional pointer the
-/// Moon's parts are lifted until b0 clears its hub by a gap (`lifts`), so the default stack is
-/// unchanged by either.
+/// Hand the hand, then the Moon pointer carrying the phase device: q1 in its hub, turned by b0
+/// below it, and the phase sphere centered on q1's axle along the pointer (step 16a), so the
+/// sphere, q1 and b0 hang below the pointer. The Moon's parts stand so the lowest of them, b0, is a
+/// gap above the golden sphere; with either optional pointer they are lifted until it clears that
+/// pointer's hub by a gap (`lifts`), so the default stack is unchanged by either.
 @MainActor
 struct FrontDial {
     static let plateFront = FrontLayout.plateMiddle + FrontLayout.plateThickness / 2
@@ -77,10 +79,18 @@ struct FrontDial {
         dateMiddle + FrontDialLayout.datePointer.thickness / 2 + gap + FrontDialLayout.sunPointer.thickness / 2
     }
     static var sunSphereMiddle: Double { sunMiddle + FrontDialLayout.sunPointer.thickness / 2 + FrontDialLayout.sunSphereDiameter / 2 }
-    static var moonMiddle: Double {
-        sunSphereTop + gap + FrontDialLayout.moonPointer.thickness / 2
+    /// How far the Moon's parts reach below the phase sphere's axle: b0, under q1, the lowest.
+    static var moonReach: Double {
+        max(FrontDialLayout.b0BelowAxle + FrontGearing.gear("b0").spec.thickness / 2, FrontGearing.q1.tipRadius,
+            FrontDialLayout.moonSphereDiameter / 2)
     }
-    static var moonSphereMiddle: Double { moonMiddle + FrontDialLayout.moonPointer.thickness / 2 + FrontDialLayout.moonSphereDiameter / 2 }
+    static var moonMiddle: Double {
+        sunSphereTop + gap + moonReach - FrontDialLayout.moonPointer.thickness / 2
+    }
+    /// The phase sphere's axle, on the Moon pointer's front face (`FrontDialLayout.phaseAxleRadius`):
+    /// q1's center and the sphere's.
+    static var phaseAxleMiddle: Double { moonMiddle + FrontDialLayout.moonPointer.thickness / 2 }
+    static var moonSphereMiddle: Double { phaseAxleMiddle }
     /// The top of the golden sphere: the central parts above it pass over the Sun's post.
     static var sunSphereTop: Double { sunSphereMiddle + FrontDialLayout.sunSphereDiameter / 2 }
     /// The lunar-day pointer just over the golden sphere (step 8e: it was under the Sun's pointer).
@@ -96,28 +106,19 @@ struct FrontDial {
     /// How far the Moon's parts are lifted when the Dragon Hand is drawn.
     static let dragonLift = FrontDialLayout.dragonHand.thickness + gap
 
-    /// q1, the phase device's crown gear, sits in the Moon pointer with its axle along it at the
-    /// pointer's middle [W2006], its teeth facing the center across a band `q1FaceWidth` wide; b0
-    /// on the mean Sun's tube meshes them below the axle, at the band's middle height (step 7c).
-    static let q1FaceWidth = 1.0  // chosen: not published (step 7c)
-    static var b0BelowMoon: Double { FrontGearing.q1.tipRadius - q1FaceWidth / 2 }
-    static var b0Middle: Double { moonMiddle - b0BelowMoon }
-    /// q1's axle stands out from the center so its teeth's middle meets b0's pitch circle.
-    static var q1Out: Double {
-        FrontGearing.gear("b0").spec.pitchRadius + FrontGearing.q1.thickness / 2 + FrontGearing.q1.module
-    }
+    /// b0 on the mean Sun's tube, meshing q1 below its axle (`FrontDialLayout.b0BelowAxle`).
+    static var b0Middle: Double { phaseAxleMiddle - FrontDialLayout.b0BelowAxle }
 
     /// How far the optional pointers lift what lies above them: the Dragon Hand by the lunar-day
-    /// pointer's room; the Moon's parts (pointer, phase sphere, b0, q1) until b0, the lowest of
-    /// them at the center, is a gap clear of the highest optional pointer's hub.
+    /// pointer's room; the Moon's parts (pointer, phase sphere and its axle, b0, q1) until the
+    /// lowest of them (`moonReach`) is a gap clear of the highest optional pointer.
     static func lifts(lunarDay: Bool, dragonHand: Bool) -> (dragonHand: Double, moon: Double) {
         let lunar = lunarDay ? lunarLift : 0
         var hubsTop: Double?
         if lunarDay { hubsTop = lunarDayMiddle + FrontDialLayout.lunarDayPointer.thickness / 2 }
         if dragonHand { hubsTop = dragonMiddle + lunar + FrontDialLayout.dragonHand.thickness / 2 }
         guard let top = hubsTop else { return (lunar, 0) }
-        let b0Bottom = b0Middle - FrontGearing.gear("b0").spec.thickness / 2
-        return (lunar, max(0, top + gap - b0Bottom))
+        return (lunar, max(0, top + gap - (phaseAxleMiddle - moonReach)))
     }
     /// The eclipse-limit triangles, engraved on the true Sun's ring's face, standing 0.05 mm proud
     /// as the plates' engraving does.
@@ -156,14 +157,16 @@ struct FrontDial {
     private let datePointer: Part, dateRiser: Part, sunPointer: Part, sunPost: Part
     private let sunSphere: Part
     private let moonPointer: Part, arbor: Part
-    /// The lunar-day pointer, with the 354 ring only. Its train and shaft aren't drawn (step 7c),
-    /// so its hub stands round the central tubes held by nothing drawn: a known limit.
-    private let lunarDayPointer: Part
+    /// The lunar-day pointer, with the 354 ring only, its hub riding on the nodes' tube with the
+    /// Dragon Hand fitted, else on the mean Sun's (`FrontDialLayout.lunarDayHub`). Its train isn't
+    /// drawn (owner, 2026-12-07).
+    private let lunarDayPointer: [Bool: Part]
     /// The mean Sun's tube, from its bar to b0, and the nodes' from its 48 to the Dragon Hand: one
     /// millimeter long, stretched to reach (they rise with the lifts).
     private let unitTube: [FrontGearLayout.Tube: MeshHandle]
-    /// b0 on the mean Sun's tube and q1 in the Moon pointer, with the 2021 phase gearing only.
-    private let b0: Part, q1: MeshHandle
+    /// b0 on the mean Sun's tube and q1 in the Moon pointer, with the 2021 phase gearing only; the
+    /// phase sphere's axle along the pointer, always.
+    private let b0: Part, q1: MeshHandle, phaseAxle: MeshHandle
     private let halfSphere: MeshHandle
 
     init(renderer: FrameRenderer) throws {
@@ -242,11 +245,12 @@ struct FrontDial {
                           material: .darkPaleBronze, name: "Sun pointer")
         sunSphere = Part(mesh: try renderer.upload(SphereShape.mesh(radius: FrontDialLayout.sunSphereDiameter / 2)),
                          z: Self.sunSphereMiddle, material: .gold, name: "golden sphere")
-        moonPointer = Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.moonPointer, hubRadius: FrontDialLayout.moonHubRadius)),
-                           z: Self.moonMiddle, material: .darkBronze, name: "Moon pointer")
-        lunarDayPointer = Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.lunarDayPointer,
-                                                                                hubRadius: FrontDialLayout.lunarDayHubRadius)),
-                               z: Self.lunarDayMiddle, material: .darkPaleBronze, name: "lunar-day pointer")
+        moonPointer = Part(mesh: try renderer.upload(PointerShape.moonMesh()), z: Self.moonMiddle, material: .darkBronze,
+                           name: "Moon pointer")
+        lunarDayPointer = try Dictionary(uniqueKeysWithValues: [false, true].map { dragonHand in
+            (dragonHand, Part(mesh: try renderer.upload(PointerShape.lunarDayMesh(hub: FrontDialLayout.lunarDayHub(dragonHand: dragonHand))),
+                              z: Self.lunarDayMiddle, material: .darkPaleBronze, name: "lunar-day pointer"))
+        })
         let arborFrom = Self.discMiddle("date"), arborTo = Self.moonMiddle
         arbor = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: Self.moonArborRadius, length: arborTo - arborFrom)),
                      z: (arborFrom + arborTo) / 2, material: .bronze, name: "Moon arbor")
@@ -257,7 +261,9 @@ struct FrontDial {
         let b0Spec = FrontGearing.gear("b0").spec
         b0 = Part(mesh: try renderer.upload(GearShape.mesh(for: b0Spec, spokes: nil)), z: Self.b0Middle, material: .paleBronze,
                   name: "b0")
-        q1 = try renderer.upload(CrownGearShape.mesh(for: FrontGearing.q1, faceWidth: Self.q1FaceWidth))
+        q1 = try renderer.upload(CrownGearShape.mesh(for: FrontGearing.q1, faceWidth: FrontDialLayout.q1FaceWidth))
+        let axle = FrontDialLayout.phaseAxleSpan
+        phaseAxle = try renderer.upload(ShaftShape.mesh(radius: FrontDialLayout.phaseAxleRadius, length: axle.upperBound - axle.lowerBound))
     }
 
     /// A tube from `from` to `to` along the central axis, stretched from one millimeter.
@@ -339,7 +345,8 @@ struct FrontDial {
         let lift = lifts.moon
         var items: [ScenePart] = []
         if let lunarDay = dials.lunarDayPointer {
-            items.append(draw(lunarDayPointer, Self.turned(dials: lunarDay, z: lunarDayPointer.z)))
+            let pointer = lunarDayPointer[options.dragonHand]!
+            items.append(draw(pointer, Self.turned(dials: lunarDay, z: pointer.z)))
         }
         if let hand = dials.dragonHand {
             items.append(draw(dragonHand, Self.turned(dials: hand, z: dragonHand.z + lifts.dragonHand)))
@@ -355,14 +362,22 @@ struct FrontDial {
             let handBack = Self.dragonMiddle + lifts.dragonHand - FrontDialLayout.dragonHand.thickness / 2
             items.append(tube(.nodes, from: FrontGearLayout.tubeStart(.nodes), to: handBack))
         }
+        // The phase sphere's axle along the pointer, from q1 out to the sphere's center: the
+        // shaft's own z turned to lie along the pointer (+y).
+        let span = FrontDialLayout.phaseAxleSpan
+        let axlePlace = Self.turned(dials: dials.moonPointer, z: Self.phaseAxleMiddle + lift, out: (span.lowerBound + span.upperBound) / 2)
+            * simd_float4x4(simd_quatf(angle: -.pi / 2, axis: [1, 0, 0]))
+        items.append(ScenePart(DrawItem(mesh: phaseAxle, transform: axlePlace, material: .bronze), "phase sphere axle"))
         if case .differential = options.moonPhase {
             // b0 turns with b1, its bar fixed to Spoke D (`FrontGearAngles`). q1 turns in the
-            // pointer with the phase sphere: its axle along the pointer, its teeth towards the
-            // center, turned a quarter turn about x so its own axis lies along the pointer.
-            items.append(draw(b0, Self.turned(dials: FrontGearAngles.angle(of: "b0", at: moment) * 180 / .pi, z: b0.z + lift)))
-            let axle = Self.turned(dials: dials.moonPointer, z: Self.moonMiddle + lift, out: Self.q1Out)
+            // pointer's opening on the sphere's axle, its teeth towards the center, turned a
+            // quarter turn about x so its own axis lies along the pointer.
+            let b0Degrees = FrontGearAngles.angle(of: "b0", at: moment, options: options) * 180 / .pi
+            items.append(draw(b0, Self.turned(dials: b0Degrees, z: b0.z + lift)))
+            let axle = Self.turned(dials: dials.moonPointer, z: Self.phaseAxleMiddle + lift, out: FrontDialLayout.q1Out)
             let alongPointer = simd_float4x4(simd_quatf(angle: .pi / 2, axis: [1, 0, 0]))
-            let spin = simd_float4x4(simd_quatf(angle: Float(-dials.moonPhase * .pi / 180), axis: [0, 0, 1]))
+            let spin = simd_float4x4(simd_quatf(angle: Float(Self.q1Spin(b0: b0Degrees, moonPointer: dials.moonPointer) * .pi / 180),
+                                                axis: [0, 0, 1]))
             items.append(ScenePart(DrawItem(mesh: q1, transform: axle * alongPointer * spin, material: .bronze), "q1"))
         }
         // The phase sphere: two half spheres back to back across the plane along the pointer. Its
@@ -374,6 +389,16 @@ struct FrontDial {
         items.append(draw(moonPointer, sphere * phase * silverDown, mesh: halfSphere, material: .silver, name: "phase sphere"))
         items.append(draw(moonPointer, sphere * phase, mesh: halfSphere, material: .phaseDark, name: "phase sphere"))
         return items
+    }
+
+    /// q1's turn about its own axis, degrees counterclockwise seen from its teeth: set by b0's teeth.
+    /// Its tooth nearest b0 stands at the pointer's direction plus this turn, so it sits in a gap of
+    /// b0's (half of b0's 18° pitch from a tip) when the turn is b0's angle less the pointer's plus
+    /// 9°. As the pointer turns against b0, q1 turns as far (20 teeth each), and the sphere with it:
+    /// by the Moon's phase, which is the Moon pointer's angle from the mean Sun's.
+    static func q1Spin(b0: Double, moonPointer: Double) -> Double {
+        let halfTooth = 180.0 / Double(FrontGearing.gear("b0").spec.teeth)
+        return b0 - moonPointer + halfTooth
     }
 
     /// A part drawn along +y unturned, moved `out` millimeters along it and to depth `z`, then

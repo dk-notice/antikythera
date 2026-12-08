@@ -22,3 +22,8 @@ bugs: they are under "Known limits" on the feature's page in
   refuses `--control` as already in use, and `control.sh` talks to the impostor. Local only, low
   severity. First guess at a fix: the per-user `$TMPDIR` in both places (mind the 103-byte socket
   path limit), or check the existing socket file's owner.
+- **b0 and the Dragon Hand's hub are drawn solid round the central tubes** (2026-12-08, review in
+  step 16a; seen in the code, not in a picture): the Moon's arbor passes up through b0, and it and
+  the mean Sun's tube through the Dragon Hand's hub, but neither part has a hole
+  (`FrontDial.swift`). Hidden at normal sizes, since each part sits on its own tube. Fix: a
+  central hole sized to the tube each sits on, as the lunar-day pointer's hub has (step 16a).

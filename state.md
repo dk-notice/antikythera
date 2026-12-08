@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 15 done: the connection audit)
+Updated: 2026-12-08 (step 16a done: the phase device held and meshed)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -22,12 +22,14 @@ Keeping it short without losing anything:
 ## Now
 
 - Batch 3 (v0.3), "How it fits together" (steps 15–21), under way; its outline was re-read with
-  the owner and kept as written (owner, 2026-12-08). Step 15, the connection audit, is done
-  ([connections.md](docs/features/connections.md)). What exists: the plan's table of finished
-  steps and the feature pages ([docs/features/README.md](docs/features/README.md)).
-- Next: step 16, connection fixes before the frame (`docs/plan.md`); `--connections` lists its
-  gaps. Its proposal asks the owner how to hold the lunar-day pointer. `v1.0` ends batch 5; the
-  batches' order and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
+  the owner and kept as written (owner, 2026-12-08). Steps 15 (the connection audit) and 16a (the
+  phase device held and meshed, the lunar-day pointer held) are done; step 16 was split into 16a
+  and 16b (owner, 2026-12-08). What exists: the plan's table of finished steps and the feature
+  pages ([docs/features/README.md](docs/features/README.md)).
+- Next: step 16b, the fixings on b1's spokes (`docs/plan.md`): Venus's bracket on Spoke C,
+  Mercury's pipe on a fixed arbor, b1's central disk and spoke rivets; `--connections` lists its
+  two remaining step-16 gaps. `v1.0` ends batch 5; the batches' order and why: `docs/plan.md`,
+  Part 2 (owner, 2026-12-08).
 
 ## Decisions that steer future work
 
@@ -120,7 +122,8 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Every drawn part carries a name from Mechanism's `Connections`, with what drives it and what
   holds it, and takes its evidence class (`Evidence`) from that entry; a new part gets an entry
   (and a source for its class), and the App decides no class of its own. A part with no driver or
-  holder drawn beside it lists a gap naming a later step (`ConnectionAuditTests`); a step that
+  holder drawn beside it lists a gap naming a later step, or no step for an owner's dated
+  decision to leave it undrawn (the lunar-day pointer's train, owner, 2026-12-08) (`ConnectionAuditTests`); a step that
   fills a gap deletes it. The plain look keeps its
   materials; the evidence view (`EvidenceView`, a view setting like the plates, owner,
   2026-12-07) tints and hides by class (`EvidenceTests`, `EvidenceViewTests`).
@@ -153,7 +156,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   pointer and each superior output gear on its ring
   (`FrontGearingTests/trueSunFollowerPointsWhereThePointerDoes`, `superiorOutputPointsWhereTheRingDoes`).
 - The front's layers above the discs (stones, Date, Sun with its post, lunar-day, Dragon Hand,
-  Moon pointers) come from `FrontDial`'s depths and `FrontDial.lifts`; a new layer or size must
+  Moon pointers) come from `FrontDial`'s depths and `FrontDial.lifts`; the Moon's parts hang below
+  its pointer down to `FrontDial.moonReach`, and q1's turn comes from b0's (`FrontDial.q1Spin`,
+  `PhaseDeviceTests`); a new layer or size must
   keep `FrontDialStackTests` passing (each a gap clear of the next, each disc held by its own
   tube, nothing else at the Sun's post's radius; the central parts above the golden sphere).
 - What holds the table's parts (k2's bracket, e4's posts) is in `LunarTable`; a change to the

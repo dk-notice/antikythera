@@ -43,6 +43,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 13 | Release pipeline: the app icon (the front dial at the epoch, rendered by the app), the version written once in `AboutPanel`, Antikythera → About Antikythera with credits and license, `--version` and `about`; `scripts/make-release.sh` builds a tag in a scratch worktree, signs it with the Developer ID and the hardened runtime, notarizes, staples, checks the unpacked download with Gatekeeper and zips it; `scripts/publish-release.sh` makes a draft GitHub release; the whole pipeline run on a local tag, Apple accepting it |
 | 14 | Batch-end checks for batch 2: the docs read against the code and corrected; a fresh-eyes review (fractions divide out common factors before multiplying, so far finer moments no longer overflow; anchors only from 3000 BC to AD 3000, greyed out in the Settings panel outside it; `5 May 12 BC` refused, not misread; `FrontDials.degrees` never 360; every command sorted in `SavedSettings.remember`); `state.md` trimmed; the README rewritten for a stranger with a Download section; `CHANGELOG.md`, whose section for a version becomes its release notes; tagged `v0.2` and released on GitHub |
 | 15 | Connection audit: every drawn part named in Mechanism's `Connections` with what drives it (fixed, by hand, a mesh, a part it turns with, a pin in its slot) and what holds it, each part's evidence class taken from the same entry; `--connections` prints it with the known gaps (steps 16, 22, 23, 34) and the parts held only by hypothetical ones; `ConnectionAuditTests` checks the table and the scene both ways, no loops, b1 driven from the crank |
+| 16a | The phase device held and meshed: the phase sphere centered on q1's axle, which lies along the Moon pointer's front face, the sphere in a ring in the pointer and q1 in an opening in its hub, the Moon's parts standing higher to clear the golden sphere; q1's turn set from b0's so their teeth always mesh (`PhaseDeviceTests`); the lunar-day pointer's hub riding on the tube passing up through it, its train an unplanned gap in the audit (owner, 2026-12-08) |
 
 ## Batch-end checks
 
@@ -629,16 +630,24 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
   driver links are the chains step 17 follows; the test checks both ways. The gaps it found are
   the ones listed under step 16, no others.
 - **16 — Connection fixes before the frame:** the gaps the audit finds that don't depend on the
-  frame, starting with the Moon's phase sphere: q1's axle along the Moon pointer out to the
-  sphere [W2006; F2021-SI §6.2.4], q1's opening cut in the pointer's hub, and b0's and q1's teeth
-  set to mesh. Then Venus's long-arbor bracket on Spoke C [F2021-SI §5.4], Spoke A's countersink
-  and the rivets on b1's spokes, and whatever else the audit finds on the front. The lunar-day
-  pointer (354 ring) is held by nothing because its train isn't drawn (owner, 2026-12-07): the
-  proposal asks the owner how to hold it (a plain shaft, or the pointer hidden with a note).
-  Left to later steps, each listed in the audit: holes in every plate for arbors, studs, the
-  pillars' tenons and rivets, and what holds b1 and the back arbors (step 22, the frame, which
-  moves the back depths); the crank axle's bearing (step 23, the case); the mean Sun's tube
-  ending bare under Carman & Di Cocco's phase setting (step 34, their gears drawn).
+  frame, in two sub-steps (owner, 2026-12-08). Left to later steps, each listed in the audit:
+  holes in every plate for arbors, studs, the pillars' tenons and rivets, and what holds b1 and
+  the back arbors (step 22, the frame, which moves the back depths); the crank axle's bearing
+  (step 23, the case); the mean Sun's tube ending bare under Carman & Di Cocco's phase setting
+  (step 34, their gears drawn).
+  - **16a — The phase device and the lunar-day pointer held:** q1's axle along the Moon pointer
+    out to the phase sphere [W2006; F2021-SI §6.2.4], the sphere centered on it, sitting in an
+    opening in the pointer (an axle turning the sphere must pass through its center), so the
+    Moon's parts stand higher; q1's opening cut in the pointer's hub; b0's and q1's teeth set to
+    mesh, with a test. The lunar-day pointer (354 ring) rides on the central tube passing up through it, and
+    its train is listed in the audit as not planned (owner, 2026-12-08, keeping the decision of
+    2026-12-07 not to draw it).
+  - **16b — The fixings on b1's spokes:** Venus's long-arbor bracket on Spoke C's raised flat
+    [F2021-SI §5.4, Fig. S12c]; Mercury's 72 + 89 joined by a pipe turning on a fixed arbor, with
+    no bracket, as F2021-SI §6.2.8 has it (the model turns the arbor itself); b1's central disk
+    and the rivet holding each spoke to it [F2021-SI Fig. S12, §6.2.2]. Spoke A's countersink,
+    whose purpose F2021-SI §6.2.8 calls unclear, stays undrawn, a known limit (owner,
+    2026-12-08).
 - **17 — One train at a time:** each output's chain from b1 to its pointer or ring, as data in
   Mechanism: each planet, the true Sun, the Moon, the nodes, each back dial. Pick an output and
   only its chain is shown, everything else hidden or dimmed: a setting in the Settings panel, a

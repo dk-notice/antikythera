@@ -175,23 +175,68 @@ public enum FrontDialLayout {
     /// calendar so it isn't taken for the Date pointer. Hypothetical.
     public static let sunPointer = Pointer(from: sunSphereRadiusOut, to: boundary - 0.3,
                                            width: 1.6, thickness: 0.8)  // sizes chosen (step 6b)
-    /// Budiselic et al.'s lunar-day pointer, on a shaft through the center from its train on b1
-    /// [BTDR2020 part 2], reaching the calendar's strokes as the Date pointer does. Shown only with
-    /// the 354 ring. Hypothetical.
+    /// Budiselic et al.'s lunar-day pointer, turned by their train on b1 [BTDR2020 part 2], which
+    /// isn't drawn (owner, 2026-12-07), reaching the calendar's strokes as the Date pointer does.
+    /// Shown only with the 354 ring. Hypothetical. Its bar starts at its hub (`lunarDayHub`).
     public static let lunarDayPointer = Pointer(from: 0, to: boundary + strokeLength, width: 1.6, thickness: 0.8)  // sizes chosen (step 6c)
-    /// The lunar-day pointer's round hub at the center.
-    public static let lunarDayHubRadius = 2.5  // chosen (step 6c)
+    /// The lunar-day pointer's hub, a ring round the outermost tube passing up through it, on which
+    /// it rides: the nodes' on to the Dragon Hand when that is fitted, else the mean Sun's on to b0.
+    /// 0.1 mm clear of the tube, its wall 1.0 mm (chosen, step 16a).
+    public static func lunarDayHub(dragonHand: Bool) -> ClosedRange<Double> {
+        let tube = FrontGearLayout.tubeRadius(dragonHand ? .nodes : .meanSun)
+        return (tube + 0.1)...(tube + 1.1)  // chosen (step 16a)
+    }
     /// The Moon pointer, on the central arbor, from the center to the zodiac's boundary.
     public static let moonPointer = Pointer(from: 0, to: boundary - 0.3, width: 2.0, thickness: 0.8)  // sizes chosen (step 6b)
-    /// The Moon pointer's round hub at the center.
-    public static let moonHubRadius = 3.0  // chosen (step 6b)
+
+    // MARK: The phase device in the Moon pointer
+
+    /// q1, the phase device's crown gear, turns in an opening in the Moon pointer's hub on an axle
+    /// along the pointer, its teeth facing the center [W2006; F2021-SI §6.2.4], across a band
+    /// `q1FaceWidth` wide; b0 on the mean Sun's tube meshes it below the axle (step 7c).
+    public static let q1FaceWidth = 1.0  // chosen: not published (step 7c)
+    /// How far q1's middle stands out from the center along the pointer: its teeth's middle on b0's
+    /// pitch circle.
+    public static var q1Out: Double {
+        FrontGearing.gear("b0").spec.pitchRadius + FrontGearing.q1.thickness / 2 + FrontGearing.q1.module
+    }
+    /// The phase sphere's axle, which q1 turns: along the Moon pointer from q1's inner face out to
+    /// the sphere's center, half sunk in the pointer's front face (no groove drawn), so its middle is on
+    /// that face (chosen, step 16a). An axle turning the sphere passes through its center, so the
+    /// sphere's center is on it, and the pointer has a ring round the sphere's middle.
+    public static let phaseAxleRadius = 0.3  // chosen: not published (step 16a)
+    public static var phaseAxleSpan: ClosedRange<Double> { (q1Out - FrontGearing.q1.thickness / 2)...moonSphereRadiusOut }
+    /// How far b0's middle stands below the axle: at the middle of q1's band of teeth.
+    public static var b0BelowAxle: Double { FrontGearing.q1.tipRadius - q1FaceWidth / 2 }
+    /// The clearance round q1 in its opening and round the sphere in its ring (chosen, step 16a).
+    public static let phaseClearance = 0.2  // chosen (step 16a)
+    /// The opening in the Moon pointer's hub q1 turns in, across the pointer (x) and along it (y):
+    /// round q1's disc and teeth where they pass through the pointer, a clearance all round.
+    public static var q1Opening: (halfWidth: Double, along: ClosedRange<Double>) {
+        let q1 = FrontGearing.q1
+        return (q1.tipRadius + phaseClearance,
+                (q1Out - q1.thickness / 2 - 2 * q1.module - phaseClearance)...(q1Out + q1.thickness / 2 + phaseClearance))
+    }
+    /// The Moon pointer's hub: a plate round the center and q1's opening, 0.8 mm beyond it on every
+    /// side, as far behind the center as in front of it (chosen, step 16a).
+    public static var moonHub: (halfWidth: Double, along: ClosedRange<Double>) {
+        let opening = q1Opening, rim = 0.8  // chosen (step 16a)
+        return (opening.halfWidth + rim, -(opening.halfWidth + rim)...(opening.along.upperBound + rim))
+    }
+    /// The ring in the Moon pointer round the phase sphere's middle: the pointer's slab lies just
+    /// behind the sphere's center, so the sphere's widest circle and a clearance, then a 0.8 mm wall
+    /// (chosen, step 16a).
+    public static var moonSphereRing: ClosedRange<Double> {
+        let inner = moonSphereDiameter / 2 + phaseClearance
+        return inner...(inner + 0.8)  // chosen (step 16a)
+    }
 
     /// The true Sun's "little golden sphere" [F2021-SI p.5] on the middle of its ring.
     /// Its size isn't published. Hypothetical.
     public static let sunSphereDiameter = 3.0  // chosen: not published (step 6b)
     public static let sunSphereRadiusOut = (FrontLayout.ring("sun").innerRadius + FrontLayout.ring("sun").outerRadius) / 2
     /// The Moon's phase sphere, half silver and half dark, "about 6 mm" across [F2021-SI p.8], on
-    /// the Moon pointer inside the Moon's central disc.
+    /// its axle along the Moon pointer, inside the Moon's central disc.
     public static let moonSphereDiameter = 6.0  // [F2021-SI p.8]
     public static let moonSphereRadiusOut = 20.0  // chosen: not published (step 6b)
 

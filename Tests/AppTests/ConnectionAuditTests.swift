@@ -56,15 +56,20 @@ import Renderer
                 if let holder = entry.heldBy {
                     #expect(names.contains(holder), "\(entry.part) is held by \(holder), which isn't drawn")
                 }
+                // A gap names a later step, or the owner's decision to leave it undrawn.
                 for gap in entry.gaps {
-                    #expect(gap.step > 15, "\(entry.part): a gap must name a later step")
+                    if let step = gap.step {
+                        #expect(step > 15, "\(entry.part): a gap must name a later step")
+                    } else {
+                        #expect(gap.missing.contains("owner, 20"), "\(entry.part): an unplanned gap must name the owner's decision")
+                    }
                 }
             }
         }
     }
 
     /// Following the drives from any part never loops, and ends at a part that is fixed, turned
-    /// by hand (only the crank's knob and the calendar ring are) or a known gap (the phase sphere
+    /// by hand (only the crank's knob and the calendar ring are) or a known gap (the phase sphere's axle
     /// under Carman & Di Cocco's gearing, the lunar-day pointer). b1's chain ends at the knob: the
     /// gearing is one machine turned by one hand.
     @Test func everyChainOfDrivesEndsAtTheCrankOrSomethingFixed() {
@@ -142,7 +147,13 @@ import Renderer
         #expect(lines.contains { $0.hasPrefix("Not drawn with these options:") && $0.contains("Dragon Hand") })
         #expect(lines.contains { $0.hasPrefix("e4  ") && $0.hasSuffix("held only by a hypothetical part") })
         #expect(lines.contains { $0.hasPrefix("  step 22:") && $0.contains("shaft b") })
-        #expect(lines.contains { $0.hasPrefix("  step 16:") && $0.contains("q1") })
+        #expect(lines.contains { $0.hasPrefix("  step 16:") && $0.contains("venus arbor") })
+        // A gap the owner decided to leave comes last, unplanned: the lunar-day pointer's train.
+        let lunar = try LaunchOptions.parse(["--connections", "--calendar-ring", "354"]).get().reconstruction(at: Epoch.moment)
+        let lunarLines = ConnectionAudit.text(options: lunar, drawn: ConnectionAudit.drawn(by: scene, options: lunar))
+            .split(separator: "\n").map(String.init)
+        #expect(lunarLines.last { $0.hasPrefix("  ") }?.hasPrefix("  not planned:") == true)
+        #expect(lunarLines.contains { $0.hasPrefix("  not planned:") && $0.hasSuffix("lunar-day pointer") })
         // Only the options that change what's drawn: a date means nothing to it.
         #expect(LaunchOptions.parse(["--connections", "--date", "-204-05-12"]).isFailure)
         #expect(LaunchOptions.parse(["--connections", "--readout"]).isFailure)

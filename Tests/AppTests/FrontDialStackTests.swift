@@ -31,7 +31,10 @@ import Renderer
         if dragonHand {
             layers.append(centered("dragon hand", FrontDial.dragonMiddle + lifts.dragonHand, FrontDialLayout.dragonHand.thickness))
         }
-        layers.append(centered("moon pointer", FrontDial.moonMiddle + lifts.moon, FrontDialLayout.moonPointer.thickness))
+        // The Moon pointer and what hangs below it: b0, q1 and the phase sphere on its axle.
+        let axle = FrontDial.phaseAxleMiddle + lifts.moon
+        layers.append(Layer(name: "moon's parts", back: axle - FrontDial.moonReach,
+                            front: axle + FrontDialLayout.moonSphereDiameter / 2))
         return layers
     }
 
@@ -62,6 +65,25 @@ import Renderer
         bare.dragonHand = false
         #expect(dial.items(at: moment, options: .standard).count == dial.items(at: moment, options: bare).count + 2)
         #expect(dial.displayItems(at: moment, options: .standard).count == dial.displayItems(at: moment, options: bare).count + 1)
+    }
+
+    /// The lunar-day pointer's hub rides on the tube passing through it, the nodes' with the
+    /// Dragon Hand fitted (without it the nodes' tube isn't drawn), else the mean Sun's: its bore
+    /// just clear of that tube, its wall inside the Moon pointer's hub.
+    @Test(arguments: [false, true])
+    func lunarDayHubRidesOnItsTube(_ dragonHand: Bool) {
+        let hub = FrontDialLayout.lunarDayHub(dragonHand: dragonHand)
+        let tube = FrontGearLayout.tubeRadius(dragonHand ? .nodes : .meanSun)
+        #expect(hub.lowerBound > tube && hub.lowerBound - tube < 0.2)
+        #expect(hub.upperBound < FrontDialLayout.moonHub.halfWidth)
+    }
+
+    /// The Moon's parts reach no lower than `moonReach` below the axle: b0, q1 and the sphere.
+    @Test func moonReachCoversEveryPartBelowTheAxle() {
+        let b0 = FrontGearing.gear("b0").spec
+        #expect(FrontDialLayout.b0BelowAxle + b0.thickness / 2 <= FrontDial.moonReach)
+        #expect(FrontGearing.q1.tipRadius <= FrontDial.moonReach)
+        #expect(FrontDialLayout.moonSphereDiameter / 2 <= FrontDial.moonReach)
     }
 
     /// b0 sits under the Moon pointer, meshing q1, and clears the parts on the central axis below

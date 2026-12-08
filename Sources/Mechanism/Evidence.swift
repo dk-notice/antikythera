@@ -106,8 +106,9 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case trueSun
         /// The Date ring and pointer, carried on the Date tube: no source here says they survive.
         case datePointer
-        /// The Moon pointer, its phase sphere and the central arbor: q1, the phase device's crown
-        /// gear, survives in Fragment C [W2006], but none of these is confirmed here.
+        /// The Moon pointer, its phase sphere and the sphere's axle, and the central arbor: q1, the
+        /// phase device's crown gear, survives in Fragment C [W2006], but none of these is
+        /// confirmed here.
         case moonPointer
         /// The lunar-day pointer of the 354 ring [BTDR2020]: hypothetical, as its train.
         case lunarDayPointer
