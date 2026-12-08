@@ -118,10 +118,17 @@ second movie while one is being written.
   followed it, a second `video` was refused, and `video cancel` part way through a 1,800-frame
   ProRes movie left no file (one-off, step 9a).
 
+- File → Export Video opened in the window at 205 BC May 12 and looked at in one screenshot: the
+  dates filled in (205 BC May 12 13:21:00 to 204 BC May 12 13:21:00), 10 seconds, 30, 1920 × 1080,
+  H.264, "As in the window", 0 turns, the caption ticked; Close closed it. A scripted quit was
+  refused while the sheet was open (one-off, step 9a).
+
 ## Not checked
 
 - How the movies play in other players than QuickTime's decoder, and how the sheet feels to use.
 - Quitting the window mid-export was not tried by hand; the code path is the same cancel.
+- Exporting from the sheet itself (Export…, the save panel, the progress bar and Cancel): only
+  the `video` command it runs was driven.
 
 ## Known limits
 
