@@ -51,12 +51,15 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case callippicScale
         /// The arbors behind b1, and the short axles k1 and k2 turn on, and the pin in k2's slot.
         case backArbor
-        /// The Metonic spiral pointer survives in part, with its follower pin [ASCE2014 §2.1].
+        /// The Metonic spiral pointer survives in part, with its follower pin [ASCE2014 §2.1;
+        /// FJ2012 §2.8].
         case metonicPointer
-        /// The Saros spiral pointer is lost [ASCE2014 §2.1]; the spiral pointers' hubs too.
+        /// The Saros spiral pointer is lost [ASCE2014 §1]; the spiral pointers' hubs too.
         case sarosPointer
         case spiralPointerHub
-        /// The Games and Exeligmos pointers: "none survives" (`BackDialLayout.pointerSize`).
+        /// The hub of the broken-off Exeligmos pointer survives [FJ2012 §2.8, Fig. 24B].
+        case exeligmosPointer
+        /// The Games pointer: lost. Only the Metonic and Exeligmos pointers survive [FJ2012 §2.8].
         case smallPointer
         /// The Callippic pointer: its dial is hypothetical.
         case callippicPointer
@@ -114,7 +117,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
 
     public static func part(_ part: Part) -> Evidence {
         switch part {
-        case .backPlate, .backMarkings, .metonicPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
+        case .backPlate, .backMarkings, .metonicPointer, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
              .fragmentD, .spokeDBlock, .crankAxle:
             .survives
         case .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,

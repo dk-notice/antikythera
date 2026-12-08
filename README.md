@@ -12,7 +12,9 @@ Wojcik ("A Model of the Cosmos in the ancient Greek Antikythera Mechanism", *Sci
 11:5821), with the back-dial gearing of Freeth et al. 2006 and 2008 that it adopts. Every
 position is computed from the published tooth counts as exact fractions, so the model is wrong in
 exactly the ways the original was, no more and no less. Parts with no surviving evidence (the
-planet gearing, the Dragon Hand) are labelled hypothetical. Every part is generated from code; no
+planet gearing, the Dragon Hand) are labelled hypothetical, and the evidence view tints every part
+by whether it survives, is reconstructed from the evidence, or is hypothetical, or hides the
+hypothetical ones ([evidence view](docs/features/evidence-view.md)). Every part is generated from code; no
 outside models or images of the mechanism are included.
 
 **Status:** being built. So far: b1 and every gear behind it, the Moon's pin-and-slot on the
@@ -85,10 +87,13 @@ year either way, takes a typed date (`205 BC May 12 13:21` or `-204-05-12T13:21`
 turns the crank (drag round its knob: a turn is 78.6 days, `crank <turns>` from a script),
 and runs the mechanism on, forwards or backwards, from an hour to a year a second. Keys: ←/→ a
 day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, scroll or pinch to zoom. View → Plates shows or hides the front and back plates,
-the Circular Plate and the front's ring display (all four are shown at first). File → Export
+the Circular Plate and the front's ring display (all four are shown at first). View → Tint by
+Evidence colors each part bronze (survives), blue (reconstructed) or pale (hypothetical), and View →
+Hide Hypothetical Parts leaves only what the evidence supports (`--evidence on`,
+`--hypothetical hidden`). File → Export
 Video (⌘E) makes a movie of a date range ([Video](docs/features/video.md)). View → Hide Control Bar (⌥⌘B, or `--no-bar` at launch) clears the view. The bar's Settings button (⌃⌘I) opens a panel with every reconstruction option (the calendar
 ring, the leap step, the spiral pointers' reset, the Moon phase gearing, the planets' calibration,
-the Dragon Hand, faithful or re-anchored time) and the plates, each labelled hypothetical or a correction where it is one; the
+the Dragon Hand, faithful or re-anchored time), the evidence view and the plates, each labelled hypothetical or a correction where it is one; the
 same settings for the readout and the picture are `--calendar-ring`, `--leap-step`,
 `--pointer-reset`, `--moon-phase`, `--planet-calibration`, `--dragon-hand` and `--anchor`
 ([commands](docs/features/window-and-commands.md)). Dates are UT, on the Julian calendar before

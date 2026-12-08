@@ -57,7 +57,8 @@ struct BackDialPointers {
             let angle = dials.pointerAngle(on: dial)
             items.append(ScenePart(DrawItem(mesh: mesh, transform: Self.placed(dial.center, z: Self.smallMiddle, dialAngle: angle),
                                             material: dial.isHypothetical ? .paleBronze : .darkBronze),
-                                   Evidence.part(dial.isHypothetical ? .callippicPointer : .smallPointer)))
+                                   Evidence.part(dial.isHypothetical ? .callippicPointer
+                                                 : dial == BackDialLayout.exeligmos ? .exeligmosPointer : .smallPointer)))
         }
         let spirals = [(BackDialLayout.metonic, dials.metonicCell.doubleValue, dials.metonicPointerAngle, Evidence.Part.metonicPointer),
                        (BackDialLayout.saros, dials.sarosCell.doubleValue, dials.sarosPointerAngle, .sarosPointer)]

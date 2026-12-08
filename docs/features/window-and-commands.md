@@ -6,8 +6,8 @@ The app shows the mechanism in a window, lit by a photographed studio, at a chos
 the date and b1's angle in the bottom left corner. Drag to orbit, scroll or pinch to zoom. A
 control bar along the bottom picks the face or the Side, moves the date, turns the crank
 ([crank.md](crank.md)) and runs the mechanism on by itself, and its Settings
-button opens a panel down the window's right side with every reconstruction option and the plates
-(below).
+button opens a panel down the window's right side with every reconstruction option, the evidence
+view and the plates (below).
 Everything it does can also be done without the window, or sent to a running window:
 
 - `--render` draws one frame offscreen and saves it as a PNG;
@@ -26,6 +26,10 @@ Everything it does can also be done without the window, or sent to a running win
   everything resting on it; all four unless the list says otherwise
   ([back-dials-3d.md](back-dials-3d.md), [front-dial.md](front-dial.md),
   [circular-plate.md](circular-plate.md));
+- `--evidence on|off` and `--hypothetical shown|hidden` (and View → Tint by Evidence and Hide
+  Hypothetical Parts, or the Settings panel's Evidence group) tint every part by its evidence and
+  hide the hypothetical ones, for the window, `--render` and `--video`
+  ([evidence-view.md](evidence-view.md));
 - `--pointer-reset auto|manual` (with `--last-reset <date>`) picks how the spiral pointers get
   back to the inner end of their slot; View → Reset Spiral Pointers (⇧⌘R) resets them
   ([pointer-reset.md](pointer-reset.md));
@@ -75,7 +79,7 @@ there. Far past the latest year the gear trains' 128-bit arithmetic would overfl
 
 ### The Settings panel
 
-One group for each reconstruction option, then the plates, in this order, each with a line saying what it is and
+One group for each reconstruction option, then the evidence view and the plates, in this order, each with a line saying what it is and
 where it comes from; every control runs the command beside it:
 
 | Group | Choices | Command |
@@ -87,6 +91,7 @@ where it comes from; every control runs the command beside it:
 | Planet calibration | Pin gears to a whole tooth; Pin gears exactly | `planet-calibration whole-tooth\|exact` |
 | Dragon Hand | Fitted (hypothetical) | `dragon-hand on\|off` |
 | Time | Faithful; Re-anchored (to the date shown), with the anchor date and Re-anchor to Date Shown | `anchor faithful\|<date>` |
+| Evidence | Tint by evidence; Hide hypothetical parts | `evidence on\|off`, `hypothetical shown\|hidden` |
 | Show | Front plate, Back plate, Circular Plate, Ring display | `plates …` |
 
 A setting changed over the control channel shows in the panel at once. Switching to Carman & Di
@@ -102,7 +107,7 @@ line.
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
 .build/release/Antikythera --date -204-05-12T13:21 --run 365.25    # at the epoch, b1 turning once a second
 .build/release/Antikythera --settings --dragon-hand on       # the Settings panel open, the Dragon Hand fitted
-.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back|side] [--plates front,back,circular,display|none] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor <date>] [--size 1920x1080]
+.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back|side] [--plates front,back,circular,display|none] [--evidence on|off] [--hypothetical shown|hidden] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor <date>] [--size 1920x1080]
 .build/release/Antikythera --video out.mp4 --from -204-05-12 --to -203-05-12 [--duration 10] [--fps 30] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size 1920x1080] [and --render's settings]   # see video.md
 .build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor <date>]
 .build/release/Antikythera --glyphs --date -204-05-12
@@ -125,6 +130,8 @@ scripts/control.sh crank 1                   # turn the crank: one turn is 78.6 
 scripts/control.sh view back                 # look at a face: front or back; side looks at the crank
 scripts/control.sh camera 30 20 400          # orbit and zoom: yaw°, pitch°, distance in mm
 scripts/control.sh plates back               # which plates to draw: a list of front, back, circular, display, or none
+scripts/control.sh evidence on               # tint every part by its evidence class: on or off
+scripts/control.sh hypothetical hidden       # the hypothetical parts: shown or hidden
 scripts/control.sh capture frame.png         # save the window's frame
 scripts/control.sh readout                   # as --readout prints it
 scripts/control.sh pointer-reset manual      # the spiral pointers' reset: auto or manual (from auto, counts as reset now)
@@ -142,13 +149,13 @@ scripts/control.sh video /tmp/a.mp4 from -204-05-12 to -203-05-12   # write a mo
 Each prints the window's reply (one line, `date -0204-08-11 20:51:00`; `step` and `now` answer
 as `date` does, `crank` too, `run 30` with `running 30 days a second from <date>`, `stop` with `stopped at
 <date>` or `not running; date <date>`; one per reading for `readout`; the reset commands' replies are in [pointer-reset.md](pointer-reset.md), the leap step's in
-[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `anchor`'s in [re-anchor.md](re-anchor.md), `video`'s in [video.md](video.md)), or a
+[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `evidence on` and `hypothetical hidden` echoed as given, `anchor`'s in [re-anchor.md](re-anchor.md), `video`'s in [video.md](video.md)), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. `--control <path>` refuses a path
 that holds anything but a socket nobody is listening on, and leaves it alone. Options a command doesn't use (`--size` without `--render` or `--video`, `--from`, `--to`,
 `--duration`, `--fps`, `--format`, `--orbit` or `--caption` without `--video`, `--date` with `--video`, `--view` with
-`--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates` with `--readout`, `--glyphs` or `--layout`,
+`--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates`, `--evidence` or `--hypothetical` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
 `--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration`, `--dragon-hand` or `--anchor` with `--glyphs` or `--layout`, `--run` or `--settings` with anything but the window, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
 `--moon-phase carman-di-cocco`) and unknown commands are refused rather than ignored: a bad option prints the usage

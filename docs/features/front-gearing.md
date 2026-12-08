@@ -167,5 +167,6 @@ D-plate (Fragment D), Spoke D's block, the pillars, and q1 (Fragment C).
 - **The lunar-day pointer's train isn't drawn:** BTDR2020 mount it on Spoke D's block, which the
   2021 model uses for the mean Sun's bar, and it needs about three more layers in a space the 2021
   trains fill; the train has drawn little interest beyond the 354-hole count (owner, 2026-12-07).
-- **The Strap is drawn pale, as hypothetical:** none survives, only the short pillars it sat on
-  (step 7c).
+- **The Strap is drawn pale:** none survives, only the short pillars it sat on (step 7c). Its
+  evidence class is reconstructed, inferred from the pillars [F2021-SI §5.2]: the evidence view
+  tints it blue ([evidence-view.md](evidence-view.md), step 11).

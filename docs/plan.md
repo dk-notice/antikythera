@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v1.0`. Part 2's batch 2 (steps 10–14): step 10 done; next step 11.
+**Status:** Part 1 (steps 1–9) done, tagged `v1.0`. Part 2's batch 2 (steps 10–14): steps 10 and 11 done; next step 12.
 
 ## Finished steps
 
@@ -38,6 +38,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 9a | Video: a movie of any date range from the command line (`--video … --from … --to …`), File → Export Video (⌘E) or the `video` command (`video status`, `video cancel`); H.264, HEVC, ProRes 422 or PNG frames, 8-bit, each frame drawn as `--render` draws it and encoded directly; each frame's date exact from the range, the camera still or orbiting, the date caption on by default; written beside its path and put in place only once read back whole |
 | 9b | Batch-end checks for Part 1: the docs read against the code and corrected, a fresh-eyes review (an odd crank fraction no longer overflows, `--control` no longer deletes a file at its path, `Anchoring` and the clock check tested), `state.md` trimmed, Part 1's "done when" audited; dates refused after AD 999,999 (the huge-year crash); tagged `v1.0` |
 | 10 | Cleanup: the re-anchored glyph dates worked out in `EclipseGlyphs` (`cycle`, `fullMoon`, `newMoon` take the options) instead of `Readout`, tested against the re-anchored Saros pointer; `FrontGearingTests`' follower and output gear checks run re-anchored too, from fixed numbers (`ReanchorTests.fixedAnchor`); no fault found, no change on screen |
+| 11 | The evidence view: every drawn part classed as surviving, reconstructed or hypothetical in Mechanism's `Evidence`, with sources; tinted bronze, blue steel or pale (`--evidence`, `evidence`, View → Tint by Evidence) and the hypothetical parts hidden (`--hypothetical hidden`, `hypothetical`, View → Hide Hypothetical Parts), both in the Settings panel and for `--render` and `--video`; every part's plain look unchanged; the Exeligmos pointer's surviving hub found in FJ2012 and research.md's "Saros pointer fragment" corrected to the Metonic's |
 
 ## Batch-end checks
 
@@ -546,10 +547,11 @@ gearing's followers and output gears (`FrontGearingTests`). No change on screen.
 
 ### 11 — Evidence view
 
-A switch that tints every part by how well it is attested: survives, forced by the evidence, or
-hypothetical ([ideas.md](ideas.md), "Evidence view"), and an evidence-only preset that hides
-every hypothetical part. A field of the options value, with a command-line option and a
-control-channel command. Inscriptions and markings join it in batch 3.
+Done (2026-12-07). A switch that tints every part by its evidence class (survives, reconstructed,
+hypothetical) and an evidence-only preset that hides every hypothetical part
+([evidence-view.md](features/evidence-view.md)). Agreed with the proposal (owner, 2026-12-07): a
+view setting beside the plates, not a field of the options value, as it moves nothing; the
+classes in Mechanism with their sources. Inscriptions and markings join it in batch 3.
 
 ### 12 — Guide mode
 

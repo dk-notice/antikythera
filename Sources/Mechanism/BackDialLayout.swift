@@ -247,7 +247,8 @@ public enum BackDialLayout {
     public static let spiralPointerHubRadius = 5.0  // chosen: not published (step 5b)
 
     /// The small dials' pointers, from their axis to a millimeter short of the dial's edge, with a
-    /// short tail. None survives.
+    /// short tail. Only the Exeligmos pointer's hub survives, broken off, 5.4 mm across and about
+    /// 1.0 mm thick [FJ2012 §2.8]: the sizes are chosen.
     public static func pointerSize(of dial: SubsidiaryDial) -> PointerSize {
         PointerSize(length: dial.radius - 1, width: 1.6, thickness: 1.0)  // chosen: not published (step 5b)
     }
