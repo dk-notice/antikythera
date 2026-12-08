@@ -3,6 +3,7 @@ import Testing
 @testable import AntikytheraApp
 import Mechanism
 import Renderer
+import simd
 
 /// The exploded view (step 19a): assembled at 0; fully apart, every layer clear of the next by
 /// the gap, no part passing another, and every shaft and tube still reaching the parts it
@@ -206,11 +207,25 @@ import Renderer
         }
     }
 
-    /// The window opens assembled however it was left (owner, 2026-12-08).
+    /// The window opens assembled however it was left (owner, 2026-12-08): `explode` saves nothing.
     @Test func explodedIsNotKeptBetweenLaunches() throws {
         let store = SavedSettingsTests.Store()
         let viewer = try SavedSettingsTests.viewer(saving: store)
         _ = try viewer.perform(.explode(ExplodedView(amount: 1)))
-        #expect(try SavedSettingsTests.launch([], store).exploded == .assembled)
+        #expect(store.defaults.persistentDomain(forName: store.name)?.isEmpty ?? true)
+    }
+
+    /// The phase sphere moves with the Moon pointer at an exact new moon too, when its own axis
+    /// lies along b1's, as at any other moment.
+    @Test func phaseSphereStaysCrosswiseAtNewMoon() throws {
+        let renderer = try FrameRenderer()
+        let scene = try MechanismScene(renderer: renderer)
+        for part in scene.parts(at: Self.later, plates: Set(Plate.allCases), options: .standard, train: .moon)
+        where part.name == "phase sphere" {
+            var item = part.item
+            item.transform = matrix_identity_float4x4
+            item.transform.columns.3.z = 50
+            #expect(ExplodedView.shape(of: item, named: part.name, bounds: renderer.bounds(of: item.mesh)) == .crosswise(at: 50))
+        }
     }
 }

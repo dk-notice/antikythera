@@ -9,13 +9,13 @@ import simd
 /// The layers are worked out from where the parts shown stand, never from fixed depths, so a
 /// moved layer (step 22's frame) or a single train (step 17) explodes without change:
 ///
-/// - **Layer parts** (gears, plates, pointers, spheres: anything not longer along its axis than
-///   it is wide) each take up a span of depth. Spans that overlap make one layer.
-/// - **Joining parts** (shafts, tubes, pillars, posts, pins: longer along their axis than wide)
-///   run between layers. They don't make layers; they stretch so they still reach every layer
-///   they reached assembled.
-/// - **Crosswise parts** (the crank, q1 and the phase sphere, turning about axes across b1's)
-///   move with the depth of their own origin, unstretched.
+/// - **Layer parts** (gears, plates, pointers, spheres) each take up a span of depth. Spans that
+///   overlap make one layer.
+/// - **Joining parts** (shafts, tubes, pillars, posts, pins: longer along their axis than wide,
+///   or named as one of `joiningKinds`) run between layers. They don't make layers; they stretch
+///   so they still reach every layer they reached assembled.
+/// - **Crosswise parts** (the crank, q1 and the phase device, turning about axes across b1's)
+///   move, unstretched, with the layer part they sit on (`crosswiseAnchors`).
 ///
 /// The layer holding b1's center (the origin) stays put; each layer in front of it moves forward
 /// by `gap` × amount for every layer between, each behind it backward. Between two layers the
@@ -56,15 +56,16 @@ struct ExplodedView: Equatable {
             self.from = from
             self.to = to
         }
-
-        var text: String { from == to ? ExplodedView.text(from) : "\(ExplodedView.text(from)):\(ExplodedView.text(to))" }
     }
 
     /// The amounts there are.
     static let amounts = 0.0...1.0
 
     /// An amount as commands and replies write it: "0", "0.5", "1".
-    static func text(_ amount: Double) -> String { amount.formatted(.number.precision(.fractionLength(0...3))) }
+    static func text(_ amount: Double) -> String {
+        // Not the user's locale: the reply must read back as a command ("0.5", never "0,5").
+        String(format: "%g", (amount * 1000).rounded() / 1000)
+    }
 
     /// The parts, each moved (and a joining part stretched) to its exploded depth. `bounds` gives
     /// each mesh's box in its own frame.
@@ -105,6 +106,8 @@ struct ExplodedView: Equatable {
     static func shape(of item: DrawItem, named name: String, bounds: (min: SIMD3<Float>, max: SIMD3<Float>)) -> Shape {
         let t = item.transform
         let origin = Double(t.columns.3.z)
+        // By name first: the phase sphere's own axis lies along b1's at every new and full moon.
+        if crosswiseAnchors[name] != nil { return .crosswise(at: origin) }
         // A part turned only about b1's axis (or flipped to face the back, or stretched along
         // it) keeps its own z along the world's; anything else turns about an axis across it.
         guard abs(t.columns.2.x) < 1e-4, abs(t.columns.2.y) < 1e-4, t.columns.2.z != 0 else { return .crosswise(at: origin) }
