@@ -23,11 +23,12 @@ dials, and the five back pointers, the spiral pointers' pins following the slot 
 automatically or by hand (`--pointer-reset manual`); the front dial, with the zodiac and the
 movable calendar ring engraved in Greek, the Date pointer, the true Sun's pointer and golden sphere,
 the Moon pointer with its half-silver phase sphere, and the five planets' rings with their
-colored stones and the optional Dragon Hand; on b1's front, the pillars, the Strap and the
+colored stones and the optional Dragon Hand, each ring a disc on its own output tube; on b1's front, the pillars, the Strap and the
 gearing between them: the mean Sun's bar, the Dragon Hand's train, and Mercury's and Venus's
 trains with their pins and slotted followers, and the crown gear that turns the Moon's phase
 sphere; the Circular Plate on the long pillars, with the true Sun's gearing, pin and follower,
-Mars's, Jupiter's and Saturn's trains with their pin-and-slot devices, and the nested output tubes; the crank's gear a1 meshing with b1, with its axle and a
+Mars's, Jupiter's and Saturn's trains with their pin-and-slot devices, and the nested output tubes,
+and its fixed sub-plate held by a bar riveted to the Front Plate; the crank's gear a1 meshing with b1, with its axle and a
 hypothetical knob; and, worked out from the gearing in `--readout`, every back
 dial's reading by name (the Metonic calendar's year and
 month, the Saros cell, the Callippic period, the Games dial's year and festivals, the Exeligmos
@@ -82,8 +83,8 @@ out, steps the date a day, a month or a
 year either way, takes a typed date (`205 BC May 12 13:21` or `-204-05-12T13:21`), jumps to Now,
 turns the crank (drag round its knob: a turn is 78.6 days, `crank <turns>` from a script),
 and runs the mechanism on, forwards or backwards, from an hour to a year a second. Keys: ←/→ a
-day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, scroll or pinch to zoom. View → Plates shows or hides the front and back plates
-and the Circular Plate (all three are shown at first). The bar's Settings button (⌥⌘I) opens a panel with every reconstruction option (the calendar
+day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, scroll or pinch to zoom. View → Plates shows or hides the front and back plates,
+the Circular Plate and the front's ring display (all four are shown at first). The bar's Settings button (⌥⌘I) opens a panel with every reconstruction option (the calendar
 ring, the leap step, the spiral pointers' reset, the Moon phase gearing, the planets' calibration,
 the Dragon Hand, faithful or re-anchored time) and the plates, each labelled hypothetical or a correction where it is one; the
 same settings for the readout and the picture are `--calendar-ring`, `--leap-step`,

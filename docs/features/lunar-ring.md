@@ -98,9 +98,10 @@ hole step would put the ring's months a day off the Moon every 76 years.
 
 **Drawn** (`FrontDialLayout`, `FrontDial`). The ring's marks, names and holes come from
 `FrontDialLayout` with the ring's kind. Both rings' engravings and sink floors are built once, and
-the option picks which is drawn. The lunar-day pointer sits just above the Date pointer. With the
-354 ring, the Sun's pointer and sphere, the Moon pointer and the phase sphere are lifted 1.1 mm to
-clear it, so the default stack is unchanged.
+the option picks which is drawn. The lunar-day pointer sits just above the golden sphere, so it
+passes over the post that holds the Sun's pointer on its ring (step 8e). With the 354 ring, the
+Moon pointer, the phase sphere and b0 are lifted until b0 clears its hub, so the default stack is
+unchanged. Its train and shaft aren't drawn, so the pointer is held by nothing drawn.
 
 ## Files
 
@@ -146,7 +147,7 @@ clear it, so the default stack is unchanged.
 
 ## Known limits
 
-- **The pointer's six gears** are not drawn. BTDR2020 mount their platform on b1's lug, Spoke D's
+- **The pointer's six gears** are not drawn, nor its shaft, so the pointer is held by nothing drawn. BTDR2020 mount their platform on b1's lug, Spoke D's
   block, which the 2021 model uses for the mean Sun's bar, and the 95 and 96 (each about 48 mm
   across) and a third fixed gear at the center would need about three more layers between b1 and
   the Strap, which the 2021 trains fill ([front-gearing.md](front-gearing.md)). BTDR2020 drew them
@@ -173,5 +174,6 @@ clear it, so the default stack is unchanged.
 - No one-hole step every 76 years: b1's 365¼-day turn already gives Callippus's month (owner,
   2026-12-06).
 - One by-hand setting for both rings, `--leap-step`, with one "last set" moment (step 6c).
-- The lunar-day pointer just above the Date pointer, the Sun's and Moon's parts lifted 1.1 mm
-  only with the 354 ring, so the 2021 pictures don't change (step 6c).
+- The lunar-day pointer lifts the Moon's parts only with the 354 ring, so the 2021 pictures don't
+  change (step 6c); it moved from just above the Date pointer to just above the golden sphere, to
+  pass over the Sun's post (owner, 2026-12-07).

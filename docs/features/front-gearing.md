@@ -32,7 +32,8 @@ the crown gear q1 set in the pointer, which turns the phase sphere [F2021-SI §6
 
 ## How to use it
 
-Hide the front plate to see the gearing (it is drawn whether or not the plates are shown):
+Hide the front plate and the ring display to see the gearing (it is drawn whether or not they
+are shown):
 
 ```
 .build/release/Antikythera --render gearing.png --date -204-05-12T13:21 --view front --plates none --dragon-hand on

@@ -19,7 +19,7 @@ Front to back, from the Front Plate:
 
 | Depth | Parts | Thickness |
 |---|---|---|
-| sub-plate | fixed, against the Front Plate's back face; 13.5 mm radius, hole radius 9.0 mm | 1.9 mm |
+| sub-plate | fixed, against the Front Plate's back face; 13.5 mm radius, hole radius 9.0 mm; its bar (below) in its front 0.7 mm | 1.9 mm |
 | front layer | the fixed 56 (center), the 52, the true Sun's 56, the 64 | 1.3 mm |
 | the Circular Plate | on the long pillars' shoulders, 27.5 mm in front of b1 | 2.0 mm |
 | layer 5 | Saturn's slot gear 86 and output gear 86 | 1.3 mm |
@@ -35,8 +35,9 @@ Strap and the plate [F2021-SI §6.2.2], 0.53 mm apart.
 ## How to use it
 
 The Circular Plate is a plate like the front and back ones: shown by default, hidden by leaving it
-out of the plates list. Everything else on this page (the gears, the sub-plate, the arbors, studs,
-crank, pins, follower and tubes) is drawn either way.
+out of the plates list. Everything else on this page (the gears, the sub-plate and its bar, the
+arbors, studs, crank, pins, follower and tubes) is drawn either way. From the front, the ring
+display covers it all too: the commands below leave `display` out of the list.
 
 ```
 .build/release/Antikythera --render plate.png --date -204-05-12T13:21 --view front --plates back,circular
@@ -120,7 +121,17 @@ The surviving gears run from 0.42 to 0.58 [F2021-SI Table S8].
 
 **The sub-plate** holds the fixed 56 and is the bearing for the Date tube [F2021-SI p.50]. Its
 radius is the 56's root circle, so the 52 and the 64 pass clear of it as the plate carries them
-round. The fixed 56 is a solid ring with a hole of 9.0 mm radius, big enough for every output tube.
+round. The fixed 56 is a solid ring with a hole of 9.0 mm radius, big enough for every output tube,
+riveted to the sub-plate by three rivets 11.25 mm out, their low heads (1.6 mm across, 0.15 mm
+high) on the 56's back face, 0.15 mm clear of the turning plate.
+
+**The sub-plate's bar** (step 8e, our interpretation): F2021-SI says only that the fixed 56 is
+"rivetted to a fixed Sub-Plate (not shown)" behind the Front Plate. Here the Dial Plate's cutout
+(66.54 mm) is open for the ring display, so a flat bar, 6.0 mm wide and 0.7 mm thick, lies against
+the Front Plate's back face from 12.5 mm out (inside the sub-plate's edge) straight down to 73.0
+mm, held by two rivets 70.5 mm out on solid plate, beyond b1's teeth and the Circular Plate. It
+passes 0.3 mm over the long pillars' tops, the only parts turning below it that reach that far out
+(`CircularPlateLayout.subPlateBar…`). All sizes and the direction are chosen; pale bronze.
 
 **The tubes.** The Circular Plate's outputs nest outside Venus's in the order of the rings: the
 true Sun's, Mars's, Jupiter's and Saturn's, then the Date tube, fixed to the plate's front, whose
@@ -142,8 +153,8 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   `CircularPlateLayout`.
 - `Sources/Geometry/GearShape.swift`: the fixed 56 and the output gears drawn as solid rings round
   their holes; the slot gears with their slots.
-- `Sources/AntikytheraApp/CircularPlate.swift`: draws the plate, the sub-plate, the arbors and
-  studs, the crank, the pins, the follower and the tubes. `FrontGearTrains.swift` draws the gears.
+- `Sources/AntikytheraApp/CircularPlate.swift`: draws the plate, the sub-plate, its bar and the
+  rivets' heads, the arbors and studs, the crank, the pins, the follower and the tubes. `FrontGearTrains.swift` draws the gears.
 - `Sources/AntikytheraApp/Plate.swift`: `circular` in the plates setting.
 
 ## How it was checked
@@ -166,11 +177,16 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   front layer and sub-plate between the plate and the Front Plate, the five layers in the 9.7 mm;
   the true Sun's pin inside its follower's slot and the follower within asin(1/24) of its gear's
   direction at 401 dates; nothing touching what it shouldn't at those dates (gears, arbors,
-  studs, hubs, sub-plate, crank, pins, follower, tubes, the long pillars and their tenons, the
-  short pillars' tenons above the Strap); everything inside the plate's edge.
+  studs, hubs, sub-plate, its bar and every rivet head, crank, pins, follower, tubes, the long
+  pillars and their tenons, the short pillars' tenons above the Strap); everything but the bar's
+  rivets inside the plate's edge. `subPlateIsHeldByItsBar` (step 8e): the bar overlaps the
+  sub-plate, lies against the Front Plate's back face, at least 0.5 mm thick and a gap over every
+  long pillar's top; its rivets on the bar and on solid plate beyond the cutout, b1's teeth and the
+  Circular Plate; the 56's rivet heads 0.1 mm or more clear of the plate, between its bore and root.
+  Planting the bar flush on the pillars' tops made it fail (one-off, step 8e).
 - `FrontGearLayoutTests/meshingGearsAreTheirPitchRadiiApart` and `FrontGearMeshTests` cover every
   mesh on the plate, the output gears' included.
-- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: all three plates shown at first;
+- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: all three plates and the display shown at first;
   hiding the Circular Plate from the front changes the frame.
 - Four reference pictures re-approved in step 7d (owner, 2026-12-07); step 7e left them unchanged,
   the front plate covering its gearing.
@@ -196,10 +212,10 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 
 ## Known limits
 
-- The sub-plate sits in the Dial Plate's cutout (66.5 mm radius) with nothing fixed holding it: the
-  paper doesn't say how it is fixed behind the Front Plate.
-- No holes are cut in the plate for the arbors, studs or the pillars' tenons; the rivets aren't
-  drawn.
+- The sub-plate's bar is our interpretation: the paper doesn't say how the sub-plate is fixed
+  behind the Front Plate.
+- No holes are cut in the plates for the arbors, studs, the pillars' tenons or the rivets (Part 2);
+  only the rivets' heads are drawn, at the back.
 - The true Sun's pin is on a crank whose size is chosen; F2021 Fig. 6c shows a pin on the arbor's
   end without giving sizes.
 - Calibrating a superior planet by whole teeth re-meshes its pin gear on the original; here the
@@ -220,6 +236,9 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   gear must be the one on the hub (step 7e).
 - **The Circular Plate is a plate in the plates setting,** shown by default, so the gearing on b1
   can still be seen (owner, 2026-12-07).
+- **The sub-plate held by a bar riveted to the Front Plate's back,** always drawn, pale, as our
+  interpretation, not a switch; rivet heads where something is riveted, holes in Part 2 (owner,
+  2026-12-07).
 - **The tubes spread evenly from Venus's 3.9 mm to the Date tube's 8.8 mm** [F2021-SI p.19], 0.98
   mm apart, where 7c's are 0.6 mm apart (step 7d).
 - **Split from the superior planets** (owner, 2026-12-07): the 52 was placed in step 7d, and step

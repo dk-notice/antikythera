@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-07 (step 8d done: Re-anchor; step 8e, every part held, is next)
+Updated: 2026-12-07 (step 8e done: every part held; step 9, video and v1.0, is next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,24 +21,27 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–8d are done;
-  step 8 is split into 8a–8e (owner, 2026-12-07): 8e (every part held) is next, then step 9:
-  start it with `/next-step`.
+- Part 1 (`docs/plan.md`), steps 1–9: the whole mechanism, plain look. Steps 0–8e are done
+  (step 8 was split into 8a–8e, owner, 2026-12-07); step 9 (video and v1.0, then the batch-end
+  checks and the `v1.0` tag) is next: start it with `/next-step`.
 - What exists: b1 and every back gear, drawn meshing and turning with the date, k1 and k2 riding
   round on e3 with the pin in k2's slot; the back plate with its spirals, scales, small dials,
   glyphs and five pointers; the front dial ([front-dial.md](docs/features/front-dial.md)): the
   zodiac and calendar ring engraved in Greek, the ring in its sink with its peg in one of 365
   holes, the Date ring and pointer, the true Sun's ring, pointer and golden sphere, the Moon
   pointer and phase sphere; the five planets' rings with their stones, and with `--dragon-hand on`
-  the Dragon Hand and the eclipse-limit triangles ([planets.md](docs/features/planets.md)); as a switch, Budiselic et al.'s 354-day lunar ring with its
+  the Dragon Hand and the eclipse-limit triangles ([planets.md](docs/features/planets.md)); each ring a
+  disc on its own output tube, the true Sun's pointer on a post on its ring (step 8e); as a switch, Budiselic et al.'s 354-day lunar ring with its
   hypothetical lunar-day pointer ([lunar-ring.md](docs/features/lunar-ring.md)); on b1's front the
   pillars, the Strap and the gearing between them: the mean Sun's bar, the Dragon Hand's train,
   Mercury's and Venus's trains with pins and followers, b0 and the crown gear q1 at the Moon
   pointer ([front-gearing.md](docs/features/front-gearing.md)); the Circular Plate with the fixed 56
-  on its sub-plate, the true Sun's 52 and 56, pin and follower, Mars's, Jupiter's and Saturn's
+  on its sub-plate (held by a bar riveted to the Front Plate), the true Sun's 52 and 56, pin and follower, Mars's, Jupiter's and Saturn's
   trains (the shared 64, pin gears, slot gears, output gears on stepped studs), and the nested
   output tubes to the rings ([circular-plate.md](docs/features/circular-plate.md)); the front, back and Circular Plates
-  shown by default (`--plates`, `plates`, View → Plates).
+  shown by default, and the ring display, an entry of the same setting (`--plates`, `plates`,
+  View → Plates). k2's bracket and the posts holding e4 to e3 on the back. Every fixing step 8e
+  added is our interpretation, always drawn, pale.
   In a window, from `--render` and over the control channel. The window's control bar
   ([window-and-commands.md](docs/features/window-and-commands.md)): Front/Back/Side, a day, month or
   year either way, a typed date (`205 BC May 12 13:21` too), Now, running forwards or backwards
@@ -63,8 +66,6 @@ Keeping it short without losing anything:
   the window holds it in `Viewer.options`) has the pointer reset, the leap step (which also sets
   the lunar ring by hand), the Moon phase gearing, the calendar ring, the planet calibration,
   the Dragon Hand and the time (faithful or re-anchored, `Reanchor`).
-- Step 8e (owner, 2026-12-07) connects the parts now drawn floating, before step 9
-  (`docs/plan.md`, 8e).
 - Every paper the plan uses is in `reference/papers/` (`ASSETS.md`), except CDC2016 (open access,
   read online) and two books, the Almagest and Meeus's *Astronomical Algorithms* [M1998]; none is
   still wanted.
@@ -132,6 +133,10 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Agreed with the step-2 proposal (owner, 2026-12-06): step 2 split into 2a and 2b; the epoch is
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
+- Agreed with the step-8e proposal (owner, 2026-12-07): every fixing always drawn, in the
+  hypothetical color and described as our interpretation of F2021, not a switch; `display` a
+  fourth entry in the plates setting; rivet heads now, holes in Part 2; the Main Plate and frame
+  parked for Part 2 with the case (`docs/ideas.md`). Front reference pictures re-approved.
 - Agreed with the step-8d proposal (owner, 2026-12-07): re-anchoring repeats the 205 BC setup on
   the chosen date (the Sun, Moon, nodes and back dials by mean motion, the planets by their places
   that day), not exact positions everywhere; the modern formulas in a new module, `ModernSky`,
@@ -260,9 +265,13 @@ Only what a step in any area must respect, one line each, with who decided and w
   tubes; a change must keep `CircularPlateLayoutTests` passing, the true Sun's follower on its
   pointer and each superior output gear on its ring
   (`FrontGearingTests/trueSunFollowerPointsWhereThePointerDoes`, `superiorOutputPointsWhereTheRingDoes`).
-- The front's layers above the discs (stones, Date, lunar-day, Dragon Hand, Sun, Moon pointers)
-  come from `FrontDial`'s depths and `FrontDial.lifts`; a new layer or size must keep
-  `FrontDialStackTests` passing (each a gap clear of the next).
+- The front's layers above the discs (stones, Date, Sun with its post, lunar-day, Dragon Hand,
+  Moon pointers) come from `FrontDial`'s depths and `FrontDial.lifts`; a new layer or size must
+  keep `FrontDialStackTests` passing (each a gap clear of the next, each disc held by its own
+  tube, nothing else at the Sun's post's radius). The central parts above the golden sphere.
+- What holds the table's parts (k2's bracket, e4's posts) is in `LunarTable`; a change to the
+  back layers or e-axis gears must keep `BackGearMeshTests/tableFixingsHitNothing` passing. The
+  sub-plate's bar is in `CircularPlateLayout` (`subPlateIsHeldByItsBar`, `nothingCollides`).
 - The front dial's marks, names, holes and sizes are in `FrontDialLayout`, each front part's
   angle in `FrontDials` (from `MainDrive`, `Sun`, `Moon`, `CalendarRing`, `LunarRing`): never a
   rate of its own (`FrontDialTests`). The ring's peg must stay in a hole (`pegAlwaysSitsInAHole`,
@@ -299,8 +308,10 @@ fragment scans, ray tracing, the case and inscriptions, a keyframed camera for v
 ## Known limits
 
 - In 3D: the superior planets' trains run at modules 0.38–0.50, chosen to fit, not published;
-  the sub-plate has nothing fixed holding it
-  ([circular-plate.md](docs/features/circular-plate.md)); no inscriptions beyond the glyphs and the front scales'
+  the fixings added in step 8e are our interpretation
+  ([circular-plate.md](docs/features/circular-plate.md)); nothing drawn holds b1, the back arbors
+  or the plates (no Main Plate: Part 2); the lunar-day pointer is held by nothing drawn
+  ([lunar-ring.md](docs/features/lunar-ring.md)); no inscriptions beyond the glyphs and the front scales'
   names (Part 2); the Parapegma Plates are plain slabs. The pin and
   slot are faint at the window's normal size. `--date` takes only the plain form
   ([window-and-commands.md](docs/features/window-and-commands.md), Known limits).
