@@ -4,8 +4,8 @@
 #   scripts/publish-release.sh v0.2     a draft release "Antikythera 0.2" for tag v0.2, with
 #                                       build/release/Antikythera-v0.2.zip and its .sha256
 #
-# A draft is seen only by the repository's owners until it is published, so the notes and the
-# download can be looked at first. Publish it on GitHub (the release's Edit button), or:
+# A draft is seen only by people with write access to the repository until it is published, so
+# the notes and the download can be looked at first. Publish it on GitHub (the release's Edit button), or:
 #
 #   gh release edit v0.2 --draft=false
 #

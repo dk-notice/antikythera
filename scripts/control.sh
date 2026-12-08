@@ -32,7 +32,7 @@ if [ "$1" = --socket ]; then
     shift 2
 fi
 if [ $# -eq 0 ]; then
-    echo "usage: scripts/control.sh [--socket <path>] date <date> | view front|back|side | crank <turns> | camera <yaw> <pitch> <distance> | plates <list> | capture <file.png> | readout | pointer-reset auto|manual | reset | leap-step auto|manual | step-ring | moon-phase <gearing> | calendar-ring 365|354 | video <path> from <date> to <date> … | video status|cancel" >&2
+    echo "usage: scripts/control.sh [--socket <path>] date <date> | view front|back|side | crank <turns> | camera <yaw> <pitch> <distance> | plates <list> | capture <file.png> | readout | pointer-reset auto|manual | reset | leap-step auto|manual | step-ring | moon-phase <gearing> | calendar-ring 365|354 | video <path> from <date> to <date> … | video status|cancel | about" >&2
     exit 2
 fi
 if [ ! -S "$socket" ]; then
