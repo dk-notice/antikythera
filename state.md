@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-07 (step 9b done: batch-end checks, Part 1 tagged v1.0; Part 2's first batch to choose)
+Updated: 2026-12-07 (Part 2's batches chosen: batch 2, steps 10–14; next a light-step, then step 10)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -26,8 +26,9 @@ Keeping it short without losing anything:
   of finished steps and the feature pages ([docs/features/README.md](docs/features/README.md));
   what Part 1 had to meet: `docs/plan.md`, Part 1. The owner used v1.0 by hand: it works and the
   controls feel good (owner, 2026-12-07).
-- Next: choose Part 2's first batch with the owner from `docs/ideas.md` and write it into
-  `docs/plan.md` (Part 2's "How it works"), then start its first step with `/next-step`.
+- Batch 2 (v1.1), "Honest and explained", is steps 10–14 in `docs/plan.md`; batches 3–6 are
+  outlines there (owner, 2026-12-07). Next: a `/light-step` for `docs/tweaks.md`, then step 10
+  with `/next-step`.
 - Lepine (`dk-notice/lepine`, beside this project) is still the source for anything more of its
   renderer (ray tracing in Part 2); Foldscape (`dk-notice/foldscape`) was the model for video.
 - Reading the papers: `ASSETS.md`, "Reading the papers".
@@ -42,8 +43,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   where it fits, not shared as a package (owner, 2026-12-06).
 - Reconstruction: Freeth et al. 2021 front with the 2006/2008 back gearing it adopts (owner,
   2026-12-06).
-- Part 1 is the whole mechanism in a plain look; ray tracing, the corroded "as found" look, the
-  case and Greek inscriptions are Part 2 (owner, 2026-12-06).
+- Part 1 is the whole mechanism in a plain look; ray tracing, the case and Greek inscriptions are
+  Part 2 (owner, 2026-12-06). The corroded "as found" look was later turned down for the evidence
+  view and the fragments in place (`docs/ideas.md`, "Not wanted").
 - Every action runs without the window: command-line options and a control channel over a local
   socket (`scripts/control.sh`). No MCP server (owner, 2026-12-06).
 - Video through AVFoundation, as in Foldscape; no ffmpeg (owner, 2026-12-06).
@@ -172,8 +174,8 @@ Only what a step in any area must respect, one line each, with who decided and w
 
 A real-time, date-driven Metal model of the Antikythera Mechanism built "the Lepine way": every
 part positioned from the input date through the real gear ratios, tested against published facts
-and the real sky, and honest about what is reconstructed. Later: the "as found" look from the
-fragment scans, ray tracing, the case and inscriptions, a keyframed camera for videos.
+and the real sky, and honest about what is reconstructed. Later: the real fragments' scans in
+place, ray tracing, the case and inscriptions, a keyframed camera for videos.
 
 ## Open questions
 

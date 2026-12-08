@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v1.0`; Part 2's first batch is to be chosen with the owner.
+**Status:** Part 1 (steps 1–9) done, tagged `v1.0`. Part 2's batch 2 (steps 10–14) chosen; next a `/light-step` for the tweaks, then step 10.
 
 ## Finished steps
 
@@ -528,3 +528,60 @@ How it works (keep this; adjust with the owner):
 Batches are chosen from the owner's wishes and `docs/ideas.md` (marked "Planned: step N" there;
 the details stay in that file). The batches after the current one are outlines: before starting
 each, re-read it with the owner after they've used the result, and adjust.
+
+Batches agreed (owner, 2026-12-07): batch 2 as below; batches 3–6 as outlines, in that order.
+Before batch 2, a `/light-step` for the waiting tweaks in `docs/tweaks.md`.
+
+## Batch 2 (v1.1) — Honest and explained
+
+The app shows how much of the machine is evidence and explains itself to a stranger.
+
+### 10 — Cleanup: re-anchoring checked in Mechanism
+
+Both parked items from step 9b's review (`docs/ideas.md`, "Working on the project"): the
+re-anchored glyph dates worked out in `EclipseGlyphs` (an `options:` on `cycle`, `fullMoon`,
+`newMoon`) instead of `Readout`, tested against `BackDials`; and a re-anchored case for the drawn
+gearing's followers and output gears (`FrontGearingTests`). No change on screen. If the new test
+shows a fault, it is fixed here or raised with the owner.
+
+### 11 — Evidence view
+
+A switch that tints every part by how well it is attested: survives, forced by the evidence, or
+hypothetical ([ideas.md](ideas.md), "Evidence view"), and an evidence-only preset that hides
+every hypothetical part. A field of the options value, with a command-line option and a
+control-channel command. Inscriptions and markings join it in batch 3.
+
+### 12 — Guide mode
+
+A help mode tinting each dial region its own color, with a side panel of one plain explanation
+card per dial, General help and the other side's description ([ideas.md](ideas.md), "Guide
+mode"). The cards' text is data, not UI code.
+
+### 13 — Gear-train schematic
+
+Every train from b1 to each output as a flat diagram, from the same tooth counts as the model,
+in a panel and as an SVG from the command line ([ideas.md](ideas.md), "Gear-train schematic").
+
+### 14 — Batch-end checks and v1.1
+
+`docs/howto.md`, "Batch-end checks"; tag `v1.1`.
+
+## Later batches (outlines)
+
+Re-read each with the owner before starting it, after they've used the batch before.
+
+- **Batch 3 (v1.2) — Frame, case and inscriptions:** the Main Plate and what holds the plates
+  (moves the back depths); the case and its covers; the inscriptions (month names and year
+  numbers, Front and Back Cover Inscriptions, the Parapegma with the zodiac's index letters, the
+  Age of the Moon scale, the planet rings' synodic marks and letters, the Earth's dome); Greek or
+  English lettering as a setting; the evidence view extended to inscriptions and markings. May
+  split into two batches.
+- **Batch 4 (v1.3) — Real light:** ray tracing from Lepine; used patina; the fragments' scans in
+  place. After batch 3, so it lights the finished model.
+- **Batch 5 (v1.4) — Film:** a keyframed camera and date timeline; Carman & Di Cocco's
+  moon-phase gears drawn; settings remembered between launches.
+- **Batch 6 (v1.5) — The real sky:** the true-sky overlay; modern aids for the viewer's
+  location; eclipse glyph times by the ZigZag Model; skipped days on the Metonic dial; the uneven
+  zodiac as a setting.
+- **Not scheduled:** the education piece (writing, not the app); switchable reconstructions
+  (blocked by data).

@@ -54,7 +54,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 ## Look
 
 - **Ray tracing,** as in Lepine: bronze reflecting bronze, the stones' sparkle (Part 2).
-- **Evidence view:** a switch that colors every part by how well it is attested: survives (the
+- **Evidence view** (**Planned: step 11,** markings in batch 3)**:** a switch that colors every part by how well it is attested: survives (the
   30 gears of [F2021-SI Table S8]), forced by the evidence (the authors' "forced by the data":
   Metonic, Saros and lunar-anomaly gearing), or hypothetical (planet trains, Dragon Hand,
   Callippic gearing) [F2021-SI p.2]. Shows at a glance how much of the machine is reconstruction
@@ -64,7 +64,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   glyphs and index letters [F2014], Fragment C's zodiac and calendar marks [CE2019; ECT2010],
   about 80 of the calendar holes [V2025-ZOD], 27 of the 30 surviving gears in Fragment A
   [F2021-SI p.1–2]. A field of the options value, so the command line and control channel have it.
-- **Evidence-only preset:** one click hides every hypothetical part (planets, Dragon Hand,
+- **Evidence-only preset** (**Planned: step 11**)**:** one click hides every hypothetical part (planets, Dragon Hand,
   Callippic gearing), leaving the front with the Sun and Moon only, as the Thessaloniki team's
   models include only what is proven [AUTH2019]. A companion to the evidence view.
 - **Fragments in place:** the real fragments' scans (A, B, C, G-1, CC BY 4.0 [NYU-FRAG])
@@ -83,7 +83,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   (`BackLayout.layerMiddles`), so it waits for the case.
 - **Lettering: both** (owner, 2026-12-06): a setting switching between Greek capitals as
   inscribed and English labels and transliterations.
-- **Guide mode** (owner, 2026-12-06: would like): a help mode that tints each dial region its own
+- **Guide mode** (**Planned: step 12**; owner, 2026-12-06: would like): a help mode that tints each dial region its own
   color (front: calendar ring, zodiac, Moon, planets; back: Metonic, Games, Saros, Exeligmos) and
   shows a side panel with one explanation card per dial in the matching color, plus General help,
   the other side's description, and Close. Modeled on Skoulatos & Brandl's digital model, the help
@@ -95,7 +95,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Remember settings between launches:** the Settings panel's choices kept for the next launch,
   the command line overriding them. Left out of step 8b so the command line and the window can't
   disagree about where a setting came from (owner, 2026-12-07).
-- **Gear-train schematic:** every train from b1 to each output as a flat diagram, as in Lin &
+- **Gear-train schematic** (**Planned: step 13**)**:** every train from b1 to each output as a flat diagram, as in Lin &
   Yan's models [BRU2020 Fig. 14]; an explanatory view beside the 3D model.
 
 ## Video
@@ -114,13 +114,13 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## Working on the project
 
-- **Re-anchored glyph dates in Mechanism, not the App** (batch-end review, step 9b): `Readout`'s
+- **Re-anchored glyph dates in Mechanism, not the App** (**Planned: step 10**; batch-end review, step 9b): `Readout`'s
   `currentGlyph`, `nextGlyph` and `glyphLine` shift the Saros cycle and each eclipse date by the
   re-anchor's month shift themselves, a rule about what the dial reads. If `BackDials` ever
   re-anchors differently, the readout goes wrong with no Mechanism test noticing. Fix: give
   `EclipseGlyphs.cycle`, `fullMoon` and `newMoon` an `options:` and test them re-anchored against
   `BackDials`, as `EclipseGlyphsTests` does faithfully. A cleanup step.
-- **Drawn gearing checked against the dials when re-anchored** (batch-end review, step 9b):
+- **Drawn gearing checked against the dials when re-anchored** (**Planned: step 10**; batch-end review, step 9b):
   `FrontGearingTests`' `followerPointsWhereTheRingDoes`, `trueSunFollowerPointsWhereThePointerDoes`
   and `superiorOutputPointsWhereTheRingDoes` run only faithful; `Reanchor` promises each ring
   stays a fixed angle off its follower when re-anchored; `ReanchorTests` checks this for the
