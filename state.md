@@ -24,8 +24,8 @@ Keeping it short without losing anything:
 - Batch 2 (v0.2), "Shippable", is done (steps 10–14): `v0.2` is tagged and released on GitHub,
   the first download (signed and notarized). What exists: the plan's table of finished steps and
   the feature pages ([docs/features/README.md](docs/features/README.md)).
-- Next: batch 3 (v0.3), "How it fits together" (steps 15–19: one train at a time, its layout
-  drawing, exploded view, labels), added before "Frame and case" (owner, 2026-12-08). Re-read its
+- Next: batch 3 (v0.3), "How it fits together" (steps 15–21: a connection audit and its fixes,
+  one train at a time, its layout drawing, exploded view, labels), added before "Frame and case" (owner, 2026-12-08). Re-read its
   outline in `docs/plan.md` with the owner before starting it, once they've used v0.2. `v1.0`
   ends batch 5; the batches' order and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
 

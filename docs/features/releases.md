@@ -105,7 +105,7 @@ Once per Mac, it needs:
 - `publish-release.sh` has not made a release: its first is step 14's `v0.2`. Only its refusals
   were run: with the tag not on GitHub, and with a `.commit` file naming another commit; each
   stopped before `gh` with its message (one-off, step 13).
-- Opening the download on a Mac that never built it: planned for step 26. The quarantine check
+- Opening the download on a Mac that never built it: planned for step 28. The quarantine check
   above stands in for it.
 - How the icon looks in the Dock and Finder at every size.
 

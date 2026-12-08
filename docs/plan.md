@@ -582,7 +582,7 @@ Done (2026-12-07). A switch that tints every part by its evidence class (survive
 hypothetical) and an evidence-only preset that hides every hypothetical part
 ([evidence-view.md](features/evidence-view.md)). Agreed with the proposal (owner, 2026-12-07): a
 view setting beside the plates, not a field of the options value, as it moves nothing; the
-classes in Mechanism with their sources. Inscriptions and markings join it in step 25.
+classes in Mechanism with their sources. Inscriptions and markings join it in step 27.
 
 ### 12 — Settings remembered between launches
 
@@ -617,95 +617,113 @@ numbers are the expected ones; a batch's outline may change them when it is writ
 ### Batch 3 (v0.3) — How it fits together
 
 Added by the owner (2026-12-08), before the frame: to understand how the parts work together, and
-the core of the educational version later. Order agreed (owner, 2026-12-08): the chains first,
-since the other three steps use them; the drawing next, as a cheap check of the chains on paper;
-labels last, as they read best on an exploded single train.
+the core of the educational version later. Order agreed (owner, 2026-12-08): every part driven
+and held first, since the audit's "what drives it" is the chain the train steps follow; then the
+chains; the drawing next, as a cheap check of the chains on paper; labels last, as they read best
+on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
 
-- **15 — One train at a time:** each output's chain from b1 to its pointer or ring, as data in
+- **15 — Connection audit:** every drawn part listed with what drives it (a meshing gear, its
+  arbor, a pin and slot, fixed) and what holds it (an arbor, a stud, a plate, a bracket, a tube),
+  from the model's own data, printed by `--connections`. A test fails when a drawn part has no
+  driver or no holder, unless it is a listed known gap naming the step that fixes it, so no new
+  part arrives floating and the gaps only shrink. Hiding the hypothetical parts, which takes away
+  k2's and e4's fixings, is allowed and marked so.
+- **16 — Connection fixes before the frame:** the gaps the audit finds that don't depend on the
+  frame, starting with the Moon's phase sphere: q1's axle along the Moon pointer out to the
+  sphere [W2006; F2021-SI §6.2.4], q1's opening cut in the pointer's hub, and b0's and q1's teeth
+  set to mesh. Then Venus's long-arbor bracket on Spoke C [F2021-SI §5.4], Spoke A's countersink
+  and the rivets on b1's spokes, and whatever else the audit finds on the front. The lunar-day
+  pointer (354 ring) is held by nothing because its train isn't drawn (owner, 2026-12-07): the
+  proposal asks the owner how to hold it (a plain shaft, or the pointer hidden with a note).
+  Left to later steps, each listed in the audit: holes in every plate for arbors, studs, the
+  pillars' tenons and rivets, and what holds b1 and the back arbors (step 22, the frame, which
+  moves the back depths); the crank axle's bearing (step 23, the case); the mean Sun's tube
+  ending bare under Carman & Di Cocco's phase setting (step 34, their gears drawn).
+- **17 — One train at a time:** each output's chain from b1 to its pointer or ring, as data in
   Mechanism: each planet, the true Sun, the Moon, the nodes, each back dial. Pick an output and
   only its chain is shown, everything else hidden or dimmed: a setting in the Settings panel, a
   View menu item, a control command, and `--train <output>` for `--render` and `--video`.
   `--train <output>` on its own prints the chain as text, crank to pointer, with the running
   ratio at each step, from the model's own data.
-- **16 — A single train on the command line:** `--layout` gains `--train <output>`: only that
+- **18 — A single train on the command line:** `--layout` gains `--train <output>`: only that
   chain drawn, each gear's pitch circle with its name, tooth count and the running ratio. The
   front layout first draws the front gearing it lacks today (Mercury's and Venus's trains on b1,
   the superior planets' trains behind the Circular Plate).
-- **17 — Exploded view:** the layers pulled apart along their axes so each part sits at its own
+- **19 — Exploded view:** the layers pulled apart along their axes so each part sits at its own
   depth with clear space between, as an amount from 0 (assembled) to 1 (fully apart), so it can
-  be animated. Worked out from each part's layer, not fixed depths, so step 20's frame doesn't
+  be animated. Worked out from each part's layer, not fixed depths, so step 22's frame doesn't
   break it. Works with one train: one train, exploded, is the main use.
-- **18 — Labels:** each part's name and tooth count engraved on its face, like the original
+- **20 — Labels:** each part's name and tooth count engraved on its face, like the original
   inscriptions, turning with the gear ("r1 · 63"), with the text-as-geometry technique the glyph
-  letters use; in a clearly modern style (typeface or fill distinct from step 25's Greek
+  letters use; in a clearly modern style (typeface or fill distinct from step 27's Greek
   lettering) so no one takes them for original markings. One switch turns all labels on or off,
   off by default; no clicking on parts (owner, 2026-12-08). The text comes from the same data as
   the model (`Evidence`, the tooth-count tables), never typed separately; a test checks that
   every drawn part has a name, a train and at least one source.
-- **19 — Batch-end checks and v0.3.**
+- **21 — Batch-end checks and v0.3.**
 
 ### Batch 4 (v0.4) — Frame and case
 
-- **20 — The frame:** the Main Plate and what holds the plates: the brackets holding down b1's
+- **22 — The frame:** the Main Plate and what holds the plates: the brackets holding down b1's
   rim, the spacers (F2021-SI Fig. S16). Moves every depth on the back
   (`BackLayout.layerMiddles`), so it comes first.
-- **21 — The case and its covers.**
-- **22 — Batch-end checks and v0.4.**
+- **23 — The case and its covers.**
+- **24 — Batch-end checks and v0.4.**
 
 ### Batch 5 (v1.0) — Inscriptions
 
-- **23 — Back inscriptions:** the Metonic month names and year numbers; the skipped-day numbers
+- **25 — Back inscriptions:** the Metonic month names and year numbers; the skipped-day numbers
   on the Metonic cells and the reading of the day within the month; the Back Cover Inscription.
-- **24 — Front inscriptions:** the Parapegma with the zodiac's index letters; the Age of the Moon
+- **26 — Front inscriptions:** the Parapegma with the zodiac's index letters; the Age of the Moon
   scale and the Earth's dome; the planet rings' synodic marks and index letters; the Front Cover
   Inscription.
-- **25 — Lettering and evidence:** Greek capitals as inscribed or English labels, as a setting;
+- **27 — Lettering and evidence:** Greek capitals as inscribed or English labels, as a setting;
   the evidence view extended to the inscriptions and markings.
-- **26 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
+- **28 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release.
 
 ### Batch 6 (v1.1) — Real light
 
-- **27 — Ray tracing,** from Lepine.
-- **28 — Used patina.**
-- **29 — The fragments' scans in place,** last so they are fitted to the final model and lit as
+- **29 — Ray tracing,** from Lepine.
+- **30 — Used patina.**
+- **31 — The fragments' scans in place,** last so they are fitted to the final model and lit as
   it is.
-- **30 — Batch-end checks and v1.1.**
+- **32 — Batch-end checks and v1.1.**
 
 ### Batch 7 (v1.2) — Film
 
-- **31 — A keyframed camera and date timeline** for videos.
-- **32 — Carman & Di Cocco's moon-phase gears drawn.**
-- **33 — Batch-end checks and v1.2.**
+- **33 — A keyframed camera and date timeline** for videos.
+- **34 — Carman & Di Cocco's moon-phase gears drawn.**
+- **35 — Batch-end checks and v1.2.**
 
 ### Batch 8 (v1.3) — The real sky
 
-- **34 — True-sky overlay,** with fuller modern series (VSOP87, ELP) in `ModernSky`.
-- **35 — Eclipse glyph times by the ZigZag Model.**
-- **36 — Modern aids for the viewer's location;** needs 34 (visibility) and 35 (glyph hours).
-- **37 — The uneven zodiac as a setting.**
-- **38 — Batch-end checks and v1.3.**
+- **36 — True-sky overlay,** with fuller modern series (VSOP87, ELP) in `ModernSky`.
+- **37 — Eclipse glyph times by the ZigZag Model.**
+- **38 — Modern aids for the viewer's location;** needs 36 (visibility) and 37 (glyph hours).
+- **39 — The uneven zodiac as a setting.**
+- **40 — Batch-end checks and v1.3.**
 
 ### Batch 9 (v1.4) — Explained
 
-- **39 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
+- **41 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
   tinted its own color"): a side panel lists one card per dial, front (calendar ring, zodiac, Sun
   and Date pointer, Moon, planets, Parapegma) and back (Metonic, Saros, Games, Callippic marked
   hypothetical, Exeligmos), plus General help. Picking a card spotlights its dial (its parts in
   their own colors, the rest dimmed), turns the view to its side, and shows a short plain
-  paragraph with the dial's live reading from `--readout`. The spotlight builds on step 15's
+  paragraph with the dial's live reading from `--readout`. The spotlight builds on step 17's
   train selection rather than doing it again. The cards' text is data: one Markdown file the app
   loads, readable on GitHub. Commands `guide <dial>|off` (the reply gives the card) and
   `--guide <dial>` for `--render` and `--video`. Clicking a part to open a card: not wanted
   (owner, 2026-12-08). A proposal was agreed on 2026-12-08 but no code was kept; its "Is there a
   better way?" check is done. The education outline can feed the cards' wording.
-- **40 — Gear-train schematic:** every train from b1 to each output as a flat diagram, from the
+- **42 — Gear-train schematic:** every train from b1 to each output as a flat diagram, from the
   same tooth counts as the model, in a panel and as an SVG from the command line. Builds on step
-  16's single-train layout and step 15's text rather than doing them again.
-- **41 — The guided tour:** on step 31's timeline, the camera moving to each of step 39's
+  18's single-train layout and step 17's text rather than doing them again.
+- **43 — The guided tour:** on step 33's timeline, the camera moving to each of step 41's
   spotlit dials and the date run to show it working, also written as a movie (owner,
   2026-12-08).
-- **42 — Batch-end checks and v1.4.**
+- **44 — Batch-end checks and v1.4.**
 
 ### Not scheduled
 
