@@ -146,7 +146,7 @@ gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
 - The layer order against the 2021 model's own 3D model, which isn't published: only its
   outputs' order [F2021-SI §6.2.3] and the evidence pictures [F2021-SI Fig. S22] constrain it.
 - b0's and q1's teeth as solids: the test checks q1's tips sit in b0's gaps, not that the crown's
-  flat-sided teeth never touch b0's round ones away from the tips.
+  teeth never touch b0's away from the tips.
 
 Pale bronze marks the hypothetical parts: the gears but r1, the arbors, pins, followers, Mercury's
 disk, the bar, b0, the tubes and the Strap. Bronze marks what survives: r1, Venus's disk and the
@@ -157,7 +157,7 @@ D-plate (Fragment D), Spoke D's block, the pillars, and q1 (Fragment C).
 - With Carman & Di Cocco's phase setting b0 and q1 are hidden, and the mean Sun's tube ends under
   the Moon pointer with nothing on it.
 
-- The axle has no bearings or straps drawn: it lies in its groove in the pointer.
+- The axle has no bearings, straps or groove drawn: it lies half sunk in the pointer's front face.
 - The bracket on Spoke C's raised flat that holds Venus's long arbor [F2021-SI §5.4] isn't drawn,
   nor the countersink on Spoke A, nor the rivets.
 - Spoke D's block is drawn as a box, without its taper or pin hole.

@@ -148,7 +148,7 @@ Dragon Hand fitted, else the mean Sun's (step 16a); its train isn't drawn, so no
 
 ## Known limits
 
-- **The pointer's six gears** are not drawn, nor its shaft, so the pointer is held by nothing drawn. BTDR2020 mount their platform on b1's lug, Spoke D's
+- **The pointer's six gears** are not drawn, so nothing drawn turns the pointer; its hub rides on the tube passing up through it (step 16a). BTDR2020 mount their platform on b1's lug, Spoke D's
   block, which the 2021 model uses for the mean Sun's bar, and the 95 and 96 (each about 48 mm
   across) and a third fixed gear at the center would need about three more layers between b1 and
   the Strap, which the 2021 trains fill ([front-gearing.md](front-gearing.md)). BTDR2020 drew them

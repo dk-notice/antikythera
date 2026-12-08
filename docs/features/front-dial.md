@@ -108,9 +108,9 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   true Sun ring has a little golden sphere with pointer" [F2021 Fig. 7]). Above the sphere, the
   parts that turn on the central axis and so must pass over the Sun's post: with the 354 ring
   the lunar-day pointer, with the Dragon Hand the hand, then the Moon pointer, carrying the phase
-  sphere 20 mm out (chosen). The sphere is centered on its axle, which lies in a groove along the
-  pointer's front face, so it sits in a ring in the pointer and hangs 3 mm below it; q1 and b0
-  hang below the hub (step 16a). The Moon's parts stand so the lowest, b0, is a gap above the
+  sphere 20 mm out (chosen). The sphere is centered on its axle, which lies half sunk in the
+  pointer's front face, so it sits in a ring in the pointer and reaches 3 mm below the axle; q1
+  stands in the hub across the axle, half of it below, and b0 lies below the hub (step 16a). The Moon's parts stand so the lowest, b0, is a gap above the
   golden sphere. Each optional pointer lifts them until b0 clears its hub by a gap, so without
   them the stack is unchanged.
 - **Colors:** the hypothetical pointers that lie over the pale rings (the Sun's, the lunar-day
@@ -202,7 +202,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   the center ([ideas.md](../ideas.md)).
 - **Sizes chosen:** the discs' thickness and depths, the posts and the spheres' places are chosen;
   each ring a disc on its tube is our interpretation.
-- **The lunar-day pointer** (354 ring) rides on the tube under it, but nothing drawn turns it:
+- **The lunar-day pointer** (354 ring) rides on the tube passing up through it, but nothing drawn turns it:
   its train isn't drawn ([front-gearing.md](front-gearing.md)).
 - **The scales are even,** as in 2021: the uneven zodiac is a parked idea.
 - **The 354-day lunar ring** and its pointer: [lunar-ring.md](lunar-ring.md).

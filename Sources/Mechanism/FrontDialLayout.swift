@@ -201,7 +201,7 @@ public enum FrontDialLayout {
         FrontGearing.gear("b0").spec.pitchRadius + FrontGearing.q1.thickness / 2 + FrontGearing.q1.module
     }
     /// The phase sphere's axle, which q1 turns: along the Moon pointer from q1's inner face out to
-    /// the sphere's center, half sunk in a groove in the pointer's front face, so its middle is on
+    /// the sphere's center, half sunk in the pointer's front face (no groove drawn), so its middle is on
     /// that face (chosen, step 16a). An axle turning the sphere passes through its center, so the
     /// sphere's center is on it, and the pointer has a ring round the sphere's middle.
     public static let phaseAxleRadius = 0.3  // chosen: not published (step 16a)

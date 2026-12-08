@@ -43,7 +43,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 13 | Release pipeline: the app icon (the front dial at the epoch, rendered by the app), the version written once in `AboutPanel`, Antikythera → About Antikythera with credits and license, `--version` and `about`; `scripts/make-release.sh` builds a tag in a scratch worktree, signs it with the Developer ID and the hardened runtime, notarizes, staples, checks the unpacked download with Gatekeeper and zips it; `scripts/publish-release.sh` makes a draft GitHub release; the whole pipeline run on a local tag, Apple accepting it |
 | 14 | Batch-end checks for batch 2: the docs read against the code and corrected; a fresh-eyes review (fractions divide out common factors before multiplying, so far finer moments no longer overflow; anchors only from 3000 BC to AD 3000, greyed out in the Settings panel outside it; `5 May 12 BC` refused, not misread; `FrontDials.degrees` never 360; every command sorted in `SavedSettings.remember`); `state.md` trimmed; the README rewritten for a stranger with a Download section; `CHANGELOG.md`, whose section for a version becomes its release notes; tagged `v0.2` and released on GitHub |
 | 15 | Connection audit: every drawn part named in Mechanism's `Connections` with what drives it (fixed, by hand, a mesh, a part it turns with, a pin in its slot) and what holds it, each part's evidence class taken from the same entry; `--connections` prints it with the known gaps (steps 16, 22, 23, 34) and the parts held only by hypothetical ones; `ConnectionAuditTests` checks the table and the scene both ways, no loops, b1 driven from the crank |
-| 16a | The phase device held and meshed: the phase sphere centered on q1's axle, which lies along the Moon pointer's front face, the sphere in a ring in the pointer and q1 in an opening in its hub, the Moon's parts standing higher to clear the golden sphere; q1's turn set from b0's so their teeth always mesh (`PhaseDeviceTests`); the lunar-day pointer's hub riding on the tube under it, its train an unplanned gap in the audit (owner, 2026-12-08) |
+| 16a | The phase device held and meshed: the phase sphere centered on q1's axle, which lies along the Moon pointer's front face, the sphere in a ring in the pointer and q1 in an opening in its hub, the Moon's parts standing higher to clear the golden sphere; q1's turn set from b0's so their teeth always mesh (`PhaseDeviceTests`); the lunar-day pointer's hub riding on the tube passing up through it, its train an unplanned gap in the audit (owner, 2026-12-08) |
 
 ## Batch-end checks
 
@@ -639,7 +639,7 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
     out to the phase sphere [W2006; F2021-SI §6.2.4], the sphere centered on it, sitting in an
     opening in the pointer (an axle turning the sphere must pass through its center), so the
     Moon's parts stand higher; q1's opening cut in the pointer's hub; b0's and q1's teeth set to
-    mesh, with a test. The lunar-day pointer (354 ring) rides on the central tube under it, and
+    mesh, with a test. The lunar-day pointer (354 ring) rides on the central tube passing up through it, and
     its train is listed in the audit as not planned (owner, 2026-12-08, keeping the decision of
     2026-12-07 not to draw it).
   - **16b — The fixings on b1's spokes:** Venus's long-arbor bracket on Spoke C's raised flat
