@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 14 done: batch 2 ended, `v0.2` released)
+Updated: 2026-12-08 (step 14 done: batch 2 ended, `v0.2` released; then two light sessions: pure 2021 defaults with Alternative reconstructions, and the Epoch button)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
