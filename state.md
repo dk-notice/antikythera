@@ -24,9 +24,10 @@ Keeping it short without losing anything:
 - Batch 2 (v0.2), "Shippable", is done (steps 10–14): `v0.2` is tagged and released on GitHub,
   the first download (signed and notarized). What exists: the plan's table of finished steps and
   the feature pages ([docs/features/README.md](docs/features/README.md)).
-- Next: batch 3 (v0.3), "Frame and case" (steps 15–17). Re-read its outline in `docs/plan.md`
-  with the owner before starting it, once they've used v0.2. `v1.0` ends batch 4; the batches'
-  order and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
+- Next: batch 3 (v0.3), "How it fits together" (steps 15–19: one train at a time, its layout
+  drawing, exploded view, labels), added before "Frame and case" (owner, 2026-12-08). Re-read its
+  outline in `docs/plan.md` with the owner before starting it, once they've used v0.2. `v1.0`
+  ends batch 5; the batches' order and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
 
 ## Decisions that steer future work
 
@@ -189,7 +190,7 @@ later batches.
 
 Each feature page's "Known limits" holds them; the ones a stranger meets first:
 [back-gearing-3d.md](docs/features/back-gearing-3d.md) (nothing drawn holds b1, the back arbors
-or the plates: the frame is batch 3), [circular-plate.md](docs/features/circular-plate.md)
+or the plates: the frame is batch 4), [circular-plate.md](docs/features/circular-plate.md)
 (modules chosen to fit), [re-anchor.md](docs/features/re-anchor.md),
 [evidence-view.md](docs/features/evidence-view.md), [releases.md](docs/features/releases.md)
 (Apple silicon and macOS 27 only), [video.md](docs/features/video.md),
