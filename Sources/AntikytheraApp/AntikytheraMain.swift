@@ -2,7 +2,7 @@ import Foundation
 import Mechanism
 import Renderer
 
-/// Entry point: `--render`, `--video`, `--readout`, `--glyphs`, `--layout`, `--connections` and `--version` run without a window and exit; anything else opens
+/// Entry point: `--render`, `--video`, `--readout`, `--glyphs`, `--layout`, `--connections`, `--train` and `--version` run without a window and exit; anything else opens
 /// the window (`LaunchOptions` lists the options).
 @main
 enum AntikytheraMain {
@@ -25,6 +25,8 @@ enum AntikytheraMain {
             print(AboutPanel.text)
         case .connections:
             exit(MainActor.assumeIsolated { ConnectionAudit.print(options.reconstruction(at: Epoch.moment)) })
+        case .train(let output):
+            print(TrainListing.text(output, options: options.reconstruction(at: Epoch.moment))!)
         case .layout(let path, let face):
             let url = URL(fileURLWithPath: path)
             do {
@@ -83,7 +85,8 @@ enum AntikytheraMain {
             print("Writing \(movie.summary) to \(movie.path)")
             let step = max(1, movie.frameCount / 10)
             try await movie.write(scene: scene, renderer: renderer, plates: options.plates,
-                                  options: options.reconstruction(at: movie.from), evidence: options.evidence) { done in
+                                  options: options.reconstruction(at: movie.from), evidence: options.evidence,
+                                  train: options.train) { done in
                 if done % step == 0 || done == movie.frameCount { print("  \(done)/\(movie.frameCount) frames") }
             }
             print("Wrote \(movie.path)")
@@ -103,7 +106,7 @@ enum AntikytheraMain {
         let moment = options.moment
         return try renderer.renderOffscreen(scene.scene(at: moment, camera: OrbitCamera(options.view).camera,
                                                         plates: options.plates, options: options.reconstruction(at: moment),
-                                                        evidence: options.evidence),
+                                                        evidence: options.evidence, train: options.train),
                                             width: width, height: height)
     }
 }

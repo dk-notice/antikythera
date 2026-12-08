@@ -9,8 +9,9 @@ import Foundation
 /// Mercury's arbor turns because b1 carries it round the fixed 51, and b1 belongs to Mercury's
 /// train though nothing meshes with it. So both links are followed: the drive, and the holder
 /// when the holder moves. Fixed holders (the plates, the fixed tube) are left out: they hold the
-/// train but don't move it. So are the nested tubes on the central axis: each turns freely on the
-/// one inside it, which bears it but doesn't carry it (Venus's tube on Mercury's).
+/// train but don't move it. So are bearings, which hold a part on its own axis without carrying
+/// it round: the nested tubes on the central axis (Venus's tube turns on Mercury's) and the back
+/// shafts (e3 turns on e2's).
 ///
 /// Each part's turns come from the teeth, as exact fractions, in turns for one turn of b1 (one
 /// year, 365¼ days), positive clockwise seen from the front (`CLAUDE.md`, "Sign convention").
@@ -77,8 +78,7 @@ public enum Trains {
     public static func chain(_ output: Output, options: ReconstructionOptions = .standard) -> [Link]? {
         guard output.isFitted(options) else { return nil }
         let table = Dictionary(Connections.all(options).map { ($0.part, $0) }, uniquingKeysWith: { first, _ in first })
-        let names = parts(from: output.ends, table: table)
-        let order = ordered(names, table: table)
+        let order = ordered(from: output.ends, table: table)
         var rates = Rates(table: table)
         return order.map { name in
             let entry = table[name]!
@@ -98,58 +98,48 @@ public enum Trains {
     // MARK: Following the links
 
     /// The tubes nested on the central axis, and the Moon's arbor at their middle: each turns on
-    /// the one inside it, which bears it without carrying it.
+    /// the one inside it.
     static let nestedTubes: Set<String> = Set(
         [FrontGearLayout.Tube.fixed, .meanSun, .nodes, .mercury, .venus].map(Connections.tube)
             + [CircularPlateLayout.Tube.trueSun, .mars, .jupiter, .saturn].map(Connections.tube) + ["Moon arbor"])
 
-    /// The holder that moves the part, if any: not a fixed one, and not the next tube out on the
-    /// central axis.
+    /// Holders that bear a part on its own axis without carrying it round: the nested tubes, and
+    /// the back shafts, which carry their first arbor's gears and let others turn on them (e3 on
+    /// e2's shaft). Following one would bring in another train: Venus's Mercury's, the Saros
+    /// dial's the Moon's input.
+    static let bearings: Set<String> = nestedTubes.union(BackLayout.axes.map { Connections.shaft($0.name) })
+
+    /// The holder that carries the part round, if any: one that moves, and not a bearing.
     static func carrier(of entry: Connections.Connection, table: [String: Connections.Connection]) -> String? {
-        guard let holder = entry.heldBy, let held = table[holder] else { return nil }
+        guard let holder = entry.heldBy, let held = table[holder], !bearings.contains(holder) else { return nil }
         if held.drive == .fixed || held.drive == nil { return nil }
-        if nestedTubes.contains(entry.part) && nestedTubes.contains(holder) { return nil }
         return holder
     }
 
     static func parts(from ends: [String], table: [String: Connections.Connection]) -> Set<String> {
-        var found = Set<String>(), queue = ends
-        while let name = queue.popLast() {
-            guard found.insert(name).inserted, let entry = table[name] else { continue }
-            if let source = entry.drive?.source { queue.append(source) }
-            if let carrier = carrier(of: entry, table: table) { queue.append(carrier) }
-        }
-        return found
+        Set(ordered(from: ends, table: table))
     }
 
-    /// Crank first: each part after what drives it and what carries it. A holder that turns with
-    /// the part it holds (Mercury's pipe, with its 72) is part of the same motion, so the part
-    /// comes after that holder's own carrier instead. A fixed part comes just before the first
-    /// part that needs it.
-    static func ordered(_ names: Set<String>, table: [String: Connections.Connection]) -> [String] {
-        var depths: [String: Int] = [:], visiting = Set<String>()
-        func depth(_ name: String) -> Int {
-            if let known = depths[name] { return known }
-            guard let entry = table[name], visiting.insert(name).inserted else { return 0 }
-            defer { visiting.remove(name) }
-            var before: [String] = []
-            if let source = entry.drive?.source, names.contains(source), table[source]?.drive != .fixed { before.append(source) }
-            if var holder = carrier(of: entry, table: table) {
-                if table[holder]?.drive?.source == name, let next = table[holder].flatMap({ carrier(of: $0, table: table) }) {
-                    holder = next
-                }
-                if table[holder]?.drive?.source != name { before.append(holder) }
+    /// The parts the ends need, crank first, one branch at a time (a depth-first walk back from
+    /// the ends): each part after what carries it and what drives it, so b1 comes before the gears
+    /// it carries round and a fixed gear just before the gear that rolls round it. A holder that
+    /// turns with the part it holds (Mercury's pipe with its 72, an arbor with its gear) is part of
+    /// the same motion: what carries the holder is visited first, and the holder just after.
+    static func ordered(from ends: [String], table: [String: Connections.Connection]) -> [String] {
+        var order: [String] = [], seen = Set<String>()
+        func visit(_ name: String) {
+            guard seen.insert(name).inserted, let entry = table[name] else { return }
+            var holder = carrier(of: entry, table: table), turningWithIt: String?
+            if let held = holder.flatMap({ table[$0] }), held.drive?.source == name {
+                turningWithIt = held.part
+                holder = carrier(of: held, table: table)
             }
-            let result = before.map { depth($0) + 1 }.max() ?? 0
-            depths[name] = result
-            return result
+            if let holder { visit(holder) }
+            if let source = entry.drive?.source { visit(source) }
+            order.append(name)
+            if let turningWithIt { visit(turningWithIt) }
         }
-        let moving = names.filter { table[$0]?.drive != .fixed }
-        var order = moving.sorted { (depth($0), $0) < (depth($1), $1) }
-        for fixed in names.subtracting(moving).sorted() {
-            let user = order.firstIndex { table[$0]?.drive?.source == fixed } ?? 0
-            order.insert(fixed, at: user)
-        }
+        ends.forEach(visit)
         return order
     }
 

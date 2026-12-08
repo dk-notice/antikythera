@@ -27,6 +27,9 @@ import Mechanism
 ///                          hypothetical (`EvidenceView`)
 ///     hypothetical shown|hidden   draw or leave out every hypothetical part (the evidence-only
 ///                          preset)
+///     train <output>|all   draw only one output's train, from the crank to its pointer or ring
+///                          (`Trains`): sun, date, moon, nodes, mercury, venus, mars, jupiter,
+///                          saturn, metonic, saros, exeligmos, games, callippic; all draws every part
 ///     capture <file.png>   save the window's frame as a PNG (an absolute path)
 ///     readout              the moment and every dial's reading, as `--readout` prints them
 ///     pointer-reset auto|manual   how the spiral pointers get back to the inner end of their slot
@@ -75,6 +78,8 @@ enum ControlCommand: Equatable {
     case evidence(Bool)
     /// True: shown.
     case hypothetical(Bool)
+    /// Nil: every part.
+    case train(Trains.Output?)
     case capture(path: String)
     case readout
     /// True: manual.
@@ -103,7 +108,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off], video status, video cancel, about"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, train <output>|all, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -168,6 +173,12 @@ enum ControlCommand: Equatable {
                 return .failure(CommandError("hypothetical needs shown or hidden"))
             }
             return .success(.hypothetical(shown))
+        case "train":
+            if argument == "all" { return .success(.train(nil)) }
+            guard let output = Trains.Output(rawValue: argument) else {
+                return .failure(CommandError("train needs all or one of \(Trains.Output.allCases.map(\.rawValue).joined(separator: ", "))"))
+            }
+            return .success(.train(output))
         case "capture":
             guard argument.hasPrefix("/"), argument.hasSuffix(".png") else {
                 return .failure(CommandError("capture needs an absolute path ending in .png"))

@@ -137,8 +137,19 @@ final class MechanismScene {
     }
 
     func scene(at moment: Moment, camera: Camera, plates shown: Set<Plate> = Plate.shownByDefault,
-               options: ReconstructionOptions = .standard, evidence: EvidenceView = .off) -> RenderScene {
-        RenderScene(camera: camera, items: evidence.items(parts(at: moment, plates: shown, options: options)))
+               options: ReconstructionOptions = .standard, evidence: EvidenceView = .off,
+               train: Trains.Output? = nil) -> RenderScene {
+        RenderScene(camera: camera, items: evidence.items(parts(at: moment, plates: shown, options: options, train: train)))
+    }
+
+    /// Every part drawn at `moment`, or only one output's train (`Trains`, step 17): the rest left
+    /// out rather than dimmed, as the renderer draws nothing see-through.
+    func parts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
+               options: ReconstructionOptions = .standard, train: Trains.Output?) -> [ScenePart] {
+        let all = parts(at: moment, plates: shown, options: options)
+        guard let train else { return all }
+        let names = Trains.parts(train, options: options)
+        return all.filter { names.contains($0.name) }
     }
 
     /// Every part drawn at `moment`, with its class.

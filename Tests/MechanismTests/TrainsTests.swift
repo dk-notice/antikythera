@@ -73,13 +73,16 @@ import Testing
         #expect(moon.isSuperset(of: ["k1", "k1 axle", "e3", "e4", "k2 bracket", "b0", "q1", "Moon pointer"]))
     }
 
-    /// The nested tubes bear each other without carrying each other: Venus's train doesn't bring
-    /// in Mercury's, nor the Sun's the planets'. Fixed holders are left out.
+    /// Bearings hold without carrying: Venus's train doesn't bring in Mercury's, nor the Sun's the
+    /// planets', and the Saros train, whose e3 turns on e2's shaft, doesn't bring in the Moon's
+    /// input from e2. Fixed holders are left out.
     @Test func bearingsAndFixedHoldersAreLeftOut() {
         let venus = Trains.parts(.venus), sun = Trains.parts(.sun), saros = Trains.parts(.saros)
         #expect(!venus.contains("mercury 72") && !venus.contains("mercury tube"))
         #expect(!sun.contains("venus tube") && !sun.contains("r1"))
         #expect(!saros.contains("back plate") && !saros.contains("fixed tube"))
+        #expect(saros.isDisjoint(with: ["e2", "d1", "c1", "shaft e"]))
+        #expect(Trains.parts(.moon).isSuperset(of: ["e2", "d1", "c1"]))
         #expect(!Trains.parts(.mars).contains("dial plate"))
     }
 
