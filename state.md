@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 16a done: the phase device held and meshed)
+Updated: 2026-12-08 (step 16b done: the fixings on b1's spokes)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -22,14 +22,12 @@ Keeping it short without losing anything:
 ## Now
 
 - Batch 3 (v0.3), "How it fits together" (steps 15–21), under way; its outline was re-read with
-  the owner and kept as written (owner, 2026-12-08). Steps 15 (the connection audit) and 16a (the
-  phase device held and meshed, the lunar-day pointer held) are done; step 16 was split into 16a
-  and 16b (owner, 2026-12-08). What exists: the plan's table of finished steps and the feature
+  the owner and kept as written (owner, 2026-12-08). Steps 15 (the connection audit) and 16
+  (16a, the phase device held and meshed; 16b, the fixings on b1's spokes) are done; no step-16
+  gap is left in `--connections`. What exists: the plan's table of finished steps and the feature
   pages ([docs/features/README.md](docs/features/README.md)).
-- Next: step 16b, the fixings on b1's spokes (`docs/plan.md`): Venus's bracket on Spoke C,
-  Mercury's pipe on a fixed arbor, b1's central disk and spoke rivets; `--connections` lists its
-  two remaining step-16 gaps. `v1.0` ends batch 5; the batches' order and why: `docs/plan.md`,
-  Part 2 (owner, 2026-12-08).
+- Next: step 17, one train at a time (`docs/plan.md`). `v1.0` ends batch 5; the batches' order
+  and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
 
 ## Decisions that steer future work
 
@@ -150,7 +148,11 @@ Only what a step in any area must respect, one line each, with who decided and w
   axis and layer in `FrontGearLayout`, its angle in `FrontGearAngles`. A change must keep
   `FrontGearingTests` passing (pin gears at the period relations, each follower agreeing with its
   ring) and `FrontGearLayoutTests` (bearings, layers in the 15.0 mm, nothing colliding) and
-  `FrontGearMeshTests` (teeth never cross). On the Circular Plate the same gears' list holds its
+  `FrontGearMeshTests` (teeth never cross). The fixings on b1's spokes (Venus's bracket, Mercury's
+  pipe, the central disk and rivets) are in `FrontGearLayout`, the spokes' measured flats in
+  `GearSpec.b1.flats`, Spoke A's cut into b1 as a pocket (`GearShapeTests`,
+  `FrontGearLayoutTests/venusBracketStandsOnSpokeCsFlatAndHoldsItsArbor`,
+  `mercurysPipeTurnsOnAnArborFixedInSpokeAsFlat`). On the Circular Plate the same gears' list holds its
   gears, `CircularPlateLayout` their places, layers, studs, the pins, slots and follower and the
   tubes; a change must keep `CircularPlateLayoutTests` passing, the true Sun's follower on its
   pointer and each superior output gear on its ring

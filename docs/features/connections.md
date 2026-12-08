@@ -64,7 +64,8 @@ options (the lunar-day pointer by default).
   with b1, which meshes with a1, which turns with the axle, which turns with the knob, turned by
   hand. The front trains are epicyclic: b1 carries each gear round the fixed gear it meshes with,
   so a gear's motion comes from two places, its drive (the Mercury ring's chain ends at the fixed
-  51) and what carries it, which is its holders (the 72 is held by Mercury's pipe, on Mercury's arbor, held by b1).
+  51) and what carries it, which is its holders (the 72 is held by Mercury's pipe, on Mercury's
+  arbor, held by b1).
   Step 17, which shows one chain at a time, follows both.
 - **Held only by a hypothetical part.** A part that survives or is reconstructed, held by a
   hypothetical one, is marked so. Hiding the hypothetical parts (`--hypothetical hidden`) leaves it

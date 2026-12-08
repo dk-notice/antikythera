@@ -59,7 +59,14 @@ nothing drifts.
 
 **Where the gears stand.** The first arbors are on b1's spokes [F2021-SI Fig. S12]: Mercury's
 72 + 89 on Spoke A's flat 31.6 mm out, the nodes' 62 + 64 in Spoke B's bearing at 27.0 mm, and
-Venus's 44 + 34 in Spoke C's at 25.6 mm.
+Venus's 44 + 34 in Spoke C's at 25.6 mm. The pin gears sit at the published distance i from the
+center [F2021-SI Table S9], on the Strap's axis [F2021-SI Fig. S21]: Mercury's 20 at the B end,
+36.0 mm out, turning in the Strap [F2021 Fig. 5d]; Venus's r1 at the D end, 27.8 mm out, turning
+in the D-plate [F2021-SI §5.4]. Each idler (40, 26) stands where it meshes both neighbors, on the
+side nearer the center, as Fig. S21 draws them. The modules are the paper's: 0.53 for 51, 0.54
+for 44, 0.521 for 34 and 26 (r1's), 0.482 and 0.478 for the nodes' pairs [F2021-SI pp.25, 36];
+0.5 for the rest of Mercury's train. Gears with no published distance stand their pitch radii plus
+0.25 mm apart, as behind b1.
 
 **The fixings on b1's spokes** (step 16b). Venus's 34 must sit just behind the Strap, so its
 arbor is long, and a bracket holds its top end; F2021-SI §5.4 finds the bracket's foot in Spoke
@@ -69,14 +76,7 @@ of Spoke C (`FrontGearLayout.venusBracket`). Mercury's 89 is too big to leave ro
 so its arbor is fixed: riveted through Spoke A's depressed flat (cut into b1,
 [main-drive-wheel.md](main-drive-wheel.md)), ending flush with b1's back, with 72 and 89 joined
 by a pipe, 1.1 mm in radius, that turns on it [F2021-SI §6.2.8] (`FrontGearLayout.mercuryPipe`).
-b1's central disk and its spoke rivets fill the 1.2 mm under the first layer. The pin gears sit at the published distance i from the
-center [F2021-SI Table S9], on the Strap's axis [F2021-SI Fig. S21]: Mercury's 20 at the B end,
-36.0 mm out, turning in the Strap [F2021 Fig. 5d]; Venus's r1 at the D end, 27.8 mm out, turning
-in the D-plate [F2021-SI §5.4]. Each idler (40, 26) stands where it meshes both neighbors, on the
-side nearer the center, as Fig. S21 draws them. The modules are the paper's: 0.53 for 51, 0.54
-for 44, 0.521 for 34 and 26 (r1's), 0.482 and 0.478 for the nodes' pairs [F2021-SI pp.25, 36];
-0.5 for the rest of Mercury's train. Gears with no published distance stand their pitch radii plus
-0.25 mm apart, as behind b1.
+b1's central disk and its spoke rivets fill the 1.2 mm under the first layer.
 
 **The pins and followers.** Each pin gear carries a disk with a pin at the distance d from the
 gear's axis [F2021-SI Table S9]: Mercury 14.04 mm, Venus 20.01 mm. A slotted follower pivots on
@@ -107,13 +107,15 @@ gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
 - `Sources/Mechanism/FrontGearing.swift`: each gear's spec, which part it belongs to and its turns
   relative to b1; the meshes; each planet's pin gear.
 - `Sources/Mechanism/FrontGearLayout.swift`: the axes on b1, the layers and their depths, the
-  arbors, disks, pins and followers, the bar and Spoke D's block, the D-plate, the tubes.
+  arbors, disks, pins and followers, the bar and Spoke D's block, the D-plate, the tubes; the
+  fixings on b1's spokes (`venusBracket`, `mercuryPipe`, the central disk and spoke rivets).
 - `Sources/Mechanism/FrontGearAngles.swift`: each gear's angle at a moment, the pins and the
   followers.
 - `Sources/Geometry/CrownGearShape.swift` (q1), `Sources/Geometry/FollowerShape.swift`,
   `Sources/Geometry/PointerShape.swift` (`moonMesh`: the Moon pointer with q1's opening and the
   sphere's ring); the phase device's sizes in `Sources/Mechanism/FrontDialLayout.swift`.
-- `Sources/AntikytheraApp/FrontGearTrains.swift`: draws the pillars, Strap and gearing;
+- `Sources/AntikytheraApp/FrontGearTrains.swift`: draws the pillars, Strap and gearing, and the
+  fixings on b1's spokes with Spoke C's flat;
   `FrontDial.swift` draws b0, q1, the phase sphere's axle and the mean Sun's and nodes' tubes.
 
 ## How it was checked

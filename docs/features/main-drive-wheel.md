@@ -46,12 +46,12 @@ pointer and its phase sphere, on the central arbor, stay with the plates hidden.
   raised flat, 14.2 × 12.0 mm and 1.1 mm high, centered 46.2 mm out, is a separate part on b1's
   front, carrying Venus's bracket ([front-gearing.md](front-gearing.md)).
 - **The central disk** that joins the spokes, with a rivet on each spoke, 1.2 mm proud of b1's
-  front all told [F2021-SI §6.2.2]: a 12.0 mm disk 0.8 mm thick, rivet heads 0.9 mm in radius
+  front all told [F2021-SI §6.2.2]: a disk 12.0 mm in radius and 0.8 mm thick, rivet heads 0.9 mm in radius
   10.5 mm out standing 0.4 mm above it (all chosen, `FrontGearLayout`), drawn by
   `FrontGearTrains`. b1's own hub stays under it.
 - **Numbers chosen, not published** (`SpokeLayout.b1`): hub radius 9.0 mm, holes 2.0 mm across.
 - **Where the numbers live:** published ones (teeth, radii, thickness, spoke directions and
-  width, the rim, bearings) in Mechanism's `GearSpec.b1`; chosen proportions in Geometry's
+  width, the rim, bearings, the spokes' flats) in Mechanism's `GearSpec.b1`; chosen proportions in Geometry's
   `SpokeLayout.b1`, which takes the rim and spokes from `GearSpec.b1`.
 
 ## Files
@@ -60,6 +60,8 @@ pointer and its phase sphere, on the central arbor, stay with the plates hidden.
 - `Sources/Geometry/GearShape.swift` (with `SpokeLayout`), and from Lepine `Outline.swift`,
   `Triangulation.swift`, `Extrusion.swift`, `Mesh.swift`
 - `Sources/AntikytheraApp/MechanismScene.swift`: places b1 at its angle
+- `Sources/Mechanism/FrontGearLayout.swift` (the central disk's and rivets' sizes) and
+  `Sources/AntikytheraApp/FrontGearTrains.swift` (draws them and Spoke C's flat)
 
 ## How it was checked
 
