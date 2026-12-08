@@ -26,7 +26,6 @@ import Testing
         #expect(Fraction(1, 3) < Fraction(1, 2))
     }
 
-    /// A Julian day near 2.4 million with a fraction of a second keeps every digit in the double.
     /// Common factors come out before multiplying: each of these multiplied the full
     /// denominators or numerators first, past 2^127 (fresh-eyes review, step 14).
     @Test func sharedFactorsComeOutBeforeMultiplying() {
@@ -50,6 +49,7 @@ import Testing
         _ = LunarTable.pinDirection(at: moment, options: options)
     }
 
+    /// A Julian day near 2.4 million with a fraction of a second keeps every digit in the double.
     @Test func doubleValueKeepsTheRemaindersDigits() {
         let f = Fraction(2_451_545) + Fraction(1, 86_400)
         #expect(f.doubleValue == 2_451_545 + 1.0 / 86_400)

@@ -168,7 +168,8 @@ date.
 - **ModernSky's own error.** Its heliocentric planet longitudes are within 0.34° of JPL's in both
   windows (Saturn worst); its synodic angles and geocentric longitudes within 0.4° at the epoch.
 - **Anchor dates.** Only 3000 BC to AD 3000 (`Anchoring.years`), where Standish's elements hold;
-  anything else is refused, by `--anchor`, the `anchor` command and the Settings panel alike.
+  anything else is refused by `--anchor` and the `anchor` command, and the Settings panel greys
+  out Re-anchored and Re-anchor to Date Shown with a note while the date shown is outside.
   Before 500 BC ΔT falls back to a long-term parabola.
 - **Glyphs.** The eclipse glyphs are engraved for the Saros cycles after 205 BC. Re-anchored, the
   Saros pointer stands on the right month, but a glyph doesn't say whether that month really has

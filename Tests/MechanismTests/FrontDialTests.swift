@@ -18,9 +18,6 @@ import Testing
         return min(d, 360 - d)
     }
 
-    /// 360 lines and the groove; a divider right across the scale at each sign's start, at the
-    /// longitude's place on the plate; every other degree a 3 mm stroke ending at the boundary with
-    /// the calendar scale [IAM2016 §3 (2)].
     /// A hair below 0° wraps to 0, not to 360: 360 − 1e-14 rounds to 360 as a double (fresh-eyes
     /// review, step 14).
     @Test func degreesStayBelow360() {
@@ -29,6 +26,9 @@ import Testing
         #expect(FrontDials.degrees(720) == 0)
     }
 
+    /// 360 lines and the groove; a divider right across the scale at each sign's start, at the
+    /// longitude's place on the plate; every other degree a 3 mm stroke ending at the boundary with
+    /// the calendar scale [IAM2016 §3 (2)].
     @Test func zodiacHasADividerPerSignAndAStrokePerDegree() {
         let lines = FrontDialLayout.zodiacLines()
         #expect(lines.count == 361)
