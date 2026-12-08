@@ -58,10 +58,10 @@ import Renderer
     @Test func handAndTrianglesOnlyWhenFitted() throws {
         let dial = try FrontDial(renderer: try FrameRenderer())
         let moment = try #require(CalendarDate("-204-12-20T00:54")).moment
-        var fitted = ReconstructionOptions.standard
-        fitted.dragonHand = true
-        #expect(dial.items(at: moment, options: fitted).count == dial.items(at: moment, options: .standard).count + 2)
-        #expect(dial.displayItems(at: moment, options: fitted).count == dial.displayItems(at: moment, options: .standard).count + 1)
+        var bare = ReconstructionOptions.standard
+        bare.dragonHand = false
+        #expect(dial.items(at: moment, options: .standard).count == dial.items(at: moment, options: bare).count + 2)
+        #expect(dial.displayItems(at: moment, options: .standard).count == dial.displayItems(at: moment, options: bare).count + 1)
     }
 
     /// b0 sits under the Moon pointer, meshing q1, and clears the parts on the central axis below

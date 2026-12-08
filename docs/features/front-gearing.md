@@ -36,12 +36,13 @@ Hide the front plate and the ring display to see the gearing (it is drawn whethe
 are shown):
 
 ```
-.build/release/Antikythera --render gearing.png --date -204-05-12T13:21 --view front --plates none --dragon-hand on
+.build/release/Antikythera --render gearing.png --date -204-05-12T13:21 --view front --plates none
 scripts/control.sh plates none           # in a window started with --control
 scripts/control.sh camera 30 -30 240     # a three-quarter view from above
 ```
 
-The Dragon Hand's train (49, 62, 64, 48) and its tube are drawn only with `--dragon-hand on`; b0
+The Dragon Hand's train (49, 62, 64, 48) and its tube are drawn only with the hand fitted
+(`--dragon-hand on`, the default); b0
 and q1 only with the 2021 phase gearing (`--moon-phase differential`, the default).
 
 ## How it works

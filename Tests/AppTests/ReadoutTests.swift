@@ -103,10 +103,10 @@ import ModernSky
         #expect(line("venus", in: text)?.hasPrefix("venus: 91.73") == true)
         #expect(line("saturn", in: text)?.hasPrefix("saturn: 88.86") == true)
         #expect(line("planet calibration", in: text) == "planet calibration: at the epoch, pin gears to the nearest whole tooth")
-        #expect(line("dragon hand", in: text) == "dragon hand: off")
+        #expect(line("dragon hand", in: text) == "dragon hand: ascending node 266.0815°, descending 86.0815° (hypothetical)")
         #expect(line("time", in: text) == "time: faithful")
-        let fitted = Readout.text(at: epoch, options: ReconstructionOptions(dragonHand: true))
-        #expect(line("dragon hand", in: fitted) == "dragon hand: ascending node 266.0815°, descending 86.0815° (hypothetical)")
+        let off = Readout.text(at: epoch, options: ReconstructionOptions(dragonHand: false))
+        #expect(line("dragon hand", in: off) == "dragon hand: off")
     }
 
     /// Re-anchored, the Saros dial's glyphs give the dates the re-anchored dial means: each full

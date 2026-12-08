@@ -19,20 +19,22 @@ import Renderer
         #expect(Set(Self.fields(.standard).keys) == Set(Setting.allCases.map(\.rawValue)))
     }
 
+    /// A command for each group that moves it off its default.
+    static let commands: [Setting: ControlCommand] = [
+        .calendarRing: .calendarRing(.lunar354),
+        .leapStep: .leapStep(manual: true),
+        .pointerReset: .pointerReset(manual: true),
+        .moonPhase: .moonPhase(.carmanDiCocco(sunDistanceInMoonDistances: Fraction(19))),
+        .planetCalibration: .planetCalibration(.exact),
+        .dragonHand: .dragonHand(false),
+        .time: .anchor(CalendarDate(year: 2000, month: 1, day: 1)!),
+    ]
+
     /// Each group's command, run from the defaults, changes its own option and no other.
     @Test func eachSettingsCommandChangesOnlyItsOwnOption() throws {
         let renderer = try FrameRenderer()
-        let commands: [Setting: ControlCommand] = [
-            .calendarRing: .calendarRing(.lunar354),
-            .leapStep: .leapStep(manual: true),
-            .pointerReset: .pointerReset(manual: true),
-            .moonPhase: .moonPhase(.carmanDiCocco(sunDistanceInMoonDistances: Fraction(19))),
-            .planetCalibration: .planetCalibration(.exact),
-            .dragonHand: .dragonHand(true),
-            .time: .anchor(CalendarDate(year: 2000, month: 1, day: 1)!),
-        ]
-        #expect(Set(commands.keys) == Set(Setting.allCases))
-        for (setting, command) in commands {
+        #expect(Set(Self.commands.keys) == Set(Setting.allCases))
+        for (setting, command) in Self.commands {
             let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
                                 moment: Epoch.moment, view: .front)
             let before = Self.fields(viewer.options)
@@ -40,6 +42,24 @@ import Renderer
             let after = Self.fields(viewer.options)
             let changed = Set(before.keys.filter { before[$0] != after[$0] })
             #expect(changed == [setting.rawValue], "\(command)")
+        }
+    }
+
+    /// The groups under "Alternative reconstructions" are exactly those departing from the 2021
+    /// model (owner, 2026-12-08): each is unseen at the defaults and named on the closed section once
+    /// moved off them; the 2021 model's own groups are never named there.
+    @Test func alternativesAreTheNon2021Choices() throws {
+        let renderer = try FrameRenderer()
+        #expect(Set(Setting.allCases.filter(\.isAlternative)) == [.calendarRing, .moonPhase, .planetCalibration, .time])
+        // The 2021 model's groups come first in the panel.
+        let order = Setting.allCases.map(\.isAlternative)
+        #expect(order == order.sorted { !$0 && $1 })
+        for (setting, command) in Self.commands {
+            #expect(setting.alternativeInUse(.standard) == nil)
+            let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+                                moment: Epoch.moment, view: .front)
+            _ = try viewer.perform(command)
+            #expect((setting.alternativeInUse(viewer.options) != nil) == setting.isAlternative, "\(setting)")
         }
     }
 }

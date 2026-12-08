@@ -41,7 +41,7 @@ import Mechanism
 /// `<planets>` is `--planet-calibration whole-tooth|exact` and `--dragon-hand on|off` (the window,
 /// `--render`, `--video` and `--readout`): how the planets'
 /// pin gears were set at the epoch (whole-tooth by default), and whether the hypothetical Dragon
-/// Hand is fitted (off by default).
+/// Hand is fitted (on by default, as in the 2021 model).
 ///
 /// `--anchor <date>` (the window, `--render`, `--video` and `--readout`) re-anchors the dials: set up again
 /// to the sky on that date (`Reanchor`); without it, or with `--anchor faithful`, they run faithfully from the epoch.
@@ -82,10 +82,12 @@ struct LaunchOptions: Equatable {
     var manualLeapStep = false
     /// Nil: at the moment shown.
     var lastLeapStep: CalendarDate?
-    var moonPhase = ReconstructionOptions.MoonPhase.differential
-    var calendarRing = ReconstructionOptions.CalendarRingKind.egyptian365
-    var planetCalibration = ReconstructionOptions.PlanetCalibration.wholeTooth
-    var dragonHand = false
+    // The reconstruction's defaults come from `ReconstructionOptions.standard`, the pure 2021
+    // model, so they are set in one place.
+    var moonPhase = ReconstructionOptions.standard.moonPhase
+    var calendarRing = ReconstructionOptions.standard.calendarRing
+    var planetCalibration = ReconstructionOptions.standard.planetCalibration
+    var dragonHand = ReconstructionOptions.standard.dragonHand
     /// The date the dials are re-anchored to; nil: faithful.
     var anchor: CalendarDate?
     /// Days a second to run the window at from the start; nil: standing still.

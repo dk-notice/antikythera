@@ -46,7 +46,9 @@ versions
 - **The readings as text** (from the command line, `--readout` and `--glyphs`): every dial read by
   name, the Sun, Moon and planets' longitudes, the Moon's phase, and the eclipse each glyph
   predicts.
-- **The reconstruction's open questions as settings:** the 354-day lunar calendar ring instead of
+- **The reconstruction's open questions as settings:** the defaults are the 2021 model of Freeth
+  et al. ([the list of alternatives](docs/features/window-and-commands.md#pure-2021-and-the-alternatives)),
+  and the alternatives sit in their own section of the Settings panel: the 354-day lunar calendar ring instead of
   the 365-day one, Carman & Di Cocco's Moon phase gearing, the spiral pointers and calendar ring
   set by hand as on the original, the planets' calibration, the Dragon Hand, and the dials
   running on from 205 BC (drifting as the real machine would) or re-anchored to the sky on a date
@@ -64,9 +66,10 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
 ←/→ a day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, scroll or pinch to zoom.
 
 - **Settings:** the bar's Settings button, or View → Show Settings (⌃⌘I), opens a panel with
-  every reconstruction option (the calendar ring, the leap step, the spiral pointers' reset, the
-  Moon phase gearing, the planets' calibration, the Dragon Hand, faithful or re-anchored time), the
-  evidence view and the plates, each labelled hypothetical or a correction where it is one. The
+  every reconstruction option (the leap step, the spiral pointers' reset and the Dragon Hand, the
+  2021 model's; then, under Alternative reconstructions, closed at first, the calendar ring, the
+  Moon phase gearing, the planets' calibration and faithful or re-anchored time), the evidence view
+  and the plates, each labelled hypothetical or a correction where it is one. The
   window keeps them for the next launch; Restore Defaults puts them back.
 - **By hand:** with the spiral pointers' reset or the calendar ring's leap step set to manual,
   View → Reset Spiral Pointers (⇧⌘R) and View → Step Calendar Ring do what the original's user

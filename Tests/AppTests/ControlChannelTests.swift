@@ -185,7 +185,7 @@ import Renderer
         let offDefault = ReconstructionOptions(
             pointerReset: .manual(lastReset: Epoch.moment), leapStep: .manual(lastStep: Epoch.moment),
             moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: Fraction(19)), calendarRing: .lunar354,
-            planetCalibration: .exact, dragonHand: true)
+            planetCalibration: .exact, dragonHand: false)
         for end in [Viewer.earliest, Viewer.latest] {
             let anchored = ReconstructionOptions(time: .reanchored(Anchoring.reanchor(at: end)))
             for options in [ReconstructionOptions.standard, offDefault, anchored] {
@@ -322,12 +322,12 @@ import Renderer
         #expect(try await Self.send("calendar-ring 365", to: path) == "calendar-ring 365 days, Egyptian civil (2021 model)\n")
         #expect(viewer.options == .standard)
         // The planets' settings: the readout shows the Dragon Hand only when it is fitted.
-        #expect(try await Self.send("dragon-hand on", to: path) == "dragon-hand on (hypothetical)\n")
-        #expect(try await Self.send("readout", to: path).contains("dragon hand: ascending node "))
-        #expect(try await Self.send("planet-calibration exact", to: path) == "planet-calibration at the epoch, pin gears exactly\n")
-        #expect(viewer.options == ReconstructionOptions(planetCalibration: .exact, dragonHand: true))
         #expect(try await Self.send("dragon-hand off", to: path) == "dragon-hand off\n")
         #expect(try await Self.send("readout", to: path).contains("dragon hand: off"))
+        #expect(try await Self.send("planet-calibration exact", to: path) == "planet-calibration at the epoch, pin gears exactly\n")
+        #expect(viewer.options == ReconstructionOptions(planetCalibration: .exact, dragonHand: false))
+        #expect(try await Self.send("dragon-hand on", to: path) == "dragon-hand on (hypothetical)\n")
+        #expect(try await Self.send("readout", to: path).contains("dragon hand: ascending node "))
         _ = try await Self.send("planet-calibration whole-tooth", to: path)
         #expect(viewer.options == .standard)
         // Re-anchoring: to a date, then back to faithful.

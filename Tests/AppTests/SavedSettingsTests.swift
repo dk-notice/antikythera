@@ -40,7 +40,7 @@ import Renderer
             .plates([.back, .circular]), .evidence(true), .hypothetical(false),
             .pointerReset(manual: true), .leapStep(manual: true),
             .moonPhase(.carmanDiCocco(sunDistanceInMoonDistances: Fraction(12))), .calendarRing(.lunar354),
-            .planetCalibration(.exact), .dragonHand(true), .anchor(CalendarDate(year: 2000, month: 1, day: 1)!),
+            .planetCalibration(.exact), .dragonHand(false), .anchor(CalendarDate(year: 2000, month: 1, day: 1)!),
         ] {
             _ = try viewer.perform(command)
         }
@@ -57,18 +57,18 @@ import Renderer
     @Test func commandLineWinsForThatLaunchOnly() throws {
         let store = Store()
         let viewer = try Self.viewer(saving: store)
-        _ = try viewer.perform(.dragonHand(true))
+        _ = try viewer.perform(.dragonHand(false))
         _ = try viewer.perform(.moonPhase(.carmanDiCocco(sunDistanceInMoonDistances: Fraction(12))))
         _ = try viewer.perform(.anchor(CalendarDate(year: 2000, month: 1, day: 1)!))
 
-        let given = try Self.launch(["--dragon-hand", "off", "--moon-phase", "carman-di-cocco", "--sun-distance", "5",
+        let given = try Self.launch(["--dragon-hand", "on", "--moon-phase", "carman-di-cocco", "--sun-distance", "5",
                                      "--anchor", "faithful"], store)
-        #expect(given.dragonHand == false)
+        #expect(given.dragonHand)
         #expect(given.moonPhase == .carmanDiCocco(sunDistanceInMoonDistances: Fraction(5)))
         #expect(given.anchor == nil)
 
         let after = try Self.launch([], store)
-        #expect(after.dragonHand)
+        #expect(after.dragonHand == false)
         #expect(after.moonPhase == .carmanDiCocco(sunDistanceInMoonDistances: Fraction(12)))
         #expect(after.anchor == CalendarDate(year: 2000, month: 1, day: 1))
     }
@@ -77,12 +77,12 @@ import Renderer
     /// `--readout` and `--video` never read saved settings.
     @Test func onlyTheWindowReadsThem() throws {
         let store = Store()
-        _ = try Self.viewer(saving: store).perform(.dragonHand(true))
-        #expect(try Self.launch([], store).dragonHand)
-        #expect(try Self.launch(["--defaults"], store).dragonHand == false)
-        #expect(try Self.launch(["--readout"], store).dragonHand == false)
-        #expect(try Self.launch(["--render", "a.png"], store).dragonHand == false)
-        #expect(try Self.launch(["--video", "a.mp4", "--from", "-204-05-12", "--to", "-203-05-12"], store).dragonHand == false)
+        _ = try Self.viewer(saving: store).perform(.dragonHand(false))
+        #expect(try Self.launch([], store).dragonHand == false)
+        #expect(try Self.launch(["--defaults"], store).dragonHand)
+        #expect(try Self.launch(["--readout"], store).dragonHand)
+        #expect(try Self.launch(["--render", "a.png"], store).dragonHand)
+        #expect(try Self.launch(["--video", "a.mp4", "--from", "-204-05-12", "--to", "-203-05-12"], store).dragonHand)
         #expect(throws: CommandError.self) { try LaunchOptions.parse(["--render", "a.png", "--defaults"]).get() }
     }
 
@@ -110,7 +110,7 @@ import Renderer
         store.defaults.set("1", forKey: "sun-distance")
         #expect(store.saved.arguments(except: []) == ["--calendar-ring", "354"])
         let next = try Self.launch([], store)
-        #expect(next.calendarRing == .lunar354 && next.dragonHand == false && next.moonPhase == .differential)
+        #expect(next.calendarRing == .lunar354 && next.dragonHand && next.moonPhase == .differential)
     }
 
     /// Commands that aren't settings keep nothing.

@@ -51,10 +51,11 @@ import Testing
         #expect(abs(atEpoch - -0.65) < 0.02)
     }
 
-    /// Off by default (owner, 2026-12-06): the front dials have no Dragon Hand unless it is fitted.
+    /// Fitted by default, as in the 2021 model (owner, 2026-12-08); taken off, the front dials have
+    /// no Dragon Hand.
     @Test func handIsShownOnlyWhenFitted() {
-        #expect(FrontDials(at: Epoch.moment).dragonHand == nil)
-        let fitted = FrontDials(at: Epoch.moment, options: ReconstructionOptions(dragonHand: true)).dragonHand
+        #expect(FrontDials(at: Epoch.moment, options: ReconstructionOptions(dragonHand: false)).dragonHand == nil)
+        let fitted = FrontDials(at: Epoch.moment).dragonHand
         #expect(fitted.map { abs(SkyTests.difference($0, DragonHand(at: Epoch.moment).ascendingNode)) < 1e-9 } == true)
     }
 }

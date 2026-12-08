@@ -40,7 +40,9 @@ papers behind them), see [research.md](research.md).
 - **Reconstruction options:** every choice of reconstruction a user can switch, as one value
   (`ReconstructionOptions`) passed into Mechanism with the moment: the pointer reset, the calendar ring's leap step, the
   Moon phase gearing, which calendar ring (365 or 354), the planets' calibration, the Dragon Hand
-  and the time (faithful or re-anchored).
+  and the time (faithful or re-anchored). The defaults (`ReconstructionOptions.standard`) are
+  **pure 2021**: the model of Freeth et al. 2021; every other choice is an alternative to it
+  ([the list](features/window-and-commands.md#pure-2021-and-the-alternatives)).
 - **Saros:** 223 months, after which eclipses repeat; the lower back spiral (4 turns, 223 cells).
 - **Eclipse glyph:** a small inscription in a Saros cell: Σ if a lunar eclipse is possible at that
   month's full moon, Η if a solar one is possible at its new moon, and an index letter (Α1 … Ω2, then 2, 3, 4)

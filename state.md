@@ -45,9 +45,15 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Defaults agreed with the step-0 proposal (owner, 2026-12-06): time faithful (gears run on from
   the epoch), with Re-anchor as a setting; epoch 205 BC [F2014]; calendar ring 365 holes as the
   2021 model has it, with 354 as a switch labelled a correction to the 2021 model [BTDR2020, WB2024];
-  Dragon Hand optional, off by default, labelled hypothetical; planets on the 2021 rings,
-  labelled hypothetical; planets calibrated at the epoch in whole-tooth steps, exact as a setting;
+  planets on the 2021 rings, labelled hypothetical; planets calibrated at the epoch in
+  whole-tooth steps, exact as a setting;
   sky tests two-sided wherever the error band is sourced; the case in Part 2.
+- Pure 2021 (owner, 2026-12-08): every default is the model of Freeth et al. 2021 and its
+  supplement; every other choice is an alternative, under "Alternative reconstructions" in the
+  Settings panel, closed by default, and listed with its source in
+  [window-and-commands.md](docs/features/window-and-commands.md#pure-2021-and-the-alternatives)
+  (`ReconstructionOptionsTests`). So the Dragon Hand is fitted by default, labelled hypothetical,
+  and exact planet calibration is an idealization among the alternatives.
 - Mechanics settled before building (owner, 2026-12-06), each a setting where it says so, all in
   one options value (`CLAUDE.md`, "Architecture"):
   - Moon phase: the 2021 two-gear differential by default; Carman & Di Cocco's pin-and-slot
