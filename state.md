@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 11 done; step 12 redesigned, not started)
+Updated: 2026-12-08 (plan reordered towards a public v1.0; next step 12)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,19 +21,19 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Part 1 (steps 1–9, `docs/plan.md`) is done and tagged `v1.0` (step 9b, 2026-12-07): the whole
-  mechanism, front and back, driven by the date, in a plain look. What exists: the plan's table
-  of finished steps and the feature pages ([docs/features/README.md](docs/features/README.md));
-  what Part 1 had to meet: `docs/plan.md`, Part 1. The owner used v1.0 by hand: it works and the
-  controls feel good (owner, 2026-12-07).
-- Batch 2 (v1.1), "Honest and explained", is steps 10–14 in `docs/plan.md`; batches 3–6 are
-  outlines there (owner, 2026-12-07). Steps 10 (cleanup: re-anchoring checked in Mechanism)
-  and 11 (evidence view: [evidence-view.md](docs/features/evidence-view.md)) are done. Next:
-  step 12 (guide mode) with `/next-step`, as redesigned in `docs/plan.md` (owner, 2026-12-08):
-  a spotlight on one dial at a time and cards with live readings, not colored regions; the
-  guided camera tour moved to batch 5, where the keyframed camera is built. Its proposal was
-  agreed but no code was kept: start from the proposal again (the "Is there a better way?"
-  check is done).
+- Part 1 (steps 1–9, `docs/plan.md`) is done and tagged `v0.1` (step 9b, 2026-12-07; first
+  tagged `v1.0`, renamed 2026-12-08): the whole mechanism, front and back, driven by the date, in
+  a plain look. What exists: the plan's table of finished steps and the feature pages
+  ([docs/features/README.md](docs/features/README.md)). The owner used it by hand: it works and
+  the controls feel good (owner, 2026-12-07).
+- `v1.0` is the first public release: the whole machine with frame, case and inscriptions,
+  downloadable as a signed app; it ends batch 4. "Explained" (guide mode, schematic, guided
+  tour) is the last batch, after 1.0 (owner, 2026-12-08). The order and why:
+  `docs/plan.md`, Part 2.
+- Batch 2 (v0.2), "Shippable", is steps 10–14. Steps 10 (cleanup) and 11 (evidence view:
+  [evidence-view.md](docs/features/evidence-view.md)) are done. Next: step 12 (settings
+  remembered between launches) with `/next-step`, then step 13 (release pipeline: signing and
+  notarizing with the owner's Apple Developer account, a GitHub release).
 - Lepine (`dk-notice/lepine`, beside this project) is still the source for anything more of its
   renderer (ray tracing in Part 2); Foldscape (`dk-notice/foldscape`) was the model for video.
 - Reading the papers: `ASSETS.md`, "Reading the papers".

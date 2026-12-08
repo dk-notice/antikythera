@@ -28,7 +28,7 @@ struct EvidenceView: Equatable {
 
     /// The metal parts take their class's color, dark pointers its dark shade, so a pointer still
     /// reads against its plate. Engraving, stones, the golden and phase spheres keep their own:
-    /// the markings join the evidence view in batch 3 (docs/plan.md), and the others' colors say
+    /// the markings join the evidence view in step 20 (docs/plan.md), and the others' colors say
     /// what they are.
     static func tinted(_ material: Material, _ evidence: Evidence) -> Material {
         let dark: Bool

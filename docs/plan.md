@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v1.0`. Part 2's batch 2 (steps 10–14): steps 10 and 11 done; next step 12.
+**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14): steps 10 and 11 done; next step 12. `v1.0`, the first public release, ends batch 4.
 
 ## Finished steps
 
@@ -36,7 +36,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 8d | Re-anchor: time faithful or re-anchored (`--anchor`, `anchor`, the Settings panel's Time group), the dials set up again on a chosen date as in 205 BC: the Sun, Moon, nodes and back dials by the sky's mean motion since the epoch (the Date pointer and calendar ring by whole holes, k1 by whole teeth), the planets to their places that day; the sky from a new `ModernSky` module Mechanism may not import (ΔT, Meeus's mean motions, Standish's planets; owner, 2026-12-07); checked two-sided against JPL's Sun, Moon and planets for AD 1950–2004 |
 | 8e | Every part held, each fixing our interpretation, always drawn in the hypothetical color: each ring a disc fixed to its own output tube, smaller discs in front; the true Sun's pointer on a post on its ring, the lunar-day pointer and the Dragon Hand moved above the golden sphere; `display` a fourth entry in the plates setting, hiding the discs and what rests on them; the Circular Plate's sub-plate held by a bar riveted to the Front Plate's back, rivet heads on it and on the fixed 56; k2's bracket and four posts holding e4 to e3; the Main Plate and frame parked for Part 2 |
 | 9a | Video: a movie of any date range from the command line (`--video … --from … --to …`), File → Export Video (⌘E) or the `video` command (`video status`, `video cancel`); H.264, HEVC, ProRes 422 or PNG frames, 8-bit, each frame drawn as `--render` draws it and encoded directly; each frame's date exact from the range, the camera still or orbiting, the date caption on by default; written beside its path and put in place only once read back whole |
-| 9b | Batch-end checks for Part 1: the docs read against the code and corrected, a fresh-eyes review (an odd crank fraction no longer overflows, `--control` no longer deletes a file at its path, `Anchoring` and the clock check tested), `state.md` trimmed, Part 1's "done when" audited; dates refused after AD 999,999 (the huge-year crash); tagged `v1.0` |
+| 9b | Batch-end checks for Part 1: the docs read against the code and corrected, a fresh-eyes review (an odd crank fraction no longer overflows, `--control` no longer deletes a file at its path, `Anchoring` and the clock check tested), `state.md` trimmed, Part 1's "done when" audited; dates refused after AD 999,999 (the huge-year crash); tagged `v1.0`, renamed `v0.1` on 2026-12-08 |
 | 10 | Cleanup: the re-anchored glyph dates worked out in `EclipseGlyphs` (`cycle`, `fullMoon`, `newMoon` take the options) instead of `Readout`, tested against the re-anchored Saros pointer; `FrontGearingTests`' follower and output gear checks run re-anchored too, from fixed numbers (`ReanchorTests.fixedAnchor`); no fault found, no change on screen |
 | 11 | The evidence view: every drawn part classed as surviving, reconstructed or hypothetical in Mechanism's `Evidence`, with sources; tinted bronze, blue steel or pale (`--evidence`, `evidence`, View → Tint by Evidence) and the hypothetical parts hidden (`--hypothetical hidden`, `hypothetical`, View → Hide Hypothetical Parts), both in the Settings panel and for `--render` and `--video`; every part's plain look unchanged; the Exeligmos pointer's surviving hub found in FJ2012 and research.md's "Saros pointer fragment" corrected to the Metonic's |
 
@@ -66,7 +66,7 @@ One line per check: when, what it covered, how many points came back and where e
 # Part 1 — a first working version
 
 The whole mechanism, front and back, driven by the date, in a plain studio-lit look. Each step adds its command-line options and control-channel commands for
-what it builds (`CLAUDE.md`, "Architecture"). Tag `v1.0` when Part 1 is done.
+what it builds (`CLAUDE.md`, "Architecture"). Tag it when Part 1 is done (tagged `v1.0`, renamed `v0.1`: Part 2, "Versions").
 
 Part 1 is done when (owner, 2026-12-06):
 
@@ -403,7 +403,7 @@ the plates in Part 2. The Main Plate and frame: Part 2, with the case ([ideas.md
 [front-dial.md](features/front-dial.md), [circular-plate.md](features/circular-plate.md),
 [back-gearing-3d.md](features/back-gearing-3d.md).
 
-### 9 — Video and v1.0
+### 9 — Video and v0.1
 
 Split into 9a and 9b (owner, 2026-12-07).
 
@@ -417,16 +417,16 @@ camera fixed or orbiting; the date as a caption in a corner, on by default (owne
 Tested: a short movie's frame count, size and codec; the first and last frames at the start and
 end dates; a frame matches `--render` at the same moment.
 
-#### 9b — Batch-end checks and v1.0
+#### 9b — Batch-end checks and v0.1
 
-The batch-end checks (`docs/howto.md`), what they find dealt with, then the `v1.0` tag.
+The batch-end checks (`docs/howto.md`), what they find dealt with, then the tag (`v1.0`, now `v0.1`).
 
 ### Decisions agreed with Part 1's step proposals
 
 Moved from `state.md` at the end of Part 1 (step 9b); each is also on its feature page's
 Decisions. Step 0's and the mechanics settled before building stay in `state.md`.
 
-- Agreed with the step-9b proposal (owner, 2026-12-07): the huge-year crash fixed before `v1.0`
+- Agreed with the step-9b proposal (owner, 2026-12-07): the huge-year crash fixed before tagging
   (dates refused after AD 999,999); a "Part 1 is done" audit added to the batch-end checks.
 - Agreed with the step-1 proposal (owner, 2026-12-06): calendar conversion lives in step 1;
   only Lepine's plain studio-lit drawing is adapted (ray tracing, ambient occlusion and depth of
@@ -435,7 +435,7 @@ Decisions. Step 0's and the mechanics settled before building stay in `state.md`
   FM1's real time, 13:21 UT; starting conditions are dial readings, with dial orientation and
   b1's angle against the zodiac left to step 3 and intermediate arbors' angles to step 4.
 - Agreed with the step-9a proposal (owner, 2026-12-07): step 9 split into 9a (video) and 9b
-  (batch-end checks, `v1.0`); four 8-bit formats (H.264, HEVC, ProRes 422, PNG frames), frames
+  (batch-end checks, `v0.1`); four 8-bit formats (H.264, HEVC, ProRes 422, PNG frames), frames
   encoded directly, no PNG frames in between; the date caption on by default
   ([video.md](features/video.md), Decisions).
 - Agreed with the step-8e proposal (owner, 2026-12-07): every fixing always drawn, in the
@@ -522,7 +522,12 @@ How it works (keep this; adjust with the owner):
   Part 1.
 - **Kinds of session:** feature steps, bugs and a cleanup every few steps run through
   `/next-step` ("Kind of session"); tweaks and small bugs run through `/light-step`.
-- **Versions:** tag `main` at the end of each batch (`v1.1`, `v1.2`, …).
+- **Versions:** tag `main` at the end of each batch, as each batch below names it. Part 1 is
+  `v0.1`; `v1.0` is the first public release: the whole machine, frame, case and inscriptions
+  included, downloadable as a signed app (owner, 2026-12-08). Part 1 was first tagged `v1.0`;
+  the tag was renamed `v0.1` so that `v1.0` names only that release.
+- **Releases:** from batch 2 on, each batch's tag is also published as a GitHub release with the
+  signed, notarized app (step 13).
 - **End of a batch:** before tagging, the batch-end checks in `docs/howto.md`. What each found is
   noted under "Batch-end checks" above.
 - Start a step's session with `/next-step`.
@@ -531,12 +536,16 @@ Batches are chosen from the owner's wishes and `docs/ideas.md` (marked "Planned:
 the details stay in that file). The batches after the current one are outlines: before starting
 each, re-read it with the owner after they've used the result, and adjust.
 
-Batches agreed (owner, 2026-12-07): batch 2 as below; batches 3–6 as outlines, in that order.
-Before batch 2, a `/light-step` for the waiting tweaks in `docs/tweaks.md`.
+Order agreed (owner, 2026-12-08, replacing the order of 2026-12-07): ship early, then finish the
+machine, then make it look real, film it, compare it with the sky, and explain it last. Why this
+order: the release pipeline is the riskiest unknown and every later batch ships through it; the
+frame moves every depth on the back, so what depends on where parts sit (the fragments' scans,
+the lighting, the guide's spotlights) comes after it; guide mode describes dials, the Parapegma
+among them, that the inscriptions batch draws; the guided tour needs the keyframed camera.
 
-## Batch 2 (v1.1) — Honest and explained
+## Batch 2 (v0.2) — Shippable
 
-The app shows how much of the machine is evidence and explains itself to a stranger.
+The app a stranger can download, open and come back to.
 
 ### 10 — Cleanup: re-anchoring checked in Mechanism
 
@@ -551,48 +560,93 @@ Done (2026-12-07). A switch that tints every part by its evidence class (survive
 hypothetical) and an evidence-only preset that hides every hypothetical part
 ([evidence-view.md](features/evidence-view.md)). Agreed with the proposal (owner, 2026-12-07): a
 view setting beside the plates, not a field of the options value, as it moves nothing; the
-classes in Mechanism with their sources. Inscriptions and markings join it in batch 3.
+classes in Mechanism with their sources. Inscriptions and markings join it in step 20.
 
-### 12 — Guide mode
+### 12 — Settings remembered between launches
 
-A spotlight and cards (owner, 2026-12-08, replacing "each dial region tinted its own color"): a
-side panel lists one card per dial, front (calendar ring, zodiac, Sun and Date pointer, Moon,
-planets, Parapegma) and back (Metonic, Saros, Games, Callippic marked hypothetical, Exeligmos),
-plus General help. Picking a card spotlights its dial (its parts in their own colors, the rest
-dimmed), turns the view to its side, and shows a short plain paragraph with the dial's live
-reading from `--readout`. The cards' text is data: one Markdown file the app loads, readable on
-GitHub. Commands `guide <dial>|off` (the reply gives the card) and `--guide <dial>` for
-`--render` and `--video`. Not in this step: camera moves and timed runs between dials (batch 5),
-clicking a part to open its card (to park in `ideas.md`). Source: [ideas.md](ideas.md), "Guide
-mode".
+The Settings panel's choices kept for the next launch; the command line overrides them for that
+run. Settles what step 8b left out: where a setting came from when the window and the command
+line disagree ([ideas.md](ideas.md), "Remember settings between launches").
 
-### 13 — Gear-train schematic
+### 13 — Release pipeline
 
-Every train from b1 to each output as a flat diagram, from the same tooth counts as the model,
-in a panel and as an SVG from the command line ([ideas.md](ideas.md), "Gear-train schematic").
+An app icon, the version number and an About window with credits and license; a script that
+builds the app, signs it with the owner's Developer ID, notarizes and staples it and zips it; a
+GitHub release with the app; a "Download" section in the README. The certificate and the
+notarization password stay in the owner's Keychain: the step gives the owner the commands to
+store them, and nothing secret goes into the repository.
 
-### 14 — Batch-end checks and v1.1
+### 14 — Batch-end checks and v0.2
 
-`docs/howto.md`, "Batch-end checks"; tag `v1.1`.
+`docs/howto.md`, "Batch-end checks"; tag `v0.2` and publish it as the first public preview.
 
 ## Later batches (outlines)
 
-Re-read each with the owner before starting it, after they've used the batch before.
+Re-read each with the owner before starting it, after they've used the batch before. Step
+numbers are the expected ones; a batch's outline may change them when it is written out.
 
-- **Batch 3 (v1.2) — Frame, case and inscriptions:** the Main Plate and what holds the plates
-  (moves the back depths); the case and its covers; the inscriptions (month names and year
-  numbers, Front and Back Cover Inscriptions, the Parapegma with the zodiac's index letters, the
-  Age of the Moon scale, the planet rings' synodic marks and letters, the Earth's dome); Greek or
-  English lettering as a setting; the evidence view extended to inscriptions and markings. May
-  split into two batches.
-- **Batch 4 (v1.3) — Real light:** ray tracing from Lepine; used patina; the fragments' scans in
-  place. After batch 3, so it lights the finished model.
-- **Batch 5 (v1.4) — Film:** a keyframed camera and date timeline; Carman & Di Cocco's
-  moon-phase gears drawn; settings remembered between launches; the guided tour on that
-  timeline: the camera moving to each of step 12's spotlit dials and the date run to show it
-  working, also written as a movie (owner, 2026-12-08).
-- **Batch 6 (v1.5) — The real sky:** the true-sky overlay; modern aids for the viewer's
-  location; eclipse glyph times by the ZigZag Model; skipped days on the Metonic dial; the uneven
-  zodiac as a setting.
-- **Not scheduled:** the education piece (writing, not the app); switchable reconstructions
-  (blocked by data).
+### Batch 3 (v0.3) — Frame and case
+
+- **15 — The frame:** the Main Plate and what holds the plates: the brackets holding down b1's
+  rim, the spacers (F2021-SI Fig. S16). Moves every depth on the back
+  (`BackLayout.layerMiddles`), so it comes first.
+- **16 — The case and its covers.**
+- **17 — Batch-end checks and v0.3.**
+
+### Batch 4 (v1.0) — Inscriptions
+
+- **18 — Back inscriptions:** the Metonic month names and year numbers; the skipped-day numbers
+  on the Metonic cells and the reading of the day within the month; the Back Cover Inscription.
+- **19 — Front inscriptions:** the Parapegma with the zodiac's index letters; the Age of the Moon
+  scale and the Earth's dome; the planet rings' synodic marks and index letters; the Front Cover
+  Inscription.
+- **20 — Lettering and evidence:** Greek capitals as inscribed or English labels, as a setting;
+  the evidence view extended to the inscriptions and markings.
+- **21 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
+  app checked on a Mac that never built it; tag `v1.0`, the first public release.
+
+### Batch 5 (v1.1) — Real light
+
+- **22 — Ray tracing,** from Lepine.
+- **23 — Used patina.**
+- **24 — The fragments' scans in place,** last so they are fitted to the final model and lit as
+  it is.
+- **25 — Batch-end checks and v1.1.**
+
+### Batch 6 (v1.2) — Film
+
+- **26 — A keyframed camera and date timeline** for videos.
+- **27 — Carman & Di Cocco's moon-phase gears drawn.**
+- **28 — Batch-end checks and v1.2.**
+
+### Batch 7 (v1.3) — The real sky
+
+- **29 — True-sky overlay,** with fuller modern series (VSOP87, ELP) in `ModernSky`.
+- **30 — Eclipse glyph times by the ZigZag Model.**
+- **31 — Modern aids for the viewer's location;** needs 29 (visibility) and 30 (glyph hours).
+- **32 — The uneven zodiac as a setting.**
+- **33 — Batch-end checks and v1.3.**
+
+### Batch 8 (v1.4) — Explained
+
+- **34 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
+  tinted its own color"): a side panel lists one card per dial, front (calendar ring, zodiac, Sun
+  and Date pointer, Moon, planets, Parapegma) and back (Metonic, Saros, Games, Callippic marked
+  hypothetical, Exeligmos), plus General help. Picking a card spotlights its dial (its parts in
+  their own colors, the rest dimmed), turns the view to its side, and shows a short plain
+  paragraph with the dial's live reading from `--readout`. The cards' text is data: one Markdown
+  file the app loads, readable on GitHub. Commands `guide <dial>|off` (the reply gives the card)
+  and `--guide <dial>` for `--render` and `--video`. Not in this step: clicking a part to open its
+  card (to park in `ideas.md`). A proposal was agreed on 2026-12-08 but no code was kept; its "Is
+  there a better way?" check is done. The education outline can feed the cards' wording.
+- **35 — Gear-train schematic:** every train from b1 to each output as a flat diagram, from the
+  same tooth counts as the model, in a panel and as an SVG from the command line.
+- **36 — The guided tour:** on step 26's timeline, the camera moving to each of step 34's
+  spotlit dials and the date run to show it working, also written as a movie (owner,
+  2026-12-08).
+- **37 — Batch-end checks and v1.4.**
+
+### Not scheduled
+
+- The education piece: writing, not the app.
+- Switchable reconstructions: blocked by data.
