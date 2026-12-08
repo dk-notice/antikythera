@@ -43,6 +43,8 @@ import Testing
         for part in [Evidence.Part.backPlate, .dialPlate, .calendarRing, .metonicPointer, .pillar, .fragmentD, .spokeDBlock] {
             #expect(Evidence.part(part) == .survives, "\(part)")
         }
-        #expect(Evidence.part(.sarosPointer) == .reconstructed)
+        for part in [Evidence.Part.sarosPointer, .strap, .circularPlate, .dateTube, .datePointer] {
+            #expect(Evidence.part(part) == .reconstructed, "\(part)")
+        }
     }
 }

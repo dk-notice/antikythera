@@ -1,20 +1,10 @@
 import Mechanism
 import Renderer
 
-/// A part as the scene draws it, with how well it is attested (`Evidence`).
-struct ScenePart {
-    var item: DrawItem
-    let evidence: Evidence
-
-    init(_ item: DrawItem, _ evidence: Evidence) {
-        self.item = item
-        self.evidence = evidence
-    }
-}
-
 /// How the scene shows the evidence (step 11): a view setting, like the plates shown, not a
 /// reconstruction option, since it moves nothing (owner, 2026-12-07). With both off the scene
-/// looks as it always has: hypothetical parts pale, the rest bronze.
+/// looks as it always has: pale for what is hypothetical, and for the three lost gears m3, n1 and
+/// n3 and the plates the pillars carried, inferred but drawn pale since Part 1; bronze for the rest.
 struct EvidenceView: Equatable {
     /// Every part tinted by its class: what survives bronze, what is reconstructed blue steel, what
     /// is hypothetical pale.
@@ -57,7 +47,7 @@ struct EvidenceView: Equatable {
     /// The window's key to the colors.
     var legend: String {
         switch (tint, hidesHypothetical) {
-        case (false, false): "Pale and gray parts: hypothetical, no physical evidence"
+        case (false, false): "Pale and gray parts: hypothetical or inferred (View → Tint by Evidence tells them apart)"
         case (false, true): "Hypothetical parts hidden"
         case (true, false): "Bronze: survives · Blue: reconstructed · Pale: hypothetical"
         case (true, true): "Bronze: survives · Blue: reconstructed · Hypothetical parts hidden"

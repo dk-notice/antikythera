@@ -20,8 +20,9 @@ import Renderer
         }
     }
 
-    /// Bronze is never hypothetical; pale is hypothetical, but for the three lost gears the
-    /// surviving trains need (m3, n1, n3), which the plain look has drawn pale since step 4a.
+    /// Bronze is never hypothetical, pale never survives: the plain look agrees with the classes.
+    /// Pale but reconstructed are only the three lost gears the surviving trains need (m3, n1, n3)
+    /// and the Strap, the Circular Plate and its Date tube, inferred from the pillars.
     @Test func paleMeansHypotheticalAndBronzeMeansNot() throws {
         var paleReconstructed = 0
         for part in try Self.parts() {
@@ -34,8 +35,8 @@ import Renderer
             default: break
             }
         }
-        // Each of the three, at two dates with two sets of options.
-        #expect(paleReconstructed == Evidence.forcedGears.count * 4)
+        // Each of the six, at two dates with two sets of options.
+        #expect(paleReconstructed == (Evidence.forcedGears.count + 3) * 4)
     }
 
     @Test func hidingLeavesOutTheHypotheticalPartsAndNothingElse() throws {
@@ -65,5 +66,19 @@ import Renderer
             #expect(item.material == expected)
         }
         #expect(tinted.contains { $0.material == .blueSteel })
+    }
+
+    /// `--render` draws with the evidence view asked for: tinted and evidence-only frames differ
+    /// from the plain one.
+    @Test func renderDrawsWithTheEvidenceViewAskedFor() throws {
+        let renderer = try FrameRenderer()
+        func frame(_ arguments: String) throws -> [UInt8] {
+            let options = try LaunchOptions.parse(("--render a.png --date -204-05-12 " + arguments).split(separator: " ").map(String.init)).get()
+            return try AntikytheraMain.frame(options, width: 160, height: 120, renderer: renderer).bgraBytes
+        }
+        let plain = try frame("")
+        #expect(try frame("--evidence on") != plain)
+        #expect(try frame("--hypothetical hidden") != plain)
+        #expect(try frame("--evidence off --hypothetical shown") == plain)
     }
 }

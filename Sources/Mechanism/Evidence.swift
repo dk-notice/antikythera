@@ -84,17 +84,24 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case crankAxle
         /// The crank's knob: nothing of it survives (`Crank`).
         case crankKnob
+        /// The Strap and the Circular Plate: none of either survives, but the pillars' shoulders and
+        /// pierced ends show plates were carried on them: "a rectangular plate carried by the short
+        /// pillars, the Strap, and a circular plate carried by the long pillars" [F2021-SI §5.2].
+        case strap
+        case circularPlate
+        /// The Date tube, from the Circular Plate's front to the Date ring, which it carries.
+        case dateTube
 
         // The front's gearing and display.
-        /// The planets', the nodes' and the true Sun's arbors, tubes, pins, followers, the Strap,
-        /// the mean Sun's bar, the Circular Plate and all it carries: no trace survives but r1 and
-        /// Fragment D's parts [F2021-SI §5, §6.2.2].
+        /// The planets', the nodes' and the true Sun's arbors, tubes, pins, followers, the mean
+        /// Sun's bar and tube, the Circular Plate's sub-plate, studs and fixings: no trace survives but
+        /// r1 and Fragment D's parts [F2021-SI §5, §6.2.2].
         case frontGearing
         /// The planets' rings with their stones: hypothetical, as their trains.
         case planetRing
         /// The true Sun's ring, pointer, post and golden sphere, with its eclipse-limit marks.
         case trueSun
-        /// The Date ring and pointer, on the mean Sun's tube: no source here says they survive.
+        /// The Date ring and pointer, carried on the Date tube: no source here says they survive.
         case datePointer
         /// The Moon pointer, its phase sphere and the central arbor: q1, the phase device's crown
         /// gear, survives in Fragment C [W2006], but none of these is confirmed here.
@@ -110,7 +117,8 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case .backPlate, .backMarkings, .metonicPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
              .fragmentD, .spokeDBlock, .crankAxle:
             .survives
-        case .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .datePointer, .moonPointer:
+        case .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,
+             .datePointer, .moonPointer:
             .reconstructed
         case .callippicScale, .callippicPointer, .lunarTableFixing, .crankKnob, .frontGearing, .planetRing, .trueSun,
              .lunarDayPointer, .dragonHand:
