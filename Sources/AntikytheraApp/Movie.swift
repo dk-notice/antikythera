@@ -87,9 +87,7 @@ struct Movie: Equatable {
     /// Why this movie can't be made, or nil.
     var problem: CommandError? {
         if to == from { return CommandError("the movie's start and end dates are the same") }
-        if from < Viewer.earliest || to < Viewer.earliest {
-            return CommandError("before \(CalendarDate(Viewer.earliest)), the earliest date shown")
-        }
+        if let problem = Viewer.outOfRange(from) ?? Viewer.outOfRange(to) { return problem }
         if !Self.framesPerSecondRange.contains(framesPerSecond) {
             return CommandError("frames a second must be 1 to 120")
         }

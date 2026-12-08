@@ -36,7 +36,7 @@ Options: `--from` and `--to` (both needed, the command-line date form), `--durat
 reset or leap step counts as set right at `--from`. A failed movie exits 1.
 
 Refused, with the reason, before any frame is drawn: equal start and end dates; a date before
-4713 BC January 1; fewer than 2 frames or more than 108,000; more than 8192 pixels a side; an
+4713 BC January 1 or after AD 999,999; fewer than 2 frames or more than 108,000; more than 8192 pixels a side; an
 orbit of more than 100 turns either way; a file name that doesn't fit the format (ProRes needs
 `.mov`, H.264 and HEVC `.mp4` or `.mov`, PNG frames a name without an extension); a path that is
 a folder, for a movie; a folder that already holds files, for PNG frames.

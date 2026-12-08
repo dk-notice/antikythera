@@ -67,8 +67,9 @@ step moves exactly one day; a month or year step keeps the day and time, a day t
 becoming its last (31 January + 1 month is 28 or 29 February, `CalendarDate.adding(months:)`).
 The date field shows the moment in historians' form, `205 BC May 12 13:21:00`, and reads that or
 the command-line form; it also takes `May 12 205 BC`, `BCE`/`CE`, and month names cut to three
-letters (`DateEntry`). Nothing earlier than 4713 BC January 1 is shown: a step there is refused
-and a run backwards stops there.
+letters (`DateEntry`). Dates run from 4713 BC January 1 to AD 999,999 December 31 23:59:59
+(`Viewer.earliest`, `Viewer.latest`): a step or crank past either end is refused, and a run stops
+there. Far past the latest year the gear trains' 128-bit arithmetic would overflow.
 
 ### The Settings panel
 
@@ -211,6 +212,10 @@ positive pitch puts the camera below b1, looking up.
 - `ControlChannelTests/stepsRunsAndStops`: `step`, `now`, `run` and `stop` over the socket with
   the test's own clock: a day a second for 3 s reads three days on, a date change while running
   carries on from it, a run backwards stops at 4713 BC January 1, a step before it is refused.
+- `ControlChannelTests/computesAtBothEndsAndRefusesPastTheLatest`: at 4713 BC January 1 and at the
+  end of AD 999,999 the readout and the whole scene are computed with the default settings, with
+  every setting off its default, and re-anchored there; `date`, `step` and `crank` past the
+  latest are refused and a run forwards stops there.
 - `DateEntryTests` (both typed forms, the historians' form shown and read back, mistakes
   refused), `RunningTests` (speeds read exactly; 2.5 s at a year a second backwards lands exactly
   2.5 × 365¼ days back; odd speeds stay on the millisecond grid),

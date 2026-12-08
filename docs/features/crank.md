@@ -30,7 +30,7 @@ scripts/control.sh view side
 
 `crank` answers as `date` does (`crank 1` at the epoch: `date -0204-07-30 04:12:07`). It takes a whole number, a decimal
 or a fraction, not 0, at most 100,000 turns either way; it is refused only where the date would
-fall before 4713 BC.
+fall before 4713 BC or after AD 999,999.
 
 ## How it works
 

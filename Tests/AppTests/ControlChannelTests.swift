@@ -150,6 +150,50 @@ import Renderer
         }
     }
 
+    /// Dates run from 4713 BC to the end of AD 999,999, the range `CalendarDate` names: at both
+    /// ends every reading and the whole scene are computed with every setting off its default (no
+    /// overflow trap), and a date, step, crank or run past the latest is refused or stops there,
+    /// as past the earliest (step 9b).
+    @Test func computesAtBothEndsAndRefusesPastTheLatest() async throws {
+        let renderer = try FrameRenderer()
+        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+                            moment: Epoch.moment, view: .front)
+        var time = ContinuousClock.now
+        viewer.clock = { time }
+        #expect(CalendarDate(Viewer.latest).description == "999999-12-31 23:59:59")
+
+        let offDefault = ReconstructionOptions(
+            pointerReset: .manual(lastReset: Epoch.moment), leapStep: .manual(lastStep: Epoch.moment),
+            moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: Fraction(19)), calendarRing: .lunar354,
+            planetCalibration: .exact, dragonHand: true)
+        for end in [Viewer.earliest, Viewer.latest] {
+            let anchored = ReconstructionOptions(time: .reanchored(Anchoring.reanchor(at: end)))
+            for options in [ReconstructionOptions.standard, offDefault, anchored] {
+                #expect(Readout.text(at: end, options: options).contains("saros: cell "))
+                viewer.options = options
+                _ = try viewer.perform(.date(CalendarDate(end)))
+                #expect(!viewer.currentScene().items.isEmpty)
+            }
+        }
+
+        viewer.options = .standard
+        let path = "/tmp/antikythera-test-range-\(getpid()).sock"
+        let channel = try ControlChannel(path: path) { line in await viewer.respond(to: line) }
+        defer { channel.close() }
+        #expect(try await Self.send("date 999999-12-31T23:59:59", to: path) == "date 999999-12-31 23:59:59\n")
+        #expect(try await Self.send("date 1000000-01-01", to: path).hasPrefix("error: not a date"))
+        for past in ["step 1 day", "step 1 month", "step 1 year", "crank 1"] {
+            #expect(try await Self.send(past, to: path).hasPrefix("error: after 999999-12-31 23:59:59"), "\(past)")
+        }
+        #expect(viewer.moment == Viewer.latest)
+        // Running forwards stops at the latest moment, as running backwards stops at the earliest.
+        _ = try await Self.send("date 999999-12-25", to: path)
+        _ = try await Self.send("run 1", to: path)
+        time += .seconds(10)
+        viewer.advance()
+        #expect(viewer.moment == Viewer.latest && viewer.running == nil)
+    }
+
     /// `plates` shows and hides the plates, as View → Plates does: all three and the ring display,
     /// shown at first, hide the gearing behind them; `plates none` shows the gearing, and showing
     /// the plates again covers it, frame for frame as before. Seen from the front, the ring
