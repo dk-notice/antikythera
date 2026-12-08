@@ -39,7 +39,10 @@ Refused, with the reason, before any frame is drawn: equal start and end dates; 
 4713 BC January 1 or after AD 999,999; fewer than 2 frames or more than 108,000; more than 8192 pixels a side; an
 orbit of more than 100 turns either way; a file name that doesn't fit the format (ProRes needs
 `.mov`, H.264 and HEVC `.mp4` or `.mov`, PNG frames a name without an extension); a path that is
-a folder, for a movie; a folder that already holds files, for PNG frames.
+a folder, for a movie; for PNG frames, a path that is a file or a folder that already holds files;
+a size the encoder can't take. The last three are found when the file is opened: from the window
+and the `video` command they show up after the reply `writing …`, as `video status` → `failed …`
+(in the sheet, "Failed: …").
 
 In the window, File → Export Video (⌘E) opens a sheet with the dates (filled in with the date
 shown and a year later), seconds, frames a second, size, format, camera ("As in the window" or a
