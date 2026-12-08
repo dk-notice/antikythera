@@ -1,0 +1,174 @@
+# One train at a time
+
+## What it does
+
+Picks one output, a pointer, ring or sphere, and shows only the parts that turn it, from the
+crank's knob onwards. Everything else is hidden. `--train <output>` on its own prints the same
+train as a list, crank first, with each part's teeth, what drives it, what holds it and how fast it
+turns.
+
+![The Saros dial's train from the back: the crank, b1, the l, m, e3/e4, f and g arbors and the
+Saros pointer](one-train.png)
+
+The outputs: `sun` (the true Sun's golden sphere), `date` (the Date pointer), `moon` (the Moon
+pointer and its phase sphere), `nodes` (the Dragon Hand, when fitted), `mercury`, `venus`, `mars`,
+`jupiter`, `saturn` (each ring with its stones), and the back dials `metonic`, `saros`, `exeligmos`,
+`games` and `callippic`. A train with a hypothetical gear is labelled "(hypothetical)": the planets',
+the nodes', the true Sun's, the Callippic dial's and the Moon's, whose phase device starts at b0.
+
+```
+$ .build/release/Antikythera --train mars
+Mars (hypothetical): its train from the crank (docs/features/one-train.md)
+Turns a year: for one turn of b1 (365¼ days), positive clockwise seen from the front.
+
+Part                   Teeth  Driven by                  Held by         Turns a year      Days a turn
+crank knob                    by hand                    crank axle      223/48 (4.6458)   78.62        about its own axle
+…
+b1                     223    meshes with a1             shaft b         1                 365.25
+long pillar                   turns with b1              b1              1                 365.25
+circular plate                turns with long pillar     long pillar     1                 365.25
+…
+fixed 56               56     fixed                      sub-plate       0                 fixed
+64                     64     meshes with fixed 56       64 arbor        15/8 (1.8750)     194.80
+…
+mars 80                80     pin and slot: mars pin     mars stud       417/284 (1.4683)  248.76       on average
+mars output 80         80     meshes with mars 80        mars tube       151/284 (0.5317)  686.96       on average
+…
+mars stone                    turns with mars ring       mars ring       151/284 (0.5317)  686.96       on average
+```
+
+The ring's 151/284 turns a year is Mars's mean motion: one turn less its 133 synodic cycles in 284
+years.
+
+## How to use it
+
+- In the window: the Settings panel's **One train** group, or View → Show Train. "All parts"
+  shows the whole machine again. The label in the window's corner names the train shown.
+- Over the control channel: `scripts/control.sh train saros`, `… train all`.
+- Pictures and movies: `--render out.png --train moon`, `--video … --train venus`; `--train all`
+  draws every part.
+- As text: `--train <output>`, with `--moon-phase` (and `--sun-distance`), `--calendar-ring` and
+  `--dragon-hand`, the only options that change which parts there are.
+
+The train chosen in the window isn't kept between launches: the window opens on the whole machine.
+`nodes` needs the Dragon Hand fitted; taking the hand off while its train is shown shows every
+part again.
+
+The other view settings still apply to what's shown. A planet's gears stand between the Circular
+Plate and its ring, so from either face the plate or the ring covers them: hide the plates
+(View → Plates, `--plates none`) or look from the side.
+
+## How it works
+
+- **A train is worked out from the connection audit** ([connections.md](connections.md)), never
+  typed in: Mechanism's `Trains` starts at the output's parts and walks back. From each part it
+  follows what drives it (the gear it meshes with, the part it turns with, the pin in its slot) and
+  what carries it round. The front trains are epicyclic: Mercury's 72 turns because b1 carries it
+  round the fixed 51, so b1 is in Mercury's train though nothing meshes with it. A holder is
+  followed only when it moves and carries the part round:
+  - **Fixed holders** (the plates, the fixed tube, the sub-plate) are left out: they hold the
+    train but don't move it.
+  - **Bearings** are left out: the nested tubes on the central axis (Venus's tube turns on
+    Mercury's) and the back shafts (e3 turns on e2's shaft). Following them would bring in another
+    output's train.
+- **The order** is a walk back from the output, so each part comes after what carries it and what
+  drives it, one branch at a time: the crank first, a fixed gear just before the gear that rolls
+  round it, an arbor just after the gear fixed to it.
+- **The turns** come from the teeth as exact fractions, per turn of b1 (a year). A mesh between two
+  gears whose axes stand still in some frame turns the driven gear −(driver / driven) times the
+  driver relative to that frame [F2021-SI §4.1.3]. The frame is b1 for every gear on b1's front and
+  on the Circular Plate, the e3/e4 table for k1 and k2, and the fixed frame for the rest.
+  - **The crank** turns 223/48 of a turn per turn of b1, about its own axle, which lies across
+    b1's.
+  - **q1** is a crown gear on an axle along the Moon pointer. It turns by b0's turns relative to
+    the pointer, 20 teeth to 20, so the phase sphere turns once a synodic month relative to the
+    pointer.
+  - **A pin in a slot** passes the turns on unevenly, so every part after one is marked "on
+    average". Where the slot's axis stands inside the pin's circle (k2 beside k1, each superior
+    planet's slot gear beside its pin gear), the slot keeps the pin gear's mean turns. A follower
+    on the central axis, with the pin's gear carried round it (Mercury's, Venus's, the true
+    Sun's), only swings to and fro about b1, so on average it turns with b1.
+- **The window, `--render` and `--video`** draw the scene as usual, then keep only the parts whose
+  names are in the train (`MechanismScene.parts(at:…train:)`). The name set is worked out once
+  per train and options, not every frame.
+
+## Files
+
+- `Sources/Mechanism/Trains.swift`: the outputs, each train's parts in order, their turns, and
+  which trains are hypothetical.
+- `Sources/AntikytheraApp/TrainListing.swift`: the `--train` text and the labels.
+- `Sources/AntikytheraApp/MechanismScene.swift`, `Viewer.swift`, `ControlCommand.swift`,
+  `LaunchOptions.swift`, `AntikytheraMain.swift`, `Movie.swift`, `SavedSettings.swift` (the train
+  not kept), `SettingsPanel.swift` (`TrainPicker`), `AntikytheraApp.swift` (View →
+  Show Train).
+- `Tests/MechanismTests/TrainsTests.swift`, `Tests/AppTests/OneTrainTests.swift`.
+
+## How it was checked
+
+`TrainsTests` (Mechanism):
+
+- `endsAtTheRateTheModelGives`: each output's turns, worked out link by link, equal the rate the
+  model already gives it: the back pointers their arbors' `BackGearing` rates, the Moon pointer
+  −e2's, the Dragon Hand `DragonHand.turnsPerYear`, Mercury's and Venus's rings one turn a year,
+  the superior planets' one turn less their synodic turns, the Sun and Date pointers one. Each is
+  marked "on average" exactly when a pin and slot is on its way.
+- `startsAtTheCrankAndFollowsTheDrives`: every train starts at the crank's knob, contains b1,
+  lists no part twice, and lists each part after what drives it, with three sets of options (the
+  defaults, without the Dragon Hand, Carman & Di Cocco's phase gearing).
+- `carriersAreInTheTrain`, `bearingsAndFixedHoldersAreLeftOut`: Mercury's arbor, pipe and the 51;
+  Mars's Circular Plate, long pillar, fixed 56, stud and hub; the Moon's e3/e4 table, b0 and q1 are in. Venus's
+  train has none of Mercury's; the Sun's none of the planets'; the Saros train has no e2, d1, c1
+  or shaft e, and the Moon's has e2, d1 and c1; no plate or fixed tube.
+- `crankAndPhaseSphereTurnAboutTheirOwnAxles`, `dependsOnTheOptions`, `hypotheticalTrains`.
+
+`OneTrainTests` (App):
+
+- `eachTrainDrawsExactlyItsParts`: every part of every train is drawn, and the scene with a train
+  picked draws exactly its parts, with four sets of options at two dates.
+- `trainCommand`: `train mars` changes the frame, `train all` gives back the same frame, bad names
+  are refused, the nodes' train is refused without the Dragon Hand and dropped when the hand is
+  taken off, `defaults` shows every part.
+- `renderDrawsTheTrainAskedFor`, `launchOptions` (the refusals among them),
+  `printsEachPartOfTheTrain`, `trainIsNotKeptBetweenLaunches`.
+
+Two one-off checks:
+
+- Making the front gears' mesh frame fixed instead of b1 failed `endsAtTheRateTheModelGives` for
+  the planets (one-off, step 17).
+- Renders of the Saros and Metonic trains from the back, the Mars, Moon and Venus trains from the
+  front, Mercury's from the side and Mars's from the back with and without plates were looked at.
+  A window was driven over the control channel (`train venus`, `capture`, `train nodes` refused
+  without the Dragon Hand, `train all`) (one-off, step 17).
+
+## Not checked
+
+- How the picker and the View menu look and feel in the window.
+- Whether each train's parts are where they touch in 3D: that is the layout tests' business, as
+  for the connection audit.
+
+## Known limits
+
+- Parts not in the train are hidden, not dimmed: the renderer draws nothing see-through. A ghosted
+  look is parked in [ideas.md](../ideas.md).
+- A back pointer is shown without its dial's scale: the back scales are one part on the back plate,
+  which no train carries. The same holds for the front dial's scales.
+- From the front, a planet's ring (and from either face, the Circular Plate) covers its gears; hide
+  the plates or look from the side.
+- What turns the parts isn't followed beyond the drawn parts: the frame and the crank axle's
+  bearing (steps 22 and 23) aren't drawn yet, and under Carman & Di Cocco's phase gearing nothing
+  drawn turns the phase sphere, whose turns then print as "?".
+
+## Decisions
+
+- The trains are the audit's drive links plus the holders that carry a part round, so a train
+  can't disagree with `--connections` and is never typed in twice (owner, 2026-12-08, with the
+  step 15 proposal).
+- The rest is hidden, not dimmed: dimmed opaque parts would still block the view, and see-through
+  parts need renderer work, parked as an idea (owner, 2026-12-08, step 17 proposal).
+- Turns are per turn of b1 (a year) with the period in days, not per crank turn, which would mix
+  in the crank's arbitrary 223/48 (owner, 2026-12-08).
+- The train shown isn't kept between launches (owner, 2026-12-08).
+- The Moon's train ends at the phase sphere, so it holds both the pointer's train and the phase
+  device's (owner, 2026-12-08).
+- Shafts and the nested tubes are bearings, not carriers: following them brought the Moon's input
+  (e2, d, c) into the Saros train (step 17).

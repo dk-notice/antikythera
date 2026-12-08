@@ -24,6 +24,9 @@ Everything it does can also be done without the window, or sent to a running win
   the front ([layout.md](layout.md));
 - `--connections` prints what drives and what holds every drawn part, and the known gaps
   ([connections.md](connections.md));
+- `--train <output>` on its own prints one output's train from the crank, with each part's teeth
+  and turns; with `--render` or `--video` it draws only that train (View → Show Train or the
+  Settings panel's One train group in the window) ([one-train.md](one-train.md));
 - `--plates` (and View → Plates or the Settings panel in the window) picks the plates to draw: `front`, `back`
   and `circular` (the Circular Plate on b1), and `display`, the front's ring display with
   everything resting on it; all four unless the list says otherwise
@@ -87,7 +90,7 @@ there. Far past the latest year the gear trains' 128-bit arithmetic would overfl
 
 ### The Settings panel
 
-One group for each reconstruction option, then the evidence view and the plates, in this order, each with a line saying what it is and
+One group for each reconstruction option, then the one train shown, the evidence view and the plates, in this order, each with a line saying what it is and
 where it comes from; every control runs the command beside it. The 2021 model's own settings come
 first; the groups whose every other choice departs from it are under **Alternative
 reconstructions**, a row closed at each launch that opens and closes with a click. While closed, it
@@ -103,6 +106,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Moon phase gearing | 2021 differential; Carman & Di Cocco (hypothetical), with the Sun distance (2 to 1000, read on Return) | `moon-phase …` |
 | Planet calibration | Pin gears to a whole tooth (2021 model); Pin gears exactly (idealized) | `planet-calibration whole-tooth\|exact` |
 | Time | Faithful (2021 model); Re-anchored (modern sky), anchored to the date shown, with the anchor date and Re-anchor to Date Shown | `anchor faithful\|<date>` |
+| One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
 | Evidence | Tint by evidence; Hide hypothetical parts | `evidence on\|off`, `hypothetical shown\|hidden` |
 | Show | Front plate, Back plate, Circular Plate, Ring display | `plates …` |
 | (last) | Restore Defaults: every setting above back to its default, the saved ones forgotten | `defaults` |
@@ -146,7 +150,7 @@ value for that launch only, and isn't saved:
 scripts/control.sh defaults                      # "settings at their defaults"; the saved ones forgotten
 ```
 
-Not kept: the date (the window opens at the moment it starts, or `--date`), the camera, running,
+Not kept: the date (the window opens at the moment it starts, or `--date`), the camera, running, the one train shown,
 whether the panel and the bar are shown, and a Sun distance typed without Return. The manual
 spiral pointer reset and leap step are kept as "by hand", but count as set right at the moment
 the window opens, as `--pointer-reset manual` does. `--render`, `--video` and `--readout` never
@@ -159,7 +163,7 @@ read the saved settings: each draws or prints what its command line says, on any
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
 .build/release/Antikythera --date -204-05-12T13:21 --run 365.25    # at the epoch, b1 turning once a second
 .build/release/Antikythera --settings --dragon-hand off      # the Settings panel open, the Dragon Hand taken off
-.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back|side] [--plates front,back,circular,display|none] [--evidence on|off] [--hypothetical shown|hidden] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor faithful|<date>] [--size 1920x1080]
+.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back|side] [--plates front,back,circular,display|none] [--train <output>|all] [--evidence on|off] [--hypothetical shown|hidden] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor faithful|<date>] [--size 1920x1080]
 .build/release/Antikythera --video out.mp4 --from -204-05-12 --to -203-05-12 [--duration 10] [--fps 30] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size 1920x1080] [and --render's settings]   # see video.md
 .build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor faithful|<date>]
 .build/release/Antikythera --glyphs --date -204-05-12
@@ -168,6 +172,7 @@ read the saved settings: each draws or prints what its command line says, on any
 .build/release/Antikythera --control                         # the window, listening for commands
 .build/release/Antikythera --version                         # the version and the credits
 .build/release/Antikythera --connections [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--dragon-hand on|off]
+.build/release/Antikythera --train mars [--moon-phase …] [--calendar-ring 365|354] [--dragon-hand on|off]   # one train as text
 scripts/make-app.sh && open build/Antikythera.app            # as an ordinary Mac app, with its icon
 ```
 
@@ -192,6 +197,7 @@ scripts/control.sh camera 30 20 400          # orbit and zoom: yaw°, pitch°, d
 scripts/control.sh plates back               # which plates to draw: a list of front, back, circular, display, or none
 scripts/control.sh evidence on               # tint every part by its evidence class: on or off
 scripts/control.sh hypothetical hidden       # the hypothetical parts: shown or hidden
+scripts/control.sh train saros               # only one output's train ([one-train.md](one-train.md)); train all shows every part
 scripts/control.sh capture frame.png         # save the window's frame
 scripts/control.sh readout                   # as --readout prints it
 scripts/control.sh pointer-reset manual      # the spiral pointers' reset: auto or manual (from auto, counts as reset now)
@@ -211,7 +217,7 @@ scripts/control.sh about                     # the version and credits, as --ver
 Each prints the window's reply (one line, `date -0204-08-11 20:51:00`, except `readout` and `about`; `step`, `now` and `epoch` answer
 as `date` does, `crank` too, `run 30` with `running 30 days a second from <date>`, `stop` with `stopped at
 <date>` or `not running; date <date>`; one per reading for `readout`; the reset commands' replies are in [pointer-reset.md](pointer-reset.md), the leap step's in
-[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `evidence on` and `hypothetical hidden` echoed as given, `anchor`'s in [re-anchor.md](re-anchor.md), `defaults` with `settings at their defaults`, `about` with the text `--version` prints, `video`'s in [video.md](video.md)), or a
+[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `evidence on`, `hypothetical hidden` and `train saros` echoed as given, `anchor`'s in [re-anchor.md](re-anchor.md), `defaults` with `settings at their defaults`, `about` with the text `--version` prints, `video`'s in [video.md](video.md)), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. `--control <path>` refuses a path
@@ -220,8 +226,8 @@ that holds anything but a socket nobody is listening on, and leaves it alone. Op
 `--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates`, `--evidence` or `--hypothetical` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
 `--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration`, `--dragon-hand` or `--anchor` with `--glyphs` or `--layout`, `--run`, `--settings`, `--no-bar` or `--defaults` with anything but the window, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
-`--moon-phase carman-di-cocco`, and any option with `--connections` but `--moon-phase`, `--sun-distance`,
-`--calendar-ring` and `--dragon-hand`) and unknown commands are refused rather than ignored: a bad option prints the usage
+`--moon-phase carman-di-cocco`, and any option with `--connections`, or with `--train` without `--render` or `--video`, but `--moon-phase`, `--sun-distance`,
+`--calendar-ring` and `--dragon-hand`; `--train all` on its own, and `--train nodes` with `--dragon-hand off`) and unknown commands are refused rather than ignored: a bad option prints the usage
 and exits 2, a failed `--render`, `--video` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
 says otherwise (1 to 16384 a side; `--video`: 1920 × 1080, at most 8192). Without `--date` the window opens at the moment it was
 started and stays there; it doesn't follow the clock.

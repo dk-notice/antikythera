@@ -44,7 +44,9 @@ versions
   pin-and-slot on its turning table, the planets' trains and the Circular Plate, all meshing as
   they turn. The plates can be hidden to see it, and the crank turns it all by hand.
   `--connections` lists what drives and what holds every part, and what isn't joined up yet
-  ([connection audit](docs/features/connections.md)).
+  ([connection audit](docs/features/connections.md)). One output's train, from the crank to its
+  pointer or ring, can be shown alone, or printed with each gear's teeth and turns
+  ([one train at a time](docs/features/one-train.md)).
 - **The readings as text** (from the command line, `--readout` and `--glyphs`): every dial read by
   name, the Sun, Moon and planets' longitudes, the Moon's phase, and the eclipse each glyph
   predicts.
@@ -70,8 +72,8 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
 - **Settings:** the bar's Settings button, or View → Show Settings (⌃⌘I), opens a panel with
   every reconstruction option (the leap step, the spiral pointers' reset and the Dragon Hand, the
   2021 model's; then, under Alternative reconstructions, closed at first, the calendar ring, the
-  Moon phase gearing, the planets' calibration and faithful or re-anchored time), the evidence view
-  and the plates, each labelled hypothetical or a correction where it is one. The
+  Moon phase gearing, the planets' calibration and faithful or re-anchored time), one train shown
+  alone, the evidence view and the plates, each labelled hypothetical or a correction where it is one. The
   window keeps them for the next launch; Restore Defaults puts them back.
 - **By hand:** with the spiral pointers' reset or the calendar ring's leap step set to manual,
   View → Reset Spiral Pointers (⇧⌘R) and View → Step Calendar Ring do what the original's user
@@ -79,7 +81,7 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
 - **View:** View → Plates shows or hides the front and back plates, the Circular Plate and the
   front's ring display; View → Tint by Evidence colors each part bronze (survives), blue
   (reconstructed) or pale (hypothetical); View → Hide Hypothetical Parts leaves only what the
-  evidence supports; View → Hide Control Bar (⌥⌘B) clears the view.
+  evidence supports; View → Show Train shows one output's train alone, from the crank; View → Hide Control Bar (⌥⌘B) clears the view.
 - **Movies:** File → Export Video (⌘E) makes a movie of a date range ([Video](docs/features/video.md)).
 
 Dates are UT, on the Julian calendar before 15 October 1582; years are astronomical (205 BC is
@@ -103,13 +105,15 @@ Everything the window does also runs without it. With the downloaded app, the pr
 .build/release/Antikythera --layout back.svg --date -204-08-25   # the back face's layout, as an SVG drawing
 .build/release/Antikythera --layout front.svg --face front --date -204-05-12   # the front face's layout, as an SVG drawing
 .build/release/Antikythera --connections                   # what drives and holds every part, and what isn't joined yet
+.build/release/Antikythera --train saros                   # the Saros dial's train from the crank, each gear's teeth and turns
+.build/release/Antikythera --render saros.png --view back --train saros   # ...drawn alone
 .build/release/Antikythera --control                       # the window, listening for commands
 scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from a terminal
 ```
 
 The settings for the readout, pictures and movies are `--calendar-ring`, `--leap-step`,
 `--pointer-reset`, `--moon-phase`, `--planet-calibration`, `--dragon-hand` and `--anchor`;
-pictures and movies also take `--plates`, `--evidence` and `--hypothetical`. Options given at launch count for that launch only;
+pictures and movies also take `--plates`, `--train`, `--evidence` and `--hypothetical`. Options given at launch count for that launch only;
 `--defaults` opens the window with the defaults and keeps nothing
 ([commands](docs/features/window-and-commands.md)).
 

@@ -45,6 +45,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 15 | Connection audit: every drawn part named in Mechanism's `Connections` with what drives it (fixed, by hand, a mesh, a part it turns with, a pin in its slot) and what holds it, each part's evidence class taken from the same entry; `--connections` prints it with the known gaps (steps 16, 22, 23, 34) and the parts held only by hypothetical ones; `ConnectionAuditTests` checks the table and the scene both ways, no loops, b1 driven from the crank |
 | 16a | The phase device held and meshed: the phase sphere centered on q1's axle, which lies along the Moon pointer's front face, the sphere in a ring in the pointer and q1 in an opening in its hub, the Moon's parts standing higher to clear the golden sphere; q1's turn set from b0's so their teeth always mesh (`PhaseDeviceTests`); the lunar-day pointer's hub riding on the tube passing up through it, its train an unplanned gap in the audit (owner, 2026-12-08) |
 | 16b | The fixings on b1's spokes: Venus's long arbor held at its top by a bracket on Spoke C's raised flat (a post and an arm, shape chosen); Mercury's arbor fixed in Spoke A's depressed flat, now cut 1.1 mm into b1 (owner, 2026-12-08), with 72 + 89 on a pipe turning on it; b1's central disk and a rivet on each spoke; `--connections` lists no step-16 gaps |
+| 17 | One train at a time: each output's train worked out in Mechanism's `Trains` from the audit's drives and the holders that carry a part round (not bearings or fixed holders), its turns from the teeth as exact fractions ending at the rate the model gives that output; shown alone in the window (Settings panel, View → Show Train, `train`), for `--render` and `--video` (`--train`), and printed with each part's teeth, turns and period (`--train <output>`); hypothetical trains labelled |
 
 ## Batch-end checks
 
@@ -650,7 +651,10 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
     and the rivet holding each spoke to it [F2021-SI Fig. S12, §6.2.2]. Spoke A's countersink,
     whose purpose F2021-SI §6.2.8 calls unclear, stays undrawn, a known limit (owner,
     2026-12-08).
-- **17 — One train at a time:** each output's chain from b1 to its pointer or ring, as data in
+- **17 — One train at a time:** done (2026-12-08) ([one-train.md](features/one-train.md)).
+  Agreed with the proposal (owner, 2026-12-08): the rest hidden, not dimmed (a see-through look
+  parked in `docs/ideas.md`); turns per turn of b1 with the period in days; the train not kept
+  between launches; the Moon's train ending at the phase sphere. As planned: each output's chain from b1 to its pointer or ring, as data in
   Mechanism: each planet, the true Sun, the Moon, the nodes, each back dial. Pick an output and
   only its chain is shown, everything else hidden or dimmed: a setting in the Settings panel, a
   View menu item, a control command, and `--train <output>` for `--render` and `--video`.

@@ -66,7 +66,7 @@ options (the lunar-day pointer by default).
   so a gear's motion comes from two places, its drive (the Mercury ring's chain ends at the fixed
   51) and what carries it, which is its holders (the 72 is held by Mercury's pipe, on Mercury's
   arbor, held by b1).
-  Step 17, which shows one chain at a time, follows both.
+  One train at a time follows both ([one-train.md](one-train.md)).
 - **Held only by a hypothetical part.** A part that survives or is reconstructed, held by a
   hypothetical one, is marked so. Hiding the hypothetical parts (`--hypothetical hidden`) leaves it
   held by nothing drawn, which is allowed: e4 (its posts to e3), k2's axle (k2's bracket), the
@@ -134,7 +134,7 @@ reference image stayed the same, and so did every evidence class (`EvidenceViewT
 
 - One driver per part. An epicyclic gear's carrier is found through its holders rather than as
   a second driver, so the table stays one link per part (step 15).
-- The driver links are the chains step 17 follows, so the chains are never typed in a second
+- The driver links are the chains one train at a time follows ([one-train.md](one-train.md)), so the chains are never typed in a second
   time and can't disagree with the audit (owner, 2026-12-08, with the step 15 proposal).
 - The test runs both ways: a part drawn with no entry fails, and so does an entry never drawn.
   So the table can't go stale (step 15).

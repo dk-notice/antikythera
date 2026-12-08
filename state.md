@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 16b done: the fixings on b1's spokes)
+Updated: 2026-12-08 (step 17 done: one train at a time)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -22,11 +22,11 @@ Keeping it short without losing anything:
 ## Now
 
 - Batch 3 (v0.3), "How it fits together" (steps 15–21), under way; its outline was re-read with
-  the owner and kept as written (owner, 2026-12-08). Steps 15 (the connection audit) and 16
-  (16a, the phase device held and meshed; 16b, the fixings on b1's spokes) are done; no step-16
-  gap is left in `--connections`. What exists: the plan's table of finished steps and the feature
-  pages ([docs/features/README.md](docs/features/README.md)).
-- Next: step 17, one train at a time (`docs/plan.md`). `v1.0` ends batch 5; the batches' order
+  the owner and kept as written (owner, 2026-12-08). Steps 15 (the connection audit), 16 (16a,
+  16b: the phase device and b1's spoke fixings; no step-16 gap left in `--connections`) and 17
+  (one train at a time) are done. What exists: the plan's table of finished steps and the
+  feature pages ([docs/features/README.md](docs/features/README.md)).
+- Next: step 18, a single train on the command line (`docs/plan.md`); it can draw from `Trains`. `v1.0` ends batch 5; the batches' order
   and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
 
 ## Decisions that steer future work
@@ -135,6 +135,11 @@ Only what a step in any area must respect, one line each, with who decided and w
   the Developer ID by hash and notarized with the keychain profile `lepine-notary` (owner,
   2026-12-08); nothing secret goes in the repository; a release's notes are its tagged
   `CHANGELOG.md` section, written before tagging ([releases.md](docs/features/releases.md)).
+- Each output's train is worked out by `Trains` from `Connections` (drives, plus holders that
+  carry a part round; bearings, the back shafts and nested tubes, and fixed holders left out),
+  never typed in; its turns come from the teeth and must end at the rate the model gives that
+  output (`TrainsTests/endsAtTheRateTheModelGives`). A new part or holder must keep each train
+  drawing exactly its parts (`OneTrainTests/eachTrainDrawsExactlyItsParts`).
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   panel (`SettingsPanelTests`); a stopped spiral pointer reads

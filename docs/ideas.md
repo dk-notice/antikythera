@@ -53,6 +53,14 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## Look
 
+- **See-through parts** (owner asked, 2026-12-08): the renderer drawing parts translucent, so
+  one train ([one-train.md](features/one-train.md)) shows with the rest ghosted around it, and the
+  exploded and cutaway views (steps 19a, 19b) can show context too. Estimated at about one session
+  as a small renderer step: see-through materials drawn after the solid ones, mixed with what's
+  behind; overlapping see-through parts need weighted blended order-independent transparency
+  (McGuire & Bavoil 2013) to avoid ordering flicker, and the coverage the renderer keeps in alpha
+  for smooth edges must be kept apart from the parts' own see-through amount. The ray tracer
+  (step 29) needs its own.
 - **Ray tracing** (**Planned: step 29**)**,** as in Lepine: bronze reflecting bronze, the stones' sparkle.
 - **The evidence view for inscriptions and markings** (**Planned: step 27**; owner, 2026-12-06:
   wanted): the parts' evidence view (step 11, [evidence-view.md](features/evidence-view.md))
