@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14): steps 10 and 11 done; next step 12. `v1.0`, the first public release, ends batch 4.
+**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14): steps 10–12 done; next step 13. `v1.0`, the first public release, ends batch 4.
 
 ## Finished steps
 
@@ -39,6 +39,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 9b | Batch-end checks for Part 1: the docs read against the code and corrected, a fresh-eyes review (an odd crank fraction no longer overflows, `--control` no longer deletes a file at its path, `Anchoring` and the clock check tested), `state.md` trimmed, Part 1's "done when" audited; dates refused after AD 999,999 (the huge-year crash); tagged `v1.0`, renamed `v0.1` on 2026-12-08 |
 | 10 | Cleanup: the re-anchored glyph dates worked out in `EclipseGlyphs` (`cycle`, `fullMoon`, `newMoon` take the options) instead of `Readout`, tested against the re-anchored Saros pointer; `FrontGearingTests`' follower and output gear checks run re-anchored too, from fixed numbers (`ReanchorTests.fixedAnchor`); no fault found, no change on screen |
 | 11 | The evidence view: every drawn part classed as surviving, reconstructed or hypothetical in Mechanism's `Evidence`, with sources; tinted bronze, blue steel or pale (`--evidence`, `evidence`, View → Tint by Evidence) and the hypothetical parts hidden (`--hypothetical hidden`, `hypothetical`, View → Hide Hypothetical Parts), both in the Settings panel and for `--render` and `--video`; every part's plain look unchanged; the Exeligmos pointer's surviving hub found in FJ2012 and research.md's "Saros pointer fragment" corrected to the Metonic's |
+| 12 | Settings remembered between launches: every Settings panel choice kept in macOS's preferences and restored at the window's next launch, the command line winning for one launch and never saved; `--defaults`, Restore Defaults (`defaults`), `--anchor faithful`; `--render`, `--video` and `--readout` never read them; the manual reset and leap step count as set right at launch (owner, 2026-12-08) |
 
 ## Batch-end checks
 
@@ -564,9 +565,10 @@ classes in Mechanism with their sources. Inscriptions and markings join it in st
 
 ### 12 — Settings remembered between launches
 
-The Settings panel's choices kept for the next launch; the command line overrides them for that
-run. Settles what step 8b left out: where a setting came from when the window and the command
-line disagree ([ideas.md](ideas.md), "Remember settings between launches").
+Done (2026-12-08). The Settings panel's choices kept for the next launch, the command line
+winning for that launch only ([window-and-commands.md](features/window-and-commands.md#saved-settings)).
+Agreed with the proposal (owner, 2026-12-08): a Restore Defaults button and `--defaults` added;
+the manual reset and leap step count as set right at launch.
 
 ### 13 — Release pipeline
 

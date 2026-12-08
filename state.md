@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (plan reordered towards a public v1.0; next step 12)
+Updated: 2026-12-08 (step 12 done; next step 13)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -30,10 +30,11 @@ Keeping it short without losing anything:
   downloadable as a signed app; it ends batch 4. "Explained" (guide mode, schematic, guided
   tour) is the last batch, after 1.0 (owner, 2026-12-08). The order and why:
   `docs/plan.md`, Part 2.
-- Batch 2 (v0.2), "Shippable", is steps 10–14. Steps 10 (cleanup) and 11 (evidence view:
-  [evidence-view.md](docs/features/evidence-view.md)) are done. Next: step 12 (settings
-  remembered between launches) with `/next-step`, then step 13 (release pipeline: signing and
-  notarizing with the owner's Apple Developer account, a GitHub release).
+- Batch 2 (v0.2), "Shippable", is steps 10–14. Steps 10 (cleanup), 11 (evidence view:
+  [evidence-view.md](docs/features/evidence-view.md)) and 12 (settings remembered between
+  launches: [window-and-commands.md](docs/features/window-and-commands.md#saved-settings)) are
+  done. Next: step 13 (release pipeline: signing and notarizing with the owner's Apple Developer
+  account, a GitHub release) with `/next-step`.
 - Lepine (`dk-notice/lepine`, beside this project) is still the source for anything more of its
   renderer (ray tracing in Part 2); Foldscape (`dk-notice/foldscape`) was the model for video.
 - Reading the papers: `ASSETS.md`, "Reading the papers".
@@ -131,6 +132,12 @@ Only what a step in any area must respect, one line each, with who decided and w
   part gets one with a source, and the App decides none of its own. The plain look keeps its
   materials; the evidence view (`EvidenceView`, a view setting like the plates, owner,
   2026-12-07) tints and hides by class (`EvidenceTests`, `EvidenceViewTests`).
+- The window keeps every Settings panel choice between launches (`SavedSettings`, kept as the
+  command-line option and value); a new setting gets a line in `SavedSettings.remember` and
+  `SavedSettings.options`, and a command in
+  `SavedSettingsTests/everySettingComesBackAtTheNextLaunch` (nothing fails without it). Only the window reads them: `--render`, `--video` and `--readout`
+  stay what their command line says (`SavedSettingsTests/onlyTheWindowReadsThem`). Checks that
+  change settings in a live window start it with `--defaults` (`docs/howto.md`).
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   panel (`SettingsPanelTests`); a stopped spiral pointer reads

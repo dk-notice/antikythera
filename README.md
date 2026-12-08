@@ -96,7 +96,9 @@ ring, the leap step, the spiral pointers' reset, the Moon phase gearing, the pla
 the Dragon Hand, faithful or re-anchored time), the evidence view and the plates, each labelled hypothetical or a correction where it is one; the
 same settings for the readout and the picture are `--calendar-ring`, `--leap-step`,
 `--pointer-reset`, `--moon-phase`, `--planet-calibration`, `--dragon-hand` and `--anchor`
-([commands](docs/features/window-and-commands.md)). Dates are UT, on the Julian calendar before
+([commands](docs/features/window-and-commands.md)). The window keeps these settings for the next
+launch; options given at launch count for that launch only, `--defaults` opens with the defaults,
+and the panel's Restore Defaults puts them back. Dates are UT, on the Julian calendar before
 15 October 1582; years are astronomical (205 BC is −204). Details:
 [Window, render and commands](docs/features/window-and-commands.md),
 [Dates and time](docs/features/dates-and-time.md).

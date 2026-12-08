@@ -7,7 +7,8 @@ the date and b1's angle in the bottom left corner. Drag to orbit, scroll or pinc
 control bar along the bottom picks the face or the Side, moves the date, turns the crank
 ([crank.md](crank.md)) and runs the mechanism on by itself, and its Settings
 button opens a panel down the window's right side with every reconstruction option, the evidence
-view and the plates (below).
+view and the plates (below). What is chosen there is kept for the next launch (below, "Saved
+settings").
 Everything it does can also be done without the window, or sent to a running window:
 
 - `--render` draws one frame offscreen and saves it as a PNG;
@@ -43,10 +44,12 @@ Everything it does can also be done without the window, or sent to a running win
   Moon's phase sphere ([moon.md](moon.md));
 - `--planet-calibration whole-tooth|exact` and `--dragon-hand on|off` pick how the planets were set
   at the epoch and whether the Dragon Hand is fitted ([planets.md](planets.md));
-- `--anchor <date>` re-anchors the dials: set up again to the sky on that date, faithful without it
-  ([re-anchor.md](re-anchor.md));
+- `--anchor <date>` re-anchors the dials: set up again to the sky on that date; faithful without
+  it or with `--anchor faithful` ([re-anchor.md](re-anchor.md));
 - `--settings` opens the window with the Settings panel shown;
 - `--no-bar` opens the window with the control bar hidden;
+- `--defaults` opens the window from the defaults, ignoring the saved settings, and saves nothing
+  it changes (below, "Saved settings");
 - `--run <days a second>` starts the window running from `--date` (or now): `1`, `0.5`, `1/24`,
   negative to run backwards, at most 3652.5 (ten years a second) either way;
 - `--control` makes the window listen for commands on a local socket, which
@@ -93,12 +96,32 @@ where it comes from; every control runs the command beside it:
 | Time | Faithful; Re-anchored (to the date shown), with the anchor date and Re-anchor to Date Shown | `anchor faithful\|<date>` |
 | Evidence | Tint by evidence; Hide hypothetical parts | `evidence on\|off`, `hypothetical shown\|hidden` |
 | Show | Front plate, Back plate, Circular Plate, Ring display | `plates …` |
+| (last) | Restore Defaults: every setting above back to its default, the saved ones forgotten | `defaults` |
 
 A setting changed over the control channel shows in the panel at once. Switching to Carman & Di
 Cocco starts at Aristarchus's 19, and picking it again keeps the distance in use; a Sun distance
 outside 2 to 1000 turns the field's border red and isn't used; one typed and left without Return
-is dropped, as in the date field. Nothing is saved between launches: each starts from the defaults and the command
-line.
+is dropped, as in the date field.
+
+### Saved settings
+
+Everything in the Settings panel is kept for the next launch: each reconstruction option, the
+evidence view and the plates, however it was changed (the panel, the View menu or the control
+channel). The window opens with them; an option given on the command line replaces its saved
+value for that launch only, and isn't saved:
+
+```
+.build/release/Antikythera                       # the settings as last left
+.build/release/Antikythera --dragon-hand off     # without the Dragon Hand this time; the saved choice stays
+.build/release/Antikythera --defaults            # the defaults; nothing changed is saved
+scripts/control.sh defaults                      # "settings at their defaults"; the saved ones forgotten
+```
+
+Not kept: the date (the window opens at the moment it starts, or `--date`), the camera, running,
+whether the panel and the bar are shown, and a Sun distance typed without Return. The manual
+spiral pointer reset and leap step are kept as "by hand", but count as set right at the moment
+the window opens, as `--pointer-reset manual` does. `--render`, `--video` and `--readout` never
+read the saved settings: each draws or prints what its command line says, on any Mac.
 
 ## How to use it
 
@@ -107,9 +130,9 @@ line.
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
 .build/release/Antikythera --date -204-05-12T13:21 --run 365.25    # at the epoch, b1 turning once a second
 .build/release/Antikythera --settings --dragon-hand on       # the Settings panel open, the Dragon Hand fitted
-.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back|side] [--plates front,back,circular,display|none] [--evidence on|off] [--hypothetical shown|hidden] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor <date>] [--size 1920x1080]
+.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back|side] [--plates front,back,circular,display|none] [--evidence on|off] [--hypothetical shown|hidden] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor faithful|<date>] [--size 1920x1080]
 .build/release/Antikythera --video out.mp4 --from -204-05-12 --to -203-05-12 [--duration 10] [--fps 30] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size 1920x1080] [and --render's settings]   # see video.md
-.build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor <date>]
+.build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor faithful|<date>]
 .build/release/Antikythera --glyphs --date -204-05-12
 .build/release/Antikythera --layout back.svg --date -204-08-25
 .build/release/Antikythera --layout front.svg --face front --date -204-05-12
@@ -143,13 +166,14 @@ scripts/control.sh calendar-ring 354         # the calendar ring: 365 (2021) or 
 scripts/control.sh planet-calibration exact  # the planets' pin gears: whole-tooth or exact
 scripts/control.sh dragon-hand on            # the Dragon Hand: on or off
 scripts/control.sh anchor 2026-12-07T12:00   # re-anchor the dials to that date's sky; anchor faithful goes back
+scripts/control.sh defaults                  # every setting back to its default, the saved ones forgotten
 scripts/control.sh video /tmp/a.mp4 from -204-05-12 to -203-05-12   # write a movie; video status, video cancel ([video.md](video.md))
 ```
 
 Each prints the window's reply (one line, `date -0204-08-11 20:51:00`; `step` and `now` answer
 as `date` does, `crank` too, `run 30` with `running 30 days a second from <date>`, `stop` with `stopped at
 <date>` or `not running; date <date>`; one per reading for `readout`; the reset commands' replies are in [pointer-reset.md](pointer-reset.md), the leap step's in
-[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `evidence on` and `hypothetical hidden` echoed as given, `anchor`'s in [re-anchor.md](re-anchor.md), `video`'s in [video.md](video.md)), or a
+[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `evidence on` and `hypothetical hidden` echoed as given, `anchor`'s in [re-anchor.md](re-anchor.md), `defaults` with `settings at their defaults`, `video`'s in [video.md](video.md)), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. `--control <path>` refuses a path
@@ -157,7 +181,7 @@ that holds anything but a socket nobody is listening on, and leaves it alone. Op
 `--duration`, `--fps`, `--format`, `--orbit` or `--caption` without `--video`, `--date` with `--video`, `--view` with
 `--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates`, `--evidence` or `--hypothetical` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
-`--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration`, `--dragon-hand` or `--anchor` with `--glyphs` or `--layout`, `--run` or `--settings` with anything but the window, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
+`--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration`, `--dragon-hand` or `--anchor` with `--glyphs` or `--layout`, `--run`, `--settings`, `--no-bar` or `--defaults` with anything but the window, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
 `--moon-phase carman-di-cocco`) and unknown commands are refused rather than ignored: a bad option prints the usage
 and exits 2, a failed `--render`, `--video` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
 says otherwise (1 to 16384 a side; `--video`: 1920 × 1080, at most 8192). Without `--date` the window opens at the moment it was
@@ -169,6 +193,15 @@ below; zooming goes from 40 to 1200 mm. In `camera`, yaw 0 is the front and 180 
 positive pitch puts the camera below b1, looking up.
 
 ## How it works
+
+- **Saved settings** (`SavedSettings`): each setting is kept in macOS's preferences
+  (`~/Library/Preferences/io.github.dk-notice.antikythera.plist`, the app's bundle identifier,
+  so the bare program and the app share it; `defaults read io.github.dk-notice.antikythera`
+  shows it) as the command-line option that sets it and its value: `dragon-hand` = `on`,
+  `anchor` = `2000-01-01 00:00:00`. At launch, the saved options the command line doesn't name are
+  put in front of its own and the whole read by `LaunchOptions.parse`, so a saved value passes the
+  same checks as a typed one; one it would refuse is dropped and its default used. `Viewer.perform`
+  keeps each settings command that succeeds (`SavedSettings.remember`); `defaults` removes them all.
 
 - **Running** (`Running`): a run keeps where it started, when (on the app's monotonic clock) and
   its speed. Before each frame and each command the window works the moment out afresh as start
@@ -202,7 +235,7 @@ positive pitch puts the camera below b1, looking up.
 - `Sources/AntikytheraApp/`: `AntikytheraMain.swift` (entry), `LaunchOptions.swift`,
   `AntikytheraApp.swift` (window, date label), `MechanismView.swift`, `Viewer.swift`,
   `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismScene.swift`, `Plate.swift`,
-  `ControlBar.swift` (the bar), `CrankKnob.swift` (its crank knob), `SettingsPanel.swift` (the panel), `DateKeys.swift` (the keys), `DateEntry.swift` (typed dates),
+  `ControlBar.swift` (the bar), `CrankKnob.swift` (its crank knob), `SettingsPanel.swift` (the panel), `SavedSettings.swift` (settings kept between launches), `DateKeys.swift` (the keys), `DateEntry.swift` (typed dates),
   `Running.swift`,
   `Readout.swift`, `LayoutDrawing.swift` and `FrontLayoutDrawing.swift` (`--layout`)
 - `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`, `Material.swift`,
@@ -236,6 +269,19 @@ positive pitch puts the camera below b1, looking up.
   option fails it until it gets one), and each group's command changes its own option and no
   other. Adding an option to `ReconstructionOptions` without a group made it fail (one-off, step
   8b).
+- `SavedSettingsTests`: every setting changed in the window comes back at the next launch; an
+  option on the command line wins for that launch and the saved one stays; `--defaults`,
+  `--readout`, `--render` and `--video` don't read them, and `--defaults` with `--render` is
+  refused; `defaults` puts everything back and forgets them; a damaged value is dropped, the rest
+  used; commands that aren't settings keep nothing. Each test keeps its settings in a store of its
+  own, never the app's.
+- Removing the line that keeps the Dragon Hand made `SavedSettingsTests` fail (one-off, step 12).
+- `build/Antikythera.app` started with `--control`: seven settings changed over the channel, the
+  app quit, the preferences file read back with each; started again with `--dragon-hand off`, the
+  readout and a capture showed the six others restored (354 ring, Carman & Di Cocco at 12,
+  manual reset, re-anchored to AD 2000, tinted, back plate only) and the hand off, and the saved
+  value still `on`; started with `--defaults`, the readout showed the defaults and a setting
+  changed there wasn't saved; `defaults` then left the preferences empty (one-off, step 12).
 - `LaunchOptionsTests` (`--settings` and `--no-bar` too), `ReadoutTests`, `ReferenceImageTests` (four stored frames).
 - Removing the SIGPIPE guard made `ControlChannelTests` crash the test run (one-off, step 1).
 - `build/Antikythera.app` started with `--control` and driven with `scripts/control.sh`:
@@ -263,8 +309,8 @@ positive pitch puts the camera below b1, looking up.
 
 ## Not checked
 
-- Clicking the Settings panel's controls (the screenshot only showed it), and how it looks
-  and reads: by hand.
+- Clicking the Settings panel's controls (the screenshot only showed it), Restore Defaults
+  among them, and how it looks and reads: by hand.
 - How dragging, scrolling and pinching feel (the crank knob too), the date label's look ("Reset needed" and
   "Calendar ring off" included), View → Plates, View → Reset Spiral Pointers and View → Step
   Calendar Ring: by hand.
@@ -275,6 +321,9 @@ positive pitch puts the camera below b1, looking up.
 - One window.
 - The Settings panel and the control bar can't be shown or hidden over the control channel, only
   at launch (`--settings`, `--no-bar`) and in the window; `capture` shows neither.
+- With the manual pointer reset saved, `--last-reset <date>` on its own is refused: the command
+  line is checked alone first, so it still needs `--pointer-reset manual` (`--last-leap-step` the
+  same).
 - `--date` takes only the command-line form (`-204-05-12T13:21`): given at launch through `open
   … --args`, `205 BC May 12 13:21` stopped the window opening (one-off, step 8a).
 - The date field reads the historians' form with the year first or last: `5 May 12` is read as
@@ -287,8 +336,13 @@ positive pitch puts the camera below b1, looking up.
 
 - The Settings panel is a side panel in the window (an inspector), not macOS's separate Settings
   window: these settings change what the machine shows, so it stays in view beside them. The plates
-  are in it too, so every switch is in one place; settings aren't saved between launches, so the
-  command line and the window can't disagree (owner, 2026-12-07).
+  are in it too, so every switch is in one place (owner, 2026-12-07).
+- Settings are kept between launches, the command line winning for one launch and never saved, so
+  where a setting came from is always plain: the command line, else the last window. Only the
+  window reads them, so `--render`, `--video` and `--readout` give the same result on any Mac;
+  `--defaults` and Restore Defaults are the ways back (step 12, owner, 2026-12-08). The manual
+  reset and leap step don't keep their last moment: restored, it would often show "Reset needed"
+  at once, since the window opens at now (owner, 2026-12-08).
 - Showing or hiding the panel is not a command: it changes how the window looks, not what it shows,
   and every setting inside it is one (step 8b). `--settings` opens it at launch, so the panel can
   be looked at without clicking. Hiding the control bar is the same kind of switch, with

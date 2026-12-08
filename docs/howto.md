@@ -96,7 +96,9 @@ permission; computer use is the last resort.
    to start listening, so send the first command in a later call), and quit it when done (`osascript -e
    'quit app "Antikythera"'` for the app; quitting removes the socket file, while a program stopped with `kill` leaves it
    for the next `--control` to replace). A window started with `--control <path>` is reached with
-   `scripts/control.sh --socket <path> …`.
+   `scripts/control.sh --socket <path> …`. A window started for a check that changes settings
+   gets `--defaults` too, or it starts from the owner's saved settings and saves what it changes
+   into them.
 
 What Claude can't check: how the controls feel (dragging the crank knob, orbiting), and whether the
 look is right to the eye. List those for the owner to try by hand.

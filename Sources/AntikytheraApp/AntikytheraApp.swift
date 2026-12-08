@@ -26,6 +26,7 @@ struct AntikytheraApp: App {
         if let speed = options.run { _ = try viewer.perform(.run(daysPerSecond: speed)) }
         viewer.settingsShown = options.settings
         viewer.barShown = options.bar
+        if options.savedSettings { viewer.savedSettings = .app }
         return viewer
     }
 
