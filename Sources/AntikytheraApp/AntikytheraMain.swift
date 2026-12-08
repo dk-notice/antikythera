@@ -1,7 +1,7 @@
 import Foundation
 import Renderer
 
-/// Entry point: `--render`, `--readout`, `--glyphs` and `--layout` run without a window and exit; anything else opens
+/// Entry point: `--render`, `--video`, `--readout`, `--glyphs` and `--layout` run without a window and exit; anything else opens
 /// the window (`LaunchOptions` lists the options).
 @main
 enum AntikytheraMain {
@@ -30,6 +30,11 @@ enum AntikytheraMain {
                 FileHandle.standardError.write(Data("Antikythera: \(error)\n".utf8))
                 exit(1)
             }
+        case .video(let movie):
+            // The writer waits for the encoder, so the work runs as a task on the main actor and
+            // the main thread serves it until the task exits.
+            Task { @MainActor in exit(await video(movie, options)) }
+            dispatchMain()
         case .render(let path, let width, let height):
             exit(MainActor.assumeIsolated { render(options, to: path, width: width, height: height) })
         case .window:
@@ -46,6 +51,26 @@ enum AntikytheraMain {
             let url = URL(fileURLWithPath: path)
             try image.writePNG(to: url)
             print("Wrote \(width)x\(height) frame to \(url.path)")
+            return 0
+        } catch {
+            FileHandle.standardError.write(Data("Antikythera: \(error)\n".utf8))
+            return 1
+        }
+    }
+
+    /// Writes `--video`'s movie, printing progress every tenth of the way. Returns the exit code.
+    @MainActor
+    static func video(_ movie: Movie, _ options: LaunchOptions) async -> Int32 {
+        do {
+            let renderer = try FrameRenderer()
+            let scene = try MechanismScene(renderer: renderer)
+            print("Writing \(movie.summary) to \(movie.path)")
+            let step = max(1, movie.frameCount / 10)
+            try await movie.write(scene: scene, renderer: renderer, plates: options.plates,
+                                  options: options.reconstruction(at: movie.from)) { done in
+                if done % step == 0 || done == movie.frameCount { print("  \(done)/\(movie.frameCount) frames") }
+            }
+            print("Wrote \(movie.path)")
             return 0
         } catch {
             FileHandle.standardError.write(Data("Antikythera: \(error)\n".utf8))

@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–8e done; step 9 is next.
+**Status:** Part 1 (steps 1–9); steps 0–9a done; step 9b (batch-end checks, `v1.0`) is next.
 
 ## Finished steps
 
@@ -35,6 +35,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 8c | The crank: a1 (48 teeth) meshing with b1 at 3 o'clock, the axle out of the right side and a hypothetical knob, turning with the date; a knob on the control bar to turn it and `crank <turns>`, 78.6 days a turn; a Side view (`view side`, `--view side`); the crank's turns in `--readout` |
 | 8d | Re-anchor: time faithful or re-anchored (`--anchor`, `anchor`, the Settings panel's Time group), the dials set up again on a chosen date as in 205 BC: the Sun, Moon, nodes and back dials by the sky's mean motion since the epoch (the Date pointer and calendar ring by whole holes, k1 by whole teeth), the planets to their places that day; the sky from a new `ModernSky` module Mechanism may not import (ΔT, Meeus's mean motions, Standish's planets; owner, 2026-12-07); checked two-sided against JPL's Sun, Moon and planets for AD 1950–2004 |
 | 8e | Every part held, each fixing our interpretation, always drawn in the hypothetical color: each ring a disc fixed to its own output tube, smaller discs in front; the true Sun's pointer on a post on its ring, the lunar-day pointer and the Dragon Hand moved above the golden sphere; `display` a fourth entry in the plates setting, hiding the discs and what rests on them; the Circular Plate's sub-plate held by a bar riveted to the Front Plate's back, rivet heads on it and on the fixed 56; k2's bracket and four posts holding e4 to e3; the Main Plate and frame parked for Part 2 |
+| 9a | Video: a movie of any date range from the command line (`--video … --from … --to …`), File → Export Video (⌘E) or the `video` command (`video status`, `video cancel`); H.264, HEVC, ProRes 422 or PNG frames, 8-bit, each frame drawn as `--render` draws it and encoded directly; each frame's date exact from the range, the camera still or orbiting, the date caption on by default; written beside its path and put in place only once read back whole |
 
 ## Batch-end checks
 
@@ -369,11 +370,21 @@ the plates in Part 2. The Main Plate and frame: Part 2, with the case ([ideas.md
 
 ### 9 — Video and v1.0
 
-Render a movie of any date range, as Foldscape does: AVFoundation writing H.264, HEVC 10-bit or
-ProRes, or a PNG sequence; from the command line (`--video out.mov --from … --to … --duration …
---view …`) and File → Export Video; the camera fixed or orbiting. Then the batch-end checks and the
-`v1.0` tag. Tested: a short movie's frame count, size and codec; a frame matches `--render` at the
-same moment.
+Split into 9a and 9b (owner, 2026-12-07).
+
+#### 9a — Video
+
+Render a movie of any date range: AVFoundation writing H.264, HEVC or ProRes 422, or a PNG
+sequence, each frame drawn and encoded directly (no PNG frames in between, as Foldscape needs);
+8-bit, as the renderer draws (owner, 2026-12-07). From the command line (`--video out.mp4 --from …
+--to … --duration … --view …`), from File → Export Video, and as a control-channel command; the
+camera fixed or orbiting; the date as a caption in a corner, on by default (owner, 2026-12-07).
+Tested: a short movie's frame count, size and codec; the first and last frames at the start and
+end dates; a frame matches `--render` at the same moment.
+
+#### 9b — Batch-end checks and v1.0
+
+The batch-end checks (`docs/howto.md`), what they find dealt with, then the `v1.0` tag.
 
 # Part 2 — improving a working version
 

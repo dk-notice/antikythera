@@ -9,6 +9,9 @@ import Mechanism
 ///         --control also listens for commands (`ControlChannel`)
 ///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
+///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<reset>] … [--anchor <date>]
+///         writes a movie of the date range (`Movie`): 10 seconds at 30 frames a second, 1920x1080
+///         H.264 with the date caption, unless told otherwise; manual settings count as set right at --from
 ///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>]
 ///         prints the moment and every dial's reading
 ///     Antikythera --glyphs [--date <date>]
@@ -51,6 +54,9 @@ struct LaunchOptions: Equatable {
         case readout
         case glyphs
         case layout(path: String, face: OrbitCamera.View)
+        /// The movie's dates, length, size, format, camera and caption; drawn with the plates and
+        /// reconstruction options given, set as at its start (`reconstruction(at:)`).
+        case video(Movie)
     }
 
     var action = Action.window(controlPath: nil)
@@ -78,6 +84,7 @@ struct LaunchOptions: Equatable {
     static let usage = """
         usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--view front|back|side] [--plates front,back,circular,display|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--control [<socket path>]]
                Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--size <width>x<height>]
+               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
@@ -99,6 +106,10 @@ struct LaunchOptions: Equatable {
         var face = OrbitCamera.View.back
         var control: String??
         var givenSunDistance: Fraction?
+        var video: String?
+        var from: CalendarDate?, to: CalendarDate?
+        var movie = Movie(path: "", from: Epoch.moment, to: Epoch.moment, duration: Movie.defaultDuration)
+        var givenSize: (width: Int, height: Int)?
         var rest = arguments[...]
         while let argument = rest.popFirst() {
             switch argument {
@@ -107,6 +118,42 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--render needs a file name"))
                 }
                 render = path
+            case "--video":
+                guard let path = rest.popFirst(), !path.hasPrefix("--") else {
+                    return .failure(CommandError("--video needs a file or folder name"))
+                }
+                video = path
+            case "--from", "--to":
+                guard let text = rest.popFirst(), let date = CalendarDate(text) else {
+                    return .failure(CommandError("\(argument) needs a date such as -204-05-12 or 2026-12-06T18:30"))
+                }
+                if argument == "--from" { from = date } else { to = date }
+            case "--duration":
+                guard let text = rest.popFirst(), let seconds = ControlCommand.exactNumber(text), Fraction(0) < seconds else {
+                    return .failure(CommandError("--duration needs seconds above 0: e.g. --duration 10, --duration 2.5"))
+                }
+                movie.duration = seconds
+            case "--fps":
+                guard let text = rest.popFirst(), let rate = Int(text), Movie.framesPerSecondRange.contains(rate) else {
+                    return .failure(CommandError("--fps needs a whole number from 1 to 120"))
+                }
+                movie.framesPerSecond = rate
+            case "--format":
+                guard let text = rest.popFirst(), let format = Movie.Format(rawValue: text) else {
+                    return .failure(CommandError("--format needs h264, hevc, prores or png"))
+                }
+                movie.format = format
+            case "--orbit":
+                guard let text = rest.popFirst(), let turns = ControlCommand.exactNumber(text),
+                      !(ControlCommand.maximumOrbit < turns), !(turns < -ControlCommand.maximumOrbit) else {
+                    return .failure(CommandError("--orbit needs turns round the mechanism, at most 100 either way: e.g. --orbit 1, --orbit -0.5"))
+                }
+                movie.orbit = turns
+            case "--caption":
+                guard let text = rest.popFirst(), let shown = onOff(text) else {
+                    return .failure(CommandError("--caption needs on or off"))
+                }
+                movie.caption = shown
             case "--readout":
                 readout = true
             case "--glyphs":
@@ -190,7 +237,7 @@ struct LaunchOptions: Equatable {
                 }
                 options.planetCalibration = calibration
             case "--dragon-hand":
-                guard let text = rest.popFirst(), let fitted = dragonHand(text) else {
+                guard let text = rest.popFirst(), let fitted = onOff(text) else {
                     return .failure(CommandError("--dragon-hand needs on or off"))
                 }
                 options.dragonHand = fitted
@@ -211,6 +258,7 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--size needs <width>x<height>, each 1 to 16384"))
                 }
                 size = (w, h)
+                givenSize = (w, h)
             default:
                 return .failure(CommandError("unknown option \(argument)"))
             }
@@ -222,8 +270,23 @@ struct LaunchOptions: Equatable {
         if (render != nil || readout || glyphs || layout != nil) && options.settings {
             return .failure(CommandError("--settings is for the window only"))
         }
-        if render == nil && arguments.contains("--size") {
-            return .failure(CommandError("--size is for --render only"))
+        if render == nil && video == nil && arguments.contains("--size") {
+            return .failure(CommandError("--size is for --render and --video only"))
+        }
+        if video == nil, let option = ["--from", "--to", "--duration", "--fps", "--format", "--orbit", "--caption"]
+            .first(where: arguments.contains) {
+            return .failure(CommandError("\(option) is for --video only"))
+        }
+        if video != nil {
+            if options.run != nil || options.settings {
+                return .failure(CommandError("--run and --settings are for the window only"))
+            }
+            if options.date != nil {
+                return .failure(CommandError("--video takes --from and --to, not --date"))
+            }
+            guard from != nil, to != nil else {
+                return .failure(CommandError("--video needs --from <date> and --to <date>"))
+            }
         }
         if (readout || glyphs) && arguments.contains("--view") {
             return .failure(CommandError("--readout and --glyphs have no view"))
@@ -256,11 +319,21 @@ struct LaunchOptions: Equatable {
         if layout == nil && arguments.contains("--face") {
             return .failure(CommandError("--face is for --layout only"))
         }
-        let actions = [render != nil, readout, glyphs, layout != nil, control != nil].filter { $0 }.count
+        let actions = [render != nil, video != nil, readout, glyphs, layout != nil, control != nil].filter { $0 }.count
         guard actions <= 1 else {
-            return .failure(CommandError("--render, --readout, --glyphs, --layout and --control can't be combined"))
+            return .failure(CommandError("--render, --video, --readout, --glyphs, --layout and --control can't be combined"))
         }
-        if let render {
+        if let video, let from, let to {
+            movie.path = video
+            movie.from = from.moment
+            movie.to = to.moment
+            movie.camera = OrbitCamera(options.view)
+            (movie.width, movie.height) = givenSize ?? Movie.defaultSize
+            if let problem = movie.problem { return .failure(problem) }
+            // Manual settings count as set right at the movie's start, as `--render`'s at its date.
+            options.date = from
+            options.action = .video(movie)
+        } else if let render {
             options.action = .render(path: render, width: size.width, height: size.height)
         } else if readout {
             options.action = .readout
@@ -299,8 +372,9 @@ struct LaunchOptions: Equatable {
         }
     }
 
-    /// `on` → true, `off` → false, anything else nil. For `--dragon-hand` and the `dragon-hand` command.
-    static func dragonHand(_ text: String) -> Bool? {
+    /// `on` → true, `off` → false, anything else nil. For `--dragon-hand`, `--caption` and their
+    /// commands.
+    static func onOff(_ text: String) -> Bool? {
         switch text {
         case "on": true
         case "off": false

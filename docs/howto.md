@@ -9,6 +9,7 @@ swift build -c release                         # an optimized build
 .build/release/Antikythera                     # the window
 .build/release/Antikythera --render out.png --date -204-05-12 --view back --size 640x400
 .build/release/Antikythera --readout --date -204-05-12
+.build/release/Antikythera --video year.mp4 --from -204-05-12 --to -203-05-12   # a movie
 .build/release/Antikythera --layout back.svg --date -204-08-25   # the back face's layout drawing
 .build/release/Antikythera --layout front.svg --face front --date -204-05-12   # the front face's layout drawing
 .build/release/Antikythera --control           # the window, listening for scripts/control.sh
@@ -86,7 +87,7 @@ permission; computer use is the last resort.
    at it. Use dates that make mistakes obvious: the epoch (−204 May 12, first full moon of the
    Saros dial), a known eclipse, a date when the planets are spread apart.
 3. **The live window:** start the app with `--control`, then `scripts/control.sh <command>` sends
-   it commands (`date`, `view`, `camera`, `plates`, `capture <file.png>`, `readout`, `step`, `now`, `run`, `stop`, and one for each setting: all are listed in [Window, render and commands](features/window-and-commands.md), `crank` among them) over a local socket; `capture`
+   it commands (`date`, `view`, `camera`, `plates`, `capture <file.png>`, `readout`, `step`, `now`, `run`, `stop`, `video`, and one for each setting: all are listed in [Window, render and commands](features/window-and-commands.md), `crank` among them) over a local socket; `capture`
    draws the window's current scene at its size, so the window's state and look are checked
    without screen access (it leaves out the date label). `camera <yaw> <pitch> <distance>` does
    what dragging and zooming do. Start the window as the app (`open build/Antikythera.app --args

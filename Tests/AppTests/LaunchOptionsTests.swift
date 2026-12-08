@@ -131,4 +131,38 @@ import Mechanism
         #expect(parse("--readout --settings") == nil)
         #expect((try? LaunchOptions.parse(["--date", "205 BC May 12 13:21"]).get()) == nil)
     }
+
+    /// `--video` takes its dates, length, rate, format, size, view, orbit and caption; without
+    /// them, 10 seconds of 1920x1080 H.264 at 30 a second with the caption.
+    @Test func videoTakesItsDatesAndSettings() throws {
+        let plain = try #require(parse("--video out.mp4 --from -204-05-12 --to -203-05-12"))
+        guard case .video(let movie) = plain.action else { Issue.record("not a video"); return }
+        #expect(movie.from == CalendarDate("-204-05-12")!.moment && movie.to == CalendarDate("-203-05-12")!.moment)
+        #expect(movie.frameCount == 300 && movie.width == 1920 && movie.height == 1080)
+        #expect(movie.format == .h264 && movie.caption && movie.orbit == Fraction(0))
+        // Manual settings count as set right at the movie's start.
+        #expect(plain.date == CalendarDate("-204-05-12"))
+
+        let full = try #require(parse("--video f --from -204-05-12 --to -150-05-12 --duration 2.5 --fps 24 --format png --size 640x401 --view back --orbit -1/2 --caption off"))
+        guard case .video(let other) = full.action else { Issue.record("not a video"); return }
+        #expect(other.frameCount == 60 && other.format == .png && other.width == 640 && other.height == 401)
+        #expect(other.camera == OrbitCamera(.back) && other.orbit == Fraction(-1, 2) && !other.caption)
+    }
+
+    /// Movies it can't make are refused with the reason, before any frame is drawn.
+    @Test func videoRefusesWhatItCantMake() {
+        for line in ["--video out.mp4 --from -204-05-12",                                    // no end
+                     "--video out.mp4 --from -204-05-12 --to -204-05-12",                    // no range
+                     "--video out.mp4 --date -204-05-12 --from -204-05-12 --to -203-05-12",  // --date
+                     "--video out.mp4 --from -204-05-12 --to -203-05-12 --size 641x400",     // odd for H.264
+                     "--video out.png --from -204-05-12 --to -203-05-12 --format png",       // a folder, not a file
+                     "--video out.mp4 --from -204-05-12 --to -203-05-12 --format prores",    // ProRes is .mov
+                     "--video out.mp4 --from -204-05-12 --to -203-05-12 --duration 0",
+                     "--video out.mp4 --from -204-05-12 --to -203-05-12 --run 1",
+                     "--render out.png --from -204-05-12",                                   // --video's option
+                     "--video out.mp4 --render x.png --from -204-05-12 --to -203-05-12"] {
+            #expect(parse(line) == nil, "\(line)")
+        }
+        #expect(parse("--video out.mov --from -204-05-12 --to -203-05-12 --format prores") != nil)
+    }
 }
