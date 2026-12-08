@@ -25,7 +25,8 @@
 /// other gear stays where the faithful gearing puts it, and the pointers, rings and the Dragon
 /// Hand are set on their tubes and arbors: the Moon pointer then stands off b3 by a fixed angle,
 /// and the true Sun's pointer off its follower, as each planet's ring stands off its follower.
-/// The phase sphere's gears (b0, q1) aren't re-meshed in the drawing.
+/// The phase device's q1 always meshes b0 in the drawing, and the sphere, showing the re-anchored
+/// phase, is set on q1's axle at a fixed angle.
 public struct Reanchor: Sendable, Equatable {
     /// The real sky's motion from the epoch to the anchor date, and the planets' places there,
     /// degrees. The motions are unwrapped: whole turns included.
