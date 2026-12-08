@@ -2,8 +2,8 @@ import AppKit
 import Mechanism
 import SwiftUI
 
-/// The bar along the window's bottom: the face or side to look at, the date (typed, stepped, or
-/// now), the crank, and running on by itself. Every control sends a `ControlCommand` through `Viewer.perform`, as the
+/// The bar along the window's bottom: the face or side to look at, the date (typed, stepped, now
+/// or the epoch), the crank, and running on by itself. Every control sends a `ControlCommand` through `Viewer.perform`, as the
 /// control channel does, so what is checked through the channel is what these buttons do.
 struct ControlBar: View {
     let viewer: Viewer
@@ -25,6 +25,8 @@ struct ControlBar: View {
             dateField
             stepButtons(back: false)
             Button("Now") { run(.now) }
+            Button("Epoch") { run(.epoch) }
+                .help("Go to the epoch, 12 May 205 BC 13:21 UT: the first full moon of the Saros dial, where the dials start")
             Divider().frame(height: 18)
             CrankKnob(viewer: viewer) { editing = false }
             Divider().frame(height: 18)

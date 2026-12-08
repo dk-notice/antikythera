@@ -74,7 +74,7 @@ struct SavedSettings {
             for option in Self.options + ["--sun-distance"] { keep(option, nil) }
         // Every other command, listed rather than `default`, so a new command must be sorted here:
         // a new setting that fell through would silently not be kept (fresh-eyes review, step 14).
-        case .date, .step, .now, .run, .stop, .crank, .view, .camera, .capture, .readout, .reset,
+        case .date, .step, .now, .epoch, .run, .stop, .crank, .view, .camera, .capture, .readout, .reset,
              .stepRing, .video, .videoStatus, .videoCancel, .about:
             break
         }

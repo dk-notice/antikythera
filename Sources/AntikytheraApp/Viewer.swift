@@ -137,6 +137,8 @@ final class Viewer {
             }
         case .now:
             return try show(Moment(Date()))
+        case .epoch:
+            return try show(Epoch.moment)
         case .run(let daysPerSecond):
             running = Running(from: moment, startedAt: clock(), daysPerSecond: daysPerSecond)
             speed = daysPerSecond

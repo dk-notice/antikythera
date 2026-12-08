@@ -113,7 +113,16 @@ import Renderer
         _ = try await Self.send("now", to: path)
         #expect(!(viewer.moment < before) && !(Moment(Date()) < viewer.moment))
 
-        for bad in ["step 0 day", "step 1 week", "step day", "step 1.5 day", "run 0", "run fast", "run 4000", "stop now", "now please"] {
+        // Epoch: exactly the moment the dials count from, and a run keeps running from there.
+        #expect(try await Self.send("epoch", to: path) == "date \(CalendarDate(Epoch.moment))\n")
+        #expect(viewer.moment == Epoch.moment)
+        _ = try await Self.send("run 1", to: path)
+        _ = try await Self.send("now", to: path)
+        _ = try await Self.send("epoch", to: path)
+        #expect(viewer.moment == Epoch.moment && viewer.running?.daysPerSecond == Fraction(1))
+        _ = try await Self.send("stop", to: path)
+
+        for bad in ["step 0 day", "step 1 week", "step day", "step 1.5 day", "run 0", "run fast", "run 4000", "stop now", "now please", "epoch 1"] {
             #expect(try await Self.send(bad, to: path).hasPrefix("error"), "\(bad)")
         }
     }
