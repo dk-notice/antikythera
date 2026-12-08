@@ -59,7 +59,10 @@ moment a glyph predicts is the moment the dial's pointer reaches that month's fu
 units through the cell) or new moon (36 of 38). The pointer turns evenly through exact fractions,
 so in cycle c the full moon of cell n is the epoch plus 223c + n − 1 mean months of
 365¼ × 19 / 235 days. The epoch (FM1) is cell 1's full moon in cycle 0, as the epoch check set
-it up ([back-gearing.md](back-gearing.md)).
+it up ([back-gearing.md](back-gearing.md)). Re-anchored, the Saros pointer runs
+`Reanchor.monthShift` days ahead of the faithful one, so `EclipseGlyphs.cycle`, `fullMoon` and
+`newMoon`, given the options, name the cycle running at that later moment and move each date that
+much sooner ([re-anchor.md](re-anchor.md)).
 
 **The real eclipses.** `scripts/fetch-eclipses.py` downloads NASA's Five Millennium Canon
 (Espenak & Meeus) for 210–149 BC, lunar and solar, into
@@ -71,7 +74,7 @@ committed; the tests never use the network.
 ## Files
 
 - `Sources/Mechanism/EclipseGlyphs.swift`: the rule, the 51 glyphs (`EclipseGlyphs.all`), and
-  each glyph's full and new moon in a given Saros cycle
+  each glyph's full and new moon in a given Saros cycle, faithful or re-anchored
 - `Sources/AntikytheraApp/Readout.swift`: the two `saros glyph` lines of `--readout`, and
   `--glyphs`; `LaunchOptions.swift` parses `--glyphs`
 - `scripts/fetch-eclipses.py` and `Tests/MechanismTests/Data/nasa-eclipses.csv`: NASA's canon
@@ -90,6 +93,9 @@ committed; the tests never use the network.
 - `EclipseGlyphsTests/aGlyphsFullAndNewMoonAreWhereThePointerSaysTheyAre`: at the moments
   computed for a glyph, the Saros pointer (`BackDials`, through the gearing) is exactly 17 and 36
   of 38 units through the cell, in four cycles from −3 to 2.
+- `EclipseGlyphsTests/reanchoredAGlyphsFullAndNewMoonAreWhereThePointerSaysTheyAre`: the same,
+  re-anchored to 2026 December 7 (`ReanchorTests.fixedAnchor`), in cycles 123 to 125 and 0. With
+  the shift's sign flipped in `fullMoon`, it failed (one-off, step 10).
 - `EclipseRecordTests/everyGlyphOfTheFirstCycleButOneMatchesARealEclipseWithinADay`: in the
   cycle starting at the epoch (205–187 BC), every lunar glyph has a NASA lunar eclipse, and every
   solar glyph a NASA solar eclipse, within a day of the dial's moment. The exception is the

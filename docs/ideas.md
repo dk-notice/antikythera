@@ -112,21 +112,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   docs/education/antikythera-education-outline.md (unverified; see its Status). Part 2 or later
   (owner, 2026-12-07).
 
-## Working on the project
-
-- **Re-anchored glyph dates in Mechanism, not the App** (**Planned: step 10**; batch-end review, step 9b): `Readout`'s
-  `currentGlyph`, `nextGlyph` and `glyphLine` shift the Saros cycle and each eclipse date by the
-  re-anchor's month shift themselves, a rule about what the dial reads. If `BackDials` ever
-  re-anchors differently, the readout goes wrong with no Mechanism test noticing. Fix: give
-  `EclipseGlyphs.cycle`, `fullMoon` and `newMoon` an `options:` and test them re-anchored against
-  `BackDials`, as `EclipseGlyphsTests` does faithfully. A cleanup step.
-- **Drawn gearing checked against the dials when re-anchored** (**Planned: step 10**; batch-end review, step 9b):
-  `FrontGearingTests`' `followerPointsWhereTheRingDoes`, `trueSunFollowerPointsWhereThePointerDoes`
-  and `superiorOutputPointsWhereTheRingDoes` run only faithful; `Reanchor` promises each ring
-  stays a fixed angle off its follower when re-anchored; `ReanchorTests` checks this for the
-  true Sun only, not the planets' followers and output gears (`FrontGearAngles`' starting angles
-  come from `.standard`). Fix: add a re-anchored case built from fixed numbers. Adding it may show a fault: a step of its own.
-
 ## Not taken
 
 Suggestions (from reviews, outside readers, earlier sessions) that were weighed and turned down,

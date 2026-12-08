@@ -73,14 +73,15 @@ date.
     The Moon pointer is set on its arbor, a fixed angle off b3.
   - **The planets:** each pin gear moves by whole teeth from where the epoch's setting has turned
     it (exactly with `--planet-calibration exact`), and the ring's marker is set again on its tube.
-- **The glyph lines** of `--readout` give the dates the re-anchored Saros dial means: the cycle
-  running at the shifted moment, each date moved back by the shift.
+- **The glyph lines** of `--readout` give the dates the re-anchored Saros dial means, from
+  `EclipseGlyphs` with the options: the cycle running at the shifted moment, each date moved back
+  by the shift ([eclipse-glyphs.md](eclipse-glyphs.md)).
 
 ## Files
 
 - `Sources/Mechanism/Reanchor.swift`: the sky's numbers in, the shifts and holes out
 - `Sources/Mechanism/ReconstructionOptions.swift`: `time`, faithful or re-anchored
-- `Sources/Mechanism/BackDials.swift`, `Moon.swift`, `Sun.swift`, `DragonHand.swift`,
+- `Sources/Mechanism/BackDials.swift`, `EclipseGlyphs.swift`, `Moon.swift`, `Sun.swift`, `DragonHand.swift`,
   `CalendarRing.swift`, `LunarRing.swift`, `FrontDials.swift`, `LunarTable.swift`, `Planet.swift`:
   each applies its correction
 - `Sources/ModernSky/`: `DeltaT`, `SunAndMoon`, `PlanetOrbits`, `SkyMotion`
@@ -116,6 +117,19 @@ date.
   - k1 stays meshed by whole teeth, the pin stays in k2's slot, and the Moon pointer and the true
     Sun's pointer stay a fixed angle off b3 and the true Sun's follower.
   - The lunar ring keeps the back dials' months.
+- Re-anchored from fixed numbers (`ReanchorTests.fixedAnchor`, ModernSky's for 2026 December 7,
+  rounded):
+  - `EclipseGlyphsTests/reanchoredAGlyphsFullAndNewMoonAreWhereThePointerSaysTheyAre`: each
+    glyph date is exactly where the re-anchored Saros pointer stands 17 or 36 units through the
+    cell.
+  - `FrontGearingTests/followerPointsWhereTheRingDoes` and `superiorOutputPointsWhereTheRingDoes`
+    also run re-anchored: each planet's follower or output gear keeps the same angle to its ring.
+    With the pins placed by the faithful calibration while the rings were re-anchored, both
+    failed (one-off, step 10).
+- Moving the glyph dates from `Readout` to `EclipseGlyphs` changed nothing: `--readout` at six
+  dates from 205 BC to AD 2100, faithful and re-anchored to three dates (with the manual pointer
+  reset too), and `--glyphs`, 43 outputs, byte for byte the same before and after (one-off,
+  step 10).
 - `ReanchorSkyTests`, against JPL for AD 1950–2004, anchored on 1977 May 19:
   - Two-sided: the Sun is off by the epoch's 0.22° plus the part of a hole the Date pointer
     couldn't move, within 0.05°, and drifts at the epoch's rate. Faithful, it is more than 15° off.

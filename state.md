@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-07 (the tweaks' light session done; next step 10)
+Updated: 2026-12-07 (step 10 done; next step 11)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -27,8 +27,8 @@ Keeping it short without losing anything:
   what Part 1 had to meet: `docs/plan.md`, Part 1. The owner used v1.0 by hand: it works and the
   controls feel good (owner, 2026-12-07).
 - Batch 2 (v1.1), "Honest and explained", is steps 10–14 in `docs/plan.md`; batches 3–6 are
-  outlines there (owner, 2026-12-07). `docs/tweaks.md` was cleared by a light session
-  (2026-12-07). Next: step 10 with `/next-step`.
+  outlines there (owner, 2026-12-07). Step 10 (cleanup: re-anchoring checked in
+  Mechanism) is done, with no fault found. Next: step 11 (evidence view) with `/next-step`.
 - Lepine (`dk-notice/lepine`, beside this project) is still the source for anything more of its
   renderer (ray tracing in Part 2); Foldscape (`dk-notice/foldscape`) was the model for video.
 - Reading the papers: `ASSETS.md`, "Reading the papers".
@@ -107,7 +107,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   `BackGearAngles.angle`; b3 must keep matching `Moon.longitude` and the pin must stay in k2's
   slot (`LunarTableTests`); k1 and k2 must hit nothing as the table turns
   (`BackGearMeshTests/tableGearsHitNothing`).
-- Glyphs come only from the Eclipse Year Model in `EclipseGlyphs` (`EclipseGlyphsTests`); the
+- Glyphs come only from the Eclipse Year Model in `EclipseGlyphs`, and so do the dates they
+  predict, re-anchored too: `EclipseGlyphs` applies `Reanchor.monthShift`, not the App
+  (`EclipseGlyphsTests`); the
   NASA test expects the one known miss, cell 125 (`EclipseRecordTests`). NASA's canon is
   committed in `Tests/MechanismTests/Data/` and refetched only with `scripts/fetch-eclipses.py`.
 - The back scales' lines, the followers' places, the pointers' sizes and the glyph marks' places

@@ -60,4 +60,21 @@ import Testing
             #expect(EclipseGlyphs.cycle(at: EclipseGlyphs.fullMoon(inCell: cell, cycle: cycle)) == cycle)
         }
     }
+
+    /// Re-anchored, the Saros pointer runs `Reanchor.monthShift` days ahead of the faithful one,
+    /// so each glyph's full and new moon comes that much sooner; the dates `EclipseGlyphs` gives
+    /// must still be where the re-anchored pointer stands 17 and 36 units through the cell, in the
+    /// cycle it names. Near the anchor date and at the epoch.
+    @Test func reanchoredAGlyphsFullAndNewMoonAreWhereThePointerSaysTheyAre() {
+        let options = ReconstructionOptions(time: .reanchored(ReanchorTests.fixedAnchor))
+        #expect(EclipseGlyphs.fullMoon(inCell: 1, cycle: 0, options: options) != Epoch.moment)
+        for (cell, cycle) in [(184, 123), (37, 124), (161, 124), (219, 125), (1, 0)] {
+            let fullMoon = EclipseGlyphs.fullMoon(inCell: cell, cycle: cycle, options: options)
+            let full = BackDials(at: fullMoon, options: options)
+            let new = BackDials(at: EclipseGlyphs.newMoon(inCell: cell, cycle: cycle, options: options), options: options)
+            #expect(full.sarosCell == Fraction(Int128(cell - 1)) + Fraction(17, 38), "cell \(cell) cycle \(cycle)")
+            #expect(new.sarosCell == Fraction(Int128(cell - 1)) + Fraction(36, 38), "cell \(cell) cycle \(cycle)")
+            #expect(EclipseGlyphs.cycle(at: fullMoon, options: options) == cycle)
+        }
+    }
 }

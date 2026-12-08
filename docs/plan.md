@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v1.0`. Part 2's batch 2 (steps 10–14) chosen; next step 10.
+**Status:** Part 1 (steps 1–9) done, tagged `v1.0`. Part 2's batch 2 (steps 10–14): step 10 done; next step 11.
 
 ## Finished steps
 
@@ -37,6 +37,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 8e | Every part held, each fixing our interpretation, always drawn in the hypothetical color: each ring a disc fixed to its own output tube, smaller discs in front; the true Sun's pointer on a post on its ring, the lunar-day pointer and the Dragon Hand moved above the golden sphere; `display` a fourth entry in the plates setting, hiding the discs and what rests on them; the Circular Plate's sub-plate held by a bar riveted to the Front Plate's back, rivet heads on it and on the fixed 56; k2's bracket and four posts holding e4 to e3; the Main Plate and frame parked for Part 2 |
 | 9a | Video: a movie of any date range from the command line (`--video … --from … --to …`), File → Export Video (⌘E) or the `video` command (`video status`, `video cancel`); H.264, HEVC, ProRes 422 or PNG frames, 8-bit, each frame drawn as `--render` draws it and encoded directly; each frame's date exact from the range, the camera still or orbiting, the date caption on by default; written beside its path and put in place only once read back whole |
 | 9b | Batch-end checks for Part 1: the docs read against the code and corrected, a fresh-eyes review (an odd crank fraction no longer overflows, `--control` no longer deletes a file at its path, `Anchoring` and the clock check tested), `state.md` trimmed, Part 1's "done when" audited; dates refused after AD 999,999 (the huge-year crash); tagged `v1.0` |
+| 10 | Cleanup: the re-anchored glyph dates worked out in `EclipseGlyphs` (`cycle`, `fullMoon`, `newMoon` take the options) instead of `Readout`, tested against the re-anchored Saros pointer; `FrontGearingTests`' follower and output gear checks run re-anchored too, from fixed numbers (`ReanchorTests.fixedAnchor`); no fault found, no change on screen |
 
 ## Batch-end checks
 
@@ -51,8 +52,8 @@ One line per check: when, what it covered, how many points came back and where e
     could run (`SkyTests` and `PlanetSkyTests` hold them). A sixth agent checked the corrections.
   - Fresh-eyes code review: 6 points. 4 fixed with tests: an odd `crank` fraction overflowing
     the gear trains, `--control` deleting an ordinary file at its path, `Anchoring` tested only
-    through a copy, the clock check missing ways to read the clock. 2 parked in `ideas.md`
-    ("Working on the project"): re-anchored glyph dates worked out in `Readout`, and the drawn
+    through a copy, the clock check missing ways to read the clock. 2 parked, then built in step 10:
+    re-anchored glyph dates worked out in `Readout`, and the drawn
     gearing untested re-anchored.
   - `state.md` trimmed from 364 to 229 lines: the step proposals' decisions to "Decisions agreed
     with Part 1's step proposals" below, "Part 1 is done when" to Part 1's top, the notes on
@@ -538,11 +539,10 @@ The app shows how much of the machine is evidence and explains itself to a stran
 
 ### 10 — Cleanup: re-anchoring checked in Mechanism
 
-Both parked items from step 9b's review (`docs/ideas.md`, "Working on the project"): the
+Done (2026-12-07). Both parked items from step 9b's review: the
 re-anchored glyph dates worked out in `EclipseGlyphs` (an `options:` on `cycle`, `fullMoon`,
 `newMoon`) instead of `Readout`, tested against `BackDials`; and a re-anchored case for the drawn
-gearing's followers and output gears (`FrontGearingTests`). No change on screen. If the new test
-shows a fault, it is fixed here or raised with the owner.
+gearing's followers and output gears (`FrontGearingTests`). No change on screen. No fault found.
 
 ### 11 — Evidence view
 
