@@ -18,6 +18,8 @@ import Renderer
         let date: String
         let view: OrbitCamera.View
         var ring = ReconstructionOptions.CalendarRingKind.egyptian365
+        /// Off here, though fitted by default: only `front-dragon-hand` shows the hand, so the other
+        /// front images stay as they were stored.
         var dragonHand = false
         var testDescription: String { name }
     }

@@ -214,7 +214,7 @@ struct SettingsPanel: View {
                     .foregroundStyle(.orange)
             }
         } footer: {
-            note("The settings above are the 2021 model (Freeth et al. 2021). These are other reconstructions and idealizations: a corrected calendar ring, another Moon phase gearing, exact planet calibration, and re-anchoring to the modern sky.")
+            note("The settings above are the 2021 model (Freeth et al. 2021). These are other reconstructions, corrections and idealizations, each departing from it.")
         }
     }
 
