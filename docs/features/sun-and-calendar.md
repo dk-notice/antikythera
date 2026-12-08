@@ -112,8 +112,8 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
   0.01° of Hipparchos' largest equation, 2;23°; at FM1 the true Sun is 0.75° ahead of the mean;
   over four years it never strays farther from the Date pointer than that swing.
 - `SkyTests`, against JPL Horizons' DE441 Sun every 2 days for 205–150 BC [JPL]. The residual
-  (mechanism minus sky) is fitted to the three errors the model is known to make. Each must come out
-  at its computed size, two-sided:
+  (mechanism minus sky) is fitted to the errors the model is known to make. Each must come out
+  at its computed size, two-sided (each test's comment says why its tolerance has its width):
   - `sunStartsAQuarterDegreeBehind`: −0.22° at the epoch (46.53° against the sky's 46.75°
     [F2014-SI Note S5]), within 0.03°. Fitted: −0.23°.
   - `sunDriftsBehindByTheYearsDifference`: the 365¼-day year against the Sun's mean motion
@@ -121,6 +121,10 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
   - `sunsYearlySwingIsHipparchos`: a yearly term of −(2.39° − 2.02°) ≈ −0.37° (behind past
     apogee): Hipparchos' swing less the real one at 177 BC [M1998 ch.25], within 0.03°. Fitted:
     −0.375°.
+  - `sunsApogeeIsHipparchos`: the yearly term's phase, with the real apogee at 177 BC (about 65.7°
+    [M1998 ch.25]) and the model's lag behind the real mean Sun taken out, gives the model's
+    apogee measured against the sky: 65.5° within 0.1°. Measured: within 0.02°. Moving the apogee
+    to 66° failed it, measuring 65.99° (one-off, light session 2026-12-07).
   - `sunIsNeverFartherThanItsKnownErrors`: never farther than the three together plus 0.1°
     (1.11°), and more than 0.5° somewhere. Largest seen: 1.02°.
 - `CalendarRingTests`:
