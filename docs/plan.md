@@ -542,8 +542,7 @@ The app shows how much of the machine is evidence and explains itself to a stran
 Done (2026-12-07). Both parked items from step 9b's review: the
 re-anchored glyph dates worked out in `EclipseGlyphs` (an `options:` on `cycle`, `fullMoon`,
 `newMoon`) instead of `Readout`, tested against `BackDials`; and a re-anchored case for the drawn
-gearing's followers and output gears (`FrontGearingTests`). No change on screen. If the new test
-shows a fault, it is fixed here or raised with the owner.
+gearing's followers and output gears (`FrontGearingTests`). No change on screen. No fault found.
 
 ### 11 — Evidence view
 
