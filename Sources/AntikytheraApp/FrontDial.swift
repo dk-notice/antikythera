@@ -129,7 +129,8 @@ struct FrontDial {
         let mesh: MeshHandle
         let z: Double
         let material: Material
-        let evidence: Evidence
+        /// Its name in `Connections`, which gives its evidence class.
+        let name: String
     }
 
     /// Fixed on the plate: the plate round the dial, the zodiac band, the sink's floor, the zodiac's engraving.
@@ -172,11 +173,11 @@ struct FrontDial {
         plate = [
             Part(mesh: try renderer.upload(PlateShape.mesh(minX: rect.minX, maxX: rect.maxX, minY: rect.minY, maxY: rect.maxY,
                                                            thickness: t, holeRadius: FrontLayout.dialRadius)),
-                 z: FrontLayout.plateMiddle, material: .bronze, evidence: Evidence.part(.dialPlate)),
+                 z: FrontLayout.plateMiddle, material: .bronze, name: "dial plate"),
             Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontLayout.dialPlateHole, outer: FrontLayout.calendarInner, thickness: t)),
-                 z: FrontLayout.plateMiddle, material: .bronze, evidence: Evidence.part(.dialPlate)),
+                 z: FrontLayout.plateMiddle, material: .bronze, name: "dial plate"),
             Part(mesh: try renderer.upload(FrontScalesShape.zodiac(width: engraving, depth: depth)),
-                 z: Self.engravingMiddle, material: .engraving, evidence: Evidence.part(.dialPlate)),
+                 z: Self.engravingMiddle, material: .engraving, name: "zodiac scale"),
         ]
         var floors: [ReconstructionOptions.CalendarRingKind: Part] = [:]
         var engravings: [ReconstructionOptions.CalendarRingKind: Part] = [:]
@@ -185,77 +186,77 @@ struct FrontDial {
                                                                             thickness: t - sink, holeCircle: FrontLayout.holeCircleRadius,
                                                                             holeDegrees: FrontDialLayout.holeDegrees(kind),
                                                                             holeDiameter: FrontDialLayout.holeDiameter)),
-                                z: Self.plateBack + (t - sink) / 2, material: .bronze, evidence: Evidence.part(.dialPlate))
+                                z: Self.plateBack + (t - sink) / 2, material: .bronze, name: "dial plate")
             engravings[kind] = Part(mesh: try renderer.upload(FrontScalesShape.calendar(kind, width: engraving, depth: depth)),
-                                    z: Self.engravingMiddle, material: .engraving, evidence: Evidence.part(.calendarRing))
+                                    z: Self.engravingMiddle, material: .engraving, name: "calendar ring scale")
         }
         sinkFloor = floors
         ringEngraving = engravings
         let c = FrontDialLayout.ringClearance
         ring = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontLayout.calendarInner + c, outer: FrontLayout.dialRadius - c,
                                                              thickness: sink)),
-                    z: Self.plateFront - sink / 2, material: .bronze, evidence: Evidence.part(.calendarRing))
+                    z: Self.plateFront - sink / 2, material: .bronze, name: "calendar ring")
         peg = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontDialLayout.pegDiameter / 2, length: t - sink)),
-                   z: Self.plateBack + (t - sink) / 2, material: .bronze, evidence: Evidence.part(.calendarRingPeg))
+                   z: Self.plateBack + (t - sink) / 2, material: .bronze, name: "calendar ring peg")
 
         let date = FrontLayout.ring("date"), sun = FrontLayout.ring("sun")
         let edge = FrontDialLayout.displayClearance
         dateDisc = Part(mesh: try renderer.upload(RingShape.mesh(inner: Self.discHole("date"), outer: date.outerRadius - edge,
                                                                   thickness: Self.discThickness)),
-                        z: Self.discMiddle("date"), material: .bronze, evidence: Evidence.part(.datePointer))
+                        z: Self.discMiddle("date"), material: .bronze, name: "Date disc")
         datePointer = Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.datePointer)), z: Self.dateMiddle,
-                           material: .darkBronze, evidence: Evidence.part(.datePointer))
+                           material: .darkBronze, name: "Date pointer")
         // The Date pointer stands above the whole stack of discs and stones, to clear the planets':
         // a post under its inner end holds it on the Date disc.
         let riserFrom = Self.discMiddle("date") + Self.discThickness / 2
         let riserTo = Self.dateMiddle - FrontDialLayout.datePointer.thickness / 2
         dateRiser = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontDialLayout.datePointer.width / 2, length: riserTo - riserFrom)),
-                         z: (riserFrom + riserTo) / 2, material: .darkBronze, evidence: Evidence.part(.datePointer))
+                         z: (riserFrom + riserTo) / 2, material: .darkBronze, name: "Date pointer")
         sunDisc = Part(mesh: try renderer.upload(RingShape.mesh(inner: Self.discHole("sun"), outer: sun.outerRadius,
                                                                  thickness: Self.discThickness)),
-                       z: Self.discMiddle("sun"), material: .paleBronze, evidence: Evidence.part(.trueSun))
+                       z: Self.discMiddle("sun"), material: .paleBronze, name: "Sun disc")
         // The Sun's pointer stands over the Date pointer: a post under the golden sphere holds it
         // on the Sun's disc (step 8e, chosen). Gray, as the pointer: hypothetical.
         let postFrom = Self.discMiddle("sun") + Self.discThickness / 2
         let postTo = Self.sunMiddle - FrontDialLayout.sunPointer.thickness / 2
         sunPost = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontDialLayout.sunPointer.width / 2, length: postTo - postFrom)),
-                       z: (postFrom + postTo) / 2, material: .darkPaleBronze, evidence: Evidence.part(.trueSun))
+                       z: (postFrom + postTo) / 2, material: .darkPaleBronze, name: "Sun pointer")
         planetDiscs = try Dictionary(uniqueKeysWithValues: Planet.Name.allCases.map { planet in
             let ring = FrontLayout.ring(planet.rawValue)
             return (planet, Part(mesh: try renderer.upload(RingShape.mesh(inner: Self.discHole(planet.rawValue), outer: ring.outerRadius,
                                                                           thickness: Self.discThickness)),
-                                 z: Self.discMiddle(planet.rawValue), material: .paleBronze, evidence: Evidence.part(.planetRing)))
+                                 z: Self.discMiddle(planet.rawValue), material: .paleBronze, name: Connections.planetPart(planet, "ring")))
         })
         eclipseLimits = Part(mesh: try renderer.upload(FrontScalesShape.eclipseLimits(depth: BackDialPointers.engravingDepth)),
-                             z: Self.limitsMiddle, material: .engraving, evidence: Evidence.part(.trueSun))
+                             z: Self.limitsMiddle, material: .engraving, name: "eclipse limits")
         let stone = try renderer.upload(SphereShape.cabochon(diameter: FrontDialLayout.stoneDiameter, height: FrontDialLayout.stoneHeight))
         stones = Dictionary(uniqueKeysWithValues: Planet.Name.allCases.map { planet in
             (planet, Part(mesh: stone, z: Self.discMiddle(planet.rawValue) + Self.discThickness / 2, material: Self.stoneMaterial(planet),
-                          evidence: Evidence.part(.planetRing)))
+                          name: Connections.planetPart(planet, "stone")))
         })
         oppositionStone = try renderer.upload(SphereShape.cabochon(diameter: FrontDialLayout.oppositionStoneDiameter,
                                                                     height: FrontDialLayout.oppositionStoneHeight))
         dragonHand = Part(mesh: try renderer.upload(PointerShape.dragonHandMesh()), z: Self.dragonMiddle, material: .darkPaleBronze,
-                          evidence: Evidence.part(.dragonHand))
+                          name: "Dragon Hand")
         sunPointer = Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.sunPointer)), z: Self.sunMiddle,
-                          material: .darkPaleBronze, evidence: Evidence.part(.trueSun))
+                          material: .darkPaleBronze, name: "Sun pointer")
         sunSphere = Part(mesh: try renderer.upload(SphereShape.mesh(radius: FrontDialLayout.sunSphereDiameter / 2)),
-                         z: Self.sunSphereMiddle, material: .gold, evidence: Evidence.part(.trueSun))
+                         z: Self.sunSphereMiddle, material: .gold, name: "golden sphere")
         moonPointer = Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.moonPointer, hubRadius: FrontDialLayout.moonHubRadius)),
-                           z: Self.moonMiddle, material: .darkBronze, evidence: Evidence.part(.moonPointer))
+                           z: Self.moonMiddle, material: .darkBronze, name: "Moon pointer")
         lunarDayPointer = Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.lunarDayPointer,
                                                                                 hubRadius: FrontDialLayout.lunarDayHubRadius)),
-                               z: Self.lunarDayMiddle, material: .darkPaleBronze, evidence: Evidence.part(.lunarDayPointer))
+                               z: Self.lunarDayMiddle, material: .darkPaleBronze, name: "lunar-day pointer")
         let arborFrom = Self.discMiddle("date"), arborTo = Self.moonMiddle
         arbor = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: Self.moonArborRadius, length: arborTo - arborFrom)),
-                     z: (arborFrom + arborTo) / 2, material: .bronze, evidence: Evidence.part(.moonPointer))
+                     z: (arborFrom + arborTo) / 2, material: .bronze, name: "Moon arbor")
         halfSphere = try renderer.upload(SphereShape.hemisphere(radius: FrontDialLayout.moonSphereDiameter / 2))
         unitTube = try Dictionary(uniqueKeysWithValues: [FrontGearLayout.Tube.meanSun, .nodes].map {
             ($0, try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.tubeRadius($0), length: 1)))
         })
         let b0Spec = FrontGearing.gear("b0").spec
         b0 = Part(mesh: try renderer.upload(GearShape.mesh(for: b0Spec, spokes: nil)), z: Self.b0Middle, material: .paleBronze,
-                  evidence: Evidence.gear("b0"))
+                  name: "b0")
         q1 = try renderer.upload(CrownGearShape.mesh(for: FrontGearing.q1, faceWidth: Self.q1FaceWidth))
     }
 
@@ -263,13 +264,15 @@ struct FrontDial {
     private func tube(_ tube: FrontGearLayout.Tube, from: Double, to: Double) -> ScenePart {
         var place = Self.turned(dials: 0, z: (from + to) / 2)
         place.columns.2 *= Float(to - from)
-        return ScenePart(DrawItem(mesh: unitTube[tube]!, transform: place, material: .paleBronze), Evidence.part(.frontGearing))
+        return ScenePart(DrawItem(mesh: unitTube[tube]!, transform: place, material: .paleBronze), Connections.tube(tube))
     }
 
-    /// A part placed by `transform`, drawn in its own material: `mesh` replaces its mesh (the
-    /// opposition stones), `material` its material (the phase sphere's halves).
-    private func draw(_ part: Part, _ transform: simd_float4x4, mesh: MeshHandle? = nil, material: Material? = nil) -> ScenePart {
-        ScenePart(DrawItem(mesh: mesh ?? part.mesh, transform: transform, material: material ?? part.material), part.evidence)
+    /// A part placed by `transform`, drawn in its own material: `mesh` replaces its mesh and
+    /// `name` its name (the opposition stones, the phase sphere's halves), `material` its material
+    /// (the phase sphere's halves).
+    private func draw(_ part: Part, _ transform: simd_float4x4, mesh: MeshHandle? = nil, material: Material? = nil,
+                      name: String? = nil) -> ScenePart {
+        ScenePart(DrawItem(mesh: mesh ?? part.mesh, transform: transform, material: material ?? part.material), name ?? part.name)
     }
 
     /// The plate round the dial, the zodiac and the calendar ring: drawn with the front plate.
@@ -311,7 +314,8 @@ struct FrontDial {
             let direction = dials.planets[planet]!, out = FrontDialLayout.stoneRadiusOut(planet)
             items.append(draw(stone, Self.turned(dials: direction, z: stone.z, out: out)))
             if FrontDialLayout.hasOppositionStone(planet) {
-                items.append(draw(stone, Self.turned(dials: direction + 180, z: stone.z, out: out), mesh: oppositionStone))
+                items.append(draw(stone, Self.turned(dials: direction + 180, z: stone.z, out: out), mesh: oppositionStone,
+                                  name: Connections.planetPart(planet, "opposition stone")))
             }
         }
         return items
@@ -359,7 +363,7 @@ struct FrontDial {
             let axle = Self.turned(dials: dials.moonPointer, z: Self.moonMiddle + lift, out: Self.q1Out)
             let alongPointer = simd_float4x4(simd_quatf(angle: .pi / 2, axis: [1, 0, 0]))
             let spin = simd_float4x4(simd_quatf(angle: Float(-dials.moonPhase * .pi / 180), axis: [0, 0, 1]))
-            items.append(ScenePart(DrawItem(mesh: q1, transform: axle * alongPointer * spin, material: .bronze), Evidence.gear("q1")))
+            items.append(ScenePart(DrawItem(mesh: q1, transform: axle * alongPointer * spin, material: .bronze), "q1"))
         }
         // The phase sphere: two half spheres back to back across the plane along the pointer. Its
         // dark half faces the front at new moon; it turns about the pointer by the phase, the
@@ -367,8 +371,8 @@ struct FrontDial {
         let sphere = Self.turned(dials: dials.moonPointer, z: Self.moonSphereMiddle + lift, out: FrontDialLayout.moonSphereRadiusOut)
         let phase = simd_float4x4(simd_quatf(angle: Float(dials.moonPhase * .pi / 180), axis: [0, 1, 0]))
         let silverDown = simd_float4x4(simd_quatf(angle: .pi, axis: [0, 1, 0]))  // the dome on −z: towards the back at phase 0
-        items.append(draw(moonPointer, sphere * phase * silverDown, mesh: halfSphere, material: .silver))
-        items.append(draw(moonPointer, sphere * phase, mesh: halfSphere, material: .phaseDark))
+        items.append(draw(moonPointer, sphere * phase * silverDown, mesh: halfSphere, material: .silver, name: "phase sphere"))
+        items.append(draw(moonPointer, sphere * phase, mesh: halfSphere, material: .phaseDark, name: "phase sphere"))
         return items
     }
 

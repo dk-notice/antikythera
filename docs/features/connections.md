@@ -1,0 +1,136 @@
+# The connection audit
+
+## What it does
+
+Lists every part the scene draws with what drives it and what holds it, so nothing in the model
+floats or turns by itself. `--connections` prints it:
+
+```
+Part                      Class          Driven by                           Held by
+b1                        survives       meshes with a1                      shaft b
+e4                        survives       turns with e3                       e4 post, held only by a hypothetical part
+k2                        survives       pin and slot: moon pin              k2 axle
+mercury follower          hypothetical   pin and slot: mercury pin           mercury tube
+shaft b                   reconstructed  turns with b1                       nothing drawn (gap)
+…
+
+Known gaps, by the step that adds what is missing:
+  step 16: Spoke A's countersink and the arbor's rivet: mercury arbor
+  step 16: the bracket on Spoke C that holds Venus's long arbor [F2021-SI §5.4]: venus arbor
+  step 16: q1's axle along the Moon pointer, out to the phase sphere [W2006; F2021-SI §6.2.4]: q1, phase sphere
+  step 22: the frame that holds the plates and the arbors' bearings (F2021-SI Fig. S16): shaft b, shaft n, …, back plate, fixed tube, dial plate, parapegma plate
+  step 23: the crank axle's bearing in the case: crank axle
+```
+
+Each part either has a driver and a holder that are drawn beside it, or it lists a gap naming the
+step planned to add what's missing. A test holds this, so a new part can't arrive floating and the
+list of gaps can only shrink.
+
+## How to use it
+
+```
+.build/release/Antikythera --connections
+.build/release/Antikythera --connections --dragon-hand off --calendar-ring 354 --moon-phase carman-di-cocco
+```
+
+It takes only the options that change what is drawn or how it is joined: `--moon-phase` (with
+`--sun-distance`), `--calendar-ring` and `--dragon-hand`. Any other option is refused. Every plate
+is counted as shown. The last line lists the parts the model has but doesn't draw with those
+options (the lunar-day pointer by default).
+
+## How it works
+
+- **Every drawn part has a name.** A gear by its label (`b1`, `mercury 72`), the rest by what they
+  are (`shaft e`, `k2 bracket`, `Metonic pointer's hub`, `venus tube`, `phase sphere`). Identical
+  parts in one role share a name: the four long pillars are all `long pillar`. The App tags each
+  `ScenePart` with its name; the part's evidence class comes from the same entry, so the App
+  decides no class of its own.
+- **Mechanism's `Connections` holds the table.** One entry per name: its class, its drive and its
+  holder. A drive is one of: fixed; by hand (the crank's knob, the calendar ring); meshes with a
+  gear; turns with a part it is fixed to; or a pin in its slot (k2, the followers, the superior
+  planets' slot gears). As far as the data allows, the table is worked out, not typed in. Back
+  gears come from `BackGearing`'s arbors and `BackLayout.meshes`. Front gears come from
+  `FrontGearing.meshes`, `FrontGearLayout.arbor(of:)` and each superior planet's train. Arbors,
+  shafts and tubes come from their layouts.
+- **Some entries depend on the options.** With the Dragon Hand fitted, Mercury's tube turns on the
+  nodes' tube; without it, on the mean Sun's. Under Carman & Di Cocco's phase gearing, nothing
+  drawn drives the phase sphere.
+- **The chains.** Follow the drives from a back pointer and you reach the crank's knob: the
+  Saros pointer turns with its hub, its arbor, shaft g, g1, which meshes with f2 … b2, which turns
+  with b1, which meshes with a1, which turns with the axle, which turns with the knob, turned by
+  hand. The front trains are epicyclic: b1 carries each gear round the fixed gear it meshes with,
+  so a gear's motion comes from two places, its drive (the Mercury ring's chain ends at the fixed
+  51) and what carries it, which is its holders (the 72 is held by Mercury's arbor, held by b1).
+  Step 17, which shows one chain at a time, follows both.
+- **Held only by a hypothetical part.** A part that survives or is reconstructed, held by a
+  hypothetical one, is marked so. Hiding the hypothetical parts (`--hypothetical hidden`) leaves it
+  held by nothing drawn, which is allowed: e4 (its posts to e3), k2's axle (k2's bracket), the
+  Moon's arbor (the fixed tube), r1 (its arbor).
+- `--connections` builds the scene at the epoch with every plate shown to learn which parts are
+  drawn. Which parts are drawn doesn't change with the date.
+
+## Files
+
+- `Sources/Mechanism/Connections.swift`: the table, the gaps, the names shared with the App.
+- `Sources/AntikytheraApp/ScenePart.swift`: a draw item with its name and class.
+- `Sources/AntikytheraApp/ConnectionAudit.swift`: the `--connections` text.
+- `Tests/AppTests/ConnectionAuditTests.swift`.
+
+## How it was checked
+
+`ConnectionAuditTests`, with four sets of options: the defaults, without the Dragon Hand, with the
+354 ring, and with Carman & Di Cocco's phase gearing. The scene tests draw each at the epoch and
+at 101 BC March 1; the chain tests read only the table; the hiding test draws the epoch; the
+printout test runs `--dragon-hand off`:
+
+- `everyDrawnPartHasAnEntry` and `everyEntryIsDrawnWithSomeOptions`: the table and the scene agree
+  both ways, and no name is listed twice.
+- `everyDrawnPartIsDrivenAndHeldOrAKnownGap`: each driver and holder is drawn in the same scene,
+  and a missing one has a gap naming a later step.
+- `everyChainOfDrivesEndsAtTheCrankOrSomethingFixed`: drives never loop; a chain ends at something
+  fixed, at the crank's knob or the calendar ring (by hand), or at a known gap; b1's chain ends at
+  the knob.
+- `everyChainOfHoldersEndsAtAKnownGap`: holders never loop and end at a part held by nothing
+  drawn, with its gap.
+- `hidingHypotheticalPartsLeavesOnlyMarkedPartsUnheld`: with the hypothetical parts hidden, every
+  part that loses its holder is one the printout marks, e4 and k2's axle among them.
+- `printsEveryDrawnPartAndItsGaps`: a row for each drawn part, the parts not drawn listed, the
+  marks and gaps printed; other options refused.
+
+The tests were shown to catch three planted faults: a part drawn under a name the table lacks,
+the Dragon Hand's holder removed with no gap, and the mean Sun's bar made to turn with its own
+tube (a loop) (one-off, step 15). `--connections` was run with the defaults and with every
+alternative, and its gaps read against the plan's list for step 16 (one-off, step 15). Every
+reference image stayed the same, and so did every evidence class (`EvidenceViewTests`).
+
+## Not checked
+
+- Whether a part actually touches what holds it. The audit checks names, not places: "held by
+  shaft e" says nothing about where shaft e is. Places are the layout tests' business
+  (`BackLayoutTests`, `FrontGearLayoutTests`, `CircularPlateLayoutTests`, `FrontDialStackTests`).
+- Whether two gears said to mesh actually mesh (b0 and q1 don't yet; step 16). Meshing is
+  `BackGearMeshTests`' and `FrontGearMeshTests`' business.
+
+## Known limits
+
+- Holes are not part of the audit: no plate has holes yet for the arbors, studs, tenons or rivets
+  that pass through it (step 22).
+- A part drawn under a name missing from the table shows as hypothetical (pale in the evidence
+  tint, hidden by `--hypothetical hidden`) until it is added; `ConnectionAuditTests` fails
+  meanwhile.
+- A gap can note a fixing that is incomplete though its holder is drawn: Venus's long arbor
+  stands on b1 without its bracket on Spoke C, and Mercury's without Spoke A's countersink and its
+  rivet (step 16).
+
+## Decisions
+
+- One driver per part. An epicyclic gear's carrier is found through its holders rather than as
+  a second driver, so the table stays one link per part (step 15).
+- The driver links are the chains step 17 follows, so the chains are never typed in a second
+  time and can't disagree with the audit (owner, 2026-12-08, with the step 15 proposal).
+- The test runs both ways: a part drawn with no entry fails, and so does an entry never drawn.
+  So the table can't go stale (step 15).
+- The table lives in Mechanism, with each part's evidence class, and the App only tags parts with
+  names: Mechanism is the source of truth for what turns and how (step 15).
+- Hiding the hypothetical parts may leave a part unheld; the printout marks it, and the test
+  checks that every such part is marked (step 15, from the plan).

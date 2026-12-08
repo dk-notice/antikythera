@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Next: batch 3, "How it fits together", re-read with the owner first. `v1.0` ends batch 5.
+**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), under way: step 15 done. `v1.0` ends batch 5.
 
 ## Finished steps
 
@@ -42,6 +42,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 12 | Settings remembered between launches: every Settings panel choice kept in macOS's preferences and restored at the window's next launch, the command line winning for one launch and never saved; `--defaults`, Restore Defaults (`defaults`), `--anchor faithful`; `--render`, `--video` and `--readout` never read them; the manual reset and leap step count as set right at launch (owner, 2026-12-08) |
 | 13 | Release pipeline: the app icon (the front dial at the epoch, rendered by the app), the version written once in `AboutPanel`, Antikythera → About Antikythera with credits and license, `--version` and `about`; `scripts/make-release.sh` builds a tag in a scratch worktree, signs it with the Developer ID and the hardened runtime, notarizes, staples, checks the unpacked download with Gatekeeper and zips it; `scripts/publish-release.sh` makes a draft GitHub release; the whole pipeline run on a local tag, Apple accepting it |
 | 14 | Batch-end checks for batch 2: the docs read against the code and corrected; a fresh-eyes review (fractions divide out common factors before multiplying, so far finer moments no longer overflow; anchors only from 3000 BC to AD 3000, greyed out in the Settings panel outside it; `5 May 12 BC` refused, not misread; `FrontDials.degrees` never 360; every command sorted in `SavedSettings.remember`); `state.md` trimmed; the README rewritten for a stranger with a Download section; `CHANGELOG.md`, whose section for a version becomes its release notes; tagged `v0.2` and released on GitHub |
+| 15 | Connection audit: every drawn part named in Mechanism's `Connections` with what drives it (fixed, by hand, a mesh, a part it turns with, a pin in its slot) and what holds it, each part's evidence class taken from the same entry; `--connections` prints it with the known gaps (steps 16, 22, 23, 34) and the parts held only by hypothetical ones; `ConnectionAuditTests` checks the table and the scene both ways, no loops, b1 driven from the crank |
 
 ## Batch-end checks
 
@@ -622,12 +623,11 @@ and held first, since the audit's "what drives it" is the chain the train steps 
 chains; the drawing next, as a cheap check of the chains on paper; labels last, as they read best
 on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
 
-- **15 — Connection audit:** every drawn part listed with what drives it (a meshing gear, its
-  arbor, a pin and slot, fixed) and what holds it (an arbor, a stud, a plate, a bracket, a tube),
-  from the model's own data, printed by `--connections`. A test fails when a drawn part has no
-  driver or no holder, unless it is a listed known gap naming the step that fixes it, so no new
-  part arrives floating and the gaps only shrink. Hiding the hypothetical parts, which takes away
-  k2's and e4's fixings, is allowed and marked so.
+- **15 — Connection audit:** done (2026-12-08). Every drawn part named, with what drives it and
+  what holds it, in Mechanism's `Connections`; `--connections` prints it; `ConnectionAuditTests`
+  ([connections.md](features/connections.md)). Agreed with the proposal (owner, 2026-12-08): the
+  driver links are the chains step 17 follows; the test checks both ways. The gaps it found are
+  the ones listed under step 16, no others.
 - **16 — Connection fixes before the frame:** the gaps the audit finds that don't depend on the
   frame, starting with the Moon's phase sphere: q1's axle along the Moon pointer out to the
   sphere [W2006; F2021-SI §6.2.4], q1's opening cut in the pointer's hub, and b0's and q1's teeth
@@ -644,7 +644,9 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
   only its chain is shown, everything else hidden or dimmed: a setting in the Settings panel, a
   View menu item, a control command, and `--train <output>` for `--render` and `--video`.
   `--train <output>` on its own prints the chain as text, crank to pointer, with the running
-  ratio at each step, from the model's own data.
+  ratio at each step, from the model's own data. The chains are `Connections`' drive links
+  (step 15); a front gear's links end at the fixed gear it rolls round, and what carries it round
+  (b1, the Circular Plate) is found through its holders, so the chain follows both.
 - **18 — A single train on the command line:** `--layout` gains `--train <output>`: only that
   chain drawn, each gear's pitch circle with its name, tooth count and the running ratio. The
   front layout first draws the front gearing it lacks today (Mercury's and Venus's trains on b1,

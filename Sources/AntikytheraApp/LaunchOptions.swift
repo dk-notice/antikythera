@@ -21,6 +21,9 @@ import Mechanism
 ///         cycle running at the date
 ///     Antikythera --version
 ///         prints the version and the credits (`AboutPanel`)
+///     Antikythera --connections [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
+///         prints what drives and what holds every part drawn with those options, and the known
+///         gaps (`ConnectionAudit`)
 ///     Antikythera --layout <file.svg> [--face back|front] [--date <date>]
 ///         writes a flat drawing of one face (the back without --face), pointers at the date
 ///         (`LayoutDrawing`, `FrontLayoutDrawing`)
@@ -66,6 +69,7 @@ struct LaunchOptions: Equatable {
         /// reconstruction options given, set as at its start (`reconstruction(at:)`).
         case video(Movie)
         case version
+        case connections
     }
 
     var action = Action.window(controlPath: nil)
@@ -108,6 +112,7 @@ struct LaunchOptions: Equatable {
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
                Antikythera --version
+               Antikythera --connections [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
         <evidence> is [--evidence on|off] [--hypothetical shown|hidden]
         <reset> is --pointer-reset auto|manual [--last-reset <date>]
         <leap step> is --leap-step auto|manual [--last-leap-step <date>]
@@ -128,6 +133,7 @@ struct LaunchOptions: Equatable {
         var size = AntikytheraApp.defaultSize
         var readout = false
         var glyphs = false
+        var connections = false
         var layout: String?
         var face = OrbitCamera.View.back
         var control: String??
@@ -184,6 +190,8 @@ struct LaunchOptions: Equatable {
                 readout = true
             case "--glyphs":
                 glyphs = true
+            case "--connections":
+                connections = true
             case "--layout":
                 guard let path = rest.popFirst(), !path.hasPrefix("--") else {
                     return .failure(CommandError("--layout needs a file name"))
@@ -306,6 +314,11 @@ struct LaunchOptions: Equatable {
             }
         }
         // Options the action wouldn't use are refused, not ignored, so none seems to take effect.
+        // `--connections` uses only the options that change what is drawn or how it is joined.
+        let connectionOptions: Set = ["--connections", "--moon-phase", "--sun-distance", "--calendar-ring", "--dragon-hand"]
+        if connections, let option = arguments.first(where: { $0.hasPrefix("--") && !connectionOptions.contains($0) }) {
+            return .failure(CommandError("\(option) isn't for --connections, which takes only --moon-phase, --sun-distance, --calendar-ring and --dragon-hand"))
+        }
         if (render != nil || readout || glyphs || layout != nil) && options.run != nil {
             return .failure(CommandError("--run is for the window only"))
         }
@@ -370,9 +383,9 @@ struct LaunchOptions: Equatable {
         if layout == nil && arguments.contains("--face") {
             return .failure(CommandError("--face is for --layout only"))
         }
-        let actions = [render != nil, video != nil, readout, glyphs, layout != nil, control != nil].filter { $0 }.count
+        let actions = [render != nil, video != nil, readout, glyphs, layout != nil, control != nil, connections].filter { $0 }.count
         guard actions <= 1 else {
-            return .failure(CommandError("--render, --video, --readout, --glyphs, --layout and --control can't be combined"))
+            return .failure(CommandError("--render, --video, --readout, --glyphs, --layout, --connections and --control can't be combined"))
         }
         if let video, let from, let to {
             movie.path = video
@@ -390,6 +403,8 @@ struct LaunchOptions: Equatable {
             options.action = .readout
         } else if glyphs {
             options.action = .glyphs
+        } else if connections {
+            options.action = .connections
         } else if let layout {
             options.action = .layout(path: layout, face: face)
         } else {

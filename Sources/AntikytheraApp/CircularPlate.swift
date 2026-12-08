@@ -28,7 +28,7 @@ struct CircularPlate {
     /// and on the fixed 56's back face.
     private let rivetHead: MeshHandle
     private let barRivetZ: Double, fixed56RivetZ: Double
-    private let arbors: [(position: PlanePoint, part: Part)]
+    private let arbors: [(name: String, position: PlanePoint, part: Part)]
     private let crank: Part, pin: Part, arm: Part, hub: Part
     /// Mars's, Jupiter's and Saturn's pins, each from its pin gear's face through its slot.
     private let superiorPins: [(planet: Planet.Name, part: Part)]
@@ -54,7 +54,7 @@ struct CircularPlate {
         barRivetZ = barSpan.lowerBound
         fixed56RivetZ = layout.fixed56Back
         arbors = try layout.arbors.map { arbor in
-            (arbor.position, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: layout.radius(of: arbor),
+            (Connections.arbor(arbor.name), arbor.position, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: layout.radius(of: arbor),
                                                                             length: arbor.span.upperBound - arbor.span.lowerBound)),
                                   z: (arbor.span.lowerBound + arbor.span.upperBound) / 2))
         }
@@ -86,29 +86,30 @@ struct CircularPlate {
 
     func items(at moment: Moment, showsPlate: Bool, options: ReconstructionOptions) -> [ScenePart] {
         let b1 = MainDrive.angle(at: moment)
-        let evidence = Evidence.part(.frontGearing)
-        func item(_ part: Part, at p: PlanePoint = PlanePoint(x: 0, y: 0), turnedBy angle: Double = 0,
-                  evidence: Evidence = evidence) -> ScenePart {
+        func item(_ part: Part, _ name: String, at p: PlanePoint = PlanePoint(x: 0, y: 0), turnedBy angle: Double = 0) -> ScenePart {
             ScenePart(DrawItem(mesh: part.mesh, transform: MechanismScene.placed(SIMD3(Float(p.x), Float(p.y), Float(part.z)), turnedBy: angle),
-                               material: .paleBronze), evidence)
+                               material: .paleBronze), name)
         }
-        var items = [item(subPlate), item(subPlateBar, turnedBy: CircularPlateLayout.subPlateBarDirection * .pi / 180)]
+        var items = [item(subPlate, "sub-plate"), item(subPlateBar, "sub-plate bar", turnedBy: CircularPlateLayout.subPlateBarDirection * .pi / 180)]
         // The rivets' heads face back: each dome turned over about x.
         let facingBack = simd_float4x4(simd_quatf(angle: .pi, axis: [1, 0, 0]))
-        for (points, z) in [(CircularPlateLayout.subPlateBarRivets, barRivetZ), (CircularPlateLayout.fixed56Rivets, fixed56RivetZ)] {
+        for (points, z, name) in [(CircularPlateLayout.subPlateBarRivets, barRivetZ, "sub-plate bar rivet"),
+                                  (CircularPlateLayout.fixed56Rivets, fixed56RivetZ, "fixed 56 rivet")] {
             items += points.map {
                 ScenePart(DrawItem(mesh: rivetHead, transform: MechanismScene.placed(SIMD3(Float($0.x), Float($0.y), Float(z)), turnedBy: 0) * facingBack,
-                                   material: .paleBronze), evidence)
+                                   material: .paleBronze), name)
             }
         }
-        if showsPlate { items.append(item(plate, turnedBy: b1, evidence: Evidence.part(.circularPlate))) }
-        items += arbors.map { item($0.part, at: $0.position.turned(b1 * 180 / .pi)) }
-        items.append(item(crank, at: FrontGearAngles.center(of: "true sun 56", at: moment)))
-        items.append(item(pin, at: FrontGearAngles.trueSunPin(at: moment)))
+        if showsPlate { items.append(item(plate, "circular plate", turnedBy: b1)) }
+        items += arbors.map { item($0.part, $0.name, at: $0.position.turned(b1 * 180 / .pi)) }
+        items.append(item(crank, "true sun crank", at: FrontGearAngles.center(of: "true sun 56", at: moment)))
+        items.append(item(pin, "true sun pin", at: FrontGearAngles.trueSunPin(at: moment)))
         let follower = FrontGearAngles.trueSunFollower(at: moment) * .pi / 180
-        items += [item(arm, turnedBy: follower), item(hub, turnedBy: follower)]
-        items += superiorPins.map { item($0.part, at: FrontGearAngles.superiorPin($0.planet, at: moment, options: options)) }
-        items += tubes.map { item($0.part, turnedBy: b1, evidence: Evidence.part($0.tube == .date ? .dateTube : .frontGearing)) }
+        items += [item(arm, "true sun follower", turnedBy: follower), item(hub, "true sun follower", turnedBy: follower)]
+        items += superiorPins.map {
+            item($0.part, Connections.planetPart($0.planet, "pin"), at: FrontGearAngles.superiorPin($0.planet, at: moment, options: options))
+        }
+        items += tubes.map { item($0.part, Connections.tube($0.tube), turnedBy: b1) }
         return items
     }
 }

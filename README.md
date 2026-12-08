@@ -43,6 +43,8 @@ versions
 - **The gearing:** b1, the main drive wheel, and every gear behind and in front of it, the Moon's
   pin-and-slot on its turning table, the planets' trains and the Circular Plate, all meshing as
   they turn. The plates can be hidden to see it, and the crank turns it all by hand.
+  `--connections` lists what drives and what holds every part, and what isn't joined up yet
+  ([connection audit](docs/features/connections.md)).
 - **The readings as text** (from the command line, `--readout` and `--glyphs`): every dial read by
   name, the Sun, Moon and planets' longitudes, the Moon's phase, and the eclipse each glyph
   predicts.
@@ -100,6 +102,7 @@ Everything the window does also runs without it. With the downloaded app, the pr
 .build/release/Antikythera --glyphs --date -204-05-12      # every eclipse glyph on the Saros dial, with its dates
 .build/release/Antikythera --layout back.svg --date -204-08-25   # the back face's layout, as an SVG drawing
 .build/release/Antikythera --layout front.svg --face front --date -204-05-12   # the front face's layout, as an SVG drawing
+.build/release/Antikythera --connections                   # what drives and holds every part, and what isn't joined yet
 .build/release/Antikythera --control                       # the window, listening for commands
 scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from a terminal
 ```
