@@ -193,6 +193,12 @@ public enum Connections {
         part("D-plate", .fragmentD, .turnsWith("Strap"), "Strap")
         part("circular plate", .circularPlate, .turnsWith("long pillar"), "long pillar")
         part("Spoke D block", .spokeDBlock, .turnsWith("b1"), "b1")
+        // b1's spokes are joined by a central disk, each riveted to it; Spoke C's raised flat
+        // carries the bracket for Venus's long arbor (step 16b).
+        part("central disk", .spokeFixing, .turnsWith("b1"), "b1")
+        part("spoke rivet", .spokeFixing, .turnsWith("central disk"), "central disk")
+        part("Spoke C flat", .spokeFixing, .turnsWith("b1"), "b1")
+        part("venus bracket", .frontGearing, .turnsWith("Spoke C flat"), "Spoke C flat")
         part("mean Sun bar", .frontGearing, .turnsWith("Spoke D block"), "Spoke D block")
         part("Moon arbor", .moonPointer, .turnsWith("b3"), tube(.fixed))
         part(tube(.meanSun), .frontGearing, .turnsWith("mean Sun bar"), "Moon arbor")
@@ -205,6 +211,8 @@ public enum Connections {
         let frontDrivers = Dictionary(uniqueKeysWithValues: FrontGearing.meshes.map { ($0.driven, $0.driver) })
         let superior = Dictionary(uniqueKeysWithValues: FrontGearing.superiorPlanets.map { ($0, FrontGearing.superiorTrain($0)) })
         func holder(of label: String) -> String {
+            // Mercury's 72 + 89 turn on their pipe, round the fixed arbor [F2021-SI §6.2.8].
+            if FrontGearLayout.arbor(of: label) == "mercury" { return "mercury pipe" }
             if let name = FrontGearLayout.arbor(of: label) { return Connections.arbor(name) }
             switch label {
             case "51", "nodes 49": return tube(.fixed)
@@ -228,6 +236,7 @@ public enum Connections {
             preconditionFailure("Connections: no holder for \(label)")
         }
         func coaxialDriver(of label: String) -> String {
+            if FrontGearLayout.arbor(of: label) == "mercury" { return "mercury pipe" }
             if let arbor = FrontGearLayout.arbor(of: label) {
                 return FrontGearing.gears.map(\.spec.label).first { FrontGearLayout.arbor(of: $0) == arbor && frontDrivers[$0] != nil }!
             }
@@ -248,18 +257,24 @@ public enum Connections {
             }
             gear(label, drive, holder(of: label))
         }
-        // The arbors on b1 turn with their gears in its spokes' bearings; the idlers' and pin
-        // gears' turn in the Strap and the D-plate (`FrontGearLayout.arbors`).
-        let onB1: [String: [Gap]] = [
-            "mercury": [Gap("Spoke A's countersink and the arbor's rivet", step: 16)],
-            "nodes": [],
-            "venus": [Gap("the bracket on Spoke C that holds Venus's long arbor [F2021-SI §5.4]", step: 16)],
-        ]
-        for arbor in FrontGearLayout.arbors {
-            let first = FrontGearing.gears.map(\.spec.label).first { FrontGearLayout.arbor(of: $0) == arbor.name && frontDrivers[$0] != nil }!
-            let holder = onB1[arbor.name] != nil ? "b1" : ["venus 26", "r1"].contains(arbor.name) ? "D-plate" : "Strap"
-            part(Connections.arbor(arbor.name), .frontGearing, .turnsWith(first), holder, onB1[arbor.name] ?? [])
+        // The arbors on b1: the nodes' turns with its gears in Spoke B's bearing, Venus's in Spoke
+        // C's and its bracket; Mercury's is fixed, riveted to Spoke A, and its gears' pipe turns on
+        // it [F2021-SI §5.4, §6.2.8]. The idlers' and pin gears' arbors turn in the Strap and the
+        // D-plate (`FrontGearLayout.arbors`).
+        func firstDriven(on arbor: String) -> String {
+            FrontGearing.gears.map(\.spec.label).first { FrontGearLayout.arbor(of: $0) == arbor && frontDrivers[$0] != nil }!
         }
+        for arbor in FrontGearLayout.arbors {
+            let name = Connections.arbor(arbor.name)
+            switch arbor.name {
+            case "mercury": part(name, .frontGearing, .turnsWith("b1"), "b1")
+            case "nodes": part(name, .frontGearing, .turnsWith(firstDriven(on: arbor.name)), "b1")
+            case "venus": part(name, .frontGearing, .turnsWith(firstDriven(on: arbor.name)), "venus bracket")
+            default:
+                part(name, .frontGearing, .turnsWith(firstDriven(on: arbor.name)), ["venus 26", "r1"].contains(arbor.name) ? "D-plate" : "Strap")
+            }
+        }
+        part("mercury pipe", .frontGearing, .turnsWith(firstDriven(on: "mercury")), Connections.arbor("mercury"))
         // Mercury's and Venus's pin-and-slot: a disk riveted to the pin gear carries the pin; the
         // follower tracks it and turns the planet's tube (`FrontGearLayout.follower`).
         for planet in [Planet.Name.mercury, .venus] {

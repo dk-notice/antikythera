@@ -131,6 +131,26 @@ import Renderer
         #expect(unheld.isSuperset(of: ["e4", "k2 axle"]))
     }
 
+    /// The fixings on b1's spokes as the 2021 model has them [F2021-SI §5.4, §6.2.8]: Venus's
+    /// long arbor held by its bracket on Spoke C's flat; Mercury's arbor fixed to b1, its 72 and 89
+    /// turning together on a pipe round it; the spokes riveted to the central disk.
+    @Test func spokeFixingsHoldWhatThe2021ModelSays() {
+        let table = Dictionary(uniqueKeysWithValues: Connections.all().map { ($0.part, $0) })
+        func holders(_ part: String) -> [String] {
+            var chain: [String] = [], next = table[part]?.heldBy
+            while let p = next { chain.append(p); next = table[p]?.heldBy }
+            return chain
+        }
+        #expect(holders("venus arbor") == ["venus bracket", "Spoke C flat", "b1"] + holders("b1"))
+        #expect(table["mercury arbor"]?.drive == .turnsWith("b1"))
+        #expect(table["mercury pipe"]?.heldBy == "mercury arbor")
+        #expect(table["mercury 72"]?.heldBy == "mercury pipe" && table["mercury 89"]?.heldBy == "mercury pipe")
+        #expect(table["mercury 89"]?.drive == .turnsWith("mercury pipe"))
+        #expect(table["mercury pipe"]?.drive == .turnsWith("mercury 72"))
+        #expect(holders("spoke rivet").prefix(2) == ["central disk", "b1"])
+        #expect(Connections.all().allSatisfy { $0.gaps.allSatisfy { $0.step != 16 } })
+    }
+
     /// `--connections` prints a line for each part drawn with the options given, its driver and
     /// holder, the gaps with their steps, and marks what hiding hypothetical parts leaves unheld.
     @Test func printsEveryDrawnPartAndItsGaps() throws {
@@ -147,7 +167,8 @@ import Renderer
         #expect(lines.contains { $0.hasPrefix("Not drawn with these options:") && $0.contains("Dragon Hand") })
         #expect(lines.contains { $0.hasPrefix("e4  ") && $0.hasSuffix("held only by a hypothetical part") })
         #expect(lines.contains { $0.hasPrefix("  step 22:") && $0.contains("shaft b") })
-        #expect(lines.contains { $0.hasPrefix("  step 16:") && $0.contains("venus arbor") })
+        #expect(lines.contains { $0.hasPrefix("  step 23:") && $0.contains("crank axle") })
+        #expect(!lines.contains { $0.hasPrefix("  step 16:") }, "step 16's gaps are filled")
         // A gap the owner decided to leave comes last, unplanned: the lunar-day pointer's train.
         let lunar = try LaunchOptions.parse(["--connections", "--calendar-ring", "354"]).get().reconstruction(at: Epoch.moment)
         let lunarLines = ConnectionAudit.text(options: lunar, drawn: ConnectionAudit.drawn(by: scene, options: lunar))

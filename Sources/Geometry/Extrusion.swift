@@ -10,27 +10,52 @@ public enum Extrusion {
     static let creaseAngle = 30.0 * Double.pi / 180
 
     public static func mesh(of outline: Outline, thickness: Double) -> Mesh {
+        mesh(of: outline, thickness: thickness, pockets: [])
+    }
+
+    /// A pocket: a recess sunk `depth` into the top face, not through, its outline a clockwise
+    /// loop (as a hole runs) inside the material. b1's depressed flat on Spoke A (step 16b).
+    public struct Pocket: Sendable {
+        public let loop: [SIMD2<Double>]
+        public let depth: Double
+
+        public init(loop: [SIMD2<Double>], depth: Double) {
+            self.loop = loop
+            self.depth = depth
+        }
+    }
+
+    /// As above, with pockets cut into the top face: the top face has each pocket as a hole, a wall
+    /// runs down round it to its floor, and the floor faces forwards. The bottom face is whole. So
+    /// the solid stays closed.
+    public static func mesh(of outline: Outline, thickness: Double, pockets: [Pocket]) -> Mesh {
         var mesh = Mesh()
         let halfThickness = Float(thickness / 2)
-        let (points, triangles) = Triangulation.triangulate(outline)
-
-        // Top and bottom: one vertex per outline point on each face, flat normals.
-        let top = points.map { mesh.addVertex(SIMD3(Float($0.x), Float($0.y), halfThickness), normal: [0, 0, 1]) }
-        let bottom = points.map { mesh.addVertex(SIMD3(Float($0.x), Float($0.y), -halfThickness), normal: [0, 0, -1]) }
-        for t in triangles {
-            mesh.addTriangle(top[t.x], top[t.y], top[t.z])
-            mesh.addTriangle(bottom[t.x], bottom[t.z], bottom[t.y])
+        func face(_ outline: Outline, z: Float, up: Bool) {
+            let (points, triangles) = Triangulation.triangulate(outline)
+            let v = points.map { mesh.addVertex(SIMD3(Float($0.x), Float($0.y), z), normal: [0, 0, up ? 1 : -1]) }
+            for t in triangles {
+                if up { mesh.addTriangle(v[t.x], v[t.y], v[t.z]) } else { mesh.addTriangle(v[t.x], v[t.z], v[t.y]) }
+            }
         }
+        // Top and bottom: one vertex per outline point on each face, flat normals.
+        face(Outline(outer: outline.outer, holes: outline.holes + pockets.map(\.loop)), z: halfThickness, up: true)
+        face(outline, z: -halfThickness, up: false)
 
         for loop in [outline.outer] + outline.holes {
-            addSideWall(of: loop, halfThickness: halfThickness, to: &mesh)
+            addSideWall(of: loop, from: -halfThickness, to: halfThickness, to: &mesh)
+        }
+        for pocket in pockets {
+            let floor = halfThickness - Float(pocket.depth)
+            addSideWall(of: pocket.loop, from: floor, to: halfThickness, to: &mesh)
+            face(Outline(outer: pocket.loop.reversed()), z: floor, up: true)
         }
         return mesh
     }
 
     /// Material is on the left of every loop (`Outline`), so each edge's outward normal points to
     /// its right.
-    private static func addSideWall(of loop: [SIMD2<Double>], halfThickness: Float, to mesh: inout Mesh) {
+    private static func addSideWall(of loop: [SIMD2<Double>], from zBottom: Float, to zTop: Float, to mesh: inout Mesh) {
         let n = loop.count
         let edgeNormals = (0..<n).map { i -> SIMD2<Double> in
             let d = simd_normalize(loop[(i + 1) % n] - loop[i])
@@ -48,10 +73,10 @@ public enum Extrusion {
             let (a, b) = (loop[i], loop[j])
             let (na, nb) = (cornerNormal(at: i, for: i), cornerNormal(at: j, for: i))
             let normalA = SIMD3(Float(na.x), Float(na.y), 0), normalB = SIMD3(Float(nb.x), Float(nb.y), 0)
-            let aBottom = mesh.addVertex(SIMD3(Float(a.x), Float(a.y), -halfThickness), normal: normalA)
-            let bBottom = mesh.addVertex(SIMD3(Float(b.x), Float(b.y), -halfThickness), normal: normalB)
-            let bTop = mesh.addVertex(SIMD3(Float(b.x), Float(b.y), halfThickness), normal: normalB)
-            let aTop = mesh.addVertex(SIMD3(Float(a.x), Float(a.y), halfThickness), normal: normalA)
+            let aBottom = mesh.addVertex(SIMD3(Float(a.x), Float(a.y), zBottom), normal: normalA)
+            let bBottom = mesh.addVertex(SIMD3(Float(b.x), Float(b.y), zBottom), normal: normalB)
+            let bTop = mesh.addVertex(SIMD3(Float(b.x), Float(b.y), zTop), normal: normalB)
+            let aTop = mesh.addVertex(SIMD3(Float(a.x), Float(a.y), zTop), normal: normalA)
             mesh.addTriangle(aBottom, bBottom, bTop)
             mesh.addTriangle(aBottom, bTop, aTop)
         }

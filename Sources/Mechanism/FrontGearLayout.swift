@@ -21,9 +21,9 @@ public enum FrontGearLayout {
     }
 
     static let center = PlanePoint(x: 0, y: 0)
-    /// Mercury's 72 + 89 on a fixed arbor at the middle of Spoke A's flat, 31.6 mm out [F2021-SI
-    /// Fig. S12a, p.37].
-    static let mercuryArbor = center.moved(31.6, clockwiseFromTwelve: spokeDirection(0))  // [F2021-SI Fig. S12a]
+    /// Mercury's 72 + 89, joined by a pipe that turns on a fixed arbor standing in the middle of
+    /// Spoke A's depressed flat, 31.6 mm out [F2021-SI Fig. S12a, p.37, §6.2.8].
+    static let mercuryArbor = center.moved(flat(onSpoke: 0).radius, clockwiseFromTwelve: spokeDirection(0))  // [F2021-SI Fig. S12a]
     /// The nodes' 62 + 64 in Spoke B's bearing, 27.0 mm out [F2021-SI Fig. S12b, p.25].
     static let nodesArbor = center.moved(GearSpec.b1.bearings[0].radius, clockwiseFromTwelve: spokeDirection(1))
     /// Venus's 44 + 34 in Spoke C's bearing, 25.6 mm out [F2021-SI Fig. S12c, p.36].
@@ -37,6 +37,11 @@ public enum FrontGearLayout {
                                             mercuryPinGear, distance("mercury 40", "mercury 20"))
     static let venusIdler = towardsCenter("venus 26", venusArbor, distance("venus 34", "venus 26"),
                                           venusPinGear, distance("venus 26", "r1"))
+    /// b1's measured flat on spoke `index` (`GearSpec.b1.flats`).
+    public static func flat(onSpoke index: Int) -> GearSpec.SpokeFlat {
+        GearSpec.b1.flats.first { $0.spoke == index }!
+    }
+
     /// The mean Sun's bar is pinned to the pierced block on Spoke D, 31.8 mm out [F2021-SI Fig. S12d, §6.2.6].
     public static let meanSunBlock = center.moved(31.8, clockwiseFromTwelve: spokeDirection(3))  // [F2021-SI Fig. S12d]
     /// The block: 5.0 mm high, 5.5 mm long at its base, 3.4 mm deep [F2021-SI Fig. S12d]; its
@@ -151,19 +156,28 @@ public enum FrontGearLayout {
     }
 
     public static let arborRadius = 0.6  // chosen: not published (step 7c)
+    /// Mercury's pipe, joining 72 and 89 round the fixed arbor (step 16b).
+    public static let pipeRadius = arborRadius + 0.5  // chosen: not published (step 16b)
 
     static func top(_ layer: Layer) -> Double { middle(of: layer) + layer.thickness / 2 }
     static func bottom(_ layer: Layer) -> Double { middle(of: layer) - layer.thickness / 2 }
 
+    /// Mercury's arbor is fixed: riveted through the floor of Spoke A's depressed flat, its end
+    /// peened flush with b1's back (chosen), it carries the pipe 72 + 89 turn on [F2021-SI §6.2.8].
+    /// Venus's long arbor reaches up into its bracket's arm (`venusBracket`).
     public static let arbors: [Arbor] = [
-        Arbor(name: "mercury", position: mercuryArbor, span: b1Front...top(.mercuryGears)),
+        Arbor(name: "mercury", position: mercuryArbor, span: -b1Front...top(.mercuryGears)),
         Arbor(name: "nodes", position: nodesArbor, span: b1Front...top(.nodesOutput)),
-        Arbor(name: "venus", position: venusArbor, span: b1Front...top(.venusGears)),
+        Arbor(name: "venus", position: venusArbor, span: b1Front...top(.dPlate)),
         Arbor(name: "mercury 40", position: mercuryIdler, span: bottom(.mercuryGears)...strapBack),
         Arbor(name: "mercury 20", position: mercuryPinGear, span: bottom(.mercuryDisk)...strapBack),
         Arbor(name: "venus 26", position: venusIdler, span: bottom(.venusGears)...top(.dPlate)),
         Arbor(name: "r1", position: venusPinGear, span: bottom(.venusDisk)...top(.dPlate)),
     ]
+
+    /// Mercury's pipe: from the bottom of 72 to the top of 89, on Mercury's arbor.
+    public static let mercuryPipe = Arbor(name: "mercury pipe", position: mercuryArbor,
+                                          span: bottom(.fixedGears)...top(.mercuryGears))
 
     /// The arbor a gear turns on or with.
     public static func arbor(of gear: String) -> String? {
@@ -174,6 +188,49 @@ public enum FrontGearLayout {
         case "mercury 40", "mercury 20", "venus 26", "r1": gear
         default: nil
         }
+    }
+
+    // MARK: The fixings on b1's spokes
+
+    /// The bracket that holds the top of Venus's long arbor [F2021-SI §5.4]: riveted to Spoke C's
+    /// raised flat, which "exactly matches" it [F2021-SI Fig. S12c], a post up from the flat's
+    /// middle and an arm back along the spoke over 34 to the arbor, at the D-plate's depth (the
+    /// D-plate lies along the Strap, clear of Spoke C). No paper gives its shape: the post and
+    /// arm are chosen (step 16b).
+    public struct Bracket: Sendable, Equatable {
+        /// The post's middle on b1 unturned, and its side (a square).
+        public let post: PlanePoint
+        public let postSide: Double
+        /// The post's span front to back: from the flat's top to the arm's bottom.
+        public let postSpan: ClosedRange<Double>
+        /// The arm along Spoke C, from its inner end round the arbor to its outer end over the
+        /// post, distances from the center; its width; its span front to back.
+        public let arm: ClosedRange<Double>
+        public let armWidth: Double
+        public let armSpan: ClosedRange<Double>
+    }
+
+    public static let venusBracket: Bracket = {
+        let spokeC = flat(onSpoke: 2)
+        let side = 3.0  // chosen: not published (step 16b)
+        let armSpan = bottom(.dPlate)...top(.dPlate)
+        return Bracket(post: center.moved(spokeC.radius, clockwiseFromTwelve: spokeDirection(2)), postSide: side,
+                       postSpan: (b1Front + spokeC.height)...armSpan.lowerBound,
+                       arm: (GearSpec.b1.bearings[1].radius - side / 2)...(spokeC.radius + side / 2), armWidth: side,
+                       armSpan: armSpan)  // chosen (step 16b)
+    }()
+
+    /// The central disk that joins b1's spokes, and the rivet holding each spoke to it, together
+    /// 1.2 mm proud of b1's front [F2021-SI §6.2.2, Fig. S12]. Its size and the rivets' are not
+    /// published: a disk about as wide as Fig. S12's CT shows it, with a hole round the fixed
+    /// tube, and one rivet on each spoke's center line (chosen, step 16b).
+    public static let centralDiskRadius = 12.0  // chosen: not published (step 16b)
+    public static let centralDiskThickness = 0.8  // chosen: the rivet heads take the rest of the 1.2 mm (step 16b)
+    public static let centralDiskHole = tubeRadius(.fixed) + 0.3  // chosen (step 16b)
+    public static let spokeRivetRadius = 0.9  // chosen (step 16b)
+    /// Each spoke's rivet, through the disk into the spoke, its head standing to `stackBottom`.
+    public static let spokeRivets: [PlanePoint] = (0..<GearSpec.b1.spokes).map {
+        center.moved(centralDiskRadius - 1.5, clockwiseFromTwelve: spokeDirection($0))  // chosen (step 16b)
     }
 
     // MARK: Pins, disks and followers

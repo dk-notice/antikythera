@@ -13,8 +13,23 @@ public enum GearShape {
     /// The longest step along a circular edge (a rim's inside, a hub).
     static let maxArcStep = 2.0 * Double.pi / 180
 
+    /// A spoked gear's sunk flats (b1's on Spoke A) are cut into its front face as pockets.
     public static func mesh(for gear: GearSpec, spokes: SpokeLayout?) -> Mesh {
-        Extrusion.mesh(of: outline(for: gear, spokes: spokes), thickness: gear.thickness)
+        let pockets = spokes == nil ? [] : gear.flats.filter { $0.height < 0 }.map {
+            Extrusion.Pocket(loop: flatOutline($0, gear), depth: -$0.height)
+        }
+        return Extrusion.mesh(of: outline(for: gear, spokes: spokes), thickness: gear.thickness, pockets: pockets)
+    }
+
+    /// A spoke flat's rectangle on the gear unturned, clockwise (as a hole runs).
+    public static func flatOutline(_ flat: GearSpec.SpokeFlat, _ gear: GearSpec) -> [SIMD2<Double>] {
+        let angle = spokeAngle(flat.spoke, count: gear.spokes, firstSpoke: gear.firstSpoke)
+        let along = SIMD2(cos(angle), sin(angle)), across = SIMD2(-sin(angle), cos(angle))
+        let middle = flat.radius * along
+        let (l, w) = (flat.length / 2, flat.width / 2)
+        // Counterclockwise in (along, across), then reversed.
+        let corners = [(-l, -w), (l, -w), (l, w), (-l, w)].map { middle + $0.0 * along + $0.1 * across }
+        return corners.reversed()
     }
 
     /// A solid gear with a straight radial slot cut through it, along +y (tooth 0's direction,
