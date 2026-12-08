@@ -26,7 +26,7 @@ Draws the front dial as the 2021 model has it, moving with the date:
 ![The front dial at the epoch](front-dial.png)
 
 *205 BC May 12, 13:21 UT, the epoch: full moon. The Moon pointer stands in Skorpios with the
-sphere's silver half to the front, opposite the golden sphere at Tauros 47°. The Date pointer's
+sphere's silver half to the front, opposite the golden sphere at 47° (Tauros 17°). The Date pointer's
 tip, just past the Sun's, is on Pharmouthi 2. The planets' stones: Mercury's turquoise beyond
 the golden sphere, Venus, Mars, Jupiter and Saturn bunched past the Sun; their small opposition
 stones on the far side. The pale disc filling the middle is Mercury's, the frontmost ring; the
@@ -60,7 +60,7 @@ works it out, placed on the dial through the zodiac's place (`FrontLayout.direct
 | True Sun's ring, pointer and golden sphere | `Sun.longitude` |
 | Moon pointer | `Moon.longitude` |
 | Phase sphere, about the Moon pointer | `Moon.phase`: dark half to the front at 0 (new), silver at 180 (full) |
-| Calendar ring | `CalendarRing.start` day marks, 365 to the turn |
+| Calendar ring | `CalendarRing.start` day marks, 365 to the turn (354 ring: `LunarRing.start`, and the lunar-day pointer `LunarRing.pointer`) |
 | Planet rings and stones, Dragon Hand | `Planet`, `DragonHand` ([planets.md](planets.md)) |
 
 The phase sphere turns about the pointer's own line. As the Moon waxes, its silver half comes
@@ -112,7 +112,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   Moon pointer, clears its hub by a gap, so without them the stack is unchanged.
 - **Colors:** the hypothetical pointers that lie over the pale rings (the Sun's, the lunar-day
   pointer, the Dragon Hand) are a darker gray (`darkPaleBronze`), as the back pointers are dark
-  bronze against bronze; the window's label reads "Pale and gray parts: hypothetical".
+  bronze against bronze; the window's label says the pale and gray parts are hypothetical or inferred.
 - **The center:** the nested output tubes, out to the Date tube's 8.8 mm [F2021-SI p.19], each
   ending in its ring's disc ([circular-plate.md](circular-plate.md)), and the Moon's central arbor comes through them; the mean Sun's
   tube runs on to b0 under the Moon pointer, which turns the crown gear q1 set in the pointer, and

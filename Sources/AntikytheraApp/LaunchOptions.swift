@@ -340,7 +340,7 @@ struct LaunchOptions: Equatable {
             return .failure(CommandError("--layout picks its face with --face, not --view"))
         }
         if (readout || glyphs || layout != nil) && arguments.contains("--plates") {
-            return .failure(CommandError("--plates is for the window and --render"))
+            return .failure(CommandError("--plates is for the window, --render and --video"))
         }
         if readout || glyphs || layout != nil, let option = ["--evidence", "--hypothetical"].first(where: arguments.contains) {
             return .failure(CommandError("\(option) is for the window, --render and --video"))

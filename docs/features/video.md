@@ -32,7 +32,7 @@ Options: `--from` and `--to` (both needed, the command-line date form), `--durat
 (1920x1080; even for every format but PNG), `--view front|back|side` (front), `--orbit <turns>` (0;
 `1/2`, `-1` too), `--caption on|off` (on), and every setting `--render` takes (`--plates`,
 `--pointer-reset`, `--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration`,
-`--dragon-hand`, `--anchor`). It prints its progress every tenth of the way. A manual pointer
+`--dragon-hand`, `--anchor`, `--evidence`, `--hypothetical`). It prints its progress every tenth of the way. A manual pointer
 reset or leap step counts as set right at `--from`. A failed movie exits 1.
 
 Refused, with the reason, before any frame is drawn: equal start and end dates; a date before

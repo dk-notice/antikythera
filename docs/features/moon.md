@@ -101,15 +101,16 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   - `moonDriftsBehindByItsPeriodRelation`: 254 turns in 19 years against the real mean motion
     [M1998 ch.47], −0.047° a year, within 0.003°. Fitted: −0.046°.
   - `moonMissesEvectionVariationAndTheAnnualEquation`: the terms the pin-and-slot leaves out at
-    full size [M1998 ch.47]: evection 1.274° (fitted 1.243°), variation 0.658° (fitted 0.658°),
-    the annual equation 0.186° (fitted 0.194°).
+    full size [M1998 ch.47], with the signs angles from apogee give: evection +1.274° (fitted
+    1.243°), variation −0.658° (fitted −0.658°), the annual equation −0.186° (fitted −0.194°).
   - `moonsSecondHarmonicIsThePinAndSlots`: the pin-and-slot's second harmonic, 0.376°, against the
     real 0.214°, within 0.03°. Fitted: 0.178°, against 0.162° expected.
   - `moonsAnomalyIsNearlyInStep`: the anomaly's first harmonic left in the residual is between 0.25°
     (just under the difference in size, 0.28°) and 1.65°, what a phase up to 15° off would leave. Fitted: 1.18°.
   - `moonIsWrongOnlyInThoseWays`: with those parts taken out, under 0.3° rms remains; the residual
     as a whole stays under the sum of the parts: the expected drift and terms, the anomaly's and the
-    leftover's bounds, and a 0.2° start (7.9°, none of it taken from the fit). Largest seen: 4.79°.
+    leftover's bounds, and a 0.2° start (7.9°, none of it taken from the fit), and more than 2° somewhere (the model
+    is no ephemeris). Largest seen: 4.79°.
   - Planting evection in the model (making it more accurate) failed
     `moonMissesEvectionVariationAndTheAnnualEquation` (one-off, step 6a).
 - `ReadoutTests`: the moon lines at the epoch.

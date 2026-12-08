@@ -76,7 +76,7 @@ one for the front's ring display. All are shown unless the list says otherwise.
   plate's back is 58.9 mm, inside the case's "something more than 80 mm from front to back"
   [IAM2016 §1.1].
 - **Spokes** (`SpokeLayout.back`, all chosen: no paper counts the back gears' spokes): four
-  spokes for a gear whose root circle is 12 mm or more, so the gearing behind shows through;
+  spokes for a gear whose root radius is 12 mm or more, so the gearing behind shows through;
   smaller gears are solid discs. Rim, spoke width and hub scale with the gear. e4 shares its
   layer with e5 on the same axis, so it is a toothed ring with a 4 mm rim, held to e3 by four
   posts (step 8e), leaving room inside it for k1 and k2 (step 4b).
@@ -98,7 +98,7 @@ one for the front's ring display. All are shown unless the list says otherwise.
 - `Sources/Geometry/GearShape.swift` (`SpokeLayout.back`, rings, k2's slot), `PlateShape.swift`,
   `ShaftShape.swift`
 - `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift`; `Viewer.swift`,
-  `ControlCommand.swift`, `LaunchOptions.swift`, `AntikytheraApp.swift` (View → Plates, the label)
+  `ControlCommand.swift`, `LaunchOptions.swift`, `AntikytheraApp.swift` (View → Plates, the label), `EvidenceView.swift` (the label's text)
 - `Sources/Renderer/Material.swift` (`paleBronze`)
 
 ## How it was checked
@@ -181,7 +181,7 @@ one for the front's ring display. All are shown unless the list says otherwise.
 - Layers spaced 0.4 mm, each as thick as its thickest gear; the plates 2.0 mm (step 4a).
 - n1's tips cut back to clear m2's shallow roots rather than moving n or m, whose places are
   measured (step 4a).
-- Four spokes for a root circle of 12 mm or more, solid below; e4 a ring (step 4a).
+- Four spokes for a root radius of 12 mm or more, solid below; e4 a ring (step 4a).
 - Hypothetical gears in pale bronze, with a line in the window's label saying what it means
   (step 4a); since step 5b the label says "Pale parts", as the Callippic dial is pale too, and since step 7b "Pale and gray parts", for the front's gray hypothetical pointers.
 - The named views 400 mm from b1, to fit the gearing (step 4a).

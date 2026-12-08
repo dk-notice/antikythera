@@ -71,7 +71,8 @@ Everything it does can also be done without the window, or sent to a running win
 | Settings (⌃⌘I, View → Show Settings) | show or hide the Settings panel | none: `--settings` at launch |
 | View → Hide Control Bar (⌥⌘B) | hide or show the bar itself; the date label stays at the bottom left, the menus and keys still work, and the bar comes back at the next launch | none: `--no-bar` at launch |
 
-The keys work whatever was clicked last, except while the date field is being typed in. A day
+The keys work whatever was clicked last, except while a text field (the date field, the Sun distance, the Export Video sheet's) is being
+typed in. A day
 step moves exactly one day; a month or year step keeps the day and time, a day the month lacks
 becoming its last (31 January + 1 month is 28 or 29 February, `CalendarDate.adding(months:)`).
 The date field shows the moment in historians' form, `205 BC May 12 13:21:00`, and reads that or
@@ -228,7 +229,7 @@ positive pitch puts the camera below b1, looking up.
   chosen by eye. Hypothetical parts are `Material.paleBronze`, sRGB (0.70, 0.66, 0.60), roughness
   0.45, also chosen by eye; hypothetical front pointers over the pale rings are
   `Material.darkPaleBronze`, a gray of sRGB (0.36, 0.34, 0.31), roughness 0.4; the date label's
-  third line says what the pale and gray parts are.
+  last line says what the pale and gray parts are.
 - **Control channel** (`ControlChannel`): a Unix-domain socket at `/tmp/antikythera-<user id>.sock`
   (or the path after `--control`). One connection per command: a line in, a reply out. A
   connection that sends nothing for 5 s is dropped; a client that hangs up early can't stop the
@@ -335,7 +336,8 @@ positive pitch puts the camera below b1, looking up.
   at launch (`--settings`, `--no-bar`) and in the window; `capture` shows neither.
 - With the manual pointer reset saved, `--last-reset <date>` on its own is refused: the command
   line is checked alone first, so it still needs `--pointer-reset manual` (`--last-leap-step` the
-  same).
+  same, and `--sun-distance` with Carman & Di Cocco saved still needs `--moon-phase
+  carman-di-cocco`).
 - `--date` takes only the command-line form (`-204-05-12T13:21`): given at launch through `open
   … --args`, `205 BC May 12 13:21` stopped the window opening (one-off, step 8a).
 - The date field reads the historians' form with the year first or last: `5 May 12` is read as

@@ -172,8 +172,8 @@ date.
 - **Glyphs.** The eclipse glyphs are engraved for the Saros cycles after 205 BC. Re-anchored, the
   Saros pointer stands on the right month, but a glyph doesn't say whether that month really has
   an eclipse.
-- **The phase sphere's gears.** b0 and q1 are drawn as the faithful gearing turns them, although
-  the sphere shows the re-anchored phase.
+- **The phase sphere's gears.** b0 turns as the faithful gearing does, while q1 and the sphere show
+  the re-anchored phase, so the two aren't re-meshed against each other.
 - **The eccentre.** The true Sun's eccentre keeps Hipparchos' apogee at 65.5°, a built-in error
   that grows as the real apogee moves (103° today).
 
