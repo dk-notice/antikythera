@@ -1,0 +1,196 @@
+import AVFoundation
+import CoreGraphics
+import Foundation
+import ImageIO
+import Testing
+@testable import AntikytheraApp
+import Mechanism
+import Renderer
+
+/// Movies (step 9a): their frames' moments and cameras, the files `--video` and the `video`
+/// command write, and that a frame is the picture `--render` draws at the same moment.
+@MainActor @Suite(.serialized) struct MovieTests {
+    static let epoch = CalendarDate("-204-05-12T13:21")!.moment
+    static let yearLater = CalendarDate("-203-05-12T13:21")!.moment
+    static let folder = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("antikythera-movie-tests-\(getpid())")
+
+    static func movie(_ name: String, format: Movie.Format = .h264, frames: Int = 6) -> Movie {
+        Movie(path: folder.appendingPathComponent(name).path, from: epoch, to: yearLater,
+              duration: Fraction(Int128(frames), 30), width: 320, height: 200, format: format, caption: false)
+    }
+
+    static func write(_ movie: Movie) async throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let renderer = try FrameRenderer()
+        try await movie.write(scene: try MechanismScene(renderer: renderer), renderer: renderer,
+                              plates: Plate.shownByDefault, options: .standard)
+    }
+
+    /// The frame `--render` draws for a movie's frame: its moment, its camera.
+    static func rendered(_ movie: Movie, frame index: Int) throws -> OffscreenImage {
+        let renderer = try FrameRenderer()
+        let scene = try MechanismScene(renderer: renderer)
+        return try renderer.renderOffscreen(scene.scene(at: movie.moment(ofFrame: index), camera: movie.camera(ofFrame: index).camera),
+                                            width: movie.width, height: movie.height)
+    }
+
+    static func bgra(_ image: CGImage) -> [UInt8] {
+        var bytes = [UInt8](repeating: 0, count: image.width * image.height * 4)
+        bytes.withUnsafeMutableBytes { buffer in
+            let context = CGContext(data: buffer.baseAddress, width: image.width, height: image.height, bitsPerComponent: 8,
+                                    bytesPerRow: image.width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                    bitmapInfo: CGBitmapInfo.byteOrder32Little.rawValue | CGImageAlphaInfo.premultipliedFirst.rawValue)!
+            context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+        }
+        return bytes
+    }
+
+    /// The first frame shows the start date and the last the end date exactly; between, each
+    /// frame is its share of the range, worked out from the start, not added up.
+    @Test func framesRunExactlyFromTheStartToTheEndDate() {
+        let movie = Self.movie("dates.mp4", frames: 300)
+        #expect(movie.frameCount == 300)
+        #expect(movie.moment(ofFrame: 0) == Self.epoch)
+        #expect(movie.moment(ofFrame: 299) == Self.yearLater)
+        let span = Self.yearLater.julianDay - Self.epoch.julianDay
+        #expect(movie.moment(ofFrame: 123) == Self.epoch.adding(days: span * Fraction(123, 299)))
+        // Across 2,600 years, too: the last frame lands on the end date to the exact fraction.
+        let long = Movie(path: "/x.mp4", from: CalendarDate("-499-01-01")!.moment,
+                         to: CalendarDate("2100-12-31T23:59")!.moment, duration: Fraction(60))
+        #expect(long.moment(ofFrame: long.frameCount - 1) == CalendarDate("2100-12-31T23:59")!.moment)
+    }
+
+    /// Seconds times frames a second, rounded to whole frames.
+    @Test func frameCountIsTheDurationTimesTheRateRounded() {
+        var movie = Self.movie("count.mp4")
+        movie.duration = Fraction(101, 100)  // 30.3 frames
+        #expect(movie.frameCount == 30)
+        movie.duration = Fraction(1, 60)  // half a frame rounds up
+        #expect(movie.frameCount == 1)
+        #expect(movie.problem != nil)
+    }
+
+    /// One whole turn: half way through, the camera looks from the opposite side; the turn
+    /// doesn't repeat the first frame at the end.
+    @Test func orbitTurnsTheCameraEvenlyRoundTheMechanism() throws {
+        var movie = Self.movie("orbit.mp4", frames: 60)
+        movie.orbit = Fraction(1)
+        #expect(movie.camera(ofFrame: 0) == movie.camera)
+        #expect(abs(abs(movie.camera(ofFrame: 30).yaw - movie.camera.yaw) - .pi) < 1e-9)
+        #expect(abs(movie.camera(ofFrame: 59).yaw - movie.camera.yaw) > 0.05)
+        movie.orbit = Fraction(0)
+        #expect(movie.camera(ofFrame: 30) == movie.camera)
+    }
+
+    /// Each movie format reads back with every frame, at the size and frame rate asked for, in
+    /// the codec asked for.
+    @Test(arguments: [(Movie.Format.h264, "avc1"), (.hevc, "hvc1"), (.prores, "apcn")])
+    func movieHasItsFramesSizeAndCodec(_ format: Movie.Format, _ codec: String) async throws {
+        let movie = Self.movie("codec-\(format.rawValue).\(format == .prores ? "mov" : "mp4")", format: format)
+        try await Self.write(movie)
+        let asset = AVURLAsset(url: URL(fileURLWithPath: movie.path))
+        let track = try #require(try await asset.loadTracks(withMediaType: .video).first)
+        let size = try await track.load(.naturalSize)
+        #expect(size == CGSize(width: 320, height: 200))
+        let description = try #require(try await track.load(.formatDescriptions).first)
+        let fourCC = CMFormatDescriptionGetMediaSubType(description)
+        #expect(String(bytes: withUnsafeBytes(of: fourCC.bigEndian) { Array($0) }, encoding: .ascii) == codec)
+        #expect(try await asset.load(.duration) == CMTime(value: 6, timescale: 30))
+        try await MovieWriter.check(URL(fileURLWithPath: movie.path), frames: 6)
+    }
+
+    /// A PNG frame is exactly `--render`'s picture at that frame's moment and camera.
+    @Test func pngFrameIsExactlyTheRenderedFrame() async throws {
+        var movie = Self.movie("frames", format: .png, frames: 4)
+        movie.orbit = Fraction(1, 2)
+        try await Self.write(movie)
+        let url = URL(fileURLWithPath: movie.path).appendingPathComponent(MovieWriter.pngName(2))
+        let png = try #require(ReferenceImageTests.readBGRA(url, width: 320, height: 200))
+        #expect(png == (try Self.rendered(movie, frame: 2)).bgraBytes)
+        let names = try FileManager.default.contentsOfDirectory(atPath: movie.path).sorted()
+        #expect(names == (0..<4).map(MovieWriter.pngName))
+    }
+
+    /// An H.264 frame decodes to `--render`'s picture within the encoder's loss, on average a
+    /// couple of levels out of 255 (Foldscape measured about 1.7 at this quality). A movie tagged
+    /// with the wrong color curve is off by far more in the mid-tones, and so is a frame a quarter
+    /// year away, so the check tells both apart.
+    @Test func h264FrameMatchesTheRenderedFrame() async throws {
+        let movie = Self.movie("match.mp4", frames: 6)
+        try await Self.write(movie)
+        let generator = AVAssetImageGenerator(asset: AVURLAsset(url: URL(fileURLWithPath: movie.path)))
+        generator.requestedTimeToleranceBefore = .zero
+        generator.requestedTimeToleranceAfter = .zero
+        let decoded = Self.bgra(try await generator.image(at: CMTime(value: 3, timescale: 30)).image)
+        let error = Self.meanError(decoded, try Self.rendered(movie, frame: 3).bgraBytes)
+        let otherFrame = Self.meanError(decoded, try Self.rendered(movie, frame: 1).bgraBytes)
+        #expect(error < 3, "\(error)")
+        #expect(otherFrame > error * 2, "\(otherFrame) vs \(error)")
+    }
+
+    /// The mean difference per color channel, out of 255.
+    static func meanError(_ a: [UInt8], _ b: [UInt8]) -> Double {
+        var total = 0
+        for i in 0..<a.count where i % 4 != 3 { total += abs(Int(a[i]) - Int(b[i])) }
+        return Double(total) / Double(a.count / 4 * 3)
+    }
+
+    /// The caption changes the bottom left corner and nothing above it.
+    @Test func captionIsDrawnInTheCornerOnly() throws {
+        let movie = Self.movie("caption.mp4")
+        let plain = try Self.rendered(movie, frame: 0)
+        let captioned = DateCaption.drawn(on: plain, at: movie.moment(ofFrame: 0))
+        let row = plain.width * 4
+        let topHalf = 0..<(plain.height / 2 * row)
+        #expect(Array(captioned.bgraBytes[topHalf]) == Array(plain.bgraBytes[topHalf]))
+        #expect(captioned.bgraBytes != plain.bgraBytes)
+        #expect(DateCaption.text(at: Self.epoch) == "-0204-05-12 13:21:00 UT · 205 BC")
+    }
+
+    /// A failed or cancelled movie leaves nothing: here a PNG folder this writer made.
+    @Test func cancelledMovieLeavesNothing() async throws {
+        let movie = Self.movie("cancelled", format: .png, frames: 300)
+        try FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
+        let renderer = try FrameRenderer()
+        let scene = try MechanismScene(renderer: renderer)
+        let task = Task {
+            try await movie.write(scene: scene, renderer: renderer, plates: Plate.shownByDefault, options: .standard) { done in
+                if done == 3 { withUnsafeCurrentTask { $0?.cancel() } }
+            }
+        }
+        await #expect(throws: CancellationError.self) { try await task.value }
+        #expect(!FileManager.default.fileExists(atPath: movie.path))
+    }
+
+    /// The `video` command reads dates as the date field does, words in any order.
+    @Test func videoCommandReadsItsWords() throws {
+        let command = try ControlCommand.parse("video /tmp/a.mov orbit 1 to 204 BC May 12 from 205 BC May 12 13:21 format prores view side").get()
+        guard case .video(let movie, let view) = command else { Issue.record("not a video"); return }
+        #expect(movie.from == Self.epoch && movie.to == CalendarDate("-203-05-12")!.moment)
+        #expect(movie.format == .prores && movie.orbit == Fraction(1) && view == .side)
+        for bad in ["video a.mp4 from -204-05-12 to -203-05-12",                 // not absolute
+                    "video /tmp/a.mp4 from -204-05-12",                          // no end
+                    "video /tmp/a.mp4 from -204-05-12 to -203-05-12 speed 2",    // unknown word
+                    "video /tmp/a.mp4 from -204-05-12 to -203-05-12 to -202-05-12"] {
+            #expect(throws: CommandError.self, "\(bad)") { try ControlCommand.parse(bad).get() }
+        }
+    }
+
+    /// From the window: the movie starts from the window's camera and settings, `video status`
+    /// follows it, and a second movie is refused while the first is written.
+    @Test func windowWritesAMovieFromItsCamera() async throws {
+        try FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
+        let renderer = try FrameRenderer()
+        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer), moment: Self.epoch, view: .front)
+        _ = try viewer.perform(.camera(OrbitCamera(yaw: 0.5, pitch: 0.2, distance: 300)))
+        let movie = Self.movie("window", format: .png, frames: 3)
+        _ = try viewer.perform(.video(movie, view: nil))
+        #expect(throws: CommandError.self) { try viewer.perform(.video(Self.movie("second.mp4"), view: nil)) }
+        await viewer.video?.task?.value
+        #expect(try viewer.perform(.videoStatus) == "finished \(movie.path)")
+        var asShown = movie
+        asShown.camera = viewer.camera
+        let url = URL(fileURLWithPath: movie.path).appendingPathComponent(MovieWriter.pngName(1))
+        #expect(ReferenceImageTests.readBGRA(url, width: 320, height: 200) == (try Self.rendered(asShown, frame: 1)).bgraBytes)
+    }
+}
