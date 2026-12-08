@@ -48,10 +48,10 @@ build output outside `build/`. There is no CI: [testing.md](testing.md#no-ci).
 
 - Swift Testing (`import Testing`, `@Test`, `#expect`), not XCTest.
 - Tests live in `Tests/<Module>Tests/`, one test target per module (`MechanismTests`,
-  `GeometryTests` and `AppTests`, which reaches the app with
+  `ModernSkyTests`, `GeometryTests` and `AppTests`, which reaches the app with
   `@testable import AntikytheraApp`; Renderer has none yet), plus `ArchitectureTests`. One `@Suite` per concept, named
-  after it (`SarosDialTests`).
-- Test functions are named as a sentence in lowerCamelCase: `sarosPointerReturnsAfter223Months`.
+  after it (`BackDialsTests`).
+- Test functions are named as a sentence in lowerCamelCase: `sarosClosesAfter223Months`.
 - Moments in tests are fixed dates written out (`-204-05-12`, Julian calendar), never "now".
 - Ratios are compared as exact fractions with `==`. Angles are compared with a tolerance; against
   the sky, the tolerance is the mechanism's own error band, two-sided, with its source tag

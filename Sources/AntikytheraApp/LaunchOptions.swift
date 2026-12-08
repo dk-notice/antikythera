@@ -21,11 +21,11 @@ import Mechanism
 ///         writes a flat drawing of one face (the back without --face), pointers at the date
 ///         (`LayoutDrawing`, `FrontLayoutDrawing`)
 ///
-/// `<reset>` is `--pointer-reset auto|manual` (the window, `--render` and `--readout`): how the spiral pointers
+/// `<reset>` is `--pointer-reset auto|manual` (the window, `--render`, `--video` and `--readout`): how the spiral pointers
 /// get back to the inner end of their slot. Manual counts as freshly reset at `--date`, unless
 /// `--last-reset <date>` names when it was last done.
 ///
-/// `<leap step>` is `--leap-step auto|manual` (the window, `--render` and `--readout`): how the calendar ring
+/// `<leap step>` is `--leap-step auto|manual` (the window, `--render`, `--video` and `--readout`): how the calendar ring
 /// gets its extra day every fourth year. Manual counts as set right at `--date`, unless
 /// `--last-leap-step <date>` names when it last was. `<moon phase>` is `--moon-phase
 /// differential|carman-di-cocco` (the window, `--render` and `--readout`), with `--sun-distance <n>`
@@ -298,11 +298,11 @@ struct LaunchOptions: Equatable {
             return .failure(CommandError("--plates is for the window and --render"))
         }
         if (glyphs || layout != nil) && arguments.contains("--pointer-reset") {
-            return .failure(CommandError("--pointer-reset is for the window, --render and --readout"))
+            return .failure(CommandError("--pointer-reset is for the window, --render, --video and --readout"))
         }
         if glyphs || layout != nil, let option = ["--leap-step", "--moon-phase", "--calendar-ring", "--planet-calibration",
                                                   "--dragon-hand", "--anchor"].first(where: arguments.contains) {
-            return .failure(CommandError("\(option) is for the window, --render and --readout"))
+            return .failure(CommandError("\(option) is for the window, --render, --video and --readout"))
         }
         if options.lastLeapStep != nil && !options.manualLeapStep {
             return .failure(CommandError("--last-leap-step needs --leap-step manual"))

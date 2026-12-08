@@ -77,8 +77,8 @@ has crossed that cell. Decimals are cut, not rounded, so a pointer just before a
   period 1 starts with Metonic year 1, as J2020 suggests. Hypothetical.
 - **Exeligmos dial**: three sectors, blank, 8 and 16, the hours to add to the Saros glyphs' times
   [F2008]; sector 1 (0 hours) for the Saros cycle that starts with FM1's month [CE2014].
-- **Starting readings** (`Epoch`): set at FM1 by the epoch check. Every arbor's own angle is taken
-  as 0 at the epoch; each gear is fixed on its arbor at its own angle so the teeth mesh
+- **Starting readings** (`Epoch`): set at FM1 by the epoch check. Every arbor's turns are counted
+  from 0 at the epoch (b1 itself stands at 16.53° then, [main-drive-wheel.md](main-drive-wheel.md)); each gear is fixed on its arbor at its own angle so the teeth mesh
   ([back-gearing-3d.md](back-gearing-3d.md)).
 
 ## The epoch check

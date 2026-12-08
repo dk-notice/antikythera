@@ -27,7 +27,7 @@ Everything it does can also be done without the window, or sent to a running win
   ([back-dials-3d.md](back-dials-3d.md), [front-dial.md](front-dial.md),
   [circular-plate.md](circular-plate.md));
 - `--pointer-reset auto|manual` (with `--last-reset <date>`) picks how the spiral pointers get
-  back to the inner end of their slot; View → Reset Spiral Pointers resets them
+  back to the inner end of their slot; View → Reset Spiral Pointers (⇧⌘R) resets them
   ([pointer-reset.md](pointer-reset.md));
 - `--leap-step auto|manual` (with `--last-leap-step <date>`) picks how the calendar ring gets its
   extra day every fourth year, or the 354 ring its month at each intercalation; View → Step

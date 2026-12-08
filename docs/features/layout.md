@@ -202,7 +202,7 @@ exactly, from the same fractions as the back gearing's mean Sun.
   §5]; on 22 February 193 BC the Metonic pointer is early in cell 143 and the Exeligmos pointer
   0° to 30° clockwise of its blank sector's middle [C2017].
 - `MetonicCalendarTests/gamesYearChangesAtTheTiltedDividers`: the Games year changes 30 to 31 days
-  after each quarter turn, not at it.
+  after a quarter turn, not at it (checked at two of the four: year 4 to 1, and 2 to 3).
 - `LayoutDrawingTests`: the drawing is well-formed SVG with every axis, a divider at every cell
   boundary of both spirals, and the five pointers. `LaunchOptionsTests` covers `--layout` and `--face`.
 - `FrontLayoutTests`: the rings in the published order, each starting where the last ends, the
