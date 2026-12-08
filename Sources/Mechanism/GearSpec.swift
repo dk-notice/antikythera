@@ -8,6 +8,17 @@ public struct GearSpec: Sendable, Equatable {
         public let radius: Double
     }
 
+    /// A flat patch on a spoke: `width` across the spoke, `length` along it, centered `radius`
+    /// from the axis, standing `height` proud of the gear's front face, or sunk into it where
+    /// negative.
+    public struct SpokeFlat: Sendable, Equatable {
+        public let spoke: Int
+        public let radius: Double
+        public let width: Double
+        public let length: Double
+        public let height: Double
+    }
+
     /// The 2021 label [F2021-SI Table S8]: a letter for the arbor, a number for the place on it.
     /// The hypothetical Callippic output gear is "callippic", never "q1" (docs/research.md,
     /// "Pitfalls for the code").
@@ -30,11 +41,12 @@ public struct GearSpec: Sendable, Equatable {
     public let spokeWidth: Double?
     public let rimInnerRadius: Double?
     public let bearings: [Bearing]
+    public let flats: [SpokeFlat]
 
     public init(label: String, teeth: Int, module: Double, pitchRadius: Double, tipRadius: Double,
                 rootRadius: Double, thickness: Double, isHypothetical: Bool = false, spokes: Int = 0,
                 firstSpoke: Double = 0, spokeWidth: Double? = nil, rimInnerRadius: Double? = nil,
-                bearings: [Bearing] = []) {
+                bearings: [Bearing] = [], flats: [SpokeFlat] = []) {
         self.label = label
         self.teeth = teeth
         self.module = module
@@ -48,6 +60,7 @@ public struct GearSpec: Sendable, Equatable {
         self.spokeWidth = spokeWidth
         self.rimInnerRadius = rimInnerRadius
         self.bearings = bearings
+        self.flats = flats
     }
 
     /// A surviving gear as [F2021-SI Table S8] lists it: teeth, outer (tip), inner (root) and
@@ -75,14 +88,19 @@ public struct GearSpec: Sendable, Equatable {
     /// 10 o'clock in Fragment A [F2021-SI §5.1, Fig. S9], and unturned b1 is taken that way;
     /// `MainDrive.turnsAtEpoch` turns it from there so the Date pointer reads the mean Sun. Spokes
     /// B and C have round holes 27.0 and 25.6 mm from the axis [F2021-SI Fig. S12]. The spokes are
-    /// 15.0 mm wide, and the rim begins 56.0 mm from the axis: Spoke C's raised flat is "the full
-    /// width of the spoke" and runs 17.8 mm from 38.2 mm out "to the circumference ring" [FJ2012
-    /// §2.6].
+    /// 15.0 mm wide, and the rim begins 56.0 mm from the axis, by FJ2012's measure of Spoke C's
+    /// raised flat: "the full width of the spoke", 17.8 mm from 38.2 mm out "to the circumference
+    /// ring" [FJ2012 §2.6]; the 2021 papers give no rim radius. The flats themselves (`flats`) are
+    /// drawn to the 2021 measures, which differ: Spoke A's depressed flat, where Mercury's fixed
+    /// arbor stands, and Spoke C's raised flat, 14.2 × 12.0 mm centered 46.2 mm out, where the
+    /// bracket for Venus's long arbor is riveted [F2021-SI Fig. S12a, c; §5.4, §6.2.8].
     public static let b1 = GearSpec(
         label: "b1", teeth: 223, module: 0.578, pitchRadius: 64.4, tipRadius: 65.0, rootRadius: 63.8,
         thickness: 2.7, spokes: 4, firstSpoke: Double.pi / 6,                     // [F2021-SI Table S8, §5.1]
         spokeWidth: 15.0, rimInnerRadius: 38.2 + 17.8,                             // [FJ2012 §2.6]
-        bearings: [Bearing(spoke: 1, radius: 27.0), Bearing(spoke: 2, radius: 25.6)])  // [F2021-SI Fig. S12]
+        bearings: [Bearing(spoke: 1, radius: 27.0), Bearing(spoke: 2, radius: 25.6)],  // [F2021-SI Fig. S12]
+        flats: [SpokeFlat(spoke: 0, radius: 31.6, width: 10.5, length: 10.3, height: -1.1),   // [F2021-SI Fig. S12a]
+                SpokeFlat(spoke: 2, radius: 46.2, width: 14.2, length: 12.0, height: 1.1)])   // [F2021-SI Fig. S12c]
 
     /// Every gear behind b1 that drives the back dials and the Moon, b1 first: the surviving ones
     /// as measured on the CT [F2021-SI Table S8, p.23], the hypothetical ones of the 2008 gearing

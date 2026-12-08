@@ -10,11 +10,11 @@ import Mechanism
     let outline = GearShape.outline(for: .b1, spokes: .b1)
 
     /// Closed and facing outwards, as back-face culling in the renderer needs; its volume is the
-    /// outline's area times the thickness, so no face is missing or doubled.
+    /// outline's area times the thickness, less Spoke A's recess, so no face is missing or doubled.
     @Test func b1IsAClosedSolid() {
         let mesh = GearShape.mesh(for: .b1, spokes: .b1)
         #expect(MeshChecks.edgeProblems(mesh).isEmpty)
-        let expected = outline.area * GearSpec.b1.thickness
+        let expected = outline.area * GearSpec.b1.thickness - 10.5 * 10.3 * 1.1  // [F2021-SI Fig. S12a]
         #expect(abs(MeshChecks.volume(mesh) - expected) < 1e-3 * expected)
         #expect((0..<mesh.triangleCount).allSatisfy { MeshChecks.triangleArea(mesh, $0) > 1e-6 })
     }
@@ -56,6 +56,26 @@ import Mechanism
         #expect(!isMaterial(at: 25.6, hour: 7), "C: hole")
         // Only those two holes: the same places on the other spokes are metal.
         #expect(isMaterial(at: 27.0, hour: 1) && isMaterial(at: 27.0, hour: 10))
+    }
+
+    /// Spoke A's depressed flat, where Mercury's arbor stands, is sunk 1.1 mm into b1's front:
+    /// a floor of 10.5 × 10.3 mm facing forwards, centered 31.6 mm out at 1 o'clock
+    /// [F2021-SI Fig. S12a]. Nothing else on b1's front is lower than its face.
+    @Test func spokeAsFlatIsSunkIntoB1sFront() {
+        let mesh = GearShape.mesh(for: .b1, spokes: .b1)
+        let floorZ = Float(GearSpec.b1.thickness / 2 - 1.1)
+        var area = 0.0, weighted = SIMD2<Double>(0, 0)
+        for t in 0..<mesh.triangleCount {
+            let c = (0..<3).map { mesh.positions[Int(mesh.indices[3 * t + $0])] }
+            guard c.allSatisfy({ abs($0.z - floorZ) < 1e-4 }) else { continue }
+            let normal = simd_cross(c[1] - c[0], c[2] - c[0])
+            #expect(normal.z > 0, "the floor faces forwards")
+            let a = Double(MeshChecks.triangleArea(mesh, t))
+            area += a
+            weighted += a * SIMD2(Double(c[0].x + c[1].x + c[2].x), Double(c[0].y + c[1].y + c[2].y)) / 3
+        }
+        #expect(abs(area - 10.5 * 10.3) < 1e-3)
+        #expect(simd_length(weighted / area - spokePoint(31.6, hour: 1)) < 1e-3)
     }
 
     /// A point `r` from the axis towards `hour` o'clock seen from the front, moved `across`

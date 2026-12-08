@@ -6,8 +6,9 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
 
 - **Tint by evidence** colors every part by its class:
   - **bronze**: it survives, at least in part, in the fragments (the 30 surviving gears, the back
-    plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts, the Metonic pointer,
-    the Exeligmos pointer's hub);
+    plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts, Spoke D's block,
+    b1's central disk and spoke rivets and Spoke C's raised flat, the Metonic pointer, the
+    Exeligmos pointer's hub);
   - **blue steel**: it is lost, but the evidence requires it (m3, n1 and n3, the Strap and the
     Circular Plate, the arbors behind b1, the Saros and Games pointers, the Date and Moon pointers);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's

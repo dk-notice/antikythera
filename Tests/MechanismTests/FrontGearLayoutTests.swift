@@ -129,6 +129,26 @@ import Testing
                           depth: FrontGearLayout.b1Front...(FrontGearLayout.b1Front + block.height)))
         parts.append(Part(name: "D-plate", footprint: .strapRectangle(FrontGearLayout.dPlateSpan, FrontLayout.strapWidth / 2),
                           depth: layerSpan(.dPlate)))
+        // The fixings on b1's spokes (step 16b).
+        let pipe = FrontGearLayout.mercuryPipe
+        parts.append(Part(name: "mercury pipe", footprint: .circle(pipe.position, FrontGearLayout.pipeRadius), depth: pipe.span))
+        let b1Front = FrontGearLayout.b1Front
+        parts.append(Part(name: "central disk", footprint: .circle(origin, FrontGearLayout.centralDiskRadius),
+                          depth: b1Front...(b1Front + FrontGearLayout.centralDiskThickness), isCentral: true))
+        for (k, rivet) in FrontGearLayout.spokeRivets.enumerated() {
+            parts.append(Part(name: "spoke rivet \(k)", footprint: .circle(rivet, FrontGearLayout.spokeRivetRadius),
+                              depth: b1Front...FrontGearLayout.stackBottom))
+        }
+        let flat = FrontGearLayout.flat(onSpoke: 2), bracket = FrontGearLayout.venusBracket
+        let spokeC = FrontGearLayout.spokeDirection(2)
+        parts.append(Part(name: "Spoke C flat", footprint: .circle(bracket.post, (flat.width * flat.width + flat.length * flat.length).squareRoot() / 2),
+                          depth: b1Front...(b1Front + flat.height)))
+        parts.append(Part(name: "bracket post", footprint: .circle(bracket.post, bracket.postSide / 2.squareRoot()), depth: bracket.postSpan))
+        let half = bracket.armWidth / 2
+        parts.append(Part(name: "bracket arm",
+                          footprint: .bar(origin.moved(bracket.arm.lowerBound + half, clockwiseFromTwelve: spokeC),
+                                          origin.moved(bracket.arm.upperBound - half, clockwiseFromTwelve: spokeC), half),
+                          depth: bracket.armSpan))
         for pillar in FrontLayout.longPillars + FrontLayout.shortPillars {
             let halfDiagonal = (pillar.width * pillar.width + pillar.depth * pillar.depth).squareRoot() / 2
             parts.append(Part(name: "pillar \(pillar.name)", footprint: .circle(pillar.position, halfDiagonal),
@@ -153,8 +173,11 @@ import Testing
         }
         let others: [Set<String>] = [["51", "tube fixed"], ["nodes 49", "tube fixed"], ["nodes 48", "tube nodes"],
                                      ["bar", "tube meanSun"], ["bar", "block"],
-                                     ["D-plate", "arbor venus 26"], ["D-plate", "arbor r1"]]
+                                     ["D-plate", "arbor venus 26"], ["D-plate", "arbor r1"],
+                                     ["mercury pipe", "mercury 72"], ["mercury pipe", "mercury 89"], ["mercury pipe", "arbor mercury"],
+                                     ["Spoke C flat", "bracket post"], ["bracket post", "bracket arm"], ["bracket arm", "arbor venus"]]
         if (planetPairs + others).contains(names) { return true }
+        if names.contains("central disk") && names.contains(where: { $0.hasPrefix("spoke rivet") }) { return true }
         if a.name.hasPrefix("tube") && b.name.hasPrefix("tube") { return true }
         // A tube passes through the bore of a part on the central axis that is wider than it.
         for (part, other) in [(a, b), (b, a)] where part.isCentral && other.name.hasPrefix("tube") {
@@ -209,6 +232,48 @@ import Testing
             #expect(along > span.lowerBound + 1 && along < span.upperBound - 1, "\(gear) along the Strap at \(along)")
             #expect(abs(across) < FrontLayout.strapWidth / 2 - 1, "\(gear) across the Strap at \(across)")
         }
+    }
+
+    /// Venus's bracket stands on Spoke C's raised flat and holds the top of the long arbor of
+    /// 44 + 34 [F2021-SI §5.4, Fig. S12c]: the post on the flat, the arm reaching past the arbor,
+    /// the arbor up into the arm, and the arm clear in front of 34.
+    @Test func venusBracketStandsOnSpokeCsFlatAndHoldsItsArbor() {
+        let flat = FrontGearLayout.flat(onSpoke: 2), bracket = FrontGearLayout.venusBracket
+        let center = PlanePoint(x: 0, y: 0)
+        let spokeC = FrontGearLayout.spokeDirection(2)
+        // The post's corners stay on the flat.
+        let postAlong = bracket.post.distance(to: center)
+        #expect(abs(postAlong - flat.radius) + bracket.postSide / 2 <= flat.length / 2)
+        #expect(bracket.postSide / 2 <= flat.width / 2)
+        #expect(abs(FrontGearAngles.direction(of: bracket.post) - spokeC.truncatingRemainder(dividingBy: 360)) < 1e-9)
+        #expect(abs(bracket.postSpan.lowerBound - (FrontGearLayout.b1Front + flat.height)) < 1e-9)
+        #expect(abs(bracket.postSpan.upperBound - bracket.armSpan.lowerBound) < 1e-9)
+        // The arm runs from beyond the arbor to beyond the post.
+        let venus = FrontGearLayout.arbors.first { $0.name == "venus" }!
+        let arborAt = venus.position.distance(to: center)
+        #expect(bracket.arm.lowerBound < arborAt - FrontGearLayout.arborRadius)
+        #expect(bracket.arm.upperBound >= postAlong + bracket.postSide / 2)
+        #expect(abs(venus.span.upperBound - bracket.armSpan.upperBound) < 1e-9)
+        let gear34 = Self.layerSpan(FrontGearLayout.layer(of: "venus 34"))
+        #expect(bracket.armSpan.lowerBound > gear34.upperBound)
+        #expect(bracket.armSpan.upperBound < FrontGearLayout.strapBack)
+    }
+
+    /// Mercury's arbor stands at the middle of Spoke A's depressed flat and through b1, and its
+    /// pipe spans the 72 and the 89, which turn on it together [F2021-SI Fig. S12a, §6.2.8].
+    @Test func mercurysPipeTurnsOnAnArborFixedInSpokeAsFlat() {
+        let flat = FrontGearLayout.flat(onSpoke: 0)
+        let mercury = FrontGearLayout.arbors.first { $0.name == "mercury" }!
+        #expect(flat.height < 0)
+        #expect(abs(mercury.position.distance(to: PlanePoint(x: 0, y: 0)) - flat.radius) < 1e-9)
+        #expect(mercury.span.lowerBound <= -FrontGearLayout.b1Front + 1e-9)
+        let pipe = FrontGearLayout.mercuryPipe
+        #expect(pipe.position == mercury.position)
+        for gear in ["mercury 72", "mercury 89"] {
+            let span = Self.layerSpan(FrontGearLayout.layer(of: gear))
+            #expect(pipe.span.contains(span.lowerBound) && pipe.span.contains(span.upperBound), "\(gear)")
+        }
+        #expect(mercury.span.upperBound >= pipe.span.upperBound)
     }
 
     @Test func nothingCollides() {

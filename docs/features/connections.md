@@ -15,8 +15,6 @@ shaft b                   reconstructed  turns with b1                       not
 …
 
 Known gaps, by the step that adds what is missing:
-  step 16: Spoke A's countersink and the arbor's rivet: mercury arbor
-  step 16: the bracket on Spoke C that holds Venus's long arbor [F2021-SI §5.4]: venus arbor
   step 22: the frame that holds the plates and the arbors' bearings (F2021-SI Fig. S16): shaft b, shaft n, …, back plate, fixed tube, dial plate, parapegma plate
   step 23: the crank axle's bearing in the case: crank axle
 ```
@@ -66,7 +64,8 @@ options (the lunar-day pointer by default).
   with b1, which meshes with a1, which turns with the axle, which turns with the knob, turned by
   hand. The front trains are epicyclic: b1 carries each gear round the fixed gear it meshes with,
   so a gear's motion comes from two places, its drive (the Mercury ring's chain ends at the fixed
-  51) and what carries it, which is its holders (the 72 is held by Mercury's arbor, held by b1).
+  51) and what carries it, which is its holders (the 72 is held by Mercury's pipe, on Mercury's
+  arbor, held by b1).
   Step 17, which shows one chain at a time, follows both.
 - **Held only by a hypothetical part.** A part that survives or is reconstructed, held by a
   hypothetical one, is marked so. Hiding the hypothetical parts (`--hypothetical hidden`) leaves it
@@ -100,6 +99,10 @@ printout test runs `--dragon-hand off`, and `--calendar-ring 354` for the unplan
   drawn, with its gap.
 - `hidingHypotheticalPartsLeavesOnlyMarkedPartsUnheld`: with the hypothetical parts hidden, every
   part that loses its holder is one the printout marks, e4 and k2's axle among them.
+- `spokeFixingsHoldWhatThe2021ModelSays`: Venus's arbor held by its bracket, on Spoke C's flat, on
+  b1; Mercury's arbor turning with b1, 72 and 89 on the pipe, 89 turning with it; the spoke rivets
+  on the central disk; no gap left for step 16. Mercury's arbor made to turn with its 72 failed it
+  (one-off, step 16b).
 - `printsEveryDrawnPartAndItsGaps`: a row for each drawn part, the parts not drawn listed, the
   marks and gaps printed, the unplanned gap last; other options refused.
 
@@ -124,9 +127,8 @@ reference image stayed the same, and so did every evidence class (`EvidenceViewT
 - A part drawn under a name missing from the table shows as hypothetical (pale in the evidence
   tint, hidden by `--hypothetical hidden`) until it is added; `ConnectionAuditTests` fails
   meanwhile.
-- A gap can note a fixing that is incomplete though its holder is drawn: Venus's long arbor
-  stands on b1 without its bracket on Spoke C, and Mercury's without Spoke A's countersink and its
-  rivet (step 16b).
+- A gap can note a fixing that is incomplete though its holder is drawn; none does since step 16b,
+  which drew Venus's bracket and Mercury's fixed arbor.
 
 ## Decisions
 

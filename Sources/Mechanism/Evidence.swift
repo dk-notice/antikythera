@@ -83,6 +83,9 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case fragmentD
         /// The pierced block on Spoke D [F2021-SI Fig. S12d].
         case spokeDBlock
+        /// b1's central disk and the rivet joining each spoke to it, and Spoke C's raised flat,
+        /// in Fragment A [F2021-SI Fig. S12, §6.2.2].
+        case spokeFixing
         /// The crank's axle: "the keyway for the input remains" [FJ2012 §1.4.1].
         case crankAxle
         /// The crank's knob: nothing of it survives (`Crank`).
@@ -119,7 +122,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
     public static func part(_ part: Part) -> Evidence {
         switch part {
         case .backPlate, .backMarkings, .metonicPointer, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
-             .fragmentD, .spokeDBlock, .crankAxle:
+             .fragmentD, .spokeDBlock, .spokeFixing, .crankAxle:
             .survives
         case .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,
              .datePointer, .moonPointer:

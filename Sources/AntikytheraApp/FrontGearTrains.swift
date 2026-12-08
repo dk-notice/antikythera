@@ -36,6 +36,11 @@ struct FrontGearTrains {
     /// (along the Strap), the bar (along Spoke D) and its block.
     private let pillars: [(position: PlanePoint, parts: [Part])]
     private let strap: Part, dPlate: Part, bar: Part, barHub: Part, block: Part
+    /// The fixings on b1's spokes (step 16b): the central disk and its rivets, Spoke C's raised
+    /// flat with Venus's bracket (post and arm, along Spoke C), and Mercury's pipe, which turns
+    /// with its 72.
+    private let centralDisk: Part, spokeRivet: Part, spokeCFlat: Part, bracketPost: Part, bracketArm: Part
+    private let mercuryPipe: Part
     /// On the central axis, still or turning: drawn unturned.
     private let tubes: [(tube: FrontGearLayout.Tube, part: Part)]
 
@@ -134,6 +139,31 @@ struct FrontGearTrains {
         block = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -size.depth / 2, maxX: size.depth / 2, minY: -size.length / 2,
                                                                maxY: size.length / 2, thickness: size.height)),
                      z: b1Front + size.height / 2, material: .bronze, name: "Spoke D block")
+        // b1's central disk and its rivets, and Spoke C's flat, survive: bronze. The bracket
+        // and Mercury's pipe are part of hypothetical trains: pale.
+        let disk = FrontGearLayout.centralDiskThickness, rivetHeight = FrontGearLayout.stackBottom - b1Front
+        centralDisk = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.centralDiskHole,
+                                                                    outer: FrontGearLayout.centralDiskRadius, thickness: disk)),
+                           z: b1Front + disk / 2, material: .bronze, name: "central disk")
+        spokeRivet = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.spokeRivetRadius, length: rivetHeight)),
+                          z: b1Front + rivetHeight / 2, material: .bronze, name: "spoke rivet")
+        let flat = FrontGearLayout.flat(onSpoke: 2)
+        spokeCFlat = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -flat.width / 2, maxX: flat.width / 2, minY: -flat.length / 2,
+                                                                    maxY: flat.length / 2, thickness: flat.height)),
+                          z: b1Front + flat.height / 2, material: .bronze, name: "Spoke C flat")
+        let bracket = FrontGearLayout.venusBracket
+        let side = bracket.postSide / 2, postLength = bracket.postSpan.upperBound - bracket.postSpan.lowerBound
+        bracketPost = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -side, maxX: side, minY: -side, maxY: side, thickness: postLength)),
+                           z: (bracket.postSpan.lowerBound + bracket.postSpan.upperBound) / 2, material: .paleBronze, name: "venus bracket")
+        let armWidth = bracket.armWidth / 2
+        bracketArm = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -armWidth, maxX: armWidth, minY: bracket.arm.lowerBound,
+                                                                    maxY: bracket.arm.upperBound,
+                                                                    thickness: bracket.armSpan.upperBound - bracket.armSpan.lowerBound)),
+                          z: (bracket.armSpan.lowerBound + bracket.armSpan.upperBound) / 2, material: .paleBronze, name: "venus bracket")
+        let pipe = FrontGearLayout.mercuryPipe
+        mercuryPipe = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.pipeRadius,
+                                                                     length: pipe.span.upperBound - pipe.span.lowerBound)),
+                           z: (pipe.span.lowerBound + pipe.span.upperBound) / 2, material: .paleBronze, name: "mercury pipe")
         tubes = try [FrontGearLayout.Tube.fixed, .mercury, .venus].map { tube in
             let from = FrontGearLayout.tubeStart(tube)
             let to = switch tube {
@@ -190,6 +220,15 @@ struct FrontGearTrains {
         items.append(onB1(origin, barHub))
         items.append(onB1(FrontGearLayout.meanSunBlock, block, turned: spokeD))
         items += tubes.map { onB1(origin, $0.part) }
+        items.append(onB1(origin, centralDisk))
+        items += FrontGearLayout.spokeRivets.map { onB1($0, spokeRivet) }
+        let spokeC = FrontGearLayout.spokeDirection(2)
+        let bracket = FrontGearLayout.venusBracket
+        items.append(onB1(bracket.post, spokeCFlat, turned: spokeC))
+        items.append(onB1(bracket.post, bracketPost, turned: spokeC))
+        items.append(onB1(origin, bracketArm, turned: spokeC))
+        let pipeAxis = FrontGearAngles.center(of: "mercury 72", at: moment)
+        items.append(placed(mercuryPipe, at: pipeAxis, turnedBy: FrontGearAngles.angle(of: "mercury 72", at: moment, options: options)))
         return items
     }
 }

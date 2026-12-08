@@ -36,11 +36,22 @@ pointer and its phase sphere, on the central arbor, stay with the plates hidden.
   turn of four equal spokes would look like none. The outline (teeth outside, the openings between
   spokes and the holes inside) is filled with triangles and pushed out to a solid (`Extrusion`).
 - **Rim and spokes, measured:** the spokes are 15.0 mm wide and the rim starts 56.0 mm from the
-  axis: Spoke C's raised flat is "the full width of the spoke" and runs 17.8 mm from 38.2 mm
-  out "to the circumference ring" [FJ2012 §2.6].
+  axis, from FJ2012's measure of Spoke C's raised flat: "the full width of the spoke", 17.8 mm
+  from 38.2 mm out "to the circumference ring" [FJ2012 §2.6]. The flat itself is drawn to the
+  2021 measure (below).
+- **The spokes' flats** (step 16b), `GearSpec.b1.flats` [F2021-SI Fig. S12a, c]: Spoke A's
+  depressed flat, 10.5 mm across, 10.3 mm along and 1.1 mm deep, centered 31.6 mm out, is cut into
+  b1's front face as a pocket (`Extrusion`'s pockets: the top face has it as a hole, a wall runs
+  down to its floor, so the solid stays closed). Mercury's fixed arbor stands in it. Spoke C's
+  raised flat, 14.2 × 12.0 mm and 1.1 mm high, centered 46.2 mm out, is a separate part on b1's
+  front, carrying Venus's bracket ([front-gearing.md](front-gearing.md)).
+- **The central disk** that joins the spokes, with a rivet on each spoke, 1.2 mm proud of b1's
+  front all told [F2021-SI §6.2.2]: a disk 12.0 mm in radius and 0.8 mm thick, rivet heads 0.9 mm in radius
+  10.5 mm out standing 0.4 mm above it (all chosen, `FrontGearLayout`), drawn by
+  `FrontGearTrains`. b1's own hub stays under it.
 - **Numbers chosen, not published** (`SpokeLayout.b1`): hub radius 9.0 mm, holes 2.0 mm across.
 - **Where the numbers live:** published ones (teeth, radii, thickness, spoke directions and
-  width, the rim, bearings) in Mechanism's `GearSpec.b1`; chosen proportions in Geometry's
+  width, the rim, bearings, the spokes' flats) in Mechanism's `GearSpec.b1`; chosen proportions in Geometry's
   `SpokeLayout.b1`, which takes the rim and spokes from `GearSpec.b1`.
 
 ## Files
@@ -49,6 +60,8 @@ pointer and its phase sphere, on the central arbor, stay with the plates hidden.
 - `Sources/Geometry/GearShape.swift` (with `SpokeLayout`), and from Lepine `Outline.swift`,
   `Triangulation.swift`, `Extrusion.swift`, `Mesh.swift`
 - `Sources/AntikytheraApp/MechanismScene.swift`: places b1 at its angle
+- `Sources/Mechanism/FrontGearLayout.swift` (the central disk's and rivets' sizes) and
+  `Sources/AntikytheraApp/FrontGearTrains.swift` (draws them and Spoke C's flat)
 
 ## How it was checked
 
@@ -58,9 +71,16 @@ pointer and its phase sphere, on the central arbor, stay with the plates hidden.
   the epoch.
 - `FrontLayoutTests`: b1 at 16.53° at the epoch, and the Date pointer on the mean Sun at every
   date tested.
-- `GearShapeTests`: a closed solid whose volume is its area times its thickness; 223 tips and
-  roots on the published circles; spokes at 1, 4, 7 and 10 o'clock; every feature of
-  [F2021-SI Fig. S12] on metal and the two holes open.
+- `GearShapeTests`: a closed solid whose volume is its area times its thickness less Spoke A's
+  recess; 223 tips and roots on the published circles; spokes at 1, 4, 7 and 10 o'clock; every
+  feature of [F2021-SI Fig. S12] on metal and the two holes open; Spoke A's recess a forward-facing
+  floor of 10.5 × 10.3 mm, 1.1 mm down, centered 31.6 mm out at 1 o'clock
+  (`spokeAsFlatIsSunkIntoB1sFront`). With the recess left out of the mesh, both tests failed
+  (one-off, step 16b).
+- `FrontGearLayoutTests/nothingCollides`: the central disk and its rivets clear of the spokes'
+  arbors and Spoke D's block, and below the first layer of gears.
+- The central disk and its four rivets looked at in the window, under the Strap, with the
+  hypothetical parts hidden (one-off, step 16b).
 - b1's rim measured roughly on Fragment A's photograph [F2021-SI Fig. S9], scaled by the 65.0 mm
   tip: its inside at about 54 to 56.5 mm in three directions, against FJ2012's 56.0 (one-off, step 3b).
 - `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, 92 days after the epoch.
@@ -77,9 +97,11 @@ pointer and its phase sphere, on the central arbor, stay with the plates hidden.
 
 ## Known limits
 
-- The features on the spokes other than the two holes (Spoke A's depressed flat, Spoke C's
-  raised flat, Spoke D's block, the rivets) aren't drawn; they carry the front gearing (step 7c).
-- One thickness throughout: the hub's 1.2 mm central disk [F2021-SI p.46] isn't modeled.
+- Spoke A's small circular countersink 41.4 mm out, whose purpose F2021-SI §6.2.8 calls unclear,
+  isn't drawn (owner, 2026-12-08). Spoke C's flat has no rivet of its own drawn; the bracket's
+  post stands on it.
+- The central disk's and rivets' sizes are chosen, not measured; the rivets show only as heads on
+  the disk, not through the spokes.
 - The spoke openings have sharp corners.
 
 ## Decisions
@@ -90,5 +112,9 @@ pointer and its phase sphere, on the central arbor, stay with the plates hidden.
 - The rim begins 56.0 mm from the axis and the spokes are 15.0 mm wide, measured [FJ2012 §2.6],
   replacing step 1's chosen 57.0 mm rim (step 3b).
 - The round holes in Spokes B and C are drawn from step 1, so a turn of b1 can be seen (step 1).
+- Spoke A's depressed flat is cut into b1, as measured, rather than left as a known limit like
+  the countersink: it is measured and Mercury's arbor stands in it (owner, 2026-12-08).
+- The spokes' flats use the 2021 measures [F2021-SI Fig. S12]; the rim keeps FJ2012's 56.0 mm,
+  which the 2021 papers don't give (step 16b).
 - b1's tooth circles are its own published radii [F2021-SI Table S8], not worked out from the
   papers' average module of 0.5, which would make it too small (step 1).
