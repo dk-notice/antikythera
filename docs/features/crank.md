@@ -30,7 +30,10 @@ scripts/control.sh view side
 
 `crank` answers as `date` does (`crank 1` at the epoch: `date -0204-07-30 04:12:07`). It takes a whole number, a decimal
 or a fraction, not 0, at most 100,000 turns either way; it is refused only where the date would
-fall before 4713 BC or after AD 999,999.
+fall before 4713 BC or after AD 999,999. The date it reaches is rounded to
+1/(86,400,000 × 223) of a day (`Crank.momentGrid`, under 5 microseconds), a grid whole, quarter
+and decimal turns and the knob's 720ths land on exactly, so an odd fraction such as
+`crank 1/99999989` can't carry its denominator into the gear trains' fractions and overflow.
 
 ## How it works
 
@@ -84,7 +87,9 @@ fall before 4713 BC or after AD 999,999.
   knob's 6 o'clock, sends exactly one turn; moves smaller than a 720th add up.
 - `ControlChannelTests/crankAndSideView`: `crank 1`, `-1`, `0.25`, `1/4`, `-2/4` and `223` over
   the socket (223 turns are exactly 48 years, b1 back where it was); `view side`; bad `crank`
-  commands refused. `LaunchOptionsTests`: `--view side`; `--face side` refused.
+  commands refused; `crank 1/999999999989`, `1/99999989` and `1/7` from AD 2026 leave the date on
+  the crank's grid, with the readout and scene computed. Without the rounding, the test crashed
+  (one-off, step 9b). `LaunchOptionsTests`: `--view side`; `--face side` refused.
 - In the running window (one-off, step 8c): `view side`, `crank 0.25` and `capture` showed the
   knob's grip turned about a quarter turn clockwise seen from the right, and `readout` said
   `crank turns since epoch: 0.250000`; one read-only window screenshot showed the knob on the bar
@@ -119,3 +124,6 @@ fall before 4713 BC or after AD 999,999.
   clear b1's (step 8c).
 - a1's tips 0.2 mm outside b1's root circle, so the long pillars, whose outer faces are flush with
   that circle (step 3b), pass them with 0.04 mm to spare (step 8c).
+- The crank's date rounded to a millisecond split by 223, not kept exact: an odd typed fraction
+  otherwise overflowed the 128-bit fractions; refusing such fractions instead would leave repeated
+  odd ones free to multiply their denominators (step 9b).

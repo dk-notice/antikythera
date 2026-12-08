@@ -62,10 +62,20 @@ public enum Crank {
         return angle < 2 * .pi ? angle : 0
     }
 
-    /// The moment after turning the crank `turns` times from `moment` (negative: backwards).
+    /// The moment after turning the crank `turns` times from `moment` (negative: backwards),
+    /// rounded to the nearest `momentGrid`th of a day.
     public static func moment(_ moment: Moment, turnedBy turns: Fraction) -> Moment {
-        moment.adding(days: turns * daysPerTurn)
+        let reached = (moment.julianDay + turns * daysPerTurn) * Fraction(momentGrid)
+        return Moment(julianDay: Fraction((reached + Fraction(1, 2)).floor, momentGrid))
     }
+
+    /// The grid a crank's moment is rounded to: a millisecond (the grid a run's moments are on),
+    /// split again by 223, the denominator of `daysPerTurn`. Whole, quarter and decimal turns and
+    /// the knob's 720ths from any date, run or crank already land on it exactly. Without it an
+    /// odd fraction (`crank 1/99999989`) carries its denominator into the moment, and the gear
+    /// trains' 128-bit fractions overflow and trap; repeated, such denominators multiply. Found
+    /// in the batch-end review (step 9b).
+    public static let momentGrid: Int128 = 86_400_000 * 223
 
     // MARK: Where the parts are
 

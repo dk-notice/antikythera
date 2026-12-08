@@ -143,6 +143,16 @@ import Renderer
         #expect(viewer.moment == Epoch.moment.adding(days: Fraction(48 * 1461, 4)))
         #expect(MainDrive.angle(at: viewer.moment) == MainDrive.angle(at: Epoch.moment))
 
+        // An odd fraction of a turn is rounded to the crank's grid, not carried into the moment,
+        // so the readout and the scene don't overflow, even repeated (step 9b).
+        _ = try await Self.send("date 2026-01-01", to: path)
+        for odd in ["crank 1/999999999989", "crank 1/99999989", "crank 1/7"] {
+            #expect(try await Self.send(odd, to: path).hasPrefix("date 2026-01-"), "\(odd)")
+            #expect(Crank.momentGrid % viewer.moment.julianDay.denominator == 0, "\(odd)")
+            #expect(try await Self.send("readout", to: path).contains("saros: cell "))
+            #expect(!viewer.currentScene().items.isEmpty)
+        }
+
         #expect(try await Self.send("view side", to: path) == "view side\n")
         #expect(viewer.camera == OrbitCamera(.side))
         for bad in ["crank", "crank 0", "crank x", "crank 1.5.2", "crank 100001", "crank -100001", "crank 1 turn"] {
