@@ -102,6 +102,22 @@ public enum Trains {
         return parts(from: output.ends, table: table)
     }
 
+    /// What one-train view draws: the train's parts, and the shafts and tubes they turn on, so
+    /// no gear floats (l1 and l2 joined by shaft l in the Metonic train, the 51 on the fixed
+    /// tube). A nested tube turns on the one inside it, so those are followed in to the center.
+    /// Only holders are followed, never drives: what else turns on a shaft isn't drawn. The
+    /// plates that hold a part (the back plate, the sub-plate) are left to the plates setting.
+    public static func drawn(_ output: Output, options: ReconstructionOptions = .standard) -> Set<String> {
+        var drawn = parts(output, options: options)
+        let table = Dictionary(Connections.all(options).map { ($0.part, $0) }, uniquingKeysWith: { first, _ in first })
+        var waiting = Array(drawn)
+        while let part = waiting.popLast() {
+            guard let holder = table[part]?.heldBy, bearings.contains(holder), drawn.insert(holder).inserted else { continue }
+            waiting.append(holder)
+        }
+        return drawn
+    }
+
     // MARK: Following the links
 
     /// The tubes nested on the central axis, and the Moon's arbor at their middle: each turns on

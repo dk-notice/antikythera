@@ -164,7 +164,7 @@ final class MechanismScene {
         // Which parts a train has doesn't change with the date: worked out once per train and
         // options, not every frame.
         if trainParts?.train != train || trainParts?.options != options {
-            trainParts = (train, options, Trains.parts(train, options: options))
+            trainParts = (train, options, Trains.drawn(train, options: options))
         }
         let names = trainParts!.names
         return all.filter { names.contains($0.name) }

@@ -148,7 +148,8 @@ Only what a step in any area must respect, one line each, with who decided and w
   carry a part round; bearings, the back shafts and nested tubes, and fixed holders left out),
   never typed in; its turns come from the teeth and must end at the rate the model gives that
   output (`TrainsTests/endsAtTheRateTheModelGives`). A new part or holder must keep each train
-  drawing exactly its parts (`OneTrainTests/eachTrainDrawsExactlyItsParts`).
+  drawing exactly its parts and the shafts and tubes they turn on (`Trains.drawn`,
+  `OneTrainTests/eachTrainDrawsExactlyItsParts`, `nothingInATrainFloats`).
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   panel (`SettingsPanelTests`); a stopped spiral pointer reads

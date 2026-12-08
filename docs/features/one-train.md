@@ -92,9 +92,13 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
     planet's slot gear beside its pin gear), the slot keeps the pin gear's mean turns. A follower
     on the central axis, with the pin's gear carried round it (Mercury's, Venus's, the true
     Sun's), only swings to and fro about b1, so on average it turns with b1.
-- **The window, `--render` and `--video`** draw the scene as usual, then keep only the parts whose
-  names are in the train (`MechanismScene.parts(at:…train:)`). The name set is worked out once
-  per train and options, not every frame.
+- **The window, `--render` and `--video`** draw the scene as usual, then keep only the train's
+  parts and the shafts and tubes they turn on (`Trains.drawn`, `MechanismScene.parts(at:…train:)`),
+  so no gear floats: shaft l joins the Metonic train's l1 and l2, the fixed tube holds the 51,
+  and each nested output tube is drawn with the tubes inside it, in to the center. Only holders
+  are followed there, never drives, so what else turns on a shaft isn't drawn. The plates that
+  hold a part (the back plate, the sub-plate) follow the plates setting. The name set is worked
+  out once per train and options, not every frame.
 
 ## Files
 
@@ -129,7 +133,10 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
 `OneTrainTests` (App):
 
 - `eachTrainDrawsExactlyItsParts`: every part of every train is drawn, and the scene with a train
-  picked draws exactly its parts, with four sets of options at two dates.
+  picked draws exactly its parts and the shafts and tubes they turn on, with four sets of options
+  at two dates.
+- `nothingInATrainFloats`: every part drawn with a train is held by a part drawn with it, by the
+  back plate or the sub-plate, or by nothing drawn yet.
 - `trainCommand`: `train mars` changes the frame, `train all` gives back the same frame, bad names
   are refused, the nodes' train is refused without the Dragon Hand and dropped when the hand is
   taken off, `defaults` shows every part.
@@ -144,6 +151,8 @@ Two one-off checks:
   front, Mercury's from the side and Mars's from the back with and without plates were looked at.
   A window was driven over the control channel (`train venus`, `capture`, `train nodes` refused
   without the Dragon Hand, `train all`) (one-off, step 17).
+- Every train rendered from the side, fully apart, without plates, and looked at: each gear on its
+  shaft or tube (one-off, after step 19a).
 
 ## Not checked
 
@@ -176,4 +185,5 @@ Two one-off checks:
 - The Moon's train ends at the phase sphere, so it holds both the pointer's train and the phase
   device's (owner, 2026-12-08).
 - Shafts and the nested tubes are bearings, not carriers: following them brought the Moon's input
-  (e2, d, c) into the Saros train (step 17).
+  (e2, d, c) into the Saros train (step 17). They are still drawn under the train's gears, so
+  pulled apart a fixed pair (l1, l2) stays joined (owner, 2026-12-08, after step 19a).

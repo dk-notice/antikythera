@@ -16,7 +16,8 @@ import Renderer
     ]
 
     /// Each train's parts are all drawn with every plate shown, and the scene with the train
-    /// picked draws exactly them, at the epoch and at a later date.
+    /// picked draws exactly them and the shafts and tubes they turn on, at the epoch and at a later
+    /// date.
     @Test func eachTrainDrawsExactlyItsParts() throws {
         let scene = try MechanismScene(renderer: try FrameRenderer())
         let later = CalendarDate(year: -100, month: 3, day: 1)!.moment
@@ -24,10 +25,26 @@ import Renderer
             for moment in [Epoch.moment, later] {
                 let drawn = Set(scene.parts(at: moment, plates: Set(Plate.allCases), options: options).map(\.name))
                 for output in Trains.Output.allCases where output.isFitted(options) {
-                    let train = Trains.parts(output, options: options)
+                    let train = Trains.drawn(output, options: options)
                     #expect(train.subtracting(drawn).isEmpty, "\(output): not drawn \(train.subtracting(drawn).sorted())")
                     let shown = Set(scene.parts(at: moment, plates: Set(Plate.allCases), options: options, train: output).map(\.name))
                     #expect(shown == train, "\(output)")
+                }
+            }
+        }
+    }
+
+    /// Nothing in a train floats: every part drawn with one train is held by a part drawn with it,
+    /// by a plate (left to the plates setting), or by nothing drawn yet (a gap in the audit).
+    @Test func nothingInATrainFloats() throws {
+        let plates: Set = ["back plate", "sub-plate"]
+        for options in Self.optionSets {
+            let table = Dictionary(Connections.all(options).map { ($0.part, $0) }, uniquingKeysWith: { first, _ in first })
+            for output in Trains.Output.allCases where output.isFitted(options) {
+                let drawn = Trains.drawn(output, options: options)
+                for part in drawn {
+                    guard let holder = table[part]?.heldBy else { continue }
+                    #expect(drawn.contains(holder) || plates.contains(holder), "\(output): \(part) on \(holder), not drawn")
                 }
             }
         }
