@@ -369,11 +369,21 @@ the plates in Part 2. The Main Plate and frame: Part 2, with the case ([ideas.md
 
 ### 9 — Video and v1.0
 
-Render a movie of any date range, as Foldscape does: AVFoundation writing H.264, HEVC 10-bit or
-ProRes, or a PNG sequence; from the command line (`--video out.mov --from … --to … --duration …
---view …`) and File → Export Video; the camera fixed or orbiting. Then the batch-end checks and the
-`v1.0` tag. Tested: a short movie's frame count, size and codec; a frame matches `--render` at the
-same moment.
+Split into 9a and 9b (owner, 2026-12-07).
+
+#### 9a — Video
+
+Render a movie of any date range: AVFoundation writing H.264, HEVC or ProRes 422, or a PNG
+sequence, each frame drawn and encoded directly (no PNG frames in between, as Foldscape needs);
+8-bit, as the renderer draws (owner, 2026-12-07). From the command line (`--video out.mp4 --from …
+--to … --duration … --view …`), from File → Export Video, and as a control-channel command; the
+camera fixed or orbiting; the date as a caption in a corner, on by default (owner, 2026-12-07).
+Tested: a short movie's frame count, size and codec; the first and last frames at the start and
+end dates; a frame matches `--render` at the same moment.
+
+#### 9b — Batch-end checks and v1.0
+
+The batch-end checks (`docs/howto.md`), what they find dealt with, then the `v1.0` tag.
 
 # Part 2 — improving a working version
 
