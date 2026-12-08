@@ -44,6 +44,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 14 | Batch-end checks for batch 2: the docs read against the code and corrected; a fresh-eyes review (fractions divide out common factors before multiplying, so far finer moments no longer overflow; anchors only from 3000 BC to AD 3000, greyed out in the Settings panel outside it; `5 May 12 BC` refused, not misread; `FrontDials.degrees` never 360; every command sorted in `SavedSettings.remember`); `state.md` trimmed; the README rewritten for a stranger with a Download section; `CHANGELOG.md`, whose section for a version becomes its release notes; tagged `v0.2` and released on GitHub |
 | 15 | Connection audit: every drawn part named in Mechanism's `Connections` with what drives it (fixed, by hand, a mesh, a part it turns with, a pin in its slot) and what holds it, each part's evidence class taken from the same entry; `--connections` prints it with the known gaps (steps 16, 22, 23, 34) and the parts held only by hypothetical ones; `ConnectionAuditTests` checks the table and the scene both ways, no loops, b1 driven from the crank |
 | 16a | The phase device held and meshed: the phase sphere centered on q1's axle, which lies along the Moon pointer's front face, the sphere in a ring in the pointer and q1 in an opening in its hub, the Moon's parts standing higher to clear the golden sphere; q1's turn set from b0's so their teeth always mesh (`PhaseDeviceTests`); the lunar-day pointer's hub riding on the tube passing up through it, its train an unplanned gap in the audit (owner, 2026-12-08) |
+| 16b | The fixings on b1's spokes: Venus's long arbor held at its top by a bracket on Spoke C's raised flat (a post and an arm, shape chosen); Mercury's arbor fixed in Spoke A's depressed flat, now cut 1.1 mm into b1 (owner, 2026-12-08), with 72 + 89 on a pipe turning on it; b1's central disk and a rivet on each spoke; `--connections` lists no step-16 gaps |
 
 ## Batch-end checks
 
@@ -642,9 +643,10 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
     mesh, with a test. The lunar-day pointer (354 ring) rides on the central tube passing up through it, and
     its train is listed in the audit as not planned (owner, 2026-12-08, keeping the decision of
     2026-12-07 not to draw it).
-  - **16b — The fixings on b1's spokes:** Venus's long-arbor bracket on Spoke C's raised flat
+  - **16b — The fixings on b1's spokes:** done (2026-12-08). Venus's long-arbor bracket on Spoke C's raised flat
     [F2021-SI §5.4, Fig. S12c]; Mercury's 72 + 89 joined by a pipe turning on a fixed arbor, with
-    no bracket, as F2021-SI §6.2.8 has it (the model turns the arbor itself); b1's central disk
+    no bracket, as F2021-SI §6.2.8 has it; Spoke A's depressed flat cut into b1 (owner,
+    2026-12-08); b1's central disk
     and the rivet holding each spoke to it [F2021-SI Fig. S12, §6.2.2]. Spoke A's countersink,
     whose purpose F2021-SI §6.2.8 calls unclear, stays undrawn, a known limit (owner,
     2026-12-08).

@@ -59,7 +59,17 @@ nothing drifts.
 
 **Where the gears stand.** The first arbors are on b1's spokes [F2021-SI Fig. S12]: Mercury's
 72 + 89 on Spoke A's flat 31.6 mm out, the nodes' 62 + 64 in Spoke B's bearing at 27.0 mm, and
-Venus's 44 + 34 in Spoke C's at 25.6 mm. The pin gears sit at the published distance i from the
+Venus's 44 + 34 in Spoke C's at 25.6 mm.
+
+**The fixings on b1's spokes** (step 16b). Venus's 34 must sit just behind the Strap, so its
+arbor is long, and a bracket holds its top end; F2021-SI §5.4 finds the bracket's foot in Spoke
+C's raised flat, 46.2 mm out. Here a 3 mm square post rises from the flat and a 3 mm arm runs back
+along Spoke C over the 34 to the arbor, at the D-plate's depth, which lies along the Strap clear
+of Spoke C (`FrontGearLayout.venusBracket`). Mercury's 89 is too big to leave room for a bracket,
+so its arbor is fixed: riveted through Spoke A's depressed flat (cut into b1,
+[main-drive-wheel.md](main-drive-wheel.md)), ending flush with b1's back, with 72 and 89 joined
+by a pipe, 1.1 mm in radius, that turns on it [F2021-SI §6.2.8] (`FrontGearLayout.mercuryPipe`).
+b1's central disk and its spoke rivets fill the 1.2 mm under the first layer. The pin gears sit at the published distance i from the
 center [F2021-SI Table S9], on the Strap's axis [F2021-SI Fig. S21]: Mercury's 20 at the B end,
 36.0 mm out, turning in the Strap [F2021 Fig. 5d]; Venus's r1 at the D end, 27.8 mm out, turning
 in the D-plate [F2021-SI §5.4]. Each idler (40, 26) stands where it meshes both neighbors, on the
@@ -118,8 +128,13 @@ gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
   at least their pitch radii apart and close enough to mesh; the layers inside the 15.0 mm space
   with at least 0.15 mm between them; each pin inside its follower's slot at 401 dates; Venus's
   arbors on the D-plate; at those dates, no gear, arbor, tube, disk, pin, follower, bar, block,
-  D-plate or pillar touching a part it isn't meant to; every gear, disk, arbor and tube within
-  b1's tip circle at the epoch.
+  D-plate, pillar, central disk, spoke rivet, Spoke C's flat, Venus's bracket or Mercury's pipe
+  touching a part it isn't meant to; every gear, disk, arbor and tube within b1's tip circle at
+  the epoch; Venus's bracket on Spoke C's flat, its arm past the arbor and in front of the 34,
+  the arbor up into it (`venusBracketStandsOnSpokeCsFlatAndHoldsItsArbor`); Mercury's arbor in
+  Spoke A's flat and through b1, its pipe spanning 72 and 89
+  (`mercurysPipeTurnsOnAnArborFixedInSpokeAsFlat`). The bracket's post set on b1's face instead
+  of the flat failed the bracket test (one-off, step 16b).
 - `FrontGearMeshTests`: each meshing pair's teeth, at their angles, never cross at 241 moments.
 - `FrontDialStackTests`: b0 clears the lunar-day pointer's and the Dragon Hand's hubs below it
   and stays under the Moon pointer, with every combination of the optional pointers.
@@ -137,6 +152,8 @@ gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
   (`sphereTurnsWithQ1`); q1 and the sphere clear in their openings, the axle from q1 to the
   sphere's center (`q1AndTheSphereTurnInTheirOpenings`). q1 set half a tooth off failed the first;
   q1 turned the wrong way failed both (one-off, step 16a).
+- The bracket and Mercury's pipe weren't seen by eye: the Circular Plate's gears hide them from
+  every angle tried with the plates hidden (one-off, step 16b).
 - Looked at, in the window with the plates hidden: q1 in its opening, the axle along the pointer,
   the sphere in its ring, and from the side b0 meshing q1 under the hub, the Dragon Hand clear
   below (one-off, step 16a).
@@ -148,9 +165,10 @@ gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
 - b0's and q1's teeth as solids: the test checks q1's tips sit in b0's gaps, not that the crown's
   teeth never touch b0's away from the tips.
 
-Pale bronze marks the hypothetical parts: the gears but r1, the arbors, pins, followers, Mercury's
-disk, the bar, b0, the tubes and the Strap. Bronze marks what survives: r1, Venus's disk and the
-D-plate (Fragment D), Spoke D's block, the pillars, and q1 (Fragment C).
+Pale bronze marks the hypothetical parts: the gears but r1, the arbors, Mercury's pipe, Venus's
+bracket, pins, followers, Mercury's disk, the bar, b0, the tubes and the Strap. Bronze marks what
+survives: r1, Venus's disk and the D-plate (Fragment D), Spoke D's block, Spoke C's raised flat,
+b1's central disk and rivets, the pillars, and q1 (Fragment C).
 
 ## Known limits
 
@@ -158,8 +176,8 @@ D-plate (Fragment D), Spoke D's block, the pillars, and q1 (Fragment C).
   the Moon pointer with nothing on it.
 
 - The axle has no bearings, straps or groove drawn: it lies half sunk in the pointer's front face.
-- The bracket on Spoke C's raised flat that holds Venus's long arbor [F2021-SI §5.4] isn't drawn,
-  nor the countersink on Spoke A, nor the rivets.
+- Venus's bracket is a plain post and arm: its shape isn't published. Spoke A's countersink
+  isn't drawn (owner, 2026-12-08).
 - Spoke D's block is drawn as a box, without its taper or pin hole.
 - Calibrating a pin gear by whole teeth re-meshes it on the original; here the pin moves on its
   disk and the gear's teeth stay put.
@@ -183,6 +201,11 @@ D-plate (Fragment D), Spoke D's block, the pillars, and q1 (Fragment C).
 - **The lunar-day pointer's train isn't drawn:** BTDR2020 mount it on Spoke D's block, which the
   2021 model uses for the mean Sun's bar, and it needs about three more layers in a space the 2021
   trains fill; the train has drawn little interest beyond the 354-hole count (owner, 2026-12-07).
+- **Venus's bracket's arm at the D-plate's depth,** not in a layer of its own: adding a layer
+  would move every depth in the 15.0 mm; the D-plate lies along the Strap, clear of Spoke C, so
+  the depth is free there (step 16b).
+- **Mercury's arbor fixed, its gears on a pipe,** as F2021-SI §6.2.8 has it, not the arbor turning
+  with its gears as from step 7c to 16a (step 16b).
 - **The Strap is drawn pale:** none survives, only the short pillars it sat on (step 7c). Its
   evidence class is reconstructed, inferred from the pillars [F2021-SI §5.2]: the evidence view
   tints it blue ([evidence-view.md](evidence-view.md), step 11).
