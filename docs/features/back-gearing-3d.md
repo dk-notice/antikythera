@@ -83,8 +83,8 @@ one for the front's ring display. All are shown unless the list says otherwise.
 - **n1's teeth**: m2's measured teeth are shallow (root 3.7, tip 4.0 mm [F2021-SI Table S8]). A
   full module of tooth on the hypothetical n1 would reach below m2's root circle with the axes
   18 mm apart, so n1's tips stop 0.1 mm short of it (14.2 mm from n).
-- **Shafts** (`BackLayout.shaft`): 1 mm in radius, from an axis's frontmost gear to its backmost,
-  or on to the back plate for an axis that carries a dial's pointer.
+- **Shafts** (`BackLayout.shaft`): 1 mm in radius, from the middle of an axis's frontmost gear to
+  that of its backmost, or on to the back plate's middle for an axis that carries a dial's pointer.
 - **Drawing** (`MechanismScene`): each mesh is built once; for a date each gear is turned about
   its own axis and moved to its place. Surviving gears are `Material.bronze`, hypothetical ones
   `Material.paleBronze`.
@@ -113,7 +113,7 @@ one for the front's ring display. All are shown unless the list says otherwise.
   240 moments from 500 BC to AD 2097 (`pinStaysInItsSlot`); b3's turn since the epoch equals the
   Moon pointer's to 1e-7° at the same moments (`b3FollowsTheMoonsLongitude`); e6 leads and lags
   e2 by arcsin(1.1/9.6) within a month and is back after one anomalistic month; k2 1.1 mm from
-  k1, both meshes loose; e1 turns with e6 and b3 against it.
+  k1, both meshes loose (at the first 20 of the moments); e1 turns with e6 and b3 against it.
 - `BackGearMeshTests/tableGearsHitNothing`: at the same moments k1 and k2 stay inside e4's ring
   and clear of every other gear and shaft in their layers, the pin clears e6's teeth, and k2's
   bracket stays in front of layer 8. `tableGearsFitTheirLayers`.

@@ -92,6 +92,9 @@ date.
 
 ## How it was checked
 
+- `ReadoutTests/anchoringCarriesEachOfModernSkysNumbersToItsField`: the App's `Anchoring` puts
+  each of `SkyMotion`'s numbers in its own field (the MechanismTests below build theirs from a
+  copy of it). With the anomaly and node swapped, it failed (one-off, step 9b).
 - `ModernSkyTests`:
   - ΔT against NASA's table within each value's standard error, and within a second where
     observed; the pieces join within 2 s.

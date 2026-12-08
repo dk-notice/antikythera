@@ -143,11 +143,73 @@ import Renderer
         #expect(viewer.moment == Epoch.moment.adding(days: Fraction(48 * 1461, 4)))
         #expect(MainDrive.angle(at: viewer.moment) == MainDrive.angle(at: Epoch.moment))
 
+        // An odd fraction of a turn is rounded to the crank's grid, not carried into the moment,
+        // so the readout and the scene don't overflow, even repeated (step 9b).
+        _ = try await Self.send("date 2026-01-01", to: path)
+        for odd in ["crank 1/999999999989", "crank 1/999999999989", "crank 1/99999989", "crank 1/7"] {
+            #expect(try await Self.send(odd, to: path).hasPrefix("date 2026-01-"), "\(odd)")
+            #expect(Crank.momentGrid % viewer.moment.julianDay.denominator == 0, "\(odd)")
+            #expect(try await Self.send("readout", to: path).contains("saros: cell "))
+            #expect(!viewer.currentScene().items.isEmpty)
+        }
+        // Near the latest date, where the moment's numerator is largest.
+        _ = try await Self.send("date 999999-12-01", to: path)
+        for odd in ["crank 1/999999999989", "crank -1/999999999989", "crank 1/7"] {
+            #expect(try await Self.send(odd, to: path).hasPrefix("date 999999-12-"), "\(odd)")
+            #expect(Crank.momentGrid % viewer.moment.julianDay.denominator == 0, "\(odd)")
+            #expect(try await Self.send("readout", to: path).contains("saros: cell "))
+            #expect(!viewer.currentScene().items.isEmpty)
+        }
+
         #expect(try await Self.send("view side", to: path) == "view side\n")
         #expect(viewer.camera == OrbitCamera(.side))
         for bad in ["crank", "crank 0", "crank x", "crank 1.5.2", "crank 100001", "crank -100001", "crank 1 turn"] {
             #expect(try await Self.send(bad, to: path).hasPrefix("error"), "\(bad)")
         }
+    }
+
+    /// Dates run from 4713 BC to the end of AD 999,999, the range `CalendarDate` names: at both
+    /// ends every reading and the whole scene are computed with every setting off its default (no
+    /// overflow trap), and a date, step, crank or run past the latest is refused or stops there,
+    /// as past the earliest (step 9b).
+    @Test func computesAtBothEndsAndRefusesPastTheLatest() async throws {
+        let renderer = try FrameRenderer()
+        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+                            moment: Epoch.moment, view: .front)
+        var time = ContinuousClock.now
+        viewer.clock = { time }
+        #expect(CalendarDate(Viewer.latest).description == "999999-12-31 23:59:59")
+
+        let offDefault = ReconstructionOptions(
+            pointerReset: .manual(lastReset: Epoch.moment), leapStep: .manual(lastStep: Epoch.moment),
+            moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: Fraction(19)), calendarRing: .lunar354,
+            planetCalibration: .exact, dragonHand: true)
+        for end in [Viewer.earliest, Viewer.latest] {
+            let anchored = ReconstructionOptions(time: .reanchored(Anchoring.reanchor(at: end)))
+            for options in [ReconstructionOptions.standard, offDefault, anchored] {
+                #expect(Readout.text(at: end, options: options).contains("saros: cell "))
+                viewer.options = options
+                _ = try viewer.perform(.date(CalendarDate(end)))
+                #expect(!viewer.currentScene().items.isEmpty)
+            }
+        }
+
+        viewer.options = .standard
+        let path = "/tmp/antikythera-test-range-\(getpid()).sock"
+        let channel = try ControlChannel(path: path) { line in await viewer.respond(to: line) }
+        defer { channel.close() }
+        #expect(try await Self.send("date 999999-12-31T23:59:59", to: path) == "date 999999-12-31 23:59:59\n")
+        #expect(try await Self.send("date 1000000-01-01", to: path).hasPrefix("error: not a date"))
+        for past in ["step 1 day", "step 1 month", "step 1 year", "crank 1"] {
+            #expect(try await Self.send(past, to: path).hasPrefix("error: after 999999-12-31 23:59:59"), "\(past)")
+        }
+        #expect(viewer.moment == Viewer.latest)
+        // Running forwards stops at the latest moment, as running backwards stops at the earliest.
+        _ = try await Self.send("date 999999-12-25", to: path)
+        _ = try await Self.send("run 1", to: path)
+        time += .seconds(10)
+        viewer.advance()
+        #expect(viewer.moment == Viewer.latest && viewer.running == nil)
     }
 
     /// `plates` shows and hides the plates, as View → Plates does: all three and the ring display,
@@ -308,5 +370,15 @@ import Renderer
         defer { first.close() }
         #expect(throws: CommandError.self) { try ControlChannel(path: path) { _ in "second" } }
         #expect(try await Self.send("readout", to: path) == "first\n")
+    }
+
+    /// A path that holds an ordinary file is refused and the file left as it was: only a socket
+    /// left behind is replaced (step 9b).
+    @Test func fileAtThePathIsRefusedAndKept() throws {
+        let path = "/tmp/antikythera-test-\(getpid())-file.sock"
+        try "keep me".write(toFile: path, atomically: false, encoding: .utf8)
+        defer { unlink(path) }
+        #expect(throws: CommandError.self) { try ControlChannel(path: path) { _ in "" } }
+        #expect(try String(contentsOfFile: path, encoding: .utf8) == "keep me")
     }
 }

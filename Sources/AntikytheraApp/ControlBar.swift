@@ -118,6 +118,6 @@ struct ControlBar: View {
 
     private func run(_ command: ControlCommand) {
         editing = false  // a button clicked while typing in the date field drops what was typed
-        _ = try? viewer.perform(command)  // a refused step (before 4713 BC) leaves the date as it was
+        _ = try? viewer.perform(command)  // a refused step (outside 4713 BC to AD 999,999) leaves the date as it was
     }
 }

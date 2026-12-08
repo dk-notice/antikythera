@@ -77,6 +77,6 @@ struct CrankKnob: View {
 
     private func turn(by turns: Fraction) {
         willTurn()
-        _ = try? viewer.perform(.crank(turns: turns))  // refused only before 4713 BC: the date stays
+        _ = try? viewer.perform(.crank(turns: turns))  // refused only outside 4713 BC to AD 999,999: the date stays
     }
 }

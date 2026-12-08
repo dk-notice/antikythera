@@ -84,7 +84,7 @@ import ModernSky
     @Test func glyphsListsEveryGlyphWithItsDates() throws {
         let lines = Readout.glyphs(at: try #require(CalendarDate("-194-05-21")).moment).split(separator: "\n")
         #expect(lines.count == 52)
-        #expect(lines[0].hasPrefix("saros cycle 0 (0 starts at the epoch); cell 1's full moon -0204-05-12 13:21:00 UT, 205 BC; 51 glyphs"))
+        #expect(lines[0].hasPrefix("saros cycle 0 (0 holds the epoch); cell 1's full moon -0204-05-12 13:21:00 UT, 205 BC; 51 glyphs"))
         #expect(lines.contains { $0.hasPrefix("Σ Η Ζ2 in cell 125: full moon -0194-05-2") })
     }
 
@@ -155,5 +155,24 @@ import ModernSky
     @Test func systemDatesBecomeJulianDays() {
         let noon = Moment(Date(timeIntervalSince1970: 946_728_000))
         #expect(noon.julianDay == Fraction(2_451_545))
+    }
+
+    /// The App's `Anchoring` hands each of ModernSky's numbers to its own field of `Reanchor.Sky`:
+    /// the re-anchor tests in MechanismTests build their `Reanchor` from a copy of it, so this
+    /// checks the code the window runs (step 9b).
+    @Test func anchoringCarriesEachOfModernSkysNumbersToItsField() throws {
+        let moment = try #require(CalendarDate("1977-05-19")).moment
+        let sky = Anchoring.reanchor(at: moment).sky
+        let motion = SkyMotion(fromJulianDayUT: Epoch.moment.julianDay.doubleValue, toJulianDayUT: moment.julianDay.doubleValue)
+        #expect(sky.meanSun == motion.meanSun)
+        #expect(sky.meanMoon == motion.meanMoon)
+        #expect(sky.moonAnomaly == motion.moonAnomaly)
+        #expect(sky.ascendingNode == motion.ascendingNode)
+        for name in Planet.Name.allCases {
+            let body = try #require(PlanetOrbits.Body(rawValue: name.rawValue))
+            let place = try #require(motion.planets[body])
+            #expect(sky.planets[name]?.synodicAngle == place.synodicAngle, "\(name)")
+            #expect(sky.planets[name]?.longitude == place.longitude, "\(name)")
+        }
     }
 }

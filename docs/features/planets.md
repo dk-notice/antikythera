@@ -47,7 +47,7 @@ Mars, Jupiter, Saturn and Venus bunched 38° to 45° past the Sun.*
 ```
 
 `--planet-calibration whole-tooth|exact` (whole-tooth by default) and `--dragon-hand on|off` (off
-by default) work with the window, `--render` and `--readout`; `--glyphs` and `--layout` refuse
+by default) work with the window, `--render`, `--video` and `--readout`; `--glyphs` and `--layout` refuse
 them. In the window, the Settings panel switches both
 ([window-and-commands.md](window-and-commands.md#the-settings-panel)). Over the control channel:
 

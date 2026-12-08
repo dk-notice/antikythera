@@ -4,7 +4,7 @@
 ///
 /// Conversion to and from Julian days follows Meeus's method [M1998 ch.7], worked in whole numbers
 /// so it is exact: his constants 365.25 and 30.6001 become 1461/4 and 306001/10000. Valid from
-/// Julian day 0 (4713 BC) on.
+/// Julian day 0 (4713 BC) to the end of AD 999,999 (`latestYear`).
 public struct CalendarDate: Sendable, Hashable, CustomStringConvertible {
     public let year: Int
     public let month: Int
@@ -15,10 +15,10 @@ public struct CalendarDate: Sendable, Hashable, CustomStringConvertible {
 
     /// Nil unless it is a real date and time: a month 1...12, a day that month has (29 February
     /// only in leap years), a time from 00:00:00 to 23:59:59, not in the ten days dropped in
-    /// October 1582, and not before Julian day 0.
+    /// October 1582, not before Julian day 0 and not after `latestYear`.
     public init?(year: Int, month: Int, day: Int, hour: Int = 0, minute: Int = 0, second: Int = 0) {
         guard (1...12).contains(month), (0..<24).contains(hour), (0..<60).contains(minute),
-              (0..<60).contains(second), year >= -4712 else { return nil }
+              (0..<60).contains(second), (-4712...Self.latestYear).contains(year) else { return nil }
         let julian = Self.isJulian(year: year, month: month, day: day)
         guard (1...Self.daysIn(month: month, year: year, julian: julian)).contains(day) else { return nil }
         // 5 to 14 October 1582 never happened: the 4th (Julian) was followed by the 15th (Gregorian).
@@ -88,15 +88,15 @@ public struct CalendarDate: Sendable, Hashable, CustomStringConvertible {
     /// The same day and time a number of calendar months later (negative: earlier); a year is 12.
     /// A day the month lacks becomes its last (31 January + 1 month is 28 or 29 February), and a
     /// day dropped in October 1582 becomes the 15th, the first day that exists after it. Nil
-    /// before Julian day 0.
+    /// before Julian day 0 or after `latestYear`.
     public func adding(months: Int) -> CalendarDate? {
         // Months counted from January of year 0, so BC years divide the same way as AD ones.
-        // In 128 bits, so a huge year or count can't overflow.
+        // In 128 bits, so a huge count can't overflow before the year is refused.
         let total = Int128(year) * 12 + Int128(month - 1) + Int128(months)
         let years = Self.floorDivide(total, 12)
         guard let newYear = Int(exactly: years) else { return nil }
         let newMonth = Int(total - years * 12) + 1
-        guard newYear >= -4712 else { return nil }
+        guard (-4712...Self.latestYear).contains(newYear) else { return nil }
         var newDay = min(day, Self.daysIn(month: newMonth, year: newYear,
                                           julian: Self.isJulian(year: newYear, month: newMonth, day: 1)))
         if newYear == 1582 && newMonth == 10 && (5...14).contains(newDay) { newDay = 15 }
@@ -123,6 +123,11 @@ public struct CalendarDate: Sendable, Hashable, CustomStringConvertible {
         let s = String(n)
         return String(repeating: "0", count: max(0, width - s.count)) + s
     }
+
+    /// The last year a date may have. Far past any date of interest, yet far short of where the
+    /// gear trains' 128-bit fractions overflow and trap: with a setting other than the default,
+    /// the readout traps at year 800,000,000,000,000,000 but not at 10^17 (step 9b).
+    public static let latestYear = 999_999  // chosen: not published (step 9b)
 
     /// The Julian day number of 15 October 1582, the first Gregorian date.
     static let firstGregorianDay: Int128 = 2_299_161

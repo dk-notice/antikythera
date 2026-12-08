@@ -48,6 +48,19 @@ final class Viewer {
     /// 4713 BC. A run backwards stops there.
     nonisolated static let earliest = CalendarDate(year: -4712, month: 1, day: 1)!.moment
 
+    /// The latest moment shown: the last second `CalendarDate` can name, at the end of
+    /// `CalendarDate.latestYear`. A run forwards stops there; a crank or step past it is refused,
+    /// as far beyond it the gear trains' arithmetic would overflow.
+    nonisolated static let latest = CalendarDate(year: CalendarDate.latestYear, month: 12, day: 31,
+                                                 hour: 23, minute: 59, second: 59)!.moment
+
+    /// Why `target` can't be shown, or nil.
+    nonisolated static func outOfRange(_ target: Moment) -> CommandError? {
+        if target < earliest { return CommandError("before \(CalendarDate(earliest)), the earliest date shown") }
+        if latest < target { return CommandError("after \(CalendarDate(latest)), the latest date shown") }
+        return nil
+    }
+
     /// While running, brings the moment up to where the run has got to: the window calls this
     /// before each frame, and `perform` before each command.
     func advance() {
@@ -56,6 +69,9 @@ final class Viewer {
         if reached < Self.earliest {
             moment = Self.earliest
             self.running = nil
+        } else if Self.latest < reached {
+            moment = Self.latest
+            self.running = nil
         } else if reached != moment {
             moment = reached
         }
@@ -63,9 +79,7 @@ final class Viewer {
 
     /// Shows `target`; a run carries on from there at the same speed.
     private func show(_ target: Moment) throws -> String {
-        guard !(target < Self.earliest) else {
-            throw CommandError("before \(CalendarDate(Self.earliest)), the earliest date shown")
-        }
+        if let problem = Self.outOfRange(target) { throw problem }
         moment = target
         if let running {
             self.running = Running(from: target, startedAt: clock(), daysPerSecond: running.daysPerSecond)
@@ -99,7 +113,8 @@ final class Viewer {
                 return try show(moment.adding(days: Fraction(count)))
             case .month, .year:
                 guard let date = CalendarDate(moment).adding(months: unit == .year ? count * 12 : count) else {
-                    throw CommandError("before \(CalendarDate(Self.earliest)), the earliest date shown")
+                    let beyond = count < 0 ? Self.earliest.adding(days: Fraction(-1)) : Self.latest.adding(days: Fraction(1))
+                    throw Self.outOfRange(beyond)!
                 }
                 return try show(date.moment)
             }

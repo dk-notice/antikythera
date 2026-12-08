@@ -27,7 +27,7 @@ Everything it does can also be done without the window, or sent to a running win
   ([back-dials-3d.md](back-dials-3d.md), [front-dial.md](front-dial.md),
   [circular-plate.md](circular-plate.md));
 - `--pointer-reset auto|manual` (with `--last-reset <date>`) picks how the spiral pointers get
-  back to the inner end of their slot; View → Reset Spiral Pointers resets them
+  back to the inner end of their slot; View → Reset Spiral Pointers (⇧⌘R) resets them
   ([pointer-reset.md](pointer-reset.md));
 - `--leap-step auto|manual` (with `--last-leap-step <date>`) picks how the calendar ring gets its
   extra day every fourth year, or the 354 ring its month at each intercalation; View → Step
@@ -67,8 +67,9 @@ step moves exactly one day; a month or year step keeps the day and time, a day t
 becoming its last (31 January + 1 month is 28 or 29 February, `CalendarDate.adding(months:)`).
 The date field shows the moment in historians' form, `205 BC May 12 13:21:00`, and reads that or
 the command-line form; it also takes `May 12 205 BC`, `BCE`/`CE`, and month names cut to three
-letters (`DateEntry`). Nothing earlier than 4713 BC January 1 is shown: a step there is refused
-and a run backwards stops there.
+letters (`DateEntry`). Dates run from 4713 BC January 1 to AD 999,999 December 31 23:59:59
+(`Viewer.earliest`, `Viewer.latest`): a step or crank past either end is refused, and a run stops
+there. Far past the latest year the gear trains' 128-bit arithmetic would overflow.
 
 ### The Settings panel
 
@@ -142,7 +143,8 @@ as `date` does, `crank` too, `run 30` with `running 30 days a second from <date>
 [sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `anchor`'s in [re-anchor.md](re-anchor.md), `video`'s in [video.md](video.md)), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
-`--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render` or `--video`, `--from`, `--to`,
+`--control <path>`, add `--socket <path>` before the command. `--control <path>` refuses a path
+that holds anything but a socket nobody is listening on, and leaves it alone. Options a command doesn't use (`--size` without `--render` or `--video`, `--from`, `--to`,
 `--duration`, `--fps`, `--format`, `--orbit` or `--caption` without `--video`, `--date` with `--video`, `--view` with
 `--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
@@ -207,10 +209,16 @@ positive pitch puts the camera below b1, looking up.
   `leap-step`, `step-ring`, `moon-phase` and `calendar-ring`; bad commands answered `error:` with nothing
   changed; a client that hangs up before its reply leaves the channel working; a second channel
   at a taken path is refused.
+- `ControlChannelTests/fileAtThePathIsRefusedAndKept`: `--control` at an ordinary file's path is
+  refused and the file kept.
 - `ControlChannelTests/crankAndSideView`: `crank` and `view side` ([crank.md](crank.md)).
 - `ControlChannelTests/stepsRunsAndStops`: `step`, `now`, `run` and `stop` over the socket with
   the test's own clock: a day a second for 3 s reads three days on, a date change while running
   carries on from it, a run backwards stops at 4713 BC January 1, a step before it is refused.
+- `ControlChannelTests/computesAtBothEndsAndRefusesPastTheLatest`: at 4713 BC January 1 and at the
+  end of AD 999,999 the readout and the whole scene are computed with the default settings, with
+  every setting off its default, and re-anchored there; `date`, `step` and `crank` past the
+  latest are refused and a run forwards stops there.
 - `DateEntryTests` (both typed forms, the historians' form shown and read back, mistakes
   refused), `RunningTests` (speeds read exactly; 2.5 s at a year a second backwards lands exactly
   2.5 × 365¼ days back; odd speeds stay on the millisecond grid),

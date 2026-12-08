@@ -30,8 +30,8 @@ next saros glyph: Σ Τ2 in cell 190: full moon -0207-08-12 12:10:32 UT
 ```
 
 `--glyphs` prints a header line naming the Saros cycle, then one line per glyph in cell order,
-in the same form. Cycle 0 is the one starting at the epoch (205 BC); 1 is the next, −1 the one
-before.
+in the same form. Cycle 0 is the one whose first month holds the epoch (it begins 205 BC April 29, 13 days
+before); 1 is the next, −1 the one before.
 
 ## How it works
 

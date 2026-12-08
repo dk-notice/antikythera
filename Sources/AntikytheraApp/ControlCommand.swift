@@ -95,7 +95,7 @@ enum ControlCommand: Equatable {
         switch name {
         case "date":
             guard let date = DateEntry.parse(argument) else {
-                return .failure(CommandError("not a date: \"\(argument)\" (e.g. \(DateEntry.example))"))
+                return .failure(CommandError("not a date: \"\(argument)\" (e.g. \(DateEntry.example); 4713 BC to AD 999,999)"))
             }
             return .success(.date(date))
         case "step":

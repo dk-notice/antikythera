@@ -62,3 +62,13 @@ and the open ones are large and better linked than committed.
 | `VAL2025.pdf` | VAL2025 | Valamontes 2025, "Reconstruction Model for the Antikythera Mechanism", v1.6.2, Kapodistrian Academy of Science, December 2025; no sign of peer review (62 pp.) | Not stated; not redistributed | Author's copy |
 
 On a new machine, download them from these links into `reference/papers/` under the names above.
+
+## Reading the papers
+
+- Every paper the plan uses is in `reference/papers/`, except CDC2016 (open access, read online)
+  and two books, the Almagest and Meeus's *Astronomical Algorithms* [M1998]; none is still wanted.
+- The brief in `docs/research.md` was written before the papers were in hand: check each number
+  against its paper when it is first used.
+- F2008-SI's PDF has no text layer (`pdftotext` gives nothing): read its pages as images.
+- IAM2016 §1.5 ("The Dimensions of the Antikythera Mechanism") holds most measured distances of
+  both faces; FJ2012 §2.6–2.7 and §4.2 the measurements of b1's spokes and pillars.

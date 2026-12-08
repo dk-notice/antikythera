@@ -31,8 +31,10 @@ import Testing
 
     /// Ways to read the current time. Mechanism takes the date as an input, so a dial can't
     /// depend on when the code happens to run.
-    static let clockReads = ["Date()", "Date.now", "CFAbsoluteTimeGetCurrent", "DispatchTime.now",
-                             "ContinuousClock", "SuspendingClock", "systemUptime", "mach_absolute_time"]
+    static let clockReads = ["Date()", "Date.now", ".now", "timeIntervalSinceNow", "CFAbsoluteTimeGetCurrent",
+                             "DispatchTime.now", "ContinuousClock", "SuspendingClock", "systemUptime",
+                             "mach_absolute_time", "gettimeofday", "clock_gettime", "time(nil)", "time(&",
+                             "Calendar.current", "TimeZone.current"]
 
     static let sources = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()

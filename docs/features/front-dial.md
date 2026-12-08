@@ -114,9 +114,9 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   pointer, the Dragon Hand) are a darker gray (`darkPaleBronze`), as the back pointers are dark
   bronze against bronze; the window's label reads "Pale and gray parts: hypothetical".
 - **The center:** the nested output tubes, out to the Date tube's 8.8 mm [F2021-SI p.19], each
-  each ending in its ring's disc ([circular-plate.md](circular-plate.md)), and the Moon's central arbor comes through them; the mean Sun's
+  ending in its ring's disc ([circular-plate.md](circular-plate.md)), and the Moon's central arbor comes through them; the mean Sun's
   tube runs on to b0 under the Moon pointer, which turns the crown gear q1 set in the pointer, and
-  q1 the phase sphere ([front-gearing.md](front-gearing.md)).
+  q1 the phase sphere (b0 and q1 only with the 2021 phase gearing, not Carman & Di Cocco's) ([front-gearing.md](front-gearing.md)).
 
 ## Files
 
@@ -138,8 +138,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   - the calendar has dividers at days 0, 30, … 360, with Thoth 1 straight up;
   - each name sits in the middle of its sector, inside its scale; Χηλαί and the three surviving
     month names are where they belong;
-  - the 365 holes are a day mark apart, and from about 110 years before the epoch to 110 after, in
-    automatic and in manual, the peg sits in a hole; a leap step moves it back exactly one hole;
+  - the 365 holes are a day mark apart, and from about 110 years before the epoch to 110 after, the peg
+    sits in a hole (in manual, checked at one moment); a leap step moves it back exactly one hole;
   - the Date, Sun and Moon pointers equal the mean Sun, the true Sun and the Moon's longitude, and
     the sphere's turn the phase, with both phase gearings;
   - the Date pointer against the turned ring reads `CalendarRing`'s date, automatic and manual;

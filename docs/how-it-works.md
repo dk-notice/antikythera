@@ -38,8 +38,9 @@ papers behind them), see [research.md](research.md).
   the inner end when a cycle ends. Automatic (the default) jumps it back by itself; manual stops
   it at the end until a reset, as the original needed.
 - **Reconstruction options:** every choice of reconstruction a user can switch, as one value
-  (`ReconstructionOptions`) passed into Mechanism with the moment. So far: the pointer reset, the
-  calendar ring's leap step, the Moon phase gearing and which calendar ring (365 or 354).
+  (`ReconstructionOptions`) passed into Mechanism with the moment: the pointer reset, the calendar ring's leap step, the
+  Moon phase gearing, which calendar ring (365 or 354), the planets' calibration, the Dragon Hand
+  and the time (faithful or re-anchored).
 - **Saros:** 223 months, after which eclipses repeat; the lower back spiral (4 turns, 223 cells).
 - **Eclipse glyph:** a small inscription in a Saros cell: Σ if a lunar eclipse is possible at that
   month's full moon, Η if a solar one is possible at its new moon, and an index letter (Α1 … Ω2, then 2, 3, 4)

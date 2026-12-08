@@ -37,7 +37,7 @@ date the second of Pharmouthi, 211 days after Thoth 1 (14 October 206 BC).*
 
 prints `egyptian date: Epeiph 23 (…); ring 2 days behind, step needed`: two steps have fallen due
 since the ring was last set. `--leap-step manual` alone counts as set right at `--date`. Both work
-with the window, `--render` and `--readout`; `--glyphs` and `--layout` refuse them.
+with the window, `--render`, `--video` (counting from `--from`) and `--readout`; `--glyphs` and `--layout` refuse them.
 
 In a running window:
 
@@ -130,8 +130,8 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
     the pointer is never more than half a day from the Egyptian date.
   - A step turns the ring back exactly one hole and adds a day to the reading.
   - 19 steps fall in a Callippic cycle.
-  - Manual reads as automatic until a step falls due, then a day behind for each, and a day ahead
-    before the setting.
+  - Manual reads as automatic until a step falls due, then a day behind for each; before the setting a step is counted as
+    due the other way.
 - `ReadoutTests`, `LaunchOptionsTests/leapStepAndMoonPhaseTakeTheirSettings` and
   `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands`: the readout lines at the epoch, the
   options parsed and their misuses refused, and the commands over a socket.

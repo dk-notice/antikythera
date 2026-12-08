@@ -15,7 +15,7 @@ reconstruction a user can switch (`ReconstructionOptions`), passed into Mechanis
 Step 6a added the calendar ring's leap step ([sun-and-calendar.md](sun-and-calendar.md)) and the
 Moon phase gearing ([moon.md](moon.md)), step 6c the calendar ring, 365 or 354
 ([lunar-ring.md](lunar-ring.md)), step 7a the planets' calibration and the Dragon Hand
-([planets.md](planets.md)).
+([planets.md](planets.md)), step 8d the time, faithful or re-anchored ([re-anchor.md](re-anchor.md)).
 
 ## How to use it
 
@@ -34,9 +34,9 @@ saros: cell 223 of 223, 1.0000 through; reset needed, stopped at the outer end o
 saros glyph: none until the pointer is reset
 ```
 
-`--pointer-reset manual` alone counts as freshly reset at `--date` (the pointers stand where
+`--pointer-reset manual` alone counts as freshly reset at `--date` (`--from` for `--video`) (the pointers stand where
 automatic would put them); `--last-reset <date>` says when it was last done. Both work with the
-window, `--render` and `--readout`; `--glyphs` and `--layout` refuse them.
+window, `--render`, `--video` and `--readout`; `--glyphs` and `--layout` refuse them.
 
 In a running window:
 
@@ -48,13 +48,13 @@ scripts/control.sh reset                    # lift them back: the last reset bec
 scripts/control.sh pointer-reset auto
 ```
 
-The replies: `pointer-reset manual, last reset -0185-09-01 00:00:00 UT`, `pointer-reset
+The replies, in a window started at the epoch: `pointer-reset manual, last reset -0204-05-12 13:21:00 UT`, `pointer-reset
 automatic`, `reset spiral pointers at -0185-09-01 00:00:00 UT`, and in automatic `pointer reset
 is automatic: nothing to reset`.
 
 In the window, View → Reset Spiral Pointers (⇧⌘R) does what `reset` does, and an orange line
 under the date names the pointers that need it. The Settings panel's "Spiral pointers' reset" group
-switches between automatic and by hand, and has a Reset Spiral Pointers Now button
+switches between automatic and by hand, and in manual has a Reset Spiral Pointers Now button
 ([window-and-commands.md](window-and-commands.md#the-settings-panel)).
 
 ## How it works

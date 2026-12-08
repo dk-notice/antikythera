@@ -128,8 +128,22 @@ import Testing
         #expect(try date("1582-09-04").adding(months: 1) == date("1582-10-04"))
         #expect(try date("2026-12-07").adding(months: -24) == date("2024-12-07"))
         #expect(try date("-4712-03-01").adding(months: -3) == nil)                // before Julian day 0
-        #expect(try date("800000000000000000-01-01").adding(months: 1)?.month == 2) // no overflow
-        #expect(try date("2026-12-07").adding(months: .max) != nil)              // absurd but no trap
+        #expect(try date("999999-11-30").adding(months: 1) == date("999999-12-30"))
+        #expect(try date("999999-12-01").adding(months: 1) == nil)               // after the latest year
+        #expect(try date("2026-12-07").adding(months: .max) == nil)              // absurd but no trap
         #expect(try date("2026-12-07").adding(months: .min) == nil)
+    }
+
+    /// Dates run from 4713 BC January 1 to the end of AD 999,999: a later year would let the gear
+    /// trains' 128-bit fractions overflow and trap (step 9b).
+    @Test func refusesYearsOutsideItsRange() {
+        #expect(CalendarDate.latestYear == 999_999)
+        #expect(CalendarDate(year: 999_999, month: 12, day: 31, hour: 23, minute: 59, second: 59) != nil)
+        #expect(CalendarDate(year: 1_000_000, month: 1, day: 1) == nil)
+        #expect(CalendarDate(year: -4712, month: 1, day: 1) != nil)
+        #expect(CalendarDate(year: -4713, month: 12, day: 31) == nil)
+        for bad in ["1000000-01-01", "800000000000000000-01-01", "-4713-12-31"] {
+            #expect(CalendarDate(bad) == nil, "\(bad)")
+        }
     }
 }

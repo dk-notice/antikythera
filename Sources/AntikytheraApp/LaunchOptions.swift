@@ -21,25 +21,25 @@ import Mechanism
 ///         writes a flat drawing of one face (the back without --face), pointers at the date
 ///         (`LayoutDrawing`, `FrontLayoutDrawing`)
 ///
-/// `<reset>` is `--pointer-reset auto|manual` (the window, `--render` and `--readout`): how the spiral pointers
+/// `<reset>` is `--pointer-reset auto|manual` (the window, `--render`, `--video` and `--readout`): how the spiral pointers
 /// get back to the inner end of their slot. Manual counts as freshly reset at `--date`, unless
 /// `--last-reset <date>` names when it was last done.
 ///
-/// `<leap step>` is `--leap-step auto|manual` (the window, `--render` and `--readout`): how the calendar ring
+/// `<leap step>` is `--leap-step auto|manual` (the window, `--render`, `--video` and `--readout`): how the calendar ring
 /// gets its extra day every fourth year. Manual counts as set right at `--date`, unless
 /// `--last-leap-step <date>` names when it last was. `<moon phase>` is `--moon-phase
-/// differential|carman-di-cocco` (the window, `--render` and `--readout`), with `--sun-distance <n>`
+/// differential|carman-di-cocco` (the window, `--render`, `--video` and `--readout`), with `--sun-distance <n>`
 /// for Carman & Di Cocco: the Sun's distance in the Moon's, a whole number from 2 to 1000 (19, as
-/// Aristarchus, if not given). `--calendar-ring 365|354` (the window, `--render` and `--readout`)
+/// Aristarchus, if not given). `--calendar-ring 365|354` (the window, `--render`, `--video` and `--readout`)
 /// picks the calendar ring: the 2021 Egyptian ring (the default) or Budiselic et al.'s lunar ring
 /// with its lunar-day pointer, whose intercalations `--leap-step` then sets.
 ///
 /// `<planets>` is `--planet-calibration whole-tooth|exact` and `--dragon-hand on|off` (the window,
-/// `--render` and `--readout`): how the planets'
+/// `--render`, `--video` and `--readout`): how the planets'
 /// pin gears were set at the epoch (whole-tooth by default), and whether the hypothetical Dragon
 /// Hand is fitted (off by default).
 ///
-/// `--anchor <date>` (the window, `--render` and `--readout`) re-anchors the dials: set up again
+/// `--anchor <date>` (the window, `--render`, `--video` and `--readout`) re-anchors the dials: set up again
 /// to the sky on that date (`Reanchor`); without it they run faithfully from the epoch.
 ///
 /// `--plates` lists the plates to draw from `front`, `back`, `circular` and `display` (the ring display), comma-separated, or `none` (the default, all four:
@@ -298,11 +298,11 @@ struct LaunchOptions: Equatable {
             return .failure(CommandError("--plates is for the window and --render"))
         }
         if (glyphs || layout != nil) && arguments.contains("--pointer-reset") {
-            return .failure(CommandError("--pointer-reset is for the window, --render and --readout"))
+            return .failure(CommandError("--pointer-reset is for the window, --render, --video and --readout"))
         }
         if glyphs || layout != nil, let option = ["--leap-step", "--moon-phase", "--calendar-ring", "--planet-calibration",
                                                   "--dragon-hand", "--anchor"].first(where: arguments.contains) {
-            return .failure(CommandError("\(option) is for the window, --render and --readout"))
+            return .failure(CommandError("\(option) is for the window, --render, --video and --readout"))
         }
         if options.lastLeapStep != nil && !options.manualLeapStep {
             return .failure(CommandError("--last-leap-step needs --leap-step manual"))
