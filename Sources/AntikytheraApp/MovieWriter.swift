@@ -15,7 +15,11 @@ import Renderer
 @MainActor
 final class MovieWriter {
     private let movie: Movie
+    /// Where the finished movie (or the PNG folder) goes.
     private let url: URL
+    /// Where the movie is written until it checks out whole: beside `url`, hidden, so a failed,
+    /// cancelled or interrupted movie never replaces a good one.
+    private let partialURL: URL
     private let writer: AVAssetWriter?
     private let input: AVAssetWriterInput?
     /// macOS 27's way to feed the encoder: `append` waits until it is ready.
@@ -25,24 +29,31 @@ final class MovieWriter {
     /// Whether this writer made the PNG folder, so a failure removes it too.
     private var madeFolder = false
 
-    /// Opens the output. Replaces a movie file already at the path; a PNG folder is created if
-    /// needed, and frames already in it with the same names are replaced.
+    /// Opens the output. A movie file already at the path is replaced only once the new one is
+    /// finished; a PNG sequence needs a new or empty folder, so frames of two runs never mix.
     init(_ movie: Movie) throws {
         self.movie = movie
         url = URL(fileURLWithPath: movie.path)
+        partialURL = url.deletingLastPathComponent()
+            .appendingPathComponent(".\(url.deletingPathExtension().lastPathComponent).partial.\(url.pathExtension)")
+        var isFolder: ObjCBool = false
+        let exists = FileManager.default.fileExists(atPath: url.path, isDirectory: &isFolder)
         guard let codec = Self.codec(movie.format) else {
             writer = nil; input = nil; receiver = nil
-            var isFolder: ObjCBool = false
-            if FileManager.default.fileExists(atPath: url.path, isDirectory: &isFolder) {
+            if exists {
                 guard isFolder.boolValue else { throw CommandError("\(url.path) is a file, not a folder") }
+                guard try FileManager.default.contentsOfDirectory(atPath: url.path).filter({ !$0.hasPrefix(".") }).isEmpty else {
+                    throw CommandError("\(url.path) already holds files: PNG frames need a new or empty folder")
+                }
             } else {
                 try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false)
                 madeFolder = true
             }
             return
         }
-        try? FileManager.default.removeItem(at: url)
-        let writer = try AVAssetWriter(outputURL: url, fileType: url.pathExtension.lowercased() == "mp4" ? .mp4 : .mov)
+        if exists && isFolder.boolValue { throw CommandError("\(url.path) is a folder, not a movie file") }
+        try? FileManager.default.removeItem(at: partialURL)
+        let writer = try AVAssetWriter(outputURL: partialURL, fileType: url.pathExtension.lowercased() == "mp4" ? .mp4 : .mov)
         let settings = Self.outputSettings(codec, movie)
         // Settings the encoder can't take (a size past the hardware's limit) make
         // AVAssetWriterInput raise an Objective-C exception, which would crash the app.
@@ -87,7 +98,8 @@ final class MovieWriter {
         guard writer.status == .completed else {
             throw CommandError("the movie didn't finish (\(writer.error?.localizedDescription ?? "unknown"))")
         }
-        try await Self.check(url, frames: movie.frameCount)
+        try await Self.check(partialURL, frames: movie.frameCount)
+        _ = try FileManager.default.replaceItemAt(url, withItemAt: partialURL)
     }
 
     /// Removes what was written: the half-made movie, or the PNG frames (and their folder if this
@@ -95,7 +107,7 @@ final class MovieWriter {
     func discard() {
         if let writer {
             if writer.status == .writing { writer.cancelWriting() }
-            try? FileManager.default.removeItem(at: url)
+            try? FileManager.default.removeItem(at: partialURL)
         } else {
             for frame in written { try? FileManager.default.removeItem(at: frame) }
             if madeFolder { try? FileManager.default.removeItem(at: url) }

@@ -193,4 +193,39 @@ import Renderer
         let url = URL(fileURLWithPath: movie.path).appendingPathComponent(MovieWriter.pngName(1))
         #expect(ReferenceImageTests.readBGRA(url, width: 320, height: 200) == (try Self.rendered(asShown, frame: 1)).bgraBytes)
     }
+
+    /// A movie that doesn't finish leaves the file it would have replaced as it was, and a path
+    /// that is a folder is refused rather than emptied.
+    @Test func unfinishedMovieKeepsTheOldFile() async throws {
+        let movie = Self.movie("kept.mp4", frames: 300)
+        try FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
+        let old = Data("an earlier movie".utf8)
+        try old.write(to: URL(fileURLWithPath: movie.path))
+        let renderer = try FrameRenderer()
+        let scene = try MechanismScene(renderer: renderer)
+        let task = Task {
+            try await movie.write(scene: scene, renderer: renderer, plates: Plate.shownByDefault, options: .standard) { done in
+                if done == 3 { withUnsafeCurrentTask { $0?.cancel() } }
+            }
+        }
+        await #expect(throws: CancellationError.self) { try await task.value }
+        #expect(try Data(contentsOf: URL(fileURLWithPath: movie.path)) == old)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: Self.folder.path).filter { $0.contains("partial") }.isEmpty)
+
+        let folderPath = Self.folder.appendingPathComponent("a-folder.mov")
+        try FileManager.default.createDirectory(at: folderPath, withIntermediateDirectories: true)
+        try Data().write(to: folderPath.appendingPathComponent("keep.txt"))
+        var intoFolder = Self.movie("a-folder.mov", format: .prores)
+        intoFolder.path = folderPath.path
+        await #expect(throws: CommandError.self) { try await Self.write(intoFolder) }
+        #expect(FileManager.default.fileExists(atPath: folderPath.appendingPathComponent("keep.txt").path))
+    }
+
+    /// PNG frames go only into a new or empty folder, so two runs' frames never mix.
+    @Test func pngFramesNeedANewOrEmptyFolder() async throws {
+        let movie = Self.movie("used-frames", format: .png, frames: 2)
+        try FileManager.default.createDirectory(atPath: movie.path, withIntermediateDirectories: true)
+        try Data().write(to: URL(fileURLWithPath: movie.path).appendingPathComponent(MovieWriter.pngName(5)))
+        await #expect(throws: CommandError.self) { try await Self.write(movie) }
+    }
 }

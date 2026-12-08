@@ -138,6 +138,8 @@ private struct MomentLabel: View {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var channel: ControlChannel?
+    /// The window's viewer, so quitting can stop a movie being written.
+    private weak var viewer: Viewer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Run from `swift run` or the bare executable there is no app bundle, so macOS would treat
@@ -146,8 +148,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.activate()
     }
 
-    /// Listens for commands if `--control` asked for it; once only.
+    /// Keeps the viewer, and listens for commands if `--control` asked for it; once only.
     func startControlChannel(for viewer: Viewer) {
+        self.viewer = viewer
         guard channel == nil, case .window(let path?) = AntikytheraApp.launchOptions.action else { return }
         do {
             channel = try ControlChannel(path: path) { line in
@@ -157,6 +160,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         } catch {
             FileHandle.standardError.write(Data("Antikythera: \(error)\n".utf8))
         }
+    }
+
+    /// Quitting (or closing the window) while a movie is written cancels it first, so its
+    /// half-written file is removed rather than left behind.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard let video = viewer?.video, video.isWriting, let task = video.task else { return .terminateNow }
+        task.cancel()
+        Task {
+            await task.value
+            NSApp.reply(toApplicationShouldTerminate: true)
+        }
+        return .terminateLater
     }
 
     func applicationWillTerminate(_ notification: Notification) {

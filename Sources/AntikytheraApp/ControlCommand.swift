@@ -46,7 +46,8 @@ import Mechanism
 ///                          [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off]
 ///                          write a movie of the date range (`Movie`) with the settings and
 ///                          plates shown, from the window's camera unless a view is named; replies
-///                          at once and works on while the window runs
+///                          at once and works on while the window runs. The path can't hold a
+///                          space: words are split on spaces
 ///     video status         how far the movie has got, or how it ended
 ///     video cancel         stop it, removing what was written
 enum ControlCommand: Equatable {
