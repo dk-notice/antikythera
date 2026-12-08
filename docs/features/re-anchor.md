@@ -34,7 +34,9 @@ scripts/control.sh anchor 2026-12-07T12:00     # "anchor re-anchored to … (Dat
 scripts/control.sh anchor faithful
 ```
 
-`--anchor` takes the plain date form, as `--date` does. The `anchor` command also takes
+`--anchor` takes the plain date form, as `--date` does, or `faithful`. The window keeps the
+anchor date for the next launch and works the re-anchoring out again from it
+([saved settings](window-and-commands.md#saved-settings)). The `anchor` command also takes
 `205 BC May 12 13:21`. `--readout` prints a `time:` line, faithful or re-anchored, with the anchor
 date.
 
@@ -174,7 +176,6 @@ date.
   the sphere shows the re-anchored phase.
 - **The eccentre.** The true Sun's eccentre keeps Hipparchos' apogee at 65.5°, a built-in error
   that grows as the real apogee moves (103° today).
-- Settings, the anchor included, aren't saved between launches.
 
 ## Decisions
 
