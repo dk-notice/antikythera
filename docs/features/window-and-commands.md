@@ -99,7 +99,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Calendar ring | 365 days, Egyptian (2021 model); 354 days, lunar (correction) | `calendar-ring 365\|354` |
 | Moon phase gearing | 2021 differential; Carman & Di Cocco (hypothetical), with the Sun distance (2 to 1000, read on Return) | `moon-phase …` |
 | Planet calibration | Pin gears to a whole tooth (2021 model); Pin gears exactly (idealized) | `planet-calibration whole-tooth\|exact` |
-| Time | Faithful (2021 model); Re-anchored (modern sky, to the date shown), with the anchor date and Re-anchor to Date Shown | `anchor faithful\|<date>` |
+| Time | Faithful (2021 model); Re-anchored (modern sky), anchored to the date shown, with the anchor date and Re-anchor to Date Shown | `anchor faithful\|<date>` |
 | Evidence | Tint by evidence; Hide hypothetical parts | `evidence on\|off`, `hypothetical shown\|hidden` |
 | Show | Front plate, Back plate, Circular Plate, Ring display | `plates …` |
 | (last) | Restore Defaults: every setting above back to its default, the saved ones forgotten | `defaults` |
@@ -124,7 +124,8 @@ fails if one changes. Each other choice departs from that model like this:
 | Dragon Hand: off | The 2021 model is drawn and built with it, though its authors call it "an option" with no physical evidence; off leaves it out | [F2021 Fig. 5b; F2021-SI §6.2.3, §6.2.5] |
 
 Not departures: the leap step and the spiral pointers' reset by hand. The 2021 ring is turned back
-by hand every fourth year [F2021-SI §6.4.2]; "automatic" shows the same machine kept up to date,
+by hand every fourth year [F2021-SI §6.4.2], and the spiral pointers' followers are lifted back by
+hand [ASCE2014 §2.1]; "automatic" shows the same machine kept up to date,
 "by hand" the machine left alone. The epoch, 205 BC, isn't a setting: the 2021 papers don't give
 one, and it comes from Freeth 2014 [F2014], the same lead author.
 
@@ -195,7 +196,7 @@ scripts/control.sh step-ring                 # under manual, set the calendar ri
 scripts/control.sh moon-phase carman-di-cocco 19   # the phase gearing: differential, or carman-di-cocco [<sun distance>]
 scripts/control.sh calendar-ring 354         # the calendar ring: 365 (2021) or 354 (lunar)
 scripts/control.sh planet-calibration exact  # the planets' pin gears: whole-tooth or exact
-scripts/control.sh dragon-hand on            # the Dragon Hand: on or off
+scripts/control.sh dragon-hand off           # the Dragon Hand: on (the default) or off
 scripts/control.sh anchor 2026-12-07T12:00   # re-anchor the dials to that date's sky; anchor faithful goes back
 scripts/control.sh defaults                  # every setting back to its default, the saved ones forgotten
 scripts/control.sh video /tmp/a.mp4 from -204-05-12 to -203-05-12   # write a movie; video status, video cancel ([video.md](video.md))
@@ -304,8 +305,12 @@ positive pitch puts the camera below b1, looking up.
   `CalendarDateTests/addingMonthsKeepsTheDayAndTime`.
 - `SettingsPanelTests`: every field of `ReconstructionOptions` has a group in the panel (a new
   option fails it until it gets one), and each group's command changes its own option and no
-  other. Adding an option to `ReconstructionOptions` without a group made it fail (one-off, step
-  8b).
+  other; the groups under Alternative reconstructions are exactly the non-2021 ones, after the
+  2021 model's, each named on the closed row once in use
+  (`alternativesAreTheNon2021Choices`). Adding an option to `ReconstructionOptions` without a
+  group made it fail (one-off, step 8b).
+- `ReconstructionOptionsTests/defaultsArePure2021`: every default is the 2021 model's, each with
+  its source.
 - `SavedSettingsTests`: every setting changed in the window comes back at the next launch; an
   option on the command line wins for that launch and the saved one stays; `--defaults`,
   `--readout`, `--render` and `--video` don't read them, and `--defaults` with `--render` is
@@ -317,8 +322,9 @@ positive pitch puts the camera below b1, looking up.
   2026-12-08): started with `--control --defaults --settings`, the panel showed the leap step,
   pointer reset and Dragon Hand (fitted) above a closed Alternative reconstructions row; after
   `calendar-ring 354` and `anchor 2026-12-08` the row read "In use: 354 ring, re-anchored". A first
-  version built on a DisclosureGroup didn't open when clicked; with a button it opened and showed
-  the calendar ring, Moon phase, planet calibration (exact, as sent) and time groups.
+  version built on a DisclosureGroup didn't open when clicked; rebuilt with a button and started
+  again, with `planet-calibration exact` sent, it opened on a click and showed the calendar ring,
+  Moon phase, planet calibration (exact) and time groups.
 - `build/Antikythera.app` started with `--control`: seven settings changed over the channel, the
   app quit, the preferences file read back with each; started again with `--dragon-hand off`, the
   readout and a capture showed the six others restored (354 ring, Carman & Di Cocco at 12,
@@ -352,7 +358,7 @@ positive pitch puts the camera below b1, looking up.
 
 ## Not checked
 
-- Clicking the Settings panel's controls (the screenshot only showed it), Restore Defaults
+- Clicking the Settings panel's controls other than the Alternative reconstructions row, Restore Defaults
   among them, and how it looks and reads: by hand.
 - How dragging, scrolling and pinching feel (the crank knob too), the date label's look ("Reset needed" and
   "Calendar ring off" included), View → Plates, View → Reset Spiral Pointers and View → Step
