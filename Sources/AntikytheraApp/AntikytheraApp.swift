@@ -81,6 +81,9 @@ struct AntikytheraApp: App {
                         .keyboardShortcut("b", modifiers: [.command, .option])
                     PlatesMenu(viewer: viewer)
                     Menu("Show Train") { TrainPicker(viewer: viewer).pickerStyle(.inline).labelsHidden() }
+                    Toggle("Exploded View", isOn: Binding(get: { viewer.exploded.amount > 0 },
+                                                          set: { _ = try? viewer.perform(.explode(ExplodedView(amount: $0 ? 1 : 0))) }))
+                        .keyboardShortcut("x", modifiers: [.command, .option])
                     Toggle("Tint by Evidence", isOn: Binding(get: { viewer.evidence.tint },
                                                              set: { _ = try? viewer.perform(.evidence($0)) }))
                     Toggle("Hide Hypothetical Parts", isOn: Binding(get: { viewer.evidence.hidesHypothetical },

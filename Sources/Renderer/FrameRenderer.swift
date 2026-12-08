@@ -41,6 +41,8 @@ public final class FrameRenderer {
     private let depthState: MTLDepthStencilState
     private let environment: StudioEnvironment
     private var meshes: [GPUMesh] = []
+    /// Each uploaded mesh's box in its own frame, by handle (`bounds(of:)`).
+    private var meshBounds: [(min: SIMD3<Float>, max: SIMD3<Float>)] = []
     /// The resolved high-range image for each target size in use, reused frame to frame.
     private var resolvedTargets: [SIMD2<Int>: MTLTexture] = [:]
 
@@ -79,7 +81,16 @@ public final class FrameRenderer {
     /// Copies a mesh to the GPU once; draw it by its handle in any later frame.
     public func upload(_ mesh: Mesh) throws -> MeshHandle {
         meshes.append(try GPUMesh(mesh, device: device))
+        meshBounds.append(mesh.positions.dropFirst().reduce((mesh.positions[0], mesh.positions[0])) {
+            (simd_min($0.0, $1), simd_max($0.1, $1))
+        })
         return MeshHandle(index: meshes.count - 1)
+    }
+
+    /// The smallest box round a mesh, in its own frame (millimeters): the exploded view
+    /// (step 19a) works out from it how deep each part is.
+    public func bounds(of handle: MeshHandle) -> (min: SIMD3<Float>, max: SIMD3<Float>) {
+        meshBounds[handle.index]
     }
 
     /// Draws `scene` into `target` (of `colorPixelFormat`) and commits it; with a `drawable`,

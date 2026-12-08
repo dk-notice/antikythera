@@ -47,6 +47,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 16b | The fixings on b1's spokes: Venus's long arbor held at its top by a bracket on Spoke C's raised flat (a post and an arm, shape chosen); Mercury's arbor fixed in Spoke A's depressed flat, now cut 1.1 mm into b1 (owner, 2026-12-08), with 72 + 89 on a pipe turning on it; b1's central disk and a rivet on each spoke; `--connections` lists no step-16 gaps |
 | 17 | One train at a time: each output's train worked out in Mechanism's `Trains` from the audit's drives and the holders that carry a part round (not bearings or fixed holders), its turns from the teeth as exact fractions ending at the rate the model gives that output; shown alone in the window (Settings panel, View → Show Train, `train`), for `--render` and `--video` (`--train`), and printed with each part's teeth, turns and period (`--train <output>`); hypothetical trains labelled |
 | 18 | A single train on the command line: `--layout <file> --train <output>` draws one train flat on the face its gears are on (the Moon's on both), each gear's pitch circle labelled with name and teeth, pins in slots, the output in red and the `--train` table below; the front layout drawing gains the gearing on b1 and the Circular Plate; `TrainDrawingTests` checks every mesh of every train touches on paper |
+| 19a | Exploded view: the layers pulled apart along b1's axis by an amount from 0 to 1 (`ExplodedView`), worked out from the parts drawn (so one train explodes on its own layers): layer parts move a 4 mm gap per layer from b1's, shafts, tubes and pillars stretch to keep joining them, the crank and phase device move with b1 and the Moon pointer; View → Exploded View (⌥⌘X), the Settings panel's slider, `explode`, eased over a second in the window; `--explode` for `--render` and `--video`, ramped over a movie (`0:1`); not kept between launches |
 
 ## Batch-end checks
 
@@ -669,10 +670,11 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
   table below; a test that every mesh in every train touches on paper. As planned: `--layout`
   gains `--train <output>`, and the front layout draws the front gearing it lacked.
 - **19 — Seeing inside:** two sub-steps, the exploded view first (owner, 2026-12-08).
-  - **19a — Exploded view:** the layers pulled apart along their axes so each part sits at its
-    own depth with clear space between, as an amount from 0 (assembled) to 1 (fully apart), so it
-    can be animated. Worked out from each part's layer, not fixed depths, so step 22's frame
-    doesn't break it. Works with one train: one train, exploded, is the main use.
+  - **19a — Exploded view:** done (2026-12-08) ([exploded-view.md](features/exploded-view.md)).
+    Agreed with the proposal (owner, 2026-12-08): shafts, tubes and pillars stretch to keep
+    joining their layers; the layers come from the parts shown, so one train explodes on its own;
+    not kept between launches. As planned: an amount from 0 to 1, animated, worked out from each
+    part's layer, not fixed depths; works with one train.
   - **19b — Cutaway view** (owner, 2026-12-08): the nested output tubes can't be seen assembled
     or exploded; a cut through b1's axis shows each tube from its gear to its ring. A half-section
     (one plane through the axis, everything on one side discarded) and a quarter-section (two

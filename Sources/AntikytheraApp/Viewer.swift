@@ -16,6 +16,11 @@ final class Viewer {
     /// The one output whose train alone is drawn (`Trains`, step 17); nil draws every part. Not
     /// kept between launches: the window opens on the whole machine.
     var train: Trains.Output?
+    /// How far apart the parts are, or are easing to (`ExplodedView`, step 19a). As the train,
+    /// not kept between launches: the window opens assembled.
+    var exploded = ExplodedView.assembled
+    /// The ease under way to `exploded`: the amount it started from, and when.
+    @ObservationIgnored private var easing: (from: Double, startedAt: ContinuousClock.Instant)?
     /// The reconstruction options shown; under the manual pointer reset, the window keeps the
     /// moment of the last reset here.
     var options: ReconstructionOptions
@@ -109,10 +114,22 @@ final class Viewer {
     /// The lunar ring now, with the options shown (read only with the 354 ring chosen).
     var lunarRing: LunarRing { LunarRing(at: moment, options: options) }
 
+    /// How far apart the parts are drawn now: on the way to `exploded`, eased in and out over
+    /// `ExplodedView.secondsPerAmount` a whole amount, so a change is seen as movement.
+    var shownExploded: ExplodedView {
+        guard let easing else { return exploded }
+        let seconds = abs(exploded.amount - easing.from) * ExplodedView.secondsPerAmount
+        let elapsed = clock() - easing.startedAt
+        let t = (Double(elapsed.components.seconds) + Double(elapsed.components.attoseconds) * 1e-18) / max(seconds, 1e-9)
+        guard t < 1 else { return exploded }
+        let eased = t * t * (3 - 2 * t)  // smoothstep: starts and stops gently
+        return ExplodedView(amount: easing.from + (exploded.amount - easing.from) * eased)
+    }
+
     /// The scene as the window draws it now.
     func currentScene() -> RenderScene {
         scene.scene(at: moment, camera: camera.camera, plates: plates, options: options, evidence: evidence,
-                    train: train)
+                    train: train, exploded: shownExploded)
     }
 
     /// Runs one command and returns the reply: what it did, or the readout. A settings command
@@ -180,6 +197,10 @@ final class Viewer {
             if let output, !output.isFitted(options) { throw CommandError("the nodes' train needs the Dragon Hand fitted: dragon-hand on") }
             train = output
             return "train \(output?.rawValue ?? "all")"
+        case .explode(let target):
+            easing = (shownExploded.amount, clock())
+            exploded = target
+            return "explode \(ExplodedView.text(target.amount))"
         case .readout:
             return Readout.text(at: moment, options: options)
         case .pointerReset(let manual):
@@ -231,10 +252,13 @@ final class Viewer {
             evidence = .off
             plates = Plate.shownByDefault
             train = nil
+            exploded = .assembled
+            easing = nil
             return "settings at their defaults"
         case .video(var movie, let view):
             if let video, video.isWriting { throw CommandError("a movie is already being written: video cancel stops it") }
             movie.camera = view.map(OrbitCamera.init) ?? camera
+            if movie.explode == nil { movie.explode = .still(exploded.amount) }
             startVideo(movie)
             return "writing \(movie.summary) to \(movie.path)"
         case .videoStatus:

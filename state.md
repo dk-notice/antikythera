@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 18 done: a single train on the command line)
+Updated: 2026-12-08 (step 19a done: the exploded view)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -24,9 +24,10 @@ Keeping it short without losing anything:
 - Batch 3 (v0.3), "How it fits together" (steps 15–21), under way; its outline was re-read with
   the owner and kept as written (owner, 2026-12-08). Steps 15 (the connection audit), 16 (16a,
   16b: the phase device and b1's spoke fixings; no step-16 gap left in `--connections`), 17
-  (one train at a time) and 18 (a single train drawn flat, `--layout --train`) are done. What exists: the plan's table of finished steps and the
-  feature pages ([docs/features/README.md](docs/features/README.md)).
-- Next: step 19, seeing inside: 19a, the exploded view, first (`docs/plan.md`). `v1.0` ends batch 5; the batches' order
+  (one train at a time), 18 (a single train drawn flat, `--layout --train`) and 19a (the exploded
+  view) are done. What exists: the plan's table of finished steps and the feature pages
+  ([docs/features/README.md](docs/features/README.md)).
+- Next: step 19b, the cutaway view (`docs/plan.md`), reusing 19a's 0-to-1 amount. `v1.0` ends batch 5; the batches' order
   and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
 
 ## Decisions that steer future work
@@ -138,6 +139,11 @@ Only what a step in any area must respect, one line each, with who decided and w
 - A train's flat drawing (`TrainDrawing`) places each gear where the layouts do; a moved axis or
   a new mesh in a train must keep `TrainDrawingTests/everyMeshInEveryTrainTouches` passing (the
   two pitch circles 0 to 0.5 mm apart beyond their radii).
+- The exploded view (`ExplodedView`) works out each part's depth from the parts drawn, never fixed
+  depths. A new part turning about an axis across b1's needs an entry in
+  `ExplodedView.crosswiseAnchors` (`ExplodedViewTests/everyCrosswisePartHasAnAnchor`); a new
+  shaft, tube or post no longer than it is wide needs its name's kind in `joiningKinds`, or it
+  becomes a layer and holds layers together (nothing fails; look at a side view).
 - Each output's train is worked out by `Trains` from `Connections` (drives, plus holders that
   carry a part round; bearings, the back shafts and nested tubes, and fixed holders left out),
   never typed in; its turns come from the teeth and must end at the rate the model gives that
