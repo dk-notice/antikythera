@@ -25,7 +25,7 @@ struct SettingsPanel: View {
             }
             Section {
                 ForEach(Plate.allCases, id: \.self) { plate in
-                    Toggle("\(plate.rawValue.capitalized) plate", isOn: Binding(
+                    Toggle(plate.label, isOn: Binding(
                         get: { viewer.plates.contains(plate) },
                         set: { on in
                             var shown = viewer.plates
@@ -36,7 +36,7 @@ struct SettingsPanel: View {
             } header: {
                 Text("Show")
             } footer: {
-                note("Hide a plate to see the gearing behind it.")
+                note("Hide a plate or the ring display to see the gearing behind it.")
             }
         }
         .formStyle(.grouped)

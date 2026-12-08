@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9); steps 0–8d done; step 8e is next.
+**Status:** Part 1 (steps 1–9); steps 0–8e done; step 9 is next.
 
 ## Finished steps
 
@@ -34,6 +34,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 8b | The Settings panel: a side panel opened from the bar's Settings button (⌥⌘I, View → Show Settings, `--settings`) with every reconstruction option, each labelled hypothetical or a correction where it is one, and the plates; each control a command; settings not saved between launches (owner, 2026-12-07) |
 | 8c | The crank: a1 (48 teeth) meshing with b1 at 3 o'clock, the axle out of the right side and a hypothetical knob, turning with the date; a knob on the control bar to turn it and `crank <turns>`, 78.6 days a turn; a Side view (`view side`, `--view side`); the crank's turns in `--readout` |
 | 8d | Re-anchor: time faithful or re-anchored (`--anchor`, `anchor`, the Settings panel's Time group), the dials set up again on a chosen date as in 205 BC: the Sun, Moon, nodes and back dials by the sky's mean motion since the epoch (the Date pointer and calendar ring by whole holes, k1 by whole teeth), the planets to their places that day; the sky from a new `ModernSky` module Mechanism may not import (ΔT, Meeus's mean motions, Standish's planets; owner, 2026-12-07); checked two-sided against JPL's Sun, Moon and planets for AD 1950–2004 |
+| 8e | Every part held, each fixing our interpretation, always drawn in the hypothetical color: each ring a disc fixed to its own output tube, smaller discs in front; the true Sun's pointer on a post on its ring, the lunar-day pointer and the Dragon Hand moved above the golden sphere; `display` a fourth entry in the plates setting, hiding the discs and what rests on them; the Circular Plate's sub-plate held by a bar riveted to the Front Plate's back, rivet heads on it and on the fixed 56; k2's bracket and four posts holding e4 to e3; the Main Plate and frame parked for Part 2 |
 
 ## Batch-end checks
 
@@ -319,7 +320,7 @@ A date picker (BC dates included), cranking (by a knob on the bar, 8c), speed fo
 front, back and side views, orbit and zoom, and the Re-anchor setting (set the dials to look right for a chosen
 date; faithful by default), and one Settings panel for every reconstruction option (see
 `state.md`, "Decisions"). Every control also a command-line option and a control-channel command.
-Tested: the commands, through the control channel. Split into sub-steps 8a–8d (owner, 2026-12-07); 8e added by the owner the same day.
+Tested: the commands, through the control channel. Split into sub-steps 8a–8d (owner, 2026-12-07); 8e added by the owner the same day. Done.
 
 #### 8a — Date and running
 
@@ -352,15 +353,19 @@ Sun, Moon and back dials, real places for the planets), from modern formulas in 
 
 #### 8e — Every part held
 
-Added by the owner (2026-12-07), before step 9 so videos show a machine held together. Parts now
-drawn joined to nothing get a fixing, each chosen where the papers say nothing and labelled so:
-each planet's and the Sun's ring made a disc fixed to its own output tube, smaller discs in front
-(as the Date disc is drawn; F2021-SI says only that each ring is "turned by" its tube); the plates
-setting hiding the plates only, so the rings and their stones never float (whether to add a
-separate switch to hide the display, settled in the proposal); the Circular Plate's sub-plate
-fixed to the front plate (F2021-SI: the fixed 56 "rivetted to a fixed Sub-Plate (not shown)");
-k2's bracket and the fittings holding e4 to e3; holes and rivets in the plates if they fit, else
-Part 2.
+Added by the owner (2026-12-07), before step 9 so videos show a machine held together. Agreed
+with the proposal (owner, 2026-12-07): each part now joined to nothing gets a fixing, always drawn
+(no switch), in the hypothetical color and described as our interpretation of F2021's words.
+Each planet's and the Sun's ring a disc fixed to its own output tube, smaller discs in front
+(F2021-SI says only that each ring is "turned by" its tube); the true Sun's pointer on a post on
+its ring ("the true Sun ring has a little golden sphere with pointer" [F2021]), the lunar-day
+pointer and the Dragon Hand moved above the golden sphere to clear that post; the plates setting
+hiding the plates only, with `display` a fourth entry in it that hides the discs and everything
+on them; the Circular Plate's sub-plate held by a bar riveted to the Front Plate's back; k2's
+bracket and the posts holding e4 to e3; rivet heads where this step rivets something, holes in
+the plates in Part 2. The Main Plate and frame: Part 2, with the case ([ideas.md](ideas.md)). Done:
+[front-dial.md](features/front-dial.md), [circular-plate.md](features/circular-plate.md),
+[back-gearing-3d.md](features/back-gearing-3d.md).
 
 ### 9 — Video and v1.0
 

@@ -14,8 +14,9 @@ import simd
 /// (shown by default), the front one carrying the zodiac and the calendar ring (`FrontDial`). The Moon's uneven train (`LunarTable`): k1 and k2 go
 /// round with the e3/e4 table, so their places are worked out for each moment; the pin on k1 and
 /// the short axles k1 and k2 turn on go round with them. The back dials' pointers
-/// (`BackDialPointers`) and the front's ring display and pointers (`FrontDial`) are drawn with or
-/// without the plates; the engraved scales only with them. The gearing on b1's front, its pillars
+/// (`BackDialPointers`) and the front's central pointers (`FrontDial`) are drawn with or without
+/// the plates, the front's ring display and what rests on it with `Plate.display`; the engraved
+/// scales only with the plates. The gearing on b1's front, its pillars
 /// and the Strap (`FrontGearTrains`), turning with b1, are drawn always, as the back gears are.
 @MainActor
 final class MechanismScene {
@@ -33,13 +34,16 @@ final class MechanismScene {
     /// `LunarTable.pin`) and the depth of its middle.
     private let tableParts: [(on: String, mesh: MeshHandle, z: Float)]
     private let shafts: [Part]
+    /// k2's bracket and its post, and e4's posts to e3: each mesh and the depth of its middle (step 8e).
+    private let k2Bracket: MeshHandle, k2BracketZ: Float
+    private let bracketPost: (mesh: MeshHandle, z: Float), e4Post: (mesh: MeshHandle, z: Float)
     /// Each plate's parts and what they're made of: the back plate carries its engraved scales.
     private let plates: [Plate: [(part: Part, material: Material)]]
     /// The back dials' pointers, each with its dial's name, and where its middle sits front to
     /// back; placed for each moment (`BackDialPointers`).
     private let pointers: BackDialPointers
-    /// The front dial: the Dial Plate round it and the calendar ring (with the front plate), and
-    /// the ring display, pointers and spheres (always).
+    /// The front dial: the Dial Plate round it and the calendar ring (with the front plate), the
+    /// ring display with what rests on it (with `Plate.display`), and the central pointers (always).
     private let frontDial: FrontDial
     /// The gearing on b1's front, between b1 and the Strap, with the pillars and the Strap.
     private let frontGears: FrontGearTrains
@@ -68,17 +72,29 @@ final class MechanismScene {
                 : GearShape.mesh(for: spec, spokes: SpokeLayout.back(for: spec))
             return (label, try renderer.upload(shape), Float(depth(label)))
         }
-        // The pin runs from k1's middle back through k2, 0.8 mm past k2's back face, so it shows
-        // from the back. k1's axle runs forward from k1's middle to e3's, the table it is mounted
-        // on; k2's runs back from its middle as far as the pin, where a bracket (not drawn) would
-        // hold it.
-        let k2Back = depth("k2") - GearSpec.back("k2")!.thickness / 2 - 0.8  // chosen (step 4b)
+        // The pin runs from k1's middle back through k2's slot to k2's back face, so its bracket
+        // can pass behind (step 8e). k1's axle runs forward from k1's middle to e3's, the table it
+        // is mounted on; k2's runs back from its middle to the back of its bracket
+        // (`LunarTable.bracketSpan`).
         let axleRadius = 0.5  // chosen: not published (step 4b)
-        tableParts = try [("pin", depth("k1"), k2Back, LunarTable.pinRadius),
+        tableParts = try [("pin", depth("k1"), LunarTable.k2BackFace, LunarTable.pinRadius),
                           ("k1", BackLayout.middle(of: "e3"), depth("k1"), axleRadius),
-                          ("k2", depth("k2"), k2Back, axleRadius)].map { on, front, back, radius in
+                          ("k2", depth("k2"), LunarTable.bracketSpan.lowerBound, axleRadius)].map { on, front, back, radius in
             (on, try renderer.upload(ShaftShape.mesh(radius: radius, length: front - back)), Float((front + back) / 2))
         }
+        // What holds the table's parts (step 8e, our interpretation): k2's bracket, a strip from
+        // k2's axle out to its post, which runs forward to e4; e4's posts forward to e3. Drawn
+        // along +y from e, turned with the table.
+        let bracket = LunarTable.bracketSpan, w = LunarTable.bracketWidth
+        k2Bracket = try renderer.upload(PlateShape.mesh(minX: -w / 2, maxX: w / 2, minY: LunarTable.k2Distance - w / 2,
+                                                        maxY: LunarTable.fixingDistance, thickness: bracket.upperBound - bracket.lowerBound))
+        k2BracketZ = Float((bracket.lowerBound + bracket.upperBound) / 2)
+        func post(_ span: ClosedRange<Double>) throws -> (MeshHandle, Float) {
+            (try renderer.upload(ShaftShape.mesh(radius: LunarTable.postRadius, length: span.upperBound - span.lowerBound)),
+             Float((span.lowerBound + span.upperBound) / 2))
+        }
+        bracketPost = try post(LunarTable.bracketPostSpan)
+        e4Post = try post(LunarTable.e4PostSpan)
         shafts = try BackLayout.axes.map { axis in
             let span = BackLayout.shaft(of: axis)
             return Part(mesh: try renderer.upload(ShaftShape.mesh(radius: BackLayout.shaftRadius,
@@ -133,6 +149,16 @@ final class MechanismScene {
             items.append(DrawItem(mesh: part.mesh, transform: Self.placed(SIMD3(Float(center.x), Float(center.y), part.z), turnedBy: 0),
                                   material: .bronze))
         }
+        let e = BackLayout.axis("e").position
+        items.append(DrawItem(mesh: k2Bracket, transform: Self.placed(SIMD3(Float(e.x), Float(e.y), k2BracketZ),
+                                                                     turnedBy: LunarTable.tableAngle(at: moment)),
+                              material: .paleBronze))
+        let fixings = [(LunarTable.onTable(LunarTable.fixingDistance, 0, at: moment), bracketPost)]
+            + LunarTable.e4PostDirections.map { (LunarTable.onTable(LunarTable.fixingDistance, $0, at: moment), e4Post) }
+        for (p, post) in fixings {
+            items.append(DrawItem(mesh: post.mesh, transform: Self.placed(SIMD3(Float(p.x), Float(p.y), post.z), turnedBy: 0),
+                                  material: .paleBronze))
+        }
         items += shafts.map { DrawItem(mesh: $0.mesh, transform: Self.placed($0.offset, turnedBy: 0), material: .bronze) }
         items += pointers.items(at: moment, options: options)
         items += frontDial.items(at: moment, options: options)
@@ -140,6 +166,7 @@ final class MechanismScene {
         items += circularPlate.items(at: moment, showsPlate: shown.contains(.circular), options: options)
         items += crank.items(at: moment)
         if shown.contains(.front) { items += frontDial.plateItems(at: moment, options: options) }
+        if shown.contains(.display) { items += frontDial.displayItems(at: moment, options: options) }
         for plate in Plate.allCases where shown.contains(plate) {
             items += plates[plate, default: []].map {
                 DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: $0.material)

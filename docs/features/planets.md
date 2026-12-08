@@ -122,7 +122,8 @@ it ([front-dial.md](front-dial.md)), each turned to its ring's direction (`Front
   Saturn's rings a stone 1.2 mm across opposite the planet's, as F2021-SI Fig. S24 marks
   oppositions: it points at the Sun when the planet is at opposition. Sizes chosen.
 - **The Dragon Hand:** a bar through the center, reaching the true Sun's ring both ways, just above
-  the Date pointer (above the lunar-day pointer with the 354 ring). The Head, at the ascending node,
+  the golden sphere, so it passes over the Sun's post (above the lunar-day pointer with the 354
+  ring; step 8e). The Head, at the ascending node,
   ends in an arrowhead; the Tail, at the descending node, in a fork. Shape chosen; the Head and
   Tail are F2021's.
 - **Eclipse-limit triangles:** engraved on the true Sun's ring, turning with its pointer, tips

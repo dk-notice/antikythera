@@ -5,7 +5,7 @@ import simd
 
 /// The Circular Plate and what it carries apart from gears, placed for a moment: the plate on the
 /// long pillars (shown or hidden with the plates, `Plate.circular`); the fixed sub-plate behind
-/// the Front Plate; the arbors, studs and hubs through and behind the plate; the crank and pin on
+/// the Front Plate, held by a bar riveted to the Front Plate's back (step 8e); the arbors, studs and hubs through and behind the plate; the crank and pin on
 /// the true Sun's arbor and the follower that tracks the pin; the superior planets' pins; the
 /// output tubes up to their rings. The gears are drawn with the rest of the front gearing
 /// (`FrontGearTrains`). Where each part is comes from Mechanism (`CircularPlateLayout`,
@@ -21,7 +21,11 @@ struct CircularPlate {
         let z: Double
     }
 
-    private let plate: Part, subPlate: Part
+    private let plate: Part, subPlate: Part, subPlateBar: Part
+    /// A rivet's head, a low dome facing back, and the depth of its flat face: on the bar's back
+    /// and on the fixed 56's back face.
+    private let rivetHead: MeshHandle
+    private let barRivetZ: Double, fixed56RivetZ: Double
     private let arbors: [(position: PlanePoint, part: Part)]
     private let crank: Part, pin: Part, arm: Part, hub: Part
     /// Mars's, Jupiter's and Saturn's pins, each from its pin gear's face through its slot.
@@ -39,6 +43,14 @@ struct CircularPlate {
         subPlate = Part(mesh: try renderer.upload(RingShape.mesh(inner: layout.boreRadius, outer: layout.subPlateRadius,
                                                                  thickness: sub.upperBound - sub.lowerBound)),
                         z: (sub.lowerBound + sub.upperBound) / 2)
+        let barSpan = layout.subPlateBarSpan, reach = layout.subPlateBarReach
+        subPlateBar = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -layout.subPlateBarWidth / 2, maxX: layout.subPlateBarWidth / 2,
+                                                                     minY: reach.lowerBound, maxY: reach.upperBound,
+                                                                     thickness: barSpan.upperBound - barSpan.lowerBound)),
+                           z: (barSpan.lowerBound + barSpan.upperBound) / 2)
+        rivetHead = try renderer.upload(SphereShape.cabochon(diameter: layout.rivetHeadDiameter, height: layout.rivetHeadHeight))
+        barRivetZ = barSpan.lowerBound
+        fixed56RivetZ = layout.fixed56Back
         arbors = try layout.arbors.map { arbor in
             (arbor.position, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: layout.radius(of: arbor),
                                                                             length: arbor.span.upperBound - arbor.span.lowerBound)),
@@ -76,7 +88,15 @@ struct CircularPlate {
             DrawItem(mesh: part.mesh, transform: MechanismScene.placed(SIMD3(Float(p.x), Float(p.y), Float(part.z)), turnedBy: angle),
                      material: .paleBronze)
         }
-        var items = [item(subPlate)]
+        var items = [item(subPlate), item(subPlateBar, turnedBy: CircularPlateLayout.subPlateBarDirection * .pi / 180)]
+        // The rivets' heads face back: each dome turned over about x.
+        let facingBack = simd_float4x4(simd_quatf(angle: .pi, axis: [1, 0, 0]))
+        for (points, z) in [(CircularPlateLayout.subPlateBarRivets, barRivetZ), (CircularPlateLayout.fixed56Rivets, fixed56RivetZ)] {
+            items += points.map {
+                DrawItem(mesh: rivetHead, transform: MechanismScene.placed(SIMD3(Float($0.x), Float($0.y), Float(z)), turnedBy: 0) * facingBack,
+                         material: .paleBronze)
+            }
+        }
         if showsPlate { items.append(item(plate, turnedBy: b1)) }
         items += arbors.map { item($0.part, at: $0.position.turned(b1 * 180 / .pi)) }
         items.append(item(crank, at: FrontGearAngles.center(of: "true sun 56", at: moment)))

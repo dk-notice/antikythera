@@ -91,7 +91,11 @@ papers behind them), see [research.md](research.md).
   front of it. The gearing of the mean Sun, the nodes, Mercury and Venus sits between b1 and the
   Strap (step 7c), the true Sun's (step 7d) and the outer planets' (step 7e) on the Circular Plate.
 - **Sub-plate:** a small fixed plate behind the Front Plate; the Circular Plate's fixed 56 is
-  riveted to it, and the Date tube turns in it.
+  riveted to it, and the Date tube turns in it. A bar riveted to the Front Plate's back holds it
+  (step 8e, our interpretation).
+- **Ring display:** the front's nested rings (Moon at the center, then Mercury, Venus, the true
+  Sun, Mars, Jupiter, Saturn and the Date), each a disc on its own output tube; `display` in the
+  plates setting shows or hides it with everything resting on it.
 - **Fixed gear, pin gear, follower (front):** each front train starts from a gear fixed at the
   center that b1 carries the train round; for Mercury and Venus the last gear (the pin gear)
   carries a pin on a disk, and a slotted arm pivoted on the center (the follower) tracks the pin

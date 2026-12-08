@@ -28,8 +28,8 @@ the slot, riding on e3.*
 scripts/control.sh plates none                                                  # a running window: hide them
 ```
 
-In the window: View → Plates, a checkbox for each plate: front, back and the Circular Plate. All
-are shown unless the list says otherwise.
+In the window: View → Plates, a checkbox for each plate: front, back and the Circular Plate, and
+one for the front's ring display. All are shown unless the list says otherwise.
 
 ## How it works
 
@@ -56,8 +56,14 @@ are shown unless the list says otherwise.
   driver at the epoch, as for the fixed gears.
 - **k1 and k2 drawn:** solid discs (spokes' openings would fall where the pin and slot are). The
   slot runs from 7.7 to 11.5 mm out from k2's axis, 1.6 mm wide; the pin is 1.0 mm across and
-  runs from k1's middle to 0.8 mm behind k2, so it shows from the back. k1's axle runs forward
-  to e3; k2's runs 0.8 mm back, where a bracket (not drawn) would hold it. All chosen.
+  runs from k1's middle to k2's back face, so it shows in the slot from the back. k1's axle runs
+  forward to e3; k2's runs back through its bracket. All chosen.
+- **What holds the table's parts** (step 8e, our interpretation: no paper shows either fitting,
+  every size chosen; pale bronze, `LunarTable`): k2's bracket, a strip 2.4 mm wide and 0.5 mm
+  thick, 0.2 mm behind k2 and the pin's end, from k2's axle straight out to 47.1 mm from e, the
+  middle of e4's 4 mm rim; there a post 0.6 mm in radius runs forward past k2's edge to e4's back
+  face. Four such posts, evenly round on the same circle, join e4's front face to e3's back face,
+  where e3's rim is.
 - **Depth** (`BackLayout.layerMiddles`): each of the ten layers of [F2008-SI Fig. 14] is as
   thick as its thickest gear, with a 0.4 mm gap after b1 and after each layer (chosen: not
   published; Fragment A packs five layers into about 8 mm [F2021-SI §5.5.2; FJ2012]). Gears share
@@ -72,8 +78,8 @@ are shown unless the list says otherwise.
 - **Spokes** (`SpokeLayout.back`, all chosen: no paper counts the back gears' spokes): four
   spokes for a gear whose root circle is 12 mm or more, so the gearing behind shows through;
   smaller gears are solid discs. Rim, spoke width and hub scale with the gear. e4 shares its
-  layer with e5 on the same axis, so it is a toothed ring with a 4 mm rim, held to e3 by fittings
-  not drawn, leaving room inside it for k1 and k2 (step 4b).
+  layer with e5 on the same axis, so it is a toothed ring with a 4 mm rim, held to e3 by four
+  posts (step 8e), leaving room inside it for k1 and k2 (step 4b).
 - **n1's teeth**: m2's measured teeth are shallow (root 3.7, tip 4.0 mm [F2021-SI Table S8]). A
   full module of tooth on the hypothetical n1 would reach below m2's root circle with the axes
   18 mm apart, so n1's tips stop 0.1 mm short of it (14.2 mm from n).
@@ -109,14 +115,20 @@ are shown unless the list says otherwise.
   e2 by arcsin(1.1/9.6) within a month and is back after one anomalistic month; k2 1.1 mm from
   k1, both meshes loose; e1 turns with e6 and b3 against it.
 - `BackGearMeshTests/tableGearsHitNothing`: at the same moments k1 and k2 stay inside e4's ring
-  and clear of every other gear and shaft in their layers, the pin clears e6's teeth, and nothing
-  in layer 8 lies within reach of the pin's stub. `tableGearsFitTheirLayers`.
+  and clear of every other gear and shaft in their layers, the pin clears e6's teeth, and k2's
+  bracket stays in front of layer 8. `tableGearsFitTheirLayers`.
+- `BackGearMeshTests/tableFixingsHitNothing` (step 8e): k2's bracket post and e4's posts on e4's
+  rim and e3's, outside k2's teeth; the bracket a gap behind k2; each fixing's span running back
+  to front; no gear of another axis and no shaft but e's within the fixings' circle at their
+  depths, and every other gear on e inside it. Planting no gap between the bracket and k2 made it
+  fail (one-off, step 8e).
 - `ReadoutTests`: the `moon train` line at the epoch.
 - `BackLayoutTests/gearsInDifferentLayersAreApartFrontToBack`: gears in different layers never
   touch front to back, and all lie behind b1 and in front of the back plate.
   `frontPlatesStandInFrontOfThePillars`.
-- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: all three plates shown at first,
-  `plates none` changes the frame, `plates front,back,circular` brings back the same frame,
+- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: all three plates and the ring
+  display shown at first, `plates none` changes the frame, `plates front,back,circular,display`
+  brings back the same frame,
   `plates side` is refused. `LaunchOptionsTests/allPlatesAreShownUnlessListed`, and refusals in
   `refusesWhatItCantDo`.
 - `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, re-approved with the
@@ -142,12 +154,16 @@ are shown unless the list says otherwise.
 
 - The chosen depths, spokes and front plate place against the CT of Fragment A.
 - Whether the teeth's flanks cross while both tips stay in gaps: the test checks the tips only.
-- Where k1 and k2 really sit on e3, and how k2's axle is held: chosen, not measured on the CT.
+- Where k1 and k2 really sit on e3, and how k2's axle and e4 are held: chosen, not measured on the CT.
+- The bracket and posts were looked at from the back with the back plate hidden, in the window
+  over the control channel (one-off, step 8e).
 - How View → Plates looks and feels: by hand.
 
 ## Known limits
 
-- The bracket holding k2's axle and the fittings holding e4 to e3 aren't drawn.
+- k2's bracket and e4's posts are our interpretation: no paper shows how either was held.
+- Nothing drawn holds b1, the back arbors or the plates: no Main Plate or frame (Part 2, with the
+  case: [ideas.md](../ideas.md)).
 - The slot's clearance (0.3 mm either side of the pin) and the pin's stick-out are wider than a
   working part's, so the pin shows; the motion uses the published 1.1 and 9.6 mm only.
 - The Parapegma Plates are plain slabs (Part 2); no plate has holes for the shafts.
@@ -173,3 +189,6 @@ are shown unless the list says otherwise.
   from k1 [F2006], still meshes e6; it leaves e5 ~ k1 0.40 mm and k2 ~ e6 0.20 mm loose
   (owner, 2026-12-06).
 - k1 on e3's first spoke; k1 and k2 solid discs; the pin points back towards e at apogee (step 4b).
+- k2's bracket and e4's posts always drawn, in pale bronze, as our interpretation, not a switch
+  (owner, 2026-12-07); the pin shortened to k2's back face so the bracket can pass behind it
+  (step 8e).

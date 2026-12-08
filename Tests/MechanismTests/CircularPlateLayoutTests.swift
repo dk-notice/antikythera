@@ -79,6 +79,35 @@ import Testing
         #expect(CircularPlateLayout.layerMiddle(5) + 0.65 < CircularPlateLayout.plateBack)
     }
 
+    /// The sub-plate is held (step 8e): its bar overlaps it and lies against the Front Plate's
+    /// back face, reaching past the Dial Plate's cutout to rivets on solid plate, beyond b1's
+    /// teeth and the Circular Plate; it passes a gap over the long pillars' tops, the only parts
+    /// turning below it that far out. The fixed 56's rivet heads stay a gap clear of the plate.
+    @Test func subPlateIsHeldByItsBar() {
+        let layout = CircularPlateLayout.self
+        #expect(layout.subPlateBarReach.lowerBound < layout.subPlateRadius)
+        #expect(layout.subPlateBarSpan.upperBound == layout.subPlateSpan.upperBound)
+        #expect(abs(layout.subPlateBarSpan.upperBound - (FrontLayout.plateMiddle - FrontLayout.plateThickness / 2)) < 1e-9)
+        #expect(layout.subPlateBarSpan.upperBound - layout.subPlateBarSpan.lowerBound >= 0.5)
+        for pillar in FrontLayout.longPillars {
+            #expect(layout.subPlateBarSpan.lowerBound - (FrontGearLayout.b1Front + pillar.height) >= CircularPlateLayout.gap - 1e-9)
+        }
+        for rivet in layout.subPlateBarRivets {
+            let r = rivet.distance(to: Self.origin), head = layout.rivetHeadDiameter / 2
+            #expect(r - head > FrontLayout.dialPlateHole, "the rivet is on the plate, past the cutout")
+            #expect(r - head > GearSpec.b1.tipRadius && r - head > FrontLayout.circularPlateRadius)
+            #expect(r + head < layout.subPlateBarReach.upperBound)
+            let across = abs(FrontGearAngles.direction(of: rivet) - layout.subPlateBarDirection) * .pi / 180 * r
+            #expect(across + head < layout.subPlateBarWidth / 2, "the rivet is on the bar")
+        }
+        let fixed56Back = layout.fixed56Back
+        #expect(fixed56Back - layout.rivetHeadHeight - layout.plateFront >= 0.1)
+        for rivet in layout.fixed56Rivets {
+            let r = rivet.distance(to: Self.origin), head = layout.rivetHeadDiameter / 2
+            #expect(r - head > layout.boreRadius && r + head < FrontGearing.fixed56.rootRadius)
+        }
+    }
+
     /// The pin stays inside the follower's slot, and the follower within asin(1/24), 2.39°, of its
     /// gear's direction, on Spoke D's line.
     @Test func pinStaysInItsSlot() {
@@ -115,6 +144,21 @@ import Testing
             parts.append(Part(name: "pin \(planet)", footprint: .circle(pin, FrontGearLayout.pinRadius), depth: layout.pinSpan(planet)))
         }
         parts.append(Part(name: "sub-plate", footprint: .circle(origin, layout.subPlateRadius), depth: layout.subPlateSpan, isCentral: true))
+        // The sub-plate's bar and the rivets stand still while b1 turns: in b1's frame they go round backwards.
+        let bar = layout.subPlateBarDirection - b1
+        parts.append(Part(name: "sub-plate bar", footprint: .bar(origin.moved(layout.subPlateBarReach.lowerBound, clockwiseFromTwelve: bar),
+                                                                 origin.moved(layout.subPlateBarReach.upperBound, clockwiseFromTwelve: bar),
+                                                                 layout.subPlateBarWidth / 2),
+                          depth: layout.subPlateBarSpan))
+        for (k, rivet) in layout.subPlateBarRivets.enumerated() {
+            parts.append(Part(name: "bar rivet \(k)", footprint: .circle(rivet.turned(-b1), layout.rivetHeadDiameter / 2),
+                              depth: (layout.subPlateBarSpan.lowerBound - layout.rivetHeadHeight)...layout.subPlateBarSpan.lowerBound))
+        }
+        let fixed56Back = layout.fixed56Back
+        for (k, rivet) in layout.fixed56Rivets.enumerated() {
+            parts.append(Part(name: "56 rivet \(k)", footprint: .circle(rivet.turned(-b1), layout.rivetHeadDiameter / 2),
+                              depth: (fixed56Back - layout.rivetHeadHeight)...fixed56Back))
+        }
         let crank = layerSpan(layout.layerMiddle(layout.crankLayer), layout.crankThickness)
         let followerDepth = layerSpan(layout.layerMiddle(layout.followerLayer), layout.followerThickness)
         parts.append(Part(name: "crank", footprint: .circle(FrontGearLayout.center(of: "true sun 56"), layout.crankRadius), depth: crank))
@@ -161,6 +205,9 @@ import Testing
                                     ["follower hub", "tube trueSun"], ["fixed 56", "sub-plate"], ["pillar long 1", "tenon long 1"],
                                     ["pillar long 2", "tenon long 2"], ["pillar long 3", "tenon long 3"], ["pillar long 4", "tenon long 4"]]
         if pairs.contains(names) { return true }
+        if names == ["sub-plate", "sub-plate bar"] { return true }
+        if names.contains(where: { $0.hasPrefix("bar rivet") }) && names.contains("sub-plate bar") { return true }
+        if names.contains(where: { $0.hasPrefix("56 rivet") }) && names.contains("fixed 56") { return true }
         if superiorTouchOnPurpose(names) { return true }
         if a.name.hasPrefix("tube") && b.name.hasPrefix("tube") { return true }
         for (part, other) in [(a, b), (b, a)] where part.isCentral && other.name.hasPrefix("tube") {
@@ -209,9 +256,11 @@ import Testing
         #expect(collisions.isEmpty, "\(collisions.sorted { $0.key < $1.key }.map { "\($0.key) \(String(format: "%.2f", $0.value)) mm" })")
     }
 
-    /// Everything on the plate stays inside its edge, and the follower's arm short of it.
+    /// Everything on the plate stays inside its edge, and the follower's arm short of it. (The
+    /// sub-plate's bar and its rivets reach past it on purpose, to the Front Plate.)
     @Test func everythingIsOnThePlate() {
-        for part in Self.parts(at: Epoch.moment) where !part.name.hasPrefix("pillar") && !part.name.hasPrefix("tenon") {
+        for part in Self.parts(at: Epoch.moment)
+        where !part.name.hasPrefix("pillar") && !part.name.hasPrefix("tenon") && !part.name.hasPrefix("bar rivet") {
             if case .circle(let c, let r) = part.footprint {
                 #expect(c.distance(to: Self.origin) + r <= FrontLayout.circularPlateRadius, "\(part.name)")
             }

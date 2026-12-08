@@ -77,7 +77,7 @@ private struct PlatesMenu: View {
     var body: some View {
         Menu("Plates") {
             ForEach(Plate.allCases, id: \.self) { plate in
-                Toggle("\(plate.rawValue.capitalized) plate", isOn: Binding(
+                Toggle(plate.label, isOn: Binding(
                     get: { viewer.plates.contains(plate) },
                     set: { on in
                         var shown = viewer.plates

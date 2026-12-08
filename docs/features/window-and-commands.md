@@ -20,7 +20,8 @@ Everything it does can also be done without the window, or sent to a running win
 - `--layout` writes a flat drawing of one face as an SVG file, the back or, with `--face front`,
   the front ([layout.md](layout.md));
 - `--plates` (and View → Plates or the Settings panel in the window) picks the plates to draw: `front`, `back`
-  and `circular` (the Circular Plate on b1), all three unless the list says otherwise
+  and `circular` (the Circular Plate on b1), and `display`, the front's ring display with
+  everything resting on it; all four unless the list says otherwise
   ([back-dials-3d.md](back-dials-3d.md), [front-dial.md](front-dial.md),
   [circular-plate.md](circular-plate.md));
 - `--pointer-reset auto|manual` (with `--last-reset <date>`) picks how the spiral pointers get
@@ -81,7 +82,7 @@ where it comes from; every control runs the command beside it:
 | Planet calibration | Pin gears to a whole tooth; Pin gears exactly | `planet-calibration whole-tooth\|exact` |
 | Dragon Hand | Fitted (hypothetical) | `dragon-hand on\|off` |
 | Time | Faithful; Re-anchored (to the date shown), with the anchor date and Re-anchor to Date Shown | `anchor faithful\|<date>` |
-| Show | Front, Back and Circular plate | `plates …` |
+| Show | Front plate, Back plate, Circular Plate, Ring display | `plates …` |
 
 A setting changed over the control channel shows in the panel at once. Switching to Carman & Di
 Cocco starts at Aristarchus's 19, and picking it again keeps the distance in use; a Sun distance
@@ -96,7 +97,7 @@ line.
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
 .build/release/Antikythera --date -204-05-12T13:21 --run 365.25    # at the epoch, b1 turning once a second
 .build/release/Antikythera --settings --dragon-hand on       # the Settings panel open, the Dragon Hand fitted
-.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back|side] [--plates front,back,circular|none] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor <date>] [--size 1920x1080]
+.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back|side] [--plates front,back,circular,display|none] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor <date>] [--size 1920x1080]
 .build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor <date>]
 .build/release/Antikythera --glyphs --date -204-05-12
 .build/release/Antikythera --layout back.svg --date -204-08-25
@@ -117,7 +118,7 @@ scripts/control.sh stop                      # stop where the run has got to
 scripts/control.sh crank 1                   # turn the crank: one turn is 78.6 days ([crank.md](crank.md))
 scripts/control.sh view back                 # look at a face: front or back; side looks at the crank
 scripts/control.sh camera 30 20 400          # orbit and zoom: yaw°, pitch°, distance in mm
-scripts/control.sh plates back               # which plates to draw: a list of front, back, circular, or none
+scripts/control.sh plates back               # which plates to draw: a list of front, back, circular, display, or none
 scripts/control.sh capture frame.png         # save the window's frame
 scripts/control.sh readout                   # as --readout prints it
 scripts/control.sh pointer-reset manual      # the spiral pointers' reset: auto or manual (from auto, counts as reset now)

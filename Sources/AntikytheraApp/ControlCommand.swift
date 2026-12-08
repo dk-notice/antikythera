@@ -20,7 +20,7 @@ import Mechanism
 ///     view front|back|side   look at a face, or at the right side where the crank is
 ///     camera <yaw> <pitch> <distance>   orbit and zoom: degrees, degrees, millimeters (what
 ///                          dragging and scrolling in the window do)
-///     plates <list>|none   which plates to draw: front, back, circular, comma-separated
+///     plates <list>|none   which plates to draw: front, back, circular, display, comma-separated
 ///     capture <file.png>   save the window's frame as a PNG (an absolute path)
 ///     readout              the moment and every dial's reading, as `--readout` prints them
 ///     pointer-reset auto|manual   how the spiral pointers get back to the inner end of their slot
@@ -73,7 +73,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular,display|none, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -123,7 +123,7 @@ enum ControlCommand: Equatable {
                                                 distance: numbers[2])))
         case "plates":
             guard let plates = Plate.set(from: argument) else {
-                return .failure(CommandError("plates needs a list of front, back and circular, or none"))
+                return .failure(CommandError("plates needs a list of front, back, circular and display, or none"))
             }
             return .success(.plates(plates))
         case "capture":
