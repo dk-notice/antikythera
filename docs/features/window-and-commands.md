@@ -143,7 +143,8 @@ as `date` does, `crank` too, `run 30` with `running 30 days a second from <date>
 [sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `anchor`'s in [re-anchor.md](re-anchor.md), `video`'s in [video.md](video.md)), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
-`--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render` or `--video`, `--from`, `--to`,
+`--control <path>`, add `--socket <path>` before the command; a path holding anything but an old
+socket is refused, and the file left alone. Options a command doesn't use (`--size` without `--render` or `--video`, `--from`, `--to`,
 `--duration`, `--fps`, `--format`, `--orbit` or `--caption` without `--video`, `--date` with `--video`, `--view` with
 `--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
@@ -208,6 +209,8 @@ positive pitch puts the camera below b1, looking up.
   `leap-step`, `step-ring`, `moon-phase` and `calendar-ring`; bad commands answered `error:` with nothing
   changed; a client that hangs up before its reply leaves the channel working; a second channel
   at a taken path is refused.
+- `ControlChannelTests/fileAtThePathIsRefusedAndKept`: `--control` at an ordinary file's path is
+  refused and the file kept.
 - `ControlChannelTests/crankAndSideView`: `crank` and `view side` ([crank.md](crank.md)).
 - `ControlChannelTests/stepsRunsAndStops`: `step`, `now`, `run` and `stop` over the socket with
   the test's own clock: a day a second for 3 s reads three days on, a date change while running

@@ -363,4 +363,14 @@ import Renderer
         #expect(throws: CommandError.self) { try ControlChannel(path: path) { _ in "second" } }
         #expect(try await Self.send("readout", to: path) == "first\n")
     }
+
+    /// A path that holds an ordinary file is refused and the file left as it was: only a socket
+    /// left behind is replaced (step 9b).
+    @Test func fileAtThePathIsRefusedAndKept() throws {
+        let path = "/tmp/antikythera-test-\(getpid())-file.sock"
+        try "keep me".write(toFile: path, atomically: false, encoding: .utf8)
+        defer { unlink(path) }
+        #expect(throws: CommandError.self) { try ControlChannel(path: path) { _ in "" } }
+        #expect(try String(contentsOfFile: path, encoding: .utf8) == "keep me")
+    }
 }

@@ -49,7 +49,16 @@ final class ControlChannel: Sendable {
         }
         let listener = socket(AF_UNIX, SOCK_STREAM, 0)
         guard listener >= 0 else { throw CommandError("couldn't make a socket: \(Self.lastError)") }
-        unlink(path)  // a file left by a run that ended without closing
+        // A socket left by a run that ended without closing is replaced; anything else at the path
+        // is someone's file, and stays (step 9b: `--control notes.txt` used to delete it).
+        var existing = stat()
+        if lstat(path, &existing) == 0 {
+            guard existing.st_mode & S_IFMT == S_IFSOCK else {
+                Darwin.close(listener)
+                throw CommandError("\(path) is a file, not a socket: use --control <other path>")
+            }
+            unlink(path)
+        }
         let bound = withUnsafePointer(to: &address) {
             $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
                 bind(listener, $0, socklen_t(MemoryLayout<sockaddr_un>.size))
