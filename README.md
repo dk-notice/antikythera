@@ -46,7 +46,9 @@ versions
 - **The readings as text** (from the command line, `--readout` and `--glyphs`): every dial read by
   name, the Sun, Moon and planets' longitudes, the Moon's phase, and the eclipse each glyph
   predicts.
-- **The reconstruction's open questions as settings:** the 354-day lunar calendar ring instead of
+- **The reconstruction's open questions as settings:** the defaults are the 2021 model of Freeth
+  et al. ([the list of alternatives](docs/features/window-and-commands.md#pure-2021-and-the-alternatives)),
+  and the alternatives sit in their own section of the Settings panel: the 354-day lunar calendar ring instead of
   the 365-day one, Carman & Di Cocco's Moon phase gearing, the spiral pointers and calendar ring
   set by hand as on the original, the planets' calibration, the Dragon Hand, and the dials
   running on from 205 BC (drifting as the real machine would) or re-anchored to the sky on a date

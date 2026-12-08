@@ -21,7 +21,7 @@ Mercury turquoise (hidden under the pointers), Venus blue, Mars red, Jupiter whi
 the small stones opposite Mars, Jupiter and Saturn mark where the Sun stands at their oppositions.*
 
 ```
-$ .build/release/Antikythera --readout --date -204-05-12T13:21 --dragon-hand on
+$ .build/release/Antikythera --readout --date -204-05-12T13:21
 ...
 mercury: 58.3443° (synodic angle 234.0000°; hypothetical)
 venus: 91.7346° (synodic angle 305.7142°; hypothetical)
@@ -39,21 +39,21 @@ Mars, Jupiter, Saturn and Venus bunched 38° to 45° past the Sun.*
 
 ```
 .build/release/Antikythera --readout --date 2026-12-07 --planet-calibration exact
-.build/release/Antikythera --readout --date -100-03-21 --dragon-hand on
+.build/release/Antikythera --readout --date -100-03-21 --dragon-hand off
 ```
 
 ```
-.build/release/Antikythera --render eclipse.png --date -204-12-20T00:54 --view front --dragon-hand on
+.build/release/Antikythera --render eclipse.png --date -204-12-20T00:54 --view front
 ```
 
-`--planet-calibration whole-tooth|exact` (whole-tooth by default) and `--dragon-hand on|off` (off
-by default) work with the window, `--render`, `--video` and `--readout`; `--glyphs` and `--layout` refuse
+`--planet-calibration whole-tooth|exact` (whole-tooth by default) and `--dragon-hand on|off` (on
+by default, as in the 2021 model) work with the window, `--render`, `--video` and `--readout`; `--glyphs` and `--layout` refuse
 them. In the window, the Settings panel switches both
 ([window-and-commands.md](window-and-commands.md#the-settings-panel)). Over the control channel:
 
 ```
 scripts/control.sh planet-calibration exact   # reply: planet-calibration at the epoch, pin gears exactly
-scripts/control.sh dragon-hand on             # reply: dragon-hand on (hypothetical)
+scripts/control.sh dragon-hand off            # reply: dragon-hand off
 ```
 
 The `mercury` … `saturn` lines give where each ring's marker stands on the zodiac and the planet's
@@ -245,7 +245,9 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   lines of the Front Cover text are lost, and 145 in 46 is a preprint's reconstruction of them,
   the Goal-Year period F2021-SI §3.3.3 weighs and does not use (owner, 2026-12-07).
 - **Calibrated at the epoch to JPL's sky,** pin gears to the nearest whole tooth by default, exact
-  as a setting (owner, 2026-12-06). The step is one tooth of the pin gear (chosen): in FJ2012's
+  as a setting (owner, 2026-12-06). F2021 says only that each planet was set to the sky on a chosen
+  date; whole teeth are what its gearing allows, so whole-tooth is the pure-2021 default and exact
+  an idealization, under Alternative reconstructions (owner, 2026-12-08). The step is one tooth of the pin gear (chosen): in FJ2012's
   trains the pin gear meshes the fixed gear, so FJ2012 §3.9 steps by the fixed gear's teeth (Mars
   360°/79), but in the 2021 trains it meshes an idler, and re-meshing it there moves it a tooth of
   its own. Counted from conjunction, where the pin lies on the line through the pin gear's axis:
@@ -257,6 +259,9 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   drawn only with the Dragon Hand (step 7b).
 - **The synodic scale marks and index letters not drawn:** planned for Part 2's inscriptions
   batch with the Front Cover Inscription they index (owner, 2026-12-07).
+- **The Dragon Hand fitted by default,** labelled hypothetical: the 2021 model is drawn and built
+  with it [F2021 Fig. 5b; F2021-SI §6.2.3], though its authors offer it as "an option" with no
+  physical evidence (owner, 2026-12-08; it was off by default from step 7a).
 - **The Dragon Hand set from the Eclipse Year Model,** so it agrees with the Saros dial's glyphs,
   rather than from the real node, 0.65° away; F2021 publishes no setting (chosen, step 7a).
 - **The sky tests compare the synodic angle,** which the gearing fixes and which needs no

@@ -85,17 +85,21 @@ there. Far past the latest year the gear trains' 128-bit arithmetic would overfl
 ### The Settings panel
 
 One group for each reconstruction option, then the evidence view and the plates, in this order, each with a line saying what it is and
-where it comes from; every control runs the command beside it:
+where it comes from; every control runs the command beside it. The 2021 model's own settings come
+first; the groups whose every other choice departs from it are under **Alternative
+reconstructions**, a row closed at each launch that opens and closes with a click. While closed, it
+names any alternative in use in orange ("In use: 354 ring, re-anchored"), so none is on unseen:
 
 | Group | Choices | Command |
 |---|---|---|
-| Calendar ring | 365 days, Egyptian (2021 model); 354 days, lunar (correction) | `calendar-ring 365\|354` |
 | Leap step | Automatic; By hand, with Set Ring Right Now | `leap-step auto\|manual`, `step-ring` |
 | Spiral pointers' reset | Automatic; By hand, with Reset Spiral Pointers Now | `pointer-reset auto\|manual`, `reset` |
-| Moon phase gearing | 2021 differential; Carman & Di Cocco (hypothetical), with the Sun distance (2 to 1000, read on Return) | `moon-phase …` |
-| Planet calibration | Pin gears to a whole tooth; Pin gears exactly | `planet-calibration whole-tooth\|exact` |
 | Dragon Hand | Fitted (hypothetical) | `dragon-hand on\|off` |
-| Time | Faithful; Re-anchored (to the date shown), with the anchor date and Re-anchor to Date Shown | `anchor faithful\|<date>` |
+| *Alternative reconstructions:* | | |
+| Calendar ring | 365 days, Egyptian (2021 model); 354 days, lunar (correction) | `calendar-ring 365\|354` |
+| Moon phase gearing | 2021 differential; Carman & Di Cocco (hypothetical), with the Sun distance (2 to 1000, read on Return) | `moon-phase …` |
+| Planet calibration | Pin gears to a whole tooth (2021 model); Pin gears exactly (idealized) | `planet-calibration whole-tooth\|exact` |
+| Time | Faithful (2021 model); Re-anchored (modern sky, to the date shown), with the anchor date and Re-anchor to Date Shown | `anchor faithful\|<date>` |
 | Evidence | Tint by evidence; Hide hypothetical parts | `evidence on\|off`, `hypothetical shown\|hidden` |
 | Show | Front plate, Back plate, Circular Plate, Ring display | `plates …` |
 | (last) | Restore Defaults: every setting above back to its default, the saved ones forgotten | `defaults` |
@@ -104,6 +108,25 @@ A setting changed over the control channel shows in the panel at once. Switching
 Cocco starts at Aristarchus's 19, and picking it again keeps the distance in use; a Sun distance
 outside 2 to 1000 turns the field's border red and isn't used; one typed and left without Return
 is dropped, as in the date field.
+
+### Pure 2021 and the alternatives
+
+Every setting's default is the model of Freeth et al. 2021 and its supplement [F2021, F2021-SI]
+(sources: [docs/research.md](../research.md#sources)); `ReconstructionOptionsTests/defaultsArePure2021`
+fails if one changes. Each other choice departs from that model like this:
+
+| Choice | How it departs from 2021 | Source |
+|---|---|---|
+| Calendar ring: 354 days | A lunar calendar instead of the Egyptian 365-day year, read by a lunar-day pointer added for it (hypothetical); the hole counts favor it | Budiselic et al. 2020 [BTDR2020], Woan & Bayley 2024 [WB2024] |
+| Moon phase: Carman & Di Cocco | A pin-and-slot after the differential, showing the half moon where Aristarchus put it | Carman & Di Cocco 2016 [CDC2016] |
+| Planet calibration: exact | Each pin gear set exactly to its planet, which re-meshed gears can't be; 2021 says only that the planets were set to the sky on a chosen date, and whole teeth are what its gearing allows | Idealization (this app); whole teeth from Freeth & Jones 2012 [FJ2012 §3.9] |
+| Time: re-anchored | Every pointer set again to the modern sky on a chosen date, not left running from 205 BC | This app, with modern formulas ([re-anchor.md](re-anchor.md)) |
+| Dragon Hand: off | The 2021 model is drawn and built with it, though its authors call it "an option" with no physical evidence; off leaves it out | [F2021 Fig. 5b; F2021-SI §6.2.3, §6.2.5] |
+
+Not departures: the leap step and the spiral pointers' reset by hand. The 2021 ring is turned back
+by hand every fourth year [F2021-SI §6.4.2]; "automatic" shows the same machine kept up to date,
+"by hand" the machine left alone. The epoch, 205 BC, isn't a setting: the 2021 papers don't give
+one, and it comes from Freeth 2014 [F2014], the same lead author.
 
 ### Saved settings
 
@@ -131,7 +154,7 @@ read the saved settings: each draws or prints what its command line says, on any
 .build/release/Antikythera                                   # the window, now, from the front
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
 .build/release/Antikythera --date -204-05-12T13:21 --run 365.25    # at the epoch, b1 turning once a second
-.build/release/Antikythera --settings --dragon-hand on       # the Settings panel open, the Dragon Hand fitted
+.build/release/Antikythera --settings --dragon-hand off      # the Settings panel open, the Dragon Hand taken off
 .build/release/Antikythera --render out.png --date -204-05-12 [--view front|back|side] [--plates front,back,circular,display|none] [--evidence on|off] [--hypothetical shown|hidden] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor faithful|<date>] [--size 1920x1080]
 .build/release/Antikythera --video out.mp4 --from -204-05-12 --to -203-05-12 [--duration 10] [--fps 30] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size 1920x1080] [and --render's settings]   # see video.md
 .build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor faithful|<date>]
@@ -290,6 +313,12 @@ positive pitch puts the camera below b1, looking up.
   used; commands that aren't settings keep nothing. Each test keeps its settings in a store of its
   own, never the app's.
 - Removing the line that keeps the Dragon Hand made `SavedSettingsTests` fail (one-off, step 12).
+- The regrouped panel in the running window, with computer use (one-off, light session
+  2026-12-08): started with `--control --defaults --settings`, the panel showed the leap step,
+  pointer reset and Dragon Hand (fitted) above a closed Alternative reconstructions row; after
+  `calendar-ring 354` and `anchor 2026-12-08` the row read "In use: 354 ring, re-anchored". A first
+  version built on a DisclosureGroup didn't open when clicked; with a button it opened and showed
+  the calendar ring, Moon phase, planet calibration (exact, as sent) and time groups.
 - `build/Antikythera.app` started with `--control`: seven settings changed over the channel, the
   app quit, the preferences file read back with each; started again with `--dragon-hand off`, the
   readout and a capture showed the six others restored (354 ring, Carman & Di Cocco at 12,
@@ -361,6 +390,11 @@ positive pitch puts the camera below b1, looking up.
   `--defaults` and Restore Defaults are the ways back (step 12, owner, 2026-12-08). The manual
   reset and leap step don't keep their last moment: restored, it would often show "Reset needed"
   at once, since the window opens at now (owner, 2026-12-08).
+- The defaults are pure 2021, the model of Freeth et al. 2021 and its supplement; every other
+  choice is an alternative, grouped under Alternative reconstructions, closed at each launch so the
+  panel shows the 2021 model first (owner, 2026-12-08). The leap step, the pointer reset and the
+  Dragon Hand stay above it: the first two are ways of running the 2021 machine, the third is part
+  of the 2021 model. Opening the row is not a command or a saved setting, as showing the panel isn't.
 - Showing or hiding the panel is not a command: it changes how the window looks, not what it shows,
   and every setting inside it is one (step 8b). `--settings` opens it at launch, so the panel can
   be looked at without clicking. Hiding the control bar is the same kind of switch, with
