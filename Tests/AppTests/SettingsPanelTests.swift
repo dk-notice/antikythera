@@ -28,7 +28,7 @@ import Renderer
             .pointerReset: .pointerReset(manual: true),
             .moonPhase: .moonPhase(.carmanDiCocco(sunDistanceInMoonDistances: Fraction(19))),
             .planetCalibration: .planetCalibration(.exact),
-            .dragonHand: .dragonHand(true),
+            .dragonHand: .dragonHand(false),
             .time: .anchor(CalendarDate(year: 2000, month: 1, day: 1)!),
         ]
         #expect(Set(commands.keys) == Set(Setting.allCases))

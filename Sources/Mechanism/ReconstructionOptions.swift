@@ -1,6 +1,9 @@
 /// Every choice of reconstruction a user can switch, as one value passed into Mechanism with the
 /// moment; Mechanism never reads a setting any other way (CLAUDE.md, "Reconstruction options are
 /// data").
+///
+/// The defaults are "pure 2021", the model of Freeth et al. 2021 and its supplement [F2021,
+/// F2021-SI] (owner, 2026-12-08): every other choice is an alternative to it.
 public struct ReconstructionOptions: Sendable, Equatable {
     /// How the spiral pointers get back from the outer end of their slot to the inner end.
     public enum PointerReset: Sendable, Equatable {
@@ -67,16 +70,21 @@ public struct ReconstructionOptions: Sendable, Equatable {
     public enum PlanetCalibration: Sendable, Equatable {
         /// As on the original: the pin gear goes back where its teeth mesh, so its phase is set
         /// to the nearest whole tooth [FJ2012 §3.9]; one of its own teeth here (chosen, step 7a) (the
-        /// default, owner, 2026-12-06).
+        /// default, owner, 2026-12-06). [F2021] says only that each planet was set to the sky on a
+        /// chosen date; whole teeth are what its gearing allows, so this is pure 2021 (owner,
+        /// 2026-12-08).
         case wholeTooth
-        /// The pin gear set exactly to the planet's phase.
+        /// The pin gear set exactly to the planet's phase: an idealization, not 2021 (owner,
+        /// 2026-12-08).
         case exact
     }
 
     public var planetCalibration: PlanetCalibration
 
-    /// Whether the Dragon Hand is fitted: the 2021 model's optional, hypothetical pointer for the
-    /// Moon's nodes [F2021-SI §6.2.7] (`DragonHand`); off by default (owner, 2026-12-06).
+    /// Whether the Dragon Hand is fitted: the 2021 model's hypothetical pointer for the Moon's
+    /// nodes, which its authors added as "an option" [F2021-SI §6.2.5] (`DragonHand`). On by
+    /// default, as the 2021 model is drawn and built with it [F2021 Fig. 5b; F2021-SI §6.2.3]
+    /// (owner, 2026-12-08); off is the alternative.
     public var dragonHand: Bool
 
     /// How the dials keep time with the sky.
@@ -98,7 +106,7 @@ public struct ReconstructionOptions: Sendable, Equatable {
 
     public init(pointerReset: PointerReset = .automatic, leapStep: LeapStep = .automatic,
                 moonPhase: MoonPhase = .differential, calendarRing: CalendarRingKind = .egyptian365,
-                planetCalibration: PlanetCalibration = .wholeTooth, dragonHand: Bool = false,
+                planetCalibration: PlanetCalibration = .wholeTooth, dragonHand: Bool = true,
                 time: Time = .faithful) {
         self.time = time
         self.pointerReset = pointerReset
@@ -109,6 +117,6 @@ public struct ReconstructionOptions: Sendable, Equatable {
         self.dragonHand = dragonHand
     }
 
-    /// Every option at its default.
+    /// Every option at its default: the pure 2021 model.
     public static let standard = ReconstructionOptions()
 }
