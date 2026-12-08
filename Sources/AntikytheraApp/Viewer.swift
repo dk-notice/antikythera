@@ -11,6 +11,8 @@ final class Viewer {
     var camera: OrbitCamera
     /// Which plates are drawn (`Plate`).
     var plates: Set<Plate>
+    /// Whether parts are tinted by their evidence and hypothetical ones hidden (`EvidenceView`).
+    var evidence: EvidenceView
     /// The reconstruction options shown; under the manual pointer reset, the window keeps the
     /// moment of the last reset here.
     var options: ReconstructionOptions
@@ -38,13 +40,15 @@ final class Viewer {
     @ObservationIgnored let scene: MechanismScene
 
     init(renderer: FrameRenderer, scene: MechanismScene, moment: Moment, view: OrbitCamera.View,
-         plates: Set<Plate> = Plate.shownByDefault, options: ReconstructionOptions = .standard) {
+         plates: Set<Plate> = Plate.shownByDefault, options: ReconstructionOptions = .standard,
+         evidence: EvidenceView = .off) {
         self.renderer = renderer
         self.scene = scene
         self.moment = moment
         self.camera = OrbitCamera(view)
         self.plates = plates
         self.options = options
+        self.evidence = evidence
     }
 
     /// The earliest moment shown: the start of the first day `CalendarDate` can name, 1 January
@@ -101,7 +105,7 @@ final class Viewer {
 
     /// The scene as the window draws it now.
     func currentScene() -> RenderScene {
-        scene.scene(at: moment, camera: camera.camera, plates: plates, options: options)
+        scene.scene(at: moment, camera: camera.camera, plates: plates, options: options, evidence: evidence)
     }
 
     /// Runs one command and returns the reply: what it did, or the readout.
@@ -148,6 +152,12 @@ final class Viewer {
         case .plates(let shown):
             plates = shown
             return "plates \(Plate.text(shown))"
+        case .evidence(let tint):
+            evidence.tint = tint
+            return "evidence \(tint ? "on" : "off")"
+        case .hypothetical(let shown):
+            evidence.hidesHypothetical = !shown
+            return "hypothetical \(shown ? "shown" : "hidden")"
         case .readout:
             return Readout.text(at: moment, options: options)
         case .pointerReset(let manual):
@@ -207,15 +217,15 @@ final class Viewer {
         }
     }
 
-    /// Writes `movie` with the plates and settings shown now, as a task the window serves between
+    /// Writes `movie` with the plates, settings and evidence view shown now, as a task the window serves between
     /// frames. Settings changed while it runs don't reach it: a movie is drawn as it was asked for.
     private func startVideo(_ movie: Movie) {
         let export = VideoExport(movie: movie)
-        let (plates, options) = (plates, options)
+        let (plates, options, evidence) = (plates, options, evidence)
         video = export
         export.task = Task { [scene, renderer] in
             do {
-                try await movie.write(scene: scene, renderer: renderer, plates: plates, options: options) { done in
+                try await movie.write(scene: scene, renderer: renderer, plates: plates, options: options, evidence: evidence) { done in
                     export.framesDone = done
                 }
                 export.outcome = .finished

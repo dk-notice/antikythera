@@ -49,26 +49,28 @@ struct BackDialPointers {
         hubShaft = try renderer.upload(ShaftShape.mesh(radius: BackLayout.shaftRadius, length: plateMiddle - Self.hubMiddle))
     }
 
-    func items(at moment: Moment, options: ReconstructionOptions) -> [DrawItem] {
+    func items(at moment: Moment, options: ReconstructionOptions) -> [ScenePart] {
         let dials = BackDials(at: moment, options: options)
         let plateMiddle = BackLayout.layerMiddles[BackLayout.plateLayer]
-        var items: [DrawItem] = []
+        var items: [ScenePart] = []
         for (dial, mesh) in small {
             let angle = dials.pointerAngle(on: dial)
-            items.append(DrawItem(mesh: mesh, transform: Self.placed(dial.center, z: Self.smallMiddle, dialAngle: angle),
-                                  material: dial.isHypothetical ? .paleBronze : .darkBronze))
+            items.append(ScenePart(DrawItem(mesh: mesh, transform: Self.placed(dial.center, z: Self.smallMiddle, dialAngle: angle),
+                                            material: dial.isHypothetical ? .paleBronze : .darkBronze),
+                                   Evidence.part(dial.isHypothetical ? .callippicPointer
+                                                 : dial == BackDialLayout.exeligmos ? .exeligmosPointer : .smallPointer)))
         }
-        let spirals = [(BackDialLayout.metonic, dials.metonicCell.doubleValue, dials.metonicPointerAngle),
-                       (BackDialLayout.saros, dials.sarosCell.doubleValue, dials.sarosPointerAngle)]
-        for (layout, reading, angle) in spirals {
-            items.append(DrawItem(mesh: spiral, transform: Self.placed(layout.followerPoint(cells: reading),
-                                                                       z: Self.spiralMiddle, dialAngle: angle),
-                                  material: .darkBronze))
-            items.append(DrawItem(mesh: hub, transform: Self.placed(layout.center, z: Self.hubMiddle, dialAngle: angle),
-                                  material: .darkBronze))
-            items.append(DrawItem(mesh: hubShaft, transform: Self.placed(layout.center, z: (plateMiddle + Self.hubMiddle) / 2,
-                                                                         dialAngle: 0),
-                                  material: .bronze))
+        let spirals = [(BackDialLayout.metonic, dials.metonicCell.doubleValue, dials.metonicPointerAngle, Evidence.Part.metonicPointer),
+                       (BackDialLayout.saros, dials.sarosCell.doubleValue, dials.sarosPointerAngle, .sarosPointer)]
+        for (layout, reading, angle, pointer) in spirals {
+            items.append(ScenePart(DrawItem(mesh: spiral, transform: Self.placed(layout.followerPoint(cells: reading),
+                                                                                 z: Self.spiralMiddle, dialAngle: angle),
+                                            material: .darkBronze), Evidence.part(pointer)))
+            items.append(ScenePart(DrawItem(mesh: hub, transform: Self.placed(layout.center, z: Self.hubMiddle, dialAngle: angle),
+                                            material: .darkBronze), Evidence.part(.spiralPointerHub)))
+            items.append(ScenePart(DrawItem(mesh: hubShaft, transform: Self.placed(layout.center, z: (plateMiddle + Self.hubMiddle) / 2,
+                                                                                   dialAngle: 0),
+                                            material: .bronze), Evidence.part(.backArbor)))
         }
         return items
     }

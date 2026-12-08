@@ -229,7 +229,7 @@ The period-relation errors per synodic cycle and per year are tabulated for ever
 | Fragment D | Gear r1 radii 15.9/16.9 mm, 1.5 mm; riveted disk radius 21.5 mm, 1.0 mm; D-plate 25.3 mm wide, 1.0 mm | \[F2021-SI p.37\] |
 | Moon phase sphere | About 6 mm diameter | \[F2021-SI p.9\] |
 | Front Cover plate | 128.8 mm square (proposed), framed by a 38.3 mm moulding (Fragment 3) | \[F2021-SI p.12\] |
-| Pointers (2012 model) | 68.7 × 2.0 × 1.2 mm; surviving Saros pointer fragment 55.0 × 4.2 × 2.2 mm | \[FJ2012\] |
+| Pointers (2012 model) | 68.7 × 2.0 × 1.2 mm; surviving Metonic pointer fragment 55.0 × 4.2 × 2.2 mm, and the broken-off Exeligmos pointer's hub, 5.4 mm across, about 1.0 mm thick; no other pointer survives | \[FJ2012 §2.8\] |
 | Olympiad gearing | o1 pitch radius 12.5 mm; axes n to o 24.4 mm apart | \[F2008-SI §3.6\] |
 | Inscriptions | Letters 1.2–2.7 mm high | \[FJ2012\] |
 

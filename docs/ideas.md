@@ -54,19 +54,12 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 ## Look
 
 - **Ray tracing,** as in Lepine: bronze reflecting bronze, the stones' sparkle (Part 2).
-- **Evidence view** (**Planned: step 11,** markings in batch 3)**:** a switch that colors every part by how well it is attested: survives (the
-  30 gears of [F2021-SI Table S8]), forced by the evidence (the authors' "forced by the data":
-  Metonic, Saros and lunar-anomaly gearing), or hypothetical (planet trains, Dragon Hand,
-  Callippic gearing) [F2021-SI p.2]. Shows at a glance how much of the machine is reconstruction
-  (owner's idea, 2026-12-06; Part 2). Extended to inscriptions and markings (owner, 2026-12-06:
-  wanted): survivors in one tint, reconstructions in another, hypothetical parts flagged too.
-  Data per item: which Metonic month names survive [J2020 Table 3], the 51 surviving eclipse
-  glyphs and index letters [F2014], Fragment C's zodiac and calendar marks [CE2019; ECT2010],
-  about 80 of the calendar holes [V2025-ZOD], 27 of the 30 surviving gears in Fragment A
-  [F2021-SI p.1–2]. A field of the options value, so the command line and control channel have it.
-- **Evidence-only preset** (**Planned: step 11**)**:** one click hides every hypothetical part (planets, Dragon Hand,
-  Callippic gearing), leaving the front with the Sun and Moon only, as the Thessaloniki team's
-  models include only what is proven [AUTH2019]. A companion to the evidence view.
+- **The evidence view for inscriptions and markings** (**Planned: batch 3**; owner, 2026-12-06:
+  wanted): the parts' evidence view (step 11, [evidence-view.md](features/evidence-view.md))
+  extended to the engraving, survivors in one tint, reconstructions in another, hypothetical
+  marks flagged too. Data per item: which Metonic month names survive [J2020 Table 3], the
+  surviving eclipse glyphs and index letters [F2014], Fragment C's zodiac and calendar marks
+  [CE2019; ECT2010], about 80 of the calendar holes [V2025-ZOD].
 - **Fragments in place:** the real fragments' scans (A, B, C, G-1, CC BY 4.0 [NYU-FRAG])
   superimposed on the model where they belong, semi-transparent, aligned to their gears. Needs
   each scan fitted into place; only those four fragments are scanned openly (owner's idea,

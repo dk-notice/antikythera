@@ -76,8 +76,9 @@ jumps back to the inner end. This is the automatic pointer reset (the default); 
 stops the pin at the slot's end ([pointer-reset.md](pointer-reset.md)). With the pin on an inner turn, the far end of the bar sticks out past the hub.
 
 **The small pointers** turn on their axes: a bar from 3 mm behind the axis to 1 mm short of the
-rim, on a hub of 2 mm radius; 1.6 mm wide and 1 mm thick. No small pointer survives: all
-chosen.
+rim, on a hub of 2 mm radius; 1.6 mm wide and 1 mm thick, all chosen. Of the small pointers
+only the Exeligmos pointer's broken-off hub survives, 5.4 mm across and about 1.0 mm thick
+[FJ2012 §2.8].
 
 **Depths**, front to back behind the plate's back face (`BackDialPointers`): the engraved lines
 (0.05 mm proud); 0.3 mm behind the face, the small pointers (1 mm); another 0.3 mm, the spiral

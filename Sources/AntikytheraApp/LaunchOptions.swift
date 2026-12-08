@@ -3,13 +3,13 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--view front|back|side] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--view front|back|side] [--plates <list>] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--control [<socket path>]]
 ///         opens the window, running from the date if --run says how fast (`Running.speed`),
 ///         with its Settings panel shown if --settings asks and its control bar hidden if --no-bar does;
 ///         --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--size <w>x<h>]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
-///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<reset>] … [--anchor <date>]
+///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [<reset>] … [--anchor <date>]
 ///         writes a movie of the date range (`Movie`): 10 seconds at 30 frames a second, 1920x1080
 ///         H.264 with the date caption, unless told otherwise; manual settings count as set right at --from
 ///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>]
@@ -42,6 +42,10 @@ import Mechanism
 /// `--anchor <date>` (the window, `--render`, `--video` and `--readout`) re-anchors the dials: set up again
 /// to the sky on that date (`Reanchor`); without it they run faithfully from the epoch.
 ///
+/// `<evidence>` is `--evidence on|off` and `--hypothetical shown|hidden` (the window, `--render`
+/// and `--video`): whether every part is tinted by its evidence, and whether hypothetical parts are
+/// drawn (`EvidenceView`); off and shown by default.
+///
 /// `--plates` lists the plates to draw from `front`, `back`, `circular` and `display` (the ring display), comma-separated, or `none` (the default, all four:
 /// `Plate.shownByDefault`).
 ///
@@ -64,6 +68,9 @@ struct LaunchOptions: Equatable {
     var date: CalendarDate?
     var view = OrbitCamera.View.front
     var plates = Plate.shownByDefault
+    /// `--evidence on` tints parts by their evidence, `--hypothetical hidden` leaves hypothetical
+    /// ones out; both off by default.
+    var evidence = EvidenceView.off
     var manualPointerReset = false
     /// Nil: at the moment shown.
     var lastReset: CalendarDate?
@@ -84,12 +91,13 @@ struct LaunchOptions: Equatable {
     var bar = true
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--view front|back|side] [--plates front,back,circular,display|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display|none] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--size <width>x<height>]
-               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--view front|back|side] [--plates front,back,circular,display|none] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display|none] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>] [--size <width>x<height>]
+               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor <date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
+        <evidence> is [--evidence on|off] [--hypothetical shown|hidden]
         <reset> is --pointer-reset auto|manual [--last-reset <date>]
         <leap step> is --leap-step auto|manual [--last-leap-step <date>]
         <moon phase> is --moon-phase differential|carman-di-cocco [--sun-distance <2...1000>]
@@ -205,6 +213,16 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--plates needs a list of front, back, circular and display, or none"))
                 }
                 options.plates = plates
+            case "--evidence":
+                guard let text = rest.popFirst(), let tint = onOff(text) else {
+                    return .failure(CommandError("--evidence needs on or off"))
+                }
+                options.evidence.tint = tint
+            case "--hypothetical":
+                guard let text = rest.popFirst(), let shown = shownHidden(text) else {
+                    return .failure(CommandError("--hypothetical needs shown or hidden"))
+                }
+                options.evidence.hidesHypothetical = !shown
             case "--pointer-reset":
                 guard let text = rest.popFirst(), let manual = pointerReset(text) else {
                     return .failure(CommandError("--pointer-reset needs auto or manual"))
@@ -304,6 +322,9 @@ struct LaunchOptions: Equatable {
         if (readout || glyphs || layout != nil) && arguments.contains("--plates") {
             return .failure(CommandError("--plates is for the window and --render"))
         }
+        if readout || glyphs || layout != nil, let option = ["--evidence", "--hypothetical"].first(where: arguments.contains) {
+            return .failure(CommandError("\(option) is for the window, --render and --video"))
+        }
         if (glyphs || layout != nil) && arguments.contains("--pointer-reset") {
             return .failure(CommandError("--pointer-reset is for the window, --render, --video and --readout"))
         }
@@ -385,6 +406,15 @@ struct LaunchOptions: Equatable {
         switch text {
         case "on": true
         case "off": false
+        default: nil
+        }
+    }
+
+    /// `shown` true, `hidden` false; anything else nil. For `--hypothetical` and the `hypothetical` command.
+    static func shownHidden(_ text: String) -> Bool? {
+        switch text {
+        case "shown": true
+        case "hidden": false
         default: nil
         }
     }

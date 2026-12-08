@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-07 (step 10 done; next step 11)
+Updated: 2026-12-07 (step 11 done; next step 12)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -27,8 +27,9 @@ Keeping it short without losing anything:
   what Part 1 had to meet: `docs/plan.md`, Part 1. The owner used v1.0 by hand: it works and the
   controls feel good (owner, 2026-12-07).
 - Batch 2 (v1.1), "Honest and explained", is steps 10–14 in `docs/plan.md`; batches 3–6 are
-  outlines there (owner, 2026-12-07). Step 10 (cleanup: re-anchoring checked in
-  Mechanism) is done, with no fault found. Next: step 11 (evidence view) with `/next-step`.
+  outlines there (owner, 2026-12-07). Steps 10 (cleanup: re-anchoring checked in Mechanism)
+  and 11 (evidence view: [evidence-view.md](docs/features/evidence-view.md)) are done. Next:
+  step 12 (guide mode) with `/next-step`.
 - Lepine (`dk-notice/lepine`, beside this project) is still the source for anything more of its
   renderer (ray tracing in Part 2); Foldscape (`dk-notice/foldscape`) was the model for video.
 - Reading the papers: `ASSETS.md`, "Reading the papers".
@@ -122,6 +123,10 @@ Only what a step in any area must respect, one line each, with who decided and w
   (`ArchitectureTests`). A change to a train or a starting reading must keep `ReanchorTests` and
   the two-sided `ReanchorSkyTests` passing; JPL's modern Sun and Moon are refetched only with
   `scripts/fetch-sky.py`.
+- Every drawn part carries its evidence class from Mechanism's `Evidence` (a `ScenePart`); a new
+  part gets one with a source, and the App decides none of its own. The plain look keeps its
+  materials; the evidence view (`EvidenceView`, a view setting like the plates, owner,
+  2026-12-07) tints and hides by class (`EvidenceTests`, `EvidenceViewTests`).
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   panel (`SettingsPanelTests`); a stopped spiral pointer reads
@@ -196,6 +201,9 @@ place, ray tracing, the case and inscriptions, a keyframed camera for videos.
 - Re-anchored: the mean Sun to the nearest hole (≤ 0.49°), the anomaly to the nearest tooth of k1;
   b0 and q1 drawn faithfully; the glyphs stay those of the cycles after 205 BC
   ([re-anchor.md](docs/features/re-anchor.md), Known limits).
+- The evidence view tints a part whole if any piece survives; in the plain look m3, n1, n3, the
+  Strap, the Circular Plate and the Date tube are pale though reconstructed
+  ([evidence-view.md](docs/features/evidence-view.md), Known limits).
 - Movies are 8-bit; the `video` command's path can't hold a space
   ([video.md](docs/features/video.md), Known limits).
 - The Egyptian day is counted from midnight UT, not dawn at Alexandria

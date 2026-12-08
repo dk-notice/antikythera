@@ -12,8 +12,10 @@ import simd
 /// `FrontGearAngles`); this only draws them. Built in steps 7d and 7e
 /// (docs/features/circular-plate.md).
 ///
-/// All pale bronze, as hypothetical: no part of the plate or its gearing survives, only the long
-/// pillars it sat on (CLAUDE.md, "Code style for this project").
+/// All pale bronze: no part of the plate or its gearing survives, only the long pillars it sat on
+/// (CLAUDE.md, "Code style for this project"). All hypothetical (`Evidence.Part.frontGearing`)
+/// but the plate itself, inferred from the long pillars, and the Date tube on it, which carries the
+/// Date ring: reconstructed (`Evidence.Part.circularPlate`, `.dateTube`).
 @MainActor
 struct CircularPlate {
     private struct Part {
@@ -32,7 +34,7 @@ struct CircularPlate {
     private let superiorPins: [(planet: Planet.Name, part: Part)]
     /// Each output tube, from its follower or output gear (the Date tube from the plate's front) to
     /// its ring.
-    private let tubes: [Part]
+    private let tubes: [(tube: CircularPlateLayout.Tube, part: Part)]
 
     init(renderer: FrameRenderer) throws {
         let layout = CircularPlateLayout.self
@@ -77,34 +79,36 @@ struct CircularPlate {
         tubes = try CircularPlateLayout.Tube.allCases.map { tube in
             let ring = rings[tube]!
             let start = layout.tubeStart(tube), end = FrontDial.discMiddle(ring)
-            return Part(mesh: try renderer.upload(ShaftShape.mesh(radius: layout.tubeRadius(tube), length: end - start)),
-                        z: (start + end) / 2)
+            return (tube, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: layout.tubeRadius(tube), length: end - start)),
+                               z: (start + end) / 2))
         }
     }
 
-    func items(at moment: Moment, showsPlate: Bool, options: ReconstructionOptions) -> [DrawItem] {
+    func items(at moment: Moment, showsPlate: Bool, options: ReconstructionOptions) -> [ScenePart] {
         let b1 = MainDrive.angle(at: moment)
-        func item(_ part: Part, at p: PlanePoint = PlanePoint(x: 0, y: 0), turnedBy angle: Double = 0) -> DrawItem {
-            DrawItem(mesh: part.mesh, transform: MechanismScene.placed(SIMD3(Float(p.x), Float(p.y), Float(part.z)), turnedBy: angle),
-                     material: .paleBronze)
+        let evidence = Evidence.part(.frontGearing)
+        func item(_ part: Part, at p: PlanePoint = PlanePoint(x: 0, y: 0), turnedBy angle: Double = 0,
+                  evidence: Evidence = evidence) -> ScenePart {
+            ScenePart(DrawItem(mesh: part.mesh, transform: MechanismScene.placed(SIMD3(Float(p.x), Float(p.y), Float(part.z)), turnedBy: angle),
+                               material: .paleBronze), evidence)
         }
         var items = [item(subPlate), item(subPlateBar, turnedBy: CircularPlateLayout.subPlateBarDirection * .pi / 180)]
         // The rivets' heads face back: each dome turned over about x.
         let facingBack = simd_float4x4(simd_quatf(angle: .pi, axis: [1, 0, 0]))
         for (points, z) in [(CircularPlateLayout.subPlateBarRivets, barRivetZ), (CircularPlateLayout.fixed56Rivets, fixed56RivetZ)] {
             items += points.map {
-                DrawItem(mesh: rivetHead, transform: MechanismScene.placed(SIMD3(Float($0.x), Float($0.y), Float(z)), turnedBy: 0) * facingBack,
-                         material: .paleBronze)
+                ScenePart(DrawItem(mesh: rivetHead, transform: MechanismScene.placed(SIMD3(Float($0.x), Float($0.y), Float(z)), turnedBy: 0) * facingBack,
+                                   material: .paleBronze), evidence)
             }
         }
-        if showsPlate { items.append(item(plate, turnedBy: b1)) }
+        if showsPlate { items.append(item(plate, turnedBy: b1, evidence: Evidence.part(.circularPlate))) }
         items += arbors.map { item($0.part, at: $0.position.turned(b1 * 180 / .pi)) }
         items.append(item(crank, at: FrontGearAngles.center(of: "true sun 56", at: moment)))
         items.append(item(pin, at: FrontGearAngles.trueSunPin(at: moment)))
         let follower = FrontGearAngles.trueSunFollower(at: moment) * .pi / 180
         items += [item(arm, turnedBy: follower), item(hub, turnedBy: follower)]
         items += superiorPins.map { item($0.part, at: FrontGearAngles.superiorPin($0.planet, at: moment, options: options)) }
-        items += tubes.map { item($0, turnedBy: b1) }
+        items += tubes.map { item($0.part, turnedBy: b1, evidence: Evidence.part($0.tube == .date ? .dateTube : .frontGearing)) }
         return items
     }
 }

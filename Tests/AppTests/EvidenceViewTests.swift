@@ -1,0 +1,84 @@
+import Testing
+@testable import AntikytheraApp
+import Mechanism
+import Renderer
+
+/// The evidence view (step 11): every drawn part has a class that agrees with how the plain look
+/// draws it, hiding drops exactly the hypothetical parts, and the tint colors each metal part by
+/// its class.
+@MainActor @Suite struct EvidenceViewTests {
+    /// The parts drawn with everything shown: all plates, the Dragon Hand and the lunar ring with
+    /// its pointer, at the epoch and a later date.
+    static func parts() throws -> [ScenePart] {
+        let scene = try MechanismScene(renderer: try FrameRenderer())
+        let everything = ReconstructionOptions(calendarRing: .lunar354, dragonHand: true)
+        let later = CalendarDate(year: -100, month: 3, day: 1)!.moment
+        return [Epoch.moment, later].flatMap { moment in
+            [ReconstructionOptions.standard, everything].flatMap {
+                scene.parts(at: moment, plates: Set(Plate.allCases), options: $0)
+            }
+        }
+    }
+
+    /// Bronze is never hypothetical, pale never survives: the plain look agrees with the classes.
+    /// Pale but reconstructed are only the three lost gears the surviving trains need (m3, n1, n3)
+    /// and the Strap, the Circular Plate and its Date tube, inferred from the pillars.
+    @Test func paleMeansHypotheticalAndBronzeMeansNot() throws {
+        var paleReconstructed = 0
+        for part in try Self.parts() {
+            switch part.item.material {
+            case .bronze, .darkBronze:
+                #expect(part.evidence != .hypothetical)
+            case .paleBronze, .darkPaleBronze:
+                #expect(part.evidence != .survives)
+                if part.evidence == .reconstructed { paleReconstructed += 1 }
+            default: break
+            }
+        }
+        // Each of the six, at two dates with two sets of options.
+        #expect(paleReconstructed == (Evidence.forcedGears.count + 3) * 4)
+    }
+
+    @Test func hidingLeavesOutTheHypotheticalPartsAndNothingElse() throws {
+        let parts = try Self.parts()
+        let shown = EvidenceView(hidesHypothetical: true).items(parts)
+        #expect(shown.count == parts.filter { $0.evidence != .hypothetical }.count)
+        #expect(shown.count < parts.count)
+        #expect(EvidenceView.off.items(parts).map(\.material) == parts.map(\.item.material))
+    }
+
+    @Test func tintColorsEachMetalPartByItsClass() throws {
+        let parts = try Self.parts()
+        let tinted = EvidenceView(tint: true).items(parts)
+        #expect(tinted.count == parts.count)
+        for (part, item) in zip(parts, tinted) {
+            let metal: [Material] = [.bronze, .paleBronze, .darkBronze, .darkPaleBronze]
+            guard metal.contains(part.item.material) else {
+                #expect(item.material == part.item.material)  // engraving, stones, spheres keep their own
+                continue
+            }
+            let dark = part.item.material == .darkBronze || part.item.material == .darkPaleBronze
+            let expected: Material = switch part.evidence {
+            case .survives: dark ? .darkBronze : .bronze
+            case .reconstructed: dark ? .darkBlueSteel : .blueSteel
+            case .hypothetical: dark ? .darkPaleBronze : .paleBronze
+            }
+            #expect(item.material == expected)
+        }
+        #expect(tinted.contains { $0.material == .blueSteel })
+    }
+
+    /// `--render` draws with the evidence view asked for: tinted and evidence-only frames differ
+    /// from the plain one.
+    @Test func renderDrawsWithTheEvidenceViewAskedFor() throws {
+        let renderer = try FrameRenderer()
+        func frame(_ arguments: String) throws -> [UInt8] {
+            let options = try LaunchOptions.parse(("--render a.png --date -204-05-12 " + arguments).split(separator: " ").map(String.init)).get()
+            return try AntikytheraMain.frame(options, width: 160, height: 120, renderer: renderer).bgraBytes
+        }
+        let plain = try frame("")
+        #expect(try frame("--evidence on") != plain)
+        #expect(try frame("--hypothetical hidden") != plain)
+        #expect(try frame("--evidence off --hypothetical shown") == plain)
+    }
+}

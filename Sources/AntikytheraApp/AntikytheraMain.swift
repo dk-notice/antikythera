@@ -67,7 +67,7 @@ enum AntikytheraMain {
             print("Writing \(movie.summary) to \(movie.path)")
             let step = max(1, movie.frameCount / 10)
             try await movie.write(scene: scene, renderer: renderer, plates: options.plates,
-                                  options: options.reconstruction(at: movie.from)) { done in
+                                  options: options.reconstruction(at: movie.from), evidence: options.evidence) { done in
                 if done % step == 0 || done == movie.frameCount { print("  \(done)/\(movie.frameCount) frames") }
             }
             print("Wrote \(movie.path)")
@@ -86,7 +86,8 @@ enum AntikytheraMain {
         let scene = try MechanismScene(renderer: renderer)
         let moment = options.moment
         return try renderer.renderOffscreen(scene.scene(at: moment, camera: OrbitCamera(options.view).camera,
-                                                        plates: options.plates, options: options.reconstruction(at: moment)),
+                                                        plates: options.plates, options: options.reconstruction(at: moment),
+                                                        evidence: options.evidence),
                                             width: width, height: height)
     }
 }

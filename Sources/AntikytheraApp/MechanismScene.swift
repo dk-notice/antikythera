@@ -8,6 +8,8 @@ import simd
 ///
 /// Hypothetical parts (no physical evidence: gears, the Callippic dial's pointer and engraved
 /// lines) are drawn in pale bronze, so they can be told from the surviving ones (CLAUDE.md, "Code style for this project"); the window's label says so.
+/// Every part carries its class from `Evidence`, so the evidence view (`EvidenceView`) can tint
+/// it or leave it out.
 ///
 /// b1 and every gear behind it that turns about a fixed axis (`BackGearAngles`), each on its axis
 /// (`BackLayout`) in its layer's plane; a shaft on every back axis; the back and front plates
@@ -38,7 +40,7 @@ final class MechanismScene {
     private let k2Bracket: MeshHandle, k2BracketZ: Float
     private let bracketPost: (mesh: MeshHandle, z: Float), e4Post: (mesh: MeshHandle, z: Float)
     /// Each plate's parts and what they're made of: the back plate carries its engraved scales.
-    private let plates: [Plate: [(part: Part, material: Material)]]
+    private let plates: [Plate: [(part: Part, material: Material, evidence: Evidence)]]
     /// The back dials' pointers, each with its dial's name, and where its middle sits front to
     /// back; placed for each moment (`BackDialPointers`).
     private let pointers: BackDialPointers
@@ -115,7 +117,7 @@ final class MechanismScene {
         let parapegmaPlates = try [FrontLayout.upperParapegmaPlate, FrontLayout.lowerParapegmaPlate].map { rect in
             (Part(mesh: try renderer.upload(PlateShape.mesh(minX: rect.minX, maxX: rect.maxX, minY: rect.minY,
                                                             maxY: rect.maxY, thickness: FrontLayout.plateThickness)),
-                  offset: SIMD3(0, 0, frontZ)), Material.bronze)
+                  offset: SIMD3(0, 0, frontZ)), Material.bronze, Evidence.part(.parapegmaPlate))
         }
         frontDial = try FrontDial(renderer: renderer)
         frontGears = try FrontGearTrains(renderer: renderer)
@@ -125,41 +127,52 @@ final class MechanismScene {
         let glyphMarks = Part(mesh: try renderer.upload(LetteringShape.mesh(EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark),
                                                                             depth: BackDialPointers.engravingDepth)),
                               offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
-        plates = [.back: [(backPlate, .bronze), (try scales(hypothetical: false), .engraving),
-                          (try scales(hypothetical: true), .paleBronze), (glyphMarks, .engraving)],
+        plates = [.back: [(backPlate, .bronze, Evidence.part(.backPlate)),
+                          (try scales(hypothetical: false), .engraving, Evidence.part(.backMarkings)),
+                          (try scales(hypothetical: true), .paleBronze, Evidence.part(.callippicScale)),
+                          (glyphMarks, .engraving, Evidence.part(.backMarkings))],
                   .front: parapegmaPlates]
     }
 
     func scene(at moment: Moment, camera: Camera, plates shown: Set<Plate> = Plate.shownByDefault,
-               options: ReconstructionOptions = .standard) -> RenderScene {
+               options: ReconstructionOptions = .standard, evidence: EvidenceView = .off) -> RenderScene {
+        RenderScene(camera: camera, items: evidence.items(parts(at: moment, plates: shown, options: options)))
+    }
+
+    /// Every part drawn at `moment`, with its class.
+    func parts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
+               options: ReconstructionOptions = .standard) -> [ScenePart] {
         var items = gears.map { gear in
-            DrawItem(mesh: gear.part.mesh,
-                     transform: Self.placed(gear.part.offset, turnedBy: BackGearAngles.angle(of: gear.label, at: moment)),
-                     material: gear.isHypothetical ? .paleBronze : .bronze)
+            ScenePart(DrawItem(mesh: gear.part.mesh,
+                               transform: Self.placed(gear.part.offset, turnedBy: BackGearAngles.angle(of: gear.label, at: moment)),
+                               material: gear.isHypothetical ? .paleBronze : .bronze),
+                      Evidence.gear(gear.label))
         }
         for gear in moonGears {
             let center = LunarTable.center(of: gear.label, at: moment)
-            items.append(DrawItem(mesh: gear.mesh,
-                                  transform: Self.placed(SIMD3(Float(center.x), Float(center.y), gear.z),
-                                                         turnedBy: BackGearAngles.angle(of: gear.label, at: moment, options: options)),
-                                  material: .bronze))
+            items.append(ScenePart(DrawItem(mesh: gear.mesh,
+                                            transform: Self.placed(SIMD3(Float(center.x), Float(center.y), gear.z),
+                                                                   turnedBy: BackGearAngles.angle(of: gear.label, at: moment, options: options)),
+                                            material: .bronze),
+                                   Evidence.gear(gear.label)))
         }
         for part in tableParts {
             let center = part.on == "pin" ? LunarTable.pin(at: moment, options: options) : LunarTable.center(of: part.on, at: moment)
-            items.append(DrawItem(mesh: part.mesh, transform: Self.placed(SIMD3(Float(center.x), Float(center.y), part.z), turnedBy: 0),
-                                  material: .bronze))
+            items.append(ScenePart(DrawItem(mesh: part.mesh, transform: Self.placed(SIMD3(Float(center.x), Float(center.y), part.z), turnedBy: 0),
+                                            material: .bronze), Evidence.part(.backArbor)))
         }
         let e = BackLayout.axis("e").position
-        items.append(DrawItem(mesh: k2Bracket, transform: Self.placed(SIMD3(Float(e.x), Float(e.y), k2BracketZ),
-                                                                     turnedBy: LunarTable.tableAngle(at: moment)),
-                              material: .paleBronze))
+        items.append(ScenePart(DrawItem(mesh: k2Bracket, transform: Self.placed(SIMD3(Float(e.x), Float(e.y), k2BracketZ),
+                                                                               turnedBy: LunarTable.tableAngle(at: moment)),
+                                        material: .paleBronze), Evidence.part(.lunarTableFixing)))
         let fixings = [(LunarTable.onTable(LunarTable.fixingDistance, 0, at: moment), bracketPost)]
             + LunarTable.e4PostDirections.map { (LunarTable.onTable(LunarTable.fixingDistance, $0, at: moment), e4Post) }
         for (p, post) in fixings {
-            items.append(DrawItem(mesh: post.mesh, transform: Self.placed(SIMD3(Float(p.x), Float(p.y), post.z), turnedBy: 0),
-                                  material: .paleBronze))
+            items.append(ScenePart(DrawItem(mesh: post.mesh, transform: Self.placed(SIMD3(Float(p.x), Float(p.y), post.z), turnedBy: 0),
+                                            material: .paleBronze), Evidence.part(.lunarTableFixing)))
         }
-        items += shafts.map { DrawItem(mesh: $0.mesh, transform: Self.placed($0.offset, turnedBy: 0), material: .bronze) }
+        items += shafts.map { ScenePart(DrawItem(mesh: $0.mesh, transform: Self.placed($0.offset, turnedBy: 0), material: .bronze),
+                                        Evidence.part(.backArbor)) }
         items += pointers.items(at: moment, options: options)
         items += frontDial.items(at: moment, options: options)
         items += frontGears.items(at: moment, options: options)
@@ -169,10 +182,11 @@ final class MechanismScene {
         if shown.contains(.display) { items += frontDial.displayItems(at: moment, options: options) }
         for plate in Plate.allCases where shown.contains(plate) {
             items += plates[plate, default: []].map {
-                DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: $0.material)
+                ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: $0.material),
+                          $0.evidence)
             }
         }
-        return RenderScene(camera: camera, items: items)
+        return items
     }
 
     /// A part turned about its own +Z axis by `angle`, clockwise seen from the front, then moved to

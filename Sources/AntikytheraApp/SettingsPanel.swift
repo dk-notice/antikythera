@@ -8,7 +8,7 @@ enum Setting: String, CaseIterable {
 }
 
 /// The panel down the window's right side (an inspector, step 8b): every reconstruction option,
-/// each labelled hypothetical or a correction where it is one, and the plates. Every control
+/// each labelled hypothetical or a correction where it is one, the evidence view, and the plates. Every control
 /// sends a `ControlCommand` through `Viewer.perform`, as the control channel does, so a setting
 /// checked through the channel is the one a click makes.
 struct SettingsPanel: View {
@@ -22,6 +22,15 @@ struct SettingsPanel: View {
         Form {
             ForEach(Setting.allCases, id: \.self) { setting in
                 section(setting)
+            }
+            Section {
+                Toggle("Tint by evidence", isOn: Binding(get: { viewer.evidence.tint }, set: { run(.evidence($0)) }))
+                Toggle("Hide hypothetical parts", isOn: Binding(get: { viewer.evidence.hidesHypothetical },
+                                                                set: { run(.hypothetical(!$0)) }))
+            } header: {
+                Text("Evidence")
+            } footer: {
+                note("Bronze survives in the fragments; blue is lost but reconstructed from the evidence; pale is hypothetical. Hiding the hypothetical parts leaves only what the evidence supports.")
             }
             Section {
                 ForEach(Plate.allCases, id: \.self) { plate in
