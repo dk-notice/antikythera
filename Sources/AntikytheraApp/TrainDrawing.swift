@@ -163,9 +163,10 @@ enum TrainDrawing {
         let plate = BackLayout.plate
         var lines = [##"<rect x="\##(f(-plate.maxX))" y="\##(f(-plate.maxY))" width="\##(f(plate.maxX - plate.minX))" height="\##(f(plate.maxY - plate.minY))" fill="#f4ecd8" stroke="\##(ink)" stroke-width="0.4"/>"##]
         let inTrain = Set(circles.map(\.label))
-        for label in BackLayout.layers.keys.sorted() where !inTrain.contains(label) {
+        // k1 and k2 ride on the e3/e4 table, so they stand where it has carried them.
+        for label in BackLayout.layers.keys.sorted() + ["k1", "k2"] where !inTrain.contains(label) {
             guard let gear = GearSpec.back(label) else { continue }
-            lines.append(paleCircle(page(BackLayout.center(of: label), .back), gear.pitchRadius))
+            lines.append(paleCircle(page(LunarTable.center(of: label, at: moment), .back), gear.pitchRadius))
         }
         if backOutputs.contains(output) {
             switch output {
@@ -189,7 +190,10 @@ enum TrainDrawing {
         }
         let b1Degrees = MainDrive.angle(at: moment) * 180 / .pi
         let inTrain = Set(circles.map(\.label))
-        for gear in FrontGearing.gears.map(\.spec) where !inTrain.contains(gear.label) {
+        // Only the gears fitted with these options, as the 3D scene draws them: the nodes' with the
+        // Dragon Hand, b0 with the 2021 phase gearing (`FrontGearTrains`, `FrontDial`).
+        let fitted = FrontGearing.gears.filter { ($0.group != .nodes || options.dragonHand) && ($0.spec.label != "b0" || options.moonPhase == .differential) }
+        for gear in fitted.map(\.spec) where !inTrain.contains(gear.label) {
             lines.append(paleCircle(page(FrontGearLayout.center(of: gear.label).turned(b1Degrees), .front), gear.pitchRadius))
         }
         let dials = FrontDials(at: moment, options: options)

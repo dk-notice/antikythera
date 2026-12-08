@@ -58,7 +58,7 @@ import Mechanism
 /// and `--video`): whether every part is tinted by its evidence, and whether hypothetical parts are
 /// drawn (`EvidenceView`); off and shown by default.
 ///
-/// `--train <output>|all` (`--render` and `--video`) draws only that output's train (`Trains`):
+/// `--train <output>|all` (`--render`, `--video` and `--layout`) draws only that output's train (`Trains`):
 /// sun, date, moon, nodes, mercury, venus, mars, jupiter, saturn, metonic, saros, exeligmos, games
 /// or callippic; all, the default, draws every part. With `--layout` it draws the train flat
 /// (one output, not all); on its own it prints the train.
