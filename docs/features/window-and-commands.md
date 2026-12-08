@@ -139,7 +139,7 @@ scripts/control.sh video /tmp/a.mp4 from -204-05-12 to -203-05-12   # write a mo
 Each prints the window's reply (one line, `date -0204-08-11 20:51:00`; `step` and `now` answer
 as `date` does, `crank` too, `run 30` with `running 30 days a second from <date>`, `stop` with `stopped at
 <date>` or `not running; date <date>`; one per reading for `readout`; the reset commands' replies are in [pointer-reset.md](pointer-reset.md), the leap step's in
-[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `anchor`'s in [re-anchor.md](re-anchor.md)), or a
+[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `anchor`'s in [re-anchor.md](re-anchor.md), `video`'s in [video.md](video.md)), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. Options a command doesn't use (`--size` without `--render` or `--video`, `--from`, `--to`,
@@ -148,8 +148,8 @@ itself takes only an absolute path ending in `.png`. For a window started with
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
 `--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration`, `--dragon-hand` or `--anchor` with `--glyphs` or `--layout`, `--run` or `--settings` with anything but the window, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
 `--moon-phase carman-di-cocco`) and unknown commands are refused rather than ignored: a bad option prints the usage
-and exits 2, a failed `--render` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
-says otherwise (1 to 16384 a side). Without `--date` the window opens at the moment it was
+and exits 2, a failed `--render`, `--video` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
+says otherwise (1 to 16384 a side; `--video`: 1920 × 1080, at most 8192). Without `--date` the window opens at the moment it was
 started and stays there; it doesn't follow the clock.
 
 The views `front` and `back` look at a face, and `side` at the right side (yaw 90), from 20° below, 400 mm from b1's center (enough for the whole back gearing), with a 30°

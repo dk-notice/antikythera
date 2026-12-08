@@ -29,15 +29,22 @@ From the command line:
 
 Options: `--from` and `--to` (both needed, the command-line date form), `--duration <seconds>`
 (10), `--fps <1…120>` (30), `--format h264|hevc|prores|png` (h264), `--size <w>x<h>`
-(1920x1080; even for H.264 and HEVC), `--view front|back|side` (front), `--orbit <turns>` (0;
+(1920x1080; even for every format but PNG), `--view front|back|side` (front), `--orbit <turns>` (0;
 `1/2`, `-1` too), `--caption on|off` (on), and every setting `--render` takes (`--plates`,
 `--pointer-reset`, `--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration`,
 `--dragon-hand`, `--anchor`). It prints its progress every tenth of the way. A manual pointer
-reset or leap step counts as set right at `--from`.
+reset or leap step counts as set right at `--from`. A failed movie exits 1.
+
+Refused, with the reason, before any frame is drawn: equal start and end dates; a date before
+4713 BC January 1; fewer than 2 frames or more than 108,000; more than 8192 pixels a side; an
+orbit of more than 100 turns either way; a file name that doesn't fit the format (ProRes needs
+`.mov`, H.264 and HEVC `.mp4` or `.mov`, PNG frames a name without an extension); a path that is
+a folder, for a movie; a folder that already holds files, for PNG frames.
 
 In the window, File → Export Video (⌘E) opens a sheet with the dates (filled in with the date
 shown and a year later), seconds, frames a second, size, format, camera ("As in the window" or a
-named view), turns round and the date caption. Export… asks where to save, then the sheet shows
+named view), turns round and the date caption; the sheet offers 24, 30 or 60 frames a second and
+1280 × 720, 1920 × 1080 or 3840 × 2160 (other rates and sizes: the command line or `video`). Export… asks where to save, then the sheet shows
 the frames done and a Cancel button. The window can be used meanwhile; changes made in it don't
 reach the movie, which is drawn with the settings and plates shown when it started.
 
@@ -45,8 +52,8 @@ Over the control channel (a window started with `--control`):
 
 ```
 scripts/control.sh video /tmp/year.mp4 from 205 BC May 12 13:21 to 204 BC May 12 seconds 20 orbit 1
-scripts/control.sh video status        # writing 120/600 frames to …, finished …, cancelled …, failed …: …
-scripts/control.sh video cancel
+scripts/control.sh video status        # writing 120/600 frames to …, finished …, cancelled …: nothing kept, failed …: …, or no movie written yet
+scripts/control.sh video cancel        # cancelling …, or no movie is being written
 ```
 
 `video` takes an absolute path (without spaces), then `from` and `to` (any form the date field
@@ -72,9 +79,10 @@ second movie while one is being written.
   transfer curve, as Foldscape found shows the frames' own colors in QuickTime.
 - **Whole or absent**: a movie is written to a hidden `.<name>.partial.<ext>` beside its path,
   read back to its end to count its frames, and only then put in place, replacing any file there.
-  A failure, `video cancel` or quitting mid-way removes the partial file and leaves an older file
-  at the path untouched. PNG frames go only into a new or empty folder; a failure removes the
-  frames written (and the folder, if it was made).
+  A failure, `video cancel` or quitting the window mid-way removes the partial file and leaves an
+  older file at the path untouched. PNG frames go only into a new folder (its parent must exist)
+  or an empty one (hidden files aside); a failure removes the frames written (and the folder, if
+  it was made).
 
 ## Files
 
@@ -120,6 +128,8 @@ second movie while one is being written.
 - 8-bit only: no 10-bit HEVC or 16-bit frames until the renderer draws more than 8 bits (Part 2's
   ray tracing).
 - The control channel's `video` path can't contain a space.
+- Stopping `--video` with Ctrl-C leaves its hidden `.<name>.partial.<ext>` file behind (an older
+  file at the path is still untouched).
 - The caption shows the date only, not b1's angle or the window label's warnings.
 - No keyframed camera or date timeline (`docs/ideas.md`, Video).
 
