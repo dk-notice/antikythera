@@ -107,6 +107,16 @@ import Mechanism
         #expect(try #require(parse("--plates none")).plates == [])
     }
 
+    /// The evidence view is off unless asked for, for the window, `--render` and `--video` alike.
+    @Test func evidenceViewIsOffUnlessAskedFor() throws {
+        #expect(try #require(parse("--render a.png")).evidence == .off)
+        #expect(try #require(parse("--render a.png --evidence on")).evidence == EvidenceView(tint: true))
+        #expect(try #require(parse("--hypothetical hidden")).evidence == EvidenceView(hidesHypothetical: true))
+        #expect(try #require(parse("--video a.mp4 --from -204-05-12 --to -204-06-12 --evidence on --hypothetical hidden")).evidence
+                == EvidenceView(tint: true, hidesHypothetical: true))
+        #expect(try #require(parse("--evidence off --hypothetical shown")).evidence == .off)
+    }
+
     @Test func refusesWhatItCantDo() {
         for line in ["--render", "--render a.png --readout", "--readout --control", "--date 2026-02-30",
                      "--view top", "--render a.png --size 0x10", "--render a.png --size 640", "--frobnicate",
@@ -115,7 +125,8 @@ import Mechanism
                      "--layout a.svg --face side", "--layout a.svg --face", "--readout --face front",
                      "--plates side", "--plates", "--plates front,side", "--plates front,", "--readout --plates back",
                      "--layout a.svg --plates back", "--glyphs --readout", "--glyphs --view back",
-                     "--glyphs --plates back"] {
+                     "--glyphs --plates back", "--evidence", "--evidence maybe", "--hypothetical off",
+                     "--readout --evidence on", "--glyphs --hypothetical hidden", "--layout a.svg --evidence on"] {
             #expect(parse(line) == nil, "\(line)")
         }
     }

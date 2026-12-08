@@ -22,7 +22,7 @@ struct AntikytheraApp: App {
         let moment = options.moment
         let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
                             moment: moment, view: options.view, plates: options.plates,
-                            options: options.reconstruction(at: moment))
+                            options: options.reconstruction(at: moment), evidence: options.evidence)
         if let speed = options.run { _ = try viewer.perform(.run(daysPerSecond: speed)) }
         viewer.settingsShown = options.settings
         viewer.barShown = options.bar
@@ -71,6 +71,10 @@ struct AntikytheraApp: App {
                     Button(viewer.barShown ? "Hide Control Bar" : "Show Control Bar") { viewer.barShown.toggle() }
                         .keyboardShortcut("b", modifiers: [.command, .option])
                     PlatesMenu(viewer: viewer)
+                    Toggle("Tint by Evidence", isOn: Binding(get: { viewer.evidence.tint },
+                                                             set: { _ = try? viewer.perform(.evidence($0)) }))
+                    Toggle("Hide Hypothetical Parts", isOn: Binding(get: { viewer.evidence.hidesHypothetical },
+                                                                    set: { _ = try? viewer.perform(.hypothetical(!$0)) }))
                     Button("Reset Spiral Pointers") { _ = try? viewer.perform(.reset) }
                         .keyboardShortcut("r", modifiers: [.command, .shift])
                         .disabled(viewer.options.pointerReset == .automatic)
@@ -126,7 +130,7 @@ private struct MomentLabel: View {
                 Text("Lunar ring off by \(abs(viewer.lunarRing.intercalationsDue)) month(s) (View → Step Calendar Ring)")
                     .foregroundStyle(.orange)
             }
-            Text("Pale and gray parts: hypothetical, no physical evidence")
+            Text(viewer.evidence.legend)
         }
         .font(.system(size: 12).monospacedDigit())
         .foregroundStyle(.white.opacity(0.85))

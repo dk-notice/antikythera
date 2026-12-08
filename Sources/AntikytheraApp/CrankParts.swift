@@ -40,16 +40,20 @@ struct CrankParts {
         return place * shift
     }
 
-    func items(at moment: Moment) -> [DrawItem] {
+    func items(at moment: Moment) -> [ScenePart] {
         let span = Crank.axleSpan
         let knobMiddle = span.upperBound + Crank.knobThickness / 2
         // The grip stands out from the knob's outer face: its own −z, since +z points at b1.
         let gripOut = -(Crank.knobThickness / 2 + Crank.gripHeight / 2)
         return [
-            DrawItem(mesh: a1, transform: Self.placement(out: Crank.a1Center.out, at: moment), material: .bronze),
-            DrawItem(mesh: axle, transform: Self.placement(out: (span.lowerBound + span.upperBound) / 2, at: moment), material: .bronze),
-            DrawItem(mesh: knob, transform: Self.placement(out: knobMiddle, at: moment), material: .paleBronze),
-            DrawItem(mesh: grip, transform: Self.placement(out: knobMiddle, along: gripOut, at: moment), material: .paleBronze),
+            ScenePart(DrawItem(mesh: a1, transform: Self.placement(out: Crank.a1Center.out, at: moment), material: .bronze),
+                      Evidence.gear("a1")),
+            ScenePart(DrawItem(mesh: axle, transform: Self.placement(out: (span.lowerBound + span.upperBound) / 2, at: moment),
+                               material: .bronze), Evidence.part(.crankAxle)),
+            ScenePart(DrawItem(mesh: knob, transform: Self.placement(out: knobMiddle, at: moment), material: .paleBronze),
+                      Evidence.part(.crankKnob)),
+            ScenePart(DrawItem(mesh: grip, transform: Self.placement(out: knobMiddle, along: gripOut, at: moment), material: .paleBronze),
+                      Evidence.part(.crankKnob)),
         ]
     }
 }

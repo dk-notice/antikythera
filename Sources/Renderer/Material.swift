@@ -47,6 +47,11 @@ public struct Material: Sendable, Equatable {
     /// pale bronze as dark bronze does against bronze. Chosen by eye (step 7b).
     public static let darkPaleBronze = metal(linear(fromSRGB: [0.36, 0.34, 0.31]), roughness: 0.4)
 
+    /// The evidence view's tint for parts reconstructed but lost: a blue-gray steel, plainly not
+    /// bronze, and its darker shade for pointers. Chosen by eye (step 11).
+    public static let blueSteel = metal(linear(fromSRGB: [0.42, 0.55, 0.78]), roughness: 0.35)
+    public static let darkBlueSteel = metal(linear(fromSRGB: [0.16, 0.24, 0.42]), roughness: 0.4)
+
     /// Engraved lines on the plates: a dark, matte brown, as a cut line reads in light that skims
     /// the plate. Chosen by eye (step 5b).
     public static let engraving = Material(baseColor: linear(fromSRGB: [0.16, 0.10, 0.05]), metallic: 0, roughness: 0.8)

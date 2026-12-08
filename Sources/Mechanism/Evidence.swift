@@ -1,0 +1,120 @@
+/// How well a part of the reconstruction is attested, in the 2021 authors' three grades: "Some
+/// elements of our model are forced by the evidence; some are strongly indicated; and some are
+/// hypothetical additions" [F2021-SI §1.2]. Here three classes:
+///
+/// - `survives`: some of the part is in the fragments. A part counts if any piece of it survives:
+///   the back plate is drawn whole, though only pieces of it are in Fragments A, B, E and F.
+/// - `reconstructed`: lost, but the 2021 model has it and it isn't a hypothetical addition: the
+///   gears the surviving trains need ("forced by the data" [F2021-SI §1.2]), and the plain parts
+///   any working machine needs (arbors, hubs, the small dials' pointers). A part whose survival no
+///   source here confirms is put here, never under `survives`.
+/// - `hypothetical`: no physical evidence (CLAUDE.md, "Code style for this project"): the planet
+///   trains and the true Sun's, the Dragon Hand, the Callippic gearing, the knob, and the
+///   fixings this project added (step 8e). The parts the app has drawn pale since Part 1.
+///
+/// The evidence view (step 11) tints each drawn part by its class and can hide the hypothetical
+/// ones; the App reads the classes from here and holds none of its own.
+public enum Evidence: Sendable, Equatable, CaseIterable {
+    case survives
+    case reconstructed
+    case hypothetical
+
+    /// The 30 surviving gears [F2021-SI Table S8], 27 of them in Fragment A [F2021-SI p.1–2].
+    public static let survivingGears: Set<String> = [
+        "a1", "b1", "b2", "b3", "c1", "c2", "d1", "d2", "e1", "e2", "e3", "e4", "e5", "e6", "f1",
+        "f2", "g1", "g2", "h1", "h2", "i1", "k1", "k2", "l1", "l2", "m1", "m2", "o1", "q1", "r1",
+    ]  // [F2021-SI Table S8]
+
+    /// The lost gears that the surviving trains need: m3 turns e3 for the Saros train, n1 takes
+    /// the Metonic train from m2 to the Metonic pointer [F2021-SI §1.2: the Metonic and Saros
+    /// gearing is "forced by the data"], and n3 turns the surviving o1 for the Games dial
+    /// [F2008-SI p.22]. n2 and p1, p2 and the Callippic output gear are the Callippic train, "not
+    /// forced by the data" [F2021-SI §1.2]: hypothetical.
+    public static let forcedGears: Set<String> = ["m3", "n1", "n3"]
+
+    /// A gear's class by its 2021 label (`GearSpec.label`).
+    public static func gear(_ label: String) -> Evidence {
+        if survivingGears.contains(label) { return .survives }
+        if forcedGears.contains(label) { return .reconstructed }
+        return .hypothetical
+    }
+
+    /// Every drawn part that isn't a gear, by kind.
+    public enum Part: Sendable, Equatable, CaseIterable {
+        // The back.
+        /// The back plate: its dials' pieces are in Fragments A, B, E, F, 24 and 25 [IAM2016 §1.3].
+        case backPlate
+        /// The back dials' engraved scales but the Callippic's, and the eclipse glyphs, on the plate's
+        /// surviving pieces [IAM2016 §1.3; F2014].
+        case backMarkings
+        /// The Callippic dial's scale: no physical evidence [F2021-SI §1.2].
+        case callippicScale
+        /// The arbors behind b1, and the short axles k1 and k2 turn on, and the pin in k2's slot.
+        case backArbor
+        /// The Metonic spiral pointer survives in part, with its follower pin [ASCE2014 §2.1].
+        case metonicPointer
+        /// The Saros spiral pointer is lost [ASCE2014 §2.1]; the spiral pointers' hubs too.
+        case sarosPointer
+        case spiralPointerHub
+        /// The Games and Exeligmos pointers: "none survives" (`BackDialLayout.pointerSize`).
+        case smallPointer
+        /// The Callippic pointer: its dial is hypothetical.
+        case callippicPointer
+        /// k2's bracket and its post, e4's posts: this project's interpretation (step 8e).
+        case lunarTableFixing
+
+        // The front plates and b1.
+        /// The Dial Plate round the dial, with the zodiac and the calendar ring's sink: Fragment C,
+        /// measured [CE2019; IAM2016 §1.5 (7)].
+        case dialPlate
+        /// The calendar ring and its engraving: Fragment C [IAM2016 §3].
+        case calendarRing
+        /// The peg that holds the ring in a hole: no source here says it survives.
+        case calendarRingPeg
+        /// The Parapegma Plates: their inscription is in Fragment C and fragments 9, 20, 22 and 28
+        /// [IAM2016 §1.3].
+        case parapegmaPlate
+        /// The pillars on b1: one long pillar and two short ones survive [F2021-SI Fig. S10].
+        case pillar
+        /// Fragment D's disk and D-plate [F2021-SI Fig. S14].
+        case fragmentD
+        /// The pierced block on Spoke D [F2021-SI Fig. S12d].
+        case spokeDBlock
+        /// The crank's axle: "the keyway for the input remains" [FJ2012 §1.4.1].
+        case crankAxle
+        /// The crank's knob: nothing of it survives (`Crank`).
+        case crankKnob
+
+        // The front's gearing and display.
+        /// The planets', the nodes' and the true Sun's arbors, tubes, pins, followers, the Strap,
+        /// the mean Sun's bar, the Circular Plate and all it carries: no trace survives but r1 and
+        /// Fragment D's parts [F2021-SI §5, §6.2.2].
+        case frontGearing
+        /// The planets' rings with their stones: hypothetical, as their trains.
+        case planetRing
+        /// The true Sun's ring, pointer, post and golden sphere, with its eclipse-limit marks.
+        case trueSun
+        /// The Date ring and pointer, on the mean Sun's tube: no source here says they survive.
+        case datePointer
+        /// The Moon pointer, its phase sphere and the central arbor: q1, the phase device's crown
+        /// gear, survives in Fragment C [W2006], but none of these is confirmed here.
+        case moonPointer
+        /// The lunar-day pointer of the 354 ring [BTDR2020]: hypothetical, as its train.
+        case lunarDayPointer
+        /// The Dragon Hand: "a hypothetical addition" [F2021 p.6].
+        case dragonHand
+    }
+
+    public static func part(_ part: Part) -> Evidence {
+        switch part {
+        case .backPlate, .backMarkings, .metonicPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
+             .fragmentD, .spokeDBlock, .crankAxle:
+            .survives
+        case .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .datePointer, .moonPointer:
+            .reconstructed
+        case .callippicScale, .callippicPointer, .lunarTableFixing, .crankKnob, .frontGearing, .planetRing, .trueSun,
+             .lunarDayPointer, .dragonHand:
+            .hypothetical
+        }
+    }
+}

@@ -335,9 +335,18 @@ import Renderer
         #expect(try await Self.send("readout", to: path).contains("time: re-anchored to 2026-12-07 12:00:00 UT"))
         #expect(try await Self.send("anchor faithful", to: path) == "anchor faithful\n")
         #expect(viewer.options == .standard)
+        // The evidence view: tint and hide, then back.
+        #expect(try await Self.send("evidence on", to: path) == "evidence on\n")
+        #expect(try await Self.send("hypothetical hidden", to: path) == "hypothetical hidden\n")
+        #expect(viewer.evidence == EvidenceView(tint: true, hidesHypothetical: true))
+        #expect(viewer.currentScene().items.count < viewer.scene.parts(at: viewer.moment, plates: viewer.plates).count)
+        #expect(try await Self.send("evidence off", to: path) == "evidence off\n")
+        #expect(try await Self.send("hypothetical shown", to: path) == "hypothetical shown\n")
+        #expect(viewer.evidence == .off)
         for refused in ["anchor", "anchor someday", "leap-step sometimes", "step-ring now", "moon-phase", "moon-phase carman-di-cocco 1",
                         "moon-phase differential 19", "moon-phase wright", "calendar-ring", "calendar-ring 360",
-                        "dragon-hand", "dragon-hand maybe", "planet-calibration", "planet-calibration rounded"] {
+                        "dragon-hand", "dragon-hand maybe", "planet-calibration", "planet-calibration rounded",
+                        "evidence", "evidence maybe", "hypothetical", "hypothetical off"] {
             #expect(try await Self.send(refused, to: path).hasPrefix("error"), "\(refused)")
         }
     }

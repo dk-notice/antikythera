@@ -12,8 +12,8 @@ import simd
 /// `FrontGearAngles`); this only draws them. Built in steps 7d and 7e
 /// (docs/features/circular-plate.md).
 ///
-/// All pale bronze, as hypothetical: no part of the plate or its gearing survives, only the long
-/// pillars it sat on (CLAUDE.md, "Code style for this project").
+/// All pale bronze, as hypothetical (`Evidence.Part.frontGearing`): no part of the plate or its
+/// gearing survives, only the long pillars it sat on (CLAUDE.md, "Code style for this project").
 @MainActor
 struct CircularPlate {
     private struct Part {
@@ -82,19 +82,20 @@ struct CircularPlate {
         }
     }
 
-    func items(at moment: Moment, showsPlate: Bool, options: ReconstructionOptions) -> [DrawItem] {
+    func items(at moment: Moment, showsPlate: Bool, options: ReconstructionOptions) -> [ScenePart] {
         let b1 = MainDrive.angle(at: moment)
-        func item(_ part: Part, at p: PlanePoint = PlanePoint(x: 0, y: 0), turnedBy angle: Double = 0) -> DrawItem {
-            DrawItem(mesh: part.mesh, transform: MechanismScene.placed(SIMD3(Float(p.x), Float(p.y), Float(part.z)), turnedBy: angle),
-                     material: .paleBronze)
+        let evidence = Evidence.part(.frontGearing)
+        func item(_ part: Part, at p: PlanePoint = PlanePoint(x: 0, y: 0), turnedBy angle: Double = 0) -> ScenePart {
+            ScenePart(DrawItem(mesh: part.mesh, transform: MechanismScene.placed(SIMD3(Float(p.x), Float(p.y), Float(part.z)), turnedBy: angle),
+                               material: .paleBronze), evidence)
         }
         var items = [item(subPlate), item(subPlateBar, turnedBy: CircularPlateLayout.subPlateBarDirection * .pi / 180)]
         // The rivets' heads face back: each dome turned over about x.
         let facingBack = simd_float4x4(simd_quatf(angle: .pi, axis: [1, 0, 0]))
         for (points, z) in [(CircularPlateLayout.subPlateBarRivets, barRivetZ), (CircularPlateLayout.fixed56Rivets, fixed56RivetZ)] {
             items += points.map {
-                DrawItem(mesh: rivetHead, transform: MechanismScene.placed(SIMD3(Float($0.x), Float($0.y), Float(z)), turnedBy: 0) * facingBack,
-                         material: .paleBronze)
+                ScenePart(DrawItem(mesh: rivetHead, transform: MechanismScene.placed(SIMD3(Float($0.x), Float($0.y), Float(z)), turnedBy: 0) * facingBack,
+                                   material: .paleBronze), evidence)
             }
         }
         if showsPlate { items.append(item(plate, turnedBy: b1)) }

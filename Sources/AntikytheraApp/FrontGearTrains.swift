@@ -22,6 +22,7 @@ struct FrontGearTrains {
         let mesh: MeshHandle
         let z: Double
         let material: Material
+        let evidence: Evidence
     }
 
     private let gears: [(label: String, part: Part, group: FrontGearing.Group)]
@@ -58,12 +59,12 @@ struct FrontGearTrains {
             }
             let mesh = try renderer.upload(shape)
             return (spec.label, Part(mesh: mesh, z: FrontGearLayout.middle(ofGear: spec.label),
-                                     material: spec.isHypothetical ? .paleBronze : .bronze), gear.group)
+                                     material: spec.isHypothetical ? .paleBronze : .bronze, evidence: Evidence.gear(spec.label)), gear.group)
         }
         arbors = try FrontGearLayout.arbors.map { arbor in
             (arbor, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.arborRadius,
                                                                    length: arbor.span.upperBound - arbor.span.lowerBound)),
-                         z: (arbor.span.lowerBound + arbor.span.upperBound) / 2, material: .paleBronze))
+                         z: (arbor.span.lowerBound + arbor.span.upperBound) / 2, material: .paleBronze, evidence: Evidence.part(.frontGearing)))
         }
         var disks: [Planet.Name: Part] = [:], pins: [Planet.Name: Part] = [:]
         var followers: [Planet.Name: (arm: Part, hub: Part)] = [:]
@@ -73,20 +74,21 @@ struct FrontGearTrains {
             disks[planet] = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.arborRadius,
                                                                           outer: FrontGearLayout.diskRadius(planet),
                                                                           thickness: diskLayer.thickness)),
-                                 z: FrontGearLayout.middle(of: diskLayer), material: planet == .venus ? .bronze : .paleBronze)
+                                 z: FrontGearLayout.middle(of: diskLayer), material: planet == .venus ? .bronze : .paleBronze,
+                                 evidence: Evidence.part(planet == .venus ? .fragmentD : .frontGearing))
             // The pin reaches from the disk's back face to the follower's.
             let from = FrontGearLayout.middle(of: followerLayer) - followerLayer.thickness / 2
             let to = FrontGearLayout.middle(of: diskLayer) - diskLayer.thickness / 2
             pins[planet] = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.pinRadius, length: to - from)),
-                                z: (from + to) / 2, material: .paleBronze)
+                                z: (from + to) / 2, material: .paleBronze, evidence: Evidence.part(.frontGearing))
             let follower = FrontGearLayout.follower(planet)
             let tube: FrontGearLayout.Tube = planet == .venus ? .venus : .mercury
             followers[planet] = (
                 Part(mesh: try renderer.upload(FollowerShape.arm(follower, thickness: followerLayer.thickness)),
-                     z: FrontGearLayout.middle(of: followerLayer), material: .paleBronze),
+                     z: FrontGearLayout.middle(of: followerLayer), material: .paleBronze, evidence: Evidence.part(.frontGearing)),
                 Part(mesh: try renderer.upload(FollowerShape.hub(follower, tubeRadius: FrontGearLayout.tubeRadius(tube),
                                                                  thickness: followerLayer.thickness)),
-                     z: FrontGearLayout.middle(of: followerLayer), material: .paleBronze))
+                     z: FrontGearLayout.middle(of: followerLayer), material: .paleBronze, evidence: Evidence.part(.frontGearing)))
         }
         self.disks = disks
         self.pins = pins
@@ -101,32 +103,33 @@ struct FrontGearTrains {
             let tenonHeight = pillar.height - pillar.shoulderHeight
             let tenon = try renderer.upload(PlateShape.mesh(minX: -pillar.width / 4, maxX: pillar.width / 4, minY: -pillar.depth / 4,
                                                             maxY: pillar.depth / 4, thickness: tenonHeight))  // chosen (step 7c)
-            return (pillar.position, [Part(mesh: body, z: b1Front + pillar.shoulderHeight / 2, material: .bronze),
-                                      Part(mesh: tenon, z: b1Front + pillar.shoulderHeight + tenonHeight / 2, material: .bronze)])
+            return (pillar.position, [Part(mesh: body, z: b1Front + pillar.shoulderHeight / 2, material: .bronze, evidence: Evidence.part(.pillar)),
+                                      Part(mesh: tenon, z: b1Front + pillar.shoulderHeight + tenonHeight / 2, material: .bronze,
+                                           evidence: Evidence.part(.pillar))])
         }
         let halfWidth = FrontLayout.strapWidth / 2, halfLength = FrontLayout.strapLength / 2
         strap = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -halfWidth, maxX: halfWidth, minY: -halfLength, maxY: halfLength,
                                                                thickness: FrontLayout.strapThickness, holeRadius: FrontGearLayout.strapHole)),
-                     z: FrontGearLayout.strapMiddle, material: .paleBronze)
+                     z: FrontGearLayout.strapMiddle, material: .paleBronze, evidence: Evidence.part(.frontGearing))
         let span = FrontGearLayout.dPlateSpan
         // Fragment D's plate: bronze.
         dPlate = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -halfWidth, maxX: halfWidth, minY: span.lowerBound, maxY: span.upperBound,
                                                                 thickness: FrontGearLayout.Layer.dPlate.thickness)),
-                      z: FrontGearLayout.middle(of: .dPlate), material: .bronze)
+                      z: FrontGearLayout.middle(of: .dPlate), material: .bronze, evidence: Evidence.part(.fragmentD))
         let barLayer = FrontGearLayout.Layer.meanSunBar
         let hubRadius = FrontGearLayout.tubeRadius(.meanSun) + 1.0  // chosen (step 7c)
         bar = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -FrontGearLayout.barWidth / 2, maxX: FrontGearLayout.barWidth / 2,
                                                              minY: hubRadius - 0.5, maxY: FrontGearLayout.barLength,
                                                              thickness: barLayer.thickness)),
-                   z: FrontGearLayout.middle(of: barLayer), material: .paleBronze)
+                   z: FrontGearLayout.middle(of: barLayer), material: .paleBronze, evidence: Evidence.part(.frontGearing))
         barHub = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.tubeRadius(.meanSun), outer: hubRadius,
                                                                thickness: barLayer.thickness)),
-                      z: FrontGearLayout.middle(of: barLayer), material: .paleBronze)
+                      z: FrontGearLayout.middle(of: barLayer), material: .paleBronze, evidence: Evidence.part(.frontGearing))
         // Spoke D's block survives: bronze. Its length runs along the spoke.
         let size = FrontGearLayout.blockSize
         block = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -size.depth / 2, maxX: size.depth / 2, minY: -size.length / 2,
                                                                maxY: size.length / 2, thickness: size.height)),
-                     z: b1Front + size.height / 2, material: .bronze)
+                     z: b1Front + size.height / 2, material: .bronze, evidence: Evidence.part(.spokeDBlock))
         tubes = try [FrontGearLayout.Tube.fixed, .mercury, .venus].map { tube in
             let from = FrontGearLayout.tubeStart(tube)
             let to = switch tube {
@@ -135,26 +138,27 @@ struct FrontGearTrains {
             default: FrontGearLayout.fixedTubeEnd
             }
             return (tube, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.tubeRadius(tube), length: to - from)),
-                               z: (from + to) / 2, material: .paleBronze))
+                               z: (from + to) / 2, material: .paleBronze, evidence: Evidence.part(.frontGearing)))
         }
     }
 
-    func items(at moment: Moment, options: ReconstructionOptions) -> [DrawItem] {
+    func items(at moment: Moment, options: ReconstructionOptions) -> [ScenePart] {
         let b1 = MainDrive.angle(at: moment) * 180 / .pi
-        func onB1(_ p: PlanePoint, _ part: Part, turned degrees: Double = 0) -> DrawItem {
+        func onB1(_ p: PlanePoint, _ part: Part, turned degrees: Double = 0) -> ScenePart {
             let c = p.turned(b1)
-            return DrawItem(mesh: part.mesh, transform: MechanismScene.placed(SIMD3(Float(c.x), Float(c.y), Float(part.z)),
-                                                                            turnedBy: (b1 + degrees) * .pi / 180),
-                            material: part.material)
+            return ScenePart(DrawItem(mesh: part.mesh, transform: MechanismScene.placed(SIMD3(Float(c.x), Float(c.y), Float(part.z)),
+                                                                                      turnedBy: (b1 + degrees) * .pi / 180),
+                                      material: part.material), part.evidence)
+        }
+        func placed(_ part: Part, at p: PlanePoint, turnedBy angle: Double) -> ScenePart {
+            ScenePart(DrawItem(mesh: part.mesh, transform: MechanismScene.placed(SIMD3(Float(p.x), Float(p.y), Float(part.z)), turnedBy: angle),
+                               material: part.material), part.evidence)
         }
         let origin = PlanePoint(x: 0, y: 0)
-        var items: [DrawItem] = []
+        var items: [ScenePart] = []
         for gear in gears where gear.group != .nodes || options.dragonHand {
             let c = FrontGearAngles.center(of: gear.label, at: moment)
-            items.append(DrawItem(mesh: gear.part.mesh,
-                                  transform: MechanismScene.placed(SIMD3(Float(c.x), Float(c.y), Float(gear.part.z)),
-                                                                   turnedBy: FrontGearAngles.angle(of: gear.label, at: moment, options: options)),
-                                  material: gear.part.material))
+            items.append(placed(gear.part, at: c, turnedBy: FrontGearAngles.angle(of: gear.label, at: moment, options: options)))
         }
         for (arbor, part) in arbors where arbor.name != "nodes" || options.dragonHand {
             items.append(onB1(arbor.position, part))
@@ -162,18 +166,12 @@ struct FrontGearTrains {
         for planet in [Planet.Name.mercury, .venus] {
             let gear = FrontGearing.pinGear(planet)!
             let c = FrontGearAngles.center(of: gear, at: moment)
-            items.append(DrawItem(mesh: disks[planet]!.mesh,
-                                  transform: MechanismScene.placed(SIMD3(Float(c.x), Float(c.y), Float(disks[planet]!.z)),
-                                                                   turnedBy: FrontGearAngles.angle(of: gear, at: moment)),
-                                  material: disks[planet]!.material))
+            items.append(placed(disks[planet]!, at: c, turnedBy: FrontGearAngles.angle(of: gear, at: moment)))
             let pin = FrontGearAngles.pin(planet, at: moment, options: options)
-            items.append(DrawItem(mesh: pins[planet]!.mesh,
-                                  transform: MechanismScene.placed(SIMD3(Float(pin.x), Float(pin.y), Float(pins[planet]!.z)), turnedBy: 0),
-                                  material: pins[planet]!.material))
+            items.append(placed(pins[planet]!, at: pin, turnedBy: 0))
             let direction = FrontGearAngles.follower(planet, at: moment, options: options) * .pi / 180
             for part in [followers[planet]!.arm, followers[planet]!.hub] {
-                items.append(DrawItem(mesh: part.mesh, transform: MechanismScene.placed(SIMD3(0, 0, Float(part.z)), turnedBy: direction),
-                                      material: part.material))
+                items.append(placed(part, at: origin, turnedBy: direction))
             }
         }
         for pillar in pillars {
