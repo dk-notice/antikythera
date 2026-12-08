@@ -29,6 +29,9 @@ import Mechanism
 ///     Antikythera --layout <file.svg> [--face back|front] [--date <date>]
 ///         writes a flat drawing of one face (the back without --face), pointers at the date
 ///         (`LayoutDrawing`, `FrontLayoutDrawing`)
+///     Antikythera --layout <file.svg> --train <output> [--date <date>] [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
+///         writes one output's train flat, on the face or faces its gears are on, each gear labelled,
+///         with the table --train prints (`TrainDrawing`)
 ///
 /// `<reset>` is `--pointer-reset auto|manual` (the window, `--render`, `--video` and `--readout`): how the spiral pointers
 /// get back to the inner end of their slot. Manual counts as freshly reset at `--date`, unless
@@ -57,7 +60,8 @@ import Mechanism
 ///
 /// `--train <output>|all` (`--render` and `--video`) draws only that output's train (`Trains`):
 /// sun, date, moon, nodes, mercury, venus, mars, jupiter, saturn, metonic, saros, exeligmos, games
-/// or callippic; all, the default, draws every part. On its own it prints the train instead.
+/// or callippic; all, the default, draws every part. With `--layout` it draws the train flat
+/// (one output, not all); on its own it prints the train.
 ///
 /// `--plates` lists the plates to draw from `front`, `back`, `circular` and `display` (the ring display), comma-separated, or `none` (the default, all four:
 /// `Plate.shownByDefault`).
@@ -121,6 +125,7 @@ struct LaunchOptions: Equatable {
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
+               Antikythera --layout <file.svg> --train <output> [--date <date>] [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
                Antikythera --version
                Antikythera --connections [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
                Antikythera --train <output> [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
@@ -340,7 +345,7 @@ struct LaunchOptions: Equatable {
         }
         // `--train` with `--render` or `--video` draws it; on its own it prints it, and then takes
         // only the options that change which parts there are, as `--connections` does.
-        let printsTrain = givenTrain && render == nil && video == nil
+        let printsTrain = givenTrain && render == nil && video == nil && layout == nil
         if printsTrain {
             if let option = arguments.first(where: { $0.hasPrefix("--") && !connectionOptions.subtracting(["--connections"]).union(["--train"]).contains($0) }) {
                 return .failure(CommandError("\(option) isn't for --train on its own, which prints the train and takes only --moon-phase, --sun-distance, --calendar-ring and --dragon-hand; draw it with --render or --video"))
@@ -392,8 +397,10 @@ struct LaunchOptions: Equatable {
         if (glyphs || layout != nil) && arguments.contains("--pointer-reset") {
             return .failure(CommandError("--pointer-reset is for the window, --render, --video and --readout"))
         }
+        // A train's drawing takes the options that change which parts there are, as `--train` on its own does.
+        let layoutTakes: Set = givenTrain ? ["--moon-phase", "--calendar-ring", "--dragon-hand"] : []
         if glyphs || layout != nil, let option = ["--leap-step", "--moon-phase", "--calendar-ring", "--planet-calibration",
-                                                  "--dragon-hand", "--anchor"].first(where: arguments.contains) {
+                                                  "--dragon-hand", "--anchor"].first(where: { arguments.contains($0) && (glyphs || !layoutTakes.contains($0)) }) {
             return .failure(CommandError("\(option) is for the window, --render, --video and --readout"))
         }
         if options.lastLeapStep != nil && !options.manualLeapStep {
@@ -410,6 +417,12 @@ struct LaunchOptions: Equatable {
         }
         if layout == nil && arguments.contains("--face") {
             return .failure(CommandError("--face is for --layout only"))
+        }
+        if layout != nil && givenTrain {
+            if arguments.contains("--face") {
+                return .failure(CommandError("--layout --train picks the face from the train: leave out --face"))
+            }
+            guard options.train != nil else { return .failure(CommandError("--layout --train needs one output, not all")) }
         }
         let actions = [render != nil, video != nil, readout, glyphs, layout != nil, control != nil, connections, printsTrain].filter { $0 }.count
         guard actions <= 1 else {

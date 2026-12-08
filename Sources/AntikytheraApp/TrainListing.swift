@@ -7,28 +7,31 @@ import Mechanism
 enum TrainListing {
     static func text(_ output: Trains.Output, options: ReconstructionOptions) -> String? {
         guard let chain = Trains.chain(output, options: options) else { return nil }
-        let rows = [("Part", "Teeth", "Driven by", "Held by", "Turns a year", "Days a turn", "")] + chain.map { link in
-            (link.part, link.teeth.map(String.init) ?? "", link.drive?.text ?? "nothing drawn", link.heldBy ?? "nothing drawn",
-             link.turnsPerYear.map(turns) ?? "?", link.turnsPerYear.map(days) ?? "?", note(link))
-        }
-        func width(_ column: (Row) -> String) -> Int { rows.map { column($0).count }.max()! }
-        let widths = [width(\.0), width(\.1), width(\.2), width(\.3), width(\.4), width(\.5)]
+        let rows = rows(chain)
+        let widths = (0..<6).map { column in rows.map { $0[column].count }.max()! }
         func pad(_ text: String, _ width: Int) -> String { text.padding(toLength: width, withPad: " ", startingAt: 0) }
-        var lines = ["\(label(output, options: options)): its train from the crank (docs/features/one-train.md)",
-                     "Turns a year: for one turn of b1 (365¼ days), positive clockwise seen from the front.", ""]
+        var lines = ["\(label(output, options: options)): its train from the crank (docs/features/one-train.md)", turnsExplained, ""]
         lines += rows.map { row in
-            [pad(row.0, widths[0]), pad(row.1, widths[1]), pad(row.2, widths[2]), pad(row.3, widths[3]),
-             pad(row.4, widths[4]), pad(row.5, widths[5]), row.6].joined(separator: "  ").trimmingCharacters(in: .whitespaces)
+            (0..<6).map { pad(row[$0], widths[$0]) }.joined(separator: "  ").appending("  " + row[6]).trimmingCharacters(in: .whitespaces)
         }
         return lines.joined(separator: "\n")
+    }
+
+    static let turnsExplained = "Turns a year: for one turn of b1 (365¼ days), positive clockwise seen from the front."
+
+    /// The table, a heading row first: part, teeth, what drives it, what holds it, turns a year,
+    /// days a turn, and a note. `TrainDrawing` draws the same rows.
+    static func rows(_ chain: [Trains.Link]) -> [[String]] {
+        [["Part", "Teeth", "Driven by", "Held by", "Turns a year", "Days a turn", ""]] + chain.map { link in
+            [link.part, link.teeth.map(String.init) ?? "", link.drive?.text ?? "nothing drawn", link.heldBy ?? "nothing drawn",
+             link.turnsPerYear.map(turns) ?? "?", link.turnsPerYear.map(days) ?? "?", note(link)]
+        }
     }
 
     /// The output's name, marked when a gear in its train is hypothetical: "Mars (hypothetical)".
     static func label(_ output: Trains.Output, options: ReconstructionOptions) -> String {
         output.title + (Trains.isHypothetical(output, options: options) ? " (hypothetical)" : "")
     }
-
-    typealias Row = (String, String, String, String, String, String, String)
 
     /// "-133/284 (-0.4683)", or "0" for a part that stands still.
     static func turns(_ turns: Fraction) -> String {
