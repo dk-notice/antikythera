@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-07 (step 11 done; next step 12)
+Updated: 2026-12-08 (step 11 done; step 12 redesigned, not started)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -29,7 +29,11 @@ Keeping it short without losing anything:
 - Batch 2 (v1.1), "Honest and explained", is steps 10–14 in `docs/plan.md`; batches 3–6 are
   outlines there (owner, 2026-12-07). Steps 10 (cleanup: re-anchoring checked in Mechanism)
   and 11 (evidence view: [evidence-view.md](docs/features/evidence-view.md)) are done. Next:
-  step 12 (guide mode) with `/next-step`.
+  step 12 (guide mode) with `/next-step`, as redesigned in `docs/plan.md` (owner, 2026-12-08):
+  a spotlight on one dial at a time and cards with live readings, not colored regions; the
+  guided camera tour moved to batch 5, where the keyframed camera is built. Its proposal was
+  agreed but no code was kept: start from the proposal again (the "Is there a better way?"
+  check is done).
 - Lepine (`dk-notice/lepine`, beside this project) is still the source for anything more of its
   renderer (ray tracing in Part 2); Foldscape (`dk-notice/foldscape`) was the model for video.
 - Reading the papers: `ASSETS.md`, "Reading the papers".

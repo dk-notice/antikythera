@@ -555,9 +555,16 @@ classes in Mechanism with their sources. Inscriptions and markings join it in ba
 
 ### 12 — Guide mode
 
-A help mode tinting each dial region its own color, with a side panel of one plain explanation
-card per dial, General help and the other side's description ([ideas.md](ideas.md), "Guide
-mode"). The cards' text is data, not UI code.
+A spotlight and cards (owner, 2026-12-08, replacing "each dial region tinted its own color"): a
+side panel lists one card per dial, front (calendar ring, zodiac, Sun and Date pointer, Moon,
+planets, Parapegma) and back (Metonic, Saros, Games, Callippic marked hypothetical, Exeligmos),
+plus General help. Picking a card spotlights its dial (its parts in their own colors, the rest
+dimmed), turns the view to its side, and shows a short plain paragraph with the dial's live
+reading from `--readout`. The cards' text is data: one Markdown file the app loads, readable on
+GitHub. Commands `guide <dial>|off` (the reply gives the card) and `--guide <dial>` for
+`--render` and `--video`. Not in this step: camera moves and timed runs between dials (batch 5),
+clicking a part to open its card (to park in `ideas.md`). Source: [ideas.md](ideas.md), "Guide
+mode".
 
 ### 13 — Gear-train schematic
 
@@ -581,7 +588,9 @@ Re-read each with the owner before starting it, after they've used the batch bef
 - **Batch 4 (v1.3) — Real light:** ray tracing from Lepine; used patina; the fragments' scans in
   place. After batch 3, so it lights the finished model.
 - **Batch 5 (v1.4) — Film:** a keyframed camera and date timeline; Carman & Di Cocco's
-  moon-phase gears drawn; settings remembered between launches.
+  moon-phase gears drawn; settings remembered between launches; the guided tour on that
+  timeline: the camera moving to each of step 12's spotlit dials and the date run to show it
+  working, also written as a movie (owner, 2026-12-08).
 - **Batch 6 (v1.5) — The real sky:** the true-sky overlay; modern aids for the viewer's
   location; eclipse glyph times by the ZigZag Model; skipped days on the Metonic dial; the uneven
   zodiac as a setting.
