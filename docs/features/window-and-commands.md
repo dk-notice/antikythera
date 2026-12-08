@@ -44,7 +44,8 @@ Everything it does can also be done without the window, or sent to a running win
   Moon's phase sphere ([moon.md](moon.md));
 - `--planet-calibration whole-tooth|exact` and `--dragon-hand on|off` pick how the planets were set
   at the epoch and whether the Dragon Hand is fitted ([planets.md](planets.md));
-- `--anchor <date>` re-anchors the dials: set up again to the sky on that date; faithful without
+- `--anchor <date>` re-anchors the dials: set up again to the sky on that date (3000 BC to
+  AD 3000 only); faithful without
   it or with `--anchor faithful` ([re-anchor.md](re-anchor.md));
 - `--settings` opens the window with the Settings panel shown;
 - `--no-bar` opens the window with the control bar hidden;

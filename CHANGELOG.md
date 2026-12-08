@@ -6,7 +6,7 @@ release notes.
 ## v0.2
 
 The first download: an early preview. The whole mechanism, front and back, driven by the date,
-in a plain look; the frame, the case and the inscriptions come in later versions. New since v0.1:
+in a plain look; the frame, the case and most of the inscriptions come in later versions. New since v0.1:
 
 - Signed and notarized by Apple, with its own icon and an About window.
 - The evidence view: every part tinted by whether it survives, is reconstructed from the
@@ -14,6 +14,9 @@ in a plain look; the frame, the case and the inscriptions come in later versions
 - The window keeps its settings between launches; Restore Defaults puts them back.
 - View → Hide Control Bar (⌥⌘B, or `--no-bar` at launch) clears the view; Show Settings is now
   ⌃⌘I.
+- Re-anchoring takes dates from 3000 BC to AD 3000 only, where the modern sky's formulas hold.
+- The date field refuses a BC or AD that isn't next to the year (`5 May 12 BC`) instead of
+  misreading it.
 
 ## v0.1
 

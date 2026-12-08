@@ -51,7 +51,7 @@ One line per check: when, what it covered, how many points came back and where e
   - Code-only read of the docs: four agents, 26 docs; 28 points, 26 corrected, 2 left as optional
     (a sample readout in pointer-reset.md that says "among its lines", and one data-loading test
     unnamed in eclipse-glyphs.md). The largest: re-anchor.md said q1 turns faithfully, it follows the re-anchored phase; releases.md
-    lacked the new `CHANGELOG.md` step). A fifth agent checked the corrections: 5 more fixes, one
+    lacked the new `CHANGELOG.md` step. A fifth agent checked the corrections: 5 more fixes, one
     undoing a wrong correction (b1's render is from the front).
   - Fresh-eyes code review: 7 points. 5 fixed with tests: fractions overflowing for moments ~500
     times finer than the crank's grid (now dividing out common factors first), anchors far out

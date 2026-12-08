@@ -28,13 +28,14 @@ the first time, whether to open an app downloaded from the internet. What each v
 [CHANGELOG.md](CHANGELOG.md).
 
 **Status:** an early preview (v0.2). The whole mechanism works, front and back, in a plain look;
-the frame that holds the plates, the wooden case and the inscriptions come in later versions
+the frame that holds the plates, the wooden case and most of the inscriptions come in later
+versions
 ([the plan](docs/plan.md)).
 
 ## What you'll see
 
 - **The back:** both spiral dials cut through the plate, with every cell line and the eclipse
-  glyphs engraved in Greek; the Metonic calendar with its month names, the Saros eclipse dial, and
+  glyphs engraved in Greek; the Metonic calendar (its month names in the readout), the Saros eclipse dial, and
   the small Callippic, Games and Exeligmos dials, their pointers following the spiral slots.
 - **The front:** the zodiac and the movable Egyptian calendar ring; the Date pointer; the true
   Sun's pointer and golden sphere; the Moon's pointer with its half-silver sphere showing the
@@ -42,8 +43,9 @@ the frame that holds the plates, the wooden case and the inscriptions come in la
 - **The gearing:** b1, the main drive wheel, and every gear behind and in front of it, the Moon's
   pin-and-slot on its turning table, the planets' trains and the Circular Plate, all meshing as
   they turn. The plates can be hidden to see it, and the crank turns it all by hand.
-- **The readings as text:** every dial read by name, the Sun, Moon and planets' longitudes, the
-  Moon's phase, and the eclipse each glyph predicts.
+- **The readings as text** (from the command line, `--readout` and `--glyphs`): every dial read by
+  name, the Sun, Moon and planets' longitudes, the Moon's phase, and the eclipse each glyph
+  predicts.
 - **The reconstruction's open questions as settings:** the 354-day lunar calendar ring instead of
   the 365-day one, Carman & Di Cocco's Moon phase gearing, the spiral pointers and calendar ring
   set by hand as on the original, the planets' calibration, the Dragon Hand, and the dials
@@ -83,7 +85,7 @@ Dates are UT, on the Julian calendar before 15 October 1582; years are astronomi
 
 Everything the window does also runs without it. With the downloaded app, the program is
 `/Applications/Antikythera.app/Contents/MacOS/Antikythera`; built from source, it is
-`.build/release/Antikythera`:
+`.build/release/Antikythera`, as in these examples. `scripts/control.sh` comes with the source:
 
 ```
 .build/release/Antikythera --date -204-05-12               # the window at 205 BC May 12 (UT)
@@ -99,9 +101,9 @@ Everything the window does also runs without it. With the downloaded app, the pr
 scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from a terminal
 ```
 
-The settings for the readout and the picture are `--calendar-ring`, `--leap-step`,
-`--pointer-reset`, `--moon-phase`, `--planet-calibration`, `--dragon-hand` and `--anchor`, and
-for pictures and movies also `--plates`, `--evidence` and `--hypothetical`. Options given at launch count for that launch only;
+The settings for the readout, pictures and movies are `--calendar-ring`, `--leap-step`,
+`--pointer-reset`, `--moon-phase`, `--planet-calibration`, `--dragon-hand` and `--anchor`;
+pictures and movies also take `--plates`, `--evidence` and `--hypothetical`. Options given at launch count for that launch only;
 `--defaults` opens the window with the defaults and keeps nothing
 ([commands](docs/features/window-and-commands.md)).
 
