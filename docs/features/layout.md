@@ -37,8 +37,9 @@ Circular Plate, turned with b1 (dashed: hypothetical, all of them but r1). Dashe
 
 ![The Moon's train at the epoch, on both faces](layout-train-moon.svg)
 
-*The Moon's train at the epoch: behind b1 (left, seen from the back) the gears from b2 through
-l, m, the e3/e4 table with k1 and k2 on it and back to b3; in front (right) b0 and q1, which
+*The Moon's train at the epoch: behind b1 (left, seen from the back) the Moon's drive from b2
+through c and d to e2 and e5, on through k1 and k2 on the e3/e4 table (which b2 turns through l
+and m) and back through e6 and e1 to b3; in front (right) b0 and q1, which
 turns the phase sphere, and the Moon pointer in red. Below, the table `--train moon` prints.*
 
 ## How to use it
@@ -206,8 +207,8 @@ exactly, from the same fractions as the back gearing's mean Sun.
   train, are on each face shown.
 - **A pin in a slot** as a dashed red line from the gear the pin turns with to the slot's gear, or
   to b1's axis for a follower on the central tubes (Mercury's, Venus's, the true Sun's).
-- **The output** in red: a back dial's scale and pointer; the Date, Sun or Moon pointer; the Dragon
-  Hand; a planet's ring and stone.
+- **The output:** a back dial's scale in the plate's brown and its pointer in red; in red, the Date,
+  Sun or Moon pointer, the Dragon Hand, or a planet's ring and stone.
 - **The rest of the face** pale: the plate or dial, the other gears fitted with those options.
 - **The table** `--train` prints, below: each part, its teeth, what drives it, what holds it, turns
   a year and days a turn (`TrainListing.rows`).
@@ -215,6 +216,7 @@ exactly, from the same fractions as the back gearing's mean Sun.
 Labels on the same or nearby axes would overprint, so each tries the places round its gear in turn
 (top, bottom, right, left, the diagonals) and takes the first clear of those already placed.
 
+## Files
 
 - `Sources/Mechanism/BackLayout.swift`: `PlanePoint`, `Provenance`, the axes, meshes, layers and plate
 - `Sources/Mechanism/BackDialLayout.swift`: the spirals, the small dials, each pointer's angle on
@@ -290,8 +292,9 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 
 ## Not checked
 
-- The train drawings in a web browser: they were looked at through macOS's own SVG reader, and use
-  only what the face drawings already use.
+- The train drawings in a web browser: they were looked at through macOS's own SVG reader only.
+  Beyond what the face drawings use, they use `<g transform>` groups, bold text and
+  `stroke-opacity`, all plain SVG 1.1.
 - The planet rings' radii against anything but the 2021 figure: they are the 2021 model's design.
 - The short pillars' exact places against Fragment A's photographs.
 - The chosen axes against the CT volume of Fragment A (not downloaded; its license isn't
@@ -304,14 +307,16 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - Near the joint where the two spirals meet, the outermost turns' scales overlap the other
   spiral's, so their lines cross; each stops 0.3 mm short of the other slot (step 5b,
   [back-dials-3d.md](back-dials-3d.md)).
-- k1 and k2 aren't in the drawing: they turn with the e3/e4 table (`LunarTable`).
+- k1 and k2 aren't in the back face's drawing: they turn with the e3/e4 table (`LunarTable`). A
+  train's drawing shows them where the table has carried them.
 - With the Strap 11° off the spokes and as wide as the D-plate, one short pillar of each pair
   stands about 1.3° from its spoke, on the spoke's end at the rim, where FJ2012 §2.7.3 suggests
   the pillars were kept off the dovetail joints. The published numbers allow no other place under
   the Strap's corners.
 - The front drawing shows the circle of holes, not the 365 holes, and not the calendar ring's
-  rotation or the Sun and Moon pointers: those are in 3D ([front-dial.md](front-dial.md)). The
-  planets are in 3D only ([planets.md](planets.md)). The eight gears on b1's own axis are
+  rotation or the Sun and Moon pointers: those are in 3D ([front-dial.md](front-dial.md)), and
+  neither the planets' rings nor their stones ([planets.md](planets.md)); a train's drawing shows
+  its own output's pointer, or ring and stone. The eight gears on b1's own axis are
   unlabelled, their names running across the drawing; a train's drawing names them.
 - A train's drawing shows pitch circles, not teeth, and not which layer a gear turns in: gears on
   one axis lie inside one another. Each gear's layer, and the trains as a diagram, are later steps

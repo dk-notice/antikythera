@@ -48,7 +48,7 @@ enum FrontLayoutDrawing {
         let date = CalendarDate(moment)
         let shown = String(format: "%.2f", pointer) == "360.00" ? "0.00" : String(format: "%.2f", pointer)
         let caption = ["Front face seen from the front, \(date) UT. Red: the Date pointer (mean Sun), \(shown)°.",
-                       "Gray: b1's teeth circle, the Circular Plate, the Strap, the pillars and the gears' pitch circles, turned with b1. Dashed: hypothetical (2021 planets and true Sun)."]
+                       "Gray: b1's teeth circle, the Circular Plate, the Strap, the pillars and the gears' pitch circles, turned with b1. Dashed: hypothetical (the 2021 planets' and true Sun's rings, and every gear but r1)."]
         for (row, line) in caption.enumerated() {
             body.append(##"<text x="\##(f(minX))" y="\##(f(-minY + 5 + 4 * Double(row)))" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">\##(LayoutDrawing.escaped(line))</text>"##)
         }

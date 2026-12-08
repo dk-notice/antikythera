@@ -228,7 +228,7 @@ that holds anything but a socket nobody is listening on, and leaves it alone. Op
 `--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates`, `--evidence` or `--hypothetical` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
 `--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration`, `--dragon-hand` or `--anchor` with `--glyphs` or `--layout` (but `--layout --train` takes `--moon-phase`, `--calendar-ring` and `--dragon-hand`), `--face` or `--train all` with `--layout --train`, `--run`, `--settings`, `--no-bar` or `--defaults` with anything but the window, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
-`--moon-phase carman-di-cocco`, and any option with `--connections`, or with `--train` without `--render` or `--video`, but `--moon-phase`, `--sun-distance`,
+`--moon-phase carman-di-cocco`, and any option with `--connections`, or with `--train` without `--render`, `--video` or `--layout`, but `--moon-phase`, `--sun-distance`,
 `--calendar-ring` and `--dragon-hand`; `--train all` on its own, and `--train nodes` with `--dragon-hand off`) and unknown commands are refused rather than ignored: a bad option prints the usage
 and exits 2, a failed `--render`, `--video` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
 says otherwise (1 to 16384 a side; `--video`: 1920 × 1080, at most 8192). Without `--date` the window opens at the moment it was
@@ -284,7 +284,7 @@ positive pitch puts the camera below b1, looking up.
   `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismScene.swift`, `Plate.swift`,
   `ControlBar.swift` (the bar), `CrankKnob.swift` (its crank knob), `SettingsPanel.swift` (the panel), `SavedSettings.swift` (settings kept between launches), `DateKeys.swift` (the keys), `DateEntry.swift` (typed dates),
   `Running.swift`,
-  `Readout.swift`, `LayoutDrawing.swift` and `FrontLayoutDrawing.swift` (`--layout`),
+  `Readout.swift`, `LayoutDrawing.swift`, `FrontLayoutDrawing.swift` and `TrainDrawing.swift` (`--layout`),
   `AboutPanel.swift` (the version, the About panel, `--version`), `ConnectionAudit.swift`
   (`--connections`: [connections.md](connections.md))
 - `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`, `Material.swift`,

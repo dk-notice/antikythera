@@ -160,7 +160,8 @@ Dragon Hand fitted, else the mean Sun's (step 16a); its train isn't drawn, so no
 - **The mechanism's month** is Callippus's, about 23 seconds longer than the true mean month, so
   its new moons drift from the sky's by about a day in 300 years. The ring follows the mechanism,
   not the sky.
-- `--layout` doesn't draw either ring's day marks, so it has no `--calendar-ring`.
+- `--layout` doesn't draw either ring's day marks, so it has no `--calendar-ring`; only
+  `--layout --train` takes it, as it changes which parts there are.
 
 ## Decisions
 
