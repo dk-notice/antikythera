@@ -21,6 +21,9 @@ final class Viewer {
     /// Whether the window shows its Settings panel. Only how the window looks, not what it shows,
     /// so not a command: every setting in the panel is one.
     var settingsShown = false
+    /// Whether the window shows its control bar (View → Hide Control Bar, `--no-bar`); as
+    /// `settingsShown`, not a command, and not remembered between launches.
+    var barShown = true
     /// Whether the window shows File → Export Video's sheet; as `settingsShown`, not a command.
     var videoSheetShown = false
     /// The movie being written or last written (`video`); nil before the first.

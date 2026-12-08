@@ -25,6 +25,7 @@ struct AntikytheraApp: App {
                             options: options.reconstruction(at: moment))
         if let speed = options.run { _ = try viewer.perform(.run(daysPerSecond: speed)) }
         viewer.settingsShown = options.settings
+        viewer.barShown = options.bar
         return viewer
     }
 
@@ -37,7 +38,7 @@ struct AntikytheraApp: App {
                     .overlay(alignment: .bottom) {
                         VStack(alignment: .leading, spacing: 0) {
                             MomentLabel(viewer: viewer)
-                            ControlBar(viewer: viewer)
+                            if viewer.barShown { ControlBar(viewer: viewer) }
                         }
                     }
                     .inspector(isPresented: Bindable(viewer).settingsShown) {
@@ -63,7 +64,9 @@ struct AntikytheraApp: App {
             CommandGroup(after: .toolbar) {
                 if case .success(let viewer) = viewer {
                     Button(viewer.settingsShown ? "Hide Settings" : "Show Settings") { viewer.settingsShown.toggle() }
-                        .keyboardShortcut("i", modifiers: [.command, .option])
+                        .keyboardShortcut("i", modifiers: [.command, .control])
+                    Button(viewer.barShown ? "Hide Control Bar" : "Show Control Bar") { viewer.barShown.toggle() }
+                        .keyboardShortcut("b", modifiers: [.command, .option])
                     PlatesMenu(viewer: viewer)
                     Button("Reset Spiral Pointers") { _ = try? viewer.perform(.reset) }
                         .keyboardShortcut("r", modifiers: [.command, .shift])
