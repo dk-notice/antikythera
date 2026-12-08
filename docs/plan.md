@@ -43,7 +43,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 One line per check: when, what it covered, how many points came back and where each went.
 
 - **End of Part 1 (step 9b, 2026-12-07):**
-  - Code-only read of the docs: five agents, 25 feature and general docs; 24 points. 20 corrected
+  - Code-only read of the docs: five agents, 24 feature and general docs; 24 points. 20 corrected
     (one, which settings `--video` takes, also in the usage comment and error text); 4 left: the
     date label's place (would need a look at the window), a caption's "just past" (reads either
     way), the front dial's "What turns" naming the zodiac's place for parts that use
