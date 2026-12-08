@@ -12,7 +12,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Switchable reconstructions:** shared back gearing, different front modules (Freeth & Jones
   2012, Wright, Voulgaris et al.'s draconic gearing). Blocked by data: only the 2021 front has an
   open gear table ([research.md](research.md#disputes-and-alternative-reconstructions)).
-- **Uneven zodiac** as a setting (**Planned: step 32**) (Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
+- **Uneven zodiac** as a setting (**Planned: step 32**; Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
   2021's even scale. ECT2010 (in hand) gives the measured zodiac marks against the calendar's
   days (its Table 1) and a fit to Hipparchus's solar theory.
 - **Skipped days on the Metonic dial** (**Planned: step 18**)**:** each 29-day month's cell names the day left out, at
