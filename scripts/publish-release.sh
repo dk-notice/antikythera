@@ -19,20 +19,24 @@ tag=$1
 [ -n "$tag" ] || { echo "Usage: scripts/publish-release.sh <tag>, e.g. v0.2"; exit 1; }
 zip="build/release/Antikythera-$tag.zip"
 [ -f "$zip" ] && [ -f "$zip.sha256" ] || { echo "No $zip and $zip.sha256: run scripts/make-release.sh $tag first"; exit 1; }
-# The zip is made from the tag here, so the tag on GitHub must name the same commit. An annotated
-# tag's commit is listed as <tag>^{}, a lightweight tag's as the tag itself.
-local=$(git rev-parse "refs/tags/$tag^{commit}")
+# The tag on GitHub must name the commit the zip was built from (make-release.sh writes it in
+# the .commit file), and so must the tag here. An annotated tag's commit is listed as <tag>^{},
+# a lightweight tag's as the tag itself.
+built=$(cat "$zip.commit" 2>/dev/null) || { echo "No $zip.commit: run scripts/make-release.sh $tag again"; exit 1; }
+here=$(git rev-parse "refs/tags/$tag^{commit}")
+[ "$built" = "$here" ] || { echo "The zip was built from $built, but tag $tag names $here: run scripts/make-release.sh $tag again"; exit 1; }
 remote=$(git ls-remote origin "refs/tags/$tag^{}" | cut -f1)
 [ -n "$remote" ] || remote=$(git ls-remote origin "refs/tags/$tag" | cut -f1)
 [ -n "$remote" ] || { echo "Tag $tag isn't on GitHub: git push origin $tag"; exit 1; }
-[ "$local" = "$remote" ] || { echo "Tag $tag names $remote on GitHub but $local here"; exit 1; }
+[ "$here" = "$remote" ] || { echo "Tag $tag names $remote on GitHub but $here here"; exit 1; }
 version=${tag#v}
 
 notes=$(cat <<NOTES
 Antikythera $version, for Macs with Apple silicon on macOS 27 or later.
 
 Download **Antikythera-$tag.zip**, open it, and move **Antikythera.app** to Applications. It is
-signed and notarized by Apple, so it opens without warnings.
+signed and notarized by Apple: macOS asks once, the first time, whether to open an app from the
+internet, and then opens it like any other.
 
 SHA-256: \`$(cut -d' ' -f1 "$zip.sha256")\`
 NOTES

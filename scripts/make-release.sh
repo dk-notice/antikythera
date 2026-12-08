@@ -1,7 +1,8 @@
 #!/bin/sh
 # Make a notarized, downloadable Antikythera.app from a tagged version, for a GitHub release.
 #
-#   scripts/make-release.sh v0.2      makes build/release/Antikythera-v0.2.zip and its .sha256
+#   scripts/make-release.sh v0.2      makes build/release/Antikythera-v0.2.zip, its .sha256 and
+#                                     a .commit file naming the commit it was built from
 #
 # Why: scripts/make-app.sh signs ad hoc, for this Mac only, so on any other Mac macOS refuses to
 # open it. Signed with a Developer ID and notarized (checked by Apple's notary service), it opens
@@ -23,7 +24,8 @@
 #       xcrun notarytool store-credentials <profile> --key AuthKey_<id>.p8 --key-id <id> --issuer <issuer>
 #   Run without flags, it asks instead (an Apple ID with an app-specific password also works).
 #   No key or password is ever written in this script or the repository.
-# $IDENTITY picks the signing certificate when the keychain holds more than one Developer ID.
+# $IDENTITY (a certificate's hash, from `security find-identity -v -p codesigning`) picks the
+# signing certificate when the keychain holds more than one Developer ID.
 #
 # Publishing the zip is scripts/publish-release.sh, a separate step.
 
@@ -39,11 +41,13 @@ version=$(git show "$tag:Sources/AntikytheraApp/AboutPanel.swift" | sed -n 's/.*
 
 profile=${NOTARY_PROFILE:-lepine-notary}
 if [ -z "$IDENTITY" ]; then
-    identities=$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application: .*\)"/\1/p' | sort -u)
+    # By the certificate's hash, not its name: a renewed certificate has the same name as the one
+    # it replaces, and both stay valid until the old one expires.
+    identities=$(security find-identity -v -p codesigning | sed -n 's/^ *[0-9]*) \([0-9A-F]*\) "\(Developer ID Application: .*\)"/\1 \2/p')
     [ -n "$identities" ] || { echo "No Developer ID Application certificate in the keychain"; exit 1; }
     [ "$(echo "$identities" | wc -l)" -eq 1 ] ||
-        { echo "Several Developer ID certificates: set IDENTITY to one of"; echo "$identities"; exit 1; }
-    IDENTITY=$identities
+        { echo "Several Developer ID certificates: set IDENTITY to one of these hashes"; echo "$identities"; exit 1; }
+    IDENTITY=${identities%% *}
 fi
 identity=$IDENTITY
 xcrun notarytool history --keychain-profile "$profile" >/dev/null 2>&1 ||
@@ -75,7 +79,7 @@ fi
 # under the release's name.
 zip="$out/Antikythera-$tag.zip"
 upload="$out/upload-$tag.zip"
-rm -f "$zip" "$zip.sha256" "$upload"
+rm -f "$zip" "$zip.sha256" "$zip.commit" "$upload"
 ditto -c -k --keepParent "$app" "$upload"
 echo "Sending to Apple's notary service (usually a few minutes)…"
 result=$(xcrun notarytool submit "$upload" --keychain-profile "$profile" --wait --output-format plist) || true
@@ -107,4 +111,5 @@ echo "$assessment" | grep -q "source=Notarized Developer ID" ||
     { rm -f "$zip"; echo "Gatekeeper doesn't accept the downloaded app: no zip made"; exit 1; }
 
 (cd "$out" && shasum -a 256 "Antikythera-$tag.zip" > "Antikythera-$tag.zip.sha256")
+git rev-parse "refs/tags/$tag^{commit}" > "$zip.commit"
 echo "Made $zip: notarized, stapled, accepted by Gatekeeper as downloaded"
