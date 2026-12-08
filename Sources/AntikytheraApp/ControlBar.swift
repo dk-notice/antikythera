@@ -26,7 +26,7 @@ struct ControlBar: View {
             stepButtons(back: false)
             Button("Now") { run(.now) }
             Button("Epoch") { run(.epoch) }
-                .help("Go to the epoch, 12 May 205 BC 13:21 UT: the first full moon of the Saros dial, where the dials start")
+                .help("Go to the epoch, \(DateEntry.text(Epoch.date)) UT: the first full moon of the Saros dial, where the dials start")
             Divider().frame(height: 18)
             CrankKnob(viewer: viewer) { editing = false }
             Divider().frame(height: 18)
