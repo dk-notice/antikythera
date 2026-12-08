@@ -11,6 +11,8 @@ import Mechanism
 ///     step <n> day|month|year   move by whole days, or by calendar months or years keeping the
 ///                          day and time; negative moves back
 ///     now                  show the moment the clock reads now
+///     epoch                show the epoch, 205 BC May 12 13:21 UT, the moment the dials count
+///                          from (`Epoch`)
 ///     run <days a second>  run on at that speed (`1`, `0.5`, `1/24`; negative runs backwards;
 ///                          at most `Running.fastest` either way)
 ///     stop                 stop running where it has got to
@@ -62,6 +64,7 @@ enum ControlCommand: Equatable {
     case date(CalendarDate)
     case step(count: Int, unit: StepUnit)
     case now
+    case epoch
     case run(daysPerSecond: Fraction)
     case stop
     case crank(turns: Fraction)
@@ -100,7 +103,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off], video status, video cancel, about"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -124,6 +127,8 @@ enum ControlCommand: Equatable {
             return .success(.step(count: count, unit: unit))
         case "now" where argument.isEmpty:
             return .success(.now)
+        case "epoch" where argument.isEmpty:
+            return .success(.epoch)
         case "run":
             guard let speed = Running.speed(argument) else {
                 return .failure(CommandError("run needs days a second, not 0, at most 3652.5 (ten years) either way: e.g. run 1, run -0.5, run 1/24"))
