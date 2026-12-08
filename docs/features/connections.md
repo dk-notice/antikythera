@@ -17,14 +17,20 @@ shaft b                   reconstructed  turns with b1                       not
 Known gaps, by the step that adds what is missing:
   step 16: Spoke A's countersink and the arbor's rivet: mercury arbor
   step 16: the bracket on Spoke C that holds Venus's long arbor [F2021-SI §5.4]: venus arbor
-  step 16: q1's axle along the Moon pointer, out to the phase sphere [W2006; F2021-SI §6.2.4]: q1, phase sphere
   step 22: the frame that holds the plates and the arbors' bearings (F2021-SI Fig. S16): shaft b, shaft n, …, back plate, fixed tube, dial plate, parapegma plate
   step 23: the crank axle's bearing in the case: crank axle
 ```
 
+With `--calendar-ring 354` one more line comes last, a gap the owner decided to leave:
+
+```
+  not planned: its train from b1 [BTDR2020 part 2] (left undrawn, owner, 2026-12-07): lunar-day pointer
+```
+
 Each part either has a driver and a holder that are drawn beside it, or it lists a gap naming the
-step planned to add what's missing. A test holds this, so a new part can't arrive floating and the
-list of gaps can only shrink.
+step planned to add what's missing, or, "not planned", the owner's dated decision to leave it
+undrawn. A test holds this, so a new part can't arrive floating and the list of gaps can only
+shrink.
 
 ## How to use it
 
@@ -53,8 +59,8 @@ options (the lunar-day pointer by default).
   `FrontGearing.meshes`, `FrontGearLayout.arbor(of:)` and each superior planet's train. Arbors,
   shafts and tubes come from their layouts.
 - **Some entries depend on the options.** With the Dragon Hand fitted, Mercury's tube turns on the
-  nodes' tube; without it, on the mean Sun's. Under Carman & Di Cocco's phase gearing, nothing
-  drawn drives the phase sphere.
+  nodes' tube; without it, on the mean Sun's, and so does the lunar-day pointer's hub. Under
+  Carman & Di Cocco's phase gearing, nothing drawn turns the phase sphere's axle.
 - **The chains.** Follow the drives from a back pointer and you reach the crank's knob: the
   Saros pointer turns with its hub, its arbor, shaft g, g1, which meshes with f2 … b2, which turns
   with b1, which meshes with a1, which turns with the axle, which turns with the knob, turned by
@@ -81,12 +87,12 @@ options (the lunar-day pointer by default).
 `ConnectionAuditTests`, with four sets of options: the defaults, without the Dragon Hand, with the
 354 ring, and with Carman & Di Cocco's phase gearing. The scene tests draw each at the epoch and
 at 101 BC March 1; the chain tests read only the table; the hiding test draws the epoch; the
-printout test runs `--dragon-hand off`:
+printout test runs `--dragon-hand off`, and `--calendar-ring 354` for the unplanned gap:
 
 - `everyDrawnPartHasAnEntry` and `everyEntryIsDrawnWithSomeOptions`: the table and the scene agree
   both ways, and no name is listed twice.
 - `everyDrawnPartIsDrivenAndHeldOrAKnownGap`: each driver and holder is drawn in the same scene,
-  and a missing one has a gap naming a later step.
+  and a missing one has a gap naming a later step or the owner's dated decision.
 - `everyChainOfDrivesEndsAtTheCrankOrSomethingFixed`: drives never loop; a chain ends at something
   fixed, at the crank's knob or the calendar ring (by hand), or at a known gap; b1's chain ends at
   the knob.
@@ -95,7 +101,7 @@ printout test runs `--dragon-hand off`:
 - `hidingHypotheticalPartsLeavesOnlyMarkedPartsUnheld`: with the hypothetical parts hidden, every
   part that loses its holder is one the printout marks, e4 and k2's axle among them.
 - `printsEveryDrawnPartAndItsGaps`: a row for each drawn part, the parts not drawn listed, the
-  marks and gaps printed; other options refused.
+  marks and gaps printed, the unplanned gap last; other options refused.
 
 The tests were shown to catch three planted faults: a part drawn under a name the table lacks,
 the Dragon Hand's holder removed with no gap, and the mean Sun's bar made to turn with its own
@@ -108,8 +114,8 @@ reference image stayed the same, and so did every evidence class (`EvidenceViewT
 - Whether a part actually touches what holds it. The audit checks names, not places: "held by
   shaft e" says nothing about where shaft e is. Places are the layout tests' business
   (`BackLayoutTests`, `FrontGearLayoutTests`, `CircularPlateLayoutTests`, `FrontDialStackTests`).
-- Whether two gears said to mesh actually mesh (b0 and q1 don't yet; step 16). Meshing is
-  `BackGearMeshTests`' and `FrontGearMeshTests`' business.
+- Whether two gears said to mesh actually mesh. Meshing is `BackGearMeshTests`',
+  `FrontGearMeshTests`', `CrankMeshTests`' and `PhaseDeviceTests`' business.
 
 ## Known limits
 
@@ -120,7 +126,7 @@ reference image stayed the same, and so did every evidence class (`EvidenceViewT
   meanwhile.
 - A gap can note a fixing that is incomplete though its holder is drawn: Venus's long arbor
   stands on b1 without its bracket on Spoke C, and Mercury's without Spoke A's countersink and its
-  rivet (step 16).
+  rivet (step 16b).
 
 ## Decisions
 
@@ -132,5 +138,8 @@ reference image stayed the same, and so did every evidence class (`EvidenceViewT
   So the table can't go stale (step 15).
 - The table lives in Mechanism, with each part's evidence class, and the App only tags parts with
   names: Mechanism is the source of truth for what turns and how (step 15).
+- A gap may be "not planned" instead of naming a step, but only by an owner's decision written in
+  the gap with its date: the lunar-day pointer's train (owner, 2026-12-08, keeping the decision of
+  2026-12-07 not to draw it).
 - Hiding the hypothetical parts may leave a part unheld; the printout marks it, and the test
   checks that every such part is marked (step 15, from the plan).

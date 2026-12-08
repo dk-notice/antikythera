@@ -17,7 +17,7 @@ Draws the front dial as the 2021 model has it, moving with the date:
   - the true Sun's ring with its "little golden sphere" and its pointer (hypothetical: the ring
     pale bronze, the pointer gray);
   - the Moon pointer, carrying a phase sphere 6 mm across, half silver and half dark, that turns
-    to show the phase;
+    on an axle along the pointer to show the phase;
   - the five planets' rings with their stones, and the optional Dragon Hand with the eclipse-limit
     triangles on the Sun's ring ([planets.md](planets.md));
   - each ring a disc fixed to its own output tube, the smaller ones in front, and each part that
@@ -108,15 +108,19 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   true Sun ring has a little golden sphere with pointer" [F2021 Fig. 7]). Above the sphere, the
   parts that turn on the central axis and so must pass over the Sun's post: with the 354 ring
   the lunar-day pointer, with the Dragon Hand the hand, then the Moon pointer, carrying the phase
-  sphere 20 mm out (chosen). Each optional pointer lifts the Moon's parts until b0, under the
-  Moon pointer, clears its hub by a gap, so without them the stack is unchanged.
+  sphere 20 mm out (chosen). The sphere is centered on its axle, which lies in a groove along the
+  pointer's front face, so it sits in a ring in the pointer and hangs 3 mm below it; q1 and b0
+  hang below the hub (step 16a). The Moon's parts stand so the lowest, b0, is a gap above the
+  golden sphere. Each optional pointer lifts them until b0 clears its hub by a gap, so without
+  them the stack is unchanged.
 - **Colors:** the hypothetical pointers that lie over the pale rings (the Sun's, the lunar-day
   pointer, the Dragon Hand) are a darker gray (`darkPaleBronze`), as the back pointers are dark
   bronze against bronze; the window's label says the pale and gray parts are hypothetical or inferred.
 - **The center:** the nested output tubes, out to the Date tube's 8.8 mm [F2021-SI p.19], each
   ending in its ring's disc ([circular-plate.md](circular-plate.md)), and the Moon's central arbor comes through them; the mean Sun's
-  tube runs on to b0 under the Moon pointer, which turns the crown gear q1 set in the pointer, and
-  q1 the phase sphere (b0 and q1 only with the 2021 phase gearing, not Carman & Di Cocco's) ([front-gearing.md](front-gearing.md)).
+  tube runs on to b0 under the Moon pointer, which turns the crown gear q1 in an opening in the
+  pointer's hub, and q1 the phase sphere's axle (b0 and q1 only with the 2021 phase gearing, not
+  Carman & Di Cocco's; the axle always) ([front-gearing.md](front-gearing.md)).
 
 ## Files
 
@@ -151,8 +155,10 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
     clockwise;
   - every name stays inside its scale's strip and fits its sector.
 - `FrontDialStackTests`: every layer above the discs (the highest stone, the Date pointer, the
-  Sun's pointer with its sphere, the lunar-day pointer, the Dragon Hand, the Moon pointer) clear of
-  the next by a gap, in all four combinations of the optional pointers; none lifted without them.
+  Sun's pointer with its sphere, the lunar-day pointer, the Dragon Hand, the Moon pointer with
+  everything hanging below it: b0, q1 and the phase sphere) clear of the next by a gap, in all four
+  combinations of the optional pointers; none lifted without them. `lunarDayHubRidesOnItsTube`:
+  the lunar-day pointer's bore just clear of the tube it rides on, with and without the Dragon Hand.
   `eachDiscIsHeldByItsTubeAndClearsTheOneInside`: each disc in front of the one outside it, its
   tube inside that one's, its hole inside its own tube and clear of what passes through it;
   planting a hole with no clearance made it fail (one-off, step 8e).
@@ -162,6 +168,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   the 354 ring ([lunar-ring.md](lunar-ring.md)), re-approved with the planets' rings and stones
   (owner, 2026-12-07); `front-dragon-hand` ([planets.md](planets.md)).
   The three front cases re-approved with the discs and the Sun's post (owner, 2026-12-07).
+  `front-quarter-year` and `front-dragon-hand` re-approved with the phase sphere on its axle,
+  where only the Moon pointer changed (owner, 2026-12-08).
   `ControlChannelTests/platesCommandShowsAndHidesThePlates` (all plates and the display shown at
   first; from the front, hiding the display changes the frame) and `LaunchOptionsTests`
   (`--render` takes `--leap-step` and `--moon-phase`; all plates and the display by default).
@@ -194,8 +202,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   the center ([ideas.md](../ideas.md)).
 - **Sizes chosen:** the discs' thickness and depths, the posts and the spheres' places are chosen;
   each ring a disc on its tube is our interpretation.
-- **The lunar-day pointer** (354 ring) is held by nothing drawn: its train and shaft aren't drawn
-  ([front-gearing.md](front-gearing.md)), and its hub stands round the central tubes.
+- **The lunar-day pointer** (354 ring) rides on the tube under it, but nothing drawn turns it:
+  its train isn't drawn ([front-gearing.md](front-gearing.md)).
 - **The scales are even,** as in 2021: the uneven zodiac is a parked idea.
 - **The 354-day lunar ring** and its pointer: [lunar-ring.md](lunar-ring.md).
 
@@ -218,3 +226,10 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   under it to above the golden sphere, to pass over that post (owner, 2026-12-07).
 - Hypothetical pointers over the pale rings drawn darker gray, not pale, since pale on pale
   vanished in the renders (step 7b).
+- The phase sphere centered on its axle, sunk in a ring in the Moon pointer, not resting on top:
+  an axle that turns the sphere must pass through its center. The axle lies half sunk in the
+  pointer's front face, so it shows; the Moon's parts stand about 2.5 mm higher than before to
+  keep b0, the lowest, clear of the golden sphere (step 16a).
+- The lunar-day pointer's hub rides on the outermost tube passing up through it (the nodes' with
+  the Dragon Hand, else the mean Sun's), not on a tube of its own, which would resize every tube
+  in the nest; its train stays undrawn (owner, 2026-12-08).
