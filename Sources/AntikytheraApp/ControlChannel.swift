@@ -55,7 +55,7 @@ final class ControlChannel: Sendable {
         if lstat(path, &existing) == 0 {
             guard existing.st_mode & S_IFMT == S_IFSOCK else {
                 Darwin.close(listener)
-                throw CommandError("\(path) is a file, not a socket: use --control <other path>")
+                throw CommandError("\(path) is not a socket, so it is left alone: use --control <other path>")
             }
             unlink(path)
         }

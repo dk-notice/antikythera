@@ -127,7 +127,7 @@ public struct CalendarDate: Sendable, Hashable, CustomStringConvertible {
     /// The last year a date may have. Far past any date of interest, yet far short of where the
     /// gear trains' 128-bit fractions overflow and trap: with a setting other than the default,
     /// the readout traps at year 800,000,000,000,000,000 but not at 10^17 (step 9b).
-    public static let latestYear = 999_999
+    public static let latestYear = 999_999  // chosen: not published (step 9b)
 
     /// The Julian day number of 15 October 1582, the first Gregorian date.
     static let firstGregorianDay: Int128 = 2_299_161

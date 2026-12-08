@@ -146,8 +146,16 @@ import Renderer
         // An odd fraction of a turn is rounded to the crank's grid, not carried into the moment,
         // so the readout and the scene don't overflow, even repeated (step 9b).
         _ = try await Self.send("date 2026-01-01", to: path)
-        for odd in ["crank 1/999999999989", "crank 1/99999989", "crank 1/7"] {
+        for odd in ["crank 1/999999999989", "crank 1/999999999989", "crank 1/99999989", "crank 1/7"] {
             #expect(try await Self.send(odd, to: path).hasPrefix("date 2026-01-"), "\(odd)")
+            #expect(Crank.momentGrid % viewer.moment.julianDay.denominator == 0, "\(odd)")
+            #expect(try await Self.send("readout", to: path).contains("saros: cell "))
+            #expect(!viewer.currentScene().items.isEmpty)
+        }
+        // Near the latest date, where the moment's numerator is largest.
+        _ = try await Self.send("date 999999-12-01", to: path)
+        for odd in ["crank 1/999999999989", "crank -1/999999999989", "crank 1/7"] {
+            #expect(try await Self.send(odd, to: path).hasPrefix("date 999999-12-"), "\(odd)")
             #expect(Crank.momentGrid % viewer.moment.julianDay.denominator == 0, "\(odd)")
             #expect(try await Self.send("readout", to: path).contains("saros: cell "))
             #expect(!viewer.currentScene().items.isEmpty)

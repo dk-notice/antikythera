@@ -28,18 +28,18 @@ import Mechanism
 /// `<leap step>` is `--leap-step auto|manual` (the window, `--render`, `--video` and `--readout`): how the calendar ring
 /// gets its extra day every fourth year. Manual counts as set right at `--date`, unless
 /// `--last-leap-step <date>` names when it last was. `<moon phase>` is `--moon-phase
-/// differential|carman-di-cocco` (the window, `--render` and `--readout`), with `--sun-distance <n>`
+/// differential|carman-di-cocco` (the window, `--render`, `--video` and `--readout`), with `--sun-distance <n>`
 /// for Carman & Di Cocco: the Sun's distance in the Moon's, a whole number from 2 to 1000 (19, as
-/// Aristarchus, if not given). `--calendar-ring 365|354` (the window, `--render` and `--readout`)
+/// Aristarchus, if not given). `--calendar-ring 365|354` (the window, `--render`, `--video` and `--readout`)
 /// picks the calendar ring: the 2021 Egyptian ring (the default) or Budiselic et al.'s lunar ring
 /// with its lunar-day pointer, whose intercalations `--leap-step` then sets.
 ///
 /// `<planets>` is `--planet-calibration whole-tooth|exact` and `--dragon-hand on|off` (the window,
-/// `--render` and `--readout`): how the planets'
+/// `--render`, `--video` and `--readout`): how the planets'
 /// pin gears were set at the epoch (whole-tooth by default), and whether the hypothetical Dragon
 /// Hand is fitted (off by default).
 ///
-/// `--anchor <date>` (the window, `--render` and `--readout`) re-anchors the dials: set up again
+/// `--anchor <date>` (the window, `--render`, `--video` and `--readout`) re-anchors the dials: set up again
 /// to the sky on that date (`Reanchor`); without it they run faithfully from the epoch.
 ///
 /// `--plates` lists the plates to draw from `front`, `back`, `circular` and `display` (the ring display), comma-separated, or `none` (the default, all four:

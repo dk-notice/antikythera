@@ -143,8 +143,8 @@ as `date` does, `crank` too, `run 30` with `running 30 days a second from <date>
 [sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `anchor`'s in [re-anchor.md](re-anchor.md), `video`'s in [video.md](video.md)), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
-`--control <path>`, add `--socket <path>` before the command; a path holding anything but an old
-socket is refused, and the file left alone. Options a command doesn't use (`--size` without `--render` or `--video`, `--from`, `--to`,
+`--control <path>`, add `--socket <path>` before the command. `--control <path>` refuses a path
+that holds anything but a socket nobody is listening on, and leaves it alone. Options a command doesn't use (`--size` without `--render` or `--video`, `--from`, `--to`,
 `--duration`, `--fps`, `--format`, `--orbit` or `--caption` without `--video`, `--date` with `--video`, `--view` with
 `--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,

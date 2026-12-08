@@ -33,8 +33,9 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
 ## How it works
 
 - **`Moment`** is a Julian day (UT) as a `Fraction`: a numerator and denominator in 128-bit
-  integers, always in lowest terms. Nothing in Mechanism ever rounds a moment, so b1's angle is
-  as exact 2,600 years from the epoch as one day after it.
+  integers, always in lowest terms. Nothing in Mechanism rounds a moment except a crank's shift,
+  to under 5 microseconds ([crank.md](crank.md)), so b1's angle is as exact 2,600 years from the
+  epoch as one day after it.
 - **`CalendarDate`** converts with Meeus's method [M1998 ch.7], worked in whole numbers: his
   constants 365.25 and 30.6001 become 1461/4 and 306001/10000, and his "integer part" is a floor
   division, which matters for negative quantities. Going back from a moment, it rounds to the
@@ -62,7 +63,8 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
 - `addingMonthsKeepsTheDayAndTime`: BC to AD, short months, Julian and Gregorian leap years, the
   1582 gap, before Julian day 0, past the latest year, a huge month count without a trap.
 - `refusesYearsOutsideItsRange`: 4713 BC January 1 and AD 999,999 December 31 23:59:59 are
-  accepted, a day either side refused, typed or built.
+  accepted; the day before the first and the moment after the last (year 1,000,000) refused,
+  typed or built.
 - The limit's margin: with any setting off its default, `--readout` trapped at year
   800,000,000,000,000,000 and not at 10^17; with the limit raised to the first,
   `ControlChannelTests/computesAtBothEndsAndRefusesPastTheLatest` crashed (one-off, step 9b).

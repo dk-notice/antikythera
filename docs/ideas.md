@@ -123,9 +123,9 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Drawn gearing checked against the dials when re-anchored** (batch-end review, step 9b):
   `FrontGearingTests`' `followerPointsWhereTheRingDoes`, `trueSunFollowerPointsWhereThePointerDoes`
   and `superiorOutputPointsWhereTheRingDoes` run only faithful; `Reanchor` promises each ring
-  stays a fixed angle off its follower when re-anchored, through code no test covers
-  (`FrontGearAngles`' starting angles from `.standard`, `trueSunFollower` without options). Fix:
-  add a re-anchored case built from fixed numbers. Adding it may show a fault: a step of its own.
+  stays a fixed angle off its follower when re-anchored; `ReanchorTests` checks this for the
+  true Sun only, not the planets' followers and output gears (`FrontGearAngles`' starting angles
+  come from `.standard`). Fix: add a re-anchored case built from fixed numbers. Adding it may show a fault: a step of its own.
 
 ## Not taken
 

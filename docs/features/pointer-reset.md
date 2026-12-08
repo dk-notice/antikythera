@@ -34,7 +34,7 @@ saros: cell 223 of 223, 1.0000 through; reset needed, stopped at the outer end o
 saros glyph: none until the pointer is reset
 ```
 
-`--pointer-reset manual` alone counts as freshly reset at `--date` (the pointers stand where
+`--pointer-reset manual` alone counts as freshly reset at `--date` (`--from` for `--video`) (the pointers stand where
 automatic would put them); `--last-reset <date>` says when it was last done. Both work with the
 window, `--render`, `--video` and `--readout`; `--glyphs` and `--layout` refuse them.
 
