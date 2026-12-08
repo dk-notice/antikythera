@@ -24,7 +24,8 @@ Keeping it short without losing anything:
 - Part 1 (steps 1–9, `docs/plan.md`) is done and tagged `v1.0` (step 9b, 2026-12-07): the whole
   mechanism, front and back, driven by the date, in a plain look. What exists: the plan's table
   of finished steps and the feature pages ([docs/features/README.md](docs/features/README.md));
-  what Part 1 had to meet: `docs/plan.md`, Part 1.
+  what Part 1 had to meet: `docs/plan.md`, Part 1. The owner used v1.0 by hand: it works and the
+  controls feel good (owner, 2026-12-07).
 - Next: choose Part 2's first batch with the owner from `docs/ideas.md` and write it into
   `docs/plan.md` (Part 2's "How it works"), then start its first step with `/next-step`.
 - Lepine (`dk-notice/lepine`, beside this project) is still the source for anything more of its
