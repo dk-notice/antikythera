@@ -17,12 +17,13 @@ import Renderer
         ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio)),
     ]
 
-    /// The names drawn with every plate shown, for each set of options, at the epoch and a later date.
+    /// The names drawn with every plate shown, for each set of options, at the epoch and at a later
+    /// date: one scene each, so a part and its holder must be drawn at the same moment.
     static func drawn() throws -> [(options: ReconstructionOptions, names: Set<String>)] {
         let scene = try MechanismScene(renderer: try FrameRenderer())
         let later = CalendarDate(year: -100, month: 3, day: 1)!.moment
-        return optionSets.map { options in
-            (options, Set([Epoch.moment, later].flatMap { scene.parts(at: $0, plates: Set(Plate.allCases), options: options).map(\.name) }))
+        return optionSets.flatMap { options in
+            [Epoch.moment, later].map { (options, Set(scene.parts(at: $0, plates: Set(Plate.allCases), options: options).map(\.name))) }
         }
     }
 
@@ -135,10 +136,11 @@ import Renderer
         #expect(!options.dragonHand)
         let drawn = ConnectionAudit.drawn(by: scene, options: options)
         let lines = ConnectionAudit.text(options: options, drawn: drawn).split(separator: "\n").map(String.init)
-        for name in drawn { #expect(lines.contains { $0.hasPrefix(name + " ") }, "no line for \(name)") }
-        #expect(!lines.contains { $0.hasPrefix("Dragon Hand ") }, "the Dragon Hand isn't drawn with --dragon-hand off")
+        // Columns are padded with at least two spaces, so "52" doesn't match "52 arbor"'s row.
+        for name in drawn { #expect(lines.contains { $0.hasPrefix(name + "  ") }, "no line for \(name)") }
+        #expect(!lines.contains { $0.hasPrefix("Dragon Hand  ") }, "the Dragon Hand isn't drawn with --dragon-hand off")
         #expect(lines.contains { $0.hasPrefix("Not drawn with these options:") && $0.contains("Dragon Hand") })
-        #expect(lines.contains { $0.hasPrefix("e4 ") && $0.hasSuffix("held only by a hypothetical part") })
+        #expect(lines.contains { $0.hasPrefix("e4  ") && $0.hasSuffix("held only by a hypothetical part") })
         #expect(lines.contains { $0.hasPrefix("  step 22:") && $0.contains("shaft b") })
         #expect(lines.contains { $0.hasPrefix("  step 16:") && $0.contains("q1") })
         // Only the options that change what's drawn: a date means nothing to it.
