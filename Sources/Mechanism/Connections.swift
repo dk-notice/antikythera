@@ -8,8 +8,11 @@ import Foundation
 /// Each entry says how the part moves (`Drive`: fixed, turned by hand, meshing with a gear,
 /// fixed to a part it turns with, or turned by a pin in its slot) and which part holds it in
 /// place (an arbor, stud, tube, plate or bracket). Following the drives from a part leads, gear
-/// by gear, back to the crank's knob (or to something fixed): the chains that step 17 shows one
-/// at a time. Following the holders leads to what nothing drawn holds yet.
+/// by gear, back to the crank's knob or to something fixed. The front trains are epicyclic: b1
+/// carries each gear round the fixed gear it meshes with, so a front gear's chain ends at that
+/// fixed gear, and what carries it round is found through its holders (the 72 on Mercury's
+/// arbor, on b1). Step 17 follows both to show one train at a time. Following the holders leads
+/// to what nothing drawn holds yet.
 ///
 /// A part with no driver or no holder lists a `Gap`, naming what is missing and the step that
 /// adds it, so no part arrives floating and the gaps can only shrink

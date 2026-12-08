@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 14 done: batch 2 ended, `v0.2` released; then two light sessions: pure 2021 defaults with Alternative reconstructions, and the Epoch button)
+Updated: 2026-12-08 (step 15 done: the connection audit)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,13 +21,13 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 2 (v0.2), "Shippable", is done (steps 10–14): `v0.2` is tagged and released on GitHub,
-  the first download (signed and notarized). What exists: the plan's table of finished steps and
-  the feature pages ([docs/features/README.md](docs/features/README.md)).
-- Next: batch 3 (v0.3), "How it fits together" (steps 15–21: a connection audit and its fixes,
-  one train at a time, its layout drawing, exploded view, labels), added before "Frame and case" (owner, 2026-12-08). Re-read its
-  outline in `docs/plan.md` with the owner before starting it, once they've used v0.2. `v1.0`
-  ends batch 5; the batches' order and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
+- Batch 3 (v0.3), "How it fits together" (steps 15–21), under way; its outline was re-read with
+  the owner and kept as written (owner, 2026-12-08). Step 15, the connection audit, is done
+  ([connections.md](docs/features/connections.md)). What exists: the plan's table of finished
+  steps and the feature pages ([docs/features/README.md](docs/features/README.md)).
+- Next: step 16, connection fixes before the frame (`docs/plan.md`); `--connections` lists its
+  gaps. Its proposal asks the owner how to hold the lunar-day pointer. `v1.0` ends batch 5; the
+  batches' order and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
 
 ## Decisions that steer future work
 
@@ -117,8 +117,11 @@ Only what a step in any area must respect, one line each, with who decided and w
   (`ArchitectureTests`). A change to a train or a starting reading must keep `ReanchorTests` and
   the two-sided `ReanchorSkyTests` passing; JPL's modern Sun and Moon are refetched only with
   `scripts/fetch-sky.py`.
-- Every drawn part carries its evidence class from Mechanism's `Evidence` (a `ScenePart`); a new
-  part gets one with a source, and the App decides none of its own. The plain look keeps its
+- Every drawn part carries a name from Mechanism's `Connections`, with what drives it and what
+  holds it, and takes its evidence class (`Evidence`) from that entry; a new part gets an entry
+  (and a source for its class), and the App decides no class of its own. A part with no driver or
+  holder drawn beside it lists a gap naming a later step (`ConnectionAuditTests`); a step that
+  fills a gap deletes it. The plain look keeps its
   materials; the evidence view (`EvidenceView`, a view setting like the plates, owner,
   2026-12-07) tints and hides by class (`EvidenceTests`, `EvidenceViewTests`).
 - The window keeps every Settings panel choice between launches (`SavedSettings`, kept as the

@@ -37,7 +37,9 @@ corner label's wording changed (Known limits).
 
 ## How it works
 
-Every drawn part is a `ScenePart`: its draw item plus its class (`Evidence`). The scene builds the
+Every drawn part is a `ScenePart`: its draw item, its name and its class (`Evidence`), which it
+takes from its name's entry in Mechanism's `Connections` ([connections.md](connections.md)); a
+name missing there counts as hypothetical, and `ConnectionAuditTests` fails. The scene builds the
 full list of parts. `EvidenceView` then turns it into draw items: it drops the hypothetical ones
 if they are hidden, and with the tint on it swaps each metal material for its class's color. A
 dark pointer gets the class's dark shade, so it still shows against its plate.
@@ -60,11 +62,13 @@ The markings join the evidence view in step 27 (`docs/plan.md`).
 
 - `Sources/Mechanism/Evidence.swift`: the three classes, the surviving and forced gears, and
   each other kind of part with its class and source.
-- `Sources/AntikytheraApp/ScenePart.swift`: a draw item with its class.
+- `Sources/AntikytheraApp/ScenePart.swift`: a draw item with its name and class.
+- `Sources/Mechanism/Connections.swift`: each drawn part's name with its class (step 15).
 - `Sources/AntikytheraApp/EvidenceView.swift`: the two switches, the tint and the legend.
 - `Sources/Renderer/Material.swift`: `blueSteel` and `darkBlueSteel`.
-- Each part's class is set where the part is drawn: `MechanismScene`, `FrontDial`,
-  `FrontGearTrains`, `CircularPlate`, `CrankParts`, `BackDialPointers`.
+- Each part is named where it is drawn (`MechanismScene`, `FrontDial`, `FrontGearTrains`,
+  `CircularPlate`, `CrankParts`, `BackDialPointers`), and its class comes from that name's entry
+  in `Connections` (since step 15).
 
 ## How it was checked
 
