@@ -44,11 +44,42 @@ public enum LunarTable {
     /// The slot's width: the pin's, plus 0.3 mm either side, so the pin can be seen in it.
     public static let slotWidth = 2 * pinRadius + 0.6  // chosen: not published (step 4b)
 
+    // MARK: What holds the table's parts (step 8e)
+
+    /// e4 is a toothed ring round e5 and k1, held to e3 in front of it; k2's axle needs a bearing
+    /// behind k2. No paper shows either fitting, so both are our interpretation, every size chosen
+    /// (step 8e). Both are fixed at the middle of e4's 4 mm rim (`SpokeLayout.back`), outside
+    /// everything that turns on the table.
+    public static let fixingDistance = GearSpec.back("e4")!.rootRadius - 2.0  // chosen (step 8e)
+    public static let postRadius = 0.6  // chosen (step 8e)
+    /// e4's four posts across the gap to e3's back face, evenly round, on the table: degrees
+    /// clockwise from k1's spoke.
+    public static let e4PostDirections = [45.0, 135, 225, 315]  // chosen (step 8e)
+    public static var e4PostSpan: ClosedRange<Double> {
+        (BackLayout.middle(of: "e4") + GearSpec.back("e4")!.thickness / 2)...(BackLayout.middle(of: "e3") - GearSpec.back("e3")!.thickness / 2)
+    }
+    /// k2's back face, at its layer's middle.
+    public static var k2BackFace: Double { BackLayout.layerMiddles[layers["k2"]!] - GearSpec.back("k2")!.thickness / 2 }
+    /// k2's bracket: a strip a gap behind k2, from k2's axle straight out to the fixing distance,
+    /// then a post forward past k2's edge to e4's back face. The pin ends at k2's back face, so the
+    /// strip passes behind it.
+    public static let bracketGap = 0.2, bracketThickness = 0.5, bracketWidth = 2.4  // chosen (step 8e)
+    public static var bracketSpan: ClosedRange<Double> {
+        (k2BackFace - bracketGap - bracketThickness)...(k2BackFace - bracketGap)
+    }
+    public static var bracketPostSpan: ClosedRange<Double> {
+        bracketSpan.lowerBound...(BackLayout.middle(of: "e4") - GearSpec.back("e4")!.thickness / 2)
+    }
+    /// A point on the table, `distance` from e and `degrees` clockwise from k1's spoke, at `moment`.
+    public static func onTable(_ distance: Double, _ degrees: Double, at moment: Moment) -> PlanePoint {
+        BackLayout.axis("e").position.moved(distance, clockwiseFromTwelve: tableAngle(at: moment) * 180 / .pi + degrees)
+    }
+
     // MARK: Where k1 and k2 are
 
     /// The table's angle: e3's, radians clockwise seen from the front. k1 sits on e3's first
     /// spoke, which points to 12 o'clock with e3 unturned (`GearSpec.firstSpoke` is 0).
-    static func tableAngle(at moment: Moment) -> Double {
+    public static func tableAngle(at moment: Moment) -> Double {
         BackGearAngles.angle(of: "e3", at: moment)
     }
 
