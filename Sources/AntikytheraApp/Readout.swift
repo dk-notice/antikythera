@@ -172,29 +172,25 @@ enum Readout {
     static let stoppedGlyph = "none until the pointer is reset"
 
     /// The glyph in the pointer's cell, with the dates it predicts in this Saros cycle, or "none".
-    /// Re-anchored, the Saros pointer reads the faithful dial `Reanchor.monthShift` later, so its
-    /// cycle is the one running then and each date the dial gives comes that much earlier.
+    /// Re-anchored, `EclipseGlyphs` gives the cycle and dates the re-anchored dial reads.
     static func currentGlyph(_ cell: Int, at moment: Moment, options: ReconstructionOptions = .standard) -> String {
         guard let glyph = EclipseGlyphs.glyph(inCell: cell) else { return "none" }
-        let shift = options.reanchor?.monthShift ?? Fraction(0)
-        return glyphLine(glyph, cycle: EclipseGlyphs.cycle(at: moment.adding(days: shift)), shift: shift)
+        return glyphLine(glyph, cycle: EclipseGlyphs.cycle(at: moment, options: options), options: options)
     }
 
     /// The next glyph the pointer will reach, in this cycle or, past cell 223, the next.
     static func nextGlyph(after cell: Int, at moment: Moment, options: ReconstructionOptions = .standard) -> String {
         let glyph = EclipseGlyphs.glyph(after: cell)
-        let shift = options.reanchor?.monthShift ?? Fraction(0)
-        return glyphLine(glyph, cycle: EclipseGlyphs.cycle(at: moment.adding(days: shift)) + (glyph.cell > cell ? 0 : 1), shift: shift)
+        let cycle = EclipseGlyphs.cycle(at: moment, options: options) + (glyph.cell > cell ? 0 : 1)
+        return glyphLine(glyph, cycle: cycle, options: options)
     }
 
     /// "Σ Η Ζ2 in cell 125: full moon -0194-05-22 09:09:46 UT, new moon -0194-06-06 …": a glyph and
-    /// the moments the dial gives for its full moon (lunar) and new moon (solar), `shift` days
-    /// earlier when re-anchored.
-    static func glyphLine(_ glyph: EclipseGlyphs.Glyph, cycle: Int, shift: Fraction = Fraction(0)) -> String {
-        let back = -shift
+    /// the moments the dial gives for its full moon (lunar) and new moon (solar).
+    static func glyphLine(_ glyph: EclipseGlyphs.Glyph, cycle: Int, options: ReconstructionOptions = .standard) -> String {
         let dates = [
-            glyph.isLunar ? "full moon \(CalendarDate(EclipseGlyphs.fullMoon(inCell: glyph.cell, cycle: cycle).adding(days: back))) UT" : nil,
-            glyph.isSolar ? "new moon \(CalendarDate(EclipseGlyphs.newMoon(inCell: glyph.cell, cycle: cycle).adding(days: back))) UT" : nil,
+            glyph.isLunar ? "full moon \(CalendarDate(EclipseGlyphs.fullMoon(inCell: glyph.cell, cycle: cycle, options: options))) UT" : nil,
+            glyph.isSolar ? "new moon \(CalendarDate(EclipseGlyphs.newMoon(inCell: glyph.cell, cycle: cycle, options: options))) UT" : nil,
         ].compactMap { $0 }
         return "\(glyph) in cell \(glyph.cell): \(dates.joined(separator: ", "))"
     }

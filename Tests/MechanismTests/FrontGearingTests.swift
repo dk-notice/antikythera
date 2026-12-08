@@ -12,6 +12,19 @@ import Testing
         Moment(julianDay: CalendarDate("-499-01-01")!.moment.julianDay + Fraction(Int128(k) * 15_873_271, 1000))
     }
 
+    /// Both planet calibrations, each faithful and re-anchored. Re-anchoring re-meshes the pin
+    /// gears on the anchor date (`Planet.Calibration`) and sets the rings on their tubes, so each
+    /// ring must still stand a fixed angle off its follower or output gear.
+    static let settings: [ReconstructionOptions] = [ReconstructionOptions.PlanetCalibration.wholeTooth, .exact].flatMap { calibration in
+        [ReconstructionOptions.Time.faithful, .reanchored(ReanchorTests.fixedAnchor)].map {
+            ReconstructionOptions(planetCalibration: calibration, time: $0)
+        }
+    }
+
+    static func name(_ options: ReconstructionOptions) -> String {
+        "\(options.planetCalibration)\(options.reanchor == nil ? "" : " re-anchored")"
+    }
+
     /// The pin gear turns, relative to b1, the planet's synodic cycles per year: Mercury 1513/480,
     /// Venus 289/462 [F2021-SI Fig. S21]; the nodes' 48 turns −5/93 a year [F2021-SI p.25].
     @Test func trainsTurnAtTheirPeriodRelations() {
@@ -36,18 +49,17 @@ import Testing
 
     /// The follower points at the pin, which the gears turn; the ring's marker is fixed on the
     /// follower's tube, so it must keep the same angle to the follower at every date, with either
-    /// calibration. A wrong ratio, sign, pin distance or pin gear place would make it wander.
+    /// calibration, faithful or re-anchored. A wrong ratio, sign, pin distance or pin gear place
+    /// would make it wander.
     @Test func followerPointsWhereTheRingDoes() {
         for planet in [Planet.Name.mercury, .venus] {
-            for calibration in [ReconstructionOptions.PlanetCalibration.wholeTooth, .exact] {
-                var options = ReconstructionOptions.standard
-                options.planetCalibration = calibration
+            for options in Self.settings {
                 let offsets = Self.moments.map { moment in
                     let ring = FrontDials(at: moment, options: options).planets[planet]!
                     return FrontDials.degrees(FrontGearAngles.follower(planet, at: moment, options: options) - ring)
                 }
                 let spread = offsets.map { min(abs($0 - offsets[0]), 360 - abs($0 - offsets[0])) }.max()!
-                #expect(spread < 1e-6, "\(planet) \(calibration): the ring wanders \(spread)° from its follower")
+                #expect(spread < 1e-6, "\(planet) \(Self.name(options)): the ring wanders \(spread)° from its follower")
             }
         }
     }
@@ -98,20 +110,18 @@ import Testing
     }
 
     /// Each superior planet's output gear, turned by the slot gear its pin drives, keeps the same
-    /// angle to the planet's ring at every date, with either calibration: a wrong pin direction,
-    /// offset or mirror would make the ring wander by tens of degrees.
+    /// angle to the planet's ring at every date, with either calibration, faithful or re-anchored:
+    /// a wrong pin direction, offset or mirror would make the ring wander by tens of degrees.
     @Test func superiorOutputPointsWhereTheRingDoes() {
         for planet in FrontGearing.superiorPlanets {
-            for calibration in [ReconstructionOptions.PlanetCalibration.wholeTooth, .exact] {
-                var options = ReconstructionOptions.standard
-                options.planetCalibration = calibration
+            for options in Self.settings {
                 let output = FrontGearing.superiorTrain(planet).output
                 let offsets = Self.moments.map { moment in
                     FrontDials.degrees(FrontGearAngles.angle(of: output, at: moment, options: options) * 180 / .pi
                                        - FrontDials(at: moment, options: options).planets[planet]!)
                 }
                 let spread = offsets.map { min(abs($0 - offsets[0]), 360 - abs($0 - offsets[0])) }.max()!
-                #expect(spread < 1e-6, "\(planet) \(calibration): the ring wanders \(spread)° from its output gear")
+                #expect(spread < 1e-6, "\(planet) \(Self.name(options)): the ring wanders \(spread)° from its output gear")
             }
         }
     }

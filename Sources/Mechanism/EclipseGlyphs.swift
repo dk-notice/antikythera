@@ -111,21 +111,29 @@ public enum EclipseGlyphs {
     public static let monthLength = MainDrive.daysPerTurn / Epoch.monthsPerYear
 
     /// Which Saros cycle is running at `moment`: 0 for the one starting with FM1's month (205 BC
-    /// April), 1 for the next, −1 for the one before.
-    public static func cycle(at moment: Moment) -> Int {
-        Int(floorDivide(monthsFromDialStart(at: moment), 223))
+    /// April), 1 for the next, −1 for the one before. Re-anchored, the Saros pointer reads what
+    /// the faithful gearing reads `Reanchor.monthShift` days later (`BackDials`), so the cycle is
+    /// the faithful one at that later moment.
+    public static func cycle(at moment: Moment, options: ReconstructionOptions = .standard) -> Int {
+        Int(floorDivide(monthsFromDialStart(at: moment.adding(days: monthShift(options))), 223))
     }
 
     /// The full moon of `cell` in Saros cycle `cycle`, as the dial reckons it: the moment the
     /// pointer is 17 of 38 units through the cell. Cell 1 of cycle 0 gives FM1, the epoch.
-    public static func fullMoon(inCell cell: Int, cycle: Int) -> Moment {
-        Epoch.moment.adding(days: Fraction(223 * cycle + cell - 1) * monthLength)
+    /// Re-anchored, the pointer gets there `Reanchor.monthShift` days sooner.
+    public static func fullMoon(inCell cell: Int, cycle: Int, options: ReconstructionOptions = .standard) -> Moment {
+        Epoch.moment.adding(days: Fraction(223 * cycle + cell - 1) * monthLength - monthShift(options))
     }
 
     /// The new moon of `cell` in Saros cycle `cycle`: 36 of 38 units through the cell.
-    public static func newMoon(inCell cell: Int, cycle: Int) -> Moment {
-        fullMoon(inCell: cell, cycle: cycle)
+    public static func newMoon(inCell cell: Int, cycle: Int, options: ReconstructionOptions = .standard) -> Moment {
+        fullMoon(inCell: cell, cycle: cycle, options: options)
             .adding(days: Fraction(Int128(newMoonInMonth - fullMoonInMonth), Int128(unitsPerMonth)) * monthLength)
+    }
+
+    /// Days the back dials read ahead of the faithful gearing: 0 unless re-anchored.
+    static func monthShift(_ options: ReconstructionOptions) -> Fraction {
+        options.reanchor?.monthShift ?? Fraction(0)
     }
 
     /// Months since cell 1 of cycle 0 began, at `moment`; negative before.
