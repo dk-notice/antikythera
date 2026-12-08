@@ -101,7 +101,8 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   - `moonDriftsBehindByItsPeriodRelation`: 254 turns in 19 years against the real mean motion
     [M1998 ch.47], −0.047° a year, within 0.003°. Fitted: −0.046°.
   - `moonMissesEvectionVariationAndTheAnnualEquation`: the terms the pin-and-slot leaves out at
-    full size [M1998 ch.47], with the signs angles from apogee give: evection +1.274° (fitted
+    full size [M1998 ch.47], with the signs they take in the residual (each term negated, angles
+    from apogee rather than perigee): evection +1.274° (fitted
     1.243°), variation −0.658° (fitted −0.658°), the annual equation −0.186° (fitted −0.194°).
   - `moonsSecondHarmonicIsThePinAndSlots`: the pin-and-slot's second harmonic, 0.376°, against the
     real 0.214°, within 0.03°. Fitted: 0.178°, against 0.162° expected.

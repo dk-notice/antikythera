@@ -12,6 +12,8 @@ in a plain look; the frame, the case and the inscriptions come in later versions
 - The evidence view: every part tinted by whether it survives, is reconstructed from the
   evidence, or is hypothetical, and the hypothetical parts hidden on request.
 - The window keeps its settings between launches; Restore Defaults puts them back.
+- View → Hide Control Bar (⌥⌘B, or `--no-bar` at launch) clears the view; Show Settings is now
+  ⌃⌘I.
 
 ## v0.1
 

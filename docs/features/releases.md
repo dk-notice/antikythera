@@ -72,11 +72,12 @@ Once per Mac, it needs:
   `Notarized Developer ID`. Otherwise the zip is deleted.
 - **Publishing.** `publish-release.sh` checks that the zip was built from the commit the tag names
   here, and that the tag on GitHub names the same commit, then makes a draft release with the zip
-  and its checksum, its notes the install instructions and the version's section of
-  `CHANGELOG.md` (from its `## v0.2` heading to the next) (`gh release create --draft --verify-tag`, so `gh` never makes a tag of its
-  own). A draft is seen only by people with write access to the repository until it is
+  and its checksum (`gh release create --draft --verify-tag`, so `gh` never makes a tag of its
+  own). Its notes are a line naming the version, the version's section of `CHANGELOG.md` (from
+  the line that is exactly `## v0.2` to the next `## ` heading), the install instructions and the
+  SHA-256. A draft is seen only by people with write access to the repository until it is
   published. It refuses when the zip, its `.sha256` or its `.commit` file is missing, or
-  `CHANGELOG.md` has no section for the tag.
+  `CHANGELOG.md` has no section for the tag, or an empty one.
 
 ## Files
 

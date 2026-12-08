@@ -88,7 +88,7 @@ pointer's pin, 1.0 mm square in the 1.5 mm slot (chosen), reaches forward to the
 **Colors.** Pointers are a darker bronze than the plate (`Material.darkBronze`): the renderer
 casts no shadows, and bronze on bronze showed only as a thin edge. Engraved lines are a dark
 matte brown (`Material.engraving`). Hypothetical parts are pale bronze, and the window's legend
-says which parts are hypothetical ([evidence view](evidence-view.md)).
+reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-view.md)).
 
 ## Files
 
