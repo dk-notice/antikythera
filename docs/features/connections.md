@@ -6,16 +6,18 @@ Lists every part the scene draws with what drives it and what holds it, so nothi
 floats or turns by itself. `--connections` prints it:
 
 ```
-Part                      Class          Driven by                           Held by
-b1                        survives       meshes with a1                      shaft b
-e4                        survives       turns with e3                       e4 post, held only by a hypothetical part
-k2                        survives       pin and slot: moon pin              k2 axle
-mercury follower          hypothetical   pin and slot: mercury pin           mercury tube
-shaft b                   reconstructed  turns with b1                       nothing drawn (gap)
+Part                        Class                 Driven by                           Held by
+b1                          survives, Fragment A  meshes with a1                      arbor b
+o1                          survives, Fragment B  meshes with n3                      arbor o
+e4                          survives, Fragment A  turns with e3                       e4 post, held only by a hypothetical part
+k2                          survives, Fragment A  pin and slot: k1 pin                arbor k2
+arbor b                     reconstructed         turns with b1                       nothing drawn (gap)
+Mercury follower            hypothetical          pin and slot: Mercury pin           Mercury output tube
+q1                          survives, Fragment C  meshes with b0                      Moon phase sphere arbor
 …
 
 Known gaps, by the step that adds what is missing:
-  step 22: the frame that holds the plates and the arbors' bearings (F2021-SI Fig. S16): shaft b, shaft n, …, back plate, fixed tube, dial plate, parapegma plate
+  step 22: the frame that holds the plates and the arbors' bearings (F2021-SI Fig. S16): arbor b, arbor n, …, Back Plate, fixed tube, Dial Plate, Parapegma plate
   step 23: the crank axle's bearing in the case: crank axle
 ```
 
@@ -44,13 +46,29 @@ options (the lunar-day pointer by default).
 
 ## How it works
 
-- **Every drawn part has a name.** A gear by its label (`b1`, `mercury 72`), the rest by what they
-  are (`shaft e`, `k2 bracket`, `Metonic pointer's hub`, `venus tube`, `phase sphere`). Identical
-  parts in one role share a name: the four long pillars are all `long pillar`. The App tags each
+- **Every drawn part has a name, the papers' own where they give one** (step 20a), so an expert
+  can tell which piece is which:
+  - Gears behind b1 by their 2021 labels [F2021-SI Table S8] (`b1`, `e3`), the lost ones by their
+    2006 and 2008 labels [F2006; F2008-SI] (`m3`, `n1`). The Callippic gear is `Callippic 60`:
+    F2008-SI calls it "q1", which is also a real gear ([research.md](../research.md#pitfalls-for-the-code)).
+  - Gears in front of b1 by system and teeth, as F2021-SI writes "72 for Mercury" (`Mercury 72`,
+    `Nodes 62`, `true Sun 56`); the fixed ones `fixed gear 51`, `fixed gear 49`, `fixed gear 56`;
+    the shared ones `gear 52` and `gear 64`; the output gears `Nodes output gear 48`,
+    `Mars output gear 80` [F2021-SI pp.49–51]. Only r1, q1 and b0 have letter labels.
+  - The spindles behind b1 are `arbor e`, 2021's word for the part [F2021]; the papers write
+    "axis e" for its place and F2006 "shaft e".
+  - The rest by the papers' names: `Strap`, `Circular Plate`, `Sub-Plate`, `D-plate`, `pierced
+    block`, `raised flat area`, `central arbor`, `Mercury output tube`, `true Sun ring`, `little
+    golden sphere`, `Date ring`, `Egyptian calendar ring`, `Moon phase sphere`, `Metonic pointer
+    bracket` [F2021; F2021-SI; ASCE2014; IAM2016]. Parts this project added, which no paper names,
+    have plain names: `k2 bracket`, `e4 post`, `Sub-Plate bar`, `true Sun pin arm`.
+  Identical parts in one role share a name: the four long pillars are all `long pillar`. The App tags each
   `ScenePart` with its name; the part's evidence class comes from the same entry, so the App
   decides no class of its own.
+- **A surviving gear's fragment** comes from `Evidence.fragment(ofGear:)`: 27 in Fragment A, o1
+  in B, q1 in C, r1 in D [F2021 p.1; F2008-SI Fig. 13; F2006-SN Notes 3; F2021-SI Fig. S13].
 - **Mechanism's `Connections` holds the table.** One entry per name: its class, its drive and its
-  holder. A drive is one of: fixed; by hand (the crank's knob, the calendar ring); meshes with a
+  holder. A drive is one of: fixed; by hand (the crank handle, the Egyptian calendar ring); meshes with a
   gear; turns with a part it is fixed to; or a pin in its slot (k2, the followers, the superior
   planets' slot gears). As far as the data allows, the table is worked out, not typed in. Back
   gears come from `BackGearing`'s arbors and `BackLayout.meshes`. Front gears come from
@@ -59,12 +77,12 @@ options (the lunar-day pointer by default).
 - **Some entries depend on the options.** With the Dragon Hand fitted, Mercury's tube turns on the
   nodes' tube; without it, on the mean Sun's, and so does the lunar-day pointer's hub. Under
   Carman & Di Cocco's phase gearing, nothing drawn turns the phase sphere's axle.
-- **The chains.** Follow the drives from a back pointer and you reach the crank's knob: the
-  Saros pointer turns with its hub, its arbor, shaft g, g1, which meshes with f2 … b2, which turns
-  with b1, which meshes with a1, which turns with the axle, which turns with the knob, turned by
-  hand. The front trains are epicyclic: b1 carries each gear round the fixed gear it meshes with,
-  so a gear's motion comes from two places, its drive (the Mercury ring's chain ends at the fixed
-  51) and what carries it, which is its holders (the 72 is held by Mercury's pipe, on Mercury's
+- **The chains.** Follow the drives from a back pointer and you reach the crank handle: the
+  Saros pointer turns with its bracket, its arbor, arbor g, g1, which meshes with f2 … b2, which turns
+  with b1, which meshes with a1, which turns with the axle, which turns with the handle, turned
+  by hand. The front trains are epicyclic: b1 carries each gear round the fixed gear it meshes with,
+  so a gear's motion comes from two places, its drive (the Mercury ring's chain ends at fixed gear
+  51) and what carries it, which is its holders (Mercury 72 is held by Mercury's pipe, on Mercury's
   arbor, held by b1).
   One train at a time follows both ([one-train.md](one-train.md)).
 - **Held only by a hypothetical part.** A part that survives or is reconstructed, held by a
@@ -103,6 +121,8 @@ printout test runs `--dragon-hand off`, and `--calendar-ring 354` for the unplan
   b1; Mercury's arbor turning with b1, 72 and 89 on the pipe, 89 turning with it; the spoke rivets
   on the central disk; no gap left for step 16. Mercury's arbor made to turn with its 72 failed it
   (one-off, step 16b).
+- `EvidenceTests/eachSurvivingGearIsInItsFragment`: 27 surviving gears in Fragment A, o1, q1
+  and r1 in B, C and D, a lost gear in none.
 - `printsEveryDrawnPartAndItsGaps`: a row for each drawn part, the parts not drawn listed, the
   marks and gaps printed, the unplanned gap last; other options refused.
 
@@ -115,7 +135,7 @@ reference image stayed the same, and so did every evidence class (`EvidenceViewT
 ## Not checked
 
 - Whether a part actually touches what holds it. The audit checks names, not places: "held by
-  shaft e" says nothing about where shaft e is. Places are the layout tests' business
+  arbor e" says nothing about where arbor e is. Places are the layout tests' business
   (`BackLayoutTests`, `FrontGearLayoutTests`, `CircularPlateLayoutTests`, `FrontDialStackTests`).
 - Whether two gears said to mesh actually mesh. Meshing is `BackGearMeshTests`',
   `FrontGearMeshTests`', `CrankMeshTests`' and `PhaseDeviceTests`' business.
@@ -132,6 +152,11 @@ reference image stayed the same, and so did every evidence class (`EvidenceViewT
 
 ## Decisions
 
+- The papers' names (owner, 2026-12-08, step 20a), so an expert recognizes each piece: the
+  spindles behind b1 are arbors ("arbor e", 2021's word for the part), front gears go by system
+  and teeth, and where sources disagree 2021's name is used, since the model is 2021's (FJ2012's
+  "Date Plate" is the Strap, "Superior Planet Plate" the Circular Plate). Parts this project
+  added keep plain descriptive names.
 - One driver per part. An epicyclic gear's carrier is found through its holders rather than as
   a second driver, so the table stays one link per part (step 15).
 - The driver links are the chains one train at a time follows ([one-train.md](one-train.md)), so the chains are never typed in a second

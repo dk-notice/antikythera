@@ -12,67 +12,67 @@
 <circle cx="0" cy="0" r="65.00" fill="none" stroke="#9a9a9a" stroke-width="0.25"/>
 <circle cx="0" cy="0" r="65.00" fill="none" stroke="#9a9a9a" stroke-width="0.25" stroke-dasharray="2 1"/>
 <circle cx="0" cy="0" r="9.00" fill="none" stroke="#9a9a9a" stroke-width="0.25" stroke-dasharray="2 1"/>
-<polygon class="strap" points="42.70,46.03 57.40,25.44 -42.70,-46.03 -57.40,-25.44" fill="none" stroke="#9a9a9a" stroke-width="0.3"/>
-<polygon class="pillar" points="63.66,6.25 63.90,-2.84 56.90,-3.03 56.66,6.06" fill="none" stroke="#555" stroke-width="0.3"/>
-<polygon class="pillar" points="-6.25,63.66 2.84,63.90 3.03,56.90 -6.06,56.66" fill="none" stroke="#555" stroke-width="0.3"/>
-<polygon class="pillar" points="-63.66,-6.25 -63.90,2.84 -56.90,3.03 -56.66,-6.06" fill="none" stroke="#555" stroke-width="0.3"/>
-<polygon class="pillar" points="6.25,-63.66 -2.84,-63.90 -3.03,-56.90 6.06,-56.66" fill="none" stroke="#555" stroke-width="0.3"/>
-<polygon class="pillar" points="42.13,46.04 45.68,42.52 42.59,39.40 39.04,42.92" fill="none" stroke="#888" stroke-width="0.3"/>
-<polygon class="pillar" points="55.05,29.41 57.23,24.91 53.27,22.99 51.09,27.49" fill="none" stroke="#888" stroke-width="0.3"/>
-<polygon class="pillar" points="-55.05,-29.41 -57.23,-24.91 -53.27,-22.99 -51.09,-27.49" fill="none" stroke="#888" stroke-width="0.3"/>
-<polygon class="pillar" points="-42.13,-46.04 -45.68,-42.52 -42.59,-39.40 -39.04,-42.92" fill="none" stroke="#888" stroke-width="0.3"/>
+<polygon class="strap" points="43.14,45.62 57.64,24.89 -43.14,-45.62 -57.64,-24.89" fill="none" stroke="#9a9a9a" stroke-width="0.3"/>
+<polygon class="pillar" points="63.71,5.64 63.87,-3.46 56.87,-3.58 56.71,5.52" fill="none" stroke="#555" stroke-width="0.3"/>
+<polygon class="pillar" points="-5.64,63.71 3.46,63.87 3.58,56.87 -5.52,56.71" fill="none" stroke="#555" stroke-width="0.3"/>
+<polygon class="pillar" points="-63.71,-5.64 -63.87,3.46 -56.87,3.58 -56.71,-5.52" fill="none" stroke="#555" stroke-width="0.3"/>
+<polygon class="pillar" points="5.64,-63.71 -3.46,-63.87 -3.58,-56.87 5.52,-56.71" fill="none" stroke="#555" stroke-width="0.3"/>
+<polygon class="pillar" points="42.57,45.64 46.09,42.08 42.96,38.99 39.45,42.54" fill="none" stroke="#888" stroke-width="0.3"/>
+<polygon class="pillar" points="55.33,28.88 57.46,24.36 53.48,22.48 51.35,27.00" fill="none" stroke="#888" stroke-width="0.3"/>
+<polygon class="pillar" points="-55.33,-28.88 -57.46,-24.36 -53.48,-22.48 -51.35,-27.00" fill="none" stroke="#888" stroke-width="0.3"/>
+<polygon class="pillar" points="-42.57,-45.64 -46.09,-42.08 -42.96,-38.99 -39.45,-42.54" fill="none" stroke="#888" stroke-width="0.3"/>
 <circle class="front-gear" cx="0.00" cy="-0.00" r="13.52" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="22.93" cy="-21.74" r="17.84" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="22.93" cy="-21.74" r="22.25" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="18.24" cy="10.42" r="10.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="29.30" cy="20.92" r="5.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="-18.58" cy="17.61" r="11.88" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="-18.58" cy="17.61" r="8.86" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="-10.55" cy="3.91" r="6.77" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="-22.62" cy="-16.16" r="16.40" fill="none" stroke="#9a9a9a" stroke-width="0.2"/>
+<circle class="front-gear" cx="22.72" cy="-21.96" r="17.84" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="22.72" cy="-21.96" r="22.25" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="18.34" cy="10.24" r="10.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="29.50" cy="20.64" r="5.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="-18.41" cy="17.79" r="11.88" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="-18.41" cy="17.79" r="8.86" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="-10.51" cy="4.01" r="6.77" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="-22.78" cy="-15.94" r="16.40" fill="none" stroke="#9a9a9a" stroke-width="0.2"/>
 <circle class="front-gear" cx="0.00" cy="-0.00" r="11.81" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="18.58" cy="19.59" r="14.94" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="18.58" cy="19.59" r="15.30" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="18.76" cy="19.42" r="14.94" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="18.76" cy="19.42" r="15.30" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
 <circle class="front-gear" cx="0.00" cy="-0.00" r="11.47" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
 <circle class="front-gear" cx="0.00" cy="-0.00" r="2.90" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
 <circle class="front-gear" cx="0.00" cy="-0.00" r="14.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="-1.23" cy="-27.22" r="13.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="-28.34" cy="-29.90" r="14.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="-0.28" cy="30.25" r="16.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="-0.28" cy="30.25" r="7.22" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="-13.37" cy="37.72" r="7.60" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="-33.99" cy="32.22" r="13.49" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="-29.21" cy="27.69" r="20.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="-1.49" cy="-27.21" r="13.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="-28.63" cy="-29.63" r="14.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="0.01" cy="30.25" r="16.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="0.01" cy="30.25" r="7.22" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="-13.01" cy="37.85" r="7.60" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="-33.68" cy="32.54" r="13.49" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="-28.94" cy="27.97" r="20.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
 <circle class="front-gear" cx="0.00" cy="-0.00" r="20.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="-0.28" cy="30.25" r="10.80" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="18.99" cy="37.66" r="9.60" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="18.38" cy="17.50" r="10.32" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="18.06" cy="19.05" r="13.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="0.01" cy="30.25" r="10.80" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="19.35" cy="37.48" r="9.60" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="18.54" cy="17.33" r="10.32" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="18.24" cy="18.88" r="13.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
 <circle class="front-gear" cx="0.00" cy="-0.00" r="13.00" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="-1.23" cy="-27.22" r="14.64" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="12.28" cy="-47.65" r="9.60" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="31.23" cy="-29.60" r="16.32" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<circle class="front-gear" cx="30.14" cy="-28.57" r="20.64" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="-1.49" cy="-27.21" r="14.64" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="11.82" cy="-47.77" r="9.60" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="30.94" cy="-29.90" r="16.32" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
+<circle class="front-gear" cx="29.86" cy="-28.86" r="20.64" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
 <circle class="front-gear" cx="0.00" cy="-0.00" r="20.64" fill="none" stroke="#9a9a9a" stroke-width="0.2" stroke-dasharray="1.2 0.8"/>
-<text x="0.32" y="30.85" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">64, mars 38, jupiter 45</text>
-<text x="-0.63" y="-26.62" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">52, saturn 61</text>
-<text x="-9.95" y="4.51" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">venus 26</text>
-<text x="-12.77" y="38.32" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">mars 40</text>
-<text x="-17.98" y="18.21" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">venus 44, venus 34</text>
-<text x="-22.02" y="-15.56" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">r1</text>
-<text x="-27.74" y="-29.30" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">true sun 56</text>
-<text x="-28.61" y="28.29" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">mars 80</text>
-<text x="-33.39" y="32.82" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">mars 71</text>
-<text x="12.88" y="-47.05" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">saturn 40</text>
-<text x="18.66" y="19.65" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">jupiter 65</text>
-<text x="18.84" y="11.02" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">mercury 40</text>
-<text x="18.98" y="18.10" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">jupiter 43</text>
-<text x="19.18" y="20.19" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">nodes 62, nodes 64</text>
-<text x="19.59" y="38.26" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">jupiter 40</text>
-<text x="23.53" y="-21.14" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">mercury 72, mercury 89</text>
-<text x="29.90" y="21.52" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">mercury 20</text>
-<text x="30.74" y="-27.97" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">saturn 86</text>
-<text x="31.83" y="-29.00" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">saturn 68</text>
+<text x="-0.89" y="-26.61" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">gear 52, Saturn 61</text>
+<text x="-9.91" y="4.61" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">Venus 26</text>
+<text x="-12.41" y="38.45" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">Mars 40</text>
+<text x="-17.81" y="18.39" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">Venus 44, Venus 34</text>
+<text x="-22.18" y="-15.34" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">r1</text>
+<text x="-28.03" y="-29.03" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">true Sun 56</text>
+<text x="-28.34" y="28.57" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">Mars 80</text>
+<text x="-33.08" y="33.14" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">Mars 71</text>
+<text x="0.61" y="30.85" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">gear 64, Mars 38, Jupiter 45</text>
+<text x="12.42" y="-47.17" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">Saturn 40</text>
+<text x="18.84" y="19.48" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">Jupiter 65</text>
+<text x="18.94" y="10.84" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">Mercury 40</text>
+<text x="19.14" y="17.93" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">Jupiter 43</text>
+<text x="19.36" y="20.02" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">Nodes 62, Nodes 64</text>
+<text x="19.95" y="38.08" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">Jupiter 40</text>
+<text x="23.32" y="-21.36" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">Mercury 72, Mercury 89</text>
+<text x="30.10" y="21.24" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">Mercury 20</text>
+<text x="30.46" y="-28.26" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">Saturn 86</text>
+<text x="31.54" y="-29.30" font-family="Helvetica, Arial, sans-serif" font-size="1.30" fill="#777">Saturn 68</text>
 <circle cx="0" cy="0" r="34.50" fill="none" stroke="#6b5a3a" stroke-width="0.25" stroke-dasharray="1.2 0.8"/>
 <circle cx="0" cy="0" r="38.90" fill="none" stroke="#6b5a3a" stroke-width="0.25" stroke-dasharray="1.2 0.8"/>
 <circle cx="0" cy="0" r="43.70" fill="none" stroke="#6b5a3a" stroke-width="0.25" stroke-dasharray="1.2 0.8"/>
@@ -465,8 +465,8 @@
 <line class="degree" x1="-2.53" y1="-72.40" x2="-2.57" y2="-73.60" stroke="#6b5a3a" stroke-width="0.12" stroke-linecap="round"/>
 <line class="degree" x1="-1.26" y1="-72.44" x2="-1.29" y2="-73.64" stroke="#6b5a3a" stroke-width="0.12" stroke-linecap="round"/>
 <circle cx="0" cy="0" r="76.19" fill="none" stroke="#6b5a3a" stroke-width="0.25" stroke-dasharray="0.4 0.6"/>
-<line class="pointer" x1="0.00" y1="-0.00" x2="55.29" y2="-52.42" stroke="#c0261d" stroke-width="0.70" stroke-linecap="round"/>
+<line class="pointer" x1="0.00" y1="-0.00" x2="54.79" y2="-52.94" stroke="#c0261d" stroke-width="0.70" stroke-linecap="round"/>
 <circle cx="0" cy="0" r="0.9" fill="#222"/>
-<text x="-85.25" y="169.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Front face seen from the front, -0204-05-12 13:21:00 UT. Red: the Date pointer (mean Sun), 46.53°.</text>
+<text x="-85.25" y="169.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Front face seen from the front, -0204-05-12 00:00:00 UT. Red: the Date pointer (mean Sun), 45.98°.</text>
 <text x="-85.25" y="173.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Gray: b1's teeth circle, the Circular Plate, the Strap, the pillars and the gears' pitch circles, turned with b1. Dashed: hypothetical (the 2021 planets' and true Sun's rings, and every gear but r1).</text>
 </svg>

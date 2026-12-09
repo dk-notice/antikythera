@@ -49,6 +49,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 18 | A single train on the command line: `--layout <file> --train <output>` draws one train flat on the face its gears are on (the Moon's on both), each gear's pitch circle labelled with name and teeth, pins in slots, the output in red and the `--train` table below; the front layout drawing gains the gearing on b1 and the Circular Plate; `TrainDrawingTests` checks every mesh of every train touches on paper |
 | 19a | Exploded view: the layers pulled apart along b1's axis by an amount from 0 to 1 (`ExplodedView`), worked out from the parts drawn (so one train explodes on its own layers): layer parts move a 4 mm gap per layer from b1's, shafts, tubes and pillars stretch to keep joining them, the crank and phase device move with b1 and the Moon pointer; View → Exploded View (⌥⌘X), the Settings panel's slider, `explode`, eased over a second in the window; `--explode` for `--render` and `--video`, ramped over a movie (`0:1`); not kept between launches |
 | 19b | Cutaway view: a half- or quarter-section along b1's axis (`Cutaway`, the renderer's `Cut` as data), turned to any angle and eased open by an amount from 0 to 1; cut faces drawn from each closed part's inside, flat red hatched at each part's own angle; View → Cutaway (⌥⌘K), the Settings panel's Cutaway group, `cutaway`; `--cutaway`, `--cut-angle`, `--cut-open` for `--render` and `--video`, opened over a movie; every drawn mesh closed (the crown gears' tooth bands closed); b0 and the Dragon Hand's hub given holes for the central tubes; not kept between launches |
+| 20a | The papers' names for every part (`Connections`): gears in front of b1 by system and teeth (`Mercury 72`, `fixed gear 51`, `Nodes output gear 48`), the back spindles as `arbor e`, the Callippic gear as `Callippic 60`, the plates, rings, tubes and fixings as F2021, F2021-SI, F2006 and ASCE2014 name them; each surviving gear's fragment (`Evidence.fragment(ofGear:)`), shown by `--connections` |
 | Pan | Shift-drag or right-drag pans the view, as in Lepine (owner asked, 2026-12-08): the point in the middle of the picture moves exactly with the pointer, orbit and zoom then turn about the point panned to, at most 200 mm from b1's center; Front, Back and Side look at b1's center again; `camera` takes the point looked at (`camera <yaw> <pitch> <distance> <x> <y> <z>`); a movie from the window keeps the pan and orbits about it |
 
 ## Batch-end checks
@@ -684,7 +685,20 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
     planned: a half- and a quarter-section turned to any angle round the axis and animated open
     and closed with a 0-to-1 amount; the cut defined once, as data, for step 29; a test first that
     every drawn mesh is closed; works with one train and the exploded view.
-- **20 — Labels:** each part's name and tooth count engraved on its face, like the original
+- **20 — Names and labels:** two sub-steps (owner, 2026-12-08): the papers' names first, so an
+  expert recognizes each piece, then the labels that show them.
+  - **20a — The papers' names:** done (2026-12-08) ([connections.md](features/connections.md)).
+    Agreed (owner, 2026-12-08): the back spindles are arbors ("arbor e"); where sources disagree,
+    2021's name; each surviving gear's fragment added as data.
+  - **20b — Labels:** the owner liked (2026-12-08) labels stamped round each part's rim like a
+    modern maker's mark: a plain industrial typeface, a darker shade of the part's own metal, a
+    thin inlay rather than cut letters. Proposed, not yet agreed: each label the part's name, a
+    gear's tooth count and where it comes from (its fragment if it survives, "recon." or "hyp."
+    if not), the mark left off where it can't fit; the train and the paper left off (the paper
+    belongs in step 41's cards); parts other than gears named where they have a flat face; the
+    switch kept between launches; the test below replaced by label tests (each gear one label,
+    its text from the data, fitting its face, clear of its neighbors), since plates belong to no
+    train and no part has source data. As first written: each part's name and tooth count engraved on its face, like the original
   inscriptions, turning with the gear ("r1 · 63"), with the text-as-geometry technique the glyph
   letters use; in a clearly modern style (typeface or fill distinct from step 27's Greek
   lettering) so no one takes them for original markings. One switch turns all labels on or off,

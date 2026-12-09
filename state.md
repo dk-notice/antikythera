@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 19b, the cutaway view, done)
+Updated: 2026-12-08 (step 20a, the papers' names, done)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -25,10 +25,11 @@ Keeping it short without losing anything:
   the owner and kept as written (owner, 2026-12-08). Steps 15 (the connection audit), 16 (16a,
   16b: the phase device and b1's spoke fixings; no step-16 gap left in `--connections`), 17
   (one train at a time), 18 (a single train drawn flat, `--layout --train`), 19a (the exploded
-  view) and 19b (the cutaway view) are done, and panning (shift-drag or right-drag, an unnumbered step the owner asked for)
+  view), 19b (the cutaway view) and 20a (every part renamed to the papers' names) are done, and panning (shift-drag or right-drag, an unnumbered step the owner asked for)
   with them. What exists: the plan's table of finished steps and the feature pages
   ([docs/features/README.md](docs/features/README.md)).
-- Next: step 20, labels (`docs/plan.md`), which must work with the exploded view and the cutaway. `v1.0` ends batch 5; the batches' order
+- Next: step 20b, labels (`docs/plan.md`: what the owner liked and what is still to agree), which
+  must work with the exploded view and the cutaway. `v1.0` ends batch 5; the batches' order
   and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
 
 ## Decisions that steer future work
@@ -119,6 +120,11 @@ Only what a step in any area must respect, one line each, with who decided and w
   (`ArchitectureTests`). A change to a train or a starting reading must keep `ReanchorTests` and
   the two-sided `ReanchorSkyTests` passing; JPL's modern Sun and Moon are refetched only with
   `scripts/fetch-sky.py`.
+- A part's name is the papers' where they give one (owner, 2026-12-08: front gears by system and
+  teeth, "Mercury 72"; back spindles "arbor e"; 2021's name where sources disagree), a plain
+  descriptive one for what this project added; the scheme is in
+  [connections.md](docs/features/connections.md). A gear label is also its key in the code, so a
+  rename runs through every module and test (step 20a did it with a script over quoted names).
 - Every drawn part carries a name from Mechanism's `Connections`, with what drives it and what
   holds it, and takes its evidence class (`Evidence`) from that entry; a new part gets an entry
   (and a source for its class), and the App decides no class of its own. A part with no driver or

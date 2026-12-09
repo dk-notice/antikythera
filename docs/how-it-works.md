@@ -8,7 +8,11 @@ papers behind them), see [research.md](research.md).
 
 - **b1:** the main drive wheel, 223 teeth, turning once per (mean) year. Every gear has a label
   like this from the 2021 reconstruction [F2021-SI Table S8]: a letter for the arbor (axle), a
-  number for its place on it.
+  number for its place on it. Gears in front of b1 have no letters (but r1, q1, b0): the papers
+  name them by system and teeth, "Mercury 72", "fixed gear 51". Every part's name is the papers'
+  where they give one ([connections.md](features/connections.md)).
+- **Fragment:** one of the surviving pieces, A to G and smaller ones; 27 of the 30 surviving
+  gears are in Fragment A, one each in B, C and D [F2021 p.1].
 - **Arbor:** an axle and the gears fixed to it, turning together. Several arbors can turn about
   one **axis** (e2 inside e3, on axis e); the layout places axes.
 - **Pitch radius:** the radius at which a gear meshes, half way between its tooth tips and roots;
@@ -93,7 +97,7 @@ papers behind them), see [research.md](research.md).
   short ones hold the Strap, a narrow plate across b1, and the long ones the Circular Plate in
   front of it. The gearing of the mean Sun, the nodes, Mercury and Venus sits between b1 and the
   Strap (step 7c), the true Sun's (step 7d) and the outer planets' (step 7e) on the Circular Plate.
-- **Sub-plate:** a small fixed plate behind the Front Plate; the Circular Plate's fixed 56 is
+- **Sub-Plate:** a small fixed plate behind the Front Plate; the Circular Plate's fixed 56 is
   riveted to it, and the Date tube turns in it. A bar riveted to the Front Plate's back holds it
   (step 8e, our interpretation).
 - **Ring display:** the front's nested rings (Moon at the center, then Mercury, Venus, the true

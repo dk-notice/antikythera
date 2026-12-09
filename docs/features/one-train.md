@@ -23,20 +23,20 @@ $ .build/release/Antikythera --train mars
 Mars (hypothetical): its train from the crank (docs/features/one-train.md)
 Turns a year: for one turn of b1 (365¼ days), positive clockwise seen from the front.
 
-Part                   Teeth  Driven by                  Held by         Turns a year      Days a turn
-crank knob                    by hand                    crank axle      223/48 (4.6458)   78.62        about its own axle
+Part                   Teeth  Driven by                       Held by               Turns a year      Days a turn
+crank handle                  by hand                         crank axle            223/48 (4.6458)   78.62        about its own axle
 …
-b1                     223    meshes with a1             shaft b         1                 365.25
-long pillar                   turns with b1              b1              1                 365.25
-circular plate                turns with long pillar     long pillar     1                 365.25
+b1                     223    meshes with a1                  arbor b               1                 365.25
+long pillar                   turns with b1                   b1                    1                 365.25
+Circular Plate                turns with long pillar          long pillar           1                 365.25
 …
-fixed 56               56     fixed                      sub-plate       0                 fixed
-64                     64     meshes with fixed 56       64 arbor        15/8 (1.8750)     194.80
+fixed gear 56          56     fixed                           Sub-Plate             0                 fixed
+gear 64                64     meshes with fixed gear 56       gear 64 arbor         15/8 (1.8750)     194.80
 …
-mars 80                80     pin and slot: mars pin     mars stud       417/284 (1.4683)  248.76       on average
-mars output 80         80     meshes with mars 80        mars tube       151/284 (0.5317)  686.96       on average
+Mars 80                80     pin and slot: Mars pin          Mars stud             417/284 (1.4683)  248.76       on average
+Mars output gear 80    80     meshes with Mars 80             Mars output tube      151/284 (0.5317)  686.96       on average
 …
-mars stone                    turns with mars ring       mars ring       151/284 (0.5317)  686.96       on average
+Mars stone                    turns with Mars ring            Mars ring             151/284 (0.5317)  686.96       on average
 ```
 
 The ring's 151/284 turns a year is Mars's mean motion: one turn less its 133 synodic cycles in 284
