@@ -10,10 +10,11 @@ import Testing
 /// The gearing moves every planet and the Earth on circles at even speeds, so a ring is wrong by
 /// what circles leave out of oval orbits: up to a few degrees, and for Mars near opposition, when
 /// it is close and its orbit's ovalness is seen large, tens of degrees. That error is worked out
-/// here independently of Mechanism, for every row: the same picture drawn with circles (each
-/// planet's distance from Table S9's pins, its synodic angle turning by its period relation, both
-/// typed below from the papers, not read from `Planet.Train`), set on the calibration date as the
-/// mechanism is, less the same planets on Kepler's ellipses from Meeus's mean elements. The ring's
+/// here for every row: the same picture drawn with circles (each planet's distance from Table S9's
+/// pins, its synodic angle turning by its period relation, both typed below from the papers, not
+/// read from `Planet.Train`), less the same planets on Kepler's ellipses from Meeus's mean
+/// elements. Only one number comes from Mechanism: where it set the pin gear on the calibration
+/// date, which other tests hold to the sky's synodic angle (`predictedError`). The ring's
 /// actual error (mechanism minus JPL) must match that prediction closely. Two-sided, as
 /// `PlanetSkyTests`: a ring pointing the right way would fail as surely as one pointing wrong.
 @Suite struct PlanetRingSkyTests {
@@ -53,13 +54,12 @@ import Testing
         return SIMD2(r * cos(longitude), r * sin(longitude))
     }
 
-    /// The planet's geocentric longitude and synodic angle on Kepler's ellipses, degrees.
-    static func kepler(_ name: Planet.Name, julianDay: Double) -> (longitude: Double, synodicAngle: Double) {
+    /// The planet's geocentric longitude on Kepler's ellipses, degrees.
+    static func kepler(_ name: Planet.Name, julianDay: Double) -> Double {
         let earth = onEllipse(PlanetSkyTests.earth, a: 1, julianDay: julianDay)
         let planet = onEllipse(PlanetSkyTests.elements[name]!, a: semiMajorAxes[name]!, julianDay: julianDay)
         let seen = planet - earth
-        return (atan2(seen.y, seen.x) / SkyTests.degree,
-                (atan2(planet.y, planet.x) - atan2(earth.y, earth.x)) / SkyTests.degree)
+        return atan2(seen.y, seen.x) / SkyTests.degree
     }
 
     // MARK: The sky on circles, as the gearing draws it
@@ -94,15 +94,17 @@ import Testing
         let years = (julianDay - calibration) / 365.25
         let sunThen = PlanetSkyTests.earth.l0 + PlanetSkyTests.earth.l1 * (calibration - 2451545) / 36525 + 180
         let synodicAngle = settingTheSynodicAngle + circle.synodicTurnsPerYear * 360 * years
-        let marker = kepler(name, julianDay: calibration).longitude
+        let marker = kepler(name, julianDay: calibration)
             - seen(sun: sunThen, synodicAngle: settingTheSynodicAngle, distance: circle.distance)
         let ring = seen(sun: sunThen + 360 * years, synodicAngle: synodicAngle, distance: circle.distance) + marker
-        return SkyTests.difference(ring, kepler(name, julianDay: julianDay).longitude)
+        return SkyTests.difference(ring, kepler(name, julianDay: julianDay))
     }
 
     /// One window's rows compared: the ring's error (mechanism minus JPL), and what is left of it
     /// once the circles' predicted error is taken away, degrees.
-    struct Comparison { let errorRMS, errorLargest, leftoverLargest: Double }
+    /// With no rows (the data file missing), both are infinite, so every test fails rather than
+    /// crashes, and `dataIsThere` says why.
+    struct Comparison { let errorRMS, leftoverLargest: Double }
 
     static func compare(_ name: Planet.Name, modern: Bool, _ options: ReconstructionOptions, calibratedOn calibration: Moment) -> Comparison {
         let setting = Planet(name, at: calibration, options: options).synodicAngle
@@ -114,8 +116,9 @@ import Testing
             errors.append(error)
             leftovers.append(SkyTests.difference(error, predicted))
         }
+        guard !errors.isEmpty else { return Comparison(errorRMS: .infinity, leftoverLargest: .infinity) }
         return Comparison(errorRMS: sqrt(errors.map { $0 * $0 }.reduce(0, +) / Double(errors.count)),
-                          errorLargest: errors.map(abs).max()!, leftoverLargest: leftovers.map(abs).max()!)
+                          leftoverLargest: leftovers.map(abs).max()!)
     }
 
     static let exact = ReconstructionOptions(planetCalibration: .exact)
@@ -140,7 +143,7 @@ import Testing
         for options in [ReconstructionOptions.standard, Self.exact] {
             let c = Self.compare(name, modern: false, options, calibratedOn: Epoch.moment)
             #expect(c.leftoverLargest < Self.tolerance, "\(name), \(options.planetCalibration): \(c.leftoverLargest)° from the circles' error")
-            #expect(c.errorRMS > 1, "\(name): \(c.errorRMS)° rms, too close to the sky for circles")
+            #expect(c.errorRMS > 1, "\(name): \(c.errorRMS)° rms, too close to the sky for circles")  // chosen: Venus, the least, 1.6°
         }
     }
 
@@ -151,7 +154,7 @@ import Testing
         for options in [ReanchorSkyTests.reanchored, exact] {
             let c = Self.compare(name, modern: true, options, calibratedOn: ReanchorSkyTests.anchorDate)
             #expect(c.leftoverLargest < Self.tolerance, "\(name), \(options.planetCalibration): \(c.leftoverLargest)° from the circles' error")
-            #expect(c.errorRMS > 1, "\(name): \(c.errorRMS)° rms, too close to the sky for circles")
+            #expect(c.errorRMS > 1, "\(name): \(c.errorRMS)° rms, too close to the sky for circles")  // chosen: Venus, the least, 2.2°
         }
     }
 
@@ -161,6 +164,6 @@ import Testing
     @Test(arguments: Planet.Name.allCases) func faithfulRingRunsOnByItsGearingForTwoThousandYears(_ name: Planet.Name) {
         let c = Self.compare(name, modern: true, .standard, calibratedOn: Epoch.moment)
         #expect(c.leftoverLargest < Self.tolerance, "\(name): \(c.leftoverLargest)° from the circles' error")
-        #expect(c.errorRMS > 15, "\(name): \(c.errorRMS)° rms")
+        #expect(c.errorRMS > 15, "\(name): \(c.errorRMS)° rms")  // chosen: Mars, the least, 18.9°
     }
 }
