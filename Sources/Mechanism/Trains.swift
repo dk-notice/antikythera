@@ -27,7 +27,7 @@ public enum Trains {
             case .date: "Date"
             case .moon: "Moon"
             case .nodes: "Nodes (Dragon Hand)"
-            case .mercury, .venus, .mars, .jupiter, .saturn: rawValue.prefix(1).uppercased() + rawValue.dropFirst()
+            case .mercury, .venus, .mars, .jupiter, .saturn: planet!.title
             case .metonic, .saros, .exeligmos, .games, .callippic: rawValue.prefix(1).uppercased() + rawValue.dropFirst() + " dial"
             }
         }
@@ -77,7 +77,7 @@ public enum Trains {
     /// when the output isn't fitted with these options.
     public static func chain(_ output: Output, options: ReconstructionOptions = .standard) -> [Link]? {
         guard output.isFitted(options) else { return nil }
-        let table = Dictionary(Connections.all(options).map { ($0.part, $0) }, uniquingKeysWith: { first, _ in first })
+        let table = connections(options)
         let order = ordered(from: output.ends, table: table)
         var rates = Rates(table: table)
         return order.map { name in
@@ -98,8 +98,7 @@ public enum Trains {
     /// The names of the parts in the output's train; empty when it isn't fitted.
     public static func parts(_ output: Output, options: ReconstructionOptions = .standard) -> Set<String> {
         guard output.isFitted(options) else { return [] }
-        let table = Dictionary(Connections.all(options).map { ($0.part, $0) }, uniquingKeysWith: { first, _ in first })
-        return parts(from: output.ends, table: table)
+        return parts(from: output.ends, table: connections(options))
     }
 
     /// What one-train view draws: the train's parts, and the shafts and tubes they turn on, so
@@ -108,8 +107,9 @@ public enum Trains {
     /// Only holders are followed, never drives: what else turns on a shaft isn't drawn. The
     /// plates that hold a part (the back plate, the sub-plate) are left to the plates setting.
     public static func drawn(_ output: Output, options: ReconstructionOptions = .standard) -> Set<String> {
-        var drawn = parts(output, options: options)
-        let table = Dictionary(Connections.all(options).map { ($0.part, $0) }, uniquingKeysWith: { first, _ in first })
+        guard output.isFitted(options) else { return [] }
+        let table = connections(options)
+        var drawn = parts(from: output.ends, table: table)
         var waiting = Array(drawn)
         while let part = waiting.popLast() {
             guard let holder = table[part]?.heldBy, bearings.contains(holder), drawn.insert(holder).inserted else { continue }
@@ -119,6 +119,11 @@ public enum Trains {
     }
 
     // MARK: Following the links
+
+    /// Every part's connection with these options, by name.
+    static func connections(_ options: ReconstructionOptions) -> [String: Connections.Connection] {
+        Dictionary(Connections.all(options).map { ($0.part, $0) }, uniquingKeysWith: { first, _ in first })
+    }
 
     /// The tubes nested on the central axis, and the Moon's arbor at their middle: each turns on
     /// the one inside it.

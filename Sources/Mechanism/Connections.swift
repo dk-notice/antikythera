@@ -143,7 +143,7 @@ public enum Connections {
         // gear on its axis's shaft but e4, which its posts join to e3 (step 8e).
         let backDrivers = Dictionary(uniqueKeysWithValues: BackLayout.meshes.map { ($0.driven, $0.driver) })
         for arbor in BackGearing.all {
-            let gears = arbor.gears.map { $0.filter { $0 != "*" } }
+            let gears = arbor.labels
             for (index, label) in gears.enumerated() {
                 let drive: Drive = index > 0 ? .turnsWith(gears[0]) : label == "b1" ? .meshesWith("a1") : .meshesWith(backDrivers[label]!)
                 gear(label, drive, label == "e4" ? "e4 post" : shaft(BackLayout.axisName(of: label)))
@@ -165,8 +165,8 @@ public enum Connections {
         // A shaft turns with the first arbor on its axis, in its bearing in the Main Plate, or for
         // f in the back plate (`BackLayout.shaft`, step 22).
         for axis in BackLayout.axes {
-            let first = BackGearing.all.first { BackLayout.axisName(of: $0.gears[0].filter { $0 != "*" }) == axis.name }!
-            part(shaft(axis.name), .backArbor, .turnsWith(first.gears[0].filter { $0 != "*" }),
+            let first = BackGearing.all.first { BackLayout.axisName(of: $0.labels[0]) == axis.name }!
+            part(shaft(axis.name), .backArbor, .turnsWith(first.labels[0]),
                  BackLayout.heldByBackPlate.contains(axis.name) ? "Back Plate" : "Main Plate")
         }
         // The frame (`Frame`, step 22): the Main Plate, b1's brackets and the spacers b1 slides
@@ -220,10 +220,13 @@ public enum Connections {
         // gear meshes; a gear sharing an arbor with a driven one turns with it.
         let frontDrivers = Dictionary(uniqueKeysWithValues: FrontGearing.meshes.map { ($0.driven, $0.driver) })
         let superior = Dictionary(uniqueKeysWithValues: FrontGearing.superiorPlanets.map { ($0, FrontGearing.superiorTrain($0)) })
+        // The first gear on an arbor that a mesh drives: the rest of the arbor turns with it.
+        func firstDriven(on arbor: String) -> String {
+            FrontGearing.gears.map(\.spec.label).first { FrontGearLayout.arbor(of: $0) == arbor && frontDrivers[$0] != nil }!
+        }
         func holder(of label: String) -> String {
             // Mercury's 72 + 89 turn on their pipe, round the fixed arbor [F2021-SI §6.2.8].
-            if FrontGearLayout.arbor(of: label) == "Mercury" { return "Mercury pipe" }
-            if let name = FrontGearLayout.arbor(of: label) { return Connections.arbor(name) }
+            if let name = FrontGearLayout.arbor(of: label) { return name == "Mercury" ? "Mercury pipe" : Connections.arbor(name) }
             switch label {
             case "fixed gear 51", "fixed gear 49": return tube(.fixed)
             case "fixed gear 56": return "Sub-Plate"
@@ -246,10 +249,7 @@ public enum Connections {
             preconditionFailure("Connections: no holder for \(label)")
         }
         func coaxialDriver(of label: String) -> String {
-            if FrontGearLayout.arbor(of: label) == "Mercury" { return "Mercury pipe" }
-            if let arbor = FrontGearLayout.arbor(of: label) {
-                return FrontGearing.gears.map(\.spec.label).first { FrontGearLayout.arbor(of: $0) == arbor && frontDrivers[$0] != nil }!
-            }
+            if let arbor = FrontGearLayout.arbor(of: label) { return arbor == "Mercury" ? "Mercury pipe" : firstDriven(on: arbor) }
             if label == "b0" { return tube(.meanSun) }
             for t in superior.values where label == t.third { return t.second }
             preconditionFailure("Connections: nothing drives \(label)")
@@ -271,9 +271,6 @@ public enum Connections {
         // C's and its bracket; Mercury's is fixed, riveted to Spoke A, and its gears' pipe turns on
         // it [F2021-SI §5.4, §6.2.8]. The idlers' and pin gears' arbors turn in the Strap and the
         // D-plate (`FrontGearLayout.arbors`).
-        func firstDriven(on arbor: String) -> String {
-            FrontGearing.gears.map(\.spec.label).first { FrontGearLayout.arbor(of: $0) == arbor && frontDrivers[$0] != nil }!
-        }
         for arbor in FrontGearLayout.arbors {
             let name = Connections.arbor(arbor.name)
             switch arbor.name {

@@ -117,7 +117,7 @@ public enum FrontGearing {
     }
 
     public static func superiorTrain(_ planet: Planet.Name) -> SuperiorTrain {
-        let t = Planet.Train.of(planet).teeth, out = Planet.Train.of(planet).outputTeeth[0]
+        let train = Planet.Train.of(planet), t = train.teeth, out = train.outputTeeth[0]
         let name = planet.title
         return SuperiorTrain(planet: planet, third: "\(name) \(t[2])", idler: "\(name) \(t[3])", pinGear: "\(name) \(t[4])",
                              slotGear: "\(name) \(out)", output: "\(name) output gear \(out)", second: "gear \(t[1])")

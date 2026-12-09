@@ -27,14 +27,16 @@ public struct FrontDials: Sendable, Equatable {
         let moon = Moon(at: moment, options: options)
         let holes = Fraction(Int128(options.reanchor?.dateHoles ?? 0)) * Fraction(360, 365)
         datePointer = Self.degrees((MainDrive.datePointerDirection(at: moment) + holes).modulo(Fraction(360)).doubleValue)
-        sunPointer = Self.degrees(FrontLayout.direction(ofLongitude: Fraction(0)).doubleValue + Sun(at: moment, options: options).longitude)
-        moonPointer = Self.degrees(FrontLayout.direction(ofLongitude: Fraction(0)).doubleValue + moon.longitude)
+        // Where longitude 0 stands on the dial: every longitude is placed from it.
+        let zodiacStart = FrontLayout.direction(ofLongitude: Fraction(0)).doubleValue
+        sunPointer = Self.degrees(zodiacStart + Sun(at: moment, options: options).longitude)
+        moonPointer = Self.degrees(zodiacStart + moon.longitude)
         moonPhase = moon.phase
         planets = Dictionary(uniqueKeysWithValues: Planet.Name.allCases.map {
-            ($0, Self.degrees(FrontLayout.direction(ofLongitude: Fraction(0)).doubleValue + Planet($0, at: moment, options: options).longitude))
+            ($0, Self.degrees(zodiacStart + Planet($0, at: moment, options: options).longitude))
         })
         dragonHand = options.dragonHand
-            ? Self.degrees(FrontLayout.direction(ofLongitude: Fraction(0)).doubleValue + DragonHand(at: moment, options: options).ascendingNode) : nil
+            ? Self.degrees(zodiacStart + DragonHand(at: moment, options: options).ascendingNode) : nil
         switch options.calendarRing {
         case .egyptian365:
             calendarRing = FrontDialLayout.dayMarkDegrees(CalendarRing(at: moment, options: options).start.doubleValue)
@@ -46,10 +48,6 @@ public struct FrontDials: Sendable, Equatable {
         }
     }
 
-    static func degrees(_ value: Double) -> Double {
-        let d = value.truncatingRemainder(dividingBy: 360)
-        let positive = d < 0 ? d + 360 : d
-        // A hair below 0 can round up to 360 as a double.
-        return positive < 360 ? positive : 0
-    }
+    /// An angle in degrees brought into 0 ..< 360 (`Moon.degrees`).
+    static func degrees(_ value: Double) -> Double { Moon.degrees(value) }
 }
