@@ -53,6 +53,19 @@ import Renderer
         #expect(viewer.options != .standard)
     }
 
+    /// A plate list kept before step 22 drew the Main Plate shows it, as the default does; a list
+    /// kept since then that hides it keeps it hidden.
+    @Test func aPlateListKeptBeforeTheMainPlateShowsIt() throws {
+        let store = Store()
+        store.defaults.set("back,front", forKey: "plates")
+        #expect(try Self.launch([], store).plates == [.back, .front, .main])
+        store.defaults.set("none", forKey: "plates")
+        #expect(try Self.launch([], store).plates == [])
+        let viewer = try Self.viewer(saving: store)
+        _ = try viewer.perform(.plates([.back, .front]))
+        #expect(try Self.launch([], store).plates == [.back, .front])
+    }
+
     /// An option on the command line replaces the saved one for that launch, and the saved one is
     /// kept for the launch after.
     @Test func commandLineWinsForThatLaunchOnly() throws {

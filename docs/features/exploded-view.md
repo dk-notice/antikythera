@@ -37,14 +37,15 @@ camera and the far ones go away, so little looks different.
 ## How it works
 
 `ExplodedView` works out each part's new depth from the parts drawn, after the train and the
-evidence view have chosen them, never from fixed depths. Step 22's frame, which moves the back's
-depths, should need no change here.
+evidence view have chosen them, never from fixed depths, so step 22's frame, which moved the
+back's depths, needed only the spacers added to the joining kinds.
 
 - **Each part is sorted into one of three kinds**, from its transform and its mesh's box (which the
   renderer keeps for every mesh it uploads):
   - **Joining parts** run between layers: anything longer along b1's axis than it is wide, as
     drawn, or named as a shaft, arbor, tube, pillar, post, pin, stud, pipe, axle, peg, hub,
-    bracket or rivet (some are no longer than they are wide, such as a pillar's tenon).
+    bracket, rivet or spacer (some are no longer than they are wide, such as a pillar's tenon; a
+    spacer reaches past the gears between the Main Plate and b1, and as a layer would merge them).
   - **Crosswise parts** turn about an axis across b1's: the crank (a1, its axle and knob) and the
     phase device (q1, its axle and the phase sphere). They are named, with what they sit on, in
     `ExplodedView.crosswiseAnchors`; any other part tilted across b1's axis counts as crosswise

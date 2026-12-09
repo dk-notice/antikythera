@@ -97,7 +97,7 @@ import Renderer
     }
 
     /// Following the holders never loops, and ends at a part whose holder is a gap: today the
-    /// frame (step 22) and the crank's bearing (step 23).
+    /// case that holds the plates and the crank's bearing (both step 23).
     @Test func everyChainOfHoldersEndsAtAKnownGap() {
         for options in Self.optionSets {
             let entries = Dictionary(uniqueKeysWithValues: Connections.all(options).map { ($0.part, $0) })
@@ -166,7 +166,8 @@ import Renderer
         #expect(!lines.contains { $0.hasPrefix("Dragon Hand  ") }, "the Dragon Hand isn't drawn with --dragon-hand off")
         #expect(lines.contains { $0.hasPrefix("Not drawn with these options:") && $0.contains("Dragon Hand") })
         #expect(lines.contains { $0.hasPrefix("e4  ") && $0.hasSuffix("held only by a hypothetical part") })
-        #expect(lines.contains { $0.hasPrefix("  step 22:") && $0.contains("arbor b") })
+        #expect(lines.contains { $0.hasPrefix("  step 23:") && $0.contains("Main Plate") && $0.contains("Back Plate") })
+        #expect(!lines.contains { $0.hasPrefix("  step 22:") }, "step 22's gaps are filled")
         #expect(lines.contains { $0.hasPrefix("  step 23:") && $0.contains("crank axle") })
         #expect(!lines.contains { $0.hasPrefix("  step 16:") }, "step 16's gaps are filled")
         // A gap the owner decided to leave comes last, unplanned: the lunar-day pointer's train.

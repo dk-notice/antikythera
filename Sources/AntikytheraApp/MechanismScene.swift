@@ -12,8 +12,8 @@ import simd
 /// it or leave it out.
 ///
 /// b1 and every gear behind it that turns about a fixed axis (`BackGearAngles`), each on its axis
-/// (`BackLayout`) in its layer's plane; a shaft on every back axis; the back and front plates
-/// (shown by default), the front one carrying the zodiac and the calendar ring (`FrontDial`). The Moon's uneven train (`LunarTable`): k1 and k2 go
+/// (`BackLayout`) in its layer's plane; a shaft on every back axis; the Main Plate with what it
+/// holds (step 22), the back and front plates (shown by default), the front one carrying the zodiac and the calendar ring (`FrontDial`). The Moon's uneven train (`LunarTable`): k1 and k2 go
 /// round with the e3/e4 table, so their places are worked out for each moment; the pin on k1 and
 /// the short axles k1 and k2 turn on go round with them. The back dials' pointers
 /// (`BackDialPointers`) and the front's central pointers (`FrontDial`) are drawn with or without
@@ -40,8 +40,10 @@ final class MechanismScene {
     private let k2Bracket: MeshHandle, k2BracketZ: Float
     private let bracketPost: (mesh: MeshHandle, z: Float), e4Post: (mesh: MeshHandle, z: Float)
     /// Each plate's parts, what they're made of and their names (`Connections`): the back plate
-    /// carries its engraved scales.
+    /// carries its engraved scales, the Main Plate its spacers.
     private let plates: [Plate: [(part: Part, material: Material, name: String)]]
+    /// b1's brackets on the Main Plate: one mesh, and each bracket's turn from 12 o'clock (step 22).
+    private let brackets: [(mesh: MeshHandle, angle: Double)]
     /// The back dials' pointers, each with its dial's name, and where its middle sits front to
     /// back; placed for each moment (`BackDialPointers`).
     private let pointers: BackDialPointers
@@ -70,8 +72,12 @@ final class MechanismScene {
             let spokes = label == "b1" ? SpokeLayout.b1 : SpokeLayout.back(for: spec)
             let center = BackLayout.center(of: label)
             let mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: spokes))
-            gearFaces.append(GearLabels.Face(mesh: mesh, spec: spec, outline: GearShape.outline(for: spec, spokes: spokes, bore: nil),
-                                             clearOf: BackLayout.shaftRadius))
+            var face = GearLabels.Face(mesh: mesh, spec: spec, outline: GearShape.outline(for: spec, spokes: spokes, bore: nil),
+                                       clearOf: BackLayout.shaftRadius)
+            // b1's back slides on the spacers under its rim (`Frame.spacers`, step 22): a face
+            // pressed against something gets no label.
+            if label == "b1" { face.faces = [false] }
+            gearFaces.append(face)
             return (label, Part(mesh: mesh, offset: SIMD3(Float(center.x), Float(center.y), Float(BackLayout.middle(of: label)))),
                     spec.isLost)
         }
@@ -145,7 +151,23 @@ final class MechanismScene {
                                                                             depth: BackDialPointers.engravingDepth)),
                               offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
         labels = GearLabels(renderer: renderer, faces: gearFaces + frontGears.gearFaces + frontDial.gearFaces + crank.gearFaces)
-        plates = [.back: [(backPlate, .bronze, "Back Plate"),
+        // The frame (`Frame`, step 22): the Main Plate, b1's brackets (each built at 12 o'clock
+        // and turned to its place) and spacers, and the spacer under d2, all with the Main Plate.
+        let mainPlate = Part(mesh: try renderer.upload(FrameShape.mainPlate()), offset: SIMD3(0, 0, Float(BackLayout.mainPlateMiddle)))
+        let b1Bracket = try renderer.upload(FrameShape.bracket())
+        brackets = Frame.brackets.map { (b1Bracket, $0.direction * .pi / 180) }
+        func strip(_ from: Double, _ to: Double, _ radii: ClosedRange<Double>, _ span: ClosedRange<Double>,
+                   at center: PlanePoint) throws -> Part {
+            Part(mesh: try renderer.upload(FrameShape.strip(from: from, to: to, radii: radii, thickness: span.upperBound - span.lowerBound)),
+                 offset: SIMD3(Float(center.x), Float(center.y), Float((span.lowerBound + span.upperBound) / 2)))
+        }
+        let spacers = try Frame.spacers.map {
+            (try strip($0.from, $0.to, $0.radii, Frame.spacerSpan, at: BackLayout.axis("b").position), Material.bronze, "b1 spacer")
+        }
+        let arc = Frame.dSpacerArc
+        let dSpacer = try strip(arc.from, arc.to, Frame.dSpacerRadii, Frame.dSpacerSpan, at: BackLayout.axis("d").position)
+        plates = [.main: [(mainPlate, .darkBronze, "Main Plate"), (dSpacer, .bronze, "d2 spacer")] + spacers,
+                  .back: [(backPlate, .bronze, "Back Plate"),
                           (try scales(hypothetical: false), .engraving, "back dial scales"),
                           (try scales(hypothetical: true), .paleBronze, "Callippic Scale"),
                           (glyphMarks, .engraving, "eclipse glyphs")],
@@ -249,6 +271,10 @@ final class MechanismScene {
         items += crank.items(at: moment)
         if shown.contains(.front) { items += frontDial.plateItems(at: moment, options: options) }
         if shown.contains(.display) { items += frontDial.displayItems(at: moment, options: options) }
+        if shown.contains(.main) {
+            items += brackets.map { ScenePart(DrawItem(mesh: $0.mesh, transform: Self.placed(.zero, turnedBy: $0.angle), material: .bronze),
+                                              "b1 bracket") }
+        }
         for plate in Plate.allCases where shown.contains(plate) {
             items += plates[plate, default: []].map {
                 ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: $0.material),

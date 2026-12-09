@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 21b, planets against the sky, done)
+Updated: 2026-12-08 (step 22, the frame, done)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -26,9 +26,11 @@ Keeping it short without losing anything:
   read against the code (30 points corrected), and the `/tmp` socket bug fixed; tagged `v0.3`
   and published as a GitHub release. What exists: the plan's table of finished steps and the
   feature pages ([docs/features/README.md](docs/features/README.md)).
-- Step 21b done: each planet ring tested against JPL's geocentric sky in both windows
-  (`PlanetRingSkyTests`); nothing in the app changed.
-- Next: batch 4, whose outline is re-read with the owner first (`docs/plan.md`, Part 2).
+- Batch 4 (v0.4), "Frame and case", under way; its outline was re-read with the owner
+  (2026-12-08). Step 21b (planets against the sky) and step 22 (the frame:
+  [frame.md](docs/features/frame.md)) done.
+- Next: step 23, the case and its covers, which also holds the Main, Back, Dial and Parapegma
+  Plates (`docs/plan.md`).
 
 ## Decisions that steer future work
 
@@ -221,6 +223,12 @@ Only what a step in any area must respect, one line each, with who decided and w
 - The lunar ring's months come only from `LunarRing`: the pointer from b1 through its train,
   months at mean new moons, the ring at each month's start within half a mark of the pointer
   (`LunarRingTests`).
+- The Main Plate stands behind layer 2 (`BackLayout.lastLayerBeforeMainPlate`) and every back
+  arbor runs into a bearing in it but f's, held by the back plate (`BackLayout.shaft`,
+  `heldByBackPlate`); its outline, b1's brackets and spacers and d2's spacer are in `Frame`. A new
+  back gear, a moved axis or a longer arbor must keep `FrameTests` passing (each arbor clear of
+  other gears along its whole length; brackets and spacers clear of what turns beside them). A
+  spacer joins layers in the exploded view (`ExplodedView.joiningKinds`).
 - Arbor positions, gear layers and the back plate are in `BackLayout`, dial shapes and pointer
   directions in `BackDialLayout`; a moved axis or resized gear must keep `BackLayoutTests`
   passing (meshing distances, no collisions, everything on the plate).
@@ -244,8 +252,8 @@ later batches.
 ## Known limits
 
 Each feature page's "Known limits" holds them; the ones a stranger meets first:
-[back-gearing-3d.md](docs/features/back-gearing-3d.md) (nothing drawn holds b1, the back arbors
-or the plates: the frame is batch 4), [circular-plate.md](docs/features/circular-plate.md)
+[frame.md](docs/features/frame.md) (nothing drawn holds the plates until the case, step 23;
+the frame's sizes chosen), [circular-plate.md](docs/features/circular-plate.md)
 (modules chosen to fit), [re-anchor.md](docs/features/re-anchor.md),
 [evidence-view.md](docs/features/evidence-view.md), [releases.md](docs/features/releases.md)
 (Apple silicon and macOS 27 only), [video.md](docs/features/video.md),

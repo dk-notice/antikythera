@@ -75,7 +75,7 @@ shade of its part's tint.
 - **The faces.** A flat gear is fitted on each face on its own; the back face's letters are
   mirrored so they read from behind. A crown gear (a1, q1) has teeth standing on its front, so only
   its back is labelled. The fixed 56 lies against the Sub-Plate it is riveted to, so only its back
-  is labelled.
+  is labelled; b1 slides on its spacers, so only its front is (step 22).
 - **The inlay** is a slab 0.05 mm thick, its top 0.01 mm proud of the face and the rest sunk into
   the gear, so it never stands into a part pressed against it. Every slab is a closed mesh, as the
   cutaway needs ([cutaway-view.md](cutaway-view.md)).
@@ -139,7 +139,8 @@ shade of its part's tint.
   101 BC with the defaults, then at 101 BC with each set of options that changes which parts are
   drawn, every point along each label's sunk underside (every 0.25 mm) is inside its own gear, and
   every point of its top is inside no other part. It found the fixed 56's front label buried in
-  the Sub-Plate. Letting labels reach 1 mm past the roots made it fail (one-off, step 20b).
+  the Sub-Plate, and in step 22 b1's back label under its spacers, so b1 is labelled on its front
+  only. Letting labels reach 1 mm past the roots made it fail (one-off, step 20b).
 - `GearLabelTests/labelsGoWithTheirGears`: with one train, the evidence view and the exploded view
   and cutaway, each label is drawn right after its gear, in the same place, in a darker shade.
 - `CutawayTests/everyDrawnMeshIsClosed` builds and checks the labels' meshes too.
@@ -165,7 +166,10 @@ shade of its part's tint.
 
 - The letters are 0.6 to 1 mm tall, so they can only be read zoomed in: one train or the exploded
   view, close up. From a whole-machine view they are a fine line on each rim.
-- b0 has no label: 2.6 mm to its roots, with a bore 3.2 mm across.
+- b0 has no label: 2.6 mm to its roots, with a bore 3.2 mm across. b1's back has none, against
+  its spacers.
+- The Main Plate, b1's brackets and the spacers have no label: they aren't in `PartLabel`'s list
+  (step 22).
 - On the smallest gears the mark sweeps up to half way round.
 - The first frame with labels on builds them all: about a second.
 - A label is kept out from behind parts up to 20 mm in front of its face only; one farther off

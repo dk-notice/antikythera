@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), done: tagged `v0.3`. Step 21b done. Next: batch 4, its outline re-read with the owner first. `v1.0` ends batch 5.
+**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), done: tagged `v0.3`. Batch 4, "Frame and case", under way: step 22 done. Next: step 23, the case. `v1.0` ends batch 5.
 
 ## Finished steps
 
@@ -55,6 +55,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | Pan | Shift-drag or right-drag pans the view, as in Lepine (owner asked, 2026-12-08): the point in the middle of the picture moves exactly with the pointer, orbit and zoom then turn about the point panned to, at most 200 mm from b1's center; Front, Back and Side look at b1's center again; `camera` takes the point looked at (`camera <yaw> <pitch> <distance> <x> <y> <z>`); a movie from the window keeps the pan and orbits about it |
 | 21 | Batch-end checks and v0.3: an outside fresh-eyes review (the re-anchored lunar ring named by the civil calendar, the manual ring's repeat, the video sheet's limit, the drawings' dashing by evidence class, angles below 360°, the BC years, the elongation line), the control socket in the user's own temporary folder, the docs read against the code; `v0.3` released |
 | 21b | The planet rings against JPL's geocentric longitudes in 205–150 BC and AD 1950–2004 (`PlanetRingSkyTests`): each ring's error within 1° of what circles leave out of Kepler's ellipses, set at the epoch, re-anchored on 1977 May 19 and run on faithfully; the review's sign fault and two others now caught |
+| 22 | The frame: the Main Plate behind layer 2 [F2008-SI Fig. 14], b1's four brackets and five spacers and d2's spacer placed from F2021-SI Fig. S16, every back arbor in a bearing in the Main Plate (f's in the back plate), the fixed tube standing on the Main Plate, holes for the arbors in both plates, `main` in the plates setting ([frame.md](features/frame.md)) |
 
 ## Batch-end checks
 
@@ -475,7 +476,7 @@ pointer and the Dragon Hand moved above the golden sphere to clear that post; th
 hiding the plates only, with `display` a fourth entry in it that hides the discs and everything
 on them; the Circular Plate's sub-plate held by a bar riveted to the Front Plate's back; k2's
 bracket and the posts holding e4 to e3; rivet heads where this step rivets something, holes in
-the plates in Part 2. The Main Plate and frame: Part 2, with the case ([ideas.md](ideas.md)). Done:
+the plates in Part 2. The Main Plate and frame: Part 2, with the case (built in step 22, [frame.md](features/frame.md)). Done:
 [front-dial.md](features/front-dial.md), [circular-plate.md](features/circular-plate.md),
 [back-gearing-3d.md](features/back-gearing-3d.md).
 
@@ -517,7 +518,7 @@ Decisions. Step 0's and the mechanics settled before building stay in `state.md`
 - Agreed with the step-8e proposal (owner, 2026-12-07): every fixing always drawn, in the
   hypothetical color and described as our interpretation of F2021, not a switch; `display` a
   fourth entry in the plates setting; rivet heads now, holes in Part 2; the Main Plate and frame
-  parked for Part 2 with the case (`docs/ideas.md`). Front reference pictures re-approved.
+  parked for Part 2 with the case (built in step 22). Front reference pictures re-approved.
 - Agreed with the step-8d proposal (owner, 2026-12-07): re-anchoring repeats the 205 BC setup on
   the chosen date (the Sun, Moon, nodes and back dials by mean motion, the planets by their places
   that day), not exact positions everywhere; the modern formulas in a new module, `ModernSky`,
@@ -766,10 +767,17 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
   geocentric longitudes in both windows from `scripts/fetch-planets.py`; faithful, and
   re-anchored on 1977 May 19.
 
-- **22 — The frame:** the Main Plate and what holds the plates: the brackets holding down b1's
-  rim, the spacers (F2021-SI Fig. S16). Moves every depth on the back
-  (`BackLayout.layerMiddles`), so it comes first.
-- **23 — The case and its covers.**
+- **22 — The frame:** done (2026-12-08) ([frame.md](features/frame.md)). The Main Plate between b1 and the back gearing; the four brackets riveted
+  to it holding down b1's rim and the five strip spacers b1 slides on, and the horseshoe spacer
+  under d2 (F2021-SI §5.5.2, Fig. S16); each back arbor in a bearing in the Main Plate (f's in
+  the Back Plate), holes where arbors pass through; the fixed tube fixed to the Main Plate (F2021-SI p.49); its own View → Plates
+  checkbox. Moves every depth on the back (`BackLayout.layerMiddles`), so it comes first.
+  Agreed with the proposal (owner, 2026-12-08): no metal pillars join the plates, as no source
+  shows any; the wooden case held them (IAM2016 §1.1, §2), so their holders are step 23's.
+  Found while building: the plate stands behind layer 2, not right behind b1 (F2008-SI Fig. 14,
+  F2021-SI Fig. S16f), and f's arbor is held by the back plate, as d2 turns in front of it.
+- **23 — The case and its covers,** and with them what holds the Main, Back, Dial and Parapegma
+  Plates (owner, 2026-12-08).
 - **24 — Batch-end checks and v0.4.**
 
 ### Batch 5 (v1.0) — Inscriptions

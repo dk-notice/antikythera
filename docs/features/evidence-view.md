@@ -7,7 +7,8 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
 - **Tint by evidence** colors every part by its class:
   - **bronze**: it survives, at least in part, in the fragments (the 30 surviving gears, the back
     plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts, Spoke D's block,
-    b1's central disk and spoke rivets and Spoke C's raised flat, the crank's axle, the Parapegma
+    b1's central disk and spoke rivets and Spoke C's raised flat, the Main Plate with b1's brackets
+    and spacers and d2's spacer, the crank's axle, the Parapegma
     Plates, the Metonic pointer, and the Exeligmos pointer,
     whose hub survives);
   - **blue steel**: it is lost, but the evidence requires it (m3, n1 and n3, the Strap and the

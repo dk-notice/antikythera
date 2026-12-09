@@ -288,7 +288,9 @@ public enum FrontGearLayout {
 
     /// The tubes on the central axis, each round the one inside it, 0.5 mm walls with 0.1 mm
     /// clearance (chosen): the Moon's arbor innermost, then the fixed tube that holds 51 and 49
-    /// (from behind b1 to the 49), then each output's from its gear or follower forwards: the mean
+    /// (from the Main Plate, through b2 and b1, to the 49: "fixed to the Main Plate" [F2021-SI
+    /// p.49]; Wright has b1 turning on such a pipe [FJ2012 §3.5], while the audit keeps b1 and b2 on
+    /// arbor b), then each output's from its gear or follower forwards: the mean
     /// Sun's (on to b0), the nodes', Mercury's and Venus's [F2021-SI §6.2.3].
     public enum Tube: Sendable, CaseIterable {
         case fixed, meanSun, nodes, mercury, venus
@@ -303,11 +305,11 @@ public enum FrontGearLayout {
         }  // chosen: not published (step 7c)
     }
 
-    /// Where each tube starts, front to back: the fixed tube from b1's back face; each output's
+    /// Where each tube starts, front to back: the fixed tube from the Main Plate's front face; each output's
     /// from its gear's, bar's or follower's middle. The fixed tube ends at the 49's front face.
     public static func tubeStart(_ tube: Tube) -> Double {
         switch tube {
-        case .fixed: -b1Front
+        case .fixed: BackLayout.mainPlateFront  // [F2021-SI p.49] (step 22)
         case .meanSun: middle(of: .meanSunBar)
         case .nodes: middle(of: .nodesOutput)
         case .mercury: middle(of: .mercuryFollower)

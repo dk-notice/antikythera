@@ -1,8 +1,9 @@
 import Foundation
 import Mechanism
 
-/// The back plate with the two spiral slots cut through it, as a solid centered on z = 0, in
-/// plate millimeters seen from the front (`BackLayout.plate`, `BackDialLayout`).
+/// The back plate with the two spiral slots cut through it, and a hole for each arbor that carries
+/// a dial's pointer out through it (`Frame.backPlateHoles`, step 22), as a solid centered on
+/// z = 0, in plate millimeters seen from the front (`BackLayout.plate`, `BackDialLayout`).
 ///
 /// The Metonic and Saros slots end at one point (`BackDialLayout`, step 3a), arriving there head
 /// on, so they are cut as one continuous slot: in at the Metonic slot's inner end, out to the
@@ -17,7 +18,7 @@ public enum BackPlateShape {
         let plate = BackLayout.plate
         let outer: [SIMD2<Double>] = [[plate.minX, plate.minY], [plate.maxX, plate.minY],
                                       [plate.maxX, plate.maxY], [plate.minX, plate.maxY]]
-        return Outline(outer: outer, holes: [slotLoop()])
+        return Outline(outer: outer, holes: [slotLoop()] + FrameShape.holes(at: Frame.backPlateHoles))
     }
 
     public static func mesh() -> Mesh {

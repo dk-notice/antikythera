@@ -1,0 +1,145 @@
+# The frame
+
+## What it does
+
+Draws the Main Plate, the bronze plate the gearing is planted on, and what holds b1 against
+it: four brackets whose lips hold down b1's teeth, and five bronze strips under b1's rim that b1
+slides on. Behind the plate, a horseshoe-shaped spacer keeps d2 off it. Every arbor behind b1
+now runs into a bearing, and the fixed tube that carries the front's fixed gears stands on the
+Main Plate. The plate, the brackets and the spacers survive in Fragment A [F2021-SI §5.5.2,
+Fig. S16; FJ2012 §2.4.1; W2006 p.324–325]; the arbors are reconstructed, the fixed tube
+hypothetical, as before. Each size is chosen and each position is read from a CT figure, as described
+below.
+
+![The back gearing in front of the Main Plate](frame.png)
+
+*From the back, 205 BC August 12, 13:21 UT, with only the Main Plate shown (`--plates main`).
+The back gears turn in front of the darker plate. The pale gears at the top are hypothetical.*
+
+## How to use it
+
+```
+.build/release/Antikythera --render frame.png --date -204-08-12T13:21 --view back --plates main   # the picture above
+.build/release/Antikythera --render side.png --view side --plates main,back --explode 1          # b1, the plate and the back gearing apart
+scripts/control.sh plates back,front,circular,display                                            # a running window: hide the Main Plate
+```
+
+In the window: View → Plates → Main Plate. It is shown by default. Hiding it also hides the
+brackets and spacers, so from the back you can see b1 and the gears in front of the plate. The
+arbors stay.
+
+## How it works
+
+- **Where the plate stands** (`BackLayout.lastLayerBeforeMainPlate`): behind layer 2. b1 and the
+  gears of layers 1 and 2 (b2, c1, l1; c2, d1, l2, m1) turn in front of it, and every other back
+  gear turns behind it. The 2008 gearing diagram draws the plate there [F2008-SI Fig. 14], and the
+  CT section of Fragment A shows b2 in front of it and e3's gears behind [F2021-SI Fig. S16f]. It
+  takes a layer's place in `BackLayout.layerMiddles`, with a 0.4 mm gap on each side. Its faces
+  are at −7.25 and −9.25 mm, so every layer behind it is 2.4 mm further back than before step 22.
+- **Its size** (`Frame.mainPlate`): 158 mm wide, from its one surviving side edge and the midline
+  through the dials' arbors [W2006 p.325]. Height chosen: as tall as the back plate, so it carries
+  every back arbor. Thickness chosen: 2.0 mm, as the back plate.
+- **Bearings** (`BackLayout.shaft`): every arbor runs into the Main Plate. Arbors b, d and m pass
+  through it, and l and c end at its back face (as [F2008-SI Fig. 14] draws them). These five
+  have holes drilled through the plate (`Frame.mainPlateHoles`). An arbor whose gears are all
+  behind the plate ends halfway into it, in a bearing that isn't drilled through. f's arbor is
+  the exception (`BackLayout.heldByBackPlate`): d2 turns in front of it, so it runs back into the
+  back plate instead, where the 2008 diagram draws a bearing for each arbor on the Saros side.
+  The back plate has holes for the five arbors that carry a dial's pointer out through it.
+- **The fixed tube** (`FrontGearLayout.tubeStart(.fixed)`) now starts at the Main Plate's front
+  face and runs through b2 and b1: "fixed to the Main Plate" [F2021-SI p.49].
+- **b1's brackets** (`Frame.brackets`): four of them, at 308°, 66°, 115° and 238° clockwise from
+  12 o'clock seen from the front, read off [F2021-SI Fig. S16b] to within a few degrees. That
+  figure is taken as seen from the front with 12 o'clock up. The evidence is its gaps: no spacer
+  at the top, where m1 turns, and no bracket on the right, where a1 meets b1. Each bracket is a
+  foot riveted to the plate 0.4 mm outside b1's tips, 6 mm wide and 6 mm deep, standing up past b1.
+  A 1.0 mm lip on top reaches in over b1's teeth to 0.4 mm outside its root circle. The lip
+  clears the long pillars, whose outer faces are flush with that circle, and a1's tips. Rivets
+  aren't drawn.
+- **b1's spacers** (`Frame.spacers`): five arcs under b1's 7.8 mm rim, from the Main Plate's
+  front face to b1's back face (5.9 mm). The three riveted ones are wider strips (56.5–60.0 mm
+  out). The two thinner, probably soldered ones run outside them (61.0–63.0 mm), left and right.
+  Their ends are read off the same figure. The upper-left strip stops 6° short of where the
+  figure shows it, to clear m1.
+- **d2's spacer** (`Frame.dSpacerRadii`, `dSpacerArc`): a ring 24.6–27.6 mm out from d, under
+  d2's rim, from the Main Plate's back face to d2's front face. It is open 100° towards e, where
+  e1 turns beside it [F2021-SI Fig. S16c]. Its radii, the opening's width and its side are chosen.
+- **What holds the plates**: the Main Plate, the back plate, the Dial Plate and the Parapegma
+  Plates were held by the wooden case [IAM2016 §1.1; FJ2012 §1.4.1; W2006 p.325]. That is step 23;
+  until then `--connections` lists them as gaps.
+- **Drawing** (`MechanismScene`, `FrameShape`): the Main Plate is drawn in dark bronze so the
+  bronze gears in front of it can be read from the back. The brackets and spacers are plain bronze.
+  All are shown or hidden with the `main` plate setting (`Plate.main`).
+- **Depth overall**: b1's back face is now 21.6 mm from the back plate's front face (19.2 before).
+  From the front plates' face to the back plate's back is 61.3 mm, still inside the case's
+  "something more than 80 mm from front to back" [IAM2016 §1.1].
+
+## Files
+
+- `Sources/Mechanism/Frame.swift` (the plate's outline and holes, brackets, spacers);
+  `BackLayout.swift` (the plate's depth, `shaft`, `heldByBackPlate`); `FrontGearLayout.swift`
+  (the fixed tube's start); `Connections.swift`, `Evidence.swift` (`mainPlate`, `frameFitting`)
+- `Sources/Geometry/FrameShape.swift`; `BackPlateShape.swift` (the arbor holes)
+- `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift` (`main`), `SavedSettings.swift`,
+  `ExplodedView.swift` (spacers join layers)
+
+## How it was checked
+
+- `FrameTests/mainPlateStandsBetweenLayersTwoAndThree`: every gear of layers 0–2 is a layer gap in
+  front of the plate, every other gear a gap behind it, and the gears in front are exactly b1, b2,
+  c1, c2, d1, l1, l2 and m1.
+- `FrameTests/everyArborIsHeldByTheMainPlate`: every arbor but f's runs at least 0.5 mm into
+  the plate, none ends on its front face, and each stands on the plate. Holes are drilled for b,
+  c, d, l and m. f's arbor runs to the back plate's middle. The fixed tube starts at the plate's
+  front face.
+- `FrameTests/arborsPassClearOfOtherGears`: each arbor along its whole drawn length clears every
+  gear on another axis in the depths it runs through. This test found f's arbor running through
+  d2 before f was moved to the back plate.
+- `FrameTests/everyGearLiesOnTheMainPlate`, `bracketsHoldDownB1sTeeth`,
+  `bracketsClearThePillarsAndTheCrank` (every pillar's footprint inside the lips; no bracket
+  within a1's width beside 3 o'clock), `spacersLieUnderB1sRim`.
+- `FrameTests/spacersAndBracketsClearTheGearsInFrontOfThePlate`: points every half degree along
+  each spacer and every 0.25 mm round each bracket stay more than 0.3 mm from every tip circle and
+  shaft in that depth (m1, l2, c1, d1, b2 among them). `dSpacerClearsWhatTurnsBesideIt`: the same
+  for d2's spacer, with e1 beside it.
+- `BackPlateShapeTests/plateIsTheRectangleLessTheSlot`: the back plate's area less its five holes.
+- `SavedSettingsTests/aPlateListKeptBeforeTheMainPlateShowsIt`; `LaunchOptionsTests`,
+  `ControlChannelTests/platesCommandShowsAndHidesThePlates` with `main`;
+  `ConnectionAuditTests`, `OneTrainTests/nothingInATrainFloats` with the Main Plate as a holder.
+- `ExplodedViewTests` and `CutawayTests` pass with the new parts. With the spacers counted as
+  layer parts, the exploded view merged layers 1 and 2 into one. The review caught it, and the
+  spacers now join layers (one-off, step 22).
+- `ReferenceImageTests` back-quarter-year re-approved, the back plate 2.4 mm further away (owner,
+  2026-12-08).
+- Rendered from the back, front and side (cutaway and exploded), and the window driven over the
+  control channel (`plates main`, `plates none`, `defaults`, captures): the plate behind the back
+  gearing, the brackets at b1's rim, and the spacers stretching between b1 and the plate when
+  exploded (one-off, step 22).
+
+## Not checked
+
+- The brackets' and spacers' places against the CT itself: they are read from a published figure
+  of a distorted fragment, to a few degrees.
+- How the plate looks and feels in the window by hand.
+
+## Known limits
+
+- What holds the four plates is missing until the case (step 23).
+- Every size of the brackets, spacers and plate thickness is chosen. No rivets are drawn.
+- Bearings that aren't drilled through are not drawn as holes: the arbor just ends inside the plate.
+- Gears, shafts and tubes overlap at their centers, as everywhere in the model: no gear has a bore
+  for the arbor or tube it turns on.
+- The Main Plate, the brackets and the spacers carry no label ([labels.md](labels.md)): none is
+  in `PartLabel`'s list.
+- Wright's wooden battens on the plate's back [W2006 p.325] belong to the case (step 23).
+
+## Decisions
+
+- The plates are held by the case, not by metal pillars, as no source shows any (owner,
+  2026-12-08).
+- The Main Plate behind layer 2, as [F2008-SI Fig. 14] and [F2021-SI Fig. S16f] show, not right
+  behind b1 (step 22).
+- f's arbor held by the back plate: it can't pass d2 to reach the Main Plate (step 22).
+- The Main Plate in dark bronze, for reading the back gears against it (step 22).
+- The Main Plate is a plate setting (`main`), shown by default. A plate list saved before step 22
+  shows it, at every launch until the plates are next changed in the window (step 22).

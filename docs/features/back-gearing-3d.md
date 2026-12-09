@@ -24,12 +24,12 @@ the slot, riding on e3.*
 ```
 .build/release/Antikythera --render back.png --date -204-08-12T13:21 --view back --plates none   # the picture above
 .build/release/Antikythera --render covered.png --view back                     # the back plate shown (the default)
-.build/release/Antikythera --view back --plates front,back                      # the window, both plates shown
+.build/release/Antikythera --view back --plates front,back                      # the window, only the front and back plates shown
 scripts/control.sh plates none                                                  # a running window: hide them
 ```
 
-In the window: View → Plates, a checkbox for each plate: front, back and the Circular Plate, and
-one for the front's ring display. All are shown unless the list says otherwise.
+In the window: View → Plates, a checkbox for each plate: front, back, the Circular Plate and the
+Main Plate ([frame.md](frame.md)), and one for the front's ring display. All are shown unless the list says otherwise.
 
 ## How it works
 
@@ -67,13 +67,14 @@ one for the front's ring display. All are shown unless the list says otherwise.
 - **Depth** (`BackLayout.layerMiddles`): each of the ten layers of [F2008-SI Fig. 14] is as
   thick as its thickest gear, with a 0.4 mm gap after b1 and after each layer (chosen: not
   published; Fragment A packs five layers into about 8 mm [F2021-SI §5.5.2; FJ2012]). Gears share
-  their layer's middle plane. That puts b1's back face 19.2 mm from the back plate's front face.
+  their layer's middle plane. The Main Plate takes a layer's place behind layer 2
+  ([frame.md](frame.md), step 22). That puts b1's back face 21.6 mm from the back plate's front face.
   The back plate is 2.0 mm thick, taken as the inscribed back cover plate's "about two
   millimeters" [IAM2016 §5.1].
 - **The front plates** (`FrontLayout.plateMiddle`) stand 1.0 mm in front of the long pillars'
   tops, the frontmost part on b1, and are 2.0 mm thick (both chosen). The Dial Plate's round
   cutout holds the front dial's ring display ([front-dial.md](front-dial.md)). From the front plates' face to the back
-  plate's back is 58.9 mm, inside the case's "something more than 80 mm from front to back"
+  plate's back is 61.3 mm, inside the case's "something more than 80 mm from front to back"
   [IAM2016 §1.1].
 - **Spokes** (`SpokeLayout.back`, all chosen: no paper counts the back gears' spokes): four
   spokes for a gear whose root radius is 12 mm or more, so the gearing behind shows through;
@@ -84,7 +85,8 @@ one for the front's ring display. All are shown unless the list says otherwise.
   full module of tooth on the hypothetical n1 would reach below m2's root circle with the axes
   18 mm apart, so n1's tips stop 0.1 mm short of it (14.2 mm from n).
 - **Shafts** (`BackLayout.shaft`): 1 mm in radius, from the middle of an axis's frontmost gear to
-  that of its backmost, or on to the back plate's middle for an axis that carries a dial's pointer.
+  that of its backmost, or on to the back plate's middle for an axis that carries a dial's pointer,
+  and always into the Main Plate's bearing, or for f the back plate's ([frame.md](frame.md)).
 - **Drawing** (`MechanismScene`): each mesh is built once; for a date each gear is turned about
   its own axis and moved to its place. Surviving gears are `Material.bronze`, hypothetical ones
   `Material.paleBronze`.
@@ -126,14 +128,14 @@ one for the front's ring display. All are shown unless the list says otherwise.
 - `BackLayoutTests/gearsInDifferentLayersAreApartFrontToBack`: gears in different layers never
   touch front to back, and all lie behind b1 and in front of the back plate.
   `frontPlatesStandInFrontOfThePillars`.
-- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: all three plates and the ring
-  display shown at first, `plates none` changes the frame, `plates front,back,circular,display`
+- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: all four plates and the ring
+  display shown at first, `plates none` changes the frame, `plates front,back,circular,display,main`
   brings back the same frame,
   `plates side` is refused. `LaunchOptionsTests/allPlatesAreShownUnlessListed`, and refusals in
   `refusesWhatItCantDo`.
 - `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, re-approved with the
   Moon's uneven train, again in step 5b with the back plate shown, and in step 6b with the front
-  dial (owner, 2026-12-06).
+  dial (owner, 2026-12-06), and in step 22 with the back 2.4 mm further away (owner, 2026-12-08).
 - Each driven gear left at angle 0 instead of meshed: 10 pairs crossed, most at every moment; the
   layer gap planted as −0.3 mm: `gearsInDifferentLayersAreApartFrontToBack` failed 61 times
   (one-off, step 4a).
@@ -162,11 +164,12 @@ one for the front's ring display. All are shown unless the list says otherwise.
 ## Known limits
 
 - k2's bracket and e4's posts are our interpretation: no paper shows how either was held.
-- Nothing drawn holds b1, the back arbors or the plates: no Main Plate or frame (step 22, the
-  frame, in batch 4: [plan.md](../plan.md)).
+- Nothing drawn holds the plates yet: the case will (step 23). The Main Plate and the arbors'
+  bearings: [frame.md](frame.md).
 - The slot's clearance (0.3 mm either side of the pin) and the pin's stick-out are wider than a
   working part's, so the pin shows; the motion uses the published 1.1 and 9.6 mm only.
-- The Parapegma Plates are plain slabs (Part 2); no plate has holes for the shafts.
+- The Parapegma Plates are plain slabs (Part 2). Only the Main Plate and the back plate have holes
+  for the arbors ([frame.md](frame.md)).
 - The front gearing is on its own pages ([front-gearing.md](front-gearing.md),
   [circular-plate.md](circular-plate.md)).
 - Teeth are even triangles at each gear's own module; gears of slightly different module mesh at

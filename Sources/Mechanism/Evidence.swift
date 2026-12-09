@@ -78,6 +78,11 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case callippicPointer
         /// k2's bracket and its post, e4's posts: this project's interpretation (step 8e).
         case lunarTableFixing
+        /// The Main Plate, the gearing's frame plate, in Fragment A [W2006 p.324–325; F2021-SI §5.5.2].
+        case mainPlate
+        /// b1's four brackets and five spacers, and the spacer on axis d: in the CT of Fragment A
+        /// [F2021-SI §5.5.2, Fig. S16a–c].
+        case frameFitting
 
         // The front plates and b1.
         /// The Dial Plate round the dial, with the zodiac and the calendar ring's sink: Fragment C,
@@ -134,7 +139,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
 
     public static func part(_ part: Part) -> Evidence {
         switch part {
-        case .backPlate, .backMarkings, .metonicPointer, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
+        case .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
              .fragmentD, .spokeDBlock, .spokeFixing, .crankAxle:
             .survives
         case .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,

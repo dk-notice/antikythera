@@ -11,13 +11,14 @@ b1                          survives, Fragment A  meshes with a1                
 o1                          survives, Fragment B  meshes with n3                      arbor o
 e4                          survives, Fragment A  turns with e3                       e4 post, held only by a hypothetical part
 k2                          survives, Fragment A  pin and slot: k1 pin                arbor k2
-arbor b                     reconstructed         turns with b1                       nothing drawn (gap)
+arbor b                     reconstructed         turns with b1                       Main Plate
+Main Plate                  survives              fixed                               nothing drawn (gap)
 Mercury follower            hypothetical          pin and slot: Mercury pin           Mercury output tube
 q1                          survives, Fragment C  meshes with b0                      Moon phase sphere arbor
 …
 
 Known gaps, by the step that adds what is missing:
-  step 22: the frame that holds the plates and the arbors' bearings (F2021-SI Fig. S16): arbor b, arbor n, …, Back Plate, fixed tube, Dial Plate, Parapegma Plate
+  step 23: the wooden case that holds the plates: Main Plate, Back Plate, Dial Plate, Parapegma Plate
   step 23: the crank axle's bearing in the case: crank axle
 ```
 
@@ -147,8 +148,8 @@ reference image stayed the same, and so did every evidence class (`EvidenceViewT
 
 ## Known limits
 
-- Holes are not part of the audit: no plate has holes yet for the arbors, studs, tenons or rivets
-  that pass through it (step 22).
+- Holes are not part of the audit. Only the Main Plate and the back plate have holes, for the
+  arbors ([frame.md](frame.md)); none for studs, tenons or rivets.
 - A part drawn under a name missing from the table shows as hypothetical (pale in the evidence
   tint, hidden by `--hypothetical hidden`) until it is added; `ConnectionAuditTests` fails
   meanwhile.

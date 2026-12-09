@@ -135,7 +135,9 @@ public enum Connections {
         func part(_ name: String, _ kind: Evidence.Part, _ drive: Drive?, _ heldBy: String?, _ gaps: [Gap] = []) {
             add(name, Evidence.part(kind), drive, heldBy, gaps)
         }
-        let frame = Gap("the frame that holds the plates and the arbors' bearings (F2021-SI Fig. S16)", step: 22)
+        // The plates were held by the wooden case [IAM2016 §1.1; FJ2012 §1.4.1; W2006 p.325]: no
+        // source shows metal joining them (owner, 2026-12-08, step 22).
+        let theCase = Gap("the wooden case that holds the plates", step: 23)
 
         // The back: each arbor's first gear is driven by a mesh, the rest turn with it; each
         // gear on its axis's shaft but e4, which its posts join to e3 (step 8e).
@@ -160,12 +162,20 @@ public enum Connections {
         part("k2 bracket", .lunarTableFixing, .turnsWith("k2 bracket post"), "k2 bracket post")
         part("k2 bracket post", .lunarTableFixing, .turnsWith("e4"), "e4")
         part("e4 post", .lunarTableFixing, .turnsWith("e3"), "e3")
-        // A shaft turns with the first arbor on its axis; nothing drawn holds it yet.
+        // A shaft turns with the first arbor on its axis, in its bearing in the Main Plate, or for
+        // f in the back plate (`BackLayout.shaft`, step 22).
         for axis in BackLayout.axes {
             let first = BackGearing.all.first { BackLayout.axisName(of: $0.gears[0].filter { $0 != "*" }) == axis.name }!
-            part(shaft(axis.name), .backArbor, .turnsWith(first.gears[0].filter { $0 != "*" }), nil, [frame])
+            part(shaft(axis.name), .backArbor, .turnsWith(first.gears[0].filter { $0 != "*" }),
+                 BackLayout.heldByBackPlate.contains(axis.name) ? "Back Plate" : "Main Plate")
         }
-        part("Back Plate", .backPlate, .fixed, nil, [frame])
+        // The frame (`Frame`, step 22): the Main Plate, b1's brackets and the spacers b1 slides
+        // on, riveted or soldered to it, and the spacer under d2.
+        part("Main Plate", .mainPlate, .fixed, nil, [theCase])
+        part("b1 bracket", .frameFitting, .fixed, "Main Plate")
+        part("b1 spacer", .frameFitting, .fixed, "Main Plate")
+        part("d2 spacer", .frameFitting, .fixed, "Main Plate")
+        part("Back Plate", .backPlate, .fixed, nil, [theCase])
         part("back dial scales", .backMarkings, .fixed, "Back Plate")
         part("eclipse glyphs", .backMarkings, .fixed, "Back Plate")
         part("Callippic Scale", .callippicScale, .fixed, "Back Plate")
@@ -186,7 +196,7 @@ public enum Connections {
         gear("a1", .turnsWith("crank axle"), "crank axle")
 
         // On b1's front: what b1 carries round, and the fixed tube the trains start from.
-        part("fixed tube", .frontGearing, .fixed, nil, [frame])
+        part("fixed tube", .frontGearing, .fixed, "Main Plate")
         part("long pillar", .pillar, .turnsWith("b1"), "b1")
         part("short pillar", .pillar, .turnsWith("b1"), "b1")
         part("Strap", .strap, .turnsWith("short pillar"), "short pillar")
@@ -322,9 +332,9 @@ public enum Connections {
 
         // The front dial (`FrontDial`): the Dial Plate and its scales, the calendar ring in its
         // sink, the discs on their tubes and what rests on them, the central pointers.
-        part("Dial Plate", .dialPlate, .fixed, nil, [frame])
+        part("Dial Plate", .dialPlate, .fixed, nil, [theCase])
         part("Zodiac Scale", .dialPlate, .fixed, "Dial Plate")
-        part("Parapegma Plate", .parapegmaPlate, .fixed, nil, [frame])
+        part("Parapegma Plate", .parapegmaPlate, .fixed, nil, [theCase])
         part("Egyptian calendar ring", .calendarRing, .byHand, "Dial Plate")
         part("Egyptian Calendar Scale", .calendarRing, .turnsWith("Egyptian calendar ring"), "Egyptian calendar ring")
         part("Egyptian calendar ring pin", .calendarRingPeg, .turnsWith("Egyptian calendar ring"), "Egyptian calendar ring")

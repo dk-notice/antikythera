@@ -3,10 +3,12 @@ import Mechanism
 import Testing
 @testable import Geometry
 
-/// The back plate with its slot: a closed solid, and exactly the plate less the slot.
+/// The back plate with its slot and the dial arbors' holes: a closed solid, and exactly the plate
+/// less the slot and the holes.
 @Suite struct BackPlateShapeTests {
-    /// The plate's area is the rectangle's less the slot's: the slot's center line (every half
-    /// circle of both spirals) times its width, plus the two round ends. A slot left filled in, or
+    /// The plate's area is the rectangle's less the slot's and the holes': the slot's center line
+    /// (every half circle of both spirals) times its width, plus the two round ends; a circle as
+    /// wide as a shaft for each arbor that carries a dial's pointer through (step 22). A slot left filled in, or
     /// a triangulation that spills across it, changes the area.
     @Test func plateIsTheRectangleLessTheSlot() {
         let plate = BackLayout.plate
@@ -15,8 +17,10 @@ import Testing
         let length = [BackDialLayout.metonic, BackDialLayout.saros]
             .flatMap(\.halfCircles).reduce(0) { $0 + Double.pi * $1.radius }
         let slot = length * w + Double.pi * w * w / 4
+        let holes = Double(Frame.backPlateHoles.count) * Double.pi * BackLayout.shaftRadius * BackLayout.shaftRadius
+        #expect(Frame.backPlateHoles.count == 5)  // n, g, o, the Callippic dial's, i
         let area = BackPlateShape.outline().area
-        #expect(abs(area - (rectangle - slot)) < 0.002 * slot, "area \(area), expected \(rectangle - slot)")
+        #expect(abs(area - (rectangle - slot - holes)) < 0.002 * slot, "area \(area), expected \(rectangle - slot - holes)")
     }
 
     @Test func plateIsAClosedSolid() {
