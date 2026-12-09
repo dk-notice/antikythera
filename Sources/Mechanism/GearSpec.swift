@@ -29,8 +29,9 @@ public struct GearSpec: Sendable, Equatable {
     public let tipRadius: Double
     public let rootRadius: Double
     public let thickness: Double
-    /// Whether the gear is hypothetical (no physical evidence): its size is then chosen.
-    public let isHypothetical: Bool
+    /// Whether the gear is lost (none survives), so its size is chosen. Not its evidence class:
+    /// m3, n1 and n3 are lost but reconstructed, forced by the surviving trains (`Evidence.gear`).
+    public let isLost: Bool
     /// Spokes joining the rim to the hub, where published; 0 for a solid disc, and for the back
     /// gears, whose spokes no paper counts (their chosen spokes are Geometry's `SpokeLayout.back`).
     public let spokes: Int
@@ -44,7 +45,7 @@ public struct GearSpec: Sendable, Equatable {
     public let flats: [SpokeFlat]
 
     public init(label: String, teeth: Int, module: Double, pitchRadius: Double, tipRadius: Double,
-                rootRadius: Double, thickness: Double, isHypothetical: Bool = false, spokes: Int = 0,
+                rootRadius: Double, thickness: Double, isLost: Bool = false, spokes: Int = 0,
                 firstSpoke: Double = 0, spokeWidth: Double? = nil, rimInnerRadius: Double? = nil,
                 bearings: [Bearing] = [], flats: [SpokeFlat] = []) {
         self.label = label
@@ -54,7 +55,7 @@ public struct GearSpec: Sendable, Equatable {
         self.tipRadius = tipRadius
         self.rootRadius = rootRadius
         self.thickness = thickness
-        self.isHypothetical = isHypothetical
+        self.isLost = isLost
         self.spokes = spokes
         self.firstSpoke = firstSpoke
         self.spokeWidth = spokeWidth
@@ -71,7 +72,7 @@ public struct GearSpec: Sendable, Equatable {
                  rootRadius: root, thickness: thickness)
     }
 
-    /// A hypothetical gear: its pitch radius is chosen (usually so a center distance closes, as
+    /// A lost gear, hypothetical or reconstructed: its pitch radius is chosen (usually so a center distance closes, as
     /// the 2021 authors choose theirs [F2021-SI p.25]), its teeth reach one module either side of
     /// the pitch circle, about as on the surviving gears, and it is 1.3 mm thick, their average
     /// [FJ2012]. Every number but the teeth is chosen: not published (step 3a).
@@ -80,7 +81,7 @@ public struct GearSpec: Sendable, Equatable {
         let module = 2 * pitch / Double(teeth)
         return GearSpec(label: label, teeth: teeth, module: module, pitchRadius: pitch,
                         tipRadius: tip ?? pitch + module, rootRadius: pitch - module, thickness: 1.3,  // chosen (step 3a); [FJ2012] mean thickness
-                        isHypothetical: true)
+                        isLost: true)
     }
 
     /// The main drive wheel: turned by the crank through the contrate gear a1, once per year.

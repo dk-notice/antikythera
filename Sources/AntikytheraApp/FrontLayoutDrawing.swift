@@ -67,8 +67,8 @@ enum FrontLayoutDrawing {
     /// hole, the Strap, and the pillars, each turned by b1's angle.
     static func underTheDial(b1Degrees: Double) -> [String] {
         var lines = [circle(GearSpec.b1.tipRadius, color: gray, width: 0.25, dash: nil),
-                     circle(FrontLayout.circularPlateRadius, color: gray, width: 0.25, dash: "2 1"),
-                     circle(FrontLayout.circularPlateHole, color: gray, width: 0.25, dash: "2 1")]
+                     circle(FrontLayout.circularPlateRadius, color: gray, width: 0.25, dash: nil),
+                     circle(FrontLayout.circularPlateHole, color: gray, width: 0.25, dash: nil)]
         lines.append(polygon(FrontLayout.strapCorners.map { $0.turned(b1Degrees) }, color: gray, kind: "strap"))
         for pillar in FrontLayout.longPillars + FrontLayout.shortPillars {
             let c = pillar.position
@@ -91,7 +91,7 @@ enum FrontLayoutDrawing {
         var lines: [String] = [], labels: [String: (at: PlanePoint, names: [String])] = [:]
         for gear in FrontGearing.gears.map(\.spec) {
             let c = FrontGearLayout.center(of: gear.label).turned(b1Degrees)
-            let dash = gear.isHypothetical ? ##" stroke-dasharray="1.2 0.8""## : ""
+            let dash = Evidence.gear(gear.label) == .hypothetical ? ##" stroke-dasharray="1.2 0.8""## : ""
             lines.append(##"<circle class="front-gear" cx="\##(f(c.x))" cy="\##(f(-c.y))" r="\##(f(gear.pitchRadius))" fill="none" stroke="\##(gray)" stroke-width="0.2"\##(dash)/>"##)
             guard c.distance(to: PlanePoint(x: 0, y: 0)) > 0.01 else { continue }
             labels["\(f(c.x)),\(f(c.y))", default: (c, [])].names.append(gear.label)

@@ -14,10 +14,10 @@ import Testing
         #expect(Evidence.survivingGears.isSubset(of: labels))
     }
 
-    /// A measured gear survives; a gear the model sizes itself (`GearSpec.hypothetical`) doesn't.
+    /// A measured gear survives; a gear the model sizes itself (`GearSpec.hypothetical`, `isLost`) doesn't.
     @Test func aGearSurvivesExactlyWhenItIsMeasured() {
         for gear in Self.allGears {
-            #expect((Evidence.gear(gear.label) == .survives) == !gear.isHypothetical, "\(gear.label)")
+            #expect((Evidence.gear(gear.label) == .survives) == !gear.isLost, "\(gear.label)")
         }
     }
 

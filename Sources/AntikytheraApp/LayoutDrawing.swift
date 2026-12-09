@@ -26,11 +26,12 @@ enum LayoutDrawing {
         for (label, _) in gears {
             guard let gear = GearSpec.back(label) else { continue }
             let c = BackLayout.center(of: label)
-            let dash = gear.isHypothetical ? ##" stroke-dasharray="1.2 0.8""## : ""
+            let isHypothetical = Evidence.gear(label) == .hypothetical
+            let dash = isHypothetical ? ##" stroke-dasharray="1.2 0.8""## : ""
             body.append(##"<circle cx="\##(f(x(c)))" cy="\##(f(y(c)))" r="\##(f(gear.pitchRadius))" fill="none" stroke="#9a9a9a" stroke-width="0.25"\##(dash)/>"##)
             // The label sits just inside the pitch circle, up and to the right of the axis.
             let at = PlanePoint(x: c.x - gear.pitchRadius * 0.55, y: c.y + gear.pitchRadius * 0.62)
-            body.append(text(label + (gear.isHypothetical ? "*" : ""), at: at, size: 2.2, color: "#7a7a7a"))
+            body.append(text(label + (isHypothetical ? "*" : ""), at: at, size: 2.2, color: "#7a7a7a"))
         }
 
         for spiral in [BackDialLayout.metonic, BackDialLayout.saros] {

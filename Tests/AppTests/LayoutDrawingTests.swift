@@ -26,6 +26,15 @@ import Mechanism
         #expect(count("glyph") == EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark).count)
         #expect(svg.contains(#"text-decoration="overline">Α</text>"#))
     }
+
+    /// A gear is starred and dashed as hypothetical by its evidence class, not by being lost:
+    /// m3, n1 and n3 are lost but reconstructed (`Evidence.gear`), n2 is hypothetical.
+    @Test func hypotheticalMeansTheEvidenceClass() {
+        for label in ["m3", "n1", "n3"] { #expect(!svg.contains(">\(label)*</text>"), "\(label)") }
+        #expect(svg.contains(">n2*</text>"))
+        let saros = TrainDrawing.svg(.saros, at: Epoch.moment, options: .standard) ?? ""
+        #expect(!saros.isEmpty && !saros.contains("stroke-dasharray=\"1.2 0.8\""), "the Saros train has no hypothetical gear")
+    }
 }
 
 /// What `--layout --face front` writes: a well-formed SVG of the front face with every ring, the
