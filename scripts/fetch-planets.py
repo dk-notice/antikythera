@@ -20,6 +20,11 @@ jpl-planets-epoch.csv: for each planet at the epoch, FM1 (-204 May 12, 13:21 UT 
 S6]), its synodic angle from quantity 18 and its apparent geocentric ecliptic longitude referred
 to the ecliptic and equinox of date (quantity 31), as the Sun's and Moon's in jpl-sun-moon.csv.
 These are the numbers the planets are calibrated to (Mechanism's `Planet`).
+
+jpl-planets-geocentric.csv: the same days as jpl-planets.csv, each row the Julian day (UT), then
+the apparent geocentric ecliptic longitude of Mercury, Venus, Mars, Jupiter and Saturn in degrees,
+referred to the ecliptic and equinox of date (quantity 31): where each planet was in the sky seen
+from the Earth, what its ring on the front dial points at.
 """
 import csv
 import pathlib
@@ -54,19 +59,37 @@ def heliocentric(command, start, stop, step=STEP):
     return ephemeris(command, "500@10", "18", start, stop, step)
 
 
-def main():
+def seen_from_earth(command, start, stop, step=STEP):
+    return ephemeris(command, "500@399", "31", start, stop, step)
+
+
+def write(name, header, rows):
+    with (DATA / name).open("w", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(header)
+        for row in rows:
+            writer.writerow([f"{row[0]:.1f}"] + [f"{x:.4f}" for x in row[1:]])
+
+
+def table(fetch, bodies):
+    """Each window's rows for `bodies`, the Julian day first, checked to share their days."""
     rows = []
     for start, stop in WINDOWS:
-        columns = [heliocentric(command, start, stop) for _, command in BODIES]
+        columns = [fetch(command, start, stop) for _, command in bodies]
         days = [jd for jd, _ in columns[0]]
         if any([jd for jd, _ in column] != days for column in columns):
             raise SystemExit("the bodies' rows don't match")
         rows += [[jd] + [column[i][1] for column in columns] for i, jd in enumerate(days)]
-    with (DATA / "jpl-planets.csv").open("w", newline="") as f:
-        writer = csv.writer(f, lineterminator="\n")
-        writer.writerow(["julian_day_ut"] + [name for name, _ in BODIES])
-        for row in rows:
-            writer.writerow([f"{row[0]:.1f}"] + [f"{x:.4f}" for x in row[1:]])
+    return rows
+
+
+def main():
+    rows = table(heliocentric, BODIES)
+    write("jpl-planets.csv", ["julian_day_ut"] + [name for name, _ in BODIES], rows)
+    seen = table(seen_from_earth, BODIES[1:])
+    if [row[0] for row in seen] != [row[0] for row in rows]:
+        raise SystemExit("the geocentric rows' days don't match the heliocentric ones")
+    write("jpl-planets-geocentric.csv", ["julian_day_ut"] + [name for name, _ in BODIES[1:]], seen)
 
     # One step past the epoch, since Horizons wants a stop after the start; only the first row is used.
     at_epoch = lambda values: values[0][1]
@@ -78,7 +101,8 @@ def main():
             synodic = (at_epoch(heliocentric(command, EPOCH_JD, EPOCH_JD + 1, "1 d")) - earth) % 360
             geocentric = at_epoch(ephemeris(command, "500@399", "31", EPOCH_JD, EPOCH_JD + 1, "1 d"))
             writer.writerow([name, f"{synodic:.4f}", f"{geocentric:.4f}"])
-    print(f"{len(rows)} rows written to jpl-planets.csv; the epoch's places to jpl-planets-epoch.csv")
+    print(f"{len(rows)} rows written to jpl-planets.csv and jpl-planets-geocentric.csv; "
+          "the epoch's places to jpl-planets-epoch.csv")
 
 
 if __name__ == "__main__":
