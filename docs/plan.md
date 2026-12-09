@@ -704,8 +704,9 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
     text from the data, on the gear's face, clear of its neighbors), replacing the first plan's
     test that every part has a name, a train and a source (plates belong to no train, and no
     part holds sources). Screen callouts with leader lines parked in `docs/ideas.md`.
-  - **20c — Labels on other parts (if wanted):** plates and brackets named where they have a
-    flat face, after the owner has seen the gear labels (owner, 2026-12-08).
+  - **20c — Labels on other parts:** plates and brackets named where they have a flat face;
+    wanted after seeing the gear labels (owner, 2026-12-08). What gets a label and how is for
+    the step's proposal.
 - **21 — Batch-end checks and v0.3.**
 
 ### Batch 4 (v0.4) — Frame and case
