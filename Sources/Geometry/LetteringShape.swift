@@ -142,9 +142,10 @@ public enum LetteringShape {
         }.filter { $0.count >= 3 }
     }
 
-    /// A point of the text's frame on the plate. A straight line is read from the back: x runs to
+    /// A point of the text's frame on the plate. A straight line read from the back: x runs to
     /// the right with the letters' tops at `upDegrees`, and the plate's own frame is seen from the
-    /// front, where left and right swap (`PlanePoint.movedSeenFromBack`). A curved line read from
+    /// front, where left and right swap (`PlanePoint.movedSeenFromBack`); read from the front, it
+    /// runs right in the plate's own frame. A curved line read from
     /// the front: x runs clockwise round the arc, as far along it as along the straight line, and
     /// y outward from it. A curved line read from the back: x runs anticlockwise seen from the
     /// back, and y inward.
@@ -155,6 +156,9 @@ public enum LetteringShape {
                 return arcCenter.movedSeenFromBack(radius - p.y, clockwiseFromTwelve: middle - p.x / radius * 180 / .pi)
             }
             return arcCenter.moved(radius + p.y, clockwiseFromTwelve: line.upDegrees + p.x / radius * 180 / .pi)
+        }
+        guard line.readFromBack else {
+            return line.center.moved(p.y, clockwiseFromTwelve: line.upDegrees).moved(p.x, clockwiseFromTwelve: line.upDegrees + 90)
         }
         return line.center.movedSeenFromBack(p.y, clockwiseFromTwelve: line.upDegrees)
             .movedSeenFromBack(p.x, clockwiseFromTwelve: line.upDegrees + 90)

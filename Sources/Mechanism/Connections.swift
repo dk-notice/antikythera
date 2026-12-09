@@ -147,6 +147,7 @@ public enum Connections {
         // The covers (step 23b): the Back Cover held by its catches, whose bolts run into slots
         // in the case's walls; the Front Cover in its moulding, standing on the Dial Plate.
         part("Back Cover", .backCover, .fixed, "Back Cover catch")
+        part("Back Cover Inscription", .backCover, .fixed, "Back Cover")
         part("Back Cover catch", .backCoverCatch, .fixed, "case")
         part("Front Cover", .frontCover, .fixed, "Front Cover moulding")
         part("Front Cover moulding", .frontCoverMoulding, .fixed, "Dial Plate")
