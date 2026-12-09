@@ -28,7 +28,8 @@
 # listening. The channel is a Unix-domain socket (ControlChannel.swift), reached with macOS's nc.
 
 # The window's default socket, in macOS's temporary folder for this user (ControlChannel.defaultPath).
-socket="$(getconf DARWIN_USER_TEMP_DIR)antikythera.sock"
+folder=$(getconf DARWIN_USER_TEMP_DIR)
+socket="${folder%/}/antikythera.sock"
 if [ "$1" = --socket ]; then
     socket=$2
     shift 2

@@ -12,12 +12,15 @@ final class ControlChannel: Sendable {
     /// where another user could put a socket of their own at the path first. Its path stays well
     /// under the 103 bytes a Unix socket path may have, and `scripts/control.sh` finds the same
     /// folder with `getconf DARWIN_USER_TEMP_DIR`. The folder comes from `confstr`, not
-    /// `$TMPDIR`, which an app opened from Finder may not have.
+    /// `$TMPDIR`, which an app opened from Finder may not have; failing that, Foundation's
+    /// temporary folder, also per user on macOS. A path too long for a socket is refused by
+    /// `init` with a message.
     static var defaultPath: String {
         var buffer = [CChar](repeating: 0, count: Int(PATH_MAX))
         let length = confstr(_CS_DARWIN_USER_TEMP_DIR, &buffer, buffer.count)
-        precondition(length > 0 && length <= buffer.count, "ControlChannel: macOS gave no temporary folder for this user")
-        let folder = String(decoding: buffer.prefix(length - 1).map { UInt8(bitPattern: $0) }, as: UTF8.self)
+        let folder = length > 0 && length <= buffer.count
+            ? String(decoding: buffer.prefix(length - 1).map { UInt8(bitPattern: $0) }, as: UTF8.self)
+            : NSTemporaryDirectory()
         return (folder.hasSuffix("/") ? folder : folder + "/") + "antikythera.sock"
     }
 

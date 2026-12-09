@@ -30,7 +30,8 @@ public struct LunarRing: Sendable, Equatable {
     public let day: Int
     /// The lunation running now (counted from the reference new moon) repeats the previous one's
     /// name, and the ring has been turned for it: an intercalary month. Under the manual setting
-    /// an intercalation not yet made is no repeat: the ring, still behind, shows the next name.
+    /// an intercalation not yet made is no repeat: the ring, still behind, shows the next name. A
+    /// ring set after the date shown (`intercalationsDue` below 0) already holds the turn.
     public let isRepeatedMonth: Bool
     /// Under the manual setting, the intercalations that have fallen due since the ring was last
     /// set and not been made: positive when the ring is behind, negative when the date is before
@@ -60,7 +61,7 @@ public struct LunarRing: Sendable, Equatable {
         month = index + 1
         day = Int((onRing - Fraction(Self.monthStarts[index])).floor) + 1
         isRepeatedMonth = Self.civilMonth(lunation, shift: shift) == Self.civilMonth(lunation - 1, shift: shift)
-            && intercalationsDue == 0
+            && intercalationsDue <= 0
     }
 
     /// The month's name on the ring.
