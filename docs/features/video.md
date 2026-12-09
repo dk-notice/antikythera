@@ -31,7 +31,7 @@ Options: `--from` and `--to` (both needed, the command-line date form), `--durat
 (10), `--fps <1…120>` (30), `--format h264|hevc|prores|png` (h264), `--size <w>x<h>`
 (1920x1080; even for every format but PNG), `--view front|back|side` (front), `--orbit <turns>` (0;
 `1/2`, `-1` too), `--caption on|off` (on), and every setting `--render` takes (`--plates`,
-`--pointer-reset`, `--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration`,
+`--pointer-reset` with `--last-reset`, `--leap-step` with `--last-leap-step`, `--moon-phase` with `--sun-distance`, `--calendar-ring`, `--planet-calibration`,
 `--dragon-hand`, `--anchor`, `--train`, `--evidence`, `--hypothetical`, `--labels`), and `--explode <amount>` or
 `--explode <from>:<to>`: the parts pulled apart, or coming apart over the movie from its first frame to
 exactly its last ([exploded-view.md](exploded-view.md)), and `--cutaway half|quarter` with

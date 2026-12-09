@@ -168,8 +168,8 @@ shade of its part's tint.
   view, close up. From a whole-machine view they are a fine line on each rim.
 - b0 has no label: 2.6 mm to its roots, with a bore 3.2 mm across. b1's back has none, against
   its spacers.
-- The Main Plate, b1's brackets and the spacers have no label: they aren't in `PartLabel`'s list
-  (step 22).
+- The frame (the Main Plate, b1's brackets, the spacers), the case and its fixings, and the
+  covers have no label: none is in `PartLabel`'s list.
 - On the smallest gears the mark sweeps up to half way round.
 - The first frame with labels on builds them all: about a second.
 - A label is kept out from behind parts up to 20 mm in front of its face only; one farther off

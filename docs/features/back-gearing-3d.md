@@ -23,13 +23,14 @@ the slot, riding on e3.*
 
 ```
 .build/release/Antikythera --render back.png --date -204-08-12T13:21 --view back --plates none   # the picture above
-.build/release/Antikythera --render covered.png --view back                     # the back plate shown (the default)
+.build/release/Antikythera --render covered.png --view back                     # the default plates and case shown
 .build/release/Antikythera --view back --plates front,back                      # the window, only the front and back plates shown
 scripts/control.sh plates none                                                  # a running window: hide them
 ```
 
-In the window: View → Plates, a checkbox for each plate: front, back, the Circular Plate and the
-Main Plate ([frame.md](frame.md)), and one for the front's ring display. All are shown unless the list says otherwise.
+In the window: View → Plates, a checkbox for each plate: front, back, the Circular Plate, the
+Main Plate ([frame.md](frame.md)), the front's ring display, the case and the Front and Back Covers
+([case.md](case.md)). All but the two covers are shown unless the list says otherwise.
 
 ## How it works
 
@@ -78,7 +79,7 @@ Main Plate ([frame.md](frame.md)), and one for the front's ring display. All are
   [IAM2016 §1.1].
 - **Spokes** (`SpokeLayout.back`, all chosen: no paper counts the back gears' spokes): four
   spokes for a gear whose root radius is 12 mm or more, so the gearing behind shows through;
-  smaller gears are solid discs. Rim, spoke width and hub scale with the gear. e4 shares its
+  smaller gears, and k1 and k2, are solid discs. Rim, spoke width and hub scale with the gear. e4 shares its
   layer with e5 on the same axis, so it is a toothed ring with a 4 mm rim, held to e3 by four
   posts (step 8e), leaving room inside it for k1 and k2 (step 4b).
 - **n1's teeth**: m2's measured teeth are shallow (root 3.7, tip 4.0 mm [F2021-SI Table S8]). A
@@ -115,7 +116,8 @@ Main Plate ([frame.md](frame.md)), and one for the front's ring display. All are
   240 moments from 500 BC to AD 2097 (`pinStaysInItsSlot`); b3's turn since the epoch equals the
   Moon pointer's to 1e-7° at the same moments (`b3FollowsTheMoonsLongitude`); e6 leads and lags
   e2 by arcsin(1.1/9.6) within a month and is back after one anomalistic month; k2 1.1 mm from
-  k1, both meshes loose (at the first 20 of the moments); e1 turns with e6 and b3 against it.
+  k1, both meshes loose (at the first 20 of the moments); at the epoch the pin points away from
+  k2's axis, 9.6 + 1.1 mm from it (`atTheEpochThePinPointsAwayFromK2`); e1 turns with e6 and b3 against it.
 - `BackGearMeshTests/tableGearsHitNothing`: at the same moments k1 and k2 stay inside e4's ring
   and clear of every other gear and shaft in their layers, the pin clears e6's teeth, and k2's
   bracket stays in front of layer 8. `tableGearsFitTheirLayers`.
@@ -135,7 +137,8 @@ Main Plate ([frame.md](frame.md)), and one for the front's ring display. All are
   `refusesWhatItCantDo`.
 - `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, re-approved with the
   Moon's uneven train, again in step 5b with the back plate shown, and in step 6b with the front
-  dial (owner, 2026-12-06), and in step 22 with the back 2.4 mm further away (owner, 2026-12-08).
+  dial (owner, 2026-12-06), and in step 22 with the back 2.4 mm further away, in step 23a with the case round the plates and
+  in step 23b with its walls 7.4 mm behind the back plate (owner, 2026-12-08).
 - Each driven gear left at angle 0 instead of meshed: 10 pairs crossed, most at every moment; the
   layer gap planted as −0.3 mm: `gearsInDifferentLayersAreApartFrontToBack` failed 61 times
   (one-off, step 4a).

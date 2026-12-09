@@ -24,7 +24,7 @@ import Mechanism
 ///                          millimeters, and the point looked at in millimeters from b1's center
 ///                          (b1's center if left out; what dragging, scrolling and shift-dragging
 ///                          in the window do)
-///     plates <list>|none   which plates to draw: front, back, circular, display, main, case, comma-separated
+///     plates <list>|none   which plates to draw: front, back, circular, display, main, case, front-cover, back-cover, comma-separated
 ///     evidence on|off      tint every part by its evidence: survives, reconstructed or
 ///                          hypothetical (`EvidenceView`)
 ///     hypothetical shown|hidden   draw or leave out every hypothetical part (the evidence-only
@@ -181,7 +181,7 @@ enum ControlCommand: Equatable {
                                                 distance: numbers[2], target: target)))
         case "plates":
             guard let plates = Plate.set(from: argument) else {
-                return .failure(CommandError("plates needs a list of front, back, circular, display and main, or none"))
+                return .failure(CommandError("plates needs a list of front, back, circular, display, main, case, front-cover and back-cover, or none"))
             }
             return .success(.plates(plates))
         case "evidence":

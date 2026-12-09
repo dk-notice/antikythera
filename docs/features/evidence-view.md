@@ -8,11 +8,14 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
   - **bronze**: it survives, at least in part, in the fragments (the 30 surviving gears, the back
     plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts, Spoke D's block,
     b1's central disk and spoke rivets and Spoke C's raised flat, the Main Plate with b1's brackets
-    and spacers and d2's spacer, the crank's axle, the Parapegma
-    Plates, the Metonic pointer, and the Exeligmos pointer,
+    and spacers and d2's spacer, the crank's axle, the wooden case and the Main Plate's battens,
+    the Parapegma Plates and their rivets, the Dial Plate's catches and their bearings, the Front
+    Cover's plate, the Back Cover and its catches, the Metonic pointer, and the Exeligmos pointer,
     whose hub survives);
   - **blue steel**: it is lost, but the evidence requires it (m3, n1 and n3, the Strap and the
-    Circular Plate, the arbors behind b1, the Saros and Games pointers, the Date and Moon pointers);
+    Circular Plate, the arbors behind b1, the Saros and Games pointers and the spiral pointers'
+    hubs, the calendar ring's peg, the Date and Moon pointers, the rails behind the Parapegma
+    Plates and the Front Cover's moulding);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's
     gearing and rings with their arbors and tubes, the Dragon Hand, the Callippic gearing, the
     lunar-day pointer, the crank's knob, the fixings added in step 8e).
@@ -44,8 +47,10 @@ Every drawn part is a `ScenePart`: its draw item, its name and its class (`Evide
 takes from its name's entry in Mechanism's `Connections` ([connections.md](connections.md)); a
 name missing there counts as hypothetical, and `ConnectionAuditTests` fails. The scene builds the
 full list of parts. `EvidenceView` then turns it into draw items: it drops the hypothetical ones
-if they are hidden, and with the tint on it swaps each metal material for its class's color. A
-dark pointer gets the class's dark shade, so it still shows against its plate.
+if they are hidden, and with the tint on it swaps each metal material, and the wood of parts
+that don't survive, for its class's color: the surviving case keeps its wood, the reconstructed
+rails turn blue steel. A dark pointer gets the class's dark shade, so it still shows against its
+plate.
 
 The classes are in Mechanism (`Evidence`), with a source for each, and the App holds none of its
 own:
@@ -83,8 +88,9 @@ The markings join the evidence view in step 27 (`docs/plan.md`).
   with the lunar ring and the Dragon Hand, no bronze part is hypothetical and no pale part
   survives, and the pale reconstructed parts number six per scene (m3, n1, n3, the Strap, the Circular Plate and the Date tube; the test counts them,
   it doesn't name them); hiding drops exactly the
-  hypothetical parts and nothing else; the tint gives each metal part its class's color and
-  leaves other materials alone; `--render` with either switch draws a different frame, and with
+  hypothetical parts and nothing else; the tint gives each metal part its class's color, keeps
+  the case's wood where it survives and turns the reconstructed Parapegma rails blue, and leaves
+  other materials alone; `--render` with either switch draws a different frame, and with
   both off the same frame.
 - `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands`: the `evidence` and
   `hypothetical` commands over the socket, and the refused forms.
@@ -105,7 +111,7 @@ The markings join the evidence view in step 27 (`docs/plan.md`).
 ## Known limits
 
 - A part that survives only in pieces is tinted whole: the back plate, the Dial Plate, the
-  Metonic and Exeligmos pointers. Showing exactly which pieces survive is the "fragments in place" idea
+  Parapegma Plates, the case, the covers, the Metonic and Exeligmos pointers. Showing exactly which pieces survive is the "fragments in place" idea
   ([ideas.md](../ideas.md)).
 - The engraved markings are not tinted, and the scales, names and glyphs on surviving plates are
   not split into surviving and reconstructed parts (step 27). The Callippic Scale is hidden with

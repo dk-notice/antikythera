@@ -100,6 +100,7 @@ committed; the tests never use the network.
   cycle starting at the epoch (205–187 BC), every lunar glyph has a NASA lunar eclipse, and every
   solar glyph a NASA solar eclipse, within a day of the dial's moment. The exception is the
   lunar glyph in cell 125, which has no eclipse within 20 days: F2014 found the same (below).
+- `EclipseRecordTests/theCanonCoversTheFirstSarosCycle`: NASA's file spans the whole first cycle.
 - `EclipseRecordTests/everyUmbralLunarEclipseOfTheFirstCycleHasAGlyph`: every partial or total
   lunar eclipse of that cycle falls in a cell with a lunar glyph.
 - `EclipseRecordTests/theSynchronizingEclipsesFallInTheirGlyphsCells`: at the two eclipses F2014

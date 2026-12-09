@@ -10,9 +10,10 @@ on the axle's end, all turning with the date. You turn it with a knob on the con
 
 ![The crank from the right side](crank.png)
 
-*The Side view at the epoch, 205 BC May 12, 13:21 UT (cropped): the knob with its grip, the axle,
-and behind it a1's back face, its teeth meeting b1 (seen edge-on to the right of it) at the
-disc's right edge. The front plate is on the left, the back plate on the right.*
+*The Side view at the epoch, 205 BC May 12, 13:21 UT, with the case hidden (cropped): the knob
+with its grip, the axle, and behind it a1's back face, its teeth meeting b1 (seen edge-on to the
+right of it) at the disc's right edge. The front plate is on the left, the back plate on the
+right. With the case shown, its right wall hides a1, and only the axle and knob show outside it.*
 
 ## How to use it
 
@@ -25,7 +26,7 @@ scripts/control.sh crank 1         # forward one turn: 78.6 days
 scripts/control.sh crank -0.25     # back a quarter turn; 1/4 works too
 scripts/control.sh view side
 .build/release/Antikythera --readout --date -204-08-11T20:51   # "crank turns since epoch: …"
-.build/release/Antikythera --render side.png --date -204-05-12T13:21 --view side
+.build/release/Antikythera --render side.png --date -204-05-12T13:21 --view side --plates back,front,circular,display,main
 ```
 
 `crank` answers as `date` does (`crank 1` at the epoch: `date -0204-07-30 04:12:07`). It takes a whole number, a decimal

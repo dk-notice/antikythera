@@ -244,7 +244,8 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
 ## Not checked
 
 - The stones' colors against real stones: chosen by eye.
-- Calibration dates other than the epoch: the code has only FM1's sky.
+- The ancient maker's calibration date and values: unknown. The code calibrates at the epoch to
+  JPL's sky, or, re-anchored, on the anchor date to ModernSky's places.
 
 ## Known limits
 

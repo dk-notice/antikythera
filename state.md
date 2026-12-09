@@ -174,7 +174,7 @@ Only what a step in any area must respect, one line each, with who decided and w
   keep `PartLabelTests` and `GearLabelTests/everyLabelIsOnItsGearAndClearOfOthers` passing.
 - The exploded view (`ExplodedView`) works out each part's depth from the parts drawn, never fixed
   depths. A new part turning about an axis across b1's needs an entry in
-  `ExplodedView.crosswiseAnchors` (`ExplodedViewTests/everyCrosswisePartHasAnAnchor`); a new
+  `ExplodedView.anchors` (`ExplodedViewTests/everyCrosswisePartHasAnAnchor`); a new
   shaft, tube or post no longer than it is wide needs its name's kind in `joiningKinds`, or it
   becomes a layer and holds layers together (nothing fails; look at a side view).
 - The cutaway (`Cutaway`, the renderer's `Cut`) draws each cut part's inside as its cut face, so

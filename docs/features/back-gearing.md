@@ -132,7 +132,8 @@ Exeligmos pointer a little clockwise of its blank sector's middle).
 - `MetonicCalendarTests`: 235 months with IV repeated in years 1, 3, 6, 9, 11, 14 and 17 only;
   every run of months surviving on the dial falls in its cells [J2020 Table 3]; the calendar
   closes after 235 months; the Games dial's years and festivals through four years; the Callippic
-  periods at 19, 57 and 76 years; the Exeligmos hours 0, 8, 16, 0 over four Saros.
+  periods at 19, 57 and 76 years; the Exeligmos hours 0, 8, 16, 0 over four Saros; the Games year changing at its tilted dividers,
+  30 and 31 days after the quarter (`gamesYearChangesAtTheTiltedDividers`).
 - `ReadoutTests`: the mean Sun and Saros lines at the epoch; every back dial read by name at the
   start of Metonic year 1; decimals cut rather than rounded (`cellsReadUpToButNotPastTheirEnd`).
 - Intercalary years planted as 1, 4, 6, … failed both month tests; planted as 1, 3, 5, 8, 11, 13,

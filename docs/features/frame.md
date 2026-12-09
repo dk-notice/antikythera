@@ -21,7 +21,7 @@ The back gears turn in front of the darker plate. The pale gears at the top are 
 ```
 .build/release/Antikythera --render frame.png --date -204-08-12T13:21 --view back --plates main   # the picture above
 .build/release/Antikythera --render side.png --view side --plates main,back --explode 1          # b1, the plate and the back gearing apart
-scripts/control.sh plates back,front,circular,display                                            # a running window: hide the Main Plate
+scripts/control.sh plates back,front,circular,display,case                                       # a running window: hide the Main Plate
 ```
 
 In the window: View → Plates → Main Plate. It is shown by default. Hiding it also hides the
@@ -71,8 +71,9 @@ arbors stay.
   bronze gears in front of it can be read from the back. The brackets and spacers are plain bronze.
   All are shown or hidden with the `main` plate setting (`Plate.main`).
 - **Depth overall**: b1's back face is now 21.6 mm from the back plate's front face (19.2 before).
-  From the front plates' face to the back plate's back is 61.3 mm, still inside the case's
-  "something more than 80 mm from front to back" [IAM2016 §1.1].
+  From the front plates' face to the back plate's back is 61.3 mm; the case, with room behind
+  for the Back Cover, is 68.7 mm deep, and about 92.7 mm with the Front Cover's moulding, against
+  the "something more than 80 mm from front to back" [IAM2016 §1.1].
 
 ## Files
 
@@ -102,7 +103,7 @@ arbors stay.
   each spacer and every 0.25 mm round each bracket stay more than 0.3 mm from every tip circle and
   shaft in that depth (m1, l2, c1, d1, b2 among them). `dSpacerClearsWhatTurnsBesideIt`: the same
   for d2's spacer, with e1 beside it.
-- `BackPlateShapeTests/plateIsTheRectangleLessTheSlot`: the back plate's area less its five holes.
+- `BackPlateShapeTests/plateIsTheRectangleLessTheSlot`: the back plate's area, less its spiral slot and its five holes.
 - `SavedSettingsTests/aPlateListKeptBeforeTheMainPlateShowsIt`; `LaunchOptionsTests`,
   `ControlChannelTests/platesCommandShowsAndHidesThePlates` with `main`;
   `ConnectionAuditTests`, `OneTrainTests/nothingInATrainFloats` with the Main Plate as a holder.

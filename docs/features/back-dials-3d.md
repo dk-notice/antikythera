@@ -17,7 +17,7 @@ to the inner end, by itself or, with the manual reset, when you reset it
 small dark letters in the Saros cells: thirteen days
 before Metonic year 1 begins, so the Metonic pointer's pin is near the end of the outermost turn,
 about to go back to the innermost; the Saros pointer at the upper right of its dial; the
-Callippic dial (upper left) pale, as hypothetical.*
+Callippic dial (upper left) pale, as hypothetical; the case's walls frame the plate.*
 
 ## How to use it
 
@@ -131,7 +131,8 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 - `BackPlateShapeTests`: the plate's area is the rectangle less the slot and the five dial arbors' holes (within 0.2% of the
   slot's area), and its mesh is closed, with the volume of its area times its thickness.
 - `ReferenceImageTests`: `back-quarter-year` and `front-quarter-year`; `back-quarter-year`
-  re-approved with the glyph marks and the Callippic dial's pale lines (owner, 2026-12-06).
+  re-approved with the glyph marks and the Callippic dial's pale lines (owner, 2026-12-06), and
+  again with the frame (step 22), the case (step 23a) and its deeper walls (step 23b) (owner, 2026-12-08).
 - `LaunchOptionsTests/allPlatesAreShownUnlessListed`;
   `ControlChannelTests/platesCommandShowsAndHidesThePlates` (all plates shown at first, hidden
   and shown again frame for frame).
