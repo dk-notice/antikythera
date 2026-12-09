@@ -95,9 +95,7 @@ public enum GearLabelShape {
         for (seenFromBack, label) in labels {
             let z = Float(seenFromBack ? back - proud + thickness / 2 : front + proud - thickness / 2)
             for outline in label.outlines {
-                var letter = Extrusion.mesh(of: outline, thickness: thickness)
-                letter.positions = letter.positions.map { $0 + SIMD3(0, 0, z) }
-                mesh.append(letter)
+                mesh.append(Extrusion.mesh(of: outline, thickness: thickness).moved(byZ: z))
             }
         }
         return mesh

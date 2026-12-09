@@ -48,9 +48,8 @@ public enum FrameShape {
 
     /// A box between two depths.
     static func slab(minX: Double, maxX: Double, minY: Double, maxY: Double, span: ClosedRange<Double>) -> Mesh {
-        var mesh = PlateShape.mesh(minX: minX, maxX: maxX, minY: minY, maxY: maxY, thickness: span.upperBound - span.lowerBound)
         let middle = Float((span.lowerBound + span.upperBound) / 2)
-        mesh.positions = mesh.positions.map { $0 + SIMD3(0, 0, middle) }
-        return mesh
+        return PlateShape.mesh(minX: minX, maxX: maxX, minY: minY, maxY: maxY, thickness: span.upperBound - span.lowerBound)
+            .moved(byZ: middle)
     }
 }

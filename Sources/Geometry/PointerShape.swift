@@ -19,8 +19,7 @@ public enum PointerShape {
     /// A small dial's pointer: a bar from `tail` behind its axis to its length, on a round hub.
     public static func smallMesh(size: BackDialLayout.PointerSize, tail: Double, hubRadius: Double) -> Mesh {
         var mesh = bar(from: -tail, to: size.length, width: size.width, thickness: size.thickness)
-        mesh.append(Extrusion.mesh(of: Outline(outer: Outline.circle(radius: hubRadius, maxStep: GearShape.maxArcStep * 4)),
-                                   thickness: size.thickness))
+        mesh.append(hubDisc(radius: hubRadius, thickness: size.thickness))
         return mesh
     }
 
@@ -29,8 +28,7 @@ public enum PointerShape {
     public static func frontMesh(_ pointer: FrontDialLayout.Pointer, hubRadius: Double? = nil) -> Mesh {
         var mesh = bar(from: pointer.from, to: pointer.to, width: pointer.width, thickness: pointer.thickness)
         if let hubRadius {
-            mesh.append(Extrusion.mesh(of: Outline(outer: Outline.circle(radius: hubRadius, maxStep: GearShape.maxArcStep * 4)),
-                                       thickness: pointer.thickness))
+            mesh.append(hubDisc(radius: hubRadius, thickness: pointer.thickness))
         }
         return mesh
     }
@@ -62,6 +60,11 @@ public enum PointerShape {
         mesh.append(ring(sphereRing, at: out, thickness: pointer.thickness))
         mesh.append(bar(from: out + wall, to: pointer.to, width: pointer.width, thickness: pointer.thickness))
         return mesh
+    }
+
+    /// A round hub at the center: a solid disc.
+    static func hubDisc(radius: Double, thickness: Double) -> Mesh {
+        Extrusion.mesh(of: Outline(outer: Outline.circle(radius: radius, maxStep: GearShape.maxArcStep * 4)), thickness: thickness)
     }
 
     /// A flat ring centered `out` along y.
@@ -98,12 +101,5 @@ public enum PointerShape {
         let w = width / 2, point = min(width, (to - from) / 4)
         let outer: [SIMD2<Double>] = [[-w, from], [w, from], [w, to - point], [0, to], [-w, to - point]]
         return Extrusion.mesh(of: Outline(outer: outer), thickness: thickness)
-    }
-}
-
-extension Mesh {
-    /// The same mesh moved along z.
-    func moved(byZ dz: Float) -> Mesh {
-        Mesh(positions: positions.map { $0 + SIMD3(0, 0, dz) }, normals: normals, indices: indices)
     }
 }
