@@ -68,7 +68,7 @@ options (the lunar-day pointer by default).
 - **A surviving gear's fragment** comes from `Evidence.fragment(ofGear:)`: 27 in Fragment A, o1
   in B, q1 in C, r1 in D [F2021 p.1; F2008-SI Fig. 13; F2006-SN Notes 3; F2021-SI Fig. S13].
 - **Mechanism's `Connections` holds the table.** One entry per name: its class, its drive and its
-  holder. A drive is one of: fixed; by hand (the crank handle, the Egyptian calendar ring); meshes with a
+  holder. A drive is one of: fixed; by hand (the crank knob, the Egyptian calendar ring); meshes with a
   gear; turns with a part it is fixed to; or a pin in its slot (k2, the followers, the superior
   planets' slot gears). As far as the data allows, the table is worked out, not typed in. Back
   gears come from `BackGearing`'s arbors and `BackLayout.meshes`. Front gears come from
@@ -76,10 +76,10 @@ options (the lunar-day pointer by default).
   shafts and tubes come from their layouts.
 - **Some entries depend on the options.** With the Dragon Hand fitted, Mercury's tube turns on the
   nodes' tube; without it, on the mean Sun's, and so does the lunar-day pointer's hub. Under
-  Carman & Di Cocco's phase gearing, nothing drawn turns the phase sphere's axle.
-- **The chains.** Follow the drives from a back pointer and you reach the crank handle: the
+  Carman & Di Cocco's phase gearing, nothing drawn turns the Moon phase sphere arbor.
+- **The chains.** Follow the drives from a back pointer and you reach the crank knob: the
   Saros pointer turns with its bracket, its arbor, arbor g, g1, which meshes with f2 … b2, which turns
-  with b1, which meshes with a1, which turns with the axle, which turns with the handle, turned
+  with b1, which meshes with a1, which turns with the axle, which turns with the knob, turned
   by hand. The front trains are epicyclic: b1 carries each gear round the fixed gear it meshes with,
   so a gear's motion comes from two places, its drive (the Mercury ring's chain ends at fixed gear
   51) and what carries it, which is its holders (Mercury 72 is held by Mercury's pipe, on Mercury's
@@ -116,7 +116,7 @@ printout test runs `--dragon-hand off`, and `--calendar-ring 354` for the unplan
 - `everyChainOfHoldersEndsAtAKnownGap`: holders never loop and end at a part held by nothing
   drawn, with its gap.
 - `hidingHypotheticalPartsLeavesOnlyMarkedPartsUnheld`: with the hypothetical parts hidden, every
-  part that loses its holder is one the printout marks, e4 and k2's axle among them.
+  part that loses its holder is one the printout marks, e4 and arbor k2 among them.
 - `spokeFixingsHoldWhatThe2021ModelSays`: Venus's arbor held by its bracket, on Spoke C's flat, on
   b1; Mercury's arbor turning with b1, 72 and 89 on the pipe, 89 turning with it; the spoke rivets
   on the central disk; no gap left for step 16. Mercury's arbor made to turn with its 72 failed it

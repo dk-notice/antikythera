@@ -51,9 +51,9 @@ struct CrankParts {
             ScenePart(DrawItem(mesh: axle, transform: Self.placement(out: (span.lowerBound + span.upperBound) / 2, at: moment),
                                material: .bronze), "crank axle"),
             ScenePart(DrawItem(mesh: knob, transform: Self.placement(out: knobMiddle, at: moment), material: .paleBronze),
-                      "crank handle"),
+                      "crank knob"),
             ScenePart(DrawItem(mesh: grip, transform: Self.placement(out: knobMiddle, along: gripOut, at: moment), material: .paleBronze),
-                      "crank handle"),
+                      "crank knob"),
         ]
     }
 }

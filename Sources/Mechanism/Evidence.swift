@@ -19,7 +19,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
     case reconstructed
     case hypothetical
 
-    /// The 30 surviving gears [F2021-SI Table S8], 27 of them in Fragment A [F2021-SI p.1–2].
+    /// The 30 surviving gears [F2021-SI Table S8], 27 of them in Fragment A [F2021 p.1].
     public static let survivingGears: Set<String> = [
         "a1", "b1", "b2", "b3", "c1", "c2", "d1", "d2", "e1", "e2", "e3", "e4", "e5", "e6", "f1",
         "f2", "g1", "g2", "h1", "h2", "i1", "k1", "k2", "l1", "l2", "m1", "m2", "o1", "q1", "r1",

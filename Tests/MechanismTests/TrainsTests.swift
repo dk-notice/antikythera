@@ -53,7 +53,7 @@ import Testing
         for options in Self.optionSets where output.isFitted(options) {
             let chain = try #require(Trains.chain(output, options: options))
             let names = chain.map(\.part)
-            #expect(names.first == "crank handle")
+            #expect(names.first == "crank knob")
             #expect(names.contains("b1"))
             #expect(Set(names).count == names.count, "a part listed twice")
             #expect(Set(names) == Trains.parts(output, options: options))
@@ -90,7 +90,7 @@ import Testing
     /// synodic month relative to the Moon pointer: b0, on the mean Sun's tube, against the pointer.
     @Test func crankAndPhaseSphereTurnAboutTheirOwnAxles() throws {
         let moon = try #require(Trains.chain(.moon))
-        let knob = try #require(moon.first { $0.part == "crank handle" })
+        let knob = try #require(moon.first { $0.part == "crank knob" })
         #expect(knob.turnsPerYear == Fraction(223, 48) && knob.relativeTo == "its own axle")
         let sphere = try #require(moon.first { $0.part == "Moon phase sphere" })
         #expect(sphere.turnsPerYear == Fraction(1) + BackGearing.e2.rate)

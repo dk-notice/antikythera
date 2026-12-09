@@ -408,7 +408,7 @@ between launches.
 
 The crank's gear a1 (48 teeth, surviving [F2021-SI Table S8]) and its axle drawn, turning with
 the date; a `crank` command. Agreed (owner, 2026-12-07): turned by a knob on the control bar
-rather than by grabbing the 3D part; a knob, not a crank handle, drawn on the axle's end; a Side
+rather than by grabbing the 3D part; a knob, not a crank knob, drawn on the axle's end; a Side
 view to watch it.
 
 #### 8d — Re-anchor
@@ -480,7 +480,7 @@ Decisions. Step 0's and the mechanics settled before building stay in `state.md`
   by whole teeth, the panel anchoring to the date shown (no date field of its own)
   ([re-anchor.md](features/re-anchor.md), Decisions).
 - Agreed with the step-8c proposal (owner, 2026-12-07): the crank turned by a knob on the
-  control bar; a knob, not a crank handle, on the axle (J2017: cranks unknown in Greco-Roman
+  control bar; a knob, not a crank knob, on the axle (J2017: cranks unknown in Greco-Roman
   machines); a Side view; one read-only screenshot of the bar
   ([crank.md](features/crank.md), Decisions).
 - Agreed with the step-8b proposal (owner, 2026-12-07): the Settings panel a side panel in the

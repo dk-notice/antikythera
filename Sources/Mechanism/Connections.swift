@@ -1,7 +1,7 @@
 import Foundation
 
 /// What drives each drawn part and what holds it (step 15, docs/features/connections.md): one
-/// entry per part the scene draws, by the part's name (a gear by its label, "arbor e", "mercury
+/// entry per part the scene draws, by the part's name (a gear by its label, "arbor e", "Mercury
 /// follower", "Moon pointer"). Every part the App draws carries one of these names, and takes its
 /// evidence class from here (`Evidence`).
 ///
@@ -181,8 +181,8 @@ public enum Connections {
         }
 
         // The crank: the knob turned by hand turns the axle and a1, which turns b1.
-        part("crank handle", .crankKnob, .byHand, "crank axle")
-        part("crank axle", .crankAxle, .turnsWith("crank handle"), nil, [Gap("the crank axle's bearing in the case", step: 23)])
+        part("crank knob", .crankKnob, .byHand, "crank axle")
+        part("crank axle", .crankAxle, .turnsWith("crank knob"), nil, [Gap("the crank axle's bearing in the case", step: 23)])
         gear("a1", .turnsWith("crank axle"), "crank axle")
 
         // On b1's front: what b1 carries round, and the fixed tube the trains start from.

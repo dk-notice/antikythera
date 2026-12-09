@@ -200,7 +200,7 @@ public enum Trains {
             // b1 is the measure: one turn a year. The crank turns 223/48 of a turn for each, about
             // its own axle, across b1's (`Crank`).
             if name == "b1" { return Rate(turns: Fraction(1), relativeTo: nil, isMean: false) }
-            if name == "crank handle" { return Rate(turns: Crank.turnsPerB1Turn, relativeTo: "its own axle", isMean: false) }
+            if name == "crank knob" { return Rate(turns: Crank.turnsPerB1Turn, relativeTo: "its own axle", isMean: false) }
             guard let entry = table[name], let drive = entry.drive else { return nil }
             switch drive {
             case .fixed: return Rate(turns: Fraction(0), relativeTo: nil, isMean: false)

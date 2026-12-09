@@ -87,12 +87,12 @@ import Renderer
             for start in entries.values {
                 guard let last = end(from: start) else { continue }
                 switch last.drive {
-                case .byHand: #expect(["crank handle", "Egyptian calendar ring"].contains(last.part), "\(start.part) ends at \(last.part), by hand")
+                case .byHand: #expect(["crank knob", "Egyptian calendar ring"].contains(last.part), "\(start.part) ends at \(last.part), by hand")
                 case nil: #expect(!last.gaps.isEmpty, "\(start.part)'s chain stops at \(last.part) without a gap")
                 default: break
                 }
             }
-            #expect(end(from: entries["b1"]!)?.part == "crank handle")
+            #expect(end(from: entries["b1"]!)?.part == "crank knob")
         }
     }
 

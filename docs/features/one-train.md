@@ -24,7 +24,7 @@ Mars (hypothetical): its train from the crank (docs/features/one-train.md)
 Turns a year: for one turn of b1 (365¼ days), positive clockwise seen from the front.
 
 Part                   Teeth  Driven by                       Held by               Turns a year      Days a turn
-crank handle                  by hand                         crank axle            223/48 (4.6458)   78.62        about its own axle
+crank knob                    by hand                         crank axle            223/48 (4.6458)   78.62        about its own axle
 …
 b1                     223    meshes with a1                  arbor b               1                 365.25
 long pillar                   turns with b1                   b1                    1                 365.25

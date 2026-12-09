@@ -112,7 +112,7 @@ import Renderer
         let chain = try #require(Trains.chain(.moon))
         let rows = text.split(separator: "\n", omittingEmptySubsequences: false).dropFirst(4)
         #expect(rows.count == chain.count)
-        #expect(rows.first?.hasPrefix("crank handle") == true)
+        #expect(rows.first?.hasPrefix("crank knob") == true)
         for (row, link) in zip(rows, chain) { #expect(row.hasPrefix(link.part + " ")) }
         #expect(text.contains("254/19 (13.3684)"))
         #expect(text.contains("relative to the Moon pointer, on average"))

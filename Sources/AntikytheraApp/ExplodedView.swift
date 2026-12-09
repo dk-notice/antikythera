@@ -62,7 +62,7 @@ struct ExplodedView: Equatable {
     /// What each crosswise part sits on, and so moves with: the crank meshes with b1's rim, and
     /// the phase device rides on the Moon pointer. A new crosswise part needs an entry
     /// (`ExplodedViewTests/everyCrosswisePartHasAnAnchor`).
-    static let crosswiseAnchors = ["a1": "b1", "crank axle": "b1", "crank handle": "b1",
+    static let crosswiseAnchors = ["a1": "b1", "crank axle": "b1", "crank knob": "b1",
                                    "q1": "Moon pointer", "Moon phase sphere arbor": "Moon pointer", "Moon phase sphere": "Moon pointer"]
 
     /// How a part takes part in the explosion, with its span of depth (world z, millimeters).

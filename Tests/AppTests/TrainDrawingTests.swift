@@ -25,7 +25,10 @@ import Mechanism
             #expect(count("train-gear") == circles.count, "\(output)")
             #expect(count("train-label") == circles.count, "\(output)")
             for circle in circles {
-                #expect(svg.contains(">\(circle.label) · \(circle.teeth)</text>"), "\(output): \(circle.label)")
+                // The teeth once: "b1 · 223", but "Mercury 72", whose name holds them.
+                let text = circle.label.hasSuffix(" \(circle.teeth)") ? circle.label : "\(circle.label) · \(circle.teeth)"
+                #expect(svg.contains(">\(text)</text>"), "\(output): \(circle.label)")
+                #expect(!svg.contains(">\(circle.label) · \(circle.label.split(separator: " ").last!)</text>"), "\(output): \(circle.label)")
             }
             #expect(count("train-row") == chain.count + 1, "\(output): a row per part and the heading")
         }
