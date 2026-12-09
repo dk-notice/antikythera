@@ -76,14 +76,19 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   2026-12-06; **Planned: step 31**).
 - **Used patina** (**Planned: step 30**)**:** slight darkening in recesses and wear on edges, as a working instrument would
   have; a material setting on the plain bronze.
-- **The Greek inscriptions:** the Parapegma, the covers' texts (**Planned: steps 25c–26**; the
-  glyphs, months, the dials' words and the Back Plate Inscription are drawn). Modern readings of the inscriptions (mostly IAM2016) are used as facts
+- **The Greek inscriptions:** the Parapegma and the Front Cover's text (**Planned: step 26**; the
+  glyphs, months, the dials' words and the Back Plate and Back Cover Inscriptions are drawn). Modern readings of the inscriptions (mostly IAM2016) are used as facts
   with credit, like the numbers; their figures are never copied (owner, 2026-12-06).
 - **IJ2019's reading of the Back Plate Inscription** (owner, 2026-12-09: IAM2016's kept): Iversen
   & Jones's newer edition [IJ2019] adds a line (its 20, a barred Δ) and reads a barred Ω before
   the symbol in its line 31, and no Ψ in its line 38. The barred Ω is a glyph with only a lunar
   prediction in F2014's Eclipse Year Model, which the dial draws; IJ2019 revises the glyph scheme
   to match. Worth offering only with that revised scheme, as an alternative reconstruction.
+- **Reading a cover on its own** (step 25c): the Back Cover Inscription faces the back plate, so
+  from the front the gearing hides part of it, and from the back it can't be seen
+  ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat drawing of a cover's
+  inscribed face (`--layout --face back-cover`, as the back face's), or the cover shown on its
+  own taken off and turned round, would let it be read whole.
 - **A whole-face Front Cover** (owner, 2026-12-08: parked, to look at again with step 26): the
   Front Cover over the whole front, the Parapegma Plates too, as an alternative to the 2021
   model's dial-only cover (step 23b, [case.md](features/case.md)). The evidence doesn't settle

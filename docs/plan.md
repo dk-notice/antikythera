@@ -62,6 +62,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 24 | Batch-end checks and v0.4: the case's bottom wall and the Back Cover's bottom catches at the plates' real bottom edge (they had been the top ones mirrored, 14.5 mm too high; `CaseShapeTests`), the Circular Plate's label round its rim again with the case drawn, the plate lists in the app's messages, the docs read against the code; `v0.4` |
 | 25a | The back dials' inscriptions ([back-dials-3d.md](features/back-dials-3d.md)): every Metonic cell's month split over lines as the dial splits it, the year numbers, the skipped day of each 29-day month inside the innermost turn (IAM2016's scheme, `MetonicCalendar.skippedDayByRadius`), the Games dial's years and festivals with their tops in, the Exeligmos hours; `metonic day:` in the readout; a line too wide for its cell squeezed to fit; the strip the two spirals share at their junction split between them as IAM2016 Fig. 4.1 draws it; the Callippic dial made 10.5 mm to clear the numerals |
 | 25b | The Back Plate Inscription ([back-plate-inscription.md](features/back-plate-inscription.md)): IAM2016's surviving letters, each in its place along its line at the measured 2.1 mm, lines 3.0 mm apart, beside where the spirals meet and in the lower right corner, following the dials' curve; the index rows checked against the solar glyphs the dial draws; plan split into 25b and 25c, IJ2019's edition parked (owner, 2026-12-09) |
+| 25c | The Back Cover Inscription ([back-cover-inscription.md](features/back-cover-inscription.md)): IAM2016's surviving letters of Parts I and II on the cover's inside face, read from the front, at the measured 2.2 mm and 3.5/3.7 mm; 2 mm from the cover's edge, Part II's Fragment A lines centered on the Exeligmos dial and Part I straight on above (owner, 2026-12-09) |
 
 ## Batch-end checks
 
@@ -841,8 +842,7 @@ proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 2
     Saros spiral, each surviving line in its place from IAM2016's readings. Split from the Back
     Cover Inscription, and IAM2016's edition kept over IJ2019's (owner, 2026-12-09): IJ2019 reads
     a barred Ω in an index row, a lunar-only glyph in F2014's scheme that the dial draws.
-  - **25c — The Back Cover Inscription:** its two parts' surviving lines on the Back Cover, from
-    IAM2016 ch. 5 (the text F2021-SI Table S1 reproduces).
+  - **25c — The Back Cover Inscription:** done (2026-12-09) ([back-cover-inscription.md](features/back-cover-inscription.md)).
 - **26 — Front inscriptions:** the Parapegma with the zodiac's index letters; the Age of the Moon
   scale and the Earth's dome; the planet rings' synodic marks and index letters; the Front Cover
   Inscription.

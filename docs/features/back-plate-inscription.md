@@ -71,6 +71,8 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
 ## Files
 
 - `Sources/Mechanism/BackPlateInscription.swift`: the text, the sizes, where each line goes
+- `Sources/Mechanism/InscriptionLetter.swift`: reading a typed line into letters' places, shared
+  with the Back Cover Inscription ([back-cover-inscription.md](back-cover-inscription.md))
 - `Sources/AntikytheraApp/MechanismScene.swift`: the engraved letters on the back plate
 - `Sources/AntikytheraApp/LayoutDrawing.swift`: the letters in the `--layout` drawing
 - `Sources/Mechanism/Connections.swift`: the part's entry
