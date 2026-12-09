@@ -86,25 +86,16 @@ extension BackDialLayout {
     /// index letter at the bottom [F2014 p.5]. The index letter's first alphabet
     /// is plain and its second barred [F2014-SI p.5]; the papers write the two alphabets "Α1" and
     /// "Α2" instead. The glyph is centered in the cell's strip of scale, between the slot and the
-    /// next turn, on the line through the middle of the cell. The letters' tops face outward:
+    /// next turn (or its half of the strip shared with the Metonic dial), on the line through the
+    /// middle of the cell (`cellLettering`). The letters' tops face outward:
     /// the Saros pointer turns clockwise, and the dials' inscriptions are written so their reading
     /// direction is forward in time [IAM2016 p.174].
     public static func glyphMark(_ glyph: EclipseGlyphs.Glyph) -> [Lettering] {
-        let spiral = saros
-        let degrees = (Double(glyph.cell) - 0.5) * 360 / spiral.cellsPerTurn
-        let inner = spiral.scaleInnerRadius(degreesPastStart: degrees)
-        let middle = (inner + spiral.scaleOuterRadius(degreesPastStart: degrees)) / 2
-        let up = (spiral.start + degrees).truncatingRemainder(dividingBy: 360)
         // "Α2" → Α with a bar; "Α1" → Α; "2", "3", "4" (after Ω2) as they are.
         let index = glyph.index
         let letter = index.count == 2 ? String(index.prefix(1)) : index
         let lines = [glyph.isLunar ? ("Σ", false) : nil, glyph.isSolar ? ("Η", false) : nil,
                      (letter, index.hasSuffix("2") && index.count == 2)].compactMap { $0 }
-        let top = middle + Double(lines.count - 1) / 2 * glyphLineSpacing
-        return lines.enumerated().map { k, line in
-            Lettering(text: line.0, barred: line.1,
-                      center: spiral.point(radius: top - Double(k) * glyphLineSpacing, degreesPastStart: degrees),
-                      upDegrees: up, height: glyphLetterHeight)
-        }
+        return cellLettering(lines, in: saros, cell: glyph.cell, height: glyphLetterHeight, spacing: glyphLineSpacing)
     }
 }

@@ -41,6 +41,11 @@ extension BackDialLayout {
         (["ΑΠΕΛ", "ΛΑΙΟΣ"], ["ΑΠΕΛ", "ΛΑΙΟΣ"]),
     ]  // [IAM2016 §4.4 i]
 
+    /// Shorter forms the dial also uses, by month number, for a cell whose strip is shared with the
+    /// Saros dial beside the junction (`isInOwnScale`): Λανοτρό|πιος, read in cell 226
+    /// [IAM2016 §4.4 i].
+    public static let shortMonthLines = [3: ["ΛΑΝΟΤΡΟ", "ΠΙΟΣ"]]  // [IAM2016 §4.4 i, cell 226]
+
     /// The sign for "year" before a year number, an L-shaped mark (the edition's "(ἔτος)", which
     /// its apparatus describes as L) [IAM2016 §4.4 i].
     public static let yearSign = "L"  // [IAM2016 §4.4 i, apparatus to cell 1]
@@ -58,7 +63,7 @@ extension BackDialLayout {
     // MARK: The Metonic dial
 
     /// The lines in Metonic cell `cell` (1 ... 235), outermost first: the year sign and number in
-    /// the first month of each year, then the month's name. Placed as the glyphs are on the Saros
+    /// the first month of each year, then the month's name (its shortest form in a shared strip). Placed as the glyphs are on the Saros
     /// dial: centered in the cell's strip, on the line through its middle, tops facing out; each
     /// line kept between the cell's dividers.
     public static func monthLettering(cell: Int) -> [Lettering] {
@@ -66,22 +71,42 @@ extension BackDialLayout {
         let forms = monthLines[month.number - 1]
         let turn = (cell - 1) / 47 + 1
         let year = month.number == 1 && !month.isRepeat ? [yearSign + greekNumeral(month.year)] : []
-        return cellLettering(year + (turn <= 3 ? forms.narrow : forms.wide), in: metonic, cell: cell,
+        // A cell beside the junction keeps only part of its strip: it takes its month's shortest form.
+        let degrees = (Double(cell) - 0.5) * 360 / metonic.cellsPerTurn
+        let isShared = ownScaleOuterRadius(of: metonic, degreesPastStart: degrees) < metonic.scaleOuterRadius(degreesPastStart: degrees)
+        let name = isShared ? ([forms.narrow, forms.wide] + [shortMonthLines[month.number]].compactMap { $0 }).min { $0.count < $1.count }!
+            : turn <= 3 ? forms.narrow : forms.wide
+        return cellLettering((year + name).map { ($0, false) }, in: metonic, cell: cell,
                              height: monthLetterHeight, spacing: monthLineSpacing)
     }
 
-    /// Lines centered in a spiral's cell (as `glyphMark`), each no wider than the cell between its
-    /// dividers at the line's foot, less a margin each side.
-    static func cellLettering(_ texts: [String], in spiral: Spiral, cell: Int, height: Double, spacing: Double) -> [Lettering] {
+    /// Lines centered in a spiral's cell, top to bottom, on the line through the cell's middle,
+    /// tops facing out, each no wider than the cell between its dividers at the line's foot, less
+    /// a margin each side. The cell runs from its slot to its scale's outer edge, or, beside the
+    /// junction of the two spirals, to where its half of the shared strip ends
+    /// (`ownScaleOuterRadius`); where that leaves less room than the lines need, with
+    /// `letterMargin` at each end, the letters and their spacing shrink together to fit.
+    static func cellLettering(_ lines: [(text: String, barred: Bool)], in spiral: Spiral, cell: Int,
+                              height: Double, spacing: Double) -> [Lettering] {
         let degrees = (Double(cell) - 0.5) * 360 / spiral.cellsPerTurn
-        let middle = (spiral.scaleInnerRadius(degreesPastStart: degrees) + spiral.scaleOuterRadius(degreesPastStart: degrees)) / 2
+        let inner = spiral.scaleInnerRadius(degreesPastStart: degrees)
+        // What the shared strip takes is measured across the cell's middle half, where the letters spread.
+        let quarter = 90 / spiral.cellsPerTurn
+        let lost = [-quarter, 0, quarter].map {
+            spiral.scaleOuterRadius(degreesPastStart: degrees + $0) - ownScaleOuterRadius(of: spiral, degreesPastStart: degrees + $0)
+        }.max()!
+        let outer = spiral.scaleOuterRadius(degreesPastStart: degrees) - lost
+        let needed = height + Double(lines.count - 1) * spacing
+        // 0.1 mm more at each end when shrinking: round letters stand a little past the capitals.
+        let fit = min(1, (outer - inner - 2 * (letterMargin + 0.1)) / needed)  // chosen (step 25a)
+        let middle = (inner + outer) / 2
         let up = (spiral.start + degrees).truncatingRemainder(dividingBy: 360)
-        let top = middle + Double(texts.count - 1) / 2 * spacing
-        return texts.enumerated().map { k, text in
-            let radius = top - Double(k) * spacing
-            return Lettering(text: text, barred: false, center: spiral.point(radius: radius, degreesPastStart: degrees),
-                             upDegrees: up, height: height,
-                             maxWidth: chord(radius: radius - height / 2, degrees: 360 / spiral.cellsPerTurn) - 2 * letterMargin)
+        let top = middle + Double(lines.count - 1) / 2 * spacing * fit
+        return lines.enumerated().map { k, line in
+            let radius = top - Double(k) * spacing * fit
+            return Lettering(text: line.text, barred: line.barred, center: spiral.point(radius: radius, degreesPastStart: degrees),
+                             upDegrees: up, height: height * fit,
+                             maxWidth: chord(radius: radius - height * fit / 2, degrees: 360 / spiral.cellsPerTurn) - 2 * letterMargin)
         }
     }
 

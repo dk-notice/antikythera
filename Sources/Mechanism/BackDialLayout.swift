@@ -120,15 +120,15 @@ public enum BackDialLayout {
     /// The engraved radial line at each cell's start and at the last cell's end, across the scale
     /// from the slot's edge to the scale's outer edge. They point at the pointer's axis, though
     /// half the slot is drawn from the other center [ASCE2014 §4]. Where the two spirals' scales
-    /// overlap, near the plate's middle [IAM2016 p.140], a line stops short of the other slot by
-    /// `engravingClearance`.
-    /// A line the other slot would leave no room for is left out.
+    /// would overlap, near the plate's middle [IAM2016 p.140], the strip between the two slots is
+    /// shared: a line stops where its spiral's half ends (`isInOwnScale`).
+    /// A line the other spiral would leave no room for is left out.
     public static func cellDividers(of spiral: Spiral) -> [(cell: Int, inner: PlanePoint, outer: PlanePoint)] {
         (0...spiral.cells).compactMap { cell in
             let degrees = Double(cell) * 360 / spiral.cellsPerTurn
             let inner = spiral.scaleInnerRadius(degreesPastStart: degrees)
             var outer = spiral.scaleOuterRadius(degreesPastStart: degrees)
-            while outer > inner, crowdsOtherSlot(spiral.point(radius: outer, degreesPastStart: degrees), besides: spiral) {
+            while outer > inner, !isInOwnScale(spiral.point(radius: outer, degreesPastStart: degrees), of: spiral) {
                 outer -= 0.05
             }
             guard outer > inner else { return nil }
@@ -138,13 +138,13 @@ public enum BackDialLayout {
     }
 
     /// The scale's outer edge round the last turn, as runs of points 2° apart, broken where it
-    /// would come within `engravingClearance` of the other spiral's slot.
+    /// would leave its spiral's half of a shared strip (`isInOwnScale`).
     public static func scaleOuterEdge(of spiral: Spiral) -> [[PlanePoint]] {
         var runs: [[PlanePoint]] = [[]]
         let last = 360 * Double(spiral.turns - 1)
         for degrees in stride(from: last, through: last + 360, by: 2) {
             let p = spiral.point(radius: spiral.scaleOuterRadius(degreesPastStart: degrees), degreesPastStart: degrees)
-            if crowdsOtherSlot(p, besides: spiral) {
+            if !isInOwnScale(p, of: spiral) {
                 if !runs[runs.count - 1].isEmpty { runs.append([]) }
             } else {
                 runs[runs.count - 1].append(p)
@@ -153,14 +153,30 @@ public enum BackDialLayout {
         return runs.filter { $0.count > 1 }
     }
 
-    /// How far an engraved line keeps from a slot's edge that isn't its own.
+    /// How far an engraved line or letter keeps from a slot's edge, and, in a shared strip, how
+    /// far apart the two spirals' engraving keeps.
     public static let engravingClearance = 0.3  // chosen: not published (step 5b)
 
-    /// Whether a point of `spiral`'s engraving comes within `engravingClearance` of the other
-    /// spiral's slot.
-    static func crowdsOtherSlot(_ p: PlanePoint, besides spiral: Spiral) -> Bool {
+    /// Whether `p` may carry `spiral`'s engraving: nearer its own slot than the other spiral's, by
+    /// `engravingClearance`. Near the plate's middle the two outermost slots meet, and the strip
+    /// between them is shared: the cells beside the junction take the half next to their own slot,
+    /// each spiral's lines stopping short of the middle, as IAM2016's reconstruction draws it
+    /// (Metonic 233–235 against Saros 168–171, Saros 221–223 against Metonic 189–190) [IAM2016
+    /// Fig. 4.1]. Elsewhere the other slot is far, and the whole scale is the spiral's own.
+    public static func isInOwnScale(_ p: PlanePoint, of spiral: Spiral) -> Bool {
         let other = spiral == metonic ? saros : metonic
-        return other.distanceToSlotLine(p) < slotWidth / 2 + engravingClearance
+        return spiral.distanceToSlotLine(p) + engravingClearance <= other.distanceToSlotLine(p)
+    }
+
+    /// How far out a cell's own scale reaches along the line through its middle: its scale's outer
+    /// edge, or, in a shared strip, where its half ends.
+    public static func ownScaleOuterRadius(of spiral: Spiral, degreesPastStart degrees: Double) -> Double {
+        let inner = spiral.scaleInnerRadius(degreesPastStart: degrees)
+        var outer = spiral.scaleOuterRadius(degreesPastStart: degrees)
+        while outer > inner, !isInOwnScale(spiral.point(radius: outer, degreesPastStart: degrees), of: spiral) {
+            outer -= 0.02
+        }
+        return outer
     }
 
     /// The Metonic spiral: 235 months in 5 turns [F2006; F2008]. It starts straight down, where the

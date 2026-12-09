@@ -82,9 +82,49 @@ import Testing
                 #expect(radius > metonic.slotPoint(degreesPastStart: degrees).distance(to: metonic.center), "cell \(cell)")
                 #expect(metonic.distanceToSlotLine(p) >= clearance, "cell \(cell): \(metonic.distanceToSlotLine(p)) mm from the slot's line")
                 #expect(BackDialLayout.saros.distanceToSlotLine(p) >= clearance, "cell \(cell): near the Saros slot")
-                #expect(radius < metonic.scaleOuterRadius(degreesPastStart: degrees), "cell \(cell): past the scale")
+                #expect(radius < BackDialLayout.ownScaleOuterRadius(of: metonic, degreesPastStart: degrees), "cell \(cell): past its part of the scale")
+                #expect(BackDialLayout.isInOwnScale(p, of: metonic), "cell \(cell): in the Saros dial's half")
             }
         }
+    }
+
+    /// Where the two outermost slots meet, the strip between them is split between the dials, as
+    /// IAM2016's reconstruction draws it: exactly Metonic cells 189, 190, 234 and 235 and Saros
+    /// cells 168 to 170 and 221 to 223 lose part of their strip [IAM2016 Fig. 4.1]. No line of
+    /// either scale, no glyph and no month reaches into the other dial's half, and the split
+    /// cells' letters stay at least 0.85 mm tall (cell 189's are about 0.9).
+    @Test func theSharedStripIsSplitBetweenTheDials() {
+        let saros = BackDialLayout.saros
+        func splitCells(_ spiral: BackDialLayout.Spiral) -> [Int] {
+            (1...spiral.cells).filter { cell in
+                let degrees = (Double(cell) - 0.5) * 360 / spiral.cellsPerTurn
+                return BackDialLayout.ownScaleOuterRadius(of: spiral, degreesPastStart: degrees)
+                    < spiral.scaleOuterRadius(degreesPastStart: degrees) - 0.01
+            }
+        }
+        #expect(splitCells(metonic) == [189, 190, 234, 235])
+        #expect(splitCells(saros) == [168, 169, 170, 221, 222, 223])
+        for spiral in [metonic, saros] {
+            var lines = BackDialLayout.cellDividers(of: spiral).map { [$0.inner, $0.outer] } + BackDialLayout.scaleOuterEdge(of: spiral)
+            if spiral == metonic { lines += BackDialLayout.skippedDayDividers().map { [$0.inner, $0.outer] } }
+            for line in lines {
+                for (a, b) in zip(line, line.dropFirst()) {
+                    for t in stride(from: 0.0, through: 1.0, by: 0.1) {
+                        let p = PlanePoint(x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t)
+                        #expect(BackDialLayout.isInOwnScale(p, of: spiral), "\(spiral.name) line at \(p)")
+                    }
+                }
+            }
+        }
+        for glyph in EclipseGlyphs.all {
+            for p in points(BackDialLayout.glyphMark(glyph)) {
+                #expect(BackDialLayout.isInOwnScale(p, of: saros), "glyph in cell \(glyph.cell)")
+            }
+        }
+        for cell in [189, 190, 234, 235] {
+            #expect(BackDialLayout.monthLettering(cell: cell).allSatisfy { $0.height >= 0.85 }, "cell \(cell)")
+        }
+        #expect(BackDialLayout.monthLettering(cell: 189).map(\.text) == ["ΛΑΝΟΤΡΟ", "ΠΙΟΣ"])
     }
 
     /// The skipped days stand in their partial cells: the numeral the table gives, between the
