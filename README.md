@@ -60,8 +60,8 @@ versions
   and the alternatives sit in their own section of the Settings panel: the 354-day lunar calendar ring instead of
   the 365-day one, Carman & Di Cocco's Moon phase gearing, the planets' calibration, and the dials
   running on from 205 BC (drifting as the real machine would) or re-anchored to the sky on a date
-  you pick. The 2021 model's own choices come first: the Dragon Hand, and the spiral pointers and
-  calendar ring set by hand as on the original.
+  you pick. The 2021 model's own settings come first: the Dragon Hand (fitted by default), and whether
+  the spiral pointers and the calendar ring are reset automatically or by hand, as on the original.
 - **Checked against the real sky:** the Sun, Moon and planets against NASA JPL's ephemeris, and
   the eclipse glyphs against NASA's eclipse canon, each wrong by exactly the mechanism's known
   errors ([testing](docs/testing.md)).

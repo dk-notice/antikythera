@@ -34,8 +34,8 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
 
 - **`Moment`** is a Julian day (UT) as a `Fraction`: a numerator and denominator in 128-bit
   integers, always in lowest terms. Nothing in Mechanism rounds a moment except a crank's shift,
-  to under 5 microseconds ([crank.md](crank.md)), and re-anchoring's time shifts, to the nearest
-  second (`Reanchor`), so b1's angle is as exact 2,600 years from the
+  to under 5 microseconds ([crank.md](crank.md)), and re-anchoring's time shifts: the months', the
+  Moon's and the nodes' to the nearest second, the anomaly's to whole teeth of k1 (`Reanchor`), so b1's angle is as exact 2,600 years from the
   epoch as one day after it.
 - **`CalendarDate`** converts with Meeus's method [M1998 ch.7], worked in whole numbers: his
   constants 365.25 and 30.6001 become 1461/4 and 306001/10000, and his "integer part" is a floor

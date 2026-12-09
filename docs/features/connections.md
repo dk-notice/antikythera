@@ -79,8 +79,8 @@ options (the lunar-day pointer by default).
   gears come from `BackGearing`'s arbors and `BackLayout.meshes`. Front gears come from
   `FrontGearing.meshes`, `FrontGearLayout.arbor(of:)` and each superior planet's train. Arbors,
   shafts and tubes come from their layouts.
-- **Some entries depend on the options.** With the Dragon Hand fitted, Mercury's tube turns on the
-  nodes' tube; without it, on the mean Sun's, as the lunar-day pointer does. Under
+- **Some entries depend on the options.** With the Dragon Hand fitted, Mercury's tube and the
+  lunar-day pointer's hub turn on the nodes' tube; without it, on the mean Sun's. Under
   Carman & Di Cocco's phase gearing, nothing drawn turns the Moon phase sphere arbor.
 - **The chains.** Follow the drives from a back pointer and you reach the crank knob: the
   Saros pointer turns with its bracket, its arbor, arbor g, g1, which meshes with f2 … b2, which turns

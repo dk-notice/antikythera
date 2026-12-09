@@ -59,7 +59,7 @@ little is cut.
   it. Without a cut nothing changes: the usual pipeline, back faces culled.
 - **Hatching** is laid out on the cut plane itself, where the ray from the camera crossed it, in
   millimeters along the axis and across it: lines 0.8 mm apart, smoothed over a pixel, and faded
-  out where they would be closer than about three pixels (fading from 3.3 pixels apart, gone at 2.5). Each item drawn takes its own angle
+  out where they would be as they close in: full strength down to 5 pixels apart, gone at about 3.3. Each item drawn takes its own angle
   (spread by the golden ratio) and one of two fills, by its place in the scene's list
   (`Cut.pattern(ofItem:)`).
 - **Exact colors:** the cut colors are written as the light that the exposure and the tone
