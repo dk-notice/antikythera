@@ -29,8 +29,8 @@ Keeping it short without losing anything:
   labels) are done, and panning (shift-drag or right-drag, an unnumbered step the owner asked
   for) with them. What exists: the plan's table of finished steps and the feature pages
   ([docs/features/README.md](docs/features/README.md)).
-- Next: step 20c, labels on plates and brackets, only if the owner wants it after seeing the gear
-  labels (`docs/plan.md`); otherwise step 21, the batch-end checks and v0.3. `v1.0` ends batch 5; the batches' order
+- Next: step 20c, labels on plates and brackets, wanted after seeing the gear labels (owner,
+  2026-12-08; `docs/plan.md`); then step 21, the batch-end checks and v0.3. `v1.0` ends batch 5; the batches' order
   and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
 
 ## Decisions that steer future work
