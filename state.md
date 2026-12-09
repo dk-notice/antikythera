@@ -22,7 +22,7 @@ Keeping it short without losing anything:
 ## Now
 
 - Batch 4 (v0.4), "Frame and case" (steps 21b–24), done with step 24's batch-end checks (their
-  findings: `docs/plan.md`, "Batch-end checks"); `v0.4` tagged after the merge, its release a draft until the owner publishes it. What exists: the
+  findings: `docs/plan.md`, "Batch-end checks"); tagged `v0.4` and published as a GitHub release (2026-12-09). What exists: the
   plan's table of finished steps and the feature pages
   ([docs/features/README.md](docs/features/README.md)).
 - Open from the checks, in `docs/bugs.md`: how the case comes apart in the exploded view (a

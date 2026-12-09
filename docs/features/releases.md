@@ -101,7 +101,9 @@ Once per Mac, it needs:
   the license (one-off, step 13).
 - `publish-release.sh` made the `v0.2` draft, which was looked at and published on GitHub on
   2026-12-08 (step 14), and the same for `v0.3` (step 21: the zip's app run for `--version`,
-  `--readout` and `--render`, Gatekeeper's "Notarized Developer ID" and the staple checked); its
+  `--readout` and `--render`, Gatekeeper's "Notarized Developer ID" and the staple checked), and
+  `v0.4` on 2026-12-09 (step 24, checked the same way; the notary login had to be saved again on
+  this Mac first, from the App Store Connect API key); its
   refusals were run in step 13: with the tag not on GitHub, and with a
   `.commit` file naming another commit, each stopped before `gh` with its message.
 
