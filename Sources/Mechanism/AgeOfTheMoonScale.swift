@@ -6,7 +6,7 @@
 /// The ring turns with the true Sun pointer, so the Moon pointer stands on day 0 at new moon,
 /// when the two pointers meet, and goes round the ring once in a synodic month. A day is the
 /// mechanism's own month's share of the turn: 19 years of 365¼ days over 235 months
-/// (`LunarRing.monthDays`, 29.5306 days), 12.19°. The days run clockwise from the pointer, as the
+/// (`LunarRing.monthDays`, 29.5309 days), 12.19°. The days run clockwise from the pointer, as the
 /// Moon moves on the dial; their numbers 1 to 29 stand between the strokes, as on [F2021 Fig. 7],
 /// so the Moon pointer in the cell numbered n is on the nth day of the month. The last cell, after
 /// day 29's stroke, is half a day wide and has no number. All in the Sun pointer's frame (the

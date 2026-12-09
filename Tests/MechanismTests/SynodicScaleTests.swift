@@ -63,7 +63,7 @@ import Testing
     /// The evening events' marks stand anticlockwise of the stone (the Sun behind a planet east of
     /// it), the morning events' clockwise; the conjunctions at the stone and the opposition at the
     /// opposition stone. Mercury and Venus stand at most their greatest elongation from the Sun:
-    /// arcsin of their distance, 22.9° and 46.1° [F2021-SI Table S9] with the calibration's turn of
+    /// arcsin of their distance, 23.0° and 46.0° [F2021-SI Table S9] with the calibration's turn of
     /// the ring added; their stations nearer the stone.
     @Test func marksStandWhereTheGeometryPutsThem() {
         for mark in SynodicScale.marks {

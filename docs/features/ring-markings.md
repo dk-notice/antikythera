@@ -54,9 +54,9 @@ dome with it, and shows the phase gearing the dome covers.
 **The Age of the Moon scale** (`AgeOfTheMoonScale`). The true Sun's ring turns with the Sun
 pointer, so the Moon pointer stands over its start at new moon and goes round once in a synodic
 month. A day is the mechanism's own month over the turn, 19 years of 365¼ days over 235 months
-(29.5306 days), so 12.19°. The days run clockwise from the pointer, as the Moon moves on the dial.
-The 30 strokes are 1.8 mm long at the ring's inner edge; the numbers stand between them, each the
-day it begins (Α the first); the last cell, after day 29, is half a day wide and has no number.
+(29.5309 days), so 12.19°. The days run clockwise from the pointer, as the Moon moves on the dial.
+The 30 strokes are 1.8 mm long at the ring's inner edge; the numbers stand between them, each cell
+numbered with its day (Α the first day after new moon); the last cell, after day 29, is half a day wide and has no number.
 The eclipse-limit triangles keep the ring's outer edge.
 
 **The synodic marks** (`SynodicScale`). Each planet's ring points along the sum of two turning
@@ -118,7 +118,7 @@ fits under the Front Cover.
     where the Sun stands farthest from the stone; at each, the Sun within 0.15° of its mark, and
     every mark reached. With the default calibration, the exact one and a re-anchored one.
   - `marksStandWhereTheGeometryPutsThem`: evening marks anticlockwise, morning clockwise; the
-    greatest elongations at arcsin r; the stations nearer the stone.
+    greatest elongations at arcsin r; Mercury's and Venus's stations nearer the stone than their greatest elongations.
   - `lettersFollowTheIndexLetterScheme`: Α to Ω in order, each planet's lines in its section of the
     inscription (after Φωσφόρος on line 4 and Φαέθων on line 24), and the 15 lines whose surviving
     words name their event (στηριγμός or στάσις, σύνοδος, ἀπόστημα) are exactly those Fig. 8 gives
