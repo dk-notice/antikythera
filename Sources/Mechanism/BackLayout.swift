@@ -61,7 +61,7 @@ public enum BackLayout {
     public static let meshes: [(driver: String, driven: String)] = [
         ("b2", "c1"), ("c2", "d1"), ("d2", "e2"), ("b3", "e1"),          // the Moon's input and return
         ("b2", "l1"), ("l2", "m1"), ("m2", "n1"),                        // Metonic
-        ("n3", "o1"), ("n2", "p1"), ("p2", "callippic"),                 // Olympiad, Callippic
+        ("n3", "o1"), ("n2", "p1"), ("p2", "Callippic 60"),                 // Olympiad, Callippic
         ("m3", "e3"), ("e4", "f1"), ("f2", "g1"),                        // Saros
         ("g2", "h1"), ("h2", "i1"),                                      // Exeligmos
     ]  // [F2021-SI Table S8; F2008-SI Fig. 14]
@@ -76,7 +76,7 @@ public enum BackLayout {
         "c2": 2, "d1": 2, "l2": 2, "m1": 2,
         "b3": 3, "e1": 3, "m2": 3, "n1": 3,
         "d2": 4, "e2": 4, "n2": 4, "p1": 4,
-        "e3": 5, "m3": 5, "p2": 5, "callippic": 5,
+        "e3": 5, "m3": 5, "p2": 5, "Callippic 60": 5,
         "e4": 6, "e5": 6, "f1": 6,
         "e6": 7, "f2": 7, "g1": 7, "n3": 7, "o1": 7,
         "g2": 8, "h1": 8,
@@ -138,7 +138,7 @@ public enum BackLayout {
 
     /// The axis a gear turns about: its label's letter, or the Callippic gear's own axis.
     public static func axisName(of gear: String) -> String {
-        gear == "callippic" ? "callippic" : String(gear.prefix(1))
+        gear == "Callippic 60" ? "callippic" : String(gear.prefix(1))
     }
 
     /// How far apart the axes of two meshing gears stand.
@@ -196,7 +196,7 @@ public enum BackLayout {
     static let h = meeting("h", g, centerDistance("g2", "h1"), i, centerDistance("h2", "i1"), left: true)
     /// p meets n2 ~ p1 and p2 ~ callippic: the point above the line n–callippic, away from m3,
     /// which shares p2's layer.
-    static let p = meeting("p", n, centerDistance("n2", "p1"), callippic, centerDistance("p2", "callippic"), left: true)
+    static let p = meeting("p", n, centerDistance("n2", "p1"), callippic, centerDistance("p2", "Callippic 60"), left: true)
 
     /// Every axis behind b1, in the order they're built.
     public static let axes: [Axis] = [

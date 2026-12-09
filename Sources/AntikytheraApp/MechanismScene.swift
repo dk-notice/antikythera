@@ -83,7 +83,7 @@ final class MechanismScene {
         // is mounted on; k2's runs back from its middle to the back of its bracket
         // (`LunarTable.bracketSpan`).
         let axleRadius = 0.5  // chosen: not published (step 4b)
-        tableParts = try [("moon pin", depth("k1"), LunarTable.k2BackFace, LunarTable.pinRadius),
+        tableParts = try [("k1 pin", depth("k1"), LunarTable.k2BackFace, LunarTable.pinRadius),
                           ("k1", BackLayout.middle(of: "e3"), depth("k1"), axleRadius),
                           ("k2", depth("k2"), LunarTable.bracketSpan.lowerBound, axleRadius)].map { on, front, back, radius in
             (on, try renderer.upload(ShaftShape.mesh(radius: radius, length: front - back)), Float((front + back) / 2))
@@ -122,7 +122,7 @@ final class MechanismScene {
         let parapegmaPlates = try [FrontLayout.upperParapegmaPlate, FrontLayout.lowerParapegmaPlate].map { rect in
             (Part(mesh: try renderer.upload(PlateShape.mesh(minX: rect.minX, maxX: rect.maxX, minY: rect.minY,
                                                             maxY: rect.maxY, thickness: FrontLayout.plateThickness)),
-                  offset: SIMD3(0, 0, frontZ)), Material.bronze, "parapegma plate")
+                  offset: SIMD3(0, 0, frontZ)), Material.bronze, "Parapegma plate")
         }
         frontDial = try FrontDial(renderer: renderer)
         frontGears = try FrontGearTrains(renderer: renderer)
@@ -132,7 +132,7 @@ final class MechanismScene {
         let glyphMarks = Part(mesh: try renderer.upload(LetteringShape.mesh(EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark),
                                                                             depth: BackDialPointers.engravingDepth)),
                               offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
-        plates = [.back: [(backPlate, .bronze, "back plate"),
+        plates = [.back: [(backPlate, .bronze, "Back Plate"),
                           (try scales(hypothetical: false), .engraving, "back dial scales"),
                           (try scales(hypothetical: true), .paleBronze, "Callippic scale"),
                           (glyphMarks, .engraving, "eclipse glyphs")],
@@ -193,10 +193,10 @@ final class MechanismScene {
                                    gear.label))
         }
         for part in tableParts {
-            let pin = part.on == "moon pin"
+            let pin = part.on == "k1 pin"
             let center = pin ? LunarTable.pin(at: moment, options: options) : LunarTable.center(of: part.on, at: moment)
             items.append(ScenePart(DrawItem(mesh: part.mesh, transform: Self.placed(SIMD3(Float(center.x), Float(center.y), part.z), turnedBy: 0),
-                                            material: .bronze), pin ? part.on : "\(part.on) axle"))
+                                            material: .bronze), pin ? part.on : "arbor \(part.on)"))
         }
         let e = BackLayout.axis("e").position
         items.append(ScenePart(DrawItem(mesh: k2Bracket, transform: Self.placed(SIMD3(Float(e.x), Float(e.y), k2BracketZ),

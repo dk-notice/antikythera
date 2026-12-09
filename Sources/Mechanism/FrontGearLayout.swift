@@ -33,10 +33,10 @@ public enum FrontGearLayout {
     static let mercuryPinGear = FrontLayout.strapPoint(along: Planet.Train.of(.mercury).baseDistance, across: 0)
     static let venusPinGear = FrontLayout.strapPoint(along: -Planet.Train.of(.venus).baseDistance, across: 0)
     /// The idlers, each where it meshes both neighbors, nearer the center [F2021-SI Fig. S21].
-    static let mercuryIdler = towardsCenter("mercury 40", mercuryArbor, distance("mercury 89", "mercury 40"),
-                                            mercuryPinGear, distance("mercury 40", "mercury 20"))
-    static let venusIdler = towardsCenter("venus 26", venusArbor, distance("venus 34", "venus 26"),
-                                          venusPinGear, distance("venus 26", "r1"))
+    static let mercuryIdler = towardsCenter("Mercury 40", mercuryArbor, distance("Mercury 89", "Mercury 40"),
+                                            mercuryPinGear, distance("Mercury 40", "Mercury 20"))
+    static let venusIdler = towardsCenter("Venus 26", venusArbor, distance("Venus 34", "Venus 26"),
+                                          venusPinGear, distance("Venus 26", "r1"))
     /// b1's measured flat on spoke `index` (`GearSpec.b1.flats`).
     public static func flat(onSpoke index: Int) -> GearSpec.SpokeFlat {
         GearSpec.b1.flats.first { $0.spoke == index }!
@@ -62,14 +62,14 @@ public enum FrontGearLayout {
     /// Each gear's axis on b1 unturned.
     public static func center(of gear: String) -> PlanePoint {
         switch gear {
-        case "51", "nodes 49", "nodes 48", "b0": center
-        case "mercury 72", "mercury 89": mercuryArbor
-        case "mercury 40": mercuryIdler
-        case "mercury 20": mercuryPinGear
-        case "venus 44", "venus 34": venusArbor
-        case "venus 26": venusIdler
+        case "fixed gear 51", "fixed gear 49", "Nodes output gear 48", "b0": center
+        case "Mercury 72", "Mercury 89": mercuryArbor
+        case "Mercury 40": mercuryIdler
+        case "Mercury 20": mercuryPinGear
+        case "Venus 44", "Venus 34": venusArbor
+        case "Venus 26": venusIdler
         case "r1": venusPinGear
-        case "nodes 62", "nodes 64": nodesArbor
+        case "Nodes 62", "Nodes 64": nodesArbor
         default:
             if let p = CircularPlateLayout.center(of: gear) { p } else { preconditionFailure("FrontGearLayout: no axis for \(gear)") }
         }
@@ -109,11 +109,11 @@ public enum FrontGearLayout {
     /// Each gear's layer.
     public static func layer(of gear: String) -> Layer {
         switch gear {
-        case "51", "mercury 72", "venus 44": .fixedGears
-        case "nodes 49", "nodes 62": .nodesInput
-        case "nodes 64", "nodes 48": .nodesOutput
-        case "mercury 89", "mercury 40", "mercury 20": .mercuryGears
-        case "venus 34", "venus 26", "r1": .venusGears
+        case "fixed gear 51", "Mercury 72", "Venus 44": .fixedGears
+        case "fixed gear 49", "Nodes 62": .nodesInput
+        case "Nodes 64", "Nodes output gear 48": .nodesOutput
+        case "Mercury 89", "Mercury 40", "Mercury 20": .mercuryGears
+        case "Venus 34", "Venus 26", "r1": .venusGears
         default: preconditionFailure("FrontGearLayout: no layer for \(gear)")
         }
     }
@@ -166,26 +166,26 @@ public enum FrontGearLayout {
     /// peened flush with b1's back (chosen), it carries the pipe 72 + 89 turn on [F2021-SI §6.2.8].
     /// Venus's long arbor reaches up into its bracket's arm (`venusBracket`).
     public static let arbors: [Arbor] = [
-        Arbor(name: "mercury", position: mercuryArbor, span: -b1Front...top(.mercuryGears)),
-        Arbor(name: "nodes", position: nodesArbor, span: b1Front...top(.nodesOutput)),
-        Arbor(name: "venus", position: venusArbor, span: b1Front...top(.dPlate)),
-        Arbor(name: "mercury 40", position: mercuryIdler, span: bottom(.mercuryGears)...strapBack),
-        Arbor(name: "mercury 20", position: mercuryPinGear, span: bottom(.mercuryDisk)...strapBack),
-        Arbor(name: "venus 26", position: venusIdler, span: bottom(.venusGears)...top(.dPlate)),
+        Arbor(name: "Mercury", position: mercuryArbor, span: -b1Front...top(.mercuryGears)),
+        Arbor(name: "Nodes", position: nodesArbor, span: b1Front...top(.nodesOutput)),
+        Arbor(name: "Venus", position: venusArbor, span: b1Front...top(.dPlate)),
+        Arbor(name: "Mercury 40", position: mercuryIdler, span: bottom(.mercuryGears)...strapBack),
+        Arbor(name: "Mercury 20", position: mercuryPinGear, span: bottom(.mercuryDisk)...strapBack),
+        Arbor(name: "Venus 26", position: venusIdler, span: bottom(.venusGears)...top(.dPlate)),
         Arbor(name: "r1", position: venusPinGear, span: bottom(.venusDisk)...top(.dPlate)),
     ]
 
     /// Mercury's pipe: from the bottom of 72 to the top of 89, on Mercury's arbor.
-    public static let mercuryPipe = Arbor(name: "mercury pipe", position: mercuryArbor,
+    public static let mercuryPipe = Arbor(name: "Mercury pipe", position: mercuryArbor,
                                           span: bottom(.fixedGears)...top(.mercuryGears))
 
     /// The arbor a gear turns on or with.
     public static func arbor(of gear: String) -> String? {
         switch gear {
-        case "mercury 72", "mercury 89": "mercury"
-        case "nodes 62", "nodes 64": "nodes"
-        case "venus 44", "venus 34": "venus"
-        case "mercury 40", "mercury 20", "venus 26", "r1": gear
+        case "Mercury 72", "Mercury 89": "Mercury"
+        case "Nodes 62", "Nodes 64": "Nodes"
+        case "Venus 44", "Venus 34": "Venus"
+        case "Mercury 40", "Mercury 20", "Venus 26", "r1": gear
         default: nil
         }
     }

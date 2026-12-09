@@ -20,7 +20,7 @@ public struct GearSpec: Sendable, Equatable {
     }
 
     /// The 2021 label [F2021-SI Table S8]: a letter for the arbor, a number for the place on it.
-    /// The hypothetical Callippic output gear is "callippic", never "q1" (docs/research.md,
+    /// The hypothetical Callippic output gear is "Callippic 60", never "q1" (docs/research.md,
     /// "Pitfalls for the code").
     public let label: String
     public let teeth: Int
@@ -151,7 +151,7 @@ public struct GearSpec: Sendable, Equatable {
         .hypothetical("n3", 57, pitch: 24.4 - 12.5 - BackLayout.meshAllowance),                   // chosen to close [F2008-SI p.22] (step 3a)
         .hypothetical("p1", 60, pitch: 60 * 0.5 / 2),                                              // chosen: module 0.5 (step 3a)
         .hypothetical("p2", 12, pitch: 12 * 0.5 / 2),                                              // chosen: module 0.5 (step 3a)
-        .hypothetical("callippic", 60, pitch: 60 * 0.5 / 2),                                       // chosen: module 0.5 (step 3a)
+        .hypothetical("Callippic 60", 60, pitch: 60 * 0.5 / 2),                                       // chosen: module 0.5 (step 3a)
     ]
 
     /// The back gear with this label, if there is one.

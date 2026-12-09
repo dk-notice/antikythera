@@ -87,12 +87,12 @@ import Renderer
             for start in entries.values {
                 guard let last = end(from: start) else { continue }
                 switch last.drive {
-                case .byHand: #expect(["crank knob", "calendar ring"].contains(last.part), "\(start.part) ends at \(last.part), by hand")
+                case .byHand: #expect(["crank handle", "Egyptian calendar ring"].contains(last.part), "\(start.part) ends at \(last.part), by hand")
                 case nil: #expect(!last.gaps.isEmpty, "\(start.part)'s chain stops at \(last.part) without a gap")
                 default: break
                 }
             }
-            #expect(end(from: entries["b1"]!)?.part == "crank knob")
+            #expect(end(from: entries["b1"]!)?.part == "crank handle")
         }
     }
 
@@ -128,7 +128,7 @@ import Renderer
                 unheld.insert(entry.part)
             }
         }
-        #expect(unheld.isSuperset(of: ["e4", "k2 axle"]))
+        #expect(unheld.isSuperset(of: ["e4", "arbor k2"]))
     }
 
     /// The fixings on b1's spokes as the 2021 model has them [F2021-SI §5.4, §6.2.8]: Venus's
@@ -141,12 +141,12 @@ import Renderer
             while let p = next { chain.append(p); next = table[p]?.heldBy }
             return chain
         }
-        #expect(holders("venus arbor") == ["venus bracket", "Spoke C flat", "b1"] + holders("b1"))
-        #expect(table["mercury arbor"]?.drive == .turnsWith("b1"))
-        #expect(table["mercury pipe"]?.heldBy == "mercury arbor")
-        #expect(table["mercury 72"]?.heldBy == "mercury pipe" && table["mercury 89"]?.heldBy == "mercury pipe")
-        #expect(table["mercury 89"]?.drive == .turnsWith("mercury pipe"))
-        #expect(table["mercury pipe"]?.drive == .turnsWith("mercury 72"))
+        #expect(holders("Venus arbor") == ["Venus bracket", "raised flat area", "b1"] + holders("b1"))
+        #expect(table["Mercury arbor"]?.drive == .turnsWith("b1"))
+        #expect(table["Mercury pipe"]?.heldBy == "Mercury arbor")
+        #expect(table["Mercury 72"]?.heldBy == "Mercury pipe" && table["Mercury 89"]?.heldBy == "Mercury pipe")
+        #expect(table["Mercury 89"]?.drive == .turnsWith("Mercury pipe"))
+        #expect(table["Mercury pipe"]?.drive == .turnsWith("Mercury 72"))
         #expect(holders("spoke rivet").prefix(2) == ["central disk", "b1"])
         #expect(Connections.all().allSatisfy { $0.gaps.allSatisfy { $0.step != 16 } })
     }
@@ -161,12 +161,12 @@ import Renderer
         #expect(!options.dragonHand)
         let drawn = ConnectionAudit.drawn(by: scene, options: options)
         let lines = ConnectionAudit.text(options: options, drawn: drawn).split(separator: "\n").map(String.init)
-        // Columns are padded with at least two spaces, so "52" doesn't match "52 arbor"'s row.
+        // Columns are padded with at least two spaces, so "gear 52" doesn't match "52 arbor"'s row.
         for name in drawn { #expect(lines.contains { $0.hasPrefix(name + "  ") }, "no line for \(name)") }
         #expect(!lines.contains { $0.hasPrefix("Dragon Hand  ") }, "the Dragon Hand isn't drawn with --dragon-hand off")
         #expect(lines.contains { $0.hasPrefix("Not drawn with these options:") && $0.contains("Dragon Hand") })
         #expect(lines.contains { $0.hasPrefix("e4  ") && $0.hasSuffix("held only by a hypothetical part") })
-        #expect(lines.contains { $0.hasPrefix("  step 22:") && $0.contains("shaft b") })
+        #expect(lines.contains { $0.hasPrefix("  step 22:") && $0.contains("arbor b") })
         #expect(lines.contains { $0.hasPrefix("  step 23:") && $0.contains("crank axle") })
         #expect(!lines.contains { $0.hasPrefix("  step 16:") }, "step 16's gaps are filled")
         // A gap the owner decided to leave comes last, unplanned: the lunar-day pointer's train.

@@ -48,29 +48,29 @@ public enum FrontGearing {
 
     /// The fixed gear both planets' trains start from, module 0.53 so 44 reaches Spoke C's bearing
     /// [F2021-SI p.36].
-    static let fixed51 = GearSpec.hypothetical("51", 51, pitch: 51 * 0.53 / 2)  // [F2021-SI p.36]
+    static let fixed51 = GearSpec.hypothetical("fixed gear 51", 51, pitch: 51 * 0.53 / 2)  // [F2021-SI p.36]
     /// 72's pitch radius closes 51 ~ 72 at Spoke A's flat, 31.6 mm out [F2021-SI p.37]. The paper
     /// leaves 0.1 mm between the pitch circles; with the two modules unequal (0.53 and about 0.5)
     /// and teeth a module deep, the teeth then cross (`FrontGearMeshTests`), so the 0.25 mm
     /// allowance of every other mesh is used: module 0.495 rather than about 0.500.
-    static let mercury72 = GearSpec.hypothetical("mercury 72", 72, pitch: 31.6 - 51 * 0.53 / 2 - BackLayout.meshAllowance)  // [F2021-SI p.37]; allowance chosen (step 7c)
+    static let mercury72 = GearSpec.hypothetical("Mercury 72", 72, pitch: 31.6 - 51 * 0.53 / 2 - BackLayout.meshAllowance)  // [F2021-SI p.37]; allowance chosen (step 7c)
     /// The rest of Mercury's train: module 0.5, the "standard module" [F2021-SI p.37] (chosen).
-    static let mercury89 = GearSpec.hypothetical("mercury 89", 89, pitch: 89 * 0.5 / 2)  // chosen: module 0.5 (step 7c)
-    static let mercury40 = GearSpec.hypothetical("mercury 40", 40, pitch: 40 * 0.5 / 2)  // chosen: module 0.5 (step 7c)
-    static let mercury20 = GearSpec.hypothetical("mercury 20", 20, pitch: 20 * 0.5 / 2)  // chosen: module 0.5 (step 7c)
+    static let mercury89 = GearSpec.hypothetical("Mercury 89", 89, pitch: 89 * 0.5 / 2)  // chosen: module 0.5 (step 7c)
+    static let mercury40 = GearSpec.hypothetical("Mercury 40", 40, pitch: 40 * 0.5 / 2)  // chosen: module 0.5 (step 7c)
+    static let mercury20 = GearSpec.hypothetical("Mercury 20", 20, pitch: 20 * 0.5 / 2)  // chosen: module 0.5 (step 7c)
     /// 44 at module 0.54 reaches Spoke C's bearing from 51 [F2021-SI p.36]; 34 and 26 take r1's
     /// module, 0.521 [F2021-SI p.36].
-    static let venus44 = GearSpec.hypothetical("venus 44", 44, pitch: 44 * 0.54 / 2)    // [F2021-SI p.36]
-    static let venus34 = GearSpec.hypothetical("venus 34", 34, pitch: 34 * 0.521 / 2)   // [F2021-SI p.36]
-    static let venus26 = GearSpec.hypothetical("venus 26", 26, pitch: 26 * 0.521 / 2)   // [F2021-SI p.36]
+    static let venus44 = GearSpec.hypothetical("Venus 44", 44, pitch: 44 * 0.54 / 2)    // [F2021-SI p.36]
+    static let venus34 = GearSpec.hypothetical("Venus 34", 34, pitch: 34 * 0.521 / 2)   // [F2021-SI p.36]
+    static let venus26 = GearSpec.hypothetical("Venus 26", 26, pitch: 26 * 0.521 / 2)   // [F2021-SI p.36]
     /// Fragment D's 63, Venus's pin gear [F2021-SI Table S8, §5.4].
     static let r1 = GearSpec.measured("r1", 63, tip: 16.9, root: 15.9, pitch: 16.4, thickness: 1.6, module: 0.521)  // [F2021-SI Table S8]
     /// The nodes' train, its modules adjusted so 62 + 64 turn in Spoke B's bearing at 27.0 mm and
     /// 48 comes back to the center [F2021-SI p.25].
-    static let nodes49 = GearSpec.hypothetical("nodes 49", 49, pitch: 49 * 0.482 / 2)  // [F2021-SI p.25]
-    static let nodes62 = GearSpec.hypothetical("nodes 62", 62, pitch: 62 * 0.482 / 2)  // [F2021-SI p.25]
-    static let nodes64 = GearSpec.hypothetical("nodes 64", 64, pitch: 64 * 0.478 / 2)  // [F2021-SI p.25]
-    static let nodes48 = GearSpec.hypothetical("nodes 48", 48, pitch: 48 * 0.478 / 2)  // [F2021-SI p.25]
+    static let nodes49 = GearSpec.hypothetical("fixed gear 49", 49, pitch: 49 * 0.482 / 2)  // [F2021-SI p.25]
+    static let nodes62 = GearSpec.hypothetical("Nodes 62", 62, pitch: 62 * 0.482 / 2)  // [F2021-SI p.25]
+    static let nodes64 = GearSpec.hypothetical("Nodes 64", 64, pitch: 64 * 0.478 / 2)  // [F2021-SI p.25]
+    static let nodes48 = GearSpec.hypothetical("Nodes output gear 48", 48, pitch: 48 * 0.478 / 2)  // [F2021-SI p.25]
     /// b0, on the mean Sun's tube, the input to the phase device: 20 teeth to match the crown gear
     /// q1 it turns [F2021-SI §6.2.6]. Its size is chosen to fit under the Moon pointer.
     static let b0 = GearSpec.hypothetical("b0", 20, pitch: bevelPitch)  // [F2021-SI §6.2.6]; size chosen (step 7c)
@@ -84,13 +84,13 @@ public enum FrontGearing {
     /// to the sub-plate; the 52, shared by the true Sun and Saturn; the true Sun's 56. No module is
     /// published: all three measure about 0.5 on F2021 Fig. 6a (tip radii 14.2, 12.8 and about
     /// 14 mm on a 130 mm plate), the "standard module" [F2021-SI p.37].
-    static let fixed56 = GearSpec.hypothetical("fixed 56", 56, pitch: 56 * 0.5 / 2)          // measured on [F2021 Fig. 6a] (step 7d)
-    static let shared52 = GearSpec.hypothetical("52", 52, pitch: 52 * 0.5 / 2)               // measured on [F2021 Fig. 6a] (step 7d)
-    static let trueSun56 = GearSpec.hypothetical("true sun 56", 56, pitch: 56 * 0.5 / 2)     // measured on [F2021 Fig. 6a] (step 7d)
+    static let fixed56 = GearSpec.hypothetical("fixed gear 56", 56, pitch: 56 * 0.5 / 2)          // measured on [F2021 Fig. 6a] (step 7d)
+    static let shared52 = GearSpec.hypothetical("gear 52", 52, pitch: 52 * 0.5 / 2)               // measured on [F2021 Fig. 6a] (step 7d)
+    static let trueSun56 = GearSpec.hypothetical("true Sun 56", 56, pitch: 56 * 0.5 / 2)     // measured on [F2021 Fig. 6a] (step 7d)
 
     /// The 64 that Mars and Jupiter share, in front of the plate [F2021 Fig. 6a]: module 0.5 as
     /// measured there for the other three (its tip radius about 16.5 mm on the figure).
-    static let shared64 = GearSpec.hypothetical("64", 64, pitch: 64 * 0.5 / 2)  // measured on [F2021 Fig. 6a] (step 7e)
+    static let shared64 = GearSpec.hypothetical("gear 64", 64, pitch: 64 * 0.5 / 2)  // measured on [F2021 Fig. 6a] (step 7e)
 
     /// Each superior planet's train behind the plate [F2021-SI Fig. S23]: the third gear on the
     /// 64's or the 52's arbor, the idler 40, the pin gear, then the slot gear and the equal output
@@ -108,7 +108,7 @@ public enum FrontGearing {
     ]  // chosen: not published (step 7e)
 
     /// The gears of a superior planet's train, labelled by planet and teeth, the output gear as
-    /// "output": "mars 38", "mars 40", "mars 71", "mars 80", "mars output 80".
+    /// "output": "Mars 38", "Mars 40", "Mars 71", "Mars 80", "Mars output gear 80".
     public struct SuperiorTrain: Sendable, Equatable {
         public let planet: Planet.Name
         public let third: String, idler: String, pinGear: String, slotGear: String, output: String
@@ -118,9 +118,9 @@ public enum FrontGearing {
 
     public static func superiorTrain(_ planet: Planet.Name) -> SuperiorTrain {
         let t = Planet.Train.of(planet).teeth, out = Planet.Train.of(planet).outputTeeth[0]
-        let name = planet.rawValue
+        let name = planet.title
         return SuperiorTrain(planet: planet, third: "\(name) \(t[2])", idler: "\(name) \(t[3])", pinGear: "\(name) \(t[4])",
-                             slotGear: "\(name) \(out)", output: "\(name) output \(out)", second: "\(t[1])")
+                             slotGear: "\(name) \(out)", output: "\(name) output gear \(out)", second: "gear \(t[1])")
     }
 
     public static let superiorPlanets: [Planet.Name] = [.mars, .jupiter, .saturn]
@@ -180,7 +180,7 @@ public enum FrontGearing {
     ] + superiorPlanets.flatMap(superiorGears)
 
     /// The gears that stand still: each fixed gear at the center.
-    public static let fixedGears = ["51", "nodes 49", "fixed 56"]
+    public static let fixedGears = ["fixed gear 51", "fixed gear 49", "fixed gear 56"]
 
     /// The gear with this label.
     public static func gear(_ label: String) -> Gear {
@@ -190,10 +190,10 @@ public enum FrontGearing {
 
     /// Two gears that mesh, the first driving the second (the fixed gears drive, relative to b1).
     public static let meshes: [(driver: String, driven: String)] = [
-        ("51", "mercury 72"), ("mercury 89", "mercury 40"), ("mercury 40", "mercury 20"),
-        ("51", "venus 44"), ("venus 34", "venus 26"), ("venus 26", "r1"),
-        ("nodes 49", "nodes 62"), ("nodes 64", "nodes 48"),
-        ("fixed 56", "52"), ("52", "true sun 56"), ("fixed 56", "64"),
+        ("fixed gear 51", "Mercury 72"), ("Mercury 89", "Mercury 40"), ("Mercury 40", "Mercury 20"),
+        ("fixed gear 51", "Venus 44"), ("Venus 34", "Venus 26"), ("Venus 26", "r1"),
+        ("fixed gear 49", "Nodes 62"), ("Nodes 64", "Nodes output gear 48"),
+        ("fixed gear 56", "gear 52"), ("gear 52", "true Sun 56"), ("fixed gear 56", "gear 64"),
     ] + superiorPlanets.flatMap { planet in
         let t = superiorTrain(planet)
         return [(t.third, t.idler), (t.idler, t.pinGear), (t.slotGear, t.output)]
@@ -202,7 +202,7 @@ public enum FrontGearing {
     /// Each inferior planet's pin gear, whose pin its follower tracks.
     public static func pinGear(_ planet: Planet.Name) -> String? {
         switch planet {
-        case .mercury: "mercury 20"
+        case .mercury: "Mercury 20"
         case .venus: "r1"
         case .mars, .jupiter, .saturn: nil
         }

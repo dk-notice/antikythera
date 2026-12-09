@@ -23,10 +23,10 @@ enum FrontLayoutDrawing {
         let width = maxX - minX + 2 * border, height = maxY - minY + 2 * border + 14
         var body: [String] = []
 
-        for (plate, name) in [(FrontLayout.upperParapegmaPlate, "upper parapegma plate"), (FrontLayout.dialPlate, "dial plate"),
+        for (plate, name) in [(FrontLayout.upperParapegmaPlate, "upper parapegma plate"), (FrontLayout.dialPlate, "Dial Plate"),
                               (FrontLayout.lowerParapegmaPlate, "lower parapegma plate")] {
             body.append(##"<rect x="\##(f(plate.minX))" y="\##(f(-plate.maxY))" width="\##(f(plate.maxX - plate.minX))" height="\##(f(plate.maxY - plate.minY))" fill="#f4ecd8" stroke="\##(ink)" stroke-width="0.4"/>"##)
-            if name != "dial plate" {
+            if name != "Dial Plate" {
                 body.append(text(name, at: PlanePoint(x: plate.minX + 3, y: (plate.minY + plate.maxY) / 2), size: 3, color: ink))
             }
         }

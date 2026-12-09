@@ -147,7 +147,7 @@ public struct SpokeLayout: Sendable, Equatable {
         }
         // The Circular Plate's fixed 56 has a hole through its center big enough for all the
         // nested output tubes [F2021-SI p.50]: a solid ring round the Date tube (step 7d).
-        if gear.label == "fixed 56" {
+        if gear.label == "fixed gear 56" {
             return SpokeLayout(rimInnerRadius: CircularPlateLayout.boreRadius, spokeWidth: 0, hubRadius: 0,
                                bearingDiameter: 0, count: 0)  // [F2021-SI p.50]; bore chosen (step 7d)
         }

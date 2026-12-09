@@ -2,7 +2,7 @@
 /// turns per turn of b1, clockwise seen from the front positive [F2021-SI §4.1.2].
 public struct Arbor: Sendable, Equatable {
     /// Named after its first gear, in the 2021 labels [F2021-SI Table S8]; the Callippic output
-    /// arbor is "callippic", never "q1", which names a real surviving gear (docs/research.md,
+    /// arbor is "callippic" and its gear "Callippic 60", never "q1", which names a real surviving gear (docs/research.md,
     /// "Pitfalls for the code").
     public let name: String
     /// The gears on it, labelled; a hypothetical gear (no physical evidence) ends in "*".
@@ -55,7 +55,7 @@ public enum BackGearing {
     public static let p = Arbor(name: "p", gears: ["p1*", "p2*"], rate: n.rate * mesh(15, 60))
     /// The Callippic pointer's arbor: p2 12* ~ a 60-tooth gear*, one turn in 76 years. Wholly
     /// hypothetical: no trace of the dial's gearing survives [F2021-SI p.2].
-    public static let callippic = Arbor(name: "callippic", gears: ["callippic*"], rate: p.rate * mesh(12, 60))
+    public static let callippic = Arbor(name: "callippic", gears: ["Callippic 60*"], rate: p.rate * mesh(12, 60))
 
     // The Saros train: m3 27* ~ e3 223; e4 188 ~ f1 53; f2 30 ~ g1 54 [F2021-SI Table S8; F2008-SI Fig. 14].
     /// The e3/e4 table, which carries the lunar pin-and-slot: its turning moves the Moon's line

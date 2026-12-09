@@ -21,12 +21,20 @@ import Testing
         }
     }
 
+    /// 27 surviving gears in Fragment A and one each in B, C and D [F2021 p.1]; a lost gear in none.
+    @Test func eachSurvivingGearIsInItsFragment() {
+        let fragments = Evidence.survivingGears.map { Evidence.fragment(ofGear: $0) }
+        #expect(fragments.filter { $0 == "A" }.count == 27)
+        #expect(["o1", "q1", "r1"].map { Evidence.fragment(ofGear: $0) } == ["B", "C", "D"])
+        #expect(Evidence.fragment(ofGear: "m3") == nil && Evidence.fragment(ofGear: "Mercury 72") == nil)
+    }
+
     /// m3, n1 and n3 are lost but needed by the Saros, Metonic and Games trains; the Callippic train
     /// and every lost front gear are hypothetical.
     @Test func onlyTheGearsTheSurvivingTrainsNeedAreReconstructed() {
         let reconstructed = Self.allGears.map(\.label).filter { Evidence.gear($0) == .reconstructed }
         #expect(Set(reconstructed) == ["m3", "n1", "n3"])
-        for label in ["n2", "p1", "p2", "callippic"] {
+        for label in ["n2", "p1", "p2", "Callippic 60"] {
             #expect(Evidence.gear(label) == .hypothetical, "\(label)")
         }
         for gear in FrontGearing.gears where gear.spec.label != "r1" {

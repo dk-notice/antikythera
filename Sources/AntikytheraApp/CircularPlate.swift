@@ -90,22 +90,22 @@ struct CircularPlate {
             ScenePart(DrawItem(mesh: part.mesh, transform: MechanismScene.placed(SIMD3(Float(p.x), Float(p.y), Float(part.z)), turnedBy: angle),
                                material: .paleBronze), name)
         }
-        var items = [item(subPlate, "sub-plate"), item(subPlateBar, "sub-plate bar", turnedBy: CircularPlateLayout.subPlateBarDirection * .pi / 180)]
+        var items = [item(subPlate, "Sub-Plate"), item(subPlateBar, "Sub-Plate bar", turnedBy: CircularPlateLayout.subPlateBarDirection * .pi / 180)]
         // The rivets' heads face back: each dome turned over about x.
         let facingBack = simd_float4x4(simd_quatf(angle: .pi, axis: [1, 0, 0]))
-        for (points, z, name) in [(CircularPlateLayout.subPlateBarRivets, barRivetZ, "sub-plate bar rivet"),
-                                  (CircularPlateLayout.fixed56Rivets, fixed56RivetZ, "fixed 56 rivet")] {
+        for (points, z, name) in [(CircularPlateLayout.subPlateBarRivets, barRivetZ, "Sub-Plate bar rivet"),
+                                  (CircularPlateLayout.fixed56Rivets, fixed56RivetZ, "fixed gear 56 rivet")] {
             items += points.map {
                 ScenePart(DrawItem(mesh: rivetHead, transform: MechanismScene.placed(SIMD3(Float($0.x), Float($0.y), Float(z)), turnedBy: 0) * facingBack,
                                    material: .paleBronze), name)
             }
         }
-        if showsPlate { items.append(item(plate, "circular plate", turnedBy: b1)) }
+        if showsPlate { items.append(item(plate, "Circular Plate", turnedBy: b1)) }
         items += arbors.map { item($0.part, $0.name, at: $0.position.turned(b1 * 180 / .pi)) }
-        items.append(item(crank, "true sun crank", at: FrontGearAngles.center(of: "true sun 56", at: moment)))
-        items.append(item(pin, "true sun pin", at: FrontGearAngles.trueSunPin(at: moment)))
+        items.append(item(crank, "true Sun pin arm", at: FrontGearAngles.center(of: "true Sun 56", at: moment)))
+        items.append(item(pin, "true Sun pin", at: FrontGearAngles.trueSunPin(at: moment)))
         let follower = FrontGearAngles.trueSunFollower(at: moment) * .pi / 180
-        items += [item(arm, "true sun follower", turnedBy: follower), item(hub, "true sun follower", turnedBy: follower)]
+        items += [item(arm, "true Sun follower", turnedBy: follower), item(hub, "true Sun follower", turnedBy: follower)]
         items += superiorPins.map {
             item($0.part, Connections.planetPart($0.planet, "pin"), at: FrontGearAngles.superiorPin($0.planet, at: moment, options: options))
         }

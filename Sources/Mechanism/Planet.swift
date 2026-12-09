@@ -20,6 +20,9 @@ import Foundation
 public struct Planet: Sendable, Equatable {
     public enum Name: String, CaseIterable, Sendable {
         case mercury, venus, mars, jupiter, saturn
+
+        /// How its parts are named, as the papers write it: "Mercury 72", "Mars pin".
+        public var title: String { rawValue.prefix(1).uppercased() + rawValue.dropFirst() }
     }
 
     public let name: Name

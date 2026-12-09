@@ -124,7 +124,7 @@ import Testing
             }
         }
         for axis in BackLayout.axes where axis.name != "e" && spans.contains(where: { overlaps($0, BackLayout.shaft(of: axis)) }) {
-            #expect(axis.position.distance(to: e) - BackLayout.shaftRadius > reach, "shaft \(axis.name) in the fixings' way")
+            #expect(axis.position.distance(to: e) - BackLayout.shaftRadius > reach, "arbor \(axis.name) in the fixings' way")
         }
         // On the table, k2's bracket post stands clear of k2's teeth, and its strip of the pin's circle
         // only behind it (the pin ends at k2's back face).

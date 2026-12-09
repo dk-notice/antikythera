@@ -138,7 +138,7 @@ struct FrontGearTrains {
         let size = FrontGearLayout.blockSize
         block = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -size.depth / 2, maxX: size.depth / 2, minY: -size.length / 2,
                                                                maxY: size.length / 2, thickness: size.height)),
-                     z: b1Front + size.height / 2, material: .bronze, name: "Spoke D block")
+                     z: b1Front + size.height / 2, material: .bronze, name: "pierced block")
         // b1's central disk and its rivets, and Spoke C's flat, survive: bronze. The bracket
         // and Mercury's pipe are part of hypothetical trains: pale.
         let disk = FrontGearLayout.centralDiskThickness, rivetHeight = FrontGearLayout.stackBottom - b1Front
@@ -150,20 +150,20 @@ struct FrontGearTrains {
         let flat = FrontGearLayout.flat(onSpoke: 2)
         spokeCFlat = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -flat.width / 2, maxX: flat.width / 2, minY: -flat.length / 2,
                                                                     maxY: flat.length / 2, thickness: flat.height)),
-                          z: b1Front + flat.height / 2, material: .bronze, name: "Spoke C flat")
+                          z: b1Front + flat.height / 2, material: .bronze, name: "raised flat area")
         let bracket = FrontGearLayout.venusBracket
         let side = bracket.postSide / 2, postLength = bracket.postSpan.upperBound - bracket.postSpan.lowerBound
         bracketPost = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -side, maxX: side, minY: -side, maxY: side, thickness: postLength)),
-                           z: (bracket.postSpan.lowerBound + bracket.postSpan.upperBound) / 2, material: .paleBronze, name: "venus bracket")
+                           z: (bracket.postSpan.lowerBound + bracket.postSpan.upperBound) / 2, material: .paleBronze, name: "Venus bracket")
         let armWidth = bracket.armWidth / 2
         bracketArm = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -armWidth, maxX: armWidth, minY: bracket.arm.lowerBound,
                                                                     maxY: bracket.arm.upperBound,
                                                                     thickness: bracket.armSpan.upperBound - bracket.armSpan.lowerBound)),
-                          z: (bracket.armSpan.lowerBound + bracket.armSpan.upperBound) / 2, material: .paleBronze, name: "venus bracket")
+                          z: (bracket.armSpan.lowerBound + bracket.armSpan.upperBound) / 2, material: .paleBronze, name: "Venus bracket")
         let pipe = FrontGearLayout.mercuryPipe
         mercuryPipe = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.pipeRadius,
                                                                      length: pipe.span.upperBound - pipe.span.lowerBound)),
-                           z: (pipe.span.lowerBound + pipe.span.upperBound) / 2, material: .paleBronze, name: "mercury pipe")
+                           z: (pipe.span.lowerBound + pipe.span.upperBound) / 2, material: .paleBronze, name: "Mercury pipe")
         tubes = try [FrontGearLayout.Tube.fixed, .mercury, .venus].map { tube in
             let from = FrontGearLayout.tubeStart(tube)
             let to = switch tube {
@@ -194,7 +194,7 @@ struct FrontGearTrains {
             let c = FrontGearAngles.center(of: gear.label, at: moment)
             items.append(placed(gear.part, at: c, turnedBy: FrontGearAngles.angle(of: gear.label, at: moment, options: options)))
         }
-        for (arbor, part) in arbors where arbor.name != "nodes" || options.dragonHand {
+        for (arbor, part) in arbors where arbor.name != "Nodes" || options.dragonHand {
             items.append(onB1(arbor.position, part))
         }
         for planet in [Planet.Name.mercury, .venus] {
@@ -227,8 +227,8 @@ struct FrontGearTrains {
         items.append(onB1(bracket.post, spokeCFlat, turned: spokeC))
         items.append(onB1(bracket.post, bracketPost, turned: spokeC))
         items.append(onB1(origin, bracketArm, turned: spokeC))
-        let pipeAxis = FrontGearAngles.center(of: "mercury 72", at: moment)
-        items.append(placed(mercuryPipe, at: pipeAxis, turnedBy: FrontGearAngles.angle(of: "mercury 72", at: moment, options: options)))
+        let pipeAxis = FrontGearAngles.center(of: "Mercury 72", at: moment)
+        items.append(placed(mercuryPipe, at: pipeAxis, turnedBy: FrontGearAngles.angle(of: "Mercury 72", at: moment, options: options)))
         return items
     }
 }

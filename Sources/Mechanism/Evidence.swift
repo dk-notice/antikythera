@@ -32,6 +32,19 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
     /// forced by the data" [F2021-SI §1.2]: hypothetical.
     public static let forcedGears: Set<String> = ["m3", "n1", "n3"]
 
+    /// The fragment a surviving gear is in: "Fragment A contains 27 of the surviving 30 gears,
+    /// with a single gear in each of Fragments B, C and D" [F2021 p.1]: o1 in B [F2008-SI Fig. 13],
+    /// q1 in C [F2006-SN Notes 3], r1 in D [F2021-SI Fig. S13]. Nil for a lost gear.
+    public static func fragment(ofGear label: String) -> String? {
+        guard survivingGears.contains(label) else { return nil }
+        return switch label {
+        case "o1": "B"
+        case "q1": "C"
+        case "r1": "D"
+        default: "A"
+        }
+    }
+
     /// A gear's class by its 2021 label (`GearSpec.label`).
     public static func gear(_ label: String) -> Evidence {
         if survivingGears.contains(label) { return .survives }

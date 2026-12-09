@@ -37,7 +37,7 @@ import Renderer
     /// Nothing in a train floats: every part drawn with one train is held by a part drawn with it,
     /// by a plate (left to the plates setting), or by nothing drawn yet (a gap in the audit).
     @Test func nothingInATrainFloats() throws {
-        let plates: Set = ["back plate", "sub-plate"]
+        let plates: Set = ["Back Plate", "Sub-Plate"]
         for options in Self.optionSets {
             let table = Dictionary(Connections.all(options).map { ($0.part, $0) }, uniquingKeysWith: { first, _ in first })
             for output in Trains.Output.allCases where output.isFitted(options) {
@@ -112,7 +112,7 @@ import Renderer
         let chain = try #require(Trains.chain(.moon))
         let rows = text.split(separator: "\n", omittingEmptySubsequences: false).dropFirst(4)
         #expect(rows.count == chain.count)
-        #expect(rows.first?.hasPrefix("crank knob") == true)
+        #expect(rows.first?.hasPrefix("crank handle") == true)
         for (row, link) in zip(rows, chain) { #expect(row.hasPrefix(link.part + " ")) }
         #expect(text.contains("254/19 (13.3684)"))
         #expect(text.contains("relative to the Moon pointer, on average"))
