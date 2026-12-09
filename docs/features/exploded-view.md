@@ -64,7 +64,10 @@ back's depths, needed only the spacers added to the joining kinds.
     end on a layer's face stays on that face, so a pillar standing on b1 still stands on it,
     though the next layer begins at the same depth.
   - A crosswise part moves with the part it sits on: the crank with b1, whose rim it meshes, and
-    the phase device with the Moon pointer. Its own axis may lie along b1's for a moment (the
+    the phase device with the Moon pointer. The case's parts move whole with a part too (step
+    23a): the box, its battens and rails stay with b1, so the crank stays in the wall's hole and
+    the plates and gearing come out of the box; the Dial Plate's catches and the Parapegma
+    Plates' rivets and catch bearings go with their plates. Its own axis may lie along b1's for a moment (the
     phase sphere's at each new and full moon), so it is sorted by name first.
 - **The stretch** is a scale along the world's z axis multiplied onto the part's transform. The
   shader turns normals with the transform and normalizes them, which is exact for cylinders and
@@ -103,6 +106,9 @@ back's depths, needed only the spacers added to the joining kinds.
 - `everyCrosswisePartHasAnAnchor`: every crosswise part names a layer part it moves with; in the
   Moon's train the crank stays beside b1 and the phase sphere and q1 on the Moon pointer.
 - `phaseSphereStaysCrosswiseAtNewMoon`: the phase sphere is crosswise even with its axis along b1's.
+- `caseStaysAndItsFixingsGoWithTheirPlates`: the case, battens, rails and crank don't move; the
+  front and back plates come out; the catches, bearings and rivets keep their places on their
+  plates (step 23a).
 - `explodeCommandEasesTheWindowApart`: on the window's clock, at once still assembled, after half
   a second between, after a second apart; `explode 0` gives back the same frame; `defaults`
   assembles; bad amounts refused.

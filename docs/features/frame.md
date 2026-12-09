@@ -65,8 +65,8 @@ arbors stay.
   d2's rim, from the Main Plate's back face to d2's front face. It is open 100° towards e, where
   e1 turns beside it [F2021-SI Fig. S16c]. Its radii, the opening's width and its side are chosen.
 - **What holds the plates**: the Main Plate, the back plate, the Dial Plate and the Parapegma
-  Plates were held by the wooden case [IAM2016 §1.1; FJ2012 §1.4.1; W2006 p.325]. That is step 23;
-  until then `--connections` lists them as gaps.
+  Plates were held by the wooden case [IAM2016 §1.1; FJ2012 §1.4.1; W2006 p.325], drawn since
+  step 23a: the Main Plate on battens fixed to the case's sides ([case.md](case.md)).
 - **Drawing** (`MechanismScene`, `FrameShape`): the Main Plate is drawn in dark bronze so the
   bronze gears in front of it can be read from the back. The brackets and spacers are plain bronze.
   All are shown or hidden with the `main` plate setting (`Plate.main`).
@@ -124,14 +124,12 @@ arbors stay.
 
 ## Known limits
 
-- What holds the four plates is missing until the case (step 23).
 - Every size of the brackets, spacers and plate thickness is chosen. No rivets are drawn.
 - Bearings that aren't drilled through are not drawn as holes: the arbor just ends inside the plate.
 - Gears, shafts and tubes overlap at their centers, as everywhere in the model: no gear has a bore
   for the arbor or tube it turns on.
 - The Main Plate, the brackets and the spacers carry no label ([labels.md](labels.md)): none is
   in `PartLabel`'s list.
-- Wright's wooden battens on the plate's back [W2006 p.325] belong to the case (step 23).
 
 ## Decisions
 

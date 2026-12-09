@@ -55,7 +55,7 @@ enum ConnectionAudit {
                 if let i = gaps.firstIndex(where: { $0.gap == gap }) { gaps[i].parts.append(entry.part) } else { gaps.append((gap, [entry.part])) }
             }
         }
-        lines += ["", "Known gaps, by the step that adds what is missing:"]
+        lines += ["", gaps.isEmpty ? "Known gaps: none" : "Known gaps, by the step that adds what is missing:"]
         // The planned ones by step, then those left undrawn by the owner's decision.
         for (gap, parts) in gaps.sorted(by: { ($0.gap.step ?? .max) < ($1.gap.step ?? .max) }) {
             let when = gap.step.map { "step \($0)" } ?? "not planned"

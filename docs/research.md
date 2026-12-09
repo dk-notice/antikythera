@@ -41,7 +41,7 @@ These are the owner's to make; none is settled by the evidence. Recommendations 
 | Planet calibration date | Any date | The original was calibrated to the sky on a chosen date, in whole-tooth steps \[FJ2012 §3.9\] | 205 BC epoch, so all outputs share one start |
 | Tooth quantization of calibration | Exact / Whole-tooth steps (one tooth of the pin gear: 5.1° to 18° on the 2021 trains, step 7a) | Whole-tooth is how the original could be set; exact is cleaner | Whole-tooth by default; exact as an alternative, an idealization (owner, 2026-12-08) |
 | Test strictness | Two-sided (fail if too accurate too) / One-sided | Two-sided catches a hidden modern ephemeris; needs error bands, partly unsourced | Two-sided where bands are sourced |
-| Case size | 315 × 190 × 100 mm \[F2006\] / 34 × 18 × 9 cm (Wikipedia) | Both uncertain; cosmetic | A setting |
+| Case size | 315 × 190 × 100 mm \[F2006\] / about 330 × 180, more than 80 deep \[IAM2016 §1.1\] / 34 × 18 × 9 cm (Wikipedia) | All estimates; the plates' size is measured \[IAM2016 §1.5 (9)\] | The plates' face plus 4 mm walls \[J2017 ch.3\], 179 × 322.5 mm (step 23a) |
 
 ## The mechanism
 
@@ -218,7 +218,7 @@ The period-relation errors per synodic cycle and per year are tabulated for ever
 
 | Item | Value | Source |
 | --- | --- | --- |
-| Case | 315 × 190 × 100 mm (uncertain); width estimated 184 mm from inscriptions | \[F2006\]; \[FJ2012\] |
+| Case | 315 × 190 × 100 mm (uncertain); about 330 tall × 180 wide × more than 80 mm deep; width estimated 184 mm from inscriptions; front and back plates 313–316 × 171 mm (±3); the back plate in a wooden frame about 4 mm thick | \[F2006\]; \[IAM2016 §1.1, §1.5 (9)\]; \[FJ2012 §2.3.1\]; \[J2017 ch.3\] |
 | b1 | tip radius 65.0 mm, pitch radius 64.4 mm, 223 teeth, 2.7 mm thick, four dovetailed spokes | \[F2021-SI S8\] |
 | Gear thickness | 1.0–2.7 mm, average 1.3–1.4 mm; gears packed face to face (five layers in \~8 mm in Fragment A) | \[F2021-SI §5.5.2; FJ2012\] |
 | Tooth form | Roughly equilateral triangles, pitch \~1.6 mm (module \~0.5); dividing visibly uneven on some gears | \[F2006; FJ2012\] |
