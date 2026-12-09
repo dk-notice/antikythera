@@ -95,7 +95,7 @@ One line per check: when, what it covered, how many points came back and where e
     setting by hand among the alternatives, and said every Settings panel choice is kept;
     releases.md still called v0.2 unpublished; the eclipse and pointer-reset BC years a year off.
     The layout pictures regenerated (the front and the Moon train had been drawn at 00:00, not
-    13:21 as captioned). A sixth agent checked the corrections.
+    13:21 as captioned). A sixth agent checked the corrections: 4 more fixes (the cutaway's fade, wrongly corrected; re-anchoring's rounding, the README's 2021 settings and the Dragon Hand's tubes, made exact).
   - `state.md` trimmed from 289 to 287 lines: "Now" rewritten for the batch's end (the finished
     steps are in this plan's table); the uneven zodiac now planned as step 39; howto.md's
     sections listed in full.
