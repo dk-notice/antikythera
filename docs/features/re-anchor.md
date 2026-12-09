@@ -61,8 +61,10 @@ date.
   their pin gears' teeth and their markers' angle (below).
   - The back dials share one shift (`monthShift`), since one train from b1 drives the Metonic,
     Saros, Exeligmos, Games and Callippic pointers. It makes their months the real ones since the
-    epoch: the Moon's mean motion less the Sun's. The 354-day lunar ring keeps the same months; under its manual
-    intercalation the last-set moment is shifted too.
+    epoch: the Moon's mean motion less the Sun's. The 354-day lunar ring's pointer keeps the same months; under its
+    manual intercalation the last-set moment is shifted too. Each of its months is still named by
+    the civil month its real new moon falls in (the shift earlier), so the ring agrees with the
+    Egyptian date beside it.
   - The Moon's mean motion (`moonShift`), its anomaly (`anomalyShift`) and the Dragon Hand
     (`nodeShift`) each have their own shift.
 - **What a person could move** bounds the corrections:

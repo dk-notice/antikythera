@@ -61,7 +61,8 @@ shown. Its "last set" moment is shared: `step-ring` on one ring also counts as s
 
 The readout's lines with the 354 ring: `egyptian date` is the civil date, which no pointer then
 shows. `lunar ring` is what the lunar-day pointer reads, with "(repeated)" in an intercalary
-month. `calendar ring` gives the hole Thoth's start sits over, a whole number. With the 365 ring,
+month once the ring has been turned for it (under the manual setting, a ring still behind shows
+the next name instead, and the readout says an intercalation is needed). `calendar ring` gives the hole Thoth's start sits over, a whole number. With the 365 ring,
 `calendar ring` keeps its 2021 form (`Thoth 1 at <x> day marks …`).
 
 ## How it works
@@ -89,7 +90,9 @@ A repeat is an intercalary month: as in Carlsberg 9's scheme, about 9 years in 2
 29. So at each intercalation the ring is turned forward (clockwise) 29 and 30 holes in turn. Then
 every month on the ring begins within half a mark of the pointer at its new moon. Between
 intercalations the ring stays in its hole. Under the manual setting it stays where it was last
-set, and `intercalationsDue` counts the months it is behind.
+set, and `intercalationsDue` counts the months it is behind. Re-anchored, the pointer reads
+as the faithful one does `Reanchor.monthShift` later, but each month is named by the civil month
+its real new moon falls in, so `lunar ring` and `egyptian date` agree.
 
 **No 76-year step.** BTDR2020 also turn the ring back one hole every 76 years. They add it because
 a train counted in 6,940-day Metonic cycles runs a quarter day slow every 19 years. Here b1 turns
@@ -129,7 +132,11 @@ Dragon Hand fitted, else the mean Sun's (step 16a); its train isn't drawn, so no
   - the ring moves only at a repeated name, by 29 and 30 holes in turn;
   - every 25 civil years hold 8 or 9 repeats, and 250 years 89 to 91;
   - the manual ring stays where it was set and counts the intercalations due;
+  - a manual ring still behind at an intercalary month shows no "(repeated)"; once set, it does;
   - the reading is a day of its month (1 to the month's length), sampled over 31 lunations.
+- `ReanchorTests/lunarRingKeepsTheBackDialsMonthsAndTheCivilNames`: re-anchored on 2026-12-07,
+  the pointer where the faithful one is the month shift later, and 38 months each named by the
+  civil month its real new moon falls in.
 - `FrontDialTests/lunarRingSitsInAHoleAndIsRead`: 354 holes a mark apart, the peg always in one,
   and the lunar-day pointer against the turned ring reading what `LunarRing` reads.
 - `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands` (`calendar-ring`, the readout,
@@ -175,6 +182,9 @@ Dragon Hand fitted, else the mean Sun's (step 16a); its train isn't drawn, so no
   Thoth's (chosen). A repeat turns the ring forward 29 and 30 holes in turn (owner, 2026-12-06).
 - No one-hole step every 76 years: b1's 365¼-day turn already gives Callippus's month (owner,
   2026-12-06).
+- Re-anchored, each month is named by the civil month its real new moon falls in, not the
+  faithful gearing's later one, so the ring agrees with the Egyptian date beside it (owner,
+  2026-12-08, after an outside review found "Pachon 2" beside civil "Pharmouthi 28").
 - One by-hand setting for both rings, `--leap-step`, with one "last set" moment (step 6c).
 - The lunar-day pointer lifts the Moon's parts only with the 354 ring, so the 2021 pictures don't
   change (step 6c); it moved from just above the Date pointer to just above the golden sphere, to
