@@ -7,7 +7,9 @@ import Testing
 /// letters, and the Age of the Moon scale on the true Sun's ring, checked on the letters' real
 /// outlines in the font.
 @Suite struct RingMarkingsTests {
-    static let strokeWidth = 0.25  // the App's engraving width (`BackDialPointers.engravingWidth`)
+    /// The App's engraving width (`BackDialPointers.engravingWidth`), which this module's tests
+    /// can't import: change both together.
+    static let strokeWidth = 0.25
     /// The least room between a letter and anything engraved or standing beside it.
     static let room = 0.2
 

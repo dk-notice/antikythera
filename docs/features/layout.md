@@ -315,6 +315,9 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - Near the joint where the two spirals meet, the strip between their outermost slots is shared:
   each spiral's lines stop 0.15 mm short of its middle, and the last line of each spiral, at
   the joint itself, is left out (step 25a, [back-dials-3d.md](back-dials-3d.md)).
+- The front face's drawing shows the ring display's rings as circles only: not their stones,
+  pointers, synodic marks, Age of the Moon scale or the Earth's dome (step 26c,
+  [front-dial.md](front-dial.md)), which turn with the rings.
 - k1 and k2 aren't in the back face's drawing: they turn with the e3/e4 table (`LunarTable`). A
   train's drawing shows them where the table has carried them.
 - With the Strap 11° off the spokes and as wide as the D-plate, one short pillar of each pair

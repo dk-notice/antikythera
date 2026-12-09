@@ -14,9 +14,10 @@ import Testing
     /// ring stops turning (a station) and, for Mercury and Venus, where the Sun stands farthest
     /// from the stone (a greatest elongation), each found from the model's ring and the mean Sun
     /// alone, and where the Sun then stands on the ring. A second route to the marks, which come
-    /// from the train's geometry in closed form: they must agree, with the default calibration and
-    /// the exact one (which turns each ring differently on its tube).
-    @Test(arguments: [ReconstructionOptions.standard, ReconstructionOptions(planetCalibration: .exact)])
+    /// from the train's geometry in closed form: they must agree, with the default calibration, the
+    /// exact one and a re-anchored one (each turns the rings differently on their tubes).
+    @Test(arguments: [ReconstructionOptions.standard, ReconstructionOptions(planetCalibration: .exact),
+                      ReconstructionOptions(time: .reanchored(ReanchorTests.fixedAnchor))])
     func eachStationAndElongationFallsOnItsMark(options: ReconstructionOptions) {
         for name in Planet.Name.allCases {
             let train = Planet.Train.of(name)
@@ -92,7 +93,7 @@ import Testing
     /// its own section of the inscription, after the line naming it (Venus, Φωσφόρος, line 4;
     /// Jupiter, Φαέθων, line 24); and the letter on every line whose surviving text names its event:
     /// a station (στηριγμός, στάσις), a conjunction (σύνοδος) or an elongation (ἀπόστημα). Six of
-    /// the eighteen lines' surviving words don't name the event Fig. 8 gives them (the lines of
+    /// the twenty-one lines' surviving words don't name the event Fig. 8 gives them (the lines of
     /// Mercury's inferior conjunction and morning station, Mars's and Jupiter's oppositions, and
     /// Saturn's evening station and opposition): Fig. 8 matches them by the order of the text.
     @Test func lettersFollowTheIndexLetterScheme() {

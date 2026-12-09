@@ -7,8 +7,10 @@ import simd
 /// Plate round the dial with the zodiac engraved on it and the sink's drilled floor, and the
 /// calendar ring turned in its sink with its peg in a hole (`plateItems`); with the ring display
 /// (`Plate.display`), the 2021 display's discs and everything resting on them: the planets'
-/// stones, the eclipse-limit triangles, the Date pointer and the Sun's pointer on their posts, the
-/// golden sphere (`displayItems`); and always, the parts on the central arbor and tubes: the Moon
+/// stones and synodic marks, the eclipse-limit triangles and the Age of the Moon scale, the Date
+/// pointer and the Sun's pointer on their posts, the golden sphere, and the Earth's dome, which
+/// rides on the Moon pointer's hub but goes with the display so hiding it shows the phase gearing
+/// (`displayItems`, step 26c); and always, the parts on the central arbor and tubes: the Moon
 /// pointer and phase sphere, the lunar-day pointer, the Dragon Hand, b0 and q1 (`items`). Where
 /// each turns to comes from Mechanism (`FrontDials`); this only draws them.
 ///
