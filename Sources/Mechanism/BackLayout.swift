@@ -144,6 +144,10 @@ public enum BackLayout {
     /// millimeters" [IAM2016 §5.1].
     public static let plateThickness = 2.0  // chosen from [IAM2016 §5.1] (step 4a)
 
+    /// The back plate's front and back faces.
+    public static var backPlateFront: Double { layerMiddles[plateLayer] + plateThickness / 2 }
+    public static var backPlateBack: Double { layerMiddles[plateLayer] - plateThickness / 2 }
+
     /// The middle plane of a gear (its layer's).
     public static func middle(of gear: String) -> Double {
         guard let layer = layers[gear] else { preconditionFailure("BackLayout: no layer for \(gear)") }

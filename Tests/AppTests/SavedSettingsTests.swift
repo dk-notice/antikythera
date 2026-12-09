@@ -53,12 +53,16 @@ import Renderer
         #expect(viewer.options != .standard)
     }
 
-    /// A plate list kept before step 22 drew the Main Plate shows it, as the default does; a list
-    /// kept since then that hides it keeps it hidden.
+    /// A plate list kept before step 22 drew the Main Plate shows it, and the case, as the default
+    /// does; one kept between steps 22 and 23a shows the case; a list kept since then that hides
+    /// them keeps them hidden.
     @Test func aPlateListKeptBeforeTheMainPlateShowsIt() throws {
         let store = Store()
         store.defaults.set("back,front", forKey: "plates")
-        #expect(try Self.launch([], store).plates == [.back, .front, .main])
+        #expect(try Self.launch([], store).plates == [.back, .front, .main, .woodenCase])
+        store.defaults.set(true, forKey: "plates-know-main")
+        #expect(try Self.launch([], store).plates == [.back, .front, .woodenCase])
+        store.defaults.removeObject(forKey: "plates-know-main")
         store.defaults.set("none", forKey: "plates")
         #expect(try Self.launch([], store).plates == [])
         let viewer = try Self.viewer(saving: store)

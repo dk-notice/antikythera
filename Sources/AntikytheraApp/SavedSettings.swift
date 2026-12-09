@@ -39,9 +39,11 @@ struct SavedSettings {
         var arguments: [String] = []
         for option in Self.options where !given.contains(option) {
             guard var value = store.string(forKey: Self.key(option)) else { continue }
-            // A plate list kept before the Main Plate was drawn (step 22) didn't hide it: it shows,
-            // as it does by default.
-            if option == "--plates", value != "none", store.object(forKey: Self.mainPlateKnown) == nil { value += ",main" }
+            // A plate list kept before a plate was drawn (the Main Plate, step 22; the case, step
+            // 23a) didn't hide it: it shows, as it does by default.
+            if option == "--plates", value != "none" {
+                for (plate, key) in Self.laterPlates where store.object(forKey: key) == nil { value += ",\(plate.rawValue)" }
+            }
             var pair = [option, value]
             if option == "--moon-phase" {
                 if given.contains("--sun-distance") { continue }
@@ -60,7 +62,7 @@ struct SavedSettings {
         switch command {
         case .plates(let shown):
             keep("--plates", Plate.text(shown))
-            store.set(true, forKey: Self.mainPlateKnown)
+            for (_, key) in Self.laterPlates { store.set(true, forKey: key) }
         case .evidence(let tint): keep("--evidence", tint ? "on" : "off")
         case .hypothetical(let shown): keep("--hypothetical", shown ? "shown" : "hidden")
         case .labels(let shown): keep("--labels", shown ? "on" : "off")
@@ -78,7 +80,7 @@ struct SavedSettings {
         case .anchor(let date): keep("--anchor", date?.description ?? "faithful")
         case .defaults:
             for option in Self.options + ["--sun-distance"] { keep(option, nil) }
-            store.removeObject(forKey: Self.mainPlateKnown)
+            for (_, key) in Self.laterPlates { store.removeObject(forKey: key) }
         // Every other command, listed rather than `default`, so a new command must be sorted here:
         // a new setting that fell through would silently not be kept (fresh-eyes review, step 14).
         // The train shown isn't kept: the window opens on the whole machine (step 17); nor is the
@@ -90,8 +92,9 @@ struct SavedSettings {
         }
     }
 
-    /// Set once a plate list is kept that knows of the Main Plate (step 22).
-    static let mainPlateKnown = "plates-know-main"
+    /// The plates drawn after plate lists were first kept, each with the key set once a plate list
+    /// is kept that knows of it: the Main Plate (step 22), the case (step 23a).
+    static let laterPlates: [(Plate, String)] = [(.main, "plates-know-main"), (.woodenCase, "plates-know-case")]
 
     private func keep(_ option: String, _ value: String?) {
         store.set(value, forKey: Self.key(option))

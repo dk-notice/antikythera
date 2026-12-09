@@ -166,12 +166,29 @@ final class MechanismScene {
         }
         let arc = Frame.dSpacerArc
         let dSpacer = try strip(arc.from, arc.to, Frame.dSpacerRadii, Frame.dSpacerSpan, at: BackLayout.axis("d").position)
+        // The case and what holds the plates in it (`Case`, step 23a), each mesh built in place;
+        // the rivets, catches and catch bearings go with the front plates they fix.
+        func placed(_ mesh: Mesh) throws -> Part { Part(mesh: try renderer.upload(mesh), offset: .zero) }
+        let rivet = try renderer.upload(ShaftShape.mesh(radius: Case.rivetRadius,
+                                                        length: Case.rivetSpan.upperBound - Case.rivetSpan.lowerBound))
+        let rivets = [1.0, -1.0].map { side in
+            (Part(mesh: rivet, offset: SIMD3(Float(Case.rivet.x), Float(side * Case.rivet.y),
+                                             Float((Case.rivetSpan.lowerBound + Case.rivetSpan.upperBound) / 2))),
+             Material.bronze, "Parapegma rivet")
+        }
+        let catches = try Case.catches.flatMap { c in
+            [(try placed(CaseShape.dialPlateCatch(c)), Material.bronze, "Dial Plate catch"),
+             (try placed(CaseShape.catchBearing(c)), Material.bronze, "Parapegma catch bearing")]
+        }
         plates = [.main: [(mainPlate, .darkBronze, "Main Plate"), (dSpacer, .bronze, "d2 spacer")] + spacers,
+                  .woodenCase: [(try placed(CaseShape.box()), .wood, "case"),
+                                (try placed(CaseShape.battens()), .wood, "Main Plate batten"),
+                                (try placed(CaseShape.rails()), .wood, "Parapegma rail")],
                   .back: [(backPlate, .bronze, "Back Plate"),
                           (try scales(hypothetical: false), .engraving, "back dial scales"),
                           (try scales(hypothetical: true), .paleBronze, "Callippic Scale"),
                           (glyphMarks, .engraving, "eclipse glyphs")],
-                  .front: parapegmaPlates]
+                  .front: parapegmaPlates + rivets + catches]
         // Fitted clear of every part drawn, whatever the window shows (`PartLabels`).
         partLabels = PartLabels(renderer: renderer) { [unowned self] moment, options, plates in
             self.parts(at: moment, plates: plates, options: options)

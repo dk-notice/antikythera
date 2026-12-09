@@ -12,7 +12,7 @@ import Foundation
 /// carries each gear round the fixed gear it meshes with, so a front gear's chain ends at that
 /// fixed gear, and what carries it round is found through its holders (the 72 on Mercury's
 /// arbor, on b1). Step 17 follows both to show one train at a time. Following the holders leads
-/// to what nothing drawn holds yet.
+/// to the wooden case (step 23a), which holds everything else.
 ///
 /// A part with no driver or no holder lists a `Gap`, naming what is missing and the step that
 /// adds it, so no part arrives floating and the gaps can only shrink
@@ -135,9 +135,15 @@ public enum Connections {
         func part(_ name: String, _ kind: Evidence.Part, _ drive: Drive?, _ heldBy: String?, _ gaps: [Gap] = []) {
             add(name, Evidence.part(kind), drive, heldBy, gaps)
         }
-        // The plates were held by the wooden case [IAM2016 §1.1; FJ2012 §1.4.1; W2006 p.325]: no
-        // source shows metal joining them (owner, 2026-12-08, step 22).
-        let theCase = Gap("the wooden case that holds the plates", step: 23)
+        // The wooden case holds the plates (`Case`, step 23a): no source shows metal joining them
+        // (owner, 2026-12-08, step 22). It is the one part that holds itself: every chain of
+        // holders ends at it, or at a gap.
+        part("case", .caseWood, .fixed, nil)
+        part("Main Plate batten", .batten, .fixed, "case")
+        part("Parapegma rail", .parapegmaRail, .fixed, "case")
+        part("Parapegma rivet", .parapegmaRivet, .fixed, "Parapegma rail")
+        part("Dial Plate catch", .dialPlateCatch, .fixed, "Parapegma catch bearing")
+        part("Parapegma catch bearing", .dialPlateCatch, .fixed, "Parapegma Plate")
 
         // The back: each arbor's first gear is driven by a mesh, the rest turn with it; each
         // gear on its axis's shaft but e4, which its posts join to e3 (step 8e).
@@ -171,11 +177,11 @@ public enum Connections {
         }
         // The frame (`Frame`, step 22): the Main Plate, b1's brackets and the spacers b1 slides
         // on, riveted or soldered to it, and the spacer under d2.
-        part("Main Plate", .mainPlate, .fixed, nil, [theCase])
+        part("Main Plate", .mainPlate, .fixed, "Main Plate batten")
         part("b1 bracket", .frameFitting, .fixed, "Main Plate")
         part("b1 spacer", .frameFitting, .fixed, "Main Plate")
         part("d2 spacer", .frameFitting, .fixed, "Main Plate")
-        part("Back Plate", .backPlate, .fixed, nil, [theCase])
+        part("Back Plate", .backPlate, .fixed, "case")
         part("back dial scales", .backMarkings, .fixed, "Back Plate")
         part("eclipse glyphs", .backMarkings, .fixed, "Back Plate")
         part("Callippic Scale", .callippicScale, .fixed, "Back Plate")
@@ -190,9 +196,10 @@ public enum Connections {
             part(pointer(spiral.name), kind, .turnsWith(pointerHub(spiral.name)), pointerHub(spiral.name))
         }
 
-        // The crank: the knob turned by hand turns the axle and a1, which turns b1.
+        // The crank: the knob turned by hand turns the axle and a1, which turns b1; the axle turns
+        // in a hole in the case's right wall (step 23a).
         part("crank knob", .crankKnob, .byHand, "crank axle")
-        part("crank axle", .crankAxle, .turnsWith("crank knob"), nil, [Gap("the crank axle's bearing in the case", step: 23)])
+        part("crank axle", .crankAxle, .turnsWith("crank knob"), "case")
         gear("a1", .turnsWith("crank axle"), "crank axle")
 
         // On b1's front: what b1 carries round, and the fixed tube the trains start from.
@@ -329,9 +336,9 @@ public enum Connections {
 
         // The front dial (`FrontDial`): the Dial Plate and its scales, the calendar ring in its
         // sink, the discs on their tubes and what rests on them, the central pointers.
-        part("Dial Plate", .dialPlate, .fixed, nil, [theCase])
+        part("Dial Plate", .dialPlate, .fixed, "Dial Plate catch")
         part("Zodiac Scale", .dialPlate, .fixed, "Dial Plate")
-        part("Parapegma Plate", .parapegmaPlate, .fixed, nil, [theCase])
+        part("Parapegma Plate", .parapegmaPlate, .fixed, "Parapegma rivet")
         part("Egyptian calendar ring", .calendarRing, .byHand, "Dial Plate")
         part("Egyptian Calendar Scale", .calendarRing, .turnsWith("Egyptian calendar ring"), "Egyptian calendar ring")
         part("Egyptian calendar ring pin", .calendarRingPeg, .turnsWith("Egyptian calendar ring"), "Egyptian calendar ring")
