@@ -27,7 +27,7 @@ Apple silicon and macOS 27 or later. The app is signed and notarized by Apple, s
 the first time, whether to open an app downloaded from the internet. What each version adds:
 [CHANGELOG.md](CHANGELOG.md).
 
-**Status:** an early preview (v0.3). The whole mechanism works, front and back, in a plain look;
+**Status:** an early preview (v0.4). The whole mechanism works, front and back, in a plain look;
 most of the inscriptions come in later
 versions
 ([the plan](docs/plan.md)).

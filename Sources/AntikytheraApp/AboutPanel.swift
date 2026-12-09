@@ -7,7 +7,7 @@ enum AboutPanel {
     /// The version the panel and `--version` show. `scripts/make-app.sh` reads it from this line
     /// into the app's Info.plist, and `scripts/make-release.sh` refuses a tag that doesn't match
     /// it, so it is written in one place only.
-    nonisolated static let version = "0.3"
+    nonisolated static let version = "0.4"
 
     /// What the app is and whose work it rests on (the README's credits; every source:
     /// `docs/research.md`, every outside file and its license: `ASSETS.md`). Markdown, so the

@@ -3,6 +3,23 @@
 What each version adds. `scripts/publish-release.sh` puts a version's section in its GitHub
 release notes.
 
+## v0.4
+
+Frame and case: what holds the mechanism together. New since v0.3:
+
+- The frame: the Main Plate behind the first layers of back gearing, every back arbor turning in
+  a bearing in a plate, and b1 held to the Main Plate by four brackets over its rim and five
+  spacers under it. View → Plates → Main Plate hides it.
+- The wooden case, shown by default: four walls round the plates, the back plate in a rebate,
+  the Main Plate on battens, the Parapegma Plates riveted to rails, the Dial Plate on four
+  sliding catches, and the crank's axle through the right wall.
+- The covers, hidden by default (View → Plates): the Back Cover held off the back dials by their
+  pointers, on sliding catches into the walls, and the 2021 model's Front Cover over the dial in
+  its moulding. Both are blank until their inscriptions are drawn.
+- Every chain of holders now ends at the case: `--connections` names what holds each plate.
+- Checked: the planets' rings against where JPL puts each planet in the sky, in 205–150 BC and
+  AD 1950–2004, each wrong by just what circles leave out of real orbits.
+
 ## v0.3
 
 How it fits together: every part shown with what drives it and what holds it, one train at a
