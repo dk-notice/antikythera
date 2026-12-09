@@ -112,7 +112,8 @@ Only what a step in any area must respect, one line each, with who decided and w
   drawing both draw them from there. So are the dials' other inscriptions
   (`BackDialInscriptions.swift`): a new line of letters near a slot, a dial or the skipped-day
   strip must keep `BackInscriptionTests` passing (inside its cell, 0.3 mm from the slots, the
-  small dials clear of the strip). The skipped days come only from
+  small dials clear of the strip, each spiral's lines and letters in its own half of the strip
+  shared at the junction, `BackDialLayout.isInOwnScale`). The skipped days come only from
   `MetonicCalendar.skippedDayByRadius` (`MetonicCalendarTests`).
 - Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`):
   shifts in days, the Date pointer and ring by whole holes (`dateHoles`), the planets by their

@@ -46,10 +46,14 @@ rounded (`BackPlateShape`). The slot is 1.5 mm wide [IAM2016 §1.5 (4)].
 turn, then goes once round outside the last turn [IAM2016 p.140]. That last strip is taken as
 wide as the others. Each cell line runs from the slot's edge across the strip and points at the
 pointer's axis, even in the half drawn from the other center [ASCE2014 §4]
-(`BackDialLayout.cellDividers`). Near the plate's middle, where the two scales overlap
-[IAM2016 p.140], a line stops 0.3 mm short of the other spiral's slot, and so does the last
-turn's outer edge (`scaleOuterEdge`); a line the other slot left no room for would be left out
-(none is today). The flat `--layout` drawing draws the same lines.
+(`BackDialLayout.cellDividers`). Near the plate's middle the two outermost slots meet, and both
+scales would claim the strip between them [IAM2016 p.140]. It is split as IAM2016's
+reconstruction draws it [IAM2016 Fig. 4.1]: a point belongs to a spiral's scale only where it is
+nearer that spiral's slot than the other's, by 0.3 mm (`BackDialLayout.isInOwnScale`). So beside
+the junction, Metonic cells 233–235 share their strip with Saros cells 168–170, and Saros cells
+221–223 theirs with Metonic cells 189–190; each spiral's lines, outer edge (`scaleOuterEdge`) and
+letters keep to their own half. The last line of each spiral, standing at the junction itself,
+has no half left and is left out. The flat `--layout` drawing draws the same lines.
 
 **Engraving.** The renderer has no textures, so each engraved line is a thin dark strip,
 0.25 mm wide, lying 0.05 mm proud of the plate (`EngravingShape`). The Callippic dial's lines
@@ -78,7 +82,10 @@ the modern readings [IAM2016 §4.4], in capitals without accents:
   the number, `LΑ` to `LΙΘ`. Lines are 1.4 mm tall and 1.8 mm apart (chosen: three lines keep
   0.3 mm from the slots in the 6 mm strip). A line wider than its cell between the dividers,
   less 0.3 mm each side, is squeezed along its length to fit (`Lettering.maxWidth`); on the
-  innermost turn most are. Placed and turned as the glyphs are, tops facing out.
+  innermost turn most are. Placed and turned as the glyphs are, tops facing out. Beside the
+  junction a cell keeps only its half of the shared strip: it takes its month's shortest form
+  read on the dial (`ΛΑΝΟΤΡΟ / ΠΙΟΣ`, cell 226), and its letters and line spacing shrink together
+  to fit (`cellLettering`, which the glyphs use too).
 - *Skipped days.* Each turn of 47 months has 22 of 29 days: in each, one day number of the
   count 1 to 30 is skipped, the same on every turn, a skip every 64 or 65 days of the count
   (`MetonicCalendar.skippedDayByRadius`, IAM2016's Table 4.2; 8 of its 22 numerals survive).
@@ -187,6 +194,10 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 - Renders of the back at 2400 × 3000 on 205 BC August 25 and 198 BC June 1 looked at: every cell
   lettered and readable, the Games names curved with their tops in, the numerals inside the
   innermost turn, Η and ΙϚ in their sectors (one-off, step 25a).
+- `BackInscriptionTests/theSharedStripIsSplitBetweenTheDials`: exactly the cells IAM2016's
+  drawing splits lose part of their strip; no line, glyph or month of one spiral reaches the
+  other's half; the split cells' letters at least 0.85 mm tall. A render of the junction looked
+  at: nothing crosses (one-off, step 25a).
 - Pictures looked at: the start of Metonic year 1 (Metonic, Games and Callippic pointers straight
   down, Saros and Exeligmos nearly parallel); 20 July and 5 September 186 BC, either side of the
   Metonic cycle's end, with the pin in the outermost turn and then the innermost; 22 February
@@ -207,9 +218,11 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 ## Known limits
 
 - The glyphs' hours wait for step 37; the Back Plate Inscription for step 25b.
-- Near the plate's middle the two scales overlap and their lines cross, as the original's
-  probably did [IAM2016 p.140]; how its maker handled that isn't known. A few outer-turn month
-  names there cross the Saros scale's lines.
+- How the original divided the shared strip at the junction isn't known; IAM2016's drawing,
+  followed here, splits it evenly. Cell 189 then gets two lines of 0.9 mm letters
+  (`ΛΑΝΟΤΡΟ / ΠΙΟΣ`), and cell 235 1.1 mm; the dial itself has Lanotropios on three lines in cell
+  189, so the original gave the Metonic more room there than an even split (the Saros cells
+  beside it are blank).
 - The letters are Helvetica, even in stroke, not the inscriptions' hand; on the innermost turn
   most lines are squeezed narrower than the plate's letters would be.
 - The evidence view tints every inscription as surviving, though most cells are reconstructed
@@ -221,8 +234,13 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 - The back plate is shown by default now that it carries the dials (owner, 2026-12-06); the front
   plate too from step 6b ([front-dial.md](front-dial.md)).
 - The two slots cut as one continuous hole, since the layout makes their ends meet (step 5b).
-- The scale outside the slot, the last strip as wide as the others [IAM2016 p.140]; lines
-  stopped 0.3 mm short of the other slot where the scales overlap (step 5b).
+- The scale outside the slot, the last strip as wide as the others [IAM2016 p.140] (step 5b).
+- The strip the two spirals share at their junction split evenly between them, each keeping
+  the half next to its own slot, as IAM2016 Fig. 4.1 draws it, rather than the two scales
+  crossing (owner, 2026-12-09, after checking IAM2016, F2008 and Voulgaris et al. 2021). Not
+  moved apart instead: F2008's 150 mm between the dials' centers and Voulgaris et al.'s 154 mm
+  stretch the measurements IAM2016 adopts. A split Metonic cell takes its month's shortest form
+  read on the dial (step 25a).
 - Spiral pointers long enough to reach across the hub from the outermost turn, so they stick out
   past the hub from inner turns, as a sliding pointer must [ASCE2014 §2.1] (step 5b).
 - Pointers in a darker bronze, engraved lines as dark strips laid on the plate: no shadows or

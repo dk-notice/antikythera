@@ -308,9 +308,9 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - The drawing shows pitch circles, not teeth, and the slot as a band with its cell dividers; the
   glyphs and the other inscriptions are SVG text, a curved line (the Games dial's festivals)
   written straight at its middle.
-- Near the joint where the two spirals meet, the outermost turns' scales overlap the other
-  spiral's, so their lines cross; each stops 0.3 mm short of the other slot (step 5b,
-  [back-dials-3d.md](back-dials-3d.md)).
+- Near the joint where the two spirals meet, the strip between their outermost slots is shared:
+  each spiral's lines stop 0.15 mm short of its middle, and the last line of each spiral, at
+  the joint itself, is left out (step 25a, [back-dials-3d.md](back-dials-3d.md)).
 - k1 and k2 aren't in the back face's drawing: they turn with the e3/e4 table (`LunarTable`). A
   train's drawing shows them where the table has carried them.
 - With the Strap 11° off the spokes and as wide as the D-plate, one short pillar of each pair
