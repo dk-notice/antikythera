@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 22, the frame, done)
+Updated: 2026-12-08 (cleanup after step 22 done)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -28,7 +28,8 @@ Keeping it short without losing anything:
   feature pages ([docs/features/README.md](docs/features/README.md)).
 - Batch 4 (v0.4), "Frame and case", under way; its outline was re-read with the owner
   (2026-12-08). Step 21b (planets against the sky) and step 22 (the frame:
-  [frame.md](docs/features/frame.md)) done.
+  [frame.md](docs/features/frame.md)) done, then a cleanup of all of `Sources/` with no
+  behavior change (the plan's table).
 - Next: step 23, the case and its covers, which also holds the Main, Back, Dial and Parapegma
   Plates (`docs/plan.md`).
 
@@ -270,6 +271,9 @@ Changes to how we work that aren't specific to this project, to copy back into
 - `docs/howto.md`, "Batch-end checks": at the end of a part or release, audit its "done when"
   list condition by condition (a test or a run for each) before tagging; added here as a
   project-specific check in step 9b, but nothing in it is specific to this project.
+- `docs/howto.md`, "Checking a cleanup": record the old commit's outputs twice and compare the two
+  before using them as a baseline; something can change from run to run on unchanged code (here,
+  mesh handles from a dictionary's order), and it is cheaper to find that before the cleanup.
 
 ## Where things are
 

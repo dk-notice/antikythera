@@ -248,3 +248,19 @@ and the rules a step must respect.
 <!-- This project's own steps for the shared procedures above, under the procedure's name: e.g.
 "### Docs for a step" (pictures to regenerate, an extra doc to update), "### Checking a cleanup"
 (this project's reference outputs), "### Undoing a step" (an extra build step). Empty is fine. -->
+
+### Checking a cleanup
+
+What to record before and after (the cleanup before step 23 used all three; none is kept in the
+repository):
+
+- The command line's outputs, compared byte for byte: `--readout` at both ends of the date range
+  and with each option, `--glyphs`, `--connections`, `--train` for every output, `--layout` for both
+  faces and every train, and `--render` of each view, the plates hidden, exploded, cut away, the
+  evidence view and one train. Renders and SVGs come out byte-identical run to run on the same Mac;
+  the "Wrote … to <path>" lines need the path blanked.
+- A throwaway test that writes every drawn part's name, class, transform and material bits, and a
+  hash of every uploaded mesh, for several moments, option sets, explode amounts, evidence views and
+  labels. Compare with each mesh handle replaced by its mesh's hash: the plate labels' handles
+  change from run to run (`docs/bugs.md`).
+- The full `scripts/test.sh`, the same test count, all passing.
