@@ -887,6 +887,15 @@ proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 2
   hypothetical part is drawn (default on; off with `--hypothetical hidden`; off for `--train
   metonic`; on for `--train callippic`); every non-default option named with its tag (a test over
   all options); metadata round-trips for a still and a short video.
+
+  It covers the other picture outputs too, pictures only (owner, 2026-12-09): `--layout` SVG
+  drawings (back, front, one train) get the credit as a small text line in a corner, its
+  "Hypothetical" line from what the drawing shows (the Callippic dial on the back, the planet
+  trains), plus the full record in an SVG `<metadata>` element; the control channel's `capture`
+  gets the same line and PNG text chunks as `--render`. `--credit off` turns it off for all of
+  them. The text outputs (`--readout`, `--glyphs`, `--connections`, `--train` text) stay plain,
+  with no header (owner decided). Tests as for stills, plus: each picture output carries the
+  credit by default and drops it with `--credit off`.
 - **36 — Batch-end checks and v1.2.**
 
 ### Batch 8 (v1.3) — The real sky
