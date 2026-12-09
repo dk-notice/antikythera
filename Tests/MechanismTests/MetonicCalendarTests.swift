@@ -59,6 +59,55 @@ import Testing
         #expect(repeated.metonicMonth.description == "IV Machaneus (repeated)")
     }
 
+    /// A day is skipped in 22 of each turn's 47 months, the same day on every turn: 110 months of
+    /// 29 days and 125 of 30, 6940 days in the cycle [IAM2016 §4.5; J2020 §2].
+    @Test func skippedDaysMakeTheCycle6940Days() {
+        let cells = 1...235
+        #expect(MetonicCalendar.skippedDayByRadius.count == 22)
+        #expect(cells.filter { MetonicCalendar.skippedDay(inCell: $0) != nil }.count == 110)
+        #expect(cells.reduce(0) { $0 + MetonicCalendar.dayNumbers(inCell: $1).count } == 6940)
+        for radius in 1...47 {
+            let skipped = (0..<5).map { MetonicCalendar.skippedDay(inCell: radius + 47 * $0) }
+            #expect(Set(skipped).count == 1, "radius \(radius)")
+        }
+    }
+
+    /// The numerals that survive inside the innermost turn [IAM2016 §4.4 ii]: e1 1, e33 2, e35 6,
+    /// e37 11, e39 15, e41 19, e43 23, e45 27.
+    @Test func everySurvivingSkippedDayIsOnItsRadius() {
+        let survivors = [1: 1, 33: 2, 35: 6, 37: 11, 39: 15, 41: 19, 43: 23, 45: 27]  // [IAM2016 §4.4 ii]
+        for (radius, day) in survivors { #expect(MetonicCalendar.skippedDay(inCell: radius) == day, "e\(radius)") }
+    }
+
+    /// The skipped days fall every 64 or 65 days of the 30-day count, across the cycle's end too
+    /// [IAM2016 §4.5; F2008]: Geminos's 64-day scheme, evened out.
+    @Test func skippedDaysAreSixtyFourOrSixtyFiveDaysApart() {
+        // Where each skip falls in the count of nominal 30-day months, over two cycles.
+        let skips = (1...470).compactMap { cell -> Int? in
+            MetonicCalendar.skippedDay(inCell: (cell - 1) % 235 + 1).map { 30 * (cell - 1) + $0 }
+        }
+        let gaps = Set(zip(skips, skips.dropFirst()).map { $1 - $0 })
+        #expect(gaps == [64, 65])
+    }
+
+    /// The day read from the pointer's place in its cell: the month's days in equal shares, its
+    /// skipped day never read. Cell 1 skips day 1, so Phoinikaios of year 1 begins on day 2.
+    @Test func dayWithinTheMonthSkipsItsDay() {
+        #expect(MetonicCalendar.day(inCell: 1, through: Fraction(0)) == 2)
+        #expect(MetonicCalendar.day(inCell: 1, through: Fraction(1)) == 30)
+        #expect(MetonicCalendar.day(inCell: 2, through: Fraction(0)) == 1)
+        #expect(MetonicCalendar.day(inCell: 2, through: Fraction(29, 30)) == 30)
+        #expect(MetonicCalendar.day(inCell: 2, through: Fraction(1, 2)) == 16)
+        for cell in 1...235 {
+            let read = Set((0..<300).map { MetonicCalendar.day(inCell: cell, through: Fraction(Int128($0), 300)) })
+            #expect(read == Set(MetonicCalendar.dayNumbers(inCell: cell)), "cell \(cell)")
+        }
+        let start = BackDials(at: yearOne.adding(days: Fraction(1, 10)))
+        #expect(start.metonicCellNumber == 1 && start.metonicDay == 2)
+        let middle = BackDials(at: yearOne.adding(days: month * Fraction(3, 2)))
+        #expect(middle.metonicCellNumber == 2 && middle.metonicDay == 16)
+    }
+
     /// The Games dial's year 1 (Isthmia and Olympia) begins about a month after Metonic year 1, at
     /// its tilted divider, and it moves on a year every 365¼ days, through the festivals of
     /// [J2020 Table 4].

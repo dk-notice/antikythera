@@ -99,6 +99,12 @@ public struct BackDials: Sendable, Equatable {
     /// The calendar month the Metonic pointer is in: year of the cycle, month and its name.
     public var metonicMonth: MetonicCalendar.Month { MetonicCalendar.month(inCell: metonicCellNumber) }
 
+    /// The calendar day within the Metonic pointer's month, 1 ... 30, never its skipped day
+    /// (`MetonicCalendar.day(inCell:through:)`).
+    public var metonicDay: Int {
+        MetonicCalendar.day(inCell: metonicCellNumber, through: metonicCell - Fraction(Int128(metonicCellNumber - 1)))
+    }
+
     /// The Saros pointer's cell, numbered from 1 as on the dial.
     public var sarosCellNumber: Int { min(Int(sarosCell.floor) + 1, 223) }
 

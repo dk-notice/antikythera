@@ -32,6 +32,7 @@ enum Readout {
             dragon hand: \(dragonHand(at: moment, options: options))
             pointer reset: \(pointerReset(options.pointerReset))
             metonic: year \(month.year), month \(month); \(cell(dials.metonicCell, of: 235))\(stopped(dials.metonicStop))
+            metonic day: \(metonicDay(dials))
             saros: \(cell(dials.sarosCell, of: 223))\(stopped(dials.sarosStop))
             saros glyph: \(dials.sarosStop == nil ? currentGlyph(dials.sarosCellNumber, at: moment, options: options) : stoppedGlyph)
             next saros glyph: \(dials.sarosStop == nil ? nextGlyph(after: dials.sarosCellNumber, at: moment, options: options) : stoppedGlyph)
@@ -159,6 +160,15 @@ enum Readout {
 
     /// Nothing while a spiral pointer runs; "; reset needed, stopped at the outer end of the slot"
     /// while the manual reset holds it.
+    /// "16 of Kraneios (a 30-day month)", or "2 of Phoinikaios (a 29-day month, day 1 skipped)":
+    /// the day read from the pointer's place in its cell (`MetonicCalendar.day(inCell:through:)`).
+    static func metonicDay(_ dials: BackDials) -> String {
+        if dials.metonicStop != nil { return "none until the pointer is reset" }
+        let cell = dials.metonicCellNumber
+        let length = MetonicCalendar.skippedDay(inCell: cell).map { "a 29-day month, day \($0) skipped" } ?? "a 30-day month"
+        return "\(dials.metonicDay) of \(dials.metonicMonth.name) (\(length))"
+    }
+
     static func stopped(_ stop: BackDials.SpiralStop?) -> String {
         switch stop {
         case nil: ""
