@@ -97,6 +97,18 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// The Dial Plate's sliding catches and their bearings on the Parapegma Plates: one catch and
         /// one bearing survive in Fragment C [IAM2016 §3.2, §3.9].
         case dialPlateCatch
+        /// The Back Cover: pieces of it, with its inscription, in Fragments A, B, E and 19
+        /// [IAM2016 §5.2].
+        case backCover
+        /// The Back Cover's catches: one, in its bottom right corner, in Fragment F [FJ2012
+        /// §1.4.1], though IAM2016 §5.2 notes that piece may be from another plate.
+        case backCoverCatch
+        /// The Front Cover's plate, with its inscription: Fragment G and small fragments
+        /// [IAM2016 §6.1].
+        case frontCover
+        /// The moulding round the Front Cover: Fragment 3 survives, but framing the cover is the
+        /// 2021 model's suggestion [F2021-SI §2.4.2].
+        case frontCoverMoulding
 
         // The front plates and b1.
         /// The Dial Plate round the dial, with the zodiac and the calendar ring's sink: Fragment C,
@@ -153,11 +165,11 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
 
     public static func part(_ part: Part) -> Evidence {
         switch part {
-        case .caseWood, .batten, .parapegmaRivet, .dialPlateCatch,
+        case .caseWood, .batten, .parapegmaRivet, .dialPlateCatch, .backCover, .backCoverCatch, .frontCover,
              .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
              .fragmentD, .spokeDBlock, .spokeFixing, .crankAxle:
             .survives
-        case .parapegmaRail, .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,
+        case .parapegmaRail, .frontCoverMoulding, .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,
              .datePointer, .moonPointer:
             .reconstructed
         case .callippicScale, .callippicPointer, .lunarTableFixing, .crankKnob, .frontGearing, .planetRing, .trueSun,

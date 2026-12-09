@@ -4,15 +4,17 @@ import Mechanism
 /// The case's parts as solids (`Case`, step 23a), each built where it stands in the scene, so it
 /// is drawn with no offset: the box (four walls, the right one with the crank's hole, and the
 /// back plate's ledge), the Main Plate's battens, the rails behind the Parapegma Plates, and the
-/// Dial Plate's catches with their bearings on the Parapegma Plates. The rivets are shafts
-/// (`ShaftShape`).
+/// Dial Plate's catches with their bearings on the Parapegma Plates; and the covers (step 23b):
+/// the Back Cover with its catches, and the Front Cover's plate and moulding. The rivets are
+/// shafts (`ShaftShape`).
 public enum CaseShape {
-    /// The box: top and bottom walls the whole width, the side walls between them, and the ledge
-    /// inside in front of the back plate. Touching closed solids.
+    /// The box: top and bottom walls the whole width, with the slots the Back Cover's bolts run
+    /// into, the side walls between them, and the ledge inside in front of the back plate.
+    /// Touching closed solids.
     public static func box() -> Mesh {
         let o = Case.outside, i = Case.inside, depth = Case.depth
-        var mesh = slab(x: o.minX...o.maxX, y: i.maxY...o.maxY, z: depth)
-        mesh.append(slab(x: o.minX...o.maxX, y: o.minY...i.minY, z: depth))
+        var mesh = slottedWall(side: 1)
+        mesh.append(slottedWall(side: -1))
         mesh.append(slab(x: o.minX...i.minX, y: i.minY...i.maxY, z: depth))
         mesh.append(rightWall())
         let ledge = Outline(outer: Outline.rectangle(minX: i.minX, maxX: i.maxX, minY: i.minY, maxY: i.maxY),
@@ -47,6 +49,31 @@ public enum CaseShape {
         return wall
     }
 
+    /// The top wall (`side` +1) or the bottom one (−1), the whole width, with a slot in its inside
+    /// face for each of the Back Cover's bolts on that side: plain slabs round each slot.
+    static func slottedWall(side: Double) -> Mesh {
+        let o = Case.outside, i = Case.inside, depth = Case.depth
+        func y(_ from: Double, _ to: Double) -> ClosedRange<Double> {
+            // Distances out from the inside face, turned into y for this side.
+            let a = side * (i.maxY + from), b = side * (i.maxY + to)
+            return min(a, b)...max(a, b)
+        }
+        let wall = y(0, Case.wallThickness), beyondSlot = y(Case.slotDepth, Case.wallThickness), slotDepth = y(0, Case.slotDepth)
+        let half = Case.boltWidth / 2 + Case.slotClearance
+        let slots = Case.backCoverCatches.filter { $0.side == side }.map { ($0.x - half)...($0.x + half) }.sorted { $0.lowerBound < $1.lowerBound }
+        var mesh = Mesh()
+        var x = o.minX
+        for slot in slots {
+            mesh.append(slab(x: x...slot.lowerBound, y: wall, z: depth))
+            mesh.append(slab(x: slot, y: beyondSlot, z: depth))
+            mesh.append(slab(x: slot, y: slotDepth, z: depth.lowerBound...Case.slotSpan.lowerBound))
+            mesh.append(slab(x: slot, y: slotDepth, z: Case.slotSpan.upperBound...depth.upperBound))
+            x = slot.upperBound
+        }
+        mesh.append(slab(x: x...o.maxX, y: wall, z: depth))
+        return mesh
+    }
+
     /// Half the side of the block round the crank's hole.
     static let blockHalfSide = 3.0  // chosen (step 23a)
 
@@ -70,21 +97,66 @@ public enum CaseShape {
     /// past the edge, and the bearing's cheeks either side of the bolt. The button's shaft, inside
     /// the plate, isn't drawn.
     public static func dialPlateCatch(_ c: Case.Catch) -> Mesh {
-        let edge = Case.dialEdge
+        sliding(c, edge: Case.dialEdge, button: Case.buttonSpan, bolt: Case.boltSpan)
+    }
+
+    /// A Back Cover catch: the same, its button on the cover's back face and its bolt on the inside
+    /// face, running past the cover's top or bottom edge into a slot in the wall.
+    public static func backCoverCatch(_ c: Case.Catch) -> Mesh {
+        sliding(c, edge: Case.backCoverEdge, button: Case.backCoverButtonSpan, bolt: Case.backCoverBoltSpan)
+    }
+
+    /// A sliding catch on a plate whose edge (top, or mirrored bottom) is at `edge`: the button
+    /// and the bolt with its bearing's cheeks at their depths.
+    static func sliding(_ c: Case.Catch, edge: Double, button: ClosedRange<Double>, bolt: ClosedRange<Double>) -> Mesh {
         func y(_ fromEdge: Double, _ toEdge: Double) -> ClosedRange<Double> {
             // Distances in from the edge (negative: past it), turned into y for this side.
             let a = c.side * (edge - fromEdge), b = c.side * (edge - toEdge)
             return min(a, b)...max(a, b)
         }
-        let button = Case.buttonSpan
         var mesh = ShaftShape.mesh(radius: Case.buttonRadius, length: button.upperBound - button.lowerBound)
             .moved(by: SIMD3(Float(c.x), Float(c.side * (edge - Case.buttonFromEdge)), Float((button.lowerBound + button.upperBound) / 2)))
         let w = Case.boltWidth / 2
-        mesh.append(slab(x: (c.x - w)...(c.x + w), y: y(Case.boltFromEdge, -Case.boltPast), z: Case.boltSpan))
+        mesh.append(slab(x: (c.x - w)...(c.x + w), y: y(Case.boltFromEdge, -Case.boltPast), z: bolt))
         for cheek in cheeks(c) {
-            mesh.append(slab(x: cheek, y: y(Case.dialBearing.upperBound, Case.dialBearing.lowerBound), z: Case.boltSpan))
+            mesh.append(slab(x: cheek, y: y(Case.dialBearing.upperBound, Case.dialBearing.lowerBound), z: bolt))
         }
         return mesh
+    }
+
+    /// The Back Cover: a plain plate in the case's back.
+    public static func backCover() -> Mesh {
+        let r = Case.backCover
+        return slab(x: r.minX...r.maxX, y: r.minY...r.maxY, z: Case.backCoverSpan)
+    }
+
+    /// The Front Cover's plate, square, centered on the dial.
+    public static func frontCover() -> Mesh {
+        let h = Case.frontCoverSide / 2
+        return slab(x: -h...h, y: -h...h, z: Case.frontCoverSpan)
+    }
+
+    /// The Front Cover's moulding: the wall standing on the Dial Plate round the outside (top and
+    /// bottom the whole width, the sides between), the lip across the front from the wall to the
+    /// plate's edge, and the bead round the opening.
+    public static func frontCoverMoulding() -> Mesh {
+        let o = Case.mouldingOutside, i = o - Case.mouldingWall, h = Case.frontCoverSide / 2, wall = Case.mouldingWallSpan
+        var mesh = slab(x: -o...o, y: i...o, z: wall)
+        mesh.append(slab(x: -o...o, y: -o...(-i), z: wall))
+        mesh.append(slab(x: -o...(-i), y: -i...i, z: wall))
+        mesh.append(slab(x: i...o, y: -i...i, z: wall))
+        let lip = Case.lipSpan
+        mesh.append(squareRing(outer: o, inner: h, z: lip))
+        mesh.append(squareRing(outer: h + Case.beadWidth, inner: h, z: lip.upperBound...(lip.upperBound + Case.beadHeight)))
+        return mesh
+    }
+
+    /// A flat square ring centered on the dial.
+    static func squareRing(outer: Double, inner: Double, z: ClosedRange<Double>) -> Mesh {
+        let ring = Outline(outer: Outline.rectangle(minX: -outer, maxX: outer, minY: -outer, maxY: outer),
+                           holes: [Outline.rectangle(minX: -inner, maxX: inner, minY: -inner, maxY: inner).reversed()])
+        return Extrusion.mesh(of: ring, thickness: z.upperBound - z.lowerBound)
+            .moved(by: SIMD3(0, 0, Float((z.lowerBound + z.upperBound) / 2)))
     }
 
     /// The bearing on a Parapegma Plate's back that a catch's bolt runs into: cheeks either side

@@ -144,6 +144,12 @@ public enum Connections {
         part("Parapegma rivet", .parapegmaRivet, .fixed, "Parapegma rail")
         part("Dial Plate catch", .dialPlateCatch, .fixed, "Parapegma catch bearing")
         part("Parapegma catch bearing", .dialPlateCatch, .fixed, "Parapegma Plate")
+        // The covers (step 23b): the Back Cover held by its catches, whose bolts run into slots
+        // in the case's walls; the Front Cover in its moulding, standing on the Dial Plate.
+        part("Back Cover", .backCover, .fixed, "Back Cover catch")
+        part("Back Cover catch", .backCoverCatch, .fixed, "case")
+        part("Front Cover", .frontCover, .fixed, "Front Cover moulding")
+        part("Front Cover moulding", .frontCoverMoulding, .fixed, "Dial Plate")
 
         // The back: each arbor's first gear is driven by a mesh, the rest turn with it; each
         // gear on its axis's shaft but e4, which its posts join to e3 (step 8e).

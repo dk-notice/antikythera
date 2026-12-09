@@ -20,11 +20,12 @@ import Testing
         #expect(o.minX == -o.maxX, "centered on the line b–n–g, as the plates are")
     }
 
-    /// The back plate sits in the walls, its back face flush with theirs, against the ledge in
-    /// front of it; the front plates' faces are flush with the walls' front edges.
+    /// The back plate sits in the walls against the ledge in front of it, the walls running on
+    /// behind it to the Back Cover's back face (step 23b); the front plates' faces are flush with
+    /// the walls' front edges.
     @Test func backPlateSitsInItsRebate() {
         #expect(Case.inside == BackLayout.plate)
-        #expect(Case.depth.lowerBound == BackLayout.backPlateBack)
+        #expect(Case.depth.lowerBound == Case.backCoverSpan.lowerBound && Case.depth.lowerBound < BackLayout.backPlateBack)
         #expect(Case.ledgeSpan.lowerBound == BackLayout.backPlateFront)
         #expect(Case.ledgeWidth > 0 && Case.ledgeWidth < BackLayout.plateMargin)
         #expect(Case.depth.upperBound == FrontLayout.plateFront)

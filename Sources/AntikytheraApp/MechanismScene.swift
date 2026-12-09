@@ -188,7 +188,12 @@ final class MechanismScene {
                           (try scales(hypothetical: false), .engraving, "back dial scales"),
                           (try scales(hypothetical: true), .paleBronze, "Callippic Scale"),
                           (glyphMarks, .engraving, "eclipse glyphs")],
-                  .front: parapegmaPlates + rivets + catches]
+                  .front: parapegmaPlates + rivets + catches,
+                  // The covers (step 23b), each built in place.
+                  .frontCover: [(try placed(CaseShape.frontCover()), .bronze, "Front Cover"),
+                                (try placed(CaseShape.frontCoverMoulding()), .bronze, "Front Cover moulding")],
+                  .backCover: [(try placed(CaseShape.backCover()), .bronze, "Back Cover")]
+                      + (try Case.backCoverCatches.map { (try placed(CaseShape.backCoverCatch($0)), .bronze, "Back Cover catch") })]
         // Fitted clear of every part drawn, whatever the window shows (`PartLabels`).
         partLabels = PartLabels(renderer: renderer) { [unowned self] moment, options, plates in
             self.parts(at: moment, plates: plates, options: options)

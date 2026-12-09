@@ -274,6 +274,11 @@ import Renderer
         #expect(try await Self.send("plates front,back,circular,display,main,case", to: path) == "plates back,case,circular,display,front,main\n")
         #expect(viewer.plates == [.front, .back, .circular, .display, .main, .woodenCase])
         #expect(try frame() == covered)
+        // The Back Cover hides the back dials (step 23b).
+        #expect(try await Self.send("plates front,back,circular,display,main,case,back-cover", to: path)
+                == "plates back,back-cover,case,circular,display,front,main\n")
+        #expect(try frame() != covered)
+        _ = try await Self.send("plates front,back,circular,display,main,case", to: path)
         _ = try await Self.send("view front", to: path)
         #expect(try await Self.send("plates display", to: path) == "plates display\n")
         let displayOnly = try frame()

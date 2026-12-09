@@ -70,11 +70,14 @@ struct ExplodedView: Equatable {
     /// with b1: the crank turns in its wall, and stretched, the wall's hole would slide off the
     /// axle; so the plates and the gearing come out of it, front and back. Its battens and rails
     /// stay in it; the Dial Plate's catches and the Parapegma Plates' rivets and catch bearings
-    /// go with their plates, rather than make thin layers of their own.
+    /// go with their plates, rather than make thin layers of their own. The covers' catches and
+    /// moulding go with their covers (step 23b): the moulding reaches back past the front's
+    /// pointers to the Dial Plate, and as a layer would hold them all together.
     static let anchors = ["a1": "b1", "crank axle": "b1", "crank knob": "b1",
                           "case": "b1", "Main Plate batten": "b1", "Parapegma rail": "b1",
                           "Dial Plate catch": "Dial Plate", "Parapegma catch bearing": "Parapegma Plate",
                           "Parapegma rivet": "Parapegma Plate",
+                          "Back Cover catch": "Back Cover", "Front Cover moulding": "Front Cover",
                                    "q1": "Moon pointer", "Moon phase sphere arbor": "Moon pointer", "Moon phase sphere": "Moon pointer"]
 
     /// How a part takes part in the explosion, with its span of depth (world z, millimeters).

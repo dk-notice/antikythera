@@ -14,9 +14,14 @@
 /// And the wooden case with what holds the plates in it (step 23a): the walls, the Main Plate's
 /// battens, the rails behind the Parapegma Plates. The fixings on the plates themselves (the
 /// Parapegma Plates' rivets, the Dial Plate's catches and their bearings) go with the front plate.
+///
+/// And the covers (step 23b), hidden by default, since shown they hide the dials (owner,
+/// 2026-12-08): the Front Cover with its moulding, and the Back Cover with its catches. The
+/// slots in the case's walls the Back Cover's bolts run into stay with the case.
 enum Plate: String, CaseIterable, Comparable {
     case front, back, circular, display, main
     case woodenCase = "case"
+    case frontCover = "front-cover", backCover = "back-cover"
 
     static func < (a: Plate, b: Plate) -> Bool { a.rawValue < b.rawValue }
 
@@ -37,6 +42,8 @@ enum Plate: String, CaseIterable, Comparable {
         case .display: "Ring display"
         case .main: "Main Plate"
         case .woodenCase: "Case"
+        case .frontCover: "Front Cover"
+        case .backCover: "Back Cover"
         }
     }
 
