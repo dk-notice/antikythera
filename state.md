@@ -121,7 +121,8 @@ Only what a step in any area must respect, one line each, with who decided and w
   the two-sided `ReanchorSkyTests` passing; JPL's modern Sun and Moon are refetched only with
   `scripts/fetch-sky.py`.
 - A part's name is the papers' where they give one (owner, 2026-12-08: front gears by system and
-  teeth, "Mercury 72"; back spindles "arbor e"; 2021's name where sources disagree), a plain
+  teeth, "Mercury 72"; back spindles "arbor e"; 2021's name where sources disagree; named plates
+  and scales and the systems capitalized as most papers write them, generic parts lowercase), a plain
   descriptive one for what this project added; the scheme is in
   [connections.md](docs/features/connections.md). A gear label is also its key in the code, so a
   rename runs through every module and test (step 20a did it with a script over quoted names).

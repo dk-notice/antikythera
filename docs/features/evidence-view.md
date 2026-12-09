@@ -106,7 +106,7 @@ The markings join the evidence view in step 27 (`docs/plan.md`).
   Metonic pointer. Showing exactly which pieces survive is the "fragments in place" idea
   ([ideas.md](../ideas.md)).
 - The engraved markings are not tinted, and the scales, names and glyphs on surviving plates are
-  not split into surviving and reconstructed parts (step 27). The Callippic scale is hidden with
+  not split into surviving and reconstructed parts (step 27). The Callippic Scale is hidden with
   the hypothetical parts.
 - In the plain look, m3, n1, n3, the Strap, the Circular Plate and the Date tube are pale, though
   they are reconstructed, not hypothetical. The plain legend says "hypothetical or inferred".

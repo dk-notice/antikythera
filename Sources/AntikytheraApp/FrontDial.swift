@@ -183,7 +183,7 @@ struct FrontDial {
             Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontLayout.dialPlateHole, outer: FrontLayout.calendarInner, thickness: t)),
                  z: FrontLayout.plateMiddle, material: .bronze, name: "Dial Plate"),
             Part(mesh: try renderer.upload(FrontScalesShape.zodiac(width: engraving, depth: depth)),
-                 z: Self.engravingMiddle, material: .engraving, name: "zodiac scale"),
+                 z: Self.engravingMiddle, material: .engraving, name: "Zodiac Scale"),
         ]
         var floors: [ReconstructionOptions.CalendarRingKind: Part] = [:]
         var engravings: [ReconstructionOptions.CalendarRingKind: Part] = [:]
@@ -194,7 +194,7 @@ struct FrontDial {
                                                                             holeDiameter: FrontDialLayout.holeDiameter)),
                                 z: Self.plateBack + (t - sink) / 2, material: .bronze, name: "Dial Plate")
             engravings[kind] = Part(mesh: try renderer.upload(FrontScalesShape.calendar(kind, width: engraving, depth: depth)),
-                                    z: Self.engravingMiddle, material: .engraving, name: "Egyptian calendar scale")
+                                    z: Self.engravingMiddle, material: .engraving, name: "Egyptian Calendar Scale")
         }
         sinkFloor = floors
         ringEngraving = engravings

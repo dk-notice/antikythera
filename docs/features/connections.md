@@ -17,7 +17,7 @@ q1                          survives, Fragment C  meshes with b0                
 …
 
 Known gaps, by the step that adds what is missing:
-  step 22: the frame that holds the plates and the arbors' bearings (F2021-SI Fig. S16): arbor b, arbor n, …, Back Plate, fixed tube, Dial Plate, Parapegma plate
+  step 22: the frame that holds the plates and the arbors' bearings (F2021-SI Fig. S16): arbor b, arbor n, …, Back Plate, fixed tube, Dial Plate, Parapegma Plate
   step 23: the crank axle's bearing in the case: crank axle
 ```
 
@@ -62,6 +62,11 @@ options (the lunar-day pointer by default).
     golden sphere`, `Date ring`, `Egyptian calendar ring`, `Moon phase sphere`, `Metonic pointer
     bracket` [F2021; F2021-SI; ASCE2014; IAM2016]. Parts this project added, which no paper names,
     have plain names: `k2 bracket`, `e4 post`, `Sub-Plate bar`, `true Sun pin arm`.
+  - Capitals as most of the papers write them: the machine's named plates and scales are proper
+    names (`Back Plate`, `Dial Plate`, `Parapegma Plate`, `Zodiac Scale`, `Egyptian Calendar
+    Scale`, `Callippic Scale`), and so are the systems (`Mercury`, `Nodes`, `true Sun`); generic
+    parts stay lowercase (`arbor e`, `Mercury output tube`, `back dial scales`). The papers
+    aren't fully consistent: IAM2016 writes "Back Plate" 178 times and "back plate" 9.
   Identical parts in one role share a name: the four long pillars are all `long pillar`. The App tags each
   `ScenePart` with its name; the part's evidence class comes from the same entry, so the App
   decides no class of its own.
@@ -156,7 +161,8 @@ reference image stayed the same, and so did every evidence class (`EvidenceViewT
   spindles behind b1 are arbors ("arbor e", 2021's word for the part), front gears go by system
   and teeth, and where sources disagree 2021's name is used, since the model is 2021's (FJ2012's
   "Date Plate" is the Strap, "Superior Planet Plate" the Circular Plate). Parts this project
-  added keep plain descriptive names.
+  added keep plain descriptive names. Capitals follow the papers' majority: named plates and scales
+  and the systems capitalized, generic parts lowercase (owner, 2026-12-08).
 - One driver per part. An epicyclic gear's carrier is found through its holders rather than as
   a second driver, so the table stays one link per part (step 15).
 - The driver links are the chains one train at a time follows ([one-train.md](one-train.md)), so the chains are never typed in a second

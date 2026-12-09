@@ -122,7 +122,7 @@ final class MechanismScene {
         let parapegmaPlates = try [FrontLayout.upperParapegmaPlate, FrontLayout.lowerParapegmaPlate].map { rect in
             (Part(mesh: try renderer.upload(PlateShape.mesh(minX: rect.minX, maxX: rect.maxX, minY: rect.minY,
                                                             maxY: rect.maxY, thickness: FrontLayout.plateThickness)),
-                  offset: SIMD3(0, 0, frontZ)), Material.bronze, "Parapegma plate")
+                  offset: SIMD3(0, 0, frontZ)), Material.bronze, "Parapegma Plate")
         }
         frontDial = try FrontDial(renderer: renderer)
         frontGears = try FrontGearTrains(renderer: renderer)
@@ -134,7 +134,7 @@ final class MechanismScene {
                               offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
         plates = [.back: [(backPlate, .bronze, "Back Plate"),
                           (try scales(hypothetical: false), .engraving, "back dial scales"),
-                          (try scales(hypothetical: true), .paleBronze, "Callippic scale"),
+                          (try scales(hypothetical: true), .paleBronze, "Callippic Scale"),
                           (glyphMarks, .engraving, "eclipse glyphs")],
                   .front: parapegmaPlates]
     }

@@ -114,7 +114,7 @@ public enum Connections {
     /// A back dial's pointer: "Games pointer", "Metonic pointer".
     public static func pointer(_ dial: String) -> String { "\(dial.prefix(1).uppercased())\(dial.dropFirst()) pointer" }
     public static func pointerHub(_ dial: String) -> String { "\(pointer(dial)) bracket" }
-    public static func pointerArbor(_ dial: String) -> String { "\(pointer(dial))'s arbor" }
+    public static func pointerArbor(_ dial: String) -> String { "\(pointer(dial)) arbor" }
 
     /// A planet's parts: "Mars pin", "Venus disk", "Saturn ring".
     public static func planetPart(_ planet: Planet.Name, _ part: String) -> String { "\(planet.title) \(part)" }
@@ -168,7 +168,7 @@ public enum Connections {
         part("Back Plate", .backPlate, .fixed, nil, [frame])
         part("back dial scales", .backMarkings, .fixed, "Back Plate")
         part("eclipse glyphs", .backMarkings, .fixed, "Back Plate")
-        part("Callippic scale", .callippicScale, .fixed, "Back Plate")
+        part("Callippic Scale", .callippicScale, .fixed, "Back Plate")
         for dial in BackDialLayout.subsidiaryDials {
             let kind: Evidence.Part = dial.isHypothetical ? .callippicPointer : dial == BackDialLayout.exeligmos ? .exeligmosPointer : .smallPointer
             part(pointer(dial.name), kind, .turnsWith(shaft(dial.axis)), shaft(dial.axis))
@@ -323,10 +323,10 @@ public enum Connections {
         // The front dial (`FrontDial`): the Dial Plate and its scales, the calendar ring in its
         // sink, the discs on their tubes and what rests on them, the central pointers.
         part("Dial Plate", .dialPlate, .fixed, nil, [frame])
-        part("zodiac scale", .dialPlate, .fixed, "Dial Plate")
-        part("Parapegma plate", .parapegmaPlate, .fixed, nil, [frame])
+        part("Zodiac Scale", .dialPlate, .fixed, "Dial Plate")
+        part("Parapegma Plate", .parapegmaPlate, .fixed, nil, [frame])
         part("Egyptian calendar ring", .calendarRing, .byHand, "Dial Plate")
-        part("Egyptian calendar scale", .calendarRing, .turnsWith("Egyptian calendar ring"), "Egyptian calendar ring")
+        part("Egyptian Calendar Scale", .calendarRing, .turnsWith("Egyptian calendar ring"), "Egyptian calendar ring")
         part("Egyptian calendar ring pin", .calendarRingPeg, .turnsWith("Egyptian calendar ring"), "Egyptian calendar ring")
         part("Date ring", .datePointer, .turnsWith(tube(.date)), tube(.date))
         part("Date pointer", .datePointer, .turnsWith("Date ring"), "Date ring")
