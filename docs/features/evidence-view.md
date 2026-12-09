@@ -18,7 +18,8 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
     Plates and the Front Cover's moulding);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's
     gearing and rings with their arbors and tubes, the Dragon Hand, the Callippic gearing, the
-    lunar-day pointer, the crank's knob, the fixings added in step 8e).
+    lunar-day pointer, the crank's knob, the fixings added in step 8e, the rings' markings and
+    the Earth's dome).
 - **Hide hypothetical parts** (the evidence-only preset) leaves every pale part out. The front is
   left with the Date and Moon pointers on the Date ring. This is how the Thessaloniki team's
   models show the machine: only what is proven [AUTH2019].

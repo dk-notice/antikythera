@@ -8,6 +8,9 @@ planet's stations, its greatest distances from the Sun, its conjunctions, and th
 them, Venus (Φωσφόρος) and Jupiter (Φαέθων) by name [IAM2016 §6.1]. 43 consecutive lines survive,
 each broken off at both ends, on Fragments G, 26 and 29 and the accretion's offsets.
 
+In the 2021 model, index letters on the planets' rings point into these lines, Α to Ω
+([ring-markings.md](ring-markings.md)); the lines' starts, where the letters would stand, are lost.
+
 The text was on the outside face, upright [IAM2016 §6.1]. So with the Front Cover shown, it reads
 straight away from the front, over the dial it covers.
 
