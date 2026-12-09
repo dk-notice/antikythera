@@ -36,9 +36,9 @@ public enum Trains {
         /// phase sphere, which brings in the Moon pointer that carries it.
         var ends: [String] {
             switch self {
-            case .sun: ["golden sphere"]
+            case .sun: ["little golden sphere"]
             case .date: ["Date pointer"]
-            case .moon: ["phase sphere"]
+            case .moon: ["Moon phase sphere"]
             case .nodes: ["Dragon Hand"]
             case .mercury, .venus, .mars, .jupiter, .saturn:
                 [Connections.planetPart(planet!, "stone")]
@@ -103,7 +103,7 @@ public enum Trains {
     }
 
     /// What one-train view draws: the train's parts, and the shafts and tubes they turn on, so
-    /// no gear floats (l1 and l2 joined by shaft l in the Metonic train, the 51 on the fixed
+    /// no gear floats (l1 and l2 joined by arbor l in the Metonic train, the 51 on the fixed
     /// tube). A nested tube turns on the one inside it, so those are followed in to the center.
     /// Only holders are followed, never drives: what else turns on a shaft isn't drawn. The
     /// plates that hold a part (the back plate, the sub-plate) are left to the plates setting.
@@ -124,7 +124,7 @@ public enum Trains {
     /// the one inside it.
     static let nestedTubes: Set<String> = Set(
         [FrontGearLayout.Tube.fixed, .meanSun, .nodes, .mercury, .venus].map(Connections.tube)
-            + [CircularPlateLayout.Tube.trueSun, .mars, .jupiter, .saturn].map(Connections.tube) + ["Moon arbor"])
+            + [CircularPlateLayout.Tube.trueSun, .mars, .jupiter, .saturn].map(Connections.tube) + ["central arbor"])
 
     /// Holders that bear a part on its own axis without carrying it round: the nested tubes, and
     /// the back shafts, which carry their first arbor's gears and let others turn on them (e3 on

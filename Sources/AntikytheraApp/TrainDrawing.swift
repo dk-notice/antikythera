@@ -265,7 +265,9 @@ enum TrainDrawing {
         for gear in circles.sorted(by: { $0.radius > $1.radius }) {
             let c = page(gear.center, gear.face)
             let reach = gear.radius + 1.6
-            let halfWidth = Double("\(gear.label) · \(gear.teeth)".count) * size * 0.28
+            // A front gear's name already ends with its teeth ("Mercury 72"): not repeated.
+            let text = gear.label.hasSuffix(" \(gear.teeth)") ? gear.label : "\(gear.label) · \(gear.teeth)"
+            let halfWidth = Double(text.count) * size * 0.28
             func box(_ degrees: Double) -> (at: (Double, Double), x: ClosedRange<Double>, y: ClosedRange<Double>) {
                 let d = degrees * .pi / 180
                 let at = (c.x + reach * sin(d), c.y - reach * cos(d) + 0.8)
@@ -276,7 +278,7 @@ enum TrainDrawing {
             placed.append((chosen.x, chosen.y))
             let at = chosen.at
             // A white outline drawn first, then the label over it, so lines under it don't hide it.
-            let words = LayoutDrawing.escaped("\(gear.label) · \(gear.teeth)")
+            let words = LayoutDrawing.escaped(text)
             let place = ##"x="\##(f(at.0))" y="\##(f(at.1))" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="2.2""##
             lines.append(##"<text \##(place) fill="#ffffff" stroke="#ffffff" stroke-width="0.7">\##(words)</text>"##)
             lines.append(##"<text class="train-label" \##(place) fill="\##(bronze)">\##(words)</text>"##)

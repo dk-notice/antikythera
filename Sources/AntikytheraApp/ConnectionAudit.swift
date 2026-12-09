@@ -40,7 +40,8 @@ enum ConnectionAudit {
         let rows = [("Part", "Class", "Driven by", "Held by")] + entries.map { entry in
             var held = entry.heldBy ?? "nothing drawn (gap)"
             if isHeldOnlyByHypothetical(entry) { held += ", held only by a hypothetical part" }
-            return (entry.part, "\(entry.evidence)", entry.drive?.text ?? "nothing drawn (gap)", held)
+            let fragment = Evidence.fragment(ofGear: entry.part).map { ", Fragment \($0)" } ?? ""
+            return (entry.part, "\(entry.evidence)\(fragment)", entry.drive?.text ?? "nothing drawn (gap)", held)
         }
         let widths = (rows.map(\.0.count).max()!, rows.map(\.1.count).max()!, rows.map(\.2.count).max()!)
         func pad(_ text: String, _ width: Int) -> String { text.padding(toLength: width, withPad: " ", startingAt: 0) }

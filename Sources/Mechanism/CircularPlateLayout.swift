@@ -92,8 +92,8 @@ public enum CircularPlateLayout {
     /// seen from the front, as F2021 Fig. 6a draws it.
     static let axis52: PlanePoint = {
         let center = PlanePoint(x: 0, y: 0)
-        let toFixed = FrontGearLayout.distance("fixed 56", "52"), toSun = FrontGearLayout.distance("52", "true sun 56")
-        let candidates = [true, false].map { BackLayout.meeting("52", center, toFixed, trueSunAxis, toSun, left: $0) }
+        let toFixed = FrontGearLayout.distance("fixed gear 56", "gear 52"), toSun = FrontGearLayout.distance("gear 52", "true Sun 56")
+        let candidates = [true, false].map { BackLayout.meeting("gear 52", center, toFixed, trueSunAxis, toSun, left: $0) }
         let sunDirection = FrontGearAngles.direction(of: trueSunAxis)
         return candidates.first { p in
             let ahead = (FrontGearAngles.direction(of: p) - sunDirection + 360).truncatingRemainder(dividingBy: 360)
@@ -104,7 +104,7 @@ public enum CircularPlateLayout {
     /// The 64 Mars and Jupiter share, measured on F2021 Fig. 6a about 30 mm out, 136° anticlockwise
     /// of the true Sun's 56 (137° clockwise from the figure's top, the 56 at 273°); set where it
     /// meshes the fixed 56, 30.25 mm out.
-    static let axis64 = PlanePoint(x: 0, y: 0).moved(FrontGearLayout.distance("fixed 56", "64"),
+    static let axis64 = PlanePoint(x: 0, y: 0).moved(FrontGearLayout.distance("fixed gear 56", "gear 64"),
                                                      clockwiseFromTwelve: FrontGearLayout.spokeDirection(3) - 136)  // measured on [F2021 Fig. 6a] (step 7e)
 
     // MARK: The superior planets
@@ -194,10 +194,10 @@ public enum CircularPlateLayout {
     /// A Circular Plate gear's axis on b1 unturned.
     static func center(of gear: String) -> PlanePoint? {
         switch gear {
-        case "fixed 56": return PlanePoint(x: 0, y: 0)
-        case "52": return axis52
-        case "true sun 56": return trueSunAxis
-        case "64": return axis64
+        case "fixed gear 56": return PlanePoint(x: 0, y: 0)
+        case "gear 52": return axis52
+        case "true Sun 56": return trueSunAxis
+        case "gear 64": return axis64
         default: break
         }
         for planet in FrontGearing.superiorPlanets {
@@ -232,12 +232,12 @@ public enum CircularPlateLayout {
     /// the nearer gear's back face and its offset stud on through the other gear (`studHubRadius`).
     public static let arbors: [FrontGearLayout.Arbor] = {
         let saturn = FrontGearing.superiorTrain(.saturn)
-        precondition(saturn.second == "52", "CircularPlateLayout: Saturn's third gear rides on the 52")
+        precondition(saturn.second == "gear 52", "CircularPlateLayout: Saturn's third gear rides on the 52")
         var arbors = [
-            FrontGearLayout.Arbor(name: "52", position: axis52, span: layerBottom(pinLayer(.saturn))...frontLayerTop),
-            FrontGearLayout.Arbor(name: "64", position: axis64,
+            FrontGearLayout.Arbor(name: "gear 52", position: axis52, span: layerBottom(pinLayer(.saturn))...frontLayerTop),
+            FrontGearLayout.Arbor(name: "gear 64", position: axis64,
                                   span: layerBottom(min(pinLayer(.mars), pinLayer(.jupiter)))...frontLayerTop),
-            FrontGearLayout.Arbor(name: "true sun 56", position: trueSunAxis,
+            FrontGearLayout.Arbor(name: "true Sun 56", position: trueSunAxis,
                                   span: (layerMiddle(crankLayer) - crankThickness / 2)...frontLayerTop),
         ]
         for planet in FrontGearing.superiorPlanets {
@@ -245,15 +245,15 @@ public enum CircularPlateLayout {
             arbors.append(FrontGearLayout.Arbor(name: t.idler, position: idlerAxis(planet), span: layerBottom(pinLayer(planet))...plateBack))
             let near = max(pinLayer(planet), slotLayer(planet)), far = min(pinLayer(planet), slotLayer(planet))
             let (hubAxis, studAxis) = pinGearIsOnHub(planet) ? (pinGearAxis(planet), slotAxis(planet)) : (slotAxis(planet), pinGearAxis(planet))
-            arbors.append(FrontGearLayout.Arbor(name: "\(planet) stud", position: studAxis, span: layerBottom(far)...layerBottom(near)))
-            arbors.append(FrontGearLayout.Arbor(name: "\(planet) hub", position: hubAxis, span: layerBottom(near)...plateBack))
+            arbors.append(FrontGearLayout.Arbor(name: "\(planet.title) stud", position: studAxis, span: layerBottom(far)...layerBottom(near)))
+            arbors.append(FrontGearLayout.Arbor(name: "\(planet.title) hub", position: hubAxis, span: layerBottom(near)...plateBack))
         }
         return arbors
     }()
 
     /// The arbor's radius: the hubs' are `studHubRadius`, the others an ordinary arbor's.
     public static func radius(of arbor: FrontGearLayout.Arbor) -> Double {
-        for planet in FrontGearing.superiorPlanets where arbor.name == "\(planet) hub" { return studHubRadius(planet) }
+        for planet in FrontGearing.superiorPlanets where arbor.name == "\(planet.title) hub" { return studHubRadius(planet) }
         return FrontGearLayout.arborRadius
     }
 

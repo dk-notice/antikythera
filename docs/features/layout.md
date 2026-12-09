@@ -90,7 +90,7 @@ or the one that keeps gears apart is taken.
 | f | 15.58, −64.03 | chosen: meets e4 ~ f1 and f2 ~ g1, clear of h and i |
 | i | −25.3, −71.9 | measured: 26.4 mm from g, up and right seen from the back [F2008 Fig. 2], just inside the Saros spiral's 3 o'clock [J2020 §2] |
 | h | −16.89, −86.15 | chosen: meets g2 ~ h1 and h2 ~ i1, away from f |
-| p | 12.77, 79.07 | chosen: meets n2 ~ p1 and p2 ~ callippic, away from m3 |
+| p | 12.77, 79.07 | chosen: meets n2 ~ p1 and p2 ~ Callippic 60, away from m3 |
 
 k1 and k2 ride on the e3/e4 table and move with it, so they have no fixed place: where they are at a moment is `LunarTable` ([back-gearing-3d.md](back-gearing-3d.md)).
 
@@ -101,7 +101,7 @@ k1 and k2 ride on the e3/e4 table and move with it, so they have no fixed place:
 | m3 | 27 | 6.29 | e3's tooth size (module 0.466), the gear it drives |
 | n1 | 53 | 13.85 | closes b–m–n: 65 − 47 − m2's 3.9 − 0.25; its tips cut to 14.2 to clear m2's shallow roots ([back-gearing-3d.md](back-gearing-3d.md)) |
 | n3 | 57 | 11.65 | closes n–o's 24.4 mm with o1; F2008-SI notes n3 "might have been made slightly smaller to avoid binding" |
-| n2, p1, p2, callippic | 15, 60, 12, 60 | 3.75, 15, 3, 15 | module 0.5 |
+| n2, p1, p2, Callippic 60 | 15, 60, 12, 60 | 3.75, 15, 3, 15 | module 0.5 |
 
 Their teeth reach one module either side of the pitch circle (n1's tips less), and they are 1.3 mm thick, the
 surviving gears' average [FJ2012].
@@ -348,7 +348,8 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - The front face's layout, as drawn here, approved (owner, 2026-12-06).
 - The back face's layout, as drawn here, approved (owner, 2026-12-06).
 - One train's drawing picks its face from the train, the Moon's both side by side, and `--face`
-  is refused with `--train`; each gear is labelled with its name and teeth, and the turns go in the
+  is refused with `--train`; each gear is labelled with its name and teeth (the teeth once:
+  "Mercury 72", whose name holds them, step 20a), and the turns go in the
   table below, as long fractions beside each circle would bury the drawing (owner, 2026-12-08,
   step 18 proposal).
 - The check that a train's meshing gears touch allows 0 to 0.5 mm beyond the pitch radii, not

@@ -89,17 +89,17 @@ public enum FrontGearAngles {
     /// is the Sun on Hipparchos' eccentre, turned that same fixed angle, and so is the follower
     /// that points at it (`Sun`; `FrontGearingTests`).
     static let trueSunPinOnGear: Double = {
-        let axis = direction(of: center(of: "true sun 56", at: Epoch.moment))
+        let axis = direction(of: center(of: "true Sun 56", at: Epoch.moment))
         let alongSpoke = axis - FrontDials(at: Epoch.moment).datePointer
         let apogee = FrontLayout.direction(ofLongitude: Sun.apogee).doubleValue
-        return (apogee + alongSpoke) * .pi / 180 - angle(of: "true sun 56", at: Epoch.moment)
+        return (apogee + alongSpoke) * .pi / 180 - angle(of: "true Sun 56", at: Epoch.moment)
     }()
 
     /// The true Sun's pin at `moment`: on the crank of the 56's arbor, the eccentricity's distance
     /// from the gear's axis (`CircularPlateLayout.trueSunPinDistance`).
     public static func trueSunPin(at moment: Moment) -> PlanePoint {
-        let degrees = (angle(of: "true sun 56", at: moment) + trueSunPinOnGear) * 180 / .pi
-        return center(of: "true sun 56", at: moment).moved(CircularPlateLayout.trueSunPinDistance, clockwiseFromTwelve: degrees)
+        let degrees = (angle(of: "true Sun 56", at: moment) + trueSunPinOnGear) * 180 / .pi
+        return center(of: "true Sun 56", at: moment).moved(CircularPlateLayout.trueSunPinDistance, clockwiseFromTwelve: degrees)
     }
 
     /// The true Sun's follower at `moment`, degrees clockwise from 12, 0 ..< 360: it pivots on the

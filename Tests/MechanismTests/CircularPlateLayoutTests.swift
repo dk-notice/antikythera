@@ -13,10 +13,10 @@ import Testing
     /// 2021 model lines its outputs up with the spokes [F2021-SI p.51]; the 52 between it and the
     /// fixed 56, clockwise of it as Fig. 6a draws it.
     @Test func trueSunGearStandsOnSpokeD() {
-        let p = FrontGearLayout.center(of: "true sun 56")
+        let p = FrontGearLayout.center(of: "true Sun 56")
         #expect(abs(p.distance(to: Self.origin) - 41.2) < 1e-9)
         #expect(abs(FrontGearAngles.direction(of: p) - FrontGearLayout.spokeDirection(3).truncatingRemainder(dividingBy: 360)) < 1e-9)
-        let ahead = FrontGearAngles.direction(of: FrontGearLayout.center(of: "52")) - FrontGearAngles.direction(of: p)
+        let ahead = FrontGearAngles.direction(of: FrontGearLayout.center(of: "gear 52")) - FrontGearAngles.direction(of: p)
         #expect(ahead > 0 && ahead < 90, "52 is \(ahead)° from the true Sun's 56")
     }
 
@@ -25,9 +25,9 @@ import Testing
     /// the true Sun seen from the front [F2021-SI p.51]; each pin gear the offset o from it
     /// [F2021-SI Table S9].
     @Test func superiorGearsStandOnTheirSpokes() {
-        let p64 = FrontGearLayout.center(of: "64")
+        let p64 = FrontGearLayout.center(of: "gear 64")
         #expect(abs(p64.distance(to: Self.origin) - 30.25) < 1e-9)
-        let behind = FrontGearAngles.direction(of: FrontGearLayout.center(of: "true sun 56")) - FrontGearAngles.direction(of: p64)
+        let behind = FrontGearAngles.direction(of: FrontGearLayout.center(of: "true Sun 56")) - FrontGearAngles.direction(of: p64)
         #expect(abs(behind - 136) < 1e-9)
         for (planet, spoke) in [(Planet.Name.mars, 2), (.jupiter, 1), (.saturn, 0)] {
             let t = FrontGearing.superiorTrain(planet)
@@ -115,7 +115,7 @@ import Testing
         for moment in FrontGearLayoutTests.moments {
             let r = FrontGearAngles.trueSunPin(at: moment).distance(to: Self.origin)
             #expect(follower.slot.contains(r), "the true Sun's pin at \(r) mm, outside the slot")
-            let gear = FrontGearAngles.direction(of: FrontGearAngles.center(of: "true sun 56", at: moment))
+            let gear = FrontGearAngles.direction(of: FrontGearAngles.center(of: "true Sun 56", at: moment))
             let off = abs(FrontGearAngles.trueSunFollower(at: moment) - gear).truncatingRemainder(dividingBy: 360)
             #expect(min(off, 360 - off) <= asin(1.0 / 24) * 180 / .pi + 1e-9)
         }
@@ -143,10 +143,10 @@ import Testing
             let pin = FrontGearAngles.superiorPin(planet, at: moment).turned(-b1)
             parts.append(Part(name: "pin \(planet)", footprint: .circle(pin, FrontGearLayout.pinRadius), depth: layout.pinSpan(planet)))
         }
-        parts.append(Part(name: "sub-plate", footprint: .circle(origin, layout.subPlateRadius), depth: layout.subPlateSpan, isCentral: true))
+        parts.append(Part(name: "Sub-Plate", footprint: .circle(origin, layout.subPlateRadius), depth: layout.subPlateSpan, isCentral: true))
         // The sub-plate's bar and the rivets stand still while b1 turns: in b1's frame they go round backwards.
         let bar = layout.subPlateBarDirection - b1
-        parts.append(Part(name: "sub-plate bar", footprint: .bar(origin.moved(layout.subPlateBarReach.lowerBound, clockwiseFromTwelve: bar),
+        parts.append(Part(name: "Sub-Plate bar", footprint: .bar(origin.moved(layout.subPlateBarReach.lowerBound, clockwiseFromTwelve: bar),
                                                                  origin.moved(layout.subPlateBarReach.upperBound, clockwiseFromTwelve: bar),
                                                                  layout.subPlateBarWidth / 2),
                           depth: layout.subPlateBarSpan))
@@ -161,7 +161,7 @@ import Testing
         }
         let crank = layerSpan(layout.layerMiddle(layout.crankLayer), layout.crankThickness)
         let followerDepth = layerSpan(layout.layerMiddle(layout.followerLayer), layout.followerThickness)
-        parts.append(Part(name: "crank", footprint: .circle(FrontGearLayout.center(of: "true sun 56"), layout.crankRadius), depth: crank))
+        parts.append(Part(name: "crank", footprint: .circle(FrontGearLayout.center(of: "true Sun 56"), layout.crankRadius), depth: crank))
         parts.append(Part(name: "pin", footprint: .circle(FrontGearAngles.trueSunPin(at: moment).turned(-b1), FrontGearLayout.pinRadius),
                           depth: followerDepth.lowerBound...crank.lowerBound))
         let follower = layout.follower, direction = FrontGearAngles.trueSunFollower(at: moment) - b1
@@ -200,19 +200,19 @@ import Testing
     static func touchOnPurpose(_ a: Part, _ b: Part) -> Bool {
         let names = Set([a.name, b.name])
         if FrontGearing.meshes.contains(where: { names == [$0.driver, $0.driven] }) { return true }
-        let pairs: [Set<String>] = [["52", "arbor 52"], ["64", "arbor 64"], ["true sun 56", "arbor true sun 56"], ["crank", "arbor true sun 56"],
+        let pairs: [Set<String>] = [["gear 52", "arbor gear 52"], ["gear 64", "arbor gear 64"], ["true Sun 56", "arbor true Sun 56"], ["crank", "arbor true Sun 56"],
                                     ["crank", "pin"], ["pin", "follower"], ["follower", "follower hub"], ["follower", "tube trueSun"],
-                                    ["follower hub", "tube trueSun"], ["fixed 56", "sub-plate"], ["pillar long 1", "tenon long 1"],
+                                    ["follower hub", "tube trueSun"], ["fixed gear 56", "Sub-Plate"], ["pillar long 1", "tenon long 1"],
                                     ["pillar long 2", "tenon long 2"], ["pillar long 3", "tenon long 3"], ["pillar long 4", "tenon long 4"]]
         if pairs.contains(names) { return true }
-        if names == ["sub-plate", "sub-plate bar"] { return true }
-        if names.contains(where: { $0.hasPrefix("bar rivet") }) && names.contains("sub-plate bar") { return true }
-        if names.contains(where: { $0.hasPrefix("56 rivet") }) && names.contains("fixed 56") { return true }
+        if names == ["Sub-Plate", "Sub-Plate bar"] { return true }
+        if names.contains(where: { $0.hasPrefix("bar rivet") }) && names.contains("Sub-Plate bar") { return true }
+        if names.contains(where: { $0.hasPrefix("56 rivet") }) && names.contains("fixed gear 56") { return true }
         if superiorTouchOnPurpose(names) { return true }
         if a.name.hasPrefix("tube") && b.name.hasPrefix("tube") { return true }
         for (part, other) in [(a, b), (b, a)] where part.isCentral && other.name.hasPrefix("tube") {
             if case .circle(_, let r) = other.footprint {
-                let bore = part.name == "fixed 56" || part.name == "sub-plate" ? CircularPlateLayout.boreRadius : FrontGearLayout.tubeRadius(.venus)
+                let bore = part.name == "fixed gear 56" || part.name == "Sub-Plate" ? CircularPlateLayout.boreRadius : FrontGearLayout.tubeRadius(.venus)
                 // An output gear sits on its own tube; the tubes inside it pass through its bore.
                 let outputTube: [String: CircularPlateLayout.Tube] = [FrontGearing.superiorTrain(.mars).output: .mars,
                                                                       FrontGearing.superiorTrain(.jupiter).output: .jupiter,
@@ -232,8 +232,8 @@ import Testing
             let t = FrontGearing.superiorTrain(planet)
             let (onHub, onStud) = CircularPlateLayout.pinGearIsOnHub(planet) ? (t.pinGear, t.slotGear) : (t.slotGear, t.pinGear)
             let pairs: [Set<String>] = [[t.third, "arbor \(t.second)"], [t.idler, "arbor \(t.idler)"],
-                                        [onHub, "arbor \(planet) hub"], [onStud, "arbor \(planet) stud"],
-                                        ["arbor \(planet) hub", "arbor \(planet) stud"],
+                                        [onHub, "arbor \(planet.title) hub"], [onStud, "arbor \(planet.title) stud"],
+                                        ["arbor \(planet.title) hub", "arbor \(planet.title) stud"],
                                         ["pin \(planet)", t.pinGear], ["pin \(planet)", t.slotGear],
                                         [t.output, "tube \(planet)"]]
             if pairs.contains(names) { return true }

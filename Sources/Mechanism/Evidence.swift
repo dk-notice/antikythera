@@ -19,7 +19,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
     case reconstructed
     case hypothetical
 
-    /// The 30 surviving gears [F2021-SI Table S8], 27 of them in Fragment A [F2021-SI p.1–2].
+    /// The 30 surviving gears [F2021-SI Table S8], 27 of them in Fragment A [F2021 p.1].
     public static let survivingGears: Set<String> = [
         "a1", "b1", "b2", "b3", "c1", "c2", "d1", "d2", "e1", "e2", "e3", "e4", "e5", "e6", "f1",
         "f2", "g1", "g2", "h1", "h2", "i1", "k1", "k2", "l1", "l2", "m1", "m2", "o1", "q1", "r1",
@@ -31,6 +31,19 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
     /// [F2008-SI p.22]. n2 and p1, p2 and the Callippic output gear are the Callippic train, "not
     /// forced by the data" [F2021-SI §1.2]: hypothetical.
     public static let forcedGears: Set<String> = ["m3", "n1", "n3"]
+
+    /// The fragment a surviving gear is in: "Fragment A contains 27 of the surviving 30 gears,
+    /// with a single gear in each of Fragments B, C and D" [F2021 p.1]: o1 in B [F2008-SI Fig. 13],
+    /// q1 in C [F2006-SN Notes 3], r1 in D [F2021-SI Fig. S13]. Nil for a lost gear.
+    public static func fragment(ofGear label: String) -> String? {
+        guard survivingGears.contains(label) else { return nil }
+        return switch label {
+        case "o1": "B"
+        case "q1": "C"
+        case "r1": "D"
+        default: "A"
+        }
+    }
 
     /// A gear's class by its 2021 label (`GearSpec.label`).
     public static func gear(_ label: String) -> Evidence {

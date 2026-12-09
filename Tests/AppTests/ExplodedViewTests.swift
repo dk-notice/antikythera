@@ -139,7 +139,7 @@ import simd
         func lift(_ name: String, from anchor: String, in parts: [ScenePart]) -> Float {
             parts.first { $0.name == name }!.item.transform.columns.3.z - parts.first { $0.name == anchor }!.item.transform.columns.3.z
         }
-        for (name, anchor) in [("a1", "b1"), ("crank knob", "b1"), ("phase sphere", "Moon pointer"), ("q1", "Moon pointer")] {
+        for (name, anchor) in [("a1", "b1"), ("crank knob", "b1"), ("Moon phase sphere", "Moon pointer"), ("q1", "Moon pointer")] {
             #expect(abs(lift(name, from: anchor, in: apart) - lift(name, from: anchor, in: moon)) < 1e-3, "\(name)")
         }
     }
@@ -221,7 +221,7 @@ import simd
         let renderer = try FrameRenderer()
         let scene = try MechanismScene(renderer: renderer)
         for part in scene.parts(at: Self.later, plates: Set(Plate.allCases), options: .standard, train: .moon)
-        where part.name == "phase sphere" {
+        where part.name == "Moon phase sphere" {
             var item = part.item
             item.transform = matrix_identity_float4x4
             item.transform.columns.3.z = 50

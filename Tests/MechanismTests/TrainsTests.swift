@@ -68,9 +68,9 @@ import Testing
     /// Mars's pin gear by the Circular Plate and its pillars; the Moon's k1 by the e3/e4 table.
     @Test func carriersAreInTheTrain() throws {
         let mercury = Trains.parts(.mercury), mars = Trains.parts(.mars), moon = Trains.parts(.moon)
-        #expect(mercury.isSuperset(of: ["mercury 72", "mercury pipe", "mercury arbor", "51"]))
-        #expect(mars.isSuperset(of: ["circular plate", "long pillar", "fixed 56", "mars stud", "mars hub"]))
-        #expect(moon.isSuperset(of: ["k1", "k1 axle", "e3", "e4", "k2 bracket", "b0", "q1", "Moon pointer"]))
+        #expect(mercury.isSuperset(of: ["Mercury 72", "Mercury pipe", "Mercury arbor", "fixed gear 51"]))
+        #expect(mars.isSuperset(of: ["Circular Plate", "long pillar", "fixed gear 56", "Mars stud", "Mars hub"]))
+        #expect(moon.isSuperset(of: ["k1", "arbor k1", "e3", "e4", "k2 bracket", "b0", "q1", "Moon pointer"]))
     }
 
     /// Bearings hold without carrying: Venus's train doesn't bring in Mercury's, nor the Sun's the
@@ -78,12 +78,12 @@ import Testing
     /// input from e2. Fixed holders are left out.
     @Test func bearingsAndFixedHoldersAreLeftOut() {
         let venus = Trains.parts(.venus), sun = Trains.parts(.sun), saros = Trains.parts(.saros)
-        #expect(!venus.contains("mercury 72") && !venus.contains("mercury tube"))
-        #expect(!sun.contains("venus tube") && !sun.contains("r1"))
-        #expect(!saros.contains("back plate") && !saros.contains("fixed tube"))
-        #expect(saros.isDisjoint(with: ["e2", "d1", "c1", "shaft e"]))
+        #expect(!venus.contains("Mercury 72") && !venus.contains("Mercury output tube"))
+        #expect(!sun.contains("Venus output tube") && !sun.contains("r1"))
+        #expect(!saros.contains("Back Plate") && !saros.contains("fixed tube"))
+        #expect(saros.isDisjoint(with: ["e2", "d1", "c1", "arbor e"]))
         #expect(Trains.parts(.moon).isSuperset(of: ["e2", "d1", "c1"]))
-        #expect(!Trains.parts(.mars).contains("dial plate"))
+        #expect(!Trains.parts(.mars).contains("Dial Plate"))
     }
 
     /// The crank turns 223/48 of a turn a year about its own axle, and the phase sphere a turn a
@@ -92,7 +92,7 @@ import Testing
         let moon = try #require(Trains.chain(.moon))
         let knob = try #require(moon.first { $0.part == "crank knob" })
         #expect(knob.turnsPerYear == Fraction(223, 48) && knob.relativeTo == "its own axle")
-        let sphere = try #require(moon.first { $0.part == "phase sphere" })
+        let sphere = try #require(moon.first { $0.part == "Moon phase sphere" })
         #expect(sphere.turnsPerYear == Fraction(1) + BackGearing.e2.rate)
         #expect(sphere.relativeTo == "the Moon pointer")
         #expect(moon.first { $0.part == "q1" }?.teeth == 20)
@@ -105,7 +105,7 @@ import Testing
         let carman = ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio))
         let moon = try #require(Trains.chain(.moon, options: carman))
         #expect(!moon.contains { $0.part == "q1" })
-        #expect(moon.first { $0.part == "phase sphere" }?.turnsPerYear == nil)
+        #expect(moon.first { $0.part == "Moon phase sphere" }?.turnsPerYear == nil)
     }
 
     /// The trains with a hypothetical gear are labelled so: the planets', the nodes', the true

@@ -25,7 +25,7 @@ import simd
         let mercuryFace = FrontDial.discMiddle("mercury") + FrontDial.discThickness / 2
         // The golden sphere sits on the Sun's pointer: one part, from the pointer's back to the sphere's top.
         let sun = centered("sun pointer", FrontDial.sunMiddle, FrontDialLayout.sunPointer.thickness)
-        let sphere = centered("golden sphere", FrontDial.sunSphereMiddle, FrontDialLayout.sunSphereDiameter)
+        let sphere = centered("little golden sphere", FrontDial.sunSphereMiddle, FrontDialLayout.sunSphereDiameter)
         var layers = [Layer(name: "highest stone", back: mercuryFace, front: mercuryFace + FrontDialLayout.stoneHeight),
                       centered("date pointer", FrontDial.dateMiddle, FrontDialLayout.datePointer.thickness),
                       Layer(name: "sun pointer and golden sphere", back: sun.back, front: sphere.front)]

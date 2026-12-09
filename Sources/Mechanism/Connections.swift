@@ -1,7 +1,7 @@
 import Foundation
 
 /// What drives each drawn part and what holds it (step 15, docs/features/connections.md): one
-/// entry per part the scene draws, by the part's name (a gear by its label, "shaft e", "mercury
+/// entry per part the scene draws, by the part's name (a gear by its label, "arbor e", "Mercury
 /// follower", "Moon pointer"). Every part the App draws carries one of these names, and takes its
 /// evidence class from here (`Evidence`).
 ///
@@ -81,11 +81,11 @@ public enum Connections {
     // MARK: Names shared with the App
 
     /// The shaft on a back axis (`BackLayout.axes`).
-    public static func shaft(_ axis: String) -> String { "shaft \(axis)" }
+    public static func shaft(_ axis: String) -> String { "arbor \(axis)" }
 
     /// An arbor off the center on b1's front or the Circular Plate (`FrontGearLayout.arbors`,
-    /// `CircularPlateLayout.arbors`): "mercury arbor", "52 arbor"; a superior planet's stud and hub
-    /// keep their own names ("mars stud").
+    /// `CircularPlateLayout.arbors`): "Mercury arbor", "gear 52 arbor"; a superior planet's stud and hub
+    /// keep their own names ("Mars stud").
     public static func arbor(_ name: String) -> String {
         name.hasSuffix(" stud") || name.hasSuffix(" hub") ? name : "\(name) arbor"
     }
@@ -94,30 +94,30 @@ public enum Connections {
     public static func tube(_ tube: FrontGearLayout.Tube) -> String {
         switch tube {
         case .fixed: "fixed tube"
-        case .meanSun: "mean Sun tube"
-        case .nodes: "nodes tube"
-        case .mercury: "mercury tube"
-        case .venus: "venus tube"
+        case .meanSun: "mean Sun output tube"
+        case .nodes: "Nodes output tube"
+        case .mercury: "Mercury output tube"
+        case .venus: "Venus output tube"
         }
     }
 
     public static func tube(_ tube: CircularPlateLayout.Tube) -> String {
         switch tube {
-        case .trueSun: "true sun tube"
-        case .mars: "mars tube"
-        case .jupiter: "jupiter tube"
-        case .saturn: "saturn tube"
-        case .date: "Date tube"
+        case .trueSun: "true Sun output tube"
+        case .mars: "Mars output tube"
+        case .jupiter: "Jupiter output tube"
+        case .saturn: "Saturn output tube"
+        case .date: "Date output tube"
         }
     }
 
     /// A back dial's pointer: "Games pointer", "Metonic pointer".
     public static func pointer(_ dial: String) -> String { "\(dial.prefix(1).uppercased())\(dial.dropFirst()) pointer" }
-    public static func pointerHub(_ dial: String) -> String { "\(pointer(dial))'s hub" }
+    public static func pointerHub(_ dial: String) -> String { "\(pointer(dial)) bracket" }
     public static func pointerArbor(_ dial: String) -> String { "\(pointer(dial))'s arbor" }
 
-    /// A planet's parts: "mars pin", "venus disk", "saturn ring".
-    public static func planetPart(_ planet: Planet.Name, _ part: String) -> String { "\(planet.rawValue) \(part)" }
+    /// A planet's parts: "Mars pin", "Venus disk", "Saturn ring".
+    public static func planetPart(_ planet: Planet.Name, _ part: String) -> String { "\(planet.title) \(part)" }
 
     // MARK: The table
 
@@ -149,14 +149,14 @@ public enum Connections {
         }
         // The Moon's uneven train on the e3/e4 table (`LunarTable`): k1 turned by e5, k2 by the
         // pin on k1, then back through e6 and e1 to b3, on b's axis.
-        gear("k1", .meshesWith("e5"), "k1 axle")
-        gear("k2", .pinAndSlot("moon pin"), "k2 axle")
+        gear("k1", .meshesWith("e5"), "arbor k1")
+        gear("k2", .pinAndSlot("k1 pin"), "arbor k2")
         gear("e6", .meshesWith("k2"), shaft("e"))
         gear("e1", .turnsWith("e6"), shaft("e"))
         gear("b3", .meshesWith("e1"), shaft("b"))
-        part("moon pin", .backArbor, .turnsWith("k1"), "k1")
-        part("k1 axle", .backArbor, .turnsWith("e3"), "e3")
-        part("k2 axle", .backArbor, .turnsWith("k2 bracket"), "k2 bracket")
+        part("k1 pin", .backArbor, .turnsWith("k1"), "k1")
+        part("arbor k1", .backArbor, .turnsWith("e3"), "e3")
+        part("arbor k2", .backArbor, .turnsWith("k2 bracket"), "k2 bracket")
         part("k2 bracket", .lunarTableFixing, .turnsWith("k2 bracket post"), "k2 bracket post")
         part("k2 bracket post", .lunarTableFixing, .turnsWith("e4"), "e4")
         part("e4 post", .lunarTableFixing, .turnsWith("e3"), "e3")
@@ -165,17 +165,17 @@ public enum Connections {
             let first = BackGearing.all.first { BackLayout.axisName(of: $0.gears[0].filter { $0 != "*" }) == axis.name }!
             part(shaft(axis.name), .backArbor, .turnsWith(first.gears[0].filter { $0 != "*" }), nil, [frame])
         }
-        part("back plate", .backPlate, .fixed, nil, [frame])
-        part("back dial scales", .backMarkings, .fixed, "back plate")
-        part("eclipse glyphs", .backMarkings, .fixed, "back plate")
-        part("Callippic scale", .callippicScale, .fixed, "back plate")
+        part("Back Plate", .backPlate, .fixed, nil, [frame])
+        part("back dial scales", .backMarkings, .fixed, "Back Plate")
+        part("eclipse glyphs", .backMarkings, .fixed, "Back Plate")
+        part("Callippic scale", .callippicScale, .fixed, "Back Plate")
         for dial in BackDialLayout.subsidiaryDials {
             let kind: Evidence.Part = dial.isHypothetical ? .callippicPointer : dial == BackDialLayout.exeligmos ? .exeligmosPointer : .smallPointer
             part(pointer(dial.name), kind, .turnsWith(shaft(dial.axis)), shaft(dial.axis))
         }
         // A spiral pointer slides through its hub, which its arbor carries out through the plate.
         for (spiral, kind) in [(BackDialLayout.metonic, Evidence.Part.metonicPointer), (BackDialLayout.saros, .sarosPointer)] {
-            part(pointerArbor(spiral.name), .backArbor, .turnsWith(shaft(spiral.axis)), "back plate")
+            part(pointerArbor(spiral.name), .backArbor, .turnsWith(shaft(spiral.axis)), "Back Plate")
             part(pointerHub(spiral.name), .spiralPointerHub, .turnsWith(pointerArbor(spiral.name)), pointerArbor(spiral.name))
             part(pointer(spiral.name), kind, .turnsWith(pointerHub(spiral.name)), pointerHub(spiral.name))
         }
@@ -191,18 +191,18 @@ public enum Connections {
         part("short pillar", .pillar, .turnsWith("b1"), "b1")
         part("Strap", .strap, .turnsWith("short pillar"), "short pillar")
         part("D-plate", .fragmentD, .turnsWith("Strap"), "Strap")
-        part("circular plate", .circularPlate, .turnsWith("long pillar"), "long pillar")
-        part("Spoke D block", .spokeDBlock, .turnsWith("b1"), "b1")
+        part("Circular Plate", .circularPlate, .turnsWith("long pillar"), "long pillar")
+        part("pierced block", .spokeDBlock, .turnsWith("b1"), "b1")
         // b1's spokes are joined by a central disk, each riveted to it; Spoke C's raised flat
         // carries the bracket for Venus's long arbor (step 16b).
         part("central disk", .spokeFixing, .turnsWith("b1"), "b1")
         part("spoke rivet", .spokeFixing, .turnsWith("central disk"), "central disk")
-        part("Spoke C flat", .spokeFixing, .turnsWith("b1"), "b1")
-        part("venus bracket", .frontGearing, .turnsWith("Spoke C flat"), "Spoke C flat")
-        part("mean Sun bar", .frontGearing, .turnsWith("Spoke D block"), "Spoke D block")
-        part("Moon arbor", .moonPointer, .turnsWith("b3"), tube(.fixed))
-        part(tube(.meanSun), .frontGearing, .turnsWith("mean Sun bar"), "Moon arbor")
-        part(tube(.nodes), .frontGearing, .turnsWith("nodes 48"), tube(.meanSun))
+        part("raised flat area", .spokeFixing, .turnsWith("b1"), "b1")
+        part("Venus bracket", .frontGearing, .turnsWith("raised flat area"), "raised flat area")
+        part("mean Sun bar", .frontGearing, .turnsWith("pierced block"), "pierced block")
+        part("central arbor", .moonPointer, .turnsWith("b3"), tube(.fixed))
+        part(tube(.meanSun), .frontGearing, .turnsWith("mean Sun bar"), "central arbor")
+        part(tube(.nodes), .frontGearing, .turnsWith("Nodes output gear 48"), tube(.meanSun))
         part(tube(.mercury), .frontGearing, .turnsWith(planetPart(.mercury, "follower")), tube(options.dragonHand ? .nodes : .meanSun))
         part(tube(.venus), .frontGearing, .turnsWith(planetPart(.venus, "follower")), tube(.mercury))
 
@@ -212,14 +212,14 @@ public enum Connections {
         let superior = Dictionary(uniqueKeysWithValues: FrontGearing.superiorPlanets.map { ($0, FrontGearing.superiorTrain($0)) })
         func holder(of label: String) -> String {
             // Mercury's 72 + 89 turn on their pipe, round the fixed arbor [F2021-SI §6.2.8].
-            if FrontGearLayout.arbor(of: label) == "mercury" { return "mercury pipe" }
+            if FrontGearLayout.arbor(of: label) == "Mercury" { return "Mercury pipe" }
             if let name = FrontGearLayout.arbor(of: label) { return Connections.arbor(name) }
             switch label {
-            case "51", "nodes 49": return tube(.fixed)
-            case "fixed 56": return "sub-plate"
-            case "nodes 48": return tube(.nodes)
+            case "fixed gear 51", "fixed gear 49": return tube(.fixed)
+            case "fixed gear 56": return "Sub-Plate"
+            case "Nodes output gear 48": return tube(.nodes)
             case "b0": return tube(.meanSun)
-            case "52", "64", "true sun 56": return Connections.arbor(label)
+            case "gear 52", "gear 64", "true Sun 56": return Connections.arbor(label)
             default: break
             }
             for (planet, t) in superior {
@@ -229,14 +229,14 @@ public enum Connections {
                 case t.idler: return Connections.arbor(t.idler)
                 case t.pinGear: return planetPart(planet, onHub ? "hub" : "stud")
                 case t.slotGear: return planetPart(planet, onHub ? "stud" : "hub")
-                case t.output: return planetPart(planet, "tube")
+                case t.output: return planetPart(planet, "output tube")
                 default: continue
                 }
             }
             preconditionFailure("Connections: no holder for \(label)")
         }
         func coaxialDriver(of label: String) -> String {
-            if FrontGearLayout.arbor(of: label) == "mercury" { return "mercury pipe" }
+            if FrontGearLayout.arbor(of: label) == "Mercury" { return "Mercury pipe" }
             if let arbor = FrontGearLayout.arbor(of: label) {
                 return FrontGearing.gears.map(\.spec.label).first { FrontGearLayout.arbor(of: $0) == arbor && frontDrivers[$0] != nil }!
             }
@@ -267,75 +267,75 @@ public enum Connections {
         for arbor in FrontGearLayout.arbors {
             let name = Connections.arbor(arbor.name)
             switch arbor.name {
-            case "mercury": part(name, .frontGearing, .turnsWith("b1"), "b1")
-            case "nodes": part(name, .frontGearing, .turnsWith(firstDriven(on: arbor.name)), "b1")
-            case "venus": part(name, .frontGearing, .turnsWith(firstDriven(on: arbor.name)), "venus bracket")
+            case "Mercury": part(name, .frontGearing, .turnsWith("b1"), "b1")
+            case "Nodes": part(name, .frontGearing, .turnsWith(firstDriven(on: arbor.name)), "b1")
+            case "Venus": part(name, .frontGearing, .turnsWith(firstDriven(on: arbor.name)), "Venus bracket")
             default:
-                part(name, .frontGearing, .turnsWith(firstDriven(on: arbor.name)), ["venus 26", "r1"].contains(arbor.name) ? "D-plate" : "Strap")
+                part(name, .frontGearing, .turnsWith(firstDriven(on: arbor.name)), ["Venus 26", "r1"].contains(arbor.name) ? "D-plate" : "Strap")
             }
         }
-        part("mercury pipe", .frontGearing, .turnsWith(firstDriven(on: "mercury")), Connections.arbor("mercury"))
+        part("Mercury pipe", .frontGearing, .turnsWith(firstDriven(on: "Mercury")), Connections.arbor("Mercury"))
         // Mercury's and Venus's pin-and-slot: a disk riveted to the pin gear carries the pin; the
         // follower tracks it and turns the planet's tube (`FrontGearLayout.follower`).
         for planet in [Planet.Name.mercury, .venus] {
             let pinGear = FrontGearing.pinGear(planet)!
             part(planetPart(planet, "disk"), planet == .venus ? .fragmentD : .frontGearing, .turnsWith(pinGear), pinGear)
             part(planetPart(planet, "pin"), .frontGearing, .turnsWith(planetPart(planet, "disk")), planetPart(planet, "disk"))
-            part(planetPart(planet, "follower"), .frontGearing, .pinAndSlot(planetPart(planet, "pin")), planetPart(planet, "tube"))
+            part(planetPart(planet, "follower"), .frontGearing, .pinAndSlot(planetPart(planet, "pin")), planetPart(planet, "output tube"))
         }
 
         // The Circular Plate (`CircularPlateLayout`): the fixed 56 on its sub-plate, held by a bar
         // riveted to the Front Plate's back; the arbors and studs on the plate; the true Sun's
         // crank, pin and follower; the superior planets' pins; the tubes, each turning on the one
         // inside it.
-        part("sub-plate", .frontGearing, .fixed, "sub-plate bar")
-        part("sub-plate bar", .frontGearing, .fixed, "dial plate")
-        part("sub-plate bar rivet", .frontGearing, .fixed, "sub-plate bar")
-        part("fixed 56 rivet", .frontGearing, .fixed, "fixed 56")
+        part("Sub-Plate", .frontGearing, .fixed, "Sub-Plate bar")
+        part("Sub-Plate bar", .frontGearing, .fixed, "Dial Plate")
+        part("Sub-Plate bar rivet", .frontGearing, .fixed, "Sub-Plate bar")
+        part("fixed gear 56 rivet", .frontGearing, .fixed, "fixed gear 56")
         for arbor in CircularPlateLayout.arbors {
             let name = Connections.arbor(arbor.name)
-            if ["52", "64", "true sun 56"].contains(arbor.name) {
-                part(name, .frontGearing, .turnsWith(arbor.name), "circular plate")
+            if ["gear 52", "gear 64", "true Sun 56"].contains(arbor.name) {
+                part(name, .frontGearing, .turnsWith(arbor.name), "Circular Plate")
             } else if arbor.name.hasSuffix(" stud") {
                 // The offset stud stands on its hub (`CircularPlateLayout.arbors`).
-                part(name, .frontGearing, .turnsWith("circular plate"), arbor.name.replacingOccurrences(of: " stud", with: " hub"))
+                part(name, .frontGearing, .turnsWith("Circular Plate"), arbor.name.replacingOccurrences(of: " stud", with: " hub"))
             } else {
-                part(name, .frontGearing, .turnsWith("circular plate"), "circular plate")
+                part(name, .frontGearing, .turnsWith("Circular Plate"), "Circular Plate")
             }
         }
-        part("true sun crank", .frontGearing, .turnsWith(arbor("true sun 56")), arbor("true sun 56"))
-        part("true sun pin", .frontGearing, .turnsWith("true sun crank"), "true sun crank")
-        part("true sun follower", .frontGearing, .pinAndSlot("true sun pin"), tube(.trueSun))
+        part("true Sun pin arm", .frontGearing, .turnsWith(arbor("true Sun 56")), arbor("true Sun 56"))
+        part("true Sun pin", .frontGearing, .turnsWith("true Sun pin arm"), "true Sun pin arm")
+        part("true Sun follower", .frontGearing, .pinAndSlot("true Sun pin"), tube(.trueSun))
         for planet in FrontGearing.superiorPlanets {
             let pinGear = FrontGearing.superiorTrain(planet).pinGear
             part(planetPart(planet, "pin"), .frontGearing, .turnsWith(pinGear), pinGear)
         }
         let insideOf: [CircularPlateLayout.Tube: String] = [.trueSun: tube(.venus), .mars: tube(.trueSun), .jupiter: tube(.mars),
                                                             .saturn: tube(.jupiter)]
-        part(tube(.trueSun), .frontGearing, .turnsWith("true sun follower"), insideOf[.trueSun]!)
+        part(tube(.trueSun), .frontGearing, .turnsWith("true Sun follower"), insideOf[.trueSun]!)
         let planetTubes: [Planet.Name: CircularPlateLayout.Tube] = [.mars: .mars, .jupiter: .jupiter, .saturn: .saturn]
         for planet in FrontGearing.superiorPlanets {
             let t = planetTubes[planet]!
             part(tube(t), .frontGearing, .turnsWith(FrontGearing.superiorTrain(planet).output), insideOf[t]!)
         }
-        part(tube(.date), .dateTube, .turnsWith("circular plate"), "circular plate")
+        part(tube(.date), .dateTube, .turnsWith("Circular Plate"), "Circular Plate")
 
         // The front dial (`FrontDial`): the Dial Plate and its scales, the calendar ring in its
         // sink, the discs on their tubes and what rests on them, the central pointers.
-        part("dial plate", .dialPlate, .fixed, nil, [frame])
-        part("zodiac scale", .dialPlate, .fixed, "dial plate")
-        part("parapegma plate", .parapegmaPlate, .fixed, nil, [frame])
-        part("calendar ring", .calendarRing, .byHand, "dial plate")
-        part("calendar ring scale", .calendarRing, .turnsWith("calendar ring"), "calendar ring")
-        part("calendar ring peg", .calendarRingPeg, .turnsWith("calendar ring"), "calendar ring")
-        part("Date disc", .datePointer, .turnsWith(tube(.date)), tube(.date))
-        part("Date pointer", .datePointer, .turnsWith("Date disc"), "Date disc")
-        part("Sun disc", .trueSun, .turnsWith(tube(.trueSun)), tube(.trueSun))
-        part("Sun pointer", .trueSun, .turnsWith("Sun disc"), "Sun disc")
-        part("golden sphere", .trueSun, .turnsWith("Sun pointer"), "Sun pointer")
-        part("eclipse limits", .trueSun, .turnsWith("Sun disc"), "Sun disc")
+        part("Dial Plate", .dialPlate, .fixed, nil, [frame])
+        part("zodiac scale", .dialPlate, .fixed, "Dial Plate")
+        part("Parapegma plate", .parapegmaPlate, .fixed, nil, [frame])
+        part("Egyptian calendar ring", .calendarRing, .byHand, "Dial Plate")
+        part("Egyptian calendar scale", .calendarRing, .turnsWith("Egyptian calendar ring"), "Egyptian calendar ring")
+        part("Egyptian calendar ring pin", .calendarRingPeg, .turnsWith("Egyptian calendar ring"), "Egyptian calendar ring")
+        part("Date ring", .datePointer, .turnsWith(tube(.date)), tube(.date))
+        part("Date pointer", .datePointer, .turnsWith("Date ring"), "Date ring")
+        part("true Sun ring", .trueSun, .turnsWith(tube(.trueSun)), tube(.trueSun))
+        part("true Sun pointer", .trueSun, .turnsWith("true Sun ring"), "true Sun ring")
+        part("little golden sphere", .trueSun, .turnsWith("true Sun pointer"), "true Sun pointer")
+        part("eclipse limits", .trueSun, .turnsWith("true Sun ring"), "true Sun ring")
         for planet in Planet.Name.allCases {
-            let planetTube = planet == .mercury ? tube(.mercury) : planet == .venus ? tube(.venus) : planetPart(planet, "tube")
+            let planetTube = planet == .mercury ? tube(.mercury) : planet == .venus ? tube(.venus) : planetPart(planet, "output tube")
             part(planetPart(planet, "ring"), .planetRing, .turnsWith(planetTube), planetTube)
             part(planetPart(planet, "stone"), .planetRing, .turnsWith(planetPart(planet, "ring")), planetPart(planet, "ring"))
             if FrontDialLayout.hasOppositionStone(planet) {
@@ -347,15 +347,15 @@ public enum Connections {
         // hub, on the axle along the pointer that turns the phase sphere (the 2021 differential,
         // `FrontGearing`). Under Carman & Di Cocco's gearing b0 and q1 aren't drawn, and nothing
         // drawn turns the axle.
-        part("Moon pointer", .moonPointer, .turnsWith("Moon arbor"), "Moon arbor")
-        gear("q1", .meshesWith("b0"), "phase sphere axle")
+        part("Moon pointer", .moonPointer, .turnsWith("central arbor"), "central arbor")
+        gear("q1", .meshesWith("b0"), "Moon phase sphere arbor")
         if case .differential = options.moonPhase {
-            part("phase sphere axle", .moonPointer, .turnsWith("q1"), "Moon pointer")
+            part("Moon phase sphere arbor", .moonPointer, .turnsWith("q1"), "Moon pointer")
         } else {
-            part("phase sphere axle", .moonPointer, nil, "Moon pointer",
+            part("Moon phase sphere arbor", .moonPointer, nil, "Moon pointer",
                  [Gap("Carman & Di Cocco's gears from the mean Sun's tube to the sphere [CDC2016]", step: 34)])
         }
-        part("phase sphere", .moonPointer, .turnsWith("phase sphere axle"), "phase sphere axle")
+        part("Moon phase sphere", .moonPointer, .turnsWith("Moon phase sphere arbor"), "Moon phase sphere arbor")
         // The lunar-day pointer's hub rides on the outermost tube passing up through it: the
         // nodes' on to the Dragon Hand when that is fitted, else the mean Sun's on to b0. Its
         // train from b1 is left undrawn (`FrontDial`).

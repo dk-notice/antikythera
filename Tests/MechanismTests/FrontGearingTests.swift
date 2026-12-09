@@ -28,13 +28,13 @@ import Testing
     /// The pin gear turns, relative to b1, the planet's synodic cycles per year: Mercury 1513/480,
     /// Venus 289/462 [F2021-SI Fig. S21]; the nodes' 48 turns −5/93 a year [F2021-SI p.25].
     @Test func trainsTurnAtTheirPeriodRelations() {
-        #expect(FrontGearing.gear("mercury 20").turnsOnB1 == Fraction(1513, 480))
+        #expect(FrontGearing.gear("Mercury 20").turnsOnB1 == Fraction(1513, 480))
         #expect(FrontGearing.gear("r1").turnsOnB1 == Fraction(289, 462))
         for planet in [Planet.Name.mercury, .venus] {
             #expect(FrontGearing.gear(FrontGearing.pinGear(planet)!).turnsOnB1 == Planet.Train.of(planet).synodicTurnsPerYear)
         }
-        #expect(Fraction(1) + FrontGearing.gear("nodes 48").turnsOnB1 == DragonHand.turnsPerYear)
-        #expect(Fraction(1) + FrontGearing.gear("nodes 48").turnsOnB1 == Fraction(-5, 93))
+        #expect(Fraction(1) + FrontGearing.gear("Nodes output gear 48").turnsOnB1 == DragonHand.turnsPerYear)
+        #expect(Fraction(1) + FrontGearing.gear("Nodes output gear 48").turnsOnB1 == Fraction(-5, 93))
     }
 
     /// A fixed gear stands still at every date.
@@ -69,7 +69,7 @@ import Testing
         var options = ReconstructionOptions.standard
         options.dragonHand = true
         let offsets = Self.moments.map { moment in
-            FrontDials.degrees(FrontGearAngles.angle(of: "nodes 48", at: moment) * 180 / .pi - FrontDials(at: moment, options: options).dragonHand!)
+            FrontDials.degrees(FrontGearAngles.angle(of: "Nodes output gear 48", at: moment) * 180 / .pi - FrontDials(at: moment, options: options).dragonHand!)
         }
         let spread = offsets.map { min(abs($0 - offsets[0]), 360 - abs($0 - offsets[0])) }.max()!
         #expect(spread < 1e-6)
@@ -78,10 +78,10 @@ import Testing
     /// The true Sun's 56 keeps one direction in space all year, the period relation (1, 1)
     /// [F2021-SI Fig. S23]: relative to the plate it turns back once a year, as `Sun` has it.
     @Test func trueSunPinGearKeepsItsDirection() {
-        #expect(Fraction(1) + FrontGearing.gear("true sun 56").turnsOnB1 == Sun.pinGearTurnsPerYear)
-        let first = FrontGearAngles.angle(of: "true sun 56", at: Self.moments[0])
+        #expect(Fraction(1) + FrontGearing.gear("true Sun 56").turnsOnB1 == Sun.pinGearTurnsPerYear)
+        let first = FrontGearAngles.angle(of: "true Sun 56", at: Self.moments[0])
         for moment in Self.moments {
-            let a = abs(FrontGearAngles.angle(of: "true sun 56", at: moment) - first)
+            let a = abs(FrontGearAngles.angle(of: "true Sun 56", at: moment) - first)
             #expect(min(a, 2 * .pi - a) < 1e-9)
         }
     }

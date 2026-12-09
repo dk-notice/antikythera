@@ -56,7 +56,7 @@ has crossed that cell. Decimals are cut, not rounded, so a pointer just before a
   | h, i | h1 h2, i1 | 940/12711, −235/12711 | Exeligmos pointer |
 
   \* hypothetical gears [F2008-SI Fig. 14]; the rest survive [F2021-SI Table S8]. The Callippic
-  output gear is called "callippic", never "q1" ([research.md](../research.md#pitfalls-for-the-code)).
+  output gear is called "Callippic 60", never "q1" ([research.md](../research.md#pitfalls-for-the-code)).
 - **Dials** (`BackDials`): a pointer's reading is its starting reading plus its arbor's turns since
   the epoch, in the dial's own units (cells for the spirals, turns for the small dials), taken
   modulo the dial's length. The back is seen from behind, so an arbor turning anticlockwise from

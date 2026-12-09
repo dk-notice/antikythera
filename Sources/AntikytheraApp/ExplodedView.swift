@@ -63,7 +63,7 @@ struct ExplodedView: Equatable {
     /// the phase device rides on the Moon pointer. A new crosswise part needs an entry
     /// (`ExplodedViewTests/everyCrosswisePartHasAnAnchor`).
     static let crosswiseAnchors = ["a1": "b1", "crank axle": "b1", "crank knob": "b1",
-                                   "q1": "Moon pointer", "phase sphere axle": "Moon pointer", "phase sphere": "Moon pointer"]
+                                   "q1": "Moon pointer", "Moon phase sphere arbor": "Moon pointer", "Moon phase sphere": "Moon pointer"]
 
     /// How a part takes part in the explosion, with its span of depth (world z, millimeters).
     enum Shape: Equatable {
@@ -91,7 +91,7 @@ struct ExplodedView: Equatable {
     }
 
     /// The kinds of part that join layers, by the last word of their names in `Connections`
-    /// ("shaft e" by its first): some are no longer than they are wide (a pillar's tenon, a
+    /// ("arbor e" by its first): some are no longer than they are wide (a pillar's tenon, a
     /// flanged tube's end), so their shape alone doesn't tell.
     static let joiningKinds: Set = ["shaft", "arbor", "tube", "pillar", "post", "pin", "stud", "pipe", "axle", "peg",
                                     "hub", "bracket", "rivet"]

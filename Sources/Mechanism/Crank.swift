@@ -4,7 +4,7 @@
 /// takes the date forward about 78 days [J2017 p.54]: 48/223 of b1's 365¼-day turn.
 ///
 /// What was on the axle's end is not known: only "the keyway for the input remains" [FJ2012 §1.4.1].
-/// Jones thinks a simple knob more likely than a crank handle, "though cranks are not known to
+/// Jones thinks a simple knob more likely than a crank knob, "though cranks are not known to
 /// have been in use in ancient Greco-Roman machines" [J2017 p.54], so a knob is drawn, marked
 /// hypothetical. The parts are still called "the crank", as the papers speak of cranking the
 /// mechanism.
