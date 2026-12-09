@@ -78,7 +78,7 @@ import ModernSky
     }
 
     /// At the epoch the pointer is in cell 1, which has no glyph; the next is cell 2's lunar Α1,
-    /// a month later. At the synchronizing lunar eclipse, 207 BC February 16, the pointer is in
+    /// a month later. At the synchronizing lunar eclipse, 208 BC February 16, the pointer is in
     /// cell 184 of the cycle before, whose glyph predicts both kinds [F2014].
     @Test func theReadoutNamesThisCellsGlyphAndTheNext() throws {
         let epoch = Readout.text(at: try #require(CalendarDate("-204-05-12T13:21")).moment)

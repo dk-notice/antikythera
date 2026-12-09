@@ -21,7 +21,7 @@ engraved in its cell on the Saros dial as Greek letters ([back-dials-3d.md](back
 scripts/control.sh readout                                      # a running window: as --readout
 ```
 
-From `--readout` at the total lunar eclipse of 16 February 207 BC:
+From `--readout` at the total lunar eclipse of 16 February 208 BC:
 
 ```
 saros: cell 184 of 223, 0.4635 through
@@ -103,8 +103,8 @@ committed; the tests never use the network.
 - `EclipseRecordTests/everyUmbralLunarEclipseOfTheFirstCycleHasAGlyph`: every partial or total
   lunar eclipse of that cycle falls in a cell with a lunar glyph.
 - `EclipseRecordTests/theSynchronizingEclipsesFallInTheirGlyphsCells`: at the two eclipses F2014
-  takes as the dial's synchronizing eclipses, the lunar one of 207 BC February 16, 19:14 UT and
-  the solar one of 206 BC July 17, 15:50 UT [F2014-SI Table S6], the pointer is in cell 184 (a
+  takes as the dial's synchronizing eclipses, the lunar one of 208 BC February 16, 19:14 UT and
+  the solar one of 207 BC July 17, 15:50 UT [F2014-SI Table S6], the pointer is in cell 184 (a
   lunar glyph) and cell 201 (a solar glyph), and NASA has each eclipse within a day.
 - `ReadoutTests` (the glyph lines, the next glyph past cell 223, `--glyphs`) and
   `LaunchOptionsTests` (`--glyphs`, and the options it refuses).
@@ -113,7 +113,7 @@ committed; the tests never use the network.
   (one-off, step 5a).
 - A planted fault, the descending node at 62 EYu instead of 66, failed the surviving-letters test
   and both NASA tests (one-off, step 5a).
-- `--readout` at 207 BC February 16, and `readout` over the control channel after
+- `--readout` at 208 BC February 16, and `readout` over the control channel after
   `date -207-02-16T19:14`, both printed the glyph lines above (one-off, step 5a).
 
 ## Not checked
