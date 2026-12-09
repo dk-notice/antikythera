@@ -219,7 +219,8 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 
 ## Known limits
 
-- The glyphs' hours wait for step 37; the Back Plate Inscription for step 25b.
+- The glyphs' hours wait for step 37. The Back Plate Inscription beside the Saros dial has its own
+  page: [back-plate-inscription.md](back-plate-inscription.md).
 - How the original divided the shared strip at the junction isn't known; IAM2016's drawing,
   followed here, splits it evenly. Cell 189 then gets two lines of 0.9 mm letters
   (`ΛΑΝΟΤΡΟ / ΠΙΟΣ`), and cell 235 1.1 mm; the dial itself has Lanotropios on three lines in cell

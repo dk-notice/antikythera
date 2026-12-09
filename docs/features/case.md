@@ -24,7 +24,7 @@ the dials, as the evidence gives them:
   Parapegma Plates above and below stay open.
 
 The case is shown by default, the covers hidden: shown, they hide the dials. Both covers are
-blank until their inscriptions are drawn (plan steps 25 and 26). Wood survives in Fragments A, F and 14 [FJ2012 §1.4.1; W2006
+blank until their inscriptions are drawn (plan steps 25c and 26). Wood survives in Fragments A, F and 14 [FJ2012 §1.4.1; W2006
 p.324–325], as do one batten, one catch, one Parapegma Plate bearing and one rivet. The box's
 shape is the 2021 model's, and the rails are this project's interpretation.
 
@@ -227,7 +227,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 
 - Every size here is chosen except the inside (the plates'), the walls' 4 mm, the Back Cover's 2 mm
   thickness and the Front Cover's 128.8 mm side.
-- The covers are blank: the Back Cover Inscription is plan step 25, the Front Cover Inscription
+- The covers are blank: the Back Cover Inscription is plan step 25c, the Front Cover Inscription
   step 26.
 - The Front Cover's moulding is plain slabs; Fragment 3's curved profile isn't drawn, and its
   sizes are chosen. Nothing fixes the Front Cover to the Dial Plate: how it was held isn't known.
