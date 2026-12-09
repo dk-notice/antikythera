@@ -22,8 +22,10 @@ vertex Fragment meshVertex(uint id [[vertex_id]],
     return out;
 }
 
-// The studio's light reflected from a surface at `p` facing `n`, in the scene's own units.
-static float3 studioLight(float3 p, float3 normal, constant FrameUniforms &frame, constant DrawUniforms &draw,
+// The studio's light reflected from a surface at `p` facing `n`, in the scene's own units, with
+// the roughness already filtered (`filteredRoughness`): its screen derivatives must be taken
+// before any fragment of the quad is discarded or branches away.
+static float3 studioLight(float3 p, float3 normal, float roughness, constant FrameUniforms &frame, constant DrawUniforms &draw,
                           constant float4 *irradianceTerms, texture2d<float> prefiltered, texture2d<float> dfgTable) {
     constexpr sampler environment(filter::linear, mip_filter::linear, s_address::repeat, t_address::clamp_to_edge);
     constexpr sampler table(filter::linear, address::clamp_to_edge);
@@ -31,7 +33,6 @@ static float3 studioLight(float3 p, float3 normal, constant FrameUniforms &frame
     float3 v = normalize(frame.cameraPosition - p);
     float NoV = max(dot(n, v), 1e-4);
 
-    float roughness = clampedRoughness(filteredRoughness(draw.roughness, n));
     float3 r = reflect(-v, n);
     float3 f0 = specularColor(draw.baseColor, draw.metallic, draw.reflectance);
     float3 albedo = diffuseColor(draw.baseColor, draw.metallic);
@@ -56,7 +57,8 @@ fragment float4 meshFragment(Fragment in [[stage_in]],
                              constant float4 *irradianceTerms [[buffer(3)]],
                              texture2d<float> prefiltered [[texture(0)]],
                              texture2d<float> dfgTable [[texture(1)]]) {
-    return float4(studioLight(in.worldPosition, in.normal, frame, draw, irradianceTerms, prefiltered, dfgTable), 1);
+    float roughness = clampedRoughness(filteredRoughness(draw.roughness, normalize(in.normal)));
+    return float4(studioLight(in.worldPosition, in.normal, roughness, frame, draw, irradianceTerms, prefiltered, dfgTable), 1);
 }
 
 // The same with a cut (Cut.swift, step 19b), drawn with back faces not culled. What lies in the
@@ -71,10 +73,11 @@ fragment float4 meshCutFragment(Fragment in [[stage_in]], bool frontFacing [[fro
                                    constant float4 *irradianceTerms [[buffer(3)]],
                                    texture2d<float> prefiltered [[texture(0)]],
                                    texture2d<float> dfgTable [[texture(1)]]) {
+    // Everything that takes screen derivatives comes first, while every fragment of the 2×2
+    // quad is still running: after a discard or a branch they are undefined.
+    float roughness = clampedRoughness(filteredRoughness(draw.roughness, normalize(in.normal)));
     float3 p = in.worldPosition;
     float3 n0 = frame.cutNormal0, n1 = frame.cutNormal1;
-    if (dot(p - frame.cutPoint, n0) > 0 && dot(p - frame.cutPoint, n1) > 0) discard_fragment();
-    if (frontFacing) return float4(studioLight(p, in.normal, frame, draw, irradianceTerms, prefiltered, dfgTable), 1);
     // Where the ray last crossed a plane on the wedge's boundary before reaching this point.
     float3 eye = frame.cameraPosition, ray = p - eye;
     float3 q = p, normal = n0;
@@ -91,16 +94,22 @@ fragment float4 meshCutFragment(Fragment in [[stage_in]], bool frontFacing [[fro
             normal = n;
         }
     }
-
-    // Hatching on the cut plane: lines `hatchSpacing` apart at the item's own angle, smoothed
-    // over a pixel, and faded out where they would be closer than about four pixels.
+    // Hatching on the cut plane: lines `hatchSpacing` apart at the item's own angle.
     float3 across = cross(normal, frame.cutAxis);
     float u = dot(q - frame.cutPoint, frame.cutAxis), v = dot(q - frame.cutPoint, across);
     float c = (u * cos(draw.cutHatch) + v * sin(draw.cutHatch)) / frame.hatchSpacing;
-    float d = min(fract(c), 1 - fract(c));
     float w = fwidth(c);
-    float line = 1 - smoothstep(0.12 - w, 0.12 + w, d);
-    float shown = saturate((0.3 - w) / 0.1);
+
+    if (dot(p - frame.cutPoint, n0) > 0 && dot(p - frame.cutPoint, n1) > 0) discard_fragment();
+    if (frontFacing) return float4(studioLight(p, in.normal, roughness, frame, draw, irradianceTerms, prefiltered, dfgTable), 1);
+
+    // The lines smoothed over a pixel, and faded out where they would be closer than about
+    // four pixels.
+    float d = min(fract(c), 1 - fract(c));
+    const float halfWidth = 0.12;           // chosen (step 19b): of the spacing
+    const float fadeFrom = 0.3, fadeOver = 0.1;  // chosen (step 19b): lines per pixel
+    float line = 1 - smoothstep(halfWidth - w, halfWidth + w, d);
+    float shown = saturate((fadeFrom - w) / fadeOver);
     float3 fill = draw.cutFill < 0.5 ? frame.cutFills[0] : frame.cutFills[1];
     return float4(mix(fill, frame.cutLine, line * shown), 1);
 }
