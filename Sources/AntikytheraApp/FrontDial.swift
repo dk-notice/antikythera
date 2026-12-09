@@ -106,8 +106,6 @@ struct FrontDial {
     static var dragonMiddle: Double {
         sunSphereTop + gap + FrontDialLayout.dragonHand.thickness / 2
     }
-    /// How far the Moon's parts are lifted when the Dragon Hand is drawn.
-    static let dragonLift = FrontDialLayout.dragonHand.thickness + gap
 
     /// b0 on the mean Sun's tube, meshing q1 below its axle (`FrontDialLayout.b0BelowAxle`).
     static var b0Middle: Double { phaseAxleMiddle - FrontDialLayout.b0BelowAxle }

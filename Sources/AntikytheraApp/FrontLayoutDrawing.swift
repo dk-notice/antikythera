@@ -53,14 +53,7 @@ enum FrontLayoutDrawing {
             body.append(##"<text x="\##(f(minX))" y="\##(f(-minY + 5 + 4 * Double(row)))" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">\##(LayoutDrawing.escaped(line))</text>"##)
         }
 
-        return """
-            <?xml version="1.0" encoding="UTF-8"?>
-            <svg xmlns="http://www.w3.org/2000/svg" width="\(f(width * 4))" height="\(f(height * 4))" viewBox="\(f(minX - border)) \(f(-maxY - border)) \(f(width)) \(f(height))">
-            <rect x="\(f(minX - border))" y="\(f(-maxY - border))" width="\(f(width))" height="\(f(height))" fill="#ffffff"/>
-            \(body.joined(separator: "\n"))
-            </svg>
-
-            """
+        return LayoutDrawing.document(origin: (f(minX - border), f(-maxY - border)), width: width, height: height, body: body)
     }
 
     /// What lies behind the dial and turns with b1: its tip circle, the Circular Plate and its

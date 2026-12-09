@@ -40,7 +40,7 @@ enum AntikytheraMain {
                     print("Wrote the \(face.rawValue) face's layout to \(url.path)")
                 }
             } catch {
-                FileHandle.standardError.write(Data("Antikythera: \(error)\n".utf8))
+                report(error)
                 exit(1)
             }
         case .video(let movie):
@@ -54,6 +54,11 @@ enum AntikytheraMain {
             AntikytheraApp.launchOptions = withSavedSettings(options)
             AntikytheraApp.main()
         }
+    }
+
+    /// Writes `error` to standard error as `Antikythera: <error>`: how every action reports a failure.
+    static func report(_ error: any Error) {
+        FileHandle.standardError.write(Data("Antikythera: \(error)\n".utf8))
     }
 
     /// The window's options: the settings saved at its last use, replaced by any the command line
@@ -77,7 +82,7 @@ enum AntikytheraMain {
             print("Wrote \(width)x\(height) frame to \(url.path)")
             return 0
         } catch {
-            FileHandle.standardError.write(Data("Antikythera: \(error)\n".utf8))
+            report(error)
             return 1
         }
     }
@@ -98,7 +103,7 @@ enum AntikytheraMain {
             print("Wrote \(movie.path)")
             return 0
         } catch {
-            FileHandle.standardError.write(Data("Antikythera: \(error)\n".utf8))
+            report(error)
             return 1
         }
     }

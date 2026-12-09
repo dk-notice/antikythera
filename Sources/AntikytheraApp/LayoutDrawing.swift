@@ -58,14 +58,20 @@ enum LayoutDrawing {
             body.append(##"<text x="\##(f(-plate.maxX))" y="\##(f(-plate.minY + 5 + 4 * Double(row)))" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">\##(escaped(line))</text>"##)
         }
 
-        return """
-            <?xml version="1.0" encoding="UTF-8"?>
-            <svg xmlns="http://www.w3.org/2000/svg" width="\(f(width * 4))" height="\(f(height * 4))" viewBox="\(f(-plate.maxX - border)) \(f(-plate.maxY - border)) \(f(width)) \(f(height))">
-            <rect x="\(f(-plate.maxX - border))" y="\(f(-plate.maxY - border))" width="\(f(width))" height="\(f(height))" fill="#ffffff"/>
-            \(body.joined(separator: "\n"))
-            </svg>
+        return document(origin: (f(-plate.maxX - border), f(-plate.maxY - border)), width: width, height: height, body: body)
+    }
 
-            """
+    /// The SVG file round a drawing's `body` (this one's, the front's and a train's): 4 pixels a
+    /// millimeter on white, its view `width` by `height` millimeters from `origin`, as written.
+    static func document(origin: (x: String, y: String), width: Double, height: Double, body: [String]) -> String {
+        """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <svg xmlns="http://www.w3.org/2000/svg" width="\(f(width * 4))" height="\(f(height * 4))" viewBox="\(origin.x) \(origin.y) \(f(width)) \(f(height))">
+        <rect x="\(origin.x)" y="\(origin.y)" width="\(f(width))" height="\(f(height))" fill="#ffffff"/>
+        \(body.joined(separator: "\n"))
+        </svg>
+
+        """
     }
 
     /// A spiral: its slot as a 1.5 mm band along the half circles, its cells' dividers across the
@@ -136,11 +142,6 @@ enum LayoutDrawing {
     /// Seen from the back x flips; SVG's y runs down.
     static func x(_ p: PlanePoint) -> Double { -p.x }
     static func y(_ p: PlanePoint) -> Double { -p.y }
-
-    static func towards(_ a: PlanePoint, _ b: PlanePoint, _ distance: Double) -> PlanePoint {
-        let length = a.distance(to: b)
-        return PlanePoint(x: a.x + (b.x - a.x) * distance / length, y: a.y + (b.y - a.y) * distance / length)
-    }
 
     static func line(_ a: PlanePoint, _ b: PlanePoint, color: String, width: Double, kind: String) -> String {
         ##"<line class="\##(kind)" x1="\##(f(x(a)))" y1="\##(f(y(a)))" x2="\##(f(x(b)))" y2="\##(f(y(b)))" stroke="\##(color)" stroke-width="\##(f(width))" stroke-linecap="round"/>"##

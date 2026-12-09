@@ -190,7 +190,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             print("Listening for commands at \(path)")
         } catch {
-            FileHandle.standardError.write(Data("Antikythera: \(error)\n".utf8))
+            AntikytheraMain.report(error)
         }
     }
 
