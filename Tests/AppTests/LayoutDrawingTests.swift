@@ -25,6 +25,10 @@ import Mechanism
         // A line of text for every line of every glyph mark, as the plate engraves them.
         #expect(count("glyph") == EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark).count)
         #expect(svg.contains(#"text-decoration="overline">Α</text>"#))
+        // The skipped-day runs inside the Metonic spiral, and a line for every other inscription.
+        #expect(count("skipped-day-divider") == 47)
+        #expect(count("inscription") == BackDialLayout.dialInscriptions().count)
+        #expect(svg.contains(">ΟΛΥΜΠΙΑ</text>") && svg.contains(">ΙϚ</text>"))
     }
 
     /// A gear is starred and dashed as hypothetical by its evidence class, not by being lost:
