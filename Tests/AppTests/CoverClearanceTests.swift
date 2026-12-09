@@ -13,7 +13,8 @@ import simd
     static let clearance = 0.3
     /// Within this of the deepest back pointer: "held apart" by them [IAM2016 §5.1].
     static let heldOff = 1.0
-    static let coverParts: Set = ["case", "Front Cover", "Front Cover moulding", "Back Cover", "Back Cover catch", "Back Cover Inscription"]
+    static let coverParts: Set = ["case", "Front Cover", "Front Cover moulding", "Back Cover", "Back Cover catch", "Back Cover Inscription",
+                                   "Front Cover Inscription"]
     static let optionSets: [ReconstructionOptions] = [
         .standard,
         ReconstructionOptions(dragonHand: false),
@@ -64,5 +65,14 @@ import simd
             .first { $0.name == "Back Cover Inscription" })
         let lettersGap = backmost - Self.box(letters, renderer).max.z
         #expect(lettersGap >= Self.clearance - 0.05 - 1e-4, "the Back Cover Inscription \(lettersGap) mm from the deepest back part")
+        // The Front Cover Inscription's letters stand 0.05 mm proud of the cover's outside face
+        // (step 26b), set into it, and behind the moulding's lip, so nothing in front reaches them.
+        let front = try #require(scene.parts(at: Epoch.moment, plates: [.frontCover], options: .standard)
+            .first { $0.name == "Front Cover Inscription" })
+        let frontBox = Self.box(front, renderer)
+        #expect(frontBox.min.z < Case.frontCoverSpan.upperBound && frontBox.min.z > Case.frontCoverSpan.lowerBound,
+                "the Front Cover Inscription's back at \(frontBox.min.z), not set into the cover")
+        #expect(abs(frontBox.max.z - (Case.frontCoverSpan.upperBound + 0.05)) < 1e-3, "the letters' face at \(frontBox.max.z)")
+        #expect(frontBox.max.z < Case.lipSpan.upperBound, "the letters stand past the moulding's lip")
     }
 }

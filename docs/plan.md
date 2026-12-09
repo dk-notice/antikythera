@@ -64,6 +64,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 25b | The Back Plate Inscription ([back-plate-inscription.md](features/back-plate-inscription.md)): IAM2016's surviving letters, each in its place along its line at the measured 2.1 mm, lines 3.0 mm apart, beside where the spirals meet and in the lower right corner, following the dials' curve; the index rows checked against the solar glyphs the dial draws; plan split into 25b and 25c, IJ2019's edition parked (owner, 2026-12-09) |
 | 25c | The Back Cover Inscription ([back-cover-inscription.md](features/back-cover-inscription.md)): IAM2016's surviving letters of Parts I and II on the cover's inside face, read from the front, at the measured 2.2 mm and 3.5/3.7 mm; 2 mm from the cover's edge, Part II's Fragment A lines centered on the Exeligmos dial and Part I straight on above (owner, 2026-12-09) |
 | 26a | The Parapegma ([parapegma.md](features/parapegma.md)): IAM2016's surviving letters in its four columns on the two Parapegma Plates, at the measured 3.0 mm pitch and 5.1/5.6 mm spacing from the edition's margins, over-long lines narrowed to fit their half plate; the 13 index letters surviving on Fragment C's zodiac in their degrees between the strokes; plan split into 26a–c (owner, 2026-12-09) |
+| 26b | The Front Cover Inscription ([front-cover-inscription.md](features/front-cover-inscription.md)): IAM2016's 43 surviving lines on the 2021 cover's outside face, 49 lines at 2.6 mm centered, each line's first letter where the plate's broken edge was measured on IAM2016 Fig. 6.1, the numerals' bars lowered between the close lines; NYU's archive listed and a PTM relighter in `scripts/`; the whole-face cover not wanted (owner, 2026-12-09) |
 
 ## Batch-end checks
 
@@ -826,14 +827,15 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
     proposal (owner, 2026-12-08): hidden by default, one View → Plates item each; the Back Cover
     in the case's back, the walls running on behind the back plate to hold it, on sliding catches
     (Fragment F), not hinges; the whole-face front cover not offered, parked in `docs/ideas.md`
-    for step 26.
+    for step 26 (not wanted, step 26b).
 - **24 — Batch-end checks and v0.4:** done (2026-12-09); the findings are under "Batch-end checks" above.
 
 ### Batch 5 (v1.0) — Inscriptions
 
 Batch re-read with the owner (2026-12-09): the Games names, the Exeligmos numbers and the Back
 Plate Inscription join step 25, which is split in two; step 26 is expected to split when it is
-proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 27.
+proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 27; step 27 split
+into 27a (the inscriptions placed from the fragments) and 27b (owner, 2026-12-09).
 
 - **25 — Back inscriptions,** in two sub-steps (owner, 2026-12-09):
   - **25a — The dials' inscriptions:** done (2026-12-09) ([back-dials-3d.md](features/back-dials-3d.md)).
@@ -846,15 +848,32 @@ proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 2
   - **25c — The Back Cover Inscription:** done (2026-12-09) ([back-cover-inscription.md](features/back-cover-inscription.md)).
 - **26 — Front inscriptions,** in three sub-steps (owner, 2026-12-09):
   - **26a — The Parapegma:** done (2026-12-09) ([parapegma.md](features/parapegma.md)).
-  - **26b — The Front Cover Inscription** on the Front Cover, as the Back Cover's (step 25c);
-    the whole-face Front Cover (`docs/ideas.md`) is put to the owner again here, once the space the
-    text needs is known.
+  - **26b — The Front Cover Inscription:** done (2026-12-09) ([front-cover-inscription.md](features/front-cover-inscription.md)).
+    NYU's archive listed in `ASSETS.md` and `scripts/relight-ptm.swift` added first (owner,
+    2026-12-09). Found while building: the PTMs show Fragment G's lines too faintly to tell them
+    apart, so the lines were measured on IAM2016 Fig. 6.1; the whole-face cover is not wanted.
   - **26c — The display rings' markings:** the Age of the Moon scale on the true Sun's ring, the
     Earth's dome, and the planet rings' synodic marks with index letters into the Front Cover
     Inscription's lines (after 26b; hypothetical, "not provable" [F2021]).
-- **27 — Lettering and evidence:** Greek capitals as inscribed or English labels, as a setting;
-  the evidence view extended to the inscriptions and markings, and the catches' classes fixed
-  (`docs/bugs.md`).
+- **27 — The inscriptions checked against the fragments, then lettering and evidence,** in two
+  sub-steps (owner, 2026-12-09):
+  - **27a — The inscriptions placed from the fragments:** each drawn inscription's line places
+    (heights, starts, margins) measured on the fragments rather than set by rule, where the
+    evidence allows: the Back Plate Inscription, the Back Cover Inscription (its page says no
+    photograph or CT was measured), the Parapegma (margins across the plate and the zodiac index
+    letters' place across the scale chosen), and a re-check of step 26b's Front Cover. Sources:
+    NYU's archive (`reference/NYU Archive/`: PTMs relit with `scripts/relight-ptm.swift`, the
+    1902–1906 photographs, the 3D models of A, B, C and G-1, scaled from published sizes) and the
+    editions' CT composites (IAM2016's figures, measured, never copied). The method step 26b used:
+    the fragment's outline at each line's height gives the line's surviving start and end, checked
+    by its width matching the edition's letter count (line 1 6.7 places measured against 7 letters
+    read; line 21 51.8 against about 50). The readings themselves stay IAM2016's: the PTMs show the
+    letters only as faint ridges, weaker evidence than the editors' CT. Each changed place
+    re-approved in the reference pictures with the owner; a measurement that can't be made leaves
+    the rule in place, said so on the feature page.
+  - **27b — Lettering and evidence:** Greek capitals as inscribed or English labels, as a setting;
+    the evidence view extended to the inscriptions and markings, with the restored letters in
+    their places, and the catches' classes fixed (`docs/bugs.md`).
 - **28 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release.
 

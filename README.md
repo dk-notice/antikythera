@@ -47,7 +47,8 @@ versions
   they turn, planted on the Main Plate, with the brackets and spacers that hold b1 to it
   ([the frame](docs/features/frame.md)), all in a wooden case that holds the plates, the crank's
   axle through its side ([the case](docs/features/case.md)), with bronze covers front and back
-  to put on. The plates and the case can be hidden to see it, and the crank turns it all by
+  to put on, each engraved with what survives of its inscription
+  ([Front Cover](docs/features/front-cover-inscription.md), [Back Cover](docs/features/back-cover-inscription.md)). The plates and the case can be hidden to see it, and the crank turns it all by
   hand.
   `--connections` lists what drives and what holds every part, and what isn't joined up yet
   ([connection audit](docs/features/connections.md)). One output's train, from the crank to its

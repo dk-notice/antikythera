@@ -283,8 +283,8 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
 - **The eclipse-limit triangles at the glyphs' limits, both sizes on both sides,** since which
   side takes a solar eclipse's narrower limit depends on the node and the Moon's side of it;
   drawn only with the Dragon Hand (step 7b).
-- **The synodic scale marks and index letters not drawn:** planned for Part 2's inscriptions
-  batch with the Front Cover Inscription they index (owner, 2026-12-07).
+- **The synodic scale marks and index letters not drawn:** planned for step 26c, after the Front
+  Cover Inscription they index (owner, 2026-12-07).
 - **The Dragon Hand fitted by default,** labelled hypothetical: the 2021 model is drawn and built
   with it [F2021 Fig. 5b; F2021-SI §6.2.3], though its authors offer it as "an option" with no
   physical evidence (owner, 2026-12-08; it was off by default from step 7a).

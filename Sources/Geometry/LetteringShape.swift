@@ -50,7 +50,7 @@ public enum LetteringShape {
     static func bar(over line: Lettering) -> [PlanePoint]? {
         let points = fitted(letterLoops(line.text, height: line.height), to: line.maxWidth).flatMap { $0 }
         guard let left = points.map(\.x).min(), let right = points.map(\.x).max() else { return nil }
-        let y = line.height * barHeight
+        let y = line.height * (line.barHeight ?? barHeight)
         return [place(SIMD2(left, y), on: line), place(SIMD2(right, y), on: line)]
     }
 

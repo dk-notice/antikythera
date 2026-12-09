@@ -152,6 +152,7 @@ public enum Connections {
         part("Back Cover catch", .backCoverCatch, .fixed, "case")
         part("Front Cover", .frontCover, .fixed, "Front Cover moulding")
         part("Front Cover moulding", .frontCoverMoulding, .fixed, "Dial Plate")
+        part("Front Cover Inscription", .frontCover, .fixed, "Front Cover")
 
         // The back: each arbor's first gear is driven by a mesh, the rest turn with it; each
         // gear on its axis's shaft but e4, which its posts join to e3 (step 8e).

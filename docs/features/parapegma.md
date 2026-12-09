@@ -149,12 +149,13 @@ the zodiac's engraving does. The index letters are part of the Zodiac Scale's me
 - The lines' places against the fragments: no photograph or CT was measured. The columns'
   margins across the plate are chosen.
 - The index letters' place across the zodiac scale (between the strokes) is chosen: IAM2016 gives
-  only which graduation each stands beside.
+  only which graduation each stands beside. Measuring both, and the lines' places, is plan step
+  27a.
 
 ## Known limits
 
 - Restored letters, including the other 29 index letters on the zodiac, aren't drawn. Showing them
-  is for step 27's evidence view.
+  is for step 27b's evidence view.
 - Fragment 28, which the edition leaves unplaced (in col. i or col. iv), isn't drawn.
 - Every line has one pitch, 3.0 mm or narrowed; the original's spacing varied from line to line.
   The numerals at the lines' ends don't line up in a column, as the original's probably did.
