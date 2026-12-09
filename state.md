@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 23b done)
+Updated: 2026-12-09 (the case's bottom wall fixed; step 24 next)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -130,7 +130,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   and no gap, and every chain of holders ends at it
   (`ConnectionAuditTests/everyChainOfHoldersEndsAtTheCase`). A change to a plate's size, a
   back gear's place or the back layers' depths must keep `CaseTests` passing (each plate held,
-  nothing turning within 0.3 mm of the wood). The case and its fixings move in the exploded view
+  nothing turning within 0.3 mm of the wood). The plates aren't centered top to bottom (150 mm
+  above b1's center, 164.5 below): a case part at the bottom is placed from the bottom edge,
+  never mirrored from the top (`CaseShapeTests` checks the drawn meshes). The case and its fixings move in the exploded view
   by `ExplodedView.anchors`, never stretched (`ExplodedViewTests/caseStaysAndItsFixingsGoWithTheirPlates`).
   A new plate setting shown by default goes in `SavedSettings.laterPlates`, so lists saved before
   it show it; one hidden by default (the covers) stays out of it.

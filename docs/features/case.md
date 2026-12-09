@@ -65,7 +65,9 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 
 - **The box** (`Case.inside`, `Case.outside`, `Case.depth`):
   - **Inside:** the back plate's rectangle, 171 × 314.5 mm [IAM2016 §1.5 (9)]. The front plates
-    are 170.5 mm wide, so they stand 0.25 mm clear of the sides.
+    are 170.5 mm wide, so they stand 0.25 mm clear of the sides. It reaches 150 mm above b1's
+    center and 164.5 mm below, so the bottom wall and the Back Cover's bottom catches are placed
+    from the bottom edge (`Case.wallFace`, `Case.backCoverEdge(side:)`), not mirrored from the top.
   - **Walls:** 4 mm thick, the back plate's wooden frame "about 4 mm thick on all sides"
     [J2017 ch.3 p.52], so the box is 179 × 322.5 mm outside. Other estimates: about
     180 × 330 mm [IAM2016 §1.1], 184 mm wide [FJ2012 §2.3.1], 315 × 190 × 100 mm, "uncertain"
@@ -170,6 +172,10 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 - `CoverTests/backCoverFillsTheCasesBack`, `backCoverIsHeldByItsCatches` (each bolt's end in its
   slot, the slot in the wall), `frontCoverIsThe2021PlateInItsMoulding` (128.8 mm, the wall clear
   of the calendar ring, the thumb buttons and every pointer's reach).
+- `CaseShapeTests`: the drawn box fills `Case.outside` and `Case.depth`, no wall crosses the
+  plates, and each Back Cover bolt ends in its own wall's slot, top and bottom. Added after the
+  bottom wall and the bottom catches were found drawn 14.5 mm too high (mirrored from the top),
+  the wall across the Saros dial; all three failed before the fix.
 - `CoverClearanceTests/everythingStaysClearOfTheCovers`: with every plate shown, at 40 dates and
   with the Dragon Hand on and off, the 354 ring and Carman & Di Cocco's Moon phase, every drawn
   part at least 0.3 mm behind the Front Cover; the deepest back part between 0.3 and 1.0 mm in
