@@ -271,7 +271,13 @@ public enum FrontDialLayout {
     public static let dragonHeadWidth = 4.0     // chosen (step 7b)
     public static let dragonHeadLength = 4.0    // chosen (step 7b)
     public static let dragonTailFork = 2.0      // chosen (step 7b): the notch's depth
-    public static let dragonHubRadius = 2.5     // chosen (step 7b)
+    /// The Dragon Hand's hub, a ring fixed on the end of the nodes' tube: its hole that tube's
+    /// bore, which the mean Sun's tube passes up through to b0; its wall 1.0 mm round the tube, as
+    /// the lunar-day pointer's (step 19b).
+    public static var dragonHub: ClosedRange<Double> {
+        let tube = FrontGearLayout.tubeRadius(.nodes)
+        return (tube - 0.5)...(tube + 1.0)  // chosen (step 19b): the tubes' 0.5 mm wall (`FrontGearLayout.Tube`)
+    }
 
     /// The eclipse-limit triangles on the true Sun's ring, either side of its pointer [F2021
     /// Fig. 7]: degrees from the pointer, plus clockwise. The limits are the glyphs' own

@@ -2,6 +2,8 @@ import Testing
 @testable import AntikytheraApp
 import Mechanism
 import Renderer
+import Geometry
+import simd
 
 /// The front dial's parts lie in layers front to back (`FrontDial`). Each turns about the center
 /// on its own, so two parts can meet only if their depths overlap where their reaches do: each
@@ -76,6 +78,25 @@ import Renderer
         let tube = FrontGearLayout.tubeRadius(dragonHand ? .nodes : .meanSun)
         #expect(hub.lowerBound > tube && hub.lowerBound - tube < 0.2)
         #expect(hub.upperBound < FrontDialLayout.moonHub.halfWidth)
+    }
+
+    /// b0 and the Dragon Hand each sit on the end of a central tube with a hole for what passes up
+    /// through it (step 19b): b0's round the Moon's arbor, the Dragon Hand's round the mean Sun's
+    /// tube, each just clear of it and inside its own tube's bore; and nothing of either mesh lies
+    /// inside its hole. The Dragon Hand's hub is wider than the nodes' tube, so it stands on it.
+    @Test func b0AndTheDragonHandHaveHolesForWhatPassesThrough() {
+        let wall = 0.5  // the tubes' (`FrontGearLayout.Tube`)
+        let b0Bore = FrontDial.b0Bore, hub = FrontDialLayout.dragonHub
+        #expect(b0Bore > FrontDial.moonArborRadius && b0Bore <= FrontGearLayout.tubeRadius(.meanSun) - wall + 1e-9)
+        #expect(hub.lowerBound > FrontGearLayout.tubeRadius(.meanSun))
+        #expect(hub.lowerBound <= FrontGearLayout.tubeRadius(.nodes) - wall + 1e-9)
+        #expect(hub.upperBound > FrontGearLayout.tubeRadius(.nodes))
+        func innermost(_ mesh: Mesh) -> Double {
+            Double(mesh.positions.map { simd_length(SIMD2($0.x, $0.y)) }.min()!)
+        }
+        let b0 = GearShape.mesh(for: FrontGearing.gear("b0").spec, spokes: nil, bore: b0Bore)
+        #expect(innermost(b0) > b0Bore - 1e-4)
+        #expect(innermost(PointerShape.dragonHandMesh()) > hub.lowerBound - 1e-4)
     }
 
     /// The Moon's parts reach no lower than `moonReach` below the axle: b0, q1 and the sphere.

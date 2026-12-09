@@ -13,12 +13,15 @@ public enum GearShape {
     /// The longest step along a circular edge (a rim's inside, a hub).
     static let maxArcStep = 2.0 * Double.pi / 180
 
-    /// A spoked gear's sunk flats (b1's on Spoke A) are cut into its front face as pockets.
-    public static func mesh(for gear: GearSpec, spokes: SpokeLayout?) -> Mesh {
+    /// A spoked gear's sunk flats (b1's on Spoke A) are cut into its front face as pockets. A
+    /// solid gear (no `spokes`) can have a round `bore` at its center for what passes through it.
+    public static func mesh(for gear: GearSpec, spokes: SpokeLayout?, bore: Double? = nil) -> Mesh {
         let pockets = spokes == nil ? [] : gear.flats.filter { $0.height < 0 }.map {
             Extrusion.Pocket(loop: flatOutline($0, gear), depth: -$0.height)
         }
-        return Extrusion.mesh(of: outline(for: gear, spokes: spokes), thickness: gear.thickness, pockets: pockets)
+        var shape = outline(for: gear, spokes: spokes)
+        if let bore { shape.holes.append(Array(Outline.circle(radius: bore, maxStep: maxArcStep).reversed())) }
+        return Extrusion.mesh(of: shape, thickness: gear.thickness, pockets: pockets)
     }
 
     /// A spoke flat's rectangle on the gear unturned, clockwise (as a hole runs).

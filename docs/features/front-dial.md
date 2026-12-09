@@ -118,7 +118,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   bronze against bronze; the window's label says the pale and gray parts are hypothetical or inferred.
 - **The center:** the nested output tubes, out to the Date tube's 8.8 mm [F2021-SI p.19], each
   ending in its ring's disc ([circular-plate.md](circular-plate.md)), and the Moon's central arbor comes through them; the mean Sun's
-  tube runs on to b0 under the Moon pointer, which turns the crown gear q1 in an opening in the
+  tube runs up through the Dragon Hand's hub (a ring on the end of the nodes' tube) on to b0
+  under the Moon pointer, the arbor through a hole in b0 (step 19b), and b0 turns the crown gear q1 in an opening in the
   pointer's hub, and q1 the phase sphere's axle (b0 and q1 only with the 2021 phase gearing, not
   Carman & Di Cocco's; the axle always) ([front-gearing.md](front-gearing.md)).
 
@@ -158,7 +159,9 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   Sun's pointer with its sphere, the lunar-day pointer, the Dragon Hand, the Moon pointer with
   everything hanging below it: b0, q1 and the phase sphere) clear of the next by a gap, in all four
   combinations of the optional pointers; none lifted without them. `lunarDayHubRidesOnItsTube`:
-  the lunar-day pointer's bore just clear of the tube it rides on, with and without the Dragon Hand.
+  the lunar-day pointer's bore just clear of the tube it rides on, with and without the Dragon Hand;
+  b0's and the Dragon Hand's holes clear of what passes through them and inside their own tube's
+  bore (`b0AndTheDragonHandHaveHolesForWhatPassesThrough`, step 19b).
   `eachDiscIsHeldByItsTubeAndClearsTheOneInside`: each disc in front of the one outside it, its
   tube inside that one's, its hole inside its own tube and clear of what passes through it;
   planting a hole with no clearance made it fail (one-off, step 8e).
