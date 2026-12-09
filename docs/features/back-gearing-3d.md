@@ -162,8 +162,8 @@ one for the front's ring display. All are shown unless the list says otherwise.
 ## Known limits
 
 - k2's bracket and e4's posts are our interpretation: no paper shows how either was held.
-- Nothing drawn holds b1, the back arbors or the plates: no Main Plate or frame (Part 2, with the
-  case: [ideas.md](../ideas.md)).
+- Nothing drawn holds b1, the back arbors or the plates: no Main Plate or frame (step 22, the
+  frame, in batch 4: [plan.md](../plan.md)).
 - The slot's clearance (0.3 mm either side of the pin) and the pin's stick-out are wider than a
   working part's, so the pin shows; the motion uses the published 1.1 and 9.6 mm only.
 - The Parapegma Plates are plain slabs (Part 2); no plate has holes for the shafts.
