@@ -34,7 +34,9 @@ Options: `--from` and `--to` (both needed, the command-line date form), `--durat
 `--pointer-reset`, `--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration`,
 `--dragon-hand`, `--anchor`, `--train`, `--evidence`, `--hypothetical`), and `--explode <amount>` or
 `--explode <from>:<to>`: the parts pulled apart, or coming apart over the movie from its first frame to
-exactly its last ([exploded-view.md](exploded-view.md)). It prints its progress every tenth of the way. A manual pointer
+exactly its last ([exploded-view.md](exploded-view.md)), and `--cutaway half|quarter` with
+`--cut-angle <degrees>` and `--cut-open <amount>` or `--cut-open <from>:<to>`: a wedge cut away, or
+opening over the movie ([cutaway-view.md](cutaway-view.md)). It prints its progress every tenth of the way. A manual pointer
 reset or leap step counts as set right at `--from`. A failed movie exits 1.
 
 Refused, with the reason, before any frame is drawn: equal start and end dates; a date before
@@ -51,7 +53,7 @@ shown and a year later), seconds, frames a second, size, format, camera ("As in 
 named view), turns round and the date caption; the sheet offers 24, 30 or 60 frames a second and
 1280 × 720, 1920 × 1080 or 3840 × 2160 (other rates and sizes: the command line or `video`). Export… asks where to save, then the sheet shows
 the frames done and a Cancel button. The window can be used meanwhile; changes made in it don't
-reach the movie, which is drawn with the settings, plates and exploded view shown when it started.
+reach the movie, which is drawn with the settings, plates, exploded view and cutaway shown when it started.
 
 Over the control channel (a window started with `--control`):
 
@@ -62,9 +64,12 @@ scripts/control.sh video cancel        # cancelling …, or no movie is being wr
 ```
 
 `video` takes an absolute path (without spaces), then `from` and `to` (any form the date field
-takes) and, in any order, `seconds`, `fps`, `format`, `size`, `view`, `orbit`, `caption` and `explode`
-(an amount, or `0:1` to come apart over the movie). Without `view` the movie starts from the window's camera;
-without `explode` its parts are as far apart as the window is set to. It replies at once
+takes) and, in any order, `seconds`, `fps`, `format`, `size`, `view`, `orbit`, `caption`, `explode`
+(an amount, or `0:1` to come apart over the movie), `cutaway` (`half` or `quarter`, then an angle,
+90 if left out, not the window's) and `cut-open` (with `cutaway`: an amount, 1 if left out, or `0:1`
+to open over the movie). Without `view` the movie starts from the window's camera;
+without `explode` its parts are as far apart as the window is set to, and without `cutaway` cut as
+the window is. It replies at once
 (`writing 600 frames (20 s at 30 a second), 1920x1080 H.264 to /tmp/year.mp4`) and refuses a
 second movie while one is being written.
 

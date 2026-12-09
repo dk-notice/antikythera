@@ -48,6 +48,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 17 | One train at a time: each output's train worked out in Mechanism's `Trains` from the audit's drives and the holders that carry a part round (not bearings or fixed holders), its turns from the teeth as exact fractions ending at the rate the model gives that output; shown alone in the window (Settings panel, View → Show Train, `train`), for `--render` and `--video` (`--train`), and printed with each part's teeth, turns and period (`--train <output>`); hypothetical trains labelled |
 | 18 | A single train on the command line: `--layout <file> --train <output>` draws one train flat on the face its gears are on (the Moon's on both), each gear's pitch circle labelled with name and teeth, pins in slots, the output in red and the `--train` table below; the front layout drawing gains the gearing on b1 and the Circular Plate; `TrainDrawingTests` checks every mesh of every train touches on paper |
 | 19a | Exploded view: the layers pulled apart along b1's axis by an amount from 0 to 1 (`ExplodedView`), worked out from the parts drawn (so one train explodes on its own layers): layer parts move a 4 mm gap per layer from b1's, shafts, tubes and pillars stretch to keep joining them, the crank and phase device move with b1 and the Moon pointer; View → Exploded View (⌥⌘X), the Settings panel's slider, `explode`, eased over a second in the window; `--explode` for `--render` and `--video`, ramped over a movie (`0:1`); not kept between launches |
+| 19b | Cutaway view: a half- or quarter-section along b1's axis (`Cutaway`, the renderer's `Cut` as data), turned to any angle and eased open by an amount from 0 to 1; cut faces drawn from each closed part's inside, flat red hatched at each part's own angle; View → Cutaway (⌥⌘K), the Settings panel's Cutaway group, `cutaway`; `--cutaway`, `--cut-angle`, `--cut-open` for `--render` and `--video`, opened over a movie; every drawn mesh closed (the crown gears' tooth bands closed); b0 and the Dragon Hand's hub given holes for the central tubes; not kept between launches |
 | Pan | Shift-drag or right-drag pans the view, as in Lepine (owner asked, 2026-12-08): the point in the middle of the picture moves exactly with the pointer, orbit and zoom then turn about the point panned to, at most 200 mm from b1's center; Front, Back and Side look at b1's center again; `camera` takes the point looked at (`camera <yaw> <pitch> <distance> <x> <y> <z>`); a movie from the window keeps the pan and orbits about it |
 
 ## Batch-end checks
@@ -676,25 +677,22 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
     joining their layers; the layers come from the parts shown, so one train explodes on its own;
     not kept between launches. As planned: an amount from 0 to 1, animated, worked out from each
     part's layer, not fixed depths; works with one train.
-  - **19b — Cutaway view** (owner, 2026-12-08): the nested output tubes can't be seen assembled
-    or exploded; a cut through b1's axis shows each tube from its gear to its ring. A half-section
-    (one plane through the axis, everything on one side discarded) and a quarter-section (two
-    planes, a 90° wedge removed), turned to any angle round the axis and animated open and
-    closed, reusing 19a's 0-to-1 amount. Cut faces filled in a flat, clearly modern cut color or
-    hatching: the meshes are closed, so with back-face culling off the back faces seen through
-    the cut are the cut surfaces; a test first checks every drawn mesh is closed. The cut is
-    defined once, as data, so step 29's ray tracer honors the same cut. Works with one train,
-    the exploded view and labels; a setting in the Settings panel, a View menu item, a control
-    command, and flags for `--render` and `--video`. Known limits to record: the back dials'
-    axes are off b1's, so they are cut off-center; where solids overlap (a gear on its tube) the
-    cut shows one patch of cut color across both.
+  - **19b — Cutaway view:** done (2026-12-08) ([cutaway-view.md](features/cutaway-view.md)).
+    Agreed with the proposal (owner, 2026-12-08): each part's cut face hatched at its own angle,
+    not one flat color, so the nested tubes stay apart; b0's and the Dragon Hand's missing holes
+    (a bug) fixed here, since the cut shows them; working with labels moved to step 20. As
+    planned: a half- and a quarter-section turned to any angle round the axis and animated open
+    and closed with a 0-to-1 amount; the cut defined once, as data, for step 29; a test first that
+    every drawn mesh is closed; works with one train and the exploded view.
 - **20 — Labels:** each part's name and tooth count engraved on its face, like the original
   inscriptions, turning with the gear ("r1 · 63"), with the text-as-geometry technique the glyph
   letters use; in a clearly modern style (typeface or fill distinct from step 27's Greek
   lettering) so no one takes them for original markings. One switch turns all labels on or off,
   off by default; no clicking on parts (owner, 2026-12-08). The text comes from the same data as
   the model (`Evidence`, the tooth-count tables), never typed separately; a test checks that
-  every drawn part has a name, a train and at least one source.
+  every drawn part has a name, a train and at least one source. Labels work with the exploded
+  view and the cutaway (moved here from 19b, owner, 2026-12-08): their meshes closed, as
+  `CutawayTests/everyDrawnMeshIsClosed` requires.
 - **21 — Batch-end checks and v0.3.**
 
 ### Batch 4 (v0.4) — Frame and case
