@@ -45,8 +45,9 @@ Everything it does can also be done without the window, or sent to a running win
   Hypothetical Parts, or the Settings panel's Evidence group) tint every part by its evidence and
   hide the hypothetical ones, for the window, `--render` and `--video`
   ([evidence-view.md](evidence-view.md));
-- `--labels on|off` (and View → Gear Labels, ⌥⌘L, or the Settings panel's Labels group) stamps
-  each gear's name, teeth and source round its rim, for the window, `--render` and `--video`
+- `--labels on|off` (and View → Labels, ⌥⌘L, or the Settings panel's Labels group) stamps
+  each gear's name, teeth and source round its rim, and the plates' and brackets' names and
+  sources on them, for the window, `--render` and `--video`
   ([labels.md](labels.md));
 - `--pointer-reset auto|manual` (with `--last-reset <date>`) picks how the spiral pointers get
   back to the inner end of their slot; View → Reset Spiral Pointers (⇧⌘R) resets them
@@ -122,7 +123,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Exploded view | A slider from Assembled to Exploded ([exploded-view.md](exploded-view.md)); not kept between launches | `explode <0 to 1>` |
 | Cutaway | Cut: None, Half or Quarter; Facing, 0° to 360° in 15° steps ([cutaway-view.md](cutaway-view.md)); not kept between launches | `cutaway off\|half\|quarter [<angle> [<0 to 1>]]` |
 | Evidence | Tint by evidence; Hide hypothetical parts | `evidence on\|off`, `hypothetical shown\|hidden` |
-| Labels | Gear labels ([labels.md](labels.md)) | `labels on\|off` |
+| Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
 | Show | Front plate, Back plate, Circular Plate, Ring display | `plates …` |
 | (last) | Restore Defaults: every setting above back to its default, the saved ones forgotten | `defaults` |
 
@@ -214,7 +215,7 @@ scripts/control.sh camera 0 20 200 0 -100 0  # the same, panned: the point looke
 scripts/control.sh plates back               # which plates to draw: a list of front, back, circular, display, or none
 scripts/control.sh evidence on               # tint every part by its evidence class: on or off
 scripts/control.sh hypothetical hidden       # the hypothetical parts: shown or hidden
-scripts/control.sh labels on                 # each gear's label: on or off ([labels.md](labels.md))
+scripts/control.sh labels on                 # the labels: on or off ([labels.md](labels.md))
 scripts/control.sh train saros               # only one output's train ([one-train.md](one-train.md)); train all shows every part
 scripts/control.sh explode 1                 # the parts pulled apart, 0 to 1; the window eases there ([exploded-view.md](exploded-view.md))
 scripts/control.sh cutaway quarter 45       # a wedge cut away: off, half or quarter, its angle and amount open; eased ([cutaway-view.md](cutaway-view.md))

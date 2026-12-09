@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 20b, gear labels, done)
+Updated: 2026-12-08 (step 20c, labels on plates and brackets, done)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -25,12 +25,11 @@ Keeping it short without losing anything:
   the owner and kept as written (owner, 2026-12-08). Steps 15 (the connection audit), 16 (16a,
   16b: the phase device and b1's spoke fixings; no step-16 gap left in `--connections`), 17
   (one train at a time), 18 (a single train drawn flat, `--layout --train`), 19a (the exploded
-  view), 19b (the cutaway view), 20a (every part renamed to the papers' names) and 20b (gear
-  labels) are done, and panning (shift-drag or right-drag, an unnumbered step the owner asked
+  view), 19b (the cutaway view), 20a (every part renamed to the papers' names), 20b (gear
+  labels) and 20c (labels on plates and brackets) are done, and panning (shift-drag or right-drag, an unnumbered step the owner asked
   for) with them. What exists: the plan's table of finished steps and the feature pages
   ([docs/features/README.md](docs/features/README.md)).
-- Next: step 20c, labels on plates and brackets, wanted after seeing the gear labels (owner,
-  2026-12-08; `docs/plan.md`); then step 21, the batch-end checks and v0.3. `v1.0` ends batch 5; the batches' order
+- Next: step 21, the batch-end checks and v0.3. `v1.0` ends batch 5; the batches' order
   and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
 
 ## Decisions that steer future work
@@ -154,6 +153,11 @@ Only what a step in any area must respect, one line each, with who decided and w
   gear's face, must keep `GearLabelTests` passing (each label on its own metal, inside no other
   part); a face pressed against something gets no label (`GearLabels.Face.faces`, as the fixed
   56's front). b0 is the only gear too small for one (`GearLabelTests.unlabelled`).
+- The plates and brackets labelled, and on which faces, are listed in `PartLabel`; `PartLabels`
+  finds what stands on and in front of each face from the drawn scene, at `PartLabels.moments`
+  with each of `PartLabels.optionSets` (the label tests use the same lists). A new option that
+  changes which parts are drawn goes in `optionSets`; a part added against a labelled face must
+  keep `PartLabelTests` and `GearLabelTests/everyLabelIsOnItsGearAndClearOfOthers` passing.
 - The exploded view (`ExplodedView`) works out each part's depth from the parts drawn, never fixed
   depths. A new part turning about an axis across b1's needs an entry in
   `ExplodedView.crosswiseAnchors` (`ExplodedViewTests/everyCrosswisePartHasAnAnchor`); a new

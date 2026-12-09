@@ -39,4 +39,17 @@ import Testing
             #expect(zip(texts, texts.dropFirst()).allSatisfy { $0.count > $1.count })
         }
     }
+
+    /// A plate's or bracket's label (step 20c): its name and its class, from `Connections`, then
+    /// the name alone; every listed part is a drawn part with an entry there.
+    @Test func eachPartLabelSaysNameAndSource() {
+        #expect(PartLabel.texts(for: "Strap") == ["Strap · recon.", "Strap"])
+        #expect(PartLabel.texts(for: "D-plate") == ["D-plate · survives", "D-plate"])
+        #expect(PartLabel.texts(for: "Sub-Plate") == ["Sub-Plate · hyp.", "Sub-Plate"])
+        #expect(Set(PartLabel.parts.map(\.name)).count == PartLabel.parts.count, "a part listed twice")
+        for entry in PartLabel.parts {
+            #expect(Connections.evidence(of: entry.name) != nil, "\(entry.name) has no entry in Connections")
+            #expect(entry.front || entry.back, "\(entry.name) has no face to label")
+        }
+    }
 }

@@ -37,7 +37,8 @@ import simd
         }
         let parts = scene.labelled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: .standard))
         let gears = Set(GearLabel.gears.map(\.label)).subtracting(Self.unlabelled)
-        let labelled = parts.filter { $0.label != nil }.map(\.name)
+        // The plates and brackets are labelled too (step 20c, `PartLabelTests`).
+        let labelled = parts.filter { $0.label != nil && PartLabel.entry($0.name) == nil }.map(\.name)
         #expect(labelled.count == Set(labelled).count, "a gear labelled twice")
         #expect(Set(labelled) == Set(parts.map(\.name)).intersection(gears))
     }
@@ -64,8 +65,9 @@ import simd
         var problems: [String] = []
         // The defaults at two moments; each other set of options once, as it changes only which
         // parts are drawn.
-        let cases = [(Epoch.moment, ReconstructionOptions.standard)]
-            + (ExplodedViewTests.optionSets + [ReconstructionOptions(dragonHand: false)]).map { (Self.later, $0) }
+        // The same moments and options the plates' labels are fitted against (`PartLabels`).
+        let cases = [(PartLabels.moments[0], ReconstructionOptions.standard)]
+            + PartLabels.optionSets.map { (PartLabels.moments[1], $0) }
         for (moment, options) in cases {
             let parts = scene.labelled(scene.parts(at: moment, plates: Set(Plate.allCases), options: options))
             let solids = parts.map { Solid(renderer.uploadedMesh($0.item.mesh), $0.item.transform) }

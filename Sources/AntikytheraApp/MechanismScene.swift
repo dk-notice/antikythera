@@ -57,6 +57,8 @@ final class MechanismScene {
     private let crank: CrankParts
     /// Every gear's label, built the first time labels are shown (step 20b).
     let labels: GearLabels
+    /// The plates' and brackets' labels, built with the gears' (step 20c).
+    private(set) var partLabels: PartLabels!
     /// Kept for the meshes' boxes, which the exploded view measures depths from.
     private let renderer: FrameRenderer
 
@@ -148,6 +150,10 @@ final class MechanismScene {
                           (try scales(hypothetical: true), .paleBronze, "Callippic Scale"),
                           (glyphMarks, .engraving, "eclipse glyphs")],
                   .front: parapegmaPlates]
+        // Fitted clear of every part drawn, whatever the window shows (`PartLabels`).
+        partLabels = PartLabels(renderer: renderer) { [unowned self] moment, options, plates in
+            self.parts(at: moment, plates: plates, options: options)
+        }
     }
 
     func scene(at moment: Moment, camera: Camera, plates shown: Set<Plate> = Plate.shownByDefault,
@@ -171,11 +177,13 @@ final class MechanismScene {
         return exploded.parts(parts, bounds: renderer.bounds)
     }
 
-    /// The parts with each gear's label on it (`GearLabels`).
+    /// The parts with each gear's label on it (`GearLabels`), and each plate's and bracket's
+    /// (`PartLabels`).
     func labelled(_ parts: [ScenePart]) -> [ScenePart] {
         parts.map { part in
             var part = part
             part.label = labels.mesh(for: part.item.mesh)
+                ?? (PartLabel.entry(part.name) != nil ? partLabels.mesh(for: part.item.mesh) : nil)
             return part
         }
     }

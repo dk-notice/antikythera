@@ -111,11 +111,11 @@ struct SettingsPanel: View {
                 note("Bronze survives in the fragments; blue is lost but reconstructed from the evidence; pale is hypothetical. Hiding the hypothetical parts leaves only what the evidence supports.")
             }
             Section {
-                Toggle("Gear labels", isOn: Binding(get: { viewer.labels }, set: { run(.labels($0)) }))
+                Toggle("Labels", isOn: Binding(get: { viewer.labels }, set: { run(.labels($0)) }))
             } header: {
                 Text("Labels")
             } footer: {
-                note("Stamps each gear's name, teeth and source round its rim, a modern mark: its fragment if it survives, recon. if lost but needed by the surviving gears, hyp. if hypothetical. Zoom in to read them.")
+                note("Stamps each gear's name, teeth and source round its rim, a modern mark: its fragment if it survives, recon. if lost but needed by the surviving gears, hyp. if hypothetical; and each plate's and bracket's name and source. Zoom in to read them.")
             }
             Section {
                 ForEach(Plate.allCases, id: \.self) { plate in

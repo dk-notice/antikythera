@@ -58,8 +58,8 @@ import Mechanism
 /// and `--video`): whether every part is tinted by its evidence, and whether hypothetical parts are
 /// drawn (`EvidenceView`); off and shown by default.
 ///
-/// `--labels on|off` (the window, `--render` and `--video`) stamps each gear's name, teeth and
-/// source round its rim (`GearLabels`, step 20b); off by default.
+/// `--labels on|off` (the window, `--render` and `--video`) stamps each gear's, plate's and bracket's name,
+/// teeth and source on it (`GearLabels`, `PartLabels`, steps 20b, 20c); off by default.
 ///
 /// `--train <output>|all` (`--render`, `--video` and `--layout`) draws only that output's train (`Trains`):
 /// sun, date, moon, nodes, mercury, venus, mars, jupiter, saturn, metonic, saros, exeligmos, games
@@ -105,7 +105,7 @@ struct LaunchOptions: Equatable {
     /// `--evidence on` tints parts by their evidence, `--hypothetical hidden` leaves hypothetical
     /// ones out; both off by default.
     var evidence = EvidenceView.off
-    /// `--labels on`: each gear drawn with its label (step 20b); off by default.
+    /// `--labels on`: each gear, plate and bracket drawn with its label (steps 20b, 20c); off by default.
     var labels = false
     /// `--train <output>`: only that train drawn; nil, every part.
     var train: Trains.Output?

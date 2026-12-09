@@ -16,7 +16,7 @@ public enum GearLabelShape {
     static let fontName = "DINCondensed-Bold"  // chosen (owner, 2026-12-08, step 20b)
     /// The capitals' heights tried, largest first, millimeters: one size where the rim allows, as
     /// a set of stamps would be, smaller only on thin rims.
-    static let heights = [1.0, 0.8, 0.6]  // chosen: not published (step 20b)
+    public static let heights = [1.0, 0.8, 0.6]  // chosen: not published (step 20b)
     /// The clear metal kept round a label: from the teeth's roots, a hole's edge, the center.
     static let margin = 0.25  // millimeters; chosen (step 20b)
     /// The inlay: this thick, its top standing this far proud of the face, the rest sunk into
@@ -45,8 +45,9 @@ public enum GearLabelShape {
     /// `holes` through it (`GearShape.outline`) and something `clearOf` this radius through its
     /// center; `seenFromBack` for the face towards −z, whose
     /// letters are mirrored so they read from behind. Nil if none of `texts` fits.
+    /// A round plate is fitted the same way, at the plates' `heights` (`PartLabelShape`).
     public static func fit(_ texts: [String], within radius: Double, holes: [[SIMD2<Double>]], clearOf center: Double,
-                           seenFromBack: Bool) -> Label? {
+                           seenFromBack: Bool, heights: [Double] = heights) -> Label? {
         // Fitted as read: the back face's holes mirrored first, the letters mirrored back after.
         func asRead(_ p: SIMD2<Double>) -> SIMD2<Double> { seenFromBack ? SIMD2(-p.x, p.y) : p }
         let holes = holes.map { $0.map(asRead) }
@@ -67,6 +68,12 @@ public enum GearLabelShape {
                     let placed = loops.map { $0.map { LetteringShape.place($0, on: line) } }
                     let points = placed.flatMap { along(Array($0.map { SIMD2($0.x, $0.y) })) }
                     guard points.allSatisfy({ fits($0, within: radius, holes: holes, clearOf: center) }) else { continue }
+                    // A hole small enough to lie inside a letter's stroke has no letter point in
+                    // it: so no hole's corner may be inside a letter either (a round plate's
+                    // keep-out boxes, step 20c).
+                    let letters = placed.map { $0.map { SIMD2($0.x, $0.y) } }
+                    guard !holes.contains(where: { hole in hole.contains { p in letters.contains { LetteringShape.contains($0, p) } } })
+                    else { continue }
                     let inGear = placed.map { $0.map { p in asRead(SIMD2(p.x, p.y)) }.map { PlanePoint(x: $0.x, y: $0.y) } }
                     return Label(text: text, height: height, outlines: LetteringShape.outlines(from: inGear))
                 }
@@ -78,10 +85,15 @@ public enum GearLabelShape {
     /// The labels' inlays on a gear's faces at ±`face` (its half thickness): the front face's
     /// label on +z, the back's on −z, each a slab of its letters mostly sunk into the gear.
     public static func mesh(_ labels: [(seenFromBack: Bool, label: Label)], face: Double) -> Mesh {
+        mesh(labels, front: face, back: -face)
+    }
+
+    /// The same for a part whose faces are at `front` and `back` (step 20c): each label at its
+    /// own face's depth.
+    public static func mesh(_ labels: [(seenFromBack: Bool, label: Label)], front: Double, back: Double) -> Mesh {
         var mesh = Mesh()
         for (seenFromBack, label) in labels {
-            let middle = face + proud - thickness / 2
-            let z = Float(seenFromBack ? -middle : middle)
+            let z = Float(seenFromBack ? back - proud + thickness / 2 : front + proud - thickness / 2)
             for outline in label.outlines {
                 var letter = Extrusion.mesh(of: outline, thickness: thickness)
                 letter.positions = letter.positions.map { $0 + SIMD3(0, 0, z) }

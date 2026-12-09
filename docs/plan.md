@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), under way: step 15 done. `v1.0` ends batch 5.
+**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), under way: steps 15 to 20c done. `v1.0` ends batch 5.
 
 ## Finished steps
 
@@ -51,6 +51,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 19b | Cutaway view: a half- or quarter-section along b1's axis (`Cutaway`, the renderer's `Cut` as data), turned to any angle and eased open by an amount from 0 to 1; cut faces drawn from each closed part's inside, flat red hatched at each part's own angle; View → Cutaway (⌥⌘K), the Settings panel's Cutaway group, `cutaway`; `--cutaway`, `--cut-angle`, `--cut-open` for `--render` and `--video`, opened over a movie; every drawn mesh closed (the crown gears' tooth bands closed); b0 and the Dragon Hand's hub given holes for the central tubes; not kept between launches |
 | 20a | The papers' names for every part (`Connections`): gears in front of b1 by system and teeth (`Mercury 72`, `fixed gear 51`, `Nodes output gear 48`), the back spindles as `arbor e`, the Callippic gear as `Callippic 60`, the plates, rings, tubes and fixings as F2021, F2021-SI, F2006 and ASCE2014 name them; each surviving gear's fragment (`Evidence.fragment(ofGear:)`), shown by `--connections` |
 | 20b | Gear labels: each gear's name, teeth and source (`Frag. A`, `recon.`, `hyp.`) from `GearLabel`, fitted round its rim on each face in DIN Condensed Bold (`GearLabelShape`: 1 to 0.6 mm letters, shortened where they don't fit; every gear but b0 carries the whole mark), a dark inlay drawn with its gear through one train, the exploded view, the cutaway and the evidence view; View → Gear Labels (⌥⌘L), the Settings panel's Labels group, `labels`, `--labels`; kept between launches; `GearLabelTests` checks each label on its own metal and inside no other part |
+| 20c | Labels on plates and brackets: each listed in `PartLabel` with the faces that look onto the gearing, its name and source in DIN Condensed Bold up to 3 mm on plates; straight on a face (`PartLabelShape`, a grid of cells clear of every part touching the face), round the rim on the round plates; placed where nothing in front hides it if it fits; the menu item renamed View → Labels; `PartLabelTests`, and `GearLabelTests` checking these labels too |
 | Pan | Shift-drag or right-drag pans the view, as in Lepine (owner asked, 2026-12-08): the point in the middle of the picture moves exactly with the pointer, orbit and zoom then turn about the point panned to, at most 200 mm from b1's center; Front, Back and Side look at b1's center again; `camera` takes the point looked at (`camera <yaw> <pitch> <distance> <x> <y> <z>`); a movie from the window keeps the pan and orbits about it |
 
 ## Batch-end checks
@@ -704,9 +705,10 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
     text from the data, on the gear's face, clear of its neighbors), replacing the first plan's
     test that every part has a name, a train and a source (plates belong to no train, and no
     part holds sources). Screen callouts with leader lines parked in `docs/ideas.md`.
-  - **20c — Labels on other parts:** plates and brackets named where they have a flat face;
-    wanted after seeing the gear labels (owner, 2026-12-08). What gets a label and how is for
-    the step's proposal.
+  - **20c — Labels on other parts:** done (2026-12-08) ([labels.md](features/labels.md)). Agreed
+    with the proposal (owner, 2026-12-08): plates and long flat brackets, on the faces that look
+    onto the gearing only; up to 3 mm letters on the plates; the back pointers' round hubs left
+    out. The owner then asked for the round plates' labels round the rim, like a gear (done).
 - **21 — Batch-end checks and v0.3.**
 
 ### Batch 4 (v0.4) — Frame and case
