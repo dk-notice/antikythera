@@ -76,8 +76,8 @@ import Mechanism
 /// `--cut-open <amount>` says how far open, 0 to 1 (the default); `--cut-open <from>:<to>`
 /// (`--video` only) opens or closes it over the movie.
 ///
-/// `--plates` lists the plates to draw from `front`, `back`, `circular` and `display` (the ring display), comma-separated, or `none` (the default, all four:
-/// `Plate.shownByDefault`).
+/// `--plates` lists the plates to draw from `front`, `back`, `circular`, `display` (the ring display), `main`, `case`,
+/// `front-cover` and `back-cover`, comma-separated, or `none` (the default: `Plate.shownByDefault`, all but the covers).
 ///
 /// Dates are UT, Julian calendar before 15 October 1582: `-204-05-12`, `2026-12-06T18:30`.
 /// Without `--date`, now.
@@ -298,7 +298,7 @@ struct LaunchOptions: Equatable {
                 options.view = view
             case "--plates":
                 guard let text = rest.popFirst(), let plates = Plate.set(from: text) else {
-                    return .failure(CommandError("--plates needs a list of front, back, circular, display and main, or none"))
+                    return .failure(CommandError("--plates needs a list of \(Plate.names)"))
                 }
                 options.plates = plates
             case "--evidence":

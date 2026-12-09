@@ -15,6 +15,7 @@ moon longitude: 175.1575° (mean 169.2968°, pin-and-slot +5.8606°)
 moon phase: 25.1922° (waxing crescent)
 moon phase gearing: 2021 differential
 lunar anomaly: 0.808672 of a turn since apogee
+...
 ```
 
 *Two days after the conjunction that began Metonic year 1: a thin crescent, the Moon running

@@ -126,8 +126,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   - **Drawn:** the plate, 128.8 mm square and 2 mm thick (the Back Cover's thickness), in the
     moulding's opening, 0.5 mm behind the lip's face. The moulding: a 1.3 mm wall standing on the
     Dial Plate round a 165 mm square (the Dial Plate's height), a 1.3 mm lip across the front
-    from the wall to the plate, and a 3 × 1 mm bead round the opening. It stands 23 mm in front
-    of the Dial Plate. The tallest part on the front, q1 on the Moon pointer, stands 18.4 mm out,
+    from the wall to the plate, and a 3 × 1 mm bead round the opening. Its lip stands 23 mm in front
+    of the Dial Plate, the bead 1 mm more. The tallest part on the front, q1 on the Moon pointer, stands 18.4 mm out,
     so the plate is about 2 mm clear of it. The wall stands 0.2 mm outside the calendar ring's
     sink, 0.7 mm outside the Dial Plate's thumb buttons, and outside every pointer's reach, so it
     covers the Dial Plate's catches: the cover comes off before the Dial Plate can.
@@ -178,7 +178,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   the wall across the Saros dial; all three failed before the fix.
 - `CoverClearanceTests/everythingStaysClearOfTheCovers`: with every plate shown, at 40 dates and
   with the Dragon Hand on and off, the 354 ring and Carman & Di Cocco's Moon phase, every drawn
-  part at least 0.3 mm behind the Front Cover; the deepest back part between 0.3 and 1.0 mm in
+  part but the case and the covers' own parts, by its bounding box, at least 0.3 mm behind the Front Cover; the deepest back part between 0.3 and 1.0 mm in
   front of the Back Cover ("held apart" by the pointers); nothing at the Back Cover catches'
   depth reaching them.
 - `CaseTests/outsideIsWithinThePublishedEstimates`: the outside within 5 mm of IAM2016's
@@ -199,7 +199,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 - `CutawayTests/everyDrawnMeshIsClosed`, `GearLabelTests`, `PartLabelTests` with the case and the covers drawn;
   `SavedSettingsTests/aPlateListKeptBeforeTheMainPlateShowsIt` (a list saved before this step
   shows the case); `LaunchOptionsTests`, `ControlChannelTests/platesCommandShowsAndHidesThePlates`
-  with `case`, and with the covers (the Back Cover changes the back's picture).
+  with `case`, and with `back-cover` (the Back Cover changes the back's picture); `LaunchOptionsTests`
+  parses both covers.
 - `ReferenceImageTests`' back picture re-approved with the walls standing 7.4 mm behind the back
   plate (owner, 2026-12-08).
 - `ReferenceImageTests`' four pictures re-approved with the case's border and the catches'
@@ -224,7 +225,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 
 ## Known limits
 
-- Every size here is chosen except the inside (the plates') and the walls' 4 mm.
+- Every size here is chosen except the inside (the plates'), the walls' 4 mm, the Back Cover's 2 mm
+  thickness and the Front Cover's 128.8 mm side.
 - The covers are blank: the Back Cover Inscription is plan step 25, the Front Cover Inscription
   step 26.
 - The Front Cover's moulding is plain slabs; Fragment 3's curved profile isn't drawn, and its

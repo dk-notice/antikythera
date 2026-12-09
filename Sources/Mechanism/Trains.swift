@@ -105,8 +105,8 @@ public enum Trains {
     /// no gear floats (l1 and l2 joined by arbor l in the Metonic train, the 51 on the fixed
     /// tube). A nested tube turns on the one inside it, so those are followed in to the center.
     /// Only holders are followed, never drives: what else turns on a shaft isn't drawn. The
-    /// plates and the case that hold a part (the back plate, the sub-plate, the case round the
-    /// crank's axle) aren't drawn with a train.
+    /// plates and the case that hold a part (the back plate, the Main Plate under the arbors and the fixed
+    /// tube, the sub-plate, the case round the crank's axle) aren't drawn with a train.
     public static func drawn(_ output: Output, options: ReconstructionOptions = .standard) -> Set<String> {
         guard output.isFitted(options) else { return [] }
         let table = connections(options)

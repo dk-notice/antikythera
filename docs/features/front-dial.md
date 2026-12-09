@@ -45,7 +45,7 @@ are made. Leaving `front` out of `--plates` hides the Dial Plate and the calenda
 leaving `display` out hides the ring display's discs and everything resting on them (the stones,
 the eclipse-limit triangles, the Date and Sun pointers on their posts, the golden sphere), to
 show the gearing. The parts on the central arbor and tubes stay: the Moon pointer and phase
-sphere, the lunar-day pointer and the Dragon Hand. In a running window, `date`, `leap-step`, `step-ring`,
+sphere, the lunar-day pointer and the Dragon Hand, and, with the 2021 phase gearing, b0 and q1. In a running window, `date`, `leap-step`, `step-ring`,
 `moon-phase` and `plates` change what is drawn ([sun-and-calendar.md](sun-and-calendar.md),
 [moon.md](moon.md)).
 
@@ -56,7 +56,7 @@ works it out, placed on the dial through the zodiac's place (`FrontLayout.direct
 
 | Part | Angle from |
 |---|---|
-| Date ring and pointer | `MainDrive.datePointerDirection` (the mean Sun) |
+| Date ring and pointer | `MainDrive.datePointerDirection` (the mean Sun), plus the re-anchor's whole holes when re-anchored |
 | True Sun's ring, pointer and golden sphere | `Sun.longitude` |
 | Moon pointer | `Moon.longitude` |
 | Phase sphere, about the Moon pointer | `Moon.phase`: dark half to the front at 0 (new), silver at 180 (full) |
@@ -132,7 +132,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   `SphereShape.swift`, `PointerShape.swift` (`frontMesh`), `LetteringShape.swift` (curved lines);
   the planets' and Dragon Hand's: [planets.md](planets.md)
 - `Sources/AntikytheraApp/FrontDial.swift` (the parts placed for a moment, their depths),
-  `MechanismScene.swift`, `Plate.swift` (all four plates and the display shown by default), `LaunchOptions.swift`
+  `MechanismScene.swift`, `Plate.swift` (the plates, display and case shown by default, the covers hidden), `LaunchOptions.swift`
 - `Sources/Renderer/Material.swift` (`gold`, `silver`, `phaseDark`, `darkPaleBronze`)
 
 ## How it was checked
@@ -173,9 +173,9 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   The three front cases re-approved with the discs and the Sun's post (owner, 2026-12-07).
   `front-quarter-year` and `front-dragon-hand` re-approved with the phase sphere on its axle,
   where only the Moon pointer changed (owner, 2026-12-08).
-  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (all plates and the display shown at
-  first; from the front, hiding the display changes the frame) and `LaunchOptionsTests`
-  (`--render` takes `--leap-step` and `--moon-phase`; all plates and the display by default).
+  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (the plates, display and case shown at
+  first, the covers hidden; from the front, hiding the display changes the frame) and `LaunchOptionsTests`
+  (`--render` takes `--leap-step` and `--moon-phase`; the plates, display and case by default).
 - Rendered and looked at:
   - the epoch: full moon, silver to the front, the Moon in Skorpios opposite the golden sphere
     at 47°, the Date pointer on Pharmouthi;
@@ -183,7 +183,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   - first quarter: silver half towards the Sun, with both phase gearings; Carman & Di Cocco's 11°
     more is hard to see on the 6 mm sphere, as F2021-SI §6.2.4 says;
   - an angled view: nothing touches;
-  - `plates none` from the front: the gearing shows, the pointers stay;
+  - `plates none` from the front: the gearing shows, the pointers stay (step 6b, before the display
+    became a plates entry; now the Date and Sun pointers go with it, the central parts stay);
   - with the Dragon Hand and the 354 ring, at an angle: the hand and the lunar-day pointer pass
     over the Sun's post and golden sphere (one-off, step 8e);
   - the ring two days behind against set right: it turned back two marks, the zodiac still

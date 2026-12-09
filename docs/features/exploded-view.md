@@ -8,10 +8,11 @@ join the layers they join assembled, and the gears stay on them. An amount from 
 1 (fully apart) says how far, so the parts can be seen coming apart.
 
 ![The whole machine fully apart, seen from the right side: the back plate and back gearing on the
-right, b1 in the middle, the gearing on b1's front, the Circular Plate and the front plate on the
-left, joined by stretched pillars and shafts](exploded-view.png)
+right, the Main Plate and b1 in the middle, the gearing on b1's front, the Circular Plate and the
+front plate on the left, joined by stretched pillars and shafts; the case hidden, as it stays put
+and would hide the middle](exploded-view.png)
 
-(`--render exploded-view.png --date -100-03-01 --view side --explode 1 --size 960x600`.)
+(`--render exploded-view.png --date -100-03-01 --view side --explode 1 --plates back,front,circular,display,main --size 960x600`.)
 
 It works with everything else shown: one train ([one-train.md](one-train.md)) explodes on its
 own layers, so it stays compact, and the plates, evidence view and date work as usual. The parts
@@ -48,7 +49,8 @@ back's depths, needed only the spacers added to the joining kinds.
     spacer reaches past the gears between the Main Plate and b1, and as a layer would merge them).
   - **Crosswise parts** turn about an axis across b1's: the crank (a1, its axle and knob) and the
     phase device (q1, its axle and the phase sphere). They are named, with what they sit on, in
-    `ExplodedView.anchors`; any other part tilted across b1's axis counts as crosswise
+    `ExplodedView.anchors`, with the case's parts and the covers' fixings, which move whole
+    with what they are fixed to (below); any other part tilted across b1's axis counts as crosswise
     too, and moves with the depth of its own origin, as a named one does when what it sits on
     isn't drawn.
   - **Layer parts** are the rest: gears, plates, pointers, discs, spheres.
@@ -137,9 +139,10 @@ One-off checks:
 ## Known limits
 
 - Every layer gets the same gap, however thin, so the whole machine fully apart is nearly three
-  times as deep as assembled (77 mm to about 217 mm); one train is the main use.
+  times as deep as assembled (measured before the frame and case: 77 mm to about 217 mm); one train
+  is the main use.
 - Only parts on axes along b1's are pulled apart; the crank and the phase device move with b1 and
-  the Moon pointer, not along their own axes.
+  the Moon pointer, not along their own axes, and the case with its battens and rails stays with b1.
 - A stretched part with sloping faces (a rounded rivet head) is lit as if its faces sloped less.
 - From the front or back the change is hard to see; look from the side or at an angle.
 

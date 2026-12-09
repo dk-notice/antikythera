@@ -27,7 +27,7 @@ Apple silicon and macOS 27 or later. The app is signed and notarized by Apple, s
 the first time, whether to open an app downloaded from the internet. What each version adds:
 [CHANGELOG.md](CHANGELOG.md).
 
-**Status:** an early preview (v0.3). The whole mechanism works, front and back, in a plain look;
+**Status:** an early preview (v0.4). The whole mechanism works, front and back, in a plain look;
 most of the inscriptions come in later
 versions
 ([the plan](docs/plan.md)).
@@ -124,7 +124,8 @@ scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from 
 ```
 
 The settings for the readout, pictures and movies are `--calendar-ring`, `--leap-step`,
-`--pointer-reset`, `--moon-phase`, `--planet-calibration`, `--dragon-hand` and `--anchor`;
+`--pointer-reset`, `--moon-phase`, `--planet-calibration`, `--dragon-hand` and `--anchor` (with their
+companions `--last-leap-step`, `--last-reset` and `--sun-distance`);
 pictures and movies also take `--plates`, `--train`, `--explode`, `--cutaway`, `--evidence`, `--hypothetical` and `--labels`. Options given at launch count for that launch only;
 `--defaults` opens the window with the defaults and keeps nothing
 ([commands](docs/features/window-and-commands.md)).

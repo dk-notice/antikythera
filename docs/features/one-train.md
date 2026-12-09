@@ -100,7 +100,8 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
   so no gear floats: shaft l joins the Metonic train's l1 and l2, the fixed tube holds the 51,
   and each nested output tube is drawn with the tubes inside it, in to the center. Only holders
   are followed there, never drives, so what else turns on a shaft isn't drawn. The plates and
-  the case that hold a part (the back plate, the sub-plate, the case round the crank's axle)
+  the case that hold a part (the back plate, the Main Plate under the arbors and the fixed tube, the sub-plate, the case
+  round the crank's axle)
   aren't drawn with a train, whatever the plates setting. The name set is worked
   out once per train and options, not every frame.
 
@@ -140,7 +141,7 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
   picked draws exactly its parts and the shafts and tubes they turn on, with four sets of options
   at two dates.
 - `nothingInATrainFloats`: every part drawn with a train is held by a part drawn with it, by the
-  back plate or the sub-plate, or by nothing drawn yet.
+  back plate, the Main Plate, the sub-plate or the case, or by nothing drawn yet.
 - `trainCommand`: `train mars` changes the frame, `train all` gives back the same frame, bad names
   are refused, the nodes' train is refused without the Dragon Hand and dropped when the hand is
   taken off, `defaults` shows every part.

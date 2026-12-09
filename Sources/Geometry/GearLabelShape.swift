@@ -1,4 +1,5 @@
 import Foundation
+import simd
 import Mechanism
 
 /// A gear's label (step 20b, docs/features/labels.md): its text (`GearLabel`) stamped round the
@@ -51,6 +52,23 @@ public enum GearLabelShape {
         // Fitted as read: the back face's holes mirrored first, the letters mirrored back after.
         func asRead(_ p: SIMD2<Double>) -> SIMD2<Double> { seenFromBack ? SIMD2(-p.x, p.y) : p }
         let holes = holes.map { $0.map(asRead) }
+        // Each hole's box, a margin wider: a point outside it is neither in the hole nor within the
+        // margin of it, so only the holes whose box holds a point are checked exactly. The same
+        // answer, quicker where many holes are given (a part's triangles, step 24).
+        var boxes: [(min: SIMD2<Double>, max: SIMD2<Double>)] = []
+        for hole in holes {
+            var low = SIMD2<Double>(repeating: .infinity), high = SIMD2<Double>(repeating: -.infinity)
+            for p in hole { low = simd_min(low, p); high = simd_max(high, p) }
+            boxes.append((low - margin, high + margin))
+        }
+        func near(_ p: SIMD2<Double>) -> [[SIMD2<Double>]] {
+            var found: [[SIMD2<Double>]] = []
+            for (hole, box) in zip(holes, boxes) {
+                guard p.x >= box.min.x, p.x <= box.max.x, p.y >= box.min.y, p.y <= box.max.y else { continue }
+                found.append(hole)
+            }
+            return found
+        }
         for text in texts {
             for height in heights {
                 let loops = LetteringShape.letterLoops(text, height: height, font: fontName)
@@ -67,13 +85,19 @@ public enum GearLabelShape {
                                          clockwiseFromTwelve: direction, height: height)
                     let placed = loops.map { $0.map { LetteringShape.place($0, on: line) } }
                     let points = placed.flatMap { along(Array($0.map { SIMD2($0.x, $0.y) })) }
-                    guard points.allSatisfy({ fits($0, within: radius, holes: holes, clearOf: center) }) else { continue }
+                    guard points.allSatisfy({ fits($0, within: radius, holes: near($0), clearOf: center) }) else { continue }
                     // A hole small enough to lie inside a letter's stroke has no letter point in
                     // it: so no hole's corner may be inside a letter either (a round plate's
                     // keep-out boxes, step 20c).
                     let letters = placed.map { $0.map { SIMD2($0.x, $0.y) } }
-                    guard !holes.contains(where: { hole in hole.contains { p in letters.contains { LetteringShape.contains($0, p) } } })
-                    else { continue }
+                    let all = letters.flatMap { $0 }
+                    let lo = all.reduce(SIMD2(repeating: Double.infinity)) { simd_min($0, $1) }
+                    let hi = all.reduce(SIMD2(repeating: -Double.infinity)) { simd_max($0, $1) }
+                    func inLetter(_ p: SIMD2<Double>) -> Bool {
+                        guard p.x >= lo.x, p.x <= hi.x, p.y >= lo.y, p.y <= hi.y else { return false }
+                        return letters.contains { LetteringShape.contains($0, p) }
+                    }
+                    guard !holes.contains(where: { $0.contains(where: inLetter) }) else { continue }
                     let inGear = placed.map { $0.map { p in asRead(SIMD2(p.x, p.y)) }.map { PlanePoint(x: $0.x, y: $0.y) } }
                     return Label(text: text, height: height, outlines: LetteringShape.outlines(from: inGear))
                 }

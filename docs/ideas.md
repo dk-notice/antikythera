@@ -133,6 +133,15 @@ each with the reason, so they aren't raised again without a new one.
 - **`SavedSettingsTests` comparing the whole options value after a relaunch** (fresh-eyes review,
   step 14): `SavedSettings.remember` now lists every command instead of a `default`, so the
   compiler makes a new command be sorted there; the test's hand-kept list stays.
+- **Placing the lower rail, rivet, catch bearings and the moulding's bottom from the lower
+  Parapegma Plate's edge, with mesh checks** (fresh-eyes review, step 24): they are the top ones
+  mirrored, which is exact because the Dial Plate is defined centered on b1
+  (`FrontLayout.dialPlate`, ±(dialRadius + dialMargin)) and `CaseTests` checks its edges; the
+  bottom wall's fault came from the back plate, which isn't centered, and is now placed from its
+  own edge and checked as drawn (`CaseShapeTests`).
+- **Flicker along the case's slab seams in a cutaway** (fresh-eyes review, step 24, a 40%
+  suspicion): a cut through the top wall's slots, `--cutaway half --cut-angle 0`, rendered from
+  the front, shows no lines along the seams.
 
 ## Not wanted
 

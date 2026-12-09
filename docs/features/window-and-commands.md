@@ -18,7 +18,8 @@ Everything it does can also be done without the window, or sent to a running win
 - `--readout` prints the moment, the crank's turns since the epoch, every dial's reading (with the Saros cell's eclipse glyph and the
   next one, and which pointer reset is in use), the mean and true Sun, the Egyptian date on the
   calendar ring, the Moon and its phase, the angles of the Moon's uneven train (`moon train`: k1, k2, e6, e1, b3),
-  the five planets and the Dragon Hand;
+  the five planets and the Dragon Hand, among others (the Julian day, b1's turns and angle, the
+  time setting, the phase gearing, the lunar anomaly, the calibration, the ring's kind and leap step);
 - `--glyphs` lists every eclipse glyph on the Saros dial with the dates it predicts
   ([eclipse-glyphs.md](eclipse-glyphs.md));
 - `--layout` writes a flat drawing of one face as an SVG file, the back or, with `--face front`,
@@ -122,7 +123,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Calendar ring | 365 days, Egyptian (2021 model); 354 days, lunar (correction) | `calendar-ring 365\|354` |
 | Moon phase gearing | 2021 differential; Carman & Di Cocco (hypothetical), with the Sun distance (2 to 1000, read on Return) | `moon-phase …` |
 | Planet calibration | Pin gears to a whole tooth (2021 model); Pin gears exactly (idealized) | `planet-calibration whole-tooth\|exact` |
-| Time | Faithful (2021 model); Re-anchored (modern sky), anchored to the date shown, with the anchor date and Re-anchor to Date Shown | `anchor faithful\|<date>` |
+| Time | Faithful (2021 model); Re-anchored (modern sky), anchored to the date shown, with the anchor date and Re-anchor to Date Shown; for a date shown outside 3000 BC to AD 3000, Re-anchored greyed out while faithful and Re-anchor to Date Shown greyed out, with a note | `anchor faithful\|<date>` |
 | One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
 | Exploded view | A slider from Assembled to Exploded ([exploded-view.md](exploded-view.md)); not kept between launches | `explode <0 to 1>` |
 | Cutaway | Cut: None, Half or Quarter; Facing, 0° to 360° in 15° steps ([cutaway-view.md](cutaway-view.md)); not kept between launches | `cutaway off\|half\|quarter [<angle> [<0 to 1>]]` |
@@ -173,8 +174,8 @@ scripts/control.sh defaults                      # "settings at their defaults";
 Not kept: the date (the window opens at the moment it starts, or `--date`), the camera, running, the one train shown, the exploded view, the cutaway,
 whether the panel and the bar are shown, and a Sun distance typed without Return. The manual
 spiral pointer reset and leap step are kept as "by hand", but count as set right at the moment
-the window opens, as `--pointer-reset manual` does. `--render`, `--video` and `--readout` never
-read the saved settings: each draws or prints what its command line says, on any Mac.
+the window opens, as `--pointer-reset manual` does. Only the window reads the saved settings: `--render`, `--video`, `--readout` and the other
+command-line outputs never do: each draws or prints what its command line says, on any Mac.
 
 ## How to use it
 
@@ -252,7 +253,8 @@ that holds anything but a socket nobody is listening on, and leaves it alone. Op
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
 `--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration`, `--dragon-hand` or `--anchor` with `--glyphs` or `--layout` (but `--layout --train` takes `--moon-phase`, `--calendar-ring` and `--dragon-hand`), `--face` or `--train all` with `--layout --train`, `--run`, `--settings`, `--no-bar` or `--defaults` with anything but the window, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without
 `--moon-phase carman-di-cocco`, and any option with `--connections`, or with `--train` without `--render`, `--video` or `--layout`, but `--moon-phase`, `--sun-distance`,
-`--calendar-ring` and `--dragon-hand`; `--train all` on its own, and `--train nodes` with `--dragon-hand off`) and unknown commands are refused rather than ignored: a bad option prints the usage
+`--calendar-ring` and `--dragon-hand`; `--train all` on its own, and `--train nodes` with `--dragon-hand off`), two actions at once (`--render` with `--readout`, `--control`
+with `--render`, …) and unknown commands are refused rather than ignored: a bad option prints the usage
 and exits 2, a failed `--render`, `--video` or `--layout` exits 1. `--render` draws 1280 × 800 pixels unless `--size`
 says otherwise (1 to 16384 a side; `--video`: 1920 × 1080, at most 8192). Without `--date` the window opens at the moment it was
 started and stays there; it doesn't follow the clock.
