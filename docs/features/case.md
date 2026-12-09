@@ -225,7 +225,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 
 ## Known limits
 
-- Every size here is chosen except the inside (the plates'), the walls' 4 mm, the covers' 2 mm
+- Every size here is chosen except the inside (the plates'), the walls' 4 mm, the Back Cover's 2 mm
   thickness and the Front Cover's 128.8 mm side.
 - The covers are blank: the Back Cover Inscription is plan step 25, the Front Cover Inscription
   step 26.

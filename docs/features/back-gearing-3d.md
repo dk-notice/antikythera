@@ -137,8 +137,8 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case and the Fr
   `refusesWhatItCantDo`.
 - `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, re-approved with the
   Moon's uneven train, again in step 5b with the back plate shown, and in step 6b with the front
-  dial (owner, 2026-12-06), and in step 22 with the back 2.4 mm further away, in step 23a with the case round the plates and
-  in step 23b with its walls 7.4 mm behind the back plate (owner, 2026-12-08).
+  dial (owner, 2026-12-06), and in step 22 with the back 2.4 mm further away, in step 23a with the case round the plates, and
+  the back again in step 23b with its walls 7.4 mm behind the back plate (owner, 2026-12-08).
 - Each driven gear left at angle 0 instead of meshed: 10 pairs crossed, most at every moment; the
   layer gap planted as −0.3 mm: `gearsInDifferentLayersAreApartFrontToBack` failed 61 times
   (one-off, step 4a).

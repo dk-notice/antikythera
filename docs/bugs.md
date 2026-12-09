@@ -28,7 +28,7 @@ bugs: they are under "Known limits" on the feature's page in
   through the walls** (2026-12-09, step 24's fresh-eyes review; measured): the case, its battens
   and rails stay with b1 (`ExplodedView.anchors`) while the Main Plate, a layer behind b1, moves
   back: from −9.25…−7.25 mm assembled to −21.25…−19.25 fully apart, through the battens behind it
-  (−13.25…−9.25, x 74 to 85.5 against the plate's edge at 79) and, at the end, 0.7 mm into the
+  (−13.25…−9.25, x 74 to 85.5 against the plate's edge at 79) and, at the end, 1.3 mm into the
   back plate's ledge (−22.95…−19.95), which its top and bottom edges overlap. Moving the battens
   with the plate only takes them into the ledge sooner. The Back Cover's engaged bolts likewise
   go back with the cover through the wood behind their slots, which stay. The test that no part
@@ -48,7 +48,8 @@ bugs: they are under "Known limits" on the feature's page in
 - **Nothing checks the turning parts against the case's walls** (2026-12-09, step 24's
   fresh-eyes review; a test gap, no fault seen): `CaseTests/nothingThatTurnsTouchesTheWood` takes
   the back gears only. Since step 23b the walls run on behind the back plate, where the back
-  pointers turn (today 77.25 mm from n's axis against the walls 85.5 mm out, so clear), and the
+  pointers turn (today the spiral pointers' pin ends reach about 72.3 mm from
+  their axes, the nearest wall 85 mm away, so clear), and the
   front's parts are checked against the rails' height only. A longer pointer or a ring moved out
   would reach a wall unnoticed. Fix: check every drawn turning part's box, over the dates and
   option sets `CoverClearanceTests` uses, against the box's inside, the ledge and the battens.

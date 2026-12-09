@@ -14,7 +14,7 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
     whose hub survives);
   - **blue steel**: it is lost, but the evidence requires it (m3, n1 and n3, the Strap and the
     Circular Plate, the arbors behind b1, the Saros and Games pointers and the spiral pointers'
-    hubs, the calendar ring's peg, the Date and Moon pointers, the rails behind the Parapegma
+    hubs, the calendar ring's peg, the Date tube, the Date and Moon pointers, the rails behind the Parapegma
     Plates and the Front Cover's moulding);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's
     gearing and rings with their arbors and tubes, the Dragon Hand, the Callippic gearing, the
@@ -110,8 +110,9 @@ The markings join the evidence view in step 27 (`docs/plan.md`).
 
 ## Known limits
 
-- A part that survives only in pieces is tinted whole: the back plate, the Dial Plate, the
-  Parapegma Plates, the case, the covers, the Metonic and Exeligmos pointers. Showing exactly which pieces survive is the "fragments in place" idea
+- A part that survives only in pieces is tinted whole, such as the back plate, the Main Plate, the
+  Dial Plate, the Parapegma Plates, the calendar ring, the pillars, the case and its battens, the
+  catches, the covers, the Metonic and Exeligmos pointers. Showing exactly which pieces survive is the "fragments in place" idea
   ([ideas.md](../ideas.md)).
 - The engraved markings are not tinted, and the scales, names and glyphs on surviving plates are
   not split into surviving and reconstructed parts (step 27). The Callippic Scale is hidden with

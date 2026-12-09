@@ -151,7 +151,7 @@ reference image stayed the same, and so did every evidence class (`EvidenceViewT
 
 - Holes are not part of the audit. The Main Plate and the back plate have holes for the arbors
   ([frame.md](frame.md)), and the case has the crank's hole in its right wall and the slots for the
-  Back Cover's bolts ([case.md](case.md)); none are drawn for studs, tenons or rivets.
+  Back Cover's bolts ([case.md](case.md)); none are drawn for studs, tenons, rivets or the catches' thumb buttons.
 - A part drawn under a name missing from the table shows as hypothetical (pale in the evidence
   tint, hidden by `--hypothetical hidden`) until it is added; `ConnectionAuditTests` fails
   meanwhile.
