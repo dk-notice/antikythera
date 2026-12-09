@@ -3,15 +3,15 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates <list>] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
 ///         opens the window, running from the date if --run says how fast (`Running.speed`),
 ///         with its Settings panel shown if --settings asks and its control bar hidden if --no-bar does;
 ///         starting from the settings saved at its last use (`SavedSettings`), the options given
 ///         here replacing them for this launch, or from the defaults with --defaults;
 ///         --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <w>x<h>]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
-///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [<reset>] … [--anchor faithful|<date>]
+///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [--labels on|off] [<reset>] … [--anchor faithful|<date>]
 ///         writes a movie of the date range (`Movie`): 10 seconds at 30 frames a second, 1920x1080
 ///         H.264 with the date caption, unless told otherwise; manual settings count as set right at --from
 ///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]

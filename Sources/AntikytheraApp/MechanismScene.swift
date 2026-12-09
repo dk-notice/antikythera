@@ -171,12 +171,11 @@ final class MechanismScene {
         return exploded.parts(parts, bounds: renderer.bounds)
     }
 
-    /// The parts with each gear's label on it. A label that can't be uploaded is left off, as a
-    /// part's mesh can't fail once the scene is built.
+    /// The parts with each gear's label on it (`GearLabels`).
     func labelled(_ parts: [ScenePart]) -> [ScenePart] {
         parts.map { part in
             var part = part
-            part.label = (try? labels.mesh(for: part.item.mesh)) ?? nil
+            part.label = labels.mesh(for: part.item.mesh)
             return part
         }
     }

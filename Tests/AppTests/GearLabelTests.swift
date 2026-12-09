@@ -61,31 +61,46 @@ import simd
         let renderer = try FrameRenderer()
         let scene = try MechanismScene(renderer: renderer)
         var problems: [String] = []
-        for moment in [Epoch.moment, Self.later] {
-            for options in ExplodedViewTests.optionSets + [ReconstructionOptions(dragonHand: false)] {
-                let parts = scene.labelled(scene.parts(at: moment, plates: Set(Plate.allCases), options: options))
-                let solids = parts.map { Solid(renderer.uploadedMesh($0.item.mesh), $0.item.transform) }
-                for (index, part) in parts.enumerated() {
-                    guard let label = part.labelItem else { continue }
-                    let mesh = renderer.uploadedMesh(label.mesh)
-                    // Each face's slab: its top stands proud at the label's greatest depth from the
-                    // gear's middle; the rest, its underside, is sunk into the gear.
-                    let top = mesh.positions.map { abs($0.z) }.max()!
-                    var off = 0, buried: Set<String> = []
-                    for position in mesh.positions {
-                        let world = label.transform * SIMD4(position, 1)
-                        let p = SIMD3(world.x, world.y, world.z)
-                        if abs(abs(position.z) - top) > 1e-4 {
-                            if !solids[index].contains(p) { off += 1 }
-                        } else {
-                            for (other, solid) in solids.enumerated() where other != index && solid.contains(p) {
-                                buried.insert(parts[other].name)
-                            }
+        // The defaults at two moments; each other set of options once, as it changes only which
+        // parts are drawn.
+        let cases = [(Epoch.moment, ReconstructionOptions.standard)]
+            + (ExplodedViewTests.optionSets + [ReconstructionOptions(dragonHand: false)]).map { (Self.later, $0) }
+        for (moment, options) in cases {
+            let parts = scene.labelled(scene.parts(at: moment, plates: Set(Plate.allCases), options: options))
+            let solids = parts.map { Solid(renderer.uploadedMesh($0.item.mesh), $0.item.transform) }
+            for (index, part) in parts.enumerated() {
+                guard let label = part.labelItem else { continue }
+                let mesh = renderer.uploadedMesh(label.mesh)
+                // Each face's slab: its top stands 0.01 mm proud at the label's greatest depth
+                // from the gear's middle; the rest is sunk into the gear.
+                let top = mesh.positions.map { abs($0.z) }.max()!
+                var off = 0, buried: Set<String> = []
+                // Points every 0.25 mm along each edge, so a long stroke crossing a hole's
+                // corner between its ends is seen.
+                var points: [SIMD3<Float>] = []
+                for t in stride(from: 0, to: mesh.indices.count, by: 3) {
+                    let corners = (0..<3).map { mesh.positions[Int(mesh.indices[t + $0])] }
+                    for (a, b) in [(corners[0], corners[1]), (corners[1], corners[2]), (corners[2], corners[0])] {
+                        let steps = max(1, Int((simd_length(b - a) / 0.25).rounded(.up)))
+                        points += (0..<steps).map { a + (b - a) * Float($0) / Float(steps) }
+                    }
+                }
+                for position in points {
+                    let world = label.transform * SIMD4(position, 1)
+                    let p = SIMD3(world.x, world.y, world.z)
+                    // Below the gear's face (the top less what stands proud) it must be in the
+                    // gear; at the top, in nothing else; the side walls between, neither.
+                    let depth = abs(position.z)
+                    if depth < top - 0.011 {
+                        if !solids[index].contains(p) { off += 1 }
+                    } else if depth > top - 1e-4 {
+                        for (other, solid) in solids.enumerated() where other != index && solid.contains(p) {
+                            buried.insert(parts[other].name)
                         }
                     }
-                    if off > 0 { problems.append("\(part.name) at \(CalendarDate(moment)): \(off) points of its label off its metal") }
-                    if !buried.isEmpty { problems.append("\(part.name) at \(CalendarDate(moment)): its label inside \(buried.sorted())") }
                 }
+                if off > 0 { problems.append("\(part.name) at \(CalendarDate(moment)): \(off) points of its label off its metal") }
+                if !buried.isEmpty { problems.append("\(part.name) at \(CalendarDate(moment)): its label inside \(buried.sorted())") }
             }
         }
         #expect(problems.isEmpty, "\(problems.count) problems:\n\(problems.joined(separator: "\n"))")

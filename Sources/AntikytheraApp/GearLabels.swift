@@ -47,12 +47,15 @@ final class GearLabels {
     }
 
     /// The label mesh for the gear drawn with `gearMesh`, built on first use; nil for a part
-    /// that isn't a gear, or a gear too small for any of its texts.
-    func mesh(for gearMesh: MeshHandle) throws -> MeshHandle? {
+    /// that isn't a gear, or a gear too small for any of its texts. All are built together the
+    /// first time labels are shown, about 0.3 s on the owner's Mac (step 20b). A label the GPU
+    /// can't take is left off for good, not retried every frame: a label is an aid, and the
+    /// gear itself is drawn whatever happens to it.
+    func mesh(for gearMesh: MeshHandle) -> MeshHandle? {
         if let mesh = built[gearMesh] { return mesh }
         guard let face = faces[gearMesh] else { return nil }
         let labels = Self.labels(for: face)
-        let handle = labels.isEmpty ? nil : try renderer.upload(GearLabelShape.mesh(labels, face: face.spec.thickness / 2))
+        let handle = labels.isEmpty ? nil : try? renderer.upload(GearLabelShape.mesh(labels, face: face.spec.thickness / 2))
         built[gearMesh] = handle
         return handle
     }

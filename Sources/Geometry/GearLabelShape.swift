@@ -28,7 +28,10 @@ public enum GearLabelShape {
     static let maxSweep = Double.pi  // chosen (step 20b)
     /// Where a label's middle is tried, degrees clockwise from 12 o'clock as read: the first that
     /// fits is kept.
-    static let directions = [0.0, 180, 90, 270]
+    static let directions = [0.0, 180, 90, 270]  // chosen (step 20b)
+    /// A letter's straight edges are checked at points this far apart, so a long stroke can't
+    /// cross a hole's corner between its two ends.
+    static let checkStep = 0.05  // millimeters; chosen (step 20b), as `LetteringShape.maxCurveStep`
 
     /// A round obstacle on the face: a pin standing on it, a post.
     public struct KeepOut: Sendable {
@@ -74,7 +77,7 @@ public enum GearLabelShape {
                     let line = Lettering(text: text, around: PlanePoint(x: 0, y: 0), radius: middle,
                                          clockwiseFromTwelve: direction, height: height)
                     let placed = loops.map { $0.map { LetteringShape.place($0, on: line) } }
-                    let points = placed.flatMap { $0.map { SIMD2($0.x, $0.y) } }
+                    let points = placed.flatMap { along(Array($0.map { SIMD2($0.x, $0.y) })) }
                     guard points.allSatisfy({ fits($0, within: radius, holes: holes, clearOf: center, keepOuts: keepOuts) }) else { continue }
                     let inGear = placed.map { $0.map { p in asRead(SIMD2(p.x, p.y)) }.map { PlanePoint(x: $0.x, y: $0.y) } }
                     return Label(text: text, height: height, outlines: LetteringShape.outlines(from: inGear))
@@ -98,6 +101,15 @@ public enum GearLabelShape {
             }
         }
         return mesh
+    }
+
+    /// Points round a closed loop, at most `checkStep` apart.
+    static func along(_ loop: [SIMD2<Double>]) -> [SIMD2<Double>] {
+        zip(loop, loop.dropFirst() + loop.prefix(1)).flatMap { a, b -> [SIMD2<Double>] in
+            let d = b - a
+            let steps = max(1, Int(((d * d).sum().squareRoot() / checkStep).rounded(.up)))
+            return (0..<steps).map { a + d * (Double($0) / Double(steps)) }
+        }
     }
 
     /// Whether a point of a letter is on metal with the margin round it.
