@@ -119,11 +119,13 @@ One-off checks:
   different angles on neighbouring parts); `cutaway off` back to the uncut window; a three-frame
   PNG movie of the Saros train with `--cut-open 0:1` (one-off, step 19b).
 
+By hand in the window (owner, 2026-12-08): View → Cutaway and its shortcut, the Cut picker and
+the Facing slider, the easing, and the hatching telling touching parts apart, all good.
+
 ## Not checked
 
-- How View → Cutaway, its shortcut, the Cut picker and the Facing slider look and feel in the window.
-- Whether the easing and the hatching look right to the eye, and whether the two fills and the
-  hatching angles tell every pair of touching parts apart.
+- No test covers the window's menu item and Settings panel controls, nor the look of the easing
+  and hatching: checked once by hand, above.
 
 ## Known limits
 
