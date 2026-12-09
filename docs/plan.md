@@ -843,9 +843,16 @@ proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 2
     Cover Inscription, and IAM2016's edition kept over IJ2019's (owner, 2026-12-09): IJ2019 reads
     a barred Ω in an index row, a lunar-only glyph in F2014's scheme that the dial draws.
   - **25c — The Back Cover Inscription:** done (2026-12-09) ([back-cover-inscription.md](features/back-cover-inscription.md)).
-- **26 — Front inscriptions:** the Parapegma with the zodiac's index letters; the Age of the Moon
-  scale and the Earth's dome; the planet rings' synodic marks and index letters; the Front Cover
-  Inscription.
+- **26 — Front inscriptions,** in three sub-steps (owner, 2026-12-09):
+  - **26a — The Parapegma:** the surviving lines of the Parapegma Inscription on the two
+    Parapegma Plates, in IAM2016's four columns, and the zodiac's index letters at their events'
+    degrees.
+  - **26b — The Front Cover Inscription** on the Front Cover, as the Back Cover's (step 25c);
+    the whole-face Front Cover (`docs/ideas.md`) is put to the owner again here, once the space the
+    text needs is known.
+  - **26c — The display rings' markings:** the Age of the Moon scale on the true Sun's ring, the
+    Earth's dome, and the planet rings' synodic marks with index letters into the Front Cover
+    Inscription's lines (after 26b; hypothetical, "not provable" [F2021]).
 - **27 — Lettering and evidence:** Greek capitals as inscribed or English labels, as a setting;
   the evidence view extended to the inscriptions and markings, and the catches' classes fixed
   (`docs/bugs.md`).
