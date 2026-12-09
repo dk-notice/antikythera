@@ -200,7 +200,7 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   was looked at: the letters read upright at 12 o'clock and are not mirrored (one-off, step 5c).
 - No test covers the cell lines' 0.3 mm clearance from the other slot (the glyph letters' is
   covered by `GlyphMarkTests`), the last turn's outer edge, the small
-  dials' engraving, or that the pointers clear each other and the plate front to back; only
+  dials' dividers, the Exeligmos dial's rim against the Saros slot, or that the pointers clear each other and the plate front to back; only
   that every cell line keeps 0.75 mm from both slots' center lines.
 - How the pointers look moving in the window (only still frames were looked at).
 

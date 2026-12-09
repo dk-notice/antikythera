@@ -76,8 +76,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   2026-12-06; **Planned: step 31**).
 - **Used patina** (**Planned: step 30**)**:** slight darkening in recesses and wear on edges, as a working instrument would
   have; a material setting on the plain bronze.
-- **The Greek inscriptions:** month names, glyph letters, the Parapegma, the covers' texts
-  (**Planned: steps 25–26**). Modern readings of the inscriptions (mostly IAM2016) are used as facts
+- **The Greek inscriptions:** the Back Plate Inscription, the Parapegma, the covers' texts
+  (**Planned: steps 25b–26**; the glyphs, months and the dials' words are drawn). Modern readings of the inscriptions (mostly IAM2016) are used as facts
   with credit, like the numbers; their figures are never copied (owner, 2026-12-06).
 - **A whole-face Front Cover** (owner, 2026-12-08: parked, to look at again with step 26): the
   Front Cover over the whole front, the Parapegma Plates too, as an alternative to the 2021
