@@ -119,7 +119,7 @@ public enum ParapegmaInscription {
     /// The left-hand columns' lines end this far short of where the right-hand ones start: one
     /// letter's place, so two columns' lines don't read as one. Col. i's line 8 ends "immediately
     /// to the left of the beginnings" of col. ii's [IAM2016 §3.4].
-    public static let columnGap = letterPitch  // chosen from [IAM2016 §3.4] (step 26a)
+    public static let columnGap = letterPitch  // chosen: not published (step 26a)
 
     // MARK: Placing
 

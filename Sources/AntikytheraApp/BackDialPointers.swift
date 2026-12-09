@@ -18,7 +18,7 @@ struct BackDialPointers {
     static let gap = 0.3  // chosen: not published (step 5b)
 
     /// The engraved lines: 0.25 mm wide, 0.06 mm deep, standing 0.05 mm proud of the plate.
-    static let engravingWidth = 0.25   // chosen: not published (step 5b)
+    nonisolated static let engravingWidth = 0.25   // chosen: not published (step 5b)
     static let engravingDepth = 0.06   // chosen (step 5b)
     static let engravingMiddle = plateBack - 0.02  // chosen (step 5b)
 

@@ -135,8 +135,8 @@ import Testing
     }
 
     /// Every line keeps the average pitch, 3.0 mm [IAM2016 §3.2], unless it is too long for its
-    /// column: then it fills the column exactly, and stays within the spread the edition reports
-    /// (here no tighter than 2.8 mm). Five lines are narrowed, the longest col. i's and col.
+    /// column: then it fills the column exactly, and is no tighter than 2.8 mm (chosen: the edition
+    /// gives no lower bound). Five lines are narrowed, the longest col. i's and col.
     /// iii's line 3 (29 places each).
     @Test func longLinesAreNarrowedToFitTheirColumn() {
         var narrowed: [String] = []
@@ -174,7 +174,7 @@ import Testing
         let inner = FrontDialLayout.boundary - FrontDialLayout.strokeLength, outer = FrontDialLayout.boundary
         let groove = Self.strokeWidth / 2
         for letter in Inscription.indexLettering(strokeWidth: Self.strokeWidth) {
-            let degree = letter.upDegrees.rounded(.down)
+            let degree = letter.upDegrees.truncatingRemainder(dividingBy: 360).rounded(.down)
             for p in points(letter) {
                 let r = p.distance(to: PlanePoint.origin)
                 #expect(r > inner + groove && r < outer, "\(letter.text) at radius \(r)")

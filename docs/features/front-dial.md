@@ -74,7 +74,8 @@ An engraved circle runs along the strokes' ends away from the boundary, where IA
 reports a groove.
 
 - **Zodiac:** sign dividers run right across the scale. The names are Greek capitals, Χηλαί for
-  Libra; Παρθένος, Χηλαί, Σκορπίος and Τοξότης survive [IAM2016 §3].
+  Libra; Παρθένος, Χηλαί, Σκορπίος and Τοξότης survive [IAM2016 §3]. The Parapegma's 13 surviving
+  index letters stand between the strokes, each in its degree ([parapegma.md](parapegma.md)).
 - **Calendar ring:** month dividers run across the ring. The months are Θωθ to Μεσορη, with Παχών,
   Παῦνι and Ἐπείφ surviving [IAM2016 §3]. The five added days' sector carries no name: none
   survives, and "epagomenai" wouldn't fit its 7 mm.
@@ -201,9 +202,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 
 ## Known limits
 
-- **Planned for Part 2:** the zodiac's index letters for the Parapegma, the Age of the Moon scale
-  on the Sun's ring and the planets' synodic marks [F2021]. **Not planned:** the Earth's dome at
-  the center ([ideas.md](../ideas.md)).
+- **Planned:** the Age of the Moon scale on the Sun's ring, the Earth's dome at the center and the
+  planets' synodic marks [F2021] (step 26c).
 - **Sizes chosen:** the discs' thickness and depths, the posts and the spheres' places are chosen;
   each ring a disc on its tube is our interpretation.
 - **The lunar-day pointer** (354 ring) rides on the tube passing up through it, but nothing drawn turns it:

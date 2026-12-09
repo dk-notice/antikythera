@@ -63,6 +63,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 25a | The back dials' inscriptions ([back-dials-3d.md](features/back-dials-3d.md)): every Metonic cell's month split over lines as the dial splits it, the year numbers, the skipped day of each 29-day month inside the innermost turn (IAM2016's scheme, `MetonicCalendar.skippedDayByRadius`), the Games dial's years and festivals with their tops in, the Exeligmos hours; `metonic day:` in the readout; a line too wide for its cell squeezed to fit; the strip the two spirals share at their junction split between them as IAM2016 Fig. 4.1 draws it; the Callippic dial made 10.5 mm to clear the numerals |
 | 25b | The Back Plate Inscription ([back-plate-inscription.md](features/back-plate-inscription.md)): IAM2016's surviving letters, each in its place along its line at the measured 2.1 mm, lines 3.0 mm apart, beside where the spirals meet and in the lower right corner, following the dials' curve; the index rows checked against the solar glyphs the dial draws; plan split into 25b and 25c, IJ2019's edition parked (owner, 2026-12-09) |
 | 25c | The Back Cover Inscription ([back-cover-inscription.md](features/back-cover-inscription.md)): IAM2016's surviving letters of Parts I and II on the cover's inside face, read from the front, at the measured 2.2 mm and 3.5/3.7 mm; 2 mm from the cover's edge, Part II's Fragment A lines centered on the Exeligmos dial and Part I straight on above (owner, 2026-12-09) |
+| 26a | The Parapegma ([parapegma.md](features/parapegma.md)): IAM2016's surviving letters in its four columns on the two Parapegma Plates, at the measured 3.0 mm pitch and 5.1/5.6 mm spacing from the edition's margins, over-long lines narrowed to fit their half plate; the 13 index letters surviving on Fragment C's zodiac in their degrees between the strokes; plan split into 26a–c (owner, 2026-12-09) |
 
 ## Batch-end checks
 
@@ -844,9 +845,7 @@ proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 2
     a barred Ω in an index row, a lunar-only glyph in F2014's scheme that the dial draws.
   - **25c — The Back Cover Inscription:** done (2026-12-09) ([back-cover-inscription.md](features/back-cover-inscription.md)).
 - **26 — Front inscriptions,** in three sub-steps (owner, 2026-12-09):
-  - **26a — The Parapegma:** the surviving lines of the Parapegma Inscription on the two
-    Parapegma Plates, in IAM2016's four columns, and the zodiac's index letters at their events'
-    degrees.
+  - **26a — The Parapegma:** done (2026-12-09) ([parapegma.md](features/parapegma.md)).
   - **26b — The Front Cover Inscription** on the Front Cover, as the Back Cover's (step 25c);
     the whole-face Front Cover (`docs/ideas.md`) is put to the owner again here, once the space the
     text needs is known.

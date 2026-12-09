@@ -40,7 +40,7 @@ enum FrontLayoutDrawing {
         // The Parapegma (`ParapegmaInscription`): its surviving letters on the plates, and its
         // index letters on the zodiac, letter by letter.
         body += ParapegmaInscription.lettering().map { letter($0, kind: "parapegma") }
-        body += ParapegmaInscription.indexLettering(strokeWidth: 0.25).map { letter($0, kind: "index-letter") }
+        body += ParapegmaInscription.indexLettering(strokeWidth: BackDialPointers.engravingWidth).map { letter($0, kind: "index-letter") }
 
         // The circle of holes under the calendar ring: 365 holes (or 354, `--calendar-ring`, not drawn here), too small to draw one by one at this scale.
         body.append(circle(FrontLayout.holeCircleRadius, color: ink, width: 0.25, dash: "0.4 0.6"))
