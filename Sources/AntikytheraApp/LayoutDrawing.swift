@@ -58,14 +58,20 @@ enum LayoutDrawing {
             body.append(##"<text x="\##(f(-plate.maxX))" y="\##(f(-plate.minY + 5 + 4 * Double(row)))" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">\##(escaped(line))</text>"##)
         }
 
-        return """
-            <?xml version="1.0" encoding="UTF-8"?>
-            <svg xmlns="http://www.w3.org/2000/svg" width="\(f(width * 4))" height="\(f(height * 4))" viewBox="\(f(-plate.maxX - border)) \(f(-plate.maxY - border)) \(f(width)) \(f(height))">
-            <rect x="\(f(-plate.maxX - border))" y="\(f(-plate.maxY - border))" width="\(f(width))" height="\(f(height))" fill="#ffffff"/>
-            \(body.joined(separator: "\n"))
-            </svg>
+        return document(origin: (f(-plate.maxX - border), f(-plate.maxY - border)), width: width, height: height, body: body)
+    }
 
-            """
+    /// The SVG file round a drawing's `body` (this one's, the front's and a train's): 4 pixels a
+    /// millimeter on white, its view `width` by `height` millimeters from `origin`, as written.
+    static func document(origin: (x: String, y: String), width: Double, height: Double, body: [String]) -> String {
+        """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <svg xmlns="http://www.w3.org/2000/svg" width="\(f(width * 4))" height="\(f(height * 4))" viewBox="\(origin.x) \(origin.y) \(f(width)) \(f(height))">
+        <rect x="\(origin.x)" y="\(origin.y)" width="\(f(width))" height="\(f(height))" fill="#ffffff"/>
+        \(body.joined(separator: "\n"))
+        </svg>
+
+        """
     }
 
     /// A spiral: its slot as a 1.5 mm band along the half circles, its cells' dividers across the

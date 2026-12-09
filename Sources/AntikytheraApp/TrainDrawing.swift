@@ -146,14 +146,7 @@ enum TrainDrawing {
             y += rowHeight
         }
 
-        return """
-            <?xml version="1.0" encoding="UTF-8"?>
-            <svg xmlns="http://www.w3.org/2000/svg" width="\(f(width * 4))" height="\(f(height * 4))" viewBox="0 0 \(f(width)) \(f(height))">
-            <rect x="0" y="0" width="\(f(width))" height="\(f(height))" fill="#ffffff"/>
-            \(body.joined(separator: "\n"))
-            </svg>
-
-            """
+        return LayoutDrawing.document(origin: ("0", "0"), width: width, height: height, body: body)
     }
 
     // MARK: The faces
