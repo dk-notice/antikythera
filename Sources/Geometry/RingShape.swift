@@ -5,7 +5,7 @@ import Mechanism
 /// ring, the zodiac's band of the Dial Plate, and the sink's floor drilled with its holes.
 public enum RingShape {
     public static func mesh(inner: Double, outer: Double, thickness: Double) -> Mesh {
-        let holes = inner > 0 ? [Array(Outline.circle(radius: inner, maxStep: GearShape.maxArcStep).reversed())] : []
+        let holes = inner > 0 ? [Outline.hole(radius: inner, maxStep: GearShape.maxArcStep)] : []
         return Extrusion.mesh(of: Outline(outer: Outline.circle(radius: outer, maxStep: GearShape.maxArcStep), holes: holes),
                               thickness: thickness)
     }
@@ -30,8 +30,8 @@ public enum RingShape {
             let outerArc = (0...arcSteps).map { point(outer, center + half - 2 * half * Double($0) / Double(arcSteps)) }
             let innerArc = (0...arcSteps).map { point(inner, center - half + 2 * half * Double($0) / Double(arcSteps)) }
             let c = point(holeCircle, center)
-            let hole = Outline.circle(radius: holeDiameter / 2, maxStep: 2 * .pi / 12).map { c + $0 }
-            mesh.append(Extrusion.mesh(of: Outline(outer: outerArc + innerArc, holes: [hole.reversed()]), thickness: thickness))
+            let hole = Outline.hole(radius: holeDiameter / 2, maxStep: 2 * .pi / 12).map { c + $0 }
+            mesh.append(Extrusion.mesh(of: Outline(outer: outerArc + innerArc, holes: [hole]), thickness: thickness))
         }
         return mesh
     }

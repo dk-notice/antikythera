@@ -6,8 +6,8 @@ import Foundation
 public enum PlateShape {
     public static func mesh(minX: Double, maxX: Double, minY: Double, maxY: Double, thickness: Double,
                             holeRadius: Double? = nil) -> Mesh {
-        let outer: [SIMD2<Double>] = [[minX, minY], [maxX, minY], [maxX, maxY], [minX, maxY]]
-        let holes = holeRadius.map { [Array(Outline.circle(radius: $0, maxStep: GearShape.maxArcStep).reversed())] } ?? []
-        return Extrusion.mesh(of: Outline(outer: outer, holes: holes), thickness: thickness)
+        let holes = holeRadius.map { [Outline.hole(radius: $0, maxStep: GearShape.maxArcStep)] } ?? []
+        return Extrusion.mesh(of: Outline(outer: Outline.rectangle(minX: minX, maxX: maxX, minY: minY, maxY: maxY), holes: holes),
+                              thickness: thickness)
     }
 }

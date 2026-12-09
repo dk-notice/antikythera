@@ -9,8 +9,8 @@ public enum PointerShape {
     /// through its hub as the pin moves from turn to turn [ASCE2014 §2.1].
     public static func spiralMesh(size: BackDialLayout.PointerSize, pinWidth: Double, pinLength: Double) -> Mesh {
         var mesh = bar(from: -size.length, to: 0, width: size.width, thickness: size.thickness)
-        let pin = Extrusion.mesh(of: Outline(outer: rectangle(minX: -pinWidth / 2, maxX: pinWidth / 2,
-                                                              minY: -pinWidth / 2, maxY: pinWidth / 2)),
+        let pin = Extrusion.mesh(of: Outline(outer: Outline.rectangle(minX: -pinWidth / 2, maxX: pinWidth / 2,
+                                                                      minY: -pinWidth / 2, maxY: pinWidth / 2)),
                                  thickness: pinLength)
         mesh.append(pin.moved(byZ: Float(pinLength / 2)))
         return mesh
@@ -52,13 +52,12 @@ public enum PointerShape {
         let sphereRing = FrontDialLayout.moonSphereRing, out = FrontDialLayout.moonSphereRadiusOut
         // The bars end inside the ring's wall, at its middle, so they meet it with no gap.
         let wall = (sphereRing.lowerBound + sphereRing.upperBound) / 2
-        var mesh = Extrusion.mesh(of: Outline(outer: rectangle(minX: -hub.halfWidth, maxX: hub.halfWidth,
-                                                               minY: hub.along.lowerBound, maxY: hub.along.upperBound),
-                                              holes: [Array(rectangle(minX: -opening.halfWidth, maxX: opening.halfWidth,
-                                                                      minY: opening.along.lowerBound, maxY: opening.along.upperBound).reversed())]),
-                                  thickness: pointer.thickness)
+        let plate = Outline.rectangle(minX: -hub.halfWidth, maxX: hub.halfWidth, minY: hub.along.lowerBound, maxY: hub.along.upperBound)
+        let hole = Outline.rectangle(minX: -opening.halfWidth, maxX: opening.halfWidth,
+                                     minY: opening.along.lowerBound, maxY: opening.along.upperBound)
+        var mesh = Extrusion.mesh(of: Outline(outer: plate, holes: [Array(hole.reversed())]), thickness: pointer.thickness)
         let w = pointer.width / 2
-        mesh.append(Extrusion.mesh(of: Outline(outer: rectangle(minX: -w, maxX: w, minY: hub.along.upperBound - 0.1, maxY: out - wall)),
+        mesh.append(Extrusion.mesh(of: Outline(outer: Outline.rectangle(minX: -w, maxX: w, minY: hub.along.upperBound - 0.1, maxY: out - wall)),
                                    thickness: pointer.thickness))
         mesh.append(ring(sphereRing, at: out, thickness: pointer.thickness))
         mesh.append(bar(from: out + wall, to: pointer.to, width: pointer.width, thickness: pointer.thickness))
@@ -99,10 +98,6 @@ public enum PointerShape {
         let w = width / 2, point = min(width, (to - from) / 4)
         let outer: [SIMD2<Double>] = [[-w, from], [w, from], [w, to - point], [0, to], [-w, to - point]]
         return Extrusion.mesh(of: Outline(outer: outer), thickness: thickness)
-    }
-
-    static func rectangle(minX: Double, maxX: Double, minY: Double, maxY: Double) -> [SIMD2<Double>] {
-        [[minX, minY], [maxX, minY], [maxX, maxY], [minX, maxY]]
     }
 }
 

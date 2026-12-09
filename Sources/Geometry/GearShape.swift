@@ -25,7 +25,7 @@ public enum GearShape {
     /// The face `mesh(for:spokes:bore:)` extrudes, which a label is fitted to (`GearLabelShape`).
     public static func outline(for gear: GearSpec, spokes: SpokeLayout?, bore: Double?) -> Outline {
         var shape = outline(for: gear, spokes: spokes)
-        if let bore { shape.holes.append(Array(Outline.circle(radius: bore, maxStep: maxArcStep).reversed())) }
+        if let bore { shape.holes.append(Outline.hole(radius: bore, maxStep: maxArcStep)) }
         return shape
     }
 
@@ -54,7 +54,7 @@ public enum GearShape {
         // Clockwise, as a hole runs.
         let hole: [SIMD2<Double>] = [SIMD2(-half, slot.lowerBound), SIMD2(-half, slot.upperBound),
                                      SIMD2(half, slot.upperBound), SIMD2(half, slot.lowerBound)]
-        let center = bore.map { [Array(Outline.circle(radius: $0, maxStep: maxArcStep).reversed())] } ?? []
+        let center = bore.map { [Outline.hole(radius: $0, maxStep: maxArcStep)] } ?? []
         return Outline(outer: teeth(gear), holes: [hole] + center)
     }
 
@@ -82,7 +82,7 @@ public enum GearShape {
         let count = spokes.count ?? gear.spokes
         // No spokes: a toothed ring, open inside its rim.
         guard count > 0 else {
-            return [Outline.circle(radius: spokes.rimInnerRadius, maxStep: maxArcStep).reversed()]
+            return [Outline.hole(radius: spokes.rimInnerRadius, maxStep: maxArcStep)]
         }
         let halfWidth = spokes.spokeWidth / 2
         let (hub, rim) = (spokes.hubRadius, spokes.rimInnerRadius)
@@ -102,8 +102,7 @@ public enum GearShape {
     static func bearings(_ gear: GearSpec, _ spokes: SpokeLayout) -> [[SIMD2<Double>]] {
         gear.bearings.map { bearing in
             let center = point(bearing.radius, spokeAngle(bearing.spoke, count: gear.spokes, firstSpoke: gear.firstSpoke))
-            return Outline.circle(radius: spokes.bearingDiameter / 2, maxStep: 2 * Double.pi / 24)
-                .reversed().map { center + $0 }
+            return Outline.hole(radius: spokes.bearingDiameter / 2, maxStep: 2 * Double.pi / 24).map { center + $0 }
         }
     }
 

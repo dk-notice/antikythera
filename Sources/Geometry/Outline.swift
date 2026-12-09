@@ -24,6 +24,16 @@ public struct Outline: Sendable {
         }
     }
 
+    /// A round hole: the same circle, clockwise (as a hole runs).
+    public static func hole(radius: Double, maxStep: Double) -> [SIMD2<Double>] {
+        Array(circle(radius: radius, maxStep: maxStep).reversed())
+    }
+
+    /// An upright rectangle, counterclockwise from its bottom-left corner.
+    public static func rectangle(minX: Double, maxX: Double, minY: Double, maxY: Double) -> [SIMD2<Double>] {
+        [[minX, minY], [maxX, minY], [maxX, maxY], [minX, maxY]]
+    }
+
     /// The area of material: the outer boundary's area minus the holes' (shoelace formula).
     public var area: Double {
         Self.signedArea(outer) + holes.reduce(0) { $0 + Self.signedArea($1) }
