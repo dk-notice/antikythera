@@ -62,6 +62,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 24 | Batch-end checks and v0.4: the case's bottom wall and the Back Cover's bottom catches at the plates' real bottom edge (they had been the top ones mirrored, 14.5 mm too high; `CaseShapeTests`), the Circular Plate's label round its rim again with the case drawn, the plate lists in the app's messages, the docs read against the code; `v0.4` |
 | 25a | The back dials' inscriptions ([back-dials-3d.md](features/back-dials-3d.md)): every Metonic cell's month split over lines as the dial splits it, the year numbers, the skipped day of each 29-day month inside the innermost turn (IAM2016's scheme, `MetonicCalendar.skippedDayByRadius`), the Games dial's years and festivals with their tops in, the Exeligmos hours; `metonic day:` in the readout; a line too wide for its cell squeezed to fit; the strip the two spirals share at their junction split between them as IAM2016 Fig. 4.1 draws it; the Callippic dial made 10.5 mm to clear the numerals |
 | 25b | The Back Plate Inscription ([back-plate-inscription.md](features/back-plate-inscription.md)): IAM2016's surviving letters, each in its place along its line at the measured 2.1 mm, lines 3.0 mm apart, beside where the spirals meet and in the lower right corner, following the dials' curve; the index rows checked against the solar glyphs the dial draws; plan split into 25b and 25c, IJ2019's edition parked (owner, 2026-12-09) |
+| 25c | The Back Cover Inscription ([back-cover-inscription.md](features/back-cover-inscription.md)): IAM2016's surviving letters of Parts I and II on the cover's inside face, read from the front, at the measured 2.2 mm and 3.5/3.7 mm; 2 mm from the cover's edge, Part II's Fragment A lines centered on the Exeligmos dial and Part I straight on above (owner, 2026-12-09) |
 
 ## Batch-end checks
 
@@ -134,7 +135,7 @@ One line per check: when, what it covered, how many points came back and where e
     The layout pictures regenerated (the front and the Moon train had been drawn at 00:00, not
     13:21 as captioned). A sixth agent checked the corrections: 4 more fixes (the cutaway's fade, wrongly corrected; re-anchoring's rounding, the README's 2021 settings and the Dragon Hand's tubes, made exact).
   - `state.md` trimmed from 289 to 287 lines: "Now" rewritten for the batch's end (the finished
-    steps are in this plan's table); the uneven zodiac now planned as step 39; howto.md's
+    steps are in this plan's table); the uneven zodiac now planned as step 40; howto.md's
     sections listed in full.
 
 - **End of batch 2 (step 14, 2026-12-08):**
@@ -841,8 +842,7 @@ proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 2
     Saros spiral, each surviving line in its place from IAM2016's readings. Split from the Back
     Cover Inscription, and IAM2016's edition kept over IJ2019's (owner, 2026-12-09): IJ2019 reads
     a barred Ω in an index row, a lunar-only glyph in F2014's scheme that the dial draws.
-  - **25c — The Back Cover Inscription:** its two parts' surviving lines on the Back Cover, from
-    IAM2016 ch. 5 (the text F2021-SI Table S1 reproduces).
+  - **25c — The Back Cover Inscription:** done (2026-12-09) ([back-cover-inscription.md](features/back-cover-inscription.md)).
 - **26 — Front inscriptions:** the Parapegma with the zodiac's index letters; the Age of the Moon
   scale and the Earth's dome; the planet rings' synodic marks and index letters; the Front Cover
   Inscription.
@@ -867,19 +867,39 @@ proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 2
   that `--train moon --moon-phase carman-di-cocco` is titled "(hypothetical)" again: today the
   train ends at the sphere with "nothing drawn turns it" and no hypothetical gear (step 21's
   outside review, parked here).
-- **35 — Batch-end checks and v1.2.**
+- **35 — Credit and disclosure on exports** (owner, 2026-12-09): a credit line under the date
+  caption on `--render` stills and `--video` frames, up to three short lines, all generated from
+  data:
+  - always "Modern reconstruction (Freeth et al. 2021)", from one constant in Mechanism;
+  - "Hypothetical: …" naming, by short group names kept with the evidence entries (planet
+    gearing, Dragon Hand, Callippic dial…), the hypothetical parts actually drawn in the export
+    after plates, train and `--hypothetical hidden`, decided once per export, not per frame;
+  - each option that differs from `ReconstructionOptions.standard` with its source tag ("with
+    354-day calendar ring [BTDR2020]"), plus re-anchoring.
+
+  Its own switch `--credit on|off` (on), separate from `--caption`, a checkbox in the Export
+  Video sheet and an option of the `video` command. Each line about 60 characters at most, then
+  "+N more". Not shown in the window (the evidence view does that). The full record in the file's
+  metadata: PNG text chunks and MP4 metadata items (AVFoundation): app version, commit (written
+  in by `make-app.sh`/`make-release.sh`; a plain `swift build` records "commit: unknown", owner
+  agreed), every setting in its command-line form, the date or range, and the full uncut text.
+  Tests: text built from evidence data and options; the hypothetical line exactly when a
+  hypothetical part is drawn (default on; off with `--hypothetical hidden`; off for `--train
+  metonic`; on for `--train callippic`); every non-default option named with its tag (a test over
+  all options); metadata round-trips for a still and a short video.
+- **36 — Batch-end checks and v1.2.**
 
 ### Batch 8 (v1.3) — The real sky
 
-- **36 — True-sky overlay,** with fuller modern series (VSOP87, ELP) in `ModernSky`.
-- **37 — Eclipse glyph times by the ZigZag Model.**
-- **38 — Modern aids for the viewer's location;** needs 36 (visibility) and 37 (glyph hours).
-- **39 — The uneven zodiac as a setting.**
-- **40 — Batch-end checks and v1.3.**
+- **37 — True-sky overlay,** with fuller modern series (VSOP87, ELP) in `ModernSky`.
+- **38 — Eclipse glyph times by the ZigZag Model.**
+- **39 — Modern aids for the viewer's location;** needs 37 (visibility) and 38 (glyph hours).
+- **40 — The uneven zodiac as a setting.**
+- **41 — Batch-end checks and v1.3.**
 
 ### Batch 9 (v1.4) — Explained
 
-- **41 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
+- **42 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
   tinted its own color"): a side panel lists one card per dial, front (calendar ring, zodiac, Sun
   and Date pointer, Moon, planets, Parapegma) and back (Metonic, Saros, Games, Callippic marked
   hypothetical, Exeligmos), plus General help. Picking a card spotlights its dial (its parts in
@@ -890,13 +910,13 @@ proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 2
   `--guide <dial>` for `--render` and `--video`. Clicking a part to open a card: not wanted
   (owner, 2026-12-08). A proposal was agreed on 2026-12-08 but no code was kept; its "Is there a
   better way?" check is done. The education outline can feed the cards' wording.
-- **42 — Gear-train schematic:** every train from b1 to each output as a flat diagram, from the
+- **43 — Gear-train schematic:** every train from b1 to each output as a flat diagram, from the
   same tooth counts as the model, in a panel and as an SVG from the command line. Builds on step
   18's single-train layout and step 17's text rather than doing them again.
-- **43 — The guided tour:** on step 33's timeline, the camera moving to each of step 41's
+- **44 — The guided tour:** on step 33's timeline, the camera moving to each of step 42's
   spotlit dials and the date run to show it working, also written as a movie (owner,
   2026-12-08).
-- **44 — Batch-end checks and v1.4.**
+- **45 — Batch-end checks and v1.4.**
 
 ### Not scheduled
 

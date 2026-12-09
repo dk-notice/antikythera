@@ -12,30 +12,32 @@ public struct Lettering: Sendable, Equatable {
     /// The middle of the line: halfway along it, halfway up its capital letters.
     public let center: PlanePoint
     /// Which way the letters' tops face at the line's middle: degrees clockwise from 12, seen
-    /// from the back for a straight line, from the front for a curved one.
+    /// from the side the line is read from for a straight line, from the front for a curved one.
     public let upDegrees: Double
     /// The capital letters' height, millimeters.
     public let height: Double
     /// For a curved line, the point its middle line is bent round: the letters' middles lie on a
     /// circle about it through `center`. Nil for a straight line.
     public let arcCenter: PlanePoint?
-    /// For a curved line read from the back: true. Its tops face the arc's center, and
-    /// `upDegrees` is seen from the back.
+    /// Whether the line is read from the back. A straight line on the back plate is (its
+    /// `upDegrees` seen from the back); the Back Cover's inside face is read from the front. A
+    /// curved line read from the back has its tops facing the arc's center, and `upDegrees` seen
+    /// from the back.
     public let readFromBack: Bool
     /// The widest the line may be, millimeters: a longer line is squeezed along its length to fit
     /// (`LetteringShape`), as a cell's narrow lines are on the inner turns. Nil: no limit.
     public let maxWidth: Double?
 
-    /// A straight line read from the back.
+    /// A straight line, read from the back unless `readFromBack` is false.
     public init(text: String, barred: Bool, center: PlanePoint, upDegrees: Double, height: Double,
-                maxWidth: Double? = nil) {
+                maxWidth: Double? = nil, readFromBack: Bool = true) {
         self.text = text
         self.barred = barred
         self.center = center
         self.upDegrees = upDegrees
         self.height = height
         arcCenter = nil
-        readFromBack = false
+        self.readFromBack = readFromBack
         self.maxWidth = maxWidth
     }
 

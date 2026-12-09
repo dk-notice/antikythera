@@ -23,8 +23,9 @@ the dials, as the evidence gives them:
   bronze moulding standing on the Dial Plate, clear of every pointer [F2021-SI §2.4.2]. The
   Parapegma Plates above and below stay open.
 
-The case is shown by default, the covers hidden: shown, they hide the dials. Both covers are
-blank until their inscriptions are drawn (plan steps 25c and 26). Wood survives in Fragments A, F and 14 [FJ2012 §1.4.1; W2006
+The case is shown by default, the covers hidden: shown, they hide the dials. The Back Cover
+carries its inscription on its inside face ([back-cover-inscription.md](back-cover-inscription.md));
+the Front Cover is blank until its inscription is drawn (plan step 26). Wood survives in Fragments A, F and 14 [FJ2012 §1.4.1; W2006
 p.324–325], as do one batten, one catch, one Parapegma Plate bearing and one rivet. The box's
 shape is the 2021 model's, and the rails are this project's interpretation.
 
@@ -179,7 +180,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 - `CoverClearanceTests/everythingStaysClearOfTheCovers`: with every plate shown, at 40 dates and
   with the Dragon Hand on and off, the 354 ring and Carman & Di Cocco's Moon phase, every drawn
   part but the case and the covers' own parts, by its bounding box, at least 0.3 mm behind the Front Cover; the deepest back part between 0.3 and 1.0 mm in
-  front of the Back Cover ("held apart" by the pointers); nothing at the Back Cover catches'
+  front of the Back Cover ("held apart" by the pointers), and at least 0.25 mm from the Back
+  Cover Inscription's letters, 0.05 mm proud of its face; nothing at the Back Cover catches'
   depth reaching them.
 - `CaseTests/outsideIsWithinThePublishedEstimates`: the outside within 5 mm of IAM2016's
   180 mm width and 10 mm of its 330 mm height, and no wider than FJ2012's 184 mm.
@@ -227,8 +229,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 
 - Every size here is chosen except the inside (the plates'), the walls' 4 mm, the Back Cover's 2 mm
   thickness and the Front Cover's 128.8 mm side.
-- The covers are blank: the Back Cover Inscription is plan step 25c, the Front Cover Inscription
-  step 26.
+- The Front Cover is blank: its inscription is plan step 26.
 - The Front Cover's moulding is plain slabs; Fragment 3's curved profile isn't drawn, and its
   sizes are chosen. Nothing fixes the Front Cover to the Dial Plate: how it was held isn't known.
 - The Back Cover is one plate; it may have been two [IAM2016 §5.1].

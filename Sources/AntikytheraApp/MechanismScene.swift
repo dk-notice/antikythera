@@ -158,6 +158,12 @@ final class MechanismScene {
         let plateInscription = Part(mesh: try renderer.upload(LetteringShape.mesh(BackPlateInscription.lettering(),
                                                                                   depth: BackDialPointers.engravingDepth)),
                                     offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
+        // The Back Cover Inscription on the cover's inside face, read from the front (step 25c),
+        // standing off the face towards the back plate as the back plate's letters stand off its
+        // back face.
+        let coverInscription = Part(mesh: try renderer.upload(LetteringShape.mesh(BackCoverInscription.lettering(),
+                                                                                  depth: BackDialPointers.engravingDepth)),
+                                    offset: SIMD3(0, 0, Float(Case.backCoverSpan.upperBound + BackLayout.backPlateBack - BackDialPointers.engravingMiddle)))
         labels = GearLabels(renderer: renderer, faces: gearFaces + frontGears.gearFaces + frontDial.gearFaces + crank.gearFaces)
         // The frame (`Frame`, step 22): the Main Plate, b1's brackets (each built at 12 o'clock
         // and turned to its place) and spacers, and the spacer under d2, all with the Main Plate.
@@ -202,7 +208,8 @@ final class MechanismScene {
                   // The covers (step 23b), each built in place.
                   .frontCover: [(try placed(CaseShape.frontCover()), .bronze, "Front Cover"),
                                 (try placed(CaseShape.frontCoverMoulding()), .bronze, "Front Cover moulding")],
-                  .backCover: [(try placed(CaseShape.backCover()), .bronze, "Back Cover")]
+                  .backCover: [(try placed(CaseShape.backCover()), .bronze, "Back Cover"),
+                               (coverInscription, .engraving, "Back Cover Inscription")]
                       + (try Case.backCoverCatches.map { (try placed(CaseShape.backCoverCatch($0)), .bronze, "Back Cover catch") })]
         // Fitted clear of every part drawn, whatever the window shows (`PartLabels`).
         partLabels = PartLabels(renderer: renderer) { [unowned self] moment, options, plates in

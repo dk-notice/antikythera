@@ -9,13 +9,9 @@ import Foundation
 /// without accents, each in its place along its line. Built in step 25b.
 public enum BackPlateInscription {
     /// The lines as IAM2016 edits them [IAM2016 §4.4 vi], numbered from 0 as there, one
-    /// character for each letter's place along the line: a capital for a letter read on the plate
-    /// (a dotted, uncertain one too), a small letter for one the editors restore, `·` for a letter
-    /// lost but not restored, a trace too faint to name or a letter erased, `_` for a letter's
-    /// width left blank (the edition's *v*). A letter followed by a combining macron (U+0304) has a bar over it, as the second
-    /// alphabet of index letters has on the dial. The edition's accents, word spaces, punctuation
-    /// and line-end hyphens are left out: the plate has none. "2" is the index row's special
-    /// symbol, drawn as the dial's own glyph for cell 213 (`EclipseGlyphs`).
+    /// character for each letter's place along the line, typed as `InscriptionLetter` reads them.
+    /// A bar is over an index letter of the dial's second alphabet. "2" is the index row's
+    /// special symbol, drawn as the dial's own glyph for cell 213 (`EclipseGlyphs`).
     ///
     /// Line 0 is wholly lost; the edition restores only its first and last words, so its length
     /// isn't known and it is left empty. Line 4's beginning is lost too, about ten letters
@@ -94,29 +90,9 @@ public enum BackPlateInscription {
     /// The least gap between neighboring letters where a line is squeezed to fit its space.
     static let letterGap = 0.2  // chosen (step 25b)
 
-    /// One letter's place along a line: what it is, whether barred, and its place from the line's
-    /// start (0 for the first).
-    public struct Letter: Sendable, Equatable {
-        public let character: Character
-        public let barred: Bool
-        /// 0-based: the letter's place counted in letters from the start of its line.
-        public let place: Int
-        /// Read on the plate (a capital in `lines`), not restored or a trace.
-        public var survives: Bool { character.isUppercase || character == "2" }
-    }
-
     /// The places along line `number`, in order, with their characters and bars.
-    public static func letters(ofLine number: Int) -> [Letter] {
-        var result: [Letter] = []
-        for scalar in lines[number].unicodeScalars {
-            if scalar == "\u{304}" {
-                let last = result.removeLast()
-                result.append(Letter(character: last.character, barred: true, place: last.place))
-            } else {
-                result.append(Letter(character: Character(scalar), barred: false, place: result.count))
-            }
-        }
-        return result
+    public static func letters(ofLine number: Int) -> [InscriptionLetter] {
+        InscriptionLetter.places(in: lines[number])
     }
 
     /// The surviving text of a line, its gaps left out: what the plate shows.

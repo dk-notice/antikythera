@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-09 (step 25b done: the Back Plate Inscription)
+Updated: 2026-12-09 (step 25c done: the Back Cover Inscription)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -26,8 +26,9 @@ Keeping it short without losing anything:
   skipped days, the Games and Exeligmos dials' words
   ([back-dials-3d.md](docs/features/back-dials-3d.md)). Step 25b done: the Back Plate Inscription
   ([back-plate-inscription.md](docs/features/back-plate-inscription.md)); 25 was split into 25b
-  and 25c (owner, 2026-12-09).
-- Next: step 25c, the Back Cover Inscription.
+  and 25c (owner, 2026-12-09). Step 25c done: the Back Cover Inscription on the cover's inside
+  face ([back-cover-inscription.md](docs/features/back-cover-inscription.md)).
+- Next: step 26, front inscriptions (expected to split when proposed).
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
   for the owner), the evidence view's catches (folded into step 27), and a test of turning parts
   against the walls.
@@ -63,7 +64,7 @@ Only what a step in any area must respect, one line each, with who decided and w
     [CDC2016] as a setting, its Earth–Moon : Earth–Sun ratio defaulting to Aristarchus's 19:1.
     Freeth's four-gear version (same output as two gears) is not offered.
   - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
-    step 39, from the zodiac marks measured in [ECT2010] (in hand).
+    step 40, from the zodiac marks measured in [ECT2010] (in hand).
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.
@@ -122,6 +123,12 @@ Only what a step in any area must respect, one line each, with who decided and w
   must keep `BackPlateInscriptionTests` passing (letters and bars clear of the dials, no line
   squeezed below 0.7), and its index rows must name solar glyphs `EclipseGlyphs` draws. Its text
   is IAM2016's, not IJ2019's (owner, 2026-12-09).
+- The Back Cover Inscription's lines are placed from the Exeligmos dial's center (`i`) and the
+  cover's left edge (`BackCoverInscription.placedLines`), read from the front; a change to the
+  cover, its catches or axis i must keep `BackCoverInscriptionTests` passing, and the letters,
+  0.05 mm proud of the cover's inside face, must keep `CoverClearanceTests` passing. Its text is
+  IAM2016's; both plate inscriptions read their typed lines through `InscriptionLetter`
+  (owner, 2026-12-09: inside face, placement as chosen).
 - Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`):
   shifts in days, the Date pointer and ring by whole holes (`dateHoles`), the planets by their
   places (`Planet.Calibration`), handed over by the App's `Anchoring`
@@ -276,7 +283,7 @@ later batches.
 ## Known limits
 
 Each feature page's "Known limits" holds them; the ones a stranger meets first:
-[case.md](docs/features/case.md) (sizes chosen; the covers blank until steps 25–26),
+[case.md](docs/features/case.md) (sizes chosen; the Front Cover blank until step 26),
 [frame.md](docs/features/frame.md) (the frame's sizes chosen), [circular-plate.md](docs/features/circular-plate.md)
 (modules chosen to fit), [re-anchor.md](docs/features/re-anchor.md),
 [evidence-view.md](docs/features/evidence-view.md), [releases.md](docs/features/releases.md)
