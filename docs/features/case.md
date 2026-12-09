@@ -138,6 +138,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   with `case`.
 - `ReferenceImageTests`' four pictures re-approved with the case's border and the catches'
   buttons (owner, 2026-12-08).
+- Looked at and used in the window by hand: looks good, feels fine (owner, 2026-12-08).
 - Faults planted in `Case`: a batten not reaching under the plate, a 30 mm ledge, a rail moved
   over the Dial Plate; `CaseTests` failed for each (one-off, step 23a).
 - Rendered from the front, back and side, exploded and cut away. A running window was driven over
@@ -146,7 +147,6 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 
 ## Not checked
 
-- How the case looks and feels in the window by hand.
 - Nothing checks that the front plates' parts behind them (catches, bearings, rails) clear the
   gearing at every date: they lie beyond b1's reach, which `railsLieBeyondEverythingOnB1`
   checks for the rails only.
