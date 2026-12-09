@@ -11,6 +11,8 @@ Draws the front dial as the 2021 model has it, moving with the date:
   drilled through the sink's floor. The ring steps back one hole every fourth year, or stays put
   until `step-ring` in manual. With `--calendar-ring 354`, the ring has 354 marks and holes and a
   lunar-day pointer reads it ([lunar-ring.md](lunar-ring.md)).
+- **The Earth's dome** over the Moon pointer's hub, with its own plates entry, `dome`
+  ([ring-markings.md](ring-markings.md)).
 - **The ring display** [F2021 Fig. 7]:
   - the narrow Date ring with its short Date pointer (the mean Sun), reaching over the zodiac to
     the calendar;
@@ -20,8 +22,8 @@ Draws the front dial as the 2021 model has it, moving with the date:
     on an axle along the pointer to show the phase;
   - the five planets' rings with their stones, and the optional Dragon Hand with the eclipse-limit
     triangles on the Sun's ring ([planets.md](planets.md));
-  - the Age of the Moon scale on the Sun's ring, the planets' synodic marks and index letters,
-    and the Earth's dome over the Moon pointer's hub ([ring-markings.md](ring-markings.md));
+  - the Age of the Moon scale on the Sun's ring and the planets' synodic marks and index letters
+    ([ring-markings.md](ring-markings.md));
   - each ring a disc fixed to its own output tube, the smaller ones in front, and each part that
     rests on a ring held by it: our interpretation of F2021's description, not a switch (step 8e).
 

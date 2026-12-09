@@ -18,10 +18,15 @@
 /// And the covers (step 23b), hidden by default, since shown they hide the dials (owner,
 /// 2026-12-08): the Front Cover with its moulding, and the Back Cover with its catches. The
 /// slots in the case's walls the Back Cover's bolts run into stay with the case.
+///
+/// And the Earth's dome over the Moon pointer's hub (step 26c), which hides the phase gearing in
+/// the hub: shown by default, as the 2021 model has it, and switched on its own (owner,
+/// 2026-12-09), not with the ring display.
 enum Plate: String, CaseIterable, Comparable {
     case front, back, circular, display, main
     case woodenCase = "case"
     case frontCover = "front-cover", backCover = "back-cover"
+    case earthDome = "dome"
 
     static func < (a: Plate, b: Plate) -> Bool { a.rawValue < b.rawValue }
 
@@ -30,8 +35,8 @@ enum Plate: String, CaseIterable, Comparable {
     /// they show the gearing behind.
     /// The Circular Plate too, since it was drawn (owner, 2026-12-07).
     /// The ring display too, since it was made of discs (step 8e). The Main Plate too (step 22).
-    /// The case too (owner, 2026-12-08, step 23a).
-    static let shownByDefault: Set<Plate> = [.back, .front, .circular, .display, .main, .woodenCase]
+    /// The case too (owner, 2026-12-08, step 23a). The Earth's dome too (owner, 2026-12-09).
+    static let shownByDefault: Set<Plate> = [.back, .front, .circular, .display, .main, .woodenCase, .earthDome]
 
     /// Its name in the View menu and the Settings panel.
     var label: String {
@@ -44,6 +49,7 @@ enum Plate: String, CaseIterable, Comparable {
         case .woodenCase: "Case"
         case .frontCover: "Front Cover"
         case .backCover: "Back Cover"
+        case .earthDome: "Earth's dome"
         }
     }
 

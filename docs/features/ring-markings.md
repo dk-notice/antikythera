@@ -30,7 +30,7 @@ and Ω.*
 
 ## How to use it
 
-The markings and the dome are part of the ring display, shown by default. Look at the front:
+The markings and the dome are shown by default. Look at the front:
 
 ```
 .build/release/Antikythera --render front.png --date -203-02-20 --view front
@@ -46,8 +46,14 @@ Reading them:
   only the rings outside its sphere (Mars, Jupiter, Saturn); for Mercury and Venus, follow its line
   inward by eye.
 
-Hiding the display (`--plates` without `display`, or View → Plates) hides the markings and the
-dome with it, and shows the phase gearing the dome covers.
+The dome has its own entry in the plates setting, Earth's dome (View → Plates or the Settings
+panel in the window, `dome` in `--plates` or the `plates` command). Hidden, it shows the phase
+gearing it covers. The markings go with the ring display (`display`).
+
+```
+.build/release/Antikythera --render hub.png --date -203-02-20 --view front --plates front,back,circular,display,main,case
+scripts/control.sh plates front,back,circular,display,main,case   # a running window, the dome hidden
+```
 
 ## How it works
 
@@ -137,7 +143,7 @@ fits under the Front Cover.
 - Planting a wrong station formula failed `eachStationAndElongationFallsOnItsMark`, and putting the
   letters against the stones failed `RingMarkingsTests` (one-off, step 26c).
 - Rendered from the front and looked at close up, at an angle, in the evidence view, with the
-  display hidden (the dome goes, the phase gearing shows) and with each calibration (the strokes
+  dome hidden (the phase gearing shows) and with each calibration (the strokes
   move) through the control channel (one-off, step 26c).
 - The model's days between events against the inscription's surviving intervals, where the line
   says which interval it is [F2021 Fig. 8 translation]: Venus, superior conjunction to greatest
@@ -177,6 +183,7 @@ fits under the Front Cover.
   (Step 26c.)
 - The Age of the Moon scale divided by the mechanism's own month, numbers 1 to 29 between the
   strokes, at the ring's inner edge so the eclipse triangles keep the outer edge. (Step 26c.)
-- The Earth's dome on a post on the Moon pointer's hub, covering the phase gearing; drawn with the
-  display, so hiding the display shows that gearing; 4.3 mm high to fit under the Front Cover rather
-  than moving the cover. (Step 26c.)
+- The Earth's dome on a post on the Moon pointer's hub, covering the phase gearing; 4.3 mm high to
+  fit under the Front Cover rather than moving the cover. (Step 26c.)
+- The dome shown or hidden by its own entry in the plates setting, `dome`, shown by default
+  (owner, 2026-12-09): a view choice, as the plates are, not a reconstruction option.

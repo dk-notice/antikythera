@@ -115,7 +115,7 @@ import Mechanism
     /// ring display and the case are drawn unless the list says otherwise; the covers only when
     /// it names them (step 23b).
     @Test func allPlatesAreShownUnlessListed() throws {
-        #expect(try #require(parse("--render a.png")).plates == [.back, .front, .circular, .display, .main, .woodenCase])
+        #expect(try #require(parse("--render a.png")).plates == [.back, .front, .circular, .display, .main, .woodenCase, .earthDome])
         #expect(try #require(parse("--render a.png --plates case")).plates == [.woodenCase])
         #expect(try #require(parse("--render a.png --plates front-cover,back-cover")).plates == [.frontCover, .backCover])
         #expect(try #require(parse("--render a.png --plates back,display")).plates == [.back, .display])

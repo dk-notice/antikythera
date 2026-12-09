@@ -40,7 +40,7 @@ struct SavedSettings {
         for option in Self.options where !given.contains(option) {
             guard var value = store.string(forKey: Self.key(option)) else { continue }
             // A plate list kept before a plate was drawn (the Main Plate, step 22; the case, step
-            // 23a) didn't hide it: it shows, as it does by default.
+            // 23a; the Earth's dome, step 26c) didn't hide it: it shows, as it does by default.
             if option == "--plates", value != "none" {
                 for (plate, key) in Self.laterPlates where store.object(forKey: key) == nil { value += ",\(plate.rawValue)" }
             }
@@ -94,7 +94,8 @@ struct SavedSettings {
 
     /// The plates drawn after plate lists were first kept, each with the key set once a plate list
     /// is kept that knows of it: the Main Plate (step 22), the case (step 23a).
-    static let laterPlates: [(Plate, String)] = [(.main, "plates-know-main"), (.woodenCase, "plates-know-case")]
+    static let laterPlates: [(Plate, String)] = [(.main, "plates-know-main"), (.woodenCase, "plates-know-case"),
+                                                  (.earthDome, "plates-know-dome")]
 
     private func keep(_ option: String, _ value: String?) {
         store.set(value, forKey: Self.key(option))

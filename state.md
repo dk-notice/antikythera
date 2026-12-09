@@ -156,7 +156,8 @@ Only what a step in any area must respect, one line each, with who decided and w
   model run through three cycles lands on every mark), and a change to the rings, stones or letter
   sizes `RingMarkingsTests`. The Age of the Moon scale's day is `LunarRing.monthDays`'s share of the
   turn (`AgeOfTheMoonScaleTests`, two-sided).
-- The Earth's dome rides on the Moon pointer's hub, 4.3 mm high, the room under the Front Cover:
+- The Earth's dome rides on the Moon pointer's hub, shown or hidden by its own plates entry
+  (`dome`, `SavedSettings.laterPlates`; owner, 2026-12-09), 4.3 mm high, the room under the Front Cover:
   a taller front stack must keep `CoverClearanceTests` and
   `FrontDialStackTests/earthDomeClearsThePhaseGearingItCovers` passing (step 26c).
 - Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`):

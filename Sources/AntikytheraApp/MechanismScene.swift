@@ -17,7 +17,8 @@ import simd
 /// round with the e3/e4 table, so their places are worked out for each moment; the pin on k1 and
 /// the short axles k1 and k2 turn on go round with them. The back dials' pointers
 /// (`BackDialPointers`) and the front's central pointers (`FrontDial`) are drawn with or without
-/// the plates, the front's ring display and what rests on it with `Plate.display`; the engraved
+/// the plates, the front's ring display and what rests on it with `Plate.display`, the Earth's
+/// dome with `Plate.earthDome`; the engraved
 /// scales only with the plates. The gearing on b1's front, its pillars
 /// and the Strap (`FrontGearTrains`), turning with b1, are drawn always, as the back gears are.
 @MainActor
@@ -48,7 +49,8 @@ final class MechanismScene {
     /// back; placed for each moment (`BackDialPointers`).
     private let pointers: BackDialPointers
     /// The front dial: the Dial Plate round it and the calendar ring (with the front plate), the
-    /// ring display with what rests on it (with `Plate.display`), and the central pointers (always).
+    /// ring display with what rests on it (with `Plate.display`), the Earth's dome (with
+    /// `Plate.earthDome`), and the central pointers (always).
     private let frontDial: FrontDial
     /// The gearing on b1's front, between b1 and the Strap, with the pillars and the Strap.
     private let frontGears: FrontGearTrains
@@ -323,6 +325,7 @@ final class MechanismScene {
         items += crank.items(at: moment)
         if shown.contains(.front) { items += frontDial.plateItems(at: moment, options: options) }
         if shown.contains(.display) { items += frontDial.displayItems(at: moment, options: options) }
+        if shown.contains(.earthDome) { items += frontDial.domeItems(at: moment, options: options) }
         if shown.contains(.main) {
             items += brackets.map { ScenePart(DrawItem(mesh: $0.mesh, transform: Self.placed(.zero, turnedBy: $0.angle), material: .bronze),
                                               "b1 bracket") }

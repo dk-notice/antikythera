@@ -8,9 +8,9 @@ import simd
 /// calendar ring turned in its sink with its peg in a hole (`plateItems`); with the ring display
 /// (`Plate.display`), the 2021 display's discs and everything resting on them: the planets'
 /// stones and synodic marks, the eclipse-limit triangles and the Age of the Moon scale, the Date
-/// pointer and the Sun's pointer on their posts, the golden sphere, and the Earth's dome, which
-/// rides on the Moon pointer's hub but goes with the display so hiding it shows the phase gearing
-/// (`displayItems`, step 26c); and always, the parts on the central arbor and tubes: the Moon
+/// pointer and the Sun's pointer on their posts, the golden sphere (`displayItems`); with its own
+/// plates entry, the Earth's dome on the Moon pointer's hub, which covers the phase gearing
+/// (`domeItems`, step 26c); and always, the parts on the central arbor and tubes: the Moon
 /// pointer and phase sphere, the lunar-day pointer, the Dragon Hand, b0 and q1 (`items`). Where
 /// each turns to comes from Mechanism (`FrontDials`); this only draws them.
 ///
@@ -361,13 +361,17 @@ struct FrontDial {
                                   name: Connections.planetPart(planet, "opposition stone")))
             }
         }
-        // The Earth's dome rides on the Moon pointer, lifted with it, but is drawn with the
-        // display, so hiding the display shows the phase gearing it covers.
-        let lift = Self.lifts(lunarDay: dials.lunarDayPointer != nil, dragonHand: dials.dragonHand != nil).moon
-        let domeRim = Self.phaseAxleMiddle + lift + FrontDialLayout.earthDomeRimLift
-        items.append(ScenePart(DrawItem(mesh: earthDome, transform: Self.turned(dials: dials.moonPointer, z: domeRim),
-                                        material: .paleBronze), "Earth's dome"))
         return items
+    }
+
+    /// The Earth's dome on the Moon pointer's hub, lifted with the pointer: drawn with its own
+    /// plates entry (`Plate.earthDome`), so hiding it shows the phase gearing it covers.
+    func domeItems(at moment: Moment, options: ReconstructionOptions) -> [ScenePart] {
+        let dials = FrontDials(at: moment, options: options)
+        let lift = Self.lifts(lunarDay: dials.lunarDayPointer != nil, dragonHand: dials.dragonHand != nil).moon
+        let rim = Self.phaseAxleMiddle + lift + FrontDialLayout.earthDomeRimLift
+        return [ScenePart(DrawItem(mesh: earthDome, transform: Self.turned(dials: dials.moonPointer, z: rim),
+                                   material: .paleBronze), "Earth's dome")]
     }
 
     /// Each planet's stone [F2021-SI §2.3.2].
