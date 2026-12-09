@@ -123,8 +123,11 @@ struct FrontDial {
     }
     /// The eclipse-limit triangles, engraved on the true Sun's ring's face, standing 0.05 mm proud
     /// as the plates' engraving does.
-    static var limitsMiddle: Double {
-        discMiddle("sun") + discThickness / 2 + BackDialPointers.engravingDepth / 2 - 0.01  // chosen (step 7b)
+    static var limitsMiddle: Double { engravingMiddle(onDisc: "sun") }
+    /// The middle of an engraving on the face of the display disc `name`, standing 0.05 mm proud
+    /// as the plates' engraving does (chosen, step 7b).
+    static func engravingMiddle(onDisc name: String) -> Double {
+        discMiddle(name) + discThickness / 2 + BackDialPointers.engravingDepth / 2 - 0.01  // chosen (step 7b)
     }
 
     private struct Part {
@@ -149,6 +152,11 @@ struct FrontDial {
     private let dateDisc: Part, sunDisc: Part
     private let planetDiscs: [Planet.Name: Part]
     private let eclipseLimits: Part
+    /// The Age of the Moon scale on the Sun's ring (step 26c).
+    private let ageOfTheMoon: Part
+    /// Each planet ring's synodic marks and index letters, each in its mark's frame, turned to
+    /// where the mark stands on its ring (`SynodicScale.degrees`, which the calibration sets).
+    private let synodicMarks: [(mark: SynodicScale.Mark, part: Part)]
     /// Each planet's stone on its ring and, for the superior planets, the small opposition stone.
     private let stones: [Planet.Name: Part]
     private let oppositionStone: MeshHandle
@@ -235,6 +243,13 @@ struct FrontDial {
         })
         eclipseLimits = Part(mesh: try renderer.upload(FrontScalesShape.eclipseLimits(depth: BackDialPointers.engravingDepth)),
                              z: Self.limitsMiddle, material: .engraving, name: "eclipse limits")
+        ageOfTheMoon = Part(mesh: try renderer.upload(FrontScalesShape.ageOfTheMoon(width: engraving, depth: depth)),
+                            z: Self.limitsMiddle, material: .engraving, name: "Age of the Moon scale")
+        synodicMarks = try SynodicScale.marks.map { mark in
+            (mark, Part(mesh: try renderer.upload(FrontScalesShape.synodicMark(mark, width: engraving, depth: depth)),
+                        z: Self.engravingMiddle(onDisc: mark.planet.rawValue), material: .engraving,
+                        name: Connections.planetPart(mark.planet, "synodic scale")))
+        }
         let stone = try renderer.upload(SphereShape.cabochon(diameter: FrontDialLayout.stoneDiameter, height: FrontDialLayout.stoneHeight))
         stones = Dictionary(uniqueKeysWithValues: Planet.Name.allCases.map { planet in
             (planet, Part(mesh: stone, z: Self.discMiddle(planet.rawValue) + Self.discThickness / 2, material: Self.stoneMaterial(planet),
@@ -311,9 +326,14 @@ struct FrontDial {
         if dials.dragonHand != nil {
             items.append(draw(eclipseLimits, Self.turned(dials: dials.sunPointer, z: eclipseLimits.z)))
         }
+        items.append(draw(ageOfTheMoon, Self.turned(dials: dials.sunPointer, z: ageOfTheMoon.z)))
         for planet in Planet.Name.allCases {
             let disc = planetDiscs[planet]!
             items.append(draw(disc, Self.turned(dials: dials.planets[planet]!, z: disc.z)))
+        }
+        for (mark, part) in synodicMarks {
+            let at = dials.planets[mark.planet]! + SynodicScale.degrees(mark, options: options)
+            items.append(draw(part, Self.turned(dials: at, z: part.z)))
         }
         // The Date pointer's riser stands 0.5 mm outward of the pointer's inner end (chosen: not published).
         items += [

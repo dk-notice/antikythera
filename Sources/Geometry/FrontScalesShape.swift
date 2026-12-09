@@ -19,6 +19,22 @@ public enum FrontScalesShape {
         return mesh
     }
 
+    /// The Age of the Moon scale on the true Sun's ring, in its pointer's frame
+    /// (`AgeOfTheMoonScale`): the day strokes and their numbers.
+    public static func ageOfTheMoon(width: Double, depth: Double) -> Mesh {
+        var mesh = EngravingShape.mesh(lines: AgeOfTheMoonScale.lines(), width: width, depth: depth)
+        mesh.append(LetteringShape.mesh(AgeOfTheMoonScale.lettering(), depth: depth))
+        return mesh
+    }
+
+    /// One mark of a planet ring's synodic scale in the mark's own frame (`SynodicScale`): its
+    /// stroke, if it has one, and its index letter.
+    public static func synodicMark(_ mark: SynodicScale.Mark, width: Double, depth: Double) -> Mesh {
+        var mesh = SynodicScale.stroke(mark).map { EngravingShape.mesh(lines: [$0], width: width, depth: depth) } ?? Mesh()
+        mesh.append(LetteringShape.mesh([SynodicScale.lettering(mark, strokeWidth: width)], depth: depth))
+        return mesh
+    }
+
     /// The eclipse-limit triangles on the true Sun's ring, in its pointer's frame
     /// (`FrontDialLayout.eclipseLimitTriangles`), engraved `depth` deep.
     public static func eclipseLimits(depth: Double) -> Mesh {

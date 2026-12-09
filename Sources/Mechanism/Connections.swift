@@ -359,10 +359,12 @@ public enum Connections {
         part("true Sun pointer", .trueSun, .turnsWith("true Sun ring"), "true Sun ring")
         part("little golden sphere", .trueSun, .turnsWith("true Sun pointer"), "true Sun pointer")
         part("eclipse limits", .trueSun, .turnsWith("true Sun ring"), "true Sun ring")
+        part("Age of the Moon scale", .trueSun, .turnsWith("true Sun ring"), "true Sun ring")
         for planet in Planet.Name.allCases {
             let planetTube = planet == .mercury ? tube(.mercury) : planet == .venus ? tube(.venus) : planetPart(planet, "output tube")
             part(planetPart(planet, "ring"), .planetRing, .turnsWith(planetTube), planetTube)
             part(planetPart(planet, "stone"), .planetRing, .turnsWith(planetPart(planet, "ring")), planetPart(planet, "ring"))
+            part(planetPart(planet, "synodic scale"), .planetRing, .turnsWith(planetPart(planet, "ring")), planetPart(planet, "ring"))
             if FrontDialLayout.hasOppositionStone(planet) {
                 part(planetPart(planet, "opposition stone"), .planetRing, .turnsWith(planetPart(planet, "ring")), planetPart(planet, "ring"))
             }
