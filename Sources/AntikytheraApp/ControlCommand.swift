@@ -20,8 +20,10 @@ import Mechanism
 ///                          (`Crank.daysPerTurn`); `1`, `-0.25`, `1/4`; negative turns it back;
 ///                          at most 100,000 turns either way
 ///     view front|back|side   look at a face, or at the right side where the crank is
-///     camera <yaw> <pitch> <distance>   orbit and zoom: degrees, degrees, millimeters (what
-///                          dragging and scrolling in the window do)
+///     camera <yaw> <pitch> <distance> [<x> <y> <z>]   orbit, zoom and pan: degrees, degrees,
+///                          millimeters, and the point looked at in millimeters from b1's center
+///                          (b1's center if left out; what dragging, scrolling and shift-dragging
+///                          in the window do)
 ///     plates <list>|none   which plates to draw: front, back, circular, display, comma-separated
 ///     evidence on|off      tint every part by its evidence: survives, reconstructed or
 ///                          hypothetical (`EvidenceView`)
@@ -113,7 +115,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm>, plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, train <output>|all, explode <0 to 1>, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [explode <amount>|<from>:<to>], video status, video cancel, about"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, train <output>|all, explode <0 to 1>, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [explode <amount>|<from>:<to>], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -157,12 +159,14 @@ enum ControlCommand: Equatable {
             }
             return .success(.view(view))
         case "camera":
-            let numbers = argument.split(separator: " ").compactMap { Double($0) }.filter(\.isFinite)
-            guard numbers.count == 3, argument.split(separator: " ").count == 3 else {
-                return .failure(CommandError("camera needs <yaw°> <pitch°> <distance mm>, e.g. camera 30 20 300"))
+            let words = argument.split(separator: " ")
+            let numbers = words.compactMap { Double($0) }.filter(\.isFinite)
+            guard numbers.count == words.count, numbers.count == 3 || numbers.count == 6 else {
+                return .failure(CommandError("camera needs <yaw°> <pitch°> <distance mm> and, to pan, the point looked at <x> <y> <z> in mm, e.g. camera 30 20 300 or camera 0 20 200 0 -100 0"))
             }
+            let target: SIMD3<Double> = numbers.count == 6 ? [numbers[3], numbers[4], numbers[5]] : .zero
             return .success(.camera(OrbitCamera(yaw: numbers[0] * .pi / 180, pitch: numbers[1] * .pi / 180,
-                                                distance: numbers[2])))
+                                                distance: numbers[2], target: target)))
         case "plates":
             guard let plates = Plate.set(from: argument) else {
                 return .failure(CommandError("plates needs a list of front, back, circular and display, or none"))

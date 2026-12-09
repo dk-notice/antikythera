@@ -80,6 +80,10 @@ import Renderer
         #expect(abs(movie.camera(ofFrame: 59).yaw - movie.camera.yaw) > 0.05)
         movie.orbit = Fraction(0)
         #expect(movie.camera(ofFrame: 30) == movie.camera)
+        // A panned window's camera orbits round the point it was panned to.
+        movie.orbit = Fraction(1)
+        movie.camera.target = [20, -90, 5]
+        #expect(movie.camera(ofFrame: 30).target == movie.camera.target)
     }
 
     /// Each movie format reads back with every frame, at the size and frame rate asked for, in

@@ -3,7 +3,8 @@ import Renderer
 import SwiftUI
 
 /// The Metal view that fills the window, drawn by the `FrameRenderer` on every display refresh at
-/// the viewer's moment and camera. Drag to orbit, scroll or pinch to zoom. Adapted from Lepine.
+/// the viewer's moment and camera. Drag to orbit, shift- or right-drag to pan, scroll or pinch to
+/// zoom. Adapted from Lepine.
 struct MechanismView: NSViewRepresentable {
     let viewer: Viewer
 
@@ -27,6 +28,9 @@ struct MechanismView: NSViewRepresentable {
 final class OrbitingMTKView: MTKView {
     var viewer: Viewer?
     private var keyMonitor: Any?
+    /// Whether this drag pans rather than orbits: decided when the button goes down, so pressing
+    /// or letting go of Shift halfway doesn't switch. From Lepine.
+    private var dragPans = false
 
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
@@ -49,11 +53,31 @@ final class OrbitingMTKView: MTKView {
     /// A click on the mechanism ends typing in the date field.
     override func mouseDown(with event: NSEvent) {
         window?.makeFirstResponder(self)
+        dragPans = event.modifierFlags.contains(.shift)
     }
 
     override func mouseDragged(with event: NSEvent) {
-        // Dragging right turns the mechanism to the right, as if pushing its near side.
-        move { $0.dragged(dx: -Double(event.deltaX), dy: -Double(event.deltaY)) }
+        if dragPans {
+            pan(with: event)
+        } else {
+            // Dragging right turns the mechanism to the right, as if pushing its near side.
+            move { $0.dragged(dx: -Double(event.deltaX), dy: -Double(event.deltaY)) }
+        }
+    }
+
+    // Handled here, not passed on: NSView's default hands a right press up to the SwiftUI host,
+    // which may take the drag or show a menu (found in Lepine).
+    override func rightMouseDown(with event: NSEvent) {}
+    override func rightMouseUp(with event: NSEvent) {}
+
+    override func rightMouseDragged(with event: NSEvent) {
+        pan(with: event)
+    }
+
+    /// The mechanism follows the pointer: deltaY counts down the screen, so up is its negative.
+    private func pan(with event: NSEvent) {
+        let height = Double(bounds.height)
+        move { $0.panned(right: Double(event.deltaX), up: -Double(event.deltaY), viewHeight: height) }
     }
 
     override func scrollWheel(with event: NSEvent) {

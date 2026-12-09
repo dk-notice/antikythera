@@ -61,7 +61,11 @@ import Renderer
         // Orbit and zoom, as dragging and scrolling do; held in range (pitch at most 90°).
         #expect(try await Self.send("camera 30 120 250", to: path) == "camera 30.00 90.00 250.0\n")
         #expect(abs(viewer.camera.yaw - .pi / 6) < 1e-12 && viewer.camera.distance == 250)
+        // Panned, as shift-dragging does: the point looked at, in the reply too; a view recenters.
+        #expect(try await Self.send("camera 0 20 200 0 -100 5", to: path) == "camera 0.00 20.00 200.0 at 0.0 -100.0 5.0\n")
+        #expect(viewer.camera.target == [0, -100, 5])
         _ = try await Self.send("view back", to: path)
+        #expect(viewer.camera.target == .zero)
 
         let image = FileManager.default.temporaryDirectory.appendingPathComponent("capture-\(getpid()).png")
         defer { try? FileManager.default.removeItem(at: image) }
@@ -371,7 +375,7 @@ import Renderer
         defer { channel.close() }
 
         for line in ["frobnicate", "date 2026-02-30", "view top", "capture relative.png", "camera 1 2",
-                     "camera 1 2 x", "camera 1 2 nan"] {
+                     "camera 1 2 x", "camera 1 2 nan", "camera 1 2 3 4", "camera 1 2 3 4 5 inf"] {
             #expect(try await Self.send(line, to: path).hasPrefix("error: "), "\(line)")
         }
         #expect(viewer.moment == Epoch.moment)

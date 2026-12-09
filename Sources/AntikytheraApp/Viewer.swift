@@ -177,8 +177,11 @@ final class Viewer {
             return "view \(view.rawValue)"
         case .camera(let requested):
             camera = requested.limited
-            return String(format: "camera %.2f %.2f %.1f", camera.yaw * 180 / .pi, camera.pitch * 180 / .pi,
-                          camera.distance)
+            let reply = String(format: "camera %.2f %.2f %.1f", camera.yaw * 180 / .pi, camera.pitch * 180 / .pi,
+                               camera.distance)
+            // The point looked at only once panned, so an orbit's reply reads as it always has.
+            guard camera.target != .zero else { return reply }
+            return reply + String(format: " at %.1f %.1f %.1f", camera.target.x, camera.target.y, camera.target.z)
         case .capture(let path):
             let image = try renderer.renderOffscreen(currentScene(),
                                                      width: drawableSize.width, height: drawableSize.height)
