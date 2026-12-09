@@ -177,8 +177,7 @@ public final class FrameRenderer {
         guard let toneEncoder = commandBuffer.makeRenderCommandEncoder(descriptor: screenPass) else {
             throw RendererError.setupFailed("tone-mapping encoder")
         }
-        let clear = Self.backgroundLinear
-        var tone = ToneUniforms(exposure: Self.exposure, background: clear)
+        var tone = ToneUniforms(exposure: Self.exposure, background: Self.backgroundLinear)
         toneEncoder.setRenderPipelineState(toneMapPipeline)
         toneEncoder.setFragmentTexture(resolved, index: 0)
         toneEncoder.setFragmentBytes(&tone, length: MemoryLayout<ToneUniforms>.stride, index: 0)

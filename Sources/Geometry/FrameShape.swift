@@ -7,8 +7,7 @@ public enum FrameShape {
     /// The Main Plate, centered on z = 0, with a round hole as wide as a shaft at each back axis.
     public static func mainPlate() -> Mesh {
         let plate = Frame.mainPlate
-        let outer: [SIMD2<Double>] = [[plate.minX, plate.minY], [plate.maxX, plate.minY],
-                                      [plate.maxX, plate.maxY], [plate.minX, plate.maxY]]
+        let outer = Outline.rectangle(minX: plate.minX, maxX: plate.maxX, minY: plate.minY, maxY: plate.maxY)
         return Extrusion.mesh(of: Outline(outer: outer, holes: holes(at: Frame.mainPlateHoles)),
                               thickness: BackLayout.mainPlateThickness)
     }
@@ -16,7 +15,7 @@ public enum FrameShape {
     /// Round holes, each clockwise (a hole), as wide as a back shaft.
     static func holes(at centers: [PlanePoint]) -> [[SIMD2<Double>]] {
         centers.map { c in
-            Outline.circle(radius: BackLayout.shaftRadius, maxStep: 2 * Double.pi / 24).reversed().map { SIMD2(c.x, c.y) + $0 }
+            Outline.hole(radius: BackLayout.shaftRadius, maxStep: 2 * Double.pi / 24).map { SIMD2(c.x, c.y) + $0 }
         }
     }
 
@@ -49,9 +48,8 @@ public enum FrameShape {
 
     /// A box between two depths.
     static func slab(minX: Double, maxX: Double, minY: Double, maxY: Double, span: ClosedRange<Double>) -> Mesh {
-        var mesh = PlateShape.mesh(minX: minX, maxX: maxX, minY: minY, maxY: maxY, thickness: span.upperBound - span.lowerBound)
         let middle = Float((span.lowerBound + span.upperBound) / 2)
-        mesh.positions = mesh.positions.map { $0 + SIMD3(0, 0, middle) }
-        return mesh
+        return PlateShape.mesh(minX: minX, maxX: maxX, minY: minY, maxY: maxY, thickness: span.upperBound - span.lowerBound)
+            .moved(byZ: middle)
     }
 }

@@ -16,8 +16,7 @@ public enum BackPlateShape {
 
     public static func outline() -> Outline {
         let plate = BackLayout.plate
-        let outer: [SIMD2<Double>] = [[plate.minX, plate.minY], [plate.maxX, plate.minY],
-                                      [plate.maxX, plate.maxY], [plate.minX, plate.maxY]]
+        let outer = Outline.rectangle(minX: plate.minX, maxX: plate.maxX, minY: plate.minY, maxY: plate.maxY)
         return Outline(outer: outer, holes: [slotLoop()] + FrameShape.holes(at: Frame.backPlateHoles))
     }
 

@@ -37,6 +37,11 @@ public struct Mesh: Sendable {
         normals += other.normals
         indices += other.indices.map { $0 + offset }
     }
+
+    /// The same mesh moved along z.
+    func moved(byZ dz: Float) -> Mesh {
+        Mesh(positions: positions.map { $0 + SIMD3(0, 0, dz) }, normals: normals, indices: indices)
+    }
 }
 
 extension Mesh {

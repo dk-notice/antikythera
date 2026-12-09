@@ -9,7 +9,7 @@ public enum FollowerShape {
         let half = follower.width / 2, slot = follower.slotWidth / 2
         // The arm starts half a millimeter inside the hub, so the two join.
         let start = follower.hubRadius - 0.5
-        let outer: [SIMD2<Double>] = [[-half, start], [half, start], [half, follower.length], [-half, follower.length]]
+        let outer = Outline.rectangle(minX: -half, maxX: half, minY: start, maxY: follower.length)
         // Clockwise, as a hole runs.
         let hole: [SIMD2<Double>] = [[-slot, follower.slot.lowerBound], [-slot, follower.slot.upperBound],
                                      [slot, follower.slot.upperBound], [slot, follower.slot.lowerBound]]

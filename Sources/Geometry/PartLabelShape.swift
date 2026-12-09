@@ -102,7 +102,7 @@ public enum PartLabelShape {
             var free = [Bool](repeating: false, count: columns * rows)
             var area = 0.0, moment = SIMD2<Double>(0, 0)
             for t in face {
-                let a = abs(Self.cross(t.1 - t.0, t.2 - t.0)) / 2
+                let a = abs(Triangulation.cross(t.1 - t.0, t.2 - t.0)) / 2
                 area += a
                 moment += a * (t.0 + t.1 + t.2) / 3
             }
@@ -180,11 +180,10 @@ public enum PartLabelShape {
             return blocked[j1 * w + i1] - blocked[j0 * w + i1] - blocked[j1 * w + i0] + blocked[j0 * w + i0]
         }
 
-        static func cross(_ a: SIMD2<Double>, _ b: SIMD2<Double>) -> Double { a.x * b.y - a.y * b.x }
-
         /// Inside or on the edge, either way round.
         static func contains(_ t: Triangle, _ p: SIMD2<Double>) -> Bool {
-            let d0 = cross(t.1 - t.0, p - t.0), d1 = cross(t.2 - t.1, p - t.1), d2 = cross(t.0 - t.2, p - t.2)
+            let d0 = Triangulation.cross(t.1 - t.0, p - t.0), d1 = Triangulation.cross(t.2 - t.1, p - t.1)
+            let d2 = Triangulation.cross(t.0 - t.2, p - t.2)
             let e = 1e-12
             return (d0 >= -e && d1 >= -e && d2 >= -e) || (d0 <= e && d1 <= e && d2 <= e)
         }
