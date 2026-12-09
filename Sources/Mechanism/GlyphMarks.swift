@@ -27,12 +27,17 @@ public struct Lettering: Sendable, Equatable {
     /// The widest the line may be, millimeters: a longer line is squeezed along its length to fit
     /// (`LetteringShape`), as a cell's narrow lines are on the inner turns. Nil: no limit.
     public let maxWidth: Double?
+    /// Where a barred line's bar runs, its middle above the line's middle as a fraction of the
+    /// capitals' height; nil for `LetteringShape`'s usual height. Lower where lines are close, so
+    /// the bar keeps between them (the Front Cover Inscription's, step 26b).
+    public let barHeight: Double?
 
     /// A straight line, read from the back unless `readFromBack` is false.
     public init(text: String, barred: Bool, center: PlanePoint, upDegrees: Double, height: Double,
-                maxWidth: Double? = nil, readFromBack: Bool = true) {
+                maxWidth: Double? = nil, readFromBack: Bool = true, barHeight: Double? = nil) {
         self.text = text
         self.barred = barred
+        self.barHeight = barHeight
         self.center = center
         self.upDegrees = upDegrees
         self.height = height
@@ -54,6 +59,7 @@ public struct Lettering: Sendable, Equatable {
         self.arcCenter = arcCenter
         readFromBack = true
         maxWidth = nil
+        barHeight = nil
     }
 
     /// A line read from the front, bent round `arcCenter` at `radius` (to the capitals' middle),
@@ -69,6 +75,7 @@ public struct Lettering: Sendable, Equatable {
         self.arcCenter = arcCenter
         readFromBack = false
         self.maxWidth = maxWidth
+        barHeight = nil
     }
 
     /// The radius of a curved line's middle; nil for a straight one.

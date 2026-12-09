@@ -75,9 +75,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   2026-12-06; **Planned: step 31**).
 - **Used patina** (**Planned: step 30**)**:** slight darkening in recesses and wear on edges, as a working instrument would
   have; a material setting on the plain bronze.
-- **The Greek inscriptions:** the Front Cover's text (**Planned: step 26b**; the
-  glyphs, months, the dials' words, the Parapegma and the Back Plate and Back Cover Inscriptions are drawn). Modern readings of the inscriptions (mostly IAM2016) are used as facts
-  with credit, like the numbers; their figures are never copied (owner, 2026-12-06).
 - **IJ2019's reading of the Back Plate Inscription** (owner, 2026-12-09: IAM2016's kept): Iversen
   & Jones's newer edition [IJ2019] adds a line (its 20, a barred Δ) and reads a barred Ω before
   the symbol in its line 31, and no Ψ in its line 38. The barred Ω is a glyph with only a lunar
@@ -88,12 +85,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat drawing of a cover's
   inscribed face (`--layout --face back-cover`, as the back face's), or the cover shown on its
   own taken off and turned round, would let it be read whole.
-- **A whole-face Front Cover** (owner, 2026-12-08: parked, to look at again with step 26b): the
-  Front Cover over the whole front, the Parapegma Plates too, as an alternative to the 2021
-  model's dial-only cover (step 23b, [case.md](features/case.md)). The evidence doesn't settle
-  which it was [FJ2012 §1.4.1; F2021-SI §2.4.2 cites the debate]; the 2021 authors size theirs
-  from the Front Cover Inscription's 49 lines fitting a 128.8 mm plate. Worth offering only once
-  the inscription is drawn and the space it needs is known.
 - **Lettering: both** (**Planned: step 27**; owner, 2026-12-06): a setting switching between Greek capitals as
   inscribed and English labels and transliterations.
 - **Guide mode** (**Planned: step 42**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own
@@ -154,3 +145,9 @@ each with the reason, so they aren't raised again without a new one.
 - **The whole reconstruction corroded "as found":** it would show something that never existed
   and read as a green mess; the evidence view and the fragments in place tell the same story
   honestly (owner, 2026-12-06).
+- **A whole-face Front Cover** (owner, 2026-12-09: not wanted, step 26b): the Front Cover over
+  the whole front, the Parapegma Plates too, instead of the 2021 model's dial-only cover. The
+  inscription fits the 2021 cover: 49 lines at the measured 2.6 mm take about 127 mm of its
+  128.8 mm [F2021-SI §2.4.2; IAM2016 §6.2], and the surviving plate is about 115 mm wide. The
+  case for it is Voulgaris et al.'s reconstruction of about 125 lines of about 83 letters
+  [V2026-FCI], a preprint not peer reviewed; IAM2016 §6.1 leaves both sizes open.

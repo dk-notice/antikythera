@@ -170,6 +170,11 @@ final class MechanismScene {
         let coverInscription = Part(mesh: try renderer.upload(LetteringShape.mesh(BackCoverInscription.lettering(),
                                                                                   depth: BackDialPointers.engravingDepth)),
                                     offset: SIMD3(0, 0, Float(Case.backCoverSpan.upperBound + BackLayout.backPlateBack - BackDialPointers.engravingMiddle)))
+        // The Front Cover Inscription on the cover's outside face, read from the front (step 26b),
+        // standing proud of the face as the Back Cover's letters stand off its inside face.
+        let frontCoverInscription = Part(mesh: try renderer.upload(LetteringShape.mesh(FrontCoverInscription.lettering(),
+                                                                                       depth: BackDialPointers.engravingDepth)),
+                                         offset: SIMD3(0, 0, Float(Case.frontCoverSpan.upperBound + BackLayout.backPlateBack - BackDialPointers.engravingMiddle)))
         labels = GearLabels(renderer: renderer, faces: gearFaces + frontGears.gearFaces + frontDial.gearFaces + crank.gearFaces)
         // The frame (`Frame`, step 22): the Main Plate, b1's brackets (each built at 12 o'clock
         // and turned to its place) and spacers, and the spacer under d2, all with the Main Plate.
@@ -213,7 +218,8 @@ final class MechanismScene {
                   .front: parapegmaPlates + [parapegmaInscription] + rivets + catches,
                   // The covers (step 23b), each built in place.
                   .frontCover: [(try placed(CaseShape.frontCover()), .bronze, "Front Cover"),
-                                (try placed(CaseShape.frontCoverMoulding()), .bronze, "Front Cover moulding")],
+                                (try placed(CaseShape.frontCoverMoulding()), .bronze, "Front Cover moulding"),
+                                (frontCoverInscription, .engraving, "Front Cover Inscription")],
                   .backCover: [(try placed(CaseShape.backCover()), .bronze, "Back Cover"),
                                (coverInscription, .engraving, "Back Cover Inscription")]
                       + (try Case.backCoverCatches.map { (try placed(CaseShape.backCoverCatch($0)), .bronze, "Back Cover catch") })]
