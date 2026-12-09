@@ -145,22 +145,18 @@ public enum LetteringShape {
         func inside(_ i: Int, _ j: Int) -> Bool {
             loops[i].filter { contains(loops[j], $0) }.count * 2 > loops[i].count
         }
+        func area(_ i: Int) -> Double { Outline.signedArea(loops[i]) }
         let depth = loops.indices.map { i in loops.indices.filter { $0 != i && inside(i, $0) }.count }
         let outers = loops.indices.filter { depth[$0].isMultiple(of: 2) }
         var holes = [Int: [[SIMD2<Double>]]]()
         for i in loops.indices where !depth[i].isMultiple(of: 2) {
             let around = outers.filter { inside(i, $0) }
-            guard let owner = around.min(by: { abs(area(loops[$0])) < abs(area(loops[$1])) }) else { continue }
-            holes[owner, default: []].append(area(loops[i]) > 0 ? loops[i].reversed() : loops[i])
+            guard let owner = around.min(by: { abs(area($0)) < abs(area($1)) }) else { continue }
+            holes[owner, default: []].append(area(i) > 0 ? loops[i].reversed() : loops[i])
         }
         return outers.map { i in
-            Outline(outer: area(loops[i]) < 0 ? loops[i].reversed() : loops[i], holes: holes[i] ?? [])
+            Outline(outer: area(i) < 0 ? loops[i].reversed() : loops[i], holes: holes[i] ?? [])
         }
-    }
-
-    /// Signed area: positive for a counterclockwise loop.
-    static func area(_ loop: [SIMD2<Double>]) -> Double {
-        zip(loop, loop.dropFirst() + [loop[0]]).reduce(0) { $0 + ($1.0.x * $1.1.y - $1.1.x * $1.0.y) } / 2
     }
 
     /// Whether `p` is inside `loop` (even-odd crossings of a ray to the right).
