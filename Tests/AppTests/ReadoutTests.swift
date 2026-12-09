@@ -39,6 +39,15 @@ import ModernSky
         #expect(!text.contains("360.0000"))
     }
 
+    /// Under Carman & Di Cocco's gearing the phase line always gives the elongation beside the
+    /// phase, at an exact full moon too, where the two agree.
+    @Test func carmanDiCoccosPhaseAlwaysGivesTheElongation() throws {
+        let options = ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: Fraction(19)))
+        let text = Readout.text(at: try #require(CalendarDate("-204-05-12T13:21")).moment, options: options)
+        #expect(line("moon phase", in: text)?.contains("; elongation") == true)
+        #expect(line("moon phase", in: Readout.text(at: Epoch.moment))?.contains("elongation") == false)
+    }
+
     @Test func metonicYearOneReadsByName() throws {
         let text = Readout.text(at: try #require(CalendarDate("-204-08-25T12:00")).moment)
         #expect(line("metonic", in: text) == "metonic: year 1, month I Phoinikaios; cell 1 of 235, 0.0010 through")

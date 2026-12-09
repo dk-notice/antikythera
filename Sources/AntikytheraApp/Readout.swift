@@ -24,7 +24,7 @@ enum Readout {
             true sun longitude: \(angle(sun.longitude))° (mean \(decimal(sun.meanLongitude, places: 4))°, eccentre \(signed(sun.anomalyCorrection))°; hypothetical)
             \(calendarLines(at: moment, options: options))
             moon longitude: \(angle(moon.longitude))° (mean \(decimal(moon.meanLongitude, places: 4))°, pin-and-slot \(signed(moon.anomalyCorrection))°)
-            moon phase: \(angle(moon.phase))° (\(moon.phaseName))\(moon.phase == moon.elongation ? "" : "; elongation \(angle(moon.elongation))°")
+            moon phase: \(angle(moon.phase))° (\(moon.phaseName))\(options.moonPhase == .differential ? "" : "; elongation \(angle(moon.elongation))°")
             moon phase gearing: \(moonPhase(options.moonPhase))
             lunar anomaly: \(turns(moon.anomalyTurns)) of a turn since apogee
             moon train: \(moonTrain(at: moment, options: options)) clockwise from the front
