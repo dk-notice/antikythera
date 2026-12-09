@@ -375,6 +375,7 @@ public enum Connections {
         // `FrontGearing`). Under Carman & Di Cocco's gearing b0 and q1 aren't drawn, and nothing
         // drawn turns the axle.
         part("Moon pointer", .moonPointer, .turnsWith("central arbor"), "central arbor")
+        part("Earth's dome", .earthDome, .turnsWith("Moon pointer"), "Moon pointer")
         gear("q1", .meshesWith("b0"), "Moon phase sphere arbor")
         if case .differential = options.moonPhase {
             part("Moon phase sphere arbor", .moonPointer, .turnsWith("q1"), "Moon pointer")

@@ -36,6 +36,43 @@ public enum SphereShape {
                     indices: dome.indices)
     }
 
+    /// A hollow dome: a shell `shell` thick cut from a sphere, `radius` across its open rim at
+    /// z = 0 and `height` high at its crown, closed by the flat ring of its rim facing −z; and a
+    /// post `postRadius` round up the middle from `postBase` (at or below the rim) to just inside the
+    /// crown, which holds it. Two closed pieces, the post's top inside the shell's material.
+    public static func dome(radius: Double, height: Double, shell: Double, postRadius: Double, postBase: Double = 0) -> Mesh {
+        let sphere = (radius * radius + height * height) / (2 * height)  // through the rim and the crown
+        let center = height - sphere                                     // the sphere's center, below the rim
+        let inner = sphere - shell
+        let outerPolar = acos(-center / sphere), innerPolar = acos(-center / inner)
+        var mesh = cap(radius: sphere, fromPolar: 0, toPolar: outerPolar).moved(byZ: Float(center))
+        // The inside, facing in: the same cap, smaller, wound the other way.
+        let inside = cap(radius: inner, fromPolar: 0, toPolar: innerPolar).moved(byZ: Float(center))
+        mesh.append(Mesh(positions: inside.positions, normals: inside.normals.map { -$0 },
+                         indices: stride(from: 0, to: inside.indices.count, by: 3).flatMap {
+                             [inside.indices[$0], inside.indices[$0 + 2], inside.indices[$0 + 1]] }))
+        // The rim: the flat ring between the two caps' lower edges, facing −z. Its points are the
+        // caps' own lowest rows, so the shell closes.
+        let innerRim = inner * sin(innerPolar)
+        let rim = (0..<longitudeSteps).map { k -> (UInt32, UInt32) in
+            let around = 2 * Double.pi * Double(k) / Double(longitudeSteps)
+            let o = mesh.addVertex(SIMD3(Float(radius * cos(around)), Float(radius * sin(around)), 0), normal: [0, 0, -1])
+            let i = mesh.addVertex(SIMD3(Float(innerRim * cos(around)), Float(innerRim * sin(around)), 0), normal: [0, 0, -1])
+            return (o, i)
+        }
+        for k in 0..<longitudeSteps {
+            let (o0, i0) = rim[k], (o1, i1) = rim[(k + 1) % longitudeSteps]
+            // Seen from below (−z) counterclockwise: outer, inner, then the next.
+            mesh.addTriangle(o0, i0, o1)
+            mesh.addTriangle(i0, i1, o1)
+        }
+        // The post, up to its top's edge on the inside of the crown, plus half the shell, so its
+        // top lies in the shell's material.
+        let top = center + (inner * inner - postRadius * postRadius).squareRoot() + shell / 2
+        mesh.append(ShaftShape.mesh(radius: postRadius, length: top - postBase).moved(byZ: Float((top + postBase) / 2)))
+        return mesh
+    }
+
     /// The sphere's surface between two polar angles from +z, facing out.
     static func cap(radius: Double, fromPolar start: Double, toPolar end: Double) -> Mesh {
         var mesh = Mesh()

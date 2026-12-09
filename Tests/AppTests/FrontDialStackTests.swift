@@ -154,4 +154,30 @@ import simd
         // The central pointers that do reach it pass over the golden sphere, which stands on the post.
         #expect(FrontDial.lunarDayMiddle > FrontDial.sunSphereTop && FrontDial.dragonMiddle > FrontDial.sunSphereTop)
     }
+    /// The Earth's dome (step 26c), in the Moon pointer's frame, its rim `earthDomeRimLift` above
+    /// the pointer's front face: the rim a gap over the phase sphere's axle, which passes under it;
+    /// the shell's inside a gap over every point of q1, which stands in the hub across the axle;
+    /// its post clear of q1's teeth; the dome inside the phase sphere's reach. Its height under
+    /// the Front Cover is `CoverClearanceTests`'.
+    @Test func earthDomeClearsThePhaseGearingItCovers() {
+        let gap = FrontDial.gap, lift = FrontDialLayout.earthDomeRimLift
+        let a = FrontDialLayout.earthDomeRadius, h = FrontDialLayout.earthDomeHeight
+        #expect(lift - FrontDialLayout.phaseAxleRadius >= gap - 1e-9, "the rim over the axle")
+        // The shell's inside: a sphere through the rim and the crown, the shell's thickness smaller.
+        let sphere = (a * a + h * h) / (2 * h), center = h - sphere, inner = sphere - FrontDialLayout.earthDomeShell
+        func insideHeight(at reach: Double) -> Double { center + (inner * inner - reach * reach).squareRoot() }
+        let q1 = FrontGearing.q1
+        let along = (FrontDialLayout.q1Out - q1.thickness / 2 - 2 * q1.module)...(FrontDialLayout.q1Out + q1.thickness / 2)
+        for i in 0...40 {
+            let x = q1.tipRadius * (Double(i) / 20 - 1)
+            let top = (q1.tipRadius * q1.tipRadius - x * x).squareRoot() - lift  // above the rim
+            for y in [along.lowerBound, along.upperBound] {
+                let reach = (x * x + y * y).squareRoot()
+                #expect(insideHeight(at: reach) - top >= gap, "q1 at (\(x), \(y)) \(insideHeight(at: reach) - top) mm under the dome")
+            }
+        }
+        #expect(along.lowerBound - FrontDialLayout.earthDomePostRadius >= gap, "the post beside q1's teeth")
+        let sphereNear = FrontDialLayout.moonSphereRadiusOut - FrontDialLayout.moonSphereRing.upperBound
+        #expect(sphereNear - a >= gap, "the dome reaches the phase sphere's ring")
+    }
 }

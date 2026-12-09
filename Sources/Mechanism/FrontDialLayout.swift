@@ -240,6 +240,25 @@ public enum FrontDialLayout {
     public static let moonSphereDiameter = 6.0  // [F2021-SI p.8]
     public static let moonSphereRadiusOut = 20.0  // chosen: not published (step 6b)
 
+    // MARK: The Earth's dome
+
+    /// "In the centre, the dome of the Earth" [F2021 Fig. 7], the Cosmos display's middle, over
+    /// the Moon pointer's hub, with the pointer and its phase sphere coming out from under it.
+    /// Hypothetical: F2021 draws it but says nothing of how it was made or held. Here a hollow
+    /// bronze shell on a post standing on the Moon pointer's hub, so it turns with the pointer
+    /// (round, the turning doesn't show) and covers the phase gearing in the hub (b0, q1).
+    /// Its radius is measured on [F2021 Fig. 7], 95 pixels against the central disc's 271 (34.5 mm,
+    /// `FrontLayout.planetRingEdges`). Fig. 7 draws it nearly a half sphere; here it is lower, as
+    /// high as fits under the Front Cover (`CoverClearanceTests`).
+    public static let earthDomeRadius = 12.0      // measured on [F2021 Fig. 7] (step 26c)
+    public static let earthDomeHeight = 4.3       // chosen: as high as fits under the Front Cover (step 26c)
+    public static let earthDomeShell = 0.4        // chosen (step 26c)
+    /// How far its rim stands above the Moon pointer's front face: clear of the phase sphere's axle,
+    /// which lies half sunk in that face and passes under the rim.
+    public static let earthDomeRimLift = 0.6      // chosen (step 26c)
+    /// Its post's radius, the central arbor's (chosen, step 26c).
+    public static let earthDomePostRadius = 1.5   // chosen (step 26c)
+
     // MARK: The planets' stones, the Dragon Hand and the eclipse limits
 
     /// Each planet's marker: a polished stone with a smooth domed (cabochon) cut, round, on the

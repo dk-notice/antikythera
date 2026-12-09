@@ -179,6 +179,8 @@ struct FrontDial {
     /// b0's faces and q1's back, for their labels (step 20b).
     let gearFaces: [GearLabels.Face]
     private let halfSphere: MeshHandle
+    /// The Earth's dome, on its post on the Moon pointer's hub (step 26c).
+    private let earthDome: MeshHandle
 
     init(renderer: FrameRenderer) throws {
         let t = FrontLayout.plateThickness, sink = FrontDialLayout.ringThickness
@@ -273,6 +275,10 @@ struct FrontDial {
         arbor = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: Self.moonArborRadius, length: arborTo - arborFrom)),
                      z: (arborFrom + arborTo) / 2, material: .bronze, name: "central arbor")
         halfSphere = try renderer.upload(SphereShape.hemisphere(radius: FrontDialLayout.moonSphereDiameter / 2))
+        earthDome = try renderer.upload(SphereShape.dome(radius: FrontDialLayout.earthDomeRadius, height: FrontDialLayout.earthDomeHeight,
+                                                         shell: FrontDialLayout.earthDomeShell,
+                                                         postRadius: FrontDialLayout.earthDomePostRadius,
+                                                         postBase: -FrontDialLayout.earthDomeRimLift))
         unitTube = try Dictionary(uniqueKeysWithValues: [FrontGearLayout.Tube.meanSun, .nodes].map {
             ($0, try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.tubeRadius($0), length: 1)))
         })
@@ -353,6 +359,12 @@ struct FrontDial {
                                   name: Connections.planetPart(planet, "opposition stone")))
             }
         }
+        // The Earth's dome rides on the Moon pointer, lifted with it, but is drawn with the
+        // display, so hiding the display shows the phase gearing it covers.
+        let lift = Self.lifts(lunarDay: dials.lunarDayPointer != nil, dragonHand: dials.dragonHand != nil).moon
+        let domeRim = Self.phaseAxleMiddle + lift + FrontDialLayout.earthDomeRimLift
+        items.append(ScenePart(DrawItem(mesh: earthDome, transform: Self.turned(dials: dials.moonPointer, z: domeRim),
+                                        material: .paleBronze), "Earth's dome"))
         return items
     }
 
