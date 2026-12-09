@@ -117,7 +117,7 @@ overflow.
 
 ## Decisions
 
-- A knob on the axle, not a crank knob: Jones thinks a knob more likely, "though cranks are not
+- A knob on the axle, not a crank handle: Jones thinks a knob more likely, "though cranks are not
   known to have been in use in ancient Greco-Roman machines" [J2017 p.54] (owner, 2026-12-07).
   The parts and the command are still called "the crank", as the papers speak of cranking it.
 - Turned from a knob on the control bar, not by grabbing the 3D handle, whose axle is horizontal
