@@ -26,7 +26,7 @@ public struct FrontDials: Sendable, Equatable {
     public init(at moment: Moment, options: ReconstructionOptions = .standard) {
         let moon = Moon(at: moment, options: options)
         let holes = Fraction(Int128(options.reanchor?.dateHoles ?? 0)) * Fraction(360, 365)
-        datePointer = (MainDrive.datePointerDirection(at: moment) + holes).modulo(Fraction(360)).doubleValue
+        datePointer = Self.degrees((MainDrive.datePointerDirection(at: moment) + holes).modulo(Fraction(360)).doubleValue)
         sunPointer = Self.degrees(FrontLayout.direction(ofLongitude: Fraction(0)).doubleValue + Sun(at: moment, options: options).longitude)
         moonPointer = Self.degrees(FrontLayout.direction(ofLongitude: Fraction(0)).doubleValue + moon.longitude)
         moonPhase = moon.phase

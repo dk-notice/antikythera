@@ -109,7 +109,7 @@ change of their own.
 - `ControlChannelTests/pointerResetAndResetCommands`: over a socket, `reset` in automatic does
   nothing, `pointer-reset manual` counts as reset now, a date past both cycles' end stops both
   pointers and changes the frame, `reset` puts them back as automatic would, frame for frame.
-- Pictures looked at: 1 September 185 BC from the back, manual with the last reset at the start of
+- Pictures looked at: 1 September 186 BC from the back, manual with the last reset at the start of
   Metonic year 1 (both pointers parked at the slots' outer ends) and automatic (both back on their
   inner turns); the live window driven through `pointer-reset manual`, `date`, `reset` and
   `pointer-reset auto` over the control channel, each reply as expected (one-off, step 5c).

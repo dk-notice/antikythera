@@ -31,6 +31,23 @@ import ModernSky
 
     /// Three quarters of an hour into Metonic year 1, every back dial reads its first division by
     /// name, except the Games dial: its year 1 begins a month later, at its tilted divider.
+    /// Just before b1 completes a turn its angle reads 359.9999°, never 360.0000°: angles are cut
+    /// like the dials, not rounded (an outside review found "b1 angle: 360.0000°" here).
+    @Test func anglesJustBelowAWholeTurnNeverRead360() throws {
+        let text = Readout.text(at: try #require(CalendarDate("-204-04-25T18:50:40")).moment)
+        #expect(line("b1 angle", in: text)?.contains("359.9999°") == true, "\(line("b1 angle", in: text) ?? "")")
+        #expect(!text.contains("360.0000"))
+    }
+
+    /// Under Carman & Di Cocco's gearing the phase line always gives the elongation beside the
+    /// phase, at an exact full moon too, where the two agree.
+    @Test func carmanDiCoccosPhaseAlwaysGivesTheElongation() throws {
+        let options = ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: Fraction(19)))
+        let text = Readout.text(at: try #require(CalendarDate("-204-05-12T13:21")).moment, options: options)
+        #expect(line("moon phase", in: text)?.contains("; elongation") == true)
+        #expect(line("moon phase", in: Readout.text(at: Epoch.moment))?.contains("elongation") == false)
+    }
+
     @Test func metonicYearOneReadsByName() throws {
         let text = Readout.text(at: try #require(CalendarDate("-204-08-25T12:00")).moment)
         #expect(line("metonic", in: text) == "metonic: year 1, month I Phoinikaios; cell 1 of 235, 0.0010 through")
@@ -61,7 +78,7 @@ import ModernSky
     }
 
     /// At the epoch the pointer is in cell 1, which has no glyph; the next is cell 2's lunar Α1,
-    /// a month later. At the synchronizing lunar eclipse, 207 BC February 16, the pointer is in
+    /// a month later. At the synchronizing lunar eclipse, 208 BC February 16, the pointer is in
     /// cell 184 of the cycle before, whose glyph predicts both kinds [F2014].
     @Test func theReadoutNamesThisCellsGlyphAndTheNext() throws {
         let epoch = Readout.text(at: try #require(CalendarDate("-204-05-12T13:21")).moment)

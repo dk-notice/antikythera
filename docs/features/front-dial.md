@@ -179,7 +179,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - Rendered and looked at:
   - the epoch: full moon, silver to the front, the Moon in Skorpios opposite the golden sphere
     at 47°, the Date pointer on Pharmouthi;
-  - a new moon (15 days later): dark sphere, Moon pointer 4° clockwise of the Sun's;
+  - a new moon (15 days later): dark sphere, Moon pointer about 5° clockwise of the Sun's;
   - first quarter: silver half towards the Sun, with both phase gearings; Carman & Di Cocco's 11°
     more is hard to see on the 6 mm sphere, as F2021-SI §6.2.4 says;
   - an angled view: nothing touches;

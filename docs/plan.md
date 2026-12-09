@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), under way: steps 15 to 20c done. `v1.0` ends batch 5.
+**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), done: tagged `v0.3`. Next: step 21b, then batch 4. `v1.0` ends batch 5.
 
 ## Finished steps
 
@@ -53,10 +53,52 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 20b | Gear labels: each gear's name, teeth and source (`Frag. A`, `recon.`, `hyp.`) from `GearLabel`, fitted round its rim on each face in DIN Condensed Bold (`GearLabelShape`: 1 to 0.6 mm letters, shortened where they don't fit; every gear but b0 carries the whole mark), a dark inlay drawn with its gear through one train, the exploded view, the cutaway and the evidence view; View → Gear Labels (⌥⌘L), the Settings panel's Labels group, `labels`, `--labels`; kept between launches; `GearLabelTests` checks each label on its own metal and inside no other part |
 | 20c | Labels on plates and brackets: each listed in `PartLabel` with the faces that look onto the gearing, its name and source in DIN Condensed Bold up to 3 mm on plates; straight on a face (`PartLabelShape`, a grid of cells clear of every part touching the face), round the rim on the round plates; placed where nothing in front hides it if it fits; the menu item renamed View → Labels; `PartLabelTests`, and `GearLabelTests` checking these labels too |
 | Pan | Shift-drag or right-drag pans the view, as in Lepine (owner asked, 2026-12-08): the point in the middle of the picture moves exactly with the pointer, orbit and zoom then turn about the point panned to, at most 200 mm from b1's center; Front, Back and Side look at b1's center again; `camera` takes the point looked at (`camera <yaw> <pitch> <distance> <x> <y> <z>`); a movie from the window keeps the pan and orbits about it |
+| 21 | Batch-end checks and v0.3: an outside fresh-eyes review (the re-anchored lunar ring named by the civil calendar, the manual ring's repeat, the video sheet's limit, the drawings' dashing by evidence class, angles below 360°, the BC years, the elongation line), the control socket in the user's own temporary folder, the docs read against the code; `v0.3` released |
 
 ## Batch-end checks
 
 One line per check: when, what it covered, how many points came back and where each went.
+
+- **End of batch 3 (step 21, 2026-12-08):**
+  - Fresh-eyes code review, by an outside reviewer (a different AI model, read-only, at
+    `041a287`), with a second reader's verdicts: 11 points, each checked against the code here and
+    the cheap reproductions run; the sorting agreed (owner, 2026-12-08):
+    - Fixed, each with a test (6): the video sheet traps on a huge Seconds value (`Movie.frameCount` overflows
+      `Int` before the frame limit is checked; the command line caps digits, the sheet doesn't);
+      the lunar ring marks a month "(repeated)" from the automatic schedule under the manual leap
+      step (run: "Phaophi 1 (repeated)" with the ring a month behind); the SVG drawings dash m3,
+      n1 and n3 as hypothetical from `GearSpec.isHypothetical` (lost, sizes chosen) while
+      `Evidence` classes them reconstructed, and dash the Circular Plate; angles print as 360
+      (run: "b1 angle: 360.0000°"; the window's b1 label; `FrontDials.datePointer`, the wrap
+      helpers at floating-point edges); the synchronizing eclipses written "207 BC February 16"
+      and "206 BC July 17" for F2014's astronomical −207 and −206, which are 208 BC and 207 BC (the
+      code is right); `--readout` drops the elongation at exact new or full moon under Carman &
+      Di Cocco (compares values instead of the option). Also fixed: the control socket moved
+      from the shared `/tmp` to the user's own temporary folder (bug parked in step 14).
+    - Decided by the owner (3): the re-anchored lunar ring names its months by the faithful gearing's
+      later date, not the civil calendar beside it (run at 2026-12-10, anchored 2026-12-07:
+      "Pachon 2" beside civil "Pharmouthi 28"); the re-anchored true Sun's apogee moves with the
+      Date pointer's holes (the code models the eccentre riding on b1; re-anchor.md says it stays
+      at 65.5°); planet longitudes are never compared with the sky away from the calibration date
+      (flipping Mercury's and Venus's synodic sign fails only
+      `FrontGearingTests/followerPointsWhereTheRingDoes` and one reference image, no sky test).
+      Decided: the ring names months by the real civil calendar (fixed, test rewritten); the
+      code keeps the eccentre on b1 and re-anchor.md was corrected; the planets' sky test is
+      step 21b, after v0.3.
+    - Park (2): the Moon's train loses "(hypothetical)" under Carman & Di Cocco, whose gears
+      aren't drawn yet (a line under step 34); the Callippic pointer in pale bronze where the
+      other hypothetical pointers are dark pale bronze (readable; changes a reference image:
+      `docs/tweaks.md`).
+  - Code-only read of the docs: five agents, 31 docs; 30 points, all corrected but one
+    (a backMarkings line in evidence-view.md's bronze list would have contradicted its known
+    limit that the markings aren't tinted). The largest: the README listed the Dragon Hand and
+    setting by hand among the alternatives, and said every Settings panel choice is kept;
+    releases.md still called v0.2 unpublished; the eclipse and pointer-reset BC years a year off.
+    The layout pictures regenerated (the front and the Moon train had been drawn at 00:00, not
+    13:21 as captioned). A sixth agent checked the corrections: 4 more fixes (the cutaway's fade, wrongly corrected; re-anchoring's rounding, the README's 2021 settings and the Dragon Hand's tubes, made exact).
+  - `state.md` trimmed from 289 to 287 lines: "Now" rewritten for the batch's end (the finished
+    steps are in this plan's table); the uneven zodiac now planned as step 39; howto.md's
+    sections listed in full.
 
 - **End of batch 2 (step 14, 2026-12-08):**
   - Code-only read of the docs: four agents, 26 docs; 28 points, 26 corrected, 2 left as optional
@@ -709,9 +751,21 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
     with the proposal (owner, 2026-12-08): plates and long flat brackets, on the faces that look
     onto the gearing only; up to 3 mm letters on the plates; the back pointers' round hubs left
     out. The owner then asked for the round plates' labels round the rim, like a gear (done).
-- **21 — Batch-end checks and v0.3.**
+- **21 — Batch-end checks and v0.3:** done (2026-12-08). The outside fresh-eyes review, the
+  docs read, the `/tmp` socket bug, version 0.3 and its `CHANGELOG.md` section; tagged and
+  published ("Batch-end checks" above).
 
 ### Batch 4 (v0.4) — Frame and case
+
+- **21b — Planets against the sky:** its own step after v0.3, before the frame (owner,
+  2026-12-08), from step 21's outside review. No test compares where the planet rings point
+  (geocentric longitude) with the sky away from the calibration date: `PlanetSkyTests` and
+  `ReanchorSkyTests` check only the synodic angles, and the calibration tests pass by
+  construction. Flipping Mercury's and Venus's synodic sign failed no sky test, only
+  `FrontGearingTests/followerPointsWhereTheRingDoes` and one reference image. To do: fetch JPL
+  Horizons' geocentric ecliptic longitudes (quantity 31) for the five planets in both windows
+  (205–150 BC, AD 1950–2004) with `scripts/fetch-planets.py`, and test `Planet.longitude`
+  across both, two-sided, with sourced error bands (faithful, and re-anchored on 1977 May 19).
 
 - **22 — The frame:** the Main Plate and what holds the plates: the brackets holding down b1's
   rim, the spacers (F2021-SI Fig. S16). Moves every depth on the back
@@ -742,7 +796,10 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
 ### Batch 7 (v1.2) — Film
 
 - **33 — A keyframed camera and date timeline** for videos.
-- **34 — Carman & Di Cocco's moon-phase gears drawn.**
+- **34 — Carman & Di Cocco's moon-phase gears drawn.** With them in the Moon's train, check
+  that `--train moon --moon-phase carman-di-cocco` is titled "(hypothetical)" again: today the
+  train ends at the sphere with "nothing drawn turns it" and no hypothetical gear (step 21's
+  outside review, parked here).
 - **35 — Batch-end checks and v1.2.**
 
 ### Batch 8 (v1.3) — The real sky

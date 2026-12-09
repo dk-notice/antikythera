@@ -191,7 +191,9 @@ public enum BackDialLayout {
         public func pointerAngle(turns: Double) -> Double {
             let angle = zero + (runsClockwise ? 360 : -360) * turns
             let wrapped = angle.truncatingRemainder(dividingBy: 360)
-            return wrapped < 0 ? wrapped + 360 : wrapped
+            let positive = wrapped < 0 ? wrapped + 360 : wrapped
+            // A hair below 0 can round up to 360 as a double.
+            return positive < 360 ? positive : 0
         }
     }
 

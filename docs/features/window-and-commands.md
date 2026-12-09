@@ -8,8 +8,8 @@ scroll or pinch to zoom. A
 control bar along the bottom picks the face or the Side, moves the date, turns the crank
 ([crank.md](crank.md)) and runs the mechanism on by itself, and its Settings
 button opens a panel down the window's right side with every reconstruction option, the evidence
-view, the labels and the plates (below). What is chosen there is kept for the next launch (below, "Saved
-settings").
+view, the labels and the plates (below). What is chosen there, but for one train, the exploded
+view and the cutaway, is kept for the next launch (below, "Saved settings").
 Everything it does can also be done without the window, or sent to a running window:
 
 - `--render` draws one frame offscreen and saves it as a PNG;
@@ -154,8 +154,8 @@ one, and it comes from Freeth 2014 [F2014], the same lead author.
 
 ### Saved settings
 
-Everything in the Settings panel is kept for the next launch: each reconstruction option, the
-evidence view, the labels and the plates, however it was changed (the panel, the View menu or the control
+Each reconstruction option, the evidence view, the labels and the plates are kept for the next
+launch, however it was changed (the panel, the View menu or the control
 channel). The window opens with them; an option given on the command line replaces its saved
 value for that launch only, and isn't saved:
 
@@ -181,7 +181,7 @@ read the saved settings: each draws or prints what its command line says, on any
 .build/release/Antikythera --settings --dragon-hand off      # the Settings panel open, the Dragon Hand taken off
 .build/release/Antikythera --render out.png --date -204-05-12 [--view front|back|side] [--plates front,back,circular,display|none] [--train <output>|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [--evidence on|off] [--hypothetical shown|hidden] [--labels on|off] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor faithful|<date>] [--size 1920x1080]
 .build/release/Antikythera --video out.mp4 --from -204-05-12 --to -203-05-12 [--duration 10] [--fps 30] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size 1920x1080] [and --render's settings]   # see video.md
-.build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor faithful|<date>]
+.build/release/Antikythera --readout --date -204-05-12 [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor faithful|<date>]
 .build/release/Antikythera --glyphs --date -204-05-12
 .build/release/Antikythera --layout back.svg --date -204-08-25
 .build/release/Antikythera --layout front.svg --face front --date -204-05-12
@@ -295,8 +295,9 @@ and orbits about the point panned to.
   0.45, also chosen by eye; hypothetical front pointers over the pale rings are
   `Material.darkPaleBronze`, a gray of sRGB (0.36, 0.34, 0.31), roughness 0.4; the date label's
   last line says what the pale and gray parts are.
-- **Control channel** (`ControlChannel`): a Unix-domain socket at `/tmp/antikythera-<user id>.sock`
-  (or the path after `--control`). One connection per command: a line in, a reply out. A
+- **Control channel** (`ControlChannel`): a Unix-domain socket, `antikythera.sock` in macOS's
+  temporary folder for the user (`getconf DARWIN_USER_TEMP_DIR`, under `/var/folders/`, which
+  no other user can open; not the shared `/tmp`), or the path after `--control`. One connection per command: a line in, a reply out. A
   connection that sends nothing for 5 s is dropped; a client that hangs up early can't stop the
   app; a second window can't take over a socket a window is still listening on.
 - **Capture** draws the window's current scene again, offscreen, at the window's size in pixels
@@ -314,7 +315,8 @@ and orbits about the point panned to.
   `AboutPanel.swift` (the version, the About panel, `--version`), `ConnectionAudit.swift`
   (`--connections`: [connections.md](connections.md))
 - `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`, `Material.swift`,
-  `Camera.swift`, `OffscreenImage.swift`, `RenderScene.swift`, `GPUMesh.swift`, and the studio
+  `Camera.swift`, `OffscreenImage.swift`, `RenderScene.swift`, `GPUMesh.swift`, `Cut.swift` (the
+  cutaway's cut), and the studio
   light (`StudioEnvironment.swift`, `Environment.metal`, `EnvironmentMapping.h`, the `.hdr` file
   in `Resources/`)
 - `scripts/control.sh`, `scripts/make-app.sh` (with `scripts/make-icon.swift`: [releases.md](releases.md))

@@ -119,8 +119,10 @@ struct VideoExportSheet: View {
             problem = "Type both dates as \(DateEntry.example)."
             return
         }
-        guard seconds.isFinite, seconds > 0, orbit.isFinite, abs(orbit) <= 100 else {
-            problem = "Seconds must be above 0, and turns round at most 100 either way."
+        // Seconds past the longest movie (all its frames at 1 a second) are refused here, before
+        // `exact` turns them into a fraction that could overflow.
+        guard seconds.isFinite, seconds > 0, seconds <= Double(Movie.maximumFrames), orbit.isFinite, abs(orbit) <= 100 else {
+            problem = "Seconds must be above 0 and at most \(Movie.maximumFrames), and turns round at most 100 either way."
             return
         }
         // A stand-in path with the right extension, so everything but the path is checked before

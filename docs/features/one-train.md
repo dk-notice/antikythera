@@ -37,6 +37,7 @@ Mars 80                80     pin and slot: Mars pin          Mars stud         
 Mars output gear 80    80     meshes with Mars 80             Mars output tube      151/284 (0.5317)  686.96       on average
 …
 Mars stone                    turns with Mars ring            Mars ring             151/284 (0.5317)  686.96       on average
+Mars opposition stone         turns with Mars ring            Mars ring             151/284 (0.5317)  686.96       on average
 ```
 
 The ring's 151/284 turns a year is Mars's mean motion: one turn less its 133 synodic cycles in 284
@@ -75,7 +76,7 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
   - **Fixed holders** (the plates, the fixed tube, the sub-plate) are left out: they hold the
     train but don't move it.
   - **Bearings** are left out: the nested tubes on the central axis (Venus's tube turns on
-    Mercury's) and the back shafts (e3 turns on e2's shaft). Following them would bring in another
+    Mercury's) and the back arbors (e3 turns on arbor e, e2's). Following them would bring in another
     output's train.
 - **The order** is a walk back from the output, so each part comes after what carries it and what
   drives it, one branch at a time: the crank first, a fixed gear just before the gear that rolls
@@ -129,7 +130,7 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
 - `carriersAreInTheTrain`, `bearingsAndFixedHoldersAreLeftOut`: Mercury's arbor, pipe and the 51;
   Mars's Circular Plate, long pillar, fixed 56, stud and hub; the Moon's e3/e4 table, b0 and q1 are in. Venus's
   train has none of Mercury's; the Sun's none of the planets'; the Saros train has no e2, d1, c1
-  or shaft e, and the Moon's has e2, d1 and c1; no plate or fixed tube.
+  or arbor e, and the Moon's has e2, d1 and c1; no plate or fixed tube.
 - `crankAndPhaseSphereTurnAboutTheirOwnAxles`, `dependsOnTheOptions`, `hypotheticalTrains`.
 
 `OneTrainTests` (App):

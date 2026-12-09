@@ -61,7 +61,8 @@ shade of its part's tint.
   draws), its name (`Connections`' name, [connections.md](connections.md)), its teeth unless the
   name ends with them, and its source: the fragment from `Evidence.fragment(ofGear:)` for a
   surviving gear, else `recon.` or `hyp.` from its class in `Connections`, the same class the
-  evidence view tints it by. `GearLabel.texts` gives the three lengths, longest first.
+  evidence view tints it by. `GearLabel.texts` gives up to three lengths, longest first (two where the name already gives the
+  teeth, as `Mercury 72`).
 - **The fit** is Geometry's `GearLabelShape.fit`. The letters' outlines come from Core Text in
   DIN Condensed Bold (it ships with macOS), the same text-as-geometry route as the eclipse glyphs
   (`LetteringShape`). They run clockwise round a circle, tops outward, the highest point
@@ -86,12 +87,14 @@ shade of its part's tint.
   grid of square cells (0.05 to 0.2 mm, about 500 across the face within those limits) and places the letters' box,
   with the 0.25 mm margin, where every cell under it is free, nearest the middle of the face,
   along the face's longer side first. A round plate is fitted round its rim by `GearLabelShape`
-  instead, with the parts standing on it as boxes to keep clear of; where the rim has no room (the
-  Sub-Plate's front, crossed by its bar), it gets a straight label.
+  first, with the parts standing on it as boxes to keep clear of, tried both ways below; only where
+  the rim has no room either way (the Sub-Plate's front, crossed by its bar) does it get a
+  straight label, tried the same two ways.
 - **Seen, not buried.** Each plate's or bracket's label is first fitted clear of what stands in
   front of its face too (any part up to 20 mm away on that side, as a box), so it isn't hidden
   under the gears; the parts the plate switches show and hide don't count. Only if the whole text
-  fits nowhere in view is it fitted clear of what touches the face alone.
+  fits nowhere in view is it fitted clear of what touches the face alone (for a round plate, on
+  its rim before any straight label is tried).
 - **Drawing.** Each place that draws gears (`MechanismScene`, `FrontGearTrains`, `FrontDial`,
   `CrankParts`) hands the App's `GearLabels` each gear's face: its mesh, holes and what passes
   through it. The labels are built the first time they are shown (about a second for all of them, gears, plates and brackets), and

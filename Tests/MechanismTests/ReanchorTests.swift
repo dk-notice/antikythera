@@ -161,12 +161,22 @@ import ModernSky
         }
     }
 
-    /// The lunar ring keeps the back dials' months: re-anchored, its pointer reads what the
-    /// faithful one reads the month shift later.
-    @Test func lunarRingKeepsTheBackDialsMonths() {
+    /// Re-anchored, the lunar-day pointer keeps the back dials' months: it points where the
+    /// faithful one points the month shift later. Each month is still named by the civil month
+    /// its real new moon (the shift earlier) falls in, so the ring agrees with the Egyptian date
+    /// beside it (owner, 2026-12-08): three years of months from the anchor date.
+    @Test func lunarRingKeepsTheBackDialsMonthsAndTheCivilNames() {
         let options = ReconstructionOptions(calendarRing: .lunar354, time: .reanchored(Self.anchor))
+        let shift = Self.anchor.monthShift
         let anchored = LunarRing(at: Self.anchorDate, options: options)
-        let faithful = LunarRing(at: Self.anchorDate.adding(days: Self.anchor.monthShift), options: ReconstructionOptions(calendarRing: .lunar354))
-        #expect(anchored == faithful)
+        let faithful = LunarRing(at: Self.anchorDate.adding(days: shift), options: ReconstructionOptions(calendarRing: .lunar354))
+        #expect(anchored.pointer == faithful.pointer)
+        let first = LunarRing.lunation(at: Self.anchorDate.adding(days: shift))
+        for n in first...(first + 37) {
+            let newMoon = LunarRing.monthStart(n).adding(days: -shift)
+            let civil = EgyptianCalendar.Date(daysIntoYear: EgyptianCalendar.dayOfYear(at: newMoon))
+            let ring = LunarRing(at: newMoon.adding(days: Fraction(1)), options: options)
+            #expect(ring.month == (civil.month == 13 ? 1 : civil.month), "lunation \(n)")
+        }
     }
 }

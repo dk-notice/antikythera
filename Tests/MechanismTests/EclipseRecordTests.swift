@@ -79,8 +79,8 @@ import Testing
     }
 
     /// The two eclipses F2014 takes as the dial's synchronizing eclipses, a Saros before the
-    /// cycle starting at FM1: the total lunar eclipse of 207 BC February 16, 19:14 UT, and the
-    /// partial solar eclipse of 206 BC July 17, 15:50 UT [F2014; F2014-SI Table S6]. At each the
+    /// cycle starting at FM1: the total lunar eclipse of 208 BC February 16, 19:14 UT, and the
+    /// partial solar eclipse of 207 BC July 17, 15:50 UT [F2014; F2014-SI Table S6; F2014 writes the years astronomically, −207 and −206]. At each the
     /// pointer is in a cell with the right glyph: 184 (Σ Η Σ2) and 201 (Η Φ2).
     @Test func theSynchronizingEclipsesFallInTheirGlyphsCells() throws {
         let lunarMoment = try #require(CalendarDate("-207-02-16T19:14")).moment

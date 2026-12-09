@@ -28,7 +28,7 @@ final class MechanismScene {
         let offset: SIMD3<Float>
     }
 
-    private let gears: [(label: String, part: Part, isHypothetical: Bool)]
+    private let gears: [(label: String, part: Part, isLost: Bool)]
     /// The Moon's uneven train: each gear's mesh and the depth of its middle; its axis is
     /// `LunarTable.center`, which moves for k1 and k2.
     private let moonGears: [(label: String, mesh: MeshHandle, z: Float)]
@@ -73,7 +73,7 @@ final class MechanismScene {
             gearFaces.append(GearLabels.Face(mesh: mesh, spec: spec, outline: GearShape.outline(for: spec, spokes: spokes, bore: nil),
                                              clearOf: BackLayout.shaftRadius))
             return (label, Part(mesh: mesh, offset: SIMD3(Float(center.x), Float(center.y), Float(BackLayout.middle(of: label)))),
-                    spec.isHypothetical)
+                    spec.isLost)
         }
         func depth(_ gear: String) -> Double {
             LunarTable.layers[gear].map { BackLayout.layerMiddles[$0] } ?? BackLayout.middle(of: gear)
@@ -213,7 +213,7 @@ final class MechanismScene {
         var items = gears.map { gear in
             ScenePart(DrawItem(mesh: gear.part.mesh,
                                transform: Self.placed(gear.part.offset, turnedBy: BackGearAngles.angle(of: gear.label, at: moment)),
-                               material: gear.isHypothetical ? .paleBronze : .bronze),
+                               material: gear.isLost ? .paleBronze : .bronze),
                       gear.label)
         }
         for gear in moonGears {

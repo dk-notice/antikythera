@@ -17,14 +17,14 @@ enum Readout {
             date: \(date) UT (\(calendar) calendar, \(date.historicalYear))
             julian day: \(String(format: "%.5f", moment.julianDay.doubleValue))
             b1 turns since epoch: \(String(format: "%.6f", MainDrive.turns(at: moment).doubleValue))
-            b1 angle: \(String(format: "%.4f", degrees))° clockwise from the front
+            b1 angle: \(angle(degrees))° clockwise from the front
             time: \(time(options.time))
-            crank turns since epoch: \(String(format: "%.6f", Crank.turnsSinceEpoch(at: moment).doubleValue)) (a1 at \(String(format: "%.4f", Crank.angle(at: moment) * 180 / .pi))° clockwise from the right)
+            crank turns since epoch: \(String(format: "%.6f", Crank.turnsSinceEpoch(at: moment).doubleValue)) (a1 at \(angle(Crank.angle(at: moment) * 180 / .pi))° clockwise from the right)
             mean sun longitude: \(decimal(dials.meanSunLongitude, places: 4))°
             true sun longitude: \(angle(sun.longitude))° (mean \(decimal(sun.meanLongitude, places: 4))°, eccentre \(signed(sun.anomalyCorrection))°; hypothetical)
             \(calendarLines(at: moment, options: options))
             moon longitude: \(angle(moon.longitude))° (mean \(decimal(moon.meanLongitude, places: 4))°, pin-and-slot \(signed(moon.anomalyCorrection))°)
-            moon phase: \(angle(moon.phase))° (\(moon.phaseName))\(moon.phase == moon.elongation ? "" : "; elongation \(angle(moon.elongation))°")
+            moon phase: \(angle(moon.phase))° (\(moon.phaseName))\(options.moonPhase == .differential ? "" : "; elongation \(angle(moon.elongation))°")
             moon phase gearing: \(moonPhase(options.moonPhase))
             lunar anomaly: \(turns(moon.anomalyTurns)) of a turn since apogee
             moon train: \(moonTrain(at: moment, options: options)) clockwise from the front

@@ -200,7 +200,8 @@ exactly, from the same fractions as the back gearing's mean Sun.
 `TrainDrawing` takes the train from Mechanism's `Trains`, as `--train` prints it, and draws:
 
 - **Each gear of the train** as its pitch circle about its axis where it stands at the date, bronze,
-  dashed when hypothetical, labelled "name · teeth". Back gears stand where `BackLayout` puts them
+  dashed when hypothetical by its evidence class (`Evidence.gear`: m3, n1 and n3 are lost but
+  reconstructed, so drawn solid), labelled "name · teeth". Back gears stand where `BackLayout` puts them
   (k1 and k2 where the e3/e4 table has carried them, `LunarTable`); front gears where
   `FrontGearLayout` puts them on b1, turned with b1. a1 and q1 turn on axles lying across the face
   (the crank's, the Moon pointer's), so they show edge on, as a bar. b1 and a1, which start every

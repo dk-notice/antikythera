@@ -118,6 +118,21 @@ import Testing
         #expect(held.start != free.start)
     }
 
+    /// Manual, an intercalation not yet made is no repeat: the ring, a month behind, shows the
+    /// next name, not "(repeated)"; once made, the repeat shows as under the automatic step.
+    @Test func manualRingShowsARepeatOnlyOnceItIsMade() throws {
+        let n = try #require((Int128(600)...Int128(700)).first { LunarRing.civilMonth($0) == LunarRing.civilMonth($0 - 1) })
+        let now = LunarRing.monthStart(n).adding(days: Fraction(3))
+        #expect(LunarRing(at: now, options: Self.lunar).isRepeatedMonth)
+        let behind = LunarRing(at: now, options: ReconstructionOptions(
+            leapStep: .manual(lastStep: LunarRing.monthStart(n - 5)), calendarRing: .lunar354))
+        #expect(behind.intercalationsDue == 1)
+        #expect(!behind.isRepeatedMonth)
+        let made = LunarRing(at: now, options: ReconstructionOptions(
+            leapStep: .manual(lastStep: now), calendarRing: .lunar354))
+        #expect(made.isRepeatedMonth)
+    }
+
     /// The pointer reads a day of a month: 1 to 30, and no more than its month's length.
     @Test func readingIsADayOfItsMonth() {
         for n in stride(from: Int128(0), through: 30, by: 1) {

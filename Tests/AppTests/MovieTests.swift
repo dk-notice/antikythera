@@ -70,6 +70,14 @@ import Renderer
         #expect(movie.problem != nil)
     }
 
+    /// A duration far past the limit is refused by its exact frame count, before that count
+    /// becomes an `Int` (10²⁰ seconds once trapped there).
+    @Test func aHugeDurationIsRefusedNotTrapped() {
+        var movie = Self.movie("huge.mp4")
+        movie.duration = Fraction(100_000_000_000_000_000_000 as Int128)
+        #expect(movie.problem?.description.contains("at most \(Movie.maximumFrames)") == true)
+    }
+
     /// One whole turn: half way through, the camera looks from the opposite side; the turn
     /// doesn't repeat the first frame at the end.
     @Test func orbitTurnsTheCameraEvenlyRoundTheMechanism() throws {

@@ -64,7 +64,7 @@ enum TrainDrawing {
             guard let spec = spec(of: link.part) else { preconditionFailure("TrainDrawing: no gear spec for \(link.part)") }
             func circle(_ face: Face, _ center: PlanePoint, axle: Double? = nil) -> GearCircle {
                 GearCircle(label: spec.label, teeth: spec.teeth, face: face, center: center, radius: spec.pitchRadius,
-                           isHypothetical: spec.isHypothetical, axle: axle)
+                           isHypothetical: Evidence.gear(spec.label) == .hypothetical, axle: axle)
             }
             switch link.part {
             case "b1":

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 20c, labels on plates and brackets, done)
+Updated: 2026-12-08 (step 21, batch-end checks and v0.3, done)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,16 +21,14 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 3 (v0.3), "How it fits together" (steps 15–21), under way; its outline was re-read with
-  the owner and kept as written (owner, 2026-12-08). Steps 15 (the connection audit), 16 (16a,
-  16b: the phase device and b1's spoke fixings; no step-16 gap left in `--connections`), 17
-  (one train at a time), 18 (a single train drawn flat, `--layout --train`), 19a (the exploded
-  view), 19b (the cutaway view), 20a (every part renamed to the papers' names), 20b (gear
-  labels) and 20c (labels on plates and brackets) are done, and panning (shift-drag or right-drag, an unnumbered step the owner asked
-  for) with them. What exists: the plan's table of finished steps and the feature pages
-  ([docs/features/README.md](docs/features/README.md)).
-- Next: step 21, the batch-end checks and v0.3. `v1.0` ends batch 5; the batches' order
-  and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
+- Batch 3 (v0.3), "How it fits together" (steps 15–21), done with step 21's batch-end checks:
+  an outside fresh-eyes review (11 points: 6 fixed, 3 decided by the owner, 2 parked), the docs
+  read against the code (30 points corrected), and the `/tmp` socket bug fixed; tagged `v0.3`
+  and published as a GitHub release. What exists: the plan's table of finished steps and the
+  feature pages ([docs/features/README.md](docs/features/README.md)).
+- Next: step 21b, the planets against the sky (owner, 2026-12-08: its own step after v0.3,
+  before the frame), then batch 4, whose outline is re-read with the owner first
+  (`docs/plan.md`, Part 2).
 
 ## Decisions that steer future work
 
@@ -62,8 +60,8 @@ Only what a step in any area must respect, one line each, with who decided and w
   - Moon phase: the 2021 two-gear differential by default; Carman & Di Cocco's pin-and-slot
     [CDC2016] as a setting, its Earth–Moon : Earth–Sun ratio defaulting to Aristarchus's 19:1.
     Freeth's four-gear version (same output as two gears) is not offered.
-  - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) only as a parked idea, needing
-    the zodiac marks measured in [ECT2010] (in hand).
+  - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
+    step 39, from the zodiac marks measured in [ECT2010] (in hand).
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.
@@ -273,7 +271,7 @@ Changes to how we work that aren't specific to this project, to copy back into
 | `docs/research.md` | The research brief: the reconstruction, gear tables, epoch, eclipse model, tests, disputes, gaps, and the sources every tag in the code points to |
 | `docs/features/` | One page per feature, with its Decisions |
 | `docs/how-it-works.md` | Terms, folders, layers |
-| `docs/howto.md` | Build and run, testing, writing a test, checking it works, docs for a step, checking a cleanup, undoing a step, batch-end checks |
+| `docs/howto.md` | Build and run, testing, writing a test, checking it works, reading by kind of step, docs for a step, checking a cleanup, undoing a step, batch-end checks, project additions |
 | `docs/testing.md` | What's tested and what isn't |
 | `docs/ideas.md`, `docs/bugs.md`, `docs/tweaks.md` | Parked ideas, known bugs, tiny changes |
 | `ASSETS.md` | Outside material, its license, where the papers in `reference/` come from, and reading them |

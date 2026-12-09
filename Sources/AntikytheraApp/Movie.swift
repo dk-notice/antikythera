@@ -73,9 +73,15 @@ struct Movie: Equatable {
     /// Hardware encoders stop at 8K; PNG frames could go further but needn't.
     static let maximumSide = 8192
 
-    /// Whole frames: the duration times the frame rate, rounded to the nearest.
+    /// Whole frames: the duration times the frame rate, rounded to the nearest. Only for a movie
+    /// whose `problem` is nil: a huge duration would not fit an `Int`.
     var frameCount: Int {
-        Int((duration * Fraction(framesPerSecond) + Fraction(1, 2)).floor)
+        Int(exactFrameCount)
+    }
+
+    /// The frames as an exact count, checked against `maximumFrames` before it becomes an `Int`.
+    private var exactFrameCount: Int128 {
+        (duration * Fraction(Int128(framesPerSecond)) + Fraction(1, 2)).floor
     }
 
     /// The moment of frame `index`: `from`, plus the range's `index ÷ (frames − 1)`.
@@ -113,9 +119,10 @@ struct Movie: Equatable {
         if !Self.framesPerSecondRange.contains(framesPerSecond) {
             return CommandError("frames a second must be 1 to 120")
         }
-        if frameCount < 2 { return CommandError("the movie needs at least two frames: make it longer") }
-        if frameCount > Self.maximumFrames {
-            return CommandError("the movie would have \(frameCount) frames; at most \(Self.maximumFrames)")
+        let frames = exactFrameCount
+        if frames < 2 { return CommandError("the movie needs at least two frames: make it longer") }
+        if frames > Int128(Self.maximumFrames) {
+            return CommandError("the movie would have \(frames) frames; at most \(Self.maximumFrames)")
         }
         if !(1...Self.maximumSide).contains(width) || !(1...Self.maximumSide).contains(height) {
             return CommandError("the size must be 1 to \(Self.maximumSide) pixels each way")

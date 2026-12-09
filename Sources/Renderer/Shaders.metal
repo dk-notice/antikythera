@@ -103,8 +103,8 @@ fragment float4 meshCutFragment(Fragment in [[stage_in]], bool frontFacing [[fro
     if (dot(p - frame.cutPoint, n0) > 0 && dot(p - frame.cutPoint, n1) > 0) discard_fragment();
     if (frontFacing) return float4(studioLight(p, in.normal, roughness, frame, draw, irradianceTerms, prefiltered, dfgTable), 1);
 
-    // The lines smoothed over a pixel, and faded out where they would be closer than about
-    // four pixels.
+    // The lines smoothed over a pixel, and faded out as they close in: full strength down to
+    // 5 pixels apart, gone at about 3.3.
     float d = min(fract(c), 1 - fract(c));
     const float halfWidth = 0.12;           // chosen (step 19b): of the spacing
     const float fadeFrom = 0.3, fadeOver = 0.1;  // chosen (step 19b): lines per pixel

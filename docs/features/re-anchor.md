@@ -22,7 +22,8 @@ On 2026 December 7, 12:00 UT, from `--readout`:
 
 ## How to use it
 
-In the window, open Settings (⌃⌘I) and pick **Re-anchored** under **Time**. The dials are set to
+In the window, open Settings (⌃⌘I), open **Alternative reconstructions**, and pick
+**Re-anchored** under **Time**. The dials are set to
 the sky on the date shown. **Re-anchor to Date Shown** sets them again on whatever date the bar
 now shows. **Faithful** goes back. From the command line and a script:
 
@@ -61,8 +62,10 @@ date.
   their pin gears' teeth and their markers' angle (below).
   - The back dials share one shift (`monthShift`), since one train from b1 drives the Metonic,
     Saros, Exeligmos, Games and Callippic pointers. It makes their months the real ones since the
-    epoch: the Moon's mean motion less the Sun's. The 354-day lunar ring keeps the same months; under its manual
-    intercalation the last-set moment is shifted too.
+    epoch: the Moon's mean motion less the Sun's. The 354-day lunar ring's pointer keeps the same months; under its
+    manual intercalation the last-set moment is shifted too. Each of its months is still named by
+    the civil month its real new moon falls in (the shift earlier), so the ring agrees with the
+    Egyptian date beside it.
   - The Moon's mean motion (`moonShift`), its anomaly (`anomalyShift`) and the Dragon Hand
     (`nodeShift`) each have their own shift.
 - **What a person could move** bounds the corrections:
@@ -180,11 +183,16 @@ date.
 - **The phase sphere's gears.** b0 turns as the faithful gearing does and q1 meshes it, while the
   sphere shows the re-anchored phase: it is set on q1's axle at a fixed angle, as the Moon pointer
   is set on its arbor (step 16a).
-- **The eccentre.** The true Sun's eccentre keeps Hipparchos' apogee at 65.5°, a built-in error
-  that grows as the real apogee moves (103° today).
+- **The eccentre.** The eccentre's pin rides on b1, which re-anchoring doesn't turn, while the
+  true Sun's pointer moves on with the Date pointer's holes. So the apogee as read on the
+  zodiac moves with them, from Hipparchos' 65.5° to about 82° anchored in 2026 (17 holes); the
+  real apogee is near 103° today.
 
 ## Decisions
 
+- Re-anchored, the eccentre stays on b1 as the hardware has it, so the true Sun's apogee moves
+  with the Date pointer's holes; it is not re-set to 65.5° (owner, 2026-12-08, after an outside
+  review found this page saying it stays at 65.5°).
 - **Anchors only from 3000 BC to AD 3000** (step 14): Standish's fitted span. Outside it the
   formulas drift and, far out, Mars's eccentricity passes 1 and its place came back as NaN, drawn
   as 0° under "Set to the sky on …" (fresh-eyes review). Refused, not clamped.

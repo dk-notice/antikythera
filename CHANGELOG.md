@@ -3,6 +3,29 @@
 What each version adds. `scripts/publish-release.sh` puts a version's section in its GitHub
 release notes.
 
+## v0.3
+
+How it fits together: every part shown with what drives it and what holds it, one train at a
+time, pulled apart or cut open, and labelled with the papers' names. New since v0.2:
+
+- One train at a time: View → Show Train shows only what turns one pointer, ring or sphere, from
+  the crank; `--train` prints it with each gear's teeth and turns, and `--layout --train` draws
+  it flat.
+- The exploded view (⌥⌘X) pulls the layers apart along the main axis; the cutaway (⌥⌘K) cuts a
+  half or a quarter away to show the nested tubes.
+- Labels (⌥⌘L): each gear's name, teeth and source stamped round its rim, and each plate's and
+  bracket's name and source.
+- Every part named as the papers name it; `--connections` lists what drives and holds each part.
+- The Moon's phase sphere held on its axle and meshed with its drive, and the fixings on b1's
+  spokes (Venus's bracket, Mercury's pipe, the central disk and its rivets) drawn.
+- The defaults are exactly the 2021 model (the Dragon Hand fitted); the other choices are under
+  Alternative reconstructions in the Settings panel. An Epoch button jumps to 205 BC May 12.
+- Shift-drag or right-drag pans the view.
+- Fixes: re-anchored, the 354-day ring names its months by the civil calendar beside it; a
+  manual ring still behind no longer shows "(repeated)"; angles never read 360°; a huge movie
+  length is refused instead of crashing; the control channel's socket is in your own temporary
+  folder.
+
 ## v0.2
 
 The first download: an early preview. The whole mechanism, front and back, driven by the date,

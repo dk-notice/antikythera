@@ -135,7 +135,8 @@ private struct MomentLabel: View {
         let degrees = MainDrive.angle(at: viewer.moment) * 180 / .pi
         VStack(alignment: .leading, spacing: 2) {
             Text("\(date.description) UT · \(date.historicalYear)")
-            Text("b1 \(String(format: "%.2f", degrees))°")
+            // Cut, not rounded, so 359.999° never reads 360.00°.
+            Text("b1 \(String(format: "%.2f", (degrees * 100).rounded(.down) / 100))°")
             if let waiting = Self.resetNeeded(viewer.dials) {
                 Text("Reset needed: \(waiting) (View → Reset Spiral Pointers)")
                     .foregroundStyle(.orange)

@@ -29,7 +29,9 @@ public struct LunarRing: Sendable, Equatable {
     /// The day of that month the pointer reads, 1 ... 30.
     public let day: Int
     /// The lunation running now (counted from the reference new moon) repeats the previous one's
-    /// name: an intercalary month.
+    /// name, and the ring has been turned for it: an intercalary month. Under the manual setting
+    /// an intercalation not yet made is no repeat: the ring, still behind, shows the next name. A
+    /// ring set after the date shown (`intercalationsDue` below 0) already holds the turn.
     public let isRepeatedMonth: Bool
     /// Under the manual setting, the intercalations that have fallen due since the ring was last
     /// set and not been made: positive when the ring is behind, negative when the date is before
@@ -37,17 +39,19 @@ public struct LunarRing: Sendable, Equatable {
     public let intercalationsDue: Int
 
     public init(at moment: Moment, options: ReconstructionOptions = .standard) {
-        // Re-anchored, the ring and its pointer keep the back dials' months: everything reads
-        // as the faithful gearing would a little later (`Reanchor.monthShift`).
+        // Re-anchored, the pointer keeps the back dials' months: it reads as the faithful gearing
+        // would a little later (`Reanchor.monthShift`). Each month is still named by the civil
+        // month its real new moon falls in, so the ring agrees with the Egyptian date beside it
+        // (owner, 2026-12-08).
         let shift = options.reanchor?.monthShift ?? Fraction(0)
         let moment = moment.adding(days: shift)
         let lunation = Self.lunation(at: moment)
         let made: Int128
         switch options.leapStep {
-        case .automatic: made = Self.intercalations(beforeLunation: lunation)
-        case .manual(let lastSet): made = Self.intercalations(beforeLunation: Self.lunation(at: lastSet.adding(days: shift)))
+        case .automatic: made = Self.intercalations(beforeLunation: lunation, shift: shift)
+        case .manual(let lastSet): made = Self.intercalations(beforeLunation: Self.lunation(at: lastSet.adding(days: shift)), shift: shift)
         }
-        intercalationsDue = Int(Self.intercalations(beforeLunation: lunation) - made)
+        intercalationsDue = Int(Self.intercalations(beforeLunation: lunation, shift: shift) - made)
         start = Int(Self.ringStart(afterIntercalations: made))
         let marks = Self.pointerMarks(at: moment)
         let onRing = (marks - Fraction(Int128(start))).modulo(Fraction(Self.holeCount))
@@ -56,7 +60,8 @@ public struct LunarRing: Sendable, Equatable {
         reading = onRing
         month = index + 1
         day = Int((onRing - Fraction(Self.monthStarts[index])).floor) + 1
-        isRepeatedMonth = Self.civilMonth(lunation) == Self.civilMonth(lunation - 1)
+        isRepeatedMonth = Self.civilMonth(lunation, shift: shift) == Self.civilMonth(lunation - 1, shift: shift)
+            && intercalationsDue <= 0
     }
 
     /// The month's name on the ring.
@@ -128,9 +133,10 @@ public struct LunarRing: Sendable, Equatable {
 
     /// The Egyptian civil months from the start of Nabonassar's era to the one lunation `n` begins
     /// in, the five added days counted with the next Thoth (chosen: Carlsberg 9's scheme leaves
-    /// them out [G2024]). Its remainder by 12 is the lunation's month, 0 for Thoth.
-    static func civilMonth(_ n: Int128) -> Int128 {
-        let days = (monthStart(n).julianDay - EgyptianCalendar.eraStart.julianDay).floor
+    /// them out [G2024]). Its remainder by 12 is the lunation's month, 0 for Thoth. Re-anchored,
+    /// the lunation's real new moon is `shift` days before the faithful gearing's.
+    static func civilMonth(_ n: Int128, shift: Fraction = Fraction(0)) -> Int128 {
+        let days = (monthStart(n).adding(days: -shift).julianDay - EgyptianCalendar.eraStart.julianDay).floor
         let year = Fraction(days, 365).floor, dayOfYear = days - year * 365
         return min(year * 12 + dayOfYear / 30, year * 12 + 12)
     }
@@ -139,8 +145,8 @@ public struct LunarRing: Sendable, Equatable {
     /// lunations less the civil months they are named by. Each month's name advances by one or
     /// stays, since no civil month (30 days, or 35 for Thoth with the added days) is shorter than a
     /// lunation.
-    static func intercalations(beforeLunation n: Int128) -> Int128 {
-        n - civilMonth(n)
+    static func intercalations(beforeLunation n: Int128, shift: Fraction = Fraction(0)) -> Int128 {
+        n - civilMonth(n, shift: shift)
     }
 
     /// Where Thoth's start sits after `k` intercalations, in holes clockwise from 12. A lunation's

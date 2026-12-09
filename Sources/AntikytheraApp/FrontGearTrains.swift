@@ -78,7 +78,7 @@ struct FrontGearTrains {
             if spec.label == "fixed gear 56" { face.faces = [true] }
             gearFaces.append(face)
             return (spec.label, Part(mesh: mesh, z: FrontGearLayout.middle(ofGear: spec.label),
-                                     material: spec.isHypothetical ? .paleBronze : .bronze, name: spec.label), gear.group)
+                                     material: spec.isLost ? .paleBronze : .bronze, name: spec.label), gear.group)
         }
         self.gearFaces = gearFaces
         arbors = try FrontGearLayout.arbors.map { arbor in
