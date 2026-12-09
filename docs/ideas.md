@@ -20,7 +20,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 - **The rest of the 2021 Sun ring and center:** the Age of the Moon scale in days on the true
   Sun's ring, read by the Moon pointer (**Planned: step 26c,** owner,
-  2026-12-07), and the Earth's dome at the center [F2021 Fig. 7]. Left out of step 6b, which drew
+  2026-12-07), and the Earth's dome at the center [F2021 Fig. 7] (**Planned: step 26c,** owner,
+  2026-12-09). Left out of step 6b, which drew
   the ring, pointer and sphere only; step 7b drew the eclipse-limit triangles.
 - **The planet rings' synodic scale marks and index letters** [F2021 Fig. 7]: a mark on each
   planet's ring where the Sun pointer stands at each synodic event (greatest elongations,

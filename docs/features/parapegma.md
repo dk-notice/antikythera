@@ -47,7 +47,7 @@ channel:
 scripts/control.sh view front
 scripts/control.sh camera 0 0 170 0 116 30     # the upper plate
 scripts/control.sh camera 0 0 170 0 -123 30    # the lower plate
-scripts/control.sh camera 0 0 60 -55 -60 30    # the index letters in Libra and Scorpio
+scripts/control.sh camera 0 0 60 -55 -60 30    # the index letters in Scorpio
 ```
 
 The flat drawing has both too: `.build/release/Antikythera --layout front.svg --face front`
