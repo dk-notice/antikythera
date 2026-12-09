@@ -40,7 +40,7 @@ opening over the movie ([cutaway-view.md](cutaway-view.md)). It prints its progr
 reset or leap step counts as set right at `--from`. A failed movie exits 1.
 
 Refused, with the reason, before any frame is drawn: equal start and end dates; a date before
-4713 BC January 1 or after AD 999,999; fewer than 2 frames or more than 108,000; more than 8192 pixels a side; an
+4713 BC January 1 or after AD 999,999; fewer than 2 frames or more than 108,000 (in the window's sheet, more than 108,000 seconds is refused at once); more than 8192 pixels a side; an
 orbit of more than 100 turns either way; a file name that doesn't fit the format (ProRes needs
 `.mov`, H.264 and HEVC `.mp4` or `.mov`, PNG frames a name without an extension); a path that is
 a folder, for a movie; for PNG frames, a path that is a file or a folder that already holds files;
@@ -111,7 +111,7 @@ second movie while one is being written.
 ## How it was checked
 
 - `MovieTests`: frames run exactly from the start to the end date (also over 500 BC to AD 2100);
-  the frame count rounds; the orbit turns the camera evenly, and round the point the window was panned to; H.264, HEVC and ProRes movies have
+  the frame count rounds, and a duration of 10²⁰ seconds is refused, not trapped; the orbit turns the camera evenly, and round the point the window was panned to; H.264, HEVC and ProRes movies have
   their frames, size, codec (`avc1`, `hvc1`, `apcn`) and length; a PNG frame is byte for byte
   `--render`'s picture at its moment and camera; an H.264 frame decodes to within 3/255 on
   average of `--render`'s and is more than twice as far from another frame's; the caption
