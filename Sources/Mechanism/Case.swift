@@ -178,8 +178,12 @@ public enum Case {
     public static var backCoverCatches: [Catch] {
         [-1.0, 1.0].flatMap { x in [1.0, -1.0].map { Catch(x: x * ((backCover.maxX - backCover.minX) / 2 - catchInset), side: $0) } }
     }
-    /// The edge the Back Cover's bolts run past: its top (and, mirrored, its bottom) edge.
-    public static var backCoverEdge: Double { backCover.maxY }
+    /// The edge the Back Cover's bolts on one side run past, as a height: its top edge (`side` +1)
+    /// or its bottom one (−1). Not mirrored: the plates reach 150 mm above b1's center and 164.5 mm
+    /// below it (`BackLayout.plate`), so the bottom edge is lower than the top one is high.
+    public static func backCoverEdge(side: Double) -> Double { side > 0 ? backCover.maxY : backCover.minY }
+    /// The inside face of the top wall (`side` +1) or the bottom one (−1), as a height.
+    public static func wallFace(side: Double) -> Double { side > 0 ? inside.maxY : inside.minY }
     /// Front to back: the thumb button on the cover's back face, the bolt and its bearing on its
     /// inside face.
     public static var backCoverButtonSpan: ClosedRange<Double> { (backCoverSpan.lowerBound - buttonHeight)...backCoverSpan.lowerBound }
