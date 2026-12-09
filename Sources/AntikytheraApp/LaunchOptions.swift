@@ -401,16 +401,18 @@ struct LaunchOptions: Equatable {
             }
             guard options.train != nil else { return .failure(CommandError("--train all prints nothing: name one output, or draw every part with --render")) }
         }
-        if (render != nil || readout || glyphs || layout != nil) && options.run != nil {
+        // `--video` refuses the window's options with a message of its own, below.
+        let opensNoWindow = render != nil || readout || glyphs || layout != nil
+        if opensNoWindow && options.run != nil {
             return .failure(CommandError("--run is for the window only"))
         }
-        if (render != nil || readout || glyphs || layout != nil) && options.settings {
+        if opensNoWindow && options.settings {
             return .failure(CommandError("--settings is for the window only"))
         }
-        if (render != nil || readout || glyphs || layout != nil) && !options.bar {
+        if opensNoWindow && !options.bar {
             return .failure(CommandError("--no-bar is for the window only"))
         }
-        if (render != nil || video != nil || readout || glyphs || layout != nil) && !options.savedSettings {
+        if (opensNoWindow || video != nil) && !options.savedSettings {
             return .failure(CommandError("--defaults is for the window only: the others never use saved settings"))
         }
         if render == nil && video == nil && arguments.contains("--size") {
