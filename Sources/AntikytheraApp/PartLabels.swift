@@ -107,6 +107,9 @@ final class PartLabels {
                     // What touches the face, which the label must stay clear of; and what stands
                     // in front of it on its own side, which would hide the label.
                     var touching: [PartLabelShape.Triangle] = [], hiding: [PartLabelShape.Triangle] = []
+                    // The same as boxes seen from the face, for a round plate's fit, which keeps
+                    // clear of loops.
+                    var touchingBoxes: [[SIMD2<Double>]] = [], hidingBoxes: [[SIMD2<Double>]] = []
                     // A part in the same place against the face in several snapshots is laid
                     // down once.
                     var seen: [(MeshHandle, simd_float4x4)] = []
@@ -123,18 +126,20 @@ final class PartLabels {
                                 && (back ? high < level && high > level - view : low > level && low < level + view)
                             guard touches || hides, !seen.contains(where: { $0.0 == other.item.mesh && $0.1 == toFace }) else { continue }
                             seen.append((other.item.mesh, toFace))
+                            // Its box seen from the face: enough to keep a label out from behind
+                            // it, and quick.
+                            let box = renderer.bounds(of: other.item.mesh)
+                            let quad = [SIMD2(box.min.x, box.min.y), SIMD2(box.max.x, box.min.y), SIMD2(box.max.x, box.max.y),
+                                        SIMD2(box.min.x, box.max.y)].map { p -> SIMD2<Double> in
+                                let w = toFace * SIMD4(p.x, p.y, 0, 1)
+                                return SIMD2(Double(w.x), Double(w.y))
+                            }
                             if hides {
-                                // Its box seen from the face, as two triangles: enough to keep a
-                                // label out from behind it, and quick.
-                                let box = renderer.bounds(of: other.item.mesh)
-                                let quad = [SIMD2(box.min.x, box.min.y), SIMD2(box.max.x, box.min.y), SIMD2(box.max.x, box.max.y),
-                                            SIMD2(box.min.x, box.max.y)].map { p -> SIMD2<Double> in
-                                    let w = toFace * SIMD4(p.x, p.y, 0, 1)
-                                    return SIMD2(Double(w.x), Double(w.y))
-                                }
                                 hiding += [(quad[0], quad[1], quad[2]), (quad[0], quad[2], quad[3])]
+                                hidingBoxes.append(quad)
                                 continue
                             }
+                            touchingBoxes.append(quad)
                             var moved = mesh(other.item.mesh)
                             moved.positions = moved.positions.map { p in
                                 let w = toFace * SIMD4(p, 1)
@@ -148,10 +153,19 @@ final class PartLabels {
                     // Where it can be seen, only with its whole text: a shortened label isn't
                     // worth moving out of sight to keep.
                     let texts = PartLabel.texts(for: entry.name)
-                    for (keepOut, texts) in [(touching + hiding, [texts[0]]), (touching, texts)] {
-                        if let label = PartLabelShape.fit(texts,
-                                                          heights: entry.isPlate ? PartLabelShape.plateHeights : PartLabelShape.bracketHeights,
-                                                          face: face, keepOut: keepOut, seenFromBack: back) {
+                    let heights = entry.isPlate ? PartLabelShape.plateHeights : PartLabelShape.bracketHeights
+                    // A round plate's rim and bore, from its face.
+                    let radii = face.flatMap { [$0.0, $0.1, $0.2] }.map { ($0 * $0).sum().squareRoot() }
+                    let rim = radii.max() ?? 0, bore = radii.min() ?? 0
+                    let tries = [(touching + hiding, touchingBoxes + hidingBoxes, [texts[0]]), (touching, touchingBoxes, texts)]
+                    // A round plate round its rim first; a straight label where the rim has no room
+                    // (the Sub-Plate's front, crossed by its bar).
+                    let ways = (entry.isRound ? tries.map { (true, $0) } : []) + tries.map { (false, $0) }
+                    for (round, (keepOut, boxes, texts)) in ways {
+                        let fitted = round
+                            ? GearLabelShape.fit(texts, within: rim, holes: boxes, clearOf: bore, seenFromBack: back, heights: heights)
+                            : PartLabelShape.fit(texts, heights: heights, face: face, keepOut: keepOut, seenFromBack: back)
+                        if let label = fitted {
                             result.append(Fitted(name: entry.name, mesh: handle, seenFromBack: back, label: label))
                             break
                         }

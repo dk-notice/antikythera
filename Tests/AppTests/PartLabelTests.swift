@@ -39,14 +39,15 @@ import Renderer
         }
     }
 
-    /// The large plates take the largest letters, so their names read without zooming close.
+    /// The large plates take large letters, 2 or 3 mm, so their names read without zooming close
+    /// (the Circular Plate's back has room for 2 mm round its rim).
     @Test func largePlatesCarryLargeLetters() throws {
         let renderer = try FrameRenderer()
         let scene = try MechanismScene(renderer: renderer)
         _ = scene.labelled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases)))
         for name in ["Back Plate", "Dial Plate", "Circular Plate"] {
             let labels = scene.partLabels.fitted.filter { $0.name == name }
-            #expect(!labels.isEmpty && labels.allSatisfy { $0.label.height == PartLabelShape.plateHeights[0] },
+            #expect(!labels.isEmpty && labels.allSatisfy { $0.label.height >= 2 },
                     "\(name): \(labels.map(\.label.height))")
         }
     }

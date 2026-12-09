@@ -15,14 +15,17 @@ public enum PartLabel {
         public let front: Bool
         public let back: Bool
         public let isPlate: Bool
+        /// A round plate, labelled round its rim like a gear rather than in a straight line
+        /// (owner, 2026-12-08).
+        public var isRound = false
     }
 
     public static let parts: [Entry] = [
         Entry(name: "Back Plate", front: true, back: false, isPlate: true),
         Entry(name: "Dial Plate", front: false, back: true, isPlate: true),
         Entry(name: "Parapegma Plate", front: false, back: true, isPlate: true),
-        Entry(name: "Circular Plate", front: true, back: true, isPlate: true),
-        Entry(name: "Sub-Plate", front: true, back: true, isPlate: true),
+        Entry(name: "Circular Plate", front: true, back: true, isPlate: true, isRound: true),
+        Entry(name: "Sub-Plate", front: true, back: true, isPlate: true, isRound: true),
         Entry(name: "Strap", front: true, back: true, isPlate: true),
         Entry(name: "D-plate", front: true, back: true, isPlate: true),
         Entry(name: "Venus bracket", front: true, back: true, isPlate: false),

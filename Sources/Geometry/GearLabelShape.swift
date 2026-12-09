@@ -16,7 +16,7 @@ public enum GearLabelShape {
     static let fontName = "DINCondensed-Bold"  // chosen (owner, 2026-12-08, step 20b)
     /// The capitals' heights tried, largest first, millimeters: one size where the rim allows, as
     /// a set of stamps would be, smaller only on thin rims.
-    static let heights = [1.0, 0.8, 0.6]  // chosen: not published (step 20b)
+    public static let heights = [1.0, 0.8, 0.6]  // chosen: not published (step 20b)
     /// The clear metal kept round a label: from the teeth's roots, a hole's edge, the center.
     static let margin = 0.25  // millimeters; chosen (step 20b)
     /// The inlay: this thick, its top standing this far proud of the face, the rest sunk into
@@ -45,8 +45,9 @@ public enum GearLabelShape {
     /// `holes` through it (`GearShape.outline`) and something `clearOf` this radius through its
     /// center; `seenFromBack` for the face towards −z, whose
     /// letters are mirrored so they read from behind. Nil if none of `texts` fits.
+    /// A round plate is fitted the same way, at the plates' `heights` (`PartLabelShape`).
     public static func fit(_ texts: [String], within radius: Double, holes: [[SIMD2<Double>]], clearOf center: Double,
-                           seenFromBack: Bool) -> Label? {
+                           seenFromBack: Bool, heights: [Double] = heights) -> Label? {
         // Fitted as read: the back face's holes mirrored first, the letters mirrored back after.
         func asRead(_ p: SIMD2<Double>) -> SIMD2<Double> { seenFromBack ? SIMD2(-p.x, p.y) : p }
         let holes = holes.map { $0.map(asRead) }
