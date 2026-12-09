@@ -34,7 +34,7 @@ enum Setting: String, CaseIterable {
 
 /// The panel down the window's right side (an inspector, step 8b): every reconstruction option,
 /// each labelled hypothetical or a correction where it is one, the 2021 model's first and the
-/// alternatives in a section closed by default, then the one train shown, the exploded view, the cutaway, the evidence view and the plates. Every control
+/// alternatives in a section closed by default, then the one train shown, the exploded view, the cutaway, the evidence view, the labels and the plates. Every control
 /// sends a `ControlCommand` through `Viewer.perform`, as the control channel does, so a setting
 /// checked through the channel is the one a click makes.
 struct SettingsPanel: View {
@@ -109,6 +109,13 @@ struct SettingsPanel: View {
                 Text("Evidence")
             } footer: {
                 note("Bronze survives in the fragments; blue is lost but reconstructed from the evidence; pale is hypothetical. Hiding the hypothetical parts leaves only what the evidence supports.")
+            }
+            Section {
+                Toggle("Gear labels", isOn: Binding(get: { viewer.labels }, set: { run(.labels($0)) }))
+            } header: {
+                Text("Labels")
+            } footer: {
+                note("Stamps each gear's name, teeth and source round its rim, a modern mark: its fragment if it survives, recon. if lost but needed by the surviving gears, hyp. if hypothetical. Zoom in to read them.")
             }
             Section {
                 ForEach(Plate.allCases, id: \.self) { plate in

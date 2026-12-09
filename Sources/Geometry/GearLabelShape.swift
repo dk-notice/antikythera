@@ -1,0 +1,130 @@
+import Foundation
+import Mechanism
+
+/// A gear's label (step 20b, docs/features/labels.md): its text (`GearLabel`) stamped round the
+/// rim like a modern maker's mark, a thin inlay on each face, read from that face's own side.
+/// In the gear's frame (`GearShape`), so it turns with the gear.
+///
+/// The letters run clockwise round the rim just inside the teeth's roots, their tops outward.
+/// Each face is fitted on its own: the longest of the gear's texts at the largest letter height
+/// that stays on metal (inside the roots, clear of every hole in the face, of what passes through
+/// the center and of anything standing on the face), tried at 12, 6, 3 and 9 o'clock; failing
+/// that a shorter text; failing every one, no label on that face.
+public enum GearLabelShape {
+    /// DIN, the typeface of engraved industrial plates: plain and clearly modern, unlike the
+    /// Helvetica of the Greek glyphs (`LetteringShape`); condensed, so more fits on a thin rim.
+    static let fontName = "DINCondensed-Bold"  // chosen (owner, 2026-12-08, step 20b)
+    /// The capitals' heights tried, largest first, millimeters: one size where the rim allows, as
+    /// a set of stamps would be, smaller only on thin rims.
+    static let heights = [1.0, 0.8, 0.6]  // chosen: not published (step 20b)
+    /// The clear metal kept round a label: from the teeth's roots, a hole's edge, the center.
+    static let margin = 0.25  // millimeters; chosen (step 20b)
+    /// The inlay: this thick, its top standing this far proud of the face, the rest sunk into
+    /// the gear, so it never stands into a part pressed against the face.
+    static let thickness = 0.05  // chosen (step 20b)
+    static let proud = 0.01      // chosen (step 20b)
+    /// A label sweeps at most this far round the gear, so it stays a line round the rim rather
+    /// than a ring of letters round a tiny gear.
+    static let maxSweep = Double.pi  // chosen (step 20b)
+    /// Where a label's middle is tried, degrees clockwise from 12 o'clock as read: the first that
+    /// fits is kept.
+    static let directions = [0.0, 180, 90, 270]
+
+    /// A round obstacle on the face: a pin standing on it, a post.
+    public struct KeepOut: Sendable {
+        public let center: SIMD2<Double>
+        public let radius: Double
+
+        public init(center: SIMD2<Double>, radius: Double) {
+            self.center = center
+            self.radius = radius
+        }
+    }
+
+    /// One face's label as fitted: its text, the capitals' height, and its letters' outlines in
+    /// the gear's frame.
+    public struct Label: Sendable {
+        public let text: String
+        public let height: Double
+        public let outlines: [Outline]
+    }
+
+    /// The label for one face of a gear whose metal reaches out to `radius` (its roots), with
+    /// `holes` through it (`GearShape.outline`), something `clearOf` this radius through its
+    /// center, and `keepOuts` standing on that face; `seenFromBack` for the face towards −z, whose
+    /// letters are mirrored so they read from behind. Nil if none of `texts` fits.
+    public static func fit(_ texts: [String], within radius: Double, holes: [[SIMD2<Double>]], clearOf center: Double,
+                           keepOuts: [KeepOut] = [], seenFromBack: Bool) -> Label? {
+        // Fitted as read: the back face's holes mirrored first, the letters mirrored back after.
+        func asRead(_ p: SIMD2<Double>) -> SIMD2<Double> { seenFromBack ? SIMD2(-p.x, p.y) : p }
+        let holes = holes.map { $0.map(asRead) }
+        let keepOuts = keepOuts.map { KeepOut(center: asRead($0.center), radius: $0.radius) }
+        for text in texts {
+            for height in heights {
+                let loops = LetteringShape.letterLoops(text, height: height, font: fontName)
+                // The letters' tops just inside the roots: by the highest point drawn, as round
+                // letters and digits rise a little above the capitals' height.
+                guard let top = loops.flatMap({ $0.map(\.y) }).max() else { continue }
+                // A hair inside, so rounding can't put the top just past the limit it was placed at.
+                let middle = radius - margin - top - 1e-9
+                guard middle > 0 else { continue }
+                let xs = loops.flatMap { $0.map(\.x) }
+                guard let left = xs.min(), let right = xs.max(), (right - left) / middle <= maxSweep else { continue }
+                for direction in directions {
+                    let line = Lettering(text: text, around: PlanePoint(x: 0, y: 0), radius: middle,
+                                         clockwiseFromTwelve: direction, height: height)
+                    let placed = loops.map { $0.map { LetteringShape.place($0, on: line) } }
+                    let points = placed.flatMap { $0.map { SIMD2($0.x, $0.y) } }
+                    guard points.allSatisfy({ fits($0, within: radius, holes: holes, clearOf: center, keepOuts: keepOuts) }) else { continue }
+                    let inGear = placed.map { $0.map { p in asRead(SIMD2(p.x, p.y)) }.map { PlanePoint(x: $0.x, y: $0.y) } }
+                    return Label(text: text, height: height, outlines: LetteringShape.outlines(from: inGear))
+                }
+            }
+        }
+        return nil
+    }
+
+    /// The labels' inlays on a gear's faces at ±`face` (its half thickness): the front face's
+    /// label on +z, the back's on −z, each a slab of its letters mostly sunk into the gear.
+    public static func mesh(_ labels: [(seenFromBack: Bool, label: Label)], face: Double) -> Mesh {
+        var mesh = Mesh()
+        for (seenFromBack, label) in labels {
+            let middle = face + proud - thickness / 2
+            let z = Float(seenFromBack ? -middle : middle)
+            for outline in label.outlines {
+                var letter = Extrusion.mesh(of: outline, thickness: thickness)
+                letter.positions = letter.positions.map { $0 + SIMD3(0, 0, z) }
+                mesh.append(letter)
+            }
+        }
+        return mesh
+    }
+
+    /// Whether a point of a letter is on metal with the margin round it.
+    static func fits(_ p: SIMD2<Double>, within radius: Double, holes: [[SIMD2<Double>]], clearOf center: Double,
+                     keepOuts: [KeepOut]) -> Bool {
+        let r = (p * p).sum().squareRoot()
+        guard r <= radius - margin, r >= center + margin else { return false }
+        for keepOut in keepOuts {
+            let d = p - keepOut.center
+            if (d * d).sum().squareRoot() < keepOut.radius + margin { return false }
+        }
+        for hole in holes {
+            if LetteringShape.contains(hole, p) || distance(from: p, to: hole) < margin { return false }
+        }
+        return true
+    }
+
+    /// The shortest distance from `p` to a closed loop's edges.
+    static func distance(from p: SIMD2<Double>, to loop: [SIMD2<Double>]) -> Double {
+        var best = Double.infinity
+        for (a, b) in zip(loop, loop.dropFirst() + [loop[0]]) {
+            let ab = b - a, ap = p - a
+            let length = (ab * ab).sum()
+            let t = length > 0 ? min(1, max(0, (ap * ab).sum() / length)) : 0
+            let d = ap - t * ab
+            best = min(best, (d * d).sum().squareRoot())
+        }
+        return best
+    }
+}

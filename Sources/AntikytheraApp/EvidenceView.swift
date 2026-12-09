@@ -15,14 +15,14 @@ struct EvidenceView: Equatable {
 
     static let off = EvidenceView()
 
-    /// The draw items for these parts: the hypothetical ones dropped if hidden, each tinted if on.
+    /// The draw items for these parts, each followed by its label if it has one: the
+    /// hypothetical ones dropped if hidden, each tinted if on, its label in the tint's dark shade.
     func items(_ parts: [ScenePart]) -> [DrawItem] {
-        parts.compactMap { part in
-            guard shows(part) else { return nil }
-            guard tint else { return part.item }
-            var item = part.item
-            item.material = Self.tinted(item.material, part.evidence)
-            return item
+        parts.flatMap { part -> [DrawItem] in
+            guard shows(part) else { return [] }
+            var part = part
+            if tint { part.item.material = Self.tinted(part.item.material, part.evidence) }
+            return [part.item] + (part.labelItem.map { [$0] } ?? [])
         }
     }
 

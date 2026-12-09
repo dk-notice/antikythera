@@ -55,17 +55,22 @@ final class MechanismScene {
     private let circularPlate: CircularPlate
     /// a1, the axle and the knob at b1's 3 o'clock (step 8c).
     private let crank: CrankParts
+    /// Every gear's label, built the first time labels are shown (step 20b).
+    let labels: GearLabels
     /// Kept for the meshes' boxes, which the exploded view measures depths from.
     private let renderer: FrameRenderer
 
     init(renderer: FrameRenderer) throws {
         self.renderer = renderer
+        var gearFaces: [GearLabels.Face] = []
         gears = try BackGearAngles.gears.map { label in
             guard let spec = GearSpec.back(label) else { preconditionFailure("MechanismScene: no spec for \(label)") }
             let spokes = label == "b1" ? SpokeLayout.b1 : SpokeLayout.back(for: spec)
             let center = BackLayout.center(of: label)
-            return (label, Part(mesh: try renderer.upload(GearShape.mesh(for: spec, spokes: spokes)),
-                                offset: SIMD3(Float(center.x), Float(center.y), Float(BackLayout.middle(of: label)))),
+            let mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: spokes))
+            gearFaces.append(GearLabels.Face(mesh: mesh, spec: spec, outline: GearShape.outline(for: spec, spokes: spokes, bore: nil),
+                                             clearOf: BackLayout.shaftRadius))
+            return (label, Part(mesh: mesh, offset: SIMD3(Float(center.x), Float(center.y), Float(BackLayout.middle(of: label)))),
                     spec.isHypothetical)
         }
         func depth(_ gear: String) -> Double {
@@ -73,10 +78,15 @@ final class MechanismScene {
         }
         moonGears = try LunarTable.gears.map { label in
             guard let spec = GearSpec.back(label) else { preconditionFailure("MechanismScene: no spec for \(label)") }
+            let outline = label == "k2"
+                ? GearShape.outline(for: spec, slot: LunarTable.slot, width: LunarTable.slotWidth)
+                : GearShape.outline(for: spec, spokes: SpokeLayout.back(for: spec), bore: nil)
             let shape = label == "k2"
                 ? GearShape.mesh(for: spec, slot: LunarTable.slot, width: LunarTable.slotWidth)
                 : GearShape.mesh(for: spec, spokes: SpokeLayout.back(for: spec))
-            return (label, try renderer.upload(shape), Float(depth(label)))
+            let mesh = try renderer.upload(shape)
+            gearFaces.append(GearLabels.Face(mesh: mesh, spec: spec, outline: outline, clearOf: BackLayout.shaftRadius))
+            return (label, mesh, Float(depth(label)))
         }
         // The pin runs from k1's middle back through k2's slot to k2's back face, so its bracket
         // can pass behind (step 8e). k1's axle runs forward from k1's middle to e3's, the table it
@@ -132,6 +142,7 @@ final class MechanismScene {
         let glyphMarks = Part(mesh: try renderer.upload(LetteringShape.mesh(EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark),
                                                                             depth: BackDialPointers.engravingDepth)),
                               offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
+        labels = GearLabels(renderer: renderer, faces: gearFaces + frontGears.gearFaces + frontDial.gearFaces + crank.gearFaces)
         plates = [.back: [(backPlate, .bronze, "Back Plate"),
                           (try scales(hypothetical: false), .engraving, "back dial scales"),
                           (try scales(hypothetical: true), .paleBronze, "Callippic Scale"),
@@ -141,19 +152,33 @@ final class MechanismScene {
 
     func scene(at moment: Moment, camera: Camera, plates shown: Set<Plate> = Plate.shownByDefault,
                options: ReconstructionOptions = .standard, evidence: EvidenceView = .off,
-               train: Trains.Output? = nil, exploded: ExplodedView = .assembled, cutaway: Cutaway = .closed) -> RenderScene {
+               train: Trains.Output? = nil, exploded: ExplodedView = .assembled, cutaway: Cutaway = .closed,
+               labels: Bool = false) -> RenderScene {
         RenderScene(camera: camera, items: evidence.items(shownParts(at: moment, plates: shown, options: options,
-                                                                     evidence: evidence, train: train, exploded: exploded)),
+                                                                     evidence: evidence, train: train, exploded: exploded,
+                                                                     labels: labels)),
                     cut: cutaway.cut)
     }
 
     /// The parts drawn: one train's or all, less those the evidence view hides, pulled apart by
-    /// the exploded view (step 19a) from the parts left, so a train explodes on its own layers.
+    /// the exploded view (step 19a) from the parts left, so a train explodes on its own layers;
+    /// with `labels`, each gear carrying its label (step 20b).
     func shownParts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
                     options: ReconstructionOptions = .standard, evidence: EvidenceView = .off,
-                    train: Trains.Output? = nil, exploded: ExplodedView) -> [ScenePart] {
-        exploded.parts(parts(at: moment, plates: shown, options: options, train: train).filter(evidence.shows),
-                       bounds: renderer.bounds)
+                    train: Trains.Output? = nil, exploded: ExplodedView, labels: Bool = false) -> [ScenePart] {
+        var parts = parts(at: moment, plates: shown, options: options, train: train).filter(evidence.shows)
+        if labels { parts = labelled(parts) }
+        return exploded.parts(parts, bounds: renderer.bounds)
+    }
+
+    /// The parts with each gear's label on it. A label that can't be uploaded is left off, as a
+    /// part's mesh can't fail once the scene is built.
+    func labelled(_ parts: [ScenePart]) -> [ScenePart] {
+        parts.map { part in
+            var part = part
+            part.label = (try? labels.mesh(for: part.item.mesh)) ?? nil
+            return part
+        }
     }
 
     /// Every part drawn at `moment`, or only one output's train with the shafts and tubes it turns

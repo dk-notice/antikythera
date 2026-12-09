@@ -37,7 +37,7 @@ import Renderer
         let store = Store()
         let viewer = try Self.viewer(saving: store)
         for command: ControlCommand in [
-            .plates([.back, .circular]), .evidence(true), .hypothetical(false),
+            .plates([.back, .circular]), .evidence(true), .hypothetical(false), .labels(true),
             .pointerReset(manual: true), .leapStep(manual: true),
             .moonPhase(.carmanDiCocco(sunDistanceInMoonDistances: Fraction(12))), .calendarRing(.lunar354),
             .planetCalibration(.exact), .dragonHand(false), .anchor(CalendarDate(year: 2000, month: 1, day: 1)!),
@@ -47,6 +47,7 @@ import Renderer
         let next = try Self.launch(["--date", "-204-05-12"], store)
         #expect(next.plates == viewer.plates)
         #expect(next.evidence == viewer.evidence)
+        #expect(next.labels == viewer.labels && next.labels)
         // Manual counts as set right at the launch's moment: here the moment the viewer was at.
         #expect(next.reconstruction(at: Epoch.moment) == viewer.options)
         #expect(viewer.options != .standard)

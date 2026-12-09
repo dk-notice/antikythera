@@ -58,6 +58,9 @@ import Mechanism
 /// and `--video`): whether every part is tinted by its evidence, and whether hypothetical parts are
 /// drawn (`EvidenceView`); off and shown by default.
 ///
+/// `--labels on|off` (the window, `--render` and `--video`) stamps each gear's name, teeth and
+/// source round its rim (`GearLabels`, step 20b); off by default.
+///
 /// `--train <output>|all` (`--render`, `--video` and `--layout`) draws only that output's train (`Trains`):
 /// sun, date, moon, nodes, mercury, venus, mars, jupiter, saturn, metonic, saros, exeligmos, games
 /// or callippic; all, the default, draws every part. With `--layout` it draws the train flat
@@ -102,6 +105,8 @@ struct LaunchOptions: Equatable {
     /// `--evidence on` tints parts by their evidence, `--hypothetical hidden` leaves hypothetical
     /// ones out; both off by default.
     var evidence = EvidenceView.off
+    /// `--labels on`: each gear drawn with its label (step 20b); off by default.
+    var labels = false
     /// `--train <output>`: only that train drawn; nil, every part.
     var train: Trains.Output?
     /// `--explode <amount>` with `--render`: how far apart the parts are drawn (`ExplodedView`).
@@ -135,9 +140,9 @@ struct LaunchOptions: Equatable {
     var savedSettings = true
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display|none] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display|none] [--train <output>|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <width>x<height>]
-               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display|none] [<evidence>] [--labels on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display|none] [--train <output>|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <width>x<height>]
+               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
@@ -306,6 +311,11 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--hypothetical needs shown or hidden"))
                 }
                 options.evidence.hidesHypothetical = !shown
+            case "--labels":
+                guard let text = rest.popFirst(), let shown = onOff(text) else {
+                    return .failure(CommandError("--labels needs on or off"))
+                }
+                options.labels = shown
             case "--train":
                 guard let text = rest.popFirst(), text == "all" || Trains.Output(rawValue: text) != nil else {
                     return .failure(CommandError("--train needs all or one of \(Trains.Output.allCases.map(\.rawValue).joined(separator: ", "))"))
@@ -450,7 +460,7 @@ struct LaunchOptions: Equatable {
         if (readout || glyphs || layout != nil) && arguments.contains("--plates") {
             return .failure(CommandError("--plates is for the window, --render and --video"))
         }
-        if readout || glyphs || layout != nil, let option = ["--evidence", "--hypothetical"].first(where: arguments.contains) {
+        if readout || glyphs || layout != nil, let option = ["--evidence", "--hypothetical", "--labels"].first(where: arguments.contains) {
             return .failure(CommandError("\(option) is for the window, --render and --video"))
         }
         if (glyphs || layout != nil) && arguments.contains("--pointer-reset") {

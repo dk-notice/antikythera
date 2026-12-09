@@ -8,6 +8,14 @@ struct ScenePart {
     var item: DrawItem
     let name: String
     let evidence: Evidence
+    /// A gear's label (step 20b), drawn where the gear is: in the same place, turned, exploded and
+    /// left out with it.
+    var label: MeshHandle?
+
+    /// The label as drawn: the gear's place, a darker shade of its material (`GearLabels`).
+    var labelItem: DrawItem? {
+        label.map { DrawItem(mesh: $0, transform: item.transform, material: GearLabels.material(on: item.material)) }
+    }
 
     /// A name missing from `Connections` is drawn as hypothetical, the most cautious class, and
     /// fails `ConnectionAuditTests`.

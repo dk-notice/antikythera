@@ -15,8 +15,10 @@ import simd
         let scene = try MechanismScene(renderer: renderer)
         var names: [MeshHandle: String] = [:]
         for options in ExplodedViewTests.optionSets {
-            for part in scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options) {
+            // With the labels, so theirs are built and checked too (step 20b).
+            for part in scene.labelled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options)) {
                 names[part.item.mesh] = part.name
+                if let label = part.label { names[label] = "\(part.name)'s label" }
             }
         }
         var open: [String] = []
