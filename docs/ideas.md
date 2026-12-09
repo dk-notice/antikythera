@@ -61,6 +61,11 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   (McGuire & Bavoil 2013) to avoid ordering flicker, and the coverage the renderer keeps in alpha
   for smooth edges must be kept apart from the parts' own see-through amount. The ray tracer
   (step 29) needs its own.
+- **Screen callouts** (step 20b): each part's name in screen-sized text beside it, joined to it by
+  a leader line, as in a technical drawing: readable at any zoom, unlike the stamped gear labels
+  ([labels.md](features/labels.md)), whose letters are 0.6 to 1 mm. With about 70 gears they would
+  crowd the view, so best for one train, or the parts near the pointer. The renderer has no 2D
+  overlay yet; text drawn over the frame as the date caption is (`DateCaption`) is one way.
 - **Ray tracing** (**Planned: step 29**)**,** as in Lepine: bronze reflecting bronze, the stones' sparkle.
 - **The evidence view for inscriptions and markings** (**Planned: step 27**; owner, 2026-12-06:
   wanted): the parts' evidence view (step 11, [evidence-view.md](features/evidence-view.md))
