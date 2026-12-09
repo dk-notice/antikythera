@@ -55,6 +55,13 @@ enum Plate: String, CaseIterable, Comparable {
         return Set(plates.compactMap { $0 })
     }
 
+    /// The names `set(from:)` takes, for a refusal's message: from the cases, so a new plate is
+    /// never left out of it (step 24).
+    static var names: String {
+        let all = allCases.map(\.rawValue)
+        return all.dropLast().joined(separator: ", ") + " and " + all.last! + ", or none"
+    }
+
     /// The set written as `set(from:)` reads it.
     static func text(_ plates: Set<Plate>) -> String {
         plates.isEmpty ? "none" : plates.sorted().map(\.rawValue).joined(separator: ",")

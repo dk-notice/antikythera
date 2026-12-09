@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-09 (the case's bottom wall fixed; step 24 next)
+Updated: 2026-12-09 (step 24 done: batch 4's checks, v0.4)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,16 +21,14 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 3 (v0.3), "How it fits together" (steps 15–21), done with step 21's batch-end checks:
-  an outside fresh-eyes review (11 points: 6 fixed, 3 decided by the owner, 2 parked), the docs
-  read against the code (30 points corrected), and the `/tmp` socket bug fixed; tagged `v0.3`
-  and published as a GitHub release. What exists: the plan's table of finished steps and the
-  feature pages ([docs/features/README.md](docs/features/README.md)).
-- Batch 4 (v0.4), "Frame and case", under way; its outline was re-read with the owner
-  (2026-12-08). Step 21b (planets against the sky), step 22 (the frame:
-  [frame.md](docs/features/frame.md)), a cleanup of all of `Sources/`, and steps 23a and 23b (the
-  case and its covers: [case.md](docs/features/case.md)) done.
-- Next: step 24, batch-end checks and v0.4 (`docs/plan.md`, `docs/howto.md` "Batch-end checks").
+- Batch 4 (v0.4), "Frame and case" (steps 21b–24), done with step 24's batch-end checks (their
+  findings: `docs/plan.md`, "Batch-end checks"); `v0.4` tagged after the merge, its release a draft until the owner publishes it. What exists: the
+  plan's table of finished steps and the feature pages
+  ([docs/features/README.md](docs/features/README.md)).
+- Open from the checks, in `docs/bugs.md`: how the case comes apart in the exploded view (a
+  choice for the owner), the evidence view's catches, and a test of turning parts against the
+  walls.
+- Next: pick batch 5 (v1.0, "Inscriptions") with the owner (`docs/plan.md`, "Later batches").
 
 ## Decisions that steer future work
 

@@ -298,7 +298,7 @@ struct LaunchOptions: Equatable {
                 options.view = view
             case "--plates":
                 guard let text = rest.popFirst(), let plates = Plate.set(from: text) else {
-                    return .failure(CommandError("--plates needs a list of front, back, circular, display, main, case, front-cover and back-cover, or none"))
+                    return .failure(CommandError("--plates needs a list of \(Plate.names)"))
                 }
                 options.plates = plates
             case "--evidence":

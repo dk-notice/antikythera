@@ -181,7 +181,7 @@ enum ControlCommand: Equatable {
                                                 distance: numbers[2], target: target)))
         case "plates":
             guard let plates = Plate.set(from: argument) else {
-                return .failure(CommandError("plates needs a list of front, back, circular, display, main, case, front-cover and back-cover, or none"))
+                return .failure(CommandError("plates needs a list of \(Plate.names)"))
             }
             return .success(.plates(plates))
         case "evidence":
