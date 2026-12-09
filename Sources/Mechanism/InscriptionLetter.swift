@@ -22,6 +22,7 @@ public struct InscriptionLetter: Sendable, Equatable {
         var result: [InscriptionLetter] = []
         for scalar in line.unicodeScalars {
             if scalar == "\u{304}" {
+                precondition(!result.isEmpty, "inscription line \"\(line)\" starts with a bar, over no letter")
                 let last = result.removeLast()
                 result.append(InscriptionLetter(character: last.character, barred: true, place: last.place))
             } else {

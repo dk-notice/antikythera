@@ -58,5 +58,11 @@ import simd
         #expect(frontmost <= Case.frontCoverSpan.lowerBound - Self.clearance, "the front's tallest part at \(frontmost)")
         let gap = backmost - Case.backCoverSpan.upperBound
         #expect(gap >= Self.clearance - 1e-4 && gap <= Self.heldOff, "the Back Cover \(gap) mm from the deepest back part")
+        // The Back Cover Inscription's letters stand 0.05 mm proud of the cover's inside face,
+        // towards the pointers (step 25c), so they are 0.05 mm nearer than the face.
+        let letters = try #require(scene.parts(at: Epoch.moment, plates: [.backCover], options: .standard)
+            .first { $0.name == "Back Cover Inscription" })
+        let lettersGap = backmost - Self.box(letters, renderer).max.z
+        #expect(lettersGap >= Self.clearance - 0.05 - 1e-4, "the Back Cover Inscription \(lettersGap) mm from the deepest back part")
     }
 }
