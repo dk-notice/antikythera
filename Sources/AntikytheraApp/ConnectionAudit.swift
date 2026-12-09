@@ -16,7 +16,7 @@ enum ConnectionAudit {
             Swift.print(text(options: options, drawn: drawn(by: scene, options: options)))
             return 0
         } catch {
-            FileHandle.standardError.write(Data("Antikythera: \(error)\n".utf8))
+            AntikytheraMain.report(error)
             return 1
         }
     }
