@@ -75,7 +75,8 @@ second movie while one is being written.
   start date and the last exactly the end date, over any range. Nothing is added up frame by
   frame. The frame count is the seconds times the frame rate, rounded.
 - **Orbit** (`Movie.camera(ofFrame:)`): the camera turns about the vertical by
-  *orbit* × *i* ÷ *n* turns, so a whole number of turns loops without repeating a frame.
+  *orbit* × *i* ÷ *n* turns, so a whole number of turns loops without repeating a frame. It turns
+  about the point the camera looks at: b1's center, or where the window was panned to.
 - **Drawing and encoding** (`Movie.write`, `MovieWriter`): each frame is drawn offscreen exactly
   as `--render` draws it, the caption added (`DateCaption`), and handed straight to AVFoundation's
   encoder through macOS 27's pixel-buffer receiver, or written as a PNG. The loop runs on the main

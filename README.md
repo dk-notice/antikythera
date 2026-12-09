@@ -68,7 +68,7 @@ The bar along the window's bottom picks the face (Front, Back) or the Side, wher
 out; steps the date a day, a month or a year either way; takes a typed date (`205 BC May 12
 13:21` or `-204-05-12T13:21`); jumps to Now or to the epoch (205 BC May 12, where the dials start); turns the crank (drag round its knob: a turn is 78.6
 days); and runs the mechanism on, forwards or backwards, from an hour to a year a second. Keys:
-←/→ a day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, scroll or pinch to zoom.
+←/→ a day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, shift-drag or right-drag to pan, scroll or pinch to zoom.
 
 - **Settings:** the bar's Settings button, or View → Show Settings (⌃⌘I), opens a panel with
   every reconstruction option (the leap step, the spiral pointers' reset and the Dragon Hand, the

@@ -3,7 +3,8 @@
 ## What it does
 
 The app shows the mechanism in a window, lit by a photographed studio, at a chosen moment, with
-the date and b1's angle in the bottom left corner. Drag to orbit, scroll or pinch to zoom. A
+the date and b1's angle in the bottom left corner. Drag to orbit, shift-drag or right-drag to pan,
+scroll or pinch to zoom. A
 control bar along the bottom picks the face or the Side, moves the date, turns the crank
 ([crank.md](crank.md)) and runs the mechanism on by itself, and its Settings
 button opens a panel down the window's right side with every reconstruction option, the evidence
@@ -200,6 +201,7 @@ scripts/control.sh stop                      # stop where the run has got to
 scripts/control.sh crank 1                   # turn the crank: one turn is 78.6 days ([crank.md](crank.md))
 scripts/control.sh view back                 # look at a face: front or back; side looks at the crank
 scripts/control.sh camera 30 20 400          # orbit and zoom: yaw°, pitch°, distance in mm
+scripts/control.sh camera 0 20 200 0 -100 0  # the same, panned: the point looked at, in mm from b1's center
 scripts/control.sh plates back               # which plates to draw: a list of front, back, circular, display, or none
 scripts/control.sh evidence on               # tint every part by its evidence class: on or off
 scripts/control.sh hypothetical hidden       # the hypothetical parts: shown or hidden
@@ -241,8 +243,15 @@ started and stays there; it doesn't follow the clock.
 
 The views `front` and `back` look at a face, and `side` at the right side (yaw 90), from 20° below, 400 mm from b1's center (enough for the whole back gearing), with a 30°
 field of view; dragging turns the view about the vertical and tilts it up to straight above or
-below; zooming goes from 40 to 1200 mm. In `camera`, yaw 0 is the front and 180 the back;
-positive pitch puts the camera below b1, looking up.
+below; zooming goes from 40 to 1200 mm. Shift-dragging or right-dragging pans: the mechanism
+follows the pointer, the point under it staying under it at any zoom, and the view then turns and
+zooms about the point panned to. Panning stops 200 mm from b1's center (`OrbitCamera.panLimit`),
+so some of the mechanism is always in view. The Front, Back and Side buttons (`view`) look at b1's
+center again. In `camera`, yaw 0 is the front and 180 the back; positive pitch puts the camera
+below b1, looking up; the three numbers after the distance are the point looked at, in mm from
+b1's center (+X right seen from the front, +Y up, +Z towards the front), and the reply adds
+`at <x> <y> <z>` once panned. A movie made from the window starts from its camera, panned too,
+and orbits about the point panned to.
 
 ## How it works
 
@@ -305,7 +314,7 @@ positive pitch puts the camera below b1, looking up.
   replies with the same text.
 
 - `ControlChannelTests`: over a real socket, `date`, `readout`, `view`, `camera` (held in
-  range), `capture` (a PNG of the window's size), `plates`, `pointer-reset`, `reset`,
+  range; panned, the point in the reply, and `view` looking at b1's center again), `capture` (a PNG of the window's size), `plates`, `pointer-reset`, `reset`,
   `leap-step`, `step-ring`, `moon-phase` and `calendar-ring`; bad commands answered `error:` with nothing
   changed; a client that hangs up before its reply leaves the channel working; a second channel
   at a taken path is refused.
@@ -319,6 +328,14 @@ positive pitch puts the camera below b1, looking up.
   end of AD 999,999 the readout and the whole scene are computed with the default settings, with
   every setting off its default, and re-anchored there; `date`, `step` and `crank` past the
   latest are refused and a run forwards stops there.
+- `OrbitCameraTests`: a pan moves the point that was in the middle of the picture exactly as far
+  as the pointer, from the front, the back and two odd angles at the nearest and farthest zooms;
+  the target stops at `panLimit`, set directly too; orbiting and zooming keep the panned target;
+  the named views are centered. `MovieTests/orbitTurnsTheCameraEvenlyRoundTheMechanism`: a movie
+  orbits about the panned point.
+- The live window, panned over the control channel to the lower back dial and captured, then
+  orbited about it: the picture moved onto that dial and turned round it; a pan past the limit
+  replied with the target at 200 mm (one-off, pan step).
 - `DateEntryTests` (both typed forms, the historians' form shown and read back, mistakes
   refused), `RunningTests` (speeds read exactly; 2.5 s at a year a second backwards lands exactly
   2.5 × 365¼ days back; odd speeds stay on the millisecond grid),
@@ -383,7 +400,7 @@ positive pitch puts the camera below b1, looking up.
 
 - Clicking the Settings panel's controls other than the Alternative reconstructions row, Restore Defaults
   among them, and how it looks and reads: by hand.
-- How dragging, scrolling and pinching feel (the crank knob too), the date label's look ("Reset needed" and
+- How dragging, shift-dragging, right-dragging, scrolling and pinching feel (the crank knob too), the date label's look ("Reset needed" and
   "Calendar ring off" included), View → Plates, View → Reset Spiral Pointers and View → Step
   Calendar Ring: by hand.
 - Whether the bronze and the studio light look right to the eye: by hand.
@@ -443,6 +460,11 @@ positive pitch puts the camera below b1, looking up.
 - The keys come through a window-wide key monitor, not the 3D view's own key handling, so they
   work after a click on a bar button; the 3D view takes keyboard focus at launch and on a click,
   or the date field would hold it and stop following the moment (step 8a).
+- Panning as in Lepine: shift-drag or right-drag, chosen when the button goes down so pressing
+  Shift mid-drag doesn't switch; the view turns about the panned point, and the named views
+  recenter it, as the only way back. The limit, 200 mm from b1's center, reaches the back plate's
+  far corners (about 190 mm) but can't lose the mechanism off screen (chosen; owner asked,
+  2026-12-08).
 - The named views look from 20° below rather than straight on: straight on, the flat bronze faces
   reflect one patch of the studio and read as a flat disc (step 1).
 - The control channel ignores SIGPIPE for the whole process: setting `SO_NOSIGPIPE` on each
