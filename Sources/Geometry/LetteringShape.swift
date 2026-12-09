@@ -9,7 +9,7 @@ import Mechanism
 /// (`EngravingShape`). A barred line gets a bar over it, as an engraved strip.
 public enum LetteringShape {
     /// Helvetica has the Greek capitals, and a plain, even stroke like an inscription's.
-    static let fontName = "Helvetica"
+    public static let fontName = "Helvetica"
     /// The bar over a barred line: its stroke and the height of its middle, as fractions of the
     /// capitals' height, so it sits just clear of their tops (at 0.5).
     static let barWidth = 0.12   // chosen: not published (step 5c)
@@ -30,9 +30,9 @@ public enum LetteringShape {
         return mesh
     }
 
-    /// The line's letters as filled outlines on the plate.
-    public static func outlines(of line: Lettering) -> [Outline] {
-        let loops = letterLoops(line.text, height: line.height).map { $0.map { place($0, on: line) } }
+    /// The line's letters as filled outlines on the plate, in `font` (a PostScript name).
+    public static func outlines(of line: Lettering, font: String = fontName) -> [Outline] {
+        let loops = letterLoops(line.text, height: line.height, font: font).map { $0.map { place($0, on: line) } }
         return outlines(from: loops)
     }
 
@@ -46,7 +46,7 @@ public enum LetteringShape {
 
     /// The letters' outlines in the text's own frame, millimeters: x along the line, y up, the
     /// origin halfway along and halfway up the capitals. Each loop is a closed run of points.
-    static func letterLoops(_ text: String, height: Double) -> [[SIMD2<Double>]] {
+    static func letterLoops(_ text: String, height: Double, font fontName: String = fontName) -> [[SIMD2<Double>]] {
         let unit = CTFontCreateWithName(fontName as CFString, 1, nil)
         let font = CTFontCreateWithName(fontName as CFString, height / CTFontGetCapHeight(unit), nil)
         let attributed = NSAttributedString(string: text, attributes: [.init(kCTFontAttributeName as String): font])

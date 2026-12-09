@@ -132,6 +132,15 @@ import Mechanism
         #expect(try #require(parse("--evidence off --hypothetical shown")).evidence == .off)
     }
 
+    /// Gear labels are off unless asked for, for the window, `--render` and `--video` alike.
+    @Test func labelsAreOffUnlessAskedFor() throws {
+        #expect(try #require(parse("--render a.png")).labels == false)
+        #expect(try #require(parse("--render a.png --labels on")).labels)
+        #expect(try #require(parse("--labels on")).labels)
+        #expect(try #require(parse("--video a.mp4 --from -204-05-12 --to -204-06-12 --labels on")).labels)
+        #expect(try #require(parse("--labels off")).labels == false)
+    }
+
     @Test func refusesWhatItCantDo() {
         for line in ["--render", "--render a.png --readout", "--readout --control", "--date 2026-02-30",
                      "--view top", "--render a.png --size 0x10", "--render a.png --size 640", "--frobnicate",
@@ -141,7 +150,9 @@ import Mechanism
                      "--plates side", "--plates", "--plates front,side", "--plates front,", "--readout --plates back",
                      "--layout a.svg --plates back", "--glyphs --readout", "--glyphs --view back",
                      "--glyphs --plates back", "--evidence", "--evidence maybe", "--hypothetical off",
-                     "--readout --evidence on", "--glyphs --hypothetical hidden", "--layout a.svg --evidence on"] {
+                     "--readout --evidence on", "--glyphs --hypothetical hidden", "--layout a.svg --evidence on",
+                     "--labels", "--labels maybe", "--readout --labels on", "--layout a.svg --labels on",
+                     "--connections --labels on", "--train moon --labels on"] {
             #expect(parse(line) == nil, "\(line)")
         }
     }

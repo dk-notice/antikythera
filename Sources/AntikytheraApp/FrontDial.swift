@@ -170,6 +170,8 @@ struct FrontDial {
     /// b0 on the mean Sun's tube and q1 in the Moon pointer, with the 2021 phase gearing only; the
     /// phase sphere's axle along the pointer, always.
     private let b0: Part, q1: MeshHandle, phaseAxle: MeshHandle
+    /// b0's faces and q1's back, for their labels (step 20b).
+    let gearFaces: [GearLabels.Face]
     private let halfSphere: MeshHandle
 
     init(renderer: FrameRenderer) throws {
@@ -265,6 +267,12 @@ struct FrontDial {
         b0 = Part(mesh: try renderer.upload(GearShape.mesh(for: b0Spec, spokes: nil, bore: Self.b0Bore)), z: Self.b0Middle, material: .paleBronze,
                   name: "b0")
         q1 = try renderer.upload(CrownGearShape.mesh(for: FrontGearing.q1, faceWidth: FrontDialLayout.q1FaceWidth))
+        // q1's teeth stand on its front: only its back, where its axle leaves, can carry a label.
+        var q1Face = GearLabels.Face(mesh: q1, spec: FrontGearing.q1, radius: FrontGearing.q1.tipRadius, clearOf: FrontDialLayout.phaseAxleRadius)
+        q1Face.faces = [true]
+        gearFaces = [GearLabels.Face(mesh: b0.mesh, spec: b0Spec, outline: GearShape.outline(for: b0Spec, spokes: nil, bore: Self.b0Bore),
+                                     clearOf: 0),
+                     q1Face]
         let axle = FrontDialLayout.phaseAxleSpan
         phaseAxle = try renderer.upload(ShaftShape.mesh(radius: FrontDialLayout.phaseAxleRadius, length: axle.upperBound - axle.lowerBound))
     }

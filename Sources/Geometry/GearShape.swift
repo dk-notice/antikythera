@@ -19,9 +19,14 @@ public enum GearShape {
         let pockets = spokes == nil ? [] : gear.flats.filter { $0.height < 0 }.map {
             Extrusion.Pocket(loop: flatOutline($0, gear), depth: -$0.height)
         }
+        return Extrusion.mesh(of: outline(for: gear, spokes: spokes, bore: bore), thickness: gear.thickness, pockets: pockets)
+    }
+
+    /// The face `mesh(for:spokes:bore:)` extrudes, which a label is fitted to (`GearLabelShape`).
+    public static func outline(for gear: GearSpec, spokes: SpokeLayout?, bore: Double?) -> Outline {
         var shape = outline(for: gear, spokes: spokes)
         if let bore { shape.holes.append(Array(Outline.circle(radius: bore, maxStep: maxArcStep).reversed())) }
-        return Extrusion.mesh(of: shape, thickness: gear.thickness, pockets: pockets)
+        return shape
     }
 
     /// A spoke flat's rectangle on the gear unturned, clockwise (as a hole runs).
@@ -40,12 +45,17 @@ public enum GearShape {
     /// `width` wide: k2, whose slot takes the pin on k1 (step 4b), and the superior planets' slot
     /// gears (step 7e). A `bore` cuts a round hole at the center for a hub the gear turns on.
     public static func mesh(for gear: GearSpec, slot: ClosedRange<Double>, width: Double, bore: Double? = nil) -> Mesh {
+        Extrusion.mesh(of: outline(for: gear, slot: slot, width: width, bore: bore), thickness: gear.thickness)
+    }
+
+    /// The face `mesh(for:slot:width:bore:)` extrudes.
+    public static func outline(for gear: GearSpec, slot: ClosedRange<Double>, width: Double, bore: Double? = nil) -> Outline {
         let half = width / 2
         // Clockwise, as a hole runs.
         let hole: [SIMD2<Double>] = [SIMD2(-half, slot.lowerBound), SIMD2(-half, slot.upperBound),
                                      SIMD2(half, slot.upperBound), SIMD2(half, slot.lowerBound)]
         let center = bore.map { [Array(Outline.circle(radius: $0, maxStep: maxArcStep).reversed())] } ?? []
-        return Extrusion.mesh(of: Outline(outer: teeth(gear), holes: [hole] + center), thickness: gear.thickness)
+        return Outline(outer: teeth(gear), holes: [hole] + center)
     }
 
     /// Unturned, tooth 0's tip points along +y (12 o'clock seen from the front); spokes and

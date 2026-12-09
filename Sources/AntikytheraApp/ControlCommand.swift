@@ -29,6 +29,7 @@ import Mechanism
 ///                          hypothetical (`EvidenceView`)
 ///     hypothetical shown|hidden   draw or leave out every hypothetical part (the evidence-only
 ///                          preset)
+///     labels on|off        stamp each gear's name, teeth and source round its rim (`GearLabels`)
 ///     train <output>|all   draw only one output's train, from the crank to its pointer or ring
 ///                          (`Trains`): sun, date, moon, nodes, mercury, venus, mars, jupiter,
 ///                          saturn, metonic, saros, exeligmos, games, callippic; all draws every part
@@ -91,6 +92,8 @@ enum ControlCommand: Equatable {
     case evidence(Bool)
     /// True: shown.
     case hypothetical(Bool)
+    /// True: each gear labelled.
+    case labels(Bool)
     /// Nil: every part.
     case train(Trains.Output?)
     case explode(ExplodedView)
@@ -124,7 +127,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, train <output>|all, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, labels on|off, train <output>|all, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -191,6 +194,11 @@ enum ControlCommand: Equatable {
                 return .failure(CommandError("hypothetical needs shown or hidden"))
             }
             return .success(.hypothetical(shown))
+        case "labels":
+            guard let shown = LaunchOptions.onOff(argument) else {
+                return .failure(CommandError("labels needs on or off"))
+            }
+            return .success(.labels(shown))
         case "explode":
             guard let ramp = Ramp(argument), ramp.from == ramp.to else {
                 return .failure(CommandError("explode needs an amount from 0 (assembled) to 1 (fully apart): e.g. explode 0.5"))

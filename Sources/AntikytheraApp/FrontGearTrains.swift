@@ -28,6 +28,8 @@ struct FrontGearTrains {
     }
 
     private let gears: [(label: String, part: Part, group: FrontGearing.Group)]
+    /// The gears' faces, for their labels (step 20b).
+    let gearFaces: [GearLabels.Face]
     private let arbors: [(arbor: FrontGearLayout.Arbor, part: Part)]
     private let disks: [Planet.Name: Part]
     private let pins: [Planet.Name: Part]
@@ -49,25 +51,36 @@ struct FrontGearTrains {
         // disc, so the pin near its rim stands on metal (step 7e).
         let slotGears = Dictionary(uniqueKeysWithValues: FrontGearing.superiorPlanets.map { (FrontGearing.superiorTrain($0).slotGear, $0) })
         let pinGears = Dictionary(uniqueKeysWithValues: FrontGearing.superiorPlanets.map { (FrontGearing.superiorTrain($0).pinGear, $0) })
+        var gearFaces: [GearLabels.Face] = []
         gears = try FrontGearing.gears.filter { $0.group != .meanSun }.map { gear in
             let spec = gear.spec
-            let shape = if let planet = slotGears[spec.label] {
+            let mesh: MeshHandle, outline: Outline
+            if let planet = slotGears[spec.label] {
                 // A slot gear on its stud's hub (Saturn's) has a bore for the hub.
-                GearShape.mesh(for: spec, slot: CircularPlateLayout.slot(planet), width: CircularPlateLayout.slotWidth,
-                               bore: CircularPlateLayout.pinGearIsOnHub(planet) ? nil : CircularPlateLayout.studHubRadius(planet))
+                let bore = CircularPlateLayout.pinGearIsOnHub(planet) ? nil : CircularPlateLayout.studHubRadius(planet)
+                mesh = try renderer.upload(GearShape.mesh(for: spec, slot: CircularPlateLayout.slot(planet),
+                                                          width: CircularPlateLayout.slotWidth, bore: bore))
+                outline = GearShape.outline(for: spec, slot: CircularPlateLayout.slot(planet), width: CircularPlateLayout.slotWidth, bore: bore)
             } else {
-                GearShape.mesh(for: spec, spokes: pinGears[spec.label].map { planet in
+                let spokes = pinGears[spec.label].map { planet in
                     // A pin gear on its stud's hub (Mars's, Jupiter's) has a bore for the hub.
                     CircularPlateLayout.pinGearIsOnHub(planet)
                         ? SpokeLayout(rimInnerRadius: CircularPlateLayout.studHubRadius(planet), spokeWidth: 0, hubRadius: 0,
                                       bearingDiameter: 0, count: 0)
                         : nil
-                } ?? SpokeLayout.back(for: spec))
+                } ?? SpokeLayout.back(for: spec)
+                mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: spokes))
+                outline = GearShape.outline(for: spec, spokes: spokes, bore: nil)
             }
-            let mesh = try renderer.upload(shape)
+            var face = GearLabels.Face(mesh: mesh, spec: spec, outline: outline, clearOf: FrontGearLayout.arborRadius)
+            // The fixed 56's front lies against the Sub-Plate it is riveted to
+            // (`CircularPlateLayout.subPlateSpan` begins at its layer's top): only its back shows.
+            if spec.label == "fixed gear 56" { face.faces = [true] }
+            gearFaces.append(face)
             return (spec.label, Part(mesh: mesh, z: FrontGearLayout.middle(ofGear: spec.label),
                                      material: spec.isHypothetical ? .paleBronze : .bronze, name: spec.label), gear.group)
         }
+        self.gearFaces = gearFaces
         arbors = try FrontGearLayout.arbors.map { arbor in
             (arbor, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.arborRadius,
                                                                    length: arbor.span.upperBound - arbor.span.lowerBound)),

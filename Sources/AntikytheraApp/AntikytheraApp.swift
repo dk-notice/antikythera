@@ -22,7 +22,7 @@ struct AntikytheraApp: App {
         let moment = options.moment
         let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
                             moment: moment, view: options.view, plates: options.plates,
-                            options: options.reconstruction(at: moment), evidence: options.evidence)
+                            options: options.reconstruction(at: moment), evidence: options.evidence, labels: options.labels)
         if let speed = options.run { _ = try viewer.perform(.run(daysPerSecond: speed)) }
         viewer.settingsShown = options.settings
         viewer.barShown = options.bar
@@ -91,6 +91,8 @@ struct AntikytheraApp: App {
                                                              set: { _ = try? viewer.perform(.evidence($0)) }))
                     Toggle("Hide Hypothetical Parts", isOn: Binding(get: { viewer.evidence.hidesHypothetical },
                                                                     set: { _ = try? viewer.perform(.hypothetical(!$0)) }))
+                    Toggle("Gear Labels", isOn: Binding(get: { viewer.labels }, set: { _ = try? viewer.perform(.labels($0)) }))
+                        .keyboardShortcut("l", modifiers: [.command, .option])
                     Button("Reset Spiral Pointers") { _ = try? viewer.perform(.reset) }
                         .keyboardShortcut("r", modifiers: [.command, .shift])
                         .disabled(viewer.options.pointerReset == .automatic)

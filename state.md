@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 20a, the papers' names, done)
+Updated: 2026-12-08 (step 20b, gear labels, done)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -25,11 +25,12 @@ Keeping it short without losing anything:
   the owner and kept as written (owner, 2026-12-08). Steps 15 (the connection audit), 16 (16a,
   16b: the phase device and b1's spoke fixings; no step-16 gap left in `--connections`), 17
   (one train at a time), 18 (a single train drawn flat, `--layout --train`), 19a (the exploded
-  view), 19b (the cutaway view) and 20a (every part renamed to the papers' names) are done, and panning (shift-drag or right-drag, an unnumbered step the owner asked for)
-  with them. What exists: the plan's table of finished steps and the feature pages
+  view), 19b (the cutaway view), 20a (every part renamed to the papers' names) and 20b (gear
+  labels) are done, and panning (shift-drag or right-drag, an unnumbered step the owner asked
+  for) with them. What exists: the plan's table of finished steps and the feature pages
   ([docs/features/README.md](docs/features/README.md)).
-- Next: step 20b, labels (`docs/plan.md`: what the owner liked and what is still to agree), which
-  must work with the exploded view and the cutaway. `v1.0` ends batch 5; the batches' order
+- Next: step 20c, labels on plates and brackets, only if the owner wants it after seeing the gear
+  labels (`docs/plan.md`); otherwise step 21, the batch-end checks and v0.3. `v1.0` ends batch 5; the batches' order
   and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
 
 ## Decisions that steer future work
@@ -147,6 +148,12 @@ Only what a step in any area must respect, one line each, with who decided and w
 - A train's flat drawing (`TrainDrawing`) places each gear where the layouts do; a moved axis or
   a new mesh in a train must keep `TrainDrawingTests/everyMeshInEveryTrainTouches` passing (the
   two pitch circles 0 to 0.5 mm apart beyond their radii).
+- Every gear the scene draws is in `GearLabel.gears` and hands its face (mesh, holes, what passes
+  through it) to `GearLabels` where it is drawn; its label's text comes only from `GearLabel`
+  (`Connections`' name and class, `Evidence.fragment`). A new gear, or a part placed against a
+  gear's face, must keep `GearLabelTests` passing (each label on its own metal, inside no other
+  part); a face pressed against something gets no label (`GearLabels.Face.faces`, as the fixed
+  56's front). b0 is the only gear too small for one (`GearLabelTests.unlabelled`).
 - The exploded view (`ExplodedView`) works out each part's depth from the parts drawn, never fixed
   depths. A new part turning about an axis across b1's needs an entry in
   `ExplodedView.crosswiseAnchors` (`ExplodedViewTests/everyCrosswisePartHasAnAnchor`); a new

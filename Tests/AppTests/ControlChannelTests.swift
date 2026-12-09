@@ -358,10 +358,16 @@ import Renderer
         #expect(try await Self.send("evidence off", to: path) == "evidence off\n")
         #expect(try await Self.send("hypothetical shown", to: path) == "hypothetical shown\n")
         #expect(viewer.evidence == .off)
+        // Gear labels: each label one more item drawn, then back.
+        let unlabelled = viewer.currentScene().items.count
+        #expect(try await Self.send("labels on", to: path) == "labels on\n")
+        #expect(viewer.labels && viewer.currentScene().items.count > unlabelled)
+        #expect(try await Self.send("labels off", to: path) == "labels off\n")
+        #expect(!viewer.labels && viewer.currentScene().items.count == unlabelled)
         for refused in ["anchor", "anchor someday", "anchor 3001-01-01", "anchor 3001 BC May 1", "leap-step sometimes", "step-ring now", "moon-phase", "moon-phase carman-di-cocco 1",
                         "moon-phase differential 19", "moon-phase wright", "calendar-ring", "calendar-ring 360",
                         "dragon-hand", "dragon-hand maybe", "planet-calibration", "planet-calibration rounded",
-                        "evidence", "evidence maybe", "hypothetical", "hypothetical off"] {
+                        "evidence", "evidence maybe", "hypothetical", "hypothetical off", "labels", "labels maybe"] {
             #expect(try await Self.send(refused, to: path).hasPrefix("error"), "\(refused)")
         }
     }

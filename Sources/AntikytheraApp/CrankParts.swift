@@ -14,8 +14,14 @@ import simd
 struct CrankParts {
     private let a1: MeshHandle, axle: MeshHandle, knob: MeshHandle, grip: MeshHandle
 
+    /// a1's flat back face, away from b1, for its label (step 20b): its teeth stand on its front.
+    let gearFaces: [GearLabels.Face]
+
     init(renderer: FrameRenderer) throws {
         a1 = try renderer.upload(CrownGearShape.mesh(for: Crank.a1, faceWidth: Crank.faceWidth))
+        var a1Face = GearLabels.Face(mesh: a1, spec: Crank.a1, radius: Crank.a1.tipRadius, clearOf: Crank.axleRadius)
+        a1Face.faces = [true]
+        gearFaces = [a1Face]
         let span = Crank.axleSpan
         axle = try renderer.upload(ShaftShape.mesh(radius: Crank.axleRadius, length: span.upperBound - span.lowerBound))
         knob = try renderer.upload(ShaftShape.mesh(radius: Crank.knobRadius, length: Crank.knobThickness))

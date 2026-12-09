@@ -13,6 +13,8 @@ final class Viewer {
     var plates: Set<Plate>
     /// Whether parts are tinted by their evidence and hypothetical ones hidden (`EvidenceView`).
     var evidence: EvidenceView
+    /// Whether each gear is drawn with its label (`GearLabels`, step 20b).
+    var labels: Bool
     /// The one output whose train alone is drawn (`Trains`, step 17); nil draws every part. Not
     /// kept between launches: the window opens on the whole machine.
     var train: Trains.Output?
@@ -57,7 +59,7 @@ final class Viewer {
 
     init(renderer: FrameRenderer, scene: MechanismScene, moment: Moment, view: OrbitCamera.View,
          plates: Set<Plate> = Plate.shownByDefault, options: ReconstructionOptions = .standard,
-         evidence: EvidenceView = .off) {
+         evidence: EvidenceView = .off, labels: Bool = false) {
         self.renderer = renderer
         self.scene = scene
         self.moment = moment
@@ -65,6 +67,7 @@ final class Viewer {
         self.plates = plates
         self.options = options
         self.evidence = evidence
+        self.labels = labels
     }
 
     /// The earliest moment shown: the start of the first day `CalendarDate` can name, 1 January
@@ -148,7 +151,7 @@ final class Viewer {
     /// The scene as the window draws it now.
     func currentScene() -> RenderScene {
         scene.scene(at: moment, camera: camera.camera, plates: plates, options: options, evidence: evidence,
-                    train: train, exploded: shownExploded, cutaway: shownCutaway)
+                    train: train, exploded: shownExploded, cutaway: shownCutaway, labels: labels)
     }
 
     /// Runs one command and returns the reply: what it did, or the readout. A settings command
@@ -215,6 +218,9 @@ final class Viewer {
         case .hypothetical(let shown):
             evidence.hidesHypothetical = !shown
             return "hypothetical \(shown ? "shown" : "hidden")"
+        case .labels(let shown):
+            labels = shown
+            return "labels \(shown ? "on" : "off")"
         case .train(let output):
             if let output, !output.isFitted(options) { throw CommandError("the nodes' train needs the Dragon Hand fitted: dragon-hand on") }
             train = output
@@ -280,6 +286,7 @@ final class Viewer {
         case .defaults:
             options = .standard
             evidence = .off
+            labels = false
             plates = Plate.shownByDefault
             train = nil
             exploded = .assembled
@@ -313,12 +320,12 @@ final class Viewer {
     /// frames. Settings changed while it runs don't reach it: a movie is drawn as it was asked for.
     private func startVideo(_ movie: Movie) {
         let export = VideoExport(movie: movie)
-        let (plates, options, evidence, train) = (plates, options, evidence, train)
+        let (plates, options, evidence, train, labels) = (plates, options, evidence, train, labels)
         video = export
         export.task = Task { [scene, renderer] in
             do {
                 try await movie.write(scene: scene, renderer: renderer, plates: plates, options: options, evidence: evidence,
-                                     train: train) { done in
+                                     train: train, labels: labels) { done in
                     export.framesDone = done
                 }
                 export.outcome = .finished
