@@ -827,13 +827,24 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
 
 ### Batch 5 (v1.0) — Inscriptions
 
-- **25 — Back inscriptions:** the Metonic month names and year numbers; the skipped-day numbers
-  on the Metonic cells and the reading of the day within the month; the Back Cover Inscription.
+Batch re-read with the owner (2026-12-09): the Games names, the Exeligmos numbers and the Back
+Plate Inscription join step 25, which is split in two; step 26 is expected to split when it is
+proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 27.
+
+- **25 — Back inscriptions,** in two sub-steps (owner, 2026-12-09):
+  - **25a — The dials' inscriptions:** the Metonic month names and year numbers; the skipped-day
+    numbers inside the Metonic spiral and the reading of the day within the month (`--readout`);
+    the Games dial's festival names; the Exeligmos dial's numbers. Month names at the
+    inscriptions' size, abbreviated where a cell is too narrow, shown to the owner as a render.
+  - **25b — The back texts:** the Back Plate Inscription (the index letters' eclipse
+    descriptions round the Saros spiral) and the Back Cover Inscription, each surviving line in
+    its place from IAM2016's readings.
 - **26 — Front inscriptions:** the Parapegma with the zodiac's index letters; the Age of the Moon
   scale and the Earth's dome; the planet rings' synodic marks and index letters; the Front Cover
   Inscription.
 - **27 — Lettering and evidence:** Greek capitals as inscribed or English labels, as a setting;
-  the evidence view extended to the inscriptions and markings.
+  the evidence view extended to the inscriptions and markings, and the catches' classes fixed
+  (`docs/bugs.md`).
 - **28 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release.
 
