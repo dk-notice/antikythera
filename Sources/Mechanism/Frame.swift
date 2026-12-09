@@ -69,14 +69,10 @@ public enum Frame {
     public static let lipInner = GearSpec.b1.rootRadius + 0.4  // chosen (step 22)
     public static let lipThickness = 1.0  // chosen: not published (step 22)
 
-    /// b1's front and back faces.
-    static var b1Front: Double { GearSpec.b1.thickness / 2 }
-    static var b1Back: Double { -GearSpec.b1.thickness / 2 }
-
     /// The foot's span front to back: from the Main Plate's front face to the lip's front.
-    public static var footSpan: ClosedRange<Double> { BackLayout.mainPlateFront...(b1Front + lipThickness) }
+    public static var footSpan: ClosedRange<Double> { BackLayout.mainPlateFront...(FrontGearLayout.b1Front + lipThickness) }
     /// The lip's span: on b1's front face.
-    public static var lipSpan: ClosedRange<Double> { b1Front...(b1Front + lipThickness) }
+    public static var lipSpan: ClosedRange<Double> { FrontGearLayout.b1Front...(FrontGearLayout.b1Front + lipThickness) }
 
     // MARK: The spacers b1 slides on
 
@@ -109,7 +105,7 @@ public enum Frame {
 
     /// A spacer's span front to back: from the Main Plate's front face to b1's back face, which
     /// slides on it.
-    public static var spacerSpan: ClosedRange<Double> { BackLayout.mainPlateFront...b1Back }
+    public static var spacerSpan: ClosedRange<Double> { BackLayout.mainPlateFront...(-FrontGearLayout.b1Front) }
 
     // MARK: The spacer under d2
 
