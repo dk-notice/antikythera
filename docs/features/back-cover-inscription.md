@@ -130,12 +130,12 @@ of the face towards the back plate, as the back plate's letters stand off its ba
 ## Not checked
 
 - The lines' places against the fragments: no photograph or CT was measured. The height of the
-  text is chosen by the rule above.
+  text is chosen by the rule above. Measuring them is plan step 27a.
 - The text against a second edition: only IAM2016's is typed in.
 
 ## Known limits
 
-- Restored letters aren't drawn. Showing them is for step 27's evidence view.
+- Restored letters aren't drawn. Showing them is for step 27b's evidence view.
 - Every letter has the same spacing, 2.2 mm; the measured lines range from 1.9 to 2.6 mm a
   letter [IAM2016 §5.2].
 - Letters are Helvetica capitals, all one height, not the plate's own letter forms.

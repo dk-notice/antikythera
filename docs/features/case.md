@@ -25,7 +25,7 @@ the dials, as the evidence gives them:
 
 The case is shown by default, the covers hidden: shown, they hide the dials. The Back Cover
 carries its inscription on its inside face ([back-cover-inscription.md](back-cover-inscription.md));
-the Front Cover is blank until its inscription is drawn (plan step 26). Wood survives in Fragments A, F and 14 [FJ2012 §1.4.1; W2006
+the Front Cover carries its inscription on its outside face ([front-cover-inscription.md](front-cover-inscription.md)). Wood survives in Fragments A, F and 14 [FJ2012 §1.4.1; W2006
 p.324–325], as do one batten, one catch, one Parapegma Plate bearing and one rivet. The box's
 shape is the 2021 model's, and the rails are this project's interpretation.
 
@@ -229,7 +229,6 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 
 - Every size here is chosen except the inside (the plates'), the walls' 4 mm, the Back Cover's 2 mm
   thickness and the Front Cover's 128.8 mm side.
-- The Front Cover is blank: its inscription is plan step 26.
 - The Front Cover's moulding is plain slabs; Fragment 3's curved profile isn't drawn, and its
   sizes are chosen. Nothing fixes the Front Cover to the Dial Plate: how it was held isn't known.
 - The Back Cover is one plate; it may have been two [IAM2016 §5.1].
@@ -253,5 +252,5 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   back plate to hold it; by four sliding catches, as Fragment F's, not hinges, of which none has
   been found (owner, 2026-12-08, step 23b).
 - The 2021 Front Cover over the dial only; the whole-face cover some have proposed is not offered
-  (owner, 2026-12-08): the evidence doesn't settle it [FJ2012 §1.4.1], and without its inscription
-  it would be a larger blank plate. Parked in `docs/ideas.md` for step 26.
+  (owner, 2026-12-08; not wanted, owner, 2026-12-09): the evidence doesn't settle it [FJ2012
+  §1.4.1], and the inscription fits the 2021 cover ([front-cover-inscription.md](front-cover-inscription.md)).

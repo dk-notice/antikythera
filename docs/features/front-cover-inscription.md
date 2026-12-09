@@ -84,9 +84,9 @@ margin. Each line's first surviving letter (or trace) is placed where it was mea
 - **The margin:** line 33's word ἀποκα]ταστάσεις has its first five letters restored. That word is
   taken as the line's start, 2 mm from the cover's left edge, the Back Cover's margin [IAM2016
   §5.2].
-- **The right edge:** a line whose last letter would pass 2 mm from the right edge is narrowed to
-  fit, as the spacing varies by up to about 10% from line to line [IAM2016 §6.2]: lines 15 and
-  16, by under 2%.
+- **The right edge:** a line whose last letter or trace would pass 2 mm from the right edge is
+  narrowed to fit, as the spacing varies by up to about 10% from line to line [IAM2016 §6.2]:
+  lines 15 and 16, by under 2%. Both end in a trace, a mark on the bronze though not drawn.
 
 The surviving text runs from line 1, at the right (only Fragment G's upper right piece reaches
 that high), to lines 37–43 at the lower left on Fragment 29.
@@ -141,12 +141,12 @@ behind the moulding's lip.
 
 - The measured offsets against a second source: only IAM2016's Fig. 6.1 was measured, by its
   plate's edge at each line, to within about a pixel (0.2 mm), plus however much a letter at the
-  break sits in from it.
+  break sits in from it. A re-check against NYU's archive is plan step 27a.
 - The text against a second edition: only IAM2016's is typed in.
 
 ## Known limits
 
-- Restored letters aren't drawn. Showing them is for step 27's evidence view.
+- Restored letters aren't drawn. Showing them is for step 27b's evidence view.
 - Every letter has the same spacing, 2.2 mm (two lines a little less); the plate's ranges about
   10% either way from line to line [IAM2016 §6.2].
 - Letters are Helvetica capitals, all one height, not the plate's own letter forms.

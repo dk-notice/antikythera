@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-09 (step 26a done: the Parapegma)
+Updated: 2026-12-09 (step 26b done: the Front Cover Inscription)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -29,10 +29,17 @@ Keeping it short without losing anything:
   and 25c (owner, 2026-12-09). Step 25c done: the Back Cover Inscription on the cover's inside
   face ([back-cover-inscription.md](docs/features/back-cover-inscription.md)). Step 26 split into
   26a–c (owner, 2026-12-09); step 26a done: the Parapegma on both plates and its index letters on
-  the zodiac ([parapegma.md](docs/features/parapegma.md)).
-- Next: step 26b, the Front Cover Inscription (the whole-face Front Cover put to the owner there).
+  the zodiac ([parapegma.md](docs/features/parapegma.md)). Step 26b done: the Front Cover
+  Inscription on the cover's outside face
+  ([front-cover-inscription.md](docs/features/front-cover-inscription.md)); NYU's archive of the
+  fragments' PTMs, photographs and models is listed in `ASSETS.md` for measuring, with
+  `scripts/relight-ptm.swift`.
+- Next: step 26c, the display rings' markings (their index letters point into the Front Cover
+  Inscription's lines). Step 27 split into 27a, the inscriptions' line places measured on the
+  fragments (NYU's archive, IAM2016's CT composites), and 27b, lettering and evidence (owner,
+  2026-12-09).
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
-  for the owner), the evidence view's catches (folded into step 27), and a test of turning parts
+  for the owner), the evidence view's catches (folded into step 27b), and a test of turning parts
   against the walls.
 
 ## Decisions that steer future work
@@ -136,6 +143,13 @@ Only what a step in any area must respect, one line each, with who decided and w
   narrowed to fit; a change to the front plates, the rivets or the zodiac's strokes must keep
   `ParapegmaInscriptionTests` passing (on the plate, inside the column, clear of the rivets, the
   index letters between their degree's strokes). Its text is IAM2016's (step 26a).
+- The Front Cover Inscription's lines are placed from the cover's middle (49 lines, the
+  edition's line `n` the plate's `n + 6`), line 33's margin and each line's offset measured on
+  IAM2016 Fig. 6.1 (`FrontCoverInscription.placedLines`); a change to the cover's size or place,
+  or to the letter or bar sizes, must keep `FrontCoverInscriptionTests` passing (on the cover,
+  letters clear of each other, each bar over its own line) and the letters, 0.05 mm proud of the
+  outside face, `CoverClearanceTests`. Its text is IAM2016's; the whole-face cover is not wanted
+  (owner, 2026-12-09).
 - Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`):
   shifts in days, the Date pointer and ring by whole holes (`dateHoles`), the planets by their
   places (`Planet.Calibration`), handed over by the App's `Anchoring`
@@ -290,7 +304,7 @@ later batches.
 ## Known limits
 
 Each feature page's "Known limits" holds them; the ones a stranger meets first:
-[case.md](docs/features/case.md) (sizes chosen; the Front Cover blank until step 26),
+[case.md](docs/features/case.md) (sizes chosen),
 [frame.md](docs/features/frame.md) (the frame's sizes chosen), [circular-plate.md](docs/features/circular-plate.md)
 (modules chosen to fit), [re-anchor.md](docs/features/re-anchor.md),
 [evidence-view.md](docs/features/evidence-view.md), [releases.md](docs/features/releases.md)

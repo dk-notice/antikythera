@@ -1,8 +1,9 @@
 // Relights a polynomial texture map (PTM) and writes it as a PNG: the fragments' surfaces as
 // they look under one light, so faint engraving shows when the light rakes across it. NYU's
-// archive holds a PTM of every fragment ([ASSETS.md](../ASSETS.md), "Kept for measuring").
-// Only PTM_FORMAT_RGB is read, the archive's format: each pixel stores six coefficients per
-// color channel, and its brightness under a light (lu, lv) is
+// archive holds a PTM of every fragment ([ASSETS.md](../ASSETS.md), "NYU's archive, kept for
+// measuring"). Both of the archive's formats are read: PTM_FORMAT_RGB (brightened) stores six
+// coefficients per pixel for each color channel, PTM_FORMAT_LRGB (as taken) six for the pixel's
+// brightness and then its color. Under a light (lu, lv) a polynomial gives
 // a0·lu² + a1·lv² + a2·lu·lv + a3·lu + a4·lv + a5 (Malzbender, Gelb & Wolters 2001,
 // "Polynomial Texture Maps", SIGGRAPH 2001; the file layout from HP Labs' PTM format note).
 // Used in step 26b to measure where the Front Cover Inscription's lines lie on Fragment G.
@@ -30,7 +31,11 @@ let lu = cos(elevation) * cos(azimuth), lv = cos(elevation) * sin(azimuth)
 var offset = 0, lines: [String] = []
 while lines.count < 6 {
     var end = offset
-    while data[end] != 0x0A { end += 1 }
+    while end < data.count && data[end] != 0x0A { end += 1 }
+    guard end < data.count else {
+        print("\(args[1]) is not a PTM: its header ends before its six lines")
+        exit(1)
+    }
     let line = String(decoding: data[offset..<end], as: UTF8.self).trimmingCharacters(in: .whitespaces)
     if !line.isEmpty { lines.append(line) }
     offset = end + 1

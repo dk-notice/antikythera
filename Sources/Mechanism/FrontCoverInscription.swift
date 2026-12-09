@@ -121,10 +121,11 @@ public enum FrontCoverInscription {
 
     /// Every line placed. The 49 lines' bands, each a spacing tall, are centered on the cover,
     /// the edition's line `n` the plate's line `n + 6`. Line 33's start (its restored ἀποκα)
-    /// stands at the margin, and each line's first surviving letter that line's measured offset
-    /// from line 33's. A line whose last surviving letter would pass the right margin at the
-    /// average pitch has its places narrowed to fit, as the spacing varies "by as much as roughly
-    /// 10%" [IAM2016 §6.2]: lines 15 and 16, by under 2%.
+    /// stands at the margin, and each line's first surviving letter or trace that line's measured
+    /// offset from line 33's. A line whose last surviving letter or trace (a mark on the bronze,
+    /// though not drawn) would pass the right margin at the average pitch has its places narrowed
+    /// to fit, as the spacing varies "by as much as roughly 10%" [IAM2016 §6.2]: lines 15 and 16,
+    /// by under 2%.
     public static var placedLines: [PlacedLine] {
         let half = Case.frontCoverSide / 2
         let firstOfLineThirtyThree = -half + margin + Double(firstSurviving(marginLine)) * letterPitch
