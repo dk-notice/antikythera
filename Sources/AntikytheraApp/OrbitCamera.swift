@@ -51,8 +51,8 @@ struct OrbitCamera: Equatable {
     static let distanceRange = 40.0...1200.0
     /// Pitch stops at straight above and straight below, so dragging never flips the picture.
     static let pitchRange = -Double.pi / 2...Double.pi / 2
-    /// How far panning may move the target from b1's center: the back plate's corners are about
-    /// 190 mm from it (its bottom edge 165 mm below, `BackLayout.plate`) and the crank's knob
+    /// How far panning may move the target from b1's center: the back plate's bottom corners are
+    /// about 185 mm from it (its bottom edge 165 mm below, `BackLayout.plate`) and the crank's knob
     /// about 100 mm to the right, so any part can be brought to the middle of the picture, but
     /// the mechanism can't be lost off screen. Chosen: not published (pan step).
     static let panLimit = 200.0

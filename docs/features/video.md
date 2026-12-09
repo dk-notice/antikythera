@@ -47,7 +47,7 @@ and the `video` command they show up after the reply `writing …`, as `video st
 (in the sheet, "Failed: …").
 
 In the window, File → Export Video (⌘E) opens a sheet with the dates (filled in with the date
-shown and a year later), seconds, frames a second, size, format, camera ("As in the window" or a
+shown and a year later), seconds, frames a second, size, format, camera ("As in the window", panned too, or a
 named view), turns round and the date caption; the sheet offers 24, 30 or 60 frames a second and
 1280 × 720, 1920 × 1080 or 3840 × 2160 (other rates and sizes: the command line or `video`). Export… asks where to save, then the sheet shows
 the frames done and a Cancel button. The window can be used meanwhile; changes made in it don't
@@ -106,7 +106,7 @@ second movie while one is being written.
 ## How it was checked
 
 - `MovieTests`: frames run exactly from the start to the end date (also over 500 BC to AD 2100);
-  the frame count rounds; the orbit turns the camera evenly; H.264, HEVC and ProRes movies have
+  the frame count rounds; the orbit turns the camera evenly, and round the point the window was panned to; H.264, HEVC and ProRes movies have
   their frames, size, codec (`avc1`, `hvc1`, `apcn`) and length; a PNG frame is byte for byte
   `--render`'s picture at its moment and camera; an H.264 frame decodes to within 3/255 on
   average of `--render`'s and is more than twice as far from another frame's; the caption

@@ -244,7 +244,7 @@ started and stays there; it doesn't follow the clock.
 The views `front` and `back` look at a face, and `side` at the right side (yaw 90), from 20° below, 400 mm from b1's center (enough for the whole back gearing), with a 30°
 field of view; dragging turns the view about the vertical and tilts it up to straight above or
 below; zooming goes from 40 to 1200 mm. Shift-dragging or right-dragging pans: the mechanism
-follows the pointer, the point under it staying under it at any zoom, and the view then turns and
+follows the pointer, the point in the middle of the picture moving exactly with it at any zoom, and the view then turns and
 zooms about the point panned to. Panning stops 200 mm from b1's center (`OrbitCamera.panLimit`),
 so some of the mechanism is always in view. The Front, Back and Side buttons (`view`) look at b1's
 center again. In `camera`, yaw 0 is the front and 180 the back; positive pitch puts the camera
@@ -271,7 +271,7 @@ and orbits about the point panned to.
   starts the run again from there at the same speed.
 
 - **One path for every action.** Each thing the window does is a `ControlCommand` run by
-  `Viewer.perform`: dragging and scrolling send `camera`, and the control channel sends any of
+  `Viewer.perform`: dragging, panning and scrolling send `camera`, and the control channel sends any of
   them. `--render` and the window draw through the same `MechanismScene` and `FrameRenderer`.
 - **Drawing** (`FrameRenderer`, adapted from Lepine): each part is lit by the studio image alone,
   as image-based lighting with Filament's material model, into a high-range image with 4 samples
@@ -329,7 +329,7 @@ and orbits about the point panned to.
   every setting off its default, and re-anchored there; `date`, `step` and `crank` past the
   latest are refused and a run forwards stops there.
 - `OrbitCameraTests`: a pan moves the point that was in the middle of the picture exactly as far
-  as the pointer, from the front, the back and two odd angles at the nearest and farthest zooms;
+  as the pointer, from the front and the back at 400 mm and two odd angles at 60 and 1100 mm;
   the target stops at `panLimit`, set directly too; orbiting and zooming keep the panned target;
   the named views are centered. `MovieTests/orbitTurnsTheCameraEvenlyRoundTheMechanism`: a movie
   orbits about the panned point.
@@ -463,7 +463,7 @@ and orbits about the point panned to.
 - Panning as in Lepine: shift-drag or right-drag, chosen when the button goes down so pressing
   Shift mid-drag doesn't switch; the view turns about the panned point, and the named views
   recenter it, as the only way back. The limit, 200 mm from b1's center, reaches the back plate's
-  far corners (about 190 mm) but can't lose the mechanism off screen (chosen; owner asked,
+  bottom corners (about 185 mm) but can't lose the mechanism off screen (chosen; owner asked,
   2026-12-08).
 - The named views look from 20° below rather than straight on: straight on, the flat bronze faces
   reflect one patch of the studio and read as a flat disc (step 1).

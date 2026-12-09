@@ -102,7 +102,7 @@ permission; computer use is the last resort.
    gets `--defaults` too, or it starts from the owner's saved settings and saves what it changes
    into them.
 
-What Claude can't check: how the controls feel (dragging the crank knob, orbiting), and whether the
+What Claude can't check: how the controls feel (dragging the crank knob, orbiting, panning), and whether the
 look is right to the eye. List those for the owner to try by hand.
 
 ## Reading by kind of step
