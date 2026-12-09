@@ -778,7 +778,18 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
   Found while building: the plate stands behind layer 2, not right behind b1 (F2008-SI Fig. 14,
   F2021-SI Fig. S16f), and f's arbor is held by the back plate, as d2 turns in front of it.
 - **23 — The case and its covers,** and with them what holds the Main, Back, Dial and Parapegma
-  Plates (owner, 2026-12-08).
+  Plates (owner, 2026-12-08). Split in two with the proposal (owner, 2026-12-08):
+  - **23a — The case:** the simple box of the 2021 model, the front and back faces the plates'
+    size [IAM2016 §1.5 (9)], in a wooden frame about 4 mm thick [J2017 ch.3]. The back plate in
+    a rebate; the Main Plate on wooden battens fixed to the sides [W2006 p.324–325]; the
+    Parapegma Plates riveted to the frame [IAM2016 §3.2]; the Dial Plate held by four sliding
+    catches, a thumb button in front and a bolt into a bearing on a Parapegma Plate's back
+    [IAM2016 §3.2, §3.9]; a hole in the right wall for the crank's axle. Shown by default, one
+    more item under View → Plates (owner, 2026-12-08); the case gaps in `--connections` filled.
+  - **23b — The covers:** the front cover, by default the 2021 model's 128.8 mm square plate
+    framed by Fragment 3's moulding [F2021-SI §2.4.2], and the back cover, held off by the back
+    pointers [IAM2016 §5.1]. Whether they are shown by default, and the whole-face front cover
+    as an alternative, settled with its proposal.
 - **24 — Batch-end checks and v0.4.**
 
 ### Batch 5 (v1.0) — Inscriptions
