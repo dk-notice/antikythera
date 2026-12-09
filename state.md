@@ -36,10 +36,11 @@ Keeping it short without losing anything:
   `scripts/relight-ptm.swift`. Step 26c done: the Age of the Moon scale, the planet rings'
   synodic marks with F2021 Fig. 8's index letters (on the rings only, owner, 2026-12-09) and the
   Earth's dome ([ring-markings.md](docs/features/ring-markings.md)).
-- Next: step 27a, the inscriptions' line places measured on the fragments (NYU's archive,
-  IAM2016's CT composites), then 27b, lettering and evidence (owner, 2026-12-09).
+- Step 27 split into 27a (the back inscriptions placed from the papers' figures), 27b (the front
+  ones) and 27c (lettering and evidence); measured on the published figures only, not NYU's
+  PTMs (owner, 2026-12-09). Step 27a in progress on branch `step-27a`.
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
-  for the owner), the evidence view's catches (folded into step 27b), and a test of turning parts
+  for the owner), the evidence view's catches (folded into step 27c), and a test of turning parts
   against the walls.
 
 ## Decisions that steer future work
