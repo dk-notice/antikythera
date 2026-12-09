@@ -86,9 +86,13 @@ struct ControlBar: View {
         refused = false
     }
 
+    /// The last run's speed without its direction: what Play and the speed menu start from.
+    private var magnitude: Fraction {
+        viewer.speed < Fraction(0) ? -viewer.speed : viewer.speed
+    }
+
     private var playButtons: some View {
         let running = viewer.running
-        let magnitude = viewer.speed < Fraction(0) ? -viewer.speed : viewer.speed
         return HStack(spacing: 4) {
             Button { run(.run(daysPerSecond: -magnitude)) } label: { Label("Run backwards", systemImage: "backward.fill").labelStyle(.iconOnly) }
                 .help("Run backwards")
@@ -105,7 +109,6 @@ struct ControlBar: View {
     /// The speed, picked from `Running.presets`: picking one runs at it, keeping the direction of
     /// the last run.
     private var speedMenu: some View {
-        let magnitude = viewer.speed < Fraction(0) ? -viewer.speed : viewer.speed
         let name = Running.presets.first { $0.daysPerSecond == magnitude }?.name ?? "\(magnitude) days a second"
         return Menu(name) {
             ForEach(Running.presets, id: \.name) { preset in
