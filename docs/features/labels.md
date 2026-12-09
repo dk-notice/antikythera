@@ -1,10 +1,10 @@
-# Gear labels
+# Labels
 
 ## What it does
 
 Stamps each gear's name, tooth count and source round its rim, like a modern maker's mark: a thin
 inlay of darker metal in a plain industrial typeface, so nobody takes it for an ancient
-inscription. Each label turns with its gear, and is read from the side it faces: the back gears'
+inscription. Each label turns with its part, and is read from the side it faces: the back gears'
 back faces from behind, their front faces from in front.
 
 ![The Saros train from the back, pulled apart: "l1 · 38 · Frag. A" and "g1 · 54 · Frag. A" on their rims](labels.png)
@@ -22,10 +22,28 @@ The text comes from the model's own data, never typed in:
 Where the full mark doesn't fit, a gear gets its name and teeth, then its name alone. With the
 defaults every gear gets the full mark but b0, the phase device's 2.6 mm gear, which gets none.
 
+The plates and the long flat brackets carry their name and source too, in larger letters on the
+plates, the Strap and the D-plate (up to 3 mm, readable without zooming close): `Back Plate · survives`, `Strap · recon.`,
+`k2 bracket · hyp.`. A rectangular plate or a bracket has its label in a straight line; the round
+plates (the Circular Plate and the Sub-Plate) have theirs round the rim, like a gear.
+
+![The Circular Plate from the front, "Circular Plate · recon." round its rim; "gear 64 · hyp." on a gear in front of it](plate-labels.png)
+
+| Part | Faces labelled |
+|---|---|
+| Back Plate | front (the one facing the gearing; the back carries the dials) |
+| Dial Plate, both Parapegma Plates | back (the front carries the dial and, later, the inscriptions) |
+| Circular Plate, Strap, D-plate, Sub-Plate bar, Venus bracket, k2 bracket, mean Sun bar, true Sun pin arm | both |
+| Sub-Plate | front only (both are listed): the fixed 56, gear 52, gear 64 and the true Sun's 56 lie against its back |
+
+The true Sun pin arm, a short crank, has room for its name alone. The back pointers' brackets,
+small round hubs with the pointer lying over them, have no label.
+
 ## How to use it
 
-- In the window: View → Gear Labels (⌥⌘L), or the Settings panel's Labels group. Kept between
-  launches. Zoom in to read them: the letters are 0.6 to 1 mm tall.
+- In the window: View → Labels (⌥⌘L), or the Settings panel's Labels group. Kept between
+  launches. Zoom in to read the gears': their letters are 0.6 to 1 mm tall; the plates' are up to
+  3 mm.
 - `scripts/control.sh labels on` (or `off`) for a window started with `--control`.
 - `--labels on` for the window, `--render` and `--video`:
 
@@ -34,8 +52,8 @@ defaults every gear gets the full mark but b0, the phase device's 2.6 mm gear, w
 ```
 
 Labels work with one train, the exploded view, the cutaway and the evidence view: a label is
-drawn where its gear is, so it is pulled apart, cut and left out with it, and tinted in the dark
-shade of its gear's tint.
+drawn where its part is, so it is pulled apart, cut and left out with it, and tinted in the dark
+shade of its part's tint.
 
 ## How it works
 
@@ -60,24 +78,43 @@ shade of its gear's tint.
 - **The inlay** is a slab 0.05 mm thick, its top 0.01 mm proud of the face and the rest sunk into
   the gear, so it never stands into a part pressed against it. Every slab is a closed mesh, as the
   cutaway needs ([cutaway-view.md](cutaway-view.md)).
+- **The plates and brackets** are listed, with the faces to label, in Mechanism's `PartLabel`; the
+  text is the part's `Connections` name and the same source word as a gear's. App's `PartLabels`
+  finds what stands on each face from the drawn scene itself: every part reaching within 0.06 mm
+  of the face, in the face's own frame, at the epoch and 101 BC and with each set of options that
+  changes which parts are drawn. Geometry's `PartLabelShape` lays the face and those parts on a
+  grid of square cells (0.05 to 0.2 mm, about 500 across the face within those limits) and places the letters' box,
+  with the 0.25 mm margin, where every cell under it is free, nearest the middle of the face,
+  along the face's longer side first. A round plate is fitted round its rim by `GearLabelShape`
+  instead, with the parts standing on it as boxes to keep clear of; where the rim has no room (the
+  Sub-Plate's front, crossed by its bar), it gets a straight label.
+- **Seen, not buried.** Each plate's or bracket's label is first fitted clear of what stands in
+  front of its face too (any part up to 20 mm away on that side, as a box), so it isn't hidden
+  under the gears; the parts the plate switches show and hide don't count. Only if the whole text
+  fits nowhere in view is it fitted clear of what touches the face alone.
 - **Drawing.** Each place that draws gears (`MechanismScene`, `FrontGearTrains`, `FrontDial`,
   `CrankParts`) hands the App's `GearLabels` each gear's face: its mesh, holes and what passes
-  through it. The labels are built the first time they are shown (about 0.3 s for all of them), and
+  through it. The labels are built the first time they are shown (about a second for all of them, gears, plates and brackets), and
   each gear's `ScenePart` carries its label's mesh. The label is drawn right after its gear with
   the same transform, in a darker shade of its material: bronze → dark bronze, pale bronze → dark
   pale bronze, blue steel → dark blue steel.
 
 ## Files
 
-- `Sources/Mechanism/GearLabel.swift`: the text.
-- `Sources/Geometry/GearLabelShape.swift`: the fit and the inlay's mesh; `GearShape.outline` gives
-  the face it is fitted to.
+- `Sources/Mechanism/GearLabel.swift`: a gear's text. `Sources/Mechanism/PartLabel.swift`: the
+  plates and brackets labelled, their faces and text.
+- `Sources/Geometry/GearLabelShape.swift`: the fit round a rim and the inlay's mesh;
+  `GearShape.outline` gives the face it is fitted to. `Sources/Geometry/PartLabelShape.swift`: the
+  straight fit on a face's grid.
 - `Sources/AntikytheraApp/GearLabels.swift`: each gear's face, the labels built and uploaded, the
-  darker material; `ScenePart.label`; `MechanismScene.labelled`.
+  darker material. `Sources/AntikytheraApp/PartLabels.swift`: each plate's and bracket's face, what
+  stands on it and in front of it, the labels built and uploaded. `ScenePart.label`;
+  `MechanismScene.labelled`.
 - The switch: `LaunchOptions` (`--labels`), passed on by `AntikytheraMain` (`--render`,
   `--video`) and `Movie.write`, `ControlCommand` (`labels`), `Viewer.labels`,
   `SavedSettings`, `SettingsPanel`, the View menu in `AntikytheraApp`.
-- Tests: `Tests/MechanismTests/GearLabelTextTests.swift`, `Tests/AppTests/GearLabelTests.swift`.
+- Tests: `Tests/MechanismTests/GearLabelTextTests.swift`, `Tests/AppTests/GearLabelTests.swift`,
+  `Tests/AppTests/PartLabelTests.swift`.
 
 ## How it was checked
 
@@ -89,7 +126,13 @@ shade of its gear's tint.
   whole mark on each, but b0; a part that isn't a gear has none.
 - `GearLabelTests/largeGearsCarryTheWholeMark`: b1, e3, d2, m1 and Mars's output gear carry the
   full mark at 1 mm.
-- `GearLabelTests/everyLabelIsOnItsGearAndClearOfOthers`: drawn with every plate, at the epoch and
+- `GearLabelTextTests/eachPartLabelSaysNameAndSource`: a plate's text by class, and every listed
+  part named in `Connections`.
+- `PartLabelTests/everyListedFaceIsLabelled`: each listed face carries its part's whole text (the
+  true Sun pin arm its name; the Sub-Plate's back none), and no unlisted face carries one.
+- `PartLabelTests/largePlatesCarryLargeLetters`: the Back Plate, the Dial Plate and the Circular
+  Plate at 2 or 3 mm.
+- `GearLabelTests/everyLabelIsOnItsGearAndClearOfOthers` (the plates' and brackets' labels too): drawn with every plate, at the epoch and
   101 BC with the defaults, then at 101 BC with each set of options that changes which parts are
   drawn, every point along each label's sunk underside (every 0.25 mm) is inside its own gear, and
   every point of its top is inside no other part. It found the fixed 56's front label buried in
@@ -103,13 +146,17 @@ shade of its gear's tint.
 - Looked at in the window over the control channel: the Saros train from the back, pulled apart,
   and the front gearing close up; labels on the rims, the right way round from the side they face,
   dark against their gears (one-off, step 20b).
-- Timed: the first frame with labels took 0.32 s to build every label, later frames under 1 ms
-  more (one-off, step 20b).
+- Timed: the first frame with labels took 0.32 s to build every gear's label, later frames under
+  1 ms more (one-off, step 20b). With the plates' and brackets' labels, a `--render` with labels
+  took about 1.2 s longer than without (one-off, step 20c).
+- Looked at in the window over the control channel: the front with the Circular Plate, then
+  without it, and the back with and without the plates; each label on its part, the right way
+  round, the Circular Plate's round its rim at the top (one-off, step 20c).
 
 ## Not checked
 
 - Whether the labels read well at every zoom and angle: judged by eye on a few views only.
-- How the 0.3 s pause on first showing the labels feels in the window.
+- How the pause of about a second on first showing the labels feels in the window.
 
 ## Known limits
 
@@ -117,8 +164,10 @@ shade of its gear's tint.
   view, close up. From a whole-machine view they are a fine line on each rim.
 - b0 has no label: 2.6 mm to its roots, with a bore 3.2 mm across.
 - On the smallest gears the mark sweeps up to half way round.
-- Only gears are labelled. Plates and brackets with a flat face are step 20c, if wanted.
-- The first frame with labels on builds them all: about 0.3 s.
+- The first frame with labels on builds them all: about a second.
+- A label is kept out from behind parts up to 20 mm in front of its face only; one farther off
+  can still cover part of it (the Dial Plate's, seen from behind).
+- The Sub-Plate's back and the back pointers' brackets have no label.
 
 ## Decisions
 
@@ -130,5 +179,10 @@ shade of its gear's tint.
 - Kept between launches, off by default, like the evidence view (owner, 2026-12-08).
 - Inlaid, 0.04 mm sunk and 0.01 mm proud, not standing on the face: a part pressed against the
   face hides it rather than being pierced by it (step 20b).
+- Plates and long flat brackets labelled too, on the faces that look onto the gearing only; up to
+  3 mm letters on the plates (owner, 2026-12-08, step 20c proposal). The round plates round their
+  rim, like a gear (owner, 2026-12-08).
+- A plate's label is placed where it can be seen before anywhere else on its face, as one buried
+  under the gears was found unreadable (step 20c).
 - Screen callouts with leader lines (readable at any zoom) were considered and parked in
   `docs/ideas.md`: with about 70 gears they would crowd the view (step 20b).

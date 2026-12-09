@@ -29,7 +29,7 @@ import Mechanism
 ///                          hypothetical (`EvidenceView`)
 ///     hypothetical shown|hidden   draw or leave out every hypothetical part (the evidence-only
 ///                          preset)
-///     labels on|off        stamp each gear's name, teeth and source round its rim (`GearLabels`)
+///     labels on|off        stamp each gear's, plate's and bracket's name and source on it (`GearLabels`, `PartLabels`)
 ///     train <output>|all   draw only one output's train, from the crank to its pointer or ring
 ///                          (`Trains`): sun, date, moon, nodes, mercury, venus, mars, jupiter,
 ///                          saturn, metonic, saros, exeligmos, games, callippic; all draws every part

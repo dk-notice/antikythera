@@ -63,7 +63,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   (step 29) needs its own.
 - **Screen callouts** (step 20b): each part's name in screen-sized text beside it, joined to it by
   a leader line, as in a technical drawing: readable at any zoom, unlike the stamped gear labels
-  ([labels.md](features/labels.md)), whose letters are 0.6 to 1 mm. With about 70 gears they would
+  ([labels.md](features/labels.md)), whose letters are 0.6 to 1 mm (up to 3 mm on the plates). With about 70 gears they would
   crowd the view, so best for one train, or the parts near the pointer. The renderer has no 2D
   overlay yet; text drawn over the frame as the date caption is (`DateCaption`) is one way.
 - **Ray tracing** (**Planned: step 29**)**,** as in Lepine: bronze reflecting bronze, the stones' sparkle.
