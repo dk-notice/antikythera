@@ -34,7 +34,7 @@ enum Setting: String, CaseIterable {
 
 /// The panel down the window's right side (an inspector, step 8b): every reconstruction option,
 /// each labelled hypothetical or a correction where it is one, the 2021 model's first and the
-/// alternatives in a section closed by default, then the one train shown, the exploded view, the evidence view and the plates. Every control
+/// alternatives in a section closed by default, then the one train shown, the exploded view, the cutaway, the evidence view and the plates. Every control
 /// sends a `ControlCommand` through `Viewer.perform`, as the control channel does, so a setting
 /// checked through the channel is the one a click makes.
 struct SettingsPanel: View {
@@ -78,6 +78,28 @@ struct SettingsPanel: View {
                 Text("Exploded view")
             } footer: {
                 note("Pulls the layers apart along the main axis, shafts and tubes stretching to keep joining them; best with one train. Opens assembled at each launch.")
+            }
+            Section {
+                Picker("Cut", selection: Binding(get: { viewer.cutaway.open == 0 ? nil : viewer.cutaway.kind },
+                                                 set: { run(.cutaway(kind: $0, angle: nil, open: nil)) })) {
+                    Text("None").tag(Cutaway.Kind?.none)
+                    Text("Half").tag(Cutaway.Kind?.some(.half))
+                    Text("Quarter").tag(Cutaway.Kind?.some(.quarter))
+                }
+                .pickerStyle(.segmented)
+                Slider(value: Binding(get: { viewer.cutaway.angle },
+                                      set: { run(.cutaway(kind: viewer.cutaway.kind, angle: $0, open: viewer.cutaway.open)) }),
+                       in: Cutaway.angles, step: 15) {
+                    Text("Facing")
+                } minimumValueLabel: {
+                    Text("0°")
+                } maximumValueLabel: {
+                    Text("360°")
+                }
+            } header: {
+                Text("Cutaway")
+            } footer: {
+                note("Cuts away half or a quarter along the main axis, to see the nested tubes from their gears to their rings; cut faces are hatched red, a modern mark. Facing turns the cut, clockwise from 12 o'clock seen from the front: 90° faces the side view. Opens with nothing cut at each launch.")
             }
             Section {
                 Toggle("Tint by evidence", isOn: Binding(get: { viewer.evidence.tint }, set: { run(.evidence($0)) }))

@@ -6,10 +6,13 @@ import simd
 public struct RenderScene {
     public var camera: Camera
     public var items: [DrawItem]
+    /// What is cut away, if anything (`Cut`, step 19b).
+    public var cut: Cut?
 
-    public init(camera: Camera, items: [DrawItem]) {
+    public init(camera: Camera, items: [DrawItem], cut: Cut? = nil) {
         self.camera = camera
         self.items = items
+        self.cut = cut
     }
 }
 

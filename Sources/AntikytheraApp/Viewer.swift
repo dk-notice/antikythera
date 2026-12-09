@@ -21,6 +21,11 @@ final class Viewer {
     var exploded = ExplodedView.assembled
     /// The ease under way to `exploded`: the amount it started from, and when.
     @ObservationIgnored private var easing: (from: Double, startedAt: ContinuousClock.Instant)?
+    /// The wedge cut away, or being opened or closed to (`Cutaway`, step 19b). Not kept between
+    /// launches: the window opens with nothing cut.
+    var cutaway = Cutaway.closed
+    /// The ease under way to `cutaway`'s opening: the amount open it started from, and when.
+    @ObservationIgnored private var cutEasing: (from: Double, startedAt: ContinuousClock.Instant)?
     /// The reconstruction options shown; under the manual pointer reset, the window keeps the
     /// moment of the last reset here.
     var options: ReconstructionOptions
@@ -117,19 +122,33 @@ final class Viewer {
     /// How far apart the parts are drawn now: on the way to `exploded`, eased in and out over
     /// `ExplodedView.secondsPerAmount` a whole amount, so a change is seen as movement.
     var shownExploded: ExplodedView {
-        guard let easing else { return exploded }
-        let seconds = abs(exploded.amount - easing.from) * ExplodedView.secondsPerAmount
+        ExplodedView(amount: eased(to: exploded.amount, from: easing, secondsPerAmount: ExplodedView.secondsPerAmount))
+    }
+
+    /// The cut as drawn now: opening or closing towards `cutaway`, eased as the exploded view is.
+    var shownCutaway: Cutaway {
+        var shown = cutaway
+        shown.open = eased(to: cutaway.open, from: cutEasing, secondsPerAmount: Cutaway.secondsPerAmount)
+        return shown
+    }
+
+    /// An amount on its way to `target` from where an ease started, over `secondsPerAmount` a
+    /// whole amount, by the window's clock.
+    private func eased(to target: Double, from easing: (from: Double, startedAt: ContinuousClock.Instant)?,
+                       secondsPerAmount: Double) -> Double {
+        guard let easing else { return target }
+        let seconds = abs(target - easing.from) * secondsPerAmount
         let elapsed = clock() - easing.startedAt
         let t = (Double(elapsed.components.seconds) + Double(elapsed.components.attoseconds) * 1e-18) / max(seconds, 1e-9)
-        guard t < 1 else { return exploded }
-        let eased = t * t * (3 - 2 * t)  // smoothstep: starts and stops gently
-        return ExplodedView(amount: easing.from + (exploded.amount - easing.from) * eased)
+        guard t < 1 else { return target }
+        let smooth = t * t * (3 - 2 * t)  // smoothstep: starts and stops gently
+        return easing.from + (target - easing.from) * smooth
     }
 
     /// The scene as the window draws it now.
     func currentScene() -> RenderScene {
         scene.scene(at: moment, camera: camera.camera, plates: plates, options: options, evidence: evidence,
-                    train: train, exploded: shownExploded)
+                    train: train, exploded: shownExploded, cutaway: shownCutaway)
     }
 
     /// Runs one command and returns the reply: what it did, or the readout. A settings command
@@ -203,7 +222,15 @@ final class Viewer {
         case .explode(let target):
             easing = (shownExploded.amount, clock())
             exploded = target
-            return "explode \(ExplodedView.text(target.amount))"
+            return "explode \(Ramp.text(target.amount))"
+        case .cutaway(let kind, let angle, let open):
+            // Kind and angle change at once; only the opening eases. Changing the kind or angle
+            // of an open cut jumps to it.
+            cutEasing = (shownCutaway.open, clock())
+            if let kind { cutaway.kind = kind }
+            if let angle { cutaway.angle = angle }
+            cutaway.open = kind == nil ? 0 : open ?? 1
+            return "cutaway \(cutaway.text)"
         case .readout:
             return Readout.text(at: moment, options: options)
         case .pointerReset(let manual):
@@ -257,11 +284,17 @@ final class Viewer {
             train = nil
             exploded = .assembled
             easing = nil
+            cutaway = .closed
+            cutEasing = nil
             return "settings at their defaults"
         case .video(var movie, let view):
             if let video, video.isWriting { throw CommandError("a movie is already being written: video cancel stops it") }
             movie.camera = view.map(OrbitCamera.init) ?? camera
             if movie.explode == nil { movie.explode = .still(exploded.amount) }
+            if movie.cutaway == nil {
+                movie.cutaway = cutaway
+                movie.cutOpen = .still(cutaway.open)
+            }
             startVideo(movie)
             return "writing \(movie.summary) to \(movie.path)"
         case .videoStatus:

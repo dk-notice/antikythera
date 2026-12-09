@@ -199,7 +199,7 @@ import simd
         guard case .video(let commanded, _) = try ControlCommand.parse("video /tmp/a.mp4 from -204-05-12 to -204-06-12 explode 1:0").get() else {
             Issue.record("not a video"); return
         }
-        #expect(commanded.explode == ExplodedView.Ramp(from: 1, to: 0))
+        #expect(commanded.explode == Ramp(from: 1, to: 0))
 
         for refused in ["--render a.png --explode 0:1", "--render a.png --explode 1.5", "--readout --explode 1", "--explode 1",
                         "--render a.png --explode"] {
