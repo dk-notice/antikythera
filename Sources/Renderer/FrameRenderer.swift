@@ -93,6 +93,15 @@ public final class FrameRenderer {
         meshBounds[handle.index]
     }
 
+    /// Every mesh uploaded so far, by handle.
+    public var uploadedHandles: [MeshHandle] { meshes.indices.map { MeshHandle(index: $0) } }
+
+    /// A mesh read back from its GPU buffers, as uploaded: for checks such as the cutaway's need
+    /// for closed meshes (step 19b). Slow; not for drawing.
+    public func uploadedMesh(_ handle: MeshHandle) -> Mesh {
+        meshes[handle.index].readBack()
+    }
+
     /// Draws `scene` into `target` (of `colorPixelFormat`) and commits it; with a `drawable`,
     /// presents it. Returns the command buffer, so a caller that reads the result can wait for it.
     ///
