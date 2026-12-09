@@ -10,7 +10,7 @@ import Foundation
 /// by "pins, rivets, nails and sliding catches", never screws [FJ2012 §2.4.1].
 ///
 /// Each plate is held as the evidence says:
-/// - **Back plate:** in the case's back, in a frame of wood about 4 mm wide on all sides [J2017
+/// - **Back plate:** in the case's back, in a frame of wood "about 4 mm thick on all sides" [J2017
 ///   ch.3 p.52]: drawn as the walls round its edges, its back face flush with theirs, and a
 ///   rebate's ledge in front of it, so it can't fall in.
 /// - **Main Plate:** on wooden battens along its side edges, fixed to the case's sides [W2006
@@ -34,7 +34,7 @@ import Foundation
 public enum Case {
     // MARK: The box
 
-    /// The walls' thickness: the back plate sat in a wooden frame "about 4 mm" wide on all sides
+    /// The walls' thickness: the back plate sat in a wooden frame "about 4 mm thick on all sides"
     /// [J2017 ch.3 p.52]; taken for the whole box.
     public static let wallThickness = 4.0  // [J2017 ch.3 p.52]
 

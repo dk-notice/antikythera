@@ -35,8 +35,8 @@ import Renderer
     }
 
     /// Nothing in a train floats: every part drawn with one train is held by a part drawn with it,
-    /// by a plate or the case (left to the plates setting: the crank's axle turns in the case),
-    /// or by nothing drawn yet (a gap in the audit).
+    /// by a plate or the case (not drawn with a train: the crank's axle turns in the case), or by
+    /// nothing drawn yet (a gap in the audit).
     @Test func nothingInATrainFloats() throws {
         let plates: Set = ["Back Plate", "Main Plate", "Sub-Plate", "case"]
         for options in Self.optionSets {

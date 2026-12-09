@@ -783,7 +783,7 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
   - **23a — The case:** the simple box of the 2021 model, the front and back faces the plates'
     size [IAM2016 §1.5 (9)], in a wooden frame about 4 mm thick [J2017 ch.3]. The back plate in
     a rebate; the Main Plate on wooden battens fixed to the sides [W2006 p.324–325]; the
-    Parapegma Plates riveted to the frame [IAM2016 §3.2]; the Dial Plate held by four sliding
+    Parapegma Plates riveted to the frame [IAM2016 §3.9]; the Dial Plate held by four sliding
     catches, a thumb button in front and a bolt into a bearing on a Parapegma Plate's back
     [IAM2016 §3.2, §3.9]; a hole in the right wall for the crank's axle. Shown by default, one
     more item under View → Plates (owner, 2026-12-08); the case gaps in `--connections` filled.

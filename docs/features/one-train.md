@@ -99,8 +99,9 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
   parts and the shafts and tubes they turn on (`Trains.drawn`, `MechanismScene.parts(at:…train:)`),
   so no gear floats: shaft l joins the Metonic train's l1 and l2, the fixed tube holds the 51,
   and each nested output tube is drawn with the tubes inside it, in to the center. Only holders
-  are followed there, never drives, so what else turns on a shaft isn't drawn. The plates that
-  hold a part (the back plate, the sub-plate) follow the plates setting. The name set is worked
+  are followed there, never drives, so what else turns on a shaft isn't drawn. The plates and
+  the case that hold a part (the back plate, the sub-plate, the case round the crank's axle)
+  aren't drawn with a train, whatever the plates setting. The name set is worked
   out once per train and options, not every frame.
 
 ## Files
@@ -172,8 +173,8 @@ Two one-off checks:
 - From the front, a planet's ring (and from either face, the Circular Plate) covers its gears; hide
   the plates or look from the side.
 - What turns the parts isn't followed beyond the drawn parts: under Carman & Di Cocco's phase
-  gearing nothing drawn turns the phase sphere, whose turns then print as "?". The case, which
-  holds the crank's axle, is left to the plates setting, not drawn with a train.
+  gearing nothing drawn turns the phase sphere, whose turns then print as "?". The plates and the
+  case, which hold some of a train's parts, aren't drawn with it.
 
 ## Decisions
 

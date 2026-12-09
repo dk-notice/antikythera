@@ -44,7 +44,8 @@ gearing come out of it, front and back.
 
 ## How it works
 
-All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry).
+All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets as shafts
+(`ShaftShape`).
 
 - **The box** (`Case.inside`, `Case.outside`, `Case.depth`):
   - **Inside:** the back plate's rectangle, 171 × 314.5 mm [IAM2016 §1.5 (9)]. The front plates
@@ -83,11 +84,12 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry).
     past the edge. The bearings have a cheek either side of the bolt; the Parapegma Plate's has
     a bridge behind it too.
 - **The crank's hole** (`Case.crankHole`, `crankHoleRadius`): on a1's axis, 0.2 mm wider than
-  the axle. It is cut in a small square block of the right wall, so that the hole's many thin
+  the axle in radius. It is cut in a small square block of the right wall, so that the hole's many thin
   triangles stay in the block. A ray along one long, thin triangle's edge was counted twice by
   `GearLabelTests`' inside check, which then found a label "inside the case".
 - **What holds what** (`Connections`):
-  - The case holds itself: it is where every chain of holders now ends.
+  - The case holds itself (`--connections` prints "itself"): every chain of holders now ends
+    at it.
   - It holds the back plate, the battens, the rails and the crank's axle.
   - The battens hold the Main Plate, the rails the rivets, and the rivets the Parapegma Plates.
   - The Parapegma Plates hold the catch bearings, the bearings the catches, and the catches the
@@ -134,6 +136,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry).
   `SavedSettingsTests/aPlateListKeptBeforeTheMainPlateShowsIt` (a list saved before this step
   shows the case); `LaunchOptionsTests`, `ControlChannelTests/platesCommandShowsAndHidesThePlates`
   with `case`.
+- `ReferenceImageTests`' four pictures re-approved with the case's border and the catches'
+  buttons (owner, 2026-12-08).
 - Faults planted in `Case`: a batten not reaching under the plate, a 30 mm ledge, a rail moved
   over the Dial Plate; `CaseTests` failed for each (one-off, step 23a).
 - Rendered from the front, back and side, exploded and cut away. A running window was driven over

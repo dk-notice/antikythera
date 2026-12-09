@@ -64,11 +64,12 @@ back's depths, needed only the spacers added to the joining kinds.
     end on a layer's face stays on that face, so a pillar standing on b1 still stands on it,
     though the next layer begins at the same depth.
   - A crosswise part moves with the part it sits on: the crank with b1, whose rim it meshes, and
-    the phase device with the Moon pointer. The case's parts move whole with a part too (step
-    23a): the box, its battens and rails stay with b1, so the crank stays in the wall's hole and
-    the plates and gearing come out of the box; the Dial Plate's catches and the Parapegma
-    Plates' rivets and catch bearings go with their plates. Its own axis may lie along b1's for a moment (the
-    phase sphere's at each new and full moon), so it is sorted by name first.
+    the phase device with the Moon pointer. A crosswise part's own axis may lie along b1's for a
+    moment (the phase sphere's at each new and full moon), so it is sorted by name first.
+  - The case's parts move whole with a part too (step 23a): the box, its battens and rails stay
+    with b1, so the crank stays in the wall's hole and the plates and gearing come out of the
+    box; the Dial Plate's catches and the Parapegma Plates' rivets and catch bearings go with
+    their plates.
 - **The stretch** is a scale along the world's z axis multiplied onto the part's transform. The
   shader turns normals with the transform and normalizes them, which is exact for cylinders and
   boxes: their normals lie along the axis or across it.

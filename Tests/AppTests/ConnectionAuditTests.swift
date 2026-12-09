@@ -170,6 +170,8 @@ import Renderer
         #expect(lines.contains { $0.hasPrefix("e4  ") && $0.hasSuffix("held only by a hypothetical part") })
         #expect(!lines.contains { $0.hasPrefix("  step 22:") }, "step 22's gaps are filled")
         #expect(!lines.contains { $0.hasPrefix("  step 23:") }, "step 23a's gaps are filled: the case holds the plates and the crank")
+        #expect(lines.contains { $0.hasPrefix("case  ") && $0.hasSuffix("itself") })
+        #expect(lines.contains("Known gaps: none"))
         #expect(!lines.contains { $0.hasPrefix("  step 16:") }, "step 16's gaps are filled")
         // A gap the owner decided to leave comes last, unplanned: the lunar-day pointer's train.
         let lunar = try LaunchOptions.parse(["--connections", "--calendar-ring", "354"]).get().reconstruction(at: Epoch.moment)

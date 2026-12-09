@@ -13,6 +13,7 @@ e4                          survives, Fragment A  turns with e3                 
 k2                          survives, Fragment A  pin and slot: k1 pin                arbor k2
 arbor b                     reconstructed         turns with b1                       Main Plate
 Main Plate                  survives              fixed                               Main Plate batten
+case                        survives              fixed                               itself
 Mercury follower            hypothetical          pin and slot: Mercury pin           Mercury output tube
 q1                          survives, Fragment C  meshes with b0                      Moon phase sphere arbor
 …
@@ -20,7 +21,8 @@ q1                          survives, Fragment C  meshes with b0                
 Known gaps: none
 ```
 
-With `--calendar-ring 354` one more line comes last, a gap the owner decided to leave:
+With `--calendar-ring 354`, "Known gaps: none" becomes a list with one line, a gap the owner
+decided to leave:
 
 ```
   not planned: its train from b1 [BTDR2020 part 2] (left undrawn, owner, 2026-12-07): lunar-day pointer
