@@ -19,7 +19,8 @@ Games and Callippic pointers point straight down. The Saros pointer (4 cells pas
 the Exeligmos pointer (just past its zero at 1 o'clock) are nearly parallel, as J2020 §5 says
 they were meant to be. Gray circles are the gears' pitch circles behind the plate; the letters in
 the Saros cells are the eclipse glyphs, those in the Metonic cells the months and years, with the
-skipped days inside the innermost turn and the Games and Exeligmos dials' words.*
+skipped days inside the innermost turn and the Games and Exeligmos dials' words; to the right of
+the Saros dial, the Back Plate Inscription ([back-plate-inscription.md](back-plate-inscription.md)).*
 
 ![The back face on 22 February 193 BC](layout-back-193bc.svg)
 
@@ -249,7 +250,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   after a quarter turn, not at it (checked at two of the four: year 4 to 1, and 2 to 3).
 - `LayoutDrawingTests`: the drawing is well-formed SVG with every axis, a divider at every cell
   boundary of both spirals, the five pointers, a line of text for every glyph line and every other
-  inscription, and the 47 skipped-day runs. `LaunchOptionsTests` covers `--layout` and `--face`.
+  inscription, a text for every letter of the Back Plate Inscription, and the 47 skipped-day runs. `LaunchOptionsTests` covers `--layout` and `--face`.
 - `FrontLayoutTests`: the rings in the published order, each starting where the last ends, the
   outer edge 81 mm; the planets' and the true Sun's rings marked hypothetical; the zodiac and calendar in CE2019's proportions, the holes under the calendar
   ring within IAM2016's 74.0 ± 3 mm; Chelai and Skorpios at the lower left; the Date pointer at
