@@ -766,10 +766,15 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
   geocentric longitudes in both windows from `scripts/fetch-planets.py`; faithful, and
   re-anchored on 1977 May 19.
 
-- **22 — The frame:** the Main Plate and what holds the plates: the brackets holding down b1's
-  rim, the spacers (F2021-SI Fig. S16). Moves every depth on the back
-  (`BackLayout.layerMiddles`), so it comes first.
-- **23 — The case and its covers.**
+- **22 — The frame:** the Main Plate between b1 and the back gearing; the four brackets riveted
+  to it holding down b1's rim and the five strip spacers b1 slides on, and the horseshoe spacer
+  under d2 (F2021-SI §5.5.2, Fig. S16); each back arbor in a bearing hole in the Main Plate and
+  the Back Plate; the fixed tube fixed to the Main Plate (F2021-SI p.48); its own View → Plates
+  checkbox. Moves every depth on the back (`BackLayout.layerMiddles`), so it comes first.
+  Agreed with the proposal (owner, 2026-12-08): no metal pillars join the plates, as no source
+  shows any; the wooden case held them (IAM2016 §1.1, §2), so their holders are step 23's.
+- **23 — The case and its covers,** and with them what holds the Main, Back, Dial and Parapegma
+  Plates (owner, 2026-12-08).
 - **24 — Batch-end checks and v0.4.**
 
 ### Batch 5 (v1.0) — Inscriptions
