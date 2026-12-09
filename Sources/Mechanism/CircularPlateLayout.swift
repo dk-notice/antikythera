@@ -282,7 +282,7 @@ public enum CircularPlateLayout {
     public static var follower: FrontGearLayout.Follower {
         let i = trueSunAxis.distance(to: PlanePoint.origin), d = trueSunPinDistance
         return FrontGearLayout.Follower(hubRadius: tubeRadius(.trueSun) + 1.0, length: i + d + 2.0, width: 3.0,
-                                        slot: (i - d - 1.0)...(i + d + 1.0), slotWidth: 2 * FrontGearLayout.pinRadius + 0.2)  // chosen (step 7d)
+                                        slot: (i - d - 1.0)...(i + d + 1.0), slotWidth: slotWidth)  // chosen (step 7d)
     }
 
     // MARK: The output tubes
