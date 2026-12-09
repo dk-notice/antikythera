@@ -137,11 +137,6 @@ enum LayoutDrawing {
     static func x(_ p: PlanePoint) -> Double { -p.x }
     static func y(_ p: PlanePoint) -> Double { -p.y }
 
-    static func towards(_ a: PlanePoint, _ b: PlanePoint, _ distance: Double) -> PlanePoint {
-        let length = a.distance(to: b)
-        return PlanePoint(x: a.x + (b.x - a.x) * distance / length, y: a.y + (b.y - a.y) * distance / length)
-    }
-
     static func line(_ a: PlanePoint, _ b: PlanePoint, color: String, width: Double, kind: String) -> String {
         ##"<line class="\##(kind)" x1="\##(f(x(a)))" y1="\##(f(y(a)))" x2="\##(f(x(b)))" y2="\##(f(y(b)))" stroke="\##(color)" stroke-width="\##(f(width))" stroke-linecap="round"/>"##
     }
