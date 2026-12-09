@@ -37,7 +37,8 @@ import simd
         }
         let parts = scene.labelled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: .standard))
         let gears = Set(GearLabel.gears.map(\.label)).subtracting(Self.unlabelled)
-        let labelled = parts.filter { $0.label != nil }.map(\.name)
+        // The plates and brackets are labelled too (step 20c, `PartLabelTests`).
+        let labelled = parts.filter { $0.label != nil && PartLabel.entry($0.name) == nil }.map(\.name)
         #expect(labelled.count == Set(labelled).count, "a gear labelled twice")
         #expect(Set(labelled) == Set(parts.map(\.name)).intersection(gears))
     }

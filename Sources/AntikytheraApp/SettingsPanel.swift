@@ -111,7 +111,7 @@ struct SettingsPanel: View {
                 note("Bronze survives in the fragments; blue is lost but reconstructed from the evidence; pale is hypothetical. Hiding the hypothetical parts leaves only what the evidence supports.")
             }
             Section {
-                Toggle("Gear labels", isOn: Binding(get: { viewer.labels }, set: { run(.labels($0)) }))
+                Toggle("Labels", isOn: Binding(get: { viewer.labels }, set: { run(.labels($0)) }))
             } header: {
                 Text("Labels")
             } footer: {

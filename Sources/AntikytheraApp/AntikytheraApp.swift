@@ -91,7 +91,7 @@ struct AntikytheraApp: App {
                                                              set: { _ = try? viewer.perform(.evidence($0)) }))
                     Toggle("Hide Hypothetical Parts", isOn: Binding(get: { viewer.evidence.hidesHypothetical },
                                                                     set: { _ = try? viewer.perform(.hypothetical(!$0)) }))
-                    Toggle("Gear Labels", isOn: Binding(get: { viewer.labels }, set: { _ = try? viewer.perform(.labels($0)) }))
+                    Toggle("Labels", isOn: Binding(get: { viewer.labels }, set: { _ = try? viewer.perform(.labels($0)) }))
                         .keyboardShortcut("l", modifiers: [.command, .option])
                     Button("Reset Spiral Pointers") { _ = try? viewer.perform(.reset) }
                         .keyboardShortcut("r", modifiers: [.command, .shift])
