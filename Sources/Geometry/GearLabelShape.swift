@@ -7,8 +7,8 @@ import Mechanism
 ///
 /// The letters run clockwise round the rim just inside the teeth's roots, their tops outward.
 /// Each face is fitted on its own: the longest of the gear's texts at the largest letter height
-/// that stays on metal (inside the roots, clear of every hole in the face, of what passes through
-/// the center and of anything standing on the face), tried at 12, 6, 3 and 9 o'clock; failing
+/// that stays on metal (inside the roots, clear of every hole in the face and of what passes
+/// through the center), tried at 12, 6, 3 and 9 o'clock; failing
 /// that a shorter text; failing every one, no label on that face.
 public enum GearLabelShape {
     /// DIN, the typeface of engraved industrial plates: plain and clearly modern, unlike the
@@ -33,17 +33,6 @@ public enum GearLabelShape {
     /// cross a hole's corner between its two ends.
     static let checkStep = 0.05  // millimeters; chosen (step 20b), as `LetteringShape.maxCurveStep`
 
-    /// A round obstacle on the face: a pin standing on it, a post.
-    public struct KeepOut: Sendable {
-        public let center: SIMD2<Double>
-        public let radius: Double
-
-        public init(center: SIMD2<Double>, radius: Double) {
-            self.center = center
-            self.radius = radius
-        }
-    }
-
     /// One face's label as fitted: its text, the capitals' height, and its letters' outlines in
     /// the gear's frame.
     public struct Label: Sendable {
@@ -53,15 +42,14 @@ public enum GearLabelShape {
     }
 
     /// The label for one face of a gear whose metal reaches out to `radius` (its roots), with
-    /// `holes` through it (`GearShape.outline`), something `clearOf` this radius through its
-    /// center, and `keepOuts` standing on that face; `seenFromBack` for the face towards −z, whose
+    /// `holes` through it (`GearShape.outline`) and something `clearOf` this radius through its
+    /// center; `seenFromBack` for the face towards −z, whose
     /// letters are mirrored so they read from behind. Nil if none of `texts` fits.
     public static func fit(_ texts: [String], within radius: Double, holes: [[SIMD2<Double>]], clearOf center: Double,
-                           keepOuts: [KeepOut] = [], seenFromBack: Bool) -> Label? {
+                           seenFromBack: Bool) -> Label? {
         // Fitted as read: the back face's holes mirrored first, the letters mirrored back after.
         func asRead(_ p: SIMD2<Double>) -> SIMD2<Double> { seenFromBack ? SIMD2(-p.x, p.y) : p }
         let holes = holes.map { $0.map(asRead) }
-        let keepOuts = keepOuts.map { KeepOut(center: asRead($0.center), radius: $0.radius) }
         for text in texts {
             for height in heights {
                 let loops = LetteringShape.letterLoops(text, height: height, font: fontName)
@@ -78,7 +66,7 @@ public enum GearLabelShape {
                                          clockwiseFromTwelve: direction, height: height)
                     let placed = loops.map { $0.map { LetteringShape.place($0, on: line) } }
                     let points = placed.flatMap { along(Array($0.map { SIMD2($0.x, $0.y) })) }
-                    guard points.allSatisfy({ fits($0, within: radius, holes: holes, clearOf: center, keepOuts: keepOuts) }) else { continue }
+                    guard points.allSatisfy({ fits($0, within: radius, holes: holes, clearOf: center) }) else { continue }
                     let inGear = placed.map { $0.map { p in asRead(SIMD2(p.x, p.y)) }.map { PlanePoint(x: $0.x, y: $0.y) } }
                     return Label(text: text, height: height, outlines: LetteringShape.outlines(from: inGear))
                 }
@@ -113,14 +101,9 @@ public enum GearLabelShape {
     }
 
     /// Whether a point of a letter is on metal with the margin round it.
-    static func fits(_ p: SIMD2<Double>, within radius: Double, holes: [[SIMD2<Double>]], clearOf center: Double,
-                     keepOuts: [KeepOut]) -> Bool {
+    static func fits(_ p: SIMD2<Double>, within radius: Double, holes: [[SIMD2<Double>]], clearOf center: Double) -> Bool {
         let r = (p * p).sum().squareRoot()
         guard r <= radius - margin, r >= center + margin else { return false }
-        for keepOut in keepOuts {
-            let d = p - keepOut.center
-            if (d * d).sum().squareRoot() < keepOut.radius + margin { return false }
-        }
         for hole in holes {
             if LetteringShape.contains(hole, p) || distance(from: p, to: hole) < margin { return false }
         }

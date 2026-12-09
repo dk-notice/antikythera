@@ -20,9 +20,6 @@ final class GearLabels {
         let holes: [[SIMD2<Double>]]
         /// The radius of what passes through its center.
         let clearOf: Double
-        /// What stands on its front (+z) face and on its back face.
-        var frontKeepOuts: [GearLabelShape.KeepOut] = []
-        var backKeepOuts: [GearLabelShape.KeepOut] = []
         /// Its faces that can carry a label: both for a flat gear, only the back for a crown gear,
         /// whose teeth stand on its front.
         var faces: [Bool] = [false, true]  // seen from the back
@@ -64,7 +61,7 @@ final class GearLabels {
     nonisolated static func labels(for face: Face) -> [(seenFromBack: Bool, label: GearLabelShape.Label)] {
         face.faces.compactMap { seenFromBack in
             GearLabelShape.fit(GearLabel.texts(for: face.spec), within: face.radius, holes: face.holes, clearOf: face.clearOf,
-                               keepOuts: seenFromBack ? face.backKeepOuts : face.frontKeepOuts, seenFromBack: seenFromBack)
+                               seenFromBack: seenFromBack)
                 .map { (seenFromBack, $0) }
         }
     }

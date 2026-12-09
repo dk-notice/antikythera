@@ -14,10 +14,10 @@ import simd
 
     /// The gears too small for even their name, with the reason, so a change that loses a label
     /// shows here.
-    static let unlabelled: Set = ["b0"]  // 2.6 mm to its roots, with a 1.6 mm bore for the Moon's arbor
+    static let unlabelled: Set = ["b0"]  // 2.6 mm to its roots, with a bore 1.6 mm in radius for the Moon's arbor
 
-    /// Every gear drawn carries a label, on both faces (a crown gear on its back), but the few too
-    /// small; a part that isn't a gear carries none.
+    /// Every gear drawn carries its whole mark, on both faces (a crown gear on its back), but the
+    /// few too small; a part that isn't a gear carries none.
     @Test func everyGearIsLabelledOnEachFace() throws {
         let renderer = try FrameRenderer()
         let scene = try MechanismScene(renderer: renderer)
@@ -30,8 +30,9 @@ import simd
                 continue
             }
             #expect(labels.map(\.seenFromBack) == face.faces, "\(face.spec.label): \(labels.map(\.label.text))")
+            // With the defaults every one fits the whole mark: a change that shortens one shows here.
             for (_, label) in labels {
-                #expect(GearLabel.texts(for: face.spec).contains(label.text), "\(face.spec.label): \(label.text)")
+                #expect(label.text == GearLabel.texts(for: face.spec)[0], "\(face.spec.label): \(label.text)")
             }
         }
         let parts = scene.labelled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: .standard))

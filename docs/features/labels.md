@@ -47,9 +47,10 @@ shade of its gear's tint.
 - **The fit** is Geometry's `GearLabelShape.fit`. The letters' outlines come from Core Text in
   DIN Condensed Bold (it ships with macOS), the same text-as-geometry route as the eclipse glyphs
   (`LetteringShape`). They run clockwise round a circle, tops outward, the highest point
-  0.25 mm inside the teeth's roots. A placement fits when every point along every letter's outline
+  0.25 mm inside the edge of the metal: the teeth's roots, or a crown gear's rim. A placement fits when every point along every letter's outline
   (at most 0.05 mm apart) is on metal with 0.25 mm to spare: inside the roots, clear of every hole
-  in the face (spoke openings, slots, bores) and of what passes through the center. Tried in
+  in the face (spoke openings, slots, bores) and of what passes through the center. Nothing standing
+  on a face is avoided by the fit; `GearLabelTests` checks that no label ends up under one. Tried in
   order: the longest text first, at capital heights 1.0, 0.8 and 0.6 mm, centered at 12, 6, 3 and
   9 o'clock; the first that fits is kept. A label sweeps at most half way round its gear.
 - **The faces.** A flat gear is fitted on each face on its own; the back face's letters are
@@ -73,7 +74,8 @@ shade of its gear's tint.
   the face it is fitted to.
 - `Sources/AntikytheraApp/GearLabels.swift`: each gear's face, the labels built and uploaded, the
   darker material; `ScenePart.label`; `MechanismScene.labelled`.
-- The switch: `LaunchOptions` (`--labels`), `ControlCommand` (`labels`), `Viewer.labels`,
+- The switch: `LaunchOptions` (`--labels`), passed on by `AntikytheraMain` (`--render`,
+  `--video`) and `Movie.write`, `ControlCommand` (`labels`), `Viewer.labels`,
   `SavedSettings`, `SettingsPanel`, the View menu in `AntikytheraApp`.
 - Tests: `Tests/MechanismTests/GearLabelTextTests.swift`, `Tests/AppTests/GearLabelTests.swift`.
 
@@ -83,8 +85,8 @@ shade of its gear's tint.
   fragments, a name that already gives its teeth.
 - `GearLabelTextTests/everyLabelComesFromTheGearsData`: every gear's full label starts with its
   name, gives its teeth, and ends with the source its `Connections` class gives.
-- `GearLabelTests/everyGearIsLabelledOnEachFace`: every gear drawn has a face to label and a label
-  on each, but b0; a part that isn't a gear has none.
+- `GearLabelTests/everyGearIsLabelledOnEachFace`: every gear drawn has a face to label and the
+  whole mark on each, but b0; a part that isn't a gear has none.
 - `GearLabelTests/largeGearsCarryTheWholeMark`: b1, e3, d2, m1 and Mars's output gear carry the
   full mark at 1 mm.
 - `GearLabelTests/everyLabelIsOnItsGearAndClearOfOthers`: drawn with every plate, at the epoch and
@@ -96,7 +98,7 @@ shade of its gear's tint.
   and cutaway, each label is drawn right after its gear, in the same place, in a darker shade.
 - `CutawayTests/everyDrawnMeshIsClosed` builds and checks the labels' meshes too.
 - The switch: `LaunchOptionsTests/labelsAreOffUnlessAskedFor`, `refusesWhatItCantDo`,
-  `ControlChannelTests` (`labels on` adds an item per label, `off` takes them away),
+  `ControlChannelTests` (`labels on` adds items to the scene, `labels off` takes them away),
   `SavedSettingsTests/everySettingComesBackAtTheNextLaunch`.
 - Looked at in the window over the control channel: the Saros train from the back, pulled apart,
   and the front gearing close up; labels on the rims, the right way round from the side they face,
@@ -113,8 +115,8 @@ shade of its gear's tint.
 
 - The letters are 0.6 to 1 mm tall, so they can only be read zoomed in: one train or the exploded
   view, close up. From a whole-machine view they are a fine line on each rim.
-- b0 has no label: 2.6 mm to its roots, with a 1.6 mm bore.
-- On the smallest gears (h2, m2, n2, p2) the mark sweeps up to half way round.
+- b0 has no label: 2.6 mm to its roots, with a bore 3.2 mm across.
+- On the smallest gears the mark sweeps up to half way round.
 - Only gears are labelled. Plates and brackets with a flat face are step 20c, if wanted.
 - The first frame with labels on builds them all: about 0.3 s.
 
