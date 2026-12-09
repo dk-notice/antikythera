@@ -12,17 +12,17 @@ o1                          survives, Fragment B  meshes with n3                
 e4                          survives, Fragment A  turns with e3                       e4 post, held only by a hypothetical part
 k2                          survives, Fragment A  pin and slot: k1 pin                arbor k2
 arbor b                     reconstructed         turns with b1                       Main Plate
-Main Plate                  survives              fixed                               nothing drawn (gap)
+Main Plate                  survives              fixed                               Main Plate batten
+case                        survives              fixed                               itself
 Mercury follower            hypothetical          pin and slot: Mercury pin           Mercury output tube
 q1                          survives, Fragment C  meshes with b0                      Moon phase sphere arbor
 …
 
-Known gaps, by the step that adds what is missing:
-  step 23: the wooden case that holds the plates: Main Plate, Back Plate, Dial Plate, Parapegma Plate
-  step 23: the crank axle's bearing in the case: crank axle
+Known gaps: none
 ```
 
-With `--calendar-ring 354` one more line comes last, a gap the owner decided to leave:
+With `--calendar-ring 354`, "Known gaps: none" becomes a list with one line, a gap the owner
+decided to leave:
 
 ```
   not planned: its train from b1 [BTDR2020 part 2] (left undrawn, owner, 2026-12-07): lunar-day pointer
@@ -115,12 +115,13 @@ printout test runs `--dragon-hand off`, and `--calendar-ring 354` for the unplan
 - `everyDrawnPartHasAnEntry` and `everyEntryIsDrawnWithSomeOptions`: the table and the scene agree
   both ways, and no name is listed twice.
 - `everyDrawnPartIsDrivenAndHeldOrAKnownGap`: each driver and holder is drawn in the same scene,
-  and a missing one has a gap naming a later step or the owner's dated decision.
+  and a missing one has a gap naming a later step or the owner's dated decision; only the case
+  has no holder and no gap.
 - `everyChainOfDrivesEndsAtTheCrankOrSomethingFixed`: drives never loop; a chain ends at something
   fixed, at the crank's knob or the calendar ring (by hand), or at a known gap; b1's chain ends at
   the knob.
-- `everyChainOfHoldersEndsAtAKnownGap`: holders never loop and end at a part held by nothing
-  drawn, with its gap.
+- `everyChainOfHoldersEndsAtTheCase`: holders never loop and end at the wooden case
+  ([case.md](case.md)), the one part that holds itself (step 23a).
 - `hidingHypotheticalPartsLeavesOnlyMarkedPartsUnheld`: with the hypothetical parts hidden, every
   part that loses its holder is one the printout marks, e4 and arbor k2 among them.
 - `spokeFixingsHoldWhatThe2021ModelSays`: Venus's arbor held by its bracket, on Spoke C's flat, on

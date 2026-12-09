@@ -83,6 +83,20 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// b1's four brackets and five spacers, and the spacer on axis d: in the CT of Fragment A
         /// [F2021-SI §5.5.2, Fig. S16a–c].
         case frameFitting
+        /// The wooden case: parts of it survive in Fragments A, F and 14 [FJ2012 §1.4.1; W2006
+        /// p.324–325].
+        case caseWood
+        /// The battens behind the Main Plate's side edges: one is stuck to its back in Fragment A
+        /// [W2006 p.324].
+        case batten
+        /// The rails behind the Parapegma Plates' dial-side edges: this project's interpretation of
+        /// "the wooden frame" they were riveted to [IAM2016 §3.9] (step 23a).
+        case parapegmaRail
+        /// The rivets through the Parapegma Plates: one survives, in Fragment 20 [IAM2016 §3.9].
+        case parapegmaRivet
+        /// The Dial Plate's sliding catches and their bearings on the Parapegma Plates: one catch and
+        /// one bearing survive in Fragment C [IAM2016 §3.2, §3.9].
+        case dialPlateCatch
 
         // The front plates and b1.
         /// The Dial Plate round the dial, with the zodiac and the calendar ring's sink: Fragment C,
@@ -139,10 +153,11 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
 
     public static func part(_ part: Part) -> Evidence {
         switch part {
-        case .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
+        case .caseWood, .batten, .parapegmaRivet, .dialPlateCatch,
+             .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
              .fragmentD, .spokeDBlock, .spokeFixing, .crankAxle:
             .survives
-        case .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,
+        case .parapegmaRail, .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,
              .datePointer, .moonPointer:
             .reconstructed
         case .callippicScale, .callippicPointer, .lunarTableFixing, .crankKnob, .frontGearing, .planetRing, .trueSun,

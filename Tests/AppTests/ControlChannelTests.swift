@@ -263,7 +263,7 @@ import Renderer
         defer { channel.close() }
         func frame() throws -> [UInt8] { try renderer.renderOffscreen(viewer.currentScene(), width: 160, height: 100).bgraBytes }
 
-        #expect(viewer.plates == [.back, .front, .circular, .display, .main])
+        #expect(viewer.plates == [.back, .front, .circular, .display, .main, .woodenCase])
         let covered = try frame()
         #expect(try await Self.send("plates none", to: path) == "plates none\n")
         #expect(viewer.plates.isEmpty)
@@ -271,8 +271,8 @@ import Renderer
         #expect(gearing != covered)
         #expect(try await Self.send("plates back", to: path) == "plates back\n")
         #expect(viewer.plates == [.back])
-        #expect(try await Self.send("plates front,back,circular,display,main", to: path) == "plates back,circular,display,front,main\n")
-        #expect(viewer.plates == [.front, .back, .circular, .display, .main])
+        #expect(try await Self.send("plates front,back,circular,display,main,case", to: path) == "plates back,case,circular,display,front,main\n")
+        #expect(viewer.plates == [.front, .back, .circular, .display, .main, .woodenCase])
         #expect(try frame() == covered)
         _ = try await Self.send("view front", to: path)
         #expect(try await Self.send("plates display", to: path) == "plates display\n")

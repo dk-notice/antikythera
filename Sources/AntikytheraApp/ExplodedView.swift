@@ -15,7 +15,10 @@ import simd
 ///   or named as one of `joiningKinds`) run between layers. They don't make layers; they stretch
 ///   so they still reach every layer they reached assembled.
 /// - **Crosswise parts** (the crank, q1 and the phase device, turning about axes across b1's)
-///   move, unstretched, with the layer part they sit on (`crosswiseAnchors`).
+///   move, unstretched, with the layer part they sit on (`anchors`).
+/// - **The case and its fixings** (step 23a) move with what they belong to, also by `anchors`:
+///   the box, its battens and rails stay with b1, so the plates and gearing come out of it; the
+///   catches and rivets go with their plates.
 ///
 /// The layer holding b1's center (the origin) stays put; each layer in front of it moves forward
 /// by `gap` × amount for every layer between, each behind it backward. Between two layers the
@@ -50,7 +53,7 @@ struct ExplodedView: Equatable {
         return zip(parts, shapes).map { part, shape in
             var part = part
             var moved = shape
-            if case .crosswise = shape, let anchor = Self.crosswiseAnchors[part.name].flatMap({ anchors[$0] }),
+            if case .crosswise = shape, let anchor = Self.anchors[part.name].flatMap({ anchors[$0] }),
                case .layer = anchor {
                 moved = anchor
             }
@@ -62,7 +65,16 @@ struct ExplodedView: Equatable {
     /// What each crosswise part sits on, and so moves with: the crank meshes with b1's rim, and
     /// the phase device rides on the Moon pointer. A new crosswise part needs an entry
     /// (`ExplodedViewTests/everyCrosswisePartHasAnAnchor`).
-    static let crosswiseAnchors = ["a1": "b1", "crank axle": "b1", "crank knob": "b1",
+    ///
+    /// The case's parts aren't crosswise, but move whole with a part too (step 23a). The box stays
+    /// with b1: the crank turns in its wall, and stretched, the wall's hole would slide off the
+    /// axle; so the plates and the gearing come out of it, front and back. Its battens and rails
+    /// stay in it; the Dial Plate's catches and the Parapegma Plates' rivets and catch bearings
+    /// go with their plates, rather than make thin layers of their own.
+    static let anchors = ["a1": "b1", "crank axle": "b1", "crank knob": "b1",
+                          "case": "b1", "Main Plate batten": "b1", "Parapegma rail": "b1",
+                          "Dial Plate catch": "Dial Plate", "Parapegma catch bearing": "Parapegma Plate",
+                          "Parapegma rivet": "Parapegma Plate",
                                    "q1": "Moon pointer", "Moon phase sphere arbor": "Moon pointer", "Moon phase sphere": "Moon pointer"]
 
     /// How a part takes part in the explosion, with its span of depth (world z, millimeters).
@@ -76,7 +88,7 @@ struct ExplodedView: Equatable {
         let t = item.transform
         let origin = Double(t.columns.3.z)
         // By name first: the phase sphere's own axis lies along b1's at every new and full moon.
-        if crosswiseAnchors[name] != nil { return .crosswise(at: origin) }
+        if anchors[name] != nil { return .crosswise(at: origin) }
         // A part turned only about b1's axis (or flipped to face the back, or stretched along
         // it) keeps its own z along the world's; anything else turns about an axis across it.
         guard abs(t.columns.2.x) < 1e-4, abs(t.columns.2.y) < 1e-4, t.columns.2.z != 0 else { return .crosswise(at: origin) }

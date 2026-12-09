@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), done: tagged `v0.3`. Batch 4, "Frame and case", under way: step 22 done. Next: step 23, the case. `v1.0` ends batch 5.
+**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), done: tagged `v0.3`. Batch 4, "Frame and case", under way: steps 22 and 23a done. Next: step 23b, the covers. `v1.0` ends batch 5.
 
 ## Finished steps
 
@@ -57,6 +57,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 21b | The planet rings against JPL's geocentric longitudes in 205–150 BC and AD 1950–2004 (`PlanetRingSkyTests`): each ring's error within 1° of what circles leave out of Kepler's ellipses, set at the epoch, re-anchored on 1977 May 19 and run on faithfully; the review's sign fault and two others now caught |
 | 22 | The frame: the Main Plate behind layer 2 [F2008-SI Fig. 14], b1's four brackets and five spacers and d2's spacer placed from F2021-SI Fig. S16, every back arbor in a bearing in the Main Plate (f's in the back plate), the fixed tube standing on the Main Plate, holes for the arbors in both plates, `main` in the plates setting ([frame.md](features/frame.md)) |
 | Cleanup | `/simplify` over all of `Sources/` in four areas at once, no behavior change: shared helpers for repeated code (`Outline.hole`, `Outline.rectangle`, `Mesh.moved(byZ:)`, `FrontGearAngles.pin(on:)`, `Trains.connections`, `Arbor.labels`, `LayoutDrawing.document`, `AntikytheraMain.report`), copies of existing functions and two unused declarations removed; outputs, renders and every mesh checked byte-identical with step 22's (`docs/howto.md`, "Checking a cleanup") |
+| 23a | The case ([case.md](features/case.md)): a wooden box 4 mm thick round the plates' face [J2017 ch.3], the back plate in a rebate, the Main Plate on battens fixed to the sides [W2006 p.324–325], the Parapegma Plates riveted to rails behind their dial-side edges [IAM2016 §3.9], the Dial Plate's four sliding catches in bearings on the Parapegma Plates [IAM2016 §3.2], the crank's axle through a hole in the right wall; `case` in the plates setting, shown by default (owner, 2026-12-08); every chain of holders now ends at the case; it stays put in the exploded view |
 
 ## Batch-end checks
 
@@ -778,7 +779,18 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
   Found while building: the plate stands behind layer 2, not right behind b1 (F2008-SI Fig. 14,
   F2021-SI Fig. S16f), and f's arbor is held by the back plate, as d2 turns in front of it.
 - **23 — The case and its covers,** and with them what holds the Main, Back, Dial and Parapegma
-  Plates (owner, 2026-12-08).
+  Plates (owner, 2026-12-08). Split in two with the proposal (owner, 2026-12-08):
+  - **23a — The case:** the simple box of the 2021 model, the front and back faces the plates'
+    size [IAM2016 §1.5 (9)], in a wooden frame about 4 mm thick [J2017 ch.3]. The back plate in
+    a rebate; the Main Plate on wooden battens fixed to the sides [W2006 p.324–325]; the
+    Parapegma Plates riveted to the frame [IAM2016 §3.9]; the Dial Plate held by four sliding
+    catches, a thumb button in front and a bolt into a bearing on a Parapegma Plate's back
+    [IAM2016 §3.2, §3.9]; a hole in the right wall for the crank's axle. Shown by default, one
+    more item under View → Plates (owner, 2026-12-08); the case gaps in `--connections` filled.
+  - **23b — The covers:** the front cover, by default the 2021 model's 128.8 mm square plate
+    framed by Fragment 3's moulding [F2021-SI §2.4.2], and the back cover, held off by the back
+    pointers [IAM2016 §5.1]. Whether they are shown by default, and the whole-face front cover
+    as an alternative, settled with its proposal.
 - **24 — Batch-end checks and v0.4.**
 
 ### Batch 5 (v1.0) — Inscriptions

@@ -213,6 +213,9 @@ public enum FrontLayout {
     public static let plateGap = 1.0  // chosen: not published (step 4a)
     /// The front plates' middle plane, millimeters along +Z from b1's middle.
     public static let plateMiddle = GearSpec.b1.thickness / 2 + longHeight + plateGap + plateThickness / 2
+    /// The front plates' front and back faces.
+    public static var plateFront: Double { plateMiddle + plateThickness / 2 }
+    public static var plateBack: Double { plateMiddle - plateThickness / 2 }
     /// The Dial Plate's round cutout, which the ring display fills: "approximately 132 mm" across
     /// [IAM2016 §3 (2)], taken as the zodiac's inner edge (66.54 mm radius), since the zodiac is
     /// engraved on the plate round it.

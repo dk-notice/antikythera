@@ -47,7 +47,8 @@ import Renderer
     @Test func everyDrawnPartIsDrivenAndHeldOrAKnownGap() throws {
         for (options, names) in try Self.drawn() {
             for entry in Connections.all(options) where names.contains(entry.part) {
-                if entry.drive == nil || entry.heldBy == nil {
+                // The case holds itself (step 23a): it is the one part with no holder and no gap.
+                if entry.drive == nil || (entry.heldBy == nil && entry.part != "case") {
                     #expect(!entry.gaps.isEmpty, "\(entry.part) has no driver or holder and no gap")
                 }
                 if let source = entry.drive?.source {
@@ -96,9 +97,10 @@ import Renderer
         }
     }
 
-    /// Following the holders never loops, and ends at a part whose holder is a gap: today the
-    /// case that holds the plates and the crank's bearing (both step 23).
-    @Test func everyChainOfHoldersEndsAtAKnownGap() {
+    /// Following the holders never loops, and ends at the wooden case (step 23a), which holds
+    /// every plate and the crank's axle. A chain that ended at a gap instead would be a part
+    /// left floating; none does today.
+    @Test func everyChainOfHoldersEndsAtTheCase() {
         for options in Self.optionSets {
             let entries = Dictionary(uniqueKeysWithValues: Connections.all(options).map { ($0.part, $0) })
             for start in entries.values {
@@ -108,7 +110,7 @@ import Renderer
                     guard seen.count < entries.count else { break }
                     part = next
                 }
-                #expect(part.heldBy == nil && !part.gaps.isEmpty, "\(start.part)'s holders end at \(part.part)")
+                #expect(part.part == "case" && part.heldBy == nil, "\(start.part)'s holders end at \(part.part)")
             }
         }
     }
@@ -166,9 +168,10 @@ import Renderer
         #expect(!lines.contains { $0.hasPrefix("Dragon Hand  ") }, "the Dragon Hand isn't drawn with --dragon-hand off")
         #expect(lines.contains { $0.hasPrefix("Not drawn with these options:") && $0.contains("Dragon Hand") })
         #expect(lines.contains { $0.hasPrefix("e4  ") && $0.hasSuffix("held only by a hypothetical part") })
-        #expect(lines.contains { $0.hasPrefix("  step 23:") && $0.contains("Main Plate") && $0.contains("Back Plate") })
         #expect(!lines.contains { $0.hasPrefix("  step 22:") }, "step 22's gaps are filled")
-        #expect(lines.contains { $0.hasPrefix("  step 23:") && $0.contains("crank axle") })
+        #expect(!lines.contains { $0.hasPrefix("  step 23:") }, "step 23a's gaps are filled: the case holds the plates and the crank")
+        #expect(lines.contains { $0.hasPrefix("case  ") && $0.hasSuffix("itself") })
+        #expect(lines.contains("Known gaps: none"))
         #expect(!lines.contains { $0.hasPrefix("  step 16:") }, "step 16's gaps are filled")
         // A gap the owner decided to leave comes last, unplanned: the lunar-day pointer's train.
         let lunar = try LaunchOptions.parse(["--connections", "--calendar-ring", "354"]).get().reconstruction(at: Epoch.moment)

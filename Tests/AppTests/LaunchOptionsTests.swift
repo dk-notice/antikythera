@@ -111,10 +111,11 @@ import Mechanism
         #expect(options.date?.year == -194)
     }
 
-    /// All four plates (the two that carry the dials, the Circular Plate and the Main Plate) and
-    /// the ring display are drawn unless the list says otherwise.
+    /// All four plates (the two that carry the dials, the Circular Plate and the Main Plate), the
+    /// ring display and the case are drawn unless the list says otherwise.
     @Test func allPlatesAreShownUnlessListed() throws {
-        #expect(try #require(parse("--render a.png")).plates == [.back, .front, .circular, .display, .main])
+        #expect(try #require(parse("--render a.png")).plates == [.back, .front, .circular, .display, .main, .woodenCase])
+        #expect(try #require(parse("--render a.png --plates case")).plates == [.woodenCase])
         #expect(try #require(parse("--render a.png --plates back,display")).plates == [.back, .display])
         #expect(try #require(parse("--render a.png --plates front,circular")).plates == [.front, .circular])
         #expect(try #require(parse("--render a.png --plates front,back")).plates == [.front, .back])

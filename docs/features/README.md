@@ -24,6 +24,7 @@ For the terms and how the code is laid out, see [how-it-works.md](../how-it-work
 | [Main drive wheel (b1)](main-drive-wheel.md) | b1's angle from the date, and its shape |
 | [Back gearing, the back dials and the epoch](back-gearing.md) | Every back arbor's exact turns, each back dial's reading by name and position, and the epoch check |
 | [The back gearing in 3D](back-gearing-3d.md) | Every fixed-axis gear behind b1 drawn in its layer, teeth meshing at every date; the shafts; the plates shown or hidden |
+| [The case](case.md) | The wooden box round the plates' face; the back plate in its rebate, the Main Plate on battens, the Parapegma Plates riveted to rails, the Dial Plate's sliding catches, the crank's hole in the right wall (`--plates … case`) |
 | [The frame](frame.md) | The Main Plate between b1 and the back gearing, b1's brackets and spacers, d2's spacer, the arbors' bearings in the plates (`--plates … main`) |
 | [The back dials in 3D](back-dials-3d.md) | The back plate with the spirals' slot, the engraved scales and small dials, the eclipse glyphs in Greek letters, the five pointers and the spiral pointers' followers; the back plate shown by default |
 | [Layout of both faces](layout.md) | Back: where every arbor stands, the gears' layers, the back plate, the spirals and small dials, each pointer's direction. Front: the dial's rings, the zodiac's place, b1 and the Date pointer against it, the pillars, Strap, gearing and plates. The `--layout` drawings, and one train's drawn flat (`--layout --train`) |

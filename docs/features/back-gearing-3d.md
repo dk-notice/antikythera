@@ -128,8 +128,8 @@ Main Plate ([frame.md](frame.md)), and one for the front's ring display. All are
 - `BackLayoutTests/gearsInDifferentLayersAreApartFrontToBack`: gears in different layers never
   touch front to back, and all lie behind b1 and in front of the back plate.
   `frontPlatesStandInFrontOfThePillars`.
-- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: all four plates and the ring
-  display shown at first, `plates none` changes the frame, `plates front,back,circular,display,main`
+- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: all four plates, the ring display
+  and the case shown at first, `plates none` changes the frame, `plates front,back,circular,display,main,case`
   brings back the same frame,
   `plates side` is refused. `LaunchOptionsTests/allPlatesAreShownUnlessListed`, and refusals in
   `refusesWhatItCantDo`.
@@ -164,8 +164,8 @@ Main Plate ([frame.md](frame.md)), and one for the front's ring display. All are
 ## Known limits
 
 - k2's bracket and e4's posts are our interpretation: no paper shows how either was held.
-- Nothing drawn holds the plates yet: the case will (step 23). The Main Plate and the arbors'
-  bearings: [frame.md](frame.md).
+- The Main Plate and the arbors' bearings: [frame.md](frame.md); what holds the plates:
+  [case.md](case.md).
 - The slot's clearance (0.3 mm either side of the pin) and the pin's stick-out are wider than a
   working part's, so the pin shows; the motion uses the published 1.1 and 9.6 mm only.
 - The Parapegma Plates are plain slabs (Part 2). Only the Main Plate and the back plate have holes

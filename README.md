@@ -28,7 +28,7 @@ the first time, whether to open an app downloaded from the internet. What each v
 [CHANGELOG.md](CHANGELOG.md).
 
 **Status:** an early preview (v0.3). The whole mechanism works, front and back, in a plain look;
-the wooden case that holds the plates and most of the inscriptions come in later
+the case's covers and most of the inscriptions come in later
 versions
 ([the plan](docs/plan.md)).
 
@@ -43,7 +43,9 @@ versions
 - **The gearing:** b1, the main drive wheel, and every gear behind and in front of it, the Moon's
   pin-and-slot on its turning table, the planets' trains and the Circular Plate, all meshing as
   they turn, planted on the Main Plate, with the brackets and spacers that hold b1 to it
-  ([the frame](docs/features/frame.md)). The plates can be hidden to see it, and the crank turns it all by hand.
+  ([the frame](docs/features/frame.md)), all in a wooden case that holds the plates, the crank's
+  axle through its side ([the case](docs/features/case.md)). The plates and the case can be
+  hidden to see it, and the crank turns it all by hand.
   `--connections` lists what drives and what holds every part, and what isn't joined up yet
   ([connection audit](docs/features/connections.md)). One output's train, from the crank to its
   pointer or ring, can be shown alone, or printed with each gear's teeth and turns
@@ -87,7 +89,7 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
   View → Reset Spiral Pointers (⇧⌘R) and View → Step Calendar Ring do what the original's user
   did; the date label says when one is due.
 - **View:** View → Plates shows or hides the front and back plates, the Circular Plate, the Main
-  Plate and the front's ring display; View → Tint by Evidence colors each part bronze (survives), blue
+  Plate, the front's ring display and the case; View → Tint by Evidence colors each part bronze (survives), blue
   (reconstructed) or pale (hypothetical); View → Hide Hypothetical Parts leaves only what the
   evidence supports; View → Show Train shows one output's train alone, from the crank; View → Exploded View (⌥⌘X) pulls the layers apart; View → Cutaway (⌥⌘K) cuts a wedge away (half at first); View → Labels (⌥⌘L) stamps each gear's name, teeth and source on it, and each plate's and bracket's name and source; View → Hide Control Bar (⌥⌘B) clears the view.
 - **Movies:** File → Export Video (⌘E) makes a movie of a date range ([Video](docs/features/video.md)).

@@ -57,8 +57,8 @@ overflow.
   On the band's middle they are 1.75 mm apart against b1's 1.81, a 3% mismatch, within the 1.0–7.6%
   (mean 3.7%) the 2021 authors find between meshing gears [F2021-SI Table S8]. The disc is 1.5 mm thick
   (chosen). Drawn by `CrownGearShape`, as q1 is.
-- **Axle and knob:** the axle (1.5 mm radius, chosen) runs from a1 to 12 mm past the front
-  plates' edge, where the case's side would be (Part 2). The knob is a disc 18 mm across and
+- **Axle and knob:** the axle (1.5 mm radius, chosen) runs from a1 through its hole in the case's
+  right wall ([case.md](case.md)) to 12 mm past the front plates' edge, 7.75 mm outside the wall. The knob is a disc 18 mm across and
   4 mm thick with a grip 16 × 3.5 × 4 mm across its face, all chosen. a1 and the axle are bronze
   (a1 survives, and the axle's keyway [FJ2012 §1.4.1]); the knob is pale bronze, as hypothetical.
 - **The bar's knob** (`CrankKnob`): each bit of a drag sends `crank` with a whole number of
@@ -110,7 +110,7 @@ overflow.
 
 ## Known limits
 
-- The axle runs through nothing: the case's side and any bearing are Part 2.
+- The axle's bearing is a plain hole in the wood; no bushing is drawn.
 - The knob's shape is a guess: only the keyway survives.
 - a1's teeth are even triangles standing straight up from the face, as q1's are, not shaped to
   roll on b1's; a1's teeth a tooth or more from 3 o'clock drift from b1's gaps.

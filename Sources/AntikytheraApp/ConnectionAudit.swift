@@ -38,7 +38,8 @@ enum ConnectionAudit {
     static func text(options: ReconstructionOptions, drawn: Set<String>) -> String {
         let entries = Connections.all(options).filter { drawn.contains($0.part) }
         let rows = [("Part", "Class", "Driven by", "Held by")] + entries.map { entry in
-            var held = entry.heldBy ?? "nothing drawn (gap)"
+            // The case is the one part that holds itself (step 23a); anything else unheld is a gap.
+            var held = entry.heldBy ?? (entry.gaps.isEmpty ? "itself" : "nothing drawn (gap)")
             if isHeldOnlyByHypothetical(entry) { held += ", held only by a hypothetical part" }
             let fragment = Evidence.fragment(ofGear: entry.part).map { ", Fragment \($0)" } ?? ""
             return (entry.part, "\(entry.evidence)\(fragment)", entry.drive?.text ?? "nothing drawn (gap)", held)
@@ -55,7 +56,7 @@ enum ConnectionAudit {
                 if let i = gaps.firstIndex(where: { $0.gap == gap }) { gaps[i].parts.append(entry.part) } else { gaps.append((gap, [entry.part])) }
             }
         }
-        lines += ["", "Known gaps, by the step that adds what is missing:"]
+        lines += ["", gaps.isEmpty ? "Known gaps: none" : "Known gaps, by the step that adds what is missing:"]
         // The planned ones by step, then those left undrawn by the owner's decision.
         for (gap, parts) in gaps.sorted(by: { ($0.gap.step ?? .max) < ($1.gap.step ?? .max) }) {
             let when = gap.step.map { "step \($0)" } ?? "not planned"

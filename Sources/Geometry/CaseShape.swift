@@ -1,0 +1,116 @@
+import Foundation
+import Mechanism
+
+/// The case's parts as solids (`Case`, step 23a), each built where it stands in the scene, so it
+/// is drawn with no offset: the box (four walls, the right one with the crank's hole, and the
+/// back plate's ledge), the Main Plate's battens, the rails behind the Parapegma Plates, and the
+/// Dial Plate's catches with their bearings on the Parapegma Plates. The rivets are shafts
+/// (`ShaftShape`).
+public enum CaseShape {
+    /// The box: top and bottom walls the whole width, the side walls between them, and the ledge
+    /// inside in front of the back plate. Touching closed solids.
+    public static func box() -> Mesh {
+        let o = Case.outside, i = Case.inside, depth = Case.depth
+        var mesh = slab(x: o.minX...o.maxX, y: i.maxY...o.maxY, z: depth)
+        mesh.append(slab(x: o.minX...o.maxX, y: o.minY...i.minY, z: depth))
+        mesh.append(slab(x: o.minX...i.minX, y: i.minY...i.maxY, z: depth))
+        mesh.append(rightWall())
+        let ledge = Outline(outer: Outline.rectangle(minX: i.minX, maxX: i.maxX, minY: i.minY, maxY: i.maxY),
+                            holes: [Outline.rectangle(minX: i.minX + Case.ledgeWidth, maxX: i.maxX - Case.ledgeWidth,
+                                                      minY: i.minY + Case.ledgeWidth, maxY: i.maxY - Case.ledgeWidth).reversed()])
+        let span = Case.ledgeSpan
+        mesh.append(Extrusion.mesh(of: ledge, thickness: span.upperBound - span.lowerBound)
+            .moved(by: SIMD3(0, 0, Float((span.lowerBound + span.upperBound) / 2))))
+        return mesh
+    }
+
+    /// The right wall, with the round hole the crank's axle turns in: plain slabs round a small
+    /// square block that holds the hole, so the hole's fan of thin triangles stays in the block
+    /// (a ray along a long, thin triangle's edge counts badly in the label tests' inside check).
+    /// The block's outline is drawn in the wall's own plane (across: back to front, reversed; up:
+    /// y), pushed out to the wall's thickness, then turned a quarter turn about y so the push runs
+    /// along x.
+    static func rightWall() -> Mesh {
+        let i = Case.inside, depth = Case.depth, hole = Case.crankHole, s = blockHalfSide
+        let x = i.maxX...(i.maxX + Case.wallThickness)
+        var wall = slab(x: x, y: (hole.y + s)...i.maxY, z: depth)
+        wall.append(slab(x: x, y: i.minY...(hole.y - s), z: depth))
+        wall.append(slab(x: x, y: (hole.y - s)...(hole.y + s), z: depth.lowerBound...(hole.z - s)))
+        wall.append(slab(x: x, y: (hole.y - s)...(hole.y + s), z: (hole.z + s)...depth.upperBound))
+        let square = Outline.rectangle(minX: -hole.z - s, maxX: -hole.z + s, minY: hole.y - s, maxY: hole.y + s)
+        let crank = Outline.hole(radius: Case.crankHoleRadius, maxStep: GearShape.maxArcStep).map { SIMD2(-hole.z, hole.y) + $0 }
+        var block = Extrusion.mesh(of: Outline(outer: square, holes: [crank]), thickness: Case.wallThickness)
+        // A quarter turn about +y: (x, y, z) → (z, y, −x), so the outline's x is −z, as built.
+        block.positions = block.positions.map { SIMD3($0.z, $0.y, -$0.x) }
+        block.normals = block.normals.map { SIMD3($0.z, $0.y, -$0.x) }
+        wall.append(block.moved(by: SIMD3(Float(i.maxX + Case.wallThickness / 2), 0, 0)))
+        return wall
+    }
+
+    /// Half the side of the block round the crank's hole.
+    static let blockHalfSide = 3.0  // chosen (step 23a)
+
+    /// The Main Plate's two battens, along its side edges on its back.
+    public static func battens() -> Mesh {
+        let x = Case.battenX, y = Case.inside.minY...Case.inside.maxY
+        var mesh = slab(x: x, y: y, z: Case.battenSpan)
+        mesh.append(slab(x: -x.upperBound...(-x.lowerBound), y: y, z: Case.battenSpan))
+        return mesh
+    }
+
+    /// The rails across the box behind the Parapegma Plates' dial-side edges, above and below.
+    public static func rails() -> Mesh {
+        let x = Case.inside.minX...Case.inside.maxX, y = Case.railY
+        var mesh = slab(x: x, y: y, z: Case.railSpan)
+        mesh.append(slab(x: x, y: -y.upperBound...(-y.lowerBound), z: Case.railSpan))
+        return mesh
+    }
+
+    /// A Dial Plate catch: the thumb button on the plate's front, the bolt on its back reaching
+    /// past the edge, and the bearing's cheeks either side of the bolt. The button's shaft, inside
+    /// the plate, isn't drawn.
+    public static func dialPlateCatch(_ c: Case.Catch) -> Mesh {
+        let edge = Case.dialEdge
+        func y(_ fromEdge: Double, _ toEdge: Double) -> ClosedRange<Double> {
+            // Distances in from the edge (negative: past it), turned into y for this side.
+            let a = c.side * (edge - fromEdge), b = c.side * (edge - toEdge)
+            return min(a, b)...max(a, b)
+        }
+        let button = Case.buttonSpan
+        var mesh = ShaftShape.mesh(radius: Case.buttonRadius, length: button.upperBound - button.lowerBound)
+            .moved(by: SIMD3(Float(c.x), Float(c.side * (edge - Case.buttonFromEdge)), Float((button.lowerBound + button.upperBound) / 2)))
+        let w = Case.boltWidth / 2
+        mesh.append(slab(x: (c.x - w)...(c.x + w), y: y(Case.boltFromEdge, -Case.boltPast), z: Case.boltSpan))
+        for cheek in cheeks(c) {
+            mesh.append(slab(x: cheek, y: y(Case.dialBearing.upperBound, Case.dialBearing.lowerBound), z: Case.boltSpan))
+        }
+        return mesh
+    }
+
+    /// The bearing on a Parapegma Plate's back that a catch's bolt runs into: cheeks either side
+    /// of the bolt and a bridge behind it, from `bearingPast` past the plate's edge (behind the
+    /// Dial Plate) to `bearingOnPlate` over the plate.
+    public static func catchBearing(_ c: Case.Catch) -> Mesh {
+        let edge = Case.dialEdge
+        let a = c.side * (edge - Case.bearingPast), b = c.side * (edge + Case.bearingOnPlate)
+        let y = min(a, b)...max(a, b)
+        var mesh = Mesh()
+        for cheek in cheeks(c) { mesh.append(slab(x: cheek, y: y, z: Case.boltSpan)) }
+        let outer = Case.boltWidth / 2 + Case.bearingCheek
+        mesh.append(slab(x: (c.x - outer)...(c.x + outer), y: y, z: Case.bridgeSpan))
+        return mesh
+    }
+
+    /// Across the face, the two cheeks either side of a catch's bolt.
+    static func cheeks(_ c: Case.Catch) -> [ClosedRange<Double>] {
+        let w = Case.boltWidth / 2
+        return [(c.x - w - Case.bearingCheek)...(c.x - w), (c.x + w)...(c.x + w + Case.bearingCheek)]
+    }
+
+    /// A box between the given spans.
+    static func slab(x: ClosedRange<Double>, y: ClosedRange<Double>, z: ClosedRange<Double>) -> Mesh {
+        PlateShape.mesh(minX: x.lowerBound, maxX: x.upperBound, minY: y.lowerBound, maxY: y.upperBound,
+                        thickness: z.upperBound - z.lowerBound)
+            .moved(byZ: Float((z.lowerBound + z.upperBound) / 2))
+    }
+}

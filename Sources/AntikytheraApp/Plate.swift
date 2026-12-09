@@ -10,8 +10,13 @@
 /// nothing behind them (owner, 2026-12-07). Hidden, it takes with it everything that rests on the
 /// discs (the stones, the Date and Sun pointers, the golden sphere, the eclipse-limit triangles),
 /// so nothing is left floating; the tubes then end bare.
+///
+/// And the wooden case with what holds the plates in it (step 23a): the walls, the Main Plate's
+/// battens, the rails behind the Parapegma Plates. The fixings on the plates themselves (the
+/// Parapegma Plates' rivets, the Dial Plate's catches and their bearings) go with the front plate.
 enum Plate: String, CaseIterable, Comparable {
     case front, back, circular, display, main
+    case woodenCase = "case"
 
     static func < (a: Plate, b: Plate) -> Bool { a.rawValue < b.rawValue }
 
@@ -20,7 +25,8 @@ enum Plate: String, CaseIterable, Comparable {
     /// they show the gearing behind.
     /// The Circular Plate too, since it was drawn (owner, 2026-12-07).
     /// The ring display too, since it was made of discs (step 8e). The Main Plate too (step 22).
-    static let shownByDefault: Set<Plate> = [.back, .front, .circular, .display, .main]
+    /// The case too (owner, 2026-12-08, step 23a).
+    static let shownByDefault: Set<Plate> = [.back, .front, .circular, .display, .main, .woodenCase]
 
     /// Its name in the View menu and the Settings panel.
     var label: String {
@@ -30,10 +36,11 @@ enum Plate: String, CaseIterable, Comparable {
         case .circular: "Circular Plate"
         case .display: "Ring display"
         case .main: "Main Plate"
+        case .woodenCase: "Case"
         }
     }
 
-    /// A list such as `front,back,circular,display,main`, or `none`; nil if a name is unknown.
+    /// A list such as `front,back,circular,display,main,case`, or `none`; nil if a name is unknown.
     static func set(from text: String) -> Set<Plate>? {
         if text == "none" { return [] }
         let plates = text.split(separator: ",", omittingEmptySubsequences: false).map { Plate(rawValue: String($0)) }

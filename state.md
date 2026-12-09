@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (cleanup after step 22 done)
+Updated: 2026-12-08 (step 23a done)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -27,11 +27,12 @@ Keeping it short without losing anything:
   and published as a GitHub release. What exists: the plan's table of finished steps and the
   feature pages ([docs/features/README.md](docs/features/README.md)).
 - Batch 4 (v0.4), "Frame and case", under way; its outline was re-read with the owner
-  (2026-12-08). Step 21b (planets against the sky) and step 22 (the frame:
-  [frame.md](docs/features/frame.md)) done, then a cleanup of all of `Sources/` with no
-  behavior change (the plan's table).
-- Next: step 23, the case and its covers, which also holds the Main, Back, Dial and Parapegma
-  Plates (`docs/plan.md`).
+  (2026-12-08). Step 21b (planets against the sky), step 22 (the frame:
+  [frame.md](docs/features/frame.md)), a cleanup of all of `Sources/`, and step 23a (the case:
+  [case.md](docs/features/case.md)) done. Step 23 was split into 23a and 23b with the owner
+  (2026-12-08).
+- Next: step 23b, the front and back covers (`docs/plan.md`); whether they are shown by default
+  and the whole-face front cover as an alternative are for its proposal.
 
 ## Decisions that steer future work
 
@@ -127,6 +128,13 @@ Only what a step in any area must respect, one line each, with who decided and w
   descriptive one for what this project added; the scheme is in
   [connections.md](docs/features/connections.md). A gear label is also its key in the code, so a
   rename runs through every module and test (step 20a did it with a script over quoted names).
+- The case (`Case`) holds every plate and the crank's axle; it is the one part with no holder
+  and no gap, and every chain of holders ends at it
+  (`ConnectionAuditTests/everyChainOfHoldersEndsAtTheCase`). A change to a plate's size, a
+  back gear's place or the back layers' depths must keep `CaseTests` passing (each plate held,
+  nothing turning within 0.3 mm of the wood). The case and its fixings move in the exploded view
+  by `ExplodedView.anchors`, never stretched (`ExplodedViewTests/caseStaysAndItsFixingsGoWithTheirPlates`).
+  A new plate setting goes in `SavedSettings.laterPlates`, so lists saved before it show it.
 - Every drawn part carries a name from Mechanism's `Connections`, with what drives it and what
   holds it, and takes its evidence class (`Evidence`) from that entry; a new part gets an entry
   (and a source for its class), and the App decides no class of its own. A part with no driver or
@@ -253,8 +261,8 @@ later batches.
 ## Known limits
 
 Each feature page's "Known limits" holds them; the ones a stranger meets first:
-[frame.md](docs/features/frame.md) (nothing drawn holds the plates until the case, step 23;
-the frame's sizes chosen), [circular-plate.md](docs/features/circular-plate.md)
+[case.md](docs/features/case.md) (no covers until step 23b; sizes chosen),
+[frame.md](docs/features/frame.md) (the frame's sizes chosen), [circular-plate.md](docs/features/circular-plate.md)
 (modules chosen to fit), [re-anchor.md](docs/features/re-anchor.md),
 [evidence-view.md](docs/features/evidence-view.md), [releases.md](docs/features/releases.md)
 (Apple silicon and macOS 27 only), [video.md](docs/features/video.md),
