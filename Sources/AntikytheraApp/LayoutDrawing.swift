@@ -157,11 +157,10 @@ enum LayoutDrawing {
         ##"<text x="\##(f(x(p)))" y="\##(f(y(p)))" font-family="Helvetica, Arial, sans-serif" font-size="\##(f(size))" fill="\##(color)">\##(escaped(string))</text>"##
     }
 
-    /// One line of a glyph mark, centered on its place and turned so its tops face `upDegrees`
-    /// (SVG turns clockwise on the page, which shows the face from the back). Helvetica's capitals
-    /// are about 0.72 of its size.
-    /// A line of letters as SVG text, centered and turned as the plate has it; a curved one is
-    /// drawn straight at its middle.
+    /// One line of letters (a glyph mark's, or another inscription's as `kind`), centered on its
+    /// place and turned so its tops face `upDegrees` (SVG turns clockwise on the page, which shows
+    /// the face from the back); a curved line is drawn straight at its middle. Helvetica's
+    /// capitals are about 0.72 of its size.
     static func glyphLine(_ lettering: Lettering, kind: String = "glyph") -> String {
         let p = lettering.center
         let bar = lettering.barred ? #" text-decoration="overline""# : ""

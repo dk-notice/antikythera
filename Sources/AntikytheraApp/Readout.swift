@@ -158,8 +158,6 @@ enum Readout {
         }
     }
 
-    /// Nothing while a spiral pointer runs; "; reset needed, stopped at the outer end of the slot"
-    /// while the manual reset holds it.
     /// "16 of Kraneios (a 30-day month)", or "2 of Phoinikaios (a 29-day month, day 1 skipped)":
     /// the day read from the pointer's place in its cell (`MetonicCalendar.day(inCell:through:)`).
     static func metonicDay(_ dials: BackDials) -> String {
@@ -169,6 +167,8 @@ enum Readout {
         return "\(dials.metonicDay) of \(dials.metonicMonth.name) (\(length))"
     }
 
+    /// Nothing while a spiral pointer runs; "; reset needed, stopped at the outer end of the slot"
+    /// while the manual reset holds it.
     static func stopped(_ stop: BackDials.SpiralStop?) -> String {
         switch stop {
         case nil: ""

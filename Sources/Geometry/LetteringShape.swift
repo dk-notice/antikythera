@@ -81,7 +81,7 @@ public enum LetteringShape {
                 // stand no taller than its letters (J2020 writes 16 as ΙC).
                 let top = glyphLoops.flatMap { $0 }.map(\.y).max() ?? 0
                 let cap = CTFontGetCapHeight(font)
-                if isFallback, top > cap * 1.02 {
+                if isFallback, top > cap * 1.02 {  // chosen: Helvetica's own Greek stands 1.6% above its cap height (step 25a)
                     glyphLoops = glyphLoops.map { $0.map { $0 * (cap / top) } }
                 }
                 loops += glyphLoops.map { $0.map { $0 + shift } }

@@ -35,8 +35,10 @@ versions
 ## What you'll see
 
 - **The back:** both spiral dials cut through the plate, with every cell line and the eclipse
-  glyphs engraved in Greek; the Metonic calendar (its month names in the readout), the Saros eclipse dial, and
-  the small Callippic, Games and Exeligmos dials, their pointers following the spiral slots.
+  glyphs engraved in Greek; the Metonic calendar with every month's name, the year numbers and the
+  skipped days engraved (and the day within the month in the readout), the Saros eclipse dial, and
+  the small Callippic, Games and Exeligmos dials, the Games dial's festivals engraved round it,
+  their pointers following the spiral slots.
 - **The front:** the zodiac and the movable Egyptian calendar ring; the Date pointer; the true
   Sun's pointer and golden sphere; the Moon's pointer with its half-silver sphere showing the
   phase; the five planets' rings with their colored stones; the optional Dragon Hand.

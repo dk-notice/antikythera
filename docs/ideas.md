@@ -15,9 +15,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Uneven zodiac** as a setting (**Planned: step 39**; Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
   2021's even scale. ECT2010 (in hand) gives the measured zodiac marks against the calendar's
   days (its Table 1) and a fit to Hipparchus's solar theory.
-- **Skipped days on the Metonic dial** (**Planned: step 25**)**:** each 29-day month's cell names the day left out, at
-  intervals of 64 or 65 days [F2008]; a reading of the day within the month, and the numbers on
-  the cells.
 - **Eclipse glyph times** (**Planned: step 37**) by the ZigZag Model [F2014; F2014-SI, in hand], tested to about
   2.5 h rms.
 

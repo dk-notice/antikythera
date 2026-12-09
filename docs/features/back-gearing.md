@@ -17,6 +17,7 @@ mean sun longitude: 149.9653°
 lunar anomaly: 0.808672 of a turn since apogee
 ...
 metonic: year 1, month I Phoinikaios; cell 1 of 235, 0.0010 through
+metonic day: 2 of Phoinikaios (a 29-day month, day 1 skipped)
 saros: cell 5 of 223, 0.0010 through
 callippic: period 1 of 4 (19 years each); 0.000001 of a turn from straight down (hypothetical)
 games: year 4, Nemea and Halieia; 0.000021 of a turn from straight down
@@ -35,6 +36,13 @@ periods and sectors are numbered from 1, as on the dials; "0.4473 through" is ho
 has crossed that cell. Decimals are cut, not rounded, so a pointer just before a cell's end reads
 0.9999, never 1.0000; only a spiral pointer stopped at its slot's end by the manual reset reads
 "1.0000 through" ([pointer-reset.md](pointer-reset.md)). The repeated month of an intercalary year reads "IV Machaneus (repeated)".
+
+`metonic day:` is the calendar day the Metonic pointer shows. Every month counts its days 1 to
+30, but 110 of the 235 skip one day number, so they have 29 days; which one is inscribed inside
+the innermost turn ([back-dials-3d.md](back-dials-3d.md)). The day is read from how far the
+pointer is through its cell, the month's days taking equal shares of it: the dial marks only
+months, so this reading is the project's (`MetonicCalendar.day(inCell:through:)`). A pointer
+stopped by the manual reset reads "none until the pointer is reset".
 
 ## How it works
 
@@ -133,9 +141,17 @@ Exeligmos pointer a little clockwise of its blank sector's middle).
   every run of months surviving on the dial falls in its cells [J2020 Table 3]; the calendar
   closes after 235 months; the Games dial's years and festivals through four years; the Callippic
   periods at 19, 57 and 76 years; the Exeligmos hours 0, 8, 16, 0 over four Saros; the Games year changing at its tilted dividers,
-  30 and 31 days after the quarter (`gamesYearChangesAtTheTiltedDividers`).
+  30 and 31 days after the quarter (`gamesYearChangesAtTheTiltedDividers`); 110 months of 29
+  days and 6940 days a cycle, the same skipped day on every turn
+  (`skippedDaysMakeTheCycle6940Days`); the eight numerals surviving inside the innermost turn
+  [IAM2016 §4.4 ii] (`everySurvivingSkippedDayIsOnItsRadius`); skips 64 or 65 days apart across
+  two cycles (`skippedDaysAreSixtyFourOrSixtyFiveDaysApart`); the day read in a cell, never the
+  skipped one, day 2 as year 1 begins (`dayWithinTheMonthSkipsItsDay`).
 - `ReadoutTests`: the mean Sun and Saros lines at the epoch; every back dial read by name at the
-  start of Metonic year 1; decimals cut rather than rounded (`cellsReadUpToButNotPastTheirEnd`).
+  start of Metonic year 1, the Metonic day there and in Kraneios, and none while stopped;
+  decimals cut rather than rounded (`cellsReadUpToButNotPastTheirEnd`).
+- Skipped day planted as 3 in e33 instead of 2: `everySurvivingSkippedDayIsOnItsRadius` and
+  `skippedDaysAreSixtyFourOrSixtyFiveDaysApart` failed (one-off, step 25a).
 - Intercalary years planted as 1, 4, 6, … failed both month tests; planted as 1, 3, 5, 8, 11, 13,
   16 (year 8 repeating IV, where the dial shows I to X in order) failed
   `everySurvivingMonthIsInItsCell` (one-off, step 2b).
@@ -153,7 +169,13 @@ Exeligmos pointer a little clockwise of its blank sector's middle).
 
 - The Games dial's year changes at its dividers, 7.5° past each quarter turn [J2020 §2]; the
   Callippic quarters at exact quarter turns, since where its dividers stood is unknown.
-- No day within the month: the skipped days of the 29-day months are a parked idea.
+- The skipped days are IAM2016's reconstruction (its Table 4.2): it fits the 8 numerals that
+  survive and spreads the skips most evenly; the other 14 aren't read.
+- The day within the month assumes the month's days share its cell evenly; the gearing turns
+  the pointer evenly through mean months of about 29.53 days, so it is a reading, not something
+  the dial shows.
+- The Callippic period's extra skipped day every 76 years [IAM2016 §4.5] isn't modelled: the
+  inscriptions don't say which day.
 - The surviving months fit other intercalation patterns too: every intercalary year but 11 could
   move by a year (5 for 6, 10 for 9, 13 for 14, 2 for 1 or 3, 16 or 18 for 17); 1, 3, 6, 9, 11,
   14, 17 is J2020's evenly spread cycle, which `nineteenYearsHold235MonthsWithIVRepeated` pins.
@@ -171,6 +193,8 @@ Exeligmos pointer a little clockwise of its blank sector's middle).
 - The Callippic dial starts down with the Metonic and Olympiad ones, as Jones suggests; it is
   hypothetical either way (step 2a). Its quarters are the four 19-year periods, period 1 first
   (step 2b).
+- Skipped days by IAM2016's Table 4.2, and the day within the month read from the pointer's
+  place in its cell as its own readout line, leaving the `metonic:` line as it was (step 25a).
 - Intercalary years 1, 3, 6, 9, 11, 14, 17, each repeating month IV: J2020's evenly spread cycle;
   it fits the one attested intercalation (IV in year 11) and every surviving month (step 2b).
 - The Games dial's year changes at its tilted dividers, a 48th of a turn past each quarter

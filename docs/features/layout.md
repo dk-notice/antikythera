@@ -132,7 +132,7 @@ axis, as the pointer turns evenly. The slots are 1.5 mm wide [IAM2016 §1.5 (4)]
 | Dial | Axis | Radius | Zero, direction | Dividers |
 |---|---|---|---|---|
 | Games | o | 12.1 mm, measured [F2008 Fig. 2] | straight down, anticlockwise [J2020 §2, §5] | 7.5° anticlockwise from 6, 3, 12 and 9 o'clock ([J2020 §2]: 7–8°) |
-| Callippic (hypothetical) | callippic | 12.1 mm, chosen as the Games dial | straight down, clockwise [J2020 §2, §5] | 12, 3, 6, 9 o'clock: chosen, unknown [J2020 §2] |
+| Callippic (hypothetical) | callippic | 10.5 mm, chosen: smaller than the Games dial, clear of the skipped-day numerals (step 25a) | straight down, clockwise [J2020 §2, §5] | 12, 3, 6, 9 o'clock: chosen, unknown [J2020 §2] |
 | Exeligmos | i | 12.9 mm, measured [F2008 Fig. 2] | 1 o'clock, clockwise [J2020 §2] | 1, 5, 9 o'clock [J2020 §2] |
 
 **The Games year at its dividers.** The tilt is a 48th of a turn (7.5°, about a month of the
