@@ -58,9 +58,9 @@ public struct Lettering: Sendable, Equatable {
 
     /// A line read from the front, bent round `arcCenter` at `radius` (to the capitals' middle),
     /// its middle in the direction `clockwiseFromTwelve` (seen from the front), the tops facing
-    /// out and the text running clockwise.
+    /// out and the text running clockwise; squeezed along the arc to `maxWidth` if given.
     public init(text: String, around arcCenter: PlanePoint, radius: Double, clockwiseFromTwelve degrees: Double,
-                height: Double) {
+                height: Double, maxWidth: Double? = nil) {
         self.text = text
         barred = false
         center = arcCenter.moved(radius, clockwiseFromTwelve: degrees)
@@ -68,7 +68,7 @@ public struct Lettering: Sendable, Equatable {
         self.height = height
         self.arcCenter = arcCenter
         readFromBack = false
-        maxWidth = nil
+        self.maxWidth = maxWidth
     }
 
     /// The radius of a curved line's middle; nil for a straight one.

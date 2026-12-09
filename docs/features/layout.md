@@ -35,7 +35,9 @@ mean Sun, 46.53°, in Tauros; b1 has turned 16.53° from where Fragment A shows 
 which carries the pointer, points the same way. Gray: b1's teeth circle, the Circular Plate and
 its hole, the Strap, the eight pillars and the pitch circles of the gearing on b1 and the
 Circular Plate, turned with b1 (dashed: hypothetical, all of them but r1). Dashed rings are the
-2021 display's planets and true Sun (hypothetical).*
+2021 display's planets and true Sun (hypothetical). On the plates above and below, the
+Parapegma's surviving letters; on the zodiac at the lower left, its index letters
+([parapegma.md](parapegma.md)).*
 
 ![The Moon's train at the epoch, on both faces](layout-train-moon.svg)
 
@@ -259,8 +261,9 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   b1's root circle, its corners inside the tip circle, and its inner face on the rim; the short pillars in opposite pairs under the Strap, each pair's
   middle 11° off its spoke; the Circular Plate over the long pillars, everything inside the Dial Plate.
 - `FrontLayoutDrawingTests`: the front drawing is well-formed SVG with every ring, the twelve
-  signs and 348 degree marks, the eight pillars, the Strap, the Date pointer and a pitch circle
-  for every gear in `FrontGearing.gears`.
+  signs and 348 degree marks, the eight pillars, the Strap, the Date pointer, a pitch circle
+  for every gear in `FrontGearing.gears`, and a text for each of the Parapegma's letters and
+  index letters ([parapegma.md](parapegma.md)).
 - `TrainDrawingTests`:
   - `drawsEachGearOfEveryTrainAndItsTable`: every train's drawing is well-formed SVG with a circle
     or bar and a label for exactly its gears, and a table row for each part.

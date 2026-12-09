@@ -47,7 +47,8 @@ import Mechanism
 }
 
 /// What `--layout --face front` writes: a well-formed SVG of the front face with every ring, the
-/// zodiac's signs and degrees, the eight pillars, the Strap and the Date pointer.
+/// zodiac's signs, degrees and index letters, the Parapegma, the eight pillars, the Strap and the
+/// Date pointer.
 @Suite struct FrontLayoutDrawingTests {
     let svg = FrontLayoutDrawing.svg(at: Epoch.moment)
 
@@ -71,5 +72,8 @@ import Mechanism
         #expect(count("pointer") == 1)
         // The gearing on b1's front and on the Circular Plate (step 18).
         #expect(count("front-gear") == FrontGearing.gears.count)
+        // The Parapegma, letter by letter (step 26a).
+        #expect(count("parapegma") == ParapegmaInscription.lettering().count)
+        #expect(count("index-letter") == ParapegmaInscription.indexLetters.count)
     }
 }

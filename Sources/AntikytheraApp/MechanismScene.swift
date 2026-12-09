@@ -142,6 +142,12 @@ final class MechanismScene {
                                                             maxY: rect.maxY, thickness: FrontLayout.plateThickness)),
                   offset: SIMD3(0, 0, frontZ)), Material.bronze, "Parapegma Plate")
         }
+        // The Parapegma Inscription on the Parapegma Plates' fronts (step 26a), standing proud of
+        // them as the zodiac's engraving does of the Dial Plate.
+        let parapegmaInscription = (Part(mesh: try renderer.upload(LetteringShape.mesh(ParapegmaInscription.lettering(),
+                                                                                         depth: BackDialPointers.engravingDepth)),
+                                         offset: SIMD3(0, 0, Float(FrontDial.engravingMiddle))),
+                                    Material.engraving, "Parapegma Inscription")
         frontDial = try FrontDial(renderer: renderer)
         frontGears = try FrontGearTrains(renderer: renderer)
         circularPlate = try CircularPlate(renderer: renderer)
@@ -204,7 +210,7 @@ final class MechanismScene {
                           (glyphMarks, .engraving, "eclipse glyphs"),
                           (dialInscriptions, .engraving, "back dial inscriptions"),
                           (plateInscription, .engraving, "Back Plate Inscription")],
-                  .front: parapegmaPlates + rivets + catches,
+                  .front: parapegmaPlates + [parapegmaInscription] + rivets + catches,
                   // The covers (step 23b), each built in place.
                   .frontCover: [(try placed(CaseShape.frontCover()), .bronze, "Front Cover"),
                                 (try placed(CaseShape.frontCoverMoulding()), .bronze, "Front Cover moulding")],

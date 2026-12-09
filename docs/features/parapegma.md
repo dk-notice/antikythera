@@ -1,0 +1,173 @@
+# The Parapegma
+
+## What it does
+
+Engraves what survives of the Parapegma Inscription on the two Parapegma Plates above and below
+the front dial, and the index letters that survive on the zodiac.
+
+A parapegma is a star calendar. This one listed 42 events in the Sun's year: the Sun entering
+each sign, the solstices and equinoxes, and the first and last morning and evening appearances of
+stars [IAM2016 §3.1]. Each event's line starts with an index letter and ends with its degree in
+the sign as a numeral. The same letter is engraved on the zodiac at that degree. So when the Date
+pointer stands on a lettered degree, the reader looks up the line with that letter.
+
+For example, col. ii line 5 reads Μ v Ταῦρος ἄρχεται ἀνατέλλειν. Α ("Μ: Taurus begins to rise.
+1"), and the plate shows `Μ ΤΑΥΡΟΣΑΡΧΕΤΑΙΑΝΑΤΕΛΛΕΙΝΑ`. On the zodiac, Β stands in Libra's 11th
+degree, and col. iii line 3 ends in the numeral ΙΑ (11): "[Β Haedi] rise in the evening. 11".
+
+The text runs in four columns, one per season, each beside its quarter of the dial (Aries at the
+top) [IAM2016 §3.9]:
+
+| Plate | Column | Signs | Index letters | Lines | Lines drawn |
+|---|---|---|---|---|---|
+| upper | i (left) | Capricorn to Pisces | Α to Θ | 9 | 1–4 (Fragment 9), 8 |
+| upper | ii (right) | Aries to Gemini | Ι to Σ | 11 | 3–11 (Fragment C) |
+| lower | iii (left) | Libra to Sagittarius | Α to Λ | 12 | 1–6 (Fragments C and 22) |
+| lower | iv (right) | Cancer to Virgo | Μ to Ω | 14 | 1, 3–6 (Fragments 22 and 20) |
+
+Only the letters read on the bronze are drawn, in Greek capitals without accents, each in its
+place along its line, with gaps where letters are lost. On the zodiac, the 13 index letters that
+survive on Fragment C are drawn: Ψ and Ω in Virgo, Α to Δ in Libra, Ε to Θ in Scorpio, Ι to Λ in
+Sagittarius [IAM2016 §3.4].
+
+![The front face with the Parapegma](parapegma.png)
+
+*205 BC May 12, 13:21 UT, from the window (`camera 0 0 640 0 -7 30`). Upper plate: col. i at the
+left (its line 8, the numeral ΙΑ, ends just left of col. ii), col. ii at the right. Lower plate:
+col. iii at the left, col. iv at the right. The index letters are the small letters between the
+zodiac's strokes at the lower left.*
+
+## How to use it
+
+The Parapegma Plates are shown by default, with the front plate (`front` in `--plates`). The
+render's front view frames the dial, so to see the plates use the window. With the control
+channel:
+
+```
+scripts/control.sh view front
+scripts/control.sh camera 0 0 170 0 116 30     # the upper plate
+scripts/control.sh camera 0 0 170 0 -123 30    # the lower plate
+scripts/control.sh camera 0 0 60 -55 -60 30    # the index letters in Scorpio
+```
+
+The flat drawing has both too: `.build/release/Antikythera --layout front.svg --face front`
+([layout.md](layout.md)).
+
+## How it works
+
+**The text** is `ParapegmaInscription.columnOne` to `columnFour`, one typed line per line number,
+one character per letter's place, read by `InscriptionLetter` as the back plates' inscriptions are
+([back-cover-inscription.md](back-cover-inscription.md)): a capital is read on the plate, a small
+letter is restored, `·` is lost, `_` is a blank. Line numbers are IAM2016 §3.9's, where the
+reconstruction places Fragment C's lines (x+1 is line 3 of col. ii). Details left to the typing:
+
+- Letters read only on Karo's 1905 photograph count as read.
+- Blanks take whole places: one after each index letter ("about 2 mm"), a half-letter blank one,
+  "one to two letters" two.
+- The index letters of col. i's lines 1, 3 and 4 (Α, Β, Γ) come from §3.9's reconstruction. They
+  aren't drawn (restored); they only set where the surviving letters stand.
+- The numeral 16, printed ΙC, is drawn with the stigma Ϛ, as on the Back Cover.
+
+**Sizes** [IAM2016 §3.2]:
+
+- letters 2.75 mm tall, the middle of the measured 2.5 to 3.0 mm;
+- a letter every 3.0 mm, the measured average;
+- lines 5.1 mm apart on the upper plate, 5.6 mm on the lower, and 4.7 mm on Fragment 9 (col. i's
+  top lines).
+
+**Where the lines go** (`ParapegmaInscription.placedLines`), from the margins the edition measures
+[IAM2016 §3.4]:
+
+- col. i: line 1's top 2.5 mm below the upper plate's top edge, lines 1–4 at Fragment 9's
+  spacing. Line 8 is halfway between col. ii's lines 8 and 9 and ends just left of col. ii's
+  lines, as the edition places it. It is placed from its end.
+- col. ii: line 11's baseline 7 mm above the upper plate's bottom edge, lines 5.1 mm apart.
+- cols. iii and iv: line 1's top 7.5 and 7.2 mm below the lower plate's top edge, lines 5.6 mm
+  apart.
+- Across: each column takes half its plate. The right-hand columns start 2 mm right of the
+  plate's middle, beside the rivet (Fragment 20 has a rivet "between the left margin of the text
+  and this edge"). The left-hand columns start 2 mm in from the plate's left edge and end one
+  letter's place (3 mm) short of the right-hand ones.
+- A line too long for its column at 3.0 mm has its places narrowed to fit. Five lines are
+  narrowed, to 2.84–2.94 mm: col. i's lines 1 and 3, col. ii's 9, col. iii's 3 and 6. The edition
+  says the spacing varied "considerably from line to line".
+
+**The index letters** (`ParapegmaInscription.indexLetters`): the edition puts each "to the right
+of" a graduation, counting the sign's first graduation as the 1st, in its view with Libra up. That
+is clockwise, so each letter stands in the middle of that degree. The letters are 1.2 mm tall, as
+measured. They stand between the degree's two strokes, halfway along them, squeezed to keep
+0.1 mm from each stroke's engraved edge. The sign names fill the scale inside the strokes, so the
+letters don't meet them.
+
+**Drawing.** The plates' letters are one part, "Parapegma Inscription", held by the Parapegma
+Plate (`Connections`, the plate's evidence class), standing 0.05 mm proud of the plates' front as
+the zodiac's engraving does. The index letters are part of the Zodiac Scale's mesh
+(`FrontScalesShape.zodiac`).
+
+## Files
+
+- `Sources/Mechanism/ParapegmaInscription.swift`: the text, the sizes, where each line goes, the
+  index letters
+- `Sources/Mechanism/GlyphMarks.swift`: `Lettering`'s curved line read from the front, now with a
+  width limit
+- `Sources/Geometry/FrontScalesShape.swift`: the index letters on the zodiac
+- `Sources/AntikytheraApp/MechanismScene.swift`: the engraved letters on the plates
+- `Sources/AntikytheraApp/FrontLayoutDrawing.swift`: both in the flat drawing
+- `Sources/Mechanism/Connections.swift`: the part's entry
+
+## How it was checked
+
+- `ParapegmaInscriptionTests`:
+  - `eachLineShowsWhatSurvives`: every line's drawn letters are those IAM2016 prints outside its
+    brackets, typed again separately in the test; the columns have 9, 11, 12 and 14 lines.
+  - `lostStretchesKeepTheirCounts`: where the edition counts lost letters (–7–, –13–, –12–, –5–,
+    –6–, –14–), the next surviving letter stands after them.
+  - `eachLetterStandsInItsPlace`: each surviving letter drawn once, at its place times its line's
+    pitch, read from the front, top up.
+  - `everyLetterIsDrawn`: every letter has an outline, Ϛ included.
+  - `everyLetterIsOnItsPlateClearOfTheRivets`: every point of every letter is on its plate, inside
+    its column, and clear of both rivets.
+  - `lettersDontTouch`: no two letters' boxes overlap.
+  - `linesKeepTheMeasuredSpacingAndMargins`: the spacings and margins above, col. i's line 8
+    halfway between col. ii's lines 8 and 9 and ending at its column's end.
+  - `longLinesAreNarrowedToFitTheirColumn`: a narrowed line fills its column exactly, no tighter
+    than 2.8 mm (chosen), and only the five lines named above are narrowed.
+  - `indexLettersStandInTheirDegrees`: the 13 letters, in order, each in the middle of its degree.
+  - `indexLettersFitBetweenTheStrokes`: every point of every index letter is between its degree's
+    strokes' engraved edges and inside the strokes' band, which the sign names stay out of.
+- `FrontLayoutDrawingTests/drawingShowsEveryRingSignPillarAndThePointer`: one text in the drawing
+  for each Parapegma letter and each index letter.
+- `ReferenceImageTests`: the three front cases re-approved with the letters, the only change
+  (owner, 2026-12-09).
+- Looked at in the window through the control channel, plates and zodiac close up: the columns
+  read upright from the front, left-aligned, apart from each other; the index letters between the
+  strokes, Ε next to Scorpio's divider. A first try with the columns 0.5 mm apart ran col. iii's
+  line 3 into col. iv's; the gap is now one letter's place (one-off, step 26a).
+
+## Not checked
+
+- The lines' places against the fragments: no photograph or CT was measured. The columns'
+  margins across the plate are chosen.
+- The index letters' place across the zodiac scale (between the strokes) is chosen: IAM2016 gives
+  only which graduation each stands beside.
+
+## Known limits
+
+- Restored letters, including the other 29 index letters on the zodiac, aren't drawn. Showing them
+  is for step 27's evidence view.
+- Fragment 28, which the edition leaves unplaced (in col. i or col. iv), isn't drawn.
+- Every line has one pitch, 3.0 mm or narrowed; the original's spacing varied from line to line.
+  The numerals at the lines' ends don't line up in a column, as the original's probably did.
+- Col. iv's 14 lines at 5.6 mm wouldn't quite fit the lower plate below its 7.2 mm margin
+  (0.75 mm short); only its first 6 lines survive, so none is drawn past the edge.
+- Letters are Helvetica capitals, all one height, not the plates' own letter forms.
+
+## Decisions
+
+- IAM2016's edition (§3.4) for the letters and §3.9's reconstruction for the line numbers and
+  col. i's index letters; col. i's ΙΑ on line 8, the edition's preferred line (step 26a).
+- Only surviving letters drawn, each in its own place, as the back plates' inscriptions (step 26a).
+- Columns: the right-hand ones 2 mm right of the plate's middle, the left-hand ones 2 mm from the
+  left edge and one letter's place short of the right-hand ones; over-long lines narrowed to fit
+  (step 26a).
+- Index letters between the strokes, in their degree, tops out as the sign names (step 26a).

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-09 (step 25c done: the Back Cover Inscription)
+Updated: 2026-12-09 (step 26a done: the Parapegma)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -27,8 +27,10 @@ Keeping it short without losing anything:
   ([back-dials-3d.md](docs/features/back-dials-3d.md)). Step 25b done: the Back Plate Inscription
   ([back-plate-inscription.md](docs/features/back-plate-inscription.md)); 25 was split into 25b
   and 25c (owner, 2026-12-09). Step 25c done: the Back Cover Inscription on the cover's inside
-  face ([back-cover-inscription.md](docs/features/back-cover-inscription.md)).
-- Next: step 26, front inscriptions (expected to split when proposed).
+  face ([back-cover-inscription.md](docs/features/back-cover-inscription.md)). Step 26 split into
+  26a–c (owner, 2026-12-09); step 26a done: the Parapegma on both plates and its index letters on
+  the zodiac ([parapegma.md](docs/features/parapegma.md)).
+- Next: step 26b, the Front Cover Inscription (the whole-face Front Cover put to the owner there).
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
   for the owner), the evidence view's catches (folded into step 27), and a test of turning parts
   against the walls.
@@ -129,6 +131,11 @@ Only what a step in any area must respect, one line each, with who decided and w
   0.05 mm proud of the cover's inside face, must keep `CoverClearanceTests` passing. Its text is
   IAM2016's; both plate inscriptions read their typed lines through `InscriptionLetter`
   (owner, 2026-12-09: inside face, placement as chosen).
+- The Parapegma's lines are placed from the Parapegma Plates' edges and the edition's margins
+  (`ParapegmaInscription.placedLines`), each column in its half of its plate, an over-long line
+  narrowed to fit; a change to the front plates, the rivets or the zodiac's strokes must keep
+  `ParapegmaInscriptionTests` passing (on the plate, inside the column, clear of the rivets, the
+  index letters between their degree's strokes). Its text is IAM2016's (step 26a).
 - Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`):
   shifts in days, the Date pointer and ring by whole holes (`dateHoles`), the planets by their
   places (`Planet.Calibration`), handed over by the App's `Anchoring`

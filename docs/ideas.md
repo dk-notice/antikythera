@@ -19,17 +19,16 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   2.5 h rms.
 
 - **The rest of the 2021 Sun ring and center:** the Age of the Moon scale in days on the true
-  Sun's ring, read by the Moon pointer (**Planned: step 26,** owner,
-  2026-12-07), and the Earth's dome at the center [F2021 Fig. 7]. Left out of step 6b, which drew
+  Sun's ring, read by the Moon pointer (**Planned: step 26c,** owner,
+  2026-12-07), and the Earth's dome at the center [F2021 Fig. 7] (**Planned: step 26c,** owner,
+  2026-12-09). Left out of step 6b, which drew
   the ring, pointer and sphere only; step 7b drew the eclipse-limit triangles.
-- **The zodiac's index letters** for the Parapegma [IAM2016 §3], with the Parapegma inscription
-  (**Planned: step 26**).
 - **The planet rings' synodic scale marks and index letters** [F2021 Fig. 7]: a mark on each
   planet's ring where the Sun pointer stands at each synodic event (greatest elongations,
   stations, conjunctions, oppositions), with an index letter beside it pointing to the event's
   line of the Front Cover Inscription. The 2021 authors call the indexing "not provable" [F2021].
-  **Planned: step 26,** with the Parapegma letters, the Age of the Moon
-  scale and the Front Cover Inscription they index (owner, 2026-12-07).
+  **Planned: step 26c,** with the Age of the Moon scale, after the Front Cover Inscription they
+  index (step 26b) (owner, 2026-12-07).
 - **True-sky overlay** (**Planned: step 37**)**:** ghost markers on the front rings showing where the Sun, Moon and planets
   really were on the chosen date, and optionally the real eclipses beside the Saros glyphs, so the
   machine's errors are visible as it runs. Positions from published modern series (VSOP87 for the
@@ -43,7 +42,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   no dial or pointer changes with place. Dates and times in the local time zone (cheap); the
   glyph hours for the viewer's longitude (modest); which predicted lunar eclipses were visible
   there, the Moon above the horizon (needs more of `ModernSky`); the Parapegma's star dates for
-  the viewer's latitude, with step 26's Parapegma. Solar eclipse visibility isn't worth it
+  the viewer's latitude, from step 26a's Parapegma. Solar eclipse visibility isn't worth it
   (narrow tracks, eclipse geometry or NASA data for every date; only 210–149 BC is committed).
   Rejected: making the machine itself "work for" a place; its calendar and games are Greek
   customs, and recomputing them would make it a modern planetarium.
@@ -76,8 +75,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   2026-12-06; **Planned: step 31**).
 - **Used patina** (**Planned: step 30**)**:** slight darkening in recesses and wear on edges, as a working instrument would
   have; a material setting on the plain bronze.
-- **The Greek inscriptions:** the Parapegma and the Front Cover's text (**Planned: step 26**; the
-  glyphs, months, the dials' words and the Back Plate and Back Cover Inscriptions are drawn). Modern readings of the inscriptions (mostly IAM2016) are used as facts
+- **The Greek inscriptions:** the Front Cover's text (**Planned: step 26b**; the
+  glyphs, months, the dials' words, the Parapegma and the Back Plate and Back Cover Inscriptions are drawn). Modern readings of the inscriptions (mostly IAM2016) are used as facts
   with credit, like the numbers; their figures are never copied (owner, 2026-12-06).
 - **IJ2019's reading of the Back Plate Inscription** (owner, 2026-12-09: IAM2016's kept): Iversen
   & Jones's newer edition [IJ2019] adds a line (its 20, a barred Δ) and reads a barred Ω before
@@ -89,7 +88,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat drawing of a cover's
   inscribed face (`--layout --face back-cover`, as the back face's), or the cover shown on its
   own taken off and turned round, would let it be read whole.
-- **A whole-face Front Cover** (owner, 2026-12-08: parked, to look at again with step 26): the
+- **A whole-face Front Cover** (owner, 2026-12-08: parked, to look at again with step 26b): the
   Front Cover over the whole front, the Parapegma Plates too, as an alternative to the 2021
   model's dial-only cover (step 23b, [case.md](features/case.md)). The evidence doesn't settle
   which it was [FJ2012 §1.4.1; F2021-SI §2.4.2 cites the debate]; the 2021 authors size theirs
