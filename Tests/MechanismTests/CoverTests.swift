@@ -23,9 +23,11 @@ import Testing
     @Test func backCoverIsHeldByItsCatches() {
         let catches = Case.backCoverCatches
         #expect(catches.count == 4 && Set(catches.map { $0.side }) == [1, -1] && Set(catches.map { $0.x > 0 }) == [true, false])
-        let wall = Case.inside.maxY
-        let boltEnd = Case.backCoverEdge + Case.boltPast
-        #expect(boltEnd > wall && boltEnd < wall + Case.slotDepth, "the bolt's end is in the slot")
+        for side in [1.0, -1.0] {
+            // How far the bolt's end is out past the wall's inside face, top or bottom.
+            let past = side * (Case.backCoverEdge(side: side) + side * Case.boltPast - Case.wallFace(side: side))
+            #expect(past > 0 && past < Case.slotDepth, "the bolt's end is in the slot (side \(side))")
+        }
         #expect(Case.slotDepth < Case.wallThickness, "the slot is in the wall, not through it")
         #expect(Case.slotSpan.lowerBound > Case.depth.lowerBound && Case.slotSpan.contains(Case.backCoverBoltSpan.lowerBound)
                 && Case.slotSpan.contains(Case.backCoverBoltSpan.upperBound), "the bolt runs in the slot front to back")

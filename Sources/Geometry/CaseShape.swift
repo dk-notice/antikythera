@@ -52,10 +52,10 @@ public enum CaseShape {
     /// The top wall (`side` +1) or the bottom one (−1), the whole width, with a slot in its inside
     /// face for each of the Back Cover's bolts on that side: plain slabs round each slot.
     static func slottedWall(side: Double) -> Mesh {
-        let o = Case.outside, i = Case.inside, depth = Case.depth
+        let o = Case.outside, face = Case.wallFace(side: side), depth = Case.depth
         func y(_ from: Double, _ to: Double) -> ClosedRange<Double> {
-            // Distances out from the inside face, turned into y for this side.
-            let a = side * (i.maxY + from), b = side * (i.maxY + to)
+            // Distances out from this wall's inside face, turned into y.
+            let a = face + side * from, b = face + side * to
             return min(a, b)...max(a, b)
         }
         let wall = y(0, Case.wallThickness), beyondSlot = y(Case.slotDepth, Case.wallThickness), slotDepth = y(0, Case.slotDepth)
@@ -97,25 +97,25 @@ public enum CaseShape {
     /// past the edge, and the bearing's cheeks either side of the bolt. The button's shaft, inside
     /// the plate, isn't drawn.
     public static func dialPlateCatch(_ c: Case.Catch) -> Mesh {
-        sliding(c, edge: Case.dialEdge, button: Case.buttonSpan, bolt: Case.boltSpan)
+        sliding(c, edge: c.side * Case.dialEdge, button: Case.buttonSpan, bolt: Case.boltSpan)
     }
 
     /// A Back Cover catch: the same, its button on the cover's back face and its bolt on the inside
     /// face, running past the cover's top or bottom edge into a slot in the wall.
     public static func backCoverCatch(_ c: Case.Catch) -> Mesh {
-        sliding(c, edge: Case.backCoverEdge, button: Case.backCoverButtonSpan, bolt: Case.backCoverBoltSpan)
+        sliding(c, edge: Case.backCoverEdge(side: c.side), button: Case.backCoverButtonSpan, bolt: Case.backCoverBoltSpan)
     }
 
-    /// A sliding catch on a plate whose edge (top, or mirrored bottom) is at `edge`: the button
-    /// and the bolt with its bearing's cheeks at their depths.
+    /// A sliding catch on a plate's top edge (`c.side` +1) or bottom edge (−1), the edge at height
+    /// `edge`: the button and the bolt with its bearing's cheeks at their depths.
     static func sliding(_ c: Case.Catch, edge: Double, button: ClosedRange<Double>, bolt: ClosedRange<Double>) -> Mesh {
         func y(_ fromEdge: Double, _ toEdge: Double) -> ClosedRange<Double> {
-            // Distances in from the edge (negative: past it), turned into y for this side.
-            let a = c.side * (edge - fromEdge), b = c.side * (edge - toEdge)
+            // Distances in from the edge (negative: past it), turned into y.
+            let a = edge - c.side * fromEdge, b = edge - c.side * toEdge
             return min(a, b)...max(a, b)
         }
         var mesh = ShaftShape.mesh(radius: Case.buttonRadius, length: button.upperBound - button.lowerBound)
-            .moved(by: SIMD3(Float(c.x), Float(c.side * (edge - Case.buttonFromEdge)), Float((button.lowerBound + button.upperBound) / 2)))
+            .moved(by: SIMD3(Float(c.x), Float(edge - c.side * Case.buttonFromEdge), Float((button.lowerBound + button.upperBound) / 2)))
         let w = Case.boltWidth / 2
         mesh.append(slab(x: (c.x - w)...(c.x + w), y: y(Case.boltFromEdge, -Case.boltPast), z: bolt))
         for cheek in cheeks(c) {
