@@ -53,7 +53,7 @@ import Testing
         #expect(Case.railSpan.upperBound == FrontLayout.plateBack)
         #expect(Case.rivet.x == 0, "at the middle of the edge")
         #expect(Case.railY.contains(Case.rivet.y - Case.rivetRadius) && Case.railY.contains(Case.rivet.y + Case.rivetRadius))
-        #expect(Case.rivetSpan.upperBound == FrontLayout.plateFront)
+        #expect(Case.rivetSpan.upperBound > FrontLayout.plateFront, "its head stands proud of the plate")
         #expect(Case.rivetSpan.lowerBound < FrontLayout.plateBack && Case.railSpan.contains(Case.rivetSpan.lowerBound))
     }
 

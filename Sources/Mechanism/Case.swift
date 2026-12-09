@@ -86,9 +86,12 @@ public enum Case {
     /// A rivet through each Parapegma Plate into its rail, at the middle of the plate's dial-side
     /// edge [IAM2016 §3.9: Fragment 20's, on the lower plate; the upper one taken the same].
     public static let rivetRadius = 0.6, rivetIntoRail = 4.0  // chosen: not published (step 23a)
+    /// The rivet's head stands this far proud of the plate, so it doesn't share the plate's face
+    /// (two faces in one plane flicker as the renderer picks between them).
+    public static let rivetHead = 0.1  // chosen: not published (step 23a)
     /// The upper rivet's center; the lower one mirrors it.
     public static var rivet: PlanePoint { PlanePoint(x: 0, y: (railY.lowerBound + railY.upperBound) / 2) }
-    public static var rivetSpan: ClosedRange<Double> { (FrontLayout.plateBack - rivetIntoRail)...FrontLayout.plateFront }
+    public static var rivetSpan: ClosedRange<Double> { (FrontLayout.plateBack - rivetIntoRail)...(FrontLayout.plateFront + rivetHead) }
 
     // MARK: The Dial Plate's catches
 
