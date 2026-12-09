@@ -133,7 +133,7 @@ public enum FrontLayout {
     public static let longPillars: [Pillar] = (0..<4).map { k in
         let direction = GearSpec.b1.firstSpoke * 180 / .pi + 45 + 90 * Double(k)  // [FJ2012 §2.7.2]
         let radius = GearSpec.b1.rootRadius - longDepth / 2                         // chosen (step 3b)
-        return Pillar(name: "long \(k + 1)", position: PlanePoint(x: 0, y: 0).moved(radius, clockwiseFromTwelve: direction),
+        return Pillar(name: "long \(k + 1)", position: PlanePoint.origin.moved(radius, clockwiseFromTwelve: direction),
                       isLong: true, height: longHeight, shoulderHeight: longShoulder, width: longWidth, depth: longDepth,
                       provenance: .measured("45° from the spokes [FJ2012 §2.7.2]; radius chosen"))
     }
@@ -171,7 +171,7 @@ public enum FrontLayout {
     /// A point on b1 unturned, `along` the Strap's axis from the center (towards Spoke B when
     /// positive) and `across` it (clockwise of the axis when positive).
     public static func strapPoint(along: Double, across: Double) -> PlanePoint {
-        PlanePoint(x: 0, y: 0).moved(along, clockwiseFromTwelve: strapDirection)
+        PlanePoint.origin.moved(along, clockwiseFromTwelve: strapDirection)
             .moved(across, clockwiseFromTwelve: strapDirection + 90)
     }
 

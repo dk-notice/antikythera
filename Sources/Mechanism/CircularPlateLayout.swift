@@ -50,7 +50,7 @@ public enum CircularPlateLayout {
     public static let rivetHeadDiameter = 1.6, rivetHeadHeight = 0.15  // chosen (step 8e)
     /// The bar's two rivets, side by side across it, 4 mm out past the cutout's edge.
     public static var subPlateBarRivets: [PlanePoint] {
-        let out = PlanePoint(x: 0, y: 0).moved(FrontLayout.dialPlateHole + 4.0, clockwiseFromTwelve: subPlateBarDirection)  // chosen (step 8e)
+        let out = PlanePoint.origin.moved(FrontLayout.dialPlateHole + 4.0, clockwiseFromTwelve: subPlateBarDirection)  // chosen (step 8e)
         return [-1.0, 1.0].map { side in out.moved(subPlateBarWidth / 4, clockwiseFromTwelve: subPlateBarDirection + 90 * side) }
     }
     /// The fixed 56's back face, where its rivets' heads are.
@@ -59,7 +59,7 @@ public enum CircularPlateLayout {
     /// (chosen, step 8e: the paper gives the riveting, not the rivets).
     public static var fixed56Rivets: [PlanePoint] {
         let r = (boreRadius + FrontGearing.fixed56.rootRadius) / 2
-        return [0.0, 120, 240].map { PlanePoint(x: 0, y: 0).moved(r, clockwiseFromTwelve: $0) }
+        return [0.0, 120, 240].map { PlanePoint.origin.moved(r, clockwiseFromTwelve: $0) }
     }
 
     /// The five layers between the Strap and the plate [F2021-SI §6.2.2], numbered from the back,
@@ -86,12 +86,12 @@ public enum CircularPlateLayout {
     /// The true Sun's 56, on the line of Spoke D: the 2021 model lines the outputs up with b1's
     /// spokes [F2021-SI p.51]. Its distance, 41.2 mm, is measured on F2021 Fig. 6a (the 56's axis
     /// from the center over the plate's 65 mm radius); which spoke is chosen, Fig. 6 showing none.
-    static let trueSunAxis = PlanePoint(x: 0, y: 0).moved(41.2, clockwiseFromTwelve: FrontGearLayout.spokeDirection(3))  // measured on [F2021 Fig. 6a]; spoke chosen (step 7d)
+    static let trueSunAxis = PlanePoint.origin.moved(41.2, clockwiseFromTwelve: FrontGearLayout.spokeDirection(3))  // measured on [F2021 Fig. 6a]; spoke chosen (step 7d)
 
     /// The 52 meshes both 56s. Of the two places that do, the one clockwise of the true Sun's 56,
     /// seen from the front, as F2021 Fig. 6a draws it.
     static let axis52: PlanePoint = {
-        let center = PlanePoint(x: 0, y: 0)
+        let center = PlanePoint.origin
         let toFixed = FrontGearLayout.distance("fixed gear 56", "gear 52"), toSun = FrontGearLayout.distance("gear 52", "true Sun 56")
         let candidates = [true, false].map { BackLayout.meeting("gear 52", center, toFixed, trueSunAxis, toSun, left: $0) }
         let sunDirection = FrontGearAngles.direction(of: trueSunAxis)
@@ -104,7 +104,7 @@ public enum CircularPlateLayout {
     /// The 64 Mars and Jupiter share, measured on F2021 Fig. 6a about 30 mm out, 136° anticlockwise
     /// of the true Sun's 56 (137° clockwise from the figure's top, the 56 at 273°); set where it
     /// meshes the fixed 56, 30.25 mm out.
-    static let axis64 = PlanePoint(x: 0, y: 0).moved(FrontGearLayout.distance("fixed gear 56", "gear 64"),
+    static let axis64 = PlanePoint.origin.moved(FrontGearLayout.distance("fixed gear 56", "gear 64"),
                                                      clockwiseFromTwelve: FrontGearLayout.spokeDirection(3) - 136)  // measured on [F2021 Fig. 6a] (step 7e)
 
     // MARK: The superior planets
@@ -125,7 +125,7 @@ public enum CircularPlateLayout {
     /// The slot gear's axis: on its spoke, where it meshes the output gear at the center.
     static func slotAxis(_ planet: Planet.Name) -> PlanePoint {
         let t = FrontGearing.superiorTrain(planet)
-        return PlanePoint(x: 0, y: 0).moved(FrontGearLayout.distance(t.slotGear, t.output),
+        return PlanePoint.origin.moved(FrontGearLayout.distance(t.slotGear, t.output),
                                             clockwiseFromTwelve: FrontGearLayout.spokeDirection(spoke(planet)))
     }
 
@@ -194,7 +194,7 @@ public enum CircularPlateLayout {
     /// A Circular Plate gear's axis on b1 unturned.
     static func center(of gear: String) -> PlanePoint? {
         switch gear {
-        case "fixed gear 56": return PlanePoint(x: 0, y: 0)
+        case "fixed gear 56": return PlanePoint.origin
         case "gear 52": return axis52
         case "true Sun 56": return trueSunAxis
         case "gear 64": return axis64
@@ -207,7 +207,7 @@ public enum CircularPlateLayout {
             case t.idler: return idlerAxis(planet)
             case t.pinGear: return pinGearAxis(planet)
             case t.slotGear: return slotAxis(planet)
-            case t.output: return PlanePoint(x: 0, y: 0)
+            case t.output: return PlanePoint.origin
             default: continue
             }
         }
@@ -271,7 +271,7 @@ public enum CircularPlateLayout {
 
     /// The pin's distance from its gear's axis: Hipparchos' eccentricity, 1/24 of the gear's
     /// distance from the center [Almagest III.4], as `Sun` computes it: 1.72 mm.
-    public static var trueSunPinDistance: Double { trueSunAxis.distance(to: PlanePoint(x: 0, y: 0)) * Sun.eccentricity.doubleValue }
+    public static var trueSunPinDistance: Double { trueSunAxis.distance(to: PlanePoint.origin) * Sun.eccentricity.doubleValue }
 
     /// The crank on the 56's arbor behind the plate, carrying the pin [F2021-SI p.50; F2021 Fig.
     /// 6c]: 1 mm of metal beyond the pin (chosen).
@@ -280,9 +280,9 @@ public enum CircularPlateLayout {
     /// The follower pivots on the center and its slot holds the pin, as Mercury's and Venus's do
     /// (`FrontGearLayout.follower`): sizes chosen the same way.
     public static var follower: FrontGearLayout.Follower {
-        let i = trueSunAxis.distance(to: PlanePoint(x: 0, y: 0)), d = trueSunPinDistance
+        let i = trueSunAxis.distance(to: PlanePoint.origin), d = trueSunPinDistance
         return FrontGearLayout.Follower(hubRadius: tubeRadius(.trueSun) + 1.0, length: i + d + 2.0, width: 3.0,
-                                        slot: (i - d - 1.0)...(i + d + 1.0), slotWidth: 2 * FrontGearLayout.pinRadius + 0.2)  // chosen (step 7d)
+                                        slot: (i - d - 1.0)...(i + d + 1.0), slotWidth: slotWidth)  // chosen (step 7d)
     }
 
     // MARK: The output tubes

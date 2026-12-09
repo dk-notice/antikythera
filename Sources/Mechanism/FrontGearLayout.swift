@@ -20,7 +20,7 @@ public enum FrontGearLayout {
         GearSpec.b1.firstSpoke * 180 / .pi + 90 * Double(index)
     }
 
-    static let center = PlanePoint(x: 0, y: 0)
+    static let center = PlanePoint.origin
     /// Mercury's 72 + 89, joined by a pipe that turns on a fixed arbor standing in the middle of
     /// Spoke A's depressed flat, 31.6 mm out [F2021-SI Fig. S12a, p.37, §6.2.8].
     static let mercuryArbor = center.moved(flat(onSpoke: 0).radius, clockwiseFromTwelve: spokeDirection(0))  // [F2021-SI Fig. S12a]

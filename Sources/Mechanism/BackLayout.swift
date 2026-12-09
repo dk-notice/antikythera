@@ -11,6 +11,9 @@ public struct PlanePoint: Sendable, Equatable {
         self.y = y
     }
 
+    /// b1's center: the axis the front dial's rings, the Strap and the Circular Plate turn about.
+    static let origin = PlanePoint(x: 0, y: 0)
+
     public func distance(to other: PlanePoint) -> Double {
         ((x - other.x) * (x - other.x) + (y - other.y) * (y - other.y)).squareRoot()
     }

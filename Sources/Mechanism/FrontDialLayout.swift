@@ -27,7 +27,7 @@ public enum FrontDialLayout {
     /// stroke at every other degree, and the groove. Each line is a run of points.
     public static func zodiacLines() -> [[PlanePoint]] {
         let zodiac = FrontLayout.ring("zodiac")
-        let center = PlanePoint(x: 0, y: 0)
+        let center = PlanePoint.origin
         var lines = (0..<360).map { degree -> [PlanePoint] in
             let direction = FrontLayout.direction(ofLongitude: Fraction(degree)).doubleValue
             let inner = degree.isMultiple(of: 30) ? zodiac.innerRadius : boundary - strokeLength
@@ -42,7 +42,7 @@ public enum FrontDialLayout {
     /// stroke at every other day, 365 [IAM2016 §3 (2)] or 354 [BTDR2020] to the turn, and the
     /// groove. The scene turns them with the ring (`FrontDials.calendarRing`).
     public static func calendarLines(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365) -> [[PlanePoint]] {
-        let center = PlanePoint(x: 0, y: 0)
+        let center = PlanePoint.origin
         let outer = FrontLayout.dialRadius - ringClearance
         let starts = Set(monthStarts(kind))
         var lines = (0..<dayCount(kind)).map { day -> [PlanePoint] in
@@ -97,7 +97,7 @@ public enum FrontDialLayout {
     public static func signLettering() -> [Lettering] {
         let radius = (FrontLayout.zodiacInner + boundary - strokeLength) / 2
         return signNames.enumerated().map { k, name in
-            Lettering(text: name, around: PlanePoint(x: 0, y: 0), radius: radius,
+            Lettering(text: name, around: PlanePoint.origin, radius: radius,
                       clockwiseFromTwelve: FrontLayout.direction(ofLongitude: Fraction(30 * k + 15)).doubleValue,
                       height: letterHeight)
         }
@@ -109,14 +109,14 @@ public enum FrontDialLayout {
         let radius = (boundary + strokeLength + FrontLayout.dialRadius - ringClearance) / 2
         let starts = monthStarts(kind) + [dayCount(kind)]
         return monthNames.enumerated().map { k, name in
-            Lettering(text: name, around: PlanePoint(x: 0, y: 0), radius: radius,
+            Lettering(text: name, around: PlanePoint.origin, radius: radius,
                       clockwiseFromTwelve: dayMarkDegrees(Double(starts[k] + starts[k + 1]) / 2, kind), height: letterHeight)
         }
     }
 
     static func circle(radius: Double) -> [PlanePoint] {
         let steps = 360
-        return (0...steps).map { PlanePoint(x: 0, y: 0).moved(radius, clockwiseFromTwelve: Double($0) * 360 / Double(steps)) }
+        return (0...steps).map { PlanePoint.origin.moved(radius, clockwiseFromTwelve: Double($0) * 360 / Double(steps)) }
     }
 
     // MARK: The calendar ring in its sink, the holes and the peg
@@ -144,7 +144,7 @@ public enum FrontDialLayout {
 
     /// The holes' centers on the plate.
     public static func holeCenters(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365) -> [PlanePoint] {
-        holeDegrees(kind).map { PlanePoint(x: 0, y: 0).moved(FrontLayout.holeCircleRadius, clockwiseFromTwelve: $0) }
+        holeDegrees(kind).map { PlanePoint.origin.moved(FrontLayout.holeCircleRadius, clockwiseFromTwelve: $0) }
     }
 
     /// The peg's center on the ring, unturned: under Thoth's start, on the circle of holes.
@@ -299,7 +299,7 @@ public enum FrontDialLayout {
     /// The triangles in the true Sun pointer's frame (the pointer straight up), each a closed
     /// run of three points counterclockwise: base corners on the ring's outer edge, tip inward.
     public static func eclipseLimitTriangles() -> [[PlanePoint]] {
-        let center = PlanePoint(x: 0, y: 0)
+        let center = PlanePoint.origin
         let outer = FrontLayout.ring("sun").outerRadius - 0.2  // chosen: a little in from the edge
         return eclipseLimits.map { limit in
             let size = limit.isWider ? widerLimitTriangle : narrowerLimitTriangle

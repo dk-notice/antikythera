@@ -55,9 +55,10 @@ public enum LunarTable {
     /// e4's four posts across the gap to e3's back face, evenly round, on the table: degrees
     /// clockwise from k1's spoke.
     public static let e4PostDirections = [45.0, 135, 225, 315]  // chosen (step 8e)
-    public static var e4PostSpan: ClosedRange<Double> {
-        (BackLayout.middle(of: "e4") + GearSpec.back("e4")!.thickness / 2)...(BackLayout.middle(of: "e3") - GearSpec.back("e3")!.thickness / 2)
-    }
+    public static var e4PostSpan: ClosedRange<Double> { frontFace(of: "e4")...backFace(of: "e3") }
+    /// A fixed-axis gear's front and back faces, round its layer's middle.
+    static func frontFace(of gear: String) -> Double { BackLayout.middle(of: gear) + GearSpec.back(gear)!.thickness / 2 }
+    static func backFace(of gear: String) -> Double { BackLayout.middle(of: gear) - GearSpec.back(gear)!.thickness / 2 }
     /// k2's back face, at its layer's middle.
     public static var k2BackFace: Double { BackLayout.layerMiddles[layers["k2"]!] - GearSpec.back("k2")!.thickness / 2 }
     /// k2's bracket: a strip a gap behind k2, from k2's axle straight out to the fixing distance,
@@ -68,7 +69,7 @@ public enum LunarTable {
         (k2BackFace - bracketGap - bracketThickness)...(k2BackFace - bracketGap)
     }
     public static var bracketPostSpan: ClosedRange<Double> {
-        bracketSpan.lowerBound...(BackLayout.middle(of: "e4") - GearSpec.back("e4")!.thickness / 2)
+        bracketSpan.lowerBound...backFace(of: "e4")
     }
     /// A point on the table, `distance` from e and `degrees` clockwise from k1's spoke, at `moment`.
     public static func onTable(_ distance: Double, _ degrees: Double, at moment: Moment) -> PlanePoint {
