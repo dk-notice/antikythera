@@ -40,14 +40,16 @@ final class PartLabels {
     }
 
     private let renderer: FrameRenderer
-    /// Every part drawn with the given settings at a moment, every plate shown.
-    private let scene: (Moment, ReconstructionOptions) -> [ScenePart]
+    /// Every part drawn with the given settings at a moment, with the given plates shown.
+    private let scene: Scene
     /// Each labelled part's label mesh, by the part's mesh; nil until built.
     private var built: [MeshHandle: MeshHandle]?
     /// What was fitted, for the tests.
     private(set) var fitted: [Fitted] = []
 
-    init(renderer: FrameRenderer, scene: @escaping (Moment, ReconstructionOptions) -> [ScenePart]) {
+    typealias Scene = (Moment, ReconstructionOptions, Set<Plate>) -> [ScenePart]
+
+    init(renderer: FrameRenderer, scene: @escaping Scene) {
         self.renderer = renderer
         self.scene = scene
     }
@@ -72,11 +74,14 @@ final class PartLabels {
     }
 
     /// The labels fitted to every labelled part's faces.
-    static func fit(renderer: FrameRenderer, scene: (Moment, ReconstructionOptions) -> [ScenePart]) -> [Fitted] {
+    static func fit(renderer: FrameRenderer, scene: Scene) -> [Fitted] {
         // Every drawn part, at each moment and with each set of options: each snapshot is measured
         // in the labelled part's frame at that same moment, as a plate turning with b1 carries
         // what stands on it round with it.
-        let snapshots = optionSets.flatMap { options in moments.map { scene($0, options) } }
+        let snapshots = optionSets.flatMap { options in moments.map { scene($0, options, Set(Plate.allCases)) } }
+        // The parts the plate switches show and hide: none hides a label, since each can be
+        // hidden, and when shown hides everything behind it anyway.
+        let switched = Set(snapshots[0].map(\.name)).subtracting(scene(moments[0], optionSets[0], []).map(\.name))
         var meshes: [MeshHandle: Mesh] = [:]
         func mesh(_ handle: MeshHandle) -> Mesh {
             if let mesh = meshes[handle] { return mesh }
@@ -114,9 +119,7 @@ final class PartLabels {
                             let zs = corners(renderer.bounds(of: other.item.mesh)).map { (toFace * SIMD4($0, 1)).z }
                             let low = zs.min()!, high = zs.max()!
                             let touches = low <= level + reach && high >= level - reach
-                            // The other plates are left out: each can be hidden, and hides
-                            // everything behind it when shown.
-                            let hides = !touches && PartLabel.entry(other.name)?.isPlate != true
+                            let hides = !touches && !switched.contains(other.name)
                                 && (back ? high < level && high > level - view : low > level && low < level + view)
                             guard touches || hides, !seen.contains(where: { $0.0 == other.item.mesh && $0.1 == toFace }) else { continue }
                             seen.append((other.item.mesh, toFace))

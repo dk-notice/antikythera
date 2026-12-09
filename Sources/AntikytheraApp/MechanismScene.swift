@@ -151,8 +151,8 @@ final class MechanismScene {
                           (glyphMarks, .engraving, "eclipse glyphs")],
                   .front: parapegmaPlates]
         // Fitted clear of every part drawn, whatever the window shows (`PartLabels`).
-        partLabels = PartLabels(renderer: renderer) { [unowned self] moment, options in
-            self.parts(at: moment, plates: Set(Plate.allCases), options: options)
+        partLabels = PartLabels(renderer: renderer) { [unowned self] moment, options, plates in
+            self.parts(at: moment, plates: plates, options: options)
         }
     }
 
