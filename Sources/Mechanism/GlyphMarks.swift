@@ -65,7 +65,7 @@ extension BackDialLayout {
     public static func glyphMark(_ glyph: EclipseGlyphs.Glyph) -> [Lettering] {
         let spiral = saros
         let degrees = (Double(glyph.cell) - 0.5) * 360 / spiral.cellsPerTurn
-        let inner = spiral.slotPoint(degreesPastStart: degrees).distance(to: spiral.center) + slotWidth / 2
+        let inner = spiral.scaleInnerRadius(degreesPastStart: degrees)
         let middle = (inner + spiral.scaleOuterRadius(degreesPastStart: degrees)) / 2
         let up = (spiral.start + degrees).truncatingRemainder(dividingBy: 360)
         // "Α2" → Α with a bar; "Α1" → Α; "2", "3", "4" (after Ω2) as they are.
