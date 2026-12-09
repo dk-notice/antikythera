@@ -11,8 +11,8 @@ public enum BackPlateInscription {
     /// The lines as IAM2016 edits them [IAM2016 §4.4 vi], numbered from 0 as there, one
     /// character for each letter's place along the line: a capital for a letter read on the plate
     /// (a dotted, uncertain one too), a small letter for one the editors restore, `·` for a letter
-    /// lost but not restored, a trace too faint to name or a letter erased, `_` for a letter's width left blank (the edition's
-    /// *v*). A letter followed by a combining macron (U+0304) has a bar over it, as the second
+    /// lost but not restored, a trace too faint to name or a letter erased, `_` for a letter's
+    /// width left blank (the edition's *v*). A letter followed by a combining macron (U+0304) has a bar over it, as the second
     /// alphabet of index letters has on the dial. The edition's accents, word spaces, punctuation
     /// and line-end hyphens are left out: the plate has none. "2" is the index row's special
     /// symbol, drawn as the dial's own glyph for cell 213 (`EclipseGlyphs`).
@@ -88,6 +88,9 @@ public enum BackPlateInscription {
     /// Room kept between a letter and the dials' outer scales or the plate's edge; the plate's
     /// edge is the case wall's face (`Case`).
     public static let margin = BackDialLayout.engravingClearance  // chosen: as the dials' engraving (step 25b)
+    /// How far a bar's top stands above its letter's middle, as `LetteringShape` draws it (0.82 of
+    /// the height to its middle, its stroke 0.12 thick).
+    static let barTop = letterHeight * (0.82 + 0.06)  // as LetteringShape.barHeight, barWidth (step 5c)
     /// The least gap between neighboring letters where a line is squeezed to fit its space.
     static let letterGap = 0.2  // chosen (step 25b)
 
@@ -134,11 +137,11 @@ public enum BackPlateInscription {
         public let pitch: Double
     }
 
-    /// Every line placed but the empty one (line 0), which keeps its place above line 1. Each block keeps the measured line spacing and its lines start one
-    /// letter in from the dials' edge at their height, the paragraphs' first lines at the edge,
-    /// so the left margin follows the dials' curve (chosen: how the original's margin ran is
-    /// unknown). A block's height in its space is where its lines need least squeezing. Worked out
-    /// once.
+    /// Every line placed but the empty one (line 0), which keeps its place above line 1. Each
+    /// block keeps the measured line spacing and its lines start one letter in from the dials'
+    /// edge at their height, the paragraphs' first lines at the edge, so the left margin follows
+    /// the dials' curve (chosen: how the original's margin ran is unknown). A block's height in its
+    /// space is where its lines need least squeezing. Worked out once.
     public static let placedLines: [PlacedLine] = {
         let edge = DialEdge()
         return zip(blocks, spaces).flatMap { bestPlacement(of: $0, in: $1, edge: edge) }
@@ -178,14 +181,17 @@ public enum BackPlateInscription {
             let score = fit < 1 ? fit : 1 + lines.map(room(for:)).min()!
             if score > best.score { best = (score, lines) }
         }
+        precondition(!best.lines.isEmpty, "Back Plate Inscription: lines \(block) fit nowhere in their space")
         return best.lines
     }
 
     /// Where a line at height `y` starts: one letter in from the dials' edge, a paragraph's first
-    /// line at the edge. Nil where no dial is beside the line's middle.
+    /// line at the edge. The band kept clear reaches up to a bar's top on a line with one
+    /// (`barTop`). Nil where no dial is beside the line's middle.
     static func start(of number: Int, y: Double, edge: DialEdge) -> Double? {
+        let top = letters(ofLine: number).contains(where: \.barred) ? barTop : letterHeight / 2
         guard edge.leftmost(from: y, to: y) != nil,
-              let dial = edge.leftmost(from: y - letterHeight / 2 - margin, to: y + letterHeight / 2 + margin) else { return nil }
+              let dial = edge.leftmost(from: y - letterHeight / 2 - margin, to: y + top + margin) else { return nil }
         return dial - margin - (ecthesis.contains(number) ? 0 : ecthesisDepth)
     }
 

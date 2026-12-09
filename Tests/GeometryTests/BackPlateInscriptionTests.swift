@@ -9,9 +9,13 @@ import Testing
 @Suite struct BackPlateInscriptionTests {
     typealias Inscription = BackPlateInscription
 
-    /// Every point of a letter's outline, as drawn.
+    /// Every point of a letter's outline as drawn, and of the bar over it: its ends and its
+    /// stroke's edges, half the stroke above and below.
     func points(_ letter: Lettering) -> [PlanePoint] {
-        LetteringShape.outlines(of: letter).flatMap { [$0.outer] + $0.holes }.flatMap { $0 }.map { PlanePoint(x: $0.x, y: $0.y) }
+        let outline = LetteringShape.outlines(of: letter).flatMap { [$0.outer] + $0.holes }.flatMap { $0 }.map { PlanePoint(x: $0.x, y: $0.y) }
+        guard letter.barred, let bar = LetteringShape.bar(over: letter) else { return outline }
+        let half = letter.height * LetteringShape.barWidth / 2
+        return outline + bar.flatMap { [PlanePoint(x: $0.x, y: $0.y + half), PlanePoint(x: $0.x, y: $0.y - half)] }
     }
 
     /// The letters read on the plate, line by line, as IAM2016 prints them (outside its square
