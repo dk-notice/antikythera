@@ -836,9 +836,12 @@ proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 2
   - **25a — The dials' inscriptions:** done (2026-12-09) ([back-dials-3d.md](features/back-dials-3d.md)).
     Found while building: the dial splits a name over two or three lines rather than abbreviating
     it, so the names are split as it does, and squeezed along the line where a cell is narrow.
-  - **25b — The back texts:** the Back Plate Inscription (the index letters' eclipse
-    descriptions round the Saros spiral) and the Back Cover Inscription, each surviving line in
-    its place from IAM2016's readings.
+  - **25b — The Back Plate Inscription:** the index letters' eclipse descriptions beside the
+    Saros spiral, each surviving line in its place from IAM2016's readings. Split from the Back
+    Cover Inscription, and IAM2016's edition kept over IJ2019's (owner, 2026-12-09): IJ2019 reads
+    a barred Ω in an index row, a lunar-only glyph in F2014's scheme that the dial draws.
+  - **25c — The Back Cover Inscription:** its two parts' surviving lines on the Back Cover, from
+    IAM2016 ch. 5 (the text F2021-SI Table S1 reproduces).
 - **26 — Front inscriptions:** the Parapegma with the zodiac's index letters; the Age of the Moon
   scale and the Earth's dome; the planet rings' synodic marks and index letters; the Front Cover
   Inscription.

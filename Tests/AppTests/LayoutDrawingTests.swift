@@ -31,6 +31,9 @@ import Mechanism
         #expect(count("skipped-day-divider") == 47)
         #expect(count("inscription") == BackDialLayout.dialInscriptions().count)
         #expect(svg.contains(">ΟΛΥΜΠΙΑ</text>") && svg.contains(">ΙϚ</text>"))
+        // The Back Plate Inscription, a text for each surviving letter, the bars as on the plate.
+        #expect(count("plate-inscription") == BackPlateInscription.lettering().count)
+        #expect(svg.contains(#"class="plate-inscription""#) && svg.contains(#"text-decoration="overline">Π</text>"#))
     }
 
     /// A gear is starred and dashed as hypothetical by its evidence class, not by being lost:

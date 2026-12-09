@@ -42,6 +42,8 @@ enum LayoutDrawing {
         }
         // The dials' other inscriptions (`BackDialInscriptions.swift`), as the plate engraves them.
         body += BackDialLayout.dialInscriptions().map { glyphLine($0, kind: "inscription") }
+        // The Back Plate Inscription beside the Saros dial (`BackPlateInscription`), letter by letter.
+        body += BackPlateInscription.lettering().map { glyphLine($0, kind: "plate-inscription") }
 
         for axis in BackLayout.axes {
             let filled: Bool

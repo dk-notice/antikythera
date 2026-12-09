@@ -1,0 +1,141 @@
+import Foundation
+@testable import Mechanism
+import Testing
+@testable import Geometry
+
+/// The Back Plate Inscription (`BackPlateInscription`): that it shows what survives of IAM2016's
+/// reading, each letter in its place; that its index rows name glyphs the Saros dial draws; and
+/// that its letters stay on the plate, clear of the dials and of each other.
+@Suite struct BackPlateInscriptionTests {
+    typealias Inscription = BackPlateInscription
+
+    /// Every point of a letter's outline, as drawn.
+    func points(_ letter: Lettering) -> [PlanePoint] {
+        LetteringShape.outlines(of: letter).flatMap { [$0.outer] + $0.holes }.flatMap { $0 }.map { PlanePoint(x: $0.x, y: $0.y) }
+    }
+
+    /// The letters read on the plate, line by line, as IAM2016 prints them (outside its square
+    /// brackets, dotted letters included), accents and spaces taken out [IAM2016 §4.4 vi].
+    @Test func eachLineShowsWhatSurvives() {
+        let read: [Int: String] = [
+            1: "ΛΗΓΟ", 2: "ΙΚΡΑΙΤ", 3: "ΙΝΟΝ", 4: "Ω", 5: "ΑΠΟΒΟΠΕΡΙΙΣΤΑΝΤ", 6: "ΔΕΚΑΙΑΛΗΓΟΥΣΙΠΡ",
+            7: "ΛΙΒΑΜΣΑΙΤΔΕΧΡΩ", 8: "ΜΑΜΕΛΑΝ", 9: "ΑΝΒΦ", 10: "ΑΠΟΘΡΑΙΚΙΑΝΠΕ", 11: "ΙΣΤΑΝΤΑΙΔ",
+            12: "ΚΑΤΑΛΗΓΟ", 13: "ΠΡΟΣΑΠΗΛΙ", 14: "ΩΤΗΝΜ", 15: "ΛΗΝΤΟΔΕ", 16: "ΧΡΩΜΑ", 17: "ΠΥΡ",
+            18: "ΖΘΣΧ", 19: "ΑΠ", 20: "ΦΥ", 21: "ΡΙΙΣΤ", 22: "ΤΑΙΔΕ", 23: "ΝΟΤΟΝΚ", 24: "ΚΑΤΑΛΗΓΟΥ",
+            25: "ΣΙΝΠΡΟΣΑ", 26: "ΛΙΩΤΗΝΜΕ", 27: "ΣΑΙΤΟΔΕΧΡΩ", 28: "ΜΑΜΕΛΑΝ", 29: "ΛΞ2ΠΚΖΦ",
+            30: "ΑΠΟΝΟΤΟΥΠΕΡΙ", 31: "ΙΣΤΑΝΤΑΙΔΕΚΑΙ", 32: "ΚΑΤΑΛΗΓΟΥΣΙΝ", 33: "ΠΡΟΣΑΠΗΛΙΩΤΗΝ",
+            34: "ΜΙΚΡΑΙΤΟΔΕΧΡΩΜΑ", 35: "ΜΕΛΑΝ", 36: "ΤΗΘΡΨ",
+        ]  // [IAM2016 §4.4 vi]
+        #expect(Inscription.lines.count == 37)
+        for number in 1...36 {
+            #expect(Inscription.survivingText(ofLine: number) == read[number], "line \(number)")
+        }
+        #expect(Inscription.survivingText(ofLine: 0).isEmpty)
+        // Bars only where the edition reads one: Θ in 18, Π in 29, Η and Ρ in 36.
+        let barred = (0...36).flatMap { n in Inscription.letters(ofLine: n).filter(\.barred).map { "\(n)\($0.character)" } }
+        #expect(barred == ["18Θ", "29Π", "36Η", "36Ρ"])
+    }
+
+    /// Each surviving letter is drawn once, in its line's place: the letters of a line in order,
+    /// their spacing the line's pitch times their places apart, so a lost stretch is left as wide
+    /// as the letters the editors restore there.
+    @Test func eachLetterStandsInItsPlace() {
+        let drawn = Inscription.lettering()
+        var k = 0
+        for line in Inscription.placedLines {
+            let letters = Inscription.letters(ofLine: line.number).filter(\.survives)
+            let mine = drawn[k..<(k + letters.count)]
+            k += letters.count
+            #expect(mine.map(\.text).joined() == Inscription.survivingText(ofLine: line.number), "line \(line.number)")
+            for (a, b) in zip(zip(letters, mine), zip(letters, mine).dropFirst()) {
+                // Seen from the back the line runs right: towards smaller x.
+                let apart = a.1.center.x - b.1.center.x
+                #expect(abs(apart - Double(b.0.place - a.0.place) * line.pitch) < 1e-9, "line \(line.number)")
+                #expect(a.1.center.y == b.1.center.y && a.1.upDegrees == 0)
+            }
+        }
+        #expect(k == drawn.count)
+        #expect(Inscription.placedLines.map(\.number) == Array(1...36))
+    }
+
+    /// The index rows name only glyphs that predict a solar eclipse on the dial (the extant
+    /// paragraphs describe solar eclipses [IAM2016 §4.9; F2014 Table S1]), each glyph once. A
+    /// barred letter names the second alphabet; a letter read without a bar may name either, as
+    /// a bar can be worn away (the edition reads none over Ζ and Φ in line 29, though Ζ and Φ of
+    /// the first alphabet are in lines 18 and 9). The special symbol names the glyph after Ω2.
+    @Test func indexRowsNameSolarGlyphsTheDialDraws() {
+        let solar = Set(EclipseGlyphs.all.filter(\.isSolar).map(\.index))
+        let letters = Inscription.indexRows.flatMap { Inscription.letters(ofLine: $0).filter(\.survives) }
+        let choices = letters.map { letter -> [String] in
+            let c = String(letter.character)
+            let names = c == "2" ? ["2"] : letter.barred ? [c + "2"] : [c + "1", c + "2"]
+            return names.filter(solar.contains)
+        }
+        for (letter, names) in zip(letters, choices) {
+            #expect(!names.isEmpty, "\(letter.character)\(letter.barred ? " barred" : "") names no solar glyph")
+        }
+        // Each letter its own glyph: a matching found by trying each letter's choices in turn.
+        func match(_ i: Int, _ used: Set<String>) -> Bool {
+            i == choices.count || choices[i].contains { !used.contains($0) && match(i + 1, used.union([$0])) }
+        }
+        #expect(match(0, []))
+        #expect(letters.count == 21)
+    }
+
+    /// Every letter lies on the plate, `margin` inside its edge, and outside both spirals' outer
+    /// scale by the same margin; the first block lies between the two dials' centers, beside
+    /// where they meet, and the second below the Saros dial's center, in the lower right corner
+    /// seen from the back (x < 0) [IJ2019 p.470].
+    @Test func everyLetterIsOnThePlateClearOfTheDials() {
+        let plate = BackLayout.plate, margin = Inscription.margin - 1e-6
+        for letter in Inscription.lettering() {
+            for p in points(letter) {
+                #expect(p.x >= plate.minX + margin && p.x < 0 && p.y >= plate.minY + margin && p.y <= plate.maxY - margin,
+                        "\(letter.text) at \(p)")
+                for spiral in [BackDialLayout.metonic, BackDialLayout.saros] {
+                    let dx = -(p.x - spiral.center.x), dy = p.y - spiral.center.y  // seen from the back
+                    var degrees = (atan2(dx, dy) * 180 / .pi - spiral.start).truncatingRemainder(dividingBy: 360)
+                    if degrees < 0 { degrees += 360 }
+                    let edge = spiral.scaleOuterRadius(degreesPastStart: 360 * Double(spiral.turns - 1) + degrees)
+                    #expect(p.distance(to: spiral.center) >= edge + margin, "\(letter.text) inside the \(spiral.name) dial at \(p)")
+                }
+            }
+        }
+        let g = BackLayout.axis("g").position.y, n = BackLayout.axis("n").position.y
+        for line in Inscription.placedLines {
+            #expect(line.number <= 18 ? (g...n).contains(line.y) : line.y < g, "line \(line.number)")
+        }
+    }
+
+    /// No two letters touch: their outlines' boxes are apart.
+    @Test func lettersDontTouch() {
+        let boxes = Inscription.lettering().map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
+            let ps = points(letter)
+            return (letter.text, ps.map(\.x).min()!...ps.map(\.x).max()!, ps.map(\.y).min()!...ps.map(\.y).max()!)
+        }
+        for i in boxes.indices {
+            for j in boxes.indices where j > i {
+                #expect(!(boxes[i].1.overlaps(boxes[j].1) && boxes[i].2.overlaps(boxes[j].2)), "\(boxes[i].0) and \(boxes[j].0)")
+            }
+        }
+    }
+
+    /// The lines keep the measured spacing, 3.0 mm, within each block, and their letters the
+    /// measured 2.1 mm or less where the space is narrow, but never below 0.7 of it: the measured
+    /// spread is ±15% [IAM2016 §4.4 vi], and lines 20 to 25, where the Saros dial comes nearest the
+    /// plate's edge, need about 0.75, as the strip outside its last turn is taken as wide as the
+    /// others (`scaleOuterRadius`), perhaps wider than the original's. The first lines of
+    /// paragraphs stand out to the left of the line after them.
+    @Test func linesKeepTheMeasuredSpacing() {
+        let lines = Inscription.placedLines
+        for (a, b) in zip(lines, lines.dropFirst()) where a.number != 18 {
+            #expect(abs(a.y - b.y - Double(b.number - a.number) * Inscription.lineSpacing) < 1e-9, "lines \(a.number), \(b.number)")
+        }
+        for line in lines {
+            #expect(line.pitch <= Inscription.letterPitch && line.pitch >= 0.7 * Inscription.letterPitch, "line \(line.number): \(line.pitch) mm")
+        }
+        for (a, b) in zip(lines, lines.dropFirst()) where Inscription.ecthesis.contains(a.number) {
+            #expect(a.start > b.start, "line \(a.number)")
+        }
+    }
+}

@@ -154,6 +154,10 @@ final class MechanismScene {
         let dialInscriptions = Part(mesh: try renderer.upload(LetteringShape.mesh(BackDialLayout.dialInscriptions(),
                                                                                   depth: BackDialPointers.engravingDepth)),
                                     offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
+        // The Back Plate Inscription beside the Saros dial (step 25b).
+        let plateInscription = Part(mesh: try renderer.upload(LetteringShape.mesh(BackPlateInscription.lettering(),
+                                                                                  depth: BackDialPointers.engravingDepth)),
+                                    offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
         labels = GearLabels(renderer: renderer, faces: gearFaces + frontGears.gearFaces + frontDial.gearFaces + crank.gearFaces)
         // The frame (`Frame`, step 22): the Main Plate, b1's brackets (each built at 12 o'clock
         // and turned to its place) and spacers, and the spacer under d2, all with the Main Plate.
@@ -192,7 +196,8 @@ final class MechanismScene {
                           (try scales(hypothetical: false), .engraving, "back dial scales"),
                           (try scales(hypothetical: true), .paleBronze, "Callippic Scale"),
                           (glyphMarks, .engraving, "eclipse glyphs"),
-                          (dialInscriptions, .engraving, "back dial inscriptions")],
+                          (dialInscriptions, .engraving, "back dial inscriptions"),
+                          (plateInscription, .engraving, "Back Plate Inscription")],
                   .front: parapegmaPlates + rivets + catches,
                   // The covers (step 23b), each built in place.
                   .frontCover: [(try placed(CaseShape.frontCover()), .bronze, "Front Cover"),
