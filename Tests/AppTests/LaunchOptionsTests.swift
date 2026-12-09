@@ -114,7 +114,7 @@ import Mechanism
     /// All three plates (the two that carry the dials and the Circular Plate) and the ring display
     /// are drawn unless the list says otherwise.
     @Test func allPlatesAreShownUnlessListed() throws {
-        #expect(try #require(parse("--render a.png")).plates == [.back, .front, .circular, .display])
+        #expect(try #require(parse("--render a.png")).plates == [.back, .front, .circular, .display, .main])
         #expect(try #require(parse("--render a.png --plates back,display")).plates == [.back, .display])
         #expect(try #require(parse("--render a.png --plates front,circular")).plates == [.front, .circular])
         #expect(try #require(parse("--render a.png --plates front,back")).plates == [.front, .back])

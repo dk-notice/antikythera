@@ -98,20 +98,43 @@ public enum BackLayout {
         layers.filter { $0.value == layer }.compactMap { GearSpec.back($0.key)?.thickness }.max() ?? 0
     }
 
+    /// The Main Plate stands behind this layer: b1 and the gears of layers 1 and 2 (b2, c1, l1; c2,
+    /// d1, l2, m1) turn in front of it, every other back gear behind it. The 2008 gearing diagram
+    /// draws the plate there [F2008-SI Fig. 14], and the CT section of Fragment A shows b2 in front
+    /// of it and e3's gears behind [F2021-SI Fig. S16f]. Its outline and fittings: `Frame`.
+    public static let lastLayerBeforeMainPlate = 2  // [F2008-SI Fig. 14; F2021-SI Fig. S16f]
+
+    /// The Main Plate's thickness: not published; taken as the back plate's (step 22).
+    public static let mainPlateThickness = 2.0  // chosen: not published (step 22)
+
     /// Each layer's middle plane, in millimeters along +Z (from the back face towards the front),
     /// indexed by layer: b1's middle is 0 (CLAUDE.md, "Units"), and each layer after it starts a
-    /// `layerGap` behind the one before. Gears in one layer share its middle plane, so meshing
-    /// gears of different thickness overlap round their middles. Index `plateLayer` is the back
-    /// plate's middle.
-    public static let layerMiddles: [Double] = {
-        var middles = [0.0]
+    /// `layerGap` behind the one before, the Main Plate taking its place, a gap either side, after
+    /// `lastLayerBeforeMainPlate`. Gears in one layer share its middle plane, so meshing gears of
+    /// different thickness overlap round their middles. Index `plateLayer` is the back plate's
+    /// middle.
+    public static let layerMiddles: [Double] = depths.layers
+
+    /// The Main Plate's middle plane.
+    public static let mainPlateMiddle: Double = depths.mainPlate
+
+    /// The Main Plate's front and back faces.
+    public static var mainPlateFront: Double { mainPlateMiddle + mainPlateThickness / 2 }
+    public static var mainPlateBack: Double { mainPlateMiddle - mainPlateThickness / 2 }
+
+    private static let depths: (layers: [Double], mainPlate: Double) = {
+        var middles = [0.0], mainPlate = 0.0
         var back = -layerThickness(0) / 2
         for layer in 1...plateLayer {
             let thickness = layer == plateLayer ? plateThickness : layerThickness(layer)
             middles.append(back - layerGap - thickness / 2)
             back -= layerGap + thickness
+            if layer == lastLayerBeforeMainPlate {
+                mainPlate = back - layerGap - mainPlateThickness / 2
+                back -= layerGap + mainPlateThickness
+            }
         }
-        return middles
+        return (middles, mainPlate)
     }()
 
     /// The back plate's thickness, taken as the inscribed back cover plate's, "about two
@@ -127,14 +150,27 @@ public enum BackLayout {
     /// A shaft's radius: no shaft behind b1 is measured.
     public static let shaftRadius = 1.0  // chosen: not published (step 3a)
 
-    /// The shaft on an axis: from its frontmost gear's middle to its backmost one's, or on to the
-    /// back plate's middle for a dial's pointer. Z values, back first.
+    /// The shaft on an axis, Z values, back first. It runs from its frontmost gear's middle to its
+    /// backmost one's, and always into or through the Main Plate, which holds it (step 22): an
+    /// arbor whose gears are all behind the plate starts at the plate's middle, in a bearing not
+    /// drilled through; one whose gears are all in front of it ends at its back face (as l and c
+    /// in [F2008-SI Fig. 14]), through a hole. A dial's arbor runs on to the back plate's middle,
+    /// carrying its pointer through.
+    /// But for f (`heldByBackPlate`): it runs from its front gear to the back plate's middle.
     public static func shaft(of axis: Axis) -> ClosedRange<Double> {
         let own = layers.filter { axisName(of: $0.key) == axis.name }.map(\.value)
-        let front = own.min()!
-        let back = axis.carriesDial ? plateLayer : own.max()!
-        return layerMiddles[back]...layerMiddles[front]
+        let front = own.min()!, back = own.max()!
+        if heldByBackPlate.contains(axis.name) { return layerMiddles[plateLayer]...layerMiddles[front] }
+        let frontZ = front > lastLayerBeforeMainPlate ? mainPlateMiddle : layerMiddles[front]
+        let backZ = axis.carriesDial ? layerMiddles[plateLayer]
+            : back <= lastLayerBeforeMainPlate ? mainPlateBack : layerMiddles[back]
+        return backZ...frontZ
     }
+
+    /// The arbors held by the back plate rather than the Main Plate: f's can't reach the Main
+    /// Plate, as d2 turns in front of it, so it runs back to a bearing in the back plate, as the
+    /// 2008 diagram draws one for each arbor on the Saros side [F2008-SI Fig. 14] (step 22).
+    public static let heldByBackPlate: Set<String> = ["f"]  // chosen (step 22)
 
     /// The axis a gear turns about: its label's letter, or the Callippic gear's own axis.
     public static func axisName(of gear: String) -> String {

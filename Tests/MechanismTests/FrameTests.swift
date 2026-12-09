@@ -1,0 +1,183 @@
+import Foundation
+import Testing
+@testable import Mechanism
+
+/// The frame fits (step 22): the Main Plate between layers 2 and 3, every arbor held in it, b1's
+/// brackets over its teeth and its spacers under its rim, clear of every part that turns beside
+/// them, and the spacer under d2 clear of the gears it passes.
+@Suite struct FrameTests {
+    /// Points along a spacer's strip (round b1, or d for d's spacer): both edges and the middle,
+    /// every half degree, ends included.
+    static func outline(from: Double, to: Double, radii: ClosedRange<Double>, at center: PlanePoint) -> [PlanePoint] {
+        let steps = Int(((to - from) * 2).rounded(.up))
+        return (0...steps).flatMap { i in
+            let degrees = from + (to - from) * Double(i) / Double(steps)
+            return [radii.lowerBound, (radii.lowerBound + radii.upperBound) / 2, radii.upperBound].map {
+                center.moved($0, clockwiseFromTwelve: degrees)
+            }
+        }
+    }
+
+    /// Points round a bracket's footprint (foot and lip), every 0.25 mm along its edges.
+    static func outline(of bracket: Frame.Bracket) -> [PlanePoint] {
+        let w = Frame.bracketWidth / 2, near = Frame.lipInner, far = Frame.bracketFoot.upperBound
+        let across = stride(from: -w, through: w, by: 0.25), along = stride(from: near, through: far, by: 0.25)
+        let local = across.flatMap { [($0, near), ($0, far)] } + along.flatMap { [(-w, $0), (w, $0)] }
+        let a = bracket.direction * .pi / 180
+        // Turned clockwise (seen from the front) from 12 o'clock to the bracket's direction.
+        return local.map { x, y in PlanePoint(x: x * cos(a) + y * sin(a), y: -x * sin(a) + y * cos(a)) }
+    }
+
+    static var spacerPoints: [(name: String, point: PlanePoint)] {
+        Frame.spacers.flatMap { s in outline(from: s.from, to: s.to, radii: s.radii, at: BackLayout.axis("b").position).map { (s.name, $0) } }
+    }
+    static var bracketPoints: [(name: String, point: PlanePoint)] {
+        Frame.brackets.flatMap { b in outline(of: b).map { (b.name, $0) } }
+    }
+
+    /// The gears and shafts in a span of depth: each gear's tip circle and each shaft's circle.
+    static func circles(in span: ClosedRange<Double>) -> [(name: String, center: PlanePoint, radius: Double)] {
+        let gears = BackLayout.layers.keys.compactMap { label -> (String, PlanePoint, Double)? in
+            guard let spec = GearSpec.back(label) else { return nil }
+            let middle = BackLayout.middle(of: label)
+            guard ((middle - spec.thickness / 2)...(middle + spec.thickness / 2)).overlaps(span) else { return nil }
+            return (label, BackLayout.center(of: label), spec.tipRadius)
+        }
+        let shafts = BackLayout.axes.filter { BackLayout.shaft(of: $0).overlaps(span) }.map { ("arbor \($0.name)", $0.position, BackLayout.shaftRadius) }
+        return gears + shafts
+    }
+
+    /// The Main Plate stands between layer 2's gears and layer 3's, a layer gap clear of each,
+    /// where the 2008 diagram draws it [F2008-SI Fig. 14]; the back plate stays behind everything.
+    @Test func mainPlateStandsBetweenLayersTwoAndThree() {
+        for (label, layer) in BackLayout.layers {
+            let spec = GearSpec.back(label)!, middle = BackLayout.middle(of: label)
+            if layer <= BackLayout.lastLayerBeforeMainPlate {
+                #expect(middle - spec.thickness / 2 >= BackLayout.mainPlateFront + BackLayout.layerGap - 1e-9, "\(label)")
+            } else {
+                #expect(middle + spec.thickness / 2 <= BackLayout.mainPlateBack - BackLayout.layerGap + 1e-9, "\(label)")
+            }
+        }
+        #expect(BackLayout.layers.filter { $0.value <= BackLayout.lastLayerBeforeMainPlate }.keys.sorted()
+                == ["b1", "b2", "c1", "c2", "d1", "l1", "l2", "m1"])
+    }
+
+    /// Every arbor runs into the Main Plate, which holds it, but f's, which runs back into the
+    /// back plate; those that pass through the Main Plate or end at its back face have a hole, and
+    /// the rest end half way in.
+    @Test func everyArborIsHeldByTheMainPlate() {
+        let plate = BackLayout.mainPlateBack...BackLayout.mainPlateFront
+        let backPlate = BackLayout.layerMiddles[BackLayout.plateLayer]
+        #expect(BackLayout.heldByBackPlate == ["f"])
+        for axis in BackLayout.axes {
+            let shaft = BackLayout.shaft(of: axis)
+            if BackLayout.heldByBackPlate.contains(axis.name) {
+                #expect(shaft.lowerBound == backPlate && !shaft.overlaps(plate), "arbor \(axis.name)")
+                continue
+            }
+            #expect(shaft.overlaps(plate) && shaft.upperBound > plate.lowerBound + 0.5, "arbor \(axis.name)")
+            #expect(shaft.upperBound != plate.upperBound, "arbor \(axis.name) ends on the plate's front face")
+            let p = axis.position, m = Frame.mainPlate
+            #expect(p.x > m.minX && p.x < m.maxX && p.y > m.minY && p.y < m.maxY, "arbor \(axis.name) off the plate")
+        }
+        let holes = Set(BackLayout.axes.filter { Frame.mainPlateHoles.contains($0.position) }.map(\.name))
+        #expect(holes == ["b", "c", "d", "l", "m"])
+        // The fixed tube stands on the plate's front face [F2021-SI p.49].
+        #expect(FrontGearLayout.tubeStart(.fixed) == BackLayout.mainPlateFront)
+    }
+
+    /// Each arbor, along its whole length as drawn, passes clear of every gear on another axis in
+    /// the depths it runs through (it runs further than its own gears' layers since step 22).
+    @Test func arborsPassClearOfOtherGears() {
+        for axis in BackLayout.axes {
+            let shaft = BackLayout.shaft(of: axis)
+            let depth = (shaft.lowerBound + 1e-6)...(shaft.upperBound - 1e-6)
+            for circle in Self.circles(in: depth) where !circle.name.hasPrefix("arbor") && BackLayout.axisName(of: circle.name) != axis.name {
+                #expect(circle.center.distance(to: axis.position) > circle.radius + BackLayout.shaftRadius,
+                        "arbor \(axis.name) passes through \(circle.name)")
+            }
+        }
+    }
+
+    /// Every back gear lies on the Main Plate, which is narrower than the back plate.
+    @Test func everyGearLiesOnTheMainPlate() {
+        let m = Frame.mainPlate
+        for label in BackLayout.layers.keys {
+            let c = BackLayout.center(of: label), r = GearSpec.back(label)!.tipRadius
+            #expect(c.x - r > m.minX && c.x + r < m.maxX && c.y - r > m.minY && c.y + r < m.maxY, "\(label)")
+        }
+    }
+
+    /// The brackets' lips reach in over b1's teeth, from outside its tips to inside them but
+    /// outside its root circle; their feet stand clear of the tips; each stands on the Main Plate
+    /// and the lip rests on b1's front face.
+    @Test func bracketsHoldDownB1sTeeth() {
+        let b1 = GearSpec.b1
+        #expect(Frame.lipInner > b1.rootRadius && Frame.lipInner < b1.tipRadius)
+        #expect(Frame.bracketFoot.lowerBound > b1.tipRadius)
+        #expect(Frame.footSpan.lowerBound == BackLayout.mainPlateFront)
+        #expect(Frame.lipSpan.lowerBound == b1.thickness / 2)
+        #expect(Frame.footSpan.upperBound == Frame.lipSpan.upperBound)
+        #expect(Frame.brackets.count == 4 && Frame.spacers.count == 5 && Frame.spacers.filter(\.isRiveted).count == 3)
+    }
+
+    /// The lips pass over everything standing on b1's front: no pillar reaches out under them as
+    /// b1 turns. And they keep clear of a1 at 3 o'clock, whose teeth meet b1's there.
+    @Test func bracketsClearThePillarsAndTheCrank() {
+        for pillar in FrontLayout.longPillars + FrontLayout.shortPillars {
+            // The pillar's footprint's farthest corner from b1's center.
+            let r = pillar.position.distance(to: PlanePoint(x: 0, y: 0))
+            let farthest = ((r + pillar.depth / 2) * (r + pillar.depth / 2) + pillar.width * pillar.width / 4).squareRoot()
+            #expect(farthest < Frame.lipInner, "\(pillar.name) reaches \(farthest) mm out")
+        }
+        // a1's disc, from the front: out beyond its tips on the line to 3 o'clock, as wide as its
+        // diameter. The brackets reach in front of b1, where a1 is.
+        let a1 = Crank.a1
+        for (name, p) in Self.bracketPoints where p.x > Crank.tipsOut - 1 {
+            #expect(abs(p.y) > a1.tipRadius + 1, "\(name) meets a1 at \(p)")
+        }
+    }
+
+    /// The spacers lie under b1's rim, between its root circle and the rim's 7.8 mm [FJ2012 §2.6],
+    /// filling the depth from the Main Plate to b1's back.
+    @Test func spacersLieUnderB1sRim() {
+        for spacer in Frame.spacers {
+            #expect(spacer.radii.lowerBound >= GearSpec.b1.rootRadius - 7.8 && spacer.radii.upperBound < GearSpec.b1.rootRadius,
+                    "\(spacer.name)")
+            #expect(spacer.from < spacer.to)
+        }
+        #expect(Frame.spacerSpan == BackLayout.mainPlateFront...(-GearSpec.b1.thickness / 2))
+    }
+
+    /// The gears in front of the Main Plate turn in the depth of the spacers and the brackets' feet:
+    /// none of them, and none of their shafts, reaches a spacer or a bracket.
+    @Test func spacersAndBracketsClearTheGearsInFrontOfThePlate() {
+        let depth = BackLayout.mainPlateFront...(-GearSpec.b1.thickness / 2 - 1e-6)
+        let circles = Self.circles(in: depth)
+        #expect(Set(circles.map(\.name)).isSuperset(of: ["m1", "l2", "c1", "d1", "b2"]))
+        for (part, p) in Self.spacerPoints + Self.bracketPoints {
+            for circle in circles where circle.center.distance(to: p) <= circle.radius + 0.3 {
+                Issue.record("\(part) meets \(circle.name) at \(p)")
+            }
+        }
+    }
+
+    /// The spacer under d2 fills the depth from the Main Plate's back to d2's front, under d2's
+    /// rim, and clears every other gear and shaft in that depth: e1 turns beside it, in its opening.
+    @Test func dSpacerClearsWhatTurnsBesideIt() {
+        let d2 = GearSpec.back("d2")!
+        #expect(Frame.dSpacerSpan.upperBound == BackLayout.mainPlateBack)
+        #expect(Frame.dSpacerSpan.lowerBound == BackLayout.middle(of: "d2") + d2.thickness / 2)
+        #expect(Frame.dSpacerRadii.upperBound < d2.rootRadius)
+        let arc = Frame.dSpacerArc
+        let points = Self.outline(from: arc.from, to: arc.to, radii: Frame.dSpacerRadii, at: BackLayout.axis("d").position)
+        let depth = (Frame.dSpacerSpan.lowerBound + 1e-6)...(Frame.dSpacerSpan.upperBound - 1e-6)
+        let circles = Self.circles(in: depth).filter { $0.name != "arbor d" }
+        #expect(circles.contains { $0.name == "e1" })
+        for p in points {
+            for circle in circles where circle.center.distance(to: p) <= circle.radius + 0.3 {
+                Issue.record("d2 spacer meets \(circle.name) at \(p)")
+            }
+        }
+    }
+}

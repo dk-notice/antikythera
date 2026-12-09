@@ -1,6 +1,9 @@
 /// The plates that can be shown or hidden, so the gearing behind them can be seen: the front and
 /// back plates, and the Circular Plate on b1's long pillars, which covers the gearing on b1 (step
-/// 7d). The gears on the Circular Plate's front and its sub-plate are drawn either way.
+/// 7d). The gears on the Circular Plate's front and its sub-plate are drawn either way. And the
+/// Main Plate between b1 and the back gearing, with b1's brackets and the spacers on it (step 22):
+/// hidden, it takes them with it, so b1's back and the gears in front of the plate show from the
+/// back; the arbors stay.
 ///
 /// And the front's ring display, which is not a plate but covers the gearing the same way: since
 /// step 8e its rings are discs, each fixed to its tube, so hiding the front plate alone would show
@@ -8,7 +11,7 @@
 /// discs (the stones, the Date and Sun pointers, the golden sphere, the eclipse-limit triangles),
 /// so nothing is left floating; the tubes then end bare.
 enum Plate: String, CaseIterable, Comparable {
-    case front, back, circular, display
+    case front, back, circular, display, main
 
     static func < (a: Plate, b: Plate) -> Bool { a.rawValue < b.rawValue }
 
@@ -16,8 +19,8 @@ enum Plate: String, CaseIterable, Comparable {
     /// front since step 6b put the zodiac and calendar ring on it (owner, 2026-12-06). Hidden,
     /// they show the gearing behind.
     /// The Circular Plate too, since it was drawn (owner, 2026-12-07).
-    /// The ring display too, since it was made of discs (step 8e).
-    static let shownByDefault: Set<Plate> = [.back, .front, .circular, .display]
+    /// The ring display too, since it was made of discs (step 8e). The Main Plate too (step 22).
+    static let shownByDefault: Set<Plate> = [.back, .front, .circular, .display, .main]
 
     /// Its name in the View menu and the Settings panel.
     var label: String {
@@ -26,10 +29,11 @@ enum Plate: String, CaseIterable, Comparable {
         case .back: "Back plate"
         case .circular: "Circular Plate"
         case .display: "Ring display"
+        case .main: "Main Plate"
         }
     }
 
-    /// A list such as `front,back,circular,display`, or `none`; nil if a name is unknown.
+    /// A list such as `front,back,circular,display,main`, or `none`; nil if a name is unknown.
     static func set(from text: String) -> Set<Plate>? {
         if text == "none" { return [] }
         let plates = text.split(separator: ",", omittingEmptySubsequences: false).map { Plate(rawValue: String($0)) }
