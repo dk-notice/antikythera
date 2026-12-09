@@ -87,7 +87,8 @@ shade of its part's tint.
   grid of square cells (0.05 to 0.2 mm, about 500 across the face within those limits) and places the letters' box,
   with the 0.25 mm margin, where every cell under it is free, nearest the middle of the face,
   along the face's longer side first. A round plate is fitted round its rim by `GearLabelShape`
-  first, with the parts standing on it as boxes to keep clear of, tried both ways below; only where
+  first, with the parts standing on it as boxes to keep clear of (a part whose box lies round the
+  whole face, as the case's does, by its own triangles instead), tried both ways below; only where
   the rim has no room either way (the Sub-Plate's front, crossed by its bar) does it get a
   straight label, tried the same two ways.
 - **Seen, not buried.** Each plate's or bracket's label is first fitted clear of what stands in
@@ -135,6 +136,10 @@ shade of its part's tint.
   true Sun pin arm its name; the Sub-Plate's back none), and no unlisted face carries one.
 - `PartLabelTests/largePlatesCarryLargeLetters`: the Back Plate, the Dial Plate and the Circular
   Plate at 2 or 3 mm.
+- `PartLabelTests/circularPlateIsLabelledRoundItsRim`: with every plate and the case drawn, the
+  Circular Plate's labels run round its rim. The case's box and rails, each one mesh round the
+  whole plate, had left the round fit no room since step 23a, and the label had gone straight;
+  such a part now keeps its own triangles out of the round fit instead of its box (step 24).
 - `GearLabelTests/everyLabelIsOnItsGearAndClearOfOthers` (the plates' and brackets' labels too): drawn with every plate, at the epoch and
   101 BC with the defaults, then at 101 BC with each set of options that changes which parts are
   drawn, every point along each label's sunk underside (every 0.25 mm) is inside its own gear, and

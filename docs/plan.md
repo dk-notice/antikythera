@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), done: tagged `v0.3`. Batch 4, "Frame and case", under way: steps 22, 23a and 23b done. Next: step 24, batch-end checks and v0.4. `v1.0` ends batch 5.
+**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), done: tagged `v0.3`. Batch 4, "Frame and case" (steps 21b–24), done: tagged `v0.4`. Next: pick batch 5 with the owner. `v1.0` ends batch 5.
 
 ## Finished steps
 
@@ -59,10 +59,38 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | Cleanup | `/simplify` over all of `Sources/` in four areas at once, no behavior change: shared helpers for repeated code (`Outline.hole`, `Outline.rectangle`, `Mesh.moved(byZ:)`, `FrontGearAngles.pin(on:)`, `Trains.connections`, `Arbor.labels`, `LayoutDrawing.document`, `AntikytheraMain.report`), copies of existing functions and two unused declarations removed; outputs, renders and every mesh checked byte-identical with step 22's (`docs/howto.md`, "Checking a cleanup") |
 | 23a | The case ([case.md](features/case.md)): a wooden box 4 mm thick round the plates' face [J2017 ch.3], the back plate in a rebate, the Main Plate on battens fixed to the sides [W2006 p.324–325], the Parapegma Plates riveted to rails behind their dial-side edges [IAM2016 §3.9], the Dial Plate's four sliding catches in bearings on the Parapegma Plates [IAM2016 §3.2], the crank's axle through a hole in the right wall; `case` in the plates setting, shown by default (owner, 2026-12-08); every chain of holders now ends at the case; it stays put in the exploded view |
 | 23b | The covers ([case.md](features/case.md)): the Back Cover, 2 mm [IAM2016 §5.1], in the case's back 0.3 mm clear of the back pointers, which held it off the plate, on four sliding catches into slots in the walls [FJ2012 §1.4.1]; the walls 7.4 mm deeper behind the back plate; the 2021 Front Cover, a 128.8 mm plate in a moulding standing on the Dial Plate over the dial only [F2021-SI §2.4.2]; `front-cover` and `back-cover` in the plates setting, hidden by default (owner, 2026-12-08); the whole-face front cover parked in ideas |
+| 24 | Batch-end checks and v0.4: the case's bottom wall and the Back Cover's bottom catches at the plates' real bottom edge (they had been the top ones mirrored, 14.5 mm too high; `CaseShapeTests`), the Circular Plate's label round its rim again with the case drawn, the plate lists in the app's messages, the docs read against the code; `v0.4` released |
 
 ## Batch-end checks
 
 One line per check: when, what it covered, how many points came back and where each went.
+
+- **End of batch 4 (step 24, 2026-12-09):**
+  - Before the checks, the owner saw the case wrong at the bottom and the back: the bottom wall
+    and the Back Cover's bottom catches were the top ones mirrored, and the plates aren't centered
+    (150 mm above b1's center, 164.5 below), so they sat 14.5 mm too high. Fixed with
+    `CaseShapeTests`, which look at the drawn meshes.
+  - Fresh-eyes code review (a fresh agent, code, README and `CLAUDE.md` only): 7 points and one
+    suspicion. Fixed (2): the Circular Plate's label had gone straight since step 23a, the case's
+    box and rails (one mesh each round the whole plate) leaving the round fit no room, now kept
+    out by their own triangles, with a test, and the fit checking only the holes near each point
+    so it stays as quick; the plate lists in the `--plates` and `plates` messages. To
+    `docs/bugs.md` (3): in the exploded view the Main Plate passes through its battens and into
+    the ledge, and the Back Cover's bolts through the walls (how the case comes apart is a choice
+    to make); the evidence view classes all eight catches and the whole box as surviving; no test
+    checks turning parts against the walls. To "Not taken" in `docs/ideas.md` (2): the mirrored
+    front fixings (the Dial Plate is centered by definition), and flicker along the slabs' seams
+    (not seen in a cutaway through the slots).
+  - Code-only read of the docs: five agents, 34 docs; 48 points, 45 corrected. Not changed: the
+    cutaway picture (drawn with `train all`, which leaves the case out), the phase sphere's axle
+    color (it is the Moon pointer's part, on the front dial's page), and releases.md's v0.2
+    example. The largest: the evidence view's lists and tint without the case and covers; the
+    exploded view's picture and depths from before the frame and case; one-train.md's holders
+    without the Main Plate; three pictures re-rendered from before the frame, the case and
+    b1's fixings (main-drive-wheel, back-gearing-3d, crank). A sixth agent checked the
+    corrections: see below.
+  - `state.md`: one name no longer true (`ExplodedView.crosswiseAnchors`, now `anchors`)
+    corrected; "Now" rewritten for the batch's end; 314 lines before.
 
 - **End of batch 3 (step 21, 2026-12-08):**
   - Fresh-eyes code review, by an outside reviewer (a different AI model, read-only, at
@@ -793,7 +821,7 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
     in the case's back, the walls running on behind the back plate to hold it, on sliding catches
     (Fragment F), not hinges; the whole-face front cover not offered, parked in `docs/ideas.md`
     for step 26.
-- **24 — Batch-end checks and v0.4.**
+- **24 — Batch-end checks and v0.4:** done (2026-12-09); the findings are under "Batch-end checks" above.
 
 ### Batch 5 (v1.0) — Inscriptions
 

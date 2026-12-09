@@ -39,6 +39,8 @@ final class PartLabels {
         let mesh: MeshHandle
         let seenFromBack: Bool
         let label: GearLabelShape.Label
+        /// Round its rim (a round plate), or straight.
+        let round: Bool
     }
 
     private let renderer: FrameRenderer
@@ -114,7 +116,13 @@ final class PartLabels {
                     var touching: [PartLabelShape.Triangle] = [], hiding: [PartLabelShape.Triangle] = []
                     // The same as boxes seen from the face, for a round plate's fit, which keeps
                     // clear of loops.
-                    var touchingBoxes: [[SIMD2<Double>]] = [], hidingBoxes: [[SIMD2<Double>]] = []
+                    var hidingBoxes: [[SIMD2<Double>]] = []
+                    // A part whose box lies round the whole face (the case's box, its rails: one
+                    // mesh each, round every plate in it) would leave a round fit no room at all,
+                    // so its own triangles are kept out instead (found in step 24's review).
+                    var touchingRound: [[SIMD2<Double>]] = []
+                    let own = renderer.bounds(of: handle)
+                    let faceReach = Double(max(-own.min.x, own.max.x, -own.min.y, own.max.y))
                     // A part in the same place against the face in several snapshots is laid
                     // down once.
                     var seen: [(MeshHandle, simd_float4x4)] = []
@@ -144,13 +152,19 @@ final class PartLabels {
                                 hidingBoxes.append(quad)
                                 continue
                             }
-                            touchingBoxes.append(quad)
                             var moved = mesh(other.item.mesh)
                             moved.positions = moved.positions.map { p in
                                 let w = toFace * SIMD4(p, 1)
                                 return SIMD3(w.x, w.y, w.z)
                             }
-                            touching += PartLabelShape.triangles(of: moved)
+                            let triangles = PartLabelShape.triangles(of: moved)
+                            touching += triangles
+                            let xs = quad.map(\.x), ys = quad.map(\.y)
+                            if xs.min()! <= -faceReach && xs.max()! >= faceReach && ys.min()! <= -faceReach && ys.max()! >= faceReach {
+                                touchingRound += triangles.map { [$0.0, $0.1, $0.2] }
+                            } else {
+                                touchingRound.append(quad)
+                            }
                         }
                     }
                     let face = PartLabelShape.face(of: mesh(handle), back: back)
@@ -161,7 +175,7 @@ final class PartLabels {
                     let rim = radii.max() ?? 0, bore = radii.min() ?? 0
                     // Where it can be seen, with its whole text only (a shortened label isn't
                     // worth moving out of sight to keep); else anywhere clear of what touches.
-                    let tries = [(touching + hiding, touchingBoxes + hidingBoxes, [texts[0]]), (touching, touchingBoxes, texts)]
+                    let tries = [(touching + hiding, touchingRound + hidingBoxes, [texts[0]]), (touching, touchingRound, texts)]
                     // A round plate round its rim first; a straight label where the rim has no room
                     // (the Sub-Plate's front, crossed by its bar).
                     let ways = (entry.isRound ? tries.map { (true, $0) } : []) + tries.map { (false, $0) }
@@ -170,7 +184,7 @@ final class PartLabels {
                             ? GearLabelShape.fit(texts, within: rim, holes: boxes, clearOf: bore, seenFromBack: back, heights: heights)
                             : PartLabelShape.fit(texts, heights: heights, face: face, keepOut: keepOut, seenFromBack: back)
                         if let label = fitted {
-                            result.append(Fitted(name: entry.name, mesh: handle, seenFromBack: back, label: label))
+                            result.append(Fitted(name: entry.name, mesh: handle, seenFromBack: back, label: label, round: round))
                             break
                         }
                     }

@@ -51,4 +51,15 @@ import Renderer
                     "\(name): \(labels.map(\.label.height))")
         }
     }
+
+    /// The Circular Plate's labels run round its rim, with every plate and the case drawn: the
+    /// case's box and rails, each one mesh round the whole plate, once left the round fit no room
+    /// and it fell back to a straight label (found in step 24's review).
+    @Test func circularPlateIsLabelledRoundItsRim() throws {
+        let renderer = try FrameRenderer()
+        let scene = try MechanismScene(renderer: renderer)
+        _ = scene.labelled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases)))
+        let labels = scene.partLabels.fitted.filter { $0.name == "Circular Plate" }
+        #expect(!labels.isEmpty && labels.allSatisfy(\.round), "\(labels.map { ($0.seenFromBack, $0.round) })")
+    }
 }
