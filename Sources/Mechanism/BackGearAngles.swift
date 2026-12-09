@@ -14,7 +14,7 @@ import Foundation
 public enum BackGearAngles {
     /// The arbor each gear is fixed to, by label, from `BackGearing`'s arbors.
     static let arbors: [String: Arbor] = Dictionary(uniqueKeysWithValues: BackGearing.all.flatMap { arbor in
-        arbor.gears.map { (String($0.filter { $0 != "*" }), arbor) }
+        arbor.labels.map { ($0, arbor) }
     })
 
     /// Every gear drawn turning about a fixed axis, b1 first, in `GearSpec.back`'s order.
