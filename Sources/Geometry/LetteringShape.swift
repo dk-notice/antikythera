@@ -32,13 +32,23 @@ public enum LetteringShape {
 
     /// The line's letters as filled outlines on the plate, in `font` (a PostScript name).
     public static func outlines(of line: Lettering, font: String = fontName) -> [Outline] {
-        let loops = letterLoops(line.text, height: line.height, font: font).map { $0.map { place($0, on: line) } }
+        let loops = fitted(letterLoops(line.text, height: line.height, font: font), to: line.maxWidth)
+            .map { $0.map { place($0, on: line) } }
         return outlines(from: loops)
+    }
+
+    /// Loops squeezed along the line about its middle so their ink is at most `maxWidth` wide;
+    /// unchanged when they fit or there is no limit.
+    static func fitted(_ loops: [[SIMD2<Double>]], to maxWidth: Double?) -> [[SIMD2<Double>]] {
+        let xs = loops.flatMap { $0 }.map(\.x)
+        guard let maxWidth, let left = xs.min(), let right = xs.max(), right - left > maxWidth else { return loops }
+        let scale = maxWidth / (right - left), middle = (left + right) / 2
+        return loops.map { $0.map { SIMD2(middle + ($0.x - middle) * scale, $0.y) } }
     }
 
     /// The bar over a line: just above its capitals, as wide as its letters.
     static func bar(over line: Lettering) -> [PlanePoint]? {
-        let points = letterLoops(line.text, height: line.height).flatMap { $0 }
+        let points = fitted(letterLoops(line.text, height: line.height), to: line.maxWidth).flatMap { $0 }
         guard let left = points.map(\.x).min(), let right = points.map(\.x).max() else { return nil }
         let y = line.height * barHeight
         return [place(SIMD2(left, y), on: line), place(SIMD2(right, y), on: line)]
@@ -61,10 +71,20 @@ public enum LetteringShape {
             CTRunGetGlyphs(run, CFRange(location: 0, length: count), &glyphs)
             CTRunGetPositions(run, CFRange(location: 0, length: count), &positions)
             let runFont = (CTRunGetAttributes(run) as NSDictionary)[kCTFontAttributeName as String] as! CTFont
+            let isFallback = CTFontCopyPostScriptName(runFont) != CTFontCopyPostScriptName(font)
             for (glyph, position) in zip(glyphs, positions) {
                 guard let path = CTFontCreatePathForGlyph(runFont, glyph, nil) else { continue }
                 let shift = SIMD2(Double(position.x), Double(position.y)) + offset
-                loops += flatten(path).map { $0.map { $0 + shift } }
+                var glyphLoops = flatten(path)
+                // A letter from another font (Ϛ, which Helvetica lacks) whose top stands above the
+                // capitals is scaled down about its foot to their height, as the plate's numerals
+                // stand no taller than its letters (J2020 writes 16 as ΙC).
+                let top = glyphLoops.flatMap { $0 }.map(\.y).max() ?? 0
+                let cap = CTFontGetCapHeight(font)
+                if isFallback, top > cap * 1.02 {
+                    glyphLoops = glyphLoops.map { $0.map { $0 * (cap / top) } }
+                }
+                loops += glyphLoops.map { $0.map { $0 + shift } }
             }
         }
         return loops
@@ -124,11 +144,16 @@ public enum LetteringShape {
 
     /// A point of the text's frame on the plate. A straight line is read from the back: x runs to
     /// the right with the letters' tops at `upDegrees`, and the plate's own frame is seen from the
-    /// front, where left and right swap (`PlanePoint.movedSeenFromBack`). A curved line is read
-    /// from the front: x runs clockwise round the arc, as far along it as along the straight
-    /// line, and y outward from it.
+    /// front, where left and right swap (`PlanePoint.movedSeenFromBack`). A curved line read from
+    /// the front: x runs clockwise round the arc, as far along it as along the straight line, and
+    /// y outward from it. A curved line read from the back: x runs anticlockwise seen from the
+    /// back, and y inward.
     static func place(_ p: SIMD2<Double>, on line: Lettering) -> PlanePoint {
         if let arcCenter = line.arcCenter, let radius = line.radius {
+            if line.readFromBack {
+                let middle = line.upDegrees - 180  // the line's middle, seen from the arc's center
+                return arcCenter.movedSeenFromBack(radius - p.y, clockwiseFromTwelve: middle - p.x / radius * 180 / .pi)
+            }
             return arcCenter.moved(radius + p.y, clockwiseFromTwelve: line.upDegrees + p.x / radius * 180 / .pi)
         }
         return line.center.movedSeenFromBack(p.y, clockwiseFromTwelve: line.upDegrees)

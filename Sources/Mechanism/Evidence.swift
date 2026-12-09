@@ -57,8 +57,8 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         // The back.
         /// The back plate: its dials' pieces are in Fragments A, B, E, F, 24 and 25 [IAM2016 §1.3].
         case backPlate
-        /// The back dials' engraved scales but the Callippic's, and the eclipse glyphs, on the plate's
-        /// surviving pieces [IAM2016 §1.3; F2014].
+        /// The back dials' engraved scales but the Callippic's, the eclipse glyphs and the dials'
+        /// other inscriptions, on the plate's surviving pieces [IAM2016 §1.3, §4.4; F2014].
         case backMarkings
         /// The Callippic dial's scale: no physical evidence [F2021-SI §1.2].
         case callippicScale

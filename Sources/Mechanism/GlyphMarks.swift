@@ -1,9 +1,10 @@
 /// One line of letters engraved on a plate: what it says, where its middle is, and which way is
 /// up. The letters' outlines are Geometry's (`LetteringShape`); this is only where they go.
 ///
-/// Two kinds: a straight line read from the back (the eclipse glyphs), and a line read from the
-/// front bent round the dial's center (the front scales' names), its letters' tops facing out
-/// and reading clockwise.
+/// Three kinds: a straight line read from the back (the eclipse glyphs, the Metonic months), a
+/// line read from the front bent round the dial's center (the front scales' names), its letters'
+/// tops facing out and reading clockwise, and a line read from the back bent round a small dial,
+/// its tops facing in and reading anticlockwise (the Games dial's festivals).
 public struct Lettering: Sendable, Equatable {
     public let text: String
     /// A bar engraved over the line, as on the second alphabet of index letters [F2014-SI p.5].
@@ -18,15 +19,39 @@ public struct Lettering: Sendable, Equatable {
     /// For a curved line, the point its middle line is bent round: the letters' middles lie on a
     /// circle about it through `center`. Nil for a straight line.
     public let arcCenter: PlanePoint?
+    /// For a curved line read from the back: true. Its tops face the arc's center, and
+    /// `upDegrees` is seen from the back.
+    public let readFromBack: Bool
+    /// The widest the line may be, millimeters: a longer line is squeezed along its length to fit
+    /// (`LetteringShape`), as a cell's narrow lines are on the inner turns. Nil: no limit.
+    public let maxWidth: Double?
 
     /// A straight line read from the back.
-    public init(text: String, barred: Bool, center: PlanePoint, upDegrees: Double, height: Double) {
+    public init(text: String, barred: Bool, center: PlanePoint, upDegrees: Double, height: Double,
+                maxWidth: Double? = nil) {
         self.text = text
         self.barred = barred
         self.center = center
         self.upDegrees = upDegrees
         self.height = height
         arcCenter = nil
+        readFromBack = false
+        self.maxWidth = maxWidth
+    }
+
+    /// A line read from the back, bent round `arcCenter` at `radius` (to the capitals' middle),
+    /// its middle in the direction `clockwiseFromTwelveSeenFromBack`, the tops facing the center
+    /// and the text running anticlockwise seen from the back.
+    public init(text: String, inwardAround arcCenter: PlanePoint, radius: Double,
+                clockwiseFromTwelveSeenFromBack degrees: Double, height: Double) {
+        self.text = text
+        barred = false
+        center = arcCenter.movedSeenFromBack(radius, clockwiseFromTwelve: degrees)
+        upDegrees = degrees + 180
+        self.height = height
+        self.arcCenter = arcCenter
+        readFromBack = true
+        maxWidth = nil
     }
 
     /// A line read from the front, bent round `arcCenter` at `radius` (to the capitals' middle),
@@ -40,6 +65,8 @@ public struct Lettering: Sendable, Equatable {
         upDegrees = degrees
         self.height = height
         self.arcCenter = arcCenter
+        readFromBack = false
+        maxWidth = nil
     }
 
     /// The radius of a curved line's middle; nil for a straight one.

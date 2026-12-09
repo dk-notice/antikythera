@@ -190,6 +190,7 @@ public enum Connections {
         part("Back Plate", .backPlate, .fixed, "case")
         part("back dial scales", .backMarkings, .fixed, "Back Plate")
         part("eclipse glyphs", .backMarkings, .fixed, "Back Plate")
+        part("back dial inscriptions", .backMarkings, .fixed, "Back Plate")
         part("Callippic Scale", .callippicScale, .fixed, "Back Plate")
         for dial in BackDialLayout.subsidiaryDials {
             let kind: Evidence.Part = dial.isHypothetical ? .callippicPointer : dial == BackDialLayout.exeligmos ? .exeligmosPointer : .smallPointer

@@ -150,6 +150,10 @@ final class MechanismScene {
         let glyphMarks = Part(mesh: try renderer.upload(LetteringShape.mesh(EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark),
                                                                             depth: BackDialPointers.engravingDepth)),
                               offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
+        // The other back inscriptions (step 25a): months, years, skipped days, the small dials' words.
+        let dialInscriptions = Part(mesh: try renderer.upload(LetteringShape.mesh(BackDialLayout.dialInscriptions(),
+                                                                                  depth: BackDialPointers.engravingDepth)),
+                                    offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
         labels = GearLabels(renderer: renderer, faces: gearFaces + frontGears.gearFaces + frontDial.gearFaces + crank.gearFaces)
         // The frame (`Frame`, step 22): the Main Plate, b1's brackets (each built at 12 o'clock
         // and turned to its place) and spacers, and the spacer under d2, all with the Main Plate.
@@ -187,7 +191,8 @@ final class MechanismScene {
                   .back: [(backPlate, .bronze, "Back Plate"),
                           (try scales(hypothetical: false), .engraving, "back dial scales"),
                           (try scales(hypothetical: true), .paleBronze, "Callippic Scale"),
-                          (glyphMarks, .engraving, "eclipse glyphs")],
+                          (glyphMarks, .engraving, "eclipse glyphs"),
+                          (dialInscriptions, .engraving, "back dial inscriptions")],
                   .front: parapegmaPlates + rivets + catches,
                   // The covers (step 23b), each built in place.
                   .frontCover: [(try placed(CaseShape.frontCover()), .bronze, "Front Cover"),

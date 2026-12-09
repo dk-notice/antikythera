@@ -219,9 +219,11 @@ public enum BackDialLayout {
 
     /// The Callippic dial: wholly hypothetical [F2021-SI p.2]. Four quarters, its pointer turning
     /// clockwise [J2020 §2], straight down with the Metonic and Games pointers [J2020 §5]; its
-    /// dividers' orientation is unknown [J2020 §2], so they are taken straight. The Games dial's size.
+    /// dividers' orientation is unknown [J2020 §2], so they are taken straight. A little smaller
+    /// than the Games dial, which it mirrors: on this side the innermost turn comes closer, and
+    /// the skipped-day numerals inside it need the room (step 25a).
     public static let callippic = SubsidiaryDial(
-        name: "callippic", axis: "callippic", radius: 12.1,                      // chosen: as the Games dial (step 3a)
+        name: "callippic", axis: "callippic", radius: 10.5,                      // chosen: clear of the skipped days (step 25a)
         zero: 180, runsClockwise: true,                                          // [J2020 §2, §5]
         dividers: [0, 90, 180, 270],                                             // chosen: unknown [J2020 §2] (step 3a)
         isHypothetical: true)
