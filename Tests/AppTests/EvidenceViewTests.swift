@@ -52,6 +52,11 @@ import Renderer
         let tinted = EvidenceView(tint: true).items(parts)
         #expect(tinted.count == parts.count)
         for (part, item) in zip(parts, tinted) {
+            // The case's wood keeps its color where it survives; the rails, reconstructed, are tinted (step 23a).
+            if part.item.material == .wood {
+                #expect(item.material == (part.evidence == .survives ? .wood : .blueSteel), "\(part.name)")
+                continue
+            }
             let metal: [Material] = [.bronze, .paleBronze, .darkBronze, .darkPaleBronze]
             guard metal.contains(part.item.material) else {
                 #expect(item.material == part.item.material)  // engraving, stones, spheres keep their own
@@ -66,6 +71,8 @@ import Renderer
             #expect(item.material == expected)
         }
         #expect(tinted.contains { $0.material == .blueSteel })
+        #expect(zip(parts, tinted).contains { $0.name == "Parapegma rail" && $1.material == .blueSteel })
+        #expect(zip(parts, tinted).contains { $0.name == "case" && $1.material == .wood })
     }
 
     /// `--render` draws with the evidence view asked for: tinted and evidence-only frames differ

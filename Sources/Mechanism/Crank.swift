@@ -90,8 +90,8 @@ public enum Crank {
     public static var a1Center: (out: Double, front: Double) {
         (tipsOut + 2 * a1.module + a1.thickness / 2, a1.pitchRadius)
     }
-    /// The axle: from a1's outer face out past the box's side, which stands somewhere beyond the
-    /// front plates' edge (the case is Part 2).
+    /// The axle: from a1's outer face out through its hole in the case's right wall
+    /// (`Case.crankHole`, step 23a) to the knob outside it.
     public static let axleRadius = 1.5  // chosen: not published (step 8c)
     public static var axleSpan: ClosedRange<Double> {
         (a1Center.out + a1.thickness / 2)...(FrontLayout.plateWidth / 2 + 12.0)  // chosen: not published (step 8c)
