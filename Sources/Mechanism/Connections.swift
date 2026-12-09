@@ -144,6 +144,7 @@ public enum Connections {
         part("Parapegma rivet", .parapegmaRivet, .fixed, "Parapegma rail")
         part("Dial Plate catch", .dialPlateCatch, .fixed, "Parapegma catch bearing")
         part("Parapegma catch bearing", .dialPlateCatch, .fixed, "Parapegma Plate")
+        part("Parapegma Inscription", .parapegmaPlate, .fixed, "Parapegma Plate")
         // The covers (step 23b): the Back Cover held by its catches, whose bolts run into slots
         // in the case's walls; the Front Cover in its moulding, standing on the Dial Plate.
         part("Back Cover", .backCover, .fixed, "Back Cover catch")

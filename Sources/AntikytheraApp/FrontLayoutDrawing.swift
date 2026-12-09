@@ -6,8 +6,9 @@ import Mechanism
 /// `GearSpec.b1`), with b1 and the Date pointer where they stand at the moment. The drawing in
 /// docs/features/layout.md is this file. The back face is `LayoutDrawing`.
 ///
-/// On the plates: the dial's rings, the zodiac with its signs and degrees, the calendar ring with
-/// its circle of holes, and the Date pointer in red. Gray, under the dial: b1's tip circle, the
+/// On the plates: the dial's rings, the zodiac with its signs, degrees and index letters, the
+/// calendar ring with its circle of holes, the Parapegma's surviving letters, and the Date pointer
+/// in red. Gray, under the dial: b1's tip circle, the
 /// Circular Plate, the Strap and the pillars, turned with b1. Hypothetical rings are dashed.
 enum FrontLayoutDrawing {
     static let border = 6.0
@@ -36,6 +37,10 @@ enum FrontLayoutDrawing {
         body.append(contentsOf: underTheDial(b1Degrees: MainDrive.angle(at: moment) * 180 / .pi))
         body.append(contentsOf: rings())
         body.append(contentsOf: zodiac())
+        // The Parapegma (`ParapegmaInscription`): its surviving letters on the plates, and its
+        // index letters on the zodiac, letter by letter.
+        body += ParapegmaInscription.lettering().map { letter($0, kind: "parapegma") }
+        body += ParapegmaInscription.indexLettering(strokeWidth: 0.25).map { letter($0, kind: "index-letter") }
 
         // The circle of holes under the calendar ring: 365 holes (or 354, `--calendar-ring`, not drawn here), too small to draw one by one at this scale.
         body.append(circle(FrontLayout.holeCircleRadius, color: ink, width: 0.25, dash: "0.4 0.6"))
@@ -162,6 +167,13 @@ enum FrontLayoutDrawing {
     static func text(_ string: String, at p: PlanePoint, size: Double, color: String, halo: Bool = false) -> String {
         let outline = halo ? ##" stroke="#f4ecd8" stroke-width="0.7" paint-order="stroke""## : ""
         return ##"<text x="\##(f(p.x))" y="\##(f(-p.y))" font-family="Helvetica, Arial, sans-serif" font-size="\##(f(size))" fill="\##(color)"\##(outline)>\##(LayoutDrawing.escaped(string))</text>"##
+    }
+
+    /// A line of letters read from the front, centered on its middle and turned so its tops face
+    /// `upDegrees`.
+    static func letter(_ lettering: Lettering, kind: String) -> String {
+        let p = lettering.center
+        return ##"<text class="\##(kind)" x="\##(f(p.x))" y="\##(f(-p.y))" transform="rotate(\##(f(lettering.upDegrees)) \##(f(p.x)) \##(f(-p.y)))" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="\##(f(lettering.height / 0.72))" fill="\##(ink)">\##(LayoutDrawing.escaped(lettering.text))</text>"##
     }
 
     static func f(_ value: Double) -> String { LayoutDrawing.f(value) }
