@@ -121,7 +121,8 @@ it ([front-dial.md](front-dial.md)), each turned to its ring's direction (`Front
   lazuli, Mars reddish onyx, Jupiter a whitish crystal, Saturn obsidian. On Mars's, Jupiter's and
   Saturn's rings a stone 1.2 mm across opposite the planet's, as F2021-SI Fig. S24 marks
   oppositions: it points at the Sun when the planet is at opposition. Sizes chosen.
-- **The Dragon Hand:** a bar through the center, reaching the true Sun's ring both ways, just above
+- **The Dragon Hand:** two arms, the Head and the Tail, joined by a ring round the center (its
+  hub, on the end of the nodes' tube, which the mean Sun's tube passes up through; step 19b), reaching the true Sun's ring both ways, just above
   the golden sphere, so it passes over the Sun's post (above the lunar-day pointer with the 354
   ring; step 8e). The Head, at the ascending node,
   ends in an arrowhead; the Tail, at the descending node, in a fork. Shape chosen; the Head and

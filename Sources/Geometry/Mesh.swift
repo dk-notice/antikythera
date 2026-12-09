@@ -38,3 +38,35 @@ public struct Mesh: Sendable {
         indices += other.indices.map { $0 + offset }
     }
 }
+
+extension Mesh {
+    /// The edges that keep this mesh from being a closed, consistently wound shell, matched by
+    /// position (a sharp edge's vertex is stored once per face). A closed mesh uses every edge
+    /// exactly once each way; empty means closed.
+    ///
+    /// With `touchingShells`, closed shells that share an edge (the drilled calendar ring's
+    /// wedges) pass too: each edge need only be used as often one way as the other. That is what
+    /// the renderer's cutaway (step 19b) needs: where a part is cut, the inside of its far wall
+    /// shows as the cut face, so the part must have no hole to see through.
+    public func edgeProblems(touchingShells: Bool = false) -> [String] {
+        var ids: [SIMD3<Int32>: Int] = [:]
+        func id(_ index: UInt32) -> Int {
+            let p = positions[Int(index)]
+            let key = SIMD3<Int32>((p * 100_000).rounded(.toNearestOrEven))  // 10 nm grid
+            if let existing = ids[key] { return existing }
+            ids[key] = ids.count
+            return ids.count - 1
+        }
+        var directed: [SIMD2<Int>: Int] = [:]
+        for t in 0..<triangleCount {
+            let c = (0..<3).map { id(indices[3 * t + $0]) }
+            for k in 0..<3 { directed[SIMD2(c[k], c[(k + 1) % 3]), default: 0] += 1 }
+        }
+        var problems: [String] = []
+        for (edge, count) in directed {
+            let reverse = directed[SIMD2(edge.y, edge.x)] ?? 0
+            if touchingShells ? count != reverse : count != 1 || reverse != 1 { problems.append("edge \(edge): \(count) one way, \(reverse) the other") }
+        }
+        return problems
+    }
+}

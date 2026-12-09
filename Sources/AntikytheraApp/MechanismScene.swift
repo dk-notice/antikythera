@@ -141,9 +141,10 @@ final class MechanismScene {
 
     func scene(at moment: Moment, camera: Camera, plates shown: Set<Plate> = Plate.shownByDefault,
                options: ReconstructionOptions = .standard, evidence: EvidenceView = .off,
-               train: Trains.Output? = nil, exploded: ExplodedView = .assembled) -> RenderScene {
+               train: Trains.Output? = nil, exploded: ExplodedView = .assembled, cutaway: Cutaway = .closed) -> RenderScene {
         RenderScene(camera: camera, items: evidence.items(shownParts(at: moment, plates: shown, options: options,
-                                                                     evidence: evidence, train: train, exploded: exploded)))
+                                                                     evidence: evidence, train: train, exploded: exploded)),
+                    cut: cutaway.cut)
     }
 
     /// The parts drawn: one train's or all, less those the evidence view hides, pulled apart by

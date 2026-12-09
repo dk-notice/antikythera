@@ -32,6 +32,10 @@ Everything it does can also be done without the window, or sent to a running win
 - `--explode <amount>` with `--render` or `--video` draws the parts pulled apart along b1's axis,
   0 assembled to 1 fully apart; `--explode <from>:<to>` comes apart over a movie (View → Exploded
   View or the Settings panel's slider in the window) ([exploded-view.md](exploded-view.md));
+- `--cutaway half|quarter` with `--render` or `--video` cuts a wedge out along b1's axis, its
+  middle at `--cut-angle <degrees>` clockwise from 12 o'clock seen from the front (90), open by
+  `--cut-open <amount>` (1); `--cut-open <from>:<to>` opens over a movie (View → Cutaway or the
+  Settings panel's Cutaway group in the window) ([cutaway-view.md](cutaway-view.md));
 - `--plates` (and View → Plates or the Settings panel in the window) picks the plates to draw: `front`, `back`
   and `circular` (the Circular Plate on b1), and `display`, the front's ring display with
   everything resting on it; all four unless the list says otherwise
@@ -95,7 +99,7 @@ there. Far past the latest year the gear trains' 128-bit arithmetic would overfl
 
 ### The Settings panel
 
-One group for each reconstruction option, then the one train shown, the exploded view, the evidence view and the plates, in this order, each with a line saying what it is and
+One group for each reconstruction option, then the one train shown, the exploded view, the cutaway, the evidence view and the plates, in this order, each with a line saying what it is and
 where it comes from; every control runs the command beside it. The 2021 model's own settings come
 first; the groups whose every other choice departs from it are under **Alternative
 reconstructions**, a row closed at each launch that opens and closes with a click. While closed, it
@@ -113,6 +117,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Time | Faithful (2021 model); Re-anchored (modern sky), anchored to the date shown, with the anchor date and Re-anchor to Date Shown | `anchor faithful\|<date>` |
 | One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
 | Exploded view | A slider from Assembled to Exploded ([exploded-view.md](exploded-view.md)); not kept between launches | `explode <0 to 1>` |
+| Cutaway | Cut: None, Half or Quarter; Facing, 0° to 360° in 15° steps ([cutaway-view.md](cutaway-view.md)); not kept between launches | `cutaway off\|half\|quarter [<angle> [<0 to 1>]]` |
 | Evidence | Tint by evidence; Hide hypothetical parts | `evidence on\|off`, `hypothetical shown\|hidden` |
 | Show | Front plate, Back plate, Circular Plate, Ring display | `plates …` |
 | (last) | Restore Defaults: every setting above back to its default, the saved ones forgotten | `defaults` |
@@ -156,7 +161,7 @@ value for that launch only, and isn't saved:
 scripts/control.sh defaults                      # "settings at their defaults"; the saved ones forgotten
 ```
 
-Not kept: the date (the window opens at the moment it starts, or `--date`), the camera, running, the one train shown, the exploded view,
+Not kept: the date (the window opens at the moment it starts, or `--date`), the camera, running, the one train shown, the exploded view, the cutaway,
 whether the panel and the bar are shown, and a Sun distance typed without Return. The manual
 spiral pointer reset and leap step are kept as "by hand", but count as set right at the moment
 the window opens, as `--pointer-reset manual` does. `--render`, `--video` and `--readout` never
@@ -169,7 +174,7 @@ read the saved settings: each draws or prints what its command line says, on any
 .build/release/Antikythera --date -204-05-12T13:21 --view back     # at the epoch, from the back
 .build/release/Antikythera --date -204-05-12T13:21 --run 365.25    # at the epoch, b1 turning once a second
 .build/release/Antikythera --settings --dragon-hand off      # the Settings panel open, the Dragon Hand taken off
-.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back|side] [--plates front,back,circular,display|none] [--train <output>|all] [--explode <0 to 1>] [--evidence on|off] [--hypothetical shown|hidden] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor faithful|<date>] [--size 1920x1080]
+.build/release/Antikythera --render out.png --date -204-05-12 [--view front|back|side] [--plates front,back,circular,display|none] [--train <output>|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [--evidence on|off] [--hypothetical shown|hidden] [--pointer-reset auto|manual] [--leap-step auto|manual] [--moon-phase differential|carman-di-cocco] [--calendar-ring 365|354] [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor faithful|<date>] [--size 1920x1080]
 .build/release/Antikythera --video out.mp4 --from -204-05-12 --to -203-05-12 [--duration 10] [--fps 30] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size 1920x1080] [and --render's settings]   # see video.md
 .build/release/Antikythera --readout --date -204-05-12 [--planet-calibration whole-tooth|exact] [--dragon-hand on|off] [--anchor faithful|<date>]
 .build/release/Antikythera --glyphs --date -204-05-12
@@ -207,6 +212,7 @@ scripts/control.sh evidence on               # tint every part by its evidence c
 scripts/control.sh hypothetical hidden       # the hypothetical parts: shown or hidden
 scripts/control.sh train saros               # only one output's train ([one-train.md](one-train.md)); train all shows every part
 scripts/control.sh explode 1                 # the parts pulled apart, 0 to 1; the window eases there ([exploded-view.md](exploded-view.md))
+scripts/control.sh cutaway quarter 45       # a wedge cut away: off, half or quarter, its angle and amount open; eased ([cutaway-view.md](cutaway-view.md))
 scripts/control.sh capture frame.png         # save the window's frame
 scripts/control.sh readout                   # as --readout prints it
 scripts/control.sh pointer-reset manual      # the spiral pointers' reset: auto or manual (from auto, counts as reset now)
@@ -226,12 +232,12 @@ scripts/control.sh about                     # the version and credits, as --ver
 Each prints the window's reply (one line, `date -0204-08-11 20:51:00`, except `readout` and `about`; `step`, `now` and `epoch` answer
 as `date` does, `crank` too, `run 30` with `running 30 days a second from <date>`, `stop` with `stopped at
 <date>` or `not running; date <date>`; one per reading for `readout`; the reset commands' replies are in [pointer-reset.md](pointer-reset.md), the leap step's in
-[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `evidence on`, `hypothetical hidden`, `train saros` echoed as given, `explode` with its amount (`explode 0.5`), `anchor`'s in [re-anchor.md](re-anchor.md), `defaults` with `settings at their defaults`, `about` with the text `--version` prints, `video`'s in [video.md](video.md)), or a
+[sun-and-calendar.md](sun-and-calendar.md), the calendar ring's in [lunar-ring.md](lunar-ring.md), the planets' in [planets.md](planets.md), `evidence on`, `hypothetical hidden`, `train saros` echoed as given, `explode` with its amount (`explode 0.5`), `cutaway` with its kind, angle and amount (`cutaway quarter 45 1`, or `cutaway off`), `anchor`'s in [re-anchor.md](re-anchor.md), `defaults` with `settings at their defaults`, `about` with the text `--version` prints, `video`'s in [video.md](video.md)), or a
 line starting `error:` and exits 1. `capture` makes a relative file name absolute: the channel
 itself takes only an absolute path ending in `.png`. For a window started with
 `--control <path>`, add `--socket <path>` before the command. `--control <path>` refuses a path
 that holds anything but a socket nobody is listening on, and leaves it alone. Options a command doesn't use (`--size` without `--render` or `--video`, `--from`, `--to`,
-`--duration`, `--fps`, `--format`, `--orbit` or `--caption` without `--video`, `--explode` without `--render` or `--video`, `--explode <from>:<to>` with `--render`, `--date` with `--video`, `--view` with
+`--duration`, `--fps`, `--format`, `--orbit` or `--caption` without `--video`, `--explode` without `--render` or `--video`, `--explode <from>:<to>` with `--render`, `--cutaway`, `--cut-angle` or `--cut-open` without `--render` or `--video`, `--cut-angle` or `--cut-open` without `--cutaway`, `--cut-open <from>:<to>` with `--render`, `--date` with `--video`, `--view` with
 `--readout`, `--glyphs` or `--layout`, `--face` without `--layout`, `--plates`, `--evidence` or `--hypothetical` with `--readout`, `--glyphs` or `--layout`,
 `--pointer-reset` with `--glyphs` or `--layout`, `--last-reset` without `--pointer-reset manual`,
 `--leap-step`, `--moon-phase`, `--calendar-ring`, `--planet-calibration`, `--dragon-hand` or `--anchor` with `--glyphs` or `--layout` (but `--layout --train` takes `--moon-phase`, `--calendar-ring` and `--dragon-hand`), `--face` or `--train all` with `--layout --train`, `--run`, `--settings`, `--no-bar` or `--defaults` with anything but the window, `--last-leap-step` without `--leap-step manual`, `--sun-distance` without

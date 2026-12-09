@@ -70,6 +70,9 @@ struct FrontDial {
     }
     /// The central Moon arbor, out through the tubes to the Moon pointer.
     static let moonArborRadius = 1.5      // chosen (step 6b)
+    /// b0's hole, on the end of the mean Sun's tube: the Moon's arbor passes up through it, so
+    /// just clear of the arbor, inside the tube's bore (step 19b).
+    static let b0Bore = moonArborRadius + FrontDialLayout.displayClearance
 
     static let displayFront = plateFront + Double(displayOrder.count - 1) * discThickness
     /// The top of the highest stone, Mercury's on the frontmost ring: the pointers start above it.
@@ -259,7 +262,7 @@ struct FrontDial {
             ($0, try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.tubeRadius($0), length: 1)))
         })
         let b0Spec = FrontGearing.gear("b0").spec
-        b0 = Part(mesh: try renderer.upload(GearShape.mesh(for: b0Spec, spokes: nil)), z: Self.b0Middle, material: .paleBronze,
+        b0 = Part(mesh: try renderer.upload(GearShape.mesh(for: b0Spec, spokes: nil, bore: Self.b0Bore)), z: Self.b0Middle, material: .paleBronze,
                   name: "b0")
         q1 = try renderer.upload(CrownGearShape.mesh(for: FrontGearing.q1, faceWidth: FrontDialLayout.q1FaceWidth))
         let axle = FrontDialLayout.phaseAxleSpan

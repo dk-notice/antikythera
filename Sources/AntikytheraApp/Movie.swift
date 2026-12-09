@@ -58,7 +58,11 @@ struct Movie: Equatable {
     var caption = true
     /// How far apart the parts are over the movie (`ExplodedView`, step 19a); nil: as the window
     /// shows them when it writes the movie, or assembled from the command line.
-    var explode: ExplodedView.Ramp?
+    var explode: Ramp?
+    /// The cut over the movie (`Cutaway`, step 19b): its kind and angle, and how far open from the
+    /// first frame to the last; nil: as the window shows it, or nothing cut from the command line.
+    var cutaway: Cutaway?
+    var cutOpen: Ramp?
 
     /// Defaults the command line, the command and the dialog share.
     static let defaultDuration = Fraction(10)
@@ -92,7 +96,14 @@ struct Movie: Equatable {
     /// How far apart the parts are at frame `index`: from the first frame's amount to exactly the
     /// last's.
     func exploded(ofFrame index: Int) -> ExplodedView {
-        (explode ?? .still(0)).amount(at: Double(index) / Double(frameCount - 1))
+        ExplodedView(amount: (explode ?? .still(0)).amount(at: Double(index) / Double(frameCount - 1)))
+    }
+
+    /// The cut at frame `index`: open from the first frame's amount to exactly the last's.
+    func cutaway(ofFrame index: Int) -> Cutaway {
+        var cut = cutaway ?? .closed
+        cut.open = (cutOpen ?? .still(0)).amount(at: Double(index) / Double(frameCount - 1))
+        return cut
     }
 
     /// Why this movie can't be made, or nil.
@@ -144,7 +155,8 @@ extension Movie {
                 let moment = moment(ofFrame: index)
                 var image = try renderer.renderOffscreen(
                     scene.scene(at: moment, camera: camera(ofFrame: index).camera, plates: plates, options: options,
-                                evidence: evidence, train: train, exploded: exploded(ofFrame: index)),
+                                evidence: evidence, train: train, exploded: exploded(ofFrame: index),
+                                cutaway: cutaway(ofFrame: index)),
                     width: width, height: height)
                 if caption { image = DateCaption.drawn(on: image, at: moment) }
                 try await output.append(image, index: index)

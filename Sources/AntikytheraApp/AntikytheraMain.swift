@@ -113,7 +113,7 @@ enum AntikytheraMain {
         return try renderer.renderOffscreen(scene.scene(at: moment, camera: OrbitCamera(options.view).camera,
                                                         plates: options.plates, options: options.reconstruction(at: moment),
                                                         evidence: options.evidence, train: options.train,
-                                                        exploded: options.exploded),
+                                                        exploded: options.exploded, cutaway: options.cutaway),
                                             width: width, height: height)
     }
 }

@@ -22,21 +22,17 @@ vertex Fragment meshVertex(uint id [[vertex_id]],
     return out;
 }
 
-// Light in the scene's own units; alpha 1 marks a covered sample, so after the multisample
-// resolve alpha is how much of the pixel the parts cover.
-fragment float4 meshFragment(Fragment in [[stage_in]],
-                             constant FrameUniforms &frame [[buffer(1)]],
-                             constant DrawUniforms &draw [[buffer(2)]],
-                             constant float4 *irradianceTerms [[buffer(3)]],
-                             texture2d<float> prefiltered [[texture(0)]],
-                             texture2d<float> dfgTable [[texture(1)]]) {
+// The studio's light reflected from a surface at `p` facing `n`, in the scene's own units, with
+// the roughness already filtered (`filteredRoughness`): its screen derivatives must be taken
+// before any fragment of the quad is discarded or branches away.
+static float3 studioLight(float3 p, float3 normal, float roughness, constant FrameUniforms &frame, constant DrawUniforms &draw,
+                          constant float4 *irradianceTerms, texture2d<float> prefiltered, texture2d<float> dfgTable) {
     constexpr sampler environment(filter::linear, mip_filter::linear, s_address::repeat, t_address::clamp_to_edge);
     constexpr sampler table(filter::linear, address::clamp_to_edge);
-    float3 n = normalize(in.normal);
-    float3 v = normalize(frame.cameraPosition - in.worldPosition);
+    float3 n = normalize(normal);
+    float3 v = normalize(frame.cameraPosition - p);
     float NoV = max(dot(n, v), 1e-4);
 
-    float roughness = clampedRoughness(filteredRoughness(draw.roughness, n));
     float3 r = reflect(-v, n);
     float3 f0 = specularColor(draw.baseColor, draw.metallic, draw.reflectance);
     float3 albedo = diffuseColor(draw.baseColor, draw.metallic);
@@ -50,7 +46,72 @@ fragment float4 meshFragment(Fragment in [[stage_in]],
     float3 specular = reflected * energyCompensation
         * prefiltered.sample(environment, equirectFromDirection(inStudio(r, frame.environmentTurn)), level(lod)).rgb;
     float3 diffuse = albedo * (1 - reflected) * irradiance(inStudio(n, frame.environmentTurn), irradianceTerms);
-    return float4(diffuse + specular, 1);
+    return diffuse + specular;
+}
+
+// Light in the scene's own units; alpha 1 marks a covered sample, so after the multisample
+// resolve alpha is how much of the pixel the parts cover.
+fragment float4 meshFragment(Fragment in [[stage_in]],
+                             constant FrameUniforms &frame [[buffer(1)]],
+                             constant DrawUniforms &draw [[buffer(2)]],
+                             constant float4 *irradianceTerms [[buffer(3)]],
+                             texture2d<float> prefiltered [[texture(0)]],
+                             texture2d<float> dfgTable [[texture(1)]]) {
+    float roughness = clampedRoughness(filteredRoughness(draw.roughness, normalize(in.normal)));
+    return float4(studioLight(in.worldPosition, in.normal, roughness, frame, draw, irradianceTerms, prefiltered, dfgTable), 1);
+}
+
+// The same with a cut (Cut.swift, step 19b), drawn with back faces not culled. What lies in the
+// removed wedge is left out. A back face that is still seen must be seen through the cut, since
+// every mesh is closed: it is drawn as the cut face, flat and hatched. It keeps its own depth: a
+// part nearer the camera still hides it. (Drawn at the cut plane's depth instead, it came in
+// front of parts between the plane and the camera.) Its hatching is laid out on the cut plane,
+// where the ray from the camera crossed it, so it reads as a flat face in the cut.
+fragment float4 meshCutFragment(Fragment in [[stage_in]], bool frontFacing [[front_facing]],
+                                   constant FrameUniforms &frame [[buffer(1)]],
+                                   constant DrawUniforms &draw [[buffer(2)]],
+                                   constant float4 *irradianceTerms [[buffer(3)]],
+                                   texture2d<float> prefiltered [[texture(0)]],
+                                   texture2d<float> dfgTable [[texture(1)]]) {
+    // Everything that takes screen derivatives comes first, while every fragment of the 2×2
+    // quad is still running: after a discard or a branch they are undefined.
+    float roughness = clampedRoughness(filteredRoughness(draw.roughness, normalize(in.normal)));
+    float3 p = in.worldPosition;
+    float3 n0 = frame.cutNormal0, n1 = frame.cutNormal1;
+    // Where the ray last crossed a plane on the wedge's boundary before reaching this point.
+    float3 eye = frame.cameraPosition, ray = p - eye;
+    float3 q = p, normal = n0;
+    float best = -1;
+    for (int k = 0; k < 2; k++) {
+        float3 n = k == 0 ? n0 : n1, other = k == 0 ? n1 : n0;
+        float along = dot(ray, n);
+        if (abs(along) < 1e-6) continue;
+        float t = dot(frame.cutPoint - eye, n) / along;
+        float3 crossing = eye + t * ray;
+        if (t >= 0 && t <= 1.001 && t > best && dot(crossing - frame.cutPoint, other) >= -1e-3) {
+            best = t;
+            q = crossing;
+            normal = n;
+        }
+    }
+    // Hatching on the cut plane: lines `hatchSpacing` apart at the item's own angle.
+    float3 across = cross(normal, frame.cutAxis);
+    float u = dot(q - frame.cutPoint, frame.cutAxis), v = dot(q - frame.cutPoint, across);
+    float c = (u * cos(draw.cutHatch) + v * sin(draw.cutHatch)) / frame.hatchSpacing;
+    float w = fwidth(c);
+
+    if (dot(p - frame.cutPoint, n0) > 0 && dot(p - frame.cutPoint, n1) > 0) discard_fragment();
+    if (frontFacing) return float4(studioLight(p, in.normal, roughness, frame, draw, irradianceTerms, prefiltered, dfgTable), 1);
+
+    // The lines smoothed over a pixel, and faded out where they would be closer than about
+    // four pixels.
+    float d = min(fract(c), 1 - fract(c));
+    const float halfWidth = 0.12;           // chosen (step 19b): of the spacing
+    const float fadeFrom = 0.3, fadeOver = 0.1;  // chosen (step 19b): lines per pixel
+    float line = 1 - smoothstep(halfWidth - w, halfWidth + w, d);
+    float shown = saturate((fadeFrom - w) / fadeOver);
+    float3 fill = draw.cutFill < 0.5 ? frame.cutFills[0] : frame.cutFills[1];
+    return float4(mix(fill, frame.cutLine, line * shown), 1);
 }
 
 // The tone-mapping pass: one triangle covering the screen.

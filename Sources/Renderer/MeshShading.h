@@ -17,6 +17,14 @@ struct FrameUniforms {
     metal::float3 cameraPosition;
     float environmentTurn;   // radians the studio is turned about +Y
     float prefilteredLevels; // mip levels in the blurred environment
+    // The cut (Cut.swift), read only by the cutting pipeline.
+    metal::float3 cutPoint;
+    metal::float3 cutAxis;
+    metal::float3 cutNormal0;
+    metal::float3 cutNormal1;
+    metal::float3 cutFills[2];   // linear RGB, over the exposure
+    metal::float3 cutLine;       // linear RGB, over the exposure
+    float hatchSpacing;          // millimeters
 };
 
 struct DrawUniforms {
@@ -25,6 +33,8 @@ struct DrawUniforms {
     float metallic;
     float roughness;         // perceptual
     float reflectance;
+    float cutHatch;          // the cut face's hatching angle from the cut's axis, radians
+    float cutFill;           // which of the two cut fills, 0 or 1
 };
 
 struct Fragment {

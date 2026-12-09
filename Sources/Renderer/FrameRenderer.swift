@@ -37,6 +37,9 @@ public final class FrameRenderer {
     public let device: MTLDevice
     let commandQueue: MTLCommandQueue
     private let meshPipeline: MTLRenderPipelineState
+    /// The same with a cut (`Cut`): its fragment function leaves out the removed wedge, which
+    /// costs the GPU its early depth test, so it is used only when something is cut.
+    private let cutPipeline: MTLRenderPipelineState
     private let toneMapPipeline: MTLRenderPipelineState
     private let depthState: MTLDepthStencilState
     private let environment: StudioEnvironment
@@ -60,6 +63,8 @@ public final class FrameRenderer {
         mesh.colorAttachments[0].pixelFormat = Self.scenePixelFormat
         mesh.depthAttachmentPixelFormat = Self.depthPixelFormat
         mesh.rasterSampleCount = Self.sampleCount
+        let cut = mesh.copy() as! MTLRenderPipelineDescriptor
+        cut.fragmentFunction = library.makeFunction(name: "meshCutFragment")
         let toneMap = MTLRenderPipelineDescriptor()
         toneMap.vertexFunction = library.makeFunction(name: "screenVertex")
         toneMap.fragmentFunction = library.makeFunction(name: "toneMapFragment")
@@ -73,6 +78,7 @@ public final class FrameRenderer {
         self.device = device
         self.commandQueue = queue
         self.meshPipeline = try device.makeRenderPipelineState(descriptor: mesh)
+        self.cutPipeline = try device.makeRenderPipelineState(descriptor: cut)
         self.toneMapPipeline = try device.makeRenderPipelineState(descriptor: toneMap)
         self.depthState = depthState
         self.environment = try StudioEnvironment(device: device, queue: queue, library: library)
@@ -91,6 +97,15 @@ public final class FrameRenderer {
     /// (step 19a) works out from it how deep each part is.
     public func bounds(of handle: MeshHandle) -> (min: SIMD3<Float>, max: SIMD3<Float>) {
         meshBounds[handle.index]
+    }
+
+    /// Every mesh uploaded so far, by handle.
+    public var uploadedHandles: [MeshHandle] { meshes.indices.map { MeshHandle(index: $0) } }
+
+    /// A mesh read back from its GPU buffers, as uploaded: for checks such as the cutaway's need
+    /// for closed meshes (step 19b). Slow; not for drawing.
+    public func uploadedMesh(_ handle: MeshHandle) -> Mesh {
+        meshes[handle.index].readBack()
     }
 
     /// Draws `scene` into `target` (of `colorPixelFormat`) and commits it; with a `drawable`,
@@ -131,20 +146,22 @@ public final class FrameRenderer {
         var frame = FrameUniforms(
             viewProjection: scene.camera.projectionMatrix(aspectRatio: aspectRatio) * scene.camera.viewMatrix,
             cameraPosition: scene.camera.position, environmentTurn: Self.environmentTurn,
-            prefilteredLevels: Float(StudioEnvironment.prefilteredLevels))
+            prefilteredLevels: Float(StudioEnvironment.prefilteredLevels), cut: scene.cut)
         var irradiance = environment.irradiance
-        encoder.setRenderPipelineState(meshPipeline)
+        encoder.setRenderPipelineState(scene.cut == nil ? meshPipeline : cutPipeline)
         encoder.setDepthStencilState(depthState)
         encoder.setFrontFacing(.counterClockwise)
-        encoder.setCullMode(.back)  // meshes are closed, so back faces are never seen
+        // Meshes are closed, so back faces are never seen, except through a cut, where they are
+        // the cut faces.
+        encoder.setCullMode(scene.cut == nil ? .back : .none)
         encoder.setVertexBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 1)
         encoder.setFragmentBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 1)
         encoder.setFragmentBytes(&irradiance, length: MemoryLayout<SIMD4<Float>>.stride * irradiance.count, index: 3)
         encoder.setFragmentTexture(environment.prefiltered, index: 0)
         encoder.setFragmentTexture(environment.dfg, index: 1)
-        for item in scene.items {
+        for (index, item) in scene.items.enumerated() {
             let mesh = meshes[item.mesh.index]
-            var draw = DrawUniforms(model: item.transform, material: item.material)
+            var draw = DrawUniforms(model: item.transform, material: item.material, cutPattern: Cut.pattern(ofItem: index))
             encoder.setVertexBuffer(mesh.vertices, offset: 0, index: 0)
             encoder.setVertexBytes(&draw, length: MemoryLayout<DrawUniforms>.stride, index: 2)
             encoder.setFragmentBytes(&draw, length: MemoryLayout<DrawUniforms>.stride, index: 2)
@@ -208,6 +225,17 @@ public final class FrameRenderer {
         return (samples, depths)
     }
 
+    /// The color that Khronos PBR Neutral (Shaders.metal, `pbrNeutral`) maps to `linear`, for a
+    /// color it doesn't compress (each channel's offset taken away, the peak then below 0.76):
+    /// the tone mapping takes the darkest channel's offset off every channel, so this adds it back.
+    static func beforeToneMapping(_ linear: SIMD3<Float>) -> SIMD3<Float> {
+        let darkest = linear.min()
+        // Above 0.04 the offset is 0.04; below, the darkest channel c before is the root of
+        // 6.25 c² = darkest, and the offset c − 6.25 c².
+        let offset: Float = darkest >= 0.04 ? 0.04 : (darkest / 6.25).squareRoot() - darkest
+        return linear + offset
+    }
+
     /// The background in linear RGB: the GPU writes sRGB targets from linear values.
     static var backgroundLinear: SIMD3<Float> {
         let (r, g, b) = backgroundSRGB
@@ -221,6 +249,35 @@ struct FrameUniforms {
     var cameraPosition: SIMD3<Float>
     var environmentTurn: Float
     var prefilteredLevels: Float
+    var cutPoint = SIMD3<Float>.zero
+    var cutAxis = SIMD3<Float>(0, 0, 1)
+    var cutNormal0 = SIMD3<Float>(1, 0, 0)
+    var cutNormal1 = SIMD3<Float>(1, 0, 0)
+    var cutFill0: SIMD3<Float>
+    var cutFill1: SIMD3<Float>
+    var cutLine: SIMD3<Float>
+    var hatchSpacing = Cut.hatchSpacing
+
+    init(viewProjection: simd_float4x4, cameraPosition: SIMD3<Float>, environmentTurn: Float, prefilteredLevels: Float,
+         cut: Cut?) {
+        self.viewProjection = viewProjection
+        self.cameraPosition = cameraPosition
+        self.environmentTurn = environmentTurn
+        self.prefilteredLevels = prefilteredLevels
+        // The cut faces' colors are written as the light that the exposure and tone mapping turn
+        // back into exactly the colors chosen (`FrameRenderer.beforeToneMapping`).
+        func light(_ srgb: SIMD3<Float>) -> SIMD3<Float> {
+            FrameRenderer.beforeToneMapping(Material.linear(fromSRGB: srgb)) / FrameRenderer.exposure
+        }
+        cutFill0 = light(Cut.fillsSRGB.0)
+        cutFill1 = light(Cut.fillsSRGB.1)
+        cutLine = light(Cut.lineSRGB)
+        if let cut {
+            cutPoint = cut.point
+            cutAxis = cut.axis
+            (cutNormal0, cutNormal1) = cut.normals
+        }
+    }
 }
 
 struct DrawUniforms {
@@ -229,13 +286,16 @@ struct DrawUniforms {
     var metallic: Float
     var roughness: Float
     var reflectance: Float
+    var cutHatch: Float
+    var cutFill: Float
 
-    init(model: simd_float4x4, material: Material) {
+    init(model: simd_float4x4, material: Material, cutPattern: (hatch: Float, fill: Float)) {
         self.model = model
         baseColor = material.baseColor
         metallic = material.metallic
         roughness = material.roughness
         reflectance = material.reflectance
+        (cutHatch, cutFill) = cutPattern
     }
 }
 

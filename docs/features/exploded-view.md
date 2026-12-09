@@ -73,12 +73,12 @@ depths, should need no change here.
   (smoothstep), taking one second for the whole way from 0 to 1, less for a smaller change. It
   uses the window's clock, as running does, so a test can set the time.
 - **A movie's amount** at frame *i* of *n* is the start plus (end − start) × *i* / (*n* − 1)
-  (`Movie.exploded(ofFrame:)`), like its dates, so the last frame is exactly the end amount.
+  (`Movie.exploded(ofFrame:)`, with `Ramp`), like its dates, so the last frame is exactly the end amount.
 
 ## Files
 
-- `Sources/AntikytheraApp/ExplodedView.swift`: the kinds, the layers, the map, the anchors, the
-  amount's text and the movie's ramp.
+- `Sources/AntikytheraApp/ExplodedView.swift`: the kinds, the layers, the map and the anchors;
+  `Ramp.swift`: the amount's text and the movie's ramp, shared with the cutaway ([cutaway-view.md](cutaway-view.md)).
 - `Sources/AntikytheraApp/MechanismScene.swift` (`shownParts`), `Sources/Renderer/FrameRenderer.swift`
   (`bounds(of:)`), `Sources/Renderer/RenderScene.swift` (`DrawItem.transform` allows a stretch).
 - `Sources/AntikytheraApp/Viewer.swift` (the `explode` command and the easing),

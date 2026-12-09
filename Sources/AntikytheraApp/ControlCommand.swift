@@ -34,6 +34,11 @@ import Mechanism
 ///                          saturn, metonic, saros, exeligmos, games, callippic; all draws every part
 ///     explode <amount>     pull the parts apart along b1's axis, 0 (assembled) to 1 (fully apart):
 ///                          `0.5`; the window eases there over up to a second (`ExplodedView`)
+///     cutaway off|half|quarter [<angle> [<open>]]   cut a wedge out along b1's axis (`Cutaway`):
+///                          half of everything or a quarter, its middle at <angle> degrees
+///                          clockwise from 12 o'clock seen from the front (as before if left out;
+///                          90 at first, facing the side view), <open> from 0 to 1 (1 if left
+///                          out); off closes it. The window eases open or closed over a second
 ///     capture <file.png>   save the window's frame as a PNG (an absolute path)
 ///     readout              the moment and every dial's reading, as `--readout` prints them
 ///     pointer-reset auto|manual   how the spiral pointers get back to the inner end of their slot
@@ -59,10 +64,12 @@ import Mechanism
 ///                          saved settings forgotten (`SavedSettings`)
 ///     video <path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png]
 ///                          [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off]
-///                          [explode <amount>|<from>:<to>]
+///                          [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle>]]
+///                          [cut-open <amount>|<from>:<to>]
 ///                          write a movie of the date range (`Movie`) with the settings and
 ///                          plates shown, from the window's camera unless a view is named, as far
-///                          apart as the window shows the parts unless explode is given; replies
+///                          apart and as cut as the window shows the parts unless explode or
+///                          cutaway is given; replies
 ///                          at once and works on while the window runs. The path can't hold a
 ///                          space: words are split on spaces
 ///     video status         how far the movie has got, or how it ended
@@ -87,6 +94,8 @@ enum ControlCommand: Equatable {
     /// Nil: every part.
     case train(Trains.Output?)
     case explode(ExplodedView)
+    /// Nil kind: closed (off). Nil angle: as it is. Nil open: fully open.
+    case cutaway(kind: Cutaway.Kind?, angle: Double?, open: Double?)
     case capture(path: String)
     case readout
     /// True: manual.
@@ -115,7 +124,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, train <output>|all, explode <0 to 1>, capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [explode <amount>|<from>:<to>], video status, video cancel, about"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates front,back,circular,display|none, evidence on|off, hypothetical shown|hidden, train <output>|all, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -183,10 +192,19 @@ enum ControlCommand: Equatable {
             }
             return .success(.hypothetical(shown))
         case "explode":
-            guard let ramp = ExplodedView.Ramp(argument), ramp.from == ramp.to else {
+            guard let ramp = Ramp(argument), ramp.from == ramp.to else {
                 return .failure(CommandError("explode needs an amount from 0 (assembled) to 1 (fully apart): e.g. explode 0.5"))
             }
             return .success(.explode(ExplodedView(amount: ramp.from)))
+        case "cutaway":
+            let words = argument.split(separator: " ").map(String.init)
+            let refusal = CommandError("cutaway needs off, or half or quarter, then an angle from 0 to 360 and an amount open from 0 to 1 if wanted: e.g. cutaway half, cutaway quarter 45 0.5")
+            if words == ["off"] { return .success(.cutaway(kind: nil, angle: nil, open: nil)) }
+            guard (1...3).contains(words.count), let kind = Cutaway.Kind(rawValue: words[0]) else { return .failure(refusal) }
+            let angle = words.count > 1 ? Cutaway.angle(words[1]) : nil
+            let open = words.count > 2 ? Ramp(words[2]).flatMap { $0.from == $0.to ? $0.from : nil } : nil
+            guard words.count < 2 || angle != nil, words.count < 3 || open != nil else { return .failure(refusal) }
+            return .success(.cutaway(kind: kind, angle: angle, open: open))
         case "train":
             if argument == "all" { return .success(.train(nil)) }
             guard let output = Trains.Output(rawValue: argument) else {
@@ -266,7 +284,7 @@ enum ControlCommand: Equatable {
 
 extension ControlCommand {
     /// The words `video` takes after its path, each followed by its value.
-    private static let videoWords: Set<String> = ["from", "to", "seconds", "fps", "format", "size", "view", "orbit", "caption", "explode"]
+    private static let videoWords: Set<String> = ["from", "to", "seconds", "fps", "format", "size", "view", "orbit", "caption", "explode", "cutaway", "cut-open"]
 
     /// `video`'s movie. Its words may come in any order; a date's value runs to the next word,
     /// so `from 205 BC May 12 to 204 BC May 12` reads as two dates.
@@ -336,11 +354,27 @@ extension ControlCommand {
             movie.caption = shown
         }
         if let text = values["explode"] {
-            guard let ramp = ExplodedView.Ramp(text) else {
+            guard let ramp = Ramp(text) else {
                 return .failure(CommandError("video's explode must be an amount from 0 to 1, or <from>:<to> to come apart over the movie"))
             }
             movie.explode = ramp
         }
+        if let text = values["cutaway"] {
+            let words = text.split(separator: " ").map(String.init)
+            guard (1...2).contains(words.count), let kind = Cutaway.Kind(rawValue: words[0]),
+                  words.count == 1 || Cutaway.angle(words[1]) != nil else {
+                return .failure(CommandError("video's cutaway must be half or quarter, then an angle from 0 to 360 if wanted"))
+            }
+            movie.cutaway = Cutaway(kind: kind, angle: words.count == 2 ? Cutaway.angle(words[1])! : Cutaway().angle)
+        }
+        if let text = values["cut-open"] {
+            guard movie.cutaway != nil else { return .failure(CommandError("video's cut-open needs cutaway half or quarter")) }
+            guard let ramp = Ramp(text) else {
+                return .failure(CommandError("video's cut-open must be an amount from 0 to 1, or <from>:<to> to open over the movie"))
+            }
+            movie.cutOpen = ramp
+        }
+        if movie.cutaway != nil && movie.cutOpen == nil { movie.cutOpen = .still(1) }
         if let problem = movie.problem { return .failure(problem) }
         return .success((movie, view))
     }

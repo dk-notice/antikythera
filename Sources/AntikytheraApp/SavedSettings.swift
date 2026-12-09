@@ -75,8 +75,9 @@ struct SavedSettings {
         // Every other command, listed rather than `default`, so a new command must be sorted here:
         // a new setting that fell through would silently not be kept (fresh-eyes review, step 14).
         // The train shown isn't kept: the window opens on the whole machine (step 17); nor is the
-        // exploded view: it opens assembled (owner, 2026-12-08, step 19a).
-        case .date, .step, .now, .epoch, .run, .stop, .crank, .view, .camera, .train, .explode, .capture, .readout, .reset,
+        // exploded view: it opens assembled (owner, 2026-12-08, step 19a); nor the cutaway: it
+        // opens with nothing cut (owner, 2026-12-08, step 19b).
+        case .date, .step, .now, .epoch, .run, .stop, .crank, .view, .camera, .train, .explode, .cutaway, .capture, .readout, .reset,
              .stepRing, .video, .videoStatus, .videoCancel, .about:
             break
         }

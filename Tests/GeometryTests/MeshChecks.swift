@@ -3,30 +3,8 @@ import simd
 
 /// Checks any mesh test can make: closed, well formed, and how much it holds.
 enum MeshChecks {
-    /// Every edge, with corners matched by position (a sharp edge's vertex is stored once per
-    /// face), and how many times each is used in each direction. A closed, consistently wound
-    /// mesh uses every edge exactly once each way.
-    static func edgeProblems(_ mesh: Mesh) -> [String] {
-        var ids: [SIMD3<Int32>: Int] = [:]
-        func id(_ index: UInt32) -> Int {
-            let p = mesh.positions[Int(index)]
-            let key = SIMD3<Int32>((p * 100_000).rounded(.toNearestOrEven))  // 10 nm grid
-            if let existing = ids[key] { return existing }
-            ids[key] = ids.count
-            return ids.count - 1
-        }
-        var directed: [SIMD2<Int>: Int] = [:]
-        for t in 0..<mesh.triangleCount {
-            let c = (0..<3).map { id(mesh.indices[3 * t + $0]) }
-            for k in 0..<3 { directed[SIMD2(c[k], c[(k + 1) % 3]), default: 0] += 1 }
-        }
-        var problems: [String] = []
-        for (edge, count) in directed {
-            let reverse = directed[SIMD2(edge.y, edge.x)] ?? 0
-            if count != 1 || reverse != 1 { problems.append("edge \(edge): \(count) one way, \(reverse) the other") }
-        }
-        return problems
-    }
+    /// Every edge not used exactly once each way (`Mesh.edgeProblems`).
+    static func edgeProblems(_ mesh: Mesh) -> [String] { mesh.edgeProblems() }
 
     static func triangleArea(_ mesh: Mesh, _ t: Int) -> Float {
         let (a, b, c) = corners(mesh, t)

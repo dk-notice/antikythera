@@ -74,21 +74,23 @@ public enum PointerShape {
                               thickness: thickness)
     }
 
-    /// The Dragon Hand (`FrontDialLayout.dragonHand`): one bar through the center, the Head (the
-    /// ascending node) along +y ending in a broad arrowhead, the Tail along −y ending in a fork;
-    /// a round hub at the center.
+    /// The Dragon Hand (`FrontDialLayout.dragonHand`): the Head (the ascending node) along +y
+    /// ending in a broad arrowhead, the Tail along −y ending in a fork, joined by a ring for a hub
+    /// (`FrontDialLayout.dragonHub`) that the central tubes pass up through. Each end starts in the
+    /// ring's wall, at its middle, so it meets the ring with no gap.
     public static func dragonHandMesh() -> Mesh {
-        let hand = FrontDialLayout.dragonHand
-        let w = hand.width / 2, reach = hand.to
+        let hand = FrontDialLayout.dragonHand, hub = FrontDialLayout.dragonHub
+        let w = hand.width / 2, reach = hand.to, wall = (hub.lowerBound + hub.upperBound) / 2
         let head = FrontDialLayout.dragonHeadWidth / 2, headStart = reach - FrontDialLayout.dragonHeadLength
         let fork = FrontDialLayout.dragonTailFork
-        // Counterclockwise from the Tail's left prong: the fork's notch is the dip between the prongs.
-        let outer: [SIMD2<Double>] = [[-w, -reach], [0, -(reach - fork)], [w, -reach],
-                                      [w, headStart], [head, headStart], [0, reach], [-head, headStart], [-w, headStart]]
-        var mesh = Extrusion.mesh(of: Outline(outer: outer), thickness: hand.thickness)
-        mesh.append(Extrusion.mesh(of: Outline(outer: Outline.circle(radius: FrontDialLayout.dragonHubRadius,
-                                                                     maxStep: GearShape.maxArcStep * 4)),
-                                   thickness: hand.thickness))
+        // Counterclockwise: the Head from the ring out to its point; the Tail from its left prong
+        // (the fork's notch is the dip between the prongs) back to the ring.
+        let headOutline: [SIMD2<Double>] = [[-w, wall], [w, wall], [w, headStart], [head, headStart], [0, reach],
+                                            [-head, headStart], [-w, headStart]]
+        let tailOutline: [SIMD2<Double>] = [[-w, -reach], [0, -(reach - fork)], [w, -reach], [w, -wall], [-w, -wall]]
+        var mesh = Extrusion.mesh(of: Outline(outer: headOutline), thickness: hand.thickness)
+        mesh.append(Extrusion.mesh(of: Outline(outer: tailOutline), thickness: hand.thickness))
+        mesh.append(ring(hub, at: 0, thickness: hand.thickness))
         return mesh
     }
 

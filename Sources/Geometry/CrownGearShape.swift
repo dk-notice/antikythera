@@ -22,16 +22,20 @@ public enum CrownGearShape {
             let z = i.isMultiple(of: 2) ? face + depth : face
             return SIMD3(Float(r * cos(angle)), Float(r * sin(angle)), Float(z))
         }
+        // The band is a closed solid of its own: its walls and floor reach down to the disc's
+        // middle, inside the disc, so the cutaway (step 19b) finds no opening in it.
+        let base: Float = 0
+        func down(_ p: SIMD3<Float>) -> SIMD3<Float> { SIMD3(p.x, p.y, base) }
         for i in 0..<count {
             let j = (i + 1) % count
-            // The sloping flank between this point and the next, then the band's outer and inner walls.
+            // The sloping flank between this point and the next, the band's outer and inner
+            // walls, and its floor.
             addQuad(point(i, inner), point(i, outer), point(j, outer), point(j, inner), outward: [0, 0, 1], to: &mesh)
-            let a = SIMD3<Float>(point(i, outer).x, point(i, outer).y, Float(face))
-            let b = SIMD3<Float>(point(j, outer).x, point(j, outer).y, Float(face))
+            let a = down(point(i, outer)), b = down(point(j, outer))
             addQuad(a, b, point(j, outer), point(i, outer), outward: simd_normalize(SIMD3(a.x + b.x, a.y + b.y, 0)), to: &mesh)
-            let c = SIMD3<Float>(point(i, inner).x, point(i, inner).y, Float(face))
-            let d = SIMD3<Float>(point(j, inner).x, point(j, inner).y, Float(face))
+            let c = down(point(i, inner)), d = down(point(j, inner))
             addQuad(c, d, point(j, inner), point(i, inner), outward: -simd_normalize(SIMD3(c.x + d.x, c.y + d.y, 0)), to: &mesh)
+            addQuad(c, a, b, d, outward: [0, 0, -1], to: &mesh)
         }
         return mesh
     }

@@ -84,6 +84,9 @@ struct AntikytheraApp: App {
                     Toggle("Exploded View", isOn: Binding(get: { viewer.exploded.amount > 0 },
                                                           set: { _ = try? viewer.perform(.explode(ExplodedView(amount: $0 ? 1 : 0))) }))
                         .keyboardShortcut("x", modifiers: [.command, .option])
+                    Toggle("Cutaway", isOn: Binding(get: { viewer.cutaway.open > 0 },
+                                                    set: { _ = try? viewer.perform(.cutaway(kind: $0 ? viewer.cutaway.kind : nil, angle: nil, open: nil)) }))
+                        .keyboardShortcut("k", modifiers: [.command, .option])
                     Toggle("Tint by Evidence", isOn: Binding(get: { viewer.evidence.tint },
                                                              set: { _ = try? viewer.perform(.evidence($0)) }))
                     Toggle("Hide Hypothetical Parts", isOn: Binding(get: { viewer.evidence.hidesHypothetical },
