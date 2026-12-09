@@ -19,12 +19,12 @@ public struct CalendarRing: Sendable, Equatable {
     public let stepsDue: Int
 
     public init(at moment: Moment, options: ReconstructionOptions = .standard) {
-        let made: Int128
-        switch options.leapStep {
-        case .automatic: made = Self.steps(at: moment)
-        case .manual(let lastStep): made = Self.steps(at: lastStep)
+        let due = Self.steps(at: moment)
+        let made = switch options.leapStep {
+        case .automatic: due
+        case .manual(let lastStep): Self.steps(at: lastStep)
         }
-        stepsDue = Int(Self.steps(at: moment) - made)
+        stepsDue = Int(due - made)
         let year = Fraction(365)
         // Re-anchored, the Date pointer and the ring are both turned on by whole holes
         // (`Reanchor.dateHoles`), so the pointer reads the same Egyptian date.

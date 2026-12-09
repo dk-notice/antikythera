@@ -46,12 +46,12 @@ public struct LunarRing: Sendable, Equatable {
         let shift = options.reanchor?.monthShift ?? Fraction(0)
         let moment = moment.adding(days: shift)
         let lunation = Self.lunation(at: moment)
-        let made: Int128
-        switch options.leapStep {
-        case .automatic: made = Self.intercalations(beforeLunation: lunation, shift: shift)
-        case .manual(let lastSet): made = Self.intercalations(beforeLunation: Self.lunation(at: lastSet.adding(days: shift)), shift: shift)
+        let due = Self.intercalations(beforeLunation: lunation, shift: shift)
+        let made = switch options.leapStep {
+        case .automatic: due
+        case .manual(let lastSet): Self.intercalations(beforeLunation: Self.lunation(at: lastSet.adding(days: shift)), shift: shift)
         }
-        intercalationsDue = Int(Self.intercalations(beforeLunation: lunation, shift: shift) - made)
+        intercalationsDue = Int(due - made)
         start = Int(Self.ringStart(afterIntercalations: made))
         let marks = Self.pointerMarks(at: moment)
         let onRing = (marks - Fraction(Int128(start))).modulo(Fraction(Self.holeCount))
