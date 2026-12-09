@@ -61,8 +61,8 @@ One line per check: when, what it covered, how many points came back and where e
 - **End of batch 3 (step 21, 2026-12-08, in progress):**
   - Fresh-eyes code review, by an outside reviewer (a different AI model, read-only, at
     `041a287`), with a second reader's verdicts: 11 points, each checked against the code here and
-    the cheap reproductions run. Sorting proposed, waiting for the owner:
-    - Fix now (6): the video sheet traps on a huge Seconds value (`Movie.frameCount` overflows
+    the cheap reproductions run; the sorting agreed (owner, 2026-12-08):
+    - Fixed, each with a test (6): the video sheet traps on a huge Seconds value (`Movie.frameCount` overflows
       `Int` before the frame limit is checked; the command line caps digits, the sheet doesn't);
       the lunar ring marks a month "(repeated)" from the automatic schedule under the manual leap
       step (run: "Phaophi 1 (repeated)" with the ring a month behind); the SVG drawings dash m3,
@@ -72,17 +72,22 @@ One line per check: when, what it covered, how many points came back and where e
       helpers at floating-point edges); the synchronizing eclipses written "207 BC February 16"
       and "206 BC July 17" for F2014's astronomical −207 and −206, which are 208 BC and 207 BC (the
       code is right); `--readout` drops the elongation at exact new or full moon under Carman &
-      Di Cocco (compares values instead of the option).
-    - Owner to decide (3): the re-anchored lunar ring names its months by the faithful gearing's
+      Di Cocco (compares values instead of the option). Also fixed: the control socket moved
+      from the shared `/tmp` to the user's own temporary folder (bug parked in step 14).
+    - Decided by the owner (3): the re-anchored lunar ring names its months by the faithful gearing's
       later date, not the civil calendar beside it (run at 2026-12-10, anchored 2026-12-07:
       "Pachon 2" beside civil "Pharmouthi 28"); the re-anchored true Sun's apogee moves with the
       Date pointer's holes (the code models the eccentre riding on b1; re-anchor.md says it stays
       at 65.5°); planet longitudes are never compared with the sky away from the calibration date
       (flipping Mercury's and Venus's synodic sign fails only
       `FrontGearingTests/followerPointsWhereTheRingDoes` and one reference image, no sky test).
+      Decided: the ring names months by the real civil calendar (fixed, test rewritten); the
+      code keeps the eccentre on b1 and re-anchor.md was corrected; the planets' sky test is
+      step 21b, after v0.3.
     - Park (2): the Moon's train loses "(hypothetical)" under Carman & Di Cocco, whose gears
-      aren't drawn yet (step 34 draws them); the Callippic pointer in pale bronze where the other
-      hypothetical pointers are dark pale bronze (readable; changes a reference image).
+      aren't drawn yet (a line under step 34); the Callippic pointer in pale bronze where the
+      other hypothetical pointers are dark pale bronze (readable; changes a reference image:
+      `docs/tweaks.md`).
 
 - **End of batch 2 (step 14, 2026-12-08):**
   - Code-only read of the docs: four agents, 26 docs; 28 points, 26 corrected, 2 left as optional
@@ -739,6 +744,16 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
 
 ### Batch 4 (v0.4) — Frame and case
 
+- **21b — Planets against the sky:** its own step after v0.3, before the frame (owner,
+  2026-12-08), from step 21's outside review. No test compares where the planet rings point
+  (geocentric longitude) with the sky away from the calibration date: `PlanetSkyTests` and
+  `ReanchorSkyTests` check only the synodic angles, and the calibration tests pass by
+  construction. Flipping Mercury's and Venus's synodic sign failed no sky test, only
+  `FrontGearingTests/followerPointsWhereTheRingDoes` and one reference image. To do: fetch JPL
+  Horizons' geocentric ecliptic longitudes (quantity 31) for the five planets in both windows
+  (205–150 BC, AD 1950–2004) with `scripts/fetch-planets.py`, and test `Planet.longitude`
+  across both, two-sided, with sourced error bands (faithful, and re-anchored on 1977 May 19).
+
 - **22 — The frame:** the Main Plate and what holds the plates: the brackets holding down b1's
   rim, the spacers (F2021-SI Fig. S16). Moves every depth on the back
   (`BackLayout.layerMiddles`), so it comes first.
@@ -768,7 +783,10 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
 ### Batch 7 (v1.2) — Film
 
 - **33 — A keyframed camera and date timeline** for videos.
-- **34 — Carman & Di Cocco's moon-phase gears drawn.**
+- **34 — Carman & Di Cocco's moon-phase gears drawn.** With them in the Moon's train, check
+  that `--train moon --moon-phase carman-di-cocco` is titled "(hypothetical)" again: today the
+  train ends at the sphere with "nothing drawn turns it" and no hypothetical gear (step 21's
+  outside review, parked here).
 - **35 — Batch-end checks and v1.2.**
 
 ### Batch 8 (v1.3) — The real sky

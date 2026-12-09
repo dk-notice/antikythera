@@ -182,11 +182,16 @@ date.
 - **The phase sphere's gears.** b0 turns as the faithful gearing does and q1 meshes it, while the
   sphere shows the re-anchored phase: it is set on q1's axle at a fixed angle, as the Moon pointer
   is set on its arbor (step 16a).
-- **The eccentre.** The true Sun's eccentre keeps Hipparchos' apogee at 65.5°, a built-in error
-  that grows as the real apogee moves (103° today).
+- **The eccentre.** The eccentre's pin rides on b1, which re-anchoring doesn't turn, while the
+  true Sun's pointer moves on with the Date pointer's holes. So the apogee as read on the
+  zodiac moves with them, from Hipparchos' 65.5° to about 82° anchored in 2026 (17 holes); the
+  real apogee is near 103° today.
 
 ## Decisions
 
+- Re-anchored, the eccentre stays on b1 as the hardware has it, so the true Sun's apogee moves
+  with the Date pointer's holes; it is not re-set to 65.5° (owner, 2026-12-08, after an outside
+  review found this page saying it stays at 65.5°).
 - **Anchors only from 3000 BC to AD 3000** (step 14): Standish's fitted span. Outside it the
   formulas drift and, far out, Mars's eccentricity passes 1 and its place came back as NaN, drawn
   as 0° under "Set to the sky on …" (fresh-eyes review). Refused, not clamped.
