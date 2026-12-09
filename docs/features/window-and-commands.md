@@ -40,7 +40,8 @@ Everything it does can also be done without the window, or sent to a running win
   and `circular` (the Circular Plate on b1), `main` (the Main Plate with b1's brackets and spacers,
   [frame.md](frame.md)), `display`, the front's ring display with everything resting on it, and
   `case`, the wooden case with its battens and rails ([case.md](case.md)); all six unless the list
-  says otherwise. A plate list saved in the window before the Main Plate or the case was drawn
+  says otherwise. `front-cover` and `back-cover`, the covers over the dials ([case.md](case.md)),
+  only when the list names them. A plate list saved in the window before the Main Plate or the case was drawn
   shows them
   ([back-dials-3d.md](back-dials-3d.md), [front-dial.md](front-dial.md),
   [circular-plate.md](circular-plate.md));
@@ -127,7 +128,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Cutaway | Cut: None, Half or Quarter; Facing, 0° to 360° in 15° steps ([cutaway-view.md](cutaway-view.md)); not kept between launches | `cutaway off\|half\|quarter [<angle> [<0 to 1>]]` |
 | Evidence | Tint by evidence; Hide hypothetical parts | `evidence on\|off`, `hypothetical shown\|hidden` |
 | Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
-| Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case | `plates …` |
+| Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover | `plates …` |
 | (last) | Restore Defaults: every setting above back to its default, the saved ones forgotten | `defaults` |
 
 A setting changed over the control channel shows in the panel at once. Switching to Carman & Di
@@ -215,7 +216,7 @@ scripts/control.sh crank 1                   # turn the crank: one turn is 78.6 
 scripts/control.sh view back                 # look at a face: front or back; side looks at the crank
 scripts/control.sh camera 30 20 400          # orbit and zoom: yaw°, pitch°, distance in mm
 scripts/control.sh camera 0 20 200 0 -100 0  # the same, panned: the point looked at, in mm from b1's center
-scripts/control.sh plates back               # which plates to draw: a list of front, back, circular, display, main, case, or none
+scripts/control.sh plates back               # which plates to draw: a list of front, back, circular, display, main, case, front-cover, back-cover, or none
 scripts/control.sh evidence on               # tint every part by its evidence class: on or off
 scripts/control.sh hypothetical hidden       # the hypothetical parts: shown or hidden
 scripts/control.sh labels on                 # the labels: on or off ([labels.md](labels.md))

@@ -69,7 +69,8 @@ back's depths, needed only the spacers added to the joining kinds.
   - The case's parts move whole with a part too (step 23a): the box, its battens and rails stay
     with b1, so the crank stays in the wall's hole and the plates and gearing come out of the
     box; the Dial Plate's catches and the Parapegma Plates' rivets and catch bearings go with
-    their plates.
+    their plates. The Back Cover's catches go with the Back Cover, and the Front Cover's moulding
+    with the Front Cover, since as a layer it would span the front's pointers (step 23b).
 - **The stretch** is a scale along the world's z axis multiplied onto the part's transform. The
   shader turns normals with the transform and normalizes them, which is exact for cylinders and
   boxes: their normals lie along the axis or across it.
@@ -109,7 +110,8 @@ back's depths, needed only the spacers added to the joining kinds.
 - `phaseSphereStaysCrosswiseAtNewMoon`: the phase sphere is crosswise even with its axis along b1's.
 - `caseStaysAndItsFixingsGoWithTheirPlates`: the case, battens, rails and crank don't move; the
   front and back plates come out; the catches, bearings and rivets keep their places on their
-  plates (step 23a).
+  plates (step 23a); the covers' catches and moulding keep theirs on their covers, and each cover
+  moves further than the plate behind it (step 23b).
 - `explodeCommandEasesTheWindowApart`: on the window's clock, at once still assembled, after half
   a second between, after a second apart; `explode 0` gives back the same frame; `defaults`
   assembles; bad amounts refused.

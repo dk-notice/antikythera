@@ -79,9 +79,15 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   2026-12-06; **Planned: step 31**).
 - **Used patina** (**Planned: step 30**)**:** slight darkening in recesses and wear on edges, as a working instrument would
   have; a material setting on the plain bronze.
-- **The case and the Greek inscriptions:** front and back covers (**Planned: step 23**), month
-  names, glyph letters, the Parapegma (**Planned: steps 25–26**). Modern readings of the inscriptions (mostly IAM2016) are used as facts
+- **The Greek inscriptions:** month names, glyph letters, the Parapegma, the covers' texts
+  (**Planned: steps 25–26**). Modern readings of the inscriptions (mostly IAM2016) are used as facts
   with credit, like the numbers; their figures are never copied (owner, 2026-12-06).
+- **A whole-face Front Cover** (owner, 2026-12-08: parked, to look at again with step 26): the
+  Front Cover over the whole front, the Parapegma Plates too, as an alternative to the 2021
+  model's dial-only cover (step 23b, [case.md](features/case.md)). The evidence doesn't settle
+  which it was [FJ2012 §1.4.1; F2021-SI §2.4.2 cites the debate]; the 2021 authors size theirs
+  from the Front Cover Inscription's 49 lines fitting a 128.8 mm plate. Worth offering only once
+  the inscription is drawn and the space it needs is known.
 - **Lettering: both** (**Planned: step 27**; owner, 2026-12-06): a setting switching between Greek capitals as
   inscribed and English labels and transliterations.
 - **Guide mode** (**Planned: step 41**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own
