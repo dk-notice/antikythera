@@ -82,11 +82,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **The case and the Greek inscriptions:** front and back covers (**Planned: step 23**), month
   names, glyph letters, the Parapegma (**Planned: steps 25–26**). Modern readings of the inscriptions (mostly IAM2016) are used as facts
   with credit, like the numbers; their figures are never copied (owner, 2026-12-06).
-- **The frame: the Main Plate and what holds the plates** (**Planned: step 22**; owner,
-  2026-12-07). Nothing drawn holds b1, the back arbors or the front and back plates: there is no Main
-  Plate, though F2021-SI describes it, with brackets on it holding down b1's rim and spacers
-  riveted or soldered to it (F2021-SI Fig. S16). Adding it moves every depth on the back
-  (`BackLayout.layerMiddles`), so it comes before the case and the inscriptions.
 - **Lettering: both** (**Planned: step 27**; owner, 2026-12-06): a setting switching between Greek capitals as
   inscribed and English labels and transliterations.
 - **Guide mode** (**Planned: step 41**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own

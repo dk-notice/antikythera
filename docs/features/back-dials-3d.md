@@ -94,7 +94,7 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 
 - `Sources/Mechanism/BackDialLayout.swift`: `followerPoint`, `distanceToSlotLine`,
   `cellDividers`, `scaleOuterEdge`, the pointers' sizes; `BackDials.pointerAngle(on:)`
-- `Sources/Geometry/BackPlateShape.swift`: the plate with its slot
+- `Sources/Geometry/BackPlateShape.swift`: the plate with its slot and the dial arbors' holes
 - `Sources/Geometry/BackScalesShape.swift`, `EngravingShape.swift`: the engraved lines
 - `Sources/Mechanism/GlyphMarks.swift`: `Lettering`, `BackDialLayout.glyphMark` (where each
   glyph's letters go); `Sources/Geometry/LetteringShape.swift`: the letters' meshes
@@ -128,7 +128,7 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   every glyph mark, and a barred Α.
 - Fault planted: each glyph centered on its cell's line instead of the cell's middle;
   `GlyphMarkTests` failed (one-off, step 5c).
-- `BackPlateShapeTests`: the plate's area is the rectangle less the slot (within 0.2% of the
+- `BackPlateShapeTests`: the plate's area is the rectangle less the slot and the five dial arbors' holes (within 0.2% of the
   slot's area), and its mesh is closed, with the volume of its area times its thickness.
 - `ReferenceImageTests`: `back-quarter-year` and `front-quarter-year`; `back-quarter-year`
   re-approved with the glyph marks and the Callippic dial's pale lines (owner, 2026-12-06).
