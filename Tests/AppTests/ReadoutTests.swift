@@ -31,6 +31,14 @@ import ModernSky
 
     /// Three quarters of an hour into Metonic year 1, every back dial reads its first division by
     /// name, except the Games dial: its year 1 begins a month later, at its tilted divider.
+    /// Just before b1 completes a turn its angle reads 359.9999°, never 360.0000°: angles are cut
+    /// like the dials, not rounded (an outside review found "b1 angle: 360.0000°" here).
+    @Test func anglesJustBelowAWholeTurnNeverRead360() throws {
+        let text = Readout.text(at: try #require(CalendarDate("-204-04-25T18:50:40")).moment)
+        #expect(line("b1 angle", in: text)?.contains("359.9999°") == true, "\(line("b1 angle", in: text) ?? "")")
+        #expect(!text.contains("360.0000"))
+    }
+
     @Test func metonicYearOneReadsByName() throws {
         let text = Readout.text(at: try #require(CalendarDate("-204-08-25T12:00")).moment)
         #expect(line("metonic", in: text) == "metonic: year 1, month I Phoinikaios; cell 1 of 235, 0.0010 through")

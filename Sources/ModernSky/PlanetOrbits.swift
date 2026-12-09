@@ -102,6 +102,8 @@ public enum PlanetOrbits {
 
     static func degrees(_ value: Double) -> Double {
         let d = value.truncatingRemainder(dividingBy: 360)
-        return d < 0 ? d + 360 : d
+        let positive = d < 0 ? d + 360 : d
+        // A hair below 0 can round up to 360 as a double.
+        return positive < 360 ? positive : 0
     }
 }
