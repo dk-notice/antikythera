@@ -29,7 +29,11 @@ Keeping it short without losing anything:
   labels) and 20c (labels on plates and brackets) are done, and panning (shift-drag or right-drag, an unnumbered step the owner asked
   for) with them. What exists: the plan's table of finished steps and the feature pages
   ([docs/features/README.md](docs/features/README.md)).
-- Next: step 21, the batch-end checks and v0.3. `v1.0` ends batch 5; the batches' order
+- Step 21, the batch-end checks and v0.3, under way on branch `step-21` (owner approved the
+  plan, 2026-12-08, with the `/tmp` control-socket bug in `docs/bugs.md` fixed in it). An
+  outside fresh-eyes review stands in for the review agent; its 11 points are checked and
+  sorted in `docs/plan.md`, "Batch-end checks", waiting for the owner's OK and three decisions
+  before any code changes. The docs read is running. `v1.0` ends batch 5; the batches' order
   and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).
 
 ## Decisions that steer future work

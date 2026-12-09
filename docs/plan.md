@@ -58,6 +58,32 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 
 One line per check: when, what it covered, how many points came back and where each went.
 
+- **End of batch 3 (step 21, 2026-12-08, in progress):**
+  - Fresh-eyes code review, by an outside reviewer (a different AI model, read-only, at
+    `041a287`), with a second reader's verdicts: 11 points, each checked against the code here and
+    the cheap reproductions run. Sorting proposed, waiting for the owner:
+    - Fix now (6): the video sheet traps on a huge Seconds value (`Movie.frameCount` overflows
+      `Int` before the frame limit is checked; the command line caps digits, the sheet doesn't);
+      the lunar ring marks a month "(repeated)" from the automatic schedule under the manual leap
+      step (run: "Phaophi 1 (repeated)" with the ring a month behind); the SVG drawings dash m3,
+      n1 and n3 as hypothetical from `GearSpec.isHypothetical` (lost, sizes chosen) while
+      `Evidence` classes them reconstructed, and dash the Circular Plate; angles print as 360
+      (run: "b1 angle: 360.0000°"; the window's b1 label; `FrontDials.datePointer`, the wrap
+      helpers at floating-point edges); the synchronizing eclipses written "207 BC February 16"
+      and "206 BC July 17" for F2014's astronomical −207 and −206, which are 208 BC and 207 BC (the
+      code is right); `--readout` drops the elongation at exact new or full moon under Carman &
+      Di Cocco (compares values instead of the option).
+    - Owner to decide (3): the re-anchored lunar ring names its months by the faithful gearing's
+      later date, not the civil calendar beside it (run at 2026-12-10, anchored 2026-12-07:
+      "Pachon 2" beside civil "Pharmouthi 28"); the re-anchored true Sun's apogee moves with the
+      Date pointer's holes (the code models the eccentre riding on b1; re-anchor.md says it stays
+      at 65.5°); planet longitudes are never compared with the sky away from the calibration date
+      (flipping Mercury's and Venus's synodic sign fails only
+      `FrontGearingTests/followerPointsWhereTheRingDoes` and one reference image, no sky test).
+    - Park (2): the Moon's train loses "(hypothetical)" under Carman & Di Cocco, whose gears
+      aren't drawn yet (step 34 draws them); the Callippic pointer in pale bronze where the other
+      hypothetical pointers are dark pale bronze (readable; changes a reference image).
+
 - **End of batch 2 (step 14, 2026-12-08):**
   - Code-only read of the docs: four agents, 26 docs; 28 points, 26 corrected, 2 left as optional
     (a sample readout in pointer-reset.md that says "among its lines", and one data-loading test
