@@ -7,9 +7,19 @@ import Foundation
 ///
 /// The reply is the command's own reply, or a line starting `error:`.
 final class ControlChannel: Sendable {
-    /// Where the socket file goes unless `--control` names a path: one per user, in /tmp, which
-    /// keeps it short (Unix socket paths may be at most 103 bytes) and easy for scripts to find.
-    static var defaultPath: String { "/tmp/antikythera-\(getuid()).sock" }
+    /// Where the socket file goes unless `--control` names a path: in macOS's own temporary folder
+    /// for this user (`/var/folders/…/T/`, which only the user can open), not the shared /tmp,
+    /// where another user could put a socket of their own at the path first. Its path stays well
+    /// under the 103 bytes a Unix socket path may have, and `scripts/control.sh` finds the same
+    /// folder with `getconf DARWIN_USER_TEMP_DIR`. The folder comes from `confstr`, not
+    /// `$TMPDIR`, which an app opened from Finder may not have.
+    static var defaultPath: String {
+        var buffer = [CChar](repeating: 0, count: Int(PATH_MAX))
+        let length = confstr(_CS_DARWIN_USER_TEMP_DIR, &buffer, buffer.count)
+        precondition(length > 0 && length <= buffer.count, "ControlChannel: macOS gave no temporary folder for this user")
+        let folder = String(decoding: buffer.prefix(length - 1).map { UInt8(bitPattern: $0) }, as: UTF8.self)
+        return (folder.hasSuffix("/") ? folder : folder + "/") + "antikythera.sock"
+    }
 
     /// The longest command line read; anything longer is cut off and won't parse.
     static let maxLineLength = 4096

@@ -40,6 +40,28 @@ import Renderer
         }.value
     }
 
+    /// The default socket is in this user's own temporary folder, which no other user can open,
+    /// not the shared /tmp; its path fits a Unix socket's 103 bytes; and `scripts/control.sh`
+    /// finds the same path through `getconf`.
+    @Test func defaultSocketIsInTheUsersOwnTemporaryFolder() throws {
+        let path = ControlChannel.defaultPath
+        #expect(!path.hasPrefix("/tmp/") && !path.hasPrefix("/private/tmp/"))
+        #expect(path.utf8.count <= 103)
+        let folder = (path as NSString).deletingLastPathComponent
+        let attributes = try FileManager.default.attributesOfItem(atPath: folder)
+        #expect((attributes[.ownerAccountID] as? NSNumber)?.uint32Value == getuid())
+        #expect(((attributes[.posixPermissions] as? NSNumber)?.intValue ?? 0o777) & 0o077 == 0)
+        let getconf = Process(), output = Pipe()
+        getconf.executableURL = URL(fileURLWithPath: "/usr/bin/getconf")
+        getconf.arguments = ["DARWIN_USER_TEMP_DIR"]
+        getconf.standardOutput = output
+        try getconf.run()
+        getconf.waitUntilExit()
+        let fromScript = String(decoding: output.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+            .trimmingCharacters(in: .whitespacesAndNewlines) + "antikythera.sock"
+        #expect(fromScript == path)
+    }
+
     /// Set a date, read it back, turn to the back, capture a frame: the round trip a check of the
     /// running window makes.
     @Test func setsTheDateReadsItBackAndCapturesAFrame() async throws {

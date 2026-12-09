@@ -27,7 +27,8 @@
 # Exit code 0 if the window did it; 1 if it refused (the reply starts "error:") or no window is
 # listening. The channel is a Unix-domain socket (ControlChannel.swift), reached with macOS's nc.
 
-socket="/tmp/antikythera-$(id -u).sock"
+# The window's default socket, in macOS's temporary folder for this user (ControlChannel.defaultPath).
+socket="$(getconf DARWIN_USER_TEMP_DIR)antikythera.sock"
 if [ "$1" = --socket ]; then
     socket=$2
     shift 2

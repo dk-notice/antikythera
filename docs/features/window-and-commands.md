@@ -295,8 +295,9 @@ and orbits about the point panned to.
   0.45, also chosen by eye; hypothetical front pointers over the pale rings are
   `Material.darkPaleBronze`, a gray of sRGB (0.36, 0.34, 0.31), roughness 0.4; the date label's
   last line says what the pale and gray parts are.
-- **Control channel** (`ControlChannel`): a Unix-domain socket at `/tmp/antikythera-<user id>.sock`
-  (or the path after `--control`). One connection per command: a line in, a reply out. A
+- **Control channel** (`ControlChannel`): a Unix-domain socket, `antikythera.sock` in macOS's
+  temporary folder for the user (`getconf DARWIN_USER_TEMP_DIR`, under `/var/folders/`, which
+  no other user can open; not the shared `/tmp`), or the path after `--control`. One connection per command: a line in, a reply out. A
   connection that sends nothing for 5 s is dropped; a client that hangs up early can't stop the
   app; a second window can't take over a socket a window is still listening on.
 - **Capture** draws the window's current scene again, offscreen, at the window's size in pixels
