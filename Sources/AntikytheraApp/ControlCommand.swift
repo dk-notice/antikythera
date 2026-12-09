@@ -369,11 +369,11 @@ extension ControlCommand {
         }
         if let text = values["cutaway"] {
             let words = text.split(separator: " ").map(String.init)
-            guard (1...2).contains(words.count), let kind = Cutaway.Kind(rawValue: words[0]),
-                  words.count == 1 || Cutaway.angle(words[1]) != nil else {
+            let angle = words.count == 2 ? Cutaway.angle(words[1]) : Cutaway().angle
+            guard (1...2).contains(words.count), let kind = Cutaway.Kind(rawValue: words[0]), let angle else {
                 return .failure(CommandError("video's cutaway must be half or quarter, then an angle from 0 to 360 if wanted"))
             }
-            movie.cutaway = Cutaway(kind: kind, angle: words.count == 2 ? Cutaway.angle(words[1])! : Cutaway().angle)
+            movie.cutaway = Cutaway(kind: kind, angle: angle)
         }
         if let text = values["cut-open"] {
             guard movie.cutaway != nil else { return .failure(CommandError("video's cut-open needs cutaway half or quarter")) }
