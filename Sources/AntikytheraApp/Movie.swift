@@ -84,7 +84,9 @@ struct Movie: Equatable {
     func camera(ofFrame index: Int) -> OrbitCamera {
         guard orbit != Fraction(0) else { return camera }
         let turns = orbit.doubleValue * Double(index) / Double(frameCount)
-        return OrbitCamera(yaw: camera.yaw + 2 * .pi * turns, pitch: camera.pitch, distance: camera.distance).limited
+        var turned = camera  // round the panned target, if the window was panned
+        turned.yaw += 2 * .pi * turns
+        return turned.limited
     }
 
     /// How far apart the parts are at frame `index`: from the first frame's amount to exactly the

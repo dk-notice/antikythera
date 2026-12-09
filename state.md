@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 19a done: the exploded view)
+Updated: 2026-12-08 (panning added: shift-drag or right-drag, owner asked)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -25,7 +25,8 @@ Keeping it short without losing anything:
   the owner and kept as written (owner, 2026-12-08). Steps 15 (the connection audit), 16 (16a,
   16b: the phase device and b1's spoke fixings; no step-16 gap left in `--connections`), 17
   (one train at a time), 18 (a single train drawn flat, `--layout --train`) and 19a (the exploded
-  view) are done. What exists: the plan's table of finished steps and the feature pages
+  view) are done, and panning (shift-drag or right-drag, an unnumbered step the owner asked for)
+  with them. What exists: the plan's table of finished steps and the feature pages
   ([docs/features/README.md](docs/features/README.md)).
 - Next: step 19b, the cutaway view (`docs/plan.md`), reusing 19a's 0-to-1 amount. `v1.0` ends batch 5; the batches' order
   and why: `docs/plan.md`, Part 2 (owner, 2026-12-08).

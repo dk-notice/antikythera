@@ -5,6 +5,7 @@
 #   scripts/control.sh date 2026-12-06T18:30
 #   scripts/control.sh view front               or back, side
 #   scripts/control.sh camera 30 20 400         orbit and zoom: yaw and pitch in degrees, distance in mm
+#   scripts/control.sh camera 0 20 200 0 -100 0 the same, panned: the point looked at, mm from b1's center
 #   scripts/control.sh plates front,back        which plates to draw: front, back, circular, display (any of them, by commas) or none
 #   scripts/control.sh capture frame.png        save the window's frame (a relative path is taken
 #                                               from the current folder)
