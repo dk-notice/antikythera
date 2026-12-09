@@ -92,9 +92,10 @@ struct ExplodedView: Equatable {
 
     /// The kinds of part that join layers, by the last word of their names in `Connections`
     /// ("arbor e" by its first): some are no longer than they are wide (a pillar's tenon, a
-    /// flanged tube's end), so their shape alone doesn't tell.
+    /// flanged tube's end), so their shape alone doesn't tell. A spacer reaches from the Main
+    /// Plate to b1 or d2 past the gears between (step 22): as a layer it would merge them.
     static let joiningKinds: Set = ["shaft", "arbor", "tube", "pillar", "post", "pin", "stud", "pipe", "axle", "peg",
-                                    "hub", "bracket", "rivet"]
+                                    "hub", "bracket", "rivet", "spacer"]
 
     static func isJoining(_ name: String) -> Bool {
         let words = name.split(separator: " ")

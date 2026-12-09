@@ -38,7 +38,10 @@ struct SavedSettings {
     func arguments(except given: [String]) -> [String] {
         var arguments: [String] = []
         for option in Self.options where !given.contains(option) {
-            guard let value = store.string(forKey: Self.key(option)) else { continue }
+            guard var value = store.string(forKey: Self.key(option)) else { continue }
+            // A plate list kept before the Main Plate was drawn (step 22) didn't hide it: it shows,
+            // as it does by default.
+            if option == "--plates", value != "none", store.object(forKey: Self.mainPlateKnown) == nil { value += ",main" }
             var pair = [option, value]
             if option == "--moon-phase" {
                 if given.contains("--sun-distance") { continue }
@@ -55,7 +58,9 @@ struct SavedSettings {
     /// Keeps what a settings command chose; other commands keep nothing. `defaults` forgets them all.
     func remember(_ command: ControlCommand) {
         switch command {
-        case .plates(let shown): keep("--plates", Plate.text(shown))
+        case .plates(let shown):
+            keep("--plates", Plate.text(shown))
+            store.set(true, forKey: Self.mainPlateKnown)
         case .evidence(let tint): keep("--evidence", tint ? "on" : "off")
         case .hypothetical(let shown): keep("--hypothetical", shown ? "shown" : "hidden")
         case .labels(let shown): keep("--labels", shown ? "on" : "off")
@@ -73,6 +78,7 @@ struct SavedSettings {
         case .anchor(let date): keep("--anchor", date?.description ?? "faithful")
         case .defaults:
             for option in Self.options + ["--sun-distance"] { keep(option, nil) }
+            store.removeObject(forKey: Self.mainPlateKnown)
         // Every other command, listed rather than `default`, so a new command must be sorted here:
         // a new setting that fell through would silently not be kept (fresh-eyes review, step 14).
         // The train shown isn't kept: the window opens on the whole machine (step 17); nor is the
@@ -83,6 +89,9 @@ struct SavedSettings {
             break
         }
     }
+
+    /// Set once a plate list is kept that knows of the Main Plate (step 22).
+    static let mainPlateKnown = "plates-know-main"
 
     private func keep(_ option: String, _ value: String?) {
         store.set(value, forKey: Self.key(option))
