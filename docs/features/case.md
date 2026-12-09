@@ -1,12 +1,12 @@
-# The case
+# The case and its covers
 
 ## What it does
 
-Draws the wooden box the plates sit in, and what holds each plate in it, as the evidence gives
-it:
+Draws the wooden box the plates sit in, what holds each plate in it, and the bronze covers over
+the dials, as the evidence gives them:
 
-- **The box:** four walls, 4 mm thick, round the plates' face. The back plate's back face and the
-  front plates' front face are flush with the walls' edges.
+- **The box:** four walls, 4 mm thick, round the plates' face. The front plates' front face and
+  the Back Cover's back face are flush with the walls' edges; the back plate sits 7.4 mm inside.
 - **The back plate:** in a rebate (a step cut along the inside of the walls), resting against a
   ledge in front of it.
 - **The Main Plate:** on a wooden batten (strip of wood) under each side edge, fixed to the side
@@ -16,8 +16,15 @@ it:
 - **The Dial Plate:** held by four sliding catches, one in each corner. A thumb button on the
   front slides a bolt on the back into a bearing on the back of a Parapegma Plate.
 - **The crank:** its axle turns in a hole in the right wall, with the knob outside.
+- **The Back Cover:** a 2 mm bronze plate over the whole back, in the box's back, held just off
+  the back dials by their pointers, as the cover was found [IAM2016 §5.1]. A sliding catch in
+  each corner bolts it into a slot in the top or bottom wall.
+- **The Front Cover:** the 2021 model's: a 128.8 mm square bronze plate over the dial only, in a
+  bronze moulding standing on the Dial Plate, clear of every pointer [F2021-SI §2.4.2]. The
+  Parapegma Plates above and below stay open.
 
-The case is shown by default. Wood survives in Fragments A, F and 14 [FJ2012 §1.4.1; W2006
+The case is shown by default, the covers hidden: shown, they hide the dials. Both covers are
+blank until their inscriptions are drawn (plan steps 25 and 26). Wood survives in Fragments A, F and 14 [FJ2012 §1.4.1; W2006
 p.324–325], as do one batten, one catch, one Parapegma Plate bearing and one rivet. The box's
 shape is the 2021 model's, and the rails are this project's interpretation.
 
@@ -27,20 +34,29 @@ shape is the 2021 model's, and the rails are this project's interpretation.
 back,main,circular,display,case`). The rails cross the box above and below the dial; the
 battens run down the sides of the Main Plate behind. The knob is outside the right wall.*
 
+![The Front Cover over the dial](covers.png)
+
+*The same moment with the Front Cover shown (`--plates back,front,circular,display,main,case,front-cover`):
+the plate in its moulding over the dial, the Parapegma Plates open above and below.*
+
 ## How to use it
 
 ```
 .build/release/Antikythera --render case.png --date -204-08-12T13:21 --view front --plates back,main,circular,display,case   # the picture above
 .build/release/Antikythera --render side.png --view side --plates back,front,circular,display,main                         # the gearing from the side, case hidden
 scripts/control.sh plates back,front,circular,display,main                                                                # a running window: hide the case
+.build/release/Antikythera --render covers.png --date -204-08-12T13:21 --view front --plates back,front,circular,display,main,case,front-cover   # the second picture
+scripts/control.sh plates back,front,circular,display,main,case,front-cover,back-cover                                    # a running window: both covers on
 ```
 
-In the window: View → Plates → Case. Hiding it hides the walls, the battens and the rails. The
-rivets and catches stay with the front plates. With the case shown, the side view shows the
-right wall with the crank's knob, and hiding the case shows the gearing.
+In the window: View → Plates → Case, Front Cover, Back Cover. Hiding the case hides the walls,
+the battens and the rails. The rivets and catches stay with the front plates. With the case
+shown, the side view shows the right wall with the crank's knob, and hiding the case shows the
+gearing. The Front Cover goes with its moulding, the Back Cover with its catches; the slots for
+the Back Cover's bolts stay in the walls.
 
 In the exploded view the case stays where it is, with its battens and rails. The plates and the
-gearing come out of it, front and back.
+gearing come out of it, front and back, the covers furthest.
 
 ## How it works
 
@@ -54,8 +70,9 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     [J2017 ch.3 p.52], so the box is 179 × 322.5 mm outside. Other estimates: about
     180 × 330 mm [IAM2016 §1.1], 184 mm wide [FJ2012 §2.3.1], 315 × 190 × 100 mm, "uncertain"
     [F2006].
-  - **Depth:** front to back the walls run from the back plate's back face to the front plates'
-    front face, 61.3 mm. The covers, step 23b, stand beyond both.
+  - **Depth:** front to back the walls run from the Back Cover's back face to the front plates'
+    front face, 68.7 mm: 7.4 mm behind the back plate, for the Back Cover (step 23b). The Front
+    Cover stands beyond the front.
   - **Construction:** the top and bottom walls run the whole width, with the side walls between
     them.
 - **The back plate's ledge** (`Case.ledgeWidth`, `ledgeDepth`): a 3 mm square strip round the
@@ -87,6 +104,31 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   the axle in radius. It is cut in a small square block of the right wall, so that the hole's many thin
   triangles stay in the block. A ray along one long, thin triangle's edge was counted twice by
   `GearLabelTests`' inside check, which then found a label "inside the case".
+- **The Back Cover** (`Case.backCover`, `backCoverSpan`, `backCoverCatches`):
+  - **Evidence:** a bronze plate "about two millimeters thick", inscribed on its inside face,
+    lay against the back, "not flush" with the back plate because the back dials' pointers held
+    it off [IAM2016 §5.1]. No hinges have been found [IAM2016 §5.1]. Fragment F has a sliding
+    catch in the cover's bottom right corner, like the Dial Plate's [FJ2012 §1.4.1, §3.9]; IAM2016
+    §5.2 notes that piece bears no inscription and may come from another plate.
+  - **Drawn:** the box's inside less 0.25 mm all round, 2 mm thick, its inside face 5.4 mm
+    behind the back plate: 0.3 mm clear of the deepest back part, the Metonic pointer's bracket,
+    5.1 mm behind it. Four catches, built as the Dial Plate's (`CaseShape.sliding`), 8 mm in from
+    the cover's sides, the buttons on its back face and the bolts on its inside face, each bolt
+    1.2 mm past the cover's edge into a slot 1.15 mm deep in the top or bottom wall. The walls are
+    built as slabs round the slots (`CaseShape.slottedWall`).
+- **The Front Cover** (`Case.frontCoverSide`, `frontCoverSpan`, `mouldingOutside`, `mouldingDepth`):
+  - **Evidence:** the Front Cover's plate and inscription survive in Fragment G and small
+    fragments [IAM2016 §6.1]. The 2021 authors propose a detachable plate over the dial only,
+    128.8 mm square, framed by a moulding like the one in Fragment 3, 38.3 mm high [F2021-SI
+    §2.4.2, p.12]. Its profile and how it was held on aren't published.
+  - **Drawn:** the plate, 128.8 mm square and 2 mm thick (the Back Cover's thickness), in the
+    moulding's opening, 0.5 mm behind the lip's face. The moulding: a 1.3 mm wall standing on the
+    Dial Plate round a 165 mm square (the Dial Plate's height), a 1.3 mm lip across the front
+    from the wall to the plate, and a 3 × 1 mm bead round the opening. It stands 23 mm in front
+    of the Dial Plate. The tallest part on the front, q1 on the Moon pointer, stands 18.4 mm out,
+    so the plate is about 2 mm clear of it. The wall stands 0.2 mm outside the calendar ring's
+    sink, 0.7 mm outside the Dial Plate's thumb buttons, and outside every pointer's reach, so it
+    covers the Dial Plate's catches: the cover comes off before the Dial Plate can.
 - **What holds what** (`Connections`):
   - The case holds itself (`--connections` prints "itself"): every chain of holders now ends
     at it.
@@ -94,17 +136,24 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   - The battens hold the Main Plate, the rails the rivets, and the rivets the Parapegma Plates.
   - The Parapegma Plates hold the catch bearings, the bearings the catches, and the catches the
     Dial Plate.
+  - The case holds the Back Cover's catches, and they hold the Back Cover. The Dial Plate holds
+    the Front Cover's moulding, and the moulding the Front Cover.
 - **Evidence classes** (`Evidence.Part`):
-  - The wood, battens, rivets, catches and catch bearings survive.
-  - The rails are reconstructed.
+  - The wood, battens, rivets, catches, catch bearings and both covers survive. So do the Back
+    Cover's catches, on Fragment F's evidence.
+  - The rails and the Front Cover's moulding are reconstructed: Fragment 3 survives, but its
+    place round the cover is the 2021 model's suggestion.
   - In the evidence view, wood keeps its color where it survives and turns blue where
     reconstructed (`EvidenceView.tinted`).
 - **The exploded view** (`ExplodedView.anchors`): the case, battens and rails stay with b1.
   Stretched with the layers, the wall's hole would slide off the crank's axle. The catches,
   catch bearings and rivets go with their plates, rather than making thin layers of their own.
+  The covers' catches and moulding go with their covers: the moulding reaches from the Dial
+  Plate past the front's pointers, and as a layer would hold them all together.
 - **Drawing:** the box, battens and rails are `Plate.woodenCase` (`case` on the command line) in
   `Material.wood`, a matte brown chosen by eye. The rivets, catches and bearings are bronze,
-  with the front plates.
+  with the front plates. The covers are `Plate.frontCover` and `Plate.backCover`
+  (`front-cover`, `back-cover`), in bronze, not in `Plate.shownByDefault`.
 
 ## Files
 
@@ -113,11 +162,19 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   `plateBack`)
 - `Sources/Geometry/CaseShape.swift`
 - `Sources/Renderer/Material.swift` (`wood`)
-- `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift` (`woodenCase`),
+- `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift` (`woodenCase`, `frontCover`, `backCover`),
   `SavedSettings.swift` (`laterPlates`), `ExplodedView.swift` (`anchors`), `EvidenceView.swift`
 
 ## How it was checked
 
+- `CoverTests/backCoverFillsTheCasesBack`, `backCoverIsHeldByItsCatches` (each bolt's end in its
+  slot, the slot in the wall), `frontCoverIsThe2021PlateInItsMoulding` (128.8 mm, the wall clear
+  of the calendar ring, the thumb buttons and every pointer's reach).
+- `CoverClearanceTests/everythingStaysClearOfTheCovers`: with every plate shown, at 40 dates and
+  with the Dragon Hand on and off, the 354 ring and Carman & Di Cocco's Moon phase, every drawn
+  part at least 0.3 mm behind the Front Cover; the deepest back part between 0.3 and 1.0 mm in
+  front of the Back Cover ("held apart" by the pointers); nothing at the Back Cover catches'
+  depth reaching them.
 - `CaseTests/outsideIsWithinThePublishedEstimates`: the outside within 5 mm of IAM2016's
   180 mm width and 10 mm of its 330 mm height, and no wider than FJ2012's 184 mm.
 - `CaseTests/backPlateSitsInItsRebate`, `mainPlateRestsOnBattensFixedToTheSides`,
@@ -130,12 +187,15 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   depths meet. `railsLieBeyondEverythingOnB1`.
 - `ConnectionAuditTests/everyChainOfHoldersEndsAtTheCase`; `printsEveryDrawnPartAndItsGaps` (no
   step-23 gaps left).
-- `ExplodedViewTests/caseStaysAndItsFixingsGoWithTheirPlates`;
+- `ExplodedViewTests/caseStaysAndItsFixingsGoWithTheirPlates` (the covers' catches and moulding
+  with their covers, the covers coming out beyond the plates);
   `EvidenceViewTests/tintColorsEachMetalPartByItsClass` (the rails blue, the walls wood).
-- `CutawayTests/everyDrawnMeshIsClosed`, `GearLabelTests`, `PartLabelTests` with the case drawn;
+- `CutawayTests/everyDrawnMeshIsClosed`, `GearLabelTests`, `PartLabelTests` with the case and the covers drawn;
   `SavedSettingsTests/aPlateListKeptBeforeTheMainPlateShowsIt` (a list saved before this step
   shows the case); `LaunchOptionsTests`, `ControlChannelTests/platesCommandShowsAndHidesThePlates`
-  with `case`.
+  with `case`, and with the covers (the Back Cover changes the back's picture).
+- `ReferenceImageTests`' back picture re-approved with the walls standing 7.4 mm behind the back
+  plate (owner, 2026-12-08).
 - `ReferenceImageTests`' four pictures re-approved with the case's border and the catches'
   buttons (owner, 2026-12-08).
 - Looked at and used in the window by hand: looks good, feels fine (owner, 2026-12-08).
@@ -144,6 +204,11 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 - Rendered from the front, back and side, exploded and cut away. A running window was driven over
   the control channel: `plates` without and with `case`, a three-quarter `camera` view, `crank
   1`, captures (one-off, step 23a).
+- Faults planted: the Back Cover 0.5 mm nearer the back plate, the moulding 3 mm lower, its wall
+  1.2 mm thicker; one of `CoverTests` or `CoverClearanceTests` failed for each (one-off, step 23b).
+- Rendered with both covers from the front, back and side, exploded and cut away; a running window
+  driven over the control channel with `plates` naming both covers, three-quarter `camera` views
+  and captures (one-off, step 23b).
 
 ## Not checked
 
@@ -154,18 +219,30 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 ## Known limits
 
 - Every size here is chosen except the inside (the plates') and the walls' 4 mm.
-- The front and back covers are step 23b; until then the dials stand open.
+- The covers are blank: the Back Cover Inscription is plan step 25, the Front Cover Inscription
+  step 26.
+- The Front Cover's moulding is plain slabs; Fragment 3's curved profile isn't drawn, and its
+  sizes are chosen. Nothing fixes the Front Cover to the Dial Plate: how it was held isn't known.
+- The Back Cover is one plate; it may have been two [IAM2016 §5.1].
 - No nails, pins or corner joints are drawn; the walls are plain slabs.
-- The catches are always drawn engaged; they don't slide.
+- The catches are always drawn engaged; they don't slide, and the covers don't open.
 - The wood is one flat brown, with no grain.
 
 ## Decisions
 
 - The 2021 model's simple box: front and back faces the plates' size, not Price's and Wright's
   stepped case, which leaves no room for the Parapegma Plates [F2021-SI §6.1.3] (step 23a).
-- Shown by default, one more item under View → Plates (owner, 2026-12-08).
+- The case shown by default, one more item under View → Plates (owner, 2026-12-08).
 - Rails behind the Parapegma Plates' dial-side edges, as the rivet at the middle of that edge
   needs wood behind it (step 23a).
 - The case stays put in the exploded view, so the crank stays in its hole (step 23a).
 - A plate list saved before this step shows the case, as before step 22's did the Main Plate
   (step 23a).
+- The covers hidden by default, each its own item under View → Plates (owner, 2026-12-08). Not in
+  `SavedSettings.laterPlates`, which would show them to anyone with an older saved list.
+- The Back Cover held off by the pointers, in the case's back, the walls running on behind the
+  back plate to hold it; by four sliding catches, as Fragment F's, not hinges, of which none has
+  been found (owner, 2026-12-08, step 23b).
+- The 2021 Front Cover over the dial only; the whole-face cover some have proposed is not offered
+  (owner, 2026-12-08): the evidence doesn't settle it [FJ2012 §1.4.1], and without its inscription
+  it would be a larger blank plate. Parked in `docs/ideas.md` for step 26.

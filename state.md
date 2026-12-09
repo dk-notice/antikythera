@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 23a done)
+Updated: 2026-12-08 (step 23b done)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -28,11 +28,9 @@ Keeping it short without losing anything:
   feature pages ([docs/features/README.md](docs/features/README.md)).
 - Batch 4 (v0.4), "Frame and case", under way; its outline was re-read with the owner
   (2026-12-08). Step 21b (planets against the sky), step 22 (the frame:
-  [frame.md](docs/features/frame.md)), a cleanup of all of `Sources/`, and step 23a (the case:
-  [case.md](docs/features/case.md)) done. Step 23 was split into 23a and 23b with the owner
-  (2026-12-08).
-- Next: step 23b, the front and back covers (`docs/plan.md`); whether they are shown by default
-  and the whole-face front cover as an alternative are for its proposal.
+  [frame.md](docs/features/frame.md)), a cleanup of all of `Sources/`, and steps 23a and 23b (the
+  case and its covers: [case.md](docs/features/case.md)) done.
+- Next: step 24, batch-end checks and v0.4 (`docs/plan.md`, `docs/howto.md` "Batch-end checks").
 
 ## Decisions that steer future work
 
@@ -134,7 +132,12 @@ Only what a step in any area must respect, one line each, with who decided and w
   back gear's place or the back layers' depths must keep `CaseTests` passing (each plate held,
   nothing turning within 0.3 mm of the wood). The case and its fixings move in the exploded view
   by `ExplodedView.anchors`, never stretched (`ExplodedViewTests/caseStaysAndItsFixingsGoWithTheirPlates`).
-  A new plate setting goes in `SavedSettings.laterPlates`, so lists saved before it show it.
+  A new plate setting shown by default goes in `SavedSettings.laterPlates`, so lists saved before
+  it show it; one hidden by default (the covers) stays out of it.
+- The covers' places are fixed numbers in `Case` (`backCoverStandOff`, `mouldingDepth`), not
+  worked out from the parts: a change that makes the front's stack taller, the back pointers
+  deeper or a pointer longer must keep `CoverClearanceTests` and `CoverTests` passing (owner,
+  2026-12-08: covers hidden by default, the Back Cover on catches into the walls).
 - Every drawn part carries a name from Mechanism's `Connections`, with what drives it and what
   holds it, and takes its evidence class (`Evidence`) from that entry; a new part gets an entry
   (and a source for its class), and the App decides no class of its own. A part with no driver or
@@ -261,7 +264,7 @@ later batches.
 ## Known limits
 
 Each feature page's "Known limits" holds them; the ones a stranger meets first:
-[case.md](docs/features/case.md) (no covers until step 23b; sizes chosen),
+[case.md](docs/features/case.md) (sizes chosen; the covers blank until steps 25–26),
 [frame.md](docs/features/frame.md) (the frame's sizes chosen), [circular-plate.md](docs/features/circular-plate.md)
 (modules chosen to fit), [re-anchor.md](docs/features/re-anchor.md),
 [evidence-view.md](docs/features/evidence-view.md), [releases.md](docs/features/releases.md)

@@ -11,8 +11,8 @@ import Foundation
 ///
 /// Each plate is held as the evidence says:
 /// - **Back plate:** in the case's back, in a frame of wood "about 4 mm thick on all sides" [J2017
-///   ch.3 p.52]: drawn as the walls round its edges, its back face flush with theirs, and a
-///   rebate's ledge in front of it, so it can't fall in.
+///   ch.3 p.52]: drawn as the walls round its edges, running on behind it to hold the Back
+///   Cover (step 23b), and a rebate's ledge in front of it, so it can't fall in.
 /// - **Main Plate:** on wooden battens along its side edges, fixed to the case's sides [W2006
 ///   p.324–325]; its ends reach the top and bottom walls.
 /// - **Parapegma Plates:** "riveted to the wooden frame housing the gearwork", by rivets like the
@@ -30,7 +30,21 @@ import Foundation
 /// - **The crank's axle:** through a hole in the right wall, its bearing; only "the keyway for
 ///   the input remains" [FJ2012 §1.4.1].
 ///
-/// The covers, on the front and back, are step 23b. Every size here not tagged is chosen.
+/// And the covers (step 23b), drawn only when asked for (`Plate.frontCover`, `Plate.backCover`):
+/// - **Back Cover:** a bronze plate "about two millimeters thick" over the whole back, inscribed
+///   on its inside face, "not flush with the Mechanism's back plate, in part at least because the
+///   pointers of the back dials held them apart" [IAM2016 §5.1]. No hinges have been found
+///   [IAM2016 §5.1]; Fragment F has a sliding catch in its bottom right corner, "similar to the
+///   one" on the Dial Plate [FJ2012 §1.4.1, §3.9]; IAM2016 §5.2 notes it bears no inscription
+///   and may belong to another plate. Drawn in the case's back, a little clear of the pointers, its back face flush with
+///   the walls, which run back past the back plate to hold it; four catches, one in each corner,
+///   their bolts in slots in the top and bottom walls.
+/// - **Front Cover:** the 2021 model's: a detachable plate over the dial only, 128.8 mm square,
+///   framed by a moulding like Fragment 3's [F2021-SI §2.4.2]. Drawn standing on the Dial Plate,
+///   clear of every pointer; the frame's outside is the Dial Plate's height. How it was held on is
+///   not known; it covers the Dial Plate's catches, so it comes off first.
+///
+/// Every size here not tagged is chosen.
 public enum Case {
     // MARK: The box
 
@@ -48,10 +62,10 @@ public enum Case {
         (inside.minX - wallThickness, inside.maxX + wallThickness, inside.minY - wallThickness, inside.maxY + wallThickness)
     }
 
-    /// The walls run front to back from the back plate's back face to the front plates' front
-    /// face: the plates' faces are flush with the walls' edges. The covers (step 23b) stand
-    /// beyond these.
-    public static var depth: ClosedRange<Double> { BackLayout.backPlateBack...FrontLayout.plateFront }
+    /// The walls run front to back from the Back Cover's back face to the front plates' front
+    /// face: the front plates and the Back Cover are flush with the walls' edges. The back plate
+    /// sits `backCoverStandOff` inside them, and the Front Cover stands beyond the front.
+    public static var depth: ClosedRange<Double> { backCoverSpan.lowerBound...FrontLayout.plateFront }
 
     /// The rebate's ledge: a strip round the inside of the walls, in front of the back plate,
     /// which the plate rests against.
@@ -136,4 +150,72 @@ public enum Case {
     public static var crankHoleRadius: Double { Crank.axleRadius + 0.2 }  // chosen: not published (step 23a)
     /// Where the hole's center is: at b1's 3 o'clock height, at a1's depth.
     public static var crankHole: (y: Double, z: Double) { (0, Crank.a1Center.front) }
+
+    // MARK: The Back Cover
+
+    /// "About two millimeters thick" [IAM2016 §5.1].
+    public static let coverThickness = 2.0  // [IAM2016 §5.1]
+    /// How far behind the back plate's back face the Back Cover's inside face is: the back
+    /// dials' pointers held it off the plate [IAM2016 §5.1]. Their deepest part, the Metonic
+    /// pointer's bracket, reaches 5.1 mm behind the plate, so the cover is 0.3 mm clear of it
+    /// (`CoverClearanceTests` checks it against the drawn scene).
+    public static let backCoverStandOff = 5.4  // chosen: not published (step 23b)
+    /// The Back Cover front to back.
+    public static var backCoverSpan: ClosedRange<Double> {
+        (BackLayout.backPlateBack - backCoverStandOff - coverThickness)...(BackLayout.backPlateBack - backCoverStandOff)
+    }
+    /// Between the Back Cover's edges and the walls, as between the front plates' and the walls.
+    public static let coverClearance = 0.25  // chosen: as the front plates' (step 23b)
+    /// The Back Cover, seen from the front: the inside of the box less the clearance.
+    public static var backCover: (minX: Double, maxX: Double, minY: Double, maxY: Double) {
+        (inside.minX + coverClearance, inside.maxX - coverClearance, inside.minY + coverClearance, inside.maxY - coverClearance)
+    }
+
+    /// The Back Cover's catches: one in each corner, as on the Dial Plate, `catchInset` in from
+    /// the cover's sides, each bolt running up or down past the cover's edge into a slot in the
+    /// wall. Only the bottom right one is evidenced [FJ2012 §1.4.1]; the others are taken the same,
+    /// as on the Dial Plate.
+    public static var backCoverCatches: [Catch] {
+        [-1.0, 1.0].flatMap { x in [1.0, -1.0].map { Catch(x: x * ((backCover.maxX - backCover.minX) / 2 - catchInset), side: $0) } }
+    }
+    /// The edge the Back Cover's bolts run past: its top (and, mirrored, its bottom) edge.
+    public static var backCoverEdge: Double { backCover.maxY }
+    /// Front to back: the thumb button on the cover's back face, the bolt and its bearing on its
+    /// inside face.
+    public static var backCoverButtonSpan: ClosedRange<Double> { (backCoverSpan.lowerBound - buttonHeight)...backCoverSpan.lowerBound }
+    public static var backCoverBoltSpan: ClosedRange<Double> { backCoverSpan.upperBound...(backCoverSpan.upperBound + boltThickness) }
+    /// The slot in the top and bottom walls each bolt runs into: a little wider and deeper than the
+    /// bolt, and deep enough into the wood for the bolt's end.
+    public static let slotClearance = 0.2  // chosen: not published (step 23b)
+    public static var slotDepth: Double { boltPast - coverClearance + slotClearance }
+    public static var slotSpan: ClosedRange<Double> {
+        (backCoverBoltSpan.lowerBound - slotClearance)...(backCoverBoltSpan.upperBound + slotClearance)
+    }
+
+    // MARK: The Front Cover
+
+    /// The cover's plate, square, over the dial only [F2021-SI §2.4.2].
+    public static let frontCoverSide = 128.8  // [F2021-SI §2.4.2, p.12]
+    /// The moulding round it, like Fragment 3's, which is "38.3 mm high" [F2021-SI p.12]; its
+    /// profile isn't published. Drawn as a thin bronze wall standing on the Dial Plate at the
+    /// frame's outside, and a lip across the front from the wall to the plate's edge, with a bead
+    /// round the opening. The frame's outside is the Dial Plate's height (165 mm), so the wall
+    /// stands just outside the calendar ring and the Dial Plate's thumb buttons.
+    public static var mouldingOutside: Double { FrontLayout.dialPlate.maxY }
+    public static let mouldingWall = 1.3, mouldingLip = 1.3  // chosen: not published (step 23b)
+    public static let beadWidth = 3.0, beadHeight = 1.0  // chosen: not published (step 23b)
+    /// How far the moulding stands in front of the Dial Plate. The front's tallest part, q1 on the
+    /// Moon pointer, stands 18.4 mm in front of the plate with the Dragon Hand fitted, so the
+    /// cover's plate, behind the lip, is about 2 mm clear of it (`CoverClearanceTests`).
+    public static let mouldingDepth = 23.0  // chosen: not published (step 23b)
+    /// The moulding's lip front to back, and the wall's.
+    public static var lipSpan: ClosedRange<Double> {
+        (FrontLayout.plateFront + mouldingDepth - mouldingLip)...(FrontLayout.plateFront + mouldingDepth)
+    }
+    public static var mouldingWallSpan: ClosedRange<Double> { FrontLayout.plateFront...lipSpan.lowerBound }
+    /// The cover's plate sits in the lip's opening, its face a little behind the lip's.
+    public static let plateRecess = 0.5  // chosen: not published (step 23b)
+    public static var frontCoverSpan: ClosedRange<Double> {
+        (lipSpan.upperBound - plateRecess - coverThickness)...(lipSpan.upperBound - plateRecess)
+    }
 }

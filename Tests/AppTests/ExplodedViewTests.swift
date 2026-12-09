@@ -158,8 +158,12 @@ import simd
         }
         #expect(z("Parapegma Plate", apart) > z("Parapegma Plate", assembled) + 1, "the front plates come out of the box")
         #expect(z("Back Plate", apart) < z("Back Plate", assembled) - 1, "the back plate comes out of the box")
+        // The covers come off first, beyond the plates (step 23b).
+        #expect(z("Front Cover", apart) - z("Front Cover", assembled) > z("Parapegma Plate", apart) - z("Parapegma Plate", assembled))
+        #expect(z("Back Cover", apart) - z("Back Cover", assembled) < z("Back Plate", apart) - z("Back Plate", assembled))
         for (name, plate) in [("Dial Plate catch", "Dial Plate"), ("Parapegma catch bearing", "Parapegma Plate"),
-                              ("Parapegma rivet", "Parapegma Plate")] {
+                              ("Parapegma rivet", "Parapegma Plate"),
+                              ("Back Cover catch", "Back Cover"), ("Front Cover moulding", "Front Cover")] {
             #expect(abs((z(name, apart) - z(plate, apart)) - (z(name, assembled) - z(plate, assembled))) < 1e-3, "\(name)")
         }
     }

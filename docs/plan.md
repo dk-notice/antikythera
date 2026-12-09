@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), done: tagged `v0.3`. Batch 4, "Frame and case", under way: steps 22 and 23a done. Next: step 23b, the covers. `v1.0` ends batch 5.
+**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), done: tagged `v0.3`. Batch 4, "Frame and case", under way: steps 22, 23a and 23b done. Next: step 24, batch-end checks and v0.4. `v1.0` ends batch 5.
 
 ## Finished steps
 
@@ -58,6 +58,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 22 | The frame: the Main Plate behind layer 2 [F2008-SI Fig. 14], b1's four brackets and five spacers and d2's spacer placed from F2021-SI Fig. S16, every back arbor in a bearing in the Main Plate (f's in the back plate), the fixed tube standing on the Main Plate, holes for the arbors in both plates, `main` in the plates setting ([frame.md](features/frame.md)) |
 | Cleanup | `/simplify` over all of `Sources/` in four areas at once, no behavior change: shared helpers for repeated code (`Outline.hole`, `Outline.rectangle`, `Mesh.moved(byZ:)`, `FrontGearAngles.pin(on:)`, `Trains.connections`, `Arbor.labels`, `LayoutDrawing.document`, `AntikytheraMain.report`), copies of existing functions and two unused declarations removed; outputs, renders and every mesh checked byte-identical with step 22's (`docs/howto.md`, "Checking a cleanup") |
 | 23a | The case ([case.md](features/case.md)): a wooden box 4 mm thick round the plates' face [J2017 ch.3], the back plate in a rebate, the Main Plate on battens fixed to the sides [W2006 p.324–325], the Parapegma Plates riveted to rails behind their dial-side edges [IAM2016 §3.9], the Dial Plate's four sliding catches in bearings on the Parapegma Plates [IAM2016 §3.2], the crank's axle through a hole in the right wall; `case` in the plates setting, shown by default (owner, 2026-12-08); every chain of holders now ends at the case; it stays put in the exploded view |
+| 23b | The covers ([case.md](features/case.md)): the Back Cover, 2 mm [IAM2016 §5.1], in the case's back 0.3 mm clear of the back pointers, which held it off the plate, on four sliding catches into slots in the walls [FJ2012 §1.4.1]; the walls 7.4 mm deeper behind the back plate; the 2021 Front Cover, a 128.8 mm plate in a moulding standing on the Dial Plate over the dial only [F2021-SI §2.4.2]; `front-cover` and `back-cover` in the plates setting, hidden by default (owner, 2026-12-08); the whole-face front cover parked in ideas |
 
 ## Batch-end checks
 
@@ -787,10 +788,11 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
     catches, a thumb button in front and a bolt into a bearing on a Parapegma Plate's back
     [IAM2016 §3.2, §3.9]; a hole in the right wall for the crank's axle. Shown by default, one
     more item under View → Plates (owner, 2026-12-08); the case gaps in `--connections` filled.
-  - **23b — The covers:** the front cover, by default the 2021 model's 128.8 mm square plate
-    framed by Fragment 3's moulding [F2021-SI §2.4.2], and the back cover, held off by the back
-    pointers [IAM2016 §5.1]. Whether they are shown by default, and the whole-face front cover
-    as an alternative, settled with its proposal.
+  - **23b — The covers:** done (2026-12-08) ([case.md](features/case.md)). Agreed with the
+    proposal (owner, 2026-12-08): hidden by default, one View → Plates item each; the Back Cover
+    in the case's back, the walls running on behind the back plate to hold it, on sliding catches
+    (Fragment F), not hinges; the whole-face front cover not offered, parked in `docs/ideas.md`
+    for step 26.
 - **24 — Batch-end checks and v0.4.**
 
 ### Batch 5 (v1.0) — Inscriptions
