@@ -11,8 +11,8 @@ import Foundation
 ///
 /// Each plate is held as the evidence says:
 /// - **Back plate:** in the case's back, in a frame of wood "about 4 mm thick on all sides" [J2017
-///   ch.3 p.52]: drawn as the walls round its edges, its back face flush with theirs, and a
-///   rebate's ledge in front of it, so it can't fall in.
+///   ch.3 p.52]: drawn as the walls round its edges, running on behind it to hold the Back
+///   Cover (step 23b), and a rebate's ledge in front of it, so it can't fall in.
 /// - **Main Plate:** on wooden battens along its side edges, fixed to the case's sides [W2006
 ///   p.324–325]; its ends reach the top and bottom walls.
 /// - **Parapegma Plates:** "riveted to the wooden frame housing the gearwork", by rivets like the
@@ -158,7 +158,7 @@ public enum Case {
     /// How far behind the back plate's back face the Back Cover's inside face is: the back
     /// dials' pointers held it off the plate [IAM2016 §5.1]. Their deepest part, the Metonic
     /// pointer's bracket, reaches 5.1 mm behind the plate, so the cover is 0.3 mm clear of it
-    /// (`CoverTests` checks it against the drawn scene).
+    /// (`CoverClearanceTests` checks it against the drawn scene).
     public static let backCoverStandOff = 5.4  // chosen: not published (step 23b)
     /// The Back Cover front to back.
     public static var backCoverSpan: ClosedRange<Double> {
@@ -206,7 +206,7 @@ public enum Case {
     public static let beadWidth = 3.0, beadHeight = 1.0  // chosen: not published (step 23b)
     /// How far the moulding stands in front of the Dial Plate. The front's tallest part, q1 on the
     /// Moon pointer, stands 18.4 mm in front of the plate with the Dragon Hand fitted, so the
-    /// cover's plate, behind the lip, is about 2 mm clear of it (`CoverTests`).
+    /// cover's plate, behind the lip, is about 2 mm clear of it (`CoverClearanceTests`).
     public static let mouldingDepth = 23.0  // chosen: not published (step 23b)
     /// The moulding's lip front to back, and the wall's.
     public static var lipSpan: ClosedRange<Double> {

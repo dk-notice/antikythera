@@ -38,7 +38,7 @@ import simd
         let catches = scene.parts(at: Epoch.moment, plates: [.backCover], options: .standard).filter { $0.name == "Back Cover catch" }
         #expect(catches.count == 4)
         let catchBoxes = catches.map { Self.box($0, renderer) }
-        var frontmost = -Double.infinity, backmost = Double.infinity
+        var frontmost = -Double.infinity, backmost = Double.infinity, besideACatch = 0
         for options in Self.optionSets {
             for step in 0..<40 {
                 let moment = Epoch.moment.adding(days: Fraction(step * 97))
@@ -47,12 +47,14 @@ import simd
                     frontmost = max(frontmost, b.max.z)
                     backmost = min(backmost, b.min.z)
                     for c in catchBoxes where b.max.z > c.min.z && b.min.z < c.max.z {
+                        besideACatch += 1
                         let apart = b.max.x <= c.min.x || b.min.x >= c.max.x || b.max.y <= c.min.y || b.min.y >= c.max.y
                         #expect(apart, "\(part.name) reaches a Back Cover catch")
                     }
                 }
             }
         }
+        #expect(besideACatch > 0, "some part turns at the catches' depth, so the check compares something")
         #expect(frontmost <= Case.frontCoverSpan.lowerBound - Self.clearance, "the front's tallest part at \(frontmost)")
         let gap = backmost - Case.backCoverSpan.upperBound
         #expect(gap >= Self.clearance - 1e-4 && gap <= Self.heldOff, "the Back Cover \(gap) mm from the deepest back part")
