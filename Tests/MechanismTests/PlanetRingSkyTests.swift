@@ -138,12 +138,13 @@ import Testing
 
     /// In 205–150 BC, set at the epoch to the tooth or exactly, each ring is wrong by what circles
     /// leave out, and by nothing else: never right, as an ephemeris would be (Venus, the roundest
-    /// orbit, is the least wrong, 1.6° rms; Mars the most, up to 36° near opposition).
+    /// orbit, is the least wrong, 1.9° rms set to the tooth and 1.6° exactly; Mars the most, up to
+    /// 33° to the tooth and 36° exactly, near opposition).
     @Test(arguments: Planet.Name.allCases) func ringErrsExactlyAsCirclesDo(_ name: Planet.Name) {
         for options in [ReconstructionOptions.standard, Self.exact] {
             let c = Self.compare(name, modern: false, options, calibratedOn: Epoch.moment)
             #expect(c.leftoverLargest < Self.tolerance, "\(name), \(options.planetCalibration): \(c.leftoverLargest)° from the circles' error")
-            #expect(c.errorRMS > 1, "\(name): \(c.errorRMS)° rms, too close to the sky for circles")  // chosen: Venus, the least, 1.6°
+            #expect(c.errorRMS > 1, "\(name): \(c.errorRMS)° rms, too close to the sky for circles")  // chosen: Venus, the least, 1.6° (exact)
         }
     }
 
@@ -154,7 +155,7 @@ import Testing
         for options in [ReanchorSkyTests.reanchored, exact] {
             let c = Self.compare(name, modern: true, options, calibratedOn: ReanchorSkyTests.anchorDate)
             #expect(c.leftoverLargest < Self.tolerance, "\(name), \(options.planetCalibration): \(c.leftoverLargest)° from the circles' error")
-            #expect(c.errorRMS > 1, "\(name): \(c.errorRMS)° rms, too close to the sky for circles")  // chosen: Venus, the least, 2.2°
+            #expect(c.errorRMS > 1, "\(name): \(c.errorRMS)° rms, too close to the sky for circles")  // chosen: Venus, the least, 2.2° (exact)
         }
     }
 

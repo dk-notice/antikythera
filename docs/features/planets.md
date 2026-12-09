@@ -158,8 +158,8 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
 - `Sources/AntikytheraApp/LaunchOptions.swift` (`--planet-calibration`, `--dragon-hand`),
   `ControlCommand.swift` and `Viewer.swift` (`planet-calibration`, `dragon-hand`), `Readout.swift`
   (the planet and `dragon hand` lines)
-- `scripts/fetch-planets.py`, `Tests/MechanismTests/Data/jpl-planets.csv` and
-  `jpl-planets-epoch.csv`
+- `scripts/fetch-planets.py`, `Tests/MechanismTests/Data/jpl-planets.csv`,
+  `jpl-planets-geocentric.csv` and `jpl-planets-epoch.csv`
 
 ## How it was checked
 
@@ -188,6 +188,21 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
     size, 2e − e³/4 (Mercury 23.39°, Mars 10.47°, Saturn 7.22°, Jupiter 5.15°, Venus 0.90°) within
     0.1°, and the Earth's 2.02° within 0.05°, since the gearing turns everything on circles.
   - `planetIsWrongOnlyInThoseWays`: under 0.2° rms left after that (largest, Saturn, 0.14°).
+- `PlanetRingSkyTests`, where each ring points against JPL Horizons' DE441 apparent geocentric
+  longitudes, every 10 days in the same two windows [JPL]. Each row's error (ring minus JPL) is
+  compared with a prediction worked out in the test: the same picture drawn with circles (Table
+  S9's distances, the period relations, a Sun turning once in 365¼ days, all typed from the papers)
+  less the planets on Kepler's ellipses from Meeus's mean elements [M1998 Table 31.A], set on the
+  calibration date with the mechanism's pin setting. The error must match the prediction within
+  1° (chosen; the largest leftover is Saturn's 0.66°, the others 0.25° to 0.57°), so a ring both
+  wrong in the wrong way and right where circles can't be fails. Each test checks every planet:
+  - `ringErrsExactlyAsCirclesDo`: 205–150 BC, set at the epoch, whole-tooth and exact. The errors
+    themselves reach Mercury 27°, Venus 10°, Mars 33°, Jupiter 11°, Saturn 13° (rms 8.5°, 1.9°,
+    9.6°, 5.6°, 6.6°, whole-tooth; exact, Venus 1.6° rms and Mars up to 36°), in line with "Mars up to 38°" for epicyclic theory
+    [F2021-SI p.12]; each must be more than 1° rms.
+  - `reanchoredRingErrsAsAtTheEpoch`: AD 1950–2004, re-anchored on 1977 May 19, both settings.
+  - `faithfulRingRunsOnByItsGearingForTwoThousandYears`: AD 1950–2004 run on from the epoch: still
+    within 1° of the prediction, and more than 15° rms off the sky (Mars the least, 18.9°).
 - `DragonHandTests`:
   - `trainTurnsTheHandBackOnceIn18Point6Years`: the train gives exactly −5/93.
   - `handsEndsMeetTheSunAtTheGlyphsNodePoints`: at all 38 node points of the first Saros cycle, the
@@ -217,10 +232,12 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   synodic angle run on a sidereal year in place of b1's 365¼ days failed every planet's drift test;
   the Dragon Hand's rate off by a thousandth failed its train, glyph and sky tests (one-off,
   step 7a).
-- Every 10 days for 205–150 BC against JPL's geocentric longitudes: the rings were off by at most
-  Mercury 27°, Venus 10°, Mars 33°, Jupiter 11°, Saturn 13° (rms 8.5°, 1.9°, 9.6°, 5.6°, 6.6°),
-  in line with "Mars up to 38°" for epicyclic theory [F2021-SI p.12]. On 7 December 2026 the
-  exact-calibrated rings stood 7° to 32° short of JPL. A live window driven through `dragon-hand
+- Planted faults, each failing `PlanetRingSkyTests` but not `PlanetSkyTests` (the first not
+  `ReanchorSkyTests` either): Mercury's and Venus's
+  angle round the Sun turned the other way where the ring's direction is worked out (the fault
+  step 21's review found no test caught: only those two planets failed); Mars's distance 10% short;
+  every planet put on the Sun's near side instead of its far side (one-off, step 21b).
+- On 7 December 2026 the exact-calibrated rings stood 7° to 32° short of JPL. A live window driven through `dragon-hand
   on`, `planet-calibration exact` and `readout`: each reply as expected, `dragon-hand sideways`
   refused (one-off, step 7a).
 
@@ -254,6 +271,12 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   360°/79), but in the 2021 trains it meshes an idler, and re-meshing it there moves it a tooth of
   its own. Counted from conjunction, where the pin lies on the line through the pin gear's axis:
   F2021-SI §6.2.5 lines the outputs up with b1's spokes for calibration (chosen, step 7a).
+- **The rings tested against a predicted error, not a band** (owner, 2026-12-08): a ring's
+  error swings with the planet's place (Mars 0° to 36°), so one band per planet wide enough for
+  Mars would miss most mistakes. The prediction is circles less Kepler's ellipses, worked out in
+  the test from the papers' numbers, and the ring must match it within 1° (chosen: what it leaves
+  out, the planets' pulls on each other, their orbits' tilts and JPL's light-time, aberration and
+  nutation, comes to 0.66° at most) (step 21b).
 - **Stones on the rings, an opposition stone on the superior planets' only,** as F2021-SI
   Fig. S24; sizes chosen low (1 mm) so the pointers pass over them (step 7b).
 - **The eclipse-limit triangles at the glyphs' limits, both sizes on both sides,** since which

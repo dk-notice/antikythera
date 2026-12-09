@@ -143,7 +143,10 @@ date.
   - On the anchor date each planet's synodic angle is within 0.4° of JPL's (exact) or half a
     tooth more (whole tooth); faithful, each is more than 3° off (measured: Mars 3.7°, Jupiter
     15.5°, Saturn 19.6°, Venus 24.7°, Mercury 69.4°). The rings' longitudes are checked against
-    ModernSky's places in `ReanchorTests`, not against JPL's.
+    ModernSky's places in `ReanchorTests`, and against JPL's over the whole window in
+    `PlanetRingSkyTests/reanchoredRingErrsAsAtTheEpoch`: re-anchored, each ring is wrong only as
+    circles are, within 1° of the error predicted from Kepler's ellipses, as at the epoch
+    ([planets.md](planets.md#how-it-was-checked)).
 - `ReadoutTests/reanchoredGlyphDatesFallOnRealFullAndNewMoons`: re-anchored in 2026, each glyph
   date in the readout falls within 20° of mean elongation of a real full or new moon; faithful,
   each is more than 50° off.

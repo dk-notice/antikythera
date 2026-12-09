@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fetch the planets' and the Earth's heliocentric longitudes from JPL Horizons (DE441) in two
-windows about 2,150 years apart, and the planets' places at the epoch, and write them to
+windows about 2,150 years apart, the planets' geocentric longitudes on the same days, and the
+planets' places at the epoch, and write them to
 Tests/MechanismTests/Data/, the reference the planet tests read.
 
     scripts/fetch-planets.py

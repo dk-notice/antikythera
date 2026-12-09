@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), done: tagged `v0.3`. Next: step 21b, then batch 4. `v1.0` ends batch 5.
+**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), done: tagged `v0.3`. Step 21b done. Next: batch 4, its outline re-read with the owner first. `v1.0` ends batch 5.
 
 ## Finished steps
 
@@ -54,6 +54,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 20c | Labels on plates and brackets: each listed in `PartLabel` with the faces that look onto the gearing, its name and source in DIN Condensed Bold up to 3 mm on plates; straight on a face (`PartLabelShape`, a grid of cells clear of every part touching the face), round the rim on the round plates; placed where nothing in front hides it if it fits; the menu item renamed View → Labels; `PartLabelTests`, and `GearLabelTests` checking these labels too |
 | Pan | Shift-drag or right-drag pans the view, as in Lepine (owner asked, 2026-12-08): the point in the middle of the picture moves exactly with the pointer, orbit and zoom then turn about the point panned to, at most 200 mm from b1's center; Front, Back and Side look at b1's center again; `camera` takes the point looked at (`camera <yaw> <pitch> <distance> <x> <y> <z>`); a movie from the window keeps the pan and orbits about it |
 | 21 | Batch-end checks and v0.3: an outside fresh-eyes review (the re-anchored lunar ring named by the civil calendar, the manual ring's repeat, the video sheet's limit, the drawings' dashing by evidence class, angles below 360°, the BC years, the elongation line), the control socket in the user's own temporary folder, the docs read against the code; `v0.3` released |
+| 21b | The planet rings against JPL's geocentric longitudes in 205–150 BC and AD 1950–2004 (`PlanetRingSkyTests`): each ring's error within 1° of what circles leave out of Kepler's ellipses, set at the epoch, re-anchored on 1977 May 19 and run on faithfully; the review's sign fault and two others now caught |
 
 ## Batch-end checks
 
@@ -757,15 +758,13 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
 
 ### Batch 4 (v0.4) — Frame and case
 
-- **21b — Planets against the sky:** its own step after v0.3, before the frame (owner,
-  2026-12-08), from step 21's outside review. No test compares where the planet rings point
-  (geocentric longitude) with the sky away from the calibration date: `PlanetSkyTests` and
-  `ReanchorSkyTests` check only the synodic angles, and the calibration tests pass by
-  construction. Flipping Mercury's and Venus's synodic sign failed no sky test, only
-  `FrontGearingTests/followerPointsWhereTheRingDoes` and one reference image. To do: fetch JPL
-  Horizons' geocentric ecliptic longitudes (quantity 31) for the five planets in both windows
-  (205–150 BC, AD 1950–2004) with `scripts/fetch-planets.py`, and test `Planet.longitude`
-  across both, two-sided, with sourced error bands (faithful, and re-anchored on 1977 May 19).
+- **21b — Planets against the sky:** done (2026-12-08) ([planets.md](features/planets.md#how-it-was-checked)).
+  From step 21's outside review: no test compared where the rings point with the sky away from
+  the calibration date. Agreed with the proposal (owner, 2026-12-08): each ring's error tested
+  against a prediction (circles less Kepler's ellipses, worked out in the test) within 1°, not
+  against a band per planet, since Mars's error alone swings from 0° to 36°. As planned: JPL's
+  geocentric longitudes in both windows from `scripts/fetch-planets.py`; faithful, and
+  re-anchored on 1977 May 19.
 
 - **22 — The frame:** the Main Plate and what holds the plates: the brackets holding down b1's
   rim, the spacers (F2021-SI Fig. S16). Moves every depth on the back
