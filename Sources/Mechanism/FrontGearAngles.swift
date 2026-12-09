@@ -67,9 +67,15 @@ public enum FrontGearAngles {
     /// The pin of an inferior planet at `moment`: on its disk, at the pin distance d from the pin
     /// gear's axis [F2021-SI Table S9], turning with the gear.
     public static func pin(_ planet: Planet.Name, at moment: Moment, options: ReconstructionOptions = .standard) -> PlanePoint {
-        let gear = FrontGearing.pinGear(planet)!
-        let degrees = (angle(of: gear, at: moment) + pinOnGear(planet, options: options)) * 180 / .pi
-        return center(of: gear, at: moment).moved(Planet.Train.of(planet).pinDistance, clockwiseFromTwelve: degrees)
+        pin(on: FrontGearing.pinGear(planet)!, at: moment, pinOnGear: pinOnGear(planet, options: options),
+            distance: Planet.Train.of(planet).pinDistance)
+    }
+
+    /// A pin `distance` from `gear`'s axis at `moment`, fixed on the gear `pinOnGear` radians
+    /// clockwise from its tooth 0, so it turns with it.
+    static func pin(on gear: String, at moment: Moment, pinOnGear: Double, distance: Double) -> PlanePoint {
+        let degrees = (angle(of: gear, at: moment) + pinOnGear) * 180 / .pi
+        return center(of: gear, at: moment).moved(distance, clockwiseFromTwelve: degrees)
     }
 
     /// The follower's direction at `moment`, degrees clockwise from 12, 0 ..< 360: it pivots on
@@ -98,8 +104,7 @@ public enum FrontGearAngles {
     /// The true Sun's pin at `moment`: on the crank of the 56's arbor, the eccentricity's distance
     /// from the gear's axis (`CircularPlateLayout.trueSunPinDistance`).
     public static func trueSunPin(at moment: Moment) -> PlanePoint {
-        let degrees = (angle(of: "true Sun 56", at: moment) + trueSunPinOnGear) * 180 / .pi
-        return center(of: "true Sun 56", at: moment).moved(CircularPlateLayout.trueSunPinDistance, clockwiseFromTwelve: degrees)
+        pin(on: "true Sun 56", at: moment, pinOnGear: trueSunPinOnGear, distance: CircularPlateLayout.trueSunPinDistance)
     }
 
     /// The true Sun's follower at `moment`, degrees clockwise from 12, 0 ..< 360: it pivots on the
@@ -149,9 +154,8 @@ public enum FrontGearAngles {
     /// A superior planet's pin at `moment`: the pin distance d from its pin gear's axis [F2021-SI
     /// Table S9], turning with the gear.
     public static func superiorPin(_ planet: Planet.Name, at moment: Moment, options: ReconstructionOptions = .standard) -> PlanePoint {
-        let gear = FrontGearing.superiorTrain(planet).pinGear
-        let degrees = (angle(of: gear, at: moment) + superiorPinOnGear(planet, options: options)) * 180 / .pi
-        return center(of: gear, at: moment).moved(Planet.Train.of(planet).pinDistance, clockwiseFromTwelve: degrees)
+        pin(on: FrontGearing.superiorTrain(planet).pinGear, at: moment, pinOnGear: superiorPinOnGear(planet, options: options),
+            distance: Planet.Train.of(planet).pinDistance)
     }
 
     /// The slot gear's angle at `moment`: its slot points at the pin. The output gear has as many
