@@ -161,8 +161,8 @@ public enum BackDialLayout {
     /// `engravingClearance`. Near the plate's middle the two outermost slots meet, and the strip
     /// between them is shared: the cells beside the junction take the half next to their own slot,
     /// each spiral's lines stopping short of the middle, as IAM2016's reconstruction draws it
-    /// (Metonic 233–235 against Saros 168–171, Saros 221–223 against Metonic 189–190) [IAM2016
-    /// Fig. 4.1]. Elsewhere the other slot is far, and the whole scale is the spiral's own.
+    /// [IAM2016 Fig. 4.1]: here the Metonic cells 234–235 and 189–191 and the Saros cells 168–170
+    /// and 221–223 lose part of their strip (`BackInscriptionTests`). Elsewhere the other slot is far, and the whole scale is the spiral's own.
     public static func isInOwnScale(_ p: PlanePoint, of spiral: Spiral) -> Bool {
         let other = spiral == metonic ? saros : metonic
         return spiral.distanceToSlotLine(p) + engravingClearance <= other.distanceToSlotLine(p)

@@ -121,8 +121,15 @@ import Testing
                 #expect(BackDialLayout.isInOwnScale(p, of: saros), "glyph in cell \(glyph.cell)")
             }
         }
-        for cell in [189, 190, 234, 235] {
+        for cell in 1...235 {
             #expect(BackDialLayout.monthLettering(cell: cell).allSatisfy { $0.height >= 0.85 }, "cell \(cell)")
+        }
+        // A cell that loses any room takes its month's shortest form.
+        for cell in 1...235 where BackDialLayout.roomLost(in: metonic, cell: cell) > 0 {
+            let month = MetonicCalendar.month(inCell: cell)
+            let forms = BackDialLayout.monthLines[month.number - 1]
+            let shortest = ([forms.narrow, forms.wide] + [BackDialLayout.shortMonthLines[month.number]].compactMap { $0 }).map(\.count).min()!
+            #expect(BackDialLayout.monthLettering(cell: cell).filter { !$0.text.hasPrefix("L") }.count == shortest, "cell \(cell)")
         }
         #expect(BackDialLayout.monthLettering(cell: 189).map(\.text) == ["ΛΑΝΟΤΡΟ", "ΠΙΟΣ"])
     }

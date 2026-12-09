@@ -63,17 +63,17 @@ extension BackDialLayout {
     // MARK: The Metonic dial
 
     /// The lines in Metonic cell `cell` (1 ... 235), outermost first: the year sign and number in
-    /// the first month of each year, then the month's name (its shortest form in a shared strip). Placed as the glyphs are on the Saros
-    /// dial: centered in the cell's strip, on the line through its middle, tops facing out; each
-    /// line kept between the cell's dividers.
+    /// the first month of each year, then the month's name (its shortest form in a cell that loses
+    /// room to the shared strip). Placed as the glyphs are on the Saros dial: centered in the
+    /// cell's strip, on the line through its middle, tops facing out; each line kept between the
+    /// cell's dividers.
     public static func monthLettering(cell: Int) -> [Lettering] {
         let month = MetonicCalendar.month(inCell: cell)
         let forms = monthLines[month.number - 1]
         let turn = (cell - 1) / 47 + 1
         let year = month.number == 1 && !month.isRepeat ? [yearSign + greekNumeral(month.year)] : []
         // A cell beside the junction keeps only part of its strip: it takes its month's shortest form.
-        let degrees = (Double(cell) - 0.5) * 360 / metonic.cellsPerTurn
-        let isShared = ownScaleOuterRadius(of: metonic, degreesPastStart: degrees) < metonic.scaleOuterRadius(degreesPastStart: degrees)
+        let isShared = roomLost(in: metonic, cell: cell) > 0
         let name = isShared ? ([forms.narrow, forms.wide] + [shortMonthLines[month.number]].compactMap { $0 }).min { $0.count < $1.count }!
             : turn <= 3 ? forms.narrow : forms.wide
         return cellLettering((year + name).map { ($0, false) }, in: metonic, cell: cell,
@@ -90,12 +90,7 @@ extension BackDialLayout {
                               height: Double, spacing: Double) -> [Lettering] {
         let degrees = (Double(cell) - 0.5) * 360 / spiral.cellsPerTurn
         let inner = spiral.scaleInnerRadius(degreesPastStart: degrees)
-        // What the shared strip takes is measured across the cell's middle half, where the letters spread.
-        let quarter = 90 / spiral.cellsPerTurn
-        let lost = [-quarter, 0, quarter].map {
-            spiral.scaleOuterRadius(degreesPastStart: degrees + $0) - ownScaleOuterRadius(of: spiral, degreesPastStart: degrees + $0)
-        }.max()!
-        let outer = spiral.scaleOuterRadius(degreesPastStart: degrees) - lost
+        let outer = spiral.scaleOuterRadius(degreesPastStart: degrees) - roomLost(in: spiral, cell: cell)
         let needed = height + Double(lines.count - 1) * spacing
         // 0.1 mm more at each end when shrinking: round letters stand a little past the capitals.
         let fit = min(1, (outer - inner - 2 * (letterMargin + 0.1)) / needed)  // chosen (step 25a)
@@ -108,6 +103,16 @@ extension BackDialLayout {
                              upDegrees: up, height: height * fit,
                              maxWidth: chord(radius: radius - height * fit / 2, degrees: 360 / spiral.cellsPerTurn) - 2 * letterMargin)
         }
+    }
+
+    /// How much of a cell's depth the strip shared at the junction takes (0 for most cells),
+    /// measured across the cell's middle half, where its letters spread.
+    static func roomLost(in spiral: Spiral, cell: Int) -> Double {
+        let degrees = (Double(cell) - 0.5) * 360 / spiral.cellsPerTurn
+        let quarter = 90 / spiral.cellsPerTurn
+        return [-quarter, 0, quarter].map {
+            spiral.scaleOuterRadius(degreesPastStart: degrees + $0) - ownScaleOuterRadius(of: spiral, degreesPastStart: degrees + $0)
+        }.max()!
     }
 
     /// The width across a wedge of `degrees` at `radius` from its point.

@@ -50,8 +50,8 @@ pointer's axis, even in the half drawn from the other center [ASCE2014 §4]
 scales would claim the strip between them [IAM2016 p.140]. It is split as IAM2016's
 reconstruction draws it [IAM2016 Fig. 4.1]: a point belongs to a spiral's scale only where it is
 nearer that spiral's slot than the other's, by 0.3 mm (`BackDialLayout.isInOwnScale`). So beside
-the junction, Metonic cells 233–235 share their strip with Saros cells 168–170, and Saros cells
-221–223 theirs with Metonic cells 189–190; each spiral's lines, outer edge (`scaleOuterEdge`) and
+the junction, Metonic cells 234–235 share their strip with Saros cells 168–170, and Saros cells
+221–223 theirs with Metonic cells 189–190 (and Metonic cell 191 0.2 mm at one edge); each spiral's lines, outer edge (`scaleOuterEdge`) and
 letters keep to their own half. The last line of each spiral, standing at the junction itself,
 has no half left and is left out. The flat `--layout` drawing draws the same lines.
 
