@@ -848,7 +848,12 @@ proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 2
   - **26a — The Parapegma:** done (2026-12-09) ([parapegma.md](features/parapegma.md)).
   - **26b — The Front Cover Inscription** on the Front Cover, as the Back Cover's (step 25c);
     the whole-face Front Cover (`docs/ideas.md`) is put to the owner again here, once the space the
-    text needs is known.
+    text needs is known. First (owner, 2026-12-09): list NYU's archive in `ASSETS.md`
+    (`reference/NYU Archive/`, fetched by its `fetch_nyu_collection.py`: the 2005 PTMs of every
+    fragment, the 1902–1906 photographs, the 3D models of A, B, C and G-1; no licence shown but
+    the models' CC BY 4.0, so measured from, never copied in), and add a PTM relighting tool to
+    `scripts/` (a working draft: `reference/tools/relight-ptm.swift`). Fragment G's PTMs and model
+    are the Front Cover Inscription's main evidence, for measuring its lines' places.
   - **26c — The display rings' markings:** the Age of the Moon scale on the true Sun's ring, the
     Earth's dome, and the planet rings' synodic marks with index letters into the Front Cover
     Inscription's lines (after 26b; hypothetical, "not provable" [F2021]).
