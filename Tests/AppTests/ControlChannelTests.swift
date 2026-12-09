@@ -263,7 +263,7 @@ import Renderer
         defer { channel.close() }
         func frame() throws -> [UInt8] { try renderer.renderOffscreen(viewer.currentScene(), width: 160, height: 100).bgraBytes }
 
-        #expect(viewer.plates == [.back, .front, .circular, .display, .main, .woodenCase])
+        #expect(viewer.plates == [.back, .front, .circular, .display, .main, .woodenCase, .earthDome])
         let covered = try frame()
         #expect(try await Self.send("plates none", to: path) == "plates none\n")
         #expect(viewer.plates.isEmpty)
@@ -271,8 +271,9 @@ import Renderer
         #expect(gearing != covered)
         #expect(try await Self.send("plates back", to: path) == "plates back\n")
         #expect(viewer.plates == [.back])
-        #expect(try await Self.send("plates front,back,circular,display,main,case", to: path) == "plates back,case,circular,display,front,main\n")
-        #expect(viewer.plates == [.front, .back, .circular, .display, .main, .woodenCase])
+        #expect(try await Self.send("plates front,back,circular,display,main,case,dome", to: path)
+                == "plates back,case,circular,display,dome,front,main\n")
+        #expect(viewer.plates == [.front, .back, .circular, .display, .main, .woodenCase, .earthDome])
         #expect(try frame() == covered)
         // The Back Cover hides the back dials (step 23b).
         #expect(try await Self.send("plates front,back,circular,display,main,case,back-cover", to: path)
@@ -280,6 +281,15 @@ import Renderer
         #expect(try frame() != covered)
         _ = try await Self.send("plates front,back,circular,display,main,case", to: path)
         _ = try await Self.send("view front", to: path)
+        // The Earth's dome on its own (owner, 2026-12-09): from the front it covers the Moon
+        // pointer's hub, and hiding it shows the phase gearing.
+        let withoutDome = try frame()
+        _ = try await Self.send("plates front,back,circular,display,main,case,dome", to: path)
+        #expect(try frame() != withoutDome)
+        _ = try await Self.send("plates dome", to: path)
+        let domeOnly = try frame()
+        _ = try await Self.send("plates none", to: path)
+        #expect(try frame() != domeOnly)
         #expect(try await Self.send("plates display", to: path) == "plates display\n")
         let displayOnly = try frame()
         _ = try await Self.send("plates none", to: path)
