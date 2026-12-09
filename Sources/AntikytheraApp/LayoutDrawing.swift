@@ -40,6 +40,8 @@ enum LayoutDrawing {
         for dial in BackDialLayout.subsidiaryDials {
             body.append(contentsOf: drawing(of: dial))
         }
+        // The dials' other inscriptions (`BackDialInscriptions.swift`), as the plate engraves them.
+        body += BackDialLayout.dialInscriptions().map { glyphLine($0, kind: "inscription") }
 
         for axis in BackLayout.axes {
             let filled: Bool
@@ -91,7 +93,11 @@ enum LayoutDrawing {
             lines.append(##"<polyline class="scale-edge" points="\##(run.map { "\(f(x($0))),\(f(y($0)))" }.joined(separator: " "))" fill="none" stroke="#6b5a3a" stroke-width="0.15"/>"##)
         }
         if spiral == BackDialLayout.saros {
-            lines += EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark).map(glyphLine)
+            lines += EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark).map { glyphLine($0) }
+        } else {
+            for divider in BackDialLayout.skippedDayDividers() {
+                lines.append(line(divider.inner, divider.outer, color: "#6b5a3a", width: 0.15, kind: "skipped-day-divider"))
+            }
         }
         let label = spiral.center.movedSeenFromBack(spiral.halfCircles[0].radius * 0.55, clockwiseFromTwelve: spiral.start + 180)
         lines.append(text("\(spiral.name) (\(spiral.cells) cells)", at: PlanePoint(x: label.x + 8, y: label.y), size: 2.8, color: "#6b5a3a"))
@@ -151,13 +157,14 @@ enum LayoutDrawing {
         ##"<text x="\##(f(x(p)))" y="\##(f(y(p)))" font-family="Helvetica, Arial, sans-serif" font-size="\##(f(size))" fill="\##(color)">\##(escaped(string))</text>"##
     }
 
-    /// One line of a glyph mark, centered on its place and turned so its tops face `upDegrees`
-    /// (SVG turns clockwise on the page, which shows the face from the back). Helvetica's capitals
-    /// are about 0.72 of its size.
-    static func glyphLine(_ lettering: Lettering) -> String {
+    /// One line of letters (a glyph mark's, or another inscription's as `kind`), centered on its
+    /// place and turned so its tops face `upDegrees` (SVG turns clockwise on the page, which shows
+    /// the face from the back); a curved line is drawn straight at its middle. Helvetica's
+    /// capitals are about 0.72 of its size.
+    static func glyphLine(_ lettering: Lettering, kind: String = "glyph") -> String {
         let p = lettering.center
         let bar = lettering.barred ? #" text-decoration="overline""# : ""
-        return ##"<text class="glyph" x="\##(f(x(p)))" y="\##(f(y(p)))" transform="rotate(\##(f(lettering.upDegrees)) \##(f(x(p))) \##(f(y(p))))" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="\##(f(lettering.height / 0.72))" fill="#6b5a3a"\##(bar)>\##(escaped(lettering.text))</text>"##
+        return ##"<text class="\##(kind)" x="\##(f(x(p)))" y="\##(f(y(p)))" transform="rotate(\##(f(lettering.upDegrees)) \##(f(x(p))) \##(f(y(p))))" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="\##(f(lettering.height / 0.72))" fill="#6b5a3a"\##(bar)>\##(escaped(lettering.text))</text>"##
     }
 
     static func escaped(_ string: String) -> String {

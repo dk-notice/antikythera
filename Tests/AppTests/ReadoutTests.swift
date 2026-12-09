@@ -51,6 +51,9 @@ import ModernSky
     @Test func metonicYearOneReadsByName() throws {
         let text = Readout.text(at: try #require(CalendarDate("-204-08-25T12:00")).moment)
         #expect(line("metonic", in: text) == "metonic: year 1, month I Phoinikaios; cell 1 of 235, 0.0010 through")
+        #expect(line("metonic day", in: text) == "metonic day: 2 of Phoinikaios (a 29-day month, day 1 skipped)")
+        let kraneios = Readout.text(at: try #require(CalendarDate("-204-10-08T12:00")).moment)
+        #expect(line("metonic day", in: kraneios)?.hasSuffix(" of Kraneios (a 30-day month)") == true)
         #expect(line("games", in: text)?.hasPrefix("games: year 4, Nemea and Halieia; ") == true)
         #expect(line("callippic", in: text)?.hasPrefix("callippic: period 1 of 4 (19 years each); ") == true)
         #expect(line("exeligmos", in: text)?.hasPrefix("exeligmos: sector 1 of 3, add 0 hours; ") == true)
@@ -70,6 +73,7 @@ import ModernSky
         #expect(line("next saros glyph", in: saros) == "next saros glyph: none until the pointer is reset")
         let both = Readout.text(at: try #require(CalendarDate("-185-09-01")).moment, options: options)
         #expect(line("metonic", in: both) == "metonic: year 19, month XII Apellaios; cell 235 of 235, 1.0000 through; reset needed, stopped at the outer end of the slot")
+        #expect(line("metonic day", in: both) == "metonic day: none until the pointer is reset")
         let before = Readout.text(at: try #require(CalendarDate("-210-01-01")).moment, options: options)
         #expect(line("metonic", in: before)?.hasSuffix("cell 1 of 235, 0.0000 through; reset needed, stopped at the inner end of the slot") == true)
         let automatic = Readout.text(at: try #require(CalendarDate("-185-09-01")).moment)

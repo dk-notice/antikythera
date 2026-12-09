@@ -13,18 +13,24 @@ import Mechanism
         #expect(parser.parse(), "\(parser.parserError.map { "\($0)" } ?? "")")
     }
 
-    /// Every axis is labelled, each spiral has a divider at every cell boundary, and the five
+    /// Every axis is labelled, each spiral has a divider at every cell boundary but its last, and the five
     /// back pointers are drawn in red.
     @Test func drawingShowsEveryAxisCellAndPointer() {
         for axis in BackLayout.axes {
             #expect(svg.contains(">\(axis.name)</text>"), "axis \(axis.name)")
         }
         func count(_ kind: String) -> Int { svg.components(separatedBy: "class=\"\(kind)\"").count - 1 }
-        #expect(count("divider") == (235 + 1) + (223 + 1))
+        // Every cell boundary but each spiral's last, at the junction, where the slot runs on into
+        // the other spiral and the strip beside it is the other's (`BackDialLayout.isInOwnScale`).
+        #expect(count("divider") == 235 + 223)
         #expect(count("pointer") == 5)
         // A line of text for every line of every glyph mark, as the plate engraves them.
         #expect(count("glyph") == EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark).count)
         #expect(svg.contains(#"text-decoration="overline">Α</text>"#))
+        // The skipped-day runs inside the Metonic spiral, and a line for every other inscription.
+        #expect(count("skipped-day-divider") == 47)
+        #expect(count("inscription") == BackDialLayout.dialInscriptions().count)
+        #expect(svg.contains(">ΟΛΥΜΠΙΑ</text>") && svg.contains(">ΙϚ</text>"))
     }
 
     /// A gear is starred and dashed as hypothetical by its evidence class, not by being lost:

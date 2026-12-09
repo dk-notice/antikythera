@@ -15,9 +15,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Uneven zodiac** as a setting (**Planned: step 39**; Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
   2021's even scale. ECT2010 (in hand) gives the measured zodiac marks against the calendar's
   days (its Table 1) and a fit to Hipparchus's solar theory.
-- **Skipped days on the Metonic dial** (**Planned: step 25**)**:** each 29-day month's cell names the day left out, at
-  intervals of 64 or 65 days [F2008]; a reading of the day within the month, and the numbers on
-  the cells.
 - **Eclipse glyph times** (**Planned: step 37**) by the ZigZag Model [F2014; F2014-SI, in hand], tested to about
   2.5 h rms.
 
@@ -79,8 +76,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   2026-12-06; **Planned: step 31**).
 - **Used patina** (**Planned: step 30**)**:** slight darkening in recesses and wear on edges, as a working instrument would
   have; a material setting on the plain bronze.
-- **The Greek inscriptions:** month names, glyph letters, the Parapegma, the covers' texts
-  (**Planned: steps 25–26**). Modern readings of the inscriptions (mostly IAM2016) are used as facts
+- **The Greek inscriptions:** the Back Plate Inscription, the Parapegma, the covers' texts
+  (**Planned: steps 25b–26**; the glyphs, months and the dials' words are drawn). Modern readings of the inscriptions (mostly IAM2016) are used as facts
   with credit, like the numbers; their figures are never copied (owner, 2026-12-06).
 - **A whole-face Front Cover** (owner, 2026-12-08: parked, to look at again with step 26): the
   Front Cover over the whole front, the Parapegma Plates too, as an alternative to the 2021

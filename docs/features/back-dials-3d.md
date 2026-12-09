@@ -6,15 +6,18 @@ Draws the back plate with its dials, and the five back pointers, at any date. Th
 are one continuous slot cut through the plate. Their scales are engraved with a line at every cell boundary:
 236 on the Metonic scale (235 cells) and 224 on the Saros (223 cells). The Games, Exeligmos and Callippic dials have their
 rims and dividers. The 51 eclipse glyphs are engraved in their Saros cells as Greek letters
-([eclipse-glyphs.md](eclipse-glyphs.md)). Each spiral pointer's follower pin rides in the slot,
+([eclipse-glyphs.md](eclipse-glyphs.md)). The other inscriptions of the dials are engraved too,
+in Greek capitals: every Metonic cell's month, with the year number in each year's first month;
+the skipped day of each 29-day month, inside the innermost turn; the Games dial's year numbers
+and festivals; and the Exeligmos dial's hours. Each spiral pointer's follower pin rides in the slot,
 in the turn its reading is in. When a cycle ends, the pin goes back from the outer end of the slot
 to the inner end, by itself or, with the manual reset, when you reset it
 ([pointer-reset.md](pointer-reset.md)). The back plate is shown by default.
 
 ![The back dials thirteen days before Metonic year 1 begins](../../Tests/AppTests/References/back-quarter-year.png)
 
-*205 BC August 12, 13:21 UT, the stored reference picture, seen from the back, the glyphs as
-small dark letters in the Saros cells: thirteen days
+*205 BC August 12, 13:21 UT, the stored reference picture, seen from the back, the months and
+the glyphs as small dark letters in the cells: thirteen days
 before Metonic year 1 begins, so the Metonic pointer's pin is near the end of the outermost turn,
 about to go back to the innermost; the Saros pointer at the upper right of its dial; the
 Callippic dial (upper left) pale, as hypothetical; the case's walls frame the plate.*
@@ -43,10 +46,14 @@ rounded (`BackPlateShape`). The slot is 1.5 mm wide [IAM2016 §1.5 (4)].
 turn, then goes once round outside the last turn [IAM2016 p.140]. That last strip is taken as
 wide as the others. Each cell line runs from the slot's edge across the strip and points at the
 pointer's axis, even in the half drawn from the other center [ASCE2014 §4]
-(`BackDialLayout.cellDividers`). Near the plate's middle, where the two scales overlap
-[IAM2016 p.140], a line stops 0.3 mm short of the other spiral's slot, and so does the last
-turn's outer edge (`scaleOuterEdge`); a line the other slot left no room for would be left out
-(none is today). The flat `--layout` drawing draws the same lines.
+(`BackDialLayout.cellDividers`). Near the plate's middle the two outermost slots meet, and both
+scales would claim the strip between them [IAM2016 p.140]. It is split as IAM2016's
+reconstruction draws it [IAM2016 Fig. 4.1]: a point belongs to a spiral's scale only where it is
+nearer that spiral's slot than the other's, by 0.3 mm (`BackDialLayout.isInOwnScale`). So beside
+the junction, Metonic cells 234–235 share their strip with Saros cells 168–170, and Saros cells
+221–223 theirs with Metonic cells 189–190 (and Metonic cell 191 0.2 mm at one edge); each spiral's lines, outer edge (`scaleOuterEdge`) and
+letters keep to their own half. The last line of each spiral, standing at the junction itself,
+has no half left and is left out. The flat `--layout` drawing draws the same lines.
 
 **Engraving.** The renderer has no textures, so each engraved line is a thin dark strip,
 0.25 mm wide, lying 0.05 mm proud of the plate (`EngravingShape`). The Callippic dial's lines
@@ -63,8 +70,40 @@ the inscriptions beside the dials average 1.6 mm, 2.5 mm apart [F2014 p.2], whic
 6.7 mm strip with three lines). Each letter's outline comes from Helvetica through Core Text,
 its curves cut into pieces at most 0.05 mm long, and is filled and laid on the plate like the
 lines (`LetteringShape`). The original glyphs also give the hour of the eclipse; that waits for
-the ZigZag Model (parked in [ideas.md](../ideas.md)). The flat `--layout` drawing writes the
+the ZigZag Model (step 37). The flat `--layout` drawing writes the
 same lines as SVG text.
+
+**The dials' other inscriptions** (`BackDialInscriptions.swift`, step 25a), what each says from
+the modern readings [IAM2016 §4.4], in capitals without accents:
+
+- *Metonic cells.* Each cell names its month, split over two or three lines as the dial splits
+  it: `ΚΡΑ / ΝΕΙ / ΟΣ` on turns 1 to 3, `ΚΡΑ / ΝΕΙΟΣ` on the wider turns 4 and 5, where the dial
+  has both forms. The first month of each year has the year above it: an L-shaped year sign and
+  the number, `LΑ` to `LΙΘ`. Lines are 1.4 mm tall and 1.8 mm apart (chosen: three lines keep
+  0.3 mm from the slots in the 6 mm strip). A line wider than its cell between the dividers,
+  less 0.3 mm each side, is squeezed along its length to fit (`Lettering.maxWidth`); on the
+  innermost turn most are. Placed and turned as the glyphs are, tops facing out. Beside the
+  junction a cell keeps only its half of the shared strip: it takes its month's shortest form
+  read on the dial (`ΛΑΝΟΤΡΟ / ΠΙΟΣ`, cell 226), and its letters and line spacing shrink together
+  to fit (`cellLettering`, which the glyphs use too).
+- *Skipped days.* Each turn of 47 months has 22 of 29 days: in each, one day number of the
+  count 1 to 30 is skipped, the same on every turn, a skip every 64 or 65 days of the count
+  (`MetonicCalendar.skippedDayByRadius`, IAM2016's Table 4.2; 8 of its 22 numerals survive).
+  The cell lines run on 2.1 mm inside the innermost turn (chosen: "slightly inside" [J2020 §2]),
+  and the skipped day stands in that partial cell on its radius, 1.2 mm tall, a Greek numeral
+  (`Α` = 1, `ΙϚ` = 16, `Λ` = 30).
+- *Games dial.* Inside each quadrant its year, `LΑ` to `LΔ`; outside it, the year's two
+  festivals on two curved lines, the first nearer the rim (`ΙΣΘΜΙΑ`, `ΟΛΥΜΠΙΑ` for year 1). This
+  dial alone has its letters' tops towards the center, so they read anticlockwise, the way its
+  pointer runs [IAM2016 p.174]. 1.2 mm letters, the smallest measured [FJ2012], so the names
+  clear the skipped days.
+- *Exeligmos dial.* `Η` (8 hours) in its second sector, `ΙϚ` (16) in its third; the first is blank.
+- *Ϛ* (stigma, 6) isn't in Helvetica; Core Text takes it from another font, where it stands about
+  30% above the capitals, so a letter from another font is scaled down to the capitals' height
+  (J2020 writes 16 as "ΙC", a letter of capital height).
+
+The Metonic day the pointer shows is in the readout as `metonic day:`
+([back-gearing.md](back-gearing.md)).
 
 **The spiral pointers.** The surviving Metonic pointer is about 52 × 4.3 × 2.3 mm, with the
 follower pin at its end. The whole pointer slid through its hub so the pin could follow the slot
@@ -98,6 +137,8 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 - `Sources/Geometry/BackScalesShape.swift`, `EngravingShape.swift`: the engraved lines
 - `Sources/Mechanism/GlyphMarks.swift`: `Lettering`, `BackDialLayout.glyphMark` (where each
   glyph's letters go); `Sources/Geometry/LetteringShape.swift`: the letters' meshes
+- `Sources/Mechanism/BackDialInscriptions.swift`: the months, years, skipped days and small
+  dials' words, and where each goes; `MetonicCalendar.swift`: the skipped days
 - `Sources/Geometry/PointerShape.swift`: the pointers' meshes
 - `Sources/AntikytheraApp/BackDialPointers.swift`: placing the pointers for a moment, the depths
 - `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift`: the plate's parts and its default
@@ -124,19 +165,41 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
     lines, outside the slot's edge, inside the scale's outer edge, and 0.3 mm clear of both slots.
   - `lettersAreClosedSolidsOfTheRightHeight`: Σ, Η, Θ, Ο, Β, Α and 2 are closed solids with the
     right number of holes; Η is 1.4 mm tall (within 0.03 mm); a bar adds to the mesh.
+- `BackInscriptionTests`:
+  - `everyCellNamesItsMonth`: every cell's lines join to its month's name, with the year line
+    only in each year's first month, never more than three lines.
+  - `theCellsReadOnTheDialSayWhatIsDrawn`: 30 cells read whole on Fragment B, and the six year
+    numbers read, say what is drawn [IAM2016 §4.4 i].
+  - `everyMonthStaysInsideItsCell`: every point of every letter keeps 0.15 mm inside its cell's
+    lines, outside its slot, inside the scale, and 0.3 mm from both slots.
+  - `skippedDaysStandInTheirPartialCells`, `theSmallDialsClearTheSkippedDayStrip`: the numerals
+    between their runs, inside the slot; the Games words and the Games and Callippic rims clear
+    of the strip.
+  - `gamesDialNamesEachYearsFestivals`, `curvedBackLinesReadAnticlockwiseWithTopsIn`,
+    `exeligmosDialReadsItsHours`, `greekNumerals`,
+    `newLettersAreSolidsAndLongLinesAreSqueezed`.
 - `LayoutDrawingTests/drawingShowsEveryAxisCellAndPointer`: a line of SVG text for every line of
-  every glyph mark, and a barred Α.
+  every glyph mark and every other inscription, a barred Α, and the 47 skipped-day runs.
 - Fault planted: each glyph centered on its cell's line instead of the cell's middle;
   `GlyphMarkTests` failed (one-off, step 5c).
 - `BackPlateShapeTests`: the plate's area is the rectangle less the slot and the five dial arbors' holes (within 0.2% of the
   slot's area), and its mesh is closed, with the volume of its area times its thickness.
 - `ReferenceImageTests`: `back-quarter-year` and `front-quarter-year`; `back-quarter-year`
   re-approved with the glyph marks and the Callippic dial's pale lines (owner, 2026-12-06), and
-  again with the frame (step 22), the case (step 23a) and its deeper walls (step 23b) (owner, 2026-12-08).
+  again with the frame (step 22), the case (step 23a) and its deeper walls (step 23b) (owner, 2026-12-08),
+  and with the inscriptions, the split strip at the junction and the smaller Callippic dial
+  (owner, 2026-12-09).
 - `LaunchOptionsTests/allPlatesAreShownUnlessListed`;
   `ControlChannelTests/platesCommandShowsAndHidesThePlates` (all plates shown at first, hidden
   and shown again frame for frame).
 - Fault planted: the follower kept on the innermost turn; `BackScaleTests` failed (one-off, step 5b).
+- Renders of the back at 2400 × 3000 on 205 BC August 25 and 198 BC June 1 looked at: every cell
+  lettered and readable, the Games names curved with their tops in, the numerals inside the
+  innermost turn, Η and ΙϚ in their sectors (one-off, step 25a).
+- `BackInscriptionTests/theSharedStripIsSplitBetweenTheDials`: exactly the cells IAM2016's
+  drawing splits lose part of their strip; no line, glyph or month of one spiral reaches the
+  other's half; the split cells' letters at least 0.85 mm tall. A render of the junction looked
+  at: nothing crosses (one-off, step 25a).
 - Pictures looked at: the start of Metonic year 1 (Metonic, Games and Callippic pointers straight
   down, Saros and Exeligmos nearly parallel); 20 July and 5 September 186 BC, either side of the
   Metonic cycle's end, with the pin in the outermost turn and then the innermost; 22 February
@@ -150,16 +213,22 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   was looked at: the letters read upright at 12 o'clock and are not mirrored (one-off, step 5c).
 - No test covers the cell lines' 0.3 mm clearance from the other slot (the glyph letters' is
   covered by `GlyphMarkTests`), the last turn's outer edge, the small
-  dials' engraving, or that the pointers clear each other and the plate front to back; only
+  dials' dividers, the Exeligmos dial's rim against the Saros slot, or that the pointers clear each other and the plate front to back; only
   that every cell line keeps 0.75 mm from both slots' center lines.
 - How the pointers look moving in the window (only still frames were looked at).
 
 ## Known limits
 
-- No inscriptions beyond the glyphs' letters: month names, year numbers, the glyphs' hours and
-  the Games dial's names wait for Part 2.
-- Near the plate's middle the two scales overlap and their lines cross, as the original's
-  probably did [IAM2016 p.140]; how its maker handled that isn't known.
+- The glyphs' hours wait for step 37; the Back Plate Inscription for step 25b.
+- How the original divided the shared strip at the junction isn't known; IAM2016's drawing,
+  followed here, splits it evenly. Cell 189 then gets two lines of 0.9 mm letters
+  (`ΛΑΝΟΤΡΟ / ΠΙΟΣ`), and cell 235 1.1 mm; the dial itself has Lanotropios on three lines in cell
+  189, so the original gave the Metonic more room there than an even split (the Saros cells
+  beside it are blank).
+- The letters are Helvetica, even in stroke, not the inscriptions' hand; on the innermost turn
+  most lines are squeezed narrower than the plate's letters would be.
+- The evidence view tints every inscription as surviving, though most cells are reconstructed
+  from the calendar's cycle; step 27 classes them.
 - Through the slot you see whatever is behind the plate: gears, or the background.
 
 ## Decisions
@@ -167,8 +236,13 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 - The back plate is shown by default now that it carries the dials (owner, 2026-12-06); the front
   plate too from step 6b ([front-dial.md](front-dial.md)).
 - The two slots cut as one continuous hole, since the layout makes their ends meet (step 5b).
-- The scale outside the slot, the last strip as wide as the others [IAM2016 p.140]; lines
-  stopped 0.3 mm short of the other slot where the scales overlap (step 5b).
+- The scale outside the slot, the last strip as wide as the others [IAM2016 p.140] (step 5b).
+- The strip the two spirals share at their junction split evenly between them, each keeping
+  the half next to its own slot, as IAM2016 Fig. 4.1 draws it, rather than the two scales
+  crossing (owner, 2026-12-09, after checking IAM2016, F2008 and Voulgaris et al. 2021). Not
+  moved apart instead: F2008's 150 mm between the dials' centers and Voulgaris et al.'s 154 mm
+  stretch the measurements IAM2016 adopts. A split Metonic cell takes its month's shortest form
+  read on the dial (step 25a).
 - Spiral pointers long enough to reach across the hub from the outermost turn, so they stick out
   past the hub from inner turns, as a sliding pointer must [ASCE2014 §2.1] (step 5b).
 - Pointers in a darker bronze, engraved lines as dark strips laid on the plate: no shadows or
@@ -178,3 +252,11 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 - Glyphs marked as their Greek letters rather than symbols (owner, 2026-12-06); the second
   alphabet barred as on the plate, not subscripted as in the papers; 1.4 mm letters, under the
   inscriptions' 1.6 mm, so three lines fit the strip (step 5c).
+- The month names split over lines as the dial splits them, never abbreviated; a line too wide
+  for its cell squeezed along its length (step 25a, from the owner's agreed "abbreviate where too
+  narrow": the dial itself splits rather than abbreviates).
+- The Callippic dial (hypothetical) drawn 10.5 mm, not the Games dial's 12.1: at 12.1 its rim
+  came within 1.7 mm of the innermost turn's slot line, where the skipped-day numerals stand
+  (step 25a).
+- The edition's numeral mark (΄) left off the numerals, as the plate's own marking isn't
+  described (step 25a).

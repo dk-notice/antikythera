@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-09 (step 24 done: batch 4's checks, v0.4)
+Updated: 2026-12-09 (step 25a done: the back dials' inscriptions)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -21,14 +21,14 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 4 (v0.4), "Frame and case" (steps 21b–24), done with step 24's batch-end checks (their
-  findings: `docs/plan.md`, "Batch-end checks"); tagged `v0.4` and published as a GitHub release (2026-12-09). What exists: the
-  plan's table of finished steps and the feature pages
-  ([docs/features/README.md](docs/features/README.md)).
-- Open from the checks, in `docs/bugs.md`: how the case comes apart in the exploded view (a
-  choice for the owner), the evidence view's catches, and a test of turning parts against the
-  walls.
-- Next: pick batch 5 (v1.0, "Inscriptions") with the owner (`docs/plan.md`, "Later batches").
+- Batch 5 (v1.0), "Inscriptions" (steps 25a–28), re-read with the owner (2026-12-09; the changes
+  are at the top of the batch in `docs/plan.md`). Step 25a done: the Metonic months, years and
+  skipped days, the Games and Exeligmos dials' words
+  ([back-dials-3d.md](docs/features/back-dials-3d.md)).
+- Next: step 25b, the Back Plate Inscription and the Back Cover Inscription.
+- Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
+  for the owner), the evidence view's catches (folded into step 27), and a test of turning parts
+  against the walls.
 
 ## Decisions that steer future work
 
@@ -109,7 +109,12 @@ Only what a step in any area must respect, one line each, with who decided and w
   committed in `Tests/MechanismTests/Data/` and refetched only with `scripts/fetch-eclipses.py`.
 - The back scales' lines, the followers' places, the pointers' sizes and the glyph marks' places
   are in `BackDialLayout` (`BackScaleTests`, `GlyphMarkTests`); the 3D plate and the `--layout`
-  drawing both draw them from there.
+  drawing both draw them from there. So are the dials' other inscriptions
+  (`BackDialInscriptions.swift`): a new line of letters near a slot, a dial or the skipped-day
+  strip must keep `BackInscriptionTests` passing (inside its cell, 0.3 mm from the slots, the
+  small dials clear of the strip, each spiral's lines and letters in its own half of the strip
+  shared at the junction, `BackDialLayout.isInOwnScale`). The skipped days come only from
+  `MetonicCalendar.skippedDayByRadius` (`MetonicCalendarTests`).
 - Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`):
   shifts in days, the Date pointer and ring by whole holes (`dateHoles`), the planets by their
   places (`Planet.Calibration`), handed over by the App's `Anchoring`

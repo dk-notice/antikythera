@@ -18,7 +18,8 @@ turns.
 Games and Callippic pointers point straight down. The Saros pointer (4 cells past the top) and
 the Exeligmos pointer (just past its zero at 1 o'clock) are nearly parallel, as J2020 §5 says
 they were meant to be. Gray circles are the gears' pitch circles behind the plate; the letters in
-the Saros cells are the eclipse glyphs.*
+the Saros cells are the eclipse glyphs, those in the Metonic cells the months and years, with the
+skipped days inside the innermost turn and the Games and Exeligmos dials' words.*
 
 ![The back face on 22 February 193 BC](layout-back-193bc.svg)
 
@@ -132,7 +133,7 @@ axis, as the pointer turns evenly. The slots are 1.5 mm wide [IAM2016 §1.5 (4)]
 | Dial | Axis | Radius | Zero, direction | Dividers |
 |---|---|---|---|---|
 | Games | o | 12.1 mm, measured [F2008 Fig. 2] | straight down, anticlockwise [J2020 §2, §5] | 7.5° anticlockwise from 6, 3, 12 and 9 o'clock ([J2020 §2]: 7–8°) |
-| Callippic (hypothetical) | callippic | 12.1 mm, chosen as the Games dial | straight down, clockwise [J2020 §2, §5] | 12, 3, 6, 9 o'clock: chosen, unknown [J2020 §2] |
+| Callippic (hypothetical) | callippic | 10.5 mm, chosen: smaller than the Games dial, clear of the skipped-day numerals (step 25a) | straight down, clockwise [J2020 §2, §5] | 12, 3, 6, 9 o'clock: chosen, unknown [J2020 §2] |
 | Exeligmos | i | 12.9 mm, measured [F2008 Fig. 2] | 1 o'clock, clockwise [J2020 §2] | 1, 5, 9 o'clock [J2020 §2] |
 
 **The Games year at its dividers.** The tilt is a 48th of a turn (7.5°, about a month of the
@@ -247,7 +248,8 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - `MetonicCalendarTests/gamesYearChangesAtTheTiltedDividers`: the Games year changes 30 to 31 days
   after a quarter turn, not at it (checked at two of the four: year 4 to 1, and 2 to 3).
 - `LayoutDrawingTests`: the drawing is well-formed SVG with every axis, a divider at every cell
-  boundary of both spirals, and the five pointers. `LaunchOptionsTests` covers `--layout` and `--face`.
+  boundary of both spirals, the five pointers, a line of text for every glyph line and every other
+  inscription, and the 47 skipped-day runs. `LaunchOptionsTests` covers `--layout` and `--face`.
 - `FrontLayoutTests`: the rings in the published order, each starting where the last ends, the
   outer edge 81 mm; the planets' and the true Sun's rings marked hypothetical; the zodiac and calendar in CE2019's proportions, the holes under the calendar
   ring within IAM2016's 74.0 ± 3 mm; Chelai and Skorpios at the lower left; the Date pointer at
@@ -303,11 +305,12 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 
 ## Known limits
 
-- The drawing shows pitch circles, not teeth, and the slot as a band with its cell dividers and
-  glyph letters, without the scale's other inscriptions.
-- Near the joint where the two spirals meet, the outermost turns' scales overlap the other
-  spiral's, so their lines cross; each stops 0.3 mm short of the other slot (step 5b,
-  [back-dials-3d.md](back-dials-3d.md)).
+- The drawing shows pitch circles, not teeth, and the slot as a band with its cell dividers; the
+  glyphs and the other inscriptions are SVG text, a curved line (the Games dial's festivals)
+  written straight at its middle.
+- Near the joint where the two spirals meet, the strip between their outermost slots is shared:
+  each spiral's lines stop 0.15 mm short of its middle, and the last line of each spiral, at
+  the joint itself, is left out (step 25a, [back-dials-3d.md](back-dials-3d.md)).
 - k1 and k2 aren't in the back face's drawing: they turn with the e3/e4 table (`LunarTable`). A
   train's drawing shows them where the table has carried them.
 - With the Strap 11° off the spokes and as wide as the D-plate, one short pillar of each pair
