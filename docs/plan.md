@@ -65,6 +65,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 25c | The Back Cover Inscription ([back-cover-inscription.md](features/back-cover-inscription.md)): IAM2016's surviving letters of Parts I and II on the cover's inside face, read from the front, at the measured 2.2 mm and 3.5/3.7 mm; 2 mm from the cover's edge, Part II's Fragment A lines centered on the Exeligmos dial and Part I straight on above (owner, 2026-12-09) |
 | 26a | The Parapegma ([parapegma.md](features/parapegma.md)): IAM2016's surviving letters in its four columns on the two Parapegma Plates, at the measured 3.0 mm pitch and 5.1/5.6 mm spacing from the edition's margins, over-long lines narrowed to fit their half plate; the 13 index letters surviving on Fragment C's zodiac in their degrees between the strokes; plan split into 26a–c (owner, 2026-12-09) |
 | 26b | The Front Cover Inscription ([front-cover-inscription.md](features/front-cover-inscription.md)): IAM2016's 43 surviving lines on the 2021 cover's outside face, 49 lines at 2.6 mm centered, each line's first letter where the plate's broken edge was measured on IAM2016 Fig. 6.1, the numerals' bars lowered between the close lines; NYU's archive listed and a PTM relighter in `scripts/`; the whole-face cover not wanted (owner, 2026-12-09) |
+| 26c | The display rings' markings ([ring-markings.md](features/ring-markings.md)): the Age of the Moon scale on the true Sun's ring, divided by the mechanism's month; each planet ring's stations and greatest elongations marked where the model puts them, with F2021 Fig. 8's index letters Α to Ω into the Front Cover Inscription's lines; the Earth's dome over the Moon pointer's hub, 12 mm in radius as measured on Fig. 7; index letters on the rings only (owner, 2026-12-09) |
 
 ## Batch-end checks
 
@@ -852,9 +853,10 @@ into 27a (the inscriptions placed from the fragments) and 27b (owner, 2026-12-09
     NYU's archive listed in `ASSETS.md` and `scripts/relight-ptm.swift` added first (owner,
     2026-12-09). Found while building: the PTMs show Fragment G's lines too faintly to tell them
     apart, so the lines were measured on IAM2016 Fig. 6.1; the whole-face cover is not wanted.
-  - **26c — The display rings' markings:** the Age of the Moon scale on the true Sun's ring, the
-    Earth's dome, and the planet rings' synodic marks with index letters into the Front Cover
-    Inscription's lines (after 26b; hypothetical, "not provable" [F2021]).
+  - **26c — The display rings' markings:** done (2026-12-09) ([ring-markings.md](features/ring-markings.md)).
+    The index letters on the rings only, not at the cover's lost line starts (owner, 2026-12-09).
+    Found while building: F2021 Fig. 8 prints the whole letter scheme; the dome is lower than
+    Fig. 7's to fit under the Front Cover.
 - **27 — The inscriptions checked against the fragments, then lettering and evidence,** in two
   sub-steps (owner, 2026-12-09):
   - **27a — The inscriptions placed from the fragments:** each drawn inscription's line places

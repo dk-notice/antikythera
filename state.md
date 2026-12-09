@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-09 (step 26b done: the Front Cover Inscription)
+Updated: 2026-12-09 (step 26c done: the display rings' markings)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -33,11 +33,11 @@ Keeping it short without losing anything:
   Inscription on the cover's outside face
   ([front-cover-inscription.md](docs/features/front-cover-inscription.md)); NYU's archive of the
   fragments' PTMs, photographs and models is listed in `ASSETS.md` for measuring, with
-  `scripts/relight-ptm.swift`.
-- Next: step 26c, the display rings' markings (their index letters point into the Front Cover
-  Inscription's lines). Step 27 split into 27a, the inscriptions' line places measured on the
-  fragments (NYU's archive, IAM2016's CT composites), and 27b, lettering and evidence (owner,
-  2026-12-09).
+  `scripts/relight-ptm.swift`. Step 26c done: the Age of the Moon scale, the planet rings'
+  synodic marks with F2021 Fig. 8's index letters (on the rings only, owner, 2026-12-09) and the
+  Earth's dome ([ring-markings.md](docs/features/ring-markings.md)).
+- Next: step 27a, the inscriptions' line places measured on the fragments (NYU's archive,
+  IAM2016's CT composites), then 27b, lettering and evidence (owner, 2026-12-09).
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
   for the owner), the evidence view's catches (folded into step 27b), and a test of turning parts
   against the walls.
@@ -150,6 +150,15 @@ Only what a step in any area must respect, one line each, with who decided and w
   letters clear of each other, each bar over its own line) and the letters, 0.05 mm proud of the
   outside face, `CoverClearanceTests`. Its text is IAM2016's; the whole-face cover is not wanted
   (owner, 2026-12-09).
+- The planet rings' synodic marks stand where turning the model finds each event, worked out in
+  closed form from each train's geometry plus the ring's calibration turn (`SynodicScale.degrees`);
+  a change to a train, a pin geometry or the calibration must keep `SynodicScaleTests` passing (the
+  model run through three cycles lands on every mark), and a change to the rings, stones or letter
+  sizes `RingMarkingsTests`. The Age of the Moon scale's day is `LunarRing.monthDays`'s share of the
+  turn (`AgeOfTheMoonScaleTests`, two-sided).
+- The Earth's dome rides on the Moon pointer's hub, 4.3 mm high, the room under the Front Cover:
+  a taller front stack must keep `CoverClearanceTests` and
+  `FrontDialStackTests/earthDomeClearsThePhaseGearingItCovers` passing (step 26c).
 - Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`):
   shifts in days, the Date pointer and ring by whole holes (`dateHoles`), the planets by their
   places (`Planet.Calibration`), handed over by the App's `Anchoring`

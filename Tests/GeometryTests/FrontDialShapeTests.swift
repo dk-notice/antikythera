@@ -31,6 +31,18 @@ import simd
         #expect(zip(stone.positions, stone.normals).allSatisfy { p, n in p.z == 0 || simd_dot(SIMD3(p.x, p.y, p.z * Float(d * d / 4 / (h * h))), n) > 0 })
     }
 
+    /// The Earth's dome: a closed shell and post (touching pieces), its rim as wide as asked at
+    /// z = 0, its crown as high, its post standing from its base.
+    @Test func earthDomeIsClosedAndItsSize() {
+        let a = 12.0, h = 4.3
+        let dome = SphereShape.dome(radius: a, height: h, shell: 0.4, postRadius: 1.5, postBase: -0.6)
+        #expect(dome.edgeProblems(touchingShells: true).isEmpty)
+        #expect(abs(Double(dome.positions.map(\.z).max()!) - h) < 1e-5)
+        #expect(abs(Double(dome.positions.map(\.z).min()!) + 0.6) < 1e-5)
+        let reach = dome.positions.map { Double(simd_length(SIMD2($0.x, $0.y))) }.max()!
+        #expect(abs(reach - a) < 1e-4)
+    }
+
     /// The Dragon Hand: its bar and hub closed (each edge shared by two faces), reaching to its
     /// length both ways, the Head's tip and the Tail's prongs.
     @Test func dragonHandIsClosedAndReachesBothWays() {

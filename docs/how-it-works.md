@@ -30,6 +30,11 @@ papers behind them), see [research.md](research.md).
   the epoch check ([features/back-gearing.md](features/back-gearing.md)).
 - **Synodic month:** new moon to new moon, about 29.53 days. The back spirals count these in
   cells, each month starting at first crescent.
+- **Age of the Moon:** the days since new moon; in the 2021 model a scale on the true Sun's ring,
+  read by the Moon pointer ([features/ring-markings.md](features/ring-markings.md)).
+- **Synodic event:** a moment in a planet's cycle against the Sun: a conjunction, a station (where
+  it seems to stop and turn back), a greatest elongation (farthest from the Sun) or an opposition;
+  marked on the planets' rings with index letters into the Front Cover Inscription.
 - **Metonic:** the 19-year cycle of 235 months; the upper back spiral (5 turns, 235 cells) shows
   its calendar, a version of the Corinthian one: twelve months a year, Phoinikaios to Apellaios.
 - **Intercalary year:** a year of 13 months, here with month IV (Machaneus) repeated, which keeps

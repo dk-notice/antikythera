@@ -18,17 +18,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Eclipse glyph times** (**Planned: step 38**) by the ZigZag Model [F2014; F2014-SI, in hand], tested to about
   2.5 h rms.
 
-- **The rest of the 2021 Sun ring and center:** the Age of the Moon scale in days on the true
-  Sun's ring, read by the Moon pointer (**Planned: step 26c,** owner,
-  2026-12-07), and the Earth's dome at the center [F2021 Fig. 7] (**Planned: step 26c,** owner,
-  2026-12-09). Left out of step 6b, which drew
-  the ring, pointer and sphere only; step 7b drew the eclipse-limit triangles.
-- **The planet rings' synodic scale marks and index letters** [F2021 Fig. 7]: a mark on each
-  planet's ring where the Sun pointer stands at each synodic event (greatest elongations,
-  stations, conjunctions, oppositions), with an index letter beside it pointing to the event's
-  line of the Front Cover Inscription. The 2021 authors call the indexing "not provable" [F2021].
-  **Planned: step 26c,** with the Age of the Moon scale, after the Front Cover Inscription they
-  index (step 26b) (owner, 2026-12-07).
 - **True-sky overlay** (**Planned: step 37**)**:** ghost markers on the front rings showing where the Sun, Moon and planets
   really were on the chosen date, and optionally the real eclipses beside the Saros glyphs, so the
   machine's errors are visible as it runs. Positions from published modern series (VSOP87 for the

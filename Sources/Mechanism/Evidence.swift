@@ -161,6 +161,8 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case lunarDayPointer
         /// The Dragon Hand: "a hypothetical addition" [F2021 p.6].
         case dragonHand
+        /// The Earth's dome at the display's center: drawn in [F2021 Fig. 7], with no evidence.
+        case earthDome
     }
 
     public static func part(_ part: Part) -> Evidence {
@@ -173,7 +175,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
              .datePointer, .moonPointer:
             .reconstructed
         case .callippicScale, .callippicPointer, .lunarTableFixing, .crankKnob, .frontGearing, .planetRing, .trueSun,
-             .lunarDayPointer, .dragonHand:
+             .lunarDayPointer, .dragonHand, .earthDome:
             .hypothetical
         }
     }

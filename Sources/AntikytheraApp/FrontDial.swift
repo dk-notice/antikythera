@@ -7,8 +7,10 @@ import simd
 /// Plate round the dial with the zodiac engraved on it and the sink's drilled floor, and the
 /// calendar ring turned in its sink with its peg in a hole (`plateItems`); with the ring display
 /// (`Plate.display`), the 2021 display's discs and everything resting on them: the planets'
-/// stones, the eclipse-limit triangles, the Date pointer and the Sun's pointer on their posts, the
-/// golden sphere (`displayItems`); and always, the parts on the central arbor and tubes: the Moon
+/// stones and synodic marks, the eclipse-limit triangles and the Age of the Moon scale, the Date
+/// pointer and the Sun's pointer on their posts, the golden sphere, and the Earth's dome, which
+/// rides on the Moon pointer's hub but goes with the display so hiding it shows the phase gearing
+/// (`displayItems`, step 26c); and always, the parts on the central arbor and tubes: the Moon
 /// pointer and phase sphere, the lunar-day pointer, the Dragon Hand, b0 and q1 (`items`). Where
 /// each turns to comes from Mechanism (`FrontDials`); this only draws them.
 ///
@@ -123,8 +125,11 @@ struct FrontDial {
     }
     /// The eclipse-limit triangles, engraved on the true Sun's ring's face, standing 0.05 mm proud
     /// as the plates' engraving does.
-    static var limitsMiddle: Double {
-        discMiddle("sun") + discThickness / 2 + BackDialPointers.engravingDepth / 2 - 0.01  // chosen (step 7b)
+    static var limitsMiddle: Double { engravingMiddle(onDisc: "sun") }
+    /// The middle of an engraving on the face of the display disc `name`, standing 0.05 mm proud
+    /// as the plates' engraving does (chosen, step 7b).
+    static func engravingMiddle(onDisc name: String) -> Double {
+        discMiddle(name) + discThickness / 2 + BackDialPointers.engravingDepth / 2 - 0.01  // chosen (step 7b)
     }
 
     private struct Part {
@@ -149,6 +154,11 @@ struct FrontDial {
     private let dateDisc: Part, sunDisc: Part
     private let planetDiscs: [Planet.Name: Part]
     private let eclipseLimits: Part
+    /// The Age of the Moon scale on the Sun's ring (step 26c).
+    private let ageOfTheMoon: Part
+    /// Each planet ring's synodic marks and index letters, each in its mark's frame, turned to
+    /// where the mark stands on its ring (`SynodicScale.degrees`, which the calibration sets).
+    private let synodicMarks: [(mark: SynodicScale.Mark, part: Part)]
     /// Each planet's stone on its ring and, for the superior planets, the small opposition stone.
     private let stones: [Planet.Name: Part]
     private let oppositionStone: MeshHandle
@@ -171,6 +181,8 @@ struct FrontDial {
     /// b0's faces and q1's back, for their labels (step 20b).
     let gearFaces: [GearLabels.Face]
     private let halfSphere: MeshHandle
+    /// The Earth's dome, on its post on the Moon pointer's hub (step 26c).
+    private let earthDome: MeshHandle
 
     init(renderer: FrameRenderer) throws {
         let t = FrontLayout.plateThickness, sink = FrontDialLayout.ringThickness
@@ -235,6 +247,13 @@ struct FrontDial {
         })
         eclipseLimits = Part(mesh: try renderer.upload(FrontScalesShape.eclipseLimits(depth: BackDialPointers.engravingDepth)),
                              z: Self.limitsMiddle, material: .engraving, name: "eclipse limits")
+        ageOfTheMoon = Part(mesh: try renderer.upload(FrontScalesShape.ageOfTheMoon(width: engraving, depth: depth)),
+                            z: Self.limitsMiddle, material: .engraving, name: "Age of the Moon scale")
+        synodicMarks = try SynodicScale.marks.map { mark in
+            (mark, Part(mesh: try renderer.upload(FrontScalesShape.synodicMark(mark, width: engraving, depth: depth)),
+                        z: Self.engravingMiddle(onDisc: mark.planet.rawValue), material: .engraving,
+                        name: Connections.planetPart(mark.planet, "synodic scale")))
+        }
         let stone = try renderer.upload(SphereShape.cabochon(diameter: FrontDialLayout.stoneDiameter, height: FrontDialLayout.stoneHeight))
         stones = Dictionary(uniqueKeysWithValues: Planet.Name.allCases.map { planet in
             (planet, Part(mesh: stone, z: Self.discMiddle(planet.rawValue) + Self.discThickness / 2, material: Self.stoneMaterial(planet),
@@ -258,6 +277,10 @@ struct FrontDial {
         arbor = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: Self.moonArborRadius, length: arborTo - arborFrom)),
                      z: (arborFrom + arborTo) / 2, material: .bronze, name: "central arbor")
         halfSphere = try renderer.upload(SphereShape.hemisphere(radius: FrontDialLayout.moonSphereDiameter / 2))
+        earthDome = try renderer.upload(SphereShape.dome(radius: FrontDialLayout.earthDomeRadius, height: FrontDialLayout.earthDomeHeight,
+                                                         shell: FrontDialLayout.earthDomeShell,
+                                                         postRadius: FrontDialLayout.earthDomePostRadius,
+                                                         postBase: -FrontDialLayout.earthDomeRimLift))
         unitTube = try Dictionary(uniqueKeysWithValues: [FrontGearLayout.Tube.meanSun, .nodes].map {
             ($0, try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.tubeRadius($0), length: 1)))
         })
@@ -311,9 +334,14 @@ struct FrontDial {
         if dials.dragonHand != nil {
             items.append(draw(eclipseLimits, Self.turned(dials: dials.sunPointer, z: eclipseLimits.z)))
         }
+        items.append(draw(ageOfTheMoon, Self.turned(dials: dials.sunPointer, z: ageOfTheMoon.z)))
         for planet in Planet.Name.allCases {
             let disc = planetDiscs[planet]!
             items.append(draw(disc, Self.turned(dials: dials.planets[planet]!, z: disc.z)))
+        }
+        for (mark, part) in synodicMarks {
+            let at = dials.planets[mark.planet]! + SynodicScale.degrees(mark, options: options)
+            items.append(draw(part, Self.turned(dials: at, z: part.z)))
         }
         // The Date pointer's riser stands 0.5 mm outward of the pointer's inner end (chosen: not published).
         items += [
@@ -333,6 +361,12 @@ struct FrontDial {
                                   name: Connections.planetPart(planet, "opposition stone")))
             }
         }
+        // The Earth's dome rides on the Moon pointer, lifted with it, but is drawn with the
+        // display, so hiding the display shows the phase gearing it covers.
+        let lift = Self.lifts(lunarDay: dials.lunarDayPointer != nil, dragonHand: dials.dragonHand != nil).moon
+        let domeRim = Self.phaseAxleMiddle + lift + FrontDialLayout.earthDomeRimLift
+        items.append(ScenePart(DrawItem(mesh: earthDome, transform: Self.turned(dials: dials.moonPointer, z: domeRim),
+                                        material: .paleBronze), "Earth's dome"))
         return items
     }
 

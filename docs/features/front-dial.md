@@ -20,6 +20,8 @@ Draws the front dial as the 2021 model has it, moving with the date:
     on an axle along the pointer to show the phase;
   - the five planets' rings with their stones, and the optional Dragon Hand with the eclipse-limit
     triangles on the Sun's ring ([planets.md](planets.md));
+  - the Age of the Moon scale on the Sun's ring, the planets' synodic marks and index letters,
+    and the Earth's dome over the Moon pointer's hub ([ring-markings.md](ring-markings.md));
   - each ring a disc fixed to its own output tube, the smaller ones in front, and each part that
     rests on a ring held by it: our interpretation of F2021's description, not a switch (step 8e).
 
@@ -29,8 +31,8 @@ Draws the front dial as the 2021 model has it, moving with the date:
 sphere's silver half to the front, opposite the golden sphere at 47° (Tauros 17°). The Date pointer's
 tip, just past the Sun's, is on Pharmouthi 2. The planets' stones: Mercury's turquoise beyond
 the golden sphere, Venus, Mars, Jupiter and Saturn bunched past the Sun; their small opposition
-stones on the far side. The pale disc filling the middle is Mercury's, the frontmost ring; the
-narrow bronze Date ring is outermost.*
+stones on the far side. The pale disc filling the middle is Mercury's, the frontmost ring, with the Earth's
+dome at its center; the narrow bronze Date ring is outermost.*
 
 ## How to use it
 
@@ -174,6 +176,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   The three front cases re-approved with the discs and the Sun's post (owner, 2026-12-07).
   `front-quarter-year` and `front-dragon-hand` re-approved with the phase sphere on its axle,
   where only the Moon pointer changed (owner, 2026-12-08).
+  The three front cases re-approved with the Earth's dome and the rings' markings (owner,
+  2026-12-09).
   `ControlChannelTests/platesCommandShowsAndHidesThePlates` (the plates, display and case shown at
   first, the covers hidden; from the front, hiding the display changes the frame) and `LaunchOptionsTests`
   (`--render` takes `--leap-step` and `--moon-phase`; the plates, display and case by default).
@@ -202,8 +206,6 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 
 ## Known limits
 
-- **Planned:** the Age of the Moon scale on the Sun's ring, the Earth's dome at the center and the
-  planets' synodic marks [F2021] (step 26c).
 - **Sizes chosen:** the discs' thickness and depths, the posts and the spheres' places are chosen;
   each ring a disc on its tube is our interpretation.
 - **The lunar-day pointer** (354 ring) rides on the tube passing up through it, but nothing drawn turns it:
