@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-08 (step 21, batch-end checks and v0.3, done)
+Updated: 2026-12-08 (step 21b, planets against the sky, done)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -26,9 +26,9 @@ Keeping it short without losing anything:
   read against the code (30 points corrected), and the `/tmp` socket bug fixed; tagged `v0.3`
   and published as a GitHub release. What exists: the plan's table of finished steps and the
   feature pages ([docs/features/README.md](docs/features/README.md)).
-- Next: step 21b, the planets against the sky (owner, 2026-12-08: its own step after v0.3,
-  before the frame), then batch 4, whose outline is re-read with the owner first
-  (`docs/plan.md`, Part 2).
+- Step 21b done: each planet ring tested against JPL's geocentric sky in both windows
+  (`PlanetRingSkyTests`); nothing in the app changed.
+- Next: batch 4, whose outline is re-read with the owner first (`docs/plan.md`, Part 2).
 
 ## Decisions that steer future work
 
@@ -210,7 +210,9 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Each planet's synodic angle comes only from its train's teeth in `Planet.Train` and b1's turns,
   its ring's direction from that and the mean Sun; calibration only at the epoch, to the JPL values
   in `Planet.Calibration` (`PlanetTests`). A change to a train or to the mean Sun must keep
-  `PlanetSkyTests` passing (two-sided drift and equation of center); JPL's planets are refetched
+  `PlanetSkyTests` passing (two-sided drift and equation of center), and a change to how a ring
+  points or is set must keep `PlanetRingSkyTests` passing (each ring's error within 1° of what
+  circles leave out of Kepler's ellipses, faithful and re-anchored); JPL's planets are refetched
   only with `scripts/fetch-planets.py`. The Dragon Hand's start comes from the Eclipse Year Model
   (`DragonHandTests`).
 - A movie's frames come only from `Movie.moment(ofFrame:)` and `camera(ofFrame:)` (exact from the
