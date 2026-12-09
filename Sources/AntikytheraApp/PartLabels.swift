@@ -28,7 +28,9 @@ final class PartLabels {
         ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio)),
         ReconstructionOptions(dragonHand: false),
     ]
-    /// Two moments, so parts turning against a plate are seen in two places.
+    /// Two moments, so parts turning against a plate are seen in two places: the epoch and a date
+    /// a century on, when every train has turned to somewhere else (the label tests use these and
+    /// `optionSets` too).
     static let moments = [Epoch.moment, CalendarDate(year: -100, month: 3, day: 1)!.moment]
 
     /// A part's face as fitted: which mesh, which face, and the label's text and letters.
@@ -65,8 +67,11 @@ final class PartLabels {
         fitted = Self.fit(renderer: renderer, scene: scene)
         var meshes: [MeshHandle: MeshHandle] = [:]
         for (mesh, labels) in Dictionary(grouping: fitted, by: \.mesh) {
-            let face = renderer.bounds(of: mesh).max.z
-            if let handle = try? renderer.upload(GearLabelShape.mesh(labels.map { ($0.seenFromBack, $0.label) }, face: Double(face))) {
+            // Each face's labels at that face's own depth, so a mesh not centered on z = 0 still
+            // carries them on its faces.
+            let bounds = renderer.bounds(of: mesh)
+            let inlay = GearLabelShape.mesh(labels.map { ($0.seenFromBack, $0.label) }, front: Double(bounds.max.z), back: Double(bounds.min.z))
+            if let handle = try? renderer.upload(inlay) {
                 meshes[mesh] = handle
             }
         }
@@ -148,15 +153,14 @@ final class PartLabels {
                             touching += PartLabelShape.triangles(of: moved)
                         }
                     }
-                    // Where it can be seen if it fits there; else anywhere clear of what touches.
                     let face = PartLabelShape.face(of: mesh(handle), back: back)
-                    // Where it can be seen, only with its whole text: a shortened label isn't
-                    // worth moving out of sight to keep.
                     let texts = PartLabel.texts(for: entry.name)
                     let heights = entry.isPlate ? PartLabelShape.plateHeights : PartLabelShape.bracketHeights
                     // A round plate's rim and bore, from its face.
                     let radii = face.flatMap { [$0.0, $0.1, $0.2] }.map { ($0 * $0).sum().squareRoot() }
                     let rim = radii.max() ?? 0, bore = radii.min() ?? 0
+                    // Where it can be seen, with its whole text only (a shortened label isn't
+                    // worth moving out of sight to keep); else anywhere clear of what touches.
                     let tries = [(touching + hiding, touchingBoxes + hidingBoxes, [texts[0]]), (touching, touchingBoxes, texts)]
                     // A round plate round its rim first; a straight label where the rim has no room
                     // (the Sub-Plate's front, crossed by its bar).

@@ -68,6 +68,12 @@ public enum GearLabelShape {
                     let placed = loops.map { $0.map { LetteringShape.place($0, on: line) } }
                     let points = placed.flatMap { along(Array($0.map { SIMD2($0.x, $0.y) })) }
                     guard points.allSatisfy({ fits($0, within: radius, holes: holes, clearOf: center) }) else { continue }
+                    // A hole small enough to lie inside a letter's stroke has no letter point in
+                    // it: so no hole's corner may be inside a letter either (a round plate's
+                    // keep-out boxes, step 20c).
+                    let letters = placed.map { $0.map { SIMD2($0.x, $0.y) } }
+                    guard !holes.contains(where: { hole in hole.contains { p in letters.contains { LetteringShape.contains($0, p) } } })
+                    else { continue }
                     let inGear = placed.map { $0.map { p in asRead(SIMD2(p.x, p.y)) }.map { PlanePoint(x: $0.x, y: $0.y) } }
                     return Label(text: text, height: height, outlines: LetteringShape.outlines(from: inGear))
                 }
@@ -79,10 +85,15 @@ public enum GearLabelShape {
     /// The labels' inlays on a gear's faces at ±`face` (its half thickness): the front face's
     /// label on +z, the back's on −z, each a slab of its letters mostly sunk into the gear.
     public static func mesh(_ labels: [(seenFromBack: Bool, label: Label)], face: Double) -> Mesh {
+        mesh(labels, front: face, back: -face)
+    }
+
+    /// The same for a part whose faces are at `front` and `back` (step 20c): each label at its
+    /// own face's depth.
+    public static func mesh(_ labels: [(seenFromBack: Bool, label: Label)], front: Double, back: Double) -> Mesh {
         var mesh = Mesh()
         for (seenFromBack, label) in labels {
-            let middle = face + proud - thickness / 2
-            let z = Float(seenFromBack ? -middle : middle)
+            let z = Float(seenFromBack ? back - proud + thickness / 2 : front + proud - thickness / 2)
             for outline in label.outlines {
                 var letter = Extrusion.mesh(of: outline, thickness: thickness)
                 letter.positions = letter.positions.map { $0 + SIMD3(0, 0, z) }

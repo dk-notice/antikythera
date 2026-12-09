@@ -24,6 +24,8 @@ public enum PartLabelShape {
     /// The finest and coarsest cells: fine enough on a bracket a few millimeters wide, coarse
     /// enough that the largest face, the Back Plate's, is about 1.5 million cells.
     static let finestCell = 0.05, coarsestCell = 0.2  // millimeters; chosen (step 20c)
+    /// About how many cells across a face's grid has, between the finest and coarsest cells.
+    static let cellsAcross = 500.0  // chosen (step 20c)
     /// How far apart the places tried for a label's middle are, at most: closer gains nothing seen.
     static let candidateSpacing = 0.2  // millimeters; chosen (step 20c)
 
@@ -93,7 +95,7 @@ public enum PartLabelShape {
             guard let first = corners.first else { return nil }
             let low = corners.reduce(first, simd_min), high = corners.reduce(first, simd_max)
             let size = high - low
-            cell = min(PartLabelShape.coarsestCell, max(PartLabelShape.finestCell, (size.x * size.y).squareRoot() / 500))
+            cell = min(PartLabelShape.coarsestCell, max(PartLabelShape.finestCell, (size.x * size.y).squareRoot() / PartLabelShape.cellsAcross))
             origin = low
             columns = Int((size.x / cell).rounded(.up)) + 1
             rows = Int((size.y / cell).rounded(.up)) + 1
