@@ -176,6 +176,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   The three front cases re-approved with the discs and the Sun's post (owner, 2026-12-07).
   `front-quarter-year` and `front-dragon-hand` re-approved with the phase sphere on its axle,
   where only the Moon pointer changed (owner, 2026-12-08).
+  The three front cases re-approved with the Earth's dome and the rings' markings (owner,
+  2026-12-09).
   `ControlChannelTests/platesCommandShowsAndHidesThePlates` (the plates, display and case shown at
   first, the covers hidden; from the front, hiding the display changes the frame) and `LaunchOptionsTests`
   (`--render` takes `--leap-step` and `--moon-phase`; the plates, display and case by default).
