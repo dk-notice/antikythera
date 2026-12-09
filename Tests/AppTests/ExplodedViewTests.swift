@@ -129,7 +129,7 @@ import simd
                                     uniquingKeysWith: { first, _ in first })
             for part in parts {
                 guard case .crosswise = ExplodedView.shape(of: part.item, named: part.name, bounds: renderer.bounds(of: part.item.mesh)) else { continue }
-                let anchor = ExplodedView.crosswiseAnchors[part.name]
+                let anchor = ExplodedView.anchors[part.name]
                 #expect(anchor != nil, "\(part.name) has no anchor")
                 if let anchor, case .layer = shapes[anchor] {} else { #expect(Bool(false), "\(part.name)'s anchor \(anchor ?? "") isn't a layer part") }
             }
@@ -141,6 +141,26 @@ import simd
         }
         for (name, anchor) in [("a1", "b1"), ("crank knob", "b1"), ("Moon phase sphere", "Moon pointer"), ("q1", "Moon pointer")] {
             #expect(abs(lift(name, from: anchor, in: apart) - lift(name, from: anchor, in: moon)) < 1e-3, "\(name)")
+        }
+    }
+
+    /// The case stays where it is when the parts come apart (step 23a), with its battens and
+    /// rails: the crank's hole stays on the axle, and the plates and gearing come out of it front
+    /// and back. The catches and rivets go with their plates, and the plates do come out.
+    @Test func caseStaysAndItsFixingsGoWithTheirPlates() throws {
+        let renderer = try FrameRenderer()
+        let scene = try MechanismScene(renderer: renderer)
+        let assembled = scene.shownParts(at: Self.later, plates: Set(Plate.allCases), exploded: .assembled)
+        let apart = ExplodedView(amount: 1).parts(assembled, bounds: renderer.bounds)
+        func z(_ name: String, _ parts: [ScenePart]) -> Float { parts.first { $0.name == name }!.item.transform.columns.3.z }
+        for name in ["case", "Main Plate batten", "Parapegma rail", "a1", "crank axle"] {
+            #expect(z(name, apart) == z(name, assembled), "\(name) stays")
+        }
+        #expect(z("Parapegma Plate", apart) > z("Parapegma Plate", assembled) + 1, "the front plates come out of the box")
+        #expect(z("Back Plate", apart) < z("Back Plate", assembled) - 1, "the back plate comes out of the box")
+        for (name, plate) in [("Dial Plate catch", "Dial Plate"), ("Parapegma catch bearing", "Parapegma Plate"),
+                              ("Parapegma rivet", "Parapegma Plate")] {
+            #expect(abs((z(name, apart) - z(plate, apart)) - (z(name, assembled) - z(plate, assembled))) < 1e-3, "\(name)")
         }
     }
 
