@@ -19,8 +19,8 @@ would be a lunar calendar, not the Egyptian civil year.
 ![The 354-day ring at a new moon](lunar-ring.png)
 
 *205 BC May 28, 12:00 UT, the day after a mean new moon. The gray lunar-day pointer has just
-passed the line between ΦΑΜΕΝΩΘ and ΦΑΡΜΟΥΘΙ: it reads Pharmouthi 1. The Moon pointer stands by
-the Date pointer, with the phase sphere's dark half to the front; inside them, the planets'
+passed the line between ΦΑΜΕΝΩΘ and ΦΑΡΜΟΥΘΙ: it reads Pharmouthi 1. The Moon pointer stands about
+18° past the Date pointer, with the phase sphere's dark half to the front; inside them, the planets'
 stones on their rings ([planets.md](planets.md)).*
 
 ```
@@ -144,7 +144,7 @@ Dragon Hand fitted, else the mean Sun's (step 16a); its train isn't drawn, so no
 - `ReferenceImageTests` (its case `front-lunar-ring`): the front at the quarter-year date with the 354 ring,
   approved (owner, 2026-12-06), re-approved with the planets' rings and stones (owner, 2026-12-07).
 - Rendered and looked at: the new moon of 28 May 205 BC, where the pointer has just passed the
-  Phamenoth–Pharmouthi line, the Moon pointer is by the Date pointer and the sphere is dark. The
+  Phamenoth–Pharmouthi line, the Moon pointer is about 18° past the Date pointer and the sphere is dark. The
   live window over the control channel: `calendar-ring 354`, `date`, `leap-step manual`,
   "2 months behind" five years on, `step-ring`, and `capture` (one-off, step 6c).
 

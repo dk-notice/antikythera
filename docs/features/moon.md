@@ -28,7 +28,8 @@ longitude minus the mean Sun's:
 0° new, 90° first quarter, 180° full, 270° last quarter. Its name is one of eight, each spanning
 45° around its angle.
 
-The phase gearing is a setting, for the window, `--render`, `--video` and `--readout`:
+The phase gearing is a setting, for the window, `--render`, `--video` and `--readout` (and for
+`--train`, `--layout --train` and `--connections`, which list the parts it changes):
 
 ```
 $ .build/release/Antikythera --readout --date -204-08-25T12:00 --moon-phase carman-di-cocco

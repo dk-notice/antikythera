@@ -48,7 +48,8 @@ Mars, Jupiter, Saturn and Venus bunched 38° to 45° past the Sun.*
 
 `--planet-calibration whole-tooth|exact` (whole-tooth by default) and `--dragon-hand on|off` (on
 by default, as in the 2021 model) work with the window, `--render`, `--video` and `--readout`; `--glyphs` and `--layout` refuse
-them. In the window, the Settings panel switches both
+`--planet-calibration`, and `--dragon-hand` too, except `--layout --train`, which takes it (as do
+`--train` and `--connections`, as it changes which parts there are). In the window, the Settings panel switches both
 ([window-and-commands.md](window-and-commands.md#the-settings-panel)). Over the control channel:
 
 ```

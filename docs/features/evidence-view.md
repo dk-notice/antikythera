@@ -7,8 +7,9 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
 - **Tint by evidence** colors every part by its class:
   - **bronze**: it survives, at least in part, in the fragments (the 30 surviving gears, the back
     plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts, Spoke D's block,
-    b1's central disk and spoke rivets and Spoke C's raised flat, the Metonic pointer, the
-    Exeligmos pointer's hub);
+    b1's central disk and spoke rivets and Spoke C's raised flat, the crank's axle, the Parapegma
+    Plates, the Metonic pointer, and the Exeligmos pointer,
+    whose hub survives);
   - **blue steel**: it is lost, but the evidence requires it (m3, n1 and n3, the Strap and the
     Circular Plate, the arbors behind b1, the Saros and Games pointers, the Date and Moon pointers);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's
@@ -77,9 +78,9 @@ The markings join the evidence view in step 27 (`docs/plan.md`).
   measured (not `GearSpec.hypothetical`); only m3, n1 and n3 are reconstructed among the gears,
   and every front gear but r1 (which survives) is hypothetical; the named parts have the classes their sources
   give.
-- `EvidenceViewTests`: with every plate, the Dragon Hand and the lunar ring shown, at two dates,
-  no bronze part is hypothetical and no pale part survives, and the pale reconstructed parts number
-  six per scene (m3, n1, n3, the Strap, the Circular Plate and the Date tube; the test counts them,
+- `EvidenceViewTests`: with every plate shown, at two dates, each with the default settings and
+  with the lunar ring and the Dragon Hand, no bronze part is hypothetical and no pale part
+  survives, and the pale reconstructed parts number six per scene (m3, n1, n3, the Strap, the Circular Plate and the Date tube; the test counts them,
   it doesn't name them); hiding drops exactly the
   hypothetical parts and nothing else; the tint gives each metal part its class's color and
   leaves other materials alone; `--render` with either switch draws a different frame, and with
@@ -103,7 +104,7 @@ The markings join the evidence view in step 27 (`docs/plan.md`).
 ## Known limits
 
 - A part that survives only in pieces is tinted whole: the back plate, the Dial Plate, the
-  Metonic pointer. Showing exactly which pieces survive is the "fragments in place" idea
+  Metonic and Exeligmos pointers. Showing exactly which pieces survive is the "fragments in place" idea
   ([ideas.md](../ideas.md)).
 - The engraved markings are not tinted, and the scales, names and glyphs on surviving plates are
   not split into surviving and reconstructed parts (step 27). The Callippic Scale is hidden with

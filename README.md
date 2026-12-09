@@ -58,10 +58,10 @@ versions
 - **The reconstruction's open questions as settings:** the defaults are the 2021 model of Freeth
   et al. ([the list of alternatives](docs/features/window-and-commands.md#pure-2021-and-the-alternatives)),
   and the alternatives sit in their own section of the Settings panel: the 354-day lunar calendar ring instead of
-  the 365-day one, Carman & Di Cocco's Moon phase gearing, the spiral pointers and calendar ring
-  set by hand as on the original, the planets' calibration, the Dragon Hand, and the dials
+  the 365-day one, Carman & Di Cocco's Moon phase gearing, the planets' calibration, and the dials
   running on from 205 BC (drifting as the real machine would) or re-anchored to the sky on a date
-  you pick.
+  you pick. The 2021 model's own choices come first: the Dragon Hand, and the spiral pointers and
+  calendar ring set by hand as on the original.
 - **Checked against the real sky:** the Sun, Moon and planets against NASA JPL's ephemeris, and
   the eclipse glyphs against NASA's eclipse canon, each wrong by exactly the mechanism's known
   errors ([testing](docs/testing.md)).
@@ -78,15 +78,17 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
   every reconstruction option (the leap step, the spiral pointers' reset and the Dragon Hand, the
   2021 model's; then, under Alternative reconstructions, closed at first, the calendar ring, the
   Moon phase gearing, the planets' calibration and faithful or re-anchored time), one train shown
-  alone, the evidence view and the plates, each labelled hypothetical or a correction where it is one. The
-  window keeps them for the next launch; Restore Defaults puts them back.
+  alone, the exploded view, the cutaway, the evidence view, the labels and the plates, each
+  labelled hypothetical or a correction where it is one. The window keeps the reconstruction
+  options, the evidence view, the labels and the plates for the next launch (the train, the
+  exploded view and the cutaway open fresh); Restore Defaults puts them back.
 - **By hand:** with the spiral pointers' reset or the calendar ring's leap step set to manual,
   View → Reset Spiral Pointers (⇧⌘R) and View → Step Calendar Ring do what the original's user
   did; the date label says when one is due.
 - **View:** View → Plates shows or hides the front and back plates, the Circular Plate and the
   front's ring display; View → Tint by Evidence colors each part bronze (survives), blue
   (reconstructed) or pale (hypothetical); View → Hide Hypothetical Parts leaves only what the
-  evidence supports; View → Show Train shows one output's train alone, from the crank; View → Exploded View (⌥⌘X) pulls the layers apart; View → Cutaway (⌥⌘K) cuts a wedge away (half at first); View → Labels (⌥⌘L) stamps each gear's name, teeth and source on it, and each plate's and bracket's name; View → Hide Control Bar (⌥⌘B) clears the view.
+  evidence supports; View → Show Train shows one output's train alone, from the crank; View → Exploded View (⌥⌘X) pulls the layers apart; View → Cutaway (⌥⌘K) cuts a wedge away (half at first); View → Labels (⌥⌘L) stamps each gear's name, teeth and source on it, and each plate's and bracket's name and source; View → Hide Control Bar (⌥⌘B) clears the view.
 - **Movies:** File → Export Video (⌘E) makes a movie of a date range ([Video](docs/features/video.md)).
 
 Dates are UT, on the Julian calendar before 15 October 1582; years are astronomical (205 BC is

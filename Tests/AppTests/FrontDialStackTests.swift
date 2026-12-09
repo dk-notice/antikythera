@@ -51,8 +51,8 @@ import simd
         #expect(FrontDial.displayOrder.last == "mercury")
     }
 
-    /// With neither optional pointer, the Sun's and Moon's parts aren't lifted, so the default
-    /// picture is unchanged by the switches' existence.
+    /// With neither optional pointer fitted, the Sun's and Moon's parts aren't lifted. (The
+    /// default fits the Dragon Hand, so this is the stack without it, not the default's.)
     @Test func defaultStackIsNotLifted() {
         let lifts = FrontDial.lifts(lunarDay: false, dragonHand: false)
         #expect(lifts.dragonHand == 0 && lifts.moon == 0)

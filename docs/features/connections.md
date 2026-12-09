@@ -80,7 +80,7 @@ options (the lunar-day pointer by default).
   `FrontGearing.meshes`, `FrontGearLayout.arbor(of:)` and each superior planet's train. Arbors,
   shafts and tubes come from their layouts.
 - **Some entries depend on the options.** With the Dragon Hand fitted, Mercury's tube turns on the
-  nodes' tube; without it, on the mean Sun's, and so does the lunar-day pointer's hub. Under
+  nodes' tube; without it, on the mean Sun's, as the lunar-day pointer does. Under
   Carman & Di Cocco's phase gearing, nothing drawn turns the Moon phase sphere arbor.
 - **The chains.** Follow the drives from a back pointer and you reach the crank knob: the
   Saros pointer turns with its bracket, its arbor, arbor g, g1, which meshes with f2 … b2, which turns
@@ -93,7 +93,7 @@ options (the lunar-day pointer by default).
 - **Held only by a hypothetical part.** A part that survives or is reconstructed, held by a
   hypothetical one, is marked so. Hiding the hypothetical parts (`--hypothetical hidden`) leaves it
   held by nothing drawn, which is allowed: e4 (its posts to e3), k2's axle (k2's bracket), the
-  Moon's arbor (the fixed tube), r1 (its arbor).
+  central arbor (the fixed tube), r1 (its arbor).
 - `--connections` builds the scene at the epoch with every plate shown to learn which parts are
   drawn. Which parts are drawn doesn't change with the date.
 

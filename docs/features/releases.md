@@ -99,12 +99,12 @@ Once per Mac, it needs:
   as the ad-hoc build does, so the hardened runtime doesn't stop Metal (one-off, step 13).
 - The About panel looked at in the running app: the icon, "Version 0.2", the credits with links,
   the license (one-off, step 13).
+- `publish-release.sh` made the `v0.2` draft, which was looked at and published on GitHub on
+  2026-12-08 (step 14); its refusals were run in step 13: with the tag not on GitHub, and with a
+  `.commit` file naming another commit, each stopped before `gh` with its message.
 
 ## Not checked
 
-- `publish-release.sh` has not made a release: its first is step 14's `v0.2`. Only its refusals
-  were run: with the tag not on GitHub, and with a `.commit` file naming another commit; each
-  stopped before `gh` with its message (one-off, step 13).
 - Opening the download on a Mac that never built it: planned for step 28. The quarantine check
   above stands in for it.
 - How the icon looks in the Dock and Finder at every size.
@@ -120,8 +120,9 @@ Once per Mac, it needs:
 ## Decisions
 
 - Steps 13 and 14 split the release: step 13 builds the pipeline and checks it end to end on a
-  local tag; the first GitHub release is step 14's `v0.2`, published as a draft first. The README's
-  Download section waits for it, so it never points at an empty releases page (owner, 2026-12-08).
+  local tag; the first GitHub release was step 14's `v0.2`, published as a draft first. The
+  README's Download section came with it, so it never pointed at an empty releases page (owner,
+  2026-12-08).
 - The icon is the front dial at the epoch, rendered by the app itself (owner, 2026-12-08); the back
   gearing was the other candidate, striking large but busy when small.
 - The notary login is Lepine's `lepine-notary` profile: the same Apple team, so the same login, and
