@@ -88,7 +88,8 @@ own.
   spacing above Part II's first: the edition finds no line lost between them [IAM2016 §5.4].
 - **The result:** Part I runs from about 90 mm above b1's center to 11 mm below it, in front of
   the upper (Metonic) dial, which matches Fragment B. Part II runs from 15 mm to 103 mm below.
-  The longest line, Part I line 23 (38 places), reaches the plate's middle.
+  The longest line, Part I line 23 (38 places), reaches the plate's middle in places; its last
+  drawn letter stops about 15 mm short, as its last seven letters are restored.
 
 **Drawing.** `BackCoverInscription.lettering()` gives one `Lettering` per letter, read from the
 front (`readFromBack: false`), and the scene engraves them on the cover's inside face as the part

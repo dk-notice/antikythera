@@ -12,10 +12,10 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Switchable reconstructions:** shared back gearing, different front modules (Freeth & Jones
   2012, Wright, Voulgaris et al.'s draconic gearing). Blocked by data: only the 2021 front has an
   open gear table ([research.md](research.md#disputes-and-alternative-reconstructions)).
-- **Uneven zodiac** as a setting (**Planned: step 39**; Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
+- **Uneven zodiac** as a setting (**Planned: step 40**; Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
   2021's even scale. ECT2010 (in hand) gives the measured zodiac marks against the calendar's
   days (its Table 1) and a fit to Hipparchus's solar theory.
-- **Eclipse glyph times** (**Planned: step 37**) by the ZigZag Model [F2014; F2014-SI, in hand], tested to about
+- **Eclipse glyph times** (**Planned: step 38**) by the ZigZag Model [F2014; F2014-SI, in hand], tested to about
   2.5 h rms.
 
 - **The rest of the 2021 Sun ring and center:** the Age of the Moon scale in days on the true
@@ -30,14 +30,14 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   line of the Front Cover Inscription. The 2021 authors call the indexing "not provable" [F2021].
   **Planned: step 26,** with the Parapegma letters, the Age of the Moon
   scale and the Front Cover Inscription they index (owner, 2026-12-07).
-- **True-sky overlay** (**Planned: step 36**)**:** ghost markers on the front rings showing where the Sun, Moon and planets
+- **True-sky overlay** (**Planned: step 37**)**:** ghost markers on the front rings showing where the Sun, Moon and planets
   really were on the chosen date, and optionally the real eclipses beside the Saros glyphs, so the
   machine's errors are visible as it runs. Positions from published modern series (VSOP87 for the
   planets, ELP for the Moon), in `ModernSky` (step 8d), which the architecture test forbids
   Mechanism to import; it holds only mean motions and Keplerian orbits so far. Before about 500 BC
   the uncertainty in Earth's rotation (ΔT) blurs the Moon by a fraction of a degree (owner's
   request, 2026-12-06).
-- **Modern aids for the viewer's location** (**Planned: step 38**; owner, 2026-12-07): a city-level location, typed in
+- **Modern aids for the viewer's location** (**Planned: step 39**; owner, 2026-12-07): a city-level location, typed in
   or from macOS Location Services, never stored in the repository (it is public). It drives
   clearly labelled modern aids, not the machine: the gearing computes geocentric directions, so
   no dial or pointer changes with place. Dates and times in the local time zone (cheap); the
@@ -97,7 +97,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   the inscription is drawn and the space it needs is known.
 - **Lettering: both** (**Planned: step 27**; owner, 2026-12-06): a setting switching between Greek capitals as
   inscribed and English labels and transliterations.
-- **Guide mode** (**Planned: step 41**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own
+- **Guide mode** (**Planned: step 42**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own
   color (front: calendar ring, zodiac, Moon, planets; back: Metonic, Games, Saros, Exeligmos) and
   shows a side panel with one explanation card per dial in the matching color, plus General help,
   the other side's description, and Close. Modeled on Skoulatos & Brandl's digital model, the help
@@ -106,7 +106,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   The cards' text is data the window shows, not text in UI code ("every action runs without the
   window"). Tone model: one short plain paragraph per dial, and a history timeline that could
   become an "about" card, as in [AUTH2019]; its wording is copyrighted, a model, not a source.
-- **Gear-train schematic** (**Planned: step 42**)**:** every train from b1 to each output as a flat diagram, as in Lin &
+- **Gear-train schematic** (**Planned: step 43**)**:** every train from b1 to each output as a flat diagram, as in Lin &
   Yan's models [BRU2020 Fig. 14]; an explanatory view beside the 3D model.
 
 ## Video
@@ -121,7 +121,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 - Education piece: story, timeline, fun facts and images for lay readers. Sourced outline in
   docs/education/antikythera-education-outline.md (unverified; see its Status). Not scheduled;
-  its outline can feed step 41's cards (owner, 2026-12-07).
+  its outline can feed step 42's cards (owner, 2026-12-07).
 
 ## Not taken
 

@@ -325,7 +325,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   unlabelled, their names running across the drawing; a train's drawing names them.
 - A train's drawing shows pitch circles, not teeth, and not which layer a gear turns in: gears on
   one axis lie inside one another. Each gear's layer, and the trains as a diagram, are later steps
-  (the exploded view, step 19; the gear-train schematic, step 42).
+  (the exploded view, step 19; the gear-train schematic, step 43).
 - A planet's opposition stone isn't marked in a train's drawing, only its stone.
 
 ## Decisions
