@@ -79,6 +79,7 @@ struct StudioEnvironment {
         guard let compute = commandBuffer.makeComputeCommandEncoder() else {
             throw RendererError.setupFailed("environment prefiltering")
         }
+        let threadgroup = MTLSize(width: 16, height: 16, depth: 1)
         compute.setComputePipelineState(prefilterPipeline)
         compute.setTexture(source, index: 0)
         var views: [MTLTexture] = []  // kept alive until the GPU is done
@@ -93,14 +94,14 @@ struct StudioEnvironment {
             compute.setTexture(view, index: 1)
             compute.setBytes(&parameters, length: MemoryLayout<PrefilterParameters>.stride, index: 0)
             compute.dispatchThreads(MTLSize(width: view.width, height: view.height, depth: 1),
-                                    threadsPerThreadgroup: MTLSize(width: 16, height: 16, depth: 1))
+                                    threadsPerThreadgroup: threadgroup)
         }
         compute.setComputePipelineState(dfgPipeline)
         compute.setTexture(dfg, index: 0)
         var dfgSamples: UInt32 = 1024
         compute.setBytes(&dfgSamples, length: 4, index: 0)
         compute.dispatchThreads(MTLSize(width: Self.dfgSize, height: Self.dfgSize, depth: 1),
-                                threadsPerThreadgroup: MTLSize(width: 16, height: 16, depth: 1))
+                                threadsPerThreadgroup: threadgroup)
         compute.endEncoding()
         commandBuffer.commit()
         commandBuffer.waitUntilCompleted()
