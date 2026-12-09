@@ -690,23 +690,21 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
   - **20a — The papers' names:** done (2026-12-08) ([connections.md](features/connections.md)).
     Agreed (owner, 2026-12-08): the back spindles are arbors ("arbor e"); where sources disagree,
     2021's name; each surviving gear's fragment added as data.
-  - **20b — Labels:** the owner liked (2026-12-08) labels stamped round each part's rim like a
-    modern maker's mark: a plain industrial typeface, a darker shade of the part's own metal, a
-    thin inlay rather than cut letters. Proposed, not yet agreed: each label the part's name, a
-    gear's tooth count and where it comes from (its fragment if it survives, "recon." or "hyp."
-    if not), the mark left off where it can't fit; the train and the paper left off (the paper
-    belongs in step 41's cards); parts other than gears named where they have a flat face; the
-    switch kept between launches; the test below replaced by label tests (each gear one label,
-    its text from the data, fitting its face, clear of its neighbors), since plates belong to no
-    train and no part has source data. As first written: each part's name and tooth count engraved on its face, like the original
-  inscriptions, turning with the gear ("r1 · 63"), with the text-as-geometry technique the glyph
-  letters use; in a clearly modern style (typeface or fill distinct from step 27's Greek
-  lettering) so no one takes them for original markings. One switch turns all labels on or off,
-  off by default; no clicking on parts (owner, 2026-12-08). The text comes from the same data as
-  the model (`Evidence`, the tooth-count tables), never typed separately; a test checks that
-  every drawn part has a name, a train and at least one source. Labels work with the exploded
-  view and the cutaway (moved here from 19b, owner, 2026-12-08): their meshes closed, as
-  `CutawayTests/everyDrawnMeshIsClosed` requires.
+  - **20b — Gear labels:** agreed with the proposal (owner, 2026-12-08): every gear labelled
+    on both faces, round its rim like a modern maker's mark, in DIN Condensed Bold (plain,
+    industrial, unlike the Greek lettering's Helvetica), a thin inlay in a darker shade of the
+    gear's own metal, turning with it. The text from the model's data, never typed separately:
+    the gear's name, its teeth where the name doesn't already give them, and where it comes from
+    (its fragment if it survives, "recon." or "hyp." if not): `e3 · 223 · Frag. A`,
+    `Mercury 72 · hyp.`. Shortened where it can't fit (name and teeth, then name, then none). One
+    switch, off by default, kept between launches; no clicking on parts (owner, 2026-12-08).
+    Works with one train, the exploded view and the cutaway (its meshes closed, as
+    `CutawayTests/everyDrawnMeshIsClosed` requires). Tested by label tests (one label per face,
+    text from the data, on the gear's face, clear of its neighbors), replacing the first plan's
+    test that every part has a name, a train and a source (plates belong to no train, and no
+    part holds sources). Screen callouts with leader lines parked in `docs/ideas.md`.
+  - **20c — Labels on other parts (if wanted):** plates and brackets named where they have a
+    flat face, after the owner has seen the gear labels (owner, 2026-12-08).
 - **21 — Batch-end checks and v0.3.**
 
 ### Batch 4 (v0.4) — Frame and case
