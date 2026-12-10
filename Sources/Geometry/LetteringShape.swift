@@ -12,20 +12,26 @@ public enum LetteringShape {
     /// George Douros's Aegean (version 6.14, "free for any use"; `ASSETS.md`): Greek capitals cut
     /// as even, unserifed strokes like the Mechanism's engraved letters, with the lunate sigma Ϲ,
     /// Ϛ and the cursive omega ω the plates use. Bundled with this module (owner, 2026-12-09,
-    /// step 27c) and registered for this process only by `registered`.
+    /// step 27c) and always made from that file (`aegean`), never looked up by name, so a copy of
+    /// Aegean installed on the Mac, perhaps another version, can neither clash with it nor stand
+    /// in for it.
     public static let fontName = "Aegean"
-    /// The font file registered with Core Text once, before the first letter is laid out, so
-    /// `fontName` finds it; nothing is installed on the Mac.
-    static let registered: Bool = {
-        guard let url = Bundle.module.url(forResource: "Aegean", withExtension: "ttf") else {
-            preconditionFailure("Aegean.ttf is missing from Geometry's resources")
+    /// The bundled font file's description, read once. Core Text's font descriptors are immutable
+    /// and safe to share between threads (Apple's Core Text Programming Guide, "Font Descriptors"),
+    /// though the type isn't marked `Sendable`.
+    nonisolated(unsafe) static let aegean: CTFontDescriptor = {
+        guard let url = Bundle.module.url(forResource: "Aegean", withExtension: "ttf"),
+              let descriptors = CTFontManagerCreateFontDescriptorsFromURL(url as CFURL) as? [CTFontDescriptor],
+              let descriptor = descriptors.first else {
+            preconditionFailure("Aegean.ttf is missing from Geometry's resources or can't be read")
         }
-        var error: Unmanaged<CFError>?
-        guard CTFontManagerRegisterFontsForURL(url as CFURL, .process, &error) else {
-            preconditionFailure("Aegean.ttf could not be registered: \(String(describing: error?.takeRetainedValue()))")
-        }
-        return true
+        return descriptor
     }()
+
+    /// A font at `size` points: the bundled Aegean for `fontName`, any other by its name.
+    static func font(_ name: String, size: Double) -> CTFont {
+        name == fontName ? CTFontCreateWithFontDescriptor(aegean, size, nil) : CTFontCreateWithName(name as CFString, size, nil)
+    }
     /// The bar over a barred line: its stroke and the height of its middle, as fractions of the
     /// capitals' height, so it sits just clear of their tops (at 0.5).
     static let barWidth = 0.12   // chosen: not published (step 5c)
@@ -78,9 +84,8 @@ public enum LetteringShape {
     /// The letters' outlines in the text's own frame, millimeters: x along the line, y up, the
     /// origin halfway along and halfway up the capitals. Each loop is a closed run of points.
     static func letterLoops(_ text: String, height: Double, font fontName: String = fontName) -> [[SIMD2<Double>]] {
-        precondition(registered)
-        let unit = CTFontCreateWithName(fontName as CFString, 1, nil)
-        let font = CTFontCreateWithName(fontName as CFString, height / CTFontGetCapHeight(unit), nil)
+        let unit = Self.font(fontName, size: 1)
+        let font = Self.font(fontName, size: height / CTFontGetCapHeight(unit))
         // A drawn letter is laid out as its stand-in, then drawn in the stand-in's place, found by
         // its UTF-16 offset, which is what Core Text's string indices count (a drawn letter and its
         // stand-in are one unit each, so the offsets agree).

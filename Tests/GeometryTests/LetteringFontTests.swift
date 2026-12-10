@@ -21,13 +21,13 @@ import Testing
         return lines
     }
 
-    /// The bundled font is found by its name (no other font stands in for it), and every
+    /// The engraved letters' font is the bundled file (version 6.14, whatever is installed), and every
     /// character the scene engraves is one of its own glyphs, so no letter falls back to a system
     /// font. The drawn letters are all used, and drawn, not taken from the font.
     @Test func everyEngravedLetterComesFromTheBundledFont() {
-        #expect(LetteringShape.registered)
-        let font = CTFontCreateWithName(LetteringShape.fontName as CFString, 1, nil)
+        let font = LetteringShape.font(LetteringShape.fontName, size: 1)
         #expect(CTFontCopyPostScriptName(font) as String == "Aegean")
+        #expect(CTFontCopyName(font, kCTFontVersionNameKey) as String? == "Version 6.14")
         let drawn = Set(Self.everyEngravedLine.flatMap(\.text)).filter { DrawnLetter($0) != nil }
         #expect(drawn == [Lettering.thousandSign, "Ϛ", "Θ", Lettering.ovalTheta])
         let characters = Set(Self.everyEngravedLine.flatMap(\.text)).subtracting(drawn).subtracting([" "])

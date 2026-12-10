@@ -62,12 +62,18 @@ enum DrawnLetter {
             let length = ((meet.x - foot.x) * (meet.x - foot.x) + (meet.y - foot.y) * (meet.y - foot.y)).squareRoot()
             let along = (x: (meet.x - foot.x) / length, y: (meet.y - foot.y) / length)
             let top = 1 - s / 2
-            // The descending stroke, from the meeting point down to the right foot.
-            path.move(to: p(meet.x, meet.y))
-            path.addLine(to: p(w - s / 2, 0))
+            // The descending stroke, down to the right foot from half a stroke inside the
+            // ascending one, so its square end is buried there rather than poking out beyond it.
+            let rightFoot = (x: w - s / 2, y: 0.0)
+            let down = (x: rightFoot.x - meet.x, y: rightFoot.y - meet.y)
+            let downLength = (down.x * down.x + down.y * down.y).squareRoot()
+            path.move(to: p(meet.x - down.x / downLength * s / 2, meet.y - down.y / downLength * s / 2))
+            path.addLine(to: p(rightFoot.x, rightFoot.y))
             // The ascending stroke, on past the meeting point, then over the top and down to the
             // left like the head of a 2.
             path.move(to: p(foot.x, foot.y))
+            // chosen to IAM2016's description, not measured (step 27c): how far the stroke runs on
+            // straight, and the curve's points over the top and down to the hook's end.
             path.addLine(to: p(meet.x + along.x * 0.12, meet.y + along.y * 0.12))
             path.addCurve(to: p(w * 0.44, top),
                           control1: p(meet.x + along.x * 0.32, meet.y + along.y * 0.32),
@@ -81,6 +87,7 @@ enum DrawnLetter {
         case .dottedTheta:
             // The font's own loop, filled as it is, and the dot filled inside its counter.
             let loop = CTFontCreatePathForGlyph(font, glyph, nil).map(LetteringShape.flatten) ?? []
+            // chosen: the dot two strokes across (step 27c)
             let dot = CGPath(ellipseIn: CGRect(x: box.midX - stroke, y: box.midY - stroke, width: 2 * stroke, height: 2 * stroke),
                              transform: nil)
             return loop + LetteringShape.flatten(dot)
