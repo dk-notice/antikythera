@@ -185,7 +185,6 @@ shade of its part's tint.
 
 - The plates' labels are fitted clear of the dials' words in both languages, so a label stays put
   when the lettering changes ([english-lettering.md](english-lettering.md), step 27h).
-
 - A maker's mark round the rim, in DIN Condensed Bold, a dark inlay of the gear's own metal, on
   both faces, the text shortened where it can't fit (owner, 2026-12-08, step 20b proposal).
 - Label tests (one per face, text from the data, on its own metal, inside no other part) replace
