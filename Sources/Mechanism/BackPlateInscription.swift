@@ -63,15 +63,42 @@ public enum BackPlateInscription {
     /// line 0 as the first).
     public static let ecthesis: Set<Int> = [0, 5, 10, 19, 30]
     /// No lines are lost between 18 and 19: the space between them, where the Saros dial comes
-    /// nearest the plate's edge, is blank [IAM2016 §4.4 vi]. So the inscription is two blocks, in
-    /// two of the plate's six spaces outside the dials: the one beside the place where the
-    /// spirals meet, between the two dials' centers, and the lower right corner, below the Saros
-    /// dial's center [IJ2019 p.470].
+    /// nearest the plate's edge, is blank [IAM2016 §4.4 vi]. So the inscription is two blocks:
+    /// lines 0–18 beside the place where the spirals meet (Fragment A) and 19–36 in the lower
+    /// right corner (Fragment F) [IJ2019 p.470, Fig. 1].
     public static let blocks = [0...18, 19...36]
-    static var spaces: [ClosedRange<Double>] {
-        let g = BackLayout.axis("g").position.y, n = BackLayout.axis("n").position.y
-        return [g...n, BackLayout.plate.minY...g]
-    }
+
+    /// Each line where Iversen's drawing of the inscription beside the Saros dial puts it
+    /// [IJ2019 Fig. 1], in millimeters from the Saros dial's center g, read from the back's
+    /// coordinates (x < 0 is towards the plate's edge on the inscription's side): `y`, the middle
+    /// of the line's letters, and `start`, where its first place begins on the side towards the
+    /// dial. Measured in step 27a on the figure as printed (1389 × 1380 pixels): its scale,
+    /// 8.36 pixels a millimeter, from g to the Exeligmos dial's center i (220.8 pixels for
+    /// 26.4 mm), checked by the spiral's turns (68.5 pixels, 8.19 mm against 8.2). A line's start
+    /// is its first drawn letter's edge plus 0.45 mm (half a place less half a drawn letter);
+    /// where IJ2019 restores a line's beginning differently from IAM2016 (lines 1–4) or reads its
+    /// index letters differently (18, 29, 36), the line is placed by the letter named in the
+    /// comment, the first both editions read, counted back by its place. Line 0 is wholly lost;
+    /// its drawn height (71.3) only centers the block. Readings to about a pixel, 0.12 mm; the
+    /// tracing itself is the larger error.
+    static let drawn: [Int: (y: Double, start: Double)] = [  // measured [IJ2019 Fig. 1] (step 27a)
+        1: (69.5, -42.1),   // by Λ, place 12
+        2: (67.1, -43.3),   // by Ι, place 10
+        3: (64.6, -40.6),   // by Ι, place 10
+        4: (62.6, -38.4),   // by Ω, place 10
+        5: (59.8, -41.1), 6: (57.6, -43.6), 7: (55.4, -43.6), 8: (53.0, -43.6), 9: (50.8, -54.3),
+        10: (48.6, -50.7), 11: (45.7, -56.6), 12: (43.1, -59.1), 13: (40.7, -59.4), 14: (37.7, -61.8),
+        15: (35.3, -62.9), 16: (32.9, -64.4), 17: (30.3, -65.7),
+        18: (26.7, -65.9),  // by Χ, place 4
+        19: (-26.3, -74.0), 20: (-29.2, -72.8), 21: (-32.2, -71.6), 22: (-34.8, -70.7), 23: (-37.9, -69.2),
+        24: (-40.9, -68.3), 25: (-43.3, -66.5), 26: (-46.3, -65.6), 27: (-49.0, -61.8), 28: (-52.0, -59.4),
+        29: (-55.0, -58.7), // by the symbol, place 3
+        30: (-58.3, -53.1), 31: (-60.9, -56.4), 32: (-64.8, -55.5), 33: (-67.2, -54.9), 34: (-69.9, -54.3),
+        35: (-73.2, -54.3),
+        36: (-75.9, -56.7), // by Τ, place 1
+    ]
+    /// Line 0's drawn height, which only centers the first block: the line is lost.
+    static let drawnLineZero = 71.3  // measured [IJ2019 Fig. 1] (step 27a)
 
     /// The letters' size and spacing as measured: 1.6 mm tall on Fragment A (2.0 on F, measured on
     /// CT), lines 3.0 mm apart baseline to baseline, a letter every 2.1 mm along the line
@@ -113,14 +140,36 @@ public enum BackPlateInscription {
         public let pitch: Double
     }
 
-    /// Every line placed but the empty one (line 0), which keeps its place above line 1. Each
-    /// block keeps the measured line spacing and its lines start one letter in from the dials'
-    /// edge at their height, the paragraphs' first lines at the edge, so the left margin follows
-    /// the dials' curve (chosen: how the original's margin ran is unknown). A block's height in its
-    /// space is where its lines need least squeezing. Worked out once.
+    /// Every line placed but the empty one (line 0). Each block keeps the measured 3.0 mm
+    /// between lines [IAM2016 §4.4 vi], centered on where the drawing puts its lines; the drawing's
+    /// own spacing is tighter on Fragment A, 2.3 to 2.7 mm, and the edition's measurement is kept
+    /// (owner, 2026-12-09). Each line starts where the drawing starts it, but never nearer the
+    /// dials than `margin` (`DialEdge`): this model's Saros scale is a little larger than the
+    /// drawn one. A paragraph's first line still stands out one letter past the next. Worked out
+    /// once.
     public static let placedLines: [PlacedLine] = {
-        let edge = DialEdge()
-        return zip(blocks, spaces).flatMap { bestPlacement(of: $0, in: $1, edge: edge) }
+        let edge = DialEdge(), g = BackLayout.axis("g").position
+        return blocks.flatMap { block -> [PlacedLine] in
+            let drawnHeights = block.map { $0 == 0 ? drawnLineZero : drawn[$0]!.y }
+            let middle = drawnHeights.reduce(0, +) / Double(drawnHeights.count)
+            var lines: [PlacedLine] = []
+            for (index, number) in block.enumerated() where !BackPlateInscription.lines[number].isEmpty {
+                let y = g.y + middle + (Double(block.count - 1) / 2 - Double(index)) * lineSpacing
+                var start = g.x + drawn[number]!.start
+                if let dial = nearestStart(of: number, y: y, edge: edge) { start = min(start, dial) }
+                // A paragraph's first line the drawing doesn't show standing out (line 19) moves
+                // towards the dial as far as it may. Where the dial leaves it no room for a whole
+                // letter, it stands out half a letter, and the next line is pushed out for that.
+                if let previous = lines.last, ecthesis.contains(previous.number), previous.start < start + ecthesisDepth {
+                    let nearest = nearestStart(of: previous.number, y: previous.y, edge: edge) ?? .infinity
+                    let lead = nearest >= start + ecthesisDepth ? ecthesisDepth : ecthesisDepth / 2  // chosen (step 27a)
+                    lines[lines.count - 1] = line(previous.number, y: previous.y, start: min(nearest, start + ecthesisDepth))
+                    start = min(start, lines[lines.count - 1].start - lead)
+                }
+                lines.append(line(number, y: y, start: start))
+            }
+            return lines
+        }
     }()
 
     /// Every surviving letter as a line of one letter, tops up seen from the back, so each stands
@@ -135,40 +184,12 @@ public enum BackPlateInscription {
         }
     }
 
-    /// The lines of `block` placed, inside the heights `space` and the plate, at the height where
-    /// the most squeezed line is squeezed least; where several heights fit every line unsqueezed,
-    /// the one leaving the tightest line most room. Heights are tried 0.1 mm apart.
-    static func bestPlacement(of block: ClosedRange<Int>, in space: ClosedRange<Double>, edge: DialEdge) -> [PlacedLine] {
-        let plate = BackLayout.plate
-        let top = min(space.upperBound, plate.maxY - margin) - letterHeight / 2
-        let lowest = max(space.lowerBound, plate.minY + margin) + letterHeight / 2 + Double(block.count - 1) * lineSpacing
-        var best: (score: Double, lines: [PlacedLine]) = (-.infinity, [])
-        for first in stride(from: top, through: lowest, by: -0.1) {
-            var lines: [PlacedLine] = []
-            for number in block where !self.lines[number].isEmpty {
-                // Every line stands beside a dial, not in the strip below the Saros dial.
-                guard var start = start(of: number, y: first - Double(number - block.lowerBound) * lineSpacing, edge: edge) else { break }
-                // A paragraph's first line stands out past the next, where the dials' edge curves away.
-                if let previous = lines.last, ecthesis.contains(previous.number) { start = min(start, previous.start - ecthesisDepth) }
-                lines.append(line(number, y: first - Double(number - block.lowerBound) * lineSpacing, start: start))
-            }
-            guard lines.count == block.filter({ !self.lines[$0].isEmpty }).count else { continue }
-            let fit = lines.map { $0.pitch / letterPitch }.min()!
-            let score = fit < 1 ? fit : 1 + lines.map(room(for:)).min()!
-            if score > best.score { best = (score, lines) }
-        }
-        precondition(!best.lines.isEmpty, "Back Plate Inscription: lines \(block) fit nowhere in their space")
-        return best.lines
-    }
-
-    /// Where a line at height `y` starts: one letter in from the dials' edge, a paragraph's first
-    /// line at the edge. The band kept clear reaches up to a bar's top on a line with one
-    /// (`barTop`). Nil where no dial is beside the line's middle.
-    static func start(of number: Int, y: Double, edge: DialEdge) -> Double? {
+    /// The nearest to the dials a line at height `y` may start: `margin` from the dials' edge in
+    /// the band its letters fill, up to a bar's top on a line with one (`barTop`). Nil where no
+    /// dial reaches that band.
+    static func nearestStart(of number: Int, y: Double, edge: DialEdge) -> Double? {
         let top = letters(ofLine: number).contains(where: \.barred) ? barTop : letterHeight / 2
-        guard edge.leftmost(from: y, to: y) != nil,
-              let dial = edge.leftmost(from: y - letterHeight / 2 - margin, to: y + top + margin) else { return nil }
-        return dial - margin - (ecthesis.contains(number) ? 0 : ecthesisDepth)
+        return edge.leftmost(from: y - letterHeight / 2 - margin, to: y + top + margin).map { $0 - margin }
     }
 
     /// A line from `start`, its pitch the measured one or less, so its last place ends `margin`
@@ -177,11 +198,6 @@ public enum BackPlateInscription {
         let count = Double(max(1, letters(ofLine: number).count))
         let room = start - (BackLayout.plate.minX + margin)
         return PlacedLine(number: number, y: y, start: start, pitch: min(letterPitch, max(0, room) / count))
-    }
-
-    /// The room a line has to spare beyond its letters, millimeters.
-    static func room(for line: PlacedLine) -> Double {
-        line.start - (BackLayout.plate.minX + margin) - Double(letters(ofLine: line.number).count) * letterPitch
     }
 
     /// The outer edge of the two spirals' scales on the plate's right half seen from the back
