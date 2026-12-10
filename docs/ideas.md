@@ -45,13 +45,13 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   behind; overlapping see-through parts need weighted blended order-independent transparency
   (McGuire & Bavoil 2013) to avoid ordering flicker, and the coverage the renderer keeps in alpha
   for smooth edges must be kept apart from the parts' own see-through amount. The ray tracer
-  (step 29) needs its own.
+  (not scheduled) would need its own.
 - **Screen callouts** (step 20b): each part's name in screen-sized text beside it, joined to it by
   a leader line, as in a technical drawing: readable at any zoom, unlike the stamped gear labels
   ([labels.md](features/labels.md)), whose letters are 0.6 to 1 mm (up to 3 mm on the plates). With about 70 gears they would
   crowd the view, so best for one train, or the parts near the pointer. The renderer has no 2D
   overlay yet; text drawn over the frame as the date caption is (`DateCaption`) is one way.
-- **Ray tracing** (**Planned: step 29**)**,** as in Lepine: bronze reflecting bronze, the stones' sparkle.
+- **Ray tracing** (not scheduled, Mac only: `docs/plan.md`, owner, 2026-12-10)**,** as in Lepine: bronze reflecting bronze, the stones' sparkle.
 - **The evidence view for inscriptions and markings** (**Planned: steps 27e, 27f**; owner, 2026-12-06:
   wanted): the parts' evidence view (step 11, [evidence-view.md](features/evidence-view.md))
   extended to the engraving, survivors in one tint, reconstructions in another, hypothetical
@@ -62,7 +62,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   superimposed on the model where they belong, semi-transparent, aligned to their gears. Needs
   each scan fitted into place; only those four fragments are scanned openly (owner's idea,
   2026-12-06; **Planned: step 31**).
-- **Used patina** (**Planned: step 30**)**:** slight darkening in recesses and wear on edges, as a working instrument would
+- **Used patina** (**Planned: step 30**, the age setting's "used")**:** slight darkening in recesses and wear on edges, as a working instrument would
   have; a material setting on the plain bronze.
 - **IJ2019's reading of the Back Plate Inscription** (owner, 2026-12-09: IAM2016's index rows and glyph scheme kept): Iversen
   & Jones's newer edition [IJ2019] adds a line (its 20, a barred Δ) and reads a barred Ω before
@@ -104,6 +104,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   step 7c draws only the 2021 pair (b0 and q1) and hides it with this setting.
 - **A keyframed camera and date timeline** (**Planned: step 33**) for videos, like Foldscape's
   timeline (Part 1 has a fixed or orbiting camera).
+- **Video export in the web version** (owner, 2026-12-10: not now): movies made in the browser,
+  with its own video encoder (WebCodecs); the Film batch stays Mac-only until asked.
 
 ## Outreach and education
 
@@ -142,7 +144,7 @@ each with the reason, so they aren't raised again without a new one.
 
 - **The whole reconstruction corroded "as found":** it would show something that never existed
   and read as a green mess; the evidence view and the fragments in place tell the same story
-  honestly (owner, 2026-12-06).
+  honestly (owner, 2026-12-06; confirmed 2026-12-10, when the age setting was planned).
 - **A whole-face Front Cover** (owner, 2026-12-09: not wanted, step 26b): the Front Cover over
   the whole front, the Parapegma Plates too, instead of the 2021 model's dial-only cover. The
   inscription fits the 2021 cover: 49 lines at the measured 2.6 mm take about 127 mm of its
