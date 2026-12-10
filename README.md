@@ -27,10 +27,10 @@ Apple silicon (M3 or later) and macOS 27 or later. The app is signed and notariz
 the first time, whether to open an app downloaded from the internet. What each version adds:
 [CHANGELOG.md](CHANGELOG.md).
 
-**Status:** an early preview (v0.4). The whole mechanism works, front and back, in a plain look;
-most of the inscriptions come in later
-versions
-([the plan](docs/plan.md)).
+**Status:** an early preview (v0.4). The whole mechanism works, front and back, and the
+inscriptions are drawn: the Front Cover, Back Cover, Parapegma and Back Plate inscriptions, the
+dials' words and the planets' ring markings, with the Earth's dome over the Moon pointer's hub.
+What comes next: [the plan](docs/plan.md).
 
 ## What you'll see
 
@@ -170,4 +170,5 @@ Greek letters are cut in George Douros's Aegean font ("free for any use"). Built
 
 Code: MIT license ([LICENSE](LICENSE)), except the English text in
 `Sources/Mechanism/IAM2016Translations.swift`: the editors' translations from IAM2016, CC BY-NC 4.0,
-credited in that file and in [ASSETS.md](ASSETS.md).
+credited in that file and in [ASSETS.md](ASSETS.md); two test files quote a few of its lines, with the
+same notice at their top.

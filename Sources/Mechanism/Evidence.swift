@@ -131,7 +131,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// The Parapegma Plates: their inscription is in Fragment C and fragments 9, 20, 22 and 28
         /// [IAM2016 §1.3].
         case parapegmaPlate
-        /// The pillars on b1: one long pillar and two short ones survive [F2021-SI Fig. S10].
+        /// The pillars on b1: four survive, two long and two short [F2021-SI p.31, by Fig. S11].
         case pillar
         /// Fragment D's disk and D-plate [F2021-SI Fig. S14].
         case fragmentD
@@ -164,8 +164,8 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// The Date ring and pointer, carried on the Date tube: no source here says they survive.
         case datePointer
         /// The Moon pointer, its phase sphere and the sphere's axle, and the central arbor: q1, the
-        /// phase device's crown gear, survives in Fragment C [W2006], but none of these is
-        /// confirmed here.
+        /// phase device's crown gear, survives in Fragment C [W2006 pp.326–327], as do remains of the
+        /// Moon Casing [IAM2016 §3.2, p.74], but which pieces of these survive isn't confirmed here.
         case moonPointer
         /// The lunar-day pointer of the 354 ring [BTDR2020]: hypothetical, as its train.
         case lunarDayPointer

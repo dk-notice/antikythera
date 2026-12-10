@@ -190,7 +190,7 @@ struct FrontDial {
     init(renderer: FrameRenderer) throws {
         let t = FrontLayout.plateThickness, sink = FrontDialLayout.ringThickness
         let rect = FrontLayout.dialPlate
-        let engraving = BackDialPointers.engravingWidth, depth = BackDialPointers.engravingDepth
+        let engraving = BackDialLayout.engravingWidth, depth = BackDialPointers.engravingDepth
         plate = [
             Part(mesh: try renderer.upload(PlateShape.mesh(minX: rect.minX, maxX: rect.maxX, minY: rect.minY, maxY: rect.maxY,
                                                            thickness: t, holeRadius: FrontLayout.dialRadius)),

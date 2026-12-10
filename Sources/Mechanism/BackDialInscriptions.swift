@@ -46,6 +46,10 @@ extension BackDialLayout {
     /// [IAM2016 §4.4 i].
     public static let shortMonthLines = [3: ["ΛΑΝΟΤΡΟ", "ΠΙΟΣ"]]  // [IAM2016 §4.4 i, cell 226]
 
+    /// A cell whose month the edition reads with its own line breaks keeps them, whatever its
+    /// turn's rule: cell 226, on turn 5, is engraved Λανοτρό|πιος, not the wide turns' three lines.
+    public static let readMonthLines = [226: ["ΛΑΝΟΤΡΟ", "ΠΙΟΣ"]]  // [IAM2016 §4.4 i, cell 226]
+
     /// The sign for "year" before a year number, an L-shaped mark (the edition's "(ἔτος)", which
     /// its apparatus describes as L) [IAM2016 §4.4 i].
     public static let yearSign = "L"  // [IAM2016 §4.4 i, apparatus to cell 1]
@@ -89,8 +93,8 @@ extension BackDialLayout {
         let year = month.number == 1 && !month.isRepeat ? [yearSign + greekNumeral(month.year)] : []
         // A cell beside the junction keeps only part of its strip: it takes its month's shortest form.
         let isShared = roomLost(in: metonic, cell: cell) > 0
-        let name = isShared ? ([forms.narrow, forms.wide] + [shortMonthLines[month.number]].compactMap { $0 }).min { $0.count < $1.count }!
-            : turn <= 3 ? forms.narrow : forms.wide
+        let name = readMonthLines[cell] ?? (isShared ? ([forms.narrow, forms.wide] + [shortMonthLines[month.number]].compactMap { $0 }).min { $0.count < $1.count }!
+            : turn <= 3 ? forms.narrow : forms.wide)
         let lines = year + name
         let lost = MarkingEvidence.lostPlaces(in: lines, reading: MarkingEvidence.metonicReadings[cell])
         let greek = zip(cellLettering(lines.map { ($0, false) }, in: metonic, cell: cell, height: monthLetterHeight,

@@ -149,6 +149,12 @@ import Testing
             #expect(BackDialLayout.monthLettering(cell: cell).filter { !$0.text.hasPrefix("L") }.count == shortest, "cell \(cell)")
         }
         #expect(BackDialLayout.monthLettering(cell: 189).map(\.text) == ["ΛΑΝΟΤΡΟ", "ΠΙΟΣ"])
+        // Where the edition reads a month's line breaks, the cell keeps them: Λανοτρό|πιος in
+        // cell 226, on a wide turn whose rule would split it in three.
+        for (cell, read) in BackDialLayout.readMonthLines {
+            #expect(BackDialLayout.monthLettering(cell: cell).filter { !$0.text.hasPrefix("L") }.map(\.text) == read, "cell \(cell)")
+            #expect(read.joined() == MarkingEvidence.metonicReadings[cell]?.uppercased(), "cell \(cell)")
+        }
     }
 
     /// The skipped days stand in their partial cells: the numeral the table gives, between the

@@ -9,9 +9,8 @@ import Testing
 /// names are longer (WATER-POURER for ΥΔΡΟΧΟΟΣ) and have no width limit, so this is what keeps
 /// them in their sectors.
 @Suite struct FrontDialWordsTests {
-    /// The least room between a letter and a divider: half the App's engraving width
-    /// (`BackDialPointers.engravingWidth`, 0.25 mm) and a margin.
-    static let room = 0.125 + 0.15
+    /// The least room between a letter and a divider: half the engraving's width and a margin.
+    static let room = BackDialLayout.engravingWidth / 2 + 0.15
 
     static func points(_ line: Lettering) -> [PlanePoint] {
         LetteringShape.outlines(of: line).flatMap { [$0.outer] + $0.holes }.flatMap { $0 }.map { PlanePoint(x: $0.x, y: $0.y) }
