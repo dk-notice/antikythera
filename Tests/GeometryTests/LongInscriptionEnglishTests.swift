@@ -76,8 +76,8 @@ import Testing
     /// No English line squeezed below `EnglishLettering.squeezeFloor` of the font's own width, nor
     /// drawn below 75% of its Greek's height. The Front Cover's English is 1.7 mm, 85% of its
     /// Greek, for its punctuation (`FrontCoverInscription.englishLetterHeight`); only its line 40,
-    /// a short fragment on Fragment 29, is drawn smaller than that, at 80% of the Greek (1.6 mm,
-    /// the Back Plate Inscription's height) (step 27j).
+    /// a short fragment on Fragment 29, is drawn smaller than that, at 79% of the Greek (1.59 mm,
+    /// about the Back Plate Inscription's height) (step 27j).
     @Test func englishLinesStayReadable() {
         for line in Self.lines {
             let l = line.lettering

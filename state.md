@@ -61,8 +61,8 @@ Keeping it short without losing anything:
 - Step 27h done, the dials' words only (owner, 2026-12-10): a Lettering setting, Greek or
   English, the English from the edition's translations, the zodiac by its names' meanings
   ([english-lettering.md](docs/features/english-lettering.md)). The translations' licenses were
-  checked that day: IJ2019 CC BY 4.0, IAM2016 CC BY-NC 4.0 (`ASSETS.md`); the CC BY-NC text goes
-  in its own credited file in 27j (owner, 2026-12-10).
+  checked that day: IJ2019 CC BY 4.0, IAM2016 CC BY-NC 4.0 (`ASSETS.md`); the CC BY-NC text is in
+  its own credited file (owner, 2026-12-10; step 27j).
 - 27i split into 27i and 27j (owner, 2026-12-10). Step 27i done: the Back Plate Inscription in
   English, IJ2019's translation line by line, each line fitted in its Greek line's room, restored
   letters blue with the tint, index rows Greek

@@ -189,7 +189,7 @@ setting picks.
 - A partly lost word's lost letters are placed by proportion, not by meaning: CLAWS has no letter
   that matches Χ.
 - The Front Cover's English is 15% smaller than its Greek, for its punctuation; its line 40, a
-  short fragment, smaller still (1.6 mm).
+  short fragment, smaller still (1.59 mm).
 - A leading blank's width is chosen (half the capitals' height), not measured: an English gap
   doesn't match the Greek's lost letters in length.
 - Words don't stand over the Greek words they translate, only lines over lines: English word

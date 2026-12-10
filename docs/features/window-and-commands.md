@@ -83,7 +83,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Cutaway | Cut: None, Half or Quarter; Facing, 0° to 360° in 15° steps ([cutaway-view.md](cutaway-view.md)); not kept between launches | `cutaway off\|half\|quarter [<angle> [<0 to 1>]]` |
 | Evidence | Tint by evidence; Hide hypothetical parts | `evidence on\|off`, `hypothetical shown\|hidden` |
 | Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
-| Lettering | The dials' words in Greek or English ([english-lettering.md](english-lettering.md)) | `lettering greek\|english` |
+| Lettering | The dials' words and the four long inscriptions in Greek or English ([english-lettering.md](english-lettering.md)) | `lettering greek\|english` |
 | Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover | `plates …` |
 | (last) | Restore Defaults: every setting above back to its default, the saved ones forgotten | `defaults` |
 

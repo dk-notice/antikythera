@@ -160,9 +160,10 @@ launch and draws the one the setting picks.
 ## Files
 
 - `Sources/Mechanism/BackPlateInscription.swift`: the text, the sizes, where each line goes;
-  the English and its fitting (step 27i)
+  the English (step 27i)
 - `Sources/Mechanism/LetteringLanguage.swift`: `EnglishLettering.typed`, reading a translation's
-  brackets
+  brackets; `EnglishLettering.fitted` and `squeezeFloor`, fitting a line to its room, shared with
+  the other long inscriptions (step 27j)
 - `Sources/Geometry/LetteringShape.swift`: `inkExtent`, the font's measure an English line is
   fitted by
 - `Sources/Mechanism/InscriptionLetter.swift`: reading a typed line into letters' places, shared
