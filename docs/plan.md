@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.4 released. Batch 5, "Inscriptions", in progress (next: step 27i); it ends
+**Status:** v0.1 to v0.4 released. Batch 5, "Inscriptions", in progress (next: step 27j); it ends
 with `v0.5`. Batch 5b, "Ready for release", ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -29,18 +29,10 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
 
 ## Batch 5 (v0.5) — Inscriptions
 
-Steps 25a–27h are done (table below). Measured on the papers' figures and drawings only, not
+Steps 25a–27i are done (table below). Measured on the papers' figures and drawings only, not
 NYU's PTMs, photographs or models: the editors' CT composites are better evidence, and the
 readings stay theirs (owner, 2026-12-09).
 
-- **27i — The Back Plate Inscription in English** (owner, 2026-12-10; 27i split into 27i and 27j
-  that day): in English mode, the Back Plate Inscription in IJ2019's line-by-line translation
-  (§2.2, CC BY 4.0), each line where its Greek line is, in that line's room, the letters closer or
-  smaller only where they must be, with a legibility floor. Plain words drawn; the editors'
-  [bracketed] letters as restored (blue with the tint); lost text left blank. IJ2019's line
-  numbers mapped to the code's (one higher, two from its line 20). The index rows stay Greek, in
-  both settings, as both editions' translations print them (owner, 2026-12-10: transliterating
-  would make Η and Ε both E, Ω and Ο both O).
 - **27j — The other three long inscriptions in English** (owner, 2026-12-10): the Back Cover,
   Front Cover and Parapegma from IAM2016 §5.4, §6.4, §3.4 (CC BY-NC 4.0, kept in their own
   credited file), as 27i does the Back Plate. The Back Cover's translation brackets nothing: an
@@ -347,6 +339,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 27f | The evidence view for the dials' markings: the letters, strokes and holes that survive told apart from the reconstructed rest ([evidence-view.md](features/evidence-view.md)) |
 | 27g | The Back Plate Inscription re-set: each block at the line spacing of Iversen's drawing, line 0 in its room, bars just over their letters, line 29 without `·ΛΞ` ([back-plate-inscription.md](features/back-plate-inscription.md)) |
 | 27h | Greek or English lettering: the dials' words in English as the edition translates them, a setting ([english-lettering.md](features/english-lettering.md)) |
+| 27i | The Back Plate Inscription in English: IJ2019's translation line by line, restored letters blue with the tint, index rows Greek ([back-plate-inscription.md](features/back-plate-inscription.md)) |
 
 ## Batch-end checks
 

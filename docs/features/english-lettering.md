@@ -18,9 +18,11 @@ cut in the same places, at the same height, in the same engraved style:
 | Exeligmos dial | Η, ΙϚ | 8, 16 |
 | Eclipse glyphs | Σ (Selene), Η (Helios), index letter | MOON, SUN, the index letter in Greek |
 
-The index letters (on the glyphs, the zodiac and the planet rings) and the four long inscriptions
-stay Greek in both settings: the index letters name lines of the inscriptions, which step 27i puts
-into English.
+The Back Plate Inscription follows the setting too, in IJ2019's translation line by line
+([back-plate-inscription.md](back-plate-inscription.md), step 27i); the other three long
+inscriptions stay Greek until step 27j. The index letters (on the glyphs, the zodiac, the planet
+rings and the inscriptions' index rows) stay Greek in both settings, as the editions' translations
+print them.
 
 ## How to use it
 
@@ -115,7 +117,7 @@ scripts/control.sh lettering english
 
 - A partly lost word's lost letters are placed by proportion, not by meaning: CLAWS has no letter
   that matches Χ.
-- The long inscriptions and the index letters are Greek in both settings until step 27i.
+- The Back Cover, Front Cover and Parapegma inscriptions are Greek in both settings until step 27j.
 - The layout drawings (`--layout`) are Greek only.
 - Both languages' meshes for the dials' words are built at launch, twice what Greek alone needs
   (launch time not measured).
@@ -134,4 +136,5 @@ scripts/control.sh lettering english
   machine is shown, not the reconstruction, so it is not one of the alternatives that "Pure 2021"
   lists (step 27h).
 - A Greek line's index letters stay Greek and marked Greek, so their Θ is still drawn dotted
-  (step 27h).
+  (step 27h). The index letters stay Greek in English mode everywhere, the inscriptions' index
+  rows too (owner, 2026-12-10, step 27i proposal).
