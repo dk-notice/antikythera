@@ -2,6 +2,8 @@
 
 Updated: 2026-12-10 (step 27f done: the dials' markings in the evidence view)
 
+Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
+
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
 belongs on its page in `docs/features/`; working rules are in `CLAUDE.md` and `docs/plan.md`.
@@ -59,7 +61,8 @@ Keeping it short without losing anything:
   under "Rules a step in any area can break" below to their feature pages' Decisions (each names
   its test, so state.md's own rule lets them go), keeping only the project-wide ones; then trim
   `docs/features/window-and-commands.md`'s command tables and test lists to pointers. Do it as a
-  `/light-step` or before 27g. `docs/plan.md` was cut from 1,128 to about 330 lines the same day.
+  `/light-step` or before 27g, and in the same commit set `STATE_LIMIT = 28_000` in
+  `scripts/check-docs.py`'s settings (workflow retro, owner, 2026-12-10). `docs/plan.md` was cut from 1,128 to about 330 lines the same day.
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
   for the owner) and a test of turning parts against the walls; both planned for step 28d.
 
@@ -383,6 +386,11 @@ Changes to how we work that aren't specific to this project, to copy back into
   to their feature page's Decisions; and a batch-end pass over `docs/plan.md` that cuts finished
   steps to their one-line table row. Without them, both files only grow (here state.md went from
   229 to 403 lines in three batches, plan.md to 1,128).
+- `CLAUDE.md`, "Start from GitHub's latest": also list the project's other running sessions
+  and stop if one is working in the main checkout; here three did at once (2026-12-10), and only
+  a half-finished merge showed it. This project has the rule in "Sessions in this project".
+- `/next-step` step 5: give the command that runs the result in its own `bash` block, so it
+  gets a Run button; the owner still had to ask for it twice (2026-12-08, 2026-12-09).
 
 ## Where things are
 
