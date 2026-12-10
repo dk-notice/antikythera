@@ -160,7 +160,7 @@ behind the moulding's lip.
   Fragment 29, sets the margin, so by F2021's join Fragment G's lines would all stand about 4 mm
   further left on the cover, and Fragment 29's lines further right of them than drawn here, by up
   to about 10 mm (line 38).
-- Restored letters aren't drawn. Showing them is for step 27c's evidence view.
+- Restored letters aren't drawn. Showing them is for step 27e's evidence view.
 - Every letter has the same spacing, 2.2 mm (two lines a little less); the plate's ranges about
   10% either way from line to line [IAM2016 §6.2].
 - Letters are Helvetica capitals, all one height, not the plate's own letter forms.

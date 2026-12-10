@@ -129,7 +129,7 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
 ## Known limits
 
 - Restored letters aren't drawn, nor the lost lunar paragraphs on the plate's left side and upper
-  right corner. Showing the restorations is for step 27c's evidence view.
+  right corner. Showing the restorations is for step 27e's evidence view.
 - Lines 20 and 22 are squeezed further than the ±15% spread measured [IAM2016 §4.4 vi] (to 75%
   and 77%), probably
   because the Saros scale's strip outside its last turn is taken as wide as the others
