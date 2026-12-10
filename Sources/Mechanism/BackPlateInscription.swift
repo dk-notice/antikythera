@@ -263,7 +263,7 @@ public enum BackPlateInscription {
     /// How far in from its place's edge a line's first letter stands, as on the drawing
     /// (`drawn`: a line's start is its first drawn letter's edge plus 0.45 mm). An English line's
     /// ink starts there.
-    static let firstLetterInset = 0.45  // chosen: as `drawn`'s starts (step 27a)
+    static let firstLetterInset = 0.45  // chosen: as `drawn`'s starts (step 27a), for English (step 27i)
     /// The most an English line is squeezed along its length to fit its room: a line that would
     /// need more is drawn smaller instead, at this squeeze, so no letter loses its shape.
     public static let englishSqueezeFloor = 0.7  // chosen: as the dials' English (`englishCellLinesStayReadable`, step 27h)
