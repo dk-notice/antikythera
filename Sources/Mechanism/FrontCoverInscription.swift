@@ -126,8 +126,8 @@ public enum FrontCoverInscription {
     /// offset from line 33's. A line whose last place, read, a trace or restored, would pass the
     /// right margin at the average pitch has its places narrowed to fit, as the spacing varies
     /// "by as much as roughly 10%" [IAM2016 §6.2]: lines 15 and 16 by under 2% for their traces;
-    /// lines 7, 9, 13 and 29 by 3 to 8% for their restored endings (step 27e, a stopgap until the
-    /// inscriptions are re-set as a whole, `docs/plan.md`). Only each line's first letter is
+    /// lines 7, 9, 13 and 29 by 3 to 8% for their restored endings (step 27e; owner,
+    /// 2026-12-10: kept, the narrowing doesn't show). Only each line's first letter is
     /// measured, so no measured letter moves.
     public static var placedLines: [PlacedLine] {
         let half = Case.frontCoverSide / 2
