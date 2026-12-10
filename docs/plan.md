@@ -658,7 +658,8 @@ the details stay in that file). The batches after the current one are outlines: 
 each, re-read it with the owner after they've used the result, and adjust.
 
 Order agreed (owner, 2026-12-08, replacing the order of 2026-12-07): ship early, then show how
-the parts work together (added 2026-12-08), then finish the machine, then make it look real, film it, compare it with the sky, and explain it last. Why this
+the parts work together (added 2026-12-08), then finish the machine, then make it look real, film it, compare it with the sky, and explain it last. The web version
+comes after v1.0 and before Real light (owner, 2026-12-10). Why this
 order: the release pipeline is the riskiest unknown and every later batch ships through it; the
 frame moves every depth on the back, so what depends on where parts sit (the fragments' scans,
 the lighting, the guide's spotlights) comes after it; guide mode describes dials, the Parapegma
@@ -931,17 +932,83 @@ evidence) (owner, 2026-12-09), 27c into 27c–f, and 27e into 27e–h (owner, 20
     for the dials' words; for the long inscriptions a letter-for-letter Latin transliteration
     is suggested, since the editions' translations are copyrighted.
 - **28 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
-  app checked on a Mac that never built it; tag `v1.0`, the first public release.
+  app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for
+  the web version first (owner, 2026-12-10), with the architecture table's change in `CLAUDE.md`:
+  - `ArchitectureTests` fails when Mechanism, ModernSky or Geometry uses an Apple-only framework
+    (Foundation is fine). Today's uses are named exceptions, so the test passes: Core Text and
+    Core Graphics in `LetteringShape` and `DrawnLetter`, and `simd` in seven Geometry files.
+    Step W2 empties the list.
+  - A `CLAUDE.md` rule for the Renderer: only Metal features WebGPU also has (no tile shaders or
+    imageblocks, memoryless targets, programmable blending, mesh shaders, MetalFX or MPS).
 
-### Batch 6 (v1.1) — Real light
+### Batch W (v1.1) — The web version
 
-- **29 — Ray tracing,** from Lepine; honors the cutaway defined in step 19b.
-- **30 — Used patina.**
+Decided (owner, 2026-12-10): a web version of the same mechanism, in this repo (a `Web/` folder
+and a small Swift module exposing Mechanism and Geometry to JavaScript), not a branch or a second
+repo. The Mac app stays the main product and stays dependency-free, C libraries included; the web
+side uses no JavaScript libraries either. Its steps are W1, W2, … so no other step is renumbered.
+The first release is a viewer; the batch ends with the web version doing everything the Mac app
+does except video, before Real light starts. From then on a step is done when it works in both,
+and every merge builds and tests both. A Linux-only GitHub Actions check builds the web side on
+every push and publishes it to GitHub Pages on each merge to `main`; the Mac side keeps no CI.
+Outlines; the batch's proposal settles the details.
+
+- **W1 — Toolchain test:** the open-source Swift toolchain through swiftly with the Swift SDK for
+  WebAssembly (with Foundation, not Embedded Swift), versions matching Xcode's Swift and pinned in
+  `docs/howto.md`. Mechanism built to WebAssembly, `--readout`'s readings shown in a browser and
+  compared with the Mac app's. The download's size measured. If it fails, stop and report: the
+  rest of the batch depends on it.
+- **W2 — Portable Geometry:** our own TrueType reader in Geometry for the bundled Aegean font
+  (cmap, loca/glyf with composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and
+  Core Graphics; the fallback-font rescaling in `LetteringShape` removed (Aegean has every
+  letter). Small helpers on the standard library's SIMD types in place of Apple's `simd`. Every
+  reference picture with letters re-approved with the owner. Step 28's exception list emptied.
+- **W3 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
+  as plain number arrays, and our own small WASI shim in JavaScript (no JavaScriptKit).
+- **W4 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
+  both look the same: checked against the Mac reference pictures within a stated tolerance, as
+  two GPUs never match pixel for pixel. Our own mipmap pass, the studio image at 16-bit float,
+  4× multisampling; a clear message where the browser has no WebGPU (no WebGL fallback).
+- **W5 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
+  Side, orbit, zoom and pan, in HTML matching the Mac app's bar. The Linux CI and GitHub Pages
+  publishing set up, and `CLAUDE.md`'s "No CI" rule rewritten to match.
+- **W6 onward — Catching up:** the Settings panel, the views (plates, evidence, one train,
+  exploded, cutaway, labels) and the rest of the commands, split into steps when proposed. Video
+  stays Mac-only (`docs/ideas.md`).
+- **Last — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
+  sections and `docs/howto.md` (not into `/next-step`, which comes from the template).
+
+### Batch 6 (v1.2) — Real light
+
+Without ray tracing, so the Mac and web versions light the same (owner, 2026-12-10): WebGPU has
+no hardware ray tracing, and Lepine's ray tracer moved to "Not scheduled" as a possible Mac-only
+extra. Materials stay the renderer's color, metallic and roughness values, which both renderers
+share. Each step built on both versions.
+
+- **29a — Materials research:** what the parts were made of and how, added to
+  `docs/research.md` with source tags: the alloy (to check: Price 1974, a simple tin bronze,
+  cold-worked; Voulgaris et al. 2018, three alloys of copper, tin and lead, and which parts of
+  Fragment A differ), how plates and teeth were worked, the case's wood. The papers named here
+  come from a planning chat and are checked before anything relies on them.
+- **29b — Lighting:** ambient occlusion with specular occlusion; a key light found from the
+  studio image, with a soft shadow map (then `darkBronze`, which exists only because nothing
+  casts shadows, reconsidered); a reflection capture from the mechanism's center, so bronze
+  reflects bronze; many shifted frames combined for `--render` and video.
+- **29c — Materials:** the bronze's color from published optical constants for 29a's alloy, not
+  chosen by eye; finishes drawn by the shaders from how each part was made (plates hammered then
+  scraped, teeth filed, oiled wood grain, lapis's gold veins, turquoise's matrix), in coordinates
+  that turn with the part; no lathe marks, as the evidence is cold-worked sheet and hand-cut
+  teeth; small per-part variation seeded from the part's name, stable for tests. No image files.
+- **30 — Age as a setting:** new (the default) and used: slight darkening in recesses and wear on
+  edges, as a working instrument would have. Not "as found" (owner, 2026-12-06, confirmed
+  2026-12-10: `docs/ideas.md`, "Not wanted").
 - **31 — The fragments' scans in place,** last so they are fitted to the final model and lit as
   it is.
-- **32 — Batch-end checks and v1.1.**
+- **32 — Batch-end checks and v1.2.**
 
-### Batch 7 (v1.2) — Film
+### Batch 7 (v1.3) — Film
+
+Mac only: the web version gets no video unless asked (owner, 2026-12-10; `docs/ideas.md`).
 
 - **33 — A keyframed camera and date timeline** for videos.
 - **34 — Carman & Di Cocco's moon-phase gears drawn.** With them in the Moon's train, check
@@ -977,17 +1044,17 @@ evidence) (owner, 2026-12-09), 27c into 27c–f, and 27e into 27e–h (owner, 20
   them. The text outputs (`--readout`, `--glyphs`, `--connections`, `--train` text) stay plain,
   with no header (owner decided). Tests as for stills, plus: each picture output carries the
   credit by default and drops it with `--credit off`.
-- **36 — Batch-end checks and v1.2.**
+- **36 — Batch-end checks and v1.3.**
 
-### Batch 8 (v1.3) — The real sky
+### Batch 8 (v1.4) — The real sky
 
 - **37 — True-sky overlay,** with fuller modern series (VSOP87, ELP) in `ModernSky`.
 - **38 — Eclipse glyph times by the ZigZag Model.**
 - **39 — Modern aids for the viewer's location;** needs 37 (visibility) and 38 (glyph hours).
 - **40 — The uneven zodiac as a setting.**
-- **41 — Batch-end checks and v1.3.**
+- **41 — Batch-end checks and v1.4.**
 
-### Batch 9 (v1.4) — Explained
+### Batch 9 (v1.5) — Explained
 
 - **42 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
   tinted its own color"): a side panel lists one card per dial, front (calendar ring, zodiac, Sun
@@ -1006,9 +1073,13 @@ evidence) (owner, 2026-12-09), 27c into 27c–f, and 27e into 27e–h (owner, 20
 - **44 — The guided tour:** on step 33's timeline, the camera moving to each of step 42's
   spotlit dials and the date run to show it working, also written as a movie (owner,
   2026-12-08).
-- **45 — Batch-end checks and v1.4.**
+- **45 — Batch-end checks and v1.5.**
 
 ### Not scheduled
+
+- Ray tracing from Lepine, as a Mac-only extra (owner, 2026-12-10: moved from step 29, since
+  WebGPU has none): bronze reflecting bronze, the stones' sparkle; it would honor the cutaway
+  defined in step 19b.
 
 - The education piece: writing, not the app.
 - Switchable reconstructions: blocked by data.

@@ -48,7 +48,7 @@ little is cut.
 - **The cut is data** (`Cut`, in the Renderer): a line (b1's axis) and two planes through it, each
   with a normal pointing into the wedge. A point is removed when it is on the normal side of both.
   Equal normals make one plane, a half-section. The App's `Cutaway` turns a kind, an angle and an
-  amount open into this; step 29's ray tracer can take the same value.
+  amount open into this; a ray tracer, if one is built, can take the same value.
 - **Opening:** the wedge widens about its middle from nothing to its full 180° or 90° as the amount
   goes from 0 to 1. Each normal is the wedge's middle direction turned by half the wedge's width
   less 90°, one way for each plane, so at 180° both equal the middle direction.

@@ -94,6 +94,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   - Arbor and dial positions: measured where the evidence is clear, chosen where not, each marked
     (step 3).
   - Plates: each can be shown or hidden, to see the gearing.
+- A web version after v1.0 and before Real light, in this repo, steps W1, W2, …; Real light
+  without ray tracing; age a setting, new or used (owner, 2026-12-10: `docs/plan.md`, Batch W
+  and Batch 6).
 ### Rules a step in any area can break
 
 - Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `Viewer.earliest`,
