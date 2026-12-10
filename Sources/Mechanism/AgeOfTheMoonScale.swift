@@ -40,12 +40,13 @@ public enum AgeOfTheMoonScale {
     }
 
     /// The days' numbers in Greek numerals (`BackDialLayout.greekNumeral`), each in the
-    /// middle of its day, halfway along the strokes, tops facing out.
-    public static func lettering() -> [Lettering] {
+    /// middle of its day, halfway along the strokes, tops facing out; in English, in digits.
+    public static func lettering(_ language: LetteringLanguage = .greek) -> [Lettering] {
         let radius = (strokeSpan.lowerBound + strokeSpan.upperBound) / 2
         return (1...numberedDays).map { day in
-            Lettering(text: BackDialLayout.greekNumeral(day), around: PlanePoint.origin, radius: radius,
+            Lettering(text: BackDialLayout.numeral(day, language), around: PlanePoint.origin, radius: radius,
                       clockwiseFromTwelve: (Double(day) - 0.5) * dayDegrees, height: letterHeight)
+                .written(in: language)
         }
     }
 

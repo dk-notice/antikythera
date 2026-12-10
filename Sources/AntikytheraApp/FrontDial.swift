@@ -140,23 +140,25 @@ struct FrontDial {
         let name: String
     }
 
-    /// Fixed on the plate: the plate round the dial, the zodiac band, the sink's floor, the zodiac's engraving.
+    /// Fixed on the plate: the plate round the dial, the zodiac band, the sink's floor.
     private let plate: [Part]
+    /// The zodiac's engraving, fixed on the plate, in each language of its signs (step 27h).
+    private let zodiac: [LetteringLanguage: [Part]]
     /// For each kind of ring, the sink's drilled floor, fixed on the plate: the pieces round the
     /// holes that survive, then the rest (step 27f).
     private let sinkFloor: [ReconstructionOptions.CalendarRingKind: [Part]]
     /// Turning with the calendar ring: the ring and, for each kind, its engraving; its peg (placed
     /// at `pegOnRing`).
     private let ring: Part
-    private let ringEngraving: [ReconstructionOptions.CalendarRingKind: [Part]]
+    private let ringEngraving: [ReconstructionOptions.CalendarRingKind: [LetteringLanguage: [Part]]]
     private let peg: Part
     /// The display's discs, the Date's and the Sun's, each turning with its pointer; the planets',
     /// each turning with its stone; the eclipse-limit triangles on the Sun's ring.
     private let dateDisc: Part, sunDisc: Part
     private let planetDiscs: [Planet.Name: Part]
     private let eclipseLimits: Part
-    /// The Age of the Moon scale on the Sun's ring (step 26c).
-    private let ageOfTheMoon: Part
+    /// The Age of the Moon scale on the Sun's ring (step 26c), in each language of its numerals.
+    private let ageOfTheMoon: [LetteringLanguage: Part]
     /// Each planet ring's synodic marks and index letters, each in its mark's frame, turned to
     /// where the mark stands on its ring (`SynodicScale.degrees`, which the calibration sets).
     private let synodicMarks: [(mark: SynodicScale.Mark, part: Part)]
@@ -195,15 +197,21 @@ struct FrontDial {
                  z: FrontLayout.plateMiddle, material: .bronze, name: "Dial Plate"),
             Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontLayout.dialPlateHole, outer: FrontLayout.calendarInner, thickness: t)),
                  z: FrontLayout.plateMiddle, material: .bronze, name: "Dial Plate"),
-            // The zodiac's engraving in two parts, what Fragment C keeps and the rest, so the
-            // evidence view tells them apart; together they are the whole (step 27f).
-            Part(mesh: try renderer.upload(FrontScalesShape.zodiac(width: engraving, depth: depth, drawing: .surviving)),
-                 z: Self.engravingMiddle, material: .engraving, name: "Zodiac Scale"),
-            Part(mesh: try renderer.upload(FrontScalesShape.zodiac(width: engraving, depth: depth, drawing: .lost)),
-                 z: Self.engravingMiddle, material: .engraving, name: "Zodiac Scale, reconstructed"),
         ]
+        // The zodiac's engraving in two parts, what Fragment C keeps and the rest, so the
+        // evidence view tells them apart; together they are the whole (step 27f).
+        var zodiacs: [LetteringLanguage: [Part]] = [:]
+        for language in LetteringLanguage.allCases {
+            zodiacs[language] = [
+                Part(mesh: try renderer.upload(FrontScalesShape.zodiac(width: engraving, depth: depth, drawing: .surviving, language: language)),
+                     z: Self.engravingMiddle, material: .engraving, name: "Zodiac Scale"),
+                Part(mesh: try renderer.upload(FrontScalesShape.zodiac(width: engraving, depth: depth, drawing: .lost, language: language)),
+                     z: Self.engravingMiddle, material: .engraving, name: "Zodiac Scale, reconstructed"),
+            ]
+        }
+        zodiac = zodiacs
         var floors: [ReconstructionOptions.CalendarRingKind: [Part]] = [:]
-        var engravings: [ReconstructionOptions.CalendarRingKind: [Part]] = [:]
+        var engravings: [ReconstructionOptions.CalendarRingKind: [LetteringLanguage: [Part]]] = [:]
         for kind in [ReconstructionOptions.CalendarRingKind.egyptian365, .lunar354] {
             let degrees = FrontDialLayout.holeDegrees(kind)
             let kept = MarkingEvidence.survivingHoles(kind)
@@ -216,12 +224,15 @@ struct FrontDial {
             }
             floors[kind] = [try floor(kept, "Dial Plate"),
                             try floor(Set(degrees.indices).subtracting(kept), "Dial Plate holes, reconstructed")]
-            func scale(_ letters: LetteringShape.Letters, _ name: String) throws -> Part {
-                Part(mesh: try renderer.upload(FrontScalesShape.calendar(kind, width: engraving, depth: depth, drawing: letters)),
+            func scale(_ letters: LetteringShape.Letters, _ language: LetteringLanguage, _ name: String) throws -> Part {
+                Part(mesh: try renderer.upload(FrontScalesShape.calendar(kind, width: engraving, depth: depth, drawing: letters,
+                                                                         language: language)),
                      z: Self.engravingMiddle, material: .engraving, name: name)
             }
-            engravings[kind] = [try scale(.surviving, "Egyptian Calendar Scale"),
-                                try scale(.lost, "Egyptian Calendar Scale, reconstructed")]
+            for language in LetteringLanguage.allCases {
+                engravings[kind, default: [:]][language] = [try scale(.surviving, language, "Egyptian Calendar Scale"),
+                                                            try scale(.lost, language, "Egyptian Calendar Scale, reconstructed")]
+            }
         }
         sinkFloor = floors
         ringEngraving = engravings
@@ -262,8 +273,10 @@ struct FrontDial {
         })
         eclipseLimits = Part(mesh: try renderer.upload(FrontScalesShape.eclipseLimits(depth: BackDialPointers.engravingDepth)),
                              z: Self.limitsMiddle, material: .engraving, name: "eclipse limits")
-        ageOfTheMoon = Part(mesh: try renderer.upload(FrontScalesShape.ageOfTheMoon(width: engraving, depth: depth)),
-                            z: Self.limitsMiddle, material: .engraving, name: "Age of the Moon scale")
+        ageOfTheMoon = try Dictionary(uniqueKeysWithValues: LetteringLanguage.allCases.map { language in
+            (language, Part(mesh: try renderer.upload(FrontScalesShape.ageOfTheMoon(width: engraving, depth: depth, language: language)),
+                            z: Self.limitsMiddle, material: .engraving, name: "Age of the Moon scale"))
+        })
         synodicMarks = try SynodicScale.marks.map { mark in
             (mark, Part(mesh: try renderer.upload(FrontScalesShape.synodicMark(mark, width: engraving, depth: depth)),
                         z: Self.engravingMiddle(onDisc: mark.planet.rawValue), material: .engraving,
@@ -329,11 +342,11 @@ struct FrontDial {
     }
 
     /// The plate round the dial, the zodiac and the calendar ring: drawn with the front plate.
-    func plateItems(at moment: Moment, options: ReconstructionOptions) -> [ScenePart] {
+    func plateItems(at moment: Moment, options: ReconstructionOptions, lettering: LetteringLanguage = .greek) -> [ScenePart] {
         let dials = FrontDials(at: moment, options: options)
         let kind = options.calendarRing
-        var items = (plate + sinkFloor[kind]!).map { draw($0, Self.turned(dials: 0, z: $0.z)) }
-        items += ([ring] + ringEngraving[kind]!).map { draw($0, Self.turned(dials: dials.calendarRing, z: $0.z)) }
+        var items = (plate + zodiac[lettering]! + sinkFloor[kind]!).map { draw($0, Self.turned(dials: 0, z: $0.z)) }
+        items += ([ring] + ringEngraving[kind]![lettering]!).map { draw($0, Self.turned(dials: dials.calendarRing, z: $0.z)) }
         let pegAt = FrontDialLayout.pegOnRing
         items.append(draw(peg, Self.turned(dials: dials.calendarRing, z: peg.z, out: pegAt.y)))
         return items
@@ -341,7 +354,7 @@ struct FrontDial {
 
     /// The display's discs and everything resting on them: drawn with the ring display, so hiding
     /// it shows the gearing and leaves nothing floating.
-    func displayItems(at moment: Moment, options: ReconstructionOptions) -> [ScenePart] {
+    func displayItems(at moment: Moment, options: ReconstructionOptions, lettering: LetteringLanguage = .greek) -> [ScenePart] {
         let dials = FrontDials(at: moment, options: options)
         var items: [ScenePart] = []
         items.append(draw(dateDisc, Self.turned(dials: dials.datePointer, z: dateDisc.z)))
@@ -349,7 +362,8 @@ struct FrontDial {
         if dials.dragonHand != nil {
             items.append(draw(eclipseLimits, Self.turned(dials: dials.sunPointer, z: eclipseLimits.z)))
         }
-        items.append(draw(ageOfTheMoon, Self.turned(dials: dials.sunPointer, z: ageOfTheMoon.z)))
+        let age = ageOfTheMoon[lettering]!
+        items.append(draw(age, Self.turned(dials: dials.sunPointer, z: age.z)))
         for planet in Planet.Name.allCases {
             let disc = planetDiscs[planet]!
             items.append(draw(disc, Self.turned(dials: dials.planets[planet]!, z: disc.z)))

@@ -46,6 +46,9 @@ final class MechanismScene {
     /// The letters the editors restored in each plate's inscriptions, drawn only with the evidence
     /// view's tint on (step 27e), where they stand in the places the lost letters had.
     private let restoredText: [Plate: [(part: Part, name: String)]]
+    /// The back dials' words, the eclipse glyphs' and the rest, in each language (step 27h):
+    /// drawn with the back plate, in the language shown.
+    private let backDialWords: [LetteringLanguage: [(part: Part, material: Material, name: String)]]
     /// b1's brackets on the Main Plate: one mesh, and each bracket's turn from 12 o'clock (step 22).
     private let brackets: [(mesh: MeshHandle, angle: Double)]
     /// The back dials' pointers, each with its dial's name, and where its middle sits front to
@@ -164,10 +167,19 @@ final class MechanismScene {
             Part(mesh: try renderer.upload(LetteringShape.mesh(lines, depth: BackDialPointers.engravingDepth, drawing: letters)),
                  offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
         }
-        // The eclipse glyphs in their Saros cells (`BackDialLayout.glyphMark`).
-        let glyphs = EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark)
-        // The other back inscriptions (step 25a): months, years, skipped days, the small dials' words.
-        let inscriptions = BackDialLayout.dialInscriptions()
+        // The eclipse glyphs in their Saros cells (`BackDialLayout.glyphMark`), and the other back
+        // inscriptions (step 25a): months, years, skipped days, the small dials' words; in each
+        // language (step 27h).
+        var words: [LetteringLanguage: [(part: Part, material: Material, name: String)]] = [:]
+        for language in LetteringLanguage.allCases {
+            let glyphs = EclipseGlyphs.all.flatMap { BackDialLayout.glyphMark($0, language) }
+            let inscriptions = BackDialLayout.dialInscriptions(language)
+            words[language] = [(try dialLettering(glyphs, .surviving), .engraving, "eclipse glyphs"),
+                               (try dialLettering(glyphs, .lost), .engraving, "eclipse glyphs, reconstructed"),
+                               (try dialLettering(inscriptions, .surviving), .engraving, "back dial inscriptions"),
+                               (try dialLettering(inscriptions, .lost), .engraving, "back dial inscriptions, reconstructed")]
+        }
+        backDialWords = words
         // The Back Plate Inscription beside the Saros dial (step 25b).
         let plateInscription = try lettering(BackPlateInscription.lettering(), z: BackDialPointers.engravingMiddle)
         // The Back Cover Inscription on the cover's inside face, read from the front (step 25c),
@@ -226,10 +238,6 @@ final class MechanismScene {
                   .back: [(backPlate, .bronze, "Back Plate"),
                           (try scales(hypothetical: false), .engraving, "back dial scales"),
                           (try scales(hypothetical: true), .paleBronze, "Callippic Scale"),
-                          (try dialLettering(glyphs, .surviving), .engraving, "eclipse glyphs"),
-                          (try dialLettering(glyphs, .lost), .engraving, "eclipse glyphs, reconstructed"),
-                          (try dialLettering(inscriptions, .surviving), .engraving, "back dial inscriptions"),
-                          (try dialLettering(inscriptions, .lost), .engraving, "back dial inscriptions, reconstructed"),
                           (plateInscription, .engraving, "Back Plate Inscription")],
                   .front: parapegmaPlates + [parapegmaInscription] + rivets + catches,
                   // The covers (step 23b), each built in place.
@@ -240,19 +248,20 @@ final class MechanismScene {
                                (coverInscription, .engraving, "Back Cover Inscription")]
                       + (try Case.backCoverCatches.map { (try placed(CaseShape.backCoverCatch($0)), .bronze, Case.backCoverCatchName($0)) })]
         // Fitted clear of every part drawn, whatever the window shows (`PartLabels`), the restored
-        // letters the tint adds included, so a label never covers them (step 27e).
+        // letters the tint adds included, so a label never covers them (step 27e), and the words
+        // in either language (step 27h), so labels stay put when the language changes.
         partLabels = PartLabels(renderer: renderer) { [unowned self] moment, options, plates in
-            self.parts(at: moment, plates: plates, options: options, restored: true)
+            LetteringLanguage.allCases.flatMap { self.parts(at: moment, plates: plates, options: options, restored: true, lettering: $0) }
         }
     }
 
     func scene(at moment: Moment, camera: Camera, plates shown: Set<Plate> = Plate.shownByDefault,
                options: ReconstructionOptions = .standard, evidence: EvidenceView = .off,
                train: Trains.Output? = nil, exploded: ExplodedView = .assembled, cutaway: Cutaway = .closed,
-               labels: Bool = false) -> RenderScene {
+               labels: Bool = false, lettering: LetteringLanguage = .greek) -> RenderScene {
         RenderScene(camera: camera, items: evidence.items(shownParts(at: moment, plates: shown, options: options,
                                                                      evidence: evidence, train: train, exploded: exploded,
-                                                                     labels: labels)),
+                                                                     labels: labels, lettering: lettering)),
                     cut: cutaway.cut)
     }
 
@@ -261,8 +270,10 @@ final class MechanismScene {
     /// with `labels`, each gear carrying its label (step 20b).
     func shownParts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
                     options: ReconstructionOptions = .standard, evidence: EvidenceView = .off,
-                    train: Trains.Output? = nil, exploded: ExplodedView, labels: Bool = false) -> [ScenePart] {
-        var parts = parts(at: moment, plates: shown, options: options, train: train, restored: evidence.tint).filter(evidence.shows)
+                    train: Trains.Output? = nil, exploded: ExplodedView, labels: Bool = false,
+                    lettering: LetteringLanguage = .greek) -> [ScenePart] {
+        var parts = parts(at: moment, plates: shown, options: options, train: train, restored: evidence.tint,
+                          lettering: lettering).filter(evidence.shows)
         if labels { parts = labelled(parts) }
         return exploded.parts(parts, bounds: renderer.bounds)
     }
@@ -282,8 +293,9 @@ final class MechanismScene {
     /// on (`Trains.drawn`, step 17): the rest left out rather than dimmed, as the renderer draws
     /// nothing see-through.
     func parts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
-               options: ReconstructionOptions = .standard, train: Trains.Output?, restored: Bool = false) -> [ScenePart] {
-        let all = parts(at: moment, plates: shown, options: options, restored: restored)
+               options: ReconstructionOptions = .standard, train: Trains.Output?, restored: Bool = false,
+               lettering: LetteringLanguage = .greek) -> [ScenePart] {
+        let all = parts(at: moment, plates: shown, options: options, restored: restored, lettering: lettering)
         guard let train else { return all }
         // Which parts a train has doesn't change with the date: worked out once per train and
         // options, not every frame.
@@ -298,9 +310,10 @@ final class MechanismScene {
     private var trainParts: (train: Trains.Output, options: ReconstructionOptions, names: Set<String>)?
 
     /// Every part drawn at `moment`, with its class; with `restored`, the inscriptions' restored
-    /// letters too (the evidence view's tint, step 27e).
+    /// letters too (the evidence view's tint, step 27e); the dials' words in `lettering` (step 27h).
     func parts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
-               options: ReconstructionOptions = .standard, restored: Bool = false) -> [ScenePart] {
+               options: ReconstructionOptions = .standard, restored: Bool = false,
+               lettering: LetteringLanguage = .greek) -> [ScenePart] {
         var items = gears.map { gear in
             ScenePart(DrawItem(mesh: gear.part.mesh,
                                transform: Self.placed(gear.part.offset, turnedBy: BackGearAngles.angle(of: gear.label, at: moment)),
@@ -338,8 +351,8 @@ final class MechanismScene {
         items += frontGears.items(at: moment, options: options)
         items += circularPlate.items(at: moment, showsPlate: shown.contains(.circular), options: options)
         items += crank.items(at: moment)
-        if shown.contains(.front) { items += frontDial.plateItems(at: moment, options: options) }
-        if shown.contains(.display) { items += frontDial.displayItems(at: moment, options: options) }
+        if shown.contains(.front) { items += frontDial.plateItems(at: moment, options: options, lettering: lettering) }
+        if shown.contains(.display) { items += frontDial.displayItems(at: moment, options: options, lettering: lettering) }
         if shown.contains(.earthDome) { items += frontDial.domeItems(at: moment, options: options) }
         if shown.contains(.main) {
             items += brackets.map { ScenePart(DrawItem(mesh: $0.mesh, transform: Self.placed(.zero, turnedBy: $0.angle), material: .bronze),
@@ -349,6 +362,12 @@ final class MechanismScene {
             items += plates[plate, default: []].map {
                 ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: $0.material),
                           $0.name)
+            }
+            if plate == .back {
+                items += backDialWords[lettering]!.map {
+                    ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: $0.material),
+                              $0.name)
+                }
             }
             guard restored else { continue }
             items += restoredText[plate, default: []].map {

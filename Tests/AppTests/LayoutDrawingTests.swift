@@ -25,7 +25,7 @@ import Mechanism
         #expect(count("divider") == 235 + 223)
         #expect(count("pointer") == 5)
         // A line of text for every line of every glyph mark, as the plate engraves them.
-        #expect(count("glyph") == EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark).count)
+        #expect(count("glyph") == EclipseGlyphs.all.flatMap { BackDialLayout.glyphMark($0) }.count)
         #expect(svg.contains(#"text-decoration="overline">Α</text>"#))
         // The skipped-day runs inside the Metonic spiral, and a line for every other inscription.
         #expect(count("skipped-day-divider") == 47)

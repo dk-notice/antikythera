@@ -111,26 +111,30 @@ public enum FrontDialLayout {
     /// the scale inside the strokes. They read forward in time, clockwise with their tops facing
     /// out, as the back dials' inscriptions do [IAM2016 p.174] (chosen for the front: the
     /// surviving names are too few to show it), so those on the lower half are upside down to a
-    /// reader standing below.
-    public static func signLettering() -> [Lettering] {
+    /// reader standing below. In English, by their meanings (`EnglishLettering.signNames`).
+    public static func signLettering(_ language: LetteringLanguage = .greek) -> [Lettering] {
         let radius = (FrontLayout.zodiacInner + boundary - strokeLength) / 2
         return signNames.enumerated().map { k, name in
-            Lettering(text: name, around: PlanePoint.origin, radius: radius,
-                      clockwiseFromTwelve: FrontLayout.direction(ofLongitude: Fraction(30 * k + 15)).doubleValue,
-                      height: letterHeight)
+            let line = Lettering(text: name, around: PlanePoint.origin, radius: radius,
+                                 clockwiseFromTwelve: FrontLayout.direction(ofLongitude: Fraction(30 * k + 15)).doubleValue,
+                                 height: letterHeight)
                 .losing(MarkingEvidence.lostPlaces(in: [name], reading: MarkingEvidence.signReadings[k])[0])  // step 27f
+            return language == .greek ? line : line.saying(EnglishLettering.signNames[k])
         }
     }
 
     /// The months' names on the ring, unturned, each in the middle of its month, halfway across
-    /// the part of the scale outside the strokes.
-    public static func monthLettering(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365) -> [Lettering] {
+    /// the part of the scale outside the strokes. In English, as `EgyptianCalendar.monthNames`
+    /// spells them.
+    public static func monthLettering(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365,
+                                      _ language: LetteringLanguage = .greek) -> [Lettering] {
         let radius = (boundary + strokeLength + FrontLayout.dialRadius - ringClearance) / 2
         let starts = monthStarts(kind) + [dayCount(kind)]
         return monthNames.enumerated().map { k, name in
-            Lettering(text: name, around: PlanePoint.origin, radius: radius,
-                      clockwiseFromTwelve: dayMarkDegrees(Double(starts[k] + starts[k + 1]) / 2, kind), height: letterHeight)
+            let line = Lettering(text: name, around: PlanePoint.origin, radius: radius,
+                                 clockwiseFromTwelve: dayMarkDegrees(Double(starts[k] + starts[k + 1]) / 2, kind), height: letterHeight)
                 .losingAll(!MarkingEvidence.monthsRead.contains(k))  // step 27f
+            return language == .greek ? line : line.saying(EgyptianCalendar.monthNames[k].uppercased())
         }
     }
 

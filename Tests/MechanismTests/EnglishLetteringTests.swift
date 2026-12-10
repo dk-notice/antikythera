@@ -1,0 +1,126 @@
+import Foundation
+@testable import Mechanism
+import Testing
+
+/// The dials' words in English (`EnglishLettering`, step 27h): each says what the edition's
+/// translation says [IAM2016 §3.4, §4.4], the months are spelled letter by letter from the
+/// Greek, and what is lost in the Greek stays lost in the English.
+@Suite struct EnglishLetteringTests {
+    /// Each Metonic month's lines, narrow, wide and short, spell its name as `MetonicCalendar`
+    /// writes it [J2020 Table 2], read across the lines (ΔΩΔΕ|ΚΑΤΕ|ΥΣ is DODEKATEUS, not
+    /// DODEKATEYS).
+    @Test func everyMonthIsSpelledAsItsName() {
+        for (k, forms) in BackDialLayout.monthLines.enumerated() {
+            let name = MetonicCalendar.monthNames[k].uppercased()
+            for lines in [forms.narrow, forms.wide] + [BackDialLayout.shortMonthLines[k + 1]].compactMap({ $0 }) {
+                let spelled = EnglishLettering.transliterated(lines)
+                #expect(spelled.map(\.text).joined() == name, "\(lines)")
+                #expect(spelled.count == lines.count)
+            }
+        }
+        #expect(EnglishLettering.transliterated(["ΔΩΔΕ", "ΚΑΤΕ", "ΥΣ"]).map(\.text) == ["DODE", "KATE", "US"])
+        #expect(EnglishLettering.transliterated(["ΑΓΓΕΛΟΣ"]).map(\.text) == ["ANGELOS"])
+    }
+
+    /// Each Greek letter's Latin letters follow on from the last, so a lost Greek letter maps to
+    /// exactly the Latin letters it became: Φ to PH.
+    @Test func eachLetterKnowsItsLatinLetters() {
+        let spelled = EnglishLettering.transliterated(["ΦΟΙΝΙ", "ΚΑΙΟΣ"])
+        #expect(spelled[0].text == "PHOINI" && spelled[0].places == [[0, 1], [2], [3], [4], [5]])
+        #expect(spelled[1].places == [[0], [1], [2], [3], [4]])
+    }
+
+    /// In every Metonic cell the English lines are lost where the Greek are: a line wholly read
+    /// stays wholly read, a line wholly lost stays wholly lost, and a month's partly read name keeps
+    /// its read letters read, letter for letter.
+    @Test func whatIsLostInGreekIsLostInEnglish() {
+        var partly = 0
+        for cell in 1...235 {
+            let greek = BackDialLayout.monthLettering(cell: cell), english = BackDialLayout.monthLettering(cell: cell, .english)
+            #expect(greek.count == english.count, "cell \(cell)")
+            for (g, e) in zip(greek, english) {
+                #expect(g.lost.isEmpty == e.lost.isEmpty, "cell \(cell): \(g.text) → \(e.text)")
+                #expect((g.lost.count == g.text.count) == (e.lost.count == e.text.count), "cell \(cell): \(g.text) → \(e.text)")
+                if !g.lost.isEmpty && g.lost.count < g.text.count { partly += 1 }
+            }
+        }
+        #expect(partly > 20)
+        // Cell 1 reads Φ̣[οινι-] | κ̣αῖος̣: PHOINI's OINI restored, all of KAIOS read [IAM2016 §4.4 i].
+        let cell1 = BackDialLayout.monthLettering(cell: 1, .english)
+        #expect(cell1.map(\.text) == ["YEAR 1", "PHOINI", "KAIOS"])
+        #expect(cell1[1].lost == [2, 3, 4, 5] && cell1[2].lost.isEmpty)
+    }
+
+    /// The year sign and number read "YEAR n", as the edition translates "(ἔτος) α΄"
+    /// [IAM2016 §4.4 i], in each year's first month and nowhere else.
+    @Test func yearsReadYear() {
+        for cell in 1...235 {
+            let lines = BackDialLayout.monthLettering(cell: cell, .english)
+            let month = MetonicCalendar.month(inCell: cell)
+            let isFirst = month.number == 1 && !month.isRepeat
+            #expect((lines.first?.text == "YEAR \(month.year)") == isFirst, "cell \(cell)")
+            #expect(lines.filter { $0.text.hasPrefix("YEAR") }.count == (isFirst ? 1 : 0), "cell \(cell)")
+        }
+    }
+
+    /// The small dials, the skipped days, the Age of the Moon and the front dial's names, in
+    /// English: digits for numerals, the edition's names for the festivals [IAM2016 §4.4 iii],
+    /// the signs by their meanings, the Egyptian months as `EgyptianCalendar` spells them.
+    @Test func eachDialSaysWhatTheEditionTranslates() {
+        #expect(BackDialLayout.gamesLettering(.english).map(\.text)
+                == ["YEAR 1", "ISTHMIANS", "OLYMPICS", "YEAR 2", "NEMEANS", "NAA",
+                    "YEAR 3", "ISTHMIANS", "PYTHIANS", "YEAR 4", "NEMEANS", "HALIEIA"])
+        #expect(BackDialLayout.exeligmosLettering(.english).map(\.text) == ["8", "16"])
+        #expect(BackDialLayout.skippedDayLettering(.english).map(\.text)
+                == MetonicCalendar.skippedDayByRadius.keys.sorted().map { String(MetonicCalendar.skippedDayByRadius[$0]!) })
+        #expect(AgeOfTheMoonScale.lettering(.english).map(\.text) == (1...AgeOfTheMoonScale.numberedDays).map(String.init))
+        #expect(FrontDialLayout.signLettering(.english).map(\.text)
+                == ["RAM", "BULL", "TWINS", "CRAB", "LION", "MAIDEN", "CLAWS", "SCORPION", "ARCHER", "GOAT-HORNED", "WATER-POURER", "FISHES"])
+        for kind: ReconstructionOptions.CalendarRingKind in [.egyptian365, .lunar354] {
+            #expect(FrontDialLayout.monthLettering(kind, .english).map(\.text) == EgyptianCalendar.monthNames.prefix(12).map { $0.uppercased() })
+        }
+    }
+
+    /// Each English line keeps its Greek line's place, size and room (a Metonic cell's room no
+    /// wider, `cellLettering`'s `cornersInside`): only the words change, and
+    /// the line is marked English, so its 2 is a digit; an index letter is left Greek.
+    @Test func englishLinesStandWhereTheGreekDo() {
+        let greek = EclipseGlyphs.all.flatMap { BackDialLayout.glyphMark($0) } + BackDialLayout.dialInscriptions()
+            + FrontDialLayout.signLettering() + FrontDialLayout.monthLettering() + AgeOfTheMoonScale.lettering()
+        let english = EclipseGlyphs.all.flatMap { BackDialLayout.glyphMark($0, .english) } + BackDialLayout.dialInscriptions(.english)
+            + FrontDialLayout.signLettering(.english) + FrontDialLayout.monthLettering(.egyptian365, .english) + AgeOfTheMoonScale.lettering(.english)
+        #expect(greek.count == english.count)
+        for (g, e) in zip(greek, english) {
+            // A Metonic cell's English lines may be narrower: their corners kept inside the cell.
+            #expect(e.maxWidth.map { $0 <= g.maxWidth! } ?? (g.maxWidth == nil), "\(g.text) → \(e.text)")
+            #expect(g.center == e.center && g.upDegrees == e.upDegrees && g.height == e.height
+                    && g.arcCenter == e.arcCenter && g.readFromBack == e.readFromBack && g.barred == e.barred, "\(g.text) → \(e.text)")
+            // The index letters stay Greek, and are drawn in the engraver's forms.
+            #expect(g.language == .greek && e.language == (e.text == g.text ? .greek : .english), "\(g.text) → \(e.text)")
+        }
+    }
+
+    /// An eclipse glyph reads MOON for Σ and SUN for Η [IAM2016 §4.4 iv], and keeps its index
+    /// letter in Greek, even where that letter is itself a Σ or an Η.
+    @Test func glyphsSayMoonAndSun() throws {
+        for glyph in EclipseGlyphs.all {
+            let greek = BackDialLayout.glyphMark(glyph), english = BackDialLayout.glyphMark(glyph, .english)
+            let symbols = [glyph.isLunar ? "MOON" : nil, glyph.isSolar ? "SUN" : nil].compactMap { $0 }
+            #expect(english.map(\.text) == symbols + [greek.last!.text], "cell \(glyph.cell)")
+            #expect(english.last!.barred == greek.last!.barred)
+            for (g, e) in zip(greek, english) { #expect(g.lost.isEmpty == e.lost.isEmpty, "cell \(glyph.cell)") }
+        }
+        let sigma = try #require(EclipseGlyphs.all.first { $0.index.hasPrefix("Σ") })
+        #expect(BackDialLayout.glyphMark(sigma, .english).last?.text == "Σ")
+    }
+
+    /// A word for a word keeps its share of lost letters along the line: none, all, or the
+    /// letters as far along as the lost ones were.
+    @Test func aWordForAWordKeepsWhatWasLost() {
+        let line = Lettering(text: "ΑΒΓΔ", barred: false, center: PlanePoint(x: 0, y: 0), upDegrees: 0, height: 1)
+        #expect(line.saying("ABCDEFGH").lost.isEmpty)
+        #expect(line.losingAll(true).saying("ABCDEFGH").lost == Set(0..<8))
+        #expect(line.losing([2, 3]).saying("ABCDEFGH").lost == [4, 5, 6, 7])
+        #expect(line.saying("AB").language == .english)
+    }
+}

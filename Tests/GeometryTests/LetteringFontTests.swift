@@ -10,7 +10,7 @@ import Testing
 @Suite struct LetteringFontTests {
     /// Every line of letters the scene engraves, front and back, with each calendar ring.
     static var everyEngravedLine: [Lettering] {
-        var lines = EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark) + BackDialLayout.dialInscriptions()
+        var lines = EclipseGlyphs.all.flatMap { BackDialLayout.glyphMark($0) } + BackDialLayout.dialInscriptions()
             + BackPlateInscription.lettering(drawing: \.isNamed) + BackCoverInscription.lettering(drawing: \.isNamed)
             + ParapegmaInscription.lettering(drawing: \.isNamed) + ParapegmaInscription.indexLettering(strokeWidth: 0.2)
             + FrontCoverInscription.lettering(drawing: \.isNamed) + FrontDialLayout.signLettering() + AgeOfTheMoonScale.lettering()
@@ -19,6 +19,39 @@ import Testing
             lines += FrontDialLayout.monthLettering(kind)
         }
         return lines
+    }
+
+    /// Every line of the dials' words in English (step 27h), front and back, with each calendar ring.
+    static var everyEnglishLine: [Lettering] {
+        EclipseGlyphs.all.flatMap { BackDialLayout.glyphMark($0, .english) } + BackDialLayout.dialInscriptions(.english)
+            + FrontDialLayout.signLettering(.english) + AgeOfTheMoonScale.lettering(.english)
+            + FrontDialLayout.monthLettering(.egyptian365, .english) + FrontDialLayout.monthLettering(.lunar354, .english)
+    }
+
+    /// The English words' letters and digits are the font's own glyphs too, and an English line's
+    /// 2 is the font's digit, not the hooked alpha the Greek "2" is drawn as: "24" on the Age of
+    /// the Moon scale is as wide as the font sets it, narrower than Λ4 (the bug this guards).
+    @Test func englishLettersComeFromTheFontAsTheyAre() {
+        let font = LetteringShape.font(LetteringShape.fontName, size: 1)
+        let lines = Self.everyEnglishLine.filter { $0.language == .english }
+        let characters = Set(lines.flatMap(\.text)).subtracting([" "])
+        #expect(characters.isSuperset(of: Set("0123456789ACEHILMNOSTY-")), "\(String(characters.sorted()))")
+        for character in characters {
+            let units = Array(String(character).utf16)
+            var glyphs = [CGGlyph](repeating: 0, count: units.count)
+            #expect(CTFontGetGlyphsForCharacters(font, units, &glyphs, units.count), "\(character) isn't in the font")
+        }
+        // A straight line at the origin, read from the front: its x runs along the text.
+        let greek = Lettering(text: "24", barred: false, center: PlanePoint(x: 0, y: 0), upDegrees: 0, height: 1.4, readFromBack: false)
+        func width(_ outlines: [Outline]) -> Double {
+            let xs = outlines.flatMap(\.outer).map(\.x)
+            return xs.max()! - xs.min()!
+        }
+        let english = width(LetteringShape.outlines(of: greek.written(in: .english)))
+        let digits = LetteringShape.letterLoops("24", height: 1.4, engraversForms: false).flatMap { $0 }.map(\.x)
+        let engravers = width(LetteringShape.outlines(of: greek))
+        #expect(abs(english - (digits.max()! - digits.min()!)) < 1e-6 && abs(english - engravers) > 0.05,
+                "English \(english), Greek forms \(engravers)")
     }
 
     /// The engraved letters' font is the bundled file (version 6.14, whatever is installed), and every

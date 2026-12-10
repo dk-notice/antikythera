@@ -6,10 +6,11 @@ import Mechanism
 /// lines and month names in the ring's own frame, turned with it by the scene.
 public enum FrontScalesShape {
     /// All of the zodiac's engraving, or only what survives on Fragment C or what doesn't
-    /// (`MarkingEvidence`, step 27f).
-    public static func zodiac(width: Double, depth: Double, drawing letters: LetteringShape.Letters = .all) -> Mesh {
+    /// (`MarkingEvidence`, step 27f), its signs named in `language` (step 27h).
+    public static func zodiac(width: Double, depth: Double, drawing letters: LetteringShape.Letters = .all,
+                              language: LetteringLanguage = .greek) -> Mesh {
         var mesh = EngravingShape.mesh(lines: FrontDialLayout.zodiacLines(surviving: letters.survivingLines), width: width, depth: depth)
-        mesh.append(LetteringShape.mesh(FrontDialLayout.signLettering(), depth: depth, drawing: letters))
+        mesh.append(LetteringShape.mesh(FrontDialLayout.signLettering(language), depth: depth, drawing: letters))
         // The Parapegma's index letters between the strokes (step 26a): only the surviving ones
         // are drawn [IAM2016 §3.4].
         if letters != .lost {
@@ -20,17 +21,17 @@ public enum FrontScalesShape {
 
     /// The same for the calendar ring.
     public static func calendar(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365, width: Double, depth: Double,
-                                drawing letters: LetteringShape.Letters = .all) -> Mesh {
+                                drawing letters: LetteringShape.Letters = .all, language: LetteringLanguage = .greek) -> Mesh {
         var mesh = EngravingShape.mesh(lines: FrontDialLayout.calendarLines(kind, surviving: letters.survivingLines), width: width, depth: depth)
-        mesh.append(LetteringShape.mesh(FrontDialLayout.monthLettering(kind), depth: depth, drawing: letters))
+        mesh.append(LetteringShape.mesh(FrontDialLayout.monthLettering(kind, language), depth: depth, drawing: letters))
         return mesh
     }
 
     /// The Age of the Moon scale on the true Sun's ring, in its pointer's frame
     /// (`AgeOfTheMoonScale`): the day strokes and their numbers.
-    public static func ageOfTheMoon(width: Double, depth: Double) -> Mesh {
+    public static func ageOfTheMoon(width: Double, depth: Double, language: LetteringLanguage = .greek) -> Mesh {
         var mesh = EngravingShape.mesh(lines: AgeOfTheMoonScale.lines(), width: width, depth: depth)
-        mesh.append(LetteringShape.mesh(AgeOfTheMoonScale.lettering(), depth: depth))
+        mesh.append(LetteringShape.mesh(AgeOfTheMoonScale.lettering(language), depth: depth))
         return mesh
     }
 

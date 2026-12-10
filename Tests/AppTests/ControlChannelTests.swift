@@ -401,10 +401,19 @@ import Renderer
         #expect(viewer.labels && viewer.currentScene().items.count > unlabelled)
         #expect(try await Self.send("labels off", to: path) == "labels off\n")
         #expect(!viewer.labels && viewer.currentScene().items.count == unlabelled)
+        // Lettering (step 27h): as many parts drawn, the dials' words swapped for their English
+        // meshes, then back.
+        let greekMeshes = Set(viewer.currentScene().items.map(\.mesh))
+        #expect(try await Self.send("lettering english", to: path) == "lettering english\n")
+        let englishMeshes = Set(viewer.currentScene().items.map(\.mesh))
+        #expect(viewer.lettering == .english && englishMeshes.count == greekMeshes.count && englishMeshes != greekMeshes)
+        #expect(try await Self.send("lettering greek", to: path) == "lettering greek\n")
+        #expect(viewer.lettering == .greek && Set(viewer.currentScene().items.map(\.mesh)) == greekMeshes)
         for refused in ["anchor", "anchor someday", "anchor 3001-01-01", "anchor 3001 BC May 1", "leap-step sometimes", "step-ring now", "moon-phase", "moon-phase carman-di-cocco 1",
                         "moon-phase differential 19", "moon-phase wright", "calendar-ring", "calendar-ring 360",
                         "dragon-hand", "dragon-hand maybe", "planet-calibration", "planet-calibration rounded",
-                        "evidence", "evidence maybe", "hypothetical", "hypothetical off", "labels", "labels maybe"] {
+                        "evidence", "evidence maybe", "hypothetical", "hypothetical off", "labels", "labels maybe",
+                        "lettering", "lettering latin"] {
             #expect(try await Self.send(refused, to: path).hasPrefix("error"), "\(refused)")
         }
     }
