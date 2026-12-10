@@ -215,6 +215,98 @@ public enum BackPlateInscription {
         }
     }
 
+    // MARK: In English (step 27i)
+
+    /// The ordinary lines in IJ2019's translation, line for line as it prints it beside its Greek
+    /// [IJ2019 §2.2, pp.476–477; CC BY 4.0, credited in `ASSETS.md`], keyed by this code's line
+    /// numbers: IJ2019's line 1 is line 0 here, its 21 line 19 (its line 20, a new index row, isn't
+    /// drawn: `lines`). Typed as `EnglishLettering.typed` reads them: the edition's square brackets
+    /// mark the letters it restores, and its "- - -", a stretch it doesn't restore, is `···`. Words
+    /// split where the Greek line breaks are split here too ("co-" / "lor"). The index rows have no
+    /// English: they stay Greek, as the translation prints them (owner, 2026-12-10). Where IJ2019
+    /// corrects the engraver (lines 10 and 15), the translation follows the correction.
+    public static let english: [Int: String] = [
+        0: "[From the East, they wheel]",                // IJ 1
+        1: "[about and also sub]sid[e]",                 // IJ 2
+        2: "[to the ···; s]mall-(sized); [and] t[he]",   // IJ 3
+        3: "[color (is) da]rk:",                         // IJ 4
+        5: "From the No[rtheast], they wheel abou[t]",   // IJ 6
+        6: "and also [sub]side t[o]",                    // IJ 7
+        7: "the Southwest; medium-(sized); and the co-", // IJ 8
+        8: "lor (is) black:",                            // IJ 9
+        10: "From the Northwest, they wh[eel]",          // IJ 11
+        11: "about and a[lso]",                          // IJ 12
+        12: "subsid[e]",                                 // IJ 13
+        13: "to the Ea-",                                // IJ 14
+        14: "st; l[arge]-",                              // IJ 15
+        15: "(sized); and the",                          // IJ 16
+        16: "color (is)",                                // IJ 17
+        17: "fiery-red:",                                // IJ 18
+        19: "Fr[om the We]-",                            // IJ 21
+        20: "st, [they]",                                // IJ 22
+        21: "wheel [a]-",                                // IJ 23
+        22: "bo[ut to]",                                 // IJ 24
+        23: "the South an[d]",                           // IJ 25
+        24: "they sub-",                                 // IJ 26
+        25: "side to the E[a]-",                         // IJ 27
+        26: "st; me-",                                   // IJ 28
+        27: "dium-(sized); and the col-",                // IJ 29
+        28: "or (is) black:",                            // IJ 30
+        30: "From the South, they",                      // IJ 32
+        31: "wheel about and",                           // IJ 33
+        32: "also subside",                              // IJ 34
+        33: "to the East;",                              // IJ 35
+        34: "small-(sized); and the color",              // IJ 36
+        35: "(is) black:",                               // IJ 37
+    ]  // [IJ2019 §2.2, pp.476–477]
+
+    /// How far in from its place's edge a line's first letter stands, as on the drawing
+    /// (`drawn`: a line's start is its first drawn letter's edge plus 0.45 mm). An English line's
+    /// ink starts there.
+    static let firstLetterInset = 0.45  // chosen: as `drawn`'s starts (step 27a)
+    /// The most an English line is squeezed along its length to fit its room: a line that would
+    /// need more is drawn smaller instead, at this squeeze, so no letter loses its shape.
+    public static let englishSqueezeFloor = 0.8  // chosen (step 27i)
+
+    /// The inscription in English (step 27i): each ordinary line one line of English, from where
+    /// its Greek line's first letter stands towards the plate's edge, in the same room
+    /// (`placedLines`), at the Greek's height where it fits, squeezed (to `englishSqueezeFloor`)
+    /// and then made smaller where it doesn't. The index rows stay Greek, letter by letter, as in
+    /// `lettering`. Each line's `lost` letters are the ones the editors restore: the surviving
+    /// ones are drawn on the plate, the lost ones by the evidence view (step 27e). `inkExtent` is
+    /// how far a line of English capitals' ink runs along its length at a height, measured on the
+    /// font (`LetteringShape.inkExtent`), which Mechanism doesn't read.
+    public static func englishLettering(inkExtent: (String, Double) -> ClosedRange<Double>) -> [Lettering] {
+        placedLines.flatMap { line -> [Lettering] in
+            guard let typed = english[line.number] else {
+                return letters(ofLine: line.number).filter(\.isNamed).map { letter in
+                    Lettering(text: String(letter.engraved), barred: letter.barred,
+                              center: PlanePoint(x: line.start - (Double(letter.place) + 0.5) * line.pitch, y: line.y),
+                              upDegrees: 0, height: letterHeight, maxWidth: line.pitch - letterGap, barHeight: barHeight)
+                        .losingAll(letter.isRestored)
+                }
+            }
+            let (text, restored) = EnglishLettering.typed(typed)
+            // Seen from the back the line runs towards smaller x: its ink from `inkStart` down to
+            // `margin` from the plate's edge.
+            let inkStart = line.start - firstLetterInset
+            let room = inkStart - (BackLayout.plate.minX + margin)
+            let natural = inkExtent(text, letterHeight)
+            let width = natural.upperBound - natural.lowerBound
+            let squeeze = min(1, room / width)
+            let height = letterHeight * min(1, squeeze / englishSqueezeFloor)
+            let scale = height / letterHeight  // the extent at the drawn height
+            let inkWidth = min(room, width * scale)
+            let middle = (natural.lowerBound + natural.upperBound) / 2 * scale
+            // The text's frame runs its x towards smaller plate x (read from the back), squeezed
+            // about the ink's middle: its least x, the line's start, lands on `inkStart`.
+            let center = PlanePoint(x: inkStart + middle - inkWidth / 2, y: line.y)
+            return [Lettering(text: text, barred: false, center: center, upDegrees: 0, height: height,
+                              maxWidth: inkWidth < width * scale ? inkWidth : nil)
+                .losing(restored).written(in: .english)]
+        }
+    }
+
     /// The nearest to the dials a line at height `y` may start: `margin` from the dials' edge in
     /// the band its letters fill, up to a bar's top on a line with one (`barTop`). Nil where no
     /// dial reaches that band.

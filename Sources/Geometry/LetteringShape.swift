@@ -106,6 +106,15 @@ public enum LetteringShape {
         return [place(SIMD2(left, y), on: line), place(SIMD2(right, y), on: line)]
     }
 
+    /// How far a line of English's ink runs along its length at `height`, in the text's own frame
+    /// (x along the line, 0 halfway along its typographic width): what an English line's fitting
+    /// needs from the font (`BackPlateInscription.englishLettering`, step 27i). Empty text: 0...0.
+    public static func inkExtent(of text: String, height: Double) -> ClosedRange<Double> {
+        let xs = letterLoops(text, height: height, engraversForms: false).flatMap { $0 }.map(\.x)
+        guard let left = xs.min(), let right = xs.max() else { return 0...0 }
+        return left...right
+    }
+
     /// The letters' outlines in the text's own frame, millimeters: x along the line, y up, the
     /// origin halfway along and halfway up the capitals. Each loop is a closed run of points.
     static func letterLoops(_ text: String, height: Double, font fontName: String = fontName,

@@ -123,4 +123,32 @@ import Testing
         #expect(line.losing([2, 3]).saying("ABCDEFGH").lost == [4, 5, 6, 7])
         #expect(line.saying("AB").language == .english)
     }
+
+    /// A translation's line as typed: in capitals, its square brackets taking no place, the
+    /// letters inside them restored, `·` a blank for lost text the edition doesn't restore
+    /// [IJ2019 §2.2's line 3] (step 27i).
+    @Test func bracketsMarkTheRestoredLetters() {
+        let (text, restored) = EnglishLettering.typed("[to the ···; s]mall-(sized); [and] t[he]")
+        #expect(text == "TO THE    ; SMALL-(SIZED); AND THE")
+        let letters = Array(text)
+        #expect(String(restored.sorted().map { letters[$0] }) == "TOTHE;SANDHE")
+        let plain = EnglishLettering.typed("lor (is) black:")
+        #expect(plain.text == "LOR (IS) BLACK:" && plain.restored.isEmpty)
+    }
+
+    /// The Back Plate Inscription's English (step 27i): every ordinary line has its line of
+    /// IJ2019's translation and no index row has one; line 0, wholly restored in Greek, is wholly
+    /// restored in English, and a line read whole in Greek (16, ΧΡΩΜΑ) is read whole in English.
+    @Test func backPlateLinesHaveIJ2019sTranslation() {
+        let ordinary = Set(0...36).subtracting(BackPlateInscription.indexRows)
+        #expect(Set(BackPlateInscription.english.keys) == ordinary)
+        let zero = EnglishLettering.typed(BackPlateInscription.english[0]!)
+        #expect(zero.restored == Set(zero.text.indices.map { zero.text.distance(from: zero.text.startIndex, to: $0) }.filter {
+            zero.text[zero.text.index(zero.text.startIndex, offsetBy: $0)] != " " }))
+        #expect(EnglishLettering.typed(BackPlateInscription.english[16]!) == ("COLOR (IS)", []))
+        // Line 5 as the translation brackets it: "From the No[rtheast], they wheel abou[t]".
+        let five = EnglishLettering.typed(BackPlateInscription.english[5]!)
+        let letters = Array(five.text)
+        #expect(String(five.restored.sorted().map { letters[$0] }) == "RTHEASTT")
+    }
 }

@@ -18,6 +18,18 @@ import Testing
         return outline + bar.flatMap { [PlanePoint(x: $0.x, y: $0.y + half), PlanePoint(x: $0.x, y: $0.y - half)] }
     }
 
+    /// Every letter the edition names, surviving and restored: in Greek letter by letter, in
+    /// English a line of IJ2019's translation for each ordinary line and the index rows' Greek
+    /// letters (step 27i).
+    func lettering(_ language: LetteringLanguage) -> [Lettering] {
+        switch language {
+        case .greek: Inscription.lettering(drawing: \.isNamed)
+        case .english: english
+        }
+    }
+
+    var english: [Lettering] { Inscription.englishLettering { LetteringShape.inkExtent(of: $0, height: $1) } }
+
     /// The letters read on the plate, line by line, as IJ2019 prints them (outside its square
     /// brackets, dotted letters included; where it corrects the engraver, the plate's letters),
     /// accents and spaces taken out [IJ2019 pp.476–483]; the index rows (4, 9, 18, 29, 36) as
@@ -95,9 +107,10 @@ import Testing
     /// scale by the same margin; the first block lies between the two dials' centers, beside
     /// where they meet, and the second below the Saros dial's center, in the lower right corner
     /// seen from the back (x < 0) [IJ2019 p.470].
-    @Test func everyLetterIsOnThePlateClearOfTheDials() {
+    /// In English too (step 27i), its lines whole.
+    @Test(arguments: LetteringLanguage.allCases) func everyLetterIsOnThePlateClearOfTheDials(language: LetteringLanguage) {
         let plate = BackLayout.plate, margin = Inscription.margin - 1e-6
-        for letter in Inscription.lettering(drawing: \.isNamed) {
+        for letter in lettering(language) {
             for p in points(letter) {
                 #expect(p.x >= plate.minX + margin && p.x < 0 && p.y >= plate.minY + margin && p.y <= plate.maxY - margin,
                         "\(letter.text) at \(p)")
@@ -116,9 +129,9 @@ import Testing
         }
     }
 
-    /// No two letters touch: their outlines' boxes are apart.
-    @Test func lettersDontTouch() {
-        let boxes = Inscription.lettering(drawing: \.isNamed).map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
+    /// No two letters touch: their outlines' boxes are apart. In English, no two lines (step 27i).
+    @Test(arguments: LetteringLanguage.allCases) func lettersDontTouch(language: LetteringLanguage) {
+        let boxes = lettering(language).map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
             let ps = points(letter)
             return (letter.text, ps.map(\.x).min()!...ps.map(\.x).max()!, ps.map(\.y).min()!...ps.map(\.y).max()!)
         }
@@ -212,6 +225,37 @@ import Testing
                 && (atDial || (index + 1 < lines.count && abs(line.start - lines[index + 1].start - Inscription.ecthesisDepth) < 1e-9))
             #expect(atDrawn || (line.start < g.x + drawn.start && (atDial || afterParagraphStart)) || movedToStandOut,
                     "line \(line.number) starts at \(line.start - g.x), drawn at \(drawn.start)")
+        }
+    }
+
+    /// Each English line starts where its Greek line's first letter stands (`firstLetterInset`
+    /// inside its place) and runs towards the plate's edge, in the place of its Greek line; each
+    /// index row stays Greek, in the places `lettering` gives its letters (step 27i).
+    @Test func englishLinesStartWhereTheGreekDo() {
+        let english = english
+        let placed = Dictionary(uniqueKeysWithValues: Inscription.placedLines.map { ($0.number, $0) })
+        let englishLines = english.filter { $0.language == .english }
+        #expect(englishLines.count == Inscription.english.count)
+        for (number, line) in zip(Inscription.english.keys.sorted(), englishLines) {
+            let xs = LetteringShape.outlines(of: line).flatMap(\.outer).map(\.x)
+            let start = placed[number]!.start - Inscription.firstLetterInset
+            #expect(abs(xs.max()! - start) < 1e-6, "line \(number): its ink starts at \(xs.max()!), not \(start)")
+            #expect(abs(line.center.y - placed[number]!.y) < 1e-9 && line.upDegrees == 0, "line \(number)")
+        }
+        let index = english.filter { $0.language == .greek }
+        #expect(index.map(\.text) == Inscription.lettering(drawing: \.isNamed)
+            .filter { l in Inscription.indexRows.contains { abs(placed[$0]!.y - l.center.y) < 1e-9 } }.map(\.text))
+    }
+
+    /// No English line squeezed below `englishSqueezeFloor` (0.8) of the font's own width, nor
+    /// drawn below 85% of the Greek's 1.6 mm: the worst, line 7 (THE SOUTHWEST; MEDIUM-(SIZED);
+    /// AND THE CO-), is 1.42 mm, 89% (step 27i).
+    @Test func englishLinesStayReadable() {
+        for line in english where line.language == .english {
+            let natural = LetteringShape.inkExtent(of: line.text, height: line.height)
+            let squeeze = (line.maxWidth ?? .infinity) / (natural.upperBound - natural.lowerBound)
+            #expect(min(1, squeeze) >= Inscription.englishSqueezeFloor - 1e-9, "\(line.text): squeezed to \(squeeze)")
+            #expect(line.height >= 0.85 * Inscription.letterHeight, "\(line.text): \(line.height) mm")
         }
     }
 }

@@ -21,11 +21,13 @@ import Testing
         return lines
     }
 
-    /// Every line of the dials' words in English (step 27h), front and back, with each calendar ring.
+    /// Every line of the dials' words in English (step 27h), front and back, with each calendar ring,
+    /// and the Back Plate Inscription's (step 27i).
     static var everyEnglishLine: [Lettering] {
         EclipseGlyphs.all.flatMap { BackDialLayout.glyphMark($0, .english) } + BackDialLayout.dialInscriptions(.english)
             + FrontDialLayout.signLettering(.english) + AgeOfTheMoonScale.lettering(.english)
             + FrontDialLayout.monthLettering(.egyptian365, .english) + FrontDialLayout.monthLettering(.lunar354, .english)
+            + BackPlateInscription.englishLettering { LetteringShape.inkExtent(of: $0, height: $1) }
     }
 
     /// The English words' letters and digits are the font's own glyphs too, and an English line's
