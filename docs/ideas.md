@@ -39,6 +39,11 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## Look
 
+- **M1 and M2 Macs** (owner, 2026-12-10: not now; the README says M3 or later): the studio light
+  is a 32-bit float image the GPU must filter, which Apple lists for M3 and later only, so
+  `StudioEnvironment` stops at launch on M1 and M2. A fallback (sampling it by hand, or a 16-bit
+  copy) would open the app to them; it can't be checked on an M3-or-later Mac alone.
+
 - **See-through parts** (owner asked, 2026-12-08): the renderer drawing parts translucent, so
   one train ([one-train.md](features/one-train.md)) shows with the rest ghosted around it, and the
   exploded and cutaway views (steps 19a, 19b) can show context too. Estimated at about one session

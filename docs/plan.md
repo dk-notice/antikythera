@@ -45,6 +45,8 @@ readings stay theirs (owner, 2026-12-09).
   for the dials' words; for the long inscriptions a letter-for-letter Latin transliteration
   is suggested, since the editions' translations are copyrighted.
 - **27i — Batch-end checks and v0.5:** a docs audit and a fresh-eyes review of the inscriptions.
+  The docs audit starts from `docs/tweaks.md`'s "Docs after Batch 5" entry (an outside review's
+  findings, checked 2026-12-10).
 
 ## Later batches (outlines)
 
@@ -108,7 +110,15 @@ known faults fixed, then the checks and the first public release.
   longer passes through its battens nor the Back Cover's bolts through the walls, and the test that
   no part passes another extended to the case's parts; and every turning part checked against the
   case's walls, ledge and battens over `CoverClearanceTests`' dates and options.
-- **28e — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
+- **28e — q1 at its measured size** (owner, 2026-12-10, from an outside review): q1 drawn with
+  its measured outer radius, 5.3 ± 0.2 mm [F2006-SN Notes 3, p.14], not today's chosen 3.19 mm
+  (`FrontGearing.bevelPitch`), and b0 grown to mesh it. A first look: the Moon's parts stand
+  about 2 mm higher (b0 reaches further below the axle), the Earth's dome about 2 mm higher to
+  cover q1 (nearer F2021 Fig. 7's half sphere), so the Front Cover about 4 mm further out
+  (`Case.mouldingDepth`, chosen). To settle in its proposal: where the extra depth goes, and
+  the reference pictures to re-approve with the owner (`FrontDialStackTests`,
+  `CoverClearanceTests`).
+- **28f — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for
   the web version first (owner, 2026-12-10), with the architecture table's change in `CLAUDE.md`:
   - `ArchitectureTests` fails when Mechanism, ModernSky or Geometry uses an Apple-only framework
@@ -117,6 +127,10 @@ known faults fixed, then the checks and the first public release.
     Step W2 empties the list.
   - A `CLAUDE.md` rule for the Renderer: only Metal features WebGPU also has (no tile shaders or
     imageblocks, memoryless targets, programmable blending, mesh shaders, MetalFX or MPS).
+  - Also from the outside review (2026-12-10): `ArchitectureTests` lists the frameworks Renderer
+    may import (today any but AppKit, SwiftUI and AVFoundation pass), and catches `Date.init()`,
+    `NSDate` and `autoupdatingCurrent` as clock reads; `CFBundleVersion` counts up per release
+    instead of always 1 (`scripts/make-app.sh`).
 
 ### Batch W (v1.1) — The web version
 
@@ -139,13 +153,19 @@ Outlines; the batch's proposal settles the details.
   (cmap, loca/glyf with composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and
   Core Graphics; the fallback-font rescaling in `LetteringShape` removed (Aegean has every
   letter). Small helpers on the standard library's SIMD types in place of Apple's `simd`. Every
-  reference picture with letters re-approved with the owner. Step 28e's exception list emptied.
+  reference picture with letters re-approved with the owner. Step 28f's exception list emptied.
 - **W3 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
   as plain number arrays, and our own small WASI shim in JavaScript (no JavaScriptKit).
+  The front dial's depth stack and `q1Spin` (`FrontDial.swift`, `BackDialPointers.swift`, about
+  100 lines of chosen depths in the App) move to Mechanism or Geometry first, so the web side
+  doesn't copy them (outside review, 2026-12-10).
 - **W4 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
   both look the same: checked against the Mac reference pictures within a stated tolerance, as
   two GPUs never match pixel for pixel. Our own mipmap pass, the studio image at 16-bit float,
   4× multisampling; a clear message where the browser has no WebGPU (no WebGL fallback).
+  The uniform structs are written by hand in Swift and Metal (`FrameRenderer.swift`,
+  `MeshShading.h`, `Shaders.metal`, `Environment.metal`) and WGSL would make a third copy: a
+  test of their field offsets and sizes comes with it (outside review, 2026-12-10).
 - **W5 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
   Side, orbit, zoom and pan, in HTML matching the Mac app's bar. The Linux CI and GitHub Pages
   publishing set up, and `CLAUDE.md`'s "No CI" rule rewritten to match.

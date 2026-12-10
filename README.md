@@ -23,7 +23,7 @@ outside models or images of the mechanism are included.
 
 **[The latest release](https://github.com/dk-notice/antikythera/releases/latest)**: download
 `Antikythera-v….zip`, open it, and move `Antikythera.app` to Applications. It needs a Mac with
-Apple silicon and macOS 27 or later. The app is signed and notarized by Apple, so macOS asks once,
+Apple silicon (M3 or later) and macOS 27 or later. The app is signed and notarized by Apple, so macOS asks once,
 the first time, whether to open an app downloaded from the internet. What each version adds:
 [CHANGELOG.md](CHANGELOG.md).
 
@@ -135,7 +135,7 @@ pictures and movies also take `--plates`, `--train`, `--explode`, `--cutaway`, `
 
 ## Build from source
 
-Needs a Mac with Apple silicon, macOS 27 or later, and Xcode 27 with its Metal toolchain (Xcode →
+Needs a Mac with Apple silicon (M3 or later), macOS 27 or later, and Xcode 27 with its Metal toolchain (Xcode →
 Settings → Components). From the repository root:
 
 ```
