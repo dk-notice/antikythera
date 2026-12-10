@@ -68,6 +68,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 26c | The display rings' markings ([ring-markings.md](features/ring-markings.md)): the Age of the Moon scale on the true Sun's ring, divided by the mechanism's month; each planet ring's stations and greatest elongations marked where the model puts them, with F2021 Fig. 8's index letters Α to Ω into the Front Cover Inscription's lines; the Earth's dome over the Moon pointer's hub, 12 mm in radius as measured on Fig. 7; index letters on the rings only (owner, 2026-12-09) |
 | 27a | The back inscriptions placed from the papers' figures: the Back Plate Inscription's lines where Iversen's drawing puts them ([back-plate-inscription.md](features/back-plate-inscription.md); IJ2019 Fig. 1, scaled by the dial it draws), each block at the edition's 3.0 mm spacing centered on the drawing (owner, 2026-12-09); the Back Cover Inscription's height left to its rule, no figure showing it against a fixed point ([back-cover-inscription.md](features/back-cover-inscription.md)); measured on the figures only, not NYU's PTMs (owner, 2026-12-09) |
 | 27b | The front inscriptions placed from the papers' figures: the Parapegma's columns across the plates from IAM2016's drawings of the front face, Figs. 3.1 and 3.10, with Fragment C laid in place for col. ii's start (4.4 mm right of the middle) and col. i's end, and over-long lines narrowed to as tight as 2.69 mm ([parapegma.md](features/parapegma.md)); the zodiac's index letters left as chosen, Fig. 3.2 too coarse; the Front Cover's offsets checked against F2021 Fig. 1b, agreeing on Fragment G, IAM2016's join of Fragment 29 kept (owner, 2026-12-09) ([front-cover-inscription.md](features/front-cover-inscription.md)) |
+| 27c | The engraved letters' look: every engraved Greek letter in George Douros's Aegean font, bundled with Geometry and made from the file, not looked up by name; the hooked alpha (the papers' "2", line 29 and Saros cell 213), the 6 as an Ε without its middle stroke, Θ with a central dot and the Back Cover's narrow oval Θ drawn from IAM2016's descriptions (owner, 2026-12-10); a bar rises to clear Aegean's taller Φ, the Front Cover's bars lowered to 0.585 ([lettering.md](features/lettering.md)) |
 
 ## Batch-end checks
 
@@ -881,7 +882,10 @@ evidence) (owner, 2026-12-09), and 27c into 27c–f (owner, 2026-12-10).
     ([front-cover-inscription.md](features/front-cover-inscription.md)).
   - Split again into 27c–f (owner, 2026-12-10): the letters' look first, so every reference
     picture changes once and the later sub-steps build on the final letters.
-  - **27c — The engraved letters' look** (owner, 2026-12-09):
+  - **27c — The engraved letters' look:** done (2026-12-10) ([lettering.md](features/lettering.md)).
+    Found while building: Aegean's Φ stands 7% above and below the capitals, so a bar over it
+    rises (owner, 2026-12-10); IAM2016 §2.4 also describes the 6 and both thetas, drawn in this
+    step too (owner, 2026-12-10). As planned (owner, 2026-12-09):
     - **The Aegean font** (George Douros; in `reference/aegean-font/`, whose note says "Public
       Domain") for every engraved Greek letter, on the dials and in all the inscriptions, in
       place of Helvetica: bundled with Geometry, credited in `ASSETS.md` (owner's OK for the

@@ -77,6 +77,12 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat drawing of a cover's
   inscribed face (`--layout --face back-cover`, as the back face's), or the cover shown on its
   own taken off and turned round, would let it be read whole.
+- **More of the engraver's letter forms** (step 27c): IAM2016 §2.4 notes the Front Cover's two
+  forms of Ξ (three strokes, or three crossed by a vertical, used for numerals and on the
+  zodiac), sigmas with diverging or parallel strokes, small raised omicrons, imitation serifs, and
+  a likely cursive omega in the Back Plate Inscription's line 4 (typed Ω by the edition). Drawing
+  them would mean typing which form stands where, letter by letter, beyond the editions' text
+  ([lettering.md](features/lettering.md)).
 - **Lettering: both** (**Planned: step 27f**; owner, 2026-12-06): a setting switching between Greek capitals as
   inscribed and English labels and transliterations.
 - **Guide mode** (**Planned: step 42**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own

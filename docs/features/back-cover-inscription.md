@@ -72,7 +72,7 @@ Each line's comment gives the edition's line as printed. Some details are left t
 - letters 2.0 mm tall, a letter every 2.2 mm along a line;
 - lines 3.5 mm apart in Part I and 3.7 mm in Part II (measured on Fragment 19).
 
-Each letter is centered in its place, so the spacing is the measured one, whatever Helvetica's
+Each letter is centered in its place, so the spacing is the measured one, whatever the font's
 own.
 
 **Where the lines go** (`BackCoverInscription.placedLines`):
@@ -146,7 +146,8 @@ of the face towards the back plate, as the back plate's letters stand off its ba
 - Restored letters aren't drawn. Showing them is for step 27e's evidence view.
 - Every letter has the same spacing, 2.2 mm; the measured lines range from 1.9 to 2.6 mm a
   letter [IAM2016 §5.2].
-- Letters are Helvetica capitals, all one height, not the plate's own letter forms.
+- Letters are the Aegean font's capitals, all one height; of the engraver's own letter forms
+  only the 6 and the oval Θ are drawn ([lettering.md](lettering.md)).
 - The numeral 235's bar is drawn over each of Σ and Λ separately, so it shows as two short bars
   with a gap, not one.
 - From the back, with the cover on, the inscription can't be seen (it faces the back plate), and

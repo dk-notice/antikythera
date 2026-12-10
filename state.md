@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-09 (step 27b done: the front inscriptions placed from the figures)
+Updated: 2026-12-10 (step 27c done: the engraved letters' look)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -42,10 +42,13 @@ Keeping it short without losing anything:
   the Back Cover's height stays its rule, as no figure fixes it. Step 27b done: the Parapegma's
   columns placed from IAM2016's drawings of the front face; the Front Cover's offsets checked
   against F2021 Fig. 1b, IAM2016's join of Fragment 29 kept (owner, 2026-12-09).
-- Next: step 27c, lettering and evidence (the Aegean font, the hooked alpha, IJ2019's readings,
-  the evidence view for the inscriptions).
+- 27c split again into 27c–f (owner, 2026-12-10). Step 27c done: every engraved letter in the
+  bundled Aegean font, the hooked alpha, the 6 and both thetas drawn in the engraver's forms
+  ([lettering.md](docs/features/lettering.md)).
+- Next: step 27d, IJ2019's readings of the Back Plate Inscription's ordinary lines; then 27e
+  (the evidence view for the lettering, with the catches bug) and 27f (Greek or English).
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
-  for the owner), the evidence view's catches (folded into step 27c), and a test of turning parts
+  for the owner), the evidence view's catches (folded into step 27e), and a test of turning parts
   against the walls.
 
 ## Decisions that steer future work
@@ -161,6 +164,13 @@ Only what a step in any area must respect, one line each, with who decided and w
   letters clear of each other, each bar over its own line) and the letters, 0.05 mm proud of the
   outside face, `CoverClearanceTests`. Its text is IAM2016's; the whole-face cover is not wanted
   (owner, 2026-12-09).
+- Every engraved Greek letter is made from the bundled `Aegean.ttf` (`LetteringShape.aegean`),
+  never a font looked up by name; the papers' `2`, `Ϛ` and `Θ` stay typed as the editions print
+  them and are drawn by `DrawnLetter` (the Back Cover's thetas handed over as
+  `Lettering.ovalTheta`). A new character in any lettering must be a glyph of the font or a drawn
+  letter (`LetteringFontTests`), and a bar clears the letters under it
+  (`LetteringShape.barClearance`; owner, 2026-12-10: Aegean's tall Φ kept). The app bundle carries
+  Geometry's resource bundle (`scripts/make-app.sh`).
 - The planet rings' synodic marks stand where turning the model finds each event, worked out in
   closed form from each train's geometry plus the ring's calibration turn (`SynodicScale.degrees`);
   a change to a train, a pin geometry or the calibration must keep `SynodicScaleTests` passing (the

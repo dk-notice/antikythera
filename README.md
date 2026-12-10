@@ -164,7 +164,8 @@ The reconstruction and its numbers come from the papers listed in
 [docs/research.md](docs/research.md#sources), above all the work of Tony Freeth and the
 Antikythera Mechanism Research Project and of the UCL Antikythera Research Team. The rendering
 and gear-engine approach come from [Lepine](https://github.com/dk-notice/lepine), a sister
-project. The studio light is "Studio Small 09" by Sergej Majboroda (Poly Haven, CC0). Built with
+project. The studio light is "Studio Small 09" by Sergej Majboroda (Poly Haven, CC0). The engraved
+Greek letters are cut in George Douros's Aegean font ("free for any use"). Built with
 [Claude Code](https://claude.com/claude-code).
 
 Code: MIT license ([LICENSE](LICENSE)).

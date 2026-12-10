@@ -36,12 +36,13 @@ included), a small letter for a restored one, `·` for a lost letter not restore
 erased letter, `_` for a letter's width left blank (the edition's *v*), and a combining macron
 after a barred letter. Accents, word spaces, punctuation and line-end hyphens are left out; the
 plate has none. Line 0 is wholly lost and left empty; line 4 lost its first ten or so letters
-[IJ2019 p.478]. The index rows' special symbol is drawn as `2`, the dial's own glyph for cell 213
-([eclipse-glyphs.md](eclipse-glyphs.md)).
+[IJ2019 p.478]. The index rows' special symbol is typed `2`, as the dial's own glyph for cell 213
+([eclipse-glyphs.md](eclipse-glyphs.md)), and both are drawn as a hooked alpha
+([lettering.md](lettering.md)).
 
 **Sizes** as measured [IAM2016 §4.4 vi]: letters 1.6 mm tall (Fragment A; 2.0 mm on F, measured
 on CT), lines 3.0 mm apart, a letter every 2.1 mm along a line. Each letter is centered in its
-place, so the spacing is the measured one, whatever Helvetica's own.
+place, so the spacing is the measured one, whatever the font's own.
 
 **Where the lines go** (`BackPlateInscription.placedLines`, worked out once) follows Iversen's
 drawing of the inscription beside the Saros dial [IJ2019 Fig. 1]:
@@ -135,8 +136,9 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
   because the Saros scale's strip outside its last turn is taken as wide as the others
   ([back-dials-3d.md](back-dials-3d.md)), perhaps wider than the original's; the drawing also
   runs them past this model's plate edge.
-- Letters are Helvetica capitals, all one height; the plate's own letter forms (cursive omega,
-  hooked alpha) aren't copied.
+- Letters are the Aegean font's capitals, all one height. Of the plate's own letter forms the
+  hooked alpha (line 29) and the dotted Θ are drawn; the likely cursive omega of line 4 isn't, as
+  the edition types it Ω ([lettering.md](lettering.md)).
 
 ## Decisions
 
@@ -152,5 +154,5 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
   on the papers' figures only, not NYU's PTMs (owner, 2026-12-09). (Step 27a.)
 - Where the dial leaves a paragraph's first line no room to stand out a whole letter, it stands
   out half a letter, so the next line isn't squeezed below 0.7 (line 19). (Step 27a.)
-- The symbol drawn as `2`, as the dial's glyph for cell 213, so the row and the glyph it names
-  match. (Step 25b.)
+- The symbol typed as `2`, as the dial's glyph for cell 213, so the row and the glyph it names
+  match; both are drawn as a hooked alpha (step 27c). (Step 25b.)
