@@ -199,9 +199,8 @@ the same material, so the plain look is exactly as before.
 - The holes are hidden under the ring unless it is cut away or exploded.
 - A letter the editions read as uncertain (dotted) counts as surviving, as in the long
   inscriptions; the glyphs' hour lines, never drawn, are left out.
-- Restored text that doesn't fit: the Back Plate's line 0 stands 5.8 mm above IJ2019's drawn
-  place for it (step 27g re-sets the inscriptions as a whole), and four Front Cover lines are
-  narrowed to fit their restored endings ([front-cover-inscription.md](front-cover-inscription.md)).
+- Restored text that doesn't fit: four Front Cover lines are narrowed to fit their restored
+  endings ([front-cover-inscription.md](front-cover-inscription.md)).
 - The Callippic Scale is hidden with the hypothetical parts.
 - In the plain look, m3, n1, n3, the Strap, the Circular Plate and the Date tube are pale, though
   they are reconstructed, not hypothetical. The plain legend says "hypothetical or inferred".

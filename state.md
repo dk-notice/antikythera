@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (outside review triaged; step 27f done)
+Updated: 2026-12-10 (step 27g done)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -53,8 +53,12 @@ Keeping it short without losing anything:
   class, the catches' classes fixed ([evidence-view.md](docs/features/evidence-view.md)).
 - Step 27f done: the dials' markings split into what the editions read and the reconstructed
   rest, blue with the tint, the plain look unchanged ([evidence-view.md](docs/features/evidence-view.md)).
-- Next: 27g (every inscription re-set as a whole, owner's idea 2026-12-10), 27h (Greek or
-  English), 27i (batch-end checks, v0.5). Then
+- Step 27g done, narrowed to the Back Plate Inscription (owner, 2026-12-10): each block at the
+  line spacing of Iversen's drawing (2.47 and 2.93 mm) instead of the edition's 3.0 mm mean, so
+  line 0 fits its room; bars just over their letters; line 29 without `·ΛΞ`
+  ([back-plate-inscription.md](docs/features/back-plate-inscription.md)). The other three
+  inscriptions and the plates' sizes unchanged.
+- Next: 27h (Greek or English), 27i (batch-end checks, v0.5). Then
   batch 5b (owner, 2026-12-10): the views reworked, credit on exports, Carman & Di Cocco's gears,
   the case in the exploded view, q1 at its measured size, M1 and M2 Macs (owner, 2026-12-10), v1.0. An outside
   review (2026-12-10) was checked item by item and filed: `docs/bugs.md`, `docs/tweaks.md`, and
