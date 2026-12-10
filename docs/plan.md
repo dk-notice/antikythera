@@ -884,6 +884,17 @@ evidence) (owner, 2026-12-09).
     Each line's source noted on the feature page; the readings from IJ2019 pp. 478–483, line by
     line, not from a summary of it. Mind the numbering: IJ2019's line numbers run one higher than
     IAM2016's from line 1, two higher after its new line 20.
+    And the engraved letters' look (owner, 2026-12-09):
+    - **The Aegean font** (George Douros, version 6.14, "free for any use"; in
+      `reference/aegean-font/`, not yet in the repository) for every engraved Greek letter, on
+      the dials and in all the inscriptions, in place of Helvetica: bundled with Geometry,
+      credited in `ASSETS.md` (owner's OK for the outside font given 2026-12-09). It has the
+      capitals, Ϲ, Ϛ and ω; bars stay drawn by `LetteringShape`. Every reference picture
+      changes and is re-approved with the owner.
+    - **The "2" symbol drawn as a hooked alpha**, the numeral 1000 [IAM2016 §4.4 vi, comment to
+      line 29; IJ2019 pp. 487–488], in the Back Plate Inscription's line 29 and on the Saros
+      dial's cell 213, not as the digit. Freeth 2014's "3" and "4" stay digits: their shapes are
+      unknown.
 - **28 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release.
 
