@@ -211,7 +211,6 @@ b1's central disk and rivets, the pillars, and q1 (Fragment C).
 - **The Strap is drawn pale:** none survives, only the short pillars it sat on (step 7c). Its
   evidence class is reconstructed, inferred from the pillars [F2021-SI §5.2]: the evidence view
   tints it blue ([evidence-view.md](evidence-view.md), step 11).
-
 - The gearing on b1's front: each gear's turns relative to b1 from its teeth in `FrontGearing`,
   its axis and layer in `FrontGearLayout`, its angle in `FrontGearAngles`. A change must keep
   `FrontGearingTests` passing (pin gears at the period relations, each follower agreeing with its

@@ -258,7 +258,6 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 - The 2021 Front Cover over the dial only; the whole-face cover some have proposed is not offered
   (owner, 2026-12-08; not wanted, owner, 2026-12-09): the evidence doesn't settle it [FJ2012
   §1.4.1], and the inscription fits the 2021 cover ([front-cover-inscription.md](front-cover-inscription.md)).
-
 - The case (`Case`) holds every plate and the crank's axle; it is the one part with no holder
   and no gap, and every chain of holders ends at it
   (`ConnectionAuditTests/everyChainOfHoldersEndsAtTheCase`). A change to a plate's size, a back

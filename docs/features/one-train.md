@@ -192,7 +192,6 @@ Two one-off checks:
 - Shafts and the nested tubes are bearings, not carriers: following them brought the Moon's input
   (e2, d, c) into the Saros train (step 17). They are still drawn under the train's gears, so
   pulled apart a fixed pair (l1, l2) stays joined (owner, 2026-12-08, after step 19a).
-
 - Each output's train is worked out by `Trains` from `Connections` (drives, plus holders that
   carry a part round; bearings, the back shafts and nested tubes, and fixed holders left out),
   never typed in; its turns come from the teeth and must end at the rate the model gives that

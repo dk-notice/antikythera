@@ -233,7 +233,6 @@ the same material, so the plain look is exactly as before.
   IAM2016 §3.9 says; the bearing at its lower left, a rivet hole and a "vestigial feature" the
   edition calls "suitably positioned", is not counted as surviving. The Back Cover's bottom right
   catch stays surviving though IAM2016 §5.2 doubts the piece is the cover's.
-
 - The four long inscriptions type restored letters as small letters; `lettering(drawing:)` lays
   out the surviving ones (the plain look) or the restored ones, which the scene draws only with
   the tint (`MechanismScene.parts(restored:)`). A change to an inscription's text or placement

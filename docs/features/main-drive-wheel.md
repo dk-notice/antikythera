@@ -118,7 +118,6 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
   which the 2021 papers don't give (step 16b).
 - b1's tooth circles are its own published radii [F2021-SI Table S8], not worked out from the
   papers' average module of 0.5, which would make it too small (step 1).
-
 - Front rings, the zodiac's place, the Date pointer on b1, pillars and plates are in
   `FrontLayout`; b1's angle comes from `MainDrive.turnsAtEpoch`, so the Date pointer stays on the
   mean Sun (`FrontLayoutTests`).

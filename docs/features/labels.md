@@ -198,7 +198,6 @@ shade of its part's tint.
   under the gears was found unreadable (step 20c).
 - Screen callouts with leader lines (readable at any zoom) were considered and parked in
   `docs/ideas.md`: with about 70 gears they would crowd the view (step 20b).
-
 - Every gear the scene draws is in `GearLabel.gears` and hands its face (mesh, holes, what passes
   through it) to `GearLabels` where it is drawn; its label's text comes only from `GearLabel`
   (`Connections`' name and class, `Evidence.fragment`). A new gear, or a part placed against a

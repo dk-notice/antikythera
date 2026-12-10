@@ -211,7 +211,6 @@ date.
 - **k1 by whole teeth, exactly:** so the Moon's train stays meshed (step 8d).
 - **The panel anchors to the date shown,** with a button to anchor again, rather than a date field
   of its own; the bar's date controls pick the date (step 8d).
-
 - Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`):
   shifts in days, the Date pointer and ring by whole holes (`dateHoles`), the planets by their
   places (`Planet.Calibration`), handed over by the App's `Anchoring`

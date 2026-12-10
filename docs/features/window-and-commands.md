@@ -156,7 +156,7 @@ scripts/control.sh date -204-08-11T20:51     # show that moment; "205 BC May 12 
 scripts/control.sh step -1 month             # step: a whole number of days, months or years
 scripts/control.sh run 30                    # run on at 30 days a second (negative: backwards); stop stops it
 scripts/control.sh camera 30 20 400          # orbit and zoom: yaw°, pitch°, distance in mm; three more numbers pan
-scripts/control.sh plates back               # which plates to draw
+scripts/control.sh plates back               # which plates to draw; by default all but the two covers
 scripts/control.sh capture frame.png         # save the window's frame
 scripts/control.sh readout                   # as --readout prints it
 scripts/control.sh defaults                  # every setting back to its default, the saved ones forgotten
@@ -165,11 +165,13 @@ scripts/control.sh defaults                  # every setting back to its default
 The commands are the ones in the tables above, plus `now`, `epoch`, `crank <turns>`,
 `view front|back|side`, `capture`, `readout`, `video` ([video.md](video.md)) and `about`; the
 full list is `ControlCommand.swift`. Each prints the window's reply, one line such as
-`date -0204-08-11 20:51:00` (one line per reading for `readout`), or a line starting `error:`
+`date -0204-08-11 20:51:00` (one line per reading for `readout`; `run 30` answers `running 30 days a second from <date>`,
+`stop` `stopped at <date>` or `not running; date <date>`), or a line starting `error:`
 and exits 1. `capture` makes a relative file name absolute: the channel itself takes only an
 absolute path ending in `.png`. For a window started with `--control <path>`, add
 `--socket <path>` before the command; `--control <path>` refuses a path that holds anything but
-a socket nobody is listening on, and leaves it alone.
+a socket nobody is listening on, and leaves it alone. A socket left by a window stopped with
+`kill` is replaced by the next `--control`.
 
 An option the command doesn't use, two actions at once (`--render` with `--readout`) and unknown
 commands are refused rather than ignored (the rules are in `LaunchOptions.swift`): a bad option
@@ -251,7 +253,7 @@ and orbits about the point panned to.
 The tests by name, and what each covers, are in [docs/testing.md](../testing.md) (`AppTests`:
 `ControlChannelTests`, `LaunchOptionsTests`, `SavedSettingsTests`, `SettingsPanelTests`,
 `OrbitCameraTests`, `RunningTests`, `DateEntryTests`, `ReadoutTests`, `ReferenceImageTests`;
-`ReconstructionOptionsTests/defaultsArePure2021`). One-off checks:
+and, in `MechanismTests`, `ReconstructionOptionsTests/defaultsArePure2021`). One-off checks:
 
 - Removing the SIGPIPE guard made `ControlChannelTests` crash the test run (one-off, step 1).
 - `build/Antikythera.app` driven with `scripts/control.sh`: readout, date, view, capture and a

@@ -147,6 +147,5 @@ the Facing slider, the easing, and the hatching telling touching parts apart, al
   kinds (step 19b).
 - Not kept between launches: the window opens with nothing cut (owner, 2026-12-08).
 - Default angle 90°, facing the Side view (step 19b).
-
 - Cut colors are exact through the tone mapping (`FrameRenderer.beforeToneMapping`); a change to
   `pbrNeutral` must keep `CutawayTests/cutFacesShowOnlyWhereSomethingIsCut` passing.

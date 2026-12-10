@@ -142,5 +142,4 @@ change of their own.
   without `--last-reset`, so turning manual on never moves a pointer (step 5c).
 - A stopped Saros pointer gives no glyph dates: which cycle its cell belongs to is lost until the
   reset (step 5c).
-
 - A stopped spiral pointer reads exactly 0 or its cell count (`PointerResetTests`).

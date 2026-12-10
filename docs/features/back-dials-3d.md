@@ -263,7 +263,6 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   (step 25a).
 - The edition's numeral mark (΄) left off the numerals, as the plate's own marking isn't
   described (step 25a).
-
 - The back scales' lines, the followers' places, the pointers' sizes and the glyph marks' places
   are in `BackDialLayout` (`BackScaleTests`, `GlyphMarkTests`); the 3D plate and the `--layout`
   drawing both draw them from there. So are the dials' other inscriptions

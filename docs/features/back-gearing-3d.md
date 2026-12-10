@@ -198,7 +198,6 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case and the Fr
 - k2's bracket and e4's posts always drawn, in pale bronze, as our interpretation, not a switch
   (owner, 2026-12-07); the pin shortened to k2's back face so the bracket can pass behind it
   (step 8e).
-
 - Each back gear's angle is `BackGearAngles` (its arbor's turns plus a fixed starting angle);
   a change to a gear's teeth, axis or starting angle must keep `BackGearMeshTests` passing (teeth
   never cross). Layer depths are `BackLayout.layerMiddles`

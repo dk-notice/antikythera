@@ -150,7 +150,6 @@ committed; the tests never use the network.
   sky's true syzygy (step 5a).
 - The plan's "51 surviving glyphs" corrected: 51 are generated; the 22 surviving predictions (11 lunar,
   11 solar) and 17 surviving index letters are among them (owner, 2026-12-06).
-
 - Glyphs come only from the Eclipse Year Model in `EclipseGlyphs`, and so do the dates they
   predict, re-anchored too: `EclipseGlyphs` applies `Reanchor.monthShift`, not the App
   (`EclipseGlyphsTests`); the NASA test expects the one known miss, cell 125

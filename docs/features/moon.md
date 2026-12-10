@@ -148,7 +148,6 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
 - The ratio is a whole number from 2 to 1000: the ancient ones quoted are whole (Eudoxus 9,
   Phidias 12, Aristarchus 19 [CDC2016 §3]), and at 1 the Sun would be no farther than the Moon,
   where the pin-and-slot's geometry fails (step 6a).
-
 - The Moon's uneven train (k1, k2, e6, e1, b3) is `LunarTable`, reached through
   `BackGearAngles.angle`; b3 must keep matching `Moon.longitude` and the pin must stay in k2's
   slot (`LunarTableTests`); k1 and k2 must hit nothing as the table turns

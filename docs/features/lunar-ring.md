@@ -189,7 +189,6 @@ Dragon Hand fitted, else the mean Sun's (step 16a); its train isn't drawn, so no
 - The lunar-day pointer lifts the Moon's parts only with the 354 ring, so the 2021 pictures don't
   change (step 6c); it moved from just above the Date pointer to just above the golden sphere, to
   pass over the Sun's post (owner, 2026-12-07).
-
 - The lunar ring's months come only from `LunarRing`: the pointer from b1 through its train,
   months at mean new moons, the ring at each month's start within half a mark of the pointer
   (`LunarRingTests`).

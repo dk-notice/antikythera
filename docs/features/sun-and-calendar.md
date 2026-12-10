@@ -170,7 +170,6 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
 - Manual works like the pointer reset: the moment the ring was last set right is a field of the
   options value (`LeapStep.manual(lastStep:)`), and switching to manual counts as setting it at
   the moment shown (step 6a).
-
 - The true Sun comes only from `Sun` (the mean Sun through Hipparchos' eccentre), the Egyptian
   date only from `CalendarRing` (one hole every 1461 days, never more than half a day off with
   the automatic step). A change to either, or to the Moon, must keep `SkyTests` passing: they
