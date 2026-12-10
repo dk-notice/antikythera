@@ -41,6 +41,10 @@ readings stay theirs (owner, 2026-12-09).
   how far surviving letters may move from the places measured on the papers' figures (steps
   27a, 27b, 26b), and whether, where a text doesn't fit, a plate's size is what should change.
   Before 27h, so the letters' places change once.
+  Also the Back Plate's line 29 (an index row) loses its `·ΛΞ` (owner, 2026-12-10): IJ2019
+  p.494 finds the traces fit no three letters there, and F2014-SI Fig. S6 reads none; the
+  line becomes `2Π̄ΚΖΦ`. IJ2019's barred Ω before it stays out with its glyph scheme
+  (`docs/ideas.md`); `back-plate-inscription.md`'s Decisions name both editions.
 - **27h — Greek capitals or English, as a setting.** To settle in its proposal: English names
   for the dials' words; for the long inscriptions a letter-for-letter Latin transliteration
   is suggested, since the editions' translations are copyrighted.
