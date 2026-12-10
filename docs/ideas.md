@@ -11,7 +11,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 - **Switchable reconstructions:** shared back gearing, different front modules (Freeth & Jones
   2012, Wright, Voulgaris et al.'s draconic gearing). Blocked by data: only the 2021 front has an
-  open gear table ([research.md](research.md#disputes-and-alternative-reconstructions)).
+  open gear table ([research.md](research.md#disputes-and-alternative-reconstructions)). Kept
+  parked, in case a full table is published (owner, 2026-12-10).
 - **Uneven zodiac** as a setting (**Planned: step 40**; Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
   2021's even scale. ECT2010 (in hand) gives the measured zodiac marks against the calendar's
   days (its Table 1) and a fit to Hipparchus's solar theory.
@@ -20,9 +21,9 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 - **True-sky overlay** (**Planned: step 37**)**:** ghost markers on the front rings showing where the Sun, Moon and planets
   really were on the chosen date, and optionally the real eclipses beside the Saros glyphs, so the
-  machine's errors are visible as it runs. Positions from published modern series (VSOP87 for the
-  planets, ELP for the Moon), in `ModernSky` (step 8d), which the architecture test forbids
-  Mechanism to import; it holds only mean motions and Keplerian orbits so far. Before about 500 BC
+  machine's errors are visible as it runs. Positions from `ModernSky` (step 8d), which the
+  architecture test forbids Mechanism to import: its Keplerian planets plus the Sun's and Moon's
+  main periodic terms, not VSOP87 or ELP (owner, 2026-12-10: the machine's errors are degrees). Before about 500 BC
   the uncertainty in Earth's rotation (ΔT) blurs the Moon by a fraction of a degree (owner's
   request, 2026-12-06).
 - **Modern aids for the viewer's location** (**Planned: step 39**; owner, 2026-12-07): a city-level location, typed in

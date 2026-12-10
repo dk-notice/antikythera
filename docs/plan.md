@@ -1048,7 +1048,11 @@ Mac only: the web version gets no video unless asked (owner, 2026-12-10; `docs/i
 
 ### Batch 8 (v1.4) — The real sky
 
-- **37 — True-sky overlay,** with fuller modern series (VSOP87, ELP) in `ModernSky`.
+- **37 — True-sky overlay** (owner, 2026-12-10: wanted): ghost markers for where the Sun, Moon and
+  planets really were, beside the machine's pointers, labelled modern. From `ModernSky`'s formulas
+  (Standish's planets, good to under 0.3° over 3000 BC to AD 3000 [S1992]) plus the Sun's and
+  Moon's main periodic terms [M1998 ch.25, ch.47], not VSOP87 or ELP: the machine's errors are
+  whole degrees. On both versions.
 - **38 — Eclipse glyph times by the ZigZag Model.**
 - **39 — Modern aids for the viewer's location;** needs 37 (visibility) and 38 (glyph hours).
 - **40 — The uneven zodiac as a setting.**
