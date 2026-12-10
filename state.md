@@ -67,7 +67,7 @@ Keeping it short without losing anything:
   batch 5b (owner, 2026-12-10): the views reworked, credit on exports, Carman & Di Cocco's gears,
   the case in the exploded view, q1 at its measured size, M1 and M2 Macs (owner, 2026-12-10), v1.0. An outside
   review (2026-12-10) was checked item by item and filed: `docs/bugs.md`, `docs/tweaks.md`, and
-  lines under 27j, 28e, 28g, W3 and W4.
+  lines under 27k, 28e, 28g, W3 and W4.
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
   for the owner) and a test of turning parts against the walls; both planned for step 28d.
 

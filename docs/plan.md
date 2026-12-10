@@ -33,13 +33,22 @@ Steps 25a–27h are done (table below). Measured on the papers' figures and draw
 NYU's PTMs, photographs or models: the editors' CT composites are better evidence, and the
 readings stay theirs (owner, 2026-12-09).
 
-- **27i — The long inscriptions in English** (owner, 2026-12-10): in English mode, the four long
-  inscriptions in the editions' line-by-line translations, each line where its Greek line is:
-  the Back Plate from IJ2019 §2.2 (CC BY 4.0), the Back Cover, Front Cover and Parapegma from
-  IAM2016 §5.4, §6.4, §3.4 (CC BY-NC 4.0, kept in their own credited file). Plain words drawn;
-  the editors' [bracketed] words as restored (blue with the tint); lost text left blank. The
-  index letters transliterated with them. Check each edition's line numbers against the code's.
-- **27j — Batch-end checks and v0.5:** a docs audit and a fresh-eyes review of the inscriptions.
+- **27i — The Back Plate Inscription in English** (owner, 2026-12-10; 27i split into 27i and 27j
+  that day): in English mode, the Back Plate Inscription in IJ2019's line-by-line translation
+  (§2.2, CC BY 4.0), each line where its Greek line is, in that line's room, the letters closer or
+  smaller only where they must be, with a legibility floor. Plain words drawn; the editors'
+  [bracketed] letters as restored (blue with the tint); lost text left blank. IJ2019's line
+  numbers mapped to the code's (one higher, two from its line 20). The index rows stay Greek, in
+  both settings, as both editions' translations print them (owner, 2026-12-10: transliterating
+  would make Η and Ε both E, Ω and Ο both O).
+- **27j — The other three long inscriptions in English** (owner, 2026-12-10): the Back Cover,
+  Front Cover and Parapegma from IAM2016 §5.4, §6.4, §3.4 (CC BY-NC 4.0, kept in their own
+  credited file), as 27i does the Back Plate. The Back Cover's translation brackets nothing: an
+  English line counts as restored only where its whole Greek line is. The Parapegma's signs and
+  stars by their names' meanings (Crab, Dog, Eagle), as the zodiac's, not the edition's Cancer,
+  Sirius, Aquila (owner, 2026-12-10); the meanings from IAM2016's own table (§3.13). Index
+  letters Greek. Check each edition's line numbers against the code's.
+- **27k — Batch-end checks and v0.5:** a docs audit and a fresh-eyes review of the inscriptions.
   The docs audit starts from `docs/tweaks.md`'s "Docs after Batch 5" entry (an outside review's
   findings, checked 2026-12-10).
 

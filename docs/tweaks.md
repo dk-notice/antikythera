@@ -36,7 +36,7 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   5.3 ± 0.2 mm. To do: `FrontGearing.swift`'s q1 and `bevelPitch` comments say the size is
   published and drawn smaller until step 28e; `docs/research.md` line 68's "Notes 3, p.13" to
   p.14 and the q1 row's radius column to 5.3 ± 0.2.
-- **Docs after Batch 5** (2026-12-10, an outside review, each checked; for step 27j's audit):
+- **Docs after Batch 5** (2026-12-10, an outside review, each checked; for step 27k's audit):
   - `Case.swift`'s and `docs/features/case.md`'s Front Cover clearance note still names q1
     (18.4 mm) as the front's tallest part; the Earth's dome now is, about 0.3 mm under the cover
     (`CoverClearanceTests`; measure the exact figure).
