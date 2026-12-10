@@ -659,7 +659,7 @@ each, re-read it with the owner after they've used the result, and adjust.
 
 Order agreed (owner, 2026-12-08, replacing the order of 2026-12-07): ship early, then show how
 the parts work together (added 2026-12-08), then finish the machine, then make it look real, film it, compare it with the sky, and explain it last. The web version
-comes after v1.0 and before Real light (owner, 2026-12-10). Why this
+comes after v1.0, then Explained, then Real light (owner, 2026-12-10). Why this
 order: the release pipeline is the riskiest unknown and every later batch ships through it; the
 frame moves every depth on the back, so what depends on where parts sit (the fragments' scans,
 the lighting, the guide's spotlights) comes after it; guide mode describes dials, the Parapegma
@@ -844,7 +844,7 @@ Plate Inscription join step 25, which is split in two; step 26 is expected to sp
 proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 27; step 27 split
 into 27a (back inscriptions placed from the figures), 27b (front) and 27c (lettering and
 evidence) (owner, 2026-12-09), 27c into 27c–f, and 27e into 27e–h (owner, 2026-12-10); 27i, the views
-reworked, added before step 28 (owner, 2026-12-10).
+reworked, and 27j, credit on exports (from step 35), added before step 28 (owner, 2026-12-10).
 
 - **25 — Back inscriptions,** in two sub-steps (owner, 2026-12-09):
   - **25a — The dials' inscriptions:** done (2026-12-09) ([back-dials-3d.md](features/back-dials-3d.md)).
@@ -949,6 +949,37 @@ reworked, added before step 28 (owner, 2026-12-10).
     - **The Settings panel in two tabs,** View and Mechanism (the reconstruction options, unchanged).
     - Each a command, on the command line and the control channel too; to settle in its proposal:
       the `colors` command's name and what becomes of `evidence on|off` and `--evidence`.
+  - **27j — Credit and disclosure on exports** (owner, 2026-12-09; moved from the Film batch's
+    step 35, owner, 2026-12-10: the Bronze look of 27i shows hypothetical parts unmarked, so a
+    v1.0 export needs the credit): a credit line under the date
+    caption on `--render` stills and `--video` frames, up to three short lines, all generated from
+    data:
+    - always "Modern reconstruction (Freeth et al. 2021)", from one constant in Mechanism;
+    - "Hypothetical: …" naming, by short group names kept with the evidence entries (planet
+      gearing, Dragon Hand, Callippic dial…), the hypothetical parts actually drawn in the export
+      after plates, train and `--hypothetical hidden`, decided once per export, not per frame;
+    - each option that differs from `ReconstructionOptions.standard` with its source tag ("with
+      354-day calendar ring [BTDR2020]"), plus re-anchoring.
+
+    Its own switch `--credit on|off` (on), separate from `--caption`, a checkbox in the Export
+    Video sheet and an option of the `video` command. Each line about 60 characters at most, then
+    "+N more". Not shown in the window (the evidence view does that). The full record in the file's
+    metadata: PNG text chunks and MP4 metadata items (AVFoundation): app version, commit (written
+    in by `make-app.sh`/`make-release.sh`; a plain `swift build` records "commit: unknown", owner
+    agreed), every setting in its command-line form, the date or range, and the full uncut text.
+    Tests: text built from evidence data and options; the hypothetical line exactly when a
+    hypothetical part is drawn (default on; off with `--hypothetical hidden`; off for `--train
+    metonic`; on for `--train callippic`); every non-default option named with its tag (a test over
+    all options); metadata round-trips for a still and a short video.
+
+    It covers the other picture outputs too, pictures only (owner, 2026-12-09): `--layout` SVG
+    drawings (back, front, one train) get the credit as a small text line in a corner, its
+    "Hypothetical" line from what the drawing shows (the Callippic dial on the back, the planet
+    trains), plus the full record in an SVG `<metadata>` element; the control channel's `capture`
+    gets the same line and PNG text chunks as `--render`. `--credit off` turns it off for all of
+    them. The text outputs (`--readout`, `--glyphs`, `--connections`, `--train` text) stay plain,
+    with no header (owner decided). Tests as for stills, plus: each picture output carries the
+    credit by default and drops it with `--credit off`.
 - **28 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for
   the web version first (owner, 2026-12-10), with the architecture table's change in `CLAUDE.md`:
@@ -996,7 +1027,28 @@ Outlines; the batch's proposal settles the details.
 - **Last — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
   sections and `docs/howto.md` (not into `/next-step`, which comes from the template).
 
-### Batch 6 (v1.2) — Real light
+### Batch E (v1.2) — Explained
+
+Moved up from the last batch to follow the web version, so the public site explains its dials
+from early on (owner, 2026-12-10); labelled E1, E2 so no other step is renumbered.
+
+- **E1 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
+  tinted its own color"): a side panel lists one card per dial, front (calendar ring, zodiac, Sun
+  and Date pointer, Moon, planets, Parapegma) and back (Metonic, Saros, Games, Callippic marked
+  hypothetical, Exeligmos), plus General help. Picking a card spotlights its dial (its parts in
+  their own colors, the rest dimmed), turns the view to its side, and shows a short plain
+  paragraph with the dial's live reading from `--readout`. The spotlight builds on step 17's
+  train selection rather than doing it again. The cards' text is data: one Markdown file the app
+  loads, readable on GitHub. Commands `guide <dial>|off` (the reply gives the card) and
+  `--guide <dial>` for `--render` and `--video`. Clicking a part to open a card: not wanted
+  (owner, 2026-12-08). A proposal was agreed on 2026-12-08 but no code was kept; its "Is there a
+  better way?" check is done. The education outline can feed the cards' wording.
+- **E2 — Gear-train schematic:** every train from b1 to each output as a flat diagram, from the
+  same tooth counts as the model, in a panel and as an SVG from the command line. Builds on step
+  18's single-train layout and step 17's text rather than doing them again.
+- **E3 — Batch-end checks and v1.2.**
+
+### Batch 6 (v1.3) — Real light
 
 Without ray tracing, so the Mac and web versions light the same (owner, 2026-12-10): WebGPU has
 no hardware ray tracing, and Lepine's ray tracer moved to "Not scheduled" as a possible Mac-only
@@ -1022,49 +1074,25 @@ share. Each step built on both versions.
   2026-12-10: `docs/ideas.md`, "Not wanted").
 - **31 — The fragments' scans in place,** last so they are fitted to the final model and lit as
   it is.
-- **32 — Batch-end checks and v1.2.**
+- **32 — Batch-end checks and v1.3.**
 
-### Batch 7 (v1.3) — Film
+### Batch 7 (v1.4) — Film
 
-Mac only: the web version gets no video unless asked (owner, 2026-12-10; `docs/ideas.md`).
+Video files are Mac only: the web version gets none unless asked (owner, 2026-12-10;
+`docs/ideas.md`). The timeline and the guided tour run in both versions. The guided tour moved
+here from the Explained batch, as it is built on step 33 (owner, 2026-12-10).
 
 - **33 — A keyframed camera and date timeline** for videos.
 - **34 — Carman & Di Cocco's moon-phase gears drawn.** With them in the Moon's train, check
   that `--train moon --moon-phase carman-di-cocco` is titled "(hypothetical)" again: today the
   train ends at the sphere with "nothing drawn turns it" and no hypothetical gear (step 21's
   outside review, parked here).
-- **35 — Credit and disclosure on exports** (owner, 2026-12-09): a credit line under the date
-  caption on `--render` stills and `--video` frames, up to three short lines, all generated from
-  data:
-  - always "Modern reconstruction (Freeth et al. 2021)", from one constant in Mechanism;
-  - "Hypothetical: …" naming, by short group names kept with the evidence entries (planet
-    gearing, Dragon Hand, Callippic dial…), the hypothetical parts actually drawn in the export
-    after plates, train and `--hypothetical hidden`, decided once per export, not per frame;
-  - each option that differs from `ReconstructionOptions.standard` with its source tag ("with
-    354-day calendar ring [BTDR2020]"), plus re-anchoring.
+- **44 — The guided tour:** on step 33's timeline, the camera moving to each of step E1's
+  spotlit dials and the date run to show it working, also written as a movie (owner,
+  2026-12-08).
+- **36 — Batch-end checks and v1.4.**
 
-  Its own switch `--credit on|off` (on), separate from `--caption`, a checkbox in the Export
-  Video sheet and an option of the `video` command. Each line about 60 characters at most, then
-  "+N more". Not shown in the window (the evidence view does that). The full record in the file's
-  metadata: PNG text chunks and MP4 metadata items (AVFoundation): app version, commit (written
-  in by `make-app.sh`/`make-release.sh`; a plain `swift build` records "commit: unknown", owner
-  agreed), every setting in its command-line form, the date or range, and the full uncut text.
-  Tests: text built from evidence data and options; the hypothetical line exactly when a
-  hypothetical part is drawn (default on; off with `--hypothetical hidden`; off for `--train
-  metonic`; on for `--train callippic`); every non-default option named with its tag (a test over
-  all options); metadata round-trips for a still and a short video.
-
-  It covers the other picture outputs too, pictures only (owner, 2026-12-09): `--layout` SVG
-  drawings (back, front, one train) get the credit as a small text line in a corner, its
-  "Hypothetical" line from what the drawing shows (the Callippic dial on the back, the planet
-  trains), plus the full record in an SVG `<metadata>` element; the control channel's `capture`
-  gets the same line and PNG text chunks as `--render`. `--credit off` turns it off for all of
-  them. The text outputs (`--readout`, `--glyphs`, `--connections`, `--train` text) stay plain,
-  with no header (owner decided). Tests as for stills, plus: each picture output carries the
-  credit by default and drops it with `--credit off`.
-- **36 — Batch-end checks and v1.3.**
-
-### Batch 8 (v1.4) — The real sky
+### Batch 8 (v1.5) — The real sky
 
 - **37 — True-sky overlay** (owner, 2026-12-10: wanted): ghost markers for where the Sun, Moon and
   planets really were, beside the machine's pointers, labelled modern. From `ModernSky`'s formulas
@@ -1074,28 +1102,7 @@ Mac only: the web version gets no video unless asked (owner, 2026-12-10; `docs/i
 - **38 — Eclipse glyph times by the ZigZag Model.**
 - **39 — Modern aids for the viewer's location;** needs 37 (visibility) and 38 (glyph hours).
 - **40 — The uneven zodiac as a setting.**
-- **41 — Batch-end checks and v1.4.**
-
-### Batch 9 (v1.5) — Explained
-
-- **42 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
-  tinted its own color"): a side panel lists one card per dial, front (calendar ring, zodiac, Sun
-  and Date pointer, Moon, planets, Parapegma) and back (Metonic, Saros, Games, Callippic marked
-  hypothetical, Exeligmos), plus General help. Picking a card spotlights its dial (its parts in
-  their own colors, the rest dimmed), turns the view to its side, and shows a short plain
-  paragraph with the dial's live reading from `--readout`. The spotlight builds on step 17's
-  train selection rather than doing it again. The cards' text is data: one Markdown file the app
-  loads, readable on GitHub. Commands `guide <dial>|off` (the reply gives the card) and
-  `--guide <dial>` for `--render` and `--video`. Clicking a part to open a card: not wanted
-  (owner, 2026-12-08). A proposal was agreed on 2026-12-08 but no code was kept; its "Is there a
-  better way?" check is done. The education outline can feed the cards' wording.
-- **43 — Gear-train schematic:** every train from b1 to each output as a flat diagram, from the
-  same tooth counts as the model, in a panel and as an SVG from the command line. Builds on step
-  18's single-train layout and step 17's text rather than doing them again.
-- **44 — The guided tour:** on step 33's timeline, the camera moving to each of step 42's
-  spotlit dials and the date run to show it working, also written as a movie (owner,
-  2026-12-08).
-- **45 — Batch-end checks and v1.5.**
+- **41 — Batch-end checks and v1.5.**
 
 ### Not scheduled
 

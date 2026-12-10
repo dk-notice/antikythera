@@ -86,7 +86,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   ([lettering.md](features/lettering.md)).
 - **Lettering: both** (**Planned: step 27h**; owner, 2026-12-06): a setting switching between Greek capitals as
   inscribed and English labels and transliterations.
-- **Guide mode** (**Planned: step 42**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own
+- **Guide mode** (**Planned: step E1**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own
   color (front: calendar ring, zodiac, Moon, planets; back: Metonic, Games, Saros, Exeligmos) and
   shows a side panel with one explanation card per dial in the matching color, plus General help,
   the other side's description, and Close. Modeled on Skoulatos & Brandl's digital model, the help
@@ -95,7 +95,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   The cards' text is data the window shows, not text in UI code ("every action runs without the
   window"). Tone model: one short plain paragraph per dial, and a history timeline that could
   become an "about" card, as in [AUTH2019]; its wording is copyrighted, a model, not a source.
-- **Gear-train schematic** (**Planned: step 43**)**:** every train from b1 to each output as a flat diagram, as in Lin &
+- **Gear-train schematic** (**Planned: step E2**)**:** every train from b1 to each output as a flat diagram, as in Lin &
   Yan's models [BRU2020 Fig. 14]; an explanatory view beside the 3D model.
 
 ## Video
@@ -112,7 +112,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 - Education piece: story, timeline, fun facts and images for lay readers. Sourced outline in
   docs/education/antikythera-education-outline.md (unverified; see its Status). Not scheduled;
-  its outline can feed step 42's cards (owner, 2026-12-07).
+  its outline can feed step E1's cards (owner, 2026-12-07).
 
 ## Not taken
 

@@ -51,8 +51,9 @@ Keeping it short without losing anything:
   inscriptions' restored letters in blue, line 0 with IJ2019's restoration, engraving tinted by
   class, the catches' classes fixed ([evidence-view.md](docs/features/evidence-view.md)).
 - Next: step 27f (the dials' markings in the evidence view), 27g (every inscription re-set as a
-  whole, owner's idea 2026-12-10), 27h (Greek or English), then 27i (the views reworked: a Bronze
-  look, a grouped View menu, a Mechanism menu, owner 2026-12-10).
+  whole, owner's idea 2026-12-10), 27h (Greek or English), 27i (the views reworked: a Bronze look,
+  a grouped View menu, a Mechanism menu) and 27j (credit on exports, from step 35), owner
+  2026-12-10.
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
   for the owner) and a test of turning parts against the walls.
 
@@ -95,7 +96,7 @@ Only what a step in any area must respect, one line each, with who decided and w
   - Arbor and dial positions: measured where the evidence is clear, chosen where not, each marked
     (step 3).
   - Plates: each can be shown or hidden, to see the gearing.
-- A web version after v1.0 and before Real light, in this repo, steps W1, W2, …; Real light
+- After v1.0: the web version (W1, W2, …), then Explained (E1, E2), then Real light; Real light
   without ray tracing; age a setting, new or used (owner, 2026-12-10: `docs/plan.md`, Batch W
   and Batch 6).
 ### Rules a step in any area can break
