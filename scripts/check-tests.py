@@ -7,7 +7,9 @@ TEST_FILES = ("Tests/**/*.swift",)
 # One match per test declaration; group 1, if any, is the test's name. Examples:
 # Swift Testing r"@Test\b[^\n]*\n?\s*func\s+(\w+)", XCTest r"func\s+(test\w*)\s*\(",
 # pytest r"^\s*def\s+(test_\w+)", Rust r"#\[test\]\s*(?:#\[[^\]]*\]\s*)*fn\s+(\w+)".
-TEST_PATTERN = r"@Test\b[^\n]*\n?\s*func\s+(\w+)"
+# This project: an @Test(arguments: ...) list can run over several lines, so a declaration runs
+# from @Test to the next func.
+TEST_PATTERN = r"@Test\b[\s\S]*?\bfunc\s+(\w+)"
 # One match per skip or expected-failure marker, e.g. Swift Testing r"\.disabled\(|withKnownIssue",
 # XCTest r"XCTSkip", pytest r"@pytest\.mark\.(skip|xfail)|pytest\.skip\(", Rust r"#\[ignore\b".
 SKIP_PATTERN = r"\.disabled\(|withKnownIssue"
