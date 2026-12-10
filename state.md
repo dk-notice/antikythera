@@ -21,8 +21,7 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 5 (v0.5), "Inscriptions" (steps 25a–27i; batch 5b, steps 28a–e, ends with v1.0), re-read with the owner (2026-12-09; the changes
-  are at the top of the batch in `docs/plan.md`). Step 25a done: the Metonic months, years and
+- Batch 5 (v0.5), "Inscriptions" (steps 25a–27i; batch 5b, steps 28a–e, ends with v1.0), re-read with the owner (2026-12-09). Step 25a done: the Metonic months, years and
   skipped days, the Games and Exeligmos dials' words
   ([back-dials-3d.md](docs/features/back-dials-3d.md)). Step 25b done: the Back Plate Inscription
   ([back-plate-inscription.md](docs/features/back-plate-inscription.md)); 25 was split into 25b
@@ -56,6 +55,11 @@ Keeping it short without losing anything:
   English), 27i (batch-end checks, v0.5). Then
   batch 5b (owner, 2026-12-10): the views reworked, credit on exports, Carman & Di Cocco's gears,
   the case in the exploded view, v1.0.
+- Docs tidy, agreed with the owner (2026-12-10), not yet done: move the feature-specific rules
+  under "Rules a step in any area can break" below to their feature pages' Decisions (each names
+  its test, so state.md's own rule lets them go), keeping only the project-wide ones; then trim
+  `docs/features/window-and-commands.md`'s command tables and test lists to pointers. Do it as a
+  `/light-step` or before 27g. `docs/plan.md` was cut from 1,128 to about 330 lines the same day.
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
   for the owner) and a test of turning parts against the walls; both planned for step 28d.
 
@@ -374,6 +378,11 @@ Each feature page's "Known limits" holds them; the ones a stranger meets first:
 
 Changes to how we work that aren't specific to this project, to copy back into
 `dk-notice/claude-project-template`. Delete a line once it's been copied.
+
+- `docs/howto.md`, "Trimming `state.md`": also list rules a named test already enforces, to move
+  to their feature page's Decisions; and a batch-end pass over `docs/plan.md` that cuts finished
+  steps to their one-line table row. Without them, both files only grow (here state.md went from
+  229 to 403 lines in three batches, plan.md to 1,128).
 
 - `/next-step` step 5: run the test on `main` as a command of its own, never piped (`| tail`) or
   chained into `git push` with `&&`: a pipe takes the last command's exit code, so a failed run
