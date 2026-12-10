@@ -45,7 +45,7 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
   thetas over as `Lettering.ovalTheta`, since only that inscription's engraver cut them so.
   Geometry decides how each is drawn.
 - **Bars** run at their line's usual height (0.82 of the capitals above their middle, 0.585 on
-  the Front Cover, whose lines are close), or higher, to stay 0.02 of the capitals' height clear
+  the Front Cover and the Back Plate Inscription, whose lines are close), or higher, to stay 0.02 of the capitals' height clear
   of the tallest ink under them (`LetteringShape.barClearance`).
 
 ## Files

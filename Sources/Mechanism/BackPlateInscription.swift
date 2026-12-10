@@ -159,7 +159,7 @@ public enum BackPlateInscription {
     /// back: the straight line fitted (least squares) to the drawn heights of its lines that have
     /// letters on the drawing (line 0 has none, only room left for it) [IJ2019 Fig. 1]. Upper
     /// block 2.47 mm, lower 2.93. The edition's 3.0 mm is a mean over both fragments [IAM2016
-    /// §4.4 vi]; kept for both blocks, it set the upper block 9 mm taller than drawn and line 0
+    /// §4.4 vi]; kept for both blocks, it set the upper block 9.5 mm taller than drawn and line 0
     /// 5.8 mm above its room (owner, 2026-12-10, step 27g; replaces 2026-12-09's 3.0 mm).
     public static func lineSpacing(of block: ClosedRange<Int>) -> (spacing: Double, middleNumber: Double, middleY: Double) {
         let fitted = block.filter { !notDrawn.contains($0) }

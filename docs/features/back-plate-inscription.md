@@ -93,8 +93,8 @@ drawing of the inscription beside the Saros dial [IJ2019 Fig. 1]:
   upper block (Fragment A), 2.93 mm in the lower (F). Line 0, with no letters on the drawing, is
   left out of the fit and lands 1.15 mm above the room the drawing leaves for it; no other line
   is more than 1.3 mm from its drawn height (line 18 the farthest). The edition's 3.0 mm is a mean
-  over both fragments [IAM2016 §4.4 vi]: at 3.0 the upper block stood about 9 mm taller than
-  drawn, its ends up to 5 mm off and line 0 5.8 mm above its room (until step 27g).
+  over both fragments [IAM2016 §4.4 vi]: at 3.0 the upper block stood about 9.5 mm taller than
+  drawn, its ends up to 4.6 mm off and line 0 5.8 mm above its room (until step 27g).
 - **Starts.** Each line starts where it is drawn. The drawing has a straight left margin where
   the dial curves away (lines 5–8 about 44 mm from g, lines 30–35 about 55 mm) and follows the
   dial between; lines 1–4, placed by a letter the figure draws, start 38 to 43 mm from g. A line never starts closer than 0.3 mm to the dials' outer scale. This model's Saros
@@ -136,7 +136,7 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
     brackets (the index rows: IAM2016), typed again separately in the test; bars only over Θ
     (18), Π (29), Η and Ρ (36).
   - `eachLetterStandsInItsPlace`: each surviving letter drawn once, in order, spaced by its line's
-    pitch times its places apart; lines 1 to 36 placed.
+    pitch times its places apart; lines 0 to 36 placed.
   - `indexRowsNameSolarGlyphsTheDialDraws`: every letter of the five index rows names a glyph with
     a solar prediction in the Eclipse Year Model the dial draws, each a different glyph (a letter
     read without a bar may name the barred one, as a bar can wear away).
@@ -193,7 +193,7 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
   The lost lunar paragraphs on the plate's left side and upper right corner aren't drawn: no
   edition restores them.
 - The lines' spacing follows Iversen's drawing (2.47 and 2.93 mm), tighter than the edition's
-  stated mean of 3.0 mm on Fragment A.
+  stated mean of 3.0 mm, most on Fragment A.
 - Lines 20 and 22 are squeezed further than the ±15% spread measured [IAM2016 §4.4 vi] (to 76%
   and 77%), probably
   because the Saros scale's strip outside its last turn is taken as wide as the others
