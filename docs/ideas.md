@@ -39,10 +39,16 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## Look
 
-- **M1 and M2 Macs** (owner, 2026-12-10: not now; the README says M3 or later): the studio light
-  is a 32-bit float image the GPU must filter, which Apple lists for M3 and later only, so
-  `StudioEnvironment` stops at launch on M1 and M2. A fallback (sampling it by hand, or a 16-bit
-  copy) would open the app to them; it can't be checked on an M3-or-later Mac alone.
+- **M1 and M2 Macs** (**Planned: step 28f**; owner, 2026-12-10): the studio light is a 32-bit
+  float image the GPU must filter, which Apple lists for M3 and later only, so
+  `StudioEnvironment` stops at launch on M1 and M2; converted to 16-bit on the GPU at launch, it
+  works on all of them.
+
+- **Front and back side by side** (owner, 2026-12-10: parked; perhaps after step 28a): one
+  window split in two, each half its own camera (Front left, Back right at first, each orbited
+  where the pointer is), drawn as one picture with two viewports rather than two views, so
+  `--render`, `--video` and the web version get it too; a `View → Front & Back` command. The real
+  machine could never be seen from both sides at once.
 
 - **See-through parts** (owner asked, 2026-12-08): the renderer drawing parts translucent, so
   one train ([one-train.md](features/one-train.md)) shows with the rest ghosted around it, and the
