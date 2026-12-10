@@ -5,8 +5,8 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.4 released. Batch 5, "Inscriptions", in progress (next: step 27k); it ends
-with `v0.5`. Batch 5b, "Ready for release", ends with `v1.0`.
+**Status:** v0.1 to v0.5 released. Next: batch 5b, "Ready for release" (from step 28a), which
+ends with `v1.0`.
 
 ## How the batches work (Part 2)
 
@@ -29,13 +29,9 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
 
 ## Batch 5 (v0.5) — Inscriptions
 
-Steps 25a–27j are done (table below). Measured on the papers' figures and drawings only, not
+Done: steps 25a–27k (table below), released as `v0.5`. Measured on the papers' figures and drawings only, not
 NYU's PTMs, photographs or models: the editors' CT composites are better evidence, and the
 readings stay theirs (owner, 2026-12-09).
-
-- **27k — Batch-end checks and v0.5:** a docs audit and a fresh-eyes review of the inscriptions.
-  The docs audit starts from `docs/tweaks.md`'s "Docs after Batch 5" entry (an outside review's
-  findings, checked 2026-12-10).
 
 ## Later batches (outlines)
 
@@ -334,11 +330,20 @@ One line each; the feature page has the detail, the merge commit the record.
 | 27h | Greek or English lettering: the dials' words in English as the edition translates them, a setting ([english-lettering.md](features/english-lettering.md)) |
 | 27i | The Back Plate Inscription in English: IJ2019's translation line by line, restored letters blue with the tint, index rows Greek ([back-plate-inscription.md](features/back-plate-inscription.md)) |
 | 27j | The Back Cover, Front Cover and Parapegma in English: IAM2016's translation line by line in its own CC BY-NC file, untranslated lines and index letters Greek, three misprints corrected, the Parapegma's names by meaning ([english-lettering.md](features/english-lettering.md)) |
+| 27k | Batch-end checks; cell 226's month as the edition breaks it; `v0.5` released |
 
 ## Batch-end checks
 
 One line per batch: what came back and where it went. The detail is in each batch-end merge.
 
+- **Batch 5 (step 27k, 2026-12-10):** code review of the code since v0.4, 7 points: 5 fixed (the
+  month in Metonic cell 226 now has the edition's line breaks, with a test; one engraving width;
+  no ligatures; two stale comments), 1 parked (the bar's proportions, `docs/ideas.md`), 1 half
+  taken (licence notes on two tests; IJ2019's text stays in place, "Not taken"). Docs read: an
+  outside review's 12 points applied, then 4 readers' 19 points, 18 corrected (1 is the shared
+  template's wording, under "Workflow changes to upstream" in `state.md`), plus session history
+  removed from 20 pages; the check of the corrections found 6 more, 5 fixed. `state.md` 252 → 205
+  lines: the finished batch's steps, already on their feature pages and in the table, cut.
 - **Batch 4 (step 24, 2026-12-09):** code review 6 points and one suspicion: 2 fixed, 3 to
   `docs/bugs.md` (now step 28d), 2 not taken. Docs read: 48 points, 45 corrected, then 13 more
   from the check of the corrections. Before the checks, the owner found the case 14.5 mm too high

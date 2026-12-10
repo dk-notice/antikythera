@@ -132,8 +132,9 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     moulding's opening, 0.5 mm behind the lip's face. The moulding: a 1.3 mm wall standing on the
     Dial Plate round a 165 mm square (the Dial Plate's height), a 1.3 mm lip across the front
     from the wall to the plate, and a 3 × 1 mm bead round the opening. Its lip stands 23 mm in front
-    of the Dial Plate, the bead 1 mm more. The tallest part on the front, the Earth's dome, stands 18.7 mm out
-    (q1 under it, 18.4 mm), so the plate is about 1.8 mm clear of it. The wall stands 0.2 mm outside the calendar ring's
+    of the Dial Plate, the bead 1 mm more. The tallest part on the front, the Earth's dome, stands about 18.7 mm out
+    (q1 under it, 18.4 mm), so the plate is about 1.8 mm clear of it; less with the 354 ring, whose
+    lunar-day pointer lifts the Moon's parts, and never under 0.3 mm (`CoverClearanceTests`, every option set). The wall stands 0.2 mm outside the calendar ring's
     sink, 0.7 mm outside the Dial Plate's thumb buttons, and outside every pointer's reach, so it
     covers the Dial Plate's catches: the cover comes off before the Dial Plate can.
 - **What holds what** (`Connections`):

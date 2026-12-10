@@ -9,6 +9,14 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## The mechanism
 
+- **The inscription bar's proportions in one place** (fresh-eyes review, step 27k): the bar over
+  an index letter is drawn by `LetteringShape.bar(over:)` (Geometry: `barWidth`, `barClearance`,
+  raised over letters taller than the capitals), while `BackPlateInscription.barTop` (Mechanism)
+  repeats it as `barHeight + 0.06` to keep barred rows off the dials, and 0.585 is typed in both
+  `BackPlateInscription` and `FrontCoverInscription`. A change to the bar in Geometry would leave
+  the dials' clearance band short with nothing failing. The proportions could move to Mechanism
+  for Geometry to read; the raise needs the font's measurements, which only Geometry has, so a
+  test comparing the drawn bar's top with `barTop` is the likelier fix. None seen wrong today.
 - **The Saros scale's last strip narrower** (step 27g, 2026-12-10): the scale's strip outside the
   spiral's last turn is taken as wide as the others (`BackDialLayout`), which holds Back Plate
   Inscription lines off the dial and squeezes lines 20 and 22 to 76–77%, past the measured ±15%;
@@ -148,6 +156,9 @@ each with the reason, so they aren't raised again without a new one.
 - **Flicker along the case's slab seams in a cutaway** (fresh-eyes review, step 24, a 40%
   suspicion): a cut through the top wall's slots, `--cutaway half --cut-angle 0`, rendered from
   the front, shows no lines along the seams.
+- **IJ2019's English in its own file, as IAM2016's is** (fresh-eyes review, step 27k): its CC BY
+  4.0 license allows it inside MIT code with credit, which `BackPlateInscription.english` and
+  `ASSETS.md` give (owner, 2026-12-10, step 27i); only IAM2016's CC BY-NC text needs a file apart.
 
 ## Not wanted
 

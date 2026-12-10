@@ -4,7 +4,8 @@
 
 Draws the back plate with its dials, and the five back pointers, at any date. The two spirals
 are one continuous slot cut through the plate. Their scales are engraved with a line at every cell boundary
-except the last one of each spiral, at the junction, which is left out (`BackDialLayout.cellDividers`). The Games, Exeligmos and Callippic dials have their
+that has room in its own spiral's half of the scale (`BackDialLayout.cellDividers`): all but the
+last line of each spiral, at the junction, where the shared strip leaves none. The Games, Exeligmos and Callippic dials have their
 rims and dividers. The 51 eclipse glyphs are engraved in their Saros cells as Greek letters
 ([eclipse-glyphs.md](eclipse-glyphs.md)). The other inscriptions of the dials are engraved too,
 in Greek capitals: every Metonic cell's month, with the year number in each year's first month;

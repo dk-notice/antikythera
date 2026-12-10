@@ -63,8 +63,8 @@ stopped by the manual reset reads "none until the pointer is reset".
   | f, g | f1 f2, g1 g2 | 1692/4237, −940/4237 | Saros pointer |
   | h, i | h1 h2, i1 | 940/12711, −235/12711 | Exeligmos pointer |
 
-  \* lost gears: m3, n1 and n3 are reconstructed (the surviving trains force them), the others hypothetical [F2008-SI Fig. 14]; the rest survive [F2021-SI Table S8]. All are drawn pale. The Callippic
-  output gear is called "Callippic 60", never "q1" ([research.md](../research.md#pitfalls-for-the-code)).
+  \* lost gears: m3, n1 and n3 are reconstructed (the surviving trains force them), the others hypothetical [F2008-SI Fig. 14]. The gears without a star survive [F2021-SI Table S8].
+  Lost gears are drawn pale, or with the evidence tint on, the three reconstructed ones blue. The Callippic output gear is called "Callippic 60", never "q1" ([research.md](../research.md#pitfalls-for-the-code)).
 - **Dials** (`BackDials`): a pointer's reading is its starting reading plus its arbor's turns since
   the epoch, in the dial's own units (cells for the spirals, turns for the small dials), taken
   modulo the dial's length. The back is seen from behind, so an arbor turning anticlockwise from
