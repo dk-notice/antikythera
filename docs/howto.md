@@ -237,8 +237,8 @@ and the rules a step must respect.
 
 ### Project-specific checks
 
-- **Is the part done?** At the end of a part (Part 1 ended at `v0.1`), go through its "done
-  when" list in `docs/plan.md` and name, for each condition, the test that holds it or the run
+- **Is the part done?** At the end of a part or release that has a "done when" list in
+  `docs/plan.md` (none open now; Part 1's was met at `v0.1` and is in git history), go through it and name, for each condition, the test that holds it or the run
   that shows it; run `--readout` and `--render` (front, back, `--plates none`) at both ends of
   the stated date range and look at the pictures, and write a short `--video`. A condition with
   neither is a gap to fix or to raise with the owner before tagging.
