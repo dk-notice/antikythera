@@ -64,14 +64,14 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   2026-12-06; **Planned: step 31**).
 - **Used patina** (**Planned: step 30**)**:** slight darkening in recesses and wear on edges, as a working instrument would
   have; a material setting on the plain bronze.
-- **IJ2019's reading of the Back Plate Inscription** (owner, 2026-12-09: IAM2016's kept): Iversen
+- **IJ2019's reading of the Back Plate Inscription** (owner, 2026-12-09: IAM2016's index rows and glyph scheme kept): Iversen
   & Jones's newer edition [IJ2019] adds a line (its 20, a barred Δ) and reads a barred Ω before
   the symbol in its line 31, and no Ψ in its line 38. The barred Ω is a glyph with only a lunar
   prediction in F2014's Eclipse Year Model, which the dial draws; IJ2019 revises the glyph scheme
   to match. Worth offering only with that revised scheme, as an alternative reconstruction:
   its index rows and new line with its 49-glyph scheme (cell 213 a barred Ω, 219 a hooked
   alpha, the "3" and "4" symbols gone [IJ2019 Table 5]). Its readings of the ordinary text lines
-  are planned for step 27d (owner, 2026-12-09).
+  are drawn since step 27d.
 - **Reading a cover on its own** (step 25c): the Back Cover Inscription faces the back plate, so
   from the front the gearing hides part of it, and from the back it can't be seen
   ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat drawing of a cover's

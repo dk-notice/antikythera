@@ -8,53 +8,58 @@ import Foundation
 /// lower right corner [IAM2016 §4.4 vi]. Only the surviving letters are drawn, in Greek capitals
 /// without accents, each in its place along its line. Built in step 25b.
 public enum BackPlateInscription {
-    /// The lines as IAM2016 edits them [IAM2016 §4.4 vi], numbered from 0 as there, one
-    /// character for each letter's place along the line, typed as `InscriptionLetter` reads them.
-    /// A bar is over an index letter of the dial's second alphabet. "2" is the index row's
-    /// special symbol, drawn as the dial's own glyph for cell 213 (`EclipseGlyphs`).
+    /// The lines as IJ2019 reads them [IJ2019 pp.476–483], numbered from 0 as IAM2016 does
+    /// (IJ2019's numbers run one higher, two from its new line 20), one character for each
+    /// letter's place along the line, typed as `InscriptionLetter` reads them. The index rows
+    /// (`indexRows`) stay IAM2016's [IAM2016 §4.4 vi], as they name the dial's glyphs, which follow
+    /// F2014's eclipse scheme, not IJ2019's; IJ2019's new index row (its line 20) isn't added
+    /// (owner, 2026-12-09, step 27d). Where IJ2019 corrects the engraver's wording (lines 10 and
+    /// 15), the plate's own letters are typed. A bar is over an index letter of the dial's second
+    /// alphabet. "2" is the index row's special symbol, drawn as the dial's own glyph for cell 213
+    /// (`EclipseGlyphs`).
     ///
-    /// Line 0 is wholly lost; the edition restores only its first and last words, so its length
-    /// isn't known and it is left empty. Line 4's beginning is lost too, about ten letters
-    /// [IJ2019 p.478, apparatus to its line 5, citing Freeth and Crowther].
+    /// Line 0 is wholly lost; IJ2019 restores it as ἀπ' Ἀπηλιώτου περιίσταν-, but as only
+    /// surviving letters are drawn it is left empty. Line 4's beginning is lost too, about ten
+    /// letters [IJ2019 p.478, apparatus to its line 5, citing Freeth and Crowther].
     public static let lines: [String] = [
-        "",                       // 0  [ἀπὸ … περιίσταν-]
-        "ταιδεκαικαταΛΗΓΟυσι",    // 1  [ται δὲ καὶ κατα]λ̣ή̣γ̣ο[υσι]
-        "προς·····μΙΚΡΑΙΤοδε",    // 2  [πρὸς ̣ ̣ ̣ ̣ ̣. μ]ικραί. τ̣[ὸ δὲ]
-        "χρωμα·····ΙΝΟΝ_",        // 3  [χρῶμα ̣ ̣ ̣ ̣ ̣.] ̣ινον. v
-        "··········Ω_",           // 4  [ ]Ω̣ v
-        "ΑΠΟΒΟρειουΠΕΡΙΙΣΤΑΝΤαι", // 5  ἀ̣πὸ βο[ρείου], π̣ε̣ρ̣ι̣ίσ̣ταντ[αι]
-        "ΔΕΚΑΙκατΑΛΗΓΟΥΣΙΠΡος",   // 6  δὲ καὶ̣ [κατ]αλήγου̣σι πρ[ὸς]
-        "ΛΙΒΑ_ΜεΣΑΙΤοΔΕΧΡΩ",      // 7  λίβα. v μ̣[έ]σαι. τ[ὸ] δὲ χρῶ̣-
-        "··ΜΑΜΕΛΑΝ_",             // 8  {μα}μα μ̣έλαν. v
-        "Α_Ν_·_Β_Φ",              // 9  Α̣ v Ν v ̣ v Β̣ v Φ̣
-        "ΑΠΟΘΡΑΙΚΙΑΝΠΕρι",        // 10 ἀ̣πὸ θ̣ραικίαν, πε̣[ρι-]
-        "ΙΣΤΑΝΤΑΙΔεκαι",          // 11 ίστανται δ̣[ὲ καὶ]
-        "ΚΑΤΑΛΗΓΟυσι",            // 12 καταλήγο̣[υσι]
-        "ΠΡΟΣΑΠΗΛΙ",              // 13 πρὸς ἀπηλι-
-        "ΩΤΗΝΜεγα",               // 14 ώτην. μ[εγά-]
-        "ΛΗΝΤΟΔΕ",                // 15 λην. τὸ δὲ̣
-        "ΧΡΩΜΑ",                  // 16 χρῶμα
-        "ΠΥΡρον",                 // 17 πυρ̣[ρόν.]
-        "ΖΘ\u{304}Σ·Χ",           // 18 ΖΘ̣̅Σ ̣ Χ̣
-        "ΑΠοζε",                  // 19 ἀπ̣[ὸ ζε-]
-        "ΦΥρουπε",                // 20 φύ̣[ρου, πε-]
-        "ΡΙΙΣΤαν",                // 21 ριίστ̣[αν-]
-        "ΤΑΙΔΕπρος",              // 22 ται δὲ [πρὸς]
-        "ΝΟΤΟΝΚαι",               // 23 νότον κ[αὶ]
-        "ΚΑΤΑΛΗΓΟΥ",              // 24 καταλήγου̣-
-        "ΣΙΝΠΡΟΣΑπη",             // 25 σιν πρὸς ἀ[πη-]
-        "ΛΙΩΤΗΝΜΕ",               // 26 λιώτην. μέ̣-
-        "ΣΑΙΤΟΔΕΧΡΩ",             // 27 σαι. τὸ δὲ χρῶ̣-
-        "ΜΑΜΕΛΑΝ_",               // 28 μα μέλαν. v
-        "·ΛΞ2Π\u{304}ΚΖΦ",        // 29 ̣Λ̣Ξ̣(symbol)Π̅ΚΖΦ
-        "ΑΠΟΝΟΤΟΥΠΕΡΙ",           // 30 ἀπὸ νότου, περι-
-        "ΙΣΤΑΝΤΑΙΔΕΚΑΙ",          // 31 ίστανται δὲ καὶ̣
-        "ΚΑΤΑΛΗΓΟΥΣΙΝ",           // 32 καταλήγουσιν
-        "ΠΡΟΣΑΠΗΛΙΩΤΗΝ",          // 33 πρὸς ἀπηλιώτην.
-        "ΜΙΚΡΑΙΤΟΔΕΧΡΩΜΑ",        // 34 μι̣κ̣ρ̣αί. τὸ δὲ χρῶμα̣
-        "ΜΕΛΑΝ_",                 // 35 μέλαν. v
-        "_Τ_Η\u{304}_Θ_Ρ\u{304}_Ψ",  // 36 v Τ v Η̅ v Θ v Ρ̅ v Ψ̣
-    ]  // [IAM2016 §4.4 vi]
+        "",                       // 0  IJ 1  [ἀπ' Ἀπηλιώτου περιίσταν]-
+        "ταιδεκαικαταλΗΓΟΥσιν",   // 1  IJ 2  [ται δὲ καὶ καταλ]ή̣γου̣[σιν]
+        "προς·····μΙΚΡΑΙΤοδε",    // 2  IJ 3  [πρὸς ..5..· μ]ικρ̣αί· τ[ὸ δὲ]
+        "χρωμακελΑΙΝΟΝ_",         // 3  IJ 4  [χρῶμα κελ]α̣ινόν· vacat
+        "··········Ω_",           // 4  IAM   [ ]Ω̣ v (index row)
+        "ΑΠΟΒΟρειουΠΕΡΙΙΣΤΑΝΤΑι", // 5  IJ 6  ἀπὸ Βο[ρείου] π̣ερ̣ιίσταντα̣[ι]
+        "ΔΕΚΑΙκατΑΛΗΓΟΥΣΙΠΡος",   // 6  IJ 7  δὲ καὶ̣ [κατ]αλήγουσι πρ[ὸς]
+        "ΛΙΒΑ_ΜΕΣΑΙΤΟΔΕΧΡΩ",      // 7  IJ 8  Λίβα· v μ̣έσαι· τὸ δὲ χρῶ-
+        "··ΜΑΜΕΛΑΝ_",             // 8  IJ 9  ⟦μα⟧μα μ̣έλαν· vacat
+        "Α_Ν_·_Β_Φ",              // 9  IAM   Α̣ v Ν v ̣ v Β̣ v Φ̣ (index row)
+        "ΑΠΟΘΡΑΙΚΙΑΣΠΕρι",        // 10 IJ 11 ἀπὸ Θραικί⟨ου⟩ πε[ρι]-, the plate's ΑΣ for ⟨ου⟩
+        "ΙΣΤΑΝΤΑΙΔΕΚαι",          // 11 IJ 12 ἵστανται δὲ̣ κ̣[αὶ]
+        "ΚΑΤΑΛΗΓΟυσι",            // 12 IJ 13 καταλήγ̣ο̣[υσι]
+        "ΠΡΟΣΑΠΗΛι",              // 13 IJ 14 πρὸς Ἀπηλ̣[ι]-
+        "ΩΤΗΝΜΕγα",               // 14 IJ 15 ώτην· με[γά]-
+        "ΛΗΝΤΟΔΕ",                // 15 IJ 16 λ⟨αι⟩· τὸ δὲ̣, the plate's ΗΝ for ⟨αι⟩ [IJ2019 p.480]
+        "ΧΡΩΜΑ",                  // 16 IJ 17 χρῶμα
+        "ΠΥΡΡΟΝ",                 // 17 IJ 18 πυρ̣ρ̣όν·
+        "ΖΘ\u{304}Σ·Χ",           // 18 IAM   ΖΘ̣̅Σ ̣ Χ̣ (index row)
+        "Αποζε",                  // 19 IJ 21 ἀ̣[πὸ Ζε]-
+        "ΦΥρουπε",                // 20 IJ 22 φύ̣[ρου πε]-
+        "ΡΙΙΣΤαν",                // 21 IJ 23 ριίστ̣[αν]-
+        "ΤΑΙΔΕπρος",              // 22 IJ 24 ται δὲ [πρὸς]
+        "ΝΟΤΟΝΚΑι",               // 23 IJ 25 Νότον κα[ὶ]
+        "ΚΑΤΑΛΗΓΟΥ",              // 24 IJ 26 καταλήγου̣-
+        "ΣΙΝΠΡΟΣΑΠη",             // 25 IJ 27 σιν πρὸς Ἀπ̣[η]-
+        "ΛΙΩΤΗΝΜΕ",               // 26 IJ 28 λιώτην· μέ̣-
+        "ΣΑΙΤΟΔΕΧΡΩ",             // 27 IJ 29 σαι· τὸ δὲ χρῶ-
+        "ΜΑΜΕΛΑΝ_",               // 28 IJ 30 μα μέλαν· vacat
+        "·ΛΞ2Π\u{304}ΚΖΦ",        // 29 IAM   ̣Λ̣Ξ̣(symbol)Π̅ΚΖΦ (index row)
+        "ΑΠΟΝΟΤΟΥΠΕΡΙ_",          // 30 IJ 32 ἀπὸ Νότου περι- vac.
+        "ΙΣΤΑΝΤΑΙΔΕΚΑΙ",          // 31 IJ 33 ἵστανται δὲ καὶ
+        "ΚΑΤΑΛΗΓΟΥΣΙΝ_",          // 32 IJ 34 καταλήγουσιν v
+        "ΠΡΟΣΑΠΗΛΙΩΤΗΝ",          // 33 IJ 35 πρὸς Ἀπηλιώτην·
+        "ΜΙΚΡΑΙΤΟΔΕΧΡΩΜΑ",        // 34 IJ 36 μικραί· τὸ δὲ χρῶμα
+        "ΜΕΛΑΝ_",                 // 35 IJ 37 μέλαν· vacat
+        "_Τ_Η\u{304}_Θ_Ρ\u{304}_Ψ",  // 36 IAM   v Τ v Η̅ v Θ v Ρ̅ v Ψ̣ (index row)
+    ]  // [IJ2019 pp.476–483]; index rows [IAM2016 §4.4 vi]
 
     /// The rows of index letters, after each paragraph [IAM2016 §4.4 vi, §4.9].
     public static let indexRows = [4, 9, 18, 29, 36]
@@ -76,15 +81,16 @@ public enum BackPlateInscription {
     /// 8.36 pixels a millimeter, from g to the Exeligmos dial's center i (220.8 pixels for
     /// 26.4 mm), checked by the spiral's turns (68.5 pixels, 8.19 mm against 8.2). A line's start
     /// is its first drawn letter's edge plus 0.45 mm (chosen: half a place less half a drawn letter);
-    /// where IJ2019 restores a line's beginning differently from IAM2016 (lines 1–4) or reads its
-    /// index letters differently (18, 29, 36), the line is placed by the letter named in the
-    /// comment, the first both editions read, counted back by its place. Line 0 is wholly lost;
+    /// lines 1–4, whose beginnings are lost, and the index rows 18, 29 and 36, which IJ2019 reads
+    /// differently from IAM2016, are placed by the letter named in the comment, as drawn in the
+    /// figure, counted back by its place in `lines` (line 1's Λ is drawn there though IJ2019
+    /// restores it, at the same place in both texts). Line 0 is wholly lost;
     /// its drawn height (71.3) only centers the block. Readings to about a pixel, 0.12 mm; the
     /// tracing itself is the larger error.
     static let drawn: [Int: (y: Double, start: Double)] = [  // measured [IJ2019 Fig. 1] (step 27a)
         1: (69.5, -42.1),   // by Λ, place 12
         2: (67.1, -43.3),   // by Ι, place 10
-        3: (64.6, -40.6),   // by Ι, place 10
+        3: (64.6, -42.7),   // by Ι, place 9 (10 as typed from IAM2016 before step 27d)
         4: (62.6, -38.4),   // by Ω, place 10
         5: (59.8, -41.1), 6: (57.6, -43.6), 7: (55.4, -43.6), 8: (53.0, -43.6), 9: (50.8, -54.3),
         10: (48.6, -50.7), 11: (45.7, -56.6), 12: (43.1, -59.1), 13: (40.7, -59.4), 14: (37.7, -61.8),
