@@ -66,6 +66,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 26a | The Parapegma ([parapegma.md](features/parapegma.md)): IAM2016's surviving letters in its four columns on the two Parapegma Plates, at the measured 3.0 mm pitch and 5.1/5.6 mm spacing from the edition's margins, over-long lines narrowed to fit their half plate; the 13 index letters surviving on Fragment C's zodiac in their degrees between the strokes; plan split into 26a–c (owner, 2026-12-09) |
 | 26b | The Front Cover Inscription ([front-cover-inscription.md](features/front-cover-inscription.md)): IAM2016's 43 surviving lines on the 2021 cover's outside face, 49 lines at 2.6 mm centered, each line's first letter where the plate's broken edge was measured on IAM2016 Fig. 6.1, the numerals' bars lowered between the close lines; NYU's archive listed and a PTM relighter in `scripts/`; the whole-face cover not wanted (owner, 2026-12-09) |
 | 26c | The display rings' markings ([ring-markings.md](features/ring-markings.md)): the Age of the Moon scale on the true Sun's ring, divided by the mechanism's month; each planet ring's stations and greatest elongations marked where the model puts them, with F2021 Fig. 8's index letters Α to Ω into the Front Cover Inscription's lines; the Earth's dome over the Moon pointer's hub, 12 mm in radius as measured on Fig. 7; index letters on the rings only (owner, 2026-12-09) |
+| 27a | The back inscriptions placed from the papers' figures: the Back Plate Inscription's lines where Iversen's drawing puts them ([back-plate-inscription.md](features/back-plate-inscription.md); IJ2019 Fig. 1, scaled by the dial it draws), each block at the edition's 3.0 mm spacing centered on the drawing (owner, 2026-12-09); the Back Cover Inscription's height left to its rule, no figure showing it against a fixed point ([back-cover-inscription.md](features/back-cover-inscription.md)); measured on the figures only, not NYU's PTMs (owner, 2026-12-09) |
 
 ## Batch-end checks
 
@@ -862,14 +863,12 @@ evidence) (owner, 2026-12-09).
   three sub-steps (owner, 2026-12-09: split into 27a–c; measured on the papers' figures and
   drawings only, not NYU's PTMs, photographs or models: the editors' CT composites are better
   evidence, and the readings stay theirs):
-  - **27a — The back inscriptions placed from the figures:** the Back Plate Inscription's line
-    starts and block heights from IJ2019 Fig. 1 (Iversen's drawing of the inscription beside the
-    Saros dial), cross-checked on IAM2016 Fig. 4.4 (Fragment F, CT); the Back Cover
-    Inscription's margin and the height of Parts I and II from IAM2016 Fig. 5.1 (B-1 on A-2 in
-    place, the margins drawn), with Figs. 5.2–5.3. Part II stays unshifted (step 25c). A line
-    whose measured place would cross a dial's scale keeps clear of it, said so on the page; a
-    measurement that can't be made leaves the rule in place. The reference pictures that change
-    are re-approved with the owner.
+  - **27a — The back inscriptions placed from the figures:** done (2026-12-09)
+    ([back-plate-inscription.md](features/back-plate-inscription.md)). Found while building:
+    IJ2019 Fig. 1 is to scale with the dial, but its lines on Fragment A are 2.3–2.7 mm apart
+    against the edition's 3.0 (the edition's kept, owner, 2026-12-09); IAM2016 Fig. 4.4 is too
+    coarse to measure; no published figure fixes the Back Cover text's height, so its rule stays
+    ([back-cover-inscription.md](features/back-cover-inscription.md)).
   - **27b — The front inscriptions placed from the figures:** the Parapegma's columns across the
     plates and the zodiac index letters' place across the scale, from IAM2016 Figs. 3.2, 3.7, 3.8
     and 3.11; and a look for a second figure to check step 26b's Front Cover offsets against

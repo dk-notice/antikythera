@@ -43,26 +43,35 @@ plate has none. Line 0 is wholly lost and left empty; line 4 lost its first ten 
 on CT), lines 3.0 mm apart, a letter every 2.1 mm along a line. Each letter is centered in its
 place, so the spacing is the measured one, whatever Helvetica's own.
 
-**Where the lines go** (`BackPlateInscription.placedLines`, worked out once):
+**Where the lines go** (`BackPlateInscription.placedLines`, worked out once) follows Iversen's
+drawing of the inscription beside the Saros dial [IJ2019 Fig. 1]:
 
-- Each line starts one letter in from the dials' outer edge at its height, plus 0.3 mm; so the
-  left margin follows the dials' curve. The paragraphs' first lines (5, 10, 19, 30) start at the
-  edge, standing out one letter ("in ecthesis" [IAM2016 §4.4 vi]); where the edge curves away fast,
-  the next line is pushed in so the first still stands out.
-- A line runs right to 0.3 mm from the plate's edge (the case wall's face). A line longer than its
-  room is squeezed: its letters come closer, and narrowed if they would touch.
-- Two blocks, lines 0–18 between the two dials' centers and 19–36 below the Saros dial's center
-  ([IJ2019 p.470] counts six spaces outside the dials; these are the middle right one and the
-  lower right corner). No lines are lost between 18 and 19 [IAM2016 §4.4 vi].
-- Each block's height in its space is found by trying heights 0.1 mm apart: the one where the
-  most squeezed line is squeezed least, or, where several heights fit every line unsqueezed, the
-  one leaving the tightest line most room. Every line must stand beside a dial, not in the 5 mm
-  strip under the Saros dial.
+- **Measured on the drawing.** The drawing is to scale with the dial: g to the Exeligmos dial's
+  center i is 220.8 pixels for 26.4 mm, so 8.36 pixels a millimeter, and the spiral's turns
+  then come out 8.19 mm apart (the edition's 8.2). Each line's height and start were read on
+  the printed figure, in millimeters from g, and are `BackPlateInscription.drawn`. A line starts
+  at its first drawn letter. Lines 1–4 are counted back from their first letter that both
+  editions read, because IJ2019 restores their beginnings differently from IAM2016. Lines 18,
+  29 and 36 are counted back the same way, because the two editions read their index letters
+  differently.
+- **Heights.** Each block keeps the edition's measured 3.0 mm between lines and is centered on
+  the drawn lines (owner, 2026-12-09). The drawing's own spacing is 2.3 to 2.7 mm on Fragment A
+  and 2.9 mm on F. So the upper block's ends stand up to 4.6 mm from their drawn heights (line 1
+  highest), and the lower block's under 1 mm.
+- **Starts.** Each line starts where it is drawn: a straight left margin where the dial curves
+  away (lines 1–8, about 44 mm from g; lines 30–35, about 55 mm), and following the dial
+  between. A line never starts closer than 0.3 mm to the dials' outer scale. This model's Saros
+  scale is a little larger than the drawn one, so lines 7–8, 10–18 and 30 are held off, by up
+  to 7.4 mm (line 8). The paragraphs' first lines (5, 10, 19, 30) stand out one letter
+  ("in ecthesis" [IAM2016 §4.4 vi]). Line 19's place, where the dial comes nearest the plate's
+  edge, has room for only half a letter, and the drawing shows none; line 20 is moved out
+  1.4 mm for it.
+- **The plate's edge.** A line runs right to 0.3 mm from the plate's edge (the case wall's
+  face). A line longer than its room is squeezed: its letters come closer, and narrowed if they
+  would touch. Lines 5–6, 10–11, 20–25 and 34 are squeezed, line 20 most (75%). In the drawing,
+  lines 20–25 run about 1.5 mm past this model's 171 mm plate.
 
-The upper block comes out from 2 mm to 53 mm below b1's center, beside the waist between the dials;
-all its lines get their measured spacing but lines 1 and 11 (97–98%). The lower block comes out
-from 108 mm to 159 mm below b1's center; lines 20 to 25, where the Saros dial comes nearest the
-plate's edge, are squeezed to 74–96%.
+The upper block runs from 5 mm to 56 mm below b1's center, the lower from 105 mm to 156 mm.
 
 **Drawing.** `BackPlateInscription.lettering()` gives one `Lettering` per letter, read from the
 back; the scene engraves them like the dials' inscriptions (`LetteringShape`, `Material.engraving`)
@@ -92,9 +101,16 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
   - `lettersDontTouch`: no two letters' boxes overlap, bars included.
   - `linesKeepTheMeasuredSpacing`: lines 3.0 mm apart in a block, no line squeezed below 0.7, the
     paragraphs' first lines starting left of the next.
+  - `linesStandWhereTheDrawingPutsThem`: each block centered on IJ2019 Fig. 1's lines, no line
+    more than 5 mm from its drawn height; each line starting where drawn, unless the dials hold
+    it off or a paragraph's first line moves for standing out.
 - `LayoutDrawingTests/drawingShowsEveryAxisCellAndPointer`: a text in the drawing for every letter,
   and a barred Π.
-- `ReferenceImageTests` (`back-quarter-year`): re-approved with the inscription (step 25b).
+- `ReferenceImageTests` (`back-quarter-year`): re-approved with the inscription (step 25b), and
+  with the lines placed from the drawing (owner, 2026-12-09, step 27a).
+- Rendered from the back and compared by eye with IJ2019 Fig. 1: the straight margins at the
+  top of the upper block and the foot of the lower, the lines between following the dial
+  (one-off, step 27a).
 - Rendered from the back and drawn flat; the lines read the right way round, follow the dials'
   curve and stay clear of the scale (one-off, step 25b).
 - Fault planted: Β in line 9 changed to Μ, a lunar-only glyph; `eachLineShowsWhatSurvives` and
@@ -102,9 +118,10 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
 
 ## Not checked
 
-- The lines' places against the fragments: no photograph or CT of Fragments A and F was measured.
-  Where the lines start and how high each block stands are chosen by the rule above. Measuring
-  them is plan step 27a.
+- The drawing against the bronze: Iversen's drawing is the only placement measured. The
+  edition's CT image of Fragment F (IAM2016 Fig. 4.4) is printed at 150 dpi, too coarse to
+  measure letters or lines on. The drawing's tighter spacing on Fragment A (2.3–2.7 mm against
+  the edition's 3.0) is unexplained.
 
 ## Known limits
 
@@ -112,11 +129,10 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
   right corner. Showing the restorations is for step 27c's evidence view.
 - Lines 20 to 25 are squeezed further than the ±15% spread measured [IAM2016 §4.4 vi], probably
   because the Saros scale's strip outside its last turn is taken as wide as the others
-  ([back-dials-3d.md](back-dials-3d.md)), perhaps wider than the original's.
+  ([back-dials-3d.md](back-dials-3d.md)), perhaps wider than the original's; the drawing also
+  runs them past this model's plate edge.
 - Letters are Helvetica capitals, all one height; the plate's own letter forms (cursive omega,
   hooked alpha) aren't copied.
-- Line 36's start lies under the Saros dial's lower right, where the corner space narrows to the
-  dial's bottom.
 
 ## Decisions
 
@@ -125,8 +141,12 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
   IJ2019 is parked in `docs/ideas.md`. (Step 25b.)
 - Only surviving letters drawn, each in its own place, gaps as wide as the restorations, so a
   later evidence view can add the restored letters in place. (Step 25b.)
-- Lines follow the dials' curve one letter in, and each block's height is computed, not fixed, so
-  a change to the dials moves the text with them; a block that fits nowhere stops the program.
-  (Step 25b.)
+- Lines placed from Iversen's drawing [IJ2019 Fig. 1]: each line's start as drawn, held off the
+  dials where this model's scale is larger; each block at the edition's 3.0 mm spacing, centered
+  on the drawn lines, not at the drawing's own tighter spacing (owner, 2026-12-09). Replaces
+  step 25b's rule (one letter in from the dials' curve, block heights computed to fit). Measured
+  on the papers' figures only, not NYU's PTMs (owner, 2026-12-09). (Step 27a.)
+- Where the dial leaves a paragraph's first line no room to stand out a whole letter, it stands
+  out half a letter, so the next line isn't squeezed below 0.7 (line 19). (Step 27a.)
 - The symbol drawn as `2`, as the dial's glyph for cell 213, so the row and the glyph it names
   match. (Step 25b.)
