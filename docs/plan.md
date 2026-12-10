@@ -878,7 +878,7 @@ evidence) (owner, 2026-12-09).
     their places, and the catches' classes fixed (`docs/bugs.md`). Also the Back Plate
     Inscription's ordinary text lines brought to IJ2019's newer readings, where they differ from
     IAM2016's (owner, 2026-12-09): e.g. line 10's Σ for Ν (Fragment 25's offset), line 17's ΡΟΝ,
-    line 8's Ε and Ο, line 3's Α, letters IJ2019 no longer reads dropped. The index rows (lines
+    line 7's Ε and Ο, line 3's Α, letters IJ2019 no longer reads dropped. The index rows (lines
     9, 18, 29, 36) stay IAM2016's, and IJ2019's new line between 18 and 19 isn't added: they
     name the dial's glyphs, which change only with IJ2019's eclipse scheme (`docs/ideas.md`).
     Each line's source noted on the feature page; the readings from IJ2019 pp. 478–483, line by
