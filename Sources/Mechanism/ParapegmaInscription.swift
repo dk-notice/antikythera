@@ -111,15 +111,32 @@ public enum ParapegmaInscription {
     public static let columnThreeTopMargin = 7.5   // [IAM2016 §3.4]
     public static let columnFourTopMargin = 7.2    // [IAM2016 §3.4]
 
-    /// Each column takes half its plate's width [IAM2016 §3.1]. The right-hand columns start just
-    /// right of the plate's middle, where Fragment 20 has a rivet "between the left margin of the
-    /// text and this edge" [IAM2016 §3.2] (the rivet: `Case.rivet`); the left-hand ones start
-    /// this far in from the plate's left edge. No measurement gives either.
-    public static let columnMargin = 2.0  // chosen: not published (step 26a)
-    /// The left-hand columns' lines end this far short of where the right-hand ones start: one
-    /// letter's place, so two columns' lines don't read as one. Col. i's line 8 ends "immediately
-    /// to the left of the beginnings" of col. ii's [IAM2016 §3.4].
-    public static let columnGap = letterPitch  // chosen: not published (step 26a)
+    /// Each column takes about half its plate's width [IAM2016 §3.1]. Across the plate, the
+    /// columns stand where the editors' drawings put them, measured in step 27b in millimeters
+    /// from the plate's middle, read from the front, at the drawings' own scale (the dial's
+    /// outer edge, 81 mm, is 573 pixels across in Fig. 3.1 and 577 in Fig. 3.10):
+    /// - The outer margins, from Fig. 3.1's column boxes: 18 pixels in from the left edge and
+    ///   17.5 from the right, 5.1 and 4.9 mm, taken as 5.0 [IAM2016 Fig. 3.1]. Col. ii's line 9,
+    ///   its longest, ends about 4.5 mm short of the right edge on the fragment (below), as the
+    ///   box has it.
+    /// - Col. ii's start and col. i's end, on Fragment C: its CT image [IAM2016 Fig. 3.7] laid on
+    ///   its outline in place [IAM2016 Fig. 3.10], matched at the fragment's left and right edges
+    ///   (1.735 image pixels to a drawing pixel, the edges agreeing to about 2 drawing pixels,
+    ///   0.6 mm). Col. ii's lines start 4.4 mm right of the middle, not at Fig. 3.1's 2.1, whose
+    ///   boxes are schematic; col. i's line 8, the ΙΑ "just against the present left edge",
+    ///   ends 3.8 mm right of it, "immediately to the left of the beginnings" of col. ii's lines
+    ///   [IAM2016 §3.4].
+    /// - Cols. iii and iv, from Fig. 3.1's boxes: col. iii ends 2.3 mm left of the middle and col.
+    ///   iv starts 2.1 mm right of it [IAM2016 Fig. 3.1], where Fragment 20's rivet, at the exact
+    ///   middle of the plate's edge, stands "between the left margin of the text and this edge"
+    ///   [IAM2016 §3.2, §3.9] (the rivet: `Case.rivet`). On Fragment 20's CT image [IAM2016 Fig.
+    ///   3.8], col. iv's first line's letters ΚΑΡΚΙ start about two places right of the rivet, so
+    ///   its Μ stood about below it, to within the image's blur (about 2 mm).
+    public static let columnOuterMargin = 5.0  // measured on [IAM2016 Fig. 3.1] (step 27b)
+    public static let columnOneEnd = 3.8       // measured on [IAM2016 Figs. 3.7, 3.10] (step 27b)
+    public static let columnTwoStart = 4.4     // measured on [IAM2016 Figs. 3.7, 3.10] (step 27b)
+    public static let columnThreeEnd = -2.3    // measured on [IAM2016 Fig. 3.1] (step 27b)
+    public static let columnFourStart = 2.1    // measured on [IAM2016 Fig. 3.1] (step 27b)
 
     // MARK: Placing
 
@@ -134,15 +151,18 @@ public enum ParapegmaInscription {
         public let pitch: Double
     }
 
-    /// Where a column's lines start, read from the front.
+    /// Where a column's lines start, read from the front: the left-hand ones a margin in from the
+    /// plate's left edge, the right-hand ones where measured.
     public static func start(of column: Column) -> Double {
-        column.isLeft ? -FrontLayout.plateWidth / 2 + columnMargin : columnMargin
+        if column.isLeft { return -FrontLayout.plateWidth / 2 + columnOuterMargin }
+        return column.isUpper ? columnTwoStart : columnFourStart
     }
 
-    /// Where a column's lines must end: the left-hand ones a gap short of the right-hand ones'
-    /// start, the right-hand ones a margin in from the plate's right edge.
+    /// Where a column's lines must end: the left-hand ones where measured, the right-hand ones a
+    /// margin in from the plate's right edge.
     public static func end(of column: Column) -> Double {
-        column.isLeft ? columnMargin - columnGap : FrontLayout.plateWidth / 2 - columnMargin
+        if !column.isLeft { return FrontLayout.plateWidth / 2 - columnOuterMargin }
+        return column.isUpper ? columnOneEnd : columnThreeEnd
     }
 
     /// The middle of the letters' height of line `number` in `column`:
@@ -169,9 +189,9 @@ public enum ParapegmaInscription {
 
     /// Every line the edition prints, placed, column by column. A line too long for its column at
     /// the average pitch has its places narrowed to fit, as the spacing varied "considerably from
-    /// line to line" [IAM2016 §3.2]: five of the 26 lines, to between 2.84 and 2.94 mm (col. i's
-    /// lines 1 and 3, col. ii's 9, col. iii's 3 and 6). Col. i's line 8 survives only at its end,
-    /// so it is placed from its end, at the column's end.
+    /// line to line" [IAM2016 §3.2]: 12 of the 26 lines, to between 2.69 and 3.0 mm, col. ii's
+    /// line 9 to 2.71, against about 2.8 measured on Fragment C. Col. i's line 8 survives only at its
+    /// end, so it is placed from its end, at the column's end.
     public static var placedLines: [PlacedLine] {
         columns.flatMap { column in
             column.lines.keys.sorted().map { number in

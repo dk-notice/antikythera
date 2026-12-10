@@ -67,6 +67,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 26b | The Front Cover Inscription ([front-cover-inscription.md](features/front-cover-inscription.md)): IAM2016's 43 surviving lines on the 2021 cover's outside face, 49 lines at 2.6 mm centered, each line's first letter where the plate's broken edge was measured on IAM2016 Fig. 6.1, the numerals' bars lowered between the close lines; NYU's archive listed and a PTM relighter in `scripts/`; the whole-face cover not wanted (owner, 2026-12-09) |
 | 26c | The display rings' markings ([ring-markings.md](features/ring-markings.md)): the Age of the Moon scale on the true Sun's ring, divided by the mechanism's month; each planet ring's stations and greatest elongations marked where the model puts them, with F2021 Fig. 8's index letters Α to Ω into the Front Cover Inscription's lines; the Earth's dome over the Moon pointer's hub, 12 mm in radius as measured on Fig. 7; index letters on the rings only (owner, 2026-12-09) |
 | 27a | The back inscriptions placed from the papers' figures: the Back Plate Inscription's lines where Iversen's drawing puts them ([back-plate-inscription.md](features/back-plate-inscription.md); IJ2019 Fig. 1, scaled by the dial it draws), each block at the edition's 3.0 mm spacing centered on the drawing (owner, 2026-12-09); the Back Cover Inscription's height left to its rule, no figure showing it against a fixed point ([back-cover-inscription.md](features/back-cover-inscription.md)); measured on the figures only, not NYU's PTMs (owner, 2026-12-09) |
+| 27b | The front inscriptions placed from the papers' figures: the Parapegma's columns across the plates from IAM2016's drawings of the front face, Figs. 3.1 and 3.10, with Fragment C laid in place for col. ii's start (4.4 mm right of the middle) and col. i's end, and over-long lines narrowed to as tight as 2.69 mm ([parapegma.md](features/parapegma.md)); the zodiac's index letters left as chosen, Fig. 3.2 too coarse; the Front Cover's offsets checked against F2021 Fig. 1b, agreeing on Fragment G, IAM2016's join of Fragment 29 kept (owner, 2026-12-09) ([front-cover-inscription.md](features/front-cover-inscription.md)) |
 
 ## Batch-end checks
 
@@ -869,10 +870,15 @@ evidence) (owner, 2026-12-09).
     against the edition's 3.0 (the edition's kept, owner, 2026-12-09); IAM2016 Fig. 4.4 is too
     coarse to measure; no published figure fixes the Back Cover text's height, so its rule stays
     ([back-cover-inscription.md](features/back-cover-inscription.md)).
-  - **27b — The front inscriptions placed from the figures:** the Parapegma's columns across the
-    plates and the zodiac index letters' place across the scale, from IAM2016 Figs. 3.2, 3.7, 3.8
-    and 3.11; and a look for a second figure to check step 26b's Front Cover offsets against
-    (IAM2016 Fig. 6.1 is the only one measured so far).
+  - **27b — The front inscriptions placed from the figures:** done (2026-12-09)
+    ([parapegma.md](features/parapegma.md)). Found while building: Figs. 3.7, 3.8 and 3.11 show
+    none of the plates' outer edges, so the columns were placed from Fig. 3.1 (the whole face, the columns as
+    boxes) and Fig. 3.10 (the fragments' outlines in place); the boxes are schematic, and
+    Fragment C laid in place puts col. ii's start at 4.4 mm, not 2.1 (owner, 2026-12-09: follow
+    the drawing, checked against the fragments). Fig. 3.2 is too coarse to show the index letters,
+    which stay as chosen. F2021 Fig. 1b confirms step 26b's Front Cover offsets on Fragment G but
+    joins Fragment 29 about 4 mm further right; IAM2016's kept (owner, 2026-12-09)
+    ([front-cover-inscription.md](features/front-cover-inscription.md)).
   - **27c — Lettering and evidence:** Greek capitals as inscribed or English labels, as a setting;
     the evidence view extended to the inscriptions and markings, with the restored letters in
     their places, and the catches' classes fixed (`docs/bugs.md`). Also the Back Plate

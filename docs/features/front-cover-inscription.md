@@ -136,19 +136,30 @@ behind the moulding's lip.
 - The typed lines checked against the edition's text by a second route (the brackets, accents,
   traces and blanks stripped from the printed lines by a script): all 43 lines agree (one-off,
   step 26b).
+- Checked against a second figure, the 2021 team's own CT composite of the same fragments
+  [F2021 Fig. 1b], with its line numbers and 5 cm scale bar: the plate's broken left edge traced
+  at each line, measured from the mean of lines 8–15 on both figures. Fragment G's lines 5–31
+  agree with IAM2016 Fig. 6.1, mostly within 2 mm (up to 3.3) where the edge is clear of the
+  figure's drawn outlines. Fragment 29's pieces don't: F2021 joins them to G further right,
+  about 4 mm at line 33 and up to about 10 mm at line 38. IAM2016's placement is kept (owner,
+  2026-12-09) (one-off, step 27b).
 - NYU's PTMs of Fragment G (11–16), relit at a low light: the lines show as rows, but too faintly
   to tell one line from another, so the measuring was done on IAM2016's Fig. 6.1. NYU's 3D model
   of Fragment G has IAM2016's proportions, 115 × 94 mm (one-off, step 26b).
 
 ## Not checked
 
-- The measured offsets against a second source: only IAM2016's Fig. 6.1 was measured, by its
-  plate's edge at each line, to within about a pixel (0.2 mm), plus however much a letter at the
-  break sits in from it. A check against a second figure is plan step 27b.
+- Each offset is good to about a pixel of Fig. 6.1 (0.2 mm), plus however much a letter at the
+  break sits in from it; the check against F2021 Fig. 1b (above) agrees to about 2 mm on
+  Fragment G.
 - The text against a second edition: only IAM2016's is typed in.
 
 ## Known limits
 
+- The two composites join Fragment 29 to Fragment G differently (above). Line 33, on
+  Fragment 29, sets the margin, so by F2021's join Fragment G's lines would all stand about 4 mm
+  further left on the cover, and Fragment 29's lines further right of them than drawn here, by up
+  to about 10 mm (line 38).
 - Restored letters aren't drawn. Showing them is for step 27c's evidence view.
 - Every letter has the same spacing, 2.2 mm (two lines a little less); the plate's ranges about
   10% either way from line to line [IAM2016 §6.2].
@@ -169,6 +180,9 @@ behind the moulding's lip.
 - Side to side: each line's first place at the plate's broken edge measured on IAM2016 Fig. 6.1,
   line 33's restored start at a 2 mm margin; not the edition's printed layout, whose spacing
   between words doesn't match the bronze (owner, 2026-12-09). (Step 26b.)
+- IAM2016 Fig. 6.1's join of Fragment 29 to Fragment G kept over F2021 Fig. 1b's, which places
+  it about 4 mm further right at line 33: IAM2016's is the editors' composite, the one their
+  readings come from (owner, 2026-12-09; step 27b).
 - A numeral's bar just over its capitals (0.6 of their height), not at the usual 0.82, which
   touches the line above at 2.6 mm spacing, nor halfway between the lines, which looked like an
   underline of the line above in the render. (Step 26b.)

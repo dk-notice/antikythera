@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-09 (step 27a done: the back inscriptions placed from the figures)
+Updated: 2026-12-09 (step 27b done: the front inscriptions placed from the figures)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -39,8 +39,11 @@ Keeping it short without losing anything:
 - Step 27 split into 27a (the back inscriptions placed from the papers' figures), 27b (the front
   ones) and 27c (lettering and evidence); measured on the published figures only, not NYU's
   PTMs (owner, 2026-12-09). Step 27a done: the Back Plate Inscription placed from IJ2019 Fig. 1;
-  the Back Cover's height stays its rule, as no figure fixes it.
-- Next: step 27b, the Parapegma and the Front Cover's check placed from the figures.
+  the Back Cover's height stays its rule, as no figure fixes it. Step 27b done: the Parapegma's
+  columns placed from IAM2016's drawings of the front face; the Front Cover's offsets checked
+  against F2021 Fig. 1b, IAM2016's join of Fragment 29 kept (owner, 2026-12-09).
+- Next: step 27c, lettering and evidence (the Aegean font, the hooked alpha, IJ2019's readings,
+  the evidence view for the inscriptions).
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
   for the owner), the evidence view's catches (folded into step 27c), and a test of turning parts
   against the walls.
@@ -146,10 +149,11 @@ Only what a step in any area must respect, one line each, with who decided and w
   IAM2016's; both plate inscriptions read their typed lines through `InscriptionLetter`
   (owner, 2026-12-09: inside face, placement as chosen).
 - The Parapegma's lines are placed from the Parapegma Plates' edges and the edition's margins
-  (`ParapegmaInscription.placedLines`), each column in its half of its plate, an over-long line
-  narrowed to fit; a change to the front plates, the rivets or the zodiac's strokes must keep
-  `ParapegmaInscriptionTests` passing (on the plate, inside the column, clear of the rivets, the
-  index letters between their degree's strokes). Its text is IAM2016's (step 26a).
+  (`ParapegmaInscription.placedLines`), each column's start and end across the plate where
+  IAM2016's drawings put them (step 27b), an over-long line narrowed to fit; a change to the
+  front plates, the rivets or the zodiac's strokes must keep `ParapegmaInscriptionTests` passing
+  (on the plate, inside the column, clear of the rivets, the index letters between their
+  degree's strokes). Its text is IAM2016's (step 26a).
 - The Front Cover Inscription's lines are placed from the cover's middle (49 lines, the
   edition's line `n` the plate's `n + 6`), line 33's margin and each line's offset measured on
   IAM2016 Fig. 6.1 (`FrontCoverInscription.placedLines`); a change to the cover's size or place,
