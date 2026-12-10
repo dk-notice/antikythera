@@ -24,7 +24,7 @@ public enum BackPlateInscription {
     public static let lines: [String] = [
         "",                       // 0  IJ 1  [ἀπ' Ἀπηλιώτου περιίσταν]-
         "ταιδεκαικαταλΗΓΟΥσιν",   // 1  IJ 2  [ται δὲ καὶ καταλ]ή̣γου̣[σιν]
-        "προς·····μΙΚΡΑΙΤοδε",    // 2  IJ 3  [πρὸς ..5..· μ]ικρ̣αί· τ̣[ὸ δὲ]
+        "προς·····μΙΚΡΑΙΤοδε",    // 2  IJ 3  [πρὸς ..5..· μ]ικρ̣αί· τ[ὸ δὲ]
         "χρωμακελΑΙΝΟΝ_",         // 3  IJ 4  [χρῶμα κελ]α̣ινόν· vacat
         "··········Ω_",           // 4  IAM   [ ]Ω̣ v (index row)
         "ΑΠΟΒΟρειουΠΕΡΙΙΣΤΑΝΤΑι", // 5  IJ 6  ἀπὸ Βο[ρείου] π̣ερ̣ιίσταντα̣[ι]
@@ -33,7 +33,7 @@ public enum BackPlateInscription {
         "··ΜΑΜΕΛΑΝ_",             // 8  IJ 9  ⟦μα⟧μα μ̣έλαν· vacat
         "Α_Ν_·_Β_Φ",              // 9  IAM   Α̣ v Ν v ̣ v Β̣ v Φ̣ (index row)
         "ΑΠΟΘΡΑΙΚΙΑΣΠΕρι",        // 10 IJ 11 ἀπὸ Θραικί⟨ου⟩ πε[ρι]-, the plate's ΑΣ for ⟨ου⟩
-        "ΙΣΤΑΝΤΑΙΔΕΚαι",          // 11 IJ 12 ἵστανται δ̣ὲ̣ κ̣[αὶ]
+        "ΙΣΤΑΝΤΑΙΔΕΚαι",          // 11 IJ 12 ἵστανται δὲ̣ κ̣[αὶ]
         "ΚΑΤΑΛΗΓΟυσι",            // 12 IJ 13 καταλήγ̣ο̣[υσι]
         "ΠΡΟΣΑΠΗΛι",              // 13 IJ 14 πρὸς Ἀπηλ̣[ι]-
         "ΩΤΗΝΜΕγα",               // 14 IJ 15 ώτην· με[γά]-
@@ -52,7 +52,7 @@ public enum BackPlateInscription {
         "ΣΑΙΤΟΔΕΧΡΩ",             // 27 IJ 29 σαι· τὸ δὲ χρῶ-
         "ΜΑΜΕΛΑΝ_",               // 28 IJ 30 μα μέλαν· vacat
         "·ΛΞ2Π\u{304}ΚΖΦ",        // 29 IAM   ̣Λ̣Ξ̣(symbol)Π̅ΚΖΦ (index row)
-        "ΑΠΟΝΟΤΟΥΠΕΡΙ",           // 30 IJ 32 ἀπὸ Νότου περι- vac.
+        "ΑΠΟΝΟΤΟΥΠΕΡΙ_",          // 30 IJ 32 ἀπὸ Νότου περι- vac.
         "ΙΣΤΑΝΤΑΙΔΕΚΑΙ",          // 31 IJ 33 ἵστανται δὲ καὶ
         "ΚΑΤΑΛΗΓΟΥΣΙΝ_",          // 32 IJ 34 καταλήγουσιν v
         "ΠΡΟΣΑΠΗΛΙΩΤΗΝ",          // 33 IJ 35 πρὸς Ἀπηλιώτην·
@@ -82,14 +82,15 @@ public enum BackPlateInscription {
     /// 26.4 mm), checked by the spiral's turns (68.5 pixels, 8.19 mm against 8.2). A line's start
     /// is its first drawn letter's edge plus 0.45 mm (chosen: half a place less half a drawn letter);
     /// lines 1–4, whose beginnings are lost, and the index rows 18, 29 and 36, which IJ2019 reads
-    /// differently from IAM2016, are placed by the letter named in the comment, a letter read on
-    /// the plate, counted back by its place in `lines`. Line 0 is wholly lost;
+    /// differently from IAM2016, are placed by the letter named in the comment, as drawn in the
+    /// figure, counted back by its place in `lines` (line 1's Λ is drawn there though IJ2019
+    /// restores it, at the same place in both texts). Line 0 is wholly lost;
     /// its drawn height (71.3) only centers the block. Readings to about a pixel, 0.12 mm; the
     /// tracing itself is the larger error.
     static let drawn: [Int: (y: Double, start: Double)] = [  // measured [IJ2019 Fig. 1] (step 27a)
         1: (69.5, -42.1),   // by Λ, place 12
         2: (67.1, -43.3),   // by Ι, place 10
-        3: (64.6, -42.7),   // by Ι, place 9 (place 10 with IAM2016's text, step 27a)
+        3: (64.6, -42.7),   // by Ι, place 9 (10 as typed from IAM2016 before step 27d)
         4: (62.6, -38.4),   // by Ω, place 10
         5: (59.8, -41.1), 6: (57.6, -43.6), 7: (55.4, -43.6), 8: (53.0, -43.6), 9: (50.8, -54.3),
         10: (48.6, -50.7), 11: (45.7, -56.6), 12: (43.1, -59.1), 13: (40.7, -59.4), 14: (37.7, -61.8),

@@ -11,8 +11,8 @@ lines 19 to 36 in the lower right corner, as on Fragments A and F. Only the lett
 plate are drawn, in Greek capitals without accents, each in its own place along its line: where
 letters are lost, the line has a gap as wide as the letters the editors restore there.
 
-For example, line 3 reads in IJ2019's edition [χρῶμα κελ]α̣ινόν· vacat ("[the color is
-da]rk"), and the plate shows `ΑΙΝΟΝ`, after an eight-letter gap for the restored χρωμακελ.
+For example, line 3 reads in IJ2019's edition [χρῶμα κελ]α̣ινόν· vacat ([color (is)
+da]rk), and the plate shows `ΑΙΝΟΝ`, after an eight-letter gap for the restored χρωμακελ.
 Line 7, Λίβα· v μ̣έσαι· τὸ δὲ χρῶ-, shows `ΛΙΒΑ ΜΕΣΑΙΤΟΔΕΧΡΩ`, a blank letter where the
 engraver left one. Line 18 is a row of index letters, `ΖΘ̄Σ Χ`.
 
@@ -37,10 +37,10 @@ higher, and two higher after its new index row (its line 20, not drawn).
 | 36 (38) | IAM2016, index row | `Τ Η̄ Θ Ρ̄ Ψ` |
 
 Where IJ2019 reads differently from IAM2016 in the ordinary lines: line 1 drops Λ (the plate is
-broken there) and reads Υ; line 3 reads Α, and restores κελ-, one letter shorter than IAM2016's
-gap; lines 5, 7, 11, 14, 17, 23 and 25 read letters IAM2016 restored (5's last Α, 7's Ε and Ο,
-11's ΕΚ, 14's Ε, 17's ΡΟΝ, 23's Α, 25's Π); line 10 reads Σ for Ν, from Fragment 25's mirror
-offset; lines 13 and 19 drop a letter (13's last Ι, 19's Π); line 32 ends in a blank letter.
+broken there) and reads Υ; line 3 reads IAM2016's unread trace as Α and restores κελ (three letters where IAM2016 has
+five); lines 5, 7, 11, 14, 17, 23 and 25 read letters IAM2016 restored (5's last Α, 7's Ε and Ο,
+11's ΕΚ, 14's Ε, 17's ΡΟΝ, 23's Α, 25's Π); line 10 reads Σ for Ν, from the CT, the PTMs and Fragment 25's
+mirror offset; lines 13 and 19 drop a letter (13's last Ι, 19's Π); lines 30 and 32 end in a blank letter.
 Where IJ2019 corrects the engraver (line 10's Θραικί⟨ου⟩ for the plate's ΘΡΑΙΚΙΑΣ, line 15's
 λ⟨αι⟩ for ΛΗΝ), the plate's letters are drawn.
 
@@ -82,9 +82,10 @@ drawing of the inscription beside the Saros dial [IJ2019 Fig. 1]:
   then come out 8.19 mm apart (the edition's 8.2). Each line's height and start were read on
   the printed figure, in millimeters from g, and are `BackPlateInscription.drawn`. A line starts
   at its first drawn letter's edge plus 0.45 mm (chosen: half a place less half a drawn
-  letter). Lines 1–4, whose beginnings are lost, are counted back from a letter read on the
-  plate by its place in the typed line (line 3's Ι is at place 9 with IJ2019's κελ-, 10 with
-  IAM2016's gap, so step 27d moved its start one place). Lines 18, 29 and 36 are counted back the
+  letter). Lines 1–4, whose beginnings are lost, are counted back from a letter as the figure
+  draws it, by its place in the typed line (line 1's Λ, though IJ2019 restores it; line 3's Ι is
+  at place 9 with IJ2019's κελ, 10 as typed from IAM2016 before, so step 27d moved its start one
+  place). Lines 18, 29 and 36 are counted back the
   same way, because the two editions read their index letters differently.
 - **Heights.** Each block keeps the edition's measured 3.0 mm between lines and is centered on
   the drawn lines (owner, 2026-12-09). The drawing's own spacing is 2.3 to 2.7 mm on Fragment A
@@ -92,7 +93,7 @@ drawing of the inscription beside the Saros dial [IJ2019 Fig. 1]:
   highest), and the lower block's under 1 mm.
 - **Starts.** Each line starts where it is drawn. The drawing has a straight left margin where
   the dial curves away (lines 5–8 about 44 mm from g, lines 30–35 about 55 mm) and follows the
-  dial between; lines 1–4, placed by their first surviving letter, start 38 to 43 mm from g. A line never starts closer than 0.3 mm to the dials' outer scale. This model's Saros
+  dial between; lines 1–4, placed by a letter the figure draws, start 38 to 43 mm from g. A line never starts closer than 0.3 mm to the dials' outer scale. This model's Saros
   scale is a little larger than the drawn one, so lines 7–8, 10–18 and 30 are held off, by up
   to 7.4 mm (line 8). The paragraphs' first lines (5, 10, 19, 30) stand out one letter
   ("in ecthesis" [IAM2016 §4.4 vi]). Line 19, the first line below where the dial comes nearest
@@ -141,6 +142,12 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
   and a barred Π.
 - `ReferenceImageTests` (`back-quarter-year`): re-approved with the inscription (step 25b), and
   with the lines placed from the drawing (owner, 2026-12-09, step 27a).
+- Rendered from the back at 4000 × 5000 with IJ2019's readings: the upper block's new letters
+  (line 1's ΗΓΟΥ, 3's ΑΙΝΟΝ, 7's ΜΕΣΑΙΤΟΔΕΧ, 10's ΑΣ) in place, clear of the dial; the lower
+  block was outside the frame and is covered by the tests only. `back-quarter-year` still
+  matched its reference within tolerance (one-off, step 27d).
+- Every line's letters and the feature page checked against IJ2019's edition and apparatus by a
+  separate agent; its corrections were made (one-off, step 27d).
 - Rendered from the back and compared by eye with IJ2019 Fig. 1: the straight margins at the
   top of the upper block and the foot of the lower, the lines between following the dial
   (one-off, step 27a).

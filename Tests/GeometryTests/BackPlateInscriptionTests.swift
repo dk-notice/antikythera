@@ -3,8 +3,8 @@ import Foundation
 import Testing
 @testable import Geometry
 
-/// The Back Plate Inscription (`BackPlateInscription`): that it shows what survives of IAM2016's
-/// reading, each letter in its place; that its index rows name glyphs the Saros dial draws; and
+/// The Back Plate Inscription (`BackPlateInscription`): that it shows what survives of IJ2019's
+/// reading (the index rows IAM2016's), each letter in its place; that its index rows name glyphs the Saros dial draws; and
 /// that its letters stay on the plate, clear of the dials and of each other.
 @Suite struct BackPlateInscriptionTests {
     typealias Inscription = BackPlateInscription

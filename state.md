@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (step 27c done: the engraved letters' look)
+Updated: 2026-12-10 (step 27d done: IJ2019's readings)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -44,9 +44,11 @@ Keeping it short without losing anything:
   against F2021 Fig. 1b, IAM2016's join of Fragment 29 kept (owner, 2026-12-09).
 - 27c split again into 27c–f (owner, 2026-12-10). Step 27c done: every engraved letter in the
   bundled Aegean font, the hooked alpha, the 6 and both thetas drawn in the engraver's forms
-  ([lettering.md](docs/features/lettering.md)).
-- Next: step 27d, IJ2019's readings of the Back Plate Inscription's ordinary lines; then 27e
-  (the evidence view for the lettering, with the catches bug) and 27f (Greek or English).
+  ([lettering.md](docs/features/lettering.md)). Step 27d done: the Back Plate Inscription's
+  ordinary lines as IJ2019 reads them, its index rows IAM2016's
+  ([back-plate-inscription.md](docs/features/back-plate-inscription.md)).
+- Next: step 27e (the evidence view for the lettering, with the catches bug), then 27f (Greek or
+  English).
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
   for the owner), the evidence view's catches (folded into step 27e), and a test of turning parts
   against the walls.
@@ -142,9 +144,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   where this model's scale is larger (`BackPlateInscription.placedLines`); a change to the
   spirals, the plate or the letter sizes must keep `BackPlateInscriptionTests` passing (letters
   and bars clear of the dials, no line squeezed below 0.7, lines where drawn unless held off),
-  and its index rows must name solar glyphs `EclipseGlyphs` draws. Its text is IAM2016's, not
-  IJ2019's (owner, 2026-12-09); step 27d brings its ordinary lines to IJ2019's readings, its
-  index rows staying IAM2016's (owner, 2026-12-09).
+  and its index rows must name solar glyphs `EclipseGlyphs` draws. Its ordinary lines are
+  IJ2019's readings, its index rows (4, 9, 18, 29, 36) IAM2016's, numbered as IAM2016 numbers
+  them (owner, 2026-12-09; step 27d).
 - The Back Cover Inscription's lines are placed from the Exeligmos dial's center (`i`) and the
   cover's left edge (`BackCoverInscription.placedLines`), read from the front; a change to the
   cover, its catches or axis i must keep `BackCoverInscriptionTests` passing, and the letters,
