@@ -102,7 +102,8 @@ Once per Mac, it needs:
 - `publish-release.sh` made the `v0.2` draft, which was looked at and published on GitHub on
   2026-12-08 (step 14), and the same for `v0.3` (step 21: the zip's app run for `--version`,
   `--readout` and `--render`, Gatekeeper's "Notarized Developer ID" and the staple checked), and
-  `v0.4` on 2026-12-09 (step 24, checked the same way); its
+  `v0.4` on 2026-12-09 (step 24, checked the same way), and `v0.5` on 2026-12-10 (step 27k,
+  checked the same way, the render in English lettering); its
   refusals were run in step 13: with the tag not on GitHub, and with a
   `.commit` file naming another commit, each stopped before `gh` with its message.
 

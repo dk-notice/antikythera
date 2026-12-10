@@ -6,6 +6,10 @@ comment. They are done together in a `/light-step` session. An entry says what w
 commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md](ideas.md).
 <!-- template:end intro -->
 
+- **The About panel doesn't credit the English translations** (2026-12-10, step 27k, seen in
+  v0.5's `--version`): it names the reconstruction, the studio light and Lepine, but not IJ2019's
+  (CC BY 4.0) or IAM2016's (CC BY-NC 4.0) translations the Lettering setting shows. To do: a line
+  for each in `AboutPanel`, as `ASSETS.md` credits them; fits step 28b (credit on exports).
 - **The Callippic pointer is pale bronze** (2026-12-08, step 21's outside review):
   `BackDialPointers.swift`, `dial.isHypothetical ? .paleBronze : .darkBronze`, where the front's
   hypothetical pointers (true Sun, Dragon Hand, lunar-day) are `.darkPaleBronze`. Readable as it
