@@ -18,6 +18,11 @@
 # Full output: build/test.log. Exit code 0 only when the build succeeded, at least one test ran,
 # and every test passed.
 #
+# Pass marker: a full run (no arguments) deletes build/tests-passed first, and after every test
+# passed on a checkout with no uncommitted changes writes the commit hash there.
+# scripts/guard.py refuses a push to main without it. The lines that do it are marked
+# "pass marker".
+#
 # Traps it guards against:
 # - Running from the wrong folder: it always runs from the repository root.
 # - A filter that matches nothing: `swift test` then reports success with zero tests run. Here
@@ -29,6 +34,7 @@
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p build
 log=build/test.log
+[ $# -eq 0 ] && rm -f build/tests-passed                          # pass marker
 
 if [ ! -f Package.swift ]; then
     echo "No Package.swift: run from a checkout of the repository." >&2
@@ -107,4 +113,7 @@ if [ "$count" = 0 ]; then
 fi
 if [ "$failed_runs" -gt 0 ] && [ $status -eq 0 ]; then status=1; fi
 [ $status -ne 0 ] && echo "Full log: $log"
+if [ $status -eq 0 ] && [ -z "$filter" ] && [ -z "$debug" ] && git diff --quiet HEAD; then   # pass marker
+    git rev-parse HEAD > build/tests-passed                                                 # pass marker
+fi                                                                                          # pass marker
 exit $status
