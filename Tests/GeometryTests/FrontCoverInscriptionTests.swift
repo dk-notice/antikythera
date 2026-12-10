@@ -85,11 +85,22 @@ import Testing
         #expect(topX.max()! > bottomX.max()! + gamma.height * 0.2)
     }
 
+    /// Every letter the edition names, read and restored: in Greek letter by letter, in English a
+    /// line of IAM2016's translation for each line it translates and the Greek letters of those
+    /// it doesn't (step 27j).
+    func lettering(_ language: LetteringLanguage) -> [Lettering] {
+        switch language {
+        case .greek: Inscription.lettering(drawing: \.isNamed)
+        case .english: Inscription.englishLettering { LetteringShape.inkExtent(of: $0, height: $1) }
+        }
+    }
+
     /// Every point of every letter and bar is on the cover's plate, the margin in from its left and
     /// right edges and inside its top and bottom ones, where the moulding's opening shows it.
-    @Test func everyLetterIsOnTheCover() {
+    /// In English too (step 27j).
+    @Test(arguments: LetteringLanguage.allCases) func everyLetterIsOnTheCover(language: LetteringLanguage) {
         let half = Case.frontCoverSide / 2
-        for letter in Inscription.lettering(drawing: \.isNamed) {
+        for letter in lettering(language) {
             for p in points(letter) {
                 #expect(p.x >= -half + Inscription.margin - 1e-9 && p.x <= half - Inscription.margin + 1e-9
                         && abs(p.y) < half, "\(letter.text) at \(p)")
@@ -97,9 +108,9 @@ import Testing
         }
     }
 
-    /// No two letters touch: their outlines' boxes are apart.
-    @Test func lettersDontTouch() {
-        let boxes = Inscription.lettering(drawing: \.isNamed).map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
+    /// No two letters touch: their outlines' boxes are apart. In English, no two lines (step 27j).
+    @Test(arguments: LetteringLanguage.allCases) func lettersDontTouch(language: LetteringLanguage) {
+        let boxes = lettering(language).map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
             let ps = points(letter)
             return (letter.text, ps.map(\.x).min()!...ps.map(\.x).max()!, ps.map(\.y).min()!...ps.map(\.y).max()!)
         }

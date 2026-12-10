@@ -221,11 +221,48 @@ public enum ParapegmaInscription {
 
     /// One placed line's letters, those `drawing` picks.
     public static func lettering(of line: PlacedLine, drawing isDrawn: (InscriptionLetter) -> Bool = \.survives) -> [Lettering] {
-        letters(of: line).filter(isDrawn).map { letter in
-            Lettering(text: String(letter.engraved), barred: letter.barred,
-                      center: PlanePoint(x: line.start + (Double(letter.place) + 0.5) * line.pitch, y: line.y),
-                      upDegrees: 0, height: letterHeight, maxWidth: line.pitch - letterGap, readFromBack: false)
+        letters(of: line).filter(isDrawn).map { lettering(of: $0, on: line) }
+    }
+
+    static func lettering(of letter: InscriptionLetter, on line: PlacedLine) -> Lettering {
+        Lettering(text: String(letter.engraved), barred: letter.barred,
+                  center: PlanePoint(x: line.start + (Double(letter.place) + 0.5) * line.pitch, y: line.y),
+                  upDegrees: 0, height: letterHeight, maxWidth: line.pitch - letterGap, readFromBack: false)
+    }
+
+    // MARK: In English (step 27j)
+
+    /// The inscription in English (step 27j). A line that starts with an index letter and its
+    /// blank (or, with no index letter, two blanks) keeps the letter Greek, read or restored, in
+    /// its place, as the translation prints it (owner, 2026-12-10); its English
+    /// (`IAM2016Translations.parapegma`) runs from the place after the blank to the column's end,
+    /// fitted by `EnglishLettering.fitted`, the day as digits at its end. Col. i's line 8, only
+    /// its numeral, is all English, from its first place. A line the edition doesn't translate
+    /// keeps its Greek letters (owner, 2026-12-10).
+    public static func englishLettering(inkExtent: (String, Double) -> ClosedRange<Double>) -> [Lettering] {
+        placedLines.flatMap { englishLettering(of: $0, inkExtent: inkExtent) }
+    }
+
+    /// One placed line in English (`englishLettering`).
+    public static func englishLettering(of line: PlacedLine, inkExtent: (String, Double) -> ClosedRange<Double>) -> [Lettering] {
+        let places = letters(of: line)
+        let greek = { (letter: InscriptionLetter) in lettering(of: letter, on: line).losingAll(letter.isRestored) }
+        guard let typed = IAM2016Translations.parapegma[line.column]?[line.number] else {
+            return places.filter(\.isNamed).map(greek)
         }
+        let first = englishStart(of: line)
+        let index = places.prefix(first == 2 ? 1 : 0).filter(\.isNamed).map(greek)
+        let inkStart = line.start + Double(first) * line.pitch + letterGap / 2
+        let column = columns.first { $0.name == line.column }!
+        return index + [EnglishLettering.fitted(typed, inkStart: inkStart, room: end(of: column) - letterGap / 2 - inkStart,
+                                                y: line.y, height: letterHeight, readFromBack: false, inkExtent: inkExtent)]
+    }
+
+    /// The place a line's English starts at: after its index letter and the blank that follows it
+    /// (or two blanks), else its first place.
+    public static func englishStart(of line: PlacedLine) -> Int {
+        let places = letters(of: line)
+        return places.count > 2 && places[1].character == "_" ? 2 : 0
     }
 
     // MARK: The zodiac's index letters

@@ -78,17 +78,28 @@ public enum EnglishLettering {
     /// room: a line that would need more is drawn smaller instead, at this squeeze, so no letter
     /// loses its shape.
     public static let squeezeFloor = 0.7  // chosen: as the dials' English (`englishCellLinesStayReadable`, step 27h)
+    /// How wide a blank a translation's line starts with is kept, as a fraction of the capitals'
+    /// height (`fitted`).
+    public static let blankWidth = 0.5  // chosen: about a narrow capital's width (step 27j)
 
     /// One line of a translation, typed as `typed` reads it, fitted into a straight room
     /// (steps 27i, 27j): its ink starts at `inkStart` and runs `room` millimeters along the line,
-    /// towards smaller x when read from the back, larger x when read from the front. At `height`
+    /// towards smaller x when read from the back, larger x when read from the front; blanks it
+    /// starts with first (`blankWidth`). At `height`
     /// where it fits; squeezed along its length (to `squeezeFloor`) and then made smaller where it
     /// doesn't. The letters the edition restores are `lost`, for the evidence view. `inkExtent`
     /// is how far a line of capitals' ink runs along its length at a height, measured on the font
     /// (`LetteringShape.inkExtent`), which Mechanism doesn't read.
     public static func fitted(_ typed: String, inkStart: Double, room: Double, y: Double, height fullHeight: Double,
                               readFromBack: Bool, inkExtent: (String, Double) -> ClosedRange<Double>) -> Lettering {
-        let (text, restored) = Self.typed(typed)
+        var (text, restored) = Self.typed(typed)
+        // A gap the line starts with (the Parapegma's lost star, an untranslated start) has no ink
+        // for `inkExtent` to measure: it is kept as room before the ink, `blankWidth` a blank.
+        let lead = text.prefix { $0 == " " }.count
+        text.removeFirst(lead)
+        restored = Set(restored.map { $0 - lead })
+        let gap = Double(lead) * blankWidth * fullHeight
+        let inkStart = readFromBack ? inkStart - gap : inkStart + gap, room = room - gap
         let natural = inkExtent(text, fullHeight)
         let width = natural.upperBound - natural.lowerBound
         let squeeze = min(1, room / width)

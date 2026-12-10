@@ -17,6 +17,16 @@ import Testing
         return outline + bar.flatMap { [PlanePoint(x: $0.x, y: $0.y + half), PlanePoint(x: $0.x, y: $0.y - half)] }
     }
 
+    /// Every letter the edition names, read and restored: in Greek letter by letter, in English a
+    /// line of IAM2016's translation for each line it translates and the Greek letters of those
+    /// it doesn't (step 27j).
+    func lettering(_ language: LetteringLanguage) -> [Lettering] {
+        switch language {
+        case .greek: Inscription.lettering(drawing: \.isNamed)
+        case .english: Inscription.englishLettering { LetteringShape.inkExtent(of: $0, height: $1) }
+        }
+    }
+
     /// The letters read on the plate, line by line, as IAM2016 prints them (outside its square
     /// brackets, dotted letters and letters read on the 1918 photograph included), accents and
     /// spaces taken out, typed again from the edition [IAM2016 §5.4].
@@ -91,14 +101,15 @@ import Testing
 
     /// Every letter lies on the cover, its ink at least the margin in from the cover's left edge
     /// and inside its other edges, and clear of the cover's catches by the engraving's clearance.
-    @Test func everyLetterIsOnTheCoverClearOfItsCatches() {
+    /// In English too (step 27j).
+    @Test(arguments: LetteringLanguage.allCases) func everyLetterIsOnTheCoverClearOfItsCatches(language: LetteringLanguage) {
         let cover = Case.backCover, clear = BackDialLayout.engravingClearance
         let catches = Case.backCoverCatches.map { c -> (ClosedRange<Double>, ClosedRange<Double>) in
             let ps = CaseShape.backCoverCatch(c).positions
             return ((Double(ps.map(\.x).min()!) - clear)...(Double(ps.map(\.x).max()!) + clear),
                     (Double(ps.map(\.y).min()!) - clear)...(Double(ps.map(\.y).max()!) + clear))
         }
-        for letter in Inscription.lettering(drawing: \.isNamed) {
+        for letter in lettering(language) {
             for p in points(letter) {
                 #expect(p.x >= cover.minX + Inscription.margin - 1e-9 && p.x <= cover.maxX - clear
                         && p.y >= cover.minY + clear && p.y <= cover.maxY - clear, "\(letter.text) at \(p)")
@@ -107,9 +118,9 @@ import Testing
         }
     }
 
-    /// No two letters touch: their outlines' boxes are apart.
-    @Test func lettersDontTouch() {
-        let boxes = Inscription.lettering(drawing: \.isNamed).map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
+    /// No two letters touch: their outlines' boxes are apart. In English, no two lines (step 27j).
+    @Test(arguments: LetteringLanguage.allCases) func lettersDontTouch(language: LetteringLanguage) {
+        let boxes = lettering(language).map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
             let ps = points(letter)
             return (letter.text, ps.map(\.x).min()!...ps.map(\.x).max()!, ps.map(\.y).min()!...ps.map(\.y).max()!)
         }

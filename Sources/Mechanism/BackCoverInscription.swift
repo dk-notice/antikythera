@@ -149,12 +149,35 @@ public enum BackCoverInscription {
     /// `drawing` picks the letters: the surviving ones, or the restored ones for the evidence
     /// view (`InscriptionLetter.isRestored`, step 27e).
     public static func lettering(drawing isDrawn: (InscriptionLetter) -> Bool = \.survives) -> [Lettering] {
-        placedLines.flatMap { line in
-            letters(of: line).filter(isDrawn).map { letter in
-                Lettering(text: letter.engraved == "Θ" ? String(Lettering.ovalTheta) : String(letter.engraved), barred: letter.barred,
-                          center: PlanePoint(x: line.start + (Double(letter.place) + 0.5) * letterPitch, y: line.y),
-                          upDegrees: 0, height: letterHeight, maxWidth: letterPitch - letterGap, readFromBack: false)
+        placedLines.flatMap { line in letters(of: line).filter(isDrawn).map { lettering(of: $0, on: line) } }
+    }
+
+    static func lettering(of letter: InscriptionLetter, on line: PlacedLine) -> Lettering {
+        Lettering(text: letter.engraved == "Θ" ? String(Lettering.ovalTheta) : String(letter.engraved), barred: letter.barred,
+                  center: PlanePoint(x: line.start + (Double(letter.place) + 0.5) * letterPitch, y: line.y),
+                  upDegrees: 0, height: letterHeight, maxWidth: letterPitch - letterGap, readFromBack: false)
+    }
+
+    // MARK: In English (step 27j)
+
+    /// The inscription in English (step 27j): each line IAM2016 translates, its translation as one
+    /// line (`IAM2016Translations.backCoverPartOne`, `backCoverPartTwo`), from its Greek line's
+    /// first read or restored letter to the end of its last place, fitted by
+    /// `EnglishLettering.fitted`, so the English stands over the Greek it translates. A line the edition
+    /// doesn't translate keeps its Greek letters, read and restored (owner, 2026-12-10). The
+    /// restored English is what the translation brackets, only [Zeus] and [Kronos]: no English
+    /// line's Greek is restored whole.
+    public static func englishLettering(inkExtent: (String, Double) -> ClosedRange<Double>) -> [Lettering] {
+        placedLines.flatMap { line -> [Lettering] in
+            let places = letters(of: line)
+            let table = line.part == partOne.name ? IAM2016Translations.backCoverPartOne : IAM2016Translations.backCoverPartTwo
+            guard let typed = table[line.number], let first = places.firstIndex(where: \.isNamed) else {
+                return places.filter(\.isNamed).map { lettering(of: $0, on: line).losingAll($0.isRestored) }
             }
+            let inkStart = line.start + Double(first) * letterPitch + letterGap / 2
+            let inkEnd = line.start + Double(places.count) * letterPitch - letterGap / 2
+            return [EnglishLettering.fitted(typed, inkStart: inkStart, room: inkEnd - inkStart, y: line.y,
+                                            height: letterHeight, readFromBack: false, inkExtent: inkExtent)]
         }
     }
 }

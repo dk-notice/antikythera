@@ -82,7 +82,8 @@ import Testing
     /// Every letter lies on its column's plate and inside its column (between its start and its
     /// end, so the left-hand columns stay left of where the right-hand ones start), clear of the
     /// plate's edges and of the rivet by the engraving's clearance.
-    @Test func everyLetterIsOnItsPlateClearOfTheRivets() {
+    /// In English too, the index letters Greek (step 27j).
+    @Test(arguments: LetteringLanguage.allCases) func everyLetterIsOnItsPlateClearOfTheRivets(language: LetteringLanguage) {
         let clear = BackDialLayout.engravingClearance
         let rivets = [Case.rivet, PlanePoint(x: Case.rivet.x, y: -Case.rivet.y)]
         #expect(Inscription.end(of: Inscription.columnOne) < Inscription.start(of: Inscription.columnTwo))
@@ -91,7 +92,9 @@ import Testing
             let column = Inscription.columns.first { $0.name == line.column }!
             let plate = column.isUpper ? FrontLayout.upperParapegmaPlate : FrontLayout.lowerParapegmaPlate
             let span = max(plate.minX + clear, Inscription.start(of: column))...min(plate.maxX - clear, Inscription.end(of: column))
-            for p in Inscription.lettering(of: line, drawing: \.isNamed).flatMap(points) {
+            let letters = language == .greek ? Inscription.lettering(of: line, drawing: \.isNamed)
+                : Inscription.englishLettering(of: line) { LetteringShape.inkExtent(of: $0, height: $1) }
+            for p in letters.flatMap(points) {
                 #expect(span.contains(p.x) && p.y >= plate.minY + clear && p.y <= plate.maxY - clear,
                         "\(line.column).\(line.number) at \(p)")
                 #expect(rivets.allSatisfy { $0.distance(to: p) > Case.rivetRadius + clear }, "\(line.column).\(line.number) on a rivet at \(p)")
@@ -99,9 +102,11 @@ import Testing
         }
     }
 
-    /// No two letters touch: their outlines' boxes are apart.
-    @Test func lettersDontTouch() {
-        let boxes = Inscription.lettering(drawing: \.isNamed).map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
+    /// No two letters touch: their outlines' boxes are apart. In English, no two lines, nor a line
+    /// and its index letter (step 27j).
+    @Test(arguments: LetteringLanguage.allCases) func lettersDontTouch(language: LetteringLanguage) {
+        let all = language == .greek ? Inscription.lettering(drawing: \.isNamed) : Inscription.englishLettering { LetteringShape.inkExtent(of: $0, height: $1) }
+        let boxes = all.map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
             let ps = points(letter)
             return (letter.text, ps.map(\.x).min()!...ps.map(\.x).max()!, ps.map(\.y).min()!...ps.map(\.y).max()!)
         }
