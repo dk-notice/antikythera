@@ -28,7 +28,7 @@ import Testing
             7: "ΛΙΒΑΜΕΣΑΙΤΟΔΕΧΡΩ", 8: "ΜΑΜΕΛΑΝ", 9: "ΑΝΒΦ", 10: "ΑΠΟΘΡΑΙΚΙΑΣΠΕ", 11: "ΙΣΤΑΝΤΑΙΔΕΚ",
             12: "ΚΑΤΑΛΗΓΟ", 13: "ΠΡΟΣΑΠΗΛ", 14: "ΩΤΗΝΜΕ", 15: "ΛΗΝΤΟΔΕ", 16: "ΧΡΩΜΑ", 17: "ΠΥΡΡΟΝ",
             18: "ΖΘΣΧ", 19: "Α", 20: "ΦΥ", 21: "ΡΙΙΣΤ", 22: "ΤΑΙΔΕ", 23: "ΝΟΤΟΝΚΑ", 24: "ΚΑΤΑΛΗΓΟΥ",
-            25: "ΣΙΝΠΡΟΣΑΠ", 26: "ΛΙΩΤΗΝΜΕ", 27: "ΣΑΙΤΟΔΕΧΡΩ", 28: "ΜΑΜΕΛΑΝ", 29: "ΛΞ2ΠΚΖΦ",
+            25: "ΣΙΝΠΡΟΣΑΠ", 26: "ΛΙΩΤΗΝΜΕ", 27: "ΣΑΙΤΟΔΕΧΡΩ", 28: "ΜΑΜΕΛΑΝ", 29: "2ΠΚΖΦ",
             30: "ΑΠΟΝΟΤΟΥΠΕΡΙ", 31: "ΙΣΤΑΝΤΑΙΔΕΚΑΙ", 32: "ΚΑΤΑΛΗΓΟΥΣΙΝ", 33: "ΠΡΟΣΑΠΗΛΙΩΤΗΝ",
             34: "ΜΙΚΡΑΙΤΟΔΕΧΡΩΜΑ", 35: "ΜΕΛΑΝ", 36: "ΤΗΘΡΨ",
         ]  // [IJ2019 pp.476–483]; index rows [IAM2016 §4.4 vi]
@@ -88,7 +88,7 @@ import Testing
             i == choices.count || choices[i].contains { !used.contains($0) && match(i + 1, used.union([$0])) }
         }
         #expect(match(0, []))
-        #expect(letters.count == 21)
+        #expect(letters.count == 19)  // 21 until line 29's Λ and Ξ were left out (step 27g)
     }
 
     /// Every letter lies on the plate, `margin` inside its edge, and outside both spirals' outer
@@ -129,7 +129,37 @@ import Testing
         }
     }
 
-    /// The lines keep the measured spacing, 3.0 mm, within each block, and their letters the
+    /// Each index letter's bar sits just over its own letter, nearer it than the line above, so it
+    /// doesn't read as underlining that line (step 27g, as the Front Cover's
+    /// `barsSitOverTheirOwnLetters`).
+    @Test func barsSitOverTheirOwnLetters() throws {
+        let letters = Inscription.lettering(drawing: \.isNamed)
+        func outline(_ letter: Lettering) -> [Double] {
+            LetteringShape.outlines(of: letter).flatMap { [$0.outer] + $0.holes }.flatMap { $0 }.map(\.y)
+        }
+        let half = Inscription.letterHeight * LetteringShape.barWidth / 2
+        func line(of letter: Lettering) -> Int {
+            Inscription.placedLines.first { abs($0.y - letter.center.y) < 1e-9 }!.number
+        }
+        let barred = letters.filter(\.barred)
+        #expect(barred.count == 4)
+        for letter in barred {
+            let bar = try #require(LetteringShape.bar(over: letter))
+            let y = bar[0].y, top = try #require(outline(letter).max())
+            // The line above: the nearest line higher up, its letters overlapping the bar's span.
+            let span = min(bar[0].x, bar[1].x)...max(bar[0].x, bar[1].x)
+            let above = letters.filter { $0.center.y > letter.center.y + 1 && $0.center.y < letter.center.y + 4 }
+                .filter { span.overlaps(($0.center.x - Inscription.letterPitch)...($0.center.x + Inscription.letterPitch)) }
+            // Where the line above is short (over line 36's Η̄ and Ρ̄), a capital where its letters would be.
+            let spacing = Inscription.lineSpacing(of: Inscription.blocks.first { $0.contains(line(of: letter)) }!).spacing
+            let bottom = above.flatMap(outline).min() ?? letter.center.y + spacing - Inscription.letterHeight / 2
+            let own = y - half - top, gap = bottom - (y + half)
+            #expect(own > 0.02 && own <= gap / 2,
+                    "\(letter.text) at \(letter.center): the bar \(own) mm over its letter, \(gap) mm under the line above")
+        }
+    }
+
+    /// The lines are evenly spaced within each block, at its spacing fitted to the drawing, and their letters the
     /// measured 2.1 mm or less where the space is narrow, but never below 0.7 of it: the measured
     /// spread is ±15% [IAM2016 §4.4 vi], and lines 20 to 25, where the Saros dial comes nearest the
     /// plate's edge, need about 0.75, as the strip outside its last turn is taken as wide as the
@@ -138,7 +168,14 @@ import Testing
     @Test func linesKeepTheMeasuredSpacing() {
         let lines = Inscription.placedLines
         for (a, b) in zip(lines, lines.dropFirst()) where a.number != 18 {
-            #expect(abs(a.y - b.y - Double(b.number - a.number) * Inscription.lineSpacing) < 1e-9, "lines \(a.number), \(b.number)")
+            let block = Inscription.blocks.first { $0.contains(a.number) }!
+            #expect(abs(a.y - b.y - Double(b.number - a.number) * Inscription.lineSpacing(of: block).spacing) < 1e-9, "lines \(a.number), \(b.number)")
+        }
+        // Each block's spacing within what was measured: the drawing's 2.3 mm on Fragment A up to
+        // the edition's mean, 3.0 mm [IJ2019 Fig. 1; IAM2016 §4.4 vi].
+        for block in Inscription.blocks {
+            let spacing = Inscription.lineSpacing(of: block).spacing
+            #expect(spacing >= 2.3 && spacing <= 3.0, "lines \(block): \(spacing) mm")
         }
         for line in lines {
             #expect(line.pitch <= Inscription.letterPitch && line.pitch >= 0.7 * Inscription.letterPitch, "line \(line.number): \(line.pitch) mm")
@@ -148,24 +185,22 @@ import Testing
         }
     }
 
-    /// The lines stand where Iversen's drawing puts them [IJ2019 Fig. 1]: each block, at the
-    /// edition's 3.0 mm spacing, centered on the drawn lines (line 0's included in the first,
-    /// as the drawing leaves room for it), so no line is more than 5 mm from its drawn
-    /// height; and each line starts where it is drawn, unless the dials hold it off (it starts
-    /// at their margin) or a paragraph's first line moves for its standing out (towards the
-    /// dial, or the line after it away).
+    /// The lines stand where Iversen's drawing puts them [IJ2019 Fig. 1]: each block evenly
+    /// spaced, fitted to its drawn lines (their distances from the drawn heights add up to
+    /// nothing), so no line is more than 1.5 mm from its drawn height, line 0 included, which has
+    /// no letters drawn, only room left for it (step 27g); and each line starts where it is
+    /// drawn, unless the dials hold it off (it starts at their margin) or a paragraph's first
+    /// line moves for its standing out (towards the dial, or the line after it away).
     @Test func linesStandWhereTheDrawingPutsThem() {
         let g = BackLayout.axis("g").position, lines = Inscription.placedLines, edge = Inscription.DialEdge()
         let byNumber = Dictionary(uniqueKeysWithValues: lines.map { ($0.number, $0) })
-        let first = (0...18).map { Inscription.drawn[$0]!.y }
-        #expect(abs(byNumber[9]!.y - g.y - first.reduce(0, +) / 19) < 1e-9)
-        let second = (19...36).map { byNumber[$0]!.y - g.y - Inscription.drawn[$0]!.y }
-        #expect(abs(second.reduce(0, +)) < 1e-9)
+        for block in Inscription.blocks {
+            let off = block.filter { !Inscription.notDrawn.contains($0) }.map { byNumber[$0]!.y - g.y - Inscription.drawn[$0]!.y }
+            #expect(abs(off.reduce(0, +)) < 1e-9, "lines \(block)")
+        }
         for (index, line) in lines.enumerated() {
             let drawn = Inscription.drawn[line.number]!
-            // Line 0, wholly lost, stands a spacing above line 1 (`linesKeepTheMeasuredSpacing`),
-            // 5.8 mm above the drawing's room for it, whose spacing is tighter (owner, 2026-12-10).
-            #expect(line.number == 0 || abs(line.y - g.y - drawn.y) <= 5.0, "line \(line.number): \(line.y - g.y) against \(drawn.y)")
+            #expect(abs(line.y - g.y - drawn.y) <= 1.5, "line \(line.number): \(line.y - g.y) against \(drawn.y)")
             let atDrawn = abs(line.start - g.x - drawn.start) < 1e-9
             let atDial = Inscription.nearestStart(of: line.number, y: line.y, edge: edge).map { abs(line.start - $0) < 1e-9 } ?? false
             // Pushed out just far enough to stand a whole letter, or half a letter, past the

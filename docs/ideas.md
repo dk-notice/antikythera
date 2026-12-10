@@ -9,6 +9,11 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## The mechanism
 
+- **The Saros scale's last strip narrower** (step 27g, 2026-12-10): the scale's strip outside the
+  spiral's last turn is taken as wide as the others (`BackDialLayout`), which holds Back Plate
+  Inscription lines off the dial and squeezes lines 20 and 22 to 76–77%, past the measured ±15%;
+  Iversen's drawing [IJ2019 Fig. 1] shows the dial a little smaller. A measured width would let
+  them breathe ([back-plate-inscription.md](features/back-plate-inscription.md)).
 - **Switchable reconstructions:** shared back gearing, different front modules (Freeth & Jones
   2012, Wright, Voulgaris et al.'s draconic gearing). Blocked by data: only the 2021 front has an
   open gear table ([research.md](research.md#disputes-and-alternative-reconstructions)). Kept

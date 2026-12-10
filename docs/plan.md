@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.4 released. Batch 5, "Inscriptions", in progress (next: step 27g); it ends
+**Status:** v0.1 to v0.4 released. Batch 5, "Inscriptions", in progress (next: step 27h); it ends
 with `v0.5`. Batch 5b, "Ready for release", ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -29,22 +29,10 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
 
 ## Batch 5 (v0.5) — Inscriptions
 
-Steps 25a–27f are done (table below). Measured on the papers' figures and drawings only, not
+Steps 25a–27g are done (table below). Measured on the papers' figures and drawings only, not
 NYU's PTMs, photographs or models: the editors' CT composites are better evidence, and the
 readings stay theirs (owner, 2026-12-09).
 
-- **27g — Every inscription re-set as a whole** (owner, 2026-12-10): each inscription laid out
-  from its surviving and restored letters together, so every line fits its plate with even
-  spacing. Found in step 27e: the Back Plate's line 0 stands 5.8 mm above IJ2019 Fig. 1's room
-  for it. Front Cover lines 7, 9, 13 and 29 were narrowed in 27e to fit their restored endings,
-  which doesn't show; not an issue for this step (owner, 2026-12-10). To settle in its proposal:
-  how far surviving letters may move from the places measured on the papers' figures (steps
-  27a, 27b, 26b), and whether, where a text doesn't fit, a plate's size is what should change.
-  Before 27h, so the letters' places change once.
-  Also the Back Plate's line 29 (an index row) loses its `·ΛΞ` (owner, 2026-12-10): IJ2019
-  p.494 finds the traces fit no three letters there, and F2014-SI Fig. S6 reads none; the
-  line becomes `2Π̄ΚΖΦ`. IJ2019's barred Ω before it stays out with its glyph scheme
-  (`docs/ideas.md`); `back-plate-inscription.md`'s Decisions name both editions.
 - **27h — Greek capitals or English, as a setting.** To settle in its proposal: English names
   for the dials' words; for the long inscriptions a letter-for-letter Latin transliteration
   is suggested, since the editions' translations are copyrighted.
@@ -345,6 +333,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 27d | The Back Plate Inscription's ordinary lines as IJ2019 reads them ([back-plate-inscription.md](features/back-plate-inscription.md)) |
 | 27e | The evidence view for the inscriptions: restored letters in blue ([evidence-view.md](features/evidence-view.md)) |
 | 27f | The evidence view for the dials' markings: the letters, strokes and holes that survive told apart from the reconstructed rest ([evidence-view.md](features/evidence-view.md)) |
+| 27g | The Back Plate Inscription re-set: each block at the line spacing of Iversen's drawing, line 0 in its room, bars just over their letters, line 29 without `·ΛΞ` ([back-plate-inscription.md](features/back-plate-inscription.md)) |
 
 ## Batch-end checks
 

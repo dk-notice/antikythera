@@ -52,7 +52,7 @@ public enum BackPlateInscription {
         "ΛΙΩΤΗΝΜΕ",               // 26 IJ 28 λιώτην· μέ̣-
         "ΣΑΙΤΟΔΕΧΡΩ",             // 27 IJ 29 σαι· τὸ δὲ χρῶ-
         "ΜΑΜΕΛΑΝ_",               // 28 IJ 30 μα μέλαν· vacat
-        "·ΛΞ2Π\u{304}ΚΖΦ",        // 29 IAM   ̣Λ̣Ξ̣(symbol)Π̅ΚΖΦ (index row)
+        "2Π\u{304}ΚΖΦ",           // 29 IAM   (symbol)Π̅ΚΖΦ (index row); IAM2016's ̣Λ̣Ξ̣ before it left out: the traces fit no three letters [IJ2019 p.494], and F2014-SI Fig. S6 reads none (owner, 2026-12-10, step 27g)
         "ΑΠΟΝΟΤΟΥΠΕΡΙ_",          // 30 IJ 32 ἀπὸ Νότου περι- vac.
         "ΙΣΤΑΝΤΑΙΔΕΚΑΙ",          // 31 IJ 33 ἵστανται δὲ καὶ
         "ΚΑΤΑΛΗΓΟΥΣΙΝ_",          // 32 IJ 34 καταλήγουσιν v
@@ -86,7 +86,8 @@ public enum BackPlateInscription {
     /// differently from IAM2016, are placed by the letter named in the comment, as drawn in the
     /// figure, counted back by its place in `lines` (line 1's Λ is drawn there though IJ2019
     /// restores it, at the same place in both texts). Line 0 is wholly lost: its height is
-    /// where the drawing leaves room for it (71.3), and its start line 1's, from which, as a
+    /// where the drawing leaves room for it (71.3; it isn't fitted, only checked against: step
+    /// 27g), and its start line 1's, from which, as a
     /// paragraph's first line, it stands out (chosen, step 27e). Readings to about a pixel,
     /// 0.12 mm; the tracing itself is the larger error.
     static let drawn: [Int: (y: Double, start: Double)] = [  // measured [IJ2019 Fig. 1] (step 27a)
@@ -101,25 +102,33 @@ public enum BackPlateInscription {
         18: (26.7, -65.9),  // by Χ, place 4
         19: (-26.3, -74.0), 20: (-29.2, -72.8), 21: (-32.2, -71.6), 22: (-34.8, -70.7), 23: (-37.9, -69.2),
         24: (-40.9, -68.3), 25: (-43.3, -66.5), 26: (-46.3, -65.6), 27: (-49.0, -61.8), 28: (-52.0, -59.4),
-        29: (-55.0, -58.7), // by the symbol, place 3
+        29: (-55.0, -65.0), // by the symbol, place 0 (place 3 with IAM2016's ·ΛΞ before step 27g, start -58.7)
         30: (-58.3, -53.1), 31: (-60.9, -56.4), 32: (-64.8, -55.5), 33: (-67.2, -54.9), 34: (-69.9, -54.3),
         35: (-73.2, -54.3),
         36: (-75.9, -56.7), // by Τ, place 1
     ]
+    /// The lines with no letters on the drawing, only room left for them: not fitted
+    /// (`lineSpacing(of:)`), only checked against (step 27g).
+    static let notDrawn: Set<Int> = [0]
+
     /// The letters' size and spacing as measured: 1.6 mm tall on Fragment A (2.0 on F, measured on
-    /// CT), lines 3.0 mm apart baseline to baseline, a letter every 2.1 mm along the line
-    /// [IAM2016 §4.4 vi].
+    /// CT), a letter every 2.1 mm along the line [IAM2016 §4.4 vi]. The lines' spacing is each
+    /// block's own, fitted to the drawing (`lineSpacing(of:)`).
     public static let letterHeight = 1.6  // [IAM2016 §4.4 vi]
-    public static let lineSpacing = 3.0   // [IAM2016 §4.4 vi]
     public static let letterPitch = 2.1   // [IAM2016 §4.4 vi]
     /// How far the paragraphs' first lines stand out: one letter.
     static let ecthesisDepth = letterPitch  // chosen: not measured (step 25b)
     /// Room kept between a letter and the dials' outer scales or the plate's edge; the plate's
     /// edge is the case wall's face (`Case`).
     public static let margin = BackDialLayout.engravingClearance  // chosen: as the dials' engraving (step 25b)
-    /// How far a bar's top stands above its letter's middle, as `LetteringShape` draws it (0.82 of
-    /// the height to its middle, its stroke 0.12 thick).
-    static let barTop = letterHeight * (0.82 + 0.06)  // as LetteringShape.barHeight, barWidth (step 5c)
+    /// An index letter's bar runs just over its capital, its middle 0.585 of the letter's height
+    /// above the letter's middle, as on the Front Cover (`FrontCoverInscription.barHeight`): at the
+    /// usual height (0.82) and the upper block's 2.47 mm spacing it stood 0.26 mm under the line
+    /// above and read as underlining it (step 27g).
+    static let barHeight = 0.585  // chosen: as the Front Cover's (step 27g)
+    /// How far a bar's top stands above its letter's middle, its stroke 0.12 of the height thick
+    /// (`LetteringShape.barWidth`).
+    static let barTop = letterHeight * (barHeight + 0.06)  // as LetteringShape.barWidth (step 5c)
     /// The least gap between neighboring letters where a line is squeezed to fit its space.
     static let letterGap = 0.2  // chosen (step 25b)
 
@@ -146,21 +155,35 @@ public enum BackPlateInscription {
         public let pitch: Double
     }
 
-    /// Every line placed. Each block keeps the measured 3.0 mm
-    /// between lines [IAM2016 §4.4 vi], centered on where the drawing puts its lines; the drawing's
-    /// own spacing is tighter on Fragment A, 2.3 to 2.7 mm, and the edition's measurement is kept
-    /// (owner, 2026-12-09). Each line starts where the drawing starts it, but never nearer the
+    /// Each block's even spacing between lines and its middle, from b1's center seen from the
+    /// back: the straight line fitted (least squares) to the drawn heights of its lines that have
+    /// letters on the drawing (line 0 has none, only room left for it) [IJ2019 Fig. 1]. Upper
+    /// block 2.47 mm, lower 2.93. The edition's 3.0 mm is a mean over both fragments [IAM2016
+    /// §4.4 vi]; kept for both blocks, it set the upper block 9.5 mm taller than drawn and line 0
+    /// 5.8 mm above its room (owner, 2026-12-10, step 27g; replaces 2026-12-09's 3.0 mm).
+    public static func lineSpacing(of block: ClosedRange<Int>) -> (spacing: Double, middleNumber: Double, middleY: Double) {
+        let fitted = block.filter { !notDrawn.contains($0) }
+        let n = Double(fitted.count)
+        let meanNumber = fitted.map(Double.init).reduce(0, +) / n
+        let meanY = fitted.map { drawn[$0]!.y }.reduce(0, +) / n
+        let slope = fitted.map { (Double($0) - meanNumber) * (drawn[$0]!.y - meanY) }.reduce(0, +)
+            / fitted.map { (Double($0) - meanNumber) * (Double($0) - meanNumber) }.reduce(0, +)
+        return (-slope, meanNumber, BackLayout.axis("g").position.y + meanY)
+    }
+
+    /// Every line placed. Each block is set at its own even spacing, fitted to where the drawing
+    /// puts its lines (`lineSpacing(of:)`), so each line stands within about 1.3 mm of its drawn
+    /// height, line 0 of the room left for it (`linesStandWhereTheDrawingPutsThem` allows 1.5). Each line starts where the drawing starts it, but never nearer the
     /// dials than `margin` (`DialEdge`): this model's Saros scale is a little larger than the
     /// drawn one. A paragraph's first line still stands out one letter past the next, or half a
     /// letter where the dial leaves no room. Worked out once.
     public static let placedLines: [PlacedLine] = {
         let edge = DialEdge(), g = BackLayout.axis("g").position
         return blocks.flatMap { block -> [PlacedLine] in
-            let drawnHeights = block.map { drawn[$0]!.y }
-            let middle = drawnHeights.reduce(0, +) / Double(drawnHeights.count)
+            let fit = lineSpacing(of: block)
             var lines: [PlacedLine] = []
-            for (index, number) in block.enumerated() {
-                let y = g.y + middle + (Double(block.count - 1) / 2 - Double(index)) * lineSpacing
+            for number in block {
+                let y = fit.middleY - (Double(number) - fit.middleNumber) * fit.spacing
                 var start = g.x + drawn[number]!.start
                 if let dial = nearestStart(of: number, y: y, edge: edge) { start = min(start, dial) }
                 // A paragraph's first line the drawing doesn't show standing out (line 19) moves
@@ -187,7 +210,7 @@ public enum BackPlateInscription {
             letters(ofLine: line.number).filter(isDrawn).map { letter in
                 Lettering(text: String(letter.engraved), barred: letter.barred,
                           center: PlanePoint(x: line.start - (Double(letter.place) + 0.5) * line.pitch, y: line.y),
-                          upDegrees: 0, height: letterHeight, maxWidth: line.pitch - letterGap)
+                          upDegrees: 0, height: letterHeight, maxWidth: line.pitch - letterGap, barHeight: barHeight)
             }
         }
     }
