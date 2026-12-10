@@ -71,6 +71,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 27c | The engraved letters' look: every engraved Greek letter in George Douros's Aegean font, bundled with Geometry and made from the file, not looked up by name; the hooked alpha (the papers' "2", line 29 and Saros cell 213), the 6 as an Ε without its middle stroke, Θ with a central dot and the Back Cover's narrow oval Θ drawn from IAM2016's descriptions (owner, 2026-12-10); a bar rises to clear Aegean's taller Φ, the Front Cover's bars lowered to 0.585 ([lettering.md](features/lettering.md)) |
 | 27d | IJ2019's readings: the Back Plate Inscription's ordinary lines as Iversen & Jones 2019 read them (edition and apparatus, pp. 476–483), the plate's own letters where it corrects the engraver; the five index rows kept IAM2016's, line 3's start moved one place for IJ2019's shorter restoration ([back-plate-inscription.md](features/back-plate-inscription.md)) |
 | 27e | The evidence view for the inscriptions: with the tint on, the four long inscriptions' restored letters in their places in blue, the Back Plate Inscription's line 0 with IJ2019's restoration; engraving tinted by class; the surviving catches named apart and the rest reconstructed; four Front Cover lines narrowed to fit their restored endings ([evidence-view.md](features/evidence-view.md)) |
+| 27f | The evidence view for the dials' markings: the letters the editions read on the back dials and the front dial, Fragment C's zodiac and calendar strokes and its 81 holes, drawn apart from the reconstructed rest, blue with the tint; the plain look unchanged ([evidence-view.md](features/evidence-view.md)) |
 
 ## Batch-end checks
 
@@ -917,10 +918,12 @@ with 27i its batch-end checks (owner, 2026-12-10).
     markings tinted, and the catches' classes fixed (`docs/bugs.md`). The Front Cover's lines
     whose restored endings would pass the cover's margin are narrowed to fit, by 3 to 8%: kept,
     as the narrowing doesn't show (owner, 2026-12-10).
-  - **27f — The evidence view for the dials' markings:** each marking classed by what survives,
-    from the sources in `docs/ideas.md` ("The evidence view for inscriptions and markings"): the
-    Metonic month names [J2020 Table 3], the eclipse glyphs and index letters [F2014], Fragment
-    C's zodiac and calendar marks [CE2019; ECT2010], the calendar holes [V2025-ZOD].
+  - **27f — The evidence view for the dials' markings:** done (2026-12-10)
+    ([evidence-view.md](features/evidence-view.md)). Each marking classed by what survives, letter
+    by letter from IAM2016 §3.4 and §4.4 rather than J2020 Table 3's cells, and the front's
+    stretches from CE2019's X-ray figures (owner, 2026-12-10: the plain look keeps the dials
+    complete). Found while building: no source lists the spirals' surviving cells, so their grooves
+    stay whole; Fragment C keeps 81 holes, placed from hole 3 under day mark 3 [CE2019; ECT2010].
   - **27g — Every inscription re-set as a whole** (owner, 2026-12-10): each inscription laid out
     from its surviving and restored letters together, so every line fits its plate with even
     spacing. Found in step 27e: the Back Plate's line 0 stands 5.8 mm above IJ2019 Fig. 1's room

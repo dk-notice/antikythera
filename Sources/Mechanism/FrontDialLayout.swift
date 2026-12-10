@@ -65,7 +65,8 @@ public enum FrontDialLayout {
     }
 
     /// The ring's day marks on Fragment C, from Thoth's start: `MarkingEvidence.calendarMarks`
-    /// counted from Pachon's first mark. On the 354 ring the same run of marks from Pachon's start.
+    /// counted from Pachon's first mark. On the 354 ring, whose months aren't all 30 days, the same
+    /// run of 79 marks from Pachon's start (chosen: no source maps the fragment onto that ring, step 27f).
     public static func survivingDayMarks(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365) -> ClosedRange<Int> {
         let pachon = monthStarts(kind)[8]
         return (pachon + MarkingEvidence.calendarMarks.lowerBound)...(pachon + MarkingEvidence.calendarMarks.upperBound)

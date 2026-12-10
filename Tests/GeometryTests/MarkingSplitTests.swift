@@ -9,7 +9,7 @@ import Mechanism
     /// Every dial line with lost letters: the eclipse glyphs, the back dials' inscriptions, the
     /// zodiac's signs and the calendar's months.
     static let lines: [Lettering] = EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark) + BackDialLayout.dialInscriptions()
-        + FrontDialLayout.signLettering() + FrontDialLayout.monthLettering()
+        + FrontDialLayout.signLettering() + FrontDialLayout.monthLettering() + FrontDialLayout.monthLettering(.lunar354)
 
     @Test func survivingAndLostLettersMakeTheWholeLine() {
         var split = 0
@@ -22,6 +22,7 @@ import Mechanism
             #expect(surviving.count + lost.count == all.count, "\(line.text)")
             #expect(Set(points(surviving) + points(lost)).count == Set(points(all)).count, "\(line.text)")
             #expect(Set(points(surviving)).isSubset(of: Set(points(all))), "\(line.text)")
+            #expect(Set(points(lost)).isSubset(of: Set(points(all))), "\(line.text)")
             if !line.lost.isEmpty && line.lost.count < line.text.count { split += 1 }
             if line.lost.isEmpty { #expect(lost.isEmpty, "\(line.text)") }
             if line.lost.count == line.text.count { #expect(surviving.isEmpty, "\(line.text)") }

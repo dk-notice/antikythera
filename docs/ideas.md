@@ -53,12 +53,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   crowd the view, so best for one train, or the parts near the pointer. The renderer has no 2D
   overlay yet; text drawn over the frame as the date caption is (`DateCaption`) is one way.
 - **Ray tracing** (not scheduled, Mac only: `docs/plan.md`, owner, 2026-12-10)**,** as in Lepine: bronze reflecting bronze, the stones' sparkle.
-- **The evidence view for inscriptions and markings** (**Planned: steps 27e, 27f**; owner, 2026-12-06:
-  wanted): the parts' evidence view (step 11, [evidence-view.md](features/evidence-view.md))
-  extended to the engraving, survivors in one tint, reconstructions in another, hypothetical
-  marks flagged too. Data per item: which Metonic month names survive [J2020 Table 3], the
-  surviving eclipse glyphs and index letters [F2014], Fragment C's zodiac and calendar marks
-  [CE2019; ECT2010], about 80 of the calendar holes [V2025-ZOD].
 - **Fragments in place:** the real fragments' scans (A, B, C, G-1, CC BY 4.0 [NYU-FRAG])
   superimposed on the model where they belong, semi-transparent, aligned to their gears. Needs
   each scan fitted into place; only those four fragments are scanned openly (owner's idea,
