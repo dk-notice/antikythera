@@ -32,14 +32,17 @@ struct EvidenceView: Equatable {
     }
 
     /// The metal parts take their class's color, dark pointers its dark shade, so a pointer still
-    /// reads against its plate. Engraving, stones, the golden and phase spheres keep their own:
-    /// the markings join the evidence view in step 27 (docs/plan.md), and the others' colors say
-    /// what they are. The case's wood keeps its color where it survives and takes the others'
+    /// reads against its plate. Engraving takes its class's dark shade, so it reads on any plate,
+    /// but keeps its own where it survives (step 27e): the restored letters show blue, the
+    /// hypothetical markings gray. Stones, the golden and phase spheres keep their own colors,
+    /// which say what they are. The case's wood keeps its color where it survives and takes the others'
     /// where not, so the reconstructed rails show apart from the surviving walls (step 23a).
     static func tinted(_ material: Material, _ evidence: Evidence) -> Material {
         let dark: Bool
         switch material {
         case .wood where evidence == .survives: return .wood
+        case .engraving where evidence == .survives: return .engraving
+        case .engraving: dark = true
         case .bronze, .paleBronze, .wood: dark = false
         case .darkBronze, .darkPaleBronze: dark = true
         default: return material

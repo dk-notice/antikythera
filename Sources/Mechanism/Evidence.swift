@@ -60,6 +60,9 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// The back dials' engraved scales but the Callippic's, the eclipse glyphs and the dials'
         /// other inscriptions, on the plate's surviving pieces [IAM2016 §1.3, §4.4; F2014].
         case backMarkings
+        /// The letters the editions restore in the four long inscriptions, where the plates are
+        /// lost or worn [IAM2016 §3–6; IJ2019]: drawn only by the evidence view (step 27e).
+        case restoredText
         /// The Callippic dial's scale: no physical evidence [F2021-SI §1.2].
         case callippicScale
         /// The arbors behind b1, and the short axles k1 and k2 turn on, and the pin in k2's slot.
@@ -94,15 +97,18 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case parapegmaRail
         /// The rivets through the Parapegma Plates: one survives, in Fragment 20 [IAM2016 §3.9].
         case parapegmaRivet
-        /// The Dial Plate's sliding catches and their bearings on the Parapegma Plates: one catch and
-        /// one bearing survive in Fragment C [IAM2016 §3.2, §3.9].
+        /// The Dial Plate's lower left sliding catch and the upper right bearing on the Parapegma
+        /// Plates, the ones that survive, in Fragment C [IAM2016 §3.2, §3.9].
         case dialPlateCatch
         /// The Back Cover: pieces of it, with its inscription, in Fragments A, B, E and 19
         /// [IAM2016 §5.2].
         case backCover
-        /// The Back Cover's catches: one, in its bottom right corner, in Fragment F [FJ2012
-        /// §1.4.1], though IAM2016 §5.2 notes that piece may be from another plate.
+        /// The Back Cover's bottom right catch, in Fragment F [FJ2012 §1.4.1], though IAM2016 §5.2
+        /// notes that piece may be from another plate.
         case backCoverCatch
+        /// The other catches and bearings, on the Dial Plate and the Back Cover: lost, taken the
+        /// same as the surviving one, "probably such catches in all four corners" [IAM2016 §3.2].
+        case lostCatch
         /// The Front Cover's plate, with its inscription: Fragment G and small fragments
         /// [IAM2016 §6.1].
         case frontCover
@@ -171,7 +177,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
              .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
              .fragmentD, .spokeDBlock, .spokeFixing, .crankAxle:
             .survives
-        case .parapegmaRail, .frontCoverMoulding, .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,
+        case .parapegmaRail, .lostCatch, .restoredText, .frontCoverMoulding, .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,
              .datePointer, .moonPointer:
             .reconstructed
         case .callippicScale, .callippicPointer, .lunarTableFixing, .crankKnob, .frontGearing, .planetRing, .trueSun,

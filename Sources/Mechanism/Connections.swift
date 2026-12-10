@@ -142,14 +142,23 @@ public enum Connections {
         part("Main Plate batten", .batten, .fixed, "case")
         part("Parapegma rail", .parapegmaRail, .fixed, "case")
         part("Parapegma rivet", .parapegmaRivet, .fixed, "Parapegma rail")
-        part("Dial Plate catch", .dialPlateCatch, .fixed, "Parapegma catch bearing")
-        part("Parapegma catch bearing", .dialPlateCatch, .fixed, "Parapegma Plate")
+        // The catches: the surviving ones named apart from those taken the same (`Case.catchName`).
+        part("Dial Plate catch, lower left", .dialPlateCatch, .fixed, "Parapegma catch bearing")
+        part("Dial Plate catch", .lostCatch, .fixed, "Parapegma catch bearing")
+        part("Parapegma catch bearing, upper right", .dialPlateCatch, .fixed, "Parapegma Plate")
+        part("Parapegma catch bearing", .lostCatch, .fixed, "Parapegma Plate")
         part("Parapegma Inscription", .parapegmaPlate, .fixed, "Parapegma Plate")
+        // Each inscription's restored letters, drawn by the evidence view only (step 27e).
+        part("Parapegma Inscription, restored", .restoredText, .fixed, "Parapegma Plate")
+        part("Back Plate Inscription, restored", .restoredText, .fixed, "Back Plate")
+        part("Back Cover Inscription, restored", .restoredText, .fixed, "Back Cover")
+        part("Front Cover Inscription, restored", .restoredText, .fixed, "Front Cover")
         // The covers (step 23b): the Back Cover held by its catches, whose bolts run into slots
         // in the case's walls; the Front Cover in its moulding, standing on the Dial Plate.
         part("Back Cover", .backCover, .fixed, "Back Cover catch")
         part("Back Cover Inscription", .backCover, .fixed, "Back Cover")
-        part("Back Cover catch", .backCoverCatch, .fixed, "case")
+        part("Back Cover catch, bottom right", .backCoverCatch, .fixed, "case")
+        part("Back Cover catch", .lostCatch, .fixed, "case")
         part("Front Cover", .frontCover, .fixed, "Front Cover moulding")
         part("Front Cover moulding", .frontCoverMoulding, .fixed, "Dial Plate")
         part("Front Cover Inscription", .frontCover, .fixed, "Front Cover")

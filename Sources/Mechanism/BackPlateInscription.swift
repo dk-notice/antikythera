@@ -5,8 +5,9 @@ import Foundation
 /// start, veer about and end up, how large and of what color, and followed by a row of index
 /// letters naming the Saros dial's glyphs it describes [IAM2016 §4.4 vi, §4.9]. What survives is
 /// lines 1 to 18 in the space beside the place where the two spirals meet, and 19 to 36 in the
-/// lower right corner [IAM2016 §4.4 vi]. Only the surviving letters are drawn, in Greek capitals
-/// without accents, each in its place along its line. Built in step 25b.
+/// lower right corner [IAM2016 §4.4 vi]. The surviving letters are drawn, in Greek capitals
+/// without accents, each in its place along its line, and with the evidence view's tint the
+/// restored ones in theirs (step 27e). Built in step 25b.
 public enum BackPlateInscription {
     /// The lines as IJ2019 reads them [IJ2019 pp.476–483], numbered from 0 as IAM2016 does
     /// (IJ2019's numbers run one higher, two from its new line 20), one character for each
@@ -18,11 +19,11 @@ public enum BackPlateInscription {
     /// alphabet. "2" is the index row's special symbol, drawn as the dial's own glyph for cell 213
     /// (`EclipseGlyphs`).
     ///
-    /// Line 0 is wholly lost; IJ2019 restores it as ἀπ' Ἀπηλιώτου περιίσταν-, but as only
-    /// surviving letters are drawn it is left empty. Line 4's beginning is lost too, about ten
+    /// Line 0 is wholly lost; IJ2019 restores it as ἀπ' Ἀπηλιώτου περιίσταν- (its line 1), so
+    /// only the evidence view draws it (step 27e). Line 4's beginning is lost too, about ten
     /// letters [IJ2019 p.478, apparatus to its line 5, citing Freeth and Crowther].
     public static let lines: [String] = [
-        "",                       // 0  IJ 1  [ἀπ' Ἀπηλιώτου περιίσταν]-
+        "απαπηλιωτουπεριισταν",   // 0  IJ 1  [ἀπ' Ἀπηλιώτου περιίσταν]-
         "ταιδεκαικαταλΗΓΟΥσιν",   // 1  IJ 2  [ται δὲ καὶ καταλ]ή̣γου̣[σιν]
         "προς·····μΙΚΡΑΙΤοδε",    // 2  IJ 3  [πρὸς ..5..· μ]ικρ̣αί· τ[ὸ δὲ]
         "χρωμακελΑΙΝΟΝ_",         // 3  IJ 4  [χρῶμα κελ]α̣ινόν· vacat
@@ -84,10 +85,12 @@ public enum BackPlateInscription {
     /// lines 1–4, whose beginnings are lost, and the index rows 18, 29 and 36, which IJ2019 reads
     /// differently from IAM2016, are placed by the letter named in the comment, as drawn in the
     /// figure, counted back by its place in `lines` (line 1's Λ is drawn there though IJ2019
-    /// restores it, at the same place in both texts). Line 0 is wholly lost;
-    /// its drawn height (71.3) only centers the block. Readings to about a pixel, 0.12 mm; the
-    /// tracing itself is the larger error.
+    /// restores it, at the same place in both texts). Line 0 is wholly lost: its height is
+    /// where the drawing leaves room for it (71.3), and its start line 1's, from which, as a
+    /// paragraph's first line, it stands out (chosen, step 27e). Readings to about a pixel,
+    /// 0.12 mm; the tracing itself is the larger error.
     static let drawn: [Int: (y: Double, start: Double)] = [  // measured [IJ2019 Fig. 1] (step 27a)
+        0: (71.3, -42.1),   // the height measured; the start chosen: line 1's (step 27e)
         1: (69.5, -42.1),   // by Λ, place 12
         2: (67.1, -43.3),   // by Ι, place 10
         3: (64.6, -42.7),   // by Ι, place 9 (10 as typed from IAM2016 before step 27d)
@@ -103,9 +106,6 @@ public enum BackPlateInscription {
         35: (-73.2, -54.3),
         36: (-75.9, -56.7), // by Τ, place 1
     ]
-    /// Line 0's drawn height, which only centers the first block: the line is lost.
-    static let drawnLineZero = 71.3  // measured [IJ2019 Fig. 1] (step 27a)
-
     /// The letters' size and spacing as measured: 1.6 mm tall on Fragment A (2.0 on F, measured on
     /// CT), lines 3.0 mm apart baseline to baseline, a letter every 2.1 mm along the line
     /// [IAM2016 §4.4 vi].
@@ -146,7 +146,7 @@ public enum BackPlateInscription {
         public let pitch: Double
     }
 
-    /// Every line placed but the empty one (line 0). Each block keeps the measured 3.0 mm
+    /// Every line placed. Each block keeps the measured 3.0 mm
     /// between lines [IAM2016 §4.4 vi], centered on where the drawing puts its lines; the drawing's
     /// own spacing is tighter on Fragment A, 2.3 to 2.7 mm, and the edition's measurement is kept
     /// (owner, 2026-12-09). Each line starts where the drawing starts it, but never nearer the
@@ -156,10 +156,10 @@ public enum BackPlateInscription {
     public static let placedLines: [PlacedLine] = {
         let edge = DialEdge(), g = BackLayout.axis("g").position
         return blocks.flatMap { block -> [PlacedLine] in
-            let drawnHeights = block.map { $0 == 0 ? drawnLineZero : drawn[$0]!.y }
+            let drawnHeights = block.map { drawn[$0]!.y }
             let middle = drawnHeights.reduce(0, +) / Double(drawnHeights.count)
             var lines: [PlacedLine] = []
-            for (index, number) in block.enumerated() where !BackPlateInscription.lines[number].isEmpty {
+            for (index, number) in block.enumerated() {
                 let y = g.y + middle + (Double(block.count - 1) / 2 - Double(index)) * lineSpacing
                 var start = g.x + drawn[number]!.start
                 if let dial = nearestStart(of: number, y: y, edge: edge) { start = min(start, dial) }
@@ -178,12 +178,14 @@ public enum BackPlateInscription {
         }
     }()
 
-    /// Every surviving letter as a line of one letter, tops up seen from the back, so each stands
+    /// Each letter as a line of one letter, tops up seen from the back, so each stands
     /// in its own place along its line, as measured, whatever the font's own spacing.
-    public static func lettering() -> [Lettering] {
+    /// `drawing` picks the letters: the surviving ones, or the restored ones for the evidence
+    /// view (`InscriptionLetter.isRestored`, step 27e).
+    public static func lettering(drawing isDrawn: (InscriptionLetter) -> Bool = \.survives) -> [Lettering] {
         placedLines.flatMap { line in
-            letters(ofLine: line.number).filter(\.survives).map { letter in
-                Lettering(text: String(letter.character), barred: letter.barred,
+            letters(ofLine: line.number).filter(isDrawn).map { letter in
+                Lettering(text: String(letter.engraved), barred: letter.barred,
                           center: PlanePoint(x: line.start - (Double(letter.place) + 0.5) * line.pitch, y: line.y),
                           upDegrees: 0, height: letterHeight, maxWidth: line.pitch - letterGap)
             }

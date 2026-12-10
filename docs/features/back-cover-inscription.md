@@ -143,7 +143,7 @@ of the face towards the back plate, as the back plate's letters stand off its ba
 
 ## Known limits
 
-- Restored letters aren't drawn. Showing them is for step 27e's evidence view.
+- Restored letters show only in the evidence view's tint ([evidence-view.md](evidence-view.md)).
 - Every letter has the same spacing, 2.2 mm; the measured lines range from 1.9 to 2.6 mm a
   letter [IAM2016 §5.2].
 - Letters are the Aegean font's capitals, all one height; of the engraver's own letter forms

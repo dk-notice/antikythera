@@ -231,7 +231,7 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   ([lettering.md](lettering.md)); on the innermost turn
   most lines are squeezed narrower than the plate's letters would be.
 - The evidence view tints every inscription as surviving, though most cells are reconstructed
-  from the calendar's cycle; step 27e classes them.
+  from the calendar's cycle; step 27f classes them.
 - Through the slot you see whatever is behind the plate: gears, or the background.
 
 ## Decisions

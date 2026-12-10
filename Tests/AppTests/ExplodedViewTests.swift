@@ -19,7 +19,9 @@ import simd
     /// Each part's shape and span, before and after exploding the same parts.
     static func shapes(_ scene: MechanismScene, _ renderer: FrameRenderer, at moment: Moment, options: ReconstructionOptions,
                        train: Trains.Output?, amount: Double) -> [(name: String, before: ExplodedView.Shape, after: ExplodedView.Shape)] {
-        let parts = scene.shownParts(at: moment, plates: Set(Plate.allCases), options: options, train: train, exploded: .assembled)
+        // With the tint, so the inscriptions' restored letters come apart too (step 27e).
+        let parts = scene.shownParts(at: moment, plates: Set(Plate.allCases), options: options, evidence: EvidenceView(tint: true),
+                                     train: train, exploded: .assembled)
         let exploded = ExplodedView(amount: amount).parts(parts, bounds: renderer.bounds)
         return zip(parts, exploded).map {
             ($0.name, ExplodedView.shape(of: $0.item, named: $0.name, bounds: renderer.bounds(of: $0.item.mesh)),
@@ -161,9 +163,10 @@ import simd
         // The covers come off first, beyond the plates (step 23b).
         #expect(z("Front Cover", apart) - z("Front Cover", assembled) > z("Parapegma Plate", apart) - z("Parapegma Plate", assembled))
         #expect(z("Back Cover", apart) - z("Back Cover", assembled) < z("Back Plate", apart) - z("Back Plate", assembled))
-        for (name, plate) in [("Dial Plate catch", "Dial Plate"), ("Parapegma catch bearing", "Parapegma Plate"),
+        for (name, plate) in [("Dial Plate catch", "Dial Plate"), ("Dial Plate catch, lower left", "Dial Plate"),
+                              ("Parapegma catch bearing", "Parapegma Plate"), ("Parapegma catch bearing, upper right", "Parapegma Plate"),
                               ("Parapegma rivet", "Parapegma Plate"),
-                              ("Back Cover catch", "Back Cover"), ("Front Cover moulding", "Front Cover")] {
+                              ("Back Cover catch", "Back Cover"), ("Back Cover catch, bottom right", "Back Cover"), ("Front Cover moulding", "Front Cover")] {
             #expect(abs((z(name, apart) - z(plate, apart)) - (z(name, assembled) - z(plate, assembled))) < 1e-3, "\(name)")
         }
     }

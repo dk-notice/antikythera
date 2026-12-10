@@ -102,7 +102,11 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     the Dial Plate falling into the gearing when unlocked [IAM2016 §3.9].
   - **Drawn:** four catches, 8 mm in from the plate's sides, each with its bolt engaged 1.2 mm
     past the edge. The bearings have a cheek either side of the bolt; the Parapegma Plate's has
-    a bridge behind it too.
+    a bridge behind it too. The surviving ones are named apart, "Dial Plate catch, lower left"
+    (the extant catch is the lower left one [IAM2016 §3.9]) and "Parapegma catch bearing, upper
+    right", so the evidence view shows them bronze and the other three of each blue (`Case.catchName`,
+    `catchBearingName`; step 27e). The Back Cover's bottom right catch seen from the back,
+    Fragment F's, is named apart the same way (`Case.backCoverCatchName`).
 - **The crank's hole** (`Case.crankHole`, `crankHoleRadius`): on a1's axis, 0.2 mm wider than
   the axle in radius. It is cut in a small square block of the right wall, so that the hole's many thin
   triangles stay in the block. A ray along one long, thin triangle's edge was counted twice by

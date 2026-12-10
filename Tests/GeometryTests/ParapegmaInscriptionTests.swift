@@ -54,13 +54,15 @@ import Testing
     }
 
     /// Each surviving letter is drawn once, in its line's place, read from the front with its top up.
-    @Test func eachLetterStandsInItsPlace() {
-        let drawn = Inscription.lettering()
+    /// With the restored letters too (step 27e), every place the edition reads or restores.
+    @Test(arguments: [false, true]) func eachLetterStandsInItsPlace(withRestored: Bool) {
+        let pick: (InscriptionLetter) -> Bool = withRestored ? \.isNamed : \.survives
+        let drawn = Inscription.lettering(drawing: pick)
         var k = 0
         for line in Inscription.placedLines {
-            let letters = Inscription.letters(of: line).filter(\.survives)
+            let letters = Inscription.letters(of: line).filter(pick)
             for (letter, lettering) in zip(letters, drawn[k..<(k + letters.count)]) {
-                #expect(lettering.text == String(letter.character))
+                #expect(lettering.text == String(letter.engraved))
                 #expect(abs(lettering.center.x - (line.start + (Double(letter.place) + 0.5) * line.pitch)) < 1e-9,
                         "\(line.column).\(line.number)")
                 #expect(lettering.center.y == line.y && lettering.upDegrees == 0 && !lettering.readFromBack)
@@ -72,7 +74,7 @@ import Testing
 
     /// Every letter has an outline in the font, the stigma Ϛ included.
     @Test func everyLetterIsDrawn() {
-        for letter in Inscription.lettering() + Inscription.indexLettering(strokeWidth: Self.strokeWidth) {
+        for letter in Inscription.lettering(drawing: \.isNamed) + Inscription.indexLettering(strokeWidth: Self.strokeWidth) {
             #expect(!LetteringShape.outlines(of: letter).isEmpty, "\(letter.text) has no outline")
         }
     }
@@ -89,7 +91,7 @@ import Testing
             let column = Inscription.columns.first { $0.name == line.column }!
             let plate = column.isUpper ? FrontLayout.upperParapegmaPlate : FrontLayout.lowerParapegmaPlate
             let span = max(plate.minX + clear, Inscription.start(of: column))...min(plate.maxX - clear, Inscription.end(of: column))
-            for p in Inscription.lettering(of: line).flatMap(points) {
+            for p in Inscription.lettering(of: line, drawing: \.isNamed).flatMap(points) {
                 #expect(span.contains(p.x) && p.y >= plate.minY + clear && p.y <= plate.maxY - clear,
                         "\(line.column).\(line.number) at \(p)")
                 #expect(rivets.allSatisfy { $0.distance(to: p) > Case.rivetRadius + clear }, "\(line.column).\(line.number) on a rivet at \(p)")
@@ -99,7 +101,7 @@ import Testing
 
     /// No two letters touch: their outlines' boxes are apart.
     @Test func lettersDontTouch() {
-        let boxes = Inscription.lettering().map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
+        let boxes = Inscription.lettering(drawing: \.isNamed).map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
             let ps = points(letter)
             return (letter.text, ps.map(\.x).min()!...ps.map(\.x).max()!, ps.map(\.y).min()!...ps.map(\.y).max()!)
         }

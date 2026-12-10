@@ -75,9 +75,10 @@ struct ExplodedView: Equatable {
     /// pointers to the Dial Plate, and as a layer would hold them all together.
     static let anchors = ["a1": "b1", "crank axle": "b1", "crank knob": "b1",
                           "case": "b1", "Main Plate batten": "b1", "Parapegma rail": "b1",
-                          "Dial Plate catch": "Dial Plate", "Parapegma catch bearing": "Parapegma Plate",
+                          "Dial Plate catch": "Dial Plate", "Dial Plate catch, lower left": "Dial Plate",
+                          "Parapegma catch bearing": "Parapegma Plate", "Parapegma catch bearing, upper right": "Parapegma Plate",
                           "Parapegma rivet": "Parapegma Plate",
-                          "Back Cover catch": "Back Cover", "Front Cover moulding": "Front Cover",
+                          "Back Cover catch": "Back Cover", "Back Cover catch, bottom right": "Back Cover", "Front Cover moulding": "Front Cover",
                                    "q1": "Moon pointer", "Moon phase sphere arbor": "Moon pointer", "Moon phase sphere": "Moon pointer"]
 
     /// How a part takes part in the explosion, with its span of depth (world z, millimeters).

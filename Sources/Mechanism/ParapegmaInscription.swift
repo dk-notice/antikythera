@@ -211,14 +211,18 @@ public enum ParapegmaInscription {
         letters(columns.first { $0.name == line.column }!.lines[line.number]!)
     }
 
-    /// Every surviving letter as a line of one letter, read from the front with its top up, each
+    /// Each letter as a line of one letter, read from the front with its top up, each
     /// in its own place along its line.
-    public static func lettering() -> [Lettering] { placedLines.flatMap(lettering(of:)) }
+    /// `drawing` picks the letters: the surviving ones, or the restored ones for the evidence
+    /// view (`InscriptionLetter.isRestored`, step 27e).
+    public static func lettering(drawing isDrawn: (InscriptionLetter) -> Bool = \.survives) -> [Lettering] {
+        placedLines.flatMap { lettering(of: $0, drawing: isDrawn) }
+    }
 
-    /// One placed line's surviving letters.
-    public static func lettering(of line: PlacedLine) -> [Lettering] {
-        letters(of: line).filter(\.survives).map { letter in
-            Lettering(text: String(letter.character), barred: letter.barred,
+    /// One placed line's letters, those `drawing` picks.
+    public static func lettering(of line: PlacedLine, drawing isDrawn: (InscriptionLetter) -> Bool = \.survives) -> [Lettering] {
+        letters(of: line).filter(isDrawn).map { letter in
+            Lettering(text: String(letter.engraved), barred: letter.barred,
                       center: PlanePoint(x: line.start + (Double(letter.place) + 0.5) * line.pitch, y: line.y),
                       upDegrees: 0, height: letterHeight, maxWidth: line.pitch - letterGap, readFromBack: false)
         }

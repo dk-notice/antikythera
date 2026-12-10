@@ -18,12 +18,13 @@ import Renderer
     ]
 
     /// The names drawn with every plate shown, for each set of options, at the epoch and at a later
-    /// date: one scene each, so a part and its holder must be drawn at the same moment.
+    /// date: one scene each, so a part and its holder must be drawn at the same moment. With the
+    /// inscriptions' restored letters, which the evidence view's tint adds (step 27e).
     static func drawn() throws -> [(options: ReconstructionOptions, names: Set<String>)] {
         let scene = try MechanismScene(renderer: try FrameRenderer())
         let later = CalendarDate(year: -100, month: 3, day: 1)!.moment
         return optionSets.flatMap { options in
-            [Epoch.moment, later].map { (options, Set(scene.parts(at: $0, plates: Set(Plate.allCases), options: options).map(\.name))) }
+            [Epoch.moment, later].map { (options, Set(scene.parts(at: $0, plates: Set(Plate.allCases), options: options, restored: true).map(\.name))) }
         }
     }
 

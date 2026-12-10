@@ -94,7 +94,7 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
   did; the date label says when one is due.
 - **View:** View → Plates shows or hides the front and back plates, the Circular Plate, the Main
   Plate, the front's ring display and the case, and puts on the Front and Back Covers; View → Tint by Evidence colors each part bronze (survives), blue
-  (reconstructed) or pale (hypothetical); View → Hide Hypothetical Parts leaves only what the
+  (reconstructed) or pale (hypothetical), and adds the inscriptions' restored letters in blue; View → Hide Hypothetical Parts leaves only what the
   evidence supports; View → Show Train shows one output's train alone, from the crank; View → Exploded View (⌥⌘X) pulls the layers apart; View → Cutaway (⌥⌘K) cuts a wedge away (half at first); View → Labels (⌥⌘L) stamps each gear's name, teeth and source on it, and each plate's and bracket's name and source; View → Hide Control Bar (⌥⌘B) clears the view.
 - **Movies:** File → Export Video (⌘E) makes a movie of a date range ([Video](docs/features/video.md)).
 

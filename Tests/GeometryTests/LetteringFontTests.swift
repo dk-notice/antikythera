@@ -11,9 +11,9 @@ import Testing
     /// Every line of letters the scene engraves, front and back, with each calendar ring.
     static var everyEngravedLine: [Lettering] {
         var lines = EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark) + BackDialLayout.dialInscriptions()
-            + BackPlateInscription.lettering() + BackCoverInscription.lettering()
-            + ParapegmaInscription.lettering() + ParapegmaInscription.indexLettering(strokeWidth: 0.2)
-            + FrontCoverInscription.lettering() + FrontDialLayout.signLettering() + AgeOfTheMoonScale.lettering()
+            + BackPlateInscription.lettering(drawing: \.isNamed) + BackCoverInscription.lettering(drawing: \.isNamed)
+            + ParapegmaInscription.lettering(drawing: \.isNamed) + ParapegmaInscription.indexLettering(strokeWidth: 0.2)
+            + FrontCoverInscription.lettering(drawing: \.isNamed) + FrontDialLayout.signLettering() + AgeOfTheMoonScale.lettering()
             + SynodicScale.marks.map { SynodicScale.lettering($0, strokeWidth: 0.2) }
         for kind: ReconstructionOptions.CalendarRingKind in [.egyptian365, .lunar354] {
             lines += FrontDialLayout.monthLettering(kind)
@@ -137,7 +137,7 @@ import Testing
     /// The oval theta is the Back Cover's alone: its lettering has no round Θ, and no other
     /// inscription has the oval.
     @Test func onlyTheBackCoverHasTheOvalTheta() {
-        let cover = BackCoverInscription.lettering().flatMap(\.text)
+        let cover = BackCoverInscription.lettering(drawing: \.isNamed).flatMap(\.text)
         #expect(cover.contains(Lettering.ovalTheta) && !cover.contains("Θ"))
         let others = Self.everyEngravedLine.flatMap(\.text).count { $0 == Lettering.ovalTheta }
         #expect(others == cover.count { $0 == Lettering.ovalTheta })

@@ -189,8 +189,8 @@ the zodiac's engraving does. The index letters are part of the Zodiac Scale's me
 
 ## Known limits
 
-- Restored letters, including the other 29 index letters on the zodiac, aren't drawn. Showing them
-  is for step 27e's evidence view.
+- Restored letters show only in the evidence view's tint ([evidence-view.md](evidence-view.md));
+  the other 29 index letters on the zodiac aren't drawn at all.
 - Fragment 28, which the edition leaves unplaced (in col. i or col. iv), isn't drawn.
 - Every line has one pitch, 3.0 mm or narrowed; the original's spacing varied from line to line.
   The numerals at the lines' ends don't line up in a column, as the original's probably did.

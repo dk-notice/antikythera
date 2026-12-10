@@ -88,9 +88,11 @@ margin. Each line's first surviving letter (or trace) is placed where it was mea
 - **The margin:** line 33's word ἀποκα]ταστάσεις has its first five letters restored. That word is
   taken as the line's start, 2 mm from the cover's left edge, the Back Cover's margin [IAM2016
   §5.2].
-- **The right edge:** a line whose last letter or trace would pass 2 mm from the right edge is
-  narrowed to fit, as the spacing varies by up to about 10% from line to line [IAM2016 §6.2]:
-  lines 15 and 16, by under 2%. Both end in a trace, a mark on the bronze though not drawn.
+- **The right edge:** a line whose last place, a letter, a trace or a restored letter, would pass
+  2 mm from the right edge is narrowed to fit, as the spacing varies by up to about 10% from line
+  to line [IAM2016 §6.2]: lines 15 and 16 by under 2% (both end in a trace, a mark on the bronze
+  though not drawn); lines 7, 9, 13 and 29 by 3 to 8% for their restored endings (step 27e). Only
+  each line's first letter is measured, so no measured letter moves.
 
 The surviving text runs from line 1, at the right (only Fragment G's upper right piece reaches
 that high), to lines 37–43 at the lower left on Fragment 29.
@@ -127,7 +129,9 @@ behind the moulding's lip.
     from them as from the line above's bottoms.
   - `linesStandWhereMeasured`: 2.6 mm spacing; line 1 the plate's 7th of 49, the block centered;
     line 33's start at the margin; each line's first place at its measured offset.
-  - `longLinesAreNarrowedToFit`: only lines 15 and 16 narrowed, by under 2%.
+  - `longLinesAreNarrowedToFit`: only the lines whose last place would pass the margin are
+    narrowed, each to end at it, by no more than 10%: lines 7, 9, 13, 15, 16 and 29, to 94%, 92.4%,
+    96.2%, 99%, 99.2% and 96.6% of the pitch (step 27e; before it, lines 15 and 16 only).
 - `CoverClearanceTests/everythingStaysClearOfTheCovers`: the letters set into the cover's outside
   face, standing 0.05 mm proud of it, behind the moulding's lip.
 - Rendered from the front with the cover shown, and looked at in a window through the control
@@ -161,7 +165,11 @@ behind the moulding's lip.
   Fragment 29, sets the margin, so by F2021's join Fragment G's lines would all stand about 4 mm
   further left on the cover, and Fragment 29's lines further right of them than drawn here, by up
   to about 10 mm (line 38).
-- Restored letters aren't drawn. Showing them is for step 27e's evidence view.
+- Restored letters show only in the evidence view's tint ([evidence-view.md](evidence-view.md)).
+- At 2.2 mm a letter the restored endings of lines 7, 9, 13 and 29 run 3 to 8 mm past the 2021
+  model's 128.8 mm cover, so those lines are narrowed to 92–97% of the pitch. A stopgap: the
+  2021 cover may be narrower than the plate IAM2016's restorations assume, and re-setting the
+  inscriptions as a whole is step 27g (`docs/plan.md`).
 - Every letter has the same spacing, 2.2 mm (two lines a little less); the plate's ranges about
   10% either way from line to line [IAM2016 §6.2].
 - Letters are the Aegean font's capitals, all one height; of the engraver's own letter forms
