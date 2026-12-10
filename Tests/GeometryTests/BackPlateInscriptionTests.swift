@@ -247,9 +247,10 @@ import Testing
             .filter { l in Inscription.indexRows.contains { abs(placed[$0]!.y - l.center.y) < 1e-9 } }.map(\.text))
     }
 
-    /// No English line squeezed below `englishSqueezeFloor` (0.8) of the font's own width, nor
-    /// drawn below 85% of the Greek's 1.6 mm: the worst, line 7 (THE SOUTHWEST; MEDIUM-(SIZED);
-    /// AND THE CO-), is 1.42 mm, 89% (step 27i).
+    /// No English line squeezed below `englishSqueezeFloor` (0.7, the dials' English floor) of the
+    /// font's own width, nor drawn below 85% of the Greek's 1.6 mm. Today every line is 1.6 mm
+    /// tall; the most squeezed, line 7 (THE SOUTHWEST; MEDIUM-(SIZED); AND THE CO-), to 71%
+    /// (step 27i).
     @Test func englishLinesStayReadable() {
         for line in english where line.language == .english {
             let natural = LetteringShape.inkExtent(of: line.text, height: line.height)

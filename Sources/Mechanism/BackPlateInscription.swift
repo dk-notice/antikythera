@@ -266,7 +266,7 @@ public enum BackPlateInscription {
     static let firstLetterInset = 0.45  // chosen: as `drawn`'s starts (step 27a)
     /// The most an English line is squeezed along its length to fit its room: a line that would
     /// need more is drawn smaller instead, at this squeeze, so no letter loses its shape.
-    public static let englishSqueezeFloor = 0.8  // chosen (step 27i)
+    public static let englishSqueezeFloor = 0.7  // chosen: as the dials' English (`englishCellLinesStayReadable`, step 27h)
 
     /// The inscription in English (step 27i): each ordinary line one line of English, from where
     /// its Greek line's first letter stands towards the plate's edge, in the same room
