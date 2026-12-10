@@ -843,7 +843,8 @@ Batch re-read with the owner (2026-12-09): the Games names, the Exeligmos number
 Plate Inscription join step 25, which is split in two; step 26 is expected to split when it is
 proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 27; step 27 split
 into 27a (back inscriptions placed from the figures), 27b (front) and 27c (lettering and
-evidence) (owner, 2026-12-09), 27c into 27c–f, and 27e into 27e–h (owner, 2026-12-10).
+evidence) (owner, 2026-12-09), 27c into 27c–f, and 27e into 27e–h (owner, 2026-12-10); 27i, the views
+reworked, added before step 28 (owner, 2026-12-10).
 
 - **25 — Back inscriptions,** in two sub-steps (owner, 2026-12-09):
   - **25a — The dials' inscriptions:** done (2026-12-09) ([back-dials-3d.md](features/back-dials-3d.md)).
@@ -931,6 +932,23 @@ evidence) (owner, 2026-12-09), 27c into 27c–f, and 27e into 27e–h (owner, 20
   - **27h — Greek capitals or English, as a setting.** To settle in its proposal: English names
     for the dials' words; for the long inscriptions a letter-for-letter Latin transliteration
     is suggested, since the editions' translations are copyrighted.
+  - **27i — The views reworked** (owner, 2026-12-10), after 27h so it groups every view and
+    setting there is:
+    - **Colors: Bronze, Mark Hypothetical, By Evidence**, one choice replacing Tint by Evidence.
+      Bronze is new: every part in bronze, the machine as it might have looked new, with a short
+      note in the window's corner while it is on ("Hypothetical parts shown in bronze") and the
+      inscriptions' restored letters drawn, as a complete machine had them (owner, 2026-12-10,
+      widening that day's "restored letters with the tint only"). Mark Hypothetical, today's look,
+      stays the default. By Evidence is today's three tints.
+    - **Hypothetical Parts: Show or Hide**, as today; Mark Hypothetical greyed out while they are
+      hidden, as it then looks the same as Bronze.
+    - **The View menu in groups:** Front, Back and Side (⌘1–⌘3); Colors and Hypothetical Parts;
+      Plates, One Train, Labels; Exploded View, Cutaway; the Settings panel and the control bar.
+    - **A Mechanism menu** for actions on the machine, out of the View menu: Now, Epoch, a day,
+      month or year back and forward, run and stop, Reset Spiral Pointers, Step Calendar Ring.
+    - **The Settings panel in two tabs,** View and Mechanism (the reconstruction options, unchanged).
+    - Each a command, on the command line and the control channel too; to settle in its proposal:
+      the `colors` command's name and what becomes of `evidence on|off` and `--evidence`.
 - **28 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for
   the web version first (owner, 2026-12-10), with the architecture table's change in `CLAUDE.md`:
