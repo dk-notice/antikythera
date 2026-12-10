@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.4 released. Batch 5, "Inscriptions", in progress (next: step 27h); it ends
+**Status:** v0.1 to v0.4 released. Batch 5, "Inscriptions", in progress (next: step 27i); it ends
 with `v0.5`. Batch 5b, "Ready for release", ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -29,16 +29,10 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
 
 ## Batch 5 (v0.5) — Inscriptions
 
-Steps 25a–27g are done (table below). Measured on the papers' figures and drawings only, not
+Steps 25a–27h are done (table below). Measured on the papers' figures and drawings only, not
 NYU's PTMs, photographs or models: the editors' CT composites are better evidence, and the
 readings stay theirs (owner, 2026-12-09).
 
-- **27h — Greek capitals or English, as a setting** (owner, 2026-12-10): a Lettering setting,
-  Greek (as engraved, the default) or English, for the dials' words. In English: numerals as
-  digits; month and festival names spelled in Latin letters (Phoinikaios, Thoth, Olympia); words
-  with a meaning in English, the zodiac by its Greek meanings (Ram … Claws … Fishes), "Moon" and
-  "Sun" on the eclipse glyphs. Not a Latin zodiac: the Claws were not yet Libra; the Latin names
-  belong in the readout and the guide (E1). Index letters stay Greek until 27i.
 - **27i — The long inscriptions in English** (owner, 2026-12-10): in English mode, the four long
   inscriptions in the editions' line-by-line translations, each line where its Greek line is:
   the Back Plate from IJ2019 §2.2 (CC BY 4.0), the Back Cover, Front Cover and Parapegma from
@@ -343,6 +337,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 27e | The evidence view for the inscriptions: restored letters in blue ([evidence-view.md](features/evidence-view.md)) |
 | 27f | The evidence view for the dials' markings: the letters, strokes and holes that survive told apart from the reconstructed rest ([evidence-view.md](features/evidence-view.md)) |
 | 27g | The Back Plate Inscription re-set: each block at the line spacing of Iversen's drawing, line 0 in its room, bars just over their letters, line 29 without `·ΛΞ` ([back-plate-inscription.md](features/back-plate-inscription.md)) |
+| 27h | Greek or English lettering: the dials' words in English as the edition translates them, a setting ([english-lettering.md](features/english-lettering.md)) |
 
 ## Batch-end checks
 
