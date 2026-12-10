@@ -29,8 +29,10 @@ public enum EnglishLettering {
     /// [IAM2016 §4.4 iv, translation: "Moon, 10th hour of day"].
     public static let moon = "MOON", sun = "SUN"  // [IAM2016 §4.4 iv]
 
-    /// The year sign and a year's number: "(ἔτος) α΄", translated "Year 1" [IAM2016 §4.4 i, iii].
-    public static func year(_ n: Int) -> String { "YEAR \(n)" }  // [IAM2016 §4.4 i]
+    /// The year sign and a year's number: "(ἔτος) α΄", translated "Year 1" [IAM2016 §4.4 i, iii],
+    /// abbreviated as the plate abbreviates it with its L: "YEAR 2" would be squeezed to 55% of
+    /// its width at the top of a Metonic cell, "YR 2" no more than the Greek's narrow cells are.
+    public static func year(_ n: Int) -> String { "YR \(n)" }  // chosen: an abbreviation of [IAM2016 §4.4 i]'s "Year" (step 27h)
 
     /// A Greek word's lines in Latin capitals, letter by letter, by the usual scheme for Greek
     /// names (θ th, φ ph, χ ch, ψ ps, η e, ω o, υ y but u after a vowel, γ n before γ κ ξ χ). The

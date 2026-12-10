@@ -2,7 +2,7 @@ import Foundation
 import Mechanism
 
 /// The Settings panel's choices kept for the next launch (step 12): every reconstruction option,
-/// the evidence view, the labels and the plates. Each is kept as the command-line option that sets it, with
+/// the evidence view, the labels, the lettering and the plates. Each is kept as the command-line option that sets it, with
 /// its value (`--dragon-hand` → `on`), so a launch reads them back through `LaunchOptions.parse`,
 /// the same checks as anything typed; the options given on the command line replace those saved
 /// for that launch only.

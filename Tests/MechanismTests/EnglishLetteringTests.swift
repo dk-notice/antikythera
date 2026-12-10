@@ -47,19 +47,19 @@ import Testing
         #expect(partly > 20)
         // Cell 1 reads Φ̣[οινι-] | κ̣αῖος̣: PHOINI's OINI restored, all of KAIOS read [IAM2016 §4.4 i].
         let cell1 = BackDialLayout.monthLettering(cell: 1, .english)
-        #expect(cell1.map(\.text) == ["YEAR 1", "PHOINI", "KAIOS"])
+        #expect(cell1.map(\.text) == ["YR 1", "PHOINI", "KAIOS"])
         #expect(cell1[1].lost == [2, 3, 4, 5] && cell1[2].lost.isEmpty)
     }
 
-    /// The year sign and number read "YEAR n", as the edition translates "(ἔτος) α΄"
+    /// The year sign and number read "YR n", the edition's "Year" for "(ἔτος) α΄" abbreviated
     /// [IAM2016 §4.4 i], in each year's first month and nowhere else.
     @Test func yearsReadYear() {
         for cell in 1...235 {
             let lines = BackDialLayout.monthLettering(cell: cell, .english)
             let month = MetonicCalendar.month(inCell: cell)
             let isFirst = month.number == 1 && !month.isRepeat
-            #expect((lines.first?.text == "YEAR \(month.year)") == isFirst, "cell \(cell)")
-            #expect(lines.filter { $0.text.hasPrefix("YEAR") }.count == (isFirst ? 1 : 0), "cell \(cell)")
+            #expect((lines.first?.text == "YR \(month.year)") == isFirst, "cell \(cell)")
+            #expect(lines.filter { $0.text.hasPrefix("YR ") }.count == (isFirst ? 1 : 0), "cell \(cell)")
         }
     }
 
@@ -68,8 +68,8 @@ import Testing
     /// the signs by their meanings, the Egyptian months as `EgyptianCalendar` spells them.
     @Test func eachDialSaysWhatTheEditionTranslates() {
         #expect(BackDialLayout.gamesLettering(.english).map(\.text)
-                == ["YEAR 1", "ISTHMIANS", "OLYMPICS", "YEAR 2", "NEMEANS", "NAA",
-                    "YEAR 3", "ISTHMIANS", "PYTHIANS", "YEAR 4", "NEMEANS", "HALIEIA"])
+                == ["YR 1", "ISTHMIANS", "OLYMPICS", "YR 2", "NEMEANS", "NAA",
+                    "YR 3", "ISTHMIANS", "PYTHIANS", "YR 4", "NEMEANS", "HALIEIA"])
         #expect(BackDialLayout.exeligmosLettering(.english).map(\.text) == ["8", "16"])
         #expect(BackDialLayout.skippedDayLettering(.english).map(\.text)
                 == MetonicCalendar.skippedDayByRadius.keys.sorted().map { String(MetonicCalendar.skippedDayByRadius[$0]!) })

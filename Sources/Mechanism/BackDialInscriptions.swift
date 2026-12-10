@@ -80,7 +80,7 @@ extension BackDialLayout {
     /// the first month of each year, then the month's name (its shortest form in a cell that loses
     /// room to the shared strip). Placed as the glyphs are on the Saros dial: centered in the
     /// cell's strip, on the line through its middle, tops facing out; each line kept between the
-    /// cell's dividers. In English the year reads "YEAR 1" and the month is spelled in Latin
+    /// cell's dividers. In English the year reads "YR 1" and the month is spelled in Latin
     /// letters, line by line as the Greek is split.
     public static func monthLettering(cell: Int, _ language: LetteringLanguage = .greek) -> [Lettering] {
         let month = MetonicCalendar.month(inCell: cell)
@@ -126,10 +126,12 @@ extension BackDialLayout {
             var maxWidth = chord(radius: radius - height * fit / 2, degrees: 360 / spiral.cellsPerTurn) - 2 * letterMargin
             if cornersInside {
                 // The top corners, half the width either way along the line from the top of its
-                // middle (0.1 mm above the capitals, where round letters reach), narrowed in
-                // steps of 0.05 mm until both clear the slot.
+                // middle (a little above the capitals, for round letters' overshoot), narrowed in
+                // small steps until both clear the slot.
+                let overshoot = 0.03  // chosen: the least that keeps every English line clear (step 27h)
+                let step = 0.05       // chosen: fine against letters about 1.4 mm high (step 27h)
                 let middle = spiral.point(radius: radius, degreesPastStart: degrees)
-                let top = spiral.point(radius: radius + height * fit / 2 + 0.1, degreesPastStart: degrees)
+                let top = spiral.point(radius: radius + height * fit / 2 + overshoot, degreesPastStart: degrees)
                 let rise = top.distance(to: middle)
                 let along = (x: -(top.y - middle.y) / rise, y: (top.x - middle.x) / rise)
                 func clears(_ width: Double) -> Bool {
@@ -138,7 +140,7 @@ extension BackDialLayout {
                         return spiral.distanceToSlotLine(corner) >= slotWidth / 2 + engravingClearance
                     }
                 }
-                while maxWidth > 0.05, !clears(maxWidth) { maxWidth -= 0.05 }
+                while maxWidth > step, !clears(maxWidth) { maxWidth -= step }
             }
             return Lettering(text: line.text, barred: line.barred, center: spiral.point(radius: radius, degreesPastStart: degrees),
                              upDegrees: up, height: height * fit, maxWidth: maxWidth)
@@ -209,7 +211,7 @@ extension BackDialLayout {
     /// The Games dial's inscriptions: inside each quadrant its year number, outside it two lines
     /// with the year's two festivals, the first nearer the rim. This is the one dial whose letters'
     /// tops face its center, so they read anticlockwise, the way its pointer runs [IAM2016 §4.4
-    /// iii, §4.5 p.174]. In English, "YEAR 1" and the edition's names (`EnglishLettering`).
+    /// iii, §4.5 p.174]. In English, "YR 1" and the edition's names (`EnglishLettering`).
     public static func gamesLettering(_ language: LetteringLanguage = .greek) -> [Lettering] {
         let r = games.radius
         return (1...4).flatMap { year -> [Lettering] in

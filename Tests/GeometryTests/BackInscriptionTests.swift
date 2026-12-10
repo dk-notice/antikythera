@@ -91,6 +91,20 @@ import Testing
         }
     }
 
+    /// No English line in a Metonic cell is squeezed past legibility by keeping its corners clear
+    /// of the next slot (`cellLettering`'s `cornersInside`, step 27h): each is drawn at least 70%
+    /// of its natural width, about what the Greek gets in the narrow inner cells (77% at worst).
+    /// "YEAR 2" would come down to 55% in cell 14, hence "YR 2".
+    @Test func englishCellLinesStayReadable() {
+        for cell in 1...235 {
+            for line in BackDialLayout.monthLettering(cell: cell, .english) {
+                let xs = LetteringShape.letterLoops(line.text, height: line.height, engraversForms: false).flatMap { $0 }.map(\.x)
+                let ratio = line.maxWidth! / (xs.max()! - xs.min()!)
+                #expect(ratio >= 0.7, "cell \(cell): \(line.text) at \(ratio) of its width")
+            }
+        }
+    }
+
     /// Where the two outermost slots meet, the strip between them is split between the dials, as
     /// IAM2016's reconstruction draws it: exactly Metonic cells 189, 190, 234 and 235 and Saros
     /// cells 168 to 170 and 221 to 223 lose part of their strip [IAM2016 Fig. 4.1]. No line of
