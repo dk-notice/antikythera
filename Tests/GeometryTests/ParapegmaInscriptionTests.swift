@@ -84,6 +84,7 @@ import Testing
         let clear = BackDialLayout.engravingClearance
         let rivets = [Case.rivet, PlanePoint(x: Case.rivet.x, y: -Case.rivet.y)]
         #expect(Inscription.end(of: Inscription.columnOne) < Inscription.start(of: Inscription.columnTwo))
+        #expect(Inscription.end(of: Inscription.columnThree) < Inscription.start(of: Inscription.columnFour))
         for line in Inscription.placedLines {
             let column = Inscription.columns.first { $0.name == line.column }!
             let plate = column.isUpper ? FrontLayout.upperParapegmaPlate : FrontLayout.lowerParapegmaPlate
@@ -131,22 +132,43 @@ import Testing
         // Col. i's line 8 ends at its column's end, just short of col. ii's start.
         let eight = lines["i.8"]!
         #expect(abs(eight.start + Double(Inscription.letters(of: eight).count) * eight.pitch - Inscription.end(of: Inscription.columnOne)) < 1e-9)
-        #expect(Inscription.start(of: Inscription.columnTwo) - Inscription.end(of: Inscription.columnOne) == Inscription.columnGap)
+    }
+
+    /// Across the plates, the columns stand where the editors' drawings put them, measured in
+    /// millimeters from the plate's middle (step 27b): every column 5.0 mm in from its plate's
+    /// outer edge [IAM2016 Fig. 3.1]; col. ii's lines starting 4.4 mm right of the middle and col.
+    /// i's line 8 ending 3.8 mm right of it, 0.6 mm short of them, on Fragment C [IAM2016 Figs.
+    /// 3.7, 3.10]; col. iii ending 2.3 mm left of the middle and col. iv starting 2.1 mm right of
+    /// it [IAM2016 Fig. 3.1]. Every line starts at its column's start but col. i's line 8, which
+    /// survives only at its end.
+    @Test func columnsStandWhereTheDrawingsPutThem() {
+        let edge = FrontLayout.plateWidth / 2
+        let expected: [String: (start: Double, end: Double)] = [
+            "i": (-edge + 5.0, 3.8), "ii": (4.4, edge - 5.0), "iii": (-edge + 5.0, -2.3), "iv": (2.1, edge - 5.0),
+        ]  // measured on [IAM2016 Figs. 3.1, 3.7, 3.10]
+        for column in Inscription.columns {
+            #expect(abs(Inscription.start(of: column) - expected[column.name]!.start) < 1e-9, "col. \(column.name)")
+            #expect(abs(Inscription.end(of: column) - expected[column.name]!.end) < 1e-9, "col. \(column.name)")
+        }
+        for line in Inscription.placedLines where !(line.column == "i" && line.number == 8) {
+            #expect(abs(line.start - expected[line.column]!.start) < 1e-9, "\(line.column).\(line.number)")
+        }
+        #expect(abs(Inscription.start(of: Inscription.columnTwo) - Inscription.end(of: Inscription.columnOne) - 0.6) < 1e-9)
     }
 
     /// Every line keeps the average pitch, 3.0 mm [IAM2016 §3.2], unless it is too long for its
-    /// column: then it fills the column exactly, and is no tighter than 2.8 mm (chosen: the edition
-    /// gives no lower bound). Five lines are narrowed, the longest col. i's and col.
-    /// iii's line 3 (29 places each).
+    /// column: then it fills the column exactly, and is no tighter than 2.65 mm (chosen: col. ii's
+    /// line 9 runs at about 2.8 mm on Fragment C [IAM2016 Figs. 3.7, 3.10], and the edition gives
+    /// no lower bound).
     @Test func longLinesAreNarrowedToFitTheirColumn() {
         var narrowed: [String] = []
         for line in Inscription.placedLines where line.pitch != Inscription.letterPitch {
             let column = Inscription.columns.first { $0.name == line.column }!
             narrowed.append("\(line.column).\(line.number)")
             #expect(abs(line.start + Double(Inscription.letters(of: line).count) * line.pitch - Inscription.end(of: column)) < 1e-9)
-            #expect(line.pitch < Inscription.letterPitch && line.pitch > 2.8)
+            #expect(line.pitch < Inscription.letterPitch && line.pitch > 2.65, "\(line.column).\(line.number) at \(line.pitch)")
         }
-        #expect(narrowed == ["i.1", "i.3", "ii.9", "iii.3", "iii.6"])
+        #expect(narrowed == ["i.3", "ii.3", "ii.5", "ii.6", "ii.9", "ii.10", "ii.11", "iii.3", "iii.4", "iii.5", "iii.6", "iv.1"])
     }
 
     // MARK: The zodiac's index letters
