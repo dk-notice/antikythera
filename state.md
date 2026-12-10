@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (docs tidy done: feature rules moved to their pages; step 27f done)
+Updated: 2026-12-10 (outside review triaged; step 27f done)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -23,7 +23,7 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 5 (v0.5), "Inscriptions" (steps 25a–27i; batch 5b, steps 28a–e, ends with v1.0), re-read with the owner (2026-12-09). Step 25a done: the Metonic months, years and
+- Batch 5 (v0.5), "Inscriptions" (steps 25a–27i; batch 5b, steps 28a–f, ends with v1.0), re-read with the owner (2026-12-09). Step 25a done: the Metonic months, years and
   skipped days, the Games and Exeligmos dials' words
   ([back-dials-3d.md](docs/features/back-dials-3d.md)). Step 25b done: the Back Plate Inscription
   ([back-plate-inscription.md](docs/features/back-plate-inscription.md)); 25 was split into 25b
@@ -56,7 +56,9 @@ Keeping it short without losing anything:
 - Next: 27g (every inscription re-set as a whole, owner's idea 2026-12-10), 27h (Greek or
   English), 27i (batch-end checks, v0.5). Then
   batch 5b (owner, 2026-12-10): the views reworked, credit on exports, Carman & Di Cocco's gears,
-  the case in the exploded view, v1.0.
+  the case in the exploded view, q1 at its measured size (owner, 2026-12-10), v1.0. An outside
+  review (2026-12-10) was checked item by item and filed: `docs/bugs.md`, `docs/tweaks.md`, and
+  lines under 27i, 28e, 28f, W3 and W4.
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
   for the owner) and a test of turning parts against the walls; both planned for step 28d.
 

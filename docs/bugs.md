@@ -43,3 +43,17 @@ bugs: they are under "Known limits" on the feature's page in
   front's parts are checked against the rails' height only. A longer pointer or a ring moved out
   would reach a wall unnoticed. Fix: check every drawn turning part's box, over the dates and
   option sets `CoverClearanceTests` uses, against the box's inside, the ledge and the battens.
+- **The window redraws 120 times a second while nothing moves** (2026-12-10, an outside review,
+  checked in the code): `MechanismView.swift` sets `preferredFramesPerSecond = 120` and never
+  pauses, so `draw(in:)` rebuilds the scene and renders both passes (4× multisampled, then tone)
+  every frame even when the date is stopped and the camera still. Nothing looks wrong; it keeps
+  the GPU busy and costs a laptop's battery. Not measured. Fix: `enableSetNeedsDisplay = true`
+  and `isPaused = true` when idle; draw continuously only while running, cranking, orbiting or
+  while an exploded-view or cutaway ease is under way, and ask for one frame on any other
+  change to the viewer. Check that running, dragging and the eases stay smooth.
+- **A part label's row can change between runs on a tie** (2026-12-10, an outside review,
+  checked in the code): `PartLabelShape.swift:165` tries the rows either side of the middle from
+  a `Set`, whose order changes from process to process, so on an exact tie in distance (the
+  strict `<` at line 170) the label can sit in a different row from run to run. Not seen on
+  screen. Separate from the `PartLabels.build()` ordering entry above. Fix: try
+  `[middleRow - step, middleRow + step]` in that order.

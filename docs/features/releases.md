@@ -109,13 +109,13 @@ Once per Mac, it needs:
 
 ## Not checked
 
-- Opening the download on a Mac that never built it: planned for step 28e. The quarantine check
+- Opening the download on a Mac that never built it: planned for step 28f. The quarantine check
   above stands in for it.
 - How the icon looks in the Dock and Finder at every size.
 
 ## Known limits
 
-- Apple silicon only (the platform it is built and tested on); macOS 27 or later.
+- Apple silicon M3 or later only: the studio light needs a GPU that filters 32-bit float textures, which Apple lists for M3 and later only (`StudioEnvironment`), so the app stops at launch on M1 and M2. macOS 27 or later.
 - `CFBundleVersion` (the build number) is always 1; only the version changes between releases.
 - The icon's crop is measured on today's front view, not derived from the layout.
 - A downloaded copy still gets macOS's one-time "downloaded from the internet" question on first
