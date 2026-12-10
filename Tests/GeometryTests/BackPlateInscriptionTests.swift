@@ -18,18 +18,20 @@ import Testing
         return outline + bar.flatMap { [PlanePoint(x: $0.x, y: $0.y + half), PlanePoint(x: $0.x, y: $0.y - half)] }
     }
 
-    /// The letters read on the plate, line by line, as IAM2016 prints them (outside its square
-    /// brackets, dotted letters included), accents and spaces taken out [IAM2016 §4.4 vi].
+    /// The letters read on the plate, line by line, as IJ2019 prints them (outside its square
+    /// brackets, dotted letters included; where it corrects the engraver, the plate's letters),
+    /// accents and spaces taken out [IJ2019 pp.476–483]; the index rows (4, 9, 18, 29, 36) as
+    /// IAM2016 prints them [IAM2016 §4.4 vi]. Numbered as IAM2016 numbers the lines.
     @Test func eachLineShowsWhatSurvives() {
         let read: [Int: String] = [
-            1: "ΛΗΓΟ", 2: "ΙΚΡΑΙΤ", 3: "ΙΝΟΝ", 4: "Ω", 5: "ΑΠΟΒΟΠΕΡΙΙΣΤΑΝΤ", 6: "ΔΕΚΑΙΑΛΗΓΟΥΣΙΠΡ",
-            7: "ΛΙΒΑΜΣΑΙΤΔΕΧΡΩ", 8: "ΜΑΜΕΛΑΝ", 9: "ΑΝΒΦ", 10: "ΑΠΟΘΡΑΙΚΙΑΝΠΕ", 11: "ΙΣΤΑΝΤΑΙΔ",
-            12: "ΚΑΤΑΛΗΓΟ", 13: "ΠΡΟΣΑΠΗΛΙ", 14: "ΩΤΗΝΜ", 15: "ΛΗΝΤΟΔΕ", 16: "ΧΡΩΜΑ", 17: "ΠΥΡ",
-            18: "ΖΘΣΧ", 19: "ΑΠ", 20: "ΦΥ", 21: "ΡΙΙΣΤ", 22: "ΤΑΙΔΕ", 23: "ΝΟΤΟΝΚ", 24: "ΚΑΤΑΛΗΓΟΥ",
-            25: "ΣΙΝΠΡΟΣΑ", 26: "ΛΙΩΤΗΝΜΕ", 27: "ΣΑΙΤΟΔΕΧΡΩ", 28: "ΜΑΜΕΛΑΝ", 29: "ΛΞ2ΠΚΖΦ",
+            1: "ΗΓΟΥ", 2: "ΙΚΡΑΙΤ", 3: "ΑΙΝΟΝ", 4: "Ω", 5: "ΑΠΟΒΟΠΕΡΙΙΣΤΑΝΤΑ", 6: "ΔΕΚΑΙΑΛΗΓΟΥΣΙΠΡ",
+            7: "ΛΙΒΑΜΕΣΑΙΤΟΔΕΧΡΩ", 8: "ΜΑΜΕΛΑΝ", 9: "ΑΝΒΦ", 10: "ΑΠΟΘΡΑΙΚΙΑΣΠΕ", 11: "ΙΣΤΑΝΤΑΙΔΕΚ",
+            12: "ΚΑΤΑΛΗΓΟ", 13: "ΠΡΟΣΑΠΗΛ", 14: "ΩΤΗΝΜΕ", 15: "ΛΗΝΤΟΔΕ", 16: "ΧΡΩΜΑ", 17: "ΠΥΡΡΟΝ",
+            18: "ΖΘΣΧ", 19: "Α", 20: "ΦΥ", 21: "ΡΙΙΣΤ", 22: "ΤΑΙΔΕ", 23: "ΝΟΤΟΝΚΑ", 24: "ΚΑΤΑΛΗΓΟΥ",
+            25: "ΣΙΝΠΡΟΣΑΠ", 26: "ΛΙΩΤΗΝΜΕ", 27: "ΣΑΙΤΟΔΕΧΡΩ", 28: "ΜΑΜΕΛΑΝ", 29: "ΛΞ2ΠΚΖΦ",
             30: "ΑΠΟΝΟΤΟΥΠΕΡΙ", 31: "ΙΣΤΑΝΤΑΙΔΕΚΑΙ", 32: "ΚΑΤΑΛΗΓΟΥΣΙΝ", 33: "ΠΡΟΣΑΠΗΛΙΩΤΗΝ",
             34: "ΜΙΚΡΑΙΤΟΔΕΧΡΩΜΑ", 35: "ΜΕΛΑΝ", 36: "ΤΗΘΡΨ",
-        ]  // [IAM2016 §4.4 vi]
+        ]  // [IJ2019 pp.476–483]; index rows [IAM2016 §4.4 vi]
         #expect(Inscription.lines.count == 37)
         for number in 1...36 {
             #expect(Inscription.survivingText(ofLine: number) == read[number], "line \(number)")

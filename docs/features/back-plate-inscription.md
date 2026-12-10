@@ -11,9 +11,38 @@ lines 19 to 36 in the lower right corner, as on Fragments A and F. Only the lett
 plate are drawn, in Greek capitals without accents, each in its own place along its line: where
 letters are lost, the line has a gap as wide as the letters the editors restore there.
 
-For example, line 7 reads in the edition λίβα. v μ̣[έ]σαι. τ[ὸ] δὲ χρῶ̣- ("lips. Intermediate.
-The co-"), and the plate shows `ΛΙΒΑ Μ ΣΑΙΤ ΔΕΧΡΩ`: a blank letter where the engraver left one, and
-one-letter gaps for the lost ε and ο. Line 18 is a row of index letters, `ΖΘ̄Σ Χ`.
+For example, line 3 reads in IJ2019's edition [χρῶμα κελ]α̣ινόν· vacat ("[the color is
+da]rk"), and the plate shows `ΑΙΝΟΝ`, after an eight-letter gap for the restored χρωμακελ.
+Line 7, Λίβα· v μ̣έσαι· τὸ δὲ χρῶ-, shows `ΛΙΒΑ ΜΕΣΑΙΤΟΔΕΧΡΩ`, a blank letter where the
+engraver left one. Line 18 is a row of index letters, `ΖΘ̄Σ Χ`.
+
+**Which edition.** The ordinary lines follow Iversen & Jones's 2019 edition [IJ2019
+pp.476–483]; the five rows of index letters (lines 4, 9, 18, 29, 36) follow Anastasiou et al.
+2016 [IAM2016 §4.4 vi], because they name the dial's glyphs, which follow Freeth 2014's eclipse
+scheme, not IJ2019's. Lines are numbered as IAM2016 numbers them: IJ2019's numbers run one
+higher, and two higher after its new index row (its line 20, not drawn).
+
+| Line (IJ2019's) | Source | Drawn |
+|---|---|---|
+| 0 (1) | lost | nothing |
+| 1–3 (2–4) | IJ2019 | `ΗΓΟΥ`, `ΙΚΡΑΙΤ`, `ΑΙΝΟΝ` |
+| 4 (5) | IAM2016, index row | `Ω` |
+| 5–8 (6–9) | IJ2019 | `ΑΠΟΒΟ ΠΕΡΙΙΣΤΑΝΤΑ` … `ΜΑΜΕΛΑΝ` |
+| 9 (10) | IAM2016, index row | `Α Ν Β Φ` |
+| 10–17 (11–18) | IJ2019 | `ΑΠΟΘΡΑΙΚΙΑΣΠΕ` … `ΠΥΡΡΟΝ` |
+| 18 (19) | IAM2016, index row | `ΖΘ̄Σ Χ` |
+| 19–28 (21–30) | IJ2019 | `Α` … `ΜΑΜΕΛΑΝ` |
+| 29 (31) | IAM2016, index row | ` ΛΞ2Π̄ΚΖΦ` |
+| 30–35 (32–37) | IJ2019 | `ΑΠΟΝΟΤΟΥΠΕΡΙ` … `ΜΕΛΑΝ` |
+| 36 (38) | IAM2016, index row | `Τ Η̄ Θ Ρ̄ Ψ` |
+
+Where IJ2019 reads differently from IAM2016 in the ordinary lines: line 1 drops Λ (the plate is
+broken there) and reads Υ; line 3 reads Α, and restores κελ-, one letter shorter than IAM2016's
+gap; lines 5, 7, 11, 14, 17, 23 and 25 read letters IAM2016 restored (5's last Α, 7's Ε and Ο,
+11's ΕΚ, 14's Ε, 17's ΡΟΝ, 23's Α, 25's Π); line 10 reads Σ for Ν, from Fragment 25's mirror
+offset; lines 13 and 19 drop a letter (13's last Ι, 19's Π); line 32 ends in a blank letter.
+Where IJ2019 corrects the engraver (line 10's Θραικί⟨ου⟩ for the plate's ΘΡΑΙΚΙΑΣ, line 15's
+λ⟨αι⟩ for ΛΗΝ), the plate's letters are drawn.
 
 ## How to use it
 
@@ -30,12 +59,13 @@ dial.
 
 ## How it works
 
-**The text** is `BackPlateInscription.lines`, one string for each of the edition's lines 0 to 36,
+**The text** is `BackPlateInscription.lines`, one string for each line 0 to 36,
 one character per letter's place: a capital for a letter read on the plate (uncertain, dotted ones
 included), a small letter for a restored one, `·` for a lost letter not restored, a trace or an
 erased letter, `_` for a letter's width left blank (the edition's *v*), and a combining macron
 after a barred letter. Accents, word spaces, punctuation and line-end hyphens are left out; the
-plate has none. Line 0 is wholly lost and left empty; line 4 lost its first ten or so letters
+plate has none. Each line's comment gives IJ2019's reading and line number, or IAM2016's for an
+index row. Line 0 is wholly lost and left empty; line 4 lost its first ten or so letters
 [IJ2019 p.478]. The index rows' special symbol is typed `2`, as the dial's own glyph for cell 213
 ([eclipse-glyphs.md](eclipse-glyphs.md)), and both are drawn as a hooked alpha
 ([lettering.md](lettering.md)).
@@ -52,10 +82,10 @@ drawing of the inscription beside the Saros dial [IJ2019 Fig. 1]:
   then come out 8.19 mm apart (the edition's 8.2). Each line's height and start were read on
   the printed figure, in millimeters from g, and are `BackPlateInscription.drawn`. A line starts
   at its first drawn letter's edge plus 0.45 mm (chosen: half a place less half a drawn
-  letter). Lines 1–4 are counted back from their first letter that both
-  editions read, because IJ2019 restores their beginnings differently from IAM2016. Lines 18,
-  29 and 36 are counted back the same way, because the two editions read their index letters
-  differently.
+  letter). Lines 1–4, whose beginnings are lost, are counted back from a letter read on the
+  plate by its place in the typed line (line 3's Ι is at place 9 with IJ2019's κελ-, 10 with
+  IAM2016's gap, so step 27d moved its start one place). Lines 18, 29 and 36 are counted back the
+  same way, because the two editions read their index letters differently.
 - **Heights.** Each block keeps the edition's measured 3.0 mm between lines and is centered on
   the drawn lines (owner, 2026-12-09). The drawing's own spacing is 2.3 to 2.7 mm on Fragment A
   and 2.9 mm on F. So the upper block's ends stand up to 4.6 mm from their drawn heights (line 1
@@ -91,8 +121,9 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
 ## How it was checked
 
 - `BackPlateInscriptionTests`:
-  - `eachLineShowsWhatSurvives`: every line's drawn letters are those IAM2016 prints outside its
-    brackets, typed again separately in the test; bars only over Θ (18), Π (29), Η and Ρ (36).
+  - `eachLineShowsWhatSurvives`: every line's drawn letters are those IJ2019 prints outside its
+    brackets (the index rows: IAM2016), typed again separately in the test; bars only over Θ
+    (18), Π (29), Η and Ρ (36).
   - `eachLetterStandsInItsPlace`: each surviving letter drawn once, in order, spaced by its line's
     pitch times its places apart; lines 1 to 36 placed.
   - `indexRowsNameSolarGlyphsTheDialDraws`: every letter of the five index rows names a glyph with
@@ -142,9 +173,14 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
 
 ## Decisions
 
-- IAM2016's edition, not IJ2019's (owner, 2026-12-09): IJ2019 reads a barred Ω before the symbol
-  in its line 31, a glyph with only a lunar prediction in the Eclipse Year Model the dial draws.
-  IJ2019 is parked in `docs/ideas.md`. (Step 25b.)
+- The index rows IAM2016's, not IJ2019's (owner, 2026-12-09): IJ2019 reads a barred Ω before
+  the symbol in its line 31, a glyph with only a lunar prediction in the Eclipse Year Model the
+  dial draws; its new index row (its line 20) isn't added either. IJ2019's glyph scheme is parked
+  in `docs/ideas.md`. (Step 25b.)
+- The ordinary lines IJ2019's, the newer readings from the CT and PTMs (owner, 2026-12-09), read
+  from its edition and apparatus, pp. 476–483; where it corrects the engraver's wording, the
+  plate's letters are drawn. IJ2019's restoration of line 0 is not typed, as nothing of it
+  survives. (Step 27d.)
 - Only surviving letters drawn, each in its own place, gaps as wide as the restorations, so a
   later evidence view can add the restored letters in place. (Step 25b.)
 - Lines placed from Iversen's drawing [IJ2019 Fig. 1]: each line's start as drawn, held off the

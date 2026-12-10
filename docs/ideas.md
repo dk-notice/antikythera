@@ -71,7 +71,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   to match. Worth offering only with that revised scheme, as an alternative reconstruction:
   its index rows and new line with its 49-glyph scheme (cell 213 a barred Ω, 219 a hooked
   alpha, the "3" and "4" symbols gone [IJ2019 Table 5]). Its readings of the ordinary text lines
-  are planned for step 27d (owner, 2026-12-09).
+  are drawn since step 27d.
 - **Reading a cover on its own** (step 25c): the Back Cover Inscription faces the back plate, so
   from the front the gearing hides part of it, and from the back it can't be seen
   ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat drawing of a cover's
