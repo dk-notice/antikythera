@@ -144,10 +144,9 @@ reconstructed in `Connections`) and adds it only when the tint is on
   reconstructed parts: that is step 27f (`docs/plan.md`). Only the four long inscriptions show
   their restorations.
 - Restored text that doesn't fit: the Back Plate's line 0 stands 5.8 mm above IJ2019's drawn
-  place for it, and four Front Cover lines are narrowed to fit their restored endings
-  ([front-cover-inscription.md](front-cover-inscription.md)); step 27g re-sets the inscriptions
-  as a whole. The Callippic Scale is hidden with
-  the hypothetical parts.
+  place for it (step 27g re-sets the inscriptions as a whole), and four Front Cover lines are
+  narrowed to fit their restored endings ([front-cover-inscription.md](front-cover-inscription.md)).
+- The Callippic Scale is hidden with the hypothetical parts.
 - In the plain look, m3, n1, n3, the Strap, the Circular Plate and the Date tube are pale, though
   they are reconstructed, not hypothetical. The plain legend says "hypothetical or inferred".
 - With hypothetical parts hidden, k2 and e4 lose the fixings that hold them (step 8e's), and the

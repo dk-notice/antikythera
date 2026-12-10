@@ -157,7 +157,7 @@ Only what a step in any area must respect, one line each, with who decided and w
   (`eachLetterStandsInItsPlace`, the clearance tests over `\.isNamed`) and
   `EvidenceViewTests/restoredLettersOnlyWithTheTint`. A Front Cover line is narrowed to end at the
   margin by its last place, restored ones included, by no more than 10%
-  (`FrontCoverInscriptionTests/longLinesAreNarrowedToFit`), a stopgap until step 27g.
+  (`FrontCoverInscriptionTests/longLinesAreNarrowedToFit`; owner, 2026-12-10: kept).
 - The Back Cover Inscription's lines are placed from the Exeligmos dial's center (`i`) and the
   cover's left edge (`BackCoverInscription.placedLines`), read from the front; a change to the
   cover, its catches or axis i must keep `BackCoverInscriptionTests` passing, and the letters,

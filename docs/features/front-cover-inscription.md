@@ -166,10 +166,9 @@ behind the moulding's lip.
   further left on the cover, and Fragment 29's lines further right of them than drawn here, by up
   to about 10 mm (line 38).
 - Restored letters show only in the evidence view's tint ([evidence-view.md](evidence-view.md)).
-- At 2.2 mm a letter the restored endings of lines 7, 9, 13 and 29 run 3 to 8 mm past the 2021
-  model's 128.8 mm cover, so those lines are narrowed to 92–97% of the pitch. A stopgap: the
-  2021 cover may be narrower than the plate IAM2016's restorations assume, and re-setting the
-  inscriptions as a whole is step 27g (`docs/plan.md`).
+- At 2.2 mm a letter the restored endings of lines 7, 9, 13 and 29 would run 3 to 8 mm past the
+  2021 model's 128.8 mm cover, so those lines are narrowed to 92–97% of the pitch. The 2021 cover
+  may be narrower than the plate IAM2016's restorations assume.
 - Every letter has the same spacing, 2.2 mm (two lines a little less); the plate's ranges about
   10% either way from line to line [IAM2016 §6.2].
 - Letters are the Aegean font's capitals, all one height; of the engraver's own letter forms
@@ -199,3 +198,6 @@ behind the moulding's lip.
   rises to clear it (owner, 2026-12-10). (Steps 26b, 27c.)
 - IAM2016's edition; only surviving letters drawn, each in its own place, as the other plate
   inscriptions. (Step 26b.)
+- **The restored endings narrowed, kept** (owner, 2026-12-10): lines 7, 9, 13 and 29 narrowed by
+  3 to 8% to fit their restored endings, within the plate's own variation; the narrowing doesn't
+  show, so it isn't revisited. (Step 27e.)

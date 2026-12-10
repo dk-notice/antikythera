@@ -136,7 +136,7 @@ import Testing
     /// A line is narrowed only where at the average pitch its last place, read, a trace or restored,
     /// would pass the right margin, and then just enough to end at it, by no more than the 10% the
     /// spacing varies [IAM2016 §6.2]: these lines, by these shares (lines 7, 9, 13 and 29 for their
-    /// restored endings, step 27e, a stopgap until the inscriptions are re-set as a whole).
+    /// restored endings, step 27e; owner, 2026-12-10: kept).
     @Test func longLinesAreNarrowedToFit() {
         let right = Case.frontCoverSide / 2 - Inscription.margin
         var narrowed: [Int: Double] = [:]
