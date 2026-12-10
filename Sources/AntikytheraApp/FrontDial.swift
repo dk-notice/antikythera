@@ -142,12 +142,13 @@ struct FrontDial {
 
     /// Fixed on the plate: the plate round the dial, the zodiac band, the sink's floor, the zodiac's engraving.
     private let plate: [Part]
-    /// For each kind of ring, the sink's drilled floor, fixed on the plate.
-    private let sinkFloor: [ReconstructionOptions.CalendarRingKind: Part]
+    /// For each kind of ring, the sink's drilled floor, fixed on the plate: the pieces round the
+    /// holes that survive, then the rest (step 27f).
+    private let sinkFloor: [ReconstructionOptions.CalendarRingKind: [Part]]
     /// Turning with the calendar ring: the ring and, for each kind, its engraving; its peg (placed
     /// at `pegOnRing`).
     private let ring: Part
-    private let ringEngraving: [ReconstructionOptions.CalendarRingKind: Part]
+    private let ringEngraving: [ReconstructionOptions.CalendarRingKind: [Part]]
     private let peg: Part
     /// The display's discs, the Date's and the Sun's, each turning with its pointer; the planets',
     /// each turning with its stone; the eclipse-limit triangles on the Sun's ring.
@@ -194,19 +195,33 @@ struct FrontDial {
                  z: FrontLayout.plateMiddle, material: .bronze, name: "Dial Plate"),
             Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontLayout.dialPlateHole, outer: FrontLayout.calendarInner, thickness: t)),
                  z: FrontLayout.plateMiddle, material: .bronze, name: "Dial Plate"),
-            Part(mesh: try renderer.upload(FrontScalesShape.zodiac(width: engraving, depth: depth)),
+            // The zodiac's engraving in two parts, what Fragment C keeps and the rest, so the
+            // evidence view tells them apart; together they are the whole (step 27f).
+            Part(mesh: try renderer.upload(FrontScalesShape.zodiac(width: engraving, depth: depth, drawing: .surviving)),
                  z: Self.engravingMiddle, material: .engraving, name: "Zodiac Scale"),
+            Part(mesh: try renderer.upload(FrontScalesShape.zodiac(width: engraving, depth: depth, drawing: .lost)),
+                 z: Self.engravingMiddle, material: .engraving, name: "Zodiac Scale, reconstructed"),
         ]
-        var floors: [ReconstructionOptions.CalendarRingKind: Part] = [:]
-        var engravings: [ReconstructionOptions.CalendarRingKind: Part] = [:]
+        var floors: [ReconstructionOptions.CalendarRingKind: [Part]] = [:]
+        var engravings: [ReconstructionOptions.CalendarRingKind: [Part]] = [:]
         for kind in [ReconstructionOptions.CalendarRingKind.egyptian365, .lunar354] {
-            floors[kind] = Part(mesh: try renderer.upload(RingShape.drilled(inner: FrontLayout.calendarInner, outer: FrontLayout.dialRadius,
-                                                                            thickness: t - sink, holeCircle: FrontLayout.holeCircleRadius,
-                                                                            holeDegrees: FrontDialLayout.holeDegrees(kind),
-                                                                            holeDiameter: FrontDialLayout.holeDiameter)),
-                                z: Self.plateBack + (t - sink) / 2, material: .bronze, name: "Dial Plate")
-            engravings[kind] = Part(mesh: try renderer.upload(FrontScalesShape.calendar(kind, width: engraving, depth: depth)),
-                                    z: Self.engravingMiddle, material: .engraving, name: "Egyptian Calendar Scale")
+            let degrees = FrontDialLayout.holeDegrees(kind)
+            let kept = MarkingEvidence.survivingHoles(kind)
+            func floor(_ holes: Set<Int>, _ name: String) throws -> Part {
+                Part(mesh: try renderer.upload(RingShape.drilled(inner: FrontLayout.calendarInner, outer: FrontLayout.dialRadius,
+                                                                 thickness: t - sink, holeCircle: FrontLayout.holeCircleRadius,
+                                                                 holeDegrees: degrees, holeDiameter: FrontDialLayout.holeDiameter,
+                                                                 only: holes)),
+                     z: Self.plateBack + (t - sink) / 2, material: .bronze, name: name)
+            }
+            floors[kind] = [try floor(kept, "Dial Plate"),
+                            try floor(Set(degrees.indices).subtracting(kept), "Dial Plate holes, reconstructed")]
+            func scale(_ letters: LetteringShape.Letters, _ name: String) throws -> Part {
+                Part(mesh: try renderer.upload(FrontScalesShape.calendar(kind, width: engraving, depth: depth, drawing: letters)),
+                     z: Self.engravingMiddle, material: .engraving, name: name)
+            }
+            engravings[kind] = [try scale(.surviving, "Egyptian Calendar Scale"),
+                                try scale(.lost, "Egyptian Calendar Scale, reconstructed")]
         }
         sinkFloor = floors
         ringEngraving = engravings
@@ -317,8 +332,8 @@ struct FrontDial {
     func plateItems(at moment: Moment, options: ReconstructionOptions) -> [ScenePart] {
         let dials = FrontDials(at: moment, options: options)
         let kind = options.calendarRing
-        var items = (plate + [sinkFloor[kind]!]).map { draw($0, Self.turned(dials: 0, z: $0.z)) }
-        items += [ring, ringEngraving[kind]!].map { draw($0, Self.turned(dials: dials.calendarRing, z: $0.z)) }
+        var items = (plate + sinkFloor[kind]!).map { draw($0, Self.turned(dials: 0, z: $0.z)) }
+        items += ([ring] + ringEngraving[kind]!).map { draw($0, Self.turned(dials: dials.calendarRing, z: $0.z)) }
         let pegAt = FrontDialLayout.pegOnRing
         items.append(draw(peg, Self.turned(dials: dials.calendarRing, z: peg.z, out: pegAt.y)))
         return items

@@ -5,17 +5,24 @@ import Mechanism
 /// `LetteringShape`): the zodiac's lines, sign names and index letters on the Dial Plate, and the calendar ring's
 /// lines and month names in the ring's own frame, turned with it by the scene.
 public enum FrontScalesShape {
-    public static func zodiac(width: Double, depth: Double) -> Mesh {
-        var mesh = EngravingShape.mesh(lines: FrontDialLayout.zodiacLines(), width: width, depth: depth)
-        mesh.append(LetteringShape.mesh(FrontDialLayout.signLettering(), depth: depth))
-        // The Parapegma's index letters between the strokes (step 26a).
-        mesh.append(LetteringShape.mesh(ParapegmaInscription.indexLettering(strokeWidth: width), depth: depth))
+    /// All of the zodiac's engraving, or only what survives on Fragment C or what doesn't
+    /// (`MarkingEvidence`, step 27f).
+    public static func zodiac(width: Double, depth: Double, drawing letters: LetteringShape.Letters = .all) -> Mesh {
+        var mesh = EngravingShape.mesh(lines: FrontDialLayout.zodiacLines(surviving: letters.survivingLines), width: width, depth: depth)
+        mesh.append(LetteringShape.mesh(FrontDialLayout.signLettering(), depth: depth, drawing: letters))
+        // The Parapegma's index letters between the strokes (step 26a): only the surviving ones
+        // are drawn [IAM2016 §3.4].
+        if letters != .lost {
+            mesh.append(LetteringShape.mesh(ParapegmaInscription.indexLettering(strokeWidth: width), depth: depth))
+        }
         return mesh
     }
 
-    public static func calendar(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365, width: Double, depth: Double) -> Mesh {
-        var mesh = EngravingShape.mesh(lines: FrontDialLayout.calendarLines(kind), width: width, depth: depth)
-        mesh.append(LetteringShape.mesh(FrontDialLayout.monthLettering(kind), depth: depth))
+    /// The same for the calendar ring.
+    public static func calendar(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365, width: Double, depth: Double,
+                                drawing letters: LetteringShape.Letters = .all) -> Mesh {
+        var mesh = EngravingShape.mesh(lines: FrontDialLayout.calendarLines(kind, surviving: letters.survivingLines), width: width, depth: depth)
+        mesh.append(LetteringShape.mesh(FrontDialLayout.monthLettering(kind), depth: depth, drawing: letters))
         return mesh
     }
 
@@ -43,5 +50,16 @@ public enum FrontScalesShape {
             mesh.append(Extrusion.mesh(of: Outline(outer: triangle.map { SIMD2($0.x, $0.y) }), thickness: depth))
         }
         return mesh
+    }
+}
+
+extension LetteringShape.Letters {
+    /// The same choice for engraved lines: nil for all.
+    var survivingLines: Bool? {
+        switch self {
+        case .all: nil
+        case .surviving: true
+        case .lost: false
+        }
     }
 }

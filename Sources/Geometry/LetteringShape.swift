@@ -42,24 +42,48 @@ public enum LetteringShape {
     /// Curves are cut into straight pieces at most this long.
     static let maxCurveStep = 0.05  // millimeters; chosen (step 5c)
 
-    public static func mesh(_ lines: [Lettering], depth: Double) -> Mesh {
+    /// Which of a line's letters to draw (`Lettering.lost`): all, the surviving ones or the lost
+    /// ones, each in its place in the whole line, so the two halves drawn together are the whole
+    /// (step 27f).
+    public enum Letters: Sendable {
+        case all, surviving, lost
+
+        func draws(_ place: Int, of line: Lettering) -> Bool {
+            switch self {
+            case .all: true
+            case .surviving: !line.lost.contains(place)
+            case .lost: line.lost.contains(place)
+            }
+        }
+    }
+
+    public static func mesh(_ lines: [Lettering], depth: Double, drawing letters: Letters = .all) -> Mesh {
         var mesh = Mesh()
         for line in lines {
-            for outline in outlines(of: line) {
+            for outline in outlines(of: line, drawing: letters) {
                 mesh.append(Extrusion.mesh(of: outline, thickness: depth))
             }
-            if line.barred, let bar = bar(over: line) {
+            // A bar goes with the line's first letter (the dials' barred lines are single index letters).
+            if line.barred, letters.draws(0, of: line), let bar = bar(over: line) {
                 mesh.append(EngravingShape.mesh(lines: [bar], width: line.height * barWidth, depth: depth))
             }
         }
         return mesh
     }
 
-    /// The line's letters as filled outlines on the plate, in `font` (a PostScript name).
-    public static func outlines(of line: Lettering, font: String = fontName) -> [Outline] {
-        let loops = fitted(letterLoops(line.text, height: line.height, font: font), to: line.maxWidth)
-            .map { $0.map { place($0, on: line) } }
-        return outlines(from: loops)
+    /// The line's letters as filled outlines on the plate, in `font` (a PostScript name): all of
+    /// them, or only the surviving or lost ones, laid out and squeezed as the whole line.
+    public static func outlines(of line: Lettering, font: String = fontName, drawing letters: Letters = .all) -> [Outline] {
+        let glyphs = letterGlyphs(line.text, height: line.height, font: font)
+        let all = fitted(glyphs.map(\.loops).flatMap { $0 }, to: line.maxWidth)
+        // Pick the chosen letters' loops out of the fitted whole, glyph by glyph.
+        var next = all.makeIterator()
+        var loops: [[SIMD2<Double>]] = []
+        for glyph in glyphs {
+            let fittedLoops = glyph.loops.map { _ in next.next()! }
+            if letters.draws(glyph.place, of: line) { loops += fittedLoops }
+        }
+        return outlines(from: loops.map { $0.map { place($0, on: line) } })
     }
 
     /// Loops squeezed along the line about its middle so their ink is at most `maxWidth` wide;
@@ -84,15 +108,23 @@ public enum LetteringShape {
     /// The letters' outlines in the text's own frame, millimeters: x along the line, y up, the
     /// origin halfway along and halfway up the capitals. Each loop is a closed run of points.
     static func letterLoops(_ text: String, height: Double, font fontName: String = fontName) -> [[SIMD2<Double>]] {
+        letterGlyphs(text, height: height, font: fontName).flatMap(\.loops)
+    }
+
+    /// The same loops glyph by glyph, each with its letter's place in the text (0-based, in
+    /// characters), in the order laid out.
+    static func letterGlyphs(_ text: String, height: Double, font fontName: String = fontName) -> [(place: Int, loops: [[SIMD2<Double>]])] {
         let unit = Self.font(fontName, size: 1)
         let font = Self.font(fontName, size: height / CTFontGetCapHeight(unit))
         // A drawn letter is laid out as its stand-in, then drawn in the stand-in's place, found by
         // its UTF-16 offset, which is what Core Text's string indices count (a drawn letter and its
         // stand-in are one unit each, so the offsets agree).
         var drawn: [Int: DrawnLetter] = [:]
+        var letterAt: [Int: Int] = [:]  // UTF-16 offset → the letter's place in characters
         var place = 0
-        for character in text {
+        for (k, character) in text.enumerated() {
             if fontName == Self.fontName, let letter = DrawnLetter(character) { drawn[place] = letter }
+            letterAt[place] = k
             place += character.utf16.count
         }
         let laidOut = drawn.isEmpty ? text : String(text.map { DrawnLetter($0)?.standIn ?? $0 })
@@ -100,7 +132,7 @@ public enum LetteringShape {
         let ctLine = CTLineCreateWithAttributedString(attributed)
         let width = CTLineGetTypographicBounds(ctLine, nil, nil, nil)
         let offset = SIMD2(-width / 2, -CTFontGetCapHeight(font) / 2)
-        var loops: [[SIMD2<Double>]] = []
+        var glyphsOut: [(place: Int, loops: [[SIMD2<Double>]])] = []
         for run in CTLineGetGlyphRuns(ctLine) as! [CTRun] {
             let count = CTRunGetGlyphCount(run)
             var glyphs = [CGGlyph](repeating: 0, count: count)
@@ -113,8 +145,9 @@ public enum LetteringShape {
             let isFallback = CTFontCopyPostScriptName(runFont) != CTFontCopyPostScriptName(font)
             for ((glyph, position), index) in zip(zip(glyphs, positions), indices) {
                 let shift = SIMD2(Double(position.x), Double(position.y)) + offset
+                let letterPlace = letterAt[index] ?? 0
                 if let letter = drawn[index] {
-                    loops += letter.loops(in: runFont, replacing: glyph).map { $0.map { $0 + shift } }
+                    glyphsOut.append((letterPlace, letter.loops(in: runFont, replacing: glyph).map { $0.map { $0 + shift } }))
                     continue
                 }
                 guard let path = CTFontCreatePathForGlyph(runFont, glyph, nil) else { continue }
@@ -128,10 +161,10 @@ public enum LetteringShape {
                 if isFallback, top > cap * 1.02 {  // chosen: a fallback letter 2% over the capitals is scaled (step 25a)
                     glyphLoops = glyphLoops.map { $0.map { $0 * (cap / top) } }
                 }
-                loops += glyphLoops.map { $0.map { $0 + shift } }
+                glyphsOut.append((letterPlace, glyphLoops.map { $0.map { $0 + shift } }))
             }
         }
-        return loops
+        return glyphsOut
     }
 
     /// A path's closed loops as runs of points, its curves cut into short straight pieces.

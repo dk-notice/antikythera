@@ -103,6 +103,27 @@ import Renderer
         for name in restored { #expect(Connections.evidence(of: name) == .reconstructed, "\(name)") }
     }
 
+    /// The dials' markings are drawn in two parts, what survives and what is lost (step 27f): each
+    /// lost part reconstructed, in the plain look the same as its surviving half (so the plain look
+    /// is unchanged), with the tint blue beside the surviving half's own color.
+    @Test func lostMarkingsShowBlueWithTheTint() throws {
+        let halves = [("eclipse glyphs", Material.engraving), ("back dial inscriptions", .engraving),
+                      ("Zodiac Scale", .engraving), ("Egyptian Calendar Scale", .engraving)]
+        let parts = try Self.parts()
+        let tinted = EvidenceView(tint: true).items(parts)
+        func drawn(_ name: String) -> [(ScenePart, DrawItem)] { zip(parts, tinted).filter { $0.0.name == name } }
+        for (name, plain) in halves {
+            let lost = name + ", reconstructed"
+            #expect(Connections.evidence(of: name) == .survives && Connections.evidence(of: lost) == .reconstructed)
+            #expect(!drawn(name).isEmpty && !drawn(lost).isEmpty, "\(name)")
+            for (part, item) in drawn(name) { #expect(part.item.material == plain && item.material == .engraving, "\(name)") }
+            for (part, item) in drawn(lost) { #expect(part.item.material == plain && item.material == .darkBlueSteel, "\(lost)") }
+        }
+        // The floor under the ring: round the 81 holes that survive bronze, the rest blue.
+        #expect(drawn("Dial Plate holes, reconstructed").allSatisfy { $0.0.item.material == .bronze && $0.1.material == .blueSteel })
+        #expect(!drawn("Dial Plate holes, reconstructed").isEmpty)
+    }
+
     /// `--render` draws with the evidence view asked for: tinted and evidence-only frames differ
     /// from the plain one.
     @Test func renderDrawsWithTheEvidenceViewAskedFor() throws {

@@ -158,14 +158,16 @@ final class MechanismScene {
         frontGears = try FrontGearTrains(renderer: renderer)
         circularPlate = try CircularPlate(renderer: renderer)
         crank = try CrankParts(renderer: renderer)
-        // The eclipse glyphs, engraved in their Saros cells like the scales (`BackDialLayout.glyphMark`).
-        let glyphMarks = Part(mesh: try renderer.upload(LetteringShape.mesh(EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark),
-                                                                            depth: BackDialPointers.engravingDepth)),
-                              offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
+        // The dials' letters, the surviving or the lost ones (`MarkingEvidence`, step 27f), engraved
+        // like the scales: the two parts together are the whole.
+        func dialLettering(_ lines: [Lettering], _ letters: LetteringShape.Letters) throws -> Part {
+            Part(mesh: try renderer.upload(LetteringShape.mesh(lines, depth: BackDialPointers.engravingDepth, drawing: letters)),
+                 offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
+        }
+        // The eclipse glyphs in their Saros cells (`BackDialLayout.glyphMark`).
+        let glyphs = EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark)
         // The other back inscriptions (step 25a): months, years, skipped days, the small dials' words.
-        let dialInscriptions = Part(mesh: try renderer.upload(LetteringShape.mesh(BackDialLayout.dialInscriptions(),
-                                                                                  depth: BackDialPointers.engravingDepth)),
-                                    offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
+        let inscriptions = BackDialLayout.dialInscriptions()
         // The Back Plate Inscription beside the Saros dial (step 25b).
         let plateInscription = try lettering(BackPlateInscription.lettering(), z: BackDialPointers.engravingMiddle)
         // The Back Cover Inscription on the cover's inside face, read from the front (step 25c),
@@ -224,8 +226,10 @@ final class MechanismScene {
                   .back: [(backPlate, .bronze, "Back Plate"),
                           (try scales(hypothetical: false), .engraving, "back dial scales"),
                           (try scales(hypothetical: true), .paleBronze, "Callippic Scale"),
-                          (glyphMarks, .engraving, "eclipse glyphs"),
-                          (dialInscriptions, .engraving, "back dial inscriptions"),
+                          (try dialLettering(glyphs, .surviving), .engraving, "eclipse glyphs"),
+                          (try dialLettering(glyphs, .lost), .engraving, "eclipse glyphs, reconstructed"),
+                          (try dialLettering(inscriptions, .surviving), .engraving, "back dial inscriptions"),
+                          (try dialLettering(inscriptions, .lost), .engraving, "back dial inscriptions, reconstructed"),
                           (plateInscription, .engraving, "Back Plate Inscription")],
                   .front: parapegmaPlates + [parapegmaInscription] + rivets + catches,
                   // The covers (step 23b), each built in place.

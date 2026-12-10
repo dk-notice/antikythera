@@ -24,16 +24,21 @@ public enum FrontDialLayout {
     static let boundary = FrontLayout.calendarInner
 
     /// The zodiac's lines on the plate: a divider across the scale at the start of each sign, a
-    /// stroke at every other degree, and the groove. Each line is a run of points.
-    public static func zodiacLines() -> [[PlanePoint]] {
+    /// stroke at every other degree, and the groove. Each line is a run of points. `surviving`
+    /// picks the lines on Fragment C (`MarkingEvidence.zodiacDegrees`, the groove along them) or
+    /// the rest; nil, all of them (step 27f).
+    public static func zodiacLines(surviving: Bool? = nil) -> [[PlanePoint]] {
         let zodiac = FrontLayout.ring("zodiac")
         let center = PlanePoint.origin
-        var lines = (0..<360).map { degree -> [PlanePoint] in
+        let kept = MarkingEvidence.zodiacDegrees
+        var lines = (0..<360).filter { surviving == nil || kept.contains($0) == surviving }.map { degree -> [PlanePoint] in
             let direction = FrontLayout.direction(ofLongitude: Fraction(degree)).doubleValue
             let inner = degree.isMultiple(of: 30) ? zodiac.innerRadius : boundary - strokeLength
             return [center.moved(inner, clockwiseFromTwelve: direction), center.moved(boundary, clockwiseFromTwelve: direction)]
         }
-        lines.append(circle(radius: boundary - strokeLength))
+        let from = FrontLayout.direction(ofLongitude: Fraction(kept.lowerBound)).doubleValue
+        let to = FrontLayout.direction(ofLongitude: Fraction(kept.upperBound)).doubleValue
+        lines.append(groove(radius: boundary - strokeLength, surviving: surviving, from: from, to: to))
         return lines
     }
 
@@ -41,17 +46,29 @@ public enum FrontDialLayout {
     /// across the scale at the start of each month (and of the five added days on the 365 ring), a
     /// stroke at every other day, 365 [IAM2016 §3 (2)] or 354 [BTDR2020] to the turn, and the
     /// groove. The scene turns them with the ring (`FrontDials.calendarRing`).
-    public static func calendarLines(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365) -> [[PlanePoint]] {
+    /// `surviving` picks the lines on Fragment C (`survivingDayMarks`, the groove along them) or the
+    /// rest; nil, all of them (step 27f).
+    public static func calendarLines(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365,
+                                     surviving: Bool? = nil) -> [[PlanePoint]] {
         let center = PlanePoint.origin
         let outer = FrontLayout.dialRadius - ringClearance
         let starts = Set(monthStarts(kind))
-        var lines = (0..<dayCount(kind)).map { day -> [PlanePoint] in
+        let kept = survivingDayMarks(kind)
+        var lines = (0..<dayCount(kind)).filter { surviving == nil || kept.contains($0) == surviving }.map { day -> [PlanePoint] in
             let direction = dayMarkDegrees(Double(day), kind)
             let reach = starts.contains(day) ? outer : boundary + strokeLength
             return [center.moved(boundary + ringClearance, clockwiseFromTwelve: direction), center.moved(reach, clockwiseFromTwelve: direction)]
         }
-        lines.append(circle(radius: boundary + strokeLength))
+        lines.append(groove(radius: boundary + strokeLength, surviving: surviving,
+                            from: dayMarkDegrees(Double(kept.lowerBound), kind), to: dayMarkDegrees(Double(kept.upperBound), kind)))
         return lines
+    }
+
+    /// The ring's day marks on Fragment C, from Thoth's start: `MarkingEvidence.calendarMarks`
+    /// counted from Pachon's first mark. On the 354 ring the same run of marks from Pachon's start.
+    public static func survivingDayMarks(_ kind: ReconstructionOptions.CalendarRingKind = .egyptian365) -> ClosedRange<Int> {
+        let pachon = monthStarts(kind)[8]
+        return (pachon + MarkingEvidence.calendarMarks.lowerBound)...(pachon + MarkingEvidence.calendarMarks.upperBound)
     }
 
     /// Day marks on the ring, and holes under it: 365 [IAM2016 §3 (2)] or 354 [BTDR2020].
@@ -100,6 +117,7 @@ public enum FrontDialLayout {
             Lettering(text: name, around: PlanePoint.origin, radius: radius,
                       clockwiseFromTwelve: FrontLayout.direction(ofLongitude: Fraction(30 * k + 15)).doubleValue,
                       height: letterHeight)
+                .losing(MarkingEvidence.lostPlaces(in: [name], reading: MarkingEvidence.signReadings[k])[0])  // step 27f
         }
     }
 
@@ -111,12 +129,24 @@ public enum FrontDialLayout {
         return monthNames.enumerated().map { k, name in
             Lettering(text: name, around: PlanePoint.origin, radius: radius,
                       clockwiseFromTwelve: dayMarkDegrees(Double(starts[k] + starts[k + 1]) / 2, kind), height: letterHeight)
+                .losingAll(!MarkingEvidence.monthsRead.contains(k))  // step 27f
         }
     }
 
     static func circle(radius: Double) -> [PlanePoint] {
         let steps = 360
         return (0...steps).map { PlanePoint.origin.moved(radius, clockwiseFromTwelve: Double($0) * 360 / Double(steps)) }
+    }
+
+    /// The groove's circle (`circle`), whole (`surviving` nil) or the part of it on the fragment,
+    /// clockwise from `from` to `to` degrees, or the rest. Each part runs between the circle's
+    /// whole-degree points nearest its ends, so the two parts together are the whole circle.
+    static func groove(radius: Double, surviving: Bool?, from: Double, to: Double) -> [PlanePoint] {
+        guard let surviving else { return circle(radius: radius) }
+        let start = Int(from.rounded()), end = Int(to.rounded())
+        let span = ((surviving ? end - start : start - end) % 360 + 360) % 360
+        let first = surviving ? start : end
+        return (0...span).map { PlanePoint.origin.moved(radius, clockwiseFromTwelve: Double(first + $0)) }
     }
 
     // MARK: The calendar ring in its sink, the holes and the peg

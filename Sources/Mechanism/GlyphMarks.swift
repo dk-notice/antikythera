@@ -42,6 +42,23 @@ public struct Lettering: Sendable, Equatable {
     /// capitals' height; nil for `LetteringShape`'s usual height. Lower where lines are close, so
     /// the bar keeps between them (the Front Cover Inscription's, step 26b).
     public let barHeight: Double?
+    /// The places (0-based, in characters) of the letters lost on the fragments, drawn from an
+    /// edition's restoration or the model; the evidence view draws them apart from the rest
+    /// (`MarkingEvidence`, step 27f). Empty: every letter survives, or the line is classed whole
+    /// with its part.
+    public var lost: Set<Int> = []
+
+    /// The same line with the letters at `places` lost.
+    public func losing(_ places: Set<Int>) -> Lettering {
+        var line = self
+        line.lost = places
+        return line
+    }
+
+    /// The same line with every letter lost, or none.
+    public func losingAll(_ isLost: Bool) -> Lettering {
+        losing(isLost ? Set(0..<text.count) : [])
+    }
 
     /// A straight line, read from the back unless `readFromBack` is false.
     public init(text: String, barred: Bool, center: PlanePoint, upDegrees: Double, height: Double,
@@ -116,6 +133,11 @@ extension BackDialLayout {
         let letter = index.count == 2 ? String(index.prefix(1)) : index
         let lines = [glyph.isLunar ? ("Σ", false) : nil, glyph.isSolar ? ("Η", false) : nil,
                      (letter, index.hasSuffix("2") && index.count == 2)].compactMap { $0 }
-        return cellLettering(lines, in: saros, cell: glyph.cell, height: glyphLetterHeight, spacing: glyphLineSpacing)
+        // A line the edition doesn't read in this cell is lost [IAM2016 §4.4 iv] (step 27f).
+        let reading = MarkingEvidence.glyphReadings[glyph.cell]
+        let read = [glyph.isLunar ? reading?.lunar == true : nil, glyph.isSolar ? reading?.solar == true : nil,
+                    reading?.index == glyph.index].compactMap { $0 }
+        return zip(cellLettering(lines, in: saros, cell: glyph.cell, height: glyphLetterHeight, spacing: glyphLineSpacing), read)
+            .map { line, isRead in line.losingAll(!isRead) }
     }
 }
