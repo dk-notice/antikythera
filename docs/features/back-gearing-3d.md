@@ -8,7 +8,8 @@ e3 with the pin on k1 running in k2's slot, and e6, e1 and b3 turn unevenly, b3 
 Moon's longitude to the front. Meshing gears' teeth sit in each
 other's gaps at every date. Each axis has a shaft. The back plate and the front plates can be
 shown or hidden, so the gearing behind them can be seen. Hypothetical gears (no physical
-evidence) are drawn in a paler bronze, and the window's corner label says so.
+evidence) and the three lost gears the surviving trains force (m3, n1, n3, class reconstructed in
+`Evidence.swift`) are drawn in a paler bronze (`EvidenceView.swift`), and the window's corner label says so.
 
 ![The mechanism from the back, 92 days after the epoch](back-gearing-3d.png)
 
@@ -29,7 +30,7 @@ scripts/control.sh plates none                                                  
 ```
 
 In the window: View → Plates, a checkbox for each plate: front, back, the Circular Plate, the
-Main Plate ([frame.md](frame.md)), the front's ring display, the case and the Front and Back Covers
+Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth's dome and the Front and Back Covers
 ([case.md](case.md)). All but the two covers are shown unless the list says otherwise.
 
 ## How it works
@@ -131,7 +132,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case and the Fr
   touch front to back, and all lie behind b1 and in front of the back plate.
   `frontPlatesStandInFrontOfThePillars`.
 - `ControlChannelTests/platesCommandShowsAndHidesThePlates`: all four plates, the ring display
-  and the case shown at first, `plates none` changes the frame, `plates front,back,circular,display,main,case`
+  and the case shown at first, `plates none` changes the frame, `plates front,back,circular,display,main,case,dome`
   brings back the same frame,
   `plates side` is refused. `LaunchOptionsTests/allPlatesAreShownUnlessListed`, and refusals in
   `refusesWhatItCantDo`.
@@ -182,8 +183,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case and the Fr
 
 - Each gear, not each arbor, gets its own starting angle, so the pointers' starts stay as step 2
   set them (owner, 2026-12-06).
-- Plates hidden by default until they carry dials (owner, 2026-12-06); the back plate shown from
-  step 5b, the front plate from step 6b ([front-dial.md](front-dial.md)).
+- Every plate is shown by default except the two covers (`Plate.shownByDefault`).
 - Layers spaced 0.4 mm, each as thick as its thickest gear; the plates 2.0 mm (step 4a).
 - n1's tips cut back to clear m2's shallow roots rather than moving n or m, whose places are
   measured (step 4a).

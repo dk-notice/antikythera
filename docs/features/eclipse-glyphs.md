@@ -148,7 +148,7 @@ committed; the tests never use the network.
   becomes more accurate than the original (step 5a).
 - A glyph's moment is the dial's own: the pointer 17 or 36 units of 38 through the cell, not the
   sky's true syzygy (step 5a).
-- The plan's "51 surviving glyphs" corrected: 51 are generated; the 22 surviving predictions (11 lunar,
+- 51 glyphs are generated, not "51 surviving": the 22 surviving predictions (11 lunar,
   11 solar) and 17 surviving index letters are among them (owner, 2026-12-06).
 - Glyphs come only from the Eclipse Year Model in `EclipseGlyphs`, and so do the dates they
   predict, re-anchored too: `EclipseGlyphs` applies `Reanchor.monthShift`, not the App

@@ -62,8 +62,8 @@ import Mechanism
 /// teeth and source on it (`GearLabels`, `PartLabels`, steps 20b, 20c); off by default.
 ///
 /// `--lettering greek|english` (the window, `--render` and `--video`) engraves the dials' words
-/// and the Back Plate Inscription in Greek capitals, as the plate has them (the default), or in
-/// English (`EnglishLettering`, steps 27h, 27i).
+/// and the four long inscriptions in Greek capitals, as the plates have them (the default), or in
+/// English (`EnglishLettering`, steps 27h, 27i, 27j).
 ///
 /// `--train <output>|all` (`--render`, `--video` and `--layout`) draws only that output's train (`Trains`):
 /// sun, date, moon, nodes, mercury, venus, mars, jupiter, saturn, metonic, saros, exeligmos, games
@@ -81,7 +81,8 @@ import Mechanism
 /// (`--video` only) opens or closes it over the movie.
 ///
 /// `--plates` lists the plates to draw from `front`, `back`, `circular`, `display` (the ring display), `main`, `case`,
-/// `front-cover` and `back-cover`, comma-separated, or `none` (the default: `Plate.shownByDefault`, all but the covers).
+/// `dome` (the Earth's dome), `front-cover` and `back-cover`, comma-separated, or `none`. The default is
+/// `Plate.shownByDefault`: every plate but the two covers.
 ///
 /// Dates are UT, Julian calendar before 15 October 1582: `-204-05-12`, `2026-12-06T18:30`.
 /// Without `--date`, now.
@@ -111,8 +112,8 @@ struct LaunchOptions: Equatable {
     var evidence = EvidenceView.off
     /// `--labels on`: each gear, plate and bracket drawn with its label (steps 20b, 20c); off by default.
     var labels = false
-    /// `--lettering english`: the dials' words and the Back Plate Inscription in English (steps 27h,
-    /// 27i); Greek by default.
+    /// `--lettering english`: the dials' words and all four long inscriptions in English (steps 27h,
+    /// 27i, 27j); Greek by default.
     var lettering = LetteringLanguage.greek
     /// `--train <output>`: only that train drawn; nil, every part.
     var train: Trains.Output?
@@ -147,8 +148,8 @@ struct LaunchOptions: Equatable {
     var savedSettings = true
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display,main,case,front-cover,back-cover|none] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display,main,case,front-cover,back-cover|none] [--train <output>|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <width>x<height>]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [--train <output>|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <width>x<height>]
                Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --glyphs [--date <date>]

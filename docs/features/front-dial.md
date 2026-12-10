@@ -5,7 +5,7 @@
 Draws the front dial as the 2021 model has it, moving with the date:
 
 - **The Dial Plate:** a round cutout for the ring display, with the zodiac engraved around it
-  (360 degree marks, a divider at each sign, the twelve sign names in Greek capitals).
+  (360 degree marks, a divider at each sign, the twelve sign names, in Greek capitals or English, [english-lettering.md](english-lettering.md)).
 - **The calendar ring:** lies in a sink round the zodiac, engraved with the Egyptian year (365
   day marks, the twelve months' names, five added days). A peg under it sits in one of 365 holes
   drilled through the sink's floor. The ring steps back one hole every fourth year, or stays put
@@ -77,15 +77,16 @@ both at once, and the names lie on the far side of each scale (chosen, as Fragme
 An engraved circle runs along the strokes' ends away from the boundary, where IAM2016 §3 n.7
 reports a groove.
 
-- **Zodiac:** sign dividers run right across the scale. The names are Greek capitals, Χηλαί for
+- **Zodiac:** sign dividers run right across the scale. The names are Greek capitals by default, English with `--lettering english` or the Lettering
+  setting ([english-lettering.md](english-lettering.md)); Χηλαί for
   Libra; Παρθένος, Χηλαί, Σκορπίος and Τοξότης survive [IAM2016 §3]. The Parapegma's 13 surviving
   index letters stand between the strokes, each in its degree ([parapegma.md](parapegma.md)).
-- **Calendar ring:** month dividers run across the ring. The months are Θωθ to Μεσορη, with Παχών,
+- **Calendar ring:** month dividers run across the ring. The months, Greek or English likewise, are Θωθ to Μεσορη, with Παχών,
   Παῦνι and Ἐπείφ surviving [IAM2016 §3]. The five added days' sector carries no name: none
   survives, and "epagomenai" wouldn't fit its 7 mm.
 - **Reading direction:** all names read clockwise with their tops facing out, as the back dials'
   inscriptions do [IAM2016 p.174]. So those on the lower half are upside down to a reader below.
-- **Lettering:** each line is bent round the dial's center (`Lettering(text:around:radius:clockwiseFromTwelve:height:)`)
+- **Lettering:** each line is bent round the dial's center (`Lettering(text:around:radius:clockwiseFromTwelve:height:)`; `FrontDialLayout.signLettering` and `monthLettering` take a `LetteringLanguage`)
   and read from the front.
 
 **The holes and the peg.** The sink is half the plate deep, its floor drilled with 365 holes
@@ -137,7 +138,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   `SphereShape.swift`, `PointerShape.swift` (`frontMesh`), `LetteringShape.swift` (curved lines);
   the planets' and Dragon Hand's: [planets.md](planets.md)
 - `Sources/AntikytheraApp/FrontDial.swift` (the parts placed for a moment, their depths),
-  `MechanismScene.swift`, `Plate.swift` (the plates, display and case shown by default, the covers hidden), `LaunchOptions.swift`
+  `MechanismScene.swift`, `Plate.swift` (every plate shown by default except the two covers), `LaunchOptions.swift`
 - `Sources/Renderer/Material.swift` (`gold`, `silver`, `phaseDark`, `darkPaleBronze`)
 
 ## How it was checked
@@ -180,9 +181,9 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   where only the Moon pointer changed (owner, 2026-12-08).
   The three front cases re-approved with the Earth's dome and the rings' markings (owner,
   2026-12-09).
-  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (the plates, display and case shown at
-  first, the covers hidden; from the front, hiding the display changes the frame) and `LaunchOptionsTests`
-  (`--render` takes `--leap-step` and `--moon-phase`; the plates, display and case by default).
+  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (every plate shown at
+  first except the two covers; from the front, hiding the display changes the frame) and `LaunchOptionsTests`
+  (`--render` takes `--leap-step` and `--moon-phase`; every plate but the two covers by default).
 - Rendered and looked at:
   - the epoch: full moon, silver to the front, the Moon in Skorpios opposite the golden sphere
     at 47°, the Date pointer on Pharmouthi;
@@ -218,7 +219,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 ## Decisions
 
 - The front plate shown by default, now that it carries the dial (owner, 2026-12-06).
-- The sign and month names engraved in Greek capitals now, not in Part 2 (owner, 2026-12-06).
+- The sign and month names are engraved in Greek capitals by default (owner, 2026-12-06).
 - The Dial Plate's cutout opened to the zodiac's inner edge, 66.54 mm radius [IAM2016 §3 (2)], in place
   of step 3b's 9 mm hole, since the ring display fills it (step 6b).
 - The two scales' strokes meet at their boundary, names on the far side; names read clockwise,

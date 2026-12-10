@@ -9,8 +9,8 @@ import Testing
 /// degrees, between the strokes, clear of the signs' names.
 @Suite struct ParapegmaInscriptionTests {
     typealias Inscription = ParapegmaInscription
-    /// The engraving's width, as the App draws the zodiac's strokes (`BackDialPointers.engravingWidth`).
-    static let strokeWidth = 0.25
+    /// The engraving's width, as the App draws the zodiac's strokes.
+    static let strokeWidth = BackDialLayout.engravingWidth
 
     /// Every point of a letter's outline as drawn.
     func points(_ letter: Lettering) -> [PlanePoint] {

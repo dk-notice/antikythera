@@ -94,7 +94,7 @@ struct SavedSettings {
     }
 
     /// The plates drawn after plate lists were first kept, each with the key set once a plate list
-    /// is kept that knows of it: the Main Plate (step 22), the case (step 23a).
+    /// is kept that knows of it: the Main Plate (step 22), the case (step 23a), the Earth's dome (step 26c).
     static let laterPlates: [(Plate, String)] = [(.main, "plates-know-main"), (.woodenCase, "plates-know-case"),
                                                   (.earthDome, "plates-know-dome")]
 

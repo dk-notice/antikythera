@@ -3,8 +3,9 @@
 ## What it does
 
 Draws the back plate with its dials, and the five back pointers, at any date. The two spirals
-are one continuous slot cut through the plate. Their scales are engraved with a line at every cell boundary:
-236 on the Metonic scale (235 cells) and 224 on the Saros (223 cells). The Games, Exeligmos and Callippic dials have their
+are one continuous slot cut through the plate. Their scales are engraved with a line at every cell boundary
+that has room in its own spiral's half of the scale (`BackDialLayout.cellDividers`): all but the
+last line of each spiral, at the junction, where the shared strip leaves none. The Games, Exeligmos and Callippic dials have their
 rims and dividers. The 51 eclipse glyphs are engraved in their Saros cells as Greek letters
 ([eclipse-glyphs.md](eclipse-glyphs.md)). The other inscriptions of the dials are engraved too,
 in Greek capitals: every Metonic cell's month, with the year number in each year's first month;
@@ -236,8 +237,8 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 
 ## Decisions
 
-- The back plate is shown by default now that it carries the dials (owner, 2026-12-06); the front
-  plate too from step 6b ([front-dial.md](front-dial.md)).
+- The back plate and the front plate are shown by default (owner, 2026-12-06;
+  [front-dial.md](front-dial.md)).
 - The two slots cut as one continuous hole, since the layout makes their ends meet (step 5b).
 - The scale outside the slot, the last strip as wide as the others [IAM2016 p.140] (step 5b).
 - The strip the two spirals share at their junction split evenly between them, each keeping
@@ -250,14 +251,11 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   past the hub from inner turns, as a sliding pointer must [ASCE2014 §2.1] (step 5b).
 - Pointers in a darker bronze, engraved lines as dark strips laid on the plate: no shadows or
   textures in the renderer (step 5b).
-- Step 5b split into 5b (the dials drawn) and 5c (glyph marks, the manual pointer reset)
-  (owner, 2026-12-06).
 - Glyphs marked as their Greek letters rather than symbols (owner, 2026-12-06); the second
   alphabet barred as on the plate, not subscripted as in the papers; 1.4 mm letters, under the
   inscriptions' 1.6 mm, so three lines fit the strip (step 5c).
 - The month names split over lines as the dial splits them, never abbreviated; a line too wide
-  for its cell squeezed along its length (step 25a, from the owner's agreed "abbreviate where too
-  narrow": the dial itself splits rather than abbreviates).
+  for its cell squeezed along its length (step 25a): the dial itself splits rather than abbreviates.
 - The Callippic dial (hypothetical) drawn 10.5 mm, not the Games dial's 12.1: at 12.1 its rim
   came within 1.7 mm of the innermost turn's slot line, where the skipped-day numerals stand
   (step 25a).

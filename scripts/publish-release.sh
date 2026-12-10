@@ -37,7 +37,7 @@ changes=$(git show "refs/tags/$tag:CHANGELOG.md" 2>/dev/null | awk -v h="## $tag
 [ -n "$(printf %s "$changes" | tr -d '[:space:]')" ] || { echo "No \"## $tag\" section in CHANGELOG.md at tag $tag: write one, commit it, and tag that commit"; exit 1; }
 
 notes=$(cat <<NOTES
-Antikythera $version, for Macs with Apple silicon on macOS 27 or later.
+Antikythera $version, for Macs with Apple silicon (M3 or later) on macOS 27 or later.
 $changes
 
 Download **Antikythera-$tag.zip**, open it, and move **Antikythera.app** to Applications. It is

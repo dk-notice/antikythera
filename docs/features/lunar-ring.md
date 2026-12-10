@@ -184,7 +184,7 @@ Dragon Hand fitted, else the mean Sun's (step 16a); its train isn't drawn, so no
   2026-12-06).
 - Re-anchored, each month is named by the civil month its real new moon falls in, not the
   faithful gearing's later one, so the ring agrees with the Egyptian date beside it (owner,
-  2026-12-08, after an outside review found "Pachon 2" beside civil "Pharmouthi 28").
+  2026-12-08): otherwise "Pachon 2" stood beside civil "Pharmouthi 28".
 - One by-hand setting for both rings, `--leap-step`, with one "last set" moment (step 6c).
 - The lunar-day pointer lifts the Moon's parts only with the 354 ring, so the 2021 pictures don't
   change (step 6c); it moved from just above the Date pointer to just above the golden sphere, to

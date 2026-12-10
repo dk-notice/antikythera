@@ -50,7 +50,7 @@ scripts/control.sh lettering english
   does, with its height and room. `EnglishLettering` holds the English words and their sources.
 - **Month names are spelled, not looked up.** `EnglishLettering.transliterated` turns a name's
   Greek lines into Latin capitals by the usual scheme (θ th, φ ph, χ ch, ψ ps, η e, ω o, υ y but u
-  after a vowel, γ n before γ κ ξ χ), reading across the lines: ΔΩΔΕ | ΚΑΤΕ | ΥΣ gives
+  after α, ε, ο or η, γ n before γ κ ξ χ), reading across the lines: ΔΩΔΕ | ΚΑΤΕ | ΥΣ gives
   DODE | KATE | US. Each Greek letter knows which Latin letters it became, so a lost letter stays
   lost letter for letter (Φ̣[οινι-] gives PH read, OINI restored).
 - **Words for words keep their share of what is lost.** Where a word replaces a word (CLAWS for

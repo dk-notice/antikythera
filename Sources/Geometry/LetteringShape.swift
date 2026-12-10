@@ -141,7 +141,10 @@ public enum LetteringShape {
             place += character.utf16.count
         }
         let laidOut = drawn.isEmpty ? text : String(text.map { engraversForms ? DrawnLetter($0)?.standIn ?? $0 : $0 })
-        let attributed = NSAttributedString(string: laidOut, attributes: [.init(kCTFontAttributeName as String): font])
+        // No ligatures: each letter is cut on its own, and each glyph must map back to one letter's
+        // place for the evidence view's tint.
+        let attributed = NSAttributedString(string: laidOut, attributes: [.init(kCTFontAttributeName as String): font,
+                                                                          .init(kCTLigatureAttributeName as String): 0])
         let ctLine = CTLineCreateWithAttributedString(attributed)
         let width = CTLineGetTypographicBounds(ctLine, nil, nil, nil)
         let offset = SIMD2(-width / 2, -CTFontGetCapHeight(font) / 2)
@@ -158,7 +161,7 @@ public enum LetteringShape {
             let isFallback = CTFontCopyPostScriptName(runFont) != CTFontCopyPostScriptName(font)
             for ((glyph, position), index) in zip(zip(glyphs, positions), indices) {
                 let shift = SIMD2(Double(position.x), Double(position.y)) + offset
-                let letterPlace = letterAt[index] ?? 0
+                guard let letterPlace = letterAt[index] else { preconditionFailure("a glyph not at a letter's start in \(text)") }
                 if let letter = drawn[index] {
                     glyphsOut.append((letterPlace, letter.loops(in: runFont, replacing: glyph).map { $0.map { $0 + shift } }))
                     continue

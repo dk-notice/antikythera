@@ -36,34 +36,6 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   5.3 ± 0.2 mm. To do: `FrontGearing.swift`'s q1 and `bevelPitch` comments say the size is
   published and drawn smaller until step 28e; `docs/research.md` line 68's "Notes 3, p.13" to
   p.14 and the q1 row's radius column to 5.3 ± 0.2.
-- **Docs after Batch 5** (2026-12-10, an outside review, each checked; for step 27k's audit):
-  - `Case.swift`'s and `docs/features/case.md`'s Front Cover clearance note still names q1
-    (18.4 mm) as the front's tallest part; the Earth's dome now is, about 0.3 mm under the cover
-    (`CoverClearanceTests`; measure the exact figure).
-  - `case.md`'s list of surviving case parts says the catches and catch bearings survive; its
-    own section above says only three of them do.
-  - `README.md`'s status line ("most of the inscriptions come in later versions") against the
-    inscriptions now drawn; add the Parapegma, the back plate inscription, the ring markings and
-    the Earth's dome.
-  - `front-cover-inscription.md`: "two lines a little less" is six lines (7, 9, 13, 15, 16, 29).
-  - `releases.md`: every `.bundle` is signed (`make-release.sh`), Geometry's font bundle too.
-  - `how-it-works.md`'s Mechanism row: add `ParapegmaInscription`, `AgeOfTheMoonScale`,
-    `SynodicScale`; `back-plate-inscription.md` and `back-cover-inscription.md` name all four
-    callers of `InscriptionLetter`; `SavedSettings.swift`'s comment on `laterPlates` names the dome.
-  - `Evidence.swift` (pillars): four survive, two long and two short [F2021-SI p.31, by Fig. S11],
-    not one long and two short.
-  - `CircularPlateLayout.swift`: the true Sun on Spoke D is published, "in line with Spoke D"
-    [F2021-SI p.49], not chosen.
-  - `Evidence.swift` and `evidence-view.md` on Fragment C: add IAM2016 §3.2 (p.74) and W2006
-    pp.326–327 for what survives of the Moon Casing.
-  - `docs/research.md`: J2020's mean error grows +0.24 h a Saros (0.24, 0.49, 0.73 h), its
-    spread 0.67, 1.35, 2.02 h, on PDF p.20 (the PDF has no printed numbers), not "σ ~0.24 h, p.30";
-    line 180's "has not been retrieved" is stale (F2014-SI is in hand, Table S3 on PDF p.48);
-    printed pages: Table S9 p.29, the Moon sphere p.8 (the code already says p.8), F2008-SI
-    Fig. 14 p.22; say once that page numbers are printed ones.
-  - Session history in stranger-facing docs: `back-plate-inscription.md` ("checked … by a
-    separate agent"), `back-gearing.md` ("so nothing went to the owner"), `ASSETS.md`'s
-    "Owner's copy" where it should say where to get the file.
 - **Small hardening, from an outside review** (2026-12-10, each checked in the code; none seen
   failing):
   - `Shaders.metal`: `max(fwidth(c), 1e-6)` before the cut-face `smoothstep` (undefined when its

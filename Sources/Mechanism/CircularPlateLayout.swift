@@ -84,9 +84,10 @@ public enum CircularPlateLayout {
     // MARK: Axes
 
     /// The true Sun's 56, on the line of Spoke D: the 2021 model lines the outputs up with b1's
-    /// spokes [F2021-SI p.51]. Its distance, 41.2 mm, is measured on F2021 Fig. 6a (the 56's axis
-    /// from the center over the plate's 65 mm radius); which spoke is chosen, Fig. 6 showing none.
-    static let trueSunAxis = PlanePoint.origin.moved(41.2, clockwiseFromTwelve: FrontGearLayout.spokeDirection(3))  // measured on [F2021 Fig. 6a]; spoke chosen (step 7d)
+    /// spokes [F2021-SI p.51], and says the true Sun mechanism is "in line with Spoke D"
+    /// [F2021-SI p.49]. Its distance, 41.2 mm, is measured on F2021 Fig. 6a (the 56's axis from
+    /// the center over the plate's 65 mm radius).
+    static let trueSunAxis = PlanePoint.origin.moved(41.2, clockwiseFromTwelve: FrontGearLayout.spokeDirection(3))  // measured on [F2021 Fig. 6a]; Spoke D [F2021-SI p.49]
 
     /// The 52 meshes both 56s. Of the two places that do, the one clockwise of the true Sun's 56,
     /// seen from the front, as F2021 Fig. 6a draws it.

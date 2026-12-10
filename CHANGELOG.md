@@ -3,6 +3,30 @@
 What each version adds. `scripts/publish-release.sh` puts a version's section in its GitHub
 release notes.
 
+## v0.5
+
+Inscriptions: the words the machine carries, in the engraver's letters, Greek or English. New
+since v0.4:
+
+- The back dials carry their words: the Metonic cells' month names and years, the skipped days,
+  the Games and the Exeligmos hours. The zodiac ring has its index letters.
+- The four long inscriptions, set where the papers' figures put them: the Back Plate Inscription
+  (as Iversen and Jones 2019 read it), the Back Cover Inscription, the Front Cover Inscription
+  and the Parapegma. The covers are hidden by default (View → Plates).
+- The rings' markings: the Age of the Moon scale on the true Sun's ring, the synodic marks on
+  the five planets' rings, and the Earth's dome over the Moon pointer's hub. The dome has its own
+  entry under View → Plates, so you can hide it.
+- Letters in the Aegean font, with the engraver's forms: the hooked alpha, the 6, the thetas.
+- The evidence view tells read letters from restored ones. With View → Tint by Evidence, letters
+  the editors restore, and the part of each dial marking that is lost, show blue.
+- Lettering, Greek or English (Settings panel, View → English Lettering, `--lettering`): the
+  dials' words and the four inscriptions in the editions' English translations. Lines the edition
+  leaves untranslated, and the index letters, stay Greek. The setting is kept between launches.
+  Translations: Iversen and Jones 2019 (CC BY 4.0) and the 2016 *Almagest* inscriptions issue,
+  IAM2016 (CC BY-NC 4.0, in its own file outside the MIT license); see `ASSETS.md`.
+- Fixes: the month in Metonic cell 226 is drawn with the edition's line breaks; the `--plates`
+  help lists `dome`.
+
 ## v0.4
 
 Frame and case: what holds the mechanism together. New since v0.3:

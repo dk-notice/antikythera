@@ -139,7 +139,7 @@ final class MechanismScene {
         let backZ = Float(BackLayout.layerMiddles[BackLayout.plateLayer])
         let backPlate = Part(mesh: try renderer.upload(BackPlateShape.mesh()), offset: SIMD3(0, 0, backZ))
         func scales(hypothetical: Bool) throws -> Part {
-            Part(mesh: try renderer.upload(BackScalesShape.mesh(width: BackDialPointers.engravingWidth,
+            Part(mesh: try renderer.upload(BackScalesShape.mesh(width: BackDialLayout.engravingWidth,
                                                                 depth: BackDialPointers.engravingDepth,
                                                                 hypothetical: hypothetical)),
                  offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))

@@ -234,8 +234,8 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   step 7a).
 - Planted faults, each failing `PlanetRingSkyTests` but not `PlanetSkyTests` (the first not
   `ReanchorSkyTests` either): Mercury's and Venus's
-  angle round the Sun turned the other way where the ring's direction is worked out (the fault
-  step 21's review found no test caught: only those two planets failed); Mars's distance 10% short;
+  angle round the Sun turned the other way where the ring's direction is worked out (only those
+  two planets failed); Mars's distance 10% short;
   every planet put on the Sun's near side instead of its far side (one-off, step 21b).
 - On 7 December 2026 the exact-calibrated rings stood 7° to 32° short of JPL. A live window driven through `dragon-hand
   on`, `planet-calibration exact` and `readout`: each reply as expected, `dragon-hand sideways`
@@ -253,8 +253,7 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   33° off within the first fifty years.
 - The calibration values are this project's (JPL's sky at the epoch), not the ancient maker's,
   which are unknown.
-- Lapis lazuli's gold veins aren't drawn, nor the rings' synodic scale marks and index letters
-  of F2021 Fig. 7 (planned for Part 2, [ideas.md](../ideas.md)).
+- Lapis lazuli's gold veins aren't drawn.
 - Mercury's and Venus's gearing and the Dragon Hand's are drawn ([front-gearing.md](front-gearing.md));
   the true Sun's, Mars's, Jupiter's and Saturn's on the Circular Plate too
   ([circular-plate.md](circular-plate.md)).

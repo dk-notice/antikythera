@@ -1,3 +1,6 @@
+// The few English lines this file quotes from IAM2016's translations are CC BY-NC 4.0, not
+// under the project's MIT license, as `Sources/Mechanism/IAM2016Translations.swift` says.
+
 import Foundation
 @testable import Mechanism
 import Testing
