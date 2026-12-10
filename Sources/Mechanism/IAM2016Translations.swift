@@ -6,7 +6,7 @@
 // Y. Bitsakis, A. Jones, X. Moussas, A. Tselikas and M. Zafeiropoulou. Licensed CC BY-NC 4.0
 // (https://creativecommons.org/licenses/by-nc/4.0/), per the NYU archive's record
 // (https://archive.nyu.edu/handle/2451/71597). Typed in for the Lettering setting, with the
-// changes listed below each table; no commercial use. See ASSETS.md.
+// changes listed above each table; no commercial use. See ASSETS.md.
 
 import Foundation
 
@@ -19,6 +19,8 @@ import Foundation
 ///   "…" at a line's end too: nothing follows it on the line;
 /// - a line the edition translates only as "…" has no entry: its surviving Greek letters stay
 ///   Greek in English mode (owner, 2026-12-10).
+/// The words are the edition's, spelling included ("travelling"): a quotation keeps its own
+/// spelling, as `docs/research.md` does (step 27j).
 public enum IAM2016Translations {
     /// The Back Cover Inscription, Part I [IAM2016 §5.4, "Part I, translation"]. Its brackets
     /// are only the gods' names, [Zeus] and [Kronos], whose Greek is restored (Διὸς Φα]έθοντος,

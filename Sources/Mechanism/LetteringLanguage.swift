@@ -100,6 +100,7 @@ public enum EnglishLettering {
         restored = Set(restored.map { $0 - lead })
         let gap = Double(lead) * blankWidth * fullHeight
         let inkStart = readFromBack ? inkStart - gap : inkStart + gap, room = room - gap
+        precondition(room > 0, "\"\(typed)\": its leading blanks fill its room")
         let natural = inkExtent(text, fullHeight)
         let width = natural.upperBound - natural.lowerBound
         let squeeze = min(1, room / width)
