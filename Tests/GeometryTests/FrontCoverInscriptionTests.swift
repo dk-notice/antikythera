@@ -140,19 +140,27 @@ import Testing
         #expect(narrowed.allSatisfy { $0.pitch > Inscription.letterPitch * 0.98 })
     }
 
-    /// A numeral's bar reads as over its own letters, not under the line above's: it is clear of
-    /// its own letters' tops, and at most half as far from them as from the bottoms of the line
-    /// above, the lines being only 0.6 mm apart [IAM2016 §6.2].
-    @Test func barsSitOverTheirOwnLetters() {
+    /// A numeral's bar reads as over its own letters, not under the line above's: each bar is
+    /// clear of the tops of the letters under it, and at most half as far from them as from the
+    /// lowest point of the line above (or, where that line is lost, a capital's foot there), the
+    /// lines being only 0.6 mm apart [IAM2016 §6.2]. Measured on each bar as drawn, since a bar
+    /// rises over a letter taller than the capitals (Aegean's Φ, owner, 2026-12-10, step 27c).
+    @Test func barsSitOverTheirOwnLetters() throws {
         let letters = Inscription.lettering()
-        let unbarred = letters.filter { !$0.barred }
-        // The capitals' outlines reach this far above and below their middle, in the font drawn.
-        let top = unbarred.map { l in points(l).map(\.y).max()! - l.center.y }.max()!
-        let bottom = unbarred.map { l in l.center.y - points(l).map(\.y).min()! }.max()!
+        func outline(_ letter: Lettering) -> [Double] {
+            LetteringShape.outlines(of: letter).flatMap { [$0.outer] + $0.holes }.flatMap { $0 }.map(\.y)
+        }
         let half = Inscription.letterHeight * LetteringShape.barWidth / 2
-        let middle = Inscription.letterHeight * Inscription.barHeight
-        let own = middle - half - top, above = Inscription.lineSpacing - bottom - (middle + half)
-        #expect(own > 0.02 && own <= above / 2, "the bar \(own) mm over its letters, \(above) mm under the line above")
-        #expect(letters.contains { $0.barred })
+        let barred = letters.filter(\.barred)
+        #expect(!barred.isEmpty)
+        for letter in barred {
+            let bar = try #require(LetteringShape.bar(over: letter))
+            let y = bar[0].y, top = try #require(outline(letter).max())
+            let lineAbove = letters.filter { abs($0.center.y - letter.center.y - Inscription.lineSpacing) < 1e-6 }
+            let bottom = lineAbove.flatMap(outline).min() ?? letter.center.y + Inscription.lineSpacing - Inscription.letterHeight / 2
+            let own = y - half - top, above = bottom - (y + half)
+            #expect(own > 0.02 && own <= above / 2,
+                    "\(letter.text) at \(letter.center): the bar \(own) mm over its letter, \(above) mm under the line above")
+        }
     }
 }

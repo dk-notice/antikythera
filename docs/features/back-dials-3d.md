@@ -67,7 +67,8 @@ The letters' tops face outward: the Saros pointer turns clockwise, and the dials
 are written so they read forward in time [IAM2016 p.174]. Letters are 1.4 mm tall, lines 1.9 mm
 apart, centered in the cell's strip of scale on the line through the middle of the cell (chosen:
 the inscriptions beside the dials average 1.6 mm, 2.5 mm apart [F2014 p.2], which would fill the
-6.7 mm strip with three lines). Each letter's outline comes from Helvetica through Core Text,
+6.7 mm strip with three lines). Each letter's outline comes from the Aegean font through Core Text
+([lettering.md](lettering.md)),
 its curves cut into pieces at most 0.05 mm long, and is filled and laid on the plate like the
 lines (`LetteringShape`). The original glyphs also give the hour of the eclipse; that waits for
 the ZigZag Model (step 38). The flat `--layout` drawing writes the
@@ -98,9 +99,9 @@ the modern readings [IAM2016 §4.4], in capitals without accents:
   pointer runs [IAM2016 p.174]. 1.2 mm letters, the smallest measured [FJ2012], so the names
   clear the skipped days.
 - *Exeligmos dial.* `Η` (8 hours) in its second sector, `ΙϚ` (16) in its third; the first is blank.
-- *Ϛ* (stigma, 6) isn't in Helvetica; Core Text takes it from another font, where it stands about
-  30% above the capitals, so a letter from another font is scaled down to the capitals' height
-  (J2020 writes 16 as "ΙC", a letter of capital height).
+- *Ϛ* (6) is drawn as the engraver's three straight strokes, an Ε without its middle stroke, of
+  the capitals' height [IAM2016 §2.4] (J2020 writes 16 as "ΙC", a letter of capital height);
+  see [lettering.md](lettering.md).
 
 The Metonic day the pointer shows is in the readout as `metonic day:`
 ([back-gearing.md](back-gearing.md)).
@@ -226,10 +227,11 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   (`ΛΑΝΟΤΡΟ / ΠΙΟΣ`), and cell 235 1.1 mm; the dial itself has Lanotropios on three lines in cell
   189, so the original gave the Metonic more room there than an even split (the Saros cells
   beside it are blank).
-- The letters are Helvetica, even in stroke, not the inscriptions' hand; on the innermost turn
+- The letters are the Aegean font's, even in stroke, not the inscriptions' hand
+  ([lettering.md](lettering.md)); on the innermost turn
   most lines are squeezed narrower than the plate's letters would be.
 - The evidence view tints every inscription as surviving, though most cells are reconstructed
-  from the calendar's cycle; step 27c classes them.
+  from the calendar's cycle; step 27e classes them.
 - Through the slot you see whatever is behind the plate: gears, or the background.
 
 ## Decisions

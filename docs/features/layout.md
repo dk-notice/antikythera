@@ -310,8 +310,10 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 ## Known limits
 
 - The drawing shows pitch circles, not teeth, and the slot as a band with its cell dividers; the
-  glyphs and the other inscriptions are SVG text, a curved line (the Games dial's festivals)
-  written straight at its middle.
+  glyphs and the other inscriptions are SVG text in Helvetica, a curved line (the Games dial's
+  festivals) written straight at its middle, so the letters the 3D model draws in the engraver's
+  forms show as typed: the digit `2`, a tailed `Ϛ`, a barred `Θ` ([lettering.md](lettering.md);
+  owner, 2026-12-10).
 - Near the joint where the two spirals meet, the strip between their outermost slots is shared:
   each spiral's lines stop 0.15 mm short of its middle, and the last line of each spiral, at
   the joint itself, is left out (step 25a, [back-dials-3d.md](back-dials-3d.md)).

@@ -13,7 +13,7 @@ import Mechanism
 /// that a shorter text; failing every one, no label on that face.
 public enum GearLabelShape {
     /// DIN, the typeface of engraved industrial plates: plain and clearly modern, unlike the
-    /// Helvetica of the Greek glyphs (`LetteringShape`); condensed, so more fits on a thin rim.
+    /// Aegean of the Greek glyphs (`LetteringShape`); condensed, so more fits on a thin rim.
     static let fontName = "DINCondensed-Bold"  // chosen (owner, 2026-12-08, step 20b)
     /// The capitals' heights tried, largest first, millimeters: one size where the rim allows, as
     /// a set of stamps would be, smaller only on thin rims.

@@ -68,6 +68,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 26c | The display rings' markings ([ring-markings.md](features/ring-markings.md)): the Age of the Moon scale on the true Sun's ring, divided by the mechanism's month; each planet ring's stations and greatest elongations marked where the model puts them, with F2021 Fig. 8's index letters Α to Ω into the Front Cover Inscription's lines; the Earth's dome over the Moon pointer's hub, 12 mm in radius as measured on Fig. 7; index letters on the rings only (owner, 2026-12-09) |
 | 27a | The back inscriptions placed from the papers' figures: the Back Plate Inscription's lines where Iversen's drawing puts them ([back-plate-inscription.md](features/back-plate-inscription.md); IJ2019 Fig. 1, scaled by the dial it draws), each block at the edition's 3.0 mm spacing centered on the drawing (owner, 2026-12-09); the Back Cover Inscription's height left to its rule, no figure showing it against a fixed point ([back-cover-inscription.md](features/back-cover-inscription.md)); measured on the figures only, not NYU's PTMs (owner, 2026-12-09) |
 | 27b | The front inscriptions placed from the papers' figures: the Parapegma's columns across the plates from IAM2016's drawings of the front face, Figs. 3.1 and 3.10, with Fragment C laid in place for col. ii's start (4.4 mm right of the middle) and col. i's end, and over-long lines narrowed to as tight as 2.69 mm ([parapegma.md](features/parapegma.md)); the zodiac's index letters left as chosen, Fig. 3.2 too coarse; the Front Cover's offsets checked against F2021 Fig. 1b, agreeing on Fragment G, IAM2016's join of Fragment 29 kept (owner, 2026-12-09) ([front-cover-inscription.md](features/front-cover-inscription.md)) |
+| 27c | The engraved letters' look: every engraved Greek letter in George Douros's Aegean font, bundled with Geometry and made from the file, not looked up by name; the hooked alpha (the papers' "2", line 29 and Saros cell 213), the 6 as an Ε without its middle stroke, Θ with a central dot and the Back Cover's narrow oval Θ drawn from IAM2016's descriptions (owner, 2026-12-10); a bar rises to clear Aegean's taller Φ, the Front Cover's bars lowered to 0.585 ([lettering.md](features/lettering.md)) |
 
 ## Batch-end checks
 
@@ -839,7 +840,7 @@ Batch re-read with the owner (2026-12-09): the Games names, the Exeligmos number
 Plate Inscription join step 25, which is split in two; step 26 is expected to split when it is
 proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 27; step 27 split
 into 27a (back inscriptions placed from the figures), 27b (front) and 27c (lettering and
-evidence) (owner, 2026-12-09).
+evidence) (owner, 2026-12-09), and 27c into 27c–f (owner, 2026-12-10).
 
 - **25 — Back inscriptions,** in two sub-steps (owner, 2026-12-09):
   - **25a — The dials' inscriptions:** done (2026-12-09) ([back-dials-3d.md](features/back-dials-3d.md)).
@@ -879,28 +880,36 @@ evidence) (owner, 2026-12-09).
     which stay as chosen. F2021 Fig. 1b confirms step 26b's Front Cover offsets on Fragment G but
     joins Fragment 29 about 4 mm further right; IAM2016's kept (owner, 2026-12-09)
     ([front-cover-inscription.md](features/front-cover-inscription.md)).
-  - **27c — Lettering and evidence:** Greek capitals as inscribed or English labels, as a setting;
-    the evidence view extended to the inscriptions and markings, with the restored letters in
-    their places, and the catches' classes fixed (`docs/bugs.md`). Also the Back Plate
-    Inscription's ordinary text lines brought to IJ2019's newer readings, where they differ from
-    IAM2016's (owner, 2026-12-09): e.g. line 10's Σ for Ν (Fragment 25's offset), line 17's ΡΟΝ,
-    line 7's Ε and Ο, line 3's Α, letters IJ2019 no longer reads dropped. The index rows (lines
-    9, 18, 29, 36) stay IAM2016's, and IJ2019's new line between 18 and 19 isn't added: they
-    name the dial's glyphs, which change only with IJ2019's eclipse scheme (`docs/ideas.md`).
-    Each line's source noted on the feature page; the readings from IJ2019 pp. 478–483, line by
-    line, not from a summary of it. Mind the numbering: IJ2019's line numbers run one higher than
-    IAM2016's from line 1, two higher after its new line 20.
-    And the engraved letters' look (owner, 2026-12-09):
-    - **The Aegean font** (George Douros, version 6.14, "free for any use"; in
-      `reference/aegean-font/`, not yet in the repository) for every engraved Greek letter, on
-      the dials and in all the inscriptions, in place of Helvetica: bundled with Geometry,
-      credited in `ASSETS.md` (owner's OK for the outside font given 2026-12-09). It has the
-      capitals, Ϲ, Ϛ and ω; bars stay drawn by `LetteringShape`. Every reference picture
-      changes and is re-approved with the owner.
+  - Split again into 27c–f (owner, 2026-12-10): the letters' look first, so every reference
+    picture changes once and the later sub-steps build on the final letters.
+  - **27c — The engraved letters' look:** done (2026-12-10) ([lettering.md](features/lettering.md)).
+    Found while building: Aegean's Φ stands 7% above and below the capitals, so a bar over it
+    rises (owner, 2026-12-10); IAM2016 §2.4 also describes the 6 and both thetas, drawn in this
+    step too (owner, 2026-12-10). As planned (owner, 2026-12-09):
+    - **The Aegean font** (George Douros; in `reference/aegean-font/`, whose note says "Public
+      Domain") for every engraved Greek letter, on the dials and in all the inscriptions, in
+      place of Helvetica: bundled with Geometry, credited in `ASSETS.md` (owner's OK for the
+      outside font given 2026-12-09). It has the capitals, Ϲ, Ϛ and ω; bars stay drawn by
+      `LetteringShape`. The `--layout` SVG drawings keep Helvetica (owner, 2026-12-10). Every
+      reference picture changes and is re-approved with the owner.
     - **The "2" symbol drawn as a hooked alpha**, the numeral 1000 [IAM2016 §4.4 vi, comment to
       line 29; IJ2019 pp. 487–488], in the Back Plate Inscription's line 29 and on the Saros
       dial's cell 213, not as the digit. Freeth 2014's "3" and "4" stay digits: their shapes are
       unknown.
+  - **27d — IJ2019's readings:** the Back Plate Inscription's ordinary text lines brought to
+    IJ2019's newer readings, where they differ from IAM2016's (owner, 2026-12-09): e.g. line 10's
+    Σ for Ν (Fragment 25's offset), line 17's ΡΟΝ, line 7's Ε and Ο, line 3's Α, letters IJ2019
+    no longer reads dropped. The index rows (lines 9, 18, 29, 36) stay IAM2016's, and IJ2019's new
+    line between 18 and 19 isn't added: they name the dial's glyphs, which change only with
+    IJ2019's eclipse scheme (`docs/ideas.md`). Each line's source noted on the feature page; the
+    readings from IJ2019 pp. 478–483, line by line, not from a summary of it. Mind the numbering:
+    IJ2019's line numbers run one higher than IAM2016's from line 1, two higher after its new
+    line 20.
+  - **27e — The evidence view for the lettering:** extended to the inscriptions and markings,
+    with the restored letters in their places, and the catches' classes fixed (`docs/bugs.md`).
+  - **27f — Greek capitals or English, as a setting.** To settle in its proposal: English names
+    for the dials' words; for the long inscriptions a letter-for-letter Latin transliteration
+    is suggested, since the editions' translations are copyrighted.
 - **28 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release.
 

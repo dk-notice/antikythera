@@ -59,11 +59,12 @@ is drawn as L. The elision mark (δ᾿) takes no place.
 - letters 2.0 mm tall, a letter every 2.2 mm along a line;
 - lines 2.6 mm apart, much tighter than the Back Cover's 3.5 mm.
 
-Each letter is centered in its place, so the spacing is the measured one, whatever Helvetica's
-own. A numeral's bar runs lower than on the other inscriptions, about 0.06 mm over its capitals
-and 0.23 mm below the line above: at the usual height it would reach the letters above, and halfway
-between the lines it reads as underlining them (`FrontCoverInscription.barHeight`,
-`Lettering.barHeight`).
+Each letter is centered in its place, so the spacing is the measured one, whatever the font's
+own. A numeral's bar runs lower than on the other inscriptions, 0.05 mm over its capitals and at
+most half as far from them as from the line above: at the usual height it would reach the letters
+above, and halfway between the lines it reads as underlining them
+(`FrontCoverInscription.barHeight`, `Lettering.barHeight`). Over the taller Φ the bar rises to
+stay clear of it ([lettering.md](lettering.md)).
 
 **Where the lines go, top to bottom** (`FrontCoverInscription.placedLines`): the 2021 authors size
 their cover from this text. Mercury's section needs six lines before the edition's line 1, and
@@ -160,10 +161,11 @@ behind the moulding's lip.
   Fragment 29, sets the margin, so by F2021's join Fragment G's lines would all stand about 4 mm
   further left on the cover, and Fragment 29's lines further right of them than drawn here, by up
   to about 10 mm (line 38).
-- Restored letters aren't drawn. Showing them is for step 27c's evidence view.
+- Restored letters aren't drawn. Showing them is for step 27e's evidence view.
 - Every letter has the same spacing, 2.2 mm (two lines a little less); the plate's ranges about
   10% either way from line to line [IAM2016 §6.2].
-- Letters are Helvetica capitals, all one height, not the plate's own letter forms.
+- Letters are the Aegean font's capitals, all one height; of the engraver's own letter forms
+  only the dotted Θ is drawn ([lettering.md](lettering.md)).
 - A numeral's bar is drawn over each of its letters separately, so it shows as short bars with
   gaps, not one.
 - At 0.6 mm between lines, a numeral's bar is close to the line above too; close up it can look
@@ -183,8 +185,9 @@ behind the moulding's lip.
 - IAM2016 Fig. 6.1's join of Fragment 29 to Fragment G kept over F2021 Fig. 1b's, which places
   it about 4 mm further right at line 33: IAM2016's is the editors' composite, the one their
   readings come from (owner, 2026-12-09; step 27b).
-- A numeral's bar just over its capitals (0.6 of their height), not at the usual 0.82, which
-  touches the line above at 2.6 mm spacing, nor halfway between the lines, which looked like an
-  underline of the line above in the render. (Step 26b.)
+- A numeral's bar just over its capitals (0.585 of their height; 0.6 until step 27c's Aegean
+  letters), not at the usual 0.82, which touches the line above at 2.6 mm spacing, nor halfway
+  between the lines, which looked like an underline of the line above in the render; over Φ it
+  rises to clear it (owner, 2026-12-10). (Steps 26b, 27c.)
 - IAM2016's edition; only surviving letters drawn, each in its own place, as the other plate
   inscriptions. (Step 26b.)

@@ -145,10 +145,11 @@ public enum BackCoverInscription {
 
     /// Every surviving letter as a line of one letter, read from the front with its top up, so
     /// each stands in its own place along its line, as measured, whatever the font's own spacing.
+    /// Its thetas are this engraver's narrow oval form (`Lettering.ovalTheta`).
     public static func lettering() -> [Lettering] {
         placedLines.flatMap { line in
             letters(of: line).filter(\.survives).map { letter in
-                Lettering(text: String(letter.character), barred: letter.barred,
+                Lettering(text: letter.character == "Θ" ? String(Lettering.ovalTheta) : String(letter.character), barred: letter.barred,
                           center: PlanePoint(x: line.start + (Double(letter.place) + 0.5) * letterPitch, y: line.y),
                           upDegrees: 0, height: letterHeight, maxWidth: letterPitch - letterGap, readFromBack: false)
             }

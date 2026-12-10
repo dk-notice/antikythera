@@ -14,7 +14,9 @@ let package = Package(
         .target(name: "Mechanism"),
         // The modern sky's formulas, for Re-anchor only: Mechanism never imports it.
         .target(name: "ModernSky"),
-        .target(name: "Geometry", dependencies: ["Mechanism"]),
+        // The engraved letters' font (Aegean, George Douros) is copied into the module's bundle.
+        .target(name: "Geometry", dependencies: ["Mechanism"],
+                resources: [.copy("Resources/Aegean.ttf")]),
         // Renderer knows meshes and materials, not gears: it uses Geometry's types only.
         // The studio image lighting the scene is copied into the module's bundle as it is.
         .target(name: "Renderer", dependencies: ["Geometry"],

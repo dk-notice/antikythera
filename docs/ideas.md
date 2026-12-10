@@ -52,7 +52,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   crowd the view, so best for one train, or the parts near the pointer. The renderer has no 2D
   overlay yet; text drawn over the frame as the date caption is (`DateCaption`) is one way.
 - **Ray tracing** (**Planned: step 29**)**,** as in Lepine: bronze reflecting bronze, the stones' sparkle.
-- **The evidence view for inscriptions and markings** (**Planned: step 27c**; owner, 2026-12-06:
+- **The evidence view for inscriptions and markings** (**Planned: step 27e**; owner, 2026-12-06:
   wanted): the parts' evidence view (step 11, [evidence-view.md](features/evidence-view.md))
   extended to the engraving, survivors in one tint, reconstructions in another, hypothetical
   marks flagged too. Data per item: which Metonic month names survive [J2020 Table 3], the
@@ -71,13 +71,19 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   to match. Worth offering only with that revised scheme, as an alternative reconstruction:
   its index rows and new line with its 49-glyph scheme (cell 213 a barred Ω, 219 a hooked
   alpha, the "3" and "4" symbols gone [IJ2019 Table 5]). Its readings of the ordinary text lines
-  are planned for step 27c (owner, 2026-12-09).
+  are planned for step 27d (owner, 2026-12-09).
 - **Reading a cover on its own** (step 25c): the Back Cover Inscription faces the back plate, so
   from the front the gearing hides part of it, and from the back it can't be seen
   ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat drawing of a cover's
   inscribed face (`--layout --face back-cover`, as the back face's), or the cover shown on its
   own taken off and turned round, would let it be read whole.
-- **Lettering: both** (**Planned: step 27c**; owner, 2026-12-06): a setting switching between Greek capitals as
+- **More of the engraver's letter forms** (step 27c): IAM2016 §2.4 notes the Front Cover's two
+  forms of Ξ (three strokes, or three crossed by a vertical, used for numerals and on the
+  zodiac), sigmas with diverging or parallel strokes, small raised omicrons, imitation serifs, and
+  a likely cursive omega in the Back Plate Inscription's line 4 (typed Ω by the edition). Drawing
+  them would mean typing which form stands where, letter by letter, beyond the editions' text
+  ([lettering.md](features/lettering.md)).
+- **Lettering: both** (**Planned: step 27f**; owner, 2026-12-06): a setting switching between Greek capitals as
   inscribed and English labels and transliterations.
 - **Guide mode** (**Planned: step 42**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own
   color (front: calendar ring, zodiac, Moon, planets; back: Metonic, Games, Saros, Exeligmos) and

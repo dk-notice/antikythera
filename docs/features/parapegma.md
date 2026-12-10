@@ -66,7 +66,8 @@ reconstruction places Fragment C's lines (x+1 is line 3 of col. ii). Details lef
   "one to two letters" two.
 - The index letters of col. i's lines 1, 3 and 4 (Α, Β, Γ) come from §3.9's reconstruction. They
   aren't drawn (restored); they only set where the surviving letters stand.
-- The numeral 16, printed ΙC, is drawn with the stigma Ϛ, as on the Back Cover.
+- The numeral 16, printed ΙC, is typed with Ϛ, as on the Back Cover, and drawn as the engraver's 6,
+  an Ε without its middle stroke ([lettering.md](lettering.md)).
 
 **Sizes** [IAM2016 §3.2]:
 
@@ -189,13 +190,14 @@ the zodiac's engraving does. The index letters are part of the Zodiac Scale's me
 ## Known limits
 
 - Restored letters, including the other 29 index letters on the zodiac, aren't drawn. Showing them
-  is for step 27c's evidence view.
+  is for step 27e's evidence view.
 - Fragment 28, which the edition leaves unplaced (in col. i or col. iv), isn't drawn.
 - Every line has one pitch, 3.0 mm or narrowed; the original's spacing varied from line to line.
   The numerals at the lines' ends don't line up in a column, as the original's probably did.
 - Col. iv's 14 lines at 5.6 mm wouldn't quite fit the lower plate below its 7.2 mm margin
   (0.75 mm short); only its first 6 lines survive, so none is drawn past the edge.
-- Letters are Helvetica capitals, all one height, not the plates' own letter forms.
+- Letters are the Aegean font's capitals, all one height; of the engraver's own letter forms
+  only the 6 and the dotted Θ are drawn ([lettering.md](lettering.md)).
 
 ## Decisions
 

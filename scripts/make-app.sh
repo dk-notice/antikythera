@@ -8,9 +8,9 @@
 # Why: a bare program isn't treated by macOS as an app of its own, so tools that drive apps by
 # their bundle can't find it; a bundle also gets its own Dock entry. Adapted from Lepine's.
 #
-# The bundle holds the program (Contents/MacOS) and the renderer's resources, its compiled shaders
+# The bundle holds the program (Contents/MacOS), the renderer's resources, its compiled shaders
 # and the studio light (Contents/Resources/Antikythera_Renderer.bundle, where SwiftPM's generated
-# `Bundle.module` looks first). It is signed ad hoc, for this Mac only; scripts/make-release.sh
+# `Bundle.module` looks first), and the engraved letters' font (Antikythera_Geometry.bundle). It is signed ad hoc, for this Mac only; scripts/make-release.sh
 # signs it for other Macs.
 #
 # The icon is rendered by the app itself: the front dial at the epoch, cut out as a disc by
@@ -27,7 +27,7 @@ app=build/Antikythera.app
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$products/Antikythera" "$app/Contents/MacOS/Antikythera"
-cp -R "$products/Antikythera_Renderer.bundle" "$app/Contents/Resources/"
+cp -R "$products/Antikythera_Renderer.bundle" "$products/Antikythera_Geometry.bundle" "$app/Contents/Resources/"
 
 version=$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' Sources/AntikytheraApp/AboutPanel.swift)
 [ -n "$version" ] || { echo "No version found in Sources/AntikytheraApp/AboutPanel.swift"; exit 1; }

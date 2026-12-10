@@ -57,7 +57,9 @@ import Testing
             let mine = drawn[k..<(k + letters.count)]
             k += letters.count
             for (letter, lettering) in zip(letters, mine) {
-                #expect(lettering.text == String(letter.character) && lettering.barred == letter.barred)
+                // Θ is drawn in this engraver's oval form (step 27c).
+                let character = letter.character == "Θ" ? Lettering.ovalTheta : letter.character
+                #expect(lettering.text == String(character) && lettering.barred == letter.barred)
                 #expect(abs(lettering.center.x - (line.start + (Double(letter.place) + 0.5) * Inscription.letterPitch)) < 1e-9,
                         "\(line.part).\(line.number)")
                 #expect(lettering.center.y == line.y && lettering.upDegrees == 0 && !lettering.readFromBack)
