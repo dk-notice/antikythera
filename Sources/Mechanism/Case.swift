@@ -228,9 +228,9 @@ public enum Case {
     public static let mouldingWall = 1.3, mouldingLip = 1.3  // chosen: not published (step 23b)
     public static let beadWidth = 3.0, beadHeight = 1.0  // chosen: not published (step 23b)
     /// How far the moulding stands in front of the Dial Plate. The front's tallest part, the Earth's
-    /// dome, stands about 18.7 mm in front of the plate with the Dragon Hand fitted (q1 under it,
-    /// 18.4 mm), so the cover's plate, behind the lip, is about 1.8 mm clear of it; less with the 354
-    /// ring's lunar-day pointer under the Moon's parts, never under 0.3 mm (`CoverClearanceTests`).
+    /// dome, stands 17.6 mm in front of the plate (q1 under it, 16.9 mm), so the cover's plate,
+    /// behind the lip, is 2.9 mm clear of it; with the 354 ring's lunar-day pointer lifting the
+    /// Moon's parts, 18.7 mm and 1.8 mm (`CoverClearanceTests` keeps at least 0.3 mm).
     public static let mouldingDepth = 23.0  // chosen: not published (step 23b)
     /// The moulding's lip front to back, and the wall's.
     public static var lipSpan: ClosedRange<Double> {

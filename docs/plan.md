@@ -340,10 +340,15 @@ One line per batch: what came back and where it went. The detail is in each batc
   month in Metonic cell 226 now has the edition's line breaks, with a test; one engraving width;
   no ligatures; two stale comments), 1 parked (the bar's proportions, `docs/ideas.md`), 1 half
   taken (licence notes on two tests; IJ2019's text stays in place, "Not taken"). Docs read: an
-  outside review's 12 points applied, then 4 readers' 19 points, 18 corrected (1 is the shared
-  template's wording, under "Workflow changes to upstream" in `state.md`), plus session history
-  removed from 20 pages; the check of the corrections found 6 more, 5 fixed. `state.md` 252 → 205
-  lines: the finished batch's steps, already on their feature pages and in the table, cut.
+  outside review's 12 points applied, then 4 readers' 19 points: 17 corrected, 1 the shared
+  template's wording (under "Workflow changes to upstream" in `state.md`), 1 not taken
+  (`connections.md`'s sample without its two header lines); session history removed from 20 pages.
+  The check of the corrections found 7 more: 4 fixed, 1 already right, 2 not changed (a prompt in
+  `releases.md` not checked against Apple's tool; the v0.5 file name, right since the release). A
+  last check of the lead's own later edits found 8: 7 fixed (four lines on the dome, whose height
+  and clearance were the 354 ring's, now measured for both; a changelog "Fixes" line for things
+  never shipped; a stale tweak; this line), 1 not wrong (`state.md` was 252 lines before the trim). `state.md` 252 → 205 lines: the
+  finished batch's steps, already on their feature pages and in the table, cut.
 - **Batch 4 (step 24, 2026-12-09):** code review 6 points and one suspicion: 2 fixed, 3 to
   `docs/bugs.md` (now step 28d), 2 not taken. Docs read: 48 points, 45 corrected, then 13 more
   from the check of the corrections. Before the checks, the owner found the case 14.5 mm too high

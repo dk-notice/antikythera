@@ -179,6 +179,14 @@ Changes to how we work that aren't specific to this project, to copy back into
 - `/next-step` step 5: give the command that runs the result in its own `bash` block, so it
   gets a Run button; the owner still had to ask for it twice (2026-12-08, 2026-12-09).
 
+- Helper agents (a step run with helpers, step 27k, 2026-12-10), for `/next-step` or `CLAUDE.md`:
+  - Helpers report in a fixed format: one line per finding (`file:line — what's wrong — fix`),
+    then a count. Free-form reports filled the lead's context, and its tallies came out wrong.
+  - Give helpers the project's conventions up front (here: "(owner, date)" tags are kept), or a
+    third of each report flags what the lead then sets aside.
+  - Don't start helpers that read files another helper is still changing; let the writer finish.
+  - The last correction check runs after all other edits, the lead's own included.
+
 ## Where things are
 
 | Doc | Holds |

@@ -24,8 +24,6 @@ since v0.4:
   leaves untranslated, and the index letters, stay Greek. The setting is kept between launches.
   Translations: Iversen and Jones 2019 (CC BY 4.0) and the 2016 *Almagest* inscriptions issue,
   IAM2016 (CC BY-NC 4.0, in its own file outside the MIT license); see `ASSETS.md`.
-- Fixes: the month in Metonic cell 226 is drawn with the edition's line breaks; the `--plates`
-  help lists `dome`.
 
 ## v0.4
 

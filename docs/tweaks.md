@@ -20,14 +20,11 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   half 90`, `camera 70 15 110 0 0 15`, `capture`) no longer gives that view: the window's size
   and the camera's pan have changed since. To do: find a recipe that frames the center tubes
   again, with the case shown, re-capture, and write the recipe under the picture.
-- **The dome is missing from every list of plates** (2026-12-10, docs tidy, widened by an outside
-  review): `Plate.earthDome` (`dome`) works, but the lists typed by hand leave it out:
-  `LaunchOptions.swift`'s doc comment and `usage` (`--plates front,back,…|none`),
-  `ControlCommand.swift` (two help lines), `scripts/control.sh`'s help, `README.md`'s View
-  bullet, `docs/features/case.md`'s sample command, and the "Show" row of
-  `docs/features/window-and-commands.md`'s Settings panel table. To do: build the usage and help
-  lists from `Plate.allCases` (as `Plate.names` already is), add `dome` to the docs, after
-  checking the panel itself shows it.
+- **The dome is missing from some lists of plates** (2026-12-10, docs tidy, widened by an outside
+  review; the app's usage and help and the Settings table got it in step 27k): `Plate.earthDome`
+  (`dome`) works, but `scripts/control.sh`'s help, `README.md`'s View bullet and
+  `docs/features/case.md`'s sample command still leave it out. To do: add it there; better, build
+  the usage and help lists from `Plate.allCases` (as `Plate.names` already is).
 - **UK spellings to US** (owner, 2026-12-10: fix all, no automated check): about 140 places in
   code, tests and docs: moulding (also the part name "Front Cover moulding" and the identifiers
   `frontCoverMoulding`, `mouldingDepth`…), labelled, cancelled and cancelling (also the replies
