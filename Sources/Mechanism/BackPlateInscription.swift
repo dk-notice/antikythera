@@ -75,7 +75,7 @@ public enum BackPlateInscription {
     /// dial. Measured in step 27a on the figure as printed (1389 × 1380 pixels): its scale,
     /// 8.36 pixels a millimeter, from g to the Exeligmos dial's center i (220.8 pixels for
     /// 26.4 mm), checked by the spiral's turns (68.5 pixels, 8.19 mm against 8.2). A line's start
-    /// is its first drawn letter's edge plus 0.45 mm (half a place less half a drawn letter);
+    /// is its first drawn letter's edge plus 0.45 mm (chosen: half a place less half a drawn letter);
     /// where IJ2019 restores a line's beginning differently from IAM2016 (lines 1–4) or reads its
     /// index letters differently (18, 29, 36), the line is placed by the letter named in the
     /// comment, the first both editions read, counted back by its place. Line 0 is wholly lost;
@@ -145,8 +145,8 @@ public enum BackPlateInscription {
     /// own spacing is tighter on Fragment A, 2.3 to 2.7 mm, and the edition's measurement is kept
     /// (owner, 2026-12-09). Each line starts where the drawing starts it, but never nearer the
     /// dials than `margin` (`DialEdge`): this model's Saros scale is a little larger than the
-    /// drawn one. A paragraph's first line still stands out one letter past the next. Worked out
-    /// once.
+    /// drawn one. A paragraph's first line still stands out one letter past the next, or half a
+    /// letter where the dial leaves no room. Worked out once.
     public static let placedLines: [PlacedLine] = {
         let edge = DialEdge(), g = BackLayout.axis("g").position
         return blocks.flatMap { block -> [PlacedLine] in

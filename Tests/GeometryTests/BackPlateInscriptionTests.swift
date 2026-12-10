@@ -161,10 +161,14 @@ import Testing
             #expect(abs(line.y - g.y - drawn.y) <= 5.0, "line \(line.number): \(line.y - g.y) against \(drawn.y)")
             let atDrawn = abs(line.start - g.x - drawn.start) < 1e-9
             let atDial = Inscription.nearestStart(of: line.number, y: line.y, edge: edge).map { abs(line.start - $0) < 1e-9 } ?? false
+            // Pushed out just far enough to stand a whole letter, or half a letter, past the
+            // paragraph's first line above it.
             let afterParagraphStart = index > 0 && Inscription.ecthesis.contains(lines[index - 1].number)
-                && line.start <= lines[index - 1].start - Inscription.ecthesisDepth / 2 + 1e-9
-            #expect(atDrawn || (line.start < g.x + drawn.start && (atDial || afterParagraphStart))
-                    || (Inscription.ecthesis.contains(line.number) && atDial),
+                && [1.0, 0.5].contains { abs(line.start - (lines[index - 1].start - $0 * Inscription.ecthesisDepth)) < 1e-9 }
+            // A paragraph's first line moved towards the dial: to its margin, or a letter past the next.
+            let movedToStandOut = Inscription.ecthesis.contains(line.number) && line.start > g.x + drawn.start
+                && (atDial || (index + 1 < lines.count && abs(line.start - lines[index + 1].start - Inscription.ecthesisDepth) < 1e-9))
+            #expect(atDrawn || (line.start < g.x + drawn.start && (atDial || afterParagraphStart)) || movedToStandOut,
                     "line \(line.number) starts at \(line.start - g.x), drawn at \(drawn.start)")
         }
     }
