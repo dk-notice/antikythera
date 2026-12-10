@@ -64,7 +64,7 @@ trap 'git worktree remove --force "$source" 2>/dev/null' EXIT
 "$source/scripts/make-app.sh"
 app="$source/build/Antikythera.app"
 
-# Inside out: the renderer's resource bundle, then the app, which seals everything in it.
+# Inside out: the resource bundles (the renderer's, Geometry's font), then the app, which seals everything in it.
 for nested in "$app"/Contents/Resources/*.bundle; do
     codesign --force --timestamp --sign "$identity" "$nested"
 done

@@ -6,6 +6,17 @@
 /// tops facing out and reading clockwise, and a line read from the back bent round a small dial,
 /// its tops facing in and reading anticlockwise (the Games dial's festivals).
 public struct Lettering: Sendable, Equatable {
+    /// The papers' "2": the symbol after the second alphabet of index letters, in the Back Plate
+    /// Inscription's line 29 and the Saros dial's cell 213, typed as the digit as F2014 and
+    /// IAM2016 type it. It is drawn as what the editors read it as, a hooked alpha, the papyri's
+    /// numeral 1000 [IAM2016 §4.4 vi, comment to line 29; IJ2019 pp. 487–488] (step 27c).
+    public static let thousandSign: Character = "2"
+    /// Theta as the Back Cover Inscription's engraver cut it, "always a narrow oval with a cross
+    /// stroke", where the other inscriptions have a circle with a central dot [IAM2016 §2.4]
+    /// (step 27c). Typed as Unicode's theta symbol ϴ in the Back Cover's lettering only; its
+    /// typed lines keep Θ, as the edition prints it.
+    public static let ovalTheta: Character = "ϴ"
+
     public let text: String
     /// A bar engraved over the line, as on the second alphabet of index letters [F2014-SI p.5].
     public let barred: Bool

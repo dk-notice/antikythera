@@ -74,12 +74,14 @@ public enum FrontCoverInscription {
     public static let lineSpacing = 2.6   // [IAM2016 §6.2]
     /// The least gap between neighboring letters: a wide letter is narrowed to keep it.
     static let letterGap = 0.2  // chosen: as the other plate inscriptions (step 25b)
-    /// A numeral's bar runs just over its capitals, its middle 0.6 of their height above their
-    /// middle (the stroke 0.12 of it, `LetteringShape.barWidth`): drawn, about 0.06 mm clear of
-    /// its own letters and 0.23 mm of the line above's. The lines are only 0.6 mm apart, too close
-    /// for the bar at its usual height (0.82), and halfway between them it reads as underlining the
-    /// line above.
-    static let barHeight = 0.6  // chosen (step 26b)
+    /// A numeral's bar runs just over its capitals, its middle 0.585 of their height above their
+    /// middle (the stroke 0.12 of it, `LetteringShape.barWidth`): drawn in Aegean, 0.05 mm clear of
+    /// its own capitals and at most half as far from them as from the line above's lowest point
+    /// (`FrontCoverInscriptionTests/barsSitOverTheirOwnLetters`). The lines are only
+    /// 0.6 mm apart, too close for the bar at its usual height (0.82), and halfway between them it
+    /// reads as underlining the line above. A bar over the taller Φ rises to clear it
+    /// (`LetteringShape.barClearance`).
+    static let barHeight = 0.585  // chosen (step 26b; lowered from 0.6 for Aegean's letters, step 27c)
     /// The text's margin from the cover's left and right edges. Line 33's word ἀποκα]ταστάσεις,
     /// its first five letters restored, is taken to begin the line at the margin, as no line
     /// survives with its true beginning. 2 mm is the Back Cover's margin [IAM2016 §5.2], taken for

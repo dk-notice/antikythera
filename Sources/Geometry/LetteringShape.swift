@@ -4,16 +4,35 @@ import Foundation
 import Mechanism
 
 /// Engraved letters on a plate (`Lettering`), as one mesh in plate millimeters: each letter's
-/// outline from a system font through Core Text, flattened into straight pieces and filled, a
+/// outline from the Aegean font through Core Text, flattened into straight pieces and filled, a
 /// slab `depth` thick centered on z = 0, laid on the plate like the engraved lines
-/// (`EngravingShape`). A barred line gets a bar over it, as an engraved strip.
+/// (`EngravingShape`). A barred line gets a bar over it, as an engraved strip. A few letters the
+/// engraver cut in forms the font lacks are drawn instead (`DrawnLetter`).
 public enum LetteringShape {
-    /// Helvetica has the Greek capitals, and a plain, even stroke like an inscription's.
-    public static let fontName = "Helvetica"
+    /// George Douros's Aegean (version 6.14, "free for any use"; `ASSETS.md`): Greek capitals cut
+    /// as even, unserifed strokes like the Mechanism's engraved letters, with the lunate sigma Ϲ,
+    /// Ϛ and the cursive omega ω the plates use. Bundled with this module (owner, 2026-12-09,
+    /// step 27c) and registered for this process only by `registered`.
+    public static let fontName = "Aegean"
+    /// The font file registered with Core Text once, before the first letter is laid out, so
+    /// `fontName` finds it; nothing is installed on the Mac.
+    static let registered: Bool = {
+        guard let url = Bundle.module.url(forResource: "Aegean", withExtension: "ttf") else {
+            preconditionFailure("Aegean.ttf is missing from Geometry's resources")
+        }
+        var error: Unmanaged<CFError>?
+        guard CTFontManagerRegisterFontsForURL(url as CFURL, .process, &error) else {
+            preconditionFailure("Aegean.ttf could not be registered: \(String(describing: error?.takeRetainedValue()))")
+        }
+        return true
+    }()
     /// The bar over a barred line: its stroke and the height of its middle, as fractions of the
     /// capitals' height, so it sits just clear of their tops (at 0.5).
     static let barWidth = 0.12   // chosen: not published (step 5c)
     static let barHeight = 0.82  // chosen: not published (step 5c)
+    /// The least gap between a bar and the tops of the letters under it, as a fraction of the
+    /// capitals' height: a bar over a letter taller than the capitals (Aegean's Φ) rises to keep it.
+    static let barClearance = 0.02  // chosen: 0.04 mm at the Front Cover's 2.0 mm letters (step 27c)
     /// Curves are cut into straight pieces at most this long.
     static let maxCurveStep = 0.05  // millimeters; chosen (step 5c)
 
@@ -46,20 +65,33 @@ public enum LetteringShape {
         return loops.map { $0.map { SIMD2(middle + ($0.x - middle) * scale, $0.y) } }
     }
 
-    /// The bar over a line: just above its capitals, as wide as its letters.
+    /// The bar over a line: just above its capitals, or higher to clear a taller letter under it
+    /// by `barClearance`, as wide as its letters.
     static func bar(over line: Lettering) -> [PlanePoint]? {
         let points = fitted(letterLoops(line.text, height: line.height), to: line.maxWidth).flatMap { $0 }
-        guard let left = points.map(\.x).min(), let right = points.map(\.x).max() else { return nil }
-        let y = line.height * (line.barHeight ?? barHeight)
+        guard let left = points.map(\.x).min(), let right = points.map(\.x).max(),
+              let top = points.map(\.y).max() else { return nil }
+        let y = max(line.height * (line.barHeight ?? barHeight), top + line.height * (barClearance + barWidth / 2))
         return [place(SIMD2(left, y), on: line), place(SIMD2(right, y), on: line)]
     }
 
     /// The letters' outlines in the text's own frame, millimeters: x along the line, y up, the
     /// origin halfway along and halfway up the capitals. Each loop is a closed run of points.
     static func letterLoops(_ text: String, height: Double, font fontName: String = fontName) -> [[SIMD2<Double>]] {
+        precondition(registered)
         let unit = CTFontCreateWithName(fontName as CFString, 1, nil)
         let font = CTFontCreateWithName(fontName as CFString, height / CTFontGetCapHeight(unit), nil)
-        let attributed = NSAttributedString(string: text, attributes: [.init(kCTFontAttributeName as String): font])
+        // A drawn letter is laid out as its stand-in, then drawn in the stand-in's place, found by
+        // its UTF-16 offset, which is what Core Text's string indices count (a drawn letter and its
+        // stand-in are one unit each, so the offsets agree).
+        var drawn: [Int: DrawnLetter] = [:]
+        var place = 0
+        for character in text {
+            if fontName == Self.fontName, let letter = DrawnLetter(character) { drawn[place] = letter }
+            place += character.utf16.count
+        }
+        let laidOut = drawn.isEmpty ? text : String(text.map { DrawnLetter($0)?.standIn ?? $0 })
+        let attributed = NSAttributedString(string: laidOut, attributes: [.init(kCTFontAttributeName as String): font])
         let ctLine = CTLineCreateWithAttributedString(attributed)
         let width = CTLineGetTypographicBounds(ctLine, nil, nil, nil)
         let offset = SIMD2(-width / 2, -CTFontGetCapHeight(font) / 2)
@@ -68,20 +100,27 @@ public enum LetteringShape {
             let count = CTRunGetGlyphCount(run)
             var glyphs = [CGGlyph](repeating: 0, count: count)
             var positions = [CGPoint](repeating: .zero, count: count)
+            var indices = [CFIndex](repeating: 0, count: count)
             CTRunGetGlyphs(run, CFRange(location: 0, length: count), &glyphs)
             CTRunGetPositions(run, CFRange(location: 0, length: count), &positions)
+            CTRunGetStringIndices(run, CFRange(location: 0, length: count), &indices)
             let runFont = (CTRunGetAttributes(run) as NSDictionary)[kCTFontAttributeName as String] as! CTFont
             let isFallback = CTFontCopyPostScriptName(runFont) != CTFontCopyPostScriptName(font)
-            for (glyph, position) in zip(glyphs, positions) {
-                guard let path = CTFontCreatePathForGlyph(runFont, glyph, nil) else { continue }
+            for ((glyph, position), index) in zip(zip(glyphs, positions), indices) {
                 let shift = SIMD2(Double(position.x), Double(position.y)) + offset
+                if let letter = drawn[index] {
+                    loops += letter.loops(in: runFont, replacing: glyph).map { $0.map { $0 + shift } }
+                    continue
+                }
+                guard let path = CTFontCreatePathForGlyph(runFont, glyph, nil) else { continue }
                 var glyphLoops = flatten(path)
-                // A letter from another font (Ϛ, which Helvetica lacks) whose top stands above the
-                // capitals is scaled down about its foot to their height, as the plate's numerals
-                // stand no taller than its letters (J2020 writes 16 as ΙC).
+                // A letter from another font whose top stands above the capitals is scaled down
+                // about its foot to their height, as the plate's numerals stand no taller than its
+                // letters (J2020 writes 16 as ΙC). Aegean has every letter the plates use, so
+                // this guards only against a letter added later that it lacks.
                 let top = glyphLoops.flatMap { $0 }.map(\.y).max() ?? 0
                 let cap = CTFontGetCapHeight(font)
-                if isFallback, top > cap * 1.02 {  // chosen: Helvetica's own Greek stands 1.6% above its cap height (step 25a)
+                if isFallback, top > cap * 1.02 {  // chosen: a fallback letter 2% over the capitals is scaled (step 25a)
                     glyphLoops = glyphLoops.map { $0.map { $0 * (cap / top) } }
                 }
                 loops += glyphLoops.map { $0.map { $0 + shift } }
