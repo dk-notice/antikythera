@@ -126,7 +126,7 @@ struct SettingsPanel: View {
             } header: {
                 Text("Lettering")
             } footer: {
-                note("Greek engraves the dials' words in capitals, as the plates have them. English engraves them as the edition translates them: numbers in digits, months spelled in Latin letters, the zodiac by what its Greek names mean (the Claws were not yet Libra). The index letters and the long inscriptions stay Greek.")
+                note("Greek engraves the dials' words in capitals, as the plates have them. English engraves them as the edition translates them: numbers in digits, months spelled in Latin letters, the zodiac by what its Greek names mean (the Claws were not yet Libra). The Back Plate Inscription follows it, in its editors' translation; the other long inscriptions and the index letters stay Greek.")
             }
             Section {
                 ForEach(Plate.allCases, id: \.self) { plate in

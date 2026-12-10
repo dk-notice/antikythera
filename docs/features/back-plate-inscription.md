@@ -188,17 +188,8 @@ launch and draws the one the setting picks.
     and English.
   - `lettersDontTouch`: no two letters' boxes overlap, bars included; in English, no two lines'.
   - `englishLinesStartWhereTheGreekDo`: each English line's ink starts `firstLetterInset` inside
-    its Greek line's start, at its Greek line's height; the index rows' Greek letters as in Greek.
+    its Greek line's start, at its Greek line's height; the index rows' Greek letters, in order.
   - `englishLinesStayReadable`: no English line squeezed below 0.7 nor drawn below 85% of 1.6 mm.
-- `EnglishLetteringTests/bracketsMarkTheRestoredLetters`: a typed line's capitals, its brackets
-  taking no place, the letters inside them restored, `·` a blank.
-- `EnglishLetteringTests/backPlateLinesHaveIJ2019sTranslation`: every ordinary line and no index
-  row has English; line 0 wholly restored, line 16 wholly read, line 5's restored letters RTHEAST
-  and T.
-- `LetteringFontTests/englishLettersComeFromTheFontAsTheyAre`: the English lines' letters and
-  punctuation are the font's own glyphs.
-- `CutawayTests/everyDrawnMeshIsClosed`: draws each language, so the English parts' labels are
-  built and checked too.
   - `barsSitOverTheirOwnLetters`: each of the four bars, restored letters drawn too, is clear of
     its own letter and at most half as far from it as from the line above (or, under a short
     line, from where its letters would be).
@@ -209,6 +200,15 @@ launch and draws the one the setting picks.
     distances from the drawn heights add up to nothing), no line, line 0 included, more than
     1.5 mm from its drawn height; each line starting where drawn, unless the dials hold it off
     or a paragraph's first line moves for standing out.
+- `EnglishLetteringTests/bracketsMarkTheRestoredLetters`: a typed line's capitals, its brackets
+  taking no place, the letters inside them restored, `·` a blank.
+- `EnglishLetteringTests/backPlateLinesHaveIJ2019sTranslation`: every ordinary line and no index
+  row has English; line 0 wholly restored, line 16 wholly read, line 5's restored letters RTHEAST
+  and T.
+- `LetteringFontTests/englishLettersComeFromTheFontAsTheyAre`: the English lines' letters and
+  punctuation are the font's own glyphs.
+- `CutawayTests/everyDrawnMeshIsClosed`: draws each language, so the English parts' labels are
+  built and checked too.
 - `LayoutDrawingTests/drawingShowsEveryAxisCellAndPointer`: a text in the drawing for every letter,
   and a barred Π.
 - `ReferenceImageTests` (`back-quarter-year`): re-approved with the inscription (step 25b), and
@@ -252,13 +252,13 @@ launch and draws the one the setting picks.
 ## Known limits
 
 - The restored letters show only in the evidence view's tint ([evidence-view.md](evidence-view.md)).
+  The lost lunar paragraphs on the plate's left side and upper right corner aren't drawn: no
+  edition restores them.
 - In English, a line's read and restored words are as the translation brackets them, which needn't
   match the Greek letter for letter (line 6's "[sub]side" against the Greek's [κατ]αλήγουσι).
   The English is drawn in the font's own spacing, not in the Greek's places.
 - The English is IJ2019's translation word for word, its parentheses ("medium-(sized)") and
   punctuation included; the plate's Greek has neither.
-  The lost lunar paragraphs on the plate's left side and upper right corner aren't drawn: no
-  edition restores them.
 - The lines' spacing follows Iversen's drawing (2.47 and 2.93 mm), tighter than the edition's
   stated mean of 3.0 mm, most on Fragment A.
 - Lines 20 and 22 are squeezed further than the ±15% spread measured [IAM2016 §4.4 vi] (to 76%

@@ -74,6 +74,7 @@ scripts/control.sh lettering english
   `BackDialInscriptions.swift`, `GlyphMarks.swift`: each dial's words in either language.
 - `Sources/Geometry/LetteringShape.swift`: the engraver's forms on Greek lines only;
   `FrontScalesShape.swift`: the front scales in either language.
+- `Sources/Mechanism/BackPlateInscription.swift`: the Back Plate Inscription's English (step 27i).
 - `Sources/AntikytheraApp/`: `FrontDial.swift`, `MechanismScene.swift` (both languages' meshes),
   `Viewer.swift`, `ControlCommand.swift`, `LaunchOptions.swift`, `SavedSettings.swift`,
   `SettingsPanel.swift`, `AntikytheraApp.swift` (the View menu), `Movie.swift`.
@@ -107,6 +108,8 @@ scripts/control.sh lettering english
 - The live window (`--control`): `lettering english`, captures of both faces, the tint showing
   THOTH and MESORE (unread) in blue and CLAWS in bronze, `lettering latin` refused (one-off,
   step 27h).
+- The Back Plate Inscription's English: its own page's tests and checks
+  ([back-plate-inscription.md](back-plate-inscription.md), step 27i).
 
 ## Not checked
 
@@ -119,7 +122,7 @@ scripts/control.sh lettering english
   that matches Χ.
 - The Back Cover, Front Cover and Parapegma inscriptions are Greek in both settings until step 27j.
 - The layout drawings (`--layout`) are Greek only.
-- Both languages' meshes for the dials' words are built at launch, twice what Greek alone needs
+- Both languages' meshes for the dials' words and the Back Plate Inscription are built at launch, twice what Greek alone needs
   (launch time not measured).
 
 ## Decisions
