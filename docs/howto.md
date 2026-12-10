@@ -153,7 +153,10 @@ Every step leaves the docs as true as the code (`CLAUDE.md`). Before merging:
 
 A cleanup must not change behavior. Before starting, record what the code produces on the old
 commit (stored reference outputs, a throwaway test that writes results to a file in a stable
-form, e.g. JSON with sorted keys); do the same on the new commit and compare byte for byte. Delete
+form, e.g. JSON with sorted keys); record it twice and compare the two first: something can
+change from run to run on unchanged code (an order taken from a dictionary, a timestamp), and
+it is cheaper to find that before the cleanup. Then do the same on the new commit and compare
+byte for byte. Delete
 the throwaway test and record the check as a one-off ("Docs for a step", 6). A tidy-up that could
 change a result's last digit is left alone, even where the code repeats itself.
 
@@ -178,8 +181,9 @@ one merge commit on `main`, so it can be undone as a unit.
 - **Look at an earlier version:** commit or put aside any changes first, then `git checkout v1.1`
   (or any commit), build and try it, then `git checkout main` and build again. Looking changes
   nothing in git.
-- **Abandon a step that was never merged:** `git checkout main`, then `git branch -D <branch>`.
-  Only the owner does this; Claude never deletes an unmerged branch.
+- **Abandon a step that was never merged:** first keep a way back: `git tag dropped/<branch>
+  <branch>` and `git push origin dropped/<branch>`. Then `git checkout main` and
+  `git branch -D <branch>`. Only the owner runs the `-D`; Claude never deletes an unmerged branch.
 - Never `git reset --hard` or force-push on `main` once it's pushed: revert instead.
 
 A later step that built on the undone one may break even when the revert goes through; the tests
@@ -189,6 +193,13 @@ will say so.
 
 Before tagging a batch (`docs/plan.md`, Part 2). Note what each found under "Batch-end checks" in
 `docs/plan.md`.
+
+### Is the part done?
+
+At the end of a part (or a release), go through its "done when" list (`state.md`, or the part's
+section of `docs/plan.md`) one condition at a time, and name for each the test that holds it or
+the run that shows it, then run it. A condition with neither is a gap: fix it or raise it with
+the owner before tagging.
 
 ### Code-only read of the docs
 
@@ -237,11 +248,10 @@ and the rules a step must respect.
 
 ### Project-specific checks
 
-- **Is the part done?** At the end of a part or release that has a "done when" list in
-  `docs/plan.md` (none open now; Part 1's was met at `v0.1` and is in git history), go through it and name, for each condition, the test that holds it or the run
-  that shows it; run `--readout` and `--render` (front, back, `--plates none`) at both ends of
-  the stated date range and look at the pictures, and write a short `--video`. A condition with
-  neither is a gap to fix or to raise with the owner before tagging.
+- **Is the part done?** (the shared procedure above), for this project: also run `--readout`
+  and `--render` (front, back, `--plates none`) at both ends of the stated date range and look at
+  the pictures, and write a short `--video`. No part has an open "done when" list now; Part 1's
+  was met at `v0.1` and is in git history.
 
 ## Project additions
 
