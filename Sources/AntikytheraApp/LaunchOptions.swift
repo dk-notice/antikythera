@@ -3,15 +3,15 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
 ///         opens the window, running from the date if --run says how fast (`Running.speed`),
 ///         with its Settings panel shown if --settings asks and its control bar hidden if --no-bar does;
 ///         starting from the settings saved at its last use (`SavedSettings`), the options given
 ///         here replacing them for this launch, or from the defaults with --defaults;
 ///         --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <w>x<h>]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
-///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [--labels on|off] [<reset>] … [--anchor faithful|<date>]
+///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] … [--anchor faithful|<date>]
 ///         writes a movie of the date range (`Movie`): 10 seconds at 30 frames a second, 1920x1080
 ///         H.264 with the date caption, unless told otherwise; manual settings count as set right at --from
 ///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
@@ -61,6 +61,10 @@ import Mechanism
 /// `--labels on|off` (the window, `--render` and `--video`) stamps each gear's, plate's and bracket's name,
 /// teeth and source on it (`GearLabels`, `PartLabels`, steps 20b, 20c); off by default.
 ///
+/// `--lettering greek|english` (the window, `--render` and `--video`) engraves the dials' words
+/// in Greek capitals, as the plate has them (the default), or in English (`EnglishLettering`,
+/// step 27h).
+///
 /// `--train <output>|all` (`--render`, `--video` and `--layout`) draws only that output's train (`Trains`):
 /// sun, date, moon, nodes, mercury, venus, mars, jupiter, saturn, metonic, saros, exeligmos, games
 /// or callippic; all, the default, draws every part. With `--layout` it draws the train flat
@@ -107,6 +111,8 @@ struct LaunchOptions: Equatable {
     var evidence = EvidenceView.off
     /// `--labels on`: each gear, plate and bracket drawn with its label (steps 20b, 20c); off by default.
     var labels = false
+    /// `--lettering english`: the dials' words in English (step 27h); Greek by default.
+    var lettering = LetteringLanguage.greek
     /// `--train <output>`: only that train drawn; nil, every part.
     var train: Trains.Output?
     /// `--explode <amount>` with `--render`: how far apart the parts are drawn (`ExplodedView`).
@@ -140,9 +146,9 @@ struct LaunchOptions: Equatable {
     var savedSettings = true
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display,main,case,front-cover,back-cover|none] [<evidence>] [--labels on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display,main,case,front-cover,back-cover|none] [--train <output>|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <width>x<height>]
-               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display,main,case,front-cover,back-cover|none] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display,main,case,front-cover,back-cover|none] [--train <output>|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <width>x<height>]
+               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
@@ -316,6 +322,11 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--labels needs on or off"))
                 }
                 options.labels = shown
+            case "--lettering":
+                guard let text = rest.popFirst(), let language = LetteringLanguage(rawValue: text) else {
+                    return .failure(CommandError("--lettering needs greek or english"))
+                }
+                options.lettering = language
             case "--train":
                 guard let text = rest.popFirst(), text == "all" || Trains.Output(rawValue: text) != nil else {
                     return .failure(CommandError("--train needs all or one of \(Trains.Output.allCases.map(\.rawValue).joined(separator: ", "))"))
@@ -462,7 +473,7 @@ struct LaunchOptions: Equatable {
         if (readout || glyphs || layout != nil) && arguments.contains("--plates") {
             return .failure(CommandError("--plates is for the window, --render and --video"))
         }
-        if readout || glyphs || layout != nil, let option = ["--evidence", "--hypothetical", "--labels"].first(where: arguments.contains) {
+        if readout || glyphs || layout != nil, let option = ["--evidence", "--hypothetical", "--labels", "--lettering"].first(where: arguments.contains) {
             return .failure(CommandError("\(option) is for the window, --render and --video"))
         }
         if (glyphs || layout != nil) && arguments.contains("--pointer-reset") {

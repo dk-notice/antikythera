@@ -2,7 +2,7 @@ import Foundation
 import Mechanism
 
 /// The Settings panel's choices kept for the next launch (step 12): every reconstruction option,
-/// the evidence view, the labels and the plates. Each is kept as the command-line option that sets it, with
+/// the evidence view, the labels, the lettering and the plates. Each is kept as the command-line option that sets it, with
 /// its value (`--dragon-hand` → `on`), so a launch reads them back through `LaunchOptions.parse`,
 /// the same checks as anything typed; the options given on the command line replace those saved
 /// for that launch only.
@@ -29,7 +29,7 @@ struct SavedSettings {
 
     /// The command-line options kept, in the order they're read back. `--sun-distance` goes only
     /// with `--moon-phase carman-di-cocco`, so the two are kept and read back as a pair.
-    static let options = ["--plates", "--evidence", "--hypothetical", "--labels", "--pointer-reset", "--leap-step", "--moon-phase",
+    static let options = ["--plates", "--evidence", "--hypothetical", "--labels", "--lettering", "--pointer-reset", "--leap-step", "--moon-phase",
                           "--calendar-ring", "--planet-calibration", "--dragon-hand", "--anchor"]
 
     /// The saved settings as command-line arguments, leaving out those `given` names (the command
@@ -66,6 +66,7 @@ struct SavedSettings {
         case .evidence(let tint): keep("--evidence", tint ? "on" : "off")
         case .hypothetical(let shown): keep("--hypothetical", shown ? "shown" : "hidden")
         case .labels(let shown): keep("--labels", shown ? "on" : "off")
+        case .lettering(let language): keep("--lettering", language.rawValue)
         case .pointerReset(let manual): keep("--pointer-reset", manual ? "manual" : "auto")
         case .leapStep(let manual): keep("--leap-step", manual ? "manual" : "auto")
         case .moonPhase(.differential):

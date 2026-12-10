@@ -95,7 +95,7 @@ enum LayoutDrawing {
             lines.append(##"<polyline class="scale-edge" points="\##(run.map { "\(f(x($0))),\(f(y($0)))" }.joined(separator: " "))" fill="none" stroke="#6b5a3a" stroke-width="0.15"/>"##)
         }
         if spiral == BackDialLayout.saros {
-            lines += EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark).map { glyphLine($0) }
+            lines += EclipseGlyphs.all.flatMap { BackDialLayout.glyphMark($0) }.map { glyphLine($0) }
         } else {
             for divider in BackDialLayout.skippedDayDividers() {
                 lines.append(line(divider.inner, divider.outer, color: "#6b5a3a", width: 0.15, kind: "skipped-day-divider"))

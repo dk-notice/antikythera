@@ -60,14 +60,29 @@ extension BackDialLayout {
         return tens[n / 10] + units[n % 10]
     }
 
+    /// A number as the dials write it: a Greek numeral, or in English in digits (step 27h).
+    public static func numeral(_ n: Int, _ language: LetteringLanguage) -> String {
+        language == .greek ? greekNumeral(n) : String(n)
+    }
+
+    /// A Greek line of a dial's words put in English: a name's lines spelled in Latin letters
+    /// (`EnglishLettering.transliterated`), anything else said as `english`.
+    static func inEnglish(_ lines: [Lettering], names: Range<Int>) -> [Lettering] {
+        let spelled = EnglishLettering.transliterated(lines[names].map(\.text))
+        return lines.enumerated().map { k, line in
+            names.contains(k) ? line.saying(spelled[k - names.lowerBound].text, places: spelled[k - names.lowerBound].places) : line
+        }
+    }
+
     // MARK: The Metonic dial
 
     /// The lines in Metonic cell `cell` (1 ... 235), outermost first: the year sign and number in
     /// the first month of each year, then the month's name (its shortest form in a cell that loses
     /// room to the shared strip). Placed as the glyphs are on the Saros dial: centered in the
     /// cell's strip, on the line through its middle, tops facing out; each line kept between the
-    /// cell's dividers.
-    public static func monthLettering(cell: Int) -> [Lettering] {
+    /// cell's dividers. In English the year reads "YR 1" and the month is spelled in Latin
+    /// letters, line by line as the Greek is split.
+    public static func monthLettering(cell: Int, _ language: LetteringLanguage = .greek) -> [Lettering] {
         let month = MetonicCalendar.month(inCell: cell)
         let forms = monthLines[month.number - 1]
         let turn = (cell - 1) / 47 + 1
@@ -78,8 +93,11 @@ extension BackDialLayout {
             : turn <= 3 ? forms.narrow : forms.wide
         let lines = year + name
         let lost = MarkingEvidence.lostPlaces(in: lines, reading: MarkingEvidence.metonicReadings[cell])
-        return zip(cellLettering(lines.map { ($0, false) }, in: metonic, cell: cell,
-                                 height: monthLetterHeight, spacing: monthLineSpacing), lost).map { $0.losing($1) }
+        let greek = zip(cellLettering(lines.map { ($0, false) }, in: metonic, cell: cell, height: monthLetterHeight,
+                                      spacing: monthLineSpacing, cornersInside: language == .english), lost).map { $0.losing($1) }
+        guard language == .english else { return greek }
+        let english = inEnglish(greek, names: year.count ..< greek.count)
+        return year.isEmpty ? english : [english[0].saying(EnglishLettering.year(month.year))] + english.dropFirst()
     }
 
     /// Lines centered in a spiral's cell, top to bottom, on the line through the cell's middle,
@@ -88,8 +106,12 @@ extension BackDialLayout {
     /// junction of the two spirals, to where its half of the shared strip ends
     /// (`ownScaleOuterRadius`); where that leaves less room than the lines need, with
     /// `letterMargin` at each end, the letters and their spacing shrink together to fit.
+    /// With `cornersInside`, each line is also kept narrow enough that its top corners keep
+    /// `engravingClearance` from the next turn's slot: a straight line's ends reach farther out
+    /// than its middle, which the Greek's short lines never feel but English's wider ones do
+    /// (step 27h).
     static func cellLettering(_ lines: [(text: String, barred: Bool)], in spiral: Spiral, cell: Int,
-                              height: Double, spacing: Double) -> [Lettering] {
+                              height: Double, spacing: Double, cornersInside: Bool = false) -> [Lettering] {
         let degrees = (Double(cell) - 0.5) * 360 / spiral.cellsPerTurn
         let inner = spiral.scaleInnerRadius(degreesPastStart: degrees)
         let outer = spiral.scaleOuterRadius(degreesPastStart: degrees) - roomLost(in: spiral, cell: cell)
@@ -101,9 +123,27 @@ extension BackDialLayout {
         let top = middle + Double(lines.count - 1) / 2 * spacing * fit
         return lines.enumerated().map { k, line in
             let radius = top - Double(k) * spacing * fit
+            var maxWidth = chord(radius: radius - height * fit / 2, degrees: 360 / spiral.cellsPerTurn) - 2 * letterMargin
+            if cornersInside {
+                // The top corners, half the width either way along the line from the top of its
+                // middle (a little above the capitals, for round letters' overshoot), narrowed in
+                // small steps until both clear the slot.
+                let overshoot = 0.03  // chosen: the least that keeps every English line clear (step 27h)
+                let step = 0.05       // chosen: fine against letters about 1.4 mm high (step 27h)
+                let middle = spiral.point(radius: radius, degreesPastStart: degrees)
+                let top = spiral.point(radius: radius + height * fit / 2 + overshoot, degreesPastStart: degrees)
+                let rise = top.distance(to: middle)
+                let along = (x: -(top.y - middle.y) / rise, y: (top.x - middle.x) / rise)
+                func clears(_ width: Double) -> Bool {
+                    [-1.0, 1].allSatisfy { side in
+                        let corner = PlanePoint(x: top.x + side * along.x * width / 2, y: top.y + side * along.y * width / 2)
+                        return spiral.distanceToSlotLine(corner) >= slotWidth / 2 + engravingClearance
+                    }
+                }
+                while maxWidth > step, !clears(maxWidth) { maxWidth -= step }
+            }
             return Lettering(text: line.text, barred: line.barred, center: spiral.point(radius: radius, degreesPastStart: degrees),
-                             upDegrees: up, height: height * fit,
-                             maxWidth: chord(radius: radius - height * fit / 2, degrees: 360 / spiral.cellsPerTurn) - 2 * letterMargin)
+                             upDegrees: up, height: height * fit, maxWidth: maxWidth)
         }
     }
 
@@ -141,17 +181,18 @@ extension BackDialLayout {
 
     /// The skipped days inside the innermost turn, each in its partial cell (e1 ... e47) on the
     /// radius of the months it applies to (`MetonicCalendar.skippedDayByRadius`), tops facing out.
-    public static func skippedDayLettering() -> [Lettering] {
+    public static func skippedDayLettering(_ language: LetteringLanguage = .greek) -> [Lettering] {
         MetonicCalendar.skippedDayByRadius.keys.sorted().map { radius in
             let degrees = (Double(radius) - 0.5) * 360 / metonic.cellsPerTurn
             let edge = metonic.slotPoint(degreesPastStart: degrees).distance(to: metonic.center) - slotWidth / 2
             let middle = edge - skippedDayStripDepth / 2
-            return Lettering(text: greekNumeral(MetonicCalendar.skippedDayByRadius[radius]!), barred: false,
+            return Lettering(text: numeral(MetonicCalendar.skippedDayByRadius[radius]!, language), barred: false,
                              center: metonic.point(radius: middle, degreesPastStart: degrees),
                              upDegrees: (metonic.start + degrees).truncatingRemainder(dividingBy: 360),
                              height: smallLetterHeight,
                              maxWidth: chord(radius: middle - smallLetterHeight / 2, degrees: 360 / metonic.cellsPerTurn) - 2 * letterMargin)
                 .losingAll(MarkingEvidence.skippedDayReadings[radius] == nil)  // [IAM2016 §4.4 ii] (step 27f)
+                .written(in: language)
         }
     }
 
@@ -170,8 +211,8 @@ extension BackDialLayout {
     /// The Games dial's inscriptions: inside each quadrant its year number, outside it two lines
     /// with the year's two festivals, the first nearer the rim. This is the one dial whose letters'
     /// tops face its center, so they read anticlockwise, the way its pointer runs [IAM2016 §4.4
-    /// iii, §4.5 p.174].
-    public static func gamesLettering() -> [Lettering] {
+    /// iii, §4.5 p.174]. In English, "YR 1" and the edition's names (`EnglishLettering`).
+    public static func gamesLettering(_ language: LetteringLanguage = .greek) -> [Lettering] {
         let r = games.radius
         return (1...4).flatMap { year -> [Lettering] in
             let middle = gamesQuadrantMiddle(year: year)
@@ -186,24 +227,28 @@ extension BackDialLayout {
                 Lettering(text: name, inwardAround: games.center, radius: first + Double(k) * smallLineSpacing,
                           clockwiseFromTwelveSeenFromBack: middle, height: smallLetterHeight).losing(lost[k])
             }
-            return [number] + names
+            guard language == .english else { return [number] + names }
+            return [number.saying(EnglishLettering.year(year))]
+                + names.enumerated().map { k, name in name.saying(EnglishLettering.festivalNames[year - 1][k]) }
         }
     }
 
     /// The Exeligmos dial's hours: Η (8) in the sector after the 5 o'clock divider and ΙϚ (16) in
     /// the one after the 9 o'clock divider; the first sector is blank [IAM2016 §4.4 v; J2020 §2].
-    /// Inside the dial, tops facing out, as its pointer runs clockwise.
-    public static func exeligmosLettering() -> [Lettering] {
+    /// Inside the dial, tops facing out, as its pointer runs clockwise. In English, in digits.
+    public static func exeligmosLettering(_ language: LetteringLanguage = .greek) -> [Lettering] {
         [(2, 8), (3, 16)].map { sector, hours in
             let middle = exeligmos.zero + 120 * (Double(sector) - 0.5)
-            return Lettering(text: greekNumeral(hours), barred: false,
+            return Lettering(text: numeral(hours, language), barred: false,
                              center: exeligmos.center.movedSeenFromBack(exeligmos.radius * 0.6, clockwiseFromTwelve: middle),  // chosen (step 25a)
                              upDegrees: middle, height: smallLetterHeight)
+                .written(in: language)
         }
     }
 
     /// Every inscription of this file, for drawing as one mesh.
-    public static func dialInscriptions() -> [Lettering] {
-        (1...metonic.cells).flatMap(monthLettering(cell:)) + skippedDayLettering() + gamesLettering() + exeligmosLettering()
+    public static func dialInscriptions(_ language: LetteringLanguage = .greek) -> [Lettering] {
+        (1...metonic.cells).flatMap { monthLettering(cell: $0, language) } + skippedDayLettering(language)
+            + gamesLettering(language) + exeligmosLettering(language)
     }
 }

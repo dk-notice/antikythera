@@ -135,6 +135,16 @@ import Mechanism
         #expect(try #require(parse("--evidence off --hypothetical shown")).evidence == .off)
     }
 
+    /// The dials' words are Greek unless English is asked for, for the window, `--render` and
+    /// `--video` alike (step 27h).
+    @Test func letteringIsGreekUnlessAskedFor() throws {
+        #expect(try #require(parse("--render a.png")).lettering == .greek)
+        #expect(try #require(parse("--render a.png --lettering english")).lettering == .english)
+        #expect(try #require(parse("--lettering english")).lettering == .english)
+        #expect(try #require(parse("--video a.mp4 --from -204-05-12 --to -204-06-12 --lettering english")).lettering == .english)
+        #expect(try #require(parse("--lettering greek")).lettering == .greek)
+    }
+
     /// Gear labels are off unless asked for, for the window, `--render` and `--video` alike.
     @Test func labelsAreOffUnlessAskedFor() throws {
         #expect(try #require(parse("--render a.png")).labels == false)
@@ -155,7 +165,9 @@ import Mechanism
                      "--glyphs --plates back", "--evidence", "--evidence maybe", "--hypothetical off",
                      "--readout --evidence on", "--glyphs --hypothetical hidden", "--layout a.svg --evidence on",
                      "--labels", "--labels maybe", "--readout --labels on", "--layout a.svg --labels on",
-                     "--connections --labels on", "--train moon --labels on"] {
+                     "--connections --labels on", "--train moon --labels on",
+                     "--lettering", "--lettering latin", "--readout --lettering english", "--layout a.svg --lettering english",
+                     "--glyphs --lettering english"] {
             #expect(parse(line) == nil, "\(line)")
         }
     }

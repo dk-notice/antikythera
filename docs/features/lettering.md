@@ -16,6 +16,10 @@ the font doesn't have are drawn instead, from the editors' descriptions [IAM2016
 The bars over numerals and index letters are drawn as before (`LetteringShape`), and a bar rises
 to clear a letter taller than the capitals: Aegean's Φ stands about 7% above and below them.
 
+With the Lettering setting on English ([english-lettering.md](english-lettering.md)), the dials'
+English words are the font's own letters and digits: an English line's 2 is a digit, never the
+hooked alpha.
+
 ## How to use it
 
 Nothing to switch: every view, `--render`, `--video` and the control channel's `capture` draw the

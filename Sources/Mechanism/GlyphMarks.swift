@@ -17,7 +17,7 @@ public struct Lettering: Sendable, Equatable {
     /// typed lines keep Θ, as the edition prints it.
     public static let ovalTheta: Character = "ϴ"
 
-    public let text: String
+    public internal(set) var text: String
     /// A bar engraved over the line, as on the second alphabet of index letters [F2014-SI p.5].
     public let barred: Bool
     /// The middle of the line: halfway along it, halfway up its capital letters.
@@ -47,6 +47,9 @@ public struct Lettering: Sendable, Equatable {
     /// (`MarkingEvidence`, step 27f). Empty: every letter survives, or the line is classed whole
     /// with its part.
     public var lost: Set<Int> = []
+    /// The language the line is written in: Greek, cut in the engraver's own letter forms
+    /// (`Lettering.thousandSign`, the 6, the thetas), or English, whose 2 is a digit (step 27h).
+    public var language = LetteringLanguage.greek
 
     /// The same line with the letters at `places` lost.
     public func losing(_ places: Set<Int>) -> Lettering {
@@ -126,8 +129,9 @@ extension BackDialLayout {
     /// next turn (or its half of the strip shared with the Metonic dial), on the line through the
     /// middle of the cell (`cellLettering`). The letters' tops face outward:
     /// the Saros pointer turns clockwise, and the dials' inscriptions are written so their reading
-    /// direction is forward in time [IAM2016 p.174].
-    public static func glyphMark(_ glyph: EclipseGlyphs.Glyph) -> [Lettering] {
+    /// direction is forward in time [IAM2016 p.174]. In English the symbols read MOON and SUN;
+    /// the index letter stays Greek, as it names a line of the Back Plate Inscription (step 27h).
+    public static func glyphMark(_ glyph: EclipseGlyphs.Glyph, _ language: LetteringLanguage = .greek) -> [Lettering] {
         // "Α2" → Α with a bar; "Α1" → Α; "2", "3", "4" (after Ω2) as they are.
         let index = glyph.index
         let letter = index.count == 2 ? String(index.prefix(1)) : index
@@ -137,7 +141,13 @@ extension BackDialLayout {
         let reading = MarkingEvidence.glyphReadings[glyph.cell]
         let read = [glyph.isLunar ? reading?.lunar == true : nil, glyph.isSolar ? reading?.solar == true : nil,
                     reading?.index == glyph.index].compactMap { $0 }
-        return zip(cellLettering(lines, in: saros, cell: glyph.cell, height: glyphLetterHeight, spacing: glyphLineSpacing), read)
+        let greek = zip(cellLettering(lines, in: saros, cell: glyph.cell, height: glyphLetterHeight, spacing: glyphLineSpacing), read)
             .map { line, isRead in line.losingAll(!isRead) }
+        guard language == .english else { return greek }
+        // The last line is the index letter, which may itself be a Σ or an Η.
+        return greek.enumerated().map { k, line in
+            guard k < greek.count - 1 else { return line }
+            return line.saying(line.text == "Σ" ? EnglishLettering.moon : EnglishLettering.sun)
+        }
     }
 }

@@ -74,7 +74,7 @@ public enum LetteringShape {
     /// The line's letters as filled outlines on the plate, in `font` (a PostScript name): all of
     /// them, or only the surviving or lost ones, laid out and squeezed as the whole line.
     public static func outlines(of line: Lettering, font: String = fontName, drawing letters: Letters = .all) -> [Outline] {
-        let glyphs = letterGlyphs(line.text, height: line.height, font: font)
+        let glyphs = letterGlyphs(line.text, height: line.height, font: font, engraversForms: line.language == .greek)
         let all = fitted(glyphs.map(\.loops).flatMap { $0 }, to: line.maxWidth)
         // Pick the chosen letters' loops out of the fitted whole, glyph by glyph.
         var next = all.makeIterator()
@@ -98,7 +98,8 @@ public enum LetteringShape {
     /// The bar over a line: just above its capitals, or higher to clear a taller letter under it
     /// by `barClearance`, as wide as its letters.
     static func bar(over line: Lettering) -> [PlanePoint]? {
-        let points = fitted(letterLoops(line.text, height: line.height), to: line.maxWidth).flatMap { $0 }
+        let points = fitted(letterLoops(line.text, height: line.height, engraversForms: line.language == .greek),
+                            to: line.maxWidth).flatMap { $0 }
         guard let left = points.map(\.x).min(), let right = points.map(\.x).max(),
               let top = points.map(\.y).max() else { return nil }
         let y = max(line.height * (line.barHeight ?? barHeight), top + line.height * (barClearance + barWidth / 2))
@@ -107,13 +108,16 @@ public enum LetteringShape {
 
     /// The letters' outlines in the text's own frame, millimeters: x along the line, y up, the
     /// origin halfway along and halfway up the capitals. Each loop is a closed run of points.
-    static func letterLoops(_ text: String, height: Double, font fontName: String = fontName) -> [[SIMD2<Double>]] {
-        letterGlyphs(text, height: height, font: fontName).flatMap(\.loops)
+    static func letterLoops(_ text: String, height: Double, font fontName: String = fontName,
+                            engraversForms: Bool = true) -> [[SIMD2<Double>]] {
+        letterGlyphs(text, height: height, font: fontName, engraversForms: engraversForms).flatMap(\.loops)
     }
 
     /// The same loops glyph by glyph, each with its letter's place in the text (0-based, in
-    /// characters), in the order laid out.
-    static func letterGlyphs(_ text: String, height: Double, font fontName: String = fontName) -> [(place: Int, loops: [[SIMD2<Double>]])] {
+    /// characters), in the order laid out. Without `engraversForms` (an English line, whose 2 is
+    /// a digit, not the papers' thousand sign) every letter comes from the font.
+    static func letterGlyphs(_ text: String, height: Double, font fontName: String = fontName,
+                             engraversForms: Bool = true) -> [(place: Int, loops: [[SIMD2<Double>]])] {
         let unit = Self.font(fontName, size: 1)
         let font = Self.font(fontName, size: height / CTFontGetCapHeight(unit))
         // A drawn letter is laid out as its stand-in, then drawn in the stand-in's place, found by
@@ -123,11 +127,11 @@ public enum LetteringShape {
         var letterAt: [Int: Int] = [:]  // UTF-16 offset → the letter's place in characters
         var place = 0
         for (k, character) in text.enumerated() {
-            if fontName == Self.fontName, let letter = DrawnLetter(character) { drawn[place] = letter }
+            if fontName == Self.fontName, engraversForms, let letter = DrawnLetter(character) { drawn[place] = letter }
             letterAt[place] = k
             place += character.utf16.count
         }
-        let laidOut = drawn.isEmpty ? text : String(text.map { DrawnLetter($0)?.standIn ?? $0 })
+        let laidOut = drawn.isEmpty ? text : String(text.map { engraversForms ? DrawnLetter($0)?.standIn ?? $0 : $0 })
         let attributed = NSAttributedString(string: laidOut, attributes: [.init(kCTFontAttributeName as String): font])
         let ctLine = CTLineCreateWithAttributedString(attributed)
         let width = CTLineGetTypographicBounds(ctLine, nil, nil, nil)

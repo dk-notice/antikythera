@@ -65,25 +65,42 @@ import Testing
 
     /// Every letter of every cell lies within its cell: between its dividers (less the margin),
     /// outside its slot, and 0.3 mm clear of both spirals' slots, as the glyphs do
-    /// (`GlyphMarkTests/everyMarkStaysInsideItsCell`).
-    @Test func everyMonthStaysInsideItsCell() {
+    /// (`GlyphMarkTests/everyMarkStaysInsideItsCell`). In either language (step 27h).
+    @Test(arguments: LetteringLanguage.allCases)
+    func everyMonthStaysInsideItsCell(_ language: LetteringLanguage) {
         let clearance = BackDialLayout.slotWidth / 2 + BackDialLayout.engravingClearance
         let perCell = 360 / metonic.cellsPerTurn
         for cell in 1...235 {
             let middle = (Double(cell) - 0.5) * perCell
-            let ps = points(BackDialLayout.monthLettering(cell: cell))
-            #expect(!ps.isEmpty)
-            for p in ps {
+            let lines = BackDialLayout.monthLettering(cell: cell, language)
+            #expect(!points(lines).isEmpty)
+            for line in lines {
+            for p in points([line]) {
                 let degrees = degreesPastStart(p, near: middle), radius = p.distance(to: metonic.center)
                 // The divider's distance from the point, across the radial line it lies nearest.
                 let side = abs(degrees - middle) * .pi / 180 * radius
                 let room = (perCell / 2) * .pi / 180 * radius
                 #expect(side < room - 0.15, "cell \(cell): a letter \(room - side) mm from a divider")
                 #expect(radius > metonic.slotPoint(degreesPastStart: degrees).distance(to: metonic.center), "cell \(cell)")
-                #expect(metonic.distanceToSlotLine(p) >= clearance, "cell \(cell): \(metonic.distanceToSlotLine(p)) mm from the slot's line")
+                #expect(metonic.distanceToSlotLine(p) >= clearance, "cell \(cell), \(line.text): \(metonic.distanceToSlotLine(p)) mm from the slot's line")
                 #expect(BackDialLayout.saros.distanceToSlotLine(p) >= clearance, "cell \(cell): near the Saros slot")
                 #expect(radius < BackDialLayout.ownScaleOuterRadius(of: metonic, degreesPastStart: degrees), "cell \(cell): past its part of the scale")
                 #expect(BackDialLayout.isInOwnScale(p, of: metonic), "cell \(cell): in the Saros dial's half")
+            }
+            }
+        }
+    }
+
+    /// No English line in a Metonic cell is squeezed past legibility by keeping its corners clear
+    /// of the next slot (`cellLettering`'s `cornersInside`, step 27h): each is drawn at least 70%
+    /// of its natural width, about what the Greek gets in the narrow inner cells (77% at worst).
+    /// "YEAR 2" would come down to 55% in cell 14, hence "YR 2".
+    @Test func englishCellLinesStayReadable() {
+        for cell in 1...235 {
+            for line in BackDialLayout.monthLettering(cell: cell, .english) {
+                let xs = LetteringShape.letterLoops(line.text, height: line.height, engraversForms: false).flatMap { $0 }.map(\.x)
+                let ratio = line.maxWidth! / (xs.max()! - xs.min()!)
+                #expect(ratio >= 0.7, "cell \(cell): \(line.text) at \(ratio) of its width")
             }
         }
     }
@@ -135,13 +152,15 @@ import Testing
     }
 
     /// The skipped days stand in their partial cells: the numeral the table gives, between the
-    /// dividers' short runs, inside the innermost turn's slot and no deeper than the runs reach.
-    @Test func skippedDaysStandInTheirPartialCells() {
-        let lines = BackDialLayout.skippedDayLettering()
+    /// dividers' short runs, inside the innermost turn's slot and no deeper than the runs reach;
+    /// in digits too (step 27h).
+    @Test(arguments: LetteringLanguage.allCases)
+    func skippedDaysStandInTheirPartialCells(_ language: LetteringLanguage) {
+        let lines = BackDialLayout.skippedDayLettering(language)
         #expect(lines.map(\.text) == MetonicCalendar.skippedDayByRadius.keys.sorted().map {
-            BackDialLayout.greekNumeral(MetonicCalendar.skippedDayByRadius[$0]!)
+            BackDialLayout.numeral(MetonicCalendar.skippedDayByRadius[$0]!, language)
         })
-        #expect(lines.first?.text == "Α" && lines.last?.text == "ΚΖ")
+        if language == .greek { #expect(lines.first?.text == "Α" && lines.last?.text == "ΚΖ") }
         let perCell = 360 / metonic.cellsPerTurn
         let clearance = BackDialLayout.slotWidth / 2 + BackDialLayout.engravingClearance
         for (radiusCell, line) in zip(MetonicCalendar.skippedDayByRadius.keys.sorted(), lines) {
@@ -158,10 +177,12 @@ import Testing
     }
 
     /// Nothing inside the Metonic spiral overlaps: the small dials and their words keep 0.3 mm
-    /// from the skipped-day strip (its runs and numerals), and the Callippic dial too.
-    @Test func theSmallDialsClearTheSkippedDayStrip() {
+    /// from the skipped-day strip (its runs and numerals), and the Callippic dial too; in either
+    /// language.
+    @Test(arguments: LetteringLanguage.allCases)
+    func theSmallDialsClearTheSkippedDayStrip(_ language: LetteringLanguage) {
         let strip = BackDialLayout.slotWidth / 2 + BackDialLayout.skippedDayStripDepth + BackDialLayout.engravingClearance
-        let games = points(BackDialLayout.gamesLettering())
+        let games = points(BackDialLayout.gamesLettering(language))
         for p in games { #expect(metonic.distanceToSlotLine(p) >= strip, "Games: \(metonic.distanceToSlotLine(p)) mm from the slot's line") }
         for dial in [BackDialLayout.games, BackDialLayout.callippic] {
             let rim = (0..<360).map { dial.center.movedSeenFromBack(dial.radius, clockwiseFromTwelve: Double($0)) }
@@ -172,11 +193,14 @@ import Testing
 
     /// The Games dial: each year number inside its quadrant, between the tilted dividers; each
     /// year's two festivals outside the rim beside it, the first nearer the rim; all with tops to
-    /// the center, read anticlockwise [IAM2016 §4.4 iii, p.174].
-    @Test func gamesDialNamesEachYearsFestivals() {
+    /// the center, read anticlockwise [IAM2016 §4.4 iii, p.174]; in English in the same places.
+    @Test(arguments: LetteringLanguage.allCases)
+    func gamesDialNamesEachYearsFestivals(_ language: LetteringLanguage) {
         let dial = BackDialLayout.games
-        let lines = BackDialLayout.gamesLettering()
-        #expect(lines.map(\.text) == ["LΑ", "ΙΣΘΜΙΑ", "ΟΛΥΜΠΙΑ", "LΒ", "ΝΕΜΕΑ", "ΝΑΑ", "LΓ", "ΙΣΘΜΙΑ", "ΠΥΘΙΑ", "LΔ", "ΝΕΜΕΑ", "ΑΛΙΕΙΑ"])
+        let lines = BackDialLayout.gamesLettering(language)
+        if language == .greek {
+            #expect(lines.map(\.text) == ["LΑ", "ΙΣΘΜΙΑ", "ΟΛΥΜΠΙΑ", "LΒ", "ΝΕΜΕΑ", "ΝΑΑ", "LΓ", "ΙΣΘΜΙΑ", "ΠΥΘΙΑ", "LΔ", "ΝΕΜΕΑ", "ΑΛΙΕΙΑ"])
+        }
         for year in 1...4 {
             let middle = BackDialLayout.gamesQuadrantMiddle(year: year)
             let group = Array(lines[(3 * (year - 1))..<(3 * year)])
@@ -210,11 +234,12 @@ import Testing
     }
 
     /// The Exeligmos dial reads Η (8) in its second sector and ΙϚ (16) in its third, inside the
-    /// rim; the first is blank [IAM2016 §4.4 v].
-    @Test func exeligmosDialReadsItsHours() {
+    /// rim; the first is blank [IAM2016 §4.4 v]. In English, 8 and 16 in the same places.
+    @Test(arguments: LetteringLanguage.allCases)
+    func exeligmosDialReadsItsHours(_ language: LetteringLanguage) {
         let dial = BackDialLayout.exeligmos
-        let lines = BackDialLayout.exeligmosLettering()
-        #expect(lines.map(\.text) == ["Η", "ΙϚ"])
+        let lines = BackDialLayout.exeligmosLettering(language)
+        #expect(lines.map(\.text) == (language == .greek ? ["Η", "ΙϚ"] : ["8", "16"]))
         for (sector, line) in zip([2, 3], lines) {
             for p in points([line]) {
                 let dx = -(p.x - dial.center.x), dy = p.y - dial.center.y

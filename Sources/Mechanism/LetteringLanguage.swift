@@ -1,0 +1,97 @@
+import Foundation
+
+/// Which language the dials' words are engraved in: Greek capitals as the plate has them (the
+/// default), or English (step 27h, owner, 2026-12-10). A setting of how the machine is shown, not
+/// of the reconstruction, so it is passed beside the options, not in them. The long inscriptions
+/// stay Greek in both until step 27i; the index letters too, which name their lines.
+public enum LetteringLanguage: String, Sendable, CaseIterable {
+    case greek, english
+}
+
+/// The dials' words in English, as the edition translates them where it does [IAM2016 §3.4,
+/// §4.4]: numerals as digits, names of months spelled in Latin letters, festivals and the
+/// eclipse glyphs' Moon and Sun in the edition's English. Engraved in capitals, as the Greek is,
+/// so every line keeps the capitals' height its room was measured for.
+public enum EnglishLettering {
+    /// The zodiac's signs by what their Greek names mean, in the order of
+    /// `FrontDialLayout.signNames`: Chelai is the Claws (of the Scorpion), not yet Libra
+    /// [IAM2016 §3.4: "Claws (i.e. Libra)"]. Not the Latin names (owner, 2026-12-10): those
+    /// belong in the readout and the guide.
+    public static let signNames = ["RAM", "BULL", "TWINS", "CRAB", "LION", "MAIDEN",
+                                   "CLAWS", "SCORPION", "ARCHER", "GOAT-HORNED", "WATER-POURER", "FISHES"]  // chosen: the names' meanings (owner, 2026-12-10)
+
+    /// The Games dial's festivals, in the order of `BackDialLayout.festivalNames`
+    /// [IAM2016 §4.4 iii, translation].
+    public static let festivalNames = [["ISTHMIANS", "OLYMPICS"], ["NEMEANS", "NAA"],
+                                       ["ISTHMIANS", "PYTHIANS"], ["NEMEANS", "HALIEIA"]]  // [IAM2016 §4.4 iii]
+
+    /// The eclipse glyphs' symbols: Σ (Selene) for the Moon, Η (Helios) for the Sun
+    /// [IAM2016 §4.4 iv, translation: "Moon, 10th hour of day"].
+    public static let moon = "MOON", sun = "SUN"  // [IAM2016 §4.4 iv]
+
+    /// The year sign and a year's number: "(ἔτος) α΄", translated "Year 1" [IAM2016 §4.4 i, iii],
+    /// abbreviated as the plate abbreviates it with its L: "YEAR 2" would be squeezed to 55% of
+    /// its width at the top of a Metonic cell, "YR 2" no more than the Greek's narrow cells are.
+    public static func year(_ n: Int) -> String { "YR \(n)" }  // chosen: an abbreviation of [IAM2016 §4.4 i]'s "Year" (step 27h)
+
+    /// A Greek word's lines in Latin capitals, letter by letter, by the usual scheme for Greek
+    /// names (θ th, φ ph, χ ch, ψ ps, η e, ω o, υ y but u after a vowel, γ n before γ κ ξ χ). The
+    /// word is read across its lines, as a name split over a cell's lines is one word
+    /// (ΔΩΔΕ|ΚΑΤΕ|ΥΣ is Dodekateus). Each line comes back with, for each of its Greek letters,
+    /// the places of the Latin letters it became, so lost letters stay lost.
+    public static func transliterated(_ lines: [String]) -> [(text: String, places: [[Int]])] {
+        let word = Array(lines.joined())
+        var k = 0
+        return lines.map { line in
+            var text = "", places: [[Int]] = []
+            for _ in line {
+                let latin = latinLetters(word, at: k)
+                places.append(Array(text.count ..< text.count + latin.count))
+                text += latin
+                k += 1
+            }
+            return (text, places)
+        }
+    }
+
+    static let latin: [Character: String] = [
+        "Α": "A", "Β": "B", "Γ": "G", "Δ": "D", "Ε": "E", "Ζ": "Z", "Η": "E", "Θ": "TH", "Ι": "I",
+        "Κ": "K", "Λ": "L", "Μ": "M", "Ν": "N", "Ξ": "X", "Ο": "O", "Π": "P", "Ρ": "R", "Σ": "S",
+        "Τ": "T", "Υ": "Y", "Φ": "PH", "Χ": "CH", "Ψ": "PS", "Ω": "O",
+    ]
+
+    static func latinLetters(_ word: [Character], at k: Int) -> String {
+        let letter = word[k]
+        if letter == "Υ", k > 0, "ΑΕΟΗ".contains(word[k - 1]) { return "U" }
+        if letter == "Γ", k + 1 < word.count, "ΓΚΞΧ".contains(word[k + 1]) { return "N" }
+        guard let latin = latin[letter] else { preconditionFailure("no Latin letters for \(letter)") }
+        return latin
+    }
+}
+
+extension Lettering {
+    /// The same line, marked as written in `language`.
+    public func written(in language: LetteringLanguage) -> Lettering {
+        var line = self
+        line.language = language
+        return line
+    }
+
+    /// The same line saying `text` instead, its lost letters carried over: `places` gives, for
+    /// each letter of the old text, the places in `text` it became; without it, each letter of
+    /// `text` is lost if the old letter as far along the line was (a word for a word, or a number
+    /// for a numeral, has no letter-for-letter match).
+    public func saying(_ text: String, places: [[Int]]? = nil) -> Lettering {
+        var line = written(in: .english)
+        line.text = text
+        let old = self.text.count, new = text.count
+        if let places {
+            line.lost = Set(lost.flatMap { places[$0] })
+        } else if lost.count == old {
+            line.lost = Set(0..<new)
+        } else {
+            line.lost = Set((0..<new).filter { lost.contains($0 * old / max(new, 1)) })
+        }
+        return line
+    }
+}

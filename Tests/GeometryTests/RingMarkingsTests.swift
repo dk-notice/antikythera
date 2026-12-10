@@ -75,10 +75,11 @@ import Testing
         }
     }
 
-    /// Each day's number between its day's two strokes, clear of both.
-    @Test func eachAgeOfTheMoonNumberIsInItsDay() {
+    /// Each day's number between its day's two strokes, clear of both; in digits too (step 27h).
+    @Test(arguments: LetteringLanguage.allCases)
+    func eachAgeOfTheMoonNumberIsInItsDay(_ language: LetteringLanguage) {
         let lines = AgeOfTheMoonScale.lines()
-        for (k, number) in AgeOfTheMoonScale.lettering().enumerated() {
+        for (k, number) in AgeOfTheMoonScale.lettering(language).enumerated() {
             for point in Self.points(number) {
                 for stroke in [lines[k], lines[k + 1]] {
                     #expect(Self.distance(point, toSegment: stroke[0], stroke[1]) >= Self.strokeWidth / 2 + Self.room, "\(number.text)")

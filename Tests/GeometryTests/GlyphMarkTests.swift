@@ -25,14 +25,16 @@ import Testing
     }
 
     /// Every point of every letter (and bar) lies within its cell: between the cell's two lines,
-    /// outside the slot's edge and inside the scale's outer edge, and 0.3 mm clear of both slots.
-    @Test func everyMarkStaysInsideItsCell() {
+    /// outside the slot's edge and inside the scale's outer edge, and 0.3 mm clear of both slots;
+    /// in English too, MOON and SUN squeezed to their cells (step 27h).
+    @Test(arguments: LetteringLanguage.allCases)
+    func everyMarkStaysInsideItsCell(_ language: LetteringLanguage) {
         let clearance = BackDialLayout.slotWidth / 2 + BackDialLayout.engravingClearance
         let perCell = 360 / saros.cellsPerTurn
         for glyph in EclipseGlyphs.all {
             let middle = (Double(glyph.cell) - 0.5) * perCell
             var points: [PlanePoint] = []
-            for line in BackDialLayout.glyphMark(glyph) {
+            for line in BackDialLayout.glyphMark(glyph, language) {
                 points += LetteringShape.outlines(of: line).flatMap { [$0.outer] + $0.holes }.flatMap { $0 }
                     .map { PlanePoint(x: $0.x, y: $0.y) }
                 if line.barred, let bar = LetteringShape.bar(over: line) { points += bar }

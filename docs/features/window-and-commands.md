@@ -8,7 +8,7 @@ scroll or pinch to zoom. A
 control bar along the bottom picks the face or the Side, moves the date, turns the crank
 ([crank.md](crank.md)) and runs the mechanism on by itself, and its Settings
 button opens a panel down the window's right side with every reconstruction option, the evidence
-view, the labels and the plates (below). What is chosen there, but for one train, the exploded
+view, the labels, the lettering and the plates (below). What is chosen there, but for one train, the exploded
 view and the cutaway, is kept for the next launch (below, "Saved settings").
 Everything it does can also be done without the window, or sent to a running window:
 
@@ -62,7 +62,7 @@ there. Far past the latest year the gear trains' 128-bit arithmetic would overfl
 
 ### The Settings panel
 
-One group for each reconstruction option, then the one train shown, the exploded view, the cutaway, the evidence view, the labels and the plates, in this order, each with a line saying what it is and
+One group for each reconstruction option, then the one train shown, the exploded view, the cutaway, the evidence view, the labels, the lettering and the plates, in this order, each with a line saying what it is and
 where it comes from; every control runs the command beside it. The 2021 model's own settings come
 first; the groups whose every other choice departs from it are under **Alternative
 reconstructions**, a row closed at each launch that opens and closes with a click. While closed, it
@@ -83,6 +83,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Cutaway | Cut: None, Half or Quarter; Facing, 0° to 360° in 15° steps ([cutaway-view.md](cutaway-view.md)); not kept between launches | `cutaway off\|half\|quarter [<angle> [<0 to 1>]]` |
 | Evidence | Tint by evidence; Hide hypothetical parts | `evidence on\|off`, `hypothetical shown\|hidden` |
 | Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
+| Lettering | The dials' words in Greek or English ([english-lettering.md](english-lettering.md)) | `lettering greek\|english` |
 | Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover | `plates …` |
 | (last) | Restore Defaults: every setting above back to its default, the saved ones forgotten | `defaults` |
 
@@ -113,7 +114,7 @@ one, and it comes from Freeth 2014 [F2014], the same lead author.
 
 ### Saved settings
 
-Each reconstruction option, the evidence view, the labels and the plates are kept for the next
+Each reconstruction option, the evidence view, the labels, the lettering and the plates are kept for the next
 launch, however it was changed (the panel, the View menu or the control
 channel). The window opens with them; an option given on the command line replaces its saved
 value for that launch only, and isn't saved:

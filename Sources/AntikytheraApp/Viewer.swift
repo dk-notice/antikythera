@@ -15,6 +15,8 @@ final class Viewer {
     var evidence: EvidenceView
     /// Whether each gear is drawn with its label (`GearLabels`, step 20b).
     var labels: Bool
+    /// The language the dials' words are engraved in (step 27h).
+    var lettering: LetteringLanguage
     /// The one output whose train alone is drawn (`Trains`, step 17); nil draws every part. Not
     /// kept between launches: the window opens on the whole machine.
     var train: Trains.Output?
@@ -59,7 +61,7 @@ final class Viewer {
 
     init(renderer: FrameRenderer, scene: MechanismScene, moment: Moment, view: OrbitCamera.View,
          plates: Set<Plate> = Plate.shownByDefault, options: ReconstructionOptions = .standard,
-         evidence: EvidenceView = .off, labels: Bool = false) {
+         evidence: EvidenceView = .off, labels: Bool = false, lettering: LetteringLanguage = .greek) {
         self.renderer = renderer
         self.scene = scene
         self.moment = moment
@@ -68,6 +70,7 @@ final class Viewer {
         self.options = options
         self.evidence = evidence
         self.labels = labels
+        self.lettering = lettering
     }
 
     /// The earliest moment shown: the start of the first day `CalendarDate` can name, 1 January
@@ -151,7 +154,7 @@ final class Viewer {
     /// The scene as the window draws it now.
     func currentScene() -> RenderScene {
         scene.scene(at: moment, camera: camera.camera, plates: plates, options: options, evidence: evidence,
-                    train: train, exploded: shownExploded, cutaway: shownCutaway, labels: labels)
+                    train: train, exploded: shownExploded, cutaway: shownCutaway, labels: labels, lettering: lettering)
     }
 
     /// Runs one command and returns the reply: what it did, or the readout. A settings command
@@ -221,6 +224,9 @@ final class Viewer {
         case .labels(let shown):
             labels = shown
             return "labels \(shown ? "on" : "off")"
+        case .lettering(let language):
+            lettering = language
+            return "lettering \(language.rawValue)"
         case .train(let output):
             if let output, !output.isFitted(options) { throw CommandError("the nodes' train needs the Dragon Hand fitted: dragon-hand on") }
             train = output
@@ -287,6 +293,7 @@ final class Viewer {
             options = .standard
             evidence = .off
             labels = false
+            lettering = .greek
             plates = Plate.shownByDefault
             train = nil
             exploded = .assembled
@@ -320,12 +327,12 @@ final class Viewer {
     /// frames. Settings changed while it runs don't reach it: a movie is drawn as it was asked for.
     private func startVideo(_ movie: Movie) {
         let export = VideoExport(movie: movie)
-        let (plates, options, evidence, train, labels) = (plates, options, evidence, train, labels)
+        let (plates, options, evidence, train, labels, lettering) = (plates, options, evidence, train, labels, lettering)
         video = export
         export.task = Task { [scene, renderer] in
             do {
                 try await movie.write(scene: scene, renderer: renderer, plates: plates, options: options, evidence: evidence,
-                                     train: train, labels: labels) { done in
+                                     train: train, labels: labels, lettering: lettering) { done in
                     export.framesDone = done
                 }
                 export.outcome = .finished

@@ -118,6 +118,17 @@ struct SettingsPanel: View {
                 note("Stamps each gear's name, teeth and source round its rim, a modern mark: its fragment if it survives, recon. if lost but needed by the surviving gears, hyp. if hypothetical; and each plate's and bracket's name and source. Zoom in to read them.")
             }
             Section {
+                Picker("Dials' words", selection: Binding(get: { viewer.lettering }, set: { run(.lettering($0)) })) {
+                    Text("Greek").tag(LetteringLanguage.greek)
+                    Text("English").tag(LetteringLanguage.english)
+                }
+                .pickerStyle(.segmented)
+            } header: {
+                Text("Lettering")
+            } footer: {
+                note("Greek engraves the dials' words in capitals, as the plates have them. English engraves them as the edition translates them: numbers in digits, months spelled in Latin letters, the zodiac by what its Greek names mean (the Claws were not yet Libra). The index letters and the long inscriptions stay Greek.")
+            }
+            Section {
                 ForEach(Plate.allCases, id: \.self) { plate in
                     Toggle(plate.label, isOn: Binding(
                         get: { viewer.plates.contains(plate) },

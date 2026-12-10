@@ -7,9 +7,12 @@ import Mechanism
 /// the line as drawn whole.
 @Suite struct MarkingSplitTests {
     /// Every dial line with lost letters: the eclipse glyphs, the back dials' inscriptions, the
-    /// zodiac's signs and the calendar's months.
-    static let lines: [Lettering] = EclipseGlyphs.all.flatMap(BackDialLayout.glyphMark) + BackDialLayout.dialInscriptions()
-        + FrontDialLayout.signLettering() + FrontDialLayout.monthLettering() + FrontDialLayout.monthLettering(.lunar354)
+    /// zodiac's signs and the calendar's months, in both languages (step 27h).
+    static let lines: [Lettering] = LetteringLanguage.allCases.flatMap { language in
+        EclipseGlyphs.all.flatMap { BackDialLayout.glyphMark($0, language) } + BackDialLayout.dialInscriptions(language)
+            + FrontDialLayout.signLettering(language) + FrontDialLayout.monthLettering(.egyptian365, language)
+            + FrontDialLayout.monthLettering(.lunar354, language)
+    }
 
     @Test func survivingAndLostLettersMakeTheWholeLine() {
         var split = 0
