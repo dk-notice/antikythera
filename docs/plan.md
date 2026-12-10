@@ -1080,6 +1080,5 @@ Mac only: the web version gets no video unless asked (owner, 2026-12-10; `docs/i
 - Ray tracing from Lepine, as a Mac-only extra (owner, 2026-12-10: moved from step 29, since
   WebGPU has none): bronze reflecting bronze, the stones' sparkle; it would honor the cutaway
   defined in step 19b.
-
 - The education piece: writing, not the app.
 - Switchable reconstructions: blocked by data.
