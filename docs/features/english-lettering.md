@@ -18,11 +18,14 @@ cut in the same places, at the same height, in the same engraved style:
 | Exeligmos dial | Η, ΙϚ | 8, 16 |
 | Eclipse glyphs | Σ (Selene), Η (Helios), index letter | MOON, SUN, the index letter in Greek |
 
-The Back Plate Inscription follows the setting too, in IJ2019's translation line by line
-([back-plate-inscription.md](back-plate-inscription.md), step 27i); the other three long
-inscriptions stay Greek until step 27j. The index letters (on the glyphs, the zodiac, the planet
-rings and the inscriptions' index rows) stay Greek in both settings, as the editions' translations
-print them.
+The four long inscriptions follow the setting too, each in its edition's translation, line by
+line: the Back Plate Inscription in IJ2019's
+([back-plate-inscription.md](back-plate-inscription.md), step 27i), the Back Cover, Front Cover
+and Parapegma in IAM2016's ([back-cover-inscription.md](back-cover-inscription.md),
+[front-cover-inscription.md](front-cover-inscription.md), [parapegma.md](parapegma.md), step 27j).
+A line the edition doesn't translate (it prints only "…") keeps its Greek letters. The index
+letters (on the glyphs, the zodiac, the planet rings, the Back Plate's index rows and the
+Parapegma's lines) stay Greek in both settings, as the editions' translations print them.
 
 ## How to use it
 
@@ -66,6 +69,44 @@ scripts/control.sh lettering english
   languages at launch, and draw the one the setting picks, so switching is instant. Plate labels
   are fitted clear of both, so they don't move when the language changes.
 
+**The long inscriptions in English** (steps 27i, 27j). Each translation is typed line for line,
+keyed by the code's line numbers: `BackPlateInscription.english` (IJ2019, CC BY 4.0) and
+`IAM2016Translations` (CC BY-NC 4.0, in a file of its own, not under the project's MIT license:
+`ASSETS.md`). `EnglishLettering.typed` reads a line: square brackets mark what the editors
+restore, `·` a blank for text the edition leaves open or doesn't translate (its "…", "[…]",
+"[nn]"), and the line is written in capitals. `EnglishLettering.fitted` places it:
+
+- one line of text, not letter by letter, its ink starting where its Greek line's first read or
+  restored letter stands (the Back Plate: its first letter's place less 0.45 mm; the others: half
+  the letter gap inside it; the Parapegma: after the index letter and its blank);
+- blanks the line starts with kept as room before the ink, half the capitals' height each
+  (`blankWidth`), so a Parapegma line whose star is lost reads `Β ··· RISE IN THE EVENING. 11`
+  with the gap, not `Β RISE …`;
+- at the Greek's height where it fits its room, squeezed along its length down to `squeezeFloor`
+  (0.7, the dials' English floor) where it doesn't, smaller only past that;
+- its room: the Back Plate's to the plate's edge; the covers' to the end of the Greek line's last
+  place, so the English stands over the Greek it translates; the Parapegma's to its column's end.
+
+The Front Cover's English is 1.7 mm, not the Greek's 2.0: its lines are 0.6 mm apart, and a
+comma's tail (0.32 of the capitals' height below them) over a parenthesis (0.17 above) on the next
+line touches at 2.0 (`FrontCoverInscription.englishLetterHeight`). Mechanism can't read fonts, so
+the scene passes in `LetteringShape.inkExtent`. `MechanismScene` builds all four inscriptions in
+both languages at launch, with their restored letters for the tint, and draws the language the
+setting picks.
+
+**The English is the editions'**, with only these changes, each in a comment by its table:
+
+- Three misprints in IAM2016's English corrected to its own Greek: the Parapegma's "Hyades set in
+  the evening. 24", where the Greek reads ΚΑ, 21 (IAM2016 p.86); the Front Cover's line 5 "4[6]2",
+  where the Greek reads υ̅ξ̅β̅ whole, 462 read; its line 36 "as far as far as", once.
+- The Parapegma's signs and stars by their names' meanings, as the zodiac's: GOAT-HORNED, BULL,
+  TWINS, CLAWS, SCORPION, CRAB, LION; the stars from IAM2016's own table [IAM2016 §3.13]: LYRE,
+  EAGLE (Aquila), BEAR-GUARD (Arcturus), DOG (Sirius); HYADES, PLEIAD, HYAD and ORION are the same
+  in both. Its gloss "(i.e. Libra)" is left out with the Latin names.
+- The edition's "]" and "[" at a broken line's ends are left out; a word restored past them is
+  bracketed whole ("[greatest] elongation").
+- The spelling is the edition's ("travelling"), as a quotation's is.
+
 ## Files
 
 - `Sources/Mechanism/LetteringLanguage.swift`: `LetteringLanguage`, `EnglishLettering`,
@@ -75,6 +116,11 @@ scripts/control.sh lettering english
 - `Sources/Geometry/LetteringShape.swift`: the engraver's forms on Greek lines only;
   `FrontScalesShape.swift`: the front scales in either language.
 - `Sources/Mechanism/BackPlateInscription.swift`: the Back Plate Inscription's English (step 27i).
+- `Sources/Mechanism/IAM2016Translations.swift`: IAM2016's English for the other three (CC BY-NC
+  4.0); `BackCoverInscription.swift`, `FrontCoverInscription.swift`,
+  `ParapegmaInscription.swift`: each one's `englishLettering` (step 27j).
+- `Sources/Mechanism/LetteringLanguage.swift`: `EnglishLettering.typed` and `fitted`, shared by
+  all four.
 - `Sources/AntikytheraApp/`: `FrontDial.swift`, `MechanismScene.swift` (both languages' meshes),
   `Viewer.swift`, `ControlCommand.swift`, `LaunchOptions.swift`, `SavedSettings.swift`,
   `SettingsPanel.swift`, `AntikytheraApp.swift` (the View menu), `Movie.swift`.
@@ -110,19 +156,46 @@ scripts/control.sh lettering english
   step 27h).
 - The Back Plate Inscription's English: its own page's tests and checks
   ([back-plate-inscription.md](back-plate-inscription.md), step 27i).
+- The other three's English (step 27j): `LongInscriptionEnglishTests` (each English line starts
+  where its Greek does; none squeezed below 70% nor drawn below 75% of its Greek's height; the
+  restored words are the brackets', ZEUS and KRONOS alone on the Back Cover; untranslated lines and
+  index letters stay Greek, restored ones restored);
+  `EnglishLetteringTests/iam2016TranslationsAsCorrected` (every key a line the code has, the three
+  misprints corrected, no Latin names) and `aLeadingGapIsKeptAsRoom`; and in both languages
+  `BackCoverInscriptionTests` and `FrontCoverInscriptionTests` (`everyLetterIsOn…`,
+  `lettersDontTouch`), `ParapegmaInscriptionTests` (`everyLetterIsOnItsPlateClearOfTheRivets`,
+  `lettersDontTouch`), `CutawayTests/everyDrawnMeshIsClosed`.
+- Moving the Back Plate's fitting into `EnglishLettering.fitted`: its English lettering (32 English lines and the
+  index rows' 19 Greek letters) written out before and after, identical (one-off, step 27j).
+- The Front Cover's English at 2.0 mm failed `FrontCoverInscriptionTests/lettersDontTouch` on 10
+  pairs of lines, each with a comma or parenthesis; the font measured a comma's tail at 0.32 of the
+  capitals' height below them, a parenthesis 0.17 above and below; at 1.7 mm it passes (one-off,
+  step 27j).
+- Rendered at 3000 × 3000 in English, with and without the tint: the Front Cover over the dial,
+  the Parapegma Plates, the Back Cover exploded. Each line where its Greek is, the restored words
+  (GREATEST, SPHOROS, 584, the Parapegma's restored phrases and index letters) blue only with the
+  tint, the untranslated lines in Greek (one-off, step 27j).
 
 ## Not checked
 
 - How the Settings panel's segmented control and the View menu item look and feel (by hand).
 - Whether the English reads well at a normal viewing distance (by eye).
+- The Back Cover's Part I in English: in the renders it is mostly behind the gearing, and a
+  cutaway cuts the cover too; its lines are placed by the same code as Part II's, which reads
+  well, and tested the same way.
 
 ## Known limits
 
 - A partly lost word's lost letters are placed by proportion, not by meaning: CLAWS has no letter
   that matches Χ.
-- The Back Cover, Front Cover and Parapegma inscriptions are Greek in both settings until step 27j.
+- The Front Cover's English is 15% smaller than its Greek, for its punctuation; its line 40, a
+  short fragment, smaller still (1.59 mm).
+- A leading blank's width is chosen (half the capitals' height), not measured: an English gap
+  doesn't match the Greek's lost letters in length.
+- Words don't stand over the Greek words they translate, only lines over lines: English word
+  order and length differ.
 - The layout drawings (`--layout`) are Greek only.
-- Both languages' meshes for the dials' words and the Back Plate Inscription are built at launch, twice what Greek alone needs
+- Both languages' meshes for the dials' words and the four long inscriptions are built at launch, twice what Greek alone needs
   (launch time not measured).
 
 ## Decisions
@@ -141,3 +214,14 @@ scripts/control.sh lettering english
 - A Greek line's index letters stay Greek and marked Greek, so their Θ is still drawn dotted
   (step 27h). The index letters stay Greek in English mode everywhere, the inscriptions' index
   rows too (owner, 2026-12-10, step 27i proposal).
+- **The long inscriptions in their editions' English, line for line** (owner, 2026-12-10):
+  IJ2019's for the Back Plate (step 27i), IAM2016's for the other three (step 27j), its CC BY-NC
+  text in its own credited file (`IAM2016Translations.swift`), not under MIT. A line the edition
+  leaves untranslated keeps its Greek letters, not a blank (owner, 2026-12-10, step 27j proposal).
+- The Parapegma's signs and stars by their names' meanings, from IAM2016's own table, so Arcturus
+  is BEAR-GUARD (owner, 2026-12-10). IAM2016's three misprints corrected to its own Greek, not
+  copied (step 27j).
+- The covers' English stands over its Greek line's span, from its first read or restored letter
+  to its last place, not out to the plate's edge as the Back Plate's: the covers' lines are
+  fragments broken at both ends (step 27j). The Front Cover's English at 1.7 mm
+  (`englishLetterHeight`), not narrower spacing or punctuation dropped (step 27j).

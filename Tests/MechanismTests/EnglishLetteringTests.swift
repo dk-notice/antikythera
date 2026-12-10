@@ -151,4 +151,39 @@ import Testing
         let letters = Array(five.text)
         #expect(String(five.restored.sorted().map { letters[$0] }) == "RTHEASTT")
     }
+
+    /// IAM2016's translations as typed (step 27j): every key a line the code has; the three
+    /// misprints corrected to the edition's own Greek (the Front Cover's 462 read whole, "as far
+    /// as" once, the Parapegma's ΚΑ as 21); the Parapegma's signs and stars by their names'
+    /// meanings [IAM2016 §3.13], none by the Latin names the translation uses.
+    @Test func iam2016TranslationsAsCorrected() {
+        #expect(IAM2016Translations.backCoverPartOne.keys.allSatisfy { BackCoverInscription.partOne.lines.indices.contains($0 - 1) })
+        #expect(IAM2016Translations.backCoverPartTwo.keys.allSatisfy { BackCoverInscription.partTwo.lines.indices.contains($0 - 1) })
+        #expect(IAM2016Translations.frontCover.keys.allSatisfy { FrontCoverInscription.lines.indices.contains($0 - 1) })
+        for column in ParapegmaInscription.columns {
+            let keys = Set(IAM2016Translations.parapegma[column.name]!.keys)
+            #expect(keys.isSubset(of: column.lines.keys), "col. \(column.name)")
+        }
+        let five = EnglishLettering.typed(IAM2016Translations.frontCover[5]!)
+        #expect(five.text.contains("462 YEARS") && five.restored.isEmpty)
+        #expect(EnglishLettering.typed(IAM2016Translations.frontCover[36]!).text == "IT REGRESSES AS FAR AS")
+        #expect(EnglishLettering.typed(IAM2016Translations.parapegma["ii"]![4]!).text == "HYADES SET IN THE EVENING. 21")
+        let words = IAM2016Translations.parapegma.values.flatMap(\.values).map { EnglishLettering.typed($0).text }.joined(separator: " ")
+        for latin in ["CAPRICORN", "TAURUS", "GEMINI", "LIBRA", "SCORPIO ", "CANCER", "LEO ", "LYRA", "AQUILA", "ARCTURUS", "SIRIUS"] {
+            #expect(!words.contains(latin), "\(latin)")
+        }
+        for meaning in ["GOAT-HORNED", "BULL", "TWINS", "CLAWS", "SCORPION", "CRAB", "LION", "LYRE", "EAGLE", "BEAR-GUARD", "DOG"] {
+            #expect(words.contains(meaning), "\(meaning)")
+        }
+    }
+
+    /// A gap a translation's line starts with is kept as room before its ink, not drawn
+    /// (`EnglishLettering.fitted`): the Parapegma's lost star names (step 27j).
+    @Test func aLeadingGapIsKeptAsRoom() {
+        let ink: (String, Double) -> ClosedRange<Double> = { text, height in -Double(text.count) * height / 2...Double(text.count) * height / 2 }
+        let plain = EnglishLettering.fitted("rises", inkStart: 10, room: 100, y: 0, height: 2, readFromBack: false, inkExtent: ink)
+        let gapped = EnglishLettering.fitted("··· [ri]ses", inkStart: 10, room: 100, y: 0, height: 2, readFromBack: false, inkExtent: ink)
+        #expect(gapped.text == "RISES" && gapped.lost == [0, 1])
+        #expect(abs(gapped.center.x - plain.center.x - 4 * EnglishLettering.blankWidth * 2) < 1e-12)
+    }
 }

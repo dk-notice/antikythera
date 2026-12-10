@@ -16,7 +16,7 @@ import simd
         var names: [MeshHandle: String] = [:]
         // With the labels, so theirs are built and checked too (step 20b), the inscriptions'
         // restored letters (step 27e), and in each language, so the English parts' labels are
-        // built too (steps 27h, 27i). Every uploaded mesh is checked; this only names them.
+        // built too (steps 27h, 27i, 27j). Every uploaded mesh is checked; this only names them.
         for options in ExplodedViewTests.optionSets {
             for language in LetteringLanguage.allCases {
                 for part in scene.labelled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options,

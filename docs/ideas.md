@@ -94,9 +94,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   a likely cursive omega in the Back Plate Inscription's line 4 (typed Ω by the edition). Drawing
   them would mean typing which form stands where, letter by letter, beyond the editions' text
   ([lettering.md](features/lettering.md)).
-- **Lettering: the long inscriptions** (**Planned: steps 27i, 27j**; owner, 2026-12-06, 2026-12-10): the
-  four long inscriptions in the editions' English translations under the Lettering setting, which
-  step 27h added for the dials' words ([english-lettering.md](features/english-lettering.md)).
 - **Guide mode** (**Planned: step E1**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own
   color (front: calendar ring, zodiac, Moon, planets; back: Metonic, Games, Saros, Exeligmos) and
   shows a side panel with one explanation card per dial in the matching color, plus General help,

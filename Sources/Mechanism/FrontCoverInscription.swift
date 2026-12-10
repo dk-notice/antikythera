@@ -149,13 +149,40 @@ public enum FrontCoverInscription {
     /// `drawing` picks the letters: the surviving ones, or the restored ones for the evidence
     /// view (`InscriptionLetter.isRestored`, step 27e).
     public static func lettering(drawing isDrawn: (InscriptionLetter) -> Bool = \.survives) -> [Lettering] {
-        placedLines.flatMap { line in
-            letters(line.number).filter(isDrawn).map { letter in
-                Lettering(text: String(letter.engraved), barred: letter.barred,
-                          center: PlanePoint(x: line.start + (Double(letter.place) + 0.5) * line.pitch, y: line.y),
-                          upDegrees: 0, height: letterHeight, maxWidth: line.pitch - letterGap, readFromBack: false,
-                          barHeight: barHeight)
+        placedLines.flatMap { line in letters(line.number).filter(isDrawn).map { lettering(of: $0, on: line) } }
+    }
+
+    static func lettering(of letter: InscriptionLetter, on line: PlacedLine) -> Lettering {
+        Lettering(text: String(letter.engraved), barred: letter.barred,
+                  center: PlanePoint(x: line.start + (Double(letter.place) + 0.5) * line.pitch, y: line.y),
+                  upDegrees: 0, height: letterHeight, maxWidth: line.pitch - letterGap, readFromBack: false,
+                  barHeight: barHeight)
+    }
+
+    // MARK: In English (step 27j)
+
+    /// The English's capitals' height. Lower than the Greek's 2.0 mm: the lines are 0.6 mm apart,
+    /// and English has punctuation that reaches past its capitals, a comma's tail 0.32 of their
+    /// height below them and a parenthesis 0.17 above and below (measured on the font). At
+    /// 1.7 mm a comma above a parenthesis keeps about 0.07 mm clear
+    /// (`FrontCoverInscriptionTests/lettersDontTouch`).
+    public static let englishLetterHeight = 1.7  // chosen (step 27j)
+
+    /// The inscription in English (step 27j): each line IAM2016 translates, its translation as one
+    /// line (`IAM2016Translations.frontCover`), from its Greek line's first read or restored letter
+    /// to the end of its last place, fitted by `EnglishLettering.fitted` at `englishLetterHeight`,
+    /// so the English stands over the Greek it translates. The words the translation brackets are restored. A line the
+    /// edition doesn't translate keeps its Greek letters, read and restored (owner, 2026-12-10).
+    public static func englishLettering(inkExtent: (String, Double) -> ClosedRange<Double>) -> [Lettering] {
+        placedLines.flatMap { line -> [Lettering] in
+            let places = letters(line.number)
+            guard let typed = IAM2016Translations.frontCover[line.number], let first = places.firstIndex(where: \.isNamed) else {
+                return places.filter(\.isNamed).map { lettering(of: $0, on: line).losingAll($0.isRestored) }
             }
+            let inkStart = line.start + Double(first) * line.pitch + letterGap / 2
+            let inkEnd = line.start + Double(places.count) * line.pitch - letterGap / 2
+            return [EnglishLettering.fitted(typed, inkStart: inkStart, room: inkEnd - inkStart, y: line.y,
+                                            height: englishLetterHeight, readFromBack: false, inkExtent: inkExtent)]
         }
     }
 }

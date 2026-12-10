@@ -30,6 +30,20 @@ place along its line, with gaps where letters are lost. On the zodiac, the 13 in
 survive on Fragment C are drawn: Ψ and Ω in Virgo, Α to Δ in Libra, Ε to Θ in Scorpio, Ι to Λ in
 Sagittarius [IAM2016 §3.4].
 
+**In English** (Lettering → English, step 27j), each line is IAM2016's translation [IAM2016 §3.4]
+after its index letter, which stays Greek, the signs and stars by their names' meanings, as the
+zodiac's (owner, 2026-12-10):
+
+| Line | IAM2016's translation | Drawn (plain) |
+|---|---|---|
+| ii.4 | Λ Hyades set in the evening. 24 | `Λ HYADES SET IN THE EVENING. 21` |
+| ii.11 | Σ Arcturus sets in the morning. 10 | `Σ BEAR-GUARD SETS IN THE MORNING. 10` |
+| iv.4 | Ξ Sirius [rises in the morning. nn] | `Ξ DOG` (the rest restored, blue with the tint) |
+| iii.3 | [Β ] rise in the evening. 11 | `RISE IN THE EVENING. 11` after a gap (Β restored) |
+
+The "24" is a misprint for the Greek's ΚΑ, 21, corrected. Col. i's line 4, untranslated, keeps its
+Greek letters.
+
 ![The front face with the Parapegma](parapegma.png)
 
 *205 BC May 12, 13:21 UT, from the window (`camera 0 0 640 0 -7 30`). Upper plate: col. i at the
@@ -50,7 +64,9 @@ scripts/control.sh camera 0 0 170 0 -123 30    # the lower plate
 scripts/control.sh camera 0 0 60 -55 -60 30    # the index letters in Scorpio
 ```
 
-The flat drawing has both too: `.build/release/Antikythera --layout front.svg --face front`
+In English, `scripts/control.sh lettering english` first.
+
+The flat drawing has both too (in Greek): `.build/release/Antikythera --layout front.svg --face front`
 ([layout.md](layout.md)).
 
 ## How it works
@@ -126,6 +142,12 @@ Plate (`Connections`, the plate's evidence class), standing 0.05 mm proud of the
 the zodiac's engraving does. The index letters are part of the Zodiac Scale's mesh
 (`FrontScalesShape.zodiac`).
 
+**In English** (`ParapegmaInscription.englishLettering`, step 27j), a line that starts with an
+index letter and its blank (or two blanks) keeps the letter Greek in its place, read or restored;
+its English (`IAM2016Translations.parapegma`) runs from the next place to the column's end at the
+Greek's 2.75 mm, and a lost star's name is a gap before it. No line needs squeezing. How a line is
+fitted is shared with the other inscriptions ([english-lettering.md](english-lettering.md)).
+
 ## Files
 
 - `Sources/Mechanism/ParapegmaInscription.swift`: the text, the sizes, where each line goes, the
@@ -136,6 +158,7 @@ the zodiac's engraving does. The index letters are part of the Zodiac Scale's me
 - `Sources/AntikytheraApp/MechanismScene.swift`: the engraved letters on the plates
 - `Sources/AntikytheraApp/FrontLayoutDrawing.swift`: both in the flat drawing
 - `Sources/Mechanism/Connections.swift`: the part's entry
+- `Sources/Mechanism/IAM2016Translations.swift`: the English (CC BY-NC 4.0, step 27j)
 
 ## How it was checked
 
@@ -162,6 +185,11 @@ the zodiac's engraving does. The index letters are part of the Zodiac Scale's me
   - `indexLettersStandInTheirDegrees`: the 13 letters, in order, each in the middle of its degree.
   - `indexLettersFitBetweenTheStrokes`: every point of every index letter is between its degree's
     strokes' engraved edges and inside the strokes' band, which the sign names stay out of.
+- In English (step 27j): `everyLetterIsOnItsPlateClearOfTheRivets` and `lettersDontTouch` run in
+  both languages; `LongInscriptionEnglishTests/parapegmaIndexLettersStayGreek` checks each index
+  letter Greek in its place, restored where its Greek is;
+  `EnglishLetteringTests/iam2016TranslationsAsCorrected`, the names by meaning and the 21
+  ([english-lettering.md](english-lettering.md)).
 - `FrontLayoutDrawingTests/drawingShowsEveryRingSignPillarAndThePointer`: one text in the drawing
   for each Parapegma letter and each index letter.
 - `ReferenceImageTests`: the three front cases re-approved with the letters, the only change
@@ -216,3 +244,6 @@ the zodiac's engraving does. The index letters are part of the Zodiac Scale's me
   plates, the rivets or the zodiac's strokes must keep `ParapegmaInscriptionTests` passing (on the
   plate, inside the column, clear of the rivets, the index letters between their degree's
   strokes). Its text is IAM2016's (step 26a).
+- In English, IAM2016's translation after the Greek index letter, the signs and stars by their
+  names' meanings from IAM2016's own table (Crab, Dog, Eagle, Bear-guard), not the edition's Latin
+  names; its "24" corrected to the Greek's 21 (owner, 2026-12-10). (Step 27j.)

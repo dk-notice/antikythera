@@ -24,6 +24,22 @@ For example, line 6 reads in the edition ]ΥΣ υ̅ξ̅β̅, ἑ̣κάστην �
 returns in 462 years) behind the 2021 model's Venus train [F2021-SI §2.4.1], and φ[πδ] 584, its
 last two letters restored.
 
+**In English** (Lettering → English, step 27j), each line IAM2016 translates is its line of the
+translation [IAM2016 §6.4], drawn over its Greek, 1.7 mm tall
+([english-lettering.md](english-lettering.md)). Words restored past a line's broken ends are
+drawn only by the tint, in blue:
+
+| Line | IAM2016's translation | Drawn (plain) |
+|---|---|---|
+| 2 | greatest] elongation [ | `ELONGATION` |
+| 6 | ]… 462, and each restitution in 5[84] days [ | `462, AND EACH RESTITUTION IN 5` … `DAYS` |
+| 9 | ] it arrives at the evening station, being distant from the [Sun | `IT ARRIVES AT THE EVENING STATION, BEING DISTANT FROM THE` |
+| 15 | ]… [ | its Greek letters |
+
+Four lines are untranslated (15, 16, 42, 43) and keep their Greek letters. Two misprints in the
+translation are corrected to its own Greek: line 5's "4[6]2" (the Greek reads 462 whole) and line
+36's "as far as far as".
+
 ![The Front Cover Inscription over the dial](front-cover-inscription.png)
 
 *From the front, with the Front Cover shown (`--plates back,front,circular,display,main,case,front-cover`).*
@@ -35,6 +51,8 @@ The Front Cover is hidden by default. Show it and look from the front:
 ```
 .build/release/Antikythera --render fci.png --view front --plates back,front,circular,display,main,case,front-cover --date -204-08-25T12:00
 ```
+
+In English, add `--lettering english`.
 
 In the window: View → Plates → Front Cover. With the control channel, `scripts/control.sh
 camera 0 0 160` looks at it closer.
@@ -102,6 +120,14 @@ front, and the scene engraves them on the cover's outside face as the part "Fron
 Inscription" (`Connections`, the cover's evidence class). They stand 0.05 mm proud of the face,
 behind the moulding's lip.
 
+**In English** (`FrontCoverInscription.englishLettering`, step 27j), each translated line
+(`IAM2016Translations.frontCover`) is one line of English from its Greek line's first read or
+restored letter to the end of its last place, at `englishLetterHeight`, 1.7 mm: the lines are
+0.6 mm apart, and at 2.0 mm a comma's tail touched a parenthesis on the line below. The tightest
+are lines 38 and 40, short fragments on Fragment 29: line 38 squeezed to 72%, line 40 to 70% and
+drawn smaller, 1.59 mm. How a
+line is fitted is shared with the other inscriptions ([english-lettering.md](english-lettering.md)).
+
 ## Files
 
 - `Sources/Mechanism/FrontCoverInscription.swift`: the text, the sizes, the measured offsets,
@@ -110,6 +136,7 @@ behind the moulding's lip.
 - `Sources/Geometry/LetteringShape.swift`: the bar drawn at it
 - `Sources/AntikytheraApp/MechanismScene.swift`: the engraved letters on the Front Cover
 - `Sources/Mechanism/Connections.swift`: the part's entry
+- `Sources/Mechanism/IAM2016Translations.swift`: the English (CC BY-NC 4.0, step 27j)
 - `scripts/relight-ptm.swift`: relights NYU's PTMs of the fragments ([ASSETS.md](../../ASSETS.md))
 
 ## How it was checked
@@ -132,6 +159,10 @@ behind the moulding's lip.
   - `longLinesAreNarrowedToFit`: only the lines whose last place would pass the margin are
     narrowed, each to end at it, by no more than 10%: lines 7, 9, 13, 15, 16 and 29, to 94%, 92.4%,
     96.2%, 99%, 99.2% and 96.6% of the pitch (step 27e; before it, lines 15 and 16 only).
+- In English (step 27j): `everyLetterIsOnTheCover` and `lettersDontTouch` run in both languages;
+  `LongInscriptionEnglishTests` checks each English line's start and size, the bracketed words
+  restored (GREATEST in line 2, SUN in line 9), and the untranslated lines in Greek
+  ([english-lettering.md](english-lettering.md)).
 - `CoverClearanceTests/everythingStaysClearOfTheCovers`: the letters set into the cover's outside
   face, standing 0.05 mm proud of it, behind the moulding's lip.
 - Rendered from the front with the cover shown, and looked at in a window through the control
@@ -166,6 +197,7 @@ behind the moulding's lip.
   further left on the cover, and Fragment 29's lines further right of them than drawn here, by up
   to about 10 mm (line 38).
 - Restored letters show only in the evidence view's tint ([evidence-view.md](evidence-view.md)).
+- The English is 1.7 mm against the Greek's 2.0 mm, for its punctuation.
 - At 2.2 mm a letter the restored endings of lines 7, 9, 13 and 29 would run 3 to 8 mm past the
   2021 model's 128.8 mm cover, so those lines are narrowed to 92–97% of the pitch. The 2021 cover
   may be narrower than the plate IAM2016's restorations assume.
@@ -210,3 +242,7 @@ behind the moulding's lip.
   2026-12-09).
 - A line is narrowed to end at the margin by its last place, restored ones included, by no more
   than 10% (`FrontCoverInscriptionTests/longLinesAreNarrowedToFit`; owner, 2026-12-10: kept).
+- In English, IAM2016's translation line for line over its Greek's span, at 1.7 mm so its
+  punctuation stays clear of the next line (`FrontCoverInscriptionTests/lettersDontTouch`);
+  untranslated lines keep their Greek letters (owner, 2026-12-10); two misprints corrected to the
+  edition's Greek. (Step 27j.)

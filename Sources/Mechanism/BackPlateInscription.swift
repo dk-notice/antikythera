@@ -264,18 +264,12 @@ public enum BackPlateInscription {
     /// (`drawn`: a line's start is its first drawn letter's edge plus 0.45 mm). An English line's
     /// ink starts there.
     static let firstLetterInset = 0.45  // chosen: as `drawn`'s starts (step 27a), for English (step 27i)
-    /// The most an English line is squeezed along its length to fit its room: a line that would
-    /// need more is drawn smaller instead, at this squeeze, so no letter loses its shape.
-    public static let englishSqueezeFloor = 0.7  // chosen: as the dials' English (`englishCellLinesStayReadable`, step 27h)
 
     /// The inscription in English (step 27i): each ordinary line one line of English, from where
     /// its Greek line's first letter stands towards the plate's edge, in the same room
-    /// (`placedLines`), at the Greek's height where it fits, squeezed (to `englishSqueezeFloor`)
-    /// and then made smaller where it doesn't. The index rows stay Greek, letter by letter, as in
-    /// `lettering`. Each line's `lost` letters are the ones the editors restore: the surviving
-    /// ones are drawn on the plate, the lost ones by the evidence view (step 27e). `inkExtent` is
-    /// how far a line of English capitals' ink runs along its length at a height, measured on the
-    /// font (`LetteringShape.inkExtent`), which Mechanism doesn't read.
+    /// (`placedLines`), fitted by `EnglishLettering.fitted`. The index rows stay Greek, letter by
+    /// letter, as in `lettering`. Each line's `lost` letters are the ones the editors restore: the
+    /// surviving ones are drawn on the plate, the lost ones by the evidence view (step 27e).
     public static func englishLettering(inkExtent: (String, Double) -> ClosedRange<Double>) -> [Lettering] {
         placedLines.flatMap { line -> [Lettering] in
             guard let typed = english[line.number] else {
@@ -286,24 +280,11 @@ public enum BackPlateInscription {
                         .losingAll(letter.isRestored)
                 }
             }
-            let (text, restored) = EnglishLettering.typed(typed)
             // Seen from the back the line runs towards smaller x: its ink from `inkStart` down to
             // `margin` from the plate's edge.
             let inkStart = line.start - firstLetterInset
-            let room = inkStart - (BackLayout.plate.minX + margin)
-            let natural = inkExtent(text, letterHeight)
-            let width = natural.upperBound - natural.lowerBound
-            let squeeze = min(1, room / width)
-            let height = letterHeight * min(1, squeeze / englishSqueezeFloor)
-            let scale = height / letterHeight  // the extent at the drawn height
-            let inkWidth = min(room, width * scale)
-            let middle = (natural.lowerBound + natural.upperBound) / 2 * scale
-            // The text's frame runs its x towards smaller plate x (read from the back), squeezed
-            // about the ink's middle: its least x, the line's start, lands on `inkStart`.
-            let center = PlanePoint(x: inkStart + middle - inkWidth / 2, y: line.y)
-            return [Lettering(text: text, barred: false, center: center, upDegrees: 0, height: height,
-                              maxWidth: inkWidth < width * scale ? inkWidth : nil)
-                .losing(restored).written(in: .english)]
+            return [EnglishLettering.fitted(typed, inkStart: inkStart, room: inkStart - (BackLayout.plate.minX + margin),
+                                            y: line.y, height: letterHeight, readFromBack: true, inkExtent: inkExtent)]
         }
     }
 
