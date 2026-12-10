@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (step 27f done: the dials' markings in the evidence view)
+Updated: 2026-12-10 (docs tidy done: feature rules moved to their pages; step 27f done)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -57,12 +57,6 @@ Keeping it short without losing anything:
   English), 27i (batch-end checks, v0.5). Then
   batch 5b (owner, 2026-12-10): the views reworked, credit on exports, Carman & Di Cocco's gears,
   the case in the exploded view, v1.0.
-- Docs tidy, agreed with the owner (2026-12-10), not yet done: move the feature-specific rules
-  under "Rules a step in any area can break" below to their feature pages' Decisions (each names
-  its test, so state.md's own rule lets them go), keeping only the project-wide ones; then trim
-  `docs/features/window-and-commands.md`'s command tables and test lists to pointers. Do it as a
-  `/light-step` or before 27g, and in the same commit set `STATE_LIMIT = 28_000` in
-  `scripts/check-docs.py`'s settings (workflow retro, owner, 2026-12-10). `docs/plan.md` was cut from 1,128 to about 330 lines the same day.
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
   for the owner) and a test of turning parts against the walls; both planned for step 28d.
 
