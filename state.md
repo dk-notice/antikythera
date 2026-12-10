@@ -137,7 +137,8 @@ Only what a step in any area must respect, one line each, with who decided and w
   spirals, the plate or the letter sizes must keep `BackPlateInscriptionTests` passing (letters
   and bars clear of the dials, no line squeezed below 0.7, lines where drawn unless held off),
   and its index rows must name solar glyphs `EclipseGlyphs` draws. Its text is IAM2016's, not
-  IJ2019's (owner, 2026-12-09).
+  IJ2019's (owner, 2026-12-09); step 27c brings its ordinary lines to IJ2019's readings, its
+  index rows staying IAM2016's (owner, 2026-12-09).
 - The Back Cover Inscription's lines are placed from the Exeligmos dial's center (`i`) and the
   cover's left edge (`BackCoverInscription.placedLines`), read from the front; a change to the
   cover, its catches or axis i must keep `BackCoverInscriptionTests` passing, and the letters,

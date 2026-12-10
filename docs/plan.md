@@ -875,7 +875,15 @@ evidence) (owner, 2026-12-09).
     (IAM2016 Fig. 6.1 is the only one measured so far).
   - **27c — Lettering and evidence:** Greek capitals as inscribed or English labels, as a setting;
     the evidence view extended to the inscriptions and markings, with the restored letters in
-    their places, and the catches' classes fixed (`docs/bugs.md`).
+    their places, and the catches' classes fixed (`docs/bugs.md`). Also the Back Plate
+    Inscription's ordinary text lines brought to IJ2019's newer readings, where they differ from
+    IAM2016's (owner, 2026-12-09): e.g. line 10's Σ for Ν (Fragment 25's offset), line 17's ΡΟΝ,
+    line 7's Ε and Ο, line 3's Α, letters IJ2019 no longer reads dropped. The index rows (lines
+    9, 18, 29, 36) stay IAM2016's, and IJ2019's new line between 18 and 19 isn't added: they
+    name the dial's glyphs, which change only with IJ2019's eclipse scheme (`docs/ideas.md`).
+    Each line's source noted on the feature page; the readings from IJ2019 pp. 478–483, line by
+    line, not from a summary of it. Mind the numbering: IJ2019's line numbers run one higher than
+    IAM2016's from line 1, two higher after its new line 20.
 - **28 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release.
 
