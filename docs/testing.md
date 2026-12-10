@@ -26,7 +26,7 @@ Besides these: **architecture** (which module may import what), **geometry** (cl
 **commands** through the control channel.
 
 A reference image that no longer matches writes the new frame and a difference image to
-`build/reference-images/`. Look at them; a stored image is replaced only after the owner has seen
+`build/reference-images/`. Look at them; a stored image is replaced only after a person has looked at
 the new one.
 
 ## What each area's tests cover

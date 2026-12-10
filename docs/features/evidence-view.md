@@ -46,8 +46,7 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
   left with the Date and Moon pointers on the Date ring. This is how the Thessaloniki team's
   models show the machine: only what is proven [AUTH2019].
 
-The two work together or apart. With both off every part looks as it always has; only the
-corner label's wording changed (Known limits).
+The two work together or apart. With both off every part has its plain material.
 
 ![The back with the plates hidden, tinted](evidence-back.png)
 
@@ -174,9 +173,9 @@ the same material, so the plain look is exactly as before.
   `--evidence` with `--readout` and `--layout` and `--hypothetical` with `--glyphs`.
 - `ReferenceImageTests`: the stored frames are unchanged, so the plain look is the same as before.
 - Front, back and side frames at the epoch were rendered with the tint, and with the
-  hypothetical parts hidden, and looked at. A first version left the Date ring floating with
-  nothing holding it; the Strap, the Circular Plate and the Date tube were moved from
-  hypothetical to reconstructed (one-off, step 11).
+  hypothetical parts hidden, and looked at. The Strap, the Circular Plate and the Date tube are
+  classed reconstructed, not hypothetical, so the Date ring isn't left floating with nothing
+  holding it (one-off, step 11).
 
 ## Not checked
 
@@ -207,23 +206,21 @@ the same material, so the plain look is exactly as before.
   they are reconstructed, not hypothetical. The plain legend says "hypothetical or inferred".
 - With hypothetical parts hidden, k2 and e4 lose the fixings that hold them (step 8e's), and the
   Date ring's tube stands alone on the Circular Plate.
-- Fragment C holds q1 and remains of the Moon's phase device [W2006], but the Moon pointer and
+- Fragment C holds q1 and remains of the Moon's phase device [W2006 pp.326–327], and of the Moon Casing [IAM2016 §3.2, p.74], but the Moon pointer and
   phase sphere are classed reconstructed: no source here confirms which pieces survive.
 
 ## Decisions
 
 - **A view setting, not a reconstruction option** (owner, 2026-12-07): it moves no gear and
-  changes no reading, so it sits beside the plates setting, not in `ReconstructionOptions`, unlike
-  the plan's first wording.
+  changes no reading, so it sits beside the plates setting, not in `ReconstructionOptions`.
 - **The classes live in Mechanism** (owner, 2026-12-07), with sources, so the App decides no class
   of its own and a test can check them against the gear tables.
 - **Three classes, after F2021-SI's grades** (step 11): "forced by the evidence", "strongly
   indicated" and "hypothetical additions" [F2021-SI §1.2]. The Venus and Mercury trains, "strongly
-  indicated", stay hypothetical, as the app has drawn them since step 7.
+  indicated", stay hypothetical.
 - **The plain look is unchanged** (step 11): every part keeps its Part 1 material, and only the
   tint uses the classes, so no stored reference image changed.
-- **Restored letters only with the tint** (owner, 2026-12-10): the plain look shows what survives,
-  as before; the tint adds the editions' restorations in blue, the class "reconstructed". A lost
+- **Restored letters only with the tint** (owner, 2026-12-10): the plain look shows what survives; the tint adds the editions' restorations in blue, the class "reconstructed". A lost
   letter nobody restores stays blank. (Step 27e.)
 - **The dials' markings by letter, from IAM2016** (step 27f): the edition's letter-by-letter
   readings [IAM2016 §3.4, §4.4] rather than J2020 Table 3's cell ranges, so a half-read month is

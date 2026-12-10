@@ -201,7 +201,7 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
 - At 2.2 mm a letter the restored endings of lines 7, 9, 13 and 29 would run 3 to 8 mm past the
   2021 model's 128.8 mm cover, so those lines are narrowed to 92–97% of the pitch. The 2021 cover
   may be narrower than the plate IAM2016's restorations assume.
-- Every letter has the same spacing, 2.2 mm (two lines a little less); the plate's ranges about
+- Every letter has the same spacing, 2.2 mm (six lines a little less, above); the plate's ranges about
   10% either way from line to line [IAM2016 §6.2].
 - Letters are the Aegean font's capitals, all one height; of the engraver's own letter forms
   only the dotted Θ is drawn ([lettering.md](lettering.md)).

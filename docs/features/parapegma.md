@@ -152,7 +152,7 @@ fitted is shared with the other inscriptions ([english-lettering.md](english-let
 
 - `Sources/Mechanism/ParapegmaInscription.swift`: the text, the sizes, where each line goes, the
   index letters
-- `Sources/Mechanism/GlyphMarks.swift`: `Lettering`'s curved line read from the front, now with a
+- `Sources/Mechanism/GlyphMarks.swift`: `Lettering`'s curved line read from the front, with a
   width limit
 - `Sources/Geometry/FrontScalesShape.swift`: the index letters on the zodiac
 - `Sources/AntikytheraApp/MechanismScene.swift`: the engraved letters on the plates

@@ -132,8 +132,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     moulding's opening, 0.5 mm behind the lip's face. The moulding: a 1.3 mm wall standing on the
     Dial Plate round a 165 mm square (the Dial Plate's height), a 1.3 mm lip across the front
     from the wall to the plate, and a 3 × 1 mm bead round the opening. Its lip stands 23 mm in front
-    of the Dial Plate, the bead 1 mm more. The tallest part on the front, q1 on the Moon pointer, stands 18.4 mm out,
-    so the plate is about 2 mm clear of it. The wall stands 0.2 mm outside the calendar ring's
+    of the Dial Plate, the bead 1 mm more. The tallest part on the front, the Earth's dome, stands 18.7 mm out
+    (q1 under it, 18.4 mm), so the plate is about 1.8 mm clear of it. The wall stands 0.2 mm outside the calendar ring's
     sink, 0.7 mm outside the Dial Plate's thumb buttons, and outside every pointer's reach, so it
     covers the Dial Plate's catches: the cover comes off before the Dial Plate can.
 - **What holds what** (`Connections`):
@@ -146,8 +146,9 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   - The case holds the Back Cover's catches, and they hold the Back Cover. The Dial Plate holds
     the Front Cover's moulding, and the moulding the Front Cover.
 - **Evidence classes** (`Evidence.Part`):
-  - The wood, battens, rivets, catches, catch bearings and both covers survive. So do the Back
-    Cover's catches, on Fragment F's evidence.
+  - The wood, battens, rivets and both covers survive. Of the catches, only three do: the Dial
+    Plate's lower left, the Parapegma Plate's upper right bearing, and the Back Cover's bottom
+    right (Fragment F); the other three of each kind are reconstructed.
   - The rails and the Front Cover's moulding are reconstructed: Fragment 3 survives, but its
     place round the cover is the 2021 model's suggestion.
   - In the evidence view, wood keeps its color where it survives and turns blue where

@@ -12,10 +12,10 @@ whole pointer slid through its hub [ASCE2014 §2.1]. The app does it one of two 
 
 This is the first of the **reconstruction options**: one value holding every choice of
 reconstruction a user can switch (`ReconstructionOptions`), passed into Mechanism with the moment.
-Step 6a added the calendar ring's leap step ([sun-and-calendar.md](sun-and-calendar.md)) and the
-Moon phase gearing ([moon.md](moon.md)), step 6c the calendar ring, 365 or 354
-([lunar-ring.md](lunar-ring.md)), step 7a the planets' calibration and the Dragon Hand
-([planets.md](planets.md)), step 8d the time, faithful or re-anchored ([re-anchor.md](re-anchor.md)).
+The others: the calendar ring's leap step ([sun-and-calendar.md](sun-and-calendar.md)), the
+Moon phase gearing ([moon.md](moon.md)), the calendar ring, 365 or 354
+([lunar-ring.md](lunar-ring.md)), the planets' calibration and the Dragon Hand
+([planets.md](planets.md)), the time, faithful or re-anchored ([re-anchor.md](re-anchor.md)).
 
 ## How to use it
 
@@ -133,7 +133,7 @@ change of their own.
 
 ## Decisions
 
-- Manual stops the pin at the slot's end, and the pointer with it, as the plan says; the gearing
+- Manual stops the pin at the slot's end, and the pointer with it; the gearing
   behind it runs on, since the date is the input and can't be held (step 5c).
 - The window keeps the moment of the last reset, as a field of the options value
   (`PointerReset.manual(lastReset:)`); one moment for both spirals, since resetting a pointer that

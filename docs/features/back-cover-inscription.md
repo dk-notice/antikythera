@@ -64,8 +64,8 @@ Part II close up once the window is exploded.
 ## How it works
 
 **The text** is `BackCoverInscription.partOne` and `partTwo`, one string per line, one character
-per letter's place, typed as `InscriptionLetter` reads them (the same code the Back Plate
-Inscription uses):
+per letter's place, typed as `InscriptionLetter` reads them (the same code the Back Plate,
+Front Cover and Parapegma inscriptions use):
 
 - a capital is a letter read on the plate (uncertain, dotted ones included);
 - a small letter is one the editors restore;
@@ -123,8 +123,8 @@ line's Greek letters stay where `lettering` puts them.
 
 - `Sources/Mechanism/BackCoverInscription.swift`: the text, the sizes, where each line goes
 - `Sources/Mechanism/InscriptionLetter.swift`: reading a typed line into letters' places,
-  shared with `BackPlateInscription`
-- `Sources/Mechanism/GlyphMarks.swift`: `Lettering`, now with straight lines read from the front
+  shared with `BackPlateInscription`, `FrontCoverInscription` and `ParapegmaInscription`
+- `Sources/Mechanism/GlyphMarks.swift`: `Lettering`, with straight lines read from the front
 - `Sources/Geometry/LetteringShape.swift`: drawing a straight line read from the front
 - `Sources/AntikytheraApp/MechanismScene.swift`: the engraved letters on the Back Cover
 - `Sources/Mechanism/Connections.swift`: the part's entry
@@ -197,7 +197,7 @@ line's Greek letters stay where `lettering` puts them.
 - The lines are placed from the Exeligmos dial's center (`i`) and the cover's left edge
   (`BackCoverInscription.placedLines`), read from the front; a change to the cover, its catches
   or axis i must keep `BackCoverInscriptionTests` passing, and the letters, 0.05 mm proud of the
-  cover's inside face, must keep `CoverClearanceTests` passing. Its text is IAM2016's; both plate
+  cover's inside face, must keep `CoverClearanceTests` passing. Its text is IAM2016's; all four
   inscriptions read their typed lines through `InscriptionLetter` (owner, 2026-12-09: inside
   face, placement as chosen).
 - In English, IAM2016's translation line for line over its Greek; untranslated lines keep their

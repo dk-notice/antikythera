@@ -167,7 +167,8 @@ launch and draws the one the setting picks.
 - `Sources/Geometry/LetteringShape.swift`: `inkExtent`, the font's measure an English line is
   fitted by
 - `Sources/Mechanism/InscriptionLetter.swift`: reading a typed line into letters' places, shared
-  with the Back Cover Inscription ([back-cover-inscription.md](back-cover-inscription.md))
+  with the Back Cover Inscription ([back-cover-inscription.md](back-cover-inscription.md)), the
+  Front Cover Inscription and the Parapegma Inscription
 - `Sources/AntikytheraApp/MechanismScene.swift`: the engraved letters on the back plate, in
   each language
 - `Sources/AntikytheraApp/LayoutDrawing.swift`: the letters in the `--layout` drawing
@@ -230,8 +231,8 @@ launch and draws the one the setting picks.
   (line 1's ΗΓΟΥ, 3's ΑΙΝΟΝ, 7's ΜΕΣΑΙΤΟΔΕΧ, 10's ΑΣ) in place, clear of the dial; the lower
   block was outside the frame and is covered by the tests only. `back-quarter-year` still
   matched its reference within tolerance (one-off, step 27d).
-- Every line's letters and the feature page checked against IJ2019's edition and apparatus by a
-  separate agent; its corrections were made (one-off, step 27d).
+- Every line's letters and the feature page checked against IJ2019's edition and apparatus, and
+  the corrections made (one-off, step 27d).
 - Rendered from the back and compared by eye with IJ2019 Fig. 1: the straight margins at the
   top of the upper block and the foot of the lower, the lines between following the dial
   (one-off, step 27a).

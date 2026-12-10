@@ -186,7 +186,7 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   Planting the bar flush on the pillars' tops made it fail (one-off, step 8e).
 - `FrontGearLayoutTests/meshingGearsAreTheirPitchRadiiApart` and `FrontGearMeshTests` cover every
   mesh on the plate, the output gears' included.
-- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: the plates, display and case shown at first, the covers hidden;
+- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: every plate (the Earth's dome too) shown at first except the two covers;
   hiding the Circular Plate from the front changes the frame.
 - Four reference pictures re-approved in step 7d (owner, 2026-12-07), the three front ones again in
   step 8e for the ring display's discs (owner, 2026-12-07); step 7e left them unchanged,

@@ -76,7 +76,7 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
   ink between them; the oval is one solid with its counter cut in two, at most two thirds as wide.
 - `LetteringFontTests/onlyTheBackCoverHasTheOvalTheta`.
 - `FrontCoverInscriptionTests/barsSitOverTheirOwnLetters`: each bar as drawn clear of its own
-  letters and at most half as far from them as from the line above; it now measures each bar,
+  letters and at most half as far from them as from the line above; it measures each bar,
   since the bar over Φ rises (owner, 2026-12-10).
 - The placement and clearance tests of every inscription and dial (`BackInscriptionTests`,
   `BackPlateInscriptionTests`, `BackCoverInscriptionTests`, `ParapegmaInscriptionTests`,

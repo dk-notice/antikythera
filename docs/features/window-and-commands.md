@@ -84,7 +84,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Evidence | Tint by evidence; Hide hypothetical parts | `evidence on\|off`, `hypothetical shown\|hidden` |
 | Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
 | Lettering | The dials' words and the four long inscriptions in Greek or English ([english-lettering.md](english-lettering.md)) | `lettering greek\|english` |
-| Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover | `plates …` |
+| Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome | `plates …` |
 | (last) | Restore Defaults: every setting above back to its default, the saved ones forgotten | `defaults` |
 
 A setting changed over the control channel shows in the panel at once. Switching to Carman & Di
@@ -273,8 +273,7 @@ and, in `MechanismTests`, `ReconstructionOptionsTests/defaultsArePure2021`). One
 - The Settings panel, with computer use: options sent over the channel shown chosen, the Sun
   distance, the two Now buttons and the 354 ring's lunar-day pointer (one-off, step 8b).
 - The Epoch button and the regrouped panel with its Alternative reconstructions row, with
-  computer use (one-off, light session 2026-12-08; a first version that didn't open on a click
-  was rebuilt).
+  computer use (one-off, 2026-12-08).
 - A pan over the control channel to the lower back dial, captured and orbited about it; a pan
   past the limit replied with the target at 200 mm (one-off, pan step).
 - Used by hand in the window (owner, 2026-12-07): every button, the date field, the keys and

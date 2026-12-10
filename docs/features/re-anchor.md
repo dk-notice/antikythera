@@ -194,11 +194,10 @@ date.
 ## Decisions
 
 - Re-anchored, the eccentre stays on b1 as the hardware has it, so the true Sun's apogee moves
-  with the Date pointer's holes; it is not re-set to 65.5° (owner, 2026-12-08, after an outside
-  review found this page saying it stays at 65.5°).
+  with the Date pointer's holes; it is not re-set to 65.5° (owner, 2026-12-08).
 - **Anchors only from 3000 BC to AD 3000** (step 14): Standish's fitted span. Outside it the
   formulas drift and, far out, Mars's eccentricity passes 1 and its place came back as NaN, drawn
-  as 0° under "Set to the sky on …" (fresh-eyes review). Refused, not clamped.
+  as 0° under "Set to the sky on …". Refused, not clamped.
 - **The rule:** set up again the way the machine was in 205 BC: the Sun, the Moon, the nodes and
   the back dials by mean motion, the planets by their places that day. Not exact positions
   everywhere, which would fix that day's errors in as offsets (owner, 2026-12-07).

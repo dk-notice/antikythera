@@ -94,8 +94,7 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
 
 ## Decisions
 
-- Calendar conversion was moved from step 2 into step 1, since `--date` needs it (owner,
-  2026-12-06).
+- Calendar conversion is part of step 1, since `--date` needs it (owner, 2026-12-06).
 - Exact fractions, not floating point, for every moment: no dial can drift from rounding
   (`CLAUDE.md`, "Exact arithmetic").
 - The epoch is FM1's real time, 13:21 UT, not 0h UT (owner, 2026-12-06).
