@@ -129,8 +129,9 @@ public enum ParapegmaInscription {
     /// - Cols. iii and iv, from Fig. 3.1's boxes: col. iii ends 2.3 mm left of the middle and col.
     ///   iv starts 2.1 mm right of it [IAM2016 Fig. 3.1], where Fragment 20's rivet, at the exact
     ///   middle of the plate's edge, stands "between the left margin of the text and this edge"
-    ///   [IAM2016 §3.2, §3.9] (the rivet: `Case.rivet`). Fragment 20's CT image [IAM2016 Fig. 3.8]
-    ///   has the line's first letter below the rivet, to within its blur (about 2 mm).
+    ///   [IAM2016 §3.2, §3.9] (the rivet: `Case.rivet`). On Fragment 20's CT image [IAM2016 Fig.
+    ///   3.8], col. iv's first line's letters ΚΑΡΚΙ start about two places right of the rivet, so
+    ///   its Μ stood about below it, to within the image's blur (about 2 mm).
     public static let columnOuterMargin = 5.0  // measured on [IAM2016 Fig. 3.1] (step 27b)
     public static let columnOneEnd = 3.8       // measured on [IAM2016 Figs. 3.7, 3.10] (step 27b)
     public static let columnTwoStart = 4.4     // measured on [IAM2016 Figs. 3.7, 3.10] (step 27b)
@@ -153,21 +154,15 @@ public enum ParapegmaInscription {
     /// Where a column's lines start, read from the front: the left-hand ones a margin in from the
     /// plate's left edge, the right-hand ones where measured.
     public static func start(of column: Column) -> Double {
-        switch column.name {
-        case "ii": columnTwoStart
-        case "iv": columnFourStart
-        default: -FrontLayout.plateWidth / 2 + columnOuterMargin
-        }
+        if column.isLeft { return -FrontLayout.plateWidth / 2 + columnOuterMargin }
+        return column.isUpper ? columnTwoStart : columnFourStart
     }
 
     /// Where a column's lines must end: the left-hand ones where measured, the right-hand ones a
     /// margin in from the plate's right edge.
     public static func end(of column: Column) -> Double {
-        switch column.name {
-        case "i": columnOneEnd
-        case "iii": columnThreeEnd
-        default: FrontLayout.plateWidth / 2 - columnOuterMargin
-        }
+        if !column.isLeft { return FrontLayout.plateWidth / 2 - columnOuterMargin }
+        return column.isUpper ? columnOneEnd : columnThreeEnd
     }
 
     /// The middle of the letters' height of line `number` in `column`:
@@ -195,7 +190,7 @@ public enum ParapegmaInscription {
     /// Every line the edition prints, placed, column by column. A line too long for its column at
     /// the average pitch has its places narrowed to fit, as the spacing varied "considerably from
     /// line to line" [IAM2016 §3.2]: 12 of the 26 lines, to between 2.69 and 3.0 mm, col. ii's
-    /// line 9 to 2.71 as measured on Fragment C (about 2.8). Col. i's line 8 survives only at its
+    /// line 9 to 2.71, against about 2.8 measured on Fragment C. Col. i's line 8 survives only at its
     /// end, so it is placed from its end, at the column's end.
     public static var placedLines: [PlacedLine] {
         columns.flatMap { column in
