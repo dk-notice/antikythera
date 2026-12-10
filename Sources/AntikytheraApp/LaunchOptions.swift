@@ -62,8 +62,8 @@ import Mechanism
 /// teeth and source on it (`GearLabels`, `PartLabels`, steps 20b, 20c); off by default.
 ///
 /// `--lettering greek|english` (the window, `--render` and `--video`) engraves the dials' words
-/// in Greek capitals, as the plate has them (the default), or in English (`EnglishLettering`,
-/// step 27h).
+/// and the Back Plate Inscription in Greek capitals, as the plate has them (the default), or in
+/// English (`EnglishLettering`, steps 27h, 27i).
 ///
 /// `--train <output>|all` (`--render`, `--video` and `--layout`) draws only that output's train (`Trains`):
 /// sun, date, moon, nodes, mercury, venus, mars, jupiter, saturn, metonic, saros, exeligmos, games
@@ -111,7 +111,8 @@ struct LaunchOptions: Equatable {
     var evidence = EvidenceView.off
     /// `--labels on`: each gear, plate and bracket drawn with its label (steps 20b, 20c); off by default.
     var labels = false
-    /// `--lettering english`: the dials' words in English (step 27h); Greek by default.
+    /// `--lettering english`: the dials' words and the Back Plate Inscription in English (steps 27h,
+    /// 27i); Greek by default.
     var lettering = LetteringLanguage.greek
     /// `--train <output>`: only that train drawn; nil, every part.
     var train: Trains.Output?

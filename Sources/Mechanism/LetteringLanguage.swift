@@ -2,8 +2,10 @@ import Foundation
 
 /// Which language the dials' words are engraved in: Greek capitals as the plate has them (the
 /// default), or English (step 27h, owner, 2026-12-10). A setting of how the machine is shown, not
-/// of the reconstruction, so it is passed beside the options, not in them. The long inscriptions
-/// stay Greek in both until step 27i; the index letters too, which name their lines.
+/// of the reconstruction, so it is passed beside the options, not in them. The Back Plate
+/// Inscription follows it too (step 27i); the other long inscriptions stay Greek until step 27j.
+/// The index letters stay Greek in both, as the editions' translations print them (owner,
+/// 2026-12-10).
 public enum LetteringLanguage: String, Sendable, CaseIterable {
     case greek, english
 }
@@ -52,6 +54,25 @@ public enum EnglishLettering {
             }
             return (text, places)
         }
+    }
+
+    /// A line of an edition's translation as typed (`BackPlateInscription.english`): its text in
+    /// capitals, as the plate's letters are, and the places of the letters the editors restore,
+    /// those inside its square brackets. `·` is a letter's width of lost text it doesn't restore,
+    /// left blank. The brackets take no place (step 27i).
+    public static func typed(_ line: String) -> (text: String, restored: Set<Int>) {
+        var text = "", restored: Set<Int> = [], inside = false
+        for character in line {
+            switch character {
+            case "[": precondition(!inside, "nested [ in \"\(line)\""); inside = true
+            case "]": precondition(inside, "] without [ in \"\(line)\""); inside = false
+            default:
+                if inside, character != "·", character != " " { restored.insert(text.count) }
+                text += character == "·" ? " " : character.uppercased()
+            }
+        }
+        precondition(!inside, "[ left open in \"\(line)\"")
+        return (text, restored)
     }
 
     static let latin: [Character: String] = [

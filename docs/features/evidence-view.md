@@ -26,7 +26,8 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
   the hypothetical ones (the planet rings' marks, the true Sun's eclipse limits) turn gray. And the
   tint adds the letters the editors restore in the four long inscriptions (the Back Plate
   Inscription, its wholly lost line 0 included, the Back Cover's, the Front Cover's and the
-  Parapegma), in dark blue, each in the place the lost letter had, beside the surviving ones.
+  Parapegma), in dark blue, each in the place the lost letter had, beside the surviving ones; in
+  English, the Back Plate Inscription's restored words as its translation brackets them.
   Without the tint they aren't drawn.
 
   The dials' markings, always drawn whole, show with the tint what survives on the fragments,
@@ -234,7 +235,9 @@ the same material, so the plain look is exactly as before.
   catch stays surviving though IAM2016 §5.2 doubts the piece is the cover's.
 - The four long inscriptions type restored letters as small letters; `lettering(drawing:)` lays
   out the surviving ones (the plain look) or the restored ones, which the scene draws only with
-  the tint (`MechanismScene.parts(restored:)`). A change to an inscription's text or placement
+  the tint (`MechanismScene.parts(restored:)`). The Back Plate Inscription's English marks its
+  restored letters by the translation's brackets (`EnglishLettering.typed`) as each line's `lost`
+  letters, drawn apart by `LetteringShape.Letters` (step 27i). A change to an inscription's text or placement
   must keep its tests passing for both (`eachLetterStandsInItsPlace`, the clearance tests over
   `\.isNamed`) and `EvidenceViewTests/restoredLettersOnlyWithTheTint`.
 - Which dial markings survive is `MarkingEvidence` (IAM2016's readings, CE2019's stretches); each

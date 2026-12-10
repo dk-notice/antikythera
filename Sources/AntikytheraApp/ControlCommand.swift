@@ -30,7 +30,7 @@ import Mechanism
 ///     hypothetical shown|hidden   draw or leave out every hypothetical part (the evidence-only
 ///                          preset)
 ///     labels on|off        stamp each gear's, plate's and bracket's name and source on it (`GearLabels`, `PartLabels`)
-///     lettering greek|english  engrave the dials' words in Greek capitals or in English (`EnglishLettering`)
+///     lettering greek|english  engrave the dials' words and the Back Plate Inscription in Greek or English
 ///     train <output>|all   draw only one output's train, from the crank to its pointer or ring
 ///                          (`Trains`): sun, date, moon, nodes, mercury, venus, mars, jupiter,
 ///                          saturn, metonic, saros, exeligmos, games, callippic; all draws every part

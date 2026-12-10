@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (step 27h done)
+Updated: 2026-12-10 (step 27i done)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -23,7 +23,7 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 5 (v0.5), "Inscriptions" (steps 25a–27j; batch 5b, steps 28a–g, ends with v1.0), re-read with the owner (2026-12-09). Step 25a done: the Metonic months, years and
+- Batch 5 (v0.5), "Inscriptions" (steps 25a–27k; batch 5b, steps 28a–g, ends with v1.0), re-read with the owner (2026-12-09). Step 25a done: the Metonic months, years and
   skipped days, the Games and Exeligmos dials' words
   ([back-dials-3d.md](docs/features/back-dials-3d.md)). Step 25b done: the Back Plate Inscription
   ([back-plate-inscription.md](docs/features/back-plate-inscription.md)); 25 was split into 25b
@@ -62,12 +62,18 @@ Keeping it short without losing anything:
   English, the English from the edition's translations, the zodiac by its names' meanings
   ([english-lettering.md](docs/features/english-lettering.md)). The translations' licenses were
   checked that day: IJ2019 CC BY 4.0, IAM2016 CC BY-NC 4.0 (`ASSETS.md`); the CC BY-NC text goes
-  in its own credited file in 27i (owner, 2026-12-10).
-- Next: 27i (the long inscriptions in English, line by line), 27j (batch-end checks, v0.5). Then
+  in its own credited file in 27j (owner, 2026-12-10).
+- 27i split into 27i and 27j (owner, 2026-12-10). Step 27i done: the Back Plate Inscription in
+  English, IJ2019's translation line by line, each line fitted in its Greek line's room, restored
+  letters blue with the tint, index rows Greek
+  ([back-plate-inscription.md](docs/features/back-plate-inscription.md)). Index letters stay
+  Greek in English mode everywhere (owner, 2026-12-10).
+- Next: 27j (the Back Cover, Front Cover and Parapegma in English, from IAM2016; the Parapegma's
+  names by meaning, Crab, Dog, Eagle, owner, 2026-12-10), 27k (batch-end checks, v0.5). Then
   batch 5b (owner, 2026-12-10): the views reworked, credit on exports, Carman & Di Cocco's gears,
   the case in the exploded view, q1 at its measured size, M1 and M2 Macs (owner, 2026-12-10), v1.0. An outside
   review (2026-12-10) was checked item by item and filed: `docs/bugs.md`, `docs/tweaks.md`, and
-  lines under 27j, 28e, 28g, W3 and W4.
+  lines under 27k, 28e, 28g, W3 and W4.
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
   for the owner) and a test of turning parts against the walls; both planned for step 28d.
 
@@ -160,6 +166,9 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 - Every word engraved on a dial takes a `LetteringLanguage` and has its English, placed by its
   Greek line (`Lettering.saying`); a new one joins `LetteringFontTests.everyEnglishLine` and the
   placement tests' English runs ([english-lettering.md](docs/features/english-lettering.md)).
+  A long inscription's English is its edition's translation line for line, fitted from its Greek
+  line's start (`BackPlateInscription.englishLettering`, step 27i), the edition's brackets read by
+  `EnglishLettering.typed`; 27j does the other three the same way.
 - A new shaft, tube or post no longer than it is wide needs its name's kind in
   `ExplodedView.joiningKinds`, or it becomes a layer and holds layers together in the exploded
   view (nothing fails; look at a side view).

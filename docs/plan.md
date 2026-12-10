@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.4 released. Batch 5, "Inscriptions", in progress (next: step 27i); it ends
+**Status:** v0.1 to v0.4 released. Batch 5, "Inscriptions", in progress (next: step 27j); it ends
 with `v0.5`. Batch 5b, "Ready for release", ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -29,17 +29,18 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
 
 ## Batch 5 (v0.5) — Inscriptions
 
-Steps 25a–27h are done (table below). Measured on the papers' figures and drawings only, not
+Steps 25a–27i are done (table below). Measured on the papers' figures and drawings only, not
 NYU's PTMs, photographs or models: the editors' CT composites are better evidence, and the
 readings stay theirs (owner, 2026-12-09).
 
-- **27i — The long inscriptions in English** (owner, 2026-12-10): in English mode, the four long
-  inscriptions in the editions' line-by-line translations, each line where its Greek line is:
-  the Back Plate from IJ2019 §2.2 (CC BY 4.0), the Back Cover, Front Cover and Parapegma from
-  IAM2016 §5.4, §6.4, §3.4 (CC BY-NC 4.0, kept in their own credited file). Plain words drawn;
-  the editors' [bracketed] words as restored (blue with the tint); lost text left blank. The
-  index letters transliterated with them. Check each edition's line numbers against the code's.
-- **27j — Batch-end checks and v0.5:** a docs audit and a fresh-eyes review of the inscriptions.
+- **27j — The other three long inscriptions in English** (owner, 2026-12-10): the Back Cover,
+  Front Cover and Parapegma from IAM2016 §5.4, §6.4, §3.4 (CC BY-NC 4.0, kept in their own
+  credited file), as 27i does the Back Plate. The Back Cover's translation brackets nothing: an
+  English line counts as restored only where its whole Greek line is. The Parapegma's signs and
+  stars by their names' meanings (Crab, Dog, Eagle), as the zodiac's, not the edition's Cancer,
+  Sirius, Aquila (owner, 2026-12-10); the meanings from IAM2016's own table (§3.13). Index
+  letters Greek. Check each edition's line numbers against the code's.
+- **27k — Batch-end checks and v0.5:** a docs audit and a fresh-eyes review of the inscriptions.
   The docs audit starts from `docs/tweaks.md`'s "Docs after Batch 5" entry (an outside review's
   findings, checked 2026-12-10).
 
@@ -338,6 +339,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 27f | The evidence view for the dials' markings: the letters, strokes and holes that survive told apart from the reconstructed rest ([evidence-view.md](features/evidence-view.md)) |
 | 27g | The Back Plate Inscription re-set: each block at the line spacing of Iversen's drawing, line 0 in its room, bars just over their letters, line 29 without `·ΛΞ` ([back-plate-inscription.md](features/back-plate-inscription.md)) |
 | 27h | Greek or English lettering: the dials' words in English as the edition translates them, a setting ([english-lettering.md](features/english-lettering.md)) |
+| 27i | The Back Plate Inscription in English: IJ2019's translation line by line, restored letters blue with the tint, index rows Greek ([back-plate-inscription.md](features/back-plate-inscription.md)) |
 
 ## Batch-end checks
 

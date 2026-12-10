@@ -49,6 +49,9 @@ final class MechanismScene {
     /// The back dials' words, the eclipse glyphs' and the rest, in each language (step 27h):
     /// drawn with the back plate, in the language shown.
     private let backDialWords: [LetteringLanguage: [(part: Part, material: Material, name: String)]]
+    /// The Back Plate Inscription in each language: its surviving letters and its restored ones,
+    /// drawn with the tint (steps 27e, 27i).
+    private let plateInscription: [LetteringLanguage: (plain: Part, restored: Part)]
     /// b1's brackets on the Main Plate: one mesh, and each bracket's turn from 12 o'clock (step 22).
     private let brackets: [(mesh: MeshHandle, angle: Double)]
     /// The back dials' pointers, each with its dial's name, and where its middle sits front to
@@ -180,8 +183,15 @@ final class MechanismScene {
                                (try dialLettering(inscriptions, .lost), .engraving, "back dial inscriptions, reconstructed")]
         }
         backDialWords = words
-        // The Back Plate Inscription beside the Saros dial (step 25b).
-        let plateInscription = try lettering(BackPlateInscription.lettering(), z: BackDialPointers.engravingMiddle)
+        // The Back Plate Inscription beside the Saros dial (step 25b), and its restored letters
+        // (the tint, step 27e); in English, IJ2019's translation (step 27i).
+        let z = BackDialPointers.engravingMiddle
+        let english = BackPlateInscription.englishLettering { LetteringShape.inkExtent(of: $0, height: $1) }
+        plateInscription = [
+            .greek: (try lettering(BackPlateInscription.lettering(), z: z),
+                     try lettering(BackPlateInscription.lettering(drawing: \.isRestored), z: z)),
+            .english: (try dialLettering(english, .surviving), try dialLettering(english, .lost)),
+        ]
         // The Back Cover Inscription on the cover's inside face, read from the front (step 25c),
         // standing off the face towards the back plate as the back plate's letters stand off its
         // back face.
@@ -194,8 +204,6 @@ final class MechanismScene {
         let frontCoverInscription = try lettering(FrontCoverInscription.lettering(), z: frontCoverZ)
         // The same inscriptions' restored letters, at the same depths.
         restoredText = [
-            .back: [(try lettering(BackPlateInscription.lettering(drawing: \.isRestored), z: BackDialPointers.engravingMiddle),
-                     "Back Plate Inscription, restored")],
             .front: [(try lettering(ParapegmaInscription.lettering(drawing: \.isRestored), z: FrontDial.engravingMiddle),
                       "Parapegma Inscription, restored")],
             .backCover: [(try lettering(BackCoverInscription.lettering(drawing: \.isRestored), z: backCoverZ), "Back Cover Inscription, restored")],
@@ -237,8 +245,7 @@ final class MechanismScene {
                                 (try placed(CaseShape.rails()), .wood, "Parapegma rail")],
                   .back: [(backPlate, .bronze, "Back Plate"),
                           (try scales(hypothetical: false), .engraving, "back dial scales"),
-                          (try scales(hypothetical: true), .paleBronze, "Callippic Scale"),
-                          (plateInscription, .engraving, "Back Plate Inscription")],
+                          (try scales(hypothetical: true), .paleBronze, "Callippic Scale")],
                   .front: parapegmaPlates + [parapegmaInscription] + rivets + catches,
                   // The covers (step 23b), each built in place.
                   .frontCover: [(try placed(CaseShape.frontCover()), .bronze, "Front Cover"),
@@ -364,12 +371,20 @@ final class MechanismScene {
                           $0.name)
             }
             if plate == .back {
+                let inscription = plateInscription[lettering]!
+                items.append(ScenePart(DrawItem(mesh: inscription.plain.mesh, transform: Self.placed(inscription.plain.offset, turnedBy: 0),
+                                                material: .engraving), "Back Plate Inscription"))
                 items += backDialWords[lettering]!.map {
                     ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: $0.material),
                               $0.name)
                 }
             }
             guard restored else { continue }
+            if plate == .back {
+                let part = plateInscription[lettering]!.restored
+                items.append(ScenePart(DrawItem(mesh: part.mesh, transform: Self.placed(part.offset, turnedBy: 0), material: .engraving),
+                                       "Back Plate Inscription, restored"))
+            }
             items += restoredText[plate, default: []].map {
                 ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: .engraving), $0.name)
             }
