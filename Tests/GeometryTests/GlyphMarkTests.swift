@@ -68,7 +68,7 @@ import Testing
             #expect(outlines.allSatisfy { $0.area > 0 }, "\(text)")
         }
         // Η's flat top and bottom are the capital height apart (upright, seen from the back: y up),
-        // within 0.03 mm: Helvetica's Greek capitals stand about 1.6% above its cap-height metric.
+        // within 0.03 mm.
         let eta = LetteringShape.outlines(of: Lettering(text: "Η", barred: false, center: center, upDegrees: 0, height: 1.4))
         let ys = eta.flatMap(\.outer).map(\.y)
         #expect(abs((ys.max()! - ys.min()!) - 1.4) < 0.03)
