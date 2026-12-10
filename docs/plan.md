@@ -122,7 +122,15 @@ known faults fixed, then the checks and the first public release.
   (`Case.mouldingDepth`, chosen). To settle in its proposal: where the extra depth goes, and
   the reference pictures to re-approve with the owner (`FrontDialStackTests`,
   `CoverClearanceTests`).
-- **28f — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
+- **28f — M1 and M2 Macs** (owner, 2026-12-10, reversing that morning's "not now" once the fix
+  turned out small): the studio light converted to 16-bit floats on the GPU at launch, so no
+  32-bit float filtering is needed and `StudioEnvironment`'s M3-only guard goes; the same
+  16-bit image W4 plans for the web. To settle in its proposal: whether the lamps' brightness
+  survives half floats (measure the image's brightest pixels; else sample it by hand from the
+  32-bit copy). Checked here by forcing the 16-bit path on an M3-or-later Mac against the
+  reference pictures, then on M1 and M2 Macs by testers the owner knows, with a signed build
+  before v1.0. Then the README, `releases.md` and `CLAUDE.md` say Apple silicon again.
+- **28g — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for
   the web version first (owner, 2026-12-10), with the architecture table's change in `CLAUDE.md`:
   - `ArchitectureTests` fails when Mechanism, ModernSky or Geometry uses an Apple-only framework
@@ -157,7 +165,7 @@ Outlines; the batch's proposal settles the details.
   (cmap, loca/glyf with composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and
   Core Graphics; the fallback-font rescaling in `LetteringShape` removed (Aegean has every
   letter). Small helpers on the standard library's SIMD types in place of Apple's `simd`. Every
-  reference picture with letters re-approved with the owner. Step 28f's exception list emptied.
+  reference picture with letters re-approved with the owner. Step 28g's exception list emptied.
 - **W3 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
   as plain number arrays, and our own small WASI shim in JavaScript (no JavaScriptKit).
   The front dial's depth stack and `q1Spin` (`FrontDial.swift`, `BackDialPointers.swift`, about
@@ -195,6 +203,12 @@ Right after the web version, so the public site explains its dials from early on
   `--guide <dial>` for `--render` and `--video`. Clicking a part to open a card: not wanted
   (owner, 2026-12-08). A proposal was agreed on 2026-12-08 but no code was kept; its "Is there a
   better way?" check is done. The education outline can feed the cards' wording.
+  Owner asked (2026-12-10), not yet agreed: the readout following the index letters, as the
+  machine was read: the Saros glyph under the pointer to its Back Plate Inscription paragraph,
+  the zodiac letter by the Sun to its Parapegma line, a planet near a synodic mark to the Front
+  Cover's text, live as the date moves, the lookup in Mechanism. To settle: summaries in our own
+  words (the editions' translations are copyrighted), and how a mostly restored line shows
+  that only some of its letters survive.
 - **E2 — Gear-train schematic:** every train from b1 to each output as a flat diagram, from the
   same tooth counts as the model, in a panel and as an SVG from the command line. Builds on step
   18's single-train layout and step 17's text rather than doing them again.
@@ -247,6 +261,10 @@ in Explained, as it is built on step 33 (owner, 2026-12-10).
   (Standish's planets, good to under 0.3° over 3000 BC to AD 3000 [S1992]) plus the Sun's and
   Moon's main periodic terms [M1998 ch.25, ch.47], not VSOP87 or ELP: the machine's errors are
   whole degrees. On both versions.
+  With it, the machine's error in numbers (owner, 2026-12-10): each body's signed difference,
+  machine minus sky, in degrees ("Sun +0.6°, Moon −1.9°"), labeled modern, beside the markers
+  and on the command line (`--readout` with the overlay's option); none outside 3000 BC–AD 3000,
+  as with Re-anchor (`Anchoring`). Tested within the error bands the sky tests already use.
 - **38 — Eclipse glyph times by the ZigZag Model.**
 - **39 — Modern aids for the viewer's location;** needs 37 (visibility) and 38 (glyph hours).
 - **40 — The uneven zodiac as a setting.**
