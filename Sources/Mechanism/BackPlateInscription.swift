@@ -117,9 +117,14 @@ public enum BackPlateInscription {
     /// Room kept between a letter and the dials' outer scales or the plate's edge; the plate's
     /// edge is the case wall's face (`Case`).
     public static let margin = BackDialLayout.engravingClearance  // chosen: as the dials' engraving (step 25b)
-    /// How far a bar's top stands above its letter's middle, as `LetteringShape` draws it (0.82 of
-    /// the height to its middle, its stroke 0.12 thick).
-    static let barTop = letterHeight * (0.82 + 0.06)  // as LetteringShape.barHeight, barWidth (step 5c)
+    /// An index letter's bar runs just over its capital, its middle 0.585 of the letter's height
+    /// above the letter's middle, as on the Front Cover (`FrontCoverInscription.barHeight`): at the
+    /// usual height (0.82) and the upper block's 2.47 mm spacing it stood 0.26 mm under the line
+    /// above and read as underlining it (step 27g).
+    static let barHeight = 0.585  // chosen: as the Front Cover's (step 27g)
+    /// How far a bar's top stands above its letter's middle, its stroke 0.12 of the height thick
+    /// (`LetteringShape.barWidth`).
+    static let barTop = letterHeight * (barHeight + 0.06)  // as LetteringShape.barWidth (step 5c)
     /// The least gap between neighboring letters where a line is squeezed to fit its space.
     static let letterGap = 0.2  // chosen (step 25b)
 
@@ -201,7 +206,7 @@ public enum BackPlateInscription {
             letters(ofLine: line.number).filter(isDrawn).map { letter in
                 Lettering(text: String(letter.engraved), barred: letter.barred,
                           center: PlanePoint(x: line.start - (Double(letter.place) + 0.5) * line.pitch, y: line.y),
-                          upDegrees: 0, height: letterHeight, maxWidth: line.pitch - letterGap)
+                          upDegrees: 0, height: letterHeight, maxWidth: line.pitch - letterGap, barHeight: barHeight)
             }
         }
     }

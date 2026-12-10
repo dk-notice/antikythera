@@ -129,6 +129,36 @@ import Testing
         }
     }
 
+    /// Each index letter's bar sits just over its own letter, nearer it than the line above, so it
+    /// doesn't read as underlining that line (step 27g, as the Front Cover's
+    /// `barsSitOverTheirOwnLetters`).
+    @Test func barsSitOverTheirOwnLetters() throws {
+        let letters = Inscription.lettering(drawing: \.isNamed)
+        func outline(_ letter: Lettering) -> [Double] {
+            LetteringShape.outlines(of: letter).flatMap { [$0.outer] + $0.holes }.flatMap { $0 }.map(\.y)
+        }
+        let half = Inscription.letterHeight * LetteringShape.barWidth / 2
+        func line(of letter: Lettering) -> Int {
+            Inscription.placedLines.first { abs($0.y - letter.center.y) < 1e-9 }!.number
+        }
+        let barred = letters.filter(\.barred)
+        #expect(barred.count == 4)
+        for letter in barred {
+            let bar = try #require(LetteringShape.bar(over: letter))
+            let y = bar[0].y, top = try #require(outline(letter).max())
+            // The line above: the nearest line higher up, its letters overlapping the bar's span.
+            let span = min(bar[0].x, bar[1].x)...max(bar[0].x, bar[1].x)
+            let above = letters.filter { $0.center.y > letter.center.y + 1 && $0.center.y < letter.center.y + 4 }
+                .filter { span.overlaps(($0.center.x - Inscription.letterPitch)...($0.center.x + Inscription.letterPitch)) }
+            // Where the line above is short (over line 36's Η̄ and Ρ̄), a capital where its letters would be.
+            let spacing = Inscription.lineSpacing(of: Inscription.blocks.first { $0.contains(line(of: letter)) }!).spacing
+            let bottom = above.flatMap(outline).min() ?? letter.center.y + spacing - Inscription.letterHeight / 2
+            let own = y - half - top, gap = bottom - (y + half)
+            #expect(own > 0.02 && own <= gap / 2,
+                    "\(letter.text) at \(letter.center): the bar \(own) mm over its letter, \(gap) mm under the line above")
+        }
+    }
+
     /// The lines are evenly spaced within each block, at its spacing fitted to the drawing, and their letters the
     /// measured 2.1 mm or less where the space is narrow, but never below 0.7 of it: the measured
     /// spread is ±15% [IAM2016 §4.4 vi], and lines 20 to 25, where the Saros dial comes nearest the
