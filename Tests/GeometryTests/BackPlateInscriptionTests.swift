@@ -129,7 +129,7 @@ import Testing
         }
     }
 
-    /// The lines keep the measured spacing, 3.0 mm, within each block, and their letters the
+    /// The lines are evenly spaced within each block, at its spacing fitted to the drawing, and their letters the
     /// measured 2.1 mm or less where the space is narrow, but never below 0.7 of it: the measured
     /// spread is ±15% [IAM2016 §4.4 vi], and lines 20 to 25, where the Saros dial comes nearest the
     /// plate's edge, need about 0.75, as the strip outside its last turn is taken as wide as the
@@ -138,7 +138,14 @@ import Testing
     @Test func linesKeepTheMeasuredSpacing() {
         let lines = Inscription.placedLines
         for (a, b) in zip(lines, lines.dropFirst()) where a.number != 18 {
-            #expect(abs(a.y - b.y - Double(b.number - a.number) * Inscription.lineSpacing) < 1e-9, "lines \(a.number), \(b.number)")
+            let block = Inscription.blocks.first { $0.contains(a.number) }!
+            #expect(abs(a.y - b.y - Double(b.number - a.number) * Inscription.lineSpacing(of: block).spacing) < 1e-9, "lines \(a.number), \(b.number)")
+        }
+        // Each block's spacing within what was measured: the drawing's 2.3 mm on Fragment A up to
+        // the edition's mean, 3.0 mm [IJ2019 Fig. 1; IAM2016 §4.4 vi].
+        for block in Inscription.blocks {
+            let spacing = Inscription.lineSpacing(of: block).spacing
+            #expect(spacing >= 2.3 && spacing <= 3.0, "lines \(block): \(spacing) mm")
         }
         for line in lines {
             #expect(line.pitch <= Inscription.letterPitch && line.pitch >= 0.7 * Inscription.letterPitch, "line \(line.number): \(line.pitch) mm")
@@ -148,24 +155,22 @@ import Testing
         }
     }
 
-    /// The lines stand where Iversen's drawing puts them [IJ2019 Fig. 1]: each block, at the
-    /// edition's 3.0 mm spacing, centered on the drawn lines (line 0's included in the first,
-    /// as the drawing leaves room for it), so no line is more than 5 mm from its drawn
-    /// height; and each line starts where it is drawn, unless the dials hold it off (it starts
-    /// at their margin) or a paragraph's first line moves for its standing out (towards the
-    /// dial, or the line after it away).
+    /// The lines stand where Iversen's drawing puts them [IJ2019 Fig. 1]: each block evenly
+    /// spaced, fitted to its drawn lines (their distances from the drawn heights add up to
+    /// nothing), so no line is more than 1.5 mm from its drawn height, line 0 included, which has
+    /// no letters drawn, only room left for it (step 27g); and each line starts where it is
+    /// drawn, unless the dials hold it off (it starts at their margin) or a paragraph's first
+    /// line moves for its standing out (towards the dial, or the line after it away).
     @Test func linesStandWhereTheDrawingPutsThem() {
         let g = BackLayout.axis("g").position, lines = Inscription.placedLines, edge = Inscription.DialEdge()
         let byNumber = Dictionary(uniqueKeysWithValues: lines.map { ($0.number, $0) })
-        let first = (0...18).map { Inscription.drawn[$0]!.y }
-        #expect(abs(byNumber[9]!.y - g.y - first.reduce(0, +) / 19) < 1e-9)
-        let second = (19...36).map { byNumber[$0]!.y - g.y - Inscription.drawn[$0]!.y }
-        #expect(abs(second.reduce(0, +)) < 1e-9)
+        for block in Inscription.blocks {
+            let off = block.filter { $0 != 0 }.map { byNumber[$0]!.y - g.y - Inscription.drawn[$0]!.y }
+            #expect(abs(off.reduce(0, +)) < 1e-9, "lines \(block)")
+        }
         for (index, line) in lines.enumerated() {
             let drawn = Inscription.drawn[line.number]!
-            // Line 0, wholly lost, stands a spacing above line 1 (`linesKeepTheMeasuredSpacing`),
-            // 5.8 mm above the drawing's room for it, whose spacing is tighter (owner, 2026-12-10).
-            #expect(line.number == 0 || abs(line.y - g.y - drawn.y) <= 5.0, "line \(line.number): \(line.y - g.y) against \(drawn.y)")
+            #expect(abs(line.y - g.y - drawn.y) <= 1.5, "line \(line.number): \(line.y - g.y) against \(drawn.y)")
             let atDrawn = abs(line.start - g.x - drawn.start) < 1e-9
             let atDial = Inscription.nearestStart(of: line.number, y: line.y, edge: edge).map { abs(line.start - $0) < 1e-9 } ?? false
             // Pushed out just far enough to stand a whole letter, or half a letter, past the
