@@ -5,7 +5,7 @@ result), committed. Finished steps are listed in the table below. How each featu
 it was checked and why it is built that way (its "Decisions") is on its page in
 `docs/features/`; the detail of a step is in its merge commit (`git log --grep "Step 7"`).
 
-**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), done: tagged `v0.3`. Batch 4, "Frame and case" (steps 21b–24), done: `v0.4`. Next: pick batch 5 with the owner. `v1.0` ends batch 5.
+**Status:** Part 1 (steps 1–9) done, tagged `v0.1`. Part 2's batch 2, "Shippable" (steps 10–14), done: tagged `v0.2`, the first download. Batch 3, "How it fits together" (steps 15–21), done: tagged `v0.3`. Batch 4, "Frame and case" (steps 21b–24), done: `v0.4`. Batch 5, "Inscriptions" (steps 25a–27i), in progress; it ends with `v0.5`, and `v1.0` ends batch 5b, "Ready for release" (steps 28a–e).
 
 ## Finished steps
 
@@ -132,7 +132,7 @@ One line per check: when, what it covered, how many points came back and where e
       code keeps the eccentre on b1 and re-anchor.md was corrected; the planets' sky test is
       step 21b, after v0.3.
     - Park (2): the Moon's train loses "(hypothetical)" under Carman & Di Cocco, whose gears
-      aren't drawn yet (a line under step 34); the Callippic pointer in pale bronze where the
+      aren't drawn yet (a line under step 28c); the Callippic pointer in pale bronze where the
       other hypothetical pointers are dark pale bronze (readable; changes a reference image:
       `docs/tweaks.md`).
   - Code-only read of the docs: five agents, 31 docs; 30 points, all corrected but one
@@ -732,7 +732,7 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
   holes in every plate for arbors, studs, the pillars' tenons and rivets, and what holds b1 and
   the back arbors (step 22, the frame, which moves the back depths); the crank axle's bearing
   (step 23, the case); the mean Sun's tube ending bare under Carman & Di Cocco's phase setting
-  (step 34, their gears drawn).
+  (step 28c, their gears drawn).
   - **16a — The phase device and the lunar-day pointer held:** q1's axle along the Moon pointer
     out to the phase sphere [W2006; F2021-SI §6.2.4], the sphere centered on it, sitting in an
     opening in the pointer (an axle turning the sphere must pass through its center), so the
@@ -837,14 +837,14 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
     for step 26 (not wanted, step 26b).
 - **24 — Batch-end checks and v0.4:** done (2026-12-09); the findings are under "Batch-end checks" above.
 
-### Batch 5 (v1.0) — Inscriptions
+### Batch 5 (v0.5) — Inscriptions
 
 Batch re-read with the owner (2026-12-09): the Games names, the Exeligmos numbers and the Back
 Plate Inscription join step 25, which is split in two; step 26 is expected to split when it is
 proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 27; step 27 split
 into 27a (back inscriptions placed from the figures), 27b (front) and 27c (lettering and
-evidence) (owner, 2026-12-09), 27c into 27c–f, and 27e into 27e–h (owner, 2026-12-10); 27i, the views
-reworked, and 27j, credit on exports (from step 35), added before step 28 (owner, 2026-12-10).
+evidence) (owner, 2026-12-09), 27c into 27c–f, and 27e into 27e–h (owner, 2026-12-10); the batch then split, steps 28a–e becoming Batch 5b (v1.0),
+with 27i its batch-end checks (owner, 2026-12-10).
 
 - **25 — Back inscriptions,** in two sub-steps (owner, 2026-12-09):
   - **25a — The dials' inscriptions:** done (2026-12-09) ([back-dials-3d.md](features/back-dials-3d.md)).
@@ -932,55 +932,74 @@ reworked, and 27j, credit on exports (from step 35), added before step 28 (owner
   - **27h — Greek capitals or English, as a setting.** To settle in its proposal: English names
     for the dials' words; for the long inscriptions a letter-for-letter Latin transliteration
     is suggested, since the editions' translations are copyrighted.
-  - **27i — The views reworked** (owner, 2026-12-10), after 27h so it groups every view and
-    setting there is:
-    - **Colors: Bronze, Mark Hypothetical, By Evidence**, one choice replacing Tint by Evidence.
-      Bronze is new: every part in bronze, the machine as it might have looked new, with a short
-      note in the window's corner while it is on ("Hypothetical parts shown in bronze") and the
-      inscriptions' restored letters drawn, as a complete machine had them (owner, 2026-12-10,
-      widening that day's "restored letters with the tint only"). Mark Hypothetical, today's look,
-      stays the default. By Evidence is today's three tints.
-    - **Hypothetical Parts: Show or Hide**, as today; Mark Hypothetical greyed out while they are
-      hidden, as it then looks the same as Bronze.
-    - **The View menu in groups:** Front, Back and Side (⌘1–⌘3); Colors and Hypothetical Parts;
-      Plates, One Train, Labels; Exploded View, Cutaway; the Settings panel and the control bar.
-    - **A Mechanism menu** for actions on the machine, out of the View menu: Now, Epoch, a day,
-      month or year back and forward, run and stop, Reset Spiral Pointers, Step Calendar Ring.
-    - **The Settings panel in two tabs,** View and Mechanism (the reconstruction options, unchanged).
-    - Each a command, on the command line and the control channel too; to settle in its proposal:
-      the `colors` command's name and what becomes of `evidence on|off` and `--evidence`.
-  - **27j — Credit and disclosure on exports** (owner, 2026-12-09; moved from the Film batch's
-    step 35, owner, 2026-12-10: the Bronze look of 27i shows hypothetical parts unmarked, so a
-    v1.0 export needs the credit): a credit line under the date
-    caption on `--render` stills and `--video` frames, up to three short lines, all generated from
-    data:
-    - always "Modern reconstruction (Freeth et al. 2021)", from one constant in Mechanism;
-    - "Hypothetical: …" naming, by short group names kept with the evidence entries (planet
-      gearing, Dragon Hand, Callippic dial…), the hypothetical parts actually drawn in the export
-      after plates, train and `--hypothetical hidden`, decided once per export, not per frame;
-    - each option that differs from `ReconstructionOptions.standard` with its source tag ("with
-      354-day calendar ring [BTDR2020]"), plus re-anchoring.
+- **27i — Batch-end checks and v0.5:** a docs audit and a fresh-eyes review of the inscriptions.
 
-    Its own switch `--credit on|off` (on), separate from `--caption`, a checkbox in the Export
-    Video sheet and an option of the `video` command. Each line about 60 characters at most, then
-    "+N more". Not shown in the window (the evidence view does that). The full record in the file's
-    metadata: PNG text chunks and MP4 metadata items (AVFoundation): app version, commit (written
-    in by `make-app.sh`/`make-release.sh`; a plain `swift build` records "commit: unknown", owner
-    agreed), every setting in its command-line form, the date or range, and the full uncut text.
-    Tests: text built from evidence data and options; the hypothetical line exactly when a
-    hypothetical part is drawn (default on; off with `--hypothetical hidden`; off for `--train
-    metonic`; on for `--train callippic`); every non-default option named with its tag (a test over
-    all options); metadata round-trips for a still and a short video.
+### Batch 5b (v1.0) — Ready for release
 
-    It covers the other picture outputs too, pictures only (owner, 2026-12-09): `--layout` SVG
-    drawings (back, front, one train) get the credit as a small text line in a corner, its
-    "Hypothetical" line from what the drawing shows (the Callippic dial on the back, the planet
-    trains), plus the full record in an SVG `<metadata>` element; the control channel's `capture`
-    gets the same line and PNG text chunks as `--render`. `--credit off` turns it off for all of
-    them. The text outputs (`--readout`, `--glyphs`, `--connections`, `--train` text) stay plain,
-    with no header (owner decided). Tests as for stills, plus: each picture output carries the
-    credit by default and drops it with `--credit off`.
-- **28 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
+Split from Batch 5 (owner, 2026-12-10): what's left before strangers use it, after the
+inscriptions are finished: clearer views, honest exports, no half-built setting, the case's
+known faults fixed, then the checks and the first public release.
+
+- **28a — The views reworked** (owner, 2026-12-10), after 27h so it groups every view and
+  setting there is:
+  - **Colors: Bronze, Mark Hypothetical, By Evidence**, one choice replacing Tint by Evidence.
+    Bronze is new: every part in bronze, the machine as it might have looked new, with a short
+    note in the window's corner while it is on ("Hypothetical parts shown in bronze") and the
+    inscriptions' restored letters drawn, as a complete machine had them (owner, 2026-12-10,
+    widening that day's "restored letters with the tint only"). Mark Hypothetical, today's look,
+    stays the default. By Evidence is today's three tints.
+  - **Hypothetical Parts: Show or Hide**, as today; Mark Hypothetical greyed out while they are
+    hidden, as it then looks the same as Bronze.
+  - **The View menu in groups:** Front, Back and Side (⌘1–⌘3); Colors and Hypothetical Parts;
+    Plates, One Train, Labels; Exploded View, Cutaway; the Settings panel and the control bar.
+  - **A Mechanism menu** for actions on the machine, out of the View menu: Now, Epoch, a day,
+    month or year back and forward, run and stop, Reset Spiral Pointers, Step Calendar Ring.
+  - **The Settings panel in two tabs,** View and Mechanism (the reconstruction options, unchanged).
+  - Each a command, on the command line and the control channel too; to settle in its proposal:
+    the `colors` command's name and what becomes of `evidence on|off` and `--evidence`.
+- **28b — Credit and disclosure on exports** (owner, 2026-12-09; moved from the Film batch's
+  step 35, owner, 2026-12-10: the Bronze look of 28a shows hypothetical parts unmarked, so a
+  v1.0 export needs the credit): a credit line under the date
+  caption on `--render` stills and `--video` frames, up to three short lines, all generated from
+  data:
+  - always "Modern reconstruction (Freeth et al. 2021)", from one constant in Mechanism;
+  - "Hypothetical: …" naming, by short group names kept with the evidence entries (planet
+    gearing, Dragon Hand, Callippic dial…), the hypothetical parts actually drawn in the export
+    after plates, train and `--hypothetical hidden`, decided once per export, not per frame;
+  - each option that differs from `ReconstructionOptions.standard` with its source tag ("with
+    354-day calendar ring [BTDR2020]"), plus re-anchoring.
+
+  Its own switch `--credit on|off` (on), separate from `--caption`, a checkbox in the Export
+  Video sheet and an option of the `video` command. Each line about 60 characters at most, then
+  "+N more". Not shown in the window (the evidence view does that). The full record in the file's
+  metadata: PNG text chunks and MP4 metadata items (AVFoundation): app version, commit (written
+  in by `make-app.sh`/`make-release.sh`; a plain `swift build` records "commit: unknown", owner
+  agreed), every setting in its command-line form, the date or range, and the full uncut text.
+  Tests: text built from evidence data and options; the hypothetical line exactly when a
+  hypothetical part is drawn (default on; off with `--hypothetical hidden`; off for `--train
+  metonic`; on for `--train callippic`); every non-default option named with its tag (a test over
+  all options); metadata round-trips for a still and a short video.
+
+  It covers the other picture outputs too, pictures only (owner, 2026-12-09): `--layout` SVG
+  drawings (back, front, one train) get the credit as a small text line in a corner, its
+  "Hypothetical" line from what the drawing shows (the Callippic dial on the back, the planet
+  trains), plus the full record in an SVG `<metadata>` element; the control channel's `capture`
+  gets the same line and PNG text chunks as `--render`. `--credit off` turns it off for all of
+  them. The text outputs (`--readout`, `--glyphs`, `--connections`, `--train` text) stay plain,
+  with no header (owner decided). Tests as for stills, plus: each picture output carries the
+  credit by default and drops it with `--credit off`.
+- **28c — Carman & Di Cocco's moon-phase gears drawn** (moved from the Film batch's step 34,
+  owner, 2026-12-10: their setting exists, so v1.0 shouldn't ship it with no gears drawn). With
+  them in the Moon's train, check
+  that `--train moon --moon-phase carman-di-cocco` is titled "(hypothetical)" again: today the
+  train ends at the sphere with "nothing drawn turns it" and no hypothetical gear (step 21's
+  outside review, parked here).
+- **28d — The case in the exploded view** (owner, 2026-12-10: the two case bugs in `docs/bugs.md`,
+  from step 24's review): how the case comes apart, decided in the proposal, so the Main Plate no
+  longer passes through its battens nor the Back Cover's bolts through the walls, and the test that
+  no part passes another extended to the case's parts; and every turning part checked against the
+  case's walls, ledge and battens over `CoverClearanceTests`' dates and options.
+- **28e — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for
   the web version first (owner, 2026-12-10), with the architecture table's change in `CLAUDE.md`:
   - `ArchitectureTests` fails when Mechanism, ModernSky or Geometry uses an Apple-only framework
@@ -1011,7 +1030,7 @@ Outlines; the batch's proposal settles the details.
   (cmap, loca/glyf with composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and
   Core Graphics; the fallback-font rescaling in `LetteringShape` removed (Aegean has every
   letter). Small helpers on the standard library's SIMD types in place of Apple's `simd`. Every
-  reference picture with letters re-approved with the owner. Step 28's exception list emptied.
+  reference picture with letters re-approved with the owner. Step 28e's exception list emptied.
 - **W3 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
   as plain number arrays, and our own small WASI shim in JavaScript (no JavaScriptKit).
 - **W4 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
@@ -1083,10 +1102,6 @@ Video files are Mac only: the web version gets none unless asked (owner, 2026-12
 here from the Explained batch, as it is built on step 33 (owner, 2026-12-10).
 
 - **33 — A keyframed camera and date timeline** for videos.
-- **34 — Carman & Di Cocco's moon-phase gears drawn.** With them in the Moon's train, check
-  that `--train moon --moon-phase carman-di-cocco` is titled "(hypothetical)" again: today the
-  train ends at the sphere with "nothing drawn turns it" and no hypothetical gear (step 21's
-  outside review, parked here).
 - **44 — The guided tour:** on step 33's timeline, the camera moving to each of step E1's
   spotlit dials and the date run to show it working, also written as a movie (owner,
   2026-12-08).

@@ -21,7 +21,7 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 5 (v1.0), "Inscriptions" (steps 25a–28), re-read with the owner (2026-12-09; the changes
+- Batch 5 (v0.5), "Inscriptions" (steps 25a–27i; batch 5b, steps 28a–e, ends with v1.0), re-read with the owner (2026-12-09; the changes
   are at the top of the batch in `docs/plan.md`). Step 25a done: the Metonic months, years and
   skipped days, the Games and Exeligmos dials' words
   ([back-dials-3d.md](docs/features/back-dials-3d.md)). Step 25b done: the Back Plate Inscription
@@ -51,11 +51,11 @@ Keeping it short without losing anything:
   inscriptions' restored letters in blue, line 0 with IJ2019's restoration, engraving tinted by
   class, the catches' classes fixed ([evidence-view.md](docs/features/evidence-view.md)).
 - Next: step 27f (the dials' markings in the evidence view), 27g (every inscription re-set as a
-  whole, owner's idea 2026-12-10), 27h (Greek or English), 27i (the views reworked: a Bronze look,
-  a grouped View menu, a Mechanism menu) and 27j (credit on exports, from step 35), owner
-  2026-12-10.
+  whole, owner's idea 2026-12-10), 27h (Greek or English), 27i (batch-end checks, v0.5). Then
+  batch 5b (owner, 2026-12-10): the views reworked, credit on exports, Carman & Di Cocco's gears,
+  the case in the exploded view, v1.0.
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
-  for the owner) and a test of turning parts against the walls.
+  for the owner) and a test of turning parts against the walls; both planned for step 28d.
 
 ## Decisions that steer future work
 

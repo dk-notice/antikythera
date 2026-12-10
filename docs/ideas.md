@@ -100,7 +100,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## Video
 
-- **Carman & Di Cocco's moon-phase device drawn** (**Planned: step 34**)**:** their four gears, two on eccentric axes
+- **Carman & Di Cocco's moon-phase device drawn** (**Planned: step 28c**)**:** their four gears, two on eccentric axes
   linked by a pin-and-slot [CDC2016]. The setting already turns the phase sphere their way;
   step 7c draws only the 2021 pair (b0 and q1) and hides it with this setting.
 - **A keyframed camera and date timeline** (**Planned: step 33**) for videos, like Foldscape's
