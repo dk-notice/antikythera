@@ -95,7 +95,7 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
 - **View:** View → Plates shows or hides the front and back plates, the Circular Plate, the Main
   Plate, the front's ring display and the case, and puts on the Front and Back Covers; View → Tint by Evidence colors each part bronze (survives), blue
   (reconstructed) or pale (hypothetical), and adds the inscriptions' restored letters in blue; View → Hide Hypothetical Parts leaves only what the
-  evidence supports; View → Show Train shows one output's train alone, from the crank; View → Exploded View (⌥⌘X) pulls the layers apart; View → Cutaway (⌥⌘K) cuts a wedge away (half at first); View → Labels (⌥⌘L) stamps each gear's name, teeth and source on it, and each plate's and bracket's name and source; View → English Lettering engraves the dials' words and the Back Plate Inscription in English, as the editions translate them ([lettering](docs/features/english-lettering.md)); View → Hide Control Bar (⌥⌘B) clears the view.
+  evidence supports; View → Show Train shows one output's train alone, from the crank; View → Exploded View (⌥⌘X) pulls the layers apart; View → Cutaway (⌥⌘K) cuts a wedge away (half at first); View → Labels (⌥⌘L) stamps each gear's name, teeth and source on it, and each plate's and bracket's name and source; View → English Lettering engraves the dials' words and the four long inscriptions in English, as the editions translate them ([lettering](docs/features/english-lettering.md)); View → Hide Control Bar (⌥⌘B) clears the view.
 - **Movies:** File → Export Video (⌘E) makes a movie of a date range ([Video](docs/features/video.md)).
 
 Dates are UT, on the Julian calendar before 15 October 1582; years are astronomical (205 BC is
@@ -168,4 +168,6 @@ project. The studio light is "Studio Small 09" by Sergej Majboroda (Poly Haven, 
 Greek letters are cut in George Douros's Aegean font ("free for any use"). Built with
 [Claude Code](https://claude.com/claude-code).
 
-Code: MIT license ([LICENSE](LICENSE)).
+Code: MIT license ([LICENSE](LICENSE)), except the English text in
+`Sources/Mechanism/IAM2016Translations.swift`: the editors' translations from IAM2016, CC BY-NC 4.0,
+credited in that file and in [ASSETS.md](ASSETS.md).

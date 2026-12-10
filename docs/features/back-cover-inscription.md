@@ -27,6 +27,20 @@ The text was on the cover's inside face, facing the back plate, and the outside 
 read the right way round from the front, as they would with the cover taken off and turned
 round.
 
+**In English** (Lettering → English, step 27j), each line IAM2016 translates is its line of the
+translation [IAM2016 §5.4], drawn over its Greek ([english-lettering.md](english-lettering.md)).
+The translation is phrases between gaps, as the plate is, and brackets only the gods' names whose
+Greek is restored, so those are the only English letters the tint adds:
+
+| Line | IAM2016's translation | Drawn (plain) |
+|---|---|---|
+| I.21 | on the pointer lies a golden little sphere… | `ON THE POINTER LIES A GOLDEN LITTLE SPHERE` |
+| I.24 | of [Zeus] Phaethon, and the… making its way through… | `OF` … `PHAETHON, AND THE` … `MAKING ITS WAY THROUGH` |
+| II.19 | … the 19-year period of the 76-year period… | `THE 19-YEAR PERIOD OF THE 76-YEAR PERIOD` |
+| II.12 | … | its Greek letters, `Σ ΑΓΕΣ` |
+
+Eleven lines are untranslated (I.1, 5–8, 11, 13; II.1, 12, 13, 25) and keep their Greek letters.
+
 ![The Back Cover Inscription seen from the front, the parts pulled apart](back-cover-inscription.png)
 
 *From the front, the parts pulled apart, only the Back Cover shown of the plates (`--plates
@@ -40,6 +54,8 @@ The Back Cover is hidden by default. Show it and look from the front:
 ```
 .build/release/Antikythera --render bci.png --view front --plates back-cover --explode 1 --date -204-08-25T12:00
 ```
+
+In English, add `--lettering english`.
 
 In the window: View → Plates → Back Cover, then View → Exploded View. Orbit or pan to look past
 the gearing; with the control channel, `scripts/control.sh camera 25 0 260 -55 -50 -60` looks at
@@ -96,6 +112,13 @@ front (`readFromBack: false`), and the scene engraves them on the cover's inside
 "Back Cover Inscription" (`Connections`, the cover's evidence class). They stand 0.05 mm proud
 of the face towards the back plate, as the back plate's letters stand off its back face.
 
+**In English** (`BackCoverInscription.englishLettering`, step 27j), each translated line
+(`IAM2016Translations.backCoverPartOne`, `backCoverPartTwo`) is one line of English from its
+Greek line's first read or restored letter to the end of its last place, at the Greek's 2.0 mm,
+squeezed where it is too long (the tightest, Part II line 9, to 72%); how it is fitted is shared
+with the other inscriptions ([english-lettering.md](english-lettering.md)). An untranslated
+line's Greek letters stay where `lettering` puts them.
+
 ## Files
 
 - `Sources/Mechanism/BackCoverInscription.swift`: the text, the sizes, where each line goes
@@ -105,6 +128,7 @@ of the face towards the back plate, as the back plate's letters stand off its ba
 - `Sources/Geometry/LetteringShape.swift`: drawing a straight line read from the front
 - `Sources/AntikytheraApp/MechanismScene.swift`: the engraved letters on the Back Cover
 - `Sources/Mechanism/Connections.swift`: the part's entry
+- `Sources/Mechanism/IAM2016Translations.swift`: the English (CC BY-NC 4.0, step 27j)
 
 ## How it was checked
 
@@ -121,6 +145,10 @@ of the face towards the back plate, as the back plate's letters stand off its ba
   - `linesKeepTheMeasuredSpacing`: 3.5 mm in Part I (and from its last line to Part II's first),
     3.7 mm in Part II, all lines starting at the margin, and Part II lines 8–25 centered on the
     Exeligmos dial.
+- In English (step 27j): `everyLetterIsOnTheCoverClearOfItsCatches` and `lettersDontTouch` run
+  in both languages; `LongInscriptionEnglishTests` checks each English line's start, that none is
+  squeezed below 70%, that ZEUS and KRONOS are its only restored letters, and that the
+  untranslated lines keep their Greek letters ([english-lettering.md](english-lettering.md)).
 - `CoverClearanceTests/everythingStaysClearOfTheCovers`: the letters at least 0.25 mm from the
   deepest back part (the cover's face 0.3 mm, less the letters' 0.05 mm).
 - Rendered from the front with the parts pulled apart, and looked at close up in the window
@@ -140,6 +168,8 @@ of the face towards the back plate, as the back plate's letters stand off its ba
     text. The photograph is too small to tell which lines cross its center.
   So the height stays the rule above.
 - The text against a second edition: only IAM2016's is typed in.
+- Part I in English by eye: behind the gearing in the renders (Part II looked right, one-off,
+  step 27j).
 
 ## Known limits
 
@@ -170,3 +200,6 @@ of the face towards the back plate, as the back plate's letters stand off its ba
   cover's inside face, must keep `CoverClearanceTests` passing. Its text is IAM2016's; both plate
   inscriptions read their typed lines through `InscriptionLetter` (owner, 2026-12-09: inside
   face, placement as chosen).
+- In English, IAM2016's translation line for line over its Greek; untranslated lines keep their
+  Greek letters; the restored English is the translation's brackets, [Zeus] and [Kronos] (owner,
+  2026-12-10). (Step 27j.)

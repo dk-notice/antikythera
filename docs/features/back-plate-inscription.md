@@ -151,7 +151,7 @@ and writes the line in capitals. Each English line is one line of text, not lett
 its ink starts where the Greek line's first letter stands (the line's start less
 `firstLetterInset`, 0.45 mm) and may run to 0.3 mm from the plate's edge. It keeps the Greek's
 1.6 mm height and is squeezed along its length where it is too long, down to
-`englishSqueezeFloor` (0.7, the dials' English floor); a line that would need more is drawn
+`EnglishLettering.squeezeFloor` (0.7, the dials' English floor); a line that would need more is drawn
 smaller instead. None does: the tightest, line 7, is squeezed to 71%. Mechanism can't read
 fonts, so the scene passes in `LetteringShape.inkExtent`, the font's measure of a line's ink. The
 index rows keep their Greek letters in their places. The scene builds both languages' meshes at
@@ -310,7 +310,7 @@ launch and draws the one the setting picks.
   Η and Ε both E, Ω and Ο both O (owner, 2026-12-10).
 - **An English line fitted, not set letter by letter** (step 27i): its ink starts where the Greek
   line's first letter stands, the Greek's 1.6 mm height kept, squeezed to no less than 0.7 (the
-  dials' English floor, `englishSqueezeFloor`), smaller only past that. A floor of 0.8 drew lines
+  dials' English floor, `EnglishLettering.squeezeFloor`), smaller only past that. A floor of 0.8 drew lines
   7 and 10 smaller than their neighbors.
 - The symbol typed as `2`, as the dial's glyph for cell 213, so the row and the glyph it names
   match; both are drawn as a hooked alpha (step 27c). (Step 25b.)
