@@ -142,3 +142,9 @@ arbors stay.
 - The Main Plate in dark bronze, for reading the back gears against it (step 22).
 - The Main Plate is a plate setting (`main`), shown by default. A plate list saved before step 22
   shows it, at every launch until the plates are next changed in the window (step 22).
+- The Main Plate stands behind layer 2 (`BackLayout.lastLayerBeforeMainPlate`) and every back
+  arbor runs into a bearing in it but f's, held by the back plate (`BackLayout.shaft`,
+  `heldByBackPlate`); its outline, b1's brackets and spacers and d2's spacer are in `Frame`. A new
+  back gear, a moved axis or a longer arbor must keep `FrameTests` passing (each arbor clear of
+  other gears along its whole length; brackets and spacers clear of what turns beside them). A
+  spacer joins layers in the exploded view (`ExplodedView.joiningKinds`).

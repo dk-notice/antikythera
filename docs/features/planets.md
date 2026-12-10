@@ -298,3 +298,10 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   plus the 365¼-day year's share agree with Meeus within 0.0001° a year (step 7a).
 - **Mars, Jupiter and Saturn from JPL are their systems' barycenters,** which DE441 covers at
   every date (step 7a).
+- Each planet's synodic angle comes only from its train's teeth in `Planet.Train` and b1's turns,
+  its ring's direction from that and the mean Sun; calibration only at the epoch, to the JPL values
+  in `Planet.Calibration` (`PlanetTests`). A change to a train or to the mean Sun must keep
+  `PlanetSkyTests` passing (two-sided drift and equation of center), and a change to how a ring
+  points or is set must keep `PlanetRingSkyTests` passing (each ring's error within 1° of what
+  circles leave out of Kepler's ellipses, faithful and re-anchored). The Dragon Hand's start comes
+  from the Eclipse Year Model (`DragonHandTests`).

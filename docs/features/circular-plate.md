@@ -244,3 +244,9 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   mm apart, where 7c's are 0.6 mm apart (step 7d).
 - **Split from the superior planets** (owner, 2026-12-07): the 52 was placed in step 7d, and step
   7e built Saturn's train around it rather than moving it.
+- On the Circular Plate, `FrontGearing`'s list holds its gears, `CircularPlateLayout` their
+  places, layers, studs, the pins, slots and follower and the tubes; a change must keep
+  `CircularPlateLayoutTests` passing, the true Sun's follower on its pointer and each superior
+  output gear on its ring (`FrontGearingTests/trueSunFollowerPointsWhereThePointerDoes`,
+  `superiorOutputPointsWhereTheRingDoes`). The sub-plate's bar is in `CircularPlateLayout`
+  (`CircularPlateLayoutTests/subPlateIsHeldByItsBar`, `CircularPlateLayoutTests/nothingCollides`).

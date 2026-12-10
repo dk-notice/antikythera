@@ -109,3 +109,10 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
 - **A bar clears a tall letter** (owner, 2026-12-10): Aegean's Φ is kept as designed and the bar
   over it rises, rather than every letter being squeezed to the capitals' height. The Front
   Cover's bar height went from 0.6 to 0.585 to suit Aegean's letters (step 27c).
+- Every engraved Greek letter is made from the bundled `Aegean.ttf` (`LetteringShape.aegean`),
+  never a font looked up by name; the papers' `2`, `Ϛ` and `Θ` stay typed as the editions print
+  them and are drawn by `DrawnLetter` (the Back Cover's thetas handed over as
+  `Lettering.ovalTheta`). A new character in any lettering must be a glyph of the font or a drawn
+  letter (`LetteringFontTests`), and a bar clears the letters under it
+  (`LetteringShape.barClearance`; owner, 2026-12-10: Aegean's tall Φ kept). The app bundle carries
+  Geometry's resource bundle (`scripts/make-app.sh`).

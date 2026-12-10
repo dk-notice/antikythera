@@ -164,3 +164,9 @@ of the face towards the back plate, as the back plate's letters stand off its ba
 - IAM2016's edition, as F2021-SI Table S1 reproduces it. (Step 25c.)
 - Only surviving letters drawn, each in its own place, as the Back Plate Inscription's, so a later
   evidence view can add the restored ones in place. (Step 25c.)
+- The lines are placed from the Exeligmos dial's center (`i`) and the cover's left edge
+  (`BackCoverInscription.placedLines`), read from the front; a change to the cover, its catches
+  or axis i must keep `BackCoverInscriptionTests` passing, and the letters, 0.05 mm proud of the
+  cover's inside face, must keep `CoverClearanceTests` passing. Its text is IAM2016's; both plate
+  inscriptions read their typed lines through `InscriptionLetter` (owner, 2026-12-09: inside
+  face, placement as chosen).

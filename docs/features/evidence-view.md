@@ -233,3 +233,17 @@ the same material, so the plain look is exactly as before.
   IAM2016 §3.9 says; the bearing at its lower left, a rivet hole and a "vestigial feature" the
   edition calls "suitably positioned", is not counted as surviving. The Back Cover's bottom right
   catch stays surviving though IAM2016 §5.2 doubts the piece is the cover's.
+- The four long inscriptions type restored letters as small letters; `lettering(drawing:)` lays
+  out the surviving ones (the plain look) or the restored ones, which the scene draws only with
+  the tint (`MechanismScene.parts(restored:)`). A change to an inscription's text or placement
+  must keep its tests passing for both (`eachLetterStandsInItsPlace`, the clearance tests over
+  `\.isNamed`) and `EvidenceViewTests/restoredLettersOnlyWithTheTint`.
+- Which dial markings survive is `MarkingEvidence` (IAM2016's readings, CE2019's stretches); each
+  `Lettering` carries its lost places and each marking is drawn as two parts, "…" and "…,
+  reconstructed", always in one material. A change to a cell's, glyph's or name's text, or to the
+  Metonic calendar or the glyph scheme, must keep `MarkingEvidenceTests` passing (each reading the
+  model's letters there), and a change to lettering layout `MarkingSplitTests` (the halves make
+  the whole line).
+- The view (`EvidenceView`, a view setting like the plates) tints and hides by the class each
+  part takes from its `Connections` entry (`EvidenceTests`, `EvidenceViewTests`), engraving by its
+  part's class too (step 27e).

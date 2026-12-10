@@ -16,3 +16,8 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   half 90`, `camera 70 15 110 0 0 15`, `capture`) no longer gives that view: the window's size
   and the camera's pan have changed since. To do: find a recipe that frames the center tubes
   again, with the case shown, re-capture, and write the recipe under the picture.
+- **The usage text and the Settings table leave out the dome** (2026-12-10, docs tidy):
+  `LaunchOptions.usage` lists `--plates front,back,circular,display,main,case,front-cover,back-cover|none`
+  without `dome`, and `docs/features/window-and-commands.md`'s Settings panel table ("Show" row)
+  doesn't name the Earth's dome either. To do: add `dome` to both, after checking the panel
+  itself shows it.

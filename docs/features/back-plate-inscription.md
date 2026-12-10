@@ -207,3 +207,10 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
   out half a letter, so the next line isn't squeezed below 0.7 (line 19). (Step 27a.)
 - The symbol typed as `2`, as the dial's glyph for cell 213, so the row and the glyph it names
   match; both are drawn as a hooked alpha (step 27c). (Step 25b.)
+- The lines stand where Iversen's drawing puts them (`BackPlateInscription.drawn`, measured on
+  IJ2019 Fig. 1 in millimeters from g), a line held off the dials where this model's scale is
+  larger (`BackPlateInscription.placedLines`); a change to the spirals, the plate or the letter
+  sizes must keep `BackPlateInscriptionTests` passing (letters and bars clear of the dials, no
+  line squeezed below 0.7, lines where drawn unless held off), and its index rows must name solar
+  glyphs `EclipseGlyphs` draws. The index rows (4, 9, 18, 29, 36) are numbered as IAM2016
+  numbers them.
