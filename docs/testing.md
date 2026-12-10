@@ -48,3 +48,11 @@ Apple's service, and are checked by running them ([releases.md](features/release
 ## Opt-in tests
 
 None yet.
+
+## Removed with the owner's OK
+
+Tests removed, and files given a new skip or expected-failure marker, with the owner's agreement.
+`scripts/check-tests.py` lets exactly these through. One line each, e.g.
+"- `oldExportTest`: replaced by `exportRoundTrip` (owner, 2026-12-10)".
+
+None so far.
