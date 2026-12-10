@@ -14,8 +14,10 @@ public enum RingShape {
     /// clockwise from 12 seen from the front). Built as one sector per hole, each from halfway to
     /// the hole before to halfway to the next, since one outline with hundreds of holes would be
     /// slow to fill with triangles.
+    /// `only`, if given, keeps just the pieces round those holes (indices into `holeDegrees`), so
+    /// the floor can be drawn in two parts (step 27f).
     public static func drilled(inner: Double, outer: Double, thickness: Double, holeCircle: Double,
-                               holeDegrees: [Double], holeDiameter: Double) -> Mesh {
+                               holeDegrees: [Double], holeDiameter: Double, only: Set<Int>? = nil) -> Mesh {
         var mesh = Mesh()
         let half = 180.0 / Double(holeDegrees.count)
         let arcSteps = 3
@@ -23,7 +25,7 @@ public enum RingShape {
             let a = degrees * .pi / 180
             return SIMD2(r * sin(a), r * cos(a))
         }
-        for center in holeDegrees {
+        for (k, center) in holeDegrees.enumerated() where only?.contains(k) ?? true {
             // Clockwise in degrees is counterclockwise in the outline's frame reversed: walk the
             // outer arc from the clockwise end back, then the inner arc forward, for a
             // counterclockwise loop.

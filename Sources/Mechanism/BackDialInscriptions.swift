@@ -76,8 +76,10 @@ extension BackDialLayout {
         let isShared = roomLost(in: metonic, cell: cell) > 0
         let name = isShared ? ([forms.narrow, forms.wide] + [shortMonthLines[month.number]].compactMap { $0 }).min { $0.count < $1.count }!
             : turn <= 3 ? forms.narrow : forms.wide
-        return cellLettering((year + name).map { ($0, false) }, in: metonic, cell: cell,
-                             height: monthLetterHeight, spacing: monthLineSpacing)
+        let lines = year + name
+        let lost = MarkingEvidence.lostPlaces(in: lines, reading: MarkingEvidence.metonicReadings[cell])
+        return zip(cellLettering(lines.map { ($0, false) }, in: metonic, cell: cell,
+                                 height: monthLetterHeight, spacing: monthLineSpacing), lost).map { $0.losing($1) }
     }
 
     /// Lines centered in a spiral's cell, top to bottom, on the line through the cell's middle,
@@ -149,6 +151,7 @@ extension BackDialLayout {
                              upDegrees: (metonic.start + degrees).truncatingRemainder(dividingBy: 360),
                              height: smallLetterHeight,
                              maxWidth: chord(radius: middle - smallLetterHeight / 2, degrees: 360 / metonic.cellsPerTurn) - 2 * letterMargin)
+                .losingAll(MarkingEvidence.skippedDayReadings[radius] == nil)  // [IAM2016 §4.4 ii] (step 27f)
         }
     }
 
@@ -176,9 +179,12 @@ extension BackDialLayout {
                                    center: games.center.movedSeenFromBack(r * 0.6, clockwiseFromTwelve: middle),  // chosen (step 25a)
                                    upDegrees: middle + 180, height: smallLetterHeight)
             let first = r + letterMargin + smallLetterHeight / 2
+            // Every letter read but year 3's restored theta [IAM2016 §4.4 iii] (step 27f).
+            let lost = MarkingEvidence.lostPlaces(in: festivalNames[year - 1],
+                                                  reading: MarkingEvidence.festivalReadings[year]?.joined() ?? festivalNames[year - 1].joined())
             let names = festivalNames[year - 1].enumerated().map { k, name in
                 Lettering(text: name, inwardAround: games.center, radius: first + Double(k) * smallLineSpacing,
-                          clockwiseFromTwelveSeenFromBack: middle, height: smallLetterHeight)
+                          clockwiseFromTwelveSeenFromBack: middle, height: smallLetterHeight).losing(lost[k])
             }
             return [number] + names
         }

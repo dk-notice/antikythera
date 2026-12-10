@@ -230,8 +230,8 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 - The letters are the Aegean font's, even in stroke, not the inscriptions' hand
   ([lettering.md](lettering.md)); on the innermost turn
   most lines are squeezed narrower than the plate's letters would be.
-- The evidence view tints every inscription as surviving, though most cells are reconstructed
-  from the calendar's cycle; step 27f classes them.
+- With the evidence view's tint, the letters the edition reads keep their engraving color and the
+  cells reconstructed from the calendar's cycle are blue ([evidence-view.md](evidence-view.md)).
 - Through the slot you see whatever is behind the plate: gears, or the background.
 
 ## Decisions

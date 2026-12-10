@@ -203,6 +203,9 @@ public enum Connections {
         part("back dial scales", .backMarkings, .fixed, "Back Plate")
         part("eclipse glyphs", .backMarkings, .fixed, "Back Plate")
         part("back dial inscriptions", .backMarkings, .fixed, "Back Plate")
+        // The dials' markings lost on the fragments, drawn apart (step 27f).
+        part("eclipse glyphs, reconstructed", .lostMarkings, .fixed, "Back Plate")
+        part("back dial inscriptions, reconstructed", .lostMarkings, .fixed, "Back Plate")
         part("Back Plate Inscription", .backMarkings, .fixed, "Back Plate")
         part("Callippic Scale", .callippicScale, .fixed, "Back Plate")
         for dial in BackDialLayout.subsidiaryDials {
@@ -358,9 +361,12 @@ public enum Connections {
         // sink, the discs on their tubes and what rests on them, the central pointers.
         part("Dial Plate", .dialPlate, .fixed, "Dial Plate catch")
         part("Zodiac Scale", .dialPlate, .fixed, "Dial Plate")
+        part("Zodiac Scale, reconstructed", .lostMarkings, .fixed, "Dial Plate")
+        part("Dial Plate holes, reconstructed", .lostMarkings, .fixed, "Dial Plate")
         part("Parapegma Plate", .parapegmaPlate, .fixed, "Parapegma rivet")
         part("Egyptian calendar ring", .calendarRing, .byHand, "Dial Plate")
         part("Egyptian Calendar Scale", .calendarRing, .turnsWith("Egyptian calendar ring"), "Egyptian calendar ring")
+        part("Egyptian Calendar Scale, reconstructed", .lostMarkings, .turnsWith("Egyptian calendar ring"), "Egyptian calendar ring")
         part("Egyptian calendar ring pin", .calendarRingPeg, .turnsWith("Egyptian calendar ring"), "Egyptian calendar ring")
         part("Date ring", .datePointer, .turnsWith(tube(.date)), tube(.date))
         part("Date pointer", .datePointer, .turnsWith("Date ring"), "Date ring")

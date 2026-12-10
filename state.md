@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (step 27e done; the plan reworked with the owner: Batch 5 split, the web version, Explained moved up, Real light without ray tracing)
+Updated: 2026-12-10 (step 27f done: the dials' markings in the evidence view)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -50,8 +50,10 @@ Keeping it short without losing anything:
 - 27e split into 27e–h (owner, 2026-12-10). Step 27e done: with the tint on, the four long
   inscriptions' restored letters in blue, line 0 with IJ2019's restoration, engraving tinted by
   class, the catches' classes fixed ([evidence-view.md](docs/features/evidence-view.md)).
-- Next: step 27f (the dials' markings in the evidence view), 27g (every inscription re-set as a
-  whole, owner's idea 2026-12-10), 27h (Greek or English), 27i (batch-end checks, v0.5). Then
+- Step 27f done: the dials' markings split into what the editions read and the reconstructed
+  rest, blue with the tint, the plain look unchanged ([evidence-view.md](docs/features/evidence-view.md)).
+- Next: 27g (every inscription re-set as a whole, owner's idea 2026-12-10), 27h (Greek or
+  English), 27i (batch-end checks, v0.5). Then
   batch 5b (owner, 2026-12-10): the views reworked, credit on exports, Carman & Di Cocco's gears,
   the case in the exploded view, v1.0.
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
@@ -163,6 +165,12 @@ Only what a step in any area must respect, one line each, with who decided and w
   `EvidenceViewTests/restoredLettersOnlyWithTheTint`. A Front Cover line is narrowed to end at the
   margin by its last place, restored ones included, by no more than 10%
   (`FrontCoverInscriptionTests/longLinesAreNarrowedToFit`; owner, 2026-12-10: kept).
+- Which dial markings survive is `MarkingEvidence` (IAM2016's readings, CE2019's stretches);
+  each `Lettering` carries its lost places and each marking is drawn as two parts, "…" and
+  "…, reconstructed", always in one material, so the plain look doesn't change (owner,
+  2026-12-10). A change to a cell's, glyph's or name's text, or to the Metonic calendar or the
+  glyph scheme, must keep `MarkingEvidenceTests` passing (each reading the model's letters there),
+  and a change to lettering layout `MarkingSplitTests` (the halves make the whole line).
 - The Back Cover Inscription's lines are placed from the Exeligmos dial's center (`i`) and the
   cover's left edge (`BackCoverInscription.placedLines`), read from the front; a change to the
   cover, its catches or axis i must keep `BackCoverInscriptionTests` passing, and the letters,

@@ -15,8 +15,8 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
   - **blue steel**: it is lost, but the evidence requires it (m3, n1 and n3, the Strap and the
     Circular Plate, the arbors behind b1, the Saros and Games pointers and the spiral pointers'
     hubs, the calendar ring's peg, the Date tube, the Date and Moon pointers, the rails behind the Parapegma
-    Plates, the Front Cover's moulding, the other catches and bearings, and the inscriptions'
-    restored letters);
+    Plates, the Front Cover's moulding, the other catches and bearings, the inscriptions'
+    restored letters, the dials' lost markings and the sink's floor round the lost holes);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's
     gearing and rings with their arbors and tubes, the Dragon Hand, the Callippic gearing, the
     lunar-day pointer, the crank's knob, the fixings added in step 8e, the rings' markings and
@@ -28,6 +28,19 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
   Inscription, its wholly lost line 0 included, the Back Cover's, the Front Cover's and the
   Parapegma), in dark blue, each in the place the lost letter had, beside the surviving ones.
   Without the tint they aren't drawn.
+
+  The dials' markings, always drawn whole, show with the tint what survives on the fragments,
+  letter by letter and stroke by stroke: the letters the editions read keep their dark engraving,
+  the dials' other letters and the front scales' other strokes are dark blue (the back spirals'
+  lines stay as they are: Known limits). On the back, the Metonic months and years read on Fragment B (75 cells, many only in
+  part, cell 1's ΦΟΙΝΙΚΑΙΟΣ with its ΟΙΝΙ restored), the skipped-day numbers read inside its
+  innermost turn, the 20 eclipse glyphs read on Fragments A, E and F (a line the edition can't
+  read is blue, as cell 61's index letter), the Games dial whole but one restored Θ, and the
+  Exeligmos dial's numbers. On the front, the zodiac's strokes from 164° to 252° (Virgo 14° to
+  Sagittarius 12°) with Virgo's ΕΝΟΣ, ΧΗΛΑΙ, ΣΚΟΡΠΙΟΣ, Sagittarius's ΤΟΞ and the index letters;
+  the calendar ring's day marks from Pachon 3 to Epeiph 21 with the names ΠΑΧΩΝ, ΠΑΥΝΙ and
+  ΕΠΕΙΦ; and the floor round the 81 holes that show in the CT under the ring (blue steel round
+  the rest).
 - **Hide hypothetical parts** (the evidence-only preset) leaves every pale part out. The front is
   left with the Date and Moon pointers on the Date ring. This is how the Thessaloniki team's
   models show the machine: only what is proven [AUTH2019].
@@ -36,6 +49,8 @@ The two work together or apart. With both off every part looks as it always has;
 corner label's wording changed (Known limits).
 
 ![The back with the plates hidden, tinted](evidence-back.png)
+
+![The back dials tinted: the readings dark, the rest blue](evidence-dials.png)
 
 ## How to use it
 
@@ -83,6 +98,23 @@ restored letters per inscription ("Back Plate Inscription, restored" and so on, 
 reconstructed in `Connections`) and adds it only when the tint is on
 (`MechanismScene.parts(restored:)`). The plate labels are fitted clear of them either way.
 
+The dials' markings (step 27f): `MarkingEvidence` holds the editions' readings, typed as the
+long inscriptions are (a capital read, a small letter restored, all of a cell's lines run
+together): the Metonic cells [IAM2016 §4.4 i], the skipped days (ii), the Games dial's one
+restored letter (iii), the glyphs' Σ, Η and index letter (iv), the signs' names [IAM2016 §3.4]; and
+the front's surviving stretches: zodiac degrees 164–252 and calendar marks 3 to 81 counted from
+Pachon's first [CE2019 §2, Figs. 6–7; IAM2016 §3.4], and 81 holes. The holes are placed from
+CE2019's note that hole 3 lies under day mark 3, at longitude 168.2° as worked out from ECT2010
+Table 1 (169° at day mark 3.76, 170° at 4.69):
+the model's hole nearest that longitude is the fragment's hole 3, and the 81 run on from two
+before it. Each `Lettering` carries the places of its lost letters (`lost`), set where the line is
+laid out; `LetteringShape` lays out the whole line and draws all its letters, only the surviving
+ones or only the lost ones, so the two halves sit exactly where the whole line does. The scene
+draws each marking as two parts, the surviving half under its old name ("Zodiac Scale", "eclipse
+glyphs") and the lost half as "…, reconstructed" (class `lostMarkings`); the sink's floor is split
+round the holes the same way ("Dial Plate holes, reconstructed"). Both halves are always drawn in
+the same material, so the plain look is exactly as before.
+
 ## Files
 
 - `Sources/Mechanism/Evidence.swift`: the three classes, the surviving and forced gears, and
@@ -91,6 +123,9 @@ reconstructed in `Connections`) and adds it only when the tint is on
 - `Sources/Mechanism/Connections.swift`: each drawn part's name with its class (step 15).
 - `Sources/AntikytheraApp/EvidenceView.swift`: the two switches, the tint and the legend.
 - `Sources/Renderer/Material.swift`: `blueSteel` and `darkBlueSteel`.
+- `Sources/Mechanism/MarkingEvidence.swift`: the dials' readings and the front's surviving
+  stretches, with their sources (step 27f); `Lettering.lost` in `GlyphMarks.swift`, and
+  `LetteringShape.Letters` for drawing a line's surviving or lost letters.
 - Each part is named where it is drawn (`MechanismScene`, `FrontDial`, `FrontGearTrains`,
   `CircularPlate`, `CrankParts`, `BackDialPointers`), and its class comes from that name's entry
   in `Connections` (since step 15).
@@ -111,6 +146,20 @@ reconstructed in `Connections`) and adds it only when the tint is on
   leaves other materials alone; `restoredLettersOnlyWithTheTint`: the four restored-letter parts
   are drawn exactly when the tint is on, with or without hiding, and are reconstructed; `--render`
   with either switch draws a different frame, and with both off the same frame.
+- `MarkingEvidenceTests` (step 27f): each Metonic reading's capitals are the letters the model
+  engraves in that cell, so a month in the wrong cell fails; the lost letters are exactly the
+  readings' small letters, and a cell not read is lost whole; each skipped day and glyph read
+  agrees with the model's; the small dials survive but year 3's Θ; the zodiac's strokes survive at
+  164° and 252° and not at 163° or 253°, its groove split into two parts that make the circle; the
+  signs' and months' names as read; the ring's marks from Pachon 3 to Epeiph 21, Payni whole; 81
+  holes in one run, the third nearest 168.2°, on either ring. `MarkingSplitTests`: for every dial
+  line, the surviving and lost halves' outlines together are exactly the whole line's, and a bar
+  goes with its letter. `EvidenceViewTests/lostMarkingsShowBlueWithTheTint`: each marking's two
+  halves drawn, the lost one reconstructed, the same material in the plain look and dark blue with
+  the tint; the floor round the lost holes blue steel. `ReferenceImageTests` passed unchanged.
+- Front and back frames at the epoch were rendered with the tint and looked at close up: cell 1's
+  Φ and ΚΑΙΟΣ dark with ΟΙΝΙ blue, the Saros glyphs mostly blue, the Exeligmos numbers dark,
+  Libra's name and strokes dark and ΘΩΘ blue (one-off, step 27f).
 - Each inscription's `eachLetterStandsInItsPlace` runs with and without the restored letters,
   and its placement and clearance tests (on the plate or cover, clear of the dials, rivets and
   catches, letters not touching, bars over their own letters) cover the restored ones too; so do
@@ -137,12 +186,19 @@ reconstructed in `Connections`) and adds it only when the tint is on
 ## Known limits
 
 - A part that survives only in pieces is tinted whole, such as the back plate, the Main Plate, the
-  Dial Plate, the Parapegma Plates, the calendar ring, the pillars, the case and its battens, the
+  Dial Plate (all but its sink's floor, split round the holes), the Parapegma Plates, the calendar ring, the pillars, the case and its battens, the
   catches, the covers, the Metonic and Exeligmos pointers. Showing exactly which pieces survive is the "fragments in place" idea
   ([ideas.md](../ideas.md)).
-- The dials' scales, names and glyphs on surviving plates are not split into surviving and
-  reconstructed parts: that is step 27f (`docs/plan.md`). Only the four long inscriptions show
-  their restorations.
+- The back spirals' grooves and cell dividers keep their engraving color whole (classed surviving): no source found lists which
+  cells of the scales survive (IAM2016 Table 4.5 boxes only the cells with glyphs read). Only their
+  letters are split.
+- The calendar ring turns, so its surviving stretch stands over the zodiac's only near the
+  position Fragment C was found in; at 205 BC it is about a quarter of a turn away. On the 354 ring the
+  same 79 marks from Pachon's start are taken as surviving (chosen: no source maps the fragment
+  onto that ring).
+- The holes are hidden under the ring unless it is cut away or exploded.
+- A letter the editions read as uncertain (dotted) counts as surviving, as in the long
+  inscriptions; the glyphs' hour lines, never drawn, are left out.
 - Restored text that doesn't fit: the Back Plate's line 0 stands 5.8 mm above IJ2019's drawn
   place for it (step 27g re-sets the inscriptions as a whole), and four Front Cover lines are
   narrowed to fit their restored endings ([front-cover-inscription.md](front-cover-inscription.md)).
@@ -169,6 +225,10 @@ reconstructed in `Connections`) and adds it only when the tint is on
 - **Restored letters only with the tint** (owner, 2026-12-10): the plain look shows what survives,
   as before; the tint adds the editions' restorations in blue, the class "reconstructed". A lost
   letter nobody restores stays blank. (Step 27e.)
+- **The dials' markings by letter, from IAM2016** (step 27f): the edition's letter-by-letter
+  readings [IAM2016 §3.4, §4.4] rather than J2020 Table 3's cell ranges, so a half-read month is
+  half blue. The plain look keeps the dials complete (owner, 2026-12-10): unlike the long
+  inscriptions' restorations, the lost markings are always drawn, as two parts in one material.
 - **The catches by corner** (step 27e): the surviving Dial Plate catch is the lower left one, as
   IAM2016 §3.9 says; the bearing at its lower left, a rivet hole and a "vestigial feature" the
   edition calls "suitably positioned", is not counted as surviving. The Back Cover's bottom right

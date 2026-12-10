@@ -63,6 +63,10 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// The letters the editions restore in the four long inscriptions, where the plates are
         /// lost or worn [IAM2016 §3–6; IJ2019]: drawn only by the evidence view (step 27e).
         case restoredText
+        /// The dials' markings lost on the fragments, drawn from the calendar, the Eclipse Year
+        /// Model and the even scales where the editions read nothing (`MarkingEvidence`; step 27f),
+        /// and the floor round the holes under the calendar ring that don't show in the CT [CE2019].
+        case lostMarkings
         /// The Callippic dial's scale: no physical evidence [F2021-SI §1.2].
         case callippicScale
         /// The arbors behind b1, and the short axles k1 and k2 turn on, and the pin in k2's slot.
@@ -177,7 +181,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
              .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
              .fragmentD, .spokeDBlock, .spokeFixing, .crankAxle:
             .survives
-        case .parapegmaRail, .lostCatch, .restoredText, .frontCoverMoulding, .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,
+        case .parapegmaRail, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,
              .datePointer, .moonPointer:
             .reconstructed
         case .callippicScale, .callippicPointer, .lunarTableFixing, .crankKnob, .frontGearing, .planetRing, .trueSun,
