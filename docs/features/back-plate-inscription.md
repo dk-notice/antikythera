@@ -50,7 +50,8 @@ drawing of the inscription beside the Saros dial [IJ2019 Fig. 1]:
   center i is 220.8 pixels for 26.4 mm, so 8.36 pixels a millimeter, and the spiral's turns
   then come out 8.19 mm apart (the edition's 8.2). Each line's height and start were read on
   the printed figure, in millimeters from g, and are `BackPlateInscription.drawn`. A line starts
-  at its first drawn letter. Lines 1–4 are counted back from their first letter that both
+  at its first drawn letter's edge plus 0.45 mm (chosen: half a place less half a drawn
+  letter). Lines 1–4 are counted back from their first letter that both
   editions read, because IJ2019 restores their beginnings differently from IAM2016. Lines 18,
   29 and 36 are counted back the same way, because the two editions read their index letters
   differently.
@@ -58,13 +59,13 @@ drawing of the inscription beside the Saros dial [IJ2019 Fig. 1]:
   the drawn lines (owner, 2026-12-09). The drawing's own spacing is 2.3 to 2.7 mm on Fragment A
   and 2.9 mm on F. So the upper block's ends stand up to 4.6 mm from their drawn heights (line 1
   highest), and the lower block's under 1 mm.
-- **Starts.** Each line starts where it is drawn: a straight left margin where the dial curves
-  away (lines 1–8, about 44 mm from g; lines 30–35, about 55 mm), and following the dial
-  between. A line never starts closer than 0.3 mm to the dials' outer scale. This model's Saros
+- **Starts.** Each line starts where it is drawn. The drawing has a straight left margin where
+  the dial curves away (lines 5–8 about 44 mm from g, lines 30–35 about 55 mm) and follows the
+  dial between; lines 1–4, placed by their first surviving letter, start 38 to 43 mm from g. A line never starts closer than 0.3 mm to the dials' outer scale. This model's Saros
   scale is a little larger than the drawn one, so lines 7–8, 10–18 and 30 are held off, by up
   to 7.4 mm (line 8). The paragraphs' first lines (5, 10, 19, 30) stand out one letter
-  ("in ecthesis" [IAM2016 §4.4 vi]). Line 19's place, where the dial comes nearest the plate's
-  edge, has room for only half a letter, and the drawing shows none; line 20 is moved out
+  ("in ecthesis" [IAM2016 §4.4 vi]). Line 19, the first line below where the dial comes nearest
+  the plate's edge, has room for only half a letter, and the drawing shows none; line 20 is moved out
   1.4 mm for it.
 - **The plate's edge.** A line runs right to 0.3 mm from the plate's edge (the case wall's
   face). A line longer than its room is squeezed: its letters come closer, and narrowed if they
@@ -129,7 +130,8 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
 
 - Restored letters aren't drawn, nor the lost lunar paragraphs on the plate's left side and upper
   right corner. Showing the restorations is for step 27c's evidence view.
-- Lines 20 to 25 are squeezed further than the ±15% spread measured [IAM2016 §4.4 vi], probably
+- Lines 20 and 22 are squeezed further than the ±15% spread measured [IAM2016 §4.4 vi] (to 75%
+  and 77%), probably
   because the Saros scale's strip outside its last turn is taken as wide as the others
   ([back-dials-3d.md](back-dials-3d.md)), perhaps wider than the original's; the drawing also
   runs them past this model's plate edge.

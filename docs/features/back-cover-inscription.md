@@ -136,7 +136,7 @@ of the face towards the back plate, as the back plate's letters stand off its ba
     edition's "about 30 mm and 20 mm" from the plate's edge [IAM2016 §5.1]. But no dial center
     or plate edge in the photograph could be identified with confidence to fix a height.
   - Figs. 5.2–5.4 are close-ups of the text alone.
-  - F2008-SI Fig. 24a, the rule's source, shows the Exeligmos dial "mostly overlaid" by the
+  - F2008-SI Fig. 24a, one of the rule's sources (with J2017 Fig. M2), shows the Exeligmos dial "mostly overlaid" by the
     text. The photograph is too small to tell which lines cross its center.
   So the height stays the rule above.
 - The text against a second edition: only IAM2016's is typed in.

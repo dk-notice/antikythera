@@ -149,7 +149,7 @@ the zodiac's engraving does. The index letters are part of the Zodiac Scale's me
 - The lines' places against the fragments: no photograph or CT was measured. The columns'
   margins across the plate are chosen.
 - The index letters' place across the zodiac scale (between the strokes) is chosen: IAM2016 gives
-  only which graduation each stands beside. Measuring both, and the lines' places, is plan step
+  only which graduation each stands beside. Measuring both on the papers' figures is plan step
   27b.
 
 ## Known limits
