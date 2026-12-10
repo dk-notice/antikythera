@@ -33,10 +33,19 @@ Steps 25a–27g are done (table below). Measured on the papers' figures and draw
 NYU's PTMs, photographs or models: the editors' CT composites are better evidence, and the
 readings stay theirs (owner, 2026-12-09).
 
-- **27h — Greek capitals or English, as a setting.** To settle in its proposal: English names
-  for the dials' words; for the long inscriptions a letter-for-letter Latin transliteration
-  is suggested, since the editions' translations are copyrighted.
-- **27i — Batch-end checks and v0.5:** a docs audit and a fresh-eyes review of the inscriptions.
+- **27h — Greek capitals or English, as a setting** (owner, 2026-12-10): a Lettering setting,
+  Greek (as engraved, the default) or English, for the dials' words. In English: numerals as
+  digits; month and festival names spelled in Latin letters (Phoinikaios, Thoth, Olympia); words
+  with a meaning in English, the zodiac by its Greek meanings (Ram … Claws … Fishes), "Moon" and
+  "Sun" on the eclipse glyphs. Not a Latin zodiac: the Claws were not yet Libra; the Latin names
+  belong in the readout and the guide (E1). Index letters stay Greek until 27i.
+- **27i — The long inscriptions in English** (owner, 2026-12-10): in English mode, the four long
+  inscriptions in the editions' line-by-line translations, each line where its Greek line is:
+  the Back Plate from IJ2019 §2.2 (CC BY 4.0), the Back Cover, Front Cover and Parapegma from
+  IAM2016 §5.4, §6.4, §3.4 (CC BY-NC 4.0, kept in their own credited file). Plain words drawn;
+  the editors' [bracketed] words as restored (blue with the tint); lost text left blank. The
+  index letters transliterated with them. Check each edition's line numbers against the code's.
+- **27j — Batch-end checks and v0.5:** a docs audit and a fresh-eyes review of the inscriptions.
   The docs audit starts from `docs/tweaks.md`'s "Docs after Batch 5" entry (an outside review's
   findings, checked 2026-12-10).
 
