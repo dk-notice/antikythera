@@ -164,3 +164,7 @@ second movie while one is being written.
   backwards; it isn't refused (step 9a).
 - The window's movie uses the settings and plates shown when it starts; changing them meanwhile
   doesn't reach it, so a movie is what was asked for (step 9a).
+
+- A movie's frames come only from `Movie.moment(ofFrame:)` and `camera(ofFrame:)` (exact from the
+  range, never added up) and are drawn by the same `MechanismScene` as `--render`; a movie is put
+  at its path only once read back whole (`MovieTests`).

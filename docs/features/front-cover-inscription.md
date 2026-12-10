@@ -201,3 +201,13 @@ behind the moulding's lip.
 - **The restored endings narrowed, kept** (owner, 2026-12-10): lines 7, 9, 13 and 29 narrowed by
   3 to 8% to fit their restored endings, within the plate's own variation; the narrowing doesn't
   show, so it isn't revisited. (Step 27e.)
+
+- The lines are placed from the cover's middle (49 lines, the edition's line `n` the plate's
+  `n + 6`), line 33's margin and each line's offset measured on IAM2016 Fig. 6.1
+  (`FrontCoverInscription.placedLines`); a change to the cover's size or place, or to the letter
+  or bar sizes, must keep `FrontCoverInscriptionTests` passing (on the cover, letters clear of
+  each other, each bar over its own line) and the letters, 0.05 mm proud of the outside face,
+  `CoverClearanceTests`. Its text is IAM2016's; the whole-face cover is not wanted (owner,
+  2026-12-09).
+- A line is narrowed to end at the margin by its last place, restored ones included, by no more
+  than 10% (`FrontCoverInscriptionTests/longLinesAreNarrowedToFit`; owner, 2026-12-10: kept).

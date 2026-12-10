@@ -187,3 +187,14 @@ fits under the Front Cover.
   fit under the Front Cover rather than moving the cover. (Step 26c.)
 - The dome shown or hidden by its own entry in the plates setting, `dome`, shown by default
   (owner, 2026-12-09): a view choice, as the plates are, not a reconstruction option.
+
+- The planet rings' synodic marks stand where turning the model finds each event, worked out in
+  closed form from each train's geometry plus the ring's calibration turn (`SynodicScale.degrees`);
+  a change to a train, a pin geometry or the calibration must keep `SynodicScaleTests` passing (the
+  model run through three cycles lands on every mark), and a change to the rings, stones or letter
+  sizes `RingMarkingsTests`. The Age of the Moon scale's day is `LunarRing.monthDays`'s share of
+  the turn (`AgeOfTheMoonScaleTests`, two-sided).
+- The Earth's dome rides on the Moon pointer's hub, shown or hidden by its own plates entry
+  (`dome`, `SavedSettings.laterPlates`; owner, 2026-12-09), 4.3 mm high, the room under the Front
+  Cover: a taller front stack must keep `CoverClearanceTests` and
+  `FrontDialStackTests/earthDomeClearsThePhaseGearingItCovers` passing (step 26c).

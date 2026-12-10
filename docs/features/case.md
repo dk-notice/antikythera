@@ -258,3 +258,19 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 - The 2021 Front Cover over the dial only; the whole-face cover some have proposed is not offered
   (owner, 2026-12-08; not wanted, owner, 2026-12-09): the evidence doesn't settle it [FJ2012
   §1.4.1], and the inscription fits the 2021 cover ([front-cover-inscription.md](front-cover-inscription.md)).
+
+- The case (`Case`) holds every plate and the crank's axle; it is the one part with no holder
+  and no gap, and every chain of holders ends at it
+  (`ConnectionAuditTests/everyChainOfHoldersEndsAtTheCase`). A change to a plate's size, a back
+  gear's place or the back layers' depths must keep `CaseTests` passing (each plate held, nothing
+  turning within 0.3 mm of the wood). The plates aren't centered top to bottom (150 mm above b1's
+  center, 164.5 below): a case part at the bottom is placed from the bottom edge, never mirrored
+  from the top (`CaseShapeTests` checks the drawn meshes). The case and its fixings move in the
+  exploded view by `ExplodedView.anchors`, never stretched
+  (`ExplodedViewTests/caseStaysAndItsFixingsGoWithTheirPlates`).
+- The covers' places are fixed numbers in `Case` (`backCoverStandOff`, `mouldingDepth`), not
+  worked out from the parts: a change that makes the front's stack taller, the back pointers
+  deeper or a pointer longer must keep `CoverClearanceTests` and `CoverTests` passing (owner,
+  2026-12-08: covers hidden by default, the Back Cover on catches into the walls).
+- The catches that survive are named apart by corner (`Case.catchName`, `catchBearingName`,
+  `backCoverCatchName`), so each takes its own evidence class.

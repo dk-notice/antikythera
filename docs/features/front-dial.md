@@ -241,3 +241,14 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - The lunar-day pointer's hub rides on the outermost tube passing up through it (the nodes' with
   the Dragon Hand, else the mean Sun's), not on a tube of its own, which would resize every tube
   in the nest; its train stays undrawn (owner, 2026-12-08).
+
+- The front's layers above the discs (stones, Date, Sun with its post, lunar-day, Dragon Hand,
+  Moon pointers) come from `FrontDial`'s depths and `FrontDial.lifts`; the Moon's parts hang below
+  its pointer down to `FrontDial.moonReach`, and q1's turn comes from b0's (`FrontDial.q1Spin`,
+  `PhaseDeviceTests`); a new layer or size must keep `FrontDialStackTests` passing (each a gap
+  clear of the next, each disc held by its own tube, nothing else at the Sun's post's radius; the
+  central parts above the golden sphere).
+- The front dial's marks, names, holes and sizes are in `FrontDialLayout`, each front part's
+  angle in `FrontDials` (from `MainDrive`, `Sun`, `Moon`, `CalendarRing`, `LunarRing`): never a
+  rate of its own (`FrontDialTests`). The ring's peg must stay in a hole (`pegAlwaysSitsInAHole`,
+  `lunarRingSitsInAHoleAndIsRead`).

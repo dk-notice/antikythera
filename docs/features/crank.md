@@ -131,3 +131,7 @@ overflow.
 - The crank's shift rounded to a millisecond split by 223, not kept exact: an odd typed fraction
   otherwise overflowed the 128-bit fractions; refusing only fractions big enough to overflow at
   once would leave smaller odd ones, repeated, free to multiply their denominators (step 9b).
+
+- The crank's a1 turns only from b1's turns through 223/48 (`Crank`); a change to its size, its
+  place or anything on b1's front near its rim must keep `CrankTests` (clear of everything on
+  b1, below the Circular Plate) and `CrankMeshTests` (teeth in b1's gaps) passing.

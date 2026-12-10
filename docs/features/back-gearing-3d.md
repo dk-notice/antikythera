@@ -198,3 +198,13 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case and the Fr
 - k2's bracket and e4's posts always drawn, in pale bronze, as our interpretation, not a switch
   (owner, 2026-12-07); the pin shortened to k2's back face so the bracket can pass behind it
   (step 8e).
+
+- Each back gear's angle is `BackGearAngles` (its arbor's turns plus a fixed starting angle);
+  a change to a gear's teeth, axis or starting angle must keep `BackGearMeshTests` passing (teeth
+  never cross). Layer depths are `BackLayout.layerMiddles`
+  (`BackLayoutTests/gearsInDifferentLayersAreApartFrontToBack`).
+- Arbor positions, gear layers and the back plate are in `BackLayout`, dial shapes and pointer
+  directions in `BackDialLayout`; a moved axis or resized gear must keep `BackLayoutTests`
+  passing (meshing distances, no collisions, everything on the plate).
+- What holds the table's parts (k2's bracket, e4's posts) is in `LunarTable`; a change to the
+  back layers or e-axis gears must keep `BackGearMeshTests/tableFixingsHitNothing` passing.

@@ -198,3 +198,15 @@ shade of its part's tint.
   under the gears was found unreadable (step 20c).
 - Screen callouts with leader lines (readable at any zoom) were considered and parked in
   `docs/ideas.md`: with about 70 gears they would crowd the view (step 20b).
+
+- Every gear the scene draws is in `GearLabel.gears` and hands its face (mesh, holes, what passes
+  through it) to `GearLabels` where it is drawn; its label's text comes only from `GearLabel`
+  (`Connections`' name and class, `Evidence.fragment`). A new gear, or a part placed against a
+  gear's face, must keep `GearLabelTests` passing (each label on its own metal, inside no other
+  part); a face pressed against something gets no label (`GearLabels.Face.faces`, as the fixed
+  56's front). b0 is the only gear too small for one (`GearLabelTests.unlabelled`).
+- The plates and brackets labelled, and on which faces, are listed in `PartLabel`; `PartLabels`
+  finds what stands on and in front of each face from the drawn scene, at `PartLabels.moments`
+  with each of `PartLabels.optionSets` (the label tests use the same lists). A part added against
+  a labelled face must keep `PartLabelTests` and
+  `GearLabelTests/everyLabelIsOnItsGearAndClearOfOthers` passing.

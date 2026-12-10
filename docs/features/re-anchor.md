@@ -211,3 +211,11 @@ date.
 - **k1 by whole teeth, exactly:** so the Moon's train stays meshed (step 8d).
 - **The panel anchors to the date shown,** with a button to anchor again, rather than a date field
   of its own; the bar's date controls pick the date (step 8d).
+
+- Re-anchoring reaches Mechanism only as numbers in `ReconstructionOptions.time` (`Reanchor`):
+  shifts in days, the Date pointer and ring by whole holes (`dateHoles`), the planets by their
+  places (`Planet.Calibration`), handed over by the App's `Anchoring`
+  (`ReadoutTests/anchoringCarriesEachOfModernSkysNumbersToItsField`); an anchor only from 3000 BC
+  to AD 3000 (`Anchoring.years`, refused by the option and the command); `ModernSky` holds the
+  modern formulas and only the App imports it (`ArchitectureTests`). A change to a train or a
+  starting reading must keep `ReanchorTests` and the two-sided `ReanchorSkyTests` passing.

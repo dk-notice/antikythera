@@ -210,3 +210,10 @@ the zodiac's engraving does. The index letters are part of the Zodiac Scale's me
   (owner, 2026-12-09: follow the drawing, checked against the fragments; step 27b). Over-long
   lines narrowed to fit, as tight as 2.69 mm; col. ii's line 9 measures about 2.8 (step 27b).
 - Index letters between the strokes, in their degree, tops out as the sign names (step 26a).
+
+- The lines are placed from the Parapegma Plates' edges and the edition's margins
+  (`ParapegmaInscription.placedLines`), each column's start and end across the plate where
+  IAM2016's drawings put them (step 27b), an over-long line narrowed to fit; a change to the front
+  plates, the rivets or the zodiac's strokes must keep `ParapegmaInscriptionTests` passing (on the
+  plate, inside the column, clear of the rivets, the index letters between their degree's
+  strokes). Its text is IAM2016's (step 26a).

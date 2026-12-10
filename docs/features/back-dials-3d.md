@@ -263,3 +263,12 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   (step 25a).
 - The edition's numeral mark (΄) left off the numerals, as the plate's own marking isn't
   described (step 25a).
+
+- The back scales' lines, the followers' places, the pointers' sizes and the glyph marks' places
+  are in `BackDialLayout` (`BackScaleTests`, `GlyphMarkTests`); the 3D plate and the `--layout`
+  drawing both draw them from there. So are the dials' other inscriptions
+  (`BackDialInscriptions.swift`): a new line of letters near a slot, a dial or the skipped-day
+  strip must keep `BackInscriptionTests` passing (inside its cell, 0.3 mm from the slots, the
+  small dials clear of the strip, each spiral's lines and letters in its own half of the strip
+  shared at the junction, `BackDialLayout.isInOwnScale`). The skipped days come only from
+  `MetonicCalendar.skippedDayByRadius` (`MetonicCalendarTests`).

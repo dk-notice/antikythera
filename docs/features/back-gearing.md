@@ -199,3 +199,8 @@ Exeligmos pointer a little clockwise of its blank sector's middle).
   it fits the one attested intercalation (IV in year 11) and every surviving month (step 2b).
 - The Games dial's year changes at its tilted dividers, a 48th of a turn past each quarter
   [J2020 §2], so it reads year 4 for the first month of Metonic year 1 (step 3a).
+
+- Every arbor's rate comes from its tooth counts in `BackGearing`, and every dial reading from
+  its arbor's turns plus its `Epoch` starting reading (`BackGearingTests`, `EpochTests`): a dial
+  never gets a rate of its own. The Moon too: mean motion from e2, anomaly from e3 − e2
+  (`MoonTests`, `BackGearingTests`).

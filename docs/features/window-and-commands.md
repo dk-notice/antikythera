@@ -453,7 +453,8 @@ and orbits about the point panned to.
   are in it too, so every switch is in one place (owner, 2026-12-07).
 - Settings are kept between launches, the command line winning for one launch and never saved, so
   where a setting came from is always plain: the command line, else the last window. Only the
-  window reads them, so `--render`, `--video` and `--readout` give the same result on any Mac;
+  window reads them, so `--render`, `--video` and `--readout` give the same result on any Mac
+(`SavedSettingsTests/onlyTheWindowReadsThem`);
   `--defaults` and Restore Defaults are the ways back (step 12, owner, 2026-12-08). The manual
   reset and leap step don't keep their last moment: restored, it would often show "Reset needed"
   at once, since the window opens at now (owner, 2026-12-08).
@@ -473,8 +474,9 @@ and orbits about the point panned to.
   history between frames, so a still and a window frame are drawn the same way (step 1).
 - No keyboard controls for the date in step 1; the control channel was enough until step 8
   (owner, 2026-12-06). Step 8a added ←/→, ⇧←/⇧→ and space (owner, 2026-12-07).
-- A run's moment is worked out from its start, never added up, and rounded to the millisecond so
-  its fraction's denominator can't grow from run to run until Mechanism overflows (step 8a).
+- A run's moment is worked out from its start by `Running.moment(at:)`, never added up, and
+  rounded to the millisecond so its fraction's denominator can't grow from run to run until
+  Mechanism overflows (`RunningTests`, `ControlChannelTests/stepsRunsAndStops`; step 8a).
 - Speeds up to ten years a second either way, so at 120 frames a second b1 moves less than a third
   of a turn a frame (chosen, step 8a). The bar's step "month" is a calendar month, not a lunar one
   (step 8a).

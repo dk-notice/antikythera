@@ -367,3 +367,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   step 18 proposal).
 - The check that a train's meshing gears touch allows 0 to 0.5 mm beyond the pitch radii, not
   exactly the 0.25 mm allowance: measured and chosen places differ (step 18).
+
+- A train's flat drawing (`TrainDrawing`) places each gear where the layouts do; a moved axis or
+  a new mesh in a train must keep `TrainDrawingTests/everyMeshInEveryTrainTouches` passing (the
+  two pitch circles 0 to 0.5 mm apart beyond their radii).

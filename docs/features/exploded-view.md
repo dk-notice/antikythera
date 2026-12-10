@@ -156,3 +156,7 @@ One-off checks:
 - 4 mm between layers fully apart: at 6 mm the whole machine ran off the side view (step 19a).
 - The crank and phase device move with what they sit on, listed by name: placing them by their
   own origin's depth pulled the crank off b1's rim in the Sun's train (step 19a).
+
+- Each part's depth is worked out from the parts drawn, never fixed depths. A new part turning
+  about an axis across b1's needs an entry in `ExplodedView.anchors`
+  (`ExplodedViewTests/everyCrosswisePartHasAnAnchor`).
