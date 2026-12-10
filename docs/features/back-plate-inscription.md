@@ -111,6 +111,8 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
 - Rendered from the back and compared by eye with IJ2019 Fig. 1: the straight margins at the
   top of the upper block and the foot of the lower, the lines between following the dial
   (one-off, step 27a).
+- Fault planted: every line started at the dials' margin instead of where drawn;
+  `linesStandWhereTheDrawingPutsThem` failed (one-off, step 27a).
 - Rendered from the back and drawn flat; the lines read the right way round, follow the dials'
   curve and stay clear of the scale (one-off, step 25b).
 - Fault planted: Β in line 9 changed to Μ, a lunar-only glyph; `eachLineShowsWhatSurvives` and
