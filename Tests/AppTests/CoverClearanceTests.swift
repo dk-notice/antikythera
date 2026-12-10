@@ -13,7 +13,7 @@ import simd
     static let clearance = 0.3
     /// Within this of the deepest back pointer: "held apart" by them [IAM2016 §5.1].
     static let heldOff = 1.0
-    static let coverParts: Set = ["case", "Front Cover", "Front Cover moulding", "Back Cover", "Back Cover catch", "Back Cover Inscription",
+    static let coverParts: Set = ["case", "Front Cover", "Front Cover moulding", "Back Cover", "Back Cover catch", "Back Cover catch, bottom right", "Back Cover Inscription",
                                    "Front Cover Inscription"]
     static let optionSets: [ReconstructionOptions] = [
         .standard,
@@ -36,7 +36,7 @@ import simd
     @Test func everythingStaysClearOfTheCovers() throws {
         let renderer = try FrameRenderer()
         let scene = try MechanismScene(renderer: renderer)
-        let catches = scene.parts(at: Epoch.moment, plates: [.backCover], options: .standard).filter { $0.name == "Back Cover catch" }
+        let catches = scene.parts(at: Epoch.moment, plates: [.backCover], options: .standard).filter { $0.name.hasPrefix("Back Cover catch") }
         #expect(catches.count == 4)
         let catchBoxes = catches.map { Self.box($0, renderer) }
         var frontmost = -Double.infinity, backmost = Double.infinity, besideACatch = 0

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (step 27d done: IJ2019's readings)
+Updated: 2026-12-10 (step 27e done: the evidence view for the inscriptions)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -47,11 +47,13 @@ Keeping it short without losing anything:
   ([lettering.md](docs/features/lettering.md)). Step 27d done: the Back Plate Inscription's
   ordinary lines as IJ2019 reads them, its index rows IAM2016's
   ([back-plate-inscription.md](docs/features/back-plate-inscription.md)).
-- Next: step 27e (the evidence view for the lettering, with the catches bug), then 27f (Greek or
-  English).
+- 27e split into 27e–h (owner, 2026-12-10). Step 27e done: with the tint on, the four long
+  inscriptions' restored letters in blue, line 0 with IJ2019's restoration, engraving tinted by
+  class, the catches' classes fixed ([evidence-view.md](docs/features/evidence-view.md)).
+- Next: step 27f (the dials' markings in the evidence view), 27g (every inscription re-set as a
+  whole, owner's idea 2026-12-10), then 27h (Greek or English).
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
-  for the owner), the evidence view's catches (folded into step 27e), and a test of turning parts
-  against the walls.
+  for the owner) and a test of turning parts against the walls.
 
 ## Decisions that steer future work
 
@@ -146,7 +148,16 @@ Only what a step in any area must respect, one line each, with who decided and w
   and bars clear of the dials, no line squeezed below 0.7, lines where drawn unless held off),
   and its index rows must name solar glyphs `EclipseGlyphs` draws. Its ordinary lines are
   IJ2019's readings, its index rows (4, 9, 18, 29, 36) IAM2016's, numbered as IAM2016 numbers
-  them (owner, 2026-12-09; step 27d).
+  them (owner, 2026-12-09; step 27d). Line 0 is IJ2019's restoration, a spacing above line 1
+  (owner, 2026-12-10).
+- The four long inscriptions type restored letters as small letters; `lettering(drawing:)` lays
+  out the surviving ones (the plain look) or the restored ones, which the scene draws only with
+  the evidence view's tint (`MechanismScene.parts(restored:)`; owner, 2026-12-10). A change to an
+  inscription's text or placement must keep its tests passing for both
+  (`eachLetterStandsInItsPlace`, the clearance tests over `\.isNamed`) and
+  `EvidenceViewTests/restoredLettersOnlyWithTheTint`. A Front Cover line is narrowed to end at the
+  margin by its last place, restored ones included, by no more than 10%
+  (`FrontCoverInscriptionTests/longLinesAreNarrowedToFit`), a stopgap until step 27g.
 - The Back Cover Inscription's lines are placed from the Exeligmos dial's center (`i`) and the
   cover's left edge (`BackCoverInscription.placedLines`), read from the front; a change to the
   cover, its catches or axis i must keep `BackCoverInscriptionTests` passing, and the letters,
@@ -218,7 +229,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   decision to leave it undrawn (the lunar-day pointer's train, owner, 2026-12-08) (`ConnectionAuditTests`); a step that
   fills a gap deletes it. The plain look keeps its
   materials; the evidence view (`EvidenceView`, a view setting like the plates, owner,
-  2026-12-07) tints and hides by class (`EvidenceTests`, `EvidenceViewTests`).
+  2026-12-07) tints and hides by class (`EvidenceTests`, `EvidenceViewTests`), engraving by its
+  part's class too (step 27e). The catches that survive are named apart by corner
+  (`Case.catchName`, `catchBearingName`, `backCoverCatchName`).
 - The window keeps every Settings panel choice between launches (`SavedSettings`, kept as the
   command-line option and value); a new setting gets a line in `SavedSettings.remember` and
   `SavedSettings.options`, and a command in

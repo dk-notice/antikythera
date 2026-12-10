@@ -45,14 +45,17 @@ import Testing
     /// Each surviving letter is drawn once, in its line's place: the letters of a line in order,
     /// their spacing the line's pitch times their places apart, so a lost stretch is left as wide
     /// as the letters the editors restore there.
-    @Test func eachLetterStandsInItsPlace() {
-        let drawn = Inscription.lettering()
+    /// With the restored letters too (the evidence view, step 27e), they and the surviving ones
+    /// fill every place the edition reads or restores, at the same spacing.
+    @Test(arguments: [false, true]) func eachLetterStandsInItsPlace(withRestored: Bool) {
+        let pick: (InscriptionLetter) -> Bool = withRestored ? \.isNamed : \.survives
+        let drawn = Inscription.lettering(drawing: pick)
         var k = 0
         for line in Inscription.placedLines {
-            let letters = Inscription.letters(ofLine: line.number).filter(\.survives)
+            let letters = Inscription.letters(ofLine: line.number).filter(pick)
             let mine = drawn[k..<(k + letters.count)]
             k += letters.count
-            #expect(mine.map(\.text).joined() == Inscription.survivingText(ofLine: line.number), "line \(line.number)")
+            #expect(mine.map(\.text).joined() == String(letters.map(\.engraved)), "line \(line.number)")
             for (a, b) in zip(zip(letters, mine), zip(letters, mine).dropFirst()) {
                 // Seen from the back the line runs right: towards smaller x.
                 let apart = a.1.center.x - b.1.center.x
@@ -61,7 +64,7 @@ import Testing
             }
         }
         #expect(k == drawn.count)
-        #expect(Inscription.placedLines.map(\.number) == Array(1...36))
+        #expect(Inscription.placedLines.map(\.number) == Array(0...36))
     }
 
     /// The index rows name only glyphs that predict a solar eclipse on the dial (the extant
@@ -94,7 +97,7 @@ import Testing
     /// seen from the back (x < 0) [IJ2019 p.470].
     @Test func everyLetterIsOnThePlateClearOfTheDials() {
         let plate = BackLayout.plate, margin = Inscription.margin - 1e-6
-        for letter in Inscription.lettering() {
+        for letter in Inscription.lettering(drawing: \.isNamed) {
             for p in points(letter) {
                 #expect(p.x >= plate.minX + margin && p.x < 0 && p.y >= plate.minY + margin && p.y <= plate.maxY - margin,
                         "\(letter.text) at \(p)")
@@ -115,7 +118,7 @@ import Testing
 
     /// No two letters touch: their outlines' boxes are apart.
     @Test func lettersDontTouch() {
-        let boxes = Inscription.lettering().map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
+        let boxes = Inscription.lettering(drawing: \.isNamed).map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
             let ps = points(letter)
             return (letter.text, ps.map(\.x).min()!...ps.map(\.x).max()!, ps.map(\.y).min()!...ps.map(\.y).max()!)
         }
@@ -146,21 +149,23 @@ import Testing
     }
 
     /// The lines stand where Iversen's drawing puts them [IJ2019 Fig. 1]: each block, at the
-    /// edition's 3.0 mm spacing, centered on the drawn lines (line 0's drawn height included in
-    /// the first, as the drawing restores it), so no line is more than 5 mm from its drawn
+    /// edition's 3.0 mm spacing, centered on the drawn lines (line 0's included in the first,
+    /// as the drawing leaves room for it), so no line is more than 5 mm from its drawn
     /// height; and each line starts where it is drawn, unless the dials hold it off (it starts
     /// at their margin) or a paragraph's first line moves for its standing out (towards the
     /// dial, or the line after it away).
     @Test func linesStandWhereTheDrawingPutsThem() {
         let g = BackLayout.axis("g").position, lines = Inscription.placedLines, edge = Inscription.DialEdge()
         let byNumber = Dictionary(uniqueKeysWithValues: lines.map { ($0.number, $0) })
-        let first = (0...18).map { $0 == 0 ? Inscription.drawnLineZero : Inscription.drawn[$0]!.y }
+        let first = (0...18).map { Inscription.drawn[$0]!.y }
         #expect(abs(byNumber[9]!.y - g.y - first.reduce(0, +) / 19) < 1e-9)
         let second = (19...36).map { byNumber[$0]!.y - g.y - Inscription.drawn[$0]!.y }
         #expect(abs(second.reduce(0, +)) < 1e-9)
         for (index, line) in lines.enumerated() {
             let drawn = Inscription.drawn[line.number]!
-            #expect(abs(line.y - g.y - drawn.y) <= 5.0, "line \(line.number): \(line.y - g.y) against \(drawn.y)")
+            // Line 0, wholly lost, stands a spacing above line 1 (`linesKeepTheMeasuredSpacing`),
+            // 5.8 mm above the drawing's room for it, whose spacing is tighter (owner, 2026-12-10).
+            #expect(line.number == 0 || abs(line.y - g.y - drawn.y) <= 5.0, "line \(line.number): \(line.y - g.y) against \(drawn.y)")
             let atDrawn = abs(line.start - g.x - drawn.start) < 1e-9
             let atDial = Inscription.nearestStart(of: line.number, y: line.y, edge: edge).map { abs(line.start - $0) < 1e-9 } ?? false
             // Pushed out just far enough to stand a whole letter, or half a letter, past the

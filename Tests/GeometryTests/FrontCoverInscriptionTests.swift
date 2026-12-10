@@ -50,15 +50,17 @@ import Testing
 
     /// Each surviving letter is drawn once, in its line's place: the letters of a line in order,
     /// their places' width apart, read from the front (running towards larger x) with their tops up.
-    @Test func eachLetterStandsInItsPlace() {
-        let drawn = Inscription.lettering()
+    /// With the restored letters too (step 27e), every place the edition reads or restores.
+    @Test(arguments: [false, true]) func eachLetterStandsInItsPlace(withRestored: Bool) {
+        let pick: (InscriptionLetter) -> Bool = withRestored ? \.isNamed : \.survives
+        let drawn = Inscription.lettering(drawing: pick)
         var k = 0
         for line in Inscription.placedLines {
-            let letters = Inscription.letters(line.number).filter(\.survives)
+            let letters = Inscription.letters(line.number).filter(pick)
             let mine = drawn[k..<(k + letters.count)]
             k += letters.count
             for (letter, lettering) in zip(letters, mine) {
-                #expect(lettering.text == String(letter.character) && lettering.barred == letter.barred)
+                #expect(lettering.text == String(letter.engraved) && lettering.barred == letter.barred)
                 #expect(abs(lettering.center.x - (line.start + (Double(letter.place) + 0.5) * line.pitch)) < 1e-9, "line \(line.number)")
                 #expect(lettering.center.y == line.y && lettering.upDegrees == 0 && !lettering.readFromBack)
             }
@@ -69,7 +71,7 @@ import Testing
 
     /// Every letter has an outline in the font, the year sign L included, so none is silently left out.
     @Test func everyLetterIsDrawn() {
-        for letter in Inscription.lettering() {
+        for letter in Inscription.lettering(drawing: \.isNamed) {
             #expect(!LetteringShape.outlines(of: letter).isEmpty, "\(letter.text) has no outline")
         }
     }
@@ -87,7 +89,7 @@ import Testing
     /// right edges and inside its top and bottom ones, where the moulding's opening shows it.
     @Test func everyLetterIsOnTheCover() {
         let half = Case.frontCoverSide / 2
-        for letter in Inscription.lettering() {
+        for letter in Inscription.lettering(drawing: \.isNamed) {
             for p in points(letter) {
                 #expect(p.x >= -half + Inscription.margin - 1e-9 && p.x <= half - Inscription.margin + 1e-9
                         && abs(p.y) < half, "\(letter.text) at \(p)")
@@ -97,7 +99,7 @@ import Testing
 
     /// No two letters touch: their outlines' boxes are apart.
     @Test func lettersDontTouch() {
-        let boxes = Inscription.lettering().map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
+        let boxes = Inscription.lettering(drawing: \.isNamed).map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
             let ps = points(letter)
             return (letter.text, ps.map(\.x).min()!...ps.map(\.x).max()!, ps.map(\.y).min()!...ps.map(\.y).max()!)
         }
@@ -131,13 +133,24 @@ import Testing
         }
     }
 
-    /// A line too long for the cover at 2.2 mm a letter is narrowed to end at the right margin, by
-    /// no more than the spacing varies on the plate (about 10% [IAM2016 §6.2]); only lines 15 and
-    /// 16 are, each by under 2%.
+    /// A line is narrowed only where at the average pitch its last place, read, a trace or restored,
+    /// would pass the right margin, and then just enough to end at it, by no more than the 10% the
+    /// spacing varies [IAM2016 §6.2]: these lines, by these shares (lines 7, 9, 13 and 29 for their
+    /// restored endings, step 27e, a stopgap until the inscriptions are re-set as a whole).
     @Test func longLinesAreNarrowedToFit() {
-        let narrowed = Inscription.placedLines.filter { $0.pitch < Inscription.letterPitch }
-        #expect(narrowed.map(\.number) == [15, 16])
-        #expect(narrowed.allSatisfy { $0.pitch > Inscription.letterPitch * 0.98 })
+        let right = Case.frontCoverSide / 2 - Inscription.margin
+        var narrowed: [Int: Double] = [:]
+        for line in Inscription.placedLines {
+            let end = line.start + Double(Inscription.letters(line.number).count) * line.pitch
+            if line.pitch < Inscription.letterPitch - 1e-12 {
+                #expect(abs(end - right) < 1e-9, "line \(line.number)")
+                #expect(line.pitch >= 0.9 * Inscription.letterPitch, "line \(line.number)")
+                narrowed[line.number] = (line.pitch / Inscription.letterPitch * 1000).rounded() / 1000
+            } else {
+                #expect(end <= right + 1e-9, "line \(line.number)")
+            }
+        }
+        #expect(narrowed == [7: 0.94, 9: 0.924, 13: 0.962, 15: 0.99, 16: 0.992, 29: 0.966], "\(narrowed.sorted { $0.key < $1.key })")
     }
 
     /// A numeral's bar reads as over its own letters, not under the line above's: each bar is
@@ -146,7 +159,7 @@ import Testing
     /// lines being only 0.6 mm apart [IAM2016 §6.2]. Measured on each bar as drawn, since a bar
     /// rises over a letter taller than the capitals (Aegean's Φ, owner, 2026-12-10, step 27c).
     @Test func barsSitOverTheirOwnLetters() throws {
-        let letters = Inscription.lettering()
+        let letters = Inscription.lettering(drawing: \.isNamed)  // the restored bars too (step 27e)
         func outline(_ letter: Lettering) -> [Double] {
             LetteringShape.outlines(of: letter).flatMap { [$0.outer] + $0.holes }.flatMap { $0 }.map(\.y)
         }

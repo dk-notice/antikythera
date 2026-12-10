@@ -124,6 +124,20 @@ public enum Case {
         [-1.0, 1.0].flatMap { x in [1.0, -1.0].map { Catch(x: x * (FrontLayout.plateWidth / 2 - catchInset), side: $0) } }
     }
 
+    /// Each catch's name (`Connections`): the lower left one, seen from the front, is the one that
+    /// survives [IAM2016 §3.2, §3.9], named apart so the evidence view can tell it from the three
+    /// taken the same (step 27e).
+    public static func catchName(_ c: Catch) -> String {
+        c.x < 0 && c.side < 0 ? "Dial Plate catch, lower left" : "Dial Plate catch"
+    }
+    /// Each Parapegma Plate bearing's name: the upper right one survives, at the right end of the
+    /// upper plate's bottom edge [IAM2016 §3.9]. The lower left one may survive as a rivet hole
+    /// and a "vestigial feature" IAM2016 calls "suitably positioned to be the remains of another
+    /// bearing"; not confirmed, so it is taken the same as the other two.
+    public static func catchBearingName(_ c: Catch) -> String {
+        c.x > 0 && c.side > 0 ? "Parapegma catch bearing, upper right" : "Parapegma catch bearing"
+    }
+
     /// The thumb button on the Dial Plate's front: a disc, `buttonFromEdge` in from the edge.
     public static let buttonRadius = 2.0, buttonHeight = 0.8, buttonFromEdge = 4.0  // chosen: not published (step 23a)
     /// The bolt on the back: a flat bar, from `boltFromEdge` in from the edge to `boltPast` past
@@ -175,6 +189,11 @@ public enum Case {
     /// the cover's sides, each bolt running up or down past the cover's edge into a slot in the
     /// wall. Only the bottom right one is evidenced [FJ2012 §1.4.1]; the others are taken the same,
     /// as on the Dial Plate.
+    /// Each Back Cover catch's name: the bottom right one seen from the back (x < 0 here, seen from
+    /// the front) is Fragment F's [FJ2012 §1.4.1], named apart (step 27e).
+    public static func backCoverCatchName(_ c: Catch) -> String {
+        c.x < 0 && c.side < 0 ? "Back Cover catch, bottom right" : "Back Cover catch"
+    }
     public static var backCoverCatches: [Catch] {
         [-1.0, 1.0].flatMap { x in [1.0, -1.0].map { Catch(x: x * ((backCover.maxX - backCover.minX) / 2 - catchInset), side: $0) } }
     }

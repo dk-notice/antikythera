@@ -8,14 +8,14 @@ import Renderer
 /// its class.
 @MainActor @Suite struct EvidenceViewTests {
     /// The parts drawn with everything shown: all plates, the Dragon Hand and the lunar ring with
-    /// its pointer, at the epoch and a later date.
+    /// its pointer, the inscriptions' restored letters, at the epoch and a later date.
     static func parts() throws -> [ScenePart] {
         let scene = try MechanismScene(renderer: try FrameRenderer())
         let everything = ReconstructionOptions(calendarRing: .lunar354, dragonHand: true)
         let later = CalendarDate(year: -100, month: 3, day: 1)!.moment
         return [Epoch.moment, later].flatMap { moment in
             [ReconstructionOptions.standard, everything].flatMap {
-                scene.parts(at: moment, plates: Set(Plate.allCases), options: $0)
+                scene.parts(at: moment, plates: Set(Plate.allCases), options: $0, restored: true)
             }
         }
     }
@@ -57,9 +57,19 @@ import Renderer
                 #expect(item.material == (part.evidence == .survives ? .wood : .blueSteel), "\(part.name)")
                 continue
             }
+            // Engraving keeps its own color where it survives, else its class's dark shade (step 27e).
+            if part.item.material == .engraving {
+                let expected: Material = switch part.evidence {
+                case .survives: .engraving
+                case .reconstructed: .darkBlueSteel
+                case .hypothetical: .darkPaleBronze
+                }
+                #expect(item.material == expected, "\(part.name)")
+                continue
+            }
             let metal: [Material] = [.bronze, .paleBronze, .darkBronze, .darkPaleBronze]
             guard metal.contains(part.item.material) else {
-                #expect(item.material == part.item.material)  // engraving, stones, spheres keep their own
+                #expect(item.material == part.item.material)  // stones, spheres keep their own
                 continue
             }
             let dark = part.item.material == .darkBronze || part.item.material == .darkPaleBronze
@@ -73,6 +83,24 @@ import Renderer
         #expect(tinted.contains { $0.material == .blueSteel })
         #expect(zip(parts, tinted).contains { $0.name == "Parapegma rail" && $1.material == .blueSteel })
         #expect(zip(parts, tinted).contains { $0.name == "case" && $1.material == .wood })
+        #expect(zip(parts, tinted).contains { $0.name == "Back Plate Inscription, restored" && $1.material == .darkBlueSteel })
+        #expect(zip(parts, tinted).contains { $0.name == "Back Plate Inscription" && $1.material == .engraving })
+    }
+
+    /// The inscriptions' restored letters are drawn only with the tint on, one part for each
+    /// inscription, reconstructed; the plain look and the hiding switch alone don't add them
+    /// (step 27e).
+    @Test func restoredLettersOnlyWithTheTint() throws {
+        let scene = try MechanismScene(renderer: try FrameRenderer())
+        let restored = ["Back Plate Inscription, restored", "Parapegma Inscription, restored",
+                        "Back Cover Inscription, restored", "Front Cover Inscription, restored"]
+        for evidence in [EvidenceView.off, EvidenceView(hidesHypothetical: true), EvidenceView(tint: true),
+                         EvidenceView(tint: true, hidesHypothetical: true)] {
+            let names = Set(scene.shownParts(at: Epoch.moment, plates: Set(Plate.allCases), evidence: evidence, exploded: .assembled).map(\.name))
+            #expect(names.isSuperset(of: restored) == evidence.tint, "\(evidence)")
+            #expect(names.isDisjoint(with: restored) == !evidence.tint, "\(evidence)")
+        }
+        for name in restored { #expect(Connections.evidence(of: name) == .reconstructed, "\(name)") }
     }
 
     /// `--render` draws with the evidence view asked for: tinted and evidence-only frames differ

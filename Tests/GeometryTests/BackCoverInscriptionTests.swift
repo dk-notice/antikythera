@@ -49,16 +49,18 @@ import Testing
     /// Each surviving letter is drawn once, in its line's place: the letters of a line in order,
     /// their spacing the measured pitch times their places apart, read from the front (running
     /// towards larger x) with their tops up.
-    @Test func eachLetterStandsInItsPlace() {
-        let drawn = Inscription.lettering()
+    /// With the restored letters too (step 27e), every place the edition reads or restores.
+    @Test(arguments: [false, true]) func eachLetterStandsInItsPlace(withRestored: Bool) {
+        let pick: (InscriptionLetter) -> Bool = withRestored ? \.isNamed : \.survives
+        let drawn = Inscription.lettering(drawing: pick)
         var k = 0
         for line in Inscription.placedLines {
-            let letters = Inscription.letters(of: line).filter(\.survives)
+            let letters = Inscription.letters(of: line).filter(pick)
             let mine = drawn[k..<(k + letters.count)]
             k += letters.count
             for (letter, lettering) in zip(letters, mine) {
                 // Θ is drawn in this engraver's oval form (step 27c).
-                let character = letter.character == "Θ" ? Lettering.ovalTheta : letter.character
+                let character = letter.engraved == "Θ" ? Lettering.ovalTheta : letter.engraved
                 #expect(lettering.text == String(character) && lettering.barred == letter.barred)
                 #expect(abs(lettering.center.x - (line.start + (Double(letter.place) + 0.5) * Inscription.letterPitch)) < 1e-9,
                         "\(line.part).\(line.number)")
@@ -72,7 +74,7 @@ import Testing
     /// Every letter has an outline in the font, the stigma Ϛ and the year sign L included, so
     /// none is silently left out.
     @Test func everyLetterIsDrawn() {
-        for letter in Inscription.lettering() {
+        for letter in Inscription.lettering(drawing: \.isNamed) {
             #expect(!LetteringShape.outlines(of: letter).isEmpty, "\(letter.text) has no outline")
         }
     }
@@ -96,7 +98,7 @@ import Testing
             return ((Double(ps.map(\.x).min()!) - clear)...(Double(ps.map(\.x).max()!) + clear),
                     (Double(ps.map(\.y).min()!) - clear)...(Double(ps.map(\.y).max()!) + clear))
         }
-        for letter in Inscription.lettering() {
+        for letter in Inscription.lettering(drawing: \.isNamed) {
             for p in points(letter) {
                 #expect(p.x >= cover.minX + Inscription.margin - 1e-9 && p.x <= cover.maxX - clear
                         && p.y >= cover.minY + clear && p.y <= cover.maxY - clear, "\(letter.text) at \(p)")
@@ -107,7 +109,7 @@ import Testing
 
     /// No two letters touch: their outlines' boxes are apart.
     @Test func lettersDontTouch() {
-        let boxes = Inscription.lettering().map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
+        let boxes = Inscription.lettering(drawing: \.isNamed).map { letter -> (String, ClosedRange<Double>, ClosedRange<Double>) in
             let ps = points(letter)
             return (letter.text, ps.map(\.x).min()!...ps.map(\.x).max()!, ps.map(\.y).min()!...ps.map(\.y).max()!)
         }

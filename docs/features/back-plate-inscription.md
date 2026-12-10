@@ -65,7 +65,8 @@ included), a small letter for a restored one, `·` for a lost letter not restore
 erased letter, `_` for a letter's width left blank (the edition's *v*), and a combining macron
 after a barred letter. Accents, word spaces, punctuation and line-end hyphens are left out; the
 plate has none. Each line's comment gives IJ2019's reading and line number, or IAM2016's for an
-index row. Line 0 is wholly lost and left empty; line 4 lost its first ten or so letters
+index row. Line 0 is wholly lost, typed as IJ2019 restores it, ἀπ' Ἀπηλιώτου περιίσταν-, all
+small letters; line 4 lost its first ten or so letters
 [IJ2019 p.478]. The index rows' special symbol is typed `2`, as the dial's own glyph for cell 213
 ([eclipse-glyphs.md](eclipse-glyphs.md)), and both are drawn as a hooked alpha
 ([lettering.md](lettering.md)).
@@ -136,7 +137,8 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
   - `linesKeepTheMeasuredSpacing`: lines 3.0 mm apart in a block, no line squeezed below 0.7, the
     paragraphs' first lines starting left of the next.
   - `linesStandWhereTheDrawingPutsThem`: each block centered on IJ2019 Fig. 1's lines, no line
-    more than 5 mm from its drawn height; each line starting where drawn, unless the dials hold
+    but line 0 more than 5 mm from its drawn height (line 0 stands 5.8 mm above, a spacing above
+    line 1, owner, 2026-12-10); each line starting where drawn, unless the dials hold
     it off or a paragraph's first line moves for standing out.
 - `LayoutDrawingTests/drawingShowsEveryAxisCellAndPointer`: a text in the drawing for every letter,
   and a barred Π.
@@ -167,8 +169,11 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
 
 ## Known limits
 
-- Restored letters aren't drawn, nor the lost lunar paragraphs on the plate's left side and upper
-  right corner. Showing the restorations is for step 27e's evidence view.
+- The restored letters show only in the evidence view's tint ([evidence-view.md](evidence-view.md)).
+  The lost lunar paragraphs on the plate's left side and upper right corner aren't drawn: no
+  edition restores them.
+- Line 0 stands 5.8 mm above the room IJ2019 Fig. 1 leaves for it, as the block keeps the
+  edition's 3.0 mm spacing; re-setting the inscriptions as a whole is step 27g (`docs/plan.md`).
 - Lines 20 and 22 are squeezed further than the ±15% spread measured [IAM2016 §4.4 vi] (to 75%
   and 77%), probably
   because the Saros scale's strip outside its last turn is taken as wide as the others
@@ -186,10 +191,13 @@ as the part "Back Plate Inscription" (`Connections`, evidence class of the back 
   in `docs/ideas.md`. (Step 25b.)
 - The ordinary lines IJ2019's, the newer readings from the CT and PTMs (owner, 2026-12-09), read
   from its edition and apparatus, pp. 476–483; where it corrects the engraver's wording, the
-  plate's letters are drawn. IJ2019's restoration of line 0 is not typed, as nothing of it
-  survives. (Step 27d.)
-- Only surviving letters drawn, each in its own place, gaps as wide as the restorations, so a
-  later evidence view can add the restored letters in place. (Step 25b.)
+  plate's letters are drawn. (Step 27d.)
+- Only surviving letters drawn in the plain look, each in its own place, gaps as wide as the
+  restorations; the evidence view's tint adds the restored letters in those gaps (step 27e).
+  (Step 25b.)
+- Line 0 typed with IJ2019's restoration, drawn only by the tint, placed a spacing above line 1 at
+  the block's 3.0 mm, not at the drawing's height, and starting at line 1's drawn start, from
+  which it stands out (owner, 2026-12-10; step 27e).
 - Lines placed from Iversen's drawing [IJ2019 Fig. 1]: each line's start as drawn, held off the
   dials where this model's scale is larger; each block at the edition's 3.0 mm spacing, centered
   on the drawn lines, not at the drawing's own tighter spacing (owner, 2026-12-09). Replaces

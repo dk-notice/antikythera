@@ -116,18 +116,19 @@ public enum FrontCoverInscription {
         public let pitch: Double
     }
 
-    /// The places along a line, and the first and last that survive.
+    /// The places along a line, and the first that survives.
     public static func letters(_ number: Int) -> [InscriptionLetter] { InscriptionLetter.places(in: lines[number - 1]) }
     static func firstSurviving(_ number: Int) -> Int { letters(number).firstIndex { !$0.character.isLowercase }! }
-    static func lastSurviving(_ number: Int) -> Int { letters(number).lastIndex { !$0.character.isLowercase }! }
 
     /// Every line placed. The 49 lines' bands, each a spacing tall, are centered on the cover,
     /// the edition's line `n` the plate's line `n + 6`. Line 33's start (its restored ἀποκα)
     /// stands at the margin, and each line's first surviving letter or trace that line's measured
-    /// offset from line 33's. A line whose last surviving letter or trace (a mark on the bronze,
-    /// though not drawn) would pass the right margin at the average pitch has its places narrowed
-    /// to fit, as the spacing varies "by as much as roughly 10%" [IAM2016 §6.2]: lines 15 and 16,
-    /// by under 2%.
+    /// offset from line 33's. A line whose last place, read, a trace or restored, would pass the
+    /// right margin at the average pitch has its places narrowed to fit, as the spacing varies
+    /// "by as much as roughly 10%" [IAM2016 §6.2]: lines 15 and 16 by under 2% for their traces;
+    /// lines 7, 9, 13 and 29 by 3 to 8% for their restored endings (step 27e, a stopgap until the
+    /// inscriptions are re-set as a whole, `docs/plan.md`). Only each line's first letter is
+    /// measured, so no measured letter moves.
     public static var placedLines: [PlacedLine] {
         let half = Case.frontCoverSide / 2
         let firstOfLineThirtyThree = -half + margin + Double(firstSurviving(marginLine)) * letterPitch
@@ -137,18 +138,20 @@ public enum FrontCoverInscription {
             let plateLine = Double(number + linesLostBefore)
             let y = (Double(linesOnThePlate + 1) / 2 - plateLine) * lineSpacing
             let first = firstOfLineThirtyThree + firstLetterOffsets[k] - firstLetterOffsets[marginLine - 1]
-            let surviving = Double(lastSurviving(number) - firstSurviving(number) + 1)
-            let pitch = min(letterPitch, (right - first) / surviving)
+            let places = Double(letters(number).count - firstSurviving(number))
+            let pitch = min(letterPitch, (right - first) / places)
             return PlacedLine(number: number, y: y, start: first - Double(firstSurviving(number)) * pitch, pitch: pitch)
         }
     }
 
-    /// Every surviving letter as a line of one letter, read from the front with its top up, each
+    /// Each letter as a line of one letter, read from the front with its top up, each
     /// in its own place along its line, as measured, whatever the font's own spacing.
-    public static func lettering() -> [Lettering] {
+    /// `drawing` picks the letters: the surviving ones, or the restored ones for the evidence
+    /// view (`InscriptionLetter.isRestored`, step 27e).
+    public static func lettering(drawing isDrawn: (InscriptionLetter) -> Bool = \.survives) -> [Lettering] {
         placedLines.flatMap { line in
-            letters(line.number).filter(\.survives).map { letter in
-                Lettering(text: String(letter.character), barred: letter.barred,
+            letters(line.number).filter(isDrawn).map { letter in
+                Lettering(text: String(letter.engraved), barred: letter.barred,
                           center: PlanePoint(x: line.start + (Double(letter.place) + 0.5) * line.pitch, y: line.y),
                           upDegrees: 0, height: letterHeight, maxWidth: line.pitch - letterGap, readFromBack: false,
                           barHeight: barHeight)

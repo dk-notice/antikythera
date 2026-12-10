@@ -35,16 +35,6 @@ bugs: they are under "Known limits" on the feature's page in
   passes another skips every part in `anchors`, so none of this fails. To decide: how the case
   should come apart (say, the Main Plate and battens out of the front, or the ledge with the back
   plate, or the bolts drawn back when apart), then extend that test to the anchored parts.
-- **The evidence view shows inferred catches and the whole case as surviving** (2026-12-09,
-  step 24's fresh-eyes review; read in the code): `Evidence.part` classes `dialPlateCatch`,
-  `backCoverCatch` and `caseWood` as surviving, and all four Dial Plate catches share one name,
-  as do the Back Cover's four. One Dial Plate catch survives (lower left) and one Back Cover
-  catch, which may belong to another plate [IAM2016 §3.2, §5.2]; of the box, wood from a side
-  and the bottom [FJ2012 §1.4.1]. The page's own rule is that a part whose survival no source
-  confirms is reconstructed. Fix: name the evidenced catch apart ("Dial Plate catch, lower
-  left") with the other three reconstructed, the same for the Back Cover, through `Connections`,
-  `ExplodedView.anchors` and the tests; the box is one mesh, so it stays tinted whole (a known
-  limit of the evidence view) unless it is split.
 - **Nothing checks the turning parts against the case's walls** (2026-12-09, step 24's
   fresh-eyes review; a test gap, no fault seen): `CaseTests/nothingThatTurnsTouchesTheWood` takes
   the back gears only. Since step 23b the walls run on behind the back plate, where the back

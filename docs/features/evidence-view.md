@@ -9,17 +9,25 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
     plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts, Spoke D's block,
     b1's central disk and spoke rivets and Spoke C's raised flat, the Main Plate with b1's brackets
     and spacers and d2's spacer, the crank's axle, the wooden case and the Main Plate's battens,
-    the Parapegma Plates and their rivets, the Dial Plate's catches and their bearings, the Front
-    Cover's plate, the Back Cover and its catches, the Metonic pointer, and the Exeligmos pointer,
+    the Parapegma Plates and their rivets, the Dial Plate's lower left catch and the upper right
+    bearing, the Front Cover's plate, the Back Cover and its bottom right catch, the Metonic pointer, and the Exeligmos pointer,
     whose hub survives);
   - **blue steel**: it is lost, but the evidence requires it (m3, n1 and n3, the Strap and the
     Circular Plate, the arbors behind b1, the Saros and Games pointers and the spiral pointers'
     hubs, the calendar ring's peg, the Date tube, the Date and Moon pointers, the rails behind the Parapegma
-    Plates and the Front Cover's moulding);
+    Plates, the Front Cover's moulding, the other catches and bearings, and the inscriptions'
+    restored letters);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's
     gearing and rings with their arbors and tubes, the Dragon Hand, the Callippic gearing, the
     lunar-day pointer, the crank's knob, the fixings added in step 8e, the rings' markings and
     the Earth's dome).
+
+  The engraving takes its part's class too: surviving markings keep their dark engraving color,
+  the hypothetical ones (the planet rings' marks, the true Sun's eclipse limits) turn gray. And the
+  tint adds the letters the editors restore in the four long inscriptions (the Back Plate
+  Inscription, its wholly lost line 0 included, the Back Cover's, the Front Cover's and the
+  Parapegma), in dark blue, each in the place the lost letter had, beside the surviving ones.
+  Without the tint they aren't drawn.
 - **Hide hypothetical parts** (the evidence-only preset) leaves every pale part out. The front is
   left with the Date and Moon pointers on the Date ring. This is how the Thessaloniki team's
   models show the machine: only what is proven [AUTH2019].
@@ -64,8 +72,16 @@ own:
   surviving if any piece of it survives. A part whose survival no source here confirms is
   reconstructed, never surviving.
 
-The tint leaves the engraving, the stones and the golden and phase spheres in their own colors.
-The markings join the evidence view in step 27e (`docs/plan.md`).
+The tint gives a reconstructed or hypothetical engraving its class's dark shade (dark blue steel,
+dark pale bronze) and leaves a surviving one, the stones and the golden and phase spheres in their
+own colors.
+
+The restored letters: each inscription types a restored letter as a small letter
+(`InscriptionLetter.isRestored`), and its `lettering(drawing:)` lays out either its surviving
+letters or its restored ones, in capitals, in the same places. The scene builds one mesh of
+restored letters per inscription ("Back Plate Inscription, restored" and so on, classed
+reconstructed in `Connections`) and adds it only when the tint is on
+(`MechanismScene.parts(restored:)`). The plate labels are fitted clear of them either way.
 
 ## Files
 
@@ -90,9 +106,18 @@ The markings join the evidence view in step 27e (`docs/plan.md`).
   survives, and the pale reconstructed parts number six per scene (m3, n1, n3, the Strap, the Circular Plate and the Date tube; the test counts them,
   it doesn't name them); hiding drops exactly the
   hypothetical parts and nothing else; the tint gives each metal part its class's color, keeps
-  the case's wood where it survives and turns the reconstructed Parapegma rails blue, and leaves
-  other materials alone; `--render` with either switch draws a different frame, and with
-  both off the same frame.
+  the case's wood where it survives and turns the reconstructed Parapegma rails blue, gives each
+  engraving its class's shade (a surviving one unchanged, the restored letters dark blue), and
+  leaves other materials alone; `restoredLettersOnlyWithTheTint`: the four restored-letter parts
+  are drawn exactly when the tint is on, with or without hiding, and are reconstructed; `--render`
+  with either switch draws a different frame, and with both off the same frame.
+- Each inscription's `eachLetterStandsInItsPlace` runs with and without the restored letters,
+  and its placement and clearance tests (on the plate or cover, clear of the dials, rivets and
+  catches, letters not touching, bars over their own letters) cover the restored ones too; so do
+  `LetteringFontTests`, `CutawayTests/everyDrawnMeshIsClosed`, the exploded view's layer test and
+  `ConnectionAuditTests` (step 27e).
+- `EvidenceTests`, `ConnectionAuditTests`: the surviving catches named apart, bronze; the other
+  catches and bearings reconstructed.
 - `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands`: the `evidence` and
   `hypothetical` commands over the socket, and the refused forms.
 - `LaunchOptionsTests/evidenceViewIsOffUnlessAskedFor`, and `refusesWhatItCantDo` for
@@ -115,8 +140,13 @@ The markings join the evidence view in step 27e (`docs/plan.md`).
   Dial Plate, the Parapegma Plates, the calendar ring, the pillars, the case and its battens, the
   catches, the covers, the Metonic and Exeligmos pointers. Showing exactly which pieces survive is the "fragments in place" idea
   ([ideas.md](../ideas.md)).
-- The engraved markings are not tinted, and the scales, names and glyphs on surviving plates are
-  not split into surviving and reconstructed parts (step 27e). The Callippic Scale is hidden with
+- The dials' scales, names and glyphs on surviving plates are not split into surviving and
+  reconstructed parts: that is step 27f (`docs/plan.md`). Only the four long inscriptions show
+  their restorations.
+- Restored text that doesn't fit: the Back Plate's line 0 stands 5.8 mm above IJ2019's drawn
+  place for it, and four Front Cover lines are narrowed to fit their restored endings
+  ([front-cover-inscription.md](front-cover-inscription.md)); step 27g re-sets the inscriptions
+  as a whole. The Callippic Scale is hidden with
   the hypothetical parts.
 - In the plain look, m3, n1, n3, the Strap, the Circular Plate and the Date tube are pale, though
   they are reconstructed, not hypothetical. The plain legend says "hypothetical or inferred".
@@ -137,3 +167,10 @@ The markings join the evidence view in step 27e (`docs/plan.md`).
   indicated", stay hypothetical, as the app has drawn them since step 7.
 - **The plain look is unchanged** (step 11): every part keeps its Part 1 material, and only the
   tint uses the classes, so no stored reference image changed.
+- **Restored letters only with the tint** (owner, 2026-12-10): the plain look shows what survives,
+  as before; the tint adds the editions' restorations in blue, the class "reconstructed". A lost
+  letter nobody restores stays blank. (Step 27e.)
+- **The catches by corner** (step 27e): the surviving Dial Plate catch is the lower left one, as
+  IAM2016 §3.9 says; the bearing at its lower left, a rivet hole and a "vestigial feature" the
+  edition calls "suitably positioned", is not counted as surviving. The Back Cover's bottom right
+  catch stays surviving though IAM2016 §5.2 doubts the piece is the cover's.

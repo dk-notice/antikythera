@@ -70,6 +70,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 27b | The front inscriptions placed from the papers' figures: the Parapegma's columns across the plates from IAM2016's drawings of the front face, Figs. 3.1 and 3.10, with Fragment C laid in place for col. ii's start (4.4 mm right of the middle) and col. i's end, and over-long lines narrowed to as tight as 2.69 mm ([parapegma.md](features/parapegma.md)); the zodiac's index letters left as chosen, Fig. 3.2 too coarse; the Front Cover's offsets checked against F2021 Fig. 1b, agreeing on Fragment G, IAM2016's join of Fragment 29 kept (owner, 2026-12-09) ([front-cover-inscription.md](features/front-cover-inscription.md)) |
 | 27c | The engraved letters' look: every engraved Greek letter in George Douros's Aegean font, bundled with Geometry and made from the file, not looked up by name; the hooked alpha (the papers' "2", line 29 and Saros cell 213), the 6 as an Ε without its middle stroke, Θ with a central dot and the Back Cover's narrow oval Θ drawn from IAM2016's descriptions (owner, 2026-12-10); a bar rises to clear Aegean's taller Φ, the Front Cover's bars lowered to 0.585 ([lettering.md](features/lettering.md)) |
 | 27d | IJ2019's readings: the Back Plate Inscription's ordinary lines as Iversen & Jones 2019 read them (edition and apparatus, pp. 476–483), the plate's own letters where it corrects the engraver; the five index rows kept IAM2016's, line 3's start moved one place for IJ2019's shorter restoration ([back-plate-inscription.md](features/back-plate-inscription.md)) |
+| 27e | The evidence view for the inscriptions: with the tint on, the four long inscriptions' restored letters in their places in blue, the Back Plate Inscription's line 0 with IJ2019's restoration; engraving tinted by class; the surviving catches named apart and the rest reconstructed; four Front Cover lines narrowed to fit their restored endings, a stopgap until 27g ([evidence-view.md](features/evidence-view.md)) |
 
 ## Batch-end checks
 
@@ -841,7 +842,7 @@ Batch re-read with the owner (2026-12-09): the Games names, the Exeligmos number
 Plate Inscription join step 25, which is split in two; step 26 is expected to split when it is
 proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 27; step 27 split
 into 27a (back inscriptions placed from the figures), 27b (front) and 27c (lettering and
-evidence) (owner, 2026-12-09), and 27c into 27c–f (owner, 2026-12-10).
+evidence) (owner, 2026-12-09), 27c into 27c–f, and 27e into 27e–h (owner, 2026-12-10).
 
 - **25 — Back inscriptions,** in two sub-steps (owner, 2026-12-09):
   - **25a — The dials' inscriptions:** done (2026-12-09) ([back-dials-3d.md](features/back-dials-3d.md)).
@@ -904,11 +905,29 @@ evidence) (owner, 2026-12-09), and 27c into 27c–f (owner, 2026-12-10).
     picture on pp. 476–477 (the apparatus on pp. 477–483); line 4 is an index row too, unchanged
     as both read only its Ω; IJ2019 corrects the engraver in lines 10 and 15, where the plate's
     letters are drawn; line 0's restoration is left for step 27e (owner, 2026-12-10).
-  - **27e — The evidence view for the lettering:** extended to the inscriptions and markings,
-    with the restored letters in their places, and the catches' classes fixed (`docs/bugs.md`).
-    The Back Plate Inscription's lost line 0 can then take IJ2019's restoration, ἀπ' Ἀπηλιώτου
-    περιίσταν- (step 27d).
-  - **27f — Greek capitals or English, as a setting.** To settle in its proposal: English names
+  - Split again into 27e–h (owner, 2026-12-10): the long inscriptions' restorations first, as
+    their data is in hand; the dials' markings need research into which survive.
+  - **27e — The evidence view for the inscriptions:** done (2026-12-10)
+    ([evidence-view.md](features/evidence-view.md)). The four long inscriptions' restored
+    letters drawn in their places with the tint on only (owner, 2026-12-10: the plain look
+    unchanged), the Back Plate Inscription's lost line 0 with IJ2019's restoration, ἀπ' Ἀπηλιώτου
+    περιίσταν- (step 27d), at the block's 3.0 mm spacing (owner, 2026-12-10), the hypothetical
+    markings tinted, and the catches' classes fixed (`docs/bugs.md`). The Front Cover's lines
+    whose restored endings would pass the cover's margin are narrowed to fit, a stopgap until
+    27g (owner, 2026-12-10).
+  - **27f — The evidence view for the dials' markings:** each marking classed by what survives,
+    from the sources in `docs/ideas.md` ("The evidence view for inscriptions and markings"): the
+    Metonic month names [J2020 Table 3], the eclipse glyphs and index letters [F2014], Fragment
+    C's zodiac and calendar marks [CE2019; ECT2010], the calendar holes [V2025-ZOD].
+  - **27g — Every inscription re-set as a whole** (owner, 2026-12-10): each inscription laid out
+    from its surviving and restored letters together, so every line fits its plate with even
+    spacing. Found in step 27e: at 2.2 mm a letter, the restored endings of Front Cover lines 7,
+    9, 13 and 29 run 3 to 8 mm past the 2021 model's 128.8 mm cover, narrowed in 27e to 92–97%
+    of the pitch; the Back Plate's line 0 stands 5.8 mm above IJ2019 Fig. 1's room for it. To
+    settle in its proposal: how far surviving letters may move from the places measured on the
+    papers' figures (steps 27a, 27b, 26b), and whether, where a text doesn't fit, a plate's size
+    is what should change. Before 27h, so the letters' places change once.
+  - **27h — Greek capitals or English, as a setting.** To settle in its proposal: English names
     for the dials' words; for the long inscriptions a letter-for-letter Latin transliteration
     is suggested, since the editions' translations are copyrighted.
 - **28 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded

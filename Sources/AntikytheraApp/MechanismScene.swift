@@ -43,6 +43,9 @@ final class MechanismScene {
     /// Each plate's parts, what they're made of and their names (`Connections`): the back plate
     /// carries its engraved scales, the Main Plate its spacers.
     private let plates: [Plate: [(part: Part, material: Material, name: String)]]
+    /// The letters the editors restored in each plate's inscriptions, drawn only with the evidence
+    /// view's tint on (step 27e), where they stand in the places the lost letters had.
+    private let restoredText: [Plate: [(part: Part, name: String)]]
     /// b1's brackets on the Main Plate: one mesh, and each bracket's turn from 12 o'clock (step 22).
     private let brackets: [(mesh: MeshHandle, angle: Double)]
     /// The back dials' pointers, each with its dial's name, and where its middle sits front to
@@ -146,9 +149,10 @@ final class MechanismScene {
         }
         // The Parapegma Inscription on the Parapegma Plates' fronts (step 26a), standing proud of
         // them as the zodiac's engraving does of the Dial Plate.
-        let parapegmaInscription = (Part(mesh: try renderer.upload(LetteringShape.mesh(ParapegmaInscription.lettering(),
-                                                                                         depth: BackDialPointers.engravingDepth)),
-                                         offset: SIMD3(0, 0, Float(FrontDial.engravingMiddle))),
+        func lettering(_ letters: [Lettering], z: Double) throws -> Part {
+            Part(mesh: try renderer.upload(LetteringShape.mesh(letters, depth: BackDialPointers.engravingDepth)), offset: SIMD3(0, 0, Float(z)))
+        }
+        let parapegmaInscription = (try lettering(ParapegmaInscription.lettering(), z: FrontDial.engravingMiddle),
                                     Material.engraving, "Parapegma Inscription")
         frontDial = try FrontDial(renderer: renderer)
         frontGears = try FrontGearTrains(renderer: renderer)
@@ -163,21 +167,26 @@ final class MechanismScene {
                                                                                   depth: BackDialPointers.engravingDepth)),
                                     offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
         // The Back Plate Inscription beside the Saros dial (step 25b).
-        let plateInscription = Part(mesh: try renderer.upload(LetteringShape.mesh(BackPlateInscription.lettering(),
-                                                                                  depth: BackDialPointers.engravingDepth)),
-                                    offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle)))
+        let plateInscription = try lettering(BackPlateInscription.lettering(), z: BackDialPointers.engravingMiddle)
         // The Back Cover Inscription on the cover's inside face, read from the front (step 25c),
         // standing off the face towards the back plate as the back plate's letters stand off its
         // back face.
-        let coverInscription = Part(mesh: try renderer.upload(LetteringShape.mesh(BackCoverInscription.lettering(),
-                                                                                  depth: BackDialPointers.engravingDepth)),
-                                    offset: SIMD3(0, 0, Float(Case.backCoverSpan.upperBound + BackLayout.backPlateBack - BackDialPointers.engravingMiddle)))
+        let backCoverZ = Case.backCoverSpan.upperBound + BackLayout.backPlateBack - BackDialPointers.engravingMiddle
+        let coverInscription = try lettering(BackCoverInscription.lettering(), z: backCoverZ)
         // The Front Cover Inscription on the cover's outside face, read from the front (step 26b),
         // set 0.01 mm into the face and standing 0.05 mm proud of it, as the Back Cover's letters
         // stand off its inside face.
-        let frontCoverInscription = Part(mesh: try renderer.upload(LetteringShape.mesh(FrontCoverInscription.lettering(),
-                                                                                       depth: BackDialPointers.engravingDepth)),
-                                         offset: SIMD3(0, 0, Float(Case.frontCoverSpan.upperBound + BackDialPointers.engravingDepth / 2 - 0.01)))
+        let frontCoverZ = Case.frontCoverSpan.upperBound + BackDialPointers.engravingDepth / 2 - 0.01
+        let frontCoverInscription = try lettering(FrontCoverInscription.lettering(), z: frontCoverZ)
+        // The same inscriptions' restored letters, at the same depths.
+        restoredText = [
+            .back: [(try lettering(BackPlateInscription.lettering(drawing: \.isRestored), z: BackDialPointers.engravingMiddle),
+                     "Back Plate Inscription, restored")],
+            .front: [(try lettering(ParapegmaInscription.lettering(drawing: \.isRestored), z: FrontDial.engravingMiddle),
+                      "Parapegma Inscription, restored")],
+            .backCover: [(try lettering(BackCoverInscription.lettering(drawing: \.isRestored), z: backCoverZ), "Back Cover Inscription, restored")],
+            .frontCover: [(try lettering(FrontCoverInscription.lettering(drawing: \.isRestored), z: frontCoverZ), "Front Cover Inscription, restored")],
+        ]
         labels = GearLabels(renderer: renderer, faces: gearFaces + frontGears.gearFaces + frontDial.gearFaces + crank.gearFaces)
         // The frame (`Frame`, step 22): the Main Plate, b1's brackets (each built at 12 o'clock
         // and turned to its place) and spacers, and the spacer under d2, all with the Main Plate.
@@ -205,8 +214,8 @@ final class MechanismScene {
              Material.bronze, "Parapegma rivet")
         }
         let catches = try Case.catches.flatMap { c in
-            [(try placed(CaseShape.dialPlateCatch(c)), Material.bronze, "Dial Plate catch"),
-             (try placed(CaseShape.catchBearing(c)), Material.bronze, "Parapegma catch bearing")]
+            [(try placed(CaseShape.dialPlateCatch(c)), Material.bronze, Case.catchName(c)),
+             (try placed(CaseShape.catchBearing(c)), Material.bronze, Case.catchBearingName(c))]
         }
         plates = [.main: [(mainPlate, .darkBronze, "Main Plate"), (dSpacer, .bronze, "d2 spacer")] + spacers,
                   .woodenCase: [(try placed(CaseShape.box()), .wood, "case"),
@@ -225,10 +234,11 @@ final class MechanismScene {
                                 (frontCoverInscription, .engraving, "Front Cover Inscription")],
                   .backCover: [(try placed(CaseShape.backCover()), .bronze, "Back Cover"),
                                (coverInscription, .engraving, "Back Cover Inscription")]
-                      + (try Case.backCoverCatches.map { (try placed(CaseShape.backCoverCatch($0)), .bronze, "Back Cover catch") })]
-        // Fitted clear of every part drawn, whatever the window shows (`PartLabels`).
+                      + (try Case.backCoverCatches.map { (try placed(CaseShape.backCoverCatch($0)), .bronze, Case.backCoverCatchName($0)) })]
+        // Fitted clear of every part drawn, whatever the window shows (`PartLabels`), the restored
+        // letters the tint adds included, so a label never covers them (step 27e).
         partLabels = PartLabels(renderer: renderer) { [unowned self] moment, options, plates in
-            self.parts(at: moment, plates: plates, options: options)
+            self.parts(at: moment, plates: plates, options: options, restored: true)
         }
     }
 
@@ -248,7 +258,7 @@ final class MechanismScene {
     func shownParts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
                     options: ReconstructionOptions = .standard, evidence: EvidenceView = .off,
                     train: Trains.Output? = nil, exploded: ExplodedView, labels: Bool = false) -> [ScenePart] {
-        var parts = parts(at: moment, plates: shown, options: options, train: train).filter(evidence.shows)
+        var parts = parts(at: moment, plates: shown, options: options, train: train, restored: evidence.tint).filter(evidence.shows)
         if labels { parts = labelled(parts) }
         return exploded.parts(parts, bounds: renderer.bounds)
     }
@@ -268,8 +278,8 @@ final class MechanismScene {
     /// on (`Trains.drawn`, step 17): the rest left out rather than dimmed, as the renderer draws
     /// nothing see-through.
     func parts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
-               options: ReconstructionOptions = .standard, train: Trains.Output?) -> [ScenePart] {
-        let all = parts(at: moment, plates: shown, options: options)
+               options: ReconstructionOptions = .standard, train: Trains.Output?, restored: Bool = false) -> [ScenePart] {
+        let all = parts(at: moment, plates: shown, options: options, restored: restored)
         guard let train else { return all }
         // Which parts a train has doesn't change with the date: worked out once per train and
         // options, not every frame.
@@ -283,9 +293,10 @@ final class MechanismScene {
     /// The last train's parts, kept while the train and options stay the same.
     private var trainParts: (train: Trains.Output, options: ReconstructionOptions, names: Set<String>)?
 
-    /// Every part drawn at `moment`, with its class.
+    /// Every part drawn at `moment`, with its class; with `restored`, the inscriptions' restored
+    /// letters too (the evidence view's tint, step 27e).
     func parts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
-               options: ReconstructionOptions = .standard) -> [ScenePart] {
+               options: ReconstructionOptions = .standard, restored: Bool = false) -> [ScenePart] {
         var items = gears.map { gear in
             ScenePart(DrawItem(mesh: gear.part.mesh,
                                transform: Self.placed(gear.part.offset, turnedBy: BackGearAngles.angle(of: gear.label, at: moment)),
@@ -334,6 +345,10 @@ final class MechanismScene {
             items += plates[plate, default: []].map {
                 ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: $0.material),
                           $0.name)
+            }
+            guard restored else { continue }
+            items += restoredText[plate, default: []].map {
+                ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: .engraving), $0.name)
             }
         }
         return items
