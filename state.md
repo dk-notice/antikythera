@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (step 27e done: the evidence view for the inscriptions)
+Updated: 2026-12-10 (step 27e done; the plan reworked with the owner: Batch 5 split, the web version, Explained moved up, Real light without ray tracing)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
