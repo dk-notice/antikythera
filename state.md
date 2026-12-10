@@ -384,16 +384,6 @@ Changes to how we work that aren't specific to this project, to copy back into
   steps to their one-line table row. Without them, both files only grow (here state.md went from
   229 to 403 lines in three batches, plan.md to 1,128).
 
-- `/next-step` step 5: run the test on `main` as a command of its own, never piped (`| tail`) or
-  chained into `git push` with `&&`: a pipe takes the last command's exit code, so a failed run
-  still pushes (happened in step 7a; the failure was a one-off GPU error and the rerun passed).
-- `docs/howto.md`, "Batch-end checks": at the end of a part or release, audit its "done when"
-  list condition by condition (a test or a run for each) before tagging; added here as a
-  project-specific check in step 9b, but nothing in it is specific to this project.
-- `docs/howto.md`, "Checking a cleanup": record the old commit's outputs twice and compare the two
-  before using them as a baseline; something can change from run to run on unchanged code (here,
-  mesh handles from a dictionary's order), and it is cheaper to find that before the cleanup.
-
 ## Where things are
 
 | Doc | Holds |
