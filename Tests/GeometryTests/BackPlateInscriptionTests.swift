@@ -195,7 +195,7 @@ import Testing
         let g = BackLayout.axis("g").position, lines = Inscription.placedLines, edge = Inscription.DialEdge()
         let byNumber = Dictionary(uniqueKeysWithValues: lines.map { ($0.number, $0) })
         for block in Inscription.blocks {
-            let off = block.filter { $0 != 0 }.map { byNumber[$0]!.y - g.y - Inscription.drawn[$0]!.y }
+            let off = block.filter { !Inscription.notDrawn.contains($0) }.map { byNumber[$0]!.y - g.y - Inscription.drawn[$0]!.y }
             #expect(abs(off.reduce(0, +)) < 1e-9, "lines \(block)")
         }
         for (index, line) in lines.enumerated() {

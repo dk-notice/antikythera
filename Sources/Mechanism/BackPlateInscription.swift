@@ -107,6 +107,10 @@ public enum BackPlateInscription {
         35: (-73.2, -54.3),
         36: (-75.9, -56.7), // by Τ, place 1
     ]
+    /// The lines with no letters on the drawing, only room left for them: not fitted
+    /// (`lineSpacing(of:)`), only checked against (step 27g).
+    static let notDrawn: Set<Int> = [0]
+
     /// The letters' size and spacing as measured: 1.6 mm tall on Fragment A (2.0 on F, measured on
     /// CT), a letter every 2.1 mm along the line [IAM2016 §4.4 vi]. The lines' spacing is each
     /// block's own, fitted to the drawing (`lineSpacing(of:)`).
@@ -158,7 +162,7 @@ public enum BackPlateInscription {
     /// §4.4 vi]; kept for both blocks, it set the upper block 9 mm taller than drawn and line 0
     /// 5.8 mm above its room (owner, 2026-12-10, step 27g; replaces 2026-12-09's 3.0 mm).
     public static func lineSpacing(of block: ClosedRange<Int>) -> (spacing: Double, middleNumber: Double, middleY: Double) {
-        let fitted = block.filter { $0 != 0 }
+        let fitted = block.filter { !notDrawn.contains($0) }
         let n = Double(fitted.count)
         let meanNumber = fitted.map(Double.init).reduce(0, +) / n
         let meanY = fitted.map { drawn[$0]!.y }.reduce(0, +) / n
@@ -168,8 +172,8 @@ public enum BackPlateInscription {
     }
 
     /// Every line placed. Each block is set at its own even spacing, fitted to where the drawing
-    /// puts its lines (`lineSpacing(of:)`), so no line stands more than 1.3 mm from its drawn
-    /// height and line 0 lands in the room left for it. Each line starts where the drawing starts it, but never nearer the
+    /// puts its lines (`lineSpacing(of:)`), so each line stands within about 1.3 mm of its drawn
+    /// height, line 0 of the room left for it (`linesStandWhereTheDrawingPutsThem` allows 1.5). Each line starts where the drawing starts it, but never nearer the
     /// dials than `margin` (`DialEdge`): this model's Saros scale is a little larger than the
     /// drawn one. A paragraph's first line still stands out one letter past the next, or half a
     /// letter where the dial leaves no room. Worked out once.
