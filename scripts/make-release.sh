@@ -21,8 +21,10 @@
 # - a "Developer ID Application" certificate in the login keychain (Xcode → Settings → Accounts);
 # - the notary's login saved in the keychain under the profile "lepine-notary" (the same Apple
 #   team as Lepine's, so the same login), or the name in $NOTARY_PROFILE:
-#       xcrun notarytool store-credentials <profile> --key AuthKey_<id>.p8 --key-id <id> --issuer <issuer>
-#   Run without flags, it asks instead (an Apple ID with an app-specific password also works).
+#       xcrun notarytool store-credentials lepine-notary
+#   It asks for each value in turn: press Return at the key-file question to use an Apple ID and
+#   an app-specific password (account.apple.com) and the Team ID instead. Give this exact line,
+#   not one with <placeholders>: the shell reads < and > as redirection.
 #   No key or password is ever written in this script or the repository.
 # $IDENTITY (a certificate's hash, from `security find-identity -v -p codesigning`) picks the
 # signing certificate when the keychain holds more than one Developer ID.

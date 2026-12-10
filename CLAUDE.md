@@ -212,3 +212,10 @@ the same commit, with the owner's OK.
   the model is too accurate (a modern ephemeris slipped in). Reference data (JPL Horizons, NASA's
   eclipse canon) is fetched once by a script and committed as small files; tolerances name their
   source.
+
+## Sessions in this project
+
+- The owner often runs several sessions at once. At the start, after the GitHub check, list
+  this project's other running sessions (the app's session list, if the session has one). If
+  one is working in the main checkout (a step branch, a merge), tell the owner before starting
+  anything there (workflow retro, owner, 2026-12-10: three sessions shared it that day).
