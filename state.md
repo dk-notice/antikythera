@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-09 (step 26c done: the display rings' markings)
+Updated: 2026-12-09 (step 27a done: the back inscriptions placed from the figures)
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -36,10 +36,13 @@ Keeping it short without losing anything:
   `scripts/relight-ptm.swift`. Step 26c done: the Age of the Moon scale, the planet rings'
   synodic marks with F2021 Fig. 8's index letters (on the rings only, owner, 2026-12-09) and the
   Earth's dome ([ring-markings.md](docs/features/ring-markings.md)).
-- Next: step 27a, the inscriptions' line places measured on the fragments (NYU's archive,
-  IAM2016's CT composites), then 27b, lettering and evidence (owner, 2026-12-09).
+- Step 27 split into 27a (the back inscriptions placed from the papers' figures), 27b (the front
+  ones) and 27c (lettering and evidence); measured on the published figures only, not NYU's
+  PTMs (owner, 2026-12-09). Step 27a done: the Back Plate Inscription placed from IJ2019 Fig. 1;
+  the Back Cover's height stays its rule, as no figure fixes it.
+- Next: step 27b, the Parapegma and the Front Cover's check placed from the figures.
 - Open from batch 4, in `docs/bugs.md`: how the case comes apart in the exploded view (a choice
-  for the owner), the evidence view's catches (folded into step 27b), and a test of turning parts
+  for the owner), the evidence view's catches (folded into step 27c), and a test of turning parts
   against the walls.
 
 ## Decisions that steer future work
@@ -127,11 +130,14 @@ Only what a step in any area must respect, one line each, with who decided and w
   small dials clear of the strip, each spiral's lines and letters in its own half of the strip
   shared at the junction, `BackDialLayout.isInOwnScale`). The skipped days come only from
   `MetonicCalendar.skippedDayByRadius` (`MetonicCalendarTests`).
-- The Back Plate Inscription's lines are placed from the dials' outer edge each time
-  (`BackPlateInscription.placedLines`); a change to the spirals, the plate or the letter sizes
-  must keep `BackPlateInscriptionTests` passing (letters and bars clear of the dials, no line
-  squeezed below 0.7), and its index rows must name solar glyphs `EclipseGlyphs` draws. Its text
-  is IAM2016's, not IJ2019's (owner, 2026-12-09).
+- The Back Plate Inscription's lines stand where Iversen's drawing puts them
+  (`BackPlateInscription.drawn`, measured on IJ2019 Fig. 1 in millimeters from g), each block at
+  the edition's 3.0 mm centered on the drawing (owner, 2026-12-09), a line held off the dials
+  where this model's scale is larger (`BackPlateInscription.placedLines`); a change to the
+  spirals, the plate or the letter sizes must keep `BackPlateInscriptionTests` passing (letters
+  and bars clear of the dials, no line squeezed below 0.7, lines where drawn unless held off),
+  and its index rows must name solar glyphs `EclipseGlyphs` draws. Its text is IAM2016's, not
+  IJ2019's (owner, 2026-12-09).
 - The Back Cover Inscription's lines are placed from the Exeligmos dial's center (`i`) and the
   cover's left edge (`BackCoverInscription.placedLines`), read from the front; a change to the
   cover, its catches or axis i must keep `BackCoverInscriptionTests` passing, and the letters,

@@ -129,13 +129,21 @@ of the face towards the back plate, as the back plate's letters stand off its ba
 
 ## Not checked
 
-- The lines' places against the fragments: no photograph or CT was measured. The height of the
-  text is chosen by the rule above. Measuring them is plan step 27a.
+- The text's height against the fragments. Step 27a looked for a published figure that shows
+  the lines together with a fixed point of the dials or the plate, and found none to measure:
+  - IAM2016 Fig. 5.1 lays B-1 on A-2 as found, with the two margins drawn and a scale bar
+    (3.94 pixels a millimeter). Its margins stand about 13 mm apart side to side, close to the
+    edition's "about 30 mm and 20 mm" from the plate's edge [IAM2016 §5.1]. But no dial center
+    or plate edge in the photograph could be identified with confidence to fix a height.
+  - Figs. 5.2–5.4 are close-ups of the text alone.
+  - F2008-SI Fig. 24a, one of the rule's sources (with J2017 Fig. M2), shows the Exeligmos dial "mostly overlaid" by the
+    text. The photograph is too small to tell which lines cross its center.
+  So the height stays the rule above.
 - The text against a second edition: only IAM2016's is typed in.
 
 ## Known limits
 
-- Restored letters aren't drawn. Showing them is for step 27b's evidence view.
+- Restored letters aren't drawn. Showing them is for step 27c's evidence view.
 - Every letter has the same spacing, 2.2 mm; the measured lines range from 1.9 to 2.6 mm a
   letter [IAM2016 §5.2].
 - Letters are Helvetica capitals, all one height, not the plate's own letter forms.

@@ -66,6 +66,7 @@ it was checked and why it is built that way (its "Decisions") is on its page in
 | 26a | The Parapegma ([parapegma.md](features/parapegma.md)): IAM2016's surviving letters in its four columns on the two Parapegma Plates, at the measured 3.0 mm pitch and 5.1/5.6 mm spacing from the edition's margins, over-long lines narrowed to fit their half plate; the 13 index letters surviving on Fragment C's zodiac in their degrees between the strokes; plan split into 26a–c (owner, 2026-12-09) |
 | 26b | The Front Cover Inscription ([front-cover-inscription.md](features/front-cover-inscription.md)): IAM2016's 43 surviving lines on the 2021 cover's outside face, 49 lines at 2.6 mm centered, each line's first letter where the plate's broken edge was measured on IAM2016 Fig. 6.1, the numerals' bars lowered between the close lines; NYU's archive listed and a PTM relighter in `scripts/`; the whole-face cover not wanted (owner, 2026-12-09) |
 | 26c | The display rings' markings ([ring-markings.md](features/ring-markings.md)): the Age of the Moon scale on the true Sun's ring, divided by the mechanism's month; each planet ring's stations and greatest elongations marked where the model puts them, with F2021 Fig. 8's index letters Α to Ω into the Front Cover Inscription's lines; the Earth's dome over the Moon pointer's hub, 12 mm in radius as measured on Fig. 7; index letters on the rings only (owner, 2026-12-09) |
+| 27a | The back inscriptions placed from the papers' figures: the Back Plate Inscription's lines where Iversen's drawing puts them ([back-plate-inscription.md](features/back-plate-inscription.md); IJ2019 Fig. 1, scaled by the dial it draws), each block at the edition's 3.0 mm spacing centered on the drawing (owner, 2026-12-09); the Back Cover Inscription's height left to its rule, no figure showing it against a fixed point ([back-cover-inscription.md](features/back-cover-inscription.md)); measured on the figures only, not NYU's PTMs (owner, 2026-12-09) |
 
 ## Batch-end checks
 
@@ -836,7 +837,8 @@ on an exploded single train. Seven steps, kept as one batch (owner, 2026-12-08).
 Batch re-read with the owner (2026-12-09): the Games names, the Exeligmos numbers and the Back
 Plate Inscription join step 25, which is split in two; step 26 is expected to split when it is
 proposed; the evidence view's catches bug (`docs/bugs.md`) is folded into step 27; step 27 split
-into 27a (the inscriptions placed from the fragments) and 27b (owner, 2026-12-09).
+into 27a (back inscriptions placed from the figures), 27b (front) and 27c (lettering and
+evidence) (owner, 2026-12-09).
 
 - **25 — Back inscriptions,** in two sub-steps (owner, 2026-12-09):
   - **25a — The dials' inscriptions:** done (2026-12-09) ([back-dials-3d.md](features/back-dials-3d.md)).
@@ -857,23 +859,21 @@ into 27a (the inscriptions placed from the fragments) and 27b (owner, 2026-12-09
     The index letters on the rings only, not at the cover's lost line starts (owner, 2026-12-09).
     Found while building: F2021 Fig. 8 prints the whole letter scheme; the dome is lower than
     Fig. 7's to fit under the Front Cover.
-- **27 — The inscriptions checked against the fragments, then lettering and evidence,** in two
-  sub-steps (owner, 2026-12-09):
-  - **27a — The inscriptions placed from the fragments:** each drawn inscription's line places
-    (heights, starts, margins) measured on the fragments rather than set by rule, where the
-    evidence allows: the Back Plate Inscription, the Back Cover Inscription (its page says no
-    photograph or CT was measured), the Parapegma (margins across the plate and the zodiac index
-    letters' place across the scale chosen), and a re-check of step 26b's Front Cover. Sources:
-    NYU's archive (`reference/NYU Archive/`: PTMs relit with `scripts/relight-ptm.swift`, the
-    1902–1906 photographs, the 3D models of A, B, C and G-1, scaled from published sizes) and the
-    editions' CT composites (IAM2016's figures, measured, never copied). The method step 26b used:
-    the fragment's outline at each line's height gives the line's surviving start and end, checked
-    by its width matching the edition's letter count (line 1 6.7 places measured against 7 letters
-    read; line 21 51.8 against about 50). The readings themselves stay IAM2016's: the PTMs show the
-    letters only as faint ridges, weaker evidence than the editors' CT. Each changed place
-    re-approved in the reference pictures with the owner; a measurement that can't be made leaves
-    the rule in place, said so on the feature page.
-  - **27b — Lettering and evidence:** Greek capitals as inscribed or English labels, as a setting;
+- **27 — The inscriptions placed from the published figures, then lettering and evidence,** in
+  three sub-steps (owner, 2026-12-09: split into 27a–c; measured on the papers' figures and
+  drawings only, not NYU's PTMs, photographs or models: the editors' CT composites are better
+  evidence, and the readings stay theirs):
+  - **27a — The back inscriptions placed from the figures:** done (2026-12-09)
+    ([back-plate-inscription.md](features/back-plate-inscription.md)). Found while building:
+    IJ2019 Fig. 1 is to scale with the dial, but its lines on Fragment A are 2.3–2.7 mm apart
+    against the edition's 3.0 (the edition's kept, owner, 2026-12-09); IAM2016 Fig. 4.4 is too
+    coarse to measure; no published figure fixes the Back Cover text's height, so its rule stays
+    ([back-cover-inscription.md](features/back-cover-inscription.md)).
+  - **27b — The front inscriptions placed from the figures:** the Parapegma's columns across the
+    plates and the zodiac index letters' place across the scale, from IAM2016 Figs. 3.2, 3.7, 3.8
+    and 3.11; and a look for a second figure to check step 26b's Front Cover offsets against
+    (IAM2016 Fig. 6.1 is the only one measured so far).
+  - **27c — Lettering and evidence:** Greek capitals as inscribed or English labels, as a setting;
     the evidence view extended to the inscriptions and markings, with the restored letters in
     their places, and the catches' classes fixed (`docs/bugs.md`).
 - **28 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded

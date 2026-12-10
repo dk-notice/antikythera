@@ -144,12 +144,12 @@ behind the moulding's lip.
 
 - The measured offsets against a second source: only IAM2016's Fig. 6.1 was measured, by its
   plate's edge at each line, to within about a pixel (0.2 mm), plus however much a letter at the
-  break sits in from it. A re-check against NYU's archive is plan step 27a.
+  break sits in from it. A check against a second figure is plan step 27b.
 - The text against a second edition: only IAM2016's is typed in.
 
 ## Known limits
 
-- Restored letters aren't drawn. Showing them is for step 27b's evidence view.
+- Restored letters aren't drawn. Showing them is for step 27c's evidence view.
 - Every letter has the same spacing, 2.2 mm (two lines a little less); the plate's ranges about
   10% either way from line to line [IAM2016 §6.2].
 - Letters are Helvetica capitals, all one height, not the plate's own letter forms.
