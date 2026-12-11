@@ -44,9 +44,14 @@ public enum FrontGearLayout {
 
     /// The mean Sun's bar is pinned to the pierced block on Spoke D, 31.8 mm out [F2021-SI Fig. S12d, §6.2.6].
     public static let meanSunBlock = center.moved(31.8, clockwiseFromTwelve: spokeDirection(3))  // [F2021-SI Fig. S12d]
-    /// The block: 5.0 mm high, 5.5 mm long at its base, 3.4 mm deep [F2021-SI Fig. S12d]; its
-    /// length is taken along the spoke (chosen) and its taper left out.
-    public static let blockSize = (height: 5.0, length: 5.5, depth: 3.4)  // [F2021-SI Fig. S12d]
+    /// The block: 5.0 mm high, 5.5 mm long at its base tapering to 5.0 mm at its top, 3.4 mm deep
+    /// [F2021-SI Fig. S12d]. Its length is taken along the spoke, as the lug lies in that
+    /// figure's photograph (read off the picture: the text doesn't say).
+    public static let blockSize = (height: 5.0, length: 5.5, topLength: 5.0, depth: 3.4)  // [F2021-SI Fig. S12d]
+    /// The hole through the block, "pierced to accommodate a fixing pin" [F2021-SI §6.2.6]:
+    /// 1.4 mm across, centered 2.3 mm from the bottom [F2021-SI Fig. S12d], through the block's
+    /// depth, so across the spoke.
+    public static let blockHole = (diameter: 1.4, height: 2.3)  // [F2021-SI Fig. S12d]
 
     /// Added to two pitch radii where the paper doesn't fix the distance: as behind b1.
     static func distance(_ a: String, _ b: String) -> Double {
@@ -159,11 +164,13 @@ public enum FrontGearLayout {
     /// An arbor's radius: the nodes' fills Spoke B's bearing ("their arbor exactly matches the
     /// large bearing on Spoke B" [F2021-SI §6.2.7]) and Venus's long arbor Spoke C's hole, where
     /// 44 "must turn in the bearing on Spoke C" [F2021-SI p.36], each as wide as FJ2012 measured
-    /// its hole (`GearSpec.b1.bearings`, step 32); the others `arborRadius`.
+    /// its hole (`GearSpec.b1.bearings`, step 32); r1's is Fragment D's, at its round section
+    /// (`FragmentD`, step 36); the others `arborRadius`.
     public static func radius(ofArbor name: String) -> Double {
         switch name {
         case "Nodes": GearSpec.b1.bearings[0].diameter / 2
         case "Venus": GearSpec.b1.bearings[1].diameter / 2
+        case "r1": FragmentD.roundDiameter / 2
         default: arborRadius
         }
     }
@@ -176,7 +183,8 @@ public enum FrontGearLayout {
     /// Mercury's arbor is fixed: riveted through the floor of Spoke A's depressed flat, its end
     /// peened flush with b1's back (chosen), it carries the pipe 72 + 89 turn on [F2021-SI §6.2.8].
     /// The nodes' and Venus's turn in their bearings, through b1 to its back face (step 32).
-    /// Venus's long arbor reaches up into its bracket's arm (`venusBracket`).
+    /// Venus's long arbor reaches up into its bracket's arm (`venusBracket`). r1's is Fragment D's:
+    /// from the disk's back face through the D-plate to its domed tip in the Strap (`FragmentD`).
     public static let arbors: [Arbor] = [
         Arbor(name: "Mercury", position: mercuryArbor, span: -b1Front...top(.mercuryGears)),
         Arbor(name: "Nodes", position: nodesArbor, span: -b1Front...top(.nodesOutput)),
@@ -184,7 +192,7 @@ public enum FrontGearLayout {
         Arbor(name: "Mercury 40", position: mercuryIdler, span: bottom(.mercuryGears)...strapBack),
         Arbor(name: "Mercury 20", position: mercuryPinGear, span: bottom(.mercuryDisk)...strapBack),
         Arbor(name: "Venus 26", position: venusIdler, span: bottom(.venusGears)...top(.dPlate)),
-        Arbor(name: "r1", position: venusPinGear, span: bottom(.venusDisk)...top(.dPlate)),
+        Arbor(name: "r1", position: venusPinGear, span: bottom(.venusDisk)...FragmentD.tipEnd),
     ]
 
     /// Mercury's pipe: from the bottom of 72 to the top of 89, on Mercury's arbor.
@@ -359,6 +367,10 @@ public enum FrontGearLayout {
     }
 
     public static let fixedTubeEnd = top(.nodesInput)
+
+    /// The round hole in the D-plate that r1's arbor turns in, "whose hole is circular"
+    /// [F2021-SI §5.4]: the arbor's round section and a little play (chosen).
+    public static let dPlateBearing = FragmentD.roundDiameter / 2 + 0.05  // play chosen (step 36)
 
     /// The Strap's central hole, round the tubes it lets through.
     public static let strapHole = tubeRadius(.venus) + 0.3  // chosen (step 7c)

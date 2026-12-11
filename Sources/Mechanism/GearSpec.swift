@@ -10,6 +10,12 @@ public struct GearSpec: Sendable, Equatable {
         public let diameter: Double
     }
 
+    /// The ring Spoke C's hole in b1 sits in, "a bearing set into the spoke": 18.1 mm across, not
+    /// visible from the front, going "right through the rest of the spoke from 0.6 mm below the
+    /// surface to the back" [FJ2012 §2.6]. Wider than the 15.0 mm spoke, so it stands out past
+    /// both its sides (step 36). Spoke B's bearing, 9.7 mm outside, lies within its spoke.
+    public static let spokeCRing = (diameter: 18.1, belowFront: 0.6)  // [FJ2012 §2.6]
+
     /// A flat patch on a spoke: `width` across the spoke, `length` along it, centered `radius`
     /// from the axis, standing `height` proud of the gear's front face, or sunk into it where
     /// negative.
@@ -95,7 +101,7 @@ public struct GearSpec: Sendable, Equatable {
     /// `MainDrive.turnsAtEpoch` turns it from there so the Date pointer reads the mean Sun. Spokes
     /// B and C have round holes 27.0 and 25.6 mm from the axis [F2021-SI Fig. S12], 6.6 and 4.3 mm
     /// across [FJ2012 §2.6: Spoke B's "inner diameter", inside a ring 9.7 mm across; Spoke C's
-    /// "central hole", inside a ring 18.1 mm across set into the spoke; the rings aren't drawn]. The spokes are
+    /// "central hole", inside a ring 18.1 mm across set into the spoke; Spoke B's ring isn't drawn, Spoke C's where it stands out past the spoke (`spokeCRing`)]. The spokes are
     /// 15.0 mm wide, and the rim begins 56.0 mm from the axis, by FJ2012's measure of Spoke C's
     /// raised flat: "the full width of the spoke", 17.8 mm from 38.2 mm out "to the circumference
     /// ring" [FJ2012 §2.6]; the 2021 papers give no rim radius. The flats themselves (`flats`) are

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 35 done: the spiral pointers' cap and bracket; next is step 36)
+Updated: 2026-12-11 (step 36 done: b1 and Fragment D in finer detail; next is step 37)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -48,7 +48,7 @@ Keeping it short without losing anything:
   "Depths and places on the CT", "Mercury's and Venus's gears in the 2021 figures", "The 2021
   text read line by line against the model"). The axes, the layers' order, the Main Plate and
   every count, train and published size hold. What differs the owner agreed on 2026-12-11, and
-  it is in `docs/plan.md`: steps 33 and 38, and items in steps 34 (done), 36, 39, 40 and 41. Step 33 done: each back gear at its own depth from the CT, fitted to the
+  it is in `docs/plan.md`: steps 33 and 38, and items in steps 34 and 36 (done), 39, 40 and 41. Step 33 done: each back gear at its own depth from the CT, fitted to the
   published thicknesses, faces 0.02 mm apart; the back plate 16.9 mm behind b1's middle
   (22.95 before; 16.2 ± 0.4 on the CT: the owner kept the published thicknesses over
   thinning gears to reach it, 2026-12-11); e3 and e4 one piece with k2's bridge on a lug;
@@ -66,9 +66,17 @@ Keeping it short without losing anything:
   brackets, so the case is 3.7 mm deeper; all three small pointers' hubs 5.4 mm (owner,
   2026-12-11: [back-dials-3d.md](docs/features/back-dials-3d.md)). It left one bug and one
   tweak with no step yet: the two spiral pointers drawn through each other where the slots
-  end (`docs/bugs.md`), and the small pointers' tails nearly hidden (`docs/tweaks.md`). Next:
-  step 36 (b1 and Fragment D in finer detail). Then batch 7 (v1.0), "Ready for release"
-  (`docs/plan.md`).
+  end (`docs/bugs.md`), and the small pointers' tails nearly hidden (`docs/tweaks.md`). Step 36
+  done: Spoke D's block tapered and pierced, every pillar's end pierced with its retaining pin,
+  Fragment D's arbor at the size the 2021 figure draws (5.2 mm round, 3.6 mm square; it was
+  1.2 mm) with its cross pin, domed tip and three rivets, a hole in the Strap over its end, "ME"
+  on the D-plate's hidden face, and Spoke C's bearing ring where it shows (owner, 2026-12-11:
+  [front-gearing.md](docs/features/front-gearing.md),
+  [main-drive-wheel.md](docs/features/main-drive-wheel.md)). It left two tweaks with no step
+  yet: one-train view leaves out the new pins and rivets, and no docs picture was re-made
+  (`docs/tweaks.md`). Next: step 37 (back markings corrected), which ends the back half with
+  a full test run and a look at every reference picture. Then the front half from step 38, and
+  batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has sixteen steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
@@ -77,7 +85,7 @@ Keeping it short without losing anything:
   whole numbers, every later step moving up (owner, 2026-12-10), and again when steps 33 and 38
   were added (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
   it, or with the light session planned before step 50, except the GPU-error flake, which is
-  watched, and step 35's two, not yet placed (`docs/bugs.md`, `docs/tweaks.md`).
+  watched, and step 35's two and step 36's two, not yet placed (`docs/bugs.md`, `docs/tweaks.md`).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
   gave steps 28, 29, 34, 35, 37 and 44; its b1 and Fragment D details are steps 32 and 36.
 - A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
@@ -201,6 +209,11 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 - A new shaft, tube or post no longer than it is wide needs its name's kind in
   `ExplodedView.joiningKinds`, or it becomes a layer and holds layers together in the exploded
   view (nothing fails; look at a side view).
+- The Strap's hole and the D-plate's bearing are cut over r1's axis wherever r1 stands
+  (`FrontGearTrains.strapMesh`, `dPlateMesh`; `StrapHoleTests`), and the arbor's tip must end
+  inside the Strap (`FragmentDTests`): a step that moves r1 or the Strap's depth keeps both
+  passing. A new pin or rivet on a part in a collision test joins that test's parts
+  (`CircularPlateLayoutTests.parts` has the pillars' pins).
 - A new back part deeper than the spiral pointers' brackets must move the Back Cover with it:
   the cover's place is `SpiralPointerFixing.reach` and 0.3 mm (`CoverClearanceTests` fails
   otherwise).

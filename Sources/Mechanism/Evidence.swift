@@ -139,12 +139,19 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case parapegmaPlate
         /// The pillars on b1: four survive, two long and two short [F2021-SI p.31, by Fig. S11].
         case pillar
-        /// Fragment D's disk and D-plate [F2021-SI Fig. S14].
+        /// The pins through the pillars' ends: lost, but the ends are "pierced ... for retaining
+        /// pins" [F2021-SI §5.2].
+        case pillarPin
+        /// Fragment D's disk, D-plate and arbor, and the rivets joining the disk to r1
+        /// [F2021-SI §5.4, Fig. S14; FJ2012 §3.6.2].
         case fragmentD
+        /// The cross pin through the arbor's end: the hole is there, "where a pin would have held
+        /// the plate in place" [F2021-SI §5.4].
+        case fragmentDPin
         /// The pierced block on Spoke D [F2021-SI Fig. S12d].
         case spokeDBlock
-        /// b1's central disk and the rivet joining each spoke to it, and Spoke C's raised flat,
-        /// in Fragment A [F2021-SI Fig. S12, §6.2.2].
+        /// b1's central disk and the rivet joining each spoke to it, Spoke C's raised flat and
+        /// the ring its hole sits in, in Fragment A [F2021-SI Fig. S12, §6.2.2; FJ2012 §2.6].
         case spokeFixing
         /// The crank's axle: "the keyway for the input remains" [FJ2012 §1.4.1].
         case crankAxle
@@ -188,7 +195,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
              .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .metonicPointerFixing, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
              .fragmentD, .spokeDBlock, .spokeFixing, .crankAxle, .lunarTableFixing:
             .survives
-        case .parapegmaRail, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,
+        case .parapegmaRail, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .pillarPin, .fragmentDPin, .strap, .circularPlate, .dateTube,
              .datePointer, .moonPointer:
             .reconstructed
         case .callippicScale, .callippicPointer, .crankKnob, .frontGearing, .planetRing, .trueSun,

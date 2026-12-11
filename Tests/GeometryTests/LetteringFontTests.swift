@@ -15,6 +15,7 @@ import Testing
             + ParapegmaInscription.lettering(drawing: \.isNamed) + ParapegmaInscription.indexLettering(strokeWidth: 0.2)
             + FrontCoverInscription.lettering(drawing: \.isNamed) + FrontDialLayout.signLettering() + AgeOfTheMoonScale.lettering()
             + SynodicScale.marks.map { SynodicScale.lettering($0, strokeWidth: 0.2) }
+            + [FragmentD.letters()]
         for kind: ReconstructionOptions.CalendarRingKind in [.egyptian365, .lunar354] {
             lines += FrontDialLayout.monthLettering(kind)
         }
@@ -28,6 +29,7 @@ import Testing
             + FrontDialLayout.signLettering(.english) + AgeOfTheMoonScale.lettering(.english)
             + FrontDialLayout.monthLettering(.egyptian365, .english) + FrontDialLayout.monthLettering(.lunar354, .english)
             + BackPlateInscription.englishLettering { LetteringShape.inkExtent(of: $0, height: $1) }
+            + [FragmentD.letters(.english)]
     }
 
     /// The English words' letters and digits are the font's own glyphs too, and an English line's

@@ -104,4 +104,20 @@ import Mechanism
         }
         return inside
     }
+
+    /// Spoke C's ring is wider than the spoke (step 36): what is drawn of it lies outside the
+    /// spoke's sides and inside the ring's circle, both sides alike, and faces outwards.
+    @Test func spokeCsRingStandsOutPastTheSpokesSides() throws {
+        let ring = GearSpec.spokeCRing, half = try #require(GearSpec.b1.spokeWidth) / 2
+        #expect(ring.diameter / 2 > half && ring.belowFront > 0 && ring.belowFront < GearSpec.b1.thickness)
+        let ears = GearShape.ringEars(radius: ring.diameter / 2, spokeWidth: 2 * half, thickness: 1)
+        for p in ears.positions {
+            #expect(abs(Double(p.x)) >= half - 1e-4 && Double(simd_length(SIMD2(p.x, p.y))) <= ring.diameter / 2 + 1e-4)
+        }
+        #expect(ears.positions.contains { $0.x > 0 } && ears.positions.contains { $0.x < 0 })
+        // Two segments of the circle: r² (θ − sin θ) / 2 each, a little less with flat sides.
+        let r = ring.diameter / 2, angle = 2 * acos(half / r), segments = r * r * (angle - sin(angle))
+        let volume = MeshChecks.volume(ears)
+        #expect(volume < segments && volume > 0.98 * segments)
+    }
 }

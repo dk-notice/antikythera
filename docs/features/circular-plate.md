@@ -217,7 +217,7 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 
 - The sub-plate's bar is our interpretation: the paper doesn't say how the sub-plate is fixed
   behind the Front Plate.
-- No holes are cut in the plates for the arbors, studs, the pillars' tenons or the rivets (Part 2);
+- No holes are cut in the Circular Plate or the Sub-Plate for the arbors, studs, the pillars' tenons or the rivets (Part 2);
   only the rivets' heads are drawn, at the back.
 - The true Sun's pin is on a crank whose size is chosen; F2021 Fig. 6c shows a pin on the arbor's
   end without giving sizes.
