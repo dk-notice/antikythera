@@ -339,7 +339,11 @@ d1, g2 and h2 are too small for the tooth fit; g2, h1 and h2 were placed on leve
 - **The back half is drawn 6.7 mm too deep:** 16.2 mm from b1's middle to the back plate on
   the CT, 22.95 as drawn. The fragment is not squashed: on axis e the stack from e1's front to
   e6's back measures 6.6 mm, and its six gears' published thicknesses add up to 6.3
-  \[F2021-SI Table S8\], so they lie face to face: the "closely-packed gears" of \[F2021-SI §5.5.2\]. The drawn
+  \[F2021-SI Table S8\], so they lie face to face. The 2021 text says so in words and in a number: "the gears and
+  spacers throughout the Mechanism had their faces in contact with each other", not
+  "separated by air spaces", and "there are five layers of gears below the Main Plate, which
+  are packed into a depth of about 8.0 mm" \[F2021-SI §5.5.2\]. On the CT the five layers
+  from e1 to g1 and f2 take about 7 mm; as drawn, layers 3 to 7 take 9.1 mm. The drawn
   depth has two sources: a 0.4 mm gap between layers (chosen, step 4a), 4.4 mm over eleven
   gaps; and every layer made as thick as its thickest gear, where the real gears share depth
   (b2, 2.3 mm thick, spans the depth of both l1 and l2). Tried and undone: with the gap at

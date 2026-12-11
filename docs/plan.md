@@ -88,8 +88,9 @@ The back half:
     dials and the case's depth follow, and the back and side pictures are re-approved. Against
     it: the 2021 animation spaces these gears more loosely than the app does (e3 about 14.5 mm
     behind b1's back face in an edge-on frame of Video S2; 12.2 drawn; 9.2 on the CT), so this
-    follows the fragment and the text's "closely-packed gears" [F2021-SI §5.5.2], not the 2021
-    render; leaving the depths as drawn, with that recorded as a decision, is the other choice.
+    follows the fragment and the 2021 text (gears with "their faces in contact with each
+    other", "five layers of gears below the Main Plate ... about 8.0 mm" [F2021-SI §5.5.2];
+    9.1 mm as drawn), not the 2021 render; leaving the depths as drawn, with that recorded as a decision, is the other choice.
     Closing
     the gaps alone gives 3.3 of the 6.7 mm and trips the lunar table's bracket
     (`BackGearMeshTests/tableGearsHitNothing`), the part step 33's second item replaces: to
