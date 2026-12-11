@@ -257,6 +257,48 @@ public enum BackDialLayout {
 
     public static let subsidiaryDials = [games, callippic, exeligmos]
 
+    // MARK: The Saros dial's fiducial marks
+
+    /// One of the short radial lines engraved just inside the Saros dial's innermost turn.
+    public struct FiducialMark: Sendable, Equatable {
+        /// Its direction from the pointer's axis g: degrees clockwise from 12 seen from the back.
+        public let degrees: Double
+        /// Its end towards the axis, and its end at the slot's inner edge.
+        public let inner: PlanePoint
+        public let outer: PlanePoint
+        /// Whether it is the one seen on the fragments.
+        public let survives: Bool
+    }
+
+    /// How long a fiducial mark is: on Iversen's drawing the four are 6.3, 6.6, 6.8 and 6.3 mm
+    /// [IJ2019 Fig. 1, by the drawing's 8.2 mm between turns], about as long as a cell is deep.
+    public static let fiducialMarkLength = 6.5  // measured [IJ2019 Fig. 1] (step 37)
+
+    /// The Saros dial's fiducial marks: "immediately inside the innermost turn of the Saros Dial
+    /// slot, at the 3-o'clock orientation with respect to the pointer axis, is a short engraved
+    /// radial line, presumed to be one of a set of four such marks at the 12-o'clock, 3-o'clock,
+    /// 6-o'clock, and 9-o'clock orientations" [J2020 §2; IAM2016 pp.188–189, after F2008-SI
+    /// pp.39–40]. They would mark the Full Moon Cycle: the pointer passes one about every 13.94
+    /// months, 16 times in a Saros [J2020 §2]. Each runs from the slot's inner edge towards the
+    /// axis, as Iversen draws all four [IJ2019 Fig. 1]; the one at 3 o'clock stops short of the
+    /// Exeligmos dial's rim, which stands a little above 3 o'clock "probably to make room for"
+    /// it [J2020 §2]. Only that one survives; the others are drawn as presumed (owner, 2026-12-11).
+    public static let sarosFiducialMarks: [FiducialMark] = [0.0, 90, 180, 270].map { degrees in
+        let edge = saros.slotPoint(degreesPastStart: degrees).distance(to: saros.center) - slotWidth / 2
+        // Clear of the Exeligmos dial's engraved rim by the usual clearance, line edge to line edge.
+        let keepOut = exeligmos.radius + engravingClearance + engravingWidth
+        var inner = edge - fiducialMarkLength
+        func touchesTheDial(_ from: Double) -> Bool {
+            stride(from: from, through: edge, by: 0.05).contains {
+                saros.point(radius: $0, degreesPastStart: degrees).distance(to: exeligmos.center) < keepOut
+            }
+        }
+        while inner < edge, touchesTheDial(inner) { inner += 0.05 }
+        return FiducialMark(degrees: degrees, inner: saros.point(radius: inner, degreesPastStart: degrees),
+                            outer: saros.point(radius: edge, degreesPastStart: degrees),
+                            survives: degrees == 90)  // [J2020 §2]
+    }
+
     // MARK: Pointers
 
     /// A pointer's bar: its length, width across and thickness front to back, in millimeters.

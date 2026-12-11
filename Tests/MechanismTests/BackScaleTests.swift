@@ -104,4 +104,36 @@ import Testing
             #expect(BackDialLayout.spiralPointer.length > farthest + SpiralPointerFixing.halfLength)
         }
     }
+
+    /// The Saros dial's four fiducial marks stand at 12, 3, 6 and 9 o'clock about g, each a
+    /// radial line from the innermost turn's inner edge towards the axis, inside every turn; only
+    /// the one at 3 o'clock survives [J2020 §2]. Three are as long as Iversen draws them [IJ2019
+    /// Fig. 1]; the one at 3 o'clock is cut short to keep clear of the Exeligmos dial's rim, but
+    /// stays long enough to be seen (step 37).
+    @Test func theSarosDialHasFourFiducialMarksInsideItsInnermostTurn() {
+        let saros = BackDialLayout.saros, dial = BackDialLayout.exeligmos, marks = BackDialLayout.sarosFiducialMarks
+        #expect(marks.map(\.degrees) == [0, 90, 180, 270])
+        #expect(marks.filter(\.survives).map(\.degrees) == [90])
+        for mark in marks {
+            let length = mark.inner.distance(to: mark.outer)
+            // Radial: both ends in the mark's direction from g, the outer one at the slot's edge.
+            for (end, radius) in [(mark.inner, mark.inner.distance(to: saros.center)), (mark.outer, mark.outer.distance(to: saros.center))] {
+                #expect(end.distance(to: saros.center.movedSeenFromBack(radius, clockwiseFromTwelve: mark.degrees)) < 1e-9)
+            }
+            // At the slot's edge, to a hundredth: the half circles on one side aren't centered on g.
+            #expect(abs(saros.distanceToSlotLine(mark.outer) - BackDialLayout.slotWidth / 2) < 0.01, "\(mark.degrees)°")
+            #expect(mark.inner.distance(to: saros.center) < mark.outer.distance(to: saros.center))
+            if mark.survives {
+                #expect(length > BackDialLayout.fiducialMarkLength / 2 && length < BackDialLayout.fiducialMarkLength, "\(length) mm")
+            } else {
+                #expect(abs(length - BackDialLayout.fiducialMarkLength) < 1e-9, "\(mark.degrees)°: \(length) mm")
+            }
+            for t in stride(from: 0.0, through: 1.0, by: 0.02) {
+                let p = PlanePoint(x: mark.inner.x + (mark.outer.x - mark.inner.x) * t, y: mark.inner.y + (mark.outer.y - mark.inner.y) * t)
+                // Clear of the Exeligmos dial's rim, line edge to line edge.
+                #expect(p.distance(to: dial.center) >= dial.radius + BackDialLayout.engravingWidth + BackDialLayout.engravingClearance - 1e-9,
+                        "\(mark.degrees)° at \(p)")
+            }
+        }
+    }
 }

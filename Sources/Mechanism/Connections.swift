@@ -217,6 +217,9 @@ public enum Connections {
         // The dials' markings lost on the fragments, drawn apart (step 27f).
         part("eclipse glyphs, reconstructed", .lostMarkings, .fixed, "Back Plate")
         part("back dial inscriptions, reconstructed", .lostMarkings, .fixed, "Back Plate")
+        // Three of the Saros dial's four fiducial marks are presumed; the fourth, read on the
+        // fragment, is drawn with the scales [J2020 §2] (step 37).
+        part("Saros fiducial marks, reconstructed", .lostMarkings, .fixed, "Back Plate")
         part("Back Plate Inscription", .backMarkings, .fixed, "Back Plate")
         part("Callippic Scale", .callippicScale, .fixed, "Back Plate")
         for dial in BackDialLayout.subsidiaryDials {

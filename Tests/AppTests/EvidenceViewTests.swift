@@ -119,6 +119,10 @@ import Renderer
             for (part, item) in drawn(name) { #expect(part.item.material == plain && item.material == .engraving, "\(name)") }
             for (part, item) in drawn(lost) { #expect(part.item.material == plain && item.material == .darkBlueSteel, "\(lost)") }
         }
+        // The Saros dial's three presumed fiducial marks, apart from the scales (step 37).
+        let marks = "Saros fiducial marks, reconstructed"
+        #expect(Connections.evidence(of: marks) == .reconstructed && !drawn(marks).isEmpty)
+        #expect(drawn(marks).allSatisfy { $0.0.item.material == .engraving && $0.1.material == .darkBlueSteel })
         // The floor under the ring: round the 81 holes that survive bronze, the rest blue.
         #expect(drawn("Dial Plate holes, reconstructed").allSatisfy { $0.0.item.material == .bronze && $0.1.material == .blueSteel })
         #expect(!drawn("Dial Plate holes, reconstructed").isEmpty)

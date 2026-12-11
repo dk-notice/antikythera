@@ -96,6 +96,9 @@ enum LayoutDrawing {
         }
         if spiral == BackDialLayout.saros {
             lines += EclipseGlyphs.all.flatMap { BackDialLayout.glyphMark($0) }.map { glyphLine($0) }
+            for mark in BackDialLayout.sarosFiducialMarks {
+                lines.append(line(mark.inner, mark.outer, color: "#6b5a3a", width: 0.15, kind: "fiducial-mark"))
+            }
         } else {
             for divider in BackDialLayout.skippedDayDividers() {
                 lines.append(line(divider.inner, divider.outer, color: "#6b5a3a", width: 0.15, kind: "skipped-day-divider"))

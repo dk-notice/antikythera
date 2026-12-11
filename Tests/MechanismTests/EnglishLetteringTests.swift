@@ -109,7 +109,8 @@ import Testing
         for glyph in EclipseGlyphs.all {
             let greek = BackDialLayout.glyphMark(glyph), english = BackDialLayout.glyphMark(glyph, .english)
             let symbols = [glyph.isLunar ? "MOON" : nil, glyph.isSolar ? "SUN" : nil].compactMap { $0 }
-            #expect(english.map(\.text) == symbols + [greek.last!.text], "cell \(glyph.cell)")
+            // The index letter's line, if the glyph has one (cells 214 and 219 don't, step 37).
+            #expect(english.map(\.text) == symbols + greek.dropFirst(symbols.count).map(\.text), "cell \(glyph.cell)")
             #expect(english.last!.barred == greek.last!.barred)
             for (g, e) in zip(greek, english) { #expect(g.lost.isEmpty == e.lost.isEmpty, "cell \(glyph.cell)") }
         }

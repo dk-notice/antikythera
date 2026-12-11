@@ -68,7 +68,9 @@ import Testing
         let drawn = Set(Self.everyEngravedLine.flatMap(\.text)).filter { DrawnLetter($0) != nil }
         #expect(drawn == [Lettering.thousandSign, "Ϛ", "Θ", Lettering.ovalTheta])
         let characters = Set(Self.everyEngravedLine.flatMap(\.text)).subtracting(drawn).subtracting([" "])
-        #expect(characters.count >= 25, "the scene's letters: \(String(characters.sorted()))")
+        // The whole alphabet but Θ, which is drawn (a floor of 25 characters until step 37 took
+        // away the Saros dial's digits 3 and 4).
+        #expect(characters.isSuperset(of: Set("ΑΒΓΔΕΖΗΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ")), "the scene's letters: \(String(characters.sorted()))")
         for character in characters {
             let units = Array(String(character).utf16)
             var glyphs = [CGGlyph](repeating: 0, count: units.count)

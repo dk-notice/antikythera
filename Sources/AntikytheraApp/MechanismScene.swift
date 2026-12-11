@@ -254,6 +254,10 @@ final class MechanismScene {
                                 (try placed(CaseShape.rails()), .wood, "Parapegma rail")],
                   .back: [(backPlate, .bronze, "Back Plate"),
                           (try scales(hypothetical: false), .engraving, "back dial scales"),
+                          (Part(mesh: try renderer.upload(BackScalesShape.presumedFiducialMarks(
+                                    width: BackDialLayout.engravingWidth, depth: BackDialPointers.engravingDepth)),
+                                offset: SIMD3(0, 0, Float(BackDialPointers.engravingMiddle))),
+                           .engraving, "Saros fiducial marks, reconstructed"),
                           (try scales(hypothetical: true), .paleBronze, "Callippic Scale")],
                   .front: parapegmaPlates + rivets + catches,
                   // The covers (step 23b), each built in place.

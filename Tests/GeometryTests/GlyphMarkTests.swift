@@ -9,19 +9,23 @@ import Testing
     let saros = BackDialLayout.saros
 
     /// Each glyph's mark reads Σ if lunar, Η if solar, then its index letter, barred in the second
-    /// alphabet [F2014-SI p.5]: one line per prediction and one per glyph.
+    /// alphabet [F2014-SI p.5]: one line per prediction and one per index letter. The last two
+    /// glyphs, cells 214 and 219, keep their predictions with no index line: F2014 numbers them
+    /// "3" and "4" only for want of their symbols [F2014-SI p.5] (step 37).
     @Test func eachMarkSaysWhatItsGlyphSays() {
         var lines = 0
         for glyph in EclipseGlyphs.all {
             let mark = BackDialLayout.glyphMark(glyph)
-            let expected = [glyph.isLunar ? "Σ" : nil, glyph.isSolar ? "Η" : nil, String(glyph.index.prefix(1))].compactMap { $0 }
-            #expect(mark.map(\.text) == expected, "cell \(glyph.cell)")
-            #expect(mark.dropLast().allSatisfy { !$0.barred })
-            #expect(mark.last?.barred == (glyph.index.count == 2 && glyph.index.hasSuffix("2")), "cell \(glyph.cell)")
+            let symbols = [glyph.isLunar ? "Σ" : nil, glyph.isSolar ? "Η" : nil].compactMap { $0 }
+            let blank = ["3", "4"].contains(glyph.index)
+            #expect(mark.map(\.text) == symbols + (blank ? [] : [String(glyph.index.prefix(1))]), "cell \(glyph.cell)")
+            #expect(mark.prefix(symbols.count).allSatisfy { !$0.barred })
+            #expect(mark.contains(where: \.barred) == (glyph.index.count == 2 && glyph.index.hasSuffix("2")), "cell \(glyph.cell)")
             lines += mark.count
         }
         let lunar = EclipseGlyphs.all.filter(\.isLunar).count, solar = EclipseGlyphs.all.filter(\.isSolar).count
-        #expect(lines == lunar + solar + EclipseGlyphs.all.count)
+        #expect(lines == lunar + solar + EclipseGlyphs.all.count - 2)
+        #expect(EclipseGlyphs.all.filter { ["3", "4"].contains($0.index) }.map(\.cell) == [214, 219])
     }
 
     /// Every point of every letter (and bar) lies within its cell: between the cell's two lines,

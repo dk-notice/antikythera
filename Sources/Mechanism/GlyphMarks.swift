@@ -125,18 +125,20 @@ extension BackDialLayout {
     /// The lines of a glyph mark in its Saros cell, top to bottom: Σ if lunar, Η if solar, then the
     /// index letter at the bottom [F2014 p.5]. The index letter's first alphabet
     /// is plain and its second barred [F2014-SI p.5]; the papers write the two alphabets "Α1" and
-    /// "Α2" instead. The glyph is centered in the cell's strip of scale, between the slot and the
+    /// "Α2" instead. The last two glyphs, which F2014 numbers "3" and "4" for want of their
+    /// symbols, have no index line: their place is left blank (`indexShapeIsUnknown`, step 37).
+    /// The glyph is centered in the cell's strip of scale, between the slot and the
     /// next turn (or its half of the strip shared with the Metonic dial), on the line through the
     /// middle of the cell (`cellLettering`). The letters' tops face outward:
     /// the Saros pointer turns clockwise, and the dials' inscriptions are written so their reading
     /// direction is forward in time [IAM2016 p.174]. In English the symbols read MOON and SUN;
     /// the index letter stays Greek, as it names a line of the Back Plate Inscription (step 27h).
     public static func glyphMark(_ glyph: EclipseGlyphs.Glyph, _ language: LetteringLanguage = .greek) -> [Lettering] {
-        // "Α2" → Α with a bar; "Α1" → Α; "2", "3", "4" (after Ω2) as they are.
+        // "Α2" → Α with a bar; "Α1" → Α; "2" (after Ω2) as it is; "3" and "4" not drawn.
         let index = glyph.index
         let letter = index.count == 2 ? String(index.prefix(1)) : index
-        let lines = [glyph.isLunar ? ("Σ", false) : nil, glyph.isSolar ? ("Η", false) : nil,
-                     (letter, index.hasSuffix("2") && index.count == 2)].compactMap { $0 }
+        let symbols = [glyph.isLunar ? ("Σ", false) : nil, glyph.isSolar ? ("Η", false) : nil].compactMap { $0 }
+        let lines = symbols + (glyph.indexShapeIsUnknown ? [] : [(letter, index.hasSuffix("2") && index.count == 2)])
         // A line the edition doesn't read in this cell is lost [IAM2016 §4.4 iv] (step 27f).
         let reading = MarkingEvidence.glyphReadings[glyph.cell]
         let read = [glyph.isLunar ? reading?.lunar == true : nil, glyph.isSolar ? reading?.solar == true : nil,
@@ -144,9 +146,9 @@ extension BackDialLayout {
         let greek = zip(cellLettering(lines, in: saros, cell: glyph.cell, height: glyphLetterHeight, spacing: glyphLineSpacing), read)
             .map { line, isRead in line.losingAll(!isRead) }
         guard language == .english else { return greek }
-        // The last line is the index letter, which may itself be a Σ or an Η.
+        // The symbols' lines come first; an index letter after them may itself be a Σ or an Η.
         return greek.enumerated().map { k, line in
-            guard k < greek.count - 1 else { return line }
+            guard k < symbols.count else { return line }
             return line.saying(line.text == "Σ" ? EnglishLettering.moon : EnglishLettering.sun)
         }
     }
