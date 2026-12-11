@@ -275,6 +275,13 @@ Changes to how we work that aren't specific to this project, to copy back into
   says what the trial showed. (Step 32's proposal recommended a tube spacing that the
   collision test refused once built, so the owner had to decide twice; Claude's own reading of
   it, 2026-12-11.)
+- `scripts/land.py` fails on the update that first brings it in: after switching to `main` it
+  loads `scripts/guard.py` from `main`, still the old one without `check_merge`, and stops with
+  a traceback (nothing merged; finished by hand). It could load the guard before the switch, or
+  `/update-from-template` could say to merge by hand that once. (Template update, 2026-12-11.)
+- The "Test cost" time is the whole `scripts/test.sh` run, build included: 66 s recorded here
+  for 21.5 s of tests after a rebuild, so a cold build reads as slower tests. (Claude's own
+  reading of it, 2026-12-11.)
 
 ## Where things are
 
