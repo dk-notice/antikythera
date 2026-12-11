@@ -1,27 +1,29 @@
 {
-  "template_commit": "a99ac8b",
+  "template_commit": "4a5a838",
   "files": {
-    ".claude/skills/light-step/SKILL.md": "27ef911f92a3823c",
-    ".claude/skills/next-step/SKILL.md": "a47f4326f92dbf2b",
-    ".claude/skills/start-project/SKILL.md": "65004c73f4843e8b",
-    ".claude/skills/update-from-template/SKILL.md": "583ede95b2480869",
+    ".claude/skills/light-step/SKILL.md": "df8fc8ec3c4f138a",
+    ".claude/skills/next-step/SKILL.md": "5da245e1f5b45c5e",
+    ".claude/skills/start-project/SKILL.md": "f53491962dd32eeb",
+    ".claude/skills/update-from-template/SKILL.md": "88a4deec1a0b2b2d",
     "docs/features/_template.md": "4796bd8bb6bf629e",
+    "scripts/land.py": "d2fbb56aa2c32355",
+    "scripts/record-pass.py": "aa598712e4a59c45",
     "scripts/session-start.py": "c1ab77d79dd57b93",
-    "scripts/template.py": "a1fdb43517561735"
+    "scripts/template.py": "ea66b5d0e2668405"
   },
   "blocks": {
-    ".gitignore#basics": "bed56d2f802338de",
-    "CLAUDE.md#rules": "ad7b76fb14701c09",
+    ".gitignore#basics": "34cc84673669577c",
+    "CLAUDE.md#rules": "c4e61a0669814482",
     "docs/bugs.md#intro": "feda6a58e8311f15",
     "docs/features/README.md#intro": "62b96bd3c79873fa",
-    "docs/howto.md#procedures": "114fac9969bd7017",
+    "docs/howto.md#procedures": "4a3ee6c5792fb9af",
     "docs/howto.md#writing-a-test": "6132292c15f84b9f",
     "docs/ideas.md#intro": "759d5ccd096d7cf7",
     "docs/tweaks.md#intro": "df07e71b63473cdb",
-    "scripts/check-docs.py#main": "4e1f6f146fb1fa02",
-    "scripts/check-docs.py#report": "21a7dd5f8d944c34",
-    "scripts/check-tests.py#check-tests": "b8afdefeedd3def2",
-    "scripts/guard.py#guard": "e4b0c2cfec00f242",
+    "scripts/check-docs.py#main": "ad828034629d9c06",
+    "scripts/check-docs.py#report": "df864719f1ec6f8e",
+    "scripts/check-tests.py#check-tests": "5d109de4f01d70da",
+    "scripts/guard.py#guard": "982d048afac77c1f",
     "state.md#state-rules": "7db72745764d8aac"
   },
   "keys": {

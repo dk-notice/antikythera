@@ -19,14 +19,16 @@ Start every session from GitHub's latest (below, "How we work"), then read `stat
 (`.claude/skills/next-step/`): it holds the whole process, from reading to merging. The rules below
 hold in every session, with or without it. Small work (tweaks, small bugs) starts with
 `/light-step` instead: Claude reads, offers a menu, and the owner picks. A new project starts with
-`/start-project`.
+`/start-project`; an existing project being taken over (`TAKEOVER.md` exists), with
+`/takeover-project`.
 
 ## How we work
 
 - **Start from GitHub's latest.** Other sessions (on another computer, or in the cloud) push to
   GitHub too. A session-start hook (`scripts/session-start.py`) fetches and reports where `main`
   stands and the last CI run; it changes nothing. Before reading `state.md`, act on it: behind,
-  `git pull --ff-only` on `main`; diverged or uncommitted changes, stop and tell the owner; CI
+  `git pull --ff-only` on `main` (the guard refuses a new branch from a `main` that's behind);
+  diverged or uncommitted changes, stop and tell the owner; CI
   failed, tell the owner, and fixing it comes before anything else. No report in the context:
   do the check by hand (`git fetch`, `gh run list --branch main --limit 1`). Then list the
   project's other running sessions (the app's session list, if the session has one): if one is
@@ -59,11 +61,13 @@ hold in every session, with or without it. Small work (tweaks, small bugs) start
   that it fits none, and why), and let the owner choose between a line in `docs/plan.md` and
   `docs/ideas.md`. A request from the owner that belongs to a later planned step is not built now and
   doesn't change that step yet: add one line under that step in `docs/plan.md`, "Owner asked
-  (date), not yet agreed: …", with what is still to settle; that step's proposal raises it, and
-  once agreed the line is rewritten into the step.
+  (date), not yet agreed: …", with what is still to settle, and tell the owner in one line that
+  it was noted and where. That step's proposal asks about it as an open question, not as part of
+  the plan; agreed, the line is rewritten into the step; declined or not taken up, it is deleted.
 - **Git:** `main` plus one branch per step, deleted after its merge (`git branch -d`). The guard
-  (`scripts/guard.py`, `docs/howto.md`, "Guards") blocks force-push, `-D`, `--no-verify`, and a
-  push to `main` that no full `scripts/test.sh` pass covers. Beyond it: an unmerged branch
+  (`scripts/guard.py`, `docs/howto.md`, "Guards") blocks force-push, `-D`, `--no-verify`, a
+  push to `main` that no full `scripts/test.sh` pass covers, a merge into `main` before the
+  branch's checks and tests passed, and a commit that holds a key or token. Beyond it: an unmerged branch
   the owner agreed to drop is tagged (`git tag dropped/<branch> <branch>`), the tag pushed, and
   the owner given the `git branch -D` line to run; if GitHub refuses a push (secret scanning,
   say), stop and tell the owner, never work around it. The merge commands and their order:
@@ -86,8 +90,10 @@ hold in every session, with or without it. Small work (tweaks, small bugs) start
   look it up online first and use it if a source is convincing, saying where it came from. Ask the
   owner only for decisions, or when sources conflict.
 - If a decision is needed that `state.md` doesn't settle, ask. Don't guess.
-- Record the owner's decisions with a date ("owner, 2026-12-04") where they're kept, so a later
-  session knows not to reopen them without a new reason.
+- Record the owner's decisions with a date where they're kept, so a later session knows not to
+  reopen them without a new reason, and say how each was made: "owner, 2026-12-04" only for what
+  the owner chose or said themself; "recommended, owner OK'd, 2026-12-04" for a recommendation
+  they accepted. A decision the owner doesn't remember making is open again if they ask.
 
 ## Code style
 
@@ -107,7 +113,8 @@ hold in every session, with or without it. Small work (tweaks, small bugs) start
 - Which doc a step must update, how decisions are recorded, and the fact-check before merging:
   `docs/howto.md`, "Docs for a step". There are no per-step notes: the merge commit's message is
   the step's record.
-- Name only tests that exist, and label guesses as guesses.
+- Name only tests that exist (`scripts/check-tests.py` catches a removed or renamed one still
+  named), and label guesses as guesses.
 - Writing style: short, plain language, an example instead of a paragraph. Delete out-of-date text
   instead of adding caveats. No filler, no marketing tone.
 
@@ -121,7 +128,7 @@ hold in every session, with or without it. Small work (tweaks, small bugs) start
 - **Never delete, weaken, skip or mark as expected-to-fail a test to make a check pass.**
   `scripts/check-tests.py` catches a removed or newly skipped test; a weakened one only a review
   catches. Removing a test is a change of its own, agreed with the owner, that names each test
-  removed in `docs/testing.md`.
+  removed in `docs/testing.md`; a renamed test is listed there under "Renamed".
 - How to write a good test: `docs/howto.md`, "Writing a test". What is tested and what isn't:
   `docs/testing.md`.
 - **CI, if the project has it** ("Testing in this project" says whether): every push and pull
