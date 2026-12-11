@@ -104,8 +104,10 @@ are 1.2 mm high, as the zodiac's index letters [IAM2016 §3 (2)].
 **The Earth's dome** (`FrontDialLayout.earthDome…`, `SphereShape.dome`): a hollow shell 0.4 mm
 thick, 12.0 mm in radius, on a post that stands on the Moon pointer's hub, so it turns with the
 pointer and covers the phase gearing (b0, q1). Its rim stands 0.6 mm above the pointer's face, a
-gap over the phase sphere's axle, which passes under it. It is 4.3 mm high from its rim, as high as
-fits under the Front Cover.
+gap over the phase sphere's axle, which passes under it. It is 7.0 mm high from its rim, the
+lowest that covers q1 at its measured size (6.9 mm) by a gap, rounded up (step 28). Under it,
+the Moon's disc fills the display's middle ([front-dial.md](front-dial.md)); both go with the
+dome's plates entry.
 
 ## Files
 
@@ -165,8 +167,8 @@ fits under the Front Cover.
   its eccentre's 2.39° early or late, differently each cycle.
 - **Mercury and Venus are read by eye.** The Sun pointer starts at the golden sphere on its own
   ring, outside theirs, as in Fig. 7.
-- **The dome is lower than Fig. 7's**, nearly a half sphere there: 4.3 mm high, the room under the
-  Front Cover. Its radius is measured, its height, shell, post and how it is held are chosen.
+- **The dome is lower than Fig. 7's**, nearly a half sphere there: 7.0 mm high, just enough to
+  cover q1. Its radius is measured, its height, shell, post and how it is held are chosen.
 - The marks are placed for the calibration in use: with the exact calibration or a re-anchor they
   move by up to a few degrees, as if engraved after that calibration.
 - Mercury's Α, Β and Γ index lost lines, and their events are inferred.
@@ -183,10 +185,12 @@ fits under the Front Cover.
   (Step 26c.)
 - The Age of the Moon scale divided by the mechanism's own month, numbers 1 to 29 between the
   strokes, at the ring's inner edge so the eclipse triangles keep the outer edge. (Step 26c.)
-- The Earth's dome on a post on the Moon pointer's hub, covering the phase gearing; 4.3 mm high to
-  fit under the Front Cover rather than moving the cover. (Step 26c.)
+- The Earth's dome on a post on the Moon pointer's hub, covering the phase gearing (step 26c);
+  7.0 mm high, only as tall as q1 at its measured size needs, the Front Cover moved out to suit,
+  rather than Fig. 7's half sphere (owner, 2026-12-10, step 28).
 - The dome shown or hidden by its own entry in the plates setting, `dome`, shown by default
-  (owner, 2026-12-09): a view choice, as the plates are, not a reconstruction option.
+  (owner, 2026-12-09): a view choice, as the plates are, not a reconstruction option. The Moon's
+  disc goes with it (step 28).
 - The planet rings' synodic marks stand where turning the model finds each event, worked out in
   closed form from each train's geometry plus the ring's calibration turn (`SynodicScale.degrees`);
   a change to a train, a pin geometry or the calibration must keep `SynodicScaleTests` passing (the
@@ -194,6 +198,5 @@ fits under the Front Cover.
   sizes `RingMarkingsTests`. The Age of the Moon scale's day is `LunarRing.monthDays`'s share of
   the turn (`AgeOfTheMoonScaleTests`, two-sided).
 - The Earth's dome rides on the Moon pointer's hub, shown or hidden by its own plates entry
-  (`dome`, `SavedSettings.laterPlates`; owner, 2026-12-09), 4.3 mm high, the room under the Front
-  Cover: a taller front stack must keep `CoverClearanceTests` and
+  (`dome`, `SavedSettings.laterPlates`; owner, 2026-12-09), 7.0 mm high: a taller front stack must keep `CoverClearanceTests` and
   `FrontDialStackTests/earthDomeClearsThePhaseGearingItCovers` passing (step 26c).

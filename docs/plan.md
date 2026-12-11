@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Next: batch 6, "Fidelity" (from step 28), which ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: step 28 done, next step 29; it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -49,24 +49,6 @@ The parts and markings as the papers have them, before the release batch (owner,
 the release work split in two, as nine steps was past the 3–5 rule). First because the credit line on
 exports (step 36) reads the evidence tags that steps 29 and 30 change.
 
-- **28 — q1 at its measured size, and the planet rings opened** (owner, 2026-12-10, from two
-  outside reviews). The rings (owner, 2026-12-10, second review's F6): today the seven display
-  outputs (date, Saturn, Jupiter, Mars, Sun, Venus, Mercury) are solid discs stacked 0.3 mm apart
-  (`FrontDial.swift`, 1.8 mm deep), recorded in `front-dial.md` as our reading of "turned by".
-  F2021 says "nested tubes with arms supporting the rings" (abstract) and F2021-SI "annular
-  rings" (§6.4.1); its Fig. 6f shows open rings, a see-through center, and arms at staggered
-  depths behind. So: open rings with their faces flush, narrow gaps between them, each held from
-  behind by arms on its tube; the decision in `front-dial.md` rewritten. That frees only ~1.8 mm:
-  the dome's height is set mainly by the Front Cover. q1: drawn with
-  its measured outer radius, 5.3 ± 0.2 mm [F2006-SN Notes 3, p.14], not today's chosen 3.19 mm
-  (`FrontGearing.bevelPitch`), and b0 grown to mesh it. A first look: the Moon's parts stand
-  about 2 mm higher (b0 reaches further below the axle), the Earth's dome about 2 mm higher to
-  cover q1 (nearer F2021 Fig. 7's half sphere), so the Front Cover about 4 mm further out
-  (`Case.mouldingDepth`, chosen). To settle in its proposal: where the extra depth goes, and
-  the reference pictures to re-approve with the owner (`FrontDialStackTests`,
-  `CoverClearanceTests`). Rings and q1 are one step because both move the front's depths and
-  re-approve the same pictures. With it, the tweak "q1's comment and research.md say its size
-  isn't published" (`docs/tweaks.md`).
 - **29 — Markings and evidence tags corrected** (owner, 2026-12-10, from an outside review of
   fidelity to F2021; each point checked against the papers):
   - **Zodiac scale turned the right way out:** degree strokes from the zodiac's inner edge
@@ -439,6 +421,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 27i | The Back Plate Inscription in English: IJ2019's translation line by line, restored letters blue with the tint, index rows Greek ([back-plate-inscription.md](features/back-plate-inscription.md)) |
 | 27j | The Back Cover, Front Cover and Parapegma in English: IAM2016's translation line by line in its own CC BY-NC file, untranslated lines and index letters Greek, three misprints corrected, the Parapegma's names by meaning ([english-lettering.md](features/english-lettering.md)) |
 | 27k | Batch-end checks; cell 226's month as the edition breaks it; `v0.5` released |
+| 28 | q1 and b0 at q1's measured 5.3 mm; open planet rings on arms; the Moon's central disc; the dome over q1 and the Front Cover 2 mm out ([front-dial.md](features/front-dial.md)) |
 
 ## Batch-end checks
 

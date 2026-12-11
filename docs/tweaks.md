@@ -15,6 +15,11 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   hypothetical pointers (true Sun, Dragon Hand, lunar-day) are `.darkPaleBronze`. Readable as it
   is (rendered at 205 BC August 25, plain and evidence view). To do: `.darkPaleBronze`, and show
   the owner the changed `back-quarter-year` reference image before re-approving it.
+- **Three doc pictures show the solid display discs** (**Planned: the light session before step 38**;
+  2026-12-10, step 28): `ring-markings.png` and `parapegma.png` were captured from the window with
+  a camera, and `exploded-view.png` edge-on, before step 28 opened the rings and added the Moon's
+  disc. To do: re-capture each with the recipe its page gives (or find one), and look that the
+  caption still holds.
 - **The cutaway picture is from before the case** (**Planned: the light session before step 38**; 2026-12-09, step 24's docs check):
   `docs/features/cutaway-view.png` was made in step 19b, and its recipe (`train all`, `cutaway
   half 90`, `camera 70 15 110 0 0 15`, `capture`) no longer gives that view: the window's size
@@ -32,11 +37,6 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   "labelled" too. Leave `docs/research.md` and quotations from the papers (F2021's "centre") as
   they are. A part name is a key in the code: rename with a script over quoted names, as step
   20a did, and run the full tests.
-- **q1's comment and research.md say its size isn't published** (**Planned: step 28**; 2026-12-10, an outside review,
-  checked in the PDF): F2006-SN Notes 3 (printed p.14) gives q1's average outer radius as
-  5.3 ± 0.2 mm. To do: `FrontGearing.swift`'s q1 and `bevelPitch` comments say the size is
-  published (and, with step 28, drawn at it); `docs/research.md` line 68's "Notes 3, p.13" to
-  p.14 and the q1 row's radius column to 5.3 ± 0.2.
 - **Small hardening, from an outside review** (**Planned: the light session before step 38**; 2026-12-10, each checked in the code; none seen
   failing):
   - `Shaders.metal`: `max(fwidth(c), 1e-6)` before the cut-face `smoothstep` (undefined when its

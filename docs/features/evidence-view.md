@@ -19,8 +19,8 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
     restored letters, the dials' lost markings and the sink's floor round the lost holes);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's
     gearing and rings with their arbors and tubes, the Dragon Hand, the Callippic gearing, the
-    lunar-day pointer, the crank's knob, the fixings added in step 8e, the rings' markings and
-    the Earth's dome).
+    lunar-day pointer, the crank's knob, the fixings added in step 8e, the rings' markings, and
+    the Earth's dome and the Moon's disc under it).
 
   The engraving takes its part's class too: surviving markings keep their dark engraving color,
   the hypothetical ones (the planet rings' marks, the true Sun's eclipse limits) turn gray. And the

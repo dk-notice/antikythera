@@ -196,8 +196,11 @@ b1's central disk and rivets, the pillars, and q1 (Fragment C).
   in the D-plate. No paper gives the order (step 7c).
 - **51 ~ 72 at 0.25 mm beyond the pitch circles,** not the paper's 0.1 mm: with modules 0.53 and
   0.5 the teeth cross at 0.1. 72's module comes out 0.495 instead of about 0.500 (step 7c).
-- **q1 in the Moon pointer, b0 under it,** as W2006 finds the crown gear in Fragment C, its size
-  chosen (2.9 mm pitch radius) to fit under the pointer without lifting the stack; b0 and q1
+- **q1 in the Moon pointer, b0 under it,** as W2006 finds the crown gear in Fragment C (step 7c),
+  at its measured size since step 28: tips at 5.3 mm [F2006-SN Notes 3, p.14], a 4.82 mm pitch
+  radius, and b0 the same, as a flat gear meshing a crown gear of as many teeth must be. Step 7c
+  had chosen 2.9 mm to fit under the pointer; the larger pair lifts the Moon's parts about 2 mm
+  and needs the taller dome ([ring-markings.md](ring-markings.md)). b0 and q1
   hidden with Carman & Di Cocco's phase setting, whose four gears aren't drawn
   ([ideas.md](../ideas.md)) (step 7c).
 - **The lunar-day pointer's train isn't drawn:** BTDR2020 mount it on Spoke D's block, which the

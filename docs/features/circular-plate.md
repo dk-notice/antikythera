@@ -137,7 +137,7 @@ passes 0.3 mm over the long pillars' tops, the only parts turning below it that 
 true Sun's, Mars's, Jupiter's and Saturn's, then the Date tube, fixed to the plate's front, whose
 outside is the output system's 8.8 mm radius [F2021-SI p.19]. They are spread evenly from Venus's
 3.9 mm to 8.8 mm, 0.98 mm apart. Each starts at its follower or output gear (the Date tube at the
-plate's front face) and runs to its ring's disc; each output gear is a solid ring round its own
+plate's front face) and runs to its ring's hub, where the ring's arms meet (step 28); each output gear is a solid ring round its own
 tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 
 ## Files
@@ -189,7 +189,7 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 - `ControlChannelTests/platesCommandShowsAndHidesThePlates`: every plate (the Earth's dome too) shown at first except the two covers;
   hiding the Circular Plate from the front changes the frame.
 - Four reference pictures re-approved in step 7d (owner, 2026-12-07), the three front ones again in
-  step 8e for the ring display's discs (owner, 2026-12-07); step 7e left them unchanged,
+  step 8e for the ring display's discs (owner, 2026-12-07) and in step 28 for its open rings; step 7e left them unchanged,
   the front plate covering its gearing.
 - The pin set on the wrong side of its gear (180° off) failed
   `trueSunFollowerPointsWhereThePointerDoes`, the pointer wandering 6.3° from its follower

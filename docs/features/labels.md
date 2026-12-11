@@ -203,7 +203,8 @@ shade of its part's tint.
   (`Connections`' name and class, `Evidence.fragment`). A new gear, or a part placed against a
   gear's face, must keep `GearLabelTests` passing (each label on its own metal, inside no other
   part); a face pressed against something gets no label (`GearLabels.Face.faces`, as the fixed
-  56's front). b0 is the only gear too small for one (`GearLabelTests.unlabelled`).
+  56's front). No gear is too small for one since step 28 drew b0 at q1's measured size
+  (`GearLabelTests.unlabelled`, empty, lists any that are).
 - The plates and brackets labelled, and on which faces, are listed in `PartLabel`; `PartLabels`
   finds what stands on and in front of each face from the drawn scene, at `PartLabels.moments`
   with each of `PartLabels.optionSets` (the label tests use the same lists). A part added against

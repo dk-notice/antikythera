@@ -32,21 +32,21 @@ shape is the 2021 model's, and the rails are this project's interpretation.
 ![The case from the front, with the front plates hidden](case.png)
 
 *From the front, 205 BC August 12, 13:21 UT, with the front plates hidden (`--plates
-back,main,circular,display,case`). The rails cross the box above and below the dial; the
+back,main,circular,display,case,dome`). The rails cross the box above and below the dial; the
 battens run down the sides of the Main Plate behind. The knob is outside the right wall.*
 
 ![The Front Cover over the dial](covers.png)
 
-*The same moment with the Front Cover shown (`--plates back,front,circular,display,main,case,front-cover`):
+*The same moment with the Front Cover shown (`--plates back,front,circular,display,main,case,dome,front-cover`):
 the plate in its moulding over the dial, the Parapegma Plates open above and below.*
 
 ## How to use it
 
 ```
-.build/release/Antikythera --render case.png --date -204-08-12T13:21 --view front --plates back,main,circular,display,case   # the picture above
+.build/release/Antikythera --render case.png --date -204-08-12T13:21 --view front --plates back,main,circular,display,case,dome   # the picture above
 .build/release/Antikythera --render side.png --view side --plates back,front,circular,display,main                         # the gearing from the side, case hidden
 scripts/control.sh plates back,front,circular,display,main                                                                # a running window: hide the case
-.build/release/Antikythera --render covers.png --date -204-08-12T13:21 --view front --plates back,front,circular,display,main,case,front-cover   # the second picture
+.build/release/Antikythera --render covers.png --date -204-08-12T13:21 --view front --plates back,front,circular,display,main,case,dome,front-cover   # the second picture
 scripts/control.sh plates back,front,circular,display,main,case,front-cover,back-cover                                    # a running window: both covers on
 ```
 
@@ -131,11 +131,12 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   - **Drawn:** the plate, 128.8 mm square and 2 mm thick (the Back Cover's thickness), in the
     moulding's opening, 0.5 mm behind the lip's face. The moulding: a 1.3 mm wall standing on the
     Dial Plate round a 165 mm square (the Dial Plate's height), a 1.3 mm lip across the front
-    from the wall to the plate, and a 3 × 1 mm bead round the opening. Its lip stands 23 mm in front
-    of the Dial Plate, the bead 1 mm more. The tallest part on the front, the Earth's dome, stands 17.6 mm out
-    (q1 under it, 16.9 mm), so the plate is 2.9 mm clear of it; with the 354 ring, whose lunar-day
-    pointer lifts the Moon's parts, 18.7 mm and 1.8 mm clear (measured in `CoverClearanceTests`'
-    scene, which keeps at least 0.3 mm in its four option sets). The wall stands 0.2 mm outside the calendar ring's
+    from the wall to the plate, and a 3 × 1 mm bead round the opening. Its lip stands 25 mm in front
+    of the Dial Plate, the bead 1 mm more. The tallest part on the front is the Earth's dome over
+    q1; with the 354 ring, whose lunar-day pointer lifts the Moon's parts, it stands 21.95 mm out,
+    so the plate is 0.55 mm clear of it (measured in `CoverClearanceTests`' scene, which keeps at
+    least 0.3 mm in its four option sets). Step 28 moved the moulding out 2 mm, from 23, for the
+    dome over q1 at its measured size: the least in whole millimeters (owner, 2026-12-10). The wall stands 0.2 mm outside the calendar ring's
     sink, 0.7 mm outside the Dial Plate's thumb buttons, and outside every pointer's reach, so it
     covers the Dial Plate's catches: the cover comes off before the Dial Plate can.
 - **What holds what** (`Connections`):
