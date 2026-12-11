@@ -6,41 +6,41 @@ comment. They are done together in a `/light-step` session. An entry says what w
 commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md](ideas.md).
 <!-- template:end intro -->
 
-- **The About panel doesn't credit the English translations** (**Planned: step 46**; 2026-12-10, step 27k, seen in
+- **The About panel doesn't credit the English translations** (**Planned: step 48**; 2026-12-10, step 27k, seen in
   v0.5's `--version`): it names the reconstruction, the studio light and Lepine, but not IJ2019's
   (CC BY 4.0) or IAM2016's (CC BY-NC 4.0) translations the Lettering setting shows. To do: a line
   for each in `AboutPanel`, as `ASSETS.md` credits them.
-- **The Callippic pointer is pale bronze** (**Planned: step 45**; 2026-12-08, step 21's outside review):
+- **The Callippic pointer is pale bronze** (**Planned: step 47**; 2026-12-08, step 21's outside review):
   `BackDialPointers.swift`, `dial.isHypothetical ? .paleBronze : .darkBronze`, where the front's
   hypothetical pointers (true Sun, Dragon Hand, lunar-day) are `.darkPaleBronze`. Readable as it
   is (rendered at 205 BC August 25, plain and evidence view). To do: `.darkPaleBronze`, and show
   the owner the changed `back-quarter-year` reference image before re-approving it.
-- **A doc picture shows the solid display discs** (**Planned: the light session before step 48**;
+- **A doc picture shows the solid display discs** (**Planned: the light session before step 50**;
   2026-12-10, step 28): `ring-markings.png` was captured from the window with a camera, before
   step 28 opened the rings and added the Moon's disc and before step 29 turned the zodiac the
   right way out (`parapegma.png` was re-captured then; `exploded-view.png`, the other picture
   this entry named, was re-rendered in step 31). To do: re-capture it with the recipe its page
   gives (or find one), and look that the caption still holds.
-- **The cutaway picture is from before the case** (**Planned: the light session before step 48**; 2026-12-09, step 24's docs check):
+- **The cutaway picture is from before the case** (**Planned: the light session before step 50**; 2026-12-09, step 24's docs check):
   `docs/features/cutaway-view.png` was made in step 19b with the recipe `train all`, `cutaway
   half 90`, `camera 70 15 110 0 0 15`, `capture`. Steps 31 and 32 re-captured it with that recipe
   at the epoch, for the moved back gears and then the hollow tubes: it frames the center tubes,
   with the Earth's dome and without the case. To do: find a recipe that shows the case too,
   re-capture, and write the recipe under the picture.
-- **The dome is missing from some lists of plates** (**Planned: step 45**; 2026-12-10, docs tidy, widened by an outside
+- **The dome is missing from some lists of plates** (**Planned: step 47**; 2026-12-10, docs tidy, widened by an outside
   review; the app's usage and help and the Settings table got it in step 27k): `Plate.earthDome`
   (`dome`) works, but `scripts/control.sh`'s help, `README.md`'s View bullet and
   `docs/features/case.md`'s `control.sh` sample line still leave it out (its `--render` lines got it
   in step 28). To do: add it there; better, build
   the usage and help lists from `Plate.allCases` (as `Plate.names` already is).
-- **UK spellings to US** (**Planned: the light session before step 48**; owner, 2026-12-10: fix all, no automated check): about 140 places in
+- **UK spellings to US** (**Planned: the light session before step 50**; owner, 2026-12-10: fix all, no automated check): about 140 places in
   code, tests and docs: moulding (also the part name "Front Cover moulding" and the identifiers
   `frontCoverMoulding`, `mouldingDepth`…), labelled, cancelled and cancelling (also the replies
   "cancelled …" and "Cancelled: nothing was kept."), greyed, licence, colour; `CLAUDE.md`'s own
   "labelled" too. Leave `docs/research.md` and quotations from the papers (F2021's "centre") as
   they are. A part name is a key in the code: rename with a script over quoted names, as step
   20a did, and run the full tests.
-- **Small hardening, from an outside review** (**Planned: the light session before step 48**; 2026-12-10, each checked in the code; none seen
+- **Small hardening, from an outside review** (**Planned: the light session before step 50**; 2026-12-10, each checked in the code; none seen
   failing):
   - `Shaders.metal`: `max(fwidth(c), 1e-6)` before the cut-face `smoothstep` (undefined when its
     edges are equal) and `1 / max(dfg.y, 1e-4)`.
@@ -59,20 +59,20 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
     `CGImageDestinationFinalize`; `control.sh` refuses `--socket` without a value and makes
     `video`'s path absolute as `capture`'s is; `make-release.sh` removes its temporary files in
     the `EXIT` trap.
-- **Credit the Aegean font in the About panel** (**Planned: step 46**; 2026-12-10, an outside review): it is public
+- **Credit the Aegean font in the About panel** (**Planned: step 48**; 2026-12-10, an outside review): it is public
   domain, so no credit is required; the README credits it, and the panel credits the CC0 studio
   light, so for consistency add George Douros's Aegean there.
 - **`scripts/check-tests.py` isn't marked executable** (**Planned: the light session before step
-  48**; 2026-12-10, step 30): `scripts/check-tests.py` gives "permission denied", while
+  50**; 2026-12-10, step 30): `scripts/check-tests.py` gives "permission denied", while
   `scripts/check-docs.py` runs; `python3 scripts/check-tests.py` works. Fix: `chmod +x`, committed.
-- **Two docs pictures are out of date** (**Planned: the light session before step 48**;
+- **Two docs pictures are out of date** (**Planned: the light session before step 50**;
   2026-12-10, step 31, noticed while regenerating the back's pictures):
   `docs/features/layout-front.svg` predates steps 28 and 29 (q1's circle is drawn 2.90 mm in
   radius, not 4.82, and the Parapegma's letters have moved since), and `docs/features/crank.png`,
   a crop of the side view, predates step 31's moved back gears. Fix: `--layout front.svg --face
   front --date -204-05-12T13:21`, and the crank page's `--render` line, cropped as before.
 - **Pictures from before step 32's wider arbor and tubes** (**Planned: the light session before
-  step 48**; 2026-12-11, step 32): step 32 re-made the pictures where its change shows
+  step 50**; 2026-12-11, step 32): step 32 re-made the pictures where its change shows
   (`main-drive-wheel`, `front-gearing`, `back-gearing-3d`, `frame`, `exploded-view`,
   `cutaway-view`, the Moon train's layout drawing). Left as they were, the difference being a
   few pixels at the center (the central arbor's end 4.2 mm across where arbor b's was 2 mm, the
@@ -80,3 +80,17 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   recipe), `labels.png`, `evidence-back.png`, both `circular-plate` pictures and the front
   dial's pictures. To do: re-make them with the others, and write `one-train.png`'s recipe
   under it.
+- **Three records the 2021 text corrects** (**Planned: the light session before step 50**;
+  2026-12-11, the line-by-line reading in `docs/research.md`): `FrontGearLayout.Layer.thickness`
+  marks Mercury's disk "chosen: as Venus's", but 1.0 mm is published for "the planetary disks"
+  [F2021-SI §6.2.2]; `FrontLayout.Ring.isHypothetical` and `docs/features/layout.md` (under the
+  rings' table) cite [F2021-SI p.2] for the planet rings having no physical evidence, which
+  that page says of the Callippic dial only; `CircularPlateLayout.spoke`'s comment could cite
+  [F2021 Fig. 3f], which gives each mechanism's spoke. To do: correct the two comments and the
+  citation (p.2's "some are hypothetical additions", or the page where the rings are inferred
+  from the Back Cover Inscription).
+- **One letter of the Back Cover Inscription's line 26** (**Planned: the light session before
+  step 50**; 2026-12-11, same reading): the 2021 authors revise IAM2016's uncertain ε to an
+  uncertain α, "to match the word Παρά" [F2021-SI p.6]; `BackCoverInscription` engraves ε. To
+  settle first: whether the inscriptions follow IAM2016's edition throughout or take 2021's
+  revisions where it makes them.

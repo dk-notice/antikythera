@@ -103,8 +103,24 @@ Used in step 30 to check where the back axes stand
 pixels each axis was read at, and two marked pictures) and the small viewers used, in
 `reference/tools/` (`ctview.swift` projects a range of slices with a pixel grid and marks).
 
-Not in hand: Supplementary Videos S1 to S3 of F2021 (CC BY-NC, Tony Freeth). The paper's page
-streams them; PubMed Central (PMC7955085) lists them as files.
+Used again in the research session of 2026-12-11, for the back layers' depths, b1's brackets,
+spacers and spokes, and f1's size ([research.md](docs/research.md#dimensions-and-rendering-references),
+"Depths and places on the CT"): `reference/PAK2018-CT/places-check/` holds the pixel readings
+(its `README.txt`) and the marked pictures, and `reference/tools/` the tools written for it (`teeth.swift` finds a gear
+by its tooth count; `ctplane.swift`, `polar.swift` and `reslice.swift` draw leveled slabs,
+unwrapped views and sections; `mkvol.swift` joins the slices into one 2.2 GB volume for them,
+made in a scratch folder and not kept).
+
+## The 2021 paper's videos, kept for looking (not in git)
+
+`reference/F2021-videos/` holds Supplementary Videos S1 to S3 of F2021 as screen recordings of
+the paper's page (owner, 2026-12-11): `01.mov` (2 min 50 s: the gearing on b1 and the Circular
+Plate built up part by part, then the dials), `02.mov` (50 s: the finished gearing turned
+round, edge on at about 0:10 and 0:37) and `03.mov` (53 s: the whole machine pulled apart and
+closed again), each 4096 × 2570 pixels, 3.4 GB together; taken to be S1 to S3 in that order.
+License: CC BY-NC (Tony Freeth). Looked at, never copied in. All three are perspective views:
+they show which part goes where and in what order, not sizes. `reference/tools/frames.swift`
+writes frames of a video as pictures.
 
 ## Reading the papers
 

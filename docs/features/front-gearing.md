@@ -27,7 +27,8 @@ Between b1 and the Strap, back to front:
 
 The layers fill the 15.0 mm between b1's central disk and the Strap [F2021-SI §6.2.2], with
 0.175 mm above b1's central disk, between each pair, and under the Strap. F2021-SI counts nine
-layers there; the disks, followers and the D-plate are counted here as layers of their own. At the Moon pointer, b0 on the mean Sun's tube turns
+layers there, the disks and the D-plate among them [F2021-SI §6.2.2]; the two more here are the
+followers, each in a layer of its own (chosen: the paper doesn't say where its followers lie). At the Moon pointer, b0 on the mean Sun's tube turns
 the crown gear q1 set in the pointer, which turns the phase sphere's axle [F2021-SI §6.2.6; W2006].
 
 ## How to use it
@@ -192,10 +193,22 @@ b1's central disk and rivets, the pillars, and q1 (Fragment C).
   the Moon pointer with nothing on it.
 
 - The axle has no bearings, straps or groove drawn: it lies half sunk in the pointer's front face.
-- Venus's idler 26 is where the layout puts it, 11.25 mm from the axis. The 2021 render
-  [F2021-SI Fig. S22e] shows it further out (about 15 mm, by eye on a small render), so the
-  tubes' thin 0.35 mm walls may be tighter than the original needed. Checking the pin gears' and
-  idlers' places against the figures is planned.
+- Both pin gears stand on the Strap's center line, where the 2021 model has them over their
+  spokes, 11° clockwise of it: r1 over Spoke D and Mercury's 20 over Spoke B, on the plan
+  [F2021-SI Fig. S21a] and in the text [F2021-SI Fig. S22 caption, §6.2.5, §6.2.8]. So Venus's
+  idler 26 is drawn 11.25 mm from the axis, 13.6 mm on the plan, and the tubes' 0.35 mm walls
+  are thinner than they need be. Checked on 2026-12-11; step 38 moves them (owner, 2026-12-11); moving them was
+  tried and undone ([research.md](../research.md#dimensions-and-rendering-references),
+  "Mercury's and Venus's gears in the 2021 figures").
+- The stack is looser than the text's: every layer stands 0.175 mm from the next, where the
+  paper has Venus's disk and r1 "riveted together", the D-plate "soldered to the Strap", and a
+  "close-packed design" throughout [F2021-SI §5.4, §5.5.2]. The D-plate is a plain rectangle
+  with r1 on its middle line; the paper reconstructs it "as asymmetrical", its straight edge
+  about 3 mm longer on one side of the arbor, to carry the idler 26. Mercury's 40 and 20 arbors end at the Strap's back face; the paper lets them come
+  through. The mean Sun's bar lies flat across the top of Spoke D's block, 2 mm above the
+  block's hole, with no pin. Checked on 2026-12-11; step 38 joins them, the other gaps staying (owner, 2026-12-11); the
+  two joins were tried and undone ([research.md](../research.md#dimensions-and-rendering-references), "The
+  2021 text read line by line against the model").
 - Venus's bracket is a plain post and arm: its shape isn't published. Spoke A's countersink
   isn't drawn (owner, 2026-12-08).
 - Spoke D's block is drawn as a box, without its taper or pin hole.

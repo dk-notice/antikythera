@@ -319,9 +319,10 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   `stroke-opacity`, all plain SVG 1.1.
 - The planet rings' radii against anything but the 2021 figure: they are the 2021 model's design.
 - The short pillars' exact places against Fragment A's photographs.
-- The axes' places on the CT more closely than about 2 mm: each center was found by eye on a
-  slice of Fragment A's scan (step 30). Axes n, o, p and the Callippic axis are in Fragment B or
-  lost, and were not looked for on a scan.
+- Axes n, o, p and the Callippic axis are in Fragment B or lost, and were not looked for on a
+  scan. The others were found by eye on a slice of Fragment A's scan (step 30, good to about
+  2 mm) and again by fitting each gear's teeth (2026-12-11, [research.md](../research.md#dimensions-and-rendering-references), "Depths and places on the CT"):
+  the two agree to about 1 mm, but for d.
 
 ## Known limits
 
@@ -336,8 +337,10 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - The front face's drawing shows the ring display's rings as circles only, with the Date pointer: not their stones, the Sun's and
   Moon's pointers, synodic marks, Age of the Moon scale or the Earth's dome (step 26c,
   [front-dial.md](front-dial.md)), which turn with the rings.
-- The chosen axes stand where their gears' sizes put them, up to 2.9 mm from where the CT has
-  them (d: on the CT c and d are 18.3 mm apart, 2.2 mm more than c2's and d1's pitch radii give).
+- The chosen axes stand where their gears' sizes put them, up to 2.9 mm from where step 30 read
+  them on the CT (d). The tooth fit of 2026-12-11 puts d at −9.5, −40.0, 2.8 mm from where it is
+  drawn, and c and d 15.6 mm apart, as c2's and d1's pitch radii give (16.1); step 30's by-eye d
+  had them 18.3 mm apart.
 - k1 and k2 aren't in the back face's drawing: they turn with the e3/e4 table (`LunarTable`). A
   train's drawing shows them where the table has carried them.
 - With the Strap 11° off the spokes and as wide as the D-plate, one short pillar of each pair
@@ -351,7 +354,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   unlabelled, their names running across the drawing; a train's drawing names them.
 - A train's drawing shows pitch circles, not teeth, and not which layer a gear turns in: gears on
   one axis lie inside one another. Each gear's layer, and the trains as a diagram, are later steps
-  (the exploded view, step 19; the gear-train schematic, step 57).
+  (the exploded view, step 19; the gear-train schematic, step 59).
 - A planet's opposition stone isn't marked in a train's drawing, only its stone.
 
 ## Decisions

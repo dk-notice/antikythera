@@ -161,7 +161,8 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 
 ## Not checked
 
-- The chosen depths, spokes and front plate place against the CT of Fragment A.
+- The chosen spokes and front plate place against the CT of Fragment A. (The depths were
+  measured on it on 2026-12-11: "Known limits".)
 - Whether the teeth's flanks cross while both tips stay in gaps: the test checks the tips only.
 - Where k1 and k2 really sit on e3, and how k2's axle and e4 are held: chosen, not measured on the CT.
 - The bracket and posts were looked at from the back with the back plate hidden, in the window
@@ -170,6 +171,15 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 
 ## Known limits
 
+- The layers stand deeper than Fragment A's CT has them: 22.95 mm from b1's middle to the back
+  plate's front face as drawn, about 16.2 mm on the CT, where the gears lie face to face and
+  share depth (b2 spans both l1's and l2's). The order of the layers and the Main Plate's place
+  and thickness agree. Each gear's depth: [research.md](../research.md#dimensions-and-rendering-references), "Depths and places on the CT"
+  (measured 2026-12-11; step 33 moves the layers to these depths, owner, 2026-12-11). The 2021 animation spaces them more loosely
+  than either: e3 about 14.5 mm behind b1's back face in an edge-on frame of Video S2, 12.2 as
+  drawn, 9.2 on the CT.
+- f1 is drawn at the 2006 table's size (tips 14.6 mm); on the CT its tips are 13.5 to 13.8 mm
+  out and e and f 62.3 mm apart, which fits Table S8's f1 (the same place).
 - k2's bracket and e4's posts are our interpretation: no paper shows how either was held.
 - The Main Plate and the arbors' bearings: [frame.md](frame.md); what holds the plates:
   [case.md](case.md).

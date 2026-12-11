@@ -100,7 +100,7 @@ All 30 surviving gears, measured on the 2005 X-ray CT. Teeth, pitch radius, thic
 | q1 | 20 (contrate) | 5.3 ± 0.2 (outer) \[F2006-SN Notes 3, p.14\] | – | – | – | 20 | definite |
 | r1 | 63 | 16.4 | 1.6 | 0.521 | (Venus idler 26) | 63 | definite |
 
-Meshing partners in brackets are hypothetical gears. Tip and root radii are also in Table S8 (e.g. b1 65.0 / 63.8 mm). r1 is the Fragment D gear; 61 of its teeth survive, which fixes 63 \[FJ2012 p.\~38; F2021-SI p.35\]. Where 2006 and 2021 differ (e5: best fit 52 in 2006, 50 in 2021), the 2021 count is the one the model uses. One size is taken from 2006 instead: Table S8 prints f1's outer radius as 12.9 mm and its inner as 13.6, the outer the smaller, and its pitch 13.2 and module 0.499 follow from them; the 2006 table has inner 13.6, outer 14.6 and tips at 14.0 ± 0.2 on average \[F2006-SN Notes 3, p.14\]. Table S8's 12.9 looks like a misprint (it is e6's inner radius, in the row above), so the app draws f1 at 13.6 / 14.6 mm, pitch 14.1, module 0.532, within 1% of e4's 0.526 (owner, 2026-12-10; step 31).
+Meshing partners in brackets are hypothetical gears. Tip and root radii are also in Table S8 (e.g. b1 65.0 / 63.8 mm). r1 is the Fragment D gear; 61 of its teeth survive, which fixes 63 \[FJ2012 p.\~38; F2021-SI p.35\]. Where 2006 and 2021 differ (e5: best fit 52 in 2006, 50 in 2021), the 2021 count is the one the model uses. One size is taken from 2006 instead: Table S8 prints f1's outer radius as 12.9 mm and its inner as 13.6, the outer the smaller, and its pitch 13.2 and module 0.499 follow from them; the 2006 table has inner 13.6, outer 14.6 and tips at 14.0 ± 0.2 on average \[F2006-SN Notes 3, p.14\]. Table S8's 12.9 looks like a misprint (it is e6's inner radius, in the row above), so the app draws f1 at 13.6 / 14.6 mm, pitch 14.1, module 0.532, within 1% of e4's 0.526 (owner, 2026-12-10; step 31). Fragment A's CT has since been read for it (2026-12-11, "Depths and places on the CT" below): f1's tips are 13.5 to 13.8 mm out, which fits Table S8 with its two radii swapped (outer 13.6, inner 12.9), not the 2006 size; the app draws the 2006 size until step 34 (owner, 2026-12-11).
 
 ## Gear trains
 
@@ -288,6 +288,234 @@ c 0.1), which a test holds ([layout](features/layout.md)). The e–f distances a
 Table S8 has it; drawn with the 2006 table's larger f1 ("Surviving gears", above), e and f stand
 63.85 mm apart.
 
+**Depths and places on the CT** (research session, 2026-12-11; no code changed)
+
+The same slices, read with tools that fit instead of judging by eye: a gear is found by its
+tooth count (along a circle through the teeth, brightness repeats once per tooth, so that one
+frequency is strong only at this gear's center, radius and depth), and depths are read in a
+frame leveled to the gear train.
+
+- **Scale:** 0.1011 mm a pixel again, from a second length: b1's 223 tooth tips fit a circle
+  643 px in radius, 65.0 mm \[F2021-SI Table S8\]. Step 30's "b1's rim 123 mm across" was a
+  misreading: no single slice shows the whole rim (next item).
+- **Tilt:** the slices are not parallel to the plates. The gears behind b1 lie in a plane about
+  2.8° from the slices (0.020 slices a pixel across the image, 0.045 down it, each ±0.01), and
+  b1 itself lies about 2° out of that plane: in the fragment b1 is no longer parallel to the
+  Main Plate. Depths below are measured from b1's middle plane at axis b, along the gear
+  train's own normal; they are good to about 0.3 mm near b and 0.6 mm at the bottom of the
+  fragment.
+- **The axes again, as a control:** centers from the tooth fits, in millimeters from b as in the
+  table above: m 0.2, 45.7; l 19.3, 15.0; e 15.0, −10.8; c −5.4, −24.9; d −9.5, −40.0;
+  f 20.3, −72.9; g 0.0, −80.2; h −15.8, −86.2; i −23.9, −72.9. All but d are within about 1 mm of
+  step 30's by-eye places; d is 2.5 mm higher, which puts c and d 15.6 mm apart, as c2's and
+  d1's pitch radii give (16.1): step 30's 18.3 was its by-eye d. Each is still within 3 mm of
+  where it is drawn.
+
+Depths, in millimeters behind b1's middle plane (front face to back face of the teeth, then the
+middle), against the middle of the layer each gear is drawn in:
+
+| Part | On the CT | Drawn | Drawn deeper by |
+|---|---|---|---|
+| b1 | −1.2 to 1.2 (2.5 thick; 2.7 published) | 0 | |
+| l1, c1, b2 | 1.8–3.1, 2.1–3.3, 2.6–3.9 (middles 2.4, 2.6, 3.1) | 2.9 | −0.2 to 0.5 |
+| c2, m1, l2 | 2.6–3.9, 2.9–4.0, 3.7–4.8 (3.2, 3.4, 4.1) | 5.65 | 1.6 to 2.5 |
+| Main Plate | faces at about 5.4 and 7.5: 2.0 to 2.1 thick | 7.25 and 9.25 (2.0 thick) | about 1.8 |
+| m2, e1, b3 | 7.0–8.1, 7.6–8.4, 7.6–8.9 (7.5, 8.0, 8.1) | 10.55 | 2.5 to 3.1 |
+| d2, e2 | 8.6–10.4, 8.9–10.2 (9.3, 9.5) | 12.5 | 3.0 to 3.2 |
+| e3 | 10.5–11.9 (11.0) | 14.25 | 3.3 |
+| f1, e4 | 11.4–12.4, 12.2–13.7 (11.9, 12.8) | 16.1 | 3.3 to 4.2 |
+| e5 and e6 | 13.2–14.2, one 50-tooth signal | 16.1 and 18.0 | |
+| g1, f2 | 13.0–14.1, 13.2–14.1 (13.5, 13.6) | 18.0 | 4.4 to 4.5 |
+| h1, g2 | about 14.1 and 14.5 | 19.95 | 5.5 to 5.9 |
+| i1, h2 | 14.6–15.8 (15.2), about 15.0 | 21.85 | 6.7 to 6.9 |
+| back plate, front face | about 16.2 (±0.4) | 22.95 | about 6.7 |
+
+d1, g2 and h2 are too small for the tooth fit; g2, h1 and h2 were placed on leveled slabs
+0.8 mm apart, where each shows with its teeth, in mesh with its partner.
+
+- **The order is the 2008 diagram's** \[F2008-SI Fig. 14\] wherever it can be told, and the
+  Main Plate stands where it is drawn, between m1 and m2, about 2.0 mm thick, the thickness
+  chosen for it.
+- **The back half is drawn 6.7 mm too deep:** 16.2 mm from b1's middle to the back plate on
+  the CT, 22.95 as drawn. The fragment is not squashed: on axis e the stack from e1's front to
+  e6's back measures 6.6 mm, and its six gears' published thicknesses add up to 6.3
+  \[F2021-SI Table S8\], so they lie face to face. The 2021 text says so in words and in a number: "the gears and
+  spacers throughout the Mechanism had their faces in contact with each other", not
+  "separated by air spaces", and "there are five layers of gears below the Main Plate, which
+  are packed into a depth of about 8.0 mm" \[F2021-SI §5.5.2\]. On the CT the five layers
+  from e1 to g1 and f2 take about 7 mm; as drawn, layers 3 to 7 take 9.1 mm. The drawn
+  depth has two sources: a 0.4 mm gap between layers (chosen, step 4a), 4.4 mm over eleven
+  gaps; and every layer made as thick as its thickest gear, where the real gears share depth
+  (b2, 2.3 mm thick, spans the depth of both l1 and l2). Tried and undone: with the gap at
+  0.1 mm the back plate comes 3.3 mm forward and two tests fail, the lunar table's bracket
+  against layer 8 (`BackGearMeshTests/tableGearsHitNothing`) and the back reference picture.
+- **The 2021 animation is not packed like the fragment.** One frame of Supplementary Video
+  S2 shows the gearing edge on (0:36; a perspective view, scaled by b1's and e3's thickness,
+  good to perhaps 15%): e3's front face stands about 14.5 mm behind b1's back face there,
+  12.2 mm as drawn and 9.2 mm on the CT. So the model as drawn lies between the two: closing
+  it up follows the fragment and the text, and moves away from the 2021 animation.
+- **b1 to the Main Plate:** about 4.0 mm from b1's back face (b1 taken at its published
+  2.7 mm) to the plate at axis b, and 3.6 at 300°; drawn 5.9.
+- **The five spacers** form one ring, end to end, 51 to 58 mm from b: under the inner half of
+  b1's rim and reaching inside it, not two rings under the rim's middle (drawn 56.5–60.0 and
+  61.0–63.0 mm). The wide ones are 4 to 5 mm across, the thin ones 2 to 3, and they stand 2.8 to
+  4 mm tall (drawn 5.9), the thin ones on a bright base that looks like solder. Seen from the
+  front, clockwise from 12: upper right 50°–82° (a rivet at 70°), right 77°–135°, lower
+  136°–235° (a rivet hole at 142°), left about 255°–310°, upper left 280°–332°; drawn 45–80,
+  34–132, 135–232, 232–313 and 286–330. The lower one's ends are the least sure: b1's own rim
+  dips into that slab there.
+- **The four brackets** stand at 66.5°, 116°, 234° and 303.5° (±1.5°), 65 to 70 mm from b;
+  drawn at 66°, 115°, 238° and 308°. The lower left one shows its foot, about 12 × 6 mm, with
+  two rivets.
+- Tried and undone: the spacers and brackets put where the CT has them. The brackets pass
+  every test. All five spacers fail `FrameTests/spacersLieUnderB1sRim`, as they must: the test
+  holds them under the rim, and on the CT they reach inside it. The upper left one's top end
+  also comes within 0.3 mm of m1's teeth (`spacersAndBracketsClearTheGearsInFrontOfThePlate`),
+  so it would stop a few degrees short of 332°, as the drawn one already stops short.
+- **b1's spokes** stand at about 37°, 127°, 216° and 306° in the fragment (±2°), at right
+  angles to each other: 6° to 7° clockwise of 1, 4, 7 and 10 o'clock. It changes nothing drawn:
+  b1 turns, and its angle is counted from the spokes. Spoke B's hole is 27.1 mm out and Spoke
+  C's 26.3 (27.0 and 25.6 published); the rim's inner edge is 55 to 56 mm out (56.0); b1's
+  center, from its teeth, is 0.7 mm from arbor b's.
+- **f1 is the smaller gear:** its surviving teeth (about 100° of them) have tips 13.5 to
+  13.8 mm out and roots about 12.7 (±0.4, the center being fitted from a short arc), and e and
+  f stand 62.3 mm apart. That fits Table S8's f1 with its two radii read the other way round
+  (outer 13.6, inner 12.9, pitch 13.2: 49.5 + 13.2 = 62.7), and not the 2006 table's size the
+  model has used since step 31 (tips 14.6; e to f 63.85). See "Surviving gears". Tried and
+  undone: with f1 at tips 13.6, roots 12.9 and pitch 13.2 the full test run passes.
+- **Seen in passing** (not measured): d2, m1, b2 and the l gears look solid; e4 shows a rim
+  about 6 mm wide round a differently textured middle, so whether e3 and e4 are solid needs a
+  look before step 34 draws them so.
+
+The slice pixels, the tools and the marked pictures are beside the scan, outside git
+(`reference/PAK2018-CT/places-check/`).
+
+**Mercury's and Venus's gears in the 2021 figures** (research session, 2026-12-11)
+
+Where the 2021 model stands the gears between b1 and the Strap, from the text and from
+\[F2021-SI Fig. S21a\], a plan seen from the front, scaled by b1's 65.0 mm.
+
+- **Both pin gears stand over their spokes,** not on the Strap's center line: r1 over Spoke D
+  and Mercury's 20 over Spoke B, each within 0.1° on the plan, and 11.5° clockwise of the
+  Strap's line (5 to 7 mm off it, inside the Strap's 25.3 mm). The text agrees: Mercury's disk
+  is "above Spoke B", Venus's "above Spoke D" \[F2021-SI Fig. S22 caption\], Mercury's arbors
+  and pins need no recess "because there is no mechanism directly in front of the Strap on the
+  line of Spoke B" \[F2021-SI §6.2.8\], and the outputs are "aligned with the cardinal
+  directions, defined by the spokes on b1" \[F2021-SI §6.2.5\]. The model has
+  drawn both on the Strap's line since step 7c.
+- **The Strap** is 11.5° anticlockwise of the spokes on the plan (11° in the text, and as
+  drawn), its B end towards Spoke A, the way it is drawn. Neither paper gives the direction in
+  words.
+- **Venus's idler 26** is 13.6 mm from the axis on the plan (drawn 11.25). With r1 over
+  Spoke D the model's own sizes put it 13.75 mm out, its tips 6.5 mm from the axis.
+- **Mercury's idler 40** is 22.8 mm out on the plan, 8° anticlockwise of Spoke B. With the 20
+  over Spoke B, 36.0 mm out, Mercury's 89, 40 and 20 at the module chosen for them, 0.5, are
+  0.15 mm short of reaching (47.75 mm of gears for 47.9); at 0.51 they reach, the idler
+  23.1 mm out. The plan itself is not to scale here (its 20 is 38.3 mm out).
+- **Tried and undone:** both pin gears over their spokes, Mercury's three gears at module
+  0.51, and the nine tubes spaced evenly from the arbor to 8.8 mm with 0.5 mm walls. Of the
+  full test run only the two lines that hold the pin gears to the Strap's line failed
+  (`FrontGearLayoutTests/gearsStandOnTheirBearings`): nothing collided and every mesh held.
+- The paper's Supplementary Videos, in hand since this session as screen recordings (owner,
+  2026-12-11; `ASSETS.md`), show these gears only in perspective: they agree by eye and can't
+  be measured. Video S1 shows the order the parts go on.
+
+**The 2021 text read line by line against the model** (research session, 2026-12-11; no code changed)
+
+F2021 and F2021-SI were read sentence by sentence, with their figures and Tables S8 and S9,
+against what the app draws; each difference was then checked on the paper's page and in the
+code. Every tooth count, period relation and train, Table S8's sizes (but f1's, above), Table
+S9's pin geometry, the spokes' jobs, the Strap's 11°, the 15.0 mm and 9.7 mm spaces, the
+order of the tubes and of the rings, and the gear counts (34 in front of b1, 35 behind, 30
+surviving) agree. What differs or is open:
+
+*The text says one thing and the app draws another*
+
+- **The front gears are packed closer in the paper.** "We will follow a similar close-packed
+  design when we reconstruct the Cosmos gearing" [F2021-SI §5.5.2]; "nine layers" between b1
+  and the Strap, "some of the nine layers ... thinner than others —1.0 mm for the planetary
+  disks and the D-plate" [F2021-SI §6.2.2]; "nine closely-packed layers" [F2021 p.7]. The app
+  has eleven layers there with 0.175 mm between each (`FrontGearLayout.Layer`, `layerGap`,
+  step 7c). Its five gear layers, the bar, the two disks and the D-plate make the paper's
+  nine; the two more are the followers, each in a layer of its own. How the 2021 model fits
+  the followers isn't said: only that each lies behind its disk [F2021 Fig. 5c, d]. Between
+  the Strap and the Circular Plate the app has the paper's five layers, 0.53 mm apart
+  (`CircularPlateLayout.layerGap`).
+- **Venus's disk and r1 are one piece.** "The disk and gear are riveted together" and peened
+  onto their arbor [F2021-SI §5.4]; drawn as two layers 0.175 mm apart.
+- **The D-plate is soldered to the Strap** [F2021-SI §5.4, §5.5.1]; drawn 0.175 mm short of
+  it. It is reconstructed "as asymmetrical", its straight edge reaching "about 3 mm further
+  to the left than to the right" of the arbor, so the missing part can carry the idler 26
+  [F2021-SI §5.4]; drawn as a rectangle the Strap's width with r1 on its middle line, from 4 mm beyond r1 in
+  to the Strap's central hole (`FrontGearLayout.dPlateSpan`).
+  The two joins (the disk on r1, the D-plate on the Strap, the other gaps sharing what is
+  left) were tried and undone: nothing collided; the tests that hold a gap under the Strap
+  failed as meant (`FrontGearLayoutTests/layersFitBetweenB1AndTheStrap`,
+  `venusBracketStandsOnSpokeCsFlatAndHoldsItsArbor`), the D-plate's front lost its label
+  (`PartLabelTests/everyListedFaceIsLabelled`), and the exploded view's order test failed
+  throughout (`ExplodedViewTests/fullyApartEveryLayerIsClearAndEveryShaftStillReaches`).
+- **Jupiter's pin gear stands off its spoke.** "The eccentric pin-and-slot gears are arranged
+  with their outputs aligned on the spokes of b1 to aid calibration" [F2021-SI Fig. S23,
+  caption], and Fig. S23a draws the 43's axis on Spoke B's line, just outside the 65's, as it
+  does Mars's and Saturn's. The app turns Jupiter's 1.58 mm offset 235° round, so its idler
+  clears Mars's 64 and 38 (`CircularPlateLayout.offsetDirection`, chosen, step 7e): the 43's
+  axis is 1.3 mm off the spoke's line. Tried on the spoke and undone: Jupiter's 45 and 43
+  overlap by 0.21 mm (`CircularPlateLayoutTests/nothingCollides`), nothing else.
+- **The mean Sun's bar misses the block's hole.** The block on Spoke D is 5.0 mm high with
+  its hole "centred 2.3 mm from bottom" [F2021-SI Fig. S12d], "pierced to accommodate a fixing
+  pin", and the bar "bridges the fixed gears" [F2021-SI §6.2.6], whose tops are at least
+  3.8 mm above the spoke (the 1.2 mm central disk and two gears). Drawn, the bar is flat, from 4.3 to 5.8 mm above b1's face: it crosses the
+  block's top and no pin joins them. How the 2021 bar gets from the hole's height up over
+  the gears isn't said.
+- **Mercury's arbors may come through the Strap.** Its epicyclic gears' arbors and pins "do
+  not need to be recessed below the level of the Strap because there is no mechanism directly
+  in front of the Strap on the line of Spoke B" [F2021-SI §6.2.8], and Fig. S22h shows ends
+  on the Strap's front; drawn ending at the Strap's back face (`FrontGearLayout.arbors`). The
+  same sentence means Venus's are recessed, as drawn.
+- **The Sun's "ray" may be a sunburst.** The supplement reads the Back Cover Inscription's
+  line 22 as "a sunray of some sort or it may refer to a pointer" [F2021-SI p.5] and takes the
+  Sun as "portrayed with a 'ray', as in many mediaeval astronomical clocks (Supplementary
+  Fig. S2d-f)" [F2021-SI p.9], with the pointer named apart ("with 'ray' and 'pointer'"
+  [F2021 p.2]); Fig. 7 draws a golden sphere in a ring of rays, with a pointer. The app draws
+  the sphere and pointer only, and the plan's earlier reason, "the text's 'ray' is the pointer", read
+  more into the text than it says; step 41 draws the rays (owner, 2026-12-11).
+- **One letter in the Back Cover Inscription.** In line 26 the 2021 authors revise an
+  uncertain ε to an uncertain α, "to match the word Παρά" [F2021-SI p.6]; the app engraves
+  IAM2016's ε (`BackCoverInscription`).
+
+*Published, but recorded here as chosen (the values already agree)*
+
+- Mercury's disk, 1.0 mm thick: "the planetary disks" [F2021-SI §6.2.2].
+- The spoke each Circular Plate mechanism is in line with: [F2021 Fig. 3f]'s first column,
+  the spoke column of Fig. 3e carried on (A Saturn, B Jupiter, C Mars, D true Sun).
+- The planet rings' "no physical evidence" is cited to [F2021-SI p.2], which says it of the
+  Callippic dial only; p.2's "some are hypothetical additions" is the nearer wording.
+
+*In the text and not drawn*
+
+- r1's arbor: the cross hole beyond the D-plate "where a pin would have held the plate in
+  place", and its tip "finished in a shallow dome" [F2021-SI §5.4].
+- The rivets joining Venus's disk to r1 [F2021-SI §5.4].
+- A spacer on the back of the Moon phase cap, between it and the Dragon Hand, soldered on:
+  its trace survives in Fragment C [F2021-SI §5.5.2, Fig. S16d].
+- The "curved and profiled plate that supports the Zodiac scale", soldered to its back
+  [F2021-SI §5.5.1, Fig. S15].
+- The letters "ME" on the D-plate's soldered side [F2021-SI §5.5.1].
+
+*In the figures only*
+
+- **Four arms to a ring.** [F2021 Fig. 5c, d] and [F2021-SI Fig. S22i] draw Venus's and
+  Mercury's rings each on four straight arms; the app draws three (chosen, step 28).
+- **The Dragon Hand on a disc.** [F2021 Fig. 5b, 6f] draw the nodes' tube ending in a disc
+  that carries the hand, b0 coming through its middle; the app has a narrow hub
+  (`FrontDialLayout.dragonHub`). From the front the Moon's disc hides it.
+- **The planets' markers.** Fig. 7 draws balls ("little sphere" markers); the supplement
+  describes stones with "a smooth polished cabochon cut" [F2021-SI §2.3.2]; the app draws
+  low domes. Left: the text supports it.
+
+*The paper's own slips, where the app is right:* Table S8's f1 row (above), and Fig. S22e's
+caption, "40 ~ 24" for Mercury's 40 ~ 20.
+
 **The 2021 model's layers for the superior planets** (step 30: partly known)
 
 The text gives the outputs' order from the Strap to the Circular Plate: true Sun, Mars, Jupiter,
@@ -302,8 +530,9 @@ from a render at the paper's resolution:
   square-ended studs.
 
 The full order, layer by layer, would need Supplementary Video S1 ("how this 3D system is
-constructed"), which is not in hand: the paper's page only streams the three videos, and they
-were not fetched from another host (owner, 2026-12-10).
+constructed"). It is in hand since 2026-12-11 as a screen recording (`ASSETS.md`) and has not
+been read for this yet: it adds the Circular Plate's gears planet by planet from about 0:40 to
+1:40 (step 39).
 
 ## Disputes and alternative reconstructions
 
@@ -346,7 +575,7 @@ Nothing below blocks the core: the gear engine, ratios, calibration and astronom
 | Freeth 2014 supporting information (Tables S1–S6, Note S4) | Index-letter tables and revised glyph-time readings for the eclipse tests | Now in hand \[F2014-SI\] |
 | Planet calibration values | Starting phases of the five planets | Not published as numbers. Done in step 7a from JPL's sky at the epoch: [planets](features/planets.md) |
 | Other reconstructions' tooth counts (Wright; Freeth & Jones 2012 front; Voulgaris Draconic gearing) | Only if alternatives are wanted | Wright's papers (paywalled: Antiquarian Horology 2003–07, Almagest 2013); \[FJ2012\] (have) for the 2012 front |
-| The 2021 model's layer order for the superior planets | Step 37's layers | Supplementary Video S1 of F2021 (CC BY-NC), not in hand; what Fig. 6b shows is above |
+| The 2021 model's layer order for the superior planets | Step 39's layers | Supplementary Video S1 of F2021 (CC BY-NC), in hand since 2026-12-11 as a screen recording (`ASSETS.md`) and not yet read for this; what Fig. 6b shows is above |
 | Hypothetical back gears' modules | Exact drawing of n1–n3, p1–p2, m3, the Callippic gear | Choose modules that close each centre distance, as the 2021 authors do for theirs. Chosen in step 3a: [layout](features/layout.md) |
 
 ## Sources

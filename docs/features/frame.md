@@ -124,12 +124,19 @@ arbors stay.
 
 ## Not checked
 
-- The brackets' and spacers' places against the CT itself: they are read from a published figure
-  of a distorted fragment, to a few degrees.
+- The brackets' and spacers' sizes against the CT: only their places and the spacers' height
+  were measured on it ("Known limits").
 - How the plate looks and feels in the window by hand.
 
 ## Known limits
 
+- Measured on Fragment A's CT on 2026-12-11; step 33 redraws these as measured (owner, 2026-12-11) ([research.md](../research.md#dimensions-and-rendering-references), "Depths and places on the CT"):
+  the Main Plate is about 2.0 mm thick, as chosen, but about 1.8 mm nearer b1 (about 4.0 mm behind b1's
+  back face, drawn 5.9); the four brackets stand at 66.5°, 116°, 234° and 303.5°, within 5° of where
+  they are drawn; the five spacers form one ring 51 to 58 mm from b, end to end, 2.8 to 4 mm
+  tall, where they are drawn in two rings further out (56.5–60.0 and 61.0–63.0 mm) and 5.9 mm
+  tall. Their ends agree with the drawn ones to about 5°, but for the right one, which starts
+  at 77°, not 34°, and the left one (255°–310° against 232°–313°).
 - Every size of the brackets, spacers and plate thickness is chosen. No rivets are drawn.
 - Bearings that aren't drilled through are not drawn as holes: the arbor just ends inside the plate.
 - Gears on the central axis have a hole for the tube or arbor they sit on (b1, b2 and the fixed

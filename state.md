@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 32 done: shafts and tubes at their sizes)
+Updated: 2026-12-11 (two research passes done and merged; the owner agreed their findings as steps 33 and 38 and items in later steps; next is step 33)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -31,7 +31,8 @@ Keeping it short without losing anything:
   right way out, no editorial bars on the Front Cover, Parapegma col. ii x+8's blank); step 30
   done (research and decisions, no code): the central arbor 2.1 mm in radius, the Moon cylinder
   at Wright's 60 mm, the moulding standing 38.3 mm (owner, 2026-12-10, the last two), the 2021
-  model's layers only partly known (the paper's videos are not in hand), and, measured on
+  model's layers only partly known (the paper's videos, in hand since 2026-12-11, are not yet
+  read for them), and, measured on
   Fragment A's CT, back axes e, c, d and f on the wrong side or off. Each number is in
   `docs/research.md` and in the step that uses it. Step 31 done: e, c, d and f moved to the CT's
   sides, each within 3 mm of its place there and held by a test; f1 at the 2006 table's size;
@@ -40,27 +41,36 @@ Keeping it short without losing anything:
   the Moon pointer, b1 and b2 on the fixed tube, every tube hollow, holes in the gears on the
   axis, Spoke B's and C's holes and arbors at their measured sizes. It found Venus's idler 26
   nearer the axis than the 2021 render draws it, so the inner four tubes have 0.35 mm walls
-  (owner, 2026-12-11: [front-gearing.md](docs/features/front-gearing.md)). Next a research
-  session, not a numbered step (owner, 2026-12-11): the back half's depths and directions
-  checked on the CT, and Mercury's and Venus's pin gears and idlers against the 2021 figures
-  (`docs/plan.md`, after step 32); then step 33, the back gears as found. Then
-  batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
+  (owner, 2026-12-11: [front-gearing.md](docs/features/front-gearing.md)). Two research
+  passes after it (owner, 2026-12-11; no code): the back half measured on Fragment A's CT and
+  Mercury's and Venus's gears on the 2021 figures, then F2021 and its supplement read line by
+  line against the model ([research.md](docs/research.md#dimensions-and-rendering-references),
+  "Depths and places on the CT", "Mercury's and Venus's gears in the 2021 figures", "The 2021
+  text read line by line against the model"). The axes, the layers' order, the Main Plate and
+  every count, train and published size hold. What differs the owner agreed on 2026-12-11, and
+  it is now in `docs/plan.md`: step 33 (the back layers at the fragment's depths, 6.7 mm
+  shallower, with e3 and e4 one piece and b1's spacers and brackets as measured), step 38 (the
+  gearing between b1 and the Strap: both pin gears over their spokes, Mercury at module 0.51,
+  even tubes with 0.5 mm walls, the disk on r1 and the D-plate on the Strap), and items in
+  steps 34 (f1 at Table S8's size), 36, 39, 40 and 41. Every later step moved up one or two
+  numbers. Next: step 33. Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
-  2026-12-10); batch 6 has fourteen steps before its checks, past the 3–5 rule, kept together as one fidelity
+  2026-12-10); batch 6 has sixteen steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
   reordered to build up (axes, shafts and tubes, gears, pointers, b1's details, markings; then
   the front from the back forwards; then the case, the tags and an audit) and renumbered in
-  whole numbers, 31 to 44, every later step moving up (owner, 2026-12-10: `docs/plan.md`). Every tweak and bug is marked with the step that takes
-  it, or with the light session planned before step 48, except the GPU-error flake, which is
+  whole numbers, every later step moving up (owner, 2026-12-10), and again when steps 33 and 38
+  were added (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
+  it, or with the light session planned before step 50, except the GPU-error flake, which is
   watched (`docs/bugs.md`).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
-  gave steps 28, 29, 33, 34, 36 and 42; its b1 and Fragment D details are steps 32 and 35.
+  gave steps 28, 29, 34, 35, 37 and 44; its b1 and Fragment D details are steps 32 and 36.
 - A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
   parts in seven kinds: gears, shafts and tubes, linkages, frame, case and covers, indicators,
   markings): every tooth count, pin distance and surviving gear's size matched its source; what
   it found wrong or open went to step 30 (the shared numbers and the chosen back axes, done) and
-  is in steps 31 (the four back axes, moved), 32 (tubes and arbors), 37 (the superior planets'
-  gears), 38 and 39 (the Moon cylinder, the moulding, the front pointers and stones); step 43
+  is in steps 31 (the four back axes, moved), 32 (tubes and arbors), 39 (the superior planets'
+  gears), 40 and 41 (the Moon cylinder, the moulding, the front pointers and stones); step 45
   repeats the review as an audit.
 - A test-suite review (2026-12-10, not a numbered step): a full run's tests 253.6 s to 19.7 s
   (one shared scene for the App tests, a faster label test), eight duplicate tests removed,
@@ -105,7 +115,7 @@ Only what a step in any area must respect, one line each, with who decided and w
     [CDC2016] as a setting, its Earth–Moon : Earth–Sun ratio defaulting to Aristarchus's 19:1.
     Freeth's four-gear version (same output as two gears) is not offered.
   - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
-    step 72, from the zodiac marks measured in [ECT2010] (in hand).
+    step 74, from the zodiac marks measured in [ECT2010] (in hand).
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.
@@ -199,7 +209,7 @@ later batches.
 
 ## Open questions
 
-- None open.
+None.
 
 ## Known limits
 

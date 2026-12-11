@@ -90,6 +90,11 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
 - `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, 92 days after the epoch.
 - A 1° error planted in b1's angle made both reference images fail, with about 1.9% of pixels
   changed against 0.2% allowed (one-off, step 1).
+- On Fragment A's CT, b1's 223 tooth tips fit a circle of 65.0 mm at the scan's scale; its
+  spokes stand at about 37°, 127°, 216° and 306° (±2°), 6° to 7° clockwise of the hours, at right
+  angles; Spoke B's hole is 27.1 mm out and Spoke C's 26.3; the rim's inner edge is 55 to 56 mm
+  out (one-off, research session of 2026-12-11:
+  [research.md](../research.md#dimensions-and-rendering-references), "Depths and places on the CT").
 - Rendered and looked at by eye at the epoch and a quarter year later, front and back: the
   holed spokes move clockwise from the front, anticlockwise from the back (one-off, step 1).
 
