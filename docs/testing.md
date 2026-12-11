@@ -6,13 +6,13 @@
 forms. The full log is `build/test.log`. A full run ends with the tests' time per target:
 
 ```
-Tests took 20.1 s: ModernSkyTests 0.0 s, MechanismTests 6.0 s, GeometryTests 1.7 s, ArchitectureTests 0.1 s, AppTests 12.2 s.
+Tests took 19.7 s: ModernSkyTests 0.0 s, MechanismTests 6.0 s, GeometryTests 1.7 s, ArchitectureTests 0.1 s, AppTests 11.9 s.
 ```
 
 ## Keeping the suite lean
 
 - **Budget:** a full run's tests take at most 60 s (owner, 2026-12-10); `scripts/test.sh` warns
-  above it. Measured 2026-12-10: 253.6 s before the test-suite review, 20.1 s after.
+  above it. Measured 2026-12-10: 253.6 s before the test-suite review, 19.7 s after.
 - **The App tests run one after another** (their suites are `@MainActor`), so their time adds up;
   in a full run's log a main-actor test's time includes its wait, so time a slow suite alone
   (`scripts/test.sh <Suite>`).

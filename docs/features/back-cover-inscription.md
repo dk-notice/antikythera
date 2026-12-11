@@ -137,7 +137,6 @@ line's Greek letters stay where `lettering` puts them.
     brackets, typed again separately in the test; bars only over Σ and Λ in Part II line 3.
   - `eachLetterStandsInItsPlace`: each surviving letter drawn once, in order, at its place times
     2.2 mm from its line's start, read from the front; 55 lines placed.
-  - `everyLetterIsDrawn`: every letter has an outline in the font, Ϛ and L included.
   - `lettersReadFromTheFront`: Γ's bar reaches right of its stem, towards larger x.
   - `everyLetterIsOnTheCoverClearOfItsCatches`: every point of every letter and bar is on the
     cover, at least 2 mm from its left edge, and 0.3 mm clear of the four catches.

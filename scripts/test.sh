@@ -2,6 +2,7 @@
 # Build Antikythera and run its tests (Swift Testing, through SwiftPM), printing only a short summary.
 #
 #   scripts/test.sh                       all tests
+#   scripts/test.sh <Target>              one test target (a folder under Tests/), e.g. scripts/test.sh MechanismTests
 #   scripts/test.sh <Suite>               one suite, e.g. scripts/test.sh ArchitectureTests
 #   scripts/test.sh <Suite>/<test>        one test,  e.g. scripts/test.sh ArchitectureTests/mechanismNeverReadsTheClock
 #   scripts/test.sh --debug [<filter>]    build without optimization: slower tests, but a crash
@@ -78,7 +79,7 @@ if [ "$1" = --debug ]; then
 fi
 
 if [ $# -gt 1 ]; then
-    echo "usage: scripts/test.sh [--debug] [<Suite> | <Suite>/<test>]" >&2
+    echo "usage: scripts/test.sh [--debug] [<Target> | <Suite> | <Suite>/<test>]" >&2
     exit 2
 fi
 

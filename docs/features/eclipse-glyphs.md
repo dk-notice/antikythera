@@ -83,13 +83,12 @@ committed; the tests never use the network.
 ## How it was checked
 
 - `EclipseGlyphsTests/theModelGeneratesF2014sTableCellByCell`: the rule gives exactly the 38 lunar
-  cells, 28 solar cells and 51 index letters of F2014's full table [F2014-SI Fig. S10].
+  cells, 28 solar cells and 51 index letters of F2014's full table [F2014-SI Fig. S10], so also
+  the rule's exclusions: cell 38 (the month-after rule) and cell 2's solar prediction (8 EYu
+  south) left out, cell 31 (5 EYu south) kept.
 - `EclipseGlyphsTests/everySurvivingGlyphAndIndexLetterIsGenerated`: the 11 lunar and 11 solar
   glyphs read on the fragments [F2014-SI Table S2], and the 17 index letters read there (red in
   [F2014-SI Fig. S10]), are each generated in their cell.
-- `EclipseGlyphsTests/theConsecutiveMonthAndSouthernLimitsExcludeGlyphs`: cell 38 (excluded by
-  the month-after rule) and cell 2's solar prediction (8 EYu south) are left out, while cell 31
-  (5 EYu south) is kept.
 - `EclipseGlyphsTests/aGlyphsFullAndNewMoonAreWhereThePointerSaysTheyAre`: at the moments
   computed for a glyph, the Saros pointer (`BackDials`, through the gearing) is exactly 17 and 36
   of 38 units through the cell, in four cycles from −3 to 2.

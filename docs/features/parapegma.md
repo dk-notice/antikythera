@@ -169,7 +169,6 @@ fitted is shared with the other inscriptions ([english-lettering.md](english-let
     –6–, –14–), the next surviving letter stands after them.
   - `eachLetterStandsInItsPlace`: each surviving letter drawn once, at its place times its line's
     pitch, read from the front, top up.
-  - `everyLetterIsDrawn`: every letter has an outline, Ϛ included.
   - `everyLetterIsOnItsPlateClearOfTheRivets`: every point of every letter is on its plate, inside
     its column, and clear of both rivets.
   - `lettersDontTouch`: no two letters' boxes overlap.

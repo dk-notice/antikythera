@@ -122,8 +122,6 @@ shade of its part's tint.
 
 ## How it was checked
 
-- `GearLabelTextTests/eachLabelSaysNameTeethAndSource`: the three kinds of source, the four
-  fragments, a name that already gives its teeth.
 - `GearLabelTextTests/everyLabelComesFromTheGearsData`: every gear's full label starts with its
   name, gives its teeth, and ends with the source its `Connections` class gives.
 - `GearLabelTests/everyGearIsLabelledOnEachFace`: every gear drawn has a face to label and the
