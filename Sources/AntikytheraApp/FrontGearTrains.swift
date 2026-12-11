@@ -67,7 +67,7 @@ struct FrontGearTrains {
                     CircularPlateLayout.pinGearIsOnHub(planet)
                         ? SpokeLayout(rimInnerRadius: CircularPlateLayout.studHubRadius(planet), spokeWidth: 0, hubRadius: 0, count: 0)
                         : nil
-                } ?? SpokeLayout.back(for: spec)
+                } ?? SpokeLayout.ring(for: spec)
                 // A gear on the central axis has a hole for its tube (step 32).
                 let bore = FrontGearLayout.centralBore(of: spec.label)
                 mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: spokes, bore: bore))

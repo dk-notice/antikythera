@@ -50,8 +50,8 @@ public enum LunarTable {
     /// face. k2's arbor needs a bearing behind k2: "a bridge, since part of this survives along
     /// with a pierced lug and pin for attachment to e3" [FJ2012 §2.4.3, Fig. 9]. No paper gives the
     /// bridge's shape or sizes, so it is drawn as a strip a gap behind k2, from past k2's arbor
-    /// straight out to a lug standing on the table at the middle of e4's 4 mm rim
-    /// (`SpokeLayout.back`), outside everything that turns on the table. Every size is chosen.
+    /// straight out to a lug standing on e4's rim, 2 mm inside its roots, outside everything that
+    /// turns on the table. Every size is chosen.
     public static let lugDistance = GearSpec.back("e4")!.rootRadius - 2.0  // chosen (step 8e)
     /// The lug, a block: along the bridge (radial) and across it.
     public static let lugLength = 2.0, lugWidth = 2.4  // chosen (step 33)
@@ -72,15 +72,15 @@ public enum LunarTable {
     public static var lugSpan: ClosedRange<Double> {
         bridgeSpan.lowerBound...BackLayout.span(of: "e4").lowerBound
     }
-    /// A point on the table, `distance` from e and `degrees` clockwise from k1's spoke, at `moment`.
+    /// A point on the table, `distance` from e and `degrees` clockwise from k1's direction, at `moment`.
     public static func onTable(_ distance: Double, _ degrees: Double, at moment: Moment) -> PlanePoint {
         BackLayout.axis("e").position.moved(distance, clockwiseFromTwelve: tableAngle(at: moment) * 180 / .pi + degrees)
     }
 
     // MARK: Where k1 and k2 are
 
-    /// The table's angle: e3's, radians clockwise seen from the front. k1 sits on e3's first
-    /// spoke, which points to 12 o'clock with e3 unturned (`GearSpec.firstSpoke` is 0).
+    /// The table's angle: e3's, radians clockwise seen from the front. k1's axle stands on e3,
+    /// a solid disc, straight up from e (12 o'clock) with e3 unturned.
     public static func tableAngle(at moment: Moment) -> Double {
         BackGearAngles.angle(of: "e3", at: moment)
     }

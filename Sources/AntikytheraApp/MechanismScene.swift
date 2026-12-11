@@ -77,7 +77,7 @@ final class MechanismScene {
         var gearFaces: [GearLabels.Face] = []
         gears = try BackGearAngles.gears.map { label in
             guard let spec = GearSpec.back(label) else { preconditionFailure("MechanismScene: no spec for \(label)") }
-            let spokes = label == "b1" ? SpokeLayout.b1 : SpokeLayout.back(for: spec)
+            let spokes = label == "b1" ? SpokeLayout.b1 : SpokeLayout.ring(for: spec)
             let center = BackLayout.center(of: label)
             // b1 and b2 turn on the fixed tube and have a hole for it (step 32).
             let bore = FrontGearLayout.centralBore(of: label)
@@ -98,10 +98,10 @@ final class MechanismScene {
             guard let spec = GearSpec.back(label) else { preconditionFailure("MechanismScene: no spec for \(label)") }
             let outline = label == "k2"
                 ? GearShape.outline(for: spec, slot: LunarTable.slot, width: LunarTable.slotWidth)
-                : GearShape.outline(for: spec, spokes: SpokeLayout.back(for: spec), bore: nil)
+                : GearShape.outline(for: spec, spokes: SpokeLayout.ring(for: spec), bore: nil)
             let shape = label == "k2"
                 ? GearShape.mesh(for: spec, slot: LunarTable.slot, width: LunarTable.slotWidth)
-                : GearShape.mesh(for: spec, spokes: SpokeLayout.back(for: spec))
+                : GearShape.mesh(for: spec, spokes: SpokeLayout.ring(for: spec))
             let mesh = try renderer.upload(shape)
             // b3 is on the central arbor, wider than the other shafts.
             gearFaces.append(GearLabels.Face(mesh: mesh, spec: spec, outline: outline,

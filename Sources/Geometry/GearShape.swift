@@ -125,15 +125,14 @@ public enum GearShape {
     }
 }
 
-/// How a spoked gear's rim, spokes and hub are proportioned. Where the spokes point, and where
-/// the holes in them are and how wide, is published, so it is in Mechanism's `GearSpec`; these
-/// sizes are not.
+/// How a spoked gear's rim, spokes and hub are proportioned (b1), or where a toothed ring's rim
+/// ends. Where the spokes point, and where the holes in them are and how wide, is published, so
+/// it is in Mechanism's `GearSpec`.
 public struct SpokeLayout: Sendable, Equatable {
     public let rimInnerRadius: Double
     public let spokeWidth: Double
     public let hubRadius: Double
-    /// How many spokes, where the count is chosen rather than published (`GearSpec.spokes`);
-    /// 0 for a toothed ring with no spokes or hub.
+    /// 0 for a toothed ring with no spokes or hub; nil for the gear's own count (`GearSpec.spokes`).
     public let count: Int?
 
     public init(rimInnerRadius: Double, spokeWidth: Double, hubRadius: Double, count: Int? = nil) {
@@ -143,13 +142,16 @@ public struct SpokeLayout: Sendable, Equatable {
         self.count = count
     }
 
-    /// A back gear's spokes, all chosen: no paper counts the back gears' spokes. Gears whose root
-    /// circle is 12 mm or more get four, so the gearing behind them shows; smaller ones are solid
-    /// discs (nil), and so are k1 and k2. e4 shares its depth with e5 on the same axis, so it is a toothed ring with a
-    /// 4 mm rim, lying on e3's back face, one piece with it (step 33), leaving room for k1 and k2 inside it (step 4b).
-    public static func back(for gear: GearSpec) -> SpokeLayout? {
-        if gear.label == "e4" {
-            return SpokeLayout(rimInnerRadius: gear.rootRadius - 4, spokeWidth: 0, hubRadius: 0, count: 0)  // chosen (step 4a)
+    /// The gears that are toothed rings, open inside their rim: nil for every other gear, a
+    /// solid disc (with a hole for its tube, where it has one: `GearShape.mesh`'s `bore`). No
+    /// gear but b1 has spokes: no paper gives any other gear spokes, and e3, the largest, is a
+    /// whole disc on Fragment A's CT (step 34; until then gears with roots of 12 mm or more had
+    /// four chosen spokes, to show the gearing behind them).
+    public static func ring(for gear: GearSpec) -> SpokeLayout? {
+        // e4 lies on e3's back face, one piece with it (step 33), a ring round e5, k1 and k2
+        // (step 4b), its inner edge as measured (`GearSpec.back`).
+        if gear.label == "e4", let inner = gear.rimInnerRadius {
+            return SpokeLayout(rimInnerRadius: inner, spokeWidth: 0, hubRadius: 0, count: 0)
         }
         // The Circular Plate's fixed 56 has a hole through its center big enough for all the
         // nested output tubes [F2021-SI p.50]: a solid ring round the Date tube (step 7d).
@@ -161,15 +163,7 @@ public struct SpokeLayout: Sendable, Equatable {
         for planet in FrontGearing.superiorPlanets where gear.label == FrontGearing.superiorTrain(planet).output {
             return SpokeLayout(rimInnerRadius: CircularPlateLayout.outputBore(planet), spokeWidth: 0, hubRadius: 0, count: 0)  // chosen (step 7e)
         }
-        guard gear.rootRadius >= 12 else { return nil }  // chosen (step 4a)
-        // k1 carries the pin and k2 the slot, both within 11 mm of their axes, where spokes'
-        // openings would be: solid discs (step 4b).
-        if gear.label == "k1" || gear.label == "k2" { return nil }  // chosen (step 4b)
-        let r = gear.rootRadius
-        // A gear on the central axis keeps 1.5 mm of hub round the hole for its tube (step 32).
-        let bore = FrontGearLayout.centralBore(of: gear.label) ?? 0
-        return SpokeLayout(rimInnerRadius: r - max(1.5, 0.1 * r), spokeWidth: max(1.5, 0.12 * r),
-                           hubRadius: max(2.5, 0.15 * r, bore + 1.5), count: 4)  // chosen (step 4a; the hub's 1.5 mm round a hole, step 32)
+        return nil
     }
 
     /// b1: the rim and spokes as measured (`GearSpec.b1`, [FJ2012 §2.6]); the hub chosen, not

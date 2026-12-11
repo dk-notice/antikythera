@@ -34,13 +34,15 @@ public struct GearSpec: Sendable, Equatable {
     /// Whether the gear is lost (none survives), so its size is chosen. Not its evidence class:
     /// m3, n1 and n3 are lost but reconstructed, forced by the surviving trains (`Evidence.gear`).
     public let isLost: Bool
-    /// Spokes joining the rim to the hub, where published; 0 for a solid disc, and for the back
-    /// gears, whose spokes no paper counts (their chosen spokes are Geometry's `SpokeLayout.back`).
+    /// Spokes joining the rim to the hub; 0 for a solid disc. Only b1 has any: no paper gives
+    /// another gear spokes, and e3, the largest of the others, is a whole disc on Fragment A's
+    /// CT [PAK2018] (step 34).
     public let spokes: Int
     /// Where the first spoke points with the gear unturned: radians clockwise from 12 o'clock
     /// seen from the front. The others follow clockwise, evenly spaced.
     public let firstSpoke: Double
-    /// How wide each spoke is, and where the rim begins inside the teeth; nil where unmeasured.
+    /// How wide each spoke is, and where the rim begins inside the teeth (b1's spoked rim, e4's
+    /// ring); nil where unmeasured or solid.
     public let spokeWidth: Double?
     public let rimInnerRadius: Double?
     public let bearings: [Bearing]
@@ -70,9 +72,9 @@ public struct GearSpec: Sendable, Equatable {
     /// line names another source: teeth, outer (tip), inner (root) and pitch radius, thickness,
     /// module.
     static func measured(_ label: String, _ teeth: Int, tip: Double, root: Double, pitch: Double,
-                         thickness: Double, module: Double) -> GearSpec {
+                         thickness: Double, module: Double, rimInner: Double? = nil) -> GearSpec {
         GearSpec(label: label, teeth: teeth, module: module, pitchRadius: pitch, tipRadius: tip,
-                 rootRadius: root, thickness: thickness)
+                 rootRadius: root, thickness: thickness, rimInnerRadius: rimInner)
     }
 
     /// A lost gear, hypothetical or reconstructed: its pitch radius is chosen (usually so a center distance closes, as
@@ -110,8 +112,8 @@ public struct GearSpec: Sendable, Equatable {
                 SpokeFlat(spoke: 2, radius: 46.2, width: 14.2, length: 12.0, height: 1.1)])   // [F2021-SI Fig. S12c]
 
     /// Every gear behind b1 that drives the back dials and the Moon, b1 first: the surviving ones
-    /// as measured on the CT [F2021-SI Table S8, p.23] (but f1's radii, from the 2006 table: its
-    /// line below says why), the hypothetical ones of the 2008 gearing
+    /// as measured on the CT [F2021-SI Table S8, p.23] (f1's two radii read the other way round:
+    /// its line below says why), the hypothetical ones of the 2008 gearing
     /// [F2008-SI Fig. 14] sized in step 3a so their center distances close (docs/features/layout.md).
     public static let back: [GearSpec] = [
         b1,
@@ -124,16 +126,21 @@ public struct GearSpec: Sendable, Equatable {
         .measured("e1", 32, tip: 9.7, root: 8.6, pitch: 9.2, thickness: 1.3, module: 0.572),      // [F2021-SI Table S8]
         .measured("e2", 32, tip: 7.8, root: 7.1, pitch: 7.4, thickness: 1.0, module: 0.465),      // [F2021-SI Table S8]
         .measured("e3", 223, tip: 52.4, root: 51.5, pitch: 51.9, thickness: 1.4, module: 0.466),  // [F2021-SI Table S8]
-        .measured("e4", 188, tip: 49.9, root: 49.1, pitch: 49.5, thickness: 1.5, module: 0.526),  // [F2021-SI Table S8]
+        // e4 is a toothed ring, not a disc: on Fragment A's CT its inner edge is a circle round
+        // e, 40.2 to 41.1 mm out (40.2 by the scan's scale; 41.1 as 8.0 mm inside the published
+        // roots), over the 115° read. Drawn at 41.4, 0.3 mm outside that, so k2, whose place on
+        // the table is chosen (`LunarTable.k1Distance`), turns 0.3 mm clear of it (step 34).
+        .measured("e4", 188, tip: 49.9, root: 49.1, pitch: 49.5, thickness: 1.5, module: 0.526,   // [F2021-SI Table S8]
+                  rimInner: 41.4),                                                                 // measured on the CT [PAK2018], eased 0.3 mm for k2 (step 34)
         .measured("e5", 50, tip: 13.1, root: 12.2, pitch: 12.6, thickness: 0.5, module: 0.505),   // [F2021-SI Table S8]
         .measured("e6", 50, tip: 13.9, root: 12.9, pitch: 13.4, thickness: 0.6, module: 0.536),   // [F2021-SI Table S8]
-        // f1's radii are the 2006 table's, inner 13.6 and outer 14.6 (tips 14.0 ± 0.2 on average)
-        // [F2006-SN Notes 3, p.14], not Table S8's outer 12.9, inner 13.6, pitch 13.2: an outer
-        // radius smaller than the inner looks like a misprint (12.9 is e6's inner, the row above), and the
-        // table's pitch and module follow from it. The pitch radius is the mean of the two, as the
-        // table's own are, and the module follows: 0.532, 1% from e4's 0.526, the gear it meshes,
-        // where the table's 0.499 is 5.4% off by its own reckoning (owner, 2026-12-10; step 31).
-        .measured("f1", 53, tip: 14.6, root: 13.6, pitch: 14.1, thickness: 1.3, module: 2 * 14.1 / 53),  // [F2006-SN Notes 3, p.14]; thickness [F2021-SI Table S8]
+        // Table S8 prints f1's outer radius as 12.9 and its inner as 13.6, the outer the smaller:
+        // the two are read the other way round, tips 13.6 and roots 12.9, which the table's own
+        // pitch 13.2 and module 0.499 fit. On Fragment A's CT f1's tips are 13.5 to 13.8 mm out
+        // and e and f 62.3 mm apart (49.5 + 13.2 = 62.7) [PAK2018]. Step 31 drew the 2006 table's
+        // larger size (tips 14.6 [F2006-SN Notes 3, p.14]) before the CT was read for it
+        // (owner, 2026-12-11; step 34).
+        .measured("f1", 53, tip: 13.6, root: 12.9, pitch: 13.2, thickness: 1.3, module: 0.499),   // [F2021-SI Table S8], outer and inner swapped
         .measured("f2", 30, tip: 8.2, root: 7.4, pitch: 7.8, thickness: 1.2, module: 0.522),      // [F2021-SI Table S8]
         .measured("g1", 54, tip: 14.4, root: 13.4, pitch: 13.9, thickness: 1.5, module: 0.513),   // [F2021-SI Table S8]
         .measured("g2", 20, tip: 4.9, root: 4.1, pitch: 4.5, thickness: 1.6, module: 0.451),      // [F2021-SI Table S8]
