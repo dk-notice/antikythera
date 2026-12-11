@@ -22,7 +22,7 @@ bugs: they are under "Known limits" on the feature's page in
   to the left (`BackLayout`, whose line for e says "on the side Fragment A shows [FJ2012 Fig. 1]":
   a misreading of the photograph in step 3a). c and d, chosen to suit that e, are on the wrong side
   too, and f, which follows e, is about 10 mm too high. l, h and the measured axes agree with the
-  CT to 2 mm. The gearing's ratios and every dial's reading are untouched: only where these
+  CT to about 2 mm. The gearing's ratios and every dial's reading are untouched: only where these
   arbors and their gears stand. The measurements:
   [research.md](research.md#dimensions-and-rendering-references), "The back axes on the CT".
 - **Plate labels are uploaded in a different order each launch** (**Planned: the light session before step 40**; 2026-12-08, found during the

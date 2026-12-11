@@ -94,7 +94,7 @@ writes a PNG (its header gives the commands).
 ([Harvard Dataverse, doi:10.7910/DVN/UCXZWU](https://doi.org/10.7910/DVN/UCXZWU)): its read-me
 and `A 6 AV stack JPEG.zip` (674 MB; MD5 `ab188832935f22efcd3475e7d40bda85`), 544 JPEG slices of
 scan A6, 2048 × 1975 pixels, 100 µm apart, lying nearly parallel to the plates and seen from the
-front. The rest of the dataset (39 GB of projections and a TIFF stack) is not kept. License:
+front. The rest of the dataset (the projections and a TIFF stack; 39 GB of zipped files with it) is not kept. License:
 CC0 1.0 on the dataset's page; its read-me asks for CC BY and the credit "X-ray Data courtesy
 X-Tek Systems (now owned by Nikon Metrology), 2005", with "Equipment loaned by X-Tek Systems Ltd
 (now owned by Nikon Metrology) was used to collect the data". Measured from, never copied in.

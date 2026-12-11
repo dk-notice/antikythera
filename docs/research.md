@@ -249,7 +249,7 @@ The period-relation errors per synodic cycle and per year are tabulated for ever
 | --- | --- | --- |
 | Fragments A, B, C, G-1, photogrammetry OBJ (A. Jones, NYU Faculty Digital Archive) | CC BY 4.0 | Visual and scale reference for the "as found" look |
 | Fragment A surface model from CT (A. Pakzad, Sketchfab) | CC BY 4.0 | Same |
-| Fragment A CT, scan A6 (Harvard Dataverse doi:10.7910/DVN/UCXZWU): 39 GB in all; its JPEG slice stack (544 slices 100 µm apart, 674 MB) is in hand | CC0 1.0 on the dataset's page; its own read-me asks for CC BY and the credit "X-ray Data courtesy X-Tek Systems (now owned by Nikon Metrology), 2005" | Measuring arbor positions on the back (below, "The back axes on the CT") |
+| Fragment A CT, scan A6 (Harvard Dataverse doi:10.7910/DVN/UCXZWU): 39 GB of zipped files; its JPEG slice stack (544 slices 100 µm apart, 674 MB) is in hand | CC0 1.0 on the dataset's page; its own read-me asks for CC BY and the credit "X-ray Data courtesy X-Tek Systems (now owned by Nikon Metrology), 2005" | Measuring arbor positions on the back (below, "The back axes on the CT") |
 | 2005 PTM surface images, 82 fragments (NYU) | No item licence shown | Reading the back dials' spiral geometry |
 | Shambaugh SolidWorks CAD (2014) | CC BY-NC-SA 4.0 | Cross-check only: follows 2006/2012 not 2021, has errors (k2 drawn 52), involute teeth |
 | Spinellis emulator (Squeak EToys) | MIT | Cross-check of the 2006/2008 back gearing |
@@ -263,7 +263,7 @@ found by eye on a slice through it, in millimeters from b, seen from the front (
 the frame the [layout](features/layout.md) uses. The slices lie nearly parallel to the plates and
 show the fragment as from the front (the back plate's corner is at the top left, as in
 \[FJ2012 Fig. 1\]'s A-1). The scale, 0.101 mm a pixel, is set by b–g = 79.5 mm
-\[IAM2016 §1.5\]; other checks put it between 0.100 and 0.107. Good to about 1.5 mm: enough to
+\[IAM2016 §1.5\]; other checks put it between 0.100 and 0.107. Good to about 2 mm: enough to
 say which side an axis is on, not to place it. b to m is straight up the image to within 1°.
 
 | Axis | On the CT (x, y) | Drawn today | |
@@ -280,9 +280,8 @@ say which side an axis is on, not to place it. b to m is straight up the image t
 
 That e is on l's side of the line b–m and on the far side from i holds whichever way round the
 scan is viewed. The gears' center distances on the CT match their pitch radii \[F2021-SI Table
-S8\] to within about 1.5 mm (b–e 18.5 against 17.9, e–d 39.9 against 38.6, e–f 62.9 against 62.7,
-f–g 21.1 against 21.7, b–c 25.3 against 25.1, l–m 36.6 against 37.0; c–d 18.3 against 16.1 is the
-worst), and e3's toothed rim, 52 mm out, is centered on the CT's e, not on the drawn one. Step 32
+S8\] to within about 1.5 mm, c–d apart (2.2 mm) (b–e 18.5 against 17.9, e–d 39.9 against 38.6, e–f 62.9 against 62.7,
+f–g 21.1 against 21.7, b–c 25.3 against 25.1, l–m 36.6 against 37.0; c–d 18.3 against 16.1), and e3's toothed rim, 52 mm out, is centered on the CT's e, not on the drawn one. Step 32
 moves e, c, d and f, placing them from the gears' sizes as before, on the sides and in the
 directions found here.
 
