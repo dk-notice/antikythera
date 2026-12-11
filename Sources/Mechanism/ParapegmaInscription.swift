@@ -51,7 +51,8 @@ public enum ParapegmaInscription {
     /// measures them: after the index letter one place ("about 2 mm"), a half letter's one place,
     /// "one to two letters" two (chosen: as the Back Cover's half-letter blanks, step 25c). Line
     /// 3's apparatus measures a half-letter blank the transcription doesn't print, after its Ι;
-    /// it takes a place. Its lost asterism is counted as the edition's 12 letters, its ending as
+    /// it takes a place. Line 10's measures a one-letter blank (v2) before its faint Ε, where
+    /// lines 8 and 11 have theirs, before the time of day; it takes one place (step 29). Its lost asterism is counted as the edition's 12 letters, its ending as
     /// §3.10's ἑσπερίαι.
     public static let columnTwo = Column(name: "ii", isUpper: true, isLeft: false, lineCount: 11, lines: [
         3: "κ_·············Ι_ΕΣπΕΡιΑι··",          // [Κ v –12– ] ̣ι ἑσ̣[π]ερ̣[ί]α̣[ nn]
@@ -61,7 +62,7 @@ public enum ParapegmaInscription {
         7: "Ξ_ΠΛΕΙΑΣΕΠΙτΕΛΛΕΙΕΩΙΑ__ΙΖ",            // Ξ̣ v Πλειὰς ἐπι[τ]έλλει ἑῶι̣α̣. v ΙΖ̣
         8: "Ο_ΥΑΣΕΠΙΤΕΛΛΕΙ_ΕΩΙΑ____ΚΕ",            // Ο v Ὑὰς ἐπιτέλλει v ἑώια. v Κ̣Ε
         9: "Π_ΔΙΔΥΜΟΙΑΡΧΟΝΤΑΙΕΠΙΤΕΛΛΕΙΝα",        // Π v Δίδυμοι ἄρχονται ἐπιτέλλει̣ν̣. [Α]
-        10: "Ρ_ΑΕΤΟΣΕΠΙΤΕΛΛΕΙΕΣΠΕΡΙΟσ··",          // Ρ v Ἀετὸς ἐπιτέλλει ἑσπέριο[ς. nn]
+        10: "Ρ_ΑΕΤΟΣΕΠΙΤΕΛΛΕΙ_ΕΣΠΕΡΙΟσ··",         // Ρ v Ἀετὸς ἐπιτέλλει v ἑσπέριο[ς. nn]
         11: "Σ_ΑΡΚΤΟΥΡΟΣΔΥΝΕΙ_ΕΩΙΟΣ___Ι",          // Σ v Ἀρκτοῦρος δύνει v ἑῶι̣ος. v Ι̣
     ])  // [IAM2016 §3.4, §3.9, §3.10]
 

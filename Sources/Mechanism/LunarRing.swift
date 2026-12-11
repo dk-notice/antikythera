@@ -86,8 +86,8 @@ public struct LunarRing: Sendable, Equatable {
 
     /// The pointer's train on b1, in mesh order: a fixed 20 meshing a 95 on a platform riding on b1,
     /// a 14 on the same arbor meshing a 96, and two 52s that carry the 96's motion back to the
-    /// pointer's shaft, reversing it [BTDR2020 part 2, Fig. 1]. Their GearSpecs come with step 7,
-    /// which draws them.
+    /// pointer's shaft, reversing it [BTDR2020 part 2, Fig. 1]. Only the ratio is used: the train
+    /// has no GearSpecs and isn't drawn (owner, 2026-12-07; its gap in `Connections`).
     public static let trainTeeth = (fixed: 20, b: 95, c: 14, d: 96, e: 52, f: 52)  // [BTDR2020 part 2]
 
     /// The pointer's turns for one turn of b1. Relative to b1, the 95 turns 20/95 of b1's turn

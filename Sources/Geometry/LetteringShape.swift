@@ -10,8 +10,9 @@ import Mechanism
 /// engraver cut in forms the font lacks are drawn instead (`DrawnLetter`).
 public enum LetteringShape {
     /// George Douros's Aegean (version 6.14, "free for any use"; `ASSETS.md`): Greek capitals cut
-    /// as even, unserifed strokes like the Mechanism's engraved letters, with the lunate sigma Ϲ,
-    /// Ϛ and the cursive omega ω the plates use. Bundled with this module (owner, 2026-12-09,
+    /// as even strokes, with the four-stroke sigma Σ, Ϛ and the cursive omega ω the plates use.
+    /// It has no serifs, while the engraver imitated serifed lettering on stone [IAM2016 §2.4]:
+    /// a known limit (`lettering.md`). Bundled with this module (owner, 2026-12-09,
     /// step 27c) and always made from that file (`aegean`), never looked up by name, so a copy of
     /// Aegean installed on the Mac, perhaps another version, can neither clash with it nor stand
     /// in for it.
