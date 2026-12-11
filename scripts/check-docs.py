@@ -193,6 +193,20 @@ if template_script.exists() and (root / ".template-lock.json").exists():
 
 # Project-specific checks go here; report each problem with report(path, line_no, message).
 
+# The README's Status line names the version AboutPanel.version gives (the release checklist's
+# step 1, docs/features/releases.md): v0.5 went out with the README still saying v0.4.
+about = (root / "Sources" / "AntikytheraApp" / "AboutPanel.swift").read_text(encoding="utf-8")
+version = re.search(r'static let version = "([^"]+)"', about).group(1)
+readme = root / "README.md"
+status = [(no, line) for no, line in lines_outside_code(readme) if line.startswith("**Status:**")]
+if not status:
+    report(readme, 1, "no **Status:** line naming the version")
+for no, line in status:
+    named = re.search(r"\(v([^)]+)\)", line)
+    if not named or named.group(1) != version:
+        report(readme, no, f"Status names {named.group(0) if named else 'no version'}, "
+               f"but AboutPanel.version is {version}")
+
 # template:start report
 for p in problems:
     print(p)

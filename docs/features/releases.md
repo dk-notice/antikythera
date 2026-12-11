@@ -17,7 +17,8 @@ copy made again from it.)
 
 ```
 # 1. the version: AboutPanel.version in Sources/AntikytheraApp/AboutPanel.swift says "0.5",
-#    and CHANGELOG.md has a "## v0.5" section saying what it adds
+#    CHANGELOG.md has a "## v0.5" section saying what it adds, and the README's Status line
+#    says "(v0.5)" (scripts/check-docs.py fails until it does)
 git tag -a v0.5 -m "Antikythera 0.5"     # 2. tag the commit to release
 scripts/make-release.sh v0.5             # 3. build, sign, notarize, staple, check, zip
 git push origin v0.5                     # 4. the tag on GitHub
