@@ -88,11 +88,6 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   show in `one-train.png` and `labels.png` too. Step 34 re-made `one-train.png` (its recipe is
   now under it), `labels.png` (the page's command, cropped by eye) and both `circular-plate`
   pictures. To do: re-make the front dial's pictures.
-- **A doc picture shows the spiral pointers' old round hubs** (2026-12-11, step 35):
-  `docs/features/evidence-dials.png` was captured from the window with the case shown, and its
-  page gives no recipe (the `--render` line under it is `evidence-back.png`'s). Step 35 re-made
-  the other pictures that show the back pointers. To do: re-capture it, and write its recipe
-  under it.
 - **One-train view leaves out a part's small fixings** (**Planned: the light session before step 46**; 2026-12-11, step 36's review): it draws a
   train's parts and what holds them (`Trains.drawn`), so nothing held by nobody else is drawn:
   the pillars' retaining pins, the cross pin of r1's arbor, the rivets joining Venus's disk to
