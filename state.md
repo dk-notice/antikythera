@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (step 28 done; step 31, the phase sphere, added and later steps renumbered)
+Updated: 2026-12-10 (step 29 split into 29–31; step 29 in progress)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -27,15 +27,15 @@ Keeping it short without losing anything:
   `docs/plan.md`'s finished-steps table and on the feature pages; the batch-end checks under
   "Batch-end checks" there.
 - Batch 6 (v0.6), "Fidelity", under way: step 28 done (q1 at its measured size, open planet rings
-  on arms, the Moon's central disc, the Front Cover 2 mm out); next step 29. Then batch 7 (v1.0),
-  "Ready for release" (`docs/plan.md`). Step 31, the Moon's phase sphere moved to where F2021
-  Fig. 7 has it, was added on 2026-12-10 (owner) and every later step renumbered; batch 6 now has
-  six steps before its checks, past the 3–5 rule (left as is unless the owner moves one). The plan was renumbered on 2026-12-10: whole step numbers from 28 on, no
-  letters, batches 6–12 in release order (the rule under "How the batches work" there). Every tweak
-  and bug is marked with the step that takes it, or with the light session planned before step
-  38, except the GPU-error flake, which is watched (`docs/bugs.md`).
+  on arms, the Moon's central disc, the Front Cover 2 mm out); step 29 (front markings) in
+  progress. Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`). Step 29 was split into
+  29–31 at its proposal and the later steps renumbered (owner, 2026-12-10); batch 6 now has eight
+  steps before its checks, past the 3–5 rule, kept together as one fidelity batch (owner,
+  2026-12-10). The plan's numbering rule: "How the batches work" there. Every tweak and bug is
+  marked with the step that takes it, or with the light session planned before step 40, except
+  the GPU-error flake, which is watched (`docs/bugs.md`).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
-  gave steps 28–30; its b1 and Fragment D details are step 54.
+  gave steps 28–32; its b1 and Fragment D details are step 56.
 - A test-suite review (2026-12-10, not a numbered step): a full run's tests 253.6 s to 19.7 s
   (one shared scene for the App tests, a faster label test), eight duplicate tests removed,
   `scripts/test.sh` with its own build folder, one run at a time and a 60 s budget
@@ -74,7 +74,7 @@ Only what a step in any area must respect, one line each, with who decided and w
     [CDC2016] as a setting, its Earth–Moon : Earth–Sun ratio defaulting to Aristarchus's 19:1.
     Freeth's four-gear version (same output as two gears) is not offered.
   - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
-    step 63, from the zodiac marks measured in [ECT2010] (in hand).
+    step 65, from the zodiac marks measured in [ECT2010] (in hand).
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.
