@@ -109,3 +109,15 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   page gives no recipe (the `--render` line under it is `evidence-back.png`'s). Step 35 re-made
   the other pictures that show the back pointers. To do: re-capture it, and write its recipe
   under it.
+- **One-train view leaves out a part's small fixings** (2026-12-11, step 36's review): it draws a
+  train's parts and what holds them (`Trains.drawn`), so nothing held by nobody else is drawn:
+  the pillars' retaining pins, the cross pin of r1's arbor, the rivets joining Venus's disk to
+  r1, the D-plate's letters, Spoke C's bearing ring, and, since step 16b, b1's central disk and
+  spoke rivets. Their holes show empty (`train venus`: the Strap's hole with the arbor's tip and
+  no pin). To do: also draw a part that is held by a drawn part and turns with it, and check
+  `OneTrainTests` and the `one-train.png` picture.
+- **The docs' pictures predate step 36's small parts** (2026-12-11, step 36): the pillars' pins,
+  the Strap's hole over r1's arbor and the block's taper are a few pixels at the pictures'
+  scale (`ReferenceImageTests` passed unchanged), so none was re-made. To do: re-make
+  `front-gearing.png` and `main-drive-wheel.png` with the recipes on their pages when another
+  step next changes them.

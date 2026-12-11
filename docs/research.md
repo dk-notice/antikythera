@@ -518,14 +518,31 @@ surviving) agree. What differs or is open:
 
 *In the text and not drawn*
 
-- r1's arbor: the cross hole beyond the D-plate "where a pin would have held the plate in
-  place", and its tip "finished in a shallow dome" [F2021-SI §5.4].
-- The rivets joining Venus's disk to r1 [F2021-SI §5.4].
 - A spacer on the back of the Moon phase cap, between it and the Dragon Hand, soldered on:
   its trace survives in Fragment C [F2021-SI §5.5.2, Fig. S16d].
 - The "curved and profiled plate that supports the Zodiac scale", soldered to its back
   [F2021-SI §5.5.1, Fig. S15].
-- The letters "ME" on the D-plate's soldered side [F2021-SI §5.5.1].
+
+*In the text, and drawn since step 36 (Fragment D)*
+
+- r1's arbor, squared in the disk and the gear and round beyond, its cross hole and pin past
+  the D-plate and its tip "finished in a shallow dome" [F2021-SI §5.4]. The text gives no
+  sizes. Measured roughly on [F2021-SI Fig. S14], scaled by the disk's 43.0 mm: the round end
+  5.0 to 5.6 mm across (drawn 5.2), the square hole in the disk about 3.9 mm a side (drawn
+  3.6, so the square lies inside the round section), the pin about 0.7 mm across and 7.5 mm
+  long (drawn 0.8 and 7.4).
+- The rivets joining Venus's disk to r1 [F2021-SI §5.4]: "three rivets", which "pass through
+  both disk and gear" [FJ2012 §3.6.2]; on Fig. S14 they stand 10.5 to 11.8 mm from the axis
+  (drawn 11.0) and are about 1.1 mm across.
+- The letters "ME" on the D-plate's soldered side [F2021-SI §5.5.1]. FJ2012 §3.6.2 reads them
+  "on both the surface of the gear and of the disk" and takes them as 45, perhaps a gear
+  number; the app follows the 2021 text. Neither gives their size or place.
+- The pillars' "pierced ends for retaining pins" [F2021-SI §5.2]: the 2012 model has "a pierced
+  end with a 1 mm diameter hole" [FJ2012 §2.7].
+- Spoke D's block lies with its length along the spoke in [F2021-SI Fig. S12d]'s photograph
+  (read off the picture), so its hole runs across the spoke. FJ2012 §2.6 measures the lug's
+  core 5.6 mm tapering to 5.1, 1.5 wide and 4.9 high, where the 2021 figure gives 5.5 to 5.0,
+  3.4 deep and 5.0 high; the 2021 numbers are drawn.
 
 *In the figures only*
 

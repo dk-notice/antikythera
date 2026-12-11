@@ -11,6 +11,7 @@ cut in the same places, at the same height, in the same engraved style:
 | Zodiac signs | ΚΡΙΟΣ … ΧΗΛΑΙ … ΙΧΘΥΕΣ | RAM, BULL, TWINS, CRAB, LION, MAIDEN, CLAWS, SCORPION, ARCHER, GOAT-HORNED, WATER-POURER, FISHES |
 | Egyptian months (calendar ring) | ΘΩΘ … ΜΕΣΟΡΗ | THOTH … MESORE, as `EgyptianCalendar.monthNames` spells them |
 | Age of the Moon scale | Α … ΚΘ | 1 … 29 |
+| The D-plate's letters (under the Strap) | ΜΕ | 45 |
 | Metonic months | ΦΟΙΝΙ / ΚΑΙΟΣ, split over a cell's lines | PHOINI / KAIOS, spelled letter by letter, split where the Greek is |
 | Metonic and Games years | L with a Greek numeral (LΙΓ) | YR 13 |
 | Skipped days | Greek numerals | Digits |

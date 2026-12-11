@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 35 done (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 36 (b1 and Fragment D in finer detail); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 36 done (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 37 (back markings corrected); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -99,21 +99,10 @@ The back half:
   step 43 checks its clearances; and two things parked, neither in a step: the two spiral
   pointers can stand in the same place where the slots end (`docs/bugs.md`), and the small
   pointers' tails barely show past their wider hubs (`docs/tweaks.md`).
-- **36 — b1 and Fragment D in finer detail** (owner, 2026-12-10: moved up from after v1.0, so
-  one batch settles every part; from an outside review, `docs/ideas.md` has the list): Spoke
-  D's block tapered 5.5 → 5.0 mm with its 1.4 mm hole [F2021-SI Fig. S12d], the pillars'
-  retaining-pin holes [F2021-SI §5.2], and r1's stepped square-to-round arbor [F2021-SI §5.3,
-  Fig. S13]. The bearings and their arbors were step 32's.
-  - Claude proposed (2026-12-11), not yet agreed: the rings round the two holes, left undrawn
-    in step 32: Spoke B's bearing has an outer diameter of 9.7 mm, and Spoke C's hole sits in a
-    ring 18.1 mm across, set into the spoke from 0.6 mm below its front to its back, wider
-    than the 15.0 mm spoke as drawn [FJ2012 §2.6]. To settle: whether to draw them (a ring
-    flush with the spoke shows only in the cutaway and by its name), and how Spoke C's fits.
-  - **Three more of Fragment D's details from the text** (owner, 2026-12-11, from the
-    line-by-line reading): the cross hole and pin through r1's arbor beyond the D-plate and
-    its shallow domed tip, the rivets joining Venus's disk to r1, and the letters "ME" on the
-    D-plate's soldered side [F2021-SI §5.4, §5.5.1]. The rivets' number and the letters' size
-    aren't given: chosen in the step.
+- **36 — b1 and Fragment D in finer detail** (owner, 2026-12-10): done (table below). What it
+  found: r1's arbor is 5.2 mm across on [F2021-SI Fig. S14], not the 1.2 mm chosen in step 7c,
+  and its end needs a hole in the Strap; both follow r1's place, for step 38. One thing parked,
+  in no step: one-train view leaves out the new pins and rivets (`docs/tweaks.md`).
 - **37 — Back markings corrected** (owner, 2026-12-10, same review):
   - **Saros "3" and "4" left blank** (owner, 2026-12-10, reopening that morning's "stay digits":
     F2014-SI itself says the real symbols "would not have been at all likely" to look so): the
@@ -141,9 +130,9 @@ The front half, from the back forwards:
     to 8.8 mm with 0.5 mm walls, in place of step 32's 0.35 mm walls. Tried and undone: only
     the two test lines that hold the old places failed.
   - **The stack joined as the text has it:** Venus's disk on r1 with no gap ("riveted
-    together"), the D-plate on the Strap ("soldered to the Strap") and asymmetrical so it
+    together"), the D-plate on the Strap ("soldered to the Strap"; its letters, drawn 0.05 mm proud of its face since step 36, then lie inside the Strap: sink them or leave them out) and asymmetrical so it
     carries the idler 26, Mercury's 40 and 20 arbors through the Strap, and the mean Sun's bar
-    pinned at the height of the block's hole (step 36 draws the hole) [F2021-SI §5.4, §6.2.6,
+    pinned at the height of the block's hole (drawn since step 36) [F2021-SI §5.4, §6.2.6,
     §6.2.8]. The other layers keep their 0.175 mm gaps and the followers their own layers
     (owner, 2026-12-11): the paper packs nine layers "closely" in the 15.0 mm [F2021-SI
     §5.5.2, §6.2.2] but doesn't say where its followers lie. To settle in the proposal: the
@@ -585,6 +574,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 33 | The back layers at the fragment's depths: each back gear at its own depth from Fragment A's CT, fitted to the published thicknesses, faces 0.02 mm apart, gears that are apart in plan sharing depth; the Main Plate 5.4 mm and the back plate 16.9 mm behind b1's middle (22.95 before; 16.2 ± 0.4 on the CT), the case 6 mm shallower; e3 and e4 one piece, k2 held by a bridge on a lug on e4's rim; b1's spacers in one ring and its brackets where the CT has them ([back-gearing-3d.md](features/back-gearing-3d.md), [frame.md](features/frame.md)) |
 | 34 | The back gears as found: every gear but b1 a solid disc (the four chosen spokes of step 4a gone), e3 checked whole on Fragment A's CT; e4 a ring with its inner edge from the CT, 41.4 mm from e, about 8 mm of rim; f1 at Table S8's size with its two radii swapped (tips 13.6 mm, roots 12.9, pitch 13.2), arbor f 0.9 mm nearer e ([back-gearing-3d.md](features/back-gearing-3d.md), [layout.md](features/layout.md)) |
 | 35 | The spiral pointers' cap and bracket [ASCE2014 §2.1, Figs. 4–5]: each spiral pointer's shaft ends in a 3.3 mm square tip carrying a stepped head cap, its disc cut to two flats with the four cavities found on the CT; a two-sided bracket round the cap, the bar sliding through its upper holes and a 1.5 mm square pin through its lower ones and the disc; the bar's tip turned down to the plate with the arrow pin above the guiding pin. Sizes not dimensioned in the paper measured on its section drawing. The bars stand 5.6 mm behind the plate, the Back Cover 9.1 mm (5.4 before), following the brackets' tops; all three small pointers' hubs 5.4 mm across [FJ2012 §2.8] ([back-dials-3d.md](features/back-dials-3d.md), [case.md](features/case.md)) |
+| 36 | b1 and Fragment D in finer detail: Spoke D's block tapered 5.5 to 5.0 mm with its 1.4 mm hole [F2021-SI Fig. S12d]; every pillar's end pierced 1 mm with its retaining pin [F2021-SI §5.2; FJ2012 §2.7]; Fragment D's arbor square in the disk and r1 and round beyond, 3.6 and 5.2 mm as measured on Fig. S14, with its cross pin and domed tip ending in a new hole in the Strap [F2021-SI §5.4, §6.2.8]; three rivets joining Venus's disk to r1 [FJ2012 §3.6.2]; "ME" on the D-plate's face against the Strap [F2021-SI §5.5.1]; Spoke C's 18.1 mm bearing ring where it stands out past the spoke [FJ2012 §2.6] ([front-gearing.md](features/front-gearing.md), [main-drive-wheel.md](features/main-drive-wheel.md)) |
 
 ## Batch-end checks
 

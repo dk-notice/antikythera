@@ -48,6 +48,12 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
   down to its floor, so the solid stays closed). Mercury's fixed arbor stands in it. Spoke C's
   raised flat, 14.2 × 12.0 mm and 1.1 mm high, centered 46.2 mm out, is a separate part on b1's
   front, carrying Venus's bracket ([front-gearing.md](front-gearing.md)).
+- **Spoke C's ring** (step 36): the hole sits in "an outside ring of 18.1 mm diameter ... not
+  visible from the front surface of the spoke, though it goes right through the rest of the
+  spoke from 0.6 mm below the surface to the back" [FJ2012 §2.6] (`GearSpec.spokeCRing`). It is
+  wider than the 15.0 mm spoke, so its two sides stand out 1.55 mm past the spoke's, from b1's
+  back to 0.6 mm below its front; only those are drawn (`GearShape.ringEars`), as the rest lies
+  inside the spoke.
 - **The central disk** that joins the spokes, with a rivet on each spoke, 1.2 mm proud of b1's
   front all told [F2021-SI §6.2.2]: a disk 12.0 mm in radius and 0.8 mm thick, rivet heads 0.9 mm in radius
   10.5 mm out standing 0.4 mm above it (all chosen, `FrontGearLayout`), drawn by
@@ -82,6 +88,10 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
   floor of 10.5 × 10.3 mm, 1.1 mm down, centered 31.6 mm out at 1 o'clock
   (`spokeAsFlatIsSunkIntoB1sFront`). With the recess left out of the mesh, both tests failed
   (one-off, step 16b).
+- `GearShapeTests/spokeCsRingStandsOutPastTheSpokesSides`: what is drawn of the ring lies
+  outside the spoke's sides and inside the ring's circle, on both sides. Looked at from low in
+  front with the hypothetical parts hidden: the ring's side beside Spoke C's hole, a step below
+  the spoke's face (one-off, step 36).
 - `FrontGearLayoutTests/nothingCollides`: the central disk and its rivets clear of the spokes'
   arbors and Spoke D's block, and below the first layer of gears.
 - The central disk and its four rivets looked at in the window, under the Strap, with the
@@ -110,10 +120,9 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
 - Spoke A's small circular countersink 41.4 mm out, whose purpose F2021-SI §6.2.8 calls unclear,
   isn't drawn (owner, 2026-12-08). Spoke C's flat has no rivet of its own drawn; the bracket's
   post stands on it.
-- The ring round each hole that FJ2012 §2.6 measures is not drawn: Spoke B's bearing has an
-  outer diameter of 9.7 mm, and Spoke C's hole sits in a ring 18.1 mm across set into the spoke,
-  not visible from the front and wider than the 15.0 mm spoke as drawn. Nor is the small 1.1 mm
-  hole drilled out from Spoke C's ring.
+- Spoke B's bearing has an outer diameter of 9.7 mm [FJ2012 §2.6]: a ring inside its spoke,
+  flush with it, not drawn. Of Spoke C's ring only the sides past the spoke are drawn, with no
+  seam across the spoke. The 1.1 mm hole drilled out from Spoke C's ring isn't drawn.
 - The central disk's and rivets' sizes are chosen, not measured; the rivets show only as heads on
   the disk, not through the spokes.
 - The spoke openings have sharp corners.
@@ -127,6 +136,8 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
   replacing step 1's chosen 57.0 mm rim (step 3b).
 - The round holes in Spokes B and C are drawn from step 1, so a turn of b1 can be seen (step 1);
   at their measured widths, 6.6 and 4.3 mm, since step 32 (they were 2.0 mm, chosen).
+- Spoke C's ring is drawn where it shows, past the spoke's sides, and Spoke B's, which lies
+  within its spoke, is left out (owner, 2026-12-11, step 36).
 - Spoke A's depressed flat is cut into b1, as measured, rather than left as a known limit like
   the countersink: it is measured and Mercury's arbor stands in it (owner, 2026-12-08).
 - The spokes' flats use the 2021 measures [F2021-SI Fig. S12]; the rim keeps FJ2012's 56.0 mm,
