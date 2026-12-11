@@ -120,4 +120,5 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   the Strap's hole over r1's arbor and the block's taper are a few pixels at the pictures'
   scale (`ReferenceImageTests` passed unchanged), so none was re-made. To do: re-make
   `front-gearing.png` and `main-drive-wheel.png` with the recipes on their pages when another
-  step next changes them.
+  step next changes them. Step 37's fiducial marks and blank Saros cells are likewise too small
+  to change `back-quarter-year.png`, which was not re-made either.

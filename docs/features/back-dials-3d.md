@@ -281,6 +281,17 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   in its blank sector; the live window over the control channel, with and without the plate
   (one-off, step 5b).
 
+- Captured from the running app, straight on from the back (`camera 180 0 110 0 -79.5 -25` and
+  `camera 180 0 70 52 -28 -25`), and looked at: the marks at 3 and 9 o'clock, the one at 3
+  o'clock ending just outside the Exeligmos dial's rim (those at 12 and 6 were under the Saros
+  pointer at the epoch); with the tint, the one at 9 o'clock blue and the one at 3 o'clock its
+  engraving color; cell 214 with Σ alone and cell 219 with Σ and Η, in English MOON, and MOON and
+  SUN (one-off, step 37).
+- `ReferenceImageTests` passed with the stored pictures unchanged: at their 640 × 400 the marks
+  and the two missing digits move fewer than 0.2% of the pixels, so `back-quarter-year.png` was
+  not re-made. The four stored pictures were looked at for the back half's check (one-off,
+  step 37).
+
 ## Not checked
 
 - Whether the lines, letters, pointers and colors look right to the eye. A 3200 × 2000 render
