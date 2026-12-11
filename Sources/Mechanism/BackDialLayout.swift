@@ -283,7 +283,7 @@ public enum BackDialLayout {
     /// axis, as Iversen draws all four [IJ2019 Fig. 1]; the one at 3 o'clock stops short of the
     /// Exeligmos dial's rim, which stands a little above 3 o'clock "probably to make room for"
     /// it [J2020 §2]. Only that one survives; the others are drawn as presumed (owner, 2026-12-11).
-    public static let sarosFiducialMarks: [FiducialMark] = [0.0, 90, 180, 270].map { degrees in
+    public static let sarosFiducialMarks: [FiducialMark] = [0.0, 90, 180, 270].map { degrees in  // [J2020 §2]
         let edge = saros.slotPoint(degreesPastStart: degrees).distance(to: saros.center) - slotWidth / 2
         // Clear of the Exeligmos dial's engraved rim by the usual clearance, line edge to line edge.
         let keepOut = exeligmos.radius + engravingClearance + engravingWidth

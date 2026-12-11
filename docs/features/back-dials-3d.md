@@ -78,7 +78,9 @@ are pale, like its pointer.
 **Glyph marks.** Each glyph is drawn as lines of letters, top to bottom: Σ if lunar, Η if
 solar, then the index letter at the bottom [F2014 p.5] (`BackDialLayout.glyphMark`). The papers
 write the two alphabets of index letters "Α1" and "Α2"; on the plate the second alphabet has a
-bar over the letter [F2014-SI p.5], and so it has here. The last three glyphs read 2, 3 and 4.
+bar over the letter [F2014-SI p.5], and so it has here. Of the last three glyphs, which F2014 numbers 2, 3 and 4, the 2 is drawn as the hooked alpha
+([lettering.md](lettering.md)) and the 3 and 4 have no index line: cells 214 and 219 show their
+Σ and Η alone ([eclipse-glyphs.md](eclipse-glyphs.md)).
 The letters' tops face outward: the Saros pointer turns clockwise, and the dials' inscriptions
 are written so they read forward in time [IAM2016 p.174]. Letters are 1.4 mm tall, lines 1.9 mm
 apart, centered in the cell's strip of scale on the line through the middle of the cell (chosen:
@@ -181,11 +183,12 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 ## Files
 
 - `Sources/Mechanism/BackDialLayout.swift`: `followerPoint`, `distanceToSlotLine`,
-  `cellDividers`, `scaleOuterEdge`, the pointers' sizes; `BackDials.pointerAngle(on:)`
+  `cellDividers`, `scaleOuterEdge`, `sarosFiducialMarks`, the pointers' sizes; `BackDials.pointerAngle(on:)`
 - `Sources/Mechanism/SpiralPointerFixing.swift`: the sizes and heights of the shaft's end, the
   head cap, the bracket, the pin and the tip
 - `Sources/Geometry/BackPlateShape.swift`: the plate with its slot and the dial arbors' holes
-- `Sources/Geometry/BackScalesShape.swift`, `EngravingShape.swift`: the engraved lines
+- `Sources/Geometry/BackScalesShape.swift`, `EngravingShape.swift`: the engraved lines, the
+  three presumed fiducial marks apart (`presumedFiducialMarks`)
 - `Sources/Mechanism/GlyphMarks.swift`: `Lettering`, `BackDialLayout.glyphMark` (where each
   glyph's letters go); `Sources/Geometry/LetteringShape.swift`: the letters' meshes
 - `Sources/Mechanism/BackDialInscriptions.swift`: the months, years, skipped days and small

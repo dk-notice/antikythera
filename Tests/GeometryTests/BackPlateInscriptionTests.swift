@@ -191,7 +191,7 @@ import Testing
     /// spread is ±15% [IAM2016 §4.4 vi], and lines 20 to 25, where the Saros dial comes nearest the
     /// plate's edge, need about 0.75: this model's spiral is about 2 mm larger in radius than the
     /// one Iversen draws (72.25 mm, chosen within IAM2016's 73 ± 2 so the two spirals' ends meet,
-    /// against 70.3 on [IJ2019 Fig. 1]), not its last strip, which the drawing has as wide as the
+    /// against 70.4 on [IJ2019 Fig. 1]), not its last strip, which the drawing has as wide as the
     /// others (measured, step 37). The first lines of
     /// paragraphs stand out to the left of the line after them.
     @Test func linesKeepTheMeasuredSpacing() {

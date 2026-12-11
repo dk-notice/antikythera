@@ -270,7 +270,7 @@ launch and draws the one the setting picks.
 - Lines 20 and 22 are squeezed further than the ±15% spread measured [IAM2016 §4.4 vi] (to 76%
   and 77%), because this model's Saros spiral is larger than the one Iversen draws: its
   outermost turn is 72.25 mm from g (chosen within IAM2016's 73 ± 2 mm so the two spirals' ends
-  meet), about 70.3 mm on [IJ2019 Fig. 1]. The strip outside the last turn is not the cause: the
+  meet), about 70.4 mm on [IJ2019 Fig. 1]. The strip outside the last turn is not the cause: the
   drawing has it as wide as the others (its 46 lines there 6.7 mm long, median; measured in step
   37, which had planned to narrow it). The drawing also runs these lines past this model's plate
   edge. The dial isn't shrunk and the plate isn't widened for them (owner, 2026-12-11 and

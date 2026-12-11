@@ -142,7 +142,7 @@ extension BackDialLayout {
         // A line the edition doesn't read in this cell is lost [IAM2016 §4.4 iv] (step 27f).
         let reading = MarkingEvidence.glyphReadings[glyph.cell]
         let read = [glyph.isLunar ? reading?.lunar == true : nil, glyph.isSolar ? reading?.solar == true : nil,
-                    reading?.index == glyph.index].compactMap { $0 }
+                    glyph.indexShapeIsUnknown ? nil : reading?.index == glyph.index].compactMap { $0 }
         let greek = zip(cellLettering(lines, in: saros, cell: glyph.cell, height: glyphLetterHeight, spacing: glyphLineSpacing), read)
             .map { line, isRead in line.losingAll(!isRead) }
         guard language == .english else { return greek }

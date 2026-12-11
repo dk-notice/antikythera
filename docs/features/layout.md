@@ -318,6 +318,8 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 
 ## Not checked
 
+- The Saros dial's four fiducial marks in the back drawing: no test counts them; the two stored
+  drawings were re-made and compared line by line with the old ones (step 37).
 - The train drawings in a web browser: they were looked at through macOS's own SVG reader only.
   Beyond what the face drawings use, they use `<g transform>` groups, bold text and
   `stroke-opacity`, all plain SVG 1.1.
