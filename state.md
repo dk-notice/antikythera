@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (step 27k done, v0.5)
+Updated: 2026-12-10 (step 27k done, v0.5; plan renumbered)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -26,13 +26,13 @@ Keeping it short without losing anything:
 - Batch 5 (v0.5), "Inscriptions" (steps 25a–27k), done and released: what each step built is in
   `docs/plan.md`'s finished-steps table and on the feature pages; the batch-end checks under
   "Batch-end checks" there.
-- Next: batch 5b (v1.0), "Ready for release", from step 28a (`docs/plan.md`). Open from batch 4,
-  in `docs/bugs.md`: how the case comes apart in the exploded view (a choice for the owner) and a
-  test of turning parts against the walls; both planned for step 28d.
+- Next: batch 6 (v0.6), "Fidelity", from step 28, then batch 7 (v1.0), "Ready for release"
+  (`docs/plan.md`). The plan was renumbered on 2026-12-10: whole step numbers from 28 on, no
+  letters, batches 6–12 in release order (the rule under "How the batches work" there). Every tweak
+  and bug is marked with the step that takes it, or with the light session planned before step
+  37, except the GPU-error flake, which is watched (`docs/bugs.md`).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
-  added steps 28g (markings and evidence tags) and 28h (back hardware) and widened 28e (the
-  planet rings opened on arms); the release checks are now 28i. Its b1 and Fragment D details
-  are parked in `docs/ideas.md`.
+  gave steps 28–30; its b1 and Fragment D details are step 53.
 
 ## Decisions that steer future work
 
@@ -65,7 +65,7 @@ Only what a step in any area must respect, one line each, with who decided and w
     [CDC2016] as a setting, its Earth–Moon : Earth–Sun ratio defaulting to Aristarchus's 19:1.
     Freeth's four-gear version (same output as two gears) is not offered.
   - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
-    step 40, from the zodiac marks measured in [ECT2010] (in hand).
+    step 62, from the zodiac marks measured in [ECT2010] (in hand).
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.
@@ -73,9 +73,8 @@ Only what a step in any area must respect, one line each, with who decided and w
   - Arbor and dial positions: measured where the evidence is clear, chosen where not, each marked
     (step 3).
   - Plates: each can be shown or hidden, to see the gearing.
-- After v1.0: the web version (W1, W2, …), then Explained (E1, E2), then Real light; Real light
-  without ray tracing; age a setting, new or used (owner, 2026-12-10: `docs/plan.md`, Batch W
-  and Batch 6).
+- After v1.0: the web version, then Explained, then Real light; Real light without ray
+  tracing; age a setting, new or used (owner, 2026-12-10: `docs/plan.md`, batches 8–10).
 
 ### Rules a step in any area can break
 

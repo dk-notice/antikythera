@@ -2,7 +2,7 @@ import simd
 
 /// A cut through the scene (step 19b): everything in the wedge between two planes that meet
 /// along one line is left out, and where a part is cut, its inside shows as a flat, hatched cut
-/// face. Defined once, as data, so any renderer draws the same cut (the ray tracer of step 29 too).
+/// face. Defined once, as data, so any renderer draws the same cut (a ray tracer too, if one is added).
 ///
 /// The wedge is the space on the `normals` side of both planes. Two equal normals make one plane,
 /// removing half of everything (a half-section); normals 90° apart remove a quarter.
