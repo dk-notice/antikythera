@@ -43,8 +43,8 @@ import simd
     /// triangle of any other part covers a point 0.4 mm off the axis, between the arbor's ends.
     @Test func onlyTheCentralArborAndWhatIsFixedOnItIsSolidOnTheAxis() throws {
         let (renderer, scene) = try SharedScene.get()
-        // b3 turns the arbor; the Moon pointer, its disc and the Earth's dome's post are on its end.
-        let fixedOnIt: Set = ["central arbor", "b3", "Moon pointer", "Moon disc", "Earth dome"]
+        // b3 turns the arbor; the Moon pointer and its disc are on its end.
+        let fixedOnIt: Set = ["central arbor", "b3", "Moon pointer", "Moon disc"]
         let probe = SIMD2<Float>(0.35, 0.2)
         var crossing: Set<String> = []
         for options in ExplodedViewTests.optionSets {
