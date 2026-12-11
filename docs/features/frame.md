@@ -43,8 +43,8 @@ arbors stay.
   through it, and l and c end at its back face (as [F2008-SI Fig. 14] draws them). These five
   have holes drilled through the plate (`Frame.mainPlateHoles`). An arbor whose gears are all
   behind the plate ends halfway into it, in a bearing that isn't drilled through. f's arbor is
-  the exception (`BackLayout.heldByBackPlate`): d2 turns in front of it, so it runs back into the
-  back plate instead, where the 2008 diagram draws a bearing for each arbor on the Saros side.
+  the exception (`BackLayout.heldByBackPlate`): it runs back into the back plate instead, where
+  the 2008 diagram draws a bearing for each arbor on the Saros side.
   The back plate has holes for the five arbors that carry a dial's pointer out through it.
 - **The fixed tube** (`FrontGearLayout.tubeStart(.fixed)`) now starts at the Main Plate's front
   face and runs through b2 and b1: "fixed to the Main Plate" [F2021-SI p.49].
@@ -138,7 +138,9 @@ arbors stay.
   2026-12-08).
 - The Main Plate behind layer 2, as [F2008-SI Fig. 14] and [F2021-SI Fig. S16f] show, not right
   behind b1 (step 22).
-- f's arbor held by the back plate: it can't pass d2 to reach the Main Plate (step 22).
+- f's arbor held by the back plate, as [F2008-SI Fig. 14] draws it. Chosen in step 22, when d2
+  turned in front of f and it couldn't reach the Main Plate; kept when step 31 moved the axes to
+  the CT's places and d2 came to stand about 9 mm clear of f (owner, 2026-12-10).
 - The Main Plate in dark bronze, for reading the back gears against it (step 22).
 - The Main Plate is a plate setting (`main`), shown by default. A plate list saved before step 22
   shows it, at every launch until the plates are next changed in the window (step 22).

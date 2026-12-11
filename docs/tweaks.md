@@ -64,3 +64,9 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
 - **`scripts/check-tests.py` isn't marked executable** (**Planned: the light session before step
   40**; 2026-12-10, step 30): `scripts/check-tests.py` gives "permission denied", while
   `scripts/check-docs.py` runs; `python3 scripts/check-tests.py` works. Fix: `chmod +x`, committed.
+- **Two docs pictures are out of date** (**Planned: the light session before step 48**;
+  2026-12-10, step 31, noticed while regenerating the back's pictures):
+  `docs/features/layout-front.svg` predates steps 28 and 29 (q1's circle is drawn 2.90 mm in
+  radius, not 4.82, and the Parapegma's letters have moved since), and `docs/features/crank.png`,
+  a crop of the side view, predates step 31's moved back gears. Fix: `--layout front.svg --face
+  front --date -204-05-12T13:21`, and the crank page's `--render` line, cropped as before.

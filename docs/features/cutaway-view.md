@@ -13,7 +13,7 @@ can be told apart, as on an engineering drawing.
 plates, gears, pillars and the nested central tubes in hatched red, the uncut bronze behind
 them](cutaway-view.png)
 
-(The window with `train all`, `cutaway half 90`, `camera 70 15 110 0 0 15`, then `capture`.)
+(The window with `epoch`, `train all`, `cutaway half 90`, `camera 70 15 110 0 0 15`, then `capture`.)
 
 The cut can be turned to any angle round the axis and eased open and closed. It works with
 everything else shown: one train ([one-train.md](one-train.md)), the exploded view
