@@ -94,6 +94,22 @@ import Testing
         #expect(FrontLayout.shortPillars.allSatisfy { $0.height == 20.4 && !$0.isLong })
     }
 
+    /// Each pillar's end is pierced for a retaining pin [F2021-SI §5.2]: the hole lies in the
+    /// tenon in front of the plate it holds down, with metal round it, and the pin is no wider
+    /// than the pillar, so it is clear of whatever the pillar is clear of.
+    @Test func retainingPinsLieOnThePlatesInThePillarsEnds() {
+        for pillar in FrontLayout.longPillars + FrontLayout.shortPillars {
+            let hole = FrontLayout.pillarPinHole
+            let plateFront = pillar.shoulderHeight + (pillar.isLong ? FrontLayout.circularPlateThickness : FrontLayout.strapThickness)
+            #expect(pillar.pinHoleHeight - hole / 2 > plateFront, "\(pillar.name): the pin in front of its plate")
+            #expect(pillar.pinHoleHeight - hole / 2 < plateFront + 0.5, "\(pillar.name): the pin holds the plate down")
+            #expect(pillar.pinHoleHeight + hole / 2 < pillar.height - 0.5, "\(pillar.name): metal over the hole")
+            #expect(hole < pillar.tenonDepth - 1, "\(pillar.name): metal either side of the hole")
+            #expect(FrontLayout.pillarPinDiameter < hole)
+            #expect(pillar.pinLength > pillar.tenonWidth && pillar.pinLength <= pillar.width, "\(pillar.name): the pin shows, inside the pillar's width")
+        }
+    }
+
     /// The short pillars come in two pairs on opposite sides, near Spokes B and D, each under the
     /// Strap; the Strap is inclined 11° to those spokes [F2021-SI p.37], its B end turned
     /// anticlockwise towards Spoke A [F2021-SI Fig. S21].

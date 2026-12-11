@@ -52,7 +52,7 @@ import Testing
                      .fragmentD, .spokeDBlock, .lunarTableFixing] {
             #expect(Evidence.part(part) == .survives, "\(part)")
         }
-        for part in [Evidence.Part.sarosPointer, .lostPointerFixing, .smallPointer, .strap, .circularPlate, .dateTube, .datePointer] {
+        for part in [Evidence.Part.sarosPointer, .lostPointerFixing, .smallPointer, .pillarPin, .strap, .circularPlate, .dateTube, .datePointer] {
             #expect(Evidence.part(part) == .reconstructed, "\(part)")
         }
     }

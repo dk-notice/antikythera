@@ -118,7 +118,26 @@ public enum FrontLayout {
         public let width: Double
         public let depth: Double
         public let provenance: Provenance
+
+        /// Above the shoulder the pillar goes on through its plate as a tenon half as wide and
+        /// deep (chosen: not published, step 7c).
+        public var tenonWidth: Double { width / 2 }
+        public var tenonDepth: Double { depth / 2 }
+        /// The plate on its shoulder: the Circular Plate on a long pillar, the Strap on a short one.
+        public var plateThickness: Double { isLong ? circularPlateThickness : strapThickness }
+        /// The middle of the hole through its end, from b1's front face: the pin lies just clear
+        /// of the plate's front (0.1 mm, chosen), holding it down on the shoulder.
+        public var pinHoleHeight: Double { shoulderHeight + plateThickness + 0.1 + pillarPinHole / 2 }  // chosen (step 36)
+        /// The pin, a millimeter proud of the tenon either side (chosen): no wider than the pillar.
+        public var pinLength: Double { tenonWidth + 2.0 }  // chosen (step 36)
     }
+
+    /// "All the pillars have shoulders and pierced ends for retaining pins" [F2021-SI §5.2]; the
+    /// 2012 model, which the 2021 one cites for the pillars, has "a pierced end with a 1 mm
+    /// diameter hole, intended for a fixing pin" [FJ2012 §2.7]. The hole runs across the rim
+    /// (chosen: its direction isn't published), and the pin is a little thinner than its hole.
+    public static let pillarPinHole = 1.0       // [FJ2012 §2.7]
+    public static let pillarPinDiameter = 0.9   // chosen: not published (step 36)
 
     /// The long pillars [F2021-SI §6.2.2; FJ2012 §4.2.2]: 32.0 mm tall, 27.5 to the shoulder,
     /// 9.1 mm wide and 7.0 deep.

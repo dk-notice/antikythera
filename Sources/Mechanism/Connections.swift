@@ -121,6 +121,8 @@ public enum Connections {
 
     /// A planet's parts: "Mars pin", "Venus disk", "Saturn ring".
     public static func planetPart(_ planet: Planet.Name, _ part: String) -> String { "\(planet.title) \(part)" }
+    /// The retaining pin through a pillar's pierced end (step 36).
+    public static func pillarPin(long: Bool) -> String { "\(long ? "long" : "short") pillar pin" }
 
     // MARK: The table
 
@@ -242,6 +244,10 @@ public enum Connections {
         part("fixed tube", .frontGearing, .fixed, "Main Plate")
         part("long pillar", .pillar, .turnsWith("b1"), "b1")
         part("short pillar", .pillar, .turnsWith("b1"), "b1")
+        // Each plate is held down on its pillars' shoulders by a pin through each pillar's
+        // pierced end [F2021-SI §5.2] (step 36).
+        part(pillarPin(long: true), .pillarPin, .turnsWith("long pillar"), "long pillar")
+        part(pillarPin(long: false), .pillarPin, .turnsWith("short pillar"), "short pillar")
         part("Strap", .strap, .turnsWith("short pillar"), "short pillar")
         part("D-plate", .fragmentD, .turnsWith("Strap"), "Strap")
         part("Circular Plate", .circularPlate, .turnsWith("long pillar"), "long pillar")

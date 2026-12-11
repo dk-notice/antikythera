@@ -139,6 +139,9 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case parapegmaPlate
         /// The pillars on b1: four survive, two long and two short [F2021-SI p.31, by Fig. S11].
         case pillar
+        /// The pins through the pillars' ends: lost, but the ends are "pierced ... for retaining
+        /// pins" [F2021-SI §5.2].
+        case pillarPin
         /// Fragment D's disk and D-plate [F2021-SI Fig. S14].
         case fragmentD
         /// The pierced block on Spoke D [F2021-SI Fig. S12d].
@@ -188,7 +191,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
              .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .metonicPointerFixing, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
              .fragmentD, .spokeDBlock, .spokeFixing, .crankAxle, .lunarTableFixing:
             .survives
-        case .parapegmaRail, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,
+        case .parapegmaRail, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .pillarPin, .strap, .circularPlate, .dateTube,
              .datePointer, .moonPointer:
             .reconstructed
         case .callippicScale, .callippicPointer, .crankKnob, .frontGearing, .planetRing, .trueSun,

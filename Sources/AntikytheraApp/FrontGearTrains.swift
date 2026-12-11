@@ -121,8 +121,9 @@ struct FrontGearTrains {
         self.pins = pins
         self.followers = followers
 
-        // The pillars: the full section up to the shoulder the plate sits on, then a tenon half as
-        // wide and deep through the plate (chosen: not published).
+        // The pillars: the full section up to the shoulder the plate sits on, then a tenon through
+        // the plate, its end pierced for the retaining pin that holds the plate down
+        // [F2021-SI §5.2] (step 36). The pins are lost: reconstructed from the holes.
         let b1Front = FrontGearLayout.b1Front
         let longCount = FrontLayout.longPillars.count
         pillars = try (FrontLayout.longPillars + FrontLayout.shortPillars).enumerated().map { index, pillar in
@@ -130,11 +131,16 @@ struct FrontGearTrains {
             let body = try renderer.upload(PlateShape.mesh(minX: -pillar.width / 2, maxX: pillar.width / 2, minY: -pillar.depth / 2,
                                                            maxY: pillar.depth / 2, thickness: pillar.shoulderHeight))
             let tenonHeight = pillar.height - pillar.shoulderHeight
-            let tenon = try renderer.upload(PlateShape.mesh(minX: -pillar.width / 4, maxX: pillar.width / 4, minY: -pillar.depth / 4,
-                                                            maxY: pillar.depth / 4, thickness: tenonHeight))  // chosen (step 7c)
+            let tenon = try renderer.upload(PiercedLugShape.mesh(baseLength: pillar.tenonDepth, topLength: pillar.tenonDepth,
+                                                                 depth: pillar.tenonWidth, height: tenonHeight,
+                                                                 holeDiameter: FrontLayout.pillarPinHole,
+                                                                 holeHeight: pillar.pinHoleHeight - pillar.shoulderHeight))
+            let pin = try renderer.upload(ShaftShape.crosswise(radius: FrontLayout.pillarPinDiameter / 2, length: pillar.pinLength))
             return (pillar.position, [Part(mesh: body, z: b1Front + pillar.shoulderHeight / 2, material: .bronze, name: name),
                                       Part(mesh: tenon, z: b1Front + pillar.shoulderHeight + tenonHeight / 2, material: .bronze,
-                                           name: name)])
+                                           name: name),
+                                      Part(mesh: pin, z: b1Front + pillar.pinHoleHeight, material: .bronze,
+                                           name: Connections.pillarPin(long: pillar.isLong))])
         }
         let halfWidth = FrontLayout.strapWidth / 2, halfLength = FrontLayout.strapLength / 2
         strap = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -halfWidth, maxX: halfWidth, minY: -halfLength, maxY: halfLength,
