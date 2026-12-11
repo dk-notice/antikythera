@@ -171,7 +171,8 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case lunarDayPointer
         /// The Dragon Hand: "a hypothetical addition" [F2021 p.6].
         case dragonHand
-        /// The Earth's dome at the display's center: drawn in [F2021 Fig. 7], with no evidence.
+        /// The Earth's dome at the display's center and the Moon's disc it stands on: drawn in
+        /// [F2021 Fig. 7], with no evidence.
         case earthDome
     }
 

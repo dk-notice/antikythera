@@ -62,6 +62,20 @@ public enum PointerShape {
         return mesh
     }
 
+    /// The Moon's central disc (`FrontDialLayout.moonDiscRadius`), centered on z = 0, with the
+    /// opening q1 turns in and a round hole for the phase sphere, as the pointer's own.
+    public static func moonDiscMesh() -> Mesh {
+        let opening = FrontDialLayout.q1Opening, out = FrontDialLayout.moonSphereRadiusOut
+        let step = GearShape.maxArcStep * 4
+        let q1Hole = Outline.rectangle(minX: -opening.halfWidth, maxX: opening.halfWidth,
+                                       minY: opening.along.lowerBound, maxY: opening.along.upperBound)
+        let sphereHole = Outline.circle(radius: FrontDialLayout.moonSphereRing.lowerBound, maxStep: step).map { $0 + SIMD2(0, out) }
+        // A hole runs clockwise, the outer boundary counterclockwise (`Outline`).
+        return Extrusion.mesh(of: Outline(outer: Outline.circle(radius: FrontDialLayout.moonDiscRadius, maxStep: step),
+                                          holes: [Array(q1Hole.reversed()), Array(sphereHole.reversed())]),
+                              thickness: FrontDialLayout.moonDiscThickness)
+    }
+
     /// A round hub at the center: a solid disc.
     static func hubDisc(radius: Double, thickness: Double) -> Mesh {
         Extrusion.mesh(of: Outline(outer: Outline.circle(radius: radius, maxStep: GearShape.maxArcStep * 4)), thickness: thickness)

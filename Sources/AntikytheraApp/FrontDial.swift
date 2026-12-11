@@ -222,8 +222,9 @@ struct FrontDial {
     /// b0's faces and q1's back, for their labels (step 20b).
     let gearFaces: [GearLabels.Face]
     private let halfSphere: MeshHandle
-    /// The Earth's dome, on its post on the Moon pointer's hub (step 26c).
-    private let earthDome: MeshHandle
+    /// The Earth's dome, on its post on the Moon pointer's hub (step 26c), and the Moon's disc
+    /// (step 28).
+    private let earthDome: MeshHandle, moonDisc: MeshHandle
 
     init(renderer: FrameRenderer) throws {
         let t = FrontLayout.plateThickness, sink = FrontDialLayout.ringThickness
@@ -340,6 +341,7 @@ struct FrontDial {
                                                          shell: FrontDialLayout.earthDomeShell,
                                                          postRadius: FrontDialLayout.earthDomePostRadius,
                                                          postBase: -FrontDialLayout.earthDomeRimLift))
+        moonDisc = try renderer.upload(PointerShape.moonDiscMesh())
         unitTube = try Dictionary(uniqueKeysWithValues: [FrontGearLayout.Tube.meanSun, .nodes].map {
             ($0, try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.tubeRadius($0), length: 1)))
         })
@@ -424,14 +426,17 @@ struct FrontDial {
         return items
     }
 
-    /// The Earth's dome on the Moon pointer's hub, lifted with the pointer: drawn with its own
-    /// plates entry (`Plate.earthDome`), so hiding it shows the phase gearing it covers.
+    /// The Earth's dome on the Moon pointer's hub and the Moon's disc under it, lifted with the
+    /// pointer: drawn with their own plates entry (`Plate.earthDome`), so hiding it shows the
+    /// phase gearing and the middle of the display they cover.
     func domeItems(at moment: Moment, options: ReconstructionOptions) -> [ScenePart] {
         let dials = FrontDials(at: moment, options: options)
         let lift = Self.lifts(lunarDay: dials.lunarDayPointer != nil, dragonHand: dials.dragonHand != nil).moon
         let rim = Self.phaseAxleMiddle + lift + FrontDialLayout.earthDomeRimLift
         return [ScenePart(DrawItem(mesh: earthDome, transform: Self.turned(dials: dials.moonPointer, z: rim),
-                                   material: .paleBronze), "Earth's dome")]
+                                   material: .paleBronze), "Earth's dome"),
+                ScenePart(DrawItem(mesh: moonDisc, transform: Self.turned(dials: dials.moonPointer, z: Self.moonMiddle + lift),
+                                   material: .paleBronze), "Moon disc")]
     }
 
     /// Each planet's stone [F2021-SI §2.3.2].

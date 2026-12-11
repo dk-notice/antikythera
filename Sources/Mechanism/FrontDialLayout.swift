@@ -275,7 +275,18 @@ public enum FrontDialLayout {
     public static let moonSphereDiameter = 6.0  // [F2021-SI p.8]
     public static let moonSphereRadiusOut = 20.0  // chosen: not published (step 6b)
 
-    // MARK: The Earth's dome
+    // MARK: The Earth's dome and the Moon's disc
+
+    /// The Moon's central disc: in [F2021 Fig. 7] a solid disc fills the display's middle inside
+    /// Mercury's ring, the dome on it and the Moon pointer coming off it, and in Fig. 6f the "Moon
+    /// position and phase mechanism" is that disc with the dome (step 28; until then Mercury's
+    /// whole disc filled the middle). Drawn as a flat disc turning with the Moon pointer, at its
+    /// depth, out to the central ring's edge less the display's clearance, with openings round q1
+    /// and the phase sphere. Hypothetical, as the dome: F2021 draws it but says nothing of it.
+    public static var moonDiscRadius: Double { FrontLayout.ring("moon").outerRadius - displayClearance }  // [F2021 Fig. 7] (step 3b's measure)
+    /// A hair thinner than the pointer, so the pointer's faces, over it, don't flicker with its.
+    public static var moonDiscThickness: Double { moonPointer.thickness - 0.02 }  // chosen (step 28)
+
 
     /// "In the centre, the dome of the Earth" [F2021 Fig. 7], the Cosmos display's middle, over
     /// the Moon pointer's hub, with the pointer and its phase sphere coming out from under it.

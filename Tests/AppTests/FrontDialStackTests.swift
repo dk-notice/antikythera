@@ -99,8 +99,12 @@ import simd
         #expect(innermost(PointerShape.dragonHandMesh()) > hub.lowerBound - 1e-4)
     }
 
-    /// The Moon's parts reach no lower than `moonReach` below the axle: b0, q1 and the sphere.
+    /// The Moon's parts reach no lower than `moonReach` below the axle: b0, q1, the sphere and the
+    /// Moon's disc (step 28), which lies at the pointer's depth inside Mercury's ring.
     @Test func moonReachCoversEveryPartBelowTheAxle() {
+        let discBack = FrontDialLayout.moonPointer.thickness / 2 + FrontDialLayout.moonDiscThickness / 2
+        #expect(discBack <= FrontDial.moonReach)
+        #expect(FrontDialLayout.moonDiscRadius < FrontDial.ringEdges("mercury").lowerBound)
         let b0 = FrontGearing.gear("b0").spec
         #expect(FrontDialLayout.b0BelowAxle + b0.thickness / 2 <= FrontDial.moonReach)
         #expect(FrontGearing.q1.tipRadius <= FrontDial.moonReach)
