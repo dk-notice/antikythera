@@ -80,9 +80,11 @@ final class MechanismScene {
             guard let spec = GearSpec.back(label) else { preconditionFailure("MechanismScene: no spec for \(label)") }
             let spokes = label == "b1" ? SpokeLayout.b1 : SpokeLayout.back(for: spec)
             let center = BackLayout.center(of: label)
-            let mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: spokes))
-            var face = GearLabels.Face(mesh: mesh, spec: spec, outline: GearShape.outline(for: spec, spokes: spokes, bore: nil),
-                                       clearOf: BackLayout.shaftRadius)
+            // b1 and b2 turn on the fixed tube and have a hole for it (step 32).
+            let bore = FrontGearLayout.centralBore(of: label)
+            let mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: spokes, bore: bore))
+            var face = GearLabels.Face(mesh: mesh, spec: spec, outline: GearShape.outline(for: spec, spokes: spokes, bore: bore),
+                                       clearOf: BackLayout.shaftRadius(of: BackLayout.axisName(of: label)))
             // b1's back slides on the spacers under its rim (`Frame.spacers`, step 22): a face
             // pressed against something gets no label.
             if label == "b1" { face.faces = [false] }
@@ -128,7 +130,9 @@ final class MechanismScene {
         }
         bracketPost = try post(LunarTable.bracketPostSpan)
         e4Post = try post(LunarTable.e4PostSpan)
-        shafts = try BackLayout.axes.map { axis in
+        // Axis b's shaft is the central arbor, which runs on to the Moon pointer: `FrontDial`
+        // draws it whole (step 32).
+        shafts = try BackLayout.axes.filter { $0.name != "b" }.map { axis in
             let span = BackLayout.shaft(of: axis)
             return (Connections.shaft(axis.name),
                     Part(mesh: try renderer.upload(ShaftShape.mesh(radius: BackLayout.shaftRadius,

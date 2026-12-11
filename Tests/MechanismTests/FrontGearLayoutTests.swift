@@ -114,8 +114,14 @@ import Testing
                               depth: layerSpan(followerLayer).lowerBound...layerSpan(disk).lowerBound))
             let follower = FrontGearLayout.follower(planet)
             let direction = FrontGearAngles.follower(planet, at: moment) - b1
+            // The arm's inner end is flat, half a millimeter inside its hub (`FollowerShape.arm`).
+            // A bar's ends are round here, so it starts half its width further out and reaches in
+            // as far as the arm does; the hub, below, covers the rest. (Until step 32 it started
+            // at the hub's edge and reached 1 mm further in than the arm, into the next tube in
+            // once the tubes stood 0.45 mm apart.)
+            let armStart = follower.hubRadius - 0.5 + follower.width / 2
             parts.append(Part(name: "follower \(planet)",
-                              footprint: .bar(origin.moved(follower.hubRadius, clockwiseFromTwelve: direction),
+                              footprint: .bar(origin.moved(armStart, clockwiseFromTwelve: direction),
                                               origin.moved(follower.length, clockwiseFromTwelve: direction), follower.width / 2),
                               depth: layerSpan(followerLayer)))
             parts.append(Part(name: "follower \(planet) hub", footprint: .circle(origin, follower.hubRadius),

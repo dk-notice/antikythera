@@ -80,7 +80,7 @@ import Testing
             let p = axis.position, m = Frame.mainPlate
             #expect(p.x > m.minX && p.x < m.maxX && p.y > m.minY && p.y < m.maxY, "arbor \(axis.name) off the plate")
         }
-        let holes = Set(BackLayout.axes.filter { Frame.mainPlateHoles.contains($0.position) }.map(\.name))
+        let holes = Set(Frame.mainPlateHoles.map(\.name))
         #expect(holes == ["b", "c", "d", "l", "m"])
         // The fixed tube stands on the plate's front face [F2021-SI p.49].
         #expect(FrontGearLayout.tubeStart(.fixed) == BackLayout.mainPlateFront)

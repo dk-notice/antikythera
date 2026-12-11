@@ -69,8 +69,10 @@ struct FrontGearTrains {
                                       bearingDiameter: 0, count: 0)
                         : nil
                 } ?? SpokeLayout.back(for: spec)
-                mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: spokes))
-                outline = GearShape.outline(for: spec, spokes: spokes, bore: nil)
+                // A gear on the central axis has a hole for its tube (step 32).
+                let bore = FrontGearLayout.centralBore(of: spec.label)
+                mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: spokes, bore: bore))
+                outline = GearShape.outline(for: spec, spokes: spokes, bore: bore)
             }
             var face = GearLabels.Face(mesh: mesh, spec: spec, outline: outline, clearOf: FrontGearLayout.arborRadius)
             // The fixed 56's front lies against the Sub-Plate it is riveted to
@@ -174,8 +176,8 @@ struct FrontGearTrains {
                                                                     thickness: bracket.armSpan.upperBound - bracket.armSpan.lowerBound)),
                           z: (bracket.armSpan.lowerBound + bracket.armSpan.upperBound) / 2, material: .paleBronze, name: "Venus bracket")
         let pipe = FrontGearLayout.mercuryPipe
-        mercuryPipe = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.pipeRadius,
-                                                                     length: pipe.span.upperBound - pipe.span.lowerBound)),
+        mercuryPipe = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.arborRadius, outer: FrontGearLayout.pipeRadius,
+                                                                    thickness: pipe.span.upperBound - pipe.span.lowerBound)),
                            z: (pipe.span.lowerBound + pipe.span.upperBound) / 2, material: .paleBronze, name: "Mercury pipe")
         tubes = try [FrontGearLayout.Tube.fixed, .mercury, .venus].map { tube in
             let from = FrontGearLayout.tubeStart(tube)
@@ -184,7 +186,8 @@ struct FrontGearTrains {
             case .venus: FrontDial.armMiddle("venus")
             default: FrontGearLayout.fixedTubeEnd
             }
-            return (tube, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.tubeRadius(tube), length: to - from)),
+            return (tube, Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.tubeBore(tube),
+                                                                        outer: FrontGearLayout.tubeRadius(tube), thickness: to - from)),
                                z: (from + to) / 2, material: .paleBronze, name: Connections.tube(tube)))
         }
     }

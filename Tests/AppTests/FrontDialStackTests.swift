@@ -85,11 +85,10 @@ import simd
     /// tube, each just clear of it and inside its own tube's bore; and nothing of either mesh lies
     /// inside its hole. The Dragon Hand's hub is wider than the nodes' tube, so it stands on it.
     @Test func b0AndTheDragonHandHaveHolesForWhatPassesThrough() {
-        let wall = 0.5  // the tubes' (`FrontGearLayout.Tube`)
         let b0Bore = FrontDial.b0Bore, hub = FrontDialLayout.dragonHub
-        #expect(b0Bore > FrontDial.moonArborRadius && b0Bore <= FrontGearLayout.tubeRadius(.meanSun) - wall + 1e-9)
+        #expect(b0Bore > BackLayout.centralArborRadius && b0Bore <= FrontGearLayout.tubeBore(.meanSun) + 1e-9)
         #expect(hub.lowerBound > FrontGearLayout.tubeRadius(.meanSun))
-        #expect(hub.lowerBound <= FrontGearLayout.tubeRadius(.nodes) - wall + 1e-9)
+        #expect(hub.lowerBound <= FrontGearLayout.tubeBore(.nodes) + 1e-9)
         #expect(hub.upperBound > FrontGearLayout.tubeRadius(.nodes))
         func innermost(_ mesh: Mesh) -> Double {
             Double(mesh.positions.map { simd_length(SIMD2($0.x, $0.y)) }.min()!)

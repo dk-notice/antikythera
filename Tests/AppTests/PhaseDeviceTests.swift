@@ -92,7 +92,7 @@ import simd
         #expect(FrontDialLayout.q1Out + q1.thickness / 2 < opening.along.upperBound)
         // The opening stays inside the hub, which holds the arbor at the center.
         #expect(opening.halfWidth < hub.halfWidth && opening.along.upperBound < hub.along.upperBound)
-        #expect(opening.along.lowerBound > FrontDial.moonArborRadius && hub.along.lowerBound < -FrontDial.moonArborRadius)
+        #expect(opening.along.lowerBound > BackLayout.centralArborRadius && hub.along.lowerBound < -BackLayout.centralArborRadius)
         // The sphere's widest circle inside its ring.
         #expect(FrontDialLayout.moonSphereDiameter / 2 < FrontDialLayout.moonSphereRing.lowerBound)
     }

@@ -83,18 +83,33 @@ The back half:
     both 1.2 mm across (`FrontGearLayout.arborRadius`, chosen), with the bearing and the hole
     themselves (Spoke B's 6.6 / 9.7 mm, Spoke C's 4.3 mm in its 18.1 mm ring, not today's
     chosen 2.0 mm for both, `SpokeLayout.b1`).
-  - **Agreed with the proposal** (owner, 2026-12-11): all nine tubes spaced evenly between the
-    arbor's 2.1 mm and the 8.8 mm outside radius (0.74 mm a tube: a 0.5 mm wall and 0.24 mm
-    clear, near the 0.5 and 0.2 mm of FJ2012's own model [FJ2012 §3.8]); one central arbor from
-    b3 to the Moon pointer, b1 and b2 turning on the fixed tube round it [F2021-SI §6.2.6], so
-    "arbor b" leaves the parts list; and the gears on the central axis bored for the tube each
-    sits on.
-- **The back half checked on the CT** (owner, 2026-12-11: a short research session of its own,
-  no code, after step 32 and before step 33; not a numbered step, so nothing is renumbered):
-  on Fragment A's CT, what the back half still takes by eye from a figure: the layers' depths
-  and order, the directions of b1's brackets and spacers, and b1's spokes. It is the back half
-  of the check proposed under step 43, moved up because steps 33 to 36 build on those places
-  and depths. Nothing is known to be wrong; the nine axes are held by a test since step 31.
+  - **Agreed with the proposal** (owner, 2026-12-11): one central arbor from b3 to the Moon
+    pointer, b1 and b2 turning on the fixed tube round it [F2021-SI §6.2.6], so "arbor b"
+    leaves the parts list; and the gears on the central axis bored for the tube each sits on.
+  - **The inner four tubes with 0.35 mm walls** (owner, 2026-12-11, while building): the arbor
+    and the mean Sun's, nodes', Mercury's and Venus's tubes must pass Venus's idler 26, whose
+    teeth come within 3.96 mm of the axis where the layout puts it, so 0.5 mm walls round a
+    2.1 mm arbor do not fit (Venus's tube would reach 4.5 mm; spaced evenly out to 8.8 mm, as
+    first agreed, 5.08 mm). Built: 0.35 mm walls 0.1 mm apart, Venus's tube 3.9 mm as before;
+    the outer five keep 0.5 mm walls, spread from there to 8.8 mm.
+- **Places checked against the CT and the 2021 figures** (owner, 2026-12-11: a short research
+  session of its own, no code, after step 32 and before step 33; not a numbered step, so
+  nothing is renumbered):
+  - **The back half on Fragment A's CT:** what it still takes by eye from a figure: the
+    layers' depths and order, the directions of b1's brackets and spacers, and b1's spokes. It
+    is the back half of the check proposed under step 43, moved up because steps 33 to 36
+    build on those places and depths. Nothing is known to be wrong; the nine axes are held by
+    a test since step 31.
+  - **Mercury's and Venus's pin gears and idlers against [F2021-SI Figs. S21, S22]** (found in
+    step 32): the layout stands each pin gear on the Strap's center line, 11° off its spoke
+    (`FrontGearLayout`, step 7c), which brings Venus's idler 26 to 11.25 mm from the axis.
+    Fig. S22's caption has the disks "above Spoke B" and "above Spoke D", and in its panel e
+    the idler stands about 15 mm out (by eye, on a small render). With r1 over Spoke D the
+    idler would stand about 15.5 mm out (arithmetic only); Mercury's train, with its chosen
+    module 0.5, would then not quite reach (47.75 mm of gears for 47.9 mm), so its sizes need
+    the same look. Any move it finds is a step proposed then; with the idler moved, the nine
+    tubes can be spaced evenly from the arbor to 8.8 mm with 0.5 mm walls, one number in
+    `FrontGearLayout`.
 - **33 — The back gears as found** (owner, 2026-12-10, from an outside review of fidelity to
   F2021, each point checked against the papers):
   - **Solid gears:** no spokes but b1's. Today every gear with a root radius of 12 mm or more

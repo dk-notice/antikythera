@@ -14,7 +14,8 @@ public enum GearShape {
     static let maxArcStep = 2.0 * Double.pi / 180
 
     /// A spoked gear's sunk flats (b1's on Spoke A) are cut into its front face as pockets. A
-    /// solid gear (no `spokes`) can have a round `bore` at its center for what passes through it.
+    /// gear can have a round `bore` at its center for what passes through it (in a spoked gear,
+    /// through its hub).
     public static func mesh(for gear: GearSpec, spokes: SpokeLayout?, bore: Double? = nil) -> Mesh {
         let pockets = spokes == nil ? [] : gear.flats.filter { $0.height < 0 }.map {
             Extrusion.Pocket(loop: flatOutline($0, gear), depth: -$0.height)
@@ -171,8 +172,10 @@ public struct SpokeLayout: Sendable, Equatable {
         // openings would be: solid discs (step 4b).
         if gear.label == "k1" || gear.label == "k2" { return nil }  // chosen (step 4b)
         let r = gear.rootRadius
+        // A gear on the central axis keeps 1.5 mm of hub round the hole for its tube (step 32).
+        let bore = FrontGearLayout.centralBore(of: gear.label) ?? 0
         return SpokeLayout(rimInnerRadius: r - max(1.5, 0.1 * r), spokeWidth: max(1.5, 0.12 * r),
-                           hubRadius: max(2.5, 0.15 * r), bearingDiameter: 0, count: 4)  // chosen (step 4a)
+                           hubRadius: max(2.5, 0.15 * r, bore + 1.5), bearingDiameter: 0, count: 4)  // chosen (step 4a)
     }
 
     /// b1: the rim and spokes as measured (`GearSpec.b1`, [FJ2012 §2.6]); the hub and the holes

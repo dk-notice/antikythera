@@ -296,12 +296,14 @@ public enum CircularPlateLayout {
     }
 
     /// The tubes' outsides, spread evenly from Venus's tube to the Date tube's 8.8 mm, the radius of
-    /// the whole output system [F2021-SI p.19]: 0.98 mm apart, each 0.5 mm thick (chosen).
+    /// the whole output system [F2021-SI §3.4]: 0.98 mm apart, each 0.5 mm thick (chosen).
     public static func tubeRadius(_ tube: Tube) -> Double {
-        let venus = FrontGearLayout.tubeRadius(.venus), outside = 8.8  // [F2021-SI p.19]
+        let venus = FrontGearLayout.tubeRadius(.venus), outside = FrontGearLayout.tubeSystemRadius
         return venus + (outside - venus) * Double(tube.rawValue) / Double(Tube.date.rawValue)
     }
-    public static let tubeWall = 0.5  // chosen (step 7d), as FrontGearLayout's tubes
+    public static let tubeWall = 0.5  // chosen (step 7d), as FJ2012's own model [FJ2012 §3.8]
+    /// A tube's inside: what it is round passes through here.
+    public static func tubeBore(_ tube: Tube) -> Double { tubeRadius(tube) - tubeWall }
 
     /// Where each tube starts: the true Sun's at its follower, each planet's at its output gear,
     /// the Date's at the plate's front face.
