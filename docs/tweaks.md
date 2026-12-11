@@ -10,6 +10,15 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   v0.5's `--version`): it names the reconstruction, the studio light and Lepine, but not IJ2019's
   (CC BY 4.0) or IAM2016's (CC BY-NC 4.0) translations the Lettering setting shows. To do: a line
   for each in `AboutPanel`, as `ASSETS.md` credits them; fits step 28b (credit on exports).
+- **The full test run takes about 4½ minutes, mostly in a few App tests** (2026-12-10, seen in
+  the template update's two runs): in `build/test.log`, `renderAndVideoTakeTheAmount`
+  (`ExplodedViewTests`, 187 s), `renderAndVideoTakeTheCut` (`CutawayTests`, 189 s) and
+  `sceneMatchesItsReferenceImage` (`ReferenceImageTests`, 196 s) set the pace; the movie-writing
+  tests take 2–5 s each. The two `renderAndVideo…` tests mostly parse options, so the time is
+  probably in building a `FrameRenderer` and `MechanismScene` while other suites do the same in
+  parallel (a guess: not measured). To do: time where those tests spend it, then share one
+  scene between tests or render smaller, without weakening what they check; compare the run's
+  total before and after.
 - **The Callippic pointer is pale bronze** (2026-12-08, step 21's outside review):
   `BackDialPointers.swift`, `dial.isHypothetical ? .paleBronze : .darkBronze`, where the front's
   hypothetical pointers (true Sun, Dragon Hand, lunar-day) are `.darkPaleBronze`. Readable as it
