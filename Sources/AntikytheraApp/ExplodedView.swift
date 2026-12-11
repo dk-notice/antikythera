@@ -73,11 +73,16 @@ struct ExplodedView: Equatable {
     /// go with their plates, rather than make thin layers of their own. The covers' catches and
     /// moulding go with their covers (step 23b): the moulding reaches back past the front's
     /// pointers to the Dial Plate, and as a layer would hold them all together.
+    ///
+    /// A spiral pointer's bracket goes with its pointer (step 35): its sides stand past the bar
+    /// towards the Back Cover, so as a joining part it would stretch into the space that opens
+    /// there, and the bar would no longer pass through its holes.
     static let anchors = ["a1": "b1", "crank axle": "b1", "crank knob": "b1",
                           "case": "b1", "Main Plate batten": "b1", "Parapegma rail": "b1",
                           "Dial Plate catch": "Dial Plate", "Dial Plate catch, lower left": "Dial Plate",
                           "Parapegma catch bearing": "Parapegma Plate", "Parapegma catch bearing, upper right": "Parapegma Plate",
                           "Parapegma rivet": "Parapegma Plate",
+                          "Metonic pointer bracket": "Metonic pointer", "Saros pointer bracket": "Saros pointer",
                           "Back Cover catch": "Back Cover", "Back Cover catch, bottom right": "Back Cover", "Front Cover moulding": "Front Cover",
                                    "q1": "Moon pointer", "Moon disc": "Moon pointer", "Moon phase sphere arbor": "Moon pointer", "Moon phase sphere": "Moon pointer"]
 

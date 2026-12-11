@@ -5,8 +5,8 @@
 ///
 /// Only the faces that look onto the gearing: the dial faces (the Back Plate's back, the Dial
 /// and Parapegma Plates' fronts) are kept for the dials and the inscriptions (owner, 2026-12-08,
-/// step 20c proposal). The back pointers' brackets are left out: round hubs a few millimeters
-/// across with the pointer lying over them, and one mesh drawn for both (step 20c).
+/// step 20c proposal). The back pointers' brackets are left out: a few millimeters
+/// of face with the pointer passing through them, and one mesh drawn for both (steps 20c, 35).
 public enum PartLabel {
     /// A part that can carry a label: its name in `Connections`, the faces that do, and whether it
     /// is a plate (larger letters, up to 3 mm) or a bracket or bar (the gears' sizes).

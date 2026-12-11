@@ -64,7 +64,7 @@ options (the lunar-day pointer by default).
   - The rest by the papers' names: `Strap`, `Circular Plate`, `Sub-Plate`, `D-plate`, `pierced
     block`, `raised flat area`, `central arbor`, `Mercury output tube`, `true Sun ring`, `little
     golden sphere`, `Date ring`, `Egyptian calendar ring`, `Moon phase sphere`, `Metonic pointer
-    bracket` [F2021; F2021-SI; ASCE2014; IAM2016]. Parts this project added, which no paper names,
+    head cap`, `Metonic pointer bracket` [F2021; F2021-SI; ASCE2014; IAM2016]. Parts this project added, which no paper names,
     have plain names: `Sub-Plate bar`, `true Sun pin arm`. `k2 bridge` and `k2 bridge lug` follow
     FJ2012's words for them [FJ2012 §2.4.3].
   - Capitals as most of the papers write them: the machine's named plates and scales are proper
@@ -88,7 +88,7 @@ options (the lunar-day pointer by default).
   lunar-day pointer's hub turn on the nodes' tube; without it, on the mean Sun's. Under
   Carman & Di Cocco's phase gearing, nothing drawn turns the Moon phase sphere arbor.
 - **The chains.** Follow the drives from a back pointer and you reach the crank knob: the
-  Saros pointer turns with its bracket, its arbor, arbor g, g1, which meshes with f2 … b2, which turns
+  Saros pointer turns with its bracket, the bracket's pin, the head cap, its arbor, arbor g, g1, which meshes with f2 … b2, which turns
   with b1, which meshes with a1, which turns with the axle, which turns with the knob, turned
   by hand. The front trains are epicyclic: b1 carries each gear round the fixed gear it meshes with,
   so a gear's motion comes from two places, its drive (the Mercury ring's chain ends at fixed gear

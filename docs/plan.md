@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 34 done (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 35 (the spiral pointers' cap and bracket); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 35 done (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 36 (b1 and Fragment D in finer detail); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -94,13 +94,11 @@ The back half:
   stands about 24 mm from e, where k1 is drawn at a chosen 26.0; a block shows inside the ring
   ([research.md](research.md#dimensions-and-rendering-references), "Depths and places on the
   CT"). Neither is in a step.
-- **35 — The spiral pointers' cap and bracket** (owner, 2026-12-10, same review)
-  [ASCE2014 §2.1, Figs. 3–5]: the shaft ends in a stepped cap between the Back Plate and the bar
-  (today it passes through the bar), a two-sided bracket round the cap with the bar sliding
-  through its upper holes and a square pin through its lower, and the small arrow pin above the
-  guiding pin at the tip. The bar moves back to make room; the small pointers keep clear
-  (`CoverClearanceTests`). With it, the Exeligmos pointer's hub 5.4 mm across, as its own
-  comment cites [FJ2012 §2.8].
+- **35 — The spiral pointers' cap and bracket** (owner, 2026-12-10): done (table below). What
+  it found: the Back Cover stands 3.7 mm further back, so the case is that much deeper, before
+  step 43 checks its clearances; and two things parked, neither in a step: the two spiral
+  pointers can stand in the same place where the slots end (`docs/bugs.md`), and the small
+  pointers' tails barely show past their wider hubs (`docs/tweaks.md`).
 - **36 — b1 and Fragment D in finer detail** (owner, 2026-12-10: moved up from after v1.0, so
   one batch settles every part; from an outside review, `docs/ideas.md` has the list): Spoke
   D's block tapered 5.5 → 5.0 mm with its 1.4 mm hole [F2021-SI Fig. S12d], the pillars'
@@ -236,7 +234,7 @@ The front half, from the back forwards:
 
   Checked and left as they are: the front pointers' widths (FJ2012 §2.8's 2.0 × 1.2 mm was that
   paper's choice for its 2012 model, not a measurement), the spiral pointers' full length
-  (unpublished; step 35 rebuilds them from ASCE2014), and the calendar ring's one peg (IAM2016
+  (unpublished; chosen in step 35 to pass through the bracket and a millimeter on), and the calendar ring's one peg (IAM2016
   argues for one; no size is published).
 - **42 — Carman & Di Cocco's moon-phase gears drawn** (owner, 2026-12-10: their setting exists,
   so v1.0 shouldn't ship it with no gears drawn). With them in the Moon's train, check that
@@ -259,11 +257,12 @@ The whole machine:
   answer), and how the arbors stretch between them. `exploded-view.md` and its picture redone.
 - **44 — Evidence tags corrected** (owner, 2026-12-10, from an outside review; after every
   part exists in its final form, so no tag is set on a part a later step rebuilds): the crank
-  axle reconstructed (only a1's socket survives); the Metonic pointer's bracket and cap, the r1
+  axle reconstructed (only a1's socket survives); the r1
   arbor (Fragment D, F2021-SI §5.4), the fixed tube (F2021-SI §6.2.6) and the k1 pin
   (FJ2012 Fig. 9) raised; arbor p and the Callippic arbor hypothetical; the two Parapegma rivets
   named apart, only the one at the midpoint of PP2's upper edge (Fragment 20) surviving [IAM2016
-  §3.9]. Unchanged under the "any piece survives" rule: the pillars and the Exeligmos pointer.
+  §3.9]. Unchanged under the "any piece survives" rule: the pillars and the Exeligmos pointer. The
+  Metonic pointer's bracket and cap, on this list at first, were raised in step 35, which built them.
   The back scales' dividers are split only if a source lists the surviving cells.
   `evidence-view.md` updated with it.
   - Claude proposed (2026-12-11), not yet agreed: the central arbor, since step 32 one part
@@ -585,6 +584,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 32 | Shafts and tubes at their sizes: one central arbor 4.2 mm across from b3 to the Moon pointer, b1 and b2 turning on the fixed tube round it; every tube and Mercury's pipe hollow, the inner four with 0.35 mm walls to pass Venus's idler; holes in the gears on the central axis; Spoke B's and C's holes 6.6 and 4.3 mm across with arbors to fit ([front-gearing.md](features/front-gearing.md), [main-drive-wheel.md](features/main-drive-wheel.md), [frame.md](features/frame.md)) |
 | 33 | The back layers at the fragment's depths: each back gear at its own depth from Fragment A's CT, fitted to the published thicknesses, faces 0.02 mm apart, gears that are apart in plan sharing depth; the Main Plate 5.4 mm and the back plate 16.9 mm behind b1's middle (22.95 before; 16.2 ± 0.4 on the CT), the case 6 mm shallower; e3 and e4 one piece, k2 held by a bridge on a lug on e4's rim; b1's spacers in one ring and its brackets where the CT has them ([back-gearing-3d.md](features/back-gearing-3d.md), [frame.md](features/frame.md)) |
 | 34 | The back gears as found: every gear but b1 a solid disc (the four chosen spokes of step 4a gone), e3 checked whole on Fragment A's CT; e4 a ring with its inner edge from the CT, 41.4 mm from e, about 8 mm of rim; f1 at Table S8's size with its two radii swapped (tips 13.6 mm, roots 12.9, pitch 13.2), arbor f 0.9 mm nearer e ([back-gearing-3d.md](features/back-gearing-3d.md), [layout.md](features/layout.md)) |
+| 35 | The spiral pointers' cap and bracket [ASCE2014 §2.1, Figs. 4–5]: each spiral pointer's shaft ends in a 3.3 mm square tip carrying a stepped head cap, its disc cut to two flats with the four cavities found on the CT; a two-sided bracket round the cap, the bar sliding through its upper holes and a 1.5 mm square pin through its lower ones and the disc; the bar's tip turned down to the plate with the arrow pin above the guiding pin. Sizes not dimensioned in the paper measured on its section drawing. The bars stand 5.6 mm behind the plate, the Back Cover 9.1 mm (5.4 before), following the brackets' tops; all three small pointers' hubs 5.4 mm across [FJ2012 §2.8] ([back-dials-3d.md](features/back-dials-3d.md), [case.md](features/case.md)) |
 
 ## Batch-end checks
 

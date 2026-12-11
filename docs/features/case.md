@@ -6,7 +6,7 @@ Draws the wooden box the plates sit in, what holds each plate in it, and the bro
 the dials, as the evidence gives them:
 
 - **The box:** four walls, 4 mm thick, round the plates' face. The front plates' front face and
-  the Back Cover's back face are flush with the walls' edges; the back plate sits 7.4 mm inside.
+  the Back Cover's back face are flush with the walls' edges; the back plate sits 11.1 mm inside.
 - **The back plate:** in a rebate (a step cut along the inside of the walls), resting against a
   ledge in front of it.
 - **The Main Plate:** on a wooden batten (strip of wood) under each side edge, fixed to the side
@@ -74,7 +74,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     180 × 330 mm [IAM2016 §1.1], 184 mm wide [FJ2012 §2.3.1], 315 × 190 × 100 mm, "uncertain"
     [F2006].
   - **Depth:** front to back the walls run from the Back Cover's back face to the front plates'
-    front face, 62.65 mm: 7.4 mm behind the back plate, for the Back Cover (step 23b). The Front
+    front face, 66.35 mm: 11.1 mm behind the back plate, for the Back Cover (step 23b; 7.4 mm
+    before step 35 stood the spiral pointers on their caps). The Front
     Cover stands beyond the front.
   - **Construction:** the top and bottom walls run the whole width, with the side walls between
     them.
@@ -117,9 +118,10 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     it off [IAM2016 §5.1]. No hinges have been found [IAM2016 §5.1]. Fragment F has a sliding
     catch in the cover's bottom right corner, like the Dial Plate's [FJ2012 §1.4.1, §3.9]; IAM2016
     §5.2 notes that piece bears no inscription and may come from another plate.
-  - **Drawn:** the box's inside less 0.25 mm all round, 2 mm thick, its inside face 5.4 mm
-    behind the back plate: 0.3 mm clear of the deepest back part, the Metonic pointer's bracket,
-    5.1 mm behind it. Four catches, built as the Dial Plate's (`CaseShape.sliding`), 8 mm in from
+  - **Drawn:** the box's inside less 0.25 mm all round, 2 mm thick, its inside face 9.1 mm
+    behind the back plate: 0.3 mm clear of the deepest back part, the tops of the spiral
+    pointers' brackets, 8.8 mm behind it (5.4 and 5.1 mm before step 35 stood the pointers on
+    their caps, [back-dials-3d.md](back-dials-3d.md)). Four catches, built as the Dial Plate's (`CaseShape.sliding`), 8 mm in from
     the cover's sides, the buttons on its back face and the bolts on its inside face, each bolt
     1.2 mm past the cover's edge into a slot 1.15 mm deep in the top or bottom wall. The walls are
     built as slabs round the slots (`CaseShape.slottedWall`).
@@ -272,9 +274,11 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   from the top (`CaseShapeTests` checks the drawn meshes). The case and its fixings move in the
   exploded view by `ExplodedView.anchors`, never stretched
   (`ExplodedViewTests/caseStaysAndItsFixingsGoWithTheirPlates`).
-- The covers' places are fixed numbers in `Case` (`backCoverStandOff`, `mouldingDepth`), not
-  worked out from the parts: a change that makes the front's stack taller, the back pointers
-  deeper or a pointer longer must keep `CoverClearanceTests` and `CoverTests` passing (owner,
+- The Front Cover's place is a fixed number in `Case` (`mouldingDepth`), not worked out from
+  the parts; the Back Cover's follows the spiral pointers' brackets
+  (`backCoverStandOff` is `SpiralPointerFixing.reach` and 0.3 mm, step 35). A change that makes
+  the front's stack taller, another back part deeper than the brackets or a pointer longer
+  must keep `CoverClearanceTests` and `CoverTests` passing (owner,
   2026-12-08: covers hidden by default, the Back Cover on catches into the walls).
 - The catches that survive are named apart by corner (`Case.catchName`, `catchBearingName`,
   `backCoverCatchName`), so each takes its own evidence class.

@@ -74,9 +74,14 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// The Metonic spiral pointer survives in part, with its follower pin [ASCE2014 §2.1;
         /// FJ2012 §2.8].
         case metonicPointer
-        /// The Saros spiral pointer is lost [ASCE2014 §1]; the spiral pointers' hubs too.
+        /// The Saros spiral pointer is lost [ASCE2014 §1].
         case sarosPointer
-        case spiralPointerHub
+        /// What carries the Metonic pointer, at its hub end in Fragment B: the shaft's square end,
+        /// the head cap, and the bracket's base and one side [ASCE2014 §2.1, Fig. 4].
+        case metonicPointerFixing
+        /// The Metonic bracket's square pin, "today lost", and the Saros pointer's fixing, where
+        /// "a similar construction is thought to have existed" [ASCE2014 §2.1].
+        case lostPointerFixing
         /// The hub of the broken-off Exeligmos pointer survives [FJ2012 §2.8, Fig. 24B].
         case exeligmosPointer
         /// The Games pointer: lost. Only the Metonic and Exeligmos pointers survive [FJ2012 §2.8].
@@ -180,10 +185,10 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
     public static func part(_ part: Part) -> Evidence {
         switch part {
         case .caseWood, .batten, .parapegmaRivet, .dialPlateCatch, .backCover, .backCoverCatch, .frontCover,
-             .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
+             .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .metonicPointerFixing, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
              .fragmentD, .spokeDBlock, .spokeFixing, .crankAxle, .lunarTableFixing:
             .survives
-        case .parapegmaRail, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,
+        case .parapegmaRail, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,
              .datePointer, .moonPointer:
             .reconstructed
         case .callippicScale, .callippicPointer, .crankKnob, .frontGearing, .planetRing, .trueSun,

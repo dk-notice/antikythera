@@ -37,7 +37,7 @@ plates (the Circular Plate and the Sub-Plate) have theirs round the rim, like a 
 | Sub-Plate | front only (both are listed): the fixed 56, gear 52, gear 64 and the true Sun's 56 lie against its back |
 
 The true Sun pin arm, a short crank, has room for its name alone. The back pointers' brackets,
-small round hubs with the pointer lying over them, have no label.
+a few millimeters of face with the pointer passing through them, have no label.
 
 ## How to use it
 

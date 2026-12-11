@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 34 done: the back gears as found; next is step 35)
+Updated: 2026-12-11 (step 35 done: the spiral pointers' cap and bracket; next is step 36)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -60,8 +60,15 @@ Keeping it short without losing anything:
   the CT's, eased 0.3 mm to clear k2; f1 at Table S8's size, its two radii swapped, f 0.9 mm
   nearer e (owner, 2026-12-11: [back-gearing-3d.md](docs/features/back-gearing-3d.md),
   [layout.md](docs/features/layout.md)). It left two parked ideas: k1 and k2 measured on the
-  CT, and telling apart gears that lie face to face (`docs/ideas.md`). Next: step 35 (the
-  spiral pointers' cap and bracket). Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
+  CT, and telling apart gears that lie face to face (`docs/ideas.md`). Step 35 done: each
+  spiral pointer on a head cap and bracket as ASCE2014 reconstructs the Metonic one, its tip
+  turned down with the arrow pin; the Back Cover 9.1 mm behind the plate, following the
+  brackets, so the case is 3.7 mm deeper; all three small pointers' hubs 5.4 mm (owner,
+  2026-12-11: [back-dials-3d.md](docs/features/back-dials-3d.md)). It left one bug and one
+  tweak with no step yet: the two spiral pointers drawn through each other where the slots
+  end (`docs/bugs.md`), and the small pointers' tails nearly hidden (`docs/tweaks.md`). Next:
+  step 36 (b1 and Fragment D in finer detail). Then batch 7 (v1.0), "Ready for release"
+  (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has sixteen steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
@@ -70,7 +77,7 @@ Keeping it short without losing anything:
   whole numbers, every later step moving up (owner, 2026-12-10), and again when steps 33 and 38
   were added (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
   it, or with the light session planned before step 50, except the GPU-error flake, which is
-  watched (`docs/bugs.md`).
+  watched, and step 35's two, not yet placed (`docs/bugs.md`, `docs/tweaks.md`).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
   gave steps 28, 29, 34, 35, 37 and 44; its b1 and Fragment D details are steps 32 and 36.
 - A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
@@ -194,6 +201,9 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 - A new shaft, tube or post no longer than it is wide needs its name's kind in
   `ExplodedView.joiningKinds`, or it becomes a layer and holds layers together in the exploded
   view (nothing fails; look at a side view).
+- A new back part deeper than the spiral pointers' brackets must move the Back Cover with it:
+  the cover's place is `SpiralPointerFixing.reach` and 0.3 mm (`CoverClearanceTests` fails
+  otherwise).
 - Reference data is committed in `Tests/MechanismTests/Data/` and refetched only with its script:
   NASA's eclipse canon with `scripts/fetch-eclipses.py`, JPL's Sun and Moon with
   `scripts/fetch-sky.py`, JPL's planets with `scripts/fetch-planets.py`.

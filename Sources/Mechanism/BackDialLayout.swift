@@ -268,25 +268,28 @@ public enum BackDialLayout {
 
     /// The spiral pointers. The Metonic one survives in part, about 52 × 4.3 × 2.3 mm with the
     /// follower pin at its end, broken where it met the shaft; the whole pointer slid through its
-    /// hub so the pin could follow the slot [ASCE2014 §2.1]. Its full length isn't known: it is
-    /// taken long enough to reach across the hub with the pin in the outermost turn. The Saros
-    /// pointer is lost; taken the same.
+    /// bracket so the pin could follow the slot [ASCE2014 §2.1] (`SpiralPointerFixing`). Its full
+    /// length isn't known: it is taken long enough to reach through both sides of the bracket,
+    /// and a millimeter on, with the pin in the outermost turn. The Saros pointer is lost; taken
+    /// the same. The length is from the guiding pin to the far end.
     public static let spiralPointer = PointerSize(
-        length: metonic.outerRadius + spiralPointerHubRadius,  // chosen: reaches across the hub (step 5b)
-        width: 4.3, thickness: 2.3)                            // [ASCE2014 §2.1]
+        length: metonic.outerRadius + spiralPointerTail,  // chosen: reaches through the bracket (step 35)
+        width: 4.3, thickness: 2.3)                       // [ASCE2014 §2.1]
 
-    /// The hub on a spiral pointer's shaft, which the pointer slides through.
-    public static let spiralPointerHubRadius = 5.0  // chosen: not published (step 5b)
+    /// How far past its axis a spiral pointer still reaches with the pin in the outermost turn.
+    static var spiralPointerTail: Double { SpiralPointerFixing.halfLength + 1 }  // chosen: a millimeter past the bracket (step 35)
 
     /// The small dials' pointers, from their axis to a millimeter short of the dial's edge, with a
     /// short tail. Only the Exeligmos pointer's hub survives, broken off, 5.4 mm across and about
-    /// 1.0 mm thick [FJ2012 §2.8]: the sizes are chosen.
+    /// 1.0 mm thick [FJ2012 §2.8]: the bars' sizes are chosen.
     public static func pointerSize(of dial: SubsidiaryDial) -> PointerSize {
         PointerSize(length: dial.radius - 1, width: 1.6, thickness: 1.0)  // chosen: not published (step 5b)
     }
 
     public static let smallPointerTail = 3.0      // chosen: not published (step 5b)
-    public static let smallPointerHubRadius = 2.0 // chosen: not published (step 5b)
+    /// The Exeligmos pointer's hub is 5.4 mm across [FJ2012 §2.8]; the Games and Callippic
+    /// pointers' are lost and taken the same (owner, 2026-12-11, step 35).
+    public static let smallPointerHubRadius = 2.7 // [FJ2012 §2.8]
 }
 
 extension BackDials {
