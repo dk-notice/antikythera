@@ -366,6 +366,9 @@ that says something, and cite it:
    a render (the stepped ring heights in Fig. S24, say) is not copied.
 4. **Chosen**, marked `// chosen`.
 
+One number of F2021's is set aside as a misprint, so rule 2's paper is used in its place: f1's
+radii in Table S8 ("Surviving gears", above; owner, 2026-12-10, step 31).
+
 Every other source on this page is background: it serves only the alternatives in the Settings
 panel (BTDR2020 and WB2024's calendar ring, CDC2016's moon phase, ECT2010 and CE2019's uneven
 zodiac) and the tests (JPL, NASA-EC, J2020), never a new shape or place.

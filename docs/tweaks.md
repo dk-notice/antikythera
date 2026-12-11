@@ -15,17 +15,18 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   hypothetical pointers (true Sun, Dragon Hand, lunar-day) are `.darkPaleBronze`. Readable as it
   is (rendered at 205 BC August 25, plain and evidence view). To do: `.darkPaleBronze`, and show
   the owner the changed `back-quarter-year` reference image before re-approving it.
-- **Two doc pictures show the solid display discs** (**Planned: the light session before step 48**;
-  2026-12-10, step 28): `ring-markings.png` was captured from the window with a camera, and
-  `exploded-view.png` edge-on, before step 28 opened the rings and added the Moon's disc (and,
-  in `ring-markings.png`, before step 29 turned the zodiac the right way out; `parapegma.png` was
-  re-captured then). To do: re-capture each with the recipe its page gives (or find one), and look that the
-  caption still holds.
+- **A doc picture shows the solid display discs** (**Planned: the light session before step 48**;
+  2026-12-10, step 28): `ring-markings.png` was captured from the window with a camera, before
+  step 28 opened the rings and added the Moon's disc and before step 29 turned the zodiac the
+  right way out (`parapegma.png` was re-captured then; `exploded-view.png`, the other picture
+  this entry named, was re-rendered in step 31). To do: re-capture it with the recipe its page
+  gives (or find one), and look that the caption still holds.
 - **The cutaway picture is from before the case** (**Planned: the light session before step 48**; 2026-12-09, step 24's docs check):
-  `docs/features/cutaway-view.png` was made in step 19b, and its recipe (`train all`, `cutaway
-  half 90`, `camera 70 15 110 0 0 15`, `capture`) no longer gives that view: the window's size
-  and the camera's pan have changed since. To do: find a recipe that frames the center tubes
-  again, with the case shown, re-capture, and write the recipe under the picture.
+  `docs/features/cutaway-view.png` was made in step 19b with the recipe `train all`, `cutaway
+  half 90`, `camera 70 15 110 0 0 15`, `capture`. Step 31 re-captured it with that recipe at the
+  epoch, for the moved back gears: it frames the center tubes, with the Earth's dome and without
+  the case. To do: find a recipe that shows the case too, re-capture, and write the recipe under
+  the picture.
 - **The dome is missing from some lists of plates** (**Planned: step 45**; 2026-12-10, docs tidy, widened by an outside
   review; the app's usage and help and the Settings table got it in step 27k): `Plate.earthDome`
   (`dome`) works, but `scripts/control.sh`'s help, `README.md`'s View bullet and
@@ -62,7 +63,7 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   domain, so no credit is required; the README credits it, and the panel credits the CC0 studio
   light, so for consistency add George Douros's Aegean there.
 - **`scripts/check-tests.py` isn't marked executable** (**Planned: the light session before step
-  40**; 2026-12-10, step 30): `scripts/check-tests.py` gives "permission denied", while
+  48**; 2026-12-10, step 30): `scripts/check-tests.py` gives "permission denied", while
   `scripts/check-docs.py` runs; `python3 scripts/check-tests.py` works. Fix: `chmod +x`, committed.
 - **Two docs pictures are out of date** (**Planned: the light session before step 48**;
   2026-12-10, step 31, noticed while regenerating the back's pictures):
