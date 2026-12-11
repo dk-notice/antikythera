@@ -170,10 +170,11 @@ public enum Case {
     /// "About two millimeters thick" [IAM2016 §5.1].
     public static let coverThickness = 2.0  // [IAM2016 §5.1]
     /// How far behind the back plate's back face the Back Cover's inside face is: the back
-    /// dials' pointers held it off the plate [IAM2016 §5.1]. Their deepest part, the Metonic
-    /// pointer's bracket, reaches 5.1 mm behind the plate, so the cover is 0.3 mm clear of it
+    /// dials' pointers held it off the plate [IAM2016 §5.1]. Their deepest part is the top of
+    /// the spiral pointers' brackets (`SpiralPointerFixing.reach`); the cover is this clear of it
     /// (`CoverClearanceTests` checks it against the drawn scene).
-    public static let backCoverStandOff = 5.4  // chosen: not published (step 23b)
+    public static let backCoverClearance = 0.3  // chosen: not published (step 23b)
+    public static var backCoverStandOff: Double { SpiralPointerFixing.reach + backCoverClearance }
     /// The Back Cover front to back.
     public static var backCoverSpan: ClosedRange<Double> {
         (BackLayout.backPlateBack - backCoverStandOff - coverThickness)...(BackLayout.backPlateBack - backCoverStandOff)

@@ -74,4 +74,30 @@ import simd
         #expect(abs(frontBox.max.z - (Case.frontCoverSpan.upperBound + 0.05)) < 1e-3, "the letters' face at \(frontBox.max.z)")
         #expect(frontBox.max.z < Case.lipSpan.upperBound, "the letters stand past the moulding's lip")
     }
+
+    /// Each spiral pointer as drawn stands on its fixing (step 35): the cap behind the plate, the
+    /// bar behind the cap, the bracket's sides past the bar, and the guiding pin forward in the
+    /// slot. A piece built or placed the wrong way round front to back fails here.
+    @Test func eachSpiralPointerStandsOnItsCapAndBracket() throws {
+        let (renderer, scene) = try SharedScene.get()
+        let parts = scene.parts(at: Epoch.moment, plates: [.back], options: .standard)
+        let plateBack = BackLayout.backPlateBack
+        for spiral in [BackDialLayout.metonic, BackDialLayout.saros] {
+            func box(_ name: String) throws -> (min: SIMD3<Double>, max: SIMD3<Double>) {
+                Self.box(try #require(parts.first { $0.name == name }, "\(name) isn't drawn"), renderer)
+            }
+            let cap = try box(Connections.pointerHeadCap(spiral.name)), bracket = try box(Connections.pointerBracket(spiral.name))
+            let pointer = try box(Connections.pointer(spiral.name)), pin = try box(Connections.pointerBracketPin(spiral.name))
+            let arbor = try box(Connections.pointerArbor(spiral.name))
+            #expect(arbor.max.z > plateBack && arbor.min.z > cap.min.z, "the arbor comes out of the plate into the cap")
+            #expect(cap.max.z < plateBack && cap.min.z < bracket.max.z, "the cap behind the plate, through the bracket's base")
+            #expect(pin.max.z < cap.max.z && pin.min.z > cap.min.z, "the pin within the cap's depth")
+            #expect(pointer.max.z > plateBack, "the guiding pin in the slot")
+            #expect(pointer.min.z < cap.min.z && bracket.min.z < pointer.min.z, "the bar behind the cap, the sides past the bar")
+            // The bracket stands on the pointer's axis, and the bar passes over it.
+            let center = spiral.center
+            #expect(abs((bracket.min.x + bracket.max.x) / 2 - center.x) < 1e-3 && abs((bracket.min.y + bracket.max.y) / 2 - center.y) < 1e-3)
+            #expect(pointer.min.x < center.x && pointer.max.x > center.x && pointer.min.y < center.y && pointer.max.y > center.y)
+        }
+    }
 }

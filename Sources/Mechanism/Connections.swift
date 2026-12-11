@@ -113,8 +113,11 @@ public enum Connections {
 
     /// A back dial's pointer: "Games pointer", "Metonic pointer".
     public static func pointer(_ dial: String) -> String { "\(dial.prefix(1).uppercased())\(dial.dropFirst()) pointer" }
-    public static func pointerHub(_ dial: String) -> String { "\(pointer(dial)) bracket" }
+    /// What carries a spiral pointer (`SpiralPointerFixing`), by the paper's names [ASCE2014 §2.1].
     public static func pointerArbor(_ dial: String) -> String { "\(pointer(dial)) arbor" }
+    public static func pointerHeadCap(_ dial: String) -> String { "\(pointer(dial)) head cap" }
+    public static func pointerBracket(_ dial: String) -> String { "\(pointer(dial)) bracket" }
+    public static func pointerBracketPin(_ dial: String) -> String { "\(pointer(dial)) bracket pin" }
 
     /// A planet's parts: "Mars pin", "Venus disk", "Saturn ring".
     public static func planetPart(_ planet: Planet.Name, _ part: String) -> String { "\(planet.title) \(part)" }
@@ -214,11 +217,19 @@ public enum Connections {
             let kind: Evidence.Part = dial.isHypothetical ? .callippicPointer : dial == BackDialLayout.exeligmos ? .exeligmosPointer : .smallPointer
             part(pointer(dial.name), kind, .turnsWith(shaft(dial.axis)), shaft(dial.axis))
         }
-        // A spiral pointer slides through its hub, which its arbor carries out through the plate.
-        for (spiral, kind) in [(BackDialLayout.metonic, Evidence.Part.metonicPointer), (BackDialLayout.saros, .sarosPointer)] {
-            part(pointerArbor(spiral.name), .backArbor, .turnsWith(shaft(spiral.axis)), "Back Plate")
-            part(pointerHub(spiral.name), .spiralPointerHub, .turnsWith(pointerArbor(spiral.name)), pointerArbor(spiral.name))
-            part(pointer(spiral.name), kind, .turnsWith(pointerHub(spiral.name)), pointerHub(spiral.name))
+        // A spiral pointer slides through its bracket; a pin fastens the bracket to the head cap,
+        // which sits on the square tip of the arbor that comes out through the plate
+        // [ASCE2014 §2.1] (`SpiralPointerFixing`, step 35). The Metonic pointer's survive in
+        // Fragment B, but its pin; the Saros pointer's are lost.
+        for (spiral, kind, fixing) in [(BackDialLayout.metonic, Evidence.Part.metonicPointer, Evidence.Part.metonicPointerFixing),
+                                       (BackDialLayout.saros, .sarosPointer, .lostPointerFixing)] {
+            let arbor = pointerArbor(spiral.name), cap = pointerHeadCap(spiral.name)
+            let bracket = pointerBracket(spiral.name), pin = pointerBracketPin(spiral.name)
+            part(arbor, fixing, .turnsWith(shaft(spiral.axis)), "Back Plate")
+            part(cap, fixing, .turnsWith(arbor), arbor)
+            part(pin, .lostPointerFixing, .turnsWith(cap), cap)
+            part(bracket, fixing, .turnsWith(pin), cap)
+            part(pointer(spiral.name), kind, .turnsWith(bracket), bracket)
         }
 
         // The crank: the knob turned by hand turns the axle and a1, which turns b1; the axle turns

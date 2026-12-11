@@ -96,12 +96,12 @@ import Testing
         }
     }
 
-    /// A spiral pointer slides through its hub: with the follower in the outermost turn, the bar
-    /// still reaches across the hub.
-    @Test func spiralPointerReachesAcrossItsHub() {
+    /// A spiral pointer slides through its bracket: with the guiding pin in the outermost turn,
+    /// the bar still reaches through the bracket's far side.
+    @Test func spiralPointerReachesThroughItsBracket() {
         for spiral in spirals {
             let farthest = spiral.halfCircles.map { $0.center.distance(to: spiral.center) + $0.radius }.max()!
-            #expect(BackDialLayout.spiralPointer.length >= farthest + BackDialLayout.spiralPointerHubRadius - 1e-9)
+            #expect(BackDialLayout.spiralPointer.length > farthest + SpiralPointerFixing.halfLength)
         }
     }
 }

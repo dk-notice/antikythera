@@ -4,14 +4,15 @@ import Renderer
 import simd
 
 /// The five back pointers, placed for a moment: each small dial's pointer turning on its axis,
-/// and each spiral pointer with its follower pin in the slot, at the turn its reading is in
-/// (`BackDialLayout.followerPoint`), sliding through a hub on its axis. The angles and the
-/// follower's place come from Mechanism (`BackDials`); this only draws them.
+/// and each spiral pointer with its guiding pin in the slot, at the turn its reading is in
+/// (`BackDialLayout.followerPoint`), sliding through the bracket on its shaft's head cap
+/// (`SpiralPointerFixing`, step 35). The angles and the pin's place come from Mechanism
+/// (`BackDials`); this only draws them.
 ///
-/// Depths, front to back, all chosen (step 5b): the engraved lines lie on the plate's back face;
-/// behind it, a 0.3 mm gap, the small pointers, another 0.3 mm, the spiral pointers, whose pins
-/// reach forward into the slot to the plate's middle, then their hubs. A short shaft carries
-/// each hub out from the plate.
+/// Depths, front to back: the engraved lines lie on the plate's back face; behind it, a 0.3 mm
+/// gap (chosen, step 5b), the small pointers; the spiral pointers' caps, brackets and bars stand
+/// at `SpiralPointerFixing`'s heights from the plate, the bars well behind the small pointers,
+/// their tips turned down to the plate and their pins reaching into the slot to its middle.
 @MainActor
 struct BackDialPointers {
     static let plateBack = BackLayout.backPlateBack
@@ -24,16 +25,15 @@ struct BackDialPointers {
     /// The thickest small pointer, so none reaches into the plate or the spiral pointers.
     static let smallThickness = BackDialLayout.subsidiaryDials.map { BackDialLayout.pointerSize(of: $0).thickness }.max()!
     static var smallMiddle: Double { plateBack - gap - smallThickness / 2 }
-    static var spiralMiddle: Double { plateBack - 2 * gap - smallThickness - BackDialLayout.spiralPointer.thickness / 2 }
-    static let hubThickness = 1.2  // chosen (step 5b)
-    static var hubMiddle: Double { spiralMiddle - BackDialLayout.spiralPointer.thickness / 2 - hubThickness / 2 }
     /// The follower pin: 1.0 mm square in the 1.5 mm slot.
     static let pinWidth = 1.0  // chosen: not published (step 5b)
 
     private let small: [(dial: BackDialLayout.SubsidiaryDial, mesh: MeshHandle)]
     private let spiral: MeshHandle
-    private let hub: MeshHandle
-    private let hubShaft: MeshHandle
+    private let shaftEnd: MeshHandle
+    private let headCap: MeshHandle
+    private let bracket: MeshHandle
+    private let bracketPin: MeshHandle
 
     init(renderer: FrameRenderer) throws {
         small = try BackDialLayout.subsidiaryDials.map { dial in
@@ -41,16 +41,16 @@ struct BackDialPointers {
                                                               tail: BackDialLayout.smallPointerTail,
                                                               hubRadius: BackDialLayout.smallPointerHubRadius)))
         }
-        let plateMiddle = BackLayout.backPlateMiddle
         spiral = try renderer.upload(PointerShape.spiralMesh(size: BackDialLayout.spiralPointer, pinWidth: Self.pinWidth,
-                                                             pinLength: plateMiddle - Self.spiralMiddle))
-        hub = try renderer.upload(ShaftShape.mesh(radius: BackDialLayout.spiralPointerHubRadius, length: Self.hubThickness))
-        hubShaft = try renderer.upload(ShaftShape.mesh(radius: BackLayout.shaftRadius, length: plateMiddle - Self.hubMiddle))
+                                                             pinDepth: BackLayout.plateThickness / 2))
+        shaftEnd = try renderer.upload(SpiralPointerFixingShape.shaftEnd())
+        headCap = try renderer.upload(SpiralPointerFixingShape.headCap())
+        bracket = try renderer.upload(SpiralPointerFixingShape.bracket())
+        bracketPin = try renderer.upload(SpiralPointerFixingShape.pin())
     }
 
     func items(at moment: Moment, options: ReconstructionOptions) -> [ScenePart] {
         let dials = BackDials(at: moment, options: options)
-        let plateMiddle = BackLayout.backPlateMiddle
         var items: [ScenePart] = []
         for (dial, mesh) in small {
             let angle = dials.pointerAngle(on: dial)
@@ -60,15 +60,18 @@ struct BackDialPointers {
         }
         let spirals = [(BackDialLayout.metonic, dials.metonicCell.doubleValue, dials.metonicPointerAngle),
                        (BackDialLayout.saros, dials.sarosCell.doubleValue, dials.sarosPointerAngle)]
+        // Every piece is built in one frame, its origin on the plate's back face
+        // (`SpiralPointerFixingShape`): the pointer's at its guiding pin, the others' on the axis.
         for (layout, reading, angle) in spirals {
-            items.append(ScenePart(DrawItem(mesh: spiral, transform: Self.placed(layout.followerPoint(cells: reading),
-                                                                                 z: Self.spiralMiddle, dialAngle: angle),
-                                            material: .darkBronze), Connections.pointer(layout.name)))
-            items.append(ScenePart(DrawItem(mesh: hub, transform: Self.placed(layout.center, z: Self.hubMiddle, dialAngle: angle),
-                                            material: .darkBronze), Connections.pointerHub(layout.name)))
-            items.append(ScenePart(DrawItem(mesh: hubShaft, transform: Self.placed(layout.center, z: (plateMiddle + Self.hubMiddle) / 2,
-                                                                                   dialAngle: 0),
-                                            material: .bronze), Connections.pointerArbor(layout.name)))
+            func add(_ mesh: MeshHandle, at point: PlanePoint, _ material: Material, _ name: String) {
+                items.append(ScenePart(DrawItem(mesh: mesh, transform: Self.placed(point, z: Self.plateBack, dialAngle: angle),
+                                                material: material), name))
+            }
+            add(spiral, at: layout.followerPoint(cells: reading), .darkBronze, Connections.pointer(layout.name))
+            add(shaftEnd, at: layout.center, .bronze, Connections.pointerArbor(layout.name))
+            add(headCap, at: layout.center, .bronze, Connections.pointerHeadCap(layout.name))
+            add(bracket, at: layout.center, .darkBronze, Connections.pointerBracket(layout.name))
+            add(bracketPin, at: layout.center, .bronze, Connections.pointerBracketPin(layout.name))
         }
         return items
     }
