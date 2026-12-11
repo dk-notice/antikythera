@@ -7,8 +7,8 @@ import Foundation
 /// front, depths millimeters along +Z from b1's middle (CLAUDE.md, "Units").
 ///
 /// The axes come from b1's spokes [F2021-SI Fig. S12] and the pin distances [F2021-SI Table S9];
-/// the pin gears sit on the Strap's axis, Mercury's at its B end and Venus's at its D end
-/// [F2021-SI Fig. S21]; each idler where it meshes both neighbors, on the side towards the center,
+/// the pin gears stand over their spokes, Mercury's over Spoke B and Venus's over Spoke D
+/// [F2021-SI Fig. S21a, Fig. S22 caption]; each idler where it meshes both neighbors, on the side towards the center,
 /// as Fig. S21 draws them. No paper gives the order of the layers: it is chosen here so the
 /// outputs nest in the published order (mean Sun, nodes, Mercury, Venus, from the back
 /// [F2021-SI §6.2.3]) and nothing collides (`FrontGearLayoutTests`).
@@ -28,10 +28,14 @@ public enum FrontGearLayout {
     static let nodesArbor = center.moved(GearSpec.b1.bearings[0].radius, clockwiseFromTwelve: spokeDirection(1))
     /// Venus's 44 + 34 in Spoke C's bearing, 25.6 mm out [F2021-SI Fig. S12c, p.36].
     static let venusArbor = center.moved(GearSpec.b1.bearings[1].radius, clockwiseFromTwelve: spokeDirection(2))
-    /// The pin gears, their axes at the distance i from the center [F2021-SI Table S9], on the
-    /// Strap's axis [F2021-SI Fig. S21].
-    static let mercuryPinGear = FrontLayout.strapPoint(along: Planet.Train.of(.mercury).baseDistance, across: 0)
-    static let venusPinGear = FrontLayout.strapPoint(along: -Planet.Train.of(.venus).baseDistance, across: 0)
+    /// The pin gears, their axes at the distance i from the center [F2021-SI Table S9], each over
+    /// its spoke: Mercury's disk is "above Spoke B" and Venus's "above Spoke D" [F2021-SI Fig. S22
+    /// caption], as the plan draws them [F2021-SI Fig. S21a], the outputs "aligned with the
+    /// cardinal directions, defined by the spokes on b1" [F2021-SI §6.2.5]. So both stand 11°
+    /// clockwise of the Strap's center line, under the Strap but off its middle (step 38; from
+    /// step 7c they stood on that line).
+    static let mercuryPinGear = center.moved(Planet.Train.of(.mercury).baseDistance, clockwiseFromTwelve: spokeDirection(1))
+    static let venusPinGear = center.moved(Planet.Train.of(.venus).baseDistance, clockwiseFromTwelve: spokeDirection(3))
     /// The idlers, each where it meshes both neighbors, nearer the center [F2021-SI Fig. S21].
     static let mercuryIdler = towardsCenter("Mercury 40", mercuryArbor, distance("Mercury 89", "Mercury 40"),
                                             mercuryPinGear, distance("Mercury 40", "Mercury 20"))
@@ -327,18 +331,18 @@ public enum FrontGearLayout {
     /// The outside of the whole output tube system, the Date tube's [F2021-SI §3.4]
     /// (`CircularPlateLayout.tubeRadius`).
     public static let tubeSystemRadius = 8.8  // [F2021-SI §3.4]
-    /// These tubes' wall and the clearance between them. Thinner than the 0.5 mm wall of the
-    /// outer tubes and of FJ2012's own model [FJ2012 §3.8], because the arbor and all four must
-    /// pass Venus's idler 26, whose teeth come within 3.95 mm of the axis where this layout puts
-    /// it: 2.1 + 4 × 0.45 = 3.9 mm (owner, 2026-12-11, step 32). The 2021 render draws that
-    /// idler further out [F2021-SI Fig. S22e]; once it is moved, the nine tubes can be spaced
-    /// evenly out to 8.8 mm with 0.5 mm walls (docs/plan.md).
-    public static let tubeWall = 0.35       // chosen: what fits past Venus's idler (step 32)
-    public static let tubeClearance = 0.1   // chosen: not published (step 7c)
+    /// The tubes' wall, as the outer tubes' and FJ2012's own model [FJ2012 §3.8]. From step 32
+    /// to step 38 these four had 0.35 mm walls, to pass Venus's idler 26 where it then stood.
+    public static let tubeWall = 0.5        // chosen (step 38), as FJ2012's own model [FJ2012 §3.8]
+    /// The nine tubes round the central arbor: these four places and the Circular Plate's five.
+    static let tubePlaces = 9
+    /// From one tube's outside to the next: the nine spread evenly from the arbor to the Date
+    /// tube's 8.8 mm, about 0.74 mm apart, so 0.24 mm clear between tubes (step 38).
+    public static let tubeSpacing = (tubeSystemRadius - BackLayout.centralArborRadius) / Double(tubePlaces)
 
-    /// A tube's outside: the arbor's, then a wall and a clearance for each tube out to it.
+    /// A tube's outside: the arbor's, then an even step for each tube out to it.
     public static func tubeRadius(_ tube: Tube) -> Double {
-        BackLayout.centralArborRadius + (tubeWall + tubeClearance) * Double(tube.place)
+        BackLayout.centralArborRadius + tubeSpacing * Double(tube.place)
     }
     /// A tube's inside: what it is round passes through here.
     public static func tubeBore(_ tube: Tube) -> Double { tubeRadius(tube) - tubeWall }

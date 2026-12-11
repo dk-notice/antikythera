@@ -54,10 +54,12 @@ public enum FrontGearing {
     /// and teeth a module deep, the teeth then cross (`FrontGearMeshTests`), so the 0.25 mm
     /// allowance of every other mesh is used: module 0.495 rather than about 0.500.
     static let mercury72 = GearSpec.hypothetical("Mercury 72", 72, pitch: 31.6 - 51 * 0.53 / 2 - BackLayout.meshAllowance)  // [F2021-SI p.37]; allowance chosen (step 7c)
-    /// The rest of Mercury's train: module 0.5, the "standard module" [F2021-SI p.37] (chosen).
-    static let mercury89 = GearSpec.hypothetical("Mercury 89", 89, pitch: 89 * 0.5 / 2)  // chosen: module 0.5 (step 7c)
-    static let mercury40 = GearSpec.hypothetical("Mercury 40", 40, pitch: 40 * 0.5 / 2)  // chosen: module 0.5 (step 7c)
-    static let mercury20 = GearSpec.hypothetical("Mercury 20", 20, pitch: 20 * 0.5 / 2)  // chosen: module 0.5 (step 7c)
+    /// The rest of Mercury's train: module 0.51 (chosen; none is published for them). At the
+    /// "standard module" 0.5 [F2021-SI p.37], used from step 7c, the three are 0.15 mm short of
+    /// reaching from Spoke A's flat to the pin gear over Spoke B, 36.0 mm out (step 38).
+    static let mercury89 = GearSpec.hypothetical("Mercury 89", 89, pitch: 89 * 0.51 / 2)  // chosen: module 0.51, so they reach from Spoke A to Spoke B (step 38)
+    static let mercury40 = GearSpec.hypothetical("Mercury 40", 40, pitch: 40 * 0.51 / 2)  // chosen: module 0.51, so they reach from Spoke A to Spoke B (step 38)
+    static let mercury20 = GearSpec.hypothetical("Mercury 20", 20, pitch: 20 * 0.51 / 2)  // chosen: module 0.51, so they reach from Spoke A to Spoke B (step 38)
     /// 44 at module 0.54 reaches Spoke C's bearing from 51 [F2021-SI p.36]; 34 and 26 take r1's
     /// module, 0.521 [F2021-SI p.36].
     static let venus44 = GearSpec.hypothetical("Venus 44", 44, pitch: 44 * 0.54 / 2)    // [F2021-SI p.36]

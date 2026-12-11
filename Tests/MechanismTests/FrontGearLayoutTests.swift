@@ -8,8 +8,8 @@ import Testing
 @Suite struct FrontGearLayoutTests {
     /// The bearings and pin distances the 2021 model fixes: 72 + 89 on Spoke A's flat 31.6 mm out,
     /// 62 + 64 in Spoke B's bearing at 27.0, 44 + 34 in Spoke C's at 25.6 [F2021-SI Fig. S12]; the
-    /// pin gears at i from the center, Mercury's 36.0 and Venus's 27.8 [F2021-SI Table S9], on the
-    /// Strap's axis at its B and D ends [F2021-SI Fig. S21].
+    /// pin gears at i from the center, Mercury's 36.0 and Venus's 27.8 [F2021-SI Table S9], over
+    /// Spokes B and D [F2021-SI Fig. S21a, Fig. S22 caption] (step 38; on the Strap's line before).
     @Test func gearsStandOnTheirBearings() {
         let center = PlanePoint(x: 0, y: 0)
         func at(_ gear: String) -> (r: Double, degrees: Double) {
@@ -20,8 +20,8 @@ import Testing
         #expect(abs(at("Mercury 72").r - 31.6) < 1e-9 && abs(at("Mercury 72").degrees - spoke(0)) < 1e-9)
         #expect(abs(at("Nodes 62").r - 27.0) < 1e-9 && abs(at("Nodes 62").degrees - spoke(1)) < 1e-9)
         #expect(abs(at("Venus 44").r - 25.6) < 1e-9 && abs(at("Venus 44").degrees - spoke(2)) < 1e-9)
-        #expect(abs(at("Mercury 20").r - 36.0) < 1e-9 && abs(at("Mercury 20").degrees - FrontLayout.strapDirection) < 1e-9)
-        #expect(abs(at("r1").r - 27.8) < 1e-9 && abs(at("r1").degrees - (FrontLayout.strapDirection + 180)) < 1e-9)
+        #expect(abs(at("Mercury 20").r - 36.0) < 1e-9 && abs(at("Mercury 20").degrees - spoke(1)) < 1e-9)
+        #expect(abs(at("r1").r - 27.8) < 1e-9 && abs(at("r1").degrees - spoke(3)) < 1e-9)
     }
 
     /// The nodes' arbor and Venus's long arbor turn in the holes in Spokes B and C: each stands at
@@ -323,7 +323,7 @@ import Testing
         var inside = BackLayout.centralArborRadius
         for tube in nest {
             #expect(tube.bore > inside + 0.05, "\(tube.name)'s bore clear of what it is round")
-            #expect(tube.outside - tube.bore >= 0.3, "\(tube.name)'s wall")
+            #expect(tube.outside - tube.bore >= 0.5 - 1e-9, "\(tube.name)'s wall")
             inside = tube.outside
         }
         #expect(abs(inside - FrontGearLayout.tubeSystemRadius) < 1e-9)
