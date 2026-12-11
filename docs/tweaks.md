@@ -23,9 +23,9 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   gives (or find one), and look that the caption still holds.
 - **The cutaway picture is from before the case** (**Planned: the light session before step 50**; 2026-12-09, step 24's docs check):
   `docs/features/cutaway-view.png` was made in step 19b with the recipe `train all`, `cutaway
-  half 90`, `camera 70 15 110 0 0 15`, `capture`. Steps 31, 32 and 33 re-captured it with that recipe
+  half 90`, `camera 70 15 110 0 0 15`, `capture`. Steps 31, 32, 33 and 35 re-captured it with that recipe
   at the epoch (the window's frame scaled to 960 × 570), for the moved back gears, the hollow
-  tubes and the packed back layers: it frames the center tubes,
+  tubes, the packed back layers and step 34's solid gears: it frames the center tubes,
   with the Earth's dome and without the case. Step 34 did not re-capture it, so it still shows
   gears with spokes: the window opened at a saved tall frame, and no command sets its size.
   To do: find a recipe that shows the case too,
@@ -103,3 +103,8 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   from 4 to 5.4 mm across (the surviving Exeligmos hub's size) while the tail stays 3.0 mm from
   the axis (`BackDialLayout.smallPointerTail`, chosen in step 5b), so 0.3 mm of tail shows
   where 1 mm did. To decide: lengthen the tail, drop it, or leave it.
+- **A doc picture shows the spiral pointers' old round hubs** (2026-12-11, step 35):
+  `docs/features/evidence-dials.png` was captured from the window with the case shown, and its
+  page gives no recipe (the `--render` line under it is `evidence-back.png`'s). Step 35 re-made
+  the other pictures that show the back pointers. To do: re-capture it, and write its recipe
+  under it.
