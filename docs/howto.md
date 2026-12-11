@@ -76,8 +76,8 @@ build output outside `build/`. There is no CI: [testing.md](testing.md#no-ci).
   catches it. A new case in an existing test beats a new test.
 - Build expensive setup (a scene, a renderer, a big table) once per group and share it, unless
   the test changes it. A test that takes more than a second says why in its comment.
-- A test that reads a file outside `TEST_INPUTS` (`scripts/guard.py`; "Guards") adds it there,
-  or a change to that file could reach `main` untested.
+- A test that reads a doc (a `.md` file, `docs/`) takes its pattern out of `NOT_READ_BY_TESTS`
+  (`scripts/guard.py`; "Guards"), or a change to that doc could reach `main` untested.
 - A bug fix comes with a test that fails before the fix.
 - To prove a test catches a fault, commit the work first, then plant the fault, see the test fail,
   and undo it with `git checkout <file>`. Never `git checkout` a file with uncommitted edits: it
@@ -133,7 +133,9 @@ Every step leaves the docs as true as the code (`CLAUDE.md`). Before merging:
    `docs/features/_template.md`). A new feature gets a new page, listed in
    `docs/features/README.md`.
 2. **README** if a user would see the change.
-3. **`docs/testing.md`** if a suite, a kind of test or a gap was added or removed. Name only tests
+3. **`docs/testing.md`** if a suite, a kind of test or a gap was added or removed: what each suite
+   covers and what it doesn't, in a few lines, not each test's assertions (the test names and
+   code say that, and a paraphrase of every test goes stale with every step). Name only tests
    that exist.
 4. **`docs/how-it-works.md`** for any change to terms, folders or layers.
 5. **Decisions and the plan's table.** Every choice of the step that a later change could undo by
@@ -206,25 +208,27 @@ it does in full.
 
 | Script | When it runs | What it does |
 |---|---|---|
-| `scripts/guard.py` | Before every Bash command Claude runs | Blocks, with the reason and the fix: force-push, deleting `main` on GitHub, `git reset --hard` on `main`, `git branch -D`, `--no-verify`, `scripts/test.sh` or `git merge` followed by `\|`, `&&`, `;` or a new line, a push to `main` that the last full pass doesn't cover (below), a merge of a branch into `main` before `check-tests.py`, `check-docs.py` and a full test run passed on its last commit, a new branch from `main` while `origin/main` is ahead, the test tool run by hand (`TEST_TOOL`), and a commit that could carry a secret (below) |
+| `scripts/guard.py` | Before every Bash command Claude runs | Blocks, with the reason and the fix: force-push, deleting `main` on GitHub, `git reset --hard` on `main`, discarding all uncommitted work at once (`git clean -f`, `git checkout .`, `git restore .`), `git branch -D`, `--no-verify`, `scripts/test.sh` or `git merge` followed by `\|`, `&&`, `;` or a new line, a push to `main` that the last full pass doesn't cover (below), a merge of a branch into `main` before `check-tests.py`, `check-docs.py` and a full test run passed on its last commit, a new branch from `main` while `origin/main` is ahead, the test tool run by hand (`TEST_TOOL`), and a commit that could carry a secret (below) |
 | `scripts/land.py` | At the end of a step (`/next-step`, step 5) | Lands a step branch: runs `check-docs.py` and `check-tests.py`, merges into `main` with `--no-ff` once the guard's merge check passes, pushes once its push check passes, and deletes the branch; stops at the first problem with what to do next. The guard treats it like `test.sh`: a command of its own |
 | `scripts/test.sh` | By hand | A full run calls `scripts/record-pass.py` (shared) before and after: a pass with nothing uncommitted or untracked writes the commit to `build/tests-passed` (the guard's push check reads it) and appends the commit and its run time to `build/test-times.log`; otherwise it says the pass wasn't recorded |
 | `scripts/session-start.py` | When a session starts, resumes or is cleared | Reports whether `main` is behind, ahead of or diverged from GitHub, uncommitted changes, and the last CI run (or that the project has no CI). Changes nothing |
 | `scripts/check-tests.py` | `/next-step` before the merge, and CI if the project has it | Fails when a test disappeared since the base, even with the count unchanged (a test swapped for another), unless `docs/testing.md` names it under "Removed with the owner's OK" or lists it under "Renamed" with a new name that exists; when a file gained more skip markers than new lines naming it in that list; and when a removed or renamed test is still named in a doc. Prints the step's "Test cost": tests added and gone, and the full-run time at the base and now. A pass with nothing uncommitted is recorded for the guard's merge check, as `check-docs.py`'s is |
 
-- **A pass covers** the commit it ran on, and a later commit in its history whose changes touch
-  nothing the tests read: `TEST_INPUTS` at the top of `scripts/guard.py`, path prefixes such as
-  `src/` and `scripts/test.sh`. So a merge of a tested branch into a `main` that hadn't moved, or
-  a docs-only commit, pushes without another run. Empty, only a commit with identical files is
-  covered. A test that reads a file outside the list adds it ("Writing a test").
+- **A pass covers** the commit it ran on, and a later commit in its history whose changes are
+  only to files no test reads: `NOT_READ_BY_TESTS` at the top of `scripts/guard.py`, docs by
+  default (`docs/*`, `*.md`). So a merge of a tested branch into a `main` that hadn't moved, or a
+  docs-only commit, pushes without another run; any other change needs one. A file left off the
+  list costs a test run, never an untested push. A test that reads a doc takes its pattern out
+  ("Writing a test").
 - **No secrets in a commit:** before any `git commit`, the guard reads what it could include:
-  every changed line of a tracked file, staged or not, and every new file git doesn't ignore. It
+  every changed line of a tracked file, in the working copy and as staged, and every new file
+  git doesn't ignore. It
   blocks on a private key, a token in a format that is almost never anything else (AWS, GitHub,
   Anthropic, OpenAI, Slack, Google, Stripe live keys), or a new or changed `.env` file
   (`.env.example` is fine), naming the file, line and kind but never the value. A key belongs in
   the environment or a git-ignored file. A known fake (a vendor's published test key in a
   fixture) is skipped by adding its path to `SECRET_ALLOW`, with the owner's OK.
-- **The project's settings** are at the top of `scripts/guard.py` (`TEST_TOOL`, `TEST_INPUTS`,
+- **The project's settings** are at the top of `scripts/guard.py` (`TEST_TOOL`, `NOT_READ_BY_TESTS`,
   `SECRET_ALLOW`)
   and `scripts/check-tests.py` (`TEST_FILES`, `TEST_PATTERN`, `SKIP_PATTERN`), set at step 0;
   the logic below them is shared text.
@@ -309,6 +313,15 @@ history, which catches faults that many step reviews pass.
    - not taken: add it to "Not taken" in `docs/ideas.md` with the reason, so it isn't raised
      again. Points already on that list are dropped without a note.
 4. Say under "Batch-end checks" in `docs/plan.md` how many points came back and where each went.
+
+### Outside review (optional)
+
+A review by a different AI model breaks the blind spots one model family shares (it designed,
+wrote, tested and reviewed the same code). Offer it to the owner; they run it, since it's their
+account: another model (Gemini, ChatGPT, …) given the repository and asked for a critique with
+concrete bugs, file and line. Check every claim against the code before acting on it: some will
+be wrong or already handled. Sort the real ones as in "Fresh-eyes code review", step 3, and note
+under "Batch-end checks" how many points came back and where each went.
 
 ### Trimming `state.md` and `docs/plan.md`
 

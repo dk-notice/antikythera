@@ -6,10 +6,8 @@
 # Empty: not checked. /start-project fills it in.
 TEST_TOOL = r"^swift test\b"
 
-# Path prefixes the tests read: a pass covers a later commit that changed none of them
-# (docs/howto.md, "Guards"). Everything the tests read is under Sources/ or Tests/ (the reference
-# data in Tests/*/Data). Empty: only a commit with identical files is covered.
-TEST_INPUTS = ["Sources/", "Tests/", "Package.swift", "Package.resolved", "scripts/test.sh"]
+# NOT_READ_BY_TESTS (what no test reads, so a pass still covers a commit that changed only those:
+# docs/howto.md, "Guards") keeps its default, docs: no test here reads a doc.
 
 # template:start guard
 """Block shell commands that break a rule a script can check exactly (CLAUDE.md, "Git" and
@@ -28,13 +26,16 @@ Blocked, each with a one-line reason and what to do instead:
    the exit code read is then another command's, so a failed test or merge looks like a pass.
 5. A push to `main` unless `build/tests-passed` (written by a fully passing `scripts/test.sh`
    run on a clean checkout) holds the commit being pushed, or a commit in its history from which
-   no file the tests read changed (TEST_INPUTS above; empty: no file at all).
+   only files no test reads changed (NOT_READ_BY_TESTS above: docs, unless the project says so).
 6. The test tool run by hand, when TEST_TOOL above is set.
 7. `git merge <branch>` on `main`, unless that branch's last commit passed `scripts/check-tests.py`
    and `scripts/check-docs.py` (each records it in build/, as test.sh does) and its last full
    test run covers it (as in 5). A step is merged only once its checks pass.
 8. `git reset --hard` on `main`: it throws away commits or uncommitted work. Undo a change
-   with `git revert`; uncommitted work is the owner's to discard.
+   with `git revert`; uncommitted work is the owner's to discard. On any branch, the commands
+   that discard all uncommitted work at once: `git clean -f` (untracked files), and
+   `git checkout .` or `git restore .` (or `:/`). Undoing one file (`git checkout <file>`) stays
+   allowed: it undoes a planted fault.
 9. A new branch from `main` while `origin/main` has commits `main` lacks (as of the last fetch;
    the session-start hook fetches): pull first, so a step never starts from an old `main`.
 10. A `git commit` that could carry a secret: a changed line (staged or not) or a new file git
@@ -51,6 +52,7 @@ text that is a lone `&&`.
 
     python3 scripts/guard.py --explain 'git push -f'   # debugging: print the verdict
 """
+import fnmatch
 import json
 import os
 import re
@@ -67,7 +69,9 @@ CHAIN_AFTER = {"&&", "|", "|&", ";", "\n"}   # ops that run something after test
 WRAPPERS = {"env", "command", "exec", "nohup", "time", "nice", "sudo"}
 SHELLS = {"sh", "bash", "zsh", "dash"}
 TEST_TOOL = globals().get("TEST_TOOL", "")
-TEST_INPUTS = globals().get("TEST_INPUTS", [])   # a project's guard from before the setting
+# A project's guard from before the setting gets the default. TEST_INPUTS, the earlier list of
+# what the tests read, isn't used: a file it left out could reach main untested.
+NOT_READ_BY_TESTS = globals().get("NOT_READ_BY_TESTS", ["docs/*", "*.md"])
 SECRET_ALLOW = globals().get("SECRET_ALLOW", [])
 # Formats that are almost never anything but a credential, so a match is worth a stop. No
 # guessing at "random-looking" strings, which flags hashes and test data. Another vendor's
@@ -248,7 +252,7 @@ def check_push(args, cwd):
 
 def untested_change(cwd, passed, commit):
     """Why the pass on `passed` doesn't cover `commit`, or "" when it does: the same commit, or
-    one in its history from which no file the tests read changed."""
+    one in its history from which only files no test reads changed."""
     if passed == commit:
         return ""
     if not passed:
@@ -263,7 +267,7 @@ def untested_change(cwd, passed, commit):
     if changed is None:
         return "its changes can't be read"
     for path in filter(None, changed.split("\0")):
-        if not TEST_INPUTS or any(path.startswith(p) for p in TEST_INPUTS):
+        if not any(fnmatch.fnmatchcase(path, p) for p in NOT_READ_BY_TESTS):
             return f"{path} changed since"
     return ""
 
@@ -328,6 +332,10 @@ def check_command(command, cwd, depth=0):
                                 "the owner the -D line to run (CLAUDE.md, \"Git\").")
         if sub == "commit":
             problems += check_secrets(repo)
+        if discards_everything(sub, args):
+            problems.append(f"git {sub} {' '.join(args)} throws away uncommitted work across the "
+                            "whole checkout. Undo one file by name (`git checkout <file>`), or "
+                            "tell the owner what you meant to discard.")
         if sub == "reset" and "--hard" in args and \
                 run_git(repo, "symbolic-ref", "--short", "-q", "HEAD") == "main":
             problems.append("git reset --hard on main throws away commits or uncommitted work. "
@@ -419,6 +427,21 @@ def check_new_branch(sub, args, cwd):
             "GitHub's latest (CLAUDE.md, \"Start from GitHub's latest\")."]
 
 
+def discards_everything(sub, args):
+    """`git clean -f…`, and `git checkout` / `git restore` of the whole tree (`.`, `:/`, `*`).
+    `git restore --staged .` only unstages, so it's allowed."""
+    if sub == "clean":
+        return "--force" in args or any("f" in short_flags(a) for a in args)
+    whole = {".", ":/", "*", "./", ":/*"} & set(args)
+    if sub == "checkout":
+        return bool(whole)
+    if sub == "restore":
+        unstage_only = ("--staged" in args or "-S" in args) and not (
+            "--worktree" in args or "-W" in args)
+        return bool(whole) and not unstage_only
+    return False
+
+
 def check_secrets(cwd):
     """What a commit could carry: every changed line of a tracked file, staged or not (so
     `git add -A && git commit` and `commit -a` are covered), and every new file git doesn't
@@ -428,8 +451,11 @@ def check_secrets(cwd):
     if run_git(cwd, "rev-parse", "--is-inside-work-tree") != "true":
         return []
     base = "HEAD" if run_git(cwd, "rev-parse", "--verify", "-q", "HEAD") else EMPTY_TREE
-    diff = run_git(cwd, "-c", "core.quotePath=false", "diff", base, "--no-color", "--no-ext-diff",
-                   "--no-renames", "-U0") or ""
+    # Twice: the working copy (what `commit -a` takes) and the index (what's staged, which may
+    # differ: a key staged, then removed from the file).
+    diff = "\n".join(run_git(cwd, "-c", "core.quotePath=false", "diff", *cached, base,
+                             "--no-color", "--no-ext-diff", "--no-renames", "-U0") or ""
+                     for cached in ((), ("--cached",)))
     found, path, line_no = [], None, 0
     for line in diff.split("\n"):
         if line.startswith("+++ "):
@@ -442,8 +468,9 @@ def check_secrets(cwd):
             line_no += 1
         elif line.startswith(" "):
             line_no += 1
-    changed = (run_git(cwd, "-c", "core.quotePath=false", "diff", base, "--name-only",
-                       "--no-renames", "--diff-filter=AM", "-z") or "").split("\0")
+    changed = [p for cached in ((), ("--cached",)) for p in (run_git(
+        cwd, "-c", "core.quotePath=false", "diff", *cached, base, "--name-only", "--no-renames",
+        "--diff-filter=AM", "-z") or "").split("\0")]
     new = (run_git(cwd, "ls-files", "--others", "--exclude-standard", "-z") or "").split("\0")
     root = run_git(cwd, "rev-parse", "--show-toplevel") or str(cwd)
     for rel in filter(None, new):
@@ -458,6 +485,7 @@ def check_secrets(cwd):
     for rel in filter(None, changed + new):
         if ENV_FILE.search(rel) and not ENV_EXAMPLE.search(rel) and not allowed(rel):
             found.append(f"{rel}: a .env file (they hold the real settings and keys)")
+    found = list(dict.fromkeys(found))   # the same line in both diffs, once
     if not found:
         return []
     shown = "; ".join(found[:5]) + (f"; and {len(found) - 5} more" if len(found) > 5 else "")

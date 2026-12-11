@@ -22,7 +22,7 @@
 # Pass record: a full run (no arguments) calls scripts/record-pass.py (shared with the template)
 # before the tests and again once every test passed. On a checkout with nothing uncommitted or
 # untracked it records the commit for scripts/guard.py (no push to main without a pass) and the
-# run time for scripts/check-tests.py (a step's test cost). The two lines are marked
+# tests' own time, without the build, for scripts/check-tests.py (a step's test cost). The two lines are marked
 # "pass record".
 #
 # Traps it guards against:
@@ -169,5 +169,5 @@ if [ "$count" = 0 ]; then
 fi
 if [ "$failed_runs" -gt 0 ] && [ $status -eq 0 ]; then status=1; fi
 [ $status -ne 0 ] && echo "Full log: $log"
-[ $status -eq 0 ] && [ -z "$filter" ] && [ -z "$debug" ] && python3 scripts/record-pass.py   # pass record
+[ $status -eq 0 ] && [ -z "$filter" ] && [ -z "$debug" ] && python3 scripts/record-pass.py --seconds "$total"   # pass record
 exit $status

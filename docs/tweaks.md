@@ -65,9 +65,12 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
 - **Credit the Aegean font in the About panel** (**Planned: step 48**; 2026-12-10, an outside review): it is public
   domain, so no credit is required; the README credits it, and the panel credits the CC0 studio
   light, so for consistency add George Douros's Aegean there.
-- **`scripts/check-tests.py` isn't marked executable** (**Planned: the light session before step
-  50**; 2026-12-10, step 30): `scripts/check-tests.py` gives "permission denied", while
-  `scripts/check-docs.py` runs; `python3 scripts/check-tests.py` works. Fix: `chmod +x`, committed.
+- **Lighter docs, as the template now asks** (**Planned: the light session before step 50**;
+  2026-12-11, the template update to 896cfda): trim `docs/testing.md` to what each suite covers
+  and doesn't, not each test's assertions; cut finished-step detail from `state.md`'s "Now" to
+  one line a step at most, after checking each fact is on its feature page or in
+  `docs/plan.md`; then lower `STATE_LIMIT` in `scripts/check-docs.py` from 28,000 towards the
+  template's 16,000, once the file fits.
 - **Two docs pictures are out of date** (**Planned: the light session before step 50**;
   2026-12-10, step 31, noticed while regenerating the back's pictures):
   `docs/features/layout-front.svg` predates steps 28 and 29 (q1's circle is drawn 2.90 mm in

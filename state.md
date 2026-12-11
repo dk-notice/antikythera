@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 37 done: back markings corrected, the back half finished; next is step 38)
+Updated: 2026-12-11 (step 37 done: back markings corrected, the back half finished; template updated to 896cfda; next is step 38)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -10,8 +10,10 @@ belongs on its page in `docs/features/`; working rules are in `CLAUDE.md` and `d
 Don't repeat those here: point to them.
 
 Keeping it short without losing anything:
-- **"Now" covers the current batch only.** Finished batches are in `docs/plan.md`'s table; a
-  finished step's detail is on its feature page and in its merge commit.
+- **"Now" covers the current batch only**, and says where it stands and what's next: a finished
+  step gets one line at most (its number, its name, anything still open). Its detail (sizes,
+  sources, what was tried) is on its feature page and in its merge commit, not here. Finished
+  batches are in `docs/plan.md`'s table.
 - **Nothing here repeats another doc.** A line that would is a pointer instead.
 - **Rules are never cut to save space.** A rule leaves this file only to a place every session
   reads, or when a test enforces it (then name the test).
@@ -271,8 +273,6 @@ Changes to how we work that aren't specific to this project, to copy back into
   the plan. If the step's findings change the order or size of later steps, say so in the
   report and propose the change first. (Step 30 filed its finding into the old steps and offered
   to wrap up while the order no longer held; owner, 2026-12-10.)
-- `scripts/check-tests.py` isn't marked executable, here and probably in the template
-  (`docs/tweaks.md`).
 - `/next-step`, steps 3 and 5: a step that re-makes docs pictures first searches
   `docs/tweaks.md` and `docs/bugs.md` for parked entries naming them, and updates or closes
   those entries in the same commit; and the second "Is there a better way?" of the plan comes
@@ -289,13 +289,6 @@ Changes to how we work that aren't specific to this project, to copy back into
   measured on the drawing") is measured before the proposal, not during the build. (Step 37's
   measurement showed the item's premise was wrong, so it was dropped at the proposal instead of
   after building; Claude's own reading of it, 2026-12-11.)
-- `scripts/land.py` fails on the update that first brings it in: after switching to `main` it
-  loads `scripts/guard.py` from `main`, still the old one without `check_merge`, and stops with
-  a traceback (nothing merged; finished by hand). It could load the guard before the switch, or
-  `/update-from-template` could say to merge by hand that once. (Template update, 2026-12-11.)
-- The "Test cost" time is the whole `scripts/test.sh` run, build included: 66 s recorded here
-  for 21.5 s of tests after a rebuild, so a cold build reads as slower tests. (Claude's own
-  reading of it, 2026-12-11.)
 
 ## Where things are
 
