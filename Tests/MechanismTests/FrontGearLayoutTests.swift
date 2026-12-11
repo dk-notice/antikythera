@@ -24,6 +24,23 @@ import Testing
         #expect(abs(at("r1").r - 27.8) < 1e-9 && abs(at("r1").degrees - (FrontLayout.strapDirection + 180)) < 1e-9)
     }
 
+    /// The nodes' arbor and Venus's long arbor turn in the holes in Spokes B and C: each stands at
+    /// its hole, as wide as the hole, 6.6 and 4.3 mm [FJ2012 §2.6], and runs through b1 to its
+    /// back face (step 32; until then both were 1.2 mm across in 2.0 mm holes, on b1's front).
+    @Test func arborsFillTheirSpokeBearings() throws {
+        let center = PlanePoint(x: 0, y: 0)
+        for (name, bearing) in [("Nodes", GearSpec.b1.bearings[0]), ("Venus", GearSpec.b1.bearings[1])] {
+            let arbor = try #require(FrontGearLayout.arbors.first { $0.name == name })
+            #expect(FrontGearLayout.radius(ofArbor: name) == bearing.diameter / 2, "\(name)")
+            #expect(abs(arbor.position.distance(to: center) - bearing.radius) < 1e-9, "\(name)")
+            #expect(abs(FrontGearAngles.direction(of: arbor.position)
+                        - FrontGearLayout.spokeDirection(bearing.spoke).truncatingRemainder(dividingBy: 360)) < 1e-9, "\(name)")
+            #expect(arbor.span.lowerBound <= -FrontGearLayout.b1Front + 1e-9, "\(name)'s arbor through b1")
+            // The hole stays inside the spoke, with metal either side.
+            #expect(bearing.diameter < GearSpec.b1.spokeWidth! - 2, "\(name)")
+        }
+    }
+
     /// Meshing gears stand at least their pitch radii apart and close enough that each one's teeth
     /// reach past the other's tips; the paper's bearings fix some distances, the allowance the rest.
     @Test func meshingGearsAreTheirPitchRadiiApart() {
@@ -98,7 +115,7 @@ import Testing
                         depth: layerSpan(FrontGearLayout.layer(of: label)), isCentral: c == origin)
         }
         parts += FrontGearLayout.arbors.map {
-            Part(name: "arbor \($0.name)", footprint: .circle($0.position, FrontGearLayout.arborRadius), depth: $0.span)
+            Part(name: "arbor \($0.name)", footprint: .circle($0.position, FrontGearLayout.radius(ofArbor: $0.name)), depth: $0.span)
         }
         for tube in FrontGearLayout.Tube.allCases {
             let end = tube == .fixed ? FrontGearLayout.fixedTubeEnd : FrontGearLayout.strapBack
@@ -257,7 +274,9 @@ import Testing
         // The arm runs from beyond the arbor to beyond the post.
         let venus = FrontGearLayout.arbors.first { $0.name == "Venus" }!
         let arborAt = venus.position.distance(to: center)
-        #expect(bracket.arm.lowerBound < arborAt - FrontGearLayout.arborRadius)
+        // The arm reaches past the arbor and is wider than it, so the arbor's end is held all round.
+        let arbor = FrontGearLayout.radius(ofArbor: "Venus")
+        #expect(bracket.arm.lowerBound < arborAt - arbor && bracket.armWidth / 2 > arbor)
         #expect(bracket.arm.upperBound >= postAlong + bracket.postSide / 2)
         #expect(abs(venus.span.upperBound - bracket.armSpan.upperBound) < 1e-9)
         let gear34 = Self.layerSpan(FrontGearLayout.layer(of: "Venus 34"))
@@ -280,6 +299,37 @@ import Testing
             #expect(pipe.span.contains(span.lowerBound) && pipe.span.contains(span.upperBound), "\(gear)")
         }
         #expect(mercury.span.upperBound >= pipe.span.upperBound)
+    }
+
+    /// The tubes nest: round the central arbor the fixed tube and, in front of it and as wide,
+    /// the mean Sun's; then the nodes', Mercury's, Venus's, the true Sun's, Mars's, Jupiter's,
+    /// Saturn's and the Date's, each with a wall and its bore clear of the one inside it, the
+    /// Date tube's outside the 8.8 mm of the whole system [F2021-SI §3.4] (step 32). That Venus's
+    /// tube passes its idler is `nothingCollides`.
+    @Test func tubesNestRoundTheCentralArborOutToThePublishedRadius() {
+        typealias Inner = FrontGearLayout.Tube
+        typealias Outer = CircularPlateLayout.Tube
+        var nest: [(name: String, bore: Double, outside: Double)] = [Inner.meanSun, .nodes, .mercury, .venus].map {
+            ("\($0)", FrontGearLayout.tubeBore($0), FrontGearLayout.tubeRadius($0))
+        }
+        nest += Outer.allCases.map { ("\($0)", CircularPlateLayout.tubeBore($0), CircularPlateLayout.tubeRadius($0)) }
+        var inside = BackLayout.centralArborRadius
+        for tube in nest {
+            #expect(tube.bore > inside + 0.05, "\(tube.name)'s bore clear of what it is round")
+            #expect(tube.outside - tube.bore >= 0.3, "\(tube.name)'s wall")
+            inside = tube.outside
+        }
+        #expect(abs(inside - FrontGearLayout.tubeSystemRadius) < 1e-9)
+        // The fixed tube is as wide as the mean Sun's and ends behind where that one starts.
+        #expect(FrontGearLayout.tubeBore(.fixed) > BackLayout.centralArborRadius)
+        #expect(FrontGearLayout.tubeRadius(.fixed) == FrontGearLayout.tubeRadius(.meanSun))
+        #expect(FrontGearLayout.fixedTubeEnd <= FrontGearLayout.tubeStart(.meanSun))
+        // A gear on the axis has a hole no smaller than the tube it sits on, inside its teeth.
+        for (gear, tube) in [("b1", Inner.fixed), ("b2", .fixed), ("fixed gear 51", .fixed), ("fixed gear 49", .fixed)] {
+            #expect(FrontGearLayout.centralBore(of: gear) == FrontGearLayout.tubeRadius(tube), "\(gear)")
+        }
+        let through48 = FrontGearLayout.centralBore(of: "Nodes output gear 48") ?? 0
+        #expect(through48 > FrontGearLayout.tubeRadius(.meanSun) && through48 < FrontGearLayout.tubeRadius(.nodes))
     }
 
     @Test func nothingCollides() {

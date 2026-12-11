@@ -36,6 +36,42 @@ import simd
         #expect(open.isEmpty, "\(open.count) open meshes:\n\(open.joined(separator: "\n"))")
     }
 
+    /// Along the central axis, only the central arbor and what is fixed on it is solid: every
+    /// tube is hollow and every gear, hub and plate round the axis has a hole, so the cut shows
+    /// the arbor inside its tubes and not one part's metal across another's (step 32; until then
+    /// the tubes were solid and the gears had no holes). Checked on the meshes as drawn: no
+    /// triangle of any other part covers a point 0.4 mm off the axis, between the arbor's ends.
+    @Test func onlyTheCentralArborAndWhatIsFixedOnItIsSolidOnTheAxis() throws {
+        let (renderer, scene) = try SharedScene.get()
+        // b3 turns the arbor; the Moon pointer, its disc and the Earth's dome's post are on its end.
+        let fixedOnIt: Set = ["central arbor", "b3", "Moon pointer", "Moon disc", "Earth dome"]
+        let probe = SIMD2<Float>(0.35, 0.2)
+        var crossing: Set<String> = []
+        for options in ExplodedViewTests.optionSets {
+            let lift = FrontDial.lifts(lunarDay: options.calendarRing == .lunar354, dragonHand: options.dragonHand).moon
+            let span = Float(FrontDial.arborBack)...Float(FrontDial.moonMiddle + lift)
+            for part in scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options) where !fixedOnIt.contains(part.name) {
+                let mesh = renderer.uploadedMesh(part.item.mesh)
+                let at = mesh.positions.map { p -> SIMD3<Float> in
+                    let q = part.item.transform * SIMD4(p, 1)
+                    return SIMD3(q.x, q.y, q.z)
+                }
+                for t in stride(from: 0, to: mesh.indices.count, by: 3) {
+                    let (a, b, c) = (at[Int(mesh.indices[t])], at[Int(mesh.indices[t + 1])], at[Int(mesh.indices[t + 2])])
+                    // The probe's weights in the triangle seen along the axis: inside when all are positive.
+                    let (u, v) = (SIMD2(b.x - a.x, b.y - a.y), SIMD2(c.x - a.x, c.y - a.y))
+                    let area = u.x * v.y - u.y * v.x
+                    guard abs(area) > 1e-6 else { continue }
+                    let p = probe - SIMD2(a.x, a.y)
+                    let (s, r) = ((p.x * v.y - p.y * v.x) / area, (u.x * p.y - u.y * p.x) / area)
+                    guard s > 0, r > 0, s + r < 1 else { continue }
+                    if span.contains(a.z + s * (b.z - a.z) + r * (c.z - a.z)) { crossing.insert(part.name) }
+                }
+            }
+        }
+        #expect(crossing.isEmpty, "solid across the central axis: \(crossing.sorted())")
+    }
+
     static let later = ExplodedViewTests.later
 
     /// The wedge: nothing cut when closed; open, a half-section removes the side its angle faces

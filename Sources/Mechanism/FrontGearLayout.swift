@@ -146,7 +146,7 @@ public enum FrontGearLayout {
     }
 
     /// The arbors off the center, each with the depths it spans: the planets' and the nodes' first
-    /// arbors stand on b1, in Spoke B's and C's bearings and on Spoke A's flat [F2021-SI Fig. S12],
+    /// arbors stand in b1, in Spoke B's and C's bearings and in Spoke A's flat [F2021-SI Fig. S12],
     /// up to their top gear; Mercury's idler and pin gear turn in the Strap [F2021 Fig. 5d], Venus's
     /// in the D-plate [F2021-SI §5.4], down to their gear or disk.
     public struct Arbor: Sendable, Equatable {
@@ -156,6 +156,17 @@ public enum FrontGearLayout {
     }
 
     public static let arborRadius = 0.6  // chosen: not published (step 7c)
+    /// An arbor's radius: the nodes' fills Spoke B's bearing ("their arbor exactly matches the
+    /// large bearing on Spoke B" [F2021-SI §6.2.7]) and Venus's long arbor Spoke C's hole, where
+    /// 44 "must turn in the bearing on Spoke C" [F2021-SI p.36], each as wide as FJ2012 measured
+    /// its hole (`GearSpec.b1.bearings`, step 32); the others `arborRadius`.
+    public static func radius(ofArbor name: String) -> Double {
+        switch name {
+        case "Nodes": GearSpec.b1.bearings[0].diameter / 2
+        case "Venus": GearSpec.b1.bearings[1].diameter / 2
+        default: arborRadius
+        }
+    }
     /// Mercury's pipe, joining 72 and 89 round the fixed arbor (step 16b).
     public static let pipeRadius = arborRadius + 0.5  // chosen: not published (step 16b)
 
@@ -164,11 +175,12 @@ public enum FrontGearLayout {
 
     /// Mercury's arbor is fixed: riveted through the floor of Spoke A's depressed flat, its end
     /// peened flush with b1's back (chosen), it carries the pipe 72 + 89 turn on [F2021-SI §6.2.8].
+    /// The nodes' and Venus's turn in their bearings, through b1 to its back face (step 32).
     /// Venus's long arbor reaches up into its bracket's arm (`venusBracket`).
     public static let arbors: [Arbor] = [
         Arbor(name: "Mercury", position: mercuryArbor, span: -b1Front...top(.mercuryGears)),
-        Arbor(name: "Nodes", position: nodesArbor, span: b1Front...top(.nodesOutput)),
-        Arbor(name: "Venus", position: venusArbor, span: b1Front...top(.dPlate)),
+        Arbor(name: "Nodes", position: nodesArbor, span: -b1Front...top(.nodesOutput)),
+        Arbor(name: "Venus", position: venusArbor, span: -b1Front...top(.dPlate)),
         Arbor(name: "Mercury 40", position: mercuryIdler, span: bottom(.mercuryGears)...strapBack),
         Arbor(name: "Mercury 20", position: mercuryPinGear, span: bottom(.mercuryDisk)...strapBack),
         Arbor(name: "Venus 26", position: venusIdler, span: bottom(.venusGears)...top(.dPlate)),
@@ -212,7 +224,9 @@ public enum FrontGearLayout {
 
     public static let venusBracket: Bracket = {
         let spokeC = flat(onSpoke: 2)
-        let side = 3.0  // chosen: not published (step 16b)
+        // As wide as the arbor it holds and a millimeter of metal either side (step 32: the
+        // arbor is 4.3 mm across, where it was 1.2 mm in a 3 mm bracket).
+        let side = 2 * (radius(ofArbor: "Venus") + 1.0)  // chosen: not published (step 16b; step 32)
         let armSpan = bottom(.dPlate)...top(.dPlate)
         return Bracket(post: center.moved(spokeC.radius, clockwiseFromTwelve: spokeDirection(2)), postSide: side,
                        postSpan: (b1Front + spokeC.height)...armSpan.lowerBound,
