@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (step 30 done; batch 6 reordered to build up from the back axes, steps 31 to 44)
+Updated: 2026-12-11 (step 31 done: the back axes where Fragment A's CT has them)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -32,9 +32,12 @@ Keeping it short without losing anything:
   done (research and decisions, no code): the central arbor 2.1 mm in radius, the Moon cylinder
   at Wright's 60 mm, the moulding standing 38.3 mm (owner, 2026-12-10, the last two), the 2021
   model's layers only partly known (the paper's videos are not in hand), and, measured on
-  Fragment A's CT, back axes e, c, d and f on the wrong side or off (`docs/bugs.md`). Each number is in
-  `docs/research.md` and in the step that uses it. Next step 31, the back axes moved to where
-  Fragment A has them. Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
+  Fragment A's CT, back axes e, c, d and f on the wrong side or off. Each number is in
+  `docs/research.md` and in the step that uses it. Step 31 done: e, c, d and f moved to the CT's
+  sides, each within 3 mm of its place there and held by a test; f1 at the 2006 table's size;
+  f's bearing kept in the back plate (owner, 2026-12-10: [layout.md](docs/features/layout.md),
+  [frame.md](docs/features/frame.md)). Next step 32, shafts and tubes at their sizes. Then
+  batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has fourteen steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
@@ -49,7 +52,7 @@ Keeping it short without losing anything:
   parts in seven kinds: gears, shafts and tubes, linkages, frame, case and covers, indicators,
   markings): every tooth count, pin distance and surviving gear's size matched its source; what
   it found wrong or open went to step 30 (the shared numbers and the chosen back axes, done) and
-  is in steps 31 (the four back axes to move), 32 (tubes and arbors), 37 (the superior planets'
+  is in steps 31 (the four back axes, moved), 32 (tubes and arbors), 37 (the superior planets'
   gears), 38 and 39 (the Moon cylinder, the moulding, the front pointers and stones); step 43
   repeats the review as an audit.
 - A test-suite review (2026-12-10, not a numbered step): a full run's tests 253.6 s to 19.7 s

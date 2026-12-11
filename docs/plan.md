@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 30 done, next step 31 (the back axes); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 31 done, next step 32 (shafts and tubes); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -70,18 +70,7 @@ its f1 in 31 and its Exeligmos hub in 34; the old 32 is 31 to 34; the old 32b is
 
 The back half:
 
-- **31 — The back axes where Fragment A has them** (owner, 2026-12-10; step 30, measured on the
-  CT [PAK2018]: [research.md](research.md#dimensions-and-rendering-references), "The back axes on
-  the CT"; `docs/bugs.md`): e is on the other side of b (to the right seen from the front,
-  with l; today to the left), c about 193° clockwise from 12 o'clock seen from the front (today
-  150°), d beyond it, and f where e4 and g1 then put it, about 10 mm lower. Placed from the
-  gears' sizes as now, on the CT's sides; l, h and the measured axes stay. With it, since it
-  sets where f stands: f1 at F2006-SN's 13.6 / 14.6 mm (tip average 14.0 ± 0.2, Notes 3 p.14),
-  not Table S8's, which looks like a typo (its 12.9 repeats e6's), if `e4 ~ f1` still meshes.
-  k1 and k2 ride on e, so the whole lunar table moves with it; the frame's bearings and spacers
-  follow their arbors, the case's and the frame's clearances are rechecked, the back pictures
-  and `--layout` drawings re-approved, and `layout.md`'s table and `BackLayout`'s provenance
-  lines rewritten (e's "as Fragment A shows" was a misreading).
+- **31 — The back axes where Fragment A has them:** done (table below).
 - **32 — Shafts and tubes at their sizes** (owner, 2026-12-10, from the review of the shafts and
   tubes; one step, so every shaft and tube reaches its final size before the parts on it):
   - **The central arbor** 2.1 mm in radius [FJ2012 §3.8; W2006 p.328: about 4.0 mm across in
@@ -94,6 +83,12 @@ The back half:
     both 1.2 mm across (`FrontGearLayout.arborRadius`, chosen), with the bearing and the hole
     themselves (Spoke B's 6.6 / 9.7 mm, Spoke C's 4.3 mm in its 18.1 mm ring, not today's
     chosen 2.0 mm for both, `SpokeLayout.b1`).
+  - Claude proposed (2026-12-11), not yet agreed: before building, a short research session
+    like step 30 (no code) checks on Fragment A's CT what the back half still takes by eye from
+    a figure: the layers' depths and order, the directions of b1's brackets and spacers, and
+    b1's spokes. It is the back half of the check proposed under step 43, moved up because
+    steps 32 to 36 build on those places and depths. Nothing is known to be wrong; the nine
+    axes are held by a test since step 31.
 - **33 — The back gears as found** (owner, 2026-12-10, from an outside review of fidelity to
   F2021, each point checked against the papers):
   - **Solid gears:** no spokes but b1's. Today every gear with a root radius of 12 mm or more
@@ -526,6 +521,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 28 | q1 and b0 at q1's measured 5.3 mm; open planet rings on arms; the Moon's central disc; the dome over q1 and the Front Cover 2 mm out ([front-dial.md](features/front-dial.md)) |
 | 29 | Front markings: the zodiac scale the right way out (strokes from the cutout, index letters outside them, names beyond); no editorial bars on the Front Cover; Parapegma col. ii x+8's blank ([parapegma.md](features/parapegma.md), [front-dial.md](features/front-dial.md), [front-cover-inscription.md](features/front-cover-inscription.md)) |
 | 30 | The open numbers settled, no code: the central arbor 2.1 mm in radius; the Moon cylinder at Wright's 60 mm; the moulding standing 38.3 mm; the 2021 layers partly known; and, on Fragment A's CT, axes e, c, d and f found on the wrong side or off, for step 31 ([research.md](research.md#dimensions-and-rendering-references)) |
+| 31 | The back axes where Fragment A's CT has them: e right of b seen from the front, c at 193°, d beyond it, f following e, each within 3 mm of its place on the CT and held there by a test; f1 at the 2006 table's 13.6 / 14.6 mm; f's bearing kept in the back plate ([layout.md](features/layout.md), [frame.md](features/frame.md)) |
 
 ## Batch-end checks
 

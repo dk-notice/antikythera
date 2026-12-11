@@ -76,8 +76,11 @@ clockwise from 12 o'clock seen from the back.
 **Axes.** No paper gives the back arbors' positions as numbers. Six are measured (b is the origin); the rest
 follow from the gears joining them, since two meshing gears stand their two pitch radii apart
 plus a 0.25 mm allowance (triangular teeth bind when meshed tight: the 2021 authors size their
-node train 0.25 mm loose [F2021-SI p.25]). Where two points would fit, the one Fragment A shows
-or the one that keeps gears apart is taken.
+node train 0.25 mm loose [F2021-SI p.25]). Where two points would fit, the one Fragment A's CT
+shows is taken [PAK2018], or else the one that keeps gears apart. The CT was read to about 2 mm
+([research.md](../research.md#dimensions-and-rendering-references), "The back axes on the CT"):
+enough to settle a side or a direction, not a place, so the places still come from the gears'
+sizes.
 
 | Axis | x, y (mm) | Where it comes from |
 |---|---|---|
@@ -87,13 +90,13 @@ or the one that keeps gears apart is taken.
 | m | 0, 47 | measured: 47 mm from b, on the line b–n [IAM2016 §1.5] |
 | o | −24.4, 65 | measured: level with n at its 3 o'clock seen from the back [J2020 §2], 24.4 mm away [F2008-SI p.22] |
 | callippic | 24.4, 65 | chosen: mirrors o ([J2020 §2] "perhaps symmetrically situated"); hypothetical |
-| e | −15.57, −9.33 | chosen: meets b3 ~ e1 and m3 ~ e3; down and to the right seen from the back, as e3 is in Fragment A [FJ2012 Fig. 1] |
-| l | 18.97, 14.94 | chosen: meets b2 ~ l1 and l2 ~ m1, on the side away from c and d |
-| c | 12.67, −21.95 | chosen: meets b2 ~ c1 at 5 o'clock from the front, near the middle of the directions (about 131° to 179°) that keep its gears and d's at least 7 mm from all others in their layers |
-| d | 10.48, −38.16 | chosen: meets c2 ~ d1 and d2 ~ e2, away from b |
-| f | 15.58, −64.03 | chosen: meets e4 ~ f1 and f2 ~ g1, clear of h and i |
+| e | 15.57, −9.33 | chosen: meets b3 ~ e1 and m3 ~ e3; down and to the right seen from the front, on l's side and across from i, as on Fragment A's CT [PAK2018] |
+| l | 18.97, 14.94 | chosen: meets b2 ~ l1 and l2 ~ m1, on the side the CT shows |
+| c | −5.70, −24.70 | chosen: meets b2 ~ c1, 193° clockwise from 12 o'clock seen from the front, the direction measured on the CT |
+| d | −6.93, −41.00 | chosen: meets c2 ~ d1 and d2 ~ e2, beyond c, away from b, as on the CT |
+| f | 20.95, −72.95 | chosen: meets e4 ~ f1 and f2 ~ g1, clear of h and i, as on the CT |
 | i | −25.3, −71.9 | measured: 26.4 mm from g, up and right seen from the back [F2008 Fig. 2], just inside the Saros spiral's 3 o'clock [J2020 §2] |
-| h | −16.89, −86.15 | chosen: meets g2 ~ h1 and h2 ~ i1, away from f |
+| h | −16.89, −86.15 | chosen: meets g2 ~ h1 and h2 ~ i1, away from f, as on the CT |
 | p | 12.77, 79.07 | chosen: meets n2 ~ p1 and p2 ~ Callippic 60, away from m3 |
 
 k1 and k2 ride on the e3/e4 table and move with it, so they have no fixed place: where they are at a moment is `LunarTable` ([back-gearing-3d.md](back-gearing-3d.md)).
@@ -238,7 +241,9 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 ## How it was checked
 
 - `BackLayoutTests`: every mesh's axes stand their pitch radii plus 0.25 mm apart; the measured
-  distances (b–n 65, b–g 79.5, n–o 24.4) hold; each layout mesh turns its arbor at the rate
+  distances (b–n 65, b–g 79.5, n–o 24.4) hold; each of the nine axes found on Fragment A's CT (m,
+  g, i, l, h, e, c, d, f) stands within 3.5 mm of its place there
+  (`axesStandWhereFragmentAsCTHasThem`; the furthest is d, 2.9 mm); each layout mesh turns its arbor at the rate
   `BackGearing` gives, from the gear specs' teeth; no two gears in one layer overlap; every shaft
   (to the plate for a dial) passes clear of other gears; every gear, both slots and the small dials
   lie on the plate; the small dials sit inside their spiral's innermost turn; the slots run on
@@ -293,6 +298,16 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - Carman's date read out: Metonic cell 143, 0.14 through (4.15 days into the month, its 5th day; Carman reads day 6),
   Exeligmos 0.218 of a turn, 78.6° past zero against the blank sector's middle at 60° (one-off,
   step 3a).
+- The layout as it was before step 31 (e to the left of b seen from the front, c at 150°, d on
+  its other side) failed `axesStandWhereFragmentAsCTHasThem` for e, c, d and f, and no other test
+  of `BackLayoutTests` (one-off, step 31).
+- With the axes moved, `--readout` at five dates from 500 BC to AD 2026 differed from before only
+  in its `moon train` line, the angles k1, k2, e6 and b3 are drawn at, which follow the direction
+  from b to e; every dial's reading was the same. The back was rendered with the plates hidden,
+  with labels, pulled apart and cut away, and the Saros train alone, and looked at (one-off,
+  step 31).
+- `ReferenceImageTests` back-quarter-year re-approved: the gears seen through the spiral slots
+  have moved (owner, 2026-12-11, step 31).
 - Planted faults: c at 100° instead of 150° failed `noTwoGearsInOneLayerOverlap`; the Games tilt
   set to 0 failed `gamesYearChangesAtTheTiltedDividers`; the Saros start at 90° failed the
   Metonic-year-1 pointer test and `theTwoSpiralsEndAtOnePoint` (one-off, step 3a).
@@ -304,8 +319,9 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   `stroke-opacity`, all plain SVG 1.1.
 - The planet rings' radii against anything but the 2021 figure: they are the 2021 model's design.
 - The short pillars' exact places against Fragment A's photographs.
-- The chosen axes against the CT volume of Fragment A (not downloaded; its license isn't
-  confirmed): only their side was checked, by eye, against Fragment A's photograph.
+- The axes' places on the CT more closely than about 2 mm: each center was found by eye on a
+  slice of Fragment A's scan (step 30). Axes n, o, p and the Callippic axis are in Fragment B or
+  lost, and were not looked for on a scan.
 
 ## Known limits
 
@@ -320,11 +336,8 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - The front face's drawing shows the ring display's rings as circles only, with the Date pointer: not their stones, the Sun's and
   Moon's pointers, synodic marks, Age of the Moon scale or the Earth's dome (step 26c,
   [front-dial.md](front-dial.md)), which turn with the rings.
-- Axes e, c, d and f are not where Fragment A has them: on the CT, e is on the other side of b
-  (with c and d following it) and f about 10 mm lower. Found in step 30, moved in step 31
-  ([bugs.md](../bugs.md); the measurements are in
-  [research.md](../research.md#dimensions-and-rendering-references)). The table above gives where
-  they are drawn today.
+- The chosen axes stand where their gears' sizes put them, up to 2.9 mm from where the CT has
+  them (d: on the CT c and d are 18.3 mm apart, 2.2 mm more than c2's and d1's pitch radii give).
 - k1 and k2 aren't in the back face's drawing: they turn with the e3/e4 table (`LunarTable`). A
   train's drawing shows them where the table has carried them.
 - With the Strap 11° off the spokes and as wide as the D-plate, one short pillar of each pair
@@ -344,8 +357,20 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 ## Decisions
 
 - Arbor positions follow from six measured axes and the meshes, with a 0.25 mm allowance on every
-  mesh [F2021-SI p.25]; sides chosen as in the table above (step 3a).
-- c's free direction is 150° from the front, near the middle of the clear range, about 131° to 179° (step 3a).
+  mesh [F2021-SI p.25] (step 3a). Where two places fit, the side is the one Fragment A's CT shows
+  [PAK2018], not one read off a photograph: step 3a read e's side from [FJ2012 Fig. 1] and had it,
+  and c and d with it, on the wrong side of b until the CT was measured in step 30 (owner,
+  2026-12-10; step 31). The places still come from the gears' sizes: the CT was read to about
+  2 mm only. `BackLayoutTests/axesStandWhereFragmentAsCTHasThem` holds them within 3.5 mm.
+- c's free direction is 193° clockwise from 12 o'clock seen from the front, measured on the CT
+  (step 31; 150°, the middle of the clear directions, before).
+- f1's radii are the 2006 table's, 13.6 and 14.6 mm [F2006-SN Notes 3, p.14], not [F2021-SI
+  Table S8]'s outer 12.9 and inner 13.6, which looks like a misprint: the outer is the smaller,
+  12.9 repeats e6's inner in the row above, and the pitch and module follow from it. At 14.1 mm
+  f1's module is 0.532, 1% from e4's 0.526; the table's 0.499 is 5.4% off by its own reckoning
+  (owner, 2026-12-10; step 31). The 2006 table's two measures of the tips differ: the best-fit
+  outer circle, 14.6 ± 0.5 mm, which is drawn, and the mean radius to the tips, 14.0 ± 0.2. The CT can't tell the two sizes apart: e and f are 62.9 mm apart on it, read to
+  about 2 mm, against 62.7 for Table S8's pitch radii and 63.6 for these.
 - Saros starts at the top, as J2020 §2 and IAM2016's radii (left half larger) require, not at the
   bottom as F2006 had it (step 3a).
 - Both spirals' outer half circles are 72.25 mm, inside IAM2016's ranges, so the slots end at one
@@ -364,7 +389,8 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - Short pillars under the Strap's corners (step 3b), the Strap 11° anticlockwise of Spokes B and D,
   its B end towards Spoke A, as [F2021-SI Fig. S21] draws it (step 7c; step 3b had chosen clockwise).
 - The front face's layout, as drawn here, approved (owner, 2026-12-06).
-- The back face's layout, as drawn here, approved (owner, 2026-12-06).
+- The back face's layout, as drawn here, approved (owner, 2026-12-06; again with axes e, c, d
+  and f moved, owner, 2026-12-11, step 31).
 - One train's drawing picks its face from the train, the Moon's both side by side, and `--face`
   is refused with `--train`; each gear is labelled with its name and teeth (the teeth once:
   "Mercury 72", whose name holds them, step 20a), and the turns go in the

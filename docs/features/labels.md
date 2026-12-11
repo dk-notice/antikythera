@@ -7,7 +7,7 @@ inlay of darker metal in a plain industrial typeface, so nobody takes it for an 
 inscription. Each label turns with its part, and is read from the side it faces: the back gears'
 back faces from behind, their front faces from in front.
 
-![The Saros train from the back, pulled apart: "l1 · 38 · Frag. A" and "g1 · 54 · Frag. A" on their rims](labels.png)
+![The Saros train from the back, pulled apart: "f2 · 30 · Frag. A" on f2's face, "f1 · 53 · Frag. A" and "g1 · 54 · Frag. A" on their rims](labels.png)
 
 The text comes from the model's own data, never typed in:
 

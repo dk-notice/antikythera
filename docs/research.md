@@ -100,7 +100,7 @@ All 30 surviving gears, measured on the 2005 X-ray CT. Teeth, pitch radius, thic
 | q1 | 20 (contrate) | 5.3 ± 0.2 (outer) \[F2006-SN Notes 3, p.14\] | – | – | – | 20 | definite |
 | r1 | 63 | 16.4 | 1.6 | 0.521 | (Venus idler 26) | 63 | definite |
 
-Meshing partners in brackets are hypothetical gears. Tip and root radii are also in Table S8 (e.g. b1 65.0 / 63.8 mm). r1 is the Fragment D gear; 61 of its teeth survive, which fixes 63 \[FJ2012 p.\~38; F2021-SI p.35\]. Where 2006 and 2021 differ (e5: best fit 52 in 2006, 50 in 2021), the 2021 count is the one the model uses.
+Meshing partners in brackets are hypothetical gears. Tip and root radii are also in Table S8 (e.g. b1 65.0 / 63.8 mm). r1 is the Fragment D gear; 61 of its teeth survive, which fixes 63 \[FJ2012 p.\~38; F2021-SI p.35\]. Where 2006 and 2021 differ (e5: best fit 52 in 2006, 50 in 2021), the 2021 count is the one the model uses. One size is taken from 2006 instead: Table S8 prints f1's outer radius as 12.9 mm and its inner as 13.6, the outer the smaller, and its pitch 13.2 and module 0.499 follow from them; the 2006 table has inner 13.6, outer 14.6 and tips at 14.0 ± 0.2 on average \[F2006-SN Notes 3, p.14\]. Table S8's 12.9 looks like a misprint (it is e6's inner radius, in the row above), so the app draws f1 at 13.6 / 14.6 mm, pitch 14.1, module 0.532, within 1% of e4's 0.526 (owner, 2026-12-10; step 31).
 
 ## Gear trains
 
@@ -266,24 +266,27 @@ show the fragment as from the front (the back plate's corner is at the top left,
 \[IAM2016 §1.5\]; other checks put it between 0.100 and 0.107. Good to about 2 mm: enough to
 say which side an axis is on, not to place it. b to m is straight up the image to within 1°.
 
-| Axis | On the CT (x, y) | Drawn today | |
-|---|---|---|---|
-| m | −0.2, 46.0 | 0, 47 (measured) | agrees |
-| g | −0.8, −79.5 | 0, −79.5 (measured) | sets the scale |
-| i | −23.6, −73.2 | −25.3, −71.9 (measured) | agrees |
-| l | 18.4, 14.5 | 18.97, 14.94 | agrees |
-| h | −15.9, −85.9 | −16.89, −86.15 | agrees |
-| e | 14.9, −10.9 | −15.57, −9.33 | **on the other side of b** |
-| c | −5.8, −24.6 | 12.67, −21.95 | **on the other side**: about 193° clockwise from 12 o'clock seen from the front, not 150° |
-| d | −9.4, −42.5 | 10.48, −38.16 | **on the other side** |
-| f | 19.5, −73.6 | 15.58, −64.03 | same side, about 10 mm lower: it follows e |
+| Axis | On the CT (x, y) | Drawn until step 31 | Drawn since | |
+|---|---|---|---|---|
+| m | −0.2, 46.0 | 0, 47 (measured) | the same | agrees |
+| g | −0.8, −79.5 | 0, −79.5 (measured) | the same | sets the scale |
+| i | −23.6, −73.2 | −25.3, −71.9 (measured) | the same | agrees |
+| l | 18.4, 14.5 | 18.97, 14.94 | the same | agrees |
+| h | −15.9, −85.9 | −16.89, −86.15 | the same | agrees |
+| e | 14.9, −10.9 | −15.57, −9.33 | 15.57, −9.33 | was **on the other side of b** |
+| c | −5.8, −24.6 | 12.67, −21.95 | −5.70, −24.70 | was **on the other side**: about 193° clockwise from 12 o'clock seen from the front, not 150° |
+| d | −9.4, −42.5 | 10.48, −38.16 | −6.93, −41.00 | was **on the other side** |
+| f | 19.5, −73.6 | 15.58, −64.03 | 20.95, −72.95 | was about 10 mm too high: it follows e |
 
 That e is on l's side of the line b–m and on the far side from i holds whichever way round the
 scan is viewed. The gears' center distances on the CT match their pitch radii \[F2021-SI Table
 S8\] to within about 1.5 mm, c–d apart (2.2 mm) (b–e 18.5 against 17.9, e–d 39.9 against 38.6, e–f 62.9 against 62.7,
-f–g 21.1 against 21.7, b–c 25.3 against 25.1, l–m 36.6 against 37.0; c–d 18.3 against 16.1), and e3's toothed rim, 52 mm out, is centered on the CT's e, not on the drawn one. Step 31
-moves e, c, d and f, placing them from the gears' sizes as before, on the sides and in the
-directions found here.
+f–g 21.1 against 21.7, b–c 25.3 against 25.1, l–m 36.6 against 37.0; c–d 18.3 against 16.1), and e3's toothed rim, 52 mm out, is centered on the CT's e, not on the one drawn until step 31. Step 31
+moved e, c, d and f, placing them from the gears' sizes as before, on the sides and in the
+directions found here: each now stands within 3 mm of its place on the CT (d 2.9 mm, e 1.7, f 1.6,
+c 0.1), which a test holds ([layout](features/layout.md)). The e–f distances above are for f1 as
+Table S8 has it; drawn with the 2006 table's larger f1 ("Surviving gears", above), e and f stand
+63.85 mm apart.
 
 **The 2021 model's layers for the superior planets** (step 30: partly known)
 
@@ -338,7 +341,7 @@ Nothing below blocks the core: the gear engine, ratios, calibration and astronom
 
 | Gap | Affects | Where it could come from |
 | --- | --- | --- |
-| Back-plate arbor positions (x, y) | Drawing the back gearing; not the kinematics | Meshing pairs fix centre distances (sums of pitch radii); angles must be measured from \[F2006\] gearing figures, the CT volume (Harvard Dataverse) or the fragment scans, or chosen and documented. One published distance: axes n–o 24.4 mm. Done in step 3a from IAM2016 §1.5's axis distances: [layout](features/layout.md). Checked on the CT in step 30: e, c, d and f are on the wrong side or off (above, "The back axes on the CT") |
+| Back-plate arbor positions (x, y) | Drawing the back gearing; not the kinematics | Meshing pairs fix centre distances (sums of pitch radii); angles must be measured from \[F2006\] gearing figures, the CT volume (Harvard Dataverse) or the fragment scans, or chosen and documented. One published distance: axes n–o 24.4 mm. Done in step 3a from IAM2016 §1.5's axis distances: [layout](features/layout.md). Checked on the CT in step 30, which found e, c, d and f on the wrong side or off; moved in step 31 (above, "The back axes on the CT") |
 | Dial dimensions: zodiac, calendar and planet ring radii; spiral pitch and cell spacing of the Metonic and Saros dials; subsidiary dial sizes and positions | Drawing the dials | Back done in step 3a, front in step 3b: zodiac and calendar from \[CE2019\] scaled by \[IAM2016 §1.5 (7)\], planet rings measured on \[F2021 Fig. 7\]: [layout](features/layout.md) |
 | Freeth 2014 supporting information (Tables S1–S6, Note S4) | Index-letter tables and revised glyph-time readings for the eclipse tests | Now in hand \[F2014-SI\] |
 | Planet calibration values | Starting phases of the five planets | Not published as numbers. Done in step 7a from JPL's sky at the epoch: [planets](features/planets.md) |
@@ -362,6 +365,9 @@ that says something, and cite it:
    measured. These are artist's renders: good for layout, not for sizes, and a shape seen only in
    a render (the stepped ring heights in Fig. S24, say) is not copied.
 4. **Chosen**, marked `// chosen`.
+
+One number of F2021's is set aside as a misprint, so rule 2's paper is used in its place: f1's
+radii in Table S8 ("Surviving gears", above; owner, 2026-12-10, step 31).
 
 Every other source on this page is background: it serves only the alternatives in the Settings
 panel (BTDR2020 and WB2024's calendar ring, CDC2016's moon phase, ECT2010 and CE2019's uneven
