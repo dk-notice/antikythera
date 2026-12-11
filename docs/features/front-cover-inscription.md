@@ -19,10 +19,11 @@ place along its line. Where letters are lost, the line has a gap as wide as the 
 editors restore there, or as wide as the edition counts.
 
 For example, line 6 reads in the edition ]ΥΣ υ̅ξ̅β̅, ἑ̣κάστην δ᾿ ἀποκατάστασιν ἐν ἡμέρ̣αις
-φ̅[π̅δ̅, and the cover shows `ΥΣΥΞΒΕΚΑΣΤΗΝΔΑΠΟΚΑΤΑΣΤΑΣΙΝΕΝΗΜΕΡΑΙΣΦ` with bars over the second Υ,
-Ξ, Β and Φ. The bars mark numerals: υξβ is 462, the years of Venus's period relation (289
-returns in 462 years) behind the 2021 model's Venus train [F2021-SI §2.4.1], and φ[πδ] 584, its
-last two letters restored.
+φ̅[π̅δ̅, and the cover shows `ΥΣΥΞΒΕΚΑΣΤΗΝΔΑΠΟΚΑΤΑΣΤΑΣΙΝΕΝΗΜΕΡΑΙΣΦ`. The edition's bars mark
+numerals: υξβ is 462, the years of Venus's period relation (289 returns in 462 years) behind the
+2021 model's Venus train [F2021-SI §2.4.1], and φ[πδ] 584, its last two letters restored. They
+aren't drawn: on the bronze, numerals "as a rule" have no bar [IAM2016 §2.4 p.60], the one
+exception being on the Back Cover ([back-cover-inscription.md](back-cover-inscription.md)).
 
 **In English** (Lettering → English, step 27j), each line IAM2016 translates is its line of the
 translation [IAM2016 §6.4], drawn over its Greek, 1.7 mm tall
@@ -66,9 +67,11 @@ place, typed as `InscriptionLetter` reads them (as the other plate inscriptions 
 - a small letter is one the editors restore;
 - `·` is a letter lost but not restored, or a trace;
 - `_` is a letter's width left blank (the edition's *v*);
-- a combining macron after a letter puts a bar over it (the numerals).
+- a combining macron after a letter would put a bar over it; none is typed here, as the bronze's
+  numerals have none (step 29).
 
-Each line's comment gives the edition's line as printed. A line starts with the letters the
+Each line's comment gives the edition's line as printed, its numerals' bars included. A line
+starts with the letters the
 editors restore before its first surviving one, if any (line 9's "παρ]"). The year sign L (line 5)
 is drawn as L. The elision mark (δ᾿) takes no place.
 
@@ -78,11 +81,7 @@ is drawn as L. The elision mark (δ᾿) takes no place.
 - lines 2.6 mm apart, much tighter than the Back Cover's 3.5 mm.
 
 Each letter is centered in its place, so the spacing is the measured one, whatever the font's
-own. A numeral's bar runs lower than on the other inscriptions, 0.05 mm over its capitals and at
-most half as far from them as from the line above: at the usual height it would reach the letters
-above, and halfway between the lines it reads as underlining them
-(`FrontCoverInscription.barHeight`, `Lettering.barHeight`). Over the taller Φ the bar rises to
-stay clear of it ([lettering.md](lettering.md)).
+own.
 
 **Where the lines go, top to bottom** (`FrontCoverInscription.placedLines`): the 2021 authors size
 their cover from this text. Mercury's section needs six lines before the edition's line 1, and
@@ -132,8 +131,7 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
 
 - `Sources/Mechanism/FrontCoverInscription.swift`: the text, the sizes, the measured offsets,
   where each line goes
-- `Sources/Mechanism/GlyphMarks.swift`: `Lettering.barHeight`, a line's own bar height
-- `Sources/Geometry/LetteringShape.swift`: the bar drawn at it
+- `Sources/Geometry/LetteringShape.swift`: the letters drawn in Aegean
 - `Sources/AntikytheraApp/MechanismScene.swift`: the engraved letters on the Front Cover
 - `Sources/Mechanism/Connections.swift`: the part's entry
 - `Sources/Mechanism/IAM2016Translations.swift`: the English (CC BY-NC 4.0, step 27j)
@@ -143,16 +141,16 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
 
 - `FrontCoverInscriptionTests`:
   - `eachLineShowsWhatSurvives`: every line's drawn letters are those IAM2016 prints outside its
-    brackets, taken from the edition separately from the typed lines; the bars over exactly the
-    surviving numerals' letters.
+    brackets, taken from the edition separately from the typed lines.
   - `eachLetterStandsInItsPlace`: each surviving letter drawn once, in order, at its place times
     its line's pitch from the line's start, read from the front; 43 lines placed.
   - `lettersReadFromTheFront`: Γ's bar reaches right of its stem, towards larger x.
   - `everyLetterIsOnTheCover`: every point of every letter and bar on the cover's plate, at least
     2 mm from its left and right edges.
-  - `lettersDontTouch`: no two letters' boxes overlap, the numerals' bars included.
-  - `barsSitOverTheirOwnLetters`: each bar clear of its own letters' tops, and at most half as far
-    from them as from the line above's bottoms.
+  - `lettersDontTouch`: no two letters' boxes overlap.
+  - `noNumeralIsBarredOnTheBronze`: no letter drawn with a bar, in Greek (restored letters too)
+    or English, and no bar typed in the lines. Until step 29 the edition's bars were drawn, and
+    `barsSitOverTheirOwnLetters` kept each over its own letters.
   - `linesStandWhereMeasured`: 2.6 mm spacing; line 1 the plate's 7th of 49, the block centered;
     line 33's start at the margin; each line's first place at its measured offset.
   - `longLinesAreNarrowedToFit`: only the lines whose last place would pass the margin are
@@ -204,10 +202,6 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
   10% either way from line to line [IAM2016 §6.2].
 - Letters are the Aegean font's capitals, all one height; of the engraver's own letter forms
   only the dotted Θ is drawn ([lettering.md](lettering.md)).
-- A numeral's bar is drawn over each of its letters separately, so it shows as short bars with
-  gaps, not one.
-- At 0.6 mm between lines, a numeral's bar is close to the line above too; close up it can look
-  like an underline of the letters above it.
 - The lines lost before line 1 and after line 43 are not drawn: their text is not known. The two
   fragments the editors could not place (42 and 51) are not drawn.
 
@@ -223,10 +217,9 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
 - IAM2016 Fig. 6.1's join of Fragment 29 to Fragment G kept over F2021 Fig. 1b's, which places
   it about 4 mm further right at line 33: IAM2016's is the editors' composite, the one their
   readings come from (owner, 2026-12-09; step 27b).
-- A numeral's bar just over its capitals (0.585 of their height; 0.6 until step 27c's Aegean
-  letters), not at the usual 0.82, which touches the line above at 2.6 mm spacing, nor halfway
-  between the lines, which looked like an underline of the line above in the render; over Φ it
-  rises to clear it (owner, 2026-12-10). (Steps 26b, 27c.)
+- No bars over the numerals, though the edition prints them: IAM2016 §2.4 p.60 says numerals on
+  the bronze are "as a rule" not overstruck, the one exception on the Back Cover, II.3 (owner,
+  2026-12-10, step 29). Until then they were drawn just over their capitals (steps 26b, 27c).
 - IAM2016's edition; only surviving letters drawn, each in its own place, as the other plate
   inscriptions. (Step 26b.)
 - **The restored endings narrowed, kept** (owner, 2026-12-10): lines 7, 9, 13 and 29 narrowed by
@@ -235,8 +228,8 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
 - The lines are placed from the cover's middle (49 lines, the edition's line `n` the plate's
   `n + 6`), line 33's margin and each line's offset measured on IAM2016 Fig. 6.1
   (`FrontCoverInscription.placedLines`); a change to the cover's size or place, or to the letter
-  or bar sizes, must keep `FrontCoverInscriptionTests` passing (on the cover, letters clear of
-  each other, each bar over its own line) and the letters, 0.05 mm proud of the outside face,
+  sizes, must keep `FrontCoverInscriptionTests` passing (on the cover, letters clear of each
+  other, no bars) and the letters, 0.05 mm proud of the outside face,
   `CoverClearanceTests`. Its text is IAM2016's; the whole-face cover is not wanted (owner,
   2026-12-09).
 - A line is narrowed to end at the margin by its last place, restored ones included, by no more

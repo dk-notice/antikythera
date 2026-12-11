@@ -135,8 +135,8 @@ The upper block's lines run from 7 mm to 52 mm below b1's center, the lower's fr
 155 mm.
 
 **Bars** over the index letters run just over their capitals, their middle 0.585 of the letter's
-height above its middle (`BackPlateInscription.barHeight`), as on the Front Cover
-([front-cover-inscription.md](front-cover-inscription.md)): at the usual 0.82 and the upper
+height above its middle (`BackPlateInscription.barHeight`), as the Front Cover's numerals had
+them until step 29 took their bars away: at the usual 0.82 and the upper
 block's 2.47 mm, line 18's bar over Θ stood 0.26 mm under line 17 and read as underlining it.
 
 **Drawing.** `BackPlateInscription.lettering()` gives one `Lettering` per letter, read from the
@@ -298,7 +298,7 @@ launch and draws the one the setting picks.
   mean (owner's choice of 2026-12-09, replaced): at 3.0 line 0 stood 5.8 mm above its room. Only
   the Back Plate was re-set: the other three inscriptions fit, their narrowed lines within the
   plates' own variation, so step 27g left their measured places alone. No plate changes size.
-- **Bars just over their letters** at 0.585 of the height, as the Front Cover's: at 0.82 they read
+- **Bars just over their letters** at 0.585 of the height (the Front Cover's, until step 29): at 0.82 they read
   as underlining the line above at 2.47 mm (step 27g).
 - **Line 29 without IAM2016's `·ΛΞ`** (owner, 2026-12-10, step 27g): the traces fit no three
   letters [IJ2019 p.494], and F2014-SI Fig. S6 reads none; the line is `2Π̄ΚΖΦ`, its symbol

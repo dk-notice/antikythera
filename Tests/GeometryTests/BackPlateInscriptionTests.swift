@@ -143,8 +143,8 @@ import Testing
     }
 
     /// Each index letter's bar sits just over its own letter, nearer it than the line above, so it
-    /// doesn't read as underlining that line (step 27g, as the Front Cover's
-    /// `barsSitOverTheirOwnLetters`).
+    /// doesn't read as underlining that line (step 27g, the method of the Front Cover's bar test
+    /// until its bars went in step 29).
     @Test func barsSitOverTheirOwnLetters() throws {
         let letters = Inscription.lettering(drawing: \.isNamed)
         func outline(_ letter: Lettering) -> [Double] {

@@ -12,8 +12,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **The inscription bar's proportions in one place** (**Planned: step 30**, as a test; fresh-eyes review, step 27k): the bar over
   an index letter is drawn by `LetteringShape.bar(over:)` (Geometry: `barWidth`, `barClearance`,
   raised over letters taller than the capitals), while `BackPlateInscription.barTop` (Mechanism)
-  repeats it as `barHeight + 0.06` to keep barred rows off the dials, and 0.585 is typed in both
-  `BackPlateInscription` and `FrontCoverInscription`. A change to the bar in Geometry would leave
+  repeats it as `barHeight + 0.06` to keep barred rows off the dials (the Front Cover's own 0.585
+  went with its bars in step 29). A change to the bar in Geometry would leave
   the dials' clearance band short with nothing failing. The proportions could move to Mechanism
   for Geometry to read; the raise needs the font's measurements, which only Geometry has, so a
   test comparing the drawn bar's top with `barTop` is the likelier fix. None seen wrong today.

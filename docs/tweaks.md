@@ -15,10 +15,11 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   hypothetical pointers (true Sun, Dragon Hand, lunar-day) are `.darkPaleBronze`. Readable as it
   is (rendered at 205 BC August 25, plain and evidence view). To do: `.darkPaleBronze`, and show
   the owner the changed `back-quarter-year` reference image before re-approving it.
-- **Three doc pictures show the solid display discs** (**Planned: the light session before step 40**;
-  2026-12-10, step 28): `ring-markings.png` and `parapegma.png` were captured from the window with
-  a camera, and `exploded-view.png` edge-on, before step 28 opened the rings and added the Moon's
-  disc. To do: re-capture each with the recipe its page gives (or find one), and look that the
+- **Two doc pictures show the solid display discs** (**Planned: the light session before step 40**;
+  2026-12-10, step 28): `ring-markings.png` was captured from the window with a camera, and
+  `exploded-view.png` edge-on, before step 28 opened the rings and added the Moon's disc (and,
+  in `ring-markings.png`, before step 29 turned the zodiac the right way out; `parapegma.png` was
+  re-captured then). To do: re-capture each with the recipe its page gives (or find one), and look that the
   caption still holds.
 - **The cutaway picture is from before the case** (**Planned: the light session before step 40**; 2026-12-09, step 24's docs check):
   `docs/features/cutaway-view.png` was made in step 19b, and its recipe (`train all`, `cutaway

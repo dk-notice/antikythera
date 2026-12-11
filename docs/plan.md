@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: step 28 done, next step 29; it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 and 29 done, next step 30; it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -47,26 +47,12 @@ readings stay theirs (owner, 2026-12-09).
 
 The parts and markings as the papers have them, before the release batch (owner, 2026-12-10:
 the release work split in two, as nine steps was past the 3–5 rule). First because the credit line on
-exports (step 38) reads the evidence tags that steps 29 to 32 change.
+exports (step 38) reads the evidence tags that steps 30 to 32 change. Steps 29–31 were one step
+until its proposal split it; the batch's eight steps, past the 3–5 rule, stay together as one
+fidelity batch (owner, 2026-12-10).
 
-- **29 — Front markings corrected** (owner, 2026-12-10, from an outside review of fidelity to
-  F2021, each point checked against the papers; split from one step into 29–31 at its proposal,
-  owner, 2026-12-10):
-  - **Zodiac scale turned the right way out:** degree strokes from the zodiac's inner edge
-    (66.54 → 69.54 mm), the groove along their outer ends [IAM2016 §3 n.7], the Parapegma index
-    letters "outside and immediately clockwise" of their strokes [IAM2016 §3.1] (about 70.3 mm),
-    the sign names further out (about 72.3 mm), so a letter mid-sign (Libra's Β, Γ, Δ) misses
-    its name. Today it's inverted (`FrontDialLayout.zodiacLines`, `ParapegmaInscription`
-    index letters at 72.15 mm between strokes). `indexLettersFitBetweenTheStrokes` is redefined
-    for the new layout (a deliberate change, named in the proposal), and `parapegma.md`'s
-    decision and "Not checked" rewritten.
-  - **No editorial overbars on the Front Cover** (owner, 2026-12-10): IAM2016 §2.4 p.60 says
-    numerals on the bronze are "as a rule" not overstruck, the one exception BCI II.3, whose bar
-    over σλ stays. `barsSitOverTheirOwnLetters` changes with it.
-  - **Text:** the one-letter gap in Parapegma col. ii x+8 [IAM2016 p.87]; stale comments in
-    `LetteringShape` (the plates were serifed, no lunate sigma) and `LunarRing` (step 7 doesn't
-    draw its gears).
-- **30 — Back markings and numbers corrected** (same review):
+- **30 — Back markings and numbers corrected** (owner, 2026-12-10, from an outside review of
+  fidelity to F2021, each point checked against the papers):
   - **Saros "3" and "4" left blank** (owner, 2026-12-10, reopening that morning's "stay digits":
     F2014-SI itself says the real symbols "would not have been at all likely" to look so): the
     glyphs in cells 214 and 219 keep their eclipse marks with no index letter; the readout and
@@ -424,6 +410,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 27j | The Back Cover, Front Cover and Parapegma in English: IAM2016's translation line by line in its own CC BY-NC file, untranslated lines and index letters Greek, three misprints corrected, the Parapegma's names by meaning ([english-lettering.md](features/english-lettering.md)) |
 | 27k | Batch-end checks; cell 226's month as the edition breaks it; `v0.5` released |
 | 28 | q1 and b0 at q1's measured 5.3 mm; open planet rings on arms; the Moon's central disc; the dome over q1 and the Front Cover 2 mm out ([front-dial.md](features/front-dial.md)) |
+| 29 | Front markings: the zodiac scale the right way out (strokes from the cutout, index letters outside them, names beyond); no editorial bars on the Front Cover; Parapegma col. ii x+8's blank ([parapegma.md](features/parapegma.md), [front-dial.md](features/front-dial.md), [front-cover-inscription.md](features/front-cover-inscription.md)) |
 
 ## Batch-end checks
 

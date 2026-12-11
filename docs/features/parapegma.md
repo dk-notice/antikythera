@@ -48,8 +48,8 @@ Greek letters.
 
 *205 BC May 12, 13:21 UT, from the window (`camera 0 0 640 0 -7 30`). Upper plate: col. i at the
 left (its line 8, the numeral ΙΑ, ends just left of col. ii's lines), col. ii at the right. Lower plate:
-col. iii at the left, col. iv at the right. The index letters are the small letters between the
-zodiac's strokes at the lower left.*
+col. iii at the left, col. iv at the right. The index letters are the small letters just outside
+the zodiac's strokes at the lower left.*
 
 ## How to use it
 
@@ -79,7 +79,9 @@ reconstruction places Fragment C's lines (x+1 is line 3 of col. ii). Details lef
 
 - Letters read only on Karo's 1905 photograph count as read.
 - Blanks take whole places: one after each index letter ("about 2 mm"), a half-letter blank one,
-  "one to two letters" two.
+  "one to two letters" two. The apparatus's blanks count even where the transcription doesn't
+  print them: col. ii x+1's half letter after its Ι, and x+8's one letter before its faint Ε,
+  ἐπιτέλλει v ἑσπέριο[ς, as x+6 and x+9 have theirs (step 29).
 - The index letters of col. i's lines 1, 3 and 4 (Α, Β, Γ) come from §3.9's reconstruction. They
   aren't drawn (restored); they only set where the surviving letters stand.
 - The numeral 16, printed ΙC, is typed with Ϛ, as on the Back Cover, and drawn as the engraver's 6,
@@ -133,9 +135,11 @@ reconstruction places Fragment C's lines (x+1 is line 3 of col. ii). Details lef
 **The index letters** (`ParapegmaInscription.indexLetters`): the edition puts each "to the right
 of" a graduation, counting the sign's first graduation as the 1st, in its view with Libra up. That
 is clockwise, so each letter stands in the middle of that degree. The letters are 1.2 mm tall, as
-measured. They stand between the degree's two strokes, halfway along them, squeezed to keep
-0.1 mm from each stroke's engraved edge. The sign names fill the scale inside the strokes, so the
-letters don't meet them.
+measured. They stand "outside and immediately clockwise of" their stroke [IAM2016 §3.1]: past the
+groove at the strokes' outer ends, 0.1 mm clear of its engraved edge (about 70.4 mm from the
+center), squeezed to keep within the degree. The sign names fill the band between the letters and
+the calendar ring (`FrontDialLayout.signBand`), so a letter mid-sign (Libra's Β, Γ, Δ) misses its
+name ([front-dial.md](front-dial.md)).
 
 **Drawing.** The plates' letters are one part, "Parapegma Inscription", held by the Parapegma
 Plate (`Connections`, the plate's evidence class), standing 0.05 mm proud of the plates' front as
@@ -182,8 +186,11 @@ fitted is shared with the other inscriptions ([english-lettering.md](english-let
     than 2.65 mm (chosen, under line 9's measured 2.8), and exactly the 12 lines it lists are
     narrowed.
   - `indexLettersStandInTheirDegrees`: the 13 letters, in order, each in the middle of its degree.
-  - `indexLettersFitBetweenTheStrokes`: every point of every index letter is between its degree's
-    strokes' engraved edges and inside the strokes' band, which the sign names stay out of.
+  - `indexLettersFitBetweenTheStrokes`: every point of every index letter is outside the groove's
+    engraved edge, inside the zodiac, and within its degree, clear of the lines its two strokes
+    would draw if extended; every sign name lies wholly outside the letters. Redefined in step 29
+    for the scale turned the right way out; planting the old placement (letters 1.5 mm inside the
+    strokes' ends) failed it (one-off, step 29).
 - In English (step 27j): `everyLetterIsOnItsPlateClearOfTheRivets` and `lettersDontTouch` run in
   both languages; `LongInscriptionEnglishTests/parapegmaIndexLettersStayGreek` checks each index
   letter Greek in its place, restored where its Greek is;
@@ -192,8 +199,12 @@ fitted is shared with the other inscriptions ([english-lettering.md](english-let
 - `FrontLayoutDrawingTests/drawingShowsEveryRingSignPillarAndThePointer`: one text in the drawing
   for each Parapegma letter and each index letter.
 - `ReferenceImageTests`: the three front cases re-approved with the letters, the only change
-  (owner, 2026-12-09, step 26a), and again with the columns moved, 0.87% of the pixels (owner,
-  2026-12-09, step 27b).
+  (owner, 2026-12-09, step 26a), again with the columns moved, 0.87% of the pixels (owner,
+  2026-12-09, step 27b), and again with the zodiac turned the right way out and col. ii x+8's
+  blank, only the zodiac ring and that line changed (owner, 2026-12-10, step 29).
+- Rendered at 4000 pixels and looked at close up: the index letters just outside the strokes in
+  Virgo and Libra, clear of ΧΗΛΑΙ and ΠΑΡΘΕΝΟΣ; x+8's blank before ΕΣΠΕΡΙΟ lined up with x+9's
+  before ΕΩΙΟΣ (one-off, step 29).
 - Looked at in the window through the control channel, plates and zodiac close up: the columns
   read upright from the front, left-aligned, apart from each other; the index letters between the
   strokes, Ε next to Scorpio's divider. A first try with the columns 0.5 mm apart ran col. iii's
@@ -211,8 +222,8 @@ fitted is shared with the other inscriptions ([english-lettering.md](english-let
   and only col. ii's start and col. i's end were measured on a fragment laid in place. The
   figures are 620 pixels across the face, about 3.6 pixels a millimeter, so a place is good to
   about 0.5 mm, plus however far the drawing's outlines are from the fragments' true edges.
-- The index letters' place across the zodiac scale (between the strokes) is chosen: IAM2016 gives
-  only which graduation each stands beside, and its Fig. 3.2 is too coarse to show them.
+- How far outside the strokes the index letters stand is chosen (0.1 mm past the groove): IAM2016
+  says only "outside and immediately clockwise", and its Fig. 3.2 is too coarse to show them.
 
 ## Known limits
 
@@ -236,13 +247,15 @@ fitted is shared with the other inscriptions ([english-lettering.md](english-let
   3.7 on 3.10), where the fragment and the box disagree (4.4 against 2.1 mm), the fragment
   (owner, 2026-12-09: follow the drawing, checked against the fragments; step 27b). Over-long
   lines narrowed to fit, as tight as 2.69 mm; col. ii's line 9 measures about 2.8 (step 27b).
-- Index letters between the strokes, in their degree, tops out as the sign names (step 26a).
+- Index letters outside the strokes, past the groove, in their degree, tops out as the sign names,
+  from IAM2016 §3.1's "outside and immediately clockwise"; until step 29 they stood between the
+  strokes of a scale drawn inside out (step 26a, step 29).
 - The lines are placed from the Parapegma Plates' edges and the edition's margins
   (`ParapegmaInscription.placedLines`), each column's start and end across the plate where
   IAM2016's drawings put them (step 27b), an over-long line narrowed to fit; a change to the front
   plates, the rivets or the zodiac's strokes must keep `ParapegmaInscriptionTests` passing (on the
-  plate, inside the column, clear of the rivets, the index letters between their degree's
-  strokes). Its text is IAM2016's (step 26a).
+  plate, inside the column, clear of the rivets, the index letters outside the strokes in their
+  degree). Its text is IAM2016's (step 26a).
 - In English, IAM2016's translation after the Greek index letter, the signs and stars by their
   names' meanings from IAM2016's own table (Crab, Dog, Eagle, Bear-guard), not the edition's Latin
   names; its "24" corrected to the Greek's 21 (owner, 2026-12-10). (Step 27j.)
