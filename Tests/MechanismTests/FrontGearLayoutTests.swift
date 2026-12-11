@@ -322,6 +322,33 @@ import Testing
         #expect(Self.layerSpan(.meanSunBar).lowerBound > Self.layerSpan(.nodesInput).upperBound)
     }
 
+    /// Mercury's idler and pin gear turn in the Strap and their arbors come through it, not
+    /// recessed as Venus's are [F2021-SI §6.2.8; F2021 Fig. 5d]: each ends in front of the Strap,
+    /// in a hole a little wider than itself, in the Strap's metal, clear of its edges, its
+    /// central hole and the short pillars; and r1's arbor still ends inside the Strap (step 38;
+    /// until then Mercury's ended at the Strap's back). That the ends miss what turns in front
+    /// of the Strap is `CircularPlateLayoutTests/nothingCollides`.
+    @Test func mercurysArborsComeThroughTheStrap() throws {
+        let strapFront = FrontGearLayout.strapBack + FrontLayout.strapThickness
+        #expect(FrontGearLayout.strapBearings.count == 2)
+        for name in ["Mercury 40", "Mercury 20"] {
+            let arbor = try #require(FrontGearLayout.arbors.first { $0.name == name })
+            #expect(arbor.span.upperBound >= strapFront + 0.5, "\(name) shows in front of the Strap")
+            #expect(FrontGearLayout.strapBearings.contains(arbor.position), "\(name) has its hole")
+            let radius = FrontGearLayout.radius(ofArbor: name), hole = FrontGearLayout.strapBearing
+            #expect(hole > radius && hole < radius + 0.2)
+            let place = FrontLayout.strapCoordinates(of: arbor.position)
+            #expect(abs(place.across) + hole < FrontLayout.strapWidth / 2 - 1, "\(name) across the Strap at \(place.across)")
+            #expect(abs(place.along) + hole < FrontLayout.strapLength / 2 - 1)
+            #expect(arbor.position.distance(to: PlanePoint(x: 0, y: 0)) - hole > FrontGearLayout.strapHole + 1)
+            for pillar in FrontLayout.shortPillars {
+                #expect(arbor.position.distance(to: pillar.position) > hole + (pillar.width + pillar.depth) / 2, "\(name) and \(pillar.name)")
+            }
+        }
+        let r1 = try #require(FrontGearLayout.arbors.first { $0.name == "r1" })
+        #expect(r1.span.upperBound < strapFront, "Venus's is recessed")
+    }
+
     /// Venus's bracket stands on Spoke C's raised flat and holds the top of the long arbor of
     /// 44 + 34 [F2021-SI §5.4, Fig. S12c]: the post on the flat, the arm reaching past the arbor,
     /// the arbor up into the arm, and the arm clear in front of 34.

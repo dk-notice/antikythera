@@ -251,12 +251,13 @@ struct FrontGearTrains {
         return SIMD2(place.across, place.along)
     }
 
-    /// The Strap, with its central hole for the tubes and a hole over `point` for the end of
-    /// r1's arbor.
+    /// The Strap, with its central hole for the tubes, a hole over `point` for the end of
+    /// r1's arbor, and the two holes Mercury's idler's and pin gear's arbors turn in (step 38).
     static func strapMesh(holeOver point: PlanePoint) -> Mesh {
         let halfWidth = FrontLayout.strapWidth / 2, halfLength = FrontLayout.strapLength / 2
         return PlateShape.mesh(minX: -halfWidth, maxX: halfWidth, minY: -halfLength, maxY: halfLength, thickness: FrontLayout.strapThickness,
-                               holes: [(SIMD2(0, 0), FrontGearLayout.strapHole), (onStrap(point), FragmentD.strapHoleRadius)])
+                               holes: [(SIMD2(0, 0), FrontGearLayout.strapHole), (onStrap(point), FragmentD.strapHoleRadius)]
+                                   + FrontGearLayout.strapBearings.map { (onStrap($0), FrontGearLayout.strapBearing) })
     }
 
     /// The D-plate, round about `point` with the round hole there that r1's arbor turns in, and

@@ -169,8 +169,9 @@ public enum FrontGearLayout {
 
     /// The arbors off the center, each with the depths it spans: the planets' and the nodes' first
     /// arbors stand in b1, in Spoke B's and C's bearings and in Spoke A's flat [F2021-SI Fig. S12],
-    /// up to their top gear; Mercury's idler and pin gear turn in the Strap [F2021 Fig. 5d], Venus's
-    /// in the D-plate [F2021-SI §5.4], down to their gear or disk.
+    /// up to their top gear; Mercury's idler and pin gear turn in the Strap [F2021 Fig. 5d] and
+    /// come through it (`mercuryArborEnd`), Venus's in the D-plate [F2021-SI §5.4], down to
+    /// their gear or disk.
     public struct Arbor: Sendable, Equatable {
         public let name: String
         public let position: PlanePoint
@@ -191,6 +192,19 @@ public enum FrontGearLayout {
         default: arborRadius
         }
     }
+    /// Mercury's idler and pin gear turn "directly in the Strap" [F2021 Fig. 5d], and their
+    /// arbors "do not need to be recessed below the level of the Strap because there is no
+    /// mechanism directly in front of the Strap on the line of Spoke B" [F2021-SI §6.2.8]: each
+    /// comes through a round hole in the Strap and ends a millimeter in front of it, as
+    /// [F2021-SI Fig. S22h] shows ends on the Strap's front (how far isn't given). Until step 38
+    /// they ended at the Strap's back face.
+    public static let mercuryArborProud = 1.0  // chosen: not published (step 38)
+    public static let mercuryArborEnd = strapBack + FrontLayout.strapThickness + mercuryArborProud
+    /// The Strap's holes for them: the arbor and a little play.
+    public static let strapBearing = arborRadius + 0.05  // play chosen (step 38)
+    /// The arbors that turn in the Strap, where it has those holes.
+    public static var strapBearings: [PlanePoint] { [mercuryIdler, mercuryPinGear] }
+
     /// Mercury's pipe, joining 72 and 89 round the fixed arbor (step 16b).
     public static let pipeRadius = arborRadius + 0.5  // chosen: not published (step 16b)
 
@@ -206,8 +220,8 @@ public enum FrontGearLayout {
         Arbor(name: "Mercury", position: mercuryArbor, span: -b1Front...top(.mercuryGears)),
         Arbor(name: "Nodes", position: nodesArbor, span: -b1Front...top(.nodesOutput)),
         Arbor(name: "Venus", position: venusArbor, span: -b1Front...top(.dPlate)),
-        Arbor(name: "Mercury 40", position: mercuryIdler, span: bottom(.mercuryGears)...strapBack),
-        Arbor(name: "Mercury 20", position: mercuryPinGear, span: bottom(.mercuryDisk)...strapBack),
+        Arbor(name: "Mercury 40", position: mercuryIdler, span: bottom(.mercuryGears)...mercuryArborEnd),
+        Arbor(name: "Mercury 20", position: mercuryPinGear, span: bottom(.mercuryDisk)...mercuryArborEnd),
         Arbor(name: "Venus 26", position: venusIdler, span: bottom(.venusGears)...top(.dPlate)),
         Arbor(name: "r1", position: venusPinGear, span: bottom(.venusDisk)...FragmentD.tipEnd),
     ]
