@@ -337,6 +337,18 @@ batch is written out, it splits in two or a step moves.
   review; `docs/ideas.md` has the list): b1's spoke bearings and holes, Spoke D's tapered block,
   the pillars' retaining-pin holes and r1's stepped arbor at their published sizes, just before
   the scans, as b1 is in Fragment A and a wrong bearing would show against it.
+  With it (owner, 2026-12-10, from a review of the shafts and tubes against the reference set):
+  - **The arbors in b1's spoke bearings sized to their holes:** the Nodes' in Spoke B's, 6.6 mm
+    across, and Venus's in Spoke C's, 4.3 mm [FJ2012 §2.6; F2021-SI §6.2.7–6.2.8]; today both
+    are 1.2 mm across (`FrontGearLayout.arborRadius`, chosen).
+  - **The central arbor's thickness settled:** FJ2012 §3.8 says the lunar output shaft "has a
+    radius of 2.1 mm", stated as fact but not labelled measured; today 1.5 mm, in a fixed tube
+    2.1 mm outside (chosen). To settle in its proposal: whether 2.1 is a measurement, and what
+    then becomes of the fixed tube and the tubes round it.
+  - **The six chosen back axes checked against Fragment A:** c, d, e, f, h and l stand where
+    their gears mesh, on a side chosen in step 3a (c's direction too); no paper in hand gives
+    their places (searched: F2021-SI, F2006-SN, FJ2012, IAM2016, J2017). Compared with the scan
+    or the CT [NYU-FRAG; PAK2018] before step 57 fits it, and any that is mirrored moved.
 - **57 — The fragments' scans in place,** last so they are fitted to the final model and lit as
   it is.
 - **58 — Batch-end checks and v1.3.**
