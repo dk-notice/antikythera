@@ -58,7 +58,7 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
   front all told [F2021-SI §6.2.2]: a disk 12.0 mm in radius and 0.8 mm thick, rivet heads 0.9 mm in radius
   10.5 mm out standing 0.4 mm above it (all chosen, `FrontGearLayout`), drawn by
   `FrontGearTrains`. b1's own hub stays under it.
-- **The hub** (`SpokeLayout.b1`): radius 9.0 mm, chosen, not published. A hole through it, 2.55 mm
+- **The hub** (`SpokeLayout.b1`): radius 9.0 mm, chosen, not published. A hole through it, 2.84 mm
   in radius, is as wide as the fixed tube's outside, which b1 turns on
   (`FrontGearLayout.centralBore`); the hub's section round it is what holds b1.
 - **Where the numbers live:** published ones (teeth, radii, thickness, spoke directions and

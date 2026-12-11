@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 37 done, the back half with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 38 (the gearing between b1 and the Strap); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 38 done, the back half with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 39 (the superior planets' gears at their full size); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -114,32 +114,13 @@ The back half:
 The front half, from the back forwards:
 
 - **38 — The gearing between b1 and the Strap as the 2021 text has it** (owner, 2026-12-11,
-  from the two research passes):
-  - **Mercury's and Venus's pin gears over their spokes:** r1 over Spoke D and Mercury's 20
-    over Spoke B, as [F2021-SI Fig. S21a] and the text have them [F2021-SI Fig. S22 caption,
-    §6.2.5, §6.2.8], not on the Strap's center line (`FrontGearLayout`, step 7c). Mercury's
-    89, 40 and 20 at module 0.51 so they reach (chosen: no module is published for them).
-    Venus's idler then stands 13.75 mm out, so the nine tubes are spaced evenly from the arbor
-    to 8.8 mm with 0.5 mm walls, in place of step 32's 0.35 mm walls. Tried and undone: only
-    the two test lines that hold the old places failed.
-  - **The stack joined as the text has it:** Venus's disk on r1 with no gap ("riveted
-    together"), the D-plate on the Strap ("soldered to the Strap"; its letters, drawn 0.05 mm proud of its face since step 36, then lie inside the Strap: sink them or leave them out) and asymmetrical so it
-    carries the idler 26, Mercury's 40 and 20 arbors through the Strap, and the mean Sun's bar
-    pinned at the height of the block's hole (drawn since step 36) [F2021-SI §5.4, §6.2.6,
-    §6.2.8]. The other layers keep their 0.175 mm gaps and the followers their own layers
-    (owner, 2026-12-11): the paper packs nine layers "closely" in the 15.0 mm [F2021-SI
-    §5.5.2, §6.2.2] but doesn't say where its followers lie. To settle in the proposal: the
-    D-plate's outline and the bar's shape between the block and its hub, neither given. Tried
-    and undone (the two joins): nothing collides; two tests that hold a gap under the Strap
-    are rewritten and named in `docs/testing.md`, the D-plate's front loses its label, and the
-    exploded view's order test fails throughout, so the exploded view's front half is
-    reworked with it.
-    To try first in the proposal (from step 33, 2026-12-11): the back half had the same two
-    failures with faces in true contact, and a 0.02 mm hair between faces cured both.
-
-  The dial readings don't change. `front-gearing.md` rewritten and the front pictures
-  re-approved. With it, one tweak (`docs/tweaks.md`; recommended, owner OK'd, 2026-12-11):
-  `front-gearing.png` and `main-drive-wheel.png` re-made, as they predate step 36's small parts.
+  from the two research passes): done (table below). What it found: with the two joins a hair
+  apart (0.02 mm, as step 33's back gears) the exploded view's order test passes, so its front
+  half was not reworked; step 43 still settles how packed layers come apart. Mercury's idler's
+  and pin gear's arbors now end 1.0 mm in front of the Strap, near Spoke B, inside the space of
+  the Circular Plate's first layer: step 39, which tries Mars's train in that layer, must keep
+  clear of them (`CircularPlateLayoutTests/nothingCollides` has them). Other pictures that show
+  this gearing were not re-made (`docs/tweaks.md`, the light session before step 46).
 - **39 — The superior planets' gears at their full size, if they fit** (owner, 2026-12-10, from
   a review of the gears against the reference set): Mars's train is drawn at module 0.38 and
   Jupiter's slot and output gears at 0.40, finer than any surviving gear (0.42 to 0.58 [F2021-SI
@@ -269,7 +250,7 @@ The whole machine:
   a numbered step: what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
   step 46": one-train view drawing a part's pins and rivets, and the docs pictures the front
   half's steps left stale (`layout-front.svg`, `crank.png`, `ring-markings.png`, the front
-  dial's pictures, the cutaway picture), so v0.6 ships with current pictures; and the feature
+  dial's pictures, the cutaway picture, and those step 38 left: `docs/tweaks.md`), so v0.6 ships with current pictures; and the feature
   pages' "How it was checked" and "Not checked" sections folded into "Files" and "Known limits"
   (template update `83828bd`).
 - **46 — Batch-end checks and v0.6.**
@@ -580,6 +561,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 35 | The spiral pointers' cap and bracket [ASCE2014 §2.1, Figs. 4–5]: each spiral pointer's shaft ends in a 3.3 mm square tip carrying a stepped head cap, its disc cut to two flats with the four cavities found on the CT; a two-sided bracket round the cap, the bar sliding through its upper holes and a 1.5 mm square pin through its lower ones and the disc; the bar's tip turned down to the plate with the arrow pin above the guiding pin. Sizes not dimensioned in the paper measured on its section drawing. The bars stand 5.6 mm behind the plate, the Back Cover 9.1 mm (5.4 before), following the brackets' tops; all three small pointers' hubs 5.4 mm across [FJ2012 §2.8] ([back-dials-3d.md](features/back-dials-3d.md), [case.md](features/case.md)) |
 | 36 | b1 and Fragment D in finer detail: Spoke D's block tapered 5.5 to 5.0 mm with its 1.4 mm hole [F2021-SI Fig. S12d]; every pillar's end pierced 1 mm with its retaining pin [F2021-SI §5.2; FJ2012 §2.7]; Fragment D's arbor square in the disk and r1 and round beyond, 3.6 and 5.2 mm as measured on Fig. S14, with its cross pin and domed tip ending in a new hole in the Strap [F2021-SI §5.4, §6.2.8]; three rivets joining Venus's disk to r1 [FJ2012 §3.6.2]; "ME" on the D-plate's face against the Strap [F2021-SI §5.5.1]; Spoke C's 18.1 mm bearing ring where it stands out past the spoke [FJ2012 §2.6] ([front-gearing.md](features/front-gearing.md), [main-drive-wheel.md](features/main-drive-wheel.md)) |
 | 37 | Back markings corrected: Saros cells 214 and 219 keep their Σ and Η with no index line, F2014's stand-ins "3" and "4" no longer engraved [F2014-SI p.5]; the Saros dial's four fiducial marks inside its innermost turn, the one at 3 o'clock surviving and three presumed [J2020 §2; IAM2016 pp.188–189; IJ2019 Fig. 1]; a test holding the Back Plate Inscription's clearance band to its bars as drawn. The Saros scale's last strip kept, after measuring Iversen's drawing ([back-dials-3d.md](features/back-dials-3d.md), [eclipse-glyphs.md](features/eclipse-glyphs.md), [back-plate-inscription.md](features/back-plate-inscription.md)) |
+| 38 | The gearing between b1 and the Strap as the 2021 text has it: r1 over Spoke D and Mercury's 20 over Spoke B [F2021-SI Fig. S21a, Fig. S22 caption], Mercury's 89, 40 and 20 at module 0.51; the nine tubes spaced evenly to 8.8 mm with 0.5 mm walls; Venus's disk on r1 and the D-plate on the Strap, a hair apart [F2021-SI §5.4]; the D-plate round about r1 and narrowing to the idler's lobe [F2021-SI Fig. S14]; the mean Sun's bar forked astride Spoke D's block and pinned through its hole [F2021-SI §6.2.6; F2021 Fig. 5a]; Mercury's two arbors through the Strap [F2021-SI §6.2.8] ([front-gearing.md](features/front-gearing.md), [circular-plate.md](features/circular-plate.md)) |
 
 ## Batch-end checks
 

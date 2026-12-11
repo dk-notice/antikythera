@@ -94,8 +94,9 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   asked for): the 2021 text gives the two inferior planets "a similar design" [F2021-SI §6.2.8],
   and Venus's r1 now has Fragment D's squared arbor, cross pin and rivets, while Mercury's 20
   keeps a plain 1.2 mm arbor and an unriveted disk. Giving Mercury's the same form would be
-  hypothetical throughout (drawn pale); it would fit step 38, which brings Mercury's arbors
-  through the Strap.
+  hypothetical throughout (drawn pale). Offered with step 38, which brought Mercury's arbors
+  through the Strap, and left out: no source gives its form (recommended, owner OK'd,
+  2026-12-11).
 - **IJ2019's reading of the Back Plate Inscription** (owner, 2026-12-09: IAM2016's index rows and glyph scheme kept): Iversen
   & Jones's newer edition [IJ2019] adds a line (its 20, a barred Δ) and reads a barred Ω before
   the symbol in its line 31, and no Ψ in its line 38. The barred Ω is a glyph with only a lunar

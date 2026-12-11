@@ -14,7 +14,7 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
     whose hub survives);
   - **blue steel**: it is lost, but the evidence requires it (m3, n1 and n3, the Strap and the
     Circular Plate, the arbors behind b1, the Saros and Games pointers, the Saros pointer's head cap,
-    bracket and arbor's end and both brackets' pins, the pillars' retaining pins and the cross pin of Fragment D's arbor, the calendar ring's peg, the Date tube, the Date and Moon pointers, the rails behind the Parapegma
+    bracket and arbor's end and both brackets' pins, the pillars' retaining pins, the cross pin of Fragment D's arbor and the pin through Spoke D's block, the calendar ring's peg, the Date tube, the Date and Moon pointers, the rails behind the Parapegma
     Plates, the Front Cover's moulding, the other catches and bearings, the inscriptions'
     restored letters, the dials' lost markings and the sink's floor round the lost holes);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's

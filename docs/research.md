@@ -426,8 +426,8 @@ Where the 2021 model stands the gears between b1 and the Strap, from the text an
   is "above Spoke B", Venus's "above Spoke D" \[F2021-SI Fig. S22 caption\], Mercury's arbors
   and pins need no recess "because there is no mechanism directly in front of the Strap on the
   line of Spoke B" \[F2021-SI §6.2.8\], and the outputs are "aligned with the cardinal
-  directions, defined by the spokes on b1" \[F2021-SI §6.2.5\]. The model has
-  drawn both on the Strap's line since step 7c.
+  directions, defined by the spokes on b1" \[F2021-SI §6.2.5\]. The model drew
+  both on the Strap's line from step 7c until step 38 moved them.
 - **The Strap** is 11.5° anticlockwise of the spokes on the plan (11° in the text, and as
   drawn), its B end towards Spoke A, the way it is drawn. Neither paper gives the direction in
   words.
@@ -441,6 +441,7 @@ Where the 2021 model stands the gears between b1 and the Strap, from the text an
   0.51, and the nine tubes spaced evenly from the arbor to 8.8 mm with 0.5 mm walls. Of the
   full test run only the two lines that hold the pin gears to the Strap's line failed
   (`FrontGearLayoutTests/gearsStandOnTheirBearings`): nothing collided and every mesh held.
+  Step 38 built all three.
 - The paper's Supplementary Videos, in hand since this session as screen recordings (owner,
   2026-12-11; `ASSETS.md`), show these gears only in perspective: they agree by eye and can't
   be measured. Video S1 shows the order the parts go on.
@@ -479,6 +480,9 @@ surviving) agree. What differs or is open:
   `venusBracketStandsOnSpokeCsFlatAndHoldsItsArbor`), the D-plate's front lost its label
   (`PartLabelTests/everyListedFaceIsLabelled`), and the exploded view's order test failed
   throughout (`ExplodedViewTests/fullyApartEveryLayerIsClearAndEveryShaftStillReaches`).
+  Step 38 built the two joins a hair apart, 0.02 mm, which the exploded view's test accepts,
+  and gave the D-plate the outline [F2021-SI Fig. S14] and [F2021 Fig. 5c] draw: round about
+  r1's arbor, its sides straight in to a lobe for the idler's bearing.
 - **Jupiter's pin gear stands off its spoke.** "The eccentric pin-and-slot gears are arranged
   with their outputs aligned on the spokes of b1 to aid calibration" [F2021-SI Fig. S23,
   caption], and Fig. S23a draws the 43's axis on Spoke B's line, just outside the 65's, as it
@@ -491,12 +495,15 @@ surviving) agree. What differs or is open:
   pin", and the bar "bridges the fixed gears" [F2021-SI §6.2.6], whose tops are at least
   3.8 mm above the spoke (the 1.2 mm central disk and two gears). Drawn, the bar is flat, from 4.3 to 5.8 mm above b1's face: it crosses the
   block's top and no pin joins them. How the 2021 bar gets from the hole's height up over
-  the gears isn't said.
+  the gears isn't said; [F2021 Fig. 5a] and [F2021-SI Fig. S22c] draw its end coming down at
+  the block with a pin across it. Step 38 forked the bar's end astride the block and pinned it
+  through the hole (sizes chosen).
 - **Mercury's arbors may come through the Strap.** Its epicyclic gears' arbors and pins "do
   not need to be recessed below the level of the Strap because there is no mechanism directly
   in front of the Strap on the line of Spoke B" [F2021-SI §6.2.8], and Fig. S22h shows ends
-  on the Strap's front; drawn ending at the Strap's back face (`FrontGearLayout.arbors`). The
-  same sentence means Venus's are recessed, as drawn.
+  on the Strap's front; drawn ending at the Strap's back face (`FrontGearLayout.arbors`) until
+  step 38 brought them through, 1.0 mm proud (chosen). The same sentence means Venus's are
+  recessed, as drawn.
 - **The Sun's "ray" may be a sunburst.** The supplement reads the Back Cover Inscription's
   line 22 as "a sunray of some sort or it may refer to a pointer" [F2021-SI p.5] and takes the
   Sun as "portrayed with a 'ray', as in many mediaeval astronomical clocks (Supplementary
