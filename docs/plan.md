@@ -269,7 +269,9 @@ The whole machine:
   a numbered step: what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
   step 46": one-train view drawing a part's pins and rivets, and the docs pictures the front
   half's steps left stale (`layout-front.svg`, `crank.png`, `ring-markings.png`, the front
-  dial's pictures, the cutaway picture), so v0.6 ships with current pictures.
+  dial's pictures, the cutaway picture), so v0.6 ships with current pictures; and the feature
+  pages' "How it was checked" and "Not checked" sections folded into "Files" and "Known limits"
+  (template update `83828bd`).
 - **46 — Batch-end checks and v0.6.**
 
 ### Batch 7 (v1.0) — Ready for release
