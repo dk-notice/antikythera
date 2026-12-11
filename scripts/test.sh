@@ -29,10 +29,31 @@
 #   that is a failure.
 # - Mixed XCTest and Swift Testing summaries ("Executed 0 tests" next to a real result): XCTest is
 #   switched off; the project uses Swift Testing only.
-# - Build products scattered outside build/: SwiftPM's scratch folder is build/spm (ignored by git).
+# - Build products scattered outside build/: SwiftPM's scratch folder is build/spm-test (ignored
+#   by git). It is the tests' own: scripts/make-app.sh builds into build/spm without the testing
+#   flags, and sharing one folder made each rebuild the other from scratch.
+# - Two runs at once in one checkout (two sessions, say): they would write the same log and pass
+#   marker. A second run is refused while the first's process is alive (build/test.lock).
+#
+# Time: a full run ends with the tests' time, each target's, and a warning above the budget below
+# (a sign the suite needs tidying: docs/testing.md, "Keeping the suite lean").
+
+budget=60   # seconds of test time for a full run (owner, 2026-12-10)
 
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p build
+lock=build/test.lock
+if ! mkdir "$lock" 2>/dev/null; then
+    other=$(cat "$lock/pid" 2>/dev/null)
+    if [ -n "$other" ] && kill -0 "$other" 2>/dev/null; then
+        echo "Another scripts/test.sh is running in this checkout (process $other). Wait for it to finish." >&2
+        exit 1
+    fi
+    rm -rf "$lock"                       # left by a run that was killed
+    mkdir "$lock" || exit 1
+fi
+echo $$ > "$lock/pid"
+trap 'rm -rf "$lock"' EXIT
 log=build/test.log
 [ $# -eq 0 ] && rm -f build/tests-passed                          # pass marker
 
@@ -61,7 +82,7 @@ if [ -n "$filter" ]; then
     set -- "$@" --filter "$filter"
 fi
 # NO_COLOR keeps terminal color codes out of the log, so grep can read it.
-NO_COLOR=1 swift test --scratch-path build/spm --disable-xctest "$@" >"$log" 2>&1
+NO_COLOR=1 swift test --scratch-path build/spm-test --disable-xctest "$@" >"$log" 2>&1
 status=$?
 
 # Swift Testing ends each run with a line such as
@@ -106,6 +127,27 @@ if [ "$failed_runs" -gt 0 ] || [ $status -ne 0 ]; then
     echo "✘ $count tests in $(printf '%s\n' "$runs" | wc -l | tr -d ' ') runs: FAILED."
 else
     echo "✔ $count tests in $(printf '%s\n' "$runs" | wc -l | tr -d ' ') runs: all passed."
+fi
+# SwiftPM runs the targets one after another, so the tests' time is the sum of the runs. A
+# suite's own line is no guide in a full run: the App suites wait their turn on the main actor.
+if [ -z "$filter" ]; then
+    total=0
+    list=
+    # One line per run: its seconds and the first suite it finished, which names its target folder.
+    times=$(awk '/ Suite [A-Za-z0-9]+ (passed|failed)/ && suite == "" { suite = $3 }
+                 /Test run with/ { match($0, /after [0-9.]+ seconds/); print substr($0, RSTART + 6, RLENGTH - 14), suite; suite = "" }' "$log")
+    while read -r seconds suite; do
+        [ -n "$seconds" ] || continue
+        target=$(grep -rlE "struct $suite\b" Tests | head -n 1 | cut -d/ -f2)
+        total=$(echo "$total + $seconds" | bc)
+        list="$list${list:+, }${target:-?} $(printf '%.1f' "$seconds") s"
+    done <<EOF
+$times
+EOF
+    echo "Tests took $(printf '%.1f' "$total") s: $list."
+    if [ "$(echo "$total > $budget" | bc)" = 1 ]; then
+        echo "Over the $budget s budget: time for /tidy-tests (docs/testing.md, \"Keeping the suite lean\")."
+    fi
 fi
 if [ "$count" = 0 ]; then
     echo "No tests ran: counted as a failure."
