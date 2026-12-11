@@ -49,8 +49,8 @@ public enum FragmentD {
     /// "recessed below the level of the Strap" [F2021-SI §6.2.8].
     public static var tipEnd: Double { pinMiddle + pinDiameter / 2 + pinClearance + domeHeight }
 
-    /// The hole in the Strap over the arbor's end: the pin turns with r1 under the Strap, so the
-    /// hole is round and a little wider than the pin is long (chosen; no source draws it).
+    /// The hole in the Strap over the arbor's end: the pin turns with r1 inside it, the D-plate
+    /// being soldered to the Strap (step 38), so the hole is round and a little wider than the pin is long (chosen; no source draws it).
     public static let strapHoleRadius = pinLength / 2 + 0.3  // chosen (step 36)
 
     // MARK: The rivets

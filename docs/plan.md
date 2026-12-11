@@ -222,6 +222,9 @@ The whole machine:
   With it too (recommended, owner OK'd, 2026-12-11; `docs/bugs.md`): the two spiral pointers,
   which stand in the same place where the slots end while both wait for a reset. To settle in
   the proposal: what the original did there (nothing published says), or a known limit.
+  - Claude proposed (2026-12-11, step 38's review), not yet agreed: with it, the two
+    exploded-view bugs step 38 left in `docs/bugs.md`: Mercury's arbors stretching past the
+    Strap, and Spoke D's block keeping the first three layers on b1 together.
 - **44 — Evidence tags corrected** (owner, 2026-12-10, from an outside review; after every
   part exists in its final form, so no tag is set on a part a later step rebuilds): the crank
   axle reconstructed (only a1's socket survives); the r1

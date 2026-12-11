@@ -230,7 +230,7 @@ The period-relation errors per synodic cycle and per year are tabulated for ever
 | Moon phase sphere | About 6 mm diameter | \[F2021-SI p.8\] |
 | Moon phase cylinder | Survives in Fragment C: a disc about 60 mm across with a raised rim about 6.3 mm high; a squared central hole about 2.7 mm a side; a round hole about 7.6 mm across at the outer edge, touching the rim, with a hemispherical hollow beneath it (where the sphere sat). The Moon pointer was "surely" attached to this cylinder. IAM2016 describes the same piece as the Moon Casing: 65 mm across, its wall 1 mm thick and standing 7 mm from the disc. Wright's 60 mm and 6.3 mm are the ones to build (owner, 2026-12-10, step 30): W2006 is the paper F2021 cites for the device, and IAM2016, "not concerned with the Moon Casing", says "for details see Wright 2006" (its note 6) | \[W2006 p.326\]; \[F2021-SI pp.8–9\]; \[IAM2016 §3, pp.73–74\] |
 | Central arbor (the Moon's, on axis b) | About 4.0 mm across in Fragment A \[W2006 p.328\], matching the Moon cylinder's 2.7 mm square hole (3.8 mm corner to corner); FJ2012's model gives the lunar output shaft a radius of 2.1 mm. The two agree to 0.1 mm: 2.1 mm radius is the one to build (step 30), FJ2012 being the reference set's paper for sizes. Not measurable more closely on the CT slices in hand (between 2.7 and 3.8 mm across, by eye). Built since step 32: one solid shaft, 2.1 mm in radius, from b3's middle forward through the Main Plate, the fixed tube and every output tube to the Moon pointer. | \[W2006 p.328\]; \[FJ2012 §3.8\] |
-| Output tube system | "The output tube system in the centre (radius 8.8 mm)": the 2021 authors' own figure for the nested tubes round the central arbor. Built since step 32 as the whole system's outside radius, the Date tube's; the tubes inside are hollow, spaced by what fits past Venus's idler 26 (inner four 0.35 mm walls) and evenly to 8.8 mm (the Circular Plate's five, 0.5 mm walls) | \[F2021-SI §3.4\] |
+| Output tube system | "The output tube system in the centre (radius 8.8 mm)": the 2021 authors' own figure for the nested tubes round the central arbor. Built since step 32 as the whole system's outside radius, the Date tube's; the tubes inside are hollow, all nine spaced evenly from the central arbor to 8.8 mm, 0.744 mm apart, with 0.5 mm walls (step 38; from step 32 the inner four had 0.35 mm walls, to pass Venus's idler 26 where it then stood) | \[F2021-SI §3.4\] |
 | Front Cover plate | 128.8 mm square (proposed), framed by a moulding like Fragment 3's, "38.3 mm high". Read as how far the frame stands out from the Dial Plate (owner, 2026-12-10, step 30). The piece itself is about 53 mm long and 34 mm across, on the millimeter paper under it in NYU's PTM 20 (by eye, ±1 mm), so 38.3 mm is neither of its outline's sizes but a measure of its profile, the S-shaped section in Fig. S5b, which the reconstruction in Fig. S5c stands front to back. As printed, the section is 1.36 times as tall as it spreads (470 : 345 pixels at 200 dpi), so a frame standing 38.3 mm spreads about 28 mm | \[F2021-SI p.12, Fig. S5\]; \[NYU-PTM 20\] |
 | Back Cover plate | About 2 mm thick, about the faces' width, inscribed on its inside; held off the back plate by the back dials' pointers; no hinges found; a sliding catch in its bottom right corner (Fragment F), though that piece may be from another plate | \[IAM2016 §5.1, §5.2\]; \[FJ2012 §1.4.1\] |
 | Pointers (2012 model) | 68.7 × 2.0 × 1.2 mm; surviving Metonic pointer fragment 55.0 × 4.2 × 2.2 mm (ASCE2014 §2.1 measures it "approximately 52 × 4.3 × 2.3 mm or slightly larger", the size the code uses), and the broken-off Exeligmos pointer's hub, 5.4 mm across, about 1.0 mm thick; no other pointer survives | \[FJ2012 §2.8\] |
@@ -431,10 +431,10 @@ Where the 2021 model stands the gears between b1 and the Strap, from the text an
 - **The Strap** is 11.5° anticlockwise of the spokes on the plan (11° in the text, and as
   drawn), its B end towards Spoke A, the way it is drawn. Neither paper gives the direction in
   words.
-- **Venus's idler 26** is 13.6 mm from the axis on the plan (drawn 11.25). With r1 over
+- **Venus's idler 26** is 13.6 mm from the axis on the plan (drawn 11.25 until step 38). With r1 over
   Spoke D the model's own sizes put it 13.75 mm out, its tips 6.5 mm from the axis.
 - **Mercury's idler 40** is 22.8 mm out on the plan, 8° anticlockwise of Spoke B. With the 20
-  over Spoke B, 36.0 mm out, Mercury's 89, 40 and 20 at the module chosen for them, 0.5, are
+  over Spoke B, 36.0 mm out, Mercury's 89, 40 and 20 at the module chosen for them in step 7c, 0.5, are
   0.15 mm short of reaching (47.75 mm of gears for 47.9); at 0.51 they reach, the idler
   23.1 mm out. The plan itself is not to scale here (its 20 is 38.3 mm out).
 - **Tried and undone:** both pin gears over their spokes, Mercury's three gears at module
@@ -461,19 +461,19 @@ surviving) agree. What differs or is open:
   design when we reconstruct the Cosmos gearing" [F2021-SI §5.5.2]; "nine layers" between b1
   and the Strap, "some of the nine layers ... thinner than others —1.0 mm for the planetary
   disks and the D-plate" [F2021-SI §6.2.2]; "nine closely-packed layers" [F2021 p.7]. The app
-  has eleven layers there with 0.175 mm between each (`FrontGearLayout.Layer`, `layerGap`,
-  step 7c). Its five gear layers, the bar, the two disks and the D-plate make the paper's
+  has eleven layers there, with 0.175 mm between each when this was read (`FrontGearLayout.Layer`, `layerGap`,
+  step 7c; 0.206 mm since step 38, and 0.02 mm at the two joins below). Its five gear layers, the bar, the two disks and the D-plate make the paper's
   nine; the two more are the followers, each in a layer of its own. How the 2021 model fits
   the followers isn't said: only that each lies behind its disk [F2021 Fig. 5c, d]. Between
   the Strap and the Circular Plate the app has the paper's five layers, 0.53 mm apart
   (`CircularPlateLayout.layerGap`).
 - **Venus's disk and r1 are one piece.** "The disk and gear are riveted together" and peened
-  onto their arbor [F2021-SI §5.4]; drawn as two layers 0.175 mm apart.
+  onto their arbor [F2021-SI §5.4]; drawn as two layers 0.175 mm apart until step 38.
 - **The D-plate is soldered to the Strap** [F2021-SI §5.4, §5.5.1]; drawn 0.175 mm short of
-  it. It is reconstructed "as asymmetrical", its straight edge reaching "about 3 mm further
+  it until step 38. It is reconstructed "as asymmetrical", its straight edge reaching "about 3 mm further
   to the left than to the right" of the arbor, so the missing part can carry the idler 26
-  [F2021-SI §5.4]; drawn as a rectangle the Strap's width with r1 on its middle line, from 4 mm beyond r1 in
-  to the Strap's central hole (`FrontGearLayout.dPlateSpan`).
+  [F2021-SI §5.4]; drawn until step 38 as a rectangle the Strap's width with r1 on its middle line, from 4 mm beyond r1 in
+  to the Strap's central hole.
   The two joins (the disk on r1, the D-plate on the Strap, the other gaps sharing what is
   left) were tried and undone: nothing collided; the tests that hold a gap under the Strap
   failed as meant (`FrontGearLayoutTests/layersFitBetweenB1AndTheStrap`,
@@ -493,8 +493,8 @@ surviving) agree. What differs or is open:
 - **The mean Sun's bar misses the block's hole.** The block on Spoke D is 5.0 mm high with
   its hole "centred 2.3 mm from bottom" [F2021-SI Fig. S12d], "pierced to accommodate a fixing
   pin", and the bar "bridges the fixed gears" [F2021-SI §6.2.6], whose tops are at least
-  3.8 mm above the spoke (the 1.2 mm central disk and two gears). Drawn, the bar is flat, from 4.3 to 5.8 mm above b1's face: it crosses the
-  block's top and no pin joins them. How the 2021 bar gets from the hole's height up over
+  3.8 mm above the spoke (the 1.2 mm central disk and two gears). Drawn until step 38, the bar was flat, from 4.3 to 5.8 mm above b1's face: it crossed the
+  block's top and no pin joined them. How the 2021 bar gets from the hole's height up over
   the gears isn't said; [F2021 Fig. 5a] and [F2021-SI Fig. S22c] draw its end coming down at
   the block with a pin across it. Step 38 forked the bar's end astride the block and pinned it
   through the hole (sizes chosen).

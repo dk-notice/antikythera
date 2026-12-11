@@ -98,6 +98,8 @@ no longer stand apart; none was removed, and the number of tests is unchanged:
 - `spacersLieUnderB1sRim` (`FrameTests`): `spacersFormOneRingUnderB1sInnerRim`, since on the CT
   the spacers reach inside the rim.
 - `tableGearsFitTheirLayers` (`BackGearMeshTests`): `tableGearsStandBesideTheGearsTheyMesh`.
+  `tableGearsHitNothing` and `tableFixingsHitNothing` keep their names, checking by depth and
+  for k2's bridge and lug in place of the posts and bracket.
 
 Rewritten in step 38 (owner, 2026-12-11), when the D-plate took the outline of Fig. S14 and was
 joined to the Strap; none was removed:
@@ -107,5 +109,3 @@ joined to the Strap; none was removed:
   outline, with metal round each bearing. `layersFitBetweenB1AndTheStrap` and
   `venusBracketStandsOnSpokeCsFlatAndHoldsItsArbor` keep their names: the first now holds each
   gap, the two joins a hair and the rest equal.
-  `tableGearsHitNothing` and `tableFixingsHitNothing` keep their names, checking by depth and
-  for k2's bridge and lug in place of the posts and bracket.

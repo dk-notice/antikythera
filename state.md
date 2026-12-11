@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 37 done, the back half finished; a light session after it placed every tweak and bug and fixed five small things; next is step 38)
+Updated: 2026-12-11 (step 38 done, the first of the front half; next is step 39)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -84,8 +84,16 @@ Keeping it short without losing anything:
   model's, so the Back Plate Inscription's lines 20 and 22 stay squeezed (owner, 2026-12-11:
   [research.md](docs/research.md#dimensions-and-rendering-references), "The Saros dial on
   Iversen's drawing"). The back half's check passed: the full `scripts/test.sh` and a look at
-  every reference picture. Next: step 38 (the gearing between b1 and the Strap), the first of
-  the front half; then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
+  every reference picture. Step 38 done, the first of the front half: r1 over Spoke D and
+  Mercury's 20 over Spoke B, Mercury's three gears at module 0.51, the nine tubes evenly spaced
+  with 0.5 mm walls, Venus's disk on r1 and the D-plate on the Strap a hair apart, the D-plate
+  in Fig. S14's outline, the mean Sun's bar forked and pinned to Spoke D's block, Mercury's
+  arbors through the Strap (owner, 2026-12-11:
+  [front-gearing.md](docs/features/front-gearing.md)). It left two exploded-view bugs, proposed
+  for step 43 and not yet agreed (`docs/bugs.md`, `docs/plan.md`), a note for step 39
+  (Mercury's arbor ends stand in the Circular Plate's first layer), and pictures for the light
+  session before step 46 (`docs/tweaks.md`). Next: step 39 (the superior planets' gears at
+  their full size); then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has sixteen steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
@@ -95,7 +103,7 @@ Keeping it short without losing anything:
   were added (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
   it, or with the light session planned before step 46 or the one before step 50, except the
   GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended, owner
-  OK'd, 2026-12-11).
+  OK'd, 2026-12-11), and step 38's two exploded-view bugs, proposed for step 43.
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
   gave steps 28, 29, 34, 35, 37 and 44; its b1 and Fragment D details are steps 32 and 36.
 - A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
@@ -222,7 +230,9 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 - The Strap's hole and the D-plate's bearing are cut over r1's axis wherever r1 stands
   (`FrontGearTrains.strapMesh`, `dPlateMesh`; `StrapHoleTests`), and the arbor's tip must end
   inside the Strap (`FragmentDTests`): a step that moves r1 or the Strap's depth keeps both
-  passing. A new pin or rivet on a part in a collision test joins that test's parts
+  passing. The D-plate's lobe follows the idler 26, and the Strap has a hole for each arbor in
+  `FrontGearLayout.strapBearings`, whose ends stand in front of it: a part put in the Circular
+  Plate's first layer keeps `CircularPlateLayoutTests/nothingCollides` passing. A new pin or rivet on a part in a collision test joins that test's parts
   (`CircularPlateLayoutTests.parts` has the pillars' pins).
 - A new back part deeper than the spiral pointers' brackets must move the Back Cover with it:
   the cover's place is `SpiralPointerFixing.reach` and 0.3 mm (`CoverClearanceTests` fails

@@ -162,10 +162,11 @@ import Testing
         parts.append(Part(name: "bar", footprint: .bar(origin, origin.moved(FrontGearLayout.barLength, clockwiseFromTwelve: spokeD),
                                                        FrontGearLayout.barWidth / 2), depth: layerSpan(.meanSunBar)))
         // The bar's forked end astride the block, and the pin through both (step 38).
+        // A bar's ends are round here: run to the fork's full length, it covers the square corners.
         let fork = FrontGearLayout.barFork
         parts.append(Part(name: "bar fork",
-                          footprint: .bar(origin.moved(fork.along.lowerBound + fork.halfWidth, clockwiseFromTwelve: spokeD),
-                                          origin.moved(fork.along.upperBound - fork.halfWidth, clockwiseFromTwelve: spokeD), fork.halfWidth),
+                          footprint: .bar(origin.moved(fork.along.lowerBound, clockwiseFromTwelve: spokeD),
+                                          origin.moved(fork.along.upperBound, clockwiseFromTwelve: spokeD), fork.halfWidth),
                           depth: fork.cheekSpan))
         let pinRadius = FrontGearLayout.barPinDiameter / 2, pinReach = FrontGearLayout.barPinLength / 2 - pinRadius
         parts.append(Part(name: "bar pin",
@@ -310,7 +311,9 @@ import Testing
         #expect(fork.cheekSpan.lowerBound > b1Front)
         #expect(fork.cheekSpan.lowerBound <= FrontGearLayout.barPinMiddle - hole.diameter / 2 - 0.5, "metal below the pin")
         // They cover the block's whole length, and the hole in its middle.
-        let blockAlong = (31.8 - block.length / 2)...(31.8 + block.length / 2)
+        let out = FrontGearLayout.meanSunBlockRadius
+        #expect(out == 31.8)  // [F2021-SI Fig. S12d]
+        let blockAlong = (out - block.length / 2)...(out + block.length / 2)
         #expect(fork.along.lowerBound < blockAlong.lowerBound && fork.along.upperBound > blockAlong.upperBound)
         // The pin reaches through both cheeks and shows beyond them.
         #expect(FrontGearLayout.barPinLength > 2 * fork.halfWidth)
@@ -325,9 +328,10 @@ import Testing
     /// Mercury's idler and pin gear turn in the Strap and their arbors come through it, not
     /// recessed as Venus's are [F2021-SI §6.2.8; F2021 Fig. 5d]: each ends in front of the Strap,
     /// in a hole a little wider than itself, in the Strap's metal, clear of its edges, its
-    /// central hole and the short pillars; and r1's arbor still ends inside the Strap (step 38;
-    /// until then Mercury's ended at the Strap's back). That the ends miss what turns in front
-    /// of the Strap is `CircularPlateLayoutTests/nothingCollides`.
+    /// central hole and the short pillars (step 38; until then they ended at the Strap's back).
+    /// That the ends miss what turns in front of the Strap is
+    /// `CircularPlateLayoutTests/nothingCollides`; that r1's arbor ends inside the Strap,
+    /// `FragmentDTests`.
     @Test func mercurysArborsComeThroughTheStrap() throws {
         let strapFront = FrontGearLayout.strapBack + FrontLayout.strapThickness
         #expect(FrontGearLayout.strapBearings.count == 2)
@@ -345,8 +349,6 @@ import Testing
                 #expect(arbor.position.distance(to: pillar.position) > hole + (pillar.width + pillar.depth) / 2, "\(name) and \(pillar.name)")
             }
         }
-        let r1 = try #require(FrontGearLayout.arbors.first { $0.name == "r1" })
-        #expect(r1.span.upperBound < strapFront, "Venus's is recessed")
     }
 
     /// Venus's bracket stands on Spoke C's raised flat and holds the top of the long arbor of

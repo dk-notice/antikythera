@@ -228,6 +228,10 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   nine layers "closely" in the 15.0 mm [F2021-SI §5.5.2, §6.2.2]; here the followers have layers
   of their own and every pair but the two joined ones stands 0.206 mm apart (owner, 2026-12-11).
 - The joined faces are a hair apart, 0.02 mm, not in contact.
+- In the exploded view Mercury's two arbors stretch on past the Strap to the Circular Plate's
+  first layer, whose depth their ends stand in, and Spoke D's block keeps the fixed gears, the
+  49 and 62 and the bar in one layer (both read from `ExplodedView`'s rules, not seen in a
+  picture; [bugs.md](../bugs.md)).
 - The D-plate's lobe, the bar's fork and pin, and how far Mercury's arbors stand in front of the
   Strap are chosen: the figures show each, no text sizes them. The idler's bearing in the lobe is
   1.3 mm across, for the 1.2 mm arbor chosen for it; Fig. S14 draws a wider hole.
@@ -241,8 +245,9 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
 - r1's arbor is drawn whole: its cross hole is where the pin passes through it. How the arbor
   changes from square to round inside r1 isn't published; here r1's hole is square all through
   and the arbor's round half no wider than the square.
-- The letters "ME" can't be seen with the machine assembled or exploded: they are on the face
-  soldered to the Strap. FJ2012 §3.6.2 reads them on the gear and the disk instead; the 2021 text is followed.
+- The letters "ME" can't be seen with the machine assembled: they are on the face
+  soldered to the Strap. Whether they show in the exploded view, where the two plates part,
+  wasn't looked at. FJ2012 §3.6.2 reads them on the gear and the disk instead; the 2021 text is followed.
 - One-train view draws a train's parts and what holds them, so it leaves out the pillars' pins,
   the arbor's cross pin, the bar's pin, the rivets and the letters, though it shows their holes
   ([tweaks.md](../tweaks.md)).
@@ -286,8 +291,8 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   2021 model uses for the mean Sun's bar, and it needs about three more layers in a space the 2021
   trains fill; the train has drawn little interest beyond the 354-hole count (owner, 2026-12-07).
 - **Venus's bracket's arm at the D-plate's depth,** not in a layer of its own: adding a layer
-  would move every depth in the 15.0 mm; the D-plate lies along the Strap, clear of Spoke C, so
-  the depth is free there (step 16b).
+  would move every depth in the 15.0 mm; the D-plate, from r1 over Spoke D in to the idler,
+  is clear of Spoke C, so the depth is free there (step 16b).
 - **The nine tubes hollow, spaced evenly from the 4.2 mm arbor to 8.8 mm, with 0.5 mm walls**
   as FJ2012's own model has [FJ2012 §3.8] (owner, 2026-12-11, step 38). From step 32 the inner
   four had 0.35 mm walls, to pass Venus's idler 26 where it stood until step 38.

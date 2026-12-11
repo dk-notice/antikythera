@@ -47,7 +47,8 @@ public enum FrontGearLayout {
     }
 
     /// The mean Sun's bar is pinned to the pierced block on Spoke D, 31.8 mm out [F2021-SI Fig. S12d, §6.2.6].
-    public static let meanSunBlock = center.moved(31.8, clockwiseFromTwelve: spokeDirection(3))  // [F2021-SI Fig. S12d]
+    public static let meanSunBlockRadius = 31.8  // [F2021-SI Fig. S12d]
+    public static let meanSunBlock = center.moved(meanSunBlockRadius, clockwiseFromTwelve: spokeDirection(3))
     /// The block: 5.0 mm high, 5.5 mm long at its base tapering to 5.0 mm at its top, 3.4 mm deep
     /// [F2021-SI Fig. S12d]. Its length is taken along the spoke, as the lug lies in that
     /// figure's photograph (read off the picture: the text doesn't say).
@@ -246,7 +247,7 @@ public enum FrontGearLayout {
     /// The bracket that holds the top of Venus's long arbor [F2021-SI §5.4]: riveted to Spoke C's
     /// raised flat, which "exactly matches" it [F2021-SI Fig. S12c], a post up from the flat's
     /// middle and an arm back along the spoke over 34 to the arbor, at the D-plate's depth (the
-    /// D-plate lies along the Strap, clear of Spoke C). No paper gives its shape: the post and
+    /// D-plate, from r1 over Spoke D in to the idler, is clear of Spoke C). No paper gives its shape: the post and
     /// arm are chosen (step 16b).
     public struct Bracket: Sendable, Equatable {
         /// The post's middle on b1 unturned, and its side (a square).
@@ -330,7 +331,7 @@ public enum FrontGearLayout {
     /// The mean Sun's bar: from its hub on the mean Sun's tube across the fixed gears out to the
     /// block on Spoke D and 3 mm beyond, 4 mm wide (chosen).
     public static let barWidth = 4.0  // chosen: not published (step 7c)
-    public static let barLength = 31.8 + 3.0  // to the block [F2021-SI Fig. S12d], 3 mm beyond chosen (step 7c)
+    public static let barLength = meanSunBlockRadius + 3.0  // to the block, 3 mm beyond chosen (step 7c)
 
     /// The bar's end at the block (step 38). The bar "bridges the fixed gears", so it lies more
     /// than 4 mm above b1's face, while the block's hole, "pierced to accommodate a fixing pin",
@@ -353,7 +354,7 @@ public enum FrontGearLayout {
     public static let barFork: BarFork = {
         let inner = blockSize.depth / 2 + 0.05                    // chosen: the block and a little play (step 38)
         let barTop = top(.meanSunBar)
-        return BarFork(along: (31.8 - blockSize.length / 2 - 1.0)...barLength,   // chosen: from 1 mm before the block (step 38)
+        return BarFork(along: (meanSunBlockRadius - blockSize.length / 2 - 1.0)...barLength,   // chosen: from 1 mm before the block (step 38)
                        innerHalfWidth: inner, halfWidth: inner + 1.0,            // chosen: cheeks 1 mm thick (step 38)
                        cheekSpan: (b1Front + 1.0)...barTop,                         // chosen: to 1 mm above the spoke (step 38)
                        bridgeSpan: (b1Front + blockSize.height + 0.1)...barTop)     // chosen: 0.1 mm over the block (step 38)

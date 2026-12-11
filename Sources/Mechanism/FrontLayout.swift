@@ -159,8 +159,8 @@ public enum FrontLayout {
 
     /// The Strap, carried by the short pillars: inclined 11° to the spokes [F2021-SI p.37], to
     /// Spokes B and D, its B end turned anticlockwise towards Spoke A, as the 2021 layout draws it
-    /// [F2021-SI Fig. S21]; so Mercury's pin gear at the B end and Venus's at the D end both lie on
-    /// its axis (`FrontGearLayout`). Hypothetical: no Strap survives, only the short pillars'
+    /// [F2021-SI Fig. S21]. Mercury's pin gear under its B end and Venus's under its D end stand
+    /// over Spokes B and D, 5 to 7 mm off its center line (`FrontGearLayout`). Hypothetical: no Strap survives, only the short pillars'
     /// shoulders it sat on. Its
     /// width matches the D-plate soldered to it, 25.3 mm, "commensurate with the assumed width of
     /// the Strap, based on the separation of the short pillars" [F2021-SI p.36]; its length, 123.0
