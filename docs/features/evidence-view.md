@@ -54,6 +54,10 @@ The two work together or apart. With both off every part has its plain material.
 
 ![The back dials tinted: the readings dark, the rest blue](evidence-dials.png)
 
+(Captured from the window, started with `--control --defaults --date -204-05-12`: `view back`,
+`evidence on`, `camera 180 25 400 0 -30 0`, `capture <absolute path.png>`; the frame cropped to 4:3 about its
+middle and scaled to 800 × 600.)
+
 ## How to use it
 
 - In the window: View → Tint by Evidence and View → Hide Hypothetical Parts, or the Evidence group

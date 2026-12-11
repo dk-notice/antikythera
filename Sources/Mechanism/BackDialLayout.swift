@@ -328,7 +328,9 @@ public enum BackDialLayout {
         PointerSize(length: dial.radius - 1, width: 1.6, thickness: 1.0)  // chosen: not published (step 5b)
     }
 
-    public static let smallPointerTail = 3.0      // chosen: not published (step 5b)
+    /// From the axis to the tail's end: a millimeter past the hub, as before the hubs took the
+    /// surviving one's size (recommended, owner OK'd, 2026-12-11).
+    public static let smallPointerTail = smallPointerHubRadius + 1  // chosen: not published
     /// The Exeligmos pointer's hub is 5.4 mm across [FJ2012 §2.8]; the Games and Callippic
     /// pointers' are lost and taken the same (owner, 2026-12-11, step 35).
     public static let smallPointerHubRadius = 2.7 // [FJ2012 §2.8]

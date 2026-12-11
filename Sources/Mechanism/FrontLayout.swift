@@ -19,8 +19,8 @@ public enum FrontLayout {
         public let innerRadius: Double
         public let outerRadius: Double
         public let provenance: Provenance
-        /// A ring with no physical evidence: the 2021 display's planet rings and the true Sun's
-        /// [F2021-SI p.2].
+        /// A ring with no physical evidence: the 2021 display's planet rings and the true Sun's,
+        /// among the model's "hypothetical additions" [F2021-SI p.2].
         public let isHypothetical: Bool
     }
 

@@ -113,7 +113,7 @@ public enum CircularPlateLayout {
     /// The spoke each slot gear stands on. The 2021 model lines the outputs up with b1's spokes
     /// for calibration [F2021-SI p.51] and has Mars, Jupiter and Saturn clockwise from the true Sun
     /// seen from the back [F2021-SI p.51; F2021 Fig. 6b]: anticlockwise from Spoke D seen from the
-    /// front, so Spokes C, B and A.
+    /// front, so Spokes C, B and A, as [F2021 Fig. 3f]'s first column gives each mechanism's spoke.
     public static func spoke(_ planet: Planet.Name) -> Int {
         switch planet {
         case .mars: 2

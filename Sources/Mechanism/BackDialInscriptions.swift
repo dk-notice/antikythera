@@ -115,7 +115,8 @@ extension BackDialLayout {
     /// than its middle, which the Greek's short lines never feel but English's wider ones do
     /// (step 27h).
     static func cellLettering(_ lines: [(text: String, barred: Bool)], in spiral: Spiral, cell: Int,
-                              height: Double, spacing: Double, cornersInside: Bool = false) -> [Lettering] {
+                              height: Double, spacing: Double, cornersInside: Bool = false,
+                              barHeight: Double? = nil) -> [Lettering] {
         let degrees = (Double(cell) - 0.5) * 360 / spiral.cellsPerTurn
         let inner = spiral.scaleInnerRadius(degreesPastStart: degrees)
         let outer = spiral.scaleOuterRadius(degreesPastStart: degrees) - roomLost(in: spiral, cell: cell)
@@ -147,7 +148,7 @@ extension BackDialLayout {
                 while maxWidth > step, !clears(maxWidth) { maxWidth -= step }
             }
             return Lettering(text: line.text, barred: line.barred, center: spiral.point(radius: radius, degreesPastStart: degrees),
-                             upDegrees: up, height: height * fit, maxWidth: maxWidth)
+                             upDegrees: up, height: height * fit, maxWidth: maxWidth, barHeight: barHeight)
         }
     }
 

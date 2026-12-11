@@ -50,7 +50,7 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
   thetas over as `Lettering.ovalTheta`, since only that inscription's engraver cut them so.
   Geometry decides how each is drawn.
 - **Bars** run at their line's usual height (0.82 of the capitals above their middle, 0.585 on
-  the Back Plate Inscription, whose lines are close), or higher, to stay 0.02 of the capitals' height clear
+  the Back Plate Inscription and the eclipse glyphs, whose lines are close), or higher, to stay 0.02 of the capitals' height clear
   of the tallest ink under them (`LetteringShape.barClearance`).
 
 ## Files
@@ -78,10 +78,9 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
   ink between them; the oval is one solid with its counter cut in two, at most two thirds as wide.
 - `LetteringFontTests/onlyTheBackCoverHasTheOvalTheta`.
 - `BackPlateInscriptionTests/barsSitOverTheirOwnLetters`: each bar as drawn clear of its own
-  letters and nearer them than the line above. The Front Cover's test of the same kind measured
-  the raised bar over Φ until step 29 took the Front Cover's bars away; no barred letter taller
-  than the capitals is drawn now, so the rise (`LetteringShape.barClearance`) is no longer
-  exercised by a test.
+  letters and nearer them than the line above; `GlyphMarkTests/barsSitOverTheirOwnLetters` the
+  same for the Saros dial's barred index letters, the Φ among them, whose bar rises
+  (`LetteringShape.barClearance`).
 - The placement and clearance tests of every inscription and dial (`BackInscriptionTests`,
   `BackPlateInscriptionTests`, `BackCoverInscriptionTests`, `ParapegmaInscriptionTests`,
   `FrontCoverInscriptionTests`, `RingMarkingsTests`, `GlyphMarkTests`) pass with the new letters.
@@ -117,7 +116,8 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
   2026-12-10, step 37; [eclipse-glyphs.md](eclipse-glyphs.md)).
 - **A bar clears a tall letter** (owner, 2026-12-10): Aegean's Φ is kept as designed and the bar
   over it rises, rather than every letter being squeezed to the capitals' height (step 27c; the
-  Front Cover's barred Φ that called for it lost its bar in step 29).
+  Front Cover's barred Φ that called for it lost its bar in step 29, and the Saros dial's
+  barred Φ has it).
 - Every engraved Greek letter is made from the bundled `Aegean.ttf` (`LetteringShape.aegean`),
   never a font looked up by name; the papers' `2`, `Ϛ` and `Θ` stay typed as the editions print
   them and are drawn by `DrawnLetter` (the Back Cover's thetas handed over as

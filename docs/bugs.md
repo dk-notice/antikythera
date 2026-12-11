@@ -60,22 +60,12 @@ bugs: they are under "Known limits" on the feature's page in
   strict `<` at line 170) the label can sit in a different row from run to run. Not seen on
   screen. Separate from the `PartLabels.build()` ordering entry above. Fix: try
   `[middleRow - step, middleRow + step]` in that order.
-- **The two spiral pointers can be drawn through each other** (2026-12-11, step 35's review; not
+- **The two spiral pointers can be drawn through each other** (**Planned: step 43**; 2026-12-11, step 35's review; not
   reproduced in a render, read from the code): the two slots end at one point, and under the
   manual pointer reset a pointer whose cycle has ended stops there until it is reset
   (`BackDialLayout.followerPoint` at a reading of `cells`). With both waiting, the Metonic and
   the Saros pointer's tips, arrow pins and the ends of their bars stand in the same place. So
   before step 35 too (the two bars shared a depth); the turned-down tips make it plainer. With
   the automatic reset it needs both cycles to end within about half a month of each other. To
-  decide: what the original did there (nothing published says), or leave it as a known limit.
-  Claude suggested (2026-12-11), not yet agreed: take it in step 43, with the case's clearances.
-- **A glyph's bar touches the line above it** (2026-12-11, seen on step 37's close-ups of the Saros
-  dial; not from that step): in a glyph whose index letter is barred (the second alphabet), the
-  bar meets the foot of the Σ or Η above, and in English it runs through the bottom of MOON or
-  SUN. Seen in captures at `camera 180 0 70 52 -28 -25`, Greek and English. First guess: the
-  glyph's lines are 1.9 mm apart and 1.4 mm tall (`BackDialLayout.glyphLineSpacing`,
-  `glyphLetterHeight`), so the line above ends 1.2 mm over the index letter's middle, where the
-  bar at `LetteringShape.barHeight` (0.82 of the height, 0.17 mm wide) spans 1.06 to 1.23 mm. A
-  lower bar for the glyphs (as the Back Plate Inscription's 0.585) would clear it; no test
-  compares a glyph's bar with the line above (`BackPlateInscriptionTests/barsSitOverTheirOwnLetters`
-  does for the inscription).
+  decide in step 43's proposal: what the original did there (nothing published says), or leave
+  it as a known limit.

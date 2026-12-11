@@ -73,7 +73,8 @@ Front Cover and Parapegma inscriptions use):
 - `_` is a letter's width left blank (the edition's *v*);
 - a combining macron after a letter puts a bar over it.
 
-Each line's comment gives the edition's line as printed. Some details are left to the typing:
+Each line's comment gives the edition's line as printed (Part I line 26's with the 2021
+authors' α). Some details are left to the typing:
 
 - Letters read only on the 1918 photograph of Fragment A count as read.
 - A blank the apparatus measures as half a letter takes a whole place, and one and a half takes
@@ -134,7 +135,7 @@ line's Greek letters stay where `lettering` puts them.
 
 - `BackCoverInscriptionTests`:
   - `eachLineShowsWhatSurvives`: every line's drawn letters are those IAM2016 prints outside its
-    brackets, typed again separately in the test; bars only over Σ and Λ in Part II line 3.
+    brackets (Part I line 26 with 2021's α), typed again separately in the test; bars only over Σ and Λ in Part II line 3.
   - `eachLetterStandsInItsPlace`: each surviving letter drawn once, in order, at its place times
     2.2 mm from its line's start, read from the front; 55 lines placed.
   - `lettersReadFromTheFront`: Γ's bar reaches right of its stem, towards larger x.
@@ -190,7 +191,10 @@ line's Greek letters stay where `lettering` puts them.
   would be seen at once (owner, 2026-12-09). (Step 25c.)
 - Height: Part II's Fragment A lines centered on the Exeligmos dial, Part I straight on above;
   margin 2 mm from the cover's edge for both parts (owner, 2026-12-09). (Step 25c.)
-- IAM2016's edition, as F2021-SI Table S1 reproduces it. (Step 25c.)
+- IAM2016's edition, as F2021-SI Table S1 reproduces it (step 25c), with the one letter the
+  2021 authors revise: Part I line 26's uncertain ε is engraved as their uncertain α, "to match
+  the word Παρά" [F2021-SI p.6] (recommended, owner OK'd, 2026-12-11). The line's English stays
+  IAM2016's translation.
 - Only surviving letters drawn, each in its own place, as the Back Plate Inscription's, so a later
   evidence view can add the restored ones in place. (Step 25c.)
 - The lines are placed from the Exeligmos dial's center (`i`) and the cover's left edge

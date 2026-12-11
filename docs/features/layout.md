@@ -170,8 +170,8 @@ taken the same at the top [IAM2016 §1.5 (8)]): 314.5 mm tall, from y = −164.5
 | Calendar | 73.65 – 81.0 | outer edge measured on the CT [IAM2016 §1.5 (7)] |
 | Circle of holes | 76.19 | CE2019, scaled the same (IAM2016: 74.0 ± 3) |
 
-\* hypothetical: the 2021 display's planet rings and true Sun ring have no physical evidence
-[F2021-SI p.2].
+\* hypothetical: the 2021 display's planet rings and true Sun ring have no physical evidence;
+they are among the model's "hypothetical additions" [F2021-SI p.2].
 
 Two sources measure Fragment C. CE2019 fits four circles to its X-rays at once (zodiac inner
 edge, zodiac–calendar boundary, calendar outer edge, holes): precise in proportion, but its

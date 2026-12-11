@@ -98,13 +98,14 @@ public enum FrontGearLayout {
              venusFollower, venusDisk, venusGears, dPlate
 
         /// Gears are as thick as `GearSpec.hypothetical`'s, r1 as measured; the Venus disk and the
-        /// D-plate 1.0 mm [F2021-SI p.37]; the bar, followers and Mercury's disk chosen.
+        /// D-plate 1.0 mm [F2021-SI p.37], Mercury's disk likewise [F2021-SI §6.2.2]; the bar and
+        /// followers chosen.
         public var thickness: Double {
             switch self {
             case .fixedGears, .nodesInput, .nodesOutput, .mercuryGears: 1.3      // [FJ2012] mean thickness, as GearSpec.hypothetical
             case .venusGears: FrontGearing.r1.thickness                         // [F2021-SI Table S8]
             case .venusDisk, .dPlate: 1.0                                       // [F2021-SI p.37]
-            case .mercuryDisk: 1.0                                              // chosen: as Venus's (step 7c)
+            case .mercuryDisk: 1.0                                              // "the planetary disks" [F2021-SI §6.2.2]
             case .meanSunBar: 1.5                                               // chosen: not published (step 7c)
             case .mercuryFollower, .venusFollower: 0.8                          // chosen: not published (step 7c)
             }

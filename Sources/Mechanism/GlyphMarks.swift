@@ -40,7 +40,7 @@ public struct Lettering: Sendable, Equatable {
     public let maxWidth: Double?
     /// Where a barred line's bar runs, its middle above the line's middle as a fraction of the
     /// capitals' height; nil for `LetteringShape`'s usual height. Lower where lines are close, so
-    /// the bar keeps between them (the Front Cover Inscription's, step 26b).
+    /// the bar keeps between them (the Back Plate Inscription's and the eclipse glyphs').
     public let barHeight: Double?
     /// The places (0-based, in characters) of the letters lost on the fragments, drawn from an
     /// edition's restoration or the model; the evidence view draws them apart from the rest
@@ -121,6 +121,10 @@ extension BackDialLayout {
     public static let glyphLetterHeight = 1.4  // chosen: under [F2014 p.2]'s 1.6 mm (step 5c)
     /// From one line's middle to the next.
     public static let glyphLineSpacing = 1.9  // chosen: under [F2014 p.2]'s 2.5 mm (step 5c)
+    /// A barred index letter's bar runs just over its capital, as the Back Plate Inscription's
+    /// does: at the usual height (`LetteringShape.barHeight`, 0.82) its top stood 1.23 mm over
+    /// the letter's middle, where the line above begins at 1.2 mm, so it touched the Σ or Η there.
+    static let glyphBarHeight = BackPlateInscription.barHeight  // chosen: as the inscription's
 
     /// The lines of a glyph mark in its Saros cell, top to bottom: Σ if lunar, Η if solar, then the
     /// index letter at the bottom [F2014 p.5]. The index letter's first alphabet
@@ -143,7 +147,8 @@ extension BackDialLayout {
         let reading = MarkingEvidence.glyphReadings[glyph.cell]
         let read = [glyph.isLunar ? reading?.lunar == true : nil, glyph.isSolar ? reading?.solar == true : nil,
                     glyph.indexShapeIsUnknown ? nil : reading?.index == glyph.index].compactMap { $0 }
-        let greek = zip(cellLettering(lines, in: saros, cell: glyph.cell, height: glyphLetterHeight, spacing: glyphLineSpacing), read)
+        let greek = zip(cellLettering(lines, in: saros, cell: glyph.cell, height: glyphLetterHeight, spacing: glyphLineSpacing,
+                                      barHeight: glyphBarHeight), read)
             .map { line, isRead in line.losingAll(!isRead) }
         guard language == .english else { return greek }
         // The symbols' lines come first; an index letter after them may itself be a Σ or an Η.

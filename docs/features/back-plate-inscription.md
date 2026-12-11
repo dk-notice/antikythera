@@ -275,8 +275,6 @@ launch and draws the one the setting picks.
   37, which had planned to narrow it). The drawing also runs these lines past this model's plate
   edge. The dial isn't shrunk and the plate isn't widened for them (owner, 2026-12-11 and
   2026-12-10).
-- The index letters' bars sit lower than those of the Saros dial's glyphs they name (0.585 of a
-  letter's height against 0.82); the dial's cells have room for the usual height.
 - Letters are the Aegean font's capitals, all one height. Of the plate's own letter forms the
   hooked alpha (line 29) and the dotted Θ are drawn; the likely cursive omega of line 4 isn't, as
   the edition types it Ω ([lettering.md](lettering.md)).

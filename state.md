@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 37 done: back markings corrected, the back half finished; template updated to 896cfda; next is step 38)
+Updated: 2026-12-11 (step 37 done, the back half finished; a light session after it placed every tweak and bug and fixed five small things; next is step 38)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -66,17 +66,16 @@ Keeping it short without losing anything:
   spiral pointer on a head cap and bracket as ASCE2014 reconstructs the Metonic one, its tip
   turned down with the arrow pin; the Back Cover 9.1 mm behind the plate, following the
   brackets, so the case is 3.7 mm deeper; all three small pointers' hubs 5.4 mm (owner,
-  2026-12-11: [back-dials-3d.md](docs/features/back-dials-3d.md)). It left one bug and one
-  tweak with no step yet: the two spiral pointers drawn through each other where the slots
-  end (`docs/bugs.md`), and the small pointers' tails nearly hidden (`docs/tweaks.md`). Step 36
+  2026-12-11: [back-dials-3d.md](docs/features/back-dials-3d.md)). It left one bug, for step 43:
+  the two spiral pointers drawn through each other where the slots end (`docs/bugs.md`). Step 36
   done: Spoke D's block tapered and pierced, every pillar's end pierced with its retaining pin,
   Fragment D's arbor at the size the 2021 figure draws (5.2 mm round, 3.6 mm square; it was
   1.2 mm) with its cross pin, domed tip and three rivets, a hole in the Strap over its end, "ME"
   on the D-plate's hidden face, and Spoke C's bearing ring where it shows (owner, 2026-12-11:
   [front-gearing.md](docs/features/front-gearing.md),
-  [main-drive-wheel.md](docs/features/main-drive-wheel.md)). It left two tweaks with no step
-  yet: one-train view leaves out the new pins and rivets, and no docs picture was re-made
-  (`docs/tweaks.md`). Step 37 done: Saros cells 214 and 219 keep their Σ and Η with no index
+  [main-drive-wheel.md](docs/features/main-drive-wheel.md)). It left two tweaks
+  (`docs/tweaks.md`): no docs picture was re-made (step 38), and one-train view leaves out
+  the new pins and rivets (the light session before step 46). Step 37 done: Saros cells 214 and 219 keep their Σ and Η with no index
   line (F2014's "3" and "4" not engraved), and the Saros dial has its four fiducial marks, the
   one at 3 o'clock surviving and three presumed (owner, 2026-12-11:
   [back-dials-3d.md](docs/features/back-dials-3d.md),
@@ -84,8 +83,7 @@ Keeping it short without losing anything:
   Iversen's drawing has it as wide as the others, and its whole dial about 2 mm smaller than the
   model's, so the Back Plate Inscription's lines 20 and 22 stay squeezed (owner, 2026-12-11:
   [research.md](docs/research.md#dimensions-and-rendering-references), "The Saros dial on
-  Iversen's drawing"). It left one bug with no step yet: a glyph's bar touches the line above
-  it (`docs/bugs.md`). The back half's check passed: the full `scripts/test.sh` and a look at
+  Iversen's drawing"). The back half's check passed: the full `scripts/test.sh` and a look at
   every reference picture. Next: step 38 (the gearing between b1 and the Strap), the first of
   the front half; then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
@@ -95,9 +93,9 @@ Keeping it short without losing anything:
   the front from the back forwards; then the case, the tags and an audit) and renumbered in
   whole numbers, every later step moving up (owner, 2026-12-10), and again when steps 33 and 38
   were added (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
-  it, or with the light session planned before step 50, except the GPU-error flake, which is
-  watched, and step 35's two, step 36's two and step 37's bug, not yet placed (`docs/bugs.md`,
-  `docs/tweaks.md`).
+  it, or with the light session planned before step 46 or the one before step 50, except the
+  GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended, owner
+  OK'd, 2026-12-11).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
   gave steps 28, 29, 34, 35, 37 and 44; its b1 and Fragment D details are steps 32 and 36.
 - A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
