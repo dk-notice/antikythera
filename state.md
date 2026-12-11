@@ -211,6 +211,12 @@ Changes to how we work that aren't specific to this project, to copy back into
   to wrap up while the order no longer held; owner, 2026-12-10.)
 - `scripts/check-tests.py` isn't marked executable, here and probably in the template
   (`docs/tweaks.md`).
+- `/next-step`, steps 3 and 5: a step that re-makes docs pictures first searches
+  `docs/tweaks.md` and `docs/bugs.md` for parked entries naming them, and updates or closes
+  those entries in the same commit; and the second "Is there a better way?" of the plan comes
+  with the request to approve the result, not after the merge. (Step 31 re-made two pictures
+  with parked entries unnoticed, and had left the plan check for the end, until the owner
+  asked; Claude's own reading of it, 2026-12-11.)
 
 ## Where things are
 
