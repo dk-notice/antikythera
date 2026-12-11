@@ -21,7 +21,7 @@ import Renderer
     /// date: one scene each, so a part and its holder must be drawn at the same moment. With the
     /// inscriptions' restored letters, which the evidence view's tint adds (step 27e).
     static func drawn() throws -> [(options: ReconstructionOptions, names: Set<String>)] {
-        let scene = try MechanismScene(renderer: try FrameRenderer())
+        let scene = try SharedScene.get().scene
         let later = CalendarDate(year: -100, month: 3, day: 1)!.moment
         return optionSets.flatMap { options in
             [Epoch.moment, later].map { (options, Set(scene.parts(at: $0, plates: Set(Plate.allCases), options: options, restored: true).map(\.name))) }
@@ -119,7 +119,7 @@ import Renderer
     /// Hiding the hypothetical parts takes away some fixings (k2's bracket, e4's posts): every part
     /// left whose holder is gone is one the audit marks as held by a hypothetical part.
     @Test func hidingHypotheticalPartsLeavesOnlyMarkedPartsUnheld() throws {
-        let scene = try MechanismScene(renderer: try FrameRenderer())
+        let scene = try SharedScene.get().scene
         let shown = EvidenceView(hidesHypothetical: true)
         var unheld: Set<String> = []
         for options in Self.optionSets {
@@ -157,7 +157,7 @@ import Renderer
     /// `--connections` prints a line for each part drawn with the options given, its driver and
     /// holder, the gaps with their steps, and marks what hiding hypothetical parts leaves unheld.
     @Test func printsEveryDrawnPartAndItsGaps() throws {
-        let scene = try MechanismScene(renderer: try FrameRenderer())
+        let scene = try SharedScene.get().scene
         let parsed = try LaunchOptions.parse(["--connections", "--dragon-hand", "off"]).get()
         #expect(parsed.action == .connections)
         let options = parsed.reconstruction(at: Epoch.moment)

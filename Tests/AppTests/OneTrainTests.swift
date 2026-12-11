@@ -19,7 +19,7 @@ import Renderer
     /// picked draws exactly them and the shafts and tubes they turn on, at the epoch and at a later
     /// date.
     @Test func eachTrainDrawsExactlyItsParts() throws {
-        let scene = try MechanismScene(renderer: try FrameRenderer())
+        let scene = try SharedScene.get().scene
         let later = CalendarDate(year: -100, month: 3, day: 1)!.moment
         for options in Self.optionSets {
             for moment in [Epoch.moment, later] {
@@ -55,8 +55,8 @@ import Renderer
     /// The nodes' train is refused without the Dragon Hand, and taking the hand away while its
     /// train is shown shows everything; `defaults` does too.
     @Test func trainCommand() throws {
-        let renderer = try FrameRenderer()
-        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer), moment: Epoch.moment, view: .front)
+        let (renderer, scene) = try SharedScene.get()
+        let viewer = Viewer(renderer: renderer, scene: scene, moment: Epoch.moment, view: .front)
         func frame() throws -> [UInt8] { try renderer.renderOffscreen(viewer.currentScene(), width: 160, height: 100).bgraBytes }
         func run(_ line: String) throws -> String { try viewer.perform(ControlCommand.parse(line).get()) }
 
@@ -81,10 +81,10 @@ import Renderer
 
     /// `--render --train` draws one train; `--train all` draws everything.
     @Test func renderDrawsTheTrainAskedFor() throws {
-        let renderer = try FrameRenderer()
+        let (renderer, scene) = try SharedScene.get()
         func frame(_ arguments: String) throws -> [UInt8] {
             let options = try LaunchOptions.parse(("--render a.png --date -204-05-12 --view back " + arguments).split(separator: " ").map(String.init)).get()
-            return try AntikytheraMain.frame(options, width: 160, height: 120, renderer: renderer).bgraBytes
+            return try AntikytheraMain.frame(options, width: 160, height: 120, renderer: renderer, scene: scene).bgraBytes
         }
         let everything = try frame("")
         #expect(try frame("--train saros") != everything)

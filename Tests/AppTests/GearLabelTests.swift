@@ -19,8 +19,7 @@ import simd
     /// Every gear drawn carries its whole mark, on both faces (a crown gear on its back), but the
     /// few too small; a part that isn't a gear carries none.
     @Test func everyGearIsLabelledOnEachFace() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         let faces = scene.labels.allFaces
         #expect(Set(faces.map(\.spec.label)) == Set(GearLabel.gears.map(\.label)), "every gear, and only gears, has a face to label")
         for face in faces {
@@ -45,8 +44,7 @@ import simd
 
     /// The full text where the rim allows: on the large gears, the whole mark at the largest size.
     @Test func largeGearsCarryTheWholeMark() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         for name in ["b1", "e3", "d2", "m1", "Mars output gear 80"] {
             let face = try #require(scene.labels.allFaces.first { $0.spec.label == name })
             for (_, label) in GearLabels.labels(for: face) {
@@ -60,8 +58,7 @@ import simd
     /// gear's metal, and every point of its top, standing just proud of the face, is inside no
     /// other drawn part. With each set of options that changes which parts are drawn.
     @Test func everyLabelIsOnItsGearAndClearOfOthers() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         var problems: [String] = []
         // The defaults at two moments; each other set of options once, as it changes only which
         // parts are drawn.
@@ -113,8 +110,7 @@ import simd
     /// cut with it; left out with it by one train or by hiding the hypothetical parts; in a darker
     /// shade of the gear's color, tinted or not.
     @Test func labelsGoWithTheirGears() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         let camera = OrbitCamera(.back).camera
         func labelled(_ items: [DrawItem], _ parts: [ScenePart]) -> [(gear: DrawItem, label: DrawItem)] {
             let labels = Set(parts.compactMap(\.label))

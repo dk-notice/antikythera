@@ -32,10 +32,10 @@ import Renderer
 
     /// Each group's command, run from the defaults, changes its own option and no other.
     @Test func eachSettingsCommandChangesOnlyItsOwnOption() throws {
-        let renderer = try FrameRenderer()
+        let (renderer, scene) = try SharedScene.get()
         #expect(Set(Self.commands.keys) == Set(Setting.allCases))
         for (setting, command) in Self.commands {
-            let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+            let viewer = Viewer(renderer: renderer, scene: scene,
                                 moment: Epoch.moment, view: .front)
             let before = Self.fields(viewer.options)
             _ = try viewer.perform(command)
@@ -49,14 +49,14 @@ import Renderer
     /// model (owner, 2026-12-08): each is unseen at the defaults and named on the closed section once
     /// moved off them; the 2021 model's own groups are never named there.
     @Test func alternativesAreTheNon2021Choices() throws {
-        let renderer = try FrameRenderer()
+        let (renderer, scene) = try SharedScene.get()
         #expect(Set(Setting.allCases.filter(\.isAlternative)) == [.calendarRing, .moonPhase, .planetCalibration, .time])
         // The 2021 model's groups come first in the panel.
         let order = Setting.allCases.map(\.isAlternative)
         #expect(order == order.sorted { !$0 && $1 })
         for (setting, command) in Self.commands {
             #expect(setting.alternativeInUse(.standard) == nil)
-            let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+            let viewer = Viewer(renderer: renderer, scene: scene,
                                 moment: Epoch.moment, view: .front)
             _ = try viewer.perform(command)
             #expect((setting.alternativeInUse(viewer.options) != nil) == setting.isAlternative, "\(setting)")

@@ -16,8 +16,7 @@ import Renderer
     static let shortened: Set<String> = ["true Sun pin arm front", "true Sun pin arm back"]  // a short crank round the pin
 
     @Test func everyListedFaceIsLabelled() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         _ = scene.labelled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases)))
         let fitted = scene.partLabels.fitted
         for entry in PartLabel.parts {
@@ -42,8 +41,7 @@ import Renderer
     /// The large plates take large letters, 2 or 3 mm, so their names read without zooming close
     /// (the Circular Plate's back has room for 2 mm round its rim).
     @Test func largePlatesCarryLargeLetters() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         _ = scene.labelled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases)))
         for name in ["Back Plate", "Dial Plate", "Circular Plate"] {
             let labels = scene.partLabels.fitted.filter { $0.name == name }
@@ -56,8 +54,7 @@ import Renderer
     /// case's box and rails, each one mesh round the whole plate, once left the round fit no room
     /// and it fell back to a straight label (found in step 24's review).
     @Test func circularPlateIsLabelledRoundItsRim() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         _ = scene.labelled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases)))
         let labels = scene.partLabels.fitted.filter { $0.name == "Circular Plate" }
         #expect(!labels.isEmpty && labels.allSatisfy(\.round), "\(labels.map { ($0.seenFromBack, $0.round) })")

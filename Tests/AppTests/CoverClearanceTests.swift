@@ -34,8 +34,7 @@ import simd
     }
 
     @Test func everythingStaysClearOfTheCovers() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         let catches = scene.parts(at: Epoch.moment, plates: [.backCover], options: .standard).filter { $0.name.hasPrefix("Back Cover catch") }
         #expect(catches.count == 4)
         let catchBoxes = catches.map { Self.box($0, renderer) }

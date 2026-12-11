@@ -60,7 +60,9 @@ import Renderer
         options.view = testCase.view
         options.calendarRing = testCase.ring
         options.dragonHand = testCase.dragonHand
-        let image = try AntikytheraMain.frame(options, width: Self.size.width, height: Self.size.height)
+        let (renderer, scene) = try SharedScene.get()
+        let image = try AntikytheraMain.frame(options, width: Self.size.width, height: Self.size.height,
+                                              renderer: renderer, scene: scene)
 
         try FileManager.default.createDirectory(at: Self.outputFolder, withIntermediateDirectories: true)
         let actualURL = Self.outputFolder.appendingPathComponent("\(testCase.name).png")

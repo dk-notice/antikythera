@@ -65,8 +65,8 @@ import Renderer
     /// Set a date, read it back, turn to the back, capture a frame: the round trip a check of the
     /// running window makes.
     @Test func setsTheDateReadsItBackAndCapturesAFrame() async throws {
-        let renderer = try FrameRenderer()
-        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+        let (renderer, scene) = try SharedScene.get()
+        let viewer = Viewer(renderer: renderer, scene: scene,
                             moment: Epoch.moment, view: .front)
         viewer.drawableSize = (320, 200)
         let path = "/tmp/antikythera-test-\(getpid()).sock"
@@ -99,8 +99,8 @@ import Renderer
     /// `step`, `now`, `run` and `stop`, as the control bar and its keys send them. Time is the
     /// test's own clock, moved by hand, so the moment a run reaches is exact.
     @Test func stepsRunsAndStops() async throws {
-        let renderer = try FrameRenderer()
-        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+        let (renderer, scene) = try SharedScene.get()
+        let viewer = Viewer(renderer: renderer, scene: scene,
                             moment: Epoch.moment, view: .front)
         var time = ContinuousClock.now
         viewer.clock = { time }
@@ -156,8 +156,8 @@ import Renderer
     /// `crank` turns the date by 17532/223 days a turn, exactly, either way, as the bar's knob
     /// does; `view side` looks at the crank face on.
     @Test func crankAndSideView() async throws {
-        let renderer = try FrameRenderer()
-        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+        let (renderer, scene) = try SharedScene.get()
+        let viewer = Viewer(renderer: renderer, scene: scene,
                             moment: Epoch.moment, view: .front)
         let path = "/tmp/antikythera-test-crank-\(getpid()).sock"
         let channel = try ControlChannel(path: path) { line in await viewer.respond(to: line) }
@@ -210,8 +210,8 @@ import Renderer
     /// overflow trap), and a date, step, crank or run past the latest is refused or stops there,
     /// as past the earliest (step 9b).
     @Test func computesAtBothEndsAndRefusesPastTheLatest() async throws {
-        let renderer = try FrameRenderer()
-        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+        let (renderer, scene) = try SharedScene.get()
+        let viewer = Viewer(renderer: renderer, scene: scene,
                             moment: Epoch.moment, view: .front)
         var time = ContinuousClock.now
         viewer.clock = { time }
@@ -255,8 +255,8 @@ import Renderer
     /// display stays when the front plate is hidden (nothing floats), and the Circular Plate
     /// covers b1's gearing until it is hidden too.
     @Test func platesCommandShowsAndHidesThePlates() async throws {
-        let renderer = try FrameRenderer()
-        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+        let (renderer, scene) = try SharedScene.get()
+        let viewer = Viewer(renderer: renderer, scene: scene,
                             moment: Epoch.moment, view: .back)
         let path = "/tmp/antikythera-test-plates-\(getpid()).sock"
         let channel = try ControlChannel(path: path) { line in await viewer.respond(to: line) }
@@ -305,8 +305,8 @@ import Renderer
     /// (the frame changes and the readout says so), and `reset` puts it back where automatic
     /// would have it, frame for frame.
     @Test func pointerResetAndResetCommands() async throws {
-        let renderer = try FrameRenderer()
-        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+        let (renderer, scene) = try SharedScene.get()
+        let viewer = Viewer(renderer: renderer, scene: scene,
                             moment: Epoch.moment, view: .back)
         let path = "/tmp/antikythera-test-reset-\(getpid()).sock"
         let channel = try ControlChannel(path: path) { line in await viewer.respond(to: line) }
@@ -332,8 +332,8 @@ import Renderer
     /// The leap step's switch and the ring's step, and the Moon phase setting, through the
     /// channel: each reaches the window's options and its readout.
     @Test func leapStepStepRingAndMoonPhaseCommands() async throws {
-        let renderer = try FrameRenderer()
-        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+        let (renderer, scene) = try SharedScene.get()
+        let viewer = Viewer(renderer: renderer, scene: scene,
                             moment: Epoch.moment, view: .front)
         let path = "/tmp/antikythera-test-leap-\(getpid()).sock"
         let channel = try ControlChannel(path: path) { line in await viewer.respond(to: line) }
@@ -419,8 +419,8 @@ import Renderer
     }
 
     @Test func refusesWhatItCantRunAndKeepsListening() async throws {
-        let renderer = try FrameRenderer()
-        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+        let (renderer, scene) = try SharedScene.get()
+        let viewer = Viewer(renderer: renderer, scene: scene,
                             moment: Epoch.moment, view: .front)
         let path = "/tmp/antikythera-test-\(getpid())-b.sock"
         let channel = try ControlChannel(path: path) { line in await viewer.respond(to: line) }
