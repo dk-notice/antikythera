@@ -101,3 +101,8 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   `front-gearing.png` and `main-drive-wheel.png` with the recipes on their pages in step 38, which
   changes them. Step 37's fiducial marks and blank Saros cells are likewise too small
   to change `back-quarter-year.png`, which was not re-made either.
+- **Feature pages still have "How it was checked" and "Not checked"** (**Planned: the light
+  session before step 46**; 2026-12-11, template update `83828bd`; recommended, owner OK'd,
+  2026-12-11): the template dropped both sections, and 36 pages in `docs/features/` still have
+  them, no longer kept up. To do, per page: move the test files into "Files", move anything
+  still true from "Not checked" into "Known limits", then delete both sections.
