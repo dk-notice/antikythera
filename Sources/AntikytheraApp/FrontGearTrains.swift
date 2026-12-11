@@ -40,10 +40,11 @@ struct FrontGearTrains {
     /// (along the Strap), the bar (along Spoke D) and its block.
     private let pillars: [(position: PlanePoint, parts: [Part])]
     private let strap: Part, dPlate: Part, bar: Part, barHub: Part, block: Part
-    /// The fixings on b1's spokes (step 16b): the central disk and its rivets, Spoke C's raised
+    /// The fixings on b1's spokes (step 16b): the central disk and its rivets, Spoke C's bearing
+    /// ring where it stands out past the spoke (step 36), Spoke C's raised
     /// flat with Venus's bracket (post and arm, along Spoke C), and Mercury's pipe, which turns
     /// with its 72.
-    private let centralDisk: Part, spokeRivet: Part, spokeCFlat: Part, bracketPost: Part, bracketArm: Part
+    private let centralDisk: Part, spokeRivet: Part, spokeCFlat: Part, spokeCRing: Part, bracketPost: Part, bracketArm: Part
     private let mercuryPipe: Part
     /// On the central axis, still or turning: drawn unturned.
     private let tubes: [(tube: FrontGearLayout.Tube, part: Part)]
@@ -198,6 +199,12 @@ struct FrontGearTrains {
         spokeCFlat = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -flat.width / 2, maxX: flat.width / 2, minY: -flat.length / 2,
                                                                     maxY: flat.length / 2, thickness: flat.height)),
                           z: b1Front + flat.height / 2, material: .bronze, name: "raised flat area")
+        // The ring Spoke C's hole sits in is wider than the spoke: its two sides show, from the
+        // back of b1 to 0.6 mm below its front [FJ2012 §2.6] (step 36).
+        let ring = GearSpec.spokeCRing, ringDepth = GearSpec.b1.thickness - ring.belowFront
+        spokeCRing = Part(mesh: try renderer.upload(GearShape.ringEars(radius: ring.diameter / 2, spokeWidth: GearSpec.b1.spokeWidth!,
+                                                                       thickness: ringDepth)),
+                          z: -b1Front + ringDepth / 2, material: .bronze, name: "Spoke C bearing ring")
         let bracket = FrontGearLayout.venusBracket
         let side = bracket.postSide / 2, postLength = bracket.postSpan.upperBound - bracket.postSpan.lowerBound
         bracketPost = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -side, maxX: side, minY: -side, maxY: side, thickness: postLength)),
@@ -278,6 +285,7 @@ struct FrontGearTrains {
         let spokeC = FrontGearLayout.spokeDirection(2)
         let bracket = FrontGearLayout.venusBracket
         items.append(onB1(bracket.post, spokeCFlat, turned: spokeC))
+        items.append(onB1(FrontGearLayout.center(of: "Venus 44"), spokeCRing, turned: spokeC))
         items.append(onB1(bracket.post, bracketPost, turned: spokeC))
         items.append(onB1(origin, bracketArm, turned: spokeC))
         let pipeAxis = FrontGearAngles.center(of: "Mercury 72", at: moment)

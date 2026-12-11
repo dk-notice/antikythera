@@ -107,6 +107,19 @@ public enum GearShape {
         }
     }
 
+    /// What shows of a round ring set into a spoke and wider than it (b1's on Spoke C, step 36):
+    /// the two slivers of the ring beyond the spoke's sides, the ring's center at the origin and
+    /// the spoke along y, centered on z = 0. Each is a closed solid lying against the spoke's side.
+    public static func ringEars(radius: Double, spokeWidth: Double, thickness: Double) -> Mesh {
+        let half = spokeWidth / 2, reach = acos(half / radius)
+        // The right-hand ear, counterclockwise: the arc from below the +x axis to above it; the
+        // spoke's side closes it.
+        let right = arc(radius: radius, from: -reach, to: reach)
+        var mesh = Extrusion.mesh(of: Outline(outer: right), thickness: thickness)
+        mesh.append(Extrusion.mesh(of: Outline(outer: right.map { SIMD2(-$0.x, -$0.y) }), thickness: thickness))
+        return mesh
+    }
+
     /// Spoke k's direction as an angle counterclockwise from +x (the outline's own measure):
     /// `GearSpec.firstSpoke` and the spokes after it go clockwise from 12 o'clock, the opposite
     /// way round from +y.

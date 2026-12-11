@@ -10,6 +10,12 @@ public struct GearSpec: Sendable, Equatable {
         public let diameter: Double
     }
 
+    /// The ring Spoke C's hole in b1 sits in, "a bearing set into the spoke": 18.1 mm across, not
+    /// visible from the front, going "right through the rest of the spoke from 0.6 mm below the
+    /// surface to the back" [FJ2012 §2.6]. Wider than the 15.0 mm spoke, so it stands out past
+    /// both its sides (step 36). Spoke B's bearing, 9.7 mm outside, lies within its spoke.
+    public static let spokeCRing = (diameter: 18.1, belowFront: 0.6)  // [FJ2012 §2.6]
+
     /// A flat patch on a spoke: `width` across the spoke, `length` along it, centered `radius`
     /// from the axis, standing `height` proud of the gear's front face, or sunk into it where
     /// negative.

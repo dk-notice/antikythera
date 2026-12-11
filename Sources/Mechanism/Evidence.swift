@@ -150,8 +150,8 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case fragmentDPin
         /// The pierced block on Spoke D [F2021-SI Fig. S12d].
         case spokeDBlock
-        /// b1's central disk and the rivet joining each spoke to it, and Spoke C's raised flat,
-        /// in Fragment A [F2021-SI Fig. S12, §6.2.2].
+        /// b1's central disk and the rivet joining each spoke to it, Spoke C's raised flat and
+        /// the ring its hole sits in, in Fragment A [F2021-SI Fig. S12, §6.2.2; FJ2012 §2.6].
         case spokeFixing
         /// The crank's axle: "the keyway for the input remains" [FJ2012 §1.4.1].
         case crankAxle

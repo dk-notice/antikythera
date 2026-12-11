@@ -260,6 +260,7 @@ public enum Connections {
         part("central disk", .spokeFixing, .turnsWith("b1"), "b1")
         part("spoke rivet", .spokeFixing, .turnsWith("central disk"), "central disk")
         part("raised flat area", .spokeFixing, .turnsWith("b1"), "b1")
+        part("Spoke C bearing ring", .spokeFixing, .turnsWith("b1"), "b1")
         part("Venus bracket", .frontGearing, .turnsWith("raised flat area"), "raised flat area")
         part("mean Sun bar", .frontGearing, .turnsWith("pierced block"), "pierced block")
         part("central arbor", .moonPointer, .turnsWith("b3"), tube(.fixed))
