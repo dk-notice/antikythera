@@ -19,7 +19,7 @@ import simd
     /// Every gear drawn carries its whole mark, on both faces (a crown gear on its back), but the
     /// few too small; a part that isn't a gear carries none.
     @Test func everyGearIsLabelledOnEachFace() throws {
-        let (renderer, scene) = try SharedScene.get()
+        let scene = try SharedScene.get().scene
         let faces = scene.labels.allFaces
         #expect(Set(faces.map(\.spec.label)) == Set(GearLabel.gears.map(\.label)), "every gear, and only gears, has a face to label")
         for face in faces {
@@ -44,7 +44,7 @@ import simd
 
     /// The full text where the rim allows: on the large gears, the whole mark at the largest size.
     @Test func largeGearsCarryTheWholeMark() throws {
-        let (renderer, scene) = try SharedScene.get()
+        let scene = try SharedScene.get().scene
         for name in ["b1", "e3", "d2", "m1", "Mars output gear 80"] {
             let face = try #require(scene.labels.allFaces.first { $0.spec.label == name })
             for (_, label) in GearLabels.labels(for: face) {
@@ -75,26 +75,36 @@ import simd
                 // from the gear's middle; the rest is sunk into the gear.
                 let top = mesh.positions.map { abs($0.z) }.max()!
                 var off = 0, buried: Set<String> = []
-                // Points every 0.25 mm along each edge, so a long stroke crossing a hole's
-                // corner between its ends is seen.
-                var points: [SIMD3<Float>] = []
+                // Points every 0.25 mm along each edge, ends included, so a long stroke crossing
+                // a hole's corner between its ends is seen. Neighboring triangles share edges:
+                // each edge is sampled once.
+                var points: [(position: SIMD3<Float>, world: SIMD3<Float>)] = []
+                var edges: Set<UInt64> = []
                 for t in stride(from: 0, to: mesh.indices.count, by: 3) {
-                    let corners = (0..<3).map { mesh.positions[Int(mesh.indices[t + $0])] }
-                    for (a, b) in [(corners[0], corners[1]), (corners[1], corners[2]), (corners[2], corners[0])] {
+                    let corners = (0..<3).map { mesh.indices[t + $0] }
+                    for (i, j) in [(corners[0], corners[1]), (corners[1], corners[2]), (corners[2], corners[0])]
+                    where edges.insert(UInt64(min(i, j)) << 32 | UInt64(max(i, j))).inserted {
+                        let a = mesh.positions[Int(i)], b = mesh.positions[Int(j)]
                         let steps = max(1, Int((simd_length(b - a) / 0.25).rounded(.up)))
-                        points += (0..<steps).map { a + (b - a) * Float($0) / Float(steps) }
+                        for k in 0...steps {
+                            let position = a + (b - a) * Float(k) / Float(steps)
+                            let world = label.transform * SIMD4(position, 1)
+                            points.append((position, SIMD3(world.x, world.y, world.z)))
+                        }
                     }
                 }
-                for position in points {
-                    let world = label.transform * SIMD4(position, 1)
-                    let p = SIMD3(world.x, world.y, world.z)
+                // Only parts whose box meets the label's can hold one of its points.
+                let low = points.reduce(SIMD3(repeating: .infinity)) { simd_min($0, $1.world) }
+                let high = points.reduce(SIMD3(repeating: -.infinity)) { simd_max($0, $1.world) }
+                let near = solids.indices.filter { $0 != index && all(solids[$0].low .<= high) && all(solids[$0].high .>= low) }
+                for (position, p) in points {
                     // Below the gear's face (the top less what stands proud) it must be in the
                     // gear; at the top, in nothing else; the side walls between, neither.
                     let depth = abs(position.z)
                     if depth < top - 0.011 {
                         if !solids[index].contains(p) { off += 1 }
                     } else if depth > top - 1e-4 {
-                        for (other, solid) in solids.enumerated() where other != index && solid.contains(p) {
+                        for other in near where solids[other].contains(p) {
                             buried.insert(parts[other].name)
                         }
                     }
@@ -110,7 +120,7 @@ import simd
     /// cut with it; left out with it by one train or by hiding the hypothetical parts; in a darker
     /// shade of the gear's color, tinted or not.
     @Test func labelsGoWithTheirGears() throws {
-        let (renderer, scene) = try SharedScene.get()
+        let scene = try SharedScene.get().scene
         let camera = OrbitCamera(.back).camera
         func labelled(_ items: [DrawItem], _ parts: [ScenePart]) -> [(gear: DrawItem, label: DrawItem)] {
             let labels = Set(parts.compactMap(\.label))
@@ -144,6 +154,17 @@ import simd
     struct Solid {
         let triangles: [(SIMD3<Float>, SIMD3<Float>, SIMD3<Float>)]
         let low: SIMD3<Float>, high: SIMD3<Float>
+        /// The ray's fixed direction, in an odd direction so it never runs along an edge.
+        static let direction = simd_normalize(SIMD3<Float>(0.8017, 0.4423, 0.4019))
+        /// Two directions across the ray: seen along the ray, a point is (dot u, dot v).
+        static let across: (u: SIMD3<Float>, v: SIMD3<Float>) = {
+            let u = simd_normalize(simd_cross(direction, [0, 0, 1]))
+            return (u, simd_cross(direction, u))
+        }()
+        /// The triangles sorted into a grid by their outline seen along the ray: a triangle whose
+        /// outline misses a point can't be crossed by that point's ray, so only its cell's
+        /// triangles are tested. A speed-up only: the same crossings are counted.
+        let grid: [[Int]], gridLow: SIMD2<Float>, cell: SIMD2<Float>, cells: Int
 
         init(_ mesh: Mesh, _ transform: simd_float4x4) {
             let points = mesh.positions.map { p -> SIMD3<Float> in
@@ -155,15 +176,44 @@ import simd
             }
             low = points.reduce(SIMD3(repeating: .infinity)) { simd_min($0, $1) }
             high = points.reduce(SIMD3(repeating: -.infinity)) { simd_max($0, $1) }
+
+            let flat = points.map(Self.seenAlongTheRay)
+            let flatLow = flat.reduce(SIMD2(repeating: .infinity)) { simd_min($0, $1) }
+            let flatHigh = flat.reduce(SIMD2(repeating: -.infinity)) { simd_max($0, $1) }
+            cells = max(1, min(64, Int(Double(triangles.count).squareRoot())))
+            gridLow = flatLow
+            cell = simd_max((flatHigh - flatLow) / Float(cells), SIMD2(repeating: 1e-6))
+            var grid = [[Int]](repeating: [], count: cells * cells)
+            for (index, (a, b, c)) in triangles.enumerated() {
+                // Padded by 0.1 µm, so rounding at a triangle's edge never drops a crossing.
+                let corners = [a, b, c].map(Self.seenAlongTheRay)
+                let pad = SIMD2<Float>(repeating: 1e-4)
+                let first = Self.index(of: corners.reduce(SIMD2(repeating: .infinity)) { simd_min($0, $1) } - pad, gridLow, cell, cells)
+                let last = Self.index(of: corners.reduce(SIMD2(repeating: -.infinity)) { simd_max($0, $1) } + pad, gridLow, cell, cells)
+                for x in first.x...last.x { for y in first.y...last.y { grid[y * cells + x].append(index) } }
+            }
+            self.grid = grid
         }
 
-        /// Inside, by counting the crossings of a ray in an odd direction, so it never runs along an
-        /// edge (Möller–Trumbore for each triangle).
+        static func seenAlongTheRay(_ p: SIMD3<Float>) -> SIMD2<Float> { SIMD2(simd_dot(p, across.u), simd_dot(p, across.v)) }
+
+        static func index(of p: SIMD2<Float>, _ low: SIMD2<Float>, _ cell: SIMD2<Float>, _ cells: Int) -> (x: Int, y: Int) {
+            let i = (p - low) / cell
+            return (min(cells - 1, max(0, Int(i.x.rounded(.down)))), min(cells - 1, max(0, Int(i.y.rounded(.down)))))
+        }
+
+        /// Inside, by counting the crossings of a ray (Möller–Trumbore for each triangle the ray
+        /// can reach).
         func contains(_ p: SIMD3<Float>) -> Bool {
             guard all(p .>= low), all(p .<= high) else { return false }
-            let direction = simd_normalize(SIMD3<Float>(0.8017, 0.4423, 0.4019))
+            let direction = Self.direction
+            let flat = Self.seenAlongTheRay(p)
+            // The grid spans every triangle's outline, so a point off it crosses nothing; clamping
+            // it to an edge cell only tests a few triangles that miss.
+            let at = Self.index(of: flat, gridLow, cell, cells)
             var crossings = 0
-            for (a, b, c) in triangles {
+            for index in grid[at.y * cells + at.x] {
+                let (a, b, c) = triangles[index]
                 let e1 = b - a, e2 = c - a
                 let h = simd_cross(direction, e2)
                 let det = simd_dot(e1, h)
