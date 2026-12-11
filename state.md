@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 36 done: b1 and Fragment D in finer detail; next is step 37)
+Updated: 2026-12-11 (step 37 done: back markings corrected, the back half finished; next is step 38)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -74,9 +74,18 @@ Keeping it short without losing anything:
   [front-gearing.md](docs/features/front-gearing.md),
   [main-drive-wheel.md](docs/features/main-drive-wheel.md)). It left two tweaks with no step
   yet: one-train view leaves out the new pins and rivets, and no docs picture was re-made
-  (`docs/tweaks.md`). Next: step 37 (back markings corrected), which ends the back half with
-  a full test run and a look at every reference picture. Then the front half from step 38, and
-  batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
+  (`docs/tweaks.md`). Step 37 done: Saros cells 214 and 219 keep their Σ and Η with no index
+  line (F2014's "3" and "4" not engraved), and the Saros dial has its four fiducial marks, the
+  one at 3 o'clock surviving and three presumed (owner, 2026-12-11:
+  [back-dials-3d.md](docs/features/back-dials-3d.md),
+  [eclipse-glyphs.md](docs/features/eclipse-glyphs.md)). The Saros scale's last strip was kept:
+  Iversen's drawing has it as wide as the others, and its whole dial about 2 mm smaller than the
+  model's, so the Back Plate Inscription's lines 20 and 22 stay squeezed (owner, 2026-12-11:
+  [research.md](docs/research.md#dimensions-and-rendering-references), "The Saros dial on
+  Iversen's drawing"). It left one bug with no step yet: a glyph's bar touches the line above
+  it (`docs/bugs.md`). The back half's check passed: the full `scripts/test.sh` and a look at
+  every reference picture. Next: step 38 (the gearing between b1 and the Strap), the first of
+  the front half; then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has sixteen steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
@@ -85,7 +94,8 @@ Keeping it short without losing anything:
   whole numbers, every later step moving up (owner, 2026-12-10), and again when steps 33 and 38
   were added (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
   it, or with the light session planned before step 50, except the GPU-error flake, which is
-  watched, and step 35's two and step 36's two, not yet placed (`docs/bugs.md`, `docs/tweaks.md`).
+  watched, and step 35's two, step 36's two and step 37's bug, not yet placed (`docs/bugs.md`,
+  `docs/tweaks.md`).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
   gave steps 28, 29, 34, 35, 37 and 44; its b1 and Fragment D details are steps 32 and 36.
 - A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
@@ -275,6 +285,10 @@ Changes to how we work that aren't specific to this project, to copy back into
   says what the trial showed. (Step 32's proposal recommended a tube spacing that the
   collision test refused once built, so the owner had to decide twice; Claude's own reading of
   it, 2026-12-11.)
+- `/next-step`, step 2: a planned item that rests on a measurement not yet taken ("a width
+  measured on the drawing") is measured before the proposal, not during the build. (Step 37's
+  measurement showed the item's premise was wrong, so it was dropped at the proposal instead of
+  after building; Claude's own reading of it, 2026-12-11.)
 - `scripts/land.py` fails on the update that first brings it in: after switching to `main` it
   loads `scripts/guard.py` from `main`, still the old one without `check_merge`, and stops with
   a traceback (nothing merged; finished by hand). It could load the guard before the switch, or

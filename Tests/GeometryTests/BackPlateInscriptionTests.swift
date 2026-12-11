@@ -172,11 +172,27 @@ import Testing
         }
     }
 
+    /// The band a barred row keeps clear of the dials reaches the top of its bars as drawn:
+    /// `BackPlateInscription.barTop` (Mechanism) repeats the bar's proportions, which are
+    /// Geometry's (`LetteringShape.bar(over:)`), so a change to the bar there that left `barTop`
+    /// short would bring a bar within the margin of a dial with nothing else failing (step 37).
+    @Test func theDialsClearanceBandReachesTheBarsTops() throws {
+        let barred = Inscription.lettering(drawing: \.isNamed).filter(\.barred)
+        #expect(!barred.isEmpty)
+        for letter in barred {
+            let bar = try #require(LetteringShape.bar(over: letter))
+            let top = bar.map(\.y).max()! + letter.height * LetteringShape.barWidth / 2 - letter.center.y
+            #expect(top <= Inscription.barTop + 1e-9, "\(letter.text): the bar's top \(top) mm over the line's middle, the band \(Inscription.barTop)")
+        }
+    }
+
     /// The lines are evenly spaced within each block, at its spacing fitted to the drawing, and their letters the
     /// measured 2.1 mm or less where the space is narrow, but never below 0.7 of it: the measured
     /// spread is ±15% [IAM2016 §4.4 vi], and lines 20 to 25, where the Saros dial comes nearest the
-    /// plate's edge, need about 0.75, as the strip outside its last turn is taken as wide as the
-    /// others (`scaleOuterRadius`), perhaps wider than the original's. The first lines of
+    /// plate's edge, need about 0.75: this model's spiral is about 2 mm larger in radius than the
+    /// one Iversen draws (72.25 mm, chosen within IAM2016's 73 ± 2 so the two spirals' ends meet,
+    /// against 70.4 on [IJ2019 Fig. 1]), not its last strip, which the drawing has as wide as the
+    /// others (measured, step 37). The first lines of
     /// paragraphs stand out to the left of the line after them.
     @Test func linesKeepTheMeasuredSpacing() {
         let lines = Inscription.placedLines

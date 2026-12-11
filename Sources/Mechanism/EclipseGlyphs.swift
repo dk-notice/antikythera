@@ -49,6 +49,12 @@ public enum EclipseGlyphs {
             [isLunar ? "Σ" : nil, isSolar ? "Η" : nil].compactMap { $0 }.joined(separator: " ")
         }
 
+        /// Whether the index is one of F2014's stand-ins "3" and "4" for the last two symbols,
+        /// whose shapes nobody knows: "there is no direct evidence" for them, and they "would not
+        /// have been at all likely to have had this form" [F2014-SI p.5]. The dial leaves their
+        /// place blank (owner, 2026-12-10, step 37); the readout still names them.
+        public var indexShapeIsUnknown: Bool { index == "3" || index == "4" }
+
         /// "Σ Η Ζ2": the symbols and the index letter.
         public var description: String { "\(symbols) \(index)" }
     }

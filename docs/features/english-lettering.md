@@ -17,7 +17,7 @@ cut in the same places, at the same height, in the same engraved style (a numera
 | Skipped days | Greek numerals | Digits |
 | Games dial | ΙΣΘΜΙΑ, ΟΛΥΜΠΙΑ, ΝΕΜΕΑ, ΝΑΑ, ΠΥΘΙΑ, ΑΛΙΕΙΑ | ISTHMIANS, OLYMPICS, NEMEANS, NAA, PYTHIANS, HALIEIA |
 | Exeligmos dial | Η, ΙϚ | 8, 16 |
-| Eclipse glyphs | Σ (Selene), Η (Helios), index letter | MOON, SUN, the index letter in Greek |
+| Eclipse glyphs | Σ (Selene), Η (Helios), index letter (none in cells 214 and 219) | MOON, SUN, the index letter in Greek |
 
 The four long inscriptions follow the setting too, each in its edition's translation, line by
 line: the Back Plate Inscription in IJ2019's

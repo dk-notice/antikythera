@@ -192,6 +192,10 @@ launch and draws the one the setting picks.
   - `englishLinesStartWhereTheGreekDo`: each English line's ink starts `firstLetterInset` inside
     its Greek line's start, at its Greek line's height; the index rows' Greek letters, in order.
   - `englishLinesStayReadable`: no English line squeezed below 0.7 nor drawn below 85% of 1.6 mm.
+  - `theDialsClearanceBandReachesTheBarsTops`: the band a barred row keeps clear of the dials
+    (`BackPlateInscription.barTop`, Mechanism) reaches the top of each bar as drawn
+    (`LetteringShape.bar(over:)`, Geometry), so the two copies of the bar's proportions can't
+    drift apart unseen (step 37).
   - `barsSitOverTheirOwnLetters`: each of the four bars, restored letters drawn too, is clear of
     its own letter and at most half as far from it as from the line above (or, under a short
     line, from where its letters would be).
@@ -264,10 +268,13 @@ launch and draws the one the setting picks.
 - The lines' spacing follows Iversen's drawing (2.47 and 2.93 mm), tighter than the edition's
   stated mean of 3.0 mm, most on Fragment A.
 - Lines 20 and 22 are squeezed further than the ±15% spread measured [IAM2016 §4.4 vi] (to 76%
-  and 77%), probably
-  because the Saros scale's strip outside its last turn is taken as wide as the others
-  ([back-dials-3d.md](back-dials-3d.md)), perhaps wider than the original's; the drawing also
-  runs them past this model's plate edge. The plate isn't widened for them (owner, 2026-12-10).
+  and 77%), because this model's Saros spiral is larger than the one Iversen draws: its
+  outermost turn is 72.25 mm from g (chosen within IAM2016's 73 ± 2 mm so the two spirals' ends
+  meet), about 70.4 mm on [IJ2019 Fig. 1]. The strip outside the last turn is not the cause: the
+  drawing has it as wide as the others (its 46 lines there 6.7 mm long, median; measured in step
+  37, which had planned to narrow it). The drawing also runs these lines past this model's plate
+  edge. The dial isn't shrunk and the plate isn't widened for them (owner, 2026-12-11 and
+  2026-12-10).
 - The index letters' bars sit lower than those of the Saros dial's glyphs they name (0.585 of a
   letter's height against 0.82); the dial's cells have room for the usual height.
 - Letters are the Aegean font's capitals, all one height. Of the plate's own letter forms the

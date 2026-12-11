@@ -23,19 +23,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   but b1 solid and the same bronze, a gear on top of a larger one shows only by its edge from
   straight behind. Possible: a darker line or soft shadow at a part's edge (contact shadows,
   ambient occlusion), which batch 10, "Real light", may bring anyway.
-- **The inscription bar's proportions in one place** (**Planned: step 37**, as a test; fresh-eyes review, step 27k): the bar over
-  an index letter is drawn by `LetteringShape.bar(over:)` (Geometry: `barWidth`, `barClearance`,
-  raised over letters taller than the capitals), while `BackPlateInscription.barTop` (Mechanism)
-  repeats it as `barHeight + 0.06` to keep barred rows off the dials (the Front Cover's own 0.585
-  went with its bars in step 29). A change to the bar in Geometry would leave
-  the dials' clearance band short with nothing failing. The proportions could move to Mechanism
-  for Geometry to read; the raise needs the font's measurements, which only Geometry has, so a
-  test comparing the drawn bar's top with `barTop` is the likelier fix. None seen wrong today.
-- **The Saros scale's last strip narrower** (**Planned: step 37**; step 27g, 2026-12-10): the scale's strip outside the
-  spiral's last turn is taken as wide as the others (`BackDialLayout`), which holds Back Plate
-  Inscription lines off the dial and squeezes lines 20 and 22 to 76–77%, past the measured ±15%;
-  Iversen's drawing [IJ2019 Fig. 1] shows the dial a little smaller. A measured width would let
-  them breathe ([back-plate-inscription.md](features/back-plate-inscription.md)).
 - **Restored index letters on the zodiac** (owner, 2026-12-10: parked, probably not wanted; from
   a review of the markings): only the 13 letters surviving on Fragment C are drawn. IAM2016 (§3,
   on the dates of the star events) says the Parapegma keeps complete degree numbers for five

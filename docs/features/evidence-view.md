@@ -115,7 +115,9 @@ ones or only the lost ones, so the two halves sit exactly where the whole line d
 draws each marking as two parts, the surviving half under its old name ("Zodiac Scale", "eclipse
 glyphs") and the lost half as "…, reconstructed" (class `lostMarkings`); the sink's floor is split
 round the holes the same way ("Dial Plate holes, reconstructed"). Both halves are always drawn in
-the same material, so the plain look is exactly as before.
+the same material, so the plain look is exactly as before. The Saros dial's fiducial marks are
+split likewise: the one read at 3 o'clock is part of "back dial scales", the three presumed ones
+are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 
 ## Files
 
@@ -158,7 +160,8 @@ the same material, so the plain look is exactly as before.
   line, the surviving and lost halves' outlines together are exactly the whole line's, and a bar
   goes with its letter. `EvidenceViewTests/lostMarkingsShowBlueWithTheTint`: each marking's two
   halves drawn, the lost one reconstructed, the same material in the plain look and dark blue with
-  the tint; the floor round the lost holes blue steel. `ReferenceImageTests` passed unchanged.
+  the tint; the Saros dial's three presumed fiducial marks likewise; the floor round the lost
+  holes blue steel. `ReferenceImageTests` passed unchanged.
 - Front and back frames at the epoch were rendered with the tint and looked at close up: cell 1's
   Φ and ΚΑΙΟΣ dark with ΟΙΝΙ blue, the Saros glyphs mostly blue, the Exeligmos numbers dark,
   Libra's name and strokes dark and ΘΩΘ blue (one-off, step 27f).
