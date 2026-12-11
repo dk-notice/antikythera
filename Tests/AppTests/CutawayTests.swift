@@ -129,7 +129,7 @@ import simd
     /// the command line is uncut, and one from the window cut as the window is. A ramp for a
     /// picture, an angle or amount out of range, a cut word without `--cutaway`, and the flags
     /// with anything but `--render` and `--video` are refused.
-    @Test func renderAndVideoTakeTheCut() throws {
+    @Test func renderAndVideoTakeTheCut() async throws {
         func parse(_ text: String) -> Result<LaunchOptions, CommandError> { LaunchOptions.parse(text.split(separator: " ").map(String.init)) }
         let render = try parse("--render a.png --cutaway quarter --cut-angle 30 --cut-open 0.5").get()
         #expect(render.cutaway == Cutaway(kind: .quarter, angle: 30, open: 0.5))
@@ -153,6 +153,7 @@ import simd
         _ = try viewer.perform(ControlCommand.parse("cutaway quarter 120").get())
         _ = try viewer.perform(ControlCommand.parse("video \(NSTemporaryDirectory())cut.mp4 from -204-05-12 to -204-05-13 seconds 1 fps 10 size 64x64").get())
         _ = try viewer.perform(.videoCancel)
+        await viewer.video?.task?.value  // the cancelled movie stops here, not in a later test
         #expect(viewer.video?.movie.cutaway(ofFrame: 0) == Cutaway(kind: .quarter, angle: 120, open: 1))
 
         for refused in ["--render a.png --cutaway half --cut-open 0:1", "--render a.png --cutaway third", "--render a.png --cutaway half --cut-angle 361",

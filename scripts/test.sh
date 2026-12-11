@@ -43,16 +43,25 @@ budget=60   # seconds of test time for a full run (owner, 2026-12-10)
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p build
 lock=build/test.lock
+# The pid is written before the lock is taken and moved in with it, so a live run's lock always
+# names its process; a lock whose process is gone was left by a run that was killed.
+echo $$ > "build/test.lock.$$"
 if ! mkdir "$lock" 2>/dev/null; then
     other=$(cat "$lock/pid" 2>/dev/null)
-    if [ -n "$other" ] && kill -0 "$other" 2>/dev/null; then
-        echo "Another scripts/test.sh is running in this checkout (process $other). Wait for it to finish." >&2
+    if [ -z "$other" ] || kill -0 "$other" 2>/dev/null; then
+        echo "Another scripts/test.sh is running in this checkout (process ${other:-starting}). Wait for it to finish;" >&2
+        echo "if none is, remove the folder $lock." >&2
+        rm -f "build/test.lock.$$"
         exit 1
     fi
-    rm -rf "$lock"                       # left by a run that was killed
-    mkdir "$lock" || exit 1
+    rm -rf "$lock"
+    if ! mkdir "$lock" 2>/dev/null; then
+        echo "Another scripts/test.sh took the lock first. Wait for it to finish." >&2
+        rm -f "build/test.lock.$$"
+        exit 1
+    fi
 fi
-echo $$ > "$lock/pid"
+mv "build/test.lock.$$" "$lock/pid"
 trap 'rm -rf "$lock"' EXIT
 log=build/test.log
 [ $# -eq 0 ] && rm -f build/tests-passed                          # pass marker
@@ -130,11 +139,14 @@ else
 fi
 # SwiftPM runs the targets one after another, so the tests' time is the sum of the runs. A
 # suite's own line is no guide in a full run: the App suites wait their turn on the main actor.
-if [ -z "$filter" ]; then
+# Not for --debug: unoptimized, it is several times slower than the budget assumes.
+if [ -z "$filter" ] && [ -z "$debug" ]; then
     total=0
     list=
     # One line per run: its seconds and the first suite it finished, which names its target folder.
-    times=$(awk '/ Suite [A-Za-z0-9]+ (passed|failed)/ && suite == "" { suite = $3 }
+    # The name is cleared as each run starts, so a crashed run's suites don't name the next.
+    times=$(awk '/Test run started/ { suite = "" }
+                 / Suite [A-Za-z0-9]+ (passed|failed)/ && suite == "" { suite = $3 }
                  /Test run with/ { match($0, /after [0-9.]+ seconds/); print substr($0, RSTART + 6, RLENGTH - 14), suite; suite = "" }' "$log")
     while read -r seconds suite; do
         [ -n "$seconds" ] || continue
@@ -146,7 +158,7 @@ $times
 EOF
     echo "Tests took $(printf '%.1f' "$total") s: $list."
     if [ "$(echo "$total > $budget" | bc)" = 1 ]; then
-        echo "Over the $budget s budget: time for /tidy-tests (docs/testing.md, \"Keeping the suite lean\")."
+        echo "Over the $budget s budget: time to tidy the suite (docs/testing.md, \"Keeping the suite lean\")."
     fi
 fi
 if [ "$count" = 0 ]; then
