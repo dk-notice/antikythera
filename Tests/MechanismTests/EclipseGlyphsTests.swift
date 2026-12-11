@@ -5,7 +5,10 @@ import Testing
 /// F2014's own table of the glyphs it generates and the glyphs that survive.
 @Suite struct EclipseGlyphsTests {
     /// The months F2014's full table marks lunar and solar, and its index letters in cell order
-    /// [F2014-SI Fig. S10]: 51 glyphs, 38 lunar and 28 solar predictions [F2014].
+    /// [F2014-SI Fig. S10]: 51 glyphs, 38 lunar and 28 solar predictions [F2014]. The lists hold
+    /// the rule's two exclusions, which a looser rule would miss: no glyph in cell 38, whose full
+    /// moon is 19 units from the node but follows cell 37's lunar glyph; none solar in cell 2,
+    /// 8 units south of the node, past the 7-unit southern limit, while cell 31, 5 units south, is.
     static let lunarCells = [2, 8, 14, 20, 26, 32, 37, 43, 49, 55, 61, 67, 73, 79, 84, 90, 96, 102, 108,
                              114, 120, 125, 131, 137, 143, 149, 155, 161, 167, 172, 178, 184, 190, 196,
                              202, 208, 214, 219]  // [F2014-SI Fig. S10]
@@ -37,15 +40,6 @@ import Testing
         for cell in survivingLunar { #expect(EclipseGlyphs.glyph(inCell: cell)?.isLunar == true, "cell \(cell)") }
         for cell in survivingSolar { #expect(EclipseGlyphs.glyph(inCell: cell)?.isSolar == true, "cell \(cell)") }
         for (cell, letter) in survivingLetters { #expect(EclipseGlyphs.glyph(inCell: cell)?.index == letter, "cell \(cell)") }
-    }
-
-    /// The rule's two exclusions, which a looser rule would miss: cell 38's full moon is 19 units
-    /// from the node but follows cell 37's lunar glyph; cell 2's new moon is 8 units south of the
-    /// node, past the 7-unit southern limit [F2014-SI Fig. S10].
-    @Test func theConsecutiveMonthAndSouthernLimitsExcludeGlyphs() {
-        #expect(EclipseGlyphs.glyph(inCell: 38) == nil)
-        #expect(EclipseGlyphs.glyph(inCell: 2)?.isSolar == false)
-        #expect(EclipseGlyphs.glyph(inCell: 31)?.isSolar == true)  // 5 units south: inside the limit
     }
 
     /// The dial's own reckoning of a glyph's full and new moons: the pointer 17 and 36 units of

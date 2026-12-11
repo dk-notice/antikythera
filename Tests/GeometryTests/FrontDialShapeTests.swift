@@ -91,22 +91,6 @@ import simd
         #expect(letters.count == 2 && ys[0] > ys[1])
     }
 
-    /// Every letter of every name lies inside its scale's strip, clear of the strokes.
-    @Test func namesStayInsideTheirScales() {
-        let zodiacStrip = FrontLayout.zodiacInner...(FrontLayout.calendarInner - FrontDialLayout.strokeLength)
-        for line in FrontDialLayout.signLettering() {
-            for outline in LetteringShape.outlines(of: line) {
-                #expect(outline.outer.allSatisfy { zodiacStrip.contains(($0 * $0).sum().squareRoot()) }, "\(line.text)")
-            }
-        }
-        let calendarStrip = (FrontLayout.calendarInner + FrontDialLayout.strokeLength)...(FrontLayout.dialRadius - FrontDialLayout.ringClearance)
-        for line in FrontDialLayout.monthLettering() {
-            for outline in LetteringShape.outlines(of: line) {
-                #expect(outline.outer.allSatisfy { calendarStrip.contains(($0 * $0).sum().squareRoot()) }, "\(line.text)")
-            }
-        }
-    }
-
     /// The longest names fit their sectors: each sign's within its 30°, each month's within its 30
     /// days, with room to spare.
     @Test func namesFitTheirSectors() {

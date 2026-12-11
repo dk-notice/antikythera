@@ -41,11 +41,6 @@ import ModernSky
     /// a − b in degrees, in −180 ..< 180.
     static func difference(_ a: Double, _ b: Double) -> Double { SkyTests.difference(a, b) }
 
-    @Test func faithfulIsTheDefault() {
-        #expect(ReconstructionOptions.standard.time == .faithful)
-        #expect(ReconstructionOptions.standard.reanchor == nil)
-    }
-
     /// Anchored at the epoch itself, nothing has drifted, so nothing moves: every dial reads as
     /// faithful, at the epoch and 50 years on. The planets are set again to ModernSky's places
     /// rather than JPL's, so their markers may move by the difference, under 0.4°

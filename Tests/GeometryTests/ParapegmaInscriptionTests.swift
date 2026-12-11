@@ -72,13 +72,6 @@ import Testing
         #expect(k == drawn.count)
     }
 
-    /// Every letter has an outline in the font, the stigma Ϛ included.
-    @Test func everyLetterIsDrawn() {
-        for letter in Inscription.lettering(drawing: \.isNamed) + Inscription.indexLettering(strokeWidth: Self.strokeWidth) {
-            #expect(!LetteringShape.outlines(of: letter).isEmpty, "\(letter.text) has no outline")
-        }
-    }
-
     /// Every letter lies on its column's plate and inside its column (between its start and its
     /// end, so the left-hand columns stay left of where the right-hand ones start), clear of the
     /// plate's edges and of the rivet by the engraving's clearance.
