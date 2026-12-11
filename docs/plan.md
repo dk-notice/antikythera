@@ -74,8 +74,8 @@ The back half:
 - **32 — Shafts and tubes at their sizes** (owner, 2026-12-10, from the review of the shafts and
   tubes; one step, so every shaft and tube reaches its final size before the parts on it):
   - **The central arbor** 2.1 mm in radius [FJ2012 §3.8; W2006 p.328: about 4.0 mm across in
-    Fragment A] (step 30), the tubes round it sized out from that, all inside the 8.8 mm the
-    2021 authors give the output tube system at b1 [F2021-SI §3.4].
+    Fragment A] (step 30), the tubes round it sized out from that, all inside the 8.8 mm radius the
+    2021 authors give the output tube system [F2021-SI §3.4].
   - **Hollow tubes:** the nested front tubes and the Mercury pipe drawn as tubes with their
     chosen 0.5 mm walls (`RingShape`), solid only for the Moon's arbor and pins.
   - **The spoke bearings and their arbors:** the Nodes' arbor in Spoke B's bearing, 6.6 mm
@@ -83,12 +83,18 @@ The back half:
     both 1.2 mm across (`FrontGearLayout.arborRadius`, chosen), with the bearing and the hole
     themselves (Spoke B's 6.6 / 9.7 mm, Spoke C's 4.3 mm in its 18.1 mm ring, not today's
     chosen 2.0 mm for both, `SpokeLayout.b1`).
-  - Claude proposed (2026-12-11), not yet agreed: before building, a short research session
-    like step 30 (no code) checks on Fragment A's CT what the back half still takes by eye from
-    a figure: the layers' depths and order, the directions of b1's brackets and spacers, and
-    b1's spokes. It is the back half of the check proposed under step 43, moved up because
-    steps 32 to 36 build on those places and depths. Nothing is known to be wrong; the nine
-    axes are held by a test since step 31.
+  - **Agreed with the proposal** (owner, 2026-12-11): all nine tubes spaced evenly between the
+    arbor's 2.1 mm and the 8.8 mm outside radius (0.74 mm a tube: a 0.5 mm wall and 0.24 mm
+    clear, near the 0.5 and 0.2 mm of FJ2012's own model [FJ2012 §3.8]); one central arbor from
+    b3 to the Moon pointer, b1 and b2 turning on the fixed tube round it [F2021-SI §6.2.6], so
+    "arbor b" leaves the parts list; and the gears on the central axis bored for the tube each
+    sits on.
+- **The back half checked on the CT** (owner, 2026-12-11: a short research session of its own,
+  no code, after step 32 and before step 33; not a numbered step, so nothing is renumbered):
+  on Fragment A's CT, what the back half still takes by eye from a figure: the layers' depths
+  and order, the directions of b1's brackets and spacers, and b1's spokes. It is the back half
+  of the check proposed under step 43, moved up because steps 33 to 36 build on those places
+  and depths. Nothing is known to be wrong; the nine axes are held by a test since step 31.
 - **33 — The back gears as found** (owner, 2026-12-10, from an outside review of fidelity to
   F2021, each point checked against the papers):
   - **Solid gears:** no spokes but b1's. Today every gear with a root radius of 12 mm or more
