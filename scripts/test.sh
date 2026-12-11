@@ -19,10 +19,11 @@
 # Full output: build/test.log. Exit code 0 only when the build succeeded, at least one test ran,
 # and every test passed.
 #
-# Pass marker: a full run (no arguments) deletes build/tests-passed first, and after every test
-# passed on a checkout with no uncommitted changes writes the commit hash there.
-# scripts/guard.py refuses a push to main without it. The lines that do it are marked
-# "pass marker".
+# Pass record: a full run (no arguments) calls scripts/record-pass.py (shared with the template)
+# before the tests and again once every test passed. On a checkout with nothing uncommitted or
+# untracked it records the commit for scripts/guard.py (no push to main without a pass) and the
+# run time for scripts/check-tests.py (a step's test cost). The two lines are marked
+# "pass record".
 #
 # Traps it guards against:
 # - Running from the wrong folder: it always runs from the repository root.
@@ -65,7 +66,7 @@ fi
 mv "build/test.lock.$$" "$lock/pid"
 trap 'rm -rf "$lock"' EXIT
 log=build/test.log
-[ $# -eq 0 ] && rm -f build/tests-passed                          # pass marker
+[ $# -eq 0 ] && python3 scripts/record-pass.py --start            # pass record
 
 if [ ! -f Package.swift ]; then
     echo "No Package.swift: run from a checkout of the repository." >&2
@@ -168,7 +169,5 @@ if [ "$count" = 0 ]; then
 fi
 if [ "$failed_runs" -gt 0 ] && [ $status -eq 0 ]; then status=1; fi
 [ $status -ne 0 ] && echo "Full log: $log"
-if [ $status -eq 0 ] && [ -z "$filter" ] && [ -z "$debug" ] && git diff --quiet HEAD; then   # pass marker
-    git rev-parse HEAD > build/tests-passed                                                 # pass marker
-fi                                                                                          # pass marker
+[ $status -eq 0 ] && [ -z "$filter" ] && [ -z "$debug" ] && python3 scripts/record-pass.py   # pass record
 exit $status
