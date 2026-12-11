@@ -64,7 +64,7 @@ options (the lunar-day pointer by default).
   - The rest by the papers' names: `Strap`, `Circular Plate`, `Sub-Plate`, `D-plate`, `pierced
     block`, `raised flat area`, `central arbor`, `Mercury output tube`, `true Sun ring`, `little
     golden sphere`, `Date ring`, `Egyptian calendar ring`, `Moon phase sphere`, `Metonic pointer
-    head cap`, `Metonic pointer bracket` [F2021; F2021-SI; ASCE2014; IAM2016]. Step 36's small parts are named for what they hold: `long pillar pin`, `short pillar pin`, `r1 arbor pin`, `Venus disk rivet`, `D-plate letters`, `Spoke C bearing ring`. Parts this project added, which no paper names,
+    head cap`, `Metonic pointer bracket` [F2021; F2021-SI; ASCE2014; IAM2016]. Step 36's small parts are named for what they hold: `long pillar pin`, `short pillar pin`, `r1 arbor pin`, `Venus disk rivet`, `D-plate letters`, `Spoke C bearing ring`; step 38's `mean Sun bar pin` likewise. Parts this project added, which no paper names,
     have plain names: `Sub-Plate bar`, `true Sun pin arm`. `k2 bridge` and `k2 bridge lug` follow
     FJ2012's words for them [FJ2012 §2.4.3].
   - Capitals as most of the papers write them: the machine's named plates and scales are proper
@@ -157,7 +157,7 @@ reference image stayed the same, and so did every evidence class (`EvidenceViewT
 
 - Holes are not part of the audit. The Main Plate and the back plate have holes for the arbors
   ([frame.md](frame.md)), and the case has the crank's hole in its right wall and the slots for the
-  Back Cover's bolts ([case.md](case.md)); the Strap and the D-plate have holes for r1's arbor, and the pillars' ends and Spoke D's block are pierced ([front-gearing.md](front-gearing.md)); none are drawn for studs, tenons, rivets or the catches' thumb buttons.
+  Back Cover's bolts ([case.md](case.md)); the Strap and the D-plate have holes for r1's arbor, the Strap for Mercury's two arbors and the D-plate for the idler 26's, and the pillars' ends and Spoke D's block are pierced ([front-gearing.md](front-gearing.md)); none are drawn for studs, tenons, rivets or the catches' thumb buttons.
 - A part drawn under a name missing from the table shows as hypothetical (pale in the evidence
   tint, hidden by `--hypothetical hidden`) until it is added; `ConnectionAuditTests` fails
   meanwhile.

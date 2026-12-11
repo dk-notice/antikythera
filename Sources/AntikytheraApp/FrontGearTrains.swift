@@ -42,6 +42,8 @@ struct FrontGearTrains {
     /// (along the Strap), the bar (along Spoke D) and its block.
     private let pillars: [(position: PlanePoint, parts: [Part])]
     private let strap: Part, dPlate: Part, bar: Part, barHub: Part, block: Part
+    /// The bar's forked end astride the block, and the pin through both (step 38).
+    private let barFork: Part, barPin: Part
     /// The letters "ME" engraved on the D-plate's face against the Strap (step 36).
     private let dPlateLetters: [LetteringLanguage: Part]
     /// The fixings on b1's spokes (step 16b): the central disk and its rivets, Spoke C's bearing
@@ -170,19 +172,28 @@ struct FrontGearTrains {
         let engraved = BackDialPointers.engravingDepth
         dPlateLetters = try Dictionary(uniqueKeysWithValues: LetteringLanguage.allCases.map { language in
             (language, Part(mesh: try renderer.upload(LetteringShape.mesh([FragmentD.letters(language)], depth: engraved)),
-                            // Sunk 0.01 mm into the face, as the dials' engraving is (chosen, step 5b).
-                            z: FrontGearLayout.middle(of: .dPlate) + FrontGearLayout.Layer.dPlate.thickness / 2 + engraved / 2 - 0.01,
+                            // Sunk into the face but for 0.01 mm, half the hair between the
+                            // plate and the Strap soldered over it (step 38; until then they
+                            // stood 0.05 mm proud, as the dials' engraving does).
+                            z: FrontGearLayout.middle(of: .dPlate) + FrontGearLayout.Layer.dPlate.thickness / 2 - engraved / 2 + 0.01,
                             material: .engraving, name: Connections.dPlateLetters))
         })
         let barLayer = FrontGearLayout.Layer.meanSunBar
         let hubRadius = FrontGearLayout.tubeRadius(.meanSun) + 1.0  // chosen (step 7c)
         bar = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -FrontGearLayout.barWidth / 2, maxX: FrontGearLayout.barWidth / 2,
-                                                             minY: hubRadius - 0.5, maxY: FrontGearLayout.barLength,
+                                                             minY: hubRadius - 0.5, maxY: FrontGearLayout.barFork.along.lowerBound,
                                                              thickness: barLayer.thickness)),
                    z: FrontGearLayout.middle(of: barLayer), material: .paleBronze, name: "mean Sun bar")
         barHub = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.tubeRadius(.meanSun), outer: hubRadius,
                                                                thickness: barLayer.thickness)),
                       z: FrontGearLayout.middle(of: barLayer), material: .paleBronze, name: "mean Sun bar")
+        // The bar's end: a cheek either side of the block and the piece joining them over its
+        // top, built at their depths (placed at z = 0). The pin, lost, is reconstructed from
+        // the block's hole: bronze, as the pillars' pins.
+        barFork = Part(mesh: try renderer.upload(MeanSunBarShape.fork()), z: 0, material: .paleBronze, name: "mean Sun bar")
+        barPin = Part(mesh: try renderer.upload(ShaftShape.crosswise(radius: FrontGearLayout.barPinDiameter / 2,
+                                                                     length: FrontGearLayout.barPinLength)),
+                      z: FrontGearLayout.barPinMiddle, material: .bronze, name: Connections.barPin)
         // Spoke D's block survives: bronze. Its length runs along the spoke, its hole across.
         let size = FrontGearLayout.blockSize, hole = FrontGearLayout.blockHole
         block = Part(mesh: try renderer.upload(PiercedLugShape.mesh(baseLength: size.length, topLength: size.topLength, depth: size.depth,
@@ -240,19 +251,19 @@ struct FrontGearTrains {
         return SIMD2(place.across, place.along)
     }
 
-    /// The Strap, with its central hole for the tubes and a hole over `point` for the end of
-    /// r1's arbor.
+    /// The Strap, with its central hole for the tubes, a hole over `point` for the end of
+    /// r1's arbor, and the two holes Mercury's idler's and pin gear's arbors turn in (step 38).
     static func strapMesh(holeOver point: PlanePoint) -> Mesh {
         let halfWidth = FrontLayout.strapWidth / 2, halfLength = FrontLayout.strapLength / 2
         return PlateShape.mesh(minX: -halfWidth, maxX: halfWidth, minY: -halfLength, maxY: halfLength, thickness: FrontLayout.strapThickness,
-                               holes: [(SIMD2(0, 0), FrontGearLayout.strapHole), (onStrap(point), FragmentD.strapHoleRadius)])
+                               holes: [(SIMD2(0, 0), FrontGearLayout.strapHole), (onStrap(point), FragmentD.strapHoleRadius)]
+                                   + FrontGearLayout.strapBearings.map { (onStrap($0), FrontGearLayout.strapBearing) })
     }
 
-    /// The D-plate, with the round hole at `point` that r1's arbor turns in.
+    /// The D-plate, round about `point` with the round hole there that r1's arbor turns in, and
+    /// its lobe about the idler 26's axis (step 38). Built in the Strap's frame, as the Strap is.
     static func dPlateMesh(bearingAt point: PlanePoint) -> Mesh {
-        let halfWidth = FrontLayout.strapWidth / 2, span = FrontGearLayout.dPlateSpan
-        return PlateShape.mesh(minX: -halfWidth, maxX: halfWidth, minY: span.lowerBound, maxY: span.upperBound,
-                               thickness: FrontGearLayout.Layer.dPlate.thickness, holes: [(onStrap(point), FrontGearLayout.dPlateBearing)])
+        FragmentDShape.plate(roundEnd: onStrap(point), lobe: onStrap(FrontGearLayout.center(of: "Venus 26")))
     }
 
     func items(at moment: Moment, options: ReconstructionOptions, lettering: LetteringLanguage = .greek) -> [ScenePart] {
@@ -302,7 +313,9 @@ struct FrontGearTrains {
         items.append(onB1(origin, dPlateLetters[lettering]!, turned: FrontLayout.strapDirection))
         let spokeD = FrontGearLayout.spokeDirection(3)
         items.append(onB1(origin, bar, turned: spokeD))
+        items.append(onB1(origin, barFork, turned: spokeD))
         items.append(onB1(origin, barHub))
+        items.append(onB1(FrontGearLayout.meanSunBlock, barPin, turned: spokeD))
         items.append(onB1(FrontGearLayout.meanSunBlock, block, turned: spokeD))
         items += tubes.map { onB1(origin, $0.part) }
         items.append(onB1(origin, centralDisk))

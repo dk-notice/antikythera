@@ -139,6 +139,11 @@ import Testing
         parts += layout.arbors.map {
             Part(name: "arbor \($0.name)", footprint: .circle($0.position, layout.radius(of: $0)), depth: $0.span)
         }
+        // Mercury's arbors come through the Strap (step 38): their ends stand among these parts.
+        parts += FrontGearLayout.arbors.filter { $0.span.upperBound > layout.strapFront }.map {
+            Part(name: "arbor \($0.name)'s end", footprint: .circle($0.position, FrontGearLayout.radius(ofArbor: $0.name)),
+                 depth: layout.strapFront...$0.span.upperBound)
+        }
         for planet in FrontGearing.superiorPlanets {
             let pin = FrontGearAngles.superiorPin(planet, at: moment).turned(-b1)
             parts.append(Part(name: "pin \(planet)", footprint: .circle(pin, FrontGearLayout.pinRadius), depth: layout.pinSpan(planet)))

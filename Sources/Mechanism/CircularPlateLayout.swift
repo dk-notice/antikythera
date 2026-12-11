@@ -296,7 +296,7 @@ public enum CircularPlateLayout {
     }
 
     /// The tubes' outsides, spread evenly from Venus's tube to the Date tube's 8.8 mm, the radius of
-    /// the whole output system [F2021-SI §3.4]: 0.98 mm apart, each 0.5 mm thick (chosen).
+    /// the whole output system [F2021-SI §3.4]: about 0.74 mm apart, as the four inside them, each 0.5 mm thick (chosen).
     public static func tubeRadius(_ tube: Tube) -> Double {
         let venus = FrontGearLayout.tubeRadius(.venus), outside = FrontGearLayout.tubeSystemRadius
         return venus + (outside - venus) * Double(tube.rawValue) / Double(Tube.date.rawValue)

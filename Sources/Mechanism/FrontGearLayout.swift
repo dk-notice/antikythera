@@ -7,8 +7,8 @@ import Foundation
 /// front, depths millimeters along +Z from b1's middle (CLAUDE.md, "Units").
 ///
 /// The axes come from b1's spokes [F2021-SI Fig. S12] and the pin distances [F2021-SI Table S9];
-/// the pin gears sit on the Strap's axis, Mercury's at its B end and Venus's at its D end
-/// [F2021-SI Fig. S21]; each idler where it meshes both neighbors, on the side towards the center,
+/// the pin gears stand over their spokes, Mercury's over Spoke B and Venus's over Spoke D
+/// [F2021-SI Fig. S21a, Fig. S22 caption]; each idler where it meshes both neighbors, on the side towards the center,
 /// as Fig. S21 draws them. No paper gives the order of the layers: it is chosen here so the
 /// outputs nest in the published order (mean Sun, nodes, Mercury, Venus, from the back
 /// [F2021-SI §6.2.3]) and nothing collides (`FrontGearLayoutTests`).
@@ -28,10 +28,14 @@ public enum FrontGearLayout {
     static let nodesArbor = center.moved(GearSpec.b1.bearings[0].radius, clockwiseFromTwelve: spokeDirection(1))
     /// Venus's 44 + 34 in Spoke C's bearing, 25.6 mm out [F2021-SI Fig. S12c, p.36].
     static let venusArbor = center.moved(GearSpec.b1.bearings[1].radius, clockwiseFromTwelve: spokeDirection(2))
-    /// The pin gears, their axes at the distance i from the center [F2021-SI Table S9], on the
-    /// Strap's axis [F2021-SI Fig. S21].
-    static let mercuryPinGear = FrontLayout.strapPoint(along: Planet.Train.of(.mercury).baseDistance, across: 0)
-    static let venusPinGear = FrontLayout.strapPoint(along: -Planet.Train.of(.venus).baseDistance, across: 0)
+    /// The pin gears, their axes at the distance i from the center [F2021-SI Table S9], each over
+    /// its spoke: Mercury's disk is "above Spoke B" and Venus's "above Spoke D" [F2021-SI Fig. S22
+    /// caption], as the plan draws them [F2021-SI Fig. S21a], the outputs "aligned with the
+    /// cardinal directions, defined by the spokes on b1" [F2021-SI §6.2.5]. So both stand 11°
+    /// clockwise of the Strap's center line, under the Strap but off its middle (step 38; from
+    /// step 7c they stood on that line).
+    static let mercuryPinGear = center.moved(Planet.Train.of(.mercury).baseDistance, clockwiseFromTwelve: spokeDirection(1))
+    static let venusPinGear = center.moved(Planet.Train.of(.venus).baseDistance, clockwiseFromTwelve: spokeDirection(3))
     /// The idlers, each where it meshes both neighbors, nearer the center [F2021-SI Fig. S21].
     static let mercuryIdler = towardsCenter("Mercury 40", mercuryArbor, distance("Mercury 89", "Mercury 40"),
                                             mercuryPinGear, distance("Mercury 40", "Mercury 20"))
@@ -43,7 +47,8 @@ public enum FrontGearLayout {
     }
 
     /// The mean Sun's bar is pinned to the pierced block on Spoke D, 31.8 mm out [F2021-SI Fig. S12d, §6.2.6].
-    public static let meanSunBlock = center.moved(31.8, clockwiseFromTwelve: spokeDirection(3))  // [F2021-SI Fig. S12d]
+    public static let meanSunBlockRadius = 31.8  // [F2021-SI Fig. S12d]
+    public static let meanSunBlock = center.moved(meanSunBlockRadius, clockwiseFromTwelve: spokeDirection(3))
     /// The block: 5.0 mm high, 5.5 mm long at its base tapering to 5.0 mm at its top, 3.4 mm deep
     /// [F2021-SI Fig. S12d]. Its length is taken along the spoke, as the lug lies in that
     /// figure's photograph (read off the picture: the text doesn't say).
@@ -90,8 +95,8 @@ public enum FrontGearLayout {
 
     /// The layers from b1 to the Strap, back to front, each with its thickness. Three gears share
     /// the first layer because 51 drives both 72 and 44; the follower of each planet lies behind
-    /// its disk, the pin reaching back into it [F2021 Fig. 5c]; Venus's gears turn in the D-plate,
-    /// which is soldered to the Strap [F2021-SI §5.4]. Mercury's follower and Venus's swing only
+    /// its disk, the pin reaching back into it [F2021 Fig. 5c]; Venus's disk lies on r1 and the
+    /// D-plate, which Venus's gears turn in, on the Strap (`joinedGap`). Mercury's follower and Venus's swing only
     /// over their own ends of b1 (`followerSwing`), so they don't meet the other planet's gears.
     public enum Layer: Int, CaseIterable, Sendable {
         case fixedGears, nodesInput, meanSunBar, nodesOutput, mercuryFollower, mercuryDisk, mercuryGears,
@@ -132,17 +137,29 @@ public enum FrontGearLayout {
     public static let strapBack = b1Front + FrontLayout.shortPillars[0].shoulderHeight
     public static let strapMiddle = strapBack + FrontLayout.strapThickness / 2
 
-    /// The gap left between layers, and between the stack and the Strap: what the 15.0 mm space
-    /// [F2021-SI §6.2.2] leaves once the layers are in, shared evenly.
+    /// Between two parts the text joins: Venus's disk and r1, "riveted together" [F2021-SI
+    /// §5.4], and the D-plate and the Strap, "soldered" [F2021-SI §5.4, §5.5.1]. Not true
+    /// contact, only a hair (chosen), as between the packed back gears (`BackLayout`, step 33):
+    /// each face keeps its own place in the exploded view and the cutaway (step 38).
+    public static let joinedGap = 0.02  // chosen (step 38), as BackLayout's hair (step 33)
+
+    /// The gap in front of a layer: a hair where it is joined to what stands in front of it,
+    /// `layerGap` elsewhere.
+    static func gap(inFrontOf layer: Layer) -> Double {
+        layer == .venusDisk || layer == .dPlate ? joinedGap : layerGap
+    }
+
+    /// The gap left between the other layers, and under the first: what the 15.0 mm space
+    /// [F2021-SI §6.2.2] leaves once the layers and the two joins are in, shared evenly.
     public static let layerGap: Double = {
         let filled = Layer.allCases.map(\.thickness).reduce(0, +)
-        return (strapBack - stackBottom - filled) / Double(Layer.allCases.count + 1)
+        return (strapBack - stackBottom - filled - 2 * joinedGap) / Double(Layer.allCases.count - 1)
     }()
 
     /// Each layer's middle plane.
     public static func middle(of layer: Layer) -> Double {
-        let below = Layer.allCases.prefix(layer.rawValue).map(\.thickness).reduce(0, +)
-        return stackBottom + layerGap * Double(layer.rawValue + 1) + below + layer.thickness / 2
+        let behind = Layer.allCases.prefix(layer.rawValue)
+        return stackBottom + layerGap + behind.map { $0.thickness + gap(inFrontOf: $0) }.reduce(0, +) + layer.thickness / 2
     }
 
     /// A gear's middle plane: its layer's between b1 and the Strap, or its layer on the Circular
@@ -153,8 +170,9 @@ public enum FrontGearLayout {
 
     /// The arbors off the center, each with the depths it spans: the planets' and the nodes' first
     /// arbors stand in b1, in Spoke B's and C's bearings and in Spoke A's flat [F2021-SI Fig. S12],
-    /// up to their top gear; Mercury's idler and pin gear turn in the Strap [F2021 Fig. 5d], Venus's
-    /// in the D-plate [F2021-SI §5.4], down to their gear or disk.
+    /// up to their top gear; Mercury's idler and pin gear turn in the Strap [F2021 Fig. 5d] and
+    /// come through it (`mercuryArborEnd`), Venus's in the D-plate [F2021-SI §5.4], down to
+    /// their gear or disk.
     public struct Arbor: Sendable, Equatable {
         public let name: String
         public let position: PlanePoint
@@ -175,6 +193,19 @@ public enum FrontGearLayout {
         default: arborRadius
         }
     }
+    /// Mercury's idler and pin gear turn "directly in the Strap" [F2021 Fig. 5d], and their
+    /// arbors "do not need to be recessed below the level of the Strap because there is no
+    /// mechanism directly in front of the Strap on the line of Spoke B" [F2021-SI §6.2.8]: each
+    /// comes through a round hole in the Strap and ends a millimeter in front of it, as
+    /// [F2021-SI Fig. S22h] shows ends on the Strap's front (how far isn't given). Until step 38
+    /// they ended at the Strap's back face.
+    public static let mercuryArborProud = 1.0  // chosen: not published (step 38)
+    public static let mercuryArborEnd = strapBack + FrontLayout.strapThickness + mercuryArborProud
+    /// The Strap's holes for them: the arbor and a little play.
+    public static let strapBearing = arborRadius + 0.05  // play chosen (step 38)
+    /// The arbors that turn in the Strap, where it has those holes.
+    public static var strapBearings: [PlanePoint] { [mercuryIdler, mercuryPinGear] }
+
     /// Mercury's pipe, joining 72 and 89 round the fixed arbor (step 16b).
     public static let pipeRadius = arborRadius + 0.5  // chosen: not published (step 16b)
 
@@ -190,8 +221,8 @@ public enum FrontGearLayout {
         Arbor(name: "Mercury", position: mercuryArbor, span: -b1Front...top(.mercuryGears)),
         Arbor(name: "Nodes", position: nodesArbor, span: -b1Front...top(.nodesOutput)),
         Arbor(name: "Venus", position: venusArbor, span: -b1Front...top(.dPlate)),
-        Arbor(name: "Mercury 40", position: mercuryIdler, span: bottom(.mercuryGears)...strapBack),
-        Arbor(name: "Mercury 20", position: mercuryPinGear, span: bottom(.mercuryDisk)...strapBack),
+        Arbor(name: "Mercury 40", position: mercuryIdler, span: bottom(.mercuryGears)...mercuryArborEnd),
+        Arbor(name: "Mercury 20", position: mercuryPinGear, span: bottom(.mercuryDisk)...mercuryArborEnd),
         Arbor(name: "Venus 26", position: venusIdler, span: bottom(.venusGears)...top(.dPlate)),
         Arbor(name: "r1", position: venusPinGear, span: bottom(.venusDisk)...FragmentD.tipEnd),
     ]
@@ -216,7 +247,7 @@ public enum FrontGearLayout {
     /// The bracket that holds the top of Venus's long arbor [F2021-SI §5.4]: riveted to Spoke C's
     /// raised flat, which "exactly matches" it [F2021-SI Fig. S12c], a post up from the flat's
     /// middle and an arm back along the spoke over 34 to the arbor, at the D-plate's depth (the
-    /// D-plate lies along the Strap, clear of Spoke C). No paper gives its shape: the post and
+    /// D-plate, from r1 over Spoke D in to the idler, is clear of Spoke C). No paper gives its shape: the post and
     /// arm are chosen (step 16b).
     public struct Bracket: Sendable, Equatable {
         /// The post's middle on b1 unturned, and its side (a square).
@@ -300,14 +331,53 @@ public enum FrontGearLayout {
     /// The mean Sun's bar: from its hub on the mean Sun's tube across the fixed gears out to the
     /// block on Spoke D and 3 mm beyond, 4 mm wide (chosen).
     public static let barWidth = 4.0  // chosen: not published (step 7c)
-    public static let barLength = 31.8 + 3.0  // to the block [F2021-SI Fig. S12d], 3 mm beyond chosen (step 7c)
+    public static let barLength = meanSunBlockRadius + 3.0  // to the block, 3 mm beyond chosen (step 7c)
 
-    /// The D-plate, soldered under the Strap's D end, carrying r1's and 26's arbors: as wide as
-    /// the Strap [F2021-SI p.36], 1.0 mm thick [F2021-SI p.37], along the Strap from 4 mm beyond
-    /// r1's axis in to 0.3 mm short of the Strap's central hole, round the tubes (chosen).
-    public static var dPlateSpan: ClosedRange<Double> {
-        -(Planet.Train.of(.venus).baseDistance + 4)...(-(strapHole + 0.3))  // chosen (step 7c)
+    /// The bar's end at the block (step 38). The bar "bridges the fixed gears", so it lies more
+    /// than 4 mm above b1's face, while the block's hole, "pierced to accommodate a fixing pin",
+    /// is 2.3 mm above it [F2021-SI §6.2.6, Fig. S12d]. The figures draw the bar's end coming
+    /// down at the block with a pin across it [F2021 Fig. 5a; F2021-SI Fig. S22c]; how isn't
+    /// said. Here the end is a fork: a cheek either side of the block, joined over its top, the
+    /// pin through both cheeks and the block's hole, across the spoke. Every size is chosen.
+    /// Until step 38 the flat bar crossed the block's top with no pin.
+    public struct BarFork: Sendable, Equatable {
+        /// Along Spoke D from the center: from a little before the block to the bar's end.
+        public let along: ClosedRange<Double>
+        /// Across the spoke, from its center line: the gap the block stands in, and the outside.
+        public let innerHalfWidth: Double
+        public let halfWidth: Double
+        /// Front to back: the cheeks, and the piece that joins them over the block's top.
+        public let cheekSpan: ClosedRange<Double>
+        public let bridgeSpan: ClosedRange<Double>
     }
+
+    public static let barFork: BarFork = {
+        let inner = blockSize.depth / 2 + 0.05                    // chosen: the block and a little play (step 38)
+        let barTop = top(.meanSunBar)
+        return BarFork(along: (meanSunBlockRadius - blockSize.length / 2 - 1.0)...barLength,   // chosen: from 1 mm before the block (step 38)
+                       innerHalfWidth: inner, halfWidth: inner + 1.0,            // chosen: cheeks 1 mm thick (step 38)
+                       cheekSpan: (b1Front + 1.0)...barTop,                         // chosen: to 1 mm above the spoke (step 38)
+                       bridgeSpan: (b1Front + blockSize.height + 0.1)...barTop)     // chosen: 0.1 mm over the block (step 38)
+    }()
+
+    /// The pin through the fork and the block's 1.4 mm hole, at the hole's height, a millimeter
+    /// proud of each cheek (chosen, as the pillars' pins are).
+    public static let barPinDiameter = 1.3  // chosen: not published (step 38)
+    public static let barPinLength = 2 * (barFork.halfWidth + 1.0)  // chosen (step 38)
+    public static let barPinMiddle = b1Front + blockHole.height     // [F2021-SI Fig. S12d]
+
+    /// The D-plate, soldered under the Strap, carrying r1's and the idler 26's arbors: 1.0 mm
+    /// thick and 25.3 mm wide [F2021-SI p.36, p.37]. Its outline is the 2021 reconstruction's
+    /// [F2021-SI Fig. S14; F2021 Fig. 5c]: round about r1's arbor, 25.3 mm across, its sides
+    /// running straight in to a small round lobe that holds the idler's bearing. The surviving
+    /// part is "not symmetrical relative to the arbor" and the rest is reconstructed "as
+    /// asymmetrical, so that the missing part can serve as ... a bearing for an idler gear 26"
+    /// [F2021-SI §5.4]. The lobe's size isn't given (step 38; a rectangle along the Strap
+    /// before). With r1 over Spoke D, the round end reaches past the Strap's edge.
+    public static let dPlateRoundRadius = FrontLayout.strapWidth / 2  // "Width 25.3 mm" [F2021-SI p.36]
+    public static let dPlateLobeRadius = 3.0                          // chosen: not published (step 38)
+    /// The round hole in the lobe that the idler's arbor turns in: the arbor and a little play.
+    public static let dPlateIdlerBearing = arborRadius + 0.05         // play chosen (step 38)
 
     /// The tubes on the central axis, each round the one inside it: the central arbor innermost
     /// (`BackLayout.centralArborRadius`), then the fixed tube that holds 51 and 49 (from the Main
@@ -327,18 +397,18 @@ public enum FrontGearLayout {
     /// The outside of the whole output tube system, the Date tube's [F2021-SI §3.4]
     /// (`CircularPlateLayout.tubeRadius`).
     public static let tubeSystemRadius = 8.8  // [F2021-SI §3.4]
-    /// These tubes' wall and the clearance between them. Thinner than the 0.5 mm wall of the
-    /// outer tubes and of FJ2012's own model [FJ2012 §3.8], because the arbor and all four must
-    /// pass Venus's idler 26, whose teeth come within 3.95 mm of the axis where this layout puts
-    /// it: 2.1 + 4 × 0.45 = 3.9 mm (owner, 2026-12-11, step 32). The 2021 render draws that
-    /// idler further out [F2021-SI Fig. S22e]; once it is moved, the nine tubes can be spaced
-    /// evenly out to 8.8 mm with 0.5 mm walls (docs/plan.md).
-    public static let tubeWall = 0.35       // chosen: what fits past Venus's idler (step 32)
-    public static let tubeClearance = 0.1   // chosen: not published (step 7c)
+    /// The tubes' wall, as the outer tubes' and FJ2012's own model [FJ2012 §3.8]. From step 32
+    /// to step 38 these four had 0.35 mm walls, to pass Venus's idler 26 where it then stood.
+    public static let tubeWall = 0.5        // chosen (step 38), as FJ2012's own model [FJ2012 §3.8]
+    /// The nine tubes round the central arbor: these four places and the Circular Plate's five.
+    static let tubePlaces = 9
+    /// From one tube's outside to the next: the nine spread evenly from the arbor to the Date
+    /// tube's 8.8 mm, about 0.74 mm apart, so 0.24 mm clear between tubes (step 38).
+    public static let tubeSpacing = (tubeSystemRadius - BackLayout.centralArborRadius) / Double(tubePlaces)
 
-    /// A tube's outside: the arbor's, then a wall and a clearance for each tube out to it.
+    /// A tube's outside: the arbor's, then an even step for each tube out to it.
     public static func tubeRadius(_ tube: Tube) -> Double {
-        BackLayout.centralArborRadius + (tubeWall + tubeClearance) * Double(tube.place)
+        BackLayout.centralArborRadius + tubeSpacing * Double(tube.place)
     }
     /// A tube's inside: what it is round passes through here.
     public static func tubeBore(_ tube: Tube) -> Double { tubeRadius(tube) - tubeWall }

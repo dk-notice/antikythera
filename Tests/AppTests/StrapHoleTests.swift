@@ -7,7 +7,7 @@ import simd
 
 /// The Strap's hole for the end of r1's arbor, and the D-plate's bearing under it, are cut where
 /// the arbor stands once each plate is turned into place along the Strap (step 36): for r1's own
-/// place, on the Strap's axis, and for a place off the axis, where a mirrored frame would show.
+/// place, over Spoke D, and for another place off the Strap's axis; a mirrored frame fails both.
 @MainActor @Suite struct StrapHoleTests {
     @Test func theStrapsHoleAndTheDPlatesBearingAreCutOverTheArbor() {
         let turned = MechanismScene.placed(SIMD3(0, 0, 0), turnedBy: FrontLayout.strapDirection * .pi / 180)

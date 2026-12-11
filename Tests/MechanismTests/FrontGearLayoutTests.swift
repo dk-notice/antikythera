@@ -8,8 +8,8 @@ import Testing
 @Suite struct FrontGearLayoutTests {
     /// The bearings and pin distances the 2021 model fixes: 72 + 89 on Spoke A's flat 31.6 mm out,
     /// 62 + 64 in Spoke B's bearing at 27.0, 44 + 34 in Spoke C's at 25.6 [F2021-SI Fig. S12]; the
-    /// pin gears at i from the center, Mercury's 36.0 and Venus's 27.8 [F2021-SI Table S9], on the
-    /// Strap's axis at its B and D ends [F2021-SI Fig. S21].
+    /// pin gears at i from the center, Mercury's 36.0 and Venus's 27.8 [F2021-SI Table S9], over
+    /// Spokes B and D [F2021-SI Fig. S21a, Fig. S22 caption] (step 38; on the Strap's line before).
     @Test func gearsStandOnTheirBearings() {
         let center = PlanePoint(x: 0, y: 0)
         func at(_ gear: String) -> (r: Double, degrees: Double) {
@@ -20,8 +20,8 @@ import Testing
         #expect(abs(at("Mercury 72").r - 31.6) < 1e-9 && abs(at("Mercury 72").degrees - spoke(0)) < 1e-9)
         #expect(abs(at("Nodes 62").r - 27.0) < 1e-9 && abs(at("Nodes 62").degrees - spoke(1)) < 1e-9)
         #expect(abs(at("Venus 44").r - 25.6) < 1e-9 && abs(at("Venus 44").degrees - spoke(2)) < 1e-9)
-        #expect(abs(at("Mercury 20").r - 36.0) < 1e-9 && abs(at("Mercury 20").degrees - FrontLayout.strapDirection) < 1e-9)
-        #expect(abs(at("r1").r - 27.8) < 1e-9 && abs(at("r1").degrees - (FrontLayout.strapDirection + 180)) < 1e-9)
+        #expect(abs(at("Mercury 20").r - 36.0) < 1e-9 && abs(at("Mercury 20").degrees - spoke(1)) < 1e-9)
+        #expect(abs(at("r1").r - 27.8) < 1e-9 && abs(at("r1").degrees - spoke(3)) < 1e-9)
     }
 
     /// The nodes' arbor and Venus's long arbor turn in the holes in Spokes B and C: each stands at
@@ -53,12 +53,22 @@ import Testing
     }
 
     /// The layers fill the space between b1's central disk and the Strap [F2021-SI §6.2.2] with at
-    /// least 0.15 mm between them, so gears turn without rubbing.
+    /// least 0.15 mm between them, so gears turn without rubbing; but Venus's disk lies on r1,
+    /// "riveted together", and the D-plate on the Strap, "soldered" [F2021-SI §5.4], each only a
+    /// hair apart (step 38; until then every layer stood 0.175 mm from the next).
     @Test func layersFitBetweenB1AndTheStrap() {
+        typealias Layer = FrontGearLayout.Layer
         #expect(FrontGearLayout.layerGap >= 0.15, "gap \(FrontGearLayout.layerGap)")
         #expect(abs(FrontGearLayout.strapBack - FrontGearLayout.stackBottom - 15.0) < 1e-9)  // [F2021-SI §6.2.2]
-        let last = FrontGearLayout.Layer.dPlate
-        #expect(FrontGearLayout.middle(of: last) + last.thickness / 2 < FrontGearLayout.strapBack)
+        #expect(abs(Self.layerSpan(.fixedGears).lowerBound - FrontGearLayout.stackBottom - FrontGearLayout.layerGap) < 1e-9)
+        let joined: Set<Layer> = [.venusDisk, .dPlate]
+        for layer in Layer.allCases {
+            let next = Layer(rawValue: layer.rawValue + 1).map { Self.layerSpan($0).lowerBound } ?? FrontGearLayout.strapBack
+            let gap = next - Self.layerSpan(layer).upperBound
+            let expected = joined.contains(layer) ? FrontGearLayout.joinedGap : FrontGearLayout.layerGap
+            #expect(abs(gap - expected) < 1e-9, "in front of \(layer): \(gap)")
+        }
+        #expect(FrontGearLayout.joinedGap > 0 && FrontGearLayout.joinedGap <= 0.02)
     }
 
     /// Each pin stays inside its follower's slot, and each follower swings only over its own end
@@ -88,8 +98,9 @@ import Testing
         case circle(PlanePoint, Double)
         /// A bar from one point to another, with rounded ends, half its width either side.
         case bar(PlanePoint, PlanePoint, Double)
-        /// A rectangle along the Strap: its span along the Strap's axis, half its width across.
-        case strapRectangle(ClosedRange<Double>, Double)
+        /// Two circles and the straight sides that join them: the D-plate, round about r1 and
+        /// about the idler (step 38).
+        case taper(PlanePoint, Double, PlanePoint, Double)
     }
 
     struct Part {
@@ -150,10 +161,23 @@ import Testing
         let spokeD = FrontGearLayout.spokeDirection(3)
         parts.append(Part(name: "bar", footprint: .bar(origin, origin.moved(FrontGearLayout.barLength, clockwiseFromTwelve: spokeD),
                                                        FrontGearLayout.barWidth / 2), depth: layerSpan(.meanSunBar)))
+        // The bar's forked end astride the block, and the pin through both (step 38).
+        // A bar's ends are round here: run to the fork's full length, it covers the square corners.
+        let fork = FrontGearLayout.barFork
+        parts.append(Part(name: "bar fork",
+                          footprint: .bar(origin.moved(fork.along.lowerBound, clockwiseFromTwelve: spokeD),
+                                          origin.moved(fork.along.upperBound, clockwiseFromTwelve: spokeD), fork.halfWidth),
+                          depth: fork.cheekSpan))
+        let pinRadius = FrontGearLayout.barPinDiameter / 2, pinReach = FrontGearLayout.barPinLength / 2 - pinRadius
+        parts.append(Part(name: "bar pin",
+                          footprint: .bar(FrontGearLayout.meanSunBlock.moved(-pinReach, clockwiseFromTwelve: spokeD + 90),
+                                          FrontGearLayout.meanSunBlock.moved(pinReach, clockwiseFromTwelve: spokeD + 90), pinRadius),
+                          depth: (FrontGearLayout.barPinMiddle - pinRadius)...(FrontGearLayout.barPinMiddle + pinRadius)))
         let block = FrontGearLayout.blockSize
         parts.append(Part(name: "block", footprint: .circle(FrontGearLayout.meanSunBlock, (block.length * block.length + block.depth * block.depth).squareRoot() / 2),
                           depth: FrontGearLayout.b1Front...(FrontGearLayout.b1Front + block.height)))
-        parts.append(Part(name: "D-plate", footprint: .strapRectangle(FrontGearLayout.dPlateSpan, FrontLayout.strapWidth / 2),
+        parts.append(Part(name: "D-plate", footprint: .taper(FrontGearLayout.center(of: "r1"), FrontGearLayout.dPlateRoundRadius,
+                                                             FrontGearLayout.center(of: "Venus 26"), FrontGearLayout.dPlateLobeRadius),
                           depth: layerSpan(.dPlate)))
         // The fixings on b1's spokes (step 16b).
         let pipe = FrontGearLayout.mercuryPipe
@@ -199,7 +223,8 @@ import Testing
                     ["follower \(p)", "follower \(p) hub"], ["follower \(p)", "tube \(p)"], ["follower \(p) hub", "tube \(p)"]]
         }
         let others: [Set<String>] = [["fixed gear 51", "tube fixed"], ["fixed gear 49", "tube fixed"], ["Nodes output gear 48", "tube nodes"],
-                                     ["bar", "tube meanSun"], ["bar", "block"],
+                                     ["bar", "tube meanSun"], ["bar", "block"], ["bar", "bar fork"], ["bar fork", "block"],
+                                     ["bar pin", "bar fork"], ["bar pin", "block"],
                                      ["D-plate", "arbor Venus 26"], ["D-plate", "arbor r1"],
                                      ["rivets r1", "r1"], ["rivets r1", "disk venus"], ["rivets r1", "arbor r1"],
                                      ["Mercury pipe", "Mercury 72"], ["Mercury pipe", "Mercury 89"], ["Mercury pipe", "arbor Mercury"],
@@ -219,13 +244,13 @@ import Testing
         switch (a, b) {
         case let (.circle(p, r), .circle(q, s)): return p.distance(to: q) - r - s
         case let (.circle(p, r), .bar(u, v, w)), let (.bar(u, v, w), .circle(p, r)): return distance(p, u, v) - r - w
-        case let (.circle(p, r), .strapRectangle(span, half)), let (.strapRectangle(span, half), .circle(p, r)):
-            return rectangleDistance(p, span, half) - r
+        case let (.circle(p, r), .taper(u, s, v, t)), let (.taper(u, s, v, t), .circle(p, r)):
+            return taperDistance(p, u, s, v, t) - r
         case let (.bar(u, v, w), .bar(x, y, z)):
             return (0...100).map { distance(lerp(u, v, Double($0) / 100), x, y) }.min()! - w - z
-        case let (.bar(u, v, w), .strapRectangle(span, half)), let (.strapRectangle(span, half), .bar(u, v, w)):
-            return (0...100).map { rectangleDistance(lerp(u, v, Double($0) / 100), span, half) }.min()! - w
-        case (.strapRectangle, .strapRectangle): return -1
+        case let (.bar(u, v, w), .taper(a, s, b, t)), let (.taper(a, s, b, t), .bar(u, v, w)):
+            return (0...100).map { taperDistance(lerp(u, v, Double($0) / 100), a, s, b, t) }.min()! - w
+        case (.taper, .taper): return -1
         }
     }
 
@@ -240,27 +265,89 @@ import Testing
         return p.distance(to: lerp(a, b, t))
     }
 
-    /// From `p` to a rectangle along the Strap.
-    static func rectangleDistance(_ p: PlanePoint, _ span: ClosedRange<Double>, _ half: Double) -> Double {
-        let direction = FrontLayout.strapDirection * .pi / 180
-        let along = p.x * sin(direction) + p.y * cos(direction)
-        let across = p.x * cos(direction) - p.y * sin(direction)
-        let dAlong = max(span.lowerBound - along, 0, along - span.upperBound), dAcross = max(abs(across) - half, 0)
-        return (dAlong * dAlong + dAcross * dAcross).squareRoot()
+    /// From `p` to the shape two circles and their joining sides enclose, negative inside it:
+    /// the shape is every circle between the two, its radius running evenly from one to the other.
+    static func taperDistance(_ p: PlanePoint, _ a: PlanePoint, _ s: Double, _ b: PlanePoint, _ t: Double) -> Double {
+        (0...200).map { p.distance(to: lerp(a, b, Double($0) / 200)) - (s + (t - s) * Double($0) / 200) }.min()!
     }
 
-    /// Venus's idler and pin gear turn in the D-plate, so their arbors stand on it, a millimeter
-    /// or more inside its edges, r1's bearing too.
-    @Test func venusArborsStandOnTheDPlate() {
-        for gear in ["Venus 26", "r1"] {
-            let p = FrontGearLayout.center(of: gear)
-            let direction = FrontLayout.strapDirection * .pi / 180
-            let along = p.x * sin(direction) + p.y * cos(direction), across = p.x * cos(direction) - p.y * sin(direction)
-            let span = FrontGearLayout.dPlateSpan
-            // r1's arbor turns in a round hole in the plate: a millimeter of metal beyond the hole.
-            let margin = 1 + (gear == "r1" ? FrontGearLayout.dPlateBearing : 0)
-            #expect(along > span.lowerBound + margin && along < span.upperBound - margin, "\(gear) along the Strap at \(along)")
-            #expect(abs(across) < FrontLayout.strapWidth / 2 - margin, "\(gear) across the Strap at \(across)")
+    /// The D-plate is the 2021 reconstruction's [F2021-SI Fig. S14, §5.4]: 25.3 mm across about
+    /// r1's arbor [F2021-SI p.36], narrowing to a lobe about the idler 26's, a millimeter or more
+    /// of metal round each bearing; soldered to the Strap, so some of it lies under the Strap,
+    /// r1's bearing with it; and clear of the tubes (step 38).
+    @Test func theDPlateCarriesVenussTwoArborsUnderTheStrap() {
+        let r1 = FrontGearLayout.center(of: "r1"), idler = FrontGearLayout.center(of: "Venus 26")
+        #expect(FrontGearLayout.dPlateRoundRadius == 25.3 / 2)  // [F2021-SI p.36]
+        #expect(FrontGearLayout.dPlateRoundRadius >= FrontGearLayout.dPlateBearing + 1)
+        #expect(FrontGearLayout.dPlateLobeRadius >= FrontGearLayout.dPlateIdlerBearing + 1)
+        #expect(FrontGearLayout.dPlateLobeRadius < FrontGearLayout.dPlateRoundRadius / 2, "a lobe, not a second round end")
+        #expect(FrontGearLayout.dPlateBearing > FrontGearLayout.radius(ofArbor: "r1"))
+        #expect(FrontGearLayout.dPlateIdlerBearing > FrontGearLayout.radius(ofArbor: "Venus 26"))
+        // The two bearings are well apart, so the lobe is a part of its own.
+        #expect(r1.distance(to: idler) > FrontGearLayout.dPlateRoundRadius + FrontGearLayout.dPlateLobeRadius)
+        // Both bearings are under the Strap's metal: inside its width and clear of its central hole.
+        for (name, point, hole) in [("r1", r1, FrontGearLayout.dPlateBearing), ("Venus 26", idler, FrontGearLayout.dPlateIdlerBearing)] {
+            let place = FrontLayout.strapCoordinates(of: point)
+            #expect(abs(place.across) + hole < FrontLayout.strapWidth / 2, "\(name)'s bearing across the Strap at \(place.across)")
+            #expect(point.distance(to: PlanePoint(x: 0, y: 0)) - hole > FrontGearLayout.strapHole, "\(name)'s bearing")
+        }
+        let toAxis = Self.taperDistance(PlanePoint(x: 0, y: 0), r1, FrontGearLayout.dPlateRoundRadius, idler, FrontGearLayout.dPlateLobeRadius)
+        #expect(toAxis > FrontGearLayout.strapHole, "the plate \(toAxis) mm from the axis")
+    }
+
+    /// The mean Sun's bar is fixed to Spoke D's block by a pin through the block's hole
+    /// [F2021-SI §6.2.6, Fig. S12d]: the bar's end forks astride the block, the pin at the hole's
+    /// height, thinner than the hole, through both cheeks with metal below it, and the fork's
+    /// top piece clear over the block; the bar itself still bridges the fixed gears (step 38;
+    /// until then the flat bar crossed the block's top with no pin).
+    @Test func theBarIsPinnedThroughTheBlocksHole() {
+        let fork = FrontGearLayout.barFork, block = FrontGearLayout.blockSize, hole = FrontGearLayout.blockHole
+        let b1Front = FrontGearLayout.b1Front
+        #expect(FrontGearLayout.barPinMiddle == b1Front + 2.3)  // [F2021-SI Fig. S12d]
+        #expect(FrontGearLayout.barPinDiameter < hole.diameter && FrontGearLayout.barPinDiameter > hole.diameter - 0.3)
+        // The cheeks stand either side of the block, clear of it and of the spoke under them.
+        #expect(fork.innerHalfWidth > block.depth / 2 && fork.innerHalfWidth < block.depth / 2 + 0.2)
+        #expect(fork.halfWidth - fork.innerHalfWidth >= 0.8)
+        #expect(fork.cheekSpan.lowerBound > b1Front)
+        #expect(fork.cheekSpan.lowerBound <= FrontGearLayout.barPinMiddle - hole.diameter / 2 - 0.5, "metal below the pin")
+        // They cover the block's whole length, and the hole in its middle.
+        let out = FrontGearLayout.meanSunBlockRadius
+        #expect(out == 31.8)  // [F2021-SI Fig. S12d]
+        let blockAlong = (out - block.length / 2)...(out + block.length / 2)
+        #expect(fork.along.lowerBound < blockAlong.lowerBound && fork.along.upperBound > blockAlong.upperBound)
+        // The pin reaches through both cheeks and shows beyond them.
+        #expect(FrontGearLayout.barPinLength > 2 * fork.halfWidth)
+        // The joining piece is over the block's top, and is the bar's own top.
+        #expect(fork.bridgeSpan.lowerBound > b1Front + block.height)
+        #expect(fork.bridgeSpan.upperBound - fork.bridgeSpan.lowerBound >= 0.5)
+        #expect(fork.bridgeSpan.upperBound == Self.layerSpan(.meanSunBar).upperBound && fork.cheekSpan.upperBound == fork.bridgeSpan.upperBound)
+        // The bar bridges the fixed gears: wholly in front of the 49's layer.
+        #expect(Self.layerSpan(.meanSunBar).lowerBound > Self.layerSpan(.nodesInput).upperBound)
+    }
+
+    /// Mercury's idler and pin gear turn in the Strap and their arbors come through it, not
+    /// recessed as Venus's are [F2021-SI §6.2.8; F2021 Fig. 5d]: each ends in front of the Strap,
+    /// in a hole a little wider than itself, in the Strap's metal, clear of its edges, its
+    /// central hole and the short pillars (step 38; until then they ended at the Strap's back).
+    /// That the ends miss what turns in front of the Strap is
+    /// `CircularPlateLayoutTests/nothingCollides`; that r1's arbor ends inside the Strap,
+    /// `FragmentDTests`.
+    @Test func mercurysArborsComeThroughTheStrap() throws {
+        let strapFront = FrontGearLayout.strapBack + FrontLayout.strapThickness
+        #expect(FrontGearLayout.strapBearings.count == 2)
+        for name in ["Mercury 40", "Mercury 20"] {
+            let arbor = try #require(FrontGearLayout.arbors.first { $0.name == name })
+            #expect(arbor.span.upperBound >= strapFront + 0.5, "\(name) shows in front of the Strap")
+            #expect(FrontGearLayout.strapBearings.contains(arbor.position), "\(name) has its hole")
+            let radius = FrontGearLayout.radius(ofArbor: name), hole = FrontGearLayout.strapBearing
+            #expect(hole > radius && hole < radius + 0.2)
+            let place = FrontLayout.strapCoordinates(of: arbor.position)
+            #expect(abs(place.across) + hole < FrontLayout.strapWidth / 2 - 1, "\(name) across the Strap at \(place.across)")
+            #expect(abs(place.along) + hole < FrontLayout.strapLength / 2 - 1)
+            #expect(arbor.position.distance(to: PlanePoint(x: 0, y: 0)) - hole > FrontGearLayout.strapHole + 1)
+            for pillar in FrontLayout.shortPillars {
+                #expect(arbor.position.distance(to: pillar.position) > hole + (pillar.width + pillar.depth) / 2, "\(name) and \(pillar.name)")
+            }
         }
     }
 
@@ -323,7 +410,7 @@ import Testing
         var inside = BackLayout.centralArborRadius
         for tube in nest {
             #expect(tube.bore > inside + 0.05, "\(tube.name)'s bore clear of what it is round")
-            #expect(tube.outside - tube.bore >= 0.3, "\(tube.name)'s wall")
+            #expect(tube.outside - tube.bore >= 0.5 - 1e-9, "\(tube.name)'s wall")
             inside = tube.outside
         }
         #expect(abs(inside - FrontGearLayout.tubeSystemRadius) < 1e-9)

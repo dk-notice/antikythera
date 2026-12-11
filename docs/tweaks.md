@@ -88,19 +88,19 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   show in `one-train.png` and `labels.png` too. Step 34 re-made `one-train.png` (its recipe is
   now under it), `labels.png` (the page's command, cropped by eye) and both `circular-plate`
   pictures. To do: re-make the front dial's pictures.
+- **Pictures from before step 38's moved pin gears** (**Planned: the light session before step
+  46**; 2026-12-11, step 38): step 38 re-made `front-gearing.png` and `main-drive-wheel.png`.
+  Not re-made, and not checked for how much they differ: the other pictures that show the
+  gearing between b1 and the Strap or the tubes (`exploded-view.png`, `cutaway-view.png`,
+  `one-train.png`, `labels.png`, both `circular-plate` pictures, `layout-train-moon.svg`). To
+  do: re-make each with its page's recipe.
 - **One-train view leaves out a part's small fixings** (**Planned: the light session before step 46**; 2026-12-11, step 36's review): it draws a
   train's parts and what holds them (`Trains.drawn`), so nothing held by nobody else is drawn:
-  the pillars' retaining pins, the cross pin of r1's arbor, the rivets joining Venus's disk to
+  the pillars' retaining pins, the cross pin of r1's arbor, the pin through Spoke D's block (step 38), the rivets joining Venus's disk to
   r1, the D-plate's letters, Spoke C's bearing ring, and, since step 16b, b1's central disk and
   spoke rivets. Their holes show empty (`train venus`: the Strap's hole with the arbor's tip and
   no pin). To do: also draw a part that is held by a drawn part and turns with it, and check
   `OneTrainTests` and the `one-train.png` picture.
-- **The docs' pictures predate step 36's small parts** (**Planned: step 38**; 2026-12-11, step 36): the pillars' pins,
-  the Strap's hole over r1's arbor and the block's taper are a few pixels at the pictures'
-  scale (`ReferenceImageTests` passed unchanged), so none was re-made. To do: re-make
-  `front-gearing.png` and `main-drive-wheel.png` with the recipes on their pages in step 38, which
-  changes them. Step 37's fiducial marks and blank Saros cells are likewise too small
-  to change `back-quarter-year.png`, which was not re-made either.
 - **Feature pages still have "How it was checked" and "Not checked"** (**Planned: the light
   session before step 46**; 2026-12-11, template update `83828bd`; recommended, owner OK'd,
   2026-12-11): the template dropped both sections, and 36 pages in `docs/features/` still have

@@ -135,9 +135,9 @@ passes 0.3 mm over the long pillars' tops, the only parts turning below it that 
 
 **The tubes.** The Circular Plate's outputs nest outside Venus's in the order of the rings: the
 true Sun's, Mars's, Jupiter's and Saturn's, then the Date tube, fixed to the plate's front, whose
-outside is the output system's 8.8 mm radius [F2021-SI §3.4]. They are spread evenly from Venus's
-3.9 mm to 8.8 mm, 0.98 mm apart, and drawn hollow with 0.5 mm walls (chosen): true Sun's 4.88,
-Mars's 5.86, Jupiter's 6.84, Saturn's 7.82, the Date's 8.8 mm in outside radius. Each starts at its follower or output gear (the Date tube at the
+outside is the output system's 8.8 mm radius [F2021-SI §3.4]. All nine tubes are spread evenly from the
+central arbor to 8.8 mm, 0.744 mm apart, and drawn hollow with 0.5 mm walls (chosen): from Venus's 5.08 mm, the true Sun's 5.82,
+Mars's 6.57, Jupiter's 7.31, Saturn's 8.06, the Date's 8.8 mm in outside radius. Each starts at its follower or output gear (the Date tube at the
 plate's front face) and runs to its ring's hub, where the ring's arms meet (step 28); each output gear is a solid ring round its own
 tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 
@@ -248,9 +248,9 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 - **The sub-plate held by a bar riveted to the Front Plate's back,** always drawn, pale, as our
   interpretation, not a switch; rivet heads where something is riveted, holes in Part 2 (owner,
   2026-12-07).
-- **The tubes spread evenly from Venus's 3.9 mm to the Date tube's 8.8 mm** [F2021-SI §3.4], 0.98
-  mm apart, hollow with 0.5 mm walls (step 7d, hollow since step 32). Once the inner tubes' spacing is
-  checked against the figures (planned), all nine could be evenly spaced with 0.5 mm walls.
+- **All nine tubes spread evenly from the central arbor to the Date tube's 8.8 mm** [F2021-SI §3.4],
+  0.744 mm apart, hollow with 0.5 mm walls (owner, 2026-12-11, step 38). From step 7d these five
+  were spread from Venus's 3.9 mm, 0.98 mm apart, while the inner four stood closer.
 - **Split from the superior planets** (owner, 2026-12-07): the 52 was placed in step 7d, and step
   7e built Saturn's train around it rather than moving it.
 - On the Circular Plate, `FrontGearing`'s list holds its gears, `CircularPlateLayout` their
