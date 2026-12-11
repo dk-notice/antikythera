@@ -14,7 +14,7 @@ import simd
 
     /// The gears too small for even their name, with the reason, so a change that loses a label
     /// shows here.
-    static let unlabelled: Set = ["b0"]  // 2.6 mm to its roots, with a bore 1.6 mm in radius for the Moon's arbor
+    static let unlabelled: Set<String> = []  // none since step 28 drew b0 at q1's measured size
 
     /// Every gear drawn carries its whole mark, on both faces (a crown gear on its back), but the
     /// few too small; a part that isn't a gear carries none.

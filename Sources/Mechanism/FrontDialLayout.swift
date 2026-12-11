@@ -275,7 +275,18 @@ public enum FrontDialLayout {
     public static let moonSphereDiameter = 6.0  // [F2021-SI p.8]
     public static let moonSphereRadiusOut = 20.0  // chosen: not published (step 6b)
 
-    // MARK: The Earth's dome
+    // MARK: The Earth's dome and the Moon's disc
+
+    /// The Moon's central disc: in [F2021 Fig. 7] a solid disc fills the display's middle inside
+    /// Mercury's ring, the dome on it and the Moon pointer coming off it, and in Fig. 6f the "Moon
+    /// position and phase mechanism" is that disc with the dome (step 28; until then Mercury's
+    /// whole disc filled the middle). Drawn as a flat disc turning with the Moon pointer, at its
+    /// depth, out to the central ring's edge less the display's clearance, with openings round q1
+    /// and the phase sphere. Hypothetical, as the dome: F2021 draws it but says nothing of it.
+    public static var moonDiscRadius: Double { FrontLayout.ring("moon").outerRadius - displayClearance }  // [F2021 Fig. 7] (step 3b's measure)
+    /// A hair thinner than the pointer, so the pointer's faces, over it, don't flicker with its.
+    public static var moonDiscThickness: Double { moonPointer.thickness - 0.02 }  // chosen (step 28)
+
 
     /// "In the centre, the dome of the Earth" [F2021 Fig. 7], the Cosmos display's middle, over
     /// the Moon pointer's hub, with the pointer and its phase sphere coming out from under it.
@@ -283,10 +294,12 @@ public enum FrontDialLayout {
     /// bronze shell on a post standing on the Moon pointer's hub, so it turns with the pointer
     /// (round, the turning doesn't show) and covers the phase gearing in the hub (b0, q1).
     /// Its radius is measured on [F2021 Fig. 7], 95 pixels against the central disc's 271 (34.5 mm,
-    /// `FrontLayout.planetRingEdges`). Fig. 7 draws it nearly a half sphere; here it is lower, as
-    /// high as fits under the Front Cover (`CoverClearanceTests`).
+    /// `FrontLayout.planetRingEdges`). Fig. 7 draws it nearly a half sphere; here it is lower, just
+    /// high enough to cover q1 at its measured size (`FrontDialStackTests`: 6.9 mm is the lowest
+    /// that clears it by a gap), so the Front Cover moves out no further than it must (owner,
+    /// 2026-12-10, step 28).
     public static let earthDomeRadius = 12.0      // measured on [F2021 Fig. 7] (step 26c)
-    public static let earthDomeHeight = 4.3       // chosen: as high as fits under the Front Cover (step 26c)
+    public static let earthDomeHeight = 7.0       // chosen: the lowest that covers q1, rounded up (step 28)
     public static let earthDomeShell = 0.4        // chosen (step 26c)
     /// How far its rim stands above the Moon pointer's front face: clear of the phase sphere's axle,
     /// which lies half sunk in that face and passes under the rim.

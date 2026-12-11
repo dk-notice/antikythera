@@ -78,7 +78,7 @@ struct CircularPlate {
         let rings: [CircularPlateLayout.Tube: String] = [.trueSun: "sun", .mars: "mars", .jupiter: "jupiter", .saturn: "saturn", .date: "date"]
         tubes = try CircularPlateLayout.Tube.allCases.map { tube in
             let ring = rings[tube]!
-            let start = layout.tubeStart(tube), end = FrontDial.discMiddle(ring)
+            let start = layout.tubeStart(tube), end = FrontDial.armMiddle(ring)
             return (tube, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: layout.tubeRadius(tube), length: end - start)),
                                z: (start + end) / 2))
         }

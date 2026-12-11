@@ -65,7 +65,7 @@ A hand-cranked bronze box: a contrate input gear a1 turns the main drive wheel b
 
 ## Surviving gears
 
-All 30 surviving gears, measured on the 2005 X-ray CT. Teeth, pitch radius, thickness and module are the final 2021 values \[F2021-SI Table S8, p.23\]; the last two columns are the 2006 CT best fit and limits, i.e. how sure the count is \[F2006-SN Notes 3, p.13\]. Mean module 0.495; teeth are roughly triangular. Use each gear's own module: b1's is 0.578, not 0.5.
+All 30 surviving gears, measured on the 2005 X-ray CT. Teeth, pitch radius, thickness and module are the final 2021 values \[F2021-SI Table S8, p.23\]; the last two columns are the 2006 CT best fit and limits, i.e. how sure the count is \[F2006-SN Notes 3, p.14\]. Mean module 0.495; teeth are roughly triangular. Use each gear's own module: b1's is 0.578, not 0.5.
 
 | Gear | Teeth | Pitch r (mm) | Thick (mm) | Module | Meshes with | 2006 best fit | 2006 limits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ All 30 surviving gears, measured on the 2005 X-ray CT. Teeth, pitch radius, thic
 | m1 | 96 | 24.1 | 2.0 | 0.503 | l2 | 96/97 | 96–99 |
 | m2 | 15 | 3.9 | 1.8 | 0.514 | (n1) | 15 | definite |
 | o1 | 60 | 12.5 | 1.1 | 0.417 | (n3) | 60 | 57–61 |
-| q1 | 20 (contrate) | – | – | – | – | 20 | definite |
+| q1 | 20 (contrate) | 5.3 ± 0.2 (outer) \[F2006-SN Notes 3, p.14\] | – | – | – | 20 | definite |
 | r1 | 63 | 16.4 | 1.6 | 0.521 | (Venus idler 26) | 63 | definite |
 
 Meshing partners in brackets are hypothetical gears. Tip and root radii are also in Table S8 (e.g. b1 65.0 / 63.8 mm). r1 is the Fragment D gear; 61 of its teeth survive, which fixes 63 \[FJ2012 p.\~38; F2021-SI p.35\]. Where 2006 and 2021 differ (e5: best fit 52 in 2006, 50 in 2021), the 2021 count is the one the model uses.

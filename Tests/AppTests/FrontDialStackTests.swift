@@ -22,11 +22,11 @@ import simd
         func centered(_ name: String, _ middle: Double, _ thickness: Double) -> Layer {
             Layer(name: name, back: middle - thickness / 2, front: middle + thickness / 2)
         }
-        let mercuryFace = FrontDial.discMiddle("mercury") + FrontDial.discThickness / 2
+        let mercuryFace = FrontDial.ringFront
         // The golden sphere sits on the Sun's pointer: one part, from the pointer's back to the sphere's top.
         let sun = centered("sun pointer", FrontDial.sunMiddle, FrontDialLayout.sunPointer.thickness)
         let sphere = centered("little golden sphere", FrontDial.sunSphereMiddle, FrontDialLayout.sunSphereDiameter)
-        var layers = [Layer(name: "highest stone", back: mercuryFace, front: mercuryFace + FrontDialLayout.stoneHeight),
+        var layers = [Layer(name: "stones", back: mercuryFace, front: mercuryFace + FrontDialLayout.stoneHeight),
                       centered("date pointer", FrontDial.dateMiddle, FrontDialLayout.datePointer.thickness),
                       Layer(name: "sun pointer and golden sphere", back: sun.back, front: sphere.front)]
         if lunarDay { layers.append(centered("lunar-day pointer", FrontDial.lunarDayMiddle, FrontDialLayout.lunarDayPointer.thickness)) }
@@ -41,7 +41,7 @@ import simd
     }
 
     /// Every layer at least a gap clear of the one below it, in each of the four combinations; the
-    /// stones lie on the frontmost ring, with every other ring's stones lower.
+    /// stones lie on the rings, all at one depth.
     @Test(arguments: [(false, false), (true, false), (false, true), (true, true)])
     func layersAreClearOfEachOther(_ fitted: (lunarDay: Bool, dragonHand: Bool)) {
         let layers = Self.layers(lunarDay: fitted.lunarDay, dragonHand: fitted.dragonHand)
@@ -99,8 +99,12 @@ import simd
         #expect(innermost(PointerShape.dragonHandMesh()) > hub.lowerBound - 1e-4)
     }
 
-    /// The Moon's parts reach no lower than `moonReach` below the axle: b0, q1 and the sphere.
+    /// The Moon's parts reach no lower than `moonReach` below the axle: b0, q1, the sphere and the
+    /// Moon's disc (step 28), which lies at the pointer's depth inside Mercury's ring.
     @Test func moonReachCoversEveryPartBelowTheAxle() {
+        let discBack = FrontDialLayout.moonPointer.thickness / 2 + FrontDialLayout.moonDiscThickness / 2
+        #expect(discBack <= FrontDial.moonReach)
+        #expect(FrontDialLayout.moonDiscRadius < FrontDial.ringEdges("mercury").lowerBound)
         let b0 = FrontGearing.gear("b0").spec
         #expect(FrontDialLayout.b0BelowAxle + b0.thickness / 2 <= FrontDial.moonReach)
         #expect(FrontGearing.q1.tipRadius <= FrontDial.moonReach)
@@ -113,7 +117,7 @@ import simd
     func b0ClearsTheHubsBelowIt(_ fitted: (lunarDay: Bool, dragonHand: Bool)) {
         let lifts = FrontDial.lifts(lunarDay: fitted.lunarDay, dragonHand: fitted.dragonHand)
         let b0Bottom = FrontDial.b0Middle + lifts.moon - FrontGearing.gear("b0").spec.thickness / 2
-        // At the center, under the optional hubs, only the discs and the central tubes: the Date
+        // At the center, under the optional hubs, only the rings and the central tubes: the Date
         // and Sun pointers start out at their rings.
         var below = FrontDial.displayFront
         if fitted.lunarDay { below = FrontDial.lunarDayMiddle + FrontDialLayout.lunarDayPointer.thickness / 2 }
@@ -123,24 +127,41 @@ import simd
         let b0Top = FrontDial.b0Middle + lifts.moon + FrontGearing.gear("b0").spec.thickness / 2
         #expect(b0Top < FrontDial.moonMiddle + lifts.moon - FrontDialLayout.moonPointer.thickness / 2)
     }
-    /// Each display disc is held: its hole is inside its own tube, which ends in it, and clear of
-    /// the tube that passes through it to the discs in front (step 8e). Outer discs sit deeper, so
-    /// each tube, shorter than the one inside it, ends before the discs in front of its own.
-    @Test func eachDiscIsHeldByItsTubeAndClearsTheOneInside() {
-        for (disc, inFront) in zip(FrontDial.displayOrder, FrontDial.displayOrder.dropFirst()) {
-            #expect(FrontDial.discMiddle(inFront) > FrontDial.discMiddle(disc), "\(inFront) in front of \(disc)")
-            #expect(FrontDial.tubeRadius(ofDisc: inFront) < FrontDial.tubeRadius(ofDisc: disc), "\(inFront)'s tube inside \(disc)'s")
+    /// Each display ring is held (step 28): its faces flush with the others', its hub on the end of
+    /// its own tube (the hub's hole inside the tube, clear of the tube passing through it to the
+    /// rings inside), its arms behind every ring inside it and clear of the next ring's arms by
+    /// `armGap`, the deepest clear of the sub-plate behind the Dial Plate; each tube, shorter than
+    /// the one inside it, ends at its ring's arms, so behind the arms of the rings inside it.
+    @Test func eachRingIsHeldByItsTubeAndClearsTheOnesInside() {
+        let order = FrontDial.displayOrder
+        for (ring, inside) in zip(order, order.dropFirst()) {
+            #expect(FrontDial.ringMiddle(inside) == FrontDial.ringMiddle(ring), "\(inside)'s face flush with \(ring)'s")
+            #expect(FrontDial.tubeRadius(ofRing: inside) < FrontDial.tubeRadius(ofRing: ring), "\(inside)'s tube inside \(ring)'s")
+            #expect(FrontDial.ringEdges(inside).upperBound < FrontDial.ringEdges(ring).lowerBound, "a gap between \(inside) and \(ring)")
+            // The outer ring's arms behind the inner ring's arms, and behind the inner ring itself.
+            let armsFront = FrontDial.armMiddle(ring) + FrontDial.armLayerThickness(ring) / 2
+            let insideArmsBack = FrontDial.armMiddle(inside) - FrontDial.armLayerThickness(inside) / 2
+            let insideBack = FrontDial.ringMiddle(inside) - FrontDial.ringThickness / 2
+            #expect(insideArmsBack - armsFront >= FrontDial.armGap - 1e-9, "\(ring)'s arms behind \(inside)'s")
+            #expect(insideBack - armsFront >= FrontDial.armGap - 1e-9, "\(ring)'s arms behind \(inside)'s ring")
         }
-        for disc in FrontDial.displayOrder {
-            let hole = FrontDial.discHole(disc)
-            #expect(hole < FrontDial.tubeRadius(ofDisc: disc), "\(disc)'s disc reaches its tube")
-            #expect(hole - FrontDial.passingThrough(disc: disc) > 0.05, "\(disc)'s hole clears what passes through it")
+        for ring in order {
+            let hub = FrontDial.hub(ring)
+            #expect(hub.lowerBound < FrontDial.tubeRadius(ofRing: ring), "\(ring)'s hub reaches its tube")
+            #expect(hub.lowerBound - FrontDial.passingThrough(ring: ring) > 0.05, "\(ring)'s hub clears what passes through it")
+            #expect(hub.upperBound < FrontDial.ringEdges(ring).lowerBound, "\(ring)'s hub inside the ring")
         }
+        // The Date pointer's riser stands wholly on the Date ring, under the pointer.
+        let riser = FrontDialLayout.datePointer.width / 2, edges = FrontDial.ringEdges("date")
+        #expect(FrontDial.dateRiserOut - riser >= edges.lowerBound && FrontDial.dateRiserOut + riser <= edges.upperBound)
+        #expect(FrontDial.dateRiserOut > FrontDialLayout.datePointer.from, "its middle under the pointer")
+        let deepest = FrontDial.armMiddle(order[0]) - FrontDial.armLayerThickness(order[0]) / 2
+        #expect(deepest - CircularPlateLayout.subPlateSpan.upperBound >= FrontDial.armGap - 1e-9, "the Date ring's arms clear the sub-plate")
     }
 
     /// The Sun's pointer stands on a post on its ring, which rises through the layers between
-    /// the Sun's disc and the pointer. Nothing turning at those depths reaches the post's radius:
-    /// the discs in front of the Sun's end inside it, the planets' stones keep to their own rings,
+    /// the Sun's ring and the pointer. Nothing turning at those depths reaches the post's radius:
+    /// the rings inside the Sun's end inside it, the planets' stones keep to their own rings,
     /// and the Date pointer starts out on the Date ring (step 8e).
     @Test func sunPostStandsWhereNothingElseReaches() {
         let out = FrontDialLayout.sunSphereRadiusOut, half = FrontDialLayout.sunPointer.width / 2

@@ -114,8 +114,8 @@ descending node is 49/446 of a turn (39.55°) past the mean Sun, at 86.08°, and
 at 266.08°. Meeus's mean node, to its T² term, was at 266.73° [M1998 ch.47].
 
 **On the dial** (`FrontDial`, sizes in `FrontDialLayout`). The rings nest inside out Mercury,
-Venus, the true Sun, Mars, Jupiter, Saturn [F2021 Fig. 7], each 0.3 mm in front of the one outside
-it ([front-dial.md](front-dial.md)), each turned to its ring's direction (`FrontDials.planets`).
+Venus, the true Sun, Mars, Jupiter, Saturn [F2021 Fig. 7], open rings with their faces flush, each
+held by arms on its own tube ([front-dial.md](front-dial.md)), each turned to its ring's direction (`FrontDials.planets`).
 
 - **Stones:** a round cabochon (a smooth dome) 3 mm across and 1 mm high on the middle of each
   ring, in the Astrologer's Board's stones [F2021-SI §2.3.2]: Mercury turquoise, Venus lapis

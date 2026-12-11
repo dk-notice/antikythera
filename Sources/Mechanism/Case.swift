@@ -227,11 +227,13 @@ public enum Case {
     public static var mouldingOutside: Double { FrontLayout.dialPlate.maxY }
     public static let mouldingWall = 1.3, mouldingLip = 1.3  // chosen: not published (step 23b)
     public static let beadWidth = 3.0, beadHeight = 1.0  // chosen: not published (step 23b)
-    /// How far the moulding stands in front of the Dial Plate. The front's tallest part, the Earth's
-    /// dome, stands 17.6 mm in front of the plate (q1 under it, 16.9 mm), so the cover's plate,
-    /// behind the lip, is 2.9 mm clear of it; with the 354 ring's lunar-day pointer lifting the
-    /// Moon's parts, 18.7 mm and 1.8 mm (`CoverClearanceTests` keeps at least 0.3 mm).
-    public static let mouldingDepth = 23.0  // chosen: not published (step 23b)
+    /// How far the moulding stands in front of the Dial Plate. The front's tallest part is the
+    /// Earth's dome, over q1 at its measured size; with the 354 ring's lunar-day pointer lifting
+    /// the Moon's parts, it stands 21.95 mm in front of the plate, so the cover's plate, behind the
+    /// lip, is 0.55 mm clear of it (`CoverClearanceTests` keeps at least 0.3 mm). Step 28 moved it
+    /// out 2 mm from 23, the least that keeps that clearance in whole millimeters (owner,
+    /// 2026-12-10: the dome only as tall as q1 needs).
+    public static let mouldingDepth = 25.0  // chosen: not published (step 23b; step 28)
     /// The moulding's lip front to back, and the wall's.
     public static var lipSpan: ClosedRange<Double> {
         (FrontLayout.plateFront + mouldingDepth - mouldingLip)...(FrontLayout.plateFront + mouldingDepth)

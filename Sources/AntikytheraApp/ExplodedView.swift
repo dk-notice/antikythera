@@ -79,7 +79,7 @@ struct ExplodedView: Equatable {
                           "Parapegma catch bearing": "Parapegma Plate", "Parapegma catch bearing, upper right": "Parapegma Plate",
                           "Parapegma rivet": "Parapegma Plate",
                           "Back Cover catch": "Back Cover", "Back Cover catch, bottom right": "Back Cover", "Front Cover moulding": "Front Cover",
-                                   "q1": "Moon pointer", "Moon phase sphere arbor": "Moon pointer", "Moon phase sphere": "Moon pointer"]
+                                   "q1": "Moon pointer", "Moon disc": "Moon pointer", "Moon phase sphere arbor": "Moon pointer", "Moon phase sphere": "Moon pointer"]
 
     /// How a part takes part in the explosion, with its span of depth (world z, millimeters).
     enum Shape: Equatable {

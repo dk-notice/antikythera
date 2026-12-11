@@ -391,12 +391,13 @@ public enum Connections {
         // drawn turns the axle.
         part("Moon pointer", .moonPointer, .turnsWith("central arbor"), "central arbor")
         part("Earth's dome", .earthDome, .turnsWith("Moon pointer"), "Moon pointer")
+        part("Moon disc", .earthDome, .turnsWith("Moon pointer"), "Moon pointer")
         gear("q1", .meshesWith("b0"), "Moon phase sphere arbor")
         if case .differential = options.moonPhase {
             part("Moon phase sphere arbor", .moonPointer, .turnsWith("q1"), "Moon pointer")
         } else {
             part("Moon phase sphere arbor", .moonPointer, nil, "Moon pointer",
-                 [Gap("Carman & Di Cocco's gears from the mean Sun's tube to the sphere [CDC2016]", step: 34)])
+                 [Gap("Carman & Di Cocco's gears from the mean Sun's tube to the sphere [CDC2016]", step: 32)])
         }
         part("Moon phase sphere", .moonPointer, .turnsWith("Moon phase sphere arbor"), "Moon phase sphere arbor")
         // The lunar-day pointer's hub rides on the outermost tube passing up through it: the

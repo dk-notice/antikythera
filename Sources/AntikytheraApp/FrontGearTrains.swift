@@ -180,8 +180,8 @@ struct FrontGearTrains {
         tubes = try [FrontGearLayout.Tube.fixed, .mercury, .venus].map { tube in
             let from = FrontGearLayout.tubeStart(tube)
             let to = switch tube {
-            case .mercury: FrontDial.discMiddle("mercury")
-            case .venus: FrontDial.discMiddle("venus")
+            case .mercury: FrontDial.armMiddle("mercury")
+            case .venus: FrontDial.armMiddle("venus")
             default: FrontGearLayout.fixedTubeEnd
             }
             return (tube, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.tubeRadius(tube), length: to - from)),

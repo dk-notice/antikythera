@@ -19,7 +19,8 @@
 /// 2026-12-08): the Front Cover with its moulding, and the Back Cover with its catches. The
 /// slots in the case's walls the Back Cover's bolts run into stay with the case.
 ///
-/// And the Earth's dome over the Moon pointer's hub (step 26c), which hides the phase gearing in
+/// And the Earth's dome over the Moon pointer's hub (step 26c), with the Moon's disc under it
+/// (step 28), which hide the phase gearing in
 /// the hub: shown by default, as the 2021 model has it, and switched on its own (owner,
 /// 2026-12-09), not with the ring display.
 enum Plate: String, CaseIterable, Comparable {
