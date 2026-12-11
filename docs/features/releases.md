@@ -110,7 +110,7 @@ Once per Mac, it needs:
 
 ## Not checked
 
-- Opening the download on a Mac that never built it: planned for step 28g. The quarantine check
+- Opening the download on a Mac that never built it: planned for step 28i. The quarantine check
   above stands in for it.
 - How the icon looks in the Dock and Finder at every size.
 

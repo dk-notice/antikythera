@@ -83,6 +83,14 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   2026-12-06; **Planned: step 31**).
 - **Used patina** (**Planned: step 30**, the age setting's "used")**:** slight darkening in recesses and wear on edges, as a working instrument would
   have; a material setting on the plain bronze.
+- **b1 and Fragment D in finer detail** (owner, 2026-12-10: parked until after v1.0, from an
+  outside review): b1's Spoke B bearing at 6.6 / 9.7 mm and Spoke C's 4.3 mm hole in its
+  18.1 mm ring [FJ2012 §2.6], not today's chosen 2.0 mm for both (`SpokeLayout.b1`); Spoke D's
+  block tapered 5.5 → 5.0 mm with its 1.4 mm hole [F2021-SI Fig. S12d; FJ2012 gives 5.6 → 5.1];
+  the pillars' retaining-pin holes [F2021-SI §5.2]; r1's stepped square-to-round arbor
+  [F2021-SI §5.3, Fig. S13]. Not wanted from the same list: Spoke A's countersink (owner,
+  2026-12-08); the rivets and Fragment 3's moulding profile stay known limits (`frame.md`,
+  `case.md`), the profile being unpublished.
 - **IJ2019's reading of the Back Plate Inscription** (owner, 2026-12-09: IAM2016's index rows and glyph scheme kept): Iversen
   & Jones's newer edition [IJ2019] adds a line (its 20, a barred Δ) and reads a barred Ω before
   the symbol in its line 31, and no Ψ in its line 38. The barred Ω is a glyph with only a lunar

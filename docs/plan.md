@@ -95,14 +95,23 @@ known faults fixed, then the checks and the first public release.
   longer passes through its battens nor the Back Cover's bolts through the walls, and the test that
   no part passes another extended to the case's parts; and every turning part checked against the
   case's walls, ledge and battens over `CoverClearanceTests`' dates and options.
-- **28e — q1 at its measured size** (owner, 2026-12-10, from an outside review): q1 drawn with
+- **28e — q1 at its measured size, and the planet rings opened** (owner, 2026-12-10, from two
+  outside reviews). The rings (owner, 2026-12-10, second review's F6): today the seven display
+  outputs (date, Saturn, Jupiter, Mars, Sun, Venus, Mercury) are solid discs stacked 0.3 mm apart
+  (`FrontDial.swift`, 1.8 mm deep), recorded in `front-dial.md` as our reading of "turned by".
+  F2021 says "nested tubes with arms supporting the rings" (abstract) and F2021-SI "annular
+  rings" (§6.4.1); its Fig. 6f shows open rings, a see-through center, and arms at staggered
+  depths behind. So: open rings with their faces flush, narrow gaps between them, each held from
+  behind by arms on its tube; the decision in `front-dial.md` rewritten. That frees only ~1.8 mm:
+  the dome's height is set mainly by the Front Cover. q1: drawn with
   its measured outer radius, 5.3 ± 0.2 mm [F2006-SN Notes 3, p.14], not today's chosen 3.19 mm
   (`FrontGearing.bevelPitch`), and b0 grown to mesh it. A first look: the Moon's parts stand
   about 2 mm higher (b0 reaches further below the axle), the Earth's dome about 2 mm higher to
   cover q1 (nearer F2021 Fig. 7's half sphere), so the Front Cover about 4 mm further out
   (`Case.mouldingDepth`, chosen). To settle in its proposal: where the extra depth goes, and
   the reference pictures to re-approve with the owner (`FrontDialStackTests`,
-  `CoverClearanceTests`).
+  `CoverClearanceTests`). Rings and q1 are one step because both move the front's depths and
+  re-approve the same pictures.
 - **28f — M1 and M2 Macs** (owner, 2026-12-10, reversing that morning's "not now" once the fix
   turned out small): the studio light converted to 16-bit floats on the GPU at launch, so no
   32-bit float filtering is needed and `StudioEnvironment`'s M3-only guard goes; the same
@@ -111,7 +120,54 @@ known faults fixed, then the checks and the first public release.
   32-bit copy). Checked here by forcing the 16-bit path on an M3-or-later Mac against the
   reference pictures, then on M1 and M2 Macs by testers the owner knows, with a signed build
   before v1.0. Then the README, `releases.md` and `CLAUDE.md` say Apple silicon again.
-- **28g — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
+- **28g — Markings and evidence tags corrected** (owner, 2026-12-10, from an outside review of
+  fidelity to F2021; each point checked against the papers):
+  - **Zodiac scale turned the right way out:** degree strokes from the zodiac's inner edge
+    (66.54 → 69.54 mm), the groove along their outer ends [IAM2016 §3 n.7], the Parapegma index
+    letters "outside and immediately clockwise" of their strokes [IAM2016 §3.1] (about 70.3 mm),
+    the sign names further out (about 72.3 mm), so a letter mid-sign (Libra's Β, Γ, Δ) misses
+    its name. Today it's inverted (`FrontDialLayout.zodiacLines`, `ParapegmaInscription`
+    index letters at 72.15 mm between strokes). `indexLettersFitBetweenTheStrokes` is redefined
+    for the new layout (a deliberate change, named in the proposal), and `parapegma.md`'s
+    decision and "Not checked" rewritten.
+  - **Saros "3" and "4" left blank** (owner, 2026-12-10, reopening that morning's "stay digits":
+    F2014-SI itself says the real symbols "would not have been at all likely" to look so): the
+    glyphs in cells 214 and 219 keep their eclipse marks with no index letter; the readout and
+    `--glyphs` still name them. `lettering.md` and `eclipse-glyphs.md` rewritten.
+  - **No editorial overbars on the Front Cover** (owner, 2026-12-10): IAM2016 §2.4 p.60 says
+    numerals on the bronze are "as a rule" not overstruck, the one exception BCI II.3, whose bar
+    over σλ stays. `barsSitOverTheirOwnLetters` changes with it.
+  - **The Saros fiducial mark:** the short radial line inside the innermost turn at 3 o'clock,
+    one of four presumed at 90° [IAM2016 pp.188–189; J2020 §2], drawn and tagged surviving.
+  - **Numbers and text:** f1 at F2006-SN's 13.6 / 14.6 mm (tip average 14.0 ± 0.2, Notes 3
+    p.14), not Table S8's, which looks like a typo (its 12.9 repeats e6's), if `e4 ~ f1` still
+    meshes; the Exeligmos hub 5.4 mm across, as its own comment cites [FJ2012 §2.8]; the
+    one-letter gap in Parapegma col. ii x+8 [IAM2016 p.87]; stale comments in `LetteringShape`
+    (the plates were serifed, no lunate sigma) and `LunarRing` (step 7 doesn't draw its gears).
+  - **Evidence tags:** the crank axle reconstructed (only a1's socket survives); the Metonic
+    pointer's bracket and cap, the r1 arbor (Fragment D, F2021-SI §5.4), the fixed tube
+    (F2021-SI §6.2.6) and the k1 pin (FJ2012 Fig. 9) raised; arbor p and the Callippic arbor
+    hypothetical; the two Parapegma rivets named apart, only the one at the midpoint of PP2's upper
+    edge (Fragment 20) surviving [IAM2016 §3.9]. Unchanged under the "any piece survives" rule: the pillars and
+    the Exeligmos pointer. The back scales' dividers are split only if a source lists the
+    surviving cells. `evidence-view.md` updated with it.
+- **28h — Back hardware as found** (owner, 2026-12-10, same review):
+  - **Solid gears:** no spokes but b1's. Today every gear with a root radius of 12 mm or more
+    gets four (`SpokeLayout.back`, step 4a's look-through choice), 13 surviving back gears and
+    the large front ones among them; no paper gives any other gear spokes. k1's axle, now "on
+    e3's first spoke", is re-placed on solid e3.
+  - **Hollow tubes:** the nested front tubes and the Mercury pipe drawn as tubes with their
+    chosen 0.5 mm walls (`RingShape`), solid only for the Moon's arbor and pins.
+  - **The spiral pointers' cap and bracket** [ASCE2014 §2.1, Figs. 3–5]: the shaft ends in a
+    stepped cap between the Back Plate and the bar (today it passes through the bar), a
+    two-sided bracket round the cap with the bar sliding through its upper holes and a square
+    pin through its lower, and the small arrow pin above the guiding pin at the tip. The bar
+    moves back to make room; the small pointers keep clear (`CoverClearanceTests`).
+  - **e3 and e4 one piece** [J2017 p.219], with k2 held by a bridge pinned to a lug on e3, part
+    of which survives [FJ2012 §2.4.3, Fig. 9]; the four "e4 posts" and the cantilevered "k2
+    bracket" go. The bridge's sizes stay chosen (unpublished); e5 keeps its clearance from e3.
+    `back-gearing-3d.md` and `connections.md` rewritten.
+- **28i — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for
   the web version first (owner, 2026-12-10), with the architecture table's change in `CLAUDE.md`:
   - `ArchitectureTests` fails when Mechanism, ModernSky or Geometry uses an Apple-only framework
@@ -146,7 +202,7 @@ Outlines; the batch's proposal settles the details.
   (cmap, loca/glyf with composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and
   Core Graphics; the fallback-font rescaling in `LetteringShape` removed (Aegean has every
   letter). Small helpers on the standard library's SIMD types in place of Apple's `simd`. Every
-  reference picture with letters re-approved with the owner. Step 28g's exception list emptied.
+  reference picture with letters re-approved with the owner. Step 28i's exception list emptied.
 - **W3 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
   as plain number arrays, and our own small WASI shim in JavaScript (no JavaScriptKit).
   The front dial's depth stack and `q1Spin` (`FrontDial.swift`, `BackDialPointers.swift`, about
