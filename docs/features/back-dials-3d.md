@@ -333,7 +333,7 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 - The back plate and the front plate are shown by default (owner, 2026-12-06;
   [front-dial.md](front-dial.md)).
 - The small pointers' tails end a millimeter past their hubs, 3.7 mm from the axis, as they
-  did before the hubs took the surviving one's 5.4 mm (owner, 2026-12-11).
+  did before the hubs took the surviving one's 5.4 mm (recommended, owner OK'd, 2026-12-11).
 - The two slots cut as one continuous hole, since the layout makes their ends meet (step 5b).
 - The scale outside the slot, the last strip as wide as the others [IAM2016 p.140] (step 5b).
   Kept in step 37 (owner, 2026-12-11): a narrower last strip was planned, to give the Back Plate

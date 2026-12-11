@@ -329,7 +329,7 @@ public enum BackDialLayout {
     }
 
     /// From the axis to the tail's end: a millimeter past the hub, as before the hubs took the
-    /// surviving one's size (owner, 2026-12-11).
+    /// surviving one's size (recommended, owner OK'd, 2026-12-11).
     public static let smallPointerTail = smallPointerHubRadius + 1  // chosen: not published
     /// The Exeligmos pointer's hub is 5.4 mm across [FJ2012 §2.8]; the Games and Callippic
     /// pointers' are lost and taken the same (owner, 2026-12-11, step 35).

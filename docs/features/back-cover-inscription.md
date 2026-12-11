@@ -190,7 +190,10 @@ line's Greek letters stay where `lettering` puts them.
   would be seen at once (owner, 2026-12-09). (Step 25c.)
 - Height: Part II's Fragment A lines centered on the Exeligmos dial, Part I straight on above;
   margin 2 mm from the cover's edge for both parts (owner, 2026-12-09). (Step 25c.)
-- IAM2016's edition, as F2021-SI Table S1 reproduces it. (Step 25c.)
+- IAM2016's edition, as F2021-SI Table S1 reproduces it (step 25c), with the one letter the
+  2021 authors revise: Part I line 26's uncertain ε is engraved as their uncertain α, "to match
+  the word Παρά" [F2021-SI p.6] (recommended, owner OK'd, 2026-12-11). The line's English stays
+  IAM2016's translation.
 - Only surviving letters drawn, each in its own place, as the Back Plate Inscription's, so a later
   evidence view can add the restored ones in place. (Step 25c.)
 - The lines are placed from the Exeligmos dial's center (`i`) and the cover's left edge

@@ -506,15 +506,7 @@ surviving) agree. What differs or is open:
   more into the text than it says; step 41 draws the rays (owner, 2026-12-11).
 - **One letter in the Back Cover Inscription.** In line 26 the 2021 authors revise an
   uncertain ε to an uncertain α, "to match the word Παρά" [F2021-SI p.6]; the app engraves
-  IAM2016's ε (`BackCoverInscription`).
-
-*Published, but recorded here as chosen (the values already agree)*
-
-- Mercury's disk, 1.0 mm thick: "the planetary disks" [F2021-SI §6.2.2].
-- The spoke each Circular Plate mechanism is in line with: [F2021 Fig. 3f]'s first column,
-  the spoke column of Fig. 3e carried on (A Saturn, B Jupiter, C Mars, D true Sun).
-- The planet rings' "no physical evidence" is cited to [F2021-SI p.2], which says it of the
-  Callippic dial only; p.2's "some are hypothetical additions" is the nearer wording.
+  that α (`BackCoverInscription`; recommended, owner OK'd, 2026-12-11).
 
 *In the text and not drawn*
 

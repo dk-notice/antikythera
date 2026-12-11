@@ -88,20 +88,6 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   show in `one-train.png` and `labels.png` too. Step 34 re-made `one-train.png` (its recipe is
   now under it), `labels.png` (the page's command, cropped by eye) and both `circular-plate`
   pictures. To do: re-make the front dial's pictures.
-- **Three records the 2021 text corrects** (**Planned: the light session before step 50**;
-  2026-12-11, the line-by-line reading in `docs/research.md`): `FrontGearLayout.Layer.thickness`
-  marks Mercury's disk "chosen: as Venus's", but 1.0 mm is published for "the planetary disks"
-  [F2021-SI §6.2.2]; `FrontLayout.Ring.isHypothetical` and `docs/features/layout.md` (under the
-  rings' table) cite [F2021-SI p.2] for the planet rings having no physical evidence, which
-  that page says of the Callippic dial only; `CircularPlateLayout.spoke`'s comment could cite
-  [F2021 Fig. 3f], which gives each mechanism's spoke. To do: correct the two comments and the
-  citation (p.2's "some are hypothetical additions", or the page where the rings are inferred
-  from the Back Cover Inscription).
-- **One letter of the Back Cover Inscription's line 26** (**Planned: the light session before
-  step 50**; 2026-12-11, same reading): the 2021 authors revise IAM2016's uncertain ε to an
-  uncertain α, "to match the word Παρά" [F2021-SI p.6]; `BackCoverInscription` engraves ε. To
-  settle first: whether the inscriptions follow IAM2016's edition throughout or take 2021's
-  revisions where it makes them.
 - **A doc picture shows the spiral pointers' old round hubs** (2026-12-11, step 35):
   `docs/features/evidence-dials.png` was captured from the window with the case shown, and its
   page gives no recipe (the `--render` line under it is `evidence-back.png`'s). Step 35 re-made
