@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (step 27k done, v0.5; plan renumbered)
+Updated: 2026-12-10 (step 27k done, v0.5; plan renumbered; test-suite review)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -33,6 +33,12 @@ Keeping it short without losing anything:
   37, except the GPU-error flake, which is watched (`docs/bugs.md`).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
   gave steps 28–30; its b1 and Fragment D details are step 53.
+- A test-suite review (2026-12-10, not a numbered step): a full run's tests 253.6 s to 19.7 s
+  (one shared scene for the App tests, a faster label test), eight duplicate tests removed,
+  `scripts/test.sh` with its own build folder, one run at a time and a 60 s budget
+  (`docs/testing.md`, "Keeping the suite lean"). The workflow half (when to run what, the guard
+  accepting a push when nothing tested changed, a test-tidying skill) goes into the template
+  first and arrives with the next `/update-from-template`: under "Workflow changes to upstream".
 
 ## Decisions that steer future work
 
@@ -75,6 +81,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   - Plates: each can be shown or hidden, to see the gearing.
 - After v1.0: the web version, then Explained, then Real light; Real light without ray
   tracing; age a setting, new or used (owner, 2026-12-10: `docs/plan.md`, batches 8–10).
+- Tests (owner, 2026-12-10): a full run's tests within 60 s (`scripts/test.sh` warns above it);
+  the suite reviewed for duplicate, low-value and slow tests at each batch end; the shared
+  testing workflow written in the template first, then pulled here.
 
 ### Rules a step in any area can break
 
@@ -169,7 +178,14 @@ Each feature page's "Known limits" holds them; the ones a stranger meets first:
 Changes to how we work that aren't specific to this project, to copy back into
 `dk-notice/claude-project-template`. Delete a line once it's been copied.
 
-(None yet.)
+- The testing workflow agreed 2026-12-10, written out exactly for the template session in its
+  notes (`template-testing-rules.md`): the guard accepting a push to `main` when no test input
+  (`Sources/`, `Tests/`, `Package.swift`, `Package.resolved`, `scripts/test.sh`) changed since the
+  last full pass; the step skills' what-runs-when (the changed area while building, the full
+  suite before the review and after code fixes, none for docs); "Writing a test" additions (name
+  the fault, search first, share expensive setup, a test over a second says why); the review
+  flagging duplicate or slow new tests; a `/tidy-tests` skill and a "Tests still lean"
+  batch-end check. Delete this line once the template update brings them in.
 
 ## Where things are
 
