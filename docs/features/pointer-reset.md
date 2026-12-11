@@ -4,7 +4,7 @@
 
 When a spiral pointer's follower pin reaches the outer end of its slot, something has to bring it
 back to the inner end for the next cycle. On the original, the user lifted it back by hand: the
-whole pointer slid through its hub [ASCE2014 §2.1]. The app does it one of two ways:
+whole pointer slid through its bracket [ASCE2014 §2.1]. The app does it one of two ways:
 
 - **Automatic** (the default): the pin jumps back by itself the moment the cycle ends.
 - **Manual**: the pin stops at the outer end of the slot, and the pointer with it, until you reset

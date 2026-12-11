@@ -99,3 +99,7 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   uncertain α, "to match the word Παρά" [F2021-SI p.6]; `BackCoverInscription` engraves ε. To
   settle first: whether the inscriptions follow IAM2016's edition throughout or take 2021's
   revisions where it makes them.
+- **The small pointers' tails are nearly hidden** (2026-12-11, step 35's review): the hubs grew
+  from 4 to 5.4 mm across (the surviving Exeligmos hub's size) while the tail stays 3.0 mm from
+  the axis (`BackDialLayout.smallPointerTail`, chosen in step 5b), so 0.3 mm of tail shows
+  where 1 mm did. To decide: lengthen the tail, drop it, or leave it.

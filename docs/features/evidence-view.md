@@ -10,11 +10,11 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
     b1's central disk and spoke rivets and Spoke C's raised flat, the Main Plate with b1's brackets
     and spacers and d2's spacer, k2's bridge and its lug, the crank's axle, the wooden case and the Main Plate's battens,
     the Parapegma Plates and their rivets, the Dial Plate's lower left catch and the upper right
-    bearing, the Front Cover's plate, the Back Cover and its bottom right catch, the Metonic pointer, and the Exeligmos pointer,
+    bearing, the Front Cover's plate, the Back Cover and its bottom right catch, the Metonic pointer with its arbor's end, head cap and bracket, and the Exeligmos pointer,
     whose hub survives);
   - **blue steel**: it is lost, but the evidence requires it (m3, n1 and n3, the Strap and the
-    Circular Plate, the arbors behind b1, the Saros and Games pointers and the spiral pointers'
-    hubs, the calendar ring's peg, the Date tube, the Date and Moon pointers, the rails behind the Parapegma
+    Circular Plate, the arbors behind b1, the Saros and Games pointers, the Saros pointer's head cap,
+    bracket and arbor's end and both brackets' pins, the calendar ring's peg, the Date tube, the Date and Moon pointers, the rails behind the Parapegma
     Plates, the Front Cover's moulding, the other catches and bearings, the inscriptions'
     restored letters, the dials' lost markings and the sink's floor round the lost holes);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's

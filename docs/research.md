@@ -234,6 +234,7 @@ The period-relation errors per synodic cycle and per year are tabulated for ever
 | Front Cover plate | 128.8 mm square (proposed), framed by a moulding like Fragment 3's, "38.3 mm high". Read as how far the frame stands out from the Dial Plate (owner, 2026-12-10, step 30). The piece itself is about 53 mm long and 34 mm across, on the millimeter paper under it in NYU's PTM 20 (by eye, ±1 mm), so 38.3 mm is neither of its outline's sizes but a measure of its profile, the S-shaped section in Fig. S5b, which the reconstruction in Fig. S5c stands front to back. As printed, the section is 1.36 times as tall as it spreads (470 : 345 pixels at 200 dpi), so a frame standing 38.3 mm spreads about 28 mm | \[F2021-SI p.12, Fig. S5\]; \[NYU-PTM 20\] |
 | Back Cover plate | About 2 mm thick, about the faces' width, inscribed on its inside; held off the back plate by the back dials' pointers; no hinges found; a sliding catch in its bottom right corner (Fragment F), though that piece may be from another plate | \[IAM2016 §5.1, §5.2\]; \[FJ2012 §1.4.1\] |
 | Pointers (2012 model) | 68.7 × 2.0 × 1.2 mm; surviving Metonic pointer fragment 55.0 × 4.2 × 2.2 mm (ASCE2014 §2.1 measures it "approximately 52 × 4.3 × 2.3 mm or slightly larger", the size the code uses), and the broken-off Exeligmos pointer's hub, 5.4 mm across, about 1.0 mm thick; no other pointer survives | \[FJ2012 §2.8\] |
+| Spiral pointers' fixing (the Metonic's, in Fragment B) | The shaft "trimmed to a square-shaped end", 3.3 mm a side; on it a head cap of "three cylindrical segments: a narrow end, a wider middle segment, and an even wider disc", the disc cut to two flats and bearing four unexplained "quadrant cavities"; a bracket, "a rectangular base with two orthogonal sides", each side with a larger upper hole the pointer slides through and a lower one for a square pin, 1.5 mm, "today lost", that passes through the disc; at the tip "a small vertical rectangular guiding pin" and above it "a horizontal arrow-shaped cylindrical pin". Only 3.3, 1.5 and the pointer's 2.3 mm are dimensioned. Measured on the section drawing by its 2.3 mm pointer (step 35): narrow end 6.2 mm across and 1.3 long, middle segment 7.7 across and 1.05 long, disc 2.8 thick and 10.8 between its flats, base 1.27 thick, sides 2.05 thick and standing 0.94 past the pointer, pin 16.8 long, round shaft 4.4 across, the pointer 0.11 clear of the disc, the tip 2.4 long, the arrow pin 0.9 across and reaching 1.75 past the tip. The Saros pointer's: "a similar construction is thought to have existed" | \[ASCE2014 §2.1, Figs. 4–5\] |
 | Olympiad gearing | o1 pitch radius 12.5 mm; axes n to o 24.4 mm apart | \[F2008-SI §3.6\] |
 | Inscriptions | Letters 1.2–2.7 mm high | \[FJ2012\] |
 
@@ -612,7 +613,9 @@ that says something, and cite it:
 1. **F2021 and F2021-SI, in words and numbers.**
 2. **The paper F2021 cites for that part**, where F2021 is silent: W2006 for the Moon phase
    cylinder (Fragment C), IAM2016 and IJ2019 for the dials and inscriptions, ASCE2014 for the
-   back spiral pointers, FJ2012 for sizes, F2006/F2006-SN and F2008/F2008-SI for the back gearing
+   back spiral pointers (at one remove: F2021 cites IAM2016 for the back dials, which cites
+   ASCE2014 for the pointer; F2021 itself says nothing of how the pointers are built, and no
+   other source describes it), FJ2012 for sizes, F2006/F2006-SN and F2008/F2008-SI for the back gearing
    2021 adopts, F2014 for the epoch and eclipses.
 3. **A measurement on a 2021 figure** (F2021 Figs. 6–7, F2021-SI Figs. S24–S25), marked as
    measured. These are artist's renders: good for layout, not for sizes, and a shape seen only in

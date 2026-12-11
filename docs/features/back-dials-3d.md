@@ -10,8 +10,9 @@ rims and dividers. The 51 eclipse glyphs are engraved in their Saros cells as Gr
 ([eclipse-glyphs.md](eclipse-glyphs.md)). The other inscriptions of the dials are engraved too,
 in Greek capitals: every Metonic cell's month, with the year number in each year's first month;
 the skipped day of each 29-day month, inside the innermost turn; the Games dial's year numbers
-and festivals; and the Exeligmos dial's hours. Each spiral pointer's follower pin rides in the slot,
-in the turn its reading is in. When a cycle ends, the pin goes back from the outer end of the slot
+and festivals; and the Exeligmos dial's hours. Each spiral pointer stands off the plate on a head
+cap and bracket and slides through the bracket, so that the guiding pin under its turned-down tip
+rides in the slot, in the turn its reading is in. When a cycle ends, the pin goes back from the outer end of the slot
 to the inner end, by itself or, with the manual reset, when you reset it
 ([pointer-reset.md](pointer-reset.md)). The back plate is shown by default.
 
@@ -107,24 +108,55 @@ the modern readings [IAM2016 §4.4], in capitals without accents:
 The Metonic day the pointer shows is in the readout as `metonic day:`
 ([back-gearing.md](back-gearing.md)).
 
-**The spiral pointers.** The surviving Metonic pointer is about 52 × 4.3 × 2.3 mm, with the
-follower pin at its end. The whole pointer slid through its hub so the pin could follow the slot
-[ASCE2014 §2.1]. The Saros pointer is lost and drawn as a copy of the Metonic one. Here each spiral pointer is a bar 4.3 mm wide and 2.3 mm thick. It is 77.25 mm
-long, enough to reach across its hub (5 mm radius) with the pin in the outermost turn. Its tip and pin stand at
-`BackDialLayout.followerPoint`: in the slot, on the line from the axis at the pointer's angle,
-in the turn the reading is in. The reading wraps from the last cell to the first, so the pin
-jumps back to the inner end. This is the automatic pointer reset (the default); the manual one
-stops the pin at the slot's end ([pointer-reset.md](pointer-reset.md)). With the pin on an inner turn, the far end of the bar sticks out past the hub.
+**The spiral pointers.** The surviving Metonic pointer is about 52 × 4.3 × 2.3 mm. At its end
+"a small vertical rectangular guiding pin" followed the slot, and right above it "a horizontal
+arrow-shaped cylindrical pin" pointed at the scale's divisions. The whole pointer slid at its hub
+end so the pin could follow the slot [ASCE2014 §2.1]. The Saros pointer is lost and drawn as a
+copy of the Metonic one. Here each is a bar 4.3 mm wide and 2.3 mm thick, 80.7 mm from the
+guiding pin to its far end: enough to pass through both sides of its bracket, and a millimeter
+on, with the pin in the outermost turn. The pin stands at `BackDialLayout.followerPoint`: in the
+slot, on the line from the axis at the pointer's angle, in the turn the reading is in. The
+reading wraps from the last cell to the first, so the pin jumps back to the inner end. This is
+the automatic pointer reset (the default); the manual one stops the pin at the slot's end
+([pointer-reset.md](pointer-reset.md)). With the pin on an inner turn, the far end of the bar
+sticks out past the bracket.
+
+**What carries a spiral pointer** (`SpiralPointerFixing`, step 35), as found at the hub end of
+the Metonic pointer in Fragment B and reconstructed in the paper's Fig. 5 [ASCE2014 §2.1]. From
+the plate out:
+
+- *The shaft's end.* A round shaft 4.4 mm across from the plate, trimmed to a square tip 3.3 mm
+  a side. Inside the plate and the machine the shaft stays the 2 mm of every back arbor.
+- *The head cap*, on the square tip: three cylinders, a narrow end (6.2 mm across), a wider
+  middle segment (7.7 mm) and a disc 2.8 mm thick, cut to two flats 10.8 mm apart that face along
+  the pointer. The disc's outer face has the four quarter-ring cavities the paper found on the CT
+  and couldn't explain.
+- *The bracket:* a base under the disc, round the middle segment, and two upright sides against
+  the flats, 15 mm from end to end. Each side has two holes: the pointer slides through the
+  upper, larger one, resting 0.1 mm clear of the disc.
+- *The pin:* a square pin, 1.5 mm a side, through the sides' lower holes and through the disc,
+  fastening bracket to cap. Lost on the original.
+- *The tip:* the bar turns down to 0.3 mm from the plate in a block 2.4 mm long. The guiding pin,
+  1.0 mm square in the 1.5 mm slot (chosen), reaches from it to the plate's middle. The arrow
+  pin, 0.9 mm across, points outwards from the block just above the plate, ending in a cone
+  1.75 mm out.
+
+Only the square tip's 3.3 mm, the pin's 1.5 mm and the pointer's 2.3 mm are dimensioned in the
+paper. The other sizes were measured on its section drawing (Fig. 5, middle) by the 2.3 mm
+pointer, and are in [research.md](../research.md#dimensions-and-rendering-references). Four are
+chosen, because the section doesn't show them: the disc's round part (12.6 mm across), the
+bracket's width (13 mm), the cavities' size and depth, and the 0.1 mm of play in the holes.
 
 **The small pointers** turn on their axes: a bar from 3 mm behind the axis to 1 mm short of the
-rim, on a hub of 2 mm radius; 1.6 mm wide and 1 mm thick, all chosen. Of the small pointers
-only the Exeligmos pointer's broken-off hub survives, 5.4 mm across and about 1.0 mm thick
-[FJ2012 §2.8].
+rim, 1.6 mm wide and 1 mm thick (chosen), on a hub 5.4 mm across. Of the small pointers only the
+Exeligmos pointer's broken-off hub survives, 5.4 mm across and about 1.0 mm thick [FJ2012 §2.8];
+the Games and Callippic pointers' hubs are taken the same.
 
-**Depths**, front to back behind the plate's back face (`BackDialPointers`): the engraved lines
-(0.05 mm proud); 0.3 mm behind the face, the small pointers (1 mm); another 0.3 mm, the spiral
-pointers (2.3 mm); then their hubs (1.2 mm), each on a short shaft out from the plate. Each spiral
-pointer's pin, 1.0 mm square in the 1.5 mm slot (chosen), reaches forward to the plate's middle.
+**Depths**, behind the plate's back face: the engraved lines (0.05 mm proud); 0.3 mm behind the
+face, the small pointers (1 mm) and the spiral pointers' tips and arrow pins; the caps' narrow
+ends from 0.3 mm; the brackets' bases from 1.4 mm; the bars from 5.6 to 7.9 mm; the tops of the
+brackets' sides at 8.8 mm, the deepest part of the back, which the Back Cover rests 0.3 mm clear
+of ([case.md](case.md)).
 
 **Colors.** Pointers are a darker bronze than the plate (`Material.darkBronze`): the renderer
 casts no shadows, and bronze on bronze showed only as a thin edge. Engraved lines are a dark
@@ -135,13 +167,16 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 
 - `Sources/Mechanism/BackDialLayout.swift`: `followerPoint`, `distanceToSlotLine`,
   `cellDividers`, `scaleOuterEdge`, the pointers' sizes; `BackDials.pointerAngle(on:)`
+- `Sources/Mechanism/SpiralPointerFixing.swift`: the sizes and heights of the shaft's end, the
+  head cap, the bracket, the pin and the tip
 - `Sources/Geometry/BackPlateShape.swift`: the plate with its slot and the dial arbors' holes
 - `Sources/Geometry/BackScalesShape.swift`, `EngravingShape.swift`: the engraved lines
 - `Sources/Mechanism/GlyphMarks.swift`: `Lettering`, `BackDialLayout.glyphMark` (where each
   glyph's letters go); `Sources/Geometry/LetteringShape.swift`: the letters' meshes
 - `Sources/Mechanism/BackDialInscriptions.swift`: the months, years, skipped days and small
   dials' words, and where each goes; `MetonicCalendar.swift`: the skipped days
-- `Sources/Geometry/PointerShape.swift`: the pointers' meshes
+- `Sources/Geometry/PointerShape.swift`: the pointers' meshes;
+  `SpiralPointerFixingShape.swift`: the shaft's end, the head cap, the bracket and the pin
 - `Sources/AntikytheraApp/BackDialPointers.swift`: placing the pointers for a moment, the depths
 - `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift`: the plate's parts and its default
 - `Sources/Renderer/Material.swift`: `darkBronze`, `engraving`
@@ -159,7 +194,24 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
     axis, and keeps 0.75 mm from both slots' center lines along its length.
   - `cellLinesSpanTheStripBetweenTurns`: more than nine lines in ten span the full strip, and
     none is longer.
-  - `spiralPointerReachesAcrossItsHub`.
+  - `spiralPointerReachesThroughItsBracket`.
+- `SpiralPointerFixingTests`:
+  - `thePartsStackAndFitAsTheSectionDrawsThem`: the cap's cylinders widen in turn, the square
+    tip fits the narrow end, the pin passes through the disc under the cavities and sticks out
+    of both sides, the pointer rests just clear of the disc and the sides close over it.
+  - `tipAndBracketClearTheSmallPointers`: at every quarter cell of both spirals, the turned-down
+    tip with its arrow pin stays more than 0.3 mm outside the circle each small pointer sweeps;
+    so does the circle each bracket sweeps.
+- `SpiralPointerFixingShapeTests`: every piece faces outwards, the pin and the arrow pin hold
+  what their sizes say, and the cap holds between half and nine tenths of its solid cylinders.
+- `CoverClearanceTests/eachSpiralPointerStandsOnItsCapAndBracket`: in the drawn scene, the cap
+  behind the plate, the pin within the cap, the bar behind the cap, the sides past the bar, the
+  guiding pin in the slot, the bracket on the axis.
+- Close-ups from the live window over the control channel on 205 BC August 25 and 191 BC
+  March 1 looked at: the bar passing through both sides of the bracket, the disc with its
+  cavities between them, the cap's steps and the pin's ends from the side, the tip down at the
+  slot with the arrow pin pointing out, the Saros bar slid nearly to its end on an outer turn;
+  with the evidence view, the Metonic set bronze and the Saros set blue (one-off, step 35).
 - `GlyphMarkTests`:
   - `eachMarkSaysWhatItsGlyphSays`: every glyph's lines are Σ, Η and its index letter as the
     glyph has them, the bar only on the second alphabet.
@@ -215,7 +267,7 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   was looked at: the letters read upright at 12 o'clock and are not mirrored (one-off, step 5c).
 - No test covers the cell lines' 0.3 mm clearance from the other slot (the glyph letters' is
   covered by `GlyphMarkTests`), the last turn's outer edge, the small
-  dials' dividers, the Exeligmos dial's rim against the Saros slot, or that the pointers clear each other and the plate front to back; only
+  dials' dividers, the Exeligmos dial's rim against the Saros slot, or that the two spiral pointers clear each other; only
   that every cell line keeps 0.75 mm from both slots' center lines.
 - How the pointers look moving in the window (only still frames were looked at).
 
@@ -234,6 +286,12 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 - With the evidence view's tint, the letters the edition reads keep their engraving color and the
   cells reconstructed from the calendar's cycle are blue ([evidence-view.md](evidence-view.md)).
 - Through the slot you see whatever is behind the plate: gears, or the background.
+- The spiral pointers' shafts are 4.4 mm across only behind the plate; the plate's hole and the
+  arbor inside the machine stay 2 mm, a chosen size no source gives.
+- The two spiral pointers can meet where the two slots end: with the manual reset, both stop
+  there until reset, and are drawn through each other (`docs/bugs.md`).
+- The small pointers' tails show only 0.3 mm past their hubs since the hubs took the surviving
+  one's 5.4 mm (`docs/tweaks.md`).
 
 ## Decisions
 
@@ -247,8 +305,18 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   moved apart instead: F2008's 150 mm between the dials' centers and Voulgaris et al.'s 154 mm
   stretch the measurements IAM2016 adopts. A split Metonic cell takes its month's shortest form
   read on the dial (step 25a).
-- Spiral pointers long enough to reach across the hub from the outermost turn, so they stick out
-  past the hub from inner turns, as a sliding pointer must [ASCE2014 §2.1] (step 5b).
+- Spiral pointers long enough to reach through the bracket from the outermost turn, so they
+  stick out past it from inner turns, as a sliding pointer must [ASCE2014 §2.1] (steps 5b, 35).
+- The spiral pointers carried as ASCE2014 reconstructs the Metonic one: head cap, bracket, pin,
+  turned-down tip, arrow pin (owner, 2026-12-10; step 35). F2021 says nothing of how they are
+  built; ASCE2014 is the only source that does. Sizes not dimensioned there are measured on its
+  Fig. 5 section, so every height is in `SpiralPointerFixing` and the Back Cover's place follows
+  from it (`Case.backCoverStandOff`): it stands 9.1 mm behind the plate, 3.7 mm more than before.
+  The disc's cavities are drawn because they were found on the CT (owner, 2026-12-11). The
+  shaft is drawn 4.4 mm across from the plate out only (owner, 2026-12-11).
+- All three small pointers' hubs 5.4 mm across, the lost Games and Callippic ones copied from
+  the Exeligmos pointer's, the only one that survives (owner, 2026-12-11, step 35), rather than
+  the Exeligmos hub alone as first planned.
 - Pointers in a darker bronze, engraved lines as dark strips laid on the plate: no shadows or
   textures in the renderer (step 5b).
 - Glyphs marked as their Greek letters rather than symbols (owner, 2026-12-06); the second

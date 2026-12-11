@@ -41,7 +41,7 @@ bugs: they are under "Known limits" on the feature's page in
 - **Nothing checks the turning parts against the case's walls** (**Planned: step 43**; 2026-12-09, step 24's
   fresh-eyes review; a test gap, no fault seen): `CaseTests/nothingThatTurnsTouchesTheWood` takes
   the back gears only. Since step 23b the walls run on behind the back plate, where the back
-  pointers turn (today the spiral pointers' pin ends reach about 72.3 mm from
+  pointers turn (today the spiral pointers' arrow pins reach about 75.2 mm from
   their axes, the nearest wall 85 mm away, so clear), and the
   front's parts are checked against the rails' height only. A longer pointer or a ring moved out
   would reach a wall unnoticed. Fix: check every drawn turning part's box, over the dates and
@@ -60,3 +60,11 @@ bugs: they are under "Known limits" on the feature's page in
   strict `<` at line 170) the label can sit in a different row from run to run. Not seen on
   screen. Separate from the `PartLabels.build()` ordering entry above. Fix: try
   `[middleRow - step, middleRow + step]` in that order.
+- **The two spiral pointers can be drawn through each other** (2026-12-11, step 35's review; not
+  reproduced in a render, read from the code): the two slots end at one point, and under the
+  manual pointer reset a pointer whose cycle has ended stops there until it is reset
+  (`BackDialLayout.followerPoint` at a reading of `cells`). With both waiting, the Metonic and
+  the Saros pointer's tips, arrow pins and the ends of their bars stand in the same place. So
+  before step 35 too (the two bars shared a depth); the turned-down tips make it plainer. With
+  the automatic reset it needs both cycles to end within about half a month of each other. To
+  decide: what the original did there (nothing published says), or leave it as a known limit.

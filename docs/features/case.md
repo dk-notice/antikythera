@@ -117,9 +117,10 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     it off [IAM2016 §5.1]. No hinges have been found [IAM2016 §5.1]. Fragment F has a sliding
     catch in the cover's bottom right corner, like the Dial Plate's [FJ2012 §1.4.1, §3.9]; IAM2016
     §5.2 notes that piece bears no inscription and may come from another plate.
-  - **Drawn:** the box's inside less 0.25 mm all round, 2 mm thick, its inside face 5.4 mm
-    behind the back plate: 0.3 mm clear of the deepest back part, the Metonic pointer's bracket,
-    5.1 mm behind it. Four catches, built as the Dial Plate's (`CaseShape.sliding`), 8 mm in from
+  - **Drawn:** the box's inside less 0.25 mm all round, 2 mm thick, its inside face 9.1 mm
+    behind the back plate: 0.3 mm clear of the deepest back part, the tops of the spiral
+    pointers' brackets, 8.8 mm behind it (5.4 and 5.1 mm before step 35 stood the pointers on
+    their caps, [back-dials-3d.md](back-dials-3d.md)). Four catches, built as the Dial Plate's (`CaseShape.sliding`), 8 mm in from
     the cover's sides, the buttons on its back face and the bolts on its inside face, each bolt
     1.2 mm past the cover's edge into a slot 1.15 mm deep in the top or bottom wall. The walls are
     built as slabs round the slots (`CaseShape.slottedWall`).
@@ -272,9 +273,11 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   from the top (`CaseShapeTests` checks the drawn meshes). The case and its fixings move in the
   exploded view by `ExplodedView.anchors`, never stretched
   (`ExplodedViewTests/caseStaysAndItsFixingsGoWithTheirPlates`).
-- The covers' places are fixed numbers in `Case` (`backCoverStandOff`, `mouldingDepth`), not
-  worked out from the parts: a change that makes the front's stack taller, the back pointers
-  deeper or a pointer longer must keep `CoverClearanceTests` and `CoverTests` passing (owner,
+- The Front Cover's place is a fixed number in `Case` (`mouldingDepth`), not worked out from
+  the parts; the Back Cover's follows the spiral pointers' brackets
+  (`backCoverStandOff` is `SpiralPointerFixing.reach` and 0.3 mm, step 35). A change that makes
+  the front's stack taller, another back part deeper than the brackets or a pointer longer
+  must keep `CoverClearanceTests` and `CoverTests` passing (owner,
   2026-12-08: covers hidden by default, the Back Cover on catches into the walls).
 - The catches that survive are named apart by corner (`Case.catchName`, `catchBearingName`,
   `backCoverCatchName`), so each takes its own evidence class.

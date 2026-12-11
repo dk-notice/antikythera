@@ -51,8 +51,8 @@ back's depths, needed only the spacers added to the joining kinds.
   - **Crosswise parts** turn about an axis across b1's: the crank (a1, its axle and knob) and the
     phase device (q1, its axle and the phase sphere; the Moon's disc rides with the Moon pointer too).
     They are named, with what they sit on, in
-    `ExplodedView.anchors`, with the case's parts and the covers' fixings, which move whole
-    with what they are fixed to (below); any other part tilted across b1's axis counts as crosswise
+    `ExplodedView.anchors`, with the case's parts, the covers' fixings and the spiral
+    pointers' brackets, which move whole with what they are fixed to (below); any other part tilted across b1's axis counts as crosswise
     too, and moves with the depth of its own origin, as a named one does when what it sits on
     isn't drawn.
   - **Layer parts** are the rest: gears, plates, pointers, discs, spheres.
@@ -74,7 +74,10 @@ back's depths, needed only the spacers added to the joining kinds.
     with b1, so the crank stays in the wall's hole and the plates and gearing come out of the
     box; the Dial Plate's catches and the Parapegma Plates' rivets and catch bearings go with
     their plates. The Back Cover's catches go with the Back Cover, and the Front Cover's moulding
-    with the Front Cover, since as a layer it would span the front's pointers (step 23b).
+    with the Front Cover, since as a layer it would span the front's pointers (step 23b). Each
+    spiral pointer's bracket goes with its pointer (step 35): its sides stand past the bar
+    towards the Back Cover, and as a joining part it would stretch into the space that opens
+    before the cover, off the bar that passes through its holes.
 - **The stretch** is a scale along the world's z axis multiplied onto the part's transform. The
   shader turns normals with the transform and normalizes them, which is exact for cylinders and
   boxes: their normals lie along the axis or across it.
@@ -101,6 +104,8 @@ back's depths, needed only the spacers added to the joining kinds.
 
 `ExplodedViewTests`:
 
+- `spiralPointerBracketsMoveWholeWithTheirPointers`: fully apart with every plate and cover
+  shown, each spiral pointer's bracket is unstretched and as far from its pointer as assembled.
 - `assembledLeavesEveryPartWhereItIs`: at 0, every part's transform is unchanged.
 - `fullyApartEveryLayerIsClearAndEveryShaftStillReaches`: at 1, for the whole machine and every
   train, with three sets of options at two dates: as many layers as assembled, each at least the
@@ -162,6 +167,10 @@ One-off checks:
 - 4 mm between layers fully apart: at 6 mm the whole machine ran off the side view (step 19a).
 - The crank and phase device move with what they sit on, listed by name: placing them by their
   own origin's depth pulled the crank off b1's rim in the Sun's train (step 19a).
+- The spiral pointers' brackets move whole with their pointers, by `ExplodedView.anchors`,
+  though "bracket" is a joining kind: stretched, the bracket's holes left the bar
+  (`ExplodedViewTests/spiralPointerBracketsMoveWholeWithTheirPointers`, which failed before the
+  entry was added; step 35).
 - Each part's depth is worked out from the parts drawn, never fixed depths. A new part turning
   about an axis across b1's needs an entry in `ExplodedView.anchors`
   (`ExplodedViewTests/everyCrosswisePartHasAnAnchor`).

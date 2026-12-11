@@ -52,7 +52,7 @@ papers behind them), see [research.md](research.md).
 - **Scale, cell lines, follower:** each back spiral is a slot cut through the plate; the scale
   is the engraved strip outside it, divided by radial cell lines into month cells. A spiral
   pointer's follower is the pin at its end that rides in the slot, so the pointer slides through
-  its hub to the turn its reading is in, and back to the inner end when the cycle ends.
+  its bracket to the turn its reading is in, and back to the inner end when the cycle ends.
 - **Pointer reset:** getting a spiral pointer's follower from the outer end of its slot back to
   the inner end when a cycle ends. Automatic (the default) jumps it back by itself; manual stops
   it at the end until a reset, as the original needed.
