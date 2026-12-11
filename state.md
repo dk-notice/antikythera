@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (step 31 done: the back axes where Fragment A's CT has them)
+Updated: 2026-12-11 (step 31 done: the back axes where Fragment A's CT has them)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 

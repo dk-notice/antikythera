@@ -306,6 +306,8 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   from b to e; every dial's reading was the same. The back was rendered with the plates hidden,
   with labels, pulled apart and cut away, and the Saros train alone, and looked at (one-off,
   step 31).
+- `ReferenceImageTests` back-quarter-year re-approved: the gears seen through the spiral slots
+  have moved (owner, 2026-12-11, step 31).
 - Planted faults: c at 100° instead of 150° failed `noTwoGearsInOneLayerOverlap`; the Games tilt
   set to 0 failed `gamesYearChangesAtTheTiltedDividers`; the Saros start at 90° failed the
   Metonic-year-1 pointer test and `theTwoSpiralsEndAtOnePoint` (one-off, step 3a).
@@ -387,7 +389,8 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - Short pillars under the Strap's corners (step 3b), the Strap 11° anticlockwise of Spokes B and D,
   its B end towards Spoke A, as [F2021-SI Fig. S21] draws it (step 7c; step 3b had chosen clockwise).
 - The front face's layout, as drawn here, approved (owner, 2026-12-06).
-- The back face's layout, as drawn here, approved (owner, 2026-12-06).
+- The back face's layout, as drawn here, approved (owner, 2026-12-06; again with axes e, c, d
+  and f moved, owner, 2026-12-11, step 31).
 - One train's drawing picks its face from the train, the Moon's both side by side, and `--face`
   is refused with `--train`; each gear is labelled with its name and teeth (the teeth once:
   "Mercury 72", whose name holds them, step 20a), and the turns go in the

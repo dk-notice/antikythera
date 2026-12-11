@@ -83,6 +83,12 @@ The back half:
     both 1.2 mm across (`FrontGearLayout.arborRadius`, chosen), with the bearing and the hole
     themselves (Spoke B's 6.6 / 9.7 mm, Spoke C's 4.3 mm in its 18.1 mm ring, not today's
     chosen 2.0 mm for both, `SpokeLayout.b1`).
+  - Claude proposed (2026-12-11), not yet agreed: before building, a short research session
+    like step 30 (no code) checks on Fragment A's CT what the back half still takes by eye from
+    a figure: the layers' depths and order, the directions of b1's brackets and spacers, and
+    b1's spokes. It is the back half of the check proposed under step 43, moved up because
+    steps 32 to 36 build on those places and depths. Nothing is known to be wrong; the nine
+    axes are held by a test since step 31.
 - **33 — The back gears as found** (owner, 2026-12-10, from an outside review of fidelity to
   F2021, each point checked against the papers):
   - **Solid gears:** no spokes but b1's. Today every gear with a root radius of 12 mm or more
