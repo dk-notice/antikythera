@@ -122,10 +122,10 @@ public enum BackPlateInscription {
     /// edge is the case wall's face (`Case`).
     public static let margin = BackDialLayout.engravingClearance  // chosen: as the dials' engraving (step 25b)
     /// An index letter's bar runs just over its capital, its middle 0.585 of the letter's height
-    /// above the letter's middle, as on the Front Cover (`FrontCoverInscription.barHeight`): at the
-    /// usual height (0.82) and the upper block's 2.47 mm spacing it stood 0.26 mm under the line
-    /// above and read as underlining it (step 27g).
-    static let barHeight = 0.585  // chosen: as the Front Cover's (step 27g)
+    /// above the letter's middle (the Front Cover's numerals had it until their bars went, step
+    /// 29): at the usual height (0.82) and the upper block's 2.47 mm spacing it stood 0.26 mm
+    /// under the line above and read as underlining it (step 27g).
+    static let barHeight = 0.585  // chosen (step 27g)
     /// How far a bar's top stands above its letter's middle, its stroke 0.12 of the height thick
     /// (`LetteringShape.barWidth`).
     static let barTop = letterHeight * (barHeight + 0.06)  // as LetteringShape.barWidth (step 5c)

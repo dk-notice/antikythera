@@ -75,15 +75,19 @@ round from the side towards the Sun, anticlockwise of the Moon; as it wanes, fro
 side.
 
 **The scales** (`FrontDialLayout`). Short strokes are 3 mm (2.9 on the ring, less its play), names 1.8 mm high [IAM2016 §3 (2)].
-The two scales' strokes meet at the boundary between them (73.65 mm), so the Date pointer reads
-both at once, and the names lie on the far side of each scale (chosen, as Fragment C shows them).
-An engraved circle runs along the strokes' ends away from the boundary, where IAM2016 §3 n.7
-reports a groove.
+Both scales' strokes start from the scale's inner edge, with an engraved circle along their
+outer ends, where IAM2016 §3 n.7 reports a groove along the strokes' "exterior ends" on both
+scales: the zodiac's run 66.54 to 69.54 mm, out from the cutout, and the calendar's out from the
+boundary between the scales (73.65 mm). The Date pointer reaches over both. The names lie outside
+the strokes, as Fragment C shows them; on the zodiac, outside the index letters too, which
+IAM2016 §3.1 puts "outside" the strokes.
 
 - **Zodiac:** sign dividers run right across the scale. The names are Greek capitals by default, English with `--lettering english` or the Lettering
   setting ([english-lettering.md](english-lettering.md)); Χηλαί for
   Libra; Παρθένος, Χηλαί, Σκορπίος and Τοξότης survive [IAM2016 §3]. The Parapegma's 13 surviving
-  index letters stand between the strokes, each in its degree ([parapegma.md](parapegma.md)).
+  index letters stand just outside the strokes, each in its degree, and the names outside them
+  (`FrontDialLayout.signBand`), so Libra's Β, Γ, Δ, mid-sign, miss ΧΗΛΑΙ
+  ([parapegma.md](parapegma.md)).
 - **Calendar ring:** month dividers run across the ring. The months, Greek or English likewise, are Θωθ to Μεσορη, with Παχών,
   Παῦνι and Ἐπείφ surviving [IAM2016 §3]. The five added days' sector carries no name: none
   survives, and "epagomenai" wouldn't fit its 7 mm.
@@ -159,7 +163,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 
 - `FrontDialTests`:
   - the zodiac has a divider at each sign's longitude and a 3 mm stroke at every other degree,
-    ending at the calendar scale;
+    starting from its inner edge (redefined in step 29: the strokes used to end at the calendar
+    scale);
   - the calendar has dividers at days 0, 30, … 360, with Thoth 1 straight up;
   - each name sits in the middle of its sector, inside its scale; Χηλαί and the three surviving
     month names are where they belong;
@@ -199,6 +204,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   The three front cases re-approved with the Earth's dome and the rings' markings (owner,
   2026-12-09). The three re-approved with the open rings on their arms, the Moon's disc, the
   taller dome and q1 at its measured size (owner, 2026-12-10, step 28).
+  The three re-approved with the zodiac turned the right way out, where only the zodiac ring and
+  one Parapegma line changed (owner, 2026-12-10, step 29).
   `ControlChannelTests/platesCommandShowsAndHidesThePlates` (every plate shown at
   first except the two covers; from the front, hiding the display changes the frame) and `LaunchOptionsTests`
   (`--render` takes `--leap-step` and `--moon-phase`; every plate but the two covers by default).
@@ -224,8 +231,9 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 
 ## Not checked
 
-- The scales' layout against Fragment C's images: which side the strokes are on, the names'
-  places and reading direction were chosen from what the fragment and IAM2016 show, not measured.
+- The scales' layout against Fragment C's images: the strokes' side comes from IAM2016's words
+  (the groove at their exterior ends, the index letters outside them); the names' places and
+  reading direction were chosen from what the fragment and IAM2016 show, not measured.
 - How the dial looks to the eye at the window's normal size: the names are small (1.8 mm).
 
 ## Known limits
@@ -233,7 +241,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - **Sizes chosen:** the rings' and arms' thickness and depths, the number of arms, the posts and
   the spheres' places are chosen; F2021 says the rings hang on arms but not how many or how
   thick. The Moon's disc is drawn flat; Fig. 7 shows it raised like a drum, its height unknown.
-- **The phase sphere** stands 20 mm out, where Fig. 7 has about 29 mm: step 31.
+- **The phase sphere** stands 20 mm out, where Fig. 7 has about 29 mm: step 33.
 - **The lunar-day pointer** (354 ring) rides on the tube passing up through it, but nothing drawn turns it:
   its train isn't drawn ([front-gearing.md](front-gearing.md)).
 - **The scales are even,** as in 2021: the uneven zodiac is a parked idea.
@@ -245,8 +253,10 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - The sign and month names are engraved in Greek capitals by default (owner, 2026-12-06).
 - The Dial Plate's cutout opened to the zodiac's inner edge, 66.54 mm radius [IAM2016 §3 (2)], in place
   of step 3b's 9 mm hole, since the ring display fills it (step 6b).
-- The two scales' strokes meet at their boundary, names on the far side; names read clockwise,
-  tops out; the added days' sector unnamed (step 6b).
+- Both scales' strokes from the scale's inner edge, the groove along their outer ends, names
+  outside them (on the zodiac, outside the index letters): IAM2016 §3 n.7 and §3.1, read by an
+  outside review. Until step 29 the zodiac's strokes met the calendar's at the boundary, inside
+  out. Names read clockwise, tops out; the added days' sector unnamed (step 6b, step 29).
 - The display (the rings on their arms, with everything resting on them) is an entry of its own
   in the plates setting, `display`, shown by default, so hiding the front plate leaves nothing
   floating; not a switch (owner, 2026-12-07).

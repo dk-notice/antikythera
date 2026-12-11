@@ -13,8 +13,9 @@ the font doesn't have are drawn instead, from the editors' descriptions [IAM2016
 | `Θ` | A circle with a central dot | Everywhere but the Back Cover: the inscriptions, the dials' names, the Saros index letters, Venus's synodic mark |
 | `Θ` on the Back Cover | A narrow oval with a cross stroke (typed `ϴ` in its lettering) | The Back Cover Inscription |
 
-The bars over numerals and index letters are drawn as before (`LetteringShape`), and a bar rises
-to clear a letter taller than the capitals: Aegean's Φ stands about 7% above and below them.
+The bars (over the Back Plate's index letters and the Back Cover's one numeral) are drawn as
+before (`LetteringShape`), and a bar rises to clear a letter taller than the capitals: Aegean's Φ
+stands about 7% above and below them.
 
 With the Lettering setting on English ([english-lettering.md](english-lettering.md)), the dials'
 English words are the font's own letters and digits: an English line's 2 is a digit, never the
@@ -49,7 +50,7 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
   thetas over as `Lettering.ovalTheta`, since only that inscription's engraver cut them so.
   Geometry decides how each is drawn.
 - **Bars** run at their line's usual height (0.82 of the capitals above their middle, 0.585 on
-  the Front Cover and the Back Plate Inscription, whose lines are close), or higher, to stay 0.02 of the capitals' height clear
+  the Back Plate Inscription, whose lines are close), or higher, to stay 0.02 of the capitals' height clear
   of the tallest ink under them (`LetteringShape.barClearance`).
 
 ## Files
@@ -75,9 +76,11 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
 - `LetteringFontTests/thetasHaveTheirEngraversForms`: the round Θ is a ring and a dot with no
   ink between them; the oval is one solid with its counter cut in two, at most two thirds as wide.
 - `LetteringFontTests/onlyTheBackCoverHasTheOvalTheta`.
-- `FrontCoverInscriptionTests/barsSitOverTheirOwnLetters`: each bar as drawn clear of its own
-  letters and at most half as far from them as from the line above; it measures each bar,
-  since the bar over Φ rises (owner, 2026-12-10).
+- `BackPlateInscriptionTests/barsSitOverTheirOwnLetters`: each bar as drawn clear of its own
+  letters and nearer them than the line above. The Front Cover's test of the same kind measured
+  the raised bar over Φ until step 29 took the Front Cover's bars away; no barred letter taller
+  than the capitals is drawn now, so the rise (`LetteringShape.barClearance`) is no longer
+  exercised by a test.
 - The placement and clearance tests of every inscription and dial (`BackInscriptionTests`,
   `BackPlateInscriptionTests`, `BackCoverInscriptionTests`, `ParapegmaInscriptionTests`,
   `FrontCoverInscriptionTests`, `RingMarkingsTests`, `GlyphMarkTests`) pass with the new letters.
@@ -111,8 +114,8 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
   thetas, after IAM2016 §2.4's descriptions. Freeth 2014's `3` and `4` stay digits: their shapes
   are unknown.
 - **A bar clears a tall letter** (owner, 2026-12-10): Aegean's Φ is kept as designed and the bar
-  over it rises, rather than every letter being squeezed to the capitals' height. The Front
-  Cover's bar height went from 0.6 to 0.585 to suit Aegean's letters (step 27c).
+  over it rises, rather than every letter being squeezed to the capitals' height (step 27c; the
+  Front Cover's barred Φ that called for it lost its bar in step 29).
 - Every engraved Greek letter is made from the bundled `Aegean.ttf` (`LetteringShape.aegean`),
   never a font looked up by name; the papers' `2`, `Ϛ` and `Θ` stay typed as the editions print
   them and are drawn by `DrawnLetter` (the Back Cover's thetas handed over as

@@ -17,28 +17,36 @@ public enum FrontDialLayout {
     /// The sign and month names' letters: 1.8 mm high on average [IAM2016 §3 (2)].
     public static let letterHeight = 1.8  // [IAM2016 §3 (2)]
 
-    /// The zodiac's and the calendar's strokes meet at the boundary between the two scales, so
-    /// the Date pointer reads both at once, and the names lie on the far side of each scale
-    /// (chosen, as Fragment C shows them; no paper gives it as a number). A shallow groove runs
-    /// along the strokes' outer ends [IAM2016 §3 n.7]: drawn as an engraved circle.
+    /// The boundary between the zodiac on the plate and the calendar ring in its sink.
     static let boundary = FrontLayout.calendarInner
 
+    /// Both scales' short strokes start from the scale's inner edge, with a shallow groove along
+    /// their "exterior ends" [IAM2016 §3 n.7]: the zodiac's from the cutout, the calendar's from
+    /// the boundary. The zodiac's index letters stand "outside" their strokes [IAM2016 §3.1], and
+    /// the names lie outside those, as on Fragment C. Here the zodiac's strokes end, 69.54 mm.
+    static let zodiacStrokeEnd = FrontLayout.zodiacInner + strokeLength
+
+    /// The band the sign names fill: from the index letters' outer edge to the boundary, so a name
+    /// and a letter in the same degree (Libra's Β, Γ, Δ, mid-sign) never meet.
+    public static let signBand = ParapegmaInscription.indexLetterRadius + ParapegmaInscription.indexLetterHeight / 2 ... boundary
+
     /// The zodiac's lines on the plate: a divider across the scale at the start of each sign, a
-    /// stroke at every other degree, and the groove. Each line is a run of points. `surviving`
-    /// picks the lines on Fragment C (`MarkingEvidence.zodiacDegrees`, the groove along them) or
-    /// the rest; nil, all of them (step 27f).
+    /// stroke at every degree from the scale's inner edge, and the groove along the strokes'
+    /// outer ends. Each line is a run of points, inner end first. `surviving` picks the lines on
+    /// Fragment C (`MarkingEvidence.zodiacDegrees`, the groove along them) or the rest; nil, all
+    /// of them (step 27f).
     public static func zodiacLines(surviving: Bool? = nil) -> [[PlanePoint]] {
         let zodiac = FrontLayout.ring("zodiac")
         let center = PlanePoint.origin
         let kept = MarkingEvidence.zodiacDegrees
         var lines = (0..<360).filter { surviving == nil || kept.contains($0) == surviving }.map { degree -> [PlanePoint] in
             let direction = FrontLayout.direction(ofLongitude: Fraction(degree)).doubleValue
-            let inner = degree.isMultiple(of: 30) ? zodiac.innerRadius : boundary - strokeLength
-            return [center.moved(inner, clockwiseFromTwelve: direction), center.moved(boundary, clockwiseFromTwelve: direction)]
+            let outer = degree.isMultiple(of: 30) ? zodiac.outerRadius : zodiacStrokeEnd
+            return [center.moved(zodiac.innerRadius, clockwiseFromTwelve: direction), center.moved(outer, clockwiseFromTwelve: direction)]
         }
         let from = FrontLayout.direction(ofLongitude: Fraction(kept.lowerBound)).doubleValue
         let to = FrontLayout.direction(ofLongitude: Fraction(kept.upperBound)).doubleValue
-        lines.append(groove(radius: boundary - strokeLength, surviving: surviving, from: from, to: to))
+        lines.append(groove(radius: zodiacStrokeEnd, surviving: surviving, from: from, to: to))
         return lines
     }
 
@@ -107,13 +115,13 @@ public enum FrontDialLayout {
     public static let monthNames = ["ΘΩΘ", "ΦΑΩΦΙ", "ΑΘΥΡ", "ΧΟΙΑΚ", "ΤΥΒΙ", "ΜΕΧΕΙΡ",
                                     "ΦΑΜΕΝΩΘ", "ΦΑΡΜΟΥΘΙ", "ΠΑΧΩΝ", "ΠΑΥΝΙ", "ΕΠΕΙΦ", "ΜΕΣΟΡΗ"]  // three: [IAM2016 §3]
 
-    /// The signs' names on the plate, each in the middle of its sign, halfway across the part of
-    /// the scale inside the strokes. They read forward in time, clockwise with their tops facing
-    /// out, as the back dials' inscriptions do [IAM2016 p.174] (chosen for the front: the
-    /// surviving names are too few to show it), so those on the lower half are upside down to a
-    /// reader standing below. In English, by their meanings (`EnglishLettering.signNames`).
+    /// The signs' names on the plate, each in the middle of its sign, halfway across the band
+    /// outside the index letters (`signBand`). They read forward in time, clockwise with their
+    /// tops facing out, as the back dials' inscriptions do [IAM2016 p.174] (chosen for the front:
+    /// the surviving names are too few to show it), so those on the lower half are upside down to
+    /// a reader standing below. In English, by their meanings (`EnglishLettering.signNames`).
     public static func signLettering(_ language: LetteringLanguage = .greek) -> [Lettering] {
-        let radius = (FrontLayout.zodiacInner + boundary - strokeLength) / 2
+        let radius = (signBand.lowerBound + signBand.upperBound) / 2
         return signNames.enumerated().map { k, name in
             let line = Lettering(text: name, around: PlanePoint.origin, radius: radius,
                                  clockwiseFromTwelve: FrontLayout.direction(ofLongitude: Fraction(30 * k + 15)).doubleValue,
@@ -206,7 +214,7 @@ public enum FrontDialLayout {
     public static let datePointer = Pointer(from: FrontLayout.ring("date").innerRadius + 0.5, to: boundary + strokeLength,
                                             width: 2.0, thickness: 0.8)  // sizes chosen (step 6b)
     /// The true Sun's pointer (the "ray" of the Back Cover Inscription [F2021]): from under its
-    /// sphere on the Sun ring to the zodiac's boundary, where its degrees are read, short of the
+    /// sphere on the Sun ring across the zodiac, its degrees and names, to the boundary, short of the
     /// calendar so it isn't taken for the Date pointer. Hypothetical.
     public static let sunPointer = Pointer(from: sunSphereRadiusOut, to: boundary - 0.3,
                                            width: 1.6, thickness: 0.8)  // sizes chosen (step 6b)

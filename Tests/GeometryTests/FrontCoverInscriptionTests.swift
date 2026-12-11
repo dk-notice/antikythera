@@ -39,13 +39,6 @@ import Testing
                     "ΤΑΣΤΑΣΕΙΣΕΝΜΥΜΒΔΙΑΠΟΡΕΥΘΕΙΣΤΟΝ", "ΑΤΑΣΤΑΣΙΝΕΝ", "ΝΥΠΟΛΕΙΨΝΠΤΟΝ", "ΙΠΕΤΑΙΜΕΧΡ", "ΣΝΔΟΝΠΟΙΕΙΤ",
                     "ΗΡΙΓΜΟΝΑΠΩ", "ΗΜΕΡΑΣ", "ΙΝΑΣΗ", "ΚΑΤΑΔΙΑΜ", "ΠΟΣΤ", ""]  // [IAM2016 §6.4], lines 1–43
         #expect(Inscription.lines.map { String(InscriptionLetter.places(in: $0).filter(\.survives).map(\.character)) } == read)
-        // The bars over the surviving numerals' letters, as printed.
-        let barred = Inscription.lines.indices.flatMap { k in
-            Inscription.letters(k + 1).filter { $0.barred && $0.survives }.map { "\(k + 1)\($0.character)" }
-        }
-        #expect(barred == ["5Υ", "5Ξ", "5Β", "6Υ", "6Ξ", "6Β", "6Φ", "8Σ", "8Κ", "8Δ", "11Ξ", "11Η", "13Μ", "13Θ",
-                           "20Τ", "20Μ", "20Θ", "21Τ", "21Μ", "21Θ", "22Π", "22Β", "23Η", "28Ρ", "28Λ", "28Θ",
-                           "29Ρ", "29Λ", "29Θ", "30Η", "31Η", "32Ρ", "32Δ", "33Υ", "33Μ", "33Β", "40Η"])
     }
 
     /// Each surviving letter is drawn once, in its line's place: the letters of a line in order,
@@ -88,7 +81,7 @@ import Testing
         }
     }
 
-    /// Every point of every letter and bar is on the cover's plate, the margin in from its left and
+    /// Every point of every letter is on the cover's plate, the margin in from its left and
     /// right edges and inside its top and bottom ones, where the moulding's opening shows it.
     /// In English too (step 27j).
     @Test(arguments: LetteringLanguage.allCases) func everyLetterIsOnTheCover(language: LetteringLanguage) {
@@ -157,27 +150,13 @@ import Testing
         #expect(narrowed == [7: 0.94, 9: 0.924, 13: 0.962, 15: 0.99, 16: 0.992, 29: 0.966], "\(narrowed.sorted { $0.key < $1.key })")
     }
 
-    /// A numeral's bar reads as over its own letters, not under the line above's: each bar is
-    /// clear of the tops of the letters under it, and at most half as far from them as from the
-    /// lowest point of the line above (or, where that line is lost, a capital's foot there), the
-    /// lines being only 0.6 mm apart [IAM2016 §6.2]. Measured on each bar as drawn, since a bar
-    /// rises over a letter taller than the capitals (Aegean's Φ, owner, 2026-12-10, step 27c).
-    @Test func barsSitOverTheirOwnLetters() throws {
-        let letters = Inscription.lettering(drawing: \.isNamed)  // the restored bars too (step 27e)
-        func outline(_ letter: Lettering) -> [Double] {
-            LetteringShape.outlines(of: letter).flatMap { [$0.outer] + $0.holes }.flatMap { $0 }.map(\.y)
-        }
-        let half = Inscription.letterHeight * LetteringShape.barWidth / 2
-        let barred = letters.filter(\.barred)
-        #expect(!barred.isEmpty)
-        for letter in barred {
-            let bar = try #require(LetteringShape.bar(over: letter))
-            let y = bar[0].y, top = try #require(outline(letter).max())
-            let lineAbove = letters.filter { abs($0.center.y - letter.center.y - Inscription.lineSpacing) < 1e-6 }
-            let bottom = lineAbove.flatMap(outline).min() ?? letter.center.y + Inscription.lineSpacing - Inscription.letterHeight / 2
-            let own = y - half - top, above = bottom - (y + half)
-            #expect(own > 0.02 && own <= above / 2,
-                    "\(letter.text) at \(letter.center): the bar \(own) mm over its letter, \(above) mm under the line above")
-        }
+    /// No numeral is barred: on the bronze numerals "as a rule" have no bar, the one exception
+    /// being on the Back Cover [IAM2016 §2.4 p.60], though the edition bars them (owner,
+    /// 2026-12-10, step 29; until then the bars were drawn, and this test kept them over their
+    /// own letters). The restored letters of the evidence view and the English too.
+    @Test func noNumeralIsBarredOnTheBronze() {
+        let drawn = Inscription.lettering(drawing: \.isNamed) + Inscription.englishLettering { LetteringShape.inkExtent(of: $0, height: $1) }
+        #expect(!drawn.isEmpty && !drawn.contains(where: \.barred))
+        #expect(!Inscription.lines.joined().unicodeScalars.contains("\u{304}"))
     }
 }
