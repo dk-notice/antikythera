@@ -59,7 +59,10 @@ nothing drifts.
 
 **Where the gears stand.** The first arbors are on b1's spokes [F2021-SI Fig. S12]: Mercury's
 72 + 89 on Spoke A's flat 31.6 mm out, the nodes' 62 + 64 in Spoke B's bearing at 27.0 mm, and
-Venus's 44 + 34 in Spoke C's at 25.6 mm. The pin gears sit at the published distance i from the
+Venus's 44 + 34 in Spoke C's at 25.6 mm. The nodes' arbor is 6.6 mm across, as wide as Spoke B's
+hole ("their arbor exactly matches the large bearing on Spoke B" [F2021-SI §6.2.7]); Venus's long
+arbor is 4.3 mm across, as wide as Spoke C's [FJ2012 §2.6]. Both run through b1 to its back face.
+Every other arbor off the center is 1.2 mm across (chosen). The pin gears sit at the published distance i from the
 center [F2021-SI Table S9], on the Strap's axis [F2021-SI Fig. S21]: Mercury's 20 at the B end,
 36.0 mm out, turning in the Strap [F2021 Fig. 5d]; Venus's r1 at the D end, 27.8 mm out, turning
 in the D-plate [F2021-SI §5.4]. Each idler (40, 26) stands where it meshes both neighbors, on the
@@ -70,12 +73,13 @@ for 44, 0.521 for 34 and 26 (r1's), 0.482 and 0.478 for the nodes' pairs [F2021-
 
 **The fixings on b1's spokes** (step 16b). Venus's 34 must sit just behind the Strap, so its
 arbor is long, and a bracket holds its top end; F2021-SI §5.4 finds the bracket's foot in Spoke
-C's raised flat, 46.2 mm out. Here a 3 mm square post rises from the flat and a 3 mm arm runs back
+C's raised flat, 46.2 mm out. Here a square post 6.3 mm wide (the arbor's width and a millimeter of metal either side,
+chosen) rises from the flat and an arm as wide runs back
 along Spoke C over the 34 to the arbor, at the D-plate's depth, which lies along the Strap clear
 of Spoke C (`FrontGearLayout.venusBracket`). Mercury's 89 is too big to leave room for a bracket,
 so its arbor is fixed: riveted through Spoke A's depressed flat (cut into b1,
 [main-drive-wheel.md](main-drive-wheel.md)), ending flush with b1's back, with 72 and 89 joined
-by a pipe, 1.1 mm in radius, that turns on it [F2021-SI §6.2.8] (`FrontGearLayout.mercuryPipe`).
+by a hollow pipe, 1.1 mm in outside radius, that turns on it [F2021-SI §6.2.8] (`FrontGearLayout.mercuryPipe`).
 b1's central disk and its spoke rivets fill the 1.2 mm under the first layer.
 
 **The pins and followers.** Each pin gear carries a disk with a pin at the distance d from the
@@ -88,9 +92,15 @@ and misses the other planet's gears.
 
 **The outputs nest** in the published order, from the back: mean Sun, nodes, Mercury, Venus
 [F2021-SI §6.2.3]. Each tube starts at its bar, gear or follower and runs forward round the one
-inside it: the Moon's arbor (1.5 mm radius), then 2.1 (fixed tube, then the mean Sun's), 2.7, 3.3
-and 3.9 mm. Mercury's and Venus's tubes run on through the Strap to their rings, inside the Circular
-Plate's outputs ([circular-plate.md](circular-plate.md)). The mean Sun's tube runs on to b0 under the
+inside it, all hollow. At the middle is the central arbor, 4.2 mm across, one solid shaft from b3
+to the Moon pointer ([back-gearing-3d.md](back-gearing-3d.md)). Round it, outside radii: the fixed
+tube and the mean Sun's tube 2.55 mm, the nodes' 3.0, Mercury's 3.45, Venus's 3.9. The walls are
+0.35 mm with 0.1 mm between tubes (chosen): Venus's idler 26 comes within 3.96 mm of the axis, so
+the arbor and four tubes have to fit inside that, and 0.5 mm walls would not (owner, 2026-12-11,
+step 32). Mercury's and Venus's tubes run on through the Strap to their rings, inside the Circular
+Plate's outputs ([circular-plate.md](circular-plate.md)). The gears on the axis have a hole: b1,
+b2 and the fixed 51 and 49 as wide as the fixed tube's outside, the nodes' 48 as wide as its own
+tube's bore (`FrontGearLayout.centralBore`). The mean Sun's tube runs on to b0 under the
 Moon pointer, the nodes' to the Dragon Hand.
 
 **b0 and q1.** q1, the 20-tooth crown gear found in Fragment C, sits in the Moon pointer with its
@@ -126,14 +136,16 @@ gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
   is, keeps the same angle to its planet's ring, with either calibration, faithful or
   re-anchored, within 1e-6°; the
   Dragon Hand keeps the same angle to the 48.
-- `FrontGearLayoutTests`: the gears on their published bearings and pin distances; meshing gears
+- `FrontGearLayoutTests`: the arbors in Spoke B's and Spoke C's holes as wide as the holes
+  (`arborsFillTheirSpokeBearings`); the tubes nesting round the central arbor out to 8.8 mm
+  (`tubesNestRoundTheCentralArborOutToThePublishedRadius`); the gears on their published bearings and pin distances; meshing gears
   at least their pitch radii apart and close enough to mesh; the layers inside the 15.0 mm space
   with at least 0.15 mm between them; each pin inside its follower's slot at 401 dates; Venus's
   arbors on the D-plate; at those dates, no gear, arbor, tube, disk, pin, follower, bar, block,
   D-plate, pillar, central disk, spoke rivet, Spoke C's flat, Venus's bracket or Mercury's pipe
   touching a part it isn't meant to; every gear, disk, arbor and tube within b1's tip circle at
-  the epoch; Venus's bracket on Spoke C's flat, its arm past the arbor and in front of the 34,
-  the arbor up into it (`venusBracketStandsOnSpokeCsFlatAndHoldsItsArbor`); Mercury's arbor in
+  the epoch (a follower's arm modeled from half a millimeter inside its hub, where it really starts); Venus's bracket on Spoke C's flat, its arm past the arbor and in front of the 34,
+  the arbor up into it, the arm wider than the arbor (`venusBracketStandsOnSpokeCsFlatAndHoldsItsArbor`); Mercury's arbor in
   Spoke A's flat and through b1, its pipe spanning 72 and 89
   (`mercurysPipeTurnsOnAnArborFixedInSpokeAsFlat`). The bracket's post set on b1's face instead
   of the flat failed the bracket test (one-off, step 16b).
@@ -156,6 +168,8 @@ gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
   q1 turned the wrong way failed both (one-off, step 16a).
 - The bracket and Mercury's pipe weren't seen by eye: the Circular Plate's gears hide them from
   every angle tried with the plates hidden (one-off, step 16b).
+- Looked at: b1 from the back with `--train date` and `--train venus`: the hub's hole round the
+  hollow fixed tube, the two spoke holes, Venus's arbor filling Spoke C's (one-off, step 32).
 - Looked at, in the window with the plates hidden: q1 in its opening, the axle along the pointer,
   the sphere in its ring, and from the side b0 meshing q1 under the hub, the Dragon Hand clear
   below (one-off, step 16a).
@@ -178,6 +192,10 @@ b1's central disk and rivets, the pillars, and q1 (Fragment C).
   the Moon pointer with nothing on it.
 
 - The axle has no bearings, straps or groove drawn: it lies half sunk in the pointer's front face.
+- Venus's idler 26 is where the layout puts it, 11.25 mm from the axis. The 2021 render
+  [F2021-SI Fig. S22e] shows it further out (about 15 mm, by eye on a small render), so the
+  tubes' thin 0.35 mm walls may be tighter than the original needed. Checking the pin gears' and
+  idlers' places against the figures is planned.
 - Venus's bracket is a plain post and arm: its shape isn't published. Spoke A's countersink
   isn't drawn (owner, 2026-12-08).
 - Spoke D's block is drawn as a box, without its taper or pin hole.
@@ -209,6 +227,9 @@ b1's central disk and rivets, the pillars, and q1 (Fragment C).
 - **Venus's bracket's arm at the D-plate's depth,** not in a layer of its own: adding a layer
   would move every depth in the 15.0 mm; the D-plate lies along the Strap, clear of Spoke C, so
   the depth is free there (step 16b).
+- **The tubes hollow, 0.35 mm thick inside, 0.1 mm apart,** round one 4.2 mm arbor, so the nest
+  passes Venus's idler 26 (owner, 2026-12-11, step 32). Before, they were drawn as solid
+  shafts 2.1, 2.7, 3.3 and 3.9 mm in radius round a 1.5 mm arbor.
 - **Mercury's arbor fixed, its gears on a pipe,** as F2021-SI §6.2.8 has it, not the arbor turning
   with its gears as from step 7c to 16a (step 16b).
 - **The Strap is drawn pale:** none survives, only the short pillars it sat on (step 7c). Its

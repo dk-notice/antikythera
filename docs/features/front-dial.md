@@ -139,8 +139,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - **Colors:** the hypothetical pointers that lie over the pale rings (the Sun's, the lunar-day
   pointer, the Dragon Hand) are a darker gray (`darkPaleBronze`), as the back pointers are dark
   bronze against bronze; the window's label says the pale and gray parts are hypothetical or inferred.
-- **The center:** the nested output tubes, out to the Date tube's 8.8 mm [F2021-SI p.19], each
-  ending in its ring's hub ([circular-plate.md](circular-plate.md)), and the Moon's central arbor comes through them; the mean Sun's
+- **The center:** the nested output tubes, out to the Date tube's 8.8 mm [F2021-SI §3.4], all hollow, each
+  ending in its ring's hub ([circular-plate.md](circular-plate.md)), and the central arbor, 4.2 mm across, comes through them as one shaft from b3 behind the Main Plate to the Moon pointer ([back-gearing-3d.md](back-gearing-3d.md)); the mean Sun's
   tube runs up through the Dragon Hand's hub (a ring on the end of the nodes' tube) on to b0
   under the Moon pointer, the arbor through a hole in b0 (step 19b), and b0 turns the crown gear q1 in an opening in the
   pointer's hub, and q1 the phase sphere's axle (b0 and q1 only with the 2021 phase gearing, not
@@ -185,7 +185,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   everything hanging below it: b0, q1, the phase sphere and the Moon's disc) clear of the next by a gap, in all four
   combinations of the optional pointers; none lifted without them. `lunarDayHubRidesOnItsTube`:
   the lunar-day pointer's bore just clear of the tube it rides on, with and without the Dragon Hand;
-  b0's and the Dragon Hand's holes clear of what passes through them and inside their own tube's
+  b0's and the Dragon Hand's holes clear of what passes through them (the tubes' bores read from the layout) and inside their own tube's
   bore (`b0AndTheDragonHandHaveHolesForWhatPassesThrough`, step 19b).
   `eachRingIsHeldByItsTubeAndClearsTheOnesInside` (step 28; it replaced step 8e's test of the
   whole discs): the faces flush, a gap between neighbours, each tube inside the next one out's,

@@ -32,7 +32,9 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
 - **Shape:** `GearShape` draws 223 even triangular teeth from the root circle (63.8 mm) to the
   tip circle (65.0 mm), 2.7 mm thick [F2021-SI Table S8]. The four spokes A to D stand at 1, 4, 7
   and 10 o'clock [F2021-SI §5.1], and Spokes B and C have round holes 27.0 and 25.6 mm from the
-  axis [F2021-SI Fig. S12]. Those holes make the wheel's turn visible: without them, a quarter
+  axis [F2021-SI Fig. S12], 6.6 and 4.3 mm across [FJ2012 §2.6]. The nodes' arbor fills Spoke B's
+  and Venus's long arbor Spoke C's, each through to b1's back face
+  ([front-gearing.md](front-gearing.md)). Those holes make the wheel's turn visible: without them, a quarter
   turn of four equal spokes would look like none. The outline (teeth outside, the openings between
   spokes and the holes inside) is filled with triangles and pushed out to a solid (`Extrusion`).
 - **Rim and spokes, measured:** the spokes are 15.0 mm wide and the rim starts 56.0 mm from the
@@ -49,10 +51,12 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
   front all told [F2021-SI §6.2.2]: a disk 12.0 mm in radius and 0.8 mm thick, rivet heads 0.9 mm in radius
   10.5 mm out standing 0.4 mm above it (all chosen, `FrontGearLayout`), drawn by
   `FrontGearTrains`. b1's own hub stays under it.
-- **Numbers chosen, not published** (`SpokeLayout.b1`): hub radius 9.0 mm, holes 2.0 mm across.
+- **The hub** (`SpokeLayout.b1`): radius 9.0 mm, chosen, not published. A hole through it, 2.55 mm
+  in radius, is as wide as the fixed tube's outside, which b1 turns on
+  (`FrontGearLayout.centralBore`); the hub's section round it is what holds b1.
 - **Where the numbers live:** published ones (teeth, radii, thickness, spoke directions and
-  width, the rim, bearings, the spokes' flats) in Mechanism's `GearSpec.b1`; chosen proportions in Geometry's
-  `SpokeLayout.b1`, which takes the rim and spokes from `GearSpec.b1`.
+  width, the rim, the bearings' places and widths, the spokes' flats) in Mechanism's `GearSpec.b1`;
+  Geometry's `SpokeLayout.b1` takes the rim and spokes from it and adds only the chosen hub radius.
 
 ## Files
 
@@ -100,6 +104,10 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
 - Spoke A's small circular countersink 41.4 mm out, whose purpose F2021-SI §6.2.8 calls unclear,
   isn't drawn (owner, 2026-12-08). Spoke C's flat has no rivet of its own drawn; the bracket's
   post stands on it.
+- The ring round each hole that FJ2012 §2.6 measures is not drawn: Spoke B's bearing has an
+  outer diameter of 9.7 mm, and Spoke C's hole sits in a ring 18.1 mm across set into the spoke,
+  not visible from the front and wider than the 15.0 mm spoke as drawn. Nor is the small 1.1 mm
+  hole drilled out from Spoke C's ring.
 - The central disk's and rivets' sizes are chosen, not measured; the rivets show only as heads on
   the disk, not through the spokes.
 - The spoke openings have sharp corners.
@@ -111,7 +119,8 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
   owner, 2026-12-06).
 - The rim begins 56.0 mm from the axis and the spokes are 15.0 mm wide, measured [FJ2012 §2.6],
   replacing step 1's chosen 57.0 mm rim (step 3b).
-- The round holes in Spokes B and C are drawn from step 1, so a turn of b1 can be seen (step 1).
+- The round holes in Spokes B and C are drawn from step 1, so a turn of b1 can be seen (step 1);
+  at their measured widths, 6.6 and 4.3 mm, since step 32 (they were 2.0 mm, chosen).
 - Spoke A's depressed flat is cut into b1, as measured, rather than left as a known limit like
   the countersink: it is measured and Mercury's arbor stands in it (owner, 2026-12-08).
 - The spokes' flats use the 2021 measures [F2021-SI Fig. S12]; the rim keeps FJ2012's 56.0 mm,

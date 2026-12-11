@@ -4,7 +4,7 @@
 
 Picks one output, a pointer, ring or sphere, and shows only the parts that turn it, from the
 crank's knob onwards, with the shafts and tubes they turn on. Everything else is hidden. Inside
-Mercury's, Venus's and the nodes' tubes that means the Moon's arbor too, standing up past their
+Mercury's, Venus's and the nodes' tubes that means the central arbor too, standing up past their
 rings to the Moon pointer, as it does in the machine. `--train <output>` on its own prints the same
 train as a list, crank first, with each part's teeth, what drives it, what holds it and how fast it
 turns.
@@ -26,7 +26,7 @@ Turns a year: for one turn of b1 (365¼ days), positive clockwise seen from the 
 Part                   Teeth  Driven by                       Held by               Turns a year      Days a turn
 crank knob                    by hand                         crank axle            223/48 (4.6458)   78.62        about its own axle
 …
-b1                     223    meshes with a1                  arbor b               1                 365.25
+b1                     223    meshes with a1                  fixed tube            1                 365.25
 long pillar                   turns with b1                   b1                    1                 365.25
 Circular Plate                turns with long pillar          long pillar           1                 365.25
 …
@@ -97,8 +97,10 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
     Sun's), only swings to and fro about b1, so on average it turns with b1.
 - **The window, `--render` and `--video`** draw the scene as usual, then keep only the train's
   parts and the shafts and tubes they turn on (`Trains.drawn`, `MechanismScene.parts(at:…train:)`),
-  so no gear floats: shaft l joins the Metonic train's l1 and l2, the fixed tube holds the 51,
-  and each nested output tube is drawn with the tubes inside it, in to the center. Only holders
+  so no gear floats: shaft l joins the Metonic train's l1 and l2, the fixed tube holds the 51
+  and b1 and b2, which turn on it (so it is drawn with every train),
+  and each nested output tube is drawn with the tubes inside it, in to the central arbor, which
+  is one shaft from b3 to the Moon pointer and is drawn whole. Only holders
   are followed there, never drives, so what else turns on a shaft isn't drawn. The plates and
   the case that hold a part (the back plate, the Main Plate under the arbors and the fixed tube, the sub-plate, the case
   round the crank's axle)
@@ -156,6 +158,8 @@ Two one-off checks:
   front, Mercury's from the side and Mars's from the back with and without plates were looked at.
   A window was driven over the control channel (`train venus`, `capture`, `train nodes` refused
   without the Dragon Hand, `train all`) (one-off, step 17).
+- `--train moon` and `--train saros` read: b1 on the fixed tube, b3 on the central arbor, and the
+  fixed tube drawn with the Saros train (one-off, step 32).
 - Every train rendered from the side, fully apart, without plates, and looked at: each gear on its
   shaft or tube (one-off, after step 19a).
 

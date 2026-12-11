@@ -135,8 +135,9 @@ passes 0.3 mm over the long pillars' tops, the only parts turning below it that 
 
 **The tubes.** The Circular Plate's outputs nest outside Venus's in the order of the rings: the
 true Sun's, Mars's, Jupiter's and Saturn's, then the Date tube, fixed to the plate's front, whose
-outside is the output system's 8.8 mm radius [F2021-SI p.19]. They are spread evenly from Venus's
-3.9 mm to 8.8 mm, 0.98 mm apart. Each starts at its follower or output gear (the Date tube at the
+outside is the output system's 8.8 mm radius [F2021-SI §3.4]. They are spread evenly from Venus's
+3.9 mm to 8.8 mm, 0.98 mm apart, and drawn hollow with 0.5 mm walls (chosen): true Sun's 4.88,
+Mars's 5.86, Jupiter's 6.84, Saturn's 7.82, the Date's 8.8 mm in outside radius. Each starts at its follower or output gear (the Date tube at the
 plate's front face) and runs to its ring's hub, where the ring's arms meet (step 28); each output gear is a solid ring round its own
 tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 
@@ -179,7 +180,8 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   direction at 401 dates; nothing touching what it shouldn't at those dates (gears, arbors,
   studs, hubs, sub-plate, its bar and every rivet head, crank, pins, follower, tubes, the long
   pillars and their tenons, the short pillars' tenons above the Strap); everything but the bar and
-  its rivets inside the plate's edge. `subPlateIsHeldByItsBar` (step 8e): the bar overlaps the
+  its rivets inside the plate's edge. `FrontGearLayoutTests/tubesNestRoundTheCentralArborOutToThePublishedRadius`
+  covers the nest from the arbor out to 8.8 mm, the Circular Plate's five included. `subPlateIsHeldByItsBar` (step 8e): the bar overlaps the
   sub-plate, lies against the Front Plate's back face, at least 0.5 mm thick and a gap over every
   long pillar's top; its rivets on the bar and on solid plate beyond the cutout, b1's teeth and the
   Circular Plate; the 56's rivet heads 0.1 mm or more clear of the plate, between its bore and root.
@@ -240,8 +242,9 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 - **The sub-plate held by a bar riveted to the Front Plate's back,** always drawn, pale, as our
   interpretation, not a switch; rivet heads where something is riveted, holes in Part 2 (owner,
   2026-12-07).
-- **The tubes spread evenly from Venus's 3.9 mm to the Date tube's 8.8 mm** [F2021-SI p.19], 0.98
-  mm apart, where 7c's are 0.6 mm apart (step 7d).
+- **The tubes spread evenly from Venus's 3.9 mm to the Date tube's 8.8 mm** [F2021-SI §3.4], 0.98
+  mm apart, hollow with 0.5 mm walls (step 7d, hollow since step 32). Once the inner tubes' spacing is
+  checked against the figures (planned), all nine could be evenly spaced with 0.5 mm walls.
 - **Split from the superior planets** (owner, 2026-12-07): the 52 was placed in step 7d, and step
   7e built Saturn's train around it rather than moving it.
 - On the Circular Plate, `FrontGearing`'s list holds its gears, `CircularPlateLayout` their

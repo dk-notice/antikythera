@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 31 done, next step 32 (shafts and tubes); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 32 done; next a research session (places checked against the CT and the 2021 figures), then step 33 (the back gears as found); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -71,27 +71,9 @@ its f1 in 31 and its Exeligmos hub in 34; the old 32 is 31 to 34; the old 32b is
 The back half:
 
 - **31 — The back axes where Fragment A has them:** done (table below).
-- **32 — Shafts and tubes at their sizes** (owner, 2026-12-10, from the review of the shafts and
-  tubes; one step, so every shaft and tube reaches its final size before the parts on it):
-  - **The central arbor** 2.1 mm in radius [FJ2012 §3.8; W2006 p.328: about 4.0 mm across in
-    Fragment A] (step 30), the tubes round it sized out from that, all inside the 8.8 mm radius the
-    2021 authors give the output tube system [F2021-SI §3.4].
-  - **Hollow tubes:** the nested front tubes and the Mercury pipe drawn as tubes with their
-    chosen 0.5 mm walls (`RingShape`), solid only for the Moon's arbor and pins.
-  - **The spoke bearings and their arbors:** the Nodes' arbor in Spoke B's bearing, 6.6 mm
-    across, and Venus's in Spoke C's hole, 4.3 mm [FJ2012 §2.6; F2021-SI §6.2.7–6.2.8], today
-    both 1.2 mm across (`FrontGearLayout.arborRadius`, chosen), with the bearing and the hole
-    themselves (Spoke B's 6.6 / 9.7 mm, Spoke C's 4.3 mm in its 18.1 mm ring, not today's
-    chosen 2.0 mm for both, `SpokeLayout.b1`).
-  - **Agreed with the proposal** (owner, 2026-12-11): one central arbor from b3 to the Moon
-    pointer, b1 and b2 turning on the fixed tube round it [F2021-SI §6.2.6], so "arbor b"
-    leaves the parts list; and the gears on the central axis bored for the tube each sits on.
-  - **The inner four tubes with 0.35 mm walls** (owner, 2026-12-11, while building): the arbor
-    and the mean Sun's, nodes', Mercury's and Venus's tubes must pass Venus's idler 26, whose
-    teeth come within 3.96 mm of the axis where the layout puts it, so 0.5 mm walls round a
-    2.1 mm arbor do not fit (Venus's tube would reach 4.5 mm; spaced evenly out to 8.8 mm, as
-    first agreed, 5.08 mm). Built: 0.35 mm walls 0.1 mm apart, Venus's tube 3.9 mm as before;
-    the outer five keep 0.5 mm walls, spread from there to 8.8 mm.
+- **32 — Shafts and tubes at their sizes:** done (table below). What it found is in the next
+  item (Venus's idler stands nearer the axis than the 2021 render draws it, so the inner four
+  tubes have 0.35 mm walls) and in steps 35 and 42.
 - **Places checked against the CT and the 2021 figures** (owner, 2026-12-11: a short research
   session of its own, no code, after step 32 and before step 33; not a numbered step, so
   nothing is renumbered):
@@ -131,7 +113,12 @@ The back half:
   one batch settles every part; from an outside review, `docs/ideas.md` has the list): Spoke
   D's block tapered 5.5 → 5.0 mm with its 1.4 mm hole [F2021-SI Fig. S12d], the pillars'
   retaining-pin holes [F2021-SI §5.2], and r1's stepped square-to-round arbor [F2021-SI §5.3,
-  Fig. S13]. The bearings and their arbors are step 32's.
+  Fig. S13]. The bearings and their arbors were step 32's.
+  - Claude proposed (2026-12-11), not yet agreed: the rings round the two holes, left undrawn
+    in step 32: Spoke B's bearing has an outer diameter of 9.7 mm, and Spoke C's hole sits in a
+    ring 18.1 mm across, set into the spoke from 0.6 mm below its front to its back, wider
+    than the 15.0 mm spoke as drawn [FJ2012 §2.6]. To settle: whether to draw them (a ring
+    flush with the spoke shows only in the cutaway and by its name), and how Spoke C's fits.
 - **36 — Back markings corrected** (owner, 2026-12-10, same review):
   - **Saros "3" and "4" left blank** (owner, 2026-12-10, reopening that morning's "stay digits":
     F2014-SI itself says the real symbols "would not have been at all likely" to look so): the
@@ -231,6 +218,10 @@ The whole machine:
   §3.9]. Unchanged under the "any piece survives" rule: the pillars and the Exeligmos pointer.
   The back scales' dividers are split only if a source lists the surviving cells.
   `evidence-view.md` updated with it.
+  - Claude proposed (2026-12-11), not yet agreed: the central arbor, since step 32 one part
+    from b3 to the Moon pointer, classed by what survives of it: about 4.0 mm across in
+    Fragment A [W2006 p.328]. Today reconstructed. Until the fixed tube is raised,
+    `--connections` marks b1, b2 and the central arbor "held only by a hypothetical part".
 - **43 — The parts audit** (owner, 2026-12-10): the review of 2026-12-10 done again on the
   finished batch: every part `--connections` lists, kind by kind (gears, shafts and tubes,
   linkages, frame, case and covers, indicators, markings), each number's source read from the
@@ -543,6 +534,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 29 | Front markings: the zodiac scale the right way out (strokes from the cutout, index letters outside them, names beyond); no editorial bars on the Front Cover; Parapegma col. ii x+8's blank ([parapegma.md](features/parapegma.md), [front-dial.md](features/front-dial.md), [front-cover-inscription.md](features/front-cover-inscription.md)) |
 | 30 | The open numbers settled, no code: the central arbor 2.1 mm in radius; the Moon cylinder at Wright's 60 mm; the moulding standing 38.3 mm; the 2021 layers partly known; and, on Fragment A's CT, axes e, c, d and f found on the wrong side or off, for step 31 ([research.md](research.md#dimensions-and-rendering-references)) |
 | 31 | The back axes where Fragment A's CT has them: e right of b seen from the front, c at 193°, d beyond it, f following e, each within 3 mm of its place on the CT and held there by a test; f1 at the 2006 table's 13.6 / 14.6 mm; f's bearing kept in the back plate ([layout.md](features/layout.md), [frame.md](features/frame.md)) |
+| 32 | Shafts and tubes at their sizes: one central arbor 4.2 mm across from b3 to the Moon pointer, b1 and b2 turning on the fixed tube round it; every tube and Mercury's pipe hollow, the inner four with 0.35 mm walls to pass Venus's idler; holes in the gears on the central axis; Spoke B's and C's holes 6.6 and 4.3 mm across with arbors to fit ([front-gearing.md](features/front-gearing.md), [main-drive-wheel.md](features/main-drive-wheel.md), [frame.md](features/frame.md)) |
 
 ## Batch-end checks
 

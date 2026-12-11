@@ -13,7 +13,8 @@ can be told apart, as on an engineering drawing.
 plates, gears, pillars and the nested central tubes in hatched red, the uncut bronze behind
 them](cutaway-view.png)
 
-(The window with `epoch`, `train all`, `cutaway half 90`, `camera 70 15 110 0 0 15`, then `capture`.)
+(The window with `epoch`, `train all`, `cutaway half 90`, `camera 70 15 110 0 0 15`, then, a
+second or more later, once the cut has eased open, `capture`.)
 
 The cut can be turned to any angle round the axis and eased open and closed. It works with
 everything else shown: one train ([one-train.md](one-train.md)), the exploded view
@@ -106,14 +107,25 @@ little is cut.
   `video … cutaway … cut-open`; a movie from the window takes the window's cut; the refusals.
 - `cutawayIsNotKeptBetweenLaunches`: `cutaway` saves nothing.
 
+- `onlyTheCentralArborAndWhatIsFixedOnItIsSolidOnTheAxis`: on the meshes as drawn, no triangle of
+  any other part covers a point 0.4 mm off the axis between the arbor's ends. Only the central
+  arbor and what is fixed on it (b3, the Moon pointer, the Moon disc) may, so the cut shows the arbor
+  inside hollow tubes, not one part's metal across another's.
+
 `FrontDialStackTests/b0AndTheDragonHandHaveHolesForWhatPassesThrough` checks the two holes this
-step added so the cut shows the Moon's arbor and the mean Sun's tube passing through ([front-dial.md](front-dial.md)).
+step added so the cut shows the central arbor and the mean Sun's tube passing through ([front-dial.md](front-dial.md)).
 
 One-off checks:
 
 - The first version drew each cut face at the cut plane's depth; a side view of Mars's train
   exploded showed whole gear faces in cut red in front of the bronze, so cut faces now keep their
   own depth (one-off, step 19b).
+- Faults planted to prove the axis test: the Circular Plate's tubes made solid, b1 and b2 without
+  their holes, and the allowed list cut to the arbor alone. The test named the five outer tubes,
+  b1, b2, b3, the Moon pointer and the Moon disc (one-off, step 32).
+- The machine cut in half from the side (`--render … --view side --plates none --cutaway half
+  --cut-angle 90`, at 7200x4500 and cropped to the axis): one hatched arbor from b3 to the Moon
+  pointer inside thin-walled tubes, each gear's cut face stopping at its tube (one-off, step 32).
 - Pictures looked at: the whole machine cut in half and in a quarter from the side; Mars's train
   exploded and cut; the Moon's train close up in the window with a quarter cut (hatching at
   different angles on neighbouring parts); `cutaway off` back to the uncut window; a three-frame
@@ -130,8 +142,8 @@ the Facing slider, the easing, and the hatching telling touching parts apart, al
 ## Known limits
 
 - The cut is through b1's axis. The back dials' axes are off it, so they are cut off-center.
-- Where two solids overlap (a tube's end inside the hub it is fixed to, such as the Dragon Hand's
-  hub), the cut shows one patch across both, with the hatching of whichever is nearer.
+- Where two solids overlap off the central axis (a tube's end inside the hub it is fixed to, such
+  as the Dragon Hand's hub), the cut shows one patch across both, with the hatching of whichever is nearer.
 - Each part's pattern comes from its place in the list drawn, so it changes when the parts shown
   change (one train, the evidence view's hidden parts); two neighbours can still get similar
   angles.

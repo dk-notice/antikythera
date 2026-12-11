@@ -6,16 +6,18 @@ Lists every part the scene draws with what drives it and what holds it, so nothi
 floats or turns by itself. `--connections` prints it:
 
 ```
-Part                        Class                 Driven by                           Held by
-b1                          survives, Fragment A  meshes with a1                      arbor b
-o1                          survives, Fragment B  meshes with n3                      arbor o
-e4                          survives, Fragment A  turns with e3                       e4 post, held only by a hypothetical part
-k2                          survives, Fragment A  pin and slot: k1 pin                arbor k2
-arbor b                     reconstructed         turns with b1                       Main Plate
-Main Plate                  survives              fixed                               Main Plate batten
-case                        survives              fixed                               itself
-Mercury follower            hypothetical          pin and slot: Mercury pin           Mercury output tube
-q1                          survives, Fragment C  meshes with b0                      Moon phase sphere arbor
+Part                                    Class                 Driven by                           Held by
+b1                                      survives, Fragment A  meshes with a1                      fixed tube, held only by a hypothetical part
+b2                                      survives, Fragment A  turns with b1                       fixed tube, held only by a hypothetical part
+o1                                      survives, Fragment B  meshes with n3                      arbor o
+e4                                      survives, Fragment A  turns with e3                       e4 post, held only by a hypothetical part
+k2                                      survives, Fragment A  pin and slot: k1 pin                arbor k2
+b3                                      survives, Fragment A  meshes with e1                      central arbor
+central arbor                           reconstructed         turns with b3                       fixed tube, held only by a hypothetical part
+Main Plate                              survives              fixed                               Main Plate batten
+case                                    survives              fixed                               itself
+Mercury follower                        hypothetical          pin and slot: Mercury pin           Mercury output tube
+q1                                      survives, Fragment C  meshes with b0                      Moon phase sphere arbor
 …
 
 Known gaps: none
@@ -93,8 +95,10 @@ options (the lunar-day pointer by default).
   One train at a time follows both ([one-train.md](one-train.md)).
 - **Held only by a hypothetical part.** A part that survives or is reconstructed, held by a
   hypothetical one, is marked so. Hiding the hypothetical parts (`--hypothetical hidden`) leaves it
-  held by nothing drawn, which is allowed: e4 (its posts to e3), k2's axle (k2's bracket), the
-  central arbor (the fixed tube), r1 (its arbor).
+  held by nothing drawn, which is allowed: e4 (its posts to e3), k2's axle (k2's bracket), b1, b2
+  and the central arbor (the fixed tube), r1 (its arbor).
+- **b1 and b2 turn on the fixed tube** [F2021-SI §6.2.6]; b3 is held by the central arbor, which
+  turns with b3 and is held by the fixed tube.
 - `--connections` builds the scene at the epoch with every plate shown to learn which parts are
   drawn. Which parts are drawn doesn't change with the date.
 
@@ -135,7 +139,8 @@ printout test runs `--dragon-hand off`, and `--calendar-ring 354` for the unplan
 
 The tests were shown to catch three planted faults: a part drawn under a name the table lacks,
 the Dragon Hand's holder removed with no gap, and the mean Sun's bar made to turn with its own
-tube (a loop) (one-off, step 15). `--connections` was run with the defaults and with every
+tube (a loop) (one-off, step 15). After step 32, `--connections` was read: b1 and b2 on the fixed
+tube, b3 on the central arbor, no "arbor b" (one-off, step 32). `--connections` was run with the defaults and with every
 alternative, and its gaps read against the plan's list for step 16 (one-off, step 15). Every
 reference image stayed the same, and so did every evidence class (`EvidenceViewTests`).
 

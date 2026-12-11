@@ -86,7 +86,10 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - **n1's teeth**: m2's measured teeth are shallow (root 3.7, tip 4.0 mm [F2021-SI Table S8]). A
   full module of tooth on the hypothetical n1 would reach below m2's root circle with the axes
   18 mm apart, so n1's tips stop 0.1 mm short of it (14.2 mm from n).
-- **Shafts** (`BackLayout.shaft`): 1 mm in radius, from the middle of an axis's frontmost gear to
+- **Shafts** (`BackLayout.shaft`, radius by axis `BackLayout.shaftRadius(of:)`): 1 mm in radius
+  (chosen), except b's, the central arbor, 2.1 mm [FJ2012 §3.8; W2006 p.328]: it starts at b3's
+  middle and runs on forward as one shaft to the Moon pointer ([front-dial.md](front-dial.md)).
+  The axes with a back shaft of their own are `BackLayout.backShaftAxes` (all but b). Each runs from the middle of an axis's frontmost gear to
   that of its backmost, or on to the back plate's middle for an axis that carries a dial's pointer,
   and always into the Main Plate's bearing, or for f the back plate's ([frame.md](frame.md)).
 - **Drawing** (`MechanismScene`): each mesh is built once; for a date each gear is turned about
