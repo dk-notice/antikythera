@@ -48,11 +48,11 @@ import Testing
                      .lunarDayPointer, .frontGearing, .crankKnob] {
             #expect(Evidence.part(part) == .hypothetical, "\(part)")
         }
-        for part in [Evidence.Part.backPlate, .dialPlate, .calendarRing, .metonicPointer, .exeligmosPointer, .pillar,
+        for part in [Evidence.Part.backPlate, .dialPlate, .calendarRing, .metonicPointer, .metonicPointerFixing, .exeligmosPointer, .pillar,
                      .fragmentD, .spokeDBlock, .lunarTableFixing] {
             #expect(Evidence.part(part) == .survives, "\(part)")
         }
-        for part in [Evidence.Part.sarosPointer, .smallPointer, .strap, .circularPlate, .dateTube, .datePointer] {
+        for part in [Evidence.Part.sarosPointer, .lostPointerFixing, .smallPointer, .strap, .circularPlate, .dateTube, .datePointer] {
             #expect(Evidence.part(part) == .reconstructed, "\(part)")
         }
     }

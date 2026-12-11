@@ -16,7 +16,9 @@ import Testing
         #expect(Fixing.squareTip / 2 * 2.0.squareRoot() < Fixing.narrowEnd.radius, "the square tip's corners inside the narrow end")
         #expect(Fixing.squareTip <= 2 * Fixing.shaftRadius, "the tip is trimmed from the shaft")
         #expect(Fixing.base.lowerBound > Fixing.narrowEnd.height.lowerBound && Fixing.base.upperBound == Fixing.disc.lowerBound)
-        #expect(Fixing.pin.lowerBound > Fixing.disc.lowerBound && Fixing.pin.upperBound < Fixing.disc.upperBound - Fixing.cavityDepth,
+        // The cavities are sunk into the layer of the disc above the pin's channel.
+        #expect(Fixing.pin.lowerBound > Fixing.disc.lowerBound
+                && Fixing.pin.upperBound + Fixing.holePlay / 2 < Fixing.disc.upperBound - Fixing.cavityDepth,
                 "the pin passes through the disc, under its cavities")
         #expect(Fixing.pinLength / 2 > Fixing.halfLength, "the pin sticks out of both sides")
         #expect(Fixing.cavityRadii.upperBound < Fixing.discFlat, "the cavities inside the flats")
@@ -28,8 +30,8 @@ import Testing
 
     /// The small pointers turn close to the plate, where a spiral pointer's turned-down tip and
     /// arrow pin pass, and the bracket turns just behind them: at every reading the tip stays
-    /// clear of each small pointer's whole sweep on its own dial plate side, and each bracket's
-    /// sweep stays clear of it too.
+    /// clear of the circle each small pointer sweeps, and the circle each bracket sweeps stays
+    /// clear of it too.
     @Test func tipAndBracketClearTheSmallPointers() {
         let clearance = 0.3
         // Along the pointer from the guiding pin: the tip's inner face to the arrow pin's point.

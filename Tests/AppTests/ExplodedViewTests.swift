@@ -141,6 +141,22 @@ import simd
         }
     }
 
+    /// A spiral pointer's bracket stands past the bar towards the Back Cover (step 35). As a
+    /// joining part it would stretch into the space that opens before the cover, and its holes
+    /// would leave the bar: it moves whole with its pointer instead.
+    @Test func spiralPointerBracketsMoveWholeWithTheirPointers() throws {
+        let (renderer, scene) = try SharedScene.get()
+        let assembled = scene.shownParts(at: Self.later, plates: Set(Plate.allCases), exploded: .assembled)
+        let apart = ExplodedView(amount: 1).parts(assembled, bounds: renderer.bounds)
+        func z(_ name: String, in parts: [ScenePart]) -> Float { parts.first { $0.name == name }!.item.transform.columns.3.z }
+        for spiral in [BackDialLayout.metonic, BackDialLayout.saros] {
+            let bracket = Connections.pointerBracket(spiral.name), pointer = Connections.pointer(spiral.name)
+            let moved = apart.first { $0.name == bracket }!.item.transform
+            #expect(abs(moved.columns.2.z - 1) < 1e-6, "the \(spiral.name) bracket is stretched")
+            #expect(abs((z(bracket, in: apart) - z(pointer, in: apart)) - (z(bracket, in: assembled) - z(pointer, in: assembled))) < 1e-3)
+        }
+    }
+
     /// The case stays where it is when the parts come apart (step 23a), with its battens and
     /// rails: the crank's hole stays on the axle, and the plates and gearing come out of it front
     /// and back. The catches and rivets go with their plates, and the plates do come out.

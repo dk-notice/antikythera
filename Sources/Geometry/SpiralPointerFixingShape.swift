@@ -55,9 +55,9 @@ public enum SpiralPointerFixingShape {
         var mesh = slab(Outline(outer: Outline.rectangle(minX: -w, maxX: w, minY: -l, maxY: l), holes: [baseHole]), Fixing.base)
         // A side, drawn in the plane across the pointer (x across, v up from the plate), then
         // stood up: its outline's v becomes −z and its thickness runs along y.
-        let pointerHalf = BackDialLayout.spiralPointer.width / 2 + play, pinHalf = Fixing.pinSide / 2 + play / 2
+        let pointerHalf = (BackDialLayout.spiralPointer.width + play) / 2, pinHalf = (Fixing.pinSide + play) / 2
         let upper = Outline.rectangle(minX: -pointerHalf, maxX: pointerHalf,
-                                      minY: Fixing.pointer.lowerBound - play, maxY: Fixing.pointer.upperBound + play)
+                                      minY: Fixing.pointer.lowerBound - play / 2, maxY: Fixing.pointer.upperBound + play / 2)
         let lower = Outline.rectangle(minX: -pinHalf, maxX: pinHalf,
                                       minY: Fixing.pin.lowerBound - play / 2, maxY: Fixing.pin.upperBound + play / 2)
         let side = Extrusion.mesh(of: Outline(outer: Outline.rectangle(minX: -w, maxX: w, minY: Fixing.base.upperBound, maxY: Fixing.sideTop),

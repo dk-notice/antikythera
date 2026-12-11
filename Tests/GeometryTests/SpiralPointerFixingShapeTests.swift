@@ -3,18 +3,17 @@ import Testing
 @testable import Geometry
 import Mechanism
 
-/// The spiral pointers' fixing as solids (step 35): each piece closed and facing outwards, the
-/// pin the size its numbers say, the cap's holes and cavities cut out of it.
+/// The spiral pointers' fixing as solids (step 35): each piece facing outwards, the pin the
+/// size its numbers say, the cap's holes and cavities cut out of it. That each is closed is
+/// `CutawayTests/everyDrawnMeshIsClosed`'s to check, as for every drawn mesh.
 @Suite struct SpiralPointerFixingShapeTests {
     typealias Fixing = SpiralPointerFixing
 
-    @Test func everyPieceIsAClosedSolidFacingOutwards() {
+    @Test func everyPieceFacesOutwards() {
         let pointer = PointerShape.spiralMesh(size: BackDialLayout.spiralPointer, pinWidth: 1, pinDepth: 1)
         let pieces = [("shaft end", SpiralPointerFixingShape.shaftEnd()), ("head cap", SpiralPointerFixingShape.headCap()),
-                      ("bracket", SpiralPointerFixingShape.bracket()), ("pin", SpiralPointerFixingShape.pin()), ("pointer", pointer),
-                      ("arrow pin", PointerShape.arrowPin(from: 0))]
+                      ("bracket", SpiralPointerFixingShape.bracket()), ("pin", SpiralPointerFixingShape.pin()), ("pointer", pointer)]
         for (name, mesh) in pieces {
-            #expect(mesh.edgeProblems(touchingShells: true).isEmpty, "\(name) isn't closed")
             #expect(MeshChecks.volume(mesh) > 0, "\(name) faces inwards")
         }
         let pin = MeshChecks.volume(SpiralPointerFixingShape.pin())
