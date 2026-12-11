@@ -108,12 +108,13 @@ little is cut.
 - `cutawayIsNotKeptBetweenLaunches`: `cutaway` saves nothing.
 
 - `onlyTheCentralArborAndWhatIsFixedOnItIsSolidOnTheAxis`: on the meshes as drawn, no triangle of
-  any other part covers a point 0.4 mm off the axis between the arbor's ends. Only the central
+  any other part covers a point 0.4 mm off the axis, or any of four points just inside the
+  arbor's surface (2.0 mm out), between the arbor's ends, with each option set. Only the central
   arbor and what is fixed on it (b3, the Moon pointer, the Moon disc) may, so the cut shows the arbor
   inside hollow tubes, not one part's metal across another's.
 
-`FrontDialStackTests/b0AndTheDragonHandHaveHolesForWhatPassesThrough` checks the two holes this
-step added so the cut shows the central arbor and the mean Sun's tube passing through ([front-dial.md](front-dial.md)).
+`FrontDialStackTests/b0AndTheDragonHandHaveHolesForWhatPassesThrough` checks b0's and the
+Dragon Hand's holes, so the cut shows the central arbor and the mean Sun's tube passing through ([front-dial.md](front-dial.md)).
 
 One-off checks:
 

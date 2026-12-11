@@ -126,7 +126,7 @@ public enum Trains {
         Dictionary(Connections.all(options).map { ($0.part, $0) }, uniquingKeysWith: { first, _ in first })
     }
 
-    /// The tubes nested on the central axis, and the Moon's arbor at their middle: each turns on
+    /// The tubes nested on the central axis, and the central arbor at their middle: each turns on
     /// the one inside it.
     static let nestedTubes: Set<String> = Set(
         [FrontGearLayout.Tube.fixed, .meanSun, .nodes, .mercury, .venus].map(Connections.tube)

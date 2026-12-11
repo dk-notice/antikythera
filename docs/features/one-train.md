@@ -4,7 +4,7 @@
 
 Picks one output, a pointer, ring or sphere, and shows only the parts that turn it, from the
 crank's knob onwards, with the shafts and tubes they turn on. Everything else is hidden. Inside
-Mercury's, Venus's and the nodes' tubes that means the central arbor too, standing up past their
+a planet's, the true Sun's or the nodes' tube that means the central arbor too, standing up past their
 rings to the Moon pointer, as it does in the machine. `--train <output>` on its own prints the same
 train as a list, crank first, with each part's teeth, what drives it, what holds it and how fast it
 turns.

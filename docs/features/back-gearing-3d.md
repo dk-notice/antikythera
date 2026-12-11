@@ -6,7 +6,7 @@ Draws every gear behind b1, with its teeth, in its layer, each turned to where t
 the fixed gears on the axes placed in step 3a, k1 and k2 where the turning e3 has carried them. That includes the Moon's uneven train: k1 and k2 ride round on
 e3 with the pin on k1 running in k2's slot, and e6, e1 and b3 turn unevenly, b3 carrying the
 Moon's longitude to the front. Meshing gears' teeth sit in each
-other's gaps at every date. Each axis has a shaft. The back plate and the front plates can be
+other's gaps at every date. Each axis has a shaft (b's is the central arbor, drawn with the front's parts). The back plate and the front plates can be
 shown or hidden, so the gearing behind them can be seen. Hypothetical gears (no physical
 evidence) and the three lost gears the surviving trains force (m3, n1, n3, class reconstructed in
 `Evidence.swift`) are drawn in a paler bronze (`EvidenceView.swift`), and the window's corner label says so.

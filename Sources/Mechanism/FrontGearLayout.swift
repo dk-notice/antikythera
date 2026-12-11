@@ -320,7 +320,7 @@ public enum FrontGearLayout {
     public static let tubeSystemRadius = 8.8  // [F2021-SI §3.4]
     /// These tubes' wall and the clearance between them. Thinner than the 0.5 mm wall of the
     /// outer tubes and of FJ2012's own model [FJ2012 §3.8], because the arbor and all four must
-    /// pass Venus's idler 26, whose teeth come within 3.96 mm of the axis where this layout puts
+    /// pass Venus's idler 26, whose teeth come within 3.95 mm of the axis where this layout puts
     /// it: 2.1 + 4 × 0.45 = 3.9 mm (owner, 2026-12-11, step 32). The 2021 render draws that
     /// idler further out [F2021-SI Fig. S22e]; once it is moved, the nine tubes can be spaced
     /// evenly out to 8.8 mm with 0.5 mm walls (docs/plan.md).

@@ -87,7 +87,7 @@ struct FrontDial {
         }
     }
     /// The outside of whatever passes through a ring's hub: the next ring's tube, or for
-    /// Mercury's, the nodes' tube (the widest of the mean Sun's, the nodes' and the Moon's arbor).
+    /// Mercury's, the nodes' tube (the widest of the mean Sun's, the nodes' and the central arbor).
     static func passingThrough(ring name: String) -> Double {
         let next = displayOrder.firstIndex(of: name)! + 1
         return next < displayOrder.count ? tubeRadius(ofRing: displayOrder[next]) : FrontGearLayout.tubeRadius(.nodes)
@@ -114,7 +114,7 @@ struct FrontDial {
     /// The central arbor, one shaft from b3 behind the Main Plate out through every tube to the
     /// Moon pointer (step 32; until then a thinner shaft behind b1 and another in front).
     static var arborBack: Double { BackLayout.shaft(of: BackLayout.axis("b")).lowerBound }
-    /// b0's hole, on the end of the mean Sun's tube: the Moon's arbor passes up through it, so
+    /// b0's hole, on the end of the mean Sun's tube: the central arbor passes up through it, so
     /// just clear of the arbor, inside the tube's bore (step 19b).
     static let b0Bore = BackLayout.centralArborRadius + FrontDialLayout.displayClearance
 

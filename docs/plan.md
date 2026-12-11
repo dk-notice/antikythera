@@ -71,7 +71,7 @@ its f1 in 31 and its Exeligmos hub in 34; the old 32 is 31 to 34; the old 32b is
 The back half:
 
 - **31 — The back axes where Fragment A has them:** done (table below).
-- **32 — Shafts and tubes at their sizes:** done (table below). What it found is in the next
+- **32 — Shafts and tubes at their sizes** (owner, 2026-12-10): done (table below). What it found is in the next
   item (Venus's idler stands nearer the axis than the 2021 render draws it, so the inner four
   tubes have 0.35 mm walls) and in steps 35 and 42.
 - **Places checked against the CT and the 2021 figures** (owner, 2026-12-11: a short research
@@ -87,7 +87,7 @@ The back half:
     (`FrontGearLayout`, step 7c), which brings Venus's idler 26 to 11.25 mm from the axis.
     Fig. S22's caption has the disks "above Spoke B" and "above Spoke D", and in its panel e
     the idler stands about 15 mm out (by eye, on a small render). With r1 over Spoke D the
-    idler would stand about 15.5 mm out (arithmetic only); Mercury's train, with its chosen
+    idler would stand about 13.75 mm out (arithmetic only), its teeth 6.5 mm from the axis; Mercury's train, with its chosen
     module 0.5, would then not quite reach (47.75 mm of gears for 47.9 mm), so its sizes need
     the same look. Any move it finds is a step proposed then; with the idler moved, the nine
     tubes can be spaced evenly from the arbor to 8.8 mm with 0.5 mm walls, one number in

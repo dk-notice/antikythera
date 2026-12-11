@@ -95,7 +95,7 @@ and misses the other planet's gears.
 inside it, all hollow. At the middle is the central arbor, 4.2 mm across, one solid shaft from b3
 to the Moon pointer ([back-gearing-3d.md](back-gearing-3d.md)). Round it, outside radii: the fixed
 tube and the mean Sun's tube 2.55 mm, the nodes' 3.0, Mercury's 3.45, Venus's 3.9. The walls are
-0.35 mm with 0.1 mm between tubes (chosen): Venus's idler 26 comes within 3.96 mm of the axis, so
+0.35 mm with 0.1 mm between tubes (chosen): Venus's idler 26 comes within 3.95 mm of the axis, so
 the arbor and four tubes have to fit inside that, and 0.5 mm walls would not (owner, 2026-12-11,
 step 32). Mercury's and Venus's tubes run on through the Strap to their rings, inside the Circular
 Plate's outputs ([circular-plate.md](circular-plate.md)). The gears on the axis have a hole: b1,

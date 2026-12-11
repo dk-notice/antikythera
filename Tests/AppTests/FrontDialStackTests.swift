@@ -81,7 +81,7 @@ import simd
     }
 
     /// b0 and the Dragon Hand each sit on the end of a central tube with a hole for what passes up
-    /// through it (step 19b): b0's round the Moon's arbor, the Dragon Hand's round the mean Sun's
+    /// through it (step 19b): b0's round the central arbor, the Dragon Hand's round the mean Sun's
     /// tube, each just clear of it and inside its own tube's bore; and nothing of either mesh lies
     /// inside its hole. The Dragon Hand's hub is wider than the nodes' tube, so it stands on it.
     @Test func b0AndTheDragonHandHaveHolesForWhatPassesThrough() {
