@@ -120,9 +120,13 @@ public struct GearSpec: Sendable, Equatable {
         .measured("e4", 188, tip: 49.9, root: 49.1, pitch: 49.5, thickness: 1.5, module: 0.526),  // [F2021-SI Table S8]
         .measured("e5", 50, tip: 13.1, root: 12.2, pitch: 12.6, thickness: 0.5, module: 0.505),   // [F2021-SI Table S8]
         .measured("e6", 50, tip: 13.9, root: 12.9, pitch: 13.4, thickness: 0.6, module: 0.536),   // [F2021-SI Table S8]
-        // The table prints f1's outer radius as 12.9 and its inner as 13.6: swapped, read as the
-        // other way round, since the outer must be the larger and 13.2 lies between.
-        .measured("f1", 53, tip: 13.6, root: 12.9, pitch: 13.2, thickness: 1.3, module: 0.499),   // [F2021-SI Table S8]
+        // f1's radii are the 2006 table's, inner 13.6 and outer 14.6 (tips 14.0 ± 0.2 on average)
+        // [F2006-SN Notes 3, p.14], not Table S8's outer 12.9, inner 13.6, pitch 13.2: an outer
+        // radius smaller than the inner looks like a misprint (12.9 is e6's inner, the row above), and the
+        // table's pitch and module follow from it. The pitch radius is the mean of the two, as the
+        // table's own are, and the module follows: 0.532, 1% from e4's 0.526, the gear it meshes,
+        // where the table's 0.499 is 5.4% off (owner, 2026-12-10; step 31).
+        .measured("f1", 53, tip: 14.6, root: 13.6, pitch: 14.1, thickness: 1.3, module: 2 * 14.1 / 53),  // [F2006-SN Notes 3, p.14]; thickness [F2021-SI Table S8]
         .measured("f2", 30, tip: 8.2, root: 7.4, pitch: 7.8, thickness: 1.2, module: 0.522),      // [F2021-SI Table S8]
         .measured("g1", 54, tip: 14.4, root: 13.4, pitch: 13.9, thickness: 1.5, module: 0.513),   // [F2021-SI Table S8]
         .measured("g2", 20, tip: 4.9, root: 4.1, pitch: 4.5, thickness: 1.6, module: 0.451),      // [F2021-SI Table S8]

@@ -32,6 +32,23 @@ import Testing
         #expect(abs(BackLayout.axis("o").position.distance(to: BackLayout.axis("n").position) - 24.4) < 1e-9)
     }
 
+    /// The axes stand where Fragment A has them: each of the nine found on its CT [PAK2018] is
+    /// within 3.5 mm of its place there (docs/research.md, "The back axes on the CT": millimeters
+    /// from b seen from the front, read off the slices to about 2 mm). The layout places an axis
+    /// from its gears' sizes, which differ from the CT's center distances by up to 2.2 mm (c–d),
+    /// so 3.5 mm; the wrong side of b is 25 mm or more away. Axis e stood on the wrong side, and
+    /// c and d with it, from step 3a to step 30, with every other test passing.
+    @Test func axesStandWhereFragmentAsCTHasThem() {
+        let onTheCT: [(axis: String, x: Double, y: Double)] = [
+            ("m", -0.2, 46.0), ("g", -0.8, -79.5), ("i", -23.6, -73.2), ("l", 18.4, 14.5), ("h", -15.9, -85.9),
+            ("e", 14.9, -10.9), ("c", -5.8, -24.6), ("d", -9.4, -42.5), ("f", 19.5, -73.6),
+        ]  // [PAK2018], measured in step 30
+        for found in onTheCT {
+            let off = BackLayout.axis(found.axis).position.distance(to: PlanePoint(x: found.x, y: found.y))
+            #expect(off < 3.5, "axis \(found.axis) is \(off) mm from its place on the CT")
+        }
+    }
+
     /// The layout's meshes are the trains' meshes: each one turns its driven arbor at the driver's
     /// rate times −(driver teeth / driven teeth), with the teeth from the gear specs. So the
     /// layout, the specs and `BackGearing` can't drift apart.

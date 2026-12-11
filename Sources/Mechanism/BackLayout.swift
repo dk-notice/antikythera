@@ -42,8 +42,9 @@ public enum Provenance: Sendable, Equatable {
 /// p.22]; and i beside g [F2008 Fig. 2]. Every other axis follows from the gears that join it to
 /// these: two meshing gears stand their two pitch radii apart, plus a small allowance, since
 /// triangular teeth bind when meshed tight [F2021-SI pp.24–25]. Where two positions would fit,
-/// the choice is the one Fragment A shows, or else the one that keeps gears in the same layer
-/// apart; each says which.
+/// the choice is the one Fragment A's CT shows [PAK2018] (docs/research.md, "The back axes on the
+/// CT": e, l, c, d, f and h, each within about 3 mm of its place there, step 31), or else the one
+/// that keeps gears in the same layer apart; each says which.
 public enum BackLayout {
     /// Added to the two pitch radii of every mesh: triangular teeth need a loose mesh or they
     /// bind. The 2021 authors size their node train's modules so its pitch radii sum to 0.25 mm
@@ -174,10 +175,11 @@ public enum BackLayout {
         return backZ...frontZ
     }
 
-    /// The arbors held by the back plate rather than the Main Plate: f's can't reach the Main
-    /// Plate, as d2 turns in front of it, so it runs back to a bearing in the back plate, as the
-    /// 2008 diagram draws one for each arbor on the Saros side [F2008-SI Fig. 14] (step 22).
-    public static let heldByBackPlate: Set<String> = ["f"]  // chosen (step 22)
+    /// The arbors held by the back plate rather than the Main Plate: f's runs back to a bearing in
+    /// the back plate, as the 2008 diagram draws one for each arbor on the Saros side [F2008-SI
+    /// Fig. 14]. Chosen in step 22, when d2 turned in front of f; kept in step 31, when the axes
+    /// moved to the CT's places and d2 no longer stood in f's way (owner, 2026-12-10).
+    public static let heldByBackPlate: Set<String> = ["f"]  // chosen (step 22; owner, 2026-12-10)
 
     /// The axis a gear turns about: its label's letter, or the Callippic gear's own axis.
     public static func axisName(of gear: String) -> String {
@@ -217,25 +219,29 @@ public enum BackLayout {
     /// The Callippic dial, wholly hypothetical, mirrors the Games dial [J2020 §2: "perhaps
     /// symmetrically situated"].
     static let callippic = PlanePoint(x: 24.4, y: 65)  // chosen: mirrors o [J2020 §2] (step 3a)
-    /// e (the e3 table, carrying e2) meets b3 ~ e1 and m3 ~ e3; it lies down and to the left seen
-    /// from the front, as e3 does in Fragment A [FJ2012 Fig. 1, A-2].
-    static let e = meeting("e", b, centerDistance("b3", "e1"), m, centerDistance("m3", "e3"), left: true)
-    /// l meets b2 ~ l1 and l2 ~ m1; on the right seen from the front, away from c and d, whose
-    /// gears share l2's layer.
+    /// e (the e3 table, carrying e2) meets b3 ~ e1 and m3 ~ e3; it lies down and to the right seen
+    /// from the front, on l's side of the line b–m and across it from i, as Fragment A's CT has
+    /// it [PAK2018]. The photograph [FJ2012 Fig. 1] is easy to read the other way round (steps
+    /// 3a to 30 did): the CT settles the side, not the photograph.
+    static let e = meeting("e", b, centerDistance("b3", "e1"), m, centerDistance("m3", "e3"), left: false)
+    /// l meets b2 ~ l1 and l2 ~ m1; on the right seen from the front, as on the CT [PAK2018].
     static let l = meeting("l", b, centerDistance("b2", "l1"), m, centerDistance("l2", "m1"), left: false)
-    /// c is the one axis with a free direction: 150° (5 o'clock from the front) sits near the
-    /// middle of the directions, about 131° to 179°, where its gears and d's keep at least 7 mm from
-    /// every other gear in their layers.
-    static let c = b.moved(centerDistance("b2", "c1"), clockwiseFromTwelve: 150)  // chosen (step 3a)
-    /// d meets c2 ~ d1 and d2 ~ e2: the point between c and e on the outside, away from b.
-    static let d = meeting("d", c, centerDistance("c2", "d1"), e, centerDistance("d2", "e2"), left: true)
-    /// f meets e4 ~ f1 and f2 ~ g1: the point to the right seen from the front, clear of i and h.
+    /// c is the one axis with a free direction: 193° clockwise from 12 o'clock seen from the
+    /// front, just left of straight down, measured on the CT [PAK2018] (good to about 2 mm, so
+    /// to about 5° at c's distance from b).
+    static let cDirection = 193.0  // measured on the CT [PAK2018] (step 30)
+    static let c = b.moved(centerDistance("b2", "c1"), clockwiseFromTwelve: cDirection)
+    /// d meets c2 ~ d1 and d2 ~ e2: the point beyond c, away from b, as on the CT [PAK2018].
+    static let d = meeting("d", c, centerDistance("c2", "d1"), e, centerDistance("d2", "e2"), left: false)
+    /// f meets e4 ~ f1 and f2 ~ g1: the point to the right seen from the front, clear of i and h,
+    /// as on the CT [PAK2018].
     static let f = meeting("f", e, centerDistance("e4", "f1"), g, centerDistance("f2", "g1"), left: true)
     /// The Exeligmos dial's center, 26.4 mm from g, up and right seen from the back: measured on
     /// [F2008 Fig. 2] by its scale bar, and "just inside the right side of the Saros spiral,
     /// practically tangent to the slot, but slightly above the Saros Dial's 3-o'clock" [J2020 §2].
     static let i = PlanePoint(x: g.x - 25.3, y: g.y + 7.6)  // measured [F2008 Fig. 2]
-    /// h meets g2 ~ h1 and h2 ~ i1: the point below the line g–i, away from f.
+    /// h meets g2 ~ h1 and h2 ~ i1: the point below the line g–i, away from f, as on the CT
+    /// [PAK2018].
     static let h = meeting("h", g, centerDistance("g2", "h1"), i, centerDistance("h2", "i1"), left: true)
     /// p meets n2 ~ p1 and p2 ~ callippic: the point above the line n–callippic, away from m3,
     /// which shares p2's layer.
@@ -249,13 +255,13 @@ public enum BackLayout {
         Axis(name: "m", position: m, provenance: .measured("47 mm from b, on the line b–n [IAM2016 §1.5]"), carriesDial: false),
         Axis(name: "o", position: o, provenance: .measured("level with n, 24.4 mm to its side [J2020 §2; F2008-SI p.22]"), carriesDial: true),
         Axis(name: "callippic", position: callippic, provenance: .chosen("mirrors o [J2020 §2]; hypothetical"), carriesDial: true),
-        Axis(name: "e", position: e, provenance: .chosen("meshes b3 ~ e1 and m3 ~ e3, on the side Fragment A shows [FJ2012 Fig. 1]"), carriesDial: false),
-        Axis(name: "l", position: l, provenance: .chosen("meshes b2 ~ l1 and l2 ~ m1, on the side away from c and d"), carriesDial: false),
-        Axis(name: "c", position: c, provenance: .chosen("meshes b2 ~ c1, at 5 o'clock from the front: the middle of the free directions"), carriesDial: false),
-        Axis(name: "d", position: d, provenance: .chosen("meshes c2 ~ d1 and d2 ~ e2, away from b"), carriesDial: false),
-        Axis(name: "f", position: f, provenance: .chosen("meshes e4 ~ f1 and f2 ~ g1, clear of h and i"), carriesDial: false),
+        Axis(name: "e", position: e, provenance: .chosen("meshes b3 ~ e1 and m3 ~ e3, on the side Fragment A's CT shows [PAK2018]"), carriesDial: false),
+        Axis(name: "l", position: l, provenance: .chosen("meshes b2 ~ l1 and l2 ~ m1, on the side Fragment A's CT shows [PAK2018]"), carriesDial: false),
+        Axis(name: "c", position: c, provenance: .chosen("meshes b2 ~ c1, 193° clockwise from 12 o'clock seen from the front, as measured on Fragment A's CT [PAK2018]"), carriesDial: false),
+        Axis(name: "d", position: d, provenance: .chosen("meshes c2 ~ d1 and d2 ~ e2, away from b, as on Fragment A's CT [PAK2018]"), carriesDial: false),
+        Axis(name: "f", position: f, provenance: .chosen("meshes e4 ~ f1 and f2 ~ g1, clear of h and i, as on Fragment A's CT [PAK2018]"), carriesDial: false),
         Axis(name: "i", position: i, provenance: .measured("26.4 mm from g, up and right seen from the back [F2008 Fig. 2; J2020 §2]"), carriesDial: true),
-        Axis(name: "h", position: h, provenance: .chosen("meshes g2 ~ h1 and h2 ~ i1, away from f"), carriesDial: false),
+        Axis(name: "h", position: h, provenance: .chosen("meshes g2 ~ h1 and h2 ~ i1, away from f, as on Fragment A's CT [PAK2018]"), carriesDial: false),
         Axis(name: "p", position: p, provenance: .chosen("meshes n2 ~ p1 and p2 ~ callippic, away from m3"), carriesDial: false),
     ]
 
