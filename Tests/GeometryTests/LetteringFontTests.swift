@@ -28,6 +28,7 @@ import Testing
             + FrontDialLayout.signLettering(.english) + AgeOfTheMoonScale.lettering(.english)
             + FrontDialLayout.monthLettering(.egyptian365, .english) + FrontDialLayout.monthLettering(.lunar354, .english)
             + BackPlateInscription.englishLettering { LetteringShape.inkExtent(of: $0, height: $1) }
+            + [FragmentD.letters(.english)]
     }
 
     /// The English words' letters and digits are the font's own glyphs too, and an English line's

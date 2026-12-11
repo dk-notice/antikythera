@@ -124,6 +124,7 @@ public enum Connections {
     /// Fragment D's cross pin and rivets (`FragmentD`, step 36).
     public static let r1ArborPin = "r1 arbor pin"
     public static let venusDiskRivet = "Venus disk rivet"
+    public static let dPlateLetters = "D-plate letters"
     /// The retaining pin through a pillar's pierced end (step 36).
     public static func pillarPin(long: Bool) -> String { "\(long ? "long" : "short") pillar pin" }
 
@@ -253,6 +254,7 @@ public enum Connections {
         part(pillarPin(long: false), .pillarPin, .turnsWith("short pillar"), "short pillar")
         part("Strap", .strap, .turnsWith("short pillar"), "short pillar")
         part("D-plate", .fragmentD, .turnsWith("Strap"), "Strap")
+        part(dPlateLetters, .fragmentD, .turnsWith("D-plate"), "D-plate")
         part("Circular Plate", .circularPlate, .turnsWith("long pillar"), "long pillar")
         part("pierced block", .spokeDBlock, .turnsWith("b1"), "b1")
         // b1's spokes are joined by a central disk, each riveted to it; Spoke C's raised flat

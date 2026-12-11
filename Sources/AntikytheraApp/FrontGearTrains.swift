@@ -40,6 +40,8 @@ struct FrontGearTrains {
     /// (along the Strap), the bar (along Spoke D) and its block.
     private let pillars: [(position: PlanePoint, parts: [Part])]
     private let strap: Part, dPlate: Part, bar: Part, barHub: Part, block: Part
+    /// The letters "ME" engraved on the D-plate's face against the Strap (step 36).
+    private let dPlateLetters: [LetteringLanguage: Part]
     /// The fixings on b1's spokes (step 16b): the central disk and its rivets, Spoke C's bearing
     /// ring where it stands out past the spoke (step 36), Spoke C's raised
     /// flat with Venus's bracket (post and arm, along Spoke C), and Mercury's pipe, which turns
@@ -172,6 +174,12 @@ struct FrontGearTrains {
                                                                 thickness: FrontGearLayout.Layer.dPlate.thickness,
                                                                 holes: [(overR1, FrontGearLayout.dPlateBearing)])),
                       z: FrontGearLayout.middle(of: .dPlate), material: .bronze, name: "D-plate")
+        let engraved = BackDialPointers.engravingDepth
+        dPlateLetters = try Dictionary(uniqueKeysWithValues: LetteringLanguage.allCases.map { language in
+            (language, Part(mesh: try renderer.upload(LetteringShape.mesh([FragmentD.letters(language)], depth: engraved)),
+                            z: FrontGearLayout.middle(of: .dPlate) + FrontGearLayout.Layer.dPlate.thickness / 2 + engraved / 2 - 0.01,
+                            material: .engraving, name: Connections.dPlateLetters))
+        })
         let barLayer = FrontGearLayout.Layer.meanSunBar
         let hubRadius = FrontGearLayout.tubeRadius(.meanSun) + 1.0  // chosen (step 7c)
         bar = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -FrontGearLayout.barWidth / 2, maxX: FrontGearLayout.barWidth / 2,
@@ -231,7 +239,7 @@ struct FrontGearTrains {
         }
     }
 
-    func items(at moment: Moment, options: ReconstructionOptions) -> [ScenePart] {
+    func items(at moment: Moment, options: ReconstructionOptions, lettering: LetteringLanguage = .greek) -> [ScenePart] {
         let b1 = MainDrive.angle(at: moment) * 180 / .pi
         func onB1(_ p: PlanePoint, _ part: Part, turned degrees: Double = 0) -> ScenePart {
             let c = p.turned(b1)
@@ -275,6 +283,7 @@ struct FrontGearTrains {
         }
         items.append(onB1(origin, strap, turned: FrontLayout.strapDirection))
         items.append(onB1(origin, dPlate, turned: FrontLayout.strapDirection))
+        items.append(onB1(origin, dPlateLetters[lettering]!, turned: FrontLayout.strapDirection))
         let spokeD = FrontGearLayout.spokeDirection(3)
         items.append(onB1(origin, bar, turned: spokeD))
         items.append(onB1(origin, barHub))

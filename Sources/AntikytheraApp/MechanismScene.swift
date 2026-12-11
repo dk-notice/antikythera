@@ -359,7 +359,7 @@ final class MechanismScene {
                                         $0.name) }
         items += pointers.items(at: moment, options: options)
         items += frontDial.items(at: moment, options: options)
-        items += frontGears.items(at: moment, options: options)
+        items += frontGears.items(at: moment, options: options, lettering: lettering)
         items += circularPlate.items(at: moment, showsPlate: shown.contains(.circular), options: options)
         items += crank.items(at: moment)
         if shown.contains(.front) { items += frontDial.plateItems(at: moment, options: options, lettering: lettering) }

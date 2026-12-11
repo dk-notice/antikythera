@@ -1,4 +1,5 @@
 import Foundation
+import simd
 import Mechanism
 import Testing
 @testable import Geometry
@@ -41,5 +42,22 @@ import Testing
         let disk = MeshChecks.volume(FragmentDShape.disk(radius: radius, thickness: thickness))
         let solid = Double.pi * radius * radius * thickness
         #expect(disk < solid - square * thickness && disk > 0.999 * solid - square * thickness)
+    }
+
+    /// "ME" on the D-plate's face against the Strap [F2021-SI §5.5.1], "45" in English: the
+    /// letters lie on the plate's metal, clear of its edges and of the two arbors that turn in it.
+    @Test func theLettersLieOnTheDPlateClearOfItsArbors() {
+        #expect(FragmentD.letters().text == "ΜΕ" && FragmentD.letters(.english).text == "45")
+        let span = FrontGearLayout.dPlateSpan, half = FrontLayout.strapWidth / 2
+        for language in LetteringLanguage.allCases {
+            let ink = LetteringShape.outlines(of: FragmentD.letters(language)).flatMap(\.outer)
+            #expect(!ink.isEmpty)
+            for arbor in ["Venus 26", "r1"] {
+                let axis = FrontLayout.strapCoordinates(of: FrontGearLayout.center(of: arbor))
+                let nearest = ink.map { simd_length($0 - SIMD2(axis.across, axis.along)) }.min()!
+                #expect(nearest > FrontGearLayout.dPlateBearing + 1, "\(language): \(nearest) mm from \(arbor)'s axis")
+            }
+            #expect(ink.allSatisfy { abs($0.x) < half - 1 && $0.y > span.lowerBound + 1 && $0.y < span.upperBound - 1 })
+        }
     }
 }
