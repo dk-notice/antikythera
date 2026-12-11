@@ -1,13 +1,48 @@
 import Foundation
 import Mechanism
 
-/// Flat rings about the origin, centered on z = 0: the front dial's turning rings and its calendar
-/// ring, the zodiac's band of the Dial Plate, and the sink's floor drilled with its holes.
+/// Flat rings about the origin, centered on z = 0: the front dial's turning rings (`held`) and its
+/// calendar ring, the zodiac's band of the Dial Plate, and the sink's floor drilled with its holes.
 public enum RingShape {
     public static func mesh(inner: Double, outer: Double, thickness: Double) -> Mesh {
         let holes = inner > 0 ? [Outline.hole(radius: inner, maxStep: GearShape.maxArcStep)] : []
         return Extrusion.mesh(of: Outline(outer: Outline.circle(radius: outer, maxStep: GearShape.maxArcStep), holes: holes),
                               thickness: thickness)
+    }
+
+    /// An open ring held from behind by arms on a hub (step 28): the ring centered on z = 0, the
+    /// hub round its tube and the arms `armDrop` behind the ring's middle, `armThickness` thick,
+    /// running straight out from the hub. With no drop, the arms lie in the ring's own layer and
+    /// end at its inside edge; with a drop, each ends under the ring's middle in a square post up
+    /// to the ring's back, so the arms pass behind any ring inside this one. Arm `k` stands
+    /// `360 k / arms` degrees clockwise from 12 seen from the front. Every piece is a closed slab;
+    /// pieces touch or overlap.
+    public static func held(inner: Double, outer: Double, thickness: Double, hub: ClosedRange<Double>, arms: Int,
+                            armWidth: Double, armThickness: Double, armDrop: Double) -> Mesh {
+        var mesh = Self.mesh(inner: inner, outer: outer, thickness: thickness)
+        let layer = armDrop == 0 ? thickness : armThickness
+        mesh.append(Self.mesh(inner: hub.lowerBound, outer: hub.upperBound, thickness: layer).moved(byZ: Float(-armDrop)))
+        let middle = (inner + outer) / 2, half = armWidth / 2
+        // Into the hub's rim by half of it, so the arm is joined however the hub's circle is cut.
+        let from = (hub.lowerBound + hub.upperBound) / 2
+        let to = armDrop == 0 ? inner : middle + half
+        for k in 0..<arms {
+            let degrees = 360 * Double(k) / Double(arms)
+            func bar(_ along: ClosedRange<Double>) -> Outline {
+                let a = degrees * .pi / 180
+                let out = SIMD2(sin(a), cos(a)), side = SIMD2(cos(a), -sin(a))  // clockwise from 12; side to its right
+                // Counterclockwise: back right, front right, front left, back left.
+                return Outline(outer: [out * along.lowerBound - side * half, out * along.upperBound - side * half,
+                                       out * along.upperBound + side * half, out * along.lowerBound + side * half])
+            }
+            mesh.append(Extrusion.mesh(of: bar(from...to), thickness: layer).moved(byZ: Float(-armDrop)))
+            if armDrop > 0 {
+                let postBottom = -armDrop + armThickness / 2, postTop = -thickness / 2
+                mesh.append(Extrusion.mesh(of: bar((middle - half)...(middle + half)), thickness: postTop - postBottom)
+                    .moved(byZ: Float((postBottom + postTop) / 2)))
+            }
+        }
+        return mesh
     }
 
     /// A ring drilled with round holes all on one circle, evenly spaced (`centers`, degrees

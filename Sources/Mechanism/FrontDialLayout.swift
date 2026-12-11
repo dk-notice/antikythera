@@ -283,10 +283,12 @@ public enum FrontDialLayout {
     /// bronze shell on a post standing on the Moon pointer's hub, so it turns with the pointer
     /// (round, the turning doesn't show) and covers the phase gearing in the hub (b0, q1).
     /// Its radius is measured on [F2021 Fig. 7], 95 pixels against the central disc's 271 (34.5 mm,
-    /// `FrontLayout.planetRingEdges`). Fig. 7 draws it nearly a half sphere; here it is lower, as
-    /// high as fits under the Front Cover (`CoverClearanceTests`).
+    /// `FrontLayout.planetRingEdges`). Fig. 7 draws it nearly a half sphere; here it is lower, just
+    /// high enough to cover q1 at its measured size (`FrontDialStackTests`: 6.9 mm is the lowest
+    /// that clears it by a gap), so the Front Cover moves out no further than it must (owner,
+    /// 2026-12-10, step 28).
     public static let earthDomeRadius = 12.0      // measured on [F2021 Fig. 7] (step 26c)
-    public static let earthDomeHeight = 4.3       // chosen: as high as fits under the Front Cover (step 26c)
+    public static let earthDomeHeight = 7.0       // chosen: the lowest that covers q1, rounded up (step 28)
     public static let earthDomeShell = 0.4        // chosen (step 26c)
     /// How far its rim stands above the Moon pointer's front face: clear of the phase sphere's axle,
     /// which lies half sunk in that face and passes under the rim.

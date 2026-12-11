@@ -72,14 +72,16 @@ public enum FrontGearing {
     static let nodes64 = GearSpec.hypothetical("Nodes 64", 64, pitch: 64 * 0.478 / 2)  // [F2021-SI p.25]
     static let nodes48 = GearSpec.hypothetical("Nodes output gear 48", 48, pitch: 48 * 0.478 / 2)  // [F2021-SI p.25]
     /// b0, on the mean Sun's tube, the input to the phase device: 20 teeth to match the crown gear
-    /// q1 it turns [F2021-SI §6.2.6]. Its size is chosen to fit under the Moon pointer.
-    static let b0 = GearSpec.hypothetical("b0", 20, pitch: bevelPitch)  // [F2021-SI §6.2.6]; size chosen (step 7c)
+    /// q1 it turns [F2021-SI §6.2.6], and q1's size, since a flat gear meshing a crown gear needs
+    /// its tooth size and, with as many teeth, its radius (step 28).
+    static let b0 = GearSpec.hypothetical("b0", 20, pitch: bevelPitch)  // [F2021-SI §6.2.6]; size q1's [F2006-SN Notes 3, p.14]
     /// q1, the phase device's crown gear: 20 teeth [F2021-SI Table S8], set in the Moon pointer
     /// with its axle along it and its teeth facing the center [W2006; F2021-SI §6.2.4]. Its
-    /// size isn't published (Table S8 gives none for a contrate gear): b0's, so they mesh.
+    /// average outer radius is 5.3 ± 0.2 mm [F2006-SN Notes 3, p.14] (Table S8 gives none for a
+    /// contrate gear): drawn at it, the tips at 5.3 mm (step 28).
     public static let q1 = GearSpec(label: "q1", teeth: 20, module: 2 * bevelPitch / 20, pitchRadius: bevelPitch,
                                     tipRadius: bevelPitch + 2 * bevelPitch / 20, rootRadius: bevelPitch - 2 * bevelPitch / 20,
-                                    thickness: 0.8)  // teeth [F2021-SI Table S8]; sizes chosen (step 7c)
+                                    thickness: 0.8)  // teeth [F2021-SI Table S8]; radius [F2006-SN Notes 3, p.14]; thickness chosen (step 7c)
     /// The Circular Plate's gears in front of it [F2021 Fig. 6a]: the fixed 56 at the center, riveted
     /// to the sub-plate; the 52, shared by the true Sun and Saturn; the true Sun's 56. No module is
     /// published: all three measure about 0.5 on F2021 Fig. 6a (tip radii 14.2, 12.8 and about
@@ -152,8 +154,9 @@ public enum FrontGearing {
         return zip(superiorSpecs(planet), turns).map { Gear(spec: $0, group: .superiorPlanets, turnsOnB1: $1) }
     }
 
-    /// b0's and q1's pitch radius: as large as fits under the Moon pointer (`FrontGearLayout`).
-    static let bevelPitch = 2.9  // chosen: not published (step 7c)
+    /// b0's and q1's pitch radius: q1's measured outer radius, 5.3 mm, less a module (a twentieth
+    /// of the diameter), so 5.3 / 1.1.
+    static let bevelPitch = 5.3 / 1.1  // [F2006-SN Notes 3, p.14] (step 28)
 
     /// Every gear on b1's front, in the order they are drawn, with its turns relative to b1.
     public static let gears: [Gear] = [
