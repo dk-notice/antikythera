@@ -44,9 +44,14 @@ public enum FrontGearLayout {
 
     /// The mean Sun's bar is pinned to the pierced block on Spoke D, 31.8 mm out [F2021-SI Fig. S12d, §6.2.6].
     public static let meanSunBlock = center.moved(31.8, clockwiseFromTwelve: spokeDirection(3))  // [F2021-SI Fig. S12d]
-    /// The block: 5.0 mm high, 5.5 mm long at its base, 3.4 mm deep [F2021-SI Fig. S12d]; its
-    /// length is taken along the spoke (chosen) and its taper left out.
-    public static let blockSize = (height: 5.0, length: 5.5, depth: 3.4)  // [F2021-SI Fig. S12d]
+    /// The block: 5.0 mm high, 5.5 mm long at its base tapering to 5.0 mm at its top, 3.4 mm deep
+    /// [F2021-SI Fig. S12d]. Its length is taken along the spoke, as the lug lies in that
+    /// figure's photograph (read off the picture: the text doesn't say).
+    public static let blockSize = (height: 5.0, length: 5.5, topLength: 5.0, depth: 3.4)  // [F2021-SI Fig. S12d]
+    /// The hole through the block, "pierced to accommodate a fixing pin" [F2021-SI §6.2.6]:
+    /// 1.4 mm across, centered 2.3 mm from the bottom [F2021-SI Fig. S12d], through the block's
+    /// depth, so across the spoke.
+    public static let blockHole = (diameter: 1.4, height: 2.3)  // [F2021-SI Fig. S12d]
 
     /// Added to two pitch radii where the paper doesn't fix the distance: as behind b1.
     static func distance(_ a: String, _ b: String) -> Double {

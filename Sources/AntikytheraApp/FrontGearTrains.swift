@@ -154,10 +154,11 @@ struct FrontGearTrains {
         barHub = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.tubeRadius(.meanSun), outer: hubRadius,
                                                                thickness: barLayer.thickness)),
                       z: FrontGearLayout.middle(of: barLayer), material: .paleBronze, name: "mean Sun bar")
-        // Spoke D's block survives: bronze. Its length runs along the spoke.
-        let size = FrontGearLayout.blockSize
-        block = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -size.depth / 2, maxX: size.depth / 2, minY: -size.length / 2,
-                                                               maxY: size.length / 2, thickness: size.height)),
+        // Spoke D's block survives: bronze. Its length runs along the spoke, its hole across.
+        let size = FrontGearLayout.blockSize, hole = FrontGearLayout.blockHole
+        block = Part(mesh: try renderer.upload(PiercedLugShape.mesh(baseLength: size.length, topLength: size.topLength, depth: size.depth,
+                                                                    height: size.height, holeDiameter: hole.diameter,
+                                                                    holeHeight: hole.height)),
                      z: b1Front + size.height / 2, material: .bronze, name: "pierced block")
         // b1's central disk and its rivets, and Spoke C's flat, survive: bronze. The bracket
         // and Mercury's pipe are part of hypothetical trains: pale.
