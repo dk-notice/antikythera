@@ -37,8 +37,8 @@ Keeping it short without losing anything:
   (one shared scene for the App tests, a faster label test), eight duplicate tests removed,
   `scripts/test.sh` with its own build folder, one run at a time and a 60 s budget
   (`docs/testing.md`, "Keeping the suite lean"). The workflow half (when to run what, the guard
-  accepting a push when nothing tested changed, a test-tidying skill) goes into the template
-  first and arrives with the next `/update-from-template`: under "Workflow changes to upstream".
+  accepting a push when nothing tested changed, the "Tests still lean" batch-end check) came in
+  with the template update of 2026-12-10.
 
 ## Decisions that steer future work
 
@@ -82,8 +82,8 @@ Only what a step in any area must respect, one line each, with who decided and w
 - After v1.0: the web version, then Explained, then Real light; Real light without ray
   tracing; age a setting, new or used (owner, 2026-12-10: `docs/plan.md`, batches 8–10).
 - Tests (owner, 2026-12-10): a full run's tests within 60 s (`scripts/test.sh` warns above it);
-  the suite reviewed for duplicate, low-value and slow tests at each batch end; the shared
-  testing workflow written in the template first, then pulled here.
+  the suite reviewed for duplicate, low-value and slow tests at each batch end (`docs/howto.md`,
+  "Tests still lean"); the shared testing workflow lives in the template.
 
 ### Rules a step in any area can break
 
@@ -178,14 +178,7 @@ Each feature page's "Known limits" holds them; the ones a stranger meets first:
 Changes to how we work that aren't specific to this project, to copy back into
 `dk-notice/claude-project-template`. Delete a line once it's been copied.
 
-- The testing workflow agreed 2026-12-10, written out exactly for the template session in its
-  notes (`template-testing-rules.md`): the guard accepting a push to `main` when no test input
-  (`Sources/`, `Tests/`, `Package.swift`, `Package.resolved`, `scripts/test.sh`) changed since the
-  last full pass; the step skills' what-runs-when (the changed area while building, the full
-  suite before the review and after code fixes, none for docs); "Writing a test" additions (name
-  the fault, search first, share expensive setup, a test over a second says why); the review
-  flagging duplicate or slow new tests; a `/tidy-tests` skill and a "Tests still lean"
-  batch-end check. Delete this line once the template update brings them in.
+None at the moment.
 
 ## Where things are
 

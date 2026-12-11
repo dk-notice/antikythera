@@ -19,14 +19,14 @@ Tests took 19.7 s: ModernSkyTests 0.0 s, MechanismTests 6.0 s, GeometryTests 1.7
 - **One scene:** an App test that only reads the renderer and scene takes them from
   `SharedScene.get()` (`Tests/AppTests/SharedScene.swift`); building one costs about 2 s. A test
   that reads the renderer's upload list builds its own (`CutawayTests/everyDrawnMeshIsClosed`).
-- **Over budget, or at a batch end:** review the suite for duplicate, low-value and slow tests,
-  measure first, and remove a test only with the owner's OK (below).
+- **Over budget, or at a batch end:** `docs/howto.md`, "Tests still lean"; a test is removed
+  only with the owner's OK (below).
 
 ## No CI
 
 There is no CI on GitHub (owner, 2026-12-06): GitHub's Macs are slow, virtual and have no real GPU,
-so they could run only part of the tests. The full `scripts/test.sh` run on a Mac before each
-merge is the check.
+so they could run only part of the tests. The check is a full `scripts/test.sh` pass on a Mac that
+covers each push to `main` (`docs/howto.md`, "Guards").
 
 ## Kinds of test
 
