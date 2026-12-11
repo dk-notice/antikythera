@@ -31,7 +31,7 @@ Keeping it short without losing anything:
   right way out, no editorial bars on the Front Cover, Parapegma col. ii x+8's blank); next step
   30, the back markings and numbers. Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
-  2026-12-10); batch 6 has eight steps before its checks, past the 3–5 rule, kept together as
+  2026-12-10); batch 6 has nine steps before its checks (35b, the superior planets' gears at full size, added 2026-12-10), past the 3–5 rule, kept together as
   one fidelity batch (owner, 2026-12-10). Every tweak and bug is marked with the step that takes
   it, or with the light session planned before step 40, except the GPU-error flake, which is
   watched (`docs/bugs.md`).

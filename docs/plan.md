@@ -48,7 +48,7 @@ readings stay theirs (owner, 2026-12-09).
 The parts and markings as the papers have them, before the release batch (owner, 2026-12-10:
 the release work split in two, as nine steps was past the 3–5 rule). First because the credit line on
 exports (step 38) reads the evidence tags that steps 30 to 32 change. Steps 29–31 were one step
-until its proposal split it; the batch's eight steps, past the 3–5 rule, stay together as one
+until its proposal split it; the batch's nine steps, past the 3–5 rule, stay together as one
 fidelity batch (owner, 2026-12-10).
 
 - **30 — Back markings and numbers corrected** (owner, 2026-12-10, from an outside review of
@@ -129,6 +129,23 @@ fidelity batch (owner, 2026-12-10).
   longer passes through its battens nor the Back Cover's bolts through the walls, and the test that
   no part passes another extended to the case's parts; and every turning part checked against the
   case's walls, ledge and battens over `CoverClearanceTests`' dates and options.
+- **35b — The superior planets' gears at their full size, if they fit** (owner, 2026-12-10, from
+  a review of the gears against the reference set): Mars's train is drawn at module 0.38 and
+  Jupiter's slot and output gears at 0.40, finer than any surviving gear (0.42 to 0.58 [F2021-SI
+  Table S8]), because step 7e's layers put Mars's train beside Jupiter's slot gear. F2021-SI
+  Fig. S23a draws every one of these gears at about 0.5 (measured against the plate's edge, by
+  eye: Saturn's 86 about 22 mm in radius, Mars's 80 about 20, Jupiter's 65 about 16.6, Mars's 38
+  about 9.7) in the places ours have, so the difference is the layers, which the text doesn't
+  give (five between the Strap and the plate [F2021-SI §6.2.2]). To try: Mars's train in layer
+  1 beside the true Sun's follower, leaving Jupiter's slot and output gears alone in layer 3; in
+  plan the gears' circles then clear at 0.5 (arithmetic only). It breaks a rule of step 7e's own
+  stud design, chosen, not published: Mars's pin gear must be the one nearer the plate
+  (`CircularPlateLayout.slotLayer`, `studHubRadius`), so the studs are reopened with it. To
+  settle in its proposal: the 2021 model's own layer order, from [F2021 Figs. 6b, 6d] at full
+  resolution and Supplementary Video S1 (not in hand; CC BY-NC, for `reference/` only), and how
+  its pin-and-slot pairs are held. Done when the search, rerun with the follower's layer
+  allowed, either gives modules inside the surviving range, or shows none fits and
+  `circular-plate.md` says why. The front pictures are re-approved if anything moves.
 - **36 — Batch-end checks and v0.6.**
 
 ### Batch 7 (v1.0) — Ready for release
