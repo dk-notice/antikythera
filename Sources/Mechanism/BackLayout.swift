@@ -74,7 +74,8 @@ public enum BackLayout {
     /// Each gear's row in the 2008 gearing diagram, counted from b1 (0) towards the back plate
     /// [F2008-SI Fig. 14]: the order of the gears front to back. Gears in one row are drawn there
     /// as turning in one plane; how deep each gear really stands is `frontFaceDepths`, which keeps
-    /// this order wherever two gears overlap in plan (`BackLayoutTests`).
+    /// this order wherever two gears overlap in plan
+    /// (`BackLayoutTests/gearsThatShareDepthAreApartUnlessTheyMesh`).
     /// k1 and k2 ride on the e3/e4 table and turn with it, so they have no fixed place (step 4b).
     public static let layers: [String: Int] = [
         "b1": 0,
@@ -104,9 +105,9 @@ public enum BackLayout {
     /// (docs/research.md, "Depths and places on the CT", good to 0.3 mm near b and 0.6 mm at the
     /// bottom), then is moved as little as lets the gears keep their published thicknesses
     /// without cutting into each other: gears on one arbor one behind the other, and two gears
-    /// that overlap in plan one behind the other unless they mesh. Most end within 0.6 mm of the
-    /// CT; c2, h1 and i1 end further off (`BackLayoutTests/gearsStandAtTheirDepthsOnTheCT` says
-    /// why). The published thicknesses add up to more than the CT's depth, so the back plate
+    /// that overlap in plan one behind the other unless they mesh. Most end within 0.65 mm of the
+    /// CT; c2, m2, g2, h1, h2 and i1 end up to 1.3 mm deeper
+    /// (`BackLayoutTests/gearsStandAtTheirDepthsOnTheCT` says why). The published thicknesses add up to more than the CT's depth, so the back plate
     /// stands 16.9 mm back, 16.2 ± 0.4 on the CT (step 33; until then each row of the diagram
     /// took its thickest gear's depth and a 0.4 mm gap, 22.95 mm in all).
     ///

@@ -162,8 +162,10 @@ import Testing
         let ordered = Frame.spacers.sorted { $0.from < $1.from }
         for (a, b) in zip(ordered, ordered.dropFirst()) { #expect(a.to <= b.from, "\(a.name) and \(b.name) overlap") }
         #expect(Frame.spacerSpan == BackLayout.mainPlateFront...(-GearSpec.b1.thickness / 2))
-        // The brackets at their directions on the CT, ± 1.5°.
-        #expect(Frame.brackets.map(\.direction).sorted() == [66.5, 116, 234, 303.5])
+        // Each bracket within the CT reading's ± 1.5° of a direction found there.
+        for bracket in Frame.brackets {
+            #expect([66.5, 116, 234, 303.5].contains { abs($0 - bracket.direction) <= 1.5 }, "\(bracket.name) at \(bracket.direction)°")
+        }
     }
 
     /// The gears in front of the Main Plate turn in the depth of the spacers and the brackets' feet:

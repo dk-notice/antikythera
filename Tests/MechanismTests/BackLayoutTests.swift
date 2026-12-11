@@ -85,10 +85,12 @@ import Testing
     /// - on one arbor, they stand one behind the other (faces may touch), but for e5 and e6,
     ///   which turn inside e4's toothed ring;
     /// - meshing, they share at least half the thinner one's depth;
-    /// - otherwise, if their depths overlap at all, they are apart in plan.
+    /// - otherwise, if their depths overlap at all, they are apart in plan;
+    /// - and two that overlap in plan stand in the order of the 2008 diagram's rows [F2008-SI
+    ///   Fig. 14]: the one in the earlier row wholly in front.
     /// And every gear but b1 stands behind b1 and in front of the back plate.
     @Test func gearsThatShareDepthAreApartUnlessTheyMesh() {
-        var sharing = 0
+        var sharing = 0, ordered = 0
         for (i, a) in placed.enumerated() {
             if a.label != "b1" {
                 #expect(span(a).upperBound <= -GearSpec.b1.thickness / 2 && span(a).lowerBound > BackLayout.backPlateFront, "\(a.label)")
@@ -96,10 +98,15 @@ import Testing
             for b in placed[(i + 1)...] {
                 let shared = sharedDepth(a, b)
                 let distance = center(a).distance(to: center(b))
+                let insideE4Ring = Set([a.label, b.label]).isSubset(of: ["e4", "e5", "e6"]) && [a.label, b.label].contains("e4")
+                if layer(a) != layer(b), !meshes(a, b), !insideE4Ring, distance < a.tipRadius + b.tipRadius {
+                    let (front, back) = layer(a) < layer(b) ? (a, b) : (b, a)
+                    ordered += 1
+                    #expect(span(front).lowerBound >= span(back).upperBound - 1e-9, "\(front.label) isn't in front of \(back.label), as the diagram has them")
+                }
                 if distance < 1e-9 {
                     // That e4's ring is wide enough for them: `BackGearMeshTests/tableGearsHitNothing`.
-                    let insideE4 = Set([a.label, b.label]).isSubset(of: ["e4", "e5", "e6"]) && [a.label, b.label].contains("e4")
-                    #expect(shared < 1e-9 || insideE4, "\(a.label) and \(b.label), on one arbor, overlap front to back by \(shared) mm")
+                    #expect(shared < 1e-9 || insideE4Ring, "\(a.label) and \(b.label), on one arbor, overlap front to back by \(shared) mm")
                 } else if meshes(a, b) {
                     #expect(shared >= min(a.thickness, b.thickness) / 2 - 1e-9, "\(a.label) ~ \(b.label) share only \(shared) mm of depth")
                 } else if shared > 1e-9 {
@@ -109,7 +116,7 @@ import Testing
             }
         }
         // The rule has something to check: many gears do share depth without meshing.
-        #expect(sharing > 20)
+        #expect(sharing > 20 && ordered > 20)
     }
 
     /// Each gear found on Fragment A's CT [PAK2018] stands at its depth there (docs/research.md,

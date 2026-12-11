@@ -116,7 +116,7 @@ import Renderer
         }
     }
 
-    /// Hiding the hypothetical parts takes away some fixings (k2's bracket, e4's posts): every part
+    /// Hiding the hypothetical parts takes away some holders (the fixed tube b1 and b2 turn on): every part
     /// left whose holder is gone is one the audit marks as held by a hypothetical part.
     @Test func hidingHypotheticalPartsLeavesOnlyMarkedPartsUnheld() throws {
         let scene = try SharedScene.get().scene

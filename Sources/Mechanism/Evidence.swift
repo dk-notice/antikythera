@@ -10,7 +10,7 @@
 ///   source here confirms is put here, never under `survives`.
 /// - `hypothetical`: no physical evidence (CLAUDE.md, "Code style for this project"): the planet
 ///   trains and the true Sun's, the Dragon Hand, the Callippic gearing, the knob, and the
-///   fixings this project added (step 8e). The parts the app has drawn pale since Part 1.
+///   front's fixings this project added (step 8e). The parts the app has drawn pale since Part 1.
 ///
 /// The evidence view (step 11) tints each drawn part by its class and can hide the hypothetical
 /// ones; the App reads the classes from here and holds none of its own.

@@ -145,8 +145,8 @@ public struct SpokeLayout: Sendable, Equatable {
 
     /// A back gear's spokes, all chosen: no paper counts the back gears' spokes. Gears whose root
     /// circle is 12 mm or more get four, so the gearing behind them shows; smaller ones are solid
-    /// discs (nil), and so are k1 and k2. e4 shares its layer with e5 on the same axis, so it is a toothed ring with a
-    /// 4 mm rim, held to e3 by four posts (step 8e), leaving room for k1 and k2 inside it (step 4b).
+    /// discs (nil), and so are k1 and k2. e4 shares its depth with e5 on the same axis, so it is a toothed ring with a
+    /// 4 mm rim, lying on e3's back face, one piece with it (step 33), leaving room for k1 and k2 inside it (step 4b).
     public static func back(for gear: GearSpec) -> SpokeLayout? {
         if gear.label == "e4" {
             return SpokeLayout(rimInnerRadius: gear.rootRadius - 4, spokeWidth: 0, hubRadius: 0, count: 0)  // chosen (step 4a)

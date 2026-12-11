@@ -37,7 +37,7 @@ final class MechanismScene {
     /// `LunarTable.pin`) and the depth of its middle.
     private let tableParts: [(on: String, mesh: MeshHandle, z: Float)]
     private let shafts: [(name: String, part: Part)]
-    /// k2's bracket and its post, and e4's posts to e3: each mesh and the depth of its middle (step 8e).
+    /// k2's bridge and the lug it stands on, on e4's rim: each mesh and the depth of its middle (step 33).
     private let k2Bridge: Part, k2BridgeLug: Part
     /// Each plate's parts, what they're made of and their names (`Connections`): the back plate
     /// carries its engraved scales, the Main Plate its spacers.
