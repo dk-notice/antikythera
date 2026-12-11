@@ -78,7 +78,8 @@ are pale, like its pointer.
 **Glyph marks.** Each glyph is drawn as lines of letters, top to bottom: Σ if lunar, Η if
 solar, then the index letter at the bottom [F2014 p.5] (`BackDialLayout.glyphMark`). The papers
 write the two alphabets of index letters "Α1" and "Α2"; on the plate the second alphabet has a
-bar over the letter [F2014-SI p.5], and so it has here. Of the last three glyphs, which F2014 numbers 2, 3 and 4, the 2 is drawn as the hooked alpha
+bar over the letter [F2014-SI p.5], and so it has here, just over its capital so it stays
+clear of the Σ or Η above (the lines are 1.9 mm apart). Of the last three glyphs, which F2014 numbers 2, 3 and 4, the 2 is drawn as the hooked alpha
 ([lettering.md](lettering.md)) and the 3 and 4 have no index line: cells 214 and 219 show their
 Σ and Η alone ([eclipse-glyphs.md](eclipse-glyphs.md)).
 The letters' tops face outward: the Saros pointer turns clockwise, and the dials' inscriptions
@@ -163,7 +164,7 @@ pointer, and are in [research.md](../research.md#dimensions-and-rendering-refere
 chosen, because the section doesn't show them: the disc's round part (12.6 mm across), the
 bracket's width (13 mm), the cavities' size and depth, and the 0.1 mm of play in the holes.
 
-**The small pointers** turn on their axes: a bar from 3 mm behind the axis to 1 mm short of the
+**The small pointers** turn on their axes: a bar from 3.7 mm behind the axis (a millimeter of tail past the hub) to 1 mm short of the
 rim, 1.6 mm wide and 1 mm thick (chosen), on a hub 5.4 mm across. Of the small pointers only the
 Exeligmos pointer's broken-off hub survives, 5.4 mm across and about 1.0 mm thick [FJ2012 §2.8];
 the Games and Callippic pointers' hubs are taken the same.
@@ -239,6 +240,8 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
     glyph has them, the bar only on the second alphabet; cells 214 and 219 have no index line.
   - `everyMarkStaysInsideItsCell`: every point of every letter and bar lies between its cell's
     lines, outside the slot's edge, inside the scale's outer edge, and 0.3 mm clear of both slots.
+  - `barsSitOverTheirOwnLetters`: a barred index letter's bar is clear of its own letter and
+    nearer it than the Σ or Η (MOON or SUN) above, on the letters' outlines, Greek and English.
   - `lettersAreClosedSolidsOfTheRightHeight`: Σ, Η, Θ, Ο, Β, Α and 2 are closed solids with the
     right number of holes; Η is 1.4 mm tall (within 0.03 mm); a bar adds to the mesh.
 - `BackInscriptionTests`:
@@ -324,13 +327,13 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   arbor inside the machine stay 2 mm, a chosen size no source gives.
 - The two spiral pointers can meet where the two slots end: with the manual reset, both stop
   there until reset, and are drawn through each other (`docs/bugs.md`).
-- The small pointers' tails show only 0.3 mm past their hubs since the hubs took the surviving
-  one's 5.4 mm (`docs/tweaks.md`).
 
 ## Decisions
 
 - The back plate and the front plate are shown by default (owner, 2026-12-06;
   [front-dial.md](front-dial.md)).
+- The small pointers' tails end a millimeter past their hubs, 3.7 mm from the axis, as they
+  did before the hubs took the surviving one's 5.4 mm (owner, 2026-12-11).
 - The two slots cut as one continuous hole, since the layout makes their ends meet (step 5b).
 - The scale outside the slot, the last strip as wide as the others [IAM2016 p.140] (step 5b).
   Kept in step 37 (owner, 2026-12-11): a narrower last strip was planned, to give the Back Plate

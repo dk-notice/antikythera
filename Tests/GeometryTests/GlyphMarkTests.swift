@@ -62,6 +62,41 @@ import Testing
         }
     }
 
+    /// A barred index letter's bar sits just over its own letter and nearer it than the line
+    /// above, so it neither touches the Σ or Η there (or runs through MOON or SUN) nor reads as
+    /// underlining it: the method of `BackPlateInscriptionTests/barsSitOverTheirOwnLetters`.
+    /// Heights are measured along the mark's own up direction from the index letter's middle.
+    @Test(arguments: LetteringLanguage.allCases)
+    func barsSitOverTheirOwnLetters(_ language: LetteringLanguage) throws {
+        var barredMarks = 0
+        for glyph in EclipseGlyphs.all {
+            let mark = BackDialLayout.glyphMark(glyph, language)
+            guard let k = mark.firstIndex(where: \.barred), k > 0 else { continue }
+            barredMarks += 1
+            let index = mark[k], above = mark[k - 1]
+            let tip = index.center.movedSeenFromBack(1, clockwiseFromTwelve: index.upDegrees)
+            let up = (x: tip.x - index.center.x, y: tip.y - index.center.y)
+            func height(x: Double, y: Double) -> Double {
+                (x - index.center.x) * up.x + (y - index.center.y) * up.y
+            }
+            func heights(_ line: Lettering) -> [Double] {
+                var all: [Double] = []
+                for outline in LetteringShape.outlines(of: line) {
+                    for loop in [outline.outer] + outline.holes { all += loop.map { height(x: $0.x, y: $0.y) } }
+                }
+                return all
+            }
+            let bar = try #require(LetteringShape.bar(over: index))
+            let y = height(x: bar[0].x, y: bar[0].y)
+            let half = index.height * LetteringShape.barWidth / 2
+            let top = try #require(heights(index).max()), bottom = try #require(heights(above).min())
+            let own = y - half - top, gap = bottom - (y + half)
+            #expect(own > 0 && own <= gap / 2,
+                    "cell \(glyph.cell): the bar \(own) mm over its letter, \(gap) mm under the line above")
+        }
+        #expect(barredMarks > 0)
+    }
+
     /// Letters with and without counters are closed solids; Θ and Ο have one hole each, Β two;
     /// a letter's capital height is the height asked for; a bar adds to the mesh.
     @Test func lettersAreClosedSolidsOfTheRightHeight() {

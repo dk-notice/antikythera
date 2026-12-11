@@ -121,6 +121,10 @@ extension BackDialLayout {
     public static let glyphLetterHeight = 1.4  // chosen: under [F2014 p.2]'s 1.6 mm (step 5c)
     /// From one line's middle to the next.
     public static let glyphLineSpacing = 1.9  // chosen: under [F2014 p.2]'s 2.5 mm (step 5c)
+    /// A barred index letter's bar runs just over its capital, as the Back Plate Inscription's
+    /// does: at the usual height (`LetteringShape.barHeight`, 0.82) its top stood 1.23 mm over
+    /// the letter's middle, where the line above begins at 1.2 mm, so it touched the Σ or Η there.
+    static let glyphBarHeight = BackPlateInscription.barHeight  // chosen: as the inscription's
 
     /// The lines of a glyph mark in its Saros cell, top to bottom: Σ if lunar, Η if solar, then the
     /// index letter at the bottom [F2014 p.5]. The index letter's first alphabet
@@ -143,7 +147,8 @@ extension BackDialLayout {
         let reading = MarkingEvidence.glyphReadings[glyph.cell]
         let read = [glyph.isLunar ? reading?.lunar == true : nil, glyph.isSolar ? reading?.solar == true : nil,
                     glyph.indexShapeIsUnknown ? nil : reading?.index == glyph.index].compactMap { $0 }
-        let greek = zip(cellLettering(lines, in: saros, cell: glyph.cell, height: glyphLetterHeight, spacing: glyphLineSpacing), read)
+        let greek = zip(cellLettering(lines, in: saros, cell: glyph.cell, height: glyphLetterHeight, spacing: glyphLineSpacing,
+                                      barHeight: glyphBarHeight), read)
             .map { line, isRead in line.losingAll(!isRead) }
         guard language == .english else { return greek }
         // The symbols' lines come first; an index letter after them may itself be a Σ or an Η.
