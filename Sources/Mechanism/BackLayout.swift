@@ -33,8 +33,9 @@ public enum Provenance: Sendable, Equatable {
 }
 
 /// Where every arbor behind b1 stands, which layer each gear turns in, which gears mesh, and the
-/// back plate's outline, and how deep each layer is. Built in step 3a (docs/features/layout.md);
-/// depths and shafts added in step 4a (docs/features/back-gearing-3d.md).
+/// back plate's outline, and how deep each gear stands. Built in step 3a (docs/features/layout.md);
+/// depths and shafts added in step 4a, the depths moved to Fragment A's in step 33
+/// (docs/features/back-gearing-3d.md).
 ///
 /// No paper gives the back arbors' positions as numbers. Six axes are measured: b (b1's
 /// center), n (the Metonic dial's) 65 mm above it and g (the Saros dial's) 79.5 mm below it, all
@@ -70,9 +71,10 @@ public enum BackLayout {
         ("g2", "h1"), ("h2", "i1"),                                      // Exeligmos
     ]  // [F2021-SI Table S8; F2008-SI Fig. 14]
 
-    /// Each gear's layer, counted from b1 (0) towards the back plate (10): the order of the rows
-    /// of the 2008 gearing diagram [F2008-SI Fig. 14]. Gears in the same layer turn in one plane,
-    /// so they must not overlap unless they mesh; how deep each layer is: `layerMiddles`.
+    /// Each gear's row in the 2008 gearing diagram, counted from b1 (0) towards the back plate
+    /// [F2008-SI Fig. 14]: the order of the gears front to back. Gears in one row are drawn there
+    /// as turning in one plane; how deep each gear really stands is `frontFaceDepths`, which keeps
+    /// this order wherever two gears overlap in plan (`BackLayoutTests`).
     /// k1 and k2 ride on the e3/e4 table and turn with it, so they have no fixed place (step 4b).
     public static let layers: [String: Int] = [
         "b1": 0,
@@ -87,73 +89,95 @@ public enum BackLayout {
         "h2": 9, "i1": 9,
     ]  // [F2008-SI Fig. 14]
 
-    /// The back plate's layer: pointers on dial axes pass through it.
-    public static let plateLayer = 10
+    // MARK: Depth: each gear's place front to back
 
-    // MARK: Depth: the layers front to back
+    /// How far each gear's front face stands behind b1's middle plane, in millimeters. Its back
+    /// face is its published thickness further [F2021-SI Table S8].
+    ///
+    /// Fragment A's gears lie face to face: "the gears and spacers throughout the Mechanism had
+    /// their faces in contact with each other", and "five layers of gears below the Main Plate ...
+    /// are packed into a depth of about 8.0 mm" [F2021-SI §5.5.2]. So no working gap is added
+    /// between gears, only a hair, 0.02 mm (chosen), so that each face's label, which stands
+    /// 0.01 mm proud (`GearLabelShape`), is not inside the next gear, and the exploded view can
+    /// tell the two apart. A gear shares depth with any gear it doesn't overlap in plan (m1
+    /// turns beside b2, d1 beside c1). Each depth starts from the gear's place on Fragment A's CT [PAK2018]
+    /// (docs/research.md, "Depths and places on the CT", good to 0.3 mm near b and 0.6 mm at the
+    /// bottom), then is moved as little as lets the gears keep their published thicknesses
+    /// without cutting into each other: gears on one arbor one behind the other, and two gears
+    /// that overlap in plan one behind the other unless they mesh. Most end within 0.6 mm of the
+    /// CT; c2, h1 and i1 end further off (`BackLayoutTests/gearsStandAtTheirDepthsOnTheCT` says
+    /// why). The published thicknesses add up to more than the CT's depth, so the back plate
+    /// stands 16.9 mm back, 16.2 ± 0.4 on the CT (step 33; until then each row of the diagram
+    /// took its thickest gear's depth and a 0.4 mm gap, 22.95 mm in all).
+    ///
+    /// The gears of Fragment B's side (n, o, p and the Callippic gear) and m3 are not on that CT:
+    /// each is placed beside the gear it meshes with.
+    public static let frontFaceDepths: [String: Double] = [
+        "b1": -GearSpec.b1.thickness / 2,
+        // In front of the Main Plate. c2 and l2 overlap b2 in plan, so they stand behind it.
+        "l1": 1.65, "c1": 1.85, "b2": 1.5,      // CT middles 2.4, 2.6, 3.1
+        "m1": 2.9, "c2": 3.82, "l2": 3.82,      // CT middles 3.4, 3.2, 4.1
+        "d1": 2.95,                             // chosen: beside c2, which it meshes; too small to find on the CT
+        // Behind the Main Plate.
+        "m2": 7.42, "e1": 7.5, "b3": 7.5,       // CT middles 7.5, 8.0, 8.1
+        "n1": 7.6,                              // chosen: beside m2
+        "d2": 8.82, "e2": 9.0,                  // CT middles 9.3, 9.5
+        "n2": 8.92, "p1": 8.92,                 // chosen: behind n1
+        "e3": 10.14,                            // CT middle 11.0
+        "m3": 10.2,                             // chosen: beside e3
+        "p2": 10.24, "Callippic 60": 10.24,     // chosen: behind p1
+        "e4": 11.54, "f1": 11.6,                // CT middles 12.8, 11.9; e4 on e3's back face, one piece
+        "n3": 11.56, "o1": 11.66,               // chosen: behind m3, which n3 overlaps in plan
+        "e5": 12.35, "e6": 12.92,               // CT: 13.2 to 14.2 for the two
+        "k1": 12.3, "k2": 12.97,                // chosen: beside e5 and e6, inside e4's ring
+        "f2": 12.92, "g1": 12.92,               // CT middles 13.6, 13.5
+        "g2": 14.44, "h1": 14.44,               // CT: about 14.5 and 14.1
+        "h2": 15.46, "i1": 15.46,               // CT: about 15.0, and 15.2
+    ]  // from [PAK2018], measured 2026-12-11; fitted to [F2021-SI Table S8]'s thicknesses (step 33)
 
-    /// The gap between one layer's back face and the next layer's front face, so gears in
-    /// neighboring layers turn without rubbing. No paper gives the spacing behind b1; Fragment A
-    /// has gears packed nearly face to face, five layers in about 8 mm [F2021-SI §5.5.2; FJ2012].
-    public static let layerGap = 0.4  // chosen: not published (step 4a)
+    /// The Main Plate's front face, behind b1's middle: about 4.0 mm behind b1's back face on
+    /// the CT, between m1 and m2 where the 2008 diagram draws it [F2008-SI Fig. 14; F2021-SI
+    /// Fig. S16f]. Its outline and fittings: `Frame`.
+    static let mainPlateFrontDepth = 5.4  // measured on the CT [PAK2018] (step 33)
 
-    /// How thick a layer is: its thickest gear.
-    public static func layerThickness(_ layer: Int) -> Double {
-        layers.filter { $0.value == layer }.compactMap { GearSpec.back($0.key)?.thickness }.max() ?? 0
-    }
+    /// The Main Plate's thickness: not published; taken as the back plate's (step 22). On the CT
+    /// it is 2.0 to 2.1 mm.
+    public static let mainPlateThickness = 2.0  // chosen (step 22); 2.0 to 2.1 on the CT [PAK2018]
 
-    /// The Main Plate stands behind this layer: b1 and the gears of layers 1 and 2 (b2, c1, l1; c2,
-    /// d1, l2, m1) turn in front of it, every other back gear behind it. The 2008 gearing diagram
-    /// draws the plate there [F2008-SI Fig. 14], and the CT section of Fragment A shows b2 in front
-    /// of it and e3's gears behind [F2021-SI Fig. S16f]. Its outline and fittings: `Frame`.
-    public static let lastLayerBeforeMainPlate = 2  // [F2008-SI Fig. 14; F2021-SI Fig. S16f]
-
-    /// The Main Plate's thickness: not published; taken as the back plate's (step 22).
-    public static let mainPlateThickness = 2.0  // chosen: not published (step 22)
-
-    /// Each layer's middle plane, in millimeters along +Z (from the back face towards the front),
-    /// indexed by layer: b1's middle is 0 (CLAUDE.md, "Units"), and each layer after it starts a
-    /// `layerGap` behind the one before, the Main Plate taking its place, a gap either side, after
-    /// `lastLayerBeforeMainPlate`. Gears in one layer share its middle plane, so meshing gears of
-    /// different thickness overlap round their middles. Index `plateLayer` is the back plate's
-    /// middle.
-    public static let layerMiddles: [Double] = depths.layers
-
-    /// The Main Plate's middle plane.
-    public static let mainPlateMiddle: Double = depths.mainPlate
-
-    /// The Main Plate's front and back faces.
-    public static var mainPlateFront: Double { mainPlateMiddle + mainPlateThickness / 2 }
-    public static var mainPlateBack: Double { mainPlateMiddle - mainPlateThickness / 2 }
-
-    private static let depths: (layers: [Double], mainPlate: Double) = {
-        var middles = [0.0], mainPlate = 0.0
-        var back = -layerThickness(0) / 2
-        for layer in 1...plateLayer {
-            let thickness = layer == plateLayer ? plateThickness : layerThickness(layer)
-            middles.append(back - layerGap - thickness / 2)
-            back -= layerGap + thickness
-            if layer == lastLayerBeforeMainPlate {
-                mainPlate = back - layerGap - mainPlateThickness / 2
-                back -= layerGap + mainPlateThickness
-            }
-        }
-        return (middles, mainPlate)
-    }()
+    /// The back plate's front face, behind b1's middle: a hair behind h2, the gear furthest back.
+    /// About 16.2 mm (± 0.4) on the CT: see `frontFaceDepths`.
+    static let backPlateFrontDepth = 16.9  // chosen: behind the last gear (step 33)
 
     /// The back plate's thickness, taken as the inscribed back cover plate's, "about two
     /// millimeters" [IAM2016 §5.1].
     public static let plateThickness = 2.0  // chosen from [IAM2016 §5.1] (step 4a)
 
-    /// The back plate's front and back faces.
-    public static var backPlateFront: Double { layerMiddles[plateLayer] + plateThickness / 2 }
-    public static var backPlateBack: Double { layerMiddles[plateLayer] - plateThickness / 2 }
-
-    /// The middle plane of a gear (its layer's).
-    public static func middle(of gear: String) -> Double {
-        guard let layer = layers[gear] else { preconditionFailure("BackLayout: no layer for \(gear)") }
-        return layerMiddles[layer]
+    /// A gear's depth, back face to front face, in millimeters along +Z (from the back face of the
+    /// machine towards the front): b1's middle is 0 (CLAUDE.md, "Units"), so every other back gear
+    /// is negative. k1 and k2 too, though their axes move.
+    public static func span(of gear: String) -> ClosedRange<Double> {
+        guard let front = frontFaceDepths[gear], let spec = GearSpec.back(gear) else {
+            preconditionFailure("BackLayout: no depth for \(gear)")
+        }
+        return (-front - spec.thickness)...(-front)
     }
+
+    /// The middle plane of a gear.
+    public static func middle(of gear: String) -> Double {
+        let span = span(of: gear)
+        return (span.lowerBound + span.upperBound) / 2
+    }
+
+    /// The Main Plate's front and back faces and its middle plane. b1 and the gears b2, c1, l1,
+    /// c2, d1, l2 and m1 turn in front of it, every other back gear behind it.
+    public static let mainPlateFront = -mainPlateFrontDepth
+    public static let mainPlateBack = mainPlateFront - mainPlateThickness
+    public static let mainPlateMiddle = mainPlateFront - mainPlateThickness / 2
+
+    /// The back plate's front and back faces and its middle plane.
+    public static let backPlateFront = -backPlateFrontDepth
+    public static let backPlateBack = backPlateFront - plateThickness
+    public static let backPlateMiddle = backPlateFront - plateThickness / 2
 
     /// A shaft's radius: no shaft behind b1 is measured but b's.
     public static let shaftRadius = 1.0  // chosen: not published (step 3a)
@@ -176,12 +200,11 @@ public enum BackLayout {
     /// carrying its pointer through.
     /// But for f (`heldByBackPlate`): it runs from its front gear to the back plate's middle.
     public static func shaft(of axis: Axis) -> ClosedRange<Double> {
-        let own = layers.filter { axisName(of: $0.key) == axis.name }.map(\.value)
-        let front = own.min()!, back = own.max()!
-        if heldByBackPlate.contains(axis.name) { return layerMiddles[plateLayer]...layerMiddles[front] }
-        let frontZ = front > lastLayerBeforeMainPlate ? mainPlateMiddle : layerMiddles[front]
-        let backZ = axis.carriesDial ? layerMiddles[plateLayer]
-            : back <= lastLayerBeforeMainPlate ? mainPlateBack : layerMiddles[back]
+        let own = layers.keys.filter { axisName(of: $0) == axis.name }.map { middle(of: $0) }
+        let front = own.max()!, back = own.min()!
+        if heldByBackPlate.contains(axis.name) { return backPlateMiddle...front }
+        let frontZ = front < mainPlateBack ? mainPlateMiddle : front
+        let backZ = axis.carriesDial ? backPlateMiddle : back > mainPlateFront ? mainPlateBack : back
         return backZ...frontZ
     }
 

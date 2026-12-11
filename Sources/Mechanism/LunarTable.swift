@@ -18,10 +18,10 @@ public enum LunarTable {
     /// `BackLayout.meshes`, since both its axes are fixed.
     public static let meshes: [(driver: String, driven: String)] = [("e5", "k1"), ("k2", "e6")]
 
-    /// The layers k1 and k2 turn in, counted as `BackLayout.layers` counts them: k1 beside e5,
-    /// which drives it, and k2 beside e6, which it drives [F2008-SI Fig. 14]. They aren't in
-    /// `BackLayout.layers` because their axes move.
-    public static let layers = ["k1": 6, "k2": 7]  // [F2008-SI Fig. 14]
+    /// The two gears that ride on the table: k1 beside e5, which drives it, and k2 beside e6,
+    /// which it drives [F2008-SI Fig. 14]. Their depths are in `BackLayout.frontFaceDepths`;
+    /// they aren't in `BackLayout.layers` because their axes move.
+    public static let tableGears = ["k1", "k2"]
 
     /// How far k1's axis stands from e. k2's axis stands 1.1 mm from k1's [F2006 Fig. 6], and k2
     /// must mesh e6 on axis e, whose pitch radii add up to 26.9 mm (k1 and e5 add up to 25.6 mm).
@@ -44,32 +44,33 @@ public enum LunarTable {
     /// The slot's width: the pin's, plus 0.3 mm either side, so the pin can be seen in it.
     public static let slotWidth = 2 * pinRadius + 0.6  // chosen: not published (step 4b)
 
-    // MARK: What holds the table's parts (step 8e)
+    // MARK: What holds the table's parts (step 33)
 
-    /// e4 is a toothed ring round e5 and k1, held to e3 in front of it; k2's axle needs a bearing
-    /// behind k2. No paper shows either fitting, so both are our interpretation, every size chosen
-    /// (step 8e). Both are fixed at the middle of e4's 4 mm rim (`SpokeLayout.back`), outside
-    /// everything that turns on the table.
-    public static let fixingDistance = GearSpec.back("e4")!.rootRadius - 2.0  // chosen (step 8e)
-    public static let postRadius = 0.6  // chosen (step 8e)
-    /// e4's four posts across the gap to e3's back face, evenly round, on the table: degrees
-    /// clockwise from k1's spoke.
-    public static let e4PostDirections = [45.0, 135, 225, 315]  // chosen (step 8e)
-    public static var e4PostSpan: ClosedRange<Double> { frontFace(of: "e4")...backFace(of: "e3") }
-    /// A fixed-axis gear's front and back faces, round its layer's middle.
-    static func frontFace(of gear: String) -> Double { BackLayout.middle(of: gear) + GearSpec.back(gear)!.thickness / 2 }
-    static func backFace(of gear: String) -> Double { BackLayout.middle(of: gear) - GearSpec.back(gear)!.thickness / 2 }
-    /// k2's back face, at its layer's middle.
-    public static var k2BackFace: Double { BackLayout.layerMiddles[layers["k2"]!] - GearSpec.back("k2")!.thickness / 2 }
-    /// k2's bracket: a strip a gap behind k2, from k2's axle straight out to the fixing distance,
-    /// then a post forward past k2's edge to e4's back face. The pin ends at k2's back face, so the
-    /// strip passes behind it.
-    public static let bracketGap = 0.2, bracketThickness = 0.5, bracketWidth = 2.4  // chosen (step 8e)
-    public static var bracketSpan: ClosedRange<Double> {
-        (k2BackFace - bracketGap - bracketThickness)...(k2BackFace - bracketGap)
+    /// e3 and e4 are one piece [J2017 p.219]: e4, a toothed ring round e5 and k1, lies on e3's back
+    /// face. k2's arbor needs a bearing behind k2: "a bridge, since part of this survives along
+    /// with a pierced lug and pin for attachment to e3" [FJ2012 §2.4.3, Fig. 9]. No paper gives the
+    /// bridge's shape or sizes, so it is drawn as a strip a gap behind k2, from past k2's arbor
+    /// straight out to a lug standing on the table at the middle of e4's 4 mm rim
+    /// (`SpokeLayout.back`), outside everything that turns on the table. Every size is chosen.
+    public static let lugDistance = GearSpec.back("e4")!.rootRadius - 2.0  // chosen (step 8e)
+    /// The lug, a block: along the bridge (radial) and across it.
+    public static let lugLength = 2.0, lugWidth = 2.4  // chosen (step 33)
+    /// The farthest the lug reaches from e, and the nearest: its corners and its inner face.
+    public static var lugReach: ClosedRange<Double> {
+        let far = lugDistance + lugLength / 2
+        return (lugDistance - lugLength / 2)...(far * far + lugWidth * lugWidth / 4).squareRoot()
     }
-    public static var bracketPostSpan: ClosedRange<Double> {
-        bracketSpan.lowerBound...backFace(of: "e4")
+    /// k2's back face.
+    public static var k2BackFace: Double { BackLayout.span(of: "k2").lowerBound }
+    /// The bridge: a strip a gap behind k2. The pin ends at k2's back face, so the strip passes
+    /// behind it.
+    public static let bridgeGap = 0.2, bridgeThickness = 0.5, bridgeWidth = 2.4  // chosen (step 8e)
+    public static var bridgeSpan: ClosedRange<Double> {
+        (k2BackFace - bridgeGap - bridgeThickness)...(k2BackFace - bridgeGap)
+    }
+    /// The lug: from the bridge's back forward past k2's edge to e4's back face.
+    public static var lugSpan: ClosedRange<Double> {
+        bridgeSpan.lowerBound...BackLayout.span(of: "e4").lowerBound
     }
     /// A point on the table, `distance` from e and `degrees` clockwise from k1's spoke, at `moment`.
     public static func onTable(_ distance: Double, _ degrees: Double, at moment: Moment) -> PlanePoint {

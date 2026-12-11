@@ -29,7 +29,7 @@ public enum PartLabel {
         Entry(name: "Strap", front: true, back: true, isPlate: true),
         Entry(name: "D-plate", front: true, back: true, isPlate: true),
         Entry(name: "Venus bracket", front: true, back: true, isPlate: false),
-        Entry(name: "k2 bracket", front: true, back: true, isPlate: false),
+        Entry(name: "k2 bridge", front: true, back: true, isPlate: false),
         Entry(name: "Sub-Plate bar", front: true, back: true, isPlate: false),
         Entry(name: "mean Sun bar", front: true, back: true, isPlate: false),
         Entry(name: "true Sun pin arm", front: true, back: true, isPlate: false),

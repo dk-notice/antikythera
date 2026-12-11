@@ -14,7 +14,7 @@ import simd
 /// each hub out from the plate.
 @MainActor
 struct BackDialPointers {
-    static let plateBack = BackLayout.layerMiddles[BackLayout.plateLayer] - BackLayout.plateThickness / 2
+    static let plateBack = BackLayout.backPlateBack
     static let gap = 0.3  // chosen: not published (step 5b)
 
     /// The engraved lines: 0.25 mm wide, 0.06 mm deep, standing 0.05 mm proud of the plate.
@@ -41,7 +41,7 @@ struct BackDialPointers {
                                                               tail: BackDialLayout.smallPointerTail,
                                                               hubRadius: BackDialLayout.smallPointerHubRadius)))
         }
-        let plateMiddle = BackLayout.layerMiddles[BackLayout.plateLayer]
+        let plateMiddle = BackLayout.backPlateMiddle
         spiral = try renderer.upload(PointerShape.spiralMesh(size: BackDialLayout.spiralPointer, pinWidth: Self.pinWidth,
                                                              pinLength: plateMiddle - Self.spiralMiddle))
         hub = try renderer.upload(ShaftShape.mesh(radius: BackDialLayout.spiralPointerHubRadius, length: Self.hubThickness))
@@ -50,7 +50,7 @@ struct BackDialPointers {
 
     func items(at moment: Moment, options: ReconstructionOptions) -> [ScenePart] {
         let dials = BackDials(at: moment, options: options)
-        let plateMiddle = BackLayout.layerMiddles[BackLayout.plateLayer]
+        let plateMiddle = BackLayout.backPlateMiddle
         var items: [ScenePart] = []
         for (dial, mesh) in small {
             let angle = dials.pointerAngle(on: dial)

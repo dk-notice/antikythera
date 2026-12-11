@@ -83,7 +83,8 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case smallPointer
         /// The Callippic pointer: its dial is hypothetical.
         case callippicPointer
-        /// k2's bracket and its post, e4's posts: this project's interpretation (step 8e).
+        /// k2's bridge and its lug: "part of this survives along with a pierced lug and pin for
+        /// attachment to e3" [FJ2012 §2.4.3, Fig. 9]. Their shape as drawn is chosen (step 33).
         case lunarTableFixing
         /// The Main Plate, the gearing's frame plate, in Fragment A [W2006 p.324–325; F2021-SI §5.5.2].
         case mainPlate
@@ -180,12 +181,12 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         switch part {
         case .caseWood, .batten, .parapegmaRivet, .dialPlateCatch, .backCover, .backCoverCatch, .frontCover,
              .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
-             .fragmentD, .spokeDBlock, .spokeFixing, .crankAxle:
+             .fragmentD, .spokeDBlock, .spokeFixing, .crankAxle, .lunarTableFixing:
             .survives
         case .parapegmaRail, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .sarosPointer, .spiralPointerHub, .smallPointer, .calendarRingPeg, .strap, .circularPlate, .dateTube,
              .datePointer, .moonPointer:
             .reconstructed
-        case .callippicScale, .callippicPointer, .lunarTableFixing, .crankKnob, .frontGearing, .planetRing, .trueSun,
+        case .callippicScale, .callippicPointer, .crankKnob, .frontGearing, .planetRing, .trueSun,
              .lunarDayPointer, .dragonHand, .earthDome:
             .hypothetical
         }
