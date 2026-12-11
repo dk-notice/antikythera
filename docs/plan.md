@@ -105,6 +105,21 @@ fidelity batch (owner, 2026-12-10).
   edge, 34.5 mm, is measured on Fig. 7), and the rim's wall thickness (unpublished). The front
   pictures are re-approved. Before step 34, so Carman & Di Cocco's gears are drawn to the sphere's
   final place.
+  With it (owner, 2026-12-10, from a review of the indicators against the reference set), three
+  sizes the text doesn't give, measured on [F2021 Fig. 7] at the paper's full resolution, scaled
+  by the dial's 81 mm edge (by eye, to about 0.5 mm; measured again in the step):
+  - **The Dragon Hand to the zodiac's inner edge:** both ends reach about 67 mm; today 49.4 mm,
+    the Sun ring's edge (chosen, step 7b).
+  - **The Moon pointer to the zodiac's inner edge,** about 68 mm; today 73.4 mm, across the
+    zodiac. The true Sun's pointer, about 74 mm on the figure, stays.
+  - **The stones:** the planets' about 4 mm across (today 3.0), the opposition stones about
+    1.6 mm (1.2), the golden sphere about 5 mm (3.0). Its sunburst of rays in the render is not
+    copied: the text's "ray" is the pointer [F2021-SI p.9].
+
+  Checked and left as they are: the front pointers' widths (FJ2012 §2.8's 2.0 × 1.2 mm was that
+  paper's choice for its 2012 model, not a measurement), the spiral pointers' full length
+  (unpublished; step 32 rebuilds them from ASCE2014), and the calendar ring's one peg (IAM2016
+  argues for one; no size is published).
 - **34 — Carman & Di Cocco's moon-phase gears drawn** (owner, 2026-12-10: their setting exists,
   so v1.0 shouldn't ship it with no gears drawn). With them in the Moon's train, check that `--train moon --moon-phase carman-di-cocco` is titled "(hypothetical)" again: today the
   train ends at the sphere with "nothing drawn turns it" and no hypothetical gear (step 21's

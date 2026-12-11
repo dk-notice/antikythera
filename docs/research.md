@@ -231,7 +231,7 @@ The period-relation errors per synodic cycle and per year are tabulated for ever
 | Moon phase cylinder | Survives in Fragment C: a disc about 60 mm across with a raised rim about 6.3 mm high; a squared central hole about 2.7 mm a side; a round hole about 7.6 mm across at the outer edge, touching the rim, with a hemispherical hollow beneath it (where the sphere sat). The Moon pointer was "surely" attached to this cylinder | \[W2006 p.326\]; \[F2021-SI pp.8–9\] |
 | Front Cover plate | 128.8 mm square (proposed), framed by a 38.3 mm moulding (Fragment 3) | \[F2021-SI p.12\] |
 | Back Cover plate | About 2 mm thick, about the faces' width, inscribed on its inside; held off the back plate by the back dials' pointers; no hinges found; a sliding catch in its bottom right corner (Fragment F), though that piece may be from another plate | \[IAM2016 §5.1, §5.2\]; \[FJ2012 §1.4.1\] |
-| Pointers (2012 model) | 68.7 × 2.0 × 1.2 mm; surviving Metonic pointer fragment 55.0 × 4.2 × 2.2 mm, and the broken-off Exeligmos pointer's hub, 5.4 mm across, about 1.0 mm thick; no other pointer survives | \[FJ2012 §2.8\] |
+| Pointers (2012 model) | 68.7 × 2.0 × 1.2 mm; surviving Metonic pointer fragment 55.0 × 4.2 × 2.2 mm (ASCE2014 §2.1 measures it "approximately 52 × 4.3 × 2.3 mm or slightly larger", the size the code uses), and the broken-off Exeligmos pointer's hub, 5.4 mm across, about 1.0 mm thick; no other pointer survives | \[FJ2012 §2.8\] |
 | Olympiad gearing | o1 pitch radius 12.5 mm; axes n to o 24.4 mm apart | \[F2008-SI §3.6\] |
 | Inscriptions | Letters 1.2–2.7 mm high | \[FJ2012\] |
 
