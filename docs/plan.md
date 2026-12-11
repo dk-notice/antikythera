@@ -174,7 +174,7 @@ half-built setting, every Apple silicon Mac, then the checks and the first publi
 - **A light session before step 40** (owner, 2026-12-10), `/light-step`, not a numbered step:
   what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
   step 40" (US spellings, small hardening, the idle window's redrawing, the two label-ordering
-  bugs, the cutaway picture and the three pictures still showing the solid discs). The GPU-error flake stays a watched bug, not
+  bugs, the cutaway picture and the two pictures still showing the solid discs). The GPU-error flake stays a watched bug, not
   reproduced.
 - **40 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for

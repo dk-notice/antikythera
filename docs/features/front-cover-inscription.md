@@ -145,7 +145,7 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
   - `eachLetterStandsInItsPlace`: each surviving letter drawn once, in order, at its place times
     its line's pitch from the line's start, read from the front; 43 lines placed.
   - `lettersReadFromTheFront`: Γ's bar reaches right of its stem, towards larger x.
-  - `everyLetterIsOnTheCover`: every point of every letter and bar on the cover's plate, at least
+  - `everyLetterIsOnTheCover`: every point of every letter on the cover's plate, at least
     2 mm from its left and right edges.
   - `lettersDontTouch`: no two letters' boxes overlap.
   - `noNumeralIsBarredOnTheBronze`: no letter drawn with a bar, in Greek (restored letters too)
