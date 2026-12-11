@@ -22,7 +22,8 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
   the batches likewise (owner, 2026-12-10). Letters (`27k`) belong to steps already built.
 - **Tweaks and bugs:** one that belongs to a planned step is marked "Planned: step N" in
   `docs/tweaks.md` or `docs/bugs.md` and named in the step; the rest are done in light sessions
-  (`/light-step`), one planned before each release's checks.
+  (`/light-step`): one is planned before v1.0's checks (step 37); a batch's proposal can add one
+  before its own.
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
   release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
   public release: the whole machine, frame, case and inscriptions included (owner, 2026-12-08).
@@ -45,7 +46,7 @@ readings stay theirs (owner, 2026-12-09).
 ### Batch 6 (v0.6) — Fidelity
 
 The parts and markings as the papers have them, before the release batch (owner, 2026-12-10:
-batch 5b split in two, as nine steps was past the 3–5 rule). First because the credit line on
+the release work split in two, as nine steps was past the 3–5 rule). First because the credit line on
 exports (step 35) reads the evidence tags that steps 29 and 30 change.
 
 - **28 — q1 at its measured size, and the planet rings opened** (owner, 2026-12-10, from two
@@ -217,7 +218,8 @@ half-built setting, every Apple silicon Mac, then the checks and the first publi
 Decided (owner, 2026-12-10): a web version of the same mechanism, in this repo (a `Web/` folder
 and a small Swift module exposing Mechanism and Geometry to JavaScript), not a branch or a second
 repo. The Mac app stays the main product and stays dependency-free, C libraries included; the web
-side uses no JavaScript libraries either.
+side uses no JavaScript libraries either. Six steps before its checks, past the 3–5 rule: when
+the batch is written out, it splits in two or a step moves.
 The first release is a viewer; the batch ends with the web version doing everything the Mac app
 does except video, before Real light starts. From then on a step is done when it works in both,
 and every merge builds and tests both. A Linux-only GitHub Actions check builds the web side on

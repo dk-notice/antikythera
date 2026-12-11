@@ -44,7 +44,7 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
 - **q1's comment and research.md say its size isn't published** (**Planned: step 28**; 2026-12-10, an outside review,
   checked in the PDF): F2006-SN Notes 3 (printed p.14) gives q1's average outer radius as
   5.3 ± 0.2 mm. To do: `FrontGearing.swift`'s q1 and `bevelPitch` comments say the size is
-  published and drawn smaller until step 28; `docs/research.md` line 68's "Notes 3, p.13" to
+  published (and, with step 28, drawn at it); `docs/research.md` line 68's "Notes 3, p.13" to
   p.14 and the q1 row's radius column to 5.3 ± 0.2.
 - **Small hardening, from an outside review** (**Planned: the light session before step 37**; 2026-12-10, each checked in the code; none seen
   failing):
