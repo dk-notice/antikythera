@@ -688,11 +688,13 @@
 <text class="glyph" x="-74.23" y="92.71" transform="rotate(259.91 -74.23 92.71)" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="1.94" fill="#6b5a3a" text-decoration="overline">Ω</text>
 <text class="glyph" x="-71.57" y="50.30" transform="rotate(292.20 -71.57 50.30)" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="1.94" fill="#6b5a3a">Η</text>
 <text class="glyph" x="-69.81" y="51.01" transform="rotate(292.20 -69.81 51.01)" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="1.94" fill="#6b5a3a">2</text>
-<text class="glyph" x="-67.83" y="42.43" transform="rotate(298.65 -67.83 42.43)" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="1.94" fill="#6b5a3a">Σ</text>
-<text class="glyph" x="-66.17" y="43.34" transform="rotate(298.65 -66.17 43.34)" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="1.94" fill="#6b5a3a">3</text>
-<text class="glyph" x="-38.01" y="11.10" transform="rotate(330.94 -38.01 11.10)" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="1.94" fill="#6b5a3a">Σ</text>
-<text class="glyph" x="-37.08" y="12.76" transform="rotate(330.94 -37.08 12.76)" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="1.94" fill="#6b5a3a">Η</text>
-<text class="glyph" x="-36.16" y="14.42" transform="rotate(330.94 -36.16 14.42)" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="1.94" fill="#6b5a3a">4</text>
+<text class="glyph" x="-67.00" y="42.89" transform="rotate(298.65 -67.00 42.89)" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="1.94" fill="#6b5a3a">Σ</text>
+<text class="glyph" x="-37.54" y="11.93" transform="rotate(330.94 -37.54 11.93)" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="1.94" fill="#6b5a3a">Σ</text>
+<text class="glyph" x="-36.62" y="13.59" transform="rotate(330.94 -36.62 13.59)" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="1.94" fill="#6b5a3a">Η</text>
+<line class="fiducial-mark" x1="-0.00" y1="47.30" x2="-0.00" y2="40.80" stroke="#6b5a3a" stroke-width="0.15" stroke-linecap="round"/>
+<line class="fiducial-mark" x1="36.41" y1="79.50" x2="42.61" y2="79.50" stroke="#6b5a3a" stroke-width="0.15" stroke-linecap="round"/>
+<line class="fiducial-mark" x1="0.00" y1="119.90" x2="0.00" y2="126.40" stroke="#6b5a3a" stroke-width="0.15" stroke-linecap="round"/>
+<line class="fiducial-mark" x1="-40.40" y1="79.50" x2="-46.90" y2="79.50" stroke="#6b5a3a" stroke-width="0.15" stroke-linecap="round"/>
 <text x="-8.00" y="103.45" font-family="Helvetica, Arial, sans-serif" font-size="2.80" fill="#6b5a3a">saros (223 cells)</text>
 <circle cx="24.40" cy="-65.00" r="12.10" fill="#efe3c6" fill-opacity="0.85" stroke="#6b5a3a" stroke-width="0.35"/>
 <line class="dial-divider" x1="24.40" y1="-65.00" x2="25.98" y2="-53.00" stroke="#6b5a3a" stroke-width="0.25" stroke-linecap="round"/>

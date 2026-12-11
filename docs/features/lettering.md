@@ -66,7 +66,8 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
 
 - `LetteringFontTests/everyEngravedLetterComesFromTheBundledFont`: the font is the bundled
   file, version 6.14; every character the scene engraves, front and back, with either calendar
-  ring, is one of its glyphs; exactly the four drawn letters are used.
+  ring, is one of its glyphs, the whole alphabet but Θ among them; exactly the four drawn
+  letters are used.
 - `LetteringFontTests/theThousandSignIsWhereThePapersPutIt`: only in the Back Plate Inscription's line 29 and Saros cell 213.
 - `LetteringFontTests/theThousandSignIsAHookedAlpha`: one solid, no counter, a Λ's width and the
   capitals' height, ink at the hook's place near the top left where a Λ has none, and the letters
@@ -111,8 +112,9 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
   Ϲ, Ϛ and ω; licensed "free for any use" (`ASSETS.md`). Made from the bundled file, not looked
   up by name (step 27c's review). The SVG drawings keep Helvetica (owner, 2026-12-10).
 - **The four letters drawn** (owner, 2026-12-10): the hooked alpha (planned), the 6 and both
-  thetas, after IAM2016 §2.4's descriptions. Freeth 2014's `3` and `4` stay digits: their shapes
-  are unknown.
+  thetas, after IAM2016 §2.4's descriptions. Freeth 2014's `3` and `4` are not engraved: their
+  shapes are unknown, so their place in Saros cells 214 and 219 is left blank (owner,
+  2026-12-10, step 37; [eclipse-glyphs.md](eclipse-glyphs.md)).
 - **A bar clears a tall letter** (owner, 2026-12-10): Aegean's Φ is kept as designed and the bar
   over it rises, rather than every letter being squeezed to the capitals' height (step 27c; the
   Front Cover's barred Φ that called for it lost its bar in step 29).

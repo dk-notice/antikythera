@@ -558,6 +558,18 @@ surviving) agree. What differs or is open:
 *The paper's own slips, where the app is right:* Table S8's f1 row (above), and Fig. S22e's
 caption, "40 ~ 24" for Mercury's 40 ~ 20.
 
+**The Saros dial on Iversen's drawing** (step 37, 2026-12-11)
+
+Measured on \[IJ2019 Fig. 1\], the page rendered at 400 dpi and its blue lines traced along rays from g every 0.1°; scale from the drawing's own turns, 8.2 mm apart \[IAM2016 §1.5\], 11.16 pixels a millimeter.
+
+| What | On the drawing | In the model |
+| --- | --- | --- |
+| The lines round the last turn (46 traced) | 6.7 mm long (median; 6.4 to 7.1 but five cut short by letters or the junction), the same as the strips between turns. No line closes them on the outside | The last strip as wide as the others, 6.7 mm, with an outer edge line (step 5b) |
+| The outermost turn's slot, center line | 70.2 to 70.7 mm from g at 6 and 9 o'clock, 66.4 at 3 o'clock | 72.25 mm (chosen within IAM2016's 73 ± 2 so the two spirals' ends meet), 68.0 at 3 o'clock |
+| Fiducial marks inside the innermost turn | Four, at 12, 3, 6 and 9 o'clock, 6.3, 6.6, 6.8 and 6.3 mm long, each ending at the slot's inner edge | Four, 6.5 mm; the one at 3 o'clock 6.2 mm, short of the Exeligmos dial |
+
+So the drawing's dial is about 2 mm smaller in radius than the model's and than IAM2016's measured range; its last strip is not narrower. Step 37 had planned to narrow the strip from this drawing and kept it instead (owner, 2026-12-11). Only the mark at 3 o'clock is seen on the fragments \[J2020 §2; IAM2016 pp.188–189, citing F2008-SI pp.39–40\]; Iversen draws all four without telling them apart.
+
 **The 2021 model's layers for the superior planets** (step 30: partly known)
 
 The text gives the outputs' order from the Strap to the Circular Plate: true Sun, Mars, Jupiter,

@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 36 done (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 37 (back markings corrected); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 37 done, the back half with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 38 (the gearing between b1 and the Strap); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -104,20 +104,14 @@ The back half:
   and its end needs a hole in the Strap; both follow r1's place, for step 38. Two things parked,
   in no step: one-train view leaves out the new pins and rivets, and no docs picture was
   re-made (`docs/tweaks.md`).
-- **37 — Back markings corrected** (owner, 2026-12-10, same review):
-  - **Saros "3" and "4" left blank** (owner, 2026-12-10, reopening that morning's "stay digits":
-    F2014-SI itself says the real symbols "would not have been at all likely" to look so): the
-    glyphs in cells 214 and 219 keep their eclipse marks with no index letter; the readout and
-    `--glyphs` still name them. `lettering.md` and `eclipse-glyphs.md` rewritten.
-  - **The Saros fiducial mark:** the short radial line inside the innermost turn at 3 o'clock,
-    one of four presumed at 90° [IAM2016 pp.188–189; J2020 §2], drawn and tagged surviving.
-  - **From `docs/ideas.md`** (owner, 2026-12-10): the inscription bar's proportions guarded by a
-    test comparing the drawn bar's top with `BackPlateInscription.barTop`; and the Saros scale's
-    last strip narrowed to a width measured on Iversen's drawing [IJ2019 Fig. 1], so lines 20
-    and 22 of the Back Plate Inscription come back within ±15%. The back pictures re-approved.
-
-  After it, the back half's check: the full `scripts/test.sh` and every reference picture
-  looked at.
+- **37 — Back markings corrected** (owner, 2026-12-10): done (table below). What it found:
+  Iversen's drawing has the Saros scale's last strip as wide as the others, and its whole dial
+  about 2 mm smaller than the model's, so the strip was kept and the Back Plate Inscription's
+  lines 20 and 22 stay squeezed (owner, 2026-12-11:
+  [research.md](research.md#dimensions-and-rendering-references), "The Saros dial on Iversen's
+  drawing"). One bug parked, in no step: a glyph's bar touches the line above it
+  (`docs/bugs.md`). The back half's check after it: the full `scripts/test.sh` passed and every
+  reference picture was looked at.
 
 The front half, from the back forwards:
 
@@ -576,6 +570,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 34 | The back gears as found: every gear but b1 a solid disc (the four chosen spokes of step 4a gone), e3 checked whole on Fragment A's CT; e4 a ring with its inner edge from the CT, 41.4 mm from e, about 8 mm of rim; f1 at Table S8's size with its two radii swapped (tips 13.6 mm, roots 12.9, pitch 13.2), arbor f 0.9 mm nearer e ([back-gearing-3d.md](features/back-gearing-3d.md), [layout.md](features/layout.md)) |
 | 35 | The spiral pointers' cap and bracket [ASCE2014 §2.1, Figs. 4–5]: each spiral pointer's shaft ends in a 3.3 mm square tip carrying a stepped head cap, its disc cut to two flats with the four cavities found on the CT; a two-sided bracket round the cap, the bar sliding through its upper holes and a 1.5 mm square pin through its lower ones and the disc; the bar's tip turned down to the plate with the arrow pin above the guiding pin. Sizes not dimensioned in the paper measured on its section drawing. The bars stand 5.6 mm behind the plate, the Back Cover 9.1 mm (5.4 before), following the brackets' tops; all three small pointers' hubs 5.4 mm across [FJ2012 §2.8] ([back-dials-3d.md](features/back-dials-3d.md), [case.md](features/case.md)) |
 | 36 | b1 and Fragment D in finer detail: Spoke D's block tapered 5.5 to 5.0 mm with its 1.4 mm hole [F2021-SI Fig. S12d]; every pillar's end pierced 1 mm with its retaining pin [F2021-SI §5.2; FJ2012 §2.7]; Fragment D's arbor square in the disk and r1 and round beyond, 3.6 and 5.2 mm as measured on Fig. S14, with its cross pin and domed tip ending in a new hole in the Strap [F2021-SI §5.4, §6.2.8]; three rivets joining Venus's disk to r1 [FJ2012 §3.6.2]; "ME" on the D-plate's face against the Strap [F2021-SI §5.5.1]; Spoke C's 18.1 mm bearing ring where it stands out past the spoke [FJ2012 §2.6] ([front-gearing.md](features/front-gearing.md), [main-drive-wheel.md](features/main-drive-wheel.md)) |
+| 37 | Back markings corrected: Saros cells 214 and 219 keep their Σ and Η with no index line, F2014's stand-ins "3" and "4" no longer engraved [F2014-SI p.5]; the Saros dial's four fiducial marks inside its innermost turn, the one at 3 o'clock surviving and three presumed [J2020 §2; IAM2016 pp.188–189; IJ2019 Fig. 1]; a test holding the Back Plate Inscription's clearance band to its bars as drawn. The Saros scale's last strip kept, after measuring Iversen's drawing ([back-dials-3d.md](features/back-dials-3d.md), [eclipse-glyphs.md](features/eclipse-glyphs.md), [back-plate-inscription.md](features/back-plate-inscription.md)) |
 
 ## Batch-end checks
 

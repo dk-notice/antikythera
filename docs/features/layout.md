@@ -19,7 +19,9 @@ Games and Callippic pointers point straight down. The Saros pointer (4 cells pas
 the Exeligmos pointer (just past its zero at 1 o'clock) are nearly parallel, as J2020 §5 says
 they were meant to be. Gray circles are the gears' pitch circles behind the plate; the letters in
 the Saros cells are the eclipse glyphs, those in the Metonic cells the months and years, with the
-skipped days inside the innermost turn and the Games and Exeligmos dials' words; to the right of
+skipped days inside the innermost turn and the Games and Exeligmos dials' words; the four short
+lines inside the Saros dial's innermost turn are its fiducial marks
+([back-dials-3d.md](back-dials-3d.md)); to the right of
 the Saros dial, the Back Plate Inscription ([back-plate-inscription.md](back-plate-inscription.md)).*
 
 ![The back face on 22 February 193 BC](layout-back-193bc.svg)

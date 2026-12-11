@@ -69,3 +69,13 @@ bugs: they are under "Known limits" on the feature's page in
   the automatic reset it needs both cycles to end within about half a month of each other. To
   decide: what the original did there (nothing published says), or leave it as a known limit.
   Claude suggested (2026-12-11), not yet agreed: take it in step 43, with the case's clearances.
+- **A glyph's bar touches the line above it** (2026-12-11, seen on step 37's close-ups of the Saros
+  dial; not from that step): in a glyph whose index letter is barred (the second alphabet), the
+  bar meets the foot of the Σ or Η above, and in English it runs through the bottom of MOON or
+  SUN. Seen in captures at `camera 180 0 70 52 -28 -25`, Greek and English. First guess: the
+  glyph's lines are 1.9 mm apart and 1.4 mm tall (`BackDialLayout.glyphLineSpacing`,
+  `glyphLetterHeight`), so the line above ends 1.2 mm over the index letter's middle, where the
+  bar at `LetteringShape.barHeight` (0.82 of the height, 0.17 mm wide) spans 1.06 to 1.23 mm. A
+  lower bar for the glyphs (as the Back Plate Inscription's 0.585) would clear it; no test
+  compares a glyph's bar with the line above (`BackPlateInscriptionTests/barsSitOverTheirOwnLetters`
+  does for the inscription).
