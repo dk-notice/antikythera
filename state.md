@@ -29,6 +29,10 @@ Keeping it short without losing anything:
 - Next: batch 5b (v1.0), "Ready for release", from step 28a (`docs/plan.md`). Open from batch 4,
   in `docs/bugs.md`: how the case comes apart in the exploded view (a choice for the owner) and a
   test of turning parts against the walls; both planned for step 28d.
+- An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
+  added steps 28g (markings and evidence tags) and 28h (back hardware) and widened 28e (the
+  planet rings opened on arms); the release checks are now 28i. Its b1 and Fragment D details
+  are parked in `docs/ideas.md`.
 
 ## Decisions that steer future work
 
