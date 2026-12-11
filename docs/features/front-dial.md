@@ -108,9 +108,10 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   Each ring is 0.3 mm thick, their faces flush, with a 0.2 mm gap between neighbours
   (`FrontDial.ringEdges`). Each hangs on three arms 1.5 mm wide from a hub on the end of its own
   tube (`FrontDial.hub`, its hole 0.1 mm clear of the tube passing through). A ring's arms pass
-  behind every ring inside it, so they lie at staggered depths, 0.2 mm thick with 0.1 mm between
-  layers: Mercury's in its own layer, the Date ring's six layers deeper, each ending under its
-  ring's middle in a post up to the ring (`RingShape.held`). The deepest arms must clear the
+  behind every ring inside it, so they lie at staggered depths: Mercury's, the innermost, in its
+  own layer, as thick as the ring and ending at its inside edge; each further ring's a layer
+  deeper, 0.2 mm thick with 0.1 mm between layers, ending under its ring's middle in a post up to
+  the ring, the Date ring's six layers down (`RingShape.held`). The deepest arms must clear the
   sub-plate just behind the Dial Plate (`CircularPlateLayout.subPlateSpan`) by 0.1 mm, so the faces
   stand 0.2 mm proud of the plate (`FrontDial.ringsProud`). The Date ring is bronze, the others
   pale bronze; each planet's stone (1 mm high) sits on its ring.
@@ -120,7 +121,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   turning with it, with openings for q1 and the phase sphere (`PointerShape.moonDiscMesh`). The
   central pointers below the Moon's (the lunar-day pointer, the Dragon Hand) pass under it; the
   Date and Sun pointers start outside it.
-- **Above the stones:** a gap clear of the highest stone (Mercury's, on the frontmost ring), the
+- **Above the stones:** a gap clear of the stones, all at one depth on the flush rings, the
   Date pointer, held by a post on the Date ring at its inner end; then the Sun's pointer with the
   golden sphere (3 mm, chosen) on it, held by a post under the sphere on the Sun's ring ("the
   true Sun ring has a little golden sphere with pointer" [F2021 Fig. 7]). Above the sphere, the

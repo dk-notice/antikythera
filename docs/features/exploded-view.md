@@ -48,7 +48,8 @@ back's depths, needed only the spacers added to the joining kinds.
     bracket, rivet or spacer (some are no longer than they are wide, such as a pillar's tenon; a
     spacer reaches past the gears between the Main Plate and b1, and as a layer would merge them).
   - **Crosswise parts** turn about an axis across b1's: the crank (a1, its axle and knob) and the
-    phase device (q1, its axle and the phase sphere). They are named, with what they sit on, in
+    phase device (q1, its axle and the phase sphere; the Moon's disc rides with the Moon pointer too).
+    They are named, with what they sit on, in
     `ExplodedView.anchors`, with the case's parts and the covers' fixings, which move whole
     with what they are fixed to (below); any other part tilted across b1's axis counts as crosswise
     too, and moves with the depth of its own origin, as a named one does when what it sits on

@@ -28,7 +28,8 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
 - **The dome is missing from some lists of plates** (**Planned: step 35**; 2026-12-10, docs tidy, widened by an outside
   review; the app's usage and help and the Settings table got it in step 27k): `Plate.earthDome`
   (`dome`) works, but `scripts/control.sh`'s help, `README.md`'s View bullet and
-  `docs/features/case.md`'s sample command still leave it out. To do: add it there; better, build
+  `docs/features/case.md`'s `control.sh` sample line still leave it out (its `--render` lines got it
+  in step 28). To do: add it there; better, build
   the usage and help lists from `Plate.allCases` (as `Plate.names` already is).
 - **UK spellings to US** (**Planned: the light session before step 38**; owner, 2026-12-10: fix all, no automated check): about 140 places in
   code, tests and docs: moulding (also the part name "Front Cover moulding" and the identifiers

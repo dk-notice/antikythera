@@ -20,7 +20,7 @@ The text comes from the model's own data, never typed in:
 | `Mercury 72 · hyp.` | a front gear, whose name already gives its teeth |
 
 Where the full mark doesn't fit, a gear gets its name and teeth, then its name alone. With the
-defaults every gear gets the full mark but b0, the phase device's 2.6 mm gear, which gets none.
+defaults every gear gets the full mark.
 
 The plates and the long flat brackets carry their name and source too, in larger letters on the
 plates, the Strap and the D-plate (up to 3 mm, readable without zooming close): `Back Plate · survives`, `Strap · recon.`,
@@ -169,8 +169,8 @@ shade of its part's tint.
 
 - The letters are 0.6 to 1 mm tall, so they can only be read zoomed in: one train or the exploded
   view, close up. From a whole-machine view they are a fine line on each rim.
-- b0 has no label: 2.6 mm to its roots, with a bore 3.2 mm across. b1's back has none, against
-  its spacers.
+- b1's back has no label, against its spacers. (b0 had none, too small, until step 28 drew it at
+  q1's measured size.)
 - The frame (the Main Plate, b1's brackets, the spacers), the case and its fixings, and the
   covers have no label: none is in `PartLabel`'s list.
 - On the smallest gears the mark sweeps up to half way round.

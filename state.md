@@ -30,7 +30,7 @@ Keeping it short without losing anything:
   on arms, the Moon's central disc, the Front Cover 2 mm out); next step 29. Then batch 7 (v1.0),
   "Ready for release" (`docs/plan.md`). Step 31, the Moon's phase sphere moved to where F2021
   Fig. 7 has it, was added on 2026-12-10 (owner) and every later step renumbered; batch 6 now has
-  seven steps, past the 3–5 rule (left as is unless the owner moves one). The plan was renumbered on 2026-12-10: whole step numbers from 28 on, no
+  six steps before its checks, past the 3–5 rule (left as is unless the owner moves one). The plan was renumbered on 2026-12-10: whole step numbers from 28 on, no
   letters, batches 6–12 in release order (the rule under "How the batches work" there). Every tweak
   and bug is marked with the step that takes it, or with the light session planned before step
   38, except the GPU-error flake, which is watched (`docs/bugs.md`).
