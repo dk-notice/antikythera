@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (step 29 done, split from 29–31 at its proposal)
+Updated: 2026-12-10 (step 29 done; the reference set decided and every part reviewed against it)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -37,6 +37,11 @@ Keeping it short without losing anything:
   watched (`docs/bugs.md`).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
   gave steps 28–32; its b1 and Fragment D details are step 56.
+- A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
+  parts in seven kinds: gears, shafts and tubes, linkages, frame, case and covers, indicators,
+  markings): every tooth count, pin distance and surviving gear's size matched its source; what
+  it found wrong or open is in steps 33 (the Moon cylinder, the front pointers and stones, the
+  moulding's height), 35b (the superior planets' gears) and 56 (arbors and the chosen back axes).
 - A test-suite review (2026-12-10, not a numbered step): a full run's tests 253.6 s to 19.7 s
   (one shared scene for the App tests, a faster label test), eight duplicate tests removed,
   `scripts/test.sh` with its own build folder, one run at a time and a 60 s budget
