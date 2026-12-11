@@ -36,8 +36,9 @@ import Testing
     /// within 3.5 mm of its place there (docs/research.md, "The back axes on the CT": millimeters
     /// from b seen from the front, read off the slices to about 2 mm). The layout places an axis
     /// from its gears' sizes, which differ from the CT's center distances by up to 2.2 mm (c–d),
-    /// so 3.5 mm; the wrong side of b is 25 mm or more away. Axis e stood on the wrong side, and
-    /// c and d with it, from step 3a to step 30, with every other test passing.
+    /// so 3.5 mm. Axis e stood on the wrong side of b, and c and d with it, from step 3a to step
+    /// 30, with every other test passing: 18 mm or more from their places on the CT, and f, which
+    /// follows e, 10 mm from its own.
     @Test func axesStandWhereFragmentAsCTHasThem() {
         let onTheCT: [(axis: String, x: Double, y: Double)] = [
             ("m", -0.2, 46.0), ("g", -0.8, -79.5), ("i", -23.6, -73.2), ("l", 18.4, 14.5), ("h", -15.9, -85.9),

@@ -365,8 +365,9 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - f1's radii are the 2006 table's, 13.6 and 14.6 mm [F2006-SN Notes 3, p.14], not [F2021-SI
   Table S8]'s outer 12.9 and inner 13.6, which looks like a misprint: the outer is the smaller,
   12.9 repeats e6's inner in the row above, and the pitch and module follow from it. At 14.1 mm
-  f1's module is 0.532, 1% from e4's 0.526; the table's 0.499 is 5.4% off (owner, 2026-12-10;
-  step 31). The CT can't tell the two sizes apart: e and f are 62.9 mm apart on it, read to
+  f1's module is 0.532, 1% from e4's 0.526; the table's 0.499 is 5.4% off by its own reckoning
+  (owner, 2026-12-10; step 31). The 2006 table's two measures of the tips differ: the best-fit
+  outer circle, 14.6 ± 0.5 mm, which is drawn, and the mean radius to the tips, 14.0 ± 0.2. The CT can't tell the two sizes apart: e and f are 62.9 mm apart on it, read to
   about 2 mm, against 62.7 for Table S8's pitch radii and 63.6 for these.
 - Saros starts at the top, as J2020 §2 and IAM2016's radii (left half larger) require, not at the
   bottom as F2006 had it (step 3a).

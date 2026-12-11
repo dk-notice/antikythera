@@ -140,7 +140,7 @@ arbors stay.
   behind b1 (step 22).
 - f's arbor held by the back plate, as [F2008-SI Fig. 14] draws it. Chosen in step 22, when d2
   turned in front of f and it couldn't reach the Main Plate; kept when step 31 moved the axes to
-  the CT's places and d2 came to stand about 9 mm clear of f (owner, 2026-12-10).
+  the CT's places and d2 came to stand about 10 mm clear of f (owner, 2026-12-10).
 - The Main Plate in dark bronze, for reading the back gears against it (step 22).
 - The Main Plate is a plate setting (`main`), shown by default. A plate list saved before step 22
   shows it, at every launch until the plates are next changed in the window (step 22).
