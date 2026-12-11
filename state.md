@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (two research passes done; the owner agreed their findings as steps 33 and 38 and items in later steps; the branch waits to be merged)
+Updated: 2026-12-11 (two research passes done and merged; the owner agreed their findings as steps 33 and 38 and items in later steps; next is step 33)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -53,8 +53,7 @@ Keeping it short without losing anything:
   gearing between b1 and the Strap: both pin gears over their spokes, Mercury at module 0.51,
   even tubes with 0.5 mm walls, the disk on r1 and the D-plate on the Strap), and items in
   steps 34 (f1 at Table S8's size), 36, 39, 40 and 41. Every later step moved up one or two
-  numbers. The passes' branch, `research-places-on-ct`, is committed and not merged. Next:
-  step 33. Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
+  numbers. Next: step 33. Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has sixteen steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
@@ -210,9 +209,7 @@ later batches.
 
 ## Open questions
 
-One, from the research passes of 2026-12-11: merge `research-places-on-ct` (docs only) into
-`main` and push? The owner's yes to the passes' recommendations (2026-12-11) was taken to cover
-the plan's contents; the merge is asked on its own.
+None.
 
 ## Known limits
 
