@@ -61,3 +61,6 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
 - **Credit the Aegean font in the About panel** (**Planned: step 38**; 2026-12-10, an outside review): it is public
   domain, so no credit is required; the README credits it, and the panel credits the CC0 studio
   light, so for consistency add George Douros's Aegean there.
+- **`scripts/check-tests.py` isn't marked executable** (**Planned: the light session before step
+  40**; 2026-12-10, step 30): `scripts/check-tests.py` gives "permission denied", while
+  `scripts/check-docs.py` runs; `python3 scripts/check-tests.py` works. Fix: `chmod +x`, committed.

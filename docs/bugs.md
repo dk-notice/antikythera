@@ -16,6 +16,15 @@ bugs: they are under "Known limits" on the feature's page in
   The next run passed all 202 tests; not reproduced. First guess: another process's GPU work faulted
   and macOS reset the GPU, discarding our command buffer. If it recurs, consider having
   `scripts/test.sh` say so plainly, or retrying a frame discarded as an "innocent victim".
+- **Back axes e, c, d and f are drawn on the wrong side or off** (**Planned: step 32**;
+  2026-12-10, step 30, measured on Fragment A's CT slices [PAK2018]; not a test failure): on the
+  CT, e is to the right of b seen from the front, on l's side and across from i; the app draws it
+  to the left (`BackLayout`, whose line for e says "on the side Fragment A shows [FJ2012 Fig. 1]":
+  a misreading of the photograph in step 3a). c and d, chosen to suit that e, are on the wrong side
+  too, and f, which follows e, is about 10 mm too high. l, h and the measured axes agree with the
+  CT to about 2 mm. The gearing's ratios and every dial's reading are untouched: only where these
+  arbors and their gears stand. The measurements:
+  [research.md](research.md#dimensions-and-rendering-references), "The back axes on the CT".
 - **Plate labels are uploaded in a different order each launch** (**Planned: the light session before step 40**; 2026-12-08, found during the
   cleanup before step 23): `PartLabels.build()` loops over `Dictionary(grouping:)`, whose order
   changes from process to process, so the plate- and bracket-label meshes get different mesh
