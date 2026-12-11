@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 32 done; next a research session (places checked against the CT and the 2021 figures), then step 33 (the back gears as found); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 32 done, and the places checked against the CT and the 2021 figures (2026-12-11), which left four proposals to agree before step 33 (the back gears as found); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -74,24 +74,44 @@ The back half:
 - **32 — Shafts and tubes at their sizes** (owner, 2026-12-10): done (table below). What it found is in the next
   item (Venus's idler stands nearer the axis than the 2021 render draws it, so the inner four
   tubes have 0.35 mm walls) and in steps 35 and 42.
-- **Places checked against the CT and the 2021 figures** (owner, 2026-12-11: a short research
-  session of its own, no code, after step 32 and before step 33; not a numbered step, so
-  nothing is renumbered):
-  - **The back half on Fragment A's CT:** what it still takes by eye from a figure: the
-    layers' depths and order, the directions of b1's brackets and spacers, and b1's spokes. It
-    is the back half of the check proposed under step 43, moved up because steps 33 to 36
-    build on those places and depths. Nothing is known to be wrong; the nine axes are held by
-    a test since step 31.
-  - **Mercury's and Venus's pin gears and idlers against [F2021-SI Figs. S21, S22]** (found in
-    step 32): the layout stands each pin gear on the Strap's center line, 11° off its spoke
-    (`FrontGearLayout`, step 7c), which brings Venus's idler 26 to 11.25 mm from the axis.
-    Fig. S22's caption has the disks "above Spoke B" and "above Spoke D", and in its panel e
-    the idler stands about 15 mm out (by eye, on a small render). With r1 over Spoke D the
-    idler would stand about 13.75 mm out (arithmetic only), its teeth 6.5 mm from the axis; Mercury's train, with its chosen
-    module 0.5, would then not quite reach (47.75 mm of gears for 47.9 mm), so its sizes need
-    the same look. Any move it finds is a step proposed then; with the idler moved, the nine
-    tubes can be spaced evenly from the arbor to 8.8 mm with 0.5 mm walls, one number in
-    `FrontGearLayout`.
+- **Places checked against the CT and the 2021 figures** (owner, 2026-12-11: a research
+  session of its own, no code, not a numbered step): measured on 2026-12-11. What it found is
+  in [research.md](research.md#dimensions-and-rendering-references), "Depths and places on the
+  CT" and "Mercury's and Venus's gears in the 2021 figures", and on the feature pages' "Known
+  limits". The axes, the layers' order and the Main Plate's place and thickness hold. Four
+  things differ, each a proposal here until agreed:
+  - Claude proposed (2026-12-11), not yet agreed: **the back layers at the fragment's
+    depths,** a new step before step 33. The back plate stands 16.2 mm behind b1's middle on
+    the CT and 22.95 mm as drawn: the gears lie face to face and share depth, where the layout
+    gives every layer its thickest gear's depth and a 0.4 mm gap (`BackLayout`, step 4a). Each
+    layer's depth would come from the CT's table; the Main Plate, the back plate, the back
+    dials and the case's depth follow, and the back and side pictures are re-approved. Against
+    it: the 2021 animation spaces these gears more loosely than the app does (e3 about 14.5 mm
+    behind b1's back face in an edge-on frame of Video S2; 12.2 drawn; 9.2 on the CT), so this
+    follows the fragment and the text's "closely-packed gears" [F2021-SI §5.5.2], not the 2021
+    render; leaving the depths as drawn, with that recorded as a decision, is the other choice.
+    Closing
+    the gaps alone gives 3.3 of the 6.7 mm and trips the lunar table's bracket
+    (`BackGearMeshTests/tableGearsHitNothing`), the part step 33's second item replaces: to
+    settle, whether that item moves into this step.
+  - Claude proposed (2026-12-11), not yet agreed: **b1's spacers and brackets as measured,**
+    with the step above: the five spacers in one ring 51 to 58 mm from b and as tall as the new
+    gap between b1 and the Main Plate (about 4.0 mm), the wide ones 4 to 5 mm across and the thin ones
+    2 to 3; the brackets at 66.5°, 116°, 234° and 303.5° (`Frame`, step 22).
+  - Claude proposed (2026-12-11), not yet agreed: **f1 at Table S8's size,** in step 33: tips
+    13.6 mm, roots 12.9, pitch 13.2, the table's two radii read the other way round. On the CT
+    its tips are 13.5 to 13.8 mm out and e and f 62.3 mm apart. It reopens step 31's choice of
+    the 2006 size (tips 14.6) with a new reason; f moves about 1 mm with it.
+  - Claude proposed (2026-12-11), not yet agreed: **Mercury's and Venus's pin gears over their
+    spokes,** a new step at the start of the front half, before step 37: r1 over Spoke D and
+    Mercury's 20 over Spoke B, as [F2021-SI Fig. S21a] and the text have them, not on the
+    Strap's center line (`FrontGearLayout`, step 7c); Mercury's 89, 40 and 20 at module 0.51 so
+    they reach (chosen: no module is published for them); and, Venus's idler then standing
+    13.75 mm out, the nine tubes spaced evenly from the arbor to 8.8 mm with 0.5 mm walls. Tried
+    and undone: only the two test lines that hold the old places failed.
+  - Seen in passing, for step 33's proposal: e4 shows a rim about 6 mm wide round a
+    differently textured middle on the CT, so "no spokes but b1's" wants a look at e3 and e4
+    there first.
 - **33 — The back gears as found** (owner, 2026-12-10, from an outside review of fidelity to
   F2021, each point checked against the papers):
   - **Solid gears:** no spokes but b1's. Today every gear with a root radius of 12 mm or more
@@ -155,9 +175,10 @@ The front half, from the back forwards:
   hand. Done when the search, rerun with the follower's layer allowed, either gives modules
   inside the surviving range, or shows none fits and `circular-plate.md` says why. The front
   pictures are re-approved if anything moves.
-  - Claude proposed (2026-12-10), not yet agreed: fetch the paper's three videos first (CC
-    BY-NC, for `reference/` only; PubMed Central has them as files), so the layers follow the
-    2021 model where it shows them. The owner chose not to fetch them in step 30.
+  - The paper's three videos are in hand since 2026-12-11, as screen recordings (owner;
+    `ASSETS.md`). Claude proposed (2026-12-10), not yet agreed: the layers follow the 2021
+    model where Video S1 shows them (it adds the Circular Plate's gears planet by planet from
+    about 0:40 to 1:40); the step's proposal reads it first.
 - **38 — The Moon phase cylinder as Fragment C has it** (owner, 2026-12-10, noticed in step 28;
   rewritten the same day from the text, under the reference set): today the sphere rides on the
   Moon pointer, 20 mm out (`FrontDialLayout.moonSphereRadiusOut`, chosen at step 6b), and the

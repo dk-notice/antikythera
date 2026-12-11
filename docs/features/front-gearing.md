@@ -192,10 +192,13 @@ b1's central disk and rivets, the pillars, and q1 (Fragment C).
   the Moon pointer with nothing on it.
 
 - The axle has no bearings, straps or groove drawn: it lies half sunk in the pointer's front face.
-- Venus's idler 26 is where the layout puts it, 11.25 mm from the axis. The 2021 render
-  [F2021-SI Fig. S22e] shows it further out (about 15 mm, by eye on a small render), so the
-  tubes' thin 0.35 mm walls may be tighter than the original needed. Checking the pin gears' and
-  idlers' places against the figures is planned.
+- Both pin gears stand on the Strap's center line, where the 2021 model has them over their
+  spokes, 11° clockwise of it: r1 over Spoke D and Mercury's 20 over Spoke B, on the plan
+  [F2021-SI Fig. S21a] and in the text [F2021-SI Fig. S22 caption, §6.2.5, §6.2.8]. So Venus's
+  idler 26 is drawn 11.25 mm from the axis, 13.6 mm on the plan, and the tubes' 0.35 mm walls
+  are thinner than they need be. Checked on 2026-12-11, nothing changed yet; moving them was
+  tried and undone ([research.md](../research.md#dimensions-and-rendering-references),
+  "Mercury's and Venus's gears in the 2021 figures").
 - Venus's bracket is a plain post and arm: its shape isn't published. Spoke A's countersink
   isn't drawn (owner, 2026-12-08).
 - Spoke D's block is drawn as a box, without its taper or pin hole.

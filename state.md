@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 32 done: shafts and tubes at their sizes)
+Updated: 2026-12-11 (places checked against the CT and the 2021 figures: four proposals wait for the owner)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -31,7 +31,8 @@ Keeping it short without losing anything:
   right way out, no editorial bars on the Front Cover, Parapegma col. ii x+8's blank); step 30
   done (research and decisions, no code): the central arbor 2.1 mm in radius, the Moon cylinder
   at Wright's 60 mm, the moulding standing 38.3 mm (owner, 2026-12-10, the last two), the 2021
-  model's layers only partly known (the paper's videos are not in hand), and, measured on
+  model's layers only partly known (the paper's videos, in hand since 2026-12-11, are not yet
+  read for them), and, measured on
   Fragment A's CT, back axes e, c, d and f on the wrong side or off. Each number is in
   `docs/research.md` and in the step that uses it. Step 31 done: e, c, d and f moved to the CT's
   sides, each within 3 mm of its place there and held by a test; f1 at the 2006 table's size;
@@ -40,10 +41,17 @@ Keeping it short without losing anything:
   the Moon pointer, b1 and b2 on the fixed tube, every tube hollow, holes in the gears on the
   axis, Spoke B's and C's holes and arbors at their measured sizes. It found Venus's idler 26
   nearer the axis than the 2021 render draws it, so the inner four tubes have 0.35 mm walls
-  (owner, 2026-12-11: [front-gearing.md](docs/features/front-gearing.md)). Next a research
-  session, not a numbered step (owner, 2026-12-11): the back half's depths and directions
-  checked on the CT, and Mercury's and Venus's pin gears and idlers against the 2021 figures
-  (`docs/plan.md`, after step 32); then step 33, the back gears as found. Then
+  (owner, 2026-12-11: [front-gearing.md](docs/features/front-gearing.md)). The research
+  session after it (owner, 2026-12-11; no code) measured the back half on Fragment A's CT and
+  Mercury's and Venus's gears on the 2021 figures
+  ([research.md](docs/research.md#dimensions-and-rendering-references), "Depths and places on
+  the CT", "Mercury's and Venus's gears in the 2021 figures"). The axes, the layers' order and
+  the Main Plate hold; four things differ, each a "Claude proposed, not yet agreed" line in
+  `docs/plan.md` after step 32 and a question below: the back half is drawn 6.7 mm too deep;
+  b1's spacers stand in one ring further in, and lower; f1 is the smaller gear; and the 2021
+  model has both inferior planets' pin gears over their spokes, not on the Strap's line. Its
+  branch, `research-places-on-ct`, is committed and not merged: the owner hasn't seen the
+  result. Next: the owner's answers, then step 33 or the new step before it. Then
   batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has fourteen steps before its checks, past the 3–5 rule, kept together as one fidelity
@@ -199,7 +207,20 @@ later batches.
 
 ## Open questions
 
-- None open.
+For the owner, from the research session of 2026-12-11 (each is a proposal in `docs/plan.md`,
+after step 32):
+
+1. The back layers at the fragment's depths, 6.7 mm shallower, or left as drawn? The fragment
+   and the 2021 text have the gears packed face to face; the 2021 animation spaces them more
+   loosely than the app does. If moved: a new step before step 33, and does step 33's second
+   item (e3 and e4 one piece, k2's bridge) move into it, since the
+   tighter layers hit the lunar table's bracket that item replaces?
+2. b1's spacers and brackets redrawn as measured, in that same step?
+3. f1 back to Table S8's size (tips 13.6 mm), reopening step 31's choice of the 2006 size, in
+   step 33?
+4. Mercury's and Venus's pin gears over their spokes, Mercury's three gears at module 0.51 and
+   the nine tubes evenly spaced with 0.5 mm walls: a new step before step 37?
+5. Merge `research-places-on-ct` (docs only) into `main`?
 
 ## Known limits
 
