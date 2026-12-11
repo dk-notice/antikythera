@@ -33,6 +33,8 @@ struct FrontGearTrains {
     private let arbors: [(arbor: FrontGearLayout.Arbor, part: Part)]
     private let disks: [Planet.Name: Part]
     private let pins: [Planet.Name: Part]
+    /// Fragment D's arbor, its cross pin and the rivets joining Venus's disk to r1: all turn with r1.
+    private let r1Arbor: Part, r1Pin: Part, r1Rivets: Part
     private let followers: [Planet.Name: (arm: Part, hub: Part)]
     /// Turning with b1, unturned on it: the pillars (each at its place), the Strap and the D-plate
     /// (along the Strap), the bar (along Spoke D) and its block.
@@ -61,6 +63,10 @@ struct FrontGearTrains {
                 mesh = try renderer.upload(GearShape.mesh(for: spec, slot: CircularPlateLayout.slot(planet),
                                                           width: CircularPlateLayout.slotWidth, bore: bore))
                 outline = GearShape.outline(for: spec, slot: CircularPlateLayout.slot(planet), width: CircularPlateLayout.slotWidth, bore: bore)
+            } else if spec.label == "r1" {
+                // Fragment D's gear has a square hole for its arbor's squared end (step 36).
+                mesh = try renderer.upload(FragmentDShape.gear(spec))
+                outline = FragmentDShape.gearOutline(spec)
             } else {
                 let spokes = pinGears[spec.label].map { planet in
                     // A pin gear on its stud's hub (Mars's, Jupiter's) has a bore for the hub.
@@ -88,7 +94,8 @@ struct FrontGearTrains {
                                      material: spec.isLost ? .paleBronze : .bronze, name: spec.label), gear.group)
         }
         self.gearFaces = gearFaces
-        arbors = try FrontGearLayout.arbors.map { arbor in
+        // r1's arbor is Fragment D's, drawn with its pin and rivets below.
+        arbors = try FrontGearLayout.arbors.filter { $0.name != "r1" }.map { arbor in
             (arbor, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.radius(ofArbor: arbor.name),
                                                                    length: arbor.span.upperBound - arbor.span.lowerBound)),
                          z: (arbor.span.lowerBound + arbor.span.upperBound) / 2, material: .paleBronze, name: Connections.arbor(arbor.name)))
@@ -97,10 +104,11 @@ struct FrontGearTrains {
         var followers: [Planet.Name: (arm: Part, hub: Part)] = [:]
         for planet in [Planet.Name.mercury, .venus] {
             let diskLayer = FrontGearLayout.diskLayer(planet), followerLayer = FrontGearLayout.followerLayer(planet)
-            // Venus's disk is Fragment D's: bronze, as r1.
-            disks[planet] = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.arborRadius,
-                                                                          outer: FrontGearLayout.diskRadius(planet),
-                                                                          thickness: diskLayer.thickness)),
+            // Venus's disk is Fragment D's: bronze, as r1, with the square hole its arbor's end fills.
+            let disk = planet == .venus
+                ? FragmentDShape.disk(radius: FrontGearLayout.diskRadius(planet), thickness: diskLayer.thickness)
+                : RingShape.mesh(inner: FrontGearLayout.arborRadius, outer: FrontGearLayout.diskRadius(planet), thickness: diskLayer.thickness)
+            disks[planet] = Part(mesh: try renderer.upload(disk),
                                  z: FrontGearLayout.middle(of: diskLayer), material: planet == .venus ? .bronze : .paleBronze,
                                  name: Connections.planetPart(planet, "disk"))
             // The pin reaches from the disk's back face to the follower's.
@@ -120,6 +128,11 @@ struct FrontGearTrains {
         self.disks = disks
         self.pins = pins
         self.followers = followers
+        // Fragment D's arbor and the three rivets survive: bronze. Its cross pin is reconstructed
+        // from the hole. All three are built at their depths, so they are placed at z = 0.
+        r1Arbor = Part(mesh: try renderer.upload(FragmentDShape.arbor()), z: 0, material: .bronze, name: Connections.arbor("r1"))
+        r1Pin = Part(mesh: try renderer.upload(FragmentDShape.pin()), z: 0, material: .bronze, name: Connections.r1ArborPin)
+        r1Rivets = Part(mesh: try renderer.upload(FragmentDShape.rivets()), z: 0, material: .bronze, name: Connections.venusDiskRivet)
 
         // The pillars: the full section up to the shoulder the plate sits on, then a tenon through
         // the plate, its end pierced for the retaining pin that holds the plate down
@@ -143,13 +156,20 @@ struct FrontGearTrains {
                                            name: Connections.pillarPin(long: pillar.isLong))])
         }
         let halfWidth = FrontLayout.strapWidth / 2, halfLength = FrontLayout.strapLength / 2
+        // The Strap and the D-plate lie along the Strap's axis (y), x across it. The Strap has a
+        // hole over the end of r1's arbor, whose tip and pin end inside it (step 36).
+        let r1OnStrap = FrontLayout.strapCoordinates(of: FrontGearLayout.center(of: "r1"))
+        let overR1 = SIMD2(r1OnStrap.across, r1OnStrap.along)
         strap = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -halfWidth, maxX: halfWidth, minY: -halfLength, maxY: halfLength,
-                                                               thickness: FrontLayout.strapThickness, holeRadius: FrontGearLayout.strapHole)),
+                                                               thickness: FrontLayout.strapThickness,
+                                                               holes: [(SIMD2(0, 0), FrontGearLayout.strapHole),
+                                                                       (overR1, FragmentD.strapHoleRadius)])),
                      z: FrontGearLayout.strapMiddle, material: .paleBronze, name: "Strap")
         let span = FrontGearLayout.dPlateSpan
-        // Fragment D's plate: bronze.
+        // Fragment D's plate: bronze, with the round hole r1's arbor turns in.
         dPlate = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -halfWidth, maxX: halfWidth, minY: span.lowerBound, maxY: span.upperBound,
-                                                                thickness: FrontGearLayout.Layer.dPlate.thickness)),
+                                                                thickness: FrontGearLayout.Layer.dPlate.thickness,
+                                                                holes: [(overR1, FrontGearLayout.dPlateBearing)])),
                       z: FrontGearLayout.middle(of: .dPlate), material: .bronze, name: "D-plate")
         let barLayer = FrontGearLayout.Layer.meanSunBar
         let hubRadius = FrontGearLayout.tubeRadius(.meanSun) + 1.0  // chosen (step 7c)
@@ -229,6 +249,11 @@ struct FrontGearTrains {
             let gear = FrontGearing.pinGear(planet)!
             let c = FrontGearAngles.center(of: gear, at: moment)
             items.append(placed(disks[planet]!, at: c, turnedBy: FrontGearAngles.angle(of: gear, at: moment)))
+            if planet == .venus {
+                for part in [r1Arbor, r1Pin, r1Rivets] {
+                    items.append(placed(part, at: c, turnedBy: FrontGearAngles.angle(of: gear, at: moment)))
+                }
+            }
             let pin = FrontGearAngles.pin(planet, at: moment, options: options)
             items.append(placed(pins[planet]!, at: pin, turnedBy: 0))
             let direction = FrontGearAngles.follower(planet, at: moment, options: options) * .pi / 180

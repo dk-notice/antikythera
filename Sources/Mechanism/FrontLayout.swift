@@ -201,6 +201,12 @@ public enum FrontLayout {
         }
     }
 
+    /// The other way: how far `p`, on b1 unturned, lies along the Strap's axis and across it.
+    public static func strapCoordinates(of p: PlanePoint) -> (along: Double, across: Double) {
+        let direction = strapDirection * .pi / 180
+        return (p.x * sin(direction) + p.y * cos(direction), p.x * cos(direction) - p.y * sin(direction))
+    }
+
     /// The Circular Plate, on the long pillars: 130.0 mm across as the 2012 model's plate on the
     /// same pillars [FJ2012 §4.2.2], so it covers b1 out to its teeth; 2.0 mm thick [F2021-SI
     /// §6.2.2]. Its hole lets the output tubes through: their outside is 8.8 mm from the axis

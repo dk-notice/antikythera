@@ -121,6 +121,9 @@ public enum Connections {
 
     /// A planet's parts: "Mars pin", "Venus disk", "Saturn ring".
     public static func planetPart(_ planet: Planet.Name, _ part: String) -> String { "\(planet.title) \(part)" }
+    /// Fragment D's cross pin and rivets (`FragmentD`, step 36).
+    public static let r1ArborPin = "r1 arbor pin"
+    public static let venusDiskRivet = "Venus disk rivet"
     /// The retaining pin through a pillar's pierced end (step 36).
     public static func pillarPin(long: Bool) -> String { "\(long ? "long" : "short") pillar pin" }
 
@@ -326,10 +329,15 @@ public enum Connections {
             case "Mercury": part(name, .frontGearing, .turnsWith("b1"), "b1")
             case "Nodes": part(name, .frontGearing, .turnsWith(firstDriven(on: arbor.name)), "b1")
             case "Venus": part(name, .frontGearing, .turnsWith(firstDriven(on: arbor.name)), "Venus bracket")
+            // Fragment D's arbor survives, with r1 and the disk squared onto it; it turns in the
+            // D-plate, which its cross pin holds on [F2021-SI §5.4] (step 36).
+            case "r1": part(name, .fragmentD, .turnsWith("r1"), "D-plate")
             default:
-                part(name, .frontGearing, .turnsWith(firstDriven(on: arbor.name)), ["Venus 26", "r1"].contains(arbor.name) ? "D-plate" : "Strap")
+                part(name, .frontGearing, .turnsWith(firstDriven(on: arbor.name)), arbor.name == "Venus 26" ? "D-plate" : "Strap")
             }
         }
+        part(r1ArborPin, .fragmentDPin, .turnsWith(Connections.arbor("r1")), Connections.arbor("r1"))
+        part(venusDiskRivet, .fragmentD, .turnsWith("r1"), "r1")
         part("Mercury pipe", .frontGearing, .turnsWith(firstDriven(on: "Mercury")), Connections.arbor("Mercury"))
         // Mercury's and Venus's pin-and-slot: a disk riveted to the pin gear carries the pin; the
         // follower tracks it and turns the planet's tube (`FrontGearLayout.follower`).

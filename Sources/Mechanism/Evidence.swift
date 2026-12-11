@@ -142,8 +142,12 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// The pins through the pillars' ends: lost, but the ends are "pierced ... for retaining
         /// pins" [F2021-SI §5.2].
         case pillarPin
-        /// Fragment D's disk and D-plate [F2021-SI Fig. S14].
+        /// Fragment D's disk, D-plate and arbor, and the rivets joining the disk to r1
+        /// [F2021-SI §5.4, Fig. S14; FJ2012 §3.6.2].
         case fragmentD
+        /// The cross pin through the arbor's end: the hole is there, "where a pin would have held
+        /// the plate in place" [F2021-SI §5.4].
+        case fragmentDPin
         /// The pierced block on Spoke D [F2021-SI Fig. S12d].
         case spokeDBlock
         /// b1's central disk and the rivet joining each spoke to it, and Spoke C's raised flat,
@@ -191,7 +195,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
              .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .metonicPointerFixing, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
              .fragmentD, .spokeDBlock, .spokeFixing, .crankAxle, .lunarTableFixing:
             .survives
-        case .parapegmaRail, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .pillarPin, .strap, .circularPlate, .dateTube,
+        case .parapegmaRail, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .pillarPin, .fragmentDPin, .strap, .circularPlate, .dateTube,
              .datePointer, .moonPointer:
             .reconstructed
         case .callippicScale, .callippicPointer, .crankKnob, .frontGearing, .planetRing, .trueSun,

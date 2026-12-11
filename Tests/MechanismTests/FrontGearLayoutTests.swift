@@ -144,6 +144,9 @@ import Testing
             parts.append(Part(name: "follower \(planet) hub", footprint: .circle(origin, follower.hubRadius),
                               depth: layerSpan(followerLayer), isCentral: true))
         }
+        // Fragment D's rivets turn with r1: the circle they sweep (step 36).
+        parts.append(Part(name: "rivets r1", footprint: .circle(FrontGearLayout.center(of: "r1"), FragmentD.rivetCircle + FragmentD.rivetDiameter / 2),
+                          depth: FragmentD.rivetSpan))
         let spokeD = FrontGearLayout.spokeDirection(3)
         parts.append(Part(name: "bar", footprint: .bar(origin, origin.moved(FrontGearLayout.barLength, clockwiseFromTwelve: spokeD),
                                                        FrontGearLayout.barWidth / 2), depth: layerSpan(.meanSunBar)))
@@ -182,7 +185,8 @@ import Testing
 
     /// The pairs that touch on purpose: meshing gears; a gear and its arbor; a pin gear's disk,
     /// arbor and pin; a pin in its follower's slot; a follower, the bar or a center gear on its
-    /// tube; the bar on its block; Venus's arbors in the D-plate; nested tubes.
+    /// tube; the bar on its block; Venus's arbors in the D-plate; Fragment D's rivets through its
+    /// disk and gear; nested tubes.
     static func touchOnPurpose(_ a: Part, _ b: Part) -> Bool {
         let names = Set([a.name, b.name])
         if FrontGearing.meshes.contains(where: { names == [$0.driver, $0.driven] }) { return true }
@@ -197,6 +201,7 @@ import Testing
         let others: [Set<String>] = [["fixed gear 51", "tube fixed"], ["fixed gear 49", "tube fixed"], ["Nodes output gear 48", "tube nodes"],
                                      ["bar", "tube meanSun"], ["bar", "block"],
                                      ["D-plate", "arbor Venus 26"], ["D-plate", "arbor r1"],
+                                     ["rivets r1", "r1"], ["rivets r1", "disk venus"], ["rivets r1", "arbor r1"],
                                      ["Mercury pipe", "Mercury 72"], ["Mercury pipe", "Mercury 89"], ["Mercury pipe", "arbor Mercury"],
                                      ["raised flat area", "bracket post"], ["bracket post", "bracket arm"], ["bracket arm", "arbor Venus"]]
         if (planetPairs + others).contains(names) { return true }
