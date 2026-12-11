@@ -101,8 +101,11 @@ fidelity batch (owner, 2026-12-10).
   25–26 mm out, a first estimate). So: the Moon disc becomes that cylinder at Wright's sizes, the
   sphere in its edge hole, the pointer fixed to the cylinder, the phase axle and q1's place
   following; the Moon disc's evidence class raised from what survives; the Earth's dome kept on
-  it. To settle in its proposal: how the 60 mm cylinder sits inside Mercury's ring (today's inner
-  edge, 34.5 mm, is measured on Fig. 7), and the rim's wall thickness (unpublished). The front
+  it. A second description of the same piece differs: IAM2016 §3 (pp.73–74) calls it the Moon
+  Casing, "of diameter 65 mm", its wall 1 mm thick and standing 7 mm from the disc. To settle in
+  its proposal, with the owner, as the sources conflict: 60 mm (W2006, the paper F2021 cites for
+  the device) or 65 mm (IAM2016), and 6.3 or 7 mm high; the wall is IAM2016's 1 mm; and how the
+  cylinder sits inside Mercury's ring (today's inner edge, 34.5 mm, is measured on Fig. 7). The front
   pictures are re-approved. Before step 34, so Carman & Di Cocco's gears are drawn to the sphere's
   final place.
   With it (owner, 2026-12-10, from a review of the indicators against the reference set), three
