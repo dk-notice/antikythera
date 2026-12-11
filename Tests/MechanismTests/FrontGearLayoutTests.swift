@@ -250,15 +250,17 @@ import Testing
     }
 
     /// Venus's idler and pin gear turn in the D-plate, so their arbors stand on it, a millimeter
-    /// or more inside its edges.
+    /// or more inside its edges, r1's bearing too.
     @Test func venusArborsStandOnTheDPlate() {
         for gear in ["Venus 26", "r1"] {
             let p = FrontGearLayout.center(of: gear)
             let direction = FrontLayout.strapDirection * .pi / 180
             let along = p.x * sin(direction) + p.y * cos(direction), across = p.x * cos(direction) - p.y * sin(direction)
             let span = FrontGearLayout.dPlateSpan
-            #expect(along > span.lowerBound + 1 && along < span.upperBound - 1, "\(gear) along the Strap at \(along)")
-            #expect(abs(across) < FrontLayout.strapWidth / 2 - 1, "\(gear) across the Strap at \(across)")
+            // r1's arbor turns in a round hole in the plate: a millimeter of metal beyond the hole.
+            let margin = 1 + (gear == "r1" ? FrontGearLayout.dPlateBearing : 0)
+            #expect(along > span.lowerBound + margin && along < span.upperBound - margin, "\(gear) along the Strap at \(along)")
+            #expect(abs(across) < FrontLayout.strapWidth / 2 - margin, "\(gear) across the Strap at \(across)")
         }
     }
 

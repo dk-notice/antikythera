@@ -15,6 +15,7 @@ import Testing
             + ParapegmaInscription.lettering(drawing: \.isNamed) + ParapegmaInscription.indexLettering(strokeWidth: 0.2)
             + FrontCoverInscription.lettering(drawing: \.isNamed) + FrontDialLayout.signLettering() + AgeOfTheMoonScale.lettering()
             + SynodicScale.marks.map { SynodicScale.lettering($0, strokeWidth: 0.2) }
+            + [FragmentD.letters()]
         for kind: ReconstructionOptions.CalendarRingKind in [.egyptian365, .lunar354] {
             lines += FrontDialLayout.monthLettering(kind)
         }

@@ -191,10 +191,22 @@ import Testing
             parts.append(Part(name: "tenon \(pillar.name)", footprint: .circle(pillar.position, body / 2),
                               depth: (FrontGearLayout.b1Front + pillar.shoulderHeight)...(FrontGearLayout.b1Front + pillar.height)))
         }
+        // Each pillar's retaining pin lies across its tenon, just in front of its plate, and
+        // reaches past the tenon either side (step 36).
+        for pillar in FrontLayout.shortPillars + FrontLayout.longPillars {
+            let across = FrontGearAngles.direction(of: pillar.position) + 90
+            let radius = FrontLayout.pillarPinDiameter / 2, reach = pillar.pinLength / 2 - radius
+            let middle = FrontGearLayout.b1Front + pillar.pinHoleHeight
+            parts.append(Part(name: "pin \(pillar.name)",
+                              footprint: .bar(pillar.position.moved(-reach, clockwiseFromTwelve: across),
+                                              pillar.position.moved(reach, clockwiseFromTwelve: across), radius),
+                              depth: (middle - radius)...(middle + radius)))
+        }
         return parts
     }
 
-    /// Meshing gears; a gear on its arbor; the crank on the 56's arbor and the pin on the crank;
+    /// Meshing gears; a gear on its arbor; a pillar's retaining pin through its tenon; the crank on
+    /// the 56's arbor and the pin on the crank;
     /// the pin in the follower's slot; the follower on its tube; the fixed 56 riveted to the
     /// sub-plate; nested tubes; a tube through a central part's bore.
     static func touchOnPurpose(_ a: Part, _ b: Part) -> Bool {
@@ -205,6 +217,7 @@ import Testing
                                     ["follower hub", "tube trueSun"], ["fixed gear 56", "Sub-Plate"], ["pillar long 1", "tenon long 1"],
                                     ["pillar long 2", "tenon long 2"], ["pillar long 3", "tenon long 3"], ["pillar long 4", "tenon long 4"]]
         if pairs.contains(names) { return true }
+        if let pin = names.first(where: { $0.hasPrefix("pin ") && $0 != "pin" }), names.contains("tenon " + pin.dropFirst(4)) { return true }
         if names == ["Sub-Plate", "Sub-Plate bar"] { return true }
         if names.contains(where: { $0.hasPrefix("bar rivet") }) && names.contains("Sub-Plate bar") { return true }
         if names.contains(where: { $0.hasPrefix("56 rivet") }) && names.contains("fixed gear 56") { return true }

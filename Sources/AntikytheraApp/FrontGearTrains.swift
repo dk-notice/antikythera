@@ -158,25 +158,17 @@ struct FrontGearTrains {
                                       Part(mesh: pin, z: b1Front + pillar.pinHoleHeight, material: .bronze,
                                            name: Connections.pillarPin(long: pillar.isLong))])
         }
-        let halfWidth = FrontLayout.strapWidth / 2, halfLength = FrontLayout.strapLength / 2
-        // The Strap and the D-plate lie along the Strap's axis (y), x across it. The Strap has a
-        // hole over the end of r1's arbor, whose tip and pin end inside it (step 36).
-        let r1OnStrap = FrontLayout.strapCoordinates(of: FrontGearLayout.center(of: "r1"))
-        let overR1 = SIMD2(r1OnStrap.across, r1OnStrap.along)
-        strap = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -halfWidth, maxX: halfWidth, minY: -halfLength, maxY: halfLength,
-                                                               thickness: FrontLayout.strapThickness,
-                                                               holes: [(SIMD2(0, 0), FrontGearLayout.strapHole),
-                                                                       (overR1, FragmentD.strapHoleRadius)])),
+        // The Strap has a hole over the end of r1's arbor, whose tip and pin end inside it, and
+        // Fragment D's plate (bronze) the round hole the arbor turns in (step 36).
+        let r1 = FrontGearLayout.center(of: "r1")
+        strap = Part(mesh: try renderer.upload(Self.strapMesh(holeOver: r1)),
                      z: FrontGearLayout.strapMiddle, material: .paleBronze, name: "Strap")
-        let span = FrontGearLayout.dPlateSpan
-        // Fragment D's plate: bronze, with the round hole r1's arbor turns in.
-        dPlate = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -halfWidth, maxX: halfWidth, minY: span.lowerBound, maxY: span.upperBound,
-                                                                thickness: FrontGearLayout.Layer.dPlate.thickness,
-                                                                holes: [(overR1, FrontGearLayout.dPlateBearing)])),
+        dPlate = Part(mesh: try renderer.upload(Self.dPlateMesh(bearingAt: r1)),
                       z: FrontGearLayout.middle(of: .dPlate), material: .bronze, name: "D-plate")
         let engraved = BackDialPointers.engravingDepth
         dPlateLetters = try Dictionary(uniqueKeysWithValues: LetteringLanguage.allCases.map { language in
             (language, Part(mesh: try renderer.upload(LetteringShape.mesh([FragmentD.letters(language)], depth: engraved)),
+                            // Sunk 0.01 mm into the face, as the dials' engraving is (chosen, step 5b).
                             z: FrontGearLayout.middle(of: .dPlate) + FrontGearLayout.Layer.dPlate.thickness / 2 + engraved / 2 - 0.01,
                             material: .engraving, name: Connections.dPlateLetters))
         })
@@ -237,6 +229,28 @@ struct FrontGearTrains {
                                                                         outer: FrontGearLayout.tubeRadius(tube), thickness: to - from)),
                                z: (from + to) / 2, material: .paleBronze, name: Connections.tube(tube)))
         }
+    }
+
+    /// A point on b1 unturned, in the frame the Strap and the D-plate are built in: y along the
+    /// Strap's axis, x across it, so a mesh turned by `FrontLayout.strapDirection` has it in place.
+    static func onStrap(_ point: PlanePoint) -> SIMD2<Double> {
+        let place = FrontLayout.strapCoordinates(of: point)
+        return SIMD2(place.across, place.along)
+    }
+
+    /// The Strap, with its central hole for the tubes and a hole over `point` for the end of
+    /// r1's arbor.
+    static func strapMesh(holeOver point: PlanePoint) -> Mesh {
+        let halfWidth = FrontLayout.strapWidth / 2, halfLength = FrontLayout.strapLength / 2
+        return PlateShape.mesh(minX: -halfWidth, maxX: halfWidth, minY: -halfLength, maxY: halfLength, thickness: FrontLayout.strapThickness,
+                               holes: [(SIMD2(0, 0), FrontGearLayout.strapHole), (onStrap(point), FragmentD.strapHoleRadius)])
+    }
+
+    /// The D-plate, with the round hole at `point` that r1's arbor turns in.
+    static func dPlateMesh(bearingAt point: PlanePoint) -> Mesh {
+        let halfWidth = FrontLayout.strapWidth / 2, span = FrontGearLayout.dPlateSpan
+        return PlateShape.mesh(minX: -halfWidth, maxX: halfWidth, minY: span.lowerBound, maxY: span.upperBound,
+                               thickness: FrontGearLayout.Layer.dPlate.thickness, holes: [(onStrap(point), FrontGearLayout.dPlateBearing)])
     }
 
     func items(at moment: Moment, options: ReconstructionOptions, lettering: LetteringLanguage = .greek) -> [ScenePart] {

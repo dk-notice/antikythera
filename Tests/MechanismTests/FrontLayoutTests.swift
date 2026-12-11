@@ -98,6 +98,7 @@ import Testing
     /// tenon in front of the plate it holds down, with metal round it, and the pin is no wider
     /// than the pillar, so it is clear of whatever the pillar is clear of.
     @Test func retainingPinsLieOnThePlatesInThePillarsEnds() {
+        #expect(FrontLayout.pillarPinDiameter < FrontLayout.pillarPinHole, "the pin goes through its hole")
         for pillar in FrontLayout.longPillars + FrontLayout.shortPillars {
             let hole = FrontLayout.pillarPinHole
             let plateFront = pillar.shoulderHeight + (pillar.isLong ? FrontLayout.circularPlateThickness : FrontLayout.strapThickness)
@@ -105,7 +106,6 @@ import Testing
             #expect(pillar.pinHoleHeight - hole / 2 < plateFront + 0.5, "\(pillar.name): the pin holds the plate down")
             #expect(pillar.pinHoleHeight + hole / 2 < pillar.height - 0.5, "\(pillar.name): metal over the hole")
             #expect(hole < pillar.tenonDepth - 1, "\(pillar.name): metal either side of the hole")
-            #expect(FrontLayout.pillarPinDiameter < hole)
             #expect(pillar.pinLength > pillar.tenonWidth && pillar.pinLength <= pillar.width, "\(pillar.name): the pin shows, inside the pillar's width")
         }
     }

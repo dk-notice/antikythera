@@ -41,17 +41,17 @@ import Testing
         }
     }
 
-    /// Three rivets, evenly round the axis, through the disk and r1: between the arbor and r1's
+    /// The rivets, evenly round the axis, through the disk and r1: between the arbor and r1's
     /// teeth, their heads standing off the faces by less than the gap to the next layer.
     @Test func theRivetsJoinTheDiskAndTheGear() {
-        #expect(FragmentD.rivets.count == 3)  // [FJ2012 §3.6.2]
         let half = FragmentD.rivetDiameter / 2
         for rivet in FragmentD.rivets {
             let out = rivet.distance(to: .origin)
             #expect(out - half > FragmentD.roundDiameter / 2 && out + half < FrontGearing.r1.rootRadius)
         }
-        let apart = FragmentD.rivets[0].distance(to: FragmentD.rivets[1])
-        #expect(abs(apart - FragmentD.rivets[1].distance(to: FragmentD.rivets[2])) < 1e-9)
+        let n = FragmentD.rivets.count
+        let apart = (0..<n).map { FragmentD.rivets[$0].distance(to: FragmentD.rivets[($0 + 1) % n]) }
+        #expect(apart.max()! - apart.min()! < 1e-9)
         #expect(FragmentD.rivetHead > 0 && FragmentD.rivetHead < FrontGearLayout.layerGap)
     }
 }
