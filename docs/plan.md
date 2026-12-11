@@ -22,8 +22,8 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
   the batches likewise (owner, 2026-12-10). Letters (`27k`) belong to steps already built.
 - **Tweaks and bugs:** one that belongs to a planned step is marked "Planned: step N" in
   `docs/tweaks.md` or `docs/bugs.md` and named in the step; the rest are done in light sessions
-  (`/light-step`): one is planned before v1.0's checks (step 50); a batch's proposal can add one
-  before its own.
+  (`/light-step`): one is planned before v0.6's checks (step 46) and one before v1.0's (step
+  50); a batch's proposal can add one before its own.
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
   release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
   public release: the whole machine, frame, case and inscriptions included (owner, 2026-12-08).
@@ -96,21 +96,19 @@ The back half:
   CT"). Neither is in a step.
 - **35 — The spiral pointers' cap and bracket** (owner, 2026-12-10): done (table below). What
   it found: the Back Cover stands 3.7 mm further back, so the case is that much deeper, before
-  step 43 checks its clearances; and two things parked, neither in a step: the two spiral
-  pointers can stand in the same place where the slots end (`docs/bugs.md`), and the small
-  pointers' tails barely show past their wider hubs (`docs/tweaks.md`).
+  step 43 checks its clearances; and the two spiral pointers can stand in the same place where
+  the slots end (`docs/bugs.md`), which step 43 takes.
 - **36 — b1 and Fragment D in finer detail** (owner, 2026-12-10): done (table below). What it
   found: r1's arbor is 5.2 mm across on [F2021-SI Fig. S14], not the 1.2 mm chosen in step 7c,
-  and its end needs a hole in the Strap; both follow r1's place, for step 38. Two things parked,
-  in no step: one-train view leaves out the new pins and rivets, and no docs picture was
-  re-made (`docs/tweaks.md`).
+  and its end needs a hole in the Strap; both follow r1's place, for step 38. Two things parked
+  (`docs/tweaks.md`): no docs picture was re-made, which step 38 takes, and one-train view
+  leaves out the new pins and rivets, for the light session before step 46.
 - **37 — Back markings corrected** (owner, 2026-12-10): done (table below). What it found:
   Iversen's drawing has the Saros scale's last strip as wide as the others, and its whole dial
   about 2 mm smaller than the model's, so the strip was kept and the Back Plate Inscription's
   lines 20 and 22 stay squeezed (owner, 2026-12-11:
   [research.md](research.md#dimensions-and-rendering-references), "The Saros dial on Iversen's
-  drawing"). One bug parked, in no step: a glyph's bar touches the line above it
-  (`docs/bugs.md`). The back half's check after it: the full `scripts/test.sh` passed and every
+  drawing"). The back half's check after it: the full `scripts/test.sh` passed and every
   reference picture was looked at.
 
 The front half, from the back forwards:
@@ -140,7 +138,8 @@ The front half, from the back forwards:
     failures with faces in true contact, and a 0.02 mm hair between faces cured both.
 
   The dial readings don't change. `front-gearing.md` rewritten and the front pictures
-  re-approved.
+  re-approved. With it, one tweak (`docs/tweaks.md`; recommended, owner OK'd, 2026-12-11):
+  `front-gearing.png` and `main-drive-wheel.png` re-made, as they predate step 36's small parts.
 - **39 — The superior planets' gears at their full size, if they fit** (owner, 2026-12-10, from
   a review of the gears against the reference set): Mars's train is drawn at module 0.38 and
   Jupiter's slot and output gears at 0.40, finer than any surviving gear (0.42 to 0.58 [F2021-SI
@@ -239,6 +238,9 @@ The whole machine:
   the proposal: what separates gears that share depth (the 2008 diagram's rows,
   `BackLayout.layers`, are at hand; the front's packed layers after step 38 need the same
   answer), and how the arbors stretch between them. `exploded-view.md` and its picture redone.
+  With it too (recommended, owner OK'd, 2026-12-11; `docs/bugs.md`): the two spiral pointers,
+  which stand in the same place where the slots end while both wait for a reset. To settle in
+  the proposal: what the original did there (nothing published says), or a known limit.
 - **44 — Evidence tags corrected** (owner, 2026-12-10, from an outside review; after every
   part exists in its final form, so no tag is set on a part a later step rebuilds): the crank
   axle reconstructed (only a1's socket survives); the r1
@@ -263,6 +265,11 @@ The whole machine:
     that was read by eye from a photograph or figure against Fragment A's CT, now in hand
     (`ASSETS.md`). Axis e stood on the wrong side from step 3a to step 30 because the review
     checked each number's source, not places against the fragment.
+- **A light session before step 46** (recommended, owner OK'd, 2026-12-11), `/light-step`, not
+  a numbered step: what's left in `docs/tweaks.md` marked "Planned: the light session before
+  step 46": one-train view drawing a part's pins and rivets, and the docs pictures the front
+  half's steps left stale (`layout-front.svg`, `crank.png`, `ring-markings.png`, the front
+  dial's pictures, the cutaway picture), so v0.6 ships with current pictures.
 - **46 — Batch-end checks and v0.6.**
 
 ### Batch 7 (v1.0) — Ready for release
@@ -331,7 +338,7 @@ half-built setting, every Apple silicon Mac, then the checks and the first publi
 - **A light session before step 50** (owner, 2026-12-10), `/light-step`, not a numbered step:
   what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
   step 50" (US spellings, small hardening, the idle window's redrawing, the two label-ordering
-  bugs, the cutaway picture and the two pictures still showing the solid discs). The GPU-error flake stays a watched bug, not
+  bugs, lighter docs). The GPU-error flake stays a watched bug, not
   reproduced.
 - **50 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for

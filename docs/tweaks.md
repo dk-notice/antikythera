@@ -15,13 +15,13 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   hypothetical pointers (true Sun, Dragon Hand, lunar-day) are `.darkPaleBronze`. Readable as it
   is (rendered at 205 BC August 25, plain and evidence view). To do: `.darkPaleBronze`, and show
   the owner the changed `back-quarter-year` reference image before re-approving it.
-- **A doc picture shows the solid display discs** (**Planned: the light session before step 50**;
+- **A doc picture shows the solid display discs** (**Planned: the light session before step 46**;
   2026-12-10, step 28): `ring-markings.png` was captured from the window with a camera, before
   step 28 opened the rings and added the Moon's disc and before step 29 turned the zodiac the
   right way out (`parapegma.png` was re-captured then; `exploded-view.png`, the other picture
   this entry named, was re-rendered in step 31). To do: re-capture it with the recipe its page
   gives (or find one), and look that the caption still holds.
-- **The cutaway picture is from before the case** (**Planned: the light session before step 50**; 2026-12-09, step 24's docs check):
+- **The cutaway picture is from before the case** (**Planned: the light session before step 46**; 2026-12-09, step 24's docs check):
   `docs/features/cutaway-view.png` was made in step 19b with the recipe `train all`, `cutaway
   half 90`, `camera 70 15 110 0 0 15`, `capture`. Steps 31, 32, 33 and 35 re-captured it with that recipe
   at the epoch (the window's frame scaled to 960 × 570), for the moved back gears, the hollow
@@ -71,14 +71,14 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   one line a step at most, after checking each fact is on its feature page or in
   `docs/plan.md`; then lower `STATE_LIMIT` in `scripts/check-docs.py` from 28,000 towards the
   template's 16,000, once the file fits.
-- **Two docs pictures are out of date** (**Planned: the light session before step 50**;
+- **Two docs pictures are out of date** (**Planned: the light session before step 46**;
   2026-12-10, step 31, noticed while regenerating the back's pictures):
   `docs/features/layout-front.svg` predates steps 28 and 29 (q1's circle is drawn 2.90 mm in
   radius, not 4.82, and the Parapegma's letters have moved since), and `docs/features/crank.png`,
   a crop of the side view, predates step 31's moved back gears and step 33's shallower back half. Fix: `--layout front.svg --face
   front --date -204-05-12T13:21`, and the crank page's `--render` line, cropped as before.
 - **Pictures from before step 32's wider arbor and tubes** (**Planned: the light session before
-  step 50**; 2026-12-11, step 32): step 32 re-made the pictures where its change shows
+  step 46**; 2026-12-11, step 32): step 32 re-made the pictures where its change shows
   (`main-drive-wheel`, `front-gearing`, `back-gearing-3d`, `frame`, `exploded-view`,
   `cutaway-view`, the Moon train's layout drawing). Left as they were, the difference being a
   few pixels at the center (the central arbor's end 4.2 mm across where arbor b's was 2 mm, the
@@ -112,16 +112,16 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   page gives no recipe (the `--render` line under it is `evidence-back.png`'s). Step 35 re-made
   the other pictures that show the back pointers. To do: re-capture it, and write its recipe
   under it.
-- **One-train view leaves out a part's small fixings** (2026-12-11, step 36's review): it draws a
+- **One-train view leaves out a part's small fixings** (**Planned: the light session before step 46**; 2026-12-11, step 36's review): it draws a
   train's parts and what holds them (`Trains.drawn`), so nothing held by nobody else is drawn:
   the pillars' retaining pins, the cross pin of r1's arbor, the rivets joining Venus's disk to
   r1, the D-plate's letters, Spoke C's bearing ring, and, since step 16b, b1's central disk and
   spoke rivets. Their holes show empty (`train venus`: the Strap's hole with the arbor's tip and
   no pin). To do: also draw a part that is held by a drawn part and turns with it, and check
   `OneTrainTests` and the `one-train.png` picture.
-- **The docs' pictures predate step 36's small parts** (2026-12-11, step 36): the pillars' pins,
+- **The docs' pictures predate step 36's small parts** (**Planned: step 38**; 2026-12-11, step 36): the pillars' pins,
   the Strap's hole over r1's arbor and the block's taper are a few pixels at the pictures'
   scale (`ReferenceImageTests` passed unchanged), so none was re-made. To do: re-make
-  `front-gearing.png` and `main-drive-wheel.png` with the recipes on their pages when another
-  step next changes them. Step 37's fiducial marks and blank Saros cells are likewise too small
+  `front-gearing.png` and `main-drive-wheel.png` with the recipes on their pages in step 38, which
+  changes them. Step 37's fiducial marks and blank Saros cells are likewise too small
   to change `back-quarter-year.png`, which was not re-made either.
