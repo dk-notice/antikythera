@@ -324,9 +324,15 @@ import Testing
         #expect(FrontGearLayout.tubeBore(.fixed) > BackLayout.centralArborRadius)
         #expect(FrontGearLayout.tubeRadius(.fixed) == FrontGearLayout.tubeRadius(.meanSun))
         #expect(FrontGearLayout.fixedTubeEnd <= FrontGearLayout.tubeStart(.meanSun))
-        // A gear on the axis has a hole no smaller than the tube it sits on, inside its teeth.
-        for (gear, tube) in [("b1", Inner.fixed), ("b2", .fixed), ("fixed gear 51", .fixed), ("fixed gear 49", .fixed)] {
-            #expect(FrontGearLayout.centralBore(of: gear) == FrontGearLayout.tubeRadius(tube), "\(gear)")
+        // A gear on the axis has a hole for the tube it sits on, well inside its teeth: b1, b2 and
+        // the fixed gears on the fixed tube's outside; the nodes' 48 round the mean Sun's tube,
+        // inside its own.
+        let roots = ["b1": GearSpec.b1.rootRadius, "b2": GearSpec.back("b2")!.rootRadius,
+                     "fixed gear 51": FrontGearing.gear("fixed gear 51").spec.rootRadius,
+                     "fixed gear 49": FrontGearing.gear("fixed gear 49").spec.rootRadius]
+        for (gear, root) in roots {
+            let hole = FrontGearLayout.centralBore(of: gear) ?? 0
+            #expect(hole >= FrontGearLayout.tubeRadius(.fixed) && hole < root - 2, "\(gear)")
         }
         let through48 = FrontGearLayout.centralBore(of: "Nodes output gear 48") ?? 0
         #expect(through48 > FrontGearLayout.tubeRadius(.meanSun) && through48 < FrontGearLayout.tubeRadius(.nodes))

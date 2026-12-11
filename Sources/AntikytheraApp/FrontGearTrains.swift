@@ -73,9 +73,12 @@ struct FrontGearTrains {
                 mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: spokes, bore: bore))
                 outline = GearShape.outline(for: spec, spokes: spokes, bore: bore)
             }
-            // A label keeps clear of what passes through its gear: its tube, or its arbor.
+            // A label keeps clear of what passes through its gear: its tube, its arbor, or for
+            // Mercury's 72 and 89 the pipe they turn on.
+            let arbor = FrontGearLayout.arbor(of: spec.label)
             let through = FrontGearLayout.centralBore(of: spec.label)
-                ?? FrontGearLayout.arbor(of: spec.label).map(FrontGearLayout.radius(ofArbor:)) ?? FrontGearLayout.arborRadius
+                ?? (arbor == "Mercury" ? FrontGearLayout.pipeRadius : arbor.map(FrontGearLayout.radius(ofArbor:)))
+                ?? FrontGearLayout.arborRadius
             var face = GearLabels.Face(mesh: mesh, spec: spec, outline: outline, clearOf: through)
             // The fixed 56's front lies against the Sub-Plate it is riveted to
             // (`CircularPlateLayout.subPlateSpan` begins at its layer's top): only its back shows.

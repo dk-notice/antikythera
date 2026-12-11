@@ -169,7 +169,7 @@ public struct SpokeLayout: Sendable, Equatable {
         // A gear on the central axis keeps 1.5 mm of hub round the hole for its tube (step 32).
         let bore = FrontGearLayout.centralBore(of: gear.label) ?? 0
         return SpokeLayout(rimInnerRadius: r - max(1.5, 0.1 * r), spokeWidth: max(1.5, 0.12 * r),
-                           hubRadius: max(2.5, 0.15 * r, bore + 1.5), count: 4)  // chosen (step 4a)
+                           hubRadius: max(2.5, 0.15 * r, bore + 1.5), count: 4)  // chosen (step 4a; the hub's 1.5 mm round a hole, step 32)
     }
 
     /// b1: the rim and spokes as measured (`GearSpec.b1`, [FJ2012 §2.6]); the hub chosen, not

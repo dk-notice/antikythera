@@ -84,7 +84,7 @@ final class MechanismScene {
             let bore = FrontGearLayout.centralBore(of: label)
             let mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: spokes, bore: bore))
             var face = GearLabels.Face(mesh: mesh, spec: spec, outline: GearShape.outline(for: spec, spokes: spokes, bore: bore),
-                                       clearOf: BackLayout.shaftRadius(of: BackLayout.axisName(of: label)))
+                                       clearOf: bore ?? BackLayout.shaftRadius(of: BackLayout.axisName(of: label)))
             // b1's back slides on the spacers under its rim (`Frame.spacers`, step 22): a face
             // pressed against something gets no label.
             if label == "b1" { face.faces = [false] }
@@ -104,7 +104,9 @@ final class MechanismScene {
                 ? GearShape.mesh(for: spec, slot: LunarTable.slot, width: LunarTable.slotWidth)
                 : GearShape.mesh(for: spec, spokes: SpokeLayout.back(for: spec))
             let mesh = try renderer.upload(shape)
-            gearFaces.append(GearLabels.Face(mesh: mesh, spec: spec, outline: outline, clearOf: BackLayout.shaftRadius))
+            // b3 is on the central arbor, wider than the other shafts.
+            gearFaces.append(GearLabels.Face(mesh: mesh, spec: spec, outline: outline,
+                                             clearOf: BackLayout.shaftRadius(of: BackLayout.axisName(of: label))))
             return (label, mesh, Float(depth(label)))
         }
         // The pin runs from k1's middle back through k2's slot to k2's back face, so its bracket
