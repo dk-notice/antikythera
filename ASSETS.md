@@ -99,7 +99,9 @@ CC0 1.0 on the dataset's page; its read-me asks for CC BY and the credit "X-ray 
 X-Tek Systems (now owned by Nikon Metrology), 2005", with "Equipment loaned by X-Tek Systems Ltd
 (now owned by Nikon Metrology) was used to collect the data". Measured from, never copied in.
 Used in step 30 to check where the back axes stand
-([research.md](docs/research.md#dimensions-and-rendering-references)).
+([research.md](docs/research.md#dimensions-and-rendering-references)). Beside it, also outside git: `reference/PAK2018-CT/step30/` (the slice
+pixels each axis was read at, and two marked pictures) and the small viewers used, in
+`reference/tools/` (`ctview.swift` projects a range of slices with a pixel grid and marks).
 
 Not in hand: Supplementary Videos S1 to S3 of F2021 (CC BY-NC, Tony Freeth). The paper's page
 streams them; PubMed Central (PMC7955085) lists them as files.

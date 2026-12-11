@@ -202,7 +202,12 @@ Each feature page's "Known limits" holds them; the ones a stranger meets first:
 Changes to how we work that aren't specific to this project, to copy back into
 `dk-notice/claude-project-template`. Delete a line once it's been copied.
 
-None at the moment.
+- `/next-step`, step 5, before "Wrap up this session?": ask "Is there a better way?" again, of
+  the plan. If the step's findings change the order or size of later steps, say so in the
+  report and propose the change first. (Step 30 filed its finding into the old steps and offered
+  to wrap up while the order no longer held; owner, 2026-12-10.)
+- `scripts/check-tests.py` isn't marked executable, here and probably in the template
+  (`docs/tweaks.md`).
 
 ## Where things are
 
