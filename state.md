@@ -69,6 +69,11 @@ Only what a step in any area must respect, one line each, with who decided and w
   [window-and-commands.md](docs/features/window-and-commands.md#pure-2021-and-the-alternatives)
   (`ReconstructionOptionsTests`). So the Dragon Hand is fitted by default, labelled hypothetical,
   and exact planet calibration is an idealization among the alternatives.
+- Reference set (owner, 2026-12-10): a part's shape, size or place comes from F2021 and its
+  supplement in words and numbers, else the paper 2021 cites for it, else a measurement on a
+  2021 figure, else chosen; renders are never copied for shapes the text doesn't describe; all
+  other papers serve only the alternatives and the tests
+  ([research.md](docs/research.md#the-reference-set-which-source-settles-a-part)).
 - Mechanics settled before building (owner, 2026-12-06), each a setting where it says so, all in
   one options value (`CLAUDE.md`, "Architecture"):
   - Moon phase: the 2021 two-gear differential by default; Carman & Di Cocco's pin-and-slot

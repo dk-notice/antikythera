@@ -90,13 +90,21 @@ fidelity batch (owner, 2026-12-10).
     of which survives [FJ2012 §2.4.3, Fig. 9]; the four "e4 posts" and the cantilevered "k2
     bracket" go. The bridge's sizes stay chosen (unpublished); e5 keeps its clearance from e3.
     `back-gearing-3d.md` and `connections.md` rewritten.
-- **33 — The Moon's phase sphere where Fig. 7 has it** (owner, 2026-12-10, noticed in step 28):
-  the sphere stands 20 mm out along the Moon pointer (`FrontDialLayout.moonSphereRadiusOut`,
-  chosen at step 6b); in [F2021 Fig. 7] it is about 29 mm out, near the Moon disc's edge (a rough
-  first measure, 118 pixels against the calendar's 330 for 81 mm). To settle in its proposal: the
-  distance measured properly on Fig. 7, and whether the sphere then sits on the disc, in a hole
-  through it, or just past its edge. The phase axle lengthens with it; the front pictures are
-  re-approved. Before step 34, so Carman & Di Cocco's gears are drawn to the sphere's final place.
+- **33 — The Moon phase cylinder as Fragment C has it** (owner, 2026-12-10, noticed in step 28;
+  rewritten the same day from the text, under the reference set in `docs/research.md`): today the
+  sphere rides on the Moon pointer, 20 mm out (`FrontDialLayout.moonSphereRadiusOut`, chosen at
+  step 6b), and the Moon disc is a flat 69 mm one measured on Fig. 7 that turns with the pointer.
+  The 2021 text has it the other way round: the cylinder carries the sphere and the pointer is
+  attached to the cylinder [F2021-SI pp.8–9], and the cylinder survives in Fragment C [W2006
+  p.326]: a disc about 60 mm across, a rim about 6.3 mm high, a 2.7 mm squared center hole, and a
+  7.6 mm hole at the outer edge, touching the rim, where the sphere sat (its center then about
+  25–26 mm out, a first estimate). So: the Moon disc becomes that cylinder at Wright's sizes, the
+  sphere in its edge hole, the pointer fixed to the cylinder, the phase axle and q1's place
+  following; the Moon disc's evidence class raised from what survives; the Earth's dome kept on
+  it. To settle in its proposal: how the 60 mm cylinder sits inside Mercury's ring (today's inner
+  edge, 34.5 mm, is measured on Fig. 7), and the rim's wall thickness (unpublished). The front
+  pictures are re-approved. Before step 34, so Carman & Di Cocco's gears are drawn to the sphere's
+  final place.
 - **34 — Carman & Di Cocco's moon-phase gears drawn** (owner, 2026-12-10: their setting exists,
   so v1.0 shouldn't ship it with no gears drawn). With them in the Moon's train, check that `--train moon --moon-phase carman-di-cocco` is titled "(hypothetical)" again: today the
   train ends at the sphere with "nothing drawn turns it" and no hypothetical gear (step 21's
