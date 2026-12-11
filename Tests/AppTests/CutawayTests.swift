@@ -64,10 +64,10 @@ import simd
     /// fully closed, it is the uncut picture exactly.
     @Test func cutFacesShowOnlyWhereSomethingIsCut() throws {
         func parse(_ text: String) -> LaunchOptions { try! LaunchOptions.parse(text.split(separator: " ").map(String.init)).get() }
-        let renderer = try FrameRenderer()
+        let (renderer, scene) = try SharedScene.get()
         func image(_ arguments: String) throws -> OffscreenImage {
             try AntikytheraMain.frame(parse("--render a.png --date -100-03-01 --view side " + arguments), width: 320, height: 200,
-                                      renderer: renderer)
+                                      renderer: renderer, scene: scene)
         }
         // Within a few levels of either fill, as a cut face's pixels away from its hatching lines
         // and edges are.
@@ -94,8 +94,8 @@ import simd
     /// and angle at once; `cutaway off` closes it frame for frame, keeping kind and angle, and
     /// `defaults` closes it; bad words, angles and amounts are refused.
     @Test func cutawayCommandEasesTheWindowOpen() throws {
-        let renderer = try FrameRenderer()
-        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer), moment: Self.later, view: .side)
+        let (renderer, scene) = try SharedScene.get()
+        let viewer = Viewer(renderer: renderer, scene: scene, moment: Self.later, view: .side)
         var now = ContinuousClock.now
         viewer.clock = { now }
         func frame() throws -> [UInt8] { try renderer.renderOffscreen(viewer.currentScene(), width: 160, height: 100).bgraBytes }
@@ -129,7 +129,7 @@ import simd
     /// the command line is uncut, and one from the window cut as the window is. A ramp for a
     /// picture, an angle or amount out of range, a cut word without `--cutaway`, and the flags
     /// with anything but `--render` and `--video` are refused.
-    @Test func renderAndVideoTakeTheCut() throws {
+    @Test func renderAndVideoTakeTheCut() async throws {
         func parse(_ text: String) -> Result<LaunchOptions, CommandError> { LaunchOptions.parse(text.split(separator: " ").map(String.init)) }
         let render = try parse("--render a.png --cutaway quarter --cut-angle 30 --cut-open 0.5").get()
         #expect(render.cutaway == Cutaway(kind: .quarter, angle: 30, open: 0.5))
@@ -148,11 +148,12 @@ import simd
         }
         #expect(commanded.cutaway == Cutaway(kind: .quarter, angle: 30, open: 0) && commanded.cutOpen == Ramp(from: 1, to: 0))
 
-        let renderer = try FrameRenderer()
-        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer), moment: Self.later, view: .side)
+        let (renderer, scene) = try SharedScene.get()
+        let viewer = Viewer(renderer: renderer, scene: scene, moment: Self.later, view: .side)
         _ = try viewer.perform(ControlCommand.parse("cutaway quarter 120").get())
         _ = try viewer.perform(ControlCommand.parse("video \(NSTemporaryDirectory())cut.mp4 from -204-05-12 to -204-05-13 seconds 1 fps 10 size 64x64").get())
         _ = try viewer.perform(.videoCancel)
+        await viewer.video?.task?.value  // the cancelled movie stops here, not in a later test
         #expect(viewer.video?.movie.cutaway(ofFrame: 0) == Cutaway(kind: .quarter, angle: 120, open: 1))
 
         for refused in ["--render a.png --cutaway half --cut-open 0:1", "--render a.png --cutaway third", "--render a.png --cutaway half --cut-angle 361",

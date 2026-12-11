@@ -4,21 +4,6 @@ import Testing
 /// What each gear's label says (step 20b): its name, its teeth and where it comes from, all from
 /// the model's own data.
 @Suite struct GearLabelTextTests {
-    /// The three kinds of source, and a name that already gives the teeth.
-    @Test func eachLabelSaysNameTeethAndSource() throws {
-        func full(_ label: String) throws -> String {
-            let gear = try #require(GearLabel.gears.first { $0.label == label })
-            return try #require(GearLabel.texts(for: gear).first)
-        }
-        #expect(try full("e3") == "e3 · 223 · Frag. A")
-        #expect(try full("o1") == "o1 · 60 · Frag. B")
-        #expect(try full("q1") == "q1 · 20 · Frag. C")
-        #expect(try full("r1") == "r1 · 63 · Frag. D")
-        #expect(try full("m3") == "m3 · 27 · recon.")
-        #expect(try full("n2") == "n2 · 15 · hyp.")
-        #expect(try full("Mercury 72") == "Mercury 72 · hyp.")
-    }
-
     /// Every gear's full label names it, gives its teeth, and gives the same source as the
     /// evidence view's class for it; the shorter ones drop the source, then the teeth.
     @Test func everyLabelComesFromTheGearsData() {

@@ -147,7 +147,6 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
     surviving numerals' letters.
   - `eachLetterStandsInItsPlace`: each surviving letter drawn once, in order, at its place times
     its line's pitch from the line's start, read from the front; 43 lines placed.
-  - `everyLetterIsDrawn`: every letter has an outline in the font, L included.
   - `lettersReadFromTheFront`: Γ's bar reaches right of its stem, towards larger x.
   - `everyLetterIsOnTheCover`: every point of every letter and bar on the cover's plate, at least
     2 mm from its left and right edges.

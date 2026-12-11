@@ -10,7 +10,7 @@ import Renderer
     /// The parts drawn with everything shown: all plates, the Dragon Hand and the lunar ring with
     /// its pointer, the inscriptions' restored letters, at the epoch and a later date.
     static func parts() throws -> [ScenePart] {
-        let scene = try MechanismScene(renderer: try FrameRenderer())
+        let scene = try SharedScene.get().scene
         let everything = ReconstructionOptions(calendarRing: .lunar354, dragonHand: true)
         let later = CalendarDate(year: -100, month: 3, day: 1)!.moment
         return [Epoch.moment, later].flatMap { moment in
@@ -91,7 +91,7 @@ import Renderer
     /// inscription, reconstructed; the plain look and the hiding switch alone don't add them
     /// (step 27e).
     @Test func restoredLettersOnlyWithTheTint() throws {
-        let scene = try MechanismScene(renderer: try FrameRenderer())
+        let scene = try SharedScene.get().scene
         let restored = ["Back Plate Inscription, restored", "Parapegma Inscription, restored",
                         "Back Cover Inscription, restored", "Front Cover Inscription, restored"]
         for evidence in [EvidenceView.off, EvidenceView(hidesHypothetical: true), EvidenceView(tint: true),
@@ -127,10 +127,10 @@ import Renderer
     /// `--render` draws with the evidence view asked for: tinted and evidence-only frames differ
     /// from the plain one.
     @Test func renderDrawsWithTheEvidenceViewAskedFor() throws {
-        let renderer = try FrameRenderer()
+        let (renderer, scene) = try SharedScene.get()
         func frame(_ arguments: String) throws -> [UInt8] {
             let options = try LaunchOptions.parse(("--render a.png --date -204-05-12 " + arguments).split(separator: " ").map(String.init)).get()
-            return try AntikytheraMain.frame(options, width: 160, height: 120, renderer: renderer).bgraBytes
+            return try AntikytheraMain.frame(options, width: 160, height: 120, renderer: renderer, scene: scene).bgraBytes
         }
         let plain = try frame("")
         #expect(try frame("--evidence on") != plain)

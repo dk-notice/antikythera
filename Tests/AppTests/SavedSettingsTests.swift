@@ -18,8 +18,8 @@ import Renderer
     }
 
     static func viewer(saving store: Store) throws -> Viewer {
-        let renderer = try FrameRenderer()
-        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+        let (renderer, scene) = try SharedScene.get()
+        let viewer = Viewer(renderer: renderer, scene: scene,
                             moment: Epoch.moment, view: .front)
         viewer.savedSettings = store.saved
         return viewer

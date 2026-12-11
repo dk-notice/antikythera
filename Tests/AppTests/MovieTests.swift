@@ -21,15 +21,14 @@ import Renderer
 
     static func write(_ movie: Movie) async throws {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let renderer = try FrameRenderer()
-        try await movie.write(scene: try MechanismScene(renderer: renderer), renderer: renderer,
+        let (renderer, scene) = try SharedScene.get()
+        try await movie.write(scene: scene, renderer: renderer,
                               plates: Plate.shownByDefault, options: .standard)
     }
 
     /// The frame `--render` draws for a movie's frame: its moment, its camera.
     static func rendered(_ movie: Movie, frame index: Int) throws -> OffscreenImage {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         return try renderer.renderOffscreen(scene.scene(at: movie.moment(ofFrame: index), camera: movie.camera(ofFrame: index).camera),
                                             width: movie.width, height: movie.height)
     }
@@ -163,8 +162,7 @@ import Renderer
     @Test func cancelledMovieLeavesNothing() async throws {
         let movie = Self.movie("cancelled", format: .png, frames: 300)
         try FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         let task = Task {
             try await movie.write(scene: scene, renderer: renderer, plates: Plate.shownByDefault, options: .standard) { done in
                 if done == 3 { withUnsafeCurrentTask { $0?.cancel() } }
@@ -192,8 +190,8 @@ import Renderer
     /// follows it, and a second movie is refused while the first is written.
     @Test func windowWritesAMovieFromItsCamera() async throws {
         try FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
-        let renderer = try FrameRenderer()
-        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer), moment: Self.epoch, view: .front)
+        let (renderer, scene) = try SharedScene.get()
+        let viewer = Viewer(renderer: renderer, scene: scene, moment: Self.epoch, view: .front)
         _ = try viewer.perform(.camera(OrbitCamera(yaw: 0.5, pitch: 0.2, distance: 300)))
         let movie = Self.movie("window", format: .png, frames: 3)
         _ = try viewer.perform(.video(movie, view: nil))
@@ -213,8 +211,7 @@ import Renderer
         try FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
         let old = Data("an earlier movie".utf8)
         try old.write(to: URL(fileURLWithPath: movie.path))
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         let task = Task {
             try await movie.write(scene: scene, renderer: renderer, plates: Plate.shownByDefault, options: .standard) { done in
                 if done == 3 { withUnsafeCurrentTask { $0?.cancel() } }

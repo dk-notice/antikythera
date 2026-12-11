@@ -38,8 +38,7 @@ import simd
 
     /// Every part drawn at 0 is exactly where it is assembled.
     @Test func assembledLeavesEveryPartWhereItIs() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let scene = try SharedScene.get().scene
         let parts = scene.parts(at: Self.later, plates: Set(Plate.allCases), options: .standard, train: nil)
         let shown = scene.shownParts(at: Self.later, plates: Set(Plate.allCases), train: nil, exploded: .assembled)
         #expect(parts.map(\.item.transform) == shown.map(\.item.transform))
@@ -50,8 +49,7 @@ import simd
     /// front to back; b1 stays where it is; a joining part still overlaps in depth every part it
     /// overlapped assembled, so a gear stays on its shaft.
     @Test func fullyApartEveryLayerIsClearAndEveryShaftStillReaches() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         for options in Self.optionSets {
             for moment in [Epoch.moment, Self.later] {
                 for train in [nil] + Trains.Output.allCases.filter({ $0.isFitted(options) }) {
@@ -92,8 +90,7 @@ import simd
 
     /// Halfway, every part's depth lies between its assembled and fully apart depths, halfway.
     @Test func halfwayIsHalfway() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         let parts = scene.parts(at: Self.later, plates: Set(Plate.allCases), options: .standard, train: nil)
         let half = ExplodedView(amount: 0.5).parts(parts, bounds: renderer.bounds)
         let full = ExplodedView(amount: 1).parts(parts, bounds: renderer.bounds)
@@ -106,8 +103,7 @@ import simd
     /// One train explodes on its own layers, not the whole machine's: fully apart, it is shorter
     /// front to back than the same parts placed as the whole machine explodes them.
     @Test func aTrainExplodesOnItsOwnLayers() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         let apart = ExplodedView(amount: 1)
         let whole = scene.shownParts(at: Self.later, plates: Set(Plate.allCases), train: nil, exploded: apart)
         let saros = scene.shownParts(at: Self.later, plates: Set(Plate.allCases), train: .saros, exploded: apart)
@@ -123,8 +119,7 @@ import simd
     /// part it moves with, and that part is a layer part drawn with it; with the Moon's train
     /// shown, the crank keeps its depth beside b1 and the phase sphere its height above the pointer.
     @Test func everyCrosswisePartHasAnAnchor() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         for options in Self.optionSets {
             let parts = scene.parts(at: Self.later, plates: Set(Plate.allCases), options: options, train: nil)
             let shapes = Dictionary(parts.map { ($0.name, ExplodedView.shape(of: $0.item, named: $0.name, bounds: renderer.bounds(of: $0.item.mesh))) },
@@ -150,8 +145,7 @@ import simd
     /// rails: the crank's hole stays on the axle, and the plates and gearing come out of it front
     /// and back. The catches and rivets go with their plates, and the plates do come out.
     @Test func caseStaysAndItsFixingsGoWithTheirPlates() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         let assembled = scene.shownParts(at: Self.later, plates: Set(Plate.allCases), exploded: .assembled)
         let apart = ExplodedView(amount: 1).parts(assembled, bounds: renderer.bounds)
         func z(_ name: String, _ parts: [ScenePart]) -> Float { parts.first { $0.name == name }!.item.transform.columns.3.z }
@@ -175,8 +169,8 @@ import simd
     /// still shows the parts assembled, halfway through it shows them on the way, after a second
     /// fully apart; `explode 0` brings them back frame for frame, and `defaults` assembles them.
     @Test func explodeCommandEasesTheWindowApart() throws {
-        let renderer = try FrameRenderer()
-        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer), moment: Self.later, view: .side)
+        let (renderer, scene) = try SharedScene.get()
+        let viewer = Viewer(renderer: renderer, scene: scene, moment: Self.later, view: .side)
         var now = ContinuousClock.now
         viewer.clock = { now }
         func frame() throws -> [UInt8] { try renderer.renderOffscreen(viewer.currentScene(), width: 160, height: 100).bgraBytes }
@@ -208,10 +202,10 @@ import simd
     /// a ramp for a picture, an amount past 1 and `--explode` with anything else are refused.
     @Test func renderAndVideoTakeTheAmount() throws {
         func parse(_ text: String) -> Result<LaunchOptions, CommandError> { LaunchOptions.parse(text.split(separator: " ").map(String.init)) }
-        let renderer = try FrameRenderer()
+        let (renderer, scene) = try SharedScene.get()
         func frame(_ arguments: String) throws -> [UInt8] {
             try AntikytheraMain.frame(parse("--render a.png --date -100-03-01 --view side " + arguments).get(), width: 160, height: 100,
-                                      renderer: renderer).bgraBytes
+                                      renderer: renderer, scene: scene).bgraBytes
         }
         #expect(try frame("--explode 1") != frame(""))
         #expect(try frame("--explode 0") == frame(""))
@@ -245,8 +239,7 @@ import simd
     /// The phase sphere moves with the Moon pointer at an exact new moon too, when its own axis
     /// lies along b1's, as at any other moment.
     @Test func phaseSphereStaysCrosswiseAtNewMoon() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let (renderer, scene) = try SharedScene.get()
         for part in scene.parts(at: Self.later, plates: Set(Plate.allCases), options: .standard, train: .moon)
         where part.name == "Moon phase sphere" {
             var item = part.item

@@ -108,12 +108,14 @@ enum AntikytheraMain {
         }
     }
 
-    /// The frame `--render` writes; also how the reference-image tests draw.
+    /// The frame `--render` writes; also how the reference-image tests draw. Tests pass a scene
+    /// already built over `renderer`, since building one takes about 2 s.
     @MainActor
     static func frame(_ options: LaunchOptions, width: Int, height: Int,
-                      renderer: FrameRenderer? = nil) throws -> OffscreenImage {
+                      renderer: FrameRenderer? = nil, scene: MechanismScene? = nil) throws -> OffscreenImage {
+        precondition(scene == nil || renderer != nil, "a scene is drawn by the renderer it was built over")
         let renderer = try renderer ?? FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let scene = try scene ?? MechanismScene(renderer: renderer)
         let moment = options.moment
         return try renderer.renderOffscreen(scene.scene(at: moment, camera: OrbitCamera(options.view).camera,
                                                         plates: options.plates, options: options.reconstruction(at: moment),

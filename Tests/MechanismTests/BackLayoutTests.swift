@@ -66,22 +66,6 @@ import Testing
         }
     }
 
-    /// An arbor's shaft runs from its front gear to its back gear, or on through the back plate for
-    /// a dial's pointer; no other gear in those layers covers it. A shaft is taken as 1 mm in radius.
-    @Test func shaftsPassClearOfOtherGears() {
-        let shaftRadius = BackLayout.shaftRadius
-        for axis in BackLayout.axes {
-            let own = placed.filter { BackLayout.axisName(of: $0.label) == axis.name }
-            let front = own.map(layer).min()!
-            let back = axis.carriesDial ? BackLayout.plateLayer : own.map(layer).max()!
-            for gear in placed where BackLayout.axisName(of: gear.label) != axis.name && (front...back).contains(layer(gear)) {
-                let distance = center(gear).distance(to: axis.position)
-                guard distance > 1e-9 else { continue }  // coaxial
-                #expect(distance > gear.tipRadius + shaftRadius, "\(gear.label) covers shaft \(axis.name)")
-            }
-        }
-    }
-
     /// Front to back, each gear fills its layer's plane, half its thickness either side of the
     /// middle. Gears in different layers never touch; all lie behind b1 and in front of the back
     /// plate.

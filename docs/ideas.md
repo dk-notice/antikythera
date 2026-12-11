@@ -121,6 +121,10 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   become an "about" card, as in [AUTH2019]; its wording is copyrighted, a model, not a source.
 - **Gear-train schematic** (**Planned: step 46**)**:** every train from b1 to each output as a flat diagram, as in Lin &
   Yan's models [BRU2020 Fig. 14]; an explanatory view beside the 3D model.
+- **Build the English and cover lettering only when first shown** (an outside review, 2026-12-10):
+  `MechanismScene.init` builds and uploads every inscription in both languages, about 2 s in all
+  (`--render` takes ~2.4 s); building the English and the covers' letters the first time they are
+  shown would make launch and `--render` faster, at the cost of a pause when first switched on.
 
 ## Video
 

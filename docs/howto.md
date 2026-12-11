@@ -19,7 +19,8 @@ scripts/make-release.sh v0.2                   # a signed, notarized zip of a ta
 ```
 
 All the options: [Window, render and commands](features/window-and-commands.md). `swift build` builds into
-`.build/` (ignored by git); `scripts/test.sh` builds into `build/spm`. For the owner to try a
+`.build/` (ignored by git); `scripts/test.sh` into `build/spm-test` and `scripts/make-app.sh` into
+`build/spm`, apart because their compiler flags differ. For the owner to try a
 change: after the merge, on `main`, build with `swift build -c release` and give the command that
 runs the built program (`.build/release/Antikythera …` with its full path), not `swift run`, which
 makes them wait for a build.
@@ -30,6 +31,7 @@ Always `scripts/test.sh` (`CLAUDE.md`, "Testing"):
 
 ```
 scripts/test.sh                                                  # all tests
+scripts/test.sh MechanismTests                                   # one target (folder under Tests/)
 scripts/test.sh ArchitectureTests                                # one suite
 scripts/test.sh ArchitectureTests/mechanismNeverReadsTheClock    # one test
 scripts/test.sh --debug ArchitectureTests                        # built without optimization
@@ -38,9 +40,10 @@ scripts/test.sh --debug ArchitectureTests                        # built without
 Tests are built optimized, with asserts kept on. When a test crashes, the script says so and
 suggests `--debug`, whose crash report points at the exact line. The argument is passed to
 `swift test --filter`, a regular expression matched against `<Module>.<Suite>/<test>()`. On
-screen: each failed expectation and the summary line. Full output in `build/test.log`; SwiftPM's
-build folder is `build/spm`. Exit code 0 only if the build succeeded, at least one test ran and
-all passed.
+screen: each failed expectation and the summary line, and after a full run the tests' time per
+target, with a warning above the 60 s budget. Full output in `build/test.log`; SwiftPM's build
+folder is `build/spm-test`. Exit code 0 only if the build succeeded, at least one test ran and
+all passed. A second run in the same checkout is refused while one is going (`build/test.lock`).
 
 Traps it guards against (details in the script's header): running from the wrong folder, a filter
 that matches nothing being reported as success, mixed XCTest and Swift Testing summaries, and

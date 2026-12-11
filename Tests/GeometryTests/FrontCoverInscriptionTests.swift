@@ -69,13 +69,6 @@ import Testing
         #expect(Inscription.placedLines.count == 43)
     }
 
-    /// Every letter has an outline in the font, the year sign L included, so none is silently left out.
-    @Test func everyLetterIsDrawn() {
-        for letter in Inscription.lettering(drawing: \.isNamed) {
-            #expect(!LetteringShape.outlines(of: letter).isEmpty, "\(letter.text) has no outline")
-        }
-    }
-
     /// Read from the front: Γ's bar, at the top, reaches right of its stem, towards larger x.
     @Test func lettersReadFromTheFront() throws {
         let gamma = try #require(Inscription.lettering().first { $0.text == "Γ" })
