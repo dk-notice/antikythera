@@ -150,6 +150,9 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case fragmentDPin
         /// The pierced block on Spoke D [F2021-SI Fig. S12d].
         case spokeDBlock
+        /// The pin through the block: lost, but the block "is pierced to accommodate a fixing
+        /// pin" [F2021-SI §6.2.6].
+        case blockPin
         /// b1's central disk and the rivet joining each spoke to it, Spoke C's raised flat and
         /// the ring its hole sits in, in Fragment A [F2021-SI Fig. S12, §6.2.2; FJ2012 §2.6].
         case spokeFixing
@@ -195,7 +198,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
              .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .metonicPointerFixing, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
              .fragmentD, .spokeDBlock, .spokeFixing, .crankAxle, .lunarTableFixing:
             .survives
-        case .parapegmaRail, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .pillarPin, .fragmentDPin, .strap, .circularPlate, .dateTube,
+        case .parapegmaRail, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .pillarPin, .fragmentDPin, .blockPin, .strap, .circularPlate, .dateTube,
              .datePointer, .moonPointer:
             .reconstructed
         case .callippicScale, .callippicPointer, .crankKnob, .frontGearing, .planetRing, .trueSun,

@@ -123,6 +123,8 @@ public enum Connections {
     public static func planetPart(_ planet: Planet.Name, _ part: String) -> String { "\(planet.title) \(part)" }
     /// Fragment D's cross pin and rivets (`FragmentD`, step 36).
     public static let r1ArborPin = "r1 arbor pin"
+    /// The pin that fixes the mean Sun's bar to Spoke D's block (step 38).
+    public static let barPin = "mean Sun bar pin"
     public static let venusDiskRivet = "Venus disk rivet"
     public static let dPlateLetters = "D-plate letters"
     /// The retaining pin through a pillar's pierced end (step 36).
@@ -268,6 +270,8 @@ public enum Connections {
         part("Spoke C bearing ring", .spokeFixing, .turnsWith("b1"), "b1")
         part("Venus bracket", .frontGearing, .turnsWith("raised flat area"), "raised flat area")
         part("mean Sun bar", .frontGearing, .turnsWith("pierced block"), "pierced block")
+        // The bar's forked end is pinned through the block's hole [F2021-SI §6.2.6] (step 38).
+        part(barPin, .blockPin, .turnsWith("pierced block"), "pierced block")
         part("central arbor", .moonPointer, .turnsWith("b3"), tube(.fixed))
         part(tube(.meanSun), .frontGearing, .turnsWith("mean Sun bar"), "central arbor")
         part(tube(.nodes), .frontGearing, .turnsWith("Nodes output gear 48"), tube(.meanSun))

@@ -161,6 +161,17 @@ import Testing
         let spokeD = FrontGearLayout.spokeDirection(3)
         parts.append(Part(name: "bar", footprint: .bar(origin, origin.moved(FrontGearLayout.barLength, clockwiseFromTwelve: spokeD),
                                                        FrontGearLayout.barWidth / 2), depth: layerSpan(.meanSunBar)))
+        // The bar's forked end astride the block, and the pin through both (step 38).
+        let fork = FrontGearLayout.barFork
+        parts.append(Part(name: "bar fork",
+                          footprint: .bar(origin.moved(fork.along.lowerBound + fork.halfWidth, clockwiseFromTwelve: spokeD),
+                                          origin.moved(fork.along.upperBound - fork.halfWidth, clockwiseFromTwelve: spokeD), fork.halfWidth),
+                          depth: fork.cheekSpan))
+        let pinRadius = FrontGearLayout.barPinDiameter / 2, pinReach = FrontGearLayout.barPinLength / 2 - pinRadius
+        parts.append(Part(name: "bar pin",
+                          footprint: .bar(FrontGearLayout.meanSunBlock.moved(-pinReach, clockwiseFromTwelve: spokeD + 90),
+                                          FrontGearLayout.meanSunBlock.moved(pinReach, clockwiseFromTwelve: spokeD + 90), pinRadius),
+                          depth: (FrontGearLayout.barPinMiddle - pinRadius)...(FrontGearLayout.barPinMiddle + pinRadius)))
         let block = FrontGearLayout.blockSize
         parts.append(Part(name: "block", footprint: .circle(FrontGearLayout.meanSunBlock, (block.length * block.length + block.depth * block.depth).squareRoot() / 2),
                           depth: FrontGearLayout.b1Front...(FrontGearLayout.b1Front + block.height)))
@@ -211,7 +222,8 @@ import Testing
                     ["follower \(p)", "follower \(p) hub"], ["follower \(p)", "tube \(p)"], ["follower \(p) hub", "tube \(p)"]]
         }
         let others: [Set<String>] = [["fixed gear 51", "tube fixed"], ["fixed gear 49", "tube fixed"], ["Nodes output gear 48", "tube nodes"],
-                                     ["bar", "tube meanSun"], ["bar", "block"],
+                                     ["bar", "tube meanSun"], ["bar", "block"], ["bar", "bar fork"], ["bar fork", "block"],
+                                     ["bar pin", "bar fork"], ["bar pin", "block"],
                                      ["D-plate", "arbor Venus 26"], ["D-plate", "arbor r1"],
                                      ["rivets r1", "r1"], ["rivets r1", "disk venus"], ["rivets r1", "arbor r1"],
                                      ["Mercury pipe", "Mercury 72"], ["Mercury pipe", "Mercury 89"], ["Mercury pipe", "arbor Mercury"],
@@ -280,6 +292,34 @@ import Testing
         }
         let toAxis = Self.taperDistance(PlanePoint(x: 0, y: 0), r1, FrontGearLayout.dPlateRoundRadius, idler, FrontGearLayout.dPlateLobeRadius)
         #expect(toAxis > FrontGearLayout.strapHole, "the plate \(toAxis) mm from the axis")
+    }
+
+    /// The mean Sun's bar is fixed to Spoke D's block by a pin through the block's hole
+    /// [F2021-SI §6.2.6, Fig. S12d]: the bar's end forks astride the block, the pin at the hole's
+    /// height, thinner than the hole, through both cheeks with metal below it, and the fork's
+    /// top piece clear over the block; the bar itself still bridges the fixed gears (step 38;
+    /// until then the flat bar crossed the block's top with no pin).
+    @Test func theBarIsPinnedThroughTheBlocksHole() {
+        let fork = FrontGearLayout.barFork, block = FrontGearLayout.blockSize, hole = FrontGearLayout.blockHole
+        let b1Front = FrontGearLayout.b1Front
+        #expect(FrontGearLayout.barPinMiddle == b1Front + 2.3)  // [F2021-SI Fig. S12d]
+        #expect(FrontGearLayout.barPinDiameter < hole.diameter && FrontGearLayout.barPinDiameter > hole.diameter - 0.3)
+        // The cheeks stand either side of the block, clear of it and of the spoke under them.
+        #expect(fork.innerHalfWidth > block.depth / 2 && fork.innerHalfWidth < block.depth / 2 + 0.2)
+        #expect(fork.halfWidth - fork.innerHalfWidth >= 0.8)
+        #expect(fork.cheekSpan.lowerBound > b1Front)
+        #expect(fork.cheekSpan.lowerBound <= FrontGearLayout.barPinMiddle - hole.diameter / 2 - 0.5, "metal below the pin")
+        // They cover the block's whole length, and the hole in its middle.
+        let blockAlong = (31.8 - block.length / 2)...(31.8 + block.length / 2)
+        #expect(fork.along.lowerBound < blockAlong.lowerBound && fork.along.upperBound > blockAlong.upperBound)
+        // The pin reaches through both cheeks and shows beyond them.
+        #expect(FrontGearLayout.barPinLength > 2 * fork.halfWidth)
+        // The joining piece is over the block's top, and is the bar's own top.
+        #expect(fork.bridgeSpan.lowerBound > b1Front + block.height)
+        #expect(fork.bridgeSpan.upperBound - fork.bridgeSpan.lowerBound >= 0.5)
+        #expect(fork.bridgeSpan.upperBound == Self.layerSpan(.meanSunBar).upperBound && fork.cheekSpan.upperBound == fork.bridgeSpan.upperBound)
+        // The bar bridges the fixed gears: wholly in front of the 49's layer.
+        #expect(Self.layerSpan(.meanSunBar).lowerBound > Self.layerSpan(.nodesInput).upperBound)
     }
 
     /// Venus's bracket stands on Spoke C's raised flat and holds the top of the long arbor of

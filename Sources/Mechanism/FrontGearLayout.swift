@@ -318,6 +318,39 @@ public enum FrontGearLayout {
     public static let barWidth = 4.0  // chosen: not published (step 7c)
     public static let barLength = 31.8 + 3.0  // to the block [F2021-SI Fig. S12d], 3 mm beyond chosen (step 7c)
 
+    /// The bar's end at the block (step 38). The bar "bridges the fixed gears", so it lies more
+    /// than 4 mm above b1's face, while the block's hole, "pierced to accommodate a fixing pin",
+    /// is 2.3 mm above it [F2021-SI §6.2.6, Fig. S12d]. The figures draw the bar's end coming
+    /// down at the block with a pin across it [F2021 Fig. 5a; F2021-SI Fig. S22c]; how isn't
+    /// said. Here the end is a fork: a cheek either side of the block, joined over its top, the
+    /// pin through both cheeks and the block's hole, across the spoke. Every size is chosen.
+    /// Until step 38 the flat bar crossed the block's top with no pin.
+    public struct BarFork: Sendable, Equatable {
+        /// Along Spoke D from the center: from a little before the block to the bar's end.
+        public let along: ClosedRange<Double>
+        /// Across the spoke, from its center line: the gap the block stands in, and the outside.
+        public let innerHalfWidth: Double
+        public let halfWidth: Double
+        /// Front to back: the cheeks, and the piece that joins them over the block's top.
+        public let cheekSpan: ClosedRange<Double>
+        public let bridgeSpan: ClosedRange<Double>
+    }
+
+    public static let barFork: BarFork = {
+        let inner = blockSize.depth / 2 + 0.05                    // chosen: the block and a little play (step 38)
+        let barTop = top(.meanSunBar)
+        return BarFork(along: (31.8 - blockSize.length / 2 - 1.0)...barLength,   // chosen: from 1 mm before the block (step 38)
+                       innerHalfWidth: inner, halfWidth: inner + 1.0,            // chosen: cheeks 1 mm thick (step 38)
+                       cheekSpan: (b1Front + 1.0)...barTop,                         // chosen: to 1 mm above the spoke (step 38)
+                       bridgeSpan: (b1Front + blockSize.height + 0.1)...barTop)     // chosen: 0.1 mm over the block (step 38)
+    }()
+
+    /// The pin through the fork and the block's 1.4 mm hole, at the hole's height, a millimeter
+    /// proud of each cheek (chosen, as the pillars' pins are).
+    public static let barPinDiameter = 1.3  // chosen: not published (step 38)
+    public static let barPinLength = 2 * (barFork.halfWidth + 1.0)  // chosen (step 38)
+    public static let barPinMiddle = b1Front + blockHole.height     // [F2021-SI Fig. S12d]
+
     /// The D-plate, soldered under the Strap, carrying r1's and the idler 26's arbors: 1.0 mm
     /// thick and 25.3 mm wide [F2021-SI p.36, p.37]. Its outline is the 2021 reconstruction's
     /// [F2021-SI Fig. S14; F2021 Fig. 5c]: round about r1's arbor, 25.3 mm across, its sides

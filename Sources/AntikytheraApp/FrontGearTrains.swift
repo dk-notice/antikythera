@@ -42,6 +42,8 @@ struct FrontGearTrains {
     /// (along the Strap), the bar (along Spoke D) and its block.
     private let pillars: [(position: PlanePoint, parts: [Part])]
     private let strap: Part, dPlate: Part, bar: Part, barHub: Part, block: Part
+    /// The bar's forked end astride the block, and the pin through both (step 38).
+    private let barFork: Part, barPin: Part
     /// The letters "ME" engraved on the D-plate's face against the Strap (step 36).
     private let dPlateLetters: [LetteringLanguage: Part]
     /// The fixings on b1's spokes (step 16b): the central disk and its rivets, Spoke C's bearing
@@ -179,12 +181,19 @@ struct FrontGearTrains {
         let barLayer = FrontGearLayout.Layer.meanSunBar
         let hubRadius = FrontGearLayout.tubeRadius(.meanSun) + 1.0  // chosen (step 7c)
         bar = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -FrontGearLayout.barWidth / 2, maxX: FrontGearLayout.barWidth / 2,
-                                                             minY: hubRadius - 0.5, maxY: FrontGearLayout.barLength,
+                                                             minY: hubRadius - 0.5, maxY: FrontGearLayout.barFork.along.lowerBound,
                                                              thickness: barLayer.thickness)),
                    z: FrontGearLayout.middle(of: barLayer), material: .paleBronze, name: "mean Sun bar")
         barHub = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.tubeRadius(.meanSun), outer: hubRadius,
                                                                thickness: barLayer.thickness)),
                       z: FrontGearLayout.middle(of: barLayer), material: .paleBronze, name: "mean Sun bar")
+        // The bar's end: a cheek either side of the block and the piece joining them over its
+        // top, built at their depths (placed at z = 0). The pin, lost, is reconstructed from
+        // the block's hole: bronze, as the pillars' pins.
+        barFork = Part(mesh: try renderer.upload(MeanSunBarShape.fork()), z: 0, material: .paleBronze, name: "mean Sun bar")
+        barPin = Part(mesh: try renderer.upload(ShaftShape.crosswise(radius: FrontGearLayout.barPinDiameter / 2,
+                                                                     length: FrontGearLayout.barPinLength)),
+                      z: FrontGearLayout.barPinMiddle, material: .bronze, name: Connections.barPin)
         // Spoke D's block survives: bronze. Its length runs along the spoke, its hole across.
         let size = FrontGearLayout.blockSize, hole = FrontGearLayout.blockHole
         block = Part(mesh: try renderer.upload(PiercedLugShape.mesh(baseLength: size.length, topLength: size.topLength, depth: size.depth,
@@ -303,7 +312,9 @@ struct FrontGearTrains {
         items.append(onB1(origin, dPlateLetters[lettering]!, turned: FrontLayout.strapDirection))
         let spokeD = FrontGearLayout.spokeDirection(3)
         items.append(onB1(origin, bar, turned: spokeD))
+        items.append(onB1(origin, barFork, turned: spokeD))
         items.append(onB1(origin, barHub))
+        items.append(onB1(FrontGearLayout.meanSunBlock, barPin, turned: spokeD))
         items.append(onB1(FrontGearLayout.meanSunBlock, block, turned: spokeD))
         items += tubes.map { onB1(origin, $0.part) }
         items.append(onB1(origin, centralDisk))
