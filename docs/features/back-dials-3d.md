@@ -242,7 +242,8 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   re-approved with the glyph marks and the Callippic dial's pale lines (owner, 2026-12-06), and
   again with the frame (step 22), the case (step 23a) and its deeper walls (step 23b) (owner, 2026-12-08),
   and with the inscriptions, the split strip at the junction and the smaller Callippic dial
-  (owner, 2026-12-09).
+  (owner, 2026-12-09), and with the spiral pointers on their caps and brackets (owner,
+  2026-12-11, step 35).
 - `LaunchOptionsTests/allPlatesAreShownUnlessListed`;
   `ControlChannelTests/platesCommandShowsAndHidesThePlates` (all plates shown at first, hidden
   and shown again frame for frame).
