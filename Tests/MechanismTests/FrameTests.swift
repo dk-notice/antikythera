@@ -138,15 +138,32 @@ import Testing
         }
     }
 
-    /// The spacers lie under b1's rim, between its root circle and the rim's 7.8 mm [FJ2012 §2.6],
-    /// filling the depth from the Main Plate to b1's back.
-    @Test func spacersLieUnderB1sRim() {
+    /// The spacers form one ring where Fragment A's CT has them [PAK2018]: 51 to 58 mm from b,
+    /// under the inner edge of b1's 7.8 mm rim [FJ2012 §2.6] and reaching inside it, the riveted
+    /// ones 4 to 5 mm across and the others 2 to 3, end to end without overlapping, each end
+    /// its ends inside its reading there and within 15° of it, filling the depth from the Main Plate to b1's back.
+    @Test func spacersFormOneRingUnderB1sInnerRim() {
+        let rimInner = GearSpec.b1.rootRadius - 7.8
+        let onTheCT: [String: (from: Double, to: Double)] = [
+            "b1 spacer upper left": (280, 332), "b1 spacer left": (255, 310), "b1 spacer lower": (136, 235),
+            "b1 spacer right": (77, 135), "b1 spacer upper right": (50, 82),
+        ]  // [PAK2018], measured 2026-12-11
         for spacer in Frame.spacers {
-            #expect(spacer.radii.lowerBound >= GearSpec.b1.rootRadius - 7.8 && spacer.radii.upperBound < GearSpec.b1.rootRadius,
-                    "\(spacer.name)")
+            #expect(spacer.radii.lowerBound >= 51 && spacer.radii.upperBound <= 58, "\(spacer.name)")
+            #expect(spacer.radii.lowerBound < rimInner && spacer.radii.upperBound > rimInner, "\(spacer.name) isn't under the rim's inner edge")
+            let across = spacer.radii.upperBound - spacer.radii.lowerBound
+            #expect(spacer.isRiveted ? (4...5).contains(across) : (2...3).contains(across), "\(spacer.name) is \(across) mm across")
             #expect(spacer.from < spacer.to)
+            let found = onTheCT[spacer.name]!
+            // The readings overlap by up to 30° where the strips are drawn meeting half way.
+            #expect(spacer.from >= found.from - 1e-9 && spacer.to <= found.to + 1e-9, "\(spacer.name) runs past its reading on the CT")
+            #expect(spacer.from - found.from <= 15 && found.to - spacer.to <= 15, "\(spacer.name)")
         }
+        let ordered = Frame.spacers.sorted { $0.from < $1.from }
+        for (a, b) in zip(ordered, ordered.dropFirst()) { #expect(a.to <= b.from, "\(a.name) and \(b.name) overlap") }
         #expect(Frame.spacerSpan == BackLayout.mainPlateFront...(-GearSpec.b1.thickness / 2))
+        // The brackets at their directions on the CT, ± 1.5°.
+        #expect(Frame.brackets.map(\.direction).sorted() == [66.5, 116, 234, 303.5])
     }
 
     /// The gears in front of the Main Plate turn in the depth of the spacers and the brackets' feet:

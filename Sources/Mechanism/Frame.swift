@@ -10,10 +10,11 @@ import Foundation
 /// thinner ones, left and right, probably soldered; and a part-circular spacer on axis d,
 /// soldered to the plate's back, separating d2 from it.
 ///
-/// No paper gives these parts' sizes or places as numbers. Their directions round b1 are read
-/// from the CT slice [F2021-SI Fig. S16b], taking it as seen from the front with 12 o'clock up:
-/// its gap in the spacers at the top is where m1 turns in front of the plate, and its gap in the
-/// brackets on the right where a1 meets b1. Every size is chosen.
+/// No paper gives these parts' sizes or places as numbers. Their places round b1 were measured on
+/// Fragment A's CT [PAK2018] (docs/research.md, "Depths and places on the CT"; step 33), seen
+/// from the front with 12 o'clock up: the gap in the spacers at the top is where m1 turns in
+/// front of the plate, and the gap in the brackets on the right where a1 meets b1. The brackets'
+/// sizes are chosen.
 ///
 /// What holds the Main Plate itself, and the other plates, is the wooden case (step 23).
 public enum Frame {
@@ -54,10 +55,10 @@ public enum Frame {
         public let direction: Double
     }
 
-    /// The four brackets, by their directions on [F2021-SI Fig. S16b] (read off the figure, to a
-    /// few degrees): upper left, right above a1, right below it, lower left.
-    public static let brackets: [Bracket] = [308.0, 66.0, 115.0, 238.0].enumerated().map { k, direction in
-        Bracket(name: "b1 bracket \(k + 1)", direction: direction)  // read from [F2021-SI Fig. S16b]
+    /// The four brackets, by their directions on Fragment A's CT (± 1.5°): upper left, right
+    /// above a1, right below it, lower left.
+    public static let brackets: [Bracket] = [303.5, 66.5, 116.0, 234.0].enumerated().map { k, direction in
+        Bracket(name: "b1 bracket \(k + 1)", direction: direction)  // measured on the CT [PAK2018] (step 33)
     }
 
     /// Across the bracket (tangential): chosen.
@@ -77,7 +78,8 @@ public enum Frame {
 
     // MARK: The spacers b1 slides on
 
-    /// A bronze strip on the Main Plate's front face, under b1's rim: an arc round b1's center.
+    /// A bronze strip on the Main Plate's front face, under b1's rim's inner edge: an arc round
+    /// b1's center.
     public struct Spacer: Sendable, Equatable {
         public let name: String
         /// Degrees clockwise from 12 o'clock seen from the front, from one end to the other.
@@ -88,24 +90,27 @@ public enum Frame {
         public let isRiveted: Bool
     }
 
-    /// The three riveted strips are the wider ones, nearer b1's center; the two thinner ones run
-    /// outside them, along b1's rim near its teeth. All under b1's 7.8 mm rim [FJ2012 §2.6], from
-    /// 56.0 mm out to its root circle.
-    public static let wideStrip = 56.5...60.0   // chosen (step 22)
-    public static let thinStrip = 61.0...63.0   // chosen (step 22)
+    /// On the CT the five strips form one ring, end to end, 51 to 58 mm from b: under the inner
+    /// edge of b1's 7.8 mm rim [FJ2012 §2.6], which starts 56.0 mm out, and reaching inside it. The
+    /// three riveted strips are 4 to 5 mm across, the two thinner ones 2 to 3.
+    public static let wideStrip = 52.5...57.0   // 4 to 5 mm across, 51 to 58 mm out on the CT [PAK2018] (step 33)
+    public static let thinStrip = 54.0...56.5   // 2 to 3 mm across on the CT [PAK2018] (step 33)
 
-    /// The five spacers, their ends read from [F2021-SI Fig. S16b] (to a few degrees), the upper
-    /// left one's top end kept 6° short of where the figure shows it, to clear m1.
+    /// The five spacers, their ends as measured on the CT: upper left 280°–332°, left about
+    /// 255°–310°, lower 136°–235°, right 77°–135°, upper right 50°–82°. Where two readings
+    /// overlap (left and upper left, right and upper right) the strips are drawn meeting at the
+    /// middle of the overlap, since they lie in one ring; and the upper left one's top end stops
+    /// short of 332°, to clear m1.
     public static let spacers: [Spacer] = [
-        Spacer(name: "b1 spacer upper left", from: 286, to: 330, radii: wideStrip, isRiveted: true),
-        Spacer(name: "b1 spacer left", from: 232, to: 313, radii: thinStrip, isRiveted: false),
-        Spacer(name: "b1 spacer lower", from: 135, to: 232, radii: wideStrip, isRiveted: true),
-        Spacer(name: "b1 spacer right", from: 34, to: 132, radii: thinStrip, isRiveted: false),
-        Spacer(name: "b1 spacer upper right", from: 45, to: 80, radii: wideStrip, isRiveted: true),
-    ]  // read from [F2021-SI Fig. S16b]; sizes chosen (step 22)
+        Spacer(name: "b1 spacer upper left", from: 295, to: 329, radii: wideStrip, isRiveted: true),
+        Spacer(name: "b1 spacer left", from: 255, to: 295, radii: thinStrip, isRiveted: false),
+        Spacer(name: "b1 spacer lower", from: 136, to: 235, radii: wideStrip, isRiveted: true),
+        Spacer(name: "b1 spacer right", from: 79.5, to: 135, radii: thinStrip, isRiveted: false),
+        Spacer(name: "b1 spacer upper right", from: 50, to: 79.5, radii: wideStrip, isRiveted: true),
+    ]  // measured on the CT [PAK2018] (step 33); the meeting points and the widths within their ranges chosen
 
     /// A spacer's span front to back: from the Main Plate's front face to b1's back face, which
-    /// slides on it.
+    /// slides on it: 4.05 mm (2.8 to 4 on the CT).
     public static var spacerSpan: ClosedRange<Double> { BackLayout.mainPlateFront...(-FrontGearLayout.b1Front) }
 
     // MARK: The spacer under d2
