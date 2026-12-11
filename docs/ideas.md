@@ -22,6 +22,12 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   Inscription lines off the dial and squeezes lines 20 and 22 to 76–77%, past the measured ±15%;
   Iversen's drawing [IJ2019 Fig. 1] shows the dial a little smaller. A measured width would let
   them breathe ([back-plate-inscription.md](features/back-plate-inscription.md)).
+- **Restored index letters on the zodiac** (owner, 2026-12-10: parked, probably not wanted; from
+  a review of the markings): only the 13 letters surviving on Fragment C are drawn. IAM2016 (§3,
+  on the dates of the star events) says the Parapegma keeps complete degree numbers for five
+  events in Aries, Taurus and Gemini (PP1 col. ii); a letter stands at its degree, so those
+  could be drawn on the zodiac as restored. Not checked: whether each of those lines also keeps
+  its index letter.
 - **Switchable reconstructions:** shared back gearing, different front modules (Freeth & Jones
   2012, Wright, Voulgaris et al.'s draconic gearing). Blocked by data: only the 2021 front has an
   open gear table ([research.md](research.md#disputes-and-alternative-reconstructions)). Kept
