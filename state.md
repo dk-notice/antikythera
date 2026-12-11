@@ -35,7 +35,7 @@ Keeping it short without losing anything:
   read for them), and, measured on
   Fragment A's CT, back axes e, c, d and f on the wrong side or off. Each number is in
   `docs/research.md` and in the step that uses it. Step 31 done: e, c, d and f moved to the CT's
-  sides, each within 3 mm of its place there and held by a test; f1 at the 2006 table's size;
+  sides, each within 3 mm of its place there and held by a test;
   f's bearing kept in the back plate (owner, 2026-12-10: [layout.md](docs/features/layout.md),
   [frame.md](docs/features/frame.md)). Step 32 done: one central arbor 4.2 mm across from b3 to
   the Moon pointer, b1 and b2 on the fixed tube, every tube hollow, holes in the gears on the

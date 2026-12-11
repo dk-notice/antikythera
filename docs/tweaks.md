@@ -82,8 +82,9 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   inner rings' hubs a little wider): `one-train.png` (a window capture; its page gives no
   recipe), `labels.png`, both `circular-plate` pictures and the front
   dial's pictures (`evidence-back.png` was re-made in step 33). Step 33's packed back gears
-  show in `one-train.png` and `labels.png` too. To do: re-make them with the others, and write `one-train.png`'s recipe
-  under it.
+  show in `one-train.png` and `labels.png` too. Step 34 re-made `one-train.png` (its recipe is
+  now under it), `labels.png` (the page's command, cropped by eye) and both `circular-plate`
+  pictures. To do: re-make the front dial's pictures.
 - **Three records the 2021 text corrects** (**Planned: the light session before step 50**;
   2026-12-11, the line-by-line reading in `docs/research.md`): `FrontGearLayout.Layer.thickness`
   marks Mercury's disk "chosen: as Venus's", but 1.0 mm is published for "the planetary disks"

@@ -276,7 +276,7 @@ say which side an axis is on, not to place it. b to m is straight up the image t
 | e | 14.9, −10.9 | −15.57, −9.33 | 15.57, −9.33 | was **on the other side of b** |
 | c | −5.8, −24.6 | 12.67, −21.95 | −5.70, −24.70 | was **on the other side**: about 193° clockwise from 12 o'clock seen from the front, not 150° |
 | d | −9.4, −42.5 | 10.48, −38.16 | −6.93, −41.00 | was **on the other side** |
-| f | 19.5, −73.6 | 15.58, −64.03 | 20.95, −72.95 | was about 10 mm too high: it follows e |
+| f | 19.5, −73.6 | 15.58, −64.03 | 20.95, −72.95 (20.66, −72.07 since step 34) | was about 10 mm too high: it follows e |
 
 That e is on l's side of the line b–m and on the far side from i holds whichever way round the
 scan is viewed. The gears' center distances on the CT match their pitch radii \[F2021-SI Table
@@ -285,8 +285,8 @@ f–g 21.1 against 21.7, b–c 25.3 against 25.1, l–m 36.6 against 37.0; c–d
 moved e, c, d and f, placing them from the gears' sizes as before, on the sides and in the
 directions found here: each now stands within 3 mm of its place on the CT (d 2.9 mm, e 1.7, f 1.6,
 c 0.1), which a test holds ([layout](features/layout.md)). The e–f distances above are for f1 as
-Table S8 has it; drawn with the 2006 table's larger f1 ("Surviving gears", above), e and f stand
-63.85 mm apart.
+Table S8 has it; step 31 drew the 2006 table's larger f1 ("Surviving gears", above), with e and f
+63.85 mm apart; since step 34, with Table S8's f1, they stand 62.95 mm apart.
 
 **Depths and places on the CT** (research session, 2026-12-11; no code changed)
 
@@ -448,7 +448,7 @@ Where the 2021 model stands the gears between b1 and the Strap, from the text an
 
 F2021 and F2021-SI were read sentence by sentence, with their figures and Tables S8 and S9,
 against what the app draws; each difference was then checked on the paper's page and in the
-code. Every tooth count, period relation and train, Table S8's sizes (but f1's, above), Table
+code. Every tooth count, period relation and train, Table S8's sizes (f1's two radii swapped, above), Table
 S9's pin geometry, the spokes' jobs, the Strap's 11°, the 15.0 mm and 9.7 mm spaces, the
 order of the tubes and of the rings, and the gear counts (34 in front of b1, 35 behind, 30
 surviving) agree. What differs or is open:
