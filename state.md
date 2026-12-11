@@ -166,26 +166,7 @@ Each feature page's "Known limits" holds them; the ones a stranger meets first:
 Changes to how we work that aren't specific to this project, to copy back into
 `dk-notice/claude-project-template`. Delete a line once it's been copied.
 
-- `docs/howto.md`, "Trimming `state.md`": also list rules a named test already enforces, to move
-  to their feature page's Decisions; and a batch-end pass over `docs/plan.md` that cuts finished
-  steps to their one-line table row. Without them, both files only grow (here state.md went from
-  229 to 403 lines in three batches, plan.md to 1,128).
-- `CLAUDE.md`, "Start from GitHub's latest": also list the project's other running sessions
-  and stop if one is working in the main checkout; here three did at once (2026-12-10), and only
-  a half-finished merge showed it. This project has the rule in "Sessions in this project".
-- `docs/howto.md`, "Guards" (shared block): the table says `check-tests.py` runs in CI and
-  `session-start.py` reports the last CI run; a project without CI (this one) runs it only in
-  `/next-step` before the merge, and the hook says there is no CI. Word it for both (step 27k).
-- `/next-step` step 5: give the command that runs the result in its own `bash` block, so it
-  gets a Run button; the owner still had to ask for it twice (2026-12-08, 2026-12-09).
-
-- Helper agents (a step run with helpers, step 27k, 2026-12-10), for `/next-step` or `CLAUDE.md`:
-  - Helpers report in a fixed format: one line per finding (`file:line — what's wrong — fix`),
-    then a count. Free-form reports filled the lead's context, and its tallies came out wrong.
-  - Give helpers the project's conventions up front (here: "(owner, date)" tags are kept), or a
-    third of each report flags what the lead then sets aside.
-  - Don't start helpers that read files another helper is still changing; let the writer finish.
-  - The last correction check runs after all other edits, the lead's own included.
+(None yet.)
 
 ## Where things are
 
