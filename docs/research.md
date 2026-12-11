@@ -363,6 +363,11 @@ d1, g2 and h2 are too small for the tooth fit; g2, h1 and h2 were placed on leve
 - **The four brackets** stand at 66.5°, 116°, 234° and 303.5° (±1.5°), 65 to 70 mm from b;
   drawn at 66°, 115°, 238° and 308°. The lower left one shows its foot, about 12 × 6 mm, with
   two rivets.
+- Tried and undone: the spacers and brackets put where the CT has them. The brackets pass
+  every test. All five spacers fail `FrameTests/spacersLieUnderB1sRim`, as they must: the test
+  holds them under the rim, and on the CT they reach inside it. The upper left one's top end
+  also comes within 0.3 mm of m1's teeth (`spacersAndBracketsClearTheGearsInFrontOfThePlate`),
+  so it would stop a few degrees short of 332°, as the drawn one already stops short.
 - **b1's spokes** stand at about 37°, 127°, 216° and 306° in the fragment (±2°), at right
   angles to each other: 6° to 7° clockwise of 1, 4, 7 and 10 o'clock. It changes nothing drawn:
   b1 turns, and its angle is counted from the spokes. Spoke B's hole is 27.1 mm out and Spoke
@@ -372,7 +377,8 @@ d1, g2 and h2 are too small for the tooth fit; g2, h1 and h2 were placed on leve
   13.8 mm out and roots about 12.7 (±0.4, the center being fitted from a short arc), and e and
   f stand 62.3 mm apart. That fits Table S8's f1 with its two radii read the other way round
   (outer 13.6, inner 12.9, pitch 13.2: 49.5 + 13.2 = 62.7), and not the 2006 table's size the
-  model has used since step 31 (tips 14.6; e to f 63.85). See "Surviving gears".
+  model has used since step 31 (tips 14.6; e to f 63.85). See "Surviving gears". Tried and
+  undone: with f1 at tips 13.6, roots 12.9 and pitch 13.2 the full test run passes.
 - **Seen in passing** (not measured): d2, m1, b2 and the l gears look solid; e4 shows a rim
   about 6 mm wide round a differently textured middle, so whether e3 and e4 are solid needs a
   look before step 33 draws them so.

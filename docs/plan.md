@@ -97,11 +97,14 @@ The back half:
   - Claude proposed (2026-12-11), not yet agreed: **b1's spacers and brackets as measured,**
     with the step above: the five spacers in one ring 51 to 58 mm from b and as tall as the new
     gap between b1 and the Main Plate (about 4.0 mm), the wide ones 4 to 5 mm across and the thin ones
-    2 to 3; the brackets at 66.5°, 116°, 234° and 303.5° (`Frame`, step 22).
+    2 to 3; the brackets at 66.5°, 116°, 234° and 303.5° (`Frame`, step 22). Tried and undone: the
+    brackets pass; `FrameTests/spacersLieUnderB1sRim` must be rewritten, since the spacers reach
+    inside the rim; the upper left spacer stops a few degrees short of m1.
   - Claude proposed (2026-12-11), not yet agreed: **f1 at Table S8's size,** in step 33: tips
     13.6 mm, roots 12.9, pitch 13.2, the table's two radii read the other way round. On the CT
     its tips are 13.5 to 13.8 mm out and e and f 62.3 mm apart. It reopens step 31's choice of
-    the 2006 size (tips 14.6) with a new reason; f moves about 1 mm with it.
+    the 2006 size (tips 14.6) with a new reason; f moves about 1 mm with it. Tried and undone:
+    the full test run passes.
   - Claude proposed (2026-12-11), not yet agreed: **Mercury's and Venus's pin gears over their
     spokes,** a new step at the start of the front half, before step 37: r1 over Spoke D and
     Mercury's 20 over Spoke B, as [F2021-SI Fig. S21a] and the text have them, not on the
