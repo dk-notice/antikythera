@@ -32,7 +32,7 @@ Keeping it short without losing anything:
   and bug is marked with the step that takes it, or with the light session planned before step
   37, except the GPU-error flake, which is watched (`docs/bugs.md`).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
-  gave steps 28–30; its b1 and Fragment D details are step 53.
+  gave steps 28–30; its b1 and Fragment D details are step 54.
 - A test-suite review (2026-12-10, not a numbered step): a full run's tests 253.6 s to 19.7 s
   (one shared scene for the App tests, a faster label test), eight duplicate tests removed,
   `scripts/test.sh` with its own build folder, one run at a time and a 60 s budget
@@ -71,7 +71,7 @@ Only what a step in any area must respect, one line each, with who decided and w
     [CDC2016] as a setting, its Earth–Moon : Earth–Sun ratio defaulting to Aristarchus's 19:1.
     Freeth's four-gear version (same output as two gears) is not offered.
   - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
-    step 62, from the zodiac marks measured in [ECT2010] (in hand).
+    step 63, from the zodiac marks measured in [ECT2010] (in hand).
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.

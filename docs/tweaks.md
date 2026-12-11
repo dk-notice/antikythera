@@ -6,26 +6,26 @@ comment. They are done together in a `/light-step` session. An entry says what w
 commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md](ideas.md).
 <!-- template:end intro -->
 
-- **The About panel doesn't credit the English translations** (**Planned: step 35**; 2026-12-10, step 27k, seen in
+- **The About panel doesn't credit the English translations** (**Planned: step 36**; 2026-12-10, step 27k, seen in
   v0.5's `--version`): it names the reconstruction, the studio light and Lepine, but not IJ2019's
   (CC BY 4.0) or IAM2016's (CC BY-NC 4.0) translations the Lettering setting shows. To do: a line
   for each in `AboutPanel`, as `ASSETS.md` credits them.
-- **The Callippic pointer is pale bronze** (**Planned: step 34**; 2026-12-08, step 21's outside review):
+- **The Callippic pointer is pale bronze** (**Planned: step 35**; 2026-12-08, step 21's outside review):
   `BackDialPointers.swift`, `dial.isHypothetical ? .paleBronze : .darkBronze`, where the front's
   hypothetical pointers (true Sun, Dragon Hand, lunar-day) are `.darkPaleBronze`. Readable as it
   is (rendered at 205 BC August 25, plain and evidence view). To do: `.darkPaleBronze`, and show
   the owner the changed `back-quarter-year` reference image before re-approving it.
-- **The cutaway picture is from before the case** (**Planned: the light session before step 37**; 2026-12-09, step 24's docs check):
+- **The cutaway picture is from before the case** (**Planned: the light session before step 38**; 2026-12-09, step 24's docs check):
   `docs/features/cutaway-view.png` was made in step 19b, and its recipe (`train all`, `cutaway
   half 90`, `camera 70 15 110 0 0 15`, `capture`) no longer gives that view: the window's size
   and the camera's pan have changed since. To do: find a recipe that frames the center tubes
   again, with the case shown, re-capture, and write the recipe under the picture.
-- **The dome is missing from some lists of plates** (**Planned: step 34**; 2026-12-10, docs tidy, widened by an outside
+- **The dome is missing from some lists of plates** (**Planned: step 35**; 2026-12-10, docs tidy, widened by an outside
   review; the app's usage and help and the Settings table got it in step 27k): `Plate.earthDome`
   (`dome`) works, but `scripts/control.sh`'s help, `README.md`'s View bullet and
   `docs/features/case.md`'s sample command still leave it out. To do: add it there; better, build
   the usage and help lists from `Plate.allCases` (as `Plate.names` already is).
-- **UK spellings to US** (**Planned: the light session before step 37**; owner, 2026-12-10: fix all, no automated check): about 140 places in
+- **UK spellings to US** (**Planned: the light session before step 38**; owner, 2026-12-10: fix all, no automated check): about 140 places in
   code, tests and docs: moulding (also the part name "Front Cover moulding" and the identifiers
   `frontCoverMoulding`, `mouldingDepth`…), labelled, cancelled and cancelling (also the replies
   "cancelled …" and "Cancelled: nothing was kept."), greyed, licence, colour; `CLAUDE.md`'s own
@@ -37,7 +37,7 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   5.3 ± 0.2 mm. To do: `FrontGearing.swift`'s q1 and `bevelPitch` comments say the size is
   published (and, with step 28, drawn at it); `docs/research.md` line 68's "Notes 3, p.13" to
   p.14 and the q1 row's radius column to 5.3 ± 0.2.
-- **Small hardening, from an outside review** (**Planned: the light session before step 37**; 2026-12-10, each checked in the code; none seen
+- **Small hardening, from an outside review** (**Planned: the light session before step 38**; 2026-12-10, each checked in the code; none seen
   failing):
   - `Shaders.metal`: `max(fwidth(c), 1e-6)` before the cut-face `smoothstep` (undefined when its
     edges are equal) and `1 / max(dfg.y, 1e-4)`.
@@ -56,6 +56,6 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
     `CGImageDestinationFinalize`; `control.sh` refuses `--socket` without a value and makes
     `video`'s path absolute as `capture`'s is; `make-release.sh` removes its temporary files in
     the `EXIT` trap.
-- **Credit the Aegean font in the About panel** (**Planned: step 35**; 2026-12-10, an outside review): it is public
+- **Credit the Aegean font in the About panel** (**Planned: step 36**; 2026-12-10, an outside review): it is public
   domain, so no credit is required; the README credits it, and the panel credits the CC0 studio
   light, so for consistency add George Douros's Aegean there.
