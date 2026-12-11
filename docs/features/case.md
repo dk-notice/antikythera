@@ -6,7 +6,7 @@ Draws the wooden box the plates sit in, what holds each plate in it, and the bro
 the dials, as the evidence gives them:
 
 - **The box:** four walls, 4 mm thick, round the plates' face. The front plates' front face and
-  the Back Cover's back face are flush with the walls' edges; the back plate sits 7.4 mm inside.
+  the Back Cover's back face are flush with the walls' edges; the back plate sits 11.1 mm inside.
 - **The back plate:** in a rebate (a step cut along the inside of the walls), resting against a
   ledge in front of it.
 - **The Main Plate:** on a wooden batten (strip of wood) under each side edge, fixed to the side
@@ -74,7 +74,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     180 × 330 mm [IAM2016 §1.1], 184 mm wide [FJ2012 §2.3.1], 315 × 190 × 100 mm, "uncertain"
     [F2006].
   - **Depth:** front to back the walls run from the Back Cover's back face to the front plates'
-    front face, 62.65 mm: 7.4 mm behind the back plate, for the Back Cover (step 23b). The Front
+    front face, 66.35 mm: 11.1 mm behind the back plate, for the Back Cover (step 23b; 7.4 mm
+    before step 35 stood the spiral pointers on their caps). The Front
     Cover stands beyond the front.
   - **Construction:** the top and bottom walls run the whole width, with the side walls between
     them.

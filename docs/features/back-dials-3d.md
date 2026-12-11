@@ -158,7 +158,8 @@ ends from 0.3 mm; the brackets' bases from 1.4 mm; the bars from 5.6 to 7.9 mm; 
 brackets' sides at 8.8 mm, the deepest part of the back, which the Back Cover rests 0.3 mm clear
 of ([case.md](case.md)).
 
-**Colors.** Pointers are a darker bronze than the plate (`Material.darkBronze`): the renderer
+**Colors.** Pointers and the spiral pointers' brackets are a darker bronze than the plate
+(`Material.darkBronze`; the head caps, their pins and the shafts' ends are plain bronze): the renderer
 casts no shadows, and bronze on bronze showed only as a thin edge. Engraved lines are a dark
 matte brown (`Material.engraving`). Hypothetical parts are pale bronze, and the window's legend
 reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-view.md)).

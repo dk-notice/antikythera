@@ -234,7 +234,7 @@ The front half, from the back forwards:
 
   Checked and left as they are: the front pointers' widths (FJ2012 §2.8's 2.0 × 1.2 mm was that
   paper's choice for its 2012 model, not a measurement), the spiral pointers' full length
-  (unpublished; step 35 rebuilds them from ASCE2014), and the calendar ring's one peg (IAM2016
+  (unpublished; chosen in step 35 to pass through the bracket and a millimeter on), and the calendar ring's one peg (IAM2016
   argues for one; no size is published).
 - **42 — Carman & Di Cocco's moon-phase gears drawn** (owner, 2026-12-10: their setting exists,
   so v1.0 shouldn't ship it with no gears drawn). With them in the Moon's train, check that
@@ -257,11 +257,12 @@ The whole machine:
   answer), and how the arbors stretch between them. `exploded-view.md` and its picture redone.
 - **44 — Evidence tags corrected** (owner, 2026-12-10, from an outside review; after every
   part exists in its final form, so no tag is set on a part a later step rebuilds): the crank
-  axle reconstructed (only a1's socket survives); the Metonic pointer's bracket and cap, the r1
+  axle reconstructed (only a1's socket survives); the r1
   arbor (Fragment D, F2021-SI §5.4), the fixed tube (F2021-SI §6.2.6) and the k1 pin
   (FJ2012 Fig. 9) raised; arbor p and the Callippic arbor hypothetical; the two Parapegma rivets
   named apart, only the one at the midpoint of PP2's upper edge (Fragment 20) surviving [IAM2016
-  §3.9]. Unchanged under the "any piece survives" rule: the pillars and the Exeligmos pointer.
+  §3.9]. Unchanged under the "any piece survives" rule: the pillars and the Exeligmos pointer. The
+  Metonic pointer's bracket and cap, on this list at first, were raised in step 35, which built them.
   The back scales' dividers are split only if a source lists the surviving cells.
   `evidence-view.md` updated with it.
   - Claude proposed (2026-12-11), not yet agreed: the central arbor, since step 32 one part
