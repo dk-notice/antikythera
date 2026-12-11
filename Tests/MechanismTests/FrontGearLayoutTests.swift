@@ -53,12 +53,22 @@ import Testing
     }
 
     /// The layers fill the space between b1's central disk and the Strap [F2021-SI §6.2.2] with at
-    /// least 0.15 mm between them, so gears turn without rubbing.
+    /// least 0.15 mm between them, so gears turn without rubbing; but Venus's disk lies on r1,
+    /// "riveted together", and the D-plate on the Strap, "soldered" [F2021-SI §5.4], each only a
+    /// hair apart (step 38; until then every layer stood 0.175 mm from the next).
     @Test func layersFitBetweenB1AndTheStrap() {
+        typealias Layer = FrontGearLayout.Layer
         #expect(FrontGearLayout.layerGap >= 0.15, "gap \(FrontGearLayout.layerGap)")
         #expect(abs(FrontGearLayout.strapBack - FrontGearLayout.stackBottom - 15.0) < 1e-9)  // [F2021-SI §6.2.2]
-        let last = FrontGearLayout.Layer.dPlate
-        #expect(FrontGearLayout.middle(of: last) + last.thickness / 2 < FrontGearLayout.strapBack)
+        #expect(abs(Self.layerSpan(.fixedGears).lowerBound - FrontGearLayout.stackBottom - FrontGearLayout.layerGap) < 1e-9)
+        let joined: Set<Layer> = [.venusDisk, .dPlate]
+        for layer in Layer.allCases {
+            let next = Layer(rawValue: layer.rawValue + 1).map { Self.layerSpan($0).lowerBound } ?? FrontGearLayout.strapBack
+            let gap = next - Self.layerSpan(layer).upperBound
+            let expected = joined.contains(layer) ? FrontGearLayout.joinedGap : FrontGearLayout.layerGap
+            #expect(abs(gap - expected) < 1e-9, "in front of \(layer): \(gap)")
+        }
+        #expect(FrontGearLayout.joinedGap > 0 && FrontGearLayout.joinedGap <= 0.02)
     }
 
     /// Each pin stays inside its follower's slot, and each follower swings only over its own end

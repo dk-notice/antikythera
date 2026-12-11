@@ -170,8 +170,10 @@ struct FrontGearTrains {
         let engraved = BackDialPointers.engravingDepth
         dPlateLetters = try Dictionary(uniqueKeysWithValues: LetteringLanguage.allCases.map { language in
             (language, Part(mesh: try renderer.upload(LetteringShape.mesh([FragmentD.letters(language)], depth: engraved)),
-                            // Sunk 0.01 mm into the face, as the dials' engraving is (chosen, step 5b).
-                            z: FrontGearLayout.middle(of: .dPlate) + FrontGearLayout.Layer.dPlate.thickness / 2 + engraved / 2 - 0.01,
+                            // Sunk into the face but for 0.01 mm, half the hair between the
+                            // plate and the Strap soldered over it (step 38; until then they
+                            // stood 0.05 mm proud, as the dials' engraving does).
+                            z: FrontGearLayout.middle(of: .dPlate) + FrontGearLayout.Layer.dPlate.thickness / 2 - engraved / 2 + 0.01,
                             material: .engraving, name: Connections.dPlateLetters))
         })
         let barLayer = FrontGearLayout.Layer.meanSunBar

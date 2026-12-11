@@ -94,8 +94,8 @@ public enum FrontGearLayout {
 
     /// The layers from b1 to the Strap, back to front, each with its thickness. Three gears share
     /// the first layer because 51 drives both 72 and 44; the follower of each planet lies behind
-    /// its disk, the pin reaching back into it [F2021 Fig. 5c]; Venus's gears turn in the D-plate,
-    /// which is soldered to the Strap [F2021-SI §5.4]. Mercury's follower and Venus's swing only
+    /// its disk, the pin reaching back into it [F2021 Fig. 5c]; Venus's disk lies on r1 and the
+    /// D-plate, which Venus's gears turn in, on the Strap (`joinedGap`). Mercury's follower and Venus's swing only
     /// over their own ends of b1 (`followerSwing`), so they don't meet the other planet's gears.
     public enum Layer: Int, CaseIterable, Sendable {
         case fixedGears, nodesInput, meanSunBar, nodesOutput, mercuryFollower, mercuryDisk, mercuryGears,
@@ -136,17 +136,29 @@ public enum FrontGearLayout {
     public static let strapBack = b1Front + FrontLayout.shortPillars[0].shoulderHeight
     public static let strapMiddle = strapBack + FrontLayout.strapThickness / 2
 
-    /// The gap left between layers, and between the stack and the Strap: what the 15.0 mm space
-    /// [F2021-SI §6.2.2] leaves once the layers are in, shared evenly.
+    /// Between two parts the text joins: Venus's disk and r1, "riveted together" [F2021-SI
+    /// §5.4], and the D-plate and the Strap, "soldered" [F2021-SI §5.4, §5.5.1]. Not true
+    /// contact, only a hair (chosen), as between the packed back gears (`BackLayout`, step 33):
+    /// each face keeps its own place in the exploded view and the cutaway (step 38).
+    public static let joinedGap = 0.02  // chosen (step 38), as BackLayout's hair (step 33)
+
+    /// The gap in front of a layer: a hair where it is joined to what stands in front of it,
+    /// `layerGap` elsewhere.
+    static func gap(inFrontOf layer: Layer) -> Double {
+        layer == .venusDisk || layer == .dPlate ? joinedGap : layerGap
+    }
+
+    /// The gap left between the other layers, and under the first: what the 15.0 mm space
+    /// [F2021-SI §6.2.2] leaves once the layers and the two joins are in, shared evenly.
     public static let layerGap: Double = {
         let filled = Layer.allCases.map(\.thickness).reduce(0, +)
-        return (strapBack - stackBottom - filled) / Double(Layer.allCases.count + 1)
+        return (strapBack - stackBottom - filled - 2 * joinedGap) / Double(Layer.allCases.count - 1)
     }()
 
     /// Each layer's middle plane.
     public static func middle(of layer: Layer) -> Double {
-        let below = Layer.allCases.prefix(layer.rawValue).map(\.thickness).reduce(0, +)
-        return stackBottom + layerGap * Double(layer.rawValue + 1) + below + layer.thickness / 2
+        let behind = Layer.allCases.prefix(layer.rawValue)
+        return stackBottom + layerGap + behind.map { $0.thickness + gap(inFrontOf: $0) }.reduce(0, +) + layer.thickness / 2
     }
 
     /// A gear's middle plane: its layer's between b1 and the Strap, or its layer on the Circular
