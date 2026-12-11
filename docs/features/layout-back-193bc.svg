@@ -12,8 +12,8 @@
 <text x="24.26" y="77.84" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#7a7a7a">h1</text>
 <circle cx="-15.57" cy="9.33" r="13.40" fill="none" stroke="#9a9a9a" stroke-width="0.25"/>
 <text x="-8.20" y="1.02" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#7a7a7a">e6</text>
-<circle cx="-20.95" cy="72.95" r="7.80" fill="none" stroke="#9a9a9a" stroke-width="0.25"/>
-<text x="-16.66" y="68.12" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#7a7a7a">f2</text>
+<circle cx="-20.66" cy="72.07" r="7.80" fill="none" stroke="#9a9a9a" stroke-width="0.25"/>
+<text x="-16.37" y="67.24" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#7a7a7a">f2</text>
 <circle cx="-0.00" cy="79.50" r="13.90" fill="none" stroke="#9a9a9a" stroke-width="0.25"/>
 <text x="7.65" y="70.88" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#7a7a7a">g1</text>
 <circle cx="-0.00" cy="-65.00" r="11.65" fill="none" stroke="#9a9a9a" stroke-width="0.25"/>
@@ -24,8 +24,8 @@
 <text x="11.66" y="-21.36" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#7a7a7a">e4</text>
 <circle cx="-15.57" cy="9.33" r="12.60" fill="none" stroke="#9a9a9a" stroke-width="0.25"/>
 <text x="-8.64" y="1.52" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#7a7a7a">e5</text>
-<circle cx="-20.95" cy="72.95" r="14.10" fill="none" stroke="#9a9a9a" stroke-width="0.25"/>
-<text x="-13.20" y="64.21" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#7a7a7a">f1</text>
+<circle cx="-20.66" cy="72.07" r="13.20" fill="none" stroke="#9a9a9a" stroke-width="0.25"/>
+<text x="-13.40" y="63.89" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#7a7a7a">f1</text>
 <circle cx="-24.40" cy="-65.00" r="15.00" fill="none" stroke="#9a9a9a" stroke-width="0.25" stroke-dasharray="1.2 0.8"/>
 <text x="-16.15" y="-74.30" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#7a7a7a">Callippic 60*</text>
 <circle cx="-15.57" cy="9.33" r="51.90" fill="none" stroke="#9a9a9a" stroke-width="0.25"/>
@@ -1603,8 +1603,8 @@
 <text x="7.00" y="27.30" font-family="Helvetica, Arial, sans-serif" font-size="2.60" fill="#222">c</text>
 <circle cx="6.93" cy="41.00" r="0.9" fill="#fff" stroke="#222" stroke-width="0.3"/>
 <text x="8.23" y="43.60" font-family="Helvetica, Arial, sans-serif" font-size="2.60" fill="#222">d</text>
-<circle cx="-20.95" cy="72.95" r="0.9" fill="#fff" stroke="#222" stroke-width="0.3"/>
-<text x="-19.65" y="75.55" font-family="Helvetica, Arial, sans-serif" font-size="2.60" fill="#222">f</text>
+<circle cx="-20.66" cy="72.07" r="0.9" fill="#fff" stroke="#222" stroke-width="0.3"/>
+<text x="-19.36" y="74.67" font-family="Helvetica, Arial, sans-serif" font-size="2.60" fill="#222">f</text>
 <circle cx="25.30" cy="71.90" r="0.9" fill="#222" stroke="#222" stroke-width="0.3"/>
 <text x="26.60" y="74.50" font-family="Helvetica, Arial, sans-serif" font-size="2.60" fill="#222">i</text>
 <circle cx="16.89" cy="86.15" r="0.9" fill="#fff" stroke="#222" stroke-width="0.3"/>

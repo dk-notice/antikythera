@@ -57,7 +57,7 @@ import Testing
     /// the same axis, is a toothed ring: k1 and k2 must stay inside its rim.
     @Test func tableGearsHitNothing() throws {
         let e = BackLayout.axis("e").position
-        let e4Ring = try #require(SpokeLayout.back(for: GearSpec.back("e4")!)).rimInnerRadius
+        let e4Ring = try #require(SpokeLayout.ring(for: GearSpec.back("e4")!)).rimInnerRadius
         let e6Tip = GearSpec.back("e6")!.tipRadius
         for moment in Self.moments {
             for label in LunarTable.tableGears {
@@ -80,6 +80,19 @@ import Testing
         }
     }
 
+    /// No gear but b1 has spokes, and Geometry leaves only these open inside their teeth: e4, a
+    /// ring on e3, and the Circular Plate's fixed 56 and three output gears, rings round the
+    /// tubes (step 34). A gear given openings there to show what is behind it, as gears with
+    /// roots of 12 mm or more were before step 34, fails here. (The App also cuts a hole for a
+    /// tube or a stud's hub in some gears; that isn't seen here.)
+    @Test func onlyB1HasSpokesAndOnlyTheRingsAreOpen() {
+        let rings = Set(["e4", "fixed gear 56"] + FrontGearing.superiorPlanets.map { FrontGearing.superiorTrain($0).output })
+        for gear in GearSpec.back + FrontGearing.gears.map(\.spec) where gear.label != "b1" {
+            #expect(gear.spokes == 0, "\(gear.label)")
+            #expect((SpokeLayout.ring(for: gear) != nil) == rings.contains(gear.label), "\(gear.label)")
+        }
+    }
+
     /// Whether two depths overlap by more than a touch.
     static func overlaps(_ a: ClosedRange<Double>, _ b: ClosedRange<Double>) -> Bool {
         a.upperBound > b.lowerBound + 1e-9 && b.upperBound > a.lowerBound + 1e-9
@@ -93,7 +106,7 @@ import Testing
         let e = BackLayout.axis("e").position
         let lug = LunarTable.lugReach
         // On e4's rim, outside k2's reach.
-        let e4 = try #require(SpokeLayout.back(for: GearSpec.back("e4")!))
+        let e4 = try #require(SpokeLayout.ring(for: GearSpec.back("e4")!))
         #expect(lug.lowerBound > e4.rimInnerRadius && lug.upperBound < GearSpec.back("e4")!.rootRadius)
         #expect(lug.lowerBound > LunarTable.k2Distance + GearSpec.back("k2")!.tipRadius)
         // The bridge a gap behind k2's back face (the pin ends there), the lug on e4's back face.

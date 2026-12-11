@@ -9,6 +9,20 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## The mechanism
 
+- **k1 and k2 where the CT has them** (step 34, 2026-12-11; seen, not measured): on Fragment
+  A's CT a 50-tooth gear inside e4's ring stands about 24 mm from e, where k1's axle is drawn
+  at a chosen 26.0 mm (owner, 2026-12-06: the only place found where k2, 1.1 mm from k1, still
+  meshes e6 with the published pitch radii). A tooth fit of the two gears on the CT (as for the
+  other axes, `reference/tools/teeth.swift`) would say where they stand and whether the
+  published radii or the mesh allowance give; e4's inner edge, drawn 0.3 mm wide of its
+  measure to clear k2, could then go back to it. Fits a research pass like the two before step
+  33, or step 45's audit. With it: the rectangular block seen inside the ring
+  ([research.md](research.md#dimensions-and-rendering-references), "Depths and places on the
+  CT").
+- **Gears lying face to face are hard to tell apart** (step 34, 2026-12-11): with every gear
+  but b1 solid and the same bronze, a gear on top of a larger one shows only by its edge from
+  straight behind. Possible: a darker line or soft shadow at a part's edge (contact shadows,
+  ambient occlusion), which batch 10, "Real light", may bring anyway.
 - **The inscription bar's proportions in one place** (**Planned: step 37**, as a test; fresh-eyes review, step 27k): the bar over
   an index letter is drawn by `LetteringShape.bar(over:)` (Geometry: `barWidth`, `barClearance`,
   raised over letters taller than the capitals), while `BackPlateInscription.barTop` (Mechanism)

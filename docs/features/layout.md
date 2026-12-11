@@ -94,7 +94,7 @@ sizes.
 | l | 18.97, 14.94 | chosen: meets b2 ~ l1 and l2 ~ m1, on the side the CT shows |
 | c | −5.70, −24.70 | chosen: meets b2 ~ c1, 193° clockwise from 12 o'clock seen from the front, the direction measured on the CT |
 | d | −6.93, −41.00 | chosen: meets c2 ~ d1 and d2 ~ e2, beyond c, away from b, as on the CT |
-| f | 20.95, −72.95 | chosen: meets e4 ~ f1 and f2 ~ g1, clear of h and i, as on the CT |
+| f | 20.66, −72.07 | chosen: meets e4 ~ f1 and f2 ~ g1, clear of h and i, as on the CT |
 | i | −25.3, −71.9 | measured: 26.4 mm from g, up and right seen from the back [F2008 Fig. 2], just inside the Saros spiral's 3 o'clock [J2020 §2] |
 | h | −16.89, −86.15 | chosen: meets g2 ~ h1 and h2 ~ i1, away from f, as on the CT |
 | p | 12.77, 79.07 | chosen: meets n2 ~ p1 and p2 ~ Callippic 60, away from m3 |
@@ -369,13 +369,12 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   2 mm only. `BackLayoutTests/axesStandWhereFragmentAsCTHasThem` holds them within 3.5 mm.
 - c's free direction is 193° clockwise from 12 o'clock seen from the front, measured on the CT
   (step 31; 150°, the middle of the clear directions, before).
-- f1's radii are the 2006 table's, 13.6 and 14.6 mm [F2006-SN Notes 3, p.14], not [F2021-SI
-  Table S8]'s outer 12.9 and inner 13.6, which looks like a misprint: the outer is the smaller,
-  12.9 repeats e6's inner in the row above, and the pitch and module follow from it. At 14.1 mm
-  f1's module is 0.532, 1% from e4's 0.526; the table's 0.499 is 5.4% off by its own reckoning
-  (owner, 2026-12-10; step 31). The 2006 table's two measures of the tips differ: the best-fit
-  outer circle, 14.6 ± 0.5 mm, which is drawn, and the mean radius to the tips, 14.0 ± 0.2. The CT can't tell the two sizes apart: e and f are 62.9 mm apart on it, read to
-  about 2 mm, against 62.7 for Table S8's pitch radii and 63.6 for these.
+- f1 is drawn at [F2021-SI Table S8]'s size with its two radii read the other way round: tips
+  13.6 mm, roots 12.9, pitch 13.2, module 0.499. The table prints the outer radius as 12.9 and
+  the inner as 13.6; its own pitch and module fit the swap. On Fragment A's CT f1's tips are
+  13.5 to 13.8 mm out and e and f 62.3 mm apart; drawn, they are 62.95 (49.5 + 13.2 and the
+  mesh allowance). Step 31 had drawn the 2006 table's larger size (tips 14.6 mm [F2006-SN
+  Notes 3, p.14]) before the CT was read for it (owner, 2026-12-11; step 34).
 - Saros starts at the top, as J2020 §2 and IAM2016's radii (left half larger) require, not at the
   bottom as F2006 had it (step 3a).
 - Both spirals' outer half circles are 72.25 mm, inside IAM2016's ranges, so the slots end at one

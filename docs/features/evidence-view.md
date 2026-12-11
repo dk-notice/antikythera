@@ -50,6 +50,8 @@ The two work together or apart. With both off every part has its plain material.
 
 ![The back with the plates hidden, tinted](evidence-back.png)
 
+(`--render evidence-back.png --date -204-05-12 --view back --plates front,circular,display --evidence on --size 800x600`.)
+
 ![The back dials tinted: the readings dark, the rest blue](evidence-dials.png)
 
 ## How to use it
