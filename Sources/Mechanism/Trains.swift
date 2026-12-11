@@ -136,7 +136,7 @@ public enum Trains {
     /// the back shafts, which carry their first arbor's gears and let others turn on them (e3 on
     /// e2's shaft). Following one would bring in another train: Venus's Mercury's, the Saros
     /// dial's the Moon's input.
-    static let bearings: Set<String> = nestedTubes.union(BackLayout.axes.map { Connections.shaft($0.name) })
+    static let bearings: Set<String> = nestedTubes.union(BackLayout.backShaftAxes.map { Connections.shaft($0.name) })
 
     /// The holder that carries the part round, if any: one that moves, and not a bearing.
     static func carrier(of entry: Connections.Connection, table: [String: Connections.Connection]) -> String? {

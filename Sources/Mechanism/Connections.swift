@@ -191,7 +191,7 @@ public enum Connections {
         // A shaft turns with the first arbor on its axis, in its bearing in the Main Plate, or for
         // f in the back plate (`BackLayout.shaft`, step 22). Axis b's is the central arbor, listed
         // with the front's parts: it turns with b3, not b1 (step 32).
-        for axis in BackLayout.axes where axis.name != "b" {
+        for axis in BackLayout.backShaftAxes {
             let first = BackGearing.all.first { BackLayout.axisName(of: $0.labels[0]) == axis.name }!
             part(shaft(axis.name), .backArbor, .turnsWith(first.labels[0]),
                  BackLayout.heldByBackPlate.contains(axis.name) ? "Back Plate" : "Main Plate")

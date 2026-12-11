@@ -132,7 +132,7 @@ final class MechanismScene {
         e4Post = try post(LunarTable.e4PostSpan)
         // Axis b's shaft is the central arbor, which runs on to the Moon pointer: `FrontDial`
         // draws it whole (step 32).
-        shafts = try BackLayout.axes.filter { $0.name != "b" }.map { axis in
+        shafts = try BackLayout.backShaftAxes.map { axis in
             let span = BackLayout.shaft(of: axis)
             return (Connections.shaft(axis.name),
                     Part(mesh: try renderer.upload(ShaftShape.mesh(radius: BackLayout.shaftRadius,
