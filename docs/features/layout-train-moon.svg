@@ -5,8 +5,8 @@
 <text x="-85.50" y="-152.50" font-family="Helvetica, Arial, sans-serif" font-size="3.00" fill="#222">Back face, seen from the back</text>
 <rect x="-85.50" y="-150.00" width="171.00" height="314.50" fill="#f4ecd8" stroke="#6b5a3a" stroke-width="0.4"/>
 <circle class="other-gear" cx="-24.40" cy="-65.00" r="15.00" fill="none" stroke="#cfc6b4" stroke-width="0.25"/>
-<circle class="other-gear" cx="-20.95" cy="72.95" r="14.10" fill="none" stroke="#cfc6b4" stroke-width="0.25"/>
-<circle class="other-gear" cx="-20.95" cy="72.95" r="7.80" fill="none" stroke="#cfc6b4" stroke-width="0.25"/>
+<circle class="other-gear" cx="-20.66" cy="72.07" r="13.20" fill="none" stroke="#cfc6b4" stroke-width="0.25"/>
+<circle class="other-gear" cx="-20.66" cy="72.07" r="7.80" fill="none" stroke="#cfc6b4" stroke-width="0.25"/>
 <circle class="other-gear" cx="-0.00" cy="79.50" r="13.90" fill="none" stroke="#cfc6b4" stroke-width="0.25"/>
 <circle class="other-gear" cx="-0.00" cy="79.50" r="4.50" fill="none" stroke="#cfc6b4" stroke-width="0.25"/>
 <circle class="other-gear" cx="16.89" cy="86.15" r="13.40" fill="none" stroke="#cfc6b4" stroke-width="0.25"/>

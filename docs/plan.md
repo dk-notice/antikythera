@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 33 done (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 34 (the back gears as found); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 34 done (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 35 (the spiral pointers' cap and bracket); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -89,19 +89,11 @@ The back half:
   done (table below). What it found is in step 38 (a 0.02 mm hair between faces kept the
   labels and the exploded view's order test working) and step 43 (the exploded view no
   longer separates the packed back gears).
-- **34 — The back gears as found** (owner, 2026-12-10, from an outside review of fidelity to
-  F2021, each point checked against the papers):
-  - **Solid gears:** no spokes but b1's. Today every gear with a root radius of 12 mm or more
-    gets four (`SpokeLayout.back`, step 4a's look-through choice), 13 surviving back gears and
-    the large front ones among them; no paper gives any other gear spokes. k1's axle, now "on
-    e3's first spoke", is re-placed on solid e3. First a look at e3 and e4 on the CT: e4
-    shows a rim about 6 mm wide round a differently textured middle (CT pass, 2026-12-11), so
-    "no spokes" is checked there before it is drawn.
-  - **f1 at Table S8's size** (owner, 2026-12-11, reopening step 31's choice of the 2006 size
-    with a new reason): tips 13.6 mm, roots 12.9, pitch 13.2, the table's two radii read the
-    other way round. On the CT its tips are 13.5 to 13.8 mm out and e and f 62.3 mm apart. f
-    moves about 1 mm with it. Tried and undone: the full test run passes. The "Surviving
-    gears" note in `research.md` and `layout.md` rewritten.
+- **34 — The back gears as found** (owner, 2026-12-10): done (table below). What it found: on
+  the CT e4's rim is about 8 mm wide, not the 6 seen in passing, and a 50-tooth gear inside it
+  stands about 24 mm from e, where k1 is drawn at a chosen 26.0; a block shows inside the ring
+  ([research.md](research.md#dimensions-and-rendering-references), "Depths and places on the
+  CT"). Neither is in a step.
 - **35 — The spiral pointers' cap and bracket** (owner, 2026-12-10, same review)
   [ASCE2014 §2.1, Figs. 3–5]: the shaft ends in a stepped cap between the Back Plate and the bar
   (today it passes through the bar), a two-sided bracket round the cap with the bar sliding
@@ -592,6 +584,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 31 | The back axes where Fragment A's CT has them: e right of b seen from the front, c at 193°, d beyond it, f following e, each within 3 mm of its place on the CT and held there by a test; f1 at the 2006 table's 13.6 / 14.6 mm; f's bearing kept in the back plate ([layout.md](features/layout.md), [frame.md](features/frame.md)) |
 | 32 | Shafts and tubes at their sizes: one central arbor 4.2 mm across from b3 to the Moon pointer, b1 and b2 turning on the fixed tube round it; every tube and Mercury's pipe hollow, the inner four with 0.35 mm walls to pass Venus's idler; holes in the gears on the central axis; Spoke B's and C's holes 6.6 and 4.3 mm across with arbors to fit ([front-gearing.md](features/front-gearing.md), [main-drive-wheel.md](features/main-drive-wheel.md), [frame.md](features/frame.md)) |
 | 33 | The back layers at the fragment's depths: each back gear at its own depth from Fragment A's CT, fitted to the published thicknesses, faces 0.02 mm apart, gears that are apart in plan sharing depth; the Main Plate 5.4 mm and the back plate 16.9 mm behind b1's middle (22.95 before; 16.2 ± 0.4 on the CT), the case 6 mm shallower; e3 and e4 one piece, k2 held by a bridge on a lug on e4's rim; b1's spacers in one ring and its brackets where the CT has them ([back-gearing-3d.md](features/back-gearing-3d.md), [frame.md](features/frame.md)) |
+| 34 | The back gears as found: every gear but b1 a solid disc (the four chosen spokes of step 4a gone), e3 checked whole on Fragment A's CT; e4 a ring with its inner edge from the CT, 41.4 mm from e, about 8 mm of rim; f1 at Table S8's size with its two radii swapped (tips 13.6 mm, roots 12.9, pitch 13.2), arbor f 0.9 mm nearer e ([back-gearing-3d.md](features/back-gearing-3d.md), [layout.md](features/layout.md)) |
 
 ## Batch-end checks
 

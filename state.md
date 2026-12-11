@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 33 done: the back layers at the fragment's depths; next is step 34)
+Updated: 2026-12-11 (step 34 done: the back gears as found; next is step 35)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -48,16 +48,20 @@ Keeping it short without losing anything:
   "Depths and places on the CT", "Mercury's and Venus's gears in the 2021 figures", "The 2021
   text read line by line against the model"). The axes, the layers' order, the Main Plate and
   every count, train and published size hold. What differs the owner agreed on 2026-12-11, and
-  it is in `docs/plan.md`: steps 33 and 38, and items in steps 34 (f1 at Table S8's size),
-  36, 39, 40 and 41. Step 33 done: each back gear at its own depth from the CT, fitted to the
+  it is in `docs/plan.md`: steps 33 and 38, and items in steps 34 (done), 36, 39, 40 and 41. Step 33 done: each back gear at its own depth from the CT, fitted to the
   published thicknesses, faces 0.02 mm apart; the back plate 16.9 mm behind b1's middle
   (22.95 before; 16.2 ± 0.4 on the CT: the owner kept the published thicknesses over
   thinning gears to reach it, 2026-12-11); e3 and e4 one piece with k2's bridge on a lug;
   b1's spacers and brackets where the CT has them
   ([back-gearing-3d.md](docs/features/back-gearing-3d.md), [frame.md](docs/features/frame.md)).
   It left the exploded view separating the packed back gears in a few groups, which step 43
-  takes (owner, 2026-12-11), and a hint for step 38 (the hair between faces). Next: step 34
-  (the back gears as found). Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
+  takes (owner, 2026-12-11), and a hint for step 38 (the hair between faces). Step 34 done:
+  every gear but b1 a solid disc (e3 checked whole on the CT); e4 a ring whose inner edge is
+  the CT's, eased 0.3 mm to clear k2; f1 at Table S8's size, its two radii swapped, f 0.9 mm
+  nearer e (owner, 2026-12-11: [back-gearing-3d.md](docs/features/back-gearing-3d.md),
+  [layout.md](docs/features/layout.md)). It left two parked ideas: k1 and k2 measured on the
+  CT, and telling apart gears that lie face to face (`docs/ideas.md`). Next: step 35 (the
+  spiral pointers' cap and bracket). Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has sixteen steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was

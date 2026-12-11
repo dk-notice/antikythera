@@ -100,7 +100,7 @@ All 30 surviving gears, measured on the 2005 X-ray CT. Teeth, pitch radius, thic
 | q1 | 20 (contrate) | 5.3 ± 0.2 (outer) \[F2006-SN Notes 3, p.14\] | – | – | – | 20 | definite |
 | r1 | 63 | 16.4 | 1.6 | 0.521 | (Venus idler 26) | 63 | definite |
 
-Meshing partners in brackets are hypothetical gears. Tip and root radii are also in Table S8 (e.g. b1 65.0 / 63.8 mm). r1 is the Fragment D gear; 61 of its teeth survive, which fixes 63 \[FJ2012 p.\~38; F2021-SI p.35\]. Where 2006 and 2021 differ (e5: best fit 52 in 2006, 50 in 2021), the 2021 count is the one the model uses. One size is taken from 2006 instead: Table S8 prints f1's outer radius as 12.9 mm and its inner as 13.6, the outer the smaller, and its pitch 13.2 and module 0.499 follow from them; the 2006 table has inner 13.6, outer 14.6 and tips at 14.0 ± 0.2 on average \[F2006-SN Notes 3, p.14\]. Table S8's 12.9 looks like a misprint (it is e6's inner radius, in the row above), so the app draws f1 at 13.6 / 14.6 mm, pitch 14.1, module 0.532, within 1% of e4's 0.526 (owner, 2026-12-10; step 31). Fragment A's CT has since been read for it (2026-12-11, "Depths and places on the CT" below): f1's tips are 13.5 to 13.8 mm out, which fits Table S8 with its two radii swapped (outer 13.6, inner 12.9), not the 2006 size; the app draws the 2006 size until step 34 (owner, 2026-12-11).
+Meshing partners in brackets are hypothetical gears. Tip and root radii are also in Table S8 (e.g. b1 65.0 / 63.8 mm). r1 is the Fragment D gear; 61 of its teeth survive, which fixes 63 \[FJ2012 p.\~38; F2021-SI p.35\]. Where 2006 and 2021 differ (e5: best fit 52 in 2006, 50 in 2021), the 2021 count is the one the model uses. One size is read against the table's print: Table S8 gives f1's outer radius as 12.9 mm and its inner as 13.6, the outer the smaller, with pitch 13.2 and module 0.499. The app draws the two swapped, tips 13.6 and roots 12.9, which the table's own pitch and module fit, and which Fragment A's CT bears out (2026-12-11, "Depths and places on the CT" below): f1's tips are 13.5 to 13.8 mm out and e and f 62.3 mm apart. The 2006 table has inner 13.6, outer 14.6 and tips at 14.0 ± 0.2 on average \[F2006-SN Notes 3, p.14\]; step 31 drew that size, taking 12.9 for a misprint, before the CT was read for it (owner, 2026-12-11; step 34).
 
 ## Gear trains
 
@@ -395,14 +395,24 @@ d1, g2 and h2 are too small for the tooth fit; g2, h1 and h2 were placed on leve
   13.8 mm out and roots about 12.7 (±0.4, the center being fitted from a short arc), and e and
   f stand 62.3 mm apart. That fits Table S8's f1 with its two radii read the other way round
   (outer 13.6, inner 12.9, pitch 13.2: 49.5 + 13.2 = 62.7), and not the 2006 table's size the
-  model has used since step 31 (tips 14.6; e to f 63.85). See "Surviving gears". Tried and
-  undone: with f1 at tips 13.6, roots 12.9 and pitch 13.2 the full test run passes.
-- **Seen in passing** (not measured): d2, m1, b2 and the l gears look solid; e4 shows a rim
-  about 6 mm wide round a differently textured middle, so whether e3 and e4 are solid needs a
-  look before step 34 draws them so.
+  model used from step 31 to step 34 (tips 14.6; e to f 63.85). See "Surviving gears". Drawn
+  so since step 34.
+- **Seen in passing** (not measured): d2, m1, b2 and the l gears look solid.
+- **e3 is a whole disc and e4 a ring** (step 34, slabs leveled to each gear's own depth): at
+  e3's depth the metal runs unbroken from the teeth to the hub over all that survives, with no
+  opening where a spoked wheel would have one. At e4's depth there is a toothed ring and,
+  inside it, empty of e4's metal, the 50-tooth gears. The ring's inner edge is a circle round
+  e over 115° of it: 396 to 399 pixels out (40.0 to 40.3 mm) at the ring's middle depth and
+  in front of it, a few pixels less near its back face, where its
+  teeth's half-height is 480 pixels out (48.5 mm; pitch radius 49.5 published, so the scan
+  reads e4 about 2% small). Counted in from the published roots the rim is 8.0 mm wide and its
+  inner edge 41.1 mm from e. Drawn at 41.4 mm since step 34, 0.3 mm outside that, to clear k2
+  where the model places it. Also at e4's depth, inside the ring: a 50-tooth gear about 24 mm
+  from e (k1 is drawn 26.0 mm out, chosen), and a rectangular block about 9 by 11 mm, about
+  27 mm from e, which none of the papers read here names. Neither was measured.
 
 The slice pixels, the tools and the marked pictures are beside the scan, outside git
-(`reference/PAK2018-CT/places-check/`).
+(`reference/PAK2018-CT/places-check/`; step 34's three in `step34/`).
 
 **Mercury's and Venus's gears in the 2021 figures** (research session, 2026-12-11)
 
