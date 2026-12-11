@@ -4,7 +4,7 @@
 
 A setting, Lettering, engraves the dials' words in Greek capitals as the plates have them (the
 default) or in English. The English is what the edition's translation says [IAM2016 §3.4, §4.4],
-cut in the same places, at the same height, in the same engraved style:
+cut in the same places, at the same height, in the same engraved style (a numeral, as the D-plate's ΜΕ, is written in digits):
 
 | Where | Greek | English |
 |---|---|---|
@@ -46,7 +46,7 @@ scripts/control.sh lettering english
 - **Mechanism holds the words.** Each function that places a dial's words
   (`FrontDialLayout.signLettering`, `monthLettering`, `AgeOfTheMoonScale.lettering`,
   `BackDialLayout.monthLettering(cell:)`, `skippedDayLettering`, `gamesLettering`,
-  `exeligmosLettering`, `glyphMark`) takes a `LetteringLanguage`. It places the Greek line first,
+  `exeligmosLettering`, `glyphMark`, and `FragmentD.letters` for the D-plate's numeral) takes a `LetteringLanguage`. It places the Greek line first,
   then swaps the words (`Lettering.saying`), so an English line stands exactly where its Greek line
   does, with its height and room. `EnglishLettering` holds the English words and their sources.
 - **Month names are spelled, not looked up.** `EnglishLettering.transliterated` turns a name's
@@ -122,7 +122,7 @@ setting picks.
   `ParapegmaInscription.swift`: each one's `englishLettering` (step 27j).
 - `Sources/Mechanism/LetteringLanguage.swift`: `EnglishLettering.typed` and `fitted`, shared by
   all four.
-- `Sources/AntikytheraApp/`: `FrontDial.swift`, `MechanismScene.swift` (both languages' meshes),
+- `Sources/AntikytheraApp/`: `FrontDial.swift`, `MechanismScene.swift`, `FrontGearTrains.swift` (both languages' meshes),
   `Viewer.swift`, `ControlCommand.swift`, `LaunchOptions.swift`, `SavedSettings.swift`,
   `SettingsPanel.swift`, `AntikytheraApp.swift` (the View menu), `Movie.swift`.
 

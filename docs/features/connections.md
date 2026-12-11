@@ -97,8 +97,7 @@ options (the lunar-day pointer by default).
   One train at a time follows both ([one-train.md](one-train.md)).
 - **Held only by a hypothetical part.** A part that survives or is reconstructed, held by a
   hypothetical one, is marked so. Hiding the hypothetical parts (`--hypothetical hidden`) leaves it
-  held by nothing drawn, which is allowed: b1, b2 and the central arbor (the fixed tube), r1 (its
-  arbor).
+  held by nothing drawn, which is allowed: b1, b2 and the central arbor (the fixed tube).
 - **b1 and b2 turn on the fixed tube** [F2021-SI §6.2.6]; b3 is held by the central arbor, which
   turns with b3 and is held by the fixed tube.
 - `--connections` builds the scene at the epoch with every plate shown to learn which parts are
@@ -129,7 +128,7 @@ printout test runs `--dragon-hand off`, and `--calendar-ring 354` for the unplan
 - `everyChainOfHoldersEndsAtTheCase`: holders never loop and end at the wooden case
   ([case.md](case.md)), the one part that holds itself (step 23a).
 - `hidingHypotheticalPartsLeavesOnlyMarkedPartsUnheld`: with the hypothetical parts hidden, every
-  part that loses its holder is one the printout marks, e4 and arbor k2 among them.
+  part that loses its holder is one the printout marks.
 - `spokeFixingsHoldWhatThe2021ModelSays`: Venus's arbor held by its bracket, on Spoke C's flat, on
   b1; Mercury's arbor turning with b1, 72 and 89 on the pipe, 89 turning with it; the spoke rivets
   on the central disk; no gap left for step 16. Mercury's arbor made to turn with its 72 failed it
@@ -158,7 +157,7 @@ reference image stayed the same, and so did every evidence class (`EvidenceViewT
 
 - Holes are not part of the audit. The Main Plate and the back plate have holes for the arbors
   ([frame.md](frame.md)), and the case has the crank's hole in its right wall and the slots for the
-  Back Cover's bolts ([case.md](case.md)); none are drawn for studs, tenons, rivets or the catches' thumb buttons.
+  Back Cover's bolts ([case.md](case.md)); the Strap and the D-plate have holes for r1's arbor, and the pillars' ends and Spoke D's block are pierced ([front-gearing.md](front-gearing.md)); none are drawn for studs, tenons, rivets or the catches' thumb buttons.
 - A part drawn under a name missing from the table shows as hypothetical (pale in the evidence
   tint, hidden by `--hypothetical hidden`) until it is added; `ConnectionAuditTests` fails
   meanwhile.

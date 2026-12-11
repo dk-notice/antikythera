@@ -523,7 +523,7 @@ surviving) agree. What differs or is open:
 - The "curved and profiled plate that supports the Zodiac scale", soldered to its back
   [F2021-SI §5.5.1, Fig. S15].
 
-*In the text, and drawn since step 36 (Fragment D)*
+*In the text, and drawn since step 36*
 
 - r1's arbor, squared in the disk and the gear and round beyond, its cross hole and pin past
   the D-plate and its tip "finished in a shallow dome" [F2021-SI §5.4]. The text gives no

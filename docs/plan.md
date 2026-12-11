@@ -101,8 +101,9 @@ The back half:
   pointers' tails barely show past their wider hubs (`docs/tweaks.md`).
 - **36 — b1 and Fragment D in finer detail** (owner, 2026-12-10): done (table below). What it
   found: r1's arbor is 5.2 mm across on [F2021-SI Fig. S14], not the 1.2 mm chosen in step 7c,
-  and its end needs a hole in the Strap; both follow r1's place, for step 38. One thing parked,
-  in no step: one-train view leaves out the new pins and rivets (`docs/tweaks.md`).
+  and its end needs a hole in the Strap; both follow r1's place, for step 38. Two things parked,
+  in no step: one-train view leaves out the new pins and rivets, and no docs picture was
+  re-made (`docs/tweaks.md`).
 - **37 — Back markings corrected** (owner, 2026-12-10, same review):
   - **Saros "3" and "4" left blank** (owner, 2026-12-10, reopening that morning's "stay digits":
     F2014-SI itself says the real symbols "would not have been at all likely" to look so): the

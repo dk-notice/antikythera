@@ -95,7 +95,8 @@ Fragment D's, and so is the arbor that joins them, drawn as the supplement descr
   1.2 mm, chosen.
 - Beyond the plate a cross pin, 0.8 mm across and 7.4 mm long, lies 0.15 mm clear of the plate's
   front ("a cross hole through the arbor where a pin would have held the plate in place"), and
-  the tip is "finished in a shallow dome", 0.4 mm high. Pin and dome sizes are chosen.
+  the tip is "finished in a shallow dome", 0.4 mm high. The pin is near what Fig. S14 draws
+  (about 0.7 by 7.5 mm); the dome's height is chosen.
 - The tip ends 1.5 mm beyond the D-plate, inside the Strap's 1.6 mm: Venus's arbors are
   "recessed below the level of the Strap" [F2021-SI §6.2.8]. So the Strap has a round hole over
   it, 4.0 mm in radius, wide enough for the pin to turn in (chosen; no source draws the hole).
@@ -178,8 +179,8 @@ gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
   (`tubesNestRoundTheCentralArborOutToThePublishedRadius`); the gears on their published bearings and pin distances; meshing gears
   at least their pitch radii apart and close enough to mesh; the layers inside the 15.0 mm space
   with at least 0.15 mm between them; each pin inside its follower's slot at 401 dates; Venus's
-  arbors on the D-plate; at those dates, no gear, arbor, tube, disk, pin, follower, bar, block,
-  D-plate, pillar, central disk, spoke rivet, Spoke C's flat, Venus's bracket or Mercury's pipe
+  arbors on the D-plate, r1's bearing a millimeter inside its edges; at those dates, no gear, arbor, tube, disk, pin, follower, bar, block,
+  D-plate, pillar, central disk, spoke rivet, Fragment D's rivets (the circle they sweep), Spoke C's flat, Venus's bracket or Mercury's pipe
   touching a part it isn't meant to; every gear, disk, arbor and tube within b1's tip circle at
   the epoch (a follower's arm modeled from half a millimeter inside its hub, where it really starts); Venus's bracket on Spoke C's flat, its arm past the arbor and in front of the 34,
   the arbor up into it, the arm wider than the arbor (`venusBracketStandsOnSpokeCsFlatAndHoldsItsArbor`); Mercury's arbor in
@@ -204,8 +205,8 @@ gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
 - Looked at, in the window over the control channel with the hypothetical parts hidden: the
   block's taper and hole from the side; a short and a long pillar's pierced end with its pin on
   the plate; the domed tip and pin in the Strap's hole; the three rivet heads on the disk's back
-  in the exploded view. The letters weren't seen: the Strap covers them, in the exploded view
-  too from every angle tried (one-off, step 36).
+  in the exploded view. The letters weren't seen: the Strap covers them, and no camera angle
+  tried in the exploded view got between the two plates (one-off, step 36).
 - `FrontGearMeshTests`: each meshing pair's teeth, at their angles, never cross at 241 moments.
 - `FrontDialStackTests`: b0 clears the lunar-day pointer's and the Dragon Hand's hubs below it
   and stays under the Moon pointer, with every combination of the optional pointers.
@@ -241,7 +242,7 @@ gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
 Pale bronze marks the hypothetical parts: the gears but r1, the arbors but r1's, Mercury's pipe,
 Venus's bracket, the planets' pins, followers, Mercury's disk, the bar, b0, the tubes and the
 Strap. Bronze marks what survives: r1, Venus's disk, the D-plate, their arbor and rivets
-(Fragment D), Spoke D's block, Spoke C's raised flat, b1's central disk and rivets, the pillars,
+(Fragment D), Spoke D's block, Spoke C's raised flat and bearing ring, b1's central disk and rivets, the pillars,
 and q1 (Fragment C). The pillars' pins and the arbor's cross pin are lost, reconstructed from
 their holes, and bronze too; the evidence view tints them blue.
 
@@ -260,8 +261,8 @@ their holes, and bronze too; the evidence view tints them blue.
   "Mercury's and Venus's gears in the 2021 figures").
 - The stack is looser than the text's: every layer stands 0.175 mm from the next, where the
   paper has Venus's disk and r1 "riveted together", the D-plate "soldered to the Strap", and a
-  "close-packed design" throughout [F2021-SI §5.4, §5.5.2]. The D-plate is a plain rectangle
-  with r1 on its middle line; the paper reconstructs it "as asymmetrical", its straight edge
+  "close-packed design" throughout [F2021-SI §5.4, §5.5.2]. The D-plate is a rectangle
+  with r1's bearing on its middle line; the paper reconstructs it "as asymmetrical", its straight edge
   about 3 mm longer on one side of the arbor, to carry the idler 26. Mercury's 40 and 20 arbors end at the Strap's back face; the paper lets them come
   through. The mean Sun's bar lies flat across the top of Spoke D's block, 2 mm above the
   block's hole, with no pin. Checked on 2026-12-11; step 38 joins them, the other gaps staying (owner, 2026-12-11); the

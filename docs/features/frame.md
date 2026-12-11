@@ -151,7 +151,8 @@ arbors stay.
 - Gears on the central axis have a hole for the tube or arbor they sit on (b1, b2 and the fixed
   gears 51 and 49 as wide as the fixed tube's outside, the nodes' 48 as wide as its tube's bore;
   b3 is fixed on the arbor and has none). Gears on other arbors have no hole: gear and arbor
-  overlap there.
+  overlap there, but for r1 and Venus's disk, which have Fragment D's square hole
+  ([front-gearing.md](front-gearing.md)).
 - The Main Plate, the brackets and the spacers carry no label ([labels.md](labels.md)): none is
   in `PartLabel`'s list.
 

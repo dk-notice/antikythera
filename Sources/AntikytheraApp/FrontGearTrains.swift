@@ -15,7 +15,9 @@ import simd
 /// Hypothetical parts are pale bronze (CLAUDE.md, "Code style for this project"), the Strap too,
 /// though its class is reconstructed (`Evidence.Part.strap`): none survives, it is inferred from
 /// the short pillars' shoulders [F2021-SI §5.2, §6.2.2]. r1 and its
-/// disk and plate (Fragment D), Spoke D's block and the pillars survive and are bronze. The Dragon Hand's train
+/// disk, plate, arbor and rivets (Fragment D), Spoke D's block, Spoke C's bearing ring and the
+/// pillars survive and are bronze; the pillars' pins and the arbor's cross pin, lost, are
+/// reconstructed from their holes and bronze too (step 36). The Dragon Hand's train
 /// is drawn only when the hand is fitted.
 @MainActor
 struct FrontGearTrains {
