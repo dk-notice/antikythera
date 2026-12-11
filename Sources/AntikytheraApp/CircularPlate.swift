@@ -79,7 +79,8 @@ struct CircularPlate {
         tubes = try CircularPlateLayout.Tube.allCases.map { tube in
             let ring = rings[tube]!
             let start = layout.tubeStart(tube), end = FrontDial.armMiddle(ring)
-            return (tube, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: layout.tubeRadius(tube), length: end - start)),
+            return (tube, Part(mesh: try renderer.upload(RingShape.mesh(inner: layout.tubeBore(tube), outer: layout.tubeRadius(tube),
+                                                                        thickness: end - start)),
                                z: (start + end) / 2))
         }
     }

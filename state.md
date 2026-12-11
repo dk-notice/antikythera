@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 31 done: the back axes where Fragment A's CT has them)
+Updated: 2026-12-11 (step 32 done: shafts and tubes at their sizes)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -36,7 +36,14 @@ Keeping it short without losing anything:
   `docs/research.md` and in the step that uses it. Step 31 done: e, c, d and f moved to the CT's
   sides, each within 3 mm of its place there and held by a test; f1 at the 2006 table's size;
   f's bearing kept in the back plate (owner, 2026-12-10: [layout.md](docs/features/layout.md),
-  [frame.md](docs/features/frame.md)). Next step 32, shafts and tubes at their sizes. Then
+  [frame.md](docs/features/frame.md)). Step 32 done: one central arbor 4.2 mm across from b3 to
+  the Moon pointer, b1 and b2 on the fixed tube, every tube hollow, holes in the gears on the
+  axis, Spoke B's and C's holes and arbors at their measured sizes. It found Venus's idler 26
+  nearer the axis than the 2021 render draws it, so the inner four tubes have 0.35 mm walls
+  (owner, 2026-12-11: [front-gearing.md](docs/features/front-gearing.md)). Next a research
+  session, not a numbered step (owner, 2026-12-11): the back half's depths and directions
+  checked on the CT, and Mercury's and Venus's pin gears and idlers against the 2021 figures
+  (`docs/plan.md`, after step 32); then step 33, the back gears as found. Then
   batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has fourteen steps before its checks, past the 3–5 rule, kept together as one fidelity
@@ -145,6 +152,10 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 - Every mesh the scene uploads must be closed (touching closed pieces allowed), since the cutaway
   draws each cut part's inside as its cut face: a new shape or part must keep
   `CutawayTests/everyDrawnMeshIsClosed` passing.
+- Only the central arbor and what is fixed on it (b3, the Moon pointer, the Moon disc) is solid
+  on the central axis: a new gear, hub, tube or plate round it needs a hole no narrower than
+  the arbor (`FrontGearLayout.centralBore` for a gear), or
+  `CutawayTests/onlyTheCentralArborAndWhatIsFixedOnItIsSolidOnTheAxis` fails.
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   panel (`SettingsPanelTests`); a new option that changes which parts are drawn goes in
@@ -217,6 +228,12 @@ Changes to how we work that aren't specific to this project, to copy back into
   with the request to approve the result, not after the merge. (Step 31 re-made two pictures
   with parked entries unnoticed, and had left the plan check for the end, until the owner
   asked; Claude's own reading of it, 2026-12-11.)
+
+- `/next-step`, step 2: a recommended change that sets a size or a place is tried before it is
+  proposed (the number put in, the tests that check fit run, then undone), and the proposal
+  says what the trial showed. (Step 32's proposal recommended a tube spacing that the
+  collision test refused once built, so the owner had to decide twice; Claude's own reading of
+  it, 2026-12-11.)
 
 ## Where things are
 

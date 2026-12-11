@@ -87,7 +87,7 @@ struct FrontDial {
         }
     }
     /// The outside of whatever passes through a ring's hub: the next ring's tube, or for
-    /// Mercury's, the nodes' tube (the widest of the mean Sun's, the nodes' and the Moon's arbor).
+    /// Mercury's, the nodes' tube (the widest of the mean Sun's, the nodes' and the central arbor).
     static func passingThrough(ring name: String) -> Double {
         let next = displayOrder.firstIndex(of: name)! + 1
         return next < displayOrder.count ? tubeRadius(ofRing: displayOrder[next]) : FrontGearLayout.tubeRadius(.nodes)
@@ -111,11 +111,12 @@ struct FrontDial {
         return RingShape.held(inner: edges.lowerBound, outer: edges.upperBound, thickness: ringThickness, hub: hub(name),
                               arms: armCount, armWidth: armWidth, armThickness: armLayerThickness(name), armDrop: armDrop(name))
     }
-    /// The central Moon arbor, out through the tubes to the Moon pointer.
-    static let moonArborRadius = 1.5      // chosen (step 6b)
-    /// b0's hole, on the end of the mean Sun's tube: the Moon's arbor passes up through it, so
+    /// The central arbor, one shaft from b3 behind the Main Plate out through every tube to the
+    /// Moon pointer (step 32; until then a thinner shaft behind b1 and another in front).
+    static var arborBack: Double { BackLayout.shaft(of: BackLayout.axis("b")).lowerBound }
+    /// b0's hole, on the end of the mean Sun's tube: the central arbor passes up through it, so
     /// just clear of the arbor, inside the tube's bore (step 19b).
-    static let b0Bore = moonArborRadius + FrontDialLayout.displayClearance
+    static let b0Bore = BackLayout.centralArborRadius + FrontDialLayout.displayClearance
 
     static var displayFront: Double { ringFront }
     /// The top of the stones, all on rings at one depth: the pointers start above it.
@@ -336,8 +337,8 @@ struct FrontDial {
             (dragonHand, Part(mesh: try renderer.upload(PointerShape.lunarDayMesh(hub: FrontDialLayout.lunarDayHub(dragonHand: dragonHand))),
                               z: Self.lunarDayMiddle, material: .darkPaleBronze, name: "lunar-day pointer"))
         })
-        let arborFrom = Self.armMiddle("date"), arborTo = Self.moonMiddle
-        arbor = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: Self.moonArborRadius, length: arborTo - arborFrom)),
+        let arborFrom = Self.arborBack, arborTo = Self.moonMiddle
+        arbor = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: BackLayout.centralArborRadius, length: arborTo - arborFrom)),
                      z: (arborFrom + arborTo) / 2, material: .bronze, name: "central arbor")
         halfSphere = try renderer.upload(SphereShape.hemisphere(radius: FrontDialLayout.moonSphereDiameter / 2))
         earthDome = try renderer.upload(SphereShape.dome(radius: FrontDialLayout.earthDomeRadius, height: FrontDialLayout.earthDomeHeight,
@@ -346,7 +347,7 @@ struct FrontDial {
                                                          postBase: -FrontDialLayout.earthDomeRimLift))
         moonDisc = try renderer.upload(PointerShape.moonDiscMesh())
         unitTube = try Dictionary(uniqueKeysWithValues: [FrontGearLayout.Tube.meanSun, .nodes].map {
-            ($0, try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.tubeRadius($0), length: 1)))
+            ($0, try renderer.upload(RingShape.mesh(inner: FrontGearLayout.tubeBore($0), outer: FrontGearLayout.tubeRadius($0), thickness: 1)))
         })
         let b0Spec = FrontGearing.gear("b0").spec
         b0 = Part(mesh: try renderer.upload(GearShape.mesh(for: b0Spec, spokes: nil, bore: Self.b0Bore)), z: Self.b0Middle, material: .paleBronze,
@@ -355,8 +356,10 @@ struct FrontDial {
         // q1's teeth stand on its front: only its back, where its axle leaves, can carry a label.
         var q1Face = GearLabels.Face(mesh: q1, spec: FrontGearing.q1, radius: FrontGearing.q1.tipRadius, clearOf: FrontDialLayout.phaseAxleRadius)
         q1Face.faces = [true]
+        // b0 sits on the end of the mean Sun's tube, which reaches its middle: its label keeps
+        // clear of the tube (step 32).
         gearFaces = [GearLabels.Face(mesh: b0.mesh, spec: b0Spec, outline: GearShape.outline(for: b0Spec, spokes: nil, bore: Self.b0Bore),
-                                     clearOf: 0),
+                                     clearOf: FrontGearLayout.tubeRadius(.meanSun)),
                      q1Face]
         let axle = FrontDialLayout.phaseAxleSpan
         phaseAxle = try renderer.upload(ShaftShape.mesh(radius: FrontDialLayout.phaseAxleRadius, length: axle.upperBound - axle.lowerBound))
@@ -470,7 +473,7 @@ struct FrontDial {
         items.append(draw(moonPointer, Self.turned(dials: dials.moonPointer, z: moonPointer.z + lift)))
         // The central arbor reaches the Moon pointer, so it rises with the lift: stretched along z.
         var arborPlace = Self.turned(dials: 0, z: arbor.z + lift / 2)
-        arborPlace.columns.2 *= Float((Self.moonMiddle + lift - Self.armMiddle("date")) / (Self.moonMiddle - Self.armMiddle("date")))
+        arborPlace.columns.2 *= Float((Self.moonMiddle + lift - Self.arborBack) / (Self.moonMiddle - Self.arborBack))
         items.append(draw(arbor, arborPlace))
         // The mean Sun's tube reaches b0 under the Moon pointer; the nodes' reaches the Dragon Hand.
         items.append(tube(.meanSun, from: FrontGearLayout.tubeStart(.meanSun), to: Self.b0Middle + lift))

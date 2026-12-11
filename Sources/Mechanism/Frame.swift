@@ -29,19 +29,20 @@ public enum Frame {
     public static let mainPlate: (minX: Double, maxX: Double, minY: Double, maxY: Double) = (
         -mainPlateWidth / 2, mainPlateWidth / 2, BackLayout.plate.minY, BackLayout.plate.maxY)  // height chosen (step 22)
 
-    /// The holes drilled through the Main Plate, as wide as a shaft: where an arbor passes through
-    /// (b, d, m) or ends at the plate's back face (l, c). An arbor that starts behind the plate
-    /// ends half way into it, in a bearing not drilled through (`BackLayout.shaft`). The fixed
-    /// tube stands on the plate's front face round b's hole.
-    public static var mainPlateHoles: [PlanePoint] {
+    /// The axes with a hole drilled through the Main Plate, each as wide as its shaft
+    /// (`BackLayout.shaftRadius(of:)`): where an arbor passes through (b, d, m) or ends at the
+    /// plate's back face (l, c). An arbor that starts behind the plate ends half way into it, in
+    /// a bearing not drilled through (`BackLayout.shaft`). The fixed tube stands on the plate's
+    /// front face round b's hole, which the central arbor comes through.
+    public static var mainPlateHoles: [BackLayout.Axis] {
         BackLayout.axes.filter {
             let shaft = BackLayout.shaft(of: $0)
             return shaft.lowerBound <= BackLayout.mainPlateBack && shaft.upperBound >= BackLayout.mainPlateFront
-        }.map(\.position)
+        }
     }
 
     /// The holes in the back plate: the arbors that carry a dial's pointer out through it.
-    public static var backPlateHoles: [PlanePoint] { BackLayout.axes.filter(\.carriesDial).map(\.position) }
+    public static var backPlateHoles: [BackLayout.Axis] { BackLayout.axes.filter(\.carriesDial) }
 
     // MARK: b1's brackets
 

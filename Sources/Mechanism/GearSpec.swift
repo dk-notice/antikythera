@@ -6,6 +6,8 @@ public struct GearSpec: Sendable, Equatable {
         public let spoke: Int
         /// The center's distance from the gear's axis.
         public let radius: Double
+        /// How wide the hole is.
+        public let diameter: Double
     }
 
     /// A flat patch on a spoke: `width` across the spoke, `length` along it, centered `radius`
@@ -89,7 +91,9 @@ public struct GearSpec: Sendable, Equatable {
     /// Teeth and sizes [F2021-SI Table S8, p.23]. Its four spokes A, B, C, D stand at 1, 4, 7 and
     /// 10 o'clock in Fragment A [F2021-SI §5.1, Fig. S9], and unturned b1 is taken that way;
     /// `MainDrive.turnsAtEpoch` turns it from there so the Date pointer reads the mean Sun. Spokes
-    /// B and C have round holes 27.0 and 25.6 mm from the axis [F2021-SI Fig. S12]. The spokes are
+    /// B and C have round holes 27.0 and 25.6 mm from the axis [F2021-SI Fig. S12], 6.6 and 4.3 mm
+    /// across [FJ2012 §2.6: Spoke B's "inner diameter", inside a ring 9.7 mm across; Spoke C's
+    /// "central hole", inside a ring 18.1 mm across set into the spoke; the rings aren't drawn]. The spokes are
     /// 15.0 mm wide, and the rim begins 56.0 mm from the axis, by FJ2012's measure of Spoke C's
     /// raised flat: "the full width of the spoke", 17.8 mm from 38.2 mm out "to the circumference
     /// ring" [FJ2012 §2.6]; the 2021 papers give no rim radius. The flats themselves (`flats`) are
@@ -100,7 +104,8 @@ public struct GearSpec: Sendable, Equatable {
         label: "b1", teeth: 223, module: 0.578, pitchRadius: 64.4, tipRadius: 65.0, rootRadius: 63.8,
         thickness: 2.7, spokes: 4, firstSpoke: Double.pi / 6,                     // [F2021-SI Table S8, §5.1]
         spokeWidth: 15.0, rimInnerRadius: 38.2 + 17.8,                             // [FJ2012 §2.6]
-        bearings: [Bearing(spoke: 1, radius: 27.0), Bearing(spoke: 2, radius: 25.6)],  // [F2021-SI Fig. S12]
+        bearings: [Bearing(spoke: 1, radius: 27.0, diameter: 6.6),                 // [F2021-SI Fig. S12b; FJ2012 §2.6]
+                   Bearing(spoke: 2, radius: 25.6, diameter: 4.3)],                // [F2021-SI Fig. S12c; FJ2012 §2.6]
         flats: [SpokeFlat(spoke: 0, radius: 31.6, width: 10.5, length: 10.3, height: -1.1),   // [F2021-SI Fig. S12a]
                 SpokeFlat(spoke: 2, radius: 46.2, width: 14.2, length: 12.0, height: 1.1)])   // [F2021-SI Fig. S12c]
 

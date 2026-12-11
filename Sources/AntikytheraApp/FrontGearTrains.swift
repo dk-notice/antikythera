@@ -65,14 +65,21 @@ struct FrontGearTrains {
                 let spokes = pinGears[spec.label].map { planet in
                     // A pin gear on its stud's hub (Mars's, Jupiter's) has a bore for the hub.
                     CircularPlateLayout.pinGearIsOnHub(planet)
-                        ? SpokeLayout(rimInnerRadius: CircularPlateLayout.studHubRadius(planet), spokeWidth: 0, hubRadius: 0,
-                                      bearingDiameter: 0, count: 0)
+                        ? SpokeLayout(rimInnerRadius: CircularPlateLayout.studHubRadius(planet), spokeWidth: 0, hubRadius: 0, count: 0)
                         : nil
                 } ?? SpokeLayout.back(for: spec)
-                mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: spokes))
-                outline = GearShape.outline(for: spec, spokes: spokes, bore: nil)
+                // A gear on the central axis has a hole for its tube (step 32).
+                let bore = FrontGearLayout.centralBore(of: spec.label)
+                mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: spokes, bore: bore))
+                outline = GearShape.outline(for: spec, spokes: spokes, bore: bore)
             }
-            var face = GearLabels.Face(mesh: mesh, spec: spec, outline: outline, clearOf: FrontGearLayout.arborRadius)
+            // A label keeps clear of what passes through its gear: its tube, its arbor, or for
+            // Mercury's 72 and 89 the pipe they turn on.
+            let arbor = FrontGearLayout.arbor(of: spec.label)
+            let through = FrontGearLayout.centralBore(of: spec.label)
+                ?? (arbor == "Mercury" ? FrontGearLayout.pipeRadius : arbor.map(FrontGearLayout.radius(ofArbor:)))
+                ?? FrontGearLayout.arborRadius
+            var face = GearLabels.Face(mesh: mesh, spec: spec, outline: outline, clearOf: through)
             // The fixed 56's front lies against the Sub-Plate it is riveted to
             // (`CircularPlateLayout.subPlateSpan` begins at its layer's top): only its back shows.
             if spec.label == "fixed gear 56" { face.faces = [true] }
@@ -82,7 +89,7 @@ struct FrontGearTrains {
         }
         self.gearFaces = gearFaces
         arbors = try FrontGearLayout.arbors.map { arbor in
-            (arbor, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.arborRadius,
+            (arbor, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.radius(ofArbor: arbor.name),
                                                                    length: arbor.span.upperBound - arbor.span.lowerBound)),
                          z: (arbor.span.lowerBound + arbor.span.upperBound) / 2, material: .paleBronze, name: Connections.arbor(arbor.name)))
         }
@@ -174,8 +181,8 @@ struct FrontGearTrains {
                                                                     thickness: bracket.armSpan.upperBound - bracket.armSpan.lowerBound)),
                           z: (bracket.armSpan.lowerBound + bracket.armSpan.upperBound) / 2, material: .paleBronze, name: "Venus bracket")
         let pipe = FrontGearLayout.mercuryPipe
-        mercuryPipe = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.pipeRadius,
-                                                                     length: pipe.span.upperBound - pipe.span.lowerBound)),
+        mercuryPipe = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.arborRadius, outer: FrontGearLayout.pipeRadius,
+                                                                    thickness: pipe.span.upperBound - pipe.span.lowerBound)),
                            z: (pipe.span.lowerBound + pipe.span.upperBound) / 2, material: .paleBronze, name: "Mercury pipe")
         tubes = try [FrontGearLayout.Tube.fixed, .mercury, .venus].map { tube in
             let from = FrontGearLayout.tubeStart(tube)
@@ -184,7 +191,8 @@ struct FrontGearTrains {
             case .venus: FrontDial.armMiddle("venus")
             default: FrontGearLayout.fixedTubeEnd
             }
-            return (tube, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.tubeRadius(tube), length: to - from)),
+            return (tube, Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.tubeBore(tube),
+                                                                        outer: FrontGearLayout.tubeRadius(tube), thickness: to - from)),
                                z: (from + to) / 2, material: .paleBronze, name: Connections.tube(tube)))
         }
     }

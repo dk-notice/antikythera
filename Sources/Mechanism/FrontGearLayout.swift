@@ -146,7 +146,7 @@ public enum FrontGearLayout {
     }
 
     /// The arbors off the center, each with the depths it spans: the planets' and the nodes' first
-    /// arbors stand on b1, in Spoke B's and C's bearings and on Spoke A's flat [F2021-SI Fig. S12],
+    /// arbors stand in b1, in Spoke B's and C's bearings and in Spoke A's flat [F2021-SI Fig. S12],
     /// up to their top gear; Mercury's idler and pin gear turn in the Strap [F2021 Fig. 5d], Venus's
     /// in the D-plate [F2021-SI §5.4], down to their gear or disk.
     public struct Arbor: Sendable, Equatable {
@@ -156,6 +156,17 @@ public enum FrontGearLayout {
     }
 
     public static let arborRadius = 0.6  // chosen: not published (step 7c)
+    /// An arbor's radius: the nodes' fills Spoke B's bearing ("their arbor exactly matches the
+    /// large bearing on Spoke B" [F2021-SI §6.2.7]) and Venus's long arbor Spoke C's hole, where
+    /// 44 "must turn in the bearing on Spoke C" [F2021-SI p.36], each as wide as FJ2012 measured
+    /// its hole (`GearSpec.b1.bearings`, step 32); the others `arborRadius`.
+    public static func radius(ofArbor name: String) -> Double {
+        switch name {
+        case "Nodes": GearSpec.b1.bearings[0].diameter / 2
+        case "Venus": GearSpec.b1.bearings[1].diameter / 2
+        default: arborRadius
+        }
+    }
     /// Mercury's pipe, joining 72 and 89 round the fixed arbor (step 16b).
     public static let pipeRadius = arborRadius + 0.5  // chosen: not published (step 16b)
 
@@ -164,11 +175,12 @@ public enum FrontGearLayout {
 
     /// Mercury's arbor is fixed: riveted through the floor of Spoke A's depressed flat, its end
     /// peened flush with b1's back (chosen), it carries the pipe 72 + 89 turn on [F2021-SI §6.2.8].
+    /// The nodes' and Venus's turn in their bearings, through b1 to its back face (step 32).
     /// Venus's long arbor reaches up into its bracket's arm (`venusBracket`).
     public static let arbors: [Arbor] = [
         Arbor(name: "Mercury", position: mercuryArbor, span: -b1Front...top(.mercuryGears)),
-        Arbor(name: "Nodes", position: nodesArbor, span: b1Front...top(.nodesOutput)),
-        Arbor(name: "Venus", position: venusArbor, span: b1Front...top(.dPlate)),
+        Arbor(name: "Nodes", position: nodesArbor, span: -b1Front...top(.nodesOutput)),
+        Arbor(name: "Venus", position: venusArbor, span: -b1Front...top(.dPlate)),
         Arbor(name: "Mercury 40", position: mercuryIdler, span: bottom(.mercuryGears)...strapBack),
         Arbor(name: "Mercury 20", position: mercuryPinGear, span: bottom(.mercuryDisk)...strapBack),
         Arbor(name: "Venus 26", position: venusIdler, span: bottom(.venusGears)...top(.dPlate)),
@@ -212,7 +224,9 @@ public enum FrontGearLayout {
 
     public static let venusBracket: Bracket = {
         let spokeC = flat(onSpoke: 2)
-        let side = 3.0  // chosen: not published (step 16b)
+        // As wide as the arbor it holds and a millimeter of metal either side (step 32: the
+        // arbor is 4.3 mm across, where it was 1.2 mm in a 3 mm bracket).
+        let side = 2 * (radius(ofArbor: "Venus") + 1.0)  // chosen: not published (step 16b; step 32)
         let armSpan = bottom(.dPlate)...top(.dPlate)
         return Bracket(post: center.moved(spokeC.radius, clockwiseFromTwelve: spokeDirection(2)), postSide: side,
                        postSpan: (b1Front + spokeC.height)...armSpan.lowerBound,
@@ -286,23 +300,50 @@ public enum FrontGearLayout {
         -(Planet.Train.of(.venus).baseDistance + 4)...(-(strapHole + 0.3))  // chosen (step 7c)
     }
 
-    /// The tubes on the central axis, each round the one inside it, 0.5 mm walls with 0.1 mm
-    /// clearance (chosen): the Moon's arbor innermost, then the fixed tube that holds 51 and 49
-    /// (from the Main Plate, through b2 and b1, to the 49: "fixed to the Main Plate" [F2021-SI
-    /// p.49]; Wright has b1 turning on such a pipe [FJ2012 §3.5], while the audit keeps b1 and b2 on
-    /// arbor b), then each output's from its gear or follower forwards: the mean
-    /// Sun's (on to b0), the nodes', Mercury's and Venus's [F2021-SI §6.2.3].
-    public enum Tube: Sendable, CaseIterable {
-        case fixed, meanSun, nodes, mercury, venus
+    /// The tubes on the central axis, each round the one inside it: the central arbor innermost
+    /// (`BackLayout.centralArborRadius`), then the fixed tube that holds 51 and 49 (from the Main
+    /// Plate, through b2 and b1, which turn on it, to the 49: "mounted on a tube through b1, fixed
+    /// to the Main Plate" [F2021-SI §6.2.6]; Wright has b1 turning on such a pipe [FJ2012 §3.5]),
+    /// then each output's from its gear or follower forwards: the mean Sun's (on to b0, in front
+    /// of the fixed tube and as wide), the nodes', Mercury's and Venus's [F2021-SI §6.2.3]. The
+    /// Circular Plate's five go on outside Venus's (`CircularPlateLayout.Tube`). All are hollow
+    /// (step 32).
+    public enum Tube: Int, Sendable, CaseIterable {
+        case fixed = 0, meanSun, nodes, mercury, venus
+
+        /// Its place counted out from the arbor: the fixed tube and the mean Sun's share the first.
+        var place: Int { max(1, rawValue) }
     }
 
+    /// The outside of the whole output tube system, the Date tube's [F2021-SI §3.4]
+    /// (`CircularPlateLayout.tubeRadius`).
+    public static let tubeSystemRadius = 8.8  // [F2021-SI §3.4]
+    /// These tubes' wall and the clearance between them. Thinner than the 0.5 mm wall of the
+    /// outer tubes and of FJ2012's own model [FJ2012 §3.8], because the arbor and all four must
+    /// pass Venus's idler 26, whose teeth come within 3.95 mm of the axis where this layout puts
+    /// it: 2.1 + 4 × 0.45 = 3.9 mm (owner, 2026-12-11, step 32). The 2021 render draws that
+    /// idler further out [F2021-SI Fig. S22e]; once it is moved, the nine tubes can be spaced
+    /// evenly out to 8.8 mm with 0.5 mm walls (docs/plan.md).
+    public static let tubeWall = 0.35       // chosen: what fits past Venus's idler (step 32)
+    public static let tubeClearance = 0.1   // chosen: not published (step 7c)
+
+    /// A tube's outside: the arbor's, then a wall and a clearance for each tube out to it.
     public static func tubeRadius(_ tube: Tube) -> Double {
-        switch tube {
-        case .fixed, .meanSun: 2.1
-        case .nodes: 2.7
-        case .mercury: 3.3
-        case .venus: 3.9
-        }  // chosen: not published (step 7c)
+        BackLayout.centralArborRadius + (tubeWall + tubeClearance) * Double(tube.place)
+    }
+    /// A tube's inside: what it is round passes through here.
+    public static func tubeBore(_ tube: Tube) -> Double { tubeRadius(tube) - tubeWall }
+
+    /// The hole through a gear on the central axis, for the tube it sits on or the one that
+    /// passes through it (step 32): b1 and b2 turn on the fixed tube, the fixed 51 and 49 are
+    /// mounted on it, and the nodes' 48 carries its own tube, whose bore lets the mean Sun's
+    /// through. b3 is fixed on the solid arbor and has none.
+    public static func centralBore(of gear: String) -> Double? {
+        switch gear {
+        case "b1", "b2", "fixed gear 51", "fixed gear 49": tubeRadius(.fixed)
+        case "Nodes output gear 48": tubeBore(.nodes)
+        default: nil
+        }
     }
 
     /// Where each tube starts, front to back: the fixed tube from the Main Plate's front face; each output's

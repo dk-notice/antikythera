@@ -126,7 +126,7 @@ public enum Trains {
         Dictionary(Connections.all(options).map { ($0.part, $0) }, uniquingKeysWith: { first, _ in first })
     }
 
-    /// The tubes nested on the central axis, and the Moon's arbor at their middle: each turns on
+    /// The tubes nested on the central axis, and the central arbor at their middle: each turns on
     /// the one inside it.
     static let nestedTubes: Set<String> = Set(
         [FrontGearLayout.Tube.fixed, .meanSun, .nodes, .mercury, .venus].map(Connections.tube)
@@ -136,7 +136,7 @@ public enum Trains {
     /// the back shafts, which carry their first arbor's gears and let others turn on them (e3 on
     /// e2's shaft). Following one would bring in another train: Venus's Mercury's, the Saros
     /// dial's the Moon's input.
-    static let bearings: Set<String> = nestedTubes.union(BackLayout.axes.map { Connections.shaft($0.name) })
+    static let bearings: Set<String> = nestedTubes.union(BackLayout.backShaftAxes.map { Connections.shaft($0.name) })
 
     /// The holder that carries the part round, if any: one that moves, and not a bearing.
     static func carrier(of entry: Connections.Connection, table: [String: Connections.Connection]) -> String? {

@@ -41,13 +41,18 @@ arbors stay.
   every back arbor. Thickness chosen: 2.0 mm, as the back plate.
 - **Bearings** (`BackLayout.shaft`): every arbor runs into the Main Plate. Arbors b, d and m pass
   through it, and l and c end at its back face (as [F2008-SI Fig. 14] draws them). These five
-  have holes drilled through the plate (`Frame.mainPlateHoles`). An arbor whose gears are all
+  have holes drilled through the plate (`Frame.mainPlateHoles`, which returns axes), each as
+  wide as its own shaft (`BackLayout.shaftRadius(of:)`): the hole at b is 2.1 mm in radius,
+  for the central arbor, one shaft 4.2 mm across from b3 to the Moon pointer
+  [FJ2012 §3.8; W2006 p.328: about 4.0 mm across in Fragment A]. The back shafts of the other
+  axes are `BackLayout.backShaftAxes`; b has no back shaft of its own. An arbor whose gears are all
   behind the plate ends halfway into it, in a bearing that isn't drilled through. f's arbor is
   the exception (`BackLayout.heldByBackPlate`): it runs back into the back plate instead, where
   the 2008 diagram draws a bearing for each arbor on the Saros side.
   The back plate has holes for the five arbors that carry a dial's pointer out through it.
 - **The fixed tube** (`FrontGearLayout.tubeStart(.fixed)`) now starts at the Main Plate's front
-  face and runs through b2 and b1: "fixed to the Main Plate" [F2021-SI p.49].
+  face and runs through b2 and b1: "fixed to the Main Plate" [F2021-SI p.49]. It is hollow, and
+  the central arbor passes through it from the plate's hole.
 - **b1's brackets** (`Frame.brackets`): four of them, at 308°, 66°, 115° and 238° clockwise from
   12 o'clock seen from the front, read off [F2021-SI Fig. S16b] to within a few degrees. That
   figure is taken as seen from the front with 12 o'clock up. The evidence is its gaps: no spacer
@@ -127,8 +132,10 @@ arbors stay.
 
 - Every size of the brackets, spacers and plate thickness is chosen. No rivets are drawn.
 - Bearings that aren't drilled through are not drawn as holes: the arbor just ends inside the plate.
-- Gears, shafts and tubes overlap at their centers, as everywhere in the model: no gear has a bore
-  for the arbor or tube it turns on.
+- Gears on the central axis have a hole for the tube or arbor they sit on (b1, b2 and the fixed
+  gears 51 and 49 as wide as the fixed tube's outside, the nodes' 48 as wide as its tube's bore;
+  b3 is fixed on the arbor and has none). Gears on other arbors have no hole: gear and arbor
+  overlap there.
 - The Main Plate, the brackets and the spacers carry no label ([labels.md](labels.md)): none is
   in `PartLabel`'s list.
 

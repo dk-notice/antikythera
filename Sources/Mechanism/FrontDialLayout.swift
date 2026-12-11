@@ -350,8 +350,7 @@ public enum FrontDialLayout {
     /// bore, which the mean Sun's tube passes up through to b0; its wall 1.0 mm round the tube, as
     /// the lunar-day pointer's (step 19b).
     public static var dragonHub: ClosedRange<Double> {
-        let tube = FrontGearLayout.tubeRadius(.nodes)
-        return (tube - 0.5)...(tube + 1.0)  // chosen (step 19b): the tubes' 0.5 mm wall (`FrontGearLayout.Tube`)
+        FrontGearLayout.tubeBore(.nodes)...(FrontGearLayout.tubeRadius(.nodes) + 1.0)  // chosen (step 19b)
     }
 
     /// The eclipse-limit triangles on the true Sun's ring, either side of its pointer [F2021

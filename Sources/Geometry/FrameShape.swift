@@ -4,7 +4,8 @@ import Mechanism
 /// The frame's parts as solids (`Frame`, step 22): the Main Plate with a hole for each arbor, b1's
 /// brackets, and the curved strips of the spacers.
 public enum FrameShape {
-    /// The Main Plate, centered on z = 0, with a round hole as wide as a shaft at each back axis.
+    /// The Main Plate, centered on z = 0, with a round hole as wide as its shaft at each axis
+    /// that passes through it (`Frame.mainPlateHoles`).
     public static func mainPlate() -> Mesh {
         let plate = Frame.mainPlate
         let outer = Outline.rectangle(minX: plate.minX, maxX: plate.maxX, minY: plate.minY, maxY: plate.maxY)
@@ -12,10 +13,11 @@ public enum FrameShape {
                               thickness: BackLayout.mainPlateThickness)
     }
 
-    /// Round holes, each clockwise (a hole), as wide as a back shaft.
-    static func holes(at centers: [PlanePoint]) -> [[SIMD2<Double>]] {
-        centers.map { c in
-            Outline.hole(radius: BackLayout.shaftRadius, maxStep: 2 * Double.pi / 24).map { SIMD2(c.x, c.y) + $0 }
+    /// Round holes, each clockwise (a hole), as wide as its axis's shaft.
+    static func holes(at axes: [BackLayout.Axis]) -> [[SIMD2<Double>]] {
+        axes.map { axis in
+            Outline.hole(radius: BackLayout.shaftRadius(of: axis.name), maxStep: 2 * Double.pi / 24)
+                .map { SIMD2(axis.position.x, axis.position.y) + $0 }
         }
     }
 

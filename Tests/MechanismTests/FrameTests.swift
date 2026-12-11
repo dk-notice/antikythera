@@ -43,7 +43,7 @@ import Testing
             guard ((middle - spec.thickness / 2)...(middle + spec.thickness / 2)).overlaps(span) else { return nil }
             return (label, BackLayout.center(of: label), spec.tipRadius)
         }
-        let shafts = BackLayout.axes.filter { BackLayout.shaft(of: $0).overlaps(span) }.map { ("arbor \($0.name)", $0.position, BackLayout.shaftRadius) }
+        let shafts = BackLayout.axes.filter { BackLayout.shaft(of: $0).overlaps(span) }.map { ("arbor \($0.name)", $0.position, BackLayout.shaftRadius(of: $0.name)) }
         return gears + shafts
     }
 
@@ -80,7 +80,7 @@ import Testing
             let p = axis.position, m = Frame.mainPlate
             #expect(p.x > m.minX && p.x < m.maxX && p.y > m.minY && p.y < m.maxY, "arbor \(axis.name) off the plate")
         }
-        let holes = Set(BackLayout.axes.filter { Frame.mainPlateHoles.contains($0.position) }.map(\.name))
+        let holes = Set(Frame.mainPlateHoles.map(\.name))
         #expect(holes == ["b", "c", "d", "l", "m"])
         // The fixed tube stands on the plate's front face [F2021-SI p.49].
         #expect(FrontGearLayout.tubeStart(.fixed) == BackLayout.mainPlateFront)
@@ -93,7 +93,7 @@ import Testing
             let shaft = BackLayout.shaft(of: axis)
             let depth = (shaft.lowerBound + 1e-6)...(shaft.upperBound - 1e-6)
             for circle in Self.circles(in: depth) where !circle.name.hasPrefix("arbor") && BackLayout.axisName(of: circle.name) != axis.name {
-                #expect(circle.center.distance(to: axis.position) > circle.radius + BackLayout.shaftRadius,
+                #expect(circle.center.distance(to: axis.position) > circle.radius + BackLayout.shaftRadius(of: axis.name),
                         "arbor \(axis.name) passes through \(circle.name)")
             }
         }

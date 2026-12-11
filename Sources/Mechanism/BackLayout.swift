@@ -155,8 +155,18 @@ public enum BackLayout {
         return layerMiddles[layer]
     }
 
-    /// A shaft's radius: no shaft behind b1 is measured.
+    /// A shaft's radius: no shaft behind b1 is measured but b's.
     public static let shaftRadius = 1.0  // chosen: not published (step 3a)
+    /// The central arbor, on axis b: it carries the Moon's motion from b3 forward through the Main
+    /// Plate, b2, b1 and every output tube to the Moon pointer. About 4.0 mm across in Fragment A
+    /// [W2006 p.328]; FJ2012's model gives the lunar output shaft a radius of 2.1 mm (step 30,
+    /// docs/research.md, "Dimensions").
+    public static let centralArborRadius = 2.1  // [FJ2012 §3.8; W2006 p.328]
+    /// The radius of the shaft on an axis.
+    public static func shaftRadius(of axis: String) -> Double { axis == "b" ? centralArborRadius : shaftRadius }
+    /// The axes with a back shaft of their own ("arbor c"): all but b, whose shaft is the central
+    /// arbor, a part of the front's that runs on to the Moon pointer (step 32).
+    public static var backShaftAxes: [Axis] { axes.filter { $0.name != "b" } }
 
     /// The shaft on an axis, Z values, back first. It runs from its frontmost gear's middle to its
     /// backmost one's, and always into or through the Main Plate, which holds it (step 22): an

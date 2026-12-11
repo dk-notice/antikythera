@@ -164,22 +164,24 @@ public enum Connections {
         part("Front Cover Inscription", .frontCover, .fixed, "Front Cover")
 
         // The back: each arbor's first gear is driven by a mesh, the rest turn with it; each
-        // gear on its axis's shaft but e4, which its posts join to e3 (step 8e).
+        // gear on its axis's shaft but e4, which its posts join to e3 (step 8e), and b1 and b2,
+        // which turn on the fixed tube round the central arbor [F2021-SI §6.2.6] (step 32).
         let backDrivers = Dictionary(uniqueKeysWithValues: BackLayout.meshes.map { ($0.driven, $0.driver) })
         for arbor in BackGearing.all {
             let gears = arbor.labels
             for (index, label) in gears.enumerated() {
                 let drive: Drive = index > 0 ? .turnsWith(gears[0]) : label == "b1" ? .meshesWith("a1") : .meshesWith(backDrivers[label]!)
-                gear(label, drive, label == "e4" ? "e4 post" : shaft(BackLayout.axisName(of: label)))
+                let axis = BackLayout.axisName(of: label)
+                gear(label, drive, label == "e4" ? "e4 post" : axis == "b" ? tube(.fixed) : shaft(axis))
             }
         }
         // The Moon's uneven train on the e3/e4 table (`LunarTable`): k1 turned by e5, k2 by the
-        // pin on k1, then back through e6 and e1 to b3, on b's axis.
+        // pin on k1, then back through e6 and e1 to b3, fixed on the central arbor.
         gear("k1", .meshesWith("e5"), "arbor k1")
         gear("k2", .pinAndSlot("k1 pin"), "arbor k2")
         gear("e6", .meshesWith("k2"), shaft("e"))
         gear("e1", .turnsWith("e6"), shaft("e"))
-        gear("b3", .meshesWith("e1"), shaft("b"))
+        gear("b3", .meshesWith("e1"), "central arbor")
         part("k1 pin", .backArbor, .turnsWith("k1"), "k1")
         part("arbor k1", .backArbor, .turnsWith("e3"), "e3")
         part("arbor k2", .backArbor, .turnsWith("k2 bracket"), "k2 bracket")
@@ -187,8 +189,9 @@ public enum Connections {
         part("k2 bracket post", .lunarTableFixing, .turnsWith("e4"), "e4")
         part("e4 post", .lunarTableFixing, .turnsWith("e3"), "e3")
         // A shaft turns with the first arbor on its axis, in its bearing in the Main Plate, or for
-        // f in the back plate (`BackLayout.shaft`, step 22).
-        for axis in BackLayout.axes {
+        // f in the back plate (`BackLayout.shaft`, step 22). Axis b's is the central arbor, listed
+        // with the front's parts: it turns with b3, not b1 (step 32).
+        for axis in BackLayout.backShaftAxes {
             let first = BackGearing.all.first { BackLayout.axisName(of: $0.labels[0]) == axis.name }!
             part(shaft(axis.name), .backArbor, .turnsWith(first.labels[0]),
                  BackLayout.heldByBackPlate.contains(axis.name) ? "Back Plate" : "Main Plate")
