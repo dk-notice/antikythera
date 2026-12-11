@@ -318,12 +318,18 @@ public enum FrontGearLayout {
     public static let barWidth = 4.0  // chosen: not published (step 7c)
     public static let barLength = 31.8 + 3.0  // to the block [F2021-SI Fig. S12d], 3 mm beyond chosen (step 7c)
 
-    /// The D-plate, soldered under the Strap's D end, carrying r1's and 26's arbors: as wide as
-    /// the Strap [F2021-SI p.36], 1.0 mm thick [F2021-SI p.37], along the Strap from 4 mm beyond
-    /// r1's axis in to 0.3 mm short of the Strap's central hole, round the tubes (chosen).
-    public static var dPlateSpan: ClosedRange<Double> {
-        -(Planet.Train.of(.venus).baseDistance + 4)...(-(strapHole + 0.3))  // chosen (step 7c)
-    }
+    /// The D-plate, soldered under the Strap, carrying r1's and the idler 26's arbors: 1.0 mm
+    /// thick and 25.3 mm wide [F2021-SI p.36, p.37]. Its outline is the 2021 reconstruction's
+    /// [F2021-SI Fig. S14; F2021 Fig. 5c]: round about r1's arbor, 25.3 mm across, its sides
+    /// running straight in to a small round lobe that holds the idler's bearing. The surviving
+    /// part is "not symmetrical relative to the arbor" and the rest is reconstructed "as
+    /// asymmetrical, so that the missing part can serve as ... a bearing for an idler gear 26"
+    /// [F2021-SI §5.4]. The lobe's size isn't given (step 38; a rectangle along the Strap
+    /// before). With r1 over Spoke D, the round end reaches past the Strap's edge.
+    public static let dPlateRoundRadius = FrontLayout.strapWidth / 2  // "Width 25.3 mm" [F2021-SI p.36]
+    public static let dPlateLobeRadius = 3.0                          // chosen: not published (step 38)
+    /// The round hole in the lobe that the idler's arbor turns in: the arbor and a little play.
+    public static let dPlateIdlerBearing = arborRadius + 0.05         // play chosen (step 38)
 
     /// The tubes on the central axis, each round the one inside it: the central arbor innermost
     /// (`BackLayout.centralArborRadius`), then the fixed tube that holds 51 and 49 (from the Main

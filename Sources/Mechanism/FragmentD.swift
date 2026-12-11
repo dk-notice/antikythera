@@ -76,14 +76,19 @@ public enum FragmentD {
     /// The D-plate's clean side, the one soldered to the Strap, "is inscribed with the characters
     /// 'ME'" [F2021-SI §5.5.1]: 45 as a Greek numeral, perhaps a part's number [FJ2012 §3.6.2].
     /// Neither paper says where on the plate or how big: here halfway between r1's bearing and
-    /// the plate's inner end, on its middle line, tops towards the center (chosen). In English
+    /// the idler's, on the line between them, tops towards the idler (chosen). In English
     /// the number is written in digits. In the plate's own frame: x across the Strap, y along it.
     /// Against the Strap, which hides it in the assembled machine.
     public static let letterHeight = 2.0  // chosen: not published (step 36)
     public static func letters(_ language: LetteringLanguage = .greek) -> Lettering {
         let r1 = FrontLayout.strapCoordinates(of: FrontGearLayout.center(of: "r1"))
-        let along = (r1.along + FrontGearLayout.dPlateBearing + FrontGearLayout.dPlateSpan.upperBound) / 2
-        let greek = Lettering(text: "ΜΕ", barred: false, center: PlanePoint(x: 0, y: along), upDegrees: 0, height: letterHeight,
+        let idler = FrontLayout.strapCoordinates(of: FrontGearLayout.center(of: "Venus 26"))
+        let (across, along) = (idler.across - r1.across, idler.along - r1.along)
+        let length = (across * across + along * along).squareRoot()
+        // Halfway between the two holes' edges, measured from r1's axis.
+        let out = (FrontGearLayout.dPlateBearing + length - FrontGearLayout.dPlateIdlerBearing) / 2
+        let center = PlanePoint(x: r1.across + across / length * out, y: r1.along + along / length * out)
+        let greek = Lettering(text: "ΜΕ", barred: false, center: center, upDegrees: atan2(across, along) * 180 / .pi, height: letterHeight,
                               readFromBack: false)
         return language == .greek ? greek : greek.saying("45")
     }

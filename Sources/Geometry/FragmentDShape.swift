@@ -44,6 +44,34 @@ public enum FragmentDShape {
                        thickness: thickness)
     }
 
+    /// The D-plate's outline [F2021-SI Fig. S14]: round about r1's bearing at `roundEnd`, its
+    /// sides straight in to the round lobe about the idler's bearing at `lobe`, with both holes
+    /// (step 38). In any flat frame: the caller gives both points in the one it places it in.
+    public static func plateOutline(roundEnd: SIMD2<Double>, lobe: SIMD2<Double>) -> Outline {
+        let big = FrontGearLayout.dPlateRoundRadius, small = FrontGearLayout.dPlateLobeRadius
+        let axis = lobe - roundEnd, apart = simd_length(axis)
+        let towards = atan2(axis.y, axis.x)
+        // The straight sides touch both circles where their radii stand at this angle from the
+        // line between the centers.
+        let touch = acos((big - small) / apart)
+        func arc(_ center: SIMD2<Double>, _ radius: Double, from: Double, to: Double) -> [SIMD2<Double>] {
+            let steps = max(2, Int(((to - from) / GearShape.maxArcStep).rounded(.up)))
+            return (0...steps).map { center + radius * SIMD2(cos(from + (to - from) * Double($0) / Double(steps)),
+                                                            sin(from + (to - from) * Double($0) / Double(steps))) }
+        }
+        let outer = arc(roundEnd, big, from: towards + touch, to: towards + 2 * .pi - touch)
+            + arc(lobe, small, from: towards - touch, to: towards + touch)
+        let holes = [(roundEnd, FrontGearLayout.dPlateBearing), (lobe, FrontGearLayout.dPlateIdlerBearing)].map { center, radius in
+            Outline.hole(radius: radius, maxStep: arcStep).map { center + $0 }
+        }
+        return Outline(outer: outer, holes: holes)
+    }
+
+    /// The D-plate, centered on z = 0.
+    public static func plate(roundEnd: SIMD2<Double>, lobe: SIMD2<Double>) -> Mesh {
+        Extrusion.mesh(of: plateOutline(roundEnd: roundEnd, lobe: lobe), thickness: FrontGearLayout.Layer.dPlate.thickness)
+    }
+
     /// r1's face: a solid gear with the square hole (`GearShape.outline`, for its label too).
     public static func gearOutline(_ gear: GearSpec) -> Outline {
         var outline = GearShape.outline(for: gear, spokes: nil)

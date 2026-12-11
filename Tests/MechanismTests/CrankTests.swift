@@ -80,8 +80,7 @@ import Testing
         switch footprint {
         case .circle(let c, let r): c.distance(to: origin) + r
         case .bar(let a, let b, let half): max(a.distance(to: origin), b.distance(to: origin)) + half
-        case .strapRectangle(let span, let half):
-            (max(abs(span.lowerBound), abs(span.upperBound)) * max(abs(span.lowerBound), abs(span.upperBound)) + half * half).squareRoot()
+        case .taper(let a, let s, let b, let t): max(a.distance(to: origin) + s, b.distance(to: origin) + t)
         }
     }
 }

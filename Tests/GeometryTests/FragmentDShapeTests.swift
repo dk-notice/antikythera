@@ -48,7 +48,16 @@ import Testing
     /// letters lie on the plate's metal, clear of its edges and of the two arbors that turn in it.
     @Test func theLettersLieOnTheDPlateClearOfItsArbors() {
         #expect(FragmentD.letters().text == "ΜΕ" && FragmentD.letters(.english).text == "45")
-        let span = FrontGearLayout.dPlateSpan, half = FrontLayout.strapWidth / 2
+        let r1 = Self.onStrap("r1"), idler = Self.onStrap("Venus 26")
+        // How far inside the plate's edge a point lies: the plate is every circle between its
+        // two ends', the radius running evenly from one to the other.
+        func inside(_ p: SIMD2<Double>) -> Double {
+            (0...200).map { k -> Double in
+                let t = Double(k) / 200
+                let radius = FrontGearLayout.dPlateRoundRadius + (FrontGearLayout.dPlateLobeRadius - FrontGearLayout.dPlateRoundRadius) * t
+                return radius - simd_length(p - (r1 + (idler - r1) * t))
+            }.max()!
+        }
         for language in LetteringLanguage.allCases {
             let ink = LetteringShape.outlines(of: FragmentD.letters(language)).flatMap(\.outer)
             #expect(!ink.isEmpty)
@@ -57,7 +66,36 @@ import Testing
                 let nearest = ink.map { simd_length($0 - SIMD2(axis.across, axis.along)) }.min()!
                 #expect(nearest > FrontGearLayout.dPlateBearing + 1, "\(language): \(nearest) mm from \(arbor)'s axis")
             }
-            #expect(ink.allSatisfy { abs($0.x) < half - 1 && $0.y > span.lowerBound + 1 && $0.y < span.upperBound - 1 })
+            #expect(ink.allSatisfy { inside($0) > 1 }, "\(language): a millimeter inside the plate's edge")
         }
+    }
+
+    /// A gear's axis in the frame the D-plate is built in: x across the Strap, y along it.
+    static func onStrap(_ gear: String) -> SIMD2<Double> {
+        let place = FrontLayout.strapCoordinates(of: FrontGearLayout.center(of: gear))
+        return SIMD2(place.across, place.along)
+    }
+
+    /// The D-plate's outline [F2021-SI Fig. S14] (step 38): 25.3 mm across about r1's bearing,
+    /// its sides straight in to the lobe about the idler's, so its area is the two part-circles'
+    /// and the tapering piece between; less the two bearings' holes.
+    @Test func theDPlateIsRoundAboutR1AndNarrowsToTheIdlersLobe() {
+        let center = Self.onStrap("r1"), lobe = Self.onStrap("Venus 26")
+        let outline = FragmentDShape.plateOutline(roundEnd: center, lobe: lobe)
+        let big = FrontGearLayout.dPlateRoundRadius, small = FrontGearLayout.dPlateLobeRadius
+        let apart = simd_length(lobe - center)
+        let touch = acos((big - small) / apart)
+        // Two part-circles, and two trapezoids between the radii to the touching points.
+        let solid = (Double.pi - touch) * big * big + touch * small * small + (big + small) * apart * sin(touch)
+        let holes = Double.pi * (pow(FrontGearLayout.dPlateBearing, 2) + pow(FrontGearLayout.dPlateIdlerBearing, 2))
+        #expect(abs(outline.area - (solid - holes)) < 0.005 * solid, "area \(outline.area), expected \(solid - holes)")
+        // Across the line between the bearings it is the round end's 25.3 mm at its widest, and
+        // along it reaches from the round end's far side to the lobe's.
+        let along = (lobe - center) / apart, across = SIMD2(-along.y, along.x)
+        let widths = outline.outer.map { abs(simd_dot($0 - center, across)) }, reach = outline.outer.map { simd_dot($0 - center, along) }
+        #expect(abs(widths.max()! - big) < 0.01)
+        #expect(abs(reach.min()! + big) < 0.01 && abs(reach.max()! - apart - small) < 0.01)
+        #expect(outline.holes.count == 2)
+        #expect(MeshChecks.edgeProblems(FragmentDShape.plate(roundEnd: center, lobe: lobe)).isEmpty)
     }
 }

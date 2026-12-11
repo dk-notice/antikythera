@@ -11,10 +11,7 @@ import Renderer
 @MainActor @Suite struct PartLabelTests {
     /// The faces with no room for even the part's name, with the reason, so a change that loses a
     /// label shows here.
-    static let unlabelled: Set<String> = [
-        "Sub-Plate back",  // the fixed 56, gear 52, gear 64 and the true Sun's 56 lie against it
-        "D-plate front",   // soldered to the Strap [F2021-SI §5.4] (step 38)
-    ]
+    static let unlabelled: Set<String> = ["Sub-Plate back"]  // the fixed 56, gear 52, gear 64 and the true Sun's 56 lie against it
     /// The faces with room only for the part's name.
     static let shortened: Set<String> = ["true Sun pin arm front", "true Sun pin arm back"]  // a short crank round the pin
 

@@ -250,11 +250,10 @@ struct FrontGearTrains {
                                holes: [(SIMD2(0, 0), FrontGearLayout.strapHole), (onStrap(point), FragmentD.strapHoleRadius)])
     }
 
-    /// The D-plate, with the round hole at `point` that r1's arbor turns in.
+    /// The D-plate, round about `point` with the round hole there that r1's arbor turns in, and
+    /// its lobe about the idler 26's axis (step 38). Built in the Strap's frame, as the Strap is.
     static func dPlateMesh(bearingAt point: PlanePoint) -> Mesh {
-        let halfWidth = FrontLayout.strapWidth / 2, span = FrontGearLayout.dPlateSpan
-        return PlateShape.mesh(minX: -halfWidth, maxX: halfWidth, minY: span.lowerBound, maxY: span.upperBound,
-                               thickness: FrontGearLayout.Layer.dPlate.thickness, holes: [(onStrap(point), FrontGearLayout.dPlateBearing)])
+        FragmentDShape.plate(roundEnd: onStrap(point), lobe: onStrap(FrontGearLayout.center(of: "Venus 26")))
     }
 
     func items(at moment: Moment, options: ReconstructionOptions, lettering: LetteringLanguage = .greek) -> [ScenePart] {

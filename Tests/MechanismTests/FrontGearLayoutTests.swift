@@ -98,8 +98,9 @@ import Testing
         case circle(PlanePoint, Double)
         /// A bar from one point to another, with rounded ends, half its width either side.
         case bar(PlanePoint, PlanePoint, Double)
-        /// A rectangle along the Strap: its span along the Strap's axis, half its width across.
-        case strapRectangle(ClosedRange<Double>, Double)
+        /// Two circles and the straight sides that join them: the D-plate, round about r1 and
+        /// about the idler (step 38).
+        case taper(PlanePoint, Double, PlanePoint, Double)
     }
 
     struct Part {
@@ -163,7 +164,8 @@ import Testing
         let block = FrontGearLayout.blockSize
         parts.append(Part(name: "block", footprint: .circle(FrontGearLayout.meanSunBlock, (block.length * block.length + block.depth * block.depth).squareRoot() / 2),
                           depth: FrontGearLayout.b1Front...(FrontGearLayout.b1Front + block.height)))
-        parts.append(Part(name: "D-plate", footprint: .strapRectangle(FrontGearLayout.dPlateSpan, FrontLayout.strapWidth / 2),
+        parts.append(Part(name: "D-plate", footprint: .taper(FrontGearLayout.center(of: "r1"), FrontGearLayout.dPlateRoundRadius,
+                                                             FrontGearLayout.center(of: "Venus 26"), FrontGearLayout.dPlateLobeRadius),
                           depth: layerSpan(.dPlate)))
         // The fixings on b1's spokes (step 16b).
         let pipe = FrontGearLayout.mercuryPipe
@@ -229,13 +231,13 @@ import Testing
         switch (a, b) {
         case let (.circle(p, r), .circle(q, s)): return p.distance(to: q) - r - s
         case let (.circle(p, r), .bar(u, v, w)), let (.bar(u, v, w), .circle(p, r)): return distance(p, u, v) - r - w
-        case let (.circle(p, r), .strapRectangle(span, half)), let (.strapRectangle(span, half), .circle(p, r)):
-            return rectangleDistance(p, span, half) - r
+        case let (.circle(p, r), .taper(u, s, v, t)), let (.taper(u, s, v, t), .circle(p, r)):
+            return taperDistance(p, u, s, v, t) - r
         case let (.bar(u, v, w), .bar(x, y, z)):
             return (0...100).map { distance(lerp(u, v, Double($0) / 100), x, y) }.min()! - w - z
-        case let (.bar(u, v, w), .strapRectangle(span, half)), let (.strapRectangle(span, half), .bar(u, v, w)):
-            return (0...100).map { rectangleDistance(lerp(u, v, Double($0) / 100), span, half) }.min()! - w
-        case (.strapRectangle, .strapRectangle): return -1
+        case let (.bar(u, v, w), .taper(a, s, b, t)), let (.taper(a, s, b, t), .bar(u, v, w)):
+            return (0...100).map { taperDistance(lerp(u, v, Double($0) / 100), a, s, b, t) }.min()! - w
+        case (.taper, .taper): return -1
         }
     }
 
@@ -250,28 +252,34 @@ import Testing
         return p.distance(to: lerp(a, b, t))
     }
 
-    /// From `p` to a rectangle along the Strap.
-    static func rectangleDistance(_ p: PlanePoint, _ span: ClosedRange<Double>, _ half: Double) -> Double {
-        let direction = FrontLayout.strapDirection * .pi / 180
-        let along = p.x * sin(direction) + p.y * cos(direction)
-        let across = p.x * cos(direction) - p.y * sin(direction)
-        let dAlong = max(span.lowerBound - along, 0, along - span.upperBound), dAcross = max(abs(across) - half, 0)
-        return (dAlong * dAlong + dAcross * dAcross).squareRoot()
+    /// From `p` to the shape two circles and their joining sides enclose, negative inside it:
+    /// the shape is every circle between the two, its radius running evenly from one to the other.
+    static func taperDistance(_ p: PlanePoint, _ a: PlanePoint, _ s: Double, _ b: PlanePoint, _ t: Double) -> Double {
+        (0...200).map { p.distance(to: lerp(a, b, Double($0) / 200)) - (s + (t - s) * Double($0) / 200) }.min()!
     }
 
-    /// Venus's idler and pin gear turn in the D-plate, so their arbors stand on it, a millimeter
-    /// or more inside its edges, r1's bearing too.
-    @Test func venusArborsStandOnTheDPlate() {
-        for gear in ["Venus 26", "r1"] {
-            let p = FrontGearLayout.center(of: gear)
-            let direction = FrontLayout.strapDirection * .pi / 180
-            let along = p.x * sin(direction) + p.y * cos(direction), across = p.x * cos(direction) - p.y * sin(direction)
-            let span = FrontGearLayout.dPlateSpan
-            // r1's arbor turns in a round hole in the plate: a millimeter of metal beyond the hole.
-            let margin = 1 + (gear == "r1" ? FrontGearLayout.dPlateBearing : 0)
-            #expect(along > span.lowerBound + margin && along < span.upperBound - margin, "\(gear) along the Strap at \(along)")
-            #expect(abs(across) < FrontLayout.strapWidth / 2 - margin, "\(gear) across the Strap at \(across)")
+    /// The D-plate is the 2021 reconstruction's [F2021-SI Fig. S14, §5.4]: 25.3 mm across about
+    /// r1's arbor [F2021-SI p.36], narrowing to a lobe about the idler 26's, a millimeter or more
+    /// of metal round each bearing; soldered to the Strap, so some of it lies under the Strap,
+    /// r1's bearing with it; and clear of the tubes (step 38).
+    @Test func theDPlateCarriesVenussTwoArborsUnderTheStrap() {
+        let r1 = FrontGearLayout.center(of: "r1"), idler = FrontGearLayout.center(of: "Venus 26")
+        #expect(FrontGearLayout.dPlateRoundRadius == 25.3 / 2)  // [F2021-SI p.36]
+        #expect(FrontGearLayout.dPlateRoundRadius >= FrontGearLayout.dPlateBearing + 1)
+        #expect(FrontGearLayout.dPlateLobeRadius >= FrontGearLayout.dPlateIdlerBearing + 1)
+        #expect(FrontGearLayout.dPlateLobeRadius < FrontGearLayout.dPlateRoundRadius / 2, "a lobe, not a second round end")
+        #expect(FrontGearLayout.dPlateBearing > FrontGearLayout.radius(ofArbor: "r1"))
+        #expect(FrontGearLayout.dPlateIdlerBearing > FrontGearLayout.radius(ofArbor: "Venus 26"))
+        // The two bearings are well apart, so the lobe is a part of its own.
+        #expect(r1.distance(to: idler) > FrontGearLayout.dPlateRoundRadius + FrontGearLayout.dPlateLobeRadius)
+        // Both bearings are under the Strap's metal: inside its width and clear of its central hole.
+        for (name, point, hole) in [("r1", r1, FrontGearLayout.dPlateBearing), ("Venus 26", idler, FrontGearLayout.dPlateIdlerBearing)] {
+            let place = FrontLayout.strapCoordinates(of: point)
+            #expect(abs(place.across) + hole < FrontLayout.strapWidth / 2, "\(name)'s bearing across the Strap at \(place.across)")
+            #expect(point.distance(to: PlanePoint(x: 0, y: 0)) - hole > FrontGearLayout.strapHole, "\(name)'s bearing")
         }
+        let toAxis = Self.taperDistance(PlanePoint(x: 0, y: 0), r1, FrontGearLayout.dPlateRoundRadius, idler, FrontGearLayout.dPlateLobeRadius)
+        #expect(toAxis > FrontGearLayout.strapHole, "the plate \(toAxis) mm from the axis")
     }
 
     /// Venus's bracket stands on Spoke C's raised flat and holds the top of the long arbor of
