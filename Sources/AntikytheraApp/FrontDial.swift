@@ -102,6 +102,9 @@ struct FrontDial {
         let ring = FrontLayout.ring(name), c = FrontDialLayout.displayClearance
         return (ring.innerRadius + c)...(ring.outerRadius - c)
     }
+    /// Where the Date pointer's riser stands: on the middle of the open Date ring, under the pointer
+    /// (chosen, step 28; it stood 0.5 mm out from the pointer's inner end on the whole disc).
+    static var dateRiserOut: Double { (ringEdges("date").lowerBound + ringEdges("date").upperBound) / 2 }
     /// A display ring's mesh, centered on its ring's middle: the ring, its hub and its arms.
     static func heldRing(_ name: String) -> Mesh {
         let edges = ringEdges(name)
@@ -405,10 +408,11 @@ struct FrontDial {
             let at = dials.planets[mark.planet]! + SynodicScale.degrees(mark, options: options)
             items.append(draw(part, Self.turned(dials: at, z: part.z)))
         }
-        // The Date pointer's riser stands 0.5 mm outward of the pointer's inner end (chosen: not published).
+        // The Date pointer's riser stands on the middle of the open Date ring, so it rests wholly on the
+        // ring (`dateRiserOut`).
         items += [
             draw(datePointer, Self.turned(dials: dials.datePointer, z: datePointer.z)),
-            draw(dateRiser, Self.turned(dials: dials.datePointer, z: dateRiser.z, out: FrontDialLayout.datePointer.from + 0.5)),
+            draw(dateRiser, Self.turned(dials: dials.datePointer, z: dateRiser.z, out: Self.dateRiserOut)),
             draw(sunPointer, Self.turned(dials: dials.sunPointer, z: sunPointer.z)),
             draw(sunPost, Self.turned(dials: dials.sunPointer, z: sunPost.z, out: FrontDialLayout.sunSphereRadiusOut)),
             draw(sunSphere, Self.turned(dials: dials.sunPointer, z: sunSphere.z, out: FrontDialLayout.sunSphereRadiusOut)),

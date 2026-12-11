@@ -151,6 +151,10 @@ import simd
             #expect(hub.lowerBound - FrontDial.passingThrough(ring: ring) > 0.05, "\(ring)'s hub clears what passes through it")
             #expect(hub.upperBound < FrontDial.ringEdges(ring).lowerBound, "\(ring)'s hub inside the ring")
         }
+        // The Date pointer's riser stands wholly on the Date ring, under the pointer.
+        let riser = FrontDialLayout.datePointer.width / 2, edges = FrontDial.ringEdges("date")
+        #expect(FrontDial.dateRiserOut - riser >= edges.lowerBound && FrontDial.dateRiserOut + riser <= edges.upperBound)
+        #expect(FrontDial.dateRiserOut > FrontDialLayout.datePointer.from, "its middle under the pointer")
         let deepest = FrontDial.armMiddle(order[0]) - FrontDial.armLayerThickness(order[0]) / 2
         #expect(deepest - CircularPlateLayout.subPlateSpan.upperBound >= FrontDial.armGap - 1e-9, "the Date ring's arms clear the sub-plate")
     }
