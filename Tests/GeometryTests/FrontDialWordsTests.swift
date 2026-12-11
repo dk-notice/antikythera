@@ -38,7 +38,7 @@ import Testing
 
     @Test(arguments: LetteringLanguage.allCases)
     func eachSignStaysInItsSign(_ language: LetteringLanguage) {
-        let band = FrontLayout.zodiacInner ... FrontDialLayout.boundary - FrontDialLayout.strokeLength
+        let band = FrontDialLayout.signBand
         for sign in FrontDialLayout.signLettering(language) { Self.check(sign, halfWidth: 15, band: band) }
     }
 

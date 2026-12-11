@@ -294,14 +294,17 @@ public enum ParapegmaInscription {
 
     /// The index letters' height, "averaging about 1.2 mm" [IAM2016 §3 (2)].
     public static let indexLetterHeight = 1.2  // [IAM2016 §3 (2)]
-    /// Each letter stands between its degree's two strokes, halfway along them (chosen: the
-    /// letters are as tall as a degree is wide there, and the sign names fill the scale inside
-    /// the strokes), squeezed to keep this far from each stroke's engraved edge.
-    public static let indexLetterRadius = FrontDialLayout.boundary - FrontDialLayout.strokeLength / 2  // chosen (step 26a)
+    /// Each letter stands outside its graduation's stroke, past the groove at the strokes' ends,
+    /// and immediately clockwise of it, in the middle of the degree [IAM2016 §3.1], about 70.4 mm
+    /// out; it keeps `strokeClearance` from the groove's engraved edge (chosen, step 29).
+    public static let indexLetterRadius = FrontDialLayout.zodiacStrokeEnd + BackDialLayout.engravingWidth / 2
+        + strokeClearance + indexLetterHeight / 2  // chosen (step 29)
     public static let strokeClearance = 0.1  // chosen (step 26a)
 
     /// The widest a letter may be: the degree's width at the letter's inner edge, less a stroke's
-    /// engraved width and the clearance each side. `strokeWidth` is the engraving's (the App's).
+    /// engraved width and the clearance each side, so it stays in its own degree, clear of the
+    /// line its neighbour's stroke would draw if extended. `strokeWidth` is the engraving's (the
+    /// App's).
     public static func indexLetterWidth(strokeWidth: Double) -> Double {
         let inner = indexLetterRadius - indexLetterHeight / 2
         return inner * .pi / 180 - strokeWidth - 2 * strokeClearance

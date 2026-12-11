@@ -189,24 +189,28 @@ import Testing
         }
     }
 
-    /// Each index letter lies between its degree's two strokes, clear of their engraved edges, and
-    /// in the strokes' band: clear of the groove at their inner ends, of the boundary with the
-    /// calendar ring, and so of the signs' names inside the groove.
+    /// Each index letter lies outside the strokes, clear of the groove's engraved edge along their
+    /// ends, and in its own degree, clear of the lines its degree's two strokes would draw if
+    /// extended (so a letter is immediately clockwise of its stroke [IAM2016 §3.1]); and the
+    /// signs' names lie wholly outside the letters, so a letter mid-sign (Libra's Β, Γ, Δ) misses
+    /// its name. Redefined in step 29, when the scale was turned the right way out: the letters
+    /// used to stand between the strokes.
     @Test func indexLettersFitBetweenTheStrokes() {
-        let inner = FrontDialLayout.boundary - FrontDialLayout.strokeLength, outer = FrontDialLayout.boundary
-        let groove = Self.strokeWidth / 2
+        let groove = FrontDialLayout.zodiacStrokeEnd + Self.strokeWidth / 2
+        let edge = Self.strokeWidth / 2
+        var outermost = 0.0
         for letter in Inscription.indexLettering(strokeWidth: Self.strokeWidth) {
             let degree = letter.upDegrees.truncatingRemainder(dividingBy: 360).rounded(.down)
             for p in points(letter) {
                 let r = p.distance(to: PlanePoint.origin)
-                #expect(r > inner + groove && r < outer, "\(letter.text) at radius \(r)")
-                // The stroke's engraved edge, in degrees at this radius, on each side.
-                let half = groove / r * 180 / .pi
+                outermost = max(outermost, r)
+                #expect(r > groove && r < FrontDialLayout.boundary, "\(letter.text) at radius \(r)")
+                let half = edge / r * 180 / .pi
                 let direction = (atan2(p.x, p.y) * 180 / .pi + 360).truncatingRemainder(dividingBy: 360)
-                #expect(direction > degree + half && direction < degree + 1 - half, "\(letter.text) across a stroke at \(direction)°")
+                #expect(direction > degree + half && direction < degree + 1 - half, "\(letter.text) across a stroke's line at \(direction)°")
             }
         }
         let names = FrontDialLayout.signLettering().flatMap(points).map { $0.distance(to: PlanePoint.origin) }
-        #expect(names.max()! < inner)
+        #expect(names.min()! > outermost)
     }
 }

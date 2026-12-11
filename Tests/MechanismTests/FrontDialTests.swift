@@ -27,8 +27,9 @@ import Testing
     }
 
     /// 360 lines and the groove; a divider right across the scale at each sign's start, at the
-    /// longitude's place on the plate; every other degree a 3 mm stroke ending at the boundary with
-    /// the calendar scale [IAM2016 §3 (2)].
+    /// longitude's place on the plate; every other degree a 3 mm stroke from the scale's inner
+    /// edge, by the cutout, as the groove along the strokes' exterior ends puts it
+    /// [IAM2016 §3 (2), n.7].
     @Test func zodiacHasADividerPerSignAndAStrokePerDegree() {
         let lines = FrontDialLayout.zodiacLines()
         #expect(lines.count == 361)
@@ -36,8 +37,8 @@ import Testing
         for degree in 0..<360 {
             let line = lines[degree]
             let expected = FrontLayout.direction(ofLongitude: Fraction(degree)).doubleValue
-            #expect(Self.angleApart(Self.direction(line[1]), expected) < 1e-9)
-            #expect(abs(line[1].distance(to: Self.origin) - zodiac.outerRadius) < 1e-9)
+            #expect(Self.angleApart(Self.direction(line[0]), expected) < 1e-9)
+            #expect(abs(line[0].distance(to: Self.origin) - zodiac.innerRadius) < 1e-9)
             let length = line[0].distance(to: line[1])
             #expect(abs(length - (degree.isMultiple(of: 30) ? zodiac.outerRadius - zodiac.innerRadius : 3.0)) < 1e-9, "\(degree)°")
         }
@@ -66,7 +67,7 @@ import Testing
         for (k, sign) in signs.enumerated() {
             #expect(Self.angleApart(sign.upDegrees, FrontLayout.direction(ofLongitude: Fraction(30 * k + 15)).doubleValue) < 1e-9)
             let r = sign.radius!
-            #expect(r - 0.9 > FrontLayout.zodiacInner && r + 0.9 < FrontLayout.calendarInner - FrontDialLayout.strokeLength)
+            #expect(r - 0.9 > FrontLayout.zodiacInner + FrontDialLayout.strokeLength && r + 0.9 < FrontLayout.calendarInner)
         }
         let months = FrontDialLayout.monthLettering()
         #expect(months.count == 12 && months[8].text == "ΠΑΧΩΝ" && months[9].text == "ΠΑΥΝΙ" && months[10].text == "ΕΠΕΙΦ")
