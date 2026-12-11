@@ -119,6 +119,16 @@ fidelity batch (owner, 2026-12-10).
     1.6 mm (1.2), the golden sphere about 5 mm (3.0). Its sunburst of rays in the render is not
     copied: the text's "ray" is the pointer [F2021-SI p.9].
 
+  Also to settle in its proposal, with the owner (2026-12-10, from the same review, the case
+  and covers): **the Front Cover's moulding at Fragment 3's height.** F2021-SI p.12 gives the
+  moulding as "38.3 mm high", with its cross-section and the cover as a deep frame in Fig. S5;
+  ours stands 25.0 mm in front of the Dial Plate (`Case.mouldingDepth`, chosen: the least that
+  clears the dome). Read here as the frame's standing height, not its width (a frame 38.3 mm
+  wide round the 128.8 mm plate would be wider than the case); the text doesn't say which. At
+  38.3 mm the cover has about 13 mm more room, enough for the cylinder's rim and for Fig. 7's
+  taller dome, which reopens "the dome only as tall as q1 needs" (owner, 2026-12-10, step 28)
+  with a new reason.
+
   Checked and left as they are: the front pointers' widths (FJ2012 §2.8's 2.0 × 1.2 mm was that
   paper's choice for its 2012 model, not a measurement), the spiral pointers' full length
   (unpublished; step 32 rebuilds them from ASCE2014), and the calendar ring's one peg (IAM2016
