@@ -72,7 +72,7 @@ the inscriptions beside the dials average 1.6 mm, 2.5 mm apart [F2014 p.2], whic
 ([lettering.md](lettering.md)),
 its curves cut into pieces at most 0.05 mm long, and is filled and laid on the plate like the
 lines (`LetteringShape`). The original glyphs also give the hour of the eclipse; that waits for
-the ZigZag Model (step 63). The flat `--layout` drawing writes the
+the ZigZag Model (step 70). The flat `--layout` drawing writes the
 same lines as SVG text.
 
 **The dials' other inscriptions** (`BackDialInscriptions.swift`, step 25a), what each says from
@@ -221,7 +221,7 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 
 ## Known limits
 
-- The glyphs' hours wait for step 63. The Back Plate Inscription beside the Saros dial has its own
+- The glyphs' hours wait for step 70. The Back Plate Inscription beside the Saros dial has its own
   page: [back-plate-inscription.md](back-plate-inscription.md).
 - How the original divided the shared strip at the junction isn't known; IAM2016's drawing,
   followed here, splits it evenly. Cell 189 then gets two lines of 0.9 mm letters

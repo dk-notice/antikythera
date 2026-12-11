@@ -16,7 +16,7 @@ bugs: they are under "Known limits" on the feature's page in
   The next run passed all 202 tests; not reproduced. First guess: another process's GPU work faulted
   and macOS reset the GPU, discarding our command buffer. If it recurs, consider having
   `scripts/test.sh` say so plainly, or retrying a frame discarded as an "innocent victim".
-- **Back axes e, c, d and f are drawn on the wrong side or off** (**Planned: step 32**;
+- **Back axes e, c, d and f are drawn on the wrong side or off** (**Planned: step 31**;
   2026-12-10, step 30, measured on Fragment A's CT slices [PAK2018]; not a test failure): on the
   CT, e is to the right of b seen from the front, on l's side and across from i; the app draws it
   to the left (`BackLayout`, whose line for e says "on the side Fragment A shows [FJ2012 Fig. 1]":
@@ -25,7 +25,7 @@ bugs: they are under "Known limits" on the feature's page in
   CT to about 2 mm. The gearing's ratios and every dial's reading are untouched: only where these
   arbors and their gears stand. The measurements:
   [research.md](research.md#dimensions-and-rendering-references), "The back axes on the CT".
-- **Plate labels are uploaded in a different order each launch** (**Planned: the light session before step 40**; 2026-12-08, found during the
+- **Plate labels are uploaded in a different order each launch** (**Planned: the light session before step 48**; 2026-12-08, found during the
   cleanup before step 23): `PartLabels.build()` loops over `Dictionary(grouping:)`, whose order
   changes from process to process, so the plate- and bracket-label meshes get different mesh
   handles on each run. Nothing on screen changes; reproduced by dumping the scene's draw items in
@@ -34,7 +34,7 @@ bugs: they are under "Known limits" on the feature's page in
   dictionary; and in `fit()`, put each part's pieces in a fixed order (they come from a `Set`,
   also unordered), or `fitted` itself still changes order.
 - **In the exploded view the Main Plate passes through its battens, and the Back Cover's bolts
-  through the walls** (**Planned: step 35b**; 2026-12-09, step 24's fresh-eyes review; measured): the case, its battens
+  through the walls** (**Planned: step 41**; 2026-12-09, step 24's fresh-eyes review; measured): the case, its battens
   and rails stay with b1 (`ExplodedView.anchors`) while the Main Plate, a layer behind b1, moves
   back: from −9.25…−7.25 mm assembled to −21.25…−19.25 fully apart, through the battens behind it
   (−13.25…−9.25, x 74 to 85.5 against the plate's edge at 79) and, at the end, 1.3 mm into the
@@ -44,7 +44,7 @@ bugs: they are under "Known limits" on the feature's page in
   passes another skips every part in `anchors`, so none of this fails. To decide: how the case
   should come apart (say, the Main Plate and battens out of the front, or the ledge with the back
   plate, or the bolts drawn back when apart), then extend that test to the anchored parts.
-- **Nothing checks the turning parts against the case's walls** (**Planned: step 35b**; 2026-12-09, step 24's
+- **Nothing checks the turning parts against the case's walls** (**Planned: step 41**; 2026-12-09, step 24's
   fresh-eyes review; a test gap, no fault seen): `CaseTests/nothingThatTurnsTouchesTheWood` takes
   the back gears only. Since step 23b the walls run on behind the back plate, where the back
   pointers turn (today the spiral pointers' pin ends reach about 72.3 mm from
@@ -52,7 +52,7 @@ bugs: they are under "Known limits" on the feature's page in
   front's parts are checked against the rails' height only. A longer pointer or a ring moved out
   would reach a wall unnoticed. Fix: check every drawn turning part's box, over the dates and
   option sets `CoverClearanceTests` uses, against the box's inside, the ledge and the battens.
-- **The window redraws 120 times a second while nothing moves** (**Planned: the light session before step 40**; 2026-12-10, an outside review,
+- **The window redraws 120 times a second while nothing moves** (**Planned: the light session before step 48**; 2026-12-10, an outside review,
   checked in the code): `MechanismView.swift` sets `preferredFramesPerSecond = 120` and never
   pauses, so `draw(in:)` rebuilds the scene and renders both passes (4× multisampled, then tone)
   every frame even when the date is stopped and the camera still. Nothing looks wrong; it keeps
@@ -60,7 +60,7 @@ bugs: they are under "Known limits" on the feature's page in
   and `isPaused = true` when idle; draw continuously only while running, cranking, orbiting or
   while an exploded-view or cutaway ease is under way, and ask for one frame on any other
   change to the viewer. Check that running, dragging and the eases stay smooth.
-- **A part label's row can change between runs on a tie** (**Planned: the light session before step 40**; 2026-12-10, an outside review,
+- **A part label's row can change between runs on a tie** (**Planned: the light session before step 48**; 2026-12-10, an outside review,
   checked in the code): `PartLabelShape.swift:165` tries the rows either side of the middle from
   a `Set`, whose order changes from process to process, so on an exact tie in distance (the
   strict `<` at line 170) the label can sit in a different row from run to run. Not seen on

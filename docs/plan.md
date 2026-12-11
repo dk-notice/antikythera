@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 30 done, next step 31; it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 30 done, next step 31 (the back axes); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -22,7 +22,7 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
   the batches likewise (owner, 2026-12-10). Letters (`27k`) belong to steps already built.
 - **Tweaks and bugs:** one that belongs to a planned step is marked "Planned: step N" in
   `docs/tweaks.md` or `docs/bugs.md` and named in the step; the rest are done in light sessions
-  (`/light-step`): one is planned before v1.0's checks (step 40); a batch's proposal can add one
+  (`/light-step`): one is planned before v1.0's checks (step 48); a batch's proposal can add one
   before its own.
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
   release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
@@ -47,78 +47,115 @@ readings stay theirs (owner, 2026-12-09).
 
 Every known difference between the drawn parts and the reference set
 ([research.md](research.md#the-reference-set-which-source-settles-a-part)), settled top to
-bottom, before the release batch (owner, 2026-12-10). The order is the one that needs no going
-back (owner, 2026-12-10, after a review of all 226 parts in seven kinds): the numbers several
-steps share are decided first; shafts and tubes reach their final sizes before the parts that
-sit on them; the case's clearances are checked after the last part has moved; evidence tags
-come after every part exists; an audit closes it. Before batch 7 because the credit line on
-exports (step 38) reads the evidence tags. Eleven steps before its checks, far past the 3–5
-rule, kept together as one batch (owner, 2026-12-10), with a full `scripts/test.sh` run and a
-look at every reference picture after step 32b, when the back half is done. Renumbered within
-the batch on 2026-12-10: the old 30 is 31, the old 31 is 35c, the old 35 is 35b, the old 35b is
-35, the old 56 is 32b, and the old 33 is 33 and 33b.
+bottom, before the release batch (owner, 2026-12-10). The order builds up, so no step undoes an
+earlier one (owner, 2026-12-10, after a review of all 226 parts in seven kinds; reordered the
+same day once step 30 found four back axes misplaced): the shared numbers first (step 30, done);
+then the back half, where things stand before what stands there: the axes, the shafts and tubes,
+the gears on them, the pointers, b1's details, and the plate's markings last; then the front
+half from the back forwards: the planets' gears behind the Circular Plate, the Moon phase
+cylinder and the cover in front of the dial, the pointers and stones, and the alternative
+moon-phase gears; then the whole machine: the case's clearances after the last part has moved,
+evidence tags after every part exists, and an audit to close. Before batch 7 because the credit
+line on exports (step 46) reads the evidence tags. Fourteen steps before its checks, far past
+the 3–5 rule, kept together as one batch (owner, 2026-12-10), with a full `scripts/test.sh` run
+and a look at every reference picture after step 36, when the back half is done. Renumbered in
+whole numbers on 2026-12-10 (owner), every later step moving up with it: the old 31 is 36, with
+its f1 in 31 and its Exeligmos hub in 34; the old 32 is 31 to 34; the old 32b is 35, 33 is 38,
+33b is 39, 34 is 40, 35 is 37, 35b is 41, 35c is 42, 35d is 43 and 36 is 44.
 
 - **30 — The open numbers settled:** done (table below). What it found is in
   [research.md](research.md#dimensions-and-rendering-references) and in the steps that use it:
-  32 (the central arbor; axes e, c, d and f), 33 (the Moon cylinder; the moulding) and 35 (the
-  layers, partly known).
-- **31 — Back markings and numbers corrected** (owner, 2026-12-10, from an outside review of
-  fidelity to F2021, each point checked against the papers):
+  31 (axes e, c, d and f), 32 (the central arbor), 37 (the layers, partly known) and 38 (the
+  Moon cylinder; the moulding).
+
+The back half:
+
+- **31 — The back axes where Fragment A has them** (owner, 2026-12-10; step 30, measured on the
+  CT [PAK2018]: [research.md](research.md#dimensions-and-rendering-references), "The back axes on
+  the CT"; `docs/bugs.md`): e is on the other side of b (to the right seen from the front,
+  with l; today to the left), c about 193° clockwise from 12 o'clock seen from the front (today
+  150°), d beyond it, and f where e4 and g1 then put it, about 10 mm lower. Placed from the
+  gears' sizes as now, on the CT's sides; l, h and the measured axes stay. With it, since it
+  sets where f stands: f1 at F2006-SN's 13.6 / 14.6 mm (tip average 14.0 ± 0.2, Notes 3 p.14),
+  not Table S8's, which looks like a typo (its 12.9 repeats e6's), if `e4 ~ f1` still meshes.
+  k1 and k2 ride on e, so the whole lunar table moves with it; the frame's bearings and spacers
+  follow their arbors, the case's and the frame's clearances are rechecked, the back pictures
+  and `--layout` drawings re-approved, and `layout.md`'s table and `BackLayout`'s provenance
+  lines rewritten (e's "as Fragment A shows" was a misreading).
+- **32 — Shafts and tubes at their sizes** (owner, 2026-12-10, from the review of the shafts and
+  tubes; one step, so every shaft and tube reaches its final size before the parts on it):
+  - **The central arbor** 2.1 mm in radius [FJ2012 §3.8; W2006 p.328: about 4.0 mm across in
+    Fragment A] (step 30), the tubes round it sized out from that, all inside the 8.8 mm the
+    2021 authors give the output tube system at b1 [F2021-SI §3.4].
+  - **Hollow tubes:** the nested front tubes and the Mercury pipe drawn as tubes with their
+    chosen 0.5 mm walls (`RingShape`), solid only for the Moon's arbor and pins.
+  - **The spoke bearings and their arbors:** the Nodes' arbor in Spoke B's bearing, 6.6 mm
+    across, and Venus's in Spoke C's hole, 4.3 mm [FJ2012 §2.6; F2021-SI §6.2.7–6.2.8], today
+    both 1.2 mm across (`FrontGearLayout.arborRadius`, chosen), with the bearing and the hole
+    themselves (Spoke B's 6.6 / 9.7 mm, Spoke C's 4.3 mm in its 18.1 mm ring, not today's
+    chosen 2.0 mm for both, `SpokeLayout.b1`).
+- **33 — The back gears as found** (owner, 2026-12-10, from an outside review of fidelity to
+  F2021, each point checked against the papers):
+  - **Solid gears:** no spokes but b1's. Today every gear with a root radius of 12 mm or more
+    gets four (`SpokeLayout.back`, step 4a's look-through choice), 13 surviving back gears and
+    the large front ones among them; no paper gives any other gear spokes. k1's axle, now "on
+    e3's first spoke", is re-placed on solid e3.
+  - **e3 and e4 one piece** [J2017 p.219], with k2 held by a bridge pinned to a lug on e3, part
+    of which survives [FJ2012 §2.4.3, Fig. 9]; the four "e4 posts" and the cantilevered "k2
+    bracket" go. The bridge's sizes stay chosen (unpublished); e5 keeps its clearance from e3.
+    `back-gearing-3d.md` and `connections.md` rewritten.
+- **34 — The spiral pointers' cap and bracket** (owner, 2026-12-10, same review)
+  [ASCE2014 §2.1, Figs. 3–5]: the shaft ends in a stepped cap between the Back Plate and the bar
+  (today it passes through the bar), a two-sided bracket round the cap with the bar sliding
+  through its upper holes and a square pin through its lower, and the small arrow pin above the
+  guiding pin at the tip. The bar moves back to make room; the small pointers keep clear
+  (`CoverClearanceTests`). With it, the Exeligmos pointer's hub 5.4 mm across, as its own
+  comment cites [FJ2012 §2.8].
+- **35 — b1 and Fragment D in finer detail** (owner, 2026-12-10: moved up from after v1.0, so
+  one batch settles every part; from an outside review, `docs/ideas.md` has the list): Spoke
+  D's block tapered 5.5 → 5.0 mm with its 1.4 mm hole [F2021-SI Fig. S12d], the pillars'
+  retaining-pin holes [F2021-SI §5.2], and r1's stepped square-to-round arbor [F2021-SI §5.3,
+  Fig. S13]. The bearings and their arbors are step 32's.
+- **36 — Back markings corrected** (owner, 2026-12-10, same review):
   - **Saros "3" and "4" left blank** (owner, 2026-12-10, reopening that morning's "stay digits":
     F2014-SI itself says the real symbols "would not have been at all likely" to look so): the
     glyphs in cells 214 and 219 keep their eclipse marks with no index letter; the readout and
     `--glyphs` still name them. `lettering.md` and `eclipse-glyphs.md` rewritten.
   - **The Saros fiducial mark:** the short radial line inside the innermost turn at 3 o'clock,
     one of four presumed at 90° [IAM2016 pp.188–189; J2020 §2], drawn and tagged surviving.
-  - **Numbers:** f1 at F2006-SN's 13.6 / 14.6 mm (tip average 14.0 ± 0.2, Notes 3 p.14), not
-    Table S8's, which looks like a typo (its 12.9 repeats e6's), if `e4 ~ f1` still meshes; a
-    bigger f1 moves arbors f and g a little, since center distances follow the gears' sizes. The
-    Exeligmos hub 5.4 mm across, as its own comment cites [FJ2012 §2.8].
   - **From `docs/ideas.md`** (owner, 2026-12-10): the inscription bar's proportions guarded by a
     test comparing the drawn bar's top with `BackPlateInscription.barTop`; and the Saros scale's
     last strip narrowed to a width measured on Iversen's drawing [IJ2019 Fig. 1], so lines 20
     and 22 of the Back Plate Inscription come back within ±15%. The back pictures re-approved.
-- **32 — Back hardware as found** (owner, 2026-12-10, same review):
-  - **Solid gears:** no spokes but b1's. Today every gear with a root radius of 12 mm or more
-    gets four (`SpokeLayout.back`, step 4a's look-through choice), 13 surviving back gears and
-    the large front ones among them; no paper gives any other gear spokes. k1's axle, now "on
-    e3's first spoke", is re-placed on solid e3.
-  - **Hollow tubes:** the nested front tubes and the Mercury pipe drawn as tubes with their
-    chosen 0.5 mm walls (`RingShape`), solid only for the Moon's arbor and pins.
-  - **The spiral pointers' cap and bracket** [ASCE2014 §2.1, Figs. 3–5]: the shaft ends in a
-    stepped cap between the Back Plate and the bar (today it passes through the bar), a
-    two-sided bracket round the cap with the bar sliding through its upper holes and a square
-    pin through its lower, and the small arrow pin above the guiding pin at the tip. The bar
-    moves back to make room; the small pointers keep clear (`CoverClearanceTests`).
-  - **e3 and e4 one piece** [J2017 p.219], with k2 held by a bridge pinned to a lug on e3, part
-    of which survives [FJ2012 §2.4.3, Fig. 9]; the four "e4 posts" and the cantilevered "k2
-    bracket" go. The bridge's sizes stay chosen (unpublished); e5 keeps its clearance from e3.
-    `back-gearing-3d.md` and `connections.md` rewritten.
-  - **Tubes and arbors at their sizes** (owner, 2026-12-10, from the review of the shafts and
-    tubes; here so every shaft and tube reaches its final size in one step): the central arbor
-    2.1 mm in radius [FJ2012 §3.8; W2006 p.328: about 4.0 mm across in Fragment A] (step 30),
-    the tubes round it sized out from that, all inside the 8.8 mm the 2021 authors give the
-    output tube system at b1 [F2021-SI §3.4]; the Nodes' arbor in Spoke B's bearing, 6.6 mm
-    across, and Venus's in Spoke C's hole, 4.3 mm [FJ2012 §2.6; F2021-SI §6.2.7–6.2.8], today
-    both 1.2 mm across (`FrontGearLayout.arborRadius`, chosen), with the bearing and the hole
-    themselves (Spoke B's 6.6 / 9.7 mm, Spoke C's 4.3 mm in its 18.1 mm ring, not today's
-    chosen 2.0 mm for both, `SpokeLayout.b1`).
-  - **Axes e, c, d and f moved to where Fragment A has them** (step 30, measured on the CT
-    [PAK2018]: [research.md](research.md#dimensions-and-rendering-references), "The back axes on
-    the CT"; `docs/bugs.md`): e is on the other side of b (to the right seen from the front,
-    with l; today to the left), c about 193° clockwise from 12 o'clock seen from the front (today
-    150°), d beyond it, and f where e4 and g1 then put it, about 10 mm lower. Placed from the
-    gears' sizes as now, on the CT's sides; l, h and the measured axes stay. k1 and k2 ride on e,
-    so the whole lunar table moves with it; the case's and the frame's clearances are rechecked,
-    the back pictures and `--layout` drawings re-approved, and `layout.md`'s table and
-    `BackLayout`'s provenance lines rewritten (e's "as Fragment A shows" was a misreading).
-- **32b — b1 and Fragment D in finer detail** (owner, 2026-12-10: moved up from after v1.0, so
-  one batch settles every part; from an outside review, `docs/ideas.md` has the list): Spoke
-  D's block tapered 5.5 → 5.0 mm with its 1.4 mm hole [F2021-SI Fig. S12d], the pillars'
-  retaining-pin holes [F2021-SI §5.2], and r1's stepped square-to-round arbor [F2021-SI §5.3,
-  Fig. S13]. The bearings and their arbors are step 32's. After it, the back half's check: the
-  full `scripts/test.sh` and every reference picture looked at.
-- **33 — The Moon phase cylinder as Fragment C has it** (owner, 2026-12-10, noticed in step 28;
+
+  After it, the back half's check: the full `scripts/test.sh` and every reference picture
+  looked at.
+
+The front half, from the back forwards:
+
+- **37 — The superior planets' gears at their full size, if they fit** (owner, 2026-12-10, from
+  a review of the gears against the reference set): Mars's train is drawn at module 0.38 and
+  Jupiter's slot and output gears at 0.40, finer than any surviving gear (0.42 to 0.58 [F2021-SI
+  Table S8]), because step 7e's layers put Mars's train beside Jupiter's slot gear. F2021-SI
+  Fig. S23a draws every one of these gears at about 0.5 (measured against the plate's edge, by
+  eye: Saturn's 86 about 22 mm in radius, Mars's 80 about 20, Jupiter's 65 about 16.6, Mars's 38
+  about 9.7) in the places ours have, so the difference is the layers, which the text doesn't
+  give (five between the Strap and the plate [F2021-SI §6.2.2]). To try: Mars's train in layer
+  1 beside the true Sun's follower, leaving Jupiter's slot and output gears alone in layer 3; in
+  plan the gears' circles then clear at 0.5 (arithmetic only). It breaks a rule of step 7e's own
+  stud design, chosen, not published: Mars's pin gear must be the one nearer the plate
+  (`CircularPlateLayout.slotLayer`, `studHubRadius`), so the studs are reopened with it. The 2021
+  model's own layer order is partly known (step 30,
+  [research.md](research.md#dimensions-and-rendering-references)): [F2021 Fig. 6b] shows every
+  slot gear on the Strap's side of its pin gear, where ours has Saturn's the other way round,
+  and each stud ending in a pinned boss; the rest would need Supplementary Video S1, not in
+  hand. Done when the search, rerun with the follower's layer allowed, either gives modules
+  inside the surviving range, or shows none fits and `circular-plate.md` says why. The front
+  pictures are re-approved if anything moves.
+  - Claude proposed (2026-12-10), not yet agreed: fetch the paper's three videos first (CC
+    BY-NC, for `reference/` only; PubMed Central has them as files), so the layers follow the
+    2021 model where it shows them. The owner chose not to fetch them in step 30.
+- **38 — The Moon phase cylinder as Fragment C has it** (owner, 2026-12-10, noticed in step 28;
   rewritten the same day from the text, under the reference set): today the sphere rides on the
   Moon pointer, 20 mm out (`FrontDialLayout.moonSphereRadiusOut`, chosen at step 6b), and the
   Moon disc is a flat 69 mm one measured on Fig. 7 that turns with the pointer. The 2021 text
@@ -126,19 +163,21 @@ the batch on 2026-12-10: the old 30 is 31, the old 31 is 35c, the old 35 is 35b,
   the cylinder [F2021-SI pp.8–9], and the cylinder survives in Fragment C [W2006 p.326;
   IAM2016 §3, pp.73–74]: a disc with a raised rim 1 mm thick, a 2.7 mm squared center hole, and
   a 7.6 mm hole at the outer edge, touching the rim, where the sphere sat. So: the Moon disc
-  becomes that cylinder at Wright's size, about 60 mm across with a rim about 6.3 mm high (owner,
-  2026-12-10, step 30), the sphere in its edge hole, the pointer fixed to
-  the cylinder, the phase axle and q1's place following; the Moon disc's evidence class raised
-  from what survives; the Earth's dome kept on it. With it, the Front Cover's moulding standing
-  38.3 mm from the Dial Plate, Fragment 3's height as read in step 30 (owner, 2026-12-10; its
-  section spreads about 28 mm at that height, by [F2021-SI Fig. S5b]'s proportions; today 25.0 mm, `Case.mouldingDepth`, chosen: the least
-  that clears the dome); at 38.3 mm the cover has about 13 mm more room, enough for the
-  cylinder's rim and for Fig. 7's taller dome, which reopens "the dome only as tall as q1
-  needs" (owner, 2026-12-10, step 28) with a new reason, put to the owner in the proposal. To
-  settle there too: how the cylinder sits inside Mercury's ring (today's inner edge, 34.5 mm,
-  is measured on Fig. 7). The front pictures are re-approved. Before step 34, so Carman & Di
-  Cocco's gears are drawn to the sphere's final place.
-- **33b — The front pointers and stones at Fig. 7's sizes** (owner, 2026-12-10, from the review
+  becomes that cylinder at Wright's size, about 60 mm across with a rim about 6.3 mm high
+  (owner, 2026-12-10, step 30), the sphere in its edge hole, the pointer fixed to the cylinder,
+  the phase axle and q1's place following; the Moon disc's evidence class raised from what
+  survives; the Earth's dome kept on it. With it, the Front Cover's moulding standing 38.3 mm
+  from the Dial Plate, Fragment 3's height as read in step 30 (owner, 2026-12-10; today 25.0 mm,
+  `Case.mouldingDepth`, chosen: the least that clears the dome). At 38.3 mm the cover has about
+  13 mm more room, enough for the cylinder's rim and for Fig. 7's taller dome, which reopens
+  "the dome only as tall as q1 needs" (owner, 2026-12-10, step 28) with a new reason, put to the
+  owner in the proposal. To settle there too: how the cylinder sits inside Mercury's ring
+  (today's inner edge, 34.5 mm, is measured on Fig. 7); and how wide the frame is, since its
+  section spreads about 28 mm at that height by [F2021-SI Fig. S5b]'s proportions, which round
+  the 128.8 mm plate would be about 185 mm, wider than the Dial Plate. The front pictures are
+  re-approved. Before step 40, so Carman & Di Cocco's gears are drawn to the sphere's final
+  place.
+- **39 — The front pointers and stones at Fig. 7's sizes** (owner, 2026-12-10, from the review
   of the indicators): three sizes the text doesn't give, measured on [F2021 Fig. 7] at the
   paper's full resolution, scaled by the dial's 81 mm edge (by eye, to about 0.5 mm; measured
   again in the step):
@@ -152,56 +191,48 @@ the batch on 2026-12-10: the old 30 is 31, the old 31 is 35c, the old 35 is 35b,
 
   Checked and left as they are: the front pointers' widths (FJ2012 §2.8's 2.0 × 1.2 mm was that
   paper's choice for its 2012 model, not a measurement), the spiral pointers' full length
-  (unpublished; step 32 rebuilds them from ASCE2014), and the calendar ring's one peg (IAM2016
+  (unpublished; step 34 rebuilds them from ASCE2014), and the calendar ring's one peg (IAM2016
   argues for one; no size is published).
-- **34 — Carman & Di Cocco's moon-phase gears drawn** (owner, 2026-12-10: their setting exists,
-  so v1.0 shouldn't ship it with no gears drawn). With them in the Moon's train, check that `--train moon --moon-phase carman-di-cocco` is titled "(hypothetical)" again: today the
+- **40 — Carman & Di Cocco's moon-phase gears drawn** (owner, 2026-12-10: their setting exists,
+  so v1.0 shouldn't ship it with no gears drawn). With them in the Moon's train, check that
+  `--train moon --moon-phase carman-di-cocco` is titled "(hypothetical)" again: today the
   train ends at the sphere with "nothing drawn turns it" and no hypothetical gear (step 21's
   outside review, parked here).
-- **35 — The superior planets' gears at their full size, if they fit** (owner, 2026-12-10, from
-  a review of the gears against the reference set): Mars's train is drawn at module 0.38 and
-  Jupiter's slot and output gears at 0.40, finer than any surviving gear (0.42 to 0.58 [F2021-SI
-  Table S8]), because step 7e's layers put Mars's train beside Jupiter's slot gear. F2021-SI
-  Fig. S23a draws every one of these gears at about 0.5 (measured against the plate's edge, by
-  eye: Saturn's 86 about 22 mm in radius, Mars's 80 about 20, Jupiter's 65 about 16.6, Mars's 38
-  about 9.7) in the places ours have, so the difference is the layers, which the text doesn't
-  give (five between the Strap and the plate [F2021-SI §6.2.2]). To try: Mars's train in layer
-  1 beside the true Sun's follower, leaving Jupiter's slot and output gears alone in layer 3; in
-  plan the gears' circles then clear at 0.5 (arithmetic only). It breaks a rule of step 7e's own
-  stud design, chosen, not published: Mars's pin gear must be the one nearer the plate
-  (`CircularPlateLayout.slotLayer`, `studHubRadius`), so the studs are reopened with it. The 2021
-  model's own layer order is partly known (step 30, [research.md](research.md#dimensions-and-rendering-references)): [F2021 Fig. 6b] shows every slot gear on
-  the Strap's side of its pin gear, where ours has Saturn's the other way round, and each stud
-  ending in a pinned boss; the rest would need Supplementary Video S1, not in hand. Done when the search, rerun with the follower's layer
-  allowed, either gives modules inside the surviving range, or shows none fits and
-  `circular-plate.md` says why. The front pictures are re-approved if anything moves.
-- **35b — The case in the exploded view** (owner, 2026-12-10: the two case bugs in `docs/bugs.md`,
+
+The whole machine:
+
+- **41 — The case in the exploded view** (owner, 2026-12-10: the two case bugs in `docs/bugs.md`,
   from step 24's review): how the case comes apart, decided in the proposal, so the Main Plate no
   longer passes through its battens nor the Back Cover's bolts through the walls, and the test that
   no part passes another extended to the case's parts; and every turning part checked against the
   case's walls, ledge and battens over `CoverClearanceTests`' dates and options.
-- **35c — Evidence tags corrected** (owner, 2026-12-10, from an outside review; after every
-  part exists in its final form, so no tag is set on a part a later step rebuilds): the crank axle reconstructed (only a1's socket
-  survives); the Metonic pointer's bracket and cap, the r1 arbor (Fragment D, F2021-SI §5.4), the fixed tube (F2021-SI §6.2.6) and the k1 pin
+- **42 — Evidence tags corrected** (owner, 2026-12-10, from an outside review; after every
+  part exists in its final form, so no tag is set on a part a later step rebuilds): the crank
+  axle reconstructed (only a1's socket survives); the Metonic pointer's bracket and cap, the r1
+  arbor (Fragment D, F2021-SI §5.4), the fixed tube (F2021-SI §6.2.6) and the k1 pin
   (FJ2012 Fig. 9) raised; arbor p and the Callippic arbor hypothetical; the two Parapegma rivets
   named apart, only the one at the midpoint of PP2's upper edge (Fragment 20) surviving [IAM2016
   §3.9]. Unchanged under the "any piece survives" rule: the pillars and the Exeligmos pointer.
   The back scales' dividers are split only if a source lists the surviving cells.
   `evidence-view.md` updated with it.
-- **35d — The parts audit** (owner, 2026-12-10): the review of 2026-12-10 done again on the
+- **43 — The parts audit** (owner, 2026-12-10): the review of 2026-12-10 done again on the
   finished batch: every part `--connections` lists, kind by kind (gears, shafts and tubes,
   linkages, frame, case and covers, indicators, markings), each number's source read from the
   code and checked against the reference set. Done when nothing is left open: every difference
   is fixed, or the owner's dated decision to leave it is on its feature page. Numbers no source
   gives stay chosen and marked so; the audit's result is a short table in `docs/testing.md`.
-- **36 — Batch-end checks and v0.6.**
+  - Claude proposed (2026-12-10), not yet agreed: the audit also checks every place or depth
+    that was read by eye from a photograph or figure against Fragment A's CT, now in hand
+    (`ASSETS.md`). Axis e stood on the wrong side from step 3a to step 30 because the review
+    checked each number's source, not places against the fragment.
+- **44 — Batch-end checks and v0.6.**
 
 ### Batch 7 (v1.0) — Ready for release
 
 What's left before strangers use it (owner, 2026-12-10): clearer views, honest exports, no
 half-built setting, every Apple silicon Mac, then the checks and the first public release.
 
-- **37 — The views reworked** (owner, 2026-12-10), after 27h so it groups every view and
+- **45 — The views reworked** (owner, 2026-12-10), after 27h so it groups every view and
   setting there is:
   - **Colors: Bronze, Mark Hypothetical, By Evidence**, one choice replacing Tint by Evidence.
     Bronze is new: every part in bronze, the machine as it might have looked new, with a short
@@ -221,8 +252,8 @@ half-built setting, every Apple silicon Mac, then the checks and the first publi
   - With it, two tweaks (`docs/tweaks.md`): the Callippic pointer in `.darkPaleBronze` like the
     front's hypothetical pointers, and the dome in every list of plates, built from
     `Plate.allCases`.
-- **38 — Credit and disclosure on exports** (owner, 2026-12-09; before v1.0, owner, 2026-12-10,
-  as step 37's Bronze look shows hypothetical parts unmarked): a credit line under the date caption on `--render` stills and `--video` frames, up to three short lines, all generated from
+- **46 — Credit and disclosure on exports** (owner, 2026-12-09; before v1.0, owner, 2026-12-10,
+  as step 45's Bronze look shows hypothetical parts unmarked): a credit line under the date caption on `--render` stills and `--video` frames, up to three short lines, all generated from
   data:
   - always "Modern reconstruction (Freeth et al. 2021)", from one constant in Mechanism;
   - "Hypothetical: …" naming, by short group names kept with the evidence entries (planet
@@ -251,26 +282,26 @@ half-built setting, every Apple silicon Mac, then the checks and the first publi
   with no header (owner decided). Tests as for stills, plus: each picture output carries the
   credit by default and drops it with `--credit off`. With it, two tweaks (`docs/tweaks.md`): the
   About panel credits IJ2019's and IAM2016's translations and the Aegean font.
-- **39 — M1 and M2 Macs** (owner, 2026-12-10, reversing that morning's "not now" once the fix
+- **47 — M1 and M2 Macs** (owner, 2026-12-10, reversing that morning's "not now" once the fix
   turned out small): the studio light converted to 16-bit floats on the GPU at launch, so no
   32-bit float filtering is needed and `StudioEnvironment`'s M3-only guard goes; the same
-  16-bit image step 44 plans for the web. To settle in its proposal: whether the lamps' brightness
+  16-bit image step 52 plans for the web. To settle in its proposal: whether the lamps' brightness
   survives half floats (measure the image's brightest pixels; else sample it by hand from the
   32-bit copy). Checked here by forcing the 16-bit path on an M3-or-later Mac against the
   reference pictures, then on M1 and M2 Macs by testers the owner knows, with a signed build
   before v1.0. Then the README, `releases.md` and `CLAUDE.md` say Apple silicon again.
-- **A light session before step 40** (owner, 2026-12-10), `/light-step`, not a numbered step:
+- **A light session before step 48** (owner, 2026-12-10), `/light-step`, not a numbered step:
   what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
-  step 40" (US spellings, small hardening, the idle window's redrawing, the two label-ordering
+  step 48" (US spellings, small hardening, the idle window's redrawing, the two label-ordering
   bugs, the cutaway picture and the two pictures still showing the solid discs). The GPU-error flake stays a watched bug, not
   reproduced.
-- **40 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
+- **48 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for
   the web version first (owner, 2026-12-10), with the architecture table's change in `CLAUDE.md`:
   - `ArchitectureTests` fails when Mechanism, ModernSky or Geometry uses an Apple-only framework
     (Foundation is fine). Today's uses are named exceptions, so the test passes: Core Text and
     Core Graphics in `LetteringShape` and `DrawnLetter`, and `simd` in seven Geometry files.
-    Step 42 empties the list.
+    Step 50 empties the list.
   - A `CLAUDE.md` rule for the Renderer: only Metal features WebGPU also has (no tile shaders or
     imageblocks, memoryless targets, programmable blending, mesh shaders, MetalFX or MPS).
   - Also from the outside review (2026-12-10): `ArchitectureTests` lists the frameworks Renderer
@@ -291,36 +322,36 @@ and every merge builds and tests both. A Linux-only GitHub Actions check builds 
 every push and publishes it to GitHub Pages on each merge to `main`; the Mac side keeps no CI.
 Outlines; the batch's proposal settles the details.
 
-- **41 — Toolchain test:** the open-source Swift toolchain through swiftly with the Swift SDK for
+- **49 — Toolchain test:** the open-source Swift toolchain through swiftly with the Swift SDK for
   WebAssembly (with Foundation, not Embedded Swift), versions matching Xcode's Swift and pinned in
   `docs/howto.md`. Mechanism built to WebAssembly, `--readout`'s readings shown in a browser and
   compared with the Mac app's. The download's size measured. If it fails, stop and report: the
   rest of the batch depends on it.
-- **42 — Portable Geometry:** our own TrueType reader in Geometry for the bundled Aegean font
+- **50 — Portable Geometry:** our own TrueType reader in Geometry for the bundled Aegean font
   (cmap, loca/glyf with composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and
   Core Graphics; the fallback-font rescaling in `LetteringShape` removed (Aegean has every
   letter). Small helpers on the standard library's SIMD types in place of Apple's `simd`. Every
-  reference picture with letters re-approved with the owner. Step 40's exception list emptied.
-- **43 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
+  reference picture with letters re-approved with the owner. Step 48's exception list emptied.
+- **51 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
   as plain number arrays, and our own small WASI shim in JavaScript (no JavaScriptKit).
   The front dial's depth stack and `q1Spin` (`FrontDial.swift`, `BackDialPointers.swift`, about
   100 lines of chosen depths in the App) move to Mechanism or Geometry first, so the web side
   doesn't copy them (outside review, 2026-12-10).
-- **44 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
+- **52 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
   both look the same: checked against the Mac reference pictures within a stated tolerance, as
   two GPUs never match pixel for pixel. Our own mipmap pass, the studio image at 16-bit float,
   4× multisampling; a clear message where the browser has no WebGPU (no WebGL fallback).
   The uniform structs are written by hand in Swift and Metal (`FrameRenderer.swift`,
   `MeshShading.h`, `Shaders.metal`, `Environment.metal`) and WGSL would make a third copy: a
   test of their field offsets and sizes comes with it (outside review, 2026-12-10).
-- **45 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
+- **53 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
   Side, orbit, zoom and pan, in HTML matching the Mac app's bar. The Linux CI and GitHub Pages
   publishing set up, and `CLAUDE.md`'s "No CI" rule rewritten to match.
-- **46 — Catching up:** the Settings panel, the views (plates, evidence, one train,
+- **54 — Catching up:** the Settings panel, the views (plates, evidence, one train,
   exploded, cutaway, labels) and the rest of the commands, split into steps when proposed (the
   steps after it renumbered then). Video
   stays Mac-only (`docs/ideas.md`).
-- **47 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
+- **55 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
   sections and `docs/howto.md` (not into `/next-step`, which comes from the template).
 
 ### Batch 9 (v1.2) — Explained
@@ -328,7 +359,7 @@ Outlines; the batch's proposal settles the details.
 Right after the web version, so the public site explains its dials from early on (owner,
 2026-12-10).
 
-- **48 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
+- **56 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
   tinted its own color"): a side panel lists one card per dial, front (calendar ring, zodiac, Sun
   and Date pointer, Moon, planets, Parapegma) and back (Metonic, Saros, Games, Callippic marked
   hypothetical, Exeligmos), plus General help. Picking a card spotlights its dial (its parts in
@@ -345,61 +376,60 @@ Right after the web version, so the public site explains its dials from early on
   Cover's text, live as the date moves, the lookup in Mechanism. To settle: summaries in our own
   words (the editions' translations are copyrighted), and how a mostly restored line shows
   that only some of its letters survive.
-- **49 — Gear-train schematic:** every train from b1 to each output as a flat diagram, from the
+- **57 — Gear-train schematic:** every train from b1 to each output as a flat diagram, from the
   same tooth counts as the model, in a panel and as an SVG from the command line. Builds on step
   18's single-train layout and step 17's text rather than doing them again.
-- **50 — See-through parts** (owner, 2026-12-10, from `docs/ideas.md`): the renderer drawing
-  parts translucent, so a spotlit dial (step 48) or one train shows with the rest ghosted round
+- **58 — See-through parts** (owner, 2026-12-10, from `docs/ideas.md`): the renderer drawing
+  parts translucent, so a spotlit dial (step 56) or one train shows with the rest ghosted round
   it, and the exploded and cutaway views can keep their context. See-through materials drawn
   after the solid ones; weighted blended order-independent transparency (McGuire & Bavoil 2013)
   where they overlap; the coverage kept in alpha for smooth edges kept apart from a part's own
   see-through amount. On both versions.
-- **51 — Batch-end checks and v1.2.**
+- **59 — Batch-end checks and v1.2.**
 
 ### Batch 10 (v1.3) — Real light
 
 Without ray tracing, so the Mac and web versions light the same (owner, 2026-12-10): WebGPU has
 no hardware ray tracing, and Lepine's ray tracer moved to "Not scheduled" as a possible Mac-only
 extra. Materials stay the renderer's color, metallic and roughness values, which both renderers
-share. Each step built on both versions. Five steps before its checks (six until step 56 moved to batch 6).
+share. Each step built on both versions. Five steps before its checks (six until b1's finer details moved to batch 6, now step 35).
 
-- **52 — Materials research:** what the parts were made of and how, added to
+- **60 — Materials research:** what the parts were made of and how, added to
   `docs/research.md` with source tags: the alloy (to check: Price 1974, a simple tin bronze,
   cold-worked; Voulgaris et al. 2018, three alloys of copper, tin and lead, and which parts of
   Fragment A differ), how plates and teeth were worked, the case's wood. The papers named here
   come from a planning chat and are checked before anything relies on them.
-- **53 — Lighting:** ambient occlusion with specular occlusion; a key light found from the
+- **61 — Lighting:** ambient occlusion with specular occlusion; a key light found from the
   studio image, with a soft shadow map (then `darkBronze`, which exists only because nothing
   casts shadows, reconsidered); a reflection capture from the mechanism's center, so bronze
   reflects bronze; many shifted frames combined for `--render` and video.
-- **54 — Materials:** the bronze's color from published optical constants for step 52's alloy, not
+- **62 — Materials:** the bronze's color from published optical constants for step 60's alloy, not
   chosen by eye; finishes drawn by the shaders from how each part was made (plates hammered then
   scraped, teeth filed, oiled wood grain, lapis's gold veins, turquoise's matrix), in coordinates
   that turn with the part; no lathe marks, as the evidence is cold-worked sheet and hand-cut
   teeth; small per-part variation seeded from the part's name, stable for tests. No image files.
-- **55 — Age as a setting:** new (the default) and used: slight darkening in recesses and wear on
+- **63 — Age as a setting:** new (the default) and used: slight darkening in recesses and wear on
   edges, as a working instrument would have. Not "as found" (owner, 2026-12-06, confirmed
   2026-12-10: `docs/ideas.md`, "Not wanted").
-- **56 — moved:** b1 and Fragment D in finer detail is step 32b (owner, 2026-12-10).
-- **57 — The fragments' scans in place,** last so they are fitted to the final model and lit as
+- **64 — The fragments' scans in place,** last so they are fitted to the final model and lit as
   it is.
-- **58 — Batch-end checks and v1.3.**
+- **65 — Batch-end checks and v1.3.**
 
 ### Batch 11 (v1.4) — Film
 
 Video files are Mac only: the web version gets none unless asked (owner, 2026-12-10;
 `docs/ideas.md`). The timeline and the guided tour run in both versions; the tour is here, not
-in Explained, as it is built on step 59 (owner, 2026-12-10).
+in Explained, as it is built on step 66 (owner, 2026-12-10).
 
-- **59 — A keyframed camera and date timeline** for videos.
-- **60 — The guided tour:** on step 59's timeline, the camera moving to each of step 48's
+- **66 — A keyframed camera and date timeline** for videos.
+- **67 — The guided tour:** on step 66's timeline, the camera moving to each of step 56's
   spotlit dials and the date run to show it working, also written as a movie (owner,
   2026-12-08).
-- **61 — Batch-end checks and v1.4.**
+- **68 — Batch-end checks and v1.4.**
 
 ### Batch 12 (v1.5) — The real sky
 
-- **62 — True-sky overlay** (owner, 2026-12-10: wanted): ghost markers for where the Sun, Moon and
+- **69 — True-sky overlay** (owner, 2026-12-10: wanted): ghost markers for where the Sun, Moon and
   planets really were, beside the machine's pointers, labelled modern. From `ModernSky`'s formulas
   (Standish's planets, good to under 0.3° over 3000 BC to AD 3000 [S1992]) plus the Sun's and
   Moon's main periodic terms [M1998 ch.25, ch.47], not VSOP87 or ELP: the machine's errors are
@@ -408,10 +438,10 @@ in Explained, as it is built on step 59 (owner, 2026-12-10).
   machine minus sky, in degrees ("Sun +0.6°, Moon −1.9°"), labeled modern, beside the markers
   and on the command line (`--readout` with the overlay's option); none outside 3000 BC–AD 3000,
   as with Re-anchor (`Anchoring`). Tested within the error bands the sky tests already use.
-- **63 — Eclipse glyph times by the ZigZag Model.**
-- **64 — Modern aids for the viewer's location;** needs 62 (visibility) and 63 (glyph hours).
-- **65 — The uneven zodiac as a setting.**
-- **66 — Batch-end checks and v1.5.**
+- **70 — Eclipse glyph times by the ZigZag Model.**
+- **71 — Modern aids for the viewer's location;** needs 69 (visibility) and 70 (glyph hours).
+- **72 — The uneven zodiac as a setting.**
+- **73 — Batch-end checks and v1.5.**
 
 ### Not scheduled
 
@@ -495,7 +525,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 27k | Batch-end checks; cell 226's month as the edition breaks it; `v0.5` released |
 | 28 | q1 and b0 at q1's measured 5.3 mm; open planet rings on arms; the Moon's central disc; the dome over q1 and the Front Cover 2 mm out ([front-dial.md](features/front-dial.md)) |
 | 29 | Front markings: the zodiac scale the right way out (strokes from the cutout, index letters outside them, names beyond); no editorial bars on the Front Cover; Parapegma col. ii x+8's blank ([parapegma.md](features/parapegma.md), [front-dial.md](features/front-dial.md), [front-cover-inscription.md](features/front-cover-inscription.md)) |
-| 30 | The open numbers settled, no code: the central arbor 2.1 mm in radius; the Moon cylinder at Wright's 60 mm; the moulding standing 38.3 mm; the 2021 layers partly known; and, on Fragment A's CT, axes e, c, d and f found on the wrong side or off, for step 32 ([research.md](research.md#dimensions-and-rendering-references)) |
+| 30 | The open numbers settled, no code: the central arbor 2.1 mm in radius; the Moon cylinder at Wright's 60 mm; the moulding standing 38.3 mm; the 2021 layers partly known; and, on Fragment A's CT, axes e, c, d and f found on the wrong side or off, for step 31 ([research.md](research.md#dimensions-and-rendering-references)) |
 
 ## Batch-end checks
 
@@ -515,7 +545,7 @@ One line per batch: what came back and where it went. The detail is in each batc
   never shipped; a stale tweak; this line), 1 not wrong (`state.md` was 252 lines before the trim). `state.md` 252 → 205 lines: the
   finished batch's steps, already on their feature pages and in the table, cut.
 - **Batch 4 (step 24, 2026-12-09):** code review 6 points and one suspicion: 2 fixed, 3 to
-  `docs/bugs.md` (now step 35b), 2 not taken. Docs read: 48 points, 45 corrected, then 13 more
+  `docs/bugs.md` (now step 41), 2 not taken. Docs read: 48 points, 45 corrected, then 13 more
   from the check of the corrections. Before the checks, the owner found the case 14.5 mm too high
   at the bottom (fixed, `CaseShapeTests`).
 - **Batch 3 (step 21, 2026-12-08):** outside review by another AI model, 11 points: 6 fixed with

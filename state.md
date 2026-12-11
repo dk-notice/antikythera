@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (step 30 done: the open numbers settled; axes e, c, d and f found on the wrong side)
+Updated: 2026-12-10 (step 30 done; batch 6 reordered to build up from the back axes, steps 31 to 44)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -32,23 +32,26 @@ Keeping it short without losing anything:
   done (research and decisions, no code): the central arbor 2.1 mm in radius, the Moon cylinder
   at Wright's 60 mm, the moulding standing 38.3 mm (owner, 2026-12-10, the last two), the 2021
   model's layers only partly known (the paper's videos are not in hand), and, measured on
-  Fragment A's CT, back axes e, c, d and f on the wrong side or off (`docs/bugs.md`; step 32
-  moves them). Each number is in `docs/research.md` and in the step that uses it. Next step 31,
-  back markings and numbers corrected. Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
+  Fragment A's CT, back axes e, c, d and f on the wrong side or off (`docs/bugs.md`). Each number is in
+  `docs/research.md` and in the step that uses it. Next step 31, the back axes moved to where
+  Fragment A has them. Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
-  2026-12-10); batch 6 has eleven steps before its checks, past the 3–5 rule, kept together as one fidelity
-  batch that settles every known parts issue top to bottom, reordered and renumbered within
-  the batch so no step undoes an earlier one (owner, 2026-12-10: `docs/plan.md`). Every tweak and bug is marked with the step that takes
-  it, or with the light session planned before step 40, except the GPU-error flake, which is
+  2026-12-10); batch 6 has fourteen steps before its checks, past the 3–5 rule, kept together as one fidelity
+  batch that settles every known parts issue top to bottom. After step 30's finding it was
+  reordered to build up (axes, shafts and tubes, gears, pointers, b1's details, markings; then
+  the front from the back forwards; then the case, the tags and an audit) and renumbered in
+  whole numbers, 31 to 44, every later step moving up (owner, 2026-12-10: `docs/plan.md`). Every tweak and bug is marked with the step that takes
+  it, or with the light session planned before step 48, except the GPU-error flake, which is
   watched (`docs/bugs.md`).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
-  gave steps 28, 29, 31, 32 and 35c; its b1 and Fragment D details are steps 32 and 32b.
+  gave steps 28, 29, 33, 34, 36 and 42; its b1 and Fragment D details are steps 32 and 35.
 - A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
   parts in seven kinds: gears, shafts and tubes, linkages, frame, case and covers, indicators,
   markings): every tooth count, pin distance and surviving gear's size matched its source; what
   it found wrong or open went to step 30 (the shared numbers and the chosen back axes, done) and
-  is in steps 32 (tubes and arbors, and now the four back axes to move), 33 and 33b (the Moon cylinder, the moulding, the front pointers
-  and stones) and 35 (the superior planets' gears); step 35d repeats the review as an audit.
+  is in steps 31 (the four back axes to move), 32 (tubes and arbors), 37 (the superior planets'
+  gears), 38 and 39 (the Moon cylinder, the moulding, the front pointers and stones); step 43
+  repeats the review as an audit.
 - A test-suite review (2026-12-10, not a numbered step): a full run's tests 253.6 s to 19.7 s
   (one shared scene for the App tests, a faster label test), eight duplicate tests removed,
   `scripts/test.sh` with its own build folder, one run at a time and a 60 s budget
@@ -92,7 +95,7 @@ Only what a step in any area must respect, one line each, with who decided and w
     [CDC2016] as a setting, its Earth–Moon : Earth–Sun ratio defaulting to Aristarchus's 19:1.
     Freeth's four-gear version (same output as two gears) is not offered.
   - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
-    step 65, from the zodiac marks measured in [ECT2010] (in hand).
+    step 72, from the zodiac marks measured in [ECT2010] (in hand).
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.

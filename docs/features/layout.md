@@ -321,7 +321,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   Moon's pointers, synodic marks, Age of the Moon scale or the Earth's dome (step 26c,
   [front-dial.md](front-dial.md)), which turn with the rings.
 - Axes e, c, d and f are not where Fragment A has them: on the CT, e is on the other side of b
-  (with c and d following it) and f about 10 mm lower. Found in step 30, moved in step 32
+  (with c and d following it) and f about 10 mm lower. Found in step 30, moved in step 31
   ([bugs.md](../bugs.md); the measurements are in
   [research.md](../research.md#dimensions-and-rendering-references)). The table above gives where
   they are drawn today.
@@ -338,7 +338,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   unlabelled, their names running across the drawing; a train's drawing names them.
 - A train's drawing shows pitch circles, not teeth, and not which layer a gear turns in: gears on
   one axis lie inside one another. Each gear's layer, and the trains as a diagram, are later steps
-  (the exploded view, step 19; the gear-train schematic, step 49).
+  (the exploded view, step 19; the gear-train schematic, step 57).
 - A planet's opposition stone isn't marked in a train's drawing, only its stone.
 
 ## Decisions

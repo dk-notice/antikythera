@@ -241,7 +241,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - **Sizes chosen:** the rings' and arms' thickness and depths, the number of arms, the posts and
   the spheres' places are chosen; F2021 says the rings hang on arms but not how many or how
   thick. The Moon's disc is drawn flat; Fig. 7 shows it raised like a drum, its height unknown.
-- **The phase sphere** stands 20 mm out, where Fig. 7 has about 29 mm: step 33.
+- **The phase sphere** stands 20 mm out, where Fig. 7 has about 29 mm: step 38.
 - **The lunar-day pointer** (354 ring) rides on the tube passing up through it, but nothing drawn turns it:
   its train isn't drawn ([front-gearing.md](front-gearing.md)).
 - **The scales are even,** as in 2021: the uneven zodiac is a parked idea.

@@ -281,7 +281,7 @@ say which side an axis is on, not to place it. b to m is straight up the image t
 That e is on l's side of the line b–m and on the far side from i holds whichever way round the
 scan is viewed. The gears' center distances on the CT match their pitch radii \[F2021-SI Table
 S8\] to within about 1.5 mm, c–d apart (2.2 mm) (b–e 18.5 against 17.9, e–d 39.9 against 38.6, e–f 62.9 against 62.7,
-f–g 21.1 against 21.7, b–c 25.3 against 25.1, l–m 36.6 against 37.0; c–d 18.3 against 16.1), and e3's toothed rim, 52 mm out, is centered on the CT's e, not on the drawn one. Step 32
+f–g 21.1 against 21.7, b–c 25.3 against 25.1, l–m 36.6 against 37.0; c–d 18.3 against 16.1), and e3's toothed rim, 52 mm out, is centered on the CT's e, not on the drawn one. Step 31
 moves e, c, d and f, placing them from the gears' sizes as before, on the sides and in the
 directions found here.
 
@@ -343,7 +343,7 @@ Nothing below blocks the core: the gear engine, ratios, calibration and astronom
 | Freeth 2014 supporting information (Tables S1–S6, Note S4) | Index-letter tables and revised glyph-time readings for the eclipse tests | Now in hand \[F2014-SI\] |
 | Planet calibration values | Starting phases of the five planets | Not published as numbers. Done in step 7a from JPL's sky at the epoch: [planets](features/planets.md) |
 | Other reconstructions' tooth counts (Wright; Freeth & Jones 2012 front; Voulgaris Draconic gearing) | Only if alternatives are wanted | Wright's papers (paywalled: Antiquarian Horology 2003–07, Almagest 2013); \[FJ2012\] (have) for the 2012 front |
-| The 2021 model's layer order for the superior planets | Step 35's layers | Supplementary Video S1 of F2021 (CC BY-NC), not in hand; what Fig. 6b shows is above |
+| The 2021 model's layer order for the superior planets | Step 37's layers | Supplementary Video S1 of F2021 (CC BY-NC), not in hand; what Fig. 6b shows is above |
 | Hypothetical back gears' modules | Exact drawing of n1–n3, p1–p2, m3, the Callippic gear | Choose modules that close each centre distance, as the 2021 authors do for theirs. Chosen in step 3a: [layout](features/layout.md) |
 
 ## Sources
