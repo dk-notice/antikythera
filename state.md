@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (places checked against the CT and the 2021 figures: four proposals wait for the owner)
+Updated: 2026-12-11 (places checked against the CT and the 2021 figures, then the 2021 text read line by line: nine questions wait for the owner)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -49,9 +49,17 @@ Keeping it short without losing anything:
   the Main Plate hold; four things differ, each a "Claude proposed, not yet agreed" line in
   `docs/plan.md` after step 32 and a question below: the back half is drawn 6.7 mm too deep;
   b1's spacers stand in one ring further in, and lower; f1 is the smaller gear; and the 2021
-  model has both inferior planets' pin gears over their spokes, not on the Strap's line. Its
-  branch, `research-places-on-ct`, is committed and not merged: the owner hasn't seen the
-  result. Next: the owner's answers, then step 33 or the new step before it. Then
+  model has both inferior planets' pin gears over their spokes, not on the Strap's line. A
+  second pass (owner, 2026-12-11; no code) read F2021 and its supplement line by line against
+  the model ("The 2021 text read line by line against the model", same place): every count,
+  train and published size agrees; the front stack is looser than the text's (the disk
+  riveted to r1, the D-plate soldered to the Strap, nine close-packed layers where eleven are
+  drawn), Jupiter's pin gear stands off its spoke, the Sun's "ray" is named apart from its
+  pointer, and a few small parts in the text aren't drawn: proposals under the research items
+  and steps 35, 37, 38 and 39 in `docs/plan.md`, two entries in `docs/tweaks.md`, and
+  questions below. Both passes are on the branch `research-places-on-ct`, committed and not
+  merged: the owner hasn't seen the result. Next: the owner's answers, then step 33 or the
+  new step before it. Then
   batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has fourteen steps before its checks, past the 3–5 rule, kept together as one fidelity
@@ -221,6 +229,18 @@ after step 32):
 4. Mercury's and Venus's pin gears over their spokes, Mercury's three gears at module 0.51 and
    the nine tubes evenly spaced with 0.5 mm walls: a new step before step 37?
 5. Merge `research-places-on-ct` (docs only) into `main`?
+
+From the line-by-line reading of the 2021 text (2026-12-11):
+
+6. In question 4's step, the front stack joined as the text has it: Venus's disk on r1, the
+   D-plate on the Strap and asymmetrical, Mercury's arbors through the Strap, the mean Sun's
+   bar pinned at the block's hole? And do the other 0.175 mm gaps close too?
+7. Jupiter's pin gear straight out along Spoke B, in step 37?
+8. In step 39: a ring of rays round the golden sphere, or none; four arms to a ring; the
+   Dragon Hand on a disc?
+9. The small parts in the text: r1's pin and domed tip, the disk's rivets and the D-plate's
+   "ME" in step 35; the spacer behind the Moon phase cylinder in step 38; the curved plate
+   behind the Zodiac scale, drawn at all?
 
 ## Known limits
 

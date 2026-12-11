@@ -116,6 +116,27 @@ The back half:
   - Seen in passing, for step 33's proposal: e4 shows a rim about 6 mm wide round a
     differently textured middle on the CT, so "no spokes but b1's" wants a look at e3 and e4
     there first.
+- **The 2021 text read line by line against the model** (owner, 2026-12-11: a second research
+  pass, no code): F2021 and F2021-SI read sentence by sentence against what the app draws,
+  each difference checked on the page and in the code
+  ([research.md](research.md#dimensions-and-rendering-references), under that name). Every
+  count, train and published size agrees. Three feature pages' wrong lines are corrected (the
+  nine layers, the Circular Plate's spokes, the arms' count). The rest are proposals here and
+  under steps 35, 37, 38 and 39, and two entries in `docs/tweaks.md`:
+  - Claude proposed (2026-12-11), not yet agreed: **the front stack joined as the text has
+    it,** in the new front step proposed above, with the pin gears: Venus's disk on r1 with no
+    gap ("riveted together"), the D-plate on the Strap ("soldered to the Strap"), the D-plate
+    asymmetrical so it carries the idler 26, Mercury's 40 and 20 arbors through the Strap, and
+    the mean Sun's bar pinned at the height of the block's hole (step 35 draws the hole)
+    [F2021-SI §5.4, §6.2.6, §6.2.8]. Tried and undone (the two joins): nothing collides; two
+    tests that hold a gap under the Strap must be rewritten, the D-plate's front loses its
+    label, and the exploded view's order test fails throughout, so the exploded view's front
+    half is reworked with it. To settle: whether the other gaps close too. The paper packs
+    nine layers "closely" in the 15.0 mm [F2021-SI §5.5.2, §6.2.2]; the app has eleven, the
+    followers in layers of their own, with 0.175 mm between; the paper doesn't say where its
+    followers lie, so their place stays chosen either way.
+  - To settle, no step proposed: the curved plate soldered behind the Zodiac scale [F2021-SI
+    §5.5.1] isn't drawn, and its shape is shown only in a CT slice (Fig. S15).
 - **33 — The back gears as found** (owner, 2026-12-10, from an outside review of fidelity to
   F2021, each point checked against the papers):
   - **Solid gears:** no spokes but b1's. Today every gear with a root radius of 12 mm or more
@@ -143,6 +164,10 @@ The back half:
     ring 18.1 mm across, set into the spoke from 0.6 mm below its front to its back, wider
     than the 15.0 mm spoke as drawn [FJ2012 §2.6]. To settle: whether to draw them (a ring
     flush with the spoke shows only in the cutaway and by its name), and how Spoke C's fits.
+  - Claude proposed (2026-12-11), not yet agreed: three more of Fragment D's details from the
+    text: the cross hole and pin through r1's arbor beyond the D-plate and its shallow domed
+    tip, the rivets joining Venus's disk to r1, and the letters "ME" on the D-plate's soldered
+    side [F2021-SI §5.4, §5.5.1]. The rivets' number and the letters' size aren't given.
 - **36 — Back markings corrected** (owner, 2026-12-10, same review):
   - **Saros "3" and "4" left blank** (owner, 2026-12-10, reopening that morning's "stay digits":
     F2014-SI itself says the real symbols "would not have been at all likely" to look so): the
@@ -183,6 +208,10 @@ The front half, from the back forwards:
     `ASSETS.md`). Claude proposed (2026-12-10), not yet agreed: the layers follow the 2021
     model where Video S1 shows them (it adds the Circular Plate's gears planet by planet from
     about 0:40 to 1:40); the step's proposal reads it first.
+  - Claude proposed (2026-12-11), not yet agreed: Jupiter's pin gear straight out along Spoke
+    B, as [F2021-SI Fig. S23a] draws it and its caption says ("outputs aligned on the spokes
+    of b1"), not turned 235° (chosen, step 7e). Tried and undone: Jupiter's 45 and 43 then
+    overlap by 0.21 mm, so it goes in with this step's new layers.
 - **38 — The Moon phase cylinder as Fragment C has it** (owner, 2026-12-10, noticed in step 28;
   rewritten the same day from the text, under the reference set): today the sphere rides on the
   Moon pointer, 20 mm out (`FrontDialLayout.moonSphereRadiusOut`, chosen at step 6b), and the
@@ -205,6 +234,9 @@ The front half, from the back forwards:
   the 128.8 mm plate would be about 185 mm, wider than the Dial Plate. The front pictures are
   re-approved. Before step 40, so Carman & Di Cocco's gears are drawn to the sphere's final
   place.
+  - Claude proposed (2026-12-11), not yet agreed: the spacer on the back of the cylinder,
+    between it and the Dragon Hand, whose soldered trace survives in Fragment C as a
+    part-circle round the axis [F2021-SI §5.5.2, Fig. S16d]. Its size isn't given.
 - **39 — The front pointers and stones at Fig. 7's sizes** (owner, 2026-12-10, from the review
   of the indicators): three sizes the text doesn't give, measured on [F2021 Fig. 7] at the
   paper's full resolution, scaled by the dial's 81 mm edge (by eye, to about 0.5 mm; measured
@@ -221,6 +253,16 @@ The front half, from the back forwards:
   paper's choice for its 2012 model, not a measurement), the spiral pointers' full length
   (unpublished; step 34 rebuilds them from ASCE2014), and the calendar ring's one peg (IAM2016
   argues for one; no size is published).
+  - Claude proposed (2026-12-11), not yet agreed, from the line-by-line reading: **the Sun's
+    rays reopened.** The line above takes the text's "ray" to be the pointer, but the text
+    names them apart ("with 'ray' and 'pointer'" [F2021 p.2]), leaves line 22 open ("a sunray
+    of some sort or ... a pointer" [F2021-SI p.5]) and has the Sun "portrayed with a 'ray', as
+    in many mediaeval astronomical clocks" [F2021-SI p.9], whose Suns are rayed (Fig. S2d-f).
+    To settle: a ring of rays round the golden sphere, its shape measured on Fig. 7, or none
+    with the reason rewritten. **Four arms to a ring,** as [F2021 Fig. 5c, d] draw them (three
+    today, chosen, step 28). **The Dragon Hand on a disc** on the end of the nodes' tube, as
+    [F2021 Fig. 5b, 6f] draw it, its size measured on Fig. 6f (a narrow hub today); hidden
+    from the front by the Moon's disc.
 - **40 — Carman & Di Cocco's moon-phase gears drawn** (owner, 2026-12-10: their setting exists,
   so v1.0 shouldn't ship it with no gears drawn). With them in the Moon's train, check that
   `--train moon --moon-phase carman-di-cocco` is titled "(hypothetical)" again: today the
