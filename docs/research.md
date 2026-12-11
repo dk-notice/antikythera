@@ -228,8 +228,10 @@ The period-relation errors per synodic cycle and per year are tabulated for ever
 | Spoke features | A: flat 10.5 × 10.3 mm at 31.6 mm, countersink at 41.4 mm; B: hole at 27.0 mm; C: hole at 25.6 mm, raised flat at 46.2 mm; D: pierced block at 31.8 mm | \[F2021-SI Fig. S12\] |
 | Fragment D | Gear r1 radii 15.9/16.9 mm, 1.5 mm; riveted disk radius 21.5 mm, 1.0 mm; D-plate 25.3 mm wide, 1.0 mm | \[F2021-SI p.37\] |
 | Moon phase sphere | About 6 mm diameter | \[F2021-SI p.8\] |
-| Moon phase cylinder | Survives in Fragment C: a disc about 60 mm across with a raised rim about 6.3 mm high; a squared central hole about 2.7 mm a side; a round hole about 7.6 mm across at the outer edge, touching the rim, with a hemispherical hollow beneath it (where the sphere sat). The Moon pointer was "surely" attached to this cylinder. IAM2016 describes the same piece as the Moon Casing: 65 mm across, its wall 1 mm thick and standing 7 mm from the disc | \[W2006 p.326\]; \[F2021-SI pp.8–9\]; \[IAM2016 §3, pp.73–74\] |
-| Front Cover plate | 128.8 mm square (proposed), framed by a 38.3 mm moulding (Fragment 3) | \[F2021-SI p.12\] |
+| Moon phase cylinder | Survives in Fragment C: a disc about 60 mm across with a raised rim about 6.3 mm high; a squared central hole about 2.7 mm a side; a round hole about 7.6 mm across at the outer edge, touching the rim, with a hemispherical hollow beneath it (where the sphere sat). The Moon pointer was "surely" attached to this cylinder. IAM2016 describes the same piece as the Moon Casing: 65 mm across, its wall 1 mm thick and standing 7 mm from the disc. Wright's 60 mm and 6.3 mm are the ones to build (owner, 2026-12-10, step 30): W2006 is the paper F2021 cites for the device, and IAM2016, "not concerned with the Moon Casing", says "for details see Wright 2006" (its note 6) | \[W2006 p.326\]; \[F2021-SI pp.8–9\]; \[IAM2016 §3, pp.73–74\] |
+| Central arbor (the Moon's, on axis b) | About 4.0 mm across in Fragment A \[W2006 p.328\], matching the Moon cylinder's 2.7 mm square hole (3.8 mm corner to corner); FJ2012's model gives the lunar output shaft a radius of 2.1 mm. The two agree to 0.1 mm: 2.1 mm radius is the one to build (step 30), FJ2012 being the reference set's paper for sizes. Not measurable more closely on the CT slices in hand (between 2.7 and 3.8 mm across, by eye) | \[W2006 p.328\]; \[FJ2012 §3.8\] |
+| Output tube system | Radius 8.8 mm at b1: the 2021 authors' own figure for the nested tubes round the central arbor, which every tube between b1 and the Strap must fit inside | \[F2021-SI §3.4\] |
+| Front Cover plate | 128.8 mm square (proposed), framed by a moulding like Fragment 3's, "38.3 mm high". Read as how far the frame stands out from the Dial Plate (owner, 2026-12-10, step 30). The piece itself is about 53 mm long and 34 mm across, on the millimeter paper under it in NYU's PTM 20 (by eye, ±1 mm), so 38.3 mm is neither of its outline's sizes but a measure of its profile, the S-shaped section in Fig. S5b, which the reconstruction in Fig. S5c stands front to back. As printed, the section is 1.36 times as tall as it spreads (470 : 345 pixels at 200 dpi), so a frame standing 38.3 mm spreads about 28 mm | \[F2021-SI p.12, Fig. S5\]; \[NYU-PTM 20\] |
 | Back Cover plate | About 2 mm thick, about the faces' width, inscribed on its inside; held off the back plate by the back dials' pointers; no hinges found; a sliding catch in its bottom right corner (Fragment F), though that piece may be from another plate | \[IAM2016 §5.1, §5.2\]; \[FJ2012 §1.4.1\] |
 | Pointers (2012 model) | 68.7 × 2.0 × 1.2 mm; surviving Metonic pointer fragment 55.0 × 4.2 × 2.2 mm (ASCE2014 §2.1 measures it "approximately 52 × 4.3 × 2.3 mm or slightly larger", the size the code uses), and the broken-off Exeligmos pointer's hub, 5.4 mm across, about 1.0 mm thick; no other pointer survives | \[FJ2012 §2.8\] |
 | Olympiad gearing | o1 pitch radius 12.5 mm; axes n to o 24.4 mm apart | \[F2008-SI §3.6\] |
@@ -247,12 +249,59 @@ The period-relation errors per synodic cycle and per year are tabulated for ever
 | --- | --- | --- |
 | Fragments A, B, C, G-1, photogrammetry OBJ (A. Jones, NYU Faculty Digital Archive) | CC BY 4.0 | Visual and scale reference for the "as found" look |
 | Fragment A surface model from CT (A. Pakzad, Sketchfab) | CC BY 4.0 | Same |
-| Fragment A corrected CT volume, 54 µm (Harvard Dataverse doi:10.7910/DVN/UCXZWU) | Dataset licence not confirmed | Measuring arbor positions on the back |
+| Fragment A CT, scan A6 (Harvard Dataverse doi:10.7910/DVN/UCXZWU): 39 GB in all; its JPEG slice stack (544 slices 100 µm apart, 674 MB) is in hand | CC0 1.0 on the dataset's page; its own read-me asks for CC BY and the credit "X-ray Data courtesy X-Tek Systems (now owned by Nikon Metrology), 2005" | Measuring arbor positions on the back (below, "The back axes on the CT") |
 | 2005 PTM surface images, 82 fragments (NYU) | No item licence shown | Reading the back dials' spiral geometry |
 | Shambaugh SolidWorks CAD (2014) | CC BY-NC-SA 4.0 | Cross-check only: follows 2006/2012 not 2021, has errors (k2 drawn 52), involute teeth |
 | Spinellis emulator (Squeak EToys) | MIT | Cross-check of the 2006/2008 back gearing |
 
 No openly licensed model of the 2021 reconstruction exists, so the app should generate its own geometry from the numbers here.
+
+**The back axes on the CT** (step 30, 2026-12-10)
+
+Where each back axis stands in Fragment A, read off the CT slices \[PAK2018\]: each gear's center
+found by eye on a slice through it, in millimeters from b, seen from the front (+x right, +y up),
+the frame the [layout](features/layout.md) uses. The slices lie nearly parallel to the plates and
+show the fragment as from the front (the back plate's corner is at the top left, as in
+\[FJ2012 Fig. 1\]'s A-1). The scale, 0.101 mm a pixel, is set by b–g = 79.5 mm
+\[IAM2016 §1.5\]; other checks put it between 0.100 and 0.107. Good to about 1.5 mm: enough to
+say which side an axis is on, not to place it. b to m is straight up the image to within 1°.
+
+| Axis | On the CT (x, y) | Drawn today | |
+|---|---|---|---|
+| m | −0.2, 46.0 | 0, 47 (measured) | agrees |
+| g | −0.8, −79.5 | 0, −79.5 (measured) | sets the scale |
+| i | −23.6, −73.2 | −25.3, −71.9 (measured) | agrees |
+| l | 18.4, 14.5 | 18.97, 14.94 | agrees |
+| h | −15.9, −85.9 | −16.89, −86.15 | agrees |
+| e | 14.9, −10.9 | −15.57, −9.33 | **on the other side of b** |
+| c | −5.8, −24.6 | 12.67, −21.95 | **on the other side**: about 193° clockwise from 12 o'clock seen from the front, not 150° |
+| d | −9.4, −42.5 | 10.48, −38.16 | **on the other side** |
+| f | 19.5, −73.6 | 15.58, −64.03 | same side, about 10 mm lower: it follows e |
+
+That e is on l's side of the line b–m and on the far side from i holds whichever way round the
+scan is viewed. The gears' center distances on the CT match their pitch radii \[F2021-SI Table
+S8\] to within about 1.5 mm (b–e 18.5 against 17.9, e–d 39.9 against 38.6, e–f 62.9 against 62.7,
+f–g 21.1 against 21.7, b–c 25.3 against 25.1, l–m 36.6 against 37.0; c–d 18.3 against 16.1 is the
+worst), and e3's toothed rim, 52 mm out, is centered on the CT's e, not on the drawn one. Step 32
+moves e, c, d and f, placing them from the gears' sizes as before, on the sides and in the
+directions found here.
+
+**The 2021 model's layers for the superior planets** (step 30: partly known)
+
+The text gives the outputs' order from the Strap to the Circular Plate: true Sun, Mars, Jupiter,
+Saturn \[F2021-SI §6.2.3\]. \[F2021 Fig. 6b\], seen from the Strap's side, adds three things, read
+from a render at the paper's resolution:
+
+- Each planet's slot gear is on the Strap's side of its pin gear: all three slots show, each with
+  its pin coming through.
+- Gears of different planets overlap in plan, so they turn in different layers; which layers,
+  the render doesn't show.
+- Each stud ends in a round boss with a pin through it across the stud, and the idlers turn on
+  square-ended studs.
+
+The full order, layer by layer, would need Supplementary Video S1 ("how this 3D system is
+constructed"), which is not in hand: the paper's page only streams the three videos, and they
+were not fetched from another host (owner, 2026-12-10).
 
 ## Disputes and alternative reconstructions
 
@@ -290,12 +339,12 @@ Nothing below blocks the core: the gear engine, ratios, calibration and astronom
 
 | Gap | Affects | Where it could come from |
 | --- | --- | --- |
-| Back-plate arbor positions (x, y) | Drawing the back gearing; not the kinematics | Meshing pairs fix centre distances (sums of pitch radii); angles must be measured from \[F2006\] gearing figures, the CT volume (Harvard Dataverse) or the fragment scans, or chosen and documented. One published distance: axes n–o 24.4 mm. Done in step 3a from IAM2016 §1.5's axis distances: [layout](features/layout.md) |
+| Back-plate arbor positions (x, y) | Drawing the back gearing; not the kinematics | Meshing pairs fix centre distances (sums of pitch radii); angles must be measured from \[F2006\] gearing figures, the CT volume (Harvard Dataverse) or the fragment scans, or chosen and documented. One published distance: axes n–o 24.4 mm. Done in step 3a from IAM2016 §1.5's axis distances: [layout](features/layout.md). Checked on the CT in step 30: e, c, d and f are on the wrong side or off (above, "The back axes on the CT") |
 | Dial dimensions: zodiac, calendar and planet ring radii; spiral pitch and cell spacing of the Metonic and Saros dials; subsidiary dial sizes and positions | Drawing the dials | Back done in step 3a, front in step 3b: zodiac and calendar from \[CE2019\] scaled by \[IAM2016 §1.5 (7)\], planet rings measured on \[F2021 Fig. 7\]: [layout](features/layout.md) |
 | Freeth 2014 supporting information (Tables S1–S6, Note S4) | Index-letter tables and revised glyph-time readings for the eclipse tests | Now in hand \[F2014-SI\] |
 | Planet calibration values | Starting phases of the five planets | Not published as numbers. Done in step 7a from JPL's sky at the epoch: [planets](features/planets.md) |
 | Other reconstructions' tooth counts (Wright; Freeth & Jones 2012 front; Voulgaris Draconic gearing) | Only if alternatives are wanted | Wright's papers (paywalled: Antiquarian Horology 2003–07, Almagest 2013); \[FJ2012\] (have) for the 2012 front |
-| Licence of the Harvard Dataverse CT dataset | Only if the CT volume is used directly | The dataset's page |
+| The 2021 model's layer order for the superior planets | Step 35's layers | Supplementary Video S1 of F2021 (CC BY-NC), not in hand; what Fig. 6b shows is above |
 | Hypothetical back gears' modules | Exact drawing of n1–n3, p1–p2, m3, the Callippic gear | Choose modules that close each centre distance, as the 2021 authors do for theirs. Chosen in step 3a: [layout](features/layout.md) |
 
 ## Sources
@@ -375,7 +424,7 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 | NASA-EC | [NASA Eclipse website](https://eclipse.gsfc.nasa.gov/), Five Millennium Canon (Espenak & Meeus) | Public | Eclipse dates and types |
 | EM2006 | Espenak & Meeus, "Polynomial Expressions for Delta T", from the *Five Millennium Canon of Solar Eclipses* (NASA, 2006), [NASA](https://eclipse.gsfc.nasa.gov/SEhelp/deltatpoly2004.html), with its tables of historical and observed ΔT, [NASA](https://eclipse.gsfc.nasa.gov/SEhelp/deltat2004.html) | Public | ΔT for Re-anchor (`ModernSky`, step 8d) |
 | S1992 | Standish, "Keplerian Elements for Approximate Positions of the Major Planets" (JPL), Tables 2a and 2b for 3000 BC to AD 3000, [JPL](https://ssd.jpl.nasa.gov/planets/approx_pos.html) | Public | The planets' and the Earth's places for Re-anchor (`ModernSky`, step 8d) |
-| PAK2018 | Pakzad et al., improved CT of Fragment A, *PLOS ONE* (2018), [doi:10.1371/journal.pone.0207430](https://doi.org/10.1371/journal.pone.0207430); data [doi:10.7910/DVN/UCXZWU](https://doi.org/10.7910/DVN/UCXZWU) | Paper CC BY 4.0; dataset licence unconfirmed | Measuring back arbor positions |
+| PAK2018 | Pakzad et al., improved CT of Fragment A, *PLOS ONE* (2018), [doi:10.1371/journal.pone.0207430](https://doi.org/10.1371/journal.pone.0207430); data [doi:10.7910/DVN/UCXZWU](https://doi.org/10.7910/DVN/UCXZWU) | Paper CC BY 4.0; dataset CC0 1.0 on its page, CC BY with a credit line in its read-me | Measuring back arbor positions (step 30) |
 | NYU-FRAG | A. Jones, photogrammetry models of Fragments A, B, C, G-1, [NYU Faculty Digital Archive](https://archive.nyu.edu/handle/2451/60402) | CC BY 4.0 | "As found" look, scale |
 | NYU-PTM | 2005 HP PTM surface images, 82 fragments, [NYU](https://archive.nyu.edu/handle/2451/44191) | Not shown | Reading dial geometry |
 | SKF-A | Pakzad, Fragment A CT surface model, [Sketchfab](https://sketchfab.com/models/d7f48c8999c5406db1a9edba8a350a47) | CC BY 4.0 | Visual reference |

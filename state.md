@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-10 (step 29 done; the reference set decided and every part reviewed against it)
+Updated: 2026-12-10 (step 30 done: the open numbers settled; axes e, c, d and f found on the wrong side)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -28,8 +28,13 @@ Keeping it short without losing anything:
   "Batch-end checks" there.
 - Batch 6 (v0.6), "Fidelity", under way: step 28 done (q1 at its measured size, open planet rings
   on arms, the Moon's central disc, the Front Cover 2 mm out); step 29 done (the zodiac scale the
-  right way out, no editorial bars on the Front Cover, Parapegma col. ii x+8's blank); next step
-  30, the open numbers settled (research and decisions, no code). Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
+  right way out, no editorial bars on the Front Cover, Parapegma col. ii x+8's blank); step 30
+  done (research and decisions, no code): the central arbor 2.1 mm in radius, the Moon cylinder
+  at Wright's 60 mm, the moulding standing 38.3 mm (owner, 2026-12-10, the last two), the 2021
+  model's layers only partly known (the paper's videos are not in hand), and, measured on
+  Fragment A's CT, back axes e, c, d and f on the wrong side or off (`docs/bugs.md`; step 32
+  moves them). Each number is in `docs/research.md` and in the step that uses it. Next step 31,
+  back markings and numbers corrected. Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has eleven steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom, reordered and renumbered within
@@ -41,8 +46,8 @@ Keeping it short without losing anything:
 - A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
   parts in seven kinds: gears, shafts and tubes, linkages, frame, case and covers, indicators,
   markings): every tooth count, pin distance and surviving gear's size matched its source; what
-  it found wrong or open is in steps 30 (numbers to settle first, the chosen back axes among
-  them), 32 (tubes and arbors), 33 and 33b (the Moon cylinder, the moulding, the front pointers
+  it found wrong or open went to step 30 (the shared numbers and the chosen back axes, done) and
+  is in steps 32 (tubes and arbors, and now the four back axes to move), 33 and 33b (the Moon cylinder, the moulding, the front pointers
   and stones) and 35 (the superior planets' gears); step 35d repeats the review as an audit.
 - A test-suite review (2026-12-10, not a numbered step): a full run's tests 253.6 s to 19.7 s
   (one shared scene for the App tests, a faster label test), eight duplicate tests removed,

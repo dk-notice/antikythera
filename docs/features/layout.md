@@ -320,6 +320,11 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - The front face's drawing shows the ring display's rings as circles only, with the Date pointer: not their stones, the Sun's and
   Moon's pointers, synodic marks, Age of the Moon scale or the Earth's dome (step 26c,
   [front-dial.md](front-dial.md)), which turn with the rings.
+- Axes e, c, d and f are not where Fragment A has them: on the CT, e is on the other side of b
+  (with c and d following it) and f about 10 mm lower. Found in step 30, moved in step 32
+  ([bugs.md](../bugs.md); the measurements are in
+  [research.md](../research.md#dimensions-and-rendering-references)). The table above gives where
+  they are drawn today.
 - k1 and k2 aren't in the back face's drawing: they turn with the e3/e4 table (`LunarTable`). A
   train's drawing shows them where the table has carried them.
 - With the Strap 11° off the spokes and as wide as the D-plate, one short pillar of each pair

@@ -88,6 +88,22 @@ Measured from, never copied in: no image or model from it goes into the app or t
 as with the papers' figures. `scripts/relight-ptm.swift` relights a PTM under one light and
 writes a PNG (its header gives the commands).
 
+## The CT of Fragment A, kept for measuring (not in git)
+
+`reference/PAK2018-CT/` holds two files of the dataset behind [PAK2018]
+([Harvard Dataverse, doi:10.7910/DVN/UCXZWU](https://doi.org/10.7910/DVN/UCXZWU)): its read-me
+and `A 6 AV stack JPEG.zip` (674 MB; MD5 `ab188832935f22efcd3475e7d40bda85`), 544 JPEG slices of
+scan A6, 2048 × 1975 pixels, 100 µm apart, lying nearly parallel to the plates and seen from the
+front. The rest of the dataset (39 GB of projections and a TIFF stack) is not kept. License:
+CC0 1.0 on the dataset's page; its read-me asks for CC BY and the credit "X-ray Data courtesy
+X-Tek Systems (now owned by Nikon Metrology), 2005", with "Equipment loaned by X-Tek Systems Ltd
+(now owned by Nikon Metrology) was used to collect the data". Measured from, never copied in.
+Used in step 30 to check where the back axes stand
+([research.md](docs/research.md#dimensions-and-rendering-references)).
+
+Not in hand: Supplementary Videos S1 to S3 of F2021 (CC BY-NC, Tony Freeth). The paper's page
+streams them; PubMed Central (PMC7955085) lists them as files.
+
 ## Reading the papers
 
 - Every paper the plan uses is in `reference/papers/`, except CDC2016 (open access, read online)
