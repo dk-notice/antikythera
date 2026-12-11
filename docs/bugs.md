@@ -68,3 +68,4 @@ bugs: they are under "Known limits" on the feature's page in
   before step 35 too (the two bars shared a depth); the turned-down tips make it plainer. With
   the automatic reset it needs both cycles to end within about half a month of each other. To
   decide: what the original did there (nothing published says), or leave it as a known limit.
+  Claude suggested (2026-12-11), not yet agreed: take it in step 43, with the case's clearances.

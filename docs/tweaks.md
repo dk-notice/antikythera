@@ -102,7 +102,8 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
 - **The small pointers' tails are nearly hidden** (2026-12-11, step 35's review): the hubs grew
   from 4 to 5.4 mm across (the surviving Exeligmos hub's size) while the tail stays 3.0 mm from
   the axis (`BackDialLayout.smallPointerTail`, chosen in step 5b), so 0.3 mm of tail shows
-  where 1 mm did. To decide: lengthen the tail, drop it, or leave it.
+  where 1 mm did. To decide: lengthen the tail, drop it, or leave it. Claude suggested
+  (2026-12-11), not yet agreed: the light session before step 50.
 - **A doc picture shows the spiral pointers' old round hubs** (2026-12-11, step 35):
   `docs/features/evidence-dials.png` was captured from the window with the case shown, and its
   page gives no recipe (the `--render` line under it is `evidence-back.png`'s). Step 35 re-made
