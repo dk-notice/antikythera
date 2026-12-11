@@ -25,7 +25,7 @@ bugs: they are under "Known limits" on the feature's page in
   dictionary; and in `fit()`, put each part's pieces in a fixed order (they come from a `Set`,
   also unordered), or `fitted` itself still changes order.
 - **In the exploded view the Main Plate passes through its battens, and the Back Cover's bolts
-  through the walls** (**Planned: step 35**; 2026-12-09, step 24's fresh-eyes review; measured): the case, its battens
+  through the walls** (**Planned: step 35b**; 2026-12-09, step 24's fresh-eyes review; measured): the case, its battens
   and rails stay with b1 (`ExplodedView.anchors`) while the Main Plate, a layer behind b1, moves
   back: from −9.25…−7.25 mm assembled to −21.25…−19.25 fully apart, through the battens behind it
   (−13.25…−9.25, x 74 to 85.5 against the plate's edge at 79) and, at the end, 1.3 mm into the
@@ -35,7 +35,7 @@ bugs: they are under "Known limits" on the feature's page in
   passes another skips every part in `anchors`, so none of this fails. To decide: how the case
   should come apart (say, the Main Plate and battens out of the front, or the ledge with the back
   plate, or the bolts drawn back when apart), then extend that test to the anchored parts.
-- **Nothing checks the turning parts against the case's walls** (**Planned: step 35**; 2026-12-09, step 24's
+- **Nothing checks the turning parts against the case's walls** (**Planned: step 35b**; 2026-12-09, step 24's
   fresh-eyes review; a test gap, no fault seen): `CaseTests/nothingThatTurnsTouchesTheWood` takes
   the back gears only. Since step 23b the walls run on behind the back plate, where the back
   pointers turn (today the spiral pointers' pin ends reach about 72.3 mm from

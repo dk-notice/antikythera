@@ -9,7 +9,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## The mechanism
 
-- **The inscription bar's proportions in one place** (**Planned: step 30**, as a test; fresh-eyes review, step 27k): the bar over
+- **The inscription bar's proportions in one place** (**Planned: step 31**, as a test; fresh-eyes review, step 27k): the bar over
   an index letter is drawn by `LetteringShape.bar(over:)` (Geometry: `barWidth`, `barClearance`,
   raised over letters taller than the capitals), while `BackPlateInscription.barTop` (Mechanism)
   repeats it as `barHeight + 0.06` to keep barred rows off the dials (the Front Cover's own 0.585
@@ -17,7 +17,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   the dials' clearance band short with nothing failing. The proportions could move to Mechanism
   for Geometry to read; the raise needs the font's measurements, which only Geometry has, so a
   test comparing the drawn bar's top with `barTop` is the likelier fix. None seen wrong today.
-- **The Saros scale's last strip narrower** (**Planned: step 30**; step 27g, 2026-12-10): the scale's strip outside the
+- **The Saros scale's last strip narrower** (**Planned: step 31**; step 27g, 2026-12-10): the scale's strip outside the
   spiral's last turn is taken as wide as the others (`BackDialLayout`), which holds Back Plate
   Inscription lines off the dial and squeezes lines 20 and 22 to 76–77%, past the measured ±15%;
   Iversen's drawing [IJ2019 Fig. 1] shows the dial a little smaller. A measured width would let
@@ -89,8 +89,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   2026-12-06; **Planned: step 57**).
 - **Used patina** (**Planned: step 55**, the age setting's "used")**:** slight darkening in recesses and wear on edges, as a working instrument would
   have; a material setting on the plain bronze.
-- **b1 and Fragment D in finer detail** (**Planned: step 56**; owner, 2026-12-10: after v1.0,
-  from an outside review): b1's Spoke B bearing at 6.6 / 9.7 mm and Spoke C's 4.3 mm hole in its
+- **b1 and Fragment D in finer detail** (**Planned: steps 32 and 32b**, the bearings with their arbors in 32; owner, 2026-12-10:
+  moved up from after v1.0; from an outside review): b1's Spoke B bearing at 6.6 / 9.7 mm and Spoke C's 4.3 mm hole in its
   18.1 mm ring [FJ2012 §2.6], not today's chosen 2.0 mm for both (`SpokeLayout.b1`); Spoke D's
   block tapered 5.5 → 5.0 mm with its 1.4 mm hole [F2021-SI Fig. S12d; FJ2012 gives 5.6 → 5.1];
   the pillars' retaining-pin holes [F2021-SI §5.2]; r1's stepped square-to-round arbor

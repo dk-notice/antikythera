@@ -29,19 +29,21 @@ Keeping it short without losing anything:
 - Batch 6 (v0.6), "Fidelity", under way: step 28 done (q1 at its measured size, open planet rings
   on arms, the Moon's central disc, the Front Cover 2 mm out); step 29 done (the zodiac scale the
   right way out, no editorial bars on the Front Cover, Parapegma col. ii x+8's blank); next step
-  30, the back markings and numbers. Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
+  30, the open numbers settled (research and decisions, no code). Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
-  2026-12-10); batch 6 has nine steps before its checks (35b, the superior planets' gears at full size, added 2026-12-10), past the 3–5 rule, kept together as
-  one fidelity batch (owner, 2026-12-10). Every tweak and bug is marked with the step that takes
+  2026-12-10); batch 6 has eleven steps before its checks, past the 3–5 rule, kept together as one fidelity
+  batch that settles every known parts issue top to bottom, reordered and renumbered within
+  the batch so no step undoes an earlier one (owner, 2026-12-10: `docs/plan.md`). Every tweak and bug is marked with the step that takes
   it, or with the light session planned before step 40, except the GPU-error flake, which is
   watched (`docs/bugs.md`).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
-  gave steps 28–32; its b1 and Fragment D details are step 56.
+  gave steps 28, 29, 31, 32 and 35c; its b1 and Fragment D details are steps 32 and 32b.
 - A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
   parts in seven kinds: gears, shafts and tubes, linkages, frame, case and covers, indicators,
   markings): every tooth count, pin distance and surviving gear's size matched its source; what
-  it found wrong or open is in steps 33 (the Moon cylinder, the front pointers and stones, the
-  moulding's height), 35b (the superior planets' gears) and 56 (arbors and the chosen back axes).
+  it found wrong or open is in steps 30 (numbers to settle first, the chosen back axes among
+  them), 32 (tubes and arbors), 33 and 33b (the Moon cylinder, the moulding, the front pointers
+  and stones) and 35 (the superior planets' gears); step 35d repeats the review as an audit.
 - A test-suite review (2026-12-10, not a numbered step): a full run's tests 253.6 s to 19.7 s
   (one shared scene for the App tests, a faster label test), eight duplicate tests removed,
   `scripts/test.sh` with its own build folder, one run at a time and a 60 s budget
