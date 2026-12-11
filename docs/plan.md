@@ -266,7 +266,7 @@ The whole machine:
     (`ASSETS.md`). Axis e stood on the wrong side from step 3a to step 30 because the review
     checked each number's source, not places against the fragment.
 - **A light session before step 46** (recommended, owner OK'd, 2026-12-11), `/light-step`, not
-  a numbered step: what's left in `docs/tweaks.md` marked "Planned: the light session before
+  a numbered step: what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
   step 46": one-train view drawing a part's pins and rivets, and the docs pictures the front
   half's steps left stale (`layout-front.svg`, `crank.png`, `ring-markings.png`, the front
   dial's pictures, the cutaway picture), so v0.6 ships with current pictures.

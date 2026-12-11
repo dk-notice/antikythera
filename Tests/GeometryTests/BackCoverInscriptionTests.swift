@@ -29,7 +29,8 @@ import Testing
 
     /// The letters read on the plate, line by line, as IAM2016 prints them (outside its square
     /// brackets, dotted letters and letters read on the 1918 photograph included), accents and
-    /// spaces taken out, typed again from the edition [IAM2016 §5.4].
+    /// spaces taken out, typed again from the edition [IAM2016 §5.4]; Part I line 26 begins with
+    /// the α the 2021 authors revise its ε to [F2021-SI p.6].
     @Test func eachLineShowsWhatSurvives() {
         let one = ["", "ΤΑΥΤΗΝΔ", "ΔΕΙΔΥΠΟΛΑΒ", "ΥΠΟΔΕΤΟΝΤΩ", "ΔΟΙΚΑ", "ΕΗΙΣΠ", "ΠΡΟΣ", "ΟΜΘΕ", "ΝΗΡΜΟΣ",
                    "ΕΠΑΚΡΟΥΔ", "ΩΣΜΕΝΩΝ", "ΕΜΕΛΑΝΟΤ", "ΛΩΝΓΕΓ", "ΕΔΥΠΟΛΑΒΕΙ", "ΟΘΕΤΟΣΦΑΙΡΙΟΝΦΕΡΕ",

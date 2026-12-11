@@ -40,7 +40,7 @@ public struct Lettering: Sendable, Equatable {
     public let maxWidth: Double?
     /// Where a barred line's bar runs, its middle above the line's middle as a fraction of the
     /// capitals' height; nil for `LetteringShape`'s usual height. Lower where lines are close, so
-    /// the bar keeps between them (the Front Cover Inscription's, step 26b).
+    /// the bar keeps between them (the Back Plate Inscription's and the eclipse glyphs').
     public let barHeight: Double?
     /// The places (0-based, in characters) of the letters lost on the fragments, drawn from an
     /// edition's restoration or the model; the evidence view draws them apart from the rest

@@ -240,8 +240,8 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
     glyph has them, the bar only on the second alphabet; cells 214 and 219 have no index line.
   - `everyMarkStaysInsideItsCell`: every point of every letter and bar lies between its cell's
     lines, outside the slot's edge, inside the scale's outer edge, and 0.3 mm clear of both slots.
-  - `barsSitOverTheirOwnLetters`: a barred index letter's bar is clear of its own letter and
-    nearer it than the Σ or Η (MOON or SUN) above, on the letters' outlines, Greek and English.
+  - `barsSitOverTheirOwnLetters`: a barred index letter's bar is clear of its own letter, and
+    no further from it than half its gap to the Σ or Η (MOON or SUN) above, on the letters' outlines, Greek and English.
   - `lettersAreClosedSolidsOfTheRightHeight`: Σ, Η, Θ, Ο, Β, Α and 2 are closed solids with the
     right number of holes; Η is 1.4 mm tall (within 0.03 mm); a bar adds to the mesh.
 - `BackInscriptionTests`:

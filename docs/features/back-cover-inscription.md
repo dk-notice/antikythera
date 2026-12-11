@@ -73,7 +73,8 @@ Front Cover and Parapegma inscriptions use):
 - `_` is a letter's width left blank (the edition's *v*);
 - a combining macron after a letter puts a bar over it.
 
-Each line's comment gives the edition's line as printed. Some details are left to the typing:
+Each line's comment gives the edition's line as printed (Part I line 26's with the 2021
+authors' α). Some details are left to the typing:
 
 - Letters read only on the 1918 photograph of Fragment A count as read.
 - A blank the apparatus measures as half a letter takes a whole place, and one and a half takes
@@ -134,7 +135,7 @@ line's Greek letters stay where `lettering` puts them.
 
 - `BackCoverInscriptionTests`:
   - `eachLineShowsWhatSurvives`: every line's drawn letters are those IAM2016 prints outside its
-    brackets, typed again separately in the test; bars only over Σ and Λ in Part II line 3.
+    brackets (Part I line 26 with 2021's α), typed again separately in the test; bars only over Σ and Λ in Part II line 3.
   - `eachLetterStandsInItsPlace`: each surviving letter drawn once, in order, at its place times
     2.2 mm from its line's start, read from the front; 55 lines placed.
   - `lettersReadFromTheFront`: Γ's bar reaches right of its stem, towards larger x.
