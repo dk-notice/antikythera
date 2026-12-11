@@ -130,7 +130,7 @@ arbors stay.
 
 ## Known limits
 
-- Measured on Fragment A's CT on 2026-12-11, nothing changed yet ([research.md](../research.md#dimensions-and-rendering-references), "Depths and places on the CT"):
+- Measured on Fragment A's CT on 2026-12-11; step 33 redraws these as measured (owner, 2026-12-11) ([research.md](../research.md#dimensions-and-rendering-references), "Depths and places on the CT"):
   the Main Plate is about 2.0 mm thick, as chosen, but about 1.8 mm nearer b1 (about 4.0 mm behind b1's
   back face, drawn 5.9); the four brackets stand at 66.5°, 116°, 234° and 303.5°, within 5° of where
   they are drawn; the five spacers form one ring 51 to 58 mm from b, end to end, 2.8 to 4 mm

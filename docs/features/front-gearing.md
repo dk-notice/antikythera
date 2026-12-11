@@ -197,7 +197,7 @@ b1's central disk and rivets, the pillars, and q1 (Fragment C).
   spokes, 11° clockwise of it: r1 over Spoke D and Mercury's 20 over Spoke B, on the plan
   [F2021-SI Fig. S21a] and in the text [F2021-SI Fig. S22 caption, §6.2.5, §6.2.8]. So Venus's
   idler 26 is drawn 11.25 mm from the axis, 13.6 mm on the plan, and the tubes' 0.35 mm walls
-  are thinner than they need be. Checked on 2026-12-11, nothing changed yet; moving them was
+  are thinner than they need be. Checked on 2026-12-11; step 38 moves them (owner, 2026-12-11); moving them was
   tried and undone ([research.md](../research.md#dimensions-and-rendering-references),
   "Mercury's and Venus's gears in the 2021 figures").
 - The stack is looser than the text's: every layer stands 0.175 mm from the next, where the
@@ -206,8 +206,8 @@ b1's central disk and rivets, the pillars, and q1 (Fragment C).
   with r1 on its middle line; the paper reconstructs it "as asymmetrical", its straight edge
   about 3 mm longer on one side of the arbor, to carry the idler 26. Mercury's 40 and 20 arbors end at the Strap's back face; the paper lets them come
   through. The mean Sun's bar lies flat across the top of Spoke D's block, 2 mm above the
-  block's hole, with no pin. Checked on 2026-12-11, nothing changed yet; the two joins were
-  tried and undone ([research.md](../research.md#dimensions-and-rendering-references), "The
+  block's hole, with no pin. Checked on 2026-12-11; step 38 joins them, the other gaps staying (owner, 2026-12-11); the
+  two joins were tried and undone ([research.md](../research.md#dimensions-and-rendering-references), "The
   2021 text read line by line against the model").
 - Venus's bracket is a plain post and arm: its shape isn't published. Spoke A's countersink
   isn't drawn (owner, 2026-12-08).

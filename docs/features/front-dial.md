@@ -240,14 +240,14 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 
 - **Sizes chosen:** the rings' and arms' thickness and depths, the number of arms, the posts and
   the spheres' places are chosen; F2021 says the rings hang on arms but not how many or how
-  thick; its Fig. 5c, d draw four to a ring, where three are drawn here. The Moon's disc is drawn flat; Fig. 7 shows it raised like a drum, its height unknown.
+  thick; its Fig. 5c, d draw four to a ring, where three are drawn here until step 41 (owner, 2026-12-11). The Moon's disc is drawn flat; Fig. 7 shows it raised like a drum, its height unknown.
 - **The Sun's rays and the Dragon Hand's disc aren't drawn.** [F2021 Fig. 7] sets the golden
   sphere in a ring of rays, and the text names a "ray" apart from the pointer [F2021 p.2;
   F2021-SI p.9]; [F2021 Fig. 5b, 6f] end the nodes' tube in a disc that carries the Dragon
-  Hand, where a narrow hub is drawn. Read on 2026-12-11, nothing changed yet
+  Hand, where a narrow hub is drawn. Read on 2026-12-11; step 41 draws both (owner, 2026-12-11)
   ([research.md](../research.md#dimensions-and-rendering-references), "The 2021 text read line
   by line against the model").
-- **The phase sphere** stands 20 mm out, where Fig. 7 has about 29 mm: step 38.
+- **The phase sphere** stands 20 mm out, where Fig. 7 has about 29 mm: step 40.
 - **The lunar-day pointer** (354 ring) rides on the tube passing up through it, but nothing drawn turns it:
   its train isn't drawn ([front-gearing.md](front-gearing.md)).
 - **The scales are even,** as in 2021: the uneven zodiac is a parked idea.

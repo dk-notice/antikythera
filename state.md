@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (places checked against the CT and the 2021 figures, then the 2021 text read line by line: nine questions wait for the owner)
+Updated: 2026-12-11 (two research passes done; the owner agreed their findings as steps 33 and 38 and items in later steps; the branch waits to be merged)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -41,42 +41,37 @@ Keeping it short without losing anything:
   the Moon pointer, b1 and b2 on the fixed tube, every tube hollow, holes in the gears on the
   axis, Spoke B's and C's holes and arbors at their measured sizes. It found Venus's idler 26
   nearer the axis than the 2021 render draws it, so the inner four tubes have 0.35 mm walls
-  (owner, 2026-12-11: [front-gearing.md](docs/features/front-gearing.md)). The research
-  session after it (owner, 2026-12-11; no code) measured the back half on Fragment A's CT and
-  Mercury's and Venus's gears on the 2021 figures
-  ([research.md](docs/research.md#dimensions-and-rendering-references), "Depths and places on
-  the CT", "Mercury's and Venus's gears in the 2021 figures"). The axes, the layers' order and
-  the Main Plate hold; four things differ, each a "Claude proposed, not yet agreed" line in
-  `docs/plan.md` after step 32 and a question below: the back half is drawn 6.7 mm too deep;
-  b1's spacers stand in one ring further in, and lower; f1 is the smaller gear; and the 2021
-  model has both inferior planets' pin gears over their spokes, not on the Strap's line. A
-  second pass (owner, 2026-12-11; no code) read F2021 and its supplement line by line against
-  the model ("The 2021 text read line by line against the model", same place): every count,
-  train and published size agrees; the front stack is looser than the text's (the disk
-  riveted to r1, the D-plate soldered to the Strap, nine close-packed layers where eleven are
-  drawn), Jupiter's pin gear stands off its spoke, the Sun's "ray" is named apart from its
-  pointer, and a few small parts in the text aren't drawn: proposals under the research items
-  and steps 35, 37, 38 and 39 in `docs/plan.md`, two entries in `docs/tweaks.md`, and
-  questions below. Both passes are on the branch `research-places-on-ct`, committed and not
-  merged: the owner hasn't seen the result. Next: the owner's answers, then step 33 or the
-  new step before it. Then
-  batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
+  (owner, 2026-12-11: [front-gearing.md](docs/features/front-gearing.md)). Two research
+  passes after it (owner, 2026-12-11; no code): the back half measured on Fragment A's CT and
+  Mercury's and Venus's gears on the 2021 figures, then F2021 and its supplement read line by
+  line against the model ([research.md](docs/research.md#dimensions-and-rendering-references),
+  "Depths and places on the CT", "Mercury's and Venus's gears in the 2021 figures", "The 2021
+  text read line by line against the model"). The axes, the layers' order, the Main Plate and
+  every count, train and published size hold. What differs the owner agreed on 2026-12-11, and
+  it is now in `docs/plan.md`: step 33 (the back layers at the fragment's depths, 6.7 mm
+  shallower, with e3 and e4 one piece and b1's spacers and brackets as measured), step 38 (the
+  gearing between b1 and the Strap: both pin gears over their spokes, Mercury at module 0.51,
+  even tubes with 0.5 mm walls, the disk on r1 and the D-plate on the Strap), and items in
+  steps 34 (f1 at Table S8's size), 36, 39, 40 and 41. Every later step moved up one or two
+  numbers. The passes' branch, `research-places-on-ct`, is committed and not merged. Next:
+  step 33. Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
-  2026-12-10); batch 6 has fourteen steps before its checks, past the 3–5 rule, kept together as one fidelity
+  2026-12-10); batch 6 has sixteen steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
   reordered to build up (axes, shafts and tubes, gears, pointers, b1's details, markings; then
   the front from the back forwards; then the case, the tags and an audit) and renumbered in
-  whole numbers, 31 to 44, every later step moving up (owner, 2026-12-10: `docs/plan.md`). Every tweak and bug is marked with the step that takes
-  it, or with the light session planned before step 48, except the GPU-error flake, which is
+  whole numbers, every later step moving up (owner, 2026-12-10), and again when steps 33 and 38
+  were added (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
+  it, or with the light session planned before step 50, except the GPU-error flake, which is
   watched (`docs/bugs.md`).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
-  gave steps 28, 29, 33, 34, 36 and 42; its b1 and Fragment D details are steps 32 and 35.
+  gave steps 28, 29, 34, 35, 37 and 44; its b1 and Fragment D details are steps 32 and 36.
 - A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
   parts in seven kinds: gears, shafts and tubes, linkages, frame, case and covers, indicators,
   markings): every tooth count, pin distance and surviving gear's size matched its source; what
   it found wrong or open went to step 30 (the shared numbers and the chosen back axes, done) and
-  is in steps 31 (the four back axes, moved), 32 (tubes and arbors), 37 (the superior planets'
-  gears), 38 and 39 (the Moon cylinder, the moulding, the front pointers and stones); step 43
+  is in steps 31 (the four back axes, moved), 32 (tubes and arbors), 39 (the superior planets'
+  gears), 40 and 41 (the Moon cylinder, the moulding, the front pointers and stones); step 45
   repeats the review as an audit.
 - A test-suite review (2026-12-10, not a numbered step): a full run's tests 253.6 s to 19.7 s
   (one shared scene for the App tests, a faster label test), eight duplicate tests removed,
@@ -121,7 +116,7 @@ Only what a step in any area must respect, one line each, with who decided and w
     [CDC2016] as a setting, its Earth–Moon : Earth–Sun ratio defaulting to Aristarchus's 19:1.
     Freeth's four-gear version (same output as two gears) is not offered.
   - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
-    step 72, from the zodiac marks measured in [ECT2010] (in hand).
+    step 74, from the zodiac marks measured in [ECT2010] (in hand).
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.
@@ -215,32 +210,9 @@ later batches.
 
 ## Open questions
 
-For the owner, from the research session of 2026-12-11 (each is a proposal in `docs/plan.md`,
-after step 32):
-
-1. The back layers at the fragment's depths, 6.7 mm shallower, or left as drawn? The fragment
-   and the 2021 text have the gears packed face to face; the 2021 animation spaces them more
-   loosely than the app does. If moved: a new step before step 33, and does step 33's second
-   item (e3 and e4 one piece, k2's bridge) move into it, since the
-   tighter layers hit the lunar table's bracket that item replaces?
-2. b1's spacers and brackets redrawn as measured, in that same step?
-3. f1 back to Table S8's size (tips 13.6 mm), reopening step 31's choice of the 2006 size, in
-   step 33?
-4. Mercury's and Venus's pin gears over their spokes, Mercury's three gears at module 0.51 and
-   the nine tubes evenly spaced with 0.5 mm walls: a new step before step 37?
-5. Merge `research-places-on-ct` (docs only) into `main`?
-
-From the line-by-line reading of the 2021 text (2026-12-11):
-
-6. In question 4's step, the front stack joined as the text has it: Venus's disk on r1, the
-   D-plate on the Strap and asymmetrical, Mercury's arbors through the Strap, the mean Sun's
-   bar pinned at the block's hole? And do the other 0.175 mm gaps close too?
-7. Jupiter's pin gear straight out along Spoke B, in step 37?
-8. In step 39: a ring of rays round the golden sphere, or none; four arms to a ring; the
-   Dragon Hand on a disc?
-9. The small parts in the text: r1's pin and domed tip, the disk's rivets and the D-plate's
-   "ME" in step 35; the spacer behind the Moon phase cylinder in step 38; the curved plate
-   behind the Zodiac scale, drawn at all?
+One, from the research passes of 2026-12-11: merge `research-places-on-ct` (docs only) into
+`main` and push? The owner's yes to the passes' recommendations (2026-12-11) was taken to cover
+the plan's contents; the merge is asked on its own.
 
 ## Known limits
 

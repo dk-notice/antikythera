@@ -175,7 +175,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   plate's front face as drawn, about 16.2 mm on the CT, where the gears lie face to face and
   share depth (b2 spans both l1's and l2's). The order of the layers and the Main Plate's place
   and thickness agree. Each gear's depth: [research.md](../research.md#dimensions-and-rendering-references), "Depths and places on the CT"
-  (measured 2026-12-11; nothing changed yet). The 2021 animation spaces them more loosely
+  (measured 2026-12-11; step 33 moves the layers to these depths, owner, 2026-12-11). The 2021 animation spaces them more loosely
   than either: e3 about 14.5 mm behind b1's back face in an edge-on frame of Video S2, 12.2 as
   drawn, 9.2 on the CT.
 - f1 is drawn at the 2006 table's size (tips 14.6 mm); on the CT its tips are 13.5 to 13.8 mm

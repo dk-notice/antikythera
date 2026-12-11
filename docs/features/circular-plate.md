@@ -227,7 +227,8 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 - Jupiter's pin gear 43 stands 1.3 mm off Spoke B's line: its 1.58 mm offset is turned 235°
   from the spoke so its idler clears Mars's gears (step 7e), where [F2021-SI Fig. S23a] draws
   it straight out along the spoke, as Mars's and Saturn's are. Tried on the spoke and undone
-  (2026-12-11): Jupiter's 45 and 43 then overlap by 0.21 mm.
+  (2026-12-11): Jupiter's 45 and 43 then overlap by 0.21 mm. Step 39 puts it on the spoke
+  with its new layers (owner, 2026-12-11).
 
 ## Decisions
 

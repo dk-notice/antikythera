@@ -100,7 +100,7 @@ All 30 surviving gears, measured on the 2005 X-ray CT. Teeth, pitch radius, thic
 | q1 | 20 (contrate) | 5.3 ± 0.2 (outer) \[F2006-SN Notes 3, p.14\] | – | – | – | 20 | definite |
 | r1 | 63 | 16.4 | 1.6 | 0.521 | (Venus idler 26) | 63 | definite |
 
-Meshing partners in brackets are hypothetical gears. Tip and root radii are also in Table S8 (e.g. b1 65.0 / 63.8 mm). r1 is the Fragment D gear; 61 of its teeth survive, which fixes 63 \[FJ2012 p.\~38; F2021-SI p.35\]. Where 2006 and 2021 differ (e5: best fit 52 in 2006, 50 in 2021), the 2021 count is the one the model uses. One size is taken from 2006 instead: Table S8 prints f1's outer radius as 12.9 mm and its inner as 13.6, the outer the smaller, and its pitch 13.2 and module 0.499 follow from them; the 2006 table has inner 13.6, outer 14.6 and tips at 14.0 ± 0.2 on average \[F2006-SN Notes 3, p.14\]. Table S8's 12.9 looks like a misprint (it is e6's inner radius, in the row above), so the app draws f1 at 13.6 / 14.6 mm, pitch 14.1, module 0.532, within 1% of e4's 0.526 (owner, 2026-12-10; step 31). Fragment A's CT has since been read for it (2026-12-11, "Depths and places on the CT" below): f1's tips are 13.5 to 13.8 mm out, which fits Table S8 with its two radii swapped (outer 13.6, inner 12.9), not the 2006 size; the app still draws the 2006 size until that is agreed.
+Meshing partners in brackets are hypothetical gears. Tip and root radii are also in Table S8 (e.g. b1 65.0 / 63.8 mm). r1 is the Fragment D gear; 61 of its teeth survive, which fixes 63 \[FJ2012 p.\~38; F2021-SI p.35\]. Where 2006 and 2021 differ (e5: best fit 52 in 2006, 50 in 2021), the 2021 count is the one the model uses. One size is taken from 2006 instead: Table S8 prints f1's outer radius as 12.9 mm and its inner as 13.6, the outer the smaller, and its pitch 13.2 and module 0.499 follow from them; the 2006 table has inner 13.6, outer 14.6 and tips at 14.0 ± 0.2 on average \[F2006-SN Notes 3, p.14\]. Table S8's 12.9 looks like a misprint (it is e6's inner radius, in the row above), so the app draws f1 at 13.6 / 14.6 mm, pitch 14.1, module 0.532, within 1% of e4's 0.526 (owner, 2026-12-10; step 31). Fragment A's CT has since been read for it (2026-12-11, "Depths and places on the CT" below): f1's tips are 13.5 to 13.8 mm out, which fits Table S8 with its two radii swapped (outer 13.6, inner 12.9), not the 2006 size; the app draws the 2006 size until step 34 (owner, 2026-12-11).
 
 ## Gear trains
 
@@ -385,7 +385,7 @@ d1, g2 and h2 are too small for the tooth fit; g2, h1 and h2 were placed on leve
   undone: with f1 at tips 13.6, roots 12.9 and pitch 13.2 the full test run passes.
 - **Seen in passing** (not measured): d2, m1, b2 and the l gears look solid; e4 shows a rim
   about 6 mm wide round a differently textured middle, so whether e3 and e4 are solid needs a
-  look before step 33 draws them so.
+  look before step 34 draws them so.
 
 The slice pixels, the tools and the marked pictures are beside the scan, outside git
 (`reference/PAK2018-CT/places-check/`).
@@ -477,8 +477,8 @@ surviving) agree. What differs or is open:
   Sun as "portrayed with a 'ray', as in many mediaeval astronomical clocks (Supplementary
   Fig. S2d-f)" [F2021-SI p.9], with the pointer named apart ("with 'ray' and 'pointer'"
   [F2021 p.2]); Fig. 7 draws a golden sphere in a ring of rays, with a pointer. The app draws
-  the sphere and pointer only, and step 39's line "the text's 'ray' is the pointer" reads
-  more into the text than it says.
+  the sphere and pointer only, and the plan's earlier reason, "the text's 'ray' is the pointer", read
+  more into the text than it says; step 41 draws the rays (owner, 2026-12-11).
 - **One letter in the Back Cover Inscription.** In line 26 the 2021 authors revise an
   uncertain ε to an uncertain α, "to match the word Παρά" [F2021-SI p.6]; the app engraves
   IAM2016's ε (`BackCoverInscription`).
@@ -532,7 +532,7 @@ from a render at the paper's resolution:
 The full order, layer by layer, would need Supplementary Video S1 ("how this 3D system is
 constructed"). It is in hand since 2026-12-11 as a screen recording (`ASSETS.md`) and has not
 been read for this yet: it adds the Circular Plate's gears planet by planet from about 0:40 to
-1:40 (step 37).
+1:40 (step 39).
 
 ## Disputes and alternative reconstructions
 
@@ -575,7 +575,7 @@ Nothing below blocks the core: the gear engine, ratios, calibration and astronom
 | Freeth 2014 supporting information (Tables S1–S6, Note S4) | Index-letter tables and revised glyph-time readings for the eclipse tests | Now in hand \[F2014-SI\] |
 | Planet calibration values | Starting phases of the five planets | Not published as numbers. Done in step 7a from JPL's sky at the epoch: [planets](features/planets.md) |
 | Other reconstructions' tooth counts (Wright; Freeth & Jones 2012 front; Voulgaris Draconic gearing) | Only if alternatives are wanted | Wright's papers (paywalled: Antiquarian Horology 2003–07, Almagest 2013); \[FJ2012\] (have) for the 2012 front |
-| The 2021 model's layer order for the superior planets | Step 37's layers | Supplementary Video S1 of F2021 (CC BY-NC), in hand since 2026-12-11 as a screen recording (`ASSETS.md`) and not yet read for this; what Fig. 6b shows is above |
+| The 2021 model's layer order for the superior planets | Step 39's layers | Supplementary Video S1 of F2021 (CC BY-NC), in hand since 2026-12-11 as a screen recording (`ASSETS.md`) and not yet read for this; what Fig. 6b shows is above |
 | Hypothetical back gears' modules | Exact drawing of n1–n3, p1–p2, m3, the Callippic gear | Choose modules that close each centre distance, as the 2021 authors do for theirs. Chosen in step 3a: [layout](features/layout.md) |
 
 ## Sources
