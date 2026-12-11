@@ -106,8 +106,8 @@ import Testing
                             (middle - spec.thickness / 2)...(middle + spec.thickness / 2)))
         }
         let e = BackLayout.axis("e").position
-        for (label, layer) in LunarTable.layers {
-            let spec = GearSpec.back(label)!, middle = BackLayout.layerMiddles[layer]
+        for label in LunarTable.tableGears {
+            let spec = GearSpec.back(label)!, middle = BackLayout.middle(of: label)
             let out = LunarTable.center(of: label, at: Epoch.moment).distance(to: e)
             circles.append(("\(label) swept round e", e, out + spec.tipRadius, (middle - spec.thickness / 2)...(middle + spec.thickness / 2)))
         }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1452.00" height="1986.96" viewBox="0 0 363.00 496.74">
-<rect x="0" y="0" width="363.00" height="496.74" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1452.00" height="1973.04" viewBox="0 0 363.00 493.26">
+<rect x="0" y="0" width="363.00" height="493.26" fill="#ffffff"/>
 <g class="face-back" transform="translate(91.50 162.00)">
 <text x="-85.50" y="-152.50" font-family="Helvetica, Arial, sans-serif" font-size="3.00" fill="#222">Back face, seen from the back</text>
 <rect x="-85.50" y="-150.00" width="171.00" height="314.50" fill="#f4ecd8" stroke="#6b5a3a" stroke-width="0.4"/>
@@ -235,162 +235,157 @@
 <text class="train-cell" x="103.92" y="388.30" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor e</text>
 <text class="train-cell" x="139.92" y="388.30" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-477/4237 (-0.1126)</text>
 <text class="train-cell" x="171.60" y="388.30" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">3244.37</text>
-<text class="train-row" x="6.00" y="391.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e4 post</text>
+<text class="train-row" x="6.00" y="391.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e4</text>
+<text class="train-cell" x="42.00" y="391.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">188</text>
 <text class="train-cell" x="52.08" y="391.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with e3</text>
 <text class="train-cell" x="103.92" y="391.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e3</text>
 <text class="train-cell" x="139.92" y="391.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-477/4237 (-0.1126)</text>
 <text class="train-cell" x="171.60" y="391.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">3244.37</text>
-<text class="train-row" x="6.00" y="395.26" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e4</text>
-<text class="train-cell" x="42.00" y="395.26" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">188</text>
-<text class="train-cell" x="52.08" y="395.26" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with e3</text>
-<text class="train-cell" x="103.92" y="395.26" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e4 post</text>
+<text class="train-row" x="6.00" y="395.26" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k2 bridge lug</text>
+<text class="train-cell" x="52.08" y="395.26" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with e4</text>
+<text class="train-cell" x="103.92" y="395.26" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e4</text>
 <text class="train-cell" x="139.92" y="395.26" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-477/4237 (-0.1126)</text>
 <text class="train-cell" x="171.60" y="395.26" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">3244.37</text>
-<text class="train-row" x="6.00" y="398.74" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k2 bracket post</text>
-<text class="train-cell" x="52.08" y="398.74" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with e4</text>
-<text class="train-cell" x="103.92" y="398.74" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e4</text>
+<text class="train-row" x="6.00" y="398.74" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k2 bridge</text>
+<text class="train-cell" x="52.08" y="398.74" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with k2 bridge lug</text>
+<text class="train-cell" x="103.92" y="398.74" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k2 bridge lug</text>
 <text class="train-cell" x="139.92" y="398.74" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-477/4237 (-0.1126)</text>
 <text class="train-cell" x="171.60" y="398.74" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">3244.37</text>
-<text class="train-row" x="6.00" y="402.22" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k2 bracket</text>
-<text class="train-cell" x="52.08" y="402.22" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with k2 bracket post</text>
-<text class="train-cell" x="103.92" y="402.22" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k2 bracket post</text>
+<text class="train-row" x="6.00" y="402.22" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor k2</text>
+<text class="train-cell" x="52.08" y="402.22" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with k2 bridge</text>
+<text class="train-cell" x="103.92" y="402.22" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k2 bridge</text>
 <text class="train-cell" x="139.92" y="402.22" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-477/4237 (-0.1126)</text>
 <text class="train-cell" x="171.60" y="402.22" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">3244.37</text>
-<text class="train-row" x="6.00" y="405.70" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor k2</text>
-<text class="train-cell" x="52.08" y="405.70" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with k2 bracket</text>
-<text class="train-cell" x="103.92" y="405.70" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k2 bracket</text>
+<text class="train-row" x="6.00" y="405.70" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor k1</text>
+<text class="train-cell" x="52.08" y="405.70" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with e3</text>
+<text class="train-cell" x="103.92" y="405.70" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e3</text>
 <text class="train-cell" x="139.92" y="405.70" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-477/4237 (-0.1126)</text>
 <text class="train-cell" x="171.60" y="405.70" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">3244.37</text>
-<text class="train-row" x="6.00" y="409.18" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor k1</text>
-<text class="train-cell" x="52.08" y="409.18" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with e3</text>
-<text class="train-cell" x="103.92" y="409.18" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e3</text>
-<text class="train-cell" x="139.92" y="409.18" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-477/4237 (-0.1126)</text>
-<text class="train-cell" x="171.60" y="409.18" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">3244.37</text>
-<text class="train-row" x="6.00" y="412.66" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">c1</text>
-<text class="train-cell" x="42.00" y="412.66" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">38</text>
-<text class="train-cell" x="52.08" y="412.66" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">meshes with b2</text>
+<text class="train-row" x="6.00" y="409.18" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">c1</text>
+<text class="train-cell" x="42.00" y="409.18" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">38</text>
+<text class="train-cell" x="52.08" y="409.18" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">meshes with b2</text>
+<text class="train-cell" x="103.92" y="409.18" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor c</text>
+<text class="train-cell" x="139.92" y="409.18" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-32/19 (-1.6842)</text>
+<text class="train-cell" x="171.60" y="409.18" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">216.87</text>
+<text class="train-row" x="6.00" y="412.66" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">c2</text>
+<text class="train-cell" x="42.00" y="412.66" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">48</text>
+<text class="train-cell" x="52.08" y="412.66" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with c1</text>
 <text class="train-cell" x="103.92" y="412.66" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor c</text>
 <text class="train-cell" x="139.92" y="412.66" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-32/19 (-1.6842)</text>
 <text class="train-cell" x="171.60" y="412.66" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">216.87</text>
-<text class="train-row" x="6.00" y="416.14" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">c2</text>
-<text class="train-cell" x="42.00" y="416.14" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">48</text>
-<text class="train-cell" x="52.08" y="416.14" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with c1</text>
-<text class="train-cell" x="103.92" y="416.14" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor c</text>
-<text class="train-cell" x="139.92" y="416.14" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-32/19 (-1.6842)</text>
-<text class="train-cell" x="171.60" y="416.14" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">216.87</text>
-<text class="train-row" x="6.00" y="419.62" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">d1</text>
-<text class="train-cell" x="42.00" y="419.62" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">24</text>
-<text class="train-cell" x="52.08" y="419.62" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">meshes with c2</text>
+<text class="train-row" x="6.00" y="416.14" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">d1</text>
+<text class="train-cell" x="42.00" y="416.14" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">24</text>
+<text class="train-cell" x="52.08" y="416.14" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">meshes with c2</text>
+<text class="train-cell" x="103.92" y="416.14" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor d</text>
+<text class="train-cell" x="139.92" y="416.14" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">64/19 (3.3684)</text>
+<text class="train-cell" x="171.60" y="416.14" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">108.43</text>
+<text class="train-row" x="6.00" y="419.62" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">d2</text>
+<text class="train-cell" x="42.00" y="419.62" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">127</text>
+<text class="train-cell" x="52.08" y="419.62" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with d1</text>
 <text class="train-cell" x="103.92" y="419.62" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor d</text>
 <text class="train-cell" x="139.92" y="419.62" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">64/19 (3.3684)</text>
 <text class="train-cell" x="171.60" y="419.62" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">108.43</text>
-<text class="train-row" x="6.00" y="423.10" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">d2</text>
-<text class="train-cell" x="42.00" y="423.10" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">127</text>
-<text class="train-cell" x="52.08" y="423.10" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with d1</text>
-<text class="train-cell" x="103.92" y="423.10" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor d</text>
-<text class="train-cell" x="139.92" y="423.10" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">64/19 (3.3684)</text>
-<text class="train-cell" x="171.60" y="423.10" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">108.43</text>
-<text class="train-row" x="6.00" y="426.58" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e2</text>
-<text class="train-cell" x="42.00" y="426.58" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">32</text>
-<text class="train-cell" x="52.08" y="426.58" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">meshes with d2</text>
+<text class="train-row" x="6.00" y="423.10" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e2</text>
+<text class="train-cell" x="42.00" y="423.10" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">32</text>
+<text class="train-cell" x="52.08" y="423.10" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">meshes with d2</text>
+<text class="train-cell" x="103.92" y="423.10" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor e</text>
+<text class="train-cell" x="139.92" y="423.10" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-254/19 (-13.3684)</text>
+<text class="train-cell" x="171.60" y="423.10" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">27.32</text>
+<text class="train-row" x="6.00" y="426.58" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e5</text>
+<text class="train-cell" x="42.00" y="426.58" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">50</text>
+<text class="train-cell" x="52.08" y="426.58" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with e2</text>
 <text class="train-cell" x="103.92" y="426.58" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor e</text>
 <text class="train-cell" x="139.92" y="426.58" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-254/19 (-13.3684)</text>
 <text class="train-cell" x="171.60" y="426.58" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">27.32</text>
-<text class="train-row" x="6.00" y="430.06" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e5</text>
+<text class="train-row" x="6.00" y="430.06" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k1</text>
 <text class="train-cell" x="42.00" y="430.06" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">50</text>
-<text class="train-cell" x="52.08" y="430.06" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with e2</text>
-<text class="train-cell" x="103.92" y="430.06" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor e</text>
-<text class="train-cell" x="139.92" y="430.06" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-254/19 (-13.3684)</text>
-<text class="train-cell" x="171.60" y="430.06" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">27.32</text>
-<text class="train-row" x="6.00" y="433.54" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k1</text>
-<text class="train-cell" x="42.00" y="433.54" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">50</text>
-<text class="train-cell" x="52.08" y="433.54" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">meshes with e5</text>
-<text class="train-cell" x="103.92" y="433.54" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor k1</text>
+<text class="train-cell" x="52.08" y="430.06" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">meshes with e5</text>
+<text class="train-cell" x="103.92" y="430.06" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor k1</text>
+<text class="train-cell" x="139.92" y="430.06" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">55688/4237 (13.1433)</text>
+<text class="train-cell" x="171.60" y="430.06" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">27.79</text>
+<text class="train-row" x="6.00" y="433.54" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k1 pin</text>
+<text class="train-cell" x="52.08" y="433.54" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with k1</text>
+<text class="train-cell" x="103.92" y="433.54" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k1</text>
 <text class="train-cell" x="139.92" y="433.54" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">55688/4237 (13.1433)</text>
 <text class="train-cell" x="171.60" y="433.54" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">27.79</text>
-<text class="train-row" x="6.00" y="437.02" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k1 pin</text>
-<text class="train-cell" x="52.08" y="437.02" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with k1</text>
-<text class="train-cell" x="103.92" y="437.02" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k1</text>
+<text class="train-row" x="6.00" y="437.02" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k2</text>
+<text class="train-cell" x="42.00" y="437.02" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">50</text>
+<text class="train-cell" x="52.08" y="437.02" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">pin and slot: k1 pin</text>
+<text class="train-cell" x="103.92" y="437.02" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor k2</text>
 <text class="train-cell" x="139.92" y="437.02" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">55688/4237 (13.1433)</text>
 <text class="train-cell" x="171.60" y="437.02" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">27.79</text>
-<text class="train-row" x="6.00" y="440.50" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">k2</text>
+<text class="train-cell" x="190.32" y="437.02" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">on average</text>
+<text class="train-row" x="6.00" y="440.50" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e6</text>
 <text class="train-cell" x="42.00" y="440.50" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">50</text>
-<text class="train-cell" x="52.08" y="440.50" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">pin and slot: k1 pin</text>
-<text class="train-cell" x="103.92" y="440.50" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor k2</text>
-<text class="train-cell" x="139.92" y="440.50" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">55688/4237 (13.1433)</text>
-<text class="train-cell" x="171.60" y="440.50" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">27.79</text>
+<text class="train-cell" x="52.08" y="440.50" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">meshes with k2</text>
+<text class="train-cell" x="103.92" y="440.50" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor e</text>
+<text class="train-cell" x="139.92" y="440.50" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-254/19 (-13.3684)</text>
+<text class="train-cell" x="171.60" y="440.50" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">27.32</text>
 <text class="train-cell" x="190.32" y="440.50" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">on average</text>
-<text class="train-row" x="6.00" y="443.98" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e6</text>
-<text class="train-cell" x="42.00" y="443.98" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">50</text>
-<text class="train-cell" x="52.08" y="443.98" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">meshes with k2</text>
+<text class="train-row" x="6.00" y="443.98" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e1</text>
+<text class="train-cell" x="42.00" y="443.98" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">32</text>
+<text class="train-cell" x="52.08" y="443.98" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with e6</text>
 <text class="train-cell" x="103.92" y="443.98" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor e</text>
 <text class="train-cell" x="139.92" y="443.98" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-254/19 (-13.3684)</text>
 <text class="train-cell" x="171.60" y="443.98" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">27.32</text>
 <text class="train-cell" x="190.32" y="443.98" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">on average</text>
-<text class="train-row" x="6.00" y="447.46" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">e1</text>
+<text class="train-row" x="6.00" y="447.46" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">b3</text>
 <text class="train-cell" x="42.00" y="447.46" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">32</text>
-<text class="train-cell" x="52.08" y="447.46" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with e6</text>
-<text class="train-cell" x="103.92" y="447.46" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">arbor e</text>
-<text class="train-cell" x="139.92" y="447.46" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-254/19 (-13.3684)</text>
+<text class="train-cell" x="52.08" y="447.46" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">meshes with e1</text>
+<text class="train-cell" x="103.92" y="447.46" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">central arbor</text>
+<text class="train-cell" x="139.92" y="447.46" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">254/19 (13.3684)</text>
 <text class="train-cell" x="171.60" y="447.46" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">27.32</text>
 <text class="train-cell" x="190.32" y="447.46" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">on average</text>
-<text class="train-row" x="6.00" y="450.94" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">b3</text>
-<text class="train-cell" x="42.00" y="450.94" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">32</text>
-<text class="train-cell" x="52.08" y="450.94" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">meshes with e1</text>
-<text class="train-cell" x="103.92" y="450.94" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">central arbor</text>
+<text class="train-row" x="6.00" y="450.94" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">central arbor</text>
+<text class="train-cell" x="52.08" y="450.94" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with b3</text>
+<text class="train-cell" x="103.92" y="450.94" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">fixed tube</text>
 <text class="train-cell" x="139.92" y="450.94" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">254/19 (13.3684)</text>
 <text class="train-cell" x="171.60" y="450.94" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">27.32</text>
 <text class="train-cell" x="190.32" y="450.94" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">on average</text>
-<text class="train-row" x="6.00" y="454.42" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">central arbor</text>
-<text class="train-cell" x="52.08" y="454.42" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with b3</text>
-<text class="train-cell" x="103.92" y="454.42" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">fixed tube</text>
+<text class="train-row" x="6.00" y="454.42" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">Moon pointer</text>
+<text class="train-cell" x="52.08" y="454.42" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with central arbor</text>
+<text class="train-cell" x="103.92" y="454.42" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">central arbor</text>
 <text class="train-cell" x="139.92" y="454.42" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">254/19 (13.3684)</text>
 <text class="train-cell" x="171.60" y="454.42" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">27.32</text>
 <text class="train-cell" x="190.32" y="454.42" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">on average</text>
-<text class="train-row" x="6.00" y="457.90" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">Moon pointer</text>
-<text class="train-cell" x="52.08" y="457.90" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with central arbor</text>
-<text class="train-cell" x="103.92" y="457.90" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">central arbor</text>
-<text class="train-cell" x="139.92" y="457.90" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">254/19 (13.3684)</text>
-<text class="train-cell" x="171.60" y="457.90" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">27.32</text>
-<text class="train-cell" x="190.32" y="457.90" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">on average</text>
-<text class="train-row" x="6.00" y="461.38" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">pierced block</text>
-<text class="train-cell" x="52.08" y="461.38" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with b1</text>
-<text class="train-cell" x="103.92" y="461.38" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">b1</text>
+<text class="train-row" x="6.00" y="457.90" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">pierced block</text>
+<text class="train-cell" x="52.08" y="457.90" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with b1</text>
+<text class="train-cell" x="103.92" y="457.90" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">b1</text>
+<text class="train-cell" x="139.92" y="457.90" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">1</text>
+<text class="train-cell" x="171.60" y="457.90" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">365.25</text>
+<text class="train-row" x="6.00" y="461.38" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">mean Sun bar</text>
+<text class="train-cell" x="52.08" y="461.38" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with pierced block</text>
+<text class="train-cell" x="103.92" y="461.38" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">pierced block</text>
 <text class="train-cell" x="139.92" y="461.38" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">1</text>
 <text class="train-cell" x="171.60" y="461.38" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">365.25</text>
-<text class="train-row" x="6.00" y="464.86" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">mean Sun bar</text>
-<text class="train-cell" x="52.08" y="464.86" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with pierced block</text>
-<text class="train-cell" x="103.92" y="464.86" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">pierced block</text>
+<text class="train-row" x="6.00" y="464.86" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">mean Sun output tube</text>
+<text class="train-cell" x="52.08" y="464.86" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with mean Sun bar</text>
+<text class="train-cell" x="103.92" y="464.86" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">central arbor</text>
 <text class="train-cell" x="139.92" y="464.86" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">1</text>
 <text class="train-cell" x="171.60" y="464.86" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">365.25</text>
-<text class="train-row" x="6.00" y="468.34" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">mean Sun output tube</text>
-<text class="train-cell" x="52.08" y="468.34" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with mean Sun bar</text>
-<text class="train-cell" x="103.92" y="468.34" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">central arbor</text>
+<text class="train-row" x="6.00" y="468.34" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">b0</text>
+<text class="train-cell" x="42.00" y="468.34" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">20</text>
+<text class="train-cell" x="52.08" y="468.34" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with mean Sun output tube</text>
+<text class="train-cell" x="103.92" y="468.34" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">mean Sun output tube</text>
 <text class="train-cell" x="139.92" y="468.34" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">1</text>
 <text class="train-cell" x="171.60" y="468.34" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">365.25</text>
-<text class="train-row" x="6.00" y="471.82" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">b0</text>
+<text class="train-row" x="6.00" y="471.82" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">q1</text>
 <text class="train-cell" x="42.00" y="471.82" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">20</text>
-<text class="train-cell" x="52.08" y="471.82" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with mean Sun output tube</text>
-<text class="train-cell" x="103.92" y="471.82" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">mean Sun output tube</text>
-<text class="train-cell" x="139.92" y="471.82" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">1</text>
-<text class="train-cell" x="171.60" y="471.82" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">365.25</text>
-<text class="train-row" x="6.00" y="475.30" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">q1</text>
-<text class="train-cell" x="42.00" y="475.30" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">20</text>
-<text class="train-cell" x="52.08" y="475.30" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">meshes with b0</text>
-<text class="train-cell" x="103.92" y="475.30" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">Moon phase sphere arbor</text>
+<text class="train-cell" x="52.08" y="471.82" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">meshes with b0</text>
+<text class="train-cell" x="103.92" y="471.82" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">Moon phase sphere arbor</text>
+<text class="train-cell" x="139.92" y="471.82" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-235/19 (-12.3684)</text>
+<text class="train-cell" x="171.60" y="471.82" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">29.53</text>
+<text class="train-cell" x="190.32" y="471.82" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">relative to the Moon pointer, on average</text>
+<text class="train-row" x="6.00" y="475.30" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">Moon phase sphere arbor</text>
+<text class="train-cell" x="52.08" y="475.30" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with q1</text>
+<text class="train-cell" x="103.92" y="475.30" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">Moon pointer</text>
 <text class="train-cell" x="139.92" y="475.30" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-235/19 (-12.3684)</text>
 <text class="train-cell" x="171.60" y="475.30" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">29.53</text>
 <text class="train-cell" x="190.32" y="475.30" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">relative to the Moon pointer, on average</text>
-<text class="train-row" x="6.00" y="478.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">Moon phase sphere arbor</text>
-<text class="train-cell" x="52.08" y="478.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with q1</text>
-<text class="train-cell" x="103.92" y="478.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">Moon pointer</text>
+<text class="train-row" x="6.00" y="478.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">Moon phase sphere</text>
+<text class="train-cell" x="52.08" y="478.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with Moon phase sphere arbor</text>
+<text class="train-cell" x="103.92" y="478.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">Moon phase sphere arbor</text>
 <text class="train-cell" x="139.92" y="478.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-235/19 (-12.3684)</text>
 <text class="train-cell" x="171.60" y="478.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">29.53</text>
 <text class="train-cell" x="190.32" y="478.78" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">relative to the Moon pointer, on average</text>
-<text class="train-row" x="6.00" y="482.26" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">Moon phase sphere</text>
-<text class="train-cell" x="52.08" y="482.26" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">turns with Moon phase sphere arbor</text>
-<text class="train-cell" x="103.92" y="482.26" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">Moon phase sphere arbor</text>
-<text class="train-cell" x="139.92" y="482.26" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-235/19 (-12.3684)</text>
-<text class="train-cell" x="171.60" y="482.26" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">29.53</text>
-<text class="train-cell" x="190.32" y="482.26" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">relative to the Moon pointer, on average</text>
 </svg>

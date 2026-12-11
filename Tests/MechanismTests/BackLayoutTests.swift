@@ -1,8 +1,8 @@
 import Testing
 @testable import Mechanism
 
-/// The back layout fits together: meshing gears stand their teeth apart, gears in one layer
-/// don't collide, pointers reach the plate clear of other gears, and everything sits on the plate.
+/// The back layout fits together: meshing gears stand their teeth apart, gears that share
+/// depth don't collide, pointers reach the plate clear of other gears, and everything sits on the plate.
 @Suite struct BackLayoutTests {
     /// Every gear placed in the layout, with its spec.
     let placed: [GearSpec] = BackLayout.layers.keys.sorted().compactMap { GearSpec.back($0) }
@@ -73,33 +73,79 @@ import Testing
         }
     }
 
-    /// Gears turning in the same layer on different axes never touch, unless they mesh.
-    @Test func noTwoGearsInOneLayerOverlap() {
-        for (i, a) in placed.enumerated() {
-            for b in placed[(i + 1)...] where layer(a) == layer(b) && !meshes(a, b) {
-                let distance = center(a).distance(to: center(b))
-                guard distance > 1e-9 else { continue }  // coaxial: on nested arbors
-                #expect(distance > a.tipRadius + b.tipRadius, "\(a.label) and \(b.label) overlap: \(distance) mm")
-            }
-        }
+    /// A gear's depth, back to front (z).
+    func span(_ gear: GearSpec) -> ClosedRange<Double> { BackLayout.span(of: gear.label) }
+    /// How much two gears' depths overlap: 0 when they only touch, face to face.
+    func sharedDepth(_ a: GearSpec, _ b: GearSpec) -> Double {
+        max(0, min(span(a).upperBound, span(b).upperBound) - max(span(a).lowerBound, span(b).lowerBound))
     }
 
-    /// Front to back, each gear fills its layer's plane, half its thickness either side of the
-    /// middle. Gears in different layers never touch; all lie behind b1 and in front of the back
-    /// plate.
-    @Test func gearsInDifferentLayersAreApartFrontToBack() {
-        func span(_ gear: GearSpec) -> ClosedRange<Double> {
-            let middle = BackLayout.middle(of: gear.label)
-            return (middle - gear.thickness / 2)...(middle + gear.thickness / 2)
-        }
-        let plateFront = BackLayout.layerMiddles[BackLayout.plateLayer] + BackLayout.plateThickness / 2
-        let b1Back = -GearSpec.b1.thickness / 2
+    /// The gears lie face to face and share depth, as in Fragment A [F2021-SI §5.5.2], without
+    /// cutting into each other (step 33). For every pair of gears:
+    /// - on one arbor, they stand one behind the other (faces may touch), but for e5 and e6,
+    ///   which turn inside e4's toothed ring;
+    /// - meshing, they share at least half the thinner one's depth;
+    /// - otherwise, if their depths overlap at all, they are apart in plan;
+    /// - and two that overlap in plan stand in the order of the 2008 diagram's rows [F2008-SI
+    ///   Fig. 14]: the one in the earlier row wholly in front.
+    /// And every gear but b1 stands behind b1 and in front of the back plate.
+    @Test func gearsThatShareDepthAreApartUnlessTheyMesh() {
+        var sharing = 0, ordered = 0
         for (i, a) in placed.enumerated() {
-            if a.label != "b1" { #expect(span(a).upperBound < b1Back && span(a).lowerBound > plateFront, "\(a.label)") }
-            for b in placed[(i + 1)...] where layer(a) != layer(b) {
-                #expect(!span(a).overlaps(span(b)), "\(a.label) and \(b.label) touch front to back")
+            if a.label != "b1" {
+                #expect(span(a).upperBound <= -GearSpec.b1.thickness / 2 && span(a).lowerBound > BackLayout.backPlateFront, "\(a.label)")
+            }
+            for b in placed[(i + 1)...] {
+                let shared = sharedDepth(a, b)
+                let distance = center(a).distance(to: center(b))
+                let insideE4Ring = Set([a.label, b.label]).isSubset(of: ["e4", "e5", "e6"]) && [a.label, b.label].contains("e4")
+                if layer(a) != layer(b), !meshes(a, b), !insideE4Ring, distance < a.tipRadius + b.tipRadius {
+                    let (front, back) = layer(a) < layer(b) ? (a, b) : (b, a)
+                    ordered += 1
+                    #expect(span(front).lowerBound >= span(back).upperBound - 1e-9, "\(front.label) isn't in front of \(back.label), as the diagram has them")
+                }
+                if distance < 1e-9 {
+                    // That e4's ring is wide enough for them: `BackGearMeshTests/tableGearsHitNothing`.
+                    #expect(shared < 1e-9 || insideE4Ring, "\(a.label) and \(b.label), on one arbor, overlap front to back by \(shared) mm")
+                } else if meshes(a, b) {
+                    #expect(shared >= min(a.thickness, b.thickness) / 2 - 1e-9, "\(a.label) ~ \(b.label) share only \(shared) mm of depth")
+                } else if shared > 1e-9 {
+                    sharing += 1
+                    #expect(distance > a.tipRadius + b.tipRadius, "\(a.label) and \(b.label) share depth and overlap in plan: \(distance) mm apart")
+                }
             }
         }
+        // The rule has something to check: many gears do share depth without meshing.
+        #expect(sharing > 20 && ordered > 20)
+    }
+
+    /// Each gear found on Fragment A's CT [PAK2018] stands at its depth there (docs/research.md,
+    /// "Depths and places on the CT": the middle of its teeth, millimeters behind b1's middle,
+    /// good to 0.3 mm near b and 0.6 mm at the bottom of the fragment), within 0.65 mm. Six
+    /// stand deeper than that, never shallower, because the published thicknesses [F2021-SI Table
+    /// S8] don't fit in the CT's depth: c2 must stand behind b2, which it overlaps in plan, though
+    /// the CT reads them at one depth; m2 starts at the Main Plate's back face, 1.8 mm thick; and
+    /// g2, h1, h2 and i1 end a chain (e1, d2, e3, f1, g1, h1, h2) in which each gear
+    /// overlaps the one before in plan, with about 0.1 mm of slack.
+    @Test func gearsStandAtTheirDepthsOnTheCT() {
+        let onTheCT: [(gear: String, middle: Double)] = [
+            ("l1", 2.4), ("c1", 2.6), ("b2", 3.1), ("c2", 3.2), ("m1", 3.4), ("l2", 4.1),
+            ("m2", 7.5), ("e1", 8.0), ("b3", 8.1), ("d2", 9.3), ("e2", 9.5), ("e3", 11.0),
+            ("f1", 11.9), ("e4", 12.8), ("g1", 13.5), ("f2", 13.6), ("h1", 14.1), ("g2", 14.5),
+            ("h2", 15.0), ("i1", 15.2),
+        ]  // [PAK2018], measured 2026-12-11
+        let pushedBack: Set<String> = ["c2", "m2", "g2", "h1", "h2", "i1"]
+        for found in onTheCT {
+            let deeper = -BackLayout.middle(of: found.gear) - found.middle
+            if pushedBack.contains(found.gear) {
+                #expect(deeper > 0.65 && deeper < 1.3, "\(found.gear) stands \(deeper) mm deeper than on the CT")
+            } else {
+                #expect(abs(deeper) < 0.65, "\(found.gear) stands \(deeper) mm deeper than on the CT")
+            }
+        }
+        // The Main Plate where the CT has it, and the back plate within 0.8 mm (16.2 ± 0.4 there).
+        #expect(abs(-BackLayout.mainPlateFront - 5.4) < 0.3 && abs(-BackLayout.mainPlateBack - 7.5) < 0.3)
+        #expect(-BackLayout.backPlateFront > 16.2 && -BackLayout.backPlateFront < 17.0)
     }
 
     /// The front plates stand in front of everything on b1: the long pillars are its tallest part.

@@ -17,10 +17,12 @@ papers behind them), see [research.md](research.md).
   one **axis** (e2 inside e3, on axis e); the layout places axes.
 - **Pitch radius:** the radius at which a gear meshes, half way between its tooth tips and roots;
   two meshing gears' axes stand their pitch radii apart, plus a small allowance for loose teeth.
-- **Layer:** the plane a gear turns in, counted from b1 back to the back plate; gears in one layer
-  must not overlap unless they mesh.
-- **Main Plate:** the bronze plate the gearing is planted on, behind b1 and the two layers after
-  it; every other back gear turns behind it, and every arbor but f's turns in a bearing in it
+- **Layer:** a back gear's row in the 2008 gearing diagram [F2008-SI Fig. 14], counted from b1
+  back to the back plate: the gears' order front to back. Each gear has its own depth
+  (`BackLayout.frontFaceDepths`), and gears whose depths overlap must not overlap in plan unless
+  they mesh ([features/back-gearing-3d.md](features/back-gearing-3d.md)).
+- **Main Plate:** the bronze plate the gearing is planted on, behind b1 and the first two rows of
+  gears; every other back gear turns behind it, and every arbor but f's turns in a bearing in it
   ([features/frame.md](features/frame.md)).
 - **Case:** the wooden box round the plates' face that holds every plate; a **rebate** is the step
   cut along its inside that the back plate sits in, a **batten** a wooden strip under the Main

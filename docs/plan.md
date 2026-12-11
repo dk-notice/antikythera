@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 32 done, and two research passes (2026-12-11: places measured on the CT and the 2021 figures, then the 2021 text read line by line) whose findings the owner agreed as steps 33 and 38 and items in later steps; next is step 33 (the back layers at the fragment's depths); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 33 done (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 34 (the back gears as found); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -86,34 +86,9 @@ The back half:
   2026-12-11): the curved plate soldered behind the Zodiac scale [F2021-SI §5.5.1], whose
   shape is shown only in a CT slice (Fig. S15).
 - **33 — The back layers at the fragment's depths** (owner, 2026-12-11, from the CT pass):
-  the back plate stands 16.2 mm behind b1's middle on the CT and 22.95 mm as drawn, because
-  the layout gives every layer its thickest gear's depth and a 0.4 mm gap (`BackLayout`,
-  step 4a), where the fragment's gears lie face to face and share depth, as the 2021 text
-  says ("their faces in contact with each other", "five layers of gears below the Main Plate
-  ... about 8.0 mm" [F2021-SI §5.5.2]; 9.1 mm as drawn). Each layer's depth comes from the
-  CT's table ([research.md](research.md#dimensions-and-rendering-references), "Depths and
-  places on the CT"); the Main Plate, the back plate, the back dials and pointers and the
-  case's depth follow (the case about 6.7 mm shallower, by arithmetic, not tried). This
-  follows the fragment and the 2021 text, not the 2021 animation, which spaces these gears
-  more loosely than the app did (e3 about 14.5 mm behind b1's back face in an edge-on frame
-  of Video S2; 12.2 drawn; 9.2 on the CT). Tried and undone: closing the gaps alone gives 3.3
-  of the 6.7 mm and trips the lunar table's bracket (`BackGearMeshTests/tableGearsHitNothing`)
-  and the back reference picture; the rest needs gears to share depth, as b2 does with l1
-  and l2, so `BackLayout` and the tests that keep layers apart are reworked, each rewritten
-  test named in `docs/testing.md`. With it:
-  - **e3 and e4 one piece** [J2017 p.219], with k2 held by a bridge pinned to a lug on e3, part
-    of which survives [FJ2012 §2.4.3, Fig. 9]; the four "e4 posts" and the cantilevered "k2
-    bracket" go (moved here from the next step, owner, 2026-12-11: the tighter layers hit the
-    bracket this replaces). The bridge's sizes stay chosen (unpublished); e5 keeps its
-    clearance from e3. `back-gearing-3d.md` and `connections.md` rewritten.
-  - **b1's spacers and brackets as measured** (owner, 2026-12-11): the five spacers in one
-    ring 51 to 58 mm from b and as tall as the new gap between b1 and the Main Plate (about
-    4.0 mm), the wide ones 4 to 5 mm across and the thin ones 2 to 3; the brackets at 66.5°,
-    116°, 234° and 303.5° (`Frame`, step 22). Tried and undone: the brackets pass;
-    `FrameTests/spacersLieUnderB1sRim` is rewritten, since the spacers reach inside the rim;
-    the upper left spacer stops a few degrees short of m1.
-
-  The back, side, exploded, cutaway and case pictures are re-approved.
+  done (table below). What it found is in step 38 (a 0.02 mm hair between faces kept the
+  labels and the exploded view's order test working) and step 43 (the exploded view no
+  longer separates the packed back gears).
 - **34 — The back gears as found** (owner, 2026-12-10, from an outside review of fidelity to
   F2021, each point checked against the papers):
   - **Solid gears:** no spokes but b1's. Today every gear with a root radius of 12 mm or more
@@ -187,6 +162,8 @@ The front half, from the back forwards:
     are rewritten and named in `docs/testing.md`, the D-plate's front loses its label, and the
     exploded view's order test fails throughout, so the exploded view's front half is
     reworked with it.
+    To try first in the proposal (from step 33, 2026-12-11): the back half had the same two
+    failures with faces in true contact, and a 0.02 mm hair between faces cured both.
 
   The dial readings don't change. `front-gearing.md` rewritten and the front pictures
   re-approved.
@@ -282,6 +259,12 @@ The whole machine:
   longer passes through its battens nor the Back Cover's bolts through the walls, and the test that
   no part passes another extended to the case's parts; and every turning part checked against the
   case's walls, ledge and battens over `CoverClearanceTests`' dates and options.
+  With it (owner, 2026-12-11, from step 33): **the packed back gears pulled apart.** The view
+  separates parts by depth, and since step 33 the back gears share depth as in the fragment, so
+  the gearing behind the Main Plate comes apart in a few groups, not gear by gear. To settle in
+  the proposal: what separates gears that share depth (the 2008 diagram's rows,
+  `BackLayout.layers`, are at hand; the front's packed layers after step 38 need the same
+  answer), and how the arbors stretch between them. `exploded-view.md` and its picture redone.
 - **44 — Evidence tags corrected** (owner, 2026-12-10, from an outside review; after every
   part exists in its final form, so no tag is set on a part a later step rebuilds): the crank
   axle reconstructed (only a1's socket survives); the Metonic pointer's bracket and cap, the r1
@@ -608,6 +591,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 30 | The open numbers settled, no code: the central arbor 2.1 mm in radius; the Moon cylinder at Wright's 60 mm; the moulding standing 38.3 mm; the 2021 layers partly known; and, on Fragment A's CT, axes e, c, d and f found on the wrong side or off, for step 31 ([research.md](research.md#dimensions-and-rendering-references)) |
 | 31 | The back axes where Fragment A's CT has them: e right of b seen from the front, c at 193°, d beyond it, f following e, each within 3 mm of its place on the CT and held there by a test; f1 at the 2006 table's 13.6 / 14.6 mm; f's bearing kept in the back plate ([layout.md](features/layout.md), [frame.md](features/frame.md)) |
 | 32 | Shafts and tubes at their sizes: one central arbor 4.2 mm across from b3 to the Moon pointer, b1 and b2 turning on the fixed tube round it; every tube and Mercury's pipe hollow, the inner four with 0.35 mm walls to pass Venus's idler; holes in the gears on the central axis; Spoke B's and C's holes 6.6 and 4.3 mm across with arbors to fit ([front-gearing.md](features/front-gearing.md), [main-drive-wheel.md](features/main-drive-wheel.md), [frame.md](features/frame.md)) |
+| 33 | The back layers at the fragment's depths: each back gear at its own depth from Fragment A's CT, fitted to the published thicknesses, faces 0.02 mm apart, gears that are apart in plan sharing depth; the Main Plate 5.4 mm and the back plate 16.9 mm behind b1's middle (22.95 before; 16.2 ± 0.4 on the CT), the case 6 mm shallower; e3 and e4 one piece, k2 held by a bridge on a lug on e4's rim; b1's spacers in one ring and its brackets where the CT has them ([back-gearing-3d.md](features/back-gearing-3d.md), [frame.md](features/frame.md)) |
 
 ## Batch-end checks
 

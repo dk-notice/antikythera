@@ -312,9 +312,9 @@ frame leveled to the gear train.
   where it is drawn.
 
 Depths, in millimeters behind b1's middle plane (front face to back face of the teeth, then the
-middle), against the middle of the layer each gear is drawn in:
+middle), against the middle of the layer each gear was drawn in when measured (until step 33):
 
-| Part | On the CT | Drawn | Drawn deeper by |
+| Part | On the CT | Drawn until step 33 | Then drawn deeper by |
 |---|---|---|---|
 | b1 | −1.2 to 1.2 (2.5 thick; 2.7 published) | 0 | |
 | l1, c1, b2 | 1.8–3.1, 2.1–3.3, 2.6–3.9 (middles 2.4, 2.6, 3.1) | 2.9 | −0.2 to 0.5 |
@@ -336,42 +336,56 @@ d1, g2 and h2 are too small for the tooth fit; g2, h1 and h2 were placed on leve
 - **The order is the 2008 diagram's** \[F2008-SI Fig. 14\] wherever it can be told, and the
   Main Plate stands where it is drawn, between m1 and m2, about 2.0 mm thick, the thickness
   chosen for it.
-- **The back half is drawn 6.7 mm too deep:** 16.2 mm from b1's middle to the back plate on
-  the CT, 22.95 as drawn. The fragment is not squashed: on axis e the stack from e1's front to
+- **The back half was drawn 6.7 mm too deep:** 16.2 mm from b1's middle to the back plate on
+  the CT, 22.95 as drawn then. The fragment is not squashed: on axis e the stack from e1's front to
   e6's back measures 6.6 mm, and its six gears' published thicknesses add up to 6.3
   \[F2021-SI Table S8\], so they lie face to face. The 2021 text says so in words and in a number: "the gears and
   spacers throughout the Mechanism had their faces in contact with each other", not
   "separated by air spaces", and "there are five layers of gears below the Main Plate, which
   are packed into a depth of about 8.0 mm" \[F2021-SI §5.5.2\]. On the CT the five layers
-  from e1 to g1 and f2 take about 7 mm; as drawn, layers 3 to 7 take 9.1 mm. The drawn
-  depth has two sources: a 0.4 mm gap between layers (chosen, step 4a), 4.4 mm over eleven
+  from e1 to g1 and f2 take about 7 mm; as drawn then, layers 3 to 7 took 9.1 mm. That
+  depth had two sources: a 0.4 mm gap between layers (chosen, step 4a), 4.4 mm over eleven
   gaps; and every layer made as thick as its thickest gear, where the real gears share depth
-  (b2, 2.3 mm thick, spans the depth of both l1 and l2). Tried and undone: with the gap at
+  with any gear they don't overlap in plan (m1 turns beside b2, d1 beside c1). Tried and undone: with the gap at
   0.1 mm the back plate comes 3.3 mm forward and two tests fail, the lunar table's bracket
   against layer 8 (`BackGearMeshTests/tableGearsHitNothing`) and the back reference picture.
+- **As drawn since step 33** (owner, 2026-12-11): each gear at its depth above, moved as little
+  as lets it keep its published thickness \[F2021-SI Table S8\] without cutting into a gear it
+  overlaps in plan, faces 0.02 mm apart. The published thicknesses don't fit in the CT's
+  depth: behind the Main Plate the chain e1, d2, e3, f1, g1, h1, h2, each overlapping the
+  one before in plan, adds up to 9.2 mm, so the back plate stands 16.9 mm
+  behind b1's middle, 0.7 mm more than the CT's 16.2 (± 0.4). The owner chose the published
+  thicknesses over thinning gears to reach 16.2. Six gears stand 0.65 to 1.3 mm deeper than
+  their readings: g2, h1, h2 and i1 for that reason, m2 because it starts at the Main
+  Plate's back face and is 1.8 mm thick, and c2 because the CT reads it at
+  b2's depth, where the two would cut into each other (tips 11.0 and 15.7 mm, axes 25.35 mm
+  apart). The five layers from e1 to g1 and f2 take 6.9 mm, within the 2021 text's "about
+  8.0". Each depth: `BackLayout.frontFaceDepths`; the test:
+  `BackLayoutTests/gearsStandAtTheirDepthsOnTheCT`.
 - **The 2021 animation is not packed like the fragment.** One frame of Supplementary Video
   S2 shows the gearing edge on (0:36; a perspective view, scaled by b1's and e3's thickness,
   good to perhaps 15%): e3's front face stands about 14.5 mm behind b1's back face there,
-  12.2 mm as drawn and 9.2 mm on the CT. So the model as drawn lies between the two: closing
-  it up follows the fragment and the text, and moves away from the 2021 animation.
+  12.2 mm as drawn until step 33, 8.8 mm since, and 9.2 mm on the CT. So the model follows
+  the fragment and the text here, not the 2021 animation.
 - **b1 to the Main Plate:** about 4.0 mm from b1's back face (b1 taken at its published
-  2.7 mm) to the plate at axis b, and 3.6 at 300°; drawn 5.9.
+  2.7 mm) to the plate at axis b, and 3.6 at 300°; drawn 5.9 until step 33, 4.05 since.
 - **The five spacers** form one ring, end to end, 51 to 58 mm from b: under the inner half of
-  b1's rim and reaching inside it, not two rings under the rim's middle (drawn 56.5–60.0 and
+  b1's rim and reaching inside it, not two rings under the rim's middle (drawn until step 33 at 56.5–60.0 and
   61.0–63.0 mm). The wide ones are 4 to 5 mm across, the thin ones 2 to 3, and they stand 2.8 to
-  4 mm tall (drawn 5.9), the thin ones on a bright base that looks like solder. Seen from the
+  4 mm tall (drawn 5.9 until step 33), the thin ones on a bright base that looks like solder. Seen from the
   front, clockwise from 12: upper right 50°–82° (a rivet at 70°), right 77°–135°, lower
-  136°–235° (a rivet hole at 142°), left about 255°–310°, upper left 280°–332°; drawn 45–80,
-  34–132, 135–232, 232–313 and 286–330. The lower one's ends are the least sure: b1's own rim
+  136°–235° (a rivet hole at 142°), left about 255°–310°, upper left 280°–332°; drawn until step 33 at
+  45–80, 34–132, 135–232, 232–313 and 286–330. The lower one's ends are the least sure: b1's own rim
   dips into that slab there.
 - **The four brackets** stand at 66.5°, 116°, 234° and 303.5° (±1.5°), 65 to 70 mm from b;
-  drawn at 66°, 115°, 238° and 308°. The lower left one shows its foot, about 12 × 6 mm, with
+  drawn until step 33 at 66°, 115°, 238° and 308°. The lower left one shows its foot, about 12 × 6 mm, with
   two rivets.
-- Tried and undone: the spacers and brackets put where the CT has them. The brackets pass
-  every test. All five spacers fail `FrameTests/spacersLieUnderB1sRim`, as they must: the test
-  holds them under the rim, and on the CT they reach inside it. The upper left one's top end
-  also comes within 0.3 mm of m1's teeth (`spacersAndBracketsClearTheGearsInFrontOfThePlate`),
-  so it would stop a few degrees short of 332°, as the drawn one already stops short.
+- **As drawn since step 33:** the brackets at those four directions; the spacers in one ring,
+  the wide ones 52.5 to 57.0 mm from b and the thin ones 54.0 to 56.5, 4.05 mm tall. Where
+  two readings overlap (left and upper left, right and upper right) the strips meet at the
+  middle of the overlap, and the upper left one stops at 329°, 0.3 mm or more clear of m1's
+  teeth (`Frame`; `FrameTests/spacersFormOneRingUnderB1sInnerRim`,
+  `spacersAndBracketsClearTheGearsInFrontOfThePlate`).
 - **b1's spokes** stand at about 37°, 127°, 216° and 306° in the fragment (±2°), at right
   angles to each other: 6° to 7° clockwise of 1, 4, 7 and 10 o'clock. It changes nothing drawn:
   b1 turns, and its angle is counted from the spokes. Spoke B's hole is 27.1 mm out and Spoke

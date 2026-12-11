@@ -164,7 +164,7 @@ public enum Connections {
         part("Front Cover Inscription", .frontCover, .fixed, "Front Cover")
 
         // The back: each arbor's first gear is driven by a mesh, the rest turn with it; each
-        // gear on its axis's shaft but e4, which its posts join to e3 (step 8e), and b1 and b2,
+        // gear on its axis's shaft but e4, one piece with e3 [J2017 p.219] (step 33), and b1 and b2,
         // which turn on the fixed tube round the central arbor [F2021-SI §6.2.6] (step 32).
         let backDrivers = Dictionary(uniqueKeysWithValues: BackLayout.meshes.map { ($0.driven, $0.driver) })
         for arbor in BackGearing.all {
@@ -172,7 +172,7 @@ public enum Connections {
             for (index, label) in gears.enumerated() {
                 let drive: Drive = index > 0 ? .turnsWith(gears[0]) : label == "b1" ? .meshesWith("a1") : .meshesWith(backDrivers[label]!)
                 let axis = BackLayout.axisName(of: label)
-                gear(label, drive, label == "e4" ? "e4 post" : axis == "b" ? tube(.fixed) : shaft(axis))
+                gear(label, drive, label == "e4" ? "e3" : axis == "b" ? tube(.fixed) : shaft(axis))
             }
         }
         // The Moon's uneven train on the e3/e4 table (`LunarTable`): k1 turned by e5, k2 by the
@@ -184,10 +184,9 @@ public enum Connections {
         gear("b3", .meshesWith("e1"), "central arbor")
         part("k1 pin", .backArbor, .turnsWith("k1"), "k1")
         part("arbor k1", .backArbor, .turnsWith("e3"), "e3")
-        part("arbor k2", .backArbor, .turnsWith("k2 bracket"), "k2 bracket")
-        part("k2 bracket", .lunarTableFixing, .turnsWith("k2 bracket post"), "k2 bracket post")
-        part("k2 bracket post", .lunarTableFixing, .turnsWith("e4"), "e4")
-        part("e4 post", .lunarTableFixing, .turnsWith("e3"), "e3")
+        part("arbor k2", .backArbor, .turnsWith("k2 bridge"), "k2 bridge")
+        part("k2 bridge", .lunarTableFixing, .turnsWith("k2 bridge lug"), "k2 bridge lug")
+        part("k2 bridge lug", .lunarTableFixing, .turnsWith("e4"), "e4")
         // A shaft turns with the first arbor on its axis, in its bearing in the Main Plate, or for
         // f in the back plate (`BackLayout.shaft`, step 22). Axis b's is the central arbor, listed
         // with the front's parts: it turns with b3, not b1 (step 32).

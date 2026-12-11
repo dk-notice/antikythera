@@ -2,7 +2,7 @@
 
 ## What it does
 
-Draws every gear behind b1, with its teeth, in its layer, each turned to where the date puts it:
+Draws every gear behind b1, with its teeth, at its depth in Fragment A, each turned to where the date puts it:
 the fixed gears on the axes placed in step 3a, k1 and k2 where the turning e3 has carried them. That includes the Moon's uneven train: k1 and k2 ride round on
 e3 with the pin on k1 running in k2's slot, and e6, e1 and b3 turn unevenly, b3 carrying the
 Moon's longitude to the front. Meshing gears' teeth sit in each
@@ -59,30 +59,42 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - **k1 and k2 drawn:** solid discs (spokes' openings would fall where the pin and slot are). The
   slot runs from 7.7 to 11.5 mm out from k2's axis, 1.6 mm wide; the pin is 1.0 mm across and
   runs from k1's middle to k2's back face, so it shows in the slot from the back. k1's axle runs
-  forward to e3; k2's runs back through its bracket. All chosen.
-- **What holds the table's parts** (step 8e, our interpretation: no paper shows either fitting,
-  every size chosen; pale bronze, `LunarTable`): k2's bracket, a strip 2.4 mm wide and 0.5 mm
-  thick, 0.2 mm behind k2 and the pin's end, from k2's axle straight out to 47.1 mm from e, the
-  middle of e4's 4 mm rim; there a post 0.6 mm in radius runs forward past k2's edge to e4's back
-  face. Four such posts, evenly round on the same circle, join e4's front face to e3's back face,
-  where e3's rim is.
-- **Depth** (`BackLayout.layerMiddles`): each of the ten layers of [F2008-SI Fig. 14] is as
-  thick as its thickest gear, with a 0.4 mm gap after b1 and after each layer (chosen: not
-  published; Fragment A packs five layers into about 8 mm [F2021-SI §5.5.2; FJ2012]). Gears share
-  their layer's middle plane. The Main Plate takes a layer's place behind layer 2
-  ([frame.md](frame.md), step 22). That puts b1's back face 21.6 mm from the back plate's front face.
-  The back plate is 2.0 mm thick, taken as the inscribed back cover plate's "about two
+  forward to e3; k2's runs back through its bridge. All chosen.
+- **What holds the table's parts** (`LunarTable`, step 33): e3 and e4 are one piece [J2017
+  p.219]: e4, a toothed ring, lies on e3's back face. k2's arbor is held by a bridge: "part of
+  this survives along with a pierced lug and pin for attachment to e3" [FJ2012 §2.4.3, Fig. 9].
+  No paper gives the bridge's shape, so it is drawn as a strip 2.4 mm wide and 0.5 mm thick,
+  0.2 mm behind k2 and the pin's end, from k2's arbor straight out to a lug, a block 2.0 by
+  2.4 mm standing on the middle of e4's 4 mm rim, 47.1 mm from e, which runs forward past k2's
+  edge to e4's back face (every size chosen). Both are plain bronze, class survives.
+- **Depth** (`BackLayout.frontFaceDepths`, step 33): each gear has its own depth, and its
+  published thickness [F2021-SI Table S8]. Fragment A's gears lie face to face: "the gears and
+  spacers throughout the Mechanism had their faces in contact with each other", five layers
+  below the Main Plate "packed into a depth of about 8.0 mm" [F2021-SI §5.5.2]. So each depth
+  starts from the gear's place on Fragment A's CT [PAK2018]
+  ([research.md](../research.md#dimensions-and-rendering-references), "Depths and places on the
+  CT") and is moved as little as lets the gears keep their thicknesses without cutting into
+  each other: gears on one arbor stand one behind the other, and so do two gears that overlap
+  in plan, in the order of the rows of [F2008-SI Fig. 14] (`BackLayout.layers`), unless they
+  mesh. A gear shares depth with any gear it doesn't overlap in plan: m1 turns beside b2, d1
+  beside c1. Faces that would touch are drawn 0.02 mm apart (chosen), so a face's label, which
+  stands 0.01 mm proud, isn't inside the next gear, and the exploded view can tell the two
+  apart. The gears not on that CT (n, o, p, the Callippic gear, m3; d1, too small to find) stand
+  beside the gears they mesh with. The Main Plate's front face is 5.4 mm behind b1's middle, as
+  on the CT ([frame.md](frame.md)), and the back plate's 16.9 mm, a hair behind h2, the gear
+  furthest back (16.2 ± 0.4 on the CT): b1's back face is 15.55 mm from the back plate's front
+  face. The back plate is 2.0 mm thick, taken as the inscribed back cover plate's "about two
   millimeters" [IAM2016 §5.1].
 - **The front plates** (`FrontLayout.plateMiddle`) stand 1.0 mm in front of the long pillars'
   tops, the frontmost part on b1, and are 2.0 mm thick (both chosen). The Dial Plate's round
   cutout holds the front dial's ring display ([front-dial.md](front-dial.md)). From the front plates' face to the back
-  plate's back is 61.3 mm, inside the case's "something more than 80 mm from front to back"
+  plate's back is 55.25 mm, inside the case's "something more than 80 mm from front to back"
   [IAM2016 §1.1].
 - **Spokes** (`SpokeLayout.back`, all chosen: no paper counts the back gears' spokes): four
   spokes for a gear whose root radius is 12 mm or more, so the gearing behind shows through;
   smaller gears, and k1 and k2, are solid discs. Rim, spoke width and hub scale with the gear. e4 shares its
-  layer with e5 on the same axis, so it is a toothed ring with a 4 mm rim, held to e3 by four
-  posts (step 8e), leaving room inside it for k1 and k2 (step 4b).
+  depth with e5 and e6 on the same axis, so it is a toothed ring with a 4 mm rim on e3's back
+  face, leaving room inside it for k1 and k2 (step 4b).
 - **n1's teeth**: m2's measured teeth are shallow (root 3.7, tip 4.0 mm [F2021-SI Table S8]). A
   full module of tooth on the hypothetical n1 would reach below m2's root circle with the axes
   18 mm apart, so n1's tips stop 0.1 mm short of it (14.2 mm from n).
@@ -123,17 +135,23 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   k1, both meshes loose (at the first 20 of the moments); at the epoch the pin points away from
   k2's axis, 9.6 + 1.1 mm from it (`atTheEpochThePinPointsAwayFromK2`); e1 turns with e6 and b3 against it.
 - `BackGearMeshTests/tableGearsHitNothing`: at the same moments k1 and k2 stay inside e4's ring
-  and clear of every other gear and shaft in their layers, the pin clears e6's teeth, and k2's
-  bracket stays in front of layer 8. `tableGearsFitTheirLayers`.
-- `BackGearMeshTests/tableFixingsHitNothing` (step 8e): k2's bracket post and e4's posts on e4's
-  rim and e3's, outside k2's teeth; the bracket a gap behind k2; each fixing's span running back
-  to front; no gear of another axis and no shaft but e's within the fixings' circle at their
-  depths, and every other gear on e inside it. Planting no gap between the bracket and k2 made it
-  fail (one-off, step 8e).
+  and clear of every gear of another axis and every shaft whose depth they share, and the pin
+  clears e6's teeth. `tableGearsStandBesideTheGearsTheyMesh`: k1 shares e5's depth and k2 e6's,
+  k1 behind e3, and k1 in front of k2 and of e6, e5 in front of k2.
+- `BackGearMeshTests/tableFixingsHitNothing`: the lug on e4's rim, outside k2's teeth, reaching
+  forward to e4's back face; the bridge a gap behind k2 and in front of the back plate; no gear
+  of another axis and no shaft but e's within the lug's circle at the bridge's and lug's depths,
+  and every other gear on e inside it.
 - `ReadoutTests`: the `moon train` line at the epoch.
-- `BackLayoutTests/gearsInDifferentLayersAreApartFrontToBack`: gears in different layers never
-  touch front to back, and all lie behind b1 and in front of the back plate.
-  `frontPlatesStandInFrontOfThePillars`.
+- `BackLayoutTests/gearsThatShareDepthAreApartUnlessTheyMesh`: for every pair of gears, two on
+  one arbor stand one behind the other (but e5 and e6, inside e4's ring); two that mesh share
+  at least half the thinner one's depth; two others whose depths overlap are apart in plan; two
+  that overlap in plan stand in the order of the 2008 diagram's rows; and all lie behind b1 and
+  in front of the back plate.
+- `BackLayoutTests/gearsStandAtTheirDepthsOnTheCT`: each of the 20 gears found on the CT is
+  within 0.65 mm of its depth there, but six, which stand 0.65 to 1.3 mm deeper ("Known
+  limits"); the Main Plate's faces within 0.3 mm, the back plate's between 16.2 and 17.0 mm.
+- `BackLayoutTests/frontPlatesStandInFrontOfThePillars`.
 - `ControlChannelTests/platesCommandShowsAndHidesThePlates`: all four plates, the ring display
   and the case shown at first, `plates none` changes the frame, `plates front,back,circular,display,main,case,dome`
   brings back the same frame,
@@ -142,9 +160,9 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, re-approved with the
   Moon's uneven train, again in step 5b with the back plate shown, and in step 6b with the front
   dial (owner, 2026-12-06), and in step 22 with the back 2.4 mm further away, in step 23a with the case round the plates, and
-  the back again in step 23b with its walls 7.4 mm behind the back plate (owner, 2026-12-08).
+  the back again in step 23b with its walls 7.4 mm behind the back plate (owner, 2026-12-08), and in step 33 with the back plate 6 mm nearer (owner, 2026-12-11).
 - Each driven gear left at angle 0 instead of meshed: 10 pairs crossed, most at every moment; the
-  layer gap planted as −0.3 mm: `gearsInDifferentLayersAreApartFrontToBack` failed 61 times
+  layer gap planted as −0.3 mm: the test that then kept the layers apart failed 61 times
   (one-off, step 4a).
 - Rendered at 4800 × 3000 from the back and looked at close up: the teeth of each visible pair
   sit in each other's gaps (one-off, step 4a).
@@ -158,29 +176,40 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   captures; `readout` printed the `moon train` line (one-off, step 4b).
 - The window driven over the control channel: a week after the epoch b1 and the Moon's gears had
   turned; `plates back` covered the gearing and `plates none` uncovered it (one-off, step 4a).
+- With the faces in true contact, `GearLabelTests/everyLabelIsOnItsGearAndClearOfOthers` found 53
+  labels inside the next gear and `ExplodedViewTests/fullyApartEveryLayerIsClearAndEveryShaftStillReaches`
+  failed 12 times; with the faces 0.02 mm apart both pass (one-off, step 33).
+- Rendered from the side, the back, cut away and exploded, before and after, and looked at: the
+  back half thinner, the gears packed. A 5600 × 3600 frame from the back, cropped to the lunar
+  table, showed the bridge and its lug on e4's rim (one-off, step 33).
 
 ## Not checked
 
-- The chosen spokes and front plate place against the CT of Fragment A. (The depths were
-  measured on it on 2026-12-11: "Known limits".)
+- The chosen spokes and front plate place against the CT of Fragment A.
 - Whether the teeth's flanks cross while both tips stay in gaps: the test checks the tips only.
-- Where k1 and k2 really sit on e3, and how k2's axle and e4 are held: chosen, not measured on the CT.
-- The bracket and posts were looked at from the back with the back plate hidden, in the window
-  over the control channel (one-off, step 8e).
+- Where k1 and k2 really sit on e3, and the bridge's shape: chosen, not measured on the CT.
 - How View → Plates looks and feels: by hand.
 
 ## Known limits
 
-- The layers stand deeper than Fragment A's CT has them: 22.95 mm from b1's middle to the back
-  plate's front face as drawn, about 16.2 mm on the CT, where the gears lie face to face and
-  share depth (b2 spans both l1's and l2's). The order of the layers and the Main Plate's place
-  and thickness agree. Each gear's depth: [research.md](../research.md#dimensions-and-rendering-references), "Depths and places on the CT"
-  (measured 2026-12-11; step 33 moves the layers to these depths, owner, 2026-12-11). The 2021 animation spaces them more loosely
-  than either: e3 about 14.5 mm behind b1's back face in an edge-on frame of Video S2, 12.2 as
-  drawn, 9.2 on the CT.
+- Six gears stand 0.65 to 1.3 mm deeper than Fragment A's CT reads them, because the published
+  thicknesses don't fit in the CT's depth: c2 stands behind b2, which it overlaps in plan,
+  though the CT reads them at one depth; m2, 1.8 mm thick, starts at the Main Plate's back face;
+  and g2, h1, h2 and i1 end a chain of gears that overlap in plan (e1, d2, e3, f1, g1,
+  h1, h2), with about 0.1 mm of slack. So the back plate stands 16.9 mm behind b1's middle, 16.2 ± 0.4
+  on the CT.
+- The CT gives one depth for e5 and e6 together (13.2 to 14.2 mm); they are placed by e4, whose
+  ring they turn in, and stand shallower than that: e5's front face by 0.85 mm.
+- The 2021 animation spaces these gears more loosely than the fragment: e3 about 14.5 mm behind
+  b1's back face in an edge-on frame of Video S2, 9.2 on the CT, 8.8 as drawn.
+- Packed gears don't come apart in the exploded view, which separates parts by depth: the back
+  gearing explodes into fewer groups than the 2008 diagram has rows
+  ([exploded-view.md](exploded-view.md); planned for step 43).
 - f1 is drawn at the 2006 table's size (tips 14.6 mm); on the CT its tips are 13.5 to 13.8 mm
-  out and e and f 62.3 mm apart, which fits Table S8's f1 (the same place).
-- k2's bracket and e4's posts are our interpretation: no paper shows how either was held.
+  out and e and f 62.3 mm apart, which fits Table S8's f1
+  ([research.md](../research.md#dimensions-and-rendering-references)).
+- k2's bridge is drawn as a plain strip on one lug: part of it survives [FJ2012 §2.4.3], but its
+  shape and sizes are chosen. The lug's pin isn't drawn.
 - The Main Plate and the arbors' bearings: [frame.md](frame.md); what holds the plates:
   [case.md](case.md).
 - The slot's clearance (0.3 mm either side of the pin) and the pin's stick-out are wider than a
@@ -197,7 +226,14 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - Each gear, not each arbor, gets its own starting angle, so the pointers' starts stay as step 2
   set them (owner, 2026-12-06).
 - Every plate is shown by default except the two covers (`Plate.shownByDefault`).
-- Layers spaced 0.4 mm, each as thick as its thickest gear; the plates 2.0 mm (step 4a).
+- Each back gear at its own depth, from Fragment A's CT, with its published thickness, faces
+  0.02 mm apart; the layers of step 4a (each as thick as its thickest gear, 0.4 mm apart) stood
+  the back plate 22.95 mm behind b1's middle, 6 mm too deep (step 33). The plates 2.0 mm (step 4a).
+- The published thicknesses [F2021-SI Table S8] are kept, so the back plate stands at 16.9 mm,
+  rather than thinning gears to reach the CT's 16.2 mm: the reference set puts published
+  numbers first (owner, 2026-12-11).
+- The packing follows the fragment and the 2021 text, not the 2021 animation, which spaces
+  these gears more loosely (owner, 2026-12-11).
 - n1's tips cut back to clear m2's shallow roots rather than moving n or m, whose places are
   measured (step 4a).
 - Four spokes for a root radius of 12 mm or more, solid below; e4 a ring (step 4a).
@@ -208,15 +244,17 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   from k1 [F2006], still meshes e6; it leaves e5 ~ k1 0.40 mm and k2 ~ e6 0.20 mm loose
   (owner, 2026-12-06).
 - k1 on e3's first spoke; k1 and k2 solid discs; the pin points back towards e at apogee (step 4b).
-- k2's bracket and e4's posts always drawn, in pale bronze, as our interpretation, not a switch
-  (owner, 2026-12-07); the pin shortened to k2's back face so the bracket can pass behind it
-  (step 8e).
+- e3 and e4 one piece [J2017 p.219] and k2 held by a bridge on a lug [FJ2012 §2.4.3], in plain
+  bronze, class survives; they replace step 8e's four e4 posts and cantilevered k2 bracket, this
+  project's interpretation (owner, 2026-12-11; step 33). The pin ends at k2's back face so the
+  bridge can pass behind it (step 8e).
 - Each back gear's angle is `BackGearAngles` (its arbor's turns plus a fixed starting angle);
   a change to a gear's teeth, axis or starting angle must keep `BackGearMeshTests` passing (teeth
-  never cross). Layer depths are `BackLayout.layerMiddles`
-  (`BackLayoutTests/gearsInDifferentLayersAreApartFrontToBack`).
-- Arbor positions, gear layers and the back plate are in `BackLayout`, dial shapes and pointer
+  never cross). Depths are `BackLayout.frontFaceDepths`: a changed depth or thickness must keep
+  `BackLayoutTests/gearsThatShareDepthAreApartUnlessTheyMesh` and
+  `gearsStandAtTheirDepthsOnTheCT` passing.
+- Arbor positions, the gears' rows and depths and the back plate are in `BackLayout`, dial shapes and pointer
   directions in `BackDialLayout`; a moved axis or resized gear must keep `BackLayoutTests`
   passing (meshing distances, no collisions, everything on the plate).
-- What holds the table's parts (k2's bracket, e4's posts) is in `LunarTable`; a change to the
-  back layers or e-axis gears must keep `BackGearMeshTests/tableFixingsHitNothing` passing.
+- What holds k2 (its bridge and lug) is in `LunarTable`; a change to the back depths or e-axis
+  gears must keep `BackGearMeshTests/tableFixingsHitNothing` passing.

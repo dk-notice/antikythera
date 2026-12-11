@@ -70,7 +70,7 @@ import Testing
         let mercury = Trains.parts(.mercury), mars = Trains.parts(.mars), moon = Trains.parts(.moon)
         #expect(mercury.isSuperset(of: ["Mercury 72", "Mercury pipe", "Mercury arbor", "fixed gear 51"]))
         #expect(mars.isSuperset(of: ["Circular Plate", "long pillar", "fixed gear 56", "Mars stud", "Mars hub"]))
-        #expect(moon.isSuperset(of: ["k1", "arbor k1", "e3", "e4", "k2 bracket", "b0", "q1", "Moon pointer"]))
+        #expect(moon.isSuperset(of: ["k1", "arbor k1", "e3", "e4", "k2 bridge", "b0", "q1", "Moon pointer"]))
     }
 
     /// Bearings hold without carrying: Venus's train doesn't bring in Mercury's, nor the Sun's the

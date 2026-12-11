@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import Mechanism
 
-/// The frame fits (step 22): the Main Plate between layers 2 and 3, every arbor held in it, b1's
+/// The frame fits (step 22): the Main Plate between m1 and m2, every arbor held in it, b1's
 /// brackets over its teeth and its spacers under its rim, clear of every part that turns beside
 /// them, and the spacer under d2 clear of the gears it passes.
 @Suite struct FrameTests {
@@ -39,27 +39,27 @@ import Testing
     static func circles(in span: ClosedRange<Double>) -> [(name: String, center: PlanePoint, radius: Double)] {
         let gears = BackLayout.layers.keys.compactMap { label -> (String, PlanePoint, Double)? in
             guard let spec = GearSpec.back(label) else { return nil }
-            let middle = BackLayout.middle(of: label)
-            guard ((middle - spec.thickness / 2)...(middle + spec.thickness / 2)).overlaps(span) else { return nil }
+            guard BackLayout.span(of: label).overlaps(span) else { return nil }
             return (label, BackLayout.center(of: label), spec.tipRadius)
         }
         let shafts = BackLayout.axes.filter { BackLayout.shaft(of: $0).overlaps(span) }.map { ("arbor \($0.name)", $0.position, BackLayout.shaftRadius(of: $0.name)) }
         return gears + shafts
     }
 
-    /// The Main Plate stands between layer 2's gears and layer 3's, a layer gap clear of each,
-    /// where the 2008 diagram draws it [F2008-SI Fig. 14]; the back plate stays behind everything.
-    @Test func mainPlateStandsBetweenLayersTwoAndThree() {
-        for (label, layer) in BackLayout.layers {
-            let spec = GearSpec.back(label)!, middle = BackLayout.middle(of: label)
-            if layer <= BackLayout.lastLayerBeforeMainPlate {
-                #expect(middle - spec.thickness / 2 >= BackLayout.mainPlateFront + BackLayout.layerGap - 1e-9, "\(label)")
+    /// The Main Plate stands between m1 and m2, where the 2008 diagram draws it [F2008-SI
+    /// Fig. 14]: b1 and seven gears in front of it, every other back gear behind it, none cutting
+    /// into it (faces may touch, as in the fragment; step 33).
+    @Test func mainPlateStandsBetweenM1AndM2() {
+        let inFront: Set<String> = ["b1", "b2", "c1", "c2", "d1", "l1", "l2", "m1"]
+        for label in BackLayout.layers.keys {
+            let span = BackLayout.span(of: label)
+            if inFront.contains(label) {
+                #expect(span.lowerBound >= BackLayout.mainPlateFront - 1e-9, "\(label)")
             } else {
-                #expect(middle + spec.thickness / 2 <= BackLayout.mainPlateBack - BackLayout.layerGap + 1e-9, "\(label)")
+                #expect(span.upperBound <= BackLayout.mainPlateBack + 1e-9, "\(label)")
             }
         }
-        #expect(BackLayout.layers.filter { $0.value <= BackLayout.lastLayerBeforeMainPlate }.keys.sorted()
-                == ["b1", "b2", "c1", "c2", "d1", "l1", "l2", "m1"])
+        #expect(BackLayout.backPlateFront < BackLayout.mainPlateBack)
     }
 
     /// Every arbor runs into the Main Plate, which holds it, but f's, which runs back into the
@@ -67,7 +67,7 @@ import Testing
     /// the rest end half way in.
     @Test func everyArborIsHeldByTheMainPlate() {
         let plate = BackLayout.mainPlateBack...BackLayout.mainPlateFront
-        let backPlate = BackLayout.layerMiddles[BackLayout.plateLayer]
+        let backPlate = BackLayout.backPlateMiddle
         #expect(BackLayout.heldByBackPlate == ["f"])
         for axis in BackLayout.axes {
             let shaft = BackLayout.shaft(of: axis)
@@ -138,15 +138,34 @@ import Testing
         }
     }
 
-    /// The spacers lie under b1's rim, between its root circle and the rim's 7.8 mm [FJ2012 §2.6],
-    /// filling the depth from the Main Plate to b1's back.
-    @Test func spacersLieUnderB1sRim() {
+    /// The spacers form one ring where Fragment A's CT has them [PAK2018]: 51 to 58 mm from b,
+    /// under the inner edge of b1's 7.8 mm rim [FJ2012 §2.6] and reaching inside it, the riveted
+    /// ones 4 to 5 mm across and the others 2 to 3, end to end without overlapping, each end
+    /// its ends inside its reading there and within 15° of it, filling the depth from the Main Plate to b1's back.
+    @Test func spacersFormOneRingUnderB1sInnerRim() {
+        let rimInner = GearSpec.b1.rootRadius - 7.8
+        let onTheCT: [String: (from: Double, to: Double)] = [
+            "b1 spacer upper left": (280, 332), "b1 spacer left": (255, 310), "b1 spacer lower": (136, 235),
+            "b1 spacer right": (77, 135), "b1 spacer upper right": (50, 82),
+        ]  // [PAK2018], measured 2026-12-11
         for spacer in Frame.spacers {
-            #expect(spacer.radii.lowerBound >= GearSpec.b1.rootRadius - 7.8 && spacer.radii.upperBound < GearSpec.b1.rootRadius,
-                    "\(spacer.name)")
+            #expect(spacer.radii.lowerBound >= 51 && spacer.radii.upperBound <= 58, "\(spacer.name)")
+            #expect(spacer.radii.lowerBound < rimInner && spacer.radii.upperBound > rimInner, "\(spacer.name) isn't under the rim's inner edge")
+            let across = spacer.radii.upperBound - spacer.radii.lowerBound
+            #expect(spacer.isRiveted ? (4...5).contains(across) : (2...3).contains(across), "\(spacer.name) is \(across) mm across")
             #expect(spacer.from < spacer.to)
+            let found = onTheCT[spacer.name]!
+            // The readings overlap by up to 30° where the strips are drawn meeting half way.
+            #expect(spacer.from >= found.from - 1e-9 && spacer.to <= found.to + 1e-9, "\(spacer.name) runs past its reading on the CT")
+            #expect(spacer.from - found.from <= 15 && found.to - spacer.to <= 15, "\(spacer.name)")
         }
+        let ordered = Frame.spacers.sorted { $0.from < $1.from }
+        for (a, b) in zip(ordered, ordered.dropFirst()) { #expect(a.to <= b.from, "\(a.name) and \(b.name) overlap") }
         #expect(Frame.spacerSpan == BackLayout.mainPlateFront...(-GearSpec.b1.thickness / 2))
+        // Each bracket within the CT reading's ± 1.5° of a direction found there.
+        for bracket in Frame.brackets {
+            #expect([66.5, 116, 234, 303.5].contains { abs($0 - bracket.direction) <= 1.5 }, "\(bracket.name) at \(bracket.direction)°")
+        }
     }
 
     /// The gears in front of the Main Plate turn in the depth of the spacers and the brackets' feet:

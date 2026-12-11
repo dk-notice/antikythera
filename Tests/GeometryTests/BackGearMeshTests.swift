@@ -52,89 +52,85 @@ import Testing
         }
     }
 
-    /// k1 and k2 go round with the table, and the pin on k1 reaches back through k2's layer: none
-    /// of them comes within reach of a gear or shaft it doesn't mesh with, at any moment. e4, in
-    /// k1's layer on the same axis, is a toothed ring: k1 and k2 must stay inside its rim.
+    /// k1 and k2 go round with the table, and the pin on k1 reaches back through k2's depth: none
+    /// of them comes within reach of a gear or shaft it doesn't mesh with, at any moment. e4, on
+    /// the same axis, is a toothed ring: k1 and k2 must stay inside its rim.
     @Test func tableGearsHitNothing() throws {
         let e = BackLayout.axis("e").position
         let e4Ring = try #require(SpokeLayout.back(for: GearSpec.back("e4")!)).rimInnerRadius
         let e6Tip = GearSpec.back("e6")!.tipRadius
         for moment in Self.moments {
-            for (label, layer) in LunarTable.layers {
-                let gear = GearSpec.back(label)!
+            for label in LunarTable.tableGears {
+                let gear = GearSpec.back(label)!, depth = BackLayout.span(of: label)
                 let center = LunarTable.center(of: label, at: moment)
                 #expect(center.distance(to: e) + gear.tipRadius < e4Ring, "\(label) reaches e4's rim")
-                // Every other gear in its layer, on another axis, except the one it meshes.
-                for (other, otherLayer) in BackLayout.layers where otherLayer == layer {
-                    let spec = GearSpec.back(other)!
+                // Every other gear on another axis whose depth it shares (e's own: below).
+                for other in BackLayout.layers.keys where BackLayout.axisName(of: other) != "e" && Self.overlaps(BackLayout.span(of: other), depth) {
                     let distance = center.distance(to: BackLayout.center(of: other))
-                    guard BackLayout.axisName(of: other) != "e" else { continue }  // e5, e6: its meshing partners; e4 above
-                    #expect(distance > gear.tipRadius + spec.tipRadius, "\(label) hits \(other)")
+                    #expect(distance > gear.tipRadius + GearSpec.back(other)!.tipRadius, "\(label) hits \(other)")
                 }
-                // Every shaft running through its layer, but e's, which it turns about.
-                for axis in BackLayout.axes where axis.name != "e" && BackLayout.shaft(of: axis).contains(BackLayout.layerMiddles[layer]) {
+                // Every shaft running through its depth, but e's, which it turns about.
+                for axis in BackLayout.axes where axis.name != "e" && Self.overlaps(BackLayout.shaft(of: axis), depth) {
                     #expect(center.distance(to: axis.position) > gear.tipRadius + BackLayout.shaftRadius(of: axis.name),
                             "\(label) hits shaft \(axis.name)")
                 }
             }
-            // The pin, in k2's layer, passes clear of e6's teeth.
+            // The pin, in k2's depth, passes clear of e6's teeth.
             #expect(LunarTable.pin(at: moment).distance(to: e) - LunarTable.pinRadius > e6Tip)
         }
-        // The pin ends at k2's back face, so nothing of the table reaches layer 8 but k2's bracket
-        // (`tableFixingsHitNothing`).
-        #expect(LunarTable.bracketSpan.lowerBound > BackLayout.layerMiddles[8] + BackLayout.layerThickness(8) / 2)
     }
 
-    /// What holds the table's parts (step 8e): k2's bracket behind k2 and the pin, out to its
-    /// post, which runs forward past k2's edge to e4's back; e4's posts forward to e3's back, on
-    /// e3's rim. They go round with the table, so anywhere on their circles round e nothing else
-    /// at their depths may be: no gear of another axis, no shaft but e's own.
+    /// Whether two depths overlap by more than a touch.
+    static func overlaps(_ a: ClosedRange<Double>, _ b: ClosedRange<Double>) -> Bool {
+        a.upperBound > b.lowerBound + 1e-9 && b.upperBound > a.lowerBound + 1e-9
+    }
+
+    /// What holds k2 (step 33): its bridge behind k2 and the pin, out to its lug, which stands on
+    /// e4's rim and runs forward past k2's edge to e4's back face. They go round with the table,
+    /// so anywhere on their circle round e nothing else at their depths may be: no gear of another
+    /// axis, no shaft but e's own. The bridge stays in front of the back plate.
     @Test func tableFixingsHitNothing() throws {
         let e = BackLayout.axis("e").position
-        let r = LunarTable.fixingDistance, post = LunarTable.postRadius
-        // On e4's rim, outside k1's and k2's reach and e3's rim behind it.
+        let lug = LunarTable.lugReach
+        // On e4's rim, outside k2's reach.
         let e4 = try #require(SpokeLayout.back(for: GearSpec.back("e4")!))
-        #expect(r - post > e4.rimInnerRadius && r + post < GearSpec.back("e4")!.rootRadius)
-        let e3 = try #require(SpokeLayout.back(for: GearSpec.back("e3")!))
-        #expect(r - post > e3.rimInnerRadius && r + post < GearSpec.back("e3")!.rootRadius)
-        // The bracket a gap behind k2's back face, and the pin no further back than k2.
-        #expect(LunarTable.k2BackFace - LunarTable.bracketSpan.upperBound >= 0.15)
-        #expect(LunarTable.bracketPostSpan.upperBound <= BackLayout.middle(of: "e4") - GearSpec.back("e4")!.thickness / 2 + 1e-9)
-        #expect(abs(LunarTable.e4PostSpan.upperBound - (BackLayout.middle(of: "e3") - GearSpec.back("e3")!.thickness / 2)) < 1e-9)
-        // Each span runs back to front, as e3 is in front of e4 and e4 in front of k2's bracket.
-        for span in [LunarTable.bracketSpan, LunarTable.bracketPostSpan, LunarTable.e4PostSpan] {
-            #expect(span.upperBound - span.lowerBound > 0.1)
-        }
-        // Everything they sweep: the bracket out to its post's far edge, the posts round their circle.
-        let reach = r + post
-        let spans = [LunarTable.bracketSpan, LunarTable.bracketPostSpan, LunarTable.e4PostSpan]
-        func overlaps(_ a: ClosedRange<Double>, _ b: ClosedRange<Double>) -> Bool {
-            a.upperBound > b.lowerBound + 1e-9 && b.upperBound > a.lowerBound + 1e-9
-        }
-        for (other, layer) in BackLayout.layers {
+        #expect(lug.lowerBound > e4.rimInnerRadius && lug.upperBound < GearSpec.back("e4")!.rootRadius)
+        #expect(lug.lowerBound > LunarTable.k2Distance + GearSpec.back("k2")!.tipRadius)
+        // The bridge a gap behind k2's back face (the pin ends there), the lug on e4's back face.
+        #expect(LunarTable.k2BackFace - LunarTable.bridgeSpan.upperBound >= 0.15)
+        #expect(abs(LunarTable.lugSpan.upperBound - BackLayout.span(of: "e4").lowerBound) < 1e-9)
+        #expect(LunarTable.lugSpan.lowerBound == LunarTable.bridgeSpan.lowerBound)
+        #expect(LunarTable.bridgeSpan.lowerBound > BackLayout.backPlateFront + 0.5)
+        // Each span runs back to front.
+        let spans = [LunarTable.bridgeSpan, LunarTable.lugSpan]
+        for span in spans { #expect(span.upperBound - span.lowerBound > 0.1) }
+        // Everything they sweep: out to the lug's far corners.
+        for other in BackLayout.layers.keys where spans.contains(where: { Self.overlaps($0, BackLayout.span(of: other)) }) {
             let spec = GearSpec.back(other)!
-            let depth = (BackLayout.layerMiddles[layer] - spec.thickness / 2)...(BackLayout.layerMiddles[layer] + spec.thickness / 2)
-            guard spans.contains(where: { overlaps($0, depth) }) else { continue }
             if BackLayout.axisName(of: other) == "e" {
-                // A gear on e itself turns inside the fixings' circle: it must stay inside it (e4 they hold).
+                // A gear on e itself turns inside the lug's circle (e4 the lug stands on).
                 guard other != "e4" else { continue }
-                #expect(spec.tipRadius < r - post, "\(other) reaches the fixings")
+                #expect(spec.tipRadius < lug.lowerBound, "\(other) reaches the lug")
             } else {
-                #expect(BackLayout.center(of: other).distance(to: e) - spec.tipRadius > reach, "\(other) in the fixings' way")
+                #expect(BackLayout.center(of: other).distance(to: e) - spec.tipRadius > lug.upperBound, "\(other) in the bridge's way")
             }
         }
-        for axis in BackLayout.axes where axis.name != "e" && spans.contains(where: { overlaps($0, BackLayout.shaft(of: axis)) }) {
-            #expect(axis.position.distance(to: e) - BackLayout.shaftRadius(of: axis.name) > reach, "arbor \(axis.name) in the fixings' way")
+        for axis in BackLayout.axes where axis.name != "e" && spans.contains(where: { Self.overlaps($0, BackLayout.shaft(of: axis)) }) {
+            #expect(axis.position.distance(to: e) - BackLayout.shaftRadius(of: axis.name) > lug.upperBound, "arbor \(axis.name) in the bridge's way")
         }
-        // On the table, k2's bracket post stands clear of k2's teeth, and its strip of the pin's circle
-        // only behind it (the pin ends at k2's back face).
-        #expect(r - post > LunarTable.k2Distance + GearSpec.back("k2")!.tipRadius)
     }
 
-    /// k1 and k2 fit their layers front to back: each no thicker than the layer it turns in.
-    @Test func tableGearsFitTheirLayers() {
-        for (label, layer) in LunarTable.layers {
-            #expect(GearSpec.back(label)!.thickness <= BackLayout.layerThickness(layer), "\(label)")
+    /// k1 and k2 stand beside the gears they mesh, k1 behind e3, the table it rides on, and one
+    /// behind the other: they overlap in plan, as k1 does e6 and k2 does e5.
+    @Test func tableGearsStandBesideTheGearsTheyMesh() {
+        func span(_ gear: String) -> ClosedRange<Double> { BackLayout.span(of: gear) }
+        for (gear, partner) in [("k1", "e5"), ("k2", "e6")] {
+            let shared = min(span(gear).upperBound, span(partner).upperBound) - max(span(gear).lowerBound, span(partner).lowerBound)
+            #expect(shared >= min(GearSpec.back(gear)!.thickness, GearSpec.back(partner)!.thickness) - 0.11, "\(gear) ~ \(partner)")
+        }
+        #expect(span("k1").upperBound <= span("e3").lowerBound)
+        for (front, back) in [("k1", "k2"), ("k1", "e6"), ("e5", "k2")] {
+            #expect(!Self.overlaps(span(front), span(back)) && span(front).lowerBound >= span(back).upperBound - 1e-9, "\(front) and \(back)")
         }
     }
 }

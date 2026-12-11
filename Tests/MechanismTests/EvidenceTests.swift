@@ -45,11 +45,11 @@ import Testing
     /// The hypothetical parts CLAUDE.md names stay hypothetical, and what the fragments hold survives.
     @Test func partsAreClassedAsTheirSourcesSay() {
         for part in [Evidence.Part.dragonHand, .planetRing, .trueSun, .callippicPointer, .callippicScale,
-                     .lunarDayPointer, .frontGearing, .crankKnob, .lunarTableFixing] {
+                     .lunarDayPointer, .frontGearing, .crankKnob] {
             #expect(Evidence.part(part) == .hypothetical, "\(part)")
         }
         for part in [Evidence.Part.backPlate, .dialPlate, .calendarRing, .metonicPointer, .exeligmosPointer, .pillar,
-                     .fragmentD, .spokeDBlock] {
+                     .fragmentD, .spokeDBlock, .lunarTableFixing] {
             #expect(Evidence.part(part) == .survives, "\(part)")
         }
         for part in [Evidence.Part.sarosPointer, .smallPointer, .strap, .circularPlate, .dateTube, .datePointer] {
