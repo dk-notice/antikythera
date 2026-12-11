@@ -10,9 +10,10 @@ Part                                    Class                 Driven by         
 b1                                      survives, Fragment A  meshes with a1                      fixed tube, held only by a hypothetical part
 b2                                      survives, Fragment A  turns with b1                       fixed tube, held only by a hypothetical part
 o1                                      survives, Fragment B  meshes with n3                      arbor o
-e4                                      survives, Fragment A  turns with e3                       e4 post, held only by a hypothetical part
+e4                                      survives, Fragment A  turns with e3                       e3
 k2                                      survives, Fragment A  pin and slot: k1 pin                arbor k2
 b3                                      survives, Fragment A  meshes with e1                      central arbor
+k2 bridge                               survives              turns with k2 bridge lug            k2 bridge lug
 central arbor                           reconstructed         turns with b3                       fixed tube, held only by a hypothetical part
 Main Plate                              survives              fixed                               Main Plate batten
 case                                    survives              fixed                               itself
@@ -64,7 +65,8 @@ options (the lunar-day pointer by default).
     block`, `raised flat area`, `central arbor`, `Mercury output tube`, `true Sun ring`, `little
     golden sphere`, `Date ring`, `Egyptian calendar ring`, `Moon phase sphere`, `Metonic pointer
     bracket` [F2021; F2021-SI; ASCE2014; IAM2016]. Parts this project added, which no paper names,
-    have plain names: `k2 bracket`, `e4 post`, `Sub-Plate bar`, `true Sun pin arm`.
+    have plain names: `Sub-Plate bar`, `true Sun pin arm`. `k2 bridge` and `k2 bridge lug` follow
+    FJ2012's words for them [FJ2012 §2.4.3].
   - Capitals as most of the papers write them: the machine's named plates and scales are proper
     names (`Back Plate`, `Dial Plate`, `Parapegma Plate`, `Zodiac Scale`, `Egyptian Calendar
     Scale`, `Callippic Scale`), and so are the systems (`Mercury`, `Nodes`, `true Sun`); generic
@@ -95,8 +97,8 @@ options (the lunar-day pointer by default).
   One train at a time follows both ([one-train.md](one-train.md)).
 - **Held only by a hypothetical part.** A part that survives or is reconstructed, held by a
   hypothetical one, is marked so. Hiding the hypothetical parts (`--hypothetical hidden`) leaves it
-  held by nothing drawn, which is allowed: e4 (its posts to e3), k2's axle (k2's bracket), b1, b2
-  and the central arbor (the fixed tube), r1 (its arbor).
+  held by nothing drawn, which is allowed: b1, b2 and the central arbor (the fixed tube), r1 (its
+  arbor).
 - **b1 and b2 turn on the fixed tube** [F2021-SI §6.2.6]; b3 is held by the central arbor, which
   turns with b3 and is held by the fixed tube.
 - `--connections` builds the scene at the epoch with every plate shown to learn which parts are

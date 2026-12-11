@@ -23,8 +23,9 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   gives (or find one), and look that the caption still holds.
 - **The cutaway picture is from before the case** (**Planned: the light session before step 50**; 2026-12-09, step 24's docs check):
   `docs/features/cutaway-view.png` was made in step 19b with the recipe `train all`, `cutaway
-  half 90`, `camera 70 15 110 0 0 15`, `capture`. Steps 31 and 32 re-captured it with that recipe
-  at the epoch, for the moved back gears and then the hollow tubes: it frames the center tubes,
+  half 90`, `camera 70 15 110 0 0 15`, `capture`. Steps 31, 32 and 33 re-captured it with that recipe
+  at the epoch (the window's frame scaled to 960 × 570), for the moved back gears, the hollow
+  tubes and the packed back layers: it frames the center tubes,
   with the Earth's dome and without the case. To do: find a recipe that shows the case too,
   re-capture, and write the recipe under the picture.
 - **The dome is missing from some lists of plates** (**Planned: step 47**; 2026-12-10, docs tidy, widened by an outside
@@ -69,7 +70,7 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   2026-12-10, step 31, noticed while regenerating the back's pictures):
   `docs/features/layout-front.svg` predates steps 28 and 29 (q1's circle is drawn 2.90 mm in
   radius, not 4.82, and the Parapegma's letters have moved since), and `docs/features/crank.png`,
-  a crop of the side view, predates step 31's moved back gears. Fix: `--layout front.svg --face
+  a crop of the side view, predates step 31's moved back gears and step 33's shallower back half. Fix: `--layout front.svg --face
   front --date -204-05-12T13:21`, and the crank page's `--render` line, cropped as before.
 - **Pictures from before step 32's wider arbor and tubes** (**Planned: the light session before
   step 50**; 2026-12-11, step 32): step 32 re-made the pictures where its change shows
@@ -77,8 +78,9 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   `cutaway-view`, the Moon train's layout drawing). Left as they were, the difference being a
   few pixels at the center (the central arbor's end 4.2 mm across where arbor b's was 2 mm, the
   inner rings' hubs a little wider): `one-train.png` (a window capture; its page gives no
-  recipe), `labels.png`, `evidence-back.png`, both `circular-plate` pictures and the front
-  dial's pictures. To do: re-make them with the others, and write `one-train.png`'s recipe
+  recipe), `labels.png`, both `circular-plate` pictures and the front
+  dial's pictures (`evidence-back.png` was re-made in step 33). Step 33's packed back gears
+  show in `one-train.png` and `labels.png` too. To do: re-make them with the others, and write `one-train.png`'s recipe
   under it.
 - **Three records the 2021 text corrects** (**Planned: the light session before step 50**;
   2026-12-11, the line-by-line reading in `docs/research.md`): `FrontGearLayout.Layer.thickness`

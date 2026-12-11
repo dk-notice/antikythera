@@ -24,7 +24,7 @@ defaults every gear gets the full mark.
 
 The plates and the long flat brackets carry their name and source too, in larger letters on the
 plates, the Strap and the D-plate (up to 3 mm, readable without zooming close): `Back Plate · survives`, `Strap · recon.`,
-`k2 bracket · hyp.`. A rectangular plate or a bracket has its label in a straight line; the round
+`k2 bridge · survives`. A rectangular plate or a bracket has its label in a straight line; the round
 plates (the Circular Plate and the Sub-Plate) have theirs round the rim, like a gear.
 
 ![The Circular Plate from the front, "Circular Plate · recon." round its rim; "gear 64 · hyp." on a gear in front of it](plate-labels.png)
@@ -33,7 +33,7 @@ plates (the Circular Plate and the Sub-Plate) have theirs round the rim, like a 
 |---|---|
 | Back Plate | front (the one facing the gearing; the back carries the dials) |
 | Dial Plate, both Parapegma Plates | back (the front carries the dial and, later, the inscriptions) |
-| Circular Plate, Strap, D-plate, Sub-Plate bar, Venus bracket, k2 bracket, mean Sun bar, true Sun pin arm | both |
+| Circular Plate, Strap, D-plate, Sub-Plate bar, Venus bracket, k2 bridge, mean Sun bar, true Sun pin arm | both |
 | Sub-Plate | front only (both are listed): the fixed 56, gear 52, gear 64 and the true Sun's 56 lie against its back |
 
 The true Sun pin arm, a short crank, has room for its name alone. The back pointers' brackets,
@@ -75,7 +75,9 @@ shade of its part's tint.
 - **The faces.** A flat gear is fitted on each face on its own; the back face's letters are
   mirrored so they read from behind. A crown gear (a1, q1) has teeth standing on its front, so only
   its back is labelled. The fixed 56 lies against the Sub-Plate it is riveted to, so only its back
-  is labelled; b1 slides on its spacers, so only its front is (step 22).
+  is labelled; b1 slides on its spacers, so only its front is (step 22); e4 lies on e3's back
+  face, one piece with it, so only its back is (step 33). The other back gears' faces stand
+  0.02 mm apart, room for both labels ([back-gearing-3d.md](back-gearing-3d.md), "Depth").
 - **The inlay** is a slab 0.05 mm thick, its top 0.01 mm proud of the face and the rest sunk into
   the gear, so it never stands into a part pressed against it. Every slab is a closed mesh, as the
   cutaway needs ([cutaway-view.md](cutaway-view.md)).
@@ -169,7 +171,8 @@ shade of its part's tint.
 
 - The letters are 0.6 to 1 mm tall, so they can only be read zoomed in: one train or the exploded
   view, close up. From a whole-machine view they are a fine line on each rim.
-- b1's back has no label, against its spacers. (b0 had none, too small, until step 28 drew it at
+- b1's back has no label, against its spacers, nor e4's front, against e3. A back gear's label
+  is hidden wherever the next gear, 0.02 mm away, covers it. (b0 had none, too small, until step 28 drew it at
   q1's measured size.)
 - The frame (the Main Plate, b1's brackets, the spacers), the case and its fixings, and the
   covers have no label: none is in `PartLabel`'s list.

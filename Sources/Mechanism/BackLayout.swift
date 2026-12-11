@@ -32,7 +32,7 @@ public enum Provenance: Sendable, Equatable {
     case chosen(String)
 }
 
-/// Where every arbor behind b1 stands, which layer each gear turns in, which gears mesh, and the
+/// Where every arbor behind b1 stands, which row of the 2008 diagram each gear is in, which gears mesh, and the
 /// back plate's outline, and how deep each gear stands. Built in step 3a (docs/features/layout.md);
 /// depths and shafts added in step 4a, the depths moved to Fragment A's in step 33
 /// (docs/features/back-gearing-3d.md).
@@ -45,7 +45,7 @@ public enum Provenance: Sendable, Equatable {
 /// triangular teeth bind when meshed tight [F2021-SI pp.24–25]. Where two positions would fit,
 /// the choice is the one Fragment A's CT shows [PAK2018] (docs/research.md, "The back axes on the
 /// CT": e, l, c, d, f and h, each within about 3 mm of its place there, step 31), or else the one
-/// that keeps gears in the same layer apart; each says which.
+/// that keeps gears that share depth apart; each says which.
 public enum BackLayout {
     /// Added to the two pitch radii of every mesh: triangular teeth need a loose mesh or they
     /// bind. The 2021 authors size their node train's modules so its pitch radii sum to 0.25 mm
@@ -278,7 +278,7 @@ public enum BackLayout {
     /// [PAK2018].
     static let h = meeting("h", g, centerDistance("g2", "h1"), i, centerDistance("h2", "i1"), left: true)
     /// p meets n2 ~ p1 and p2 ~ callippic: the point above the line n–callippic, away from m3,
-    /// which shares p2's layer.
+    /// which shares p2's depth.
     static let p = meeting("p", n, centerDistance("n2", "p1"), callippic, centerDistance("p2", "Callippic 60"), left: true)
 
     /// Every axis behind b1, in the order they're built.

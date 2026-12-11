@@ -23,7 +23,7 @@ For the terms and how the code is laid out, see [how-it-works.md](../how-it-work
 | [Dates and time](dates-and-time.md) | Calendar dates to and from exact Julian days; the epoch |
 | [Main drive wheel (b1)](main-drive-wheel.md) | b1's angle from the date, and its shape |
 | [Back gearing, the back dials and the epoch](back-gearing.md) | Every back arbor's exact turns, each back dial's reading by name and position, and the epoch check |
-| [The back gearing in 3D](back-gearing-3d.md) | Every fixed-axis gear behind b1 drawn in its layer, teeth meshing at every date; the shafts; the plates shown or hidden |
+| [The back gearing in 3D](back-gearing-3d.md) | Every gear behind b1 drawn at its depth in Fragment A, teeth meshing at every date; the shafts; the plates shown or hidden |
 | [The case and its covers](case.md) | The wooden box round the plates' face; the back plate in its rebate, the Main Plate on battens, the Parapegma Plates riveted to rails, the Dial Plate's sliding catches, the crank's hole in the right wall (`--plates … case`); the Back Cover on its catches and the 2021 Front Cover in its moulding, hidden by default (`front-cover`, `back-cover`) |
 | [The frame](frame.md) | The Main Plate between b1 and the back gearing, b1's brackets and spacers, d2's spacer, the arbors' bearings in the plates (`--plates … main`) |
 | [The back dials in 3D](back-dials-3d.md) | The back plate with the spirals' slot, the engraved scales and small dials, the eclipse glyphs in Greek letters, the five pointers and the spiral pointers' followers; the back plate shown by default |

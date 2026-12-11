@@ -74,7 +74,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     180 × 330 mm [IAM2016 §1.1], 184 mm wide [FJ2012 §2.3.1], 315 × 190 × 100 mm, "uncertain"
     [F2006].
   - **Depth:** front to back the walls run from the Back Cover's back face to the front plates'
-    front face, 68.7 mm: 7.4 mm behind the back plate, for the Back Cover (step 23b). The Front
+    front face, 62.65 mm: 7.4 mm behind the back plate, for the Back Cover (step 23b). The Front
     Cover stands beyond the front.
   - **Construction:** the top and bottom walls run the whole width, with the side walls between
     them.
@@ -212,7 +212,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   with `case`, and with `back-cover` (the Back Cover changes the back's picture); `LaunchOptionsTests`
   parses both covers.
 - `ReferenceImageTests`' back picture re-approved with the walls standing 7.4 mm behind the back
-  plate (owner, 2026-12-08).
+  plate (owner, 2026-12-08), and with the case 6.05 mm shallower, the back plate nearer (owner,
+  2026-12-11, step 33).
 - `ReferenceImageTests`' four pictures re-approved with the case's border and the catches'
   buttons (owner, 2026-12-08).
 - Looked at and used in the window by hand: looks good, feels fine (owner, 2026-12-08).
@@ -265,7 +266,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 - The case (`Case`) holds every plate and the crank's axle; it is the one part with no holder
   and no gap, and every chain of holders ends at it
   (`ConnectionAuditTests/everyChainOfHoldersEndsAtTheCase`). A change to a plate's size, a back
-  gear's place or the back layers' depths must keep `CaseTests` passing (each plate held, nothing
+  gear's place or depth must keep `CaseTests` passing (each plate held, nothing
   turning within 0.3 mm of the wood). The plates aren't centered top to bottom (150 mm above b1's
   center, 164.5 below): a case part at the bottom is placed from the bottom edge, never mirrored
   from the top (`CaseShapeTests` checks the drawn meshes). The case and its fixings move in the

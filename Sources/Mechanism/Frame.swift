@@ -1,7 +1,7 @@
 import Foundation
 
 /// The frame the gearing is planted on (step 22): the Main Plate between b1 and the back gearing,
-/// what holds b1 against it, and the spacer under d2. Its depth among the back layers is
+/// what holds b1 against it, and the spacer under d2. Its depth among the back gears is
 /// `BackLayout`'s (`mainPlateMiddle`); the arbors' bearings in it are `BackLayout.shaft`'s.
 ///
 /// What survives [F2021-SI §5.5.2, Fig. S16a–c; FJ2012 §2.4.1]: four brackets riveted to the Main

@@ -8,7 +8,7 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
   - **bronze**: it survives, at least in part, in the fragments (the 30 surviving gears, the back
     plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts, Spoke D's block,
     b1's central disk and spoke rivets and Spoke C's raised flat, the Main Plate with b1's brackets
-    and spacers and d2's spacer, the crank's axle, the wooden case and the Main Plate's battens,
+    and spacers and d2's spacer, k2's bridge and its lug, the crank's axle, the wooden case and the Main Plate's battens,
     the Parapegma Plates and their rivets, the Dial Plate's lower left catch and the upper right
     bearing, the Front Cover's plate, the Back Cover and its bottom right catch, the Metonic pointer, and the Exeligmos pointer,
     whose hub survives);
@@ -19,7 +19,7 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
     restored letters, the dials' lost markings and the sink's floor round the lost holes);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's
     gearing and rings with their arbors and tubes, the Dragon Hand, the Callippic gearing, the
-    lunar-day pointer, the crank's knob, the fixings added in step 8e, the rings' markings, and
+    lunar-day pointer, the crank's knob, the front's fixings added in step 8e, the rings' markings, and
     the Earth's dome and the Moon's disc under it).
 
   The engraving takes its part's class too: surviving markings keep their dark engraving color,
@@ -204,7 +204,7 @@ the same material, so the plain look is exactly as before.
 - The Callippic Scale is hidden with the hypothetical parts.
 - In the plain look, m3, n1, n3, the Strap, the Circular Plate and the Date tube are pale, though
   they are reconstructed, not hypothetical. The plain legend says "hypothetical or inferred".
-- With hypothetical parts hidden, k2 and e4 lose the fixings that hold them (step 8e's), and the
+- With hypothetical parts hidden, b1 and b2 lose the fixed tube they turn on, and the
   Date ring's tube stands alone on the Circular Plate.
 - Fragment C holds q1 and remains of the Moon's phase device [W2006 pp.326–327], and of the Moon Casing [IAM2016 §3.2, p.74], but the Moon pointer and
   phase sphere are classed reconstructed: no source here confirms which pieces survive.

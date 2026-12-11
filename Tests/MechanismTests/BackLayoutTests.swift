@@ -1,8 +1,8 @@
 import Testing
 @testable import Mechanism
 
-/// The back layout fits together: meshing gears stand their teeth apart, gears in one layer
-/// don't collide, pointers reach the plate clear of other gears, and everything sits on the plate.
+/// The back layout fits together: meshing gears stand their teeth apart, gears that share
+/// depth don't collide, pointers reach the plate clear of other gears, and everything sits on the plate.
 @Suite struct BackLayoutTests {
     /// Every gear placed in the layout, with its spec.
     let placed: [GearSpec] = BackLayout.layers.keys.sorted().compactMap { GearSpec.back($0) }
@@ -125,8 +125,8 @@ import Testing
     /// stand deeper than that, never shallower, because the published thicknesses [F2021-SI Table
     /// S8] don't fit in the CT's depth: c2 must stand behind b2, which it overlaps in plan, though
     /// the CT reads them at one depth; m2 starts at the Main Plate's back face, 1.8 mm thick; and
-    /// g2, h1, h2 and i1 end a chain (e1, d2, e3, e4 and f1, g1, h1, h2) in which each gear
-    /// overlaps the one before in plan, with no slack left to take up.
+    /// g2, h1, h2 and i1 end a chain (e1, d2, e3, f1, g1, h1, h2) in which each gear
+    /// overlaps the one before in plan, with about 0.1 mm of slack.
     @Test func gearsStandAtTheirDepthsOnTheCT() {
         let onTheCT: [(gear: String, middle: Double)] = [
             ("l1", 2.4), ("c1", 2.6), ("b2", 3.1), ("c2", 3.2), ("m1", 3.4), ("l2", 4.1),

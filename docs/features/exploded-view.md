@@ -2,8 +2,8 @@
 
 ## What it does
 
-Pulls the mechanism's layers apart along b1's axis, so each gear, plate and pointer stands at its
-own depth with clear space in front and behind. Shafts, tubes and pillars stretch so they still
+Pulls the mechanism's layers apart along b1's axis, so each plate, each pointer and each group of
+gears that share depth stands at its own depth with clear space in front and behind. Shafts, tubes and pillars stretch so they still
 join the layers they join assembled, and the gears stay on them. An amount from 0 (assembled) to
 1 (fully apart) says how far, so the parts can be seen coming apart.
 
@@ -45,8 +45,9 @@ back's depths, needed only the spacers added to the joining kinds.
   renderer keeps for every mesh it uploads):
   - **Joining parts** run between layers: anything longer along b1's axis than it is wide, as
     drawn, or named as a shaft, arbor, tube, pillar, post, pin, stud, pipe, axle, peg, hub,
-    bracket, rivet or spacer (some are no longer than they are wide, such as a pillar's tenon; a
-    spacer reaches past the gears between the Main Plate and b1, and as a layer would merge them).
+    bracket, rivet, spacer, bridge or lug (some are no longer than they are wide, such as a
+    pillar's tenon; a spacer reaches past the gears between the Main Plate and b1, and as a layer
+    would merge them, as k2's bridge and lug would k2 and e4).
   - **Crosswise parts** turn about an axis across b1's: the crank (a1, its axle and knob) and the
     phase device (q1, its axle and the phase sphere; the Moon's disc rides with the Moon pointer too).
     They are named, with what they sit on, in
@@ -142,6 +143,10 @@ One-off checks:
 - Every layer gets the same gap, however thin, so the whole machine fully apart is nearly three
   times as deep as assembled (measured before the frame and case: 77 mm to about 217 mm); one train
   is the main use.
+- Gears that share depth stay together. Since step 33 the back gears stand packed as in
+  Fragment A, each sharing depth with gears beside it
+  ([back-gearing-3d.md](back-gearing-3d.md), "Depth"), so the back gearing comes apart in
+  fewer groups than the 2008 diagram has rows (planned for step 43).
 - Only parts on axes along b1's are pulled apart; the crank and the phase device move with b1 and
   the Moon pointer, not along their own axes, and the case with its battens and rails stays with b1.
 - A stretched part with sloping faces (a rounded rivet head) is lit as if its faces sloped less.

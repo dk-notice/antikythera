@@ -27,9 +27,12 @@ bugs: they are under "Known limits" on the feature's page in
 - **In the exploded view the Main Plate passes through its battens, and the Back Cover's bolts
   through the walls** (**Planned: step 43**; 2026-12-09, step 24's fresh-eyes review; measured): the case, its battens
   and rails stay with b1 (`ExplodedView.anchors`) while the Main Plate, a layer behind b1, moves
-  back: from −9.25…−7.25 mm assembled to −21.25…−19.25 fully apart, through the battens behind it
-  (−13.25…−9.25, x 74 to 85.5 against the plate's edge at 79) and, at the end, 1.3 mm into the
-  back plate's ledge (−22.95…−19.95), which its top and bottom edges overlap. Moving the battens
+  back, through the battens behind it (x 74 to 85.5 against the plate's edge at 79) and, at the
+  end, into the back plate's ledge, which its top and bottom edges overlap. As measured before
+  step 33 moved these depths: the plate from −9.25…−7.25 mm assembled to −21.25…−19.25 fully
+  apart, the battens at −13.25…−9.25, 1.3 mm into the ledge at −22.95…−19.95; since step 33 the
+  plate is at −7.4…−5.4, the battens at −11.4…−7.4 and the ledge at −16.9…−13.9, the
+  fully-apart figures not measured again. Moving the battens
   with the plate only takes them into the ledge sooner. The Back Cover's engaged bolts likewise
   go back with the cover through the wood behind their slots, which stay. The test that no part
   passes another skips every part in `anchors`, so none of this fails. To decide: how the case

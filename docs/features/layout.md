@@ -3,7 +3,7 @@
 ## What it does
 
 Places everything on both faces of the mechanism before any of it is drawn in 3D. On the back:
-where each arbor behind b1 stands, which layer each gear turns in, the back plate's outline, the
+where each arbor behind b1 stands, each gear's row front to back, the back plate's outline, the
 two spirals and the three small dials, and which way each pointer stands for a date. On the
 front: the radius of every ring of the dial, where the zodiac's 0° stands, b1's angle against it,
 the pillars on b1, the Strap and the Circular Plate they carry, the gears on b1 and the Circular
@@ -113,9 +113,10 @@ k1 and k2 ride on the e3/e4 table and move with it, so they have no fixed place:
 Their teeth reach one module either side of the pitch circle (n1's tips less), and they are 1.3 mm thick, the
 surviving gears' average [FJ2012].
 
-**Layers.** Each gear's layer, from b1 (0) to the back plate (10), is its row in the 2008 gearing
-diagram [F2008-SI Fig. 14]. Gears in one layer turn in one plane, so they must not overlap unless
-they mesh. How deep each layer is in millimeters: [back-gearing-3d.md](back-gearing-3d.md).
+**Layers.** Each gear's layer, from b1 (0) to the last gears before the back plate (9), is its
+row in the 2008 gearing diagram [F2008-SI Fig. 14]: the gears' order front to back. Each gear has
+its own depth, from Fragment A's CT; two gears whose depths overlap must not overlap in plan
+unless they mesh: [back-gearing-3d.md](back-gearing-3d.md), "Depth".
 
 **The spirals.** Both are made of half circles [ASCE2014; IAM2016 §1.5]. The half circles of the
 half the spiral starts in are centered half a pitch from the pointer's axis, away from the start;
@@ -244,7 +245,8 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   distances (b–n 65, b–g 79.5, n–o 24.4) hold; each of the nine axes found on Fragment A's CT (m,
   g, i, l, h, e, c, d, f) stands within 3.5 mm of its place there
   (`axesStandWhereFragmentAsCTHasThem`; the furthest is d, 2.9 mm); each layout mesh turns its arbor at the rate
-  `BackGearing` gives, from the gear specs' teeth; no two gears in one layer overlap; every shaft
+  `BackGearing` gives, from the gear specs' teeth; no two gears that share depth overlap in plan
+  unless they mesh (`gearsThatShareDepthAreApartUnlessTheyMesh`); every shaft
   (to the plate for a dial) passes clear of other gears; every gear, both slots and the small dials
   lie on the plate; the small dials sit inside their spiral's innermost turn; the slots run on
   without a step and their turns are a pitch apart; the two spirals end at one point; each dial
@@ -308,7 +310,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   step 31).
 - `ReferenceImageTests` back-quarter-year re-approved: the gears seen through the spiral slots
   have moved (owner, 2026-12-11, step 31).
-- Planted faults: c at 100° instead of 150° failed `noTwoGearsInOneLayerOverlap`; the Games tilt
+- Planted faults: c at 100° instead of 150° failed the test that kept one layer's gears apart; the Games tilt
   set to 0 failed `gamesYearChangesAtTheTiltedDividers`; the Saros start at 90° failed the
   Metonic-year-1 pointer test and `theTwoSpiralsEndAtOnePoint` (one-off, step 3a).
 

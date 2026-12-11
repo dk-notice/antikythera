@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (two research passes done and merged; the owner agreed their findings as steps 33 and 38 and items in later steps; next is step 33)
+Updated: 2026-12-11 (step 33 done: the back layers at the fragment's depths; next is step 34)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -48,12 +48,16 @@ Keeping it short without losing anything:
   "Depths and places on the CT", "Mercury's and Venus's gears in the 2021 figures", "The 2021
   text read line by line against the model"). The axes, the layers' order, the Main Plate and
   every count, train and published size hold. What differs the owner agreed on 2026-12-11, and
-  it is now in `docs/plan.md`: step 33 (the back layers at the fragment's depths, 6.7 mm
-  shallower, with e3 and e4 one piece and b1's spacers and brackets as measured), step 38 (the
-  gearing between b1 and the Strap: both pin gears over their spokes, Mercury at module 0.51,
-  even tubes with 0.5 mm walls, the disk on r1 and the D-plate on the Strap), and items in
-  steps 34 (f1 at Table S8's size), 36, 39, 40 and 41. Every later step moved up one or two
-  numbers. Next: step 33. Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
+  it is in `docs/plan.md`: steps 33 and 38, and items in steps 34 (f1 at Table S8's size),
+  36, 39, 40 and 41. Step 33 done: each back gear at its own depth from the CT, fitted to the
+  published thicknesses, faces 0.02 mm apart; the back plate 16.9 mm behind b1's middle
+  (22.95 before; 16.2 ± 0.4 on the CT: the owner kept the published thicknesses over
+  thinning gears to reach it, 2026-12-11); e3 and e4 one piece with k2's bridge on a lug;
+  b1's spacers and brackets where the CT has them
+  ([back-gearing-3d.md](docs/features/back-gearing-3d.md), [frame.md](docs/features/frame.md)).
+  It left the exploded view separating the packed back gears in a few groups, which step 43
+  takes (owner, 2026-12-11), and a hint for step 38 (the hair between faces). Next: step 34
+  (the back gears as found). Then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has sixteen steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
