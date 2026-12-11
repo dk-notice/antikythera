@@ -166,7 +166,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, re-approved with the
   Moon's uneven train, again in step 5b with the back plate shown, and in step 6b with the front
   dial (owner, 2026-12-06), and in step 22 with the back 2.4 mm further away, in step 23a with the case round the plates, and
-  the back again in step 23b with its walls 7.4 mm behind the back plate (owner, 2026-12-08), and in step 33 with the back plate 6 mm nearer (owner, 2026-12-11).
+  the back again in step 23b with its walls 7.4 mm behind the back plate (owner, 2026-12-08), and in step 33 with the back plate 6 mm nearer, and the back in step 34 with solid gears behind the spiral slots (owner, 2026-12-11).
 - e3 and e4 looked at on Fragment A's CT in slabs leveled to their own depths: e3 a whole disc
   with no openings; e4 a ring, its inner edge 396 to 399 pixels (0.1011 mm each) from e over
   115° at its middle depth and in front of it, and its teeth's half-height 480 pixels out
