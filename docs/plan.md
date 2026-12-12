@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 46 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 47 (the surviving fittings the model lacks); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 46 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is a light session for a count of chosen numbers, then step 47 (the surviving fittings the model lacks); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -22,14 +22,16 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
   the batches likewise (owner, 2026-12-10). Letters (`27k`) belong to steps already built.
 - **Tweaks and bugs:** one that belongs to a planned step is marked "Planned: step N" in
   `docs/tweaks.md` or `docs/bugs.md` and named in the step; the rest are done in light sessions
-  (`/light-step`): two are planned before v0.6's checks (step 49) and one before v1.0's (step
+  (`/light-step`): three are planned before v0.6's checks (step 49: a count of chosen numbers
+  before step 47, then code and pictures) and one before v1.0's (step
   53); a batch's proposal can add one before its own.
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
   release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
   public release: the whole machine, frame, case and inscriptions included (owner, 2026-12-08).
   Part 1 was first tagged `v1.0`, then renamed `v0.1`.
 - **Order** (owner, 2026-12-08, revised 2026-12-10): ship early; show how the parts work together;
-  finish the machine; then the web version, Explained, Real light, Film and the real sky. Why: the
+  finish the machine; then the web version, Explained, a second fidelity batch, Real light, Film
+  and the real sky (the fidelity batch added: recommended, owner OK'd, 2026-12-12). Why: the
   release pipeline was the riskiest unknown and every batch ships through it; the frame moved
   every depth on the back, so what depends on where parts sit (the scans, the lighting, the
   guide's spotlights) comes after it; guide mode describes dials the inscriptions batch draws; the
@@ -61,7 +63,7 @@ line on exports (step 51) reads the evidence tags. Steps 28 to 48 before its che
 the 3–5 rule, kept together as one batch (owner, 2026-12-10), with a full `scripts/test.sh` run
 and a look at every reference picture after step 37, when the back half is done. Renumbered in
 whole numbers on 2026-12-10 (owner), and again on 2026-12-11 when the research passes added
-steps 33 and 38: that day's 33 to 36 became 34 to 37, and 37 and every later step moved up two. On 2026-12-11 again, after step 40, step 41 was added (owner) and every later step moved up one. On 2026-12-11 the fittings steps 46 and 47 were added before the audit (owner), and every later step moved up two.
+steps 33 and 38: that day's 33 to 36 became 34 to 37, and 37 and every later step moved up two. On 2026-12-11 again, after step 40, step 41 was added (owner) and every later step moved up one. On 2026-12-11 the fittings steps 46 and 47 were added before the audit (owner), and every later step moved up two. On 2026-12-12 batch 10, Fidelity II (steps 65–67), and steps 81 and 82 were added (recommended, owner OK'd): that day's 65 to 77 became 68 to 80, 78 became 83, and batches 10 to 12 became 11 to 13.
 
 - **30 — The open numbers settled:** done (table below). What it found is in
   [research.md](research.md#dimensions-and-rendering-references) and in the steps that use it:
@@ -182,6 +184,13 @@ The whole machine:
   the lug's place, a1's place). The docs pictures that show the crank, the hub or the back
   gearing were not re-made (`docs/tweaks.md`, the second light session before step 49). The
   knob's design is to be looked at again (owner, 2026-12-12: `docs/ideas.md`).
+- **A light session before step 47** (recommended, owner OK'd, 2026-12-12), `/light-step`, not
+  a numbered step: a script that counts the numbers tagged `chosen` in `Sources/`, by module
+  and by the evidence class of the part each belongs to where it can tell, its count before
+  and after given in every step's report and merge message, as "Test cost" is. `land.py` is
+  shared with the template, so printing it there is a change proposed upstream, not made here.
+  So step 47's effect, and every later step's, shows in numbers. Sorting free picks from bounded ones stays
+  step 48's, by reading.
 - **47 — The surviving fittings the model lacks** (owner, 2026-12-11; to be proposed): the
   spacer under e3, the blocks under f, g and h, the bridge over d1, wedge-and-pin fixings, the
   bridges under the back spirals, washers at the bearings, b1's clips' shape; the owner picks
@@ -215,6 +224,19 @@ The whole machine:
     `docs/ideas.md`).
   - It rescores [accuracy.md](accuracy.md) from what it found, measures 2 and 3 above all
     (owner, 2026-12-12).
+  - What it measures stays measured (recommended, owner OK'd, 2026-12-12): each place or size it
+    checks against the CT or a paper is committed as data with a test comparing the drawn part
+    with it, as step 31 did for the back axes ("within 3 mm"). Each measurement says who took
+    it and how, with a tolerance as wide as the reading is uncertain; where a paper gives the
+    number, the paper's is used, since this project's own CT reading ranks below it
+    ([research.md](research.md#the-reference-set-which-source-settles-a-part)).
+  - It looks for untagged guesses too (recommended, owner OK'd, 2026-12-12): numbers in the
+    code with no source tag and no `chosen` mark, and the doc-comment mentions the count of
+    2026-12-11 left unsorted, so the counter's total can't fall just because it can't see them.
+  - It compares the dials' readings with any dates whose readings the 2021 papers show, a check
+    for measure 1 rather than a step of its own (recommended, owner OK'd, 2026-12-12).
+  - Its proposal decides whether it splits in two (the audit, then the data and tests); split,
+    the later steps are renumbered then.
   - Redrawing the fittings from Price 1974 and Wright 2005 was agreed (owner, 2026-12-11) and
     became steps 46 and 47, before this audit.
 - **Two light sessions before step 49** (recommended, owner OK'd, 2026-12-11; split in two,
@@ -393,51 +415,68 @@ ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
   see-through amount. On both versions.
 - **64 — Batch-end checks and v1.2.**
 
-### Batch 10 (v1.3) — Real light
+### Batch 10 (v1.3) — Fidelity II
+
+The guesses left after step 48, worked down by value (recommended, owner OK'd, 2026-12-12).
+Before Real light because step 72 fits the fragments' scans to the final parts; after Explained
+so v1.0 and the web version are not held up. Ends at the stopping rule in
+[accuracy.md](accuracy.md): when the next item would take a session for less than a point, or
+what is left has no evidence. Outlines; the batch's proposal settles the details.
+
+- **65 — The free picks ranked:** no code. Every chosen number on a surviving or reconstructed
+  part that step 48's count lists, ranked by how much it shows (a part seen from the front over
+  one hidden behind a plate) and by whether any evidence exists for it (the CT, a paper not yet
+  read, a scaled figure); the owner picks where the list is cut.
+- **66 — The top of the list measured and drawn:** each pick above the cut measured on Fragment
+  A's CT or found in a source, drawn, and its measurement committed as data with a test, as
+  step 48 does. Probably several steps; split when proposed, the later steps renumbered then.
+- **67 — Batch-end checks and v1.3.**
+
+### Batch 11 (v1.4) — Real light
 
 Without ray tracing, so the Mac and web versions light the same (owner, 2026-12-10): WebGPU has
 no hardware ray tracing, and Lepine's ray tracer moved to "Not scheduled" as a possible Mac-only
 extra. Materials stay the renderer's color, metallic and roughness values, which both renderers
 share. Each step built on both versions. Five steps before its checks (six until b1's finer details moved to batch 6, now step 36).
 
-- **65 — Materials research:** what the parts were made of and how, added to
+- **68 — Materials research:** what the parts were made of and how, added to
   `docs/research.md` with source tags: the alloy (to check: Price 1974, a simple tin bronze,
   cold-worked; Voulgaris et al. 2018, three alloys of copper, tin and lead, and which parts of
   Fragment A differ), how plates and teeth were worked, the case's wood. The papers named here
   come from a planning chat and are checked before anything relies on them.
-- **66 — Lighting:** ambient occlusion with specular occlusion; a key light found from the
+- **69 — Lighting:** ambient occlusion with specular occlusion; a key light found from the
   studio image, with a soft shadow map (then `darkBronze`, which exists only because nothing
   casts shadows, reconsidered); a reflection capture from the mechanism's center, so bronze
   reflects bronze; many shifted frames combined for `--render` and video. Checked with it: gears
   lying face to face told apart by their edges (recommended, owner OK'd, 2026-12-12:
   `docs/ideas.md`).
-- **67 — Materials:** the bronze's color from published optical constants for step 65's alloy, not
+- **70 — Materials:** the bronze's color from published optical constants for step 68's alloy, not
   chosen by eye; finishes drawn by the shaders from how each part was made (plates hammered then
   scraped, teeth filed, oiled wood grain, lapis's gold veins, turquoise's matrix), in coordinates
   that turn with the part; no lathe marks, as the evidence is cold-worked sheet and hand-cut
   teeth; small per-part variation seeded from the part's name, stable for tests. No image files.
-- **68 — Age as a setting:** new (the default) and used: slight darkening in recesses and wear on
+- **71 — Age as a setting:** new (the default) and used: slight darkening in recesses and wear on
   edges, as a working instrument would have. Not "as found" (owner, 2026-12-06, confirmed
   2026-12-10: `docs/ideas.md`, "Not wanted").
-- **69 — The fragments' scans in place,** last so they are fitted to the final model and lit as
+- **72 — The fragments' scans in place,** last so they are fitted to the final model and lit as
   it is.
-- **70 — Batch-end checks and v1.3.**
+- **73 — Batch-end checks and v1.4.**
 
-### Batch 11 (v1.4) — Film
+### Batch 12 (v1.5) — Film
 
 Video files are Mac only: the web version gets none unless asked (owner, 2026-12-10;
 `docs/ideas.md`). The timeline and the guided tour run in both versions; the tour is here, not
-in Explained, as it is built on step 71 (owner, 2026-12-10).
+in Explained, as it is built on step 74 (owner, 2026-12-10).
 
-- **71 — A keyframed camera and date timeline** for videos.
-- **72 — The guided tour:** on step 71's timeline, the camera moving to each of step 61's
+- **74 — A keyframed camera and date timeline** for videos.
+- **75 — The guided tour:** on step 74's timeline, the camera moving to each of step 61's
   spotlit dials and the date run to show it working, also written as a movie (owner,
   2026-12-08).
-- **73 — Batch-end checks and v1.4.**
+- **76 — Batch-end checks and v1.5.**
 
-### Batch 12 (v1.5) — The real sky
+### Batch 13 (v1.6) — The real sky
 
-- **74 — True-sky overlay** (owner, 2026-12-10: wanted): ghost markers for where the Sun, Moon and
+- **77 — True-sky overlay** (owner, 2026-12-10: wanted): ghost markers for where the Sun, Moon and
   planets really were, beside the machine's pointers, labelled modern. From `ModernSky`'s formulas
   (Standish's planets, good to under 0.3° over 3000 BC to AD 3000 [S1992]) plus the Sun's and
   Moon's main periodic terms [M1998 ch.25, ch.47], not VSOP87 or ELP: the machine's errors are
@@ -446,10 +485,18 @@ in Explained, as it is built on step 71 (owner, 2026-12-10).
   machine minus sky, in degrees ("Sun +0.6°, Moon −1.9°"), labeled modern, beside the markers
   and on the command line (`--readout` with the overlay's option); none outside 3000 BC–AD 3000,
   as with Re-anchor (`Anchoring`). Tested within the error bands the sky tests already use.
-- **75 — Eclipse glyph times by the ZigZag Model.**
-- **76 — Modern aids for the viewer's location;** needs 74 (visibility) and 75 (glyph hours).
-- **77 — The uneven zodiac as a setting.**
-- **78 — Batch-end checks and v1.5.**
+- **78 — Eclipse glyph times by the ZigZag Model.**
+- **79 — Modern aids for the viewer's location;** needs 77 (visibility) and 78 (glyph hours).
+- **80 — The uneven zodiac as a setting.**
+- **81 — Which other reconstructions can be built** (recommended, owner OK'd, 2026-12-12): no
+  code. For each published reconstruction the app lacks, whether its sources give enough to
+  build it: the Freeth & Jones 2012 front [FJ2012], Voulgaris et al.'s 178 BC epoch and their
+  draconic gearing, IJ2019's revised glyph scheme (`docs/ideas.md`), Wright's front. The owner
+  picks which are built.
+- **82 — The buildable ones as alternatives:** each under "Alternative reconstructions" with its
+  source, as the others are; split when proposed if more than one is picked.
+- **83 — Batch-end checks and v1.6.** Six steps before its checks, past the 3–5 rule: when the
+  batch is written out it splits in two.
 
 ### Not scheduled
 

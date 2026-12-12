@@ -83,7 +83,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   collect the designs and their sources. With it: the knob's size, 18 mm across on an axle now
   10.8 mm across (step 46).
 - **A count of the free "chosen" numbers** (owner, 2026-12-11: the chosen numbers as few as
-  possible; **Planned: step 48**, reported by the audit, recommended, owner OK'd, 2026-12-12): a script that reports how many numbers marked chosen are free
+  possible; **Planned: the light session before step 47**, a script counting the tags, and
+  **step 48**, sorting them by reading; recommended, owner OK'd, 2026-12-12): a script that reports how many numbers marked chosen are free
   picks on surviving or reconstructed parts. A sort by reading (one pass, not reviewed, on
   the code as step 46 began, commit `7e37bdb`, 2026-12-11): 305 chosen numbers, of which 117
   free picks on real parts, 46 bounded by a source or a fit, 102 on hypothetical parts and 40
@@ -96,34 +97,35 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   the published radii hold. e4's inner edge is still drawn 0.3 mm wide of its measure to
   clear k2; with the block seen inside the ring (step 47's list) it could be looked at again.
 - **Gears lying face to face are hard to tell apart** (step 34, 2026-12-11; **Planned: step
-  66**, checked with its lighting, recommended, owner OK'd, 2026-12-12): with every gear
+  69**, checked with its lighting, recommended, owner OK'd, 2026-12-12): with every gear
   but b1 solid and the same bronze, a gear on top of a larger one shows only by its edge from
   straight behind. Possible: a darker line or soft shadow at a part's edge (contact shadows,
-  ambient occlusion), which batch 10, "Real light", may bring anyway.
+  ambient occlusion), which batch 11, "Real light", may bring anyway.
 - **Restored index letters on the zodiac** (owner, 2026-12-10: parked, probably not wanted; from
   a review of the markings): only the 13 letters surviving on Fragment C are drawn. IAM2016 (§3,
   on the dates of the star events) says the Parapegma keeps complete degree numbers for five
   events in Aries, Taurus and Gemini (PP1 col. ii); a letter stands at its degree, so those
   could be drawn on the zodiac as restored. Not checked: whether each of those lines also keeps
   its index letter.
-- **Switchable reconstructions:** shared back gearing, different front modules (Freeth & Jones
+- **Switchable reconstructions** (**Planned: step 81** looks at which can be built,
+  recommended, owner OK'd, 2026-12-12)**:** shared back gearing, different front modules (Freeth & Jones
   2012, Wright, Voulgaris et al.'s draconic gearing). Blocked by data: only the 2021 front has an
   open gear table ([research.md](research.md#disputes-and-alternative-reconstructions)). Kept
   parked, in case a full table is published (owner, 2026-12-10).
-- **Uneven zodiac** as a setting (**Planned: step 77**; Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
+- **Uneven zodiac** as a setting (**Planned: step 80**; Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
   2021's even scale. ECT2010 (in hand) gives the measured zodiac marks against the calendar's
   days (its Table 1) and a fit to Hipparchus's solar theory.
-- **Eclipse glyph times** (**Planned: step 75**) by the ZigZag Model [F2014; F2014-SI, in hand], tested to about
+- **Eclipse glyph times** (**Planned: step 78**) by the ZigZag Model [F2014; F2014-SI, in hand], tested to about
   2.5 h rms.
 
-- **True-sky overlay** (**Planned: step 74**)**:** ghost markers on the front rings showing where the Sun, Moon and planets
+- **True-sky overlay** (**Planned: step 77**)**:** ghost markers on the front rings showing where the Sun, Moon and planets
   really were on the chosen date, and optionally the real eclipses beside the Saros glyphs, so the
   machine's errors are visible as it runs. Positions from `ModernSky` (step 8d), which the
   architecture test forbids Mechanism to import: its Keplerian planets plus the Sun's and Moon's
   main periodic terms, not VSOP87 or ELP (owner, 2026-12-10: the machine's errors are degrees). Before about 500 BC
   the uncertainty in Earth's rotation (ΔT) blurs the Moon by a fraction of a degree (owner's
   request, 2026-12-06).
-- **Modern aids for the viewer's location** (**Planned: step 76**; owner, 2026-12-07): a city-level location, typed in
+- **Modern aids for the viewer's location** (**Planned: step 79**; owner, 2026-12-07): a city-level location, typed in
   or from macOS Location Services, never stored in the repository (it is public). It drives
   clearly labelled modern aids, not the machine: the gearing computes geocentric directions, so
   no dial or pointer changes with place. Dates and times in the local time zone (cheap); the
@@ -166,10 +168,11 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Fragments in place:** the real fragments' scans (A, B, C, G-1, CC BY 4.0 [NYU-FRAG])
   superimposed on the model where they belong, semi-transparent, aligned to their gears. Needs
   each scan fitted into place; only those four fragments are scanned openly (owner's idea,
-  2026-12-06; **Planned: step 69**).
-- **Used patina** (**Planned: step 68**, the age setting's "used")**:** slight darkening in recesses and wear on edges, as a working instrument would
+  2026-12-06; **Planned: step 72**).
+- **Used patina** (**Planned: step 71**, the age setting's "used")**:** slight darkening in recesses and wear on edges, as a working instrument would
   have; a material setting on the plain bronze.
-- **IJ2019's reading of the Back Plate Inscription** (owner, 2026-12-09: IAM2016's index rows and glyph scheme kept): Iversen
+- **IJ2019's reading of the Back Plate Inscription** (owner, 2026-12-09: IAM2016's index rows and glyph scheme kept;
+  **Planned: step 81** weighs it as an alternative, recommended, owner OK'd, 2026-12-12): Iversen
   & Jones's newer edition [IJ2019] adds a line (its 20, a barred Δ) and reads a barred Ω before
   the symbol in its line 31, and no Ψ in its line 38. The barred Ω is a glyph with only a lunar
   prediction in F2014's Eclipse Year Model, which the dial draws; IJ2019 revises the glyph scheme
@@ -209,7 +212,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## Video
 
-- **A keyframed camera and date timeline** (**Planned: step 71**) for videos, like Foldscape's
+- **A keyframed camera and date timeline** (**Planned: step 74**) for videos, like Foldscape's
   timeline (Part 1 has a fixed or orbiting camera).
 - **Video export in the web version** (owner, 2026-12-10: not now): movies made in the browser,
   with its own video encoder (WebCodecs); the Film batch stays Mac-only until asked.
