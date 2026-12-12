@@ -148,6 +148,22 @@ public enum Crank {
         let across = knobNeckRadius / knobRadius
         return knobBulbFromFace - knobBulbInner * (1 - across * across).squareRoot()
     }
+    /// The bulb is fluted (owner, 2026-12-12, step 48): grooves carved down it after turning, as
+    /// Hellenistic bronze lampstands' shafts and columns were fluted, which give the fingers
+    /// purchase and, radiating on its end, show the knob's turn from every side. They fade in from
+    /// the neck to the widest point and out towards the end, leaving its middle smooth.
+    public static let knobFlutes = 14, knobFluteDepth = 1.2  // chosen (step 48)
+    /// How deep the flutes are cut at each point of `knobProfile`, 0 to 1: none on the neck,
+    /// growing to full at the widest point, full for 4 mm beyond it, then gone 2 mm before the end.
+    public static var knobFluteWeights: [Double] {
+        let start = knobNeckLength + 1.0, full = (knobBulbFromFace, knobBulbFromFace + 4.0), end = knobLength - 2.0  // chosen (step 48)
+        return knobProfile.map { p in
+            guard p.radius > 0 else { return 0 }
+            let w = p.out < full.0 ? (p.out - start) / (full.0 - start) : p.out <= full.1 ? 1 : (end - p.out) / (end - full.1)
+            let t = min(1, max(0, w))
+            return t * t * (3 - 2 * t)  // eased, so a groove starts and ends smoothly
+        }
+    }
     /// The pin through the neck and the axle, which fixes the knob on (the mechanism's parts are
     /// pinned throughout: `FragmentD.pinDiameter`, the pillars' pins).
     public static let knobPinFromFace = 3.5, knobPinRadius = 0.8, knobPinProud = 0.6  // chosen (step 48)

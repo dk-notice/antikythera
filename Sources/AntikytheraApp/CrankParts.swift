@@ -21,10 +21,11 @@ struct CrankParts {
         CrownGearShape.mesh(for: Crank.a1, faceWidth: Crank.faceWidth, bandHeight: Crank.bandHeight, socket: Crank.socket)
     }
 
-    /// The knob as turned (`Crank.knobProfile`), in its own frame: its inner face at z = 0 and
+    /// The knob as turned and fluted (`Crank.knobProfile`, `Crank.knobFlutes`), in its own frame: its inner face at z = 0 and
     /// the rest towards −z, outwards, since +z points at b1.
     nonisolated static var knobMesh: Mesh {
-        TurnedShape.mesh(profile: Crank.knobProfile.map { (radius: $0.radius, z: -$0.out) })
+        TurnedShape.mesh(profile: Crank.knobProfile.map { (radius: $0.radius, z: -$0.out) },
+                         flutes: (Crank.knobFlutes, Crank.knobFluteDepth, Crank.knobFluteWeights))
     }
 
     /// a1's flat back face, away from b1, for its label (step 20b): its teeth stand on its front.
