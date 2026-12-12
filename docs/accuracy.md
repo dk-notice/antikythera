@@ -17,7 +17,7 @@ on.
 |---|---|---|---|
 | 1. Motion | 95 | Little left: about one session | About 97 |
 | 2. Parts | 70 | Steps 47 and 48, then batch 10 (Fidelity II) | About 85–90 |
-| 3. Guesses | 45 | A counter before step 47, step 48, then batch 10 | About 70–75 |
+| 3. Guesses | 45 | Step 48, then batch 10 | About 70–75 |
 | 4. Coverage | 50 | Steps 78 and 80, then steps 81 and 82 | About 75 |
 
 ### 1. Motion: what the dials read
@@ -75,8 +75,8 @@ with CT measurements after that count.
 **Short of 100:** the 117 free picks. A guess: about half of them are on parts so damaged or lost
 that no source will ever give the number.
 
-**To raise it:** a script counting the tags (the light session before step 47) makes the count
-a measurement at every merge; step 48 sorts each against the reference set and looks for
+**To raise it:** `scripts/count-chosen.py` counts the tags at every merge (since
+2026-12-12), so each step's effect on them shows; step 48 sorts each against the reference set and looks for
 untagged guesses; then batch 10 works the ranked list, to about 65. **Stop at about 70–75:** what is left then is
 picks where no evidence exists, and "chosen" is the honest answer for those.
 

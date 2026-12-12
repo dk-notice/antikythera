@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-12 (step 46 done; the plan reviewed against the lists; next is step 47)
+Updated: 2026-12-12 (step 46 done; the count of chosen tags scripted; next is step 47)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -81,7 +81,9 @@ Keeping it short without losing anything:
   [research.md](docs/research.md#dimensions-and-rendering-references), "The fittings on the
   CT"). It left pictures for the second light session before step 49 (`docs/tweaks.md`), and
   the knob's design to be looked at again (owner, 2026-12-12: `docs/ideas.md`).
-  Next: a light session counting the `chosen` tags with a script, then step 47 (the surviving
+  The count of `chosen` tags is a script now, `scripts/count-chosen.py`, its line in every
+  report (light session, 2026-12-12; `docs/howto.md`, "Project additions").
+  Next: step 47 (the surviving
   fittings the model lacks: the owner picks which are drawn, with the crank's handle an open
   question), then the parts audit (step 48), last so that it
   confirms everything is where it should be (owner, 2026-12-11); then two light sessions
@@ -318,8 +320,7 @@ Changes to how we work that aren't specific to this project, to copy back into
   also accepts the records of the worktree that has the branch, or the skill says to land from
   the main checkout.
 - A project's own count printed by `land.py` beside "Test cost" (recommended, owner OK'd,
-  2026-12-12: here, the count of `chosen` tags, `docs/plan.md`, the light session before
-  step 47): a hook in the shared script that runs a project script if one exists.
+  2026-12-12: here, `scripts/count-chosen.py`'s line): a hook in the shared script that runs a project script if one exists.
 
 ## Where things are
 

@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 46 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is a light session for a count of chosen numbers, then step 47 (the surviving fittings the model lacks); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 46 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 47 (the surviving fittings the model lacks); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -22,8 +22,7 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
   the batches likewise (owner, 2026-12-10). Letters (`27k`) belong to steps already built.
 - **Tweaks and bugs:** one that belongs to a planned step is marked "Planned: step N" in
   `docs/tweaks.md` or `docs/bugs.md` and named in the step; the rest are done in light sessions
-  (`/light-step`): three are planned before v0.6's checks (step 49: a count of chosen numbers
-  before step 47, then code and pictures) and one before v1.0's (step
+  (`/light-step`): two are planned before v0.6's checks (step 49: code, then pictures) and one before v1.0's (step
   53); a batch's proposal can add one before its own.
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
   release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
@@ -184,13 +183,6 @@ The whole machine:
   the lug's place, a1's place). The docs pictures that show the crank, the hub or the back
   gearing were not re-made (`docs/tweaks.md`, the second light session before step 49). The
   knob's design is to be looked at again (owner, 2026-12-12: `docs/ideas.md`).
-- **A light session before step 47** (recommended, owner OK'd, 2026-12-12), `/light-step`, not
-  a numbered step: a script that counts the numbers tagged `chosen` in `Sources/`, by module
-  and by the evidence class of the part each belongs to where it can tell, its count before
-  and after given in every step's report and merge message, as "Test cost" is. `land.py` is
-  shared with the template, so printing it there is a change proposed upstream, not made here.
-  So step 47's effect, and every later step's, shows in numbers. Sorting free picks from bounded ones stays
-  step 48's, by reading.
 - **47 — The surviving fittings the model lacks** (owner, 2026-12-11; to be proposed): the
   spacer under e3, the blocks under f, g and h, the bridge over d1, wedge-and-pin fixings, the
   bridges under the back spirals, washers at the bearings, b1's clips' shape; the owner picks
