@@ -26,6 +26,7 @@ import Renderer
         .pointerReset: .pointerReset(manual: true),
         .moonPhase: .moonPhase(.carmanDiCocco(sunDistanceInMoonDistances: Fraction(19))),
         .planetCalibration: .planetCalibration(.exact),
+        .moonCylinder: .moonCylinder(.arborBehind),
         .dragonHand: .dragonHand(false),
         .time: .anchor(CalendarDate(year: 2000, month: 1, day: 1)!),
     ]
@@ -50,7 +51,7 @@ import Renderer
     /// moved off them; the 2021 model's own groups are never named there.
     @Test func alternativesAreTheNon2021Choices() throws {
         let (renderer, scene) = try SharedScene.get()
-        #expect(Set(Setting.allCases.filter(\.isAlternative)) == [.calendarRing, .moonPhase, .planetCalibration, .time])
+        #expect(Set(Setting.allCases.filter(\.isAlternative)) == [.calendarRing, .moonPhase, .moonCylinder, .planetCalibration, .time])
         // The 2021 model's groups come first in the panel.
         let order = Setting.allCases.map(\.isAlternative)
         #expect(order == order.sorted { !$0 && $1 })

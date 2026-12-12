@@ -146,25 +146,6 @@ The front half, from the back forwards:
   before step 47). For step 42: the cylinder's spacer runs 10.5 to 12.5 mm from the axis, so
   the Dragon Hand's disc should reach past that. For step 43: Carman & Di Cocco's gears go
   inside the cylinder, between its disc and its rim's edge.
-- **41 — The Moon phase cylinder's two arrangements** (owner, 2026-12-11, on seeing step 40's
-  result): step 40 built the cylinder as Wright found it in Fragment C, with the sphere in the
-  edge hole and its arbor hidden behind the disc. No other model shows it so: the 2021 pictures
-  [F2021 Figs. 6f, 7], which most models copy, lay a rod across the drum's front from the dome
-  to the sphere and set the sphere on the drum's face. So:
-  - **The default becomes the 2021 look:** the rod on the front and the sphere on the face at
-    the edge, with no hole and no cheeks, on the same 60 mm drum (owner, 2026-12-11: Fragment
-    C's size in both arrangements; Mercury's ring stays widened). The rod's and sphere's sizes
-    and places are measured on Fig. 7 before the proposal (the rod is about 3.5 mm across
-    there, the sphere about 29 mm out on a 69 mm drum, by eye).
-  - **Wright's arrangement becomes a setting** under "Alternative reconstructions": what step
-    40 built, labelled with its source [W2006]. A field of `ReconstructionOptions`, with its
-    Settings panel group, command-line option, control command, saved setting, an entry in
-    `PartLabels.optionSets`, and a test wherever its output differs from the default.
-  - To settle in the proposal: how q1 and b0 drive a rod on the front (in the pictures the rod
-    runs out from under the dome); whether the dome's `plates` entry hides the rod; the
-    setting's name and wording; and the evidence class of the cylinder under the 2021 look,
-    which draws no hole.
-  - The front pictures are re-approved again. `moon-cylinder.md` shows both.
 - **42 — The front pointers and stones at Fig. 7's sizes** (owner, 2026-12-10, from the review
   of the indicators): sizes and shapes the text doesn't give, measured on [F2021 Fig. 7] at the
   paper's full resolution, scaled by the dial's 81 mm edge (by eye, to about 0.5 mm; measured
@@ -190,6 +171,10 @@ The front half, from the back forwards:
   paper's choice for its 2012 model, not a measurement), the spiral pointers' full length
   (unpublished; chosen in step 35 to pass through the bracket and a millimeter on), and the calendar ring's one peg (IAM2016
   argues for one; no size is published).
+  - Noted (2026-12-11), to weigh in the proposal: FJ2012 §2.8 gives its planetary pointers as
+    "68.7 mm long, 2.0 mm wide and 1.2 mm thick" (`docs/research.md`, the dimensions table).
+    Under the reference set's rule 2 that outranks a measurement on Fig. 7; the front pointers
+    are 0.8 mm thick today, sizes chosen.
 - **43 — Carman & Di Cocco's moon-phase gears drawn** (owner, 2026-12-10: their setting exists,
   so v1.0 shouldn't ship it with no gears drawn). With them in the Moon's train, check that
   `--train moon --moon-phase carman-di-cocco` is titled "(hypothetical)" again: today the
@@ -198,6 +183,10 @@ The front half, from the back forwards:
 
 The whole machine:
 
+  - Noted (2026-12-11, step 41): by default the sphere's arbor is now the rod across the
+    cylinder's front, 3.85 mm above the disc's inside face, with q1 and b0 raised to it, so the
+    gears must reach the rod under the dome in the default and the arbor behind the disc under
+    `--moon-cylinder wright` ([moon-cylinder.md](features/moon-cylinder.md)).
 - **44 — The case in the exploded view** (owner, 2026-12-10: the two case bugs in `docs/bugs.md`,
   from step 24's review): how the case comes apart, decided in the proposal, so the Main Plate no
   longer passes through its battens nor the Back Cover's bolts through the walls, and the test that
@@ -229,6 +218,8 @@ The whole machine:
     from b3 to the Moon phase cylinder, classed by what survives of it: about 4.0 mm across in
     Fragment A [W2006 p.328]. Today reconstructed. Until the fixed tube is raised,
     `--connections` marks b1, b2 and the central arbor "held only by a hypothetical part".
+  - Noted (2026-12-11): Price reports a rectangular hole through a1, 5.6 mm by 7.4 mm
+    [P1974 p.27], which supports "only a1's socket survives" for the crank axle.
 - **46 — The parts audit** (owner, 2026-12-10): the review of 2026-12-10 done again on the
   finished batch: every part `--connections` lists, kind by kind (gears, shafts and tubes,
   linkages, frame, case and covers, indicators, markings), each number's source read from the
@@ -239,6 +230,13 @@ The whole machine:
     that was read by eye from a photograph or figure against Fragment A's CT, now in hand
     (`ASSETS.md`). Axis e stood on the wrong side from step 3a to step 30 because the review
     checked each number's source, not places against the fragment.
+  - Owner asked (2026-12-11), not yet agreed: redraw fittings from Price 1974 and Wright 2005
+    (a1's block, b1's central disk and the squared boss, the lunar table's slot, stud and guard
+    piece, the back arbors' sizes), and look for the surviving fittings those authors describe
+    that the model may lack. Still to settle: the sources' rank
+    ([research.md](research.md#the-reference-set-which-source-settles-a-part)) and each part's
+    clearances. The list, with page numbers: `docs/ideas.md`, "Fittings from Price 1974 and
+    Wright 2005".
 - **A light session before step 47** (recommended, owner OK'd, 2026-12-11), `/light-step`, not
   a numbered step: what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
   step 47": one-train view drawing a part's pins and rivets, and the docs pictures the front
@@ -558,6 +556,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 38a | Show or hide single parts, a debugging aid: `parts only\|hide\|all` over the control channel and `--parts` for `--render`, by the names `Connections` gives every drawn part; not in the window's panels, not kept between launches ([single-parts.md](features/single-parts.md)). The D-plate drawn alone: its outline, both holes and its letters seen. |
 | 39 | The superior planets' gears at their full size: the layers behind the Circular Plate in the 2021 model's order as Supplementary Video S1 shows it (each pin gear on a hub, nearer the plate than its slot gear; Saturn's pair turned round), Jupiter's pin gear on Spoke B, modules 0.46 to 0.50 where Mars's train had 0.38 and Jupiter's slot and output gears 0.40 ([circular-plate.md](features/circular-plate.md)) |
 | 40 | The Moon phase cylinder as Fragment C has it: a drum 60 mm across with a 6.3 mm rim on the central arbor's squared end, the phase sphere in its edge hole 25.2 mm out, the Moon pointer on its rim, q1 and the sphere's arbor between two cheeks inside, the lost spacer on its back; Mercury's ring widened to meet it; the Earth's dome a half sphere on a collar; the Front Cover's moulding 38.3 mm high and moulded as [F2021-SI Fig. S5c] draws it ([moon-cylinder.md](features/moon-cylinder.md), [case.md](features/case.md)). |
+| 41 | The Moon phase cylinder's two arrangements: by default the 2021 pictures' look, a rod 3.7 mm across from under the dome to the phase sphere on the drum's face, q1 and b0 3.85 mm higher to drive it; as a setting under Alternative reconstructions (`--moon-cylinder wright`), step 40's cylinder as Wright found it in Fragment C; the same 60 mm drum in both, the rod classed hypothetical ([moon-cylinder.md](features/moon-cylinder.md)) |
 
 ## Batch-end checks
 

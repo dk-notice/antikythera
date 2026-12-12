@@ -9,9 +9,10 @@ import Renderer
 @MainActor @Suite struct ConnectionAuditTests {
     /// Every set of options that changes what is drawn: the defaults (the Dragon Hand fitted),
     /// without the Dragon Hand, the 354 ring with its lunar-day pointer, Carman & Di Cocco's phase
-    /// gearing (no b0 or q1).
+    /// gearing (no b0 or q1), the Moon phase cylinder with its arbor behind the disc.
     static let optionSets: [ReconstructionOptions] = [
         .standard,
+        ReconstructionOptions(moonCylinder: .arborBehind),
         ReconstructionOptions(dragonHand: false),
         ReconstructionOptions(calendarRing: .lunar354),
         ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio)),
@@ -29,8 +30,10 @@ import Renderer
     }
 
     @Test func everyDrawnPartHasAnEntry() throws {
-        let listed = Set(Connections.all().map(\.part))
-        for (_, names) in try Self.drawn() {
+        // Each set of options against its own list: the Moon phase cylinder's two arrangements
+        // draw the sphere's arbor under two names (step 41).
+        for (options, names) in try Self.drawn() {
+            let listed = Set(Connections.all(options).map(\.part))
             #expect(names.subtracting(listed).isEmpty, "drawn but not in Connections: \(names.subtracting(listed).sorted())")
         }
     }

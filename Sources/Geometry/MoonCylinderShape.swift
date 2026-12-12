@@ -14,7 +14,11 @@ public enum MoonCylinderShape {
     /// rectangular one q1 turns in, the round one the sphere sits in, touching the rim), the rim
     /// round its edge, and between the two outer holes the two cheeks with their cross-pin and
     /// the piece it holds down on the sphere's arbor [W2006 p.326].
-    public static func mesh() -> Mesh {
+    ///
+    /// With the rod on the front (`ReconstructionOptions.MoonCylinder`), as the 2021 pictures
+    /// draw the drum [F2021 Figs. 6f, 7], the face is plain round the dome: no round hole and no
+    /// cheeks, only the two holes the dome covers.
+    public static func mesh(_ cylinder: ReconstructionOptions.MoonCylinder) -> Mesh {
         let half = L.moonCylinderSquareHole / 2, opening = L.q1Opening
         let square = Outline.rectangle(minX: -half, maxX: half, minY: -half, maxY: half)
         let q1Hole = Outline.rectangle(minX: -opening.halfWidth, maxX: opening.halfWidth,
@@ -22,10 +26,12 @@ public enum MoonCylinderShape {
         let sphereHole = Outline.circle(radius: L.moonSphereHoleDiameter / 2, maxStep: step).map { $0 + SIMD2(0, L.moonSphereRadiusOut) }
         // A hole runs clockwise, the outer boundary counterclockwise (`Outline`).
         let disc = Outline(outer: Outline.circle(radius: L.moonCylinderRadius, maxStep: step),
-                           holes: [Array(square.reversed()), Array(q1Hole.reversed()), Array(sphereHole.reversed())])
+                           holes: [Array(square.reversed()), Array(q1Hole.reversed())]
+                               + (cylinder == .arborBehind ? [Array(sphereHole.reversed())] : []))
         var mesh = Extrusion.mesh(of: disc, thickness: L.moonCylinderDiscThickness).moved(byZ: Float(L.moonCylinderDiscThickness / 2))
         mesh.append(RingShape.mesh(inner: L.moonCylinderRadius - L.moonCylinderWall, outer: L.moonCylinderRadius,
                                    thickness: L.moonCylinderRimHeight).moved(byZ: Float(-L.moonCylinderRimHeight / 2)))
+        guard cylinder == .arborBehind else { return mesh }
         // The cheeks either side of the arbor, the piece between them over it, and the pin
         // across all three.
         let inner = L.moonCheekGap / 2, outer = inner + L.moonCheekThickness, along = L.moonCheeksAlong

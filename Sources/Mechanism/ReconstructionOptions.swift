@@ -87,6 +87,21 @@ public struct ReconstructionOptions: Sendable, Equatable {
     /// (owner, 2026-12-08); off is the alternative.
     public var dragonHand: Bool
 
+    /// How the Moon phase cylinder carries its phase sphere (`FrontDialLayout`, "The Moon phase
+    /// cylinder").
+    public enum MoonCylinder: Sendable, Hashable {
+        /// As the 2021 model's pictures draw it [F2021 Figs. 6f, 7]: the sphere on the drum's
+        /// face at its edge, turned by a rod across the face from under the Earth's dome (the
+        /// default, owner, 2026-12-11). The 2021 text describes neither; this one part follows
+        /// the pictures.
+        case rodOnFront
+        /// As Wright found the piece in Fragment C [W2006 pp.326–328]: the sphere in a hole at
+        /// the drum's edge, its arbor in a groove behind the disc between two cheeks.
+        case arborBehind
+    }
+
+    public var moonCylinder: MoonCylinder
+
     /// How the dials keep time with the sky.
     public enum Time: Sendable, Equatable {
         /// The gearing runs on from the epoch, set up once in 205 BC, drifting from the sky as the
@@ -107,7 +122,7 @@ public struct ReconstructionOptions: Sendable, Equatable {
     public init(pointerReset: PointerReset = .automatic, leapStep: LeapStep = .automatic,
                 moonPhase: MoonPhase = .differential, calendarRing: CalendarRingKind = .egyptian365,
                 planetCalibration: PlanetCalibration = .wholeTooth, dragonHand: Bool = true,
-                time: Time = .faithful) {
+                moonCylinder: MoonCylinder = .rodOnFront, time: Time = .faithful) {
         self.time = time
         self.pointerReset = pointerReset
         self.calendarRing = calendarRing
@@ -115,6 +130,7 @@ public struct ReconstructionOptions: Sendable, Equatable {
         self.moonPhase = moonPhase
         self.planetCalibration = planetCalibration
         self.dragonHand = dragonHand
+        self.moonCylinder = moonCylinder
     }
 
     /// Every option at its default: the pure 2021 model.

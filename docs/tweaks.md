@@ -97,7 +97,8 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   moved the superior planets' gears, which show in the same four pictures and in any drawing
   of Mars's, Jupiter's or Saturn's train.
 - **Pictures from before step 40's Moon phase cylinder and taller cover** (**Planned: the light
-  session before step 47**; 2026-12-11, step 40): step 40 made the two `moon-cylinder` pictures.
+  session before step 47**; 2026-12-11, step 40): step 40 made the two `moon-cylinder` pictures, and step 41 the cylinder's four (the rod across
+  the front is now the default, so every picture below shows the older arrangement too).
   Not re-made: every picture that shows the front's middle or the Front Cover (`front-dial.png`,
   whose caption says so, `ring-markings.png`, `lunar-ring.png`, `planets.png`, `covers.png`,
   `case.png`, `evidence-dials.png`, `front-cover-inscription.png`, `labels.png`,
@@ -127,3 +128,13 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   close-up of one small part (the D-plate's letters, 2 mm high) needs a window, `camera` and
   `capture`. To do: a `--camera <yaw> <pitch> <distance> [<x> <y> <z>]` option for `--render`,
   read as the `camera` command is.
+- **The pillar pins at FJ2012's thickness** (proposed for the light session before step 47, not yet agreed; 2026-12-11, from a search of the papers'
+  measurements): `FrontLayout.pillarPinDiameter` is 0.9 mm (chosen); FJ2012 §4.2.1 and §4.2.2
+  give "Pin thickness: 1.0 mm".
+- **The pillar pins resting on the plate** (proposed for the light session before step 47, not yet agreed; 2026-12-11, the same search): the model leaves
+  0.1 mm between plate and pin (chosen); FJ2012 §4.2 has the pin resting on the plate
+  ("Shoulder to bottom of pin" equals the plate's thickness: 1.5 mm for the short pillars, 2.0
+  for the long).
+- **The small back pointers' thickness has a source** (proposed for the light session before step 47, not yet agreed; 2026-12-11, the same search):
+  `BackDialLayout.pointerSize`'s 1.0 mm, tagged "chosen: not published", equals the Exeligmos
+  pointer's "about 1.0 mm thick" [FJ2012 §2.8]. Only the tag needs the citation.

@@ -78,6 +78,33 @@ import simd
         }
     }
 
+    /// The cylinder's two arrangements as drawn (step 41): with the rod on the front the sphere,
+    /// its rod, q1 and b0 all stand `phaseRodRise` higher than with the arbor behind the disc,
+    /// on a drum and a rod of other shapes, while the drum, its spacer and the Moon pointer stay
+    /// where they are. The rod is its own part, hypothetical; the arbor behind is reconstructed.
+    @Test func theRodOnTheFrontLiftsTheSphereAndItsGearing() throws {
+        let scene = try SharedScene.get().scene
+        let rod = scene.parts(at: Epoch.moment, options: .standard)
+        let behind = scene.parts(at: Epoch.moment, options: ReconstructionOptions(moonCylinder: .arborBehind))
+        func part(_ name: String, in items: [ScenePart]) throws -> DrawItem { try #require(items.first { $0.name == name }).item }
+        func depth(_ item: DrawItem) -> Double { Double(item.transform.columns.3.z) }
+        let pairs = [("Moon phase sphere", "Moon phase sphere"), ("q1", "q1"), ("b0", "b0"), (Connections.phaseRod, "Moon phase sphere arbor")]
+        for (onFront, atBack) in pairs {
+            let rise = depth(try part(onFront, in: rod)) - depth(try part(atBack, in: behind))
+            #expect(abs(rise - FrontDialLayout.phaseRodRise) < 1e-4, "\(onFront) \(rise) mm higher")
+        }
+        #expect(abs(FrontDialLayout.phaseRodRise - 3.85) < 1e-9)
+        for name in ["Moon phase cylinder", "Moon phase cylinder spacer", "Moon pointer"] {
+            #expect(try part(name, in: rod).transform == part(name, in: behind).transform, "\(name)")
+        }
+        #expect(try part("Moon phase cylinder", in: rod).mesh != part("Moon phase cylinder", in: behind).mesh)
+        #expect(try part(Connections.phaseRod, in: rod).mesh != part("Moon phase sphere arbor", in: behind).mesh)
+        #expect(!rod.contains { $0.name == "Moon phase sphere arbor" } && !behind.contains { $0.name == Connections.phaseRod })
+        #expect(Connections.evidence(of: Connections.phaseRod) == .hypothetical)
+        #expect(Connections.evidence(of: "Moon phase sphere arbor") == .reconstructed)
+        #expect(Connections.evidence(of: "Moon phase cylinder") == .survives)
+    }
+
     /// The Moon phase cylinder as Fragment C has it [W2006 p.326]: the sphere's hole touches the
     /// rim's inner face, and the sphere turns in it; the arbor runs from q1 to the sphere's
     /// center, between the cheeks; q1 turns in its rectangular hole, which lies between the

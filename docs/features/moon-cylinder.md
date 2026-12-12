@@ -2,28 +2,53 @@
 
 ## What it does
 
-Draws the Moon's indicator at the center of the front dial as the piece that survives in
-Fragment C: a shallow bronze drum on the end of the central arbor, with the half-silver phase
-sphere in a hole at its edge and the Moon pointer fixed to its rim. The Earth's dome stands on its
-face. It turns with the Moon; inside it, the phase device turns the sphere.
+Draws the Moon's indicator at the center of the front dial: a shallow bronze drum on the end of
+the central arbor, the size of the piece that survives in Fragment C, with the half-silver phase
+sphere at its edge and the Moon pointer fixed to its rim. The Earth's dome stands on its face. It
+turns with the Moon, and the phase device turns the sphere. The sphere is carried in one of two
+ways:
 
-![The Moon phase cylinder on the front dial](moon-cylinder.png)
+- **A rod across the front** (the default): as the 2021 model's pictures draw it [F2021 Figs. 6f,
+  7], the sphere stands on the drum's face and a rod runs to it from under the dome.
+- **An arbor behind the disc** (a setting): as Wright found the piece in Fragment C [W2006], the
+  sphere sits in a hole at the drum's edge and its arbor is hidden behind the disc.
 
-*205 BC June 3, a waxing crescent: the drum with the Earth's dome on it, the phase sphere in its
-hole at the edge, mostly dark, and the Moon pointer leaving the rim along the same radius.*
+![The Moon phase cylinder with the rod across its front](moon-cylinder.png)
+
+*205 BC June 3, a waxing crescent, the default: the drum with the Earth's dome on it, the rod
+from under the dome to the phase sphere on the face, mostly dark, and the Moon pointer leaving the
+rim along the same radius. The rod is pale, as every hypothetical part.*
+
+![The same with the dome hidden](moon-cylinder-rod.png)
+
+*The dome hidden: the crown gear q1 comes up through its hole in the disc and turns the rod.*
+
+![The cylinder as Fragment C has it](moon-cylinder-wright.png)
+
+*The setting: the sphere in its hole at the edge, nothing else on the face.*
 
 ![The cylinder from behind](moon-cylinder-behind.png)
 
-*The same from behind, with everything else hidden: the rim, the part-circle spacer, b0 on the
+*The setting from behind, with everything else hidden: the rim, the part-circle spacer, b0 on the
 mean Sun's tube meshing the crown gear q1, and the sphere's arbor running out between its two
 cheeks to the sphere.*
 
 ## How to use it
 
-It is always drawn, with the Moon pointer and the phase sphere. To see inside it:
+It is always drawn, with the Moon pointer and the phase sphere. The arrangement is the Settings
+panel's "Moon phase cylinder" group, under Alternative reconstructions, and it is kept between
+launches:
 
 ```
-.build/release/Antikythera --render behind.png --date -204-06-03T06:00 --view back --plates none \
+.build/release/Antikythera --moon-cylinder wright      # the window, --render, --video, --connections, --train on its own
+scripts/control.sh moon-cylinder wright                # reply: moon-cylinder Fragment C, the sphere's arbor behind the disc (Wright 2006)
+scripts/control.sh moon-cylinder 2021                  # reply: moon-cylinder 2021 model, the sphere's rod across the front
+```
+
+To see inside it:
+
+```
+.build/release/Antikythera --render behind.png --date -204-06-03T06:00 --view back --plates none --moon-cylinder wright \
   --parts "only Moon phase cylinder,Moon phase cylinder spacer,Moon pointer,Moon phase sphere,Moon phase sphere arbor,q1,b0,central arbor"
 .build/release/Antikythera --render cut.png --date -204-05-12T13:21 --view side --cutaway half --plates front,display,dome
 ```
@@ -50,7 +75,13 @@ IAM2016 gives the same piece, its "Moon Casing", as 65 mm across with a wall sta
 Wright's sizes are the ones built, since W2006 is the paper F2021 cites for the device. The 2021
 pictures draw the drum larger, about 69 mm across on [F2021 Fig. 7].
 
-**As drawn** (`FrontDialLayout`, "The Moon phase cylinder"; `MoonCylinderShape`):
+**The 2021 pictures** draw the same piece differently: a rod about 3.7 mm across from under the
+dome to a sphere on the drum's face, 28.8 mm out on a drum 68.5 mm across ([F2021 Fig. 7],
+measured by eye at 7.9 pixels a millimeter from the dome's 12 mm radius), and no hole, cheeks or groove.
+[F2021 Fig. 6f] shows the rod from the side, thinner (about 2 mm) and lifted off the face. The
+2021 text describes neither.
+
+**In both arrangements** (`FrontDialLayout`, "The Moon phase cylinder"; `MoonCylinderShape`):
 
 - **The disc faces the front and the rim stands back towards the dial,** as in Wright's
   reconstruction [W2006 Figs. 10, 11]. The disc is 1.0 mm thick (chosen: the wall's).
@@ -59,16 +90,13 @@ pictures draw the drum larger, about 69 mm across on [F2021 Fig. 7].
 - **q1,** the crown gear, turns in a rectangular hole in the disc and comes up through it. b0, on
   the mean Sun's tube, meshes it from below, inside the drum
   ([front-gearing.md](front-gearing.md)).
-- **The sphere's arbor** runs from q1 out to the sphere's center, half sunk in the disc's inside
-  face, between the two cheeks. The cheeks are 1.5 mm thick, 2.0 mm high and 6 mm long (chosen),
-  with a pin across them and a small piece between them over the arbor.
-- **The phase sphere** is centered in the round hole, 25.2 mm from the axis, so half of it shows
-  above the disc. It turns about the arbor by the Moon's phase ([front-dial.md](front-dial.md)).
+- **The phase sphere** is 25.2 mm from the axis, and turns about its arbor by the Moon's phase
+  ([front-dial.md](front-dial.md)).
 - **The Moon pointer** is a bar from the middle of the rim's wall out to the zodiac, along the
-  sphere's radius, its front face flush with the disc's.
+  sphere's radius, its front face 0.02 mm behind the disc's.
 - **The spacer** on the disc's back is lost; the solder that held it survives as a part-circular
   trace round the axis [F2021-SI §5.5.2, Fig. S16d]. It is drawn as a part-circle 10.5 to 12.5 mm
-  from the axis, open for a quarter turn where the arbor runs (sizes chosen, by eye from Wright's
+  from the axis, open for a quarter turn where the arbor runs when it is behind the disc (sizes chosen, by eye from Wright's
   model [W2006 Fig. 11]). It reaches past the rim to 0.02 mm above the part below, the Dragon
   Hand by default.
 - **The Earth's dome** stands on the disc's face over q1: a half sphere 12 mm in radius on a
@@ -76,24 +104,51 @@ pictures draw the drum larger, about 69 mm across on [F2021 Fig. 7].
 - **Mercury's ring** reaches in to 30.1 mm, just outside the drum. Its stone and marks stay on
   the band measured on [F2021 Fig. 7], 34.5 to 38.9 mm.
 
+**With the rod across the front** (the default, `ReconstructionOptions.MoonCylinder.rodOnFront`):
+
+- **The face is plain** round the dome: only the squared hole and q1's hole, both under the dome.
+- **The rod** is 3.7 mm across and runs from q1 to the sphere's center, its middle 2.85 mm above
+  the face, so it clears the face by 1.0 mm. It is the sphere's arbor: q1 is fixed on it.
+- **q1 and b0 stand 3.85 mm higher** than with the arbor behind (`FrontDialLayout.phaseRodRise`):
+  as high as b0 can go and still turn 0.3 mm under the disc. q1 still passes down through its
+  hole to b0.
+- **The sphere stands on the face,** its lowest 0.15 mm inside the disc (no seat is cut): 25.2 mm
+  out, where Fig. 7's 28.8 mm falls when its 68.5 mm drum is scaled to 60 mm.
+
+**With the arbor behind the disc** (`--moon-cylinder wright`, `.arborBehind`):
+
+- **The round hole** at the edge, 7.6 mm across, touches the rim's inner face; the sphere is
+  centered in it, so half of it shows above the disc.
+- **The sphere's arbor,** 0.6 mm across, runs from q1 out to the sphere's center, half sunk in the
+  disc's inside face, between the two cheeks. The cheeks are 1.5 mm thick, 2.0 mm high and 6 mm
+  long (chosen), with a pin across them and a small piece between them over the arbor.
+
 **Depths.** The rim is the lowest of the Moon's parts. It stands 0.3 mm above the golden sphere,
 or above the Dragon Hand or the lunar-day pointer when they are fitted
 (`FrontDial.moonReach`, `FrontDial.lifts`). With the Dragon Hand (the default) the disc's face is
 15.1 mm in front of the Dial Plate and the dome's top 28.1 mm.
 
-**Evidence.** The cylinder is drawn as surviving; the spacer, the pointer, the sphere and its
-arbor as reconstructed; the dome as hypothetical ([evidence-view.md](evidence-view.md)).
+**Evidence.** The cylinder is drawn as surviving in both arrangements: the piece and its size
+are Fragment C's. The spacer, the pointer and the sphere are reconstructed, the dome hypothetical.
+The arbor behind the disc ("Moon phase sphere arbor") is reconstructed; the rod across the front
+("Moon phase sphere rod") is a part of its own, hypothetical, since the fragment has the arbor's
+groove behind the disc and nothing on the front ([evidence-view.md](evidence-view.md)).
 
 ## Files
 
-- `Sources/Mechanism/FrontDialLayout.swift` ("The Moon phase cylinder", "The phase device in the
-  cylinder", "The Earth's dome"), `Connections.swift`, `Evidence.swift` (`moonCylinder`,
-  `moonCylinderSpacer`), `Trains.swift` (the Moon's train ends in the pointer and the sphere)
+- `Sources/Mechanism/ReconstructionOptions.swift` (`MoonCylinder`), `FrontDialLayout.swift` ("The
+  Moon phase cylinder", "The phase device in the cylinder", "The Earth's dome"),
+  `Connections.swift`, `Evidence.swift` (`moonCylinder`, `moonCylinderSpacer`, `phaseRod`),
+  `Trains.swift` (the Moon's train ends in the pointer and the sphere)
 - `Sources/Geometry/MoonCylinderShape.swift`, `SphereShape.swift` (`dome`, with its collar)
 - `Sources/AntikytheraApp/FrontDial.swift` (the depths; the cylinder, spacer and arbor's end
-  drawn with the central parts), `ExplodedView.swift` (`anchors`)
-- `Tests/AppTests/FrontDialStackTests.swift`, `PhaseDeviceTests.swift`, `CutawayTests.swift`,
-  `GearLabelTests.swift`, `ExplodedViewTests.swift`;
+  drawn with the central parts), `ExplodedView.swift` (`anchors`); the setting in
+  `LaunchOptions.swift`, `ControlCommand.swift`, `Viewer.swift`, `SettingsPanel.swift` and
+  `SavedSettings.swift`
+- `Tests/AppTests/FrontDialStackTests.swift`, `PhaseDeviceTests.swift`
+  (`theRodOnTheFrontLiftsTheSphereAndItsGearing`), `CutawayTests.swift`,
+  `GearLabelTests.swift`, `ExplodedViewTests.swift`, and the settings' tests
+  (`SettingsPanelTests`, `SavedSettingsTests`, `ControlChannelTests`, `LaunchOptionsTests`);
   `Tests/GeometryTests/FrontDialShapeTests.swift`
 
 ## Known limits
@@ -101,7 +156,15 @@ arbor as reconstructed; the dome as hypothetical ([evidence-view.md](evidence-vi
 - **The cheeks' size and place, the disc's thickness and the spacer's size are chosen.** Wright's
   sketch of the piece [W2006 Fig. 8] has more dimensions than his text; they weren't read from it.
 - **q1 has 20 teeth,** the 2021 model's count; Wright estimated about 24 [W2006 p.327].
-- **The sphere's arbor has no groove drawn:** it overlaps the disc's inside face by its radius.
+- **With the arbor behind the disc, no groove is drawn for it:** it overlaps the disc's inside
+  face by its radius.
+- **With hypothetical parts hidden, the rod goes too,** and q1 and the sphere are left on
+  nothing: `--connections` marks both "held only by a hypothetical part"
+  ([evidence-view.md](evidence-view.md)).
+- **The rod passes through the dome's wall** with no notch cut for it, and nothing holds its
+  outer end; [F2021 Fig. 6f] draws a small lug by the sphere, which isn't drawn.
+- **The sphere on the face has no seat cut:** its lowest 0.15 mm overlaps the disc.
+- **The rod's thickness is Fig. 7's,** 3.7 mm; Fig. 6f draws it nearer 2 mm.
 - **Nothing holds the cylinder on the arbor** but the squared end; Wright's model has a cotter.
 - **Seen at a low angle, the gearing shows under the rim:** the drum's rim stands 6.5 to 8.7 mm above
   the rings (7.6 mm with the Dragon Hand), and nothing fills the middle below it.
@@ -116,15 +179,28 @@ arbor as reconstructed; the dome as hypothetical ([evidence-view.md](evidence-vi
   fragment; the 2021 pictures draw a rod across the disc's front, which their text doesn't
   mention. The cited paper's words outrank a render (recommended, owner OK'd, 2026-12-11,
   step 40). On seeing it the owner chose the 2021 look for the default and this arrangement
-  for a setting (owner, 2026-12-11): step 41 in `docs/plan.md`.
-- The Moon pointer fixed to the rim and the sphere in the edge hole [F2021-SI pp.8–9; W2006
-  p.328]. Until step 40 the pointer ran from the center and carried the sphere 20 mm out.
+  for a setting (owner, 2026-12-11; built in step 41).
+- The default follows the 2021 pictures for this one part, where the reference-set rule
+  otherwise never copies a render for a shape the text doesn't describe: no other model shows
+  the cylinder Wright's way, and the 2021 look is what people know (owner, 2026-12-11, step 41).
+  The drum stays Fragment C's 60 mm in both.
+- With the rod on the front: the sphere at 25.2 mm, not Fig. 7's 28.8 mm, which would hang
+  1.8 mm over the 60 mm drum's edge; q1 moved up under the dome to drive the rod, b0 with it;
+  the dome's plates entry still hides only the dome; the rod classed hypothetical, the drum
+  still surviving (recommended, owner OK'd, 2026-12-11, step 41).
+- The rod rises `phaseRodRise`, set by b0 keeping a gap under the disc
+  (`FrontDialStackTests/b0ClearsTheHubsBelowIt`,
+  `rodOnTheFrontClearsTheFaceAndCarriesTheSphereOnIt`): a change to b0's or q1's size moves the
+  sphere against the face.
+- The Moon pointer fixed to the rim and the sphere at the edge (in the edge hole, with the arbor
+  behind the disc) [F2021-SI pp.8–9; W2006 p.328]. Until step 40 the pointer ran from the center and carried the sphere 20 mm out.
 - Mercury's ring widened inward to meet the 60 mm drum, its stone and marks left where Fig. 7
   has them, not a 4.4 mm open slot round the drum (owner, 2026-12-11, step 40).
 - The spacer between the cylinder and the Dragon Hand (owner, 2026-12-11), a hair above the part
   below it: the one place on the front where a part stands closer than the 0.3 mm gap.
 - The cylinder is always drawn, with the pointer and sphere fixed to it; the `dome` plates entry
   hides only the dome. Until step 40 it hid the flat Moon disc too (step 40).
-- The Moon's parts hang from `FrontDial.phaseAxleMiddle`, the disc's inside face, down to
-  `moonReach`, the rim; a new part inside the drum must stay above the rim's edge, and a change
+- The Moon's parts hang from `FrontDial.cylinderBack`, the disc's inside face, down to
+  `moonReach`, the rim (the sphere's arbor is `phaseAxleMiddle`, in that face or, as the rod,
+  3.85 mm above it); a new part inside the drum must stay above the rim's edge, and a change
   to the stack below must keep `FrontDialStackTests` passing.

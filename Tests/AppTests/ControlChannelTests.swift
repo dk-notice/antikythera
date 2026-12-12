@@ -380,6 +380,14 @@ import Renderer
         #expect(try await Self.send("readout", to: path).contains("dragon hand: ascending node "))
         _ = try await Self.send("planet-calibration whole-tooth", to: path)
         #expect(viewer.options == .standard)
+        // The Moon phase cylinder's arrangement: a different drum and arbor are drawn.
+        let rodMeshes = Set(viewer.currentScene().items.map(\.mesh))
+        #expect(try await Self.send("moon-cylinder wright", to: path)
+                == "moon-cylinder Fragment C, the sphere's arbor behind the disc (Wright 2006)\n")
+        #expect(viewer.options == ReconstructionOptions(moonCylinder: .arborBehind))
+        #expect(Set(viewer.currentScene().items.map(\.mesh)) != rodMeshes)
+        #expect(try await Self.send("moon-cylinder 2021", to: path) == "moon-cylinder 2021 model, the sphere's rod across the front\n")
+        #expect(viewer.options == .standard && Set(viewer.currentScene().items.map(\.mesh)) == rodMeshes)
         // Re-anchoring: to a date, then back to faithful.
         #expect(try await Self.send("anchor 2026-12-07T12:00", to: path)
                 == "anchor re-anchored to 2026-12-07 12:00:00 UT (Date pointer and calendar ring 17 holes on)\n")
@@ -411,7 +419,7 @@ import Renderer
         #expect(viewer.lettering == .greek && Set(viewer.currentScene().items.map(\.mesh)) == greekMeshes)
         for refused in ["anchor", "anchor someday", "anchor 3001-01-01", "anchor 3001 BC May 1", "leap-step sometimes", "step-ring now", "moon-phase", "moon-phase carman-di-cocco 1",
                         "moon-phase differential 19", "moon-phase wright", "calendar-ring", "calendar-ring 360",
-                        "dragon-hand", "dragon-hand maybe", "planet-calibration", "planet-calibration rounded",
+                        "dragon-hand", "dragon-hand maybe", "moon-cylinder", "moon-cylinder 2006", "planet-calibration", "planet-calibration rounded",
                         "evidence", "evidence maybe", "hypothetical", "hypothetical off", "labels", "labels maybe",
                         "lettering", "lettering latin"] {
             #expect(try await Self.send(refused, to: path).hasPrefix("error"), "\(refused)")

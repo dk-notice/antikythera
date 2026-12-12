@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 40 done, the Moon phase cylinder as Fragment C has it; next is step 41)
+Updated: 2026-12-11 (step 41 done, the Moon phase cylinder's two arrangements; next is step 42)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -103,17 +103,21 @@ Keeping it short without losing anything:
   0.46 to 0.50 (recommended, owner OK'd, 2026-12-11:
   [circular-plate.md](docs/features/circular-plate.md)). It left the studs' pinned ends,
   proposed and not yet agreed (`docs/plan.md`, step 39), and pictures for the light session
-  before step 47 (`docs/tweaks.md`). Step 40 done: the Moon phase cylinder as Wright found it
-  in Fragment C (a 60 mm drum, the sphere in its edge hole, the pointer on its rim, the arbor
-  and cheeks behind the disc, the lost spacer), Mercury's ring widened to meet it, the dome a
-  half sphere on a collar, the Front Cover's moulding 38.3 mm high in Fig. S5c's shape (owner,
-  2026-12-11: [moon-cylinder.md](docs/features/moon-cylinder.md),
-  [case.md](docs/features/case.md)). On seeing it the owner chose the 2021 pictures' look (a rod
-  and the sphere on the drum's face) for the default and Wright's arrangement for a setting:
-  that is step 41, added the same day, every later step moving up one. It left pictures for
-  the light session before step 47 (`docs/tweaks.md`).
-  Next: step 41 (the Moon phase cylinder's two arrangements); then the rest of batch 6 and
+  before step 47 (`docs/tweaks.md`). Step 40 done: the Moon phase cylinder as Wright found it in Fragment C,
+  Mercury's ring widened to meet it, the dome a half sphere on a collar, the Front Cover's
+  moulding 38.3 mm high (owner, 2026-12-11:
+  [moon-cylinder.md](docs/features/moon-cylinder.md), [case.md](docs/features/case.md)). Step 41 done: the cylinder's default the 2021 pictures'
+  look, a rod across the drum's front to the sphere on its face, and Wright's arrangement a
+  setting under Alternative reconstructions; the rod hypothetical, the one part that follows a
+  picture where the reference set has words (owner, 2026-12-11:
+  [moon-cylinder.md](docs/features/moon-cylinder.md)). Steps 40 and 41 left pictures for the
+  light session before step 47 (`docs/tweaks.md`).
+  Next: step 42 (the front pointers and stones at Fig. 7's sizes); then the rest of batch 6 and
   batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
+  Open with the owner: where Price 1974 and Wright's 2005 papers rank in the reference set, and
+  whether the parts audit (step 46) redraws fittings from them (asked 2026-12-11, not yet
+  agreed: [research.md](docs/research.md#the-reference-set-which-source-settles-a-part),
+  `docs/plan.md`, `docs/ideas.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has eighteen steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
@@ -123,7 +127,8 @@ Keeping it short without losing anything:
   were added, and when step 41 was (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
   it, or with the light session planned before step 47 or the one before step 51, except the
   GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended, owner
-  OK'd, 2026-12-11), and step 38's two exploded-view bugs, proposed for step 44.
+  OK'd, 2026-12-11), and step 38's two exploded-view bugs, proposed for step 44, and three
+  small matches with FJ2012, proposed for that light session (`docs/tweaks.md`).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
   gave steps 28, 29, 34, 35, 37 and 45; its b1 and Fragment D details are steps 32 and 36.
 - A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
@@ -167,7 +172,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   and exact planet calibration is an idealization among the alternatives.
 - Reference set (owner, 2026-12-10): a part's shape, size or place comes from F2021 and its
   supplement in words and numbers, else the paper 2021 cites for it, else a measurement on a
-  2021 figure, else chosen; renders are never copied for shapes the text doesn't describe; all
+  2021 figure, else chosen; renders are never copied for shapes the text doesn't describe (one
+  exception: the Moon phase cylinder's rod, owner, 2026-12-11); a published expert reading of
+  the CT outranks this project's own (owner, 2026-12-11); all
   other papers serve only the alternatives and the tests
   ([research.md](docs/research.md#the-reference-set-which-source-settles-a-part)).
 - Mechanics settled before building (owner, 2026-12-06), each a setting where it says so, all in

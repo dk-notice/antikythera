@@ -431,14 +431,19 @@ public enum Connections {
         part("Moon phase cylinder spacer", .moonCylinderSpacer, .turnsWith("Moon phase cylinder"), "Moon phase cylinder")
         part("Moon pointer", .moonPointer, .turnsWith("Moon phase cylinder"), "Moon phase cylinder")
         part("Earth's dome", .earthDome, .turnsWith("Moon phase cylinder"), "Moon phase cylinder")
-        gear("q1", .meshesWith("b0"), "Moon phase sphere arbor")
+        // The sphere's arbor is the reconstructed one behind the disc, or the 2021 pictures' rod
+        // across the front, which nothing in the fragment supports: a part of its own, with its
+        // own class (step 41).
+        let rod = options.moonCylinder == .rodOnFront
+        let arbor = rod ? phaseRod : "Moon phase sphere arbor", arborClass: Evidence.Part = rod ? .phaseRod : .moonPointer
+        gear("q1", .meshesWith("b0"), arbor)
         if case .differential = options.moonPhase {
-            part("Moon phase sphere arbor", .moonPointer, .turnsWith("q1"), "Moon phase cylinder")
+            part(arbor, arborClass, .turnsWith("q1"), "Moon phase cylinder")
         } else {
-            part("Moon phase sphere arbor", .moonPointer, nil, "Moon phase cylinder",
+            part(arbor, arborClass, nil, "Moon phase cylinder",
                  [Gap("Carman & Di Cocco's gears from the mean Sun's tube to the sphere [CDC2016]", step: 43)])
         }
-        part("Moon phase sphere", .moonPointer, .turnsWith("Moon phase sphere arbor"), "Moon phase sphere arbor")
+        part("Moon phase sphere", .moonPointer, .turnsWith(arbor), arbor)
         // The lunar-day pointer's hub rides on the outermost tube passing up through it: the
         // nodes' on to the Dragon Hand when that is fitted, else the mean Sun's on to b0. Its
         // train from b1 is left undrawn (`FrontDial`).
@@ -450,5 +455,11 @@ public enum Connections {
     /// Each part's class, by name; nil for a name not in the table.
     public static func evidence(of part: String) -> Evidence? { classes[part] }
 
-    private static let classes: [String: Evidence] = Dictionary(all().map { ($0.part, $0.evidence) }, uniquingKeysWith: { first, _ in first })
+    /// The rod across the Moon phase cylinder's front (`ReconstructionOptions.MoonCylinder`).
+    public static let phaseRod = "Moon phase sphere rod"
+
+    /// From the defaults and the one setting that draws a part of another name, the sphere's
+    /// arbor behind the disc.
+    private static let classes: [String: Evidence] = Dictionary(
+        (all() + all(ReconstructionOptions(moonCylinder: .arborBehind))).map { ($0.part, $0.evidence) }, uniquingKeysWith: { first, _ in first })
 }

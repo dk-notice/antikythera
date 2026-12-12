@@ -40,7 +40,7 @@ import Renderer
             .plates([.back, .circular]), .evidence(true), .hypothetical(false), .labels(true), .lettering(.english),
             .pointerReset(manual: true), .leapStep(manual: true),
             .moonPhase(.carmanDiCocco(sunDistanceInMoonDistances: Fraction(12))), .calendarRing(.lunar354),
-            .planetCalibration(.exact), .dragonHand(false), .anchor(CalendarDate(year: 2000, month: 1, day: 1)!),
+            .planetCalibration(.exact), .dragonHand(false), .moonCylinder(.arborBehind), .anchor(CalendarDate(year: 2000, month: 1, day: 1)!),
         ] {
             _ = try viewer.perform(command)
         }

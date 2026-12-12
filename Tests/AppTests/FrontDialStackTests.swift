@@ -36,9 +36,10 @@ import simd
         // The Moon phase cylinder and what is in it: its rim the lowest, then b0, q1 and the
         // phase sphere on its arbor. (Its spacer reaches lower, on purpose:
         // `spacerRunsAHairAboveThePartBelow`.)
-        let axle = FrontDial.phaseAxleMiddle + lifts.moon
-        layers.append(Layer(name: "moon's parts", back: axle - FrontDial.moonReach,
-                            front: axle + FrontDialLayout.moonSphereDiameter / 2))
+        // Its top is the sphere's on the rod across the front, the higher of the two arrangements.
+        let inside = FrontDial.cylinderBack + lifts.moon
+        layers.append(Layer(name: "moon's parts", back: inside - FrontDial.moonReach,
+                            front: FrontDial.phaseAxleMiddle(.rodOnFront) + lifts.moon + FrontDialLayout.moonSphereDiameter / 2))
         return layers
     }
 
@@ -100,9 +101,10 @@ import simd
         #expect(innermost(PointerShape.dragonHandMesh()) > hub.lowerBound - 1e-4)
     }
 
-    /// The Moon's parts reach no lower than `moonReach` below the arbor: the cylinder's rim, b0,
-    /// q1 and the sphere; the rim is the lowest, with b0 inside it, as Wright found the rim's
-    /// height suits [W2006 p.328]. The cylinder ends inside Mercury's ring, which reaches in to it.
+    /// The Moon's parts reach no lower than `moonReach` below the disc's inside face: the
+    /// cylinder's rim, b0, q1 and the sphere; the rim is the lowest, with b0 inside it, as Wright
+    /// found the rim's height suits [W2006 p.328] (with the arbor behind the disc, in that face;
+    /// the rod on the front carries them higher). The cylinder ends inside Mercury's ring, which reaches in to it.
     @Test func moonReachCoversEveryPartBelowTheAxle() {
         let b0 = FrontGearing.gear("b0").spec
         #expect(FrontDial.moonReach == FrontDialLayout.moonCylinderRimHeight)
@@ -142,16 +144,36 @@ import simd
     @Test(arguments: [(false, false), (true, false), (false, true), (true, true)])
     func b0ClearsTheHubsBelowIt(_ fitted: (lunarDay: Bool, dragonHand: Bool)) {
         let lifts = FrontDial.lifts(lunarDay: fitted.lunarDay, dragonHand: fitted.dragonHand)
-        let b0Bottom = FrontDial.b0Middle + lifts.moon - FrontGearing.gear("b0").spec.thickness / 2
+        // The lower b0, with the arbor behind the disc.
+        let b0Bottom = FrontDial.b0Middle(.arborBehind) + lifts.moon - FrontGearing.gear("b0").spec.thickness / 2
         // At the center, under the optional hubs, only the rings and the central tubes: the Date
         // and Sun pointers start out at their rings.
         var below = FrontDial.displayFront
         if fitted.lunarDay { below = FrontDial.lunarDayMiddle + FrontDialLayout.lunarDayPointer.thickness / 2 }
         if fitted.dragonHand { below = FrontDial.dragonMiddle + lifts.dragonHand + FrontDialLayout.dragonHand.thickness / 2 }
         #expect(b0Bottom - below > FrontDial.gap - 1e-9, "b0 \(b0Bottom - below) mm above the hub below it")
-        // b0's top stays under the cylinder's disc.
-        let b0Top = FrontDial.b0Middle + lifts.moon + FrontGearing.gear("b0").spec.thickness / 2
-        #expect(b0Top < FrontDial.cylinderBack + lifts.moon)
+        // b0's top stays under the cylinder's disc: a gap under it at its highest, with the rod
+        // on the front.
+        for cylinder in FrontDial.cylinders {
+            let b0Top = FrontDial.b0Middle(cylinder) + lifts.moon + FrontGearing.gear("b0").spec.thickness / 2
+            #expect(FrontDial.cylinderBack + lifts.moon - b0Top > FrontDial.gap - 1e-9, "\(cylinder)")
+        }
+    }
+
+    /// The rod across the cylinder's front (step 41): clear of the disc's face, its middle through
+    /// the sphere's, the sphere resting on the face (no more than 0.2 mm into it) and wholly on
+    /// the drum, the rod inside q1's teeth, b0 the front's gap under the disc. With the arbor
+    /// behind the disc nothing rises.
+    @Test func rodOnTheFrontClearsTheFaceAndCarriesTheSphereOnIt() {
+        typealias L = FrontDialLayout
+        let aboveFace = L.phaseAxleRise(.rodOnFront) - L.moonCylinderDiscThickness
+        #expect(aboveFace - L.phaseRodRadius > FrontDial.gap)
+        let sunk = L.moonSphereDiameter / 2 - aboveFace
+        #expect(sunk >= 0 && sunk < 0.2, "the sphere \(sunk) mm into the face")
+        #expect(L.moonSphereRadiusOut + L.moonSphereDiameter / 2 < L.moonCylinderRadius)
+        #expect(L.phaseRodRadius < L.moonSphereDiameter / 2 && L.phaseRodRadius < FrontGearing.q1.rootRadius)
+        #expect(L.b0UnderDisc == FrontDial.gap)
+        #expect(L.phaseAxleRise(.arborBehind) == 0)
     }
     /// Each display ring is held (step 28): its faces flush with the others', its hub on the end of
     /// its own tube (the hub's hole inside the tube, clear of the tube passing through it to the
@@ -204,13 +226,16 @@ import simd
     /// The Earth's dome (step 26c; a half sphere on a collar since step 40) stands on the Moon
     /// phase cylinder's face over q1, which comes up through the disc: the shell's inside a gap
     /// over every point of q1 and round the whole of q1's hole; its post, on the arbor's squared
-    /// end, clear of q1's teeth; the dome short of the phase sphere's hole. Its height under the
+    /// end, clear of q1's teeth; the dome short of the phase sphere and, with the arbor behind
+    /// the disc, of its hole; in both of the cylinder's arrangements. Its height under the
     /// Front Cover is `CoverClearanceTests`'.
-    @Test func earthDomeClearsThePhaseGearingItCovers() {
+    @Test(arguments: FrontDial.cylinders)
+    func earthDomeClearsThePhaseGearingItCovers(_ cylinder: ReconstructionOptions.MoonCylinder) {
         let gap = FrontDial.gap, collar = FrontDialLayout.earthDomeCollar
         let a = FrontDialLayout.earthDomeRadius, h = FrontDialLayout.earthDomeHeight
-        // The rim stands this far above the arbor, which lies in the disc's inside face.
-        let rim = FrontDialLayout.moonCylinderDiscThickness + collar
+        // The rim stands this far above the arbor, which lies in the disc's inside face or, as
+        // the rod on the front, above it.
+        let rim = FrontDialLayout.moonCylinderDiscThickness + collar - FrontDialLayout.phaseAxleRise(cylinder)
         // The shell's inside: a sphere through the rim and the crown, the shell's thickness smaller.
         let sphere = (a * a + h * h) / (2 * h), center = h - sphere, inner = sphere - FrontDialLayout.earthDomeShell
         func insideHeight(at reach: Double) -> Double { center + (inner * inner - reach * reach).squareRoot() }
@@ -228,8 +253,9 @@ import simd
         let opening = FrontDialLayout.q1Opening
         let corner = (opening.halfWidth * opening.halfWidth + opening.along.upperBound * opening.along.upperBound).squareRoot()
         #expect(a - FrontDialLayout.earthDomeShell - corner >= gap, "the collar round q1's hole")
-        let holeNear = FrontDialLayout.moonSphereRadiusOut - FrontDialLayout.moonSphereHoleDiameter / 2
-        #expect(holeNear - a >= gap, "the dome short of the phase sphere's hole")
+        let width = cylinder == .arborBehind ? FrontDialLayout.moonSphereHoleDiameter : FrontDialLayout.moonSphereDiameter
+        let holeNear = FrontDialLayout.moonSphereRadiusOut - width / 2
+        #expect(holeNear - a >= gap, "the dome short of the phase sphere and its hole")
         #expect(FrontDial.arborProud < collar, "the arbor's end under the dome")
     }
 }

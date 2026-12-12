@@ -172,9 +172,11 @@ Moon phase cylinder, the nodes' to the Dragon Hand.
 with its axle along the Moon pointer's radius and its teeth facing the center [W2006; F2021-SI
 §6.2.4]. b0, 20 teeth on the mean Sun's tube [F2021-SI §6.2.6], meshes it from below, inside the
 cylinder. As the cylinder turns against the mean Sun, q1 turns the phase sphere by the Moon's
-phase. q1 turns in a rectangular hole in the cylinder's disc, on the sphere's arbor (0.6 mm
-across, chosen), which lies half sunk in the disc's inside face from q1 out to the sphere's center
-(step 16a; in the cylinder since step 40: [moon-cylinder.md](moon-cylinder.md)). q1's turn is set from b0's angle and the pointer's, so a tip of q1 always sits in a
+phase. q1 turns in a rectangular hole in the cylinder's disc, on the sphere's arbor: by default the
+rod across the cylinder's front, 3.7 mm across, with q1 and b0 3.85 mm higher for it; with the
+cylinder as Fragment C has it (`--moon-cylinder wright`), an arbor 0.6 mm across (chosen), half sunk
+in the disc's inside face from q1 out to the sphere's center
+(step 16a; in the cylinder since step 40, the two arrangements step 41: [moon-cylinder.md](moon-cylinder.md)). q1's turn is set from b0's angle and the pointer's, so a tip of q1 always sits in a
 gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
 
 **Colors.** Pale bronze marks the hypothetical parts: the gears but r1, the arbors but r1's, Mercury's pipe,

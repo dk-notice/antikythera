@@ -3,13 +3,13 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--anchor faithful|<date>] [--control [<socket path>]]
 ///         opens the window, running from the date if --run says how fast (`Running.speed`),
 ///         with its Settings panel shown if --settings asks and its control bar hidden if --no-bar does;
 ///         starting from the settings saved at its last use (`SavedSettings`), the options given
 ///         here replacing them for this launch, or from the defaults with --defaults;
 ///         --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <w>x<h>]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--anchor faithful|<date>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
 ///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] … [--anchor faithful|<date>]
 ///         writes a movie of the date range (`Movie`): 10 seconds at 30 frames a second, 1920x1080
@@ -21,10 +21,10 @@ import Mechanism
 ///         cycle running at the date
 ///     Antikythera --version
 ///         prints the version and the credits (`AboutPanel`)
-///     Antikythera --connections [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
+///     Antikythera --connections [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off] [--moon-cylinder 2021|wright]
 ///         prints what drives and what holds every part drawn with those options, and the known
 ///         gaps (`ConnectionAudit`)
-///     Antikythera --train <output> [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
+///     Antikythera --train <output> [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off] [--moon-cylinder 2021|wright]
 ///         prints one output's train from the crank, with each part's teeth and turns (`TrainListing`)
 ///     Antikythera --layout <file.svg> [--face back|front] [--date <date>]
 ///         writes a flat drawing of one face (the back without --face), pointers at the date
@@ -50,6 +50,11 @@ import Mechanism
 /// `--render`, `--video` and `--readout`): how the planets'
 /// pin gears were set at the epoch (whole-tooth by default), and whether the hypothetical Dragon
 /// Hand is fitted (on by default, as in the 2021 model).
+///
+/// `--moon-cylinder 2021|wright` (the window, `--render`, `--video`, `--connections` and `--train`
+/// on its own) picks how
+/// the Moon phase cylinder carries its sphere: the 2021 pictures' rod across the drum's front
+/// (the default), or the arbor behind the disc as Wright found it in Fragment C.
 ///
 /// `--anchor <date>` (the window, `--render`, `--video` and `--readout`) re-anchors the dials: set up again
 /// to the sky on that date (`Reanchor`); without it, or with `--anchor faithful`, they run faithfully from the epoch.
@@ -141,6 +146,7 @@ struct LaunchOptions: Equatable {
     var calendarRing = ReconstructionOptions.standard.calendarRing
     var planetCalibration = ReconstructionOptions.standard.planetCalibration
     var dragonHand = ReconstructionOptions.standard.dragonHand
+    var moonCylinder = ReconstructionOptions.standard.moonCylinder
     /// The date the dials are re-anchored to; nil: faithful.
     var anchor: CalendarDate?
     /// Days a second to run the window at from the start; nil: standing still.
@@ -154,16 +160,16 @@ struct LaunchOptions: Equatable {
     var savedSettings = true
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [--train <output>|all] [--parts "only <names>"|"hide <names>"|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <width>x<height>]
-               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--anchor faithful|<date>] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [--train <output>|all] [--parts "only <names>"|"hide <names>"|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--anchor faithful|<date>] [--size <width>x<height>]
+               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--anchor faithful|<date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
                Antikythera --layout <file.svg> --train <output> [--date <date>] [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
                Antikythera --version
-               Antikythera --connections [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
-               Antikythera --train <output> [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
+               Antikythera --connections [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off] [--moon-cylinder 2021|wright]
+               Antikythera --train <output> [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off] [--moon-cylinder 2021|wright]
         <output> is sun, date, moon, nodes, mercury, venus, mars, jupiter, saturn, metonic, saros, exeligmos, games or callippic
         <evidence> is [--evidence on|off] [--hypothetical shown|hidden]
         <reset> is --pointer-reset auto|manual [--last-reset <date>]
@@ -388,6 +394,11 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--dragon-hand needs on or off"))
                 }
                 options.dragonHand = fitted
+            case "--moon-cylinder":
+                guard let text = rest.popFirst(), let cylinder = moonCylinder(text) else {
+                    return .failure(CommandError("--moon-cylinder needs 2021 or wright"))
+                }
+                options.moonCylinder = cylinder
             case "--anchor":
                 // `faithful` too, so a launch can undo a re-anchoring the window saved (step 12).
                 guard let text = rest.popFirst(), text == "faithful" || CalendarDate(text) != nil else {
@@ -414,16 +425,16 @@ struct LaunchOptions: Equatable {
         }
         // Options the action wouldn't use are refused, not ignored, so none seems to take effect.
         // `--connections` uses only the options that change what is drawn or how it is joined.
-        let connectionOptions: Set = ["--connections", "--moon-phase", "--sun-distance", "--calendar-ring", "--dragon-hand"]
+        let connectionOptions: Set = ["--connections", "--moon-phase", "--sun-distance", "--calendar-ring", "--dragon-hand", "--moon-cylinder"]
         if connections, let option = arguments.first(where: { $0.hasPrefix("--") && !connectionOptions.contains($0) }) {
-            return .failure(CommandError("\(option) isn't for --connections, which takes only --moon-phase, --sun-distance, --calendar-ring and --dragon-hand"))
+            return .failure(CommandError("\(option) isn't for --connections, which takes only --moon-phase, --sun-distance, --calendar-ring, --dragon-hand and --moon-cylinder"))
         }
         // `--train` with `--render` or `--video` draws it; on its own it prints it, and then takes
         // only the options that change which parts there are, as `--connections` does.
         let printsTrain = givenTrain && render == nil && video == nil && layout == nil
         if printsTrain {
             if let option = arguments.first(where: { $0.hasPrefix("--") && !connectionOptions.subtracting(["--connections"]).union(["--train"]).contains($0) }) {
-                return .failure(CommandError("\(option) isn't for --train on its own, which prints the train and takes only --moon-phase, --sun-distance, --calendar-ring and --dragon-hand; draw it with --render or --video"))
+                return .failure(CommandError("\(option) isn't for --train on its own, which prints the train and takes only --moon-phase, --sun-distance, --calendar-ring, --dragon-hand and --moon-cylinder; draw it with --render or --video"))
             }
             guard options.train != nil else { return .failure(CommandError("--train all prints nothing: name one output, or draw every part with --render")) }
         }
@@ -493,6 +504,9 @@ struct LaunchOptions: Equatable {
         }
         if readout || glyphs || layout != nil, let option = ["--evidence", "--hypothetical", "--labels", "--lettering"].first(where: arguments.contains) {
             return .failure(CommandError("\(option) is for the window, --render and --video"))
+        }
+        if (readout || glyphs || layout != nil) && arguments.contains("--moon-cylinder") {
+            return .failure(CommandError("--moon-cylinder is for the window, --render, --video, --connections and --train on its own"))
         }
         if (glyphs || layout != nil) && arguments.contains("--pointer-reset") {
             return .failure(CommandError("--pointer-reset is for the window, --render, --video and --readout"))
@@ -570,7 +584,7 @@ struct LaunchOptions: Equatable {
         ReconstructionOptions(pointerReset: manualPointerReset ? .manual(lastReset: lastReset?.moment ?? moment) : .automatic,
                               leapStep: manualLeapStep ? .manual(lastStep: lastLeapStep?.moment ?? moment) : .automatic,
                               moonPhase: moonPhase, calendarRing: calendarRing,
-                              planetCalibration: planetCalibration, dragonHand: dragonHand,
+                              planetCalibration: planetCalibration, dragonHand: dragonHand, moonCylinder: moonCylinder,
                               time: anchor.map { .reanchored(Anchoring.reanchor(at: $0.moment)) } ?? .faithful)
     }
 
@@ -580,6 +594,15 @@ struct LaunchOptions: Equatable {
         switch text {
         case "whole-tooth": .wholeTooth
         case "exact": .exact
+        default: nil
+        }
+    }
+
+    /// `2021` or `wright`; anything else nil. For `--moon-cylinder` and the `moon-cylinder` command.
+    static func moonCylinder(_ text: String) -> ReconstructionOptions.MoonCylinder? {
+        switch text {
+        case "2021": .rodOnFront
+        case "wright": .arborBehind
         default: nil
         }
     }
