@@ -143,7 +143,9 @@ public enum CaseShape {
     /// round), in across the front to the bead round the opening, down the opening's edge, and
     /// back out under the lip and down the wall's inside.
     public static func frontCoverMoulding() -> Mesh {
-        squareSweep(mouldingSection())
+        // The hollow and the round are shaded as curves: the hollow from where it leaves the
+        // band (point 1) to short of its upper end, the round between its two ends.
+        squareSweep(mouldingSection(), smoothAt: Set(1...6).union(9...17))
     }
 
     /// The moulding's section, counterclockwise with the half-width to the right and the depth up.
@@ -175,24 +177,33 @@ public enum CaseShape {
     /// A section carried round a square centered on the dial: each of its points, at half-width
     /// `x` and depth `y`, becomes the four corners (±x, ±x) at that depth, and each of its edges
     /// a flat face along each side. The section runs counterclockwise (half-width to the right,
-    /// depth up), so the faces look away from the metal. Closed if the section is.
-    static func squareSweep(_ section: [SIMD2<Double>]) -> Mesh {
+    /// depth up), so the faces look away from the metal. Closed if the section is. At the points
+    /// in `smoothAt` the two edges that meet are shaded as one curve.
+    static func squareSweep(_ section: [SIMD2<Double>], smoothAt: Set<Int> = []) -> Mesh {
         let corners: [SIMD2<Double>] = [[1, 1], [-1, 1], [-1, -1], [1, -1]]
         var mesh = Mesh()
+        let n = section.count
+        // Each edge's outward normal in the section's plane: its direction turned clockwise.
+        let outs = section.indices.map { k -> SIMD2<Double> in
+            let p = section[k], q = section[(k + 1) % n]
+            return simd_normalize(SIMD2(q.y - p.y, -(q.x - p.x)))
+        }
         for k in section.indices {
-            let p = section[k], q = section[(k + 1) % section.count]
-            // An edge's outward normal in the section's plane: its direction turned clockwise.
-            let out = simd_normalize(SIMD2(q.y - p.y, -(q.x - p.x)))
+            let next = (k + 1) % n
+            let p = section[k], q = section[next]
+            let atP = smoothAt.contains(k) ? simd_normalize(outs[(k + n - 1) % n] + outs[k]) : outs[k]
+            let atQ = smoothAt.contains(next) ? simd_normalize(outs[k] + outs[next]) : outs[k]
             for side in 0..<4 {
                 let c0 = corners[side], c1 = corners[(side + 1) % 4]
                 // The side between two corners faces the way their sum points.
                 let facing = simd_normalize(c0 + c1)
-                let normal = SIMD3(Float(facing.x * out.x), Float(facing.y * out.x), Float(out.y))
+                func normal(_ out: SIMD2<Double>) -> SIMD3<Float> { SIMD3(Float(facing.x * out.x), Float(facing.y * out.x), Float(out.y)) }
                 func point(_ c: SIMD2<Double>, _ s: SIMD2<Double>) -> SIMD3<Float> { SIMD3(Float(c.x * s.x), Float(c.y * s.x), Float(s.y)) }
                 let a = point(c0, p), b = point(c0, q), c = point(c1, q), d = point(c1, p)
-                // Wind each triangle so it faces along the normal.
-                let flip = simd_dot(simd_cross(b - a, c - a), normal) < 0
-                let v = [a, b, c, d].map { mesh.addVertex($0, normal: normal) }
+                // Wind each triangle so it faces along the edge's own normal.
+                let flip = simd_dot(simd_cross(b - a, c - a), normal(outs[k])) < 0
+                let v = [mesh.addVertex(a, normal: normal(atP)), mesh.addVertex(b, normal: normal(atQ)),
+                         mesh.addVertex(c, normal: normal(atQ)), mesh.addVertex(d, normal: normal(atP))]
                 if flip {
                     mesh.addTriangle(v[0], v[2], v[1]); mesh.addTriangle(v[0], v[3], v[2])
                 } else {
