@@ -156,7 +156,7 @@ public enum Crank {
     /// face, from the axis at the inner face round to the axis at its outer end.
     public static var knobProfile: [(radius: Double, out: Double)] {
         var points: [(radius: Double, out: Double)] = [(0, 0), (knobNeckRadius, 0)]
-        let start = asin(knobNeckRadius / knobRadius), steps = 16
+        let start = asin(knobNeckRadius / knobRadius), steps = 16  // chosen: smooth at the window's sizes (step 48)
         // The inner half: from the neck to the widest point.
         for i in 0...steps {
             let t = start + (Double.pi / 2 - start) * Double(i) / Double(steps)

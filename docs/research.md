@@ -710,6 +710,8 @@ papers don't mention it. Collected for step 48:
 |---|---|---|
 | A knob | "Probably … a simple hand-driven knob or possibly a crank, though cranks are not known to have been in use in ancient Greco-Roman machines" \[J2017 p.54\]; Wright's "hand knob" and "driving knob" \[W2005c; W2005a\]; "input knob" \[J2020\]; "a lateral knob or a crank" \[BRU2020\] | What most authors assume; never drawn or sized |
 | A crank: an arm with a handle | "Handle or crank" \[FJ2012 §1.4.1\]; "a knob or crank" \[IAM2016 §1.1\] | Allowed, thought less likely; not drawn |
+| A turned wooden ball on a collar, nearly as wide as the box is deep | Wright's model, pictured \[W2006 Fig. 3, p.321\]; an earlier model of his with a round head on a neck \[W2005a Fig. 6\] | The only knob a paper pictures; a model, not evidence |
+| A wide shallow bronze hand-wheel with a finger peg near its rim | The 2021 team's video of their model (UCL, video 03, about 0:29–0:33); not in the F2021 text or supplement | A render: ranks only for a hypothetical part's layout ([the reference set](#the-reference-set-which-source-settles-a-part)) |
 | Price's folding crank handle | The drum on Fragment C, with a "folding handle" on its squared hole, fitted over the axle \[P1974 pp.20, 27\]; his museum model had it \[J2017\] | Refuted: the drum is the Moon phase cylinder, "palpably wrong" \[W2006 p.321; W2005b note 42\] |
 
 How it was used bears on the grip. A turn is 78.6 days, so a year is about 4.6 turns and a day
@@ -717,7 +719,11 @@ How it was used bears on the grip. A turn is 78.6 days, so a year is about 4.6 t
 a human operator would feel this and immediately stop turning", and forcing a spiral pointer past
 its slot's end could bend or break parts \[J2017 p.56\]. The dials show the mechanism stood only
 about 11½ years past its epoch when it sank: little used, or wound back towards the epoch after
-use \[C2017 pp.320–321\]. The knob drawn since step 48 is this project's design from that
+use \[C2017 pp.320–321\]. Other drawings and replicas (not sources): a plain drum
+\[J2017 Fig. 3.9\]; Freeth's earlier digital model and three replicas with brass knobs, one
+knurled on a neck \[BRU2020 Figs. 6–11\]; Price's own replica (Smithsonian NMAH 1979.3085.01)
+with a flat knurled knob; recent replicas with a large hand-wheel and rim peg, as in the 2021
+video. Published and replica knobs run about 3 to 10 cm across, by eye. The knob drawn since step 48 is this project's design from that
 ([crank.md](features/crank.md)).
 
 Friction and lubrication: the gears lie face to face, and "in order to overcome friction, it is
