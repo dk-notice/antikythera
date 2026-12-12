@@ -750,14 +750,19 @@ take the first of these that says something, and cite it:
    by the owner's decision of 2026-12-11: the Moon phase cylinder's rod (step 41), and the
    Sun's ring of rays, the Dragon Hand's disc and four arms to a ring (step 42).
 6. **This project's own reading of the raw CT data** ("Depths and places on the CT"), marked
-   as ours: a published expert reading of the CT outranks it (owner, 2026-12-11).
+   as ours: a published expert reading of the CT outranks it (owner, 2026-12-11). One
+   exception, part by part: where it clearly contradicts Price 1974, the CT's size is drawn
+   for a1's socket, b1's hub and the bridge over k2 (owner, 2026-12-12; "The fittings on the
+   CT").
 7. **Chosen**, marked `// chosen`.
 
 Where two sources of one rank disagree, the later one is taken and the other noted.
 
-What Price and Wright say that the model doesn't draw: `docs/ideas.md`, "Surviving fittings the model lacks, from Price 1974 and Wright 2005". Of those, the lunar table's slot, stepped stud and guard piece are rank 2
-findings from W2005b; Price's sizes for a1 and b1's central disk are rank 4, so a shape may be
-redrawn from him but its size is checked against a modern figure first.
+What Price and Wright say that the model doesn't draw: `docs/ideas.md`, "Surviving fittings
+the model lacks, from Price 1974 and Wright 2005". What they describe that step 46 drew,
+with each size's source: "The fittings on the CT". Of Wright's findings the lunar table's
+slot and stepped stud are rank 2 [W2005b p.61]; his sentence on a guard piece over the two
+wheels describes his own model, so it is not one.
 
 One number of F2021's is set aside as a misprint, so rule 2's paper is used in its place: f1's
 radii in Table S8 ("Surviving gears", above; owner, 2026-12-10, step 31).

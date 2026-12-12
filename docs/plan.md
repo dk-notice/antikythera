@@ -57,7 +57,7 @@ planets' gears behind the Circular Plate, the Moon phase
 cylinder and the cover in front of the dial, the cylinder's two arrangements, the pointers and stones, and the alternative
 moon-phase gears; then the whole machine: the case's clearances after the last part has moved,
 evidence tags after every part exists, and an audit to close. Before batch 7 because the credit
-line on exports (step 51) reads the evidence tags. Eighteen steps before its checks, far past
+line on exports (step 51) reads the evidence tags. Steps 28 to 48 before its checks, far past
 the 3–5 rule, kept together as one batch (owner, 2026-12-10), with a full `scripts/test.sh` run
 and a look at every reference picture after step 37, when the back half is done. Renumbered in
 whole numbers on 2026-12-10 (owner), and again on 2026-12-11 when the research passes added
