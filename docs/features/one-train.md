@@ -52,8 +52,8 @@ years.
 - Over the control channel: `scripts/control.sh train saros`, `… train all`.
 - Pictures and movies: `--render out.png --train moon`, `--video … --train venus`; `--train all`
   draws every part.
-- As text: `--train <output>`, with `--moon-phase` (and `--sun-distance`), `--calendar-ring` and
-  `--dragon-hand`, the only options that change which parts there are.
+- As text: `--train <output>`, with `--moon-phase` (and `--sun-distance`), `--calendar-ring`,
+  `--dragon-hand` and `--moon-cylinder`, the only options that change which parts there are.
 - As a flat drawing: `--layout <file.svg> --train <output>`, each gear's pitch circle where it
   stands, labelled with its name and teeth, and the same table below
   ([layout.md](layout.md#how-it-works-one-train)).

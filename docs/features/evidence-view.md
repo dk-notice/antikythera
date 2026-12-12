@@ -217,7 +217,9 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 - With hypothetical parts hidden, b1 and b2 lose the fixed tube they turn on, and the
   Date ring's tube stands alone on the Circular Plate.
 - Fragment C holds q1 and the Moon phase cylinder [W2006 pp.326–327; IAM2016 §3, p.73], drawn as
-  surviving. The Moon pointer and the phase sphere are classed reconstructed: the pointer's part
+  surviving. The rod across the cylinder's front, which the 2021 pictures draw and the fragment
+  doesn't have, is hypothetical; the arbor behind the disc, drawn instead with
+  `--moon-cylinder wright`, is reconstructed ([moon-cylinder.md](moon-cylinder.md)). The Moon pointer and the phase sphere are classed reconstructed: the pointer's part
   of the cylinder is missing [F2021-SI p.9] and the sphere has fallen out [W2006 p.327].
 
 ## Decisions

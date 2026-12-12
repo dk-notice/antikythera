@@ -97,7 +97,8 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   moved the superior planets' gears, which show in the same four pictures and in any drawing
   of Mars's, Jupiter's or Saturn's train.
 - **Pictures from before step 40's Moon phase cylinder and taller cover** (**Planned: the light
-  session before step 47**; 2026-12-11, step 40): step 40 made the two `moon-cylinder` pictures.
+  session before step 47**; 2026-12-11, step 40): step 40 made the two `moon-cylinder` pictures, and step 41 the cylinder's four (the rod across
+  the front is now the default, so every picture below shows the older arrangement too).
   Not re-made: every picture that shows the front's middle or the Front Cover (`front-dial.png`,
   whose caption says so, `ring-markings.png`, `lunar-ring.png`, `planets.png`, `covers.png`,
   `case.png`, `evidence-dials.png`, `front-cover-inscription.png`, `labels.png`,

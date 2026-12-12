@@ -79,6 +79,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | *Alternative reconstructions:* | | |
 | Calendar ring | 365 days, Egyptian (2021 model); 354 days, lunar (correction) | `calendar-ring 365\|354` |
 | Moon phase gearing | 2021 differential; Carman & Di Cocco (hypothetical), with the Sun distance (2 to 1000, read on Return) | `moon-phase …` |
+| Moon phase cylinder | Rod across the front (2021 model); Arbor behind the disc (Fragment C, Wright 2006) ([moon-cylinder.md](moon-cylinder.md)) | `moon-cylinder 2021\|wright` |
 | Planet calibration | Pin gears to a whole tooth (2021 model); Pin gears exactly (idealized) | `planet-calibration whole-tooth\|exact` |
 | Time | Faithful (2021 model); Re-anchored (modern sky), anchored to the date shown, with the anchor date and Re-anchor to Date Shown; for a date shown outside 3000 BC to AD 3000, Re-anchored greyed out while faithful and Re-anchor to Date Shown greyed out, with a note | `anchor faithful\|<date>` |
 | One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
@@ -105,6 +106,7 @@ fails if one changes. Each other choice departs from that model like this:
 |---|---|---|
 | Calendar ring: 354 days | A lunar calendar instead of the Egyptian 365-day year, read by a lunar-day pointer added for it (hypothetical); the hole counts favor it | Budiselic et al. 2020 [BTDR2020], Woan & Bayley 2024 [WB2024] |
 | Moon phase: Carman & Di Cocco | A pin-and-slot after the differential, showing the half moon where Aristarchus put it | Carman & Di Cocco 2016 [CDC2016] |
+| Moon phase cylinder: arbor behind the disc | The piece as it survives in Fragment C: the sphere in a hole at the drum's edge, its arbor in a groove behind the disc, where the 2021 pictures lay a rod across the front | Wright 2006 [W2006 pp.326–328] |
 | Planet calibration: exact | Each pin gear set exactly to its planet, which re-meshed gears can't be; 2021 says only that the planets were set to the sky on a chosen date, and whole teeth are what its gearing allows | Idealization (this app); whole teeth from Freeth & Jones 2012 [FJ2012 §3.9] |
 | Time: re-anchored | Every pointer set again to the modern sky on a chosen date, not left running from 205 BC | This app, with modern formulas ([re-anchor.md](re-anchor.md)) |
 | Dragon Hand: off | The 2021 model is drawn and built with it, though its authors call it "an option" with no physical evidence; off leaves it out | [F2021 Fig. 5b; F2021-SI §6.2.3, §6.2.5] |

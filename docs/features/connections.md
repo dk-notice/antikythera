@@ -18,7 +18,7 @@ central arbor                           reconstructed         turns with b3     
 Main Plate                              survives              fixed                               Main Plate batten
 case                                    survives              fixed                               itself
 Mercury follower                        hypothetical          pin and slot: Mercury pin           Mercury output tube
-q1                                      survives, Fragment C  meshes with b0                      Moon phase sphere arbor
+q1                                      survives, Fragment C  meshes with b0                      Moon phase sphere rod
 …
 
 Known gaps: none
@@ -44,7 +44,7 @@ shrink.
 ```
 
 It takes only the options that change what is drawn or how it is joined: `--moon-phase` (with
-`--sun-distance`), `--calendar-ring` and `--dragon-hand`. Any other option is refused. Every plate
+`--sun-distance`), `--calendar-ring`, `--dragon-hand` and `--moon-cylinder`. Any other option is refused. Every plate
 is counted as shown. The last line lists the parts the model has but doesn't draw with those
 options (the lunar-day pointer by default).
 
@@ -86,7 +86,9 @@ options (the lunar-day pointer by default).
   shafts and tubes come from their layouts.
 - **Some entries depend on the options.** With the Dragon Hand fitted, Mercury's tube and the
   lunar-day pointer's hub turn on the nodes' tube; without it, on the mean Sun's. Under
-  Carman & Di Cocco's phase gearing, nothing drawn turns the Moon phase sphere arbor.
+  Carman & Di Cocco's phase gearing, nothing drawn turns the Moon phase sphere's rod. The rod
+  itself is "Moon phase sphere rod" by default and "Moon phase sphere arbor", of another class,
+  with `--moon-cylinder wright`.
 - **The chains.** Follow the drives from a back pointer and you reach the crank knob: the
   Saros pointer turns with its bracket, the bracket's pin, the head cap, its arbor, arbor g, g1, which meshes with f2 … b2, which turns
   with b1, which meshes with a1, which turns with the axle, which turns with the knob, turned

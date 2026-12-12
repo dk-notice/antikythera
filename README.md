@@ -65,7 +65,7 @@ What comes next: [the plan](docs/plan.md).
 - **The reconstruction's open questions as settings:** the defaults are the 2021 model of Freeth
   et al. ([the list of alternatives](docs/features/window-and-commands.md#pure-2021-and-the-alternatives)),
   and the alternatives sit in their own section of the Settings panel: the 354-day lunar calendar ring instead of
-  the 365-day one, Carman & Di Cocco's Moon phase gearing, the planets' calibration, and the dials
+  the 365-day one, Carman & Di Cocco's Moon phase gearing, the Moon phase cylinder as it survives in Fragment C, the planets' calibration, and the dials
   running on from 205 BC (drifting as the real machine would) or re-anchored to the sky on a date
   you pick. The 2021 model's own settings come first: the Dragon Hand (fitted by default), and whether
   the spiral pointers and the calendar ring are reset automatically or by hand, as on the original.
@@ -84,7 +84,7 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
 - **Settings:** the bar's Settings button, or View → Show Settings (⌃⌘I), opens a panel with
   every reconstruction option (the leap step, the spiral pointers' reset and the Dragon Hand, the
   2021 model's; then, under Alternative reconstructions, closed at first, the calendar ring, the
-  Moon phase gearing, the planets' calibration and faithful or re-anchored time), one train shown
+  Moon phase gearing, the Moon phase cylinder, the planets' calibration and faithful or re-anchored time), one train shown
   alone, the exploded view, the cutaway, the evidence view, the labels, the lettering and the
   plates, each labelled hypothetical or a correction where it is one. The window keeps the
   reconstruction options, the evidence view, the labels, the lettering and the plates for the next launch (the train, the
@@ -130,7 +130,7 @@ scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from 
 The settings for the readout, pictures and movies are `--calendar-ring`, `--leap-step`,
 `--pointer-reset`, `--moon-phase`, `--planet-calibration`, `--dragon-hand` and `--anchor` (with their
 companions `--last-leap-step`, `--last-reset` and `--sun-distance`);
-pictures and movies also take `--plates`, `--train`, `--explode`, `--cutaway`, `--evidence`, `--hypothetical`, `--labels` and `--lettering`, and pictures `--parts` ([single parts](docs/features/single-parts.md)). Options given at launch count for that launch only;
+pictures and movies also take `--moon-cylinder`, `--plates`, `--train`, `--explode`, `--cutaway`, `--evidence`, `--hypothetical`, `--labels` and `--lettering`, and pictures `--parts` ([single parts](docs/features/single-parts.md)). Options given at launch count for that launch only;
 `--defaults` opens the window with the defaults and keeps nothing
 ([commands](docs/features/window-and-commands.md)).
 

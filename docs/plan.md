@@ -146,25 +146,6 @@ The front half, from the back forwards:
   before step 47). For step 42: the cylinder's spacer runs 10.5 to 12.5 mm from the axis, so
   the Dragon Hand's disc should reach past that. For step 43: Carman & Di Cocco's gears go
   inside the cylinder, between its disc and its rim's edge.
-- **41 — The Moon phase cylinder's two arrangements** (owner, 2026-12-11, on seeing step 40's
-  result): step 40 built the cylinder as Wright found it in Fragment C, with the sphere in the
-  edge hole and its arbor hidden behind the disc. No other model shows it so: the 2021 pictures
-  [F2021 Figs. 6f, 7], which most models copy, lay a rod across the drum's front from the dome
-  to the sphere and set the sphere on the drum's face. So:
-  - **The default becomes the 2021 look:** the rod on the front and the sphere on the face at
-    the edge, with no hole and no cheeks, on the same 60 mm drum (owner, 2026-12-11: Fragment
-    C's size in both arrangements; Mercury's ring stays widened). The rod's and sphere's sizes
-    and places are measured on Fig. 7 before the proposal (the rod is about 3.5 mm across
-    there, the sphere about 29 mm out on a 69 mm drum, by eye).
-  - **Wright's arrangement becomes a setting** under "Alternative reconstructions": what step
-    40 built, labelled with its source [W2006]. A field of `ReconstructionOptions`, with its
-    Settings panel group, command-line option, control command, saved setting, an entry in
-    `PartLabels.optionSets`, and a test wherever its output differs from the default.
-  - To settle in the proposal: how q1 and b0 drive a rod on the front (in the pictures the rod
-    runs out from under the dome); whether the dome's `plates` entry hides the rod; the
-    setting's name and wording; and the evidence class of the cylinder under the 2021 look,
-    which draws no hole.
-  - The front pictures are re-approved again. `moon-cylinder.md` shows both.
 - **42 — The front pointers and stones at Fig. 7's sizes** (owner, 2026-12-10, from the review
   of the indicators): sizes and shapes the text doesn't give, measured on [F2021 Fig. 7] at the
   paper's full resolution, scaled by the dial's 81 mm edge (by eye, to about 0.5 mm; measured
@@ -558,6 +539,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 38a | Show or hide single parts, a debugging aid: `parts only\|hide\|all` over the control channel and `--parts` for `--render`, by the names `Connections` gives every drawn part; not in the window's panels, not kept between launches ([single-parts.md](features/single-parts.md)). The D-plate drawn alone: its outline, both holes and its letters seen. |
 | 39 | The superior planets' gears at their full size: the layers behind the Circular Plate in the 2021 model's order as Supplementary Video S1 shows it (each pin gear on a hub, nearer the plate than its slot gear; Saturn's pair turned round), Jupiter's pin gear on Spoke B, modules 0.46 to 0.50 where Mars's train had 0.38 and Jupiter's slot and output gears 0.40 ([circular-plate.md](features/circular-plate.md)) |
 | 40 | The Moon phase cylinder as Fragment C has it: a drum 60 mm across with a 6.3 mm rim on the central arbor's squared end, the phase sphere in its edge hole 25.2 mm out, the Moon pointer on its rim, q1 and the sphere's arbor between two cheeks inside, the lost spacer on its back; Mercury's ring widened to meet it; the Earth's dome a half sphere on a collar; the Front Cover's moulding 38.3 mm high and moulded as [F2021-SI Fig. S5c] draws it ([moon-cylinder.md](features/moon-cylinder.md), [case.md](features/case.md)). |
+| 41 | The Moon phase cylinder's two arrangements: by default the 2021 pictures' look, a rod 3.7 mm across from under the dome to the phase sphere on the drum's face, q1 and b0 3.85 mm higher to drive it; as a setting under Alternative reconstructions (`--moon-cylinder wright`), step 40's cylinder as Wright found it in Fragment C; the same 60 mm drum in both, the rod classed hypothetical ([moon-cylinder.md](features/moon-cylinder.md)) |
 
 ## Batch-end checks
 

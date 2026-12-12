@@ -211,7 +211,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   The three re-approved with the zodiac turned the right way out, where only the zodiac ring and
   one Parapegma line changed (owner, 2026-12-10, step 29).
   The three re-approved with the Moon phase cylinder, the half-sphere dome and Mercury's wider
-  ring (owner, 2026-12-11, step 40).
+  ring (owner, 2026-12-11, step 40). The three re-approved with the rod across the cylinder's
+  front (owner, 2026-12-11, step 41).
   `ControlChannelTests/platesCommandShowsAndHidesThePlates` (every plate shown at
   first except the two covers; from the front, hiding the display changes the frame) and `LaunchOptionsTests`
   (`--render` takes `--leap-step` and `--moon-phase`; every plate but the two covers by default).
