@@ -65,7 +65,7 @@ Keeping it short without losing anything:
     left as a known limit (owner, 2026-12-11:
     [exploded-view.md](docs/features/exploded-view.md)). 45: evidence tags corrected
     ([evidence-view.md](docs/features/evidence-view.md)).
-  - Steps 36 and 38 to 46 left tweaks for the first light session before step 50
+  - Steps 36 and 38 to 46 left tweaks for the first light session before step 51
     (`docs/tweaks.md`).
   - 46: the fittings Price 1974 and Wright 2005 describe, each measured first on Fragment A's
     CT (a1, b1's hub, the fixed tube, k2's slot and stud, the bridge over k2, the back arbors).
@@ -82,17 +82,17 @@ Keeping it short without losing anything:
     design: fixed, a whole hand's grasp, turned and fluted, wood by default and bronze a setting
     (`knob wood|bronze`), not under the alternatives; the crank handle and the 2021 video's
     hand-wheel not drawn (owner, 2026-12-12: [crank.md](docs/features/crank.md)).
-  - Steps 36 and 38 to 47 left pictures for the second light session before step 50
+  - Steps 36 and 38 to 47 left pictures for the second light session before step 51
     (`docs/tweaks.md`).
   The count of `chosen` tags is a script, `scripts/count-chosen.py`, its line in every report
   (light session, 2026-12-12; `docs/howto.md`, "Project additions").
   Next: the parts audit (step 49), last so that it confirms everything is where it
-  should be (owner, 2026-12-11); then two light sessions (code, then pictures) and step 50's
+  should be (owner, 2026-12-11); then two light sessions (code, then pictures) and step 51's
   checks; then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   A review of the plan against the lists (2026-12-12, a light session) placed every parked
   item that fits a step: the audit checks places against the CT and the Moon phase cylinder
   against Carman & Di Cocco, and reports the count of chosen numbers; the light session before
-  step 50 split in two (all recommended, owner OK'd, 2026-12-12: `docs/plan.md`).
+  step 51 split in two (all recommended, owner OK'd, 2026-12-12: `docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 runs from step 28 to step 49 before its checks, far past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
@@ -100,7 +100,7 @@ Keeping it short without losing anything:
   the front from the back forwards; then the case, the tags and an audit) and renumbered in
   whole numbers, every later step moving up (owner, 2026-12-10), and again when steps 33 and 38
   were added, and when step 41 was (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
-  it, or with one of the two light sessions planned before step 50 or the one before step 54,
+  it, or with one of the two light sessions planned before step 51 or the one before step 55,
   except the GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended,
   owner OK'd, 2026-12-11 and 2026-12-12).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
@@ -166,7 +166,7 @@ Only what a step in any area must respect, one line each, with who decided and w
     its gears drawn since step 43.
     Freeth's four-gear version (same output as two gears) is not offered.
   - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
-    step 81, from the zodiac marks measured in [ECT2010] (in hand).
+    step 82, from the zodiac marks measured in [ECT2010] (in hand).
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.

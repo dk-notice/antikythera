@@ -18,7 +18,7 @@ on.
 | 1. Motion | 95 | Little left: about one session | About 97 |
 | 2. Parts | 70 | Steps 47 and 49, then batch 10 (Fidelity II) | About 85–90 |
 | 3. Guesses | 45 | Step 49, then batch 10 | About 70–75 |
-| 4. Coverage | 50 | Steps 79 and 81, then steps 82 and 83 | About 75 |
+| 4. Coverage | 50 | Steps 80 and 82, then steps 83 and 84 | About 75 |
 
 ### 1. Motion: what the dials read
 
@@ -57,7 +57,7 @@ Price and Wright describe, those without a size or a place are not drawn (`docs/
 since nobody has published the real uneven dividing tooth by tooth.
 
 **To raise it:** steps 47 and 49, two or three sessions, to about 80; then batch 10, Fidelity
-II, reading the CT part by part, perhaps five to ten sessions more, to about 85. Step 49 and
+II, reading the CT part by part, perhaps five to ten sessions more, to about 85. Step 50 and
 batch 10 commit what they measure as data with tests, so it stays measured. **Stop at about 85–90:** the CT's
 resolution, corrosion and the parts that don't survive set the limit.
 
@@ -91,14 +91,14 @@ phase cylinder as Wright found it. Exact planet calibration, re-anchored time an
 off are the app's own options, not other reconstructions, so they don't count here
 ([window-and-commands.md](features/window-and-commands.md#pure-2021-and-the-alternatives)).
 
-**Short of 100:** the uneven zodiac (planned, step 81), the ZigZag eclipse times (planned, step
-79), IJ2019's revised glyph scheme (`docs/ideas.md`), and the other front reconstructions:
+**Short of 100:** the uneven zodiac (planned, step 82), the ZigZag eclipse times (planned, step
+80), IJ2019's revised glyph scheme (`docs/ideas.md`), and the other front reconstructions:
 Wright's, Freeth & Jones 2012, Voulgaris et al.'s draconic gearing
 ([research.md](research.md#disputes-and-alternative-reconstructions)).
 
-**To raise it:** steps 79 and 81, two or three sessions, to about 65; then step 82 finds which
+**To raise it:** steps 80 and 82, two or three sessions, to about 65; then step 83 finds which
 other reconstructions can be built (IJ2019's glyph scheme, Voulgaris et al.'s epoch, the
-Freeth & Jones 2012 front) and step 83 builds them, one to three sessions. **Stop at about 75:** only the 2021 front has a complete open gear table; Wright's counts
+Freeth & Jones 2012 front) and step 84 builds them, one to three sessions. **Stop at about 75:** only the 2021 front has a complete open gear table; Wright's counts
 are in paywalled papers, and some rival proposals are preprints not peer reviewed.
 
 ## History
