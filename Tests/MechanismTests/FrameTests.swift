@@ -20,7 +20,7 @@ import Testing
 
     /// Points round a bracket's footprint (foot and lip), every 0.25 mm along its edges.
     static func outline(of bracket: Frame.Bracket) -> [PlanePoint] {
-        let w = Frame.bracketWidth / 2, near = Frame.lipInner, far = Frame.bracketFoot.upperBound
+        let w = Frame.bracketWidth / 2, near = Frame.lipInner, far = bracket.footOuter
         let across = stride(from: -w, through: w, by: 0.25), along = stride(from: near, through: far, by: 0.25)
         let local = across.flatMap { [($0, near), ($0, far)] } + along.flatMap { [(-w, $0), (w, $0)] }
         let a = bracket.direction * .pi / 180
@@ -109,15 +109,23 @@ import Testing
     }
 
     /// The brackets' lips reach in over b1's teeth, from outside its tips to inside them but
-    /// outside its root circle; their feet stand clear of the tips; each stands on the Main Plate
-    /// and the lip rests on b1's front face.
+    /// outside its root circle; their uprights stand clear of the tips; each stands on the Main
+    /// Plate, its foot lower than the lip and its rivets inside the foot, and the lip rests on b1's front face.
     @Test func bracketsHoldDownB1sTeeth() {
         let b1 = GearSpec.b1
         #expect(Frame.lipInner > b1.rootRadius && Frame.lipInner < b1.tipRadius)
-        #expect(Frame.bracketFoot.lowerBound > b1.tipRadius)
-        #expect(Frame.footSpan.lowerBound == BackLayout.mainPlateFront)
+        #expect(Frame.upright.lowerBound > b1.tipRadius)
+        #expect(Frame.footSpan.lowerBound == BackLayout.mainPlateFront && Frame.uprightSpan.lowerBound == BackLayout.mainPlateFront)
+        #expect(Frame.footSpan.upperBound < Frame.lipSpan.lowerBound, "the foot lies low, outside b1's tips")
         #expect(Frame.lipSpan.lowerBound == b1.thickness / 2)
-        #expect(Frame.footSpan.upperBound == Frame.lipSpan.upperBound)
+        #expect(Frame.uprightSpan.upperBound == Frame.lipSpan.upperBound)
+        for bracket in Frame.brackets {
+            #expect(bracket.footOuter > Frame.upright.upperBound, "\(bracket.name)")
+            for r in bracket.rivets {
+                #expect(r - Frame.rivetDiameter / 2 > Frame.upright.upperBound && r + Frame.rivetDiameter / 2 < bracket.footOuter,
+                        "\(bracket.name)'s rivet at \(r) mm")
+            }
+        }
         #expect(Frame.brackets.count == 4 && Frame.spacers.count == 5 && Frame.spacers.filter(\.isRiveted).count == 3)
     }
 
