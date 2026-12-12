@@ -122,6 +122,7 @@ Everything the window does also runs without it. With the downloaded app, the pr
 .build/release/Antikythera --connections                   # what drives and holds every part, and what isn't joined yet
 .build/release/Antikythera --train saros                   # the Saros dial's train from the crank, each gear's teeth and turns
 .build/release/Antikythera --render saros.png --view back --train saros   # ...drawn alone
+.build/release/Antikythera --render gearing.png --plates none --parts "hide Strap"   # a picture without one part (a debugging aid)
 .build/release/Antikythera --control                       # the window, listening for commands
 scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from a terminal
 ```
@@ -129,7 +130,7 @@ scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from 
 The settings for the readout, pictures and movies are `--calendar-ring`, `--leap-step`,
 `--pointer-reset`, `--moon-phase`, `--planet-calibration`, `--dragon-hand` and `--anchor` (with their
 companions `--last-leap-step`, `--last-reset` and `--sun-distance`);
-pictures and movies also take `--plates`, `--train`, `--explode`, `--cutaway`, `--evidence`, `--hypothetical`, `--labels` and `--lettering`. Options given at launch count for that launch only;
+pictures and movies also take `--plates`, `--train`, `--explode`, `--cutaway`, `--evidence`, `--hypothetical`, `--labels` and `--lettering`, and pictures `--parts` ([single parts](docs/features/single-parts.md)). Options given at launch count for that launch only;
 `--defaults` opens the window with the defaults and keeps nothing
 ([commands](docs/features/window-and-commands.md)).
 

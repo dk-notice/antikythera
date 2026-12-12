@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 38 done, the first of the front half; next is step 38a)
+Updated: 2026-12-11 (step 38a done, the debugging aid that shows or hides single parts; next is step 39)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -92,10 +92,13 @@ Keeping it short without losing anything:
   [front-gearing.md](docs/features/front-gearing.md)). It left two exploded-view bugs, proposed
   for step 43 and not yet agreed (`docs/bugs.md`, `docs/plan.md`), a note for step 39
   (Mercury's arbor ends stand in the Circular Plate's first layer), and pictures for the light
-  session before step 46 (`docs/tweaks.md`). A look after the merge saw both bugs and the
-  D-plate's round end and narrowing, not its lobe end or letters: no command hides one part.
-  Next: step 38a, a debugging command to show or hide single parts (recommended, owner OK'd,
-  2026-12-11), then step 39 (the superior planets' gears at
+  session before step 46 (`docs/tweaks.md`). Step 38a done: `parts only|hide|all` over the
+  control channel and `--parts` for `--render`, a debugging aid kept out of the window's panels
+  and not saved (recommended, owner OK'd, 2026-12-11:
+  [single-parts.md](docs/features/single-parts.md)); with it the D-plate was seen whole, its
+  letters too. A later step that changes a part others cover looks at it this way
+  (`docs/howto.md`, "Checking it works").
+  Next: step 39 (the superior planets' gears at
   their full size); then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has seventeen steps before its checks, past the 3–5 rule, kept together as one fidelity

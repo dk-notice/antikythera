@@ -70,6 +70,10 @@ import Mechanism
 /// or callippic; all, the default, draws every part. With `--layout` it draws the train flat
 /// (one output, not all); on its own it prints the train.
 ///
+/// `--parts "only <names>"|"hide <names>"|all` (`--render`) is a debugging aid: it draws only the
+/// parts named, or leaves them out, by the names `--connections` prints, with commas between
+/// (`PartFilter`): `--parts "hide Strap, r1"`; all, the default, draws every part.
+///
 /// `--explode <amount>` (`--render` and `--video`) draws the parts pulled apart along b1's axis
 /// (`ExplodedView`), from 0, assembled (the default), to 1, fully apart; `--explode <from>:<to>`
 /// (`--video` only) comes apart, or together, over the movie.
@@ -117,6 +121,8 @@ struct LaunchOptions: Equatable {
     var lettering = LetteringLanguage.greek
     /// `--train <output>`: only that train drawn; nil, every part.
     var train: Trains.Output?
+    /// `--parts`: the single parts drawn or left out (`PartFilter`); all by default.
+    var parts = PartFilter.all
     /// `--explode <amount>` with `--render`: how far apart the parts are drawn (`ExplodedView`).
     /// With `--video` the movie holds it, as a ramp.
     var exploded = ExplodedView.assembled
@@ -149,7 +155,7 @@ struct LaunchOptions: Equatable {
 
     static let usage = """
         usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [--train <output>|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <width>x<height>]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [--train <output>|all] [--parts "only <names>"|"hide <names>"|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <width>x<height>]
                Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --glyphs [--date <date>]
@@ -335,6 +341,13 @@ struct LaunchOptions: Equatable {
                 }
                 options.train = Trains.Output(rawValue: text)
                 givenTrain = true
+            case "--parts":
+                guard let text = rest.popFirst() else { return .failure(CommandError(PartFilter.optionNeeds)) }
+                switch PartFilter.parse(text) {
+                case .success(let filter): options.parts = filter
+                // A refused form is answered in the option's words; a refused name reads as it is.
+                case .failure(let error): return .failure(error == CommandError(PartFilter.needs) ? CommandError(PartFilter.optionNeeds) : error)
+                }
             case "--pointer-reset":
                 guard let text = rest.popFirst(), let manual = pointerReset(text) else {
                     return .failure(CommandError("--pointer-reset needs auto or manual"))
@@ -430,6 +443,9 @@ struct LaunchOptions: Equatable {
         }
         if render == nil && video == nil && arguments.contains("--size") {
             return .failure(CommandError("--size is for --render and --video only"))
+        }
+        if render == nil && arguments.contains("--parts") {
+            return .failure(CommandError("--parts is for --render; a window takes the parts command over --control"))
         }
         if render == nil && video == nil && arguments.contains("--explode") {
             return .failure(CommandError("--explode is for --render and --video"))

@@ -121,7 +121,7 @@ enum AntikytheraMain {
                                                         plates: options.plates, options: options.reconstruction(at: moment),
                                                         evidence: options.evidence, train: options.train,
                                                         exploded: options.exploded, cutaway: options.cutaway,
-                                                        labels: options.labels, lettering: options.lettering),
+                                                        labels: options.labels, lettering: options.lettering, only: options.parts),
                                             width: width, height: height)
     }
 }
