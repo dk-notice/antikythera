@@ -25,10 +25,12 @@ import Testing
 
     /// The Strap's 11° [F2021-SI p.37] against the short pillars that survive: the two at
     /// Spoke B have their middle 9.7° ± 2° anticlockwise of the spoke on the CT, so the drawn
-    /// pair's middle stands within 2° of that.
+    /// pair's middle stands within 2° of that. While the pillars stand under the Strap's corners
+    /// this moves with `FrontLayoutTests`' 11°; once step 52 puts them at their places on the CT,
+    /// it is what holds their direction.
     @Test func shortPillarsAtSpokeBMeetInTheCTsDirection() throws {
         let pair = FrontLayout.shortPillars.filter { $0.name.hasPrefix("short B") }
-        #expect(pair.count == 2)
+        try #require(pair.count == 2)
         let middle = PlanePoint(x: pair.map(\.position.x).reduce(0, +) / 2, y: pair.map(\.position.y).reduce(0, +) / 2)
         let direction = atan2(middle.x, middle.y) * 180 / .pi
         let anticlockwiseOfB = FrontGearLayout.spokeDirection(1) - direction
@@ -37,6 +39,8 @@ import Testing
 
     /// The short pillars' section: the cleaner of the two at Spoke B is 4.8 ± 0.4 mm across the
     /// rim and 4.0 ± 0.4 along it, turned as drawn (5.0 × 4.4 [F2021-SI §6.2.2; FJ2012 §4.2.1]).
+    /// The drawn 4.4 is at the edge of that reading (the crusted one reads 4.8); the 1e-9 only
+    /// absorbs floating-point rounding.
     @Test func shortPillarsAreAsThickAsOnTheCT() {
         for pillar in FrontLayout.shortPillars {
             #expect(abs(pillar.width - 4.8) <= 0.4 + 1e-9 && abs(pillar.depth - 4.0) <= 0.4 + 1e-9, "\(pillar.name)")
