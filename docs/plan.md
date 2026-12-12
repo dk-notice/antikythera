@@ -268,8 +268,8 @@ The whole machine:
     Spoke D mirrored (none survives there); what that does to the Strap's width (25.3 mm
     [F2021-SI p.36], "based on the separation of the short pillars") and the gears under it is
     settled at the step's proposal.
-  - b1's four brackets as the CT has them: a foot 13 to 16 mm long with two rivets, an upright
-    at its inner end and a lip reaching in to about 60 to 63 mm, 1.4 to 1.7 mm thick.
+  - b1's four brackets as the CT has them: a foot 8.5 to 16 mm long with two rivets, an upright
+    at its inner end and a lip reaching in to about 60 to 63 mm, 1.2 to 1.7 mm thick.
   - The spacer under d2: 16.5 to 24.9 mm from a center of its own 2.9 mm from d, open 141°
     towards e, 1.7 mm thick.
   - It rescores [accuracy.md](accuracy.md)'s measure 2 from what steps 50 to 52 measured.

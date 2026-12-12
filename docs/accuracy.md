@@ -95,7 +95,7 @@ off are the app's own options, not other reconstructions, so they don't count he
 ([window-and-commands.md](features/window-and-commands.md#pure-2021-and-the-alternatives)).
 
 **Short of 100:** the uneven zodiac (planned, step 84), the ZigZag eclipse times (planned, step
-81), IJ2019's revised glyph scheme (`docs/ideas.md`), and the other front reconstructions:
+82), IJ2019's revised glyph scheme (`docs/ideas.md`), and the other front reconstructions:
 Wright's, Freeth & Jones 2012, Voulgaris et al.'s draconic gearing
 ([research.md](research.md#disputes-and-alternative-reconstructions)).
 

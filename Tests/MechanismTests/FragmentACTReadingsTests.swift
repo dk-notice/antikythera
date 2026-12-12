@@ -56,7 +56,7 @@ import Testing
     }
 
     /// b1's brackets as wide as drawn: 6.2, 6.8, 6.2 and 6.0 mm across their metal core at
-    /// 66.5°, 116°, 234° and 303.5° (the crust adds 1 to 2.4 mm), so 6.3 ± 0.5.
+    /// 66.5°, 116°, 234° and 303.5° (the crust adds 0.1 to 2.4 mm), so 6.3 ± 0.5.
     @Test func bracketsAreAsWideAsOnTheCT() {
         #expect(abs(Frame.bracketWidth - 6.3) <= 0.5)  // [PAK2018], step 51
     }

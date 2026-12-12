@@ -128,7 +128,7 @@ arbors stay.
   meet is chosen: the middle of the overlap. The lower spacer's ends are the least sure on the CT.
 - The brackets' sizes and the spacers' widths within their measured ranges are chosen. No
   rivets are drawn. Step 51 measured the brackets on the CT: as wide as drawn
-  (`FragmentACTReadingsTests`), but each a block lying on the plate, its foot 13 to 16 mm long
+  (`FragmentACTReadingsTests`), but each a block lying on the plate, its foot 8.5 to 16 mm long
   with two rivets, an upright at its inner end and a lip reaching in to 60 to 63 mm, 1.2 to
   1.7 mm thick, Price's "shaped like an h" [P1974 p.28]; drawn 6 mm, a lip to 64.2 mm, 1.0 mm
   thick. Step 52 redraws them (docs/research.md, "The CT checks").

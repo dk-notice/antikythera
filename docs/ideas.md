@@ -39,7 +39,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
     firm evidence" [W2005a]; the model holds only f by the back plate (owner, 2026-12-10). Not
     a request to reopen.
 - **Gears lying face to face are hard to tell apart** (step 34, 2026-12-11; **Planned: step
-  72**, checked with its lighting, recommended, owner OK'd, 2026-12-12): with every gear
+  73**, checked with its lighting, recommended, owner OK'd, 2026-12-12): with every gear
   but b1 solid and the same bronze, a gear on top of a larger one shows only by its edge from
   straight behind. Possible: a darker line or soft shadow at a part's edge (contact shadows,
   ambient occlusion), which batch 11, "Real light", may bring anyway.

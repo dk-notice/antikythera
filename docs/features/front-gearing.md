@@ -280,7 +280,7 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
 - **The pillars on Fragment A's CT** (step 51; docs/research.md, "The CT checks"): three stand,
   all at Spoke B, one long and two short, and a long one's 4 mm remnant lies between B and C.
   The short pillars' section agrees (`FragmentACTReadingsTests`); their places, chosen under the
-  Strap's corners, stand 4 to 7 mm from the CT's and 20.3 mm apart where the CT's are 12.6, so
+  Strap's corners, stand 2 to 7 mm from the CT's and 20.3 mm apart where the CT's are 12.6, so
   step 52 moves them. Kept by the ranking, a paper outranking this project's reading
   (recommended, owner OK'd, 2026-12-12): the long pillar's 9.1 × 7.0 mm [F2021-SI §6.2.2]
   against the CT's 7.2 × 5.2, its place 45° from the spokes [FJ2012 §2.7.2] against the CT's

@@ -88,7 +88,7 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   now under it), `labels.png` (the page's command, cropped by eye) and both `circular-plate`
   pictures. To do: re-make the front dial's pictures.
 - **Pictures from before step 38's moved pin gears** (**Planned: the second light session before step
-  52**; 2026-12-11, step 38): step 38 re-made `front-gearing.png` and `main-drive-wheel.png`.
+  53**; 2026-12-11, step 38): step 38 re-made `front-gearing.png` and `main-drive-wheel.png`.
   Not re-made, and not checked for how much they differ: the other pictures that show the
   gearing between b1 and the Strap or the tubes (`cutaway-view.png`,
   `one-train.png`, `labels.png`, `layout-train-moon.svg`). To
@@ -138,7 +138,7 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   and either make `capture` wait for the easing or say so in `docs/howto.md`, "Checking it
   works".
 - **`--render` can't look closely at a part** (**Planned: the first light session before step
-  52**, recommended, owner OK'd, 2026-12-12; 2026-12-11, step 38a's check): it takes `--view front|back|side` only, so a
+  53**, recommended, owner OK'd, 2026-12-12; 2026-12-11, step 38a's check): it takes `--view front|back|side` only, so a
   close-up of one small part (the D-plate's letters, 2 mm high) needs a window, `camera` and
   `capture`. To do: a `--camera <yaw> <pitch> <distance> [<x> <y> <z>]` option for `--render`,
   read as the `camera` command is.

@@ -508,7 +508,7 @@ pictures are in `reference/PAK2018-CT/step51/` (outside git, `ASSETS.md`).
 | Spoke A's width | 15.9, 15.2, 14.6 (± 0.4) at 25, 35, 45 mm out | 15.0 [FJ2012 §2.6] | agrees, tested |
 | Spoke B's width | unreadable: corrosion swells both edges, a void at 25–30 mm | 15.0 | 17.3 [P1974 p.28] in step 52 |
 | Spoke C's width | 14.7 ± 0.6 at 22–26 and 36–38 mm; elsewhere corroded | 15.0 [FJ2012 §2.6] | agrees, tested |
-| Spoke D's width | 15.8, 16.5, 16.8 (± 0.4) at 30, 35, 45 mm | 15.0 | 17.3 [P1974 p.28] in step 52 |
+| Spoke D's width | 15.8, 16.5 (± 0.4), 16.8 (± 0.5) at 30, 35, 45 mm | 15.0 | 17.3 [P1974 p.28] in step 52 |
 | b1's rim, inner edge | 50.7 ± 0.5, wherever it is clean, in front of b1's middle as behind it, at least 15° from any spoke | 56.0, a 7.8 mm rim [FJ2012 §2.6] | FJ2012 kept |
 | Block on Spoke D | long side along the spoke, hole across it; 30.8 ± 0.2 out; 7.2 ± 0.3 long, no taper; 3.3 ± 0.3 across; 5.0 ± 0.3 high; hole 1.0 ± 0.3, 1.45 above the spoke's face | 31.8 out, 5.5 tapering to 5.0, 3.4, 5.0, hole 1.4 [F2021-SI Fig. S12d] | direction, height and depth agree, tested; length, place and hole kept at F2021-SI's (FJ2012's 7.3 matches the CT's length) |
 | Pillars standing | three, all at Spoke B: one long, two short; a long one's remnant, 4.1 mm high, between B and C (likely [F2021-SI Fig. S11g]'s) | four survive [F2021-SI p.31] | |
@@ -517,7 +517,7 @@ pictures are in `reference/PAK2018-CT/step51/` (outside git, `ASSETS.md`).
 | The Strap's angle | the short pair's middle 9.7° ± 2° anticlockwise of Spoke B | 11° [F2021-SI p.37] | agrees, tested |
 | Main Plate's side edge | the left one, x −76.6 ± 0.8 from the b–g line, y +48 to −92, 1° off parallel; the corroded surface | x −79 (158 wide [W2006 p.325]) | Wright kept |
 | Main Plate's lower end | y −95.0 ± 1.0, an original rounded edge for 8 mm by the corner; elsewhere broken 1 to 8 mm higher | −164.5 (chosen) | batch 7 |
-| b1's brackets | core 6.2, 6.8, 6.2, 6.0 wide; foot 12.8 to 15.6 long from 63.6–65.4 out; upright at its inner end; lip in to 59.8 to 62.6, 1.2 to 1.7 thick; two rivets each, 2.0–3.0 across (one in the first) | 6.0 wide, foot 6, lip to 64.2, 1.0 thick, no rivets (chosen) | width agrees, tested; the rest in step 52 |
+| b1's brackets | core 6.2, 6.8, 6.2, 6.0 wide; foot 8.5 to 15.6 long from 63.6–65.4 out (the shortest at 66.5°); upright at its inner end; lip in to 59.8 to 62.6, 1.2 to 1.7 thick; two rivets each, 1.8–3.0 across (one in the first) | 6.0 wide, foot 6, lip to 64.2, 1.0 thick, no rivets (chosen) | width agrees, tested; the rest in step 52 |
 | Spacer under d2 | 16.5 to 24.9 from a center 2.9 mm from d (towards 240°); open 141° ± 3° centered on 44° (e at 41°); 1.7 ± 0.3 thick | 24.6 to 27.6 from d, open 100° towards e, 1.42 thick (chosen) | thickness agrees, tested; the rest in step 52 |
 | Exeligmos dial | a circular step in brightness inside the plate's back face, 12.2 ± 0.4 over half the dial, centered on i's hole within 1 mm; may be a corrosion edge | 12.9 [F2008 Fig. 2] | F2008 kept |
 | Games dial | not in the scan: the back plate survives only round g, i and h | 12.1 [F2008 Fig. 2] | unchecked |
