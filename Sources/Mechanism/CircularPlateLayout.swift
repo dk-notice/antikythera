@@ -132,8 +132,8 @@ public enum CircularPlateLayout {
 
     /// Which way the pin gear's axis stands from the slot gear's, degrees clockwise from 12 on b1
     /// unturned: straight out along its spoke, as [F2021-SI Fig. S23a] draws all three and its
-    /// caption says ("outputs aligned on the spokes of b1"). Until step 39 Jupiter's was turned
-    /// 235° to clear Mars's gears, which then shared its layer.
+    /// caption says ("outputs aligned on the spokes of b1"). From step 7e until step 39 Jupiter's
+    /// was turned 235°: on the spoke, in that step's layers, its own 45 and 43 overlapped.
     public static func offsetDirection(_ planet: Planet.Name) -> Double {
         FrontGearLayout.spokeDirection(spoke(planet))  // [F2021-SI Fig. S23a, caption]
     }
@@ -159,7 +159,7 @@ public enum CircularPlateLayout {
     /// [F2021 Fig. 6b], the pin gear at the plate on a wide hub, and Mars's 38 and Jupiter's 45
     /// are stacked on the 64's arbor at the plate [F2021 Supplementary Video S1, 0:42 to 1:40,
     /// which shows the order the parts go on, in perspective: not which layer each stands in].
-    /// Of the four ways that leaves in five layers, only this one fits (chosen, step 39; a search
+    /// Of the four ways those three rules leave in five layers, only this one fits (chosen, step 39; a search
     /// over the pin gears' layers and the modules): Saturn's and Jupiter's small gears at the
     /// plate, Mars's one layer back beside Saturn's slot and output gears, so Mars's and
     /// Jupiter's pins each reach across a layer to their slot gears.

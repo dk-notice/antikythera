@@ -112,9 +112,9 @@ on a wide hub, and its slot gear on top; Mars's 38 and Jupiter's 45 share one ar
 the output gears stack at the center, the largest (Saturn's) first. The video is in perspective:
 it shows the order, not which layer each gear stands in. (Its captions "Jupiter" and "Saturn"
 appear over the other planet's gears, going by their sizes: the train with the 61 and 68 is
-captioned Jupiter.) With the outputs in layers 2, 3 and 4 and every pin gear nearer the plate
-than its slot gear, four ways are left to place the pin gears; only the one in the table above
-fits.
+captioned Jupiter.) With the outputs in layers 2, 3 and 4, every pin gear nearer the plate
+than its slot gear, and Mars's 38 and Jupiter's 45 in different layers on their shared arbor,
+four ways are left to place the pin gears; only the one in the table above fits.
 
 **Modules.** No module is published; [F2021-SI Fig. S23a] draws these gears at about 0.5. The
 modules are the largest, in steps of 0.01, that leave every part at least 0.4 mm clear (the
@@ -126,12 +126,18 @@ tests check only that nothing touches):
 | Jupiter | 0.50 | 0.50 |
 | Saturn | 0.46 | 0.46 |
 
-The surviving gears run from 0.42 to 0.58 [F2021-SI Table S8]. What keeps three of them under
-0.5: at 0.5 Saturn's slot gear reaches 0.25 mm past the plate's edge; Mars's 38, on the 64's
-arbor 30.25 mm out, shares layer 4 with Saturn's output gear and passes it by 0.41 mm; and
-Mars's pin gear, out on Spoke C, must pass inside the teeth of the crank's gear a1, which it does
-by 0.45 mm. Mars's 38 and Saturn's gears trade against each other: Mars's train at 0.42 would
-allow Saturn 0.48.
+The surviving gears run from 0.42 to 0.58 [F2021-SI Table S8]. What keeps Mars's and Saturn's
+under 0.5:
+
+- With every gear at 0.5, Saturn's slot gear reaches 0.25 mm past the plate's edge, and Mars's
+  38, on the 64's arbor 30.25 mm out, overlaps Saturn's output gear by 1.75 mm in layer 4,
+  which they share. As built they pass 0.41 mm apart. The two trade against each other: Mars's
+  train at 0.42 would allow Saturn's slot and output gears 0.48.
+- Saturn's 61 and 68 share layer 5, their axes 31.2 mm apart once the slot gear is placed: at
+  0.46 they pass 0.64 mm apart, at 0.47 they touch.
+- Mars's pin gear, out on Spoke C in a layer the crank's gear a1 reaches, must pass inside a1's
+  teeth: with Mars's slot and output gears at 0.50 it reaches 0.35 mm past them, at 0.49 it
+  passes 0.45 mm inside (`CrankTests/a1ClearsWhatTurnsOnB1`).
 
 **The sub-plate** holds the fixed 56 and is the bearing for the Date tube [F2021-SI p.50]. Its
 radius is the 56's root circle, so the 52 and the 64 pass clear of it as the plate carries them
@@ -187,7 +193,9 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 - `FrontGearingTests/fixedGearsDontTurn` covers the fixed 56.
 - `CircularPlateLayoutTests`: the true Sun's 56 on Spoke D at 41.2 mm, with the 52 clockwise of
   it; the 64 30.25 mm out, 136° from it; each slot gear on its spoke, each pin gear the offset o
-  from it; each superior pin inside its gear's root circle and in its slot, 0.3 mm short of either
+  from it, straight out along the spoke; the outputs in the order Mars, Jupiter, Saturn from the
+  follower, each slot gear on the Strap's side of its pin gear, every module within 0.42 to 0.58
+  (`superiorLayersFollowThe2021OrderAtSurvivingSizes`, step 39); each superior pin inside its gear's root circle and in its slot, 0.3 mm short of either
   end, the slot pointing at the pin, the slot inside the teeth and clear of the stud or hub; the
   front layer and sub-plate between the plate and the Front Plate, the five layers in the 9.7 mm;
   the true Sun's pin inside its follower's slot and the follower within asin(1/24) of its gear's
@@ -205,8 +213,8 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 - `ControlChannelTests/platesCommandShowsAndHidesThePlates`: every plate (the Earth's dome too) shown at first except the two covers;
   hiding the Circular Plate from the front changes the frame.
 - Four reference pictures re-approved in step 7d (owner, 2026-12-07), the three front ones again in
-  step 8e for the ring display's discs (owner, 2026-12-07) and in step 28 for its open rings; step 7e left them unchanged,
-  the front plate covering its gearing.
+  step 8e for the ring display's discs (owner, 2026-12-07) and in step 28 for its open rings; steps 7e and 39 left them unchanged,
+  the front plate covering this gearing.
 - The pin set on the wrong side of its gear (180° off) failed
   `trueSunFollowerPointsWhereThePointerDoes`, the pointer wandering 6.3° from its follower
   (one-off, step 7d).
@@ -235,8 +243,9 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   end without giving sizes.
 - Calibrating a superior planet by whole teeth re-meshes its pin gear on the original; here the
   pin moves on its gear and the teeth stay put, as for Mercury and Venus.
-- Saturn's gears are at module 0.46 and Mars's small ones at 0.48, where [F2021-SI Fig. S23a]
-  draws about 0.5 (by eye): Saturn's 86 is 20.2 mm in radius to the tips against about 22 there.
+- Saturn's gears are at module 0.46, Mars's small ones at 0.48 and its slot and output gears at
+  0.49, where [F2021-SI Fig. S23a] draws about 0.5 (by eye): Saturn's 86 is 20.2 mm in radius
+  to the tips against about 22 there.
 - Mars's and Jupiter's pins and slot-gear studs are 3.7 mm long, across a layer: the 2021 model
   may avoid that with layers of its own that the video doesn't show.
 - The studs' ends are plain: [F2021 Fig. 6b] and Video S1 draw each ending in a boss with a pin
@@ -261,8 +270,8 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   gear passes a1). Moving the 52 or the 64 instead would undo the measured places (step 7e).
 - **Jupiter's pin gear straight out along Spoke B** (owner, 2026-12-11, step 39), as [F2021-SI
   Fig. S23a] draws it; turned 235° from step 7e until then.
-- **Stepped studs** for the pin-and-slot pairs, the pin gear on the hub (step 7e for Mars; all
-  three since step 39).
+- **Stepped studs** for the pin-and-slot pairs, the pin gear on the hub (step 7e for Mars and
+  Jupiter; Saturn's since step 39).
 - **The Circular Plate is a plate in the plates setting,** shown by default, so the gearing on b1
   can still be seen (owner, 2026-12-07).
 - **The sub-plate held by a bar riveted to the Front Plate's back,** always drawn, pale, as our

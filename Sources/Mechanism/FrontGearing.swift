@@ -100,10 +100,11 @@ public enum FrontGearing {
     /// 64's or the 52's arbor, the idler 40, the pin gear, then the slot gear and the equal output
     /// gear at the center. No module is published; [F2021-SI Fig. S23a] draws them all at about
     /// 0.5. At exactly 0.5 Saturn's slot gear reaches 0.25 mm past the plate's edge, and Mars's
-    /// 38, on the 64's arbor 30.25 mm out (step 7d), overlaps Saturn's output gear, whose layer it
+    /// 38, on the 64's arbor 30.25 mm out (step 7e), overlaps Saturn's output gear, whose layer it
     /// shares (`CircularPlateLayout.pinLayer`). So Saturn's gears and Mars's small ones are a
     /// little under: the largest, in steps of 0.01, that leave every part at least 0.4 mm clear
-    /// (a search, step 39; `CircularPlateLayoutTests` checks nothing touches). Mars's slot and
+    /// (a search, step 39; `CircularPlateLayoutTests` checks nothing touches); Saturn's 61 and 68,
+    /// in one layer, touch at 0.47. Mars's slot and
     /// output gears are at 0.49 so its pin gear, out on Spoke C in a layer a1 reaches, passes
     /// inside a1's teeth by 0.45 mm (`CrankTests/a1ClearsWhatTurnsOnB1`). All are inside the
     /// surviving gears' 0.42 to 0.58 [F2021-SI Table S8]; until step 39 the layers of step 7e
@@ -144,7 +145,7 @@ public enum FrontGearing {
                 GearSpec.hypothetical(labels.idler, train.teeth[3], pitch: Double(train.teeth[3]) * m.train / 2),
                 GearSpec.hypothetical(labels.pinGear, train.teeth[4], pitch: Double(train.teeth[4]) * m.train / 2),
                 GearSpec.hypothetical(labels.slotGear, out, pitch: Double(out) * m.output / 2),
-                GearSpec.hypothetical(labels.output, out, pitch: Double(out) * m.output / 2)]  // chosen modules (step 7e)
+                GearSpec.hypothetical(labels.output, out, pitch: Double(out) * m.output / 2)]  // chosen modules (step 39)
     }
 
     /// A superior planet's gears with their turns relative to b1. The slot gear and the output gear

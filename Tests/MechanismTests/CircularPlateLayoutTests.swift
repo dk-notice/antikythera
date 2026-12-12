@@ -34,9 +34,29 @@ import Testing
             let slot = FrontGearLayout.center(of: t.slotGear), pinGear = FrontGearLayout.center(of: t.pinGear)
             #expect(abs(FrontGearAngles.direction(of: slot) - FrontGearLayout.spokeDirection(spoke).truncatingRemainder(dividingBy: 360)) < 1e-9)
             #expect(abs(slot.distance(to: pinGear) - Planet.Train.of(planet).baseDistance) < 1e-9, "\(planet)")  // [F2021-SI Table S9]
+            // Straight out along the spoke, Jupiter's too [F2021-SI Fig. S23a] (owner, 2026-12-11).
             #expect(abs(FrontGearAngles.direction(of: PlanePoint(x: pinGear.x - slot.x, y: pinGear.y - slot.y))
-                        - CircularPlateLayout.offsetDirection(planet).truncatingRemainder(dividingBy: 360)) < 1e-9)
+                        - FrontGearLayout.spokeDirection(spoke).truncatingRemainder(dividingBy: 360)) < 1e-9, "\(planet)")
             #expect(FrontGearLayout.center(of: t.third) == FrontGearLayout.center(of: t.second))
+        }
+    }
+
+    /// The layers follow the 2021 model as far as it is known (step 39): from the true Sun's
+    /// follower the outputs run Mars, Jupiter, Saturn [F2021-SI §6.2.3], and each slot gear is on
+    /// the Strap's side of its pin gear [F2021 Fig. 6b; Supplementary Video S1]. Every module is
+    /// inside the surviving gears' range, 0.42 to 0.58 [F2021-SI Table S8].
+    @Test func superiorLayersFollowThe2021OrderAtSurvivingSizes() {
+        let layout = CircularPlateLayout.self
+        #expect(layout.followerLayer < layout.slotLayer(.mars))
+        #expect(layout.slotLayer(.mars) < layout.slotLayer(.jupiter) && layout.slotLayer(.jupiter) < layout.slotLayer(.saturn))
+        for planet in FrontGearing.superiorPlanets {
+            #expect(layout.slotLayer(planet) < layout.pinLayer(planet), "\(planet)")
+            #expect(layout.pinGearIsOnHub(planet), "\(planet)")
+            let t = FrontGearing.superiorTrain(planet)
+            for label in [t.third, t.idler, t.pinGear, t.slotGear, t.output] {
+                let module = FrontGearing.gear(label).spec.module
+                #expect((0.42...0.58).contains(module), "\(label) at module \(module)")  // [F2021-SI Table S8]
+            }
         }
     }
 
