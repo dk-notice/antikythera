@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 38a done, the debugging aid that shows or hides single parts; next is step 39)
+Updated: 2026-12-11 (step 39 done, the superior planets' gears at their full size; next is step 40)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -97,9 +97,15 @@ Keeping it short without losing anything:
   and not saved (recommended, owner OK'd, 2026-12-11:
   [single-parts.md](docs/features/single-parts.md)); with it the D-plate was seen whole, its
   letters too. A later step that changes a part others cover looks at it this way
-  (`docs/howto.md`, "Checking it works").
-  Next: step 39 (the superior planets' gears at
-  their full size); then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
+  (`docs/howto.md`, "Checking it works"). Step 39 done: the layers behind the Circular Plate in
+  the 2021 model's order as the paper's Video S1 shows it (each pin gear on a hub, nearer the
+  plate than its slot gear; Saturn's pair turned round), Jupiter's pin gear on Spoke B, modules
+  0.46 to 0.50 (recommended, owner OK'd, 2026-12-11:
+  [circular-plate.md](docs/features/circular-plate.md)). It left the studs' pinned ends,
+  proposed and not yet agreed (`docs/plan.md`, step 39), and pictures for the light session
+  before step 46 (`docs/tweaks.md`).
+  Next: step 40 (the Moon phase cylinder as Fragment C has it); then the rest of batch 6 and
+  batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has seventeen steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
@@ -240,6 +246,10 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   `FrontGearLayout.strapBearings`, whose ends stand in front of it: a part put in the Circular
   Plate's first layer keeps `CircularPlateLayoutTests/nothingCollides` passing. A new pin or rivet on a part in a collision test joins that test's parts
   (`CircularPlateLayoutTests.parts` has the pillars' pins).
+- Behind the Circular Plate the superior planets' layers keep the 2021 order and their modules
+  the surviving gears' range (`CircularPlateLayoutTests/superiorLayersFollowThe2021OrderAtSurvivingSizes`),
+  and Mars's pin gear, in a layer a1 reaches, stays inside a1's teeth
+  (`CrankTests/a1ClearsWhatTurnsOnB1`): a part moved into layers 2 to 5 makes room some other way.
 - A new back part deeper than the spiral pointers' brackets must move the Back Cover with it:
   the cover's place is `SpiralPointerFixing.reach` and 0.3 mm (`CoverClearanceTests` fails
   otherwise).
@@ -303,6 +313,12 @@ Changes to how we work that aren't specific to this project, to copy back into
   measured on the drawing") is measured before the proposal, not during the build. (Step 37's
   measurement showed the item's premise was wrong, so it was dropped at the proposal instead of
   after building; Claude's own reading of it, 2026-12-11.)
+- The guard: refuse `git commit` on `main` (a merge commit apart), and `/next-step`, step 3:
+  check the branch before the first commit. (In step 39 something switched the shared checkout
+  back to `main` a minute after the step branch was made, so two commits landed on local
+  `main`; found at the review, when the branch's diff was empty, and repaired by moving the
+  branch to them and `main` back to GitHub's. What switched it was not found: no script of the
+  project does. Claude's own reading of it, 2026-12-11.)
 
 ## Where things are
 
