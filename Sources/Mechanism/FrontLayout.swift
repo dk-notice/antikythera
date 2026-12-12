@@ -37,9 +37,11 @@ public enum FrontLayout {
     static let fittedInner = 32.2011, fittedMiddle = 35.6410, fittedOuter = 39.1997, fittedHoles = 36.8718  // [CE2019 p.633 n.9]
     static let scale = dialRadius / fittedOuter
 
-    /// The zodiac's inner edge, 66.54 mm (Price had 62.5 [ECT2010 p.24]).
+    /// The zodiac's inner edge, 66.54 mm (Price had 62.5 [ECT2010 p.24]); IAM2016's cutout is
+    /// 132 mm across [IAM2016 §3 (2)], 66.0, which agrees within its whole millimeters.
     public static let zodiacInner = fittedInner * scale     // [CE2019 n.9] scaled by [IAM2016 §1.5 (7)]
-    /// The boundary between the zodiac and the calendar ring outside it, 73.65 mm.
+    /// The boundary between the zodiac and the calendar ring outside it, 73.65 mm; IAM2016's
+    /// ring sinks from 146 mm across [IAM2016 §3 (2)], 73.0, which agrees within its millimeters.
     public static let calendarInner = fittedMiddle * scale  // [CE2019 n.9] scaled by [IAM2016 §1.5 (7)]
     /// The circle of holes under the calendar ring, which a pin through the ring sits in, 76.19 mm
     /// (IAM2016 fits 74.0 ± 3 [IAM2016 §1.5 (7)]).
@@ -89,7 +91,7 @@ public enum FrontLayout {
     /// twelve sign names, whose middles fall on average 0.9° from 15°, 45°, … 345°. The signs run
     /// clockwise [F2021 Fig. 7; V2026-FCI-SM §S6.2], so Chelai and Skorpios fall at the lower left, where
     /// Fragment C, the dial's lower left corner [IAM2016 §1.5 (7)], preserves them.
-    public static let zodiacZero = Fraction(0)  // measured on [F2021 Fig. 7] (step 3b)
+    public static let zodiacZero = Fraction(0)  // [IAM2016 §3.2, §3.9]: Aries "straight upwards"; F2021 Fig. 7 agrees (step 3b)
 
     /// The direction on the plate of an ecliptic longitude in degrees: clockwise from 12 seen from
     /// the front, 0 ..< 360.
@@ -235,10 +237,11 @@ public enum FrontLayout {
         -plateWidth / 2, plateWidth / 2, BackLayout.plate.minY, -(dialRadius + dialMargin))
 
     /// The front plates' thickness, taken as the back plate's (`BackLayout.plateThickness`).
-    public static let plateThickness = BackLayout.plateThickness  // chosen (step 4a)
+    public static let plateThickness = BackLayout.plateThickness  // [P1974 p.20], pre-CT (step 4a)
     /// The gap between the long pillars' tops, the frontmost part on b1, and the front plates'
-    /// back face. No paper gives the depth from b1 to the front plates.
-    public static let plateGap = 1.0  // chosen: not published (step 4a)
+    /// back face. No paper gives it; the front plates stand 39.75 mm from the Main Plate's front,
+    /// within Price's "ca. 40 mm" for the front assembly [P1974 p.20].
+    public static let plateGap = 1.0  // chosen: bounded by [P1974 p.20] (step 4a)
     /// The front plates' middle plane, millimeters along +Z from b1's middle.
     public static let plateMiddle = GearSpec.b1.thickness / 2 + longHeight + plateGap + plateThickness / 2
     /// The front plates' front and back faces.

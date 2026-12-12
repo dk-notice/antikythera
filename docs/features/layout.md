@@ -282,7 +282,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   unlabelled, their names running across the drawing; a train's drawing names them.
 - A train's drawing shows pitch circles, not teeth, and not which layer a gear turns in: gears on
   one axis lie inside one another. Each gear's layer, and the trains as a diagram, are later steps
-  (the exploded view, step 19; the gear-train schematic, step 63).
+  (the exploded view, step 19; the gear-train schematic, step 64).
 - A planet's opposition stone isn't marked in a train's drawing, only its stone.
 - On Carman's date, 22 February 193 BC [C2017], the Metonic pointer is 0.14 through cell 143,
   4.15 days into the month, its 5th day, where Carman reads the 6th; the Exeligmos pointer is
@@ -325,9 +325,11 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - `--layout` draws the back face; `--face front` the front (step 3b).
 - Zodiac and calendar radii: CE2019's proportions scaled to IAM2016's 81 mm edge, not IAM2016's
   74.0 mm hole circle alone (owner, 2026-12-06). Price's 62.5 mm zodiac edge is not used.
+  IAM2016's own numbers, 66.0, 73.0 and 74.0 ± 3 mm [IAM2016 §3 (2), §1.5 (7)], agree with
+  them within its error, so they stand (owner, 2026-12-12, step 49's audit).
 - Planet ring radii measured on the 2021 display [F2021 Fig. 7], not spaced evenly (owner,
   2026-12-06).
-- The zodiac's 0° straight up, measured on [F2021 Fig. 7] (step 3b).
+- The zodiac's 0° straight up: Aries points "straight upwards" [IAM2016 §3.2, §3.9], and F2021 Fig. 7 agrees (step 3b; source found by the step 49 audit).
 - The Date pointer stands on b1 along Spoke A (chosen: not published); b1's angle follows from it
   so the pointer reads the mean Sun (owner, 2026-12-06).
 - Short pillars under the Strap's corners (step 3b), the Strap 11° anticlockwise of Spokes B and D,

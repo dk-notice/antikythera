@@ -141,7 +141,7 @@ was 7.0 mm high). The `dome` plates entry shows or hides it.
 - **Read by the true Sun pointer, placed from the mean Sun.** The planets' trains ride on the mean
   Sun, so each mark is where the mean Sun stands at the event. The true Sun pointer passes it up to
   its eccentre's 2.39° early or late, differently each cycle.
-- **The dome's** radius is measured on Fig. 7 and its shape taken from Fig. 6f by eye; its collar's
+- **The dome's** radius follows Fig. 7's drawing (chosen) and its shape taken from Fig. 6f by eye; its collar's
   height, shell, post and how it is held are chosen.
 - The marks are placed for the calibration in use: with the exact calibration or a re-anchor they
   move by up to a few degrees, as if engraved after that calibration.

@@ -73,7 +73,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case backArbor
         /// The stepped stud k1 and k2 turn on, planted in e3: "the two wheels are mounted on a
         /// stepped stud, so that they turn about different centres", "seen only by radiography"
-        /// [W2005b p.61]. Its sizes as drawn are chosen (step 46).
+        /// [W2005b p.61]. Its widths are measured on the CT (ours, step 46).
         case lunarTableStud
         /// The block on e3's back beside k1, with a peg through it: seen on Fragment A's CT
         /// (ours, step 46), in no paper read here (`LunarTable.block`, step 47).

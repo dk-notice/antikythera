@@ -188,6 +188,13 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
 
 ## Decisions
 
+- Twelve chosen sizes replaced by Carman & Di Cocco's CT measurements of the piece [CDC2016
+  §1] times the 0.9 of their note 8, drawn in step 50: the disc's thickness, the squared
+  hole's 19.5° turn, the cheeks' width, height (with their holders), place along the arbor and
+  cross-pin, the spacer's radii, center and opening, the arbor's tip beyond q1, the sphere's
+  arbor, and q1's band of teeth. Not taken for now (batch 10): q1 about 4.7 mm deep in all, its
+  window in the disc, the arbor's slot, its collar and pipe (recommended, owner OK'd,
+  2026-12-12, step 49's audit; the comparison is in `docs/testing.md`, "The parts audit").
 - The cylinder at Wright's 60 mm and 6.3 mm, not IAM2016's 65 and 7 or the 69 mm of the 2021
   pictures (owner, 2026-12-10, step 30; built in step 40).
 - The sphere's arbor behind the disc, in its groove between the cheeks, as Wright describes the

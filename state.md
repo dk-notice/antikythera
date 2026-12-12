@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-12 (step 48 done; next is step 49, the parts audit)
+Updated: 2026-12-12 (step 49 done; next is step 50, measured and tested)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -65,7 +65,7 @@ Keeping it short without losing anything:
     left as a known limit (owner, 2026-12-11:
     [exploded-view.md](docs/features/exploded-view.md)). 45: evidence tags corrected
     ([evidence-view.md](docs/features/evidence-view.md)).
-  - Steps 36 and 38 to 46 left tweaks for the first light session before step 50
+  - Steps 36 and 38 to 46 left tweaks for the first light session before step 51
     (`docs/tweaks.md`).
   - 46: the fittings Price 1974 and Wright 2005 describe, each measured first on Fragment A's
     CT (a1, b1's hub, the fixed tube, k2's slot and stud, the bridge over k2, the back arbors).
@@ -82,25 +82,35 @@ Keeping it short without losing anything:
     design: fixed, a whole hand's grasp, turned and fluted, wood by default and bronze a setting
     (`knob wood|bronze`), not under the alternatives; the crank handle and the 2021 video's
     hand-wheel not drawn (owner, 2026-12-12: [crank.md](docs/features/crank.md)).
-  - Steps 36 and 38 to 47 left pictures for the second light session before step 50
+  - 49: the parts audit, split at its proposal from step 50, the CT checks and measured data
+    (recommended, owner OK'd, 2026-12-12). 255 parts read; tags fixed, no part moved; its
+    table, the Moon cylinder against Carman & Di Cocco and the sorted count are in
+    [testing.md](docs/testing.md#the-parts-audit); step 50's work order is under step 50 in
+    `docs/plan.md`. Decided that day (recommended, owner OK'd): the front rings' radii kept,
+    agreeing with IAM2016 within its error ([layout.md](docs/features/layout.md)); the Main
+    Plate one 2.0 mm sheet from the CT ([frame.md](docs/features/frame.md)); the case's walls at
+    Price's 6.0 mm ([case.md](docs/features/case.md)) and twelve of Carman & Di Cocco's sizes
+    ([moon-cylinder.md](docs/features/moon-cylinder.md)), both for step 50 to draw.
+    [accuracy.md](docs/accuracy.md) rescored: motion 95 (nothing left to compare), parts 72,
+    guesses 40 (the doc comments' free picks counted for the first time).
+  - Steps 36 and 38 to 47 left pictures for the second light session before step 51
     (`docs/tweaks.md`).
   The count of `chosen` tags is a script, `scripts/count-chosen.py`, its line in every report
   (light session, 2026-12-12; `docs/howto.md`, "Project additions").
-  Next: the parts audit (step 49), last so that it confirms everything is where it
-  should be (owner, 2026-12-11); then two light sessions (code, then pictures) and step 50's
-  checks; then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
-  A review of the plan against the lists (2026-12-12, a light session) placed every parked
-  item that fits a step: the audit checks places against the CT and the Moon phase cylinder
-  against Carman & Di Cocco, and reports the count of chosen numbers; the light session before
-  step 50 split in two (all recommended, owner OK'd, 2026-12-12: `docs/plan.md`).
+  Next: step 50, measured and tested: step 49's work order checked on the CT and drawn, each
+  measurement committed as data with a test; its proposal asks about k2's slot (1.8 mm on the
+  CT, wider than the tooth-root rule allows) and wood against the Main Plate's edge. Then two
+  light sessions (code, then pictures) and step 51's checks; then batch 7 (v1.0), "Ready for
+  release" (`docs/plan.md`). The light session before step 51 was split in two (recommended,
+  owner OK'd, 2026-12-12).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
-  2026-12-10); batch 6 runs from step 28 to step 49 before its checks, far past the 3–5 rule, kept together as one fidelity
+  2026-12-10); batch 6 runs from step 28 to step 50 before its checks, far past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
   reordered to build up (axes, shafts and tubes, gears, pointers, b1's details, markings; then
   the front from the back forwards; then the case, the tags and an audit) and renumbered in
   whole numbers, every later step moving up (owner, 2026-12-10), and again when steps 33 and 38
   were added, and when step 41 was (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
-  it, or with one of the two light sessions planned before step 50 or the one before step 54,
+  it, or with one of the two light sessions planned before step 51 or the one before step 55,
   except the GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended,
   owner OK'd, 2026-12-11 and 2026-12-12).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
@@ -111,7 +121,7 @@ Keeping it short without losing anything:
   it found wrong or open went to step 30 (the shared numbers and the chosen back axes, done) and
   is in steps 31 (the four back axes, moved), 32 (tubes and arbors), 39 (the superior planets'
   gears), 40 (the Moon cylinder, the moulding) and 42 (the front pointers and stones); step 49
-  repeats the review as an audit.
+  repeated it as an audit.
 - A test-suite review (2026-12-10, not a numbered step): a full run's tests 253.6 s to 19.7 s
   (one shared scene for the App tests, a faster label test), eight duplicate tests removed,
   `scripts/test.sh` with its own build folder, one run at a time and a 60 s budget
@@ -154,10 +164,10 @@ Only what a step in any area must respect, one line each, with who decided and w
   decision (the Moon phase cylinder's rod; the Sun's rays, the Dragon Hand's disc and four
   arms to a ring: owner, 2026-12-11). Where this project's CT reading clearly contradicts Price
   1974, the CT's size is drawn, for the parts the owner agreed (a1's socket, b1's hub, the
-  bridge over k2: owner, 2026-12-12); elsewhere Price still outranks it. Step 49 admits
+  bridge over k2; the Main Plate's thickness: owner, 2026-12-12); elsewhere Price still outranks it. Step 49 admitted
   Carman & Di Cocco's CT measurements for the Moon phase cylinder's chosen sizes only, ranked
-  with this project's own CT reading (recommended, owner OK'd, 2026-12-12; `research.md`'s
-  ranking gets the line when step 49 applies it). All other papers serve only the alternatives and the
+  with this project's own CT reading (recommended, owner OK'd, 2026-12-12; in `research.md`'s
+  ranking since step 49). All other papers serve only the alternatives and the
   tests ([research.md](docs/research.md#the-reference-set-which-source-settles-a-part)).
 - Mechanics settled before building (owner, 2026-12-06), each a setting where it says so, all in
   one options value (`CLAUDE.md`, "Architecture"):
@@ -166,7 +176,7 @@ Only what a step in any area must respect, one line each, with who decided and w
     its gears drawn since step 43.
     Freeth's four-gear version (same output as two gears) is not offered.
   - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
-    step 81, from the zodiac marks measured in [ECT2010] (in hand).
+    step 82, from the zodiac marks measured in [ECT2010] (in hand).
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.
@@ -338,7 +348,7 @@ Changes to how we work that aren't specific to this project, to copy back into
 | `docs/how-it-works.md` | Terms, folders, layers |
 | `docs/howto.md` | Build and run, testing, writing a test, checking it works, reading by kind of step, docs for a step, checking a cleanup, undoing a step, batch-end checks, project additions |
 | `docs/testing.md` | What's tested and what isn't |
-| `docs/accuracy.md` | Four estimated scores of how accurate the model is (motion, parts, guesses, coverage), what would raise each and where to stop, with their history; rescored at step 49 and each batch's end (owner, 2026-12-12) |
+| `docs/accuracy.md` | Four estimated scores of how accurate the model is (motion, parts, guesses, coverage), what would raise each and where to stop, with their history; rescored at steps 49 and 50 and each batch's end (owner, 2026-12-12) |
 | `docs/ideas.md`, `docs/bugs.md`, `docs/tweaks.md` | Parked ideas, known bugs, tiny changes |
 | `ASSETS.md` | Outside material, its license, where the papers in `reference/` come from, and reading them |
 | `CHANGELOG.md` | What each version adds; its section is the release's notes |

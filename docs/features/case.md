@@ -223,6 +223,9 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 
 ## Decisions
 
+- The walls 6.0 mm thick, Price's "about 6.0 mm" [P1974 p.15], over the 4 mm of a general
+  book [J2017 ch.3 p.52], which is no ranked source; drawn in step 50 (recommended, owner OK'd,
+  2026-12-12, step 49's audit).
 - The 2021 model's simple box: front and back faces the plates' size, not Price's and Wright's
   stepped case, which leaves no room for the Parapegma Plates [F2021-SI §6.1.3] (step 23a).
 - The case shown by default, one more item under View → Plates (owner, 2026-12-08).

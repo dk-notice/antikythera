@@ -87,7 +87,7 @@ public enum CircularPlateLayout {
     /// spokes [F2021-SI p.51], and says the true Sun mechanism is "in line with Spoke D"
     /// [F2021-SI p.49]. Its distance, 41.2 mm, is measured on F2021 Fig. 6a (the 56's axis from
     /// the center over the plate's 65 mm radius).
-    static let trueSunAxis = PlanePoint.origin.moved(41.2, clockwiseFromTwelve: FrontGearLayout.spokeDirection(3))  // measured on [F2021 Fig. 6a]; Spoke D [F2021-SI p.49]
+    static let trueSunAxis = PlanePoint.origin.moved(41.2, clockwiseFromTwelve: FrontGearLayout.spokeDirection(3))  // chosen: as [F2021 Fig. 6a] draws it; Spoke D [F2021-SI p.49]
 
     /// The 52 meshes both 56s. Of the two places that do, the one clockwise of the true Sun's 56,
     /// seen from the front, as F2021 Fig. 6a draws it.
@@ -106,7 +106,7 @@ public enum CircularPlateLayout {
     /// of the true Sun's 56 (137° clockwise from the figure's top, the 56 at 273°); set where it
     /// meshes the fixed 56, 30.25 mm out.
     static let axis64 = PlanePoint.origin.moved(FrontGearLayout.distance("fixed gear 56", "gear 64"),
-                                                     clockwiseFromTwelve: FrontGearLayout.spokeDirection(3) - 136)  // measured on [F2021 Fig. 6a] (step 7e)
+                                                     clockwiseFromTwelve: FrontGearLayout.spokeDirection(3) - 136)  // chosen: as [F2021 Fig. 6a] draws it (step 7e)
 
     // MARK: The superior planets
 

@@ -62,6 +62,57 @@ checked by hand ([howto.md](howto.md#checking-it-works)). The release scripts (s
 notarizing, the draft release) have no automated test: they need the owner's certificate and
 Apple's service, and are checked by running them ([releases.md](features/releases.md)).
 
+## The parts audit
+
+Step 49 (2026-12-12) read every part `--connections` lists against the reference set
+([research.md](research.md#the-reference-set-which-source-settles-a-part)): each number's
+source from the code, checked in the paper's text, its rank, and whether a place was read by
+eye. It repeats the review of 2026-12-10 (226 parts then). It is a reading, not a test: what it
+found measurable, step 50 commits as data with tests.
+
+| Kind | Parts | Matched | Findings | Already left by an owner decision |
+|---|---|---|---|---|
+| Gears | 69 | 56 | 8 | 7 |
+| Shafts and tubes | 48 | 39 | 3 | 7 |
+| Linkages | 29 | 13 | 4 | 4 |
+| Frame | 31 | 15 | 10 | 4 |
+| Case and covers | 15 | 11 | 3 | 1 |
+| Indicators | 39 | 34 | 5 | 6 |
+| Markings | 24 | 13 | 5 | 6 |
+| **All** | **255** | **181** | **38** | **35** |
+
+Of the 38 findings, 16 were tags or comments fixed in step 49 (a source found for a render's
+number, a size following a render tagged chosen, a page corrected, an unused constant
+deleted); 3 were decided by the owner (the front rings' radii kept, agreeing with IAM2016
+within its error; the Main Plate's single 2.0 mm sheet from the CT; the case's walls at Price's
+6.0 mm); 19 go to step 50 (places read by eye to check on Fragment A's CT, and sizes a
+higher-ranked source gives: b1's spoke widths, the pins' 1 mm radius and the Circular Plate's
+40 mm hole [FJ2012 §4.2], the back dials' 1.2 mm letters, and others; two were found twice).
+No tooth count, train ratio or pin distance differed from its source.
+
+**The Moon phase cylinder against Carman & Di Cocco** [CDC2016 §1], their CT sizes times the
+0.9 of their note 8, checked against the paper: of 25 sizes, 9 kept (Wright, F2021 or IAM2016
+give them, within 0.6 mm of CDC's), 12 chosen ones replaced in step 50 (owner OK'd,
+[moon-cylinder.md](features/moon-cylinder.md)), 4 left for batch 10 (q1 about 4.7 mm deep,
+its window, the arbor's slot, its collar and pipe).
+
+**Dial readings against the 2021 papers:** F2021 and its supplement give no dated readings.
+F2014, which F2021 cites for the eclipses, gives six at the epoch (the Saros dial's first month,
+the mean Sun, the Moon at apogee, the Sun's distance from the node, the glyphs of months 2 and
+8): `--readout` agrees with all six, by construction, since the epoch and the glyphs were set
+from F2014.
+
+**The chosen numbers sorted by reading** (`scripts/count-chosen.py`'s 302 tags on `main` as
+step 49 began): 120 free picks on surviving or reconstructed parts, 28 bounded by a source or
+a fit, 117 on hypothetical parts, 36 the app's own, 1 not a tag. The free picks by kind:
+markings 34, indicators 25, case and covers 20, frame 15, linkages 13, gears 11, shafts and
+tubes 2. The 113 doc-comment mentions cover about 254 numbers more (54 free, 58 bounded, 127
+hypothetical, 15 the app's own). Untagged guesses: about 25 numbers with no tag or mark, none
+a size above 0.1 mm on a real part; those on real parts were tagged. Step 49's tag fixes took
+the count to 307: five numbers that had passed as measured or carried no mark are now marked
+chosen. The sort of 2026-12-11 counted numbers (305: 117 free, 46 bounded, 102 hypothetical, 40
+the app's own), not tags, so the two compare only roughly.
+
 ## Opt-in tests
 
 None yet.

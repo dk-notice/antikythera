@@ -128,7 +128,7 @@ public enum BackLayout {
         "m3": 10.2,                             // chosen: beside e3
         "p2": 10.24, "Callippic 60": 10.24,     // chosen: behind p1
         "e4": 11.54, "f1": 11.6,                // CT middles 12.8, 11.9; e4 on e3's back face, one piece
-        "n3": 11.56, "o1": 11.66,               // chosen: behind m3, which n3 overlaps in plan
+        "n3": 11.56, "o1": 11.66,               // chosen: behind m3, which n3 overlaps in plan; o1 within [P1974 p.36]'s 5.4 to 8.0 mm in from the plate's back
         "e5": 12.35, "e6": 13.01,               // CT: 13.2 to 14.2 for the two
         "k1": 12.3, "k2": 13.06,                // chosen: beside e5 and e6; k2 a hair behind e4's ring, as on the CT (step 47)
         "f2": 12.92, "g1": 12.92,               // CT middles 13.6, 13.5
@@ -141,17 +141,18 @@ public enum BackLayout {
     /// Fig. S16f]. Its outline and fittings: `Frame`.
     static let mainPlateFrontDepth = 5.4  // measured on the CT [PAK2018] (step 33)
 
-    /// The Main Plate's thickness: not published; taken as the back plate's (step 22). On the CT
-    /// it is 2.0 to 2.1 mm.
-    public static let mainPlateThickness = 2.0  // chosen (step 22); 2.0 to 2.1 on the CT [PAK2018]
+    /// The Main Plate's thickness: 2.0 to 2.1 mm on the CT, one sheet. Price took it for two
+    /// plates together, 4.0 to 4.6 mm [P1974 p.20]; the CT is drawn over him here (owner,
+    /// 2026-12-12, step 49).
+    public static let mainPlateThickness = 2.0  // measured on the CT (ours) [PAK2018]; over [P1974 p.20] (owner, 2026-12-12)
 
     /// The back plate's front face, behind b1's middle: a hair behind h2, the gear furthest back.
     /// About 16.2 mm (± 0.4) on the CT: see `frontFaceDepths`.
     static let backPlateFrontDepth = 16.9  // chosen: behind the last gear (step 33)
 
-    /// The back plate's thickness, taken as the inscribed back cover plate's, "about two
-    /// millimeters" [IAM2016 §5.1].
-    public static let plateThickness = 2.0  // chosen from [IAM2016 §5.1] (step 4a)
+    /// The back plate's thickness: the plates are bronze sheet "2.0 to 2.3 mm" thick [P1974 p.20],
+    /// as the inscribed back cover plate is "about two millimeters" [IAM2016 §5.1].
+    public static let plateThickness = 2.0  // [P1974 p.20], pre-CT; [IAM2016 §5.1] (step 4a)
 
     /// A gear's depth, back face to front face, in millimeters along +Z (from the back face of the
     /// machine towards the front): b1's middle is 0 (CLAUDE.md, "Units"), so every other back gear
