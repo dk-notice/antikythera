@@ -26,6 +26,11 @@ which part a constant draws is read, not matched (step 48 sorts the rest by read
   comment says "hypothetical", or in a file that holds only such parts (Carman & Di Cocco's device).
 - unsorted: the rest, surviving and reconstructed parts mixed with hypothetical ones that the
   line doesn't name.
+A line names a part in its comment or in what it declares, not in the expression it is sized from.
+
+Limits: "main" is the local branch (sessions pull it first: CLAUDE.md, "Start from GitHub's
+latest"). The `//` is found by tracking double quotes, so a tagged line with a triple-quoted string or a
+quote nested in a string's interpolation may be misread; none is tagged today.
 """
 import argparse
 import re
@@ -81,10 +86,19 @@ def comment(line):
     return None
 
 
+def named(line, note):
+    """What a tagged line names as its own: the comment and, where the line assigns, what it
+    declares (left of the first `=`), not the expression it is sized from: the Strap's hole,
+    reconstructed, is `tubeRadius(.venus) + 0.3`."""
+    code = line[: len(line) - len(note)]
+    return (code.split("=", 1)[0] if "=" in code else code) + note
+
+
 def classify(path, line, note):
-    if path.startswith(APP_OWN) or APP_WORDS.search(line):
+    own = named(line, note)
+    if path.startswith(APP_OWN) or APP_WORDS.search(own):
         return "app"
-    if (path.startswith(HYPOTHETICAL_FILES) or HYPOTHETICAL_WORDS.search(line)
+    if (path.startswith(HYPOTHETICAL_FILES) or HYPOTHETICAL_WORDS.search(own)
             or "hypothetical" in note.lower()):
         return "hypothetical"
     return "unsorted"
