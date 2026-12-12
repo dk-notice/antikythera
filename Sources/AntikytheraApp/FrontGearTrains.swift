@@ -83,13 +83,11 @@ struct FrontGearTrains {
                 } ?? SpokeLayout.ring(for: spec)
                 if FrontGearLayout.onThePipesSquare.contains(spec.label) {
                     // A fixed gear is planted on the fixed tube's square (step 46): its hole is
-                    // that square, turned back by the angle the gear is drawn at, so it stays
-                    // square to the plate as the tube's is.
+                    // that square. A fixed gear is drawn unturned, so the hole is square to the
+                    // plate, as the tube's is (`StrapHoleTests`).
                     var holed = GearShape.outline(for: spec, spokes: nil)
-                    let turn = FrontGearAngles.angle(of: spec.label, at: Epoch.moment), half = FrontGearLayout.fixedPipeSquare / 2
-                    holed.holes.append(Outline.rectangle(minX: -half, maxX: half, minY: -half, maxY: half).reversed().map {
-                        SIMD2($0.x * cos(turn) - $0.y * sin(turn), $0.x * sin(turn) + $0.y * cos(turn))
-                    })
+                    let half = FrontGearLayout.fixedPipeSquare / 2
+                    holed.holes.append(Outline.rectangle(minX: -half, maxX: half, minY: -half, maxY: half).reversed())
                     outline = holed
                     mesh = try renderer.upload(Extrusion.mesh(of: outline, thickness: spec.thickness))
                 } else {
