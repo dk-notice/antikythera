@@ -258,7 +258,8 @@ The whole machine:
   reading and tested against it as data, with a tolerance as wide as the reading
   ([research.md](research.md#dimensions-and-rendering-references), "The CT checks"):
   - Spokes B and D at Price's 17.3 mm [P1974 p.28] (the CT reads D 15.8 to 16.8; B is
-    unreadable), A and C kept at 15.0.
+    unreadable), A and C kept at 15.0; with a width for each spoke, A's test checks each of its
+    three readings at its own radius (± 0.4), not their mean with the taper as tolerance.
   - Fragment D's arbor 4.6 mm round, its rivets 11.9 mm out and 2.0 mm across, scaled from
     [F2021-SI Fig. S13]'s slices, over Fig. S14's computer model.
   - The spiral pointers' guiding pin 0.75 mm wide and 2.2 mm long, centered under the tip, from

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-12 (step 50 done; next is step 51, the CT checks)
+Updated: 2026-12-12 (step 51 done; next is step 52, the CT redraws)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -30,7 +30,7 @@ Keeping it short without losing anything:
 - Batch 5 (v0.5), "Inscriptions" (steps 25a–27k), done and released: what each step built is in
   `docs/plan.md`'s finished-steps table and on the feature pages; the batch-end checks under
   "Batch-end checks" there.
-- Batch 6 (v0.6), "Fidelity", under way: steps 28 to 50 done. One line each; what each built,
+- Batch 6 (v0.6), "Fidelity", under way: steps 28 to 51 done. One line each; what each built,
   with its sizes, sources and dated decisions, is on its feature page and in `docs/plan.md`
   (its "What it found" line and the finished-steps table):
   - 28: q1 at its measured size, open planet rings on arms, the Moon's central disc, the Front
@@ -95,16 +95,20 @@ Keeping it short without losing anything:
     (`PublishedSizesTests`; what each is: `docs/plan.md`'s table). b0 keeps its mesh, so the
     sphere on the rod sits 0.41 mm into the thicker disc (recommended, owner OK'd, 2026-12-12:
     [moon-cylinder.md](docs/features/moon-cylinder.md)); four reference pictures re-approved (owner).
+  - 51: the CT checks, no part moved (readings: research.md, "The CT checks"; what agrees:
+    `FragmentACTReadingsTests`). Six redraws split off as step 52, the Main Plate's lower end
+    to batch 7's step 55, six readings kept by a higher-ranked paper (recommended, owner OK'd,
+    2026-12-12: `docs/plan.md`, step 51, and the feature pages).
   The count of `chosen` tags is a script, `scripts/count-chosen.py`, its line in every report
   (light session, 2026-12-12; `docs/howto.md`, "Project additions").
-  Next: step 51, the CT checks: step 49's places and depths checked on Fragment A's CT and
-  redrawn where they differ, each measurement committed as data with a test, and
-  [accuracy.md](docs/accuracy.md)'s measure 2 rescored. Then two light sessions (code, then
+  Next: step 52, the CT redraws (`docs/plan.md`), its readings and pictures in
+  `reference/PAK2018-CT/step51/` (outside git; the tools' 2.2 GB volume is rebuilt with
+  `reference/tools/mkvol.swift` in a scratch folder). Then two light sessions (code, then
   pictures) and step 53's checks; then batch 7 (v0.7), Fidelity II, every part settled before
   batch 8 (v1.0), "Ready for release" (`docs/plan.md`). The light session before step 53 was
   split in two (recommended, owner OK'd, 2026-12-12).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
-  2026-12-10); batch 6 runs from step 28 to step 51 before its checks, far past the 3–5 rule, kept together as one fidelity
+  2026-12-10); batch 6 runs from step 28 to step 52 before its checks, far past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
   reordered to build up (axes, shafts and tubes, gears, pointers, b1's details, markings; then
   the front from the back forwards; then the case, the tags and an audit) and renumbered in
