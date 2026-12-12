@@ -8,18 +8,18 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
   - **bronze**: it survives, at least in part, in the fragments (the 30 surviving gears, the back
     plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts with their arbor and rivets, Spoke D's block,
     b1's central disk and spoke rivets, Spoke C's raised flat and bearing ring, the Main Plate with b1's brackets
-    and spacers and d2's spacer, k2's bridge and its lug, the crank's axle, the wooden case and the Main Plate's battens,
+    and spacers and d2's spacer, k2's bridge and its lug, k1's pin, the fixed tube through b1, the central arbor, the wooden case and the Main Plate's battens,
     the Moon phase cylinder,
-    the Parapegma Plates and their rivets, the Dial Plate's lower left catch and the upper right
+    the Parapegma Plates and the lower one's rivet, the Dial Plate's lower left catch and the upper right
     bearing, the Front Cover's plate, the Back Cover and its bottom right catch, the Metonic pointer with its arbor's end, head cap and bracket, and the Exeligmos pointer,
     whose hub survives);
   - **blue steel**: it is lost, but the evidence requires it (m3, n1 and n3, the Strap and the
-    Circular Plate, the arbors behind b1, the Saros and Games pointers, the Saros pointer's head cap,
+    Circular Plate, the arbors behind b1, the crank's axle, the upper Parapegma Plate's rivet, the Saros and Games pointers, the Saros pointer's head cap,
     bracket and arbor's end and both brackets' pins, the pillars' retaining pins, the cross pin of Fragment D's arbor and the pin through Spoke D's block, the calendar ring's peg, the Date tube, the Date and Moon pointers, the Moon phase cylinder's spacer, the rails behind the Parapegma
     Plates, the Front Cover's moulding, the other catches and bearings, the inscriptions'
     restored letters, the dials' lost markings and the sink's floor round the lost holes);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's
-    gearing and rings with their arbors and tubes, the Dragon Hand, the Callippic gearing, the
+    gearing and rings with their arbors and tubes, the Dragon Hand, the Callippic gearing with its two arbors, the
     lunar-day pointer, the crank's knob, the front's fixings added in step 8e, the rings' markings, the
     Earth's dome, and Carman & Di Cocco's phase gears with their pin, stud and bridge).
 
@@ -93,6 +93,20 @@ own:
 - Every other part has a kind (`Evidence.Part`) and a class for that kind. A part counts as
   surviving if any piece of it survives. A part whose survival no source here confirms is
   reconstructed, never surviving.
+- The classes a reader might not expect (step 45):
+  - **The crank's axle is reconstructed.** Only its socket is left, and that is a1's: "only the
+    keyway for the input remains" [FJ2012 §1.4.1], a rectangular hole through a1, 5.6 mm by
+    7.4 mm [P1974 p.27].
+  - **The fixed tube survives.** Wright "observed that b1 turns on a bearing attached to a
+    central pipe, fixed to the Main Plate" [FJ2012 §3.5], and the 2021 authors find "clear
+    evidence for this in Fragment A" [F2021-SI §6.2.6].
+  - **The central arbor survives:** its back end is in Fragment A, about 4.0 mm across
+    [W2006 p.328].
+  - **k1's pin survives:** it "can just be seen" in the CT [FJ2012 Fig. 9].
+  - **Arbor p and the Callippic dial's arbor are hypothetical:** an arbor is, when every gear
+    on it is.
+  - **One Parapegma rivet survives,** the lower plate's, in Fragment 20 [IAM2016 §3.9]
+    ("Parapegma rivet, lower plate"); the upper plate's ("Parapegma rivet") is reconstructed.
 
 The tint gives a reconstructed or hypothetical engraving its class's dark shade (dark blue steel,
 dark pale bronze) and leaves a surviving one, the stones, the golden sphere with its rays and the phase sphere in
@@ -144,7 +158,8 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 - `EvidenceTests`: 30 gears survive, each a gear of the model; a gear survives exactly when it is
   measured (not `GearSpec.hypothetical`); only m3, n1 and n3 are reconstructed among the gears,
   and every front gear but r1 (which survives) is hypothetical; the named parts have the classes their sources
-  give.
+  give; an arbor is hypothetical exactly when every gear on it is; and nothing that survives is
+  held by a hypothetical part, but q1 on the 2021 rod.
 - `EvidenceViewTests`: with every plate shown, at two dates, each with the default settings and
   with the lunar ring and the Dragon Hand, no bronze part is hypothetical and no pale part
   survives, and the pale reconstructed parts number six per scene (m3, n1, n3, the Strap, the Circular Plate and the Date tube; the test counts them,
@@ -214,8 +229,10 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 - The Callippic Scale is hidden with the hypothetical parts.
 - In the plain look, m3, n1, n3, the Strap, the Circular Plate and the Date tube are pale, though
   they are reconstructed, not hypothetical. The plain legend says "hypothetical or inferred".
-- With hypothetical parts hidden, b1 and b2 lose the fixed tube they turn on, and the
-  Date ring's tube stands alone on the Circular Plate.
+- With hypothetical parts hidden, the Date ring's tube stands alone on the Circular Plate.
+- The fixed tube and the central arbor are tinted whole, as surviving: the sources say a piece
+  of each is in Fragment A, not how much, and their lengths in front of b1 are the 2021
+  model's.
 - Fragment C holds q1 and the Moon phase cylinder [W2006 pp.326–327; IAM2016 §3, p.73], drawn as
   surviving. The rod across the cylinder's front, which the 2021 pictures draw and the fragment
   doesn't have, is hypothetical; the arbor behind the disc, drawn instead with
@@ -234,7 +251,14 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   indicated" and "hypothetical additions" [F2021-SI §1.2]. The Venus and Mercury trains, "strongly
   indicated", stay hypothetical.
 - **The plain look is unchanged** (step 11): every part keeps its Part 1 material, and only the
-  tint uses the classes, so no stored reference image changed.
+  tint uses the classes, so no stored reference image changed. Two exceptions since step 45,
+  which bronze never being hypothetical and pale never surviving force
+  (`EvidenceViewTests/paleMeansHypotheticalAndBronzeMeansNot`): the fixed tube is bronze, and
+  arbor p and the Callippic dial's arbor are pale.
+- **Tags corrected once every part was in its final form** (owner, 2026-12-10, from an outside
+  review; step 45): the classes listed under "How it works". The central arbor is classed by
+  the piece Wright measured (recommended, owner OK'd, 2026-12-11). The pillars and the
+  Exeligmos pointer were looked at and left, under the "any piece survives" rule.
 - **Restored letters only with the tint** (owner, 2026-12-10): the plain look shows what survives; the tint adds the editions' restorations in blue, the class "reconstructed". A lost
   letter nobody restores stays blank. (Step 27e.)
 - **The dials' markings by letter, from IAM2016** (step 27f): the edition's letter-by-letter

@@ -7,14 +7,14 @@ floats or turns by itself. `--connections` prints it:
 
 ```
 Part                                    Class                 Driven by                           Held by
-b1                                      survives, Fragment A  meshes with a1                      fixed tube, held only by a hypothetical part
-b2                                      survives, Fragment A  turns with b1                       fixed tube, held only by a hypothetical part
+b1                                      survives, Fragment A  meshes with a1                      fixed tube
+b2                                      survives, Fragment A  turns with b1                       fixed tube
 o1                                      survives, Fragment B  meshes with n3                      arbor o
 e4                                      survives, Fragment A  turns with e3                       e3
 k2                                      survives, Fragment A  pin and slot: k1 pin                arbor k2
 b3                                      survives, Fragment A  meshes with e1                      central arbor
 k2 bridge                               survives              turns with k2 bridge lug            k2 bridge lug
-central arbor                           reconstructed         turns with b3                       fixed tube, held only by a hypothetical part
+central arbor                           survives              turns with b3                       fixed tube
 Main Plate                              survives              fixed                               Main Plate batten
 case                                    survives              fixed                               itself
 Mercury follower                        hypothetical          pin and slot: Mercury pin           Mercury output tube
@@ -100,8 +100,9 @@ options (the lunar-day pointer by default).
   One train at a time follows both ([one-train.md](one-train.md)).
 - **Held only by a hypothetical part.** A part that survives or is reconstructed, held by a
   hypothetical one, is marked so. Hiding the hypothetical parts (`--hypothetical hidden`) leaves it
-  held by nothing drawn, which is allowed: b1, b2 and the central arbor (the fixed tube), and
-  q1 and the Moon phase sphere (the rod across the Moon phase cylinder's front).
+  held by nothing drawn, which is allowed: q1 and the Moon phase sphere (the rod across the
+  Moon phase cylinder's front). Until step 45 b1, b2 and the central arbor were too, on the
+  fixed tube, which survives ([evidence-view.md](evidence-view.md)).
 - **b1 and b2 turn on the fixed tube** [F2021-SI §6.2.6]; b3 is held by the central arbor, which
   turns with b3 and is held by the fixed tube.
 - `--connections` builds the scene at the epoch with every plate shown to learn which parts are

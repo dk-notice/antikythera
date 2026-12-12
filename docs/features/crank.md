@@ -60,8 +60,10 @@ overflow.
   (chosen). Drawn by `CrownGearShape`, as q1 is.
 - **Axle and knob:** the axle (1.5 mm radius, chosen) runs from a1 through its hole in the case's
   right wall ([case.md](case.md)) to 12 mm past the front plates' edge, 7.75 mm outside the wall. The knob is a disc 18 mm across and
-  4 mm thick with a grip 16 × 3.5 × 4 mm across its face, all chosen. a1 and the axle are bronze
-  (a1 survives, and the axle's keyway [FJ2012 §1.4.1]); the knob is pale bronze, as hypothetical.
+  4 mm thick with a grip 16 × 3.5 × 4 mm across its face, all chosen. a1 and the axle are bronze:
+  a1 survives, and the axle is reconstructed, since "only the keyway for the input remains"
+  [FJ2012 §1.4.1], a rectangular hole through a1 [P1974 p.27] (step 45; blue steel with the
+  evidence tint); the knob is pale bronze, as hypothetical.
 - **The bar's knob** (`CrankKnob`): each bit of a drag sends `crank` with a whole number of
   720ths of a turn, the shortest way round from the last point, and keeps what is left over for
   the next bit, so a whole circle sends exactly one turn. A drag through the knob's middle waits
