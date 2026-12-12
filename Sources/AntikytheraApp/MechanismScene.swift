@@ -43,6 +43,8 @@ final class MechanismScene {
     private let shafts: [(name: String, part: Part, material: Material)]
     /// k2's bridge and the lug it stands on, on e4's rim: each mesh and the depth of its middle (step 33).
     private let k2Bridge: Part, k2BridgeLug: Part
+    /// The block beside k1 and its peg (step 47), drawn about e like the bridge.
+    private let tableBlock: Part, tableBlockPeg: Part
     /// Each plate's parts, what they're made of and their names (`Connections`): the back plate
     /// carries its engraved scales, the Main Plate its spacers.
     private let plates: [Plate: [(part: Part, material: Material, name: String)]]
@@ -146,6 +148,25 @@ final class MechanismScene {
                                                                      maxY: LunarTable.lugDistance + LunarTable.lugLength / 2,
                                                                      thickness: lug.upperBound - bridge.upperBound)),
                            offset: SIMD3(0, 0, Float((bridge.upperBound + lug.upperBound) / 2)))
+        // The block beside k1 and the peg through it (step 47), about e with k1 along +y, so they
+        // turn with the table as the bridge does.
+        func onTable(_ loop: [SIMD2<Double>]) -> [SIMD2<Double>] {
+            func clockwise(_ p: SIMD2<Double>, _ degrees: Double) -> SIMD2<Double> {
+                let a = degrees * .pi / 180
+                return SIMD2(p.x * cos(a) + p.y * sin(a), -p.x * sin(a) + p.y * cos(a))
+            }
+            return loop.map { clockwise(clockwise($0, LunarTable.blockTurn) + SIMD2(0, LunarTable.blockDistance), LunarTable.blockDegrees) }
+        }
+        let peg = onTable(Outline.rectangle(minX: -LunarTable.pegAcross / 2, maxX: LunarTable.pegAcross / 2,
+                                            minY: -LunarTable.pegAlong / 2, maxY: LunarTable.pegAlong / 2))
+        let blockOutline = Outline(outer: onTable(Outline.rectangle(minX: -LunarTable.blockWidth / 2, maxX: LunarTable.blockWidth / 2,
+                                                                    minY: -LunarTable.blockLength / 2, maxY: LunarTable.blockLength / 2)),
+                                   holes: [peg.reversed()])
+        let block = LunarTable.blockSpan, pegSpan = LunarTable.pegSpan
+        tableBlock = Part(mesh: try renderer.upload(Extrusion.mesh(of: blockOutline, thickness: block.upperBound - block.lowerBound)),
+                          offset: SIMD3(0, 0, Float((block.lowerBound + block.upperBound) / 2)))
+        tableBlockPeg = Part(mesh: try renderer.upload(Extrusion.mesh(of: Outline(outer: peg), thickness: pegSpan.upperBound - pegSpan.lowerBound)),
+                             offset: SIMD3(0, 0, Float((pegSpan.lowerBound + pegSpan.upperBound) / 2)))
         // Axis b's shaft is the central arbor, which runs on to the Moon phase cylinder: `FrontDial`
         // draws it whole (step 32).
         shafts = try BackLayout.backShaftAxes.map { axis in
@@ -380,7 +401,8 @@ final class MechanismScene {
                                                                turnedBy: BackGearAngles.angle(of: "k2", at: moment, options: options)),
                                         material: .bronze), LunarTable.closingPiece))
         let e = BackLayout.axis("e").position
-        for (part, name) in [(k2Bridge, "k2 bridge"), (k2BridgeLug, "k2 bridge lug")] {
+        for (part, name) in [(k2Bridge, "k2 bridge"), (k2BridgeLug, "k2 bridge lug"),
+                             (tableBlock, LunarTable.block), (tableBlockPeg, LunarTable.blockPeg)] {
             items.append(ScenePart(DrawItem(mesh: part.mesh,
                                             transform: Self.placed(SIMD3(Float(e.x), Float(e.y), part.offset.z),
                                                                    turnedBy: LunarTable.tableAngle(at: moment)),

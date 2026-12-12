@@ -134,10 +134,11 @@ public struct GearSpec: Sendable, Equatable {
         .measured("e3", 223, tip: 52.4, root: 51.5, pitch: 51.9, thickness: 1.4, module: 0.466),  // [F2021-SI Table S8]
         // e4 is a toothed ring, not a disc: on Fragment A's CT its inner edge is a circle round
         // e, 40.2 to 41.1 mm out (40.2 by the scan's scale; 41.1 as 8.0 mm inside the published
-        // roots), over the 115° read. Drawn at 41.4, 0.3 mm outside that, so k2, whose place on
-        // the table is chosen (`LunarTable.k1Distance`), turns 0.3 mm clear of it (step 34).
+        // roots), over the 115° read. Drawn at 40.65, between the two. k2, which reaches 41.1
+        // mm from e, stands just behind the ring, as on the CT (step 47); from step 34 to then
+        // the ring was eased to 41.4 so k2 turned clear of it.
         .measured("e4", 188, tip: 49.9, root: 49.1, pitch: 49.5, thickness: 1.5, module: 0.526,   // [F2021-SI Table S8]
-                  rimInner: 41.4),                                                                 // measured on the CT [PAK2018], eased 0.3 mm for k2 (step 34)
+                  rimInner: 40.65),                                                                // measured on the CT [PAK2018] (step 34)
         .measured("e5", 50, tip: 13.1, root: 12.2, pitch: 12.6, thickness: 0.5, module: 0.505),   // [F2021-SI Table S8]
         .measured("e6", 50, tip: 13.9, root: 12.9, pitch: 13.4, thickness: 0.6, module: 0.536),   // [F2021-SI Table S8]
         // Table S8 prints f1's outer radius as 12.9 and its inner as 13.6, the outer the smaller:

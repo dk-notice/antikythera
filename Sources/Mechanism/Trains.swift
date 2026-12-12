@@ -124,6 +124,8 @@ public enum Trains {
         // gears (step 46): it is drawn with k2, with the lug and e4's ring it stands on, and the
         // piece that closed k2's slot.
         if drawn.contains("k2") { drawn.formUnion(["k2 bridge", "k2 bridge lug", "e4", LunarTable.closingPiece]) }
+        // The block beside k1 and its peg carry nothing known (step 47): they come with e3.
+        if drawn.contains("e3") { drawn.formUnion([LunarTable.block, LunarTable.blockPeg]) }
         // The pin across a superior planet's stud end holds nothing either: it comes with its stud.
         for planet in FrontGearing.superiorPlanets where drawn.contains(Connections.planetPart(planet, "stud")) {
             drawn.insert(Connections.planetPart(planet, "stud pin"))

@@ -129,8 +129,8 @@ public enum BackLayout {
         "p2": 10.24, "Callippic 60": 10.24,     // chosen: behind p1
         "e4": 11.54, "f1": 11.6,                // CT middles 12.8, 11.9; e4 on e3's back face, one piece
         "n3": 11.56, "o1": 11.66,               // chosen: behind m3, which n3 overlaps in plan
-        "e5": 12.35, "e6": 12.92,               // CT: 13.2 to 14.2 for the two
-        "k1": 12.3, "k2": 12.97,                // chosen: beside e5 and e6, inside e4's ring
+        "e5": 12.35, "e6": 13.01,               // CT: 13.2 to 14.2 for the two
+        "k1": 12.3, "k2": 13.06,                // chosen: beside e5 and e6; k2 a hair behind e4's ring, as on the CT (step 47)
         "f2": 12.92, "g1": 12.92,               // CT middles 13.6, 13.5
         "g2": 14.44, "h1": 14.44,               // CT: about 14.5 and 14.1
         "h2": 15.46, "i1": 15.46,               // CT: about 15.0, and 15.2

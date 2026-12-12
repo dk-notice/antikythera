@@ -75,6 +75,9 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// stepped stud, so that they turn about different centres", "seen only by radiography"
         /// [W2005b p.61]. Its sizes as drawn are chosen (step 46).
         case lunarTableStud
+        /// The block on e3's back beside k1, with a peg through it: seen on Fragment A's CT
+        /// (ours, step 46), in no paper read here (`LunarTable.block`, step 47).
+        case lunarTableBlock
         /// The piece that closed k2's slot at the rim: lost. The slot "was originally closed at
         /// the outer end; its present appearance is due to the loss of a small piece that once
         /// closed the end of the slot and included the missing tooth" [W2005b p.61] (step 46).
@@ -242,7 +245,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         switch part {
         case .caseWood, .batten, .parapegmaRivet, .dialPlateCatch, .backCover, .backCoverCatch, .frontCover,
              .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .metonicPointerFixing, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
-             .fragmentD, .spokeDBlock, .spokeFixing, .lunarTableFixing, .lunarTableStud, .lunarPin, .fixedTube, .centralArbor, .moonCylinder:
+             .fragmentD, .spokeDBlock, .spokeFixing, .lunarTableFixing, .lunarTableStud, .lunarTableBlock, .lunarPin, .fixedTube, .centralArbor, .moonCylinder:
             .survives
         case .parapegmaRail, .lostParapegmaRivet, .crankAxle, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .lostSlotPiece, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .pillarPin, .fragmentDPin, .blockPin, .strap, .circularPlate, .dateTube,
              .datePointer, .moonPointer, .moonCylinderSpacer:
