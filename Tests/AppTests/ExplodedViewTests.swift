@@ -107,6 +107,36 @@ import simd
         }
     }
 
+    /// Apart, no part jumps as the date runs: each keeps the same move and stretch along the axis
+    /// at every moment. Until the fix (2026-12-12) the layout was worked out every frame from
+    /// boxes that grow and shrink as the parts turn, so b1's brackets, a long pillar, the fixed
+    /// gear's rivets and the lunar table block's peg popped 1.5 to 3 mm back and forth.
+    @Test func noPartJumpsAsTheDateRuns() throws {
+        let (renderer, scene) = try SharedScene.get()
+        func span(_ part: ScenePart) -> ClosedRange<Double> {
+            switch ExplodedView.shape(of: part.item, named: part.name, bounds: renderer.bounds(of: part.item.mesh)) {
+            case .layer(let r), .joining(let r): r
+            case .crosswise(let z): z...z
+            }
+        }
+        var first: [(low: Double, high: Double)] = []
+        for step in 0..<200 {
+            // 0.37 days apart: no gear comes back to the same angle in step.
+            let moment = Self.later.adding(days: Fraction(Int128(step) * 37, 100))
+            let assembled = scene.shownParts(at: moment, plates: Set(Plate.allCases), exploded: .assembled)
+            let apart = scene.shownParts(at: moment, plates: Set(Plate.allCases), exploded: ExplodedView(amount: 1))
+            let moves = zip(assembled, apart).map { a, b in
+                let (was, now) = (span(a), span(b))
+                return (low: now.lowerBound - was.lowerBound, high: now.upperBound - was.upperBound)
+            }
+            if first.isEmpty { first = moves; continue }
+            try #require(moves.count == first.count)
+            for (i, (m, f)) in zip(moves, first).enumerated() where abs(m.low - f.low) > 1e-3 || abs(m.high - f.high) > 1e-3 {
+                Issue.record("\(assembled[i].name) moves \(m.low)…\(m.high) mm at step \(step), \(f.low)…\(f.high) mm at the first")
+            }
+        }
+    }
+
     /// Halfway, every part's depth lies between its assembled and fully apart depths, halfway.
     @Test func halfwayIsHalfway() throws {
         let (renderer, scene) = try SharedScene.get()
