@@ -40,8 +40,8 @@ camera and the far ones go away, so little looks different.
 
 ## How it works
 
-`ExplodedView` works out each part's new depth from the parts drawn, after the train and the
-evidence view have chosen them, never from fixed depths, so step 22's frame, which moved the
+`ExplodedView` works out each part's new depth from the parts drawn (as they stand at the epoch,
+below), after the train and the evidence view have chosen them, never from fixed depths, so step 22's frame, which moved the
 back's depths, needed only the spacers added to the joining kinds.
 
 - **Each part is sorted into one of three kinds**, from its transform and its mesh's box (which the
@@ -115,6 +115,8 @@ back's depths, needed only the spacers added to the joining kinds.
   rivets and the lunar table block's peg popped 1.5 to 3 mm back and forth while running.
   Every move is along b1's axis, so a part turning about it keeps its depth and the same change
   fits it at any angle; partly apart, each move and stretch is that fraction of the full one.
+  Parts that don't match the kept layout one for one by name are laid out afresh
+  (`ExplodedView.Layout.fits`).
 - **The stretch** is a scale along the world's z axis multiplied onto the part's transform. The
   shader turns normals with the transform and normalizes them, which is exact for cylinders and
   boxes: their normals lie along the axis or across it.
@@ -145,7 +147,9 @@ back's depths, needed only the spacers added to the joining kinds.
   `fullyApartEveryLayerIsClearAndEveryShaftStillReaches` (for the whole machine and every train,
   each option set, two dates: layers clear and in order, every joining part still reaching what
   it reached and crosses, b1 still); `backGearsComeApartInTheDiagramsRows`;
-  `stubsKeepTheirLengthAndSpokeDsBlockHoldsNoLayerTogether`; `aTrainExplodesOnItsOwnLayers`;
+  `stubsKeepTheirLengthAndSpokeDsBlockHoldsNoLayerTogether`; `noPartJumpsAsTheDateRuns` (the
+  whole machine and two trains with each option set, moments 0.37 days apart: every part's move
+  and stretch the same, the parts drawn the epoch's); `aTrainExplodesOnItsOwnLayers`;
   `everyCrosswisePartHasAnAnchor` and `phaseSphereStaysCrosswiseAtNewMoon`;
   `spiralPointerBracketsMoveWholeWithTheirPointers`; `wallsStayAndEveryPlateTakesWhatHoldsIt`;
   `nothingPassesThroughTheWoodComingApart` (a part on an axis along b1's taken as the circle it
