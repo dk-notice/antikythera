@@ -44,7 +44,8 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
   ΕΠΕΙΦ; and the floor round the 81 holes that show in the CT under the ring (blue steel round
   the rest).
 - **Hide hypothetical parts** (the evidence-only preset) leaves every pale part out. The front is
-  left with the Date ring and pointer and the Moon phase cylinder with its pointer and sphere. This is how the Thessaloniki team's
+  left with the fixed tube and the central arbor, the Date ring and pointer and the Moon phase cylinder with its pointer and sphere;
+  on the back, arbor p and the Callippic dial's arbor go with their gears. This is how the Thessaloniki team's
   models show the machine: only what is proven [AUTH2019].
 
 The two work together or apart. With both off every part has its plain material.
@@ -102,7 +103,7 @@ own:
     evidence for this in Fragment A" [F2021-SI §6.2.6].
   - **The central arbor survives:** its back end is in Fragment A, about 4.0 mm across
     [W2006 p.328].
-  - **k1's pin survives:** it "can just be seen" in the CT [FJ2012 Fig. 9].
+  - **k1's pin survives:** it "can just be seen" on Fragment A's back face [FJ2012 Fig. 9].
   - **Arbor p and the Callippic dial's arbor are hypothetical:** an arbor is, when every gear
     on it is.
   - **One Parapegma rivet survives,** the lower plate's, in Fragment 20 [IAM2016 §3.9]
@@ -159,7 +160,8 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   measured (not `GearSpec.hypothetical`); only m3, n1 and n3 are reconstructed among the gears,
   and every front gear but r1 (which survives) is hypothetical; the named parts have the classes their sources
   give; an arbor is hypothetical exactly when every gear on it is; and nothing that survives is
-  held by a hypothetical part, but q1 on the 2021 rod.
+  held by a hypothetical part, but q1 on the 2021 rod. `EvidenceViewTests/theSurvivingRivetIsTheLowerPlates`:
+  the rivet named as surviving is drawn below the dial.
 - `EvidenceViewTests`: with every plate shown, at two dates, each with the default settings and
   with the lunar ring and the Dragon Hand, no bronze part is hypothetical and no pale part
   survives, and the pale reconstructed parts number six per scene (m3, n1, n3, the Strap, the Circular Plate and the Date tube; the test counts them,

@@ -44,16 +44,16 @@ import Testing
 
     /// The hypothetical parts CLAUDE.md names stay hypothetical, and what the fragments hold survives.
     @Test func partsAreClassedAsTheirSourcesSay() {
-        for part in [Evidence.Part.dragonHand, .planetRing, .trueSun, .callippicPointer, .callippicScale, .callippicArbor,
+        for part in [Evidence.Part.dragonHand, .planetRing, .trueSun, .callippicPointer, .callippicScale,
                      .lunarDayPointer, .frontGearing, .crankKnob] {
             #expect(Evidence.part(part) == .hypothetical, "\(part)")
         }
         for part in [Evidence.Part.backPlate, .dialPlate, .calendarRing, .metonicPointer, .metonicPointerFixing, .exeligmosPointer, .pillar,
-                     .fragmentD, .spokeDBlock, .lunarTableFixing, .lunarPin, .fixedTube, .centralArbor, .parapegmaRivet] {
+                     .fragmentD, .spokeDBlock, .lunarTableFixing] {
             #expect(Evidence.part(part) == .survives, "\(part)")
         }
         for part in [Evidence.Part.sarosPointer, .lostPointerFixing, .smallPointer, .pillarPin, .fragmentDPin, .blockPin, .strap, .circularPlate, .dateTube,
-                     .datePointer, .crankAxle, .lostParapegmaRivet, .backArbor] {
+                     .datePointer] {
             #expect(Evidence.part(part) == .reconstructed, "\(part)")
         }
     }
@@ -66,7 +66,7 @@ import Testing
         let expected: [(String, Evidence)] = [
             ("crank axle", .reconstructed), ("fixed tube", .survives), ("central arbor", .survives), ("k1 pin", .survives),
             ("Parapegma rivet, lower plate", .survives), ("Parapegma rivet", .reconstructed),
-            ("arbor p", .hypothetical), ("arbor callippic", .hypothetical),
+            ("arbor p", .hypothetical), ("arbor callippic", .hypothetical), ("arbor e", .reconstructed),
         ]
         for (name, evidence) in expected { #expect(Connections.evidence(of: name) == evidence, "\(name)") }
         let hypotheticalArbors = BackLayout.backShaftAxes.map { Connections.shaft($0.name) }
@@ -79,10 +79,12 @@ import Testing
     /// fixed tube.) But q1 on the 2021 pictures' rod, which the fragment doesn't have: the
     /// default since step 41 (owner, 2026-12-11).
     @Test func noSurvivingPartIsHeldOnlyByAHypotheticalOne() {
+        let carmanDiCocco = ReconstructionOptions.MoonPhase.carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio)
         for options in [ReconstructionOptions.standard, ReconstructionOptions(calendarRing: .lunar354, dragonHand: true),
-                        ReconstructionOptions(moonCylinder: .arborBehind)] {
+                        ReconstructionOptions(moonCylinder: .arborBehind), ReconstructionOptions(moonPhase: carmanDiCocco),
+                        ReconstructionOptions(moonPhase: carmanDiCocco, moonCylinder: .arborBehind)] {
             for entry in Connections.all(options) where entry.evidence == .survives {
-                guard let holder = entry.heldBy, holder != Connections.phaseRod else { continue }
+                guard let holder = entry.heldBy, !(entry.part == "q1" && holder == Connections.phaseRod) else { continue }
                 #expect(Connections.evidence(of: holder) != .hypothetical, "\(entry.part) on \(holder)")
             }
         }

@@ -76,7 +76,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// dial's): hypothetical, as that train is, "not forced by the data" [F2021-SI §1.2].
         case callippicArbor
         /// The pin on k1's face that rides in k2's slot: "the pin on gear k1 and the slot on k2
-        /// can just be seen" in the CT of Fragment A [FJ2012 Fig. 9].
+        /// can just be seen" on Fragment A's back face, A-2 [FJ2012 Fig. 9].
         case lunarPin
         /// The Metonic spiral pointer survives in part, with its follower pin [ASCE2014 §2.1;
         /// FJ2012 §2.8].

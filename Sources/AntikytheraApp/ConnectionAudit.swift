@@ -29,7 +29,8 @@ enum ConnectionAudit {
     }
 
     /// A part that survives or is reconstructed but held by a hypothetical one: hiding the
-    /// hypothetical parts leaves it held by nothing drawn (b1 and b2, on the fixed tube).
+    /// hypothetical parts leaves it held by nothing drawn (q1 and the Moon phase
+    /// sphere, on the 2021 rod).
     static func isHeldOnlyByHypothetical(_ entry: Connections.Connection) -> Bool {
         guard entry.evidence != .hypothetical, let holder = entry.heldBy else { return false }
         return Connections.evidence(of: holder) == .hypothetical

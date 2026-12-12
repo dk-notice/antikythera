@@ -128,6 +128,18 @@ import Renderer
         #expect(!drawn("Dial Plate holes, reconstructed").isEmpty)
     }
 
+    /// Fragment 20's rivet stood at the middle of the lower plate's upper edge [IAM2016 §3.9]:
+    /// the rivet named as surviving is the one drawn below the dial, the other above it (step 45).
+    @Test func theSurvivingRivetIsTheLowerPlates() throws {
+        let parts = try Self.parts()
+        func heights(_ lowerPlate: Bool) -> [Float] {
+            parts.filter { $0.name == Connections.parapegmaRivet(lowerPlate: lowerPlate) }.map(\.item.transform.columns.3.y)
+        }
+        #expect(!heights(true).isEmpty && heights(true).allSatisfy { $0 < 0 })
+        #expect(!heights(false).isEmpty && heights(false).allSatisfy { $0 > 0 })
+        #expect(Connections.evidence(of: Connections.parapegmaRivet(lowerPlate: true)) == .survives)
+    }
+
     /// `--render` draws with the evidence view asked for: tinted and evidence-only frames differ
     /// from the plain one.
     @Test func renderDrawsWithTheEvidenceViewAskedFor() throws {
