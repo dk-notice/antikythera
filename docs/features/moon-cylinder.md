@@ -123,6 +123,15 @@ measured by eye at 7.9 pixels a millimeter from the dome's 12 mm radius), and no
   disc's inside face, between the two cheeks. The cheeks are 1.5 mm thick, 2.0 mm high and 6 mm
   long (chosen), with a pin across them and a small piece between them over the arbor.
 
+**With Carman & Di Cocco's phase gearing** (`--moon-phase carman-di-cocco`, in either
+arrangement; [moon.md](moon.md)): b0 is not drawn. q1 stands in the same hole 1 mm nearer the
+center, turned round, its teeth towards the sphere, and the sphere's arbor or rod reaches in to
+it. An input gear on the mean Sun's tube, a pin gear and a slot gear, all hypothetical, lie in
+two layers below q1: under the disc with the rod on the front, and between q1's edge and the
+rim's edge, 0.1 mm from each, with the arbor behind. The two gears' stud stands 10.4 mm out, in
+the spacer's opening; it hangs from a bridge across the cheeks' inner ends, or, where the drum
+has no cheeks, from the disc's back.
+
 **Depths.** The rim is the lowest of the Moon's parts. It stands 0.3 mm above the golden sphere,
 or above the Dragon Hand or the lunar-day pointer when they are fitted
 (`FrontDial.moonReach`, `FrontDial.lifts`). With the Dragon Hand (the default) the disc's face is
@@ -168,6 +177,10 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
 - **Nothing holds the cylinder on the arbor** but the squared end; Wright's model has a cotter.
 - **Seen at a low angle, the gearing shows under the rim:** the drum's rim stands 6.5 to 8.7 mm above
   the rings (7.6 mm with the Dragon Hand), and nothing fills the middle below it.
+- **Carman & Di Cocco's gears take no account of the paper's own measurements of the piece**
+  [CDC2016 §1], which differ from Wright's built here (a drum about 67 mm across; cheeks 10 mm
+  long, 3.2 wide and 1.2 high; the spacer's trace off-center). Parked for the parts audit
+  ([ideas.md](../ideas.md)).
 - **In the exploded view b0 stays inside the drum,** since their depths overlap
   ([exploded-view.md](exploded-view.md)).
 
@@ -204,4 +217,6 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
 - The Moon's parts hang from `FrontDial.cylinderBack`, the disc's inside face, down to
   `moonReach`, the rim (the sphere's arbor is `phaseAxleMiddle`, in that face or, as the rod,
   3.85 mm above it); a new part inside the drum must stay above the rim's edge, and a change
-  to the stack below must keep `FrontDialStackTests` passing.
+  to the stack below must keep `FrontDialStackTests` passing. Carman & Di Cocco's gears are the
+  tightest fit: 0.1 mm above the rim's edge (`MoonPhaseAnomalyTests/gearsFitInsideTheCylinder`;
+  their decisions are in [moon.md](moon.md)).

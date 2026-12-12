@@ -221,8 +221,8 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
 
 ## Known limits
 
-- With Carman & Di Cocco's phase setting b0 and q1 are hidden, and the mean Sun's tube ends inside
-  the Moon phase cylinder with nothing on it.
+- With Carman & Di Cocco's phase setting b0 is not drawn: the mean Sun's tube carries their
+  input gear in its place, a layer lower ([moon.md](moon.md)).
 
 - The axle has no bearings, straps or groove drawn: it lies half sunk in the pointer's front face.
 - The layer order isn't the 2021 model's own, which isn't published: only its outputs' order
@@ -288,9 +288,9 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   at its measured size since step 28: tips at 5.3 mm [F2006-SN Notes 3, p.14], a 4.82 mm pitch
   radius, and b0 the same, as a flat gear meshing a crown gear of as many teeth must be. Step 7c
   had chosen 2.9 mm to fit under the pointer; the larger pair lifts the Moon's parts about 2 mm
-  and needs the taller dome ([ring-markings.md](ring-markings.md)). b0 and q1
-  hidden with Carman & Di Cocco's phase setting, whose four gears aren't drawn
-  ([ideas.md](../ideas.md)) (step 7c).
+  and needs the taller dome ([ring-markings.md](ring-markings.md)). b0 is
+  hidden with Carman & Di Cocco's phase setting, which draws its own gears and turns q1 round
+  (step 43, [moon.md](moon.md)).
 - **The lunar-day pointer's train isn't drawn:** BTDR2020 mount it on Spoke D's block, which the
   2021 model uses for the mean Sun's bar, and it needs about three more layers in a space the 2021
   trains fill; the train has drawn little interest beyond the 354-hole count (owner, 2026-12-07).

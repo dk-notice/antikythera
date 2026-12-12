@@ -179,9 +179,7 @@ Two one-off checks:
   which no train carries. The same holds for the front dial's scales.
 - From the front, a planet's ring (and from either face, the Circular Plate) covers its gears; hide
   the plates or look from the side.
-- What turns the parts isn't followed beyond the drawn parts: under Carman & Di Cocco's phase
-  gearing nothing drawn turns the phase sphere, whose turns then print as "?". The plates and the
-  case, which hold some of a train's parts, aren't drawn with it.
+- The plates and the case, which hold some of a train's parts, aren't drawn with it.
 
 ## Decisions
 

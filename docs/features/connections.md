@@ -86,7 +86,8 @@ options (the lunar-day pointer by default).
   shafts and tubes come from their layouts.
 - **Some entries depend on the options.** With the Dragon Hand fitted, Mercury's tube and the
   lunar-day pointer's hub turn on the nodes' tube; without it, on the mean Sun's. Under
-  Carman & Di Cocco's phase gearing, nothing drawn turns the Moon phase sphere's rod. The rod
+  Carman & Di Cocco's phase gearing q1 meshes with their slot gear, not b0, and their three
+  gears, pin and stud are listed, with the bridge under `--moon-cylinder wright`. The rod
   itself is "Moon phase sphere rod" by default and "Moon phase sphere arbor", of another class,
   with `--moon-cylinder wright`.
 - **The chains.** Follow the drives from a back pointer and you reach the crank knob: the
@@ -115,8 +116,10 @@ options (the lunar-day pointer by default).
 
 ## How it was checked
 
-`ConnectionAuditTests`, with four sets of options: the defaults, without the Dragon Hand, with the
-354 ring, and with Carman & Di Cocco's phase gearing. The scene tests draw each at the epoch and
+`ConnectionAuditTests`, with every set of options that changes what is drawn
+(`ConnectionAuditTests.optionSets`): the defaults, the cylinder's arbor behind the disc, without
+the Dragon Hand, with the 354 ring, and with Carman & Di Cocco's phase gearing in both of the
+cylinder's arrangements. The scene tests draw each at the epoch and
 at 101 BC March 1; the chain tests read only the table; the hiding test draws the epoch; the
 printout test runs `--dragon-hand off`, and `--calendar-ring 354` for the unplanned gap:
 

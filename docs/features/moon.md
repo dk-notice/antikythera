@@ -70,6 +70,54 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   full stay at 0° and 180°; the half moon comes at η = arccos r, 3.0° before first quarter and
   after last quarter with Aristarchus's 19:1, as his treatise has it [CDC2016 §3]. With
   Eudoxus's 9:1 the shift passes 6°.
+- **Carman & Di Cocco's gears as drawn** (`MoonPhaseAnomaly`, step 43). The paper's Fig. 31 has
+  four gears, u, x, y and z [CDC2016 §3]:
+
+  | Paper | Drawn as | Teeth | What it does |
+  |---|---|---|---|
+  | u | Moon phase input gear | 20 | On the mean Sun's tube, in b0's place; turns with b1 |
+  | x | Moon phase pin gear | 20 | Beside it on a stud in the Moon phase cylinder, meshing it; carries the pin |
+  | y | Moon phase slot gear | 20 | Over x on the same stud, its axis a little to one side; the pin turns it through a slot |
+  | z | q1 | 20 | The crown gear on the sphere's arbor, turned round: its teeth face the sphere, and y meshes them |
+
+  The cylinder turns with the Moon and the input gear with the mean Sun, so seen from the
+  cylinder the pin gear turns once a synodic month. The pin's distance from its gear's axis,
+  2.4 mm, stands for the Earth–Sun distance, and the distance between the two axes for the
+  Earth–Moon distance: 2.4 mm over the Sun-distance setting, so 0.13 mm with 19 and 0.27 mm
+  with 9. The pin gear's axis is the one that moves with the setting, across the pointer. The
+  slot gear's turn from the line of the axes is then exactly the phase above, and q1 passes it
+  to the sphere one to one.
+
+  q1 faces the sphere because that is how it lies in Fragment C: the paper's case is that it
+  was not put back the wrong way round, as Wright took it, but meant so, which needs two more
+  gears to reach it from the Sun's axis [CDC2016 §2]. With this setting q1 stands in the same
+  hole in the disc, 1 mm nearer the center.
+
+  The paper gives the arrangement and no size or tooth count for u, x and y, so all are chosen
+  here. 20 teeth each keeps both pairs equal. The slot gear is q1's size (module 0.48); the
+  other two have module 0.52, so the stud stands 10.4 mm from the center, where the slot gear
+  meets q1. All three are 0.8 mm thick, in two layers 0.2 mm apart. The stud is stepped, as
+  Fig. 31 draws it: the slot gear turns on its upper length and the pin gear on its lower.
+  With the sphere's arbor behind the disc it hangs from a bridge across the cheeks' inner ends
+  [CDC2016 Fig. 29]; with the rod on the front the drum has no cheeks, and it is planted in the
+  disc's back ([moon-cylinder.md](moon-cylinder.md)).
+
+  ![Carman & Di Cocco's gears in the Moon phase cylinder](moon-phase-gears.png)
+
+  *205 BC June 3, the sphere's arbor behind the disc, seen from behind and to one side with the
+  input and pin gears hidden: q1 in its hole with its teeth towards the sphere, the slot gear
+  meshing it, the pin in its slot, the stud's lower length where the pin gear turns, and the
+  pale bridge on the cheeks.*
+
+  To see them (a window started with `--control`):
+
+  ```
+  scripts/control.sh moon-phase carman-di-cocco
+  scripts/control.sh moon-cylinder wright
+  scripts/control.sh plates none
+  scripts/control.sh parts only Moon phase cylinder, Moon phase sphere, Moon phase sphere arbor, q1, Moon phase slot gear, Moon phase pin, Moon phase gear stud, Moon phase gear bridge
+  scripts/control.sh camera 120 -30 38 3.6 -9.8 50
+  ```
 - **Starting position:** at FM1 the Moon is full and at apogee, so the pointer stands opposite the
   mean Sun, at 46.53° + 180° = 226.53°, with no correction (`Epoch.moonLongitude`). The mean phase
   then runs at 254/19 − 1 = 235/19 turns a year, the same months the Saros dial counts. So the
@@ -80,10 +128,16 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
 ## Files
 
 - `Sources/Mechanism/Moon.swift`, `PinAndSlot.swift`, `Epoch.swift` (`moonLongitude`);
-  `LunarTable.swift` for the gears' angles; `ReconstructionOptions.swift` (`MoonPhase`)
+  `LunarTable.swift` for the gears' angles; `ReconstructionOptions.swift` (`MoonPhase`,
+  `sunDistanceRange`); `MoonPhaseAnomaly.swift` (Carman & Di Cocco's gears: names, sizes,
+  places, and where each stands at a moment), with their entries in `Connections.swift`,
+  `Evidence.swift` (`phaseAnomaly`), `Trains.swift` and `GearLabel.swift`
 - `Sources/AntikytheraApp/Readout.swift`; `LaunchOptions.swift` (`--moon-phase`,
-  `--sun-distance`), `ControlCommand.swift` and `Viewer.swift` (`moon-phase`)
-- `Tests/MechanismTests/SkyTests.swift`, `Data/jpl-sun-moon.csv` (from `scripts/fetch-sky.py`)
+  `--sun-distance`), `ControlCommand.swift` and `Viewer.swift` (`moon-phase`); `FrontDial.swift`
+  (the gears drawn in the cylinder), `TrainDrawing.swift`, `PartLabels.swift` (`optionSets`)
+- `Tests/MechanismTests/SkyTests.swift`, `Data/jpl-sun-moon.csv` (from `scripts/fetch-sky.py`),
+  `MoonTests.swift`, `MoonPhaseAnomalyTests.swift`, `TrainsTests.swift`;
+  `Tests/AppTests/PhaseDeviceTests.swift`
 
 ## How it was checked
 
@@ -97,6 +151,21 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   (within 0.05°), on both sides, with new and full unmoved; 9:1 shifts more than 6° and more than
   19:1; over two months the sphere runs ahead while waxing and behind while waning. Planting the
   shift with its sign reversed failed the last (one-off, step 6a).
+- `MoonPhaseAnomalyTests`, Carman & Di Cocco's gears as placed, at Sun distances 2, 5, 9, 19
+  and 1000 and 130 moments: the slot gear's turn is the phase the readout prints; the pin
+  keeps one place on its gear (the gear's turn comes from the input gear's teeth, the pin's
+  place from the elongation, so this fails if the two disagree); the pin stays in its slot and
+  with the nearest Sun uses all of it; the gears come in equal pairs at surviving modules; and
+  the layers fit under q1, inside the rim, in the spacer's opening and clear of the sphere.
+- `PhaseDeviceTests`, the same gears as drawn, in both cylinder arrangements at 60 dates
+  (`carmanDiCoccosGearsMesh`): the input and pin gears meet tip to gap, the pin stands in the
+  slot, and q1's tips in mesh sit in the slot gear's gaps between its root and pitch circles;
+  and what the setting draws and where (`carmanDiCoccosGearsAreDrawnInsideTheCylinder`).
+- `TrainsTests/dependsOnTheOptions`: the Moon's train under the setting runs through the three
+  gears to q1, the sphere turning as under the differential, and is hypothetical.
+- Looked at (step 43): the window over the control channel with only the cylinder's parts
+  drawn, from behind and at an angle, in both arrangements and at Sun distances 19 and 5; a
+  cut side view of each arrangement.
 - `SkyTests`, against JPL Horizons' DE441 Moon every 2 days for 205–150 BC [JPL]. The residual
   (mechanism minus sky) is fitted to the errors the model is known to make, each at its computed
   size, two-sided:
@@ -130,6 +199,20 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
 
 ## Known limits
 
+- **Carman & Di Cocco's gears are sized by this project,** not by the paper, which draws a
+  schematic: the teeth, radii, thickness, pin distance, stud and bridge are all chosen.
+- **The offset is hard to see at the default:** 0.13 mm between the two axes with the Sun 19
+  Moon distances away. `--sun-distance 5` gives 0.48 mm.
+- **The slot is cut for the nearest Sun the setting takes** (2 Moon distances, 3.1 mm long), so
+  at 19 the pin moves along a twelfth of it.
+- **With the Sun nearer than 3 Moon distances the stud's two lengths stand apart** (their axes
+  more than the stud's width from each other), and the pin gear stands up to 0.07 mm farther
+  from the input gear than their teeth want. No ancient ratio quoted is under 5 [CDC2016 §3].
+- **q1 keeps its thin disc** (0.8 mm) with this setting. The paper measures the surviving
+  contrate with its collar 5.2 mm long in a hole 5.7 mm long [CDC2016 §1]; the drawn hole is
+  2.2 mm.
+- **Nothing is drawn over the gears' ends:** the paper notes a support there "could be easily
+  added" [CDC2016 Fig. 28].
 - The gears behind b1 that make the motion, k1 and k2 with the pin and slot, and e6, e1 and b3, are drawn
   ([back-gearing-3d.md](back-gearing-3d.md)); b3's turn matches this page's longitude
   (`LunarTableTests/b3FollowsTheMoonsLongitude`).
@@ -148,6 +231,24 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
 - The ratio is a whole number from 2 to 1000: the ancient ones quoted are whole (Eudoxus 9,
   Phidias 12, Aristarchus 19 [CDC2016 §3]), and at 1 the Sun would be no farther than the Moon,
   where the pin-and-slot's geometry fails (step 6a).
+- Carman & Di Cocco's gears drawn (owner, 2026-12-10: the setting exists, so v1.0 shouldn't ship
+  it with nothing drawn; built in step 43, proposal OK'd by the owner, 2026-12-11):
+  - Their input gear is a part of its own, not b0. b0's size is q1's, which puts the stud
+    0.8 mm too near the center for a gear its size to turn there once q1 faces the sphere; the
+    input and pin gears are each half the stud's distance in radius instead.
+  - q1 is turned round in the same hole, not in a longer one, so the drum is one shape
+    whatever the phase gearing.
+  - The pin gear's axis moves with the Sun distance, across the pointer; the slot gear's stays
+    on the pointer's line, since a flat gear meshing a crown gear must keep its axis across
+    the crown gear's. Sideways, the pin gear stays within 0.07 mm of its meshing distance.
+  - The three gears are 0.8 mm thick, not the other lost gears' 1.3 mm: two layers must pass
+    between q1's edge and the rim's edge, 1.0 mm of room, when the arbor is behind the disc.
+  - The parts' names are this project's ("Moon phase input gear", "pin gear", "slot gear",
+    "pin", "gear stud", "gear bridge"): the paper's u, x and y are a schematic's letters.
+  - All are hypothetical; q1 stays surviving, and with this setting it faces as the fragment
+    has it.
+  - A change to q1's size, its hole or the rim's height must keep
+    `MoonPhaseAnomalyTests/gearsFitInsideTheCylinder` passing.
 - The Moon's uneven train (k1, k2, e6, e1, b3) is `LunarTable`, reached through
   `BackGearAngles.angle`; b3 must keep matching `Moon.longitude` and the pin must stay in k2's
   slot (`LunarTableTests`); k1 and k2 must hit nothing as the table turns

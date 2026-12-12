@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 42 done, the back half with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 43 (Carman & Di Cocco's moon-phase gears drawn); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 43 done, the back half with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 44 (the case in the exploded view); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -155,18 +155,14 @@ The front half, from the back forwards:
   ([research.md](research.md#the-reference-set-which-source-settles-a-part)). The docs
   pictures that show the front dial were not re-made (`docs/tweaks.md`, the light session
   before step 47).
-- **43 — Carman & Di Cocco's moon-phase gears drawn** (owner, 2026-12-10: their setting exists,
-  so v1.0 shouldn't ship it with no gears drawn). With them in the Moon's train, check that
-  `--train moon --moon-phase carman-di-cocco` is titled "(hypothetical)" again: today the
-  train ends at the sphere with "nothing drawn turns it" and no hypothetical gear (step 21's
-  outside review, parked here).
+- **43 — Carman & Di Cocco's moon-phase gears drawn** (owner, 2026-12-10): done (table
+  below). What it found: the paper has q1 facing the sphere, as it lies in the fragment, and
+  gives no sizes for its three added gears, which are chosen ([moon.md](features/moon.md)).
+  Its own CT measurements of the Moon phase cylinder differ from Wright's: proposed for
+  step 46, not yet agreed.
 
 The whole machine:
 
-  - Noted (2026-12-11, step 41): by default the sphere's arbor is now the rod across the
-    cylinder's front, 3.85 mm above the disc's inside face, with q1 and b0 raised to it, so the
-    gears must reach the rod under the dome in the default and the arbor behind the disc under
-    `--moon-cylinder wright` ([moon-cylinder.md](features/moon-cylinder.md)).
 - **44 — The case in the exploded view** (owner, 2026-12-10: the two case bugs in `docs/bugs.md`,
   from step 24's review): how the case comes apart, decided in the proposal, so the Main Plate no
   longer passes through its battens nor the Back Cover's bolts through the walls, and the test that
@@ -217,6 +213,13 @@ The whole machine:
     2026-12-11: [research.md](research.md#the-reference-set-which-source-settles-a-part));
     still to settle: each part's clearances. The list, with page numbers: `docs/ideas.md`, "Fittings from Price 1974 and
     Wright 2005".
+  - Claude proposed (2026-12-11, step 43), not yet agreed: the audit compares the Moon phase
+    cylinder's chosen sizes (the cheeks, q1's hole and thickness, the spacer, the disc's
+    thickness) with Carman & Di Cocco's CT measurements of the piece [CDC2016 §1], and asks the
+    owner again about the drum's width, where they measure about 67 mm against Wright's 60
+    (owner, 2026-12-10). Still to settle: CDC2016 is not in the reference set, which serves
+    only the alternatives. The numbers: `docs/ideas.md`, "The Moon phase cylinder as Carman &
+    Di Cocco measured it".
 - **A light session before step 47** (recommended, owner OK'd, 2026-12-11), `/light-step`, not
   a numbered step: what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
   step 47": one-train view drawing a part's pins and rivets, and the docs pictures the front
@@ -538,6 +541,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 40 | The Moon phase cylinder as Fragment C has it: a drum 60 mm across with a 6.3 mm rim on the central arbor's squared end, the phase sphere in its edge hole 25.2 mm out, the Moon pointer on its rim, q1 and the sphere's arbor between two cheeks inside, the lost spacer on its back; Mercury's ring widened to meet it; the Earth's dome a half sphere on a collar; the Front Cover's moulding 38.3 mm high and moulded as [F2021-SI Fig. S5c] draws it ([moon-cylinder.md](features/moon-cylinder.md), [case.md](features/case.md)). |
 | 41 | The Moon phase cylinder's two arrangements: by default the 2021 pictures' look, a rod 3.7 mm across from under the dome to the phase sphere on the drum's face, q1 and b0 3.85 mm higher to drive it; as a setting under Alternative reconstructions (`--moon-cylinder wright`), step 40's cylinder as Wright found it in Fragment C; the same 60 mm drum in both, the rod classed hypothetical ([moon-cylinder.md](features/moon-cylinder.md)) |
 | 42 | The front pointers and stones at Fig. 7's sizes: the Moon pointer and the Dragon Hand 68.7 mm out, on the zodiac's degree strokes [FJ2012 §2.8]; the planets' stones 3.6 mm and the opposition stones 1.7 mm; the golden sphere 5 mm in a ring of 16 rays, a part of its own; the Sun's pointer from 35 mm; the Dragon Hand on a disc 36 mm across under the Moon phase cylinder; four arms to a ring ([front-dial.md](features/front-dial.md), [planets.md](features/planets.md)) |
+| 43 | Carman & Di Cocco's moon-phase gears drawn: an input gear on the mean Sun's tube, a pin gear and a slot gear on a stepped stud in the Moon phase cylinder, q1 turned round to face the sphere, in both of the cylinder's arrangements; the Moon's train and the connections run through them ([moon.md](features/moon.md), [moon-cylinder.md](features/moon-cylinder.md)) |
 
 ## Batch-end checks
 
