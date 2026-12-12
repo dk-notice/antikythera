@@ -22,7 +22,7 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
   the batches likewise (owner, 2026-12-10). Letters (`27k`) belong to steps already built.
 - **Tweaks and bugs:** one that belongs to a planned step is marked "Planned: step N" in
   `docs/tweaks.md` or `docs/bugs.md` and named in the step; the rest are done in light sessions
-  (`/light-step`): one is planned before v0.6's checks (step 49) and one before v1.0's (step
+  (`/light-step`): two are planned before v0.6's checks (step 49) and one before v1.0's (step
   53); a batch's proposal can add one before its own.
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
   release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
@@ -103,7 +103,7 @@ The back half:
   found: r1's arbor is 5.2 mm across on [F2021-SI Fig. S14], not the 1.2 mm chosen in step 7c,
   and its end needs a hole in the Strap; both follow r1's place, for step 38. Two things parked
   (`docs/tweaks.md`): no docs picture was re-made, which step 38 takes, and one-train view
-  leaves out the new pins and rivets, for the light session before step 49.
+  leaves out the new pins and rivets, for the first light session before step 49.
 - **37 — Back markings corrected** (owner, 2026-12-10): done (table below). What it found:
   Iversen's drawing has the Saros scale's last strip as wide as the others, and its whole dial
   about 2 mm smaller than the model's, so the strip was kept and the Back Plate Inscription's
@@ -121,7 +121,7 @@ The front half, from the back forwards:
   and pin gear's arbors now end 1.0 mm in front of the Strap, near Spoke B, inside the space of
   the Circular Plate's first layer, which step 39 left to the true Sun's follower
   (`CircularPlateLayoutTests/nothingCollides` has them). Other pictures that show
-  this gearing were not re-made (`docs/tweaks.md`, the light session before step 49).
+  this gearing were not re-made (`docs/tweaks.md`, the second light session before step 49).
   Looked at again after the merge (2026-12-11), one train at a time and exploded: the
   D-plate's round end and its narrowing were seen from behind; its lobe end, the idler's
   bearing and the letters were not, until step 38a drew the plate alone: its whole outline, both
@@ -133,15 +133,15 @@ The front half, from the back forwards:
   contradicts the layer this step was to try; in that order the gears fit at modules 0.46 to
   0.50 ([circular-plate.md](features/circular-plate.md),
   [research.md](research.md#dimensions-and-rendering-references)). The other pictures that show
-  this gearing were not re-made (`docs/tweaks.md`, the light session before step 49).
+  this gearing were not re-made (`docs/tweaks.md`, the second light session before step 49).
 - **40 — The Moon phase cylinder as Fragment C has it** (owner, 2026-12-10): done (table
   below). What it found: the cover frame's width was no problem, since Fragment 3's section runs
   18.8 mm sideways when stood 38.3 mm high, the room there is; the frame is drawn as
   [F2021-SI Fig. S5c] has it (owner, 2026-12-11: [case.md](features/case.md)). The 2021
   pictures draw the sphere's arbor on the drum's front, where Wright found it behind the disc;
   Wright's was built ([moon-cylinder.md](features/moon-cylinder.md)). The pictures that show
-  the front's middle or the Front Cover were not re-made (`docs/tweaks.md`, the light session
-  before step 49). For step 43: Carman & Di Cocco's gears go
+  the front's middle or the Front Cover were not re-made (`docs/tweaks.md`, the second light
+  session before step 49). For step 43: Carman & Di Cocco's gears go
   inside the cylinder, between its disc and its rim's edge.
 - **42 — The front pointers and stones at Fig. 7's sizes** (owner, 2026-12-10): done (table
   below). What it found: on Fig. 7 the Moon pointer and both ends of the Dragon Hand end
@@ -151,8 +151,8 @@ The front half, from the back forwards:
   hypothetical parts (stones, golden sphere, rays, disc) are tagged chosen, since a render
   ranks below every written source
   ([research.md](research.md#the-reference-set-which-source-settles-a-part)). The docs
-  pictures that show the front dial were not re-made (`docs/tweaks.md`, the light session
-  before step 49).
+  pictures that show the front dial were not re-made (`docs/tweaks.md`, the second light
+  session before step 49).
 - **43 — Carman & Di Cocco's moon-phase gears drawn** (owner, 2026-12-10): done (table
   below). What it found: the paper has q1 facing the sphere, as it lies in the fragment, and
   gives no sizes for its three added gears, which are chosen ([moon.md](features/moon.md)).
@@ -180,35 +180,51 @@ The whole machine:
   ([research.md](research.md#dimensions-and-rendering-references), "The fittings on the CT").
   For step 47: what else the CT showed (a block inside e4's ring, square holes in the gears,
   the lug's place, a1's place). The docs pictures that show the crank, the hub or the back
-  gearing were not re-made (`docs/tweaks.md`, the light session before step 49). The knob's
-  design is to be looked at again (owner, 2026-12-12: `docs/ideas.md`).
+  gearing were not re-made (`docs/tweaks.md`, the second light session before step 49). The
+  knob's design is to be looked at again (owner, 2026-12-12: `docs/ideas.md`).
 - **47 — The surviving fittings the model lacks** (owner, 2026-12-11; to be proposed): the
   spacer under e3, the blocks under f, g and h, the bridge over d1, wedge-and-pin fixings, the
   bridges under the back spirals, washers at the bearings, b1's clips' shape; the owner picks
   which are drawn. The list: `docs/ideas.md`, "Surviving fittings the model lacks, from Price 1974 and Wright 2005".
+  Also offered among the picks (recommended, owner OK'd, 2026-12-12), so the audit finds none
+  of them open: the pillar pins at FJ2012's 1.0 mm and resting on the plate, the small back
+  pointers' 1.0 mm tagged [FJ2012 §2.8] (`docs/tweaks.md`), and e4's inner edge back to its
+  measure once the block inside its ring is settled (`docs/ideas.md`).
+  Open question for its proposal (recommended, owner OK'd, 2026-12-12): the crank's handle,
+  hypothetical, perhaps a setting among published designs; the designs and their sources are
+  collected first, then the owner picks (`docs/ideas.md`, "The crank's handle as a choice").
 - **48 — The parts audit** (owner, 2026-12-10; after the fittings, owner, 2026-12-11, since its purpose is to confirm at the end that everything is where it should be): the review of 2026-12-10 done again on the
   finished batch: every part `--connections` lists, kind by kind (gears, shafts and tubes,
   linkages, frame, case and covers, indicators, markings), each number's source read from the
   code and checked against the reference set. Done when nothing is left open: every difference
   is fixed, or the owner's dated decision to leave it is on its feature page. Numbers no source
   gives stay chosen and marked so; the audit's result is a short table in `docs/testing.md`.
-  - Claude proposed (2026-12-10), not yet agreed: the audit also checks every place or depth
-    that was read by eye from a photograph or figure against Fragment A's CT, now in hand
-    (`ASSETS.md`). Axis e stood on the wrong side from step 3a to step 30 because the review
-    checked each number's source, not places against the fragment.
+  - It also checks every place or depth that was read by eye from a photograph or figure
+    against Fragment A's CT, now in hand (`ASSETS.md`) (recommended, owner OK'd, 2026-12-12).
+    Axis e stood on the wrong side from step 3a to step 30 because the review checked each
+    number's source, not places against the fragment.
+  - It compares the Moon phase cylinder's chosen sizes (the cheeks, q1's hole and thickness,
+    the spacer, the disc's thickness) with Carman & Di Cocco's CT measurements of the piece
+    [CDC2016 §1], scaled by the 0.9 its note 8 suggests (which brings its drum to Wright's
+    60 mm) (recommended, owner OK'd, 2026-12-12). CDC2016 is admitted for this piece's chosen
+    sizes only, ranked with this project's own CT reading; elsewhere it still serves only the
+    alternatives. The numbers: `docs/ideas.md`, "The Moon phase cylinder as Carman & Di Cocco
+    measured it".
+  - It reports the count of free "chosen" numbers on surviving and reconstructed parts, sorted
+    as the count of 2026-12-11 was, before and after (recommended, owner OK'd, 2026-12-12;
+    `docs/ideas.md`).
   - Redrawing the fittings from Price 1974 and Wright 2005 was agreed (owner, 2026-12-11) and
     became steps 46 and 47, before this audit.
-  - Claude proposed (2026-12-11, step 43), not yet agreed: the audit compares the Moon phase
-    cylinder's chosen sizes (the cheeks, q1's hole and thickness, the spacer, the disc's
-    thickness) with Carman & Di Cocco's CT measurements of the piece [CDC2016 §1], scaled by
-    the 0.9 its note 8 suggests (which brings its drum to Wright's 60 mm). Still to settle:
-    CDC2016 is not in the reference set, which serves only the alternatives. The numbers: `docs/ideas.md`, "The Moon phase cylinder as Carman &
-    Di Cocco measured it".
-- **A light session before step 49** (recommended, owner OK'd, 2026-12-11), `/light-step`, not
-  a numbered step: what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
-  step 49": one-train view drawing a part's pins and rivets, and the docs pictures the front
-  half's steps left stale (`layout-front.svg`, `crank.png`, `ring-markings.png`, the front
-  dial's pictures, the cutaway picture, and those step 38 left: `docs/tweaks.md`), so v0.6 ships with current pictures.
+- **Two light sessions before step 49** (recommended, owner OK'd, 2026-12-11; split in two,
+  recommended, owner OK'd, 2026-12-12), `/light-step`, not numbered steps, in this order:
+  - **The first, code:** what `docs/tweaks.md` marks "Planned: the first light session before
+    step 49": one-train view drawing a part's pins and rivets, `capture` waiting for an easing
+    to finish, and `--render --camera` for close-ups. The tools first, so the pictures after
+    them get repeatable recipes.
+  - **The second, pictures:** what `docs/tweaks.md` marks "Planned: the second light session
+    before step 49": the docs pictures steps 28 to 46 left stale (`layout-front.svg`,
+    `crank.png`, `ring-markings.png`, the front dial's pictures, the cutaway picture, and the
+    rest listed there), so v0.6 ships with current pictures.
 - **49 — Batch-end checks and v0.6.**
 
 ### Batch 7 (v1.0) — Ready for release
@@ -277,7 +293,8 @@ half-built setting, every Apple silicon Mac, then the checks and the first publi
 - **A light session before step 53** (owner, 2026-12-10), `/light-step`, not a numbered step:
   what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
   step 53" (US spellings, small hardening, the idle window's redrawing, the two label-ordering
-  bugs, lighter docs). The GPU-error flake stays a watched bug, not
+  bugs, lighter docs), and building the English and covers' lettering only when first shown
+  (recommended, owner OK'd, 2026-12-12: `docs/ideas.md`). The GPU-error flake stays a watched bug, not
   reproduced.
 - **53 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for
@@ -304,7 +321,9 @@ The first release is a viewer; the batch ends with the web version doing everyth
 does except video, before Real light starts. From then on a step is done when it works in both,
 and every merge builds and tests both. A Linux-only GitHub Actions check builds the web side on
 every push and publishes it to GitHub Pages on each merge to `main`; the Mac side keeps no CI.
-Outlines; the batch's proposal settles the details.
+Outlines; the batch's proposal settles the details. Its proposal also asks (recommended,
+owner OK'd, 2026-12-12) whether front and back side by side is wanted, now that step 50's
+views are in use (`docs/ideas.md`).
 
 - **54 — Toolchain test:** the open-source Swift toolchain through swiftly with the Swift SDK for
   WebAssembly (with Foundation, not Embedded Swift), versions matching Xcode's Swift and pinned in
@@ -341,7 +360,8 @@ Outlines; the batch's proposal settles the details.
 ### Batch 9 (v1.2) — Explained
 
 Right after the web version, so the public site explains its dials from early on (owner,
-2026-12-10).
+2026-12-10). Its proposal also asks (recommended, owner OK'd, 2026-12-12) about two parked
+ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
 
 - **61 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
   tinted its own color"): a side panel lists one card per dial, front (calendar ring, zodiac, Sun
@@ -386,7 +406,9 @@ share. Each step built on both versions. Five steps before its checks (six until
 - **66 — Lighting:** ambient occlusion with specular occlusion; a key light found from the
   studio image, with a soft shadow map (then `darkBronze`, which exists only because nothing
   casts shadows, reconsidered); a reflection capture from the mechanism's center, so bronze
-  reflects bronze; many shifted frames combined for `--render` and video.
+  reflects bronze; many shifted frames combined for `--render` and video. Checked with it: gears
+  lying face to face told apart by their edges (recommended, owner OK'd, 2026-12-12:
+  `docs/ideas.md`).
 - **67 — Materials:** the bronze's color from published optical constants for step 65's alloy, not
   chosen by eye; finishes drawn by the shaders from how each part was made (plates hammered then
   scraped, teeth filed, oiled wood grain, lapis's gold veins, turquoise's matrix), in coordinates

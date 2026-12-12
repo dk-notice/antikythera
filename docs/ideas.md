@@ -10,8 +10,9 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 ## The mechanism
 
 - **The Moon phase cylinder as Carman & Di Cocco measured it** (2026-12-11, step 43, from
-  reading [CDC2016 §1] online; the numbers were not checked a second time; **the parts audit,
-  step 48: Claude proposed, not yet agreed**). The paper measures the piece on the CT, to a
+  reading [CDC2016 §1] online; the numbers were not checked a second time; **Planned: step
+  48**, the parts audit compares the chosen sizes with these; recommended, owner OK'd,
+  2026-12-12). The paper measures the piece on the CT, to a
   few tenths of a millimeter, where the model has Wright's sizes or chosen ones:
   the plate 1.4 mm thick and about 33.8 mm in radius, with a rim 7.1 mm high (built: 1.0, 30
   and 6.3); the squared hole 2.9 by 3.2 mm, turned 19.5° from the arbor's line (2.7, square
@@ -73,27 +74,29 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
     the lower back dial, though "the remains of these parts do not extend far enough to provide
     firm evidence" [W2005a]; the model holds only f by the back plate (owner, 2026-12-10). Not
     a request to reopen.
-- **The crank's handle as a choice** (owner, 2026-12-12): the knob on the axle's end is
+- **The crank's handle as a choice** (owner, 2026-12-12; **Planned: step 47**, an open
+  question in its proposal, recommended, owner OK'd, 2026-12-12): the knob on the axle's end is
   hypothetical and its design should be looked at again, perhaps as a setting among the
   alternative reconstructions with several published designs to pick from: a knob [J2017
   p.54], a crank handle (Price took the Moon phase cylinder for a folding one [P1974 p.27],
   which Wright rejects [W2005b note 42]), and whatever else the papers draw. To do first:
   collect the designs and their sources. With it: the knob's size, 18 mm across on an axle now
-  10.8 mm across (step 46). It fits no planned step; nearest are step 50's reworked views and
-  the settings panel's "Alternative reconstructions".
-- **A count of the free "chosen" numbers at each merge** (owner, 2026-12-11: the chosen
-  numbers as few as possible): a script that reports how many numbers marked chosen are free
+  10.8 mm across (step 46).
+- **A count of the free "chosen" numbers** (owner, 2026-12-11: the chosen numbers as few as
+  possible; **Planned: step 48**, reported by the audit, recommended, owner OK'd, 2026-12-12): a script that reports how many numbers marked chosen are free
   picks on surviving or reconstructed parts. A sort by reading (one pass, not reviewed, on
   the code as step 46 began, commit `7e37bdb`, 2026-12-11): 305 chosen numbers, of which 117
   free picks on real parts, 46 bounded by a source or a fit, 102 on hypothetical parts and 40
   the app's own (labels, English lettering, cutaway, speeds); 114 further mentions in doc
   comments not sorted. On step 40's code it was 284 (115, 45, 88, 36). Step 46's own changes
   to chosen numbers are not in this count.
-- **e4's inner edge back to its measure** (step 34, 2026-12-11; step 46, 2026-12-12): a tooth
+- **e4's inner edge back to its measure** (step 34, 2026-12-11; step 46, 2026-12-12;
+  **Planned: step 47**, among the owner's picks, recommended, owner OK'd, 2026-12-12): a tooth
   fit on Fragment A's CT has k1 25.9 mm and k2 27.0 mm from e, as drawn (26.0 and 27.1), so
   the published radii hold. e4's inner edge is still drawn 0.3 mm wide of its measure to
   clear k2; with the block seen inside the ring (step 47's list) it could be looked at again.
-- **Gears lying face to face are hard to tell apart** (step 34, 2026-12-11): with every gear
+- **Gears lying face to face are hard to tell apart** (step 34, 2026-12-11; **Planned: step
+  66**, checked with its lighting, recommended, owner OK'd, 2026-12-12): with every gear
   but b1 solid and the same bronze, a gear on top of a larger one shows only by its edge from
   straight behind. Possible: a darker line or soft shadow at a part's edge (contact shadows,
   ambient occlusion), which batch 10, "Real light", may bring anyway.
@@ -138,7 +141,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   `StudioEnvironment` stops at launch on M1 and M2; converted to 16-bit on the GPU at launch, it
   works on all of them.
 
-- **Front and back side by side** (owner, 2026-12-10: parked; perhaps after step 50, to decide once the reworked views are in use): one
+- **Front and back side by side** (owner, 2026-12-10: parked; asked at batch 8's proposal,
+  once step 50's views are in use, recommended, owner OK'd, 2026-12-12): one
   window split in two, each half its own camera (Front left, Back right at first, each orbited
   where the pointer is), drawn as one picture with two viewports rather than two views, so
   `--render`, `--video` and the web version get it too; a `View → Front & Back` command. The real
@@ -152,7 +156,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   (McGuire & Bavoil 2013) to avoid ordering flicker, and the coverage the renderer keeps in alpha
   for smooth edges must be kept apart from the parts' own see-through amount. The ray tracer
   (not scheduled) would need its own.
-- **Screen callouts** (step 20b; owner, 2026-12-10: to weigh at Explained's proposal, after guide mode): each part's name in screen-sized text beside it, joined to it by
+- **Screen callouts** (step 20b; owner, 2026-12-10: asked at batch 9's proposal, Explained,
+  after guide mode; written into the plan there, recommended, owner OK'd, 2026-12-12): each part's name in screen-sized text beside it, joined to it by
   a leader line, as in a technical drawing: readable at any zoom, unlike the stamped gear labels
   ([labels.md](features/labels.md)), whose letters are 0.6 to 1 mm (up to 3 mm on the plates). With about 70 gears they would
   crowd the view, so best for one train, or the parts near the pointer. The renderer has no 2D
@@ -164,13 +169,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   2026-12-06; **Planned: step 69**).
 - **Used patina** (**Planned: step 68**, the age setting's "used")**:** slight darkening in recesses and wear on edges, as a working instrument would
   have; a material setting on the plain bronze.
-- **Mercury's pin gear built like Fragment D's** (Claude's suggestion, 2026-12-11, step 36; not
-  asked for): the 2021 text gives the two inferior planets "a similar design" [F2021-SI §6.2.8],
-  and Venus's r1 now has Fragment D's squared arbor, cross pin and rivets, while Mercury's 20
-  keeps a plain 1.2 mm arbor and an unriveted disk. Giving Mercury's the same form would be
-  hypothetical throughout (drawn pale). Offered with step 38, which brought Mercury's arbors
-  through the Strap, and left out: no source gives its form (recommended, owner OK'd,
-  2026-12-11).
 - **IJ2019's reading of the Back Plate Inscription** (owner, 2026-12-09: IAM2016's index rows and glyph scheme kept): Iversen
   & Jones's newer edition [IJ2019] adds a line (its 20, a barred Δ) and reads a barred Ω before
   the symbol in its line 31, and no Ψ in its line 38. The barred Ω is a glyph with only a lunar
@@ -179,7 +177,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   its index rows and new line with its 49-glyph scheme (cell 213 a barred Ω, 219 a hooked
   alpha, the "3" and "4" symbols gone [IJ2019 Table 5]). Its readings of the ordinary text lines
   are drawn since step 27d.
-- **Reading a cover on its own** (step 25c; owner, 2026-12-10: to weigh at Explained's proposal): the Back Cover Inscription faces the back plate, so
+- **Reading a cover on its own** (step 25c; owner, 2026-12-10: asked at batch 9's proposal,
+  Explained; written into the plan there, recommended, owner OK'd, 2026-12-12): the Back Cover Inscription faces the back plate, so
   from the front the gearing hides part of it, and from the back it can't be seen
   ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat drawing of a cover's
   inscribed face (`--layout --face back-cover`, as the back face's), or the cover shown on its
@@ -201,7 +200,9 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   become an "about" card, as in [AUTH2019]; its wording is copyrighted, a model, not a source.
 - **Gear-train schematic** (**Planned: step 62**)**:** every train from b1 to each output as a flat diagram, as in Lin &
   Yan's models [BRU2020 Fig. 14]; an explanatory view beside the 3D model.
-- **Build the English and cover lettering only when first shown** (an outside review, 2026-12-10):
+- **Build the English and cover lettering only when first shown** (an outside review,
+  2026-12-10; **Planned: the light session before step 53**, recommended, owner OK'd,
+  2026-12-12):
   `MechanismScene.init` builds and uploads every inscription in both languages, about 2 s in all
   (`--render` takes ~2.4 s); building the English and the covers' letters the first time they are
   shown would make launch and `--render` faster, at the cost of a pause when first switched on.
@@ -248,6 +249,10 @@ each with the reason, so they aren't raised again without a new one.
 - **IJ2019's English in its own file, as IAM2016's is** (fresh-eyes review, step 27k): its CC BY
   4.0 license allows it inside MIT code with credit, which `BackPlateInscription.english` and
   `ASSETS.md` give (owner, 2026-12-10, step 27i); only IAM2016's CC BY-NC text needs a file apart.
+- **Mercury's pin gear built like Fragment D's** (Claude's suggestion, step 36): the 2021 text
+  gives the two inferior planets "a similar design" [F2021-SI §6.2.8], but no source gives the
+  form of Mercury's, so a squared arbor, cross pin and rivets would be hypothetical throughout;
+  left out with step 38 (recommended, owner OK'd, 2026-12-11).
 
 ## Not wanted
 
