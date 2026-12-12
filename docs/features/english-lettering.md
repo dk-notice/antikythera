@@ -83,7 +83,8 @@ restore, `·` a blank for text the edition leaves open or doesn't translate (its
 - blanks the line starts with kept as room before the ink, half the capitals' height each
   (`blankWidth`), so a Parapegma line whose star is lost reads `Β ··· RISE IN THE EVENING. 11`
   with the gap, not `Β RISE …`;
-- at the Greek's height where it fits its room, squeezed along its length down to `squeezeFloor`
+- at the Greek's height where it fits its room (the Back Plate Inscription's: 1.6 mm on both
+  blocks, where Fragment F's Greek is 2.0), squeezed along its length down to `squeezeFloor`
   (0.7, the dials' English floor) where it doesn't, smaller only past that;
 - its room: the Back Plate's to the plate's edge; the covers' to the end of the Greek line's last
   place, so the English stands over the Greek it translates; the Parapegma's to its column's end.

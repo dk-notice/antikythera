@@ -6,11 +6,11 @@ import Foundation
 /// the modern readings [IAM2016 §4.4]; where each goes, from the dials' shapes. All in Greek
 /// capitals without accents, as the plate has them. Built in step 25a.
 extension BackDialLayout {
-    /// The letters' height in the Metonic cells: as the glyphs', with the lines a little closer,
-    /// so three lines (as in the year cells [IAM2016 §4.4 i]) keep 0.3 mm from the slots in the
-    /// 6 mm strip between turns, narrower than the Saros dial's 6.7 mm.
-    public static let monthLetterHeight = glyphLetterHeight  // chosen: as the glyphs (step 25a)
-    public static let monthLineSpacing = 1.8                 // chosen: fits the strip (step 25a)
+    /// The letters' height in the Metonic cells: "about 1.2 mm ... in the inscriptions on the
+    /// back spiral dials" [FJ2012 §1] (until step 50, the glyphs' 1.4, chosen). Three lines (as in
+    /// the year cells [IAM2016 §4.4 i]) fit the 6 mm strip between turns with room to spare.
+    public static let monthLetterHeight = 1.2  // [FJ2012 §1]
+    public static let monthLineSpacing = 1.6                 // chosen: 0.4 mm between lines, as at 1.4 before step 50 (step 25a)
     /// The small inscriptions: the skipped days and the small dials' words, at the low end of the
     /// letters measured, 1.2 to 2.7 mm [FJ2012], so the Games dial's names clear the numerals
     /// inside the spiral.

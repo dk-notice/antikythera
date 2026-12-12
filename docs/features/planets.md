@@ -123,7 +123,7 @@ held by arms on its own tube ([front-dial.md](front-dial.md)), each turned to it
   Saturn's rings a stone 1.7 mm across opposite the planet's, as F2021-SI Fig. S24 marks
   oppositions: it points at the Sun when the planet is at opposition. Sizes chosen, near
   [F2021 Fig. 7]'s 3.8 and 1.8 mm (step 42; 3.0 and 1.2 mm until then).
-- **The Dragon Hand:** two arms, the Head and the Tail, joined by a disc 36 mm across (on the
+- **The Dragon Hand:** two arms, the Head and the Tail, joined by a disc 37.6 mm across (on the
   end of the nodes' tube, which the mean Sun's tube passes up through; as [F2021 Figs. 5b, 6f]
   draw it, step 42; the Moon phase cylinder hides it from the front, and its spacer stands on
   it), reaching the zodiac's degree strokes both ways, 68.7 mm out as the Moon pointer does

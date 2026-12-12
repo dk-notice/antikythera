@@ -194,7 +194,9 @@ struct FrontDial {
         cylinder == .rodOnFront ? -FrontDialLayout.phaseAxleRise(cylinder) : -anomalyBridgeBelowAxle - MoonPhaseAnomaly.bridgeThickness / 2
     }
     /// The bridge's middle below the arbor: lying on the cheeks.
-    static var anomalyBridgeBelowAxle: Double { FrontDialLayout.moonCheekHeight + MoonPhaseAnomaly.bridgeThickness / 2 }
+    static var anomalyBridgeBelowAxle: Double {
+        FrontDialLayout.moonCheekHeight + FrontDialLayout.phaseArborSunk + MoonPhaseAnomaly.bridgeThickness / 2
+    }
     /// The pin, from the pin gear's middle up through the slot to a little past the slot gear.
     static var anomalyPinSpan: ClosedRange<Double> {
         -MoonPhaseAnomaly.pinGearBelowAxle...(-(MoonPhaseAnomaly.slotGearBelowAxle - MoonPhaseAnomaly.thickness / 2 - 0.1))

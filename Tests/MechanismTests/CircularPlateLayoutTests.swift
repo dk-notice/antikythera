@@ -60,7 +60,28 @@ import Testing
         }
     }
 
-    /// Each superior planet's pin stays in its slot gear's slot, 0.3 mm short of either end.
+    /// Every arbor and stud planted in the plate stands on its metal, outside its central hole,
+    /// Freeth & Jones's 40.0 mm [FJ2012 §4.2.2]: the hole was 18 mm across until step 50, so a
+    /// part planted inside 20 mm would now float.
+    @Test func everythingPlantedInThePlateStandsOutsideItsHole() {
+        var planted: [(name: String, axis: PlanePoint, radius: Double)] = [
+            ("gear 52", CircularPlateLayout.axis52, FrontGearLayout.arborRadius),
+            ("true Sun 56", CircularPlateLayout.trueSunAxis, FrontGearLayout.arborRadius),
+            ("gear 64", CircularPlateLayout.axis64, FrontGearLayout.arborRadius),
+        ]
+        for planet in FrontGearing.superiorPlanets {
+            planted.append(("\(planet)'s idler", CircularPlateLayout.idlerAxis(planet), FrontGearLayout.arborRadius))
+            let hub = CircularPlateLayout.pinGearIsOnHub(planet) ? CircularPlateLayout.pinGearAxis(planet) : CircularPlateLayout.slotAxis(planet)
+            planted.append(("\(planet)'s stud hub", hub, CircularPlateLayout.studHubRadius(planet)))
+        }
+        for part in planted {
+            let inner = part.axis.distance(to: Self.origin) - part.radius
+            #expect(inner > FrontLayout.circularPlateHole + 0.5, "\(part.name) reaches \(inner) mm from the axis")
+        }
+    }
+
+    /// Each superior planet's pin stays in its slot gear's slot, at least 0.1 mm short of either
+    /// end: Freeth & Jones's slots are their pin's travel and 0.2 mm [FJ2012 §4.2.4].
     @Test func superiorPinsStayInTheirSlots() {
         for planet in FrontGearing.superiorPlanets {
             let t = FrontGearing.superiorTrain(planet), slot = CircularPlateLayout.slot(planet)
@@ -68,7 +89,8 @@ import Testing
                 let pin = FrontGearAngles.superiorPin(planet, at: moment)
                 let axis = FrontGearAngles.center(of: t.slotGear, at: moment)
                 let r = pin.distance(to: axis)
-                #expect(r - FrontGearLayout.pinRadius >= slot.lowerBound + 0.3 - 1e-9 && r + FrontGearLayout.pinRadius <= slot.upperBound - 0.3 + 1e-9,
+                let spare = FrontGearLayout.slotEndClearance - 1e-9
+                #expect(r - FrontGearLayout.pinRadius >= slot.lowerBound + spare && r + FrontGearLayout.pinRadius <= slot.upperBound - spare,
                         "\(planet)'s pin at \(r) mm, outside the slot")
                 // The slot points at the pin.
                 let slotAngle = FrontGearAngles.angle(of: t.slotGear, at: moment)

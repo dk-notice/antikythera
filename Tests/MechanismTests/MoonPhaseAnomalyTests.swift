@@ -105,23 +105,26 @@ import Testing
         let lowerBottom = A.pinGearBelowAxle + A.thickness / 2
         #expect(lowerTop - q1.tipRadius >= gap - 1e-9, "the lower layer \(lowerTop - q1.tipRadius) mm under q1's edge")
         #expect(lowerTop - (A.slotGearBelowAxle + A.thickness / 2) >= gap)
-        #expect(L.moonCylinderRimHeight - lowerBottom >= gap - 1e-9, "inside the rim with the arbor behind the disc")
+        // The rim's edge, below the arbor, which lies `phaseArborSunk` in front of the inside face.
+        #expect(L.moonCylinderRimHeight + L.phaseArborSunk - lowerBottom >= gap - 1e-9, "inside the rim with the arbor behind the disc")
         #expect(slotTop - L.phaseAxleRise(.rodOnFront) >= L.b0UnderDisc - 1e-9, "under the disc with the rod on the front")
         // The bridge, on the cheeks.
         #expect(A.bridgeAlong.upperBound - L.moonCheeksAlong.lowerBound >= 1, "the bridge rests on the cheeks")
-        let piece = L.moonCheeksAlong.lowerBound + (L.moonCheeksAlong.upperBound - L.moonCheeksAlong.lowerBound) / 4
-        #expect(A.bridgeAlong.upperBound < piece, "short of the piece between the cheeks")
+        #expect(A.bridgeAlong.upperBound < L.moonHoldersAlong.lowerBound, "short of the piece between the holders")
         #expect(A.bridgeAlong.lowerBound < A.axisOut - A.studRadius && A.bridgeAlong.upperBound > A.axisOut + A.studRadius)
-        #expect(slotTop - (L.moonCheekHeight + A.bridgeThickness) >= gap)
+        #expect(slotTop - (L.moonCheekHeight + L.phaseArborSunk + A.bridgeThickness) >= gap)
         #expect(A.bridgeAlong.lowerBound - (A.q1Out + q1.thickness / 2 + 2 * q1.module) >= gap, "the bridge clear of q1")
         // Round the axis: the input gear inside the spacer, the two gears on the stud in its
         // opening, at the widest offset, and short of the sphere and the rim.
-        #expect(L.moonSpacerRadii.lowerBound - A.inputGearSpec.tipRadius >= 0.3)
+        // The spacer is a part-circle about a point `moonSpacerCenterOut` towards the sphere
+        // (step 50): nearest the axis on the far side.
+        let out = L.moonSpacerCenterOut
+        #expect(L.moonSpacerRadii.lowerBound - out - A.inputGearSpec.tipRadius >= 0.3)
         let widest = A.axisOffset(sunDistanceInMoonDistances: Fraction(ReconstructionOptions.sunDistanceRange.lowerBound))
         let open = L.moonSpacerOpening / 2 * .pi / 180
         for end in [L.moonSpacerRadii.lowerBound, L.moonSpacerRadii.upperBound] {
             // The spacer's end, at the opening's edge on the pin gear's side.
-            let corner = PlanePoint(x: -end * sin(open), y: end * cos(open))
+            let corner = PlanePoint(x: -end * sin(open), y: out + end * cos(open))
             #expect(corner.distance(to: PlanePoint(x: -widest, y: A.axisOut)) - A.pinGearSpec.tipRadius >= gap, "the pin gear clear of the spacer's end")
             #expect(corner.distance(to: PlanePoint(x: 0, y: A.axisOut)) - A.slotGearSpec.tipRadius >= gap)
         }

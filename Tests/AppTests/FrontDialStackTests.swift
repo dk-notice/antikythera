@@ -104,7 +104,8 @@ import simd
         let hub = FrontDialLayout.lunarDayHub(dragonHand: dragonHand)
         let tube = FrontGearLayout.tubeRadius(dragonHand ? .nodes : .meanSun)
         #expect(hub.lowerBound > tube && hub.lowerBound - tube < 0.2)
-        #expect(hub.upperBound < FrontDialLayout.moonSpacerRadii.lowerBound)
+        // The spacer's inside comes nearest the axis on the side away from its center (step 50).
+        #expect(hub.upperBound < FrontDialLayout.moonSpacerRadii.lowerBound - FrontDialLayout.moonSpacerCenterOut)
     }
 
     /// b0 and the Dragon Hand each sit on the end of a central tube with a hole for what passes up
@@ -150,20 +151,29 @@ import simd
         let lifts = FrontDial.lifts(lunarDay: fitted.lunarDay, dragonHand: fitted.dragonHand)
         let bottom = FrontDial.cylinderBack + lifts.moon - FrontDialLayout.moonSpacerHeight
         #expect(bottom - below > 0.01 && bottom - below < 0.05, "the spacer \(bottom - below) mm above \(layers[layers.count - 2].name)")
-        let radii = FrontDialLayout.moonSpacerRadii, gap = FrontDial.gap
-        #expect(radii.lowerBound - FrontGearing.gear("b0").spec.tipRadius >= gap)
+        let radii = FrontDialLayout.moonSpacerRadii, gap = FrontDial.gap, out = FrontDialLayout.moonSpacerCenterOut
+        // About its own center, `out` towards the sphere (step 50): nearest the axis on the far side.
+        #expect(radii.lowerBound - out - FrontGearing.gear("b0").spec.tipRadius >= gap)
         // The Dragon Hand's disc reaches past the spacer, which stands on it, and stays under
         // the cylinder, which hides it from the front (step 42).
-        #expect(FrontDialLayout.dragonHub.upperBound - radii.upperBound >= 1)
+        // The spacer's farthest point from the axis is at its opening's edge on the outer circle.
+        let open = FrontDialLayout.moonSpacerOpening / 2 * .pi / 180
+        let farthest = (radii.upperBound * radii.upperBound + out * out + 2 * radii.upperBound * out * cos(open)).squareRoot()
+        #expect(FrontDialLayout.dragonHub.upperBound - farthest >= 1)
         #expect(FrontDialLayout.dragonHub.upperBound < FrontDialLayout.moonCylinderRadius - FrontDialLayout.moonCylinderWall)
         let opening = FrontDialLayout.q1Opening
-        let q1Corner = (opening.halfWidth * opening.halfWidth + opening.along.upperBound * opening.along.upperBound).squareRoot()
+        // q1's hole's farthest corner from the spacer's center, inside its inner circle.
+        let q1Corner = [opening.along.lowerBound, opening.along.upperBound].map {
+            (opening.halfWidth * opening.halfWidth + ($0 - out) * ($0 - out)).squareRoot()
+        }.max()!
         #expect(radii.lowerBound - q1Corner >= gap, "q1's hole inside the spacer")
-        // The cheeks cross the spacer's circle inside its opening.
+        // The cheeks cross the spacer's circle inside its opening: where they meet its inner
+        // circle, they stand inside the opening's edge.
         let cheek = FrontDialLayout.moonCheekGap / 2 + FrontDialLayout.moonCheekThickness
-        let openHalf = radii.lowerBound * sin(FrontDialLayout.moonSpacerOpening / 2 * .pi / 180)
-        #expect(openHalf - cheek >= gap)
-        #expect(radii.upperBound < FrontDialLayout.moonCylinderRadius - FrontDialLayout.moonCylinderWall)
+        let openHalf = FrontDialLayout.moonSpacerOpening / 2 * .pi / 180
+        let along = (radii.lowerBound * radii.lowerBound - cheek * cheek).squareRoot()
+        #expect(radii.lowerBound * sin(openHalf) - cheek >= gap && along * tan(openHalf) - cheek >= gap)
+        #expect(radii.upperBound + out < FrontDialLayout.moonCylinderRadius - FrontDialLayout.moonCylinderWall)
     }
 
     /// b0 sits inside the Moon phase cylinder, meshing q1, and clears the parts on the central axis below
@@ -188,19 +198,20 @@ import simd
     }
 
     /// The rod across the cylinder's front (step 41): clear of the disc's face, its middle through
-    /// the sphere's, the sphere resting on the face (no more than 0.2 mm into it) and wholly on
-    /// the drum, the rod inside q1's teeth, b0 the front's gap under the disc. With the arbor
-    /// behind the disc nothing rises.
+    /// the sphere's, the sphere resting on the face (no more than 0.45 mm into it: 0.2 until step
+    /// 50 thickened the disc, recommended, owner OK'd, 2026-12-12) and wholly on the drum, the
+    /// rod inside q1's teeth, b0 the front's gap under the disc. With the arbor behind the disc
+    /// it lies `phaseArborSunk` into its groove.
     @Test func rodOnTheFrontClearsTheFaceAndCarriesTheSphereOnIt() {
         typealias L = FrontDialLayout
         let aboveFace = L.phaseAxleRise(.rodOnFront) - L.moonCylinderDiscThickness
         #expect(aboveFace - L.phaseRodRadius > FrontDial.gap)
         let sunk = L.moonSphereDiameter / 2 - aboveFace
-        #expect(sunk >= 0 && sunk < 0.2, "the sphere \(sunk) mm into the face")
+        #expect(sunk >= 0 && sunk < 0.45, "the sphere \(sunk) mm into the face")
         #expect(L.moonSphereRadiusOut + L.moonSphereDiameter / 2 < L.moonCylinderRadius)
         #expect(L.phaseRodRadius < L.moonSphereDiameter / 2 && L.phaseRodRadius < FrontGearing.q1.rootRadius)
         #expect(L.b0UnderDisc == FrontDial.gap)
-        #expect(L.phaseAxleRise(.arborBehind) == 0)
+        #expect(L.phaseAxleRise(.arborBehind) == L.phaseArborSunk && L.phaseArborSunk > 0)
     }
     /// Each display ring is held (step 28): its faces flush with the others', its hub on the end of
     /// its own tube (the hub's hole inside the tube, clear of the tube passing through it to the

@@ -2,7 +2,7 @@
 
 Four scores out of 100, one for each part of "is this model right?". They are estimates, made by
 reading the project's docs, tests and research notes, not measurements: each says what it rests
-on. They were rescored at step 49 (the parts audit) and are rescored at step 50 (measure 2)
+on. They were rescored at step 49 (the parts audit) and are rescored at step 51 (measure 2)
 and at every batch's end checks (`docs/howto.md`, "Project-specific checks"), with a row added
 to the history at the end.
 
@@ -18,7 +18,7 @@ on.
 | 1. Motion | 95 | Nothing published left to compare | Reached |
 | 2. Parts | 72 | Step 50, then batch 7 (Fidelity II) | About 85–90 |
 | 3. Guesses | 40 | Step 50, then batch 7 | About 70–75 |
-| 4. Coverage | 50 | Steps 80 and 82, then steps 83 and 84 | About 75 |
+| 4. Coverage | 50 | Steps 81 and 83, then steps 84 and 85 | About 75 |
 
 ### 1. Motion: what the dials read
 
@@ -48,7 +48,7 @@ been checked against Fragment A's CT.
 
 **On:** the parts audit (step 49, 255 parts, [testing.md](testing.md#the-parts-audit)): 181
 matched their sources outright and 35 differ by a dated owner decision; of 38 findings, 16 were
-tags fixed then and 3 decided, and 19 go to step 50, none of them a tooth count, ratio or pin
+tags fixed then and 3 decided, and 19 go to steps 50 and 51, none of them a tooth count, ratio or pin
 distance. Steps 28 to 48 had measured the back axes, depths, tubes, pointers and fittings on
 the CT and the papers' figures. Raised two points for the firmer basis: no part moved.
 
@@ -57,7 +57,7 @@ the CT and the papers' figures. Raised two points for the firmer basis: no part 
 Price and Wright describe, those without a size or a place are not drawn (`docs/ideas.md`); teeth are even triangles,
 since nobody has published the real uneven dividing tooth by tooth.
 
-**To raise it:** step 50, one or two sessions, to about 78; then batch 7, Fidelity
+**To raise it:** steps 50 and 51, two sessions, to about 78; then batch 7, Fidelity
 II, reading the CT part by part, perhaps five to ten sessions more, to about 85. Step 50 and
 batch 7 commit what they measure as data with tests, so it stays measured. **Stop at about 85–90:** the CT's
 resolution, corrosion and the parts that don't survive set the limit.
@@ -94,14 +94,14 @@ phase cylinder as Wright found it. Exact planet calibration, re-anchored time an
 off are the app's own options, not other reconstructions, so they don't count here
 ([window-and-commands.md](features/window-and-commands.md#pure-2021-and-the-alternatives)).
 
-**Short of 100:** the uneven zodiac (planned, step 82), the ZigZag eclipse times (planned, step
-80), IJ2019's revised glyph scheme (`docs/ideas.md`), and the other front reconstructions:
+**Short of 100:** the uneven zodiac (planned, step 83), the ZigZag eclipse times (planned, step
+81), IJ2019's revised glyph scheme (`docs/ideas.md`), and the other front reconstructions:
 Wright's, Freeth & Jones 2012, Voulgaris et al.'s draconic gearing
 ([research.md](research.md#disputes-and-alternative-reconstructions)).
 
-**To raise it:** steps 80 and 82, two or three sessions, to about 65; then step 83 finds which
+**To raise it:** steps 81 and 83, two or three sessions, to about 65; then step 84 finds which
 other reconstructions can be built (IJ2019's glyph scheme, Voulgaris et al.'s epoch, the
-Freeth & Jones 2012 front) and step 84 builds them, one to three sessions. **Stop at about 75:** only the 2021 front has a complete open gear table; Wright's counts
+Freeth & Jones 2012 front) and step 85 builds them, one to three sessions. **Stop at about 75:** only the 2021 front has a complete open gear table; Wright's counts
 are in paywalled papers, and some rival proposals are preprints not peer reviewed.
 
 ## History

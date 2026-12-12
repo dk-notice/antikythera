@@ -94,8 +94,9 @@ small letters; line 4 lost its first ten or so letters
 ([eclipse-glyphs.md](eclipse-glyphs.md)), and both are drawn as a hooked alpha
 ([lettering.md](lettering.md)).
 
-**Sizes** as measured [IAM2016 §4.4 vi]: letters 1.6 mm tall (Fragment A; 2.0 mm on F, measured
-on CT), a letter every 2.1 mm along a line. The lines' spacing is the drawing's (below). Each letter is centered in its
+**Sizes** as measured [IAM2016 §4.4 vi]: letters 1.6 mm tall on Fragment A and 2.0 mm on F
+(measured on CT), so lines 0–18 are drawn 1.6 mm tall and lines 19–36 2.0 mm (step 50; all 1.6
+before), a letter every 2.1 mm along a line. The lines' spacing is the drawing's (below). Each letter is centered in its
 place, so the spacing is the measured one, whatever the font's own.
 
 **Where the lines go** (`BackPlateInscription.placedLines`, worked out once) follows Iversen's
@@ -149,8 +150,8 @@ numbers (IJ2019's 1 is 0 here; its 21 is 19). `EnglishLettering.typed` reads the
 brackets as restored letters, `·` as a blank for lost text it doesn't restore ("- - -" in line 2),
 and writes the line in capitals. Each English line is one line of text, not letter by letter:
 its ink starts where the Greek line's first letter stands (the line's start less
-`firstLetterInset`, 0.45 mm) and may run to 0.3 mm from the plate's edge. It keeps the Greek's
-1.6 mm height and is squeezed along its length where it is too long, down to
+`firstLetterInset`, 0.45 mm) and may run to 0.3 mm from the plate's edge. It is 1.6 mm tall on
+both blocks (on Fragment F's 2.0 mm, its parentheses and semicolons would reach the next line) and is squeezed along its length where it is too long, down to
 `EnglishLettering.squeezeFloor` (0.7, the dials' English floor); a line that would need more is drawn
 smaller instead. None does: the tightest, line 7, is squeezed to 71%. Mechanism can't read
 fonts, so the scene passes in `LetteringShape.inkExtent`, the font's measure of a line's ink. The
@@ -252,7 +253,8 @@ launch and draws the one the setting picks.
   index rows stay Greek: both editions' translations keep them so, and transliterating would make
   Η and Ε both E, Ω and Ο both O (owner, 2026-12-10).
 - **An English line fitted, not set letter by letter** (step 27i): its ink starts where the Greek
-  line's first letter stands, the Greek's 1.6 mm height kept, squeezed to no less than 0.7 (the
+  line's first letter stands, 1.6 mm tall on both blocks (step 50: at the lower block's 2.0 mm
+  lines 33 to 35 touched), squeezed to no less than 0.7 (the
   dials' English floor, `EnglishLettering.squeezeFloor`), smaller only past that. A floor of 0.8 drew lines
   7 and 10 smaller than their neighbors.
 - The symbol typed as `2`, as the dial's glyph for cell 213, so the row and the glyph it names

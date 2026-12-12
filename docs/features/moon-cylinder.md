@@ -84,21 +84,27 @@ measured by eye at 7.9 pixels a millimeter from the dome's 12 mm radius), and no
 **In both arrangements** (`FrontDialLayout`, "The Moon phase cylinder"; `MoonCylinderShape`):
 
 - **The disc faces the front and the rim stands back towards the dial,** as in Wright's
-  reconstruction [W2006 Figs. 10, 11]. The disc is 1.0 mm thick (chosen: the wall's).
+  reconstruction [W2006 Figs. 10, 11]. The disc is 1.26 mm thick: Carman & Di Cocco's 1.4 mm on
+  the CT times the 0.9 of their note 8 [CDC2016 §1, note 8], as every size of theirs drawn here is.
 - **The squared hole** sits on the central arbor's squared end, which stands 0.5 mm proud of the
-  disc under the dome. Corner to corner the hole is 3.8 mm; the arbor is 4.2 mm across.
-- **q1,** the crown gear, turns in a rectangular hole in the disc and comes up through it. b0, on
-  the mean Sun's tube, meshes it from below, inside the drum
-  ([front-gearing.md](front-gearing.md)).
+  disc under the dome. Corner to corner the hole is 3.8 mm; the arbor is 4.2 mm across. Its sides
+  are turned 19.5° from the sphere's radius, clockwise seen from the front [CDC2016 §1], and the
+  arbor's squared end with them.
+- **q1,** the crown gear, turns in a rectangular hole in the disc and comes up through it, its
+  teeth on a band 1.89 mm wide (the contrate's 11.2 and 7 mm across, times 0.9 [CDC2016 §1]). b0,
+  on the mean Sun's tube, meshes the band's outer part from below, its middle 0.5 mm in from q1's
+  tips, inside the drum ([front-gearing.md](front-gearing.md)). The sphere's arbor reaches 0.72 mm
+  out of q1's back towards the center (0.8 × 0.9 [CDC2016 §1]).
 - **The phase sphere** is 25.2 mm from the axis, and turns about its arbor by the Moon's phase
   ([front-dial.md](front-dial.md)).
 - **The Moon pointer** is a bar from the middle of the rim's wall out to the zodiac, along the
   sphere's radius, its front face 0.02 mm behind the disc's.
 - **The spacer** on the disc's back is lost; the solder that held it survives as a part-circular
-  trace round the axis [F2021-SI §5.5.2, Fig. S16d]. It is drawn as a part-circle 10.5 to 12.5 mm
-  from the axis, open for a quarter turn where the arbor runs when it is behind the disc (sizes chosen, by eye from Wright's
-  model [W2006 Fig. 11]). It reaches past the rim to 0.02 mm above the part below, the Dragon
-  Hand by default.
+  trace [F2021-SI §5.5.2, Fig. S16d]. It is drawn where Carman & Di Cocco measured the trace,
+  times 0.9: a part-circle 12.8 to 14.8 mm in radius about a point 3.8 mm out towards the sphere,
+  open 41.5° either side of the sphere's radius, where the arbor runs when it is behind the disc
+  [CDC2016 §1]. It reaches past the rim to 0.02 mm above the part below, the Dragon Hand by
+  default.
 - **The Earth's dome** stands on the disc's face over q1: a half sphere 12 mm in radius on a
   1 mm collar, as [F2021 Fig. 6f] draws it from the side ([ring-markings.md](ring-markings.md)).
 - **Mercury's ring** reaches in to 30.1 mm, just outside the drum. Its stone and marks stay on
@@ -107,29 +113,36 @@ measured by eye at 7.9 pixels a millimeter from the dome's 12 mm radius), and no
 **With the rod across the front** (the default, `ReconstructionOptions.MoonCylinder.rodOnFront`):
 
 - **The face is plain** round the dome: only the squared hole and q1's hole, both under the dome.
-- **The rod** is 3.7 mm across and runs from q1 to the sphere's center, its middle 2.85 mm above
-  the face, so it clears the face by 1.0 mm. It is the sphere's arbor: q1 is fixed on it.
-- **q1 and b0 stand 3.85 mm higher** than with the arbor behind (`FrontDialLayout.phaseRodRise`):
-  as high as b0 can go and still turn 0.3 mm under the disc. q1 still passes down through its
+- **The rod** is 3.7 mm across and runs from q1 to the sphere's center, its middle 2.59 mm above
+  the disc's front face, so it clears the face by 0.74 mm. It is the sphere's arbor: q1 is fixed on it.
+- **The rod's middle, and q1 on it, stand 3.85 mm above the disc's inside face**
+  (`FrontDialLayout.phaseRodRise`), with b0 below: as high as b0 can go and still turn 0.3 mm
+  under the disc. q1 still passes down through its
   hole to b0.
-- **The sphere stands on the face,** its lowest 0.15 mm inside the disc (no seat is cut): 25.2 mm
+- **The sphere stands on the face,** its lowest 0.41 mm inside the disc (no seat is cut): 25.2 mm
   out, where Fig. 7's 28.8 mm falls when its 68.5 mm drum is scaled to 60 mm.
 
 **With the arbor behind the disc** (`--moon-cylinder wright`, `.arborBehind`):
 
 - **The round hole** at the edge, 7.6 mm across, touches the rim's inner face; the sphere is
-  centered in it, so half of it shows above the disc.
-- **The sphere's arbor,** 0.6 mm across, runs from q1 out to the sphere's center, half sunk in the
-  disc's inside face, between the two cheeks. The cheeks are 1.5 mm thick, 2.0 mm high and 6 mm
-  long (chosen), with a pin across them and a small piece between them over the arbor.
+  centered in it, so a little more than half of it shows above the disc.
+- **The sphere's arbor,** 1.53 mm across (1.7 × 0.9 [CDC2016 §1]), runs from q1 out to the
+  sphere's center between the two cheeks, its middle 0.19 mm in front of the disc's inside face,
+  in its groove (none drawn), so the cross-pin passes 0.1 mm over it (`phaseArborSunk`, chosen).
+- **The cheeks** stand at Wright's 2.5 mm apart [W2006 p.326], with Carman & Di Cocco's sizes
+  times 0.9 [CDC2016 §1]: each 2.88 mm wide and 1.08 mm high, from 9.0 to 18.0 mm out, ending
+  in a holder 2.61 mm high and 3.3 mm long (their 3.96, cut 0.1 mm short of Wright's smaller
+  sphere hole, chosen), 0.54 mm narrower on the arbor's side. The cross-pin,
+  0.63 mm across, goes through the holders 0.99 mm from the disc, 1.89 mm past the holders'
+  start, through a piece between them over the arbor.
 
 **With Carman & Di Cocco's phase gearing** (`--moon-phase carman-di-cocco`, in either
 arrangement; [moon.md](moon.md)): b0 is not drawn. q1 stands in the same hole 1 mm nearer the
 center, turned round, its teeth towards the sphere, and the sphere's arbor or rod reaches in
-through it, 0.8 mm out of its back. An input gear on the mean Sun's tube, a pin gear and a slot gear, all hypothetical, lie in
+through it, 0.72 mm out of its back. An input gear on the mean Sun's tube, a pin gear and a slot gear, all hypothetical, lie in
 two layers: the slot gear level with q1's teeth and the other two below it, under the disc with
 the rod on the front and, with the arbor behind, between q1's edge and the rim's edge, 0.1 mm
-from each. The two gears' stud stands 10.4 mm out, in
+from q1's and 0.29 mm from the rim's. The two gears' stud stands 10.4 mm out, in
 the spacer's opening; it hangs from a bridge across the cheeks' inner ends, or, where the drum
 has no cheeks, from the disc's back.
 
@@ -173,28 +186,33 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
   ([evidence-view.md](evidence-view.md)).
 - **The rod passes through the dome's wall** with no notch cut for it, and nothing holds its
   outer end; [F2021 Fig. 6f] draws a small lug by the sphere, which isn't drawn.
-- **The sphere on the face has no seat cut:** its lowest 0.15 mm overlaps the disc.
+- **The sphere on the face has no seat cut:** its lowest 0.41 mm overlaps the disc, since step
+  50 thickened the disc to 1.26 mm and kept b0's mesh, and so the rod's height (recommended,
+  owner OK'd, 2026-12-12).
 - **The rod's thickness is Fig. 7's,** 3.7 mm; Fig. 6f draws it nearer 2 mm.
 - **Nothing holds the cylinder on the arbor** but the squared end; Wright's model has a cotter.
 - **Seen at a low angle, the gearing shows under the rim:** the drum's rim stands 6.5 to 8.7 mm above
   the rings (7.6 mm with the Dragon Hand), and nothing fills the middle below it.
-- **Carman & Di Cocco's gears take no account of the paper's own measurements of the piece**
-  [CDC2016 §1], but for the arbor's 0.8 mm tip beyond q1. They differ from Wright's built here
-  (cheeks 10 mm long, 3.2 wide and 1.2 high; the spacer's trace off-center; a drum 67.6 mm
-  across, which the 0.9 correction its note 8 suggests brings to 60.8). Parked for the parts
-  audit ([ideas.md](../ideas.md)).
+- **Four of Carman & Di Cocco's measurements are not drawn** [CDC2016 §1]: q1 about 4.7 mm
+  deep in all, its window in the disc (four parts, the arbor's among them), the slot across the
+  arbor, and its collar and keeper pipe (batch 7, [ideas.md](../ideas.md)).
 - **In the exploded view b0, or Carman & Di Cocco's gears, stay inside the drum,** since they stand inside its depth
   ([exploded-view.md](exploded-view.md)).
 
 ## Decisions
 
 - Twelve chosen sizes replaced by Carman & Di Cocco's CT measurements of the piece [CDC2016
-  §1] times the 0.9 of their note 8, drawn in step 50: the disc's thickness, the squared
-  hole's 19.5° turn, the cheeks' width, height (with their holders), place along the arbor and
-  cross-pin, the spacer's radii, center and opening, the arbor's tip beyond q1, the sphere's
-  arbor, and q1's band of teeth. Not taken for now (batch 7): q1 about 4.7 mm deep in all, its
-  window in the disc, the arbor's slot, its collar and pipe (recommended, owner OK'd,
-  2026-12-12, step 49's audit; the comparison is in `docs/testing.md`, "The parts audit").
+  §1] times the 0.9 of their note 8: the disc's thickness, the squared hole's 19.5° turn, the
+  cheeks' width, height (with their holders), place along the arbor and cross-pin, the spacer's
+  radii, center and opening, the arbor's tip beyond q1, the sphere's arbor, and q1's band of
+  teeth. Not taken for now (batch 7): q1 about 4.7 mm deep in all, its window in the disc, the
+  arbor's slot, its collar and pipe (recommended, owner OK'd, 2026-12-12, step 49's audit; drawn
+  in step 50, `PublishedSizesTests/theMoonCylinderIsCarmanAndDiCoccos`; the comparison is in
+  `docs/testing.md`, "The parts audit").
+- b0 meshes q1's wider band at its old place, 0.5 mm in from q1's tips, not the band's middle,
+  so the rod on the front keeps its rise (3.85 mm above the inside face), its clearance over the
+  thicker disc 0.74 mm; the sphere on
+  the rod sits 0.41 mm into the face (recommended, owner OK'd, 2026-12-12, step 50).
 - The cylinder at Wright's 60 mm and 6.3 mm, not IAM2016's 65 and 7 or the 69 mm of the 2021
   pictures (owner, 2026-12-10, step 30; built in step 40).
 - The sphere's arbor behind the disc, in its groove between the cheeks, as Wright describes the
@@ -224,8 +242,8 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
 - The cylinder is always drawn, with the pointer and sphere fixed to it; the `dome` plates entry
   hides only the dome. Until step 40 it hid the flat Moon disc too (step 40).
 - The Moon's parts hang from `FrontDial.cylinderBack`, the disc's inside face, down to
-  `moonReach`, the rim (the sphere's arbor is `phaseAxleMiddle`, in that face or, as the rod,
-  3.85 mm above it); a new part inside the drum must stay above the rim's edge, and a change
+  `moonReach`, the rim (the sphere's arbor is `phaseAxleMiddle`, 0.19 mm in front of that face
+  (`phaseArborSunk`) or, as the rod, 3.85 mm above it); a new part inside the drum must stay above the rim's edge, and a change
   to the stack below must keep `FrontDialStackTests` passing. Carman & Di Cocco's gears are the
-  tightest fit: 0.1 mm above the rim's edge (`MoonPhaseAnomalyTests/gearsFitInsideTheCylinder`;
+  tightest fit: 0.1 mm under q1's edge and 0.29 mm above the rim's (`MoonPhaseAnomalyTests/gearsFitInsideTheCylinder`;
   their decisions are in [moon.md](moon.md)).

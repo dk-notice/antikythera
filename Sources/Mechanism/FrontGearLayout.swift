@@ -283,7 +283,9 @@ public enum FrontGearLayout {
     /// hole is b1's own (`centralBore`).
     public static let centralDiskRadius = 15.5  // measured on the CT (ours, step 46)
     public static var centralDiskHole: Double { b1BoreRadius }
-    public static let centralDiskThickness = 0.8  // chosen: the rivet heads take the rest of the 1.2 mm (step 16b)
+    /// The disk alone is 1.1 ± 0.3 mm thick on the CT, so the rivets' heads take the last 0.1 mm
+    /// of the 1.2 (until step 50 the disk was 0.8 mm, chosen).
+    public static let centralDiskThickness = 1.1  // measured on the CT (ours, step 46): 1.1 ± 0.3
     public static let spokeRivetRadius = 2.4  // measured on the CT (ours, step 46): holes 4.6–5.2 across
     public static let spokeRivetDistance = 10.9  // measured on the CT (ours, step 46): the four holes' mean
     /// Each spoke's rivet, through the disk into the spoke, its head standing to `stackBottom`.
@@ -299,7 +301,17 @@ public enum FrontGearLayout {
     public static func diskRadius(_ planet: Planet.Name) -> Double {
         planet == .venus ? 21.5 : Planet.Train.of(planet).pinDistance + 1.5  // [F2021-SI p.36]; Mercury's chosen (step 7c)
     }
-    public static let pinRadius = 0.5  // chosen: not published (step 7c)
+    /// The pins on the pin gears and the slots they run in, as Freeth & Jones built theirs: "The
+    /// pins are 1 mm in radius. The slots are taken as minimum length + 0.2 mm to allow for
+    /// clearance" [FJ2012 §4.2.3, §4.2.4], so a slot reaches 0.1 mm past the pin's edge at each end
+    /// of its travel. Until step 50 the pins were 0.5 mm, chosen.
+    public static let pinRadius = 1.0  // [FJ2012 §4.2.3, §4.2.4]
+    public static let slotEndClearance = 0.1  // [FJ2012 §4.2.3, §4.2.4]: 0.2 mm on the slot's length
+    /// A slot whose pin's center runs over `travel`: the pin's radius and the clearance beyond each end.
+    public static func slot(forTravel travel: ClosedRange<Double>) -> ClosedRange<Double> {
+        let spare = pinRadius + slotEndClearance
+        return (travel.lowerBound - spare)...(travel.upperBound + spare)
+    }
 
     public static func diskLayer(_ planet: Planet.Name) -> Layer { planet == .venus ? .venusDisk : .mercuryDisk }
     public static func followerLayer(_ planet: Planet.Name) -> Layer { planet == .venus ? .venusFollower : .mercuryFollower }
@@ -314,13 +326,13 @@ public enum FrontGearLayout {
         public let slotWidth: Double
     }
 
-    /// The pin runs between i − d and i + d from the center; the slot leaves a millimeter either
-    /// way, the arm 2 mm beyond. Sizes chosen (step 7c).
+    /// The pin runs between i − d and i + d from the center; the slot is that travel's
+    /// (`slot(forTravel:)`), the arm 2 mm beyond (chosen, step 7c).
     public static func follower(_ planet: Planet.Name) -> Follower {
         let train = Planet.Train.of(planet)
         let near = train.baseDistance - train.pinDistance, far = train.baseDistance + train.pinDistance
         return Follower(hubRadius: tubeRadius(planet == .venus ? .venus : .mercury) + 1.0, length: far + 2.0, width: 3.0,
-                        slot: (near - 1.0)...(far + 1.0), slotWidth: 2 * pinRadius + 0.2)  // chosen (step 7c)
+                        slot: slot(forTravel: near...far), slotWidth: 2 * pinRadius + 0.2)  // width chosen (step 7c)
     }
 
     /// How far a follower swings either side of its pin gear's direction: the pin, d from the pin

@@ -48,9 +48,11 @@ import Foundation
 public enum Case {
     // MARK: The box
 
-    /// The walls' thickness: the back plate sat in a wooden frame "about 4 mm thick on all sides"
-    /// [J2017 ch.3 p.52]; taken for the whole box.
-    public static let wallThickness = 4.0  // [J2017 ch.3 p.52]
+    /// The walls' thickness: Price has the back dial plate overhanging "a wooden side wall of
+    /// about 6.0 mm thickness" [P1974 p.15]; taken for the whole box. A general book's "about 4 mm"
+    /// [J2017 ch.3 p.52], drawn until step 50, is no ranked source (docs/research.md, "The
+    /// reference set").
+    public static let wallThickness = 6.0  // [P1974 p.15]
 
     /// The inside of the box, seen from the front: the back plate's rectangle, 171 mm wide
     /// [IAM2016 §1.5 (9)]. The front plates are 170.5 mm wide, so they sit 0.25 mm clear of the
@@ -80,6 +82,12 @@ public enum Case {
     /// The right batten's extent across, seen from the front; the left one mirrors it.
     public static var battenX: ClosedRange<Double> { (Frame.mainPlate.maxX - battenUnderPlate)...inside.maxX }
     public static var battenSpan: ClosedRange<Double> { (BackLayout.mainPlateBack - battenDepth)...BackLayout.mainPlateBack }
+    /// Beyond the plate's side edge each batten rises to the plate's front face, so the plate sits
+    /// in a rebate and wood lies against its edge out to the wall: Wright found "one piece lying
+    /// against the preserved side edge" and read it as "a close-fitting rectangular case
+    /// embracing the plate" [W2006 p.324]. Joined to the batten as one piece (chosen, step 50).
+    public static var battenEdgeX: ClosedRange<Double> { Frame.mainPlate.maxX...inside.maxX }
+    public static var battenEdgeSpan: ClosedRange<Double> { BackLayout.mainPlateBack...BackLayout.mainPlateFront }
 
     // MARK: The rails behind the Parapegma Plates
 

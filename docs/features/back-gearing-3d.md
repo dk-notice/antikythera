@@ -57,13 +57,14 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   e6 = e2 − correction; b3 = −e1 = −e6. Each gear is fixed at the angle that meshes it with its
   driver at the epoch, as for the fixed gears.
 - **k1 and k2 drawn:** solid discs, as every gear but b1 is. k2's
-  slot runs from 7.7 mm out from its axis through the rim, 1.6 mm wide, taking one tooth; the piece
+  slot runs from 7.7 mm out from its axis through the rim, 1.64 mm wide, taking one tooth; the piece
   that closed it, with that tooth, is a part of its own, `k2 slot closing piece`, reconstructed
   (lost) [W2005b p.61], drawn from 11.5 mm out to the tooth's tip. The pin is 1.0 mm across and
   runs from k1's middle to k2's back face, so it shows in the slot from the back. k1 and k2 turn
   on one `lunar table stud` planted in e3, surviving (seen by radiography [W2005b p.61]): 5.4 mm
   across in k1 and 2.6 mm in k2, as on the CT, the smaller step standing on the larger's end and
-  running back to the bridge. The slot's and pin's sizes are chosen.
+  running back to the bridge. The pin's size is chosen; the slot's width is the widest k2's
+  tooth root allows, just under the CT's 1.8 ± 0.15.
 - **What holds the table's parts** (`LunarTable`, step 33): e3 and e4 are one piece [J2017
   p.219]: e4, a toothed ring, lies on e3's back face. Over k2 lies a bridge: "part of
   this survives along with a pierced lug and pin for attachment to e3" [FJ2012 §2.4.3, Fig. 9].
@@ -219,6 +220,11 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - Not verified: how View → Plates looks and feels, by hand.
 
 ## Decisions
+
+- k2's slot 1.64 mm wide: Fragment A's CT reads 1.8 ± 0.15 mm, wider than a tooth's root
+  (1.645 mm), which the slot through the rim may not exceed (`GearShape.slotMouth`); 1.64 is
+  the widest that leaves the neighboring teeth whole, just under the CT's lower bound (1.65) (recommended,
+  owner OK'd, 2026-12-12, step 50; 1.6, chosen, before).
 
 - Each gear, not each arbor, gets its own starting angle, so the pointers' starts stay as step 2
   set them (owner, 2026-12-06).

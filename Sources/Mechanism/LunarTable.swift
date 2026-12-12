@@ -47,9 +47,12 @@ public enum LunarTable {
         let pin = PinAndSlot.pinDistance.doubleValue, offset = PinAndSlot.axisOffset.doubleValue
         return (pin - offset - pinRadius - 0.3)...(pin + offset + pinRadius + 0.3)  // ends chosen (step 4b)
     }()
-    /// The slot's width: the pin's, plus 0.3 mm either side, so the pin can be seen in it. A
-    /// tooth of k2 is 1.65 mm wide at its root, so the slot through the rim takes just one.
-    public static let slotWidth = 2 * pinRadius + 0.6  // chosen: not published (step 4b)
+    /// The slot's width: 1.8 ± 0.15 mm on Fragment A's CT (ours, step 46), wider than a tooth of
+    /// k2 at its root, 2 × 13.1 × sin(180°/50) = 1.645 mm. A slot through the rim no wider than
+    /// that takes just one tooth (`GearShape.slotMouth`), so it is drawn at 1.64, the widest that
+    /// leaves the neighbors' roots whole, near the CT's lower bound (recommended, owner OK'd,
+    /// 2026-12-12; until step 50, 1.6, chosen).
+    public static let slotWidth = 1.64  // chosen: the widest k2's tooth root allows, inside the CT's 1.8 ± 0.15 (ours, step 46) (step 50)
     /// The lost piece that closed the slot's outer end, carrying k2's missing tooth [W2005b
     /// p.61].
     public static let closingPiece = "k2 slot closing piece"

@@ -21,7 +21,7 @@ Front to back, from the Front Plate:
 |---|---|---|
 | sub-plate | fixed, against the Front Plate's back face; 13.5 mm radius, hole radius 9.0 mm; its bar (below) in its front 0.7 mm | 1.9 mm |
 | front layer | the fixed 56 (center), the 52, the true Sun's 56, the 64 | 1.3 mm |
-| the Circular Plate | on the long pillars' shoulders, 27.5 mm in front of b1 | 2.0 mm |
+| the Circular Plate | on the long pillars' shoulders, 27.5 mm in front of b1; 130 mm across, with a central hole 40 mm across [FJ2012 §4.2.2] | 2.0 mm |
 | layer 5 | Jupiter's 45, idler 40 and pin gear 43; Saturn's 61, idler 40 and pin gear 68 | 1.3 mm |
 | layer 4 | Saturn's slot gear 86 and output gear 86; Mars's 38, idler 40 and pin gear 71 | 1.3 mm |
 | layer 3 | Jupiter's slot gear 65 and output gear 65 | 1.3 mm |
@@ -87,7 +87,9 @@ gear so that at conjunction it points along the offset, away from the slot gear'
 
 **Studs.** Each pin-and-slot pair turns on a stepped stud fixed to the plate: a hub for the pin
 gear, which is the one nearer the plate, and on the hub's end, the offset o away, a stud for the
-slot gear. The hub's radius is o plus 1 mm, so the stud fits on it: 7.58 mm for Mars, whose pin
+slot gear. The pins are 1 mm in radius and each slot reaches 0.1 mm past its pin at each end
+of its travel, the "minimum length + 0.2 mm" [FJ2012 §4.2.4]
+(step 50). The hub's radius is o plus 1 mm, so the stud fits on it: 7.58 mm for Mars, whose pin
 gear is a ring round it, 2.58 and 2.5 mm for Jupiter and Saturn. The pin, d from the hub's axis,
 passes outside the hub. Mars's and Jupiter's slot gears are two layers from their pin gears, so
 their studs and pins reach across the layer between. The idlers turn on studs from the plate; the
@@ -218,6 +220,12 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   stands in, aren't published: Video S1 gives the order only.
 
 ## Decisions
+
+- **The plate's central hole 40 mm across,** Freeth & Jones's plate on the same pillars [FJ2012
+  §4.2.2], where it had been 18 mm, just round the output tubes (chosen). Only the plate's: the
+  fixed 56 and its sub-plate keep their bore round the tubes, 9.0 mm in radius (18 mm across)
+  (`FrontLayout.outputTubeClearance`). Everything planted in the plate stands outside the hole
+  (`CircularPlateLayoutTests/everythingPlantedInThePlateStandsOutsideItsHole`) (step 50).
 
 - **Gear places as F2021 Fig. 6a draws them (chosen),** module 0.5, F2021-SI p.37's standard
   module, for the true Sun's three gears and the 64, the true Sun's 56 41.2 mm out, fitted to the 0.25 mm mesh allowance (steps 7d, 7e).

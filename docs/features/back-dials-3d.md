@@ -90,7 +90,7 @@ the inscriptions beside the dials average 1.6 mm, 2.5 mm apart [F2014 p.2], whic
 ([lettering.md](lettering.md)),
 its curves cut into pieces at most 0.05 mm long, and is filled and laid on the plate like the
 lines (`LetteringShape`). The original glyphs also give the hour of the eclipse; that waits for
-the ZigZag Model (step 80). The flat `--layout` drawing writes the
+the ZigZag Model (step 81). The flat `--layout` drawing writes the
 same lines as SVG text.
 
 **The dials' other inscriptions** (`BackDialInscriptions.swift`, step 25a), what each says from
@@ -99,8 +99,9 @@ the modern readings [IAM2016 §4.4], in capitals without accents:
 - *Metonic cells.* Each cell names its month, split over two or three lines as the dial splits
   it: `ΚΡΑ / ΝΕΙ / ΟΣ` on turns 1 to 3, `ΚΡΑ / ΝΕΙΟΣ` on the wider turns 4 and 5, where the dial
   has both forms. The first month of each year has the year above it: an L-shaped year sign and
-  the number, `LΑ` to `LΙΘ`. Lines are 1.4 mm tall and 1.8 mm apart (chosen: three lines keep
-  0.3 mm from the slots in the 6 mm strip). A line wider than its cell between the dividers,
+  the number, `LΑ` to `LΙΘ`. Lines are 1.2 mm tall, the back spiral dials' "about 1.2 mm"
+  [FJ2012 §1] (step 50; 1.4, the glyphs', before), and 1.6 mm apart (chosen: 0.4 mm between
+  lines, as before). A line wider than its cell between the dividers,
   less 0.3 mm each side, is squeezed along its length to fit (`Lettering.maxWidth`); on the
   innermost turn most are. Placed and turned as the glyphs are, tops facing out. Beside the
   junction a cell keeps only its half of the shared strip: it takes its month's shortest form
@@ -216,7 +217,7 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 
 ## Known limits
 
-- The glyphs' hours wait for step 80. The Back Plate Inscription beside the Saros dial has its own
+- The glyphs' hours wait for step 81. The Back Plate Inscription beside the Saros dial has its own
   page: [back-plate-inscription.md](back-plate-inscription.md).
 - The strips riveted across the slots inside the back plate to hold each spiral in shape are not
   drawn: "a strip which is rivetted to the center plate and the outside limb; it has a width of
@@ -252,6 +253,11 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 - Not verified: how the pointers look moving in the window; only still frames were looked at.
 
 ## Decisions
+
+- The Metonic months' letters at Freeth & Jones's 1.2 mm for the back spiral dials [FJ2012 §1],
+  not the glyphs' 1.4; the glyphs keep 1.4, between that and the 1.6 mm of the inscriptions
+  beside the dials [F2014 p.2] (step 49's audit; step 50,
+  `PublishedSizesTests/theBackLettersAreTheirMeasuredSizes`).
 
 - The back plate and the front plate are shown by default (owner, 2026-12-06;
   [front-dial.md](front-dial.md)).

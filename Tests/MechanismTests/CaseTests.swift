@@ -35,12 +35,17 @@ import Testing
     }
 
     /// The Main Plate's ends reach the top and bottom walls, and a batten on its back under each
-    /// side edge reaches the side wall it is fixed to [W2006 p.324–325].
+    /// side edge reaches the side wall it is fixed to [W2006 p.324–325]. Beside each side edge the
+    /// batten fills the gap to the wall through the plate's whole thickness, so wood lies against
+    /// the edge as Wright found it [W2006 p.324]: nothing is left between plate and wall.
     @Test func mainPlateRestsOnBattensFixedToTheSides() {
         #expect(Frame.mainPlate.maxY == Case.inside.maxY && Frame.mainPlate.minY == Case.inside.minY)
         #expect(Case.battenSpan.upperBound == BackLayout.mainPlateBack)
         #expect(Case.battenX.lowerBound < Frame.mainPlate.maxX, "under the plate")
         #expect(Case.battenX.upperBound == Case.inside.maxX, "against the wall")
+        #expect(Case.battenEdgeX == Frame.mainPlate.maxX...Case.inside.maxX, "from the plate's edge to the wall")
+        #expect(Case.battenEdgeSpan.lowerBound == BackLayout.mainPlateBack && Case.battenEdgeSpan.upperBound == BackLayout.mainPlateFront)
+        #expect(Frame.mainPlate.minX == -Frame.mainPlate.maxX && Case.inside.minX == -Case.inside.maxX, "the left side mirrors it")
     }
 
     /// Each Parapegma Plate is riveted to a rail behind its dial-side edge, as Fragment 20's rivet

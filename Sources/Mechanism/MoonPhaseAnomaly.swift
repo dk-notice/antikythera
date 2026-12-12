@@ -42,10 +42,10 @@ public enum MoonPhaseAnomaly {
         FrontDialLayout.q1Opening.along.lowerBound + FrontDialLayout.phaseClearance + FrontGearing.q1.thickness / 2
     }
     /// How far the sphere's arbor stands out of q1's back, towards the center: "just a small
-    /// part of the arbor ... projects about 0.8 mm beyond the contrate gear" [CDC2016 §1]. As
-    /// printed: the paper's note 8 says its lengths may need "a systematic correction of about
-    /// 90%".
-    public static let arborTip = 0.8  // [CDC2016 §1]
+    /// part of the arbor ... projects about 0.8 mm beyond the contrate gear" [CDC2016 §1], times
+    /// the 0.9 of their note 8, as the cylinder's sizes are (`FrontDialLayout.phaseArborTip`;
+    /// until step 50, 0.8 as printed).
+    public static var arborTip: Double { FrontDialLayout.phaseArborTip }
     /// The slot gear's axis along the pointer: as far beyond q1 as b0's axis is before it in the
     /// 2021 arrangement (`FrontDialLayout.q1Out`), so the same teeth mesh the same way, mirrored.
     public static var axisOut: Double { q1Out + FrontDialLayout.q1Out }
@@ -68,11 +68,15 @@ public enum MoonPhaseAnomaly {
         [inputGearSpec, pinGearSpec, slotGearSpec].first { $0.label == label }
     }
 
-    /// The slot gear's middle below the sphere's arbor: at the middle of q1's band of teeth, as
-    /// b0's is (`FrontDialLayout.b0BelowAxle`).
+    /// The slot gear's middle below the sphere's arbor: where b0's is
+    /// (`FrontDialLayout.b0BelowAxle`), 0.5 mm in from q1's tips.
     public static var slotGearBelowAxle: Double { FrontDialLayout.b0BelowAxle }
-    /// The input and pin gears' middle below the arbor: the next layer towards the dial.
-    public static var pinGearBelowAxle: Double { slotGearBelowAxle + thickness + layerGap }
+    /// The input and pin gears' middle below the arbor: the next layer towards the dial, and
+    /// at least 0.1 mm under q1's edge, so q1 turns over them. With the slot gear 0.5 mm in from
+    /// q1's tips the two agree; the second guards a later change to either (step 50).
+    public static var pinGearBelowAxle: Double {
+        max(slotGearBelowAxle + thickness + layerGap, FrontGearing.q1.tipRadius + 0.1 + thickness / 2)  // chosen (step 43)
+    }
 
     /// The pin's distance from the pin gear's axis. It stands for the Earth–Sun distance, and
     /// the distance between the two gears' axes for the Earth–Moon distance [CDC2016 §3].
@@ -101,7 +105,9 @@ public enum MoonPhaseAnomaly {
     /// The bridge across the cheeks' inner ends that carries the stud when the sphere's arbor is
     /// behind the disc [CDC2016 Fig. 29]: along the pointer, across it, and how thick. With the
     /// rod on the front the drum has no cheeks, and the stud is planted in the disc's back.
-    public static var bridgeAlong: ClosedRange<Double> { (axisOut - 1.0)...(FrontDialLayout.moonCheeksAlong.lowerBound + 1.2) }  // chosen (step 43)
+    public static var bridgeAlong: ClosedRange<Double> {
+        (axisOut - 1.0)...max(FrontDialLayout.moonCheeksAlong.lowerBound + 1.2, axisOut + 1.0)  // chosen (step 43)
+    }
     public static var bridgeHalfWidth: Double { FrontDialLayout.moonCheekGap / 2 + FrontDialLayout.moonCheekThickness }
     public static let bridgeThickness = 0.6  // chosen (step 43)
 

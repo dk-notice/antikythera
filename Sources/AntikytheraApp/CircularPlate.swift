@@ -40,7 +40,7 @@ struct CircularPlate {
 
     init(renderer: FrameRenderer) throws {
         let layout = CircularPlateLayout.self
-        plate = Part(mesh: try renderer.upload(RingShape.mesh(inner: layout.boreRadius, outer: FrontLayout.circularPlateRadius,
+        plate = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontLayout.circularPlateHole, outer: FrontLayout.circularPlateRadius,
                                                               thickness: FrontLayout.circularPlateThickness)),
                      z: layout.plateMiddle)
         let sub = layout.subPlateSpan

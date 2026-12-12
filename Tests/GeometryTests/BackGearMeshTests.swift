@@ -208,6 +208,12 @@ import simd
         #expect(abs(open.area + piece.area - whole) < 1e-9)
         #expect(piece.outer.contains { abs(simd_length($0) - k2.tipRadius) < 1e-9 })
         #expect(!open.outer.contains { abs($0.x) < width / 2 && $0.y > slot.upperBound })
+        // The slot as drawn: its walls, the outline's points along it, as far apart as the CT's
+        // 1.8 ± 0.15 mm allows while a tooth's root, 1.645 mm, still holds it (step 50).
+        let walls = open.outer.filter { $0.y > slot.lowerBound - 1e-9 && $0.y < slot.upperBound && abs($0.x) < 1.5 }.map(\.x)
+        let drawn = walls.max()! - walls.min()!
+        #expect(abs(drawn - width) < 1e-9 && drawn < 2 * k2.rootRadius * sin(.pi / Double(k2.teeth)))
+        #expect(abs(drawn - 1.8) <= 0.15 + 0.02, "k2's slot \(drawn) mm wide, 1.8 ± 0.15 on the CT")
     }
 
     /// k1 and k2 stand beside the gears they mesh, k1 behind e3, the table it rides on, and one

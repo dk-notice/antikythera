@@ -83,11 +83,15 @@ public enum CaseShape {
     /// Half the side of the block round the crank's hole.
     static var blockHalfSide: Double { Case.crankHoleRadius + 1.5 }  // chosen (step 23a; follows the hole, step 46)
 
-    /// The Main Plate's two battens, along its side edges on its back.
+    /// The Main Plate's two battens, along its side edges on its back, each rising beside the
+    /// plate's edge to its front face (`Case.battenEdgeX`).
     public static func battens() -> Mesh {
-        let x = Case.battenX, y = Case.inside.minY...Case.inside.maxY
-        var mesh = slab(x: x, y: y, z: Case.battenSpan)
-        mesh.append(slab(x: -x.upperBound...(-x.lowerBound), y: y, z: Case.battenSpan))
+        let x = Case.battenX, edge = Case.battenEdgeX, y = Case.inside.minY...Case.inside.maxY
+        var mesh = Mesh()
+        for (back, beside) in [(x, edge), (-x.upperBound...(-x.lowerBound), -edge.upperBound...(-edge.lowerBound))] {
+            mesh.append(slab(x: back, y: y, z: Case.battenSpan))
+            mesh.append(slab(x: beside, y: y, z: Case.battenEdgeSpan))
+        }
         return mesh
     }
 

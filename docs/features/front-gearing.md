@@ -71,7 +71,9 @@ arbor is 4.3 mm across, as wide as Spoke C's [FJ2012 §2.6]. Both run through b1
 Every other arbor off the center is 1.2 mm across (chosen), but r1's, which is Fragment D's (below). The pin gears sit at the published distance i from the
 center [F2021-SI Table S9], each over its spoke: Mercury's 20 over Spoke B, 36.0 mm out, turning
 in the Strap [F2021 Fig. 5d]; Venus's r1 over Spoke D, 27.8 mm out, turning in the D-plate
-[F2021-SI §5.4]. The plan draws them there [F2021-SI Fig. S21a] and the text agrees: Mercury's
+[F2021-SI §5.4]. Their pins are 1 mm in radius and each follower's slot reaches 0.1 mm past
+the pin at each end of its travel, Freeth & Jones's "minimum length + 0.2 mm" [FJ2012 §4.2.3] (step 50; 0.5 mm and a millimeter
+of slot to spare at each end before, chosen). The plan draws them there [F2021-SI Fig. S21a] and the text agrees: Mercury's
 disk is "above Spoke B" and Venus's "above Spoke D" [F2021-SI Fig. S22 caption]. The Strap is 11°
 anticlockwise of those spokes, so both stand 5 to 7 mm off its center line, under it. Each idler
 (40, 26) stands where it meshes both neighbors, on the side nearer the center, as Fig. S21 draws
@@ -177,9 +179,10 @@ with its axle along the Moon pointer's radius and its teeth facing the center [W
 §6.2.4]. b0, 20 teeth on the mean Sun's tube [F2021-SI §6.2.6], meshes it from below, inside the
 cylinder. As the cylinder turns against the mean Sun, q1 turns the phase sphere by the Moon's
 phase. q1 turns in a rectangular hole in the cylinder's disc, on the sphere's arbor: by default the
-rod across the cylinder's front, 3.7 mm across, with q1 and b0 3.85 mm higher for it; with the
-cylinder as Fragment C has it (`--moon-cylinder wright`), an arbor 0.6 mm across (chosen), half sunk
-in the disc's inside face from q1 out to the sphere's center
+rod across the cylinder's front, 3.7 mm across, its middle 3.85 mm above the disc's inside face;
+with the cylinder as Fragment C has it (`--moon-cylinder wright`), an arbor 1.53 mm across (1.7 ×
+0.9 [CDC2016 §1]), its middle 0.19 mm in front of the disc's inside face, from q1 out to the
+sphere's center
 (step 16a; in the cylinder since step 40, the two arrangements step 41: [moon-cylinder.md](moon-cylinder.md)). q1's turn is set from b0's angle and the pointer's, so a tip of q1 always sits in a
 gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
 
@@ -263,6 +266,12 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
 - The 354 ring's lunar-day pointer train is not drawn ([lunar-ring.md](lunar-ring.md)).
 
 ## Decisions
+
+- **The pins 1 mm in radius and the slots their minimum length plus 0.2 mm** (0.1 mm past the
+  pin at each end of its travel), Freeth & Jones's [FJ2012
+  §4.2.3, §4.2.4], for every front pin-and-slot (the inferior planets, the true Sun and the
+  superior planets: `FrontGearLayout.slot(forTravel:)`), where they had been 0.5 mm, chosen
+  (step 50, `PublishedSizesTests/theFrontPlatesHoleAndPinsAreFreethAndJoness`).
 
 - **The Strap's B end turned anticlockwise, towards Spoke A,** as F2021-SI Fig. S21 draws it;
   step 3b had chosen clockwise (step 7c).

@@ -190,11 +190,11 @@ public enum CircularPlateLayout {
     /// Whether the pin gear is the one nearer the plate, on the stud's hub.
     public static func pinGearIsOnHub(_ planet: Planet.Name) -> Bool { pinLayer(planet) > slotLayer(planet) }
 
-    /// The slot in the slot gear, out from its axis: the pin runs between |d − o| and d + o, with
-    /// its radius and 0.3 mm (chosen) to spare either way.
+    /// The slot in the slot gear, out from its axis: the pin runs between |d − o| and d + o
+    /// (`FrontGearLayout.slot(forTravel:)`).
     public static func slot(_ planet: Planet.Name) -> ClosedRange<Double> {
-        let t = Planet.Train.of(planet), spare = FrontGearLayout.pinRadius + 0.3  // chosen (step 7e)
-        return (abs(t.pinDistance - t.baseDistance) - spare)...(t.pinDistance + t.baseDistance + spare)
+        let t = Planet.Train.of(planet)
+        return FrontGearLayout.slot(forTravel: abs(t.pinDistance - t.baseDistance)...(t.pinDistance + t.baseDistance))
     }
     public static let slotWidth = 2 * FrontGearLayout.pinRadius + 0.2  // chosen, as the followers' (step 7c)
 
@@ -312,7 +312,7 @@ public enum CircularPlateLayout {
     public static var follower: FrontGearLayout.Follower {
         let i = trueSunAxis.distance(to: PlanePoint.origin), d = trueSunPinDistance
         return FrontGearLayout.Follower(hubRadius: tubeRadius(.trueSun) + 1.0, length: i + d + 2.0, width: 3.0,
-                                        slot: (i - d - 1.0)...(i + d + 1.0), slotWidth: slotWidth)  // chosen (step 7d)
+                                        slot: FrontGearLayout.slot(forTravel: (i - d)...(i + d)), slotWidth: slotWidth)
     }
 
     // MARK: The output tubes
@@ -356,6 +356,7 @@ public enum CircularPlateLayout {
         }
     }
 
-    /// The plate's central hole, the sub-plate's and the fixed 56's bore: round the Date tube.
-    public static let boreRadius = FrontLayout.circularPlateHole
+    /// The sub-plate's and the fixed 56's bore, round the Date tube. The plate's own hole is
+    /// wider (`FrontLayout.circularPlateHole`).
+    public static let boreRadius = FrontLayout.outputTubeClearance
 }

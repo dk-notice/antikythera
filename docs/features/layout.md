@@ -201,7 +201,7 @@ exactly, from the same fractions as the back gearing's mean Sun.
 | Long pillars | four, 45° from the spokes; 32.0 mm tall, 27.5 to the shoulder, 9.1 × 7.0 mm | [FJ2012 §2.7.2, §4.2.2; F2021-SI §6.2.2]; outer face on b1's root circle: chosen |
 | Short pillars | four, in pairs near Spokes B and D; 20.4 mm tall, 16.2 to the shoulder, 5.0 × 4.4 mm | [FJ2012 §2.7.3, §4.2.1; F2021-SI §6.2.2]; one under each corner of the Strap: chosen |
 | Strap | 123.0 × 25.3 mm, 1.6 mm thick, 11° anticlockwise of Spokes B and D | length [FJ2012 §4.2.1]; width as the D-plate [F2021-SI p.36]; 11° [F2021-SI p.37], side as [F2021-SI Fig. S21] |
-| Circular Plate | 65.0 mm radius, 2.0 mm thick, hole radius 9.0 mm | radius as the 2012 model's plate [FJ2012 §4.2.2]; thickness [F2021-SI §6.2.2]; hole: the output tubes' outside, 8.8 mm from the axis [F2021-SI §3.4], plus 0.2 mm, chosen |
+| Circular Plate | 65.0 mm radius, 2.0 mm thick, hole radius 20.0 mm | radius as the 2012 model's plate [FJ2012 §4.2.2]; thickness [F2021-SI §6.2.2]; hole [FJ2012 §4.2.2]: "Diameter of hole in centre 40.0 mm" (step 50; 9.0 before) |
 | Dial Plate | 170.5 mm wide, 1.5 mm of plate above and below the dial (4.25 mm at the sides) | [IAM2016 §1.5 (7–8)] |
 | Parapegma Plates | above and below the Dial Plate, the face as tall as the back plate | IAM2016 §1.5 (8)'s assumption |
 
@@ -282,7 +282,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   unlabelled, their names running across the drawing; a train's drawing names them.
 - A train's drawing shows pitch circles, not teeth, and not which layer a gear turns in: gears on
   one axis lie inside one another. Each gear's layer, and the trains as a diagram, are later steps
-  (the exploded view, step 19; the gear-train schematic, step 67).
+  (the exploded view, step 19; the gear-train schematic, step 68).
 - A planet's opposition stone isn't marked in a train's drawing, only its stone.
 - On Carman's date, 22 February 193 BC [C2017], the Metonic pointer is 0.14 through cell 143,
   4.15 days into the month, its 5th day, where Carman reads the 6th; the Exeligmos pointer is

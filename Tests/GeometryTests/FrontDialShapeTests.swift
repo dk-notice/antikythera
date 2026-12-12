@@ -89,11 +89,14 @@ import simd
 
         let spacer = MoonCylinderShape.spacer()
         #expect(spacer.edgeProblems().isEmpty)
-        let radii = spacer.positions.map { Double(simd_length(SIMD2($0.x, $0.y))) }
+        // About its own center, out along +y [CDC2016 §1].
+        let c = Float(L.moonSpacerCenterOut)
+        let radii = spacer.positions.map { Double(simd_length(SIMD2($0.x, $0.y - c))) }
         #expect(abs(radii.min()! - L.moonSpacerRadii.lowerBound) < 1e-3 && abs(radii.max()! - L.moonSpacerRadii.upperBound) < 1e-3)
         #expect(abs(Double(spacer.positions.map(\.z).min()!) + L.moonSpacerHeight) < 1e-5 && spacer.positions.allSatisfy { $0.z <= 1e-5 })
-        // Nothing of it within the opening, a quarter turn about +y.
-        #expect(spacer.positions.allSatisfy { !($0.y > 0 && abs($0.x) < $0.y * 0.99) })
+        // Nothing of it within the opening, 41.5° either side of +y about its center.
+        let halfOpen = Float(tan(L.moonSpacerOpening / 2 * .pi / 180))
+        #expect(spacer.positions.allSatisfy { !($0.y > c && abs($0.x) < ($0.y - c) * halfOpen * 0.99) })
         // Its end faces fill only the part-circle: none of their triangles lies over the axis
         // or the opening (a point there is in a triangle seen from the front).
         func covered(_ x: Float, _ y: Float) -> Bool {
@@ -105,8 +108,8 @@ import simd
             }
         }
         let middle = Float((L.moonSpacerRadii.lowerBound + L.moonSpacerRadii.upperBound) / 2)
-        #expect(!covered(0, 0) && !covered(3, -2) && !covered(0, middle))
-        #expect(covered(0, -middle) && covered(middle, 0) && covered(-middle, 0))
+        #expect(!covered(0, 0) && !covered(3, -2) && !covered(0, c + middle))
+        #expect(covered(0, c - middle) && covered(middle, c) && covered(-middle, c))
     }
 
     /// The Dragon Hand: its bar and disc closed (each edge shared by two faces), reaching to its

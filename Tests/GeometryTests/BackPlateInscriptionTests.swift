@@ -173,8 +173,8 @@ import Testing
     }
 
     /// The band a barred row keeps clear of the dials reaches the top of its bars as drawn:
-    /// `BackPlateInscription.barTop` (Mechanism) repeats the bar's proportions, which are
-    /// Geometry's (`LetteringShape.bar(over:)`), so a change to the bar there that left `barTop`
+    /// `BackPlateInscription.barTop(ofLine:)` (Mechanism) repeats the bar's proportions, which are
+    /// Geometry's (`LetteringShape.bar(over:)`), so a change to the bar there that left `barTop(ofLine:)`
     /// short would bring a bar within the margin of a dial with nothing else failing (step 37).
     @Test func theDialsClearanceBandReachesTheBarsTops() throws {
         let barred = Inscription.lettering(drawing: \.isNamed).filter(\.barred)
@@ -182,7 +182,9 @@ import Testing
         for letter in barred {
             let bar = try #require(LetteringShape.bar(over: letter))
             let top = bar.map(\.y).max()! + letter.height * LetteringShape.barWidth / 2 - letter.center.y
-            #expect(top <= Inscription.barTop + 1e-9, "\(letter.text): the bar's top \(top) mm over the line's middle, the band \(Inscription.barTop)")
+            // The upper block (Fragment A) stands above the Saros dial's center, the lower (F) below.
+            let band = Inscription.barTop(ofLine: Inscription.blocks[letter.center.y > 0 ? 0 : 1].lowerBound)
+            #expect(top <= band + 1e-9, "\(letter.text): the bar's top \(top) mm over the line's middle, the band \(band)")
         }
     }
 

@@ -214,11 +214,14 @@ public enum FrontLayout {
 
     /// The Circular Plate, on the long pillars: 130.0 mm across as the 2012 model's plate on the
     /// same pillars [FJ2012 §4.2.2], so it covers b1 out to its teeth; 2.0 mm thick [F2021-SI
-    /// §6.2.2]. Its hole lets the output tubes through: their outside is 8.8 mm from the axis
-    /// [F2021-SI p.19], plus 0.2 mm clearance (chosen).
+    /// §6.2.2]. Its central hole is that plate's too, 40.0 mm across [FJ2012 §4.2.2] (until
+    /// step 50 it was 18 mm, just round the output tubes, chosen). The fixed 56 in front of the
+    /// plate and its sub-plate keep a bore round the tubes, whose outside is 8.8 mm from the axis
+    /// [F2021-SI p.19], with 0.2 mm clearance (chosen).
     public static let circularPlateRadius = 65.0     // [FJ2012 §4.2.2]
     public static let circularPlateThickness = 2.0   // [F2021-SI §6.2.2]
-    public static let circularPlateHole = 9.0        // chosen from [F2021-SI p.19]'s 8.8 mm tubes (step 3b)
+    public static let circularPlateHole = 20.0       // [FJ2012 §4.2.2]: "Diameter of hole in centre 40.0 mm"
+    public static let outputTubeClearance = 9.0      // chosen from [F2021-SI p.19]'s 8.8 mm tubes (step 3b)
 
     // MARK: The front plates
 
