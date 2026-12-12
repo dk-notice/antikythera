@@ -356,6 +356,7 @@ public enum CircularPlateLayout {
         }
     }
 
-    /// The plate's central hole, the sub-plate's and the fixed 56's bore: round the Date tube.
-    public static let boreRadius = FrontLayout.circularPlateHole
+    /// The sub-plate's and the fixed 56's bore, round the Date tube. The plate's own hole is
+    /// wider (`FrontLayout.circularPlateHole`).
+    public static let boreRadius = FrontLayout.outputTubeClearance
 }

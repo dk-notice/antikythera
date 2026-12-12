@@ -283,7 +283,9 @@ public enum FrontGearLayout {
     /// hole is b1's own (`centralBore`).
     public static let centralDiskRadius = 15.5  // measured on the CT (ours, step 46)
     public static var centralDiskHole: Double { b1BoreRadius }
-    public static let centralDiskThickness = 0.8  // chosen: the rivet heads take the rest of the 1.2 mm (step 16b)
+    /// The disk alone is 1.1 ± 0.3 mm thick on the CT, so the rivets' heads take the last 0.1 mm
+    /// of the 1.2 (until step 50 the disk was 0.8 mm, chosen).
+    public static let centralDiskThickness = 1.1  // measured on the CT (ours, step 46): 1.1 ± 0.3
     public static let spokeRivetRadius = 2.4  // measured on the CT (ours, step 46): holes 4.6–5.2 across
     public static let spokeRivetDistance = 10.9  // measured on the CT (ours, step 46): the four holes' mean
     /// Each spoke's rivet, through the disk into the spoke, its head standing to `stackBottom`.

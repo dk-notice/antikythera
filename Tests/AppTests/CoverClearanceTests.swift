@@ -93,6 +93,9 @@ import simd
                 piece("ledge's right", (i.maxX - w)...i.maxX, tall, Case.ledgeSpan, part: "Back Plate ledge"),
                 piece("right batten", battens, tall, Case.battenSpan, part: "Main Plate batten"),
                 piece("left batten", -battens.upperBound...(-battens.lowerBound), tall, Case.battenSpan, part: "Main Plate batten"),
+                piece("right batten beside the plate", Case.battenEdgeX, tall, Case.battenEdgeSpan, part: "Main Plate batten"),
+                piece("left batten beside the plate", -Case.battenEdgeX.upperBound...(-Case.battenEdgeX.lowerBound), tall,
+                      Case.battenEdgeSpan, part: "Main Plate batten"),
                 piece("upper rail", across, rails, Case.railSpan, part: "Parapegma rail"),
                 piece("lower rail", across, -rails.upperBound...(-rails.lowerBound), Case.railSpan, part: "Parapegma rail")]
     }

@@ -60,6 +60,27 @@ import Testing
         }
     }
 
+    /// The plate's central hole is Freeth & Jones's, 40.0 mm across [FJ2012 §4.2.2], and every
+    /// arbor and stud planted in the plate stands on its metal, outside the hole: the hole was 18
+    /// mm across until step 50, so a part planted inside 20 mm would now float.
+    @Test func everythingPlantedInThePlateStandsOutsideItsHole() {
+        #expect(FrontLayout.circularPlateHole * 2 == 40.0)
+        var planted: [(name: String, axis: PlanePoint, radius: Double)] = [
+            ("gear 52", CircularPlateLayout.axis52, FrontGearLayout.arborRadius),
+            ("true Sun 56", CircularPlateLayout.trueSunAxis, FrontGearLayout.arborRadius),
+            ("gear 64", CircularPlateLayout.axis64, FrontGearLayout.arborRadius),
+        ]
+        for planet in FrontGearing.superiorPlanets {
+            planted.append(("\(planet)'s idler", CircularPlateLayout.idlerAxis(planet), FrontGearLayout.arborRadius))
+            let hub = CircularPlateLayout.pinGearIsOnHub(planet) ? CircularPlateLayout.pinGearAxis(planet) : CircularPlateLayout.slotAxis(planet)
+            planted.append(("\(planet)'s stud hub", hub, CircularPlateLayout.studHubRadius(planet)))
+        }
+        for part in planted {
+            let inner = part.axis.distance(to: Self.origin) - part.radius
+            #expect(inner > FrontLayout.circularPlateHole + 0.5, "\(part.name) reaches \(inner) mm from the axis")
+        }
+    }
+
     /// Each superior planet's pin stays in its slot gear's slot, at least 0.1 mm short of either
     /// end: Freeth & Jones's slots are their pin's travel and 0.2 mm [FJ2012 §4.2.4].
     @Test func superiorPinsStayInTheirSlots() {
