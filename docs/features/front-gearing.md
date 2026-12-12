@@ -145,9 +145,10 @@ through both cheeks and the block's hole, across the spoke. Every size of the fo
 chosen (`FrontGearLayout.barFork`, `MeanSunBarShape`).
 
 Each pillar's end is pierced "for
-retaining pins" [F2021-SI §5.2]: a 1 mm hole [FJ2012 §2.7] across the tenon, 0.1 mm in front of
-the plate the pillar carries, with a 0.9 mm pin through it, a millimeter proud either side
-(the hole's direction and the pin's size chosen; `FrontLayout.pillarPinHole`).
+retaining pins" [F2021-SI §5.2]: a 1 mm hole [FJ2012 §2.7] across the tenon, with a 1.0 mm pin
+filling it that rests on the front of the plate the pillar carries [FJ2012 §4.2.1, §4.2.2:
+"Pin thickness: 1.0 mm", and "Shoulder to bottom of pin" the plate's thickness], a millimeter
+proud either side (the hole's direction and the pin's length chosen; `FrontLayout.pillarPinHole`).
 
 **The pins and followers.** Each pin gear carries a disk with a pin at the distance d from the
 gear's axis [F2021-SI Table S9]: Mercury 14.04 mm, Venus 20.01 mm. A slotted follower pivots on

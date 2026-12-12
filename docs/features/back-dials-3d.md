@@ -165,7 +165,7 @@ chosen, because the section doesn't show them: the disc's round part (12.6 mm ac
 bracket's width (13 mm), the cavities' size and depth, and the 0.1 mm of play in the holes.
 
 **The small pointers** turn on their axes: a bar from 3.7 mm behind the axis (a millimeter of tail past the hub) to 1 mm short of the
-rim, 1.6 mm wide and 1 mm thick (chosen), on a hub 5.4 mm across. Of the small pointers only the
+rim, 1.6 mm wide (chosen) and 1.0 mm thick, the surviving hub's thickness, on a hub 5.4 mm across. Of the small pointers only the
 Exeligmos pointer's broken-off hub survives, 5.4 mm across and about 1.0 mm thick [FJ2012 §2.8];
 the Games and Callippic pointers' hubs are taken the same.
 

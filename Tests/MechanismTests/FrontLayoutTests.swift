@@ -95,15 +95,15 @@ import Testing
     }
 
     /// Each pillar's end is pierced for a retaining pin [F2021-SI §5.2]: the hole lies in the
-    /// tenon in front of the plate it holds down, with metal round it, and the pin is no wider
-    /// than the pillar, so it is clear of whatever the pillar is clear of.
+    /// tenon with its bottom on the front of the plate it holds down [FJ2012 §4.2], with metal
+    /// round it; the pin fills the hole and is no wider than the pillar, so it is clear of
+    /// whatever the pillar is clear of.
     @Test func retainingPinsLieOnThePlatesInThePillarsEnds() {
-        #expect(FrontLayout.pillarPinDiameter < FrontLayout.pillarPinHole, "the pin goes through its hole")
+        #expect(FrontLayout.pillarPinDiameter == FrontLayout.pillarPinHole, "the pin fills its hole [FJ2012 §4.2]")
         for pillar in FrontLayout.longPillars + FrontLayout.shortPillars {
             let hole = FrontLayout.pillarPinHole
             let plateFront = pillar.shoulderHeight + (pillar.isLong ? FrontLayout.circularPlateThickness : FrontLayout.strapThickness)
-            #expect(pillar.pinHoleHeight - hole / 2 > plateFront, "\(pillar.name): the pin in front of its plate")
-            #expect(pillar.pinHoleHeight - hole / 2 < plateFront + 0.5, "\(pillar.name): the pin holds the plate down")
+            #expect(abs(pillar.pinHoleHeight - hole / 2 - plateFront) < 1e-9, "\(pillar.name): the pin rests on its plate")
             #expect(pillar.pinHoleHeight + hole / 2 < pillar.height - 0.5, "\(pillar.name): metal over the hole")
             #expect(hole < pillar.tenonDepth - 1, "\(pillar.name): metal either side of the hole")
             #expect(pillar.pinLength > pillar.tenonWidth && pillar.pinLength <= pillar.width, "\(pillar.name): the pin shows, inside the pillar's width")
