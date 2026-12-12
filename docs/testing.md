@@ -68,7 +68,7 @@ Step 49 (2026-12-12) read every part `--connections` lists against the reference
 ([research.md](research.md#the-reference-set-which-source-settles-a-part)): each number's
 source from the code, checked in the paper's text, its rank, and whether a place was read by
 eye. It repeats the review of 2026-12-10 (226 parts then). It is a reading, not a test: what it
-found measurable, step 50 commits as data with tests.
+found measurable, steps 50 and 51 commit as data with tests.
 
 | Kind | Parts | Matched | Findings | Already left by an owner decision |
 |---|---|---|---|---|
@@ -85,7 +85,7 @@ Of the 38 findings, 16 were tags or comments fixed in step 49 (a source found fo
 number, a size following a render tagged chosen, a page corrected, an unused constant
 deleted); 3 were decided by the owner (the front rings' radii kept, agreeing with IAM2016
 within its error; the Main Plate's single 2.0 mm sheet from the CT; the case's walls at Price's
-6.0 mm); 19 go to step 50 (places read by eye to check on Fragment A's CT, and sizes a
+6.0 mm); 19 go to steps 50 and 51 (places read by eye to check on Fragment A's CT, and sizes a
 higher-ranked source gives: b1's spoke widths, the pins' 1 mm radius and the Circular Plate's
 40 mm hole [FJ2012 §4.2], the back dials' 1.2 mm letters, and others; two were found twice).
 No tooth count, train ratio or pin distance differed from its source.
