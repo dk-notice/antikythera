@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 48 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 49 (the parts audit), then step 50 (measured and tested); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 49 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 50 (measured and tested); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -204,36 +204,14 @@ The whole machine:
   this project's design, decided by the owner from how the mechanism was used: fixed, a whole
   hand's grasp, turned and fluted, wood, bronze a setting; the crank handle dropped (owner, 2026-12-12:
   [crank.md](features/crank.md)).
-- **49 — The parts audit** (owner, 2026-12-10; after the fittings, owner, 2026-12-11, since its
-  purpose is to confirm at the end that everything is where it should be; split from step 50 at
-  its proposal, recommended, owner OK'd, 2026-12-12): the review of 2026-12-10 done again on the
-  finished batch: every part `--connections` lists, kind by kind (gears, shafts and tubes,
-  linkages, frame, case and covers, indicators, markings), each number's source read from the
-  code and checked against the reference set. Plain errors with a clear source are fixed here;
-  what needs a measurement goes to step 50, what needs a decision to the owner. Numbers no source
-  gives stay chosen and marked so; the audit's result is a short table in `docs/testing.md`.
-  - It lists every place or depth that was read by eye from a photograph or figure, step 50's
-    work order (recommended, owner OK'd, 2026-12-12). Axis e stood on the wrong side from step 3a
-    to step 30 because the review checked each number's source, not places against the fragment.
-  - It compares the Moon phase cylinder's chosen sizes (the cheeks, q1's hole and thickness,
-    the spacer, the disc's thickness) with Carman & Di Cocco's CT measurements of the piece
-    [CDC2016 §1], scaled by the 0.9 its note 8 suggests (which brings its drum to Wright's
-    60 mm), as a table for the owner to choose from; step 50 draws what is chosen (recommended,
-    owner OK'd, 2026-12-12). CDC2016 is admitted for this piece's chosen sizes only, ranked with
-    this project's own CT reading; elsewhere it still serves only the alternatives. The numbers:
-    `docs/ideas.md`, "The Moon phase cylinder as Carman & Di Cocco measured it".
-  - It reports the count of free "chosen" numbers on surviving and reconstructed parts, sorted
-    as the count of 2026-12-11 was, before and after (recommended, owner OK'd, 2026-12-12;
-    `docs/ideas.md`).
-  - It looks for untagged guesses too (recommended, owner OK'd, 2026-12-12): numbers in the
-    code with no source tag and no `chosen` mark, and the doc-comment mentions the count of
-    2026-12-11 left unsorted, so the counter's total can't fall just because it can't see them.
-  - It compares the dials' readings with any dates whose readings the 2021 papers show, a check
-    for measure 1 rather than a step of its own (recommended, owner OK'd, 2026-12-12).
-  - It rescores [accuracy.md](accuracy.md) from what it found, measures 2 and 3 above all
-    (owner, 2026-12-12).
-  - Redrawing the fittings from Price 1974 and Wright 2005 was agreed (owner, 2026-12-11) and
-    became steps 46 and 47, before this audit.
+- **49 — The parts audit** (owner, 2026-12-10; after the fittings, owner, 2026-12-11; split from
+  step 50 at its proposal, recommended, owner OK'd, 2026-12-12): done (table below). What it
+  found ([testing.md](testing.md#the-parts-audit)): of 255 parts, 181 matched their sources and
+  35 differ by an owner's dated decision; of 38 findings, 16 were tags fixed then, 3 were decided
+  (the front rings' radii kept, the Main Plate's single sheet, the case's walls at 6.0 mm) and
+  19 are step 50's work order; no tooth count, ratio or pin distance differed. F2021 gives no
+  dated readings; F2014's agree. The free picks are about 175 once doc comments are counted,
+  not 117 ([accuracy.md](accuracy.md)).
 - **50 — Measured and tested** (split from step 49 at its proposal, recommended, owner OK'd,
   2026-12-12): done when nothing step 49 left open is still open: every difference is fixed, or
   the owner's dated decision to leave it is on its feature page.
@@ -629,6 +607,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 46 | Fittings redrawn from Price 1974 and Wright 2005, each measured first on Fragment A's CT: a1 a block 7.0 mm thick with its toothed band 2.1 mm proud [P1974 p.27] and a rectangular socket 6.0 by 9.0 mm (CT), the crank axle 10.8 mm across with its end in the socket; b1's hub 15.5 mm in radius with one large rivet a spoke (CT); the fixed tube 8.7 mm across, squared to 6.0 mm from just behind b1's middle [W2005c p.2; FJ2012 §3; CT], the fixed 51 and 49 on square holes; k2's slot open through its rim, the lost closing piece with its tooth a part of its own, and k1 and k2 on one stepped stud [W2005b p.61] 5.4 and 2.6 mm across (CT); k2's bridge 7 mm wide and 1.0 mm thick (CT); the back arbors e, f, l and m as the CT has them, o at 4 mm [P1974 p.36], the rest 3.3 mm but the two hypothetical ones, still 2.0; the superior planets' studs ending in a pin across [F2021 Fig. 6b] |
 | 47 | The surviving fittings with measured sizes: the pillar pins at FJ2012's 1.0 mm, resting on their plates [FJ2012 §4.2]; the small back pointers' 1.0 mm tagged [FJ2012 §2.8]; the block beside k1 on e3's back with its peg, and e4's inner edge at the CT's 40.65 mm, k2 a hair behind it (CT); the bridge over d1, its supports where the CT has them at Price's 11.8 by 32.5 mm [P1974 p.30], its lost top reconstructed. Not drawn, each a known limit: a1 at the CT's 12.0 mm (a loose, tilted part), the CT's lug over k2, the washers, the bridges under the back spirals, the spacer under e3, the blocks under f, g and h, the wedges, b1's h-clips and the square holes (recommended, owner OK'd, 2026-12-12) |
 | 48 | The crank's knob: a turned, fluted knob 40 mm across on a neck, pinned to the axle, in a pale wood by default and bronze as a setting (`knob wood|bronze`), designed by the owner as no paper describes one; the published designs and the notes on friction and lubrication collected in research.md (owner, 2026-12-12) |
+| 49 | The parts audit: 255 parts read against the reference set, kind by kind ([testing.md](testing.md#the-parts-audit)); sources found for numbers tagged by a render (the zodiac's zero [IAM2016 §1, §3.9], the front module [F2021-SI p.37], the plates' 2.0 mm [P1974 p.20]); sizes following a render tagged chosen; the Moon phase cylinder compared with Carman & Di Cocco's CT sizes, twelve chosen for step 50; the case's walls at Price's 6.0 mm and the Main Plate's single CT sheet decided; the chosen numbers sorted; accuracy rescored (recommended, owner OK'd, 2026-12-12) |
 
 ## Batch-end checks
 
