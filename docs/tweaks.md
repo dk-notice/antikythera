@@ -71,12 +71,11 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   one line a step at most, after checking each fact is on its feature page or in
   `docs/plan.md`; then lower `STATE_LIMIT` in `scripts/check-docs.py` from 28,000 towards the
   template's 16,000, once the file fits.
-- **Two docs pictures are out of date** (**Planned: the second light session before step 50**;
+- **A docs picture is out of date** (**Planned: the second light session before step 50**;
   2026-12-10, step 31, noticed while regenerating the back's pictures):
   `docs/features/layout-front.svg` predates steps 28 and 29 (q1's circle is drawn 2.90 mm in
-  radius, not 4.82, and the Parapegma's letters have moved since), and `docs/features/crank.png`,
-  a crop of the side view, predates step 31's moved back gears and step 33's shallower back half. Fix: `--layout front.svg --face
-  front --date -204-05-12T13:21`, and the crank page's `--render` line, cropped as before.
+  radius, not 4.82, and the Parapegma's letters have moved since). Fix: `--layout front.svg --face
+  front --date -204-05-12T13:21`.
 - **Pictures from before step 32's wider arbor and tubes** (**Planned: the second light session before
   step 50**; 2026-12-11, step 32): step 32 re-made the pictures where its change shows
   (`main-drive-wheel`, `front-gearing`, `back-gearing-3d`, `frame`, `exploded-view`,
@@ -112,8 +111,8 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   `front-gearing.png` and `circular-plate.png` if they show the rings' arms. To do: re-make
   each with its page's recipe, together with that entry's.
 - **Pictures from before step 46's fittings** (**Planned: the second light session before step 50**;
-  2026-12-12, step 46): no docs picture was re-made. `crank.png` shows a1 as a thin disc on a
-  3 mm axle; `main-drive-wheel.png`, `front-gearing.png` and `single-parts.png` the smaller
+  2026-12-12, step 46): no docs picture was re-made (`crank.png` was in step 48).
+  `main-drive-wheel.png`, `front-gearing.png` and `single-parts.png` the smaller
   hub with small rivets and the round fixed tube; `back-gearing-3d.png`, `evidence-back.png`,
   `one-train.png`, `exploded-view.png` and `cutaway-view.png` the thin arbors, the narrow
   bridge over k2 and the thin axle; `layout-train-moon.svg` lists "arbor k1" and "arbor k2",

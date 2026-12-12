@@ -700,6 +700,34 @@ each pin gear stands in, and any size. Step 39 searched the four ways those rule
 found one that fits, at modules 0.46 to 0.50 ([circular-plate.md](features/circular-plate.md)).
 Video S2's edge-on views (0:10, 0:37) were looked at and are too crowded to read layers from.
 
+## The crank's handle in the papers
+
+Only the keyway survives: "some sort of handle or crank, though only the keyway for the input
+remains" \[FJ2012 §1.4.1\]. No paper gives what was on the axle a shape or a size, and the 2021
+papers don't mention it. Collected for step 48:
+
+| Design | Who | Standing |
+|---|---|---|
+| A knob | "Probably … a simple hand-driven knob or possibly a crank, though cranks are not known to have been in use in ancient Greco-Roman machines" \[J2017 p.54\]; Wright's "hand knob" and "driving knob" \[W2005c; W2005a\]; "input knob" \[J2020\]; "a lateral knob or a crank" \[BRU2020\] | What most authors assume; never drawn or sized |
+| A crank: an arm with a handle | "Handle or crank" \[FJ2012 §1.4.1\]; "a knob or crank" \[IAM2016 §1.1\] | Allowed, thought less likely; not drawn |
+| Price's folding crank handle | The drum on Fragment C, with a "folding handle" on its squared hole, fitted over the axle \[P1974 pp.20, 27\]; his museum model had it \[J2017\] | Refuted: the drum is the Moon phase cylinder, "palpably wrong" \[W2006 p.321; W2005b note 42\] |
+
+How it was used bears on the grip. A turn is 78.6 days, so a year is about 4.6 turns and a day
+4.6° of the knob. The gearing "would also have almost certainly resulted in intermittent jamming;
+a human operator would feel this and immediately stop turning", and forcing a spiral pointer past
+its slot's end could bend or break parts \[J2017 p.56\]. The dials show the mechanism stood only
+about 11½ years past its epoch when it sank: little used, or wound back towards the epoch after
+use \[C2017 pp.320–321\]. The knob drawn since step 48 is this project's design from that
+([crank.md](features/crank.md)).
+
+Friction and lubrication: the gears lie face to face, and "in order to overcome friction, it is
+likely that the surfaces of the gears were highly polished and well lubricated" \[FJ2012 §2.4.1\];
+a 1.1 mm hole drilled inside a bearing in one of b1's spokes is "possibly part of a lubrication
+system, though we advance this idea with some diffidence" \[FJ2012 §2.6\]. The 2021 team lists
+friction and lubrication as future research \[F2021-SI §5.5.3\]; ASCE2014 suggests grease in
+the cavities behind a back pointer, among other readings \[ASCE2014 note 12\]. No residue is
+reported. Nothing of this is drawn.
+
 ## Disputes and alternative reconstructions
 
 Broadly agreed: the back gearing (Metonic, Saros and their subsidiaries), the Sun–Moon gearing with the lunar pin-and-slot, a 205 BC epoch, and that the planets were shown somehow. Everything else below is open.

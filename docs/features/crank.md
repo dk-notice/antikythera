@@ -3,28 +3,31 @@
 ## What it does
 
 The mechanism was driven by hand through an axle out of its right-hand side. On it sat a1, a
-48-tooth crown gear meshing with the main drive wheel b1. The app draws a1, the axle and a knob
-on the axle's end, all turning with the date. You turn it with a knob on the control bar or the
+48-tooth crown gear meshing with the main drive wheel b1. The app draws a1, the axle and a turned
+knob pinned on the axle's end, all turning with the date. The knob is wood by default, bronze as a
+setting. You turn it with a knob on the control bar or the
 `crank` command: one turn moves the date 48/223 of b1's 365¼-day turn, 17532/223 days, about
 78.6.
 
 ![The crank from the right side](crank.png)
 
-*The Side view at the epoch, 205 BC May 12, 13:21 UT, with the case hidden (cropped): the knob
-with its grip, the axle, and behind it a1's back face, its teeth meeting b1 (seen edge-on to the
-right of it) at the disc's right edge. The front plate is on the left, the back plate on the
-right. With the case shown, its right wall hides a1, and only the axle and knob show outside it.*
+*The crank seen from the right, in front, at the epoch, 205 BC May 12, 13:21 UT, with the case
+hidden (cropped): the wooden knob on its neck, the pin's end just showing, the axle, and behind it
+a1, its teeth meeting b1's. Made in the window with `--defaults --plates
+back,front,circular,display,main`, then `view side`, `camera 50 15 170 88 0 10` and `capture`.*
 
 ## How to use it
 
-In the window, drag round the knob on the control bar: clockwise goes forward. The knob's grip
-and dot turn with a1, whatever moves the date. Side (on the bar, `view side`, `--view side`)
+In the window, drag round the knob on the control bar: clockwise goes forward. The 3D knob's pin
+and the bar knob's dot turn with a1, whatever moves the date. Settings → Crank knob picks turned
+wood or turned bronze (`knob wood|bronze`, `--knob` for the window, pictures and movies). Side (on the bar, `view side`, `--view side`)
 looks at the right side, where the crank turns face on. From a script:
 
 ```
 scripts/control.sh crank 1         # forward one turn: 78.6 days
 scripts/control.sh crank -0.25     # back a quarter turn; 1/4 works too
 scripts/control.sh view side
+scripts/control.sh knob bronze      # the knob in bronze; knob wood puts it back
 .build/release/Antikythera --readout --date -204-08-11T20:51   # "crank turns since epoch: …"
 .build/release/Antikythera --render side.png --date -204-05-12T13:21 --view side --plates back,front,circular,display,main
 ```
@@ -61,13 +64,21 @@ overflow.
   face [P1974 p.27; 1.85 ± 0.25 on the CT], so the block's middle is 69.6 mm from b1's axis
   (`Crank.a1Center`). Through it runs a rectangular socket 6.0 × 9.0 mm, as measured on Fragment A's
   CT (Price has 5.6 × 7.4 [P1974 p.27]). Drawn by `CrownGearShape`, as q1 is.
-- **Axle and knob:** the axle has a rectangular end filling a1's socket, then is round, 10.8 mm
-  across (the socket's diagonal, chosen), from a1's outer face through its hole in the case's
-  right wall ([case.md](case.md)) to 12 mm past the front plates' edge, 7.75 mm outside the wall. The knob is a disc 18 mm across and
-  4 mm thick with a grip 16 × 3.5 × 4 mm across its face, all chosen. a1 and the axle are bronze:
-  a1 survives, and the axle is reconstructed, since "only the keyway for the input remains"
-  [FJ2012 §1.4.1], a rectangular hole through a1 [P1974 p.27] (step 45; blue steel with the
-  evidence tint); the knob is pale bronze, as hypothetical.
+- **Axle:** the axle has a rectangular end filling a1's socket, then is round, 10.8 mm across
+  (the socket's diagonal, chosen), from a1's outer face through its hole in the case's right wall
+  ([case.md](case.md)) into the knob's neck, 5.5 mm past the knob's inner face, so the knob's pin
+  passes through it. a1 and the axle are bronze: a1 survives, and the axle is reconstructed,
+  since "only the keyway for the input remains" [FJ2012 §1.4.1], a rectangular hole through a1
+  [P1974 p.27] (step 45; blue steel with the evidence tint).
+- **Knob** (`Crank`, "The knob"; `TurnedShape`): a lathe-turned knob, 1 mm clear of the wall, with
+  a neck 18 mm across round the axle and a bulb 40 mm across, 29 mm long in all: the bulb is an
+  ellipse, 13 mm long on the neck's side and 10 mm on the outer side of its widest point, so it
+  swells from the neck and is rounded off at the end. A pin 1.6 mm across through the neck and
+  the axle fixes it on, its ends 0.6 mm proud; they are what shows the knob turn. Every size is
+  chosen. Wood by default, drawn in a pale, close-grained wood (`Material.turnedWood`) so it
+  reads against the case's darker wood beside it; bronze as the setting
+  (`ReconstructionOptions.KnobMaterial`), the same shape. Both are pale, and the pin pale bronze,
+  as hypothetical; the evidence view tints both pale. The knob stays within the box's depth.
 - **The bar's knob** (`CrankKnob`): each bit of a drag sends `crank` with a whole number of
   720ths of a turn, the shortest way round from the last point, and keeps what is left over for
   the next bit, so a whole circle sends exactly one turn. A drag through the knob's middle waits
@@ -76,13 +87,17 @@ overflow.
 ## Files
 
 - `Sources/Mechanism/Crank.swift`: a1, its turns, the date per turn, the parts' places and sizes
-- `Sources/AntikytheraApp/CrankParts.swift`: a1, the axle and the knob placed for a moment
+- `Sources/AntikytheraApp/CrankParts.swift`: a1, the axle, the knob and its pin placed for a moment
+- `Sources/Geometry/TurnedShape.swift`: a profile spun round its axis, the knob's mesh
 - `Sources/AntikytheraApp/CrankKnob.swift`: the bar's knob
 - `Sources/Geometry/CrownGearShape.swift`: the crown gear's mesh
 
-- Tests: `CrankTests` (a1's 223/48 turns and 17532/223 days a turn, exactly; a1's tips mid-gap of
+- Tests: `TurnedShapeTests` (the knob's mesh closed, facing out, at its sizes),
+  `CaseTests/crankTurnsInAHoleInTheRightWall` (the knob clear of the wall and within the box's
+  depth, the axle through the pin and ending inside the neck), `CrankTests` (a1's 223/48 turns and 17532/223 days a turn, exactly; a1's tips mid-gap of
   b1's where they meet; a1 clear of everything on b1's front and below the Circular Plate),
-  `CrankMeshTests` (a1's drawn mesh, placed as the window places it, its tips in b1's gaps),
+  `CrankMeshTests` (a1's drawn mesh, placed as the window places it, its tips in b1's gaps; the
+  knob's material following the setting, nothing else changing),
   `CrankKnobTests` (a whole circle dragged sends exactly one turn),
   `ControlChannelTests/crankAndSideView` (`crank` over the socket, 223 turns being exactly 48
   years; odd fractions staying on the crank's grid; `view side`), `LaunchOptionsTests`
@@ -91,8 +106,13 @@ overflow.
 ## Known limits
 
 - The axle's bearing is a plain hole in the wood; no bushing is drawn.
-- The knob's shape is a guess: only the keyway survives. At 18 mm across it now looks small on the
-  10.8 mm axle; its design is open (`docs/ideas.md`, "The crank's handle as a choice").
+- The knob is this project's design: only the keyway survives, and no paper gives a handle's
+  shape or size ([research.md](../research.md#the-cranks-handle-in-the-papers)). Open: how hard the
+  gearing was to turn, which sets how big a grip it needed (nobody has measured it); whether the
+  knob and axle slid out together like a clock key, since the axle's square end only sits in
+  a1's socket; and whether it was wood or bronze.
+- In the Side view the knob, seen end on, hides a1; the crank is best seen from a little in front
+  (the picture above).
 - On Fragment A's CT a1's axis stands 12.0 ± 0.5 mm in front of b1's middle, its inner face
   62.9 mm from b, and a1 is tilted 8° out of square; the model has 13.4 and 66.1, where its
   teeth meet b1's (Decisions).
@@ -108,7 +128,17 @@ overflow.
   (recommended, owner OK'd, 2026-12-12, step 47).
 
 - A knob on the axle, not a crank handle: Jones thinks a knob more likely, "though cranks are not
-  known to have been in use in ancient Greco-Roman machines" [J2017 p.54] (owner, 2026-12-07).
+  known to have been in use in ancient Greco-Roman machines" [J2017 p.54] (owner, 2026-12-07;
+  confirmed 2026-12-12, step 48, the crank handle dropped). Price's folding crank handle is not
+  offered: the drum he took for it is the Moon phase cylinder [W2006; J2017].
+- The knob's design (owner, 2026-12-12, step 48): fixed on the axle, and big enough to grasp
+  with the whole hand, for the strength to turn the packed gearing and the control to stop on a
+  date (a day is 4.6° of the knob); turned, in wood by default, since the case was wood and a
+  wooden knob would be lost with it; bronze as a setting of the same shape. Not a peg on the rim
+  for spinning it fast: the gearing was turned slowly, watching for jams and the spirals' ends
+  [J2017 p.56]. It replaced step 8c's 18 mm disc with a grip bar, small on the 10.8 mm axle.
+- The wooden knob in a paler wood than the case (`Material.turnedWood`): in the case's own wood
+  it all but vanished against the wall (step 48).
   The parts and the command are still called "the crank", as the papers speak of cranking it.
 - Turned from a knob on the control bar, not by grabbing the 3D handle, whose axle is horizontal
   and turns edge-on in the front and back views (owner, 2026-12-07); a Side view added to watch it
