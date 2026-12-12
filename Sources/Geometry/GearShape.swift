@@ -59,6 +59,36 @@ public enum GearShape {
         return Outline(outer: teeth(gear), holes: [hole] + center)
     }
 
+    /// A solid gear whose radial slot, along +y, runs from `inner` out through the rim, taking
+    /// tooth 0 with it: k2 as Wright found it, the slot "originally closed at the outer end" by
+    /// "a small piece that once closed the end of the slot and included the missing tooth"
+    /// [W2005b p.61] (step 46). The slot's walls meet the root circle either side of tooth 0, so
+    /// `width` may be no more than a tooth's width at its root. `closingPiece` is that piece.
+    public static func outline(for gear: GearSpec, openSlotFrom inner: Double, width: Double) -> Outline {
+        let half = width / 2, mouth = slotMouth(gear, half: half)
+        // Tooth 0's tip is the outline's first point: the notch takes its place, from the root
+        // before it (at +x) down the slot, across its square end and up to the root after it.
+        let notch = [SIMD2(half, mouth), SIMD2(half, inner), SIMD2(-half, inner), SIMD2(-half, mouth)]
+        return Outline(outer: notch + teeth(gear).dropFirst())
+    }
+
+    /// The piece that closes an open slot's outer end, from `inner` out to tooth 0's tip, in the
+    /// gear's own frame (`outline(for:openSlotFrom:width:)`).
+    public static func closingPiece(for gear: GearSpec, from inner: Double, width: Double) -> Outline {
+        let half = width / 2, mouth = slotMouth(gear, half: half), all = teeth(gear)
+        // Its tooth is tooth 0 whole, root to root: the roots lie a hair outside the slot's
+        // walls, on the gear's own edge, so gear and piece meet with nothing between.
+        return Outline(outer: [SIMD2(half, inner), SIMD2(half, mouth), all[all.count - 1], all[0], all[1],
+                               SIMD2(-half, mouth), SIMD2(-half, inner)])
+    }
+
+    /// Where an open slot's walls, `half` either side of +y, meet the root circle.
+    static func slotMouth(_ gear: GearSpec, half: Double) -> Double {
+        precondition(half <= gear.rootRadius * sin(Double.pi / Double(gear.teeth)),
+                     "GearShape: an open slot wider than a tooth would cut its neighbors")
+        return (gear.rootRadius * gear.rootRadius - half * half).squareRoot()
+    }
+
     /// Unturned, tooth 0's tip points along +y (12 o'clock seen from the front); spokes and
     /// bearings are where `gear` puts them, sized as `spokes` says.
     public static func outline(for gear: GearSpec, spokes: SpokeLayout?) -> Outline {

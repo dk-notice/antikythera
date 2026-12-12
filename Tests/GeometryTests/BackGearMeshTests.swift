@@ -1,6 +1,7 @@
 import Foundation
 import Mechanism
 import Testing
+import simd
 @testable import Geometry
 
 /// The back gears' teeth, drawn at their angles for a date, never cross: each meshing pair's teeth
@@ -131,6 +132,19 @@ import Testing
         for axis in BackLayout.axes where axis.name != "e" && spans.contains(where: { Self.overlaps($0, BackLayout.shaft(of: axis)) }) {
             #expect(axis.position.distance(to: e) - BackLayout.shaftRadius(of: axis.name) > lug.upperBound, "arbor \(axis.name) in the bridge's way")
         }
+    }
+
+    /// k2's slot runs out through its rim, and the lost piece that closed it carries the one
+    /// tooth the slot took [W2005b p.61]: gear and piece together are a whole 50-tooth gear with
+    /// a closed slot, no tooth cut short and nothing drawn twice.
+    @Test func k2AndItsClosingPieceMakeAWholeGear() {
+        let k2 = GearSpec.back("k2")!, slot = LunarTable.slot, width = LunarTable.slotWidth
+        let open = GearShape.outline(for: k2, openSlotFrom: slot.lowerBound, width: width)
+        let piece = GearShape.closingPiece(for: k2, from: slot.upperBound, width: width)
+        let whole = Outline(outer: GearShape.teeth(k2)).area - width * (slot.upperBound - slot.lowerBound)
+        #expect(abs(open.area + piece.area - whole) < 1e-9)
+        #expect(piece.outer.contains { abs(simd_length($0) - k2.tipRadius) < 1e-9 })
+        #expect(!open.outer.contains { abs($0.x) < width / 2 && $0.y > slot.upperBound })
     }
 
     /// k1 and k2 stand beside the gears they mesh, k1 behind e3, the table it rides on, and one

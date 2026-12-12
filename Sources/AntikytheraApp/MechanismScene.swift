@@ -35,7 +35,9 @@ final class MechanismScene {
     private let moonGears: [(label: String, mesh: MeshHandle, z: Float)]
     /// The pin on k1 and the axles of k1 and k2: each mesh, its axis (by gear: the pin follows
     /// `LunarTable.pin`) and the depth of its middle.
-    private let tableParts: [(on: String, mesh: MeshHandle, z: Float)]
+    private let tableParts: [(name: String, on: String, mesh: MeshHandle, z: Float)]
+    /// The lost piece that closed k2's slot at the rim, with its tooth (`LunarTable.closingPiece`).
+    private let slotPiece: MeshHandle
     /// Each back shaft, pale when it carries only hypothetical gears (p's, the Callippic dial's:
     /// step 45).
     private let shafts: [(name: String, part: Part, material: Material)]
@@ -101,27 +103,34 @@ final class MechanismScene {
         func depth(_ gear: String) -> Double { BackLayout.middle(of: gear) }
         moonGears = try LunarTable.gears.map { label in
             guard let spec = GearSpec.back(label) else { preconditionFailure("MechanismScene: no spec for \(label)") }
+            // k2's slot runs out through its rim (step 46): the piece that closed it is drawn
+            // apart (`slotPiece`).
             let outline = label == "k2"
-                ? GearShape.outline(for: spec, slot: LunarTable.slot, width: LunarTable.slotWidth)
+                ? GearShape.outline(for: spec, openSlotFrom: LunarTable.slot.lowerBound, width: LunarTable.slotWidth)
                 : GearShape.outline(for: spec, spokes: SpokeLayout.ring(for: spec), bore: nil)
-            let shape = label == "k2"
-                ? GearShape.mesh(for: spec, slot: LunarTable.slot, width: LunarTable.slotWidth)
-                : GearShape.mesh(for: spec, spokes: SpokeLayout.ring(for: spec))
-            let mesh = try renderer.upload(shape)
-            // b3 is on the central arbor, wider than the other shafts.
-            gearFaces.append(GearLabels.Face(mesh: mesh, spec: spec, outline: outline,
-                                             clearOf: BackLayout.shaftRadius(of: BackLayout.axisName(of: label))))
+            let mesh = try renderer.upload(Extrusion.mesh(of: outline, thickness: spec.thickness))
+            // b3 is on the central arbor, wider than the other shafts; k1 and k2 on their stud.
+            let shaft = label == "k1" ? LunarTable.studBaseRadius : label == "k2" ? LunarTable.studStepRadius
+                : BackLayout.shaftRadius(of: BackLayout.axisName(of: label))
+            // k2's label keeps off the whole slot, out to the tip: the closing piece is no part of it.
+            let keepOff = label == "k2"
+                ? GearShape.outline(for: spec, slot: LunarTable.slot.lowerBound...spec.tipRadius, width: LunarTable.slotWidth)
+                : outline
+            gearFaces.append(GearLabels.Face(mesh: mesh, spec: spec, outline: keepOff, clearOf: shaft))
             return (label, mesh, Float(depth(label)))
         }
+        let k2 = GearSpec.back("k2")!
+        slotPiece = try renderer.upload(Extrusion.mesh(of: GearShape.closingPiece(for: k2, from: LunarTable.slot.upperBound,
+                                                                                  width: LunarTable.slotWidth),
+                                                       thickness: k2.thickness))
         // The pin runs from k1's middle back through k2's slot to k2's back face, so the bridge
-        // can pass behind (step 8e). k1's axle runs forward from k1's middle to e3's, the table it
-        // is mounted on; k2's runs back from its middle to the back of its bridge
-        // (`LunarTable.bridgeSpan`).
-        let axleRadius = 0.5  // chosen: not published (step 4b)
-        tableParts = try [("k1 pin", depth("k1"), LunarTable.k2BackFace, LunarTable.pinRadius),
-                          ("k1", BackLayout.middle(of: "e3"), depth("k1"), axleRadius),
-                          ("k2", depth("k2"), LunarTable.bridgeSpan.lowerBound, axleRadius)].map { on, front, back, radius in
-            (on, try renderer.upload(ShaftShape.mesh(radius: radius, length: front - back)), Float((front + back) / 2))
+        // can pass behind (step 8e). The stud's base stands on e3 and carries k1; its step, on
+        // k2's axis, carries k2 and ends in the bridge (`LunarTable.stud`, step 46).
+        let base = LunarTable.studBaseSpan, step = LunarTable.studStepSpan
+        tableParts = try [("k1 pin", "k1 pin", depth("k1"), LunarTable.k2BackFace, LunarTable.pinRadius),
+                          (LunarTable.stud, "k1", base.upperBound, base.lowerBound, LunarTable.studBaseRadius),
+                          (LunarTable.stud, "k2", step.upperBound, step.lowerBound, LunarTable.studStepRadius)].map { name, on, front, back, radius in
+            (name, on, try renderer.upload(ShaftShape.mesh(radius: radius, length: front - back)), Float((front + back) / 2))
         }
         // What holds k2 (step 33): its bridge, a strip from past k2's arbor out to its lug, which
         // stands on e4's rim, one piece with e3 [FJ2012 §2.4.3]. Drawn along +y from e, turned
@@ -360,11 +369,16 @@ final class MechanismScene {
                                    gear.label))
         }
         for part in tableParts {
-            let pin = part.on == "k1 pin"
-            let center = pin ? LunarTable.pin(at: moment, options: options) : LunarTable.center(of: part.on, at: moment)
+            let center = part.on == "k1 pin" ? LunarTable.pin(at: moment, options: options) : LunarTable.center(of: part.on, at: moment)
             items.append(ScenePart(DrawItem(mesh: part.mesh, transform: Self.placed(SIMD3(Float(center.x), Float(center.y), part.z), turnedBy: 0),
-                                            material: .bronze), pin ? part.on : "arbor \(part.on)"))
+                                            material: .bronze), part.name))
         }
+        // The slot's closing piece turns with k2, in its place at the slot's outer end.
+        let k2Center = LunarTable.center(of: "k2", at: moment)
+        items.append(ScenePart(DrawItem(mesh: slotPiece,
+                                        transform: Self.placed(SIMD3(Float(k2Center.x), Float(k2Center.y), Float(BackLayout.middle(of: "k2"))),
+                                                               turnedBy: BackGearAngles.angle(of: "k2", at: moment, options: options)),
+                                        material: .bronze), LunarTable.closingPiece))
         let e = BackLayout.axis("e").position
         for (part, name) in [(k2Bridge, "k2 bridge"), (k2BridgeLug, "k2 bridge lug")] {
             items.append(ScenePart(DrawItem(mesh: part.mesh,

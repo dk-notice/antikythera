@@ -36,6 +36,18 @@ import Testing
         }
     }
 
+    /// k1 and k2 turn on one stepped stud [W2005b p.61]: the step for k2, 1.1 mm off the base's
+    /// axis, stands wholly on the base's end, and the base stays inside the circle the pin goes
+    /// round on k1.
+    @Test func theStudsStepStandsOnItsBase() {
+        let offset = LunarTable.k2Distance - LunarTable.k1Distance
+        #expect(offset + LunarTable.studStepRadius <= LunarTable.studBaseRadius)
+        #expect(LunarTable.studBaseRadius < PinAndSlot.pinDistance.doubleValue - LunarTable.pinRadius)
+        // The two steps meet at k1's back face, the base planted in e3.
+        #expect(LunarTable.studBaseSpan.lowerBound == LunarTable.studStepSpan.upperBound)
+        #expect(BackLayout.span(of: "e3").contains(LunarTable.studBaseSpan.upperBound))
+    }
+
     /// At the epoch the Moon is at apogee: the pin points away from k2's axis, 9.6 + 1.1 mm from it.
     @Test func atTheEpochThePinPointsAwayFromK2() {
         let distance = LunarTable.pin(at: Epoch.moment).distance(to: LunarTable.center(of: "k2", at: Epoch.moment))

@@ -33,16 +33,41 @@ public enum LunarTable {
     /// k2's axis: straight out from k1's, away from e (`k1Distance`).
     public static let k2Distance = k1Distance + PinAndSlot.axisOffset.doubleValue  // [F2006 Fig. 6]
 
-    /// The pin on k1's back face.
+    /// The pin on k1's back face: "the circular trace of a pin" [W2005b p.61], no size given.
     public static let pinRadius = 0.5  // chosen: not published (step 4b)
     /// The slot in k2, as distances from k2's axis: the pin runs between 9.6 − 1.1 and
     /// 9.6 + 1.1 mm from it (`PinAndSlot`), and the slot leaves 0.3 mm beyond the pin either end.
+    /// Its inner end is cut square, with "clean-cut, parallel sides and a square end". Its outer
+    /// end is the inner face of a lost piece: the slot was cut in from the rim and "was
+    /// originally closed at the outer end; its present appearance is due to the loss of a small
+    /// piece that once closed the end of the slot and included the missing tooth" [W2005b p.61].
+    /// So k2 is drawn with the slot open through its rim, one tooth gone, and the closing piece
+    /// as a part of its own, reconstructed (`closingPiece`, step 46).
     public static let slot: ClosedRange<Double> = {
         let pin = PinAndSlot.pinDistance.doubleValue, offset = PinAndSlot.axisOffset.doubleValue
         return (pin - offset - pinRadius - 0.3)...(pin + offset + pinRadius + 0.3)  // ends chosen (step 4b)
     }()
-    /// The slot's width: the pin's, plus 0.3 mm either side, so the pin can be seen in it.
+    /// The slot's width: the pin's, plus 0.3 mm either side, so the pin can be seen in it. A
+    /// tooth of k2 is 1.65 mm wide at its root, so the slot through the rim takes just one.
     public static let slotWidth = 2 * pinRadius + 0.6  // chosen: not published (step 4b)
+    /// The lost piece that closed the slot's outer end, carrying k2's missing tooth [W2005b
+    /// p.61].
+    public static let closingPiece = "k2 slot closing piece"
+
+    // MARK: The stud k1 and k2 turn on (step 46)
+
+    /// "The two wheels are mounted on a stepped stud, so that they turn about different centres",
+    /// "seen only by radiography" [W2005b p.61]: one stud planted in e3, its first step on k1's
+    /// axis through k1, its second, smaller, on k2's axis through k2 and on into the bridge.
+    /// No source gives the steps' sizes: the second is as thick as a back arbor, and the first
+    /// wide enough for the second to stand wholly on its end, the two axes being 1.1 mm apart.
+    public static let stud = "lunar table stud"
+    public static let studStepRadius = 1.0  // chosen: not published (step 46)
+    public static let studBaseRadius = studStepRadius + PinAndSlot.axisOffset.doubleValue + 0.1  // chosen (step 46)
+    /// The stud's two steps, Z values, back first: the base from e3's middle back to k1's back
+    /// face, the step on from there through k2 to the bridge's back face.
+    public static var studBaseSpan: ClosedRange<Double> { BackLayout.span(of: "k1").lowerBound...BackLayout.middle(of: "e3") }
+    public static var studStepSpan: ClosedRange<Double> { bridgeSpan.lowerBound...BackLayout.span(of: "k1").lowerBound }
 
     // MARK: What holds the table's parts (step 33)
 

@@ -140,7 +140,7 @@ import Renderer
         // q1 turns on the 2021 pictures' rod, a hypothetical part (step 41). e4 is one piece with
         // e3 and k2's bridge partly survives (step 33), and the fixed tube b1 and b2 turn on
         // survives (step 45), so none of those is left unheld any more.
-        #expect(unheld.contains("q1") && unheld.isDisjoint(with: ["b1", "b2", "central arbor", "e4", "arbor k2"]))
+        #expect(unheld.contains("q1") && unheld.isDisjoint(with: ["b1", "b2", "central arbor", "e4", "k2"]))
     }
 
     /// The fixings on b1's spokes as the 2021 model has them [F2021-SI §5.4, §6.2.8]: Venus's
