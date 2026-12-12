@@ -98,18 +98,34 @@ import Testing
         #expect(moon.first { $0.part == "q1" }?.teeth == 20)
     }
 
-    /// Without the Dragon Hand there is no nodes' train; under Carman & Di Cocco's gearing nothing
-    /// drawn turns the phase sphere, so its turns are unknown.
+    /// Without the Dragon Hand there is no nodes' train. Under Carman & Di Cocco's gearing the
+    /// Moon's train runs through their gears to q1 (step 43; until then nothing drawn turned
+    /// the sphere): the input gear with b1, the pin gear and, on average, the slot gear twice
+    /// the Moon's turns less the Sun's, as a gear carried round by the Moon and rolling on the
+    /// Sun's does; the sphere the same turn a synodic month as under the differential; b0 not
+    /// in it; and the train hypothetical.
     @Test func dependsOnTheOptions() throws {
         #expect(Trains.chain(.nodes, options: ReconstructionOptions(dragonHand: false)) == nil)
         let carman = ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio))
         let moon = try #require(Trains.chain(.moon, options: carman))
-        #expect(!moon.contains { $0.part == "q1" })
-        #expect(moon.first { $0.part == "Moon phase sphere" }?.turnsPerYear == nil)
+        func link(_ part: String) throws -> Trains.Link { try #require(moon.first { $0.part == part }) }
+        let moonTurns = Fraction(0) - BackGearing.e2.rate
+        #expect(try link(MoonPhaseAnomaly.inputGear).turnsPerYear == Fraction(1))
+        #expect(try link(MoonPhaseAnomaly.pinGear).turnsPerYear == moonTurns * Fraction(2) - Fraction(1))
+        let slot = try link(MoonPhaseAnomaly.slotGear)
+        #expect(slot.turnsPerYear == moonTurns * Fraction(2) - Fraction(1) && slot.isMean && slot.drive == .pinAndSlot(MoonPhaseAnomaly.pin))
+        #expect(try link("q1").drive == .meshesWith(MoonPhaseAnomaly.slotGear))
+        let sphere = try link("Moon phase sphere"), standard = try #require(Trains.chain(.moon)?.first { $0.part == "Moon phase sphere" })
+        #expect(sphere.turnsPerYear == standard.turnsPerYear && sphere.relativeTo == "the Moon pointer" && sphere.isMean)
+        #expect(!moon.contains { $0.part == "b0" })
+        #expect(Set(moon.map(\.part)).isSuperset(of: [MoonPhaseAnomaly.pin, MoonPhaseAnomaly.stud, "Moon phase cylinder"]))
+        #expect(Trains.isHypothetical(.moon, options: carman))
+        #expect(Connections.all(carman).allSatisfy { $0.gaps.allSatisfy { $0.step != 43 } })
     }
 
     /// The trains with a hypothetical gear are labelled so: the planets', the nodes', the true
-    /// Sun's, the Callippic dial's, and the Moon's through b0; the back dials' through the
+    /// Sun's, the Callippic dial's, and the Moon's through b0 (through Carman & Di Cocco's gears:
+    /// `dependsOnTheOptions`); the back dials' through the
     /// surviving or reconstructed gears are not, nor the Date pointer's, on b1.
     @Test func hypotheticalTrains() {
         let hypothetical = Set(Trains.Output.allCases.filter { Trains.isHypothetical($0) })

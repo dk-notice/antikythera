@@ -108,7 +108,7 @@ back's depths, needed only the spacers added to the joining kinds.
   shown, each spiral pointer's bracket is unstretched and as far from its pointer as assembled.
 - `assembledLeavesEveryPartWhereItIs`: at 0, every part's transform is unchanged.
 - `fullyApartEveryLayerIsClearAndEveryShaftStillReaches`: at 1, for the whole machine and every
-  train, with three sets of options at two dates: as many layers as assembled, each at least the
+  train, with every set in `ExplodedViewTests.optionSets` at two dates: as many layers as assembled, each at least the
   gap from the next; no part passes another front to back; every joining part still reaches every
   part it reached; b1 doesn't move.
 - `halfwayIsHalfway`: at 0.5 every part's depth is halfway between assembled and fully apart.

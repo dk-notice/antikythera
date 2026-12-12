@@ -13,6 +13,8 @@ import simd
         .standard,
         ReconstructionOptions(calendarRing: .lunar354),
         ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio)),
+        ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio),
+                              moonCylinder: .arborBehind),  // with the bridge on the cheeks (step 43)
         ReconstructionOptions(moonCylinder: .arborBehind),
     ]
     static let later = CalendarDate(year: -100, month: 3, day: 1)!.moment

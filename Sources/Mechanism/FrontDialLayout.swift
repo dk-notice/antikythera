@@ -225,7 +225,8 @@ public enum FrontDialLayout {
     /// Shown only with the 354 ring. Hypothetical. Its bar starts at its hub (`lunarDayHub`).
     public static let lunarDayPointer = Pointer(from: 0, to: boundary + strokeLength, width: 1.6, thickness: 0.8)  // sizes chosen (step 6c)
     /// The lunar-day pointer's hub, a ring round the outermost tube passing up through it, on which
-    /// it rides: the nodes' on to the Dragon Hand when that is fitted, else the mean Sun's on to b0.
+    /// it rides: the nodes' on to the Dragon Hand when that is fitted, else the mean Sun's on to b0
+    /// (or Carman & Di Cocco's input gear).
     /// 0.1 mm clear of the tube, its wall 1.0 mm (chosen, step 16a).
     public static func lunarDayHub(dragonHand: Bool) -> ClosedRange<Double> {
         let tube = FrontGearLayout.tubeRadius(dragonHand ? .nodes : .meanSun)

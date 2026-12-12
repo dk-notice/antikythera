@@ -6,8 +6,9 @@
 /// the drawn part's own (`Connections`), so a label and the evidence view always agree.
 public enum GearLabel {
     /// Every gear the scene draws: behind b1 (with the Moon's uneven train), in front of it, the
-    /// crank's a1 and the phase device's q1.
+    /// crank's a1, the phase device's q1 and Carman & Di Cocco's three phase gears.
     public static let gears: [GearSpec] = GearSpec.back + FrontGearing.gears.map(\.spec) + [Crank.a1, FrontGearing.q1]
+        + [MoonPhaseAnomaly.inputGearSpec, MoonPhaseAnomaly.pinGearSpec, MoonPhaseAnomaly.slotGearSpec]
 
     /// The label's texts, longest first: the full mark, then the name and teeth, then the name
     /// alone. Where a gear's face is too small for one, the next is tried (`GearLabelShape`).

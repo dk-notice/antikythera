@@ -313,10 +313,10 @@ struct SettingsPanel: View {
             .pickerStyle(.radioGroup)
             .labelsHidden()
             if let carman {
-                TextField("Sun distance", text: $distanceText, prompt: Text("2 to 1000"))
+                TextField("Sun distance", text: $distanceText, prompt: Text(ReconstructionOptions.sunDistanceRangeText))
                     .focused($editingDistance)
                     .monospacedDigit()
-                    .help("How many times farther the Sun is than the Moon, 2 to 1000; press Return")
+                    .help("How many times farther the Sun is than the Moon, \(ReconstructionOptions.sunDistanceRangeText); press Return")
                     .overlay(RoundedRectangle(cornerRadius: 4).stroke(.red, lineWidth: distanceRefused ? 1.5 : 0))
                     .onSubmit {
                         if let distance = LaunchOptions.sunDistance(distanceText) {

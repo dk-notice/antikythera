@@ -13,6 +13,9 @@ import Renderer
         ReconstructionOptions(dragonHand: false),
         ReconstructionOptions(calendarRing: .lunar354),
         ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio)),
+        // The one setting that draws the bridge under Carman & Di Cocco's stud (step 43).
+        ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio),
+                              moonCylinder: .arborBehind),
     ]
 
     /// Each train's parts are all drawn with every plate shown, and the scene with the train

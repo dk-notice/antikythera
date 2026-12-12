@@ -54,7 +54,7 @@ leaving `display` out hides the ring display's rings and everything resting on t
 the eclipse-limit triangles, the Date and Sun pointers on their posts, the golden sphere and its rays), to
 show the gearing; leaving `dome` out hides the dome, to show q1 in the cylinder's disc.
 The parts on the central arbor and tubes stay: the Moon phase cylinder with its pointer and phase
-sphere, the lunar-day pointer and the Dragon Hand, and, with the 2021 phase gearing, b0 and q1. In a running window, `date`, `leap-step`, `step-ring`,
+sphere, the lunar-day pointer and the Dragon Hand, and q1, with b0 or, as a setting, Carman & Di Cocco's three gears. In a running window, `date`, `leap-step`, `step-ring`,
 `moon-phase` and `plates` change what is drawn ([sun-and-calendar.md](sun-and-calendar.md),
 [moon.md](moon.md)).
 
@@ -151,8 +151,8 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   ending in its ring's hub ([circular-plate.md](circular-plate.md)), and the central arbor, 4.2 mm across, comes through them as one shaft from b3 behind the Main Plate to the Moon phase cylinder ([back-gearing-3d.md](back-gearing-3d.md)); the mean Sun's
   tube runs up through the Dragon Hand's disc (36 mm across, on the end of the nodes' tube) on to b0
   inside the Moon phase cylinder, the arbor through a hole in b0 (step 19b) to its squared end in the cylinder's disc, and b0 turns the crown gear q1 in a hole in the
-  disc, and q1 the phase sphere's arbor (b0 and q1 only with the 2021 phase gearing, not
-  Carman & Di Cocco's; the axle always) ([front-gearing.md](front-gearing.md)).
+  disc, and q1 the phase sphere's arbor (b0 only with the 2021 phase gearing: Carman & Di Cocco's draws its own three gears and
+  turns q1 round; q1 and the axle always) ([front-gearing.md](front-gearing.md)).
 
 ## Files
 

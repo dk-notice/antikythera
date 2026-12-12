@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 42 done, the front pointers and stones; next is step 43)
+Updated: 2026-12-11 (step 43 done, Carman & Di Cocco's moon-phase gears; next is step 44)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -51,31 +51,25 @@ Keeping it short without losing anything:
   text read line by line against the model"). The axes, the layers' order, the Main Plate and
   every count, train and published size hold. What differs the owner agreed on 2026-12-11, and
   it is in `docs/plan.md`: steps 33 and 38, and items in steps 34, 36, 39 and 40 (done) and 42. Step 33 done: each back gear at its own depth from the CT, fitted to the
-  published thicknesses, faces 0.02 mm apart; the back plate 16.9 mm behind b1's middle
-  (22.95 before; 16.2 ± 0.4 on the CT: the owner kept the published thicknesses over
-  thinning gears to reach it, 2026-12-11); e3 and e4 one piece with k2's bridge on a lug;
-  b1's spacers and brackets where the CT has them
+  published thicknesses; the back plate 16.9 mm behind b1's middle (the owner kept the
+  published thicknesses over thinning gears to reach the CT's 16.2 ± 0.4, 2026-12-11); e3 and
+  e4 one piece with k2's bridge on a lug
   ([back-gearing-3d.md](docs/features/back-gearing-3d.md), [frame.md](docs/features/frame.md)).
   It left the exploded view separating the packed back gears in a few groups, which step 44
-  takes (owner, 2026-12-11), and a hint for step 38 (the hair between faces). Step 34 done:
-  every gear but b1 a solid disc (e3 checked whole on the CT); e4 a ring whose inner edge is
-  the CT's, eased 0.3 mm to clear k2; f1 at Table S8's size, its two radii swapped, f 0.9 mm
-  nearer e (owner, 2026-12-11: [back-gearing-3d.md](docs/features/back-gearing-3d.md),
-  [layout.md](docs/features/layout.md)). It left two parked ideas: k1 and k2 measured on the
-  CT, and telling apart gears that lie face to face (`docs/ideas.md`). Step 35 done: each
+  takes (owner, 2026-12-11). Step 34 done:
+  every gear but b1 a solid disc; e4 a ring eased 0.3 mm to clear k2; f1 at Table S8's size,
+  f 0.9 mm nearer e (owner, 2026-12-11: [back-gearing-3d.md](docs/features/back-gearing-3d.md),
+  [layout.md](docs/features/layout.md)). It left two parked ideas (`docs/ideas.md`). Step 35 done: each
   spiral pointer on a head cap and bracket as ASCE2014 reconstructs the Metonic one, its tip
   turned down with the arrow pin; the Back Cover 9.1 mm behind the plate, following the
   brackets, so the case is 3.7 mm deeper; all three small pointers' hubs 5.4 mm (owner,
   2026-12-11: [back-dials-3d.md](docs/features/back-dials-3d.md)). It left one bug, for step 44:
   the two spiral pointers drawn through each other where the slots end (`docs/bugs.md`). Step 36
-  done: Spoke D's block tapered and pierced, every pillar's end pierced with its retaining pin,
-  Fragment D's arbor at the size the 2021 figure draws (5.2 mm round, 3.6 mm square; it was
-  1.2 mm) with its cross pin, domed tip and three rivets, a hole in the Strap over its end, "ME"
-  on the D-plate's hidden face, and Spoke C's bearing ring where it shows (owner, 2026-12-11:
+  done: Spoke D's block, the pillars' pinned ends, Fragment D's arbor at the 2021 figure's
+  size, "ME" on the D-plate, Spoke C's bearing ring (owner, 2026-12-11:
   [front-gearing.md](docs/features/front-gearing.md),
-  [main-drive-wheel.md](docs/features/main-drive-wheel.md)). It left two tweaks
-  (`docs/tweaks.md`): no docs picture was re-made (step 38), and one-train view leaves out
-  the new pins and rivets (the light session before step 47). Step 37 done: Saros cells 214 and 219 keep their Σ and Η with no index
+  [main-drive-wheel.md](docs/features/main-drive-wheel.md)); one tweak left for the light
+  session before step 47 (`docs/tweaks.md`). Step 37 done: Saros cells 214 and 219 keep their Σ and Η with no index
   line (F2014's "3" and "4" not engraved), and the Saros dial has its four fiducial marks, the
   one at 3 o'clock surviving and three presumed (owner, 2026-12-11:
   [back-dials-3d.md](docs/features/back-dials-3d.md),
@@ -84,15 +78,11 @@ Keeping it short without losing anything:
   model's, so the Back Plate Inscription's lines 20 and 22 stay squeezed (owner, 2026-12-11:
   [research.md](docs/research.md#dimensions-and-rendering-references), "The Saros dial on
   Iversen's drawing"). The back half's check passed: the full `scripts/test.sh` and a look at
-  every reference picture. Step 38 done, the first of the front half: r1 over Spoke D and
-  Mercury's 20 over Spoke B, Mercury's three gears at module 0.51, the nine tubes evenly spaced
-  with 0.5 mm walls, Venus's disk on r1 and the D-plate on the Strap a hair apart, the D-plate
-  in Fig. S14's outline, the mean Sun's bar forked and pinned to Spoke D's block, Mercury's
-  arbors through the Strap (owner, 2026-12-11:
-  [front-gearing.md](docs/features/front-gearing.md)). It left two exploded-view bugs, proposed
-  for step 44 and not yet agreed (`docs/bugs.md`, `docs/plan.md`), a note for step 39
-  (Mercury's arbor ends stand in the Circular Plate's first layer), and pictures for the light
-  session before step 47 (`docs/tweaks.md`). Step 38a done: `parts only|hide|all` over the
+  every reference picture. Step 38 done, the first of the front half: the gearing between b1 and the
+  Strap at the 2021 figures' places and sizes, the nine tubes evenly spaced with 0.5 mm walls
+  (owner, 2026-12-11: [front-gearing.md](docs/features/front-gearing.md)). It left two
+  exploded-view bugs, proposed for step 44 and not yet agreed (`docs/bugs.md`,
+  `docs/plan.md`), and pictures for the light session before step 47 (`docs/tweaks.md`). Step 38a done: `parts only|hide|all` over the
   control channel and `--parts` for `--render`, a debugging aid kept out of the window's panels
   and not saved (recommended, owner OK'd, 2026-12-11:
   [single-parts.md](docs/features/single-parts.md)); with it the D-plate was seen whole, its
@@ -110,10 +100,16 @@ Keeping it short without losing anything:
   and golden sphere, the Sun's rays, the Dragon Hand on a disc, four arms to a ring
   (recommended, owner OK'd, 2026-12-11: [front-dial.md](docs/features/front-dial.md)).
   Steps 39 to 42 left pictures for the light session before step 47 (`docs/tweaks.md`).
-  Next: step 43 (Carman & Di Cocco's moon-phase gears drawn); then the rest of batch 6 and
+  Step 43 done, the last of the front half: Carman & Di Cocco's three phase gears drawn in the
+  Moon phase cylinder with their setting, q1 turned round to face the sphere, every size
+  chosen since the paper gives none (proposal OK'd by the owner, 2026-12-11:
+  [moon.md](docs/features/moon.md)).
+  Next: step 44 (the case in the exploded view); then the rest of batch 6 and
   batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
-  Open with the owner: whether the parts audit (step 46) redraws fittings from Price 1974 and
-  Wright 2005 (asked 2026-12-11, not yet agreed: `docs/plan.md`, `docs/ideas.md`).
+  Open with the owner, both for the parts audit (step 46), not yet agreed (`docs/plan.md`,
+  `docs/ideas.md`): whether it redraws fittings from Price 1974 and Wright 2005 (asked
+  2026-12-11), and whether it checks the Moon phase cylinder's chosen sizes against Carman &
+  Di Cocco's CT measurements (Claude proposed, 2026-12-11).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has eighteen steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
@@ -179,7 +175,8 @@ Only what a step in any area must respect, one line each, with who decided and w
 - Mechanics settled before building (owner, 2026-12-06), each a setting where it says so, all in
   one options value (`CLAUDE.md`, "Architecture"):
   - Moon phase: the 2021 two-gear differential by default; Carman & Di Cocco's pin-and-slot
-    [CDC2016] as a setting, its Earth–Moon : Earth–Sun ratio defaulting to Aristarchus's 19:1.
+    [CDC2016] as a setting, its Earth–Moon : Earth–Sun ratio defaulting to Aristarchus's 19:1,
+    its gears drawn since step 43.
     Freeth's four-gear version (same output as two gears) is not offered.
   - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
     step 75, from the zodiac marks measured in [ECT2010] (in hand).
@@ -250,6 +247,10 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   line's start (`BackPlateInscription.englishLettering`, step 27i), the edition's brackets read by
   `EnglishLettering.typed`, placed by `EnglishLettering.fitted`; the other three likewise from
   `IAM2016Translations` (step 27j), whose CC BY-NC text stays in that file alone.
+- A part put inside the Moon phase cylinder, or a change to q1's size, its hole or the rim's
+  height, keeps `MoonPhaseAnomalyTests/gearsFitInsideTheCylinder` passing: Carman & Di
+  Cocco's lower gears pass 0.1 mm under q1's edge and 0.1 mm above the rim's edge. A setting
+  that draws parts of new names joins `PartLabels.optionSets`, or `parts only` won't know them.
 - A new shaft, tube or post no longer than it is wide needs its name's kind in
   `ExplodedView.joiningKinds`, or it becomes a layer and holds layers together in the exploded
   view (nothing fails; look at a side view).

@@ -9,13 +9,16 @@ import Renderer
 @MainActor @Suite struct ConnectionAuditTests {
     /// Every set of options that changes what is drawn: the defaults (the Dragon Hand fitted),
     /// without the Dragon Hand, the 354 ring with its lunar-day pointer, Carman & Di Cocco's phase
-    /// gearing (no b0 or q1), the Moon phase cylinder with its arbor behind the disc.
+    /// gearing (their three gears for b0) in both arrangements, the Moon phase cylinder with its
+    /// arbor behind the disc.
     static let optionSets: [ReconstructionOptions] = [
         .standard,
         ReconstructionOptions(moonCylinder: .arborBehind),
         ReconstructionOptions(dragonHand: false),
         ReconstructionOptions(calendarRing: .lunar354),
         ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio)),
+        ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio),
+                              moonCylinder: .arborBehind),  // with the bridge on the cheeks (step 43)
     ]
 
     /// The names drawn with every plate shown, for each set of options, at the epoch and at a later
@@ -74,8 +77,8 @@ import Renderer
     }
 
     /// Following the drives from any part never loops, and ends at a part that is fixed, turned
-    /// by hand (only the crank's knob and the calendar ring are) or a known gap (the phase sphere's axle
-    /// under Carman & Di Cocco's gearing, the lunar-day pointer). b1's chain ends at the knob: the
+    /// by hand (only the crank's knob and the calendar ring are) or a known gap (the lunar-day
+    /// pointer). b1's chain ends at the knob: the
     /// gearing is one machine turned by one hand.
     @Test func everyChainOfDrivesEndsAtTheCrankOrSomethingFixed() {
         for options in Self.optionSets {

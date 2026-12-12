@@ -427,7 +427,10 @@ public enum Connections {
         // pointer fixed to its rim (step 40). The phase device (step 16a) is in it: b0 on the mean
         // Sun's tube turns q1 in the disc's rectangular hole, on the arbor along the pointer's
         // radius that turns the phase sphere (the 2021 differential, `FrontGearing`). Under
-        // Carman & Di Cocco's gearing b0 and q1 aren't drawn, and nothing drawn turns the arbor.
+        // Carman & Di Cocco's gearing (`MoonPhaseAnomaly`, step 43) b0 isn't drawn: an input
+        // gear on the same tube turns the pin gear, whose pin turns the slot gear over it, which
+        // meshes q1, turned round, from the sphere's side. The two turn on a stud fixed to the
+        // cylinder, on a bridge across the cheeks where the drum has them.
         part("Moon phase cylinder", .moonCylinder, .turnsWith("central arbor"), "central arbor")
         part("Moon phase cylinder spacer", .moonCylinderSpacer, .turnsWith("Moon phase cylinder"), "Moon phase cylinder")
         part("Moon pointer", .moonPointer, .turnsWith("Moon phase cylinder"), "Moon phase cylinder")
@@ -437,16 +440,22 @@ public enum Connections {
         // own class (step 41).
         let rod = options.moonCylinder == .rodOnFront
         let arbor = rod ? phaseRod : "Moon phase sphere arbor", arborClass: Evidence.Part = rod ? .phaseRod : .moonPointer
-        gear("q1", .meshesWith("b0"), arbor)
-        if case .differential = options.moonPhase {
-            part(arbor, arborClass, .turnsWith("q1"), "Moon phase cylinder")
-        } else {
-            part(arbor, arborClass, nil, "Moon phase cylinder",
-                 [Gap("Carman & Di Cocco's gears from the mean Sun's tube to the sphere [CDC2016]", step: 43)])
+        typealias A = MoonPhaseAnomaly
+        let differential = options.moonPhase == .differential
+        gear("q1", .meshesWith(differential ? "b0" : A.slotGear), arbor)
+        part(arbor, arborClass, .turnsWith("q1"), "Moon phase cylinder")
+        if !differential {
+            gear(A.inputGear, .turnsWith(tube(.meanSun)), tube(.meanSun))
+            gear(A.pinGear, .meshesWith(A.inputGear), A.stud)
+            part(A.pin, .phaseAnomaly, .turnsWith(A.pinGear), A.pinGear)
+            gear(A.slotGear, .pinAndSlot(A.pin), A.stud)
+            part(A.stud, .phaseAnomaly, .turnsWith("Moon phase cylinder"), rod ? "Moon phase cylinder" : A.bridge)
+            if !rod { part(A.bridge, .phaseAnomaly, .turnsWith("Moon phase cylinder"), "Moon phase cylinder") }
         }
         part("Moon phase sphere", .moonPointer, .turnsWith(arbor), arbor)
         // The lunar-day pointer's hub rides on the outermost tube passing up through it: the
-        // nodes' on to the Dragon Hand when that is fitted, else the mean Sun's on to b0. Its
+        // nodes' on to the Dragon Hand when that is fitted, else the mean Sun's on to b0 or Carman &
+        // Di Cocco's input gear. Its
         // train from b1 is left undrawn (`FrontDial`).
         part("lunar-day pointer", .lunarDayPointer, nil, tube(options.dragonHand ? .nodes : .meanSun),
              [Gap("its train from b1 [BTDR2020 part 2] (left undrawn, owner, 2026-12-07)", step: nil)])
@@ -461,8 +470,11 @@ public enum Connections {
     /// The ring of rays round the little golden sphere [F2021-SI p.9; F2021 Fig. 7] (step 42).
     public static let sunRays = "Sun's rays"
 
-    /// From the defaults and the one setting that draws a part of another name, the sphere's
-    /// arbor behind the disc.
+    /// From the defaults and the settings that draw parts of other names: the sphere's arbor
+    /// behind the disc, and Carman & Di Cocco's phase gears, with their bridge on the cheeks there.
     private static let classes: [String: Evidence] = Dictionary(
-        (all() + all(ReconstructionOptions(moonCylinder: .arborBehind))).map { ($0.part, $0.evidence) }, uniquingKeysWith: { first, _ in first })
+        (all() + all(ReconstructionOptions(moonCylinder: .arborBehind))
+            + all(ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio),
+                                        moonCylinder: .arborBehind)))
+            .map { ($0.part, $0.evidence) }, uniquingKeysWith: { first, _ in first })
 }

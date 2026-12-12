@@ -9,6 +9,28 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## The mechanism
 
+- **The Moon phase cylinder as Carman & Di Cocco measured it** (2026-12-11, step 43, from
+  reading [CDC2016 §1] online; the numbers were not checked a second time; **the parts audit,
+  step 46: Claude proposed, not yet agreed**). The paper measures the piece on the CT, to a
+  few tenths of a millimeter, where the model has Wright's sizes or chosen ones:
+  the plate 1.4 mm thick and about 33.8 mm in radius, with a rim 7.1 mm high (built: 1.0, 30
+  and 6.3); the squared hole 2.9 by 3.2 mm, turned 19.5° from the arbor's line (2.7, square
+  on); the window in four parts from the center out: 1 mm for the arbor's tip, 5.7 by 11.5 mm
+  for the contrate, 14.9 by 3.3 mm for the arbor, and a round one 8.1 mm across for the ball
+  (built: 2.2 by 11 mm for q1, no slot for the arbor, 7.6 mm); the contrate 5.2 mm long with
+  its teeth 1.7 mm high, on an arbor squared where it carries the gear, with a collar 3.7 mm
+  square and a pin hole 0.8 mm across; the cheeks 10 mm long, 3.2 wide and 1.2 high, 2.1 mm
+  apart, each ending in a pierced holder (built: 6, 1.5 and 2.0, 2.5 apart); a pipe that
+  keeps the arbor, with wings; the ball's hollow 6 mm across; a letter Τ by the squared hole;
+  and the spacer's trace 14.2 to 16.4 mm in radius about a point 4.2 mm from the center
+  towards the ball, open 41.5° either side of the arbor (built: 10.5 to 12.5 mm about the
+  center, open 45° either side). The paper's note 8 says all of these are
+  "subject to a possible calibration error in the CT; comparisons with photographic evidence
+  suggest a systematic correction of about 90%": times 0.9 the radius is 30.4 mm, the rim
+  6.4 mm and the squared hole 2.6 by 2.9 mm, Wright's sizes within 0.4 mm, so the drum's width
+  is likely not in dispute, and every other length here would be a tenth shorter too. To
+  settle first: CDC2016 is outside the reference set. With it: Freeth's own figures of the four
+  gears [F2008-SI Fig. 14; FJ2012 Fig. 6], which step 43 did not read.
 - **Fittings from Price 1974 and Wright 2005** (2026-12-11, from a reading of [P1974] and
   [W2005a–c]; the quotations were not checked a second time; **the parts audit, step 46: owner
   asked, not yet agreed**, `docs/plan.md`; the sources' rank is settled, Wright's observations
@@ -202,9 +224,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## Video
 
-- **Carman & Di Cocco's moon-phase device drawn** (**Planned: step 43**)**:** their four gears, two on eccentric axes
-  linked by a pin-and-slot [CDC2016]. The setting already turns the phase sphere their way;
-  step 7c draws only the 2021 pair (b0 and q1) and hides it with this setting.
 - **A keyframed camera and date timeline** (**Planned: step 69**) for videos, like Foldscape's
   timeline (Part 1 has a fixed or orbiting camera).
 - **Video export in the web version** (owner, 2026-12-10: not now): movies made in the browser,

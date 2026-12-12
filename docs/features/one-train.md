@@ -18,7 +18,8 @@ The outputs: `sun` (the true Sun's golden sphere and its rays), `date` (the Date
 pointer and its phase sphere), `nodes` (the Dragon Hand, when fitted), `mercury`, `venus`, `mars`,
 `jupiter`, `saturn` (each ring with its stones), and the back dials `metonic`, `saros`, `exeligmos`,
 `games` and `callippic`. A train with a hypothetical gear is labelled "(hypothetical)": the planets',
-the nodes', the true Sun's, the Callippic dial's and the Moon's, whose phase device starts at b0.
+the nodes', the true Sun's, the Callippic dial's and the Moon's, whose phase device starts at b0 or at Carman & Di Cocco's
+input gear.
 
 ```
 $ .build/release/Antikythera --train mars
@@ -86,15 +87,17 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
 - **The turns** come from the teeth as exact fractions, per turn of b1 (a year). A mesh between two
   gears whose axes stand still in some frame turns the driven gear −(driver / driven) times the
   driver relative to that frame [F2021-SI §4.1.3]. The frame is b1 for every gear on b1's front and
-  on the Circular Plate, the e3/e4 table for k1 and k2, and the fixed frame for the rest.
+  on the Circular Plate, the e3/e4 table for k1 and k2, the Moon phase cylinder for Carman &
+  Di Cocco's pin gear, and the fixed frame for the rest.
   - **The crank** turns 223/48 of a turn per turn of b1, about its own axle, which lies across
     b1's.
   - **q1** is a crown gear on an axle along the Moon pointer. It turns by b0's turns relative to
     the pointer, 20 teeth to 20, so the phase sphere turns once a synodic month relative to the
-    pointer.
+    pointer. Under Carman & Di Cocco's gearing their slot gear turns it from the other side,
+    to the same turns.
   - **A pin in a slot** passes the turns on unevenly, so every part after one is marked "on
     average". Where the slot's axis stands inside the pin's circle (k2 beside k1, each superior
-    planet's slot gear beside its pin gear), the slot keeps the pin gear's mean turns. A follower
+    planet's slot gear beside its pin gear, Carman & Di Cocco's slot gear over theirs), the slot keeps the pin gear's mean turns. A follower
     on the central axis, with the pin's gear carried round it (Mercury's, Venus's, the true
     Sun's), only swings to and fro about b1, so on average it turns with b1.
 - **The window, `--render` and `--video`** draw the scene as usual, then keep only the train's
@@ -142,8 +145,8 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
 `OneTrainTests` (App):
 
 - `eachTrainDrawsExactlyItsParts`: every part of every train is drawn, and the scene with a train
-  picked draws exactly its parts and the shafts and tubes they turn on, with four sets of options
-  at two dates.
+  picked draws exactly its parts and the shafts and tubes they turn on, with every set in
+  `OneTrainTests.optionSets` at two dates.
 - `nothingInATrainFloats`: every part drawn with a train is held by a part drawn with it, by the
   back plate, the Main Plate, the sub-plate or the case, or by nothing drawn yet.
 - `trainCommand`: `train mars` changes the frame, `train all` gives back the same frame, bad names
@@ -179,9 +182,7 @@ Two one-off checks:
   which no train carries. The same holds for the front dial's scales.
 - From the front, a planet's ring (and from either face, the Circular Plate) covers its gears; hide
   the plates or look from the side.
-- What turns the parts isn't followed beyond the drawn parts: under Carman & Di Cocco's phase
-  gearing nothing drawn turns the phase sphere, whose turns then print as "?". The plates and the
-  case, which hold some of a train's parts, aren't drawn with it.
+- The plates and the case, which hold some of a train's parts, aren't drawn with it.
 
 ## Decisions
 

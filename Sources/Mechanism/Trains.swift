@@ -90,7 +90,8 @@ public enum Trains {
 
     /// Whether a gear in the output's train is hypothetical, so the train is (`CLAUDE.md`: a
     /// hypothetical part is labelled so in the app): the planets', the nodes', the true Sun's,
-    /// the Callippic dial's and the Moon's, whose phase device takes its turns from b0.
+    /// the Callippic dial's and the Moon's, whose phase device takes its turns from b0 or, as a
+    /// setting, through Carman & Di Cocco's three gears.
     public static func isHypothetical(_ output: Output, options: ReconstructionOptions = .standard) -> Bool {
         chain(output, options: options)?.contains { $0.teeth != nil && Connections.evidence(of: $0.part) == .hypothetical } ?? false
     }
@@ -178,6 +179,7 @@ public enum Trains {
     static func teeth(of label: String) -> Int? {
         if label == "a1" { return Crank.a1.teeth }
         if label == "q1" { return FrontGearing.q1.teeth }
+        if let spec = MoonPhaseAnomaly.spec(of: label) { return spec.teeth }
         if let spec = GearSpec.back(label) { return spec.teeth }
         return FrontGearing.gears.first { $0.spec.label == label }?.spec.teeth
     }
@@ -216,8 +218,11 @@ public enum Trains {
                 guard let input = rate(of: driver), let a = teeth(of: driver), let b = teeth(of: name) else { return nil }
                 // q1 is a crown gear on an axle along the Moon pointer, across b0's axis: it turns
                 // by b0's turns relative to the pointer, 20 teeth to 20 (`FrontDial.q1Spin`).
+                // Carman & Di Cocco's slot gear meshes it from the other side, so it turns the
+                // other way for the same turns (`MoonPhaseAnomaly`).
                 if name == "q1", let pointer = rate(of: "Moon pointer") {
-                    return Rate(turns: (input.turns - pointer.turns) * Fraction(Int128(a), Int128(b)), relativeTo: "the Moon pointer",
+                    let side: Int128 = driver == "b0" ? 1 : -1
+                    return Rate(turns: (input.turns - pointer.turns) * Fraction(side * Int128(a), Int128(b)), relativeTo: "the Moon pointer",
                                 isMean: input.isMean || pointer.isMean)
                 }
                 // Two gears mesh on axes held still in some frame: relative to that frame the
@@ -237,6 +242,8 @@ public enum Trains {
         /// mesh is between axes fixed in the frame.
         private mutating func frameTurns(driver: String, driven: String) -> Fraction {
             if FrontGearing.gears.contains(where: { $0.spec.label == driven }) { return Fraction(1) }
+            // Carman & Di Cocco's pin gear is carried round by the Moon phase cylinder.
+            if driven == MoonPhaseAnomaly.pinGear, let cylinder = rate(of: "Moon phase cylinder") { return cylinder.turns }
             if ["k1", "k2"].contains(driver) || ["k1", "k2"].contains(driven) { return BackGearing.e3.rate }
             return Fraction(0)
         }
