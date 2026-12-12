@@ -12,8 +12,8 @@ import simd
 /// as a1's teeth are 3% closer than b1's on the band's middle (`Crank.a1`), and leave the mesh.
 @Suite struct CrankMeshTests {
     @Test func a1sTipsSitInB1sGaps() {
-        let mesh = CrownGearShape.mesh(for: Crank.a1, faceWidth: Crank.faceWidth)
-        let tipHeight = Float(Crank.a1.thickness / 2 + 2 * Crank.a1.module)
+        let mesh = CrankParts.a1Mesh
+        let tipHeight = Float(Crank.a1.thickness / 2 + Crank.bandHeight)
         let tips = mesh.positions.filter { abs($0.z - tipHeight) < 1e-4 }
         #expect(tips.count >= 2 * Crank.a1.teeth)
         let start = CalendarDate("-499-01-01")!.moment
