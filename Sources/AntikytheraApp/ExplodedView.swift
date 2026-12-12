@@ -24,7 +24,8 @@ import simd
 ///   front and back, each with the wood that holds it.
 ///
 /// The layer holding b1's center (the origin) stays put; each layer in front of it moves forward
-/// until `gap` × amount is clear between it and the one behind, each behind it backward. Layers
+/// by the amount × (`gap` and whatever depth it shared with the one behind), so that fully apart
+/// the gap is clear between them, each behind it backward. Layers
 /// are in the order of their back faces, so no layer passes another.
 struct ExplodedView: Equatable {
     /// How far apart: 0 assembled, 1 fully apart.
@@ -245,7 +246,7 @@ struct ExplodedView: Equatable {
                 cores[k] = cut...cores[k].upperBound
             }
             // Each layer moves on from the one behind it by the gap and whatever depth the two
-            // shared, so the gap is clear between them. The layer holding the origin stays;
+            // shared, so fully apart the gap is clear between them. The layer holding the origin stays;
             // failing that, the one nearest it.
             var moved = [0.0]
             for k in spans.indices.dropFirst() {
@@ -314,7 +315,9 @@ struct ExplodedView: Equatable {
                 ? span.lowerBound + layers[met.layers.lowerBound].shift : depth(span.lowerBound)
             let high = span.upperBound <= met.reach.upperBound + Self.touching || isFree(part, endAt: span.upperBound)
                 ? span.upperBound + layers[met.layers.upperBound].shift : depth(span.upperBound)
-            return (low, high)
+            // One end with a layer and the other by `depth` can cross where two layers shared
+            // depth assembled: then both go by `depth`, which never turns a part round.
+            return high >= low ? (low, high) : (depth(span.lowerBound), depth(span.upperBound))
         }
 
         /// The world-space change that takes a part to its exploded depth: a move along z, and

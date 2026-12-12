@@ -56,7 +56,8 @@ back's depths, needed only the spacers added to the joining kinds.
     the Moon pointer and the cylinder's spacer do. They are named, with what they sit on, in
     `ExplodedView.anchors`, with the other parts that move whole with what they are fixed to
     (below); any other part tilted across b1's axis counts as crosswise too, and moves with the
-    depth of its own origin, as a named one does when what it sits on isn't drawn.
+    depth of its own origin, as a named one does when what it sits on isn't drawn (the case's
+    wood, built with its origin at b1's, with its own middle's depth).
   - **Layer parts** are the rest: gears, plates, pointers, discs, spheres.
 - **Layers** (step 44): taken from the back forward by their back faces, a layer part joins the
   layer before it if the two share depth, and starts a new layer if not. They share depth when
@@ -69,9 +70,10 @@ back's depths, needed only the spacers added to the joining kinds.
   any two parts whose depths overlapped were one layer, which chained the back gearing into a
   few groups.
 - **How far each layer moves:** the layer holding b1's center (or failing that the one nearest
-  it) stays put. Each layer in front of it moves forward until 3 mm × the amount is clear
-  between it and the layer behind (the gap, and whatever depth the two shared assembled); each
-  behind it moves back the same way. Layers keep their order, so no part passes another.
+  it) stays put. Each layer in front of it moves on from the layer behind by the amount ×
+  (3 mm plus whatever depth the two shared assembled), so fully apart 3 mm is clear between
+  them; each behind it moves back the same way. Layers keep their order, so no part passes
+  another.
 - **Moving each part:**
   - A layer part moves with its layer.
   - A joining part is stretched along the axis between its two ends. It *meets* the layer parts
@@ -118,8 +120,10 @@ back's depths, needed only the spacers added to the joining kinds.
 - `Sources/AntikytheraApp/ExplodedView.swift`: the kinds, the layers, the joining parts' ends and the anchors;
   `Ramp.swift`: the amount's text and the movie's ramp, shared with the cutaway ([cutaway-view.md](cutaway-view.md)).
 - `Sources/AntikytheraApp/MechanismScene.swift` (`shownParts`, the Back Cover's bolts),
-  `ScenePart.swift` (`drawnBack`), `Sources/Renderer/FrameRenderer.swift`
-  (`bounds(of:)`), `Sources/Renderer/RenderScene.swift` (`DrawItem.transform` allows a stretch),
+  `ScenePart.swift` (`drawnBack`), `FrontGearTrains.swift` (the bar's fork under its own name),
+  `Sources/Mechanism/Connections.swift` (`barFork`, "Back Plate ledge"), `Trains.swift`
+  (one train draws the fork with the bar), `Sources/Renderer/FrameRenderer.swift`
+  (`bounds(of:)`; `reach(of:)`, for the tests' swept circles), `Sources/Renderer/RenderScene.swift` (`DrawItem.transform` allows a stretch),
   `Sources/Geometry/CaseShape.swift` (the ledge and each Back Cover catch's two meshes).
 - `Sources/AntikytheraApp/Viewer.swift` (the `explode` command and the easing),
   `ControlCommand.swift`, `LaunchOptions.swift`, `AntikytheraMain.swift`, `Movie.swift`,
@@ -137,7 +141,9 @@ back's depths, needed only the spacers added to the joining kinds.
 - `fullyApartEveryLayerIsClearAndEveryShaftStillReaches`: at 1, for the whole machine and every
   train, with every set in `ExplodedViewTests.optionSets` at two dates: as many layers as assembled, each at least the
   gap from the next; no part passes another front to back; every joining part still reaches every
-  part it reached and crosses seen along the axis; b1 doesn't move.
+  part it reached and crosses seen along the axis (until step 44, every part it reached in
+  depth, crossing or not: an arbor's free end no longer follows a gear that turns beside it);
+  no joining part is turned round; b1 doesn't move.
 - `backGearsComeApartInTheDiagramsRows`: the back gears stand in as many layers as the 2008
   diagram has rows, in the rows' order; two that mesh at one depth, two on one arbor never; the
   engravings with their plates, the spiral pointers with the back plate.
@@ -156,7 +162,8 @@ back's depths, needed only the spacers added to the joining kinds.
   and each cover moves further than the plate behind it.
 - `nothingPassesThroughTheWoodComingApart`: at 0.05, 0.3 and 1, no part stands in a wall, the
   ledge, a batten or a rail that it didn't stand in assembled, and the Back Cover's bolts are
-  out of the walls.
+  out of the walls. A part on an axis along b1's is taken by its box cut to the circle it sweeps
+  (`CoverClearanceTests.sweptBox`).
 - `explodeCommandEasesTheWindowApart`: on the window's clock, at once still assembled, after half
   a second between, after a second apart; `explode 0` gives back the same frame; `defaults`
   assembles; bad amounts refused.
@@ -171,12 +178,12 @@ back's depths, needed only the spacers added to the joining kinds.
 
 ## Known limits
 
-- Every layer gets the same gap, however thin, so the whole machine fully apart is roughly twice
-  as deep as assembled; one train is the main use.
+- Every layer gets the same gap, however thin, so the whole machine fully apart is a little over
+  twice as deep as assembled (worked out from the layers, not measured on a picture); one train
+  is the main use.
 - Gears that mesh stay together, and so does anything that shares 0.45 or more of its depth with
-  a layer. Three back gears that are not on Fragment A's CT (n3, o1 and m3) are drawn at the
-  depth of the gears they mesh with, so they stand in a neighboring row's layer, not their own
-  row's in the 2008 diagram.
+  a layer. Two back gears that are not on Fragment A's CT, n3 and o1, are in row 7 of the 2008
+  diagram but are drawn just behind m3, at e4's and f1's depth, so they stand in row 6's layer.
 - What stands inside a deep part's depth goes with it: Carman & Di Cocco's three gears stay in
   the Moon phase cylinder.
 - Only parts on axes along b1's are pulled apart; the crank and the phase device move with b1 and

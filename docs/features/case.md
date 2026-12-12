@@ -150,7 +150,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 - **What holds what** (`Connections`):
   - The case holds itself (`--connections` prints "itself"): every chain of holders now ends
     at it.
-  - It holds the back plate, the battens, the rails and the crank's axle.
+  - It holds the back plate, the ledge, the battens, the rails and the crank's axle.
   - The battens hold the Main Plate, the rails the rivets, and the rivets the Parapegma Plates.
   - The Parapegma Plates hold the catch bearings, the bearings the catches, and the catches the
     Dial Plate.
@@ -173,7 +173,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   Plate past the front's pointers, and as a layer would hold them all together. Each Back Cover
   catch is drawn as two meshes of one name, its bearing and its button with the bolt
   (`CaseShape.backCoverCatch`), so the bolt can slide back out of its slot.
-- **Drawing:** the box, battens and rails are `Plate.woodenCase` (`case` on the command line) in
+- **Drawing:** the box, ledge, battens and rails are `Plate.woodenCase` (`case` on the command line) in
   `Material.wood`, a matte brown chosen by eye. The rivets, catches and bearings are bronze,
   with the front plates. The covers are `Plate.frontCover` and `Plate.backCover`
   (`front-cover`, `back-cover`), in bronze, not in `Plate.shownByDefault`.
@@ -184,12 +184,19 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   `BackLayout.swift` (`backPlateFront`, `backPlateBack`); `FrontLayout.swift` (`plateFront`,
   `plateBack`)
 - `Sources/Geometry/CaseShape.swift`
-- `Sources/Renderer/Material.swift` (`wood`)
+- `Sources/Renderer/Material.swift` (`wood`); `FrameRenderer.swift` (`reach(of:)`: the circle a
+  turning part sweeps, for the checks against the wood)
+- `Tests/AppTests/CoverClearanceTests.swift` (`wood`: the case's wood as boxes; `sweptBox`)
 - `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift` (`woodenCase`, `frontCover`, `backCover`),
   `SavedSettings.swift` (`laterPlates`), `ExplodedView.swift` (`anchors`), `EvidenceView.swift`
 
 ## How it was checked
 
+- `CoverClearanceTests/nothingThatTurnsReachesTheWood` (step 44): every drawn part that isn't
+  fixed, but the crank, at 40 dates in the four option sets, at least 0.3 mm from each wall,
+  each side of the ledge, the battens and the rails; a part on an axis along b1's by its box
+  cut to the circle it sweeps. `ExplodedViewTests/nothingPassesThroughTheWoodComingApart`:
+  coming apart, nothing goes through the wood ([exploded-view.md](exploded-view.md)).
 - `CoverTests/backCoverFillsTheCasesBack`, `backCoverIsHeldByItsCatches` (each bolt's end in its
   slot, the slot in the wall), `frontCoverIsThe2021PlateInItsMoulding` (128.8 mm, the wall clear
   of the calendar ring, the thumb buttons and every pointer's reach).

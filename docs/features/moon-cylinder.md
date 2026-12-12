@@ -183,7 +183,7 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
   (cheeks 10 mm long, 3.2 wide and 1.2 high; the spacer's trace off-center; a drum 67.6 mm
   across, which the 0.9 correction its note 8 suggests brings to 60.8). Parked for the parts
   audit ([ideas.md](../ideas.md)).
-- **In the exploded view b0, or Carman & Di Cocco's gears, stay inside the drum,** since their depths overlap
+- **In the exploded view b0, or Carman & Di Cocco's gears, stay inside the drum,** since they stand inside its depth
   ([exploded-view.md](exploded-view.md)).
 
 ## Decisions

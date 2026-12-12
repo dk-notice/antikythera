@@ -126,7 +126,7 @@ The front half, from the back forwards:
   D-plate's round end and its narrowing were seen from behind; its lobe end, the idler's
   bearing and the letters were not, until step 38a drew the plate alone: its whole outline, both
   holes and the letters, which read "ME" from the front; both exploded-view
-  bugs were seen (`docs/bugs.md`).
+  bugs were seen (fixed in step 44).
 - **39 — The superior planets' gears at their full size** (owner, 2026-12-10): done (table
   below). What it found: Video S1 shows the 2021 model's order (every slot gear on the Strap's
   side of its pin gear, Saturn's output nearest the plate), not the layer of each gear, and
@@ -165,10 +165,10 @@ The front half, from the back forwards:
 The whole machine:
 
 - **44 — The case in the exploded view** (owner, 2026-12-10): done (table below). What it
-  found: every turning part drawn is at least 0.3 mm from the case's wood at the dates and
-  options checked, so nothing moved; the gap between layers went from 4 mm to 3, since with
-  the packed gears in their own layers the whole machine ran off the side view; and n3, o1 and
-  m3, drawn at the depth of the gears they mesh with, stand in a neighboring row's layer
+  found: every turning part drawn but the crank is at least 0.3 mm from the case's wood at the
+  dates and options checked, so nothing moved; the gap between layers went from 4 mm to 3,
+  since with the packed gears in their own layers the whole machine ran off the side view; and
+  n3 and o1, drawn at e4's and f1's depth, stand in row 6's layer, not row 7's
   ([exploded-view.md](features/exploded-view.md), "Known limits").
 - **45 — Evidence tags corrected** (owner, 2026-12-10, from an outside review; after every
   part exists in its final form, so no tag is set on a part a later step rebuilds): the crank
@@ -531,7 +531,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 41 | The Moon phase cylinder's two arrangements: by default the 2021 pictures' look, a rod 3.7 mm across from under the dome to the phase sphere on the drum's face, q1 and b0 3.85 mm higher to drive it; as a setting under Alternative reconstructions (`--moon-cylinder wright`), step 40's cylinder as Wright found it in Fragment C; the same 60 mm drum in both, the rod classed hypothetical ([moon-cylinder.md](features/moon-cylinder.md)) |
 | 42 | The front pointers and stones at Fig. 7's sizes: the Moon pointer and the Dragon Hand 68.7 mm out, on the zodiac's degree strokes [FJ2012 §2.8]; the planets' stones 3.6 mm and the opposition stones 1.7 mm; the golden sphere 5 mm in a ring of 16 rays, a part of its own; the Sun's pointer from 35 mm; the Dragon Hand on a disc 36 mm across under the Moon phase cylinder; four arms to a ring ([front-dial.md](features/front-dial.md), [planets.md](features/planets.md)) |
 | 43 | Carman & Di Cocco's moon-phase gears drawn: an input gear on the mean Sun's tube, a pin gear and a slot gear on a stepped stud in the Moon phase cylinder, q1 turned round to face the sphere, in both of the cylinder's arrangements; the Moon's train and the connections run through them ([moon.md](features/moon.md), [moon-cylinder.md](features/moon-cylinder.md)) |
-| 44 | The case in the exploded view: the walls stay as a sleeve and the plates slide out with the wood that holds them (battens, ledge, rails), the Back Cover's bolts sliding back first; packed gears come apart in the 2008 diagram's rows; an arbor's free end keeps its length and Spoke D's block holds no layers together; every turning part checked against the case's wood; the two spiral pointers meeting at the slots' end left as a known limit ([exploded-view.md](features/exploded-view.md), [case.md](features/case.md)) |
+| 44 | The case in the exploded view: the walls stay as a sleeve and the plates slide out with the wood that holds them (battens, ledge, rails), the Back Cover's bolts sliding back first; packed gears come apart in the 2008 diagram's rows; an arbor's free end keeps its length and Spoke D's block holds no layers together; every turning part but the crank checked against the case's wood; the two spiral pointers meeting at the slots' end left as a known limit ([exploded-view.md](features/exploded-view.md), [case.md](features/case.md)) |
 
 ## Batch-end checks
 

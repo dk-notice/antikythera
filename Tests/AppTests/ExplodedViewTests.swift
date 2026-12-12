@@ -21,14 +21,15 @@ import simd
 
     /// Each part's shape, span and box seen along the axis, before and after exploding the same parts.
     static func shapes(_ scene: MechanismScene, _ renderer: FrameRenderer, at moment: Moment, options: ReconstructionOptions,
-                       train: Trains.Output?, amount: Double) -> [(name: String, before: ExplodedView.Solid, after: ExplodedView.Solid)] {
+                       train: Trains.Output?, amount: Double) -> [(name: String, before: ExplodedView.Solid, after: ExplodedView.Solid, stretch: Float)] {
         // With the tint, so the inscriptions' restored letters come apart too (step 27e).
         let parts = scene.shownParts(at: moment, plates: Set(Plate.allCases), options: options, evidence: EvidenceView(tint: true),
                                      train: train, exploded: .assembled)
         let exploded = ExplodedView(amount: amount).parts(parts, bounds: renderer.bounds)
         return zip(parts, exploded).map {
             ($0.name, ExplodedView.solid(of: $0.item, named: $0.name, bounds: renderer.bounds(of: $0.item.mesh)),
-             ExplodedView.solid(of: $1.item, named: $1.name, bounds: renderer.bounds(of: $1.item.mesh)))
+             ExplodedView.solid(of: $1.item, named: $1.name, bounds: renderer.bounds(of: $1.item.mesh)),
+             $1.item.transform.columns.2.z / $0.item.transform.columns.2.z)
         }
     }
 
@@ -87,6 +88,7 @@ import simd
                     }
                     for joining in shapes {
                         guard case .joining(let was) = joining.before.shape, case .joining(let now) = joining.after.shape else { continue }
+                        #expect(joining.stretch > 0, "\(label): \(joining.name) is turned round or flattened, stretched by \(joining.stretch)")
                         // Ends that touch count, within a rounding error: a post ends on its gear's face.
                         func reaches(_ a: ClosedRange<Double>, _ b: ClosedRange<Double>) -> Bool {
                             a.lowerBound <= b.upperBound + 1e-3 && b.lowerBound <= a.upperBound + 1e-3
@@ -206,7 +208,9 @@ import simd
     /// through its battens into the ledge, and the Back Cover's bolts through the walls behind
     /// their slots). At each amount, no part stands inside a wall, the ledge, a batten or a rail
     /// that it didn't stand in assembled (the crank's axle stays in its hole), and the Back
-    /// Cover's bolts, drawn back, are out of the walls.
+    /// Cover's bolts, drawn back, are out of the walls. A part on an axis along b1's by its box
+    /// cut to the circle it sweeps: by its box alone a big turned gear's corners stand in the
+    /// wood assembled, and it would never be compared.
     @Test func nothingPassesThroughTheWoodComingApart() throws {
         let (renderer, scene) = try SharedScene.get()
         let wood: Set = ["case", "Back Plate ledge", "Main Plate batten", "Parapegma rail"]
@@ -218,7 +222,7 @@ import simd
             let before = CoverClearanceTests.wood(), after = CoverClearanceTests.wood(moved: moved)
             var compared = 0
             for (was, now) in zip(assembled, apart) where !wood.contains(was.name) {
-                let a = CoverClearanceTests.box(was, renderer), b = CoverClearanceTests.box(now, renderer)
+                let a = CoverClearanceTests.sweptBox(was, renderer), b = CoverClearanceTests.sweptBox(now, renderer)
                 for (old, new) in zip(before, after) {
                     let wasIn = old.depth(in: a), isIn = new.depth(in: b)
                     compared += 1
@@ -237,8 +241,8 @@ import simd
     /// its neighbors (step 33). Apart, the back gearing stands in as many layers as the 2008
     /// diagram has rows [F2008-SI Fig. 14], in the rows' order: of two back gears, the one in
     /// the higher row is never in front, two that mesh are at one depth, and two on one arbor
-    /// never are. (Not every gear is in its own row's layer: n3, o1 and m3, off Fragment A's
-    /// CT, are drawn at the depth of the gears they mesh with.) A plate's engraving, 0.01 mm
+    /// never are. (Not every gear is in its own row's layer: n3 and o1, row 7 but off Fragment
+    /// A's CT, are drawn at e4's and f1's depth, in row 6's layer.) A plate's engraving, 0.01 mm
     /// into it, still goes with the plate, and the spiral pointers, whose pins ride in the back
     /// plate's slots, with the back plate.
     @Test func backGearsComeApartInTheDiagramsRows() throws {

@@ -63,7 +63,8 @@ The train chosen in the window isn't kept between launches: the window opens on 
 `nodes` needs the Dragon Hand fitted; taking the hand off while its train is shown shows every
 part again.
 
-The other view settings still apply to what's shown, and the exploded view pulls the train's own
+The mean Sun's bar is drawn with its forked end, a piece named apart for the exploded view
+(`Trains.drawn`). The other view settings still apply to what's shown, and the exploded view pulls the train's own
 layers apart ([exploded-view.md](exploded-view.md)). A planet's gears stand between the Circular
 Plate and its ring, so from either face the plate or the ring covers them: hide the plates
 (View → Plates, `--plates none`) or look from the side.

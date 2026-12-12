@@ -117,6 +117,9 @@ public enum Trains {
             guard let holder = table[part]?.heldBy, bearings.contains(holder), drawn.insert(holder).inserted else { continue }
             waiting.append(holder)
         }
+        // The bar's forked end is one piece with the bar, named apart only for the exploded
+        // view (step 44): nothing is driven by it, so no train's chain reaches it.
+        if drawn.contains("mean Sun bar") { drawn.insert(Connections.barFork) }
         return drawn
     }
 
