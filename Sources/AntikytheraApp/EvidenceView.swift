@@ -36,14 +36,15 @@ struct EvidenceView: Equatable {
     /// but keeps its own where it survives (step 27e): the restored letters show blue, the
     /// hypothetical markings gray. Stones, the golden sphere with its rays and the phase sphere keep their own colors,
     /// which say what they are. The case's wood keeps its color where it survives and takes the others'
-    /// where not, so the reconstructed rails show apart from the surviving walls (step 23a).
+    /// where not, so the reconstructed rails show apart from the surviving walls (step 23a); the knob's
+    /// turned wood, hypothetical, takes the others' too (step 48).
     static func tinted(_ material: Material, _ evidence: Evidence) -> Material {
         let dark: Bool
         switch material {
         case .wood where evidence == .survives: return .wood
         case .engraving where evidence == .survives: return .engraving
         case .engraving: dark = true
-        case .bronze, .paleBronze, .wood: dark = false
+        case .bronze, .paleBronze, .wood, .turnedWood: dark = false
         case .darkBronze, .darkPaleBronze: dark = true
         default: return material
         }

@@ -65,7 +65,7 @@ struct CrankParts {
 
     func items(at moment: Moment, knob material: ReconstructionOptions.KnobMaterial) -> [ScenePart] {
         let span = Crank.axleSpan
-        let knobLook: Material = material == .wood ? .wood : .paleBronze
+        let knobLook: Material = material == .wood ? .turnedWood : .paleBronze
         return [
             ScenePart(DrawItem(mesh: a1, transform: Self.placement(out: Crank.a1Center.out, at: moment), material: .bronze),
                       "a1"),

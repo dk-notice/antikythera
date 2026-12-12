@@ -54,7 +54,7 @@ import Renderer
         for (part, item) in zip(parts, tinted) {
             // The case's wood keeps its color where it survives; the rails, reconstructed, are tinted
             // (step 23a), and so is the wooden knob, hypothetical (step 48).
-            if part.item.material == .wood {
+            if part.item.material == .wood || part.item.material == .turnedWood {
                 let expected: Material = switch part.evidence {
                 case .survives: .wood
                 case .reconstructed: .blueSteel

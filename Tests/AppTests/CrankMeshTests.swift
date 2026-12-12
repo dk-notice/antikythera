@@ -39,7 +39,7 @@ import simd
         #expect(checked >= 60)
     }
 
-    /// The knob's material is the one option that changes its look only: wood by default, pale
+    /// The knob's material is the one option that changes its look only: turned wood by default, pale
     /// bronze with `knob bronze`, the same mesh in the same place either way; its pin pale bronze
     /// in both (step 48).
     @MainActor @Test func knobIsWoodOrBronzeAsTheSettingSays() throws {
@@ -50,7 +50,7 @@ import simd
         let wood = knob(.wood), bronze = knob(.bronze)
         #expect(wood.count == 2 && bronze.count == 2)
         let woodLooks: [Material] = wood.map(\.material), bronzeLooks: [Material] = bronze.map(\.material)
-        #expect(woodLooks == [Material.wood, Material.paleBronze])
+        #expect(woodLooks == [Material.turnedWood, Material.paleBronze])
         #expect(bronzeLooks == [Material.paleBronze, Material.paleBronze])
         let woodMeshes: [MeshHandle] = wood.map(\.mesh), bronzeMeshes: [MeshHandle] = bronze.map(\.mesh)
         let woodPlaces: [simd_float4x4] = wood.map(\.transform), bronzePlaces: [simd_float4x4] = bronze.map(\.transform)
