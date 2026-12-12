@@ -85,10 +85,11 @@ public enum LunarTable {
     public static let lugDistance = GearSpec.back("e4")!.rootRadius - 2.0  // chosen (step 8e)
     /// The lug, a block: along the bridge (radial) and across it.
     public static let lugLength = 2.0, lugWidth = 2.4  // chosen (step 33)
-    /// The farthest the lug reaches from e, and the nearest: its corners and its inner face.
+    /// The farthest the lug and the bridge's end over it reach from e, and the nearest the lug
+    /// does: the wider one's corners, and the lug's inner face.
     public static var lugReach: ClosedRange<Double> {
-        let far = lugDistance + lugLength / 2
-        return (lugDistance - lugLength / 2)...(far * far + lugWidth * lugWidth / 4).squareRoot()
+        let far = lugDistance + lugLength / 2, half = max(lugWidth, bridgeWidth) / 2
+        return (lugDistance - lugLength / 2)...(far * far + half * half).squareRoot()
     }
     /// k2's back face.
     public static var k2BackFace: Double { BackLayout.span(of: "k2").lowerBound }

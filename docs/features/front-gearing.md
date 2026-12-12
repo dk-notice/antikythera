@@ -52,7 +52,9 @@ and q1 only with the 2021 phase gearing (`--moon-phase differential`, the defaul
 ## How it works
 
 **The trains ride on b1.** Each starts from a gear fixed at the center: 51 for both planets, 49
-for the nodes, on a fixed tube that comes through b1 from the Main Plate [F2021-SI §6.2.6]. A gear
+for the nodes, on a fixed tube that comes through b1 from the Main Plate [F2021-SI §6.2.6]; it is round and 8.7 mm
+across (CT) up to 0.5 mm behind b1's middle, then square, 6.0 mm a side, on to the front of the
+fixed 49 (`FrontGearLayout.fixedPipeRadius`, `fixedPipeSquare`), and the fixed 51 and 49 sit on the square with square holes. A gear
 carried round by b1 turns on its arbor against the fixed gear. Relative to b1, the fixed gear goes
 back one turn for each turn of b1, and each mesh multiplies by minus driver over driven
 [F2021-SI §4.1.3]. So Mercury's pin gear turns 51·89 / (72·20) = 1513/480 turns relative to b1
@@ -93,7 +95,7 @@ of Spoke C (`FrontGearLayout.venusBracket`). Mercury's 89 is too big to leave ro
 so its arbor is fixed: riveted through Spoke A's depressed flat (cut into b1,
 [main-drive-wheel.md](main-drive-wheel.md)), ending flush with b1's back, with 72 and 89 joined
 by a hollow pipe, 1.1 mm in outside radius, that turns on it [F2021-SI §6.2.8] (`FrontGearLayout.mercuryPipe`).
-b1's central disk and its spoke rivets fill the 1.2 mm under the first layer.
+b1's central disk and its spoke rivets ([main-drive-wheel.md](main-drive-wheel.md)) fill the 1.2 mm under the first layer.
 
 **Fragment D's arbor, and the pierced ends** (step 36). r1, Venus's disk and the D-plate are
 Fragment D's, and so is the arbor that joins them, drawn as the supplement describes it
@@ -160,11 +162,12 @@ and misses the other planet's gears.
 inside it, all hollow. At the middle is the central arbor, 4.2 mm across, one solid shaft from b3
 to the Moon phase cylinder ([back-gearing-3d.md](back-gearing-3d.md)). Round it the nine tubes are spaced
 evenly out to the Date tube's 8.8 mm [F2021-SI §3.4], 0.744 mm from one to the next, with 0.5 mm
-walls and 0.24 mm between them (chosen). Outside radii: the fixed tube and the mean Sun's tube
+walls and 0.24 mm between them (chosen). Outside radii: the mean Sun's tube
 2.84 mm, the nodes' 3.59, Mercury's 4.33, Venus's 5.08; the Circular Plate's five go on from
 there ([circular-plate.md](circular-plate.md)). Mercury's and Venus's tubes run on through the Strap to their rings, inside the Circular
-Plate's outputs ([circular-plate.md](circular-plate.md)). The gears on the axis have a hole: b1,
-b2 and the fixed 51 and 49 as wide as the fixed tube's outside, the nodes' 48 as wide as its own
+Plate's outputs ([circular-plate.md](circular-plate.md)). The fixed tube is not one of the nine: it is the thicker pipe behind them, its bore the mean Sun's
+tube's. The gears on the axis have a hole: b1 9.3 mm across (CT), b2 as wide as the fixed tube's
+8.7, the fixed 51 and 49 a square hole round the tube's square, the nodes' 48 as wide as its own
 tube's bore (`FrontGearLayout.centralBore`). The mean Sun's tube runs on to b0 inside the
 Moon phase cylinder, the nodes' to the Dragon Hand.
 
@@ -215,7 +218,7 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   bracket, Mercury's pipe, nothing colliding at 401 dates), `FrontGearMeshTests` (teeth never
   cross), `FragmentDTests` and `FragmentDShapeTests` (Fragment D's arbor, pin, rivets, plate and
   letters), `PiercedLugShapeTests`, `StrapHoleTests` (the Strap's hole and the D-plate's bearing
-  over r1's arbor), `FrontLayoutTests` (the pillars, their pins, the Strap's 11°),
+  over r1's arbor; `theFixedGearsSquareHolesSitOnTheTubesSquare`), `FrontLayoutTests` (the pillars, their pins, the Strap's 11°),
   `PhaseDeviceTests` and `FrontDialStackTests` (b0 and q1),
   `CircularPlateLayoutTests/nothingCollides` (the pillars' pins and Mercury's arbor ends among
   what stands in front of the Strap).
@@ -294,6 +297,10 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
 - **Venus's bracket's arm at the D-plate's depth,** not in a layer of its own: adding a layer
   would move every depth in the 15.0 mm; the D-plate, from r1 over Spoke D in to the idler,
   is clear of Spoke C, so the depth is free there (step 16b).
+- **The fixed tube at the CT's sizes** (step 46): 8.7 mm across where round, 6.0 mm square from 0.5 mm
+  behind b1's middle plane, in place of the nine's innermost size; Price's "6.3 mm square" [P1974 p.28]
+  differs by 0.3 mm, within the CT's error. In the fragment the square ends 0.8 mm in front of b1's hub;
+  here it runs on to carry the fixed 51 and 49 on square holes [W2005c p.2; FJ2012 §3] (owner, 2026-12-12).
 - **The nine tubes hollow, spaced evenly from the 4.2 mm arbor to 8.8 mm, with 0.5 mm walls**
   as FJ2012's own model has [FJ2012 §3.8] (owner, 2026-12-11, step 38). From step 32 the inner
   four had 0.35 mm walls, to pass Venus's idler 26 where it stood until step 38.

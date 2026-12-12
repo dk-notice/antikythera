@@ -103,7 +103,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// The Callippic pointer: its dial is hypothetical.
         case callippicPointer
         /// k2's bridge and its lug: "part of this survives along with a pierced lug and pin for
-        /// attachment to e3" [FJ2012 §2.4.3, Fig. 9]. Their shape as drawn is chosen (step 33).
+        /// attachment to e3" [FJ2012 §2.4.3, Fig. 9]. The bridge's width and thickness are the CT's; the lug's place is chosen (step 46).
         case lunarTableFixing
         /// The Main Plate, the gearing's frame plate, in Fragment A [W2006 p.324–325; F2021-SI §5.5.2].
         case mainPlate

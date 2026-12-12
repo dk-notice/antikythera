@@ -135,6 +135,9 @@ shade of its part's tint.
 
 - The letters are 0.6 to 1 mm tall, so they can only be read zoomed in: one train or the exploded
   view, close up. From a whole-machine view they are a fine line on each rim.
+- k2's label on its back is covered wherever the bridge over it stands, 7 mm wide since step
+  46: k2 turns under the bridge, so each part of the label is hidden for a part of every
+  anomalistic month.
 - b1's back has no label, against its spacers, nor e4's front, against e3. A back gear's label
   is hidden wherever the next gear, 0.02 mm away, covers it. (b0 had none, too small, until step 28 drew it at
   q1's measured size.)

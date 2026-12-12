@@ -394,7 +394,8 @@ public enum FrontGearLayout {
     public enum Tube: Int, Sendable, CaseIterable {
         case fixed = 0, meanSun, nodes, mercury, venus
 
-        /// Its place counted out from the arbor: the fixed tube and the mean Sun's share the first.
+        /// Its place counted out from the arbor, for the nine output tubes' even spacing. The
+        /// fixed tube stands behind them at its own measured width (`fixedPipeRadius`).
         var place: Int { max(1, rawValue) }
     }
 

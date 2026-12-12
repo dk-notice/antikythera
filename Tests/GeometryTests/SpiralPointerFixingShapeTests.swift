@@ -11,7 +11,7 @@ import Mechanism
 
     @Test func everyPieceFacesOutwards() {
         let pointer = PointerShape.spiralMesh(size: BackDialLayout.spiralPointer, pinWidth: 1, pinDepth: 1)
-        let pieces = [("shaft end", SpiralPointerFixingShape.shaftEnd()), ("head cap", SpiralPointerFixingShape.headCap()),
+        let pieces = [("shaft end", SpiralPointerFixingShape.shaftEnd(onAxis: BackDialLayout.metonic.axis)), ("head cap", SpiralPointerFixingShape.headCap()),
                       ("bracket", SpiralPointerFixingShape.bracket()), ("pin", SpiralPointerFixingShape.pin()), ("pointer", pointer)]
         for (name, mesh) in pieces {
             #expect(MeshChecks.volume(mesh) > 0, "\(name) faces inwards")

@@ -56,9 +56,13 @@ overflow.
 - **Size:** 48 teeth [F2021-SI Table S8], 13.8 mm to the tips, the top of the CT's 13.6 ± 0.2
   [F2006-SN Notes 3], on a toothed band 0.8 mm wide; the teeth are b1's depth (module 0.578).
   On the band's middle they are 1.75 mm apart against b1's 1.81, a 3% mismatch, within the 1.0–7.6%
-  (mean 3.7%) the 2021 authors find between meshing gears [F2021-SI Table S8]. The disc is 1.5 mm thick
-  (chosen). Drawn by `CrownGearShape`, as q1 is.
-- **Axle and knob:** the axle (1.5 mm radius, chosen) runs from a1 through its hole in the case's
+  (mean 3.7%) the 2021 authors find between meshing gears [F2021-SI Table S8]. a1 is a block 7.0 mm
+  thick [P1974 p.27; 7.3 ± 0.3 on the CT], its toothed band standing 2.1 mm beyond the block's inner
+  face [P1974 p.27; 1.85 ± 0.25 on the CT], so the block's middle is 69.6 mm from b1's axis
+  (`Crank.a1Center`). Through it runs a rectangular socket 6.0 × 9.0 mm, as measured on Fragment A's
+  CT (Price has 5.6 × 7.4 [P1974 p.27]). Drawn by `CrownGearShape`, as q1 is.
+- **Axle and knob:** the axle has a rectangular end filling a1's socket, then is round, 10.8 mm
+  across (the socket's diagonal, chosen), from a1's outer face through its hole in the case's
   right wall ([case.md](case.md)) to 12 mm past the front plates' edge, 7.75 mm outside the wall. The knob is a disc 18 mm across and
   4 mm thick with a grip 16 × 3.5 × 4 mm across its face, all chosen. a1 and the axle are bronze:
   a1 survives, and the axle is reconstructed, since "only the keyway for the input remains"
@@ -87,7 +91,9 @@ overflow.
 ## Known limits
 
 - The axle's bearing is a plain hole in the wood; no bushing is drawn.
-- The knob's shape is a guess: only the keyway survives.
+- The knob's shape is a guess: only the keyway survives. At 18 mm across it now looks small on the
+  10.8 mm axle; its design is open (`docs/ideas.md`, "The crank's handle as a choice").
+- On Fragment A's CT a1's axis stands 12.0 ± 0.5 mm in front of b1's middle; the model has 13.4.
 - a1's teeth are even triangles standing straight up from the face, as q1's are, not shaped to
   roll on b1's; a1's teeth a tooth or more from 3 o'clock drift from b1's gaps.
 - Not verified: a1's place along b1's rim against Fragment A's CT, beyond "beside the pillars".
@@ -100,6 +106,12 @@ overflow.
 - Turned from a knob on the control bar, not by grabbing the 3D handle, whose axle is horizontal
   and turns edge-on in the front and back views (owner, 2026-12-07); a Side view added to watch it
   (owner, 2026-12-07).
+- a1's fittings at the sizes Fragment A's CT gives, not Price's: the socket 6.0 × 9.0 mm in place
+  of his 5.6 × 7.4 (owner, 2026-12-12). The block's 7.0 mm and the band's 2.1 mm are Price's, and
+  the CT agrees within its error. The axle's round part is the socket's diagonal, 10.8 mm: a round
+  shaft filed down to the rectangle, the way Price reasoned from his smaller hole (recommended,
+  owner OK'd, 2026-12-12; reasoning in `Crank.axleRadius`'s comment). The case's hole follows
+  (step 46).
 - a1 at 13.8 mm to its tips, the top of the CT's range, with a 0.8 mm band, so its teeth in mesh
   clear b1's (step 8c).
 - a1's tips 0.2 mm outside b1's root circle, so the long pillars, whose outer faces are flush with

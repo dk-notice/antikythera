@@ -49,6 +49,7 @@ import Renderer
                 #expect(drawn.contains("mean Sun bar") == drawn.contains(Connections.barFork), "\(output): the bar without its forked end")
                 // The bridge that keeps k2 on its stud carries nothing (step 46): it comes with k2.
                 #expect(drawn.contains("k2") == drawn.contains("k2 bridge"), "\(output): k2 without its bridge")
+                #expect(drawn.contains("Mars stud") == drawn.contains("Mars stud pin"), "\(output): Mars's stud without its pin")
                 for part in drawn {
                     guard let holder = table[part]?.heldBy else { continue }
                     #expect(drawn.contains(holder) || plates.contains(holder), "\(output): \(part) on \(holder), not drawn")

@@ -418,7 +418,7 @@ import Testing
         // Sun's play and ends behind where that one starts, so its width takes no room from
         // the nine. Its square is filed from its round: the corners inside it, the flats
         // outside its bore.
-        #expect(FrontGearLayout.tubeBore(.fixed) == FrontGearLayout.tubeBore(.meanSun))
+        #expect(FrontGearLayout.tubeBore(.fixed) > BackLayout.centralArborRadius)
         #expect(FrontGearLayout.fixedTubeEnd <= FrontGearLayout.tubeStart(.meanSun))
         let square = FrontGearLayout.fixedPipeSquare
         #expect(square / 2.0.squareRoot() <= FrontGearLayout.fixedPipeRadius && square / 2 > FrontGearLayout.tubeBore(.fixed))

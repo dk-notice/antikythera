@@ -6,19 +6,19 @@ Lists every part the scene draws with what drives it and what holds it, so nothi
 floats or turns by itself. `--connections` prints it:
 
 ```
-Part                                    Class                 Driven by                           Held by
-b1                                      survives, Fragment A  meshes with a1                      fixed tube
-b2                                      survives, Fragment A  turns with b1                       fixed tube
-o1                                      survives, Fragment B  meshes with n3                      arbor o
-e4                                      survives, Fragment A  turns with e3                       e3
-k2                                      survives, Fragment A  pin and slot: k1 pin                arbor k2
-b3                                      survives, Fragment A  meshes with e1                      central arbor
-k2 bridge                               survives              turns with k2 bridge lug            k2 bridge lug
-central arbor                           survives              turns with b3                       fixed tube
-Main Plate                              survives              fixed                               Main Plate batten
-case                                    survives              fixed                               itself
-Mercury follower                        hypothetical          pin and slot: Mercury pin           Mercury output tube
-q1                                      survives, Fragment C  meshes with b0                      Moon phase sphere rod, held only by a hypothetical part
+Part                                    Class                 Driven by                               Held by
+b1                                      survives, Fragment A  meshes with a1                          fixed tube
+b2                                      survives, Fragment A  turns with b1                           fixed tube
+o1                                      survives, Fragment B  meshes with n3                          arbor o
+e4                                      survives, Fragment A  turns with e3                           e3
+k2                                      survives, Fragment A  pin and slot: k1 pin                    lunar table stud
+b3                                      survives, Fragment A  meshes with e1                          central arbor
+k2 bridge                               survives              turns with k2 bridge lug                k2 bridge lug
+central arbor                           survives              turns with b3                           fixed tube
+Main Plate                              survives              fixed                                   Main Plate batten
+case                                    survives              fixed                                   itself
+Mercury follower                        hypothetical          pin and slot: Mercury pin               Mercury output tube
+q1                                      survives, Fragment C  meshes with b0                          Moon phase sphere rod, held only by a hypothetical part
 …
 
 Known gaps: none
@@ -66,7 +66,8 @@ options (the lunar-day pointer by default).
     golden sphere`, `Sun's rays` (the "ray" of [F2021 p.2]), `Date ring`, `Egyptian calendar ring`, `Moon phase sphere`, `Metonic pointer
     head cap`, `Metonic pointer bracket` [F2021; F2021-SI; ASCE2014; IAM2016]. Step 36's small parts are named for what they hold: `long pillar pin`, `short pillar pin`, `r1 arbor pin`, `Venus disk rivet`, `D-plate letters`, `Spoke C bearing ring`; step 38's `mean Sun bar pin` likewise. Two pieces are named apart only so the exploded view can move them with what they belong to (step 44): `mean Sun bar fork`, the bar's end astride Spoke D's block, and `Back Plate ledge`, the strip of the case the back plate sits against. Parts this project added, which no paper names,
     have plain names: `Sub-Plate bar`, `true Sun pin arm`. `k2 bridge` and `k2 bridge lug` follow
-    FJ2012's words for them [FJ2012 §2.4.3].
+    FJ2012's words for them [FJ2012 §2.4.3], `lunar table stud` Wright's "stepped stud" [W2005b p.61];
+    `k2 slot closing piece` is the lost piece Wright describes.
   - Capitals as most of the papers write them: the machine's named plates and scales are proper
     names (`Back Plate`, `Dial Plate`, `Parapegma Plate`, `Zodiac Scale`, `Egyptian Calendar
     Scale`, `Callippic Scale`), and so are the systems (`Mercury`, `Nodes`, `true Sun`); generic

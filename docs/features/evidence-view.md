@@ -8,7 +8,7 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
   - **bronze**: it survives, at least in part, in the fragments (the 30 surviving gears, the back
     plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts with their arbor and rivets, Spoke D's block,
     b1's central disk and spoke rivets, Spoke C's raised flat and bearing ring, the Main Plate with b1's brackets
-    and spacers and d2's spacer, k2's bridge and its lug, k1's pin, the fixed tube through b1, the central arbor, the wooden case and the Main Plate's battens,
+    and spacers and d2's spacer, k2's bridge and its lug, k1's pin, the lunar table stud, the fixed tube through b1, the central arbor, the wooden case and the Main Plate's battens,
     the Moon phase cylinder,
     the Parapegma Plates and the lower one's rivet, the Dial Plate's lower left catch and the upper right
     bearing, the Front Cover's plate, the Back Cover and its bottom right catch, the Metonic pointer with its arbor's end, head cap and bracket, and the Exeligmos pointer,
@@ -96,8 +96,8 @@ own:
   reconstructed, never surviving.
 - The classes a reader might not expect (step 45):
   - **The crank's axle is reconstructed.** Only its socket is left, and that is a1's: "only the
-    keyway for the input remains" [FJ2012 §1.4.1], a rectangular hole through a1, 5.6 mm by
-    7.4 mm [P1974 p.27].
+    keyway for the input remains" [FJ2012 §1.4.1], a rectangular hole through a1, 6.0 mm by
+    9.0 mm on Fragment A's CT (5.6 by 7.4 in [P1974 p.27]).
   - **The fixed tube survives.** Wright "observed that b1 turns on a bearing attached to a
     central pipe, fixed to the Main Plate" [FJ2012 §3.5], and the 2021 authors find "clear
     evidence for this in Fragment A" [F2021-SI §6.2.6].

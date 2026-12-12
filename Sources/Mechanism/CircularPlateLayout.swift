@@ -236,7 +236,7 @@ public enum CircularPlateLayout {
     /// The arbors through the plate and behind it: the 52's and the 64's, from the front layer back
     /// to the deepest gear they carry; the true Sun's 56's on to its crank [F2021-SI p.50]; each
     /// idler's stud from the plate to its layer; each pin-and-slot's stud, its hub from the plate to
-    /// the nearer gear's back face and its offset stud on through the other gear (`studHubRadius`).
+    /// the nearer gear's back face and its offset stud on through the other gear to its pinned end (`studHubRadius`, `studEndHeight`).
     public static let arbors: [FrontGearLayout.Arbor] = {
         let saturn = FrontGearing.superiorTrain(.saturn)
         precondition(saturn.second == "gear 52", "CircularPlateLayout: Saturn's third gear rides on the 52")

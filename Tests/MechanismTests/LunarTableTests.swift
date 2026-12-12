@@ -43,9 +43,9 @@ import Testing
         let offset = LunarTable.k2Distance - LunarTable.k1Distance
         #expect(offset + LunarTable.studStepRadius <= LunarTable.studBaseRadius)
         #expect(LunarTable.studBaseRadius < PinAndSlot.pinDistance.doubleValue - LunarTable.pinRadius)
-        // The two steps meet at k1's back face, the base planted in e3.
-        #expect(LunarTable.studBaseSpan.lowerBound == LunarTable.studStepSpan.upperBound)
+        // The base is planted in e3, and the step runs on through k2.
         #expect(BackLayout.span(of: "e3").contains(LunarTable.studBaseSpan.upperBound))
+        #expect(LunarTable.studStepSpan.lowerBound < BackLayout.span(of: "k2").lowerBound)
     }
 
     /// At the epoch the Moon is at apogee: the pin points away from k2's axis, 9.6 + 1.1 mm from it.

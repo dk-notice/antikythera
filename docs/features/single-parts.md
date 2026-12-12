@@ -23,7 +23,7 @@ can be looked at. The D-plate lies under the Strap with r1 and Venus's disk behi
   name with a comma of its own (`Dial Plate catch, lower left`) is typed as it is.
 - A name no part has is refused, with the names that contain what was typed: `parts hide
   d-plat` answers `no part is named "d-plat": did you mean D-plate, D-plate letters?`.
-- The reply counts what is left: `parts hide Strap: 203 of 204 pieces drawn` with the plates
+- The reply counts what is left: `parts hide Strap: 212 of 213 pieces drawn` with the plates
   hidden. A name can stand
   for several pieces (every `long pillar`), and all go together.
 
