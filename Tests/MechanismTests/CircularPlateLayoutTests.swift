@@ -168,6 +168,14 @@ import Testing
             let pin = FrontGearAngles.superiorPin(planet, at: moment).turned(-b1)
             parts.append(Part(name: "pin \(planet)", footprint: .circle(pin, FrontGearLayout.pinRadius), depth: layout.pinSpan(planet)))
         }
+        // The pin across each stud's end, in the gap past the stud's gear (step 46).
+        for planet in FrontGearing.superiorPlanets {
+            let axis = layout.studAxis(planet), direction = layout.studPinDirection(planet), z = layout.studPinMiddle(planet)
+            parts.append(Part(name: "stud pin \(planet)",
+                              footprint: .bar(axis.moved(-layout.studPinLength / 2, clockwiseFromTwelve: direction),
+                                              axis.moved(layout.studPinLength / 2, clockwiseFromTwelve: direction), layout.studPinRadius),
+                              depth: (z - layout.studPinRadius)...(z + layout.studPinRadius)))
+        }
         parts.append(Part(name: "Sub-Plate", footprint: .circle(origin, layout.subPlateRadius), depth: layout.subPlateSpan, isCentral: true))
         // The sub-plate's bar and the rivets stand still while b1 turns: in b1's frame they go round backwards.
         let bar = layout.subPlateBarDirection - b1
@@ -272,6 +280,7 @@ import Testing
             let pairs: [Set<String>] = [[t.third, "arbor \(t.second)"], [t.idler, "arbor \(t.idler)"],
                                         [onHub, "arbor \(planet.title) hub"], [onStud, "arbor \(planet.title) stud"],
                                         ["arbor \(planet.title) hub", "arbor \(planet.title) stud"],
+                                        ["stud pin \(planet)", "arbor \(planet.title) stud"],
                                         ["pin \(planet)", t.pinGear], ["pin \(planet)", t.slotGear],
                                         [t.output, "tube \(planet)"]]
             if pairs.contains(names) { return true }

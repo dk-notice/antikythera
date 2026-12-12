@@ -16,7 +16,7 @@ bugs: they are under "Known limits" on the feature's page in
   The next run passed all 202 tests; not reproduced. First guess: another process's GPU work faulted
   and macOS reset the GPU, discarding our command buffer. If it recurs, consider having
   `scripts/test.sh` say so plainly, or retrying a frame discarded as an "innocent victim".
-- **Plate labels are uploaded in a different order each launch** (**Planned: the light session before step 51**; 2026-12-08, found during the
+- **Plate labels are uploaded in a different order each launch** (**Planned: the light session before step 53**; 2026-12-08, found during the
   cleanup before step 23): `PartLabels.build()` loops over `Dictionary(grouping:)`, whose order
   changes from process to process, so the plate- and bracket-label meshes get different mesh
   handles on each run. Nothing on screen changes; reproduced by dumping the scene's draw items in
@@ -24,7 +24,7 @@ bugs: they are under "Known limits" on the feature's page in
   in `build()`, walk `fitted` in order of first appearance and look each group up in the
   dictionary; and in `fit()`, put each part's pieces in a fixed order (they come from a `Set`,
   also unordered), or `fitted` itself still changes order.
-- **The window redraws 120 times a second while nothing moves** (**Planned: the light session before step 51**; 2026-12-10, an outside review,
+- **The window redraws 120 times a second while nothing moves** (**Planned: the light session before step 53**; 2026-12-10, an outside review,
   checked in the code): `MechanismView.swift` sets `preferredFramesPerSecond = 120` and never
   pauses, so `draw(in:)` rebuilds the scene and renders both passes (4× multisampled, then tone)
   every frame even when the date is stopped and the camera still. Nothing looks wrong; it keeps
@@ -32,7 +32,7 @@ bugs: they are under "Known limits" on the feature's page in
   and `isPaused = true` when idle; draw continuously only while running, cranking, orbiting or
   while an exploded-view or cutaway ease is under way, and ask for one frame on any other
   change to the viewer. Check that running, dragging and the eases stay smooth.
-- **A part label's row can change between runs on a tie** (**Planned: the light session before step 51**; 2026-12-10, an outside review,
+- **A part label's row can change between runs on a tie** (**Planned: the light session before step 53**; 2026-12-10, an outside review,
   checked in the code): `PartLabelShape.swift:165` tries the rows either side of the middle from
   a `Set`, whose order changes from process to process, so on an exact tie in distance (the
   strict `<` at line 170) the label can sit in a different row from run to run. Not seen on

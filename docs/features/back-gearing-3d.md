@@ -46,7 +46,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   are exact, so teeth that mesh at the epoch mesh at every date. The pointers' starting readings
   (`Epoch`) are a separate choice, untouched.
 - **The Moon's uneven train** (`LunarTable`): e5 ~ k1 ⊕ k2 ~ e6, e6 + e1 on e's inner shaft,
-  e1 ~ b3 [F2006 Fig. 6; F2006-SN pp.20–22]. k1's axle stands on e3, 26.0 mm from e, straight up from e with e3 unturned
+  e1 ~ b3 [F2006 Fig. 6; F2006-SN pp.20–22]. The stud's base, k1's axis, stands on e3, 26.0 mm from e, straight up from e with e3 unturned
   (chosen); k2's 1.1 mm from k1's [F2006], straight out, away from e. That is the only way k2
   reaches e6: k2 ~ e6's pitch radii add up to 26.9 mm and e5 ~ k1's to 25.6, so k2's axis can be
   at most k1's distance + 1.1 mm from e. 26.0 mm leaves e5 ~ k1 0.40 mm loose and k2 ~ e6 0.20 mm.
@@ -56,17 +56,24 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   its 12 o'clock. e6 turns on the table as far as k2 the other way (equal teeth), so
   e6 = e2 − correction; b3 = −e1 = −e6. Each gear is fixed at the angle that meshes it with its
   driver at the epoch, as for the fixed gears.
-- **k1 and k2 drawn:** solid discs, as every gear but b1 is. The
-  slot runs from 7.7 to 11.5 mm out from k2's axis, 1.6 mm wide; the pin is 1.0 mm across and
-  runs from k1's middle to k2's back face, so it shows in the slot from the back. k1's axle runs
-  forward to e3; k2's runs back through its bridge. All chosen.
+- **k1 and k2 drawn:** solid discs, as every gear but b1 is. k2's
+  slot runs from 7.7 mm out from its axis through the rim, 1.6 mm wide, taking one tooth; the piece
+  that closed it, with that tooth, is a part of its own, `k2 slot closing piece`, reconstructed
+  (lost) [W2005b p.61], drawn from 11.5 mm out to the tooth's tip. The pin is 1.0 mm across and
+  runs from k1's middle to k2's back face, so it shows in the slot from the back. k1 and k2 turn
+  on one `lunar table stud` planted in e3, surviving (seen by radiography [W2005b p.61]): 5.4 mm
+  across in k1 and 2.6 mm in k2, as on the CT, the smaller step standing on the larger's end and
+  running back to the bridge. The slot's and pin's sizes are chosen.
 - **What holds the table's parts** (`LunarTable`, step 33): e3 and e4 are one piece [J2017
-  p.219]: e4, a toothed ring, lies on e3's back face. k2's arbor is held by a bridge: "part of
+  p.219]: e4, a toothed ring, lies on e3's back face. Over k2 lies a bridge: "part of
   this survives along with a pierced lug and pin for attachment to e3" [FJ2012 §2.4.3, Fig. 9].
-  No paper gives the bridge's shape, so it is drawn as a strip 2.4 mm wide and 0.5 mm thick,
-  0.2 mm behind k2 and the pin's end, from k2's arbor straight out to a lug, a block 2.0 by
+  No paper gives the bridge's shape; on the CT it is a plate 1.0 ± 0.2 mm thick on k2's back face, at
+  least 24 mm long and up to 7 mm wide, corroded (Price's "cap of radius ca. 9 mm" [P1974 p.35]
+  is not borne out). It is drawn as a strip 7 mm wide and 1.0 mm thick, which no longer holds k2
+  (the stud does),
+  0.2 mm behind k2 and the pin's end, from past the stud straight out to a lug, a block 2.0 by
   2.4 mm standing on e4's rim, 47.1 mm from e, 2 mm inside e4's roots, which runs forward past k2's
-  edge to e4's back face (every size chosen). Both are plain bronze, class survives.
+  edge to e4's back face (the lug's place and size and the gap chosen). Both are plain bronze, class survives.
 - **Depth** (`BackLayout.frontFaceDepths`, step 33): each gear has its own depth, and its
   published thickness [F2021-SI Table S8]. Fragment A's gears lie face to face: "the gears and
   spacers throughout the Mechanism had their faces in contact with each other", five layers
@@ -102,8 +109,11 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - **n1's teeth**: m2's measured teeth are shallow (root 3.7, tip 4.0 mm [F2021-SI Table S8]). A
   full module of tooth on the hypothetical n1 would reach below m2's root circle with the axes
   18 mm apart, so n1's tips stop 0.1 mm short of it (14.2 mm from n).
-- **Shafts** (`BackLayout.shaft`, radius by axis `BackLayout.shaftRadius(of:)`): 1 mm in radius
-  (chosen), except b's, the central arbor, 2.1 mm [FJ2012 §3.8; W2006 p.328]: it starts at b3's
+- **Shafts** (`BackLayout.shaft`, radius by axis `BackLayout.shaftRadius(of:)`): each its own width. Measured
+  on Fragment A's CT, across: e 2.9, f 3.7, l 3.5, m 3.2 mm; o 4.0 mm [P1974 p.36]; p's and the
+  Callippic dial's 2.0 mm, hypothetical (p2 is too small for more); the rest, 3.3 mm, the mean of the
+  four measured: c, d, g, h and i, which don't show on the CT, and n, which Fragment A lacks. b's, the central arbor, is 4.2 mm [FJ2012 §3.8; W2006
+  p.328; 4.2 ± 0.2 on the CT]: it starts at b3's
   middle and runs on forward as one shaft to the Moon phase cylinder ([front-dial.md](front-dial.md)).
   The axes with a back shaft of their own are `BackLayout.backShaftAxes` (all but b). Each runs from the middle of an axis's frontmost gear to
   that of its backmost, or on to the back plate's middle for an axis that carries a dial's pointer,
@@ -127,9 +137,10 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - Tests: `BackGearMeshTests` (meshing teeth never cross, the uneven train's meshes included,
   from 500 BC to AD 2097; `tableGearsHitNothing`, `tableGearsStandBesideTheGearsTheyMesh`,
   `tableFixingsHitNothing` for k1, k2, the pin, the bridge and the lug;
+  `k2AndItsClosingPieceMakeAWholeGear`;
   `onlyB1HasSpokesAndOnlyTheRingsAreOpen`), `LunarTableTests` (`pinStaysInItsSlot`,
   `b3FollowsTheMoonsLongitude`, e6's swing, `tableMeshesStandLoose`,
-  `atTheEpochThePinPointsAwayFromK2`, e1 and b3 with e6), `BackLayoutTests`
+  `atTheEpochThePinPointsAwayFromK2`, `theStudsStepStandsOnItsBase`, e1 and b3 with e6), `BackLayoutTests`
   (`gearsThatShareDepthAreApartUnlessTheyMesh`, `gearsStandAtTheirDepthsOnTheCT`,
   `frontPlatesStandInFrontOfThePillars`), `ReadoutTests` (the `moon train` line),
   `ControlChannelTests/platesCommandShowsAndHidesThePlates`,
@@ -159,8 +170,9 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - With every gear solid and the faces 0.02 mm apart, gears lying on one another in the same
   bronze are hard to tell apart from straight behind; the exploded view, the cutaway, one
   train at a time and the labels show them.
-- k2's bridge is drawn as a plain strip on one lug: part of it survives [FJ2012 §2.4.3], but its
-  shape and sizes are chosen. The lug's pin isn't drawn.
+- k2's bridge is drawn as a plain strip on one lug: part of it survives [FJ2012 §2.4.3], but only its
+  width and thickness are from the CT. The lug's place on e4's rim is chosen; the CT shows a lump at
+  the plate's end towards e instead. The lug's pin isn't drawn.
 - The Main Plate and the arbors' bearings: [frame.md](frame.md); what holds the plates:
   [case.md](case.md).
 - The slot's clearance (0.3 mm either side of the pin) and the pin's stick-out are wider than a
@@ -203,11 +215,16 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - k2's axis straight out from k1's, k1 26.0 mm from e: the only arrangement in which k2, 1.1 mm
   from k1 [F2006], still meshes e6; it leaves e5 ~ k1 0.40 mm and k2 ~ e6 0.20 mm loose
   (owner, 2026-12-06).
-- k1's axle on e3 at its 12 o'clock; the pin points back towards e at apogee (step 4b).
-- e3 and e4 one piece [J2017 p.219] and k2 held by a bridge on a lug [FJ2012 §2.4.3], in plain
+- k1's stud on e3 at its 12 o'clock; the pin points back towards e at apogee (step 4b).
+- e3 and e4 one piece [J2017 p.219] and a bridge over k2 on a lug [FJ2012 §2.4.3], in plain
   bronze, class survives; they replace step 8e's four e4 posts and cantilevered k2 bracket, this
   project's interpretation (owner, 2026-12-11; step 33). The pin ends at k2's back face so the
   bridge can pass behind it (step 8e).
+- **The lunar table at the CT's sizes** (step 46): one stud for k1 and k2 in place of two arbors, k2's
+  slot open through its rim with the lost closing piece a part of its own [W2005b p.61], the bridge
+  7 mm wide and 1.0 mm thick (owner, 2026-12-12).
+- **The back arbors each their own width** (step 46): the four measured on the CT, o's from Price, the
+  rest the measured mean, 3.3 mm (recommended, owner OK'd, 2026-12-12).
 - Each back gear's angle is `BackGearAngles` (its arbor's turns plus a fixed starting angle);
   a change to a gear's teeth, axis or starting angle must keep `BackGearMeshTests` passing (teeth
   never cross). Depths are `BackLayout.frontFaceDepths`: a changed depth or thickness must keep
@@ -216,5 +233,5 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - Arbor positions, the gears' rows and depths and the back plate are in `BackLayout`, dial shapes and pointer
   directions in `BackDialLayout`; a moved axis or resized gear must keep `BackLayoutTests`
   passing (meshing distances, no collisions, everything on the plate).
-- What holds k2 (its bridge and lug) is in `LunarTable`; a change to the back depths or e-axis
+- What holds the table's parts (the stud, the bridge and lug) is in `LunarTable`; a change to the back depths or e-axis
   gears must keep `BackGearMeshTests/tableFixingsHitNothing` passing.

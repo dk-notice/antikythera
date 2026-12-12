@@ -8,13 +8,13 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
   - **bronze**: it survives, at least in part, in the fragments (the 30 surviving gears, the back
     plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts with their arbor and rivets, Spoke D's block,
     b1's central disk and spoke rivets, Spoke C's raised flat and bearing ring, the Main Plate with b1's brackets
-    and spacers and d2's spacer, k2's bridge and its lug, k1's pin, the fixed tube through b1, the central arbor, the wooden case and the Main Plate's battens,
+    and spacers and d2's spacer, k2's bridge and its lug, k1's pin, the lunar table stud, the fixed tube through b1, the central arbor, the wooden case and the Main Plate's battens,
     the Moon phase cylinder,
     the Parapegma Plates and the lower one's rivet, the Dial Plate's lower left catch and the upper right
     bearing, the Front Cover's plate, the Back Cover and its bottom right catch, the Metonic pointer with its arbor's end, head cap and bracket, and the Exeligmos pointer,
     whose hub survives);
   - **blue steel**: it is lost, but the evidence requires it (m3, n1 and n3, the Strap and the
-    Circular Plate, the arbors behind b1, the crank's axle, the upper Parapegma Plate's rivet, the Saros and Games pointers, the Saros pointer's head cap,
+    Circular Plate, the arbors behind b1, the piece that closed k2's slot, the crank's axle, the upper Parapegma Plate's rivet, the Saros and Games pointers, the Saros pointer's head cap,
     bracket and arbor's end and both brackets' pins, the pillars' retaining pins, the cross pin of Fragment D's arbor and the pin through Spoke D's block, the calendar ring's peg, the Date tube, the Date and Moon pointers, the Moon phase cylinder's spacer, the rails behind the Parapegma
     Plates, the Front Cover's moulding, the other catches and bearings, the inscriptions'
     restored letters, the dials' lost markings and the sink's floor round the lost holes);
@@ -94,10 +94,13 @@ own:
 - Every other part has a kind (`Evidence.Part`) and a class for that kind. A part counts as
   surviving if any piece of it survives. A part whose survival no source here confirms is
   reconstructed, never surviving.
-- The classes a reader might not expect (step 45):
+- The classes a reader might not expect (steps 45 and 46):
+  - **The lunar table's stud survives,** "seen only by radiography" [W2005b p.61], and the
+    piece that closed k2's slot at the rim, with its tooth, is reconstructed: it is lost
+    [W2005b p.61].
   - **The crank's axle is reconstructed.** Only its socket is left, and that is a1's: "only the
-    keyway for the input remains" [FJ2012 §1.4.1], a rectangular hole through a1, 5.6 mm by
-    7.4 mm [P1974 p.27].
+    keyway for the input remains" [FJ2012 §1.4.1], a rectangular hole through a1, 6.0 mm by
+    9.0 mm on Fragment A's CT (5.6 by 7.4 in [P1974 p.27]).
   - **The fixed tube survives.** Wright "observed that b1 turns on a bearing attached to a
     central pipe, fixed to the Main Plate" [FJ2012 §3.5], and the 2021 authors find "clear
     evidence for this in Fragment A" [F2021-SI §6.2.6].

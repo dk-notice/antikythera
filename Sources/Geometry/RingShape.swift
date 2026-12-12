@@ -10,6 +10,15 @@ public enum RingShape {
                               thickness: thickness)
     }
 
+    /// A square bar with a round hole along it, its sides along x and y: the fixed tube's
+    /// squared end (step 46).
+    public static func square(side: Double, inner: Double, thickness: Double) -> Mesh {
+        let half = side / 2
+        return Extrusion.mesh(of: Outline(outer: Outline.rectangle(minX: -half, maxX: half, minY: -half, maxY: half),
+                                          holes: [Outline.hole(radius: inner, maxStep: GearShape.maxArcStep)]),
+                              thickness: thickness)
+    }
+
     /// An open ring held from behind by arms on a hub (step 28): the ring centered on z = 0, the
     /// hub round its tube and the arms `armDrop` behind the ring's middle, `armThickness` thick,
     /// running straight out from the hub. With no drop, the arms lie in the ring's own layer and

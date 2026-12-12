@@ -17,7 +17,8 @@ import Testing
         let length = [BackDialLayout.metonic, BackDialLayout.saros]
             .flatMap(\.halfCircles).reduce(0) { $0 + Double.pi * $1.radius }
         let slot = length * w + Double.pi * w * w / 4
-        let holes = Double(Frame.backPlateHoles.count) * Double.pi * BackLayout.shaftRadius * BackLayout.shaftRadius
+        // Each arbor has its own width (step 46).
+        let holes = Frame.backPlateHoles.reduce(0) { $0 + Double.pi * BackLayout.shaftRadius(of: $1.name) * BackLayout.shaftRadius(of: $1.name) }
         #expect(Frame.backPlateHoles.count == 5)  // n, g, o, the Callippic dial's, i
         let area = BackPlateShape.outline().area
         #expect(abs(area - (rectangle - slot - holes)) < 0.002 * slot, "area \(area), expected \(rectangle - slot - holes)")

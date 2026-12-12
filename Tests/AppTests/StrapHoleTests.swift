@@ -24,4 +24,23 @@ import simd
             }
         }
     }
+
+    /// The fixed 51 and 49 are planted on the fixed tube's square (step 46): each gear's square
+    /// hole, as the gear is drawn, has its corners on the tube's corners, square to the plate,
+    /// whatever angle the gear's teeth ask for, and it stays so as b1 turns. A hole turned the
+    /// wrong way round by the gear's angle fails.
+    @Test func theFixedGearsSquareHolesSitOnTheTubesSquare() throws {
+        let scene = try SharedScene.get().scene, renderer = try SharedScene.get().renderer
+        let half = Float(FrontGearLayout.fixedPipeSquare / 2)
+        for moment in [Epoch.moment, CalendarDate("-100-03-01")!.moment] {
+            for part in scene.parts(at: moment) where FrontGearLayout.onThePipesSquare.contains(part.name) {
+                let mesh = renderer.uploadedMesh(part.item.mesh)
+                let near = mesh.positions.map { part.item.transform * SIMD4($0, 1) }.filter { simd_length(SIMD2($0.x, $0.y)) < 5 }
+                #expect(!near.isEmpty, "\(part.name) has no hole")
+                for p in near {
+                    #expect(abs(abs(p.x) - half) < 1e-3 && abs(abs(p.y) - half) < 1e-3, "\(part.name): a hole corner at \(p.x), \(p.y)")
+                }
+            }
+        }
+    }
 }

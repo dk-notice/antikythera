@@ -52,8 +52,9 @@ arbors stay.
   the 2008 diagram draws a bearing for each arbor on the Saros side.
   The back plate has holes for the five arbors that carry a dial's pointer out through it.
 - **The fixed tube** (`FrontGearLayout.tubeStart(.fixed)`) now starts at the Main Plate's front
-  face and runs through b2 and b1: "fixed to the Main Plate" [F2021-SI p.49]. It is hollow, and
-  the central arbor passes through it from the plate's hole.
+  face and runs through b2 and b1: "fixed to the Main Plate" [F2021-SI p.49]. It is hollow, 8.7 mm across
+  where round and square, 6.0 mm a side, from 0.5 mm behind b1's middle plane
+  ([front-gearing.md](front-gearing.md)); the central arbor passes through it from the plate's hole.
 - **b1's brackets** (`Frame.brackets`): four of them, at 303.5°, 66.5°, 116° and 234° clockwise
   from 12 o'clock seen from the front, measured on Fragment A's CT to ± 1.5°
   ([research.md](../research.md#dimensions-and-rendering-references), "Depths and places on the
@@ -115,8 +116,8 @@ arbors stay.
   only their directions were measured on it (one foot shows there, about 12 × 6 mm with two
   rivets; drawn 6 × 6).
 - Bearings that aren't drilled through are not drawn as holes: the arbor just ends inside the plate.
-- Gears on the central axis have a hole for the tube or arbor they sit on (b1, b2 and the fixed
-  gears 51 and 49 as wide as the fixed tube's outside, the nodes' 48 as wide as its tube's bore;
+- Gears on the central axis have a hole for the tube or arbor they sit on (b1 9.3 mm across, b2 as wide as the fixed tube's 8.7, the fixed
+  gears 51 and 49 with a square hole on the tube's square, the nodes' 48 as wide as its tube's bore;
   b3 is fixed on the arbor and has none). Gears on other arbors have no hole: gear and arbor
   overlap there, but for r1 and Venus's disk, which have Fragment D's square hole
   ([front-gearing.md](front-gearing.md)).

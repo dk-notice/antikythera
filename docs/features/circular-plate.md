@@ -94,6 +94,11 @@ their studs and pins reach across the layer between. The idlers turn on studs fr
 64's and the 52's arbors run back through the plate to the third gears, Mars's 38 and Jupiter's
 45 stacked on the 64's.
 
+Each slot gear's stud ends 0.45 mm past its far gear with a pin across it (`Mars stud pin`, `Jupiter stud pin`,
+`Saturn stud pin`), 0.3 mm across and 2.6 mm long, lying across the line from the plate's center
+(`CircularPlateLayout.studEndHeight`, `studPinRadius`, `studPinLength`), as [F2021 Fig. 6b] and Video S1
+draw each stud's end.
+
 **Where the gears stand.** No paper gives the places. Measured on F2021 Fig. 6a: the three gears
 of the true Sun at about module 0.5 (tip radii 14.2, 12.8 and about 14 mm against the plate's 65
 mm), the true Sun's 56 41.2 mm out, the 64 about 30 mm out, 136° anticlockwise of the true Sun's 56.
@@ -183,7 +188,7 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   `superiorOutputPointsWhereTheRingDoes` with either calibration, `fixedGearsDontTurn`),
   `CircularPlateLayoutTests` (the gears' places on their spokes, the layers and
   `superiorLayersFollowThe2021OrderAtSurvivingSizes`, pins in their slots, `nothingCollides` at
-  401 dates, everything but the bar inside the plate's edge, `subPlateIsHeldByItsBar` with the
+  401 dates (the studs' pins included), everything but the bar inside the plate's edge, `subPlateIsHeldByItsBar` with the
   56's rivet heads), `FrontGearLayoutTests/tubesNestRoundTheCentralArborOutToThePublishedRadius`
   and `meshingGearsAreTheirPitchRadiiApart`, `FrontGearMeshTests`,
   `CrankTests/a1ClearsWhatTurnsOnB1`, `ControlChannelTests/platesCommandShowsAndHidesThePlates`,
@@ -204,8 +209,9 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   to the tips against about 22 there.
 - Mars's and Jupiter's pins and slot-gear studs are 3.7 mm long, across a layer: the 2021 model
   may avoid that with layers of its own that the video doesn't show.
-- The studs' ends are plain: [F2021 Fig. 6b] and Video S1 draw each ending in a boss with a pin
-  across it.
+- The studs' ends and their pins are smaller than [F2021 Fig. 6b] draws them, where they stand about a
+  gear's thickness proud: only 0.53 mm is free between layers. The idlers' studs, which end square, have
+  no end drawn.
 - Not verified: the gears' places against the 2021 model's own 3D model, which isn't published;
   only F2021 Fig. 6a and 6b, perspective renders, were measured.
 - The 2021 model's own modules for the superior planets, and which layer each of their gears
@@ -231,7 +237,8 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 - **Jupiter's pin gear straight out along Spoke B** (owner, 2026-12-11, step 39), as [F2021-SI
   Fig. S23a] draws it; turned 235° from step 7e until then.
 - **Stepped studs** for the pin-and-slot pairs, the pin gear on the hub (step 7e for Mars and
-  Jupiter; Saturn's since step 39).
+  Jupiter; Saturn's since step 39), each ending in a boss with a pin across it, as [F2021 Fig. 6b] and
+  Video S1 draw them (recommended, owner OK'd, 2026-12-11; step 46).
 - **The Circular Plate is a plate in the plates setting,** shown by default, so the gearing on b1
   can still be seen (owner, 2026-12-07).
 - **The sub-plate held by a bar riveted to the Front Plate's back,** always drawn, pale, as our

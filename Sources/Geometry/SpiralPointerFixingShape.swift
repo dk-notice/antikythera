@@ -13,9 +13,9 @@ public enum SpiralPointerFixingShape {
     /// The shaft's end: a stub in the plate's hole (as thick as the shaft inside the machine), the
     /// round shaft from the plate to the cap, and the square tip up through the cap's narrow end
     /// and middle segment [ASCE2014 §2.1].
-    public static func shaftEnd() -> Mesh {
+    public static func shaftEnd(onAxis axis: String) -> Mesh {
         let inPlate = BackLayout.plateThickness / 2
-        var mesh = Extrusion.mesh(of: Outline(outer: Outline.circle(radius: BackLayout.shaftRadius, maxStep: arcStep)),
+        var mesh = Extrusion.mesh(of: Outline(outer: Outline.circle(radius: BackLayout.shaftRadius(of: axis), maxStep: arcStep)),
                                   thickness: inPlate).moved(byZ: Float(inPlate / 2))
         mesh.append(slab(Outline(outer: Outline.circle(radius: Fixing.shaftRadius, maxStep: arcStep)), 0...Fixing.standOff))
         mesh.append(slab(Outline(outer: square(Fixing.squareTip)), Fixing.standOff...Fixing.middleSegment.height.upperBound))

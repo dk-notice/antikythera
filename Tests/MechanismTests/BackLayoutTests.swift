@@ -14,6 +14,21 @@ import Testing
     }
 
     /// Two meshing gears' axes stand their pitch radii apart, plus the loose-mesh allowance.
+    /// No arbor passes through a gear on another axis: where an arbor's span of depth meets a
+    /// gear's, the arbor stands outside the gear's tips. The arbors have their own widths since
+    /// step 46, up to 4 mm, so a neighbor's teeth could reach one.
+    @Test func noArborPassesThroughAGearOnAnotherAxis() {
+        for axis in BackLayout.backShaftAxes {
+            let shaft = BackLayout.shaft(of: axis), radius = BackLayout.shaftRadius(of: axis.name)
+            for label in BackLayout.layers.keys where BackLayout.axisName(of: label) != axis.name {
+                let span = BackLayout.span(of: label)
+                guard span.upperBound > shaft.lowerBound + 1e-9, shaft.upperBound > span.lowerBound + 1e-9 else { continue }
+                let gap = BackLayout.center(of: label).distance(to: axis.position) - GearSpec.back(label)!.tipRadius - radius
+                #expect(gap > 0, "arbor \(axis.name) and \(label): \(gap) mm")
+            }
+        }
+    }
+
     @Test func everyMeshStandsItsPitchRadiiApart() throws {
         for mesh in BackLayout.meshes {
             let a = try #require(GearSpec.back(mesh.driver)), b = try #require(GearSpec.back(mesh.driven))

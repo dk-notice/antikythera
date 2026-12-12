@@ -69,9 +69,16 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case lostMarkings
         /// The Callippic dial's scale: no physical evidence [F2021-SI §1.2].
         case callippicScale
-        /// The arbors behind b1 and the short axles k1 and k2 turn on: no source here says which
-        /// survive.
+        /// The arbors behind b1: no source here says which survive.
         case backArbor
+        /// The stepped stud k1 and k2 turn on, planted in e3: "the two wheels are mounted on a
+        /// stepped stud, so that they turn about different centres", "seen only by radiography"
+        /// [W2005b p.61]. Its sizes as drawn are chosen (step 46).
+        case lunarTableStud
+        /// The piece that closed k2's slot at the rim: lost. The slot "was originally closed at
+        /// the outer end; its present appearance is due to the loss of a small piece that once
+        /// closed the end of the slot and included the missing tooth" [W2005b p.61] (step 46).
+        case lostSlotPiece
         /// The arbors that carry only the Callippic train's gears (axis p and the Callippic
         /// dial's): hypothetical, as that train is, "not forced by the data" [F2021-SI §1.2].
         case callippicArbor
@@ -96,7 +103,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// The Callippic pointer: its dial is hypothetical.
         case callippicPointer
         /// k2's bridge and its lug: "part of this survives along with a pierced lug and pin for
-        /// attachment to e3" [FJ2012 §2.4.3, Fig. 9]. Their shape as drawn is chosen (step 33).
+        /// attachment to e3" [FJ2012 §2.4.3, Fig. 9]. The bridge's width and thickness are the CT's; the lug's place is chosen (step 46).
         case lunarTableFixing
         /// The Main Plate, the gearing's frame plate, in Fragment A [W2006 p.324–325; F2021-SI §5.5.2].
         case mainPlate
@@ -235,9 +242,9 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         switch part {
         case .caseWood, .batten, .parapegmaRivet, .dialPlateCatch, .backCover, .backCoverCatch, .frontCover,
              .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .metonicPointerFixing, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
-             .fragmentD, .spokeDBlock, .spokeFixing, .lunarTableFixing, .lunarPin, .fixedTube, .centralArbor, .moonCylinder:
+             .fragmentD, .spokeDBlock, .spokeFixing, .lunarTableFixing, .lunarTableStud, .lunarPin, .fixedTube, .centralArbor, .moonCylinder:
             .survives
-        case .parapegmaRail, .lostParapegmaRivet, .crankAxle, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .pillarPin, .fragmentDPin, .blockPin, .strap, .circularPlate, .dateTube,
+        case .parapegmaRail, .lostParapegmaRivet, .crankAxle, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .lostSlotPiece, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .pillarPin, .fragmentDPin, .blockPin, .strap, .circularPlate, .dateTube,
              .datePointer, .moonPointer, .moonCylinderSpacer:
             .reconstructed
         case .callippicScale, .callippicPointer, .callippicArbor, .crankKnob, .frontGearing, .planetRing, .trueSun,

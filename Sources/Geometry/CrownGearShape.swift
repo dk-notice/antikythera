@@ -10,11 +10,19 @@ import simd
 /// Each tooth is an even triangle seen from the edge, as on the spur gears (`GearShape`), from the
 /// face up one tooth depth (twice the module), across a band `faceWidth` wide inside the rim.
 public enum CrownGearShape {
-    public static func mesh(for gear: GearSpec, faceWidth: Double) -> Mesh {
-        var mesh = Extrusion.mesh(of: Outline(outer: Outline.circle(radius: gear.tipRadius, maxStep: GearShape.maxArcStep)),
+    ///
+    /// `bandHeight` is how far the band's tips stand from the face: a tooth's depth unless given,
+    /// more for a1, whose band stands proud of its block (step 46). `socket` cuts a rectangular
+    /// hole through the body on its axis, its long side along y: a1's keyway.
+    public static func mesh(for gear: GearSpec, faceWidth: Double, bandHeight: Double? = nil,
+                            socket: (short: Double, long: Double)? = nil) -> Mesh {
+        // Clockwise, as a hole runs.
+        let hole = socket.map { [Array(Outline.rectangle(minX: -$0.short / 2, maxX: $0.short / 2,
+                                                         minY: -$0.long / 2, maxY: $0.long / 2).reversed())] } ?? []
+        var mesh = Extrusion.mesh(of: Outline(outer: Outline.circle(radius: gear.tipRadius, maxStep: GearShape.maxArcStep), holes: hole),
                                   thickness: gear.thickness)
         let outer = gear.tipRadius, inner = gear.tipRadius - faceWidth
-        let face = gear.thickness / 2, depth = 2 * gear.module
+        let depth = 2 * gear.module, face = gear.thickness / 2 + (bandHeight ?? depth) - depth
         // Tip, root, tip, …: 2 × teeth points round the band, tips first.
         let count = 2 * gear.teeth
         func point(_ i: Int, _ r: Double) -> SIMD3<Float> {

@@ -12,18 +12,29 @@ import simd
 /// pale bronze, as hypothetical (CLAUDE.md, "Code style for this project").
 @MainActor
 struct CrankParts {
-    private let a1: MeshHandle, axle: MeshHandle, knob: MeshHandle, grip: MeshHandle
+    private let a1: MeshHandle, axle: MeshHandle, axleEnd: MeshHandle, knob: MeshHandle, grip: MeshHandle
+
+    /// a1: Price's block with the toothed band standing proud of its inner face and the
+    /// rectangular socket through it (`Crank.a1`, step 46).
+    nonisolated static var a1Mesh: Mesh {
+        CrownGearShape.mesh(for: Crank.a1, faceWidth: Crank.faceWidth, bandHeight: Crank.bandHeight, socket: Crank.socket)
+    }
 
     /// a1's flat back face, away from b1, for its label (step 20b): its teeth stand on its front.
     let gearFaces: [GearLabels.Face]
 
     init(renderer: FrameRenderer) throws {
-        a1 = try renderer.upload(CrownGearShape.mesh(for: Crank.a1, faceWidth: Crank.faceWidth))
-        var a1Face = GearLabels.Face(mesh: a1, spec: Crank.a1, radius: Crank.a1.tipRadius, clearOf: Crank.axleRadius)
+        a1 = try renderer.upload(Self.a1Mesh)
+        // The label keeps off the socket and the axle's end in it, corner to corner.
+        let socket = Crank.socket
+        let corner = (socket.short * socket.short + socket.long * socket.long).squareRoot() / 2
+        var a1Face = GearLabels.Face(mesh: a1, spec: Crank.a1, radius: Crank.a1.tipRadius, clearOf: max(Crank.axleRadius, corner))
         a1Face.faces = [true]
         gearFaces = [a1Face]
         let span = Crank.axleSpan
         axle = try renderer.upload(ShaftShape.mesh(radius: Crank.axleRadius, length: span.upperBound - span.lowerBound))
+        axleEnd = try renderer.upload(PlateShape.mesh(minX: -socket.short / 2, maxX: socket.short / 2,
+                                                      minY: -socket.long / 2, maxY: socket.long / 2, thickness: Crank.a1.thickness))
         knob = try renderer.upload(ShaftShape.mesh(radius: Crank.knobRadius, length: Crank.knobThickness))
         grip = try renderer.upload(PlateShape.mesh(minX: -Crank.gripLength / 2, maxX: Crank.gripLength / 2,
                                                    minY: -Crank.gripWidth / 2, maxY: Crank.gripWidth / 2,
@@ -56,6 +67,9 @@ struct CrankParts {
                       "a1"),
             ScenePart(DrawItem(mesh: axle, transform: Self.placement(out: (span.lowerBound + span.upperBound) / 2, at: moment),
                                material: .bronze), "crank axle"),
+            // The axle's rectangular end in a1's socket, turning with it.
+            ScenePart(DrawItem(mesh: axleEnd, transform: Self.placement(out: Crank.a1Center.out, at: moment), material: .bronze),
+                      "crank axle"),
             ScenePart(DrawItem(mesh: knob, transform: Self.placement(out: knobMiddle, at: moment), material: .paleBronze),
                       "crank knob"),
             ScenePart(DrawItem(mesh: grip, transform: Self.placement(out: knobMiddle, along: gripOut, at: moment), material: .paleBronze),

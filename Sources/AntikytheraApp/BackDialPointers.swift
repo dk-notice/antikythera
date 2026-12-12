@@ -30,7 +30,8 @@ struct BackDialPointers {
 
     private let small: [(dial: BackDialLayout.SubsidiaryDial, mesh: MeshHandle)]
     private let spiral: MeshHandle
-    private let shaftEnd: MeshHandle
+    /// Each spiral dial's shaft end, by its axis: the stub in the plate is as wide as its arbor.
+    private let shaftEnds: [String: MeshHandle]
     private let headCap: MeshHandle
     private let bracket: MeshHandle
     private let bracketPin: MeshHandle
@@ -43,7 +44,9 @@ struct BackDialPointers {
         }
         spiral = try renderer.upload(PointerShape.spiralMesh(size: BackDialLayout.spiralPointer, pinWidth: Self.pinWidth,
                                                              pinDepth: BackLayout.plateThickness / 2))
-        shaftEnd = try renderer.upload(SpiralPointerFixingShape.shaftEnd())
+        shaftEnds = try Dictionary(uniqueKeysWithValues: [BackDialLayout.metonic, BackDialLayout.saros].map {
+            ($0.axis, try renderer.upload(SpiralPointerFixingShape.shaftEnd(onAxis: $0.axis)))
+        })
         headCap = try renderer.upload(SpiralPointerFixingShape.headCap())
         bracket = try renderer.upload(SpiralPointerFixingShape.bracket())
         bracketPin = try renderer.upload(SpiralPointerFixingShape.pin())
@@ -68,7 +71,7 @@ struct BackDialPointers {
                                                 material: material), name))
             }
             add(spiral, at: layout.followerPoint(cells: reading), .darkBronze, Connections.pointer(layout.name))
-            add(shaftEnd, at: layout.center, .bronze, Connections.pointerArbor(layout.name))
+            add(shaftEnds[layout.axis]!, at: layout.center, .bronze, Connections.pointerArbor(layout.name))
             add(headCap, at: layout.center, .bronze, Connections.pointerHeadCap(layout.name))
             add(bracket, at: layout.center, .darkBronze, Connections.pointerBracket(layout.name))
             add(bracketPin, at: layout.center, .bronze, Connections.pointerBracketPin(layout.name))

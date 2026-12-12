@@ -180,15 +180,31 @@ public enum BackLayout {
     public static let backPlateBack = backPlateFront - plateThickness
     public static let backPlateMiddle = backPlateFront - plateThickness / 2
 
-    /// A shaft's radius: no shaft behind b1 is measured but b's.
-    public static let shaftRadius = 1.0  // chosen: not published (step 3a)
+    /// The back arbors' radii. Four show on Fragment A's CT: e's core 2.9 ± 0.3 mm across, f's
+    /// 3.7 ± 0.2, and the holes l's and m's arbors turned in, 3.5 and 3.2 ± 0.2 (step 46;
+    /// docs/research.md, "The fittings on the CT"). o's is "about 4 mm in diameter" [P1974
+    /// p.36], pre-CT. The rest don't show (c, d, g, h, i) or are lost: they take the mean of the
+    /// four measured, 3.3 mm, inside Price's "in most cases" 2–4 mm [P1974 p.24] (recommended,
+    /// owner OK'd, 2026-12-12). The two arbors with only hypothetical gears (p's and the
+    /// Callippic dial's) stay as thin as they were: nothing bears on them, and p2 is too small
+    /// for more.
+    public static let shaftRadius = 1.65  // chosen: the mean of the four measured (step 46)
+    static let measuredShaftRadii = ["e": 1.45, "f": 1.85, "l": 1.75, "m": 1.6]  // measured on the CT (ours, step 46)
+    static let hypotheticalShaftRadius = 1.0  // chosen: not published (step 3a)
     /// The central arbor, on axis b: it carries the Moon's motion from b3 forward through the Main
     /// Plate, b2, b1 and every output tube to the Moon phase cylinder. About 4.0 mm across in Fragment A
     /// [W2006 p.328]; FJ2012's model gives the lunar output shaft a radius of 2.1 mm (step 30,
-    /// docs/research.md, "Dimensions").
+    /// docs/research.md, "Dimensions"); 4.2 ± 0.2 mm across on the CT (step 46).
     public static let centralArborRadius = 2.1  // [FJ2012 §3.8; W2006 p.328]
     /// The radius of the shaft on an axis.
-    public static func shaftRadius(of axis: String) -> Double { axis == "b" ? centralArborRadius : shaftRadius }
+    public static func shaftRadius(of axis: String) -> Double {
+        switch axis {
+        case "b": centralArborRadius
+        case "o": 2.0  // [P1974 p.36], pre-CT
+        case "p", "callippic": hypotheticalShaftRadius
+        default: measuredShaftRadii[axis] ?? shaftRadius
+        }
+    }
     /// The axes with a back shaft of their own ("arbor c"): all but b, whose shaft is the central
     /// arbor, a part of the front's that runs on to the Moon phase cylinder (step 32).
     public static var backShaftAxes: [Axis] { axes.filter { $0.name != "b" } }

@@ -199,14 +199,16 @@ public enum Connections {
         }
         // The Moon's uneven train on the e3/e4 table (`LunarTable`): k1 turned by e5, k2 by the
         // pin on k1, then back through e6 and e1 to b3, fixed on the central arbor.
-        gear("k1", .meshesWith("e5"), "arbor k1")
-        gear("k2", .pinAndSlot("k1 pin"), "arbor k2")
+        gear("k1", .meshesWith("e5"), LunarTable.stud)
+        gear("k2", .pinAndSlot("k1 pin"), LunarTable.stud)
         gear("e6", .meshesWith("k2"), shaft("e"))
         gear("e1", .turnsWith("e6"), shaft("e"))
         gear("b3", .meshesWith("e1"), "central arbor")
         part("k1 pin", .lunarPin, .turnsWith("k1"), "k1")
-        part("arbor k1", .backArbor, .turnsWith("e3"), "e3")
-        part("arbor k2", .backArbor, .turnsWith("k2 bridge"), "k2 bridge")
+        // One stepped stud planted in e3 carries both [W2005b p.61]; the piece that closed
+        // k2's slot at the rim, with its tooth, is lost (step 46).
+        part(LunarTable.stud, .lunarTableStud, .turnsWith("e3"), "e3")
+        part(LunarTable.closingPiece, .lostSlotPiece, .turnsWith("k2"), "k2")
         part("k2 bridge", .lunarTableFixing, .turnsWith("k2 bridge lug"), "k2 bridge lug")
         part("k2 bridge lug", .lunarTableFixing, .turnsWith("e4"), "e4")
         // A shaft turns with the first arbor on its axis, in its bearing in the Main Plate, or for
@@ -389,6 +391,8 @@ public enum Connections {
             } else if arbor.name.hasSuffix(" stud") {
                 // The offset stud stands on its hub (`CircularPlateLayout.arbors`).
                 part(name, .frontGearing, .turnsWith("Circular Plate"), arbor.name.replacingOccurrences(of: " stud", with: " hub"))
+                // The pin across the stud's end, which keeps its gear on (step 46).
+                part("\(name) pin", .frontGearing, .turnsWith(name), name)
             } else {
                 part(name, .frontGearing, .turnsWith("Circular Plate"), "Circular Plate")
             }

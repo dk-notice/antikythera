@@ -119,6 +119,17 @@ struct ExplodedView: Equatable {
                           "Back Cover catch": "Back Cover", "Back Cover catch, bottom right": "Back Cover", "Front Cover moulding": "Front Cover",
                                    "q1": "Moon phase cylinder", "Moon phase sphere arbor": "Moon phase cylinder", "Moon phase sphere rod": "Moon phase cylinder", "Moon phase sphere": "Moon phase cylinder",
                           "Moon pointer": "Moon phase cylinder", "Moon phase cylinder spacer": "Moon phase cylinder"]
+        .merging(studPinAnchors) { first, _ in first }
+
+    /// The pin across a superior planet's stud end lies flat just past the gear it keeps on
+    /// (step 46): it goes with that gear, or as a joining part it would stretch along the axis.
+    static var studPinAnchors: [String: String] {
+        Dictionary(uniqueKeysWithValues: FrontGearing.superiorPlanets.map { planet in
+            let train = FrontGearing.superiorTrain(planet)
+            return (Connections.planetPart(planet, "stud pin"),
+                    CircularPlateLayout.pinGearIsOnHub(planet) ? train.slotGear : train.pinGear)
+        })
+    }
 
     /// How a part takes part in the explosion, with its span of depth (world z, millimeters).
     enum Shape: Equatable {

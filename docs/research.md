@@ -415,6 +415,57 @@ d1, g2 and h2 are too small for the tooth fit; g2, h1 and h2 were placed on leve
 The slice pixels, the tools and the marked pictures are beside the scan, outside git
 (`reference/PAK2018-CT/places-check/`; step 34's three in `step34/`).
 
+**The fittings on the CT** (step 46, 2026-12-12)
+
+Eight fittings that Price 1974 and Wright 2005 describe, measured on the same slices before
+they were drawn (`ASSETS.md`; the readings and marked pictures are in
+`reference/PAK2018-CT/step46/`, outside git). Scale, tilt and frame as in "Depths and places on
+the CT". Every quotation of Price and Wright in `docs/ideas.md`, "Surviving fittings the model lacks, from Price 1974 and Wright 2005", was first checked word for word against the papers: all stand, with two page
+numbers corrected.
+
+| Fitting | Published | On the CT | Drawn |
+|---|---|---|---|
+| a1's body | "a cylindrical block of radius 13.9 mm and thickness 7.0 mm" \[P1974 p.27\] | 7.3 ± 0.3 mm thick; 13.0 ± 0.3 in radius as solid metal, 13.6 with its crust | 7.0 thick \[P1974\]; 13.8 to the tips, as before \[F2006-SN\] |
+| a1's teeth | "project out an additional 2.1 mm beyond the inner face" \[P1974 p.27\] | 1.85 ± 0.25 | 2.1 \[P1974\] |
+| a1's hole | "a rectangular hole, 5.6 mm by 7.4 mm" \[P1974 p.27\] | rectangular, 6.0 ± 0.15 by 9.0 ± 0.3 | 6.0 by 9.0 (CT) |
+| b1's hub | "a circular plate 18.2 mm in radius" \[P1974 p.28\] | 15.5 ± 1.0 in radius, 1.1 ± 0.3 thick | 15.5 (CT) |
+| The spokes' rivets | "one large rivet each" \[P1974 p.28\] | one hole in each spoke, 4.6 to 5.2 across, 10.1 to 11.7 from b; no heads left | 4.8 across, 10.9 out (CT) |
+| The square at b1's center | "a 6.3 mm square hole", "its diagonals aligned in the spoke directions" \[P1974 p.28\]; "a stationary boss with a squared upper end" \[W2005c p.2\] | 6.0 ± 0.3 a side, its sides square to the plate, corners 8° ± 3° off the spokes as b1 now lies; square from 0.5 mm behind b1's middle forwards to 0.8 mm in front of the hub | 6.0 (CT), from 0.5 mm behind b1's middle on to the fixed 49 |
+| The fixed tube | "a central pipe, fixed to the Main Plate, which ends in a squared boss" \[FJ2012 §3\]; no size | round, 8.7 ± 0.3 across; b1's hole round it 9.3; the arbor inside 4.2 ± 0.2 | 8.7, b1's hole 9.3 (CT) |
+| k1 and k2 | axes 1.1 mm apart \[F2006 Fig. 6\] | 25.9 and 27.0 ± 0.25 from e, 1.10 ± 0.10 apart | 26.0 and 27.1, as before |
+| Their stud | "a stepped stud, so that they turn about different centres" \[W2005b p.61\]; no size | 5.4 ± 0.2 across in k1, 2.6 ± 0.3 in k2 | 5.4 and 2.6 (CT) |
+| k2's slot | "originally closed at the outer end" by "a small piece that ... included the missing tooth" \[W2005b p.61\] | runs out through the rim, one tooth missing, 1.8 ± 0.15 wide | open through the rim, 1.6 wide (a tooth's root is 1.65), the lost piece a part of its own |
+| What lies over k2 | "a cap of radius ca. 9 mm" \[P1974 p.35\]; a bridge, part surviving "with a pierced lug and pin" \[FJ2012 §2.4.3\] | a plate 1.0 ± 0.2 thick, at least 24 long and up to 7 wide at the break, a thicker lump at its end towards e; corroded, its outline unsure | a strip 7 wide and 1.0 thick to a lug on e4's rim (lug chosen) |
+| The back arbors | "in most cases" 2–4 mm \[P1974 p.24\]; o "about 4 mm" \[P1974 p.36\] | e's core 2.9 ± 0.3, f's 3.7 ± 0.2, the holes for l's and m's 3.5 and 3.2 ± 0.2; c, d, g, h, i not seen | e, f, l, m as measured; o 4.0 \[P1974\]; the rest 3.3, their mean (chosen), but p's and the Callippic dial's, hypothetical, still 2.0 |
+
+- **Where the CT and Price differ, the CT is drawn** (owner, 2026-12-12): a1's hole, the hub
+  and what lies over k2. Price measured over corrosion and from outside; the hole shows whole
+  on a section across a1's axis, and \[F2021-SI Fig. S12b–c\], scaled by Spoke B's hole 27.0 mm
+  from the axis, has the hub about 16 mm in radius with the same large rivet holes and square.
+  Where the CT bears Price out within its error (a1's thickness and its teeth), Price's number
+  is kept.
+- **The fixed tube is wider than the innermost output tube**, which the model had made it:
+  8.7 mm against 5.7. It ends behind where the output tubes begin, so the nine tubes of step
+  38 are as they were. Its square, 6.0 mm a side, is 8.5 mm corner to corner: filed from the
+  round. The crank axle's lost round part is drawn the same way, as wide as its rectangular
+  end's diagonal, 10.8 mm (recommended, owner OK'd, 2026-12-12); Price reasoned so from his
+  smaller hole: "such an axle would necessarily have a diameter greater than 9.3 mm" \[P1974
+  p.27\].
+- **Not settled by the CT:** the pin on k1 (no edge resolved; at most 1.8 mm across) and where
+  the slot's inner end is, so the published pin distance and offset stand; the rivets' heads;
+  the arbors of c, d, g, h and i; anything on n, o, p and q, which Fragment A lacks.
+- **Seen and not drawn:** a1's axis stands 12.0 ± 0.5 mm in front of b1's middle plane and its
+  inner face 62.9 ± 0.4 mm from b, where the model has 13.4 and 66.1 (a1 is tilted 8° out of
+  square in the fragment); the gears' holes are square where they show (l2's 4.1 by 3.8, m1's
+  3.7 by 4.1, g1's about 4.0), larger than Price's "2.7 mm square" for m1 \[P1974 p.36\]; in
+  the Main Plate round features 6.2 to 6.8 mm across stand at c, d and e; a block 13.0 by 9.4
+  mm lies on e3's back inside e4's ring, 25.4 mm from e, with a rectangular peg 3.9 by 2.8 mm
+  through it; c's arbor has a slit and d's a slot through a squared block, where Price has
+  wedge-and-pin fixings \[P1974 p.30\]. These are for step 47 (`docs/ideas.md`).
+- **One correction to an earlier note:** Price does not note distortion at a1. His "about 22
+  mm above the level of the front main plate" for a1's axis \[P1974 p.21\] is not adopted
+  because a1 must mesh b1, not for that reason.
+
 **Mercury's and Venus's gears in the 2021 figures** (research session, 2026-12-11)
 
 Where the 2021 model stands the gears between b1 and the Strap, from the text and from
@@ -699,15 +750,19 @@ take the first of these that says something, and cite it:
    by the owner's decision of 2026-12-11: the Moon phase cylinder's rod (step 41), and the
    Sun's ring of rays, the Dragon Hand's disc and four arms to a ring (step 42).
 6. **This project's own reading of the raw CT data** ("Depths and places on the CT"), marked
-   as ours: a published expert reading of the CT outranks it (owner, 2026-12-11).
+   as ours: a published expert reading of the CT outranks it (owner, 2026-12-11). One
+   exception, part by part: where it clearly contradicts Price 1974, the CT's size is drawn
+   for a1's socket, b1's hub and the bridge over k2 (owner, 2026-12-12; "The fittings on the
+   CT").
 7. **Chosen**, marked `// chosen`.
 
 Where two sources of one rank disagree, the later one is taken and the other noted.
 
-What Price and Wright say that the model doesn't draw: `docs/ideas.md`, "Fittings from Price
-1974 and Wright 2005". Of those, the lunar table's slot, stepped stud and guard piece are rank 2
-findings from W2005b; Price's sizes for a1 and b1's central disk are rank 4, so a shape may be
-redrawn from him but its size is checked against a modern figure first.
+What Price and Wright say that the model doesn't draw: `docs/ideas.md`, "Surviving fittings
+the model lacks, from Price 1974 and Wright 2005". What they describe that step 46 drew,
+with each size's source: "The fittings on the CT". Of Wright's findings the lunar table's
+slot and stepped stud are rank 2 [W2005b p.61]; his sentence on a guard piece over the two
+wheels describes his own model, so it is not one.
 
 One number of F2021's is set aside as a misprint, so rule 2's paper is used in its place: f1's
 radii in Table S8 ("Surviving gears", above; owner, 2026-12-10, step 31).

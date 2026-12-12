@@ -22,13 +22,27 @@ public enum Crank {
     /// against b1's 1.81 mm, a 3% mismatch, within the 1.0–7.6% (mean 3.7%) the 2021 authors
     /// find between meshing gears [F2021-SI Table S8]; the CT measures a1's pits, as its tips are worn
     /// [F2006-SN Notes 3].
+    ///
+    /// Its body is a block, not a disc: "a cylindrical block of radius 13.9 mm and thickness
+    /// 7.0 mm, but the teeth project out an additional 2.1 mm beyond the inner face of the
+    /// block", made as "a cylindrical block with a strip soldered round it to form a band in
+    /// which the gear teeth could be cut" [P1974 p.27] (step 46). `thickness` is the block's.
     public static let a1 = GearSpec(
         label: "a1", teeth: 48, module: GearSpec.b1.module,       // [F2021-SI Table S8]; module chosen: b1's
         pitchRadius: 13.8 - faceWidth / 2, tipRadius: 13.8,       // [F2006-SN Notes 3]: 13.6 ± 0.2
-        rootRadius: 13.8 - faceWidth, thickness: 1.5)             // chosen: not published (step 8c)
+        rootRadius: 13.8 - faceWidth, thickness: 7.0)             // thickness [P1974 p.27], pre-CT
     /// The toothed band's width, from the tips' circle inwards: narrow, as the band's inner edge
     /// is where a1's teeth stand closest together.
     public static let faceWidth = 0.8  // chosen: not published (step 8c)
+    /// How far the band stands beyond the block's inner face, to the teeth's tips.
+    public static let bandHeight = 2.1  // [P1974 p.27], pre-CT
+    /// The hole through a1 on its axis, "a rectangular hole", "so that an axle could be fitted
+    /// without turning" [P1974 p.27]: "the keyway for the input" [FJ2012 §1.4.1]. On Fragment
+    /// A's CT it is 6.0 ± 0.15 by 9.0 ± 0.3 mm, where Price, measuring its mouth, has 5.6 by 7.4;
+    /// the CT's size is drawn (owner, 2026-12-12; docs/research.md, "The fittings on the CT").
+    /// Its long side lies along the plates' normal as a1 now lies in the fragment, which says
+    /// nothing of how it lay at any moment: here it lies along tooth 0.
+    public static let socket = (short: 6.0, long: 9.0)  // measured on the CT (ours, step 46)
 
     /// Turns of a1 for one turn of b1: 223/48, as their teeth mesh.
     public static let turnsPerB1Turn = Fraction(223, 48)  // [F2021-SI Table S8]
@@ -84,15 +98,24 @@ public enum Crank {
     /// How far a1's tooth tips stand from b1's axis: 0.2 mm outside b1's root circle, so a long
     /// pillar's outer face, flush with that circle (`FrontLayout.longPillars`), passes them.
     public static let tipsOut = GearSpec.b1.rootRadius + 0.2  // chosen: not published (step 8c)
-    /// a1's middle: straight out from b1's center towards 3 o'clock, as far as the tips' plane,
-    /// the tooth depth and half the disc; and in front of b1's middle by the band's middle
-    /// radius, so the teeth meet at b1's middle plane.
+    /// The block's middle: straight out from b1's center towards 3 o'clock, as far as the tips'
+    /// plane, the band's height and half the block; and in front of b1's middle by the band's
+    /// middle radius, so the teeth meet at b1's middle plane.
     public static var a1Center: (out: Double, front: Double) {
-        (tipsOut + 2 * a1.module + a1.thickness / 2, a1.pitchRadius)
+        (tipsOut + bandHeight + a1.thickness / 2, a1.pitchRadius)
     }
-    /// The axle: from a1's outer face out through its hole in the case's right wall
-    /// (`Case.crankHole`, step 23a) to the knob outside it.
-    public static let axleRadius = 1.5  // chosen: not published (step 8c)
+    /// The axle: a rectangular end filling a1's socket, from the block's inner face to its
+    /// outer one (`socketSpan`), then round from a1's outer face out through its hole in the
+    /// case's right wall (`Case.crankHole`, step 23a) to the knob outside it.
+    public static var socketSpan: ClosedRange<Double> {
+        (a1Center.out - a1.thickness / 2)...(a1Center.out + a1.thickness / 2)
+    }
+    /// Its round part is lost. It is as wide as the socket's diagonal, 10.8 mm: a round shaft
+    /// filed down to the rectangle, as the fixed pipe's squared end is filed from its round
+    /// (8.7 mm across, the square's diagonal 8.5: `FrontGearLayout.fixedPipeRadius`). Price reasoned
+    /// the same way from his smaller hole: "such an axle would necessarily have a diameter
+    /// greater than 9.3 mm" [P1974 p.27] (recommended, owner OK'd, 2026-12-12).
+    public static let axleRadius = (socket.short * socket.short + socket.long * socket.long).squareRoot() / 2  // chosen (step 46)
     public static var axleSpan: ClosedRange<Double> {
         (a1Center.out + a1.thickness / 2)...(FrontLayout.plateWidth / 2 + 12.0)  // chosen: not published (step 8c)
     }

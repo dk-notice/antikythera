@@ -67,6 +67,8 @@ import Testing
             ("crank axle", .reconstructed), ("fixed tube", .survives), ("central arbor", .survives), ("k1 pin", .survives),
             ("Parapegma rivet, lower plate", .survives), ("Parapegma rivet", .reconstructed),
             ("arbor p", .hypothetical), ("arbor callippic", .hypothetical), ("arbor e", .reconstructed),
+            // Step 46: the stud Wright saw by radiography, and the piece lost from k2's slot [W2005b p.61].
+            ("lunar table stud", .survives), ("k2 slot closing piece", .reconstructed),
         ]
         for (name, evidence) in expected { #expect(Connections.evidence(of: name) == evidence, "\(name)") }
         let hypotheticalArbors = BackLayout.backShaftAxes.map { Connections.shaft($0.name) }

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 45 done, evidence tags corrected; next is step 46)
+Updated: 2026-12-12 (step 46 done, fittings redrawn from Price, Wright and the CT; next is step 47)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -30,104 +30,73 @@ Keeping it short without losing anything:
 - Batch 5 (v0.5), "Inscriptions" (steps 25a–27k), done and released: what each step built is in
   `docs/plan.md`'s finished-steps table and on the feature pages; the batch-end checks under
   "Batch-end checks" there.
-- Batch 6 (v0.6), "Fidelity", under way: step 28 done (q1 at its measured size, open planet rings
-  on arms, the Moon's central disc, the Front Cover 2 mm out); step 29 done (the zodiac scale the
-  right way out, no editorial bars on the Front Cover, Parapegma col. ii x+8's blank); step 30
-  done (research and decisions, no code): the central arbor 2.1 mm in radius, the Moon cylinder
-  at Wright's 60 mm, the moulding standing 38.3 mm (owner, 2026-12-10, the last two), the 2021
-  model's layers only partly known (the paper's videos, in hand since 2026-12-11, are not yet
-  read for them), and, measured on
-  Fragment A's CT, back axes e, c, d and f on the wrong side or off. Each number is in
-  `docs/research.md` and in the step that uses it. Step 31 done: e, c, d and f moved to the CT's
-  sides, each within 3 mm of its place there and held by a test;
-  f's bearing kept in the back plate (owner, 2026-12-10: [layout.md](docs/features/layout.md),
-  [frame.md](docs/features/frame.md)). Step 32 done: one central arbor 4.2 mm across from b3 to
-  the Moon pointer, b1 and b2 on the fixed tube, every tube hollow, holes in the gears on the
-  axis, Spoke B's and C's holes and arbors at their measured sizes. It found Venus's idler 26
-  nearer the axis than the 2021 render draws it, so the inner four tubes have 0.35 mm walls
-  (owner, 2026-12-11: [front-gearing.md](docs/features/front-gearing.md)). Two research
-  passes after it (owner, 2026-12-11; no code): the back half measured on Fragment A's CT and
-  Mercury's and Venus's gears on the 2021 figures, then F2021 and its supplement read line by
-  line against the model ([research.md](docs/research.md#dimensions-and-rendering-references),
-  "Depths and places on the CT", "Mercury's and Venus's gears in the 2021 figures", "The 2021
-  text read line by line against the model"). The axes, the layers' order, the Main Plate and
-  every count, train and published size hold. What differs the owner agreed on 2026-12-11, and
-  it is in `docs/plan.md`: steps 33 and 38, and items in steps 34, 36, 39 and 40 (done) and 42. Step 33 done: each back gear at its own depth from the CT, fitted to the
-  published thicknesses; the back plate 16.9 mm behind b1's middle (the owner kept the
-  published thicknesses over thinning gears to reach the CT's 16.2 ± 0.4, 2026-12-11); e3 and
-  e4 one piece with k2's bridge on a lug
-  ([back-gearing-3d.md](docs/features/back-gearing-3d.md), [frame.md](docs/features/frame.md)).
-  Step 34 done:
-  every gear but b1 a solid disc; e4 a ring eased 0.3 mm to clear k2; f1 at Table S8's size,
-  f 0.9 mm nearer e (owner, 2026-12-11: [back-gearing-3d.md](docs/features/back-gearing-3d.md),
-  [layout.md](docs/features/layout.md)). It left two parked ideas (`docs/ideas.md`). Step 35 done: each
-  spiral pointer on a head cap and bracket as ASCE2014 reconstructs the Metonic one, its tip
-  turned down with the arrow pin; the Back Cover 9.1 mm behind the plate, following the
-  brackets, so the case is 3.7 mm deeper; all three small pointers' hubs 5.4 mm (owner,
-  2026-12-11: [back-dials-3d.md](docs/features/back-dials-3d.md)). Step 36
-  done: Spoke D's block, the pillars' pinned ends, Fragment D's arbor at the 2021 figure's
-  size, "ME" on the D-plate, Spoke C's bearing ring (owner, 2026-12-11:
+- Batch 6 (v0.6), "Fidelity", under way: steps 28 to 46 done. One line each; what each built,
+  with its sizes, sources and dated decisions, is on its feature page and in `docs/plan.md`
+  (its "What it found" line and the finished-steps table):
+  - 28: q1 at its measured size, open planet rings on arms, the Moon's central disc, the Front
+    Cover 2 mm out. 29: the zodiac scale the right way out, the Front Cover and Parapegma
+    fixes. 30: research and decisions, no code (the central arbor, the Moon cylinder at
+    Wright's 60 mm, the moulding 38.3 mm: owner, 2026-12-10).
+  - 31: axes e, c, d and f at the CT's places; f's bearing kept in the back plate (owner,
+    2026-12-10: [layout.md](docs/features/layout.md), [frame.md](docs/features/frame.md)).
+    32: one central arbor, every tube hollow. Two research passes after it (owner,
+    2026-12-11; [research.md](docs/research.md#dimensions-and-rendering-references)); what
+    differed the owner agreed that day as steps 33 and 38 and items in later steps.
+  - 33: each back gear at its depth on the CT, fitted to the published thicknesses, which the
+    owner kept over thinning gears (2026-12-11:
+    [back-gearing-3d.md](docs/features/back-gearing-3d.md)). 34: every gear but b1 a solid
+    disc; it left two parked ideas (`docs/ideas.md`). 35: the spiral pointers' cap and
+    bracket, the Back Cover moved back with them
+    ([back-dials-3d.md](docs/features/back-dials-3d.md)). 36: Spoke D's block, the pillars'
+    pinned ends, Fragment D's arbor ([front-gearing.md](docs/features/front-gearing.md),
+    [main-drive-wheel.md](docs/features/main-drive-wheel.md)). 37: the back markings; the
+    Saros scale's last strip kept (owner, 2026-12-11).
+  - 38: the gearing between b1 and the Strap at the 2021 figures' places, the nine tubes
+    evenly spaced with 0.5 mm walls (owner, 2026-12-11). 38a: `parts only|hide|all`, a
+    debugging aid ([single-parts.md](docs/features/single-parts.md)); a later step that
+    changes a part others cover looks at it this way (`docs/howto.md`, "Checking it works").
+    39: the layers behind the Circular Plate in the 2021 model's order
+    ([circular-plate.md](docs/features/circular-plate.md)). 40 and 41: the Moon phase
+    cylinder as Wright found it, then the 2021 pictures' look as the default and Wright's a
+    setting (owner, 2026-12-11: [moon-cylinder.md](docs/features/moon-cylinder.md)). 42: the
+    front pointers and stones ([front-dial.md](docs/features/front-dial.md)). 43: Carman & Di
+    Cocco's phase gears drawn ([moon.md](docs/features/moon.md)).
+  - 44: the case in the exploded view; the two spiral pointers meeting where the slots end
+    left as a known limit (owner, 2026-12-11:
+    [exploded-view.md](docs/features/exploded-view.md)). 45: evidence tags corrected
+    ([evidence-view.md](docs/features/evidence-view.md)).
+  - Steps 36 and 38 to 42 left tweaks and pictures for the light session before step 49
+    (`docs/tweaks.md`).
+  Step 46 done: the fittings Price 1974 and Wright 2005 describe, each measured first on
+  Fragment A's CT: a1 a block with a rectangular socket and a 10.8 mm axle, b1's hub 15.5 mm
+  with one large rivet a spoke, the fixed tube 8.7 mm across with a squared end carrying the
+  fixed gears, k2's slot open through its rim with its lost closing piece, k1 and k2 on one
+  stepped stud, the bridge over k2 7 mm wide, each back arbor at its own width, the planet
+  studs' ends pinned (owner, 2026-12-12, and recommended, owner OK'd, 2026-12-11 and 12, each
+  on its feature page: [crank.md](docs/features/crank.md),
+  [main-drive-wheel.md](docs/features/main-drive-wheel.md),
   [front-gearing.md](docs/features/front-gearing.md),
-  [main-drive-wheel.md](docs/features/main-drive-wheel.md)); one tweak left for the light
-  session before step 47 (`docs/tweaks.md`). Step 37 done: Saros cells 214 and 219 keep their Σ and Η with no index
-  line (F2014's "3" and "4" not engraved), and the Saros dial has its four fiducial marks, the
-  one at 3 o'clock surviving and three presumed (owner, 2026-12-11:
-  [back-dials-3d.md](docs/features/back-dials-3d.md),
-  [eclipse-glyphs.md](docs/features/eclipse-glyphs.md)). The Saros scale's last strip was kept:
-  Iversen's drawing has it as wide as the others, and its whole dial about 2 mm smaller than the
-  model's, so the Back Plate Inscription's lines 20 and 22 stay squeezed (owner, 2026-12-11:
-  [research.md](docs/research.md#dimensions-and-rendering-references), "The Saros dial on
-  Iversen's drawing"). The back half's check passed: the full `scripts/test.sh` and a look at
-  every reference picture. Step 38 done, the first of the front half: the gearing between b1 and the
-  Strap at the 2021 figures' places and sizes, the nine tubes evenly spaced with 0.5 mm walls
-  (owner, 2026-12-11: [front-gearing.md](docs/features/front-gearing.md)). It left
-  pictures for the light session before step 47 (`docs/tweaks.md`). Step 38a done: `parts only|hide|all` over the
-  control channel and `--parts` for `--render`, a debugging aid kept out of the window's panels
-  and not saved (recommended, owner OK'd, 2026-12-11:
-  [single-parts.md](docs/features/single-parts.md)); with it the D-plate was seen whole, its
-  letters too. A later step that changes a part others cover looks at it this way
-  (`docs/howto.md`, "Checking it works"). Step 39 done: the layers behind the Circular Plate in
-  the 2021 model's order as the paper's Video S1 shows it (each pin gear on a hub, nearer the
-  plate than its slot gear; Saturn's pair turned round), Jupiter's pin gear on Spoke B, modules
-  0.46 to 0.50 (recommended, owner OK'd, 2026-12-11:
-  [circular-plate.md](docs/features/circular-plate.md)). It left the studs' pinned ends,
-  proposed and not yet agreed (`docs/plan.md`, step 39). Step 40 done: the Moon phase cylinder as Wright found it in Fragment C, the dome a half
-  sphere, the moulding 38.3 mm high. Step 41 done: the cylinder's default the 2021 pictures'
-  look, Wright's arrangement a setting (owner, 2026-12-11:
-  [moon-cylinder.md](docs/features/moon-cylinder.md), [case.md](docs/features/case.md)).
-  Step 42 done: the Moon pointer and the Dragon Hand 68.7 mm out [FJ2012 §2.8], larger stones
-  and golden sphere, the Sun's rays, the Dragon Hand on a disc, four arms to a ring
-  (recommended, owner OK'd, 2026-12-11: [front-dial.md](docs/features/front-dial.md)).
-  Steps 39 to 42 left pictures for the light session before step 47 (`docs/tweaks.md`).
-  Step 43 done, the last of the front half: Carman & Di Cocco's three phase gears drawn in the
-  Moon phase cylinder with their setting, q1 turned round to face the sphere, every size
-  chosen since the paper gives none (proposal OK'd by the owner, 2026-12-11:
-  [moon.md](docs/features/moon.md)).
-  Step 44 done, the first of the whole machine: in the exploded view the case's walls stay as a
-  sleeve and each plate slides out with the wood that holds it, the Back Cover's bolts first
-  sliding back; packed gears come apart in the 2008 diagram's rows; 3 mm between layers; the
-  two spiral pointers meeting where the slots end left as a known limit (owner, 2026-12-11:
-  [exploded-view.md](docs/features/exploded-view.md), [case.md](docs/features/case.md),
-  [back-dials-3d.md](docs/features/back-dials-3d.md)).
-  Step 45 done: the crank axle reconstructed; the fixed tube, the central arbor and k1's
-  pin surviving; arbor p and the Callippic dial's arbor hypothetical and pale; the Parapegma
-  Plates' rivets named apart, the lower plate's surviving (owner, 2026-12-10; the central
-  arbor recommended, owner OK'd, 2026-12-11:
-  [evidence-view.md](docs/features/evidence-view.md)).
-  Next: step 46 (the parts audit); then the rest of batch 6 and
-  batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
-  Open with the owner, both for the parts audit (step 46), not yet agreed (`docs/plan.md`,
-  `docs/ideas.md`): whether it redraws fittings from Price 1974 and Wright 2005 (asked
-  2026-12-11), and whether it checks the Moon phase cylinder's chosen sizes against Carman &
+  [back-gearing-3d.md](docs/features/back-gearing-3d.md),
+  [circular-plate.md](docs/features/circular-plate.md); the measurements:
+  [research.md](docs/research.md#dimensions-and-rendering-references), "The fittings on the
+  CT"). It left pictures for the light session before step 49 (`docs/tweaks.md`), and the
+  knob's design to be looked at again (owner, 2026-12-12: `docs/ideas.md`).
+  Next: step 47 (the surviving fittings the model lacks: the owner picks which are drawn),
+  then the parts audit (step 48), last so that it confirms everything is where it should be
+  (owner, 2026-12-11); then the rest of batch 6 and batch 7 (v1.0), "Ready for release"
+  (`docs/plan.md`).
+  Open with the owner, for the parts audit (step 48), not yet agreed (`docs/plan.md`,
+  `docs/ideas.md`): whether it also checks places read by eye against the CT (Claude proposed,
+  2026-12-10), and whether it checks the Moon phase cylinder's chosen sizes against Carman &
   Di Cocco's CT measurements (Claude proposed, 2026-12-11).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
-  2026-12-10); batch 6 has eighteen steps before its checks, past the 3–5 rule, kept together as one fidelity
+  2026-12-10); batch 6 runs from step 28 to step 48 before its checks, far past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
   reordered to build up (axes, shafts and tubes, gears, pointers, b1's details, markings; then
   the front from the back forwards; then the case, the tags and an audit) and renumbered in
   whole numbers, every later step moving up (owner, 2026-12-10), and again when steps 33 and 38
   were added, and when step 41 was (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
-  it, or with the light session planned before step 47 or the one before step 51, except the
+  it, or with the light session planned before step 49 or the one before step 53, except the
   GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended, owner
   OK'd, 2026-12-11), and three small matches with FJ2012, proposed for that light session
   (`docs/tweaks.md`).
@@ -138,7 +107,7 @@ Keeping it short without losing anything:
   markings): every tooth count, pin distance and surviving gear's size matched its source; what
   it found wrong or open went to step 30 (the shared numbers and the chosen back axes, done) and
   is in steps 31 (the four back axes, moved), 32 (tubes and arbors), 39 (the superior planets'
-  gears), 40 (the Moon cylinder, the moulding) and 42 (the front pointers and stones); step 46
+  gears), 40 (the Moon cylinder, the moulding) and 42 (the front pointers and stones); step 48
   repeats the review as an audit.
 - A test-suite review (2026-12-10, not a numbered step): a full run's tests 253.6 s to 19.7 s
   (one shared scene for the App tests, a faster label test), eight duplicate tests removed,
@@ -180,7 +149,9 @@ Only what a step in any area must respect, one line each, with who decided and w
   hypothetical parts only; else this project's own CT reading; else chosen. A size that
   follows a render is tagged chosen, and a render's shape is copied only by the owner's
   decision (the Moon phase cylinder's rod; the Sun's rays, the Dragon Hand's disc and four
-  arms to a ring: owner, 2026-12-11). All other papers serve only the alternatives and the
+  arms to a ring: owner, 2026-12-11). Where this project's CT reading clearly contradicts Price
+  1974, the CT's size is drawn, for the parts the owner agreed (a1's socket, b1's hub, the
+  bridge over k2: owner, 2026-12-12); elsewhere Price still outranks it. All other papers serve only the alternatives and the
   tests ([research.md](docs/research.md#the-reference-set-which-source-settles-a-part)).
 - Mechanics settled before building (owner, 2026-12-06), each a setting where it says so, all in
   one options value (`CLAUDE.md`, "Architecture"):
@@ -189,7 +160,7 @@ Only what a step in any area must respect, one line each, with who decided and w
     its gears drawn since step 43.
     Freeth's four-gear version (same output as two gears) is not offered.
   - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
-    step 75, from the zodiac marks measured in [ECT2010] (in hand).
+    step 77, from the zodiac marks measured in [ECT2010] (in hand).
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.
@@ -237,6 +208,13 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   and pale never surviving (`EvidenceViewTests/paleMeansHypotheticalAndBronzeMeansNot`), so a
   changed class may change the plain material too. The plain look keeps its
   materials (evidence view: [evidence-view.md](docs/features/evidence-view.md)).
+- Each back arbor has its own width (`BackLayout.shaftRadius(of:)`; `BackLayout.shaftRadius`
+  is only the unmeasured ones'): a new hole, stub or label clearance reads the axis's own, and
+  a wider arbor keeps `BackLayoutTests/noArborPassesThroughAGearOnAnotherAxis` passing. The
+  fixed tube's width is its own too, not the innermost output tube's (`fixedPipeRadius`); a
+  gear planted on its square joins `FrontGearLayout.onThePipesSquare`
+  (`StrapHoleTests/theFixedGearsSquareHolesSitOnTheTubesSquare`). k2's slot through the rim
+  may be no wider than a tooth's root (`GearShape.slotMouth` traps).
 - Every mesh the scene uploads must be closed (touching closed pieces allowed), since the cutaway
   draws each cut part's inside as its cut face: a new shape or part must keep
   `CutawayTests/everyDrawnMeshIsClosed` passing.
@@ -272,7 +250,8 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   form at 0.45 of shared depth; the nearest cases are 0.41 and 0.50). A piece named apart from
   its part only so the exploded view can move it (the bar's fork) is added by hand in
   `Trains.drawn`, or one-train view drops it (`OneTrainTests/nothingInATrainFloats` holds the
-  fork). A new piece of the case's wood joins `CoverClearanceTests.wood`.
+  fork); so is a part that keeps another on and carries nothing (the bridge over k2, the
+  studs' pins). A new piece of the case's wood joins `CoverClearanceTests.wood`.
 - The Strap's hole and the D-plate's bearing are cut over r1's axis wherever r1 stands
   (`FrontGearTrains.strapMesh`, `dPlateMesh`; `StrapHoleTests`), and the arbor's tip must end
   inside the Strap (`FragmentDTests`): a step that moves r1 or the Strap's depth keeps both

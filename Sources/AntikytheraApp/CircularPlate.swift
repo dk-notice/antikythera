@@ -35,6 +35,8 @@ struct CircularPlate {
     /// Each output tube, from its follower or output gear (the Date tube from the plate's front) to
     /// its ring.
     private let tubes: [(tube: CircularPlateLayout.Tube, part: Part)]
+    /// The pin across the end of each superior planet's stud (`CircularPlateLayout.studPinMiddle`).
+    private let studPins: [(planet: Planet.Name, part: Part)]
 
     init(renderer: FrameRenderer) throws {
         let layout = CircularPlateLayout.self
@@ -75,6 +77,9 @@ struct CircularPlate {
             return (planet, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.pinRadius, length: span.upperBound - span.lowerBound)),
                                  z: (span.lowerBound + span.upperBound) / 2))
         }
+        // The pin across each stud's end, lying flat (step 46): drawn along y, turned to its direction.
+        let studPin = try renderer.upload(ShaftShape.crosswise(radius: layout.studPinRadius, length: layout.studPinLength))
+        studPins = FrontGearing.superiorPlanets.map { ($0, Part(mesh: studPin, z: layout.studPinMiddle($0))) }
         let rings: [CircularPlateLayout.Tube: String] = [.trueSun: "sun", .mars: "mars", .jupiter: "jupiter", .saturn: "saturn", .date: "date"]
         tubes = try CircularPlateLayout.Tube.allCases.map { tube in
             let ring = rings[tube]!
@@ -109,6 +114,10 @@ struct CircularPlate {
         items += [item(arm, "true Sun follower", turnedBy: follower), item(hub, "true Sun follower", turnedBy: follower)]
         items += superiorPins.map {
             item($0.part, Connections.planetPart($0.planet, "pin"), at: FrontGearAngles.superiorPin($0.planet, at: moment, options: options))
+        }
+        items += studPins.map {
+            item($0.part, Connections.planetPart($0.planet, "stud pin"), at: CircularPlateLayout.studAxis($0.planet).turned(b1 * 180 / .pi),
+                 turnedBy: b1 + (CircularPlateLayout.studPinDirection($0.planet) - 90) * .pi / 180)  // the mesh lies along x, 3 o'clock
         }
         items += tubes.map { item($0.part, Connections.tube($0.tube), turnedBy: b1) }
         return items

@@ -55,12 +55,14 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
   back to 0.6 mm below its front; only those are drawn (`GearShape.ringEars`), as the rest lies
   inside the spoke.
 - **The central disk** that joins the spokes, with a rivet on each spoke, 1.2 mm proud of b1's
-  front all told [F2021-SI §6.2.2]: a disk 12.0 mm in radius and 0.8 mm thick, rivet heads 0.9 mm in radius
-  10.5 mm out standing 0.4 mm above it (all chosen, `FrontGearLayout`), drawn by
-  `FrontGearTrains`. b1's own hub stays under it.
-- **The hub** (`SpokeLayout.b1`): radius 9.0 mm, chosen, not published. A hole through it, 2.84 mm
-  in radius, is as wide as the fixed tube's outside, which b1 turns on
-  (`FrontGearLayout.centralBore`); the hub's section round it is what holds b1.
+  front all told [F2021-SI §6.2.2]: a disk 15.5 mm in radius (measured on Fragment A's CT, ±1.0) and
+  0.8 mm thick, with one rivet head 4.8 mm across on each spoke, 10.9 mm from the axis, standing 0.4 mm
+  above it (`FrontGearLayout`), drawn by `FrontGearTrains`. The disk's hole is b1's own, 9.3 mm across
+  (CT). Price has the disk 18.2 mm in radius with "one large rivet each" [P1974 p.28]. b1's own hub
+  stays under it.
+- **The hub** (`SpokeLayout.b1`): radius 9.0 mm, chosen, not published. A hole through it, 9.3 mm
+  across (CT; `FrontGearLayout.b1BoreRadius`), a little wider than the fixed tube's 8.7 mm outside, which b1
+  turns on; the hub's section round it is what holds b1.
 - **Where the numbers live:** published ones (teeth, radii, thickness, spoke directions and
   width, the rim, the bearings' places and widths, the spokes' flats) in Mechanism's `GearSpec.b1`;
   Geometry's `SpokeLayout.b1` takes the rim and spokes from it and adds only the chosen hub radius.
@@ -79,7 +81,8 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
   `GearShapeTests` (a closed solid, teeth on the published circles, the spokes and every feature
   of Fig. S12; `spokeAsFlatIsSunkIntoB1sFront`, `spokeCsRingStandsOutPastTheSpokesSides`),
   `FrontGearLayoutTests/nothingCollides` (the central disk and rivets clear of the spokes' arbors
-  and Spoke D's block), `ReferenceImageTests` (front and back, 92 days after the epoch, in
+  and Spoke D's block), `theHubsRivetsAreInTheHubClearOfTheHole` (each rivet inside the disk and clear
+  of b1's hole), `ReferenceImageTests` (front and back, 92 days after the epoch, in
   `Tests/AppTests/References/`).
 
 ## Known limits
@@ -90,10 +93,9 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
 - Spoke B's bearing has an outer diameter of 9.7 mm [FJ2012 §2.6]: a ring inside its spoke,
   flush with it, not drawn. Of Spoke C's ring only the sides past the spoke are drawn, with no
   seam across the spoke. The 1.1 mm hole drilled out from Spoke C's ring isn't drawn.
-- The central disk's and rivets' sizes are chosen, not measured; the rivets show only as heads on
-  the disk, not through the spokes.
+- The rivets show only as heads on the disk, not through the spokes.
 - The spoke openings have sharp corners.
-- Not verified: the hub's size against Fragment A.
+- Not verified: the hub's (9.0 mm radius) size against Fragment A.
 - Spoke C's raised flat is drawn and tested 14.2 mm wide [F2021-SI Fig. S12], where FJ2012 §2.6
   gives it the spoke's full 15.0 mm; the two sources differ by 0.8 mm.
 
@@ -112,6 +114,8 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
   the countersink: it is measured and Mercury's arbor stands in it (owner, 2026-12-08).
 - The spokes' flats use the 2021 measures [F2021-SI Fig. S12]; the rim keeps FJ2012's 56.0 mm,
   which the 2021 papers don't give (step 16b).
+- The central disk and its rivets at the sizes Fragment A's CT gives, not Price's 18.2 mm and "one large
+  rivet" (owner, 2026-12-12; step 46).
 - b1's tooth circles are its own published radii [F2021-SI Table S8], not worked out from the
   papers' average module of 0.5, which would make it too small (step 1).
 - Front rings, the zodiac's place, the Date pointer on b1, pillars and plates are in
