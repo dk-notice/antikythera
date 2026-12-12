@@ -94,12 +94,15 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   was not put back the wrong way round, as Wright took it, but meant so, which needs two more
   gears to reach it from the Sun's axis [CDC2016 §2]. With this setting q1 stands in the same
   hole in the disc, 1 mm nearer the center, and the sphere's arbor passes through it and
-  stands 0.8 mm out of its back, as the paper measures the tip [CDC2016 §1].
+  stands 0.72 mm out of its back: the paper's 0.8 mm tip [CDC2016 §1] times the 0.9 of its note
+  8, as the cylinder's other sizes from it are ([moon-cylinder.md](moon-cylinder.md)).
 
   The paper gives the arrangement and no size or tooth count for u, x and y, so all are chosen
   here. 20 teeth each keeps both pairs equal. The slot gear is q1's size (module 0.48); the
   other two have module 0.52, so the stud stands 10.4 mm from the center, where the slot gear
-  meets q1. All three are 0.8 mm thick, in two layers 0.2 mm apart. The stud is stepped, as
+  meets q1. All three are 0.8 mm thick, in two layers at least 0.2 mm apart, the lower one
+  0.1 mm under q1's edge (since step 50 widened q1's band of teeth, more than 0.2 mm under the
+  slot gear). The stud is stepped, as
   Fig. 31's sketch has it (read off the figure; the text says only that y is eccentric to x):
   the slot gear turns on its upper length and the pin gear on its lower.
   With the sphere's arbor behind the disc it hangs from a bridge across the cheeks' inner ends
@@ -169,9 +172,6 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   2.2 mm.
 - **Nothing is drawn over the gears' ends:** the paper notes a support there "could be easily
   added" [CDC2016 Figs. 28, 29].
-- **The paper's lengths may be a tenth too long:** its note 8 says its CT measurements are
-  subject to "a systematic correction of about 90%". The one used here, the arbor's 0.8 mm tip
-  beyond q1, is drawn as printed.
 - **Freeth's own figures of the four gears weren't read** [F2008-SI Fig. 14; FJ2012 Fig. 6]:
   the paper cites them for the arrangement it modifies.
 - The gears behind b1 that make the motion, k1 and k2 with the pin and slot, and e6, e1 and b3, are drawn

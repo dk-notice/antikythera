@@ -5,7 +5,7 @@
 Draws the wooden box the plates sit in, what holds each plate in it, and the bronze covers over
 the dials, as the evidence gives them:
 
-- **The box:** four walls, 4 mm thick, round the plates' face. The front plates' front face and
+- **The box:** four walls, 6 mm thick, round the plates' face. The front plates' front face and
   the Back Cover's back face are flush with the walls' edges; the back plate sits 11.1 mm inside.
 - **The back plate:** in a rebate (a step cut along the inside of the walls), resting against a
   ledge in front of it.
@@ -71,8 +71,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     are 170.5 mm wide, so they stand 0.25 mm clear of the sides. It reaches 150 mm above b1's
     center and 164.5 mm below, so the bottom wall and the Back Cover's bottom catches are placed
     from the bottom edge (`Case.wallFace`, `Case.backCoverEdge(side:)`), not mirrored from the top.
-  - **Walls:** 4 mm thick, the back plate's wooden frame "about 4 mm thick on all sides"
-    [J2017 ch.3 p.52], so the box is 179 × 322.5 mm outside. Other estimates: about
+  - **Walls:** 6.0 mm thick: Price has the back dial plate overhanging "a wooden side wall of
+    about 6.0 mm thickness" [P1974 p.15]. So the box is 183 × 326.5 mm outside. Other estimates: about
     180 × 330 mm [IAM2016 §1.1], 184 mm wide [FJ2012 §2.3.1], 315 × 190 × 100 mm, "uncertain"
     [F2006].
   - **Depth:** front to back the walls run from the Back Cover's back face to the front plates'
@@ -87,7 +87,11 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 - **The battens** (`Case.battenX`, `battenSpan`): 4 mm deep on the Main Plate's back. Each runs
   from 5 mm under the plate's side edge out to the wall, the box's whole height. Wright found
   one stuck to the plate's back along its surviving side, and puts them fixed to the case's sides
-  [W2006 p.324–325]. The Main Plate's ends reach the top and bottom walls.
+  [W2006 p.324–325]. Beyond the plate's edge each batten rises to the plate's front face
+  (`Case.battenEdgeX`, `battenEdgeSpan`), so the plate sits in a rebate and wood lies against
+  its side edge out to the wall, as Wright found "one piece lying against the preserved side
+  edge" of a "close-fitting rectangular case" [W2006 p.324] (step 50). The Main Plate's ends
+  reach the top and bottom walls.
 - **The rails** (`Case.railY`, `railSpan`, `rivet`):
   - **Evidence:** the Parapegma Plates were "riveted to the wooden frame housing the gearwork",
     and Fragment 20's rivet was at the exact middle of the lower plate's upper edge [IAM2016
@@ -208,7 +212,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 
 ## Known limits
 
-- Every size here is chosen except the inside (the plates'), the walls' 4 mm, the Back Cover's 2 mm
+- Every size here is chosen except the inside (the plates'), the walls' 6 mm, the Back Cover's 2 mm
   thickness and the Front Cover's 128.8 mm side.
 - The Front Cover's moulding follows the picture in [F2021-SI Fig. S5c] by eye, not Fragment 3's
   own section (Fig. S5b), and all its sizes but the 38.3 mm are chosen. Nothing fixes the Front Cover to the Dial Plate: how it was held isn't known.
@@ -224,8 +228,11 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 ## Decisions
 
 - The walls 6.0 mm thick, Price's "about 6.0 mm" [P1974 p.15], over the 4 mm of a general
-  book [J2017 ch.3 p.52], which is no ranked source; drawn in step 50 (recommended, owner OK'd,
-  2026-12-12, step 49's audit).
+  book [J2017 ch.3 p.52], which is no ranked source (recommended, owner OK'd, 2026-12-12, step
+  49's audit; drawn in step 50, `PublishedSizesTests/theCaseIsPricesAndWrights`).
+- Wood against the Main Plate's side edges: each batten rises beside the edge to the plate's front
+  face, one piece with it, not a separate strip, so the 2021 box keeps its width and Wright's
+  close fit holds [W2006 p.324] (recommended, owner OK'd, 2026-12-12, step 50).
 - The 2021 model's simple box: front and back faces the plates' size, not Price's and Wright's
   stepped case, which leaves no room for the Parapegma Plates [F2021-SI §6.1.3] (step 23a).
 - The case shown by default, one more item under View → Plates (owner, 2026-12-08).

@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 49 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 50 (sizes from the papers), then step 51 (the CT checks); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 50 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 51 (the CT checks); it ends with
 `v0.6`; then batch 7, Fidelity II, which ends with `v0.7`; then batch 8, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -216,7 +216,12 @@ The whole machine:
   not 117 ([accuracy.md](accuracy.md)).
 - **50 — Sizes from the papers** (split from step 49 at its proposal, recommended, owner OK'd,
   2026-12-12; split again at its own proposal, the CT checks becoming step 51, recommended,
-  owner OK'd, 2026-12-12): every size a higher-ranked source gives, drawn and tested.
+  owner OK'd, 2026-12-12): done (table below). What it found: k2's tooth root is 1.645 mm, not
+  1.65, so its slot is 1.64; Carman & Di Cocco's thicker disc and wider band of teeth on q1 left
+  the rod on the front too little room, so b0 keeps its old mesh and the sphere sits 0.41 mm
+  into the disc (recommended, owner OK'd, 2026-12-12: [moon-cylinder.md](features/moon-cylinder.md));
+  the English of the Back Plate Inscription stays 1.6 mm on Fragment F, where 2.0 mm lines
+  touched. Its work order, as agreed:
   - What it draws stays tested (recommended, owner OK'd, 2026-12-12): each size is checked by
     a test that measures the drawn part (its mesh or its placed shape, not the constant), with
     its source and a tolerance as wide as the source is uncertain.
@@ -618,6 +623,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 47 | The surviving fittings with measured sizes: the pillar pins at FJ2012's 1.0 mm, resting on their plates [FJ2012 §4.2]; the small back pointers' 1.0 mm tagged [FJ2012 §2.8]; the block beside k1 on e3's back with its peg, and e4's inner edge at the CT's 40.65 mm, k2 a hair behind it (CT); the bridge over d1, its supports where the CT has them at Price's 11.8 by 32.5 mm [P1974 p.30], its lost top reconstructed. Not drawn, each a known limit: a1 at the CT's 12.0 mm (a loose, tilted part), the CT's lug over k2, the washers, the bridges under the back spirals, the spacer under e3, the blocks under f, g and h, the wedges, b1's h-clips and the square holes (recommended, owner OK'd, 2026-12-12) |
 | 48 | The crank's knob: a turned, fluted knob 40 mm across on a neck, pinned to the axle, in a pale wood by default and bronze as a setting (`knob wood|bronze`), designed by the owner as no paper describes one; the published designs and the notes on friction and lubrication collected in research.md (owner, 2026-12-12) |
 | 49 | The parts audit: 255 parts read against the reference set, kind by kind ([testing.md](testing.md#the-parts-audit)); sources found for numbers tagged by a render (the zodiac's zero [IAM2016 §3.2, §3.9], the front module [F2021-SI p.37], the plates' 2.0 mm [P1974 p.20]); sizes following a render tagged chosen; the Moon phase cylinder compared with Carman & Di Cocco's CT sizes, twelve chosen for step 50; the case's walls at Price's 6.0 mm and the Main Plate's single CT sheet decided; the chosen numbers sorted; accuracy rescored (recommended, owner OK'd, 2026-12-12) |
+| 50 | Sizes from the papers: the front pins 1 mm and the slots their travel plus 0.2 mm, the Circular Plate's hole 40 mm [FJ2012 §4.2]; b1's disk 1.1 mm (CT); the walls 6.0 mm [P1974 p.15] and the battens against the Main Plate's edges [W2006 p.324]; the Metonic months 1.2 mm [FJ2012 §1] and Fragment F's lines 2.0 mm [IAM2016 §4.4]; twelve of the Moon phase cylinder's sizes from Carman & Di Cocco's CT times 0.9 [CDC2016 §1]; k2's slot 1.64 mm; the sizes measured on the drawn parts (`PublishedSizesTests`) |
 
 ## Batch-end checks
 

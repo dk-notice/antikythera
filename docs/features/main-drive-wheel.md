@@ -55,9 +55,9 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
   back to 0.6 mm below its front; only those are drawn (`GearShape.ringEars`), as the rest lies
   inside the spoke.
 - **The central disk** that joins the spokes, with a rivet on each spoke, 1.2 mm proud of b1's
-  front all told [F2021-SI §6.2.2]: a disk 15.5 mm in radius (measured on Fragment A's CT, ±1.0) and
-  0.8 mm thick, with one rivet head 4.8 mm across on each spoke, 10.9 mm from the axis, standing 0.4 mm
-  above it (`FrontGearLayout`), drawn by `FrontGearTrains`. The disk's hole is b1's own, 9.3 mm across
+  front all told [F2021-SI §6.2.2]: a disk 15.5 mm in radius and 1.1 mm thick (both measured on
+  Fragment A's CT, ±1.0 and ±0.3), with one rivet head 4.8 mm across on each spoke, 10.9 mm from
+  the axis, standing 0.1 mm above it (`FrontGearLayout`), drawn by `FrontGearTrains`. The disk's hole is b1's own, 9.3 mm across
   (CT). Price has the disk 18.2 mm in radius with "one large rivet each" [P1974 p.28]. b1's own hub
   stays under it.
 - **The hub** (`SpokeLayout.b1`): radius 9.0 mm, chosen, not published. A hole through it, 9.3 mm
@@ -115,7 +115,9 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
 - The spokes' flats use the 2021 measures [F2021-SI Fig. S12]; the rim keeps FJ2012's 56.0 mm,
   which the 2021 papers don't give (step 16b).
 - The central disk and its rivets at the sizes Fragment A's CT gives, not Price's 18.2 mm and "one large
-  rivet" (owner, 2026-12-12; step 46).
+  rivet" (owner, 2026-12-12; step 46); its thickness the CT's 1.1 mm since step 50 (0.8, chosen,
+  before), so the rivet heads take only the last 0.1 mm of F2021's 1.2
+  (`PublishedSizesTests/b1sCentralDiskIsTheCTs`).
 - b1's tooth circles are its own published radii [F2021-SI Table S8], not worked out from the
   papers' average module of 0.5, which would make it too small (step 1).
 - Front rings, the zodiac's place, the Date pointer on b1, pillars and plates are in
