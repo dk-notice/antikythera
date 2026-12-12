@@ -65,7 +65,7 @@ Keeping it short without losing anything:
     left as a known limit (owner, 2026-12-11:
     [exploded-view.md](docs/features/exploded-view.md)). 45: evidence tags corrected
     ([evidence-view.md](docs/features/evidence-view.md)).
-  - Steps 36 and 38 to 46 left tweaks and pictures for the two light sessions before step 49
+  - Steps 36 and 38 to 46 left tweaks and pictures for the two light sessions before step 50
     (`docs/tweaks.md`).
   Step 46 done: the fittings Price 1974 and Wright 2005 describe, each measured first on
   Fragment A's CT: a1 a block with a rectangular socket and a 10.8 mm axle, b1's hub 15.5 mm
@@ -79,28 +79,28 @@ Keeping it short without losing anything:
   [back-gearing-3d.md](docs/features/back-gearing-3d.md),
   [circular-plate.md](docs/features/circular-plate.md); the measurements:
   [research.md](docs/research.md#dimensions-and-rendering-references), "The fittings on the
-  CT"). It left pictures for the second light session before step 49 (`docs/tweaks.md`), and
+  CT"). It left pictures for the second light session before step 50 (`docs/tweaks.md`), and
   the knob's design to be looked at again (owner, 2026-12-12: `docs/ideas.md`).
   The count of `chosen` tags is a script now, `scripts/count-chosen.py`, its line in every
   report (light session, 2026-12-12; `docs/howto.md`, "Project additions").
   Next: step 47 (the surviving
   fittings the model lacks: the owner picks which are drawn, with the crank's handle an open
-  question), then the parts audit (step 48), last so that it
+  question), then the parts audit (step 49), last so that it
   confirms everything is where it should be (owner, 2026-12-11); then two light sessions
-  (code, then pictures) and step 49's checks; then batch 7 (v1.0), "Ready for release"
+  (code, then pictures) and step 50's checks; then batch 7 (v1.0), "Ready for release"
   (`docs/plan.md`).
   A review of the plan against the lists (2026-12-12, a light session) placed every parked
   item that fits a step: the audit checks places against the CT and the Moon phase cylinder
   against Carman & Di Cocco, and reports the count of chosen numbers; the light session before
-  step 49 split in two (all recommended, owner OK'd, 2026-12-12: `docs/plan.md`).
+  step 50 split in two (all recommended, owner OK'd, 2026-12-12: `docs/plan.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
-  2026-12-10); batch 6 runs from step 28 to step 48 before its checks, far past the 3–5 rule, kept together as one fidelity
+  2026-12-10); batch 6 runs from step 28 to step 49 before its checks, far past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
   reordered to build up (axes, shafts and tubes, gears, pointers, b1's details, markings; then
   the front from the back forwards; then the case, the tags and an audit) and renumbered in
   whole numbers, every later step moving up (owner, 2026-12-10), and again when steps 33 and 38
   were added, and when step 41 was (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
-  it, or with one of the two light sessions planned before step 49 or the one before step 53,
+  it, or with one of the two light sessions planned before step 50 or the one before step 54,
   except the GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended,
   owner OK'd, 2026-12-11 and 2026-12-12).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
@@ -110,7 +110,7 @@ Keeping it short without losing anything:
   markings): every tooth count, pin distance and surviving gear's size matched its source; what
   it found wrong or open went to step 30 (the shared numbers and the chosen back axes, done) and
   is in steps 31 (the four back axes, moved), 32 (tubes and arbors), 39 (the superior planets'
-  gears), 40 (the Moon cylinder, the moulding) and 42 (the front pointers and stones); step 48
+  gears), 40 (the Moon cylinder, the moulding) and 42 (the front pointers and stones); step 49
   repeats the review as an audit.
 - A test-suite review (2026-12-10, not a numbered step): a full run's tests 253.6 s to 19.7 s
   (one shared scene for the App tests, a faster label test), eight duplicate tests removed,
@@ -154,10 +154,10 @@ Only what a step in any area must respect, one line each, with who decided and w
   decision (the Moon phase cylinder's rod; the Sun's rays, the Dragon Hand's disc and four
   arms to a ring: owner, 2026-12-11). Where this project's CT reading clearly contradicts Price
   1974, the CT's size is drawn, for the parts the owner agreed (a1's socket, b1's hub, the
-  bridge over k2: owner, 2026-12-12); elsewhere Price still outranks it. Step 48 admits
+  bridge over k2: owner, 2026-12-12); elsewhere Price still outranks it. Step 49 admits
   Carman & Di Cocco's CT measurements for the Moon phase cylinder's chosen sizes only, ranked
   with this project's own CT reading (recommended, owner OK'd, 2026-12-12; `research.md`'s
-  ranking gets the line when step 48 applies it). All other papers serve only the alternatives and the
+  ranking gets the line when step 49 applies it). All other papers serve only the alternatives and the
   tests ([research.md](docs/research.md#the-reference-set-which-source-settles-a-part)).
 - Mechanics settled before building (owner, 2026-12-06), each a setting where it says so, all in
   one options value (`CLAUDE.md`, "Architecture"):
@@ -166,7 +166,7 @@ Only what a step in any area must respect, one line each, with who decided and w
     its gears drawn since step 43.
     Freeth's four-gear version (same output as two gears) is not offered.
   - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
-    step 80, from the zodiac marks measured in [ECT2010] (in hand).
+    step 81, from the zodiac marks measured in [ECT2010] (in hand).
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.

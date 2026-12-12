@@ -2,7 +2,7 @@
 
 Four scores out of 100, one for each part of "is this model right?". They are estimates, made by
 reading the project's docs, tests and research notes, not measurements: each says what it rests
-on. They are rescored at step 48 (the parts audit, which gives measures 2 and 3 a firmer basis)
+on. They are rescored at step 49 (the parts audit, which gives measures 2 and 3 a firmer basis)
 and at every batch's end checks (`docs/howto.md`, "Project-specific checks"), with a row added
 to the history at the end.
 
@@ -56,8 +56,8 @@ axes, depths, tubes, pointers and fittings on the CT and the papers' figures (`d
 Price and Wright describe are not drawn yet (`docs/ideas.md`, step 47); teeth are even triangles,
 since nobody has published the real uneven dividing tooth by tooth.
 
-**To raise it:** steps 47 and 48, two or three sessions, to about 80; then batch 10, Fidelity
-II, reading the CT part by part, perhaps five to ten sessions more, to about 85. Step 48 and
+**To raise it:** steps 47 and 49, two or three sessions, to about 80; then batch 10, Fidelity
+II, reading the CT part by part, perhaps five to ten sessions more, to about 85. Step 49 and
 batch 10 commit what they measure as data with tests, so it stays measured. **Stop at about 85–90:** the CT's
 resolution, corrosion and the parts that don't survive set the limit.
 
@@ -76,7 +76,7 @@ with CT measurements after that count.
 that no source will ever give the number.
 
 **To raise it:** `scripts/count-chosen.py`'s count of the tags is in every step's report and
-merge message (since 2026-12-12), so each step's effect on them shows; step 48 sorts each against the reference set and looks for
+merge message (since 2026-12-12), so each step's effect on them shows; step 49 sorts each against the reference set and looks for
 untagged guesses; then batch 10 works the ranked list, to about 65. **Stop at about 70–75:** what is left then is
 picks where no evidence exists, and "chosen" is the honest answer for those.
 
@@ -91,14 +91,14 @@ phase cylinder as Wright found it. Exact planet calibration, re-anchored time an
 off are the app's own options, not other reconstructions, so they don't count here
 ([window-and-commands.md](features/window-and-commands.md#pure-2021-and-the-alternatives)).
 
-**Short of 100:** the uneven zodiac (planned, step 80), the ZigZag eclipse times (planned, step
-78), IJ2019's revised glyph scheme (`docs/ideas.md`), and the other front reconstructions:
+**Short of 100:** the uneven zodiac (planned, step 81), the ZigZag eclipse times (planned, step
+79), IJ2019's revised glyph scheme (`docs/ideas.md`), and the other front reconstructions:
 Wright's, Freeth & Jones 2012, Voulgaris et al.'s draconic gearing
 ([research.md](research.md#disputes-and-alternative-reconstructions)).
 
-**To raise it:** steps 78 and 80, two or three sessions, to about 65; then step 81 finds which
+**To raise it:** steps 79 and 81, two or three sessions, to about 65; then step 82 finds which
 other reconstructions can be built (IJ2019's glyph scheme, Voulgaris et al.'s epoch, the
-Freeth & Jones 2012 front) and step 82 builds them, one to three sessions. **Stop at about 75:** only the 2021 front has a complete open gear table; Wright's counts
+Freeth & Jones 2012 front) and step 83 builds them, one to three sessions. **Stop at about 75:** only the 2021 front has a complete open gear table; Wright's counts
 are in paywalled papers, and some rival proposals are preprints not peer reviewed.
 
 ## History
