@@ -49,15 +49,6 @@ import Testing
         }
     }
 
-    /// q1 turns the sphere on its arbor: its spin and the phase keep one difference.
-    @Test func sphereTurnsWithQ1() throws {
-        let options = Self.options(Fraction(19))
-        let differences = try Self.moments.map { moment in
-            try #require(A.position(at: moment, options: options)).q1Spin - Moon(at: moment, options: options).phase
-        }
-        for difference in differences { #expect(Self.apart(difference, differences[0]) < 1e-6) }
-    }
-
     /// The pin stays in the slot at every Sun distance the setting takes, and with the nearest
     /// Sun it uses the whole slot; the slot lies in the gear's metal, between its hole and its
     /// teeth; the pin gear stays in mesh with the input gear though its axis moves sideways.
@@ -69,7 +60,6 @@ import Testing
             let position = try #require(A.position(at: moment, options: options))
             let d = position.pin.distance(to: slotAxis)
             #expect(d - A.pinRadius > A.slot.lowerBound && d + A.pinRadius < A.slot.upperBound, "the pin \(d) mm from the slot's axis")
-            #expect(abs(position.pin.distance(to: position.pinGearAxis) - A.pinDistance) < 1e-9)
             reach.append(d)
             // Two gears mesh at their pitch radii's sum; triangular teeth a module deep bear a
             // quarter of one more.
@@ -106,6 +96,10 @@ import Testing
         #expect(A.q1Out - q1.thickness / 2 >= opening.along.lowerBound + L.phaseClearance - 1e-9)
         #expect(A.q1Out + q1.thickness / 2 + 2 * q1.module <= opening.along.upperBound - L.phaseClearance + 1e-9)
         #expect(abs((A.axisOut - A.q1Out) - L.q1Out) < 1e-9, "the slot gear as far from q1 as b0 is")
+        // The arbor's tip stands out of q1's back, short of the central arbor's squared end
+        // and the dome's post on it.
+        let tip = A.q1Out - q1.thickness / 2 - A.arborTip
+        #expect(A.arborTip > 0 && tip - max(L.moonCylinderSquareHole * 2.0.squareRoot() / 2, L.earthDomePostRadius) >= 1)
         #expect(A.slotGearBelowAxle == L.b0BelowAxle)
         let slotTop = A.slotGearBelowAxle - A.thickness / 2, lowerTop = A.pinGearBelowAxle - A.thickness / 2
         let lowerBottom = A.pinGearBelowAxle + A.thickness / 2

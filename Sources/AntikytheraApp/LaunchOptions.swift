@@ -408,7 +408,7 @@ struct LaunchOptions: Equatable {
                 options.anchor = CalendarDate(text)
             case "--sun-distance":
                 guard let text = rest.popFirst(), let distance = sunDistance(text) else {
-                    return .failure(CommandError("--sun-distance needs a whole number from 2 to 1000"))
+                    return .failure(CommandError("--sun-distance needs a whole number from \(ReconstructionOptions.sunDistanceRangeText)"))
                 }
                 givenSunDistance = distance
             case "--size":

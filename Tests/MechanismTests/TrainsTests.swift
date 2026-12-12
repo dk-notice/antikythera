@@ -124,7 +124,8 @@ import Testing
     }
 
     /// The trains with a hypothetical gear are labelled so: the planets', the nodes', the true
-    /// Sun's, the Callippic dial's, and the Moon's through b0; the back dials' through the
+    /// Sun's, the Callippic dial's, and the Moon's through b0 (through Carman & Di Cocco's gears:
+    /// `dependsOnTheOptions`); the back dials' through the
     /// surviving or reconstructed gears are not, nor the Date pointer's, on b1.
     @Test func hypotheticalTrains() {
         let hypothetical = Set(Trains.Output.allCases.filter { Trains.isHypothetical($0) })

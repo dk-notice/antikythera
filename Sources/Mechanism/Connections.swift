@@ -454,7 +454,8 @@ public enum Connections {
         }
         part("Moon phase sphere", .moonPointer, .turnsWith(arbor), arbor)
         // The lunar-day pointer's hub rides on the outermost tube passing up through it: the
-        // nodes' on to the Dragon Hand when that is fitted, else the mean Sun's on to b0. Its
+        // nodes' on to the Dragon Hand when that is fitted, else the mean Sun's on to b0 or Carman &
+        // Di Cocco's input gear. Its
         // train from b1 is left undrawn (`FrontDial`).
         part("lunar-day pointer", .lunarDayPointer, nil, tube(options.dragonHand ? .nodes : .meanSun),
              [Gap("its train from b1 [BTDR2020 part 2] (left undrawn, owner, 2026-12-07)", step: nil)])

@@ -181,8 +181,13 @@ struct FrontDial {
 
     // Carman & Di Cocco's phase gears (`MoonPhaseAnomaly`), as depths below the sphere's arbor
     // (negative: towards the dial), the same in both arrangements but the stud's top.
-    /// Where the stud steps from the slot gear's axis to the pin gear's: the slot gear's lower face.
-    static var anomalyStudStep: Double { -(MoonPhaseAnomaly.slotGearBelowAxle + MoonPhaseAnomaly.thickness / 2) }
+    /// Where the stud steps from the slot gear's axis to the pin gear's: a hair (0.02 mm, as
+    /// between the back gears' faces) below the slot gear's lower face, so the step's shoulder,
+    /// which reaches out past the gear's hole, isn't in one plane with that face, where the two
+    /// would flicker.
+    static var anomalyStudStep: Double { -(MoonPhaseAnomaly.slotGearBelowAxle + MoonPhaseAnomaly.thickness / 2 + 0.02) }
+    /// The stud's lower end: the pin gear's lower face.
+    static var anomalyStudBottom: Double { -(MoonPhaseAnomaly.pinGearBelowAxle + MoonPhaseAnomaly.thickness / 2) }
     /// The stud's top: the disc's inside face with the rod on the front, where the arbor stands
     /// `phaseAxleRise` above it; the bridge's lower face, on the cheeks, with the arbor behind.
     static func anomalyStudTop(_ cylinder: ReconstructionOptions.MoonCylinder) -> Double {
@@ -266,11 +271,12 @@ struct FrontDial {
     /// Dragon Hand fitted, else on the mean Sun's (`FrontDialLayout.lunarDayHub`). Its train isn't
     /// drawn (owner, 2026-12-07).
     private let lunarDayPointer: [Bool: Part]
-    /// The mean Sun's tube, from its bar to b0, and the nodes' from its 48 to the Dragon Hand: one
+    /// The mean Sun's tube, from its bar to b0 (or Carman & Di Cocco's input gear), and the nodes' from its 48 to the Dragon Hand: one
     /// millimeter long, stretched to reach (they rise with the lifts).
     private let unitTube: [FrontGearLayout.Tube: MeshHandle]
-    /// b0 on the mean Sun's tube and q1 in the Moon phase cylinder, with the 2021 phase gearing
-    /// only; the phase sphere's arbor along the pointer's radius, always.
+    /// b0 on the mean Sun's tube, with the 2021 phase gearing only; q1 in the Moon phase cylinder
+    /// and the phase sphere's arbor along the pointer's radius, always (q1 turned round under
+    /// Carman & Di Cocco's gearing).
     private let b0: Part, q1: MeshHandle, phaseAxle: [ReconstructionOptions.MoonCylinder: MeshHandle]
     /// Carman & Di Cocco's phase gears (`MoonPhaseAnomaly`, step 43), drawn with their setting
     /// in place of b0: the input gear on the mean Sun's tube, the pin gear with its pin, the slot
@@ -433,8 +439,11 @@ struct FrontDial {
                      q1Face]
         typealias A = MoonPhaseAnomaly
         var gears: [String: MeshHandle] = [:]
+        // The slot gear's label keeps clear of the stud's lower length too, which stands off the
+        // gear's axis by up to the widest offset and covers that much of its lower face.
+        let widest = A.pinDistance / Double(ReconstructionOptions.sunDistanceRange.lowerBound)
         for (spec, bore, clearOf) in [(A.inputGearSpec, Self.b0Bore, FrontGearLayout.tubeRadius(.meanSun)),
-                                      (A.pinGearSpec, A.bore, A.studRadius), (A.slotGearSpec, A.bore, A.studRadius)] {
+                                      (A.pinGearSpec, A.bore, A.studRadius), (A.slotGearSpec, A.bore, A.studRadius + widest)] {
             let outline = spec.label == A.slotGear
                 ? GearShape.outline(for: spec, slot: A.slot, width: A.slotWidth, bore: bore)
                 : GearShape.outline(for: spec, spokes: nil, bore: bore)
@@ -445,7 +454,7 @@ struct FrontDial {
         anomalyGears = gears
         gearFaces = faces
         anomalyPin = try renderer.upload(ShaftShape.mesh(radius: A.pinRadius, length: Self.anomalyPinSpan.upperBound - Self.anomalyPinSpan.lowerBound))
-        anomalyStudLower = try renderer.upload(ShaftShape.mesh(radius: A.studRadius, length: A.thickness + A.layerGap))
+        anomalyStudLower = try renderer.upload(ShaftShape.mesh(radius: A.studRadius, length: Self.anomalyStudStep - Self.anomalyStudBottom))
         anomalyStudUpper = try Dictionary(uniqueKeysWithValues: Self.cylinders.map {
             ($0, try renderer.upload(ShaftShape.mesh(radius: A.studRadius, length: Self.anomalyStudTop($0) - Self.anomalyStudStep)))
         })
@@ -587,9 +596,11 @@ struct FrontDial {
         // shaft's own z turned to lie along the pointer (+y). Behind the disc it is a thin arbor;
         // on the front, the rod from under the dome, pale as every hypothetical part.
         // Under Carman & Di Cocco's gearing q1 stands nearer the center, and the axle is
-        // stretched along its length to reach it.
+        // stretched along its length to pass through it and stand out of its back
+        // (`MoonPhaseAnomaly.arborTip`), so its end isn't in one plane with q1's back.
         let built = FrontDialLayout.phaseAxleSpan
-        let span = (anomaly == nil ? built.lowerBound : MoonPhaseAnomaly.q1Out - FrontGearing.q1.thickness / 2)...built.upperBound
+        let tip = MoonPhaseAnomaly.q1Out - FrontGearing.q1.thickness / 2 - MoonPhaseAnomaly.arborTip
+        let span = (anomaly == nil ? built.lowerBound : tip)...built.upperBound
         var axlePlace = Self.turned(dials: dials.moonPointer, z: axleMiddle, out: (span.lowerBound + span.upperBound) / 2)
             * simd_float4x4(simd_quatf(angle: -.pi / 2, axis: [1, 0, 0]))
         axlePlace.columns.2 *= Float((span.upperBound - span.lowerBound) / (built.upperBound - built.lowerBound))
@@ -616,7 +627,7 @@ struct FrontDial {
             add(anomalyPin, A.pin, place(anomaly.pin, below: -(pin.lowerBound + pin.upperBound) / 2))
             let step = Self.anomalyStudStep, top = Self.anomalyStudTop(kind)
             add(anomalyStudUpper[kind]!, A.stud, place(slotAxis, below: -(step + top) / 2))
-            add(anomalyStudLower, A.stud, place(anomaly.pinGearAxis, below: -step + (A.thickness + A.layerGap) / 2))
+            add(anomalyStudLower, A.stud, place(anomaly.pinGearAxis, below: -(step + Self.anomalyStudBottom) / 2))
             if kind == .arborBehind { add(anomalyBridge, A.bridge, place(center, below: Self.anomalyBridgeBelowAxle)) }
             // q1 in the same hole, turned round: its teeth towards the sphere, in the slot gear's.
             let axle = Self.turned(dials: dials.moonPointer, z: axleMiddle, out: A.q1Out)

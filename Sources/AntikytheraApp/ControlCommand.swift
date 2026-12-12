@@ -262,7 +262,7 @@ enum ControlCommand: Equatable {
             var distance: Fraction?
             if words.count == 2 {
                 guard words[0] == "carman-di-cocco", let value = LaunchOptions.sunDistance(words[1]) else {
-                    return .failure(CommandError("moon-phase carman-di-cocco takes a Sun distance from 2 to 1000"))
+                    return .failure(CommandError("moon-phase carman-di-cocco takes a Sun distance from \(ReconstructionOptions.sunDistanceRangeText)"))
                 }
                 distance = value
             }

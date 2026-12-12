@@ -39,6 +39,9 @@ public enum MoonPhaseAnomaly {
     public static var q1Out: Double {
         FrontDialLayout.q1Opening.along.lowerBound + FrontDialLayout.phaseClearance + FrontGearing.q1.thickness / 2
     }
+    /// How far the sphere's arbor stands out of q1's back, towards the center: "just a small
+    /// part of the arbor ... projects about 0.8 mm beyond the contrate gear" [CDC2016 §1].
+    public static let arborTip = 0.8  // [CDC2016 §1]
     /// The slot gear's axis along the pointer: as far beyond q1 as b0's axis is before it in the
     /// 2021 arrangement (`FrontDialLayout.q1Out`), so the same teeth mesh the same way, mirrored.
     public static var axisOut: Double { q1Out + FrontDialLayout.q1Out }

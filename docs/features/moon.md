@@ -91,7 +91,8 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   q1 faces the sphere because that is how it lies in Fragment C: the paper's case is that it
   was not put back the wrong way round, as Wright took it, but meant so, which needs two more
   gears to reach it from the Sun's axis [CDC2016 §2]. With this setting q1 stands in the same
-  hole in the disc, 1 mm nearer the center.
+  hole in the disc, 1 mm nearer the center, and the sphere's arbor passes through it and
+  stands 0.8 mm out of its back, as the paper measures the tip [CDC2016 §1].
 
   The paper gives the arrangement and no size or tooth count for u, x and y, so all are chosen
   here. 20 teeth each keeps both pairs equal. The slot gear is q1's size (module 0.48); the

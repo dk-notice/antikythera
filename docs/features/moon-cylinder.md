@@ -125,8 +125,8 @@ measured by eye at 7.9 pixels a millimeter from the dome's 12 mm radius), and no
 
 **With Carman & Di Cocco's phase gearing** (`--moon-phase carman-di-cocco`, in either
 arrangement; [moon.md](moon.md)): b0 is not drawn. q1 stands in the same hole 1 mm nearer the
-center, turned round, its teeth towards the sphere, and the sphere's arbor or rod reaches in to
-it. An input gear on the mean Sun's tube, a pin gear and a slot gear, all hypothetical, lie in
+center, turned round, its teeth towards the sphere, and the sphere's arbor or rod reaches in
+through it, 0.8 mm out of its back. An input gear on the mean Sun's tube, a pin gear and a slot gear, all hypothetical, lie in
 two layers below q1: under the disc with the rod on the front, and between q1's edge and the
 rim's edge, 0.1 mm from each, with the arbor behind. The two gears' stud stands 10.4 mm out, in
 the spacer's opening; it hangs from a bridge across the cheeks' inner ends, or, where the drum
