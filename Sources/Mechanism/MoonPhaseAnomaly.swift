@@ -68,12 +68,12 @@ public enum MoonPhaseAnomaly {
         [inputGearSpec, pinGearSpec, slotGearSpec].first { $0.label == label }
     }
 
-    /// The slot gear's middle below the sphere's arbor: at the middle of q1's band of teeth, as
-    /// b0's is (`FrontDialLayout.b0BelowAxle`).
+    /// The slot gear's middle below the sphere's arbor: where b0's is
+    /// (`FrontDialLayout.b0BelowAxle`), 0.5 mm in from q1's tips.
     public static var slotGearBelowAxle: Double { FrontDialLayout.b0BelowAxle }
     /// The input and pin gears' middle below the arbor: the next layer towards the dial, and
-    /// at least 0.1 mm under q1's edge, so q1 turns over them (since step 50, when q1's band of
-    /// teeth widened and the slot gear rose with its middle).
+    /// at least 0.1 mm under q1's edge, so q1 turns over them. With the slot gear 0.5 mm in from
+    /// q1's tips the two agree; the second guards a later change to either (step 50).
     public static var pinGearBelowAxle: Double {
         max(slotGearBelowAxle + thickness + layerGap, FrontGearing.q1.tipRadius + 0.1 + thickness / 2)  // chosen (step 43)
     }

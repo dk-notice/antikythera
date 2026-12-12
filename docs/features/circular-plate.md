@@ -87,7 +87,8 @@ gear so that at conjunction it points along the offset, away from the slot gear'
 
 **Studs.** Each pin-and-slot pair turns on a stepped stud fixed to the plate: a hub for the pin
 gear, which is the one nearer the plate, and on the hub's end, the offset o away, a stud for the
-slot gear. The pins are 1 mm in radius and the slots their travel plus 0.2 mm [FJ2012 §4.2.4]
+slot gear. The pins are 1 mm in radius and each slot reaches 0.1 mm past its pin at each end
+of its travel, the "minimum length + 0.2 mm" [FJ2012 §4.2.4]
 (step 50). The hub's radius is o plus 1 mm, so the stud fits on it: 7.58 mm for Mars, whose pin
 gear is a ring round it, 2.58 and 2.5 mm for Jupiter and Saturn. The pin, d from the hub's axis,
 passes outside the hub. Mars's and Jupiter's slot gears are two layers from their pin gears, so
@@ -222,7 +223,7 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 
 - **The plate's central hole 40 mm across,** Freeth & Jones's plate on the same pillars [FJ2012
   §4.2.2], where it had been 18 mm, just round the output tubes (chosen). Only the plate's: the
-  fixed 56 and its sub-plate keep their 9.0 mm bore round the tubes
+  fixed 56 and its sub-plate keep their bore round the tubes, 9.0 mm in radius (18 mm across)
   (`FrontLayout.outputTubeClearance`). Everything planted in the plate stands outside the hole
   (`CircularPlateLayoutTests/everythingPlantedInThePlateStandsOutsideItsHole`) (step 50).
 

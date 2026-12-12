@@ -137,10 +137,11 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   parts that turn on the central axis and so must pass over the Sun's post: with the 354 ring
   the lunar-day pointer, with the Dragon Hand the hand, then the Moon phase cylinder with the
   Moon pointer on its rim and the phase sphere at its edge, 25.2 mm out. The sphere is centered
-  on its arbor: by default the rod 2.85 mm above the disc's face, so the sphere stands on the
+  on its arbor: by default the rod 2.59 mm above the disc's face, so the sphere stands on the
   face, with q1 across the rod, mostly above the disc; with the arbor behind the disc
-  (`--moon-cylinder wright`) it lies half sunk in the disc's inside face, so half the sphere
-  shows above the disc through its hole and half of q1 is below. b0 lies below the disc,
+  (`--moon-cylinder wright`) its middle lies 0.19 mm in front of the disc's inside face, so a
+  little more than half the sphere shows above the disc through its hole, and about half of q1
+  is below. b0 lies below the disc,
   inside the rim, in both (step 16a; step 40; step 41: [moon-cylinder.md](moon-cylinder.md)). The Moon's parts stand so the lowest, the rim, is a gap
   above the golden sphere. Each optional pointer lifts them until the rim clears it by a gap, so
   without them the stack is unchanged.
@@ -149,7 +150,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   bronze against bronze; the window's label says the pale and gray parts are hypothetical or inferred.
 - **The center:** the nested output tubes, out to the Date tube's 8.8 mm [F2021-SI §3.4], all hollow, each
   ending in its ring's hub ([circular-plate.md](circular-plate.md)), and the central arbor, 4.2 mm across, comes through them as one shaft from b3 behind the Main Plate to the Moon phase cylinder ([back-gearing-3d.md](back-gearing-3d.md)); the mean Sun's
-  tube runs up through the Dragon Hand's disc (36 mm across, on the end of the nodes' tube) on to b0
+  tube runs up through the Dragon Hand's disc (37.6 mm across, on the end of the nodes' tube) on to b0
   inside the Moon phase cylinder, the arbor through a hole in b0 (step 19b) to its squared end in the cylinder's disc, and b0 turns the crown gear q1 in a hole in the
   disc, and q1 the phase sphere's arbor (b0 only with the 2021 phase gearing: Carman & Di Cocco's draws its own three gears and
   turns q1 round; q1 and the axle always) ([front-gearing.md](front-gearing.md)).
@@ -246,7 +247,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   astronomical clocks" [F2021-SI p.9]; Fig. 7 draws a ring of short rays round the sphere. A
   part of its own, "Sun's rays", hypothetical as the sphere; nothing engraved on the Sun's
   ring lies under it (`AgeOfTheMoonScaleTests/scaleStaysInItsPlaceOnTheRing`). Its shape and sizes, the 5 mm
-  sphere, the 3.6 and 1.7 mm stones and the 36 mm disc follow the figures and are tagged
+  sphere, the 3.6 and 1.7 mm stones and the 37.6 mm disc (36 until step 50 moved the spacer) follow the figures and are tagged
   chosen in `FrontDialLayout`.
 - Hypothetical pointers over the pale rings drawn darker gray, not pale, since pale on pale
   vanished in the renders (step 7b).

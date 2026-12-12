@@ -116,12 +116,15 @@ import Testing
         #expect(A.bridgeAlong.lowerBound - (A.q1Out + q1.thickness / 2 + 2 * q1.module) >= gap, "the bridge clear of q1")
         // Round the axis: the input gear inside the spacer, the two gears on the stud in its
         // opening, at the widest offset, and short of the sphere and the rim.
-        #expect(L.moonSpacerRadii.lowerBound - A.inputGearSpec.tipRadius >= 0.3)
+        // The spacer is a part-circle about a point `moonSpacerCenterOut` towards the sphere
+        // (step 50): nearest the axis on the far side.
+        let out = L.moonSpacerCenterOut
+        #expect(L.moonSpacerRadii.lowerBound - out - A.inputGearSpec.tipRadius >= 0.3)
         let widest = A.axisOffset(sunDistanceInMoonDistances: Fraction(ReconstructionOptions.sunDistanceRange.lowerBound))
         let open = L.moonSpacerOpening / 2 * .pi / 180
         for end in [L.moonSpacerRadii.lowerBound, L.moonSpacerRadii.upperBound] {
             // The spacer's end, at the opening's edge on the pin gear's side.
-            let corner = PlanePoint(x: -end * sin(open), y: end * cos(open))
+            let corner = PlanePoint(x: -end * sin(open), y: out + end * cos(open))
             #expect(corner.distance(to: PlanePoint(x: -widest, y: A.axisOut)) - A.pinGearSpec.tipRadius >= gap, "the pin gear clear of the spacer's end")
             #expect(corner.distance(to: PlanePoint(x: 0, y: A.axisOut)) - A.slotGearSpec.tipRadius >= gap)
         }

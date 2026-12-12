@@ -115,8 +115,9 @@ measured by eye at 7.9 pixels a millimeter from the dome's 12 mm radius), and no
 - **The face is plain** round the dome: only the squared hole and q1's hole, both under the dome.
 - **The rod** is 3.7 mm across and runs from q1 to the sphere's center, its middle 2.59 mm above
   the disc's front face, so it clears the face by 0.74 mm. It is the sphere's arbor: q1 is fixed on it.
-- **q1 and b0 stand 3.85 mm above the disc's inside face** (`FrontDialLayout.phaseRodRise`):
-  as high as b0 can go and still turn 0.3 mm under the disc. q1 still passes down through its
+- **The rod's middle, and q1 on it, stand 3.85 mm above the disc's inside face**
+  (`FrontDialLayout.phaseRodRise`), with b0 below: as high as b0 can go and still turn 0.3 mm
+  under the disc. q1 still passes down through its
   hole to b0.
 - **The sphere stands on the face,** its lowest 0.41 mm inside the disc (no seat is cut): 25.2 mm
   out, where Fig. 7's 28.8 mm falls when its 68.5 mm drum is scaled to 60 mm.
@@ -130,7 +131,8 @@ measured by eye at 7.9 pixels a millimeter from the dome's 12 mm radius), and no
   in its groove (none drawn), so the cross-pin passes 0.1 mm over it (`phaseArborSunk`, chosen).
 - **The cheeks** stand at Wright's 2.5 mm apart [W2006 p.326], with Carman & Di Cocco's sizes
   times 0.9 [CDC2016 §1]: each 2.88 mm wide and 1.08 mm high, from 9.0 to 18.0 mm out, ending
-  in a holder 3.96 mm long and 2.61 mm high, 0.54 mm narrower on the arbor's side. The cross-pin,
+  in a holder 2.61 mm high and 3.3 mm long (their 3.96, cut 0.1 mm short of Wright's smaller
+  sphere hole, chosen), 0.54 mm narrower on the arbor's side. The cross-pin,
   0.63 mm across, goes through the holders 0.99 mm from the disc, 1.89 mm past the holders'
   start, through a piece between them over the arbor.
 
@@ -140,7 +142,7 @@ center, turned round, its teeth towards the sphere, and the sphere's arbor or ro
 through it, 0.72 mm out of its back. An input gear on the mean Sun's tube, a pin gear and a slot gear, all hypothetical, lie in
 two layers: the slot gear level with q1's teeth and the other two below it, under the disc with
 the rod on the front and, with the arbor behind, between q1's edge and the rim's edge, 0.1 mm
-from each. The two gears' stud stands 10.4 mm out, in
+from q1's and 0.29 mm from the rim's. The two gears' stud stands 10.4 mm out, in
 the spacer's opening; it hangs from a bridge across the cheeks' inner ends, or, where the drum
 has no cheeks, from the disc's back.
 
@@ -208,7 +210,8 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
   in step 50, `PublishedSizesTests/theMoonCylinderIsCarmanAndDiCoccos`; the comparison is in
   `docs/testing.md`, "The parts audit").
 - b0 meshes q1's wider band at its old place, 0.5 mm in from q1's tips, not the band's middle,
-  so the rod on the front keeps its rise and its clearance over the thicker disc; the sphere on
+  so the rod on the front keeps its rise (3.85 mm above the inside face), its clearance over the
+  thicker disc 0.74 mm; the sphere on
   the rod sits 0.41 mm into the face (recommended, owner OK'd, 2026-12-12, step 50).
 - The cylinder at Wright's 60 mm and 6.3 mm, not IAM2016's 65 and 7 or the 69 mm of the 2021
   pictures (owner, 2026-12-10, step 30; built in step 40).
@@ -239,8 +242,8 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
 - The cylinder is always drawn, with the pointer and sphere fixed to it; the `dome` plates entry
   hides only the dome. Until step 40 it hid the flat Moon disc too (step 40).
 - The Moon's parts hang from `FrontDial.cylinderBack`, the disc's inside face, down to
-  `moonReach`, the rim (the sphere's arbor is `phaseAxleMiddle`, in that face or, as the rod,
-  3.85 mm above it); a new part inside the drum must stay above the rim's edge, and a change
+  `moonReach`, the rim (the sphere's arbor is `phaseAxleMiddle`, 0.19 mm in front of that face
+  (`phaseArborSunk`) or, as the rod, 3.85 mm above it); a new part inside the drum must stay above the rim's edge, and a change
   to the stack below must keep `FrontDialStackTests` passing. Carman & Di Cocco's gears are the
-  tightest fit: 0.1 mm above the rim's edge (`MoonPhaseAnomalyTests/gearsFitInsideTheCylinder`;
+  tightest fit: 0.1 mm under q1's edge and 0.29 mm above the rim's (`MoonPhaseAnomalyTests/gearsFitInsideTheCylinder`;
   their decisions are in [moon.md](moon.md)).

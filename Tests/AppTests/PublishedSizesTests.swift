@@ -10,12 +10,17 @@ import Testing
 /// each drawn part's own mesh, in its own frame, against the published number and its tolerance.
 /// A test of the constant alone would pass with a part drawn from some other number.
 @MainActor @Suite struct PublishedSizesTests {
-    /// Every vertex of the mesh drawn for the part named `name`, in the part's own frame.
-    static func vertices(of name: String, options: ReconstructionOptions = .standard) throws -> [SIMD3<Float>] {
+    /// Every vertex of the mesh drawn for each part named, in the part's own frame: the scene's
+    /// parts are listed once for all of them.
+    static func vertices(of names: [String], options: ReconstructionOptions = .standard) throws -> [String: [SIMD3<Float>]] {
         let (renderer, scene) = try SharedScene.get()
-        let part = try #require(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options).first { $0.name == name },
-                                "\(name) isn't drawn")
-        return renderer.uploadedMesh(part.item.mesh).positions
+        let parts = scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options)
+        var found: [String: [SIMD3<Float>]] = [:]
+        for name in names {
+            let part = try #require(parts.first { $0.name == name }, "\(name) isn't drawn")
+            found[name] = renderer.uploadedMesh(part.item.mesh).positions
+        }
+        return found
     }
 
     static func span(_ values: [Float]) -> Double { Double(values.max()! - values.min()!) }
@@ -24,27 +29,30 @@ import Testing
     /// The Circular Plate's central hole, 40.0 mm across [FJ2012 §4.2.2], and the planets' pins,
     /// "1 mm in radius" [FJ2012 §4.2.3, §4.2.4].
     @Test func theFrontPlatesHoleAndPinsAreFreethAndJoness() throws {
-        #expect(abs(Self.radii(try Self.vertices(of: "Circular Plate")).min()! - 20.0) < 1e-3)
-        for name in ["true Sun pin"] + FrontGearing.superiorPlanets.map({ Connections.planetPart($0, "pin") })
-            + [Planet.Name.mercury, .venus].map({ Connections.planetPart($0, "pin") }) {
-            #expect(abs(Self.radii(try Self.vertices(of: name)).max()! - 1.0) < 1e-3, "\(name)")
+        let pins = ["true Sun pin"] + FrontGearing.superiorPlanets.map({ Connections.planetPart($0, "pin") })
+            + [Planet.Name.mercury, .venus].map({ Connections.planetPart($0, "pin") })
+        let drawn = try Self.vertices(of: ["Circular Plate"] + pins)
+        #expect(abs(Self.radii(drawn["Circular Plate"]!).min()! - 20.0) < 1e-3)
+        for name in pins {
+            #expect(abs(Self.radii(drawn[name]!).max()! - 1.0) < 1e-3, "\(name)")
         }
     }
 
     /// b1's central disk 1.1 ± 0.3 mm thick on Fragment A's CT (ours, step 46), inside the
     /// 1.2 mm that disk and rivets take together [F2021-SI §6.2.2].
     @Test func b1sCentralDiskIsTheCTs() throws {
-        let thickness = Self.span(try Self.vertices(of: "central disk").map(\.z))
+        let thickness = Self.span(try Self.vertices(of: ["central disk"])["central disk"]!.map(\.z))
         #expect(abs(thickness - 1.1) < 1e-3 && thickness < 1.2)
     }
 
     /// The case's walls "about 6.0 mm" thick [P1974 p.15], and wood against the Main Plate's
     /// side edges out to the wall [W2006 p.324].
     @Test func theCaseIsPricesAndWrights() throws {
-        let walls = try Self.vertices(of: "case")
+        let drawn = try Self.vertices(of: ["case", "Main Plate batten"])
+        let walls = drawn["case"]!
         #expect(abs(Double(walls.map(\.x).max()!) - (Case.inside.maxX + 6.0)) < 1e-3)
         #expect(abs(Double(walls.map(\.x).min()!) - (Case.inside.minX - 6.0)) < 1e-3)
-        let batten = try Self.vertices(of: "Main Plate batten")
+        let batten = drawn["Main Plate batten"]!
         // Beside each edge, a face at the plate's edge reaching its front face.
         for edge in [Frame.mainPlate.maxX, Frame.mainPlate.minX] {
             #expect(batten.contains { abs(Double($0.x) - edge) < 1e-3 && abs(Double($0.z) - BackLayout.mainPlateFront) < 1e-3 },
@@ -54,12 +62,11 @@ import Testing
 
     /// The Moon phase cylinder's sizes measured on Fragment C's CT by Carman & Di Cocco, times
     /// the 0.9 of their note 8 [CDC2016 §1]: the disc 1.4 mm thick, the cheeks 1.2 high and
-    /// their holders 2.9, the cheeks 3.2 wide beside Wright's 2.5 mm gap, the spacer 14.2 to
-    /// 16.4 mm about a point 4.2 mm out towards the sphere. With the arbor behind the disc,
-    /// where the cheeks are.
+    /// their holders 2.9, the cheeks 3.2 wide beside Wright's 2.5 mm gap. With the arbor behind
+    /// the disc, where the cheeks are. (The spacer's mesh: `FrontDialShapeTests`.)
     @Test func theMoonCylinderIsCarmanAndDiCoccos() throws {
         let behind = ReconstructionOptions(moonCylinder: .arborBehind)
-        let cylinder = try Self.vertices(of: "Moon phase cylinder", options: behind)
+        let cylinder = try Self.vertices(of: ["Moon phase cylinder"], options: behind)["Moon phase cylinder"]!
         #expect(abs(Double(cylinder.map(\.z).max()!) - 1.4 * 0.9) < 1e-3, "the disc")
         // The cheeks and holders: what stands behind the disc's inside face inside the rim.
         let inside = FrontDialLayout.moonCylinderRadius - FrontDialLayout.moonCylinderWall - 1e-3
@@ -70,9 +77,6 @@ import Testing
         let cheekTop = Float(-1.2 * 0.9)
         let cheekOuter = Double(fittings.filter { abs($0.z - cheekTop) < 1e-4 }.map(\.x).max()!)
         #expect(abs(cheekOuter - (2.5 / 2 + 3.2 * 0.9)) < 1e-3, "the cheeks' outside")
-        let spacer = try Self.vertices(of: "Moon phase cylinder spacer", options: behind)
-        let about = spacer.map { Double(simd_length(SIMD2($0.x, $0.y - Float(4.2 * 0.9)))) }
-        #expect(abs(about.min()! - 14.2 * 0.9) < 1e-3 && abs(about.max()! - 16.4 * 0.9) < 1e-3)
     }
 
     /// The back dials' month names "about 1.2 mm" high [FJ2012 §1] wherever a cell has room for

@@ -52,7 +52,7 @@ public enum LunarTable {
     /// that takes just one tooth (`GearShape.slotMouth`), so it is drawn at 1.64, the widest that
     /// leaves the neighbors' roots whole, near the CT's lower bound (recommended, owner OK'd,
     /// 2026-12-12; until step 50, 1.6, chosen).
-    public static let slotWidth = 1.64  // measured on the CT (ours, step 46): 1.8 ± 0.15, narrowed to k2's tooth root
+    public static let slotWidth = 1.64  // chosen: the widest k2's tooth root allows, inside the CT's 1.8 ± 0.15 (ours, step 46) (step 50)
     /// The lost piece that closed the slot's outer end, carrying k2's missing tooth [W2005b
     /// p.61].
     public static let closingPiece = "k2 slot closing piece"

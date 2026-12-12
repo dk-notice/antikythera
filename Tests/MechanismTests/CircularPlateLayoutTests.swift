@@ -60,11 +60,10 @@ import Testing
         }
     }
 
-    /// The plate's central hole is Freeth & Jones's, 40.0 mm across [FJ2012 §4.2.2], and every
-    /// arbor and stud planted in the plate stands on its metal, outside the hole: the hole was 18
-    /// mm across until step 50, so a part planted inside 20 mm would now float.
+    /// Every arbor and stud planted in the plate stands on its metal, outside its central hole,
+    /// Freeth & Jones's 40.0 mm [FJ2012 §4.2.2]: the hole was 18 mm across until step 50, so a
+    /// part planted inside 20 mm would now float.
     @Test func everythingPlantedInThePlateStandsOutsideItsHole() {
-        #expect(FrontLayout.circularPlateHole * 2 == 40.0)
         var planted: [(name: String, axis: PlanePoint, radius: Double)] = [
             ("gear 52", CircularPlateLayout.axis52, FrontGearLayout.arborRadius),
             ("true Sun 56", CircularPlateLayout.trueSunAxis, FrontGearLayout.arborRadius),

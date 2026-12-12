@@ -290,7 +290,12 @@ public enum FrontDialLayout {
     public static let moonCheeksAlong = (10.0 * cdcScale)...(20.0 * cdcScale)  // [CDC2016 §1]
     public static let moonHolderLength = 4.4 * cdcScale, moonHolderHeight = 2.9 * cdcScale  // [CDC2016 §1]
     public static let moonHolderNarrower = 0.6 * cdcScale  // [CDC2016 §1]: on the side towards the arbor
-    public static var moonHoldersAlong: ClosedRange<Double> { moonCheeksAlong.upperBound...(moonCheeksAlong.upperBound + moonHolderLength) }
+    /// The holders end 0.1 mm short of the sphere's hole: Wright's 7.6 mm hole begins 21.4 mm out,
+    /// before their ball window, where Carman & Di Cocco's end, so they are drawn 3.3 mm long, not
+    /// 3.96 (chosen, step 50).
+    public static var moonHoldersAlong: ClosedRange<Double> {
+        moonCheeksAlong.upperBound...min(moonCheeksAlong.upperBound + moonHolderLength, moonSphereRadiusOut - moonSphereHoleDiameter / 2 - 0.1)
+    }
     public static let moonCheekPinRadius = 0.7 / 2 * cdcScale  // [CDC2016 §1]
     /// The pin's middle: along the pointer, and its depth below the disc's inside face.
     public static let moonCheekPinAlong = 20.0 * cdcScale + 2.1 * cdcScale, moonCheekPinDepth = 1.1 * cdcScale  // [CDC2016 §1]
@@ -467,10 +472,11 @@ public enum FrontDialLayout {
     /// The Dragon Hand's disc, fixed on the end of the nodes' tube, as [F2021 Figs. 5b, 6f] draw
     /// it (step 42; from step 19b a hub 1.0 mm round the tube): its hole that tube's bore, which
     /// the mean Sun's tube passes up through to b0. On Fig. 6f it is about 0.61 of the drum
-    /// across (280 pixels against 460, in perspective, by eye): 36 mm on this 60 mm drum, so it
-    /// reaches past the Moon phase cylinder's spacer, which stands on it. From the front the
-    /// cylinder hides it.
-    public static let dragonDiscRadius = 18.0  // chosen: as [F2021 Fig. 6f] draws it against the drum (step 42)
+    /// across (280 pixels against 460, in perspective, by eye): about 36 mm on this 60 mm drum.
+    /// Drawn 37.6 mm across, so it reaches 1 mm past the Moon phase cylinder's spacer, which
+    /// stands on it and since step 50 reaches 17.8 mm from the axis (18.0 until then). From the
+    /// front the cylinder hides it.
+    public static let dragonDiscRadius = 18.8  // chosen: about as [F2021 Fig. 6f] draws it against the drum, 1 mm past the spacer (step 42; step 50)
     public static var dragonHub: ClosedRange<Double> {
         FrontGearLayout.tubeBore(.nodes)...dragonDiscRadius
     }

@@ -130,9 +130,13 @@ import simd
         // [W2006 p.328], and clear of q1's hole.
         let diagonal = L.moonCylinderSquareHole * 2.0.squareRoot()
         #expect(abs(diagonal - 2 * BackLayout.centralArborRadius) < 0.5)
-        #expect(opening.along.lowerBound - L.moonCylinderSquareHole / 2 > 0.5)
+        // The hole is turned 19.5° (step 50), so it reaches out by half its side times cos + sin.
+        let turn = L.moonCylinderSquareHoleTurn * .pi / 180
+        #expect(opening.along.lowerBound - L.moonCylinderSquareHole / 2 * (cos(turn) + sin(turn)) > 0.5)
         #expect(L.moonCheeksAlong.lowerBound - opening.along.upperBound > 0.5)
-        #expect(L.moonSphereRadiusOut - L.moonSphereHoleDiameter / 2 - L.moonCheeksAlong.upperBound > 0.5)
+        // The holders, the cheeks' outer ends, stop short of the sphere's hole.
+        #expect(L.moonSphereRadiusOut - L.moonSphereHoleDiameter / 2 - L.moonHoldersAlong.upperBound >= 0.1 - 1e-9)
+        #expect(L.moonHoldersAlong.upperBound - L.moonCheekPinAlong > L.moonCheekPinRadius, "the pin inside the holders")
         #expect(L.moonCheekHeight < L.moonCylinderRimHeight)
         #expect(L.moonPointer.from > rimInside && L.moonPointer.from < L.moonCylinderRadius)
         #expect(L.moonPointer.thickness <= L.moonCylinderDiscThickness)
