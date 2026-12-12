@@ -97,7 +97,9 @@ margin. Each line's first surviving letter (or trace) is placed where it was mea
   broken left edge at each line, its height read from the figure's line numbers. The scale is
   from their spacing (12.12 pixels a line, at 2.6 mm), and the figure is turned 1.7° to set the
   lines level. The results are `FrontCoverInscription.firstLetterOffsets`, in millimeters from
-  line 33's.
+  line 33's. NYU's PTMs of Fragment G (11–16), relit at a low light, show the lines as rows but
+  too faintly to tell one from another, so the figure is measured instead; NYU's 3D model of
+  Fragment G has IAM2016's proportions, 115 × 94 mm.
 - **Checked:** on the upper lines (1 to 13), each line's letters fill the plate's measured width
   to within about three letters, so the text runs to the broken edge. Lower right, lines end 5 to
   12 letters short of the plate's edge, where the surface "tapers to complete smoothness"
@@ -137,62 +139,24 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
 - `Sources/Mechanism/IAM2016Translations.swift`: the English (CC BY-NC 4.0, step 27j)
 - `scripts/relight-ptm.swift`: relights NYU's PTMs of the fragments ([ASSETS.md](../../ASSETS.md))
 
-## How it was checked
-
-- `FrontCoverInscriptionTests`:
-  - `eachLineShowsWhatSurvives`: every line's drawn letters are those IAM2016 prints outside its
-    brackets, taken from the edition separately from the typed lines.
-  - `eachLetterStandsInItsPlace`: each surviving letter drawn once, in order, at its place times
-    its line's pitch from the line's start, read from the front; 43 lines placed.
-  - `lettersReadFromTheFront`: Γ's bar reaches right of its stem, towards larger x.
-  - `everyLetterIsOnTheCover`: every point of every letter on the cover's plate, at least
-    2 mm from its left and right edges.
-  - `lettersDontTouch`: no two letters' boxes overlap.
-  - `noNumeralIsBarredOnTheBronze`: no letter drawn with a bar, in Greek (restored letters too)
-    or English, and no bar typed in the lines. Until step 29 the edition's bars were drawn, and
-    `barsSitOverTheirOwnLetters` kept each over its own letters.
-  - `linesStandWhereMeasured`: 2.6 mm spacing; line 1 the plate's 7th of 49, the block centered;
-    line 33's start at the margin; each line's first place at its measured offset.
-  - `longLinesAreNarrowedToFit`: only the lines whose last place would pass the margin are
-    narrowed, each to end at it, by no more than 10%: lines 7, 9, 13, 15, 16 and 29, to 94%, 92.4%,
-    96.2%, 99%, 99.2% and 96.6% of the pitch (step 27e; before it, lines 15 and 16 only).
-- In English (step 27j): `everyLetterIsOnTheCover` and `lettersDontTouch` run in both languages;
-  `LongInscriptionEnglishTests` checks each English line's start and size, the bracketed words
-  restored (GREATEST in line 2, SUN in line 9), and the untranslated lines in Greek
-  ([english-lettering.md](english-lettering.md)).
-- `CoverClearanceTests/everythingStaysClearOfTheCovers`: the letters set into the cover's outside
-  face, standing 0.05 mm proud of it, behind the moulding's lip.
-- Rendered from the front with the cover shown, and looked at in a window through the control
-  channel, close up and exploded: the text reads the right way round over the dial, in Fragment
-  G's shape, line 1 at the upper right and lines 37–43 at the lower left; exploded, the letters
-  go with the cover (one-off, step 26b).
-- The typed lines checked against the edition's text by a second route (the brackets, accents,
-  traces and blanks stripped from the printed lines by a script): all 43 lines agree (one-off,
-  step 26b).
-- Checked against a second figure, the 2021 team's own CT composite of the same fragments
-  [F2021 Fig. 1b], with its line numbers and 5 cm scale bar: the plate's broken left edge traced
-  at each line, measured from the mean of lines 8–15 on both figures. Fragment G's lines 5–31
-  agree with IAM2016 Fig. 6.1, mostly within 2 mm (up to 3.3) where the edge is clear of the
-  figure's drawn outlines. Fragment 29's pieces don't: F2021 joins them to G further right,
-  about 4 mm at line 33 and up to about 10 mm at line 38. IAM2016's placement is kept (owner,
-  2026-12-09) (one-off, step 27b).
-- NYU's PTMs of Fragment G (11–16), relit at a low light: the lines show as rows, but too faintly
-  to tell one line from another, so the measuring was done on IAM2016's Fig. 6.1. NYU's 3D model
-  of Fragment G has IAM2016's proportions, 115 × 94 mm (one-off, step 26b).
-
-## Not checked
-
-- Each offset is good to about a pixel of Fig. 6.1 (0.2 mm), plus however much a letter at the
-  break sits in from it; the check against F2021 Fig. 1b (above) agrees to about 2 mm on
-  Fragment G.
-- The text against a second edition: only IAM2016's is typed in.
+- Tests: `FrontCoverInscriptionTests` (each line shows what IAM2016 prints outside its brackets,
+  taken from the edition apart from the typed lines; each letter in its place, read from the
+  front; on the cover 2 mm from its edges and not touching, in both languages; no numeral barred;
+  lines where measured; `longLinesAreNarrowedToFit`), `LongInscriptionEnglishTests` (the English
+  lines' starts and sizes, the bracketed words restored, the untranslated lines in Greek),
+  `CoverClearanceTests/everythingStaysClearOfTheCovers` (the letters 0.05 mm proud of the outside
+  face, behind the moulding's lip).
 
 ## Known limits
 
-- The two composites join Fragment 29 to Fragment G differently (above). Line 33, on
-  Fragment 29, sets the margin, so by F2021's join Fragment G's lines would all stand about 4 mm
-  further left on the cover, and Fragment 29's lines further right of them than drawn here, by up
-  to about 10 mm (line 38).
+- Each offset is good to about a pixel of Fig. 6.1 (0.2 mm), plus however much a letter at the
+  break sits in from it.
+- The two composites, IAM2016 Fig. 6.1 and the 2021 team's F2021 Fig. 1b (traced at each line
+  from the mean of lines 8–15 on both), agree on Fragment G's lines 5–31 mostly within 2 mm (up
+  to 3.3) where the edge is clear of the figures' drawn outlines, but join Fragment 29 to
+  Fragment G differently. Line 33, on Fragment 29, sets the margin, so by F2021's join Fragment
+  G's lines would all stand about 4 mm further left on the cover, and Fragment 29's lines further
+  right of them than drawn here, by up to about 10 mm (line 38).
 - Restored letters show only in the evidence view's tint ([evidence-view.md](evidence-view.md)).
 - The English is 1.7 mm against the Greek's 2.0 mm, for its punctuation.
 - At 2.2 mm a letter the restored endings of lines 7, 9, 13 and 29 would run 3 to 8 mm past the
@@ -204,6 +168,7 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
   only the dotted Θ is drawn ([lettering.md](lettering.md)).
 - The lines lost before line 1 and after line 43 are not drawn: their text is not known. The two
   fragments the editors could not place (42 and 51) are not drawn.
+- The text isn't checked against a second edition: only IAM2016's is typed in.
 
 ## Decisions
 

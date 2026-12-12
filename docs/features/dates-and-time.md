@@ -54,36 +54,14 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
 - `Sources/Mechanism/Fraction.swift`, `Moment.swift`, `CalendarDate.swift`, `Epoch.swift`
 - `Sources/AntikytheraApp/Readout.swift` (the clock's date as a moment)
 
-## How it was checked
-
-- `CalendarDateTests/datesGiveMeeussJulianDays` and `julianDaysGiveMeeussDates`: 17 worked
-  examples from Meeus [M1998 ch.7, Table 7.a and examples], from 4713 BC to AD 2000, both ways.
-- `CalendarDateTests/everyDayRoundTripsAndFollowsTheDayBefore`: every day from 600 BC to AD 2200
-  converts back to itself and follows the day before, across month, year, century and calendar
-  boundaries.
-- `addingMonthsKeepsTheDayAndTime`: BC to AD, short months, Julian and Gregorian leap years, the
-  1582 gap, before Julian day 0, past the latest year, a huge month count without a trap.
-- `refusesYearsOutsideItsRange`: 4713 BC January 1 and AD 999,999 December 31 23:59:59 are
-  accepted; the day before the first and the moment after the last (year 1,000,000) refused,
-  typed or built.
-- The limit's margin: with any setting off its default, `--readout` trapped at year
-  800,000,000,000,000,000 and not at 10^17; with the limit raised to the first,
-  `ControlChannelTests/computesAtBothEndsAndRefusesPastTheLatest` crashed (one-off, step 9b).
-- `gregorianReformSkipsTenDays`, `leapDaysFollowEachCalendarsRule`,
-  `readsAndWritesTheCommandLineForm`, `roundsToTheNearestSecondAcrossMidnight`.
-- `EpochTests/epochIsTheFirstFullMoonAt1321UT` and
-  `ReadoutTests/epochReadsAsTheFirstFullMoonWithTheDatePointerOnTheMeanSun`: the epoch is −204-05-12 13:21 UT, JD
-  1646679.05625.
-- `FractionTests`: lowest terms, floors of negative numbers, exact arithmetic.
-- `ReadoutTests/systemDatesBecomeJulianDays`: 2000-01-01 12:00 UT from the clock is JD 2451545.
-- The epoch date's 0h Julian day, 1646678.5, worked by hand from Meeus's year −122 January 1
-  (123 BC, JD 1676497.5): 29,951 days back to −204 January 1 (82 years, 21 of them leap), then
-  132 days on to May 12 (one-off, step 1).
-
-## Not checked
-
-- Dates before 4713 BC (Julian day 0) or after AD 999,999 are refused, so nothing outside is
-  tested.
+- Tests: `CalendarDateTests` (Meeus's worked examples [M1998 ch.7, Table 7.a] both ways, every
+  day from 600 BC to AD 2200 round trip, adding months, the 1582 reform, leap days, the written
+  form, rounding to the second, years outside the range refused),
+  `ControlChannelTests/computesAtBothEndsAndRefusesPastTheLatest` (both ends of the range
+  computed with every setting), `EpochTests/epochIsTheFirstFullMoonAt1321UT` and
+  `ReadoutTests/epochReadsAsTheFirstFullMoonWithTheDatePointerOnTheMeanSun` (the epoch),
+  `FractionTests` (lowest terms, floors of negative numbers, exact arithmetic),
+  `ReadoutTests/systemDatesBecomeJulianDays` (the clock's date as a Julian day).
 
 ## Known limits
 
@@ -91,6 +69,8 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
   follows). The sky tests need none: JPL's positions are fetched in UT (`scripts/fetch-sky.py`),
   and NASA's eclipse canon carries its own ΔT (`EclipseRecordTests`).
 - Whole seconds in dates; a moment itself can be finer.
+- Dates before 4713 BC (Julian day 0) or after AD 999,999 are refused, so nothing outside that
+  range is tested.
 
 ## Decisions
 
@@ -98,3 +78,6 @@ A date that doesn't exist (`2026-02-30`, `1582-10-10`, `-203-02-29`) is refused.
 - Exact fractions, not floating point, for every moment: no dial can drift from rounding
   (`CLAUDE.md`, "Exact arithmetic").
 - The epoch is FM1's real time, 13:21 UT, not 0h UT (owner, 2026-12-06).
+- Dates end at AD 999,999, well short of where the 128-bit arithmetic traps: with a setting off
+  its default, `--readout` trapped at year 800,000,000,000,000,000 and not at 10^17, and a limit
+  raised that far crashed the control channel's test at both ends (step 9b).

@@ -126,64 +126,22 @@ setting picks.
   `Viewer.swift`, `ControlCommand.swift`, `LaunchOptions.swift`, `SavedSettings.swift`,
   `SettingsPanel.swift`, `AntikytheraApp.swift` (the View menu), `Movie.swift`.
 
-## How it was checked
-
-- `EnglishLetteringTests`: every Metonic month's narrow, wide and short lines spell its name as
-  `MetonicCalendar` writes it; each Greek letter's Latin letters; lost letters carried into
-  English in all 235 cells (cell 1: PHOINI's OINI restored); YR in each year's first month only;
-  each dial's English against the edition's translation; each English line where its Greek line
-  is, marked English (the index letters left Greek); the glyphs' MOON and SUN with the Greek index
-  letter, even a Σ; a word for a word keeping its share of what is lost.
-- Run in both languages: `BackInscriptionTests` (every month inside its cell and clear of both
-  slots, the skipped days, the Games and Exeligmos dials, the small dials clear of the
-  skipped-day strip), `GlyphMarkTests/everyMarkStaysInsideItsCell`,
-  `RingMarkingsTests/eachAgeOfTheMoonNumberIsInItsDay`, `MarkingSplitTests` (surviving and lost
-  letters make the whole line).
-- `BackInscriptionTests/englishCellLinesStayReadable`: no English cell line squeezed below 70% of
-  its width (the Greek's worst is 77%).
-- `FrontDialWordsTests`: each sign's and month's name, either language, within its sector and
-  band, measured on the letters' outlines.
-- `LetteringFontTests/englishLettersComeFromTheFontAsTheyAre`: every English character is a glyph
-  of the font, and an English line's 2 is the font's digit.
-- `ControlChannelTests`, `LaunchOptionsTests/letteringIsGreekUnlessAskedFor`,
-  `SavedSettingsTests/everySettingComesBackAtTheNextLaunch`: the command, the option and the
-  saved setting.
-- `ReferenceImageTests` unchanged: the Greek default draws as before.
-- Rendered both faces in both languages and looked: every word in its place. This caught the
-  hooked alpha drawn for English 2s, and showed "YEAR 2" squeezed to 55% in cell 14, hence "YR"
-  (one-off, step 27h).
-- The live window (`--control`): `lettering english`, captures of both faces, the tint showing
-  THOTH and MESORE (unread) in blue and CLAWS in bronze, `lettering latin` refused (one-off,
-  step 27h).
-- The Back Plate Inscription's English: its own page's tests and checks
-  ([back-plate-inscription.md](back-plate-inscription.md), step 27i).
-- The other three's English (step 27j): `LongInscriptionEnglishTests` (each English line starts
-  where its Greek does; none squeezed below 70% nor drawn below 75% of its Greek's height; the
-  restored words are the brackets', ZEUS and KRONOS alone on the Back Cover; untranslated lines and
-  index letters stay Greek, restored ones restored);
-  `EnglishLetteringTests/iam2016TranslationsAsCorrected` (every key a line the code has, the three
-  misprints corrected, no Latin names) and `aLeadingGapIsKeptAsRoom`; and in both languages
-  `BackCoverInscriptionTests` and `FrontCoverInscriptionTests` (`everyLetterIsOn…`,
-  `lettersDontTouch`), `ParapegmaInscriptionTests` (`everyLetterIsOnItsPlateClearOfTheRivets`,
-  `lettersDontTouch`), `CutawayTests/everyDrawnMeshIsClosed`.
-- Moving the Back Plate's fitting into `EnglishLettering.fitted`: its English lettering (32 English lines and the
-  index rows' 19 Greek letters) written out before and after, identical (one-off, step 27j).
-- The Front Cover's English at 2.0 mm failed `FrontCoverInscriptionTests/lettersDontTouch` on 10
-  pairs of lines, each with a comma or parenthesis; the font measured a comma's tail at 0.32 of the
-  capitals' height below them, a parenthesis 0.17 above and below; at 1.7 mm it passes (one-off,
-  step 27j).
-- Rendered at 3000 × 3000 in English, with and without the tint: the Front Cover over the dial,
-  the Parapegma Plates, the Back Cover exploded. Each line where its Greek is, the restored words
-  (GREATEST, SPHOROS, 584, the Parapegma's restored phrases and index letters) blue only with the
-  tint, the untranslated lines in Greek (one-off, step 27j).
-
-## Not checked
-
-- How the Settings panel's segmented control and the View menu item look and feel (by hand).
-- Whether the English reads well at a normal viewing distance (by eye).
-- The Back Cover's Part I in English: in the renders it is mostly behind the gearing, and a
-  cutaway cuts the cover too; its lines are placed by the same code as Part II's, which reads
-  well, and tested the same way.
+- Tests: `EnglishLetteringTests` (month names spelled across their lines, lost letters carried
+  letter for letter, YR, each dial against the edition's translation, each English line where its
+  Greek is, the glyphs' MOON and SUN; `iam2016TranslationsAsCorrected`, `aLeadingGapIsKeptAsRoom`),
+  `LongInscriptionEnglishTests` (the three IAM2016 inscriptions' English: starts, sizes, restored
+  words, untranslated lines and index letters left Greek), `FrontDialWordsTests` (each sign's and
+  month's name within its sector, either language), `BackInscriptionTests/englishCellLinesStayReadable`
+  (no English cell line squeezed below 70%; the Greek's worst is 77%),
+  `LetteringFontTests/englishLettersComeFromTheFontAsTheyAre` (an English 2 is the font's digit);
+  run in both languages: `BackInscriptionTests`, `GlyphMarkTests/everyMarkStaysInsideItsCell`,
+  `RingMarkingsTests/eachAgeOfTheMoonNumberIsInItsDay`, `MarkingSplitTests`,
+  `BackCoverInscriptionTests`, `FrontCoverInscriptionTests`, `ParapegmaInscriptionTests`,
+  `CutawayTests/everyDrawnMeshIsClosed`; the setting: `ControlChannelTests`,
+  `LaunchOptionsTests/letteringIsGreekUnlessAskedFor`,
+  `SavedSettingsTests/everySettingComesBackAtTheNextLaunch`; `ReferenceImageTests` (the Greek
+  default unchanged). The Back Plate Inscription's English is tested on its own page
+  ([back-plate-inscription.md](back-plate-inscription.md)).
 
 ## Known limits
 
@@ -198,6 +156,11 @@ setting picks.
 - The layout drawings (`--layout`) are Greek only.
 - Both languages' meshes for the dials' words and the four long inscriptions are built at launch, twice what Greek alone needs
   (launch time not measured).
+- Not verified by hand: how the Settings panel's segmented control and the View menu item look
+  and feel, and whether the English reads well at a normal viewing distance.
+- Not verified by eye: the Back Cover's Part I in English, mostly behind the gearing in renders
+  (a cutaway cuts the cover too). Its lines are placed by the same code as Part II's, which reads
+  well, and tested the same way.
 
 ## Decisions
 

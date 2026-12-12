@@ -1,8 +1,8 @@
 # Build plan
 
 What gets built, in order. Each step ends with something the owner can see or try (or a measured
-result), committed. How a finished feature works, how it was checked and why it is built that way
-is on its page in `docs/features/`; what a step did is in its merge commit
+result), committed. How a finished feature works, which tests guard it and why it is built that way
+is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
 **Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 45 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 46 (the parts audit); it ends with
@@ -202,9 +202,7 @@ The whole machine:
   a numbered step: what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
   step 47": one-train view drawing a part's pins and rivets, and the docs pictures the front
   half's steps left stale (`layout-front.svg`, `crank.png`, `ring-markings.png`, the front
-  dial's pictures, the cutaway picture, and those step 38 left: `docs/tweaks.md`), so v0.6 ships with current pictures; and the feature
-  pages' "How it was checked" and "Not checked" sections folded into "Files" and "Known limits"
-  (template update `83828bd`).
+  dial's pictures, the cutaway picture, and those step 38 left: `docs/tweaks.md`), so v0.6 ships with current pictures.
 - **47 — Batch-end checks and v0.6.**
 
 ### Batch 7 (v1.0) — Ready for release

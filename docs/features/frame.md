@@ -71,7 +71,7 @@ arbors stay.
   295°–329°. The CT's readings overlap on the right (50°–82° and 77°–135°) and on the left
   (255°–310° and 280°–332°); since the strips lie in one ring, each pair is drawn meeting at
   the middle of its overlap. The upper-left strip stops at 329°, 3° short of its reading, to
-  clear m1.
+  clear m1: at 332° it came within 0.3 mm of m1's teeth.
 - **d2's spacer** (`Frame.dSpacerRadii`, `dSpacerArc`): a ring 24.6–27.6 mm out from d, under
   d2's rim, from the Main Plate's back face to d2's front face (1.42 mm). It is open 100° towards e, where
   e1 turns beside it [F2021-SI Fig. S16c]. Its radii, the opening's width and its side are chosen.
@@ -95,58 +95,25 @@ arbors stay.
 - `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift` (`main`), `SavedSettings.swift`,
   `ExplodedView.swift` (spacers join layers)
 
-## How it was checked
-
-- `FrameTests/mainPlateStandsBetweenM1AndM2`: b1, b2, c1, c2, d1, l1, l2 and m1 stand in front
-  of the plate and every other back gear behind it, none cutting into it, and the back plate
-  behind the Main Plate.
-- `FrameTests/everyArborIsHeldByTheMainPlate`: every arbor but f's runs at least 0.5 mm into
-  the plate, none ends on its front face, and each stands on the plate. Holes are drilled for b,
-  c, d, l and m. f's arbor runs to the back plate's middle. The fixed tube starts at the plate's
-  front face.
-- `FrameTests/arborsPassClearOfOtherGears`: each arbor along its whole drawn length clears every
-  gear on another axis in the depths it runs through. This test found f's arbor running through
-  d2 before f was moved to the back plate.
-- `FrameTests/everyGearLiesOnTheMainPlate`, `bracketsHoldDownB1sTeeth`,
-  `bracketsClearThePillarsAndTheCrank` (every pillar's footprint inside the lips; no bracket
-  within a1's width beside 3 o'clock).
-- `FrameTests/spacersFormOneRingUnderB1sInnerRim`: each spacer 51 to 58 mm from b, across the
-  rim's inner edge, the riveted ones 4 to 5 mm across and the others 2 to 3, end to end without
-  overlapping, each inside its reading on the CT and within 15° of its ends, as tall as the gap
-  from the Main Plate to b1's back; each bracket within 1.5° of a direction found on the CT.
-- `FrameTests/spacersAndBracketsClearTheGearsInFrontOfThePlate`: points every half degree along
-  each spacer and every 0.25 mm round each bracket stay more than 0.3 mm from every tip circle and
-  shaft in that depth (m1, l2, c1, d1, b2 among them). `dSpacerClearsWhatTurnsBesideIt`: the same
-  for d2's spacer, with e1 beside it.
-- `BackPlateShapeTests/plateIsTheRectangleLessTheSlot`: the back plate's area, less its spiral slot and its five holes.
-- `SavedSettingsTests/aPlateListKeptBeforeTheMainPlateShowsIt`; `LaunchOptionsTests`,
-  `ControlChannelTests/platesCommandShowsAndHidesThePlates` with `main`;
-  `ConnectionAuditTests`, `OneTrainTests/nothingInATrainFloats` with the Main Plate as a holder.
-- `ExplodedViewTests` and `CutawayTests` pass with the new parts. With the spacers counted as
-  layer parts, the exploded view merged layers 1 and 2 into one. The review caught it, and the
-  spacers now join layers (one-off, step 22).
-- `ReferenceImageTests` back-quarter-year re-approved, the back plate 2.4 mm further away (owner,
-  2026-12-08), and again in step 33, the back plate 6 mm nearer (owner, 2026-12-11).
-- The spacers and brackets tried at the CT's places before they were built: the brackets passed
-  every test; the upper left spacer's end at 332° came within 0.3 mm of m1's teeth, and at 329°
-  it clears them (one-off, step 33).
-- Rendered from the back, front and side (cutaway and exploded), and the window driven over the
-  control channel (`plates main`, `plates none`, `defaults`, captures): the plate behind the back
-  gearing, the brackets at b1's rim, and the spacers stretching between b1 and the plate when
-  exploded (one-off, step 22).
-
-## Not checked
-
-- The brackets' sizes against the CT: only their directions were measured on it (one foot shows
-  there, about 12 × 6 mm with two rivets; drawn 6 × 6).
-- How the plate looks and feels in the window by hand.
+- Tests: `FrameTests` (the plate between m1 and m2; every arbor held by it but f's; each arbor
+  clear of other gears along its whole length; every gear on the plate; the brackets over b1's
+  teeth and clear of the pillars and a1; the spacers in one ring where the CT has them, each
+  bracket within 1.5° of its CT direction; spacers and brackets clear of the gears in front of
+  the plate, d2's spacer clear of e1), `BackPlateShapeTests/plateIsTheRectangleLessTheSlot` (the
+  back plate's holes), `SavedSettingsTests/aPlateListKeptBeforeTheMainPlateShowsIt`,
+  `LaunchOptionsTests` and `ControlChannelTests/platesCommandShowsAndHidesThePlates` (the `main`
+  plate setting), `ConnectionAuditTests` and `OneTrainTests/nothingInATrainFloats` (the Main
+  Plate as a holder), `ExplodedViewTests`, `CutawayTests`, `ReferenceImageTests` (the stored
+  back-quarter-year frame).
 
 ## Known limits
 
 - Where two spacers' readings on the CT overlap (5° on the right, 30° on the left), where they
   meet is chosen: the middle of the overlap. The lower spacer's ends are the least sure on the CT.
 - The brackets' sizes, the spacers' widths within their measured ranges and the plate's
-  thickness are chosen. No rivets are drawn.
+  thickness are chosen. No rivets are drawn. The brackets' sizes aren't checked against the CT:
+  only their directions were measured on it (one foot shows there, about 12 × 6 mm with two
+  rivets; drawn 6 × 6).
 - Bearings that aren't drilled through are not drawn as holes: the arbor just ends inside the plate.
 - Gears on the central axis have a hole for the tube or arbor they sit on (b1, b2 and the fixed
   gears 51 and 49 as wide as the fixed tube's outside, the nodes' 48 as wide as its tube's bore;
@@ -155,6 +122,7 @@ arbors stay.
   ([front-gearing.md](front-gearing.md)).
 - The Main Plate, the brackets and the spacers carry no label ([labels.md](labels.md)): none is
   in `PartLabel`'s list.
+- Not verified by hand: how the plate looks and feels in the window.
 
 ## Decisions
 

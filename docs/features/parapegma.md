@@ -164,66 +164,13 @@ fitted is shared with the other inscriptions ([english-lettering.md](english-let
 - `Sources/Mechanism/Connections.swift`: the part's entry
 - `Sources/Mechanism/IAM2016Translations.swift`: the English (CC BY-NC 4.0, step 27j)
 
-## How it was checked
-
-- `ParapegmaInscriptionTests`:
-  - `eachLineShowsWhatSurvives`: every line's drawn letters are those IAM2016 prints outside its
-    brackets, typed again separately in the test; the columns have 9, 11, 12 and 14 lines.
-  - `lostStretchesKeepTheirCounts`: where the edition counts lost letters (–7–, –13–, –12–, –5–,
-    –6–, –14–), the next surviving letter stands after them.
-  - `eachLetterStandsInItsPlace`: each surviving letter drawn once, at its place times its line's
-    pitch, read from the front, top up.
-  - `everyLetterIsOnItsPlateClearOfTheRivets`: every point of every letter is on its plate, inside
-    its column, and clear of both rivets.
-  - `lettersDontTouch`: no two letters' boxes overlap.
-  - `linesKeepTheMeasuredSpacingAndMargins`: the spacings and margins above, col. i's line 8
-    halfway between col. ii's lines 8 and 9 and ending at its column's end.
-  - `columnsStandWhereTheDrawingsPutThem`: each column's start and end as in the table above,
-    every line starting at its column's start but col. i's line 8, which ends 0.6 mm short of
-    col. ii's start. A planted fault (col. ii starting 2.0 mm right of the middle) made it fail
-    (one-off, step 27b).
-  - `longLinesAreNarrowedToFitTheirColumn`: a narrowed line fills its column exactly, no tighter
-    than 2.65 mm (chosen, under line 9's measured 2.8), and exactly the 12 lines it lists are
-    narrowed.
-  - `indexLettersStandInTheirDegrees`: the 13 letters, in order, each in the middle of its degree.
-  - `indexLettersFitBetweenTheStrokes`: every point of every index letter is outside the groove's
-    engraved edge, inside the zodiac, and within its degree, clear of the lines its two strokes
-    would draw if extended; every sign name lies wholly outside the letters. Redefined in step 29
-    for the scale turned the right way out; planting the old placement (letters 1.5 mm inside the
-    strokes' ends) failed it (one-off, step 29).
-- In English (step 27j): `everyLetterIsOnItsPlateClearOfTheRivets` and `lettersDontTouch` run in
-  both languages; `LongInscriptionEnglishTests/parapegmaIndexLettersStayGreek` checks each index
-  letter Greek in its place, restored where its Greek is;
-  `EnglishLetteringTests/iam2016TranslationsAsCorrected`, the names by meaning and the 21
-  ([english-lettering.md](english-lettering.md)).
-- `FrontLayoutDrawingTests/drawingShowsEveryRingSignPillarAndThePointer`: one text in the drawing
-  for each Parapegma letter and each index letter.
-- `ReferenceImageTests`: the three front cases re-approved with the letters, the only change
-  (owner, 2026-12-09, step 26a), again with the columns moved, 0.87% of the pixels (owner,
-  2026-12-09, step 27b), and again with the zodiac turned the right way out and col. ii x+8's
-  blank, only the zodiac ring and that line changed (owner, 2026-12-10, step 29).
-- Rendered at 4000 pixels and looked at close up: the index letters just outside the strokes in
-  Virgo and Libra, clear of ΧΗΛΑΙ and ΠΑΡΘΕΝΟΣ; x+8's blank before ΕΣΠΕΡΙΟ lined up with x+9's
-  before ΕΩΙΟΣ (one-off, step 29).
-- Looked at in the window through the control channel, plates and zodiac close up: the columns
-  read upright from the front, left-aligned, apart from each other; the index letters between the
-  strokes, Ε next to Scorpio's divider. A first try with the columns 0.5 mm apart ran col. iii's
-  line 3 into col. iv's (one-off, step 26a).
-- Looked at in the window again with the columns placed from the drawings, both plates close up:
-  col. i's ΙΑ just left of col. ii's lines, col. iii's lines ending 4.4 mm short of col. iv's,
-  the lower rivet just left of col. iv's Μ (one-off, step 27b).
-- IAM2016 Fig. 3.2, Fragment C's zodiac, was looked at for where the index letters stand across
-  the scale: at 626 pixels wide the 1.2 mm letters can't be told from the strokes, and no other
-  paper's figure shows them (one-off, step 27b).
-
-## Not checked
-
-- The outer margins and cols. iii and iv against the fragments: Fig. 3.1's boxes are schematic,
-  and only col. ii's start and col. i's end were measured on a fragment laid in place. The
-  figures are 620 pixels across the face, about 3.6 pixels a millimeter, so a place is good to
-  about 0.5 mm, plus however far the drawing's outlines are from the fragments' true edges.
-- How far outside the strokes the index letters stand is chosen (0.1 mm past the groove): IAM2016
-  says only "outside and immediately clockwise", and its Fig. 3.2 is too coarse to show them.
+- Tests: `ParapegmaInscriptionTests` (each line's surviving letters, lost stretches, places,
+  spacing and margins, columns where the drawings put them, narrowed lines, everything on its
+  plate clear of the rivets, the index letters in their degrees outside the strokes; the
+  placement tests run in both languages), `LongInscriptionEnglishTests/parapegmaIndexLettersStayGreek`,
+  `EnglishLetteringTests/iam2016TranslationsAsCorrected` (the names by meaning, the 21),
+  `FrontLayoutDrawingTests/drawingShowsEveryRingSignPillarAndThePointer` (every letter in the
+  flat drawing), `ReferenceImageTests` (the front views).
 
 ## Known limits
 
@@ -236,6 +183,12 @@ fitted is shared with the other inscriptions ([english-lettering.md](english-let
   (0.75 mm short); only its first 6 lines survive, so none is drawn past the edge.
 - Letters are the Aegean font's capitals, all one height; of the engraver's own letter forms
   only the 6 and the dotted Θ are drawn ([lettering.md](lettering.md)).
+- Not verified against the fragments: the outer margins and cols. iii and iv. Fig. 3.1's boxes
+  are schematic, and only col. ii's start and col. i's end were measured on a fragment laid in
+  place. The figures are 620 pixels across the face, about 3.6 pixels a millimeter, so a place is
+  good to about 0.5 mm, plus however far the drawing's outlines are from the fragments' true edges.
+- How far outside the strokes the index letters stand is chosen (0.1 mm past the groove): IAM2016
+  says only "outside and immediately clockwise", and its Fig. 3.2 is too coarse to show them.
 
 ## Decisions
 

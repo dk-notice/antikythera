@@ -122,48 +122,16 @@ Exeligmos pointer a little clockwise of its blank sector's middle).
   readings by name), `MetonicCalendar.swift`, `Epoch.swift`, `Fraction.swift` (`modulo`)
 - `Sources/AntikytheraApp/Readout.swift`
 
-## How it was checked
-
-- `BackGearingTests`: each pointer's rate against its period relation: Metonic −5/19, Olympiad
-  1/4, Callippic −1/76, Saros 4 turns in 223 months (−940/4237), Exeligmos a twelfth of Saros, the
-  Moon's input −254/19, and 239 anomalistic months per Saros [F2006]; which arbors are
-  hypothetical; no "q1".
-- `EpochTests`: each row of the epoch check that has a moment: FM1 at 13:21 UT; Saros, mean Sun
-  and anomaly exactly at FM1, Exeligmos in its first sector; Saros and Exeligmos both at zero when
-  cell 1 starts, 0.5 to 2.5 days after the April conjunction;
-  Metonic year 1 starting with Olympiad, Callippic at zero and Saros in cell 5, 0 to 3 days after
-  August 23.
-- `BackDialsTests`: Saros closes after 223 months and not 222; Metonic after 235 months and 19
-  years; Callippic after 27,759 days; Olympiad after 1,461 days; Exeligmos after 669 months, a
-  third of a turn per Saros; the two spirals' months in step up to 2,600 years on; the mean Sun once
-  a year.
-- `MetonicCalendarTests`: 235 months with IV repeated in years 1, 3, 6, 9, 11, 14 and 17 only;
-  every run of months surviving on the dial falls in its cells [J2020 Table 3]; the calendar
-  closes after 235 months; the Games dial's years and festivals through four years; the Callippic
-  periods at 19, 57 and 76 years; the Exeligmos hours 0, 8, 16, 0 over four Saros; the Games year changing at its tilted dividers,
-  30 and 31 days after the quarter (`gamesYearChangesAtTheTiltedDividers`); 110 months of 29
-  days and 6940 days a cycle, the same skipped day on every turn
-  (`skippedDaysMakeTheCycle6940Days`); the eight numerals surviving inside the innermost turn
-  [IAM2016 §4.4 ii] (`everySurvivingSkippedDayIsOnItsRadius`); skips 64 or 65 days apart across
-  two cycles (`skippedDaysAreSixtyFourOrSixtyFiveDaysApart`); the day read in a cell, never the
-  skipped one, day 2 as year 1 begins (`dayWithinTheMonthSkipsItsDay`).
-- `ReadoutTests`: the mean Sun and Saros lines at the epoch; every back dial read by name at the
-  start of Metonic year 1, the Metonic day there and in Kraneios, and none while stopped;
-  decimals cut rather than rounded (`cellsReadUpToButNotPastTheirEnd`).
-- Skipped day planted as 3 in e33 instead of 2: `everySurvivingSkippedDayIsOnItsRadius` and
-  `skippedDaysAreSixtyFourOrSixtyFiveDaysApart` failed (one-off, step 25a).
-- Intercalary years planted as 1, 4, 6, … failed both month tests; planted as 1, 3, 5, 8, 11, 13,
-  16 (year 8 repeating IV, where the dial shows I to X in order) failed
-  `everySurvivingMonthIsInItsCell` (one-off, step 2b).
-- A Saros gear e3 of 222 teeth planted in place of 223 failed 15 tests; Metonic year 1 started one
-  month early failed `metonicYearOneBeginsAtTheAugustConjunction` (one-off, step 2a).
-- The mean Sun for 2026 December 6 reads 237.7° against the real Sun's 254°, about 16° behind:
-  close to the 17 days a 365¼-day year loses over 2,230 years, the rest being the real Sun's own
-  unevenness (one-off, step 2a).
-
-## Not checked
-
-- The hypothetical gears' tooth counts beyond their ratios: only the ratios are checked.
+- Tests: `BackGearingTests` (each pointer's rate against its period relation, 239 anomalistic
+  months per Saros [F2006], which arbors are hypothetical, no "q1"), `EpochTests` (each row of
+  the epoch check that has a moment, `metonicYearOneBeginsAtTheAugustConjunction`),
+  `BackDialsTests` (each dial closing after its cycle, the spirals' months in step),
+  `MetonicCalendarTests` (`nineteenYearsHold235MonthsWithIVRepeated`,
+  `everySurvivingMonthIsInItsCell` [J2020 Table 3], the Games, Callippic and Exeligmos readings,
+  `gamesYearChangesAtTheTiltedDividers`; the skipped days: `skippedDaysMakeTheCycle6940Days`,
+  `everySurvivingSkippedDayIsOnItsRadius` [IAM2016 §4.4 ii],
+  `skippedDaysAreSixtyFourOrSixtyFiveDaysApart`, `dayWithinTheMonthSkipsItsDay`),
+  `ReadoutTests` (the back dials read by name, `cellsReadUpToButNotPastTheirEnd`).
 
 ## Known limits
 
@@ -180,6 +148,10 @@ Exeligmos pointer a little clockwise of its blank sector's middle).
   move by a year (5 for 6, 10 for 9, 13 for 14, 2 for 1 or 3, 16 or 18 for 17); 1, 3, 6, 9, 11,
   14, 17 is J2020's evenly spread cycle, which `nineteenYearsHold235MonthsWithIVRepeated` pins.
 - Every back gear is drawn in 3D, the Moon's uneven train too ([back-gearing-3d.md](back-gearing-3d.md)); the dials are drawn too ([back-dials-3d.md](back-dials-3d.md)).
+- The mean Sun drifts from the real one: a 365¼-day year loses about 17 days over 2,230 years,
+  so on 2026 December 6 the mean Sun reads 237.7° against the real Sun's 254°, about 16° behind,
+  the rest being the real Sun's own unevenness.
+- No test checks the hypothetical gears' tooth counts beyond their ratios.
 
 ## Decisions
 

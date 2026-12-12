@@ -81,6 +81,9 @@ date.
 - **The glyph lines** of `--readout` give the dates the re-anchored Saros dial means, from
   `EclipseGlyphs` with the options: the cycle running at the shifted moment, each date moved back
   by the shift ([eclipse-glyphs.md](eclipse-glyphs.md)).
+- **Faithful, by comparison:** on 1977 May 19 the faithful Sun is more than 15° off JPL's, the
+  Moon more than 50°, and the planets' synodic angles Mars 3.7°, Jupiter 15.5°, Saturn 19.6°,
+  Venus 24.7°, Mercury 69.4° (measured).
 
 ## Files
 
@@ -96,77 +99,16 @@ date.
 - `Tests/MechanismTests/Data/jpl-sun-moon-modern.csv`: JPL's Sun and Moon for AD 1950–2004,
   fetched by `scripts/fetch-sky.py`
 
-## How it was checked
-
-- `ReadoutTests/anchoringCarriesEachOfModernSkysNumbersToItsField`: the App's `Anchoring` puts
-  each of `SkyMotion`'s numbers in its own field (the MechanismTests below build theirs from a
-  copy of it). With the anomaly and node swapped, it failed (one-off, step 9b).
-- `ModernSkyTests`:
-  - ΔT against NASA's table within each value's standard error, and within a second where
-    observed; the pieces join within 2 s.
-  - The mean Sun, Moon, anomaly and node against Meeus's worked examples 25.a, 47.a and 22.a.
-  - Over 205–150 BC, JPL's Sun averages to the mean Sun, and JPL's Moon less the mean Moon fits
-    6.289° sin M′ at the right phase.
-  - Standish's heliocentric longitudes against JPL's in both windows, measured up to 0.02° (Earth,
-    Mercury, Venus) to 0.34° (Saturn).
-  - Each planet's synodic angle and geocentric longitude at FM1 within 0.4° of JPL's.
-- `ReanchorTests`:
-  - Anchored at the epoch, nothing moves but the planets' markers, by under 0.4°: they are set
-    to ModernSky's places rather than JPL's.
-  - On a 2026 anchor date: the mean Sun is right to the nearest hole, and the Egyptian date is
-    unchanged with the ring 17 holes on.
-  - The back dials count the real months, 7.2 days' worth more than faithful.
-  - The Moon's mean longitude and the Dragon Hand read the sky's motion, the anomaly to half a
-    tooth.
-  - Each planet reads its place exactly, its pin gear moved by whole teeth.
-  - k1 stays meshed by whole teeth, the pin stays in k2's slot, and the Moon pointer and the true
-    Sun's pointer stay a fixed angle off b3 and the true Sun's follower.
-  - The lunar ring keeps the back dials' months.
-- Re-anchored from fixed numbers (`ReanchorTests.fixedAnchor`, ModernSky's for 2026 December 7,
-  rounded):
-  - `EclipseGlyphsTests/reanchoredAGlyphsFullAndNewMoonAreWhereThePointerSaysTheyAre`: each
-    glyph date is exactly where the re-anchored Saros pointer stands 17 or 36 units through the
-    cell.
-  - `FrontGearingTests/followerPointsWhereTheRingDoes` and `superiorOutputPointsWhereTheRingDoes`
-    also run re-anchored: each planet's follower or output gear keeps the same angle to its ring.
-    With the pins placed by the faithful calibration while the rings were re-anchored, both
-    failed (one-off, step 10).
-- Moving the glyph dates from `Readout` to `EclipseGlyphs` changed nothing: `--readout` at six
-  dates from 205 BC to AD 2100, faithful and re-anchored to three dates (with the manual pointer
-  reset too), and `--glyphs`, 43 outputs, byte for byte the same before and after (one-off,
-  step 10).
-- `ReanchorSkyTests`, against JPL for AD 1950–2004, anchored on 1977 May 19:
-  - Two-sided: the Sun is off by the epoch's 0.22° plus the part of a hole the Date pointer
-    couldn't move, within 0.05°, and drifts at the epoch's rate. Faithful, it is more than 15° off.
-  - Two-sided: the Moon is within 0.1° of its epoch offset. Its anomaly is at most as far out of
-    step as at the epoch plus half a tooth (one-sided). Faithful, it is more than 50° off.
-  - On the anchor date each planet's synodic angle is within 0.4° of JPL's (exact) or half a
-    tooth more (whole tooth); faithful, each is more than 3° off (measured: Mars 3.7°, Jupiter
-    15.5°, Saturn 19.6°, Venus 24.7°, Mercury 69.4°). The rings' longitudes are checked against
-    ModernSky's places in `ReanchorTests`, and against JPL's over the whole window in
-    `PlanetRingSkyTests/reanchoredRingErrsAsAtTheEpoch`: re-anchored, each ring is wrong only as
-    circles are, within 1° of the error predicted from Kepler's ellipses, as at the epoch
-    ([planets.md](planets.md#how-it-was-checked)).
-- `ReadoutTests/reanchoredGlyphDatesFallOnRealFullAndNewMoons`: re-anchored in 2026, each glyph
-  date in the readout falls within 20° of mean elongation of a real full or new moon; faithful,
-  each is more than 50° off.
-- `ControlChannelTests`, `LaunchOptionsTests`, `SettingsPanelTests`: `anchor <date>` and
-  `anchor faithful` over the socket, `--anchor` for `--readout` and `--render`, refused for
-  `--glyphs` and `--layout`, and an anchor outside 3000 BC to AD 3000 refused by both; the Time
-  group's command changes only `time`.
-- Rendered on 2026 December 7, re-anchored to that day: the Sun, the Date pointer and the dark
-  (new) Moon together in Sagittarius, Mercury and Venus near the Sun, Mars and Jupiter in Leo,
-  Saturn in Pisces, and the calendar ring turned 17 holes. Faithful, the Moon showed last quarter
-  (one-off, step 8d).
-- In the running window: `anchor`, `readout`, `capture`, `step 1 year` and `anchor faithful` over
-  the control channel. A year on, the re-anchored Moon read first quarter (one-off, step 8d).
-- Used by hand in the window (owner, 2026-12-07): the Time group re-anchors the dials.
-
-## Not checked
-
-- Anchor dates outside JPL's two windows are checked only through ModernSky's published accuracy.
-- The Settings panel greying out the Time choices outside 3000 BC to AD 3000: SwiftUI, no test
-  reaches it; the command it would send is refused (`ControlChannelTests`).
+- Tests: `ModernSkyTests` (ΔT against NASA's table, Meeus's worked examples, Standish against
+  JPL in both windows), `ReanchorTests` (nothing moves when anchored at the epoch; on a 2026
+  anchor each correction as above; `ReanchorTests.fixedAnchor` gives other suites fixed numbers),
+  `ReanchorSkyTests` (anchored on 1977 May 19 against JPL, two-sided),
+  `EclipseGlyphsTests/reanchoredAGlyphsFullAndNewMoonAreWhereThePointerSaysTheyAre`,
+  `FrontGearingTests/followerPointsWhereTheRingDoes` and `superiorOutputPointsWhereTheRingDoes`
+  (run re-anchored too), `PlanetRingSkyTests/reanchoredRingErrsAsAtTheEpoch`,
+  `ReadoutTests/anchoringCarriesEachOfModernSkysNumbersToItsField`,
+  `ReadoutTests/reanchoredGlyphDatesFallOnRealFullAndNewMoons`, `ControlChannelTests`,
+  `LaunchOptionsTests`, `SettingsPanelTests` (the commands, options and Time group).
 
 ## Known limits
 
@@ -175,6 +117,8 @@ date.
   to 0.4°.
 - **ModernSky's own error.** Its heliocentric planet longitudes are within 0.34° of JPL's in both
   windows (Saturn worst); its synodic angles and geocentric longitudes within 0.4° at the epoch.
+  So anchored at the epoch itself, the planets' markers move by under 0.4°, set to ModernSky's
+  places rather than JPL's; nothing else moves.
 - **Anchor dates.** Only 3000 BC to AD 3000 (`Anchoring.years`), where Standish's elements hold;
   anything else is refused by `--anchor` and the `anchor` command. While the date shown is
   outside, the Settings panel greys out the Time choice (when faithful) or Re-anchor to Date
@@ -190,6 +134,10 @@ date.
   true Sun's pointer moves on with the Date pointer's holes. So the apogee as read on the
   zodiac moves with them, from Hipparchos' 65.5° to about 82° anchored in 2026 (17 holes); the
   real apogee is near 103° today.
+- Not verified against JPL: anchor dates outside its two windows (205–150 BC, AD 1950–2004),
+  which rest on ModernSky's published accuracy.
+- No test covers the Settings panel greying out the Time choices outside 3000 BC to AD 3000
+  (SwiftUI); the command it would send is refused (`ControlChannelTests`).
 
 ## Decisions
 

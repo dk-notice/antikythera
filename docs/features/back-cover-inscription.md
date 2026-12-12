@@ -131,45 +131,12 @@ line's Greek letters stay where `lettering` puts them.
 - `Sources/Mechanism/Connections.swift`: the part's entry
 - `Sources/Mechanism/IAM2016Translations.swift`: the English (CC BY-NC 4.0, step 27j)
 
-## How it was checked
-
-- `BackCoverInscriptionTests`:
-  - `eachLineShowsWhatSurvives`: every line's drawn letters are those IAM2016 prints outside its
-    brackets (Part I line 26 with 2021's α), typed again separately in the test; bars only over Σ and Λ in Part II line 3.
-  - `eachLetterStandsInItsPlace`: each surviving letter drawn once, in order, at its place times
-    2.2 mm from its line's start, read from the front; 55 lines placed.
-  - `lettersReadFromTheFront`: Γ's bar reaches right of its stem, towards larger x.
-  - `everyLetterIsOnTheCoverClearOfItsCatches`: every point of every letter and bar is on the
-    cover, at least 2 mm from its left edge, and 0.3 mm clear of the four catches.
-  - `lettersDontTouch`: no two letters' boxes overlap.
-  - `linesKeepTheMeasuredSpacing`: 3.5 mm in Part I (and from its last line to Part II's first),
-    3.7 mm in Part II, all lines starting at the margin, and Part II lines 8–25 centered on the
-    Exeligmos dial.
-- In English (step 27j): `everyLetterIsOnTheCoverClearOfItsCatches` and `lettersDontTouch` run
-  in both languages; `LongInscriptionEnglishTests` checks each English line's start, that none is
-  squeezed below 70%, that ZEUS and KRONOS are its only restored letters, and that the
-  untranslated lines keep their Greek letters ([english-lettering.md](english-lettering.md)).
-- `CoverClearanceTests/everythingStaysClearOfTheCovers`: the letters at least 0.25 mm from the
-  deepest back part (the cover's face 0.3 mm, less the letters' 0.05 mm).
-- Rendered from the front with the parts pulled apart, and looked at close up in the window
-  through the control channel: both parts read the right way round, left-aligned at the cover's
-  edge, the gaps where the edition has lost letters (one-off, step 25c).
-
-## Not checked
-
-- The text's height against the fragments. Step 27a looked for a published figure that shows
-  the lines together with a fixed point of the dials or the plate, and found none to measure:
-  - IAM2016 Fig. 5.1 lays B-1 on A-2 as found, with the two margins drawn and a scale bar
-    (3.94 pixels a millimeter). Its margins stand about 13 mm apart side to side, close to the
-    edition's "about 30 mm and 20 mm" from the plate's edge [IAM2016 §5.1]. But no dial center
-    or plate edge in the photograph could be identified with confidence to fix a height.
-  - Figs. 5.2–5.4 are close-ups of the text alone.
-  - F2008-SI Fig. 24a, one of the rule's sources (with J2017 Fig. M2), shows the Exeligmos dial "mostly overlaid" by the
-    text. The photograph is too small to tell which lines cross its center.
-  So the height stays the rule above.
-- The text against a second edition: only IAM2016's is typed in.
-- Part I in English by eye: behind the gearing in the renders (Part II looked right, one-off,
-  step 27j).
+- Tests: `BackCoverInscriptionTests` (each line's surviving letters against IAM2016, typed again
+  in the test; each letter in its place, read from the front, on the cover clear of its catches,
+  not touching; the measured spacing and the placement on the Exeligmos dial; the last two run
+  in both languages), `LongInscriptionEnglishTests` (the English lines' starts, squeeze, restored
+  words and untranslated lines), `CoverClearanceTests/everythingStaysClearOfTheCovers` (the
+  letters clear of the deepest back part).
 
 ## Known limits
 
@@ -184,6 +151,15 @@ line's Greek letters stay where `lettering` puts them.
   from the front the gearing hides part of it.
 - Part II is not shifted and turned against Part I as found: the cover is drawn as one plate
   in its place ([case.md](case.md)).
+- Not verified: the text's height against the fragments. No published figure shows the lines
+  together with a fixed point of the dials or the plate: IAM2016 Fig. 5.1 lays B-1 on A-2 as
+  found, with both margins and a scale bar (3.94 pixels a millimeter), its margins about 13 mm
+  apart side to side, close to the edition's "about 30 mm and 20 mm" from the plate's edge
+  [IAM2016 §5.1], but no dial center or plate edge in it can be identified with confidence;
+  Figs. 5.2–5.4 show the text alone; F2008-SI Fig. 24a shows the Exeligmos dial "mostly
+  overlaid" by the text, too small to tell which lines cross its center (step 27a).
+- Only IAM2016's edition is typed in; the text isn't compared with a second edition.
+- Not verified: Part I in English by eye; the gearing hides it in renders.
 
 ## Decisions
 

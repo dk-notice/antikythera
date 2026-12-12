@@ -200,113 +200,19 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 - `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift`: the plate's parts and its default
 - `Sources/Renderer/Material.swift`: `darkBronze`, `engraving`
 
-## How it was checked
-
-- `BackScaleTests`:
-  - `followerIsInTheSlotUnderThePointer`: for readings across every cell, the pin is on the
-    slot's center line and on the pointer's line, and a turn later it is a pitch further out
-    (within 0.05 mm where the half circle is centered off the axis).
-  - `followerGoesBackToTheInnerTurnWhenTheCycleEnds`: half a day before and after the Metonic
-    and Saros cycles end, the pin moves in by the spiral's turns times its pitch, pointing the
-    same way.
-  - `cellLinesCrossTheScaleClearOfTheSlots`: every line starts at its slot's edge, points at the
-    axis, and keeps 0.75 mm from both slots' center lines along its length.
-  - `cellLinesSpanTheStripBetweenTurns`: more than nine lines in ten span the full strip, and
-    none is longer.
-  - `spiralPointerReachesThroughItsBracket`.
-  - `theSarosDialHasFourFiducialMarksInsideItsInnermostTurn`: four radial lines at 12, 3, 6 and
-    9 o'clock about g, each from the slot's inner edge inward; three 6.5 mm long, the one at 3
-    o'clock shorter but more than half that, every point clear of the Exeligmos dial's rim; only
-    the one at 3 o'clock survives.
-- `SpiralPointerFixingTests`:
-  - `thePartsStackAndFitAsTheSectionDrawsThem`: the cap's cylinders widen in turn, the square
-    tip fits the narrow end, the pin passes through the disc under the cavities and sticks out
-    of both sides, the pointer rests just clear of the disc and the sides close over it.
-  - `tipAndBracketClearTheSmallPointers`: at every quarter cell of both spirals, the turned-down
-    tip with its arrow pin stays more than 0.3 mm outside the circle each small pointer sweeps;
-    so does the circle each bracket sweeps.
-- `SpiralPointerFixingShapeTests`: every piece faces outwards, the pin and the arrow pin hold
-  what their sizes say, and the cap holds between half and nine tenths of its solid cylinders.
-- `CoverClearanceTests/eachSpiralPointerStandsOnItsCapAndBracket`: in the drawn scene, the cap
-  behind the plate, the pin within the cap, the bar behind the cap, the sides past the bar, the
-  guiding pin in the slot, the bracket on the axis.
-- Close-ups from the live window over the control channel on 205 BC August 25 and 191 BC
-  March 1 looked at: the bar passing through both sides of the bracket, the disc with its
-  cavities between them, the cap's steps and the pin's ends from the side, the tip down at the
-  slot with the arrow pin pointing out, the Saros bar slid nearly to its end on an outer turn;
-  with the evidence view, the Metonic set bronze and the Saros set blue (one-off, step 35).
-- `GlyphMarkTests`:
-  - `eachMarkSaysWhatItsGlyphSays`: every glyph's lines are Σ, Η and its index letter as the
-    glyph has them, the bar only on the second alphabet; cells 214 and 219 have no index line.
-  - `everyMarkStaysInsideItsCell`: every point of every letter and bar lies between its cell's
-    lines, outside the slot's edge, inside the scale's outer edge, and 0.3 mm clear of both slots.
-  - `barsSitOverTheirOwnLetters`: a barred index letter's bar is clear of its own letter, and
-    no further from it than half its gap to the Σ or Η (MOON or SUN) above, on the letters' outlines, Greek and English.
-  - `lettersAreClosedSolidsOfTheRightHeight`: Σ, Η, Θ, Ο, Β, Α and 2 are closed solids with the
-    right number of holes; Η is 1.4 mm tall (within 0.03 mm); a bar adds to the mesh.
-- `BackInscriptionTests`:
-  - `everyCellNamesItsMonth`: every cell's lines join to its month's name, with the year line
-    only in each year's first month, never more than three lines.
-  - `theCellsReadOnTheDialSayWhatIsDrawn`: 30 cells read whole on Fragment B, and the six year
-    numbers read, say what is drawn [IAM2016 §4.4 i].
-  - `everyMonthStaysInsideItsCell`: every point of every letter keeps 0.15 mm inside its cell's
-    lines, outside its slot, inside the scale, and 0.3 mm from both slots.
-  - `skippedDaysStandInTheirPartialCells`, `theSmallDialsClearTheSkippedDayStrip`: the numerals
-    between their runs, inside the slot; the Games words and the Games and Callippic rims clear
-    of the strip.
-  - `gamesDialNamesEachYearsFestivals`, `curvedBackLinesReadAnticlockwiseWithTopsIn`,
-    `exeligmosDialReadsItsHours`, `greekNumerals`,
-    `newLettersAreSolidsAndLongLinesAreSqueezed`.
-- `LayoutDrawingTests/drawingShowsEveryAxisCellAndPointer`: a line of SVG text for every line of
-  every glyph mark and every other inscription, a barred Α, and the 47 skipped-day runs.
-- Fault planted: each glyph centered on its cell's line instead of the cell's middle;
-  `GlyphMarkTests` failed (one-off, step 5c).
-- `BackPlateShapeTests`: the plate's area is the rectangle less the slot and the five dial arbors' holes (within 0.2% of the
-  slot's area), and its mesh is closed, with the volume of its area times its thickness.
-- `ReferenceImageTests`: `back-quarter-year` and `front-quarter-year`; `back-quarter-year`
-  re-approved with the glyph marks and the Callippic dial's pale lines (owner, 2026-12-06), and
-  again with the frame (step 22), the case (step 23a) and its deeper walls (step 23b) (owner, 2026-12-08),
-  and with the inscriptions, the split strip at the junction and the smaller Callippic dial
-  (owner, 2026-12-09), and with the spiral pointers on their caps and brackets (owner,
-  2026-12-11, step 35).
-- `LaunchOptionsTests/allPlatesAreShownUnlessListed`;
-  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (all plates shown at first, hidden
-  and shown again frame for frame).
-- Fault planted: the follower kept on the innermost turn; `BackScaleTests` failed (one-off, step 5b).
-- Renders of the back at 2400 × 3000 on 205 BC August 25 and 198 BC June 1 looked at: every cell
-  lettered and readable, the Games names curved with their tops in, the numerals inside the
-  innermost turn, Η and ΙϚ in their sectors (one-off, step 25a).
-- `BackInscriptionTests/theSharedStripIsSplitBetweenTheDials`: exactly the cells IAM2016's
-  drawing splits lose part of their strip; no line, glyph or month of one spiral reaches the
-  other's half; the split cells' letters at least 0.85 mm tall. A render of the junction looked
-  at: nothing crosses (one-off, step 25a).
-- Pictures looked at: the start of Metonic year 1 (Metonic, Games and Callippic pointers straight
-  down, Saros and Exeligmos nearly parallel); 20 July and 5 September 186 BC, either side of the
-  Metonic cycle's end, with the pin in the outermost turn and then the innermost; 22 February
-  193 BC, Carman's date, with the Metonic pin early in the fourth turn and the Exeligmos pointer
-  in its blank sector; the live window over the control channel, with and without the plate
-  (one-off, step 5b).
-
-- Captured from the running app, straight on from the back (`camera 180 0 110 0 -79.5 -25` and
-  `camera 180 0 70 52 -28 -25`), and looked at: the marks at 3 and 9 o'clock, the one at 3
-  o'clock ending just outside the Exeligmos dial's rim (those at 12 and 6 were under the Saros
-  pointer at the epoch); with the tint, the one at 9 o'clock blue and the one at 3 o'clock its
-  engraving color; cell 214 with Σ alone and cell 219 with Σ and Η, in English MOON, and MOON and
-  SUN (one-off, step 37).
-- `ReferenceImageTests` passed with the stored pictures unchanged: at their 640 × 400 the marks
-  and the two missing digits move fewer than 0.2% of the pixels, so `back-quarter-year.png` was
-  not re-made. The four stored pictures were looked at for the back half's check (one-off,
-  step 37).
-
-## Not checked
-
-- Whether the lines, letters, pointers and colors look right to the eye. A 3200 × 2000 render
-  was looked at: the letters read upright at 12 o'clock and are not mirrored (one-off, step 5c).
-- No test covers the cell lines' 0.3 mm clearance from the other slot (the glyph letters' is
-  covered by `GlyphMarkTests`), the last turn's outer edge, the small
-  dials' dividers, the Exeligmos dial's rim against the Saros slot, or that the two spiral pointers clear each other; only
-  that every cell line keeps 0.75 mm from both slots' center lines.
-- How the pointers look moving in the window (only still frames were looked at).
+- Tests: `BackScaleTests` (the follower in the slot under the pointer and back to the inner turn
+  when a cycle ends, the cell lines clear of the slots and spanning their strip, the spiral
+  pointer through its bracket, `theSarosDialHasFourFiducialMarksInsideItsInnermostTurn`),
+  `SpiralPointerFixingTests` (the cap, bracket and pin stacking as the section draws them; tip
+  and bracket clear of the small pointers), `SpiralPointerFixingShapeTests`,
+  `CoverClearanceTests/eachSpiralPointerStandsOnItsCapAndBracket`, `GlyphMarkTests` (what each
+  mark says, inside its cell, bars over their own letters, letters as closed solids),
+  `BackInscriptionTests` (the months, the cells read on Fragment B [IAM2016 §4.4 i], the skipped
+  days, the small dials' words, `theSharedStripIsSplitBetweenTheDials`),
+  `LayoutDrawingTests/drawingShowsEveryAxisCellAndPointer`, `BackPlateShapeTests` (the plate's
+  area and closed mesh), `LaunchOptionsTests/allPlatesAreShownUnlessListed`,
+  `ControlChannelTests/platesCommandShowsAndHidesThePlates`, `ReferenceImageTests` against
+  `Tests/AppTests/References/back-quarter-year.png` and `front-quarter-year.png`.
 
 ## Known limits
 
@@ -330,6 +236,13 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   bars. Nothing published says what the original did there, so it is left (owner, 2026-12-11,
   step 44). With the automatic reset it needs both cycles to end within about half a month of
   each other.
+- No test covers the cell lines' 0.3 mm clearance from the other slot (the glyph letters' is
+  covered by `GlyphMarkTests`), the last turn's outer edge, the small dials' dividers, or the
+  Exeligmos dial's rim against the Saros slot; only that every cell line keeps 0.75 mm from both
+  slots' center lines.
+- `back-quarter-year.png`, at 640 × 400, barely shows the fiducial marks and the blank index
+  lines of cells 214 and 219 (fewer than 0.2% of its pixels), so it doesn't guard them.
+- Not verified: how the pointers look moving in the window; only still frames were looked at.
 
 ## Decisions
 

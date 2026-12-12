@@ -140,67 +140,18 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
 - `Sources/AntikytheraApp/Readout.swift`; `LaunchOptions.swift` (`--moon-phase`,
   `--sun-distance`), `ControlCommand.swift` and `Viewer.swift` (`moon-phase`); `FrontDial.swift`
   (the gears drawn in the cylinder), `TrainDrawing.swift`, `PartLabels.swift` (`optionSets`)
-- `Tests/MechanismTests/SkyTests.swift`, `Data/jpl-sun-moon.csv` (from `scripts/fetch-sky.py`),
-  `MoonTests.swift`, `MoonPhaseAnomalyTests.swift`, `TrainsTests.swift`;
-  `Tests/AppTests/PhaseDeviceTests.swift`
 
-## How it was checked
-
-- `MoonTests`: the pin-and-slot is zero at apogee and perigee, slow after apogee and fast after
-  perigee; its swing is arcsin(1.1/9.6) both ways, within 0.1° of F2006's 6.5°, and −arctan(1.1/9.6)
-  a quarter turn past apogee; it averages out over a turn; at FM1 the Moon is full at 226.53°;
-  half a mean month later the mean Moon meets the mean Sun and the phase reads "new"; the mean
-  Moon goes round 254 times in 19 years; the phase names split the circle evenly.
-- `MoonPhaseTests`: the differential is the default and shows the elongation, and the setting
-  doesn't move the Moon; with 19:1 the half moon falls at arccos(1/19), 3.0° from quadrature
-  (within 0.05°), on both sides, with new and full unmoved; 9:1 shifts more than 6° and more than
-  19:1; over two months the sphere runs ahead while waxing and behind while waning. Planting the
-  shift with its sign reversed failed the last (one-off, step 6a).
-- `MoonPhaseAnomalyTests`, Carman & Di Cocco's gears as placed, at Sun distances 2, 5, 9, 19
-  and 1000 and 130 moments: the slot gear's turn is the phase the readout prints; the pin
-  keeps one place on its gear (the gear's turn comes from the input gear's teeth, the pin's
-  place from the elongation, so this fails if the two disagree); the pin stays in its slot and
-  with the nearest Sun uses all of it; the gears come in equal pairs at surviving modules; and
-  the layers fit under q1, inside the rim, in the spacer's opening and clear of the sphere.
-- `PhaseDeviceTests`, the same gears as drawn, in both cylinder arrangements at 60 dates
-  (`carmanDiCoccosGearsMesh`): the input and pin gears meet tip to gap, the pin stands in the
-  slot, and q1's tips in mesh sit in the slot gear's gaps between its root and pitch circles;
-  and what the setting draws and where (`carmanDiCoccosGearsAreDrawnInsideTheCylinder`).
-- `TrainsTests/dependsOnTheOptions`: the Moon's train under the setting runs through the three
-  gears to q1, the sphere turning as under the differential, and is hypothetical.
-- Looked at (step 43): the window over the control channel with only the cylinder's parts
-  drawn, from behind and at an angle, in both arrangements and at Sun distances 19 and 5; a
-  cut side view of each arrangement.
-- `SkyTests`, against JPL Horizons' DE441 Moon every 2 days for 205–150 BC [JPL]. The residual
-  (mechanism minus sky) is fitted to the errors the model is known to make, each at its computed
-  size, two-sided:
-  - `moonDriftsBehindByItsPeriodRelation`: 254 turns in 19 years against the real mean motion
-    [M1998 ch.47], −0.047° a year, within 0.003°. Fitted: −0.046°.
-  - `moonMissesEvectionVariationAndTheAnnualEquation`: the terms the pin-and-slot leaves out at
-    full size [M1998 ch.47], with the signs they take in the residual (each term negated, angles
-    from apogee rather than perigee): evection +1.274° (fitted
-    1.243°), variation −0.658° (fitted −0.658°), the annual equation −0.186° (fitted −0.194°).
-  - `moonsSecondHarmonicIsThePinAndSlots`: the pin-and-slot's second harmonic, 0.376°, against the
-    real 0.214°, within 0.03°. Fitted: 0.178°, against 0.162° expected.
-  - `moonsAnomalyIsNearlyInStep`: the anomaly's first harmonic left in the residual is between 0.25°
-    (just under the difference in size, 0.28°) and 1.65°, what a phase up to 15° off would leave. Fitted: 1.18°.
-  - `moonIsWrongOnlyInThoseWays`: with those parts taken out, under 0.3° rms remains; the residual
-    as a whole stays under the sum of the parts: the expected drift and terms, the anomaly's and the
-    leftover's bounds, and a 0.2° start (7.9°, none of it taken from the fit), and more than 2° somewhere (the model
-    is no ephemeris). Largest seen: 4.79°.
-  - Planting evection in the model (making it more accurate) failed
-    `moonMissesEvectionVariationAndTheAnnualEquation` (one-off, step 6a).
-- `ReadoutTests`: the moon lines at the epoch.
-- The Moon's longitude on 384 dates from 205 to 189 BC against Meeus's lunar series [M1998 ch. 47] (the 13
-  largest longitude terms, with ΔT = 3.55 h): mechanism minus sky from −3.6° to +2.2°, mean −1.3°,
-  as expected from the two terms the pin-and-slot leaves out (evection about 1.3°, variation about
-  0.7° [research.md](../research.md#testing)). With the correction's sign reversed the
-  differences reached ±15° (one-off, step 2b).
-
-## Not checked
-
-- The phase against the sky: JPL gives the Moon's place, and the phase follows from it and the
-  mean Sun, so it is checked only through the longitude.
+- Tests: `MoonTests` (the pin-and-slot's swing, the start at FM1, the mean motion, the phase
+  names), `MoonPhaseTests` (the differential by default; Carman & Di Cocco's half moon 3.0° from
+  quadrature at 19:1), `MoonPhaseAnomalyTests` (their gears as placed, at Sun distances 2 to
+  1000), `PhaseDeviceTests/carmanDiCoccosGearsMesh` and
+  `carmanDiCoccosGearsAreDrawnInsideTheCylinder` (the same gears as drawn, in both cylinder
+  arrangements), `TrainsTests/dependsOnTheOptions` (the Moon's train under the setting),
+  `SkyTests` against JPL Horizons' DE441 Moon for 205–150 BC in
+  `Tests/MechanismTests/Data/jpl-sun-moon.csv` (from `scripts/fetch-sky.py`), two-sided
+  (`moonDriftsBehindByItsPeriodRelation`, `moonMissesEvectionVariationAndTheAnnualEquation`,
+  `moonsSecondHarmonicIsThePinAndSlots`, `moonsAnomalyIsNearlyInStep`,
+  `moonIsWrongOnlyInThoseWays`), `ReadoutTests` (the moon lines at the epoch).
 
 ## Known limits
 
@@ -226,6 +177,11 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
 - The gears behind b1 that make the motion, k1 and k2 with the pin and slot, and e6, e1 and b3, are drawn
   ([back-gearing-3d.md](back-gearing-3d.md)); b3's turn matches this page's longitude
   (`LunarTableTests/b3FollowsTheMoonsLongitude`).
+- **Against the real Moon** (JPL Horizons, 205–150 BC) the pointer is up to 4.79° off (largest
+  seen): its period relation drifts, the pin-and-slot leaves out evection, variation and the
+  annual equation, and its anomaly leaves a first harmonic of 1.18° in the residual.
+- Not verified: the phase against the sky. JPL gives the Moon's place, and the phase follows from
+  it and the mean Sun, so it is checked only through the longitude.
 
 ## Decisions
 

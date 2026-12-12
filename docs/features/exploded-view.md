@@ -131,50 +131,16 @@ back's depths, needed only the spacers added to the joining kinds.
   `SavedSettings.swift` (not kept).
 - `Tests/AppTests/ExplodedViewTests.swift`; `CoverClearanceTests.wood` (the case's wood as boxes).
 
-## How it was checked
-
-`ExplodedViewTests`:
-
-- `spiralPointerBracketsMoveWholeWithTheirPointers`: fully apart with every plate and cover
-  shown, each spiral pointer's bracket is unstretched and as far from its pointer as assembled.
-- `assembledLeavesEveryPartWhereItIs`: at 0, every part's transform is unchanged.
-- `fullyApartEveryLayerIsClearAndEveryShaftStillReaches`: at 1, for the whole machine and every
-  train, with every set in `ExplodedViewTests.optionSets` at two dates: as many layers as assembled, each at least the
-  gap from the next; no part passes another front to back; every joining part still reaches every
-  part it reached and crosses seen along the axis (until step 44, every part it reached in
-  depth, crossing or not: an arbor's free end no longer follows a gear that turns beside it);
-  no joining part is turned round; b1 doesn't move.
-- `backGearsComeApartInTheDiagramsRows`: the back gears stand in as many layers as the 2008
-  diagram has rows, in the rows' order; two that mesh at one depth, two on one arbor never; the
-  engravings with their plates, the spiral pointers with the back plate.
-- `stubsKeepTheirLengthAndSpokeDsBlockHoldsNoLayerTogether`: Mercury's two arbors end as far in
-  front of the Strap apart as assembled; Spoke D's block and pin stay on b1, the fork goes with
-  the bar, and b1, the 72, the 62 and the bar are each a gap or more apart.
-- `halfwayIsHalfway`: at 0.5 every part's depth is halfway between assembled and fully apart.
-- `aTrainExplodesOnItsOwnLayers`: the Saros train apart is shallower than its parts placed as the
-  whole machine apart places them.
-- `everyCrosswisePartHasAnAnchor`: every crosswise part names a layer part it moves with; in the
-  Moon's train the crank stays beside b1 and the phase sphere, q1 and the Moon pointer on the Moon phase cylinder.
-- `phaseSphereStaysCrosswiseAtNewMoon`: the phase sphere is crosswise even with its axis along b1's.
-- `wallsStayAndEveryPlateTakesWhatHoldsIt`: the walls and the crank don't move; the front and
-  back plates and the Main Plate come out; the battens, ledge, rails, catches, bearings and
-  rivets keep their places on their plates, the covers' catches and moulding on their covers,
-  and each cover moves further than the plate behind it.
-- `nothingPassesThroughTheWoodComingApart`: at 0.05, 0.3 and 1, no part stands in a wall, the
-  ledge, a batten or a rail that it didn't stand in assembled, and the Back Cover's bolts are
-  out of the walls. A part on an axis along b1's is taken by its box cut to the circle it sweeps
-  (`CoverClearanceTests.sweptBox`).
-- `explodeCommandEasesTheWindowApart`: on the window's clock, at once still assembled, after half
-  a second between, after a second apart; `explode 0` gives back the same frame; `defaults`
-  assembles; bad amounts refused.
-- `renderAndVideoTakeTheAmount`: `--render --explode 1` draws a different frame, `--explode 0` the
-  same; a movie's ramp from its first frame to its last; `video … explode 1:0`; the refusals.
-- `explodedIsNotKeptBetweenLaunches`: `explode` saves nothing.
-
-## Not checked
-
-- How View → Exploded View, its shortcut and the slider look and feel in the window.
-- Whether the easing looks smooth to the eye.
+- Tests: `ExplodedViewTests`: assembled at 0 and halfway at 0.5;
+  `fullyApartEveryLayerIsClearAndEveryShaftStillReaches` (for the whole machine and every train,
+  each option set, two dates: layers clear and in order, every joining part still reaching what
+  it reached and crosses, b1 still); `backGearsComeApartInTheDiagramsRows`;
+  `stubsKeepTheirLengthAndSpokeDsBlockHoldsNoLayerTogether`; `aTrainExplodesOnItsOwnLayers`;
+  `everyCrosswisePartHasAnAnchor` and `phaseSphereStaysCrosswiseAtNewMoon`;
+  `spiralPointerBracketsMoveWholeWithTheirPointers`; `wallsStayAndEveryPlateTakesWhatHoldsIt`;
+  `nothingPassesThroughTheWoodComingApart` (a part on an axis along b1's taken as the circle it
+  sweeps, `CoverClearanceTests.sweptBox`); the command's easing, `--render` and `--video`, and
+  nothing kept between launches.
 
 ## Known limits
 
@@ -198,6 +164,8 @@ back's depths, needed only the spacers added to the joining kinds.
   moves with that part's layer.
 - A stretched part with sloping faces (a rounded rivet head) is lit as if its faces sloped less.
 - From the front or back the change is hard to see; look from the side or at an angle.
+- Not verified by hand: how View → Exploded View, its shortcut and the slider look and feel in
+  the window, and whether the easing looks smooth to the eye.
 
 ## Decisions
 

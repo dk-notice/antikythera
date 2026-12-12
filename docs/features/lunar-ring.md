@@ -119,40 +119,14 @@ Dragon Hand fitted, else the mean Sun's (step 16a); its train isn't drawn, so no
 - `Sources/AntikytheraApp/LaunchOptions.swift` (`--calendar-ring`), `ControlCommand.swift` and
   `Viewer.swift` (`calendar-ring`), `Readout.swift`, `AntikytheraApp.swift` (the orange line).
 
-## How it was checked
-
-- `LunarRingTests`:
-  - the train gives 9400/9120 = 235/228 turns per turn of b1, twelve months, and the month is
-    27,759/940 days;
-  - the ring has twelve months of 29 and 30 days, 354 in all;
-  - every 97th lunation from 500 BC to AD 2100 begins at a mean new moon, with the Moon pointer
-    within 6.7° of the mean Sun (the pin-and-slot's 6.58° and a margin);
-  - each name is the civil month the lunation begins in;
-  - at every new moon from 500 BC to AD 2100 the pointer is within half a mark of its month's
-    start on the ring;
-  - the ring moves only at a repeated name, by 29 and 30 holes in turn;
-  - every 25 civil years hold 8 or 9 repeats, and 250 years 89 to 91;
-  - the manual ring stays where it was set and counts the intercalations due;
-  - a manual ring still behind at an intercalary month shows no "(repeated)"; once set, it does;
-  - the reading is a day of its month (1 to the month's length), sampled over 31 lunations.
-- `ReanchorTests/lunarRingKeepsTheBackDialsMonthsAndTheCivilNames`: re-anchored on 2026-12-07,
-  the pointer where the faithful one is the month shift later, and 38 months each named by the
-  civil month its real new moon falls in.
-- `FrontDialTests/lunarRingSitsInAHoleAndIsRead`: 354 holes a mark apart, the peg always in one,
-  and the lunar-day pointer against the turned ring reading what `LunarRing` reads.
-- `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands` (`calendar-ring`, the readout,
-  manual and `step-ring` with the lunar ring) and `LaunchOptionsTests` (`--calendar-ring`).
-- `ReferenceImageTests` (its case `front-lunar-ring`): the front at the quarter-year date with the 354 ring,
-  approved (owner, 2026-12-06), re-approved with the planets' rings and stones (owner, 2026-12-07).
-- Rendered and looked at: the new moon of 28 May 205 BC, where the pointer has just passed the
-  Phamenoth–Pharmouthi line, the Moon pointer is about 18° past the Date pointer and the sphere is dark. The
-  live window over the control channel: `calendar-ring 354`, `date`, `leap-step manual`,
-  "2 months behind" five years on, `step-ring`, and `capture` (one-off, step 6c).
-
-## Not checked
-
-- The 25-year count is checked against Carlsberg 9's total (9 long years in 25), not against its
-  table of dates month by month.
+- Tests: `LunarRingTests` (the train's 235/228, month starts at mean new moons, naming, the
+  pointer within half a mark of each month's start from 500 BC to AD 2100, the ring's 29- and
+  30-hole moves, 8 or 9 repeats in 25 civil years, the manual setting),
+  `ReanchorTests/lunarRingKeepsTheBackDialsMonthsAndTheCivilNames`,
+  `FrontDialTests/lunarRingSitsInAHoleAndIsRead` (the holes, the peg, the pointer reading
+  `LunarRing`), `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands` and
+  `LaunchOptionsTests` (`calendar-ring`, `--calendar-ring`), `ReferenceImageTests`
+  (`front-lunar-ring` in `Tests/AppTests/References/`).
 
 ## Known limits
 
@@ -170,6 +144,8 @@ Dragon Hand fitted, else the mean Sun's (step 16a); its train isn't drawn, so no
   not the sky.
 - `--layout` doesn't draw either ring's day marks, so it has no `--calendar-ring`; only
   `--layout --train` takes it, as it changes which parts there are.
+- Not verified: the intercalations against Carlsberg 9's table of dates month by month; the
+  25-year count is checked only against its total (9 long years in 25).
 
 ## Decisions
 

@@ -102,6 +102,14 @@ stone, a superior conjunction's letter stands anticlockwise and the others clock
 Sun pointer goes on to after the event, so Venus's Η and Κ flank its stone as on Fig. 7. Letters
 are 1.2 mm high, as the zodiac's index letters [IAM2016 §3 (2)].
 
+**Against the inscription.** F2021 proposes the inscription's intervals were counted on the
+machine [F2021 p.12]. Where a surviving line says which interval it gives [F2021 Fig. 8
+translation], the model's days between events come close: Venus, superior conjunction to greatest
+elongation 220.6 days (inscription 224), inferior conjunction to greatest morning elongation 71.3
+(68), morning station to greatest morning elongation 50.4 (49); Mars, evening station to
+conjunction and conjunction to morning station 353.5 (349 each); Jupiter, the same 139.1 (139
+each).
+
 **The Earth's dome** (`FrontDialLayout.earthDome…`, `SphereShape.dome`): a hollow shell 0.4 mm
 thick, 12.0 mm in radius, a half sphere 12.0 mm high on a collar 1.0 mm high that stands on the
 Moon phase cylinder's face ([moon-cylinder.md](moon-cylinder.md)), so it turns with the cylinder
@@ -118,47 +126,15 @@ was 7.0 mm high). The `dome` plates entry shows or hides it.
 - `Sources/AntikytheraApp/FrontDial.swift`: each placed on its ring, the dome on the Moon phase cylinder
 - `Sources/Mechanism/Connections.swift`, `Evidence.swift`: the parts' entries and the dome's class
 
-## How it was checked
-
-- `SynodicScaleTests`:
-  - `eachStationAndElongationFallsOnItsMark`: the planet model run through three synodic cycles in
-    tenths of a day, the stations found where the ring stops turning and the greatest elongations
-    where the Sun stands farthest from the stone; at each, the Sun within 0.15° of its mark, and
-    every mark reached. With the default calibration, the exact one and a re-anchored one.
-  - `marksStandWhereTheGeometryPutsThem`: evening marks anticlockwise, morning clockwise; the
-    greatest elongations at arcsin r; Mercury's and Venus's stations nearer the stone than their greatest elongations.
-  - `lettersFollowTheIndexLetterScheme`: Α to Ω in order, each planet's lines in its section of the
-    inscription (after Φωσφόρος on line 4 and Φαέθων on line 24), and the 15 lines whose surviving
-    words name their event (στηριγμός or στάσις, σύνοδος, ἀπόστημα) are exactly those Fig. 8 gives
-    those events.
-- `AgeOfTheMoonScaleTests`: 30 strokes 12.19° apart, Α to ΚΘ each mid-day; the scale inside the
-  ring, clear of the triangles and the golden sphere's post, with no stroke, numeral or triangle under the Sun's rays; over 124 months, the Moon pointer reads
-  the days since mean new moon to within the true Moon's and Sun's swings (6.58° + 2.39°, 0.74 of a
-  day), and off by at least half a day somewhere (two-sided).
-- `RingMarkingsTests` (on the letters' real outlines): every letter on its ring, 0.2 mm clear of the
-  stones, the strokes and the other letters, with both calibrations; each day's number between its
-  strokes.
-- `FrontDialStackTests/earthDomeClearsThePhaseGearingItCovers`: the shell's
-  inside 0.3 mm over every point of q1, the collar round q1's hole, the post beside q1's teeth,
-  the dome short of the phase sphere and its hole, in both of the cylinder's arrangements. `FrontDialShapeTests/earthDomeIsClosedAndItsSize`. `CoverClearanceTests`: the dome
-  under the Front Cover. `CutawayTests/everyDrawnMeshIsClosed`, `ConnectionAuditTests`.
-- Planting a wrong station formula failed `eachStationAndElongationFallsOnItsMark`, and putting the
-  letters against the stones failed `RingMarkingsTests` (one-off, step 26c).
-- Rendered from the front and looked at close up, at an angle, in the evidence view, with the
-  dome hidden (the phase gearing shows) and with each calibration (the strokes
-  move) through the control channel (one-off, step 26c).
-- The model's days between events against the inscription's surviving intervals, where the line
-  says which interval it is [F2021 Fig. 8 translation]: Venus, superior conjunction to greatest
-  elongation 220.6 days (inscription 224), inferior conjunction to greatest morning elongation
-  71.3 (68), morning station to greatest morning elongation 50.4 (49); Mars, evening station to
-  conjunction and conjunction to morning station 353.5 (349 each); Jupiter, the same 139.1 (139
-  each) (one-off, step 26c). F2021 proposes the inscription's intervals were counted on the
-  machine this way [F2021 p.12].
-
-## Not checked
-
-- The marks against the true Sun pointer: they are placed from the mean Sun.
-- The dome's size against anything but Fig. 7's picture.
+- Tests: `SynodicScaleTests` (`eachStationAndElongationFallsOnItsMark`: the model run through
+  three cycles lands on every mark, with each calibration and re-anchored;
+  `marksStandWhereTheGeometryPutsThem`; `lettersFollowTheIndexLetterScheme`),
+  `AgeOfTheMoonScaleTests` (the strokes and numbers, clear of the triangles and the Sun's rays;
+  the Moon pointer's reading over 124 months, two-sided), `RingMarkingsTests` (letters clear of
+  stones, strokes and each other on their real outlines),
+  `FrontDialStackTests/earthDomeClearsThePhaseGearingItCovers`,
+  `FrontDialShapeTests/earthDomeIsClosedAndItsSize`, `CoverClearanceTests` (the dome under the
+  Front Cover), `CutawayTests/everyDrawnMeshIsClosed`, `ConnectionAuditTests`.
 
 ## Known limits
 

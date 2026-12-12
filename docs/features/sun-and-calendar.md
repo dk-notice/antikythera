@@ -68,7 +68,14 @@ lunar pin-and-slot (`PinAndSlot.correction(anomaly:eccentricity:)`).
 F2021 doesn't publish the pin's offset. It is Hipparchos' solar theory as Ptolemy gives it
 [Almagest III.4]: eccentricity e = 1/24, apogee at 65.5° (Gemini 5½°). F2014 used the same apogee
 to fix the epoch [F2014-SI Note S5], and FJ2012's model has the same eccentricity, a pin 2.1 mm off
-a gear 51.2 mm from the axis [FJ2012 Fig. 42]. The largest correction is arcsin(1/24) = 2.39°.
+a gear 51.2 mm from the axis [FJ2012 Fig. 42]. The largest correction is arcsin(1/24) = 2.39°, Hipparchos'
+largest equation, 2;23°.
+
+**Against the sky** (JPL, 205–150 BC), the true Sun is off only in the model's known ways: 0.22°
+behind at the epoch (46.53° against 46.75° [F2014-SI Note S5]), falling behind 0.0076° a year
+(the 365¼-day year against the Sun's mean motion [M1998 ch.25]), and a yearly swing 0.37° too
+large, Hipparchos' 2.39° against the real 2.02° at 177 BC [M1998 ch.25], with the apogee measured
+at 65.5°. Together they reach 1.02° at most.
 
 **The Egyptian calendar** (`EgyptianCalendar`): twelve months of 30 days, Thoth to Mesore, then
 five added (epagomenal) days, 365 days every year [IAM2016 §3]. Dates count from Nabonassar's
@@ -105,58 +112,22 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
   `calendar ring` lines)
 - `scripts/fetch-sky.py`, `Tests/MechanismTests/Data/jpl-sun-moon.csv`
 
-## How it was checked
-
-- `SunTests`: the pin gear turns exactly 0 times a year; the follower adds nothing at apogee and
-  perigee, is behind the mean past apogee and ahead past perigee, and swings arcsin(1/24) both ways, within
-  0.01° of Hipparchos' largest equation, 2;23°; at FM1 the true Sun is 0.75° ahead of the mean;
-  over four years it never strays farther from the Date pointer than that swing.
-- `SkyTests`, against JPL Horizons' DE441 Sun every 2 days for 205–150 BC [JPL]. The residual
-  (mechanism minus sky) is fitted to the errors the model is known to make. Each must come out
-  at its computed size, two-sided (each test's comment says why its tolerance has its width):
-  - `sunStartsAQuarterDegreeBehind`: −0.22° at the epoch (46.53° against the sky's 46.75°
-    [F2014-SI Note S5]), within 0.03°. Fitted: −0.23°.
-  - `sunDriftsBehindByTheYearsDifference`: the 365¼-day year against the Sun's mean motion
-    [M1998 ch.25], −0.0076° a year, within 0.0005°. Fitted: −0.0074°.
-  - `sunsYearlySwingIsHipparchos`: a yearly term of −(2.39° − 2.02°) ≈ −0.37° (behind past
-    apogee): Hipparchos' swing less the real one at 177 BC [M1998 ch.25], within 0.03°. Fitted:
-    −0.375°.
-  - `sunsApogeeIsHipparchos`: the yearly term's phase, with the real apogee at 177 BC (about 65.7°
-    [M1998 ch.25]) and the model's lag behind the real mean Sun taken out, gives the model's
-    apogee measured against the sky: 65.5° within 0.1°. Measured: within 0.02°. Moving the apogee
-    to 66° failed it, measuring 65.99° (one-off, 2026-12-07).
-  - `sunIsNeverFartherThanItsKnownErrors`: never farther than the three together plus 0.1°
-    (1.11°), and more than 0.5° somewhere. Largest seen: 1.02°.
-- `CalendarRingTests`:
-  - Thoth 1 falls on 26 February 747 BC and on 12 November 324 BC (Philip's era [Almagest III.7]),
-    and the day before the second is the fifth added day.
-  - With the automatic step, from 500 BC to AD 2100 at three times of day (12h, 20h and 4h UT),
-    the pointer is never more than half a day from the Egyptian date.
-  - A step turns the ring back exactly one hole and adds a day to the reading.
-  - 19 steps fall in a Callippic cycle.
-  - Manual reads as automatic until a step falls due, then a day behind for each; before the setting a step is counted as
-    due the other way.
-- `ReadoutTests`, `LaunchOptionsTests/leapStepAndMoonPhaseTakeTheirSettings` and
-  `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands`: the readout lines at the epoch, the
-  options parsed and their misuses refused, and the commands over a socket.
-- Planting a modern Sun eccentricity in place of 1/24 failed `sunsYearlySwingIsHipparchos` and
-  `sunIsNeverFartherThanItsKnownErrors` (one-off, step 6a).
-- The readout on five dates from 205 to 151 BC against the JPL rows: the true Sun 0.1° to 0.6° from
-  the sky. The live window driven through `leap-step manual`, `date`, `step-ring` and `readout`
-  over the control channel: the ring moved back exactly two holes, each reply as expected
-  (one-off, step 6a).
-
-## Not checked
-
-- The window's orange "Calendar ring off" line and the View → Step Calendar Ring menu item
-  (enabled only in manual): `capture` leaves out the window's text and menus, so these need
-  checking by hand.
+- Tests: `SunTests` (the pin gear still, the follower's swing, the epoch's 0.75°), `SkyTests`
+  against JPL's Sun for 205–150 BC, two-sided: `sunStartsAQuarterDegreeBehind`,
+  `sunDriftsBehindByTheYearsDifference`, `sunsYearlySwingIsHipparchos`, `sunsApogeeIsHipparchos`,
+  `sunIsNeverFartherThanItsKnownErrors`; `CalendarRingTests` (the eras, never more than half a
+  day off with the automatic step, a step one hole, 19 a Callippic cycle, manual falling behind),
+  `ReadoutTests`, `LaunchOptionsTests/leapStepAndMoonPhaseTakeTheirSettings`,
+  `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands`.
 
 ## Known limits
 
 - The 354-day lunar ring, a switch beside this one: [lunar-ring.md](lunar-ring.md).
 - The Egyptian day is taken from midnight UT. It began at dawn, and Alexandria is about 2 hours
   ahead of UT, so near the turn of a day the readout can name the day before or after.
+- Not verified by a test: the window's orange line saying how far the ring is off and the
+  View → Step Calendar Ring menu item (enabled only in manual). `capture` leaves out the window's
+  text and menus, so these need checking by hand.
 
 ## Decisions
 

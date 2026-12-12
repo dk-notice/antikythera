@@ -88,31 +88,8 @@ Once per Mac, it needs:
 - `scripts/make-app.sh` (the bundle, the icon, the version), `scripts/make-icon.swift`
 - `Sources/AntikytheraApp/AboutPanel.swift` (the version and credits)
 
-## How it was checked
-
-- `LaunchOptionsTests/versionStandsAlone` and `ControlChannelTests` (`about`): the version and
-  credits text.
-- The whole pipeline run on a local test tag `v0.2` (deleted afterwards): Apple's notary service
-  answered Accepted, the ticket stapled and validated, Gatekeeper accepted the unpacked, quarantined
-  app as "Notarized Developer ID"; `codesign -dv` showed the Developer ID, the hardened runtime
-  flag and a timestamp (one-off, step 13).
-- The signed app from the zip, started with `--control`, set to the epoch and captured: it draws
-  as the ad-hoc build does, so the hardened runtime doesn't stop Metal (one-off, step 13).
-- The About panel looked at in the running app: the icon, "Version 0.2", the credits with links,
-  the license (one-off, step 13).
-- `publish-release.sh` made the `v0.2` draft, which was looked at and published on GitHub on
-  2026-12-08 (step 14), and the same for `v0.3` (step 21: the zip's app run for `--version`,
-  `--readout` and `--render`, Gatekeeper's "Notarized Developer ID" and the staple checked), and
-  `v0.4` on 2026-12-09 (step 24, checked the same way), and `v0.5` on 2026-12-10 (step 27k,
-  checked the same way, the render in English lettering); its
-  refusals were run in step 13: with the tag not on GitHub, and with a
-  `.commit` file naming another commit, each stopped before `gh` with its message.
-
-## Not checked
-
-- Opening the download on a Mac that never built it: planned for step 51. The quarantine check
-  above stands in for it.
-- How the icon looks in the Dock and Finder at every size.
+- Tests: `LaunchOptionsTests/versionStandsAlone` and `ControlChannelTests` (`about`): the version
+  and credits text. The scripts themselves have no automated test.
 
 ## Known limits
 
@@ -121,6 +98,8 @@ Once per Mac, it needs:
 - The icon's crop is measured on today's front view, not derived from the layout.
 - A downloaded copy still gets macOS's one-time "downloaded from the internet" question on first
   opening, as every notarized app does.
+- Not verified: opening the download on a Mac that never built it (planned for step 51); the
+  quarantine check stands in for it. Nor how the icon looks in the Dock and Finder at every size.
 
 ## Decisions
 

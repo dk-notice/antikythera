@@ -89,56 +89,14 @@ little is cut.
 - `Sources/Geometry/Mesh.swift` (`edgeProblems`), `CrownGearShape.swift` (closed tooth bands).
 - `Tests/AppTests/CutawayTests.swift`.
 
-## How it was checked
-
-`CutawayTests`:
-
-- `everyDrawnMeshIsClosed`: every mesh the scene uploads, read back from the GPU, is closed
-  (touching closed pieces allowed), named by part in a failure.
-- `theWedgeIsWhereItsAngleSays`: closed, no cut; a half-section at 90° removes the +x side and
-  keeps the other; a quarter at 45° only the 90° about it; half open, a 90° wedge.
-- `cutFacesShowOnlyWhereSomethingIsCut`: pixels within a few levels of a cut fill: none uncut,
-  many cut in half, some with a quarter, the evidence view and no plates; cut with the amount 0,
-  the uncut picture exactly.
-- `cutawayCommandEasesTheWindowOpen`: on the window's clock, closed at once, between after half a
-  second, open after a second; `cutaway off` gives back the uncut frame, keeping kind and angle;
-  `defaults` closes it; bad words, angles and amounts refused.
-- `renderAndVideoTakeTheCut`: the flags' values; a movie's ramp from its first frame to its last;
-  `video … cutaway … cut-open`; a movie from the window takes the window's cut; the refusals.
-- `cutawayIsNotKeptBetweenLaunches`: `cutaway` saves nothing.
-
-- `onlyTheCentralArborAndWhatIsFixedOnItIsSolidOnTheAxis`: on the meshes as drawn, no triangle of
-  any other part covers a point 0.4 mm off the axis, or any of four points just inside the
-  arbor's surface (2.0 mm out), between the arbor's ends, with each option set. Only the central
-  arbor and what is fixed on it (b3, the Moon phase cylinder) may, so the cut shows the arbor
-  inside hollow tubes, not one part's metal across another's.
-
-`FrontDialStackTests/b0AndTheDragonHandHaveHolesForWhatPassesThrough` checks b0's and the
-Dragon Hand's holes, so the cut shows the central arbor and the mean Sun's tube passing through ([front-dial.md](front-dial.md)).
-
-One-off checks:
-
-- The first version drew each cut face at the cut plane's depth; a side view of Mars's train
-  exploded showed whole gear faces in cut red in front of the bronze, so cut faces now keep their
-  own depth (one-off, step 19b).
-- Faults planted to prove the axis test: the Circular Plate's tubes made solid, b1 and b2 without
-  their holes, and the allowed list cut to the arbor alone. The test named the five outer tubes,
-  b1, b2, b3, the Moon pointer and the Moon disc, as the parts then were (one-off, step 32).
-- The machine cut in half from the side (`--render … --view side --plates none --cutaway half
-  --cut-angle 90`, at 7200x4500 and cropped to the axis): one hatched arbor from b3 to the Moon
-  pointer inside thin-walled tubes, each gear's cut face stopping at its tube (one-off, step 32).
-- Pictures looked at: the whole machine cut in half and in a quarter from the side; Mars's train
-  exploded and cut; the Moon's train close up in the window with a quarter cut (hatching at
-  different angles on neighbouring parts); `cutaway off` back to the uncut window; a three-frame
-  PNG movie of the Saros train with `--cut-open 0:1` (one-off, step 19b).
-
-By hand in the window (owner, 2026-12-08): View → Cutaway and its shortcut, the Cut picker and
-the Facing slider, the easing, and the hatching telling touching parts apart, all good.
-
-## Not checked
-
-- No test covers the window's menu item and Settings panel controls, nor the look of the easing
-  and hatching: checked once by hand, above.
+- Tests: `CutawayTests` (every drawn mesh closed; the wedge where its angle says; cut faces only
+  where something is cut, and the uncut picture exactly at amount 0; the command's easing on the
+  window's clock; `--render` and `--video` taking the cut; nothing kept between launches),
+  `CutawayTests/onlyTheCentralArborAndWhatIsFixedOnItIsSolidOnTheAxis` (only the central arbor,
+  b3 and the Moon phase cylinder are solid on the axis, so the cut shows the arbor inside hollow
+  tubes, not one part's metal across another's),
+  `FrontDialStackTests/b0AndTheDragonHandHaveHolesForWhatPassesThrough` (b0 and the Dragon Hand
+  let the central arbor and the mean Sun's tube through, [front-dial.md](front-dial.md)).
 
 ## Known limits
 
@@ -149,6 +107,8 @@ the Facing slider, the easing, and the hatching telling touching parts apart, al
   change (one train, the evidence view's hidden parts); two neighbours can still get similar
   angles.
 - From exactly along the cut plane the cut faces are edge-on and hard to see.
+- No test covers the window's menu item and Settings panel controls, nor the look of the easing
+  and hatching; they were checked once by hand (owner, 2026-12-08).
 
 ## Decisions
 

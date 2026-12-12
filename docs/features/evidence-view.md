@@ -154,61 +154,19 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   `CircularPlate`, `CrankParts`, `BackDialPointers`), and its class comes from that name's entry
   in `Connections` (since step 15).
 
-## How it was checked
-
-- `EvidenceTests`: 30 gears survive, each a gear of the model; a gear survives exactly when it is
-  measured (not `GearSpec.hypothetical`); only m3, n1 and n3 are reconstructed among the gears,
-  and every front gear but r1 (which survives) is hypothetical; the named parts have the classes their sources
-  give; an arbor is hypothetical exactly when every gear on it is; and nothing that survives is
-  held by a hypothetical part, but q1 on the 2021 rod. `EvidenceViewTests/theSurvivingRivetIsTheLowerPlates`:
-  the rivet named as surviving is drawn below the dial.
-- `EvidenceViewTests`: with every plate shown, at two dates, each with the default settings and
-  with the lunar ring and the Dragon Hand, no bronze part is hypothetical and no pale part
-  survives, and the pale reconstructed parts number six per scene (m3, n1, n3, the Strap, the Circular Plate and the Date tube; the test counts them,
-  it doesn't name them); hiding drops exactly the
-  hypothetical parts and nothing else; the tint gives each metal part its class's color, keeps
-  the case's wood where it survives and turns the reconstructed Parapegma rails blue, gives each
-  engraving its class's shade (a surviving one unchanged, the restored letters dark blue), and
-  leaves other materials alone; `restoredLettersOnlyWithTheTint`: the four restored-letter parts
-  are drawn exactly when the tint is on, with or without hiding, and are reconstructed; `--render`
-  with either switch draws a different frame, and with both off the same frame.
-- `MarkingEvidenceTests` (step 27f): each Metonic reading's capitals are the letters the model
-  engraves in that cell, so a month in the wrong cell fails; the lost letters are exactly the
-  readings' small letters, and a cell not read is lost whole; each skipped day and glyph read
-  agrees with the model's; the small dials survive but year 3's Θ; the zodiac's strokes survive at
-  164° and 252° and not at 163° or 253°, its groove split into two parts that make the circle; the
-  signs' and months' names as read; the ring's marks from Pachon 3 to Epeiph 21, Payni whole; 81
-  holes in one run, the third nearest 168.2°, on either ring. `MarkingSplitTests`: for every dial
-  line, the surviving and lost halves' outlines together are exactly the whole line's, and a bar
-  goes with its letter. `EvidenceViewTests/lostMarkingsShowBlueWithTheTint`: each marking's two
-  halves drawn, the lost one reconstructed, the same material in the plain look and dark blue with
-  the tint; the Saros dial's three presumed fiducial marks likewise; the floor round the lost
-  holes blue steel. `ReferenceImageTests` passed unchanged.
-- Front and back frames at the epoch were rendered with the tint and looked at close up: cell 1's
-  Φ and ΚΑΙΟΣ dark with ΟΙΝΙ blue, the Saros glyphs mostly blue, the Exeligmos numbers dark,
-  Libra's name and strokes dark and ΘΩΘ blue (one-off, step 27f).
-- Each inscription's `eachLetterStandsInItsPlace` runs with and without the restored letters,
-  and its placement and clearance tests (on the plate or cover, clear of the dials, rivets and
-  catches, letters not touching, bars over their own letters) cover the restored ones too; so do
-  `LetteringFontTests`, `CutawayTests/everyDrawnMeshIsClosed`, the exploded view's layer test and
-  `ConnectionAuditTests` (step 27e).
-- `EvidenceTests`, `ConnectionAuditTests`: the surviving catches named apart, bronze; the other
-  catches and bearings reconstructed.
-- `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands`: the `evidence` and
-  `hypothetical` commands over the socket, and the refused forms.
-- `LaunchOptionsTests/evidenceViewIsOffUnlessAskedFor`, and `refusesWhatItCantDo` for
-  `--evidence` with `--readout` and `--layout` and `--hypothetical` with `--glyphs`.
-- `ReferenceImageTests`: the stored frames are unchanged, so the plain look is the same as before.
-- Front, back and side frames at the epoch were rendered with the tint, and with the
-  hypothetical parts hidden, and looked at. The Strap, the Circular Plate and the Date tube are
-  classed reconstructed, not hypothetical, so the Date ring isn't left floating with nothing
-  holding it (one-off, step 11).
-
-## Not checked
-
-- The colors by eye on a real screen, and the menu and panel toggles by hand.
-- Each part's class against the fragments themselves. The classes come from the sources cited in
-  `Evidence.swift`, not from the CT scans.
+- Tests: `EvidenceTests` (the 30 surviving gears, only m3, n1 and n3 reconstructed among the
+  gears, the named parts' classes, arbors, nothing surviving held by a hypothetical part but q1 on
+  the 2021 rod), `EvidenceViewTests` (bronze never hypothetical and pale never surviving, hiding
+  drops exactly the hypothetical parts, the tint's colors and engraving shades;
+  `theSurvivingRivetIsTheLowerPlates`, `restoredLettersOnlyWithTheTint`,
+  `lostMarkingsShowBlueWithTheTint`), `MarkingEvidenceTests` (each reading the letters the model
+  engraves there; the front's surviving stretches and 81 holes), `MarkingSplitTests` (the
+  surviving and lost halves make the whole line), `ConnectionAuditTests` (the catches named
+  apart); with the restored letters too: each inscription's `eachLetterStandsInItsPlace` and
+  clearance tests, `LetteringFontTests`, `CutawayTests/everyDrawnMeshIsClosed`, the exploded
+  view's layer test; the switches: `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands`,
+  `LaunchOptionsTests/evidenceViewIsOffUnlessAskedFor` and `refusesWhatItCantDo`;
+  `ReferenceImageTests` (the plain look unchanged).
 
 ## Known limits
 
@@ -242,6 +200,9 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   hypothetical parts hidden the rod goes, and q1 and the sphere are left held by nothing; under
   Carman & Di Cocco's gearing their gears go too, and nothing drawn turns q1. The Moon pointer and the phase sphere are classed reconstructed: the pointer's part
   of the cylinder is missing [F2021-SI p.9] and the sphere has fallen out [W2006 p.327].
+- Not verified by hand: the colors by eye on a real screen, and the menu and panel toggles.
+- No part's class is checked against the fragments themselves: the classes come from the
+  sources cited in `Evidence.swift`, not from the CT scans.
 
 ## Decisions
 
@@ -251,7 +212,9 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   of its own and a test can check them against the gear tables.
 - **Three classes, after F2021-SI's grades** (step 11): "forced by the evidence", "strongly
   indicated" and "hypothetical additions" [F2021-SI §1.2]. The Venus and Mercury trains, "strongly
-  indicated", stay hypothetical.
+  indicated", stay hypothetical. The Strap, the Circular Plate and the Date tube are
+  reconstructed, not hypothetical [F2021-SI §5.2], so hiding the hypothetical parts doesn't leave
+  the Date ring floating with nothing holding it.
 - **The plain look is unchanged** (step 11): every part keeps its Part 1 material, and only the
   tint uses the classes, so no stored reference image changed. Two exceptions since step 45,
   which bronze never being hypothetical and pale never surviving force

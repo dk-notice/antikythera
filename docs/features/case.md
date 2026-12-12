@@ -192,71 +192,19 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 - `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift` (`woodenCase`, `frontCover`, `backCover`),
   `SavedSettings.swift` (`laterPlates`), `ExplodedView.swift` (`anchors`), `EvidenceView.swift`
 
-## How it was checked
-
-- `CoverClearanceTests/nothingThatTurnsReachesTheWood` (step 44): every drawn part that isn't
-  fixed, but the crank, at 40 dates in the four option sets, at least 0.3 mm from each wall,
-  each side of the ledge, the battens and the rails; a part on an axis along b1's by its box
-  cut to the circle it sweeps. `ExplodedViewTests/nothingPassesThroughTheWoodComingApart`:
-  coming apart, nothing goes through the wood ([exploded-view.md](exploded-view.md)).
-- `CoverTests/backCoverFillsTheCasesBack`, `backCoverIsHeldByItsCatches` (each bolt's end in its
-  slot, the slot in the wall), `frontCoverIsThe2021PlateInItsMoulding` (128.8 mm, the wall clear
-  of the calendar ring, the thumb buttons and every pointer's reach).
-- `CaseShapeTests`: the drawn box fills `Case.outside` and `Case.depth`, no wall crosses the
-  plates, and each Back Cover bolt ends in its own wall's slot, top and bottom; the Front Cover's
-  moulding is one closed piece, 38.3 mm high, moulded on its outside
-  (`frontCoverMouldingIsClosedAndMoulded`). The first three were added after the
-  bottom wall and the bottom catches were found drawn 14.5 mm too high (mirrored from the top),
-  the wall across the Saros dial; all three failed before the fix.
-- `CoverClearanceTests/everythingStaysClearOfTheCovers`: with every plate shown, at 40 dates and
-  with the Dragon Hand on and off, the 354 ring and Carman & Di Cocco's Moon phase, every drawn
-  part but the case and the covers' own parts, by its bounding box, at least 0.3 mm behind the Front Cover, and any front part as high as the moulding's sloping inside wall well inside it; the deepest back part between 0.3 and 1.0 mm in
-  front of the Back Cover ("held apart" by the pointers), and at least 0.25 mm from the Back
-  Cover Inscription's letters, 0.05 mm proud of its face; nothing at the Back Cover catches'
-  depth reaching them.
-- `CaseTests/outsideIsWithinThePublishedEstimates`: the outside within 5 mm of IAM2016's
-  180 mm width and 10 mm of its 330 mm height, and no wider than FJ2012's 184 mm.
-- `CaseTests/backPlateSitsInItsRebate`, `mainPlateRestsOnBattensFixedToTheSides`,
-  `parapegmaPlatesAreRivetedToTheirRails`, `dialPlateIsHeldByItsCatches` (each bolt's end inside
-  its bearing, each bearing past its plate's edge and short of the rail, each catch clear of the
-  dial's hole), `crankTurnsInAHoleInTheRightWall` (the axle through the wall, a1 and the knob
-  clear of it).
-- `CaseTests/nothingThatTurnsTouchesTheWood`: every back gear's tip circle, and k1 and k2 swept
-  round e, at least 0.3 mm inside the walls, and clear of the ledge and battens wherever their
-  depths meet. `railsLieBeyondEverythingOnB1`.
-- `ConnectionAuditTests/everyChainOfHoldersEndsAtTheCase`; `printsEveryDrawnPartAndItsGaps` (no
-  step-23 gaps left).
-- `ExplodedViewTests/wallsStayAndEveryPlateTakesWhatHoldsIt` (the covers' catches and moulding
-  with their covers, the covers coming out beyond the plates);
-  `EvidenceViewTests/tintColorsEachMetalPartByItsClass` (the rails blue, the walls wood).
-- `CutawayTests/everyDrawnMeshIsClosed`, `GearLabelTests`, `PartLabelTests` with the case and the covers drawn;
-  `SavedSettingsTests/aPlateListKeptBeforeTheMainPlateShowsIt` (a list saved before this step
-  shows the case); `LaunchOptionsTests`, `ControlChannelTests/platesCommandShowsAndHidesThePlates`
-  with `case`, and with `back-cover` (the Back Cover changes the back's picture); `LaunchOptionsTests`
-  parses both covers.
-- `ReferenceImageTests`' back picture re-approved with the walls standing 7.4 mm behind the back
-  plate (owner, 2026-12-08), and with the case 6.05 mm shallower, the back plate nearer (owner,
-  2026-12-11, step 33).
-- `ReferenceImageTests`' four pictures re-approved with the case's border and the catches'
-  buttons (owner, 2026-12-08).
-- Looked at and used in the window by hand: looks good, feels fine (owner, 2026-12-08).
-- Faults planted in `Case`: a batten not reaching under the plate, a 30 mm ledge, a rail moved
-  over the Dial Plate; `CaseTests` failed for each (one-off, step 23a).
-- Rendered from the front, back and side, exploded and cut away. A running window was driven over
-  the control channel: `plates` without and with `case`, a three-quarter `camera` view, `crank
-  1`, captures (one-off, step 23a).
-- Faults planted: the Back Cover 0.5 mm nearer the back plate, the moulding 3 mm lower, its wall
-  1.2 mm thicker; one of `CoverTests` or `CoverClearanceTests` failed for each (one-off, step 23b).
-- Rendered with both covers from the front, back and side, exploded and cut away; a running window
-  driven over the control channel with `plates` naming both covers, three-quarter `camera` views
-  and captures (one-off, step 23b).
-
-## Not checked
-
-- Nothing checks that the front plates' catches and bearings clear the
-  gearing at every date: they lie beyond b1's reach. The rails are checked, from the numbers
-  (`railsLieBeyondEverythingOnB1`) and against every turning part drawn
-  (`CoverClearanceTests/nothingThatTurnsReachesTheWood`).
+- Tests: `CaseTests` (the outside within the published estimates, each plate held: rebate,
+  battens, rails and rivets, catches; the crank's hole; `nothingThatTurnsTouchesTheWood`,
+  `railsLieBeyondEverythingOnB1`), `CaseShapeTests` (the drawn box and its slots, the bottom
+  placed from the bottom edge, `frontCoverMouldingIsClosedAndMoulded`), `CoverTests` (the Back
+  Cover filling the back and held by its catches, `frontCoverIsThe2021PlateInItsMoulding`),
+  `CoverClearanceTests/nothingThatTurnsReachesTheWood` and `everythingStaysClearOfTheCovers` (at
+  40 dates in four option sets), `ExplodedViewTests/nothingPassesThroughTheWoodComingApart` and
+  `wallsStayAndEveryPlateTakesWhatHoldsIt`, `ConnectionAuditTests/everyChainOfHoldersEndsAtTheCase`
+  and `printsEveryDrawnPartAndItsGaps`, `EvidenceViewTests/tintColorsEachMetalPartByItsClass`,
+  `CutawayTests/everyDrawnMeshIsClosed`, `GearLabelTests`, `PartLabelTests`,
+  `SavedSettingsTests/aPlateListKeptBeforeTheMainPlateShowsIt`, `LaunchOptionsTests`,
+  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (`case`, `back-cover`),
+  `ReferenceImageTests`.
 
 ## Known limits
 
@@ -269,6 +217,9 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 - The catches are always drawn engaged, and the covers don't open; only the exploded view
   slides the Back Cover's bolts back.
 - The wood is one flat brown, with no grain.
+- No test checks that the front plates' catches and bearings clear the gearing at every date:
+  they lie beyond b1's reach. The rails are checked, from the numbers and against every turning
+  part drawn.
 
 ## Decisions
 
@@ -295,7 +246,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   gear's place or depth must keep `CaseTests` passing (each plate held, nothing
   turning within 0.3 mm of the wood). The plates aren't centered top to bottom (150 mm above b1's
   center, 164.5 below): a case part at the bottom is placed from the bottom edge, never mirrored
-  from the top (`CaseShapeTests` checks the drawn meshes). The case and its fixings move in the
+  from the top (`CaseShapeTests` checks the drawn meshes; mirrored, the bottom wall and catches
+  were once drawn 14.5 mm too high, the wall across the Saros dial). The case and its fixings move in the
   exploded view by `ExplodedView.anchors`, never stretched
   (`ExplodedViewTests/wallsStayAndEveryPlateTakesWhatHoldsIt`), and a new piece of wood joins
   `CoverClearanceTests.wood`, so the turning parts and the exploded view are checked against it.

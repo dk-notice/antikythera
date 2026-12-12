@@ -119,53 +119,17 @@ shade of its part's tint.
 - The switch: `LaunchOptions` (`--labels`), passed on by `AntikytheraMain` (`--render`,
   `--video`) and `Movie.write`, `ControlCommand` (`labels`), `Viewer.labels`,
   `SavedSettings`, `SettingsPanel`, the View menu in `AntikytheraApp`.
-- Tests: `Tests/MechanismTests/GearLabelTextTests.swift`, `Tests/AppTests/GearLabelTests.swift`,
-  `Tests/AppTests/PartLabelTests.swift`.
 
-## How it was checked
-
-- `GearLabelTextTests/everyLabelComesFromTheGearsData`: every gear's full label starts with its
-  name, gives its teeth, and ends with the source its `Connections` class gives.
-- `GearLabelTests/everyGearIsLabelledOnEachFace`: every gear drawn has a face to label and the
-  whole mark on each, but b0; a part that isn't a gear has none.
-- `GearLabelTests/largeGearsCarryTheWholeMark`: b1, e3, d2, m1 and Mars's output gear carry the
-  full mark at 1 mm.
-- `GearLabelTextTests/eachPartLabelSaysNameAndSource`: a plate's text by class, and every listed
-  part named in `Connections`.
-- `PartLabelTests/everyListedFaceIsLabelled`: each listed face carries its part's whole text (the
-  true Sun pin arm its name; the Sub-Plate's back none), and no unlisted face carries one.
-- `PartLabelTests/largePlatesCarryLargeLetters`: the Back Plate, the Dial Plate and the Circular
-  Plate at 2 or 3 mm.
-- `PartLabelTests/circularPlateIsLabelledRoundItsRim`: with every plate and the case drawn, the
-  Circular Plate's labels run round its rim. The case's box and rails, each one mesh round the
-  whole plate, had left the round fit no room since step 23a, and the label had gone straight;
-  such a part now keeps its own triangles out of the round fit instead of its box (step 24).
-- `GearLabelTests/everyLabelIsOnItsGearAndClearOfOthers` (the plates' and brackets' labels too): drawn with every plate, at the epoch and
-  101 BC with the defaults, then at 101 BC with each set of options that changes which parts are
-  drawn, every point along each label's sunk underside (every 0.25 mm) is inside its own gear, and
-  every point of its top is inside no other part. It found the fixed 56's front label buried in
-  the Sub-Plate, and in step 22 b1's back label under its spacers, so b1 is labelled on its front
-  only. Letting labels reach 1 mm past the roots made it fail (one-off, step 20b).
-- `GearLabelTests/labelsGoWithTheirGears`: with one train, the evidence view and the exploded view
-  and cutaway, each label is drawn right after its gear, in the same place, in a darker shade.
-- `CutawayTests/everyDrawnMeshIsClosed` builds and checks the labels' meshes too.
-- The switch: `LaunchOptionsTests/labelsAreOffUnlessAskedFor`, `refusesWhatItCantDo`,
-  `ControlChannelTests` (`labels on` adds items to the scene, `labels off` takes them away),
-  `SavedSettingsTests/everySettingComesBackAtTheNextLaunch`.
-- Looked at in the window over the control channel: the Saros train from the back, pulled apart,
-  and the front gearing close up; labels on the rims, the right way round from the side they face,
-  dark against their gears (one-off, step 20b).
-- Timed: the first frame with labels took 0.32 s to build every gear's label, later frames under
-  1 ms more (one-off, step 20b). With the plates' and brackets' labels, a `--render` with labels
-  took about 1.2 s longer than without (one-off, step 20c).
-- Looked at in the window over the control channel: the front with the Circular Plate, then
-  without it, and the back with and without the plates; each label on its part, the right way
-  round, the Circular Plate's round its rim at the top (one-off, step 20c).
-
-## Not checked
-
-- Whether the labels read well at every zoom and angle: judged by eye on a few views only.
-- How the pause of about a second on first showing the labels feels in the window.
+- Tests: `GearLabelTextTests` (`everyLabelComesFromTheGearsData`,
+  `eachPartLabelSaysNameAndSource`: the text from the model's data), `GearLabelTests`
+  (`everyGearIsLabelledOnEachFace`, `largeGearsCarryTheWholeMark`,
+  `everyLabelIsOnItsGearAndClearOfOthers`: on its own metal and inside no other part, plates' and
+  brackets' labels too, with every option set; `labelsGoWithTheirGears`: one train, evidence,
+  exploded and cutaway), `PartLabelTests` (`everyListedFaceIsLabelled`,
+  `largePlatesCarryLargeLetters`, `circularPlateIsLabelledRoundItsRim`),
+  `CutawayTests/everyDrawnMeshIsClosed` (the labels' meshes closed), and the switch:
+  `LaunchOptionsTests/labelsAreOffUnlessAskedFor`, `refusesWhatItCantDo`, `ControlChannelTests`
+  (`labels on` and `off`), `SavedSettingsTests/everySettingComesBackAtTheNextLaunch`.
 
 ## Known limits
 
@@ -181,6 +145,8 @@ shade of its part's tint.
 - A label is kept out from behind parts up to 20 mm in front of its face only; one farther off
   can still cover part of it (the Dial Plate's, seen from behind).
 - The Sub-Plate's back and the back pointers' brackets have no label.
+- Not verified: whether the labels read well at every zoom and angle; judged by eye on a few
+  views only. Nor how the pause of about a second on first showing them feels in the window.
 
 ## Decisions
 
@@ -199,6 +165,9 @@ shade of its part's tint.
   rim, like a gear (owner, 2026-12-08).
 - A plate's label is placed where it can be seen before anywhere else on its face, as one buried
   under the gears was found unreadable (step 20c).
+- A part whose box lies round a round plate's whole face (the case's box and rails) is kept out
+  of the rim fit by its own triangles, not its box: from step 23a the box left the Circular
+  Plate's rim no room and its label had gone straight (step 24).
 - Screen callouts with leader lines (readable at any zoom) were considered and parked in
   `docs/ideas.md`: with about 70 gears they would crowd the view (step 20b).
 - Every gear the scene draws is in `GearLabel.gears` and hands its face (mesh, holes, what passes

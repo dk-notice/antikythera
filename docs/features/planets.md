@@ -165,104 +165,34 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
 - `scripts/fetch-planets.py`, `Tests/MechanismTests/Data/jpl-planets.csv`,
   `jpl-planets-geocentric.csv` and `jpl-planets-epoch.csv`
 
-## How it was checked
-
-- `PlanetTests`:
-  - `eachTrainGivesItsPeriodRelation`: each train's teeth give exactly its period relation.
-  - `fixedGearsAreSharedAndOutputGearsEqual`: the shared fixed 51 and 56; the superior planets'
-    equal slot and output gears.
-  - `pinGeometryGivesThePlanetsDistances`: Table S9's d / i and d / o give 0.39, 0.72, 1.52, 5.20
-    and 9.58.
-  - `everyPlanetReadsTheSkyAtTheEpoch`: with both settings, every ring reads JPL's longitude at
-    FM1, read from `jpl-planets-epoch.csv` rather than the code's constants.
-  - `wholeToothCalibrationIsWithinHalfAToothOfExact`: exact on JPL's synodic angle; whole-tooth
-    within half a tooth of it and a whole number of teeth from conjunction.
-  - `calibrationSettingMovesTheRings`: a year on, Mercury differs between the two settings.
-  - `ringsMoveAsDeferentAndEpicycle`: over 30 years Venus and Mercury reach but never pass
-    arcsin 0.72 and arcsin 0.39 from the mean Sun; at opposition a superior planet points
-    opposite the mean Sun and runs backwards.
-- `PlanetSkyTests`, against JPL Horizons' DE441 heliocentric longitudes every 10 days in two
-  windows, 205–150 BC and AD 1950–2004 [JPL]. The synodic angle's residual (mechanism minus sky) is
-  fitted to an offset, a drift, and in each window the planet's and the Earth's equations of center.
-  Two-sided:
-  - `planetDriftsByItsPeriodRelationAndTheMechanismsYear`: each drift equals the train's rate less
-    the sky's, from Meeus's mean motions [M1998 Table 31.A], within 0.0004° a year. Fitted minus
-    expected: Mercury +0.00021, Venus +0.00005, Mars −0.00003, Jupiter +0.00002, Saturn −0.00024.
-  - `planetHasNoEquationOfCenter`: the residual keeps each real orbit's equation of center at full
-    size, 2e − e³/4 (Mercury 23.39°, Mars 10.47°, Saturn 7.22°, Jupiter 5.15°, Venus 0.90°) within
-    0.1°, and the Earth's 2.02° within 0.05°, since the gearing turns everything on circles.
-  - `planetIsWrongOnlyInThoseWays`: under 0.2° rms left after that (largest, Saturn, 0.14°).
-- `PlanetRingSkyTests`, where each ring points against JPL Horizons' DE441 apparent geocentric
-  longitudes, every 10 days in the same two windows [JPL]. Each row's error (ring minus JPL) is
-  compared with a prediction worked out in the test: the same picture drawn with circles (Table
-  S9's distances, the period relations, a Sun turning once in 365¼ days, all typed from the papers)
-  less the planets on Kepler's ellipses from Meeus's mean elements [M1998 Table 31.A], set on the
-  calibration date with the mechanism's pin setting. The error must match the prediction within
-  1° (chosen; the largest leftover is Saturn's 0.66°, the others 0.25° to 0.57°), so a ring both
-  wrong in the wrong way and right where circles can't be fails. Each test checks every planet:
-  - `ringErrsExactlyAsCirclesDo`: 205–150 BC, set at the epoch, whole-tooth and exact. The errors
-    themselves reach Mercury 27°, Venus 10°, Mars 33°, Jupiter 11°, Saturn 13° (rms 8.5°, 1.9°,
-    9.6°, 5.6°, 6.6°, whole-tooth; exact, Venus 1.6° rms and Mars up to 36°), in line with "Mars up to 38°" for epicyclic theory
-    [F2021-SI p.12]; each must be more than 1° rms.
-  - `reanchoredRingErrsAsAtTheEpoch`: AD 1950–2004, re-anchored on 1977 May 19, both settings.
-  - `faithfulRingRunsOnByItsGearingForTwoThousandYears`: AD 1950–2004 run on from the epoch: still
-    within 1° of the prediction, and more than 15° rms off the sky (Mars the least, 18.9°).
-- `DragonHandTests`:
-  - `trainTurnsTheHandBackOnceIn18Point6Years`: the train gives exactly −5/93.
-  - `handsEndsMeetTheSunAtTheGlyphsNodePoints`: at all 38 node points of the first Saros cycle, the
-    mean Sun is at the right end of the hand within one of the Eclipse Year Model's units (0.81°).
-  - `handStartsOnTheRealNodeAndDriftsBy18Point6Years`: 0.65° short of Meeus's mean node (to its T² term) at FM1,
-    and from 500 BC to AD 2100 off by that plus 0.0135° a year, within 1.5°.
-  - `handIsShownOnlyWhenFitted`: `FrontDials` has no Dragon Hand unless fitted.
-- `ReadoutTests/epochReadsThePlanetsWhereTheyWere`, `LaunchOptionsTests`, `ControlChannelTests`:
-  the readout lines at the epoch, the options parsed (`--render` takes both) and their misuses
-  refused, the commands over a socket.
-- On the dial:
-  - `FrontDialTests/eclipseLimitTrianglesMarkTheGlyphsLimits`: the triangles at ±20 and ±7 units
-    (16.14°, 5.65°) of the Sun's pointer, tips at the limits pointing at the center, all on the
-    Sun's ring.
-  - `FrontDialTests/stonesFitTheirRings`, `dragonHandReachesTheZodiac`: each stone inside its
-    ring, opposition stones on Mars, Jupiter and Saturn only; the hand's ends past the Sun's
-    ring, as far out as the Moon pointer.
-  - `FrontDialShapeTests/stoneIsAClosedDomeOfItsSize`, `dragonHandIsClosedAndReachesBothWays`.
-  - `FrontDialStackTests`: every front layer, stones to Moon pointer, clear of the next with and
-    without the lunar-day pointer and the hand; the hand and triangles drawn only when fitted.
-  - `ReferenceImageTests` case `front-dragon-hand` (the picture above at 640×400), approved
-    (owner, 2026-12-07), re-approved with step 42's longer hand (owner, 2026-12-11); the picture
-    above was taken before step 42.
-- Rendered and looked at: the epoch; the cell 8 eclipse above; the Sun near 0° longitude, at the top, where the
-  triangles point straight down at the center. A live window driven through `dragon-hand on`,
-  `calendar-ring 354`, `planet-calibration exact`, a slanted `camera` and `capture`: every
-  layer apart, nothing touching (one-off, step 7b).
-- Planted faults: Mars's pin gear 72 for 71 failed the period-relation and drift tests; the
-  synodic angle run on a sidereal year in place of b1's 365¼ days failed every planet's drift test;
-  the Dragon Hand's rate off by a thousandth failed its train, glyph and sky tests (one-off,
-  step 7a).
-- Planted faults, each failing `PlanetRingSkyTests` but not `PlanetSkyTests` (the first not
-  `ReanchorSkyTests` either): Mercury's and Venus's
-  angle round the Sun turned the other way where the ring's direction is worked out (only those
-  two planets failed); Mars's distance 10% short;
-  every planet put on the Sun's near side instead of its far side (one-off, step 21b).
-- On 7 December 2026 the exact-calibrated rings stood 7° to 32° short of JPL. A live window driven through `dragon-hand
-  on`, `planet-calibration exact` and `readout`: each reply as expected, `dragon-hand sideways`
-  refused (one-off, step 7a).
-
-## Not checked
-
-- The stones' colors against real stones: chosen by eye.
-- The ancient maker's calibration date and values: unknown. The code calibrates at the epoch to
-  JPL's sky, or, re-anchored, on the anchor date to ModernSky's places.
+- Tests: `PlanetTests` (trains against their period relations, the pin distances, every ring on
+  JPL's sky at the epoch with either calibration, the deferent and epicycle's elongations),
+  `PlanetSkyTests` (each synodic angle's drift and missing equation of center against JPL,
+  two-sided), `PlanetRingSkyTests` (each ring's error against what circles leave out of Kepler's
+  ellipses: `ringErrsExactlyAsCirclesDo`, `reanchoredRingErrsAsAtTheEpoch`,
+  `faithfulRingRunsOnByItsGearingForTwoThousandYears`), `DragonHandTests` (the −5/93 train, the
+  ends at the glyphs' node points, the start and drift, `handIsShownOnlyWhenFitted`),
+  `ReadoutTests/epochReadsThePlanetsWhereTheyWere`, `LaunchOptionsTests`, `ControlChannelTests`,
+  `FrontDialTests/eclipseLimitTrianglesMarkTheGlyphsLimits`, `FrontDialTests/stonesFitTheirRings`,
+  `FrontDialTests/dragonHandReachesTheZodiac`, `FrontDialShapeTests/stoneIsAClosedDomeOfItsSize`,
+  `FrontDialShapeTests/dragonHandIsClosedAndReachesBothWays`, `FrontDialStackTests` (every front
+  layer clear of the next, the hand and triangles only when fitted), `ReferenceImageTests` (case
+  `front-dragon-hand`).
 
 ## Known limits
 
-- Circular orbits: no planet's equation of center, by design of the 2021 mechanisms. Mars can be
-  33° off within the first fifty years.
+- Circular orbits: no planet's equation of center, by design of the 2021 mechanisms. Over
+  205–150 BC the rings' errors reach Mercury 27°, Venus 10°, Mars 33° (36° calibrated exactly),
+  Jupiter 11°, Saturn 13°, in line with "Mars up to 38°" for epicyclic theory [F2021-SI p.12].
 - The calibration values are this project's (JPL's sky at the epoch), not the ancient maker's,
   which are unknown.
 - Lapis lazuli's gold veins aren't drawn.
 - Mercury's and Venus's gearing and the Dragon Hand's are drawn ([front-gearing.md](front-gearing.md));
   the true Sun's, Mars's, Jupiter's and Saturn's on the Circular Plate too
   ([circular-plate.md](circular-plate.md)).
+- Not verified: the stones' colors against real stones; they were chosen by eye.
+- The picture above predates step 42's longer Dragon Hand and larger stones
+  ([tweaks.md](../tweaks.md)).
 
 ## Decisions
 
