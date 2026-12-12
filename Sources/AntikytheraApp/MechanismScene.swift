@@ -427,7 +427,7 @@ final class MechanismScene {
         items += frontDial.items(at: moment, options: options)
         items += frontGears.items(at: moment, options: options, lettering: lettering)
         items += circularPlate.items(at: moment, showsPlate: shown.contains(.circular), options: options)
-        items += crank.items(at: moment)
+        items += crank.items(at: moment, knob: options.knob)
         if shown.contains(.front) { items += frontDial.plateItems(at: moment, options: options, lettering: lettering) }
         if shown.contains(.display) { items += frontDial.displayItems(at: moment, options: options, lettering: lettering) }
         if shown.contains(.earthDome) { items += frontDial.domeItems(at: moment, options: options) }

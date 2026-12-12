@@ -76,6 +76,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Leap step | Automatic; By hand, with Set Ring Right Now | `leap-step auto\|manual`, `step-ring` |
 | Spiral pointers' reset | Automatic; By hand, with Reset Spiral Pointers Now | `pointer-reset auto\|manual`, `reset` |
 | Dragon Hand | Fitted (hypothetical) | `dragon-hand on\|off` |
+| Crank knob | Turned wood; Turned bronze, the same shape, both hypothetical ([crank.md](crank.md)) | `knob wood\|bronze` |
 | *Alternative reconstructions:* | | |
 | Calendar ring | 365 days, Egyptian (2021 model); 354 days, lunar (correction) | `calendar-ring 365\|354` |
 | Moon phase gearing | 2021 differential; Carman & Di Cocco (hypothetical), with the Sun distance (2 to 1000, read on Return) | `moon-phase …` |
@@ -114,7 +115,9 @@ fails if one changes. Each other choice departs from that model like this:
 Not departures: the leap step and the spiral pointers' reset by hand. The 2021 ring is turned back
 by hand every fourth year [F2021-SI §6.4.2], and the spiral pointers' followers are lifted back by
 hand [ASCE2014 §2.1]; "automatic" shows the same machine kept up to date,
-"by hand" the machine left alone. The epoch, 205 BC, isn't a setting: the 2021 papers don't give
+"by hand" the machine left alone. Nor is the crank knob's material: the 2021 papers describe no
+knob, so the wooden one is this project's design (owner, 2026-12-12) and bronze its other
+material, not a reconstruction of anyone's ([crank.md](crank.md)). The epoch, 205 BC, isn't a setting: the 2021 papers don't give
 one, and it comes from Freeth 2014 [F2014], the same lead author.
 
 ### Saved settings

@@ -301,6 +301,9 @@ final class Viewer {
         case .moonCylinder(let cylinder):
             options.moonCylinder = cylinder
             return "moon-cylinder \(Readout.moonCylinder(cylinder))"
+        case .knob(let material):
+            options.knob = material
+            return "knob \(material == .wood ? "wood" : "bronze") (hypothetical)"
         case .anchor(let date):
             if let date, let refusal = Anchoring.refusal(for: date) { throw refusal }
             options.time = date.map { .reanchored(Anchoring.reanchor(at: $0.moment)) } ?? .faithful

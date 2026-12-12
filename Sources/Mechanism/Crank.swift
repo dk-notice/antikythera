@@ -1,3 +1,6 @@
+import Foundation
+
+
 /// The input: the crown gear a1, on an axle out of the box's right side, turned by hand, driving
 /// b1's 223 teeth [F2021-SI Table S8; F2006-SN Notes 3]. The axle came out "through the right
 /// side as seen from the front" [J2017 p.54], and one clockwise turn of it, seen from that side,
@@ -116,11 +119,70 @@ public enum Crank {
     /// the same way from his smaller hole: "such an axle would necessarily have a diameter
     /// greater than 9.3 mm" [P1974 p.27] (recommended, owner OK'd, 2026-12-12).
     public static let axleRadius = (socket.short * socket.short + socket.long * socket.long).squareRoot() / 2  // chosen (step 46)
+    /// It runs out through the wall into the knob's neck, far enough for the knob's pin to pass
+    /// through it.
     public static var axleSpan: ClosedRange<Double> {
-        (a1Center.out + a1.thickness / 2)...(FrontLayout.plateWidth / 2 + 12.0)  // chosen: not published (step 8c)
+        (a1Center.out + a1.thickness / 2)...(knobInnerFace + knobPinFromFace + 2.0)  // chosen: not published (step 48)
     }
-    /// The knob on the axle's end: a disc with a raised grip across its outer face, so its turn
-    /// shows. Hypothetical: nothing of it survives.
-    public static let knobRadius = 9.0, knobThickness = 4.0                 // chosen: not published (step 8c)
-    public static let gripLength = 16.0, gripWidth = 3.5, gripHeight = 4.0  // chosen: not published (step 8c)
+
+    // MARK: The knob
+
+    /// The knob on the axle's end. Hypothetical: nothing of it survives, and no paper gives it a
+    /// shape or a size; most authors expect a knob rather than a crank [J2017 p.54; W2005c].
+    /// Designed here (owner, 2026-12-12, step 48): fixed on the axle by a pin through its neck, and
+    /// big enough to grasp with the whole hand, for the strength to turn the packed gearing and
+    /// the control to stop on a date (a day is 4.6° of the knob). Turned on a lathe, wood by
+    /// default, bronze as a setting (`ReconstructionOptions.KnobMaterial`).
+    ///
+    /// Its profile, from the wall outwards: a neck round the axle, then a bulb, an ellipse whose
+    /// half towards the wall is longer than its outer half, so it swells from the neck and is
+    /// rounded off at the end.
+    public static var knobInnerFace: Double { Case.outside.maxX + 1.0 }    // chosen: 1 mm clear of the wall (step 48)
+    public static let knobNeckRadius = 9.0                                 // chosen: not published (step 48)
+    public static let knobRadius = 20.0                                    // chosen: 40 mm, a whole hand's grasp (step 48)
+    /// The bulb's widest point, and its half-lengths towards the wall and outwards.
+    public static let knobBulbFromFace = 19.0, knobBulbInner = 13.0, knobBulbOuter = 10.0  // chosen (step 48)
+    public static var knobLength: Double { knobBulbFromFace + knobBulbOuter }
+    /// Where the bulb's inner half meets the neck: the ellipse at the neck's radius.
+    public static var knobNeckLength: Double {
+        let across = knobNeckRadius / knobRadius
+        return knobBulbFromFace - knobBulbInner * (1 - across * across).squareRoot()
+    }
+    /// The bulb is fluted (owner, 2026-12-12, step 48): grooves carved down it after turning, as
+    /// Hellenistic bronze lampstands' shafts and columns were fluted, which give the fingers
+    /// purchase and, radiating on its end, show the knob's turn from every side. They fade in from
+    /// the neck to the widest point and out towards the end, leaving its middle smooth.
+    public static let knobFlutes = 14, knobFluteDepth = 1.2  // chosen (step 48)
+    /// How deep the flutes are cut at each point of `knobProfile`, 0 to 1: none on the neck,
+    /// growing to full at the widest point, full for 4 mm beyond it, then gone 2 mm before the end.
+    public static var knobFluteWeights: [Double] {
+        let start = knobNeckLength + 1.0, full = (knobBulbFromFace, knobBulbFromFace + 4.0), end = knobLength - 2.0  // chosen (step 48)
+        return knobProfile.map { p in
+            guard p.radius > 0 else { return 0 }
+            let w = p.out < full.0 ? (p.out - start) / (full.0 - start) : p.out <= full.1 ? 1 : (end - p.out) / (end - full.1)
+            let t = min(1, max(0, w))
+            return t * t * (3 - 2 * t)  // eased, so a groove starts and ends smoothly
+        }
+    }
+    /// The pin through the neck and the axle, which fixes the knob on (the mechanism's parts are
+    /// pinned throughout: `FragmentD.pinDiameter`, the pillars' pins).
+    public static let knobPinFromFace = 3.5, knobPinRadius = 0.8, knobPinProud = 0.6  // chosen (step 48)
+
+    /// The knob's profile for a lathe (`TurnedShape`): radius and distance out from its inner
+    /// face, from the axis at the inner face round to the axis at its outer end.
+    public static var knobProfile: [(radius: Double, out: Double)] {
+        var points: [(radius: Double, out: Double)] = [(0, 0), (knobNeckRadius, 0)]
+        let start = asin(knobNeckRadius / knobRadius), steps = 16  // chosen: smooth at the window's sizes (step 48)
+        // The inner half: from the neck to the widest point.
+        for i in 0...steps {
+            let t = start + (Double.pi / 2 - start) * Double(i) / Double(steps)
+            points.append((knobRadius * sin(t), knobBulbFromFace - knobBulbInner * cos(t)))
+        }
+        // The outer half: from the widest point round to the axis.
+        for i in 1..<steps {
+            let t = Double.pi / 2 * Double(i) / Double(steps)
+            points.append((knobRadius * cos(t), knobBulbFromFace + knobBulbOuter * sin(t)))
+        }
+        return points + [(0, knobLength)]  // exactly on the axis
+    }
 }

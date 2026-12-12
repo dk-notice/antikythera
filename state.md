@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-12 (step 47 done; next is step 48, the crank's handle)
+Updated: 2026-12-12 (step 48 done; next is step 49, the parts audit)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -68,8 +68,7 @@ Keeping it short without losing anything:
   - Steps 36 and 38 to 46 left tweaks for the first light session before step 50
     (`docs/tweaks.md`).
   - 46: the fittings Price 1974 and Wright 2005 describe, each measured first on Fragment A's
-    CT (a1, b1's hub, the fixed tube, k2's slot and stud, the bridge over k2, the back arbors);
-    the knob's design to be looked at again (owner, 2026-12-12: `docs/ideas.md`).
+    CT (a1, b1's hub, the fixed tube, k2's slot and stud, the bridge over k2, the back arbors).
   - 47: split at its proposal, the crank's handle becoming step 48 and every later step moving
     up one (recommended, owner OK'd, 2026-12-12). The fittings with a measured size and place:
     the pillar pins at FJ2012's 1.0 mm on their plates, the block beside k1 with its peg and
@@ -78,12 +77,16 @@ Keeping it short without losing anything:
     a1 at the CT's 12.0 mm (loose and tilted), the CT's lug over k2, the washers, the spiral
     bridges, and the fittings without sizes; for batch 10, the lug and the square holes in the
     gears (`docs/ideas.md`).
+  - 48: no paper gives the crank's handle a shape or size (the designs found are in
+    [research.md](docs/research.md#the-cranks-handle-in-the-papers)), so the knob is the owner's
+    design: fixed, a whole hand's grasp, turned and fluted, wood by default and bronze a setting
+    (`knob wood|bronze`), not under the alternatives; the crank handle and the 2021 video's
+    hand-wheel not drawn (owner, 2026-12-12: [crank.md](docs/features/crank.md)).
   - Steps 36 and 38 to 47 left pictures for the second light session before step 50
     (`docs/tweaks.md`).
   The count of `chosen` tags is a script, `scripts/count-chosen.py`, its line in every report
   (light session, 2026-12-12; `docs/howto.md`, "Project additions").
-  Next: step 48 (the crank's handle: the published designs collected first, then the owner
-  picks), then the parts audit (step 49), last so that it confirms everything is where it
+  Next: the parts audit (step 49), last so that it confirms everything is where it
   should be (owner, 2026-12-11); then two light sessions (code, then pictures) and step 50's
   checks; then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   A review of the plan against the lists (2026-12-12, a light session) placed every parked

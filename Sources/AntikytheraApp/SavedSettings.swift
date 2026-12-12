@@ -30,7 +30,7 @@ struct SavedSettings {
     /// The command-line options kept, in the order they're read back. `--sun-distance` goes only
     /// with `--moon-phase carman-di-cocco`, so the two are kept and read back as a pair.
     static let options = ["--plates", "--evidence", "--hypothetical", "--labels", "--lettering", "--pointer-reset", "--leap-step", "--moon-phase",
-                          "--calendar-ring", "--planet-calibration", "--dragon-hand", "--moon-cylinder", "--anchor"]
+                          "--calendar-ring", "--planet-calibration", "--dragon-hand", "--moon-cylinder", "--knob", "--anchor"]
 
     /// The saved settings as command-line arguments, leaving out those `given` names (the command
     /// line wins) and any saved value `LaunchOptions.parse` refuses (a damaged file falls back to
@@ -79,6 +79,7 @@ struct SavedSettings {
         case .planetCalibration(let calibration): keep("--planet-calibration", calibration == .exact ? "exact" : "whole-tooth")
         case .dragonHand(let fitted): keep("--dragon-hand", fitted ? "on" : "off")
         case .moonCylinder(let cylinder): keep("--moon-cylinder", cylinder == .arborBehind ? "wright" : "2021")
+        case .knob(let material): keep("--knob", material == .wood ? "wood" : "bronze")
         case .anchor(let date): keep("--anchor", date?.description ?? "faithful")
         case .defaults:
             for option in Self.options + ["--sun-distance"] { keep(option, nil) }

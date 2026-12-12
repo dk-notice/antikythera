@@ -9,15 +9,23 @@ import simd
 /// (docs/features/crank.md).
 ///
 /// a1 survives, so it is bronze; the axle, lost, is bronze too, since a1's socket shows there was one (reconstructed); the knob is
-/// pale bronze, as hypothetical (CLAUDE.md, "Code style for this project").
+/// wood, or pale bronze as the setting has it, pale as hypothetical (CLAUDE.md, "Code style for this project"), and so is
+/// its pin (`ReconstructionOptions.KnobMaterial`, step 48).
 @MainActor
 struct CrankParts {
-    private let a1: MeshHandle, axle: MeshHandle, axleEnd: MeshHandle, knob: MeshHandle, grip: MeshHandle
+    private let a1: MeshHandle, axle: MeshHandle, axleEnd: MeshHandle, knob: MeshHandle, knobPin: MeshHandle
 
     /// a1: Price's block with the toothed band standing proud of its inner face and the
     /// rectangular socket through it (`Crank.a1`, step 46).
     nonisolated static var a1Mesh: Mesh {
         CrownGearShape.mesh(for: Crank.a1, faceWidth: Crank.faceWidth, bandHeight: Crank.bandHeight, socket: Crank.socket)
+    }
+
+    /// The knob as turned and fluted (`Crank.knobProfile`, `Crank.knobFlutes`), in its own frame: its inner face at z = 0 and
+    /// the rest towards −z, outwards, since +z points at b1.
+    nonisolated static var knobMesh: Mesh {
+        TurnedShape.mesh(profile: Crank.knobProfile.map { (radius: $0.radius, z: -$0.out) },
+                         flutes: (Crank.knobFlutes, Crank.knobFluteDepth, Crank.knobFluteWeights))
     }
 
     /// a1's flat back face, away from b1, for its label (step 20b): its teeth stand on its front.
@@ -35,10 +43,9 @@ struct CrankParts {
         axle = try renderer.upload(ShaftShape.mesh(radius: Crank.axleRadius, length: span.upperBound - span.lowerBound))
         axleEnd = try renderer.upload(PlateShape.mesh(minX: -socket.short / 2, maxX: socket.short / 2,
                                                       minY: -socket.long / 2, maxY: socket.long / 2, thickness: Crank.a1.thickness))
-        knob = try renderer.upload(ShaftShape.mesh(radius: Crank.knobRadius, length: Crank.knobThickness))
-        grip = try renderer.upload(PlateShape.mesh(minX: -Crank.gripLength / 2, maxX: Crank.gripLength / 2,
-                                                   minY: -Crank.gripWidth / 2, maxY: Crank.gripWidth / 2,
-                                                   thickness: Crank.gripHeight))
+        knob = try renderer.upload(Self.knobMesh)
+        knobPin = try renderer.upload(ShaftShape.crosswise(radius: Crank.knobPinRadius,
+                                                           length: 2 * (Crank.knobNeckRadius + Crank.knobPinProud)))
     }
 
     /// Where a part on a1's axle stands at `moment`: its own frame turned so +z points at b1's
@@ -57,11 +64,9 @@ struct CrankParts {
         return place * shift
     }
 
-    func items(at moment: Moment) -> [ScenePart] {
+    func items(at moment: Moment, knob material: ReconstructionOptions.KnobMaterial) -> [ScenePart] {
         let span = Crank.axleSpan
-        let knobMiddle = span.upperBound + Crank.knobThickness / 2
-        // The grip stands out from the knob's outer face: its own −z, since +z points at b1.
-        let gripOut = -(Crank.knobThickness / 2 + Crank.gripHeight / 2)
+        let knobLook: Material = material == .wood ? .turnedWood : .paleBronze
         return [
             ScenePart(DrawItem(mesh: a1, transform: Self.placement(out: Crank.a1Center.out, at: moment), material: .bronze),
                       "a1"),
@@ -70,10 +75,11 @@ struct CrankParts {
             // The axle's rectangular end in a1's socket, turning with it.
             ScenePart(DrawItem(mesh: axleEnd, transform: Self.placement(out: Crank.a1Center.out, at: moment), material: .bronze),
                       "crank axle"),
-            ScenePart(DrawItem(mesh: knob, transform: Self.placement(out: knobMiddle, at: moment), material: .paleBronze),
+            ScenePart(DrawItem(mesh: knob, transform: Self.placement(out: Crank.knobInnerFace, at: moment), material: knobLook),
                       "crank knob"),
-            ScenePart(DrawItem(mesh: grip, transform: Self.placement(out: knobMiddle, along: gripOut, at: moment), material: .paleBronze),
-                      "crank knob"),
+            // The pin through the knob's neck and the axle; its ends show the knob's turn.
+            ScenePart(DrawItem(mesh: knobPin, transform: Self.placement(out: Crank.knobInnerFace, along: -Crank.knobPinFromFace, at: moment),
+                               material: .paleBronze), "crank knob"),
         ]
     }
 }

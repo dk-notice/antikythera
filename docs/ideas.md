@@ -50,14 +50,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
     the lower back dial, though "the remains of these parts do not extend far enough to provide
     firm evidence" [W2005a]; the model holds only f by the back plate (owner, 2026-12-10). Not
     a request to reopen.
-- **The crank's handle as a choice** (owner, 2026-12-12; **Planned: step 48**, an open
-  question in its proposal, recommended, owner OK'd, 2026-12-12): the knob on the axle's end is
-  hypothetical and its design should be looked at again, perhaps as a setting among the
-  alternative reconstructions with several published designs to pick from: a knob [J2017
-  p.54], a crank handle (Price took the Moon phase cylinder for a folding one [P1974 p.27],
-  which Wright rejects [W2005b note 42]), and whatever else the papers draw. To do first:
-  collect the designs and their sources. With it: the knob's size, 18 mm across on an axle now
-  10.8 mm across (step 46).
 - **A count of the free "chosen" numbers** (owner, 2026-12-11: the chosen numbers as few as
   possible; **Planned: step 49**, sorting them by reading; recommended, owner OK'd,
   2026-12-12): how many numbers marked chosen are free picks on surviving or reconstructed parts.

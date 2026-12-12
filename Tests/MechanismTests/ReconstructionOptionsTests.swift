@@ -16,6 +16,7 @@ import Mechanism
             planetCalibration: .wholeTooth,   // set to the sky as gears mesh [F2021-SI §6.2.5; FJ2012 §3.9]
             dragonHand: true,                 // built into the model as drawn [F2021 Fig. 5b; F2021-SI §6.2.3]
             moonCylinder: .rodOnFront,        // as the model is drawn [F2021 Figs. 6f, 7] (owner, 2026-12-11)
+            knob: .wood,                      // the 2021 papers describe no knob: this project's (owner, 2026-12-12)
             time: .faithful)                  // gears run on from the 205 BC epoch [F2014]
         #expect(ReconstructionOptions.standard == pure2021)
         #expect(ReconstructionOptions() == pure2021)

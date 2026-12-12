@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 47 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 48 (the crank's handle); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 48 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 49 (the parts audit); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -182,7 +182,7 @@ The whole machine:
   For step 47: what else the CT showed (a block inside e4's ring, square holes in the gears,
   the lug's place, a1's place). The docs pictures that show the crank, the hub or the back
   gearing were not re-made (`docs/tweaks.md`, the second light session before step 50). The
-  knob's design is to be looked at again (owner, 2026-12-12: `docs/ideas.md`).
+  knob's design was looked at again in step 48.
 - **47 — The surviving fittings with measured sizes** (owner, 2026-12-11; split from the
   crank's handle at its proposal, recommended, owner OK'd, 2026-12-12): done (table below).
   What it found: the block inside e4's ring stands beside k1, 54° round from it at its depth,
@@ -197,9 +197,12 @@ The whole machine:
   (`docs/ideas.md`). The docs pictures that show the back gearing or the front of the Main
   Plate were not re-made (`docs/tweaks.md`, the second light session before step 50).
 - **48 — The crank's handle** (owner, 2026-12-12; split from step 47, recommended, owner OK'd,
-  2026-12-12): the knob on the axle's end is hypothetical; the published designs and their
-  sources are collected first, then the owner picks, perhaps a setting among the alternative
-  reconstructions (`docs/ideas.md`, "The crank's handle as a choice").
+  2026-12-12): done (table below). What it found: no paper gives the handle a shape or a size;
+  most authors expect a knob, a crank is allowed but thought less likely, and Price's folding
+  handle is refuted ([research.md](research.md#the-cranks-handle-in-the-papers)). So the knob is
+  this project's design, decided by the owner from how the mechanism was used: fixed, a whole
+  hand's grasp, turned and fluted, wood, bronze a setting; the crank handle dropped (owner, 2026-12-12:
+  [crank.md](features/crank.md)).
 - **49 — The parts audit** (owner, 2026-12-10; after the fittings, owner, 2026-12-11, since its purpose is to confirm at the end that everything is where it should be): the review of 2026-12-10 done again on the
   finished batch: every part `--connections` lists, kind by kind (gears, shafts and tubes,
   linkages, frame, case and covers, indicators, markings), each number's source read from the
@@ -245,7 +248,7 @@ The whole machine:
     them get repeatable recipes.
   - **The second, pictures:** what `docs/tweaks.md` marks "Planned: the second light session
     before step 50": the docs pictures steps 28 to 47 left stale (`layout-front.svg`,
-    `crank.png`, `ring-markings.png`, the front dial's pictures, the cutaway picture, and the
+    `ring-markings.png`, the front dial's pictures, the cutaway picture, and the
     rest listed there), so v0.6 ships with current pictures.
 - **50 — Batch-end checks and v0.6.**
 
@@ -597,6 +600,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 45 | Evidence tags corrected: the crank axle reconstructed (only a1's socket is left [FJ2012 §1.4.1; P1974 p.27]); the fixed tube [FJ2012 §3.5; F2021-SI §6.2.6], the central arbor [W2006 p.328] and k1's pin [FJ2012 Fig. 9] surviving; arbor p and the Callippic dial's arbor hypothetical, and pale; the Parapegma Plates' rivets named apart, only the lower plate's surviving [IAM2016 §3.9]. In the plain look the fixed tube is bronze ([evidence-view.md](features/evidence-view.md)) |
 | 46 | Fittings redrawn from Price 1974 and Wright 2005, each measured first on Fragment A's CT: a1 a block 7.0 mm thick with its toothed band 2.1 mm proud [P1974 p.27] and a rectangular socket 6.0 by 9.0 mm (CT), the crank axle 10.8 mm across with its end in the socket; b1's hub 15.5 mm in radius with one large rivet a spoke (CT); the fixed tube 8.7 mm across, squared to 6.0 mm from just behind b1's middle [W2005c p.2; FJ2012 §3; CT], the fixed 51 and 49 on square holes; k2's slot open through its rim, the lost closing piece with its tooth a part of its own, and k1 and k2 on one stepped stud [W2005b p.61] 5.4 and 2.6 mm across (CT); k2's bridge 7 mm wide and 1.0 mm thick (CT); the back arbors e, f, l and m as the CT has them, o at 4 mm [P1974 p.36], the rest 3.3 mm but the two hypothetical ones, still 2.0; the superior planets' studs ending in a pin across [F2021 Fig. 6b] |
 | 47 | The surviving fittings with measured sizes: the pillar pins at FJ2012's 1.0 mm, resting on their plates [FJ2012 §4.2]; the small back pointers' 1.0 mm tagged [FJ2012 §2.8]; the block beside k1 on e3's back with its peg, and e4's inner edge at the CT's 40.65 mm, k2 a hair behind it (CT); the bridge over d1, its supports where the CT has them at Price's 11.8 by 32.5 mm [P1974 p.30], its lost top reconstructed. Not drawn, each a known limit: a1 at the CT's 12.0 mm (a loose, tilted part), the CT's lug over k2, the washers, the bridges under the back spirals, the spacer under e3, the blocks under f, g and h, the wedges, b1's h-clips and the square holes (recommended, owner OK'd, 2026-12-12) |
+| 48 | The crank's knob: a turned, fluted knob 40 mm across on a neck, pinned to the axle, in a pale wood by default and bronze as a setting (`knob wood|bronze`), designed by the owner as no paper describes one; the published designs and the notes on friction and lubrication collected in research.md (owner, 2026-12-12) |
 
 ## Batch-end checks
 
