@@ -33,42 +33,17 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   settle first: CDC2016 is outside the reference set. With it: Freeth's own figures of the four
   gears [F2008-SI Fig. 14; FJ2012 Fig. 6], which step 43 did not read.
 - **Surviving fittings the model lacks, from Price 1974 and Wright 2005** (2026-12-11, from a
-  reading of [P1974] and [W2005a–c]; every quotation checked a second time against the papers
-  on 2026-12-11; **Planned: step 47**, where the owner picks which are drawn). The fittings
-  these authors describe that were drawn at chosen sizes (a1, b1's hub, the squared boss, the
-  lunar table's slot, stud and bridge, the back arbors) were redrawn in step 46
-  ([research.md](research.md#dimensions-and-rendering-references), "The fittings on the CT").
-  Still not drawn:
-  - A spacer under the turntable e3: "partial remains of a spacer support" at its top right
-    and "strips of a spacer underlying the turntable" [P1974 p.33]. Not seen on the CT in the
-    one slab looked at (step 46).
-  - Blocks under the f, g and h gear pairs: f "on a small circular block", g on a "rather
-    thick square block", h and i on one large block "cut away and slotted to allow free passage
-    of G2 and cut at the back to give room for D2" [P1974 p.35]. On the CT a round rimmed
-    feature 5.8 mm across stands at g; unsure (step 46).
-  - A bridge over pinion d1 "erected on a pair of rectangular supports which flank the small
-    wheel", its top lost, the supports "with their wedge and slot fittings" remaining; "a width
-    of 11.8 mm", "length to the outsides of the rectangular supports is 32.5 mm" [P1974 p.30].
-  - Wedge-and-pin fixings through the arbors of c, d and n, and holding e's toothed ring to the
-    turntable by "at least two, more probably four wedge and pin fittings evenly spaced" [P1974
-    pp.30, 33, 36]. On the CT c's arbor has a 0.6 mm slit and d's a slot 0.8 to 1.0 mm wide
-    through a squared block 4.6 by 4.8 mm; the wedges were not seen (step 46).
-  - Bridges under the back spirals: a strip "rivetted to the center plate and the outside limb;
-    it has a width of 3-4 mm and a height of 3 mm", "a series of U-shaped sections" [P1974
-    p.15]; "attested by two surviving examples in the original" [W2005a].
-  - Washers where arbors bear in the plate: at axis o "probably a washer similar to those found
-    where other arbors take bearing in the plate" [W2005a]. On the CT round features 6.2 to
-    6.8 mm across stand in the Main Plate at c, d and e (step 46).
-  - b1's clips' shape: "shaped like an h, seem to have been cut from blocks, are slotted so
-    that the drive wheel can just run freely, and have their long sides rivetted to the main
-    plate" [P1974 p.28]. No sizes.
-  - Seen on the CT in step 46, in no paper read here: a block 13.0 by 9.4 mm and about 1.2 mm
-    thick on e3's back inside e4's ring, 25.4 mm from e, with a rectangular peg 3.9 by 2.8 mm
-    through it; and square holes in the gears where they show (l2 4.1 by 3.8 mm, m1 3.7 by
-    4.1, g1 about 4.0), where the model's gears have none.
-  - Also for that step: the lug the CT shows at the inner end of the plate over k2, about 6 by
-    8 mm, 15.0 mm from e, where the model's lug stands on e4's rim (chosen); and a1's place,
-    its axis 12.0 mm in front of b1's middle on the CT against 13.4 drawn.
+  reading of [P1974] and [W2005a–c]; step 47 drew those with a measured size and a place, and
+  left the rest, each as a known limit on its feature page, recommended, owner OK'd,
+  2026-12-12). Drawn in step 47: the block beside k1 with its peg, from the CT. Left, for want of a size or a place, or because it would not fit: the spacer
+  under e3 [P1974 p.33], the blocks under f, g and h [P1974 p.35], the wedge-and-pin fixings
+  [P1974 pp.30, 33, 36], b1's h-shaped clips [P1974 p.28] (no sizes: [frame.md](features/frame.md)), the washers at the plate's bearings
+  [W2005a], the bridges under the back spirals [P1974 p.15; W2005a], a1 at the CT's 12.0 mm and
+  the CT's lug over k2 ([back-gearing-3d.md](features/back-gearing-3d.md),
+  [back-dials-3d.md](features/back-dials-3d.md), [crank.md](features/crank.md)). Worth a second
+  look in batch 10, with the CT read part by part: the square holes in the gears (l2 4.1 by
+  3.8 mm, m1 3.7 by 4.1, g1 about 4.0 on the CT), the lug over k2 and what fixed the bridge
+  down, and whether the round features at c, d and e are bushes.
   - Noted only: Wright expects his conjectured arbor between n and o "to have pivots working
     in holes both in the frame plate and in the dial plate", by analogy with the train behind
     the lower back dial, though "the remains of these parts do not extend far enough to provide
@@ -93,11 +68,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   the app's own (labels, English lettering, cutaway, speeds); 114 further mentions in doc
   comments not sorted. On step 40's code it was 284 (115, 45, 88, 36). Step 46's own changes
   to chosen numbers are not in this count.
-- **e4's inner edge back to its measure** (step 34, 2026-12-11; step 46, 2026-12-12;
-  **Planned: step 47**, among the owner's picks, recommended, owner OK'd, 2026-12-12): a tooth
-  fit on Fragment A's CT has k1 25.9 mm and k2 27.0 mm from e, as drawn (26.0 and 27.1), so
-  the published radii hold. e4's inner edge is still drawn 0.3 mm wide of its measure to
-  clear k2; with the block seen inside the ring (step 47's list) it could be looked at again.
 - **Gears lying face to face are hard to tell apart** (step 34, 2026-12-11; **Planned: step
   70**, checked with its lighting, recommended, owner OK'd, 2026-12-12): with every gear
   but b1 solid and the same bronze, a gear on top of a larger one shows only by its edge from

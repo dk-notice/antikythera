@@ -74,6 +74,13 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   0.2 mm behind k2 and the pin's end, from past the stud straight out to a lug, a block 2.0 by
   2.4 mm standing on e4's rim, 47.1 mm from e, 2 mm inside e4's roots, which runs forward past k2's
   edge to e4's back face (the lug's place and size and the gap chosen). Both are plain bronze, class survives.
+- **The block beside k1** (`LunarTable.block`, step 47): on Fragment A's CT a block 13.0 by
+  9.4 mm and about 1.2 mm thick lies on e3's back face inside e4's ring, at k1's depth, 25.4 mm
+  from e and 54° clockwise of k1 seen from the front, its long side 35° anticlockwise of the line
+  out from e. A peg 3.9 by 2.8 mm runs through its middle from inside e3 to 1.7 mm behind it,
+  between two slits across the block (this project's CT reading, step 46). No paper read here
+  describes it and what it held is not known, so it is drawn as the CT has it: `lunar table
+  block` and `lunar table block peg`, plain bronze, class survives, turning with e3.
 - **Depth** (`BackLayout.frontFaceDepths`, step 33): each gear has its own depth, and its
   published thickness [F2021-SI Table S8]. Fragment A's gears lie face to face: "the gears and
   spacers throughout the Mechanism had their faces in contact with each other", five layers
@@ -104,8 +111,10 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - **e4 is a toothed ring** (`GearSpec.back`, `SpokeLayout.ring`) on e3's back face, round e5,
   k1 and k2. On the CT its inner edge is a circle round e, 40.2 to 41.1 mm out, so the rim is
   about 8 mm wide inside the teeth (40.2 by the scan's scale; 41.1 counting 8.0 mm in from the
-  published roots, since the scan reads e4's teeth 2% small). It is drawn 41.4 mm out: k2,
-  whose place on the table is chosen, reaches 41.1 mm from e and turns 0.3 mm clear of it.
+  published roots, since the scan reads e4's teeth 2% small). It is drawn 40.65 mm out, between
+  the two. k2 reaches 41.1 mm from e, past that edge, so it stands a hair (0.02 mm) behind e4's
+  back face, as the CT has it behind e4 (k2 at depth 13.9 to 14.7, e4's middle at 12.8); k1,
+  at e4's depth, reaches 39.3 mm.
 - **n1's teeth**: m2's measured teeth are shallow (root 3.7, tip 4.0 mm [F2021-SI Table S8]). A
   full module of tooth on the hypothetical n1 would reach below m2's root circle with the axes
   18 mm apart, so n1's tips stop 0.1 mm short of it (14.2 mm from n).
@@ -137,6 +146,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - Tests: `BackGearMeshTests` (meshing teeth never cross, the uneven train's meshes included,
   from 500 BC to AD 2097; `tableGearsHitNothing`, `tableGearsStandBesideTheGearsTheyMesh`,
   `tableFixingsHitNothing` for k1, k2, the pin, the bridge and the lug;
+  `theBlockBesideK1HitsNothing`;
   `k2AndItsClosingPieceMakeAWholeGear`;
   `onlyB1HasSpokesAndOnlyTheRingsAreOpen`), `LunarTableTests` (`pinStaysInItsSlot`,
   `b3FollowsTheMoonsLongitude`, e6's swing, `tableMeshesStandLoose`,
@@ -156,23 +166,40 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   h1, h2), with about 0.1 mm of slack. So the back plate stands 16.9 mm behind b1's middle, 16.2 ± 0.4
   on the CT.
 - The CT gives one depth for e5 and e6 together (13.2 to 14.2 mm); they are placed by e4, whose
-  ring they turn in, and stand shallower than that: e5's front face by 0.85 mm.
+  ring they turn in, and stand shallower than that: e5's front face by 0.85 mm. k1 and k2,
+  likewise, about 0.6 and 0.8 mm shallower than on the CT (12.6 to 13.4 and 13.9 to 14.7). Moving
+  e5 and k1 back puts them in the depth of f2 and g1, a row behind them in the 2008 diagram,
+  and the exploded view then puts the rows out of order (tried in step 47).
 - The 2021 animation spaces these gears more loosely than the fragment: e3 about 14.5 mm behind
   b1's back face in an edge-on frame of Video S2, 9.2 on the CT, 8.8 as drawn.
 - In the exploded view the packed gears come apart in the 2008 diagram's rows, but n3 and o1,
   row 7 there and drawn just behind m3 at e4's and f1's depth, stand in row 6's layer
   ([exploded-view.md](exploded-view.md)).
-- e4's inner edge is drawn 0.3 mm outside the CT's 40.2 to 41.1 mm, to clear k2 where it is
-  placed. On the CT a 50-tooth gear inside the ring stands about 24 mm from e, nearer than the
-  26.0 mm chosen for k1; it was not measured.
-- A rectangular block about 9 by 11 mm shows inside e4's ring at e4's depth on the CT, about
-  27 mm from e. No paper read for this project names it; it isn't drawn.
+- What the block beside k1 and its peg were for is not known; the peg reaches the bridge's
+  depth, 14 mm from the CT's lug, and a 0.5 mm wire 4 mm long lies beside it on the CT, not drawn.
 - With every gear solid and the faces 0.02 mm apart, gears lying on one another in the same
   bronze are hard to tell apart from straight behind; the exploded view, the cutaway, one
   train at a time and the labels show them.
 - k2's bridge is drawn as a plain strip on one lug: part of it survives [FJ2012 §2.4.3], but only its
-  width and thickness are from the CT. The lug's place on e4's rim is chosen; the CT shows a lump at
-  the plate's end towards e instead. The lug's pin isn't drawn.
+  width and thickness are from the CT. The lug's place on e4's rim is chosen. The CT shows a lug
+  about 6 by 8 mm and 1.3 to 1.4 thick at the plate's end towards e instead, 15.0 mm from e and
+  26° clockwise of the line through k1 seen from the front, at and behind the bridge's depth
+  (14.7 to 16.1); a post from there to e3 would pass through k2 and its mesh with e6, so the
+  CT does not show what fixed the bridge down. Left as it is, for batch 10 (owner,
+  2026-12-12, step 47). The lug's pin isn't drawn.
+- Not drawn, from Price 1974 and Wright 2005 (`docs/ideas.md`), each for want of a size or a
+  place: the spacer under e3 ("strips of a spacer underlying the turntable" [P1974 p.33]; not
+  seen on the CT round e), the blocks under the f, g and h gear pairs [P1974 p.35] (a round
+  rimmed feature 5.8 mm across at g on the CT, unsure), and the wedge-and-pin fixings through
+  the arbors of c, d and n and holding e4 to e3 [P1974 pp.30, 33, 36] (slots through c's and d's
+  arbors seen on the CT, the wedges not) (recommended, owner OK'd, 2026-12-12, step 47).
+- The gears' holes are square on the CT where they show (l2 4.1 by 3.8 mm, m1 3.7 by 4.1, g1
+  about 4.0); the model's gears have round holes or none. For batch 10.
+- Washers where the arbors bear in the Main Plate are not drawn: Wright expects one at o,
+  "similar to those found where other arbors take bearing in the plate" [W2005a], and on the CT
+  round features 6.8, 6.4 and 6.2 mm across stand at c, d and e; those at c and e lie within the
+  plate's thickness, more like bushes set in it than washers on its face, and d's, 0.9 mm in
+  front of it, where d1 is drawn (recommended, owner OK'd, 2026-12-12, step 47).
 - The Main Plate and the arbors' bearings: [frame.md](frame.md); what holds the plates:
   [case.md](case.md).
 - The slot's clearance (0.3 mm either side of the pin) and the pin's stick-out are wider than a
@@ -207,8 +234,9 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - n1's tips cut back to clear m2's shallow roots rather than moving n or m, whose places are
   measured; before, the mesh test found n1's teeth in m2's roots at 206 of 241 moments (step 4a).
 - Every gear but b1 solid: no paper gives another gear spokes, and e3 is a whole disc on the
-  CT; e4 a ring with its inner edge from the CT, eased 0.3 mm for k2 (owner, 2026-12-11; step
-  34). Step 4a had drawn four spokes for a root radius of 12 mm or more, to see through.
+  CT; e4 a ring with its inner edge from the CT (owner, 2026-12-11; step 34), eased 0.3 mm for
+  k2 until step 47 stood k2 a hair behind it. Step 4a had drawn four spokes for a root radius of
+  12 mm or more, to see through.
 - Hypothetical gears in pale bronze, with a line in the window's label saying what it means
   (step 4a); since step 5b the label says "Pale parts", as the Callippic dial is pale too, and since step 7b "Pale and gray parts", for the front's gray hypothetical pointers.
 - The named views 400 mm from b1, to fit the gearing (step 4a).
@@ -223,6 +251,9 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - **The lunar table at the CT's sizes** (step 46): one stud for k1 and k2 in place of two arbors, k2's
   slot open through its rim with the lost closing piece a part of its own [W2005b p.61], the bridge
   7 mm wide and 1.0 mm thick (owner, 2026-12-12).
+- **The block beside k1 drawn as the CT has it** (step 47): first tried as a seat under k1, with
+  the peg as the stud's squared foot; the CT's readings put it 54° from k1 at k1's depth, and
+  the seat pushed e5 and k1 into the next row's depth.
 - **The back arbors each their own width** (step 46): the four measured on the CT, o's from Price, the
   rest the measured mean, 3.3 mm (recommended, owner OK'd, 2026-12-12).
 - Each back gear's angle is `BackGearAngles` (its arbor's turns plus a fixed starting angle);

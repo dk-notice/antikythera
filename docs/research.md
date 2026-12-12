@@ -454,14 +454,18 @@ numbers corrected.
 - **Not settled by the CT:** the pin on k1 (no edge resolved; at most 1.8 mm across) and where
   the slot's inner end is, so the published pin distance and offset stand; the rivets' heads;
   the arbors of c, d, g, h and i; anything on n, o, p and q, which Fragment A lacks.
-- **Seen and not drawn:** a1's axis stands 12.0 ± 0.5 mm in front of b1's middle plane and its
-  inner face 62.9 ± 0.4 mm from b, where the model has 13.4 and 66.1 (a1 is tilted 8° out of
-  square in the fragment); the gears' holes are square where they show (l2's 4.1 by 3.8, m1's
-  3.7 by 4.1, g1's about 4.0), larger than Price's "2.7 mm square" for m1 \[P1974 p.36\]; in
-  the Main Plate round features 6.2 to 6.8 mm across stand at c, d and e; a block 13.0 by 9.4
-  mm lies on e3's back inside e4's ring, 25.4 mm from e, with a rectangular peg 3.9 by 2.8 mm
-  through it; c's arbor has a slit and d's a slot through a squared block, where Price has
-  wedge-and-pin fixings \[P1974 p.30\]. These are for step 47 (`docs/ideas.md`).
+- **Seen, and settled in step 47:** a block 13.0 by 9.4 mm, about 1.2 thick, lies on e3's back
+  inside e4's ring, at k1's depth, 25.4 mm from e at 225° clockwise from 12 seen from the front
+  (k1 at 171°), its long side about 10° clockwise of the image's vertical, with a rectangular peg
+  3.9 by 2.8 mm through it from inside e3 to depth 15.0, between two slits: drawn
+  ([back-gearing-3d.md](features/back-gearing-3d.md)). Not drawn, each with its reason on its
+  feature page (recommended, owner OK'd, 2026-12-12): a1's axis 12.0 ± 0.5 mm in front of b1's
+  middle plane and its inner face 62.9 ± 0.4 mm from b, where the model has 13.4 and 66.1 (a1 is
+  tilted 8° out of square in the fragment: [crank.md](features/crank.md)); the gears' holes,
+  square where they show (l2's 4.1 by 3.8, m1's 3.7 by 4.1, g1's about 4.0), larger than Price's
+  "2.7 mm square" for m1 \[P1974 p.36\]; round features 6.2 to 6.8 mm across at c, d and e in
+  the Main Plate; c's arbor's slit and d's slot through a squared block, where Price has
+  wedge-and-pin fixings \[P1974 p.30\]; and the lug over k2, 6 by 8 mm, 15.0 mm from e at 197°.
 - **One correction to an earlier note:** Price does not note distortion at a1. His "about 22
   mm above the level of the front main plate" for a1's axis \[P1974 p.21\] is not adopted
   because a1 must mesh b1, not for that reason.

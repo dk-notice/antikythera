@@ -114,7 +114,10 @@ arbors stay.
 - The brackets' sizes, the spacers' widths within their measured ranges and the plate's
   thickness are chosen. No rivets are drawn. The brackets' sizes aren't checked against the CT:
   only their directions were measured on it (one foot shows there, about 12 × 6 mm with two
-  rivets; drawn 6 × 6).
+  rivets; drawn 6 × 6). Price describes them as "shaped like an h, seem to have been cut from
+  blocks, are slotted so that the drive wheel can just run freely, and have their long sides
+  rivetted to the main plate" [P1974 p.28], without sizes; they keep their drawn shape
+  (recommended, owner OK'd, 2026-12-12, step 47).
 - Bearings that aren't drilled through are not drawn as holes: the arbor just ends inside the plate.
 - Gears on the central axis have a hole for the tube or arbor they sit on (b1 9.3 mm across, b2 as wide as the fixed tube's 8.7, the fixed
   gears 51 and 49 with a square hole on the tube's square, the nodes' 48 as wide as its tube's bore;
