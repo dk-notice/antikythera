@@ -93,12 +93,19 @@ overflow.
 - The axle's bearing is a plain hole in the wood; no bushing is drawn.
 - The knob's shape is a guess: only the keyway survives. At 18 mm across it now looks small on the
   10.8 mm axle; its design is open (`docs/ideas.md`, "The crank's handle as a choice").
-- On Fragment A's CT a1's axis stands 12.0 ± 0.5 mm in front of b1's middle; the model has 13.4.
+- On Fragment A's CT a1's axis stands 12.0 ± 0.5 mm in front of b1's middle, its inner face
+  62.9 mm from b, and a1 is tilted 8° out of square; the model has 13.4 and 66.1, where its
+  teeth meet b1's (Decisions).
 - a1's teeth are even triangles standing straight up from the face, as q1's are, not shaped to
   roll on b1's; a1's teeth a tooth or more from 3 o'clock drift from b1's gaps.
 - Not verified: a1's place along b1's rim against Fragment A's CT, beyond "beside the pillars".
 
 ## Decisions
+
+- a1 where its teeth meet b1's at b1's middle plane, 13.4 mm in front of it, not at the CT's
+  12.0: a1 lies loose in the fragment, its axle and the case wall that held it lost, tilted 8°
+  (up to 1.9 mm at its rim), and at 12.0 its tips would stand 0.45 mm behind b1's back face
+  (recommended, owner OK'd, 2026-12-12, step 47).
 
 - A knob on the axle, not a crank handle: Jones thinks a knob more likely, "though cranks are not
   known to have been in use in ancient Greco-Roman machines" [J2017 p.54] (owner, 2026-12-07).

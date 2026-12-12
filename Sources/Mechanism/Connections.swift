@@ -209,6 +209,9 @@ public enum Connections {
         // k2's slot at the rim, with its tooth, is lost (step 46).
         part(LunarTable.stud, .lunarTableStud, .turnsWith("e3"), "e3")
         part(LunarTable.closingPiece, .lostSlotPiece, .turnsWith("k2"), "k2")
+        // A block on e3's back beside k1, with its peg, seen on the CT; what it held is not known (step 47).
+        part(LunarTable.block, .lunarTableBlock, .turnsWith("e3"), "e3")
+        part(LunarTable.blockPeg, .lunarTableBlock, .turnsWith("e3"), LunarTable.block)
         part("k2 bridge", .lunarTableFixing, .turnsWith("k2 bridge lug"), "k2 bridge lug")
         part("k2 bridge lug", .lunarTableFixing, .turnsWith("e4"), "e4")
         // A shaft turns with the first arbor on its axis, in its bearing in the Main Plate, or for
@@ -229,6 +232,9 @@ public enum Connections {
         part("b1 bracket", .frameFitting, .fixed, "Main Plate")
         part("b1 spacer", .frameFitting, .fixed, "Main Plate")
         part("d2 spacer", .frameFitting, .fixed, "Main Plate")
+        // Over d1, a bridge on two supports keeps it on its arbor; its top is lost (step 47).
+        part(BridgeOverD1.support, .d1BridgeSupport, .fixed, "Main Plate")
+        part(BridgeOverD1.top, .lostD1Bridge, .fixed, BridgeOverD1.support)
         part("Back Plate", .backPlate, .fixed, "case")
         part("back dial scales", .backMarkings, .fixed, "Back Plate")
         part("eclipse glyphs", .backMarkings, .fixed, "Back Plate")

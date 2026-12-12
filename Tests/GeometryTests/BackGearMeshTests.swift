@@ -55,7 +55,8 @@ import simd
 
     /// k1 and k2 go round with the table, and the pin on k1 reaches back through k2's depth: none
     /// of them comes within reach of a gear or shaft it doesn't mesh with, at any moment. e4, on
-    /// the same axis, is a toothed ring: k1 and k2 must stay inside its rim.
+    /// the same axis, is a toothed ring: k1, in its depth, must stay inside its rim; k2, which
+    /// reaches past e4's inner edge as it is measured, stands behind it (step 47).
     @Test func tableGearsHitNothing() throws {
         let e = BackLayout.axis("e").position
         let e4Ring = try #require(SpokeLayout.ring(for: GearSpec.back("e4")!)).rimInnerRadius
@@ -64,7 +65,11 @@ import simd
             for label in LunarTable.tableGears {
                 let gear = GearSpec.back(label)!, depth = BackLayout.span(of: label)
                 let center = LunarTable.center(of: label, at: moment)
-                #expect(center.distance(to: e) + gear.tipRadius < e4Ring, "\(label) reaches e4's rim")
+                if Self.overlaps(BackLayout.span(of: "e4"), depth) {
+                    #expect(center.distance(to: e) + gear.tipRadius < e4Ring, "\(label) reaches e4's rim")
+                } else {
+                    #expect(label == "k2", "only k2 stands behind e4")
+                }
                 // Every other gear on another axis whose depth it shares (e's own: below).
                 for other in BackLayout.layers.keys where BackLayout.axisName(of: other) != "e" && Self.overlaps(BackLayout.span(of: other), depth) {
                     let distance = center.distance(to: BackLayout.center(of: other))
@@ -78,6 +83,64 @@ import simd
             }
             // The pin, in k2's depth, passes clear of e6's teeth.
             #expect(LunarTable.pin(at: moment).distance(to: e) - LunarTable.pinRadius > e6Tip)
+        }
+    }
+
+    /// The block seen on the CT beside k1 (step 47), and its peg, go round with the table: in
+    /// the table's own frame (e at the origin, k1 straight up) the block stays inside e4's ring
+    /// and clear of k1, whose depth it shares, and of e5; the peg, which reaches back past
+    /// k2's depth, clear of k2 and the bridge, and anywhere on its circle round e clear of every
+    /// gear on another axis at its depth. Distances are to the nearest point of each rectangle.
+    @Test func theBlockBesideK1HitsNothing() {
+        /// A rectangle `across` by `along` at the block's middle, turned as the block is.
+        struct Box {
+            let center: SIMD2<Double>, turn: Double, across: Double, along: Double
+            /// A point in the box's own frame.
+            func local(_ p: SIMD2<Double>) -> SIMD2<Double> {
+                let d = p - center
+                return SIMD2(d.x * cos(turn) - d.y * sin(turn), d.x * sin(turn) + d.y * cos(turn))
+            }
+            /// How far `p` is from the box's nearest point (0 inside).
+            func distance(to p: SIMD2<Double>) -> Double {
+                let q = local(p), dx = max(abs(q.x) - across / 2, 0), dy = max(abs(q.y) - along / 2, 0)
+                return (dx * dx + dy * dy).squareRoot()
+            }
+            /// How far its farthest corner is from `p`.
+            func reach(from p: SIMD2<Double>) -> Double {
+                let q = local(p)
+                let dx = abs(q.x) + across / 2, dy = abs(q.y) + along / 2
+                return (dx * dx + dy * dy).squareRoot()
+            }
+        }
+        let middle = LunarTable.blockDegrees * .pi / 180
+        let center = SIMD2(LunarTable.blockDistance * sin(middle), LunarTable.blockDistance * cos(middle))
+        let turn = (LunarTable.blockDegrees + LunarTable.blockTurn) * .pi / 180
+        let block = Box(center: center, turn: turn, across: LunarTable.blockWidth, along: LunarTable.blockLength)
+        let peg = Box(center: center, turn: turn, across: LunarTable.pegAcross, along: LunarTable.pegAlong)
+        let k1 = SIMD2(0, LunarTable.k1Distance), k2 = SIMD2(0, LunarTable.k2Distance)
+        #expect(Self.overlaps(LunarTable.blockSpan, BackLayout.span(of: "k1")), "beside k1, at its depth")
+        #expect(block.reach(from: .zero) < GearSpec.back("e4")!.rimInnerRadius! - 1, "inside e4's ring")
+        #expect(block.distance(to: .zero) > GearSpec.back("e5")!.tipRadius + 1, "clear of e5")
+        #expect(block.distance(to: k1) > GearSpec.back("k1")!.tipRadius + 0.5, "clear of k1")
+        #expect(Self.overlaps(LunarTable.pegSpan, BackLayout.span(of: "k2")), "the peg reaches k2's depth")
+        #expect(peg.distance(to: k2) > GearSpec.back("k2")!.tipRadius + 0.5, "the peg clear of k2")
+        // The bridge: a strip along +y from e, `bridgeWidth` wide, from past the stud to the lug.
+        let bridgeFar = LunarTable.lugDistance + LunarTable.lugLength / 2, bridgeNear = LunarTable.k2Distance - LunarTable.bridgeWidth / 2
+        let bridge = Box(center: SIMD2(0, (bridgeFar + bridgeNear) / 2), turn: 0, across: LunarTable.bridgeWidth, along: bridgeFar - bridgeNear)
+        let pegCorners = [(-1.0, -1.0), (1, -1), (1, 1), (-1, 1)].map { sx, sy in
+            let x = sx * LunarTable.pegAcross / 2, y = sy * LunarTable.pegAlong / 2
+            return center + SIMD2(x * cos(turn) + y * sin(turn), -x * sin(turn) + y * cos(turn))
+        }
+        #expect(pegCorners.allSatisfy { bridge.distance(to: $0) > 0.5 }, "the peg clear of the bridge")
+        // Anywhere on its circle round e, nothing on another axis at its depth comes near it.
+        let reach = peg.distance(to: .zero)...peg.reach(from: .zero)
+        let e = BackLayout.axis("e").position
+        for other in BackLayout.layers.keys where BackLayout.axisName(of: other) != "e" && Self.overlaps(BackLayout.span(of: other), LunarTable.pegSpan) {
+            let distance = e.distance(to: BackLayout.center(of: other)), tip = GearSpec.back(other)!.tipRadius
+            #expect(distance - tip > reach.upperBound || distance + tip < reach.lowerBound, "the peg sweeps \(other)")
+        }
+        for axis in BackLayout.axes where axis.name != "e" && Self.overlaps(BackLayout.shaft(of: axis), LunarTable.pegSpan) {
+            #expect(e.distance(to: axis.position) - BackLayout.shaftRadius(of: axis.name) > reach.upperBound, "the peg sweeps shaft \(axis.name)")
         }
     }
 

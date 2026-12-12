@@ -76,6 +76,19 @@ arbors stay.
 - **d2's spacer** (`Frame.dSpacerRadii`, `dSpacerArc`): a ring 24.6–27.6 mm out from d, under
   d2's rim, from the Main Plate's back face to d2's front face (1.42 mm). It is open 100° towards e, where
   e1 turns beside it [F2021-SI Fig. S16c]. Its radii, the opening's width and its side are chosen.
+- **The bridge over d1** (`BridgeOverD1`, step 47): d1 "is fixed in place and retained
+  against becoming disengaged [...] by means of a bridge which has been erected on a pair of
+  rectangular supports which flank the small wheel. The top of the bridge is now lacking and only
+  the supports with their wedge and slot fittings remain", 11.8 mm wide and 32.5 mm "to the
+  outsides of the rectangular supports" [P1974 p.30]. On Fragment A's CT (this project's
+  reading, step 47) both supports stand on the plate's front face, 32.7 ± 0.4 mm apart outside,
+  12.5 and 11.4 mm wide, their sides at 94.9° clockwise from 12 seen from the front: the left
+  one 7.6 mm long and 2.2 mm tall, a little lower than d1's front face, the right one 9.2 mm
+  long, its front corroded. Each holds a square insert about 4.3 by 4.4 mm with a slot about
+  1 mm square through it across the bridge, read as the wedge fitting. Drawn: the supports
+  (`d1 bridge support`, surviving) at the CT's places and lengths and Price's width and overall
+  length, both 2.2 mm tall; the top (`d1 bridge`, lost), a plate 1.0 mm thick 0.2 mm in front of
+  d1 (both chosen), with a leg down onto each insert. The inserts and slots aren't drawn apart.
 - **What holds the plates**: the Main Plate, the back plate, the Dial Plate and the Parapegma
   Plates were held by the wooden case [IAM2016 §1.1; FJ2012 §1.4.1; W2006 p.325], drawn since
   step 23a: the Main Plate on battens fixed to the case's sides ([case.md](case.md)).
@@ -91,7 +104,8 @@ arbors stay.
 
 - `Sources/Mechanism/Frame.swift` (the plate's outline and holes, brackets, spacers);
   `BackLayout.swift` (the plate's depth, `shaft`, `heldByBackPlate`); `FrontGearLayout.swift`
-  (the fixed tube's start); `Connections.swift`, `Evidence.swift` (`mainPlate`, `frameFitting`)
+  (the fixed tube's start); `BridgeOverD1.swift`; `Connections.swift`, `Evidence.swift`
+  (`mainPlate`, `frameFitting`, `d1BridgeSupport`, `lostD1Bridge`)
 - `Sources/Geometry/FrameShape.swift`; `BackPlateShape.swift` (the arbor holes)
 - `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift` (`main`), `SavedSettings.swift`,
   `ExplodedView.swift` (spacers join layers)
@@ -100,7 +114,8 @@ arbors stay.
   clear of other gears along its whole length; every gear on the plate; the brackets over b1's
   teeth and clear of the pillars and a1; the spacers in one ring where the CT has them, each
   bracket within 1.5° of its CT direction; spacers and brackets clear of the gears in front of
-  the plate, d2's spacer clear of e1), `BackPlateShapeTests/plateIsTheRectangleLessTheSlot` (the
+  the plate, d2's spacer clear of e1, the bridge over d1 clear of d1, c1, c2, b1 and its
+  spacers and brackets), `BackPlateShapeTests/plateIsTheRectangleLessTheSlot` (the
   back plate's holes), `SavedSettingsTests/aPlateListKeptBeforeTheMainPlateShowsIt`,
   `LaunchOptionsTests` and `ControlChannelTests/platesCommandShowsAndHidesThePlates` (the `main`
   plate setting), `ConnectionAuditTests` and `OneTrainTests/nothingInATrainFloats` (the Main
@@ -114,7 +129,14 @@ arbors stay.
 - The brackets' sizes, the spacers' widths within their measured ranges and the plate's
   thickness are chosen. No rivets are drawn. The brackets' sizes aren't checked against the CT:
   only their directions were measured on it (one foot shows there, about 12 × 6 mm with two
-  rivets; drawn 6 × 6).
+  rivets; drawn 6 × 6). Price describes them as "shaped like an h, seem to have been cut from
+  blocks, are slotted so that the drive wheel can just run freely, and have their long sides
+  rivetted to the main plate" [P1974 p.28], without sizes; they keep their drawn shape
+  (recommended, owner OK'd, 2026-12-12, step 47).
+- The bridge over d1: its top is lost, so its thickness, its gap over d1 and its legs are
+  this project's; the supports' lateral offset on the CT (about 1.2 mm) and the right one's
+  corroded height aren't drawn; whether the inserts run on through the plate as tenons isn't
+  resolved on the CT.
 - Bearings that aren't drilled through are not drawn as holes: the arbor just ends inside the plate.
 - Gears on the central axis have a hole for the tube or arbor they sit on (b1 9.3 mm across, b2 as wide as the fixed tube's 8.7, the fixed
   gears 51 and 49 with a square hole on the tube's square, the nodes' 48 as wide as its tube's bore;

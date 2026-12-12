@@ -75,6 +75,9 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// stepped stud, so that they turn about different centres", "seen only by radiography"
         /// [W2005b p.61]. Its sizes as drawn are chosen (step 46).
         case lunarTableStud
+        /// The block on e3's back beside k1, with a peg through it: seen on Fragment A's CT
+        /// (ours, step 46), in no paper read here (`LunarTable.block`, step 47).
+        case lunarTableBlock
         /// The piece that closed k2's slot at the rim: lost. The slot "was originally closed at
         /// the outer end; its present appearance is due to the loss of a small piece that once
         /// closed the end of the slot and included the missing tooth" [W2005b p.61] (step 46).
@@ -110,6 +113,11 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// b1's four brackets and five spacers, and the spacer on axis d: in the CT of Fragment A
         /// [F2021-SI §5.5.2, Fig. S16a–c].
         case frameFitting
+        /// The two supports of the bridge over d1: "only the supports with their wedge and slot
+        /// fittings remain" [P1974 p.30], seen on Fragment A's CT (`BridgeOverD1`, step 47).
+        case d1BridgeSupport
+        /// The bridge's top over d1: "now lacking" [P1974 p.30].
+        case lostD1Bridge
         /// The wooden case: parts of it survive in Fragments A, F and 14 [FJ2012 §1.4.1; W2006
         /// p.324–325].
         case caseWood
@@ -241,11 +249,11 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
     public static func part(_ part: Part) -> Evidence {
         switch part {
         case .caseWood, .batten, .parapegmaRivet, .dialPlateCatch, .backCover, .backCoverCatch, .frontCover,
-             .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .metonicPointerFixing, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
-             .fragmentD, .spokeDBlock, .spokeFixing, .lunarTableFixing, .lunarTableStud, .lunarPin, .fixedTube, .centralArbor, .moonCylinder:
+             .backPlate, .mainPlate, .frameFitting, .d1BridgeSupport, .backMarkings, .metonicPointer, .metonicPointerFixing, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
+             .fragmentD, .spokeDBlock, .spokeFixing, .lunarTableFixing, .lunarTableStud, .lunarTableBlock, .lunarPin, .fixedTube, .centralArbor, .moonCylinder:
             .survives
         case .parapegmaRail, .lostParapegmaRivet, .crankAxle, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .lostSlotPiece, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .pillarPin, .fragmentDPin, .blockPin, .strap, .circularPlate, .dateTube,
-             .datePointer, .moonPointer, .moonCylinderSpacer:
+             .datePointer, .moonPointer, .moonCylinderSpacer, .lostD1Bridge:
             .reconstructed
         case .callippicScale, .callippicPointer, .callippicArbor, .crankKnob, .frontGearing, .planetRing, .trueSun,
              .lunarDayPointer, .dragonHand, .earthDome, .phaseRod, .phaseAnomaly:

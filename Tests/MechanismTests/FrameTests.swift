@@ -181,6 +181,50 @@ import Testing
         }
     }
 
+    /// The bridge over d1 (step 47): its supports flank d1 on the plate and clear every gear and
+    /// shaft at their depth, b1's spacers and brackets; its lost top passes in front of d1 and
+    /// behind b1, clear of the gears beside it (c1, b2); its legs stand on the supports.
+    @Test func bridgeOverD1ClearsWhatTurnsBesideIt() {
+        typealias B = BridgeOverD1
+        #expect(B.supportSpan.lowerBound == BackLayout.mainPlateFront, "the supports stand on the plate")
+        #expect(B.topSpan.lowerBound > BackLayout.span(of: "d1").upperBound, "the top in front of d1")
+        #expect(B.topSpan.upperBound < -GearSpec.b1.thickness / 2 - 0.2, "the top behind b1")
+        #expect(B.legSpan.upperBound - B.legSpan.lowerBound > 0, "the legs reach down to the supports")
+        #expect(abs(B.supportSpans[1].upperBound - B.supportSpans[0].lowerBound - B.length) < 1e-9)
+        for insert in B.insertSpans {
+            #expect(B.supportSpans.contains { $0.lowerBound < insert.lowerBound && insert.upperBound < $0.upperBound }, "each leg on a support")
+        }
+        func edge(_ along: ClosedRange<Double>, _ across: ClosedRange<Double>) -> [PlanePoint] {
+            let corners = B.footprint(along: along, across: across)
+            return corners.indices.flatMap { i -> [PlanePoint] in
+                let a = corners[i], b = corners[(i + 1) % 4], n = Int((a.distance(to: b) / 0.25).rounded(.up))
+                return (0...n).map { k in
+                    let t = Double(k) / Double(n)
+                    return PlanePoint(x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t)
+                }
+            }
+        }
+        func inside(_ span: ClosedRange<Double>) -> ClosedRange<Double> { (span.lowerBound + 1e-6)...(span.upperBound - 1e-6) }
+        let pieces = B.supportSpans.map { ("support", edge($0, B.acrossSpan), B.supportSpan) }
+            + [("top", edge(B.alongSpan, B.acrossSpan), B.topSpan)]
+            + B.insertSpans.map { ("leg", edge($0, B.insertAcross), B.legSpan) }
+        #expect(Set(Self.circles(in: inside(B.supportSpan)).map(\.name)).isSuperset(of: ["d1", "c2"]))
+        #expect(Self.circles(in: inside(B.topSpan)).contains { $0.name == "c1" })
+        for (name, points, span) in pieces {
+            for p in points {
+                for circle in Self.circles(in: inside(span)) where circle.center.distance(to: p) <= circle.radius + 0.3 {
+                    Issue.record("the bridge's \(name) meets \(circle.name) at \(p)")
+                }
+            }
+        }
+        // b1's spacers and brackets stand on the plate in the supports' depth.
+        let nearest = Frame.spacers.map(\.radii.lowerBound).min()!
+        for (_, points, _) in pieces.filter({ $0.0 == "support" }) {
+            #expect(points.allSatisfy { $0.distance(to: BackLayout.axis("b").position) < nearest - 0.3 }, "inside the spacers' ring")
+            #expect(points.allSatisfy { p in Self.bracketPoints.allSatisfy { $0.point.distance(to: p) > 0.3 } }, "clear of the brackets")
+        }
+    }
+
     /// The spacer under d2 fills the depth from the Main Plate's back to d2's front, under d2's
     /// rim, and clears every other gear and shaft in that depth: e1 turns beside it, in its opening.
     @Test func dSpacerClearsWhatTurnsBesideIt() {

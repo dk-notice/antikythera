@@ -323,9 +323,11 @@ public enum BackDialLayout {
 
     /// The small dials' pointers, from their axis to a millimeter short of the dial's edge, with a
     /// short tail. Only the Exeligmos pointer's hub survives, broken off, 5.4 mm across and about
-    /// 1.0 mm thick [FJ2012 §2.8]: the bars' sizes are chosen.
+    /// 1.0 mm thick [FJ2012 §2.8]: the bars take its thickness; their width is chosen.
     public static func pointerSize(of dial: SubsidiaryDial) -> PointerSize {
-        PointerSize(length: dial.radius - 1, width: 1.6, thickness: 1.0)  // chosen: not published (step 5b)
+        PointerSize(length: dial.radius - 1,  // chosen: a millimeter short of the dial's edge (step 5b)
+                    width: 1.6,               // chosen: not published (step 5b)
+                    thickness: 1.0)           // [FJ2012 §2.8]
     }
 
     /// From the axis to the tail's end: a millimeter past the hub, as before the hubs took the

@@ -125,9 +125,11 @@ public enum FrontLayout {
         public var tenonDepth: Double { depth / 2 }
         /// The plate on its shoulder: the Circular Plate on a long pillar, the Strap on a short one.
         public var plateThickness: Double { isLong ? circularPlateThickness : strapThickness }
-        /// The middle of the hole through its end, from b1's front face: the pin lies just clear
-        /// of the plate's front (0.1 mm, chosen), holding it down on the shoulder.
-        public var pinHoleHeight: Double { shoulderHeight + plateThickness + 0.1 + pillarPinHole / 2 }  // chosen (step 36)
+        /// The middle of the hole through its end, from b1's front face: the pin rests on the
+        /// plate's front, holding it down on the shoulder. The 2012 model gives "Shoulder to bottom
+        /// of pin" as its plate's thickness, 1.5 mm for the short pillars and 2.0 for the long
+        /// [FJ2012 §4.2.1, §4.2.2]; here it is this model's plate, whatever its thickness.
+        public var pinHoleHeight: Double { shoulderHeight + plateThickness + pillarPinHole / 2 }  // [FJ2012 §4.2.1, §4.2.2]
         /// The pin, a millimeter proud of the tenon either side (chosen): no wider than the pillar.
         public var pinLength: Double { tenonWidth + 2.0 }  // chosen (step 36)
     }
@@ -135,9 +137,10 @@ public enum FrontLayout {
     /// "All the pillars have shoulders and pierced ends for retaining pins" [F2021-SI §5.2]; the
     /// 2012 model, which the 2021 one cites for the pillars, has "a pierced end with a 1 mm
     /// diameter hole, intended for a fixing pin" [FJ2012 §2.7]. The hole runs across the rim
-    /// (chosen: its direction isn't published), and the pin is a little thinner than its hole.
+    /// (chosen: its direction isn't published), and the pin fills it: "Pin thickness: 1.0 mm"
+    /// [FJ2012 §4.2.1, §4.2.2].
     public static let pillarPinHole = 1.0       // [FJ2012 §2.7]
-    public static let pillarPinDiameter = 0.9   // chosen: not published (step 36)
+    public static let pillarPinDiameter = 1.0   // [FJ2012 §4.2.1, §4.2.2]
 
     /// The long pillars [F2021-SI §6.2.2; FJ2012 §4.2.2]: 32.0 mm tall, 27.5 to the shoulder,
     /// 9.1 mm wide and 7.0 deep.

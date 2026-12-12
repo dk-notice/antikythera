@@ -392,7 +392,7 @@ Nothing is removed without the owner's OK.
   was met at `v0.1` and is in git history.
 - **Accuracy rescored:** each of the four scores in [accuracy.md](accuracy.md) re-estimated
   from what the batch changed, its "On" and "Short of 100" lines rewritten to match, and a row
-  added to its history. Step 48, the parts audit, rescores it too.
+  added to its history. Step 49, the parts audit, rescores it too.
 
 ## Project additions
 

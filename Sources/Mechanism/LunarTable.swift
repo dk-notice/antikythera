@@ -70,6 +70,33 @@ public enum LunarTable {
     public static var studBaseSpan: ClosedRange<Double> { BackLayout.span(of: "k1").lowerBound...BackLayout.middle(of: "e3") }
     public static var studStepSpan: ClosedRange<Double> { bridgeSpan.lowerBound...BackLayout.span(of: "k1").lowerBound }
 
+    // MARK: The block beside k1 (step 47)
+
+    /// On Fragment A's CT a block 13.0 by 9.4 mm and about 1.2 mm thick lies on e3's back face
+    /// inside e4's ring, beside k1 at k1's depth: 25.4 mm from e, 54° clockwise from k1's
+    /// direction (k1 at 171° from 12, the block at 225°, seen from the front), its long side
+    /// 35° anticlockwise from the line out from e. A rectangular peg 3.9 by 2.8 mm passes
+    /// through its middle from inside e3 to 1.7 mm behind it, between two slits across the block
+    /// (ours, step 46: `docs/research.md`, "The fittings on the CT"). No paper read here
+    /// describes it, and what it held is not known: drawn as the CT has it.
+    public static let block = "lunar table block"
+    public static let blockPeg = "lunar table block peg"
+    /// Where the block's middle stands from e, and how far clockwise of k1's direction.
+    public static let blockDistance = 25.4, blockDegrees = 225.0 - 171.0         // measured on the CT (ours, step 46)
+    /// Its long side, degrees clockwise from the line out from e through its middle.
+    public static let blockTurn = -35.0                                           // measured on the CT (ours, step 46)
+    public static let blockLength = 13.0, blockWidth = 9.4, blockThickness = 1.2  // measured on the CT (ours, step 46)
+    /// The peg: across the block (along the slits), and along it.
+    public static let pegAcross = 3.9, pegAlong = 2.8                             // measured on the CT (ours, step 46)
+    /// How far the peg stands out behind the block.
+    public static let pegBehind = 1.7                                             // measured on the CT (ours, step 46)
+    /// The block and its peg, Z values: on e3's back face; the peg from e3's middle.
+    public static var blockSpan: ClosedRange<Double> {
+        let back = BackLayout.span(of: "e3").lowerBound
+        return (back - blockThickness)...back
+    }
+    public static var pegSpan: ClosedRange<Double> { (blockSpan.lowerBound - pegBehind)...BackLayout.middle(of: "e3") }
+
     // MARK: What holds the table's parts (step 33)
 
     /// e3 and e4 are one piece [J2017 p.219]: e4, a toothed ring round e5 and k1, lies on e3's back

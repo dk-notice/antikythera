@@ -90,7 +90,7 @@ the inscriptions beside the dials average 1.6 mm, 2.5 mm apart [F2014 p.2], whic
 ([lettering.md](lettering.md)),
 its curves cut into pieces at most 0.05 mm long, and is filled and laid on the plate like the
 lines (`LetteringShape`). The original glyphs also give the hour of the eclipse; that waits for
-the ZigZag Model (step 78). The flat `--layout` drawing writes the
+the ZigZag Model (step 79). The flat `--layout` drawing writes the
 same lines as SVG text.
 
 **The dials' other inscriptions** (`BackDialInscriptions.swift`, step 25a), what each says from
@@ -165,7 +165,7 @@ chosen, because the section doesn't show them: the disc's round part (12.6 mm ac
 bracket's width (13 mm), the cavities' size and depth, and the 0.1 mm of play in the holes.
 
 **The small pointers** turn on their axes: a bar from 3.7 mm behind the axis (a millimeter of tail past the hub) to 1 mm short of the
-rim, 1.6 mm wide and 1 mm thick (chosen), on a hub 5.4 mm across. Of the small pointers only the
+rim, 1.6 mm wide (chosen) and 1.0 mm thick, the surviving hub's thickness, on a hub 5.4 mm across. Of the small pointers only the
 Exeligmos pointer's broken-off hub survives, 5.4 mm across and about 1.0 mm thick [FJ2012 §2.8];
 the Games and Callippic pointers' hubs are taken the same.
 
@@ -216,8 +216,14 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 
 ## Known limits
 
-- The glyphs' hours wait for step 78. The Back Plate Inscription beside the Saros dial has its own
+- The glyphs' hours wait for step 79. The Back Plate Inscription beside the Saros dial has its own
   page: [back-plate-inscription.md](back-plate-inscription.md).
+- The strips riveted across the slots inside the back plate to hold each spiral in shape are not
+  drawn: "a strip which is rivetted to the center plate and the outside limb; it has a width of
+  3-4 mm and a height of 3 mm", and on the lower dial "a series of U-shaped sections" [P1974
+  p.15], "attested by two surviving examples" [W2005a]. No source gives where round the dial they stand,
+  and 3 mm off the plate's inner face would cut into the back gears packed against it
+  (recommended, owner OK'd, 2026-12-12, step 47).
 - How the original divided the shared strip at the junction isn't known; IAM2016's drawing,
   followed here, splits it evenly. Cell 189 then gets two lines of 0.9 mm letters
   (`ΛΑΝΟΤΡΟ / ΠΙΟΣ`), and cell 235 1.1 mm; the dial itself has Lanotropios on three lines in cell

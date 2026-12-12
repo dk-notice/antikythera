@@ -15,10 +15,10 @@ What it counts:
   tags, not numbers: at commit 7e37bdb it finds 299 where a count by reading found 305 numbers.
   A few such comments are prose, not tags ("the colors chosen", a pointer to a tag elsewhere).
 - A doc mention: a `///` line holding "chosen" ("Every size here not tagged is chosen."). Counted
-  apart, since one mention may cover any number of values; step 48 reads them.
+  apart, since one mention may cover any number of values; step 49 reads them.
 
 Its sort by evidence class is only what a script can tell for sure; a class belongs to a part, and
-which part a constant draws is read, not matched (step 48 sorts the rest by reading):
+which part a constant draws is read, not matched (step 49 sorts the rest by reading):
 - app: the app's own numbers, which draw no part of the machine (APP_OWN below: the renderer,
   labels, the exploded view, the crank's speeds, the layout drawings, the English lettering; and
   any line that names the English).

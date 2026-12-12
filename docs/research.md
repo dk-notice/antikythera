@@ -407,10 +407,11 @@ d1, g2 and h2 are too small for the tooth fit; g2, h1 and h2 were placed on leve
   in front of it, a few pixels less near its back face, where its
   teeth's half-height is 480 pixels out (48.5 mm; pitch radius 49.5 published, so the scan
   reads e4 about 2% small). Counted in from the published roots the rim is 8.0 mm wide and its
-  inner edge 41.1 mm from e. Drawn at 41.4 mm since step 34, 0.3 mm outside that, to clear k2
-  where the model places it. Also at e4's depth, inside the ring: a 50-tooth gear about 24 mm
-  from e (k1 is drawn 26.0 mm out, chosen), and a rectangular block about 9 by 11 mm, about
-  27 mm from e, which none of the papers read here names. Neither was measured.
+  inner edge 41.1 mm from e. Drawn at 41.4 mm from step 34, 0.3 mm outside that, to clear k2,
+  and at 40.65 since step 47, with k2 a hair behind the ring. Also at e4's depth, inside the
+  ring: a 50-tooth gear about 24 mm from e, and a rectangular block. Both were measured later:
+  k1 25.9 mm from e by a tooth fit, and the block 13.0 by 9.4 mm, drawn in step 47 ("The
+  fittings on the CT").
 
 The slice pixels, the tools and the marked pictures are beside the scan, outside git
 (`reference/PAK2018-CT/places-check/`; step 34's three in `step34/`).
@@ -454,17 +455,44 @@ numbers corrected.
 - **Not settled by the CT:** the pin on k1 (no edge resolved; at most 1.8 mm across) and where
   the slot's inner end is, so the published pin distance and offset stand; the rivets' heads;
   the arbors of c, d, g, h and i; anything on n, o, p and q, which Fragment A lacks.
-- **Seen and not drawn:** a1's axis stands 12.0 ± 0.5 mm in front of b1's middle plane and its
-  inner face 62.9 ± 0.4 mm from b, where the model has 13.4 and 66.1 (a1 is tilted 8° out of
-  square in the fragment); the gears' holes are square where they show (l2's 4.1 by 3.8, m1's
-  3.7 by 4.1, g1's about 4.0), larger than Price's "2.7 mm square" for m1 \[P1974 p.36\]; in
-  the Main Plate round features 6.2 to 6.8 mm across stand at c, d and e; a block 13.0 by 9.4
-  mm lies on e3's back inside e4's ring, 25.4 mm from e, with a rectangular peg 3.9 by 2.8 mm
-  through it; c's arbor has a slit and d's a slot through a squared block, where Price has
-  wedge-and-pin fixings \[P1974 p.30\]. These are for step 47 (`docs/ideas.md`).
+- **Seen, and settled in step 47:** a block 13.0 by 9.4 mm, about 1.2 thick, lies on e3's back
+  inside e4's ring, at k1's depth, 25.4 mm from e at 225° clockwise from 12 seen from the front
+  (k1 at 171°), its long side about 10° clockwise of the image's vertical, with a rectangular peg
+  3.9 by 2.8 mm through it from inside e3 to depth 15.0, between two slits: drawn
+  ([back-gearing-3d.md](features/back-gearing-3d.md)). Not drawn, each with its reason on its
+  feature page (recommended, owner OK'd, 2026-12-12): a1's axis 12.0 ± 0.5 mm in front of b1's
+  middle plane and its inner face 62.9 ± 0.4 mm from b, where the model has 13.4 and 66.1 (a1 is
+  tilted 8° out of square in the fragment: [crank.md](features/crank.md)); the gears' holes,
+  square where they show (l2's 4.1 by 3.8, m1's 3.7 by 4.1, g1's about 4.0), larger than Price's
+  "2.7 mm square" for m1 \[P1974 p.36\]; round features 6.2 to 6.8 mm across at c, d and e in
+  the Main Plate; c's arbor's slit and d's slot through a squared block, where Price has
+  wedge-and-pin fixings \[P1974 p.30\]; and the lug over k2, 6 by 8 mm, 15.0 mm from e at 197°.
 - **One correction to an earlier note:** Price does not note distortion at a1. His "about 22
   mm above the level of the front main plate" for a1's axis \[P1974 p.21\] is not adopted
   because a1 must mesh b1, not for that reason.
+
+**The bridge over d1 on the CT** (step 47, 2026-12-12)
+
+The supports Price describes beside d1 \[P1974 p.30\], measured on the same slices in a frame
+along the bridge before it was drawn (the readings' marked pictures are in
+`reference/PAK2018-CT/step47/`, outside git; scale, tilt and depth as in "Depths and places on
+the CT"). Here the CT reads d1 at depth 2.4 to 5.0 and the Main Plate's front face at 4.9 ± 0.2,
+about 0.5 mm shallower than the model; d1's ring stands at (−9.5, −40.2) mm from b.
+
+| | Price | On the CT | Drawn |
+|---|---|---|---|
+| Outer faces apart | 32.5 mm | 32.7 ± 0.4 | 32.5 \[P1974\] |
+| Width | 11.8 mm | 12.5 ± 0.4 (left), 11.4 ± 0.4 (right) | 11.8 \[P1974\] |
+| Direction | — | sides at 94.9° ± 2° clockwise from 12 seen from the front; the line through the supports' middles at 97.8° | 94.9° |
+| Supports' lengths along it | — | left 7.6 ± 0.4, right 9.2 ± 0.4 | the same |
+| Height off the plate | — | left 2.1 to 2.2 (front 0.3 mm below d1's); right 1.7, its front corroded | 2.2 both |
+| Fittings | "wedge and slot fittings" | in each support a square insert 4.3 by 4.4 mm (left), 4.2 by 4.4 (right), with a slot through it across the bridge, 0.9 to 1.2 mm along it and 1.0 to 1.1 deep, centered about 1 mm behind the left support's front; grey matter in the left slot, perhaps a wedge (not resolved) | the inserts as the top's feet; slots not drawn |
+| The top | "now lacking" | no trace; air over the right support and d1 | reconstructed, 1.0 mm thick, 0.2 mm in front of d1 (chosen) |
+
+Under each insert the plate shows a denser patch (left) or a ring 3.8 mm across (right), and a
+small lump lies behind the plate under the left one: perhaps tenons through the plate, not
+resolved. c1's tip circle misses both supports, by about 1.4 mm at the right one's corner. The
+CT's supports are offset sideways from each other by about 1.2 mm; drawn in line.
 
 **Mercury's and Venus's gears in the 2021 figures** (research session, 2026-12-11)
 
