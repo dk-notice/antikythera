@@ -51,6 +51,10 @@ import Mechanism
 /// pin gears were set at the epoch (whole-tooth by default), and whether the hypothetical Dragon
 /// Hand is fitted (on by default, as in the 2021 model).
 ///
+/// `--moon-cylinder 2021|wright` (the window, `--render`, `--video` and `--connections`) picks how
+/// the Moon phase cylinder carries its sphere: the 2021 pictures' rod across the drum's front
+/// (the default), or the arbor behind the disc as Wright found it in Fragment C.
+///
 /// `--anchor <date>` (the window, `--render`, `--video` and `--readout`) re-anchors the dials: set up again
 /// to the sky on that date (`Reanchor`); without it, or with `--anchor faithful`, they run faithfully from the epoch.
 ///
@@ -141,6 +145,7 @@ struct LaunchOptions: Equatable {
     var calendarRing = ReconstructionOptions.standard.calendarRing
     var planetCalibration = ReconstructionOptions.standard.planetCalibration
     var dragonHand = ReconstructionOptions.standard.dragonHand
+    var moonCylinder = ReconstructionOptions.standard.moonCylinder
     /// The date the dials are re-anchored to; nil: faithful.
     var anchor: CalendarDate?
     /// Days a second to run the window at from the start; nil: standing still.
@@ -170,6 +175,7 @@ struct LaunchOptions: Equatable {
         <leap step> is --leap-step auto|manual [--last-leap-step <date>]
         <moon phase> is --moon-phase differential|carman-di-cocco [--sun-distance <2...1000>]
         <planets> is [--planet-calibration whole-tooth|exact] [--dragon-hand on|off]
+        --moon-cylinder 2021|wright is for the window, --render, --video and --connections
         dates are UT, Julian calendar before 1582-10-15: -204-05-12, 2026-12-06T18:30
         """
 
@@ -388,6 +394,11 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--dragon-hand needs on or off"))
                 }
                 options.dragonHand = fitted
+            case "--moon-cylinder":
+                guard let text = rest.popFirst(), let cylinder = moonCylinder(text) else {
+                    return .failure(CommandError("--moon-cylinder needs 2021 or wright"))
+                }
+                options.moonCylinder = cylinder
             case "--anchor":
                 // `faithful` too, so a launch can undo a re-anchoring the window saved (step 12).
                 guard let text = rest.popFirst(), text == "faithful" || CalendarDate(text) != nil else {
@@ -414,16 +425,16 @@ struct LaunchOptions: Equatable {
         }
         // Options the action wouldn't use are refused, not ignored, so none seems to take effect.
         // `--connections` uses only the options that change what is drawn or how it is joined.
-        let connectionOptions: Set = ["--connections", "--moon-phase", "--sun-distance", "--calendar-ring", "--dragon-hand"]
+        let connectionOptions: Set = ["--connections", "--moon-phase", "--sun-distance", "--calendar-ring", "--dragon-hand", "--moon-cylinder"]
         if connections, let option = arguments.first(where: { $0.hasPrefix("--") && !connectionOptions.contains($0) }) {
-            return .failure(CommandError("\(option) isn't for --connections, which takes only --moon-phase, --sun-distance, --calendar-ring and --dragon-hand"))
+            return .failure(CommandError("\(option) isn't for --connections, which takes only --moon-phase, --sun-distance, --calendar-ring, --dragon-hand and --moon-cylinder"))
         }
         // `--train` with `--render` or `--video` draws it; on its own it prints it, and then takes
         // only the options that change which parts there are, as `--connections` does.
         let printsTrain = givenTrain && render == nil && video == nil && layout == nil
         if printsTrain {
             if let option = arguments.first(where: { $0.hasPrefix("--") && !connectionOptions.subtracting(["--connections"]).union(["--train"]).contains($0) }) {
-                return .failure(CommandError("\(option) isn't for --train on its own, which prints the train and takes only --moon-phase, --sun-distance, --calendar-ring and --dragon-hand; draw it with --render or --video"))
+                return .failure(CommandError("\(option) isn't for --train on its own, which prints the train and takes only --moon-phase, --sun-distance, --calendar-ring, --dragon-hand and --moon-cylinder; draw it with --render or --video"))
             }
             guard options.train != nil else { return .failure(CommandError("--train all prints nothing: name one output, or draw every part with --render")) }
         }
@@ -493,6 +504,9 @@ struct LaunchOptions: Equatable {
         }
         if readout || glyphs || layout != nil, let option = ["--evidence", "--hypothetical", "--labels", "--lettering"].first(where: arguments.contains) {
             return .failure(CommandError("\(option) is for the window, --render and --video"))
+        }
+        if (readout || glyphs || layout != nil) && arguments.contains("--moon-cylinder") {
+            return .failure(CommandError("--moon-cylinder is for the window, --render, --video and --connections"))
         }
         if (glyphs || layout != nil) && arguments.contains("--pointer-reset") {
             return .failure(CommandError("--pointer-reset is for the window, --render, --video and --readout"))
@@ -570,7 +584,7 @@ struct LaunchOptions: Equatable {
         ReconstructionOptions(pointerReset: manualPointerReset ? .manual(lastReset: lastReset?.moment ?? moment) : .automatic,
                               leapStep: manualLeapStep ? .manual(lastStep: lastLeapStep?.moment ?? moment) : .automatic,
                               moonPhase: moonPhase, calendarRing: calendarRing,
-                              planetCalibration: planetCalibration, dragonHand: dragonHand,
+                              planetCalibration: planetCalibration, dragonHand: dragonHand, moonCylinder: moonCylinder,
                               time: anchor.map { .reanchored(Anchoring.reanchor(at: $0.moment)) } ?? .faithful)
     }
 
@@ -580,6 +594,15 @@ struct LaunchOptions: Equatable {
         switch text {
         case "whole-tooth": .wholeTooth
         case "exact": .exact
+        default: nil
+        }
+    }
+
+    /// `2021` or `wright`; anything else nil. For `--moon-cylinder` and the `moon-cylinder` command.
+    static func moonCylinder(_ text: String) -> ReconstructionOptions.MoonCylinder? {
+        switch text {
+        case "2021": .rodOnFront
+        case "wright": .arborBehind
         default: nil
         }
     }

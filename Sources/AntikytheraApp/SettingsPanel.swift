@@ -5,7 +5,7 @@ import SwiftUI
 /// field is, so `SettingsPanelTests` can check that no option is left without a control. In the
 /// panel's order: the 2021 model's own settings first, then the alternatives.
 enum Setting: String, CaseIterable {
-    case leapStep, pointerReset, dragonHand, calendarRing, moonPhase, planetCalibration, time
+    case leapStep, pointerReset, dragonHand, calendarRing, moonPhase, moonCylinder, planetCalibration, time
 
     /// A group whose only 2021 choice is its default, every other choice departing from the 2021
     /// model: these go under "Alternative reconstructions", closed by default (owner, 2026-12-08).
@@ -13,7 +13,7 @@ enum Setting: String, CaseIterable {
     /// the 2021 model offers as an option [F2021-SI §6.2.5].
     var isAlternative: Bool {
         switch self {
-        case .calendarRing, .moonPhase, .planetCalibration, .time: true
+        case .calendarRing, .moonPhase, .moonCylinder, .planetCalibration, .time: true
         case .leapStep, .pointerReset, .dragonHand: false
         }
     }
@@ -25,6 +25,7 @@ enum Setting: String, CaseIterable {
         switch self {
         case .calendarRing: return options.calendarRing == standard.calendarRing ? nil : "354 ring"
         case .moonPhase: return options.moonPhase == standard.moonPhase ? nil : "Carman & Di Cocco"
+        case .moonCylinder: return options.moonCylinder == standard.moonCylinder ? nil : "Fragment C's cylinder"
         case .planetCalibration: return options.planetCalibration == standard.planetCalibration ? nil : "exact calibration"
         case .time: return options.reanchor == nil ? nil : "re-anchored"
         case .leapStep, .pointerReset, .dragonHand: return nil
@@ -196,6 +197,21 @@ struct SettingsPanel: View {
             }
         case .moonPhase:
             moonPhaseSection
+        case .moonCylinder:
+            Section {
+                Picker("Cylinder", selection: Binding(
+                    get: { viewer.options.moonCylinder },
+                    set: { run(.moonCylinder($0)) })) {
+                    Text("Rod across the front (2021 model)").tag(ReconstructionOptions.MoonCylinder.rodOnFront)
+                    Text("Arbor behind the disc (Fragment C, Wright 2006)").tag(ReconstructionOptions.MoonCylinder.arborBehind)
+                }
+                .pickerStyle(.radioGroup)
+                .labelsHidden()
+            } header: {
+                Text("Moon phase cylinder")
+            } footer: {
+                note("How the drum at the dial's center carries the Moon's phase sphere. The 2021 model's pictures lay a rod across its front to a sphere on its face; the rod is hypothetical. The piece itself, in Fragment C, has the sphere in a hole at its edge and the arbor in a groove behind the disc, as Wright described it in 2006.")
+            }
         case .planetCalibration:
             Section {
                 Picker("Calibration", selection: Binding(

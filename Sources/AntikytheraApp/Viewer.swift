@@ -298,6 +298,9 @@ final class Viewer {
         case .dragonHand(let fitted):
             options.dragonHand = fitted
             return "dragon-hand \(fitted ? "on (hypothetical)" : "off")"
+        case .moonCylinder(let cylinder):
+            options.moonCylinder = cylinder
+            return "moon-cylinder \(Readout.moonCylinder(cylinder))"
         case .anchor(let date):
             if let date, let refusal = Anchoring.refusal(for: date) { throw refusal }
             options.time = date.map { .reanchored(Anchoring.reanchor(at: $0.moment)) } ?? .faithful

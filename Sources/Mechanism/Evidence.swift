@@ -195,6 +195,10 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// The spacer on the cylinder's back: lost; the solder that held it survives as a
         /// part-circular trace [F2021-SI §5.5.2, Fig. S16d].
         case moonCylinderSpacer
+        /// The rod across the cylinder's front that turns the sphere in the 2021 pictures
+        /// [F2021 Figs. 6f, 7]: no evidence; Fragment C has the arbor's groove and cheeks behind
+        /// the disc [W2006 pp.326–327] (owner, 2026-12-11, step 41).
+        case phaseRod
     }
 
     public static func part(_ part: Part) -> Evidence {
@@ -207,7 +211,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
              .datePointer, .moonPointer, .moonCylinderSpacer:
             .reconstructed
         case .callippicScale, .callippicPointer, .crankKnob, .frontGearing, .planetRing, .trueSun,
-             .lunarDayPointer, .dragonHand, .earthDome:
+             .lunarDayPointer, .dragonHand, .earthDome, .phaseRod:
             .hypothetical
         }
     }

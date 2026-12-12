@@ -85,6 +85,10 @@ import Mechanism
         #expect(parse("--planet-calibration whole-tooth --dragon-hand on")?.reconstruction(at: date.moment) == .standard)
         let drawn = try #require(parse("--render x.png --planet-calibration exact --dragon-hand off"))
         #expect(drawn.reconstruction(at: date.moment) == ReconstructionOptions(planetCalibration: .exact, dragonHand: false))
+        let cylinder = try #require(parse("--render x.png --moon-cylinder wright"))
+        #expect(cylinder.reconstruction(at: date.moment) == ReconstructionOptions(moonCylinder: .arborBehind))
+        #expect(parse("--moon-cylinder 2021")?.reconstruction(at: date.moment) == .standard)
+        #expect(parse("--connections --moon-cylinder wright") != nil)
         let anchored = try #require(parse("--readout --anchor 2026-12-07T12:00"))
         #expect(anchored.reconstruction(at: date.moment).reanchor?.moment == CalendarDate(year: 2026, month: 12, day: 7, hour: 12, minute: 0)!.moment)
         #expect(try #require(parse("--render x.png --anchor -100-03-21")).reconstruction(at: date.moment).reanchor != nil)
@@ -95,6 +99,7 @@ import Mechanism
         for refused in ["--anchor -3000-12-31", "--anchor 3001-01-01", "--anchor 999999-01-01",
                         "--anchor", "--anchor soon", "--glyphs --anchor 2026-12-07", "--layout x.svg --anchor 2026-12-07",
                         "--planet-calibration", "--planet-calibration rounded", "--dragon-hand yes",
+                        "--moon-cylinder", "--moon-cylinder 2006", "--readout --moon-cylinder wright", "--glyphs --moon-cylinder wright",
                         "--glyphs --dragon-hand on", "--layout x.svg --planet-calibration exact",
                         "--calendar-ring", "--calendar-ring 360", "--glyphs --calendar-ring 354", "--layout x.svg --calendar-ring 354",
                         "--leap-step sometimes", "--last-leap-step -204-08-25", "--leap-step auto --last-leap-step -204-08-25",

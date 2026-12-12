@@ -49,7 +49,7 @@ import simd
     /// between its radii, from the disc's back to its height, open over the arbor's side.
     @Test func moonCylinderIsClosedWithItsHolesAndRim() {
         typealias L = FrontDialLayout
-        let cylinder = MoonCylinderShape.mesh()
+        let cylinder = MoonCylinderShape.mesh(.arborBehind)
         #expect(cylinder.edgeProblems(touchingShells: true).isEmpty)
         let reach = cylinder.positions.map { Double(simd_length(SIMD2($0.x, $0.y))) }.max()!
         #expect(abs(reach - L.moonCylinderRadius) < 1e-4)
@@ -70,6 +70,28 @@ import simd
         #expect(!frontCovers(0, 0) && !frontCovers(0, L.q1Out) && !frontCovers(0, L.moonSphereRadiusOut))
         #expect(!frontCovers(L.moonSphereHoleDiameter / 2 - 0.2, L.moonSphereRadiusOut))
         #expect(frontCovers(0, -10) && frontCovers(15, 0) && frontCovers(L.moonSphereHoleDiameter / 2 + 0.2, L.moonSphereRadiusOut))
+
+        // With the rod on the front (step 41) the face is whole where the sphere stands, and
+        // nothing stands behind the disc but the rim: no cheeks.
+        let plain = MoonCylinderShape.mesh(.rodOnFront)
+        #expect(plain.edgeProblems(touchingShells: true).isEmpty)
+        #expect(plain.positions.allSatisfy { $0.z > -1e-5 || Double(simd_length(SIMD2($0.x, $0.y))) > L.moonCylinderRadius - L.moonCylinderWall - 1e-4 })
+        #expect(cylinder.positions.contains { $0.z < -1e-5 && Double(simd_length(SIMD2($0.x, $0.y))) < L.moonCheeksAlong.upperBound + 1 })
+        #expect(abs(Double(plain.positions.map(\.z).min()!) + L.moonCylinderRimHeight) < 1e-5)
+        let whole = { (x: Double, y: Double) -> Bool in
+            // A point of the front face lies in some triangle of it: the face's area there.
+            let top = Float(L.moonCylinderDiscThickness), p = SIMD2(Float(x), Float(y))
+            return stride(from: 0, to: plain.indices.count, by: 3).contains { t in
+                let v = (0..<3).map { plain.positions[Int(plain.indices[t + $0])] }
+                guard v.allSatisfy({ abs($0.z - top) < 1e-5 }) else { return false }
+                let s = (0..<3).map { i -> Float in
+                    let q = SIMD2(v[i].x, v[i].y), r = SIMD2(v[(i + 1) % 3].x, v[(i + 1) % 3].y)
+                    return (r.x - q.x) * (p.y - q.y) - (r.y - q.y) * (p.x - q.x)
+                }
+                return s.allSatisfy { $0 >= 0 } || s.allSatisfy { $0 <= 0 }
+            }
+        }
+        #expect(whole(0, L.moonSphereRadiusOut) && !whole(0, 0) && !whole(0, L.q1Out))
 
         let collared = SphereShape.dome(radius: 12, height: 12, shell: 0.4, postRadius: 1.5, postBase: -0.5, collar: 1)
         #expect(collared.edgeProblems(touchingShells: true).isEmpty)

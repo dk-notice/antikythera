@@ -288,12 +288,32 @@ public enum FrontDialLayout {
     public static var q1Out: Double {
         FrontGearing.gear("b0").spec.pitchRadius + FrontGearing.q1.thickness / 2 + FrontGearing.q1.module
     }
-    /// The phase sphere's arbor, which q1 turns: "an arbor which lay in a groove cut into the disc
-    /// between the two cheeks" [W2006 p.327], from q1's inner face out to the sphere's center,
-    /// half sunk in the disc's inside face (no groove drawn), so its middle is on that face. An
-    /// arbor turning the sphere passes through its center, so the sphere's center is in that
-    /// plane too: half of it shows above the disc through its hole.
+    /// The phase sphere's arbor, which q1 turns, from q1's inner face out to the sphere's center.
+    /// An arbor turning the sphere passes through its center, so the sphere's center is at the
+    /// arbor's height in both arrangements (`ReconstructionOptions.MoonCylinder`):
+    /// - Behind the disc, "an arbor which lay in a groove cut into the disc between the two
+    ///   cheeks" [W2006 p.327]: half sunk in the disc's inside face (no groove drawn), so its
+    ///   middle is on that face and half the sphere shows above the disc through its hole.
+    /// - On the front, the rod the 2021 pictures draw from under the dome to the sphere
+    ///   [F2021 Figs. 6f, 7], its middle `phaseRodRise` above the inside face.
     public static let phaseAxleRadius = 0.3  // chosen: not published (step 16a)
+    /// The rod on the front: 3.7 mm across on [F2021 Fig. 7], 30 pixels where the dome's 12 mm
+    /// radius is 95 (step 41). [F2021 Fig. 6f] draws it thinner, about 2 mm; Fig. 7 is the figure
+    /// the front's other sizes are measured on.
+    public static let phaseRodRadius = 1.85  // measured on [F2021 Fig. 7] (step 41)
+    public static func phaseAxleRadius(_ cylinder: ReconstructionOptions.MoonCylinder) -> Double {
+        cylinder == .rodOnFront ? phaseRodRadius : phaseAxleRadius
+    }
+    /// How far the rod's middle stands above the disc's inside face: as high as b0, which q1
+    /// carries up with it, can go and still turn a gap (0.3 mm, `FrontDial.gap`) under the disc.
+    /// That is 3.85 mm, 2.85 mm above the disc's face: the 6 mm sphere on the rod's end stands
+    /// 0.15 mm into the face (no seat is cut), and the rod runs 1.0 mm clear of it.
+    public static var phaseRodRise: Double {
+        b0BelowAxle - FrontGearing.gear("b0").spec.thickness / 2 - 0.3  // chosen: the highest that fits (step 41)
+    }
+    public static func phaseAxleRise(_ cylinder: ReconstructionOptions.MoonCylinder) -> Double {
+        cylinder == .rodOnFront ? phaseRodRise : 0
+    }
     public static var phaseAxleSpan: ClosedRange<Double> { (q1Out - FrontGearing.q1.thickness / 2)...moonSphereRadiusOut }
     /// How far b0's middle stands below the axle: at the middle of q1's band of teeth.
     public static var b0BelowAxle: Double { FrontGearing.q1.tipRadius - q1FaceWidth / 2 }
@@ -313,7 +333,9 @@ public enum FrontDialLayout {
     public static let sunSphereRadiusOut = (FrontLayout.ring("sun").innerRadius + FrontLayout.ring("sun").outerRadius) / 2
     /// The Moon's phase sphere, half silver and half dark, "about 6 mm" across [F2021-SI p.8], in
     /// the hole at the cylinder's edge, which touches the inner face of the rim [W2006 p.326]: its
-    /// center the hole's (step 40; until then 20 mm out, chosen).
+    /// center the hole's (step 40; until then 20 mm out, chosen). With the rod on the front it
+    /// stands on the face at the same place: [F2021 Fig. 7] has it 28.8 mm out on a drum 68.7 mm
+    /// across, which is 25.1 mm on this one (step 41).
     public static let moonSphereDiameter = 6.0  // [F2021-SI p.8]
     public static var moonSphereRadiusOut: Double { moonCylinderRadius - moonCylinderWall - moonSphereHoleDiameter / 2 }
 
