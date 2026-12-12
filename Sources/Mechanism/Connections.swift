@@ -130,6 +130,8 @@ public enum Connections {
     public static let barFork = "mean Sun bar fork"
     public static let venusDiskRivet = "Venus disk rivet"
     public static let dPlateLetters = "D-plate letters"
+    /// A Parapegma Plate's rivet: the lower plate's survives, in Fragment 20 (step 45).
+    public static func parapegmaRivet(lowerPlate: Bool) -> String { lowerPlate ? "Parapegma rivet, lower plate" : "Parapegma rivet" }
     /// The retaining pin through a pillar's pierced end (step 36).
     public static func pillarPin(long: Bool) -> String { "\(long ? "long" : "short") pillar pin" }
 
@@ -158,7 +160,10 @@ public enum Connections {
         // named apart so the exploded view can take it out with the back plate (step 44).
         part("Back Plate ledge", .caseWood, .fixed, "case")
         part("Parapegma rail", .parapegmaRail, .fixed, "case")
-        part("Parapegma rivet", .parapegmaRivet, .fixed, "Parapegma rail")
+        // The rivets: Fragment 20's, through the lower plate, named apart from the upper plate's,
+        // taken the same [IAM2016 §3.9] (step 45).
+        part(parapegmaRivet(lowerPlate: true), .parapegmaRivet, .fixed, "Parapegma rail")
+        part(parapegmaRivet(lowerPlate: false), .lostParapegmaRivet, .fixed, "Parapegma rail")
         // The catches: the surviving ones named apart from those taken the same (`Case.catchName`).
         part("Dial Plate catch, lower left", .dialPlateCatch, .fixed, "Parapegma catch bearing")
         part("Dial Plate catch", .lostCatch, .fixed, "Parapegma catch bearing")
@@ -199,7 +204,7 @@ public enum Connections {
         gear("e6", .meshesWith("k2"), shaft("e"))
         gear("e1", .turnsWith("e6"), shaft("e"))
         gear("b3", .meshesWith("e1"), "central arbor")
-        part("k1 pin", .backArbor, .turnsWith("k1"), "k1")
+        part("k1 pin", .lunarPin, .turnsWith("k1"), "k1")
         part("arbor k1", .backArbor, .turnsWith("e3"), "e3")
         part("arbor k2", .backArbor, .turnsWith("k2 bridge"), "k2 bridge")
         part("k2 bridge", .lunarTableFixing, .turnsWith("k2 bridge lug"), "k2 bridge lug")
@@ -209,7 +214,11 @@ public enum Connections {
         // with the front's parts: it turns with b3, not b1 (step 32).
         for axis in BackLayout.backShaftAxes {
             let first = BackGearing.all.first { BackLayout.axisName(of: $0.labels[0]) == axis.name }!
-            part(shaft(axis.name), .backArbor, .turnsWith(first.labels[0]),
+            // An arbor with only hypothetical gears on it (p's and the Callippic dial's) is
+            // hypothetical with them (step 45).
+            let gears = BackGearing.all.filter { BackLayout.axisName(of: $0.labels[0]) == axis.name }.flatMap(\.labels)
+            let kind: Evidence.Part = gears.allSatisfy { Evidence.gear($0) == .hypothetical } ? .callippicArbor : .backArbor
+            part(shaft(axis.name), kind, .turnsWith(first.labels[0]),
                  BackLayout.heldByBackPlate.contains(axis.name) ? "Back Plate" : "Main Plate")
         }
         // The frame (`Frame`, step 22): the Main Plate, b1's brackets and the spacers b1 slides
@@ -256,7 +265,7 @@ public enum Connections {
         gear("a1", .turnsWith("crank axle"), "crank axle")
 
         // On b1's front: what b1 carries round, and the fixed tube the trains start from.
-        part("fixed tube", .frontGearing, .fixed, "Main Plate")
+        part("fixed tube", .fixedTube, .fixed, "Main Plate")
         part("long pillar", .pillar, .turnsWith("b1"), "b1")
         part("short pillar", .pillar, .turnsWith("b1"), "b1")
         // Each plate is held down on its pillars' shoulders by a pin through each pillar's
@@ -279,7 +288,7 @@ public enum Connections {
         // The bar's forked end is pinned through the block's hole [F2021-SI §6.2.6] (step 38).
         part(barPin, .blockPin, .turnsWith("pierced block"), "pierced block")
         part(barFork, .frontGearing, .turnsWith("mean Sun bar"), "mean Sun bar")
-        part("central arbor", .moonPointer, .turnsWith("b3"), tube(.fixed))
+        part("central arbor", .centralArbor, .turnsWith("b3"), tube(.fixed))
         part(tube(.meanSun), .frontGearing, .turnsWith("mean Sun bar"), "central arbor")
         part(tube(.nodes), .frontGearing, .turnsWith("Nodes output gear 48"), tube(.meanSun))
         part(tube(.mercury), .frontGearing, .turnsWith(planetPart(.mercury, "follower")), tube(options.dragonHand ? .nodes : .meanSun))

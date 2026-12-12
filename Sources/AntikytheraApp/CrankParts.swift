@@ -8,7 +8,7 @@ import simd
 /// (`Crank.angle`). Where each part is comes from Mechanism (`Crank`); this only draws them
 /// (docs/features/crank.md).
 ///
-/// a1 survives, so it is bronze; the axle is bronze too, since its keyway survives; the knob is
+/// a1 survives, so it is bronze; the axle, lost, is bronze too, since a1's socket shows there was one (reconstructed); the knob is
 /// pale bronze, as hypothetical (CLAUDE.md, "Code style for this project").
 @MainActor
 struct CrankParts {

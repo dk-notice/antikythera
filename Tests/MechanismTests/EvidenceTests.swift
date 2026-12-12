@@ -44,17 +44,47 @@ import Testing
 
     /// The hypothetical parts CLAUDE.md names stay hypothetical, and what the fragments hold survives.
     @Test func partsAreClassedAsTheirSourcesSay() {
-        for part in [Evidence.Part.dragonHand, .planetRing, .trueSun, .callippicPointer, .callippicScale,
+        for part in [Evidence.Part.dragonHand, .planetRing, .trueSun, .callippicPointer, .callippicScale, .callippicArbor,
                      .lunarDayPointer, .frontGearing, .crankKnob] {
             #expect(Evidence.part(part) == .hypothetical, "\(part)")
         }
         for part in [Evidence.Part.backPlate, .dialPlate, .calendarRing, .metonicPointer, .metonicPointerFixing, .exeligmosPointer, .pillar,
-                     .fragmentD, .spokeDBlock, .lunarTableFixing] {
+                     .fragmentD, .spokeDBlock, .lunarTableFixing, .lunarPin, .fixedTube, .centralArbor, .parapegmaRivet] {
             #expect(Evidence.part(part) == .survives, "\(part)")
         }
         for part in [Evidence.Part.sarosPointer, .lostPointerFixing, .smallPointer, .pillarPin, .fragmentDPin, .blockPin, .strap, .circularPlate, .dateTube,
-                     .datePointer] {
+                     .datePointer, .crankAxle, .lostParapegmaRivet, .backArbor] {
             #expect(Evidence.part(part) == .reconstructed, "\(part)")
+        }
+    }
+
+    /// The parts step 45 retagged, by name: only a1's socket is left of the crank's axle; the
+    /// fixed tube, the central arbor's back end and k1's pin are in Fragment A; of the Parapegma
+    /// Plates' rivets only the lower plate's survives; and an arbor is hypothetical exactly
+    /// when every gear on it is (p's and the Callippic dial's).
+    @Test func retaggedPartsHaveTheirSourcesClasses() {
+        let expected: [(String, Evidence)] = [
+            ("crank axle", .reconstructed), ("fixed tube", .survives), ("central arbor", .survives), ("k1 pin", .survives),
+            ("Parapegma rivet, lower plate", .survives), ("Parapegma rivet", .reconstructed),
+            ("arbor p", .hypothetical), ("arbor callippic", .hypothetical),
+        ]
+        for (name, evidence) in expected { #expect(Connections.evidence(of: name) == evidence, "\(name)") }
+        let hypotheticalArbors = BackLayout.backShaftAxes.map { Connections.shaft($0.name) }
+            .filter { Connections.evidence(of: $0) == .hypothetical }
+        #expect(Set(hypotheticalArbors) == ["arbor p", "arbor callippic"])
+    }
+
+    /// Nothing that survives hangs on a hypothetical part, so hiding the hypothetical parts
+    /// leaves no surviving part held by nothing drawn. (Until step 45 b1 and b2 did, on the
+    /// fixed tube.) But q1 on the 2021 pictures' rod, which the fragment doesn't have: the
+    /// default since step 41 (owner, 2026-12-11).
+    @Test func noSurvivingPartIsHeldOnlyByAHypotheticalOne() {
+        for options in [ReconstructionOptions.standard, ReconstructionOptions(calendarRing: .lunar354, dragonHand: true),
+                        ReconstructionOptions(moonCylinder: .arborBehind)] {
+            for entry in Connections.all(options) where entry.evidence == .survives {
+                guard let holder = entry.heldBy, holder != Connections.phaseRod else { continue }
+                #expect(Connections.evidence(of: holder) != .hypothetical, "\(entry.part) on \(holder)")
+            }
         }
     }
 }

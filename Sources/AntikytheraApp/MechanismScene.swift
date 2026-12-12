@@ -245,7 +245,7 @@ final class MechanismScene {
         let rivets = [1.0, -1.0].map { side in
             (Part(mesh: rivet, offset: SIMD3(Float(Case.rivet.x), Float(side * Case.rivet.y),
                                              Float((Case.rivetSpan.lowerBound + Case.rivetSpan.upperBound) / 2))),
-             Material.bronze, "Parapegma rivet")
+             Material.bronze, Connections.parapegmaRivet(lowerPlate: side < 0))
         }
         let catches = try Case.catches.flatMap { c in
             [(try placed(CaseShape.dialPlateCatch(c)), Material.bronze, Case.catchName(c)),
@@ -368,8 +368,12 @@ final class MechanismScene {
                                                                    turnedBy: LunarTable.tableAngle(at: moment)),
                                             material: .bronze), name))
         }
-        items += shafts.map { ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: .bronze),
-                                        $0.name) }
+        // An arbor that carries only hypothetical gears (p's, the Callippic dial's) is pale with them.
+        items += shafts.map {
+            let pale = Connections.evidence(of: $0.name) == .hypothetical
+            return ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0),
+                                      material: pale ? .paleBronze : .bronze), $0.name)
+        }
         items += pointers.items(at: moment, options: options)
         items += frontDial.items(at: moment, options: options)
         items += frontGears.items(at: moment, options: options, lettering: lettering)

@@ -198,7 +198,7 @@ import simd
         for (name, plate) in [("Main Plate batten", "Main Plate"), ("Back Plate ledge", "Back Plate"), ("Parapegma rail", "Parapegma Plate"),
                               ("Dial Plate catch", "Dial Plate"), ("Dial Plate catch, lower left", "Dial Plate"),
                               ("Parapegma catch bearing", "Parapegma Plate"), ("Parapegma catch bearing, upper right", "Parapegma Plate"),
-                              ("Parapegma rivet", "Parapegma Plate"),
+                              ("Parapegma rivet", "Parapegma Plate"), ("Parapegma rivet, lower plate", "Parapegma Plate"),
                               ("Back Cover catch", "Back Cover"), ("Back Cover catch, bottom right", "Back Cover"), ("Front Cover moulding", "Front Cover")] {
             #expect(abs((z(name, apart) - z(plate, apart)) - (z(name, assembled) - z(plate, assembled))) < 1e-3, "\(name)")
         }

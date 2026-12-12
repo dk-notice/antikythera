@@ -240,7 +240,8 @@ struct FrontGearTrains {
             }
             return (tube, Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.tubeBore(tube),
                                                                         outer: FrontGearLayout.tubeRadius(tube), thickness: to - from)),
-                               z: (from + to) / 2, material: .paleBronze, name: Connections.tube(tube)))
+                               // The fixed tube survives in Fragment A: bronze (step 45).
+                               z: (from + to) / 2, material: tube == .fixed ? .bronze : .paleBronze, name: Connections.tube(tube)))
         }
     }
 

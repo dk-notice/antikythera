@@ -69,8 +69,15 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case lostMarkings
         /// The Callippic dial's scale: no physical evidence [F2021-SI §1.2].
         case callippicScale
-        /// The arbors behind b1, and the short axles k1 and k2 turn on, and the pin in k2's slot.
+        /// The arbors behind b1 and the short axles k1 and k2 turn on: no source here says which
+        /// survive.
         case backArbor
+        /// The arbors that carry only the Callippic train's gears (axis p and the Callippic
+        /// dial's): hypothetical, as that train is, "not forced by the data" [F2021-SI §1.2].
+        case callippicArbor
+        /// The pin on k1's face that rides in k2's slot: "the pin on gear k1 and the slot on k2
+        /// can just be seen" in the CT of Fragment A [FJ2012 Fig. 9].
+        case lunarPin
         /// The Metonic spiral pointer survives in part, with its follower pin [ASCE2014 §2.1;
         /// FJ2012 §2.8].
         case metonicPointer
@@ -105,8 +112,12 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// The rails behind the Parapegma Plates' dial-side edges: this project's interpretation of
         /// "the wooden frame" they were riveted to [IAM2016 §3.9] (step 23a).
         case parapegmaRail
-        /// The rivets through the Parapegma Plates: one survives, in Fragment 20 [IAM2016 §3.9].
+        /// The rivet through the lower Parapegma Plate: it survives in Fragment 20, "at the
+        /// exact midpoint of PP2's upper edge" [IAM2016 §3.9].
         case parapegmaRivet
+        /// The upper plate's rivet: lost, taken the same, the plates being "riveted to the wooden
+        /// frame housing the gearwork by rivets like the one in Fragment 20" [IAM2016 §3.9].
+        case lostParapegmaRivet
         /// The Dial Plate's lower left sliding catch and the upper right bearing on the Parapegma
         /// Plates, the ones that survive, in Fragment C [IAM2016 §3.2, §3.9].
         case dialPlateCatch
@@ -156,7 +167,9 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// b1's central disk and the rivet joining each spoke to it, Spoke C's raised flat and
         /// the ring its hole sits in, in Fragment A [F2021-SI Fig. S12, §6.2.2; FJ2012 §2.6].
         case spokeFixing
-        /// The crank's axle: "the keyway for the input remains" [FJ2012 §1.4.1].
+        /// The crank's axle: lost. "Only the keyway for the input remains" [FJ2012 §1.4.1], the
+        /// rectangular hole through a1, 5.6 mm by 7.4 mm, "so that an axle could be fitted"
+        /// [P1974 p.27]: the socket is a1's, and shows there was an axle.
         case crankAxle
         /// The crank's knob: nothing of it survives (`Crank`).
         case crankKnob
@@ -167,11 +180,20 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case circularPlate
         /// The Date tube, from the Circular Plate's front to the Date ring, which it carries.
         case dateTube
+        /// The fixed tube through b1, which b1 turns on and the fixed gears stand on: Wright
+        /// "observed that b1 turns on a bearing attached to a central pipe, fixed to the Main
+        /// Plate" [FJ2012 §3.5]; "there is clear evidence for this in Fragment A"
+        /// [F2021-SI §6.2.6]. Its length in front of b1 is the 2021 model's.
+        case fixedTube
+        /// The central arbor, one part from b3 to the Moon phase cylinder (step 32): its back
+        /// end survives, "the arbor below in fragment A: approximately 4.0 mm" [W2006 p.328]
+        /// (recommended, owner OK'd, 2026-12-11, step 45).
+        case centralArbor
 
         // The front's gearing and display.
         /// The planets', the nodes' and the true Sun's arbors, tubes, pins, followers, the mean
         /// Sun's bar and tube, the Circular Plate's sub-plate, studs and fixings: no trace survives but
-        /// r1 and Fragment D's parts [F2021-SI §5, §6.2.2].
+        /// r1 and Fragment D's parts [F2021-SI §5, §6.2.2] and the fixed tube (`fixedTube`).
         case frontGearing
         /// The planets' rings with their stones: hypothetical, as their trains.
         case planetRing
@@ -179,7 +201,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case trueSun
         /// The Date ring and pointer, carried on the Date tube: no source here says they survive.
         case datePointer
-        /// The Moon pointer, its phase sphere and the sphere's arbor, and the central arbor. The
+        /// The Moon pointer, its phase sphere and the sphere's arbor. The
         /// pointer's part of the cylinder "is missing" [F2021-SI p.9], the sphere "has since fallen
         /// out" [W2006 p.327]; q1 and the cylinder that held them survive (`moonCylinder`).
         case moonPointer
@@ -213,12 +235,12 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         switch part {
         case .caseWood, .batten, .parapegmaRivet, .dialPlateCatch, .backCover, .backCoverCatch, .frontCover,
              .backPlate, .mainPlate, .frameFitting, .backMarkings, .metonicPointer, .metonicPointerFixing, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
-             .fragmentD, .spokeDBlock, .spokeFixing, .crankAxle, .lunarTableFixing, .moonCylinder:
+             .fragmentD, .spokeDBlock, .spokeFixing, .lunarTableFixing, .lunarPin, .fixedTube, .centralArbor, .moonCylinder:
             .survives
-        case .parapegmaRail, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .pillarPin, .fragmentDPin, .blockPin, .strap, .circularPlate, .dateTube,
+        case .parapegmaRail, .lostParapegmaRivet, .crankAxle, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .pillarPin, .fragmentDPin, .blockPin, .strap, .circularPlate, .dateTube,
              .datePointer, .moonPointer, .moonCylinderSpacer:
             .reconstructed
-        case .callippicScale, .callippicPointer, .crankKnob, .frontGearing, .planetRing, .trueSun,
+        case .callippicScale, .callippicPointer, .callippicArbor, .crankKnob, .frontGearing, .planetRing, .trueSun,
              .lunarDayPointer, .dragonHand, .earthDome, .phaseRod, .phaseAnomaly:
             .hypothetical
         }
