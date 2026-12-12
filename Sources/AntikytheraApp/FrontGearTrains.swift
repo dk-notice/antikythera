@@ -78,7 +78,7 @@ struct FrontGearTrains {
                 let spokes = pinGears[spec.label].map { planet in
                     // A pin gear on its stud's hub (all three since step 39) has a bore for the hub.
                     CircularPlateLayout.pinGearIsOnHub(planet)
-                        ? SpokeLayout(rimInnerRadius: CircularPlateLayout.studHubRadius(planet), spokeWidth: 0, hubRadius: 0, count: 0)
+                        ? SpokeLayout(rimInnerRadius: CircularPlateLayout.studHubRadius(planet), hubRadius: 0, count: 0)
                         : nil
                 } ?? SpokeLayout.ring(for: spec)
                 if FrontGearLayout.onThePipesSquare.contains(spec.label) {
@@ -226,7 +226,7 @@ struct FrontGearTrains {
         // The ring Spoke C's hole sits in is wider than the spoke: its two sides show, from the
         // back of b1 to 0.6 mm below its front [FJ2012 §2.6] (step 36).
         let ring = GearSpec.spokeCRing, ringDepth = GearSpec.b1.thickness - ring.belowFront
-        spokeCRing = Part(mesh: try renderer.upload(GearShape.ringEars(radius: ring.diameter / 2, spokeWidth: GearSpec.b1.spokeWidth!,
+        spokeCRing = Part(mesh: try renderer.upload(GearShape.ringEars(radius: ring.diameter / 2, spokeWidth: GearSpec.b1.spokeWidth(2),
                                                                        thickness: ringDepth)),
                           z: -b1Front + ringDepth / 2, material: .bronze, name: "Spoke C bearing ring")
         let bracket = FrontGearLayout.venusBracket

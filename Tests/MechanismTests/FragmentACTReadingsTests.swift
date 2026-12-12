@@ -9,17 +9,21 @@ import Testing
 /// tolerance is the reading's own uncertainty. The parts that differ are redrawn in step 52 or
 /// kept by a higher-ranked source (their feature pages), so they are not here.
 @Suite struct FragmentACTReadingsTests {
-    /// Spokes A and C as wide as drawn: across the spoke in b1's own plane, A 15.9, 15.2 and
-    /// 14.6 mm (± 0.4) at 25, 35 and 45 mm from b, tapering outwards; C 14.7 ± 0.6 where it is
-    /// clean (22–26 and 36–38 mm). A's tolerance is its taper's half plus the reading's. B is
-    /// too corroded to read and D wider, both for step 52.
-    @Test func spokesAAndCAreAsWideAsOnTheCT() throws {
-        let width = try #require(GearSpec.b1.spokeWidth)
-        let onTheCT: [(spoke: String, width: Double, tolerance: Double)] = [
-            ("A", 15.2, 1.05), ("C", 14.7, 0.6),
+    /// Spokes A and C as wide as drawn, each reading at its own distance from b: across the spoke
+    /// in b1's own plane, A 15.2 and 14.6 mm (± 0.4) at 35 and 45 mm; C 14.7 ± 0.6 where it is
+    /// clean (22–26 and 36–38 mm). A's third reading, 15.9 ± 0.4 at 25 mm, is wider than
+    /// FJ2012's 15.0, which outranks it (step 52). B is too corroded to read; D reads 15.8 to
+    /// 16.8, under Price's 17.3, which is drawn (step 52: docs/features/main-drive-wheel.md).
+    @Test func spokesAAndCAreAsWideAsOnTheCT() {
+        let onTheCT: [(spoke: Int, radius: Double, width: Double, tolerance: Double)] = [
+            (0, 35, 15.2, 0.4), (0, 45, 14.6, 0.4), (2, 24, 14.7, 0.6), (2, 37, 14.7, 0.6),
         ]  // [PAK2018], step 51
         for found in onTheCT {
-            #expect(abs(width - found.width) <= found.tolerance, "Spoke \(found.spoke): drawn \(width), \(found.width) on the CT")
+            // A spoke is drawn as wide all along, so its width at any radius is its one width.
+            let width = GearSpec.b1.spokeWidth(found.spoke)
+            // 15.0 against 14.6 ± 0.4 is on the band's edge: 1e-9 absorbs the rounding.
+            #expect(abs(width - found.width) <= found.tolerance + 1e-9,
+                    "spoke \(found.spoke) at \(found.radius) mm: drawn \(width), \(found.width) on the CT")
         }
     }
 

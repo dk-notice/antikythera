@@ -107,7 +107,7 @@ public enum GearShape {
 
     /// The openings between the spokes, each a clockwise loop (a hole). A spoke is a straight bar
     /// of even width along a radius, so each side of an opening is a straight line parallel to its
-    /// spoke, half the spoke's width off the spoke's center line. At radius r that line is
+    /// spoke, half that spoke's width off the spoke's center line. At radius r that line is
     /// asin(halfWidth / r) round from the spoke's center line.
     static func windows(_ gear: GearSpec, _ spokes: SpokeLayout) -> [[SIMD2<Double>]] {
         let count = spokes.count ?? gear.spokes
@@ -115,16 +115,18 @@ public enum GearShape {
         guard count > 0 else {
             return [Outline.hole(radius: spokes.rimInnerRadius, maxStep: maxArcStep)]
         }
-        let halfWidth = spokes.spokeWidth / 2
         let (hub, rim) = (spokes.hubRadius, spokes.rimInnerRadius)
-        let atHub = asin(halfWidth / hub), atRim = asin(halfWidth / rim)
         return (0..<count).map { k in
+            // Spoke k is anticlockwise of the opening (angles here run anticlockwise), so the
+            // opening runs from spoke k + 1's side round to spoke k's.
+            let next = (k + 1) % count
+            let half = spokes.spokeWidths[k] / 2, nextHalf = spokes.spokeWidths[next] / 2
             let first = spokeAngle(k, count: count, firstSpoke: gear.firstSpoke)
-            let next = first + 2 * Double.pi / Double(count)
-            // Counterclockwise round the opening: out along the first spoke, round the rim,
-            // in along the next spoke, back round the hub; then reversed into a hole.
-            let rimArc = arc(radius: rim, from: first + atRim, to: next - atRim)
-            let hubArc = arc(radius: hub, from: next - atHub, to: first + atHub)
+            let following = first - 2 * Double.pi / Double(count)
+            // Counterclockwise round the opening: out along the following spoke, round the rim,
+            // in along spoke k, back round the hub; then reversed into a hole.
+            let rimArc = arc(radius: rim, from: following + asin(nextHalf / rim), to: first - asin(half / rim))
+            let hubArc = arc(radius: hub, from: first - asin(half / hub), to: following + asin(nextHalf / hub))
             return Array((rimArc + hubArc).reversed())
         }
     }
@@ -173,14 +175,15 @@ public enum GearShape {
 /// it is in Mechanism's `GearSpec`.
 public struct SpokeLayout: Sendable, Equatable {
     public let rimInnerRadius: Double
-    public let spokeWidth: Double
+    /// Each spoke's width, in the gear's spoke order; empty for a toothed ring.
+    public let spokeWidths: [Double]
     public let hubRadius: Double
     /// 0 for a toothed ring with no spokes or hub; nil for the gear's own count (`GearSpec.spokes`).
     public let count: Int?
 
-    public init(rimInnerRadius: Double, spokeWidth: Double, hubRadius: Double, count: Int? = nil) {
+    public init(rimInnerRadius: Double, spokeWidths: [Double] = [], hubRadius: Double, count: Int? = nil) {
         self.rimInnerRadius = rimInnerRadius
-        self.spokeWidth = spokeWidth
+        self.spokeWidths = spokeWidths
         self.hubRadius = hubRadius
         self.count = count
     }
@@ -194,23 +197,23 @@ public struct SpokeLayout: Sendable, Equatable {
         // e4 lies on e3's back face, one piece with it (step 33), a ring round e5, k1 and k2
         // (step 4b), its inner edge as measured (`GearSpec.back`).
         if gear.label == "e4", let inner = gear.rimInnerRadius {
-            return SpokeLayout(rimInnerRadius: inner, spokeWidth: 0, hubRadius: 0, count: 0)
+            return SpokeLayout(rimInnerRadius: inner, hubRadius: 0, count: 0)
         }
         // The Circular Plate's fixed 56 has a hole through its center big enough for all the
         // nested output tubes [F2021-SI p.50]: a solid ring round the Date tube (step 7d).
         if gear.label == "fixed gear 56" {
-            return SpokeLayout(rimInnerRadius: CircularPlateLayout.boreRadius, spokeWidth: 0, hubRadius: 0, count: 0)  // [F2021-SI p.50]; bore chosen (step 7d)
+            return SpokeLayout(rimInnerRadius: CircularPlateLayout.boreRadius, hubRadius: 0, count: 0)  // [F2021-SI p.50]; bore chosen (step 7d)
         }
         // A superior planet's output gear sits on its own tube, the tubes inside it passing
         // through: a solid ring round its tube (step 7e).
         for planet in FrontGearing.superiorPlanets where gear.label == FrontGearing.superiorTrain(planet).output {
-            return SpokeLayout(rimInnerRadius: CircularPlateLayout.outputBore(planet), spokeWidth: 0, hubRadius: 0, count: 0)  // chosen (step 7e)
+            return SpokeLayout(rimInnerRadius: CircularPlateLayout.outputBore(planet), hubRadius: 0, count: 0)  // chosen (step 7e)
         }
         return nil
     }
 
     /// b1: the rim and spokes as measured (`GearSpec.b1`, [FJ2012 §2.6]); the hub chosen, not
     /// published (step 1).
-    public static let b1 = SpokeLayout(rimInnerRadius: GearSpec.b1.rimInnerRadius!, spokeWidth: GearSpec.b1.spokeWidth!,
+    public static let b1 = SpokeLayout(rimInnerRadius: GearSpec.b1.rimInnerRadius!, spokeWidths: GearSpec.b1.spokeWidths,
                                        hubRadius: 9.0)  // hub chosen (step 1)
 }

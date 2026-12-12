@@ -47,16 +47,19 @@ public struct GearSpec: Sendable, Equatable {
     /// Where the first spoke points with the gear unturned: radians clockwise from 12 o'clock
     /// seen from the front. The others follow clockwise, evenly spaced.
     public let firstSpoke: Double
-    /// How wide each spoke is, and where the rim begins inside the teeth (b1's spoked rim, e4's
-    /// ring); nil where unmeasured or solid.
-    public let spokeWidth: Double?
+    /// How wide each spoke is, in the spokes' order from `firstSpoke` (empty where there are
+    /// none), and where the rim begins inside the teeth (b1's spoked rim, e4's ring; nil where
+    /// unmeasured or solid).
+    public let spokeWidths: [Double]
+    /// Spoke `k`'s width (0 is A).
+    public func spokeWidth(_ k: Int) -> Double { spokeWidths[k] }
     public let rimInnerRadius: Double?
     public let bearings: [Bearing]
     public let flats: [SpokeFlat]
 
     public init(label: String, teeth: Int, module: Double, pitchRadius: Double, tipRadius: Double,
                 rootRadius: Double, thickness: Double, isLost: Bool = false, spokes: Int = 0,
-                firstSpoke: Double = 0, spokeWidth: Double? = nil, rimInnerRadius: Double? = nil,
+                firstSpoke: Double = 0, spokeWidths: [Double] = [], rimInnerRadius: Double? = nil,
                 bearings: [Bearing] = [], flats: [SpokeFlat] = []) {
         self.label = label
         self.teeth = teeth
@@ -68,7 +71,7 @@ public struct GearSpec: Sendable, Equatable {
         self.isLost = isLost
         self.spokes = spokes
         self.firstSpoke = firstSpoke
-        self.spokeWidth = spokeWidth
+        self.spokeWidths = spokeWidths
         self.rimInnerRadius = rimInnerRadius
         self.bearings = bearings
         self.flats = flats
@@ -101,8 +104,10 @@ public struct GearSpec: Sendable, Equatable {
     /// `MainDrive.turnsAtEpoch` turns it from there so the Date pointer reads the mean Sun. Spokes
     /// B and C have round holes 27.0 and 25.6 mm from the axis [F2021-SI Fig. S12], 6.6 and 4.3 mm
     /// across [FJ2012 §2.6: Spoke B's "inner diameter", inside a ring 9.7 mm across; Spoke C's
-    /// "central hole", inside a ring 18.1 mm across set into the spoke; Spoke B's ring isn't drawn, Spoke C's where it stands out past the spoke (`spokeCRing`)]. The spokes are
-    /// 15.0 mm wide, and the rim begins 56.0 mm from the axis, by FJ2012's measure of Spoke C's
+    /// "central hole", inside a ring 18.1 mm across set into the spoke; Spoke B's ring isn't drawn, Spoke C's where it stands out past the spoke (`spokeCRing`)]. Spokes A and C are
+    /// 15.0 mm wide [FJ2012 §2.6]; B and D, at 4 and 10 o'clock, 17.3 [P1974 p.28], which this
+    /// project's CT reading supports for D (15.8 to 16.8 mm; B too corroded to read: step 51;
+    /// until step 52 all four were 15.0). Price has A and C 15.6, which FJ2012 outranks. The rim begins 56.0 mm from the axis, by FJ2012's measure of Spoke C's
     /// raised flat: "the full width of the spoke", 17.8 mm from 38.2 mm out "to the circumference
     /// ring" [FJ2012 §2.6]; the 2021 papers give no rim radius. The flats themselves (`flats`) are
     /// drawn to the 2021 measures, which differ: Spoke A's depressed flat, where Mercury's fixed
@@ -111,7 +116,8 @@ public struct GearSpec: Sendable, Equatable {
     public static let b1 = GearSpec(
         label: "b1", teeth: 223, module: 0.578, pitchRadius: 64.4, tipRadius: 65.0, rootRadius: 63.8,
         thickness: 2.7, spokes: 4, firstSpoke: Double.pi / 6,                     // [F2021-SI Table S8, §5.1]
-        spokeWidth: 15.0, rimInnerRadius: 38.2 + 17.8,                             // [FJ2012 §2.6]
+        spokeWidths: [15.0, 17.3, 15.0, 17.3],                                     // A, C [FJ2012 §2.6]; B, D [P1974 p.28]
+        rimInnerRadius: 38.2 + 17.8,                                               // [FJ2012 §2.6]
         bearings: [Bearing(spoke: 1, radius: 27.0, diameter: 6.6),                 // [F2021-SI Fig. S12b; FJ2012 §2.6]
                    Bearing(spoke: 2, radius: 25.6, diameter: 4.3)],                // [F2021-SI Fig. S12c; FJ2012 §2.6]
         flats: [SpokeFlat(spoke: 0, radius: 31.6, width: 10.5, length: 10.3, height: -1.1),   // [F2021-SI Fig. S12a]
