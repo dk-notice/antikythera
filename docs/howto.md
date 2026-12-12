@@ -400,6 +400,15 @@ Nothing is removed without the owner's OK.
 "### Docs for a step" (pictures to regenerate, an extra doc to update), "### Checking a cleanup"
 (this project's reference outputs), "### Undoing a step" (an extra build step). Empty is fine. -->
 
+### Docs for a step
+
+- **The count of chosen numbers:** every step's and light session's report and merge message
+  carry `scripts/count-chosen.py`'s line, run on the branch before landing (it compares with
+  `main`), beside check-tests' "Test cost". It counts the `chosen` tags in `Sources/` and sorts
+  only what a script can tell; `--detail` shows the count by module, file and class, and
+  `--list CLASS` prints one class's tagged lines. A step
+  that adds a guess shows it there.
+
 ### Checking a cleanup
 
 What to record before and after (the cleanup before step 23 used all three; none is kept in the

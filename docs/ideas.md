@@ -83,9 +83,11 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   collect the designs and their sources. With it: the knob's size, 18 mm across on an axle now
   10.8 mm across (step 46).
 - **A count of the free "chosen" numbers** (owner, 2026-12-11: the chosen numbers as few as
-  possible; **Planned: the light session before step 47**, a script counting the tags, and
-  **step 48**, sorting them by reading; recommended, owner OK'd, 2026-12-12): a script that reports how many numbers marked chosen are free
-  picks on surviving or reconstructed parts. A sort by reading (one pass, not reviewed, on
+  possible; **Planned: step 48**, sorting them by reading; recommended, owner OK'd,
+  2026-12-12): how many numbers marked chosen are free picks on surviving or reconstructed parts.
+  The tags are counted by `scripts/count-chosen.py` (2026-12-12), which sorts only what a script
+  can tell (the app's own files and lines, and hypothetical parts named in a line's comment or
+  declared name, or in a file of their own) and leaves the rest unsorted for step 48's reading. A sort by reading (one pass, not reviewed, on
   the code as step 46 began, commit `7e37bdb`, 2026-12-11): 305 chosen numbers, of which 117
   free picks on real parts, 46 bounded by a source or a fit, 102 on hypothetical parts and 40
   the app's own (labels, English lettering, cutaway, speeds); 114 further mentions in doc

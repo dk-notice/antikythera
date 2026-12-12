@@ -77,7 +77,7 @@ public enum LetteringShape {
     public static func outlines(of line: Lettering, font: String = fontName, drawing letters: Letters = .all) -> [Outline] {
         let glyphs = letterGlyphs(line.text, height: line.height, font: font, engraversForms: line.language == .greek)
         let all = fitted(glyphs.map(\.loops).flatMap { $0 }, to: line.maxWidth)
-        // Pick the chosen letters' loops out of the fitted whole, glyph by glyph.
+        // Pick the requested letters' loops out of the fitted whole, glyph by glyph.
         var next = all.makeIterator()
         var loops: [[SIMD2<Double>]] = []
         for glyph in glyphs {
