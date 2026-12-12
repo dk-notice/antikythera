@@ -63,12 +63,15 @@ import Testing
     @Test func theGuidingPinIsAsce2014s() throws {
         let name = Connections.pointer(BackDialLayout.metonic.name)
         let pointer = try #require(PublishedSizesTests.vertices(of: [name])[name])
-        let pin = pointer.filter { abs($0.x) < 0.5 && abs($0.y) < 0.5 }
-        #expect(abs(Double(pin.map(\.x).max()! - pin.map(\.x).min()!) - 0.75) <= 0.1)  // [ASCE2014 Fig. 5], step 51
-        #expect(abs(Double(pin.map(\.x).max()! + pin.map(\.x).min()!)) < 1e-4, "centered under the tip")
-        #expect(abs(Self.span(pin.map(\.z)) - 2.2) <= 0.15)
-        let intoThePlate = Double(pin.map(\.z).max()!)
-        #expect(intoThePlate > 0 && intoThePlate < BackLayout.plateThickness, "in the slot, \(intoThePlate) mm deep")
+        // What reaches past the plate's back face, into the slot, is the pin's end; the pin
+        // starts at the tip's foot, `standOff` behind the plate.
+        let end = pointer.filter { $0.z > 1e-3 }
+        try #require(!end.isEmpty, "nothing reaches into the slot")
+        #expect(abs(Self.span(end.map(\.x)) - 0.75) <= 0.1)  // [ASCE2014 Fig. 5], step 51
+        #expect(abs(Double(end.map(\.x).max()! + end.map(\.x).min()!)) < 1e-4, "centered under the tip")
+        let intoThePlate = Double(end.map(\.z).max()!)
+        #expect(abs(intoThePlate + SpiralPointerFixing.standOff - 2.2) <= 0.15)
+        #expect(intoThePlate < BackLayout.plateThickness, "in the slot, \(intoThePlate) mm deep")
     }
 
     static func span(_ values: [Float]) -> Double { Double(values.max()! - values.min()!) }
