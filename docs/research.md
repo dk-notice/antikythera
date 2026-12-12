@@ -507,9 +507,9 @@ surviving) agree. What differs or is open:
   line 22 as "a sunray of some sort or it may refer to a pointer" [F2021-SI p.5] and takes the
   Sun as "portrayed with a 'ray', as in many mediaeval astronomical clocks (Supplementary
   Fig. S2d-f)" [F2021-SI p.9], with the pointer named apart ("with 'ray' and 'pointer'"
-  [F2021 p.2]); Fig. 7 draws a golden sphere in a ring of rays, with a pointer. The app draws
-  the sphere and pointer only, and the plan's earlier reason, "the text's 'ray' is the pointer", read
-  more into the text than it says; step 42 draws the rays (owner, 2026-12-11).
+  [F2021 p.2]); Fig. 7 draws a golden sphere in a ring of rays, with a pointer. Until step 42 the
+  app drew the sphere and pointer only (the plan's earlier reason, "the text's 'ray' is the pointer", read
+  more into the text than it says); since then a ring of 16 rays round the sphere (owner, 2026-12-11).
 - **One letter in the Back Cover Inscription.** In line 26 the 2021 authors revise an
   uncertain ε to an uncertain α, "to match the word Παρά" [F2021-SI p.6]; the app engraves
   that α (`BackCoverInscription`; recommended, owner OK'd, 2026-12-11).
@@ -545,13 +545,26 @@ surviving) agree. What differs or is open:
 *In the figures only*
 
 - **Four arms to a ring.** [F2021 Fig. 5c, d] and [F2021-SI Fig. S22i] draw Venus's and
-  Mercury's rings each on four straight arms; the app draws three (chosen, step 28).
+  Mercury's rings each on four straight arms; the app drew three (chosen, step 28) and draws
+  four since step 42.
 - **The Dragon Hand on a disc.** [F2021 Fig. 5b, 6f] draw the nodes' tube ending in a disc
-  that carries the hand, b0 coming through its middle; the app has a narrow hub
-  (`FrontDialLayout.dragonHub`). From the front the Moon's disc hides it.
+  that carries the hand, b0 coming through its middle; drawn since step 42, 36 mm across
+  (`FrontDialLayout.dragonDiscRadius`; a narrow hub until then). From the front the Moon's disc hides it.
 - **The planets' markers.** Fig. 7 draws balls ("little sphere" markers); the supplement
   describes stones with "a smooth polished cabochon cut" [F2021-SI §2.3.2]; the app draws
   low domes. Left: the text supports it.
+- **The front pointers and stones on Fig. 7** (step 42; 1299 pixels square in the paper's PDF,
+  the dial's 81 mm edge 639 pixels from the center, 7.89 pixels a millimeter; by eye, to about
+  0.5 mm). The Dragon Hand's two tips 68.7 and 68.3 mm out and the Moon pointer's 68.8, about
+  2 mm onto the zodiac's degree strokes, where FJ2012 §2.8's 68.7 mm pointers end: drawn at
+  68.7. The Sun's pointer from 35.3 mm, at the drum's edge, to 75.6 (drawn from 35.0 to the
+  zodiac's boundary, 73.4, kept). The golden sphere 4.4 to 5.1 mm across in a collar about
+  6.0, with about 16 rays to 4.4 to 5.4 mm from its middle (drawn 5.0, 6.0, 16 and 5.0). The
+  planets' markers about 3.8 mm across (drawn 3.6, to fit Mercury's ring) and the opposition
+  markers 1.7 to 1.8 (drawn 1.7). Both ends of the Dragon Hand are arrowheads about 4.8 mm
+  wide; the Tail is drawn forked, to tell it from the Head. The pointers are round rods 1.3 to
+  1.7 mm across, the Moon's a flat silver blade (drawn flat bars, sizes kept). On Fig. 6f the
+  Dragon Hand's disc is about 0.61 of the Moon's drum across (drawn 36 mm on the 60 mm drum).
 
 *The paper's own slips, where the app is right:* Table S8's f1 row (above), and Fig. S22e's
 caption, "40 ~ 24" for Mercury's 40 ~ 20.
@@ -656,34 +669,44 @@ Nothing below blocks the core: the gear engine, ratios, calibration and astronom
 
 ### The reference set: which source settles a part
 
-Decided by the owner, 2026-12-10. For any part's shape, size or place, take the first of these
-that says something, and cite it:
+Decided by the owner, 2026-12-10; Wright's 2005 papers and Price 1974 placed, and ranks 3, 5
+and 6 set apart, on 2026-12-11 (recommended, owner OK'd). For any part's shape, size or place,
+take the first of these that says something, and cite it:
 
 1. **F2021 and F2021-SI, in words and numbers.**
-2. **The paper F2021 cites for that part**, where F2021 is silent: W2006 for the Moon phase
-   cylinder (Fragment C), IAM2016 and IJ2019 for the dials and inscriptions, ASCE2014 for the
-   back spiral pointers (at one remove: F2021 cites IAM2016 for the back dials, which cites
-   ASCE2014 for the pointer; F2021 itself says nothing of how the pointers are built, and no
-   other source describes it), FJ2012 for sizes, F2006/F2006-SN and F2008/F2008-SI for the back gearing
-   2021 adopts, F2014 for the epoch and eclipses.
-3. **A measurement on a 2021 figure** (F2021 Figs. 6–7, F2021-SI Figs. S24–S25), marked as
-   measured. These are artist's renders: good for layout, not for sizes, and a shape seen only in
-   a render (the stepped ring heights in Fig. S24, say) is not copied.
-4. **Chosen**, marked `// chosen`.
+2. **The modern papers F2021 relies on for that part**, where F2021 is silent: W2006 for the
+   Moon phase cylinder (Fragment C), IAM2016 and IJ2019 for the dials and inscriptions,
+   ASCE2014 for the back spiral pointers (at one remove: F2021 cites IAM2016 for the back
+   dials, which cites ASCE2014 for the pointer), FJ2012 for sizes, F2006/F2006-SN and
+   F2008/F2008-SI for the back gearing 2021 adopts, F2014 for the epoch and eclipses, and
+   Wright's 2005 papers (W2005a, W2005b, W2005c). Of Wright, only what he observed on the
+   fragments counts; photographs of his own model and his ideas of what the dials showed do
+   not. He is here because W2006, the same author and examination, already is; Wright and
+   Bromley had their own X-ray tomography; and FJ2012 credits him for the pin-and-slot's
+   bridge (its notes 54, 56) and the fixed pipe's squared boss (note 74).
+3. **A size scaled from a published CT slice or photograph**, marked "measured on" (as
+   Fragment D's rivets on [F2021-SI Fig. S14] are).
+4. **Price 1974** (P1974), tagged pre-CT: which fittings exist and their shapes; sizes only as
+   a rough guide; never his interpretations (he took the fixed pipe's squared boss for a hole
+   in b1's hub, and the Moon cylinder for a crank handle). Where his measurements can be
+   checked they are usually within 0.5 mm but sometimes 1 to 2 mm large (b1's radius 63.0
+   against 65.0; a spoke's lug 8.3 × 3.9 × 6.3 against FJ2012's 7.3 × 2.2 × 5.7), as measuring
+   over corrosion would give.
+5. **A measurement on a 2021 render** (F2021 Figs. 6–7, F2021-SI Figs. S24–S25): the layout of
+   hypothetical parts only, not sizes, and a shape seen only in a render (the stepped ring
+   heights in Fig. S24, say) is not copied. A size that follows a render is "chosen", and says
+   which figure (step 42's stones, golden sphere, rays and disc; the one shape copied is the
+   Moon phase cylinder's rod, owner, 2026-12-11).
+6. **This project's own reading of the raw CT data** ("Depths and places on the CT"), marked
+   as ours: a published expert reading of the CT outranks it (owner, 2026-12-11).
+7. **Chosen**, marked `// chosen`.
 
-A published expert reading of the CT outranks this project's own reading of it (owner,
-2026-12-11): our own CT reading ("Depths and places on the CT") is the last resort before
-"chosen", and is marked as ours.
+Where two sources of one rank disagree, the later one is taken and the other noted.
 
-Where Price 1974 and Wright's three 2005 papers (P1974, W2005a–c, below) rank is not decided.
-FJ2012 cites them for b1's spacers and clips, the lunar table's pin-and-slot and bridge, and the
-fixed pipe's squared boss, so they stand at one remove from F2021, as ASCE2014 does. Proposed
-(2026-12-11), not yet agreed: below a size scaled from a modern CT or photograph figure, above
-"chosen", tagged pre-CT, and used for shapes more than exact figures. Where Price's measurements
-can be checked they are usually within 0.5 mm but sometimes 1 to 2 mm large (b1's radius 63.0
-against 65.0; a spoke's lug 8.3 × 3.9 × 6.3 against FJ2012's 7.3 × 2.2 × 5.7), as measuring over
-corrosion would give. What they say that the model doesn't draw: `docs/ideas.md`, "Fittings
-from Price 1974 and Wright 2005".
+What Price and Wright say that the model doesn't draw: `docs/ideas.md`, "Fittings from Price
+1974 and Wright 2005". Of those, the lunar table's slot, stepped stud and guard piece are rank 2
+findings from W2005b; Price's sizes for a1 and b1's central disk are rank 4, so a shape may be
+redrawn from him but its size is checked against a modern figure first.
 
 One number of F2021's is set aside as a misprint, so rule 2's paper is used in its place: f1's
 radii in Table S8 ("Surviving gears", above; owner, 2026-12-10, step 31).
@@ -737,10 +760,10 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 | V2025-ZOD | Voulgaris, "Reconstructing the Antikythera Mechanism's central front dial parts – division and placement of the zodiac dial ring", *Journal of Astronomical History and Heritage* 28(1):257–279 (2025); [arXiv:2505.08484](https://arxiv.org/abs/2505.08484) | Yes | Zodiac ring division and placement: step 3 (layout) |
 | CDC2016 | Carman & Di Cocco, "The Moon Phase Anomaly in the Antikythera Mechanism", [*ISAW Papers* 11](http://dlib.nyu.edu/awdl/isaw/isaw-papers/11/) (2016); open access, read online | – | Alternative moon-phase gearing: §3, a pin-and-slot whose pin distance and axis offset stand for the Earth–Sun and Earth–Moon distances, showing the half moon 3° from quadrature as Aristarchus held (step 6a) |
 | Almagest | Ptolemy, *Almagest*, tr. G. J. Toomer, *Ptolemy's Almagest* (Duckworth, 1984; Princeton, 1998). Cited by book and chapter; not in `reference/` | – (the parameters are facts) | III.4: Hipparchos' solar theory, eccentricity 2½ parts in 60 (1/24), apogee at Gemini 5½° (65.5°), for the true Sun; III.7: the era of Nabonassar, Thoth 1 = 26 February 747 BC, and of Philip, 424 Egyptian years later, for the Egyptian calendar (step 6a) |
-| P1974 | Price, "Gears from the Greeks", *Transactions of the American Philosophical Society* 64(7):1–70 (1974) | Yes | Historical baseline; the fittings pre-CT (rank not decided: "The reference set") |
-| W2005a | Wright, "Counting Months and Years: The Upper Back Dial of the Antikythera Mechanism", *Bulletin of the Scientific Instrument Society* 87:8–13 (2005) | Yes | The back dial's bridges and bearings (rank not decided) |
-| W2005b | Wright, "Epicyclic Gearing and the Antikythera Mechanism, Part II", *Antiquarian Horology* 29:51–63 (2005) | Yes | The lunar table's pin-and-slot, stud and guard piece (rank not decided) |
-| W2005c | Wright, "The Antikythera Mechanism: a New Gearing Scheme", *Bulletin of the Scientific Instrument Society* 85:2–7 (2005) | Yes | The fixed boss on axis b (rank not decided) |
+| P1974 | Price, "Gears from the Greeks", *Transactions of the American Philosophical Society* 64(7):1–70 (1974) | Yes | Historical baseline; the fittings pre-CT (rank 4: "The reference set") |
+| W2005a | Wright, "Counting Months and Years: The Upper Back Dial of the Antikythera Mechanism", *Bulletin of the Scientific Instrument Society* 87:8–13 (2005) | Yes | The back dial's bridges and bearings (rank 2, what he observed) |
+| W2005b | Wright, "Epicyclic Gearing and the Antikythera Mechanism, Part II", *Antiquarian Horology* 29:51–63 (2005) | Yes | The lunar table's pin-and-slot, stud and guard piece (rank 2, what he observed) |
+| W2005c | Wright, "The Antikythera Mechanism: a New Gearing Scheme", *Bulletin of the Scientific Instrument Society* 85:2–7 (2005) | Yes | The fixed boss on axis b (rank 2, what he observed) |
 | SA2025 | Szigety & Arenas, "The Impact of Triangular-Toothed Gears on the Functionality of the Antikythera Mechanism", [arXiv:2504.00327](https://arxiv.org/abs/2504.00327) (preprint) | Yes | Triangular-teeth error and jamming |
 
 ### Reference data, scans and models

@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 40 done, the back half with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 42 (the front pointers and stones at Fig. 7's sizes); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 42 done, the back half with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 43 (Carman & Di Cocco's moon-phase gears drawn); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -146,35 +146,16 @@ The front half, from the back forwards:
   before step 47). For step 42: the cylinder's spacer runs 10.5 to 12.5 mm from the axis, so
   the Dragon Hand's disc should reach past that. For step 43: Carman & Di Cocco's gears go
   inside the cylinder, between its disc and its rim's edge.
-- **42 — The front pointers and stones at Fig. 7's sizes** (owner, 2026-12-10, from the review
-  of the indicators): sizes and shapes the text doesn't give, measured on [F2021 Fig. 7] at the
-  paper's full resolution, scaled by the dial's 81 mm edge (by eye, to about 0.5 mm; measured
-  again in the step):
-  - **The Dragon Hand to the zodiac's inner edge:** both ends reach about 67 mm; today 49.4 mm,
-    the Sun ring's edge (chosen, step 7b).
-  - **The Moon pointer to the zodiac's inner edge,** about 68 mm; today 73.4 mm, across the
-    zodiac. The true Sun's pointer, about 74 mm on the figure, stays.
-  - **The stones:** the planets' about 4 mm across (today 3.0), the opposition stones about
-    1.6 mm (1.2), the golden sphere about 5 mm (3.0).
-  - **Rays round the golden sphere** (owner, 2026-12-11, reversing "not copied" of 2026-12-10,
-    which took the text's "ray" to be the pointer): the text names them apart ("with 'ray'
-    and 'pointer'" [F2021 p.2]), leaves line 22 open ("a sunray of some sort or ... a pointer"
-    [F2021-SI p.5]) and has the Sun "portrayed with a 'ray', as in many mediaeval astronomical
-    clocks" [F2021-SI p.9]. A ring of rays, its shape and size measured on Fig. 7.
-  - **Four arms to a ring** (owner, 2026-12-11), as [F2021 Fig. 5c, d] draw them; three today
-    (chosen, step 28).
-  - **The Dragon Hand on a disc** on the end of the nodes' tube (owner, 2026-12-11), as [F2021
-    Fig. 5b, 6f] draw it, its size measured on Fig. 6f; a narrow hub today. From the front
-    the Moon phase cylinder hides it.
-
-  Checked and left as they are: the front pointers' widths (FJ2012 §2.8's 2.0 × 1.2 mm was that
-  paper's choice for its 2012 model, not a measurement), the spiral pointers' full length
-  (unpublished; chosen in step 35 to pass through the bracket and a millimeter on), and the calendar ring's one peg (IAM2016
-  argues for one; no size is published).
-  - Noted (2026-12-11), to weigh in the proposal: FJ2012 §2.8 gives its planetary pointers as
-    "68.7 mm long, 2.0 mm wide and 1.2 mm thick" (`docs/research.md`, the dimensions table).
-    Under the reference set's rule 2 that outranks a measurement on Fig. 7; the front pointers
-    are 0.8 mm thick today, sizes chosen.
+- **42 — The front pointers and stones at Fig. 7's sizes** (owner, 2026-12-10): done (table
+  below). What it found: on Fig. 7 the Moon pointer and both ends of the Dragon Hand end
+  68.3 to 68.8 mm out, on the zodiac's degree strokes, not at its inner edge, which is the
+  68.7 mm of FJ2012 §2.8's pointers; that length was taken with the paper as its source, its
+  width and thickness not (recommended, owner OK'd, 2026-12-11). The figure's sizes for the
+  hypothetical parts (stones, golden sphere, rays, disc) are tagged chosen, since a render
+  ranks below every written source
+  ([research.md](research.md#the-reference-set-which-source-settles-a-part)). The docs
+  pictures that show the front dial were not re-made (`docs/tweaks.md`, the light session
+  before step 47).
 - **43 — Carman & Di Cocco's moon-phase gears drawn** (owner, 2026-12-10: their setting exists,
   so v1.0 shouldn't ship it with no gears drawn). With them in the Moon's train, check that
   `--train moon --moon-phase carman-di-cocco` is titled "(hypothetical)" again: today the
@@ -233,9 +214,9 @@ The whole machine:
   - Owner asked (2026-12-11), not yet agreed: redraw fittings from Price 1974 and Wright 2005
     (a1's block, b1's central disk and the squared boss, the lunar table's slot, stud and guard
     piece, the back arbors' sizes), and look for the surviving fittings those authors describe
-    that the model may lack. Still to settle: the sources' rank
-    ([research.md](research.md#the-reference-set-which-source-settles-a-part)) and each part's
-    clearances. The list, with page numbers: `docs/ideas.md`, "Fittings from Price 1974 and
+    that the model may lack. The sources' rank is settled (recommended, owner OK'd,
+    2026-12-11: [research.md](research.md#the-reference-set-which-source-settles-a-part));
+    still to settle: each part's clearances. The list, with page numbers: `docs/ideas.md`, "Fittings from Price 1974 and
     Wright 2005".
 - **A light session before step 47** (recommended, owner OK'd, 2026-12-11), `/light-step`, not
   a numbered step: what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
@@ -557,6 +538,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 39 | The superior planets' gears at their full size: the layers behind the Circular Plate in the 2021 model's order as Supplementary Video S1 shows it (each pin gear on a hub, nearer the plate than its slot gear; Saturn's pair turned round), Jupiter's pin gear on Spoke B, modules 0.46 to 0.50 where Mars's train had 0.38 and Jupiter's slot and output gears 0.40 ([circular-plate.md](features/circular-plate.md)) |
 | 40 | The Moon phase cylinder as Fragment C has it: a drum 60 mm across with a 6.3 mm rim on the central arbor's squared end, the phase sphere in its edge hole 25.2 mm out, the Moon pointer on its rim, q1 and the sphere's arbor between two cheeks inside, the lost spacer on its back; Mercury's ring widened to meet it; the Earth's dome a half sphere on a collar; the Front Cover's moulding 38.3 mm high and moulded as [F2021-SI Fig. S5c] draws it ([moon-cylinder.md](features/moon-cylinder.md), [case.md](features/case.md)). |
 | 41 | The Moon phase cylinder's two arrangements: by default the 2021 pictures' look, a rod 3.7 mm across from under the dome to the phase sphere on the drum's face, q1 and b0 3.85 mm higher to drive it; as a setting under Alternative reconstructions (`--moon-cylinder wright`), step 40's cylinder as Wright found it in Fragment C; the same 60 mm drum in both, the rod classed hypothetical ([moon-cylinder.md](features/moon-cylinder.md)) |
+| 42 | The front pointers and stones at Fig. 7's sizes: the Moon pointer and the Dragon Hand 68.7 mm out, on the zodiac's degree strokes [FJ2012 §2.8]; the planets' stones 3.6 mm and the opposition stones 1.7 mm; the golden sphere 5 mm in a ring of 16 rays, a part of its own; the Sun's pointer from 35 mm; the Dragon Hand on a disc 36 mm across under the Moon phase cylinder; four arms to a ring ([front-dial.md](features/front-dial.md), [planets.md](features/planets.md)) |
 
 ## Batch-end checks
 

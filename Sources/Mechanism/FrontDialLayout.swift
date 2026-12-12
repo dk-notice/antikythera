@@ -395,7 +395,7 @@ public enum FrontDialLayout {
     public static let stoneHeight = 1.0    // chosen: not published (step 7b)
     /// On Mars's, Jupiter's and Saturn's rings, "very small stones mark oppositions to distinguish
     /// between planetary rings" [F2021-SI Fig. S24]: opposite the planet's stone, where the Sun
-    /// stands when the planet is at opposition. About 1.7 mm across on [F2021 Fig. 7] (14 pixels;
+    /// stands when the planet is at opposition. 1.7 to 1.8 mm across on [F2021 Fig. 7] (14 pixels;
     /// step 42, until then 1.2).
     public static let oppositionStoneDiameter = 1.7  // chosen: as [F2021 Fig. 7] draws it (step 42)
     public static let oppositionStoneHeight = 0.5    // chosen: not published (step 7b)

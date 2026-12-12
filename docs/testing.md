@@ -109,3 +109,10 @@ joined to the Strap; none was removed:
   outline, with metal round each bearing. `layersFitBetweenB1AndTheStrap` and
   `venusBracketStandsOnSpokeCsFlatAndHoldsItsArbor` keep their names: the first now holds each
   gap, the two joins a hair and the rest equal.
+
+
+## Renamed
+
+Tests given a new name, old name first. `scripts/check-tests.py` reads these lines.
+
+- `dragonHandReachesTheTriangles` is now `dragonHandReachesTheZodiac`: the hand reaches past the true Sun's ring to the zodiac's degree strokes (step 42; recommended, owner OK'd, 2026-12-11).

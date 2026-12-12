@@ -11,7 +11,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 - **Fittings from Price 1974 and Wright 2005** (2026-12-11, from a reading of [P1974] and
   [W2005a–c]; the quotations were not checked a second time; **the parts audit, step 46: owner
-  asked, not yet agreed**, `docs/plan.md`). Parts drawn at chosen sizes that these describe:
+  asked, not yet agreed**, `docs/plan.md`; the sources' rank is settled, Wright's observations
+  rank 2 and Price rank 4: `docs/research.md`, "The reference set"). Parts drawn at chosen sizes that these describe:
   - **a1:** drawn a disc 1.5 mm thick on a round axle 1.5 mm in radius (chosen). Price: "a
     cylindrical block of radius 13.9 mm and thickness 7.0 mm, but the teeth project out an
     additional 2.1 mm beyond the inner face", pierced "by a rectangular hole, 5.6 mm by 7.4 mm"

@@ -117,13 +117,17 @@ at 266.08°. Meeus's mean node, to its T² term, was at 266.73° [M1998 ch.47].
 Venus, the true Sun, Mars, Jupiter, Saturn [F2021 Fig. 7], open rings with their faces flush, each
 held by arms on its own tube ([front-dial.md](front-dial.md)), each turned to its ring's direction (`FrontDials.planets`).
 
-- **Stones:** a round cabochon (a smooth dome) 3 mm across and 1 mm high on the middle of each
+- **Stones:** a round cabochon (a smooth dome) 3.6 mm across and 1 mm high on the middle of each
   ring, in the Astrologer's Board's stones [F2021-SI §2.3.2]: Mercury turquoise, Venus lapis
   lazuli, Mars reddish onyx, Jupiter a whitish crystal, Saturn obsidian. On Mars's, Jupiter's and
-  Saturn's rings a stone 1.2 mm across opposite the planet's, as F2021-SI Fig. S24 marks
-  oppositions: it points at the Sun when the planet is at opposition. Sizes chosen.
-- **The Dragon Hand:** two arms, the Head and the Tail, joined by a ring round the center (its
-  hub, on the end of the nodes' tube, which the mean Sun's tube passes up through; step 19b), reaching the true Sun's ring both ways, just above
+  Saturn's rings a stone 1.7 mm across opposite the planet's, as F2021-SI Fig. S24 marks
+  oppositions: it points at the Sun when the planet is at opposition. Sizes chosen, as
+  [F2021 Fig. 7] draws them (step 42; 3.0 and 1.2 mm until then).
+- **The Dragon Hand:** two arms, the Head and the Tail, joined by a disc 36 mm across (on the
+  end of the nodes' tube, which the mean Sun's tube passes up through; as [F2021 Figs. 5b, 6f]
+  draw it, step 42; the Moon phase cylinder hides it from the front, and its spacer stands on
+  it), reaching the zodiac's degree strokes both ways, 68.7 mm out as the Moon pointer does
+  ([front-dial.md](front-dial.md), Decisions), passing over the triangles on the true Sun's ring, just above
   the golden sphere, so it passes over the Sun's post (above the lunar-day pointer with the 354
   ring; step 8e). The Head, at the ascending node,
   ends in an arrowhead; the Tail, at the descending node, in a fork. Shape chosen; the Head and
@@ -217,8 +221,9 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   - `FrontDialTests/eclipseLimitTrianglesMarkTheGlyphsLimits`: the triangles at ±20 and ±7 units
     (16.14°, 5.65°) of the Sun's pointer, tips at the limits pointing at the center, all on the
     Sun's ring.
-  - `FrontDialTests/stonesFitTheirRings`, `dragonHandReachesTheTriangles`: each stone inside its
-    ring, opposition stones on Mars, Jupiter and Saturn only; the hand's ends over the triangles.
+  - `FrontDialTests/stonesFitTheirRings`, `dragonHandReachesTheZodiac`: each stone inside its
+    ring, opposition stones on Mars, Jupiter and Saturn only; the hand's ends past the Sun's
+    ring, as far out as the Moon pointer.
   - `FrontDialShapeTests/stoneIsAClosedDomeOfItsSize`, `dragonHandIsClosedAndReachesBothWays`.
   - `FrontDialStackTests`: every front layer, stones to Moon pointer, clear of the next with and
     without the lunar-day pointer and the hand; the hand and triangles drawn only when fitted.
@@ -278,7 +283,9 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   out, the planets' pulls on each other, their orbits' tilts and JPL's light-time, aberration and
   nutation, comes to 0.66° at most) (step 21b).
 - **Stones on the rings, an opposition stone on the superior planets' only,** as F2021-SI
-  Fig. S24; sizes chosen low (1 mm) so the pointers pass over them (step 7b).
+  Fig. S24; chosen low (1 mm) so the pointers pass over them (step 7b), and 3.6 mm across,
+  not Fig. 7's 3.8, so each keeps a rim of more than 0.3 mm on Mercury's ring
+  (`stonesFitTheirRings`; step 42).
 - **The eclipse-limit triangles at the glyphs' limits, both sizes on both sides,** since which
   side takes a solar eclipse's narrower limit depends on the node and the Moon's side of it;
   drawn only with the Dragon Hand (step 7b).
