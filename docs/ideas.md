@@ -49,25 +49,25 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   events in Aries, Taurus and Gemini (PP1 col. ii); a letter stands at its degree, so those
   could be drawn on the zodiac as restored. Not checked: whether each of those lines also keeps
   its index letter.
-- **Switchable reconstructions** (**Planned: step 84** looks at which can be built,
+- **Switchable reconstructions** (**Planned: step 85** looks at which can be built,
   recommended, owner OK'd, 2026-12-12)**:** shared back gearing, different front modules (Freeth & Jones
   2012, Wright, Voulgaris et al.'s draconic gearing). Blocked by data: only the 2021 front has an
   open gear table ([research.md](research.md#disputes-and-alternative-reconstructions)). Kept
   parked, in case a full table is published (owner, 2026-12-10).
-- **Uneven zodiac** as a setting (**Planned: step 83**; Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
+- **Uneven zodiac** as a setting (**Planned: step 84**; Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
   2021's even scale. ECT2010 (in hand) gives the measured zodiac marks against the calendar's
   days (its Table 1) and a fit to Hipparchus's solar theory.
-- **Eclipse glyph times** (**Planned: step 81**) by the ZigZag Model [F2014; F2014-SI, in hand], tested to about
+- **Eclipse glyph times** (**Planned: step 82**) by the ZigZag Model [F2014; F2014-SI, in hand], tested to about
   2.5 h rms.
 
-- **True-sky overlay** (**Planned: step 80**)**:** ghost markers on the front rings showing where the Sun, Moon and planets
+- **True-sky overlay** (**Planned: step 81**)**:** ghost markers on the front rings showing where the Sun, Moon and planets
   really were on the chosen date, and optionally the real eclipses beside the Saros glyphs, so the
   machine's errors are visible as it runs. Positions from `ModernSky` (step 8d), which the
   architecture test forbids Mechanism to import: its Keplerian planets plus the Sun's and Moon's
   main periodic terms, not VSOP87 or ELP (owner, 2026-12-10: the machine's errors are degrees). Before about 500 BC
   the uncertainty in Earth's rotation (ΔT) blurs the Moon by a fraction of a degree (owner's
   request, 2026-12-06).
-- **Modern aids for the viewer's location** (**Planned: step 82**; owner, 2026-12-07): a city-level location, typed in
+- **Modern aids for the viewer's location** (**Planned: step 83**; owner, 2026-12-07): a city-level location, typed in
   or from macOS Location Services, never stored in the repository (it is public). It drives
   clearly labelled modern aids, not the machine: the gearing computes geocentric directions, so
   no dial or pointer changes with place. Dates and times in the local time zone (cheap); the
@@ -80,19 +80,19 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## Look
 
-- **M1 and M2 Macs** (**Planned: step 58**; owner, 2026-12-10): the studio light is a 32-bit
+- **M1 and M2 Macs** (**Planned: step 59**; owner, 2026-12-10): the studio light is a 32-bit
   float image the GPU must filter, which Apple lists for M3 and later only, so
   `StudioEnvironment` stops at launch on M1 and M2; converted to 16-bit on the GPU at launch, it
   works on all of them.
 
 - **Front and back side by side** (owner, 2026-12-10: parked; asked at batch 9's proposal,
-  once step 56's views are in use, recommended, owner OK'd, 2026-12-12): one
+  once step 57's views are in use, recommended, owner OK'd, 2026-12-12): one
   window split in two, each half its own camera (Front left, Back right at first, each orbited
   where the pointer is), drawn as one picture with two viewports rather than two views, so
   `--render`, `--video` and the web version get it too; a `View → Front & Back` command. The real
   machine could never be seen from both sides at once.
 
-- **See-through parts** (**Planned: step 69**; owner asked, 2026-12-08): the renderer drawing parts translucent, so
+- **See-through parts** (**Planned: step 70**; owner asked, 2026-12-08): the renderer drawing parts translucent, so
   one train ([one-train.md](features/one-train.md)) shows with the rest ghosted around it, and the
   exploded and cutaway views (steps 19a, 19b) can show context too. Estimated at about one session
   as a small renderer step: see-through materials drawn after the solid ones, mixed with what's
@@ -110,11 +110,11 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Fragments in place:** the real fragments' scans (A, B, C, G-1, CC BY 4.0 [NYU-FRAG])
   superimposed on the model where they belong, semi-transparent, aligned to their gears. Needs
   each scan fitted into place; only those four fragments are scanned openly (owner's idea,
-  2026-12-06; **Planned: step 75**).
-- **Used patina** (**Planned: step 74**, the age setting's "used")**:** slight darkening in recesses and wear on edges, as a working instrument would
+  2026-12-06; **Planned: step 76**).
+- **Used patina** (**Planned: step 75**, the age setting's "used")**:** slight darkening in recesses and wear on edges, as a working instrument would
   have; a material setting on the plain bronze.
 - **IJ2019's reading of the Back Plate Inscription** (owner, 2026-12-09: IAM2016's index rows and glyph scheme kept;
-  **Planned: step 84** weighs it as an alternative, recommended, owner OK'd, 2026-12-12): Iversen
+  **Planned: step 85** weighs it as an alternative, recommended, owner OK'd, 2026-12-12): Iversen
   & Jones's newer edition [IJ2019] adds a line (its 20, a barred Δ) and reads a barred Ω before
   the symbol in its line 31, and no Ψ in its line 38. The barred Ω is a glyph with only a lunar
   prediction in F2014's Eclipse Year Model, which the dial draws; IJ2019 revises the glyph scheme
@@ -134,7 +134,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   a likely cursive omega in the Back Plate Inscription's line 4 (typed Ω by the edition). Drawing
   them would mean typing which form stands where, letter by letter, beyond the editions' text
   ([lettering.md](features/lettering.md)).
-- **Guide mode** (**Planned: step 67**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own
+- **Guide mode** (**Planned: step 68**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own
   color (front: calendar ring, zodiac, Moon, planets; back: Metonic, Games, Saros, Exeligmos) and
   shows a side panel with one explanation card per dial in the matching color, plus General help,
   the other side's description, and Close. Modeled on Skoulatos & Brandl's digital model, the help
@@ -143,10 +143,10 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   The cards' text is data the window shows, not text in UI code ("every action runs without the
   window"). Tone model: one short plain paragraph per dial, and a history timeline that could
   become an "about" card, as in [AUTH2019]; its wording is copyrighted, a model, not a source.
-- **Gear-train schematic** (**Planned: step 68**)**:** every train from b1 to each output as a flat diagram, as in Lin &
+- **Gear-train schematic** (**Planned: step 69**)**:** every train from b1 to each output as a flat diagram, as in Lin &
   Yan's models [BRU2020 Fig. 14]; an explanatory view beside the 3D model.
 - **Build the English and cover lettering only when first shown** (an outside review,
-  2026-12-10; **Planned: the light session before step 59**, recommended, owner OK'd,
+  2026-12-10; **Planned: the light session before step 60**, recommended, owner OK'd,
   2026-12-12):
   `MechanismScene.init` builds and uploads every inscription in both languages, about 2 s in all
   (`--render` takes ~2.4 s); building the English and the covers' letters the first time they are
@@ -154,7 +154,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## Video
 
-- **A keyframed camera and date timeline** (**Planned: step 77**) for videos, like Foldscape's
+- **A keyframed camera and date timeline** (**Planned: step 78**) for videos, like Foldscape's
   timeline (Part 1 has a fixed or orbiting camera).
 - **Video export in the web version** (owner, 2026-12-10: not now): movies made in the browser,
   with its own video encoder (WebCodecs); the Film batch stays Mac-only until asked.
@@ -163,7 +163,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 - Education piece: story, timeline, fun facts and images for lay readers. Sourced outline in
   docs/education/antikythera-education-outline.md (unverified; see its Status). Not scheduled;
-  its outline can feed step 67's cards (owner, 2026-12-07).
+  its outline can feed step 68's cards (owner, 2026-12-07).
 
 ## Not taken
 

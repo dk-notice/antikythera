@@ -65,7 +65,7 @@ Keeping it short without losing anything:
     left as a known limit (owner, 2026-12-11:
     [exploded-view.md](docs/features/exploded-view.md)). 45: evidence tags corrected
     ([evidence-view.md](docs/features/evidence-view.md)).
-  - Steps 36 and 38 to 46 left tweaks for the first light session before step 52
+  - Steps 36 and 38 to 46 left tweaks for the first light session before step 53
     (`docs/tweaks.md`).
   - 46: the fittings Price 1974 and Wright 2005 describe, each measured first on Fragment A's
     CT (a1, b1's hub, the fixed tube, k2's slot and stud, the bridge over k2, the back arbors).
@@ -88,7 +88,7 @@ Keeping it short without losing anything:
     (the front rings' radii, the Main Plate's single sheet, the case's walls, the Moon phase
     cylinder's twelve sizes). [accuracy.md](docs/accuracy.md) rescored: motion 95, parts 72,
     guesses 40.
-  - Steps 36 and 38 to 47 left pictures for the second light session before step 52
+  - Steps 36 and 38 to 47 left pictures for the second light session before step 53
     (`docs/tweaks.md`).
   - 50: split at its proposal, the CT checks becoming step 51 (recommended, owner OK'd,
     2026-12-12). The sizes a source gives, drawn and measured on the drawn parts
@@ -100,8 +100,8 @@ Keeping it short without losing anything:
   Next: step 51, the CT checks: step 49's places and depths checked on Fragment A's CT and
   redrawn where they differ, each measurement committed as data with a test, and
   [accuracy.md](docs/accuracy.md)'s measure 2 rescored. Then two light sessions (code, then
-  pictures) and step 52's checks; then batch 7 (v0.7), Fidelity II, every part settled before
-  batch 8 (v1.0), "Ready for release" (`docs/plan.md`). The light session before step 52 was
+  pictures) and step 53's checks; then batch 7 (v0.7), Fidelity II, every part settled before
+  batch 8 (v1.0), "Ready for release" (`docs/plan.md`). The light session before step 53 was
   split in two (recommended, owner OK'd, 2026-12-12).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 runs from step 28 to step 51 before its checks, far past the 3–5 rule, kept together as one fidelity
@@ -110,7 +110,7 @@ Keeping it short without losing anything:
   the front from the back forwards; then the case, the tags and an audit) and renumbered in
   whole numbers, every later step moving up (owner, 2026-12-10), and again when steps 33 and 38
   were added, and when step 41 was (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
-  it, or with one of the two light sessions planned before step 52 or the one before step 59,
+  it, or with one of the two light sessions planned before step 53 or the one before step 60,
   except the GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended,
   owner OK'd, 2026-12-11 and 2026-12-12).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
@@ -176,7 +176,7 @@ Only what a step in any area must respect, one line each, with who decided and w
     its gears drawn since step 43.
     Freeth's four-gear version (same output as two gears) is not offered.
   - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
-    step 83, from the zodiac marks measured in [ECT2010] (in hand).
+    step 84, from the zodiac marks measured in [ECT2010] (in hand).
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.
