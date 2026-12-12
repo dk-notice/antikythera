@@ -104,6 +104,12 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   `case.png`, `evidence-dials.png`, `front-cover-inscription.png`, `labels.png`,
   `exploded-view.png`, `cutaway-view.png`, `one-train.png`, `layout-train-moon.svg`, the
   README's picture if it shows the front). To do: re-make each with its page's recipe.
+- **Pictures from before step 42's pointers, stones and rays** (**Planned: the light session
+  before step 47**; 2026-12-11, step 42): no docs picture was re-made. Every picture of the
+  front dial shows the shorter Dragon Hand, the Moon pointer across the zodiac, the smaller
+  stones, the bare golden sphere and three arms to a ring: the list in the entry above, with
+  `front-gearing.png` and `circular-plate.png` if they show the rings' arms. To do: re-make
+  each with its page's recipe, together with that entry's.
 - **One-train view leaves out a part's small fixings** (**Planned: the light session before step 47**; 2026-12-11, step 36's review): it draws a
   train's parts and what holds them (`Trains.drawn`), so nothing held by nobody else is drawn:
   the pillars' retaining pins, the cross pin of r1's arbor, the pin through Spoke D's block (step 38), the rivets joining Venus's disk to

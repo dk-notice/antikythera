@@ -175,7 +175,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case frontGearing
         /// The planets' rings with their stones: hypothetical, as their trains.
         case planetRing
-        /// The true Sun's ring, pointer, post and golden sphere, with its eclipse-limit marks.
+        /// The true Sun's ring, pointer, post, golden sphere and rays, with its eclipse-limit marks.
         case trueSun
         /// The Date ring and pointer, carried on the Date tube: no source here says they survive.
         case datePointer

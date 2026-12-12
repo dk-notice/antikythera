@@ -14,7 +14,7 @@ Saros pointer](one-train.png)
 
 (`--render one-train.png --date -204-05-12 --view back --train saros --size 960x640`.)
 
-The outputs: `sun` (the true Sun's golden sphere), `date` (the Date pointer), `moon` (the Moon
+The outputs: `sun` (the true Sun's golden sphere and its rays), `date` (the Date pointer), `moon` (the Moon
 pointer and its phase sphere), `nodes` (the Dragon Hand, when fitted), `mercury`, `venus`, `mars`,
 `jupiter`, `saturn` (each ring with its stones), and the back dials `metonic`, `saros`, `exeligmos`,
 `games` and `callippic`. A train with a hypothetical gear is labelled "(hypothetical)": the planets',

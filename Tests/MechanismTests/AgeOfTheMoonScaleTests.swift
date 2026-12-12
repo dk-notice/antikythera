@@ -37,6 +37,32 @@ import Testing
             let r = number.radius!
             #expect(r - number.height / 2 > ring.innerRadius && r + number.height / 2 < min(post, triangles), "\(number.text)")
         }
+        // Nothing engraved on the ring lies under the Sun's rays, the star round the golden
+        // sphere on the ring's middle line (step 42): the strokes' ends but day 0's, which is
+        // under the pointer; each numeral's box, a letter's height square for each letter; the
+        // eclipse limits' triangles.
+        let star = FrontDialLayout.sunRaysOutline()
+        func underTheRays(_ point: PlanePoint) -> Bool {
+            let p = PlanePoint(x: point.x, y: point.y - FrontDialLayout.sunSphereRadiusOut)
+            var inside = false
+            for (a, b) in zip(star, star.dropFirst() + [star[0]]) where (a.y > p.y) != (b.y > p.y) {
+                if p.x < a.x + (p.y - a.y) / (b.y - a.y) * (b.x - a.x) { inside.toggle() }
+            }
+            return inside
+        }
+        #expect(underTheRays(PlanePoint(x: 0, y: FrontDialLayout.sunSphereRadiusOut + FrontDialLayout.sunRaysTip - 0.01)))
+        #expect(!underTheRays(PlanePoint(x: 0, y: FrontDialLayout.sunSphereRadiusOut + FrontDialLayout.sunRaysTip + 0.01)))
+        for point in AgeOfTheMoonScale.lines().dropFirst().flatMap({ $0 }) + FrontDialLayout.eclipseLimitTriangles().flatMap({ $0 }) {
+            #expect(!underTheRays(point), "(\(point.x), \(point.y))")
+        }
+        for number in numbers {
+            let across = number.height / 2 * Double(number.text.count) / number.radius! * 180 / .pi
+            for (dr, da) in [(-1.0, -1.0), (-1, 1), (1, -1), (1, 1), (0, 0)] {
+                let corner = PlanePoint(x: 0, y: 0).moved(number.radius! + dr * number.height / 2,
+                                                        clockwiseFromTwelve: number.upDegrees + da * across)
+                #expect(!underTheRays(corner), "\(number.text)")
+            }
+        }
     }
 
     /// Run through 124 months, a day at a time from each mean new moon: the Moon pointer reads the

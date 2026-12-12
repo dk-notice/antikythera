@@ -42,9 +42,10 @@ Reading them:
   day of the month: in Γ, the third day.
 - **A synodic event:** when the Sun pointer's line crosses a stroke on a planet's ring, that planet
   is at the event; the letter names the line of the Front Cover Inscription about it. At a planet's
-  stone the event is a conjunction; at an opposition stone, the opposition. The Sun pointer reaches
-  only the rings outside its sphere (Mars, Jupiter, Saturn); for Mercury and Venus, follow its line
-  inward by eye.
+  stone the event is a conjunction; at an opposition stone, the opposition. The Sun pointer
+  crosses every planet's ring: outward from its sphere over Mars's, Jupiter's and Saturn's, and
+  inward over Venus's and Mercury's to 35 mm from the center (step 42; until then it started
+  at the sphere).
 
 The dome has its own entry in the plates setting, Earth's dome (View → Plates or the Settings
 panel in the window, `dome` in `--plates` or the `plates` command). Hidden, it shows the phase
@@ -131,7 +132,7 @@ was 7.0 mm high). The `dome` plates entry shows or hides it.
     words name their event (στηριγμός or στάσις, σύνοδος, ἀπόστημα) are exactly those Fig. 8 gives
     those events.
 - `AgeOfTheMoonScaleTests`: 30 strokes 12.19° apart, Α to ΚΘ each mid-day; the scale inside the
-  ring, clear of the triangles and the golden sphere's post; over 124 months, the Moon pointer reads
+  ring, clear of the triangles and the golden sphere's post, with no stroke, numeral or triangle under the Sun's rays; over 124 months, the Moon pointer reads
   the days since mean new moon to within the true Moon's and Sun's swings (6.58° + 2.39°, 0.74 of a
   day), and off by at least half a day somewhere (two-sided).
 - `RingMarkingsTests` (on the letters' real outlines): every letter on its ring, 0.2 mm clear of the
@@ -164,8 +165,6 @@ was 7.0 mm high). The `dome` plates entry shows or hides it.
 - **Read by the true Sun pointer, placed from the mean Sun.** The planets' trains ride on the mean
   Sun, so each mark is where the mean Sun stands at the event. The true Sun pointer passes it up to
   its eccentre's 2.39° early or late, differently each cycle.
-- **Mercury and Venus are read by eye.** The Sun pointer starts at the golden sphere on its own
-  ring, outside theirs, as in Fig. 7.
 - **The dome's** radius is measured on Fig. 7 and its shape taken from Fig. 6f by eye; its collar's
   height, shell, post and how it is held are chosen.
 - The marks are placed for the calibration in use: with the exact calibration or a re-anchor they

@@ -63,7 +63,7 @@ options (the lunar-day pointer by default).
     "axis e" for its place and F2006 "shaft e".
   - The rest by the papers' names: `Strap`, `Circular Plate`, `Sub-Plate`, `D-plate`, `pierced
     block`, `raised flat area`, `central arbor`, `Mercury output tube`, `true Sun ring`, `little
-    golden sphere`, `Date ring`, `Egyptian calendar ring`, `Moon phase sphere`, `Metonic pointer
+    golden sphere`, `Sun's rays` (the "ray" of [F2021 p.2]), `Date ring`, `Egyptian calendar ring`, `Moon phase sphere`, `Metonic pointer
     head cap`, `Metonic pointer bracket` [F2021; F2021-SI; ASCE2014; IAM2016]. Step 36's small parts are named for what they hold: `long pillar pin`, `short pillar pin`, `r1 arbor pin`, `Venus disk rivet`, `D-plate letters`, `Spoke C bearing ring`; step 38's `mean Sun bar pin` likewise. Parts this project added, which no paper names,
     have plain names: `Sub-Plate bar`, `true Sun pin arm`. `k2 bridge` and `k2 bridge lug` follow
     FJ2012's words for them [FJ2012 §2.4.3].

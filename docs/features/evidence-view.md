@@ -95,8 +95,8 @@ own:
   reconstructed, never surviving.
 
 The tint gives a reconstructed or hypothetical engraving its class's dark shade (dark blue steel,
-dark pale bronze) and leaves a surviving one, the stones and the golden and phase spheres in their
-own colors.
+dark pale bronze) and leaves a surviving one, the stones, the golden sphere with its rays and the phase sphere in
+their own colors.
 
 The restored letters: each inscription types a restored letter as a small letter
 (`InscriptionLetter.isRestored`), and its `lettering(drawing:)` lays out either its surviving

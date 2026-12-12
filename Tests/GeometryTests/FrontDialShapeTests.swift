@@ -109,15 +109,33 @@ import simd
         #expect(covered(0, -middle) && covered(middle, 0) && covered(-middle, 0))
     }
 
-    /// The Dragon Hand: its bar and hub closed (each edge shared by two faces), reaching to its
-    /// length both ways, the Head's tip and the Tail's prongs.
+    /// The Dragon Hand: its bar and disc closed (each edge shared by two faces), reaching to its
+    /// length both ways, the Head's tip and the Tail's prongs; the disc as wide as the layout's
+    /// (step 42).
     @Test func dragonHandIsClosedAndReachesBothWays() {
         let hand = PointerShape.dragonHandMesh()
         let reach = Float(FrontDialLayout.dragonHand.to)
         #expect(abs(hand.positions.map(\.y).max()! - reach) < 1e-5)
         #expect(abs(hand.positions.map(\.y).min()! + reach) < 1e-5)
+        #expect(abs(hand.positions.map(\.x).max()! - Float(FrontDialLayout.dragonDiscRadius)) < 1e-3)
         #expect(MeshChecks.edgeProblems(hand).isEmpty)
         #expect(MeshChecks.volume(hand) > 0)
+    }
+
+    /// The Sun's rays: a closed star with as many tips as the layout says, each at the tips'
+    /// radius, the first along the pointer; as much metal as a star of that outline.
+    @Test func sunRaysAreAClosedStar() {
+        typealias L = FrontDialLayout
+        let rays = SunRaysShape.mesh(thickness: 0.8)
+        #expect(MeshChecks.edgeProblems(rays).isEmpty)
+        let front = Set(rays.positions.filter { $0.z > 0 }.map { SIMD2(($0.x * 1000).rounded(), ($0.y * 1000).rounded()) })
+        let tips = front.filter { abs(simd_length($0) / 1000 - Float(L.sunRaysTip)) < 1e-3 }
+        #expect(tips.count == L.sunRayCount && tips.contains(SIMD2(0, Float(L.sunRaysTip) * 1000)))
+        #expect(front.allSatisfy { simd_length($0) / 1000 > Float(L.sunRaysRoot) - 1e-3 })
+        // Each ray and the wedge under it: two triangles of half the root's and tip's product
+        // times the sine of the half step.
+        let area = Double(2 * L.sunRayCount) * 0.5 * L.sunRaysRoot * L.sunRaysTip * sin(.pi / Double(L.sunRayCount))
+        #expect(abs(MeshChecks.volume(rays) / (area * 0.8) - 1) < 1e-4)
     }
 
     /// The sink's floor: as much bronze as the ring less 365 holes, and every hole where

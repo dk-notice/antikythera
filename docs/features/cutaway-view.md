@@ -144,7 +144,7 @@ the Facing slider, the easing, and the hatching telling touching parts apart, al
 
 - The cut is through b1's axis. The back dials' axes are off it, so they are cut off-center.
 - Where two solids overlap off the central axis (a tube's end inside the hub it is fixed to, such
-  as the Dragon Hand's hub), the cut shows one patch across both, with the hatching of whichever is nearer.
+  as the Dragon Hand's disc), the cut shows one patch across both, with the hatching of whichever is nearer.
 - Each part's pattern comes from its place in the list drawn, so it changes when the parts shown
   change (one train, the evidence view's hidden parts); two neighbours can still get similar
   angles.

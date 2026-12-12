@@ -410,6 +410,7 @@ public enum Connections {
         part("true Sun ring", .trueSun, .turnsWith(tube(.trueSun)), tube(.trueSun))
         part("true Sun pointer", .trueSun, .turnsWith("true Sun ring"), "true Sun ring")
         part("little golden sphere", .trueSun, .turnsWith("true Sun pointer"), "true Sun pointer")
+        part(sunRays, .trueSun, .turnsWith("true Sun pointer"), "true Sun pointer")
         part("eclipse limits", .trueSun, .turnsWith("true Sun ring"), "true Sun ring")
         part("Age of the Moon scale", .trueSun, .turnsWith("true Sun ring"), "true Sun ring")
         for planet in Planet.Name.allCases {
@@ -457,6 +458,8 @@ public enum Connections {
 
     /// The rod across the Moon phase cylinder's front (`ReconstructionOptions.MoonCylinder`).
     public static let phaseRod = "Moon phase sphere rod"
+    /// The ring of rays round the little golden sphere [F2021-SI p.9; F2021 Fig. 7] (step 42).
+    public static let sunRays = "Sun's rays"
 
     /// From the defaults and the one setting that draws a part of another name, the sphere's
     /// arbor behind the disc.

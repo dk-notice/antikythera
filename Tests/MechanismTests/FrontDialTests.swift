@@ -156,12 +156,16 @@ import Testing
     }
 
     /// The pointers' tips reach their scales: the Date pointer over the calendar's strokes, the
-    /// Sun's and Moon's to the zodiac's boundary, not over the calendar.
+    /// Sun's to the zodiac's boundary, not over the calendar, and the Moon's onto the zodiac's
+    /// degree strokes, 68.7 mm out [FJ2012 §2.8] (step 42). The Sun's pointer starts inside its
+    /// sphere and rays, outside the Moon phase cylinder.
     @Test func pointersReachTheirScales() {
         #expect(FrontDialLayout.datePointer.to > FrontLayout.calendarInner + 2)
-        for pointer in [FrontDialLayout.sunPointer, FrontDialLayout.moonPointer] {
-            #expect(pointer.to > FrontLayout.calendarInner - FrontDialLayout.strokeLength + 2 && pointer.to < FrontLayout.calendarInner)
-        }
+        let sun = FrontDialLayout.sunPointer, moon = FrontDialLayout.moonPointer
+        #expect(sun.to > FrontLayout.calendarInner - FrontDialLayout.strokeLength + 2 && sun.to < FrontLayout.calendarInner)
+        #expect(sun.from < FrontDialLayout.sunSphereRadiusOut - FrontDialLayout.sunRaysTip && sun.from > FrontDialLayout.moonCylinderRadius)
+        #expect(moon.to == 68.7)
+        #expect(moon.to > FrontLayout.zodiacInner + 1 && moon.to < FrontLayout.zodiacInner + FrontDialLayout.strokeLength)
         #expect(FrontDialLayout.datePointer.from > FrontLayout.ring("date").innerRadius)
         // The sphere's hole stays on the Moon phase cylinder's disc.
         #expect(FrontDialLayout.moonSphereRadiusOut + FrontDialLayout.moonSphereHoleDiameter / 2 <= FrontDialLayout.moonCylinderRadius)
@@ -202,10 +206,23 @@ import Testing
         #expect(Planet.Name.allCases.filter(FrontDialLayout.hasOppositionStone) == [.mars, .jupiter, .saturn])
     }
 
-    /// The Dragon Hand reaches the true Sun's ring, where the triangles are, at both ends.
-    @Test func dragonHandReachesTheTriangles() {
-        let sun = FrontLayout.ring("sun")
-        #expect(FrontDialLayout.dragonHand.to > sun.outerRadius - FrontDialLayout.widerLimitTriangle.height)
-        #expect(FrontDialLayout.dragonHand.to < sun.outerRadius)
+    /// The Dragon Hand passes over the true Sun's ring, where the triangles are, and reaches the
+    /// zodiac's degree strokes at both ends, as far as the Moon pointer (step 42; until then it
+    /// ended on the Sun's ring).
+    @Test func dragonHandReachesTheZodiac() {
+        #expect(FrontDialLayout.dragonHand.to > FrontLayout.ring("sun").outerRadius)
+        #expect(FrontDialLayout.dragonHand.to == FrontDialLayout.moonPointer.to)
+    }
+
+    /// The Sun's rays stand round the golden sphere, which leaves a collar of them showing, and
+    /// reach over the rings next to the Sun's own, Venus's and Mars's, as [F2021 Fig. 7] draws
+    /// them, no further (they pass above those rings' stones, in the pointer's layer:
+    /// `FrontDialStackTests`).
+    @Test func sunRaysStandRoundTheSphere() {
+        typealias L = FrontDialLayout
+        #expect(L.sunRaysRoot > L.sunSphereDiameter / 2 && L.sunRaysTip > L.sunRaysRoot + 1)
+        let venus = FrontLayout.ring("venus"), mars = FrontLayout.ring("mars")
+        #expect(L.sunSphereRadiusOut - L.sunRaysTip > venus.innerRadius && L.sunSphereRadiusOut - L.sunRaysTip < venus.outerRadius)
+        #expect(L.sunSphereRadiusOut + L.sunRaysTip < mars.outerRadius && L.sunSphereRadiusOut + L.sunRaysTip > mars.innerRadius)
     }
 }
