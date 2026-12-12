@@ -254,6 +254,11 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 
 ## Known limits
 
+- The Exeligmos dial keeps F2008 Fig. 2's 12.9 mm: on Fragment A's CT a circular step in
+  brightness inside the back plate's back face, round i's hole, is 12.2 ± 0.4 mm over half the
+  dial, and may be a corrosion edge; F2008 outranks this project's reading (recommended, owner
+  OK'd, 2026-12-12, step 51). The Games dial isn't in the scan (the back plate survives only
+  round g, i and h), so its 12.1 mm is unchecked.
 - The drawing shows pitch circles, not teeth, and the slot as a band with its cell dividers; the
   glyphs and the other inscriptions are SVG text in Helvetica, a curved line (the Games dial's
   festivals) written straight at its middle, so the letters the 3D model draws in the engraver's
@@ -282,7 +287,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   unlabelled, their names running across the drawing; a train's drawing names them.
 - A train's drawing shows pitch circles, not teeth, and not which layer a gear turns in: gears on
   one axis lie inside one another. Each gear's layer, and the trains as a diagram, are later steps
-  (the exploded view, step 19; the gear-train schematic, step 68).
+  (the exploded view, step 19; the gear-train schematic, step 69).
 - A planet's opposition stone isn't marked in a train's drawing, only its stone.
 - On Carman's date, 22 February 193 BC [C2017], the Metonic pointer is 0.14 through cell 143,
   4.15 days into the month, its 5th day, where Carman reads the 6th; the Exeligmos pointer is
@@ -292,7 +297,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   reader only. Beyond what the face drawings use, they use `<g transform>` groups, bold text and
   `stroke-opacity`, all plain SVG 1.1.
 - Not verified: the planet rings' radii against anything but the 2021 figure (they are the 2021
-  model's design), and the short pillars' exact places against Fragment A's photographs.
+  model's design).
 - Axes n, o, p and the Callippic axis are in Fragment B or lost, and were not looked for on a
   scan. The others were found by eye on a slice of Fragment A's scan (good to about 2 mm) and
   again by fitting each gear's teeth

@@ -126,13 +126,21 @@ arbors stay.
 
 - Where two spacers' readings on the CT overlap (5° on the right, 30° on the left), where they
   meet is chosen: the middle of the overlap. The lower spacer's ends are the least sure on the CT.
-- The brackets' sizes, the spacers' widths within their measured ranges and the plate's
-  thickness are chosen. No rivets are drawn. The brackets' sizes aren't checked against the CT:
-  only their directions were measured on it (one foot shows there, about 12 × 6 mm with two
-  rivets; drawn 6 × 6). Price describes them as "shaped like an h, seem to have been cut from
-  blocks, are slotted so that the drive wheel can just run freely, and have their long sides
-  rivetted to the main plate" [P1974 p.28], without sizes; they keep their drawn shape
-  (recommended, owner OK'd, 2026-12-12, step 47).
+- The brackets' sizes and the spacers' widths within their measured ranges are chosen. No
+  rivets are drawn. Step 51 measured the brackets on the CT: as wide as drawn
+  (`FragmentACTReadingsTests`), but each a block lying on the plate, its foot 8.5 to 16 mm long
+  with two rivets, an upright at its inner end and a lip reaching in to 60 to 63 mm, 1.2 to
+  1.7 mm thick, Price's "shaped like an h" [P1974 p.28]; drawn 6 mm, a lip to 64.2 mm, 1.0 mm
+  thick. Step 52 redraws them (docs/research.md, "The CT checks").
+- d2's spacer, measured in step 51, is 16.5 to 24.9 mm from a center of its own 2.9 mm from d,
+  open 141°, 1.7 mm thick; its thickness agrees (`FragmentACTReadingsTests`), the rest is
+  redrawn in step 52.
+- The Main Plate's width keeps Wright's 158 mm [W2006 p.325], though its surviving side edge is
+  76.6 ± 0.8 mm from the b–g line on the CT, which would make it about 153: a paper outranks this
+  project's reading (recommended, owner OK'd, 2026-12-12, step 51). Its lower end is drawn at
+  the back plate's, 164.5 mm below b; the CT has an original end, as Wright found, 95.0 ± 1.0
+  mm below b, which with the case's wood against it would cross the Saros dial. Batch 7
+  researches it (`docs/plan.md`, step 55).
 - The bridge over d1: its top is lost, so its thickness, its gap over d1 and its legs are
   this project's; the supports' lateral offset on the CT (about 1.2 mm) and the right one's
   corroded height aren't drawn; whether the inserts run on through the plate as tenons isn't

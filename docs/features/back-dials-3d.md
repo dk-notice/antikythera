@@ -90,7 +90,7 @@ the inscriptions beside the dials average 1.6 mm, 2.5 mm apart [F2014 p.2], whic
 ([lettering.md](lettering.md)),
 its curves cut into pieces at most 0.05 mm long, and is filled and laid on the plate like the
 lines (`LetteringShape`). The original glyphs also give the hour of the eclipse; that waits for
-the ZigZag Model (step 81). The flat `--layout` drawing writes the
+the ZigZag Model (step 82). The flat `--layout` drawing writes the
 same lines as SVG text.
 
 **The dials' other inscriptions** (`BackDialInscriptions.swift`, step 25a), what each says from
@@ -155,7 +155,9 @@ the plate out:
 - *The pin:* a square pin, 1.5 mm a side, through the sides' lower holes and through the disc,
   fastening bracket to cap. Lost on the original.
 - *The tip:* the bar turns down to 0.3 mm from the plate in a block 2.4 mm long. The guiding pin,
-  1.0 mm square in the 1.5 mm slot (chosen), reaches from it to the plate's middle. The arrow
+  1.0 mm square in the 1.5 mm slot (chosen), reaches from it to the plate's middle; [ASCE2014
+  Fig. 5]'s section, scaled by its own dimensions, draws it 0.75 mm wide and 2.2 mm long, which
+  step 52 draws (step 51; docs/research.md, "The CT checks"). The arrow
   pin, 0.9 mm across, points outwards from the block just above the plate, ending in a cone
   1.75 mm out.
 
@@ -217,7 +219,7 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 
 ## Known limits
 
-- The glyphs' hours wait for step 81. The Back Plate Inscription beside the Saros dial has its own
+- The glyphs' hours wait for step 82. The Back Plate Inscription beside the Saros dial has its own
   page: [back-plate-inscription.md](back-plate-inscription.md).
 - The strips riveted across the slots inside the back plate to hold each spiral in shape are not
   drawn: "a strip which is rivetted to the center plate and the outside limb; it has a width of

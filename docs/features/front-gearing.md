@@ -274,7 +274,23 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   (step 50, `PublishedSizesTests/theFrontPlatesHoleAndPinsAreFreethAndJoness`).
 
 - **The Strap's B end turned anticlockwise, towards Spoke A,** as F2021-SI Fig. S21 draws it;
-  step 3b had chosen clockwise (step 7c).
+  step 3b had chosen clockwise (step 7c). Fragment A's CT bears out its 11°: the two short
+  pillars standing at Spoke B have their middle 9.7° ± 2° anticlockwise of it (step 51,
+  `FragmentACTReadingsTests`).
+- **The pillars on Fragment A's CT** (step 51; docs/research.md, "The CT checks"): three stand,
+  all at Spoke B, one long and two short, and a long one's 4 mm remnant lies between B and C.
+  The short pillars' section agrees (`FragmentACTReadingsTests`); their places, chosen under the
+  Strap's corners, stand 2 to 7 mm from the CT's and 20.3 mm apart where the CT's are 12.6, so
+  step 52 moves them. Kept by the ranking, a paper outranking this project's reading
+  (recommended, owner OK'd, 2026-12-12): the long pillar's 9.1 × 7.0 mm [F2021-SI §6.2.2]
+  against the CT's 7.2 × 5.2, its place 45° from the spokes [FJ2012 §2.7.2] against the CT's
+  4° off, and the short pillars' 20.4 mm [F2021-SI §6.2.2] against the CT's and FJ2012's 21.9.
+- **Spoke D's block at [F2021-SI Fig. S12d]'s size and place:** on the CT its long side runs
+  along the spoke and its hole across it, as drawn, and its height and depth agree
+  (`FragmentACTReadingsTests`); its length, 7.2 mm (FJ2012's lug 7.3) where Fig. S12d has 5.5
+  tapering to 5.0, its place 30.8 mm out against 31.8, and its hole, 1.0 against 1.4, are kept
+  at F2021-SI's, which outranks this project's reading (recommended, owner OK'd, 2026-12-12;
+  step 51).
 - **The pin gears over Spokes B and D,** as the plan and the text have them, not on the Strap's
   center line as from step 7c; Mercury's 89, 40 and 20 at module 0.51 so they reach (owner,
   2026-12-11, step 38). The Strap's hole and the D-plate follow r1's place.
@@ -320,6 +336,10 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   (owner, 2026-12-11, step 36). The arbor is classed as surviving, with the rest of Fragment D;
   it was hypothetical with the other arbors. `FragmentDTests` and `StrapHoleTests` hold the fit;
   the Strap's hole follows r1's place.
+  Checked in step 51 on [F2021-SI Fig. S13]'s CT slices, scaled by gear 63's 16.9 mm tips: the
+  square agrees (3.5 ± 0.2, `FragmentACTReadingsTests`); the round is 4.6 ± 0.3 and the rivets
+  11.9 mm out and about 2.0 across, against Fig. S14's 11.0 and 1.1, so step 52 redraws them,
+  a scaled slice outranking a render. The cross pin has no scaled view.
 - **Mercury's arbor fixed, its gears on a pipe,** as F2021-SI §6.2.8 has it, not the arbor turning
   with its gears as from step 7c to 16a (step 16b).
 - **The Strap is drawn pale:** none survives, only the short pillars it sat on (step 7c). Its

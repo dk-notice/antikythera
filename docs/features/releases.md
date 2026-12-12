@@ -93,12 +93,12 @@ Once per Mac, it needs:
 
 ## Known limits
 
-- Apple silicon M3 or later only: the studio light needs a GPU that filters 32-bit float textures, which Apple lists for M3 and later only (`StudioEnvironment`), so the app stops at launch on M1 and M2 (planned: step 58). macOS 27 or later.
+- Apple silicon M3 or later only: the studio light needs a GPU that filters 32-bit float textures, which Apple lists for M3 and later only (`StudioEnvironment`), so the app stops at launch on M1 and M2 (planned: step 59). macOS 27 or later.
 - `CFBundleVersion` (the build number) is always 1; only the version changes between releases.
 - The icon's crop is measured on today's front view, not derived from the layout.
 - A downloaded copy still gets macOS's one-time "downloaded from the internet" question on first
   opening, as every notarized app does.
-- Not verified: opening the download on a Mac that never built it (planned for step 59); the
+- Not verified: opening the download on a Mac that never built it (planned for step 60); the
   quarantine check stands in for it. Nor how the icon looks in the Dock and Finder at every size.
 
 ## Decisions
