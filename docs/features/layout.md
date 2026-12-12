@@ -325,6 +325,8 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - `--layout` draws the back face; `--face front` the front (step 3b).
 - Zodiac and calendar radii: CE2019's proportions scaled to IAM2016's 81 mm edge, not IAM2016's
   74.0 mm hole circle alone (owner, 2026-12-06). Price's 62.5 mm zodiac edge is not used.
+  IAM2016's own numbers, 66.0, 73.0 and 74.0 ± 3 mm [IAM2016 §3 (2), §1.5 (7)], agree with
+  them within its error, so they stand (owner, 2026-12-12, step 49's audit).
 - Planet ring radii measured on the 2021 display [F2021 Fig. 7], not spaced evenly (owner,
   2026-12-06).
 - The zodiac's 0° straight up: Aries points "straight upwards" [IAM2016 §1, §3.9], and F2021 Fig. 7 agrees (step 3b; source found by the step 49 audit).

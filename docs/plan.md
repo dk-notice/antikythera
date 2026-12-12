@@ -247,6 +247,27 @@ The whole machine:
     number, the paper's is used, since this project's own CT reading ranks below it
     ([research.md](research.md#the-reference-set-which-source-settles-a-part)).
   - It rescores [accuracy.md](accuracy.md)'s measure 2 from what it measured.
+  - Step 49's work order (its audit: [testing.md](testing.md#the-parts-audit)). On Fragment
+    A's CT: b1's four spoke widths (all drawn at Spoke C's 15.0 [FJ2012 §2.6]; Price has B and D
+    17.3 [P1974 p.28]); the three surviving pillars' places and the Strap's 11° against them;
+    the Main Plate's side edge and lower end (W2006 p.323 says they survive); b1's brackets'
+    sizes and d2's spacer, also on [F2021-SI Fig. S16b, c]; the pierced block's direction; the
+    Games and Exeligmos dials' radii (12.1 and 12.9, read off F2008's reconstruction drawing).
+    On published slices: Fragment D's arbor and rivets on [F2021-SI Fig. S13] (Fig. S14, used
+    now, is a computer model; fix research.md's rank-3 example with it); the spiral pointers'
+    guiding pin on [ASCE2014 Fig. 3] or [FJ2012 Fig. 24]; arbors n and g against ASCE2014's 4.4
+    mm behind the plate. Fragment B's pointer fixing [ASCE2014 Fig. 5] can't be checked: not in
+    the CT in hand.
+  - Sizes a higher-ranked source gives: the case's walls at 6.0 mm [P1974 p.15] (owner OK'd,
+    2026-12-12: [case.md](features/case.md)); the pin-and-slot pins 1 mm in radius and the
+    slots their travel plus 0.2 mm [FJ2012 §4.2.3, §4.2.4] where they fit; the Circular Plate's
+    central hole 40 mm across [FJ2012 §4.2.2]; b1's central disk 1.1 mm (CT); the back dials'
+    month names at 1.2 mm [FJ2012 §1], the glyphs' 1.4 citing it; the Back Plate Inscription's
+    Fragment F lines at 2.0 mm [IAM2016 §4.4]; the Moon phase cylinder's twelve sizes
+    ([moon-cylinder.md](features/moon-cylinder.md)).
+  - Questions for its proposal: k2's slot is 1.8 mm on the CT, wider than the tooth root the
+    rule allows (`GearShape.slotMouth`); W2006 p.324 has wood against the Main Plate's edge,
+    where the case leaves a gap.
 - **Two light sessions before step 51** (recommended, owner OK'd, 2026-12-11; split in two,
   recommended, owner OK'd, 2026-12-12), `/light-step`, not numbered steps, in this order:
   - **The first, code:** what `docs/tweaks.md` marks "Planned: the first light session before

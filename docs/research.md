@@ -798,7 +798,7 @@ take the first of these that says something, and cite it:
    Bromley had their own X-ray tomography; and FJ2012 credits him for the pin-and-slot's
    bridge (its notes 54, 56) and the fixed pipe's squared boss (note 74).
 3. **A size scaled from a published CT slice or photograph**, marked "measured on" (as
-   Fragment D's rivets on [F2021-SI Fig. S14] are).
+   Fragment A's back axes on the published CT slices are).
 4. **Price 1974** (P1974), tagged pre-CT: which fittings exist and their shapes; sizes only as
    a rough guide; never his interpretations (he took the fixed pipe's squared boss for a hole
    in b1's hub, and the Moon cylinder for a crank handle). Where his measurements can be
@@ -815,7 +815,10 @@ take the first of these that says something, and cite it:
    as ours: a published expert reading of the CT outranks it (owner, 2026-12-11). One
    exception, part by part: where it clearly contradicts Price 1974, the CT's size is drawn
    for a1's socket, b1's hub and the bridge over k2 (owner, 2026-12-12; "The fittings on the
-   CT").
+   CT"), and for the Main Plate's 2.0 mm, a single sheet, not Price's double plate (owner,
+   2026-12-12, step 49). Carman & Di Cocco's CT measurements of the Moon phase cylinder
+   [CDC2016 §1], scaled by the 0.9 of their note 8, rank here too, for that piece's chosen
+   sizes only (recommended, owner OK'd, 2026-12-12); elsewhere CDC2016 is background.
 7. **Chosen**, marked `// chosen`.
 
 Where two sources of one rank disagree, the later one is taken and the other noted.
@@ -830,8 +833,8 @@ One number of F2021's is set aside as a misprint, so rule 2's paper is used in i
 radii in Table S8 ("Surviving gears", above; owner, 2026-12-10, step 31).
 
 Every other source on this page is background: it serves only the alternatives in the Settings
-panel (BTDR2020 and WB2024's calendar ring, CDC2016's moon phase, ECT2010 and CE2019's uneven
-zodiac) and the tests (JPL, NASA-EC, J2020), never a new shape or place.
+panel (BTDR2020 and WB2024's calendar ring, CDC2016's moon phase but for the cylinder's
+sizes in rank 6, ECT2010 and CE2019's uneven zodiac) and the tests (JPL, NASA-EC, J2020), never a new shape or place.
 
 Tags used in the brief. "Have" = a copy of the PDF is kept with the project's reference material (not in git). Licences as stated by the publisher; numbers (tooth counts, ratios, dates) are facts and can be used freely with credit, figures and videos cannot be copied without checking. Page numbers cited here are the printed ones, except where marked "PDF p." (J2020 and F2014-SI print none).
 

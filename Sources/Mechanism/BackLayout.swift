@@ -141,9 +141,10 @@ public enum BackLayout {
     /// Fig. S16f]. Its outline and fittings: `Frame`.
     static let mainPlateFrontDepth = 5.4  // measured on the CT [PAK2018] (step 33)
 
-    /// The Main Plate's thickness: not published; taken as the back plate's (step 22). On the CT
-    /// it is 2.0 to 2.1 mm.
-    public static let mainPlateThickness = 2.0  // chosen (step 22); 2.0 to 2.1 on the CT [PAK2018]
+    /// The Main Plate's thickness: 2.0 to 2.1 mm on the CT, one sheet. Price took it for two
+    /// plates together, 4.0 to 4.6 mm [P1974 p.20]; the CT is drawn over him here (owner,
+    /// 2026-12-12, step 49).
+    public static let mainPlateThickness = 2.0  // measured on the CT (ours) [PAK2018]; over [P1974 p.20] (owner, 2026-12-12)
 
     /// The back plate's front face, behind b1's middle: a hair behind h2, the gear furthest back.
     /// About 16.2 mm (± 0.4) on the CT: see `frontFaceDepths`.

@@ -149,6 +149,9 @@ arbors stay.
 
 ## Decisions
 
+- The Main Plate one sheet 2.0 mm thick, as Fragment A's CT has it (2.0 to 2.1 mm), not
+  Price's two plates together, 4.0 to 4.6 mm [P1974 p.20] (recommended, owner OK'd,
+  2026-12-12, step 49's audit).
 - The plates are held by the case, not by metal pillars, as no source shows any (owner,
   2026-12-08).
 - The Main Plate between m1 and m2, as [F2008-SI Fig. 14] and [F2021-SI Fig. S16f] show, not

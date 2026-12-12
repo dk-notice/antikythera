@@ -2,7 +2,7 @@
 
 Four scores out of 100, one for each part of "is this model right?". They are estimates, made by
 reading the project's docs, tests and research notes, not measurements: each says what it rests
-on. They are rescored at step 49 (the parts audit, which gives measures 2 and 3 a firmer basis)
+on. They were rescored at step 49 (the parts audit) and are rescored at step 50 (measure 2)
 and at every batch's end checks (`docs/howto.md`, "Project-specific checks"), with a row added
 to the history at the end.
 
@@ -15,9 +15,9 @@ on.
 
 | Measure | Score | To raise it a lot | Where to stop |
 |---|---|---|---|
-| 1. Motion | 95 | Little left: about one session | About 97 |
-| 2. Parts | 70 | Steps 47 and 49, then batch 10 (Fidelity II) | About 85–90 |
-| 3. Guesses | 45 | Step 49, then batch 10 | About 70–75 |
+| 1. Motion | 95 | Nothing published left to compare | Reached |
+| 2. Parts | 72 | Step 50, then batch 10 (Fidelity II) | About 85–90 |
+| 3. Guesses | 40 | Step 50, then batch 10 | About 70–75 |
 | 4. Coverage | 50 | Steps 80 and 82, then steps 83 and 84 | About 75 |
 
 ### 1. Motion: what the dials read
@@ -36,9 +36,9 @@ JPL's sky at the epoch in whole-tooth steps (`docs/features/planets.md`). The te
 readings with the sky and with F2014, not with readings F2021 itself gives: that the model
 follows F2021 rests on the exact fractions of its published tooth counts.
 
-**To raise it (a guess):** compare the readings with any dates whose readings the 2021 papers
-show; about one session. **Stop at about 97:** past that there is nothing published to compare
-against.
+**Checked in step 49:** F2021 and its supplement give no dated readings to compare with; F2014's
+six at the epoch agree, by construction ([testing.md](testing.md#the-parts-audit)). **Stopped
+at 95:** there is nothing published left to compare against.
 
 ### 2. Parts: shape, size and place
 
@@ -46,17 +46,18 @@ against.
 ([research.md](research.md#the-reference-set-which-source-settles-a-part)), and every place has
 been checked against Fragment A's CT.
 
-**On:** a review of every drawn part (2026-12-10, 226 parts) found every tooth count, pin
-distance and surviving gear's size matching its source, and what it found wrong or open went to
-steps 30 to 42; steps 28 to 46 then measured the back
-axes, depths, tubes, pointers and fittings on the CT and the papers' figures (`docs/plan.md`).
+**On:** the parts audit (step 49, 255 parts, [testing.md](testing.md#the-parts-audit)): 181
+matched their sources outright and 35 differ by a dated owner decision; of 38 findings, 16 were
+tags fixed then and 3 decided, and 19 go to step 50, none of them a tooth count, ratio or pin
+distance. Steps 28 to 48 had measured the back axes, depths, tubes, pointers and fittings on
+the CT and the papers' figures. Raised two points for the firmer basis: no part moved.
 
 **Short of 100:** places read by eye from a figure have not all been checked against the CT
 (axis e stood on the wrong side from step 3a to step 30 for that reason); of the surviving fittings
 Price and Wright describe, those without a size or a place are not drawn (`docs/ideas.md`); teeth are even triangles,
 since nobody has published the real uneven dividing tooth by tooth.
 
-**To raise it:** steps 47 and 49, two or three sessions, to about 80; then batch 10, Fidelity
+**To raise it:** step 50, one or two sessions, to about 78; then batch 10, Fidelity
 II, reading the CT part by part, perhaps five to ten sessions more, to about 85. Step 50 and
 batch 10 commit what they measure as data with tests, so it stays measured. **Stop at about 85–90:** the CT's
 resolution, corrosion and the parts that don't survive set the limit.
@@ -67,17 +68,19 @@ resolution, corrosion and the parts that don't survive set the limit.
 by one (a fit, a clearance). Numbers on hypothetical parts and the app's own (labels, speeds) don't
 count against it.
 
-**On:** a sort by reading of the code as step 46 began (one pass, not reviewed; commit `7e37bdb`)
-found 305 numbers marked chosen: 117 free picks on real parts, 46 bounded by a source or a fit,
-102 on hypothetical parts and 40 the app's own (`docs/ideas.md`). Step 46 replaced several picks
-with CT measurements after that count.
+**On:** step 49's sort by reading ([testing.md](testing.md#the-parts-audit)): of 302 tags, 120
+free picks on real parts, 28 bounded, 117 hypothetical, 36 the app's own; and, counted for the
+first time, about 54 more free numbers on real parts under doc comments ("every size here not
+tagged is chosen"). Lowered five points: the free picks are about 175, not the 117 the
+2026-12-11 count found without the doc comments.
 
-**Short of 100:** the 117 free picks. A guess: about half of them are on parts so damaged or lost
-that no source will ever give the number.
+**Short of 100:** the free picks, about 175. A guess: about half of them are on parts so
+damaged or lost that no source will ever give the number.
 
 **To raise it:** `scripts/count-chosen.py`'s count of the tags is in every step's report and
-merge message (since 2026-12-12), so each step's effect on them shows; step 49 sorts each against the reference set and looks for
-untagged guesses; then batch 10 works the ranked list, to about 65. **Stop at about 70–75:** what is left then is
+merge message (since 2026-12-12), so each step's effect on them shows; step 50 replaces the
+picks a source gives (the Moon cylinder's twelve among them); then batch 10 works the ranked
+list, to about 65. **Stop at about 70–75:** what is left then is
 picks where no evidence exists, and "chosen" is the honest answer for those.
 
 ### 4. Coverage: the range of published research
@@ -106,3 +109,4 @@ are in paywalled papers, and some rival proposals are preprints not peer reviewe
 | Date | After step | Motion | Parts | Guesses | Coverage | Basis |
 |---|---|---|---|---|---|---|
 | 2026-12-12 | 46 | 95 | 70 | 45 | 50 | First estimate, from the docs and the count of chosen numbers; no audit yet |
+| 2026-12-12 | 49 | 95 | 72 | 40 | 50 | The parts audit: readings compared, 255 parts read, the chosen tags and doc comments sorted |

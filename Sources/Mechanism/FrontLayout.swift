@@ -37,9 +37,11 @@ public enum FrontLayout {
     static let fittedInner = 32.2011, fittedMiddle = 35.6410, fittedOuter = 39.1997, fittedHoles = 36.8718  // [CE2019 p.633 n.9]
     static let scale = dialRadius / fittedOuter
 
-    /// The zodiac's inner edge, 66.54 mm (Price had 62.5 [ECT2010 p.24]).
+    /// The zodiac's inner edge, 66.54 mm (Price had 62.5 [ECT2010 p.24]); IAM2016's cutout is
+    /// 132 mm across [IAM2016 §3 (2)], 66.0, which agrees within its whole millimeters.
     public static let zodiacInner = fittedInner * scale     // [CE2019 n.9] scaled by [IAM2016 §1.5 (7)]
-    /// The boundary between the zodiac and the calendar ring outside it, 73.65 mm.
+    /// The boundary between the zodiac and the calendar ring outside it, 73.65 mm; IAM2016's
+    /// ring sinks from 146 mm across [IAM2016 §3 (2)], 73.0, which agrees within its millimeters.
     public static let calendarInner = fittedMiddle * scale  // [CE2019 n.9] scaled by [IAM2016 §1.5 (7)]
     /// The circle of holes under the calendar ring, which a pin through the ring sits in, 76.19 mm
     /// (IAM2016 fits 74.0 ± 3 [IAM2016 §1.5 (7)]).

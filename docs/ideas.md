@@ -10,9 +10,9 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 ## The mechanism
 
 - **The Moon phase cylinder as Carman & Di Cocco measured it** (2026-12-11, step 43, from
-  reading [CDC2016 §1] online; the numbers were not checked a second time; **Planned: steps
-  49 and 50**: the parts audit compares the chosen sizes with these, and step 50 draws what the owner chooses; recommended, owner OK'd,
-  2026-12-12). The paper measures the piece on the CT, to a
+  reading [CDC2016 §1] online; checked against the paper in step 49; **Planned: step 50**
+  draws the twelve sizes step 49's comparison chose, and batch 10 may take the rest:
+  recommended, owner OK'd, 2026-12-12, [moon-cylinder.md](features/moon-cylinder.md)). The paper measures the piece on the CT, to a
   few tenths of a millimeter, where the model has Wright's sizes or chosen ones:
   the plate 1.4 mm thick and about 33.8 mm in radius, with a rim 7.1 mm high (built: 1.0, 30
   and 6.3); the squared hole 2.9 by 3.2 mm, turned 19.5° from the arbor's line (2.7, square
@@ -50,17 +50,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
     the lower back dial, though "the remains of these parts do not extend far enough to provide
     firm evidence" [W2005a]; the model holds only f by the back plate (owner, 2026-12-10). Not
     a request to reopen.
-- **A count of the free "chosen" numbers** (owner, 2026-12-11: the chosen numbers as few as
-  possible; **Planned: step 49**, sorting them by reading; recommended, owner OK'd,
-  2026-12-12): how many numbers marked chosen are free picks on surviving or reconstructed parts.
-  The tags are counted by `scripts/count-chosen.py` (2026-12-12), which sorts only what a script
-  can tell (the app's own files and lines, and hypothetical parts named in a line's comment or
-  declared name, or in a file of their own) and leaves the rest unsorted for step 49's reading. A sort by reading (one pass, not reviewed, on
-  the code as step 46 began, commit `7e37bdb`, 2026-12-11): 305 chosen numbers, of which 117
-  free picks on real parts, 46 bounded by a source or a fit, 102 on hypothetical parts and 40
-  the app's own (labels, English lettering, cutaway, speeds); 114 further mentions in doc
-  comments not sorted. On step 40's code it was 284 (115, 45, 88, 36). Step 46's own changes
-  to chosen numbers are not in this count.
 - **Gears lying face to face are hard to tell apart** (step 34, 2026-12-11; **Planned: step
   71**, checked with its lighting, recommended, owner OK'd, 2026-12-12): with every gear
   but b1 solid and the same bronze, a gear on top of a larger one shows only by its edge from
