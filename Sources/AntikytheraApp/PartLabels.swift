@@ -27,6 +27,9 @@ final class PartLabels {
         ReconstructionOptions(calendarRing: .lunar354),
         ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio)),
         ReconstructionOptions(moonCylinder: .arborBehind),
+        // Carman & Di Cocco's gears hang from a bridge where the drum has cheeks (step 43).
+        ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio),
+                              moonCylinder: .arborBehind),
         ReconstructionOptions(dragonHand: false),
     ]
     /// Two moments, so parts turning against a plate are seen in two places: the epoch and a date
