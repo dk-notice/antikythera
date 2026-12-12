@@ -95,10 +95,12 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
     plate (owner, 2026-12-10). Noted only, not a request to reopen.
 - **A count of the free "chosen" numbers at each merge** (owner, 2026-12-11: the chosen
   numbers as few as possible): a script that reports how many numbers marked chosen are free
-  picks on surviving or reconstructed parts. A first sort by reading (one pass, not reviewed,
-  on step 40's code): 284 chosen numbers, of which 115 free picks on real parts, 45 bounded by
-  a source or a fit, 88 on hypothetical parts and 36 the app's own (labels, English lettering,
-  cutaway, speeds); 105 further mentions in doc comments not sorted.
+  picks on surviving or reconstructed parts. A sort by reading (one pass, not reviewed, on
+  the code as step 46 began, commit `7e37bdb`, 2026-12-11): 305 chosen numbers, of which 117
+  free picks on real parts, 46 bounded by a source or a fit, 102 on hypothetical parts and 40
+  the app's own (labels, English lettering, cutaway, speeds); 114 further mentions in doc
+  comments not sorted. On step 40's code it was 284 (115, 45, 88, 36). Step 46's own changes
+  to chosen numbers are not in this count.
 - **k1 and k2 where the CT has them** (step 34, 2026-12-11; seen, not measured): on Fragment
   A's CT a 50-tooth gear inside e4's ring stands about 24 mm from e, where k1's axle is drawn
   at a chosen 26.0 mm (owner, 2026-12-06: the only place found where k2, 1.1 mm from k1, still
