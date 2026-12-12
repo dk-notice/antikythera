@@ -35,7 +35,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Surviving fittings the model lacks, from Price 1974 and Wright 2005** (2026-12-11, from a
   reading of [P1974] and [W2005a–c]; step 47 drew those with a measured size and a place, and
   left the rest, each as a known limit on its feature page, recommended, owner OK'd,
-  2026-12-12). Drawn in step 47: the block beside k1 with its peg, from the CT. Left, for want of a size or a place, or because it would not fit: the spacer
+  2026-12-12). Drawn in step 47: the block beside k1 with its peg, from the CT, and the bridge over d1
+  [P1974 p.30], its supports measured on the CT first. Left, for want of a size or a place, or because it would not fit: the spacer
   under e3 [P1974 p.33], the blocks under f, g and h [P1974 p.35], the wedge-and-pin fixings
   [P1974 pp.30, 33, 36], b1's h-shaped clips [P1974 p.28] (no sizes: [frame.md](features/frame.md)), the washers at the plate's bearings
   [W2005a], the bridges under the back spirals [P1974 p.15; W2005a], a1 at the CT's 12.0 mm and

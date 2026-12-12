@@ -470,6 +470,29 @@ numbers corrected.
   mm above the level of the front main plate" for a1's axis \[P1974 p.21\] is not adopted
   because a1 must mesh b1, not for that reason.
 
+**The bridge over d1 on the CT** (step 47, 2026-12-12)
+
+The supports Price describes beside d1 \[P1974 p.30\], measured on the same slices in a frame
+along the bridge before it was drawn (the readings' marked pictures are in
+`reference/PAK2018-CT/step47/`, outside git; scale, tilt and depth as in "Depths and places on
+the CT"). Here the CT reads d1 at depth 2.4 to 5.0 and the Main Plate's front face at 4.9 ± 0.2,
+about 0.5 mm shallower than the model; d1's ring stands at (−9.5, −40.2) mm from b.
+
+| | Price | On the CT | Drawn |
+|---|---|---|---|
+| Outer faces apart | 32.5 mm | 32.7 ± 0.4 | 32.5 \[P1974\] |
+| Width | 11.8 mm | 12.5 ± 0.4 (left), 11.4 ± 0.4 (right) | 11.8 \[P1974\] |
+| Direction | — | sides at 94.9° ± 2° clockwise from 12 seen from the front; the line through the supports' middles at 97.8° | 94.9° |
+| Supports' lengths along it | — | left 7.6 ± 0.4, right 9.2 ± 0.4 | the same |
+| Height off the plate | — | left 2.1 to 2.2 (front 0.3 mm below d1's); right 1.7, its front corroded | 2.2 both |
+| Fittings | "wedge and slot fittings" | in each support a square insert 4.3 by 4.4 mm (left), 4.2 by 4.4 (right), with a slot through it across the bridge, 0.9 to 1.2 mm along it and 1.0 to 1.1 deep, centered 1.3 mm behind the support's front; grey matter in the left slot, perhaps a wedge (not resolved) | the inserts as the top's feet; slots not drawn |
+| The top | "now lacking" | no trace; air over the right support and d1 | reconstructed, 1.0 mm thick, 0.2 mm in front of d1 (chosen) |
+
+Under each insert the plate shows a denser patch (left) or a ring 3.8 mm across (right), and a
+small lump lies behind the plate under the left one: perhaps tenons through the plate, not
+resolved. c1's tip circle misses both supports, by about 1.4 mm at the right one's corner. The
+CT's supports are offset sideways from each other by about 1.2 mm; drawn in line.
+
 **Mercury's and Venus's gears in the 2021 figures** (research session, 2026-12-11)
 
 Where the 2021 model stands the gears between b1 and the Strap, from the text and from

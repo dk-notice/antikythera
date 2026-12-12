@@ -8,7 +8,7 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
   - **bronze**: it survives, at least in part, in the fragments (the 30 surviving gears, the back
     plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts with their arbor and rivets, Spoke D's block,
     b1's central disk and spoke rivets, Spoke C's raised flat and bearing ring, the Main Plate with b1's brackets
-    and spacers and d2's spacer, k2's bridge and its lug, k1's pin, the lunar table stud, the fixed tube through b1, the central arbor, the wooden case and the Main Plate's battens,
+    and spacers and d2's spacer, the supports of the bridge over d1, k2's bridge and its lug, k1's pin, the lunar table stud, the block beside k1 and its peg, the fixed tube through b1, the central arbor, the wooden case and the Main Plate's battens,
     the Moon phase cylinder,
     the Parapegma Plates and the lower one's rivet, the Dial Plate's lower left catch and the upper right
     bearing, the Front Cover's plate, the Back Cover and its bottom right catch, the Metonic pointer with its arbor's end, head cap and bracket, and the Exeligmos pointer,
@@ -16,7 +16,7 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
   - **blue steel**: it is lost, but the evidence requires it (m3, n1 and n3, the Strap and the
     Circular Plate, the arbors behind b1, the piece that closed k2's slot, the crank's axle, the upper Parapegma Plate's rivet, the Saros and Games pointers, the Saros pointer's head cap,
     bracket and arbor's end and both brackets' pins, the pillars' retaining pins, the cross pin of Fragment D's arbor and the pin through Spoke D's block, the calendar ring's peg, the Date tube, the Date and Moon pointers, the Moon phase cylinder's spacer, the rails behind the Parapegma
-    Plates, the Front Cover's moulding, the other catches and bearings, the inscriptions'
+    Plates, the top of the bridge over d1, the Front Cover's moulding, the other catches and bearings, the inscriptions'
     restored letters, the dials' lost markings and the sink's floor round the lost holes);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's
     gearing and rings with their arbors and tubes, the Dragon Hand, the Callippic gearing with its two arbors, the

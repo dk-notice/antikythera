@@ -113,6 +113,11 @@ CT"): `reference/PAK2018-CT/step46/` holds the readings (its `README.txt`) and t
 pictures, and `reference/tools/obl.swift`, written for it, draws oblique sections and profiles
 in millimeters.
 
+Used again in step 47 (2026-12-12), for the supports of the bridge over d1
+([research.md](docs/research.md#dimensions-and-rendering-references), "The bridge over d1 on
+the CT"): `reference/PAK2018-CT/step47/` holds the readings (its `README.txt`) and the marked
+pictures.
+
 Used again in the research session of 2026-12-11, for the back layers' depths, b1's brackets,
 spacers and spokes, and f1's size ([research.md](docs/research.md#dimensions-and-rendering-references),
 "Depths and places on the CT"): `reference/PAK2018-CT/places-check/` holds the pixel readings
