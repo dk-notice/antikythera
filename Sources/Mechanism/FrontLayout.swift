@@ -177,18 +177,28 @@ public enum FrontLayout {
     public static let strapThickness = 1.6    // [F2021-SI §6.2.2]
 
     /// The four short pillars: two pairs on opposite sides of b1, near Spokes B and D but not on
-    /// them [FJ2012 §2.7.3; F2021-SI §5.2], one under each corner of the Strap, flush with its
-    /// ends and long edges (chosen). With the Strap 11° off the spokes, the pair's middle is 11°
-    /// from its spoke, so the pair isn't symmetrical about it, as on b1 [FJ2012 §2.7.3]; one
-    /// pillar of each pair stands about 1.3° from the spoke.
-    public static let shortPillars: [Pillar] = [1.0, -1.0].flatMap { end in
-        [1.0, -1.0].map { side in
-            let across = side * (strapWidth / 2 - shortWidth / 2)
-            let along = end * (strapLength / 2 - shortDepth / 2)
-            let position = strapPoint(along: along, across: across)
-            return Pillar(name: "short \(end > 0 ? "B" : "D")\(side > 0 ? "1" : "2")", position: position,
-                          isLong: false, height: shortHeight, shoulderHeight: shortShoulder, width: shortWidth, depth: shortDepth,
-                          provenance: .chosen("under the Strap's corners, near Spokes B and D [FJ2012 §2.7.3]"))
+    /// them [FJ2012 §2.7.3; F2021-SI §5.2], standing under the Strap. The pair at Spoke B
+    /// survives, and each stands where Fragment A's CT has its foot: 3.9° and 15.9° anticlockwise
+    /// of Spoke B, 59.5 and 56.0 mm from b, 12.6 mm apart (step 51, docs/research.md, "The CT
+    /// checks"; until step 52 they were chosen under the Strap's corners, 20.3 mm apart). The
+    /// nearer one to b is moved out to 58.2 mm, so it stands on the rim drawn from 56.0
+    /// [FJ2012 §2.6]: the CT reads the rim from 50.7, and FJ2012 is kept (step 51). None
+    /// survives at Spoke D: that pair is the B pair turned half round (chosen). Both pairs stand
+    /// inside the Strap's outline, not at its corners: the pillars on the CT are closer together
+    /// than F2021-SI's 25.3 mm Strap, which it "assumed ... based on the separation of the short
+    /// pillars" [F2021-SI p.36] (kept, recommended, owner OK'd, 2026-12-12).
+    public static let shortPillars: [Pillar] = [0.0, 180.0].flatMap { turn in
+        let spokeB = GearSpec.b1.firstSpoke * 180 / .pi + 90
+        let feet: [(name: String, anticlockwiseOfB: Double, radius: Double)] = [
+            ("1", 3.9, 59.5),                                             // measured on the CT [PAK2018] (step 51)
+            ("2", 15.9, GearSpec.b1.rimInnerRadius! + shortDepth / 2),   // CT's angle; 56.0 out on the CT, moved onto the drawn rim (step 52)
+        ]
+        return feet.map { foot in
+            Pillar(name: "short \(turn == 0 ? "B" : "D")\(foot.name)",
+                   position: PlanePoint.origin.moved(foot.radius, clockwiseFromTwelve: spokeB + turn - foot.anticlockwiseOfB),
+                   isLong: false, height: shortHeight, shoulderHeight: shortShoulder, width: shortWidth, depth: shortDepth,
+                   provenance: turn == 0 ? .measured("on Fragment A's CT [PAK2018] (step 51)")
+                                         : .chosen("the pair at Spoke B turned half round: none survives at Spoke D"))
         }
     }
 

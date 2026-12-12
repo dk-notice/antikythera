@@ -27,11 +27,11 @@ import Testing
         }
     }
 
-    /// The Strap's 11° [F2021-SI p.37] against the short pillars that survive: the two at
-    /// Spoke B have their middle 9.7° ± 2° anticlockwise of the spoke on the CT, so the drawn
-    /// pair's middle stands within 2° of that. While the pillars stand under the Strap's corners
-    /// this moves with `FrontLayoutTests`' 11°; once step 52 puts them at their places on the CT,
-    /// it is what holds their direction.
+    /// The short pillars at Spoke B where the CT has them (step 52): their middle 9.7° ± 2°
+    /// anticlockwise of the spoke, as the Strap's 11° [F2021-SI p.37] has it, and 12.6 ± 0.4 mm
+    /// apart; the one nearer the spoke within 0.5 mm of its foot. The other is at its foot's
+    /// angle, but moved out onto the drawn rim (`FrontLayout.shortPillars`), so only its
+    /// direction is held.
     @Test func shortPillarsAtSpokeBMeetInTheCTsDirection() throws {
         let pair = FrontLayout.shortPillars.filter { $0.name.hasPrefix("short B") }
         try #require(pair.count == 2)
@@ -39,6 +39,12 @@ import Testing
         let direction = atan2(middle.x, middle.y) * 180 / .pi
         let anticlockwiseOfB = FrontGearLayout.spokeDirection(1) - direction
         #expect(abs(anticlockwiseOfB - 9.7) <= 2.0, "the pair's middle is \(anticlockwiseOfB)° from Spoke B")  // [PAK2018], step 51
+        let apart = pair[0].position.distance(to: pair[1].position)
+        #expect(abs(apart - 12.6) <= 0.4, "the pair is \(apart) mm apart")  // [PAK2018], step 51
+        let spokeB = FrontGearLayout.spokeDirection(1)
+        let foot = PlanePoint.origin.moved(59.5, clockwiseFromTwelve: spokeB - 3.9)  // [PAK2018], step 51
+        #expect(pair.contains { $0.position.distance(to: foot) <= 0.5 })
+        #expect(pair.contains { abs(spokeB - 15.9 - atan2($0.position.x, $0.position.y) * 180 / .pi) <= 1 })  // [PAK2018], step 51
     }
 
     /// The short pillars' section: the cleaner of the two at Spoke B is 4.8 ± 0.4 mm across the
