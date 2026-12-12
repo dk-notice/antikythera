@@ -728,10 +728,10 @@ video. Published and replica knobs run about 3 to 10 cm across, by eye. The knob
 
 Friction and lubrication: the gears lie face to face, and "in order to overcome friction, it is
 likely that the surfaces of the gears were highly polished and well lubricated" \[FJ2012 §2.4.1\];
-a 1.1 mm hole drilled inside a bearing in one of b1's spokes is "possibly part of a lubrication
+a 1.1 mm hole drilled outwards from a bearing ring set in one of b1's spokes is "possibly part of a lubrication
 system, though we advance this idea with some diffidence" \[FJ2012 §2.6\]. The 2021 team lists
 friction and lubrication as future research \[F2021-SI §5.5.3\]; ASCE2014 suggests grease in
-the cavities behind a back pointer, among other readings \[ASCE2014 note 12\]. No residue is
+the cavities in a spiral pointer's cap, among other readings \[ASCE2014 note 12\]. No residue is
 reported. Nothing of this is drawn.
 
 ## Disputes and alternative reconstructions

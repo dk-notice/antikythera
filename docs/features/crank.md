@@ -97,7 +97,7 @@ overflow.
   depth, the axle through the pin and ending inside the neck), `CrankTests` (a1's 223/48 turns and 17532/223 days a turn, exactly; a1's tips mid-gap of
   b1's where they meet; a1 clear of everything on b1's front and below the Circular Plate),
   `CrankMeshTests` (a1's drawn mesh, placed as the window places it, its tips in b1's gaps; the
-  knob's material following the setting, nothing else changing),
+  the knob's material following the setting, its mesh and place the same in both),
   `CrankKnobTests` (a whole circle dragged sends exactly one turn),
   `ControlChannelTests/crankAndSideView` (`crank` over the socket, 223 turns being exactly 48
   years; odd fractions staying on the crank's grid; `view side`), `LaunchOptionsTests`

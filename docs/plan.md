@@ -182,7 +182,7 @@ The whole machine:
   For step 47: what else the CT showed (a block inside e4's ring, square holes in the gears,
   the lug's place, a1's place). The docs pictures that show the crank, the hub or the back
   gearing were not re-made (`docs/tweaks.md`, the second light session before step 50). The
-  knob's design is to be looked at again (owner, 2026-12-12: `docs/ideas.md`).
+  knob's design was looked at again in step 48.
 - **47 — The surviving fittings with measured sizes** (owner, 2026-12-11; split from the
   crank's handle at its proposal, recommended, owner OK'd, 2026-12-12): done (table below).
   What it found: the block inside e4's ring stands beside k1, 54° round from it at its depth,
