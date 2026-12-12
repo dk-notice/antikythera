@@ -24,7 +24,10 @@ import simd
         }
         let mercuryFace = FrontDial.ringFront
         // The golden sphere sits on the Sun's pointer: one part, from the pointer's back to the sphere's top.
+        // The rays lie in the pointer's layer, a hair forward, under the sphere's top.
         let sun = centered("sun pointer", FrontDial.sunMiddle, FrontDialLayout.sunPointer.thickness)
+        let rays = centered("sun's rays", FrontDial.sunRaysMiddle, FrontDialLayout.sunPointer.thickness)
+        precondition(rays.back >= sun.back && rays.front < FrontDial.sunSphereTop, "the rays lie within the Sun's layer")
         let sphere = centered("little golden sphere", FrontDial.sunSphereMiddle, FrontDialLayout.sunSphereDiameter)
         var layers = [Layer(name: "stones", back: mercuryFace, front: mercuryFace + FrontDialLayout.stoneHeight),
                       centered("date pointer", FrontDial.dateMiddle, FrontDialLayout.datePointer.thickness),
@@ -52,6 +55,7 @@ import simd
             #expect(upper.back - lower.front > FrontDial.gap - 1e-9, "\(upper.name) over \(lower.name)")
         }
         #expect(FrontDial.displayOrder.last == "mercury")
+        #expect(FrontDial.armCount == 4, "four arms to a ring [F2021 Fig. 5c, d]")
     }
 
     /// With neither optional pointer fitted, the Sun's and Moon's parts aren't lifted. (The
@@ -86,7 +90,7 @@ import simd
     /// b0 and the Dragon Hand each sit on the end of a central tube with a hole for what passes up
     /// through it (step 19b): b0's round the central arbor, the Dragon Hand's round the mean Sun's
     /// tube, each just clear of it and inside its own tube's bore; and nothing of either mesh lies
-    /// inside its hole. The Dragon Hand's hub is wider than the nodes' tube, so it stands on it.
+    /// inside its hole. The Dragon Hand's disc is wider than the nodes' tube, so it stands on it.
     @Test func b0AndTheDragonHandHaveHolesForWhatPassesThrough() {
         let b0Bore = FrontDial.b0Bore, hub = FrontDialLayout.dragonHub
         #expect(b0Bore > BackLayout.centralArborRadius && b0Bore <= FrontGearLayout.tubeBore(.meanSun) + 1e-9)
@@ -128,7 +132,11 @@ import simd
         #expect(bottom - below > 0.01 && bottom - below < 0.05, "the spacer \(bottom - below) mm above \(layers[layers.count - 2].name)")
         let radii = FrontDialLayout.moonSpacerRadii, gap = FrontDial.gap
         #expect(radii.lowerBound - FrontGearing.gear("b0").spec.tipRadius >= gap)
-        #expect(radii.lowerBound - FrontDialLayout.dragonHub.upperBound >= gap)
+        // The Dragon Hand's disc reaches past the spacer, which stands on it, and stays under
+        // the cylinder, which hides it from the front (step 42).
+        #expect(FrontDialLayout.dragonHub.upperBound - radii.upperBound >= 1)
+        #expect(FrontDialLayout.dragonHub.upperBound < FrontDialLayout.moonCylinderRadius - FrontDialLayout.moonCylinderWall)
+        #expect(radii.lowerBound - FrontDialLayout.lunarDayHub(dragonHand: fitted.dragonHand).upperBound >= gap)
         let opening = FrontDialLayout.q1Opening
         let q1Corner = (opening.halfWidth * opening.halfWidth + opening.along.upperBound * opening.along.upperBound).squareRoot()
         #expect(radii.lowerBound - q1Corner >= gap, "q1's hole inside the spacer")

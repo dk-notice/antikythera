@@ -8,7 +8,7 @@ import simd
 /// calendar ring turned in its sink with its peg in a hole (`plateItems`); with the ring display
 /// (`Plate.display`), the 2021 display's rings and everything resting on them: the planets'
 /// stones and synodic marks, the eclipse-limit triangles and the Age of the Moon scale, the Date
-/// pointer and the Sun's pointer on their posts, the golden sphere (`displayItems`); with its own
+/// pointer and the Sun's pointer on their posts, the golden sphere in its rays (`displayItems`); with its own
 /// plates entry, the Earth's dome on the Moon phase cylinder, which covers the phase gearing
 /// (`domeItems`, step 26c); and always, the parts on the central arbor and tubes: the Moon phase
 /// cylinder with its pointer and phase sphere, the lunar-day pointer, the Dragon Hand, b0 and q1
@@ -51,7 +51,10 @@ struct FrontDial {
     /// the sub-plate behind the plate (`CircularPlateLayout.subPlateSpan`) by `armGap`.
     static let ringThickness = 0.3  // chosen (step 6b)
     static let armThickness = 0.2, armGap = 0.1  // chosen (step 28)
-    static let armWidth = 1.5, armCount = 3  // chosen (step 28)
+    /// Four arms to a ring, as [F2021 Fig. 5c, d] draw Venus's and Mercury's (step 42; three
+    /// from step 28, chosen).
+    static let armWidth = 1.5  // chosen (step 28)
+    static let armCount = 4    // chosen: as [F2021 Fig. 5c, d] draw them (step 42)
     /// How far the hub round each ring's tube reaches beyond the tube (chosen, step 28).
     static let hubRim = 0.8
     static var ringsProud: Double {
@@ -131,6 +134,10 @@ struct FrontDial {
     static var sunMiddle: Double {
         dateMiddle + FrontDialLayout.datePointer.thickness / 2 + gap + FrontDialLayout.sunPointer.thickness / 2
     }
+    /// The Sun's rays, in the pointer's layer and as thick, a hair (0.02 mm, as between the back
+    /// gears' faces) nearer the front, so the star's faces and the pointer's aren't in one plane,
+    /// where they would flicker (chosen, step 42).
+    static var sunRaysMiddle: Double { sunMiddle + 0.02 }
     static var sunSphereMiddle: Double { sunMiddle + FrontDialLayout.sunPointer.thickness / 2 + FrontDialLayout.sunSphereDiameter / 2 }
     /// How far the Moon's parts reach below the cylinder's inside face, where the phase sphere's
     /// arbor lies when it is behind the disc; with the rod on the front the arbor, q1 and b0 stand
@@ -235,6 +242,8 @@ struct FrontDial {
     /// its squared end in the Moon phase cylinder.
     private let datePointer: Part, dateRiser: Part, sunPointer: Part, sunPost: Part
     private let sunSphere: Part
+    /// The Sun's rays, a flat star in the pointer's layer under the sphere (step 42).
+    private let sunRays: Part
     private let moonPointer: Part, arbor: Part, arborEnd: Part
     /// The lunar-day pointer, with the 354 ring only, its hub riding on the nodes' tube with the
     /// Dragon Hand fitted, else on the mean Sun's (`FrontDialLayout.lunarDayHub`). Its train isn't
@@ -357,6 +366,8 @@ struct FrontDial {
                           material: .darkPaleBronze, name: "true Sun pointer")
         sunSphere = Part(mesh: try renderer.upload(SphereShape.mesh(radius: FrontDialLayout.sunSphereDiameter / 2)),
                          z: Self.sunSphereMiddle, material: .gold, name: "little golden sphere")
+        sunRays = Part(mesh: try renderer.upload(SunRaysShape.mesh(thickness: FrontDialLayout.sunPointer.thickness)),
+                       z: Self.sunRaysMiddle, material: .gold, name: Connections.sunRays)
         moonPointer = Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.moonPointer)), z: Self.moonMiddle,
                            material: .darkBronze, name: "Moon pointer")
         lunarDayPointer = try Dictionary(uniqueKeysWithValues: [false, true].map { dragonHand in
@@ -457,6 +468,7 @@ struct FrontDial {
             draw(sunPointer, Self.turned(dials: dials.sunPointer, z: sunPointer.z)),
             draw(sunPost, Self.turned(dials: dials.sunPointer, z: sunPost.z, out: FrontDialLayout.sunSphereRadiusOut)),
             draw(sunSphere, Self.turned(dials: dials.sunPointer, z: sunSphere.z, out: FrontDialLayout.sunSphereRadiusOut)),
+            draw(sunRays, Self.turned(dials: dials.sunPointer, z: sunRays.z, out: FrontDialLayout.sunSphereRadiusOut)),
         ]
         // The stones lie on their rings; each opposition stone half way round from its planet's.
         for planet in Planet.Name.allCases {

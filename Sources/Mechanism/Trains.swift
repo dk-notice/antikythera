@@ -36,7 +36,7 @@ public enum Trains {
         /// Moon pointer and the phase sphere, which bring in the Moon phase cylinder that carries both.
         var ends: [String] {
             switch self {
-            case .sun: ["little golden sphere"]
+            case .sun: ["little golden sphere", Connections.sunRays]
             case .date: ["Date pointer"]
             case .moon: ["Moon pointer", "Moon phase sphere"]
             case .nodes: ["Dragon Hand"]

@@ -213,10 +213,12 @@ public enum FrontDialLayout {
     /// zodiac to the calendar scale [F2021-SI §6.4.2], to the end of the calendar's strokes.
     public static let datePointer = Pointer(from: FrontLayout.ring("date").innerRadius + 0.5, to: boundary + strokeLength,
                                             width: 2.0, thickness: 0.8)  // sizes chosen (step 6b)
-    /// The true Sun's pointer (the "ray" of the Back Cover Inscription [F2021]): from under its
-    /// sphere on the Sun ring across the zodiac, its degrees and names, to the boundary, short of the
-    /// calendar so it isn't taken for the Date pointer. Hypothetical.
-    public static let sunPointer = Pointer(from: sunSphereRadiusOut, to: boundary - 0.3,
+    /// The true Sun's pointer ("with 'ray' and 'pointer'" [F2021 p.2]; the ray is `sunRays`):
+    /// through its sphere on the Sun ring and across the zodiac, its degrees and names, to the
+    /// boundary, short of the calendar so it isn't taken for the Date pointer. [F2021 Fig. 7]
+    /// draws its inner end about 35 mm out, at the Moon's drum, not at the sphere (step 42;
+    /// until then it started under the sphere). Hypothetical.
+    public static let sunPointer = Pointer(from: 35.0, to: boundary - 0.3,  // inner end chosen: as [F2021 Fig. 7] draws it (step 42)
                                            width: 1.6, thickness: 0.8)  // sizes chosen (step 6b)
     /// Budiselic et al.'s lunar-day pointer, turned by their train on b1 [BTDR2020 part 2], which
     /// isn't drawn (owner, 2026-12-07), reaching the calendar's strokes as the Date pointer does.
@@ -232,10 +234,18 @@ public enum FrontDialLayout {
     /// The Moon pointer: "surely indicated by a pointer attached to the Moon phase cylinder,
     /// though this part of the cylinder is missing" [F2021-SI pp.8–9]; "a finger fixed rigidly to
     /// the rim of the disc, extending along the radius through the Moon globe" [W2006 p.328]. From
-    /// the middle of the rim's wall out to the zodiac's boundary (step 40; until then it ran from
-    /// the center and carried the sphere).
-    public static let moonPointer = Pointer(from: moonCylinderRadius - moonCylinderWall / 2, to: boundary - 0.3,
-                                            width: 2.0, thickness: 0.8)  // sizes chosen (step 6b)
+    /// the middle of the rim's wall (step 40; until then it ran from the center and carried the
+    /// sphere) out onto the zodiac's degree strokes, `centralPointerReach` (step 42; until then
+    /// across the zodiac to its boundary, chosen).
+    public static let moonPointer = Pointer(from: moonCylinderRadius - moonCylinderWall / 2, to: centralPointerReach,
+                                            width: 2.0, thickness: 0.8)  // width and thickness chosen (step 6b)
+    /// How far the Moon pointer and both ends of the Dragon Hand reach: "68.7 mm long", the
+    /// pointers of the 2012 model [FJ2012 §2.8], which ends them about 2 mm onto the zodiac's
+    /// 3 mm degree strokes. [F2021 Fig. 7] draws all three tips there: 68.3 to 68.8 mm, by eye
+    /// at 7.89 pixels a millimeter (the dial's 81 mm edge is 639 pixels) (step 42). That paper's
+    /// width and thickness, 2.0 and 1.2 mm, are its own model's planetary pointers' and not
+    /// taken: the figure draws rods about 1.5 mm across (owner, 2026-12-11).
+    public static let centralPointerReach = 68.7  // [FJ2012 §2.8]
 
     // MARK: The Moon phase cylinder
 
@@ -334,9 +344,18 @@ public enum FrontDialLayout {
     }
 
     /// The true Sun's "little golden sphere" [F2021-SI p.5] on the middle of its ring.
-    /// Its size isn't published. Hypothetical.
-    public static let sunSphereDiameter = 3.0  // chosen: not published (step 6b)
+    /// Its size isn't published: [F2021 Fig. 7] draws it 4.4 to 5 mm across (35 to 40 pixels at
+    /// 7.89 a millimeter), in a collar about 6 mm across (step 42; until then 3.0). Hypothetical.
+    public static let sunSphereDiameter = 5.0  // chosen: as [F2021 Fig. 7] draws it (step 42)
     public static let sunSphereRadiusOut = (FrontLayout.ring("sun").innerRadius + FrontLayout.ring("sun").outerRadius) / 2
+    /// The Sun's rays: the Sun "portrayed with a 'ray', as in many mediaeval astronomical clocks"
+    /// [F2021-SI p.9], named apart from its pointer ("with 'ray' and 'pointer'" [F2021 p.2]).
+    /// [F2021 Fig. 7] draws a ring of short pointed rays round the sphere: about 16, from a
+    /// collar about 6 mm across to tips 4.4 to 5.4 mm from the sphere's middle, by eye. Here a
+    /// flat star in the pointer's layer, the sphere on its middle. Hypothetical.
+    public static let sunRayCount = 16     // chosen: as [F2021 Fig. 7] draws them (step 42)
+    public static let sunRaysRoot = 3.0    // chosen: as [F2021 Fig. 7] draws them (step 42)
+    public static let sunRaysTip = 5.0     // chosen: as [F2021 Fig. 7] draws them (step 42)
     /// The Moon's phase sphere, half silver and half dark, "about 6 mm" across [F2021-SI p.8], in
     /// the hole at the cylinder's edge, which touches the inner face of the rim [W2006 p.326]: its
     /// center the hole's (step 40; until then 20 mm out, chosen). With the rod on the front it
@@ -368,14 +387,17 @@ public enum FrontDialLayout {
     // MARK: The planets' stones, the Dragon Hand and the eclipse limits
 
     /// Each planet's marker: a polished stone with a smooth domed (cabochon) cut, round, on the
-    /// middle of its ring [F2021-SI §2.3.2]. Its size isn't published: as wide as the golden
-    /// sphere, and low, so the pointers pass over it. Hypothetical.
-    public static let stoneDiameter = 3.0  // chosen: not published (step 7b)
+    /// middle of its ring [F2021-SI §2.3.2]. Its size isn't published: [F2021 Fig. 7] draws
+    /// balls about 3.8 mm across (30 pixels at 7.89 a millimeter); here 3.6, the widest that
+    /// leaves a clear rim each side on Mercury's ring, 4.4 mm wide (step 42; until then 3.0),
+    /// and low, so the pointers pass over it. Hypothetical.
+    public static let stoneDiameter = 3.6  // chosen: near [F2021 Fig. 7]'s, to fit Mercury's ring (step 42)
     public static let stoneHeight = 1.0    // chosen: not published (step 7b)
     /// On Mars's, Jupiter's and Saturn's rings, "very small stones mark oppositions to distinguish
     /// between planetary rings" [F2021-SI Fig. S24]: opposite the planet's stone, where the Sun
-    /// stands when the planet is at opposition.
-    public static let oppositionStoneDiameter = 1.2  // chosen: not published (step 7b)
+    /// stands when the planet is at opposition. About 1.7 mm across on [F2021 Fig. 7] (14 pixels;
+    /// step 42, until then 1.2).
+    public static let oppositionStoneDiameter = 1.7  // chosen: as [F2021 Fig. 7] draws it (step 42)
     public static let oppositionStoneHeight = 0.5    // chosen: not published (step 7b)
     /// How far out a planet's stones sit: the middle of its ring.
     public static func stoneRadiusOut(_ planet: Planet.Name) -> Double {
@@ -388,19 +410,26 @@ public enum FrontDialLayout {
     }
 
     /// The Dragon Hand, double-ended through the center: the Head at the ascending node, the Tail
-    /// at the descending [F2021 Fig. 7]. Each end reaches the true Sun's ring, where the
-    /// eclipse-limit triangles are, so the hand is read against them. Its shape isn't published:
-    /// the Head ends in a broad arrowhead, the Tail in a fork. Hypothetical.
-    public static let dragonHand = Pointer(from: 0, to: FrontLayout.ring("sun").outerRadius - 0.5,
-                                           width: 1.6, thickness: 0.8)  // sizes chosen (step 7b)
+    /// at the descending [F2021 Fig. 7]. Each end reaches onto the zodiac's degree strokes, as
+    /// the Moon pointer does (`centralPointerReach`; step 42, until then the true Sun's ring,
+    /// chosen), passing over the eclipse-limit triangles it is read against. Its shape isn't
+    /// published: the Head ends in a broad arrowhead, the Tail in a fork. (The figure draws an
+    /// arrowhead on both ends; the fork is kept so the ends can be told apart: owner, 2026-12-11.)
+    /// Hypothetical.
+    public static let dragonHand = Pointer(from: 0, to: centralPointerReach,
+                                           width: 1.6, thickness: 0.8)  // width and thickness chosen (step 7b)
     public static let dragonHeadWidth = 4.0     // chosen (step 7b)
     public static let dragonHeadLength = 4.0    // chosen (step 7b)
     public static let dragonTailFork = 2.0      // chosen (step 7b): the notch's depth
-    /// The Dragon Hand's hub, a ring fixed on the end of the nodes' tube: its hole that tube's
-    /// bore, which the mean Sun's tube passes up through to b0; its wall 1.0 mm round the tube, as
-    /// the lunar-day pointer's (step 19b).
+    /// The Dragon Hand's disc, fixed on the end of the nodes' tube, as [F2021 Figs. 5b, 6f] draw
+    /// it (step 42; from step 19b a hub 1.0 mm round the tube): its hole that tube's bore, which
+    /// the mean Sun's tube passes up through to b0. On Fig. 6f it is about 0.61 of the drum
+    /// across (280 pixels against 460, in perspective, by eye): 36 mm on this 60 mm drum, so it
+    /// reaches past the Moon phase cylinder's spacer, which stands on it. From the front the
+    /// cylinder hides it.
+    public static let dragonDiscRadius = 18.0  // chosen: as [F2021 Fig. 6f] draws it against the drum (step 42)
     public static var dragonHub: ClosedRange<Double> {
-        FrontGearLayout.tubeBore(.nodes)...(FrontGearLayout.tubeRadius(.nodes) + 1.0)  // chosen (step 19b)
+        FrontGearLayout.tubeBore(.nodes)...dragonDiscRadius
     }
 
     /// The eclipse-limit triangles on the true Sun's ring, either side of its pointer [F2021
