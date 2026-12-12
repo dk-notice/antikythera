@@ -92,8 +92,10 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   46**; 2026-12-11, step 38): step 38 re-made `front-gearing.png` and `main-drive-wheel.png`.
   Not re-made, and not checked for how much they differ: the other pictures that show the
   gearing between b1 and the Strap or the tubes (`exploded-view.png`, `cutaway-view.png`,
-  `one-train.png`, `labels.png`, both `circular-plate` pictures, `layout-train-moon.svg`). To
-  do: re-make each with its page's recipe.
+  `one-train.png`, `labels.png`, `layout-train-moon.svg`). To
+  do: re-make each with its page's recipe. Step 39 re-made both `circular-plate` pictures and
+  moved the superior planets' gears, which show in the same four pictures and in any drawing
+  of Mars's, Jupiter's or Saturn's train.
 - **One-train view leaves out a part's small fixings** (**Planned: the light session before step 46**; 2026-12-11, step 36's review): it draws a
   train's parts and what holds them (`Trains.drawn`), so nothing held by nobody else is drawn:
   the pillars' retaining pins, the cross pin of r1's arbor, the pin through Spoke D's block (step 38), the rivets joining Venus's disk to

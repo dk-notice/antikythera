@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 38a done, the back half with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 39 (the superior planets' gears at their full size); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 39 done, the back half with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 40 (the Moon phase cylinder as Fragment C has it); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -118,42 +118,24 @@ The front half, from the back forwards:
   apart (0.02 mm, as step 33's back gears) the exploded view's order test passes, so its front
   half was not reworked; step 43 still settles how packed layers come apart. Mercury's idler's
   and pin gear's arbors now end 1.0 mm in front of the Strap, near Spoke B, inside the space of
-  the Circular Plate's first layer: step 39, which tries Mars's train in that layer, must keep
-  clear of them (`CircularPlateLayoutTests/nothingCollides` has them). Other pictures that show
+  the Circular Plate's first layer, which step 39 left to the true Sun's follower
+  (`CircularPlateLayoutTests/nothingCollides` has them). Other pictures that show
   this gearing were not re-made (`docs/tweaks.md`, the light session before step 46).
   Looked at again after the merge (2026-12-11), one train at a time and exploded: the
   D-plate's round end and its narrowing were seen from behind; its lobe end, the idler's
   bearing and the letters were not, until step 38a drew the plate alone: its whole outline, both
   holes and the letters, which read "ME" from the front; both exploded-view
   bugs were seen (`docs/bugs.md`).
-- **39 — The superior planets' gears at their full size, if they fit** (owner, 2026-12-10, from
-  a review of the gears against the reference set): Mars's train is drawn at module 0.38 and
-  Jupiter's slot and output gears at 0.40, finer than any surviving gear (0.42 to 0.58 [F2021-SI
-  Table S8]), because step 7e's layers put Mars's train beside Jupiter's slot gear. F2021-SI
-  Fig. S23a draws every one of these gears at about 0.5 (measured against the plate's edge, by
-  eye: Saturn's 86 about 22 mm in radius, Mars's 80 about 20, Jupiter's 65 about 16.6, Mars's 38
-  about 9.7) in the places ours have, so the difference is the layers, which the text doesn't
-  give (five between the Strap and the plate [F2021-SI §6.2.2]). To try: Mars's train in layer
-  1 beside the true Sun's follower, leaving Jupiter's slot and output gears alone in layer 3; in
-  plan the gears' circles then clear at 0.5 (arithmetic only). It breaks a rule of step 7e's own
-  stud design, chosen, not published: Mars's pin gear must be the one nearer the plate
-  (`CircularPlateLayout.slotLayer`, `studHubRadius`), so the studs are reopened with it. The 2021
-  model's own layer order is partly known (step 30,
-  [research.md](research.md#dimensions-and-rendering-references)): [F2021 Fig. 6b] shows every
-  slot gear on the Strap's side of its pin gear, where ours has Saturn's the other way round,
-  and each stud ending in a pinned boss; the rest would need Supplementary Video S1 (in
-  hand, below). Done when the search, rerun with the follower's layer allowed, either gives modules
-  inside the surviving range, or shows none fits and `circular-plate.md` says why. The front
-  pictures are re-approved if anything moves.
-  - The paper's three videos are in hand since 2026-12-11, as screen recordings (owner;
-    `ASSETS.md`). Claude proposed (2026-12-10), not yet agreed: the layers follow the 2021
-    model where Video S1 shows them (it adds the Circular Plate's gears planet by planet from
-    about 0:40 to 1:40); the step's proposal reads it first.
-  - **Jupiter's pin gear straight out along Spoke B** (owner, 2026-12-11, from the
-    line-by-line reading), as [F2021-SI Fig. S23a] draws it and its caption says ("outputs
-    aligned on the spokes of b1"), not turned 235° (chosen, step 7e). Tried and undone:
-    Jupiter's 45 and 43 then overlap by 0.21 mm, so it goes in with this step's new layers; if
-    no layer order clears it, `circular-plate.md` says why.
+- **39 — The superior planets' gears at their full size** (owner, 2026-12-10): done (table
+  below). What it found: Video S1 shows the 2021 model's order (every slot gear on the Strap's
+  side of its pin gear, Saturn's output nearest the plate), not the layer of each gear, and
+  contradicts the layer this step was to try; in that order the gears fit at modules 0.46 to
+  0.50 ([circular-plate.md](features/circular-plate.md),
+  [research.md](research.md#dimensions-and-rendering-references)). The other pictures that show
+  this gearing were not re-made (`docs/tweaks.md`, the light session before step 46).
+  - Claude proposed (2026-12-11), not yet agreed: each stud's end as [F2021 Fig. 6b] and Video
+    S1 draw it, a boss with a pin across it, as the pillars' ends got in step 36. In no step;
+    it would fit the light session before step 46 if small, or step 45's audit.
 - **40 — The Moon phase cylinder as Fragment C has it** (owner, 2026-12-10, noticed in step 28;
   rewritten the same day from the text, under the reference set): today the sphere rides on the
   Moon pointer, 20 mm out (`FrontDialLayout.moonSphereRadiusOut`, chosen at step 6b), and the
@@ -571,6 +553,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 37 | Back markings corrected: Saros cells 214 and 219 keep their Σ and Η with no index line, F2014's stand-ins "3" and "4" no longer engraved [F2014-SI p.5]; the Saros dial's four fiducial marks inside its innermost turn, the one at 3 o'clock surviving and three presumed [J2020 §2; IAM2016 pp.188–189; IJ2019 Fig. 1]; a test holding the Back Plate Inscription's clearance band to its bars as drawn. The Saros scale's last strip kept, after measuring Iversen's drawing ([back-dials-3d.md](features/back-dials-3d.md), [eclipse-glyphs.md](features/eclipse-glyphs.md), [back-plate-inscription.md](features/back-plate-inscription.md)) |
 | 38 | The gearing between b1 and the Strap as the 2021 text has it: r1 over Spoke D and Mercury's 20 over Spoke B [F2021-SI Fig. S21a, Fig. S22 caption], Mercury's 89, 40 and 20 at module 0.51; the nine tubes spaced evenly to 8.8 mm with 0.5 mm walls; Venus's disk on r1 and the D-plate on the Strap, a hair apart [F2021-SI §5.4]; the D-plate round about r1 and narrowing to the idler's lobe [F2021-SI Fig. S14]; the mean Sun's bar forked astride Spoke D's block and pinned through its hole [F2021-SI §6.2.6; F2021 Fig. 5a]; Mercury's two arbors through the Strap [F2021-SI §6.2.8] ([front-gearing.md](features/front-gearing.md), [circular-plate.md](features/circular-plate.md)) |
 | 38a | Show or hide single parts, a debugging aid: `parts only\|hide\|all` over the control channel and `--parts` for `--render`, by the names `Connections` gives every drawn part; not in the window's panels, not kept between launches ([single-parts.md](features/single-parts.md)). The D-plate drawn alone: its outline, both holes and its letters seen. |
+| 39 | The superior planets' gears at their full size: the layers behind the Circular Plate in the 2021 model's order as Supplementary Video S1 shows it (each pin gear at the plate on a hub, its slot gear towards the Strap; Saturn's pair turned round), Jupiter's pin gear on Spoke B, modules 0.46 to 0.50 where Mars's train had 0.38 and Jupiter's slot and output gears 0.40 ([circular-plate.md](features/circular-plate.md)) |
 
 ## Batch-end checks
 
