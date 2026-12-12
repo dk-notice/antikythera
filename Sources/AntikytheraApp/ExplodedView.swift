@@ -58,31 +58,76 @@ struct ExplodedView: Equatable {
     /// The amounts there are.
     static let amounts = Ramp.amounts
 
-    /// The parts, each moved (and a joining part stretched) to its exploded depth. `bounds` gives
-    /// each mesh's box in its own frame.
+    /// The parts, each moved (and a joining part stretched) to its exploded depth, laid out from
+    /// these same parts. `bounds` gives each mesh's box in its own frame.
     func parts(_ parts: [ScenePart], bounds: (MeshHandle) -> (min: SIMD3<Float>, max: SIMD3<Float>)) -> [ScenePart] {
         guard amount != 0 else { return parts }
-        let solids = parts.map { Self.solid(of: $0.item, named: $0.name, bounds: bounds($0.item.mesh)) }
-        let depths = Depths(layers: solids.filter { if case .layer = $0.shape { true } else { false } },
-                            joining: solids.filter { if case .joining = $0.shape { true } else { false } }, amount: amount)
-        // A crosswise part moves as the layer part it sits on does (the first of that name drawn),
-        // or, without it, with its own depth.
-        var anchors: [String: Solid] = [:]
-        for (part, solid) in zip(parts, solids) where anchors[part.name] == nil { anchors[part.name] = solid }
-        return zip(parts, solids).map { part, solid in
+        return self.parts(parts, laidOut: Layout(parts, bounds: bounds))
+    }
+
+    /// The parts moved by a layout worked out once, from the same parts at another moment
+    /// (`MechanismScene` uses the epoch). When the parts don't match it one for one, they are
+    /// laid out afresh.
+    func parts(_ parts: [ScenePart], laidOut layout: Layout,
+               bounds: (MeshHandle) -> (min: SIMD3<Float>, max: SIMD3<Float>)) -> [ScenePart] {
+        guard amount != 0 else { return parts }
+        return self.parts(parts, laidOut: layout.fits(parts) ? layout : Layout(parts, bounds: bounds))
+    }
+
+    private func parts(_ parts: [ScenePart], laidOut layout: Layout) -> [ScenePart] {
+        let a = Float(amount)
+        return zip(parts, layout.changes).map { part, full in
             var part = part
-            var moved = solid
-            if case .crosswise = solid.shape, let anchor = Self.anchors[part.name].flatMap({ anchors[$0] }),
-               case .layer = anchor.shape {
-                moved = anchor
-            }
-            var change = depths.stretch(moved)
+            // Every move and stretch grows in step with the amount (`Layout`).
+            var change = matrix_identity_float4x4
+            change.columns.2.z = 1 + a * (full.columns.2.z - 1)
+            change.columns.3.z = a * full.columns.3.z
             if let slide = part.drawnBack {
                 let done = Float(min(1, amount / Self.boltsBackBy))
                 change.columns.3 += SIMD4(slide * done, 0)
             }
             part.item.transform = change * part.item.transform
             return part
+        }
+    }
+
+    /// Where each part goes fully apart: a move along b1's axis, and for a joining part a stretch
+    /// along it, in the parts' order. Partly apart, each move and stretch is that much of it: every
+    /// layer's shift is the amount × a sum of gaps and shared depths, and every other depth
+    /// follows the layers' shifts in step.
+    ///
+    /// Worked out from where the parts stand at one moment and kept while the date runs
+    /// (2026-12-12): which layers a shaft or pillar meets is judged by boxes that grow and shrink
+    /// as the parts turn (a disc's box is widest at 45°) or ride round on b1 and the lunar
+    /// table, so laid out afresh each frame, b1's brackets, a long pillar, the fixed gear's
+    /// rivets and the lunar table block's peg popped 1.5 to 3 mm back and forth
+    /// (`ExplodedViewTests/noPartJumpsAsTheDateRuns`). Every move is along the axis, so a part
+    /// turning about it keeps its depth, and the same change fits it at any angle.
+    struct Layout {
+        let names: [String]
+        let changes: [simd_float4x4]
+
+        init(_ parts: [ScenePart], bounds: (MeshHandle) -> (min: SIMD3<Float>, max: SIMD3<Float>)) {
+            let solids = parts.map { ExplodedView.solid(of: $0.item, named: $0.name, bounds: bounds($0.item.mesh)) }
+            let depths = Depths(layers: solids.filter { if case .layer = $0.shape { true } else { false } },
+                                joining: solids.filter { if case .joining = $0.shape { true } else { false } }, amount: 1)
+            // A crosswise part moves as the layer part it sits on does (the first of that name
+            // drawn), or, without it, with its own depth.
+            var anchors: [String: Solid] = [:]
+            for (part, solid) in zip(parts, solids) where anchors[part.name] == nil { anchors[part.name] = solid }
+            names = parts.map(\.name)
+            changes = zip(parts, solids).map { part, solid in
+                if case .crosswise = solid.shape, let anchor = ExplodedView.anchors[part.name].flatMap({ anchors[$0] }),
+                   case .layer = anchor.shape {
+                    return depths.stretch(anchor)
+                }
+                return depths.stretch(solid)
+            }
+        }
+
+        /// Whether these are the parts it was laid out from, one for one.
+        func fits(_ parts: [ScenePart]) -> Bool {
+            parts.count == names.count && zip(parts, names).allSatisfy { $0.name == $1 }
         }
     }
 

@@ -341,16 +341,36 @@ final class MechanismScene {
     /// The parts drawn: one train's or all, less those the evidence view hides, pulled apart by
     /// the exploded view (step 19a) from the parts left, so a train explodes on its own layers;
     /// with `labels`, each gear carrying its label (step 20b). `filter` (`PartFilter`, step 38a)
-    /// leaves single parts out last, so hiding one never moves another.
+    /// leaves single parts out last, so hiding one never moves another. The exploded layout is
+    /// worked out from the same parts at the epoch and kept while the date runs, so no part jumps
+    /// as the gears turn (`ExplodedView.Layout`).
     func shownParts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
                     options: ReconstructionOptions = .standard, evidence: EvidenceView = .off,
                     train: Trains.Output? = nil, exploded: ExplodedView, labels: Bool = false,
                     lettering: LetteringLanguage = .greek, only filter: PartFilter = .all) -> [ScenePart] {
-        var parts = parts(at: moment, plates: shown, options: options, train: train, restored: evidence.tint,
-                          lettering: lettering).filter(evidence.shows)
+        func drawn(at moment: Moment) -> [ScenePart] {
+            self.parts(at: moment, plates: shown, options: options, train: train, restored: evidence.tint,
+                       lettering: lettering).filter(evidence.shows)
+        }
+        var parts = drawn(at: moment)
         if labels { parts = labelled(parts) }
-        return exploded.parts(parts, bounds: renderer.bounds).filter(filter.shows)
+        guard exploded.amount != 0 else { return parts.filter(filter.shows) }
+        let key = ExplodedKey(plates: shown, options: options, evidence: evidence, train: train, lettering: lettering)
+        if explodedLayout?.key != key {
+            explodedLayout = (key, ExplodedView.Layout(drawn(at: Epoch.moment), bounds: renderer.bounds))
+        }
+        return exploded.parts(parts, laidOut: explodedLayout!.layout, bounds: renderer.bounds).filter(filter.shows)
     }
+
+    /// What the parts drawn depend on, besides the date: the exploded layout is kept while it
+    /// stays the same.
+    private struct ExplodedKey: Equatable {
+        var plates: Set<Plate>, options: ReconstructionOptions, evidence: EvidenceView, train: Trains.Output?
+        var lettering: LetteringLanguage
+    }
+
+    /// The last exploded layout, laid out at the epoch, with what it was laid out for.
+    private var explodedLayout: (key: ExplodedKey, layout: ExplodedView.Layout)?
 
     /// The parts with each gear's label on it (`GearLabels`), and each plate's and bracket's
     /// (`PartLabels`).
