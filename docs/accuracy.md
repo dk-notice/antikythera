@@ -6,6 +6,11 @@ on. They are rescored at step 48 (the parts audit, which gives measures 2 and 3 
 and at every batch's end checks (`docs/howto.md`, "Project-specific checks"), with a row added
 to the history at the end.
 
+**When to stop raising a score:** when the next item would take a session and raise its measure
+by less than a point, or what is left has no evidence to go on. The "Stop at" levels below are
+where that is expected to happen, rough guesses to be revised as later steps give more to go
+on.
+
 ## The scores
 
 | Measure | Score | To raise it a lot | Where to stop |

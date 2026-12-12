@@ -22,7 +22,8 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
   the batches likewise (owner, 2026-12-10). Letters (`27k`) belong to steps already built.
 - **Tweaks and bugs:** one that belongs to a planned step is marked "Planned: step N" in
   `docs/tweaks.md` or `docs/bugs.md` and named in the step; the rest are done in light sessions
-  (`/light-step`): two are planned before v0.6's checks (step 49) and one before v1.0's (step
+  (`/light-step`): three are planned before v0.6's checks (step 49: a count of chosen numbers
+  before step 47, then code and pictures) and one before v1.0's (step
   53); a batch's proposal can add one before its own.
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
   release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
@@ -62,7 +63,7 @@ line on exports (step 51) reads the evidence tags. Steps 28 to 48 before its che
 the 3–5 rule, kept together as one batch (owner, 2026-12-10), with a full `scripts/test.sh` run
 and a look at every reference picture after step 37, when the back half is done. Renumbered in
 whole numbers on 2026-12-10 (owner), and again on 2026-12-11 when the research passes added
-steps 33 and 38: that day's 33 to 36 became 34 to 37, and 37 and every later step moved up two. On 2026-12-11 again, after step 40, step 41 was added (owner) and every later step moved up one. On 2026-12-11 the fittings steps 46 and 47 were added before the audit (owner), and every later step moved up two.
+steps 33 and 38: that day's 33 to 36 became 34 to 37, and 37 and every later step moved up two. On 2026-12-11 again, after step 40, step 41 was added (owner) and every later step moved up one. On 2026-12-11 the fittings steps 46 and 47 were added before the audit (owner), and every later step moved up two. On 2026-12-12 batch 10, Fidelity II (steps 65–67), and steps 81 and 82 were added (recommended, owner OK'd): that day's 65 to 77 became 68 to 80, 78 became 83, and batches 10 to 12 became 11 to 13.
 
 - **30 — The open numbers settled:** done (table below). What it found is in
   [research.md](research.md#dimensions-and-rendering-references) and in the steps that use it:
