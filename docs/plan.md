@@ -124,7 +124,7 @@ The front half, from the back forwards:
   Looked at again after the merge (2026-12-11), one train at a time and exploded: the
   D-plate's round end and its narrowing were seen from behind; its lobe end, the idler's
   bearing and the letters were not, until step 38a drew the plate alone: its whole outline, both
-  holes and the letters, which read mirrored from the front (`docs/bugs.md`); both exploded-view
+  holes and the letters, which read "ME" from the front; both exploded-view
   bugs were seen (`docs/bugs.md`).
 - **39 — The superior planets' gears at their full size, if they fit** (owner, 2026-12-10, from
   a review of the gears against the reference set): Mars's train is drawn at module 0.38 and

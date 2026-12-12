@@ -247,8 +247,8 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   and the arbor's round half no wider than the square.
 - The letters "ME" can't be seen with the machine assembled: they are on the face
   soldered to the Strap. Drawn alone (`parts only D-plate, D-plate letters`,
-  [single-parts.md](single-parts.md)) they show, but read mirrored from the front
-  ([bugs.md](../bugs.md)). Whether they show in the exploded view, where the two plates part,
+  [single-parts.md](single-parts.md)) they show, and read "ME" from the front when the plate's
+  narrow end is up; they turn with b1, so at the epoch they are upside down. Whether they show in the exploded view, where the two plates part,
   wasn't looked at. FJ2012 §3.6.2 reads them on the gear and the disk instead; the 2021 text is followed.
 - One-train view draws a train's parts and what holds them, so it leaves out the pillars' pins,
   the arbor's cross pin, the bar's pin, the rivets and the letters, though it shows their holes

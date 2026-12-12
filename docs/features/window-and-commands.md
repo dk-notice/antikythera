@@ -167,7 +167,8 @@ scripts/control.sh defaults                  # every setting back to its default
 ```
 
 The commands are the ones in the tables above, plus `now`, `epoch`, `crank <turns>`,
-`view front|back|side`, `capture`, `readout`, `video` ([video.md](video.md)) and `about`; the
+`view front|back|side`, `capture`, `readout`, `video` ([video.md](video.md)), `parts`
+([single-parts.md](single-parts.md)) and `about`; the
 full list is `ControlCommand.swift`. Each prints the window's reply, one line such as
 `date -0204-08-11 20:51:00` (one line per reading for `readout`; `run 30` answers `running 30 days a second from <date>`,
 `stop` `stopped at <date>` or `not running; date <date>`), or a line starting `error:`

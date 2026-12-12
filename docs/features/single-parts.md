@@ -23,7 +23,8 @@ can be looked at. The D-plate lies under the Strap with r1 and Venus's disk behi
   name with a comma of its own (`Dial Plate catch, lower left`) is typed as it is.
 - A name no part has is refused, with the names that contain what was typed: `parts hide
   d-plat` answers `no part is named "d-plat": did you mean D-plate, D-plate letters?`.
-- The reply counts what is left: `parts hide Strap: 203 of 204 pieces drawn`. A name can stand
+- The reply counts what is left: `parts hide Strap: 203 of 204 pieces drawn` with the plates
+  hidden. A name can stand
   for several pieces (every `long pillar`), and all go together.
 
 It works on top of the other view settings: the plates, the one train and the evidence view
@@ -60,7 +61,8 @@ Hiding a part doesn't change the date, the gearing or any reading: the part is o
 - Not in the window's menus or Settings panel: only the control channel and `--render`.
 - Movies ignore it: `--video` refuses `--parts`, and the window's `video` command writes every
   part whatever `parts` says.
-- The flat drawings (`--layout`) and the printed lists (`--connections`, `--train`) ignore it.
+- The flat drawings (`--layout`) and the printed lists (`--connections`, `--train`) don't take
+  it: `--parts` is refused with anything but `--render`.
 - A part is hidden whole, by name: one of several pieces sharing a name can't be hidden alone.
 - The cutaway's cut faces and the evidence tint are drawn for what is left; nothing is ghosted.
 - Nothing in the window says that parts are hidden; `parts all` or `defaults` draws them again,

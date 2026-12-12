@@ -69,14 +69,6 @@ bugs: they are under "Known limits" on the feature's page in
   the automatic reset it needs both cycles to end within about half a month of each other. To
   decide in step 43's proposal: what the original did there (nothing published says), or leave
   it as a known limit.
-- **The D-plate's letters "ME" read mirrored from the front** (proposed for the light session
-  before step 46, not yet agreed; 2026-12-11, step 38a's check; seen in a window with `parts
-  only D-plate, D-plate letters`, `view front`, `camera 0 0 70 -20 15 0`, `capture`): they are
-  on the plate's front face, the one against the Strap, and seen from the front the E's arms
-  point left and the M comes second. Not seen before: the Strap covers them. First guess: the
-  letters are laid out as for a face read from the back, or turned by `onB1` in a way that
-  flips them (`FrontGearTrains`, `FragmentD.letters`). With English lettering ("45") not
-  looked at.
 - **In the exploded view Mercury's two arbors reach on past the Strap** (fits step 43, proposed
   there, not yet agreed; 2026-12-11, step 38's review; seen the same day in `train mercury`, `explode 1`, from the side): since step 38 the
   40's and the 20's arbors end 1.0 mm in front of the Strap, inside the depth of the Circular
