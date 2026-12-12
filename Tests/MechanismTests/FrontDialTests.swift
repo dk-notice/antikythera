@@ -221,7 +221,8 @@ import Testing
     @Test func sunRaysStandRoundTheSphere() {
         typealias L = FrontDialLayout
         #expect(L.sunRaysRoot > L.sunSphereDiameter / 2 && L.sunRaysTip > L.sunRaysRoot + 1)
-        #expect(L.sunSphereRadiusOut - L.sunRaysTip > FrontLayout.ring("venus").innerRadius)
-        #expect(L.sunSphereRadiusOut + L.sunRaysTip < FrontLayout.ring("mars").outerRadius)
+        let venus = FrontLayout.ring("venus"), mars = FrontLayout.ring("mars")
+        #expect(L.sunSphereRadiusOut - L.sunRaysTip > venus.innerRadius && L.sunSphereRadiusOut - L.sunRaysTip < venus.outerRadius)
+        #expect(L.sunSphereRadiusOut + L.sunRaysTip < mars.outerRadius && L.sunSphereRadiusOut + L.sunRaysTip > mars.innerRadius)
     }
 }

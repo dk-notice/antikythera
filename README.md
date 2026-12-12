@@ -40,7 +40,7 @@ What comes next: [the plan](docs/plan.md).
   the small Callippic, Games and Exeligmos dials, the Games dial's festivals engraved round it,
   their pointers following the spiral slots.
 - **The front:** the zodiac and the movable Egyptian calendar ring; the Date pointer; the true
-  Sun's pointer and golden sphere; the Moon's pointer with its half-silver sphere showing the
+  Sun's pointer and golden sphere in its ring of rays; the Moon's pointer with its half-silver sphere showing the
   phase; the five planets' rings with their colored stones; the optional Dragon Hand.
 - **The gearing:** b1, the main drive wheel, and every gear behind and in front of it, the Moon's
   pin-and-slot on its turning table, the planets' trains and the Circular Plate, all meshing as

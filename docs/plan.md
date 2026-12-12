@@ -143,13 +143,12 @@ The front half, from the back forwards:
   pictures draw the sphere's arbor on the drum's front, where Wright found it behind the disc;
   Wright's was built ([moon-cylinder.md](features/moon-cylinder.md)). The pictures that show
   the front's middle or the Front Cover were not re-made (`docs/tweaks.md`, the light session
-  before step 47). For step 42: the cylinder's spacer runs 10.5 to 12.5 mm from the axis, so
-  the Dragon Hand's disc should reach past that. For step 43: Carman & Di Cocco's gears go
+  before step 47). For step 43: Carman & Di Cocco's gears go
   inside the cylinder, between its disc and its rim's edge.
 - **42 — The front pointers and stones at Fig. 7's sizes** (owner, 2026-12-10): done (table
   below). What it found: on Fig. 7 the Moon pointer and both ends of the Dragon Hand end
-  68.3 to 68.8 mm out, on the zodiac's degree strokes, not at its inner edge, which is the
-  68.7 mm of FJ2012 §2.8's pointers; that length was taken with the paper as its source, its
+  68.3 to 68.8 mm out, on the zodiac's degree strokes (its inner edge is 66.54 mm out), as far as
+  the 68.7 mm of FJ2012 §2.8's pointers; that length was taken with the paper as its source, its
   width and thickness not (recommended, owner OK'd, 2026-12-11). The figure's sizes for the
   hypothetical parts (stones, golden sphere, rays, disc) are tagged chosen, since a render
   ranks below every written source

@@ -17,8 +17,8 @@ Draws the front dial as the 2021 model has it, moving with the date:
 - **The ring display** [F2021 Fig. 7]:
   - the narrow Date ring with its short Date pointer (the mean Sun), reaching over the zodiac to
     the calendar;
-  - the true Sun's ring with its "little golden sphere" and its pointer (hypothetical: the ring
-    pale bronze, the pointer gray);
+  - the true Sun's ring with its "little golden sphere" in a ring of rays and its pointer
+    (hypothetical: the ring pale bronze, the pointer gray, the sphere and rays gold);
   - the Moon pointer, on the cylinder's rim, and at the cylinder's edge a phase sphere 6 mm
     across, half silver and half dark, that turns on a rod along the pointer's radius to show
     the phase (or, as a setting, in a hole there, on an arbor behind the disc);
@@ -28,7 +28,7 @@ Draws the front dial as the 2021 model has it, moving with the date:
     ([ring-markings.md](ring-markings.md));
   - open rings, their faces flush, each held from behind by arms on its own output tube ("nested
     tubes with arms supporting the rings" [F2021], Fig. 6f), and each part that rests on a ring
-    held by it (step 28; the arms' number and sizes are ours).
+    held by it (step 28; four arms as [F2021 Fig. 5c, d] draw them, their sizes ours).
 
 ![The front dial at the epoch](front-dial.png)
 
@@ -51,7 +51,7 @@ now the Moon phase cylinder, [moon-cylinder.md](moon-cylinder.md).)*
 The second shows the calendar ring two days behind, as it stands before two missed leap steps
 are made. Leaving `front` out of `--plates` hides the Dial Plate and the calendar ring in its sink;
 leaving `display` out hides the ring display's rings and everything resting on them (the stones,
-the eclipse-limit triangles, the Date and Sun pointers on their posts, the golden sphere), to
+the eclipse-limit triangles, the Date and Sun pointers on their posts, the golden sphere and its rays), to
 show the gearing; leaving `dome` out hides the dome, to show q1 in the cylinder's disc.
 The parts on the central arbor and tubes stay: the Moon phase cylinder with its pointer and phase
 sphere, the lunar-day pointer and the Dragon Hand, and, with the 2021 phase gearing, b0 and q1. In a running window, `date`, `leap-step`, `step-ring`,
@@ -208,6 +208,9 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   `sunRaysStandRoundTheSphere` and `FrontDialShapeTests/sunRaysAreAClosedStar`: the Moon
   pointer and the Dragon Hand 68.7 mm out, on the zodiac's degree strokes; the rays round the
   sphere, a closed star of 16 points.
+  `FrontDialStackTests/sunRaysLieInTheSunsLayerOnFourArmedRings`: the rays a gap above the Date
+  pointer and under the sphere's top; behind Venus's ring the mesh lies along four quarter
+  directions only.
 - `ReferenceImageTests` (its case `front-quarter-year`) and `front-lunar-ring`, the same date with
   the 354 ring ([lunar-ring.md](lunar-ring.md)), re-approved with the planets' rings and stones
   (owner, 2026-12-07); `front-dragon-hand` ([planets.md](planets.md)). All three re-approved
@@ -262,7 +265,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   pointer's inner end and the Dragon Hand's disc are sized as [F2021 Figs. 6f, 7] draw them,
   by eye: no text gives them, and a render ranks below every written source
   ([research.md](../research.md#the-reference-set-which-source-settles-a-part)). The planets'
-  stones are 3.6 mm where the figure has about 3.8, to keep a rim on Mercury's 4.4 mm ring.
+  stones are 3.6 mm where the figure has about 3.8, to keep a rim of 0.4 mm on Mercury's band of the figure, 4.4 mm wide.
 - **The pointers are flat bars,** 1.6 or 2.0 mm wide and 0.8 mm thick (chosen), where Fig. 7
   draws round rods about 1.5 mm across, the Moon's a silver blade.
 - **The Dragon Hand's Tail ends in a fork.** Fig. 7 draws an arrowhead on both ends; the fork
@@ -303,14 +306,15 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 - **The Moon pointer and the Dragon Hand end 68.7 mm out** (recommended, owner OK'd,
   2026-12-11, step 42), about 2 mm onto the zodiac's 3 mm degree strokes: the length of the
   2012 model's pointers [FJ2012 §2.8], and where [F2021 Fig. 7] draws all three tips (68.3 to
-  68.8 mm, by eye). Until then the Moon pointer crossed the zodiac to 73.4 mm and the hand
+  68.8 mm, by eye). Until then the Moon pointer crossed the zodiac to 73.35 mm, just short of its boundary, and the hand
   ended on the Sun's ring, 49.4 mm, both chosen. FJ2012's width and thickness (2.0 × 1.2 mm)
   were not taken: they are its own model's planetary pointers'. The Sun's pointer keeps its
   reach, to the zodiac's outer boundary.
 - **The Sun's rays** (owner, 2026-12-11, step 42): the text names a "ray" apart from the
   pointer [F2021 p.2] and has the Sun "portrayed with a 'ray', as in many mediaeval
   astronomical clocks" [F2021-SI p.9]; Fig. 7 draws a ring of short rays round the sphere. A
-  part of its own, "Sun's rays", hypothetical as the sphere. Its shape and sizes, the 5 mm
+  part of its own, "Sun's rays", hypothetical as the sphere; nothing engraved on the Sun's
+  ring lies under it (`AgeOfTheMoonScaleTests/scaleStaysInItsPlaceOnTheRing`). Its shape and sizes, the 5 mm
   sphere, the 3.6 and 1.7 mm stones and the 36 mm disc follow the figures and are tagged
   chosen in `FrontDialLayout`.
 - Hypothetical pointers over the pale rings drawn darker gray, not pale, since pale on pale

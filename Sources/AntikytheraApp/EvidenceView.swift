@@ -34,7 +34,7 @@ struct EvidenceView: Equatable {
     /// The metal parts take their class's color, dark pointers its dark shade, so a pointer still
     /// reads against its plate. Engraving takes its class's dark shade, so it reads on any plate,
     /// but keeps its own where it survives (step 27e): the restored letters show blue, the
-    /// hypothetical markings gray. Stones, the golden and phase spheres keep their own colors,
+    /// hypothetical markings gray. Stones, the golden sphere with its rays and the phase sphere keep their own colors,
     /// which say what they are. The case's wood keeps its color where it survives and takes the others'
     /// where not, so the reconstructed rails show apart from the surviving walls (step 23a).
     static func tinted(_ material: Material, _ evidence: Evidence) -> Material {

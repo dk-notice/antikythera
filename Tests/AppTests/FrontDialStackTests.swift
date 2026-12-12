@@ -24,10 +24,8 @@ import simd
         }
         let mercuryFace = FrontDial.ringFront
         // The golden sphere sits on the Sun's pointer: one part, from the pointer's back to the sphere's top.
-        // The rays lie in the pointer's layer, a hair forward, under the sphere's top.
+        // (The rays lie within this layer: `sunRaysLieInTheSunsLayerOnFourArmedRings`.)
         let sun = centered("sun pointer", FrontDial.sunMiddle, FrontDialLayout.sunPointer.thickness)
-        let rays = centered("sun's rays", FrontDial.sunRaysMiddle, FrontDialLayout.sunPointer.thickness)
-        precondition(rays.back >= sun.back && rays.front < FrontDial.sunSphereTop, "the rays lie within the Sun's layer")
         let sphere = centered("little golden sphere", FrontDial.sunSphereMiddle, FrontDialLayout.sunSphereDiameter)
         var layers = [Layer(name: "stones", back: mercuryFace, front: mercuryFace + FrontDialLayout.stoneHeight),
                       centered("date pointer", FrontDial.dateMiddle, FrontDialLayout.datePointer.thickness),
@@ -55,7 +53,29 @@ import simd
             #expect(upper.back - lower.front > FrontDial.gap - 1e-9, "\(upper.name) over \(lower.name)")
         }
         #expect(FrontDial.displayOrder.last == "mercury")
-        #expect(FrontDial.armCount == 4, "four arms to a ring [F2021 Fig. 5c, d]")
+    }
+
+    /// The Sun's rays (step 42) lie in the Sun pointer's layer: a gap above the Date pointer,
+    /// and under the golden sphere's top. And each ring hangs on
+    /// four arms, a quarter turn apart [F2021 Fig. 5c, d]: behind Venus's ring, outside its hub,
+    /// the mesh lies along the four quarter directions and nowhere else.
+    @Test func sunRaysLieInTheSunsLayerOnFourArmedRings() {
+        let half = FrontDialLayout.sunPointer.thickness / 2
+        let dateFront = FrontDial.dateMiddle + FrontDialLayout.datePointer.thickness / 2
+        #expect(FrontDial.sunRaysMiddle - half - dateFront > FrontDial.gap - 1e-9)
+        #expect(FrontDial.sunRaysMiddle + half < FrontDial.sunSphereTop)
+        let behind = FrontDial.heldRing("venus").positions.filter {
+            Double($0.z) < -FrontDial.ringThickness / 2 - 1e-4 && Double(simd_length(SIMD2($0.x, $0.y))) > FrontDial.hub("venus").upperBound + 0.5
+        }
+        var quarters = Set<Int>()
+        for p in behind {
+            let degrees = Double(atan2(p.x, p.y)) * 180 / .pi
+            let quarter = (degrees / 90).rounded()
+            // Within the arm's half width of the quarter's direction, as seen from the center.
+            #expect(abs(Double(simd_length(SIMD2(p.x, p.y))) * sin((degrees - quarter * 90) * .pi / 180)) < FrontDial.armWidth / 2 + 1e-3)
+            quarters.insert((Int(quarter) + 4) % 4)
+        }
+        #expect(quarters == [0, 1, 2, 3])
     }
 
     /// With neither optional pointer fitted, the Sun's and Moon's parts aren't lifted. (The
@@ -136,7 +156,6 @@ import simd
         // the cylinder, which hides it from the front (step 42).
         #expect(FrontDialLayout.dragonHub.upperBound - radii.upperBound >= 1)
         #expect(FrontDialLayout.dragonHub.upperBound < FrontDialLayout.moonCylinderRadius - FrontDialLayout.moonCylinderWall)
-        #expect(radii.lowerBound - FrontDialLayout.lunarDayHub(dragonHand: fitted.dragonHand).upperBound >= gap)
         let opening = FrontDialLayout.q1Opening
         let q1Corner = (opening.halfWidth * opening.halfWidth + opening.along.upperBound * opening.along.upperBound).squareRoot()
         #expect(radii.lowerBound - q1Corner >= gap, "q1's hole inside the spacer")
@@ -148,7 +167,7 @@ import simd
     }
 
     /// b0 sits inside the Moon phase cylinder, meshing q1, and clears the parts on the central axis below
-    /// it, the lunar-day pointer's hub and the Dragon Hand's, with either fitted.
+    /// it, the lunar-day pointer's hub and the Dragon Hand's disc, with either fitted.
     @Test(arguments: [(false, false), (true, false), (false, true), (true, true)])
     func b0ClearsTheHubsBelowIt(_ fitted: (lunarDay: Bool, dragonHand: Bool)) {
         let lifts = FrontDial.lifts(lunarDay: fitted.lunarDay, dragonHand: fitted.dragonHand)

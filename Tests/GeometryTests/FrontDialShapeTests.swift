@@ -123,7 +123,7 @@ import simd
     }
 
     /// The Sun's rays: a closed star with as many tips as the layout says, each at the tips'
-    /// radius, the first along the pointer; as much bronze as a star of that outline.
+    /// radius, the first along the pointer; as much metal as a star of that outline.
     @Test func sunRaysAreAClosedStar() {
         typealias L = FrontDialLayout
         let rays = SunRaysShape.mesh(thickness: 0.8)

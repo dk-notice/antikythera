@@ -121,8 +121,8 @@ held by arms on its own tube ([front-dial.md](front-dial.md)), each turned to it
   ring, in the Astrologer's Board's stones [F2021-SI §2.3.2]: Mercury turquoise, Venus lapis
   lazuli, Mars reddish onyx, Jupiter a whitish crystal, Saturn obsidian. On Mars's, Jupiter's and
   Saturn's rings a stone 1.7 mm across opposite the planet's, as F2021-SI Fig. S24 marks
-  oppositions: it points at the Sun when the planet is at opposition. Sizes chosen, as
-  [F2021 Fig. 7] draws them (step 42; 3.0 and 1.2 mm until then).
+  oppositions: it points at the Sun when the planet is at opposition. Sizes chosen, near
+  [F2021 Fig. 7]'s 3.8 and 1.8 mm (step 42; 3.0 and 1.2 mm until then).
 - **The Dragon Hand:** two arms, the Head and the Tail, joined by a disc 36 mm across (on the
   end of the nodes' tube, which the mean Sun's tube passes up through; as [F2021 Figs. 5b, 6f]
   draw it, step 42; the Moon phase cylinder hides it from the front, and its spacer stands on
@@ -228,7 +228,8 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   - `FrontDialStackTests`: every front layer, stones to Moon pointer, clear of the next with and
     without the lunar-day pointer and the hand; the hand and triangles drawn only when fitted.
   - `ReferenceImageTests` case `front-dragon-hand` (the picture above at 640×400), approved
-    (owner, 2026-12-07).
+    (owner, 2026-12-07), re-approved with step 42's longer hand (owner, 2026-12-11); the picture
+    above was taken before step 42.
 - Rendered and looked at: the epoch; the cell 8 eclipse above; the Sun near 0° longitude, at the top, where the
   triangles point straight down at the center. A live window driven through `dragon-hand on`,
   `calendar-ring 354`, `planet-calibration exact`, a slanted `camera` and `capture`: every

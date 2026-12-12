@@ -344,7 +344,7 @@ public enum FrontDialLayout {
     }
 
     /// The true Sun's "little golden sphere" [F2021-SI p.5] on the middle of its ring.
-    /// Its size isn't published: [F2021 Fig. 7] draws it 4.4 to 5 mm across (35 to 40 pixels at
+    /// Its size isn't published: [F2021 Fig. 7] draws it 4.4 to 5.1 mm across (35 to 40 pixels at
     /// 7.89 a millimeter), in a collar about 6 mm across (step 42; until then 3.0). Hypothetical.
     public static let sunSphereDiameter = 5.0  // chosen: as [F2021 Fig. 7] draws it (step 42)
     public static let sunSphereRadiusOut = (FrontLayout.ring("sun").innerRadius + FrontLayout.ring("sun").outerRadius) / 2
@@ -352,10 +352,19 @@ public enum FrontDialLayout {
     /// [F2021-SI p.9], named apart from its pointer ("with 'ray' and 'pointer'" [F2021 p.2]).
     /// [F2021 Fig. 7] draws a ring of short pointed rays round the sphere: about 16, from a
     /// collar about 6 mm across to tips 4.4 to 5.4 mm from the sphere's middle, by eye. Here a
-    /// flat star in the pointer's layer, the sphere on its middle. Hypothetical.
+    /// flat star in the pointer's layer, the sphere on its middle. Nothing engraved on the
+    /// Sun's ring lies under it (`AgeOfTheMoonScaleTests`). Hypothetical.
     public static let sunRayCount = 16     // chosen: as [F2021 Fig. 7] draws them (step 42)
     public static let sunRaysRoot = 3.0    // chosen: as [F2021 Fig. 7] draws them (step 42)
     public static let sunRaysTip = 5.0     // chosen: as [F2021 Fig. 7] draws them (step 42)
+    /// The star's outline round the sphere's middle, counterclockwise seen from the front: a
+    /// tip, then the root halfway to the next tip; the first tip points along the pointer (+y).
+    public static func sunRaysOutline() -> [PlanePoint] {
+        (0..<2 * sunRayCount).map { k in
+            PlanePoint.origin.moved(k.isMultiple(of: 2) ? sunRaysTip : sunRaysRoot,
+                                    clockwiseFromTwelve: -Double(k) * 180 / Double(sunRayCount))
+        }
+    }
     /// The Moon's phase sphere, half silver and half dark, "about 6 mm" across [F2021-SI p.8], in
     /// the hole at the cylinder's edge, which touches the inner face of the rim [W2006 p.326]: its
     /// center the hole's (step 40; until then 20 mm out, chosen). With the rod on the front it
@@ -388,9 +397,9 @@ public enum FrontDialLayout {
 
     /// Each planet's marker: a polished stone with a smooth domed (cabochon) cut, round, on the
     /// middle of its ring [F2021-SI §2.3.2]. Its size isn't published: [F2021 Fig. 7] draws
-    /// balls about 3.8 mm across (30 pixels at 7.89 a millimeter); here 3.6, the widest that
-    /// leaves a clear rim each side on Mercury's ring, 4.4 mm wide (step 42; until then 3.0),
-    /// and low, so the pointers pass over it. Hypothetical.
+    /// balls about 3.8 mm across (30 pixels at 7.89 a millimeter); here 3.6, which leaves a rim
+    /// of 0.4 mm each side on Mercury's band of the figure, 4.4 mm wide, the narrowest (step 42;
+    /// until then 3.0), and low, so the pointers pass over it. Hypothetical.
     public static let stoneDiameter = 3.6  // chosen: near [F2021 Fig. 7]'s, to fit Mercury's ring (step 42)
     public static let stoneHeight = 1.0    // chosen: not published (step 7b)
     /// On Mars's, Jupiter's and Saturn's rings, "very small stones mark oppositions to distinguish

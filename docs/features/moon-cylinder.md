@@ -126,7 +126,7 @@ measured by eye at 7.9 pixels a millimeter from the dome's 12 mm radius), and no
 **Depths.** The rim is the lowest of the Moon's parts. It stands 0.3 mm above the golden sphere,
 or above the Dragon Hand or the lunar-day pointer when they are fitted
 (`FrontDial.moonReach`, `FrontDial.lifts`). With the Dragon Hand (the default) the disc's face is
-15.1 mm in front of the Dial Plate and the dome's top 28.1 mm.
+17.1 mm in front of the Dial Plate and the dome's top 30.1 mm.
 
 **Evidence.** The cylinder is drawn as surviving in both arrangements: the piece and its size
 are Fragment C's. The spacer, the pointer and the sphere are reconstructed, the dome hypothetical.
@@ -180,8 +180,9 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
   mention. The cited paper's words outrank a render (recommended, owner OK'd, 2026-12-11,
   step 40). On seeing it the owner chose the 2021 look for the default and this arrangement
   for a setting (owner, 2026-12-11; built in step 41).
-- The default follows the 2021 pictures for this one part, where the reference-set rule
-  otherwise never copies a render for a shape the text doesn't describe: no other model shows
+- The default follows the 2021 pictures for this part, where the reference-set rule
+  otherwise doesn't copy a render for a shape the text doesn't describe (step 42's rays, disc
+  and four arms are the other exceptions: [research.md](../research.md#the-reference-set-which-source-settles-a-part)): no other model shows
   the cylinder Wright's way, and the 2021 look is what people know (owner, 2026-12-11, step 41).
   The drum stays Fragment C's 60 mm in both.
 - With the rod on the front: the sphere at 25.2 mm, not Fig. 7's 28.8 mm, which would hang

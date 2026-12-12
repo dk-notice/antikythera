@@ -558,7 +558,7 @@ surviving) agree. What differs or is open:
   0.5 mm). The Dragon Hand's two tips 68.7 and 68.3 mm out and the Moon pointer's 68.8, about
   2 mm onto the zodiac's degree strokes, where FJ2012 §2.8's 68.7 mm pointers end: drawn at
   68.7. The Sun's pointer from 35.3 mm, at the drum's edge, to 75.6 (drawn from 35.0 to the
-  zodiac's boundary, 73.4, kept). The golden sphere 4.4 to 5.1 mm across in a collar about
+  zodiac's boundary, 73.35, kept). The golden sphere 4.4 to 5.1 mm across in a collar about
   6.0, with about 16 rays to 4.4 to 5.4 mm from its middle (drawn 5.0, 6.0, 16 and 5.0). The
   planets' markers about 3.8 mm across (drawn 3.6, to fit Mercury's ring) and the opposition
   markers 1.7 to 1.8 (drawn 1.7). Both ends of the Dragon Hand are arrowheads about 4.8 mm
@@ -695,8 +695,9 @@ take the first of these that says something, and cite it:
 5. **A measurement on a 2021 render** (F2021 Figs. 6–7, F2021-SI Figs. S24–S25): the layout of
    hypothetical parts only, not sizes, and a shape seen only in a render (the stepped ring
    heights in Fig. S24, say) is not copied. A size that follows a render is "chosen", and says
-   which figure (step 42's stones, golden sphere, rays and disc; the one shape copied is the
-   Moon phase cylinder's rod, owner, 2026-12-11).
+   which figure (step 42's stones and golden sphere). The shapes copied from a render, each
+   by the owner's decision of 2026-12-11: the Moon phase cylinder's rod (step 41), and the
+   Sun's ring of rays, the Dragon Hand's disc and four arms to a ring (step 42).
 6. **This project's own reading of the raw CT data** ("Depths and places on the CT"), marked
    as ours: a published expert reading of the CT outranks it (owner, 2026-12-11).
 7. **Chosen**, marked `// chosen`.

@@ -98,9 +98,9 @@ public enum PointerShape {
     }
 
     /// The Dragon Hand (`FrontDialLayout.dragonHand`): the Head (the ascending node) along +y
-    /// ending in a broad arrowhead, the Tail along −y ending in a fork, joined by a ring for a hub
+    /// ending in a broad arrowhead, the Tail along −y ending in a fork, joined by a disc
     /// (`FrontDialLayout.dragonHub`) that the central tubes pass up through. Each end starts in the
-    /// ring's wall, at its middle, so it meets the ring with no gap.
+    /// disc, at the middle of its width, so it meets the disc with no gap.
     public static func dragonHandMesh() -> Mesh {
         let hand = FrontDialLayout.dragonHand, hub = FrontDialLayout.dragonHub
         let w = hand.width / 2, reach = hand.to, wall = (hub.lowerBound + hub.upperBound) / 2

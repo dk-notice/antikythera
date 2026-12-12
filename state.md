@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 41 done, the Moon phase cylinder's two arrangements; next is step 42)
+Updated: 2026-12-11 (step 42 done, the front pointers and stones; next is step 43)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -102,22 +102,18 @@ Keeping it short without losing anything:
   plate than its slot gear; Saturn's pair turned round), Jupiter's pin gear on Spoke B, modules
   0.46 to 0.50 (recommended, owner OK'd, 2026-12-11:
   [circular-plate.md](docs/features/circular-plate.md)). It left the studs' pinned ends,
-  proposed and not yet agreed (`docs/plan.md`, step 39), and pictures for the light session
-  before step 47 (`docs/tweaks.md`). Step 40 done: the Moon phase cylinder as Wright found it in Fragment C,
-  Mercury's ring widened to meet it, the dome a half sphere on a collar, the Front Cover's
-  moulding 38.3 mm high (owner, 2026-12-11:
-  [moon-cylinder.md](docs/features/moon-cylinder.md), [case.md](docs/features/case.md)). Step 41 done: the cylinder's default the 2021 pictures'
-  look, a rod across the drum's front to the sphere on its face, and Wright's arrangement a
-  setting under Alternative reconstructions; the rod hypothetical, the one part that follows a
-  picture where the reference set has words (owner, 2026-12-11:
-  [moon-cylinder.md](docs/features/moon-cylinder.md)). Steps 40 and 41 left pictures for the
-  light session before step 47 (`docs/tweaks.md`).
-  Next: step 42 (the front pointers and stones at Fig. 7's sizes); then the rest of batch 6 and
+  proposed and not yet agreed (`docs/plan.md`, step 39). Step 40 done: the Moon phase cylinder as Wright found it in Fragment C, the dome a half
+  sphere, the moulding 38.3 mm high. Step 41 done: the cylinder's default the 2021 pictures'
+  look, Wright's arrangement a setting (owner, 2026-12-11:
+  [moon-cylinder.md](docs/features/moon-cylinder.md), [case.md](docs/features/case.md)).
+  Step 42 done: the Moon pointer and the Dragon Hand 68.7 mm out [FJ2012 §2.8], larger stones
+  and golden sphere, the Sun's rays, the Dragon Hand on a disc, four arms to a ring
+  (recommended, owner OK'd, 2026-12-11: [front-dial.md](docs/features/front-dial.md)).
+  Steps 39 to 42 left pictures for the light session before step 47 (`docs/tweaks.md`).
+  Next: step 43 (Carman & Di Cocco's moon-phase gears drawn); then the rest of batch 6 and
   batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
-  Open with the owner: where Price 1974 and Wright's 2005 papers rank in the reference set, and
-  whether the parts audit (step 46) redraws fittings from them (asked 2026-12-11, not yet
-  agreed: [research.md](docs/research.md#the-reference-set-which-source-settles-a-part),
-  `docs/plan.md`, `docs/ideas.md`).
+  Open with the owner: whether the parts audit (step 46) redraws fittings from Price 1974 and
+  Wright 2005 (asked 2026-12-11, not yet agreed: `docs/plan.md`, `docs/ideas.md`).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has eighteen steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
@@ -170,13 +166,16 @@ Only what a step in any area must respect, one line each, with who decided and w
   [window-and-commands.md](docs/features/window-and-commands.md#pure-2021-and-the-alternatives)
   (`ReconstructionOptionsTests`). So the Dragon Hand is fitted by default, labelled hypothetical,
   and exact planet calibration is an idealization among the alternatives.
-- Reference set (owner, 2026-12-10): a part's shape, size or place comes from F2021 and its
-  supplement in words and numbers, else the paper 2021 cites for it, else a measurement on a
-  2021 figure, else chosen; renders are never copied for shapes the text doesn't describe (one
-  exception: the Moon phase cylinder's rod, owner, 2026-12-11); a published expert reading of
-  the CT outranks this project's own (owner, 2026-12-11); all
-  other papers serve only the alternatives and the tests
-  ([research.md](docs/research.md#the-reference-set-which-source-settles-a-part)).
+- Reference set (owner, 2026-12-10; seven ranks since 2026-12-11, recommended, owner OK'd, as
+  a side session reported it): a part's shape, size or place comes from F2021 and its
+  supplement in words and numbers; else the modern papers 2021 relies on for it, Wright's 2005
+  observations among them; else a size scaled from a published CT slice or photograph; else
+  Price 1974, pre-CT, for shapes more than sizes; else a 2021 render, for the layout of
+  hypothetical parts only; else this project's own CT reading; else chosen. A size that
+  follows a render is tagged chosen, and a render's shape is copied only by the owner's
+  decision (the Moon phase cylinder's rod; the Sun's rays, the Dragon Hand's disc and four
+  arms to a ring: owner, 2026-12-11). All other papers serve only the alternatives and the
+  tests ([research.md](docs/research.md#the-reference-set-which-source-settles-a-part)).
 - Mechanics settled before building (owner, 2026-12-06), each a setting where it says so, all in
   one options value (`CLAUDE.md`, "Architecture"):
   - Moon phase: the 2021 two-gear differential by default; Carman & Di Cocco's pin-and-slot

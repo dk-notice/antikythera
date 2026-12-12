@@ -140,7 +140,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     steps in 4 mm, a narrow flat, and a round of 4 mm radius at the front edge (these four sizes
     by eye on Fig. S5c, a perspective picture). Under the hollow the wall's inside slopes in too.
     The tallest part on the front is the Earth's dome: with the Dragon Hand and the 354 ring's
-    lunar-day pointer both lifting the Moon's parts it stands 29.2 mm out, and the plate's back
+    lunar-day pointer both lifting the Moon's parts it stands 31.2 mm out, and the plate's back
     35.8 mm (`CoverClearanceTests` keeps at least 0.3 mm in its four option sets). The wall stands 0.2 mm outside the calendar ring's
     sink, 0.7 mm outside the Dial Plate's thumb buttons, and outside every pointer's reach, so it
     covers the Dial Plate's catches: the cover comes off before the Dial Plate can.

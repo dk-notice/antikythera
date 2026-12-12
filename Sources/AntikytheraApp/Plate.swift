@@ -8,7 +8,7 @@
 /// And the front's ring display, which is not a plate but covers the gearing the same way: since
 /// step 8e its rings are discs, each fixed to its tube, so hiding the front plate alone would show
 /// nothing behind them (owner, 2026-12-07). Hidden, it takes with it everything that rests on the
-/// discs (the stones, the Date and Sun pointers, the golden sphere, the eclipse-limit triangles),
+/// discs (the stones, the Date and Sun pointers, the golden sphere and its rays, the eclipse-limit triangles),
 /// so nothing is left floating; the tubes then end bare.
 ///
 /// And the wooden case with what holds the plates in it (step 23a): the walls, the Main Plate's
