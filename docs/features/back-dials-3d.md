@@ -155,7 +155,9 @@ the plate out:
 - *The pin:* a square pin, 1.5 mm a side, through the sides' lower holes and through the disc,
   fastening bracket to cap. Lost on the original.
 - *The tip:* the bar turns down to 0.3 mm from the plate in a block 2.4 mm long. The guiding pin,
-  1.0 mm square in the 1.5 mm slot (chosen), reaches from it to the plate's middle. The arrow
+  1.0 mm square in the 1.5 mm slot (chosen), reaches from it to the plate's middle; [ASCE2014
+  Fig. 5]'s section, scaled by its own dimensions, draws it 0.75 mm wide and 2.2 mm long, which
+  step 52 draws (step 51; docs/research.md, "The CT checks"). The arrow
   pin, 0.9 mm across, points outwards from the block just above the plate, ending in a cone
   1.75 mm out.
 

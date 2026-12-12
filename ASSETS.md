@@ -118,6 +118,12 @@ Used again in step 47 (2026-12-12), for the supports of the bridge over d1
 the CT"): `reference/PAK2018-CT/step47/` holds the readings (its `README.txt`) and the marked
 pictures.
 
+Used again in step 51 (2026-12-12), for the CT checks: the spokes, the pillars, the Main Plate's
+edges, b1's brackets, the spacer under d2 and the Exeligmos dial
+([research.md](docs/research.md#dimensions-and-rendering-references), "The CT checks"):
+`reference/PAK2018-CT/step51/` holds one folder of readings (its `README.txt`), scripts and
+marked pictures per group, and `published/` the figures of the papers measured for it.
+
 Used again in the research session of 2026-12-11, for the back layers' depths, b1's brackets,
 spacers and spokes, and f1's size ([research.md](docs/research.md#dimensions-and-rendering-references),
 "Depths and places on the CT"): `reference/PAK2018-CT/places-check/` holds the pixel readings

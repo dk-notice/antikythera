@@ -2,7 +2,7 @@
 
 Four scores out of 100, one for each part of "is this model right?". They are estimates, made by
 reading the project's docs, tests and research notes, not measurements: each says what it rests
-on. They were rescored at step 49 (the parts audit) and are rescored at step 51 (measure 2)
+on. They were rescored at step 49 (the parts audit) and are rescored at step 52 (measure 2)
 and at every batch's end checks (`docs/howto.md`, "Project-specific checks"), with a row added
 to the history at the end.
 
@@ -57,7 +57,7 @@ the CT and the papers' figures. Raised two points for the firmer basis: no part 
 Price and Wright describe, those without a size or a place are not drawn (`docs/ideas.md`); teeth are even triangles,
 since nobody has published the real uneven dividing tooth by tooth.
 
-**To raise it:** steps 50 and 51, two sessions, to about 78; then batch 7, Fidelity
+**To raise it:** steps 50 to 52, three sessions, to about 78; then batch 7, Fidelity
 II, reading the CT part by part, perhaps five to ten sessions more, to about 85. Step 50 and
 batch 7 commit what they measure as data with tests, so it stays measured. **Stop at about 85–90:** the CT's
 resolution, corrosion and the parts that don't survive set the limit.

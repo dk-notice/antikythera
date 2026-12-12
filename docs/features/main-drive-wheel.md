@@ -105,7 +105,12 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
   it has turned 16.53° from there, so the Date pointer along Spoke A reads the mean Sun (step 3b,
   owner, 2026-12-06).
 - The rim begins 56.0 mm from the axis and the spokes are 15.0 mm wide, measured [FJ2012 §2.6],
-  replacing step 1's chosen 57.0 mm rim (step 3b).
+  replacing step 1's chosen 57.0 mm rim (step 3b). Checked on Fragment A's CT in step 51:
+  Spokes A and C agree (`FragmentACTReadingsTests`); D reads 15.8 to 16.8 and B can't be read,
+  so step 52 draws both at Price's 17.3 [P1974 p.28]. The CT puts the rim's inner edge at
+  50.7 ± 0.5 mm, a rim about 13 mm wide; FJ2012's 56.0 (a 7.8 mm rim) is kept, since a paper
+  outranks this project's reading (recommended, owner OK'd, 2026-12-12; docs/research.md, "The
+  CT checks").
 - The round holes in Spokes B and C are drawn from step 1, so a turn of b1 can be seen (step 1);
   at their measured widths, 6.6 and 4.3 mm, since step 32 (they were 2.0 mm, chosen).
 - Spoke C's ring is drawn where it shows, past the spoke's sides, and Spoke B's, which lies
