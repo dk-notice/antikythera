@@ -81,8 +81,9 @@ Keeping it short without losing anything:
   [research.md](docs/research.md#dimensions-and-rendering-references), "The fittings on the
   CT"). It left pictures for the second light session before step 49 (`docs/tweaks.md`), and
   the knob's design to be looked at again (owner, 2026-12-12: `docs/ideas.md`).
-  Next: step 47 (the surviving fittings the model lacks: the owner picks which are drawn,
-  with the crank's handle an open question), then the parts audit (step 48), last so that it
+  Next: a light session counting the `chosen` tags with a script, then step 47 (the surviving
+  fittings the model lacks: the owner picks which are drawn, with the crank's handle an open
+  question), then the parts audit (step 48), last so that it
   confirms everything is where it should be (owner, 2026-12-11); then two light sessions
   (code, then pictures) and step 49's checks; then batch 7 (v1.0), "Ready for release"
   (`docs/plan.md`).
@@ -163,7 +164,7 @@ Only what a step in any area must respect, one line each, with who decided and w
     its gears drawn since step 43.
     Freeth's four-gear version (same output as two gears) is not offered.
   - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
-    step 77, from the zodiac marks measured in [ECT2010] (in hand).
+    step 80, from the zodiac marks measured in [ECT2010] (in hand).
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.
@@ -172,7 +173,9 @@ Only what a step in any area must respect, one line each, with who decided and w
     (step 3).
   - Plates: each can be shown or hidden, to see the gearing.
 - After v1.0: the web version, then Explained, then Real light; Real light without ray
-  tracing; age a setting, new or used (owner, 2026-12-10: `docs/plan.md`, batches 8–10).
+  tracing; age a setting, new or used (owner, 2026-12-10: `docs/plan.md`, batches 8, 9 and
+  11). A second fidelity batch between Explained and Real light, before the scans are fitted
+  (recommended, owner OK'd, 2026-12-12: `docs/plan.md`, batch 10).
 - Tests (owner, 2026-12-10): a full run's tests within 60 s (`scripts/test.sh` warns above it);
   the suite reviewed for duplicate, low-value and slow tests at each batch end (`docs/howto.md`,
   "Tests still lean"); the shared testing workflow lives in the template.
@@ -314,6 +317,9 @@ Changes to how we work that aren't specific to this project, to copy back into
   main checkout's `build/`, but a worktree's checks write theirs in its own. Either the guard
   also accepts the records of the worktree that has the branch, or the skill says to land from
   the main checkout.
+- A project's own count printed by `land.py` beside "Test cost" (recommended, owner OK'd,
+  2026-12-12: here, the count of `chosen` tags, `docs/plan.md`, the light session before
+  step 47): a hook in the shared script that runs a project script if one exists.
 
 ## Where things are
 

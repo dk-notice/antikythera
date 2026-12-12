@@ -11,9 +11,9 @@ to the history at the end.
 | Measure | Score | To raise it a lot | Where to stop |
 |---|---|---|---|
 | 1. Motion | 95 | Little left: about one session | About 97 |
-| 2. Parts | 70 | Steps 47 and 48, then reading the CT part by part | About 85–90 |
-| 3. Guesses | 45 | Step 48, then a few sessions of reading the CT and the papers | About 70–75 |
-| 4. Coverage | 50 | Steps 75 and 77, then alternatives with published gear tables | About 75 |
+| 2. Parts | 70 | Steps 47 and 48, then batch 10 (Fidelity II) | About 85–90 |
+| 3. Guesses | 45 | A counter before step 47, step 48, then batch 10 | About 70–75 |
+| 4. Coverage | 50 | Steps 78 and 80, then steps 81 and 82 | About 75 |
 
 ### 1. Motion: what the dials read
 
@@ -51,8 +51,9 @@ axes, depths, tubes, pointers and fittings on the CT and the papers' figures (`d
 Price and Wright describe are not drawn yet (`docs/ideas.md`, step 47); teeth are even triangles,
 since nobody has published the real uneven dividing tooth by tooth.
 
-**To raise it:** steps 47 and 48, two or three sessions, to about 80; then reading the CT part by
-part, perhaps five to ten sessions more, to about 85. **Stop at about 85–90:** the CT's
+**To raise it:** steps 47 and 48, two or three sessions, to about 80; then batch 10, Fidelity
+II, reading the CT part by part, perhaps five to ten sessions more, to about 85. Step 48 and
+batch 10 commit what they measure as data with tests, so it stays measured. **Stop at about 85–90:** the CT's
 resolution, corrosion and the parts that don't survive set the limit.
 
 ### 3. Guesses: how few numbers are free picks
@@ -69,8 +70,9 @@ with CT measurements after that count.
 **Short of 100:** the 117 free picks. A guess: about half of them are on parts so damaged or lost
 that no source will ever give the number.
 
-**To raise it:** step 48 recounts and checks each against the reference set; then a few sessions
-of CT reading and paper searches, to about 65. **Stop at about 70–75:** what is left then is
+**To raise it:** a script counting the tags (the light session before step 47) makes the count
+a measurement at every merge; step 48 sorts each against the reference set and looks for
+untagged guesses; then batch 10 works the ranked list, to about 65. **Stop at about 70–75:** what is left then is
 picks where no evidence exists, and "chosen" is the honest answer for those.
 
 ### 4. Coverage: the range of published research
@@ -84,13 +86,14 @@ phase cylinder as Wright found it. Exact planet calibration, re-anchored time an
 off are the app's own options, not other reconstructions, so they don't count here
 ([window-and-commands.md](features/window-and-commands.md#pure-2021-and-the-alternatives)).
 
-**Short of 100:** the uneven zodiac (planned, step 77), the ZigZag eclipse times (planned, step
-75), IJ2019's revised glyph scheme (`docs/ideas.md`), and the other front reconstructions:
+**Short of 100:** the uneven zodiac (planned, step 80), the ZigZag eclipse times (planned, step
+78), IJ2019's revised glyph scheme (`docs/ideas.md`), and the other front reconstructions:
 Wright's, Freeth & Jones 2012, Voulgaris et al.'s draconic gearing
 ([research.md](research.md#disputes-and-alternative-reconstructions)).
 
-**To raise it:** steps 75 and 77, two or three sessions, to about 65; IJ2019's glyph scheme, one
-more. **Stop at about 75:** only the 2021 front has a complete open gear table; Wright's counts
+**To raise it:** steps 78 and 80, two or three sessions, to about 65; then step 81 finds which
+other reconstructions can be built (IJ2019's glyph scheme, Voulgaris et al.'s epoch, the
+Freeth & Jones 2012 front) and step 82 builds them, one to three sessions. **Stop at about 75:** only the 2021 front has a complete open gear table; Wright's counts
 are in paywalled papers, and some rival proposals are preprints not peer reviewed.
 
 ## History
