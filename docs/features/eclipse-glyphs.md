@@ -110,8 +110,11 @@ fall in cells 184 (a lunar glyph) and 201 (a solar glyph).
   come from F2014's separate ZigZag Model; that is parked in [ideas.md](../ideas.md).
 - Not verified: glyphs in cycles other than the first, against NASA. The canon file covers
   210–149 BC only, and F2014 makes its claim for the first cycle.
-- The index letter groups' inscriptions (what each letter's description says) aren't drawn or
-  checked: F2014 reconstructs them only in part.
+- The index letter groups' inscriptions (what each letter's description says) aren't checked:
+  F2014 reconstructs them only in part.
+- Against NASA's canon in the first cycle, the largest gap between a matched glyph's moment and
+  the greatest eclipse is 0.58 days, and 10 of the 37 matched lunar glyphs match only a
+  penumbral eclipse (step 5a).
 
 ## Decisions
 

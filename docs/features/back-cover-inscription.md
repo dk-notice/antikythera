@@ -133,8 +133,8 @@ line's Greek letters stay where `lettering` puts them.
 
 - Tests: `BackCoverInscriptionTests` (each line's surviving letters against IAM2016, typed again
   in the test; each letter in its place, read from the front, on the cover clear of its catches,
-  not touching; the measured spacing and the placement on the Exeligmos dial; the last two run
-  in both languages), `LongInscriptionEnglishTests` (the English lines' starts, squeeze, restored
+  not touching; the measured spacing and the placement on the Exeligmos dial; the catches and not-touching tests
+  run in both languages), `LongInscriptionEnglishTests` (the English lines' starts, squeeze, restored
   words and untranslated lines), `CoverClearanceTests/everythingStaysClearOfTheCovers` (the
   letters clear of the deepest back part).
 

@@ -183,7 +183,8 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
 
 - Circular orbits: no planet's equation of center, by design of the 2021 mechanisms. Over
   205–150 BC the rings' errors reach Mercury 27°, Venus 10°, Mars 33° (36° calibrated exactly),
-  Jupiter 11°, Saturn 13°, in line with "Mars up to 38°" for epicyclic theory [F2021-SI p.12].
+  Jupiter 11°, Saturn 13° (rms 8.5°, 1.9°, 9.6°, 5.6°, 6.6° calibrated by whole teeth; exactly,
+  Venus 1.6° rms), in line with "Mars up to 38°" for epicyclic theory [F2021-SI p.12].
 - The calibration values are this project's (JPL's sky at the epoch), not the ancient maker's,
   which are unknown.
 - Lapis lazuli's gold veins aren't drawn.

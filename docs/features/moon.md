@@ -179,7 +179,9 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   (`LunarTableTests/b3FollowsTheMoonsLongitude`).
 - **Against the real Moon** (JPL Horizons, 205–150 BC) the pointer is up to 4.79° off (largest
   seen): its period relation drifts, the pin-and-slot leaves out evection, variation and the
-  annual equation, and its anomaly leaves a first harmonic of 1.18° in the residual.
+  annual equation, and its anomaly leaves a first harmonic of 1.18° in the residual. Its second harmonic, 0.376°,
+  is larger than the real Moon's 0.214° [M1998 ch.47]: the fit finds 0.178° left over, where
+  0.162° is expected.
 - Not verified: the phase against the sky. JPL gives the Moon's place, and the phase follows from
   it and the mean Sun, so it is checked only through the longitude.
 
