@@ -4,7 +4,7 @@
 
 The mechanism was driven by hand through an axle out of its right-hand side. On it sat a1, a
 48-tooth crown gear meshing with the main drive wheel b1. The app draws a1, the axle and a turned
-knob pinned on the axle's end, all turning with the date. The knob is wood by default, bronze as a
+and fluted knob pinned on the axle's end, all turning with the date. The knob is wood by default, bronze as a
 setting. You turn it with a knob on the control bar or the
 `crank` command: one turn moves the date 48/223 of b1's 365¼-day turn, 17532/223 days, about
 78.6.
@@ -12,14 +12,14 @@ setting. You turn it with a knob on the control bar or the
 ![The crank from the right side](crank.png)
 
 *The crank seen from the right, in front, at the epoch, 205 BC May 12, 13:21 UT, with the case
-hidden (cropped): the wooden knob on its neck, the pin's end just showing, the axle, and behind it
+hidden (cropped): the fluted wooden knob on its neck, the pin's end just showing, the axle, and behind it
 a1, its teeth meeting b1's. Made in the window with `--defaults --plates
 back,front,circular,display,main`, then `view side`, `camera 50 15 170 88 0 10` and `capture`.*
 
 ## How to use it
 
-In the window, drag round the knob on the control bar: clockwise goes forward. The 3D knob's pin
-and the bar knob's dot turn with a1, whatever moves the date. Settings → Crank knob picks turned
+In the window, drag round the knob on the control bar: clockwise goes forward. The 3D knob's flutes
+and pin, and the bar knob's dot, turn with a1, whatever moves the date. Settings → Crank knob picks turned
 wood or turned bronze (`knob wood|bronze`, `--knob` for the window, pictures and movies). Side (on the bar, `view side`, `--view side`)
 looks at the right side, where the crank turns face on. From a script:
 
@@ -74,8 +74,11 @@ overflow.
   a neck 18 mm across round the axle and a bulb 40 mm across, 29 mm long in all: the bulb is an
   ellipse, 13 mm long on the neck's side and 10 mm on the outer side of its widest point, so it
   swells from the neck and is rounded off at the end. A pin 1.6 mm across through the neck and
-  the axle fixes it on, its ends 0.6 mm proud; they are what shows the knob turn. Every size is
-  chosen. Wood by default, drawn in a pale, close-grained wood (`Material.turnedWood`) so it
+  the axle fixes it on, its ends 0.6 mm proud. Fourteen flutes are cut down the bulb, 1.2 mm
+  deep, broad ribs between narrow grooves; they fade in from just past the neck to the widest
+  point, run full for 4 mm, and fade out 2 mm before the end, leaving the end's middle smooth.
+  Seen end on, as in the Side view, the flutes scallop the rim, so even a small turn shows.
+  Every size is chosen. Wood by default, drawn in a pale, close-grained wood (`Material.turnedWood`) so it
   reads against the case's darker wood beside it; bronze as the setting
   (`ReconstructionOptions.KnobMaterial`), the same shape. Both are pale, and the pin pale bronze,
   as hypothetical; the evidence view tints both pale. The knob stays within the box's depth.
@@ -92,7 +95,8 @@ overflow.
 - `Sources/AntikytheraApp/CrankKnob.swift`: the bar's knob
 - `Sources/Geometry/CrownGearShape.swift`: the crown gear's mesh
 
-- Tests: `TurnedShapeTests` (the knob's mesh closed, facing out, at its sizes),
+- Tests: `TurnedShapeTests` (the knob's mesh closed, facing out, at its sizes, and its flutes
+  where they are cut),
   `CaseTests/crankTurnsInAHoleInTheRightWall` (the knob clear of the wall and within the box's
   depth, the axle through the pin and ending inside the neck), `CrankTests` (a1's 223/48 turns and 17532/223 days a turn, exactly; a1's tips mid-gap of
   b1's where they meet; a1 clear of everything on b1's front and below the Circular Plate),
@@ -137,6 +141,10 @@ overflow.
   wooden knob would be lost with it; bronze as a setting of the same shape. Not a peg on the rim
   for spinning it fast: the gearing was turned slowly, watching for jams and the spirals' ends
   [J2017 p.56]. It replaced step 8c's 18 mm disc with a grip bar, small on the 10.8 mm axle.
+- Fluted (owner, 2026-12-12, step 48): grooves carved after turning, as Hellenistic bronze
+  lampstands' shafts and columns were fluted, workable in wood with a gouge or cast in bronze;
+  they give the fingers purchase and show the turn end on, where a plain round knob looked the
+  same at every angle. A dot on the end face was turned down as adding nothing for the hand.
 - The wooden knob in a paler wood than the case (`Material.turnedWood`): in the case's own wood
   it all but vanished against the wall (step 48).
   The parts and the command are still called "the crank", as the papers speak of cranking it.
