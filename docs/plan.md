@@ -183,6 +183,10 @@ The front half, from the back forwards:
 
 The whole machine:
 
+  - Noted (2026-12-11, step 41): by default the sphere's arbor is now the rod across the
+    cylinder's front, 3.85 mm above the disc's inside face, with q1 and b0 raised to it, so the
+    gears must reach the rod under the dome in the default and the arbor behind the disc under
+    `--moon-cylinder wright` ([moon-cylinder.md](features/moon-cylinder.md)).
 - **44 — The case in the exploded view** (owner, 2026-12-10: the two case bugs in `docs/bugs.md`,
   from step 24's review): how the case comes apart, decided in the proposal, so the Main Plate no
   longer passes through its battens nor the Back Cover's bolts through the walls, and the test that
