@@ -69,7 +69,7 @@ Keeping it short without losing anything:
   size, "ME" on the D-plate, Spoke C's bearing ring (owner, 2026-12-11:
   [front-gearing.md](docs/features/front-gearing.md),
   [main-drive-wheel.md](docs/features/main-drive-wheel.md)); one tweak left for the light
-  session before step 47 (`docs/tweaks.md`). Step 37 done: Saros cells 214 and 219 keep their Σ and Η with no index
+  session before step 49 (`docs/tweaks.md`). Step 37 done: Saros cells 214 and 219 keep their Σ and Η with no index
   line (F2014's "3" and "4" not engraved), and the Saros dial has its four fiducial marks, the
   one at 3 o'clock surviving and three presumed (owner, 2026-12-11:
   [back-dials-3d.md](docs/features/back-dials-3d.md),
@@ -81,7 +81,7 @@ Keeping it short without losing anything:
   every reference picture. Step 38 done, the first of the front half: the gearing between b1 and the
   Strap at the 2021 figures' places and sizes, the nine tubes evenly spaced with 0.5 mm walls
   (owner, 2026-12-11: [front-gearing.md](docs/features/front-gearing.md)). It left
-  pictures for the light session before step 47 (`docs/tweaks.md`). Step 38a done: `parts only|hide|all` over the
+  pictures for the light session before step 49 (`docs/tweaks.md`). Step 38a done: `parts only|hide|all` over the
   control channel and `--parts` for `--render`, a debugging aid kept out of the window's panels
   and not saved (recommended, owner OK'd, 2026-12-11:
   [single-parts.md](docs/features/single-parts.md)); with it the D-plate was seen whole, its
@@ -98,7 +98,7 @@ Keeping it short without losing anything:
   Step 42 done: the Moon pointer and the Dragon Hand 68.7 mm out [FJ2012 §2.8], larger stones
   and golden sphere, the Sun's rays, the Dragon Hand on a disc, four arms to a ring
   (recommended, owner OK'd, 2026-12-11: [front-dial.md](docs/features/front-dial.md)).
-  Steps 39 to 42 left pictures for the light session before step 47 (`docs/tweaks.md`).
+  Steps 39 to 42 left pictures for the light session before step 49 (`docs/tweaks.md`).
   Step 43 done, the last of the front half: Carman & Di Cocco's three phase gears drawn in the
   Moon phase cylinder with their setting, q1 turned round to face the sphere, every size
   chosen since the paper gives none (proposal OK'd by the owner, 2026-12-11:
@@ -114,12 +114,12 @@ Keeping it short without losing anything:
   Plates' rivets named apart, the lower plate's surviving (owner, 2026-12-10; the central
   arbor recommended, owner OK'd, 2026-12-11:
   [evidence-view.md](docs/features/evidence-view.md)).
-  Next: step 46 (the parts audit); then the rest of batch 6 and
+  Next: step 46 (fittings from Price 1974 and Wright 2005), then 47 and the parts audit (step 48); then the rest of batch 6 and
   batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
-  Open with the owner, both for the parts audit (step 46), not yet agreed (`docs/plan.md`,
-  `docs/ideas.md`): whether it redraws fittings from Price 1974 and Wright 2005 (asked
-  2026-12-11), and whether it checks the Moon phase cylinder's chosen sizes against Carman &
-  Di Cocco's CT measurements (Claude proposed, 2026-12-11).
+  Open with the owner, for the parts audit (step 48), not yet agreed (`docs/plan.md`,
+  `docs/ideas.md`): whether it checks the Moon phase cylinder's chosen sizes against Carman &
+  Di Cocco's CT measurements (Claude proposed, 2026-12-11). The fittings redrawn from Price
+  1974 and Wright 2005 were agreed as steps 46 and 47 (owner, 2026-12-11).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 has eighteen steps before its checks, past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
@@ -127,7 +127,7 @@ Keeping it short without losing anything:
   the front from the back forwards; then the case, the tags and an audit) and renumbered in
   whole numbers, every later step moving up (owner, 2026-12-10), and again when steps 33 and 38
   were added, and when step 41 was (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
-  it, or with the light session planned before step 47 or the one before step 51, except the
+  it, or with the light session planned before step 49 or the one before step 53, except the
   GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended, owner
   OK'd, 2026-12-11), and three small matches with FJ2012, proposed for that light session
   (`docs/tweaks.md`).
@@ -138,7 +138,7 @@ Keeping it short without losing anything:
   markings): every tooth count, pin distance and surviving gear's size matched its source; what
   it found wrong or open went to step 30 (the shared numbers and the chosen back axes, done) and
   is in steps 31 (the four back axes, moved), 32 (tubes and arbors), 39 (the superior planets'
-  gears), 40 (the Moon cylinder, the moulding) and 42 (the front pointers and stones); step 46
+  gears), 40 (the Moon cylinder, the moulding) and 42 (the front pointers and stones); step 48
   repeats the review as an audit.
 - A test-suite review (2026-12-10, not a numbered step): a full run's tests 253.6 s to 19.7 s
   (one shared scene for the App tests, a faster label test), eight duplicate tests removed,
@@ -189,7 +189,7 @@ Only what a step in any area must respect, one line each, with who decided and w
     its gears drawn since step 43.
     Freeth's four-gear version (same output as two gears) is not offered.
   - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
-    step 75, from the zodiac marks measured in [ECT2010] (in hand).
+    step 77, from the zodiac marks measured in [ECT2010] (in hand).
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.
