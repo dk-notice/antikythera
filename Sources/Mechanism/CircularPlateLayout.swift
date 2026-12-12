@@ -252,11 +252,34 @@ public enum CircularPlateLayout {
             arbors.append(FrontGearLayout.Arbor(name: t.idler, position: idlerAxis(planet), span: layerBottom(pinLayer(planet))...plateBack))
             let near = max(pinLayer(planet), slotLayer(planet)), far = min(pinLayer(planet), slotLayer(planet))
             let (hubAxis, studAxis) = pinGearIsOnHub(planet) ? (pinGearAxis(planet), slotAxis(planet)) : (slotAxis(planet), pinGearAxis(planet))
-            arbors.append(FrontGearLayout.Arbor(name: "\(planet.title) stud", position: studAxis, span: layerBottom(far)...layerBottom(near)))
+            arbors.append(FrontGearLayout.Arbor(name: "\(planet.title) stud", position: studAxis,
+                                                span: (layerBottom(far) - studEndHeight)...layerBottom(near)))
             arbors.append(FrontGearLayout.Arbor(name: "\(planet.title) hub", position: hubAxis, span: layerBottom(near)...plateBack))
         }
         return arbors
     }()
+
+    /// Each stud's end stands past its far gear's face, with a pin across it that keeps the gear
+    /// on: "a boss with a pin across it", as [F2021 Fig. 6b] and Video S1 draw them (recommended,
+    /// owner OK'd, 2026-12-11, step 46). A render gives no sizes: the end is as wide as the stud
+    /// and stands in the gap between two layers (`layerGap`, 0.53 mm), so it and its pin are
+    /// smaller than the figure draws them, where they stand about a gear's thickness proud.
+    public static let studEndHeight = 0.45   // chosen: within the gap between layers (step 46)
+    public static let studPinRadius = 0.15   // chosen (step 46)
+    public static let studPinLength = 2.6    // chosen: about twice the stud's width, as Fig. 6b draws it (step 46)
+    /// The far gear of a planet's pin-and-slot pair, the one on the stud: the pin stands just past it.
+    static func studLayer(_ planet: Planet.Name) -> Int { min(pinLayer(planet), slotLayer(planet)) }
+    /// The pin's middle: halfway up the stud's end.
+    public static func studPinMiddle(_ planet: Planet.Name) -> Double { layerBottom(studLayer(planet)) - studEndHeight / 2 }
+    /// Where the stud stands, in b1's frame, and which way its pin lies: across the line from the
+    /// plate's center (chosen), degrees clockwise from twelve.
+    public static func studAxis(_ planet: Planet.Name) -> PlanePoint {
+        pinGearIsOnHub(planet) ? slotAxis(planet) : pinGearAxis(planet)
+    }
+    public static func studPinDirection(_ planet: Planet.Name) -> Double {
+        let axis = studAxis(planet)
+        return atan2(axis.x, axis.y) * 180 / .pi + 90  // chosen (step 46)
+    }
 
     /// The arbor's radius: the hubs' are `studHubRadius`, the others an ordinary arbor's.
     public static func radius(of arbor: FrontGearLayout.Arbor) -> Double {

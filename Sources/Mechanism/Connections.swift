@@ -391,6 +391,8 @@ public enum Connections {
             } else if arbor.name.hasSuffix(" stud") {
                 // The offset stud stands on its hub (`CircularPlateLayout.arbors`).
                 part(name, .frontGearing, .turnsWith("Circular Plate"), arbor.name.replacingOccurrences(of: " stud", with: " hub"))
+                // The pin across the stud's end, which keeps its gear on (step 46).
+                part("\(name) pin", .frontGearing, .turnsWith(name), name)
             } else {
                 part(name, .frontGearing, .turnsWith("Circular Plate"), "Circular Plate")
             }
