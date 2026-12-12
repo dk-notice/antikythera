@@ -286,6 +286,11 @@ what is left has no evidence. Outlines; the batch's proposal settles the details
   part that step 49's count lists, ranked by how much it shows (a part seen from the front over
   one hidden behind a plate) and by whether any evidence exists for it (the CT, a paper not yet
   read, a scaled figure); the owner picks where the list is cut.
+  - Owner asked (2026-12-12), not yet agreed: the front display's rings and arms at a believable
+    thickness. Drawn 0.3 mm (rings) and 0.2 mm (arms), thinner than any surviving part (the
+    thinnest gears, e5 and k2, are 0.5 mm [F2021-SI Table S8]), so the seven stacked layers fit the
+    Dial Plate's 2 mm. To settle: how thick, and whether the display then stands proud of the
+    dial (about 3 mm at 0.8 and 0.6 mm) or the rings stop sharing one face depth.
 - **54 — The top of the list measured and drawn:** each pick above the cut measured on Fragment
   A's CT or found in a source, drawn, and its measurement committed as data with a test, as
   steps 50 and 51 do. Probably several steps; split when proposed, the later steps renumbered then.
