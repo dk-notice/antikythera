@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 43 done, Carman & Di Cocco's moon-phase gears; next is step 44)
+Updated: 2026-12-11 (step 43 done, Carman & Di Cocco's moon-phase gears; template updated to 9bc78f9; next is step 44)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -21,6 +21,8 @@ Keeping it short without losing anything:
   page, `docs/plan.md`, `docs/ideas.md`, `docs/tweaks.md`).
 - At each batch end, a fresh agent lists stale or repeated lines (`docs/howto.md`, "Batch-end
   checks").
+- **"Workflow changes to upstream" holds only what the owner changed or agreed**, tagged as
+  decisions are: never a session's own lessons (those are for `/workflow-retro`).
 <!-- template:end state-rules -->
 
 ## Now
@@ -308,38 +310,7 @@ Each feature page's "Known limits" holds them; the ones a stranger meets first:
 Changes to how we work that aren't specific to this project, to copy back into
 `dk-notice/claude-project-template`. Delete a line once it's been copied.
 
-- `/next-step`, step 5, before "Wrap up this session?": ask "Is there a better way?" again, of
-  the plan. If the step's findings change the order or size of later steps, say so in the
-  report and propose the change first. (Step 30 filed its finding into the old steps and offered
-  to wrap up while the order no longer held; owner, 2026-12-10.)
-- `/next-step`, steps 3 and 5: a step that re-makes docs pictures first searches
-  `docs/tweaks.md` and `docs/bugs.md` for parked entries naming them, and updates or closes
-  those entries in the same commit; and the second "Is there a better way?" of the plan comes
-  with the request to approve the result, not after the merge. (Step 31 re-made two pictures
-  with parked entries unnoticed, and had left the plan check for the end, until the owner
-  asked; Claude's own reading of it, 2026-12-11.)
-
-- `/next-step`, step 2: a recommended change that sets a size or a place is tried before it is
-  proposed (the number put in, the tests that check fit run, then undone), and the proposal
-  says what the trial showed. (Step 32's proposal recommended a tube spacing that the
-  collision test refused once built, so the owner had to decide twice; Claude's own reading of
-  it, 2026-12-11.)
-- `/next-step`, step 2: a planned item that rests on a measurement not yet taken ("a width
-  measured on the drawing") is measured before the proposal, not during the build. (Step 37's
-  measurement showed the item's premise was wrong, so it was dropped at the proposal instead of
-  after building; Claude's own reading of it, 2026-12-11.)
-- The guard: refuse `git commit` on `main` (a merge commit apart), and `/next-step`, step 3:
-  check the branch before the first commit. (In step 39 something switched the shared checkout
-  back to `main` a minute after the step branch was made, so two commits landed on local
-  `main`; found at the review, when the branch's diff was empty, and repaired by moving the
-  branch to them and `main` back to GitHub's. Another program open on the same folder had switched it (owner,
-  2026-12-11): no script of the project does. The fix is Claude's own reading, 2026-12-11.)
-- `/next-step`, step 2: when a recommended change makes a prominent part look unlike the
-  project's reference model, the proposal shows the two side by side (the source's picture
-  and a sketch or render of the change) and asks about it as its own question, not as one line
-  among the recommended changes. (Step 40 built Wright's arrangement of the Moon phase cylinder
-  under the reference-set rule; the owner, seeing it, wanted the 2021 look as the default,
-  which became step 41. Claude's own reading of it, 2026-12-11.)
+None waiting.
 
 ## Where things are
 
