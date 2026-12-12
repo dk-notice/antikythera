@@ -82,7 +82,7 @@ import Testing
         #expect(abs(outside(at: flat) - (o - Case.mouldingHollow)) < 1e-9)
         #expect(abs(outside(at: back + Case.mouldingDepth - Case.mouldingRound) - o) < 1e-9)
         #expect(flat < back + Case.mouldingDepth - 2 * Case.mouldingRound, "a narrow flat between the hollow and the round")
-        let slopeFrom = back + Case.mouldingBand - Case.mouldingWall - 0.2
+        let slopeFrom = back + Case.mouldingSlopeFrom
         for (r, z) in zip(reach, depth) where z < slopeFrom - 1e-4 {
             #expect(r >= o - Case.mouldingWall - 1e-4)
         }

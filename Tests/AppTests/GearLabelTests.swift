@@ -104,7 +104,7 @@ import simd
                     if depth < top - 0.011 {
                         if !solids[index].contains(p) { off += 1 }
                     } else if depth > top - 1e-4 {
-                        for other in near where solids[other].contains(p) {
+                        for other in near where solids[other].containsConfirmed(p) {
                             buried.insert(parts[other].name)
                         }
                     }
@@ -203,18 +203,23 @@ import simd
         }
 
         /// Inside, by counting the crossings of a ray (Möller–Trumbore for each triangle the ray
-        /// can reach). A ray that grazes an edge shared by two triangles can be counted once
-        /// where it should be twice (step 40: one point of b0's label against the Moon phase
-        /// cylinder's spacer), so a point found inside is confirmed with a second ray in another
-        /// direction, against every triangle: a point truly inside is inside along both.
+        /// can reach).
         func contains(_ p: SIMD3<Float>) -> Bool {
             guard all(p .>= low), all(p .<= high) else { return false }
             let flat = Self.seenAlongTheRay(p)
             // The grid spans every triangle's outline, so a point off it crosses nothing; clamping
             // it to an edge cell only tests a few triangles that miss.
             let at = Self.index(of: flat, gridLow, cell, cells)
-            guard Self.crossings(from: p, along: Self.direction, grid[at.y * cells + at.x].lazy.map { triangles[$0] }) % 2 == 1 else { return false }
-            return Self.crossings(from: p, along: Self.secondDirection, triangles) % 2 == 1
+            return Self.crossings(from: p, along: Self.direction, grid[at.y * cells + at.x].lazy.map { triangles[$0] }) % 2 == 1
+        }
+        /// Inside along two rays. A ray that grazes an edge shared by two triangles can be counted
+        /// once where it should be twice (step 40: one point of b0's label against the Moon phase
+        /// cylinder's spacer, which it is nowhere near), so a point found inside another part is
+        /// confirmed with a second ray in another direction, against every triangle: a point
+        /// truly inside is inside along both. Used only for the few points the first ray finds
+        /// inside another part, where testing every triangle costs nothing.
+        func containsConfirmed(_ p: SIMD3<Float>) -> Bool {
+            contains(p) && Self.crossings(from: p, along: Self.secondDirection, triangles) % 2 == 1
         }
         static let secondDirection = simd_normalize(SIMD3<Float>(-0.3671, 0.6113, -0.7012))
 

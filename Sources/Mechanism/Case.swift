@@ -230,7 +230,7 @@ public enum Case {
     /// the front edge. The frame's outside is the Dial Plate's height (165 mm), so the wall
     /// stands just outside the calendar ring and the Dial Plate's thumb buttons; Fragment 3's
     /// own section, stood 38.3 mm high as printed in Fig. S5b, runs 18.8 mm sideways from foot to
-    /// tip, which is the 18.1 mm from here to the plate's edge (measured in step 40).
+    /// tip, about the 18.1 mm from here to the plate's edge (measured in step 40).
     public static var mouldingOutside: Double { FrontLayout.dialPlate.maxY }
     public static let mouldingWall = 1.3, mouldingLip = 1.3  // chosen: not published (step 23b)
     public static let beadWidth = 3.0, beadHeight = 1.0  // chosen: not published (step 23b)
@@ -244,6 +244,10 @@ public enum Case {
     /// also how far it steps in, and the front round's radius; the narrow flat is what is left
     /// between the hollow and the round.
     public static let mouldingBand = 21.0, mouldingHollow = 4.0, mouldingRound = 4.0  // chosen: by eye on [F2021-SI Fig. S5c] (step 40)
+    /// Inside, the wall slopes in under the hollow, from this far in front of the Dial Plate: a
+    /// little below the hollow's ledge, so the wall keeps its thickness round the hollow. Below
+    /// it the wall's inside is straight, and what turns on the dial has the room it had.
+    public static var mouldingSlopeFrom: Double { mouldingBand - mouldingWall - 0.2 }  // chosen: not published (step 40)
     /// The moulding's lip front to back, and the wall's.
     public static var lipSpan: ClosedRange<Double> {
         (FrontLayout.plateFront + mouldingDepth - mouldingLip)...(FrontLayout.plateFront + mouldingDepth)

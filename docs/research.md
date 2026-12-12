@@ -509,7 +509,7 @@ surviving) agree. What differs or is open:
   Fig. S2d-f)" [F2021-SI p.9], with the pointer named apart ("with 'ray' and 'pointer'"
   [F2021 p.2]); Fig. 7 draws a golden sphere in a ring of rays, with a pointer. The app draws
   the sphere and pointer only, and the plan's earlier reason, "the text's 'ray' is the pointer", read
-  more into the text than it says; step 41 draws the rays (owner, 2026-12-11).
+  more into the text than it says; step 42 draws the rays (owner, 2026-12-11).
 - **One letter in the Back Cover Inscription.** In line 26 the 2021 authors revise an
   uncertain ε to an uncertain α, "to match the word Παρά" [F2021-SI p.6]; the app engraves
   that α (`BackCoverInscription`; recommended, owner OK'd, 2026-12-11).

@@ -118,7 +118,7 @@ struct FrontDial {
                               arms: armCount, armWidth: armWidth, armThickness: armLayerThickness(name), armDrop: armDrop(name))
     }
     /// The central arbor, one shaft from b3 behind the Main Plate out through every tube to the
-    /// Moon pointer (step 32; until then a thinner shaft behind b1 and another in front).
+    /// Moon phase cylinder (step 32; until then a thinner shaft behind b1 and another in front).
     static var arborBack: Double { BackLayout.shaft(of: BackLayout.axis("b")).lowerBound }
     /// b0's hole, on the end of the mean Sun's tube: the central arbor passes up through it, so
     /// just clear of the arbor, inside the tube's bore (step 19b).
@@ -148,8 +148,9 @@ struct FrontDial {
     /// The cylinder's inside face and its disc's front face.
     static var cylinderBack: Double { phaseAxleMiddle }
     static var cylinderFront: Double { cylinderBack + FrontDialLayout.moonCylinderDiscThickness }
-    /// The Moon pointer, on the cylinder's rim, its front face flush with the disc's.
-    static var moonMiddle: Double { cylinderFront - FrontDialLayout.moonPointer.thickness / 2 }
+    /// The Moon pointer, on the cylinder's rim, its front face a hair behind the disc's: it
+    /// starts inside the rim's wall, and two faces in one plane flicker.
+    static var moonMiddle: Double { cylinderFront - 0.02 - FrontDialLayout.moonPointer.thickness / 2 }  // chosen (step 40)
     /// The central arbor's squared end stands this far proud of the disc, under the dome (chosen,
     /// step 40): the dome's post stands on it.
     static let arborProud = 0.5

@@ -143,7 +143,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   pointer, the Dragon Hand) are a darker gray (`darkPaleBronze`), as the back pointers are dark
   bronze against bronze; the window's label says the pale and gray parts are hypothetical or inferred.
 - **The center:** the nested output tubes, out to the Date tube's 8.8 mm [F2021-SI §3.4], all hollow, each
-  ending in its ring's hub ([circular-plate.md](circular-plate.md)), and the central arbor, 4.2 mm across, comes through them as one shaft from b3 behind the Main Plate to the Moon pointer ([back-gearing-3d.md](back-gearing-3d.md)); the mean Sun's
+  ending in its ring's hub ([circular-plate.md](circular-plate.md)), and the central arbor, 4.2 mm across, comes through them as one shaft from b3 behind the Main Plate to the Moon phase cylinder ([back-gearing-3d.md](back-gearing-3d.md)); the mean Sun's
   tube runs up through the Dragon Hand's hub (a ring on the end of the nodes' tube) on to b0
   inside the Moon phase cylinder, the arbor through a hole in b0 (step 19b) to its squared end in the cylinder's disc, and b0 turns the crown gear q1 in a hole in the
   disc, and q1 the phase sphere's arbor (b0 and q1 only with the 2021 phase gearing, not
@@ -246,11 +246,11 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 
 - **Sizes chosen:** the rings' and arms' thickness and depths, the number of arms, the posts and
   the spheres' places are chosen; F2021 says the rings hang on arms but not how many or how
-  thick; its Fig. 5c, d draw four to a ring, where three are drawn here until step 41 (owner, 2026-12-11).
+  thick; its Fig. 5c, d draw four to a ring, where three are drawn here until step 42 (owner, 2026-12-11).
 - **The Sun's rays and the Dragon Hand's disc aren't drawn.** [F2021 Fig. 7] sets the golden
   sphere in a ring of rays, and the text names a "ray" apart from the pointer [F2021 p.2;
   F2021-SI p.9]; [F2021 Fig. 5b, 6f] end the nodes' tube in a disc that carries the Dragon
-  Hand, where a narrow hub is drawn. Read on 2026-12-11; step 41 draws both (owner, 2026-12-11)
+  Hand, where a narrow hub is drawn. Read on 2026-12-11; step 42 draws both (owner, 2026-12-11)
   ([research.md](../research.md#dimensions-and-rendering-references), "The 2021 text read line
   by line against the model").
 - **The Moon phase cylinder** is Fragment C's 60 mm, where Fig. 7 draws a drum about 69 mm

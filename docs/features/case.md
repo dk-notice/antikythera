@@ -187,12 +187,14 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   slot, the slot in the wall), `frontCoverIsThe2021PlateInItsMoulding` (128.8 mm, the wall clear
   of the calendar ring, the thumb buttons and every pointer's reach).
 - `CaseShapeTests`: the drawn box fills `Case.outside` and `Case.depth`, no wall crosses the
-  plates, and each Back Cover bolt ends in its own wall's slot, top and bottom. Added after the
+  plates, and each Back Cover bolt ends in its own wall's slot, top and bottom; the Front Cover's
+  moulding is one closed piece, 38.3 mm high, moulded on its outside
+  (`frontCoverMouldingIsClosedAndMoulded`). The first three were added after the
   bottom wall and the bottom catches were found drawn 14.5 mm too high (mirrored from the top),
   the wall across the Saros dial; all three failed before the fix.
 - `CoverClearanceTests/everythingStaysClearOfTheCovers`: with every plate shown, at 40 dates and
   with the Dragon Hand on and off, the 354 ring and Carman & Di Cocco's Moon phase, every drawn
-  part but the case and the covers' own parts, by its bounding box, at least 0.3 mm behind the Front Cover; the deepest back part between 0.3 and 1.0 mm in
+  part but the case and the covers' own parts, by its bounding box, at least 0.3 mm behind the Front Cover, and any front part as high as the moulding's sloping inside wall well inside it; the deepest back part between 0.3 and 1.0 mm in
   front of the Back Cover ("held apart" by the pointers), and at least 0.25 mm from the Back
   Cover Inscription's letters, 0.05 mm proud of its face; nothing at the Back Cover catches'
   depth reaching them.

@@ -102,7 +102,7 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
   so no gear floats: shaft l joins the Metonic train's l1 and l2, the fixed tube holds the 51
   and b1 and b2, which turn on it (so it is drawn with every train),
   and each nested output tube is drawn with the tubes inside it, in to the central arbor, which
-  is one shaft from b3 to the Moon pointer and is drawn whole. Only holders
+  is one shaft from b3 to the Moon phase cylinder and is drawn whole. Only holders
   are followed there, never drives, so what else turns on a shaft isn't drawn. The plates and
   the case that hold a part (the back plate, the Main Plate under the arbors and the fixed tube, the sub-plate, the case
   round the crank's axle)
@@ -193,7 +193,7 @@ Two one-off checks:
 - Turns are per turn of b1 (a year) with the period in days, not per crank turn, which would mix
   in the crank's arbitrary 223/48 (owner, 2026-12-08).
 - The train shown isn't kept between launches (owner, 2026-12-08).
-- The Moon's train ends at the phase sphere, so it holds both the pointer's train and the phase
+- The Moon's train ends at the Moon pointer and the phase sphere, so it holds both the pointer's train and the phase
   device's (owner, 2026-12-08).
 - Shafts and the nested tubes are bearings, not carriers: following them brought the Moon's input
   (e2, d, c) into the Saros train (step 17). They are still drawn under the train's gears, so

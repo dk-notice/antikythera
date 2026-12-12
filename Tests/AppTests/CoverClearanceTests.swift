@@ -38,7 +38,7 @@ import simd
         let catches = scene.parts(at: Epoch.moment, plates: [.backCover], options: .standard).filter { $0.name.hasPrefix("Back Cover catch") }
         #expect(catches.count == 4)
         let catchBoxes = catches.map { Self.box($0, renderer) }
-        var frontmost = -Double.infinity, backmost = Double.infinity, besideACatch = 0
+        var frontmost = -Double.infinity, backmost = Double.infinity, besideACatch = 0, besideTheSlope = 0
         for options in Self.optionSets {
             for step in 0..<40 {
                 let moment = Epoch.moment.adding(days: Fraction(step * 97))
@@ -46,12 +46,14 @@ import simd
                     let b = Self.box(part, renderer)
                     frontmost = max(frontmost, b.max.z)
                     backmost = min(backmost, b.min.z)
-                    // The moulding's wall slopes in under its hollow (step 40): whatever reaches
-                    // out that far on the front stays below the slope.
+                    // The moulding's wall slopes in under its hollow (step 40): a part on the
+                    // front tall enough to reach the slope stays inside where the slope ends.
                     let slopeInside = Case.mouldingOutside - Case.mouldingHollow - Case.mouldingWall
-                    let slopeFrom = FrontLayout.plateFront + Case.mouldingBand - Case.mouldingWall - 0.2
-                    if b.min.z > FrontLayout.plateFront, max(abs(b.min.x), abs(b.max.x), abs(b.min.y), abs(b.max.y)) > slopeInside - Self.clearance {
-                        #expect(b.max.z < slopeFrom - Self.clearance, "\(part.name) under the moulding's hollow")
+                    let slopeFrom = FrontLayout.plateFront + Case.mouldingSlopeFrom
+                    if b.min.z > FrontLayout.plateFront, b.max.z > slopeFrom - Self.clearance {
+                        besideTheSlope += 1
+                        let reach = max(abs(b.min.x), abs(b.max.x), abs(b.min.y), abs(b.max.y))
+                        #expect(reach < slopeInside - Self.clearance, "\(part.name) reaches the moulding's sloping wall")
                     }
                     for c in catchBoxes where b.max.z > c.min.z && b.min.z < c.max.z {
                         besideACatch += 1
@@ -62,6 +64,7 @@ import simd
             }
         }
         #expect(besideACatch > 0, "some part turns at the catches' depth, so the check compares something")
+        #expect(besideTheSlope > 0, "some front part stands as high as the moulding's slope, so the check compares something")
         #expect(frontmost <= Case.frontCoverSpan.lowerBound - Self.clearance, "the front's tallest part at \(frontmost)")
         let gap = backmost - Case.backCoverSpan.upperBound
         #expect(gap >= Self.clearance - 1e-4 && gap <= Self.heldOff, "the Back Cover \(gap) mm from the deepest back part")

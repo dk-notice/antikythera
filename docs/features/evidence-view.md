@@ -9,12 +9,13 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
     plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts with their arbor and rivets, Spoke D's block,
     b1's central disk and spoke rivets, Spoke C's raised flat and bearing ring, the Main Plate with b1's brackets
     and spacers and d2's spacer, k2's bridge and its lug, the crank's axle, the wooden case and the Main Plate's battens,
+    the Moon phase cylinder,
     the Parapegma Plates and their rivets, the Dial Plate's lower left catch and the upper right
     bearing, the Front Cover's plate, the Back Cover and its bottom right catch, the Metonic pointer with its arbor's end, head cap and bracket, and the Exeligmos pointer,
     whose hub survives);
   - **blue steel**: it is lost, but the evidence requires it (m3, n1 and n3, the Strap and the
     Circular Plate, the arbors behind b1, the Saros and Games pointers, the Saros pointer's head cap,
-    bracket and arbor's end and both brackets' pins, the pillars' retaining pins, the cross pin of Fragment D's arbor and the pin through Spoke D's block, the calendar ring's peg, the Date tube, the Date and Moon pointers, the rails behind the Parapegma
+    bracket and arbor's end and both brackets' pins, the pillars' retaining pins, the cross pin of Fragment D's arbor and the pin through Spoke D's block, the calendar ring's peg, the Date tube, the Date and Moon pointers, the Moon phase cylinder's spacer, the rails behind the Parapegma
     Plates, the Front Cover's moulding, the other catches and bearings, the inscriptions'
     restored letters, the dials' lost markings and the sink's floor round the lost holes);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's
@@ -43,7 +44,7 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
   ΕΠΕΙΦ; and the floor round the 81 holes that show in the CT under the ring (blue steel round
   the rest).
 - **Hide hypothetical parts** (the evidence-only preset) leaves every pale part out. The front is
-  left with the Date and Moon pointers on the Date ring. This is how the Thessaloniki team's
+  left with the Date ring and pointer and the Moon phase cylinder with its pointer and sphere. This is how the Thessaloniki team's
   models show the machine: only what is proven [AUTH2019].
 
 The two work together or apart. With both off every part has its plain material.
@@ -215,8 +216,9 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   they are reconstructed, not hypothetical. The plain legend says "hypothetical or inferred".
 - With hypothetical parts hidden, b1 and b2 lose the fixed tube they turn on, and the
   Date ring's tube stands alone on the Circular Plate.
-- Fragment C holds q1 and remains of the Moon's phase device [W2006 pp.326–327], and of the Moon Casing [IAM2016 §3.2, p.74], but the Moon pointer and
-  phase sphere are classed reconstructed: no source here confirms which pieces survive.
+- Fragment C holds q1 and the Moon phase cylinder [W2006 pp.326–327; IAM2016 §3, p.73], drawn as
+  surviving. The Moon pointer and the phase sphere are classed reconstructed: the pointer's part
+  of the cylinder is missing [F2021-SI p.9] and the sphere has fallen out [W2006 p.327].
 
 ## Decisions
 

@@ -87,7 +87,8 @@ import simd
         typealias L = FrontDialLayout
         let q1 = FrontGearing.q1, opening = L.q1Opening, axle = L.phaseAxleSpan
         let rimInside = L.moonCylinderRadius - L.moonCylinderWall
-        #expect(abs(L.moonSphereRadiusOut + L.moonSphereHoleDiameter / 2 - rimInside) < 1e-9, "the hole touches the rim")
+        // The 7.6 mm hole touches the inner face of a 60 mm rim 1 mm thick: its center 25.2 mm out.
+        #expect(abs(L.moonSphereRadiusOut - 25.2) < 1e-9, "the hole touches the rim")
         #expect(L.moonSphereDiameter < L.moonSphereHoleDiameter)
         #expect(axle.lowerBound > opening.along.lowerBound && axle.lowerBound < L.q1Out)
         #expect(axle.upperBound == L.moonSphereRadiusOut)

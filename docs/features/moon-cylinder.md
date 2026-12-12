@@ -103,8 +103,8 @@ arbor as reconstructed; the dome as hypothetical ([evidence-view.md](evidence-vi
 - **q1 has 20 teeth,** the 2021 model's count; Wright estimated about 24 [W2006 p.327].
 - **The sphere's arbor has no groove drawn:** it overlaps the disc's inside face by its radius.
 - **Nothing holds the cylinder on the arbor** but the squared end; Wright's model has a cotter.
-- **Seen at a low angle, the gearing shows under the rim:** the drum's rim stands about 8 mm above
-  the rings, and nothing fills the middle below it.
+- **Seen at a low angle, the gearing shows under the rim:** the drum's rim stands 6.5 to 8.7 mm above
+  the rings (7.6 mm with the Dragon Hand), and nothing fills the middle below it.
 - **In the exploded view b0 stays inside the drum,** since their depths overlap
   ([exploded-view.md](exploded-view.md)).
 
@@ -115,7 +115,8 @@ arbor as reconstructed; the dome as hypothetical ([evidence-view.md](evidence-vi
 - The sphere's arbor behind the disc, in its groove between the cheeks, as Wright describes the
   fragment; the 2021 pictures draw a rod across the disc's front, which their text doesn't
   mention. The cited paper's words outrank a render (recommended, owner OK'd, 2026-12-11,
-  step 40).
+  step 40). On seeing it the owner chose the 2021 look for the default and this arrangement
+  for a setting (owner, 2026-12-11): step 41 in `docs/plan.md`.
 - The Moon pointer fixed to the rim and the sphere in the edge hole [F2021-SI pp.8–9; W2006
   p.328]. Until step 40 the pointer ran from the center and carried the sphere 20 mm out.
 - Mercury's ring widened inward to meet the 60 mm drum, its stone and marks left where Fig. 7

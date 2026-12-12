@@ -143,9 +143,11 @@ public enum CaseShape {
     /// round), in across the front to the bead round the opening, down the opening's edge, and
     /// back out under the lip and down the wall's inside.
     public static func frontCoverMoulding() -> Mesh {
-        // The hollow and the round are shaded as curves: the hollow from where it leaves the
-        // band (point 1) to short of its upper end, the round between its two ends.
-        squareSweep(mouldingSection(), smoothAt: Set(1...6).union(9...17))
+        // The hollow and the round are shaded as curves between their ends. The section's points:
+        // 0 and 1 the band, 2...7 the hollow after its ledge at 1, 8...18 the round. The ends
+        // stay crisp: the ledge is a right angle, and a flat face whose edge took part in a
+        // curve's shading would look bent.
+        squareSweep(mouldingSection(), smoothAt: Set(2...6).union(9...17))
     }
 
     /// The moulding's section, counterclockwise with the half-width to the right and the depth up.
@@ -169,7 +171,7 @@ public enum CaseShape {
         let inside = stepped - Case.mouldingWall
         section += [SIMD2(h + Case.beadWidth, lip.upperBound), SIMD2(h + Case.beadWidth, lip.upperBound + Case.beadHeight),
                     SIMD2(h, lip.upperBound + Case.beadHeight), SIMD2(h, lip.lowerBound), SIMD2(inside, lip.lowerBound),
-                    SIMD2(inside, band + hollow - Case.mouldingWall), SIMD2(o - Case.mouldingWall, band - Case.mouldingWall - 0.2),
+                    SIMD2(inside, band + hollow - Case.mouldingWall), SIMD2(o - Case.mouldingWall, back + Case.mouldingSlopeFrom),
                     SIMD2(o - Case.mouldingWall, back)]
         return section
     }

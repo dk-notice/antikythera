@@ -132,7 +132,7 @@ final class MechanismScene {
                                                                      maxY: LunarTable.lugDistance + LunarTable.lugLength / 2,
                                                                      thickness: lug.upperBound - bridge.upperBound)),
                            offset: SIMD3(0, 0, Float((bridge.upperBound + lug.upperBound) / 2)))
-        // Axis b's shaft is the central arbor, which runs on to the Moon pointer: `FrontDial`
+        // Axis b's shaft is the central arbor, which runs on to the Moon phase cylinder: `FrontDial`
         // draws it whole (step 32).
         shafts = try BackLayout.backShaftAxes.map { axis in
             let span = BackLayout.shaft(of: axis)

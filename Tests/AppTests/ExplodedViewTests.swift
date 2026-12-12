@@ -117,7 +117,7 @@ import simd
 
     /// Every part turning about an axis across b1's (the crank, the phase device) names the
     /// part it moves with, and that part is a layer part drawn with it; with the Moon's train
-    /// shown, the crank keeps its depth beside b1 and the phase sphere its height above the pointer.
+    /// shown, the crank keeps its depth beside b1 and the phase sphere its height on the cylinder.
     @Test func everyCrosswisePartHasAnAnchor() throws {
         let (renderer, scene) = try SharedScene.get()
         for options in Self.optionSets {

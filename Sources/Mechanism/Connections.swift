@@ -436,7 +436,7 @@ public enum Connections {
             part("Moon phase sphere arbor", .moonPointer, .turnsWith("q1"), "Moon phase cylinder")
         } else {
             part("Moon phase sphere arbor", .moonPointer, nil, "Moon phase cylinder",
-                 [Gap("Carman & Di Cocco's gears from the mean Sun's tube to the sphere [CDC2016]", step: 32)])
+                 [Gap("Carman & Di Cocco's gears from the mean Sun's tube to the sphere [CDC2016]", step: 43)])
         }
         part("Moon phase sphere", .moonPointer, .turnsWith("Moon phase sphere arbor"), "Moon phase sphere arbor")
         // The lunar-day pointer's hub rides on the outermost tube passing up through it: the

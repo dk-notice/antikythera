@@ -114,7 +114,7 @@ was 7.0 mm high). The `dome` plates entry shows or hides it.
 - `Sources/Mechanism/AgeOfTheMoonScale.swift`: the day strokes and numbers, the Moon pointer's reading
 - `Sources/Mechanism/FrontDialLayout.swift`: the dome's sizes
 - `Sources/Geometry/FrontScalesShape.swift` (`ageOfTheMoon`, `synodicMark`), `SphereShape.swift` (`dome`)
-- `Sources/AntikytheraApp/FrontDial.swift`: each placed on its ring, the dome on the Moon pointer
+- `Sources/AntikytheraApp/FrontDial.swift`: each placed on its ring, the dome on the Moon phase cylinder
 - `Sources/Mechanism/Connections.swift`, `Evidence.swift`: the parts' entries and the dome's class
 
 ## How it was checked
@@ -137,9 +137,9 @@ was 7.0 mm high). The `dome` plates entry shows or hides it.
 - `RingMarkingsTests` (on the letters' real outlines): every letter on its ring, 0.2 mm clear of the
   stones, the strokes and the other letters, with both calibrations; each day's number between its
   strokes.
-- `FrontDialStackTests/earthDomeClearsThePhaseGearingItCovers`: the rim over the axle, the shell's
-  inside 0.3 mm over every point of q1, the post beside q1's teeth, the dome inside the phase
-  sphere's ring. `FrontDialShapeTests/earthDomeIsClosedAndItsSize`. `CoverClearanceTests`: the dome
+- `FrontDialStackTests/earthDomeClearsThePhaseGearingItCovers`: the shell's
+  inside 0.3 mm over every point of q1, the collar round q1's hole, the post beside q1's teeth,
+  the dome short of the phase sphere's hole. `FrontDialShapeTests/earthDomeIsClosedAndItsSize`. `CoverClearanceTests`: the dome
   under the Front Cover. `CutawayTests/everyDrawnMeshIsClosed`, `ConnectionAuditTests`.
 - Planting a wrong station formula failed `eachStationAndElongationFallsOnItsMark`, and putting the
   letters against the stones failed `RingMarkingsTests` (one-off, step 26c).
