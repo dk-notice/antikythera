@@ -105,14 +105,14 @@ import Testing
         let lowerBottom = A.pinGearBelowAxle + A.thickness / 2
         #expect(lowerTop - q1.tipRadius >= gap - 1e-9, "the lower layer \(lowerTop - q1.tipRadius) mm under q1's edge")
         #expect(lowerTop - (A.slotGearBelowAxle + A.thickness / 2) >= gap)
-        #expect(L.moonCylinderRimHeight - lowerBottom >= gap - 1e-9, "inside the rim with the arbor behind the disc")
+        // The rim's edge, below the arbor, which lies `phaseArborSunk` in front of the inside face.
+        #expect(L.moonCylinderRimHeight + L.phaseArborSunk - lowerBottom >= gap - 1e-9, "inside the rim with the arbor behind the disc")
         #expect(slotTop - L.phaseAxleRise(.rodOnFront) >= L.b0UnderDisc - 1e-9, "under the disc with the rod on the front")
         // The bridge, on the cheeks.
         #expect(A.bridgeAlong.upperBound - L.moonCheeksAlong.lowerBound >= 1, "the bridge rests on the cheeks")
-        let piece = L.moonCheeksAlong.lowerBound + (L.moonCheeksAlong.upperBound - L.moonCheeksAlong.lowerBound) / 4
-        #expect(A.bridgeAlong.upperBound < piece, "short of the piece between the cheeks")
+        #expect(A.bridgeAlong.upperBound < L.moonHoldersAlong.lowerBound, "short of the piece between the holders")
         #expect(A.bridgeAlong.lowerBound < A.axisOut - A.studRadius && A.bridgeAlong.upperBound > A.axisOut + A.studRadius)
-        #expect(slotTop - (L.moonCheekHeight + A.bridgeThickness) >= gap)
+        #expect(slotTop - (L.moonCheekHeight + L.phaseArborSunk + A.bridgeThickness) >= gap)
         #expect(A.bridgeAlong.lowerBound - (A.q1Out + q1.thickness / 2 + 2 * q1.module) >= gap, "the bridge clear of q1")
         // Round the axis: the input gear inside the spacer, the two gears on the stud in its
         // opening, at the widest offset, and short of the sphere and the rim.

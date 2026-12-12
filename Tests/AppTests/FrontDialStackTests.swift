@@ -188,19 +188,20 @@ import simd
     }
 
     /// The rod across the cylinder's front (step 41): clear of the disc's face, its middle through
-    /// the sphere's, the sphere resting on the face (no more than 0.2 mm into it) and wholly on
-    /// the drum, the rod inside q1's teeth, b0 the front's gap under the disc. With the arbor
-    /// behind the disc nothing rises.
+    /// the sphere's, the sphere resting on the face (no more than 0.45 mm into it: 0.2 until step
+    /// 50 thickened the disc, recommended, owner OK'd, 2026-12-12) and wholly on the drum, the
+    /// rod inside q1's teeth, b0 the front's gap under the disc. With the arbor behind the disc
+    /// it lies `phaseArborSunk` into its groove.
     @Test func rodOnTheFrontClearsTheFaceAndCarriesTheSphereOnIt() {
         typealias L = FrontDialLayout
         let aboveFace = L.phaseAxleRise(.rodOnFront) - L.moonCylinderDiscThickness
         #expect(aboveFace - L.phaseRodRadius > FrontDial.gap)
         let sunk = L.moonSphereDiameter / 2 - aboveFace
-        #expect(sunk >= 0 && sunk < 0.2, "the sphere \(sunk) mm into the face")
+        #expect(sunk >= 0 && sunk < 0.45, "the sphere \(sunk) mm into the face")
         #expect(L.moonSphereRadiusOut + L.moonSphereDiameter / 2 < L.moonCylinderRadius)
         #expect(L.phaseRodRadius < L.moonSphereDiameter / 2 && L.phaseRodRadius < FrontGearing.q1.rootRadius)
         #expect(L.b0UnderDisc == FrontDial.gap)
-        #expect(L.phaseAxleRise(.arborBehind) == 0)
+        #expect(L.phaseAxleRise(.arborBehind) == L.phaseArborSunk && L.phaseArborSunk > 0)
     }
     /// Each display ring is held (step 28): its faces flush with the others', its hub on the end of
     /// its own tube (the hub's hole inside the tube, clear of the tube passing through it to the

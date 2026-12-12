@@ -259,10 +259,19 @@ public enum FrontDialLayout {
     public static let moonCylinderRadius = 30.0     // [W2006 p.326]: about 60 mm across
     public static let moonCylinderRimHeight = 6.3   // [W2006 p.326]: above the disc's inside face
     public static let moonCylinderWall = 1.0        // [IAM2016 §3, p.73]
-    /// The disc's own thickness isn't published: the wall's.
-    public static let moonCylinderDiscThickness = 1.0  // chosen: not published (step 40)
-    /// The squared hole at the center, on the central arbor's squared end [W2006 pp.326, 328].
+    /// Carman & Di Cocco measured the piece on the CT [CDC2016 §1], and their note 8 says the
+    /// lengths may need "a systematic correction of about 90%": their sizes times 0.9 are within
+    /// 0.4 mm of Wright's for the disc's radius, the rim and the squared hole, so every one of
+    /// theirs drawn here is times 0.9. Twelve sizes that were chosen are theirs since step 50
+    /// (recommended, owner OK'd, 2026-12-12); where Wright gives one, his is kept.
+    public static let cdcScale = 0.9  // [CDC2016 note 8]
+    /// The disc's thickness, 1.4 mm on the CT (until step 50, the wall's 1.0, chosen).
+    public static let moonCylinderDiscThickness = 1.4 * cdcScale  // [CDC2016 §1]
+    /// The squared hole at the center, on the central arbor's squared end [W2006 pp.326, 328],
+    /// its sides turned 19.5° counterclockwise from the sphere's arbor seen from inside the
+    /// cylinder, so clockwise seen from the front [CDC2016 §1] (square on until step 50).
     public static let moonCylinderSquareHole = 2.7  // [W2006 p.326]
+    public static let moonCylinderSquareHoleTurn = 19.5  // degrees clockwise seen from the front; [CDC2016 §1]
     /// "At the outer end ... is a circular hole about 7.6 mm in diameter, which would have touched
     /// the inner face of the rim", with a hemispherical hollow in the corrosion beneath it, where
     /// the sphere sat [W2006 p.326].
@@ -270,18 +279,31 @@ public enum FrontDialLayout {
     /// "Between the two holes lie two raised cheeks about 2.5 mm apart, with a cross-pin fitted
     /// through them. A piece of bronze lies between the cheeks and projects above them, perhaps
     /// held in place by the pin" [W2006 p.326]: they hold the sphere's arbor down in its groove.
-    /// Only the gap is published; the cheeks' own sizes and place along the arbor are chosen.
+    /// Wright's gap is kept; the rest is Carman & Di Cocco's [CDC2016 §1], times 0.9: each cheek
+    /// 10 mm long, 3.2 wide and 1.2 high, from 10.0 mm out (their arbor window starts at 9.5 and
+    /// leaves 0.5 free), ending in a holder 4.4 mm long and 2.9 high, 0.6 narrower on the inside;
+    /// the cross-pin, 0.7 mm across, goes through the holders 1.1 mm from the disc and 2.1 from
+    /// the holders' start. Until step 50 the cheeks were 1.5 wide and 2.0 high, from 11 to 17,
+    /// with no holders and the pin halfway along (chosen).
     public static let moonCheekGap = 2.5            // [W2006 p.326]
-    public static let moonCheekThickness = 1.5, moonCheekHeight = 2.0  // chosen: not published (step 40)
-    public static let moonCheeksAlong = 11.0...17.0  // chosen: not published (step 40)
-    public static let moonCheekPinRadius = 0.3      // chosen: not published (step 40)
+    public static let moonCheekThickness = 3.2 * cdcScale, moonCheekHeight = 1.2 * cdcScale  // [CDC2016 §1]
+    public static let moonCheeksAlong = (10.0 * cdcScale)...(20.0 * cdcScale)  // [CDC2016 §1]
+    public static let moonHolderLength = 4.4 * cdcScale, moonHolderHeight = 2.9 * cdcScale  // [CDC2016 §1]
+    public static let moonHolderNarrower = 0.6 * cdcScale  // [CDC2016 §1]: on the side towards the arbor
+    public static var moonHoldersAlong: ClosedRange<Double> { moonCheeksAlong.upperBound...(moonCheeksAlong.upperBound + moonHolderLength) }
+    public static let moonCheekPinRadius = 0.7 / 2 * cdcScale  // [CDC2016 §1]
+    /// The pin's middle: along the pointer, and its depth below the disc's inside face.
+    public static let moonCheekPinAlong = 20.0 * cdcScale + 2.1 * cdcScale, moonCheekPinDepth = 1.1 * cdcScale  // [CDC2016 §1]
     /// The spacer soldered to the cylinder's back, lost: "the part-circular feature around the
     /// central axis is evidence that there was a spacer attached here, which stabilized the Moon
     /// phase cap and separated it from the next output—the Dragon Hand in our model" [F2021-SI
-    /// §5.5.2, Fig. S16d; W2006 p.328]. Its size isn't published: its radii by eye from Wright's
-    /// model [W2006 Fig. 11], open on the side of the sphere's arbor, a quarter turn wide.
-    public static let moonSpacerRadii = 10.5...12.5  // chosen: not published (step 40)
-    public static let moonSpacerOpening = 90.0       // degrees; chosen: not published (step 40)
+    /// §5.5.2, Fig. S16d; W2006 p.328]. Its footprint on the CT: 14.2 to 16.4 mm in radius about
+    /// a point 4.2 mm from the center towards the sphere, open 41.5° either side of the arbor
+    /// [CDC2016 §1], times 0.9 (until step 50, 10.5 to 12.5 about the center and open 45° either
+    /// side, by eye from Wright's model [W2006 Fig. 11]).
+    public static let moonSpacerRadii = (14.2 * cdcScale)...(16.4 * cdcScale)  // [CDC2016 §1]
+    public static let moonSpacerCenterOut = 4.2 * cdcScale  // [CDC2016 §1]: towards the sphere, along the pointer
+    public static let moonSpacerOpening = 2 * 41.5   // degrees; [CDC2016 §1]
     /// How far it stands from the disc's back: past the rim, to a hair (0.02 mm, as between the
     /// back gears' faces) from the part below, which is a gap (0.3 mm, `FrontDial.gap`) from the
     /// rim (`FrontDialStackTests`).
@@ -293,7 +315,9 @@ public enum FrontDialLayout {
     /// it "neatly filled" and "projects through" [W2006 p.326], on an arbor along the Moon pointer's
     /// radius, its teeth facing the center [W2006 p.327; F2021-SI §6.2.4], across a band
     /// `q1FaceWidth` wide; b0 on the mean Sun's tube meshes it below the arbor (step 7c).
-    public static let q1FaceWidth = 1.0  // chosen: not published (step 7c)
+    /// Carman & Di Cocco's contrate is 11.2 mm across outside and 7 inside [CDC2016 §1], a band
+    /// 2.1 mm wide, times 0.9 (until step 50, 1.0, chosen).
+    public static let q1FaceWidth = (11.2 - 7.0) / 2 * cdcScale  // [CDC2016 §1]
     /// How far q1's middle stands out from the center along the pointer: its teeth's middle on b0's
     /// pitch circle.
     public static var q1Out: Double {
@@ -303,11 +327,18 @@ public enum FrontDialLayout {
     /// An arbor turning the sphere passes through its center, so the sphere's center is at the
     /// arbor's height in both arrangements (`ReconstructionOptions.MoonCylinder`):
     /// - Behind the disc, "an arbor which lay in a groove cut into the disc between the two
-    ///   cheeks" [W2006 p.327]: half sunk in the disc's inside face (no groove drawn), so its
-    ///   middle is on that face and half the sphere shows above the disc through its hole.
+    ///   cheeks" [W2006 p.327]: more than half sunk in the disc (no groove drawn), its middle
+    ///   `phaseArborSunk` in front of the inside face, so a little more than half the sphere
+    ///   shows above the disc through its hole (until step 50 its middle was on that face).
     /// - On the front, the rod the 2021 pictures draw from under the dome to the sphere
     ///   [F2021 Figs. 6f, 7], its middle `phaseRodRise` above the inside face.
-    public static let phaseAxleRadius = 0.3  // chosen: not published (step 16a)
+    /// Carman & Di Cocco's arbor is 1.7 mm wide [CDC2016 §1], times 0.9 (until step 50, 0.6 mm,
+    /// chosen). Behind the disc it lies `phaseArborSunk` into its groove, so the cross-pin over it
+    /// (`moonCheekPinDepth`) clears it by 0.1 mm.
+    public static let phaseAxleRadius = 1.7 / 2 * cdcScale  // [CDC2016 §1]
+    public static var phaseArborSunk: Double { phaseAxleRadius - (moonCheekPinDepth - moonCheekPinRadius) + 0.1 }  // chosen (step 50)
+    /// The arbor's tip beyond q1, towards the center: 0.8 mm [CDC2016 §1], times 0.9 (none until step 50).
+    public static let phaseArborTip = 0.8 * cdcScale  // [CDC2016 §1]
     /// The rod on the front: about 3.7 mm across on [F2021 Fig. 7], 29 to 30 pixels where the
     /// dome's 12 mm radius is 95, by eye (step 41). [F2021 Fig. 6f] draws it thinner, about 2 mm; Fig. 7 is the figure
     /// the front's other sizes are measured on.
@@ -321,17 +352,21 @@ public enum FrontDialLayout {
     public static let b0UnderDisc = 0.3  // chosen: the front's gap (step 41)
     /// How far the rod's middle stands above the disc's inside face: as high as b0, which q1
     /// carries up with it, can go and still turn that gap under the disc.
-    /// That is 3.85 mm, 2.85 mm above the disc's face: the 6 mm sphere on the rod's end stands
-    /// 0.15 mm into the face (no seat is cut), and the rod runs 1.0 mm clear of it.
+    /// That is 3.85 mm, 2.59 mm above the disc's face: the 6 mm sphere on the rod's end stands
+    /// 0.41 mm into the face (no seat is cut; 0.15 until step 50 thickened the disc, recommended,
+    /// owner OK'd, 2026-12-12), and the rod runs 0.74 mm clear of it.
     public static var phaseRodRise: Double {
         b0BelowAxle - FrontGearing.gear("b0").spec.thickness / 2 - b0UnderDisc  // chosen: the highest that fits (step 41)
     }
     public static func phaseAxleRise(_ cylinder: ReconstructionOptions.MoonCylinder) -> Double {
-        cylinder == .rodOnFront ? phaseRodRise : 0
+        cylinder == .rodOnFront ? phaseRodRise : phaseArborSunk
     }
-    public static var phaseAxleSpan: ClosedRange<Double> { (q1Out - FrontGearing.q1.thickness / 2)...moonSphereRadiusOut }
-    /// How far b0's middle stands below the axle: at the middle of q1's band of teeth.
-    public static var b0BelowAxle: Double { FrontGearing.q1.tipRadius - q1FaceWidth / 2 }
+    public static var phaseAxleSpan: ClosedRange<Double> { (q1Out - FrontGearing.q1.thickness / 2 - phaseArborTip)...moonSphereRadiusOut }
+    /// How far b0's middle stands below the axle: 0.5 mm in from q1's tips, the middle of the
+    /// 1.0 mm band drawn until step 50. With Carman & Di Cocco's wider band b0 meshes its outer
+    /// part, so the rod on the front keeps its rise (recommended, owner OK'd, 2026-12-12).
+    public static let b0InFromQ1Tips = 0.5  // chosen (step 7c; kept in step 50)
+    public static var b0BelowAxle: Double { FrontGearing.q1.tipRadius - b0InFromQ1Tips }
     /// The clearance round q1 in its hole (chosen, step 16a).
     public static let phaseClearance = 0.2  // chosen (step 16a)
     /// The hole in the disc q1 turns in, across the pointer's radius (x) and along it (y): round

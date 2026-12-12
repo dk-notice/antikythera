@@ -26,8 +26,8 @@ import simd
         options.calendarRing = ring
         let q1 = FrontGearing.q1, b0 = FrontGearing.gear("b0").spec
         // q1's tips in its own frame (`CrownGearShape`): tooth k's at 90° + k · 18° counterclockwise
-        // from +x, on the band's middle, one tooth depth above its face.
-        let band = q1.tipRadius - FrontDialLayout.q1FaceWidth / 2, tipHeight = q1.thickness / 2 + 2 * q1.module
+        // from +x, where b0 meets them (`b0BelowAxle`), one tooth depth above its face.
+        let band = FrontDialLayout.b0BelowAxle, tipHeight = q1.thickness / 2 + 2 * q1.module
         let tips = (0..<q1.teeth).map { k -> SIMD4<Float> in
             let a = Double.pi / 2 + 2 * Double.pi * Double(k) / Double(q1.teeth)
             return SIMD4(Float(band * cos(a)), Float(band * sin(a)), Float(tipHeight), 1)
@@ -79,7 +79,8 @@ import simd
     }
 
     /// The cylinder's two arrangements as drawn (step 41): with the rod on the front the sphere,
-    /// its rod, q1 and b0 all stand `phaseRodRise` higher than with the arbor behind the disc,
+    /// its rod, q1 and b0 all stand `phaseRodRise` above the disc's inside face, and with the
+    /// arbor behind the disc `phaseArborSunk` (step 50), so they differ by the two,
     /// on a drum and a rod of other shapes, while the drum, its spacer and the Moon pointer stay
     /// where they are. The rod is its own part, hypothetical; the arbor behind is reconstructed.
     @Test func theRodOnTheFrontLiftsTheSphereAndItsGearing() throws {
@@ -91,7 +92,8 @@ import simd
         let pairs = [("Moon phase sphere", "Moon phase sphere"), ("q1", "q1"), ("b0", "b0"), (Connections.phaseRod, "Moon phase sphere arbor")]
         for (onFront, atBack) in pairs {
             let rise = depth(try part(onFront, in: rod)) - depth(try part(atBack, in: behind))
-            #expect(abs(rise - FrontDialLayout.phaseRodRise) < 1e-4, "\(onFront) \(rise) mm higher")
+            let expected = FrontDialLayout.phaseAxleRise(.rodOnFront) - FrontDialLayout.phaseAxleRise(.arborBehind)
+            #expect(abs(rise - expected) < 1e-4, "\(onFront) \(rise) mm higher")
         }
         #expect(abs(FrontDialLayout.phaseRodRise - 3.85) < 1e-9)
         for name in ["Moon phase cylinder", "Moon phase cylinder spacer", "Moon pointer"] {
@@ -153,7 +155,7 @@ import simd
         typealias A = MoonPhaseAnomaly
         let scene = try SharedScene.get().scene, options = Self.carman(cylinder)
         let q1 = FrontGearing.q1, slotSpec = A.slotGearSpec
-        let band = q1.tipRadius - FrontDialLayout.q1FaceWidth / 2, tipHeight = q1.thickness / 2 + 2 * q1.module
+        let band = FrontDialLayout.b0BelowAxle, tipHeight = q1.thickness / 2 + 2 * q1.module
         let tips = (0..<q1.teeth).map { k -> SIMD4<Float> in
             let a = Double.pi / 2 + 2 * Double.pi * Double(k) / Double(q1.teeth)
             return SIMD4(Float(band * cos(a)), Float(band * sin(a)), Float(tipHeight), 1)
