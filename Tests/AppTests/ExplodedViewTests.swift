@@ -108,9 +108,12 @@ import simd
     }
 
     /// Apart, no part jumps as the date runs: each keeps the same move and stretch along the axis
-    /// at every moment. Until the fix (2026-12-12) the layout was worked out every frame from
-    /// boxes that grow and shrink as the parts turn, so b1's brackets, a long pillar, the fixed
-    /// gear's rivets and the lunar table block's peg popped 1.5 to 3 mm back and forth.
+    /// at every moment, for the whole machine and two trains with each set of options; and the
+    /// parts drawn are the epoch's one for one, so the layout kept from the epoch fits them
+    /// rather than being worked out afresh each frame. Until the fix (2026-12-12) the layout was
+    /// worked out every frame from boxes that grow and shrink as the parts turn, so b1's
+    /// brackets, a long pillar, the fixed gear's rivets and the lunar table block's peg popped
+    /// 1.5 to 3 mm back and forth.
     @Test func noPartJumpsAsTheDateRuns() throws {
         let (renderer, scene) = try SharedScene.get()
         func span(_ part: ScenePart) -> ClosedRange<Double> {
@@ -119,20 +122,28 @@ import simd
             case .crosswise(let z): z...z
             }
         }
-        var first: [(low: Double, high: Double)] = []
-        for step in 0..<200 {
-            // 0.37 days apart: no gear comes back to the same angle in step.
-            let moment = Self.later.adding(days: Fraction(Int128(step) * 37, 100))
-            let assembled = scene.shownParts(at: moment, plates: Set(Plate.allCases), exploded: .assembled)
-            let apart = scene.shownParts(at: moment, plates: Set(Plate.allCases), exploded: ExplodedView(amount: 1))
-            let moves = zip(assembled, apart).map { a, b in
-                let (was, now) = (span(a), span(b))
-                return (low: now.lowerBound - was.lowerBound, high: now.upperBound - was.upperBound)
-            }
-            if first.isEmpty { first = moves; continue }
-            try #require(moves.count == first.count)
-            for (i, (m, f)) in zip(moves, first).enumerated() where abs(m.low - f.low) > 1e-3 || abs(m.high - f.high) > 1e-3 {
-                Issue.record("\(assembled[i].name) moves \(m.low)…\(m.high) mm at step \(step), \(f.low)…\(f.high) mm at the first")
+        for options in Self.optionSets {
+            for train in [nil, Trains.Output.moon, .saros] {
+                let label = "\(train?.rawValue ?? "all"), \(options.moonPhase), \(options.calendarRing), \(options.moonCylinder)"
+                func shown(_ moment: Moment, _ exploded: ExplodedView) -> [ScenePart] {
+                    scene.shownParts(at: moment, plates: Set(Plate.allCases), options: options, train: train, exploded: exploded)
+                }
+                let atEpoch = shown(Epoch.moment, .assembled).map(\.name)
+                var first: [(low: Double, high: Double)] = []
+                // 0.37 days apart: no gear comes back to the same angle in step.
+                for step in 0..<(options == .standard && train == nil ? 200 : 40) {
+                    let moment = Self.later.adding(days: Fraction(Int128(step) * 37, 100))
+                    let assembled = shown(moment, .assembled)
+                    try #require(assembled.map(\.name) == atEpoch, "\(label): not the epoch's parts at step \(step)")
+                    let moves = zip(assembled, shown(moment, ExplodedView(amount: 1))).map { a, b in
+                        let (was, now) = (span(a), span(b))
+                        return (low: now.lowerBound - was.lowerBound, high: now.upperBound - was.upperBound)
+                    }
+                    if first.isEmpty { first = moves; continue }
+                    for (i, (m, f)) in zip(moves, first).enumerated() where abs(m.low - f.low) > 1e-3 || abs(m.high - f.high) > 1e-3 {
+                        Issue.record("\(label): \(assembled[i].name) moves \(m.low)…\(m.high) mm at step \(step), \(f.low)…\(f.high) mm at the first")
+                    }
+                }
             }
         }
     }
