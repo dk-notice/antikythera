@@ -105,7 +105,7 @@ fails if one changes. Each other choice departs from that model like this:
 | Choice | How it departs from 2021 | Source |
 |---|---|---|
 | Calendar ring: 354 days | A lunar calendar instead of the Egyptian 365-day year, read by a lunar-day pointer added for it (hypothetical); the hole counts favor it | Budiselic et al. 2020 [BTDR2020], Woan & Bayley 2024 [WB2024] |
-| Moon phase: Carman & Di Cocco | A pin-and-slot after the differential, showing the half moon where Aristarchus put it | Carman & Di Cocco 2016 [CDC2016] |
+| Moon phase: Carman & Di Cocco | Four gears with a pin-and-slot between them in place of the differential's two, showing the half moon where Aristarchus put it | Carman & Di Cocco 2016 [CDC2016] |
 | Moon phase cylinder: arbor behind the disc | The piece as it survives in Fragment C: the sphere in a hole at the drum's edge, its arbor in a groove behind the disc, where the 2021 pictures lay a rod across the front | Wright 2006 [W2006 pp.326–328] |
 | Planet calibration: exact | Each pin gear set exactly to its planet, which re-meshed gears can't be; 2021 says only that the planets were set to the sky on a chosen date, and whole teeth are what its gearing allows | Idealization (this app); whole teeth from Freeth & Jones 2012 [FJ2012 §3.9] |
 | Time: re-anchored | Every pointer set again to the modern sky on a chosen date, not left running from 205 BC | This app, with modern formulas ([re-anchor.md](re-anchor.md)) |

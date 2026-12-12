@@ -127,8 +127,9 @@ measured by eye at 7.9 pixels a millimeter from the dome's 12 mm radius), and no
 arrangement; [moon.md](moon.md)): b0 is not drawn. q1 stands in the same hole 1 mm nearer the
 center, turned round, its teeth towards the sphere, and the sphere's arbor or rod reaches in
 through it, 0.8 mm out of its back. An input gear on the mean Sun's tube, a pin gear and a slot gear, all hypothetical, lie in
-two layers below q1: under the disc with the rod on the front, and between q1's edge and the
-rim's edge, 0.1 mm from each, with the arbor behind. The two gears' stud stands 10.4 mm out, in
+two layers: the slot gear level with q1's teeth and the other two below it, under the disc with
+the rod on the front and, with the arbor behind, between q1's edge and the rim's edge, 0.1 mm
+from each. The two gears' stud stands 10.4 mm out, in
 the spacer's opening; it hangs from a bridge across the cheeks' inner ends, or, where the drum
 has no cheeks, from the disc's back.
 
@@ -178,10 +179,11 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
 - **Seen at a low angle, the gearing shows under the rim:** the drum's rim stands 6.5 to 8.7 mm above
   the rings (7.6 mm with the Dragon Hand), and nothing fills the middle below it.
 - **Carman & Di Cocco's gears take no account of the paper's own measurements of the piece**
-  [CDC2016 §1], which differ from Wright's built here (a drum about 67 mm across; cheeks 10 mm
-  long, 3.2 wide and 1.2 high; the spacer's trace off-center). Parked for the parts audit
-  ([ideas.md](../ideas.md)).
-- **In the exploded view b0 stays inside the drum,** since their depths overlap
+  [CDC2016 §1], but for the arbor's 0.8 mm tip beyond q1. They differ from Wright's built here
+  (cheeks 10 mm long, 3.2 wide and 1.2 high; the spacer's trace off-center; a drum 67.6 mm
+  across, which the 0.9 correction its note 8 suggests brings to 60.8). Parked for the parts
+  audit ([ideas.md](../ideas.md)).
+- **In the exploded view b0, or Carman & Di Cocco's gears, stay inside the drum,** since their depths overlap
   ([exploded-view.md](exploded-view.md)).
 
 ## Decisions

@@ -77,8 +77,8 @@ import Renderer
     }
 
     /// Following the drives from any part never loops, and ends at a part that is fixed, turned
-    /// by hand (only the crank's knob and the calendar ring are) or a known gap (the phase sphere's axle
-    /// under Carman & Di Cocco's gearing, the lunar-day pointer). b1's chain ends at the knob: the
+    /// by hand (only the crank's knob and the calendar ring are) or a known gap (the lunar-day
+    /// pointer). b1's chain ends at the knob: the
     /// gearing is one machine turned by one hand.
     @Test func everyChainOfDrivesEndsAtTheCrankOrSomethingFixed() {
         for options in Self.optionSets {

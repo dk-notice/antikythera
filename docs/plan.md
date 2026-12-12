@@ -158,8 +158,8 @@ The front half, from the back forwards:
 - **43 — Carman & Di Cocco's moon-phase gears drawn** (owner, 2026-12-10): done (table
   below). What it found: the paper has q1 facing the sphere, as it lies in the fragment, and
   gives no sizes for its three added gears, which are chosen ([moon.md](features/moon.md)).
-  Its own CT measurements of the Moon phase cylinder differ from Wright's: proposed for
-  step 46, not yet agreed.
+  Its own CT measurements of the Moon phase cylinder give sizes the model has only chosen:
+  proposed for step 46, not yet agreed.
 
 The whole machine:
 
@@ -215,10 +215,9 @@ The whole machine:
     Wright 2005".
   - Claude proposed (2026-12-11, step 43), not yet agreed: the audit compares the Moon phase
     cylinder's chosen sizes (the cheeks, q1's hole and thickness, the spacer, the disc's
-    thickness) with Carman & Di Cocco's CT measurements of the piece [CDC2016 §1], and asks the
-    owner again about the drum's width, where they measure about 67 mm against Wright's 60
-    (owner, 2026-12-10). Still to settle: CDC2016 is not in the reference set, which serves
-    only the alternatives. The numbers: `docs/ideas.md`, "The Moon phase cylinder as Carman &
+    thickness) with Carman & Di Cocco's CT measurements of the piece [CDC2016 §1], scaled by
+    the 0.9 its note 8 suggests (which brings its drum to Wright's 60 mm). Still to settle:
+    CDC2016 is not in the reference set, which serves only the alternatives. The numbers: `docs/ideas.md`, "The Moon phase cylinder as Carman &
     Di Cocco measured it".
 - **A light session before step 47** (recommended, owner OK'd, 2026-12-11), `/light-step`, not
   a numbered step: what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before

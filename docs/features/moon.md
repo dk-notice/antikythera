@@ -70,12 +70,14 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   full stay at 0° and 180°; the half moon comes at η = arccos r, 3.0° before first quarter and
   after last quarter with Aristarchus's 19:1, as his treatise has it [CDC2016 §3]. With
   Eudoxus's 9:1 the shift passes 6°.
-- **Carman & Di Cocco's gears as drawn** (`MoonPhaseAnomaly`, step 43). The paper's Fig. 31 has
-  four gears, u, x, y and z [CDC2016 §3]:
+- **Carman & Di Cocco's gears as drawn** (`MoonPhaseAnomaly`, step 43). The four gears are
+  Freeth's earlier proposal for a contrate facing outwards, which the paper cites
+  [F2008-SI Fig. 14; FJ2012 Fig. 6] and to which it adds the pin and slot. Its Fig. 31 has
+  them as u, x, y and z [CDC2016 §3]:
 
   | Paper | Drawn as | Teeth | What it does |
   |---|---|---|---|
-  | u | Moon phase input gear | 20 | On the mean Sun's tube, in b0's place; turns with b1 |
+  | u | Moon phase input gear | 20 | On the mean Sun's tube, where b0 was, a layer lower; turns with b1 |
   | x | Moon phase pin gear | 20 | Beside it on a stud in the Moon phase cylinder, meshing it; carries the pin |
   | y | Moon phase slot gear | 20 | Over x on the same stud, its axis a little to one side; the pin turns it through a slot |
   | z | q1 | 20 | The crown gear on the sphere's arbor, turned round: its teeth face the sphere, and y meshes them |
@@ -98,7 +100,8 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   here. 20 teeth each keeps both pairs equal. The slot gear is q1's size (module 0.48); the
   other two have module 0.52, so the stud stands 10.4 mm from the center, where the slot gear
   meets q1. All three are 0.8 mm thick, in two layers 0.2 mm apart. The stud is stepped, as
-  Fig. 31 draws it: the slot gear turns on its upper length and the pin gear on its lower.
+  Fig. 31's sketch has it (read off the figure; the text says only that y is eccentric to x):
+  the slot gear turns on its upper length and the pin gear on its lower.
   With the sphere's arbor behind the disc it hangs from a bridge across the cheeks' inner ends
   [CDC2016 Fig. 29]; with the rod on the front the drum has no cheeks, and it is planted in the
   disc's back ([moon-cylinder.md](moon-cylinder.md)).
@@ -113,6 +116,7 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   To see them (a window started with `--control`):
 
   ```
+  scripts/control.sh date -204-06-03T06:00
   scripts/control.sh moon-phase carman-di-cocco
   scripts/control.sh moon-cylinder wright
   scripts/control.sh plates none
@@ -210,10 +214,15 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   more than the stud's width from each other), and the pin gear stands up to 0.07 mm farther
   from the input gear than their teeth want. No ancient ratio quoted is under 5 [CDC2016 §3].
 - **q1 keeps its thin disc** (0.8 mm) with this setting. The paper measures the surviving
-  contrate with its collar 5.2 mm long in a hole 5.7 mm long [CDC2016 §1]; the drawn hole is
+  contrate 5.2 mm wide along its arbor, in a hole 5.7 mm long [CDC2016 §1]; the drawn hole is
   2.2 mm.
 - **Nothing is drawn over the gears' ends:** the paper notes a support there "could be easily
-  added" [CDC2016 Fig. 28].
+  added" [CDC2016 Figs. 28, 29].
+- **The paper's lengths may be a tenth too long:** its note 8 says its CT measurements are
+  subject to "a systematic correction of about 90%". The one used here, the arbor's 0.8 mm tip
+  beyond q1, is drawn as printed.
+- **Freeth's own figures of the four gears weren't read** [F2008-SI Fig. 14; FJ2012 Fig. 6]:
+  the paper cites them for the arrangement it modifies.
 - The gears behind b1 that make the motion, k1 and k2 with the pin and slot, and e6, e1 and b3, are drawn
   ([back-gearing-3d.md](back-gearing-3d.md)); b3's turn matches this page's longitude
   (`LunarTableTests/b3FollowsTheMoonsLongitude`).
@@ -242,8 +251,9 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   - The pin gear's axis moves with the Sun distance, across the pointer; the slot gear's stays
     on the pointer's line, since a flat gear meshing a crown gear must keep its axis across
     the crown gear's. Sideways, the pin gear stays within 0.07 mm of its meshing distance.
-  - The three gears are 0.8 mm thick, not the other lost gears' 1.3 mm: two layers must pass
-    between q1's edge and the rim's edge, 1.0 mm of room, when the arbor is behind the disc.
+  - The three gears are 0.8 mm thick, not the other lost gears' 1.3 mm: the slot gear lies
+    level with q1's teeth, and the layer below it must pass between q1's edge and the rim's
+    edge, 1.0 mm of room, when the arbor is behind the disc.
   - The parts' names are this project's ("Moon phase input gear", "pin gear", "slot gear",
     "pin", "gear stud", "gear bridge"): the paper's u, x and y are a schematic's letters.
   - All are hypothetical; q1 stays surviving, and with this setting it faces as the fragment

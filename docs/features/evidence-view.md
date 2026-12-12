@@ -20,8 +20,8 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
     restored letters, the dials' lost markings and the sink's floor round the lost holes);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's
     gearing and rings with their arbors and tubes, the Dragon Hand, the Callippic gearing, the
-    lunar-day pointer, the crank's knob, the front's fixings added in step 8e, the rings' markings, and
-    the Earth's dome).
+    lunar-day pointer, the crank's knob, the front's fixings added in step 8e, the rings' markings, the
+    Earth's dome, and Carman & Di Cocco's phase gears with their pin, stud and bridge).
 
   The engraving takes its part's class too: surviving markings keep their dark engraving color,
   the hypothetical ones (the planet rings' marks, the true Sun's eclipse limits) turn gray. And the
@@ -220,7 +220,8 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   surviving. The rod across the cylinder's front, which the 2021 pictures draw and the fragment
   doesn't have, is hypothetical; the arbor behind the disc, drawn instead with
   `--moon-cylinder wright`, is reconstructed ([moon-cylinder.md](moon-cylinder.md)). With
-  hypothetical parts hidden the rod goes, and q1 and the sphere are left held by nothing. The Moon pointer and the phase sphere are classed reconstructed: the pointer's part
+  hypothetical parts hidden the rod goes, and q1 and the sphere are left held by nothing; under
+  Carman & Di Cocco's gearing their gears go too, and nothing drawn turns q1. The Moon pointer and the phase sphere are classed reconstructed: the pointer's part
   of the cylinder is missing [F2021-SI p.9] and the sphere has fallen out [W2006 p.327].
 
 ## Decisions

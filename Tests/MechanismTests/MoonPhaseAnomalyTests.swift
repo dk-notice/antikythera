@@ -88,7 +88,7 @@ import Testing
     /// The gears inside the cylinder (depths below the sphere's arbor): q1 turned round stays in
     /// its hole; the slot gear meets q1's band of teeth, a mirror of b0's place; the lower layer
     /// passes under q1's edge and, with the arbor behind the disc, above the rim's edge; with
-    /// the rod on the front the slot gear is the front's gap under the disc; the bridge lies on
+    /// the rod on the front the slot gear is at least the front's gap under the disc; the bridge lies on
     /// the cheeks' inner ends, short of the piece between them, and over the slot gear; and all
     /// of it turns inside the spacer's opening, clear of the sphere.
     @Test func gearsFitInsideTheCylinder() {

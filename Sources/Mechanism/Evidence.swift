@@ -204,8 +204,8 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// the disc [W2006 pp.326–327] (owner, 2026-12-11, step 41).
         case phaseRod
         /// The pin, stud and bridge of Carman & Di Cocco's phase device, with its three lost
-        /// gears: a conjecture, of which "there is no trace" in Fragment C [CDC2016 §2, §3]
-        /// (step 43).
+        /// gears: a conjecture [CDC2016 §3]; Fragment C shows "no trace" of where the two extra
+        /// gears' arbor was planted [CDC2016 §2] (step 43).
         case phaseAnomaly
     }
 

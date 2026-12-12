@@ -24,9 +24,13 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   keeps the arbor, with wings; the ball's hollow 6 mm across; a letter Τ by the squared hole;
   and the spacer's trace 14.2 to 16.4 mm in radius about a point 4.2 mm from the center
   towards the ball, open 41.5° either side of the arbor (built: 10.5 to 12.5 mm about the
-  center, open 45° either side). To settle first: CDC2016 is outside the reference set, and
-  the owner chose Wright's 60 mm drum on 2026-12-10. A wider drum would also move Mercury's
-  ring back out and the gears of step 43.
+  center, open 45° either side). The paper's note 8 says all of these are
+  "subject to a possible calibration error in the CT; comparisons with photographic evidence
+  suggest a systematic correction of about 90%": times 0.9 the radius is 30.4 mm, the rim
+  6.4 mm and the squared hole 2.6 by 2.9 mm, Wright's sizes within 0.4 mm, so the drum's width
+  is likely not in dispute, and every other length here would be a tenth shorter too. To
+  settle first: CDC2016 is outside the reference set. With it: Freeth's own figures of the four
+  gears [F2008-SI Fig. 14; FJ2012 Fig. 6], which step 43 did not read.
 - **Fittings from Price 1974 and Wright 2005** (2026-12-11, from a reading of [P1974] and
   [W2005a–c]; the quotations were not checked a second time; **the parts audit, step 46: owner
   asked, not yet agreed**, `docs/plan.md`; the sources' rank is settled, Wright's observations

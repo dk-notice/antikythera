@@ -7,7 +7,7 @@ import simd
 @testable import AntikytheraApp
 
 /// The Moon's phase device as drawn (step 16a): q1's teeth mesh b0's, and the phase sphere turns
-/// with q1 on its axle.
+/// with q1 on its axle; and Carman & Di Cocco's gears in b0's stead (step 43).
 @MainActor @Suite struct PhaseDeviceTests {
     /// 60 moments from 500 BC to about AD 1100.
     static let moments: [Moment] = {

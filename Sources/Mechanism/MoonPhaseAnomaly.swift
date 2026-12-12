@@ -3,7 +3,8 @@ import Foundation
 /// Carman & Di Cocco's Moon phase device as drawn (step 43, docs/features/moon.md): the gears
 /// that turn the phase sphere when `ReconstructionOptions.MoonPhase.carmanDiCocco` is set.
 ///
-/// The paper's Fig. 31 has four gears [CDC2016 §3]. u, on the Sun's axis, turns x beside it, as
+/// The paper's Fig. 31 has four gears [CDC2016 §3], Freeth's earlier arrangement with a pin
+/// and slot added. u, on the Sun's axis, turns x beside it, as
 /// many teeth. x carries a pin that runs in a slot on y, which lies over x on an axis a little
 /// off x's, so y turns unevenly. y meshes the contrate z, as many teeth, from the side of the
 /// sphere: z is q1, with its teeth facing away from the center as it was found in Fragment C,
@@ -26,9 +27,10 @@ public enum MoonPhaseAnomaly {
 
     // MARK: Sizes and places
 
-    /// The three gears are thinner than the 1.3 mm of the other lost gears: two layers of them
-    /// must pass between q1's teeth and the cylinder's rim when the sphere's arbor is behind the
-    /// disc, 6.3 mm of room [W2006 p.326].
+    /// The three gears are thinner than the 1.3 mm of the other lost gears: the slot gear's
+    /// layer lies level with q1's teeth, and the layer below it must pass between q1's edge and
+    /// the rim's edge when the sphere's arbor is behind the disc, 1.0 mm of room (the rim's
+    /// 6.3 mm [W2006 p.326] less q1's 5.3 mm radius).
     public static let thickness = 0.8  // chosen: not published (step 43)
     /// The gap between the slot gear's layer and the layer below it, which q1's edge reaches into.
     public static let layerGap = 0.2   // chosen (step 43)
@@ -40,7 +42,9 @@ public enum MoonPhaseAnomaly {
         FrontDialLayout.q1Opening.along.lowerBound + FrontDialLayout.phaseClearance + FrontGearing.q1.thickness / 2
     }
     /// How far the sphere's arbor stands out of q1's back, towards the center: "just a small
-    /// part of the arbor ... projects about 0.8 mm beyond the contrate gear" [CDC2016 §1].
+    /// part of the arbor ... projects about 0.8 mm beyond the contrate gear" [CDC2016 §1]. As
+    /// printed: the paper's note 8 says its lengths may need "a systematic correction of about
+    /// 90%".
     public static let arborTip = 0.8  // [CDC2016 §1]
     /// The slot gear's axis along the pointer: as far beyond q1 as b0's axis is before it in the
     /// 2021 arrangement (`FrontDialLayout.q1Out`), so the same teeth mesh the same way, mirrored.
