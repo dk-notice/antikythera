@@ -203,6 +203,10 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// [F2021 Figs. 6f, 7]: no evidence; Fragment C has the arbor's groove and cheeks behind
         /// the disc [W2006 pp.326–327] (owner, 2026-12-11, step 41).
         case phaseRod
+        /// The pin, stud and bridge of Carman & Di Cocco's phase device, with its three lost
+        /// gears: a conjecture, of which "there is no trace" in Fragment C [CDC2016 §2, §3]
+        /// (step 43).
+        case phaseAnomaly
     }
 
     public static func part(_ part: Part) -> Evidence {
@@ -215,7 +219,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
              .datePointer, .moonPointer, .moonCylinderSpacer:
             .reconstructed
         case .callippicScale, .callippicPointer, .crankKnob, .frontGearing, .planetRing, .trueSun,
-             .lunarDayPointer, .dragonHand, .earthDome, .phaseRod:
+             .lunarDayPointer, .dragonHand, .earthDome, .phaseRod, .phaseAnomaly:
             .hypothetical
         }
     }

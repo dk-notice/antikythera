@@ -650,7 +650,7 @@ struct LaunchOptions: Equatable {
     /// pin-and-slot to work; the ancient ratios run from about 5 (Eratosthenes) to 19
     /// (Aristarchus) [CDC2016 §3].
     static func sunDistance(_ text: String) -> Fraction? {
-        guard let value = Int(text), (2...1000).contains(value) else { return nil }
+        guard let value = Int(text), ReconstructionOptions.sunDistanceRange.contains(value) else { return nil }
         return Fraction(value)
     }
 

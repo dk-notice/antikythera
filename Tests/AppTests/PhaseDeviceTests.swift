@@ -135,4 +135,99 @@ import simd
         #expect(L.moonPointer.from > rimInside && L.moonPointer.from < L.moonCylinderRadius)
         #expect(L.moonPointer.thickness <= L.moonCylinderDiscThickness)
     }
+
+    // MARK: Carman & Di Cocco's gears (step 43)
+
+    static func carman(_ cylinder: ReconstructionOptions.MoonCylinder) -> ReconstructionOptions {
+        ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio),
+                              moonCylinder: cylinder)
+    }
+
+    /// Carman & Di Cocco's gears mesh as drawn, in both arrangements, at 60 dates: where the
+    /// input gear's teeth meet the pin gear's on the line of their centers, a tip of one faces a
+    /// gap of the other; the pin stands in the slot gear's slot, on its tooth 0's line; and each
+    /// tip of q1 in mesh, turned round with its teeth towards the sphere, reaches between the
+    /// slot gear's root and pitch circles in a gap between two of its teeth.
+    @Test(arguments: FrontDial.cylinders)
+    func carmanDiCoccosGearsMesh(_ cylinder: ReconstructionOptions.MoonCylinder) throws {
+        typealias A = MoonPhaseAnomaly
+        let scene = try SharedScene.get().scene, options = Self.carman(cylinder)
+        let q1 = FrontGearing.q1, slotSpec = A.slotGearSpec
+        let band = q1.tipRadius - FrontDialLayout.q1FaceWidth / 2, tipHeight = q1.thickness / 2 + 2 * q1.module
+        let tips = (0..<q1.teeth).map { k -> SIMD4<Float> in
+            let a = Double.pi / 2 + 2 * Double.pi * Double(k) / Double(q1.teeth)
+            return SIMD4(Float(band * cos(a)), Float(band * sin(a)), Float(tipHeight), 1)
+        }
+        // A flat gear's center, and its tooth 0's direction clockwise from 12, as drawn.
+        func center(_ t: simd_float4x4) -> SIMD2<Double> { SIMD2(Double(t.columns.3.x), Double(t.columns.3.y)) }
+        func tooth0(_ t: simd_float4x4) -> Double { let d = t * SIMD4(0, 1, 0, 0); return atan2(Double(d.x), Double(d.y)) }
+        func fraction(_ x: Double) -> Double { x - x.rounded(.down) }
+        var checked = 0
+        for moment in Self.moments {
+            let items = scene.parts(at: moment, options: options)
+            func place(_ name: String) throws -> simd_float4x4 { try #require(items.first { $0.name == name }, "\(name)").item.transform }
+            let input = try place(A.inputGear), pinGear = try place(A.pinGear), slotGear = try place(A.slotGear)
+            // The input gear's teeth past the line of centers and the pin gear's past it the
+            // other way add to half a tooth: tip to gap (`BackGearAngles.meshingAngle`).
+            let between = center(pinGear) - center(input), line = atan2(between.x, between.y)
+            let teeth = Double(A.inputGearSpec.teeth) / (2 * .pi)
+            let meshing = fraction((tooth0(input) - line) * teeth + (tooth0(pinGear) - line - .pi) * teeth)
+            #expect(abs(meshing - 0.5) < 0.02, "the input and pin gears' teeth \(meshing) of a tooth apart at \(moment)")
+            // The pin, in the slot gear's own frame: on tooth 0's line, inside the slot.
+            let pin = simd_inverse(slotGear) * (try place(A.pin)).columns.3
+            #expect(abs(Double(pin.x)) < 1e-3, "the pin \(pin.x) mm off the slot's middle")
+            #expect(A.slot.contains(Double(pin.y) - A.pinRadius) && A.slot.contains(Double(pin.y) + A.pinRadius))
+            // q1's tips in the slot gear's frame.
+            let q1Place = simd_inverse(slotGear) * (try place("q1"))
+            let towardsCenter = simd_inverse(slotGear) * SIMD4(0, 0, slotGear.columns.3.z, 1)
+            let centerAngle = atan2(Double(towardsCenter.x), Double(towardsCenter.y))
+            var inMesh = 0
+            for tip in tips {
+                let p = q1Place * tip
+                let angle = atan2(Double(p.x), Double(p.y))
+                guard abs(Double(p.z)) < slotSpec.thickness / 2,
+                      abs((angle - centerAngle).remainder(dividingBy: 2 * .pi)) < 2 * .pi / Double(slotSpec.teeth) else { continue }
+                let r = (Double(p.x) * Double(p.x) + Double(p.y) * Double(p.y)).squareRoot()
+                #expect(r > slotSpec.rootRadius - 0.05 && r < slotSpec.pitchRadius, "q1's tip \(r) mm from the slot gear's axis")
+                let inTeeth = fraction(angle / (2 * .pi) * Double(slotSpec.teeth))  // 0 at a tip, ½ in a gap
+                #expect(inTeeth > 0.4 && inTeeth < 0.6, "q1's tip at \(inTeeth) of a tooth from the slot gear's at \(moment)")
+                inMesh += 1
+            }
+            #expect(inMesh >= 1, "no tip of q1 in mesh at \(moment)")
+            checked += inMesh
+        }
+        #expect(checked >= 60)
+    }
+
+    /// What the setting draws, in both arrangements: the three gears, the pin and the stud's two
+    /// lengths, pale as hypothetical parts, with the bridge only where the drum has cheeks; q1,
+    /// still Fragment C's, nearer the center; no b0; the mean Sun's tube up to the input gear;
+    /// the slot gear over the pin gear, both between the disc and the rim's edge.
+    @Test(arguments: FrontDial.cylinders)
+    func carmanDiCoccosGearsAreDrawnInsideTheCylinder(_ cylinder: ReconstructionOptions.MoonCylinder) throws {
+        typealias A = MoonPhaseAnomaly
+        let items = try SharedScene.get().scene.parts(at: Epoch.moment, options: Self.carman(cylinder))
+        func all(_ name: String) -> [DrawItem] { items.filter { $0.name == name }.map(\.item) }
+        func depth(_ name: String) throws -> Double { Double(try #require(all(name).first, "\(name)").transform.columns.3.z) }
+        for name in [A.inputGear, A.pinGear, A.slotGear, A.pin] {
+            #expect(all(name).count == 1 && all(name)[0].material == .paleBronze, "\(name)")
+            #expect(Connections.evidence(of: name) == .hypothetical)
+        }
+        #expect(all(A.stud).count == 2 && all(A.bridge).count == (cylinder == .arborBehind ? 1 : 0) && all("b0").isEmpty)
+        #expect(Connections.evidence(of: A.stud) == .hypothetical && Connections.evidence(of: A.bridge) == .hypothetical)
+        #expect(all("q1").count == 1 && all("q1")[0].material == .bronze && Connections.evidence(of: "q1") == .survives)
+        let q1 = all("q1")[0].transform.columns.3
+        #expect(abs(Double(simd_length(SIMD2(q1.x, q1.y))) - A.q1Out) < 1e-4)
+        let inside = try depth("Moon phase cylinder"), half = A.thickness / 2
+        #expect(try depth(A.inputGear) == depth(A.pinGear))
+        #expect(try depth(A.slotGear) - depth(A.pinGear) > 2 * half)
+        #expect(try inside - (depth(A.slotGear) + half) > FrontDial.gap - 1e-4, "the slot gear under the disc")
+        #expect(try depth(A.pinGear) - half > inside - FrontDialLayout.moonCylinderRimHeight, "the pin gear above the rim's edge")
+        let tube = try #require(all(Connections.tube(.meanSun)).first).transform
+        #expect(abs(Double(tube.columns.3.z + tube.columns.2.z / 2) - (try depth(A.inputGear))) < 1e-4, "the tube ends in the input gear")
+        // The stud hangs from the disc's back, or from the bridge on the cheeks.
+        let studTop = all(A.stud).map { Double($0.transform.columns.3.z) }.max()! + (FrontDial.anomalyStudTop(cylinder) - FrontDial.anomalyStudStep) / 2
+        let holder = cylinder == .rodOnFront ? inside : try depth(A.bridge) - A.bridgeThickness / 2
+        #expect(abs(studTop - holder) < 1e-4, "the stud's top \(studTop - holder) mm from what holds it")
+    }
 }

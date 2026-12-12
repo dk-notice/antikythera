@@ -49,7 +49,7 @@ enum TrainDrawing {
         case "a1": Crank.a1
         case "b1": GearSpec.b1
         case "q1": FrontGearing.q1
-        default: GearSpec.back(label) ?? FrontGearing.gears.first { $0.spec.label == label }?.spec
+        default: GearSpec.back(label) ?? MoonPhaseAnomaly.spec(of: label) ?? FrontGearing.gears.first { $0.spec.label == label }?.spec
         }
     }
 
@@ -59,6 +59,7 @@ enum TrainDrawing {
         let faces = faces(output, chain)
         let b1Degrees = MainDrive.angle(at: moment) * 180 / .pi
         let moonPointer = FrontDials(at: moment, options: options).moonPointer
+        let anomaly = MoonPhaseAnomaly.position(at: moment, options: options)
         var circles: [GearCircle] = []
         for link in chain where link.teeth != nil {
             guard let spec = spec(of: link.part) else { preconditionFailure("TrainDrawing: no gear spec for \(link.part)") }
@@ -73,7 +74,15 @@ enum TrainDrawing {
                 // Straight out from b1's center to 3 o'clock seen from the front, its axle out the same way (`Crank`).
                 circles += faces.map { circle($0, PlanePoint(x: Crank.a1Center.out, y: 0), axle: 90) }
             case "q1":
-                circles.append(circle(.front, PlanePoint(x: 0, y: 0).moved(FrontDialLayout.q1Out, clockwiseFromTwelve: moonPointer), axle: moonPointer))
+                let out = anomaly == nil ? FrontDialLayout.q1Out : MoonPhaseAnomaly.q1Out
+                circles.append(circle(.front, PlanePoint(x: 0, y: 0).moved(out, clockwiseFromTwelve: moonPointer), axle: moonPointer))
+            // Carman & Di Cocco's gears, carried round in the Moon phase cylinder.
+            case MoonPhaseAnomaly.inputGear:
+                circles.append(circle(.front, PlanePoint(x: 0, y: 0)))
+            case MoonPhaseAnomaly.pinGear, MoonPhaseAnomaly.slotGear:
+                let axis = link.part == MoonPhaseAnomaly.pinGear ? anomaly!.pinGearAxis : PlanePoint(x: 0, y: MoonPhaseAnomaly.axisOut)
+                circles.append(circle(.front, PlanePoint(x: 0, y: 0).moved(axis.y, clockwiseFromTwelve: moonPointer)
+                                          .moved(axis.x, clockwiseFromTwelve: moonPointer + 90)))
             default:
                 if GearSpec.back(link.part) != nil {
                     circles.append(circle(.back, LunarTable.center(of: link.part, at: moment)))

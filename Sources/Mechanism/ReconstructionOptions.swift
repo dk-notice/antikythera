@@ -65,6 +65,9 @@ public struct ReconstructionOptions: Sendable, Equatable {
     /// to 20, which follow from his half moon 3° short of quadrature [CDC2016 §3] (the default
     /// agreed with the owner, 2026-12-06).
     public static let aristarchusDistanceRatio = Fraction(19)  // [CDC2016 §3]
+    /// The Sun distances the setting takes, in Moon distances: whole numbers, the Sun farther
+    /// than the Moon (step 6a). The drawn slot is cut for the nearest (`MoonPhaseAnomaly.slot`).
+    public static let sunDistanceRange = 2...1000
 
     /// How the planets' pin gears were set at the epoch (`Planet.Calibration`).
     public enum PlanetCalibration: Sendable, Equatable {
