@@ -39,7 +39,7 @@ arbors stay.
   [back-gearing-3d.md](back-gearing-3d.md), "Depth").
 - **Its size** (`Frame.mainPlate`): 158 mm wide, from its one surviving side edge and the midline
   through the dials' arbors [W2006 p.325]. Height chosen: as tall as the back plate, so it carries
-  every back arbor. Thickness chosen: 2.0 mm, as the back plate; 2.0 to 2.1 mm on the CT.
+  every back arbor. Thickness 2.0 mm, one sheet, as the CT has it (2.0 to 2.1 mm).
 - **Bearings** (`BackLayout.shaft`): every arbor runs into the Main Plate. Arbors b, d and m pass
   through it, and l and c end at its back face (as [F2008-SI Fig. 14] draws them). These five
   have holes drilled through the plate (`Frame.mainPlateHoles`, which returns axes), each as

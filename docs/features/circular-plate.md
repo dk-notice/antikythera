@@ -219,8 +219,8 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
 
 ## Decisions
 
-- **Gear places measured on F2021 Fig. 6a,** module 0.5 for the true Sun's three gears and the
-  64, the true Sun's 56 41.2 mm out, fitted to the 0.25 mm mesh allowance (steps 7d, 7e).
+- **Gear places as F2021 Fig. 6a draws them (chosen),** module 0.5, F2021-SI p.37's standard
+  module, for the true Sun's three gears and the 64, the true Sun's 56 41.2 mm out, fitted to the 0.25 mm mesh allowance (steps 7d, 7e).
 - **The true Sun's 56 on Spoke D's line,** since the 2021 model lines the outputs up with the
   spokes [F2021-SI p.51]; the spoke is [F2021 Fig. 3f]'s, whose first column carries on Fig. 3e's
   spokes: D the true Sun, C Mars, B Jupiter, A Saturn (step 7d; the figure read on 2026-12-11). Mars, Jupiter and

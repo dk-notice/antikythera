@@ -204,8 +204,8 @@ The whole machine:
   this project's design, decided by the owner from how the mechanism was used: fixed, a whole
   hand's grasp, turned and fluted, wood, bronze a setting; the crank handle dropped (owner, 2026-12-12:
   [crank.md](features/crank.md)).
-- **49 — The parts audit** (owner, 2026-12-10; after the fittings, owner, 2026-12-11; split from
-  step 50 at its proposal, recommended, owner OK'd, 2026-12-12): done (table below). What it
+- **49 — The parts audit** (owner, 2026-12-10; after the fittings, owner, 2026-12-11; split into
+  steps 49 and 50 at its proposal, recommended, owner OK'd, 2026-12-12): done (table below). What it
   found ([testing.md](testing.md#the-parts-audit)): of 255 parts, 181 matched their sources and
   35 differ by an owner's dated decision; of 38 findings, 16 were tags fixed then, 3 were decided
   (the front rings' radii kept, the Main Plate's single sheet, the case's walls at 6.0 mm) and
@@ -232,7 +232,7 @@ The whole machine:
     sizes and d2's spacer, also on [F2021-SI Fig. S16b, c]; the pierced block's direction; the
     Games and Exeligmos dials' radii (12.1 and 12.9, read off F2008's reconstruction drawing).
     On published slices: Fragment D's arbor and rivets on [F2021-SI Fig. S13] (Fig. S14, used
-    now, is a computer model; fix research.md's rank-3 example with it); the spiral pointers'
+    now, is a computer model); the spiral pointers'
     guiding pin on [ASCE2014 Fig. 3] or [FJ2012 Fig. 24]; arbors n and g against ASCE2014's 4.4
     mm behind the plate. Fragment B's pointer fixing [ASCE2014 Fig. 5] can't be checked: not in
     the CT in hand.
@@ -607,7 +607,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 46 | Fittings redrawn from Price 1974 and Wright 2005, each measured first on Fragment A's CT: a1 a block 7.0 mm thick with its toothed band 2.1 mm proud [P1974 p.27] and a rectangular socket 6.0 by 9.0 mm (CT), the crank axle 10.8 mm across with its end in the socket; b1's hub 15.5 mm in radius with one large rivet a spoke (CT); the fixed tube 8.7 mm across, squared to 6.0 mm from just behind b1's middle [W2005c p.2; FJ2012 §3; CT], the fixed 51 and 49 on square holes; k2's slot open through its rim, the lost closing piece with its tooth a part of its own, and k1 and k2 on one stepped stud [W2005b p.61] 5.4 and 2.6 mm across (CT); k2's bridge 7 mm wide and 1.0 mm thick (CT); the back arbors e, f, l and m as the CT has them, o at 4 mm [P1974 p.36], the rest 3.3 mm but the two hypothetical ones, still 2.0; the superior planets' studs ending in a pin across [F2021 Fig. 6b] |
 | 47 | The surviving fittings with measured sizes: the pillar pins at FJ2012's 1.0 mm, resting on their plates [FJ2012 §4.2]; the small back pointers' 1.0 mm tagged [FJ2012 §2.8]; the block beside k1 on e3's back with its peg, and e4's inner edge at the CT's 40.65 mm, k2 a hair behind it (CT); the bridge over d1, its supports where the CT has them at Price's 11.8 by 32.5 mm [P1974 p.30], its lost top reconstructed. Not drawn, each a known limit: a1 at the CT's 12.0 mm (a loose, tilted part), the CT's lug over k2, the washers, the bridges under the back spirals, the spacer under e3, the blocks under f, g and h, the wedges, b1's h-clips and the square holes (recommended, owner OK'd, 2026-12-12) |
 | 48 | The crank's knob: a turned, fluted knob 40 mm across on a neck, pinned to the axle, in a pale wood by default and bronze as a setting (`knob wood|bronze`), designed by the owner as no paper describes one; the published designs and the notes on friction and lubrication collected in research.md (owner, 2026-12-12) |
-| 49 | The parts audit: 255 parts read against the reference set, kind by kind ([testing.md](testing.md#the-parts-audit)); sources found for numbers tagged by a render (the zodiac's zero [IAM2016 §1, §3.9], the front module [F2021-SI p.37], the plates' 2.0 mm [P1974 p.20]); sizes following a render tagged chosen; the Moon phase cylinder compared with Carman & Di Cocco's CT sizes, twelve chosen for step 50; the case's walls at Price's 6.0 mm and the Main Plate's single CT sheet decided; the chosen numbers sorted; accuracy rescored (recommended, owner OK'd, 2026-12-12) |
+| 49 | The parts audit: 255 parts read against the reference set, kind by kind ([testing.md](testing.md#the-parts-audit)); sources found for numbers tagged by a render (the zodiac's zero [IAM2016 §3.2, §3.9], the front module [F2021-SI p.37], the plates' 2.0 mm [P1974 p.20]); sizes following a render tagged chosen; the Moon phase cylinder compared with Carman & Di Cocco's CT sizes, twelve chosen for step 50; the case's walls at Price's 6.0 mm and the Main Plate's single CT sheet decided; the chosen numbers sorted; accuracy rescored (recommended, owner OK'd, 2026-12-12) |
 
 ## Batch-end checks
 

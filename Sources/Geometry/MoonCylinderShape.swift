@@ -41,8 +41,8 @@ public enum MoonCylinderShape {
         let quarter = (along.upperBound - along.lowerBound) / 4  // chosen: the bridge spans the cheeks' middle half (step 40)
         mesh.append(box(x: -inner...inner, y: (along.lowerBound + quarter)...(along.upperBound - quarter),
                         z: -L.moonCheekHeight...(-(L.phaseAxleRadius + 0.1))))  // chosen: 0.1 mm clear of the arbor (step 40)
-        let pinAt = SIMD3<Float>(0, Float((along.lowerBound + along.upperBound) / 2), Float(-L.moonCheekHeight * 0.6))  // chosen: the pin 0.6 of the way down, 0.5 mm proud each side (step 40)
-        mesh.append(ShaftShape.crosswise(radius: L.moonCheekPinRadius, length: 2 * outer + 1).moved(by: pinAt))
+        let pinAt = SIMD3<Float>(0, Float((along.lowerBound + along.upperBound) / 2), Float(-L.moonCheekHeight * 0.6))  // chosen: the pin 0.6 of the way down (step 40)
+        mesh.append(ShaftShape.crosswise(radius: L.moonCheekPinRadius, length: 2 * outer + 1).moved(by: pinAt))  // chosen: 0.5 mm proud each side (step 40)
         return mesh
     }
 

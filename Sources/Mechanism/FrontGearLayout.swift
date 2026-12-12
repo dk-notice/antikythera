@@ -294,7 +294,7 @@ public enum FrontGearLayout {
     // MARK: Pins, disks and followers
 
     /// Each inferior planet's disk, riveted to its pin gear, and the pin on it at distance d from
-    /// the gear's axis [F2021-SI Table S9]. Venus's disk is Fragment D's, 21.5 mm [F2021-SI p.37];
+    /// the gear's axis [F2021-SI Table S9]. Venus's disk is Fragment D's, 21.5 mm [F2021-SI p.36];
     /// Mercury's leaves the same margin, 1.5 mm, beyond its pin (chosen).
     public static func diskRadius(_ planet: Planet.Name) -> Double {
         planet == .venus ? 21.5 : Planet.Train.of(planet).pinDistance + 1.5  // [F2021-SI p.36]; Mercury's chosen (step 7c)

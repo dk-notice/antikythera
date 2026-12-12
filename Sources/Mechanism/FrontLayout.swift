@@ -91,7 +91,7 @@ public enum FrontLayout {
     /// twelve sign names, whose middles fall on average 0.9° from 15°, 45°, … 345°. The signs run
     /// clockwise [F2021 Fig. 7; V2026-FCI-SM §S6.2], so Chelai and Skorpios fall at the lower left, where
     /// Fragment C, the dial's lower left corner [IAM2016 §1.5 (7)], preserves them.
-    public static let zodiacZero = Fraction(0)  // [IAM2016 §1, §3.9]: Aries "straight upwards"; F2021 Fig. 7 agrees (step 3b)
+    public static let zodiacZero = Fraction(0)  // [IAM2016 §3.2, §3.9]: Aries "straight upwards"; F2021 Fig. 7 agrees (step 3b)
 
     /// The direction on the plate of an ecliptic longitude in degrees: clockwise from 12 seen from
     /// the front, 0 ..< 360.
