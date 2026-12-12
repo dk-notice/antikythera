@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-12 (step 49 done; next is step 50, measured and tested)
+Updated: 2026-12-12 (step 50 done; next is step 51, the CT checks)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -30,7 +30,7 @@ Keeping it short without losing anything:
 - Batch 5 (v0.5), "Inscriptions" (steps 25a–27k), done and released: what each step built is in
   `docs/plan.md`'s finished-steps table and on the feature pages; the batch-end checks under
   "Batch-end checks" there.
-- Batch 6 (v0.6), "Fidelity", under way: steps 28 to 47 done. One line each; what each built,
+- Batch 6 (v0.6), "Fidelity", under way: steps 28 to 50 done. One line each; what each built,
   with its sizes, sources and dated decisions, is on its feature page and in `docs/plan.md`
   (its "What it found" line and the finished-steps table):
   - 28: q1 at its measured size, open planet rings on arms, the Moon's central disc, the Front
@@ -85,26 +85,36 @@ Keeping it short without losing anything:
   - 49: the parts audit, split at its proposal from step 50, the CT checks and measured data
     (recommended, owner OK'd, 2026-12-12). 255 parts read; tags fixed, no part moved; its
     table, the Moon cylinder against Carman & Di Cocco and the sorted count are in
-    [testing.md](docs/testing.md#the-parts-audit); step 50's work order is under step 50 in
+    [testing.md](docs/testing.md#the-parts-audit); the work order of steps 50 and 51 is under them in
     `docs/plan.md`. Decided that day (recommended, owner OK'd): the front rings' radii kept,
     agreeing with IAM2016 within its error ([layout.md](docs/features/layout.md)); the Main
     Plate one 2.0 mm sheet from the CT ([frame.md](docs/features/frame.md)); the case's walls at
     Price's 6.0 mm ([case.md](docs/features/case.md)) and twelve of Carman & Di Cocco's sizes
-    ([moon-cylinder.md](docs/features/moon-cylinder.md)), both for step 50 to draw.
+    ([moon-cylinder.md](docs/features/moon-cylinder.md)), both drawn in step 50.
     [accuracy.md](docs/accuracy.md) rescored: motion 95 (nothing left to compare), parts 72,
     guesses 40 (the doc comments' free picks counted for the first time).
   - Steps 36 and 38 to 47 left pictures for the second light session before step 52
     (`docs/tweaks.md`).
+  - 50: split at its proposal, the CT checks becoming step 51 and every later step moving up
+    one (recommended, owner OK'd, 2026-12-12). The sizes a source gives, drawn and measured on
+    the drawn parts (`PublishedSizesTests`): the front pins 1 mm, the Circular Plate's hole
+    40 mm, b1's disk 1.1 mm, the walls 6.0 mm and the battens against the Main Plate's edges,
+    the Metonic months 1.2 mm, Fragment F's lines 2.0 mm, twelve of the Moon phase cylinder's
+    sizes from Carman & Di Cocco times 0.9, k2's slot 1.64 mm. Decided that day (recommended,
+    owner OK'd): b0 keeps its mesh, so the sphere on the rod sits 0.41 mm into the thicker disc
+    ([moon-cylinder.md](docs/features/moon-cylinder.md)); the four reference pictures
+    re-approved (owner). The Dragon Hand's disc widened to 37.6 mm to stay 1 mm past the moved
+    spacer.
   The count of `chosen` tags is a script, `scripts/count-chosen.py`, its line in every report
   (light session, 2026-12-12; `docs/howto.md`, "Project additions").
-  Next: step 50, measured and tested: step 49's work order checked on the CT and drawn, each
-  measurement committed as data with a test; its proposal asks about k2's slot (1.8 mm on the
-  CT, wider than the tooth-root rule allows) and wood against the Main Plate's edge. Then two
-  light sessions (code, then pictures) and step 52's checks; then batch 7 (v0.7), Fidelity II,
-  every part settled before batch 8 (v1.0), "Ready for release" (`docs/plan.md`). The light session before step 52 was split in two (recommended,
-  owner OK'd, 2026-12-12).
+  Next: step 51, the CT checks: step 49's places and depths checked on Fragment A's CT and
+  redrawn where they differ, each measurement committed as data with a test, and
+  [accuracy.md](docs/accuracy.md)'s measure 2 rescored. Then two light sessions (code, then
+  pictures) and step 52's checks; then batch 7 (v0.7), Fidelity II, every part settled before
+  batch 8 (v1.0), "Ready for release" (`docs/plan.md`). The light session before step 52 was
+  split in two (recommended, owner OK'd, 2026-12-12).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
-  2026-12-10); batch 6 runs from step 28 to step 50 before its checks, far past the 3–5 rule, kept together as one fidelity
+  2026-12-10); batch 6 runs from step 28 to step 51 before its checks, far past the 3–5 rule, kept together as one fidelity
   batch that settles every known parts issue top to bottom. After step 30's finding it was
   reordered to build up (axes, shafts and tubes, gears, pointers, b1's details, markings; then
   the front from the back forwards; then the case, the tags and an audit) and renumbered in
