@@ -60,7 +60,8 @@ import Testing
         }
     }
 
-    /// Each superior planet's pin stays in its slot gear's slot, 0.3 mm short of either end.
+    /// Each superior planet's pin stays in its slot gear's slot, at least 0.1 mm short of either
+    /// end: Freeth & Jones's slots are their pin's travel and 0.2 mm [FJ2012 §4.2.4].
     @Test func superiorPinsStayInTheirSlots() {
         for planet in FrontGearing.superiorPlanets {
             let t = FrontGearing.superiorTrain(planet), slot = CircularPlateLayout.slot(planet)
@@ -68,7 +69,8 @@ import Testing
                 let pin = FrontGearAngles.superiorPin(planet, at: moment)
                 let axis = FrontGearAngles.center(of: t.slotGear, at: moment)
                 let r = pin.distance(to: axis)
-                #expect(r - FrontGearLayout.pinRadius >= slot.lowerBound + 0.3 - 1e-9 && r + FrontGearLayout.pinRadius <= slot.upperBound - 0.3 + 1e-9,
+                let spare = FrontGearLayout.slotEndClearance - 1e-9
+                #expect(r - FrontGearLayout.pinRadius >= slot.lowerBound + spare && r + FrontGearLayout.pinRadius <= slot.upperBound - spare,
                         "\(planet)'s pin at \(r) mm, outside the slot")
                 // The slot points at the pin.
                 let slotAngle = FrontGearAngles.angle(of: t.slotGear, at: moment)
