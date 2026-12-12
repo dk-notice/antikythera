@@ -106,3 +106,9 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   2026-12-11): the template dropped both sections, and 36 pages in `docs/features/` still have
   them, no longer kept up. To do, per page: move the test files into "Files", move anything
   still true from "Not checked" into "Known limits", then delete both sections.
+- **A capture can catch the window part-way through an easing** (2026-12-11, seen after step
+  38): with the window behind other windows, `explode 1` then `capture` two seconds later gave
+  a half-exploded picture; six seconds later it had settled. Until looked into, take a second
+  capture and compare. To do: find out whether a hidden window eases slower than its second,
+  and either make `capture` wait for the easing or say so in `docs/howto.md`, "Checking it
+  works".

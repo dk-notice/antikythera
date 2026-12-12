@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 38 done, the back half with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 39 (the superior planets' gears at their full size); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 38 done, the back half with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 38a (a debugging command to show or hide single parts), then step 39 (the superior planets' gears at their full size); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -57,7 +57,7 @@ planets' gears behind the Circular Plate, the Moon phase
 cylinder and the cover in front of the dial, the pointers and stones, and the alternative
 moon-phase gears; then the whole machine: the case's clearances after the last part has moved,
 evidence tags after every part exists, and an audit to close. Before batch 7 because the credit
-line on exports (step 48) reads the evidence tags. Sixteen steps before its checks, far past
+line on exports (step 48) reads the evidence tags. Seventeen steps before its checks, far past
 the 3–5 rule, kept together as one batch (owner, 2026-12-10), with a full `scripts/test.sh` run
 and a look at every reference picture after step 37, when the back half is done. Renumbered in
 whole numbers on 2026-12-10 (owner), and again on 2026-12-11 when the research passes added
@@ -121,6 +121,19 @@ The front half, from the back forwards:
   the Circular Plate's first layer: step 39, which tries Mars's train in that layer, must keep
   clear of them (`CircularPlateLayoutTests/nothingCollides` has them). Other pictures that show
   this gearing were not re-made (`docs/tweaks.md`, the light session before step 46).
+  Looked at again after the merge (2026-12-11), one train at a time and exploded: the
+  D-plate's round end and its narrowing were seen from behind; its lobe end, the idler's
+  bearing and the letters were not (step 38a); both exploded-view bugs were seen
+  (`docs/bugs.md`).
+- **38a — Show or hide single parts** (recommended, owner OK'd, 2026-12-11, after step 38's
+  check: the D-plate lies under the Strap with r1 and Venus's disk behind it, and no command
+  hides one part): a debugging command over the control channel and for `--render` that draws
+  only the parts named, or leaves the named ones out, by the names `Connections` gives every
+  drawn part (`hide Strap`, `only D-plate`). Small, one session, before step 39 so the front
+  half's later steps can look at each part they change. To settle in the proposal: the
+  command's words, and whether the window gets it too or it stays a debugging aid. Done when
+  the D-plate's whole outline, its lobe end and its letters are seen in a picture, which step
+  38 could not show (below).
 - **39 — The superior planets' gears at their full size, if they fit** (owner, 2026-12-10, from
   a review of the gears against the reference set): Mars's train is drawn at module 0.38 and
   Jupiter's slot and output gears at 0.40, finer than any surviving gear (0.42 to 0.58 [F2021-SI

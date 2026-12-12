@@ -70,14 +70,16 @@ bugs: they are under "Known limits" on the feature's page in
   decide in step 43's proposal: what the original did there (nothing published says), or leave
   it as a known limit.
 - **In the exploded view Mercury's two arbors reach on past the Strap** (fits step 43, proposed
-  there, not yet agreed; 2026-12-11, step 38's review; read from the code, not seen in a picture): since step 38 the
+  there, not yet agreed; 2026-12-11, step 38's review; seen the same day in `train mercury`, `explode 1`, from the side): since step 38 the
   40's and the 20's arbors end 1.0 mm in front of the Strap, inside the depth of the Circular
   Plate's first layer, and `ExplodedView` stretches a joining part to every layer its span
-  reaches. Fully apart, each end should stand about 5 mm in front of the Strap, as if it held
+  reaches. Fully apart, each end stands about 2.5 to 3 mm in front of the Strap (measured on the
+  picture against the tubes, roughly), not the 1.0 mm it has assembled, as if it held
   something in that layer. First guess at a fix: an end that pokes through a plate keeps its
   length beyond it.
 - **In the exploded view the first three layers on b1 don't come apart** (fits step 43, proposed
-  there, not yet agreed; 2026-12-11, step 38's review; read from the code, not seen in a picture; older than step 38):
+  there, not yet agreed; 2026-12-11, step 38's review; older than step 38; seen the same day in
+  `train moon`, `explode 1`: the mean Sun's bar and its fork stay on the spoke, astride the block, while the Moon's tube and gear go forward):
   Spoke D's block is a layer part 5 mm tall, and its depth overlaps the fixed gears', the 49
   and 62's and the mean Sun's bar's, so `ExplodedView` merges them into one layer. The bar's
   fork (step 38) spans the same depths. First guess at a fix: the block and the fork move with
