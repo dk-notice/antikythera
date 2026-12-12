@@ -269,7 +269,7 @@ final class MechanismScene {
             (try strip($0.from, $0.to, $0.radii, Frame.spacerSpan, at: BackLayout.axis("b").position), Material.bronze, "b1 spacer")
         }
         let arc = Frame.dSpacerArc
-        let dSpacer = try strip(arc.from, arc.to, Frame.dSpacerRadii, Frame.dSpacerSpan, at: BackLayout.axis("d").position)
+        let dSpacer = try strip(arc.from, arc.to, Frame.dSpacerRadii, Frame.dSpacerSpan, at: Frame.dSpacerCenter)
         // The bridge over d1 (`BridgeOverD1`, step 47): its two supports on the plate, and its
         // lost top with a leg down onto each support's insert, each built in place.
         func bridgePiece(along: ClosedRange<Double>, across: ClosedRange<Double>, _ span: ClosedRange<Double>) throws -> Part {

@@ -144,18 +144,22 @@ public enum Frame {
     // MARK: The spacer under d2
 
     /// The part-circular spacer on axis d, between the Main Plate's back face and d2 [F2021-SI
-    /// Fig. S16c]: a ring under d2's rim, open towards e, where e1 turns close to it (the opening's
-    /// side and every size chosen).
-    public static let dSpacerRadii: ClosedRange<Double> = {
-        let d2 = GearSpec.back("d2")!
-        return (d2.rootRadius - 6.0)...(d2.rootRadius - 3.0)  // chosen (step 22)
-    }()
-    /// The opening, in degrees, centered on the direction from d to e.
-    public static let dSpacerOpening = 100.0  // chosen (step 22)
-    /// The spacer's ends, degrees clockwise from 12 seen from the front, the opening between them.
+    /// Fig. S16c]: a flat ring under d2, open towards e, where e1 turns close to it. As Fragment
+    /// A's CT has it (step 51, docs/research.md, "The CT checks"): its edges are circles 16.5 and
+    /// 24.9 mm round a center of its own, 2.9 mm from d towards 240°, and it is open 141°, the
+    /// opening's middle within 4° of the direction to e (until step 52 a ring 24.6 to 27.6 mm
+    /// round d, open 100°, chosen).
+    public static var dSpacerCenter: PlanePoint {
+        BackLayout.axis("d").position.moved(2.9, clockwiseFromTwelve: 240)  // measured on the CT [PAK2018] (step 51)
+    }
+    public static let dSpacerRadii: ClosedRange<Double> = 16.5...24.9  // measured on the CT [PAK2018] (step 51)
+    /// The opening, in degrees round the spacer's own center, centered on the direction to e.
+    public static let dSpacerOpening = 141.0  // measured on the CT [PAK2018] (step 51): 141 ± 3
+    /// The spacer's ends, degrees clockwise from 12 seen from the front round its own center,
+    /// the opening between them.
     public static var dSpacerArc: (from: Double, to: Double) {
-        let d = BackLayout.axis("d").position, e = BackLayout.axis("e").position
-        let towardsE = atan2(e.x - d.x, e.y - d.y) * 180 / .pi
+        let c = dSpacerCenter, e = BackLayout.axis("e").position
+        let towardsE = atan2(e.x - c.x, e.y - c.y) * 180 / .pi
         return (towardsE + dSpacerOpening / 2, towardsE + 360 - dSpacerOpening / 2)
     }
     /// From the Main Plate's back face to d2's front face.

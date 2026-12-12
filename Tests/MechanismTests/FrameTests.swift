@@ -239,9 +239,12 @@ import Testing
         let d2 = GearSpec.back("d2")!
         #expect(Frame.dSpacerSpan.upperBound == BackLayout.mainPlateBack)
         #expect(Frame.dSpacerSpan.lowerBound == BackLayout.middle(of: "d2") + d2.thickness / 2)
-        #expect(Frame.dSpacerRadii.upperBound < d2.rootRadius)
+        // Under d2's teeth, and round arbor d, about its own center off d's.
+        let offset = Frame.dSpacerCenter.distance(to: BackLayout.axis("d").position)
+        #expect(Frame.dSpacerRadii.upperBound + offset < d2.rootRadius)
+        #expect(Frame.dSpacerRadii.lowerBound - offset > BackLayout.shaftRadius(of: "d") + 0.3)
         let arc = Frame.dSpacerArc
-        let points = Self.outline(from: arc.from, to: arc.to, radii: Frame.dSpacerRadii, at: BackLayout.axis("d").position)
+        let points = Self.outline(from: arc.from, to: arc.to, radii: Frame.dSpacerRadii, at: Frame.dSpacerCenter)
         let depth = (Frame.dSpacerSpan.lowerBound + 1e-6)...(Frame.dSpacerSpan.upperBound - 1e-6)
         let circles = Self.circles(in: depth).filter { $0.name != "arbor d" }
         #expect(circles.contains { $0.name == "e1" })

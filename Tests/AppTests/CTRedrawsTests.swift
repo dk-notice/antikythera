@@ -1,0 +1,75 @@
+import Foundation
+import Mechanism
+import simd
+import Testing
+@testable import AntikytheraApp
+
+/// The parts step 52 redrew to their readings (docs/research.md, "The CT checks"), measured on
+/// the meshes as drawn, in each part's own frame, so a part drawn from some other number fails
+/// here. Each tolerance is the reading's own. The spokes' widths are measured on b1's outline
+/// (`GearShapeTests`), the short pillars' places on their layout (`FragmentACTReadingsTests`).
+@MainActor @Suite struct CTRedrawsTests {
+    /// b1's brackets on Fragment A's CT (step 51): the first, at 303.5°, its foot out to 76.4 mm
+    /// with rivets 68.6 and 73.6 mm out, 1.8 to 3.0 mm across, the foot 4.0 to 4.4 mm tall and
+    /// the lip 1.2 to 1.7 mm thick. Built at 12 o'clock, so out from b1's center is +y.
+    @Test func b1sBracketIsTheCTs() throws {
+        let bracket = try #require(PublishedSizesTests.vertices(of: ["b1 bracket"])["b1 bracket"])
+        #expect(abs(Double(bracket.map(\.y).max()!) - 76.4) < 1e-3, "the foot's end")  // [PAK2018], step 51
+        let plate = Float(BackLayout.mainPlateFront)
+        let footTop = bracket.filter { $0.y > Float(Frame.upright.upperBound) + 0.01 && $0.z > plate + 0.01 }.map(\.z).min()!
+        #expect(abs(Double(footTop - plate) - 4.2) <= 0.2 + 1e-3, "the foot's height")
+        let lip = bracket.filter { $0.y < Float(GearSpec.b1.tipRadius) }.map(\.z)
+        #expect(abs(Self.span(lip) - 1.45) <= 0.25 + 1e-3, "the lip's thickness")
+        // The rivets: the round vertices beyond the upright and above the foot's top.
+        let heads = bracket.filter { $0.z > footTop + 0.01 && $0.y > Float(Frame.upright.upperBound) + 0.01 }
+        for (center, label) in [(68.6, "first"), (73.6, "second")] {
+            let rivet = heads.filter { abs(Double($0.y) - center) < 1.6 }
+            try #require(!rivet.isEmpty, "the \(label) rivet")
+            #expect(abs(Self.span(rivet.map(\.y)) - 2.4) <= 0.6 + 1e-3, "the \(label) rivet's width")
+            #expect(abs(Double(rivet.map(\.y).max()! + rivet.map(\.y).min()!) / 2 - center) < 1e-3, "the \(label) rivet's place")
+        }
+    }
+
+    /// The spacer under d2 on the CT: edges 16.5 and 24.9 mm (± 0.2) round its own center,
+    /// 1.7 ± 0.3 thick, open 141° ± 3°, so it covers 219°.
+    @Test func theSpacerUnderD2IsTheCTs() throws {
+        let spacer = try #require(PublishedSizesTests.vertices(of: ["d2 spacer"])["d2 spacer"])
+        let radii = PublishedSizesTests.radii(spacer)
+        #expect(abs(radii.min()! - 16.5) <= 0.2 && abs(radii.max()! - 24.9) <= 0.2)  // [PAK2018], step 51
+        #expect(abs(Self.span(spacer.map(\.z)) - 1.7) <= 0.3)
+        // The opening: the widest gap between the directions of its vertices.
+        let directions = spacer.map { (atan2(Double($0.x), Double($0.y)) * 180 / .pi + 360).truncatingRemainder(dividingBy: 360) }.sorted()
+        let gaps = zip(directions, directions.dropFirst()).map { $1 - $0 } + [directions.first! + 360 - directions.last!]
+        #expect(abs(gaps.max()! - 141) <= 3, "open \(gaps.max()!)°")
+    }
+
+    /// Fragment D's arbor 4.6 ± 0.3 mm round, its three rivets 11.9 mm out (11.3 to 12.2) and
+    /// 1.8 to 2.2 across, on [F2021-SI Fig. S13c–e]'s slices.
+    @Test func fragmentDsArborAndRivetsAreTheSlices() throws {
+        let names = [Connections.arbor("r1"), Connections.venusDiskRivet]
+        let drawn = try PublishedSizesTests.vertices(of: names)
+        // The round section, between the gear and the dome (the square end's corners reach further).
+        let round = drawn[names[0]]!.filter { Double($0.z) > FragmentD.roundSpan.lowerBound - 1e-3 && Double($0.z) < FragmentD.roundSpan.upperBound + 1e-3 }
+        try #require(!round.isEmpty)
+        #expect(abs(PublishedSizesTests.radii(round).max()! - 2.3) <= 0.15)  // [F2021-SI Fig. S13c–e], step 51
+        let rivets = PublishedSizesTests.radii(drawn[names[1]]!)
+        #expect(abs((rivets.min()! + rivets.max()!) / 2 - 11.9) <= 0.3, "the rivets' circle")
+        #expect(abs((rivets.max()! - rivets.min()!) - 2.0) <= 0.2, "the rivets' width")
+    }
+
+    /// The spiral pointers' guiding pin on [ASCE2014 Fig. 5]: a stem 0.75 ± 0.1 mm wide and
+    /// 2.2 ± 0.15 long, centered under the tip, reaching into the slot but not through the
+    /// plate. In the pointer's frame the pin stands on the origin, the plate's back face at z = 0.
+    @Test func theGuidingPinIsAsce2014s() throws {
+        let name = Connections.pointer(BackDialLayout.metonic.name)
+        let pointer = try #require(PublishedSizesTests.vertices(of: [name])[name])
+        let pin = pointer.filter { abs($0.x) < 0.5 && abs($0.y) < 0.5 }
+        #expect(abs(Double(pin.map(\.x).max()! - pin.map(\.x).min()!) - 0.75) <= 0.1)  // [ASCE2014 Fig. 5], step 51
+        #expect(abs(Double(pin.map(\.x).max()! + pin.map(\.x).min()!)) < 1e-4, "centered under the tip")
+        #expect(abs(Self.span(pin.map(\.z)) - 2.2) <= 0.15)
+        let intoThePlate = Double(pin.map(\.z).max()!)
+        #expect(intoThePlate > 0 && intoThePlate < BackLayout.plateThickness, "in the slot, \(intoThePlate) mm deep")
+    }
+
+    static func span(_ values: [Float]) -> Double { Double(values.max()! - values.min()!) }
+}
