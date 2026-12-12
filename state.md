@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-12 (step 46 done; the count of chosen tags scripted; next is step 47)
+Updated: 2026-12-12 (step 47 done; next is step 48, the crank's handle)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -30,7 +30,7 @@ Keeping it short without losing anything:
 - Batch 5 (v0.5), "Inscriptions" (steps 25a–27k), done and released: what each step built is in
   `docs/plan.md`'s finished-steps table and on the feature pages; the batch-end checks under
   "Batch-end checks" there.
-- Batch 6 (v0.6), "Fidelity", under way: steps 28 to 46 done. One line each; what each built,
+- Batch 6 (v0.6), "Fidelity", under way: steps 28 to 47 done. One line each; what each built,
   with its sizes, sources and dated decisions, is on its feature page and in `docs/plan.md`
   (its "What it found" line and the finished-steps table):
   - 28: q1 at its measured size, open planet rings on arms, the Moon's central disc, the Front
@@ -65,30 +65,27 @@ Keeping it short without losing anything:
     left as a known limit (owner, 2026-12-11:
     [exploded-view.md](docs/features/exploded-view.md)). 45: evidence tags corrected
     ([evidence-view.md](docs/features/evidence-view.md)).
-  - Steps 36 and 38 to 46 left tweaks and pictures for the two light sessions before step 50
+  - Steps 36 and 38 to 46 left tweaks for the first light session before step 50
     (`docs/tweaks.md`).
-  Step 46 done: the fittings Price 1974 and Wright 2005 describe, each measured first on
-  Fragment A's CT: a1 a block with a rectangular socket and a 10.8 mm axle, b1's hub 15.5 mm
-  with one large rivet a spoke, the fixed tube 8.7 mm across with a squared end carrying the
-  fixed gears, k2's slot open through its rim with its lost closing piece, k1 and k2 on one
-  stepped stud, the bridge over k2 7 mm wide, each back arbor at its own width, the planet
-  studs' ends pinned (owner, 2026-12-12, and recommended, owner OK'd, 2026-12-11 and 12, each
-  on its feature page: [crank.md](docs/features/crank.md),
-  [main-drive-wheel.md](docs/features/main-drive-wheel.md),
-  [front-gearing.md](docs/features/front-gearing.md),
-  [back-gearing-3d.md](docs/features/back-gearing-3d.md),
-  [circular-plate.md](docs/features/circular-plate.md); the measurements:
-  [research.md](docs/research.md#dimensions-and-rendering-references), "The fittings on the
-  CT"). It left pictures for the second light session before step 50 (`docs/tweaks.md`), and
-  the knob's design to be looked at again (owner, 2026-12-12: `docs/ideas.md`).
-  The count of `chosen` tags is a script now, `scripts/count-chosen.py`, its line in every
-  report (light session, 2026-12-12; `docs/howto.md`, "Project additions").
-  Next: step 47 (the surviving
-  fittings the model lacks: the owner picks which are drawn, with the crank's handle an open
-  question), then the parts audit (step 49), last so that it
-  confirms everything is where it should be (owner, 2026-12-11); then two light sessions
-  (code, then pictures) and step 50's checks; then batch 7 (v1.0), "Ready for release"
-  (`docs/plan.md`).
+  - 46: the fittings Price 1974 and Wright 2005 describe, each measured first on Fragment A's
+    CT (a1, b1's hub, the fixed tube, k2's slot and stud, the bridge over k2, the back arbors);
+    the knob's design to be looked at again (owner, 2026-12-12: `docs/ideas.md`).
+  - 47: split at its proposal, the crank's handle becoming step 48 and every later step moving
+    up one (recommended, owner OK'd, 2026-12-12). The fittings with a measured size and place:
+    the pillar pins at FJ2012's 1.0 mm on their plates, the block beside k1 with its peg and
+    e4's inner edge at its measure (CT), the bridge over d1 with its supports measured on the CT
+    first. Left as known limits (recommended, owner OK'd, 2026-12-12, each on its feature page):
+    a1 at the CT's 12.0 mm (loose and tilted), the CT's lug over k2, the washers, the spiral
+    bridges, and the fittings without sizes; for batch 10, the lug and the square holes in the
+    gears (`docs/ideas.md`).
+  - Steps 36 and 38 to 47 left pictures for the second light session before step 50
+    (`docs/tweaks.md`).
+  The count of `chosen` tags is a script, `scripts/count-chosen.py`, its line in every report
+  (light session, 2026-12-12; `docs/howto.md`, "Project additions").
+  Next: step 48 (the crank's handle: the published designs collected first, then the owner
+  picks), then the parts audit (step 49), last so that it confirms everything is where it
+  should be (owner, 2026-12-11); then two light sessions (code, then pictures) and step 50's
+  checks; then batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   A review of the plan against the lists (2026-12-12, a light session) placed every parked
   item that fits a step: the audit checks places against the CT and the Moon phase cylinder
   against Carman & Di Cocco, and reports the count of chosen numbers; the light session before
@@ -223,6 +220,10 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   gear planted on its square joins `FrontGearLayout.onThePipesSquare`
   (`StrapHoleTests/theFixedGearsSquareHolesSitOnTheTubesSquare`). k2's slot through the rim
   may be no wider than a tooth's root (`GearShape.slotMouth` traps).
+- k2 reaches past e4's inner edge, drawn at its measure since step 47, so it stands behind e4:
+  a change to the table's depths keeps `BackGearMeshTests/tableGearsHitNothing` passing, and
+  the block beside k1 `theBlockBesideK1HitsNothing`; a gear or shaft moved in front of the Main
+  Plate near d keeps `FrameTests/bridgeOverD1ClearsWhatTurnsBesideIt` passing.
 - Every mesh the scene uploads must be closed (touching closed pieces allowed), since the cutaway
   draws each cut part's inside as its cut face: a new shape or part must keep
   `CutawayTests/everyDrawnMeshIsClosed` passing.
