@@ -342,11 +342,11 @@ struct LaunchOptions: Equatable {
                 options.train = Trains.Output(rawValue: text)
                 givenTrain = true
             case "--parts":
-                guard let text = rest.popFirst() else { return .failure(CommandError("--" + PartFilter.needs)) }
+                guard let text = rest.popFirst() else { return .failure(CommandError(PartFilter.optionNeeds)) }
                 switch PartFilter.parse(text) {
                 case .success(let filter): options.parts = filter
-                // The usage line reads as the option's; a refused name reads as it is.
-                case .failure(let error): return .failure(error.description == PartFilter.needs ? CommandError("--\(error)") : error)
+                // A refused form is answered in the option's words; a refused name reads as it is.
+                case .failure(let error): return .failure(error == CommandError(PartFilter.needs) ? CommandError(PartFilter.optionNeeds) : error)
                 }
             case "--pointer-reset":
                 guard let text = rest.popFirst(), let manual = pointerReset(text) else {

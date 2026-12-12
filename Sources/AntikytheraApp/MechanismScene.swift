@@ -283,18 +283,18 @@ final class MechanismScene {
                     cut: cutaway.cut)
     }
 
-    /// The parts drawn: one train's or all, less those the evidence view hides and those `filter`
-    /// leaves out (`PartFilter`, step 38a), pulled apart by
+    /// The parts drawn: one train's or all, less those the evidence view hides, pulled apart by
     /// the exploded view (step 19a) from the parts left, so a train explodes on its own layers;
-    /// with `labels`, each gear carrying its label (step 20b).
+    /// with `labels`, each gear carrying its label (step 20b). `filter` (`PartFilter`, step 38a)
+    /// leaves single parts out last, so hiding one never moves another.
     func shownParts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
                     options: ReconstructionOptions = .standard, evidence: EvidenceView = .off,
                     train: Trains.Output? = nil, exploded: ExplodedView, labels: Bool = false,
                     lettering: LetteringLanguage = .greek, only filter: PartFilter = .all) -> [ScenePart] {
         var parts = parts(at: moment, plates: shown, options: options, train: train, restored: evidence.tint,
-                          lettering: lettering).filter { evidence.shows($0) && filter.shows($0) }
+                          lettering: lettering).filter(evidence.shows)
         if labels { parts = labelled(parts) }
-        return exploded.parts(parts, bounds: renderer.bounds)
+        return exploded.parts(parts, bounds: renderer.bounds).filter(filter.shows)
     }
 
     /// The parts with each gear's label on it (`GearLabels`), and each plate's and bracket's

@@ -29,16 +29,17 @@ can be looked at. The D-plate lies under the Strap with r1 and Venus's disk behi
 It works on top of the other view settings: the plates, the one train and the evidence view
 choose their parts first, and the filter takes parts away from those. So `parts only Main Plate`
 with the plates hidden draws nothing, and the reply says so: `…; not drawn now, whatever this
-says: Main Plate`. The exploded view pulls apart what is left, and a gear's label goes with its
-gear.
+says: Main Plate`. A gear's label goes with its gear. In the exploded view a hidden part leaves
+its gap: the parts left stay where the whole exploded view puts them.
 
 Hiding a part doesn't change the date, the gearing or any reading: the part is only not drawn.
 
 ## How it works
 
 - `PartFilter` is one of three values: all, only a set of names, or all but a set of names.
-  `MechanismScene.shownParts` applies it after the evidence view's own filter and before the
-  labels and the exploded view.
+  `MechanismScene.shownParts` applies it last, after the evidence view's own filter, the labels
+  and the exploded view, which works out its layers from the parts it is given: filtered
+  earlier, hiding a part would move the others.
 - Names are checked when the command is read, against every part in `Connections` with each set
   of options that changes which parts there are (`PartLabels.optionSets`), so a name is accepted
   even when the options in use don't draw it.
@@ -62,6 +63,8 @@ Hiding a part doesn't change the date, the gearing or any reading: the part is o
 - The flat drawings (`--layout`) and the printed lists (`--connections`, `--train`) ignore it.
 - A part is hidden whole, by name: one of several pieces sharing a name can't be hidden alone.
 - The cutaway's cut faces and the evidence tint are drawn for what is left; nothing is ghosted.
+- Nothing in the window says that parts are hidden; `parts all` or `defaults` draws them again,
+  and so does the next launch.
 
 ## Decisions
 
@@ -71,5 +74,8 @@ Hiding a part doesn't change the date, the gearing or any reading: the part is o
 - A debugging aid, not a window feature: no menu or panel control, not kept between launches,
   cleared by `defaults`. A picker for some 240 names is interface work of its own (recommended,
   owner OK'd, 2026-12-11, step 38a).
+- The filter is applied after the exploded view has placed the parts, unlike the one train,
+  which explodes on its own layers: a debugging aid must not move what it is used to look at
+  (step 38a's review).
 - Names are `Connections`' own, so a part that can be drawn can be named, and no second list of
   names exists to fall behind (step 38a).

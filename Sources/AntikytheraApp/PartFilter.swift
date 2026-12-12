@@ -2,8 +2,8 @@ import Mechanism
 
 /// Which single parts are drawn, by the names `Connections` gives them (step 38a): a debugging
 /// aid for looking at a part that others cover, as the D-plate lies under the Strap. Applied
-/// after the plates, the train and the evidence view have chosen their parts, so it only ever
-/// takes parts away.
+/// last, after the plates, the train and the evidence view have chosen their parts and the
+/// exploded view has placed them, so it only ever takes parts away and never moves one.
 ///
 ///     parts only D-plate, D-plate letters     draw only these
 ///     parts hide Strap, r1                    draw everything but these
@@ -39,6 +39,8 @@ enum PartFilter: Equatable {
     }
 
     static let needs = "parts needs all, or only or hide and a list of part names with commas between, as --connections prints them: e.g. parts hide Strap, r1"
+    /// The same for `--parts`, whose list is one argument.
+    static let optionNeeds = "--parts needs all, or \"only <names>\" or \"hide <names>\" in quotes, the part names with commas between, as --connections prints them: e.g. --parts \"hide Strap, r1\""
 
     /// The filter `text` asks for (`all`, `only <names>`, `hide <names>`), or why not. Names are
     /// read whatever their capitals.

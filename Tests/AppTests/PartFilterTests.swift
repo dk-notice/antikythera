@@ -3,6 +3,7 @@ import Testing
 @testable import AntikytheraApp
 import Mechanism
 import Renderer
+import simd
 
 /// Single parts shown or hidden (step 38a): `parts only` draws exactly the parts named and
 /// `parts hide` everything else; every drawn part can be named; the `parts` command and
@@ -25,6 +26,15 @@ import Renderer
         // The Saros train has no Strap: `only` leaves nothing, `hide` takes nothing away.
         #expect(names(.only(named), train: .saros).isEmpty)
         #expect(names(.hidden(named), train: .saros) == names(.all, train: .saros))
+        // Pulled apart, hiding a part moves none of the others: each stays where the whole
+        // exploded view puts it.
+        func places(_ filter: PartFilter) -> [simd_float4x4] {
+            scene.shownParts(at: Epoch.moment, exploded: ExplodedView(amount: 1), only: filter).map(\.item.transform)
+        }
+        let apart = scene.shownParts(at: Epoch.moment, exploded: ExplodedView(amount: 1))
+        #expect(places(.hidden(named)) == apart.filter { !named.contains($0.name) }.map(\.item.transform))
+        #expect(places(.only(named)) == apart.filter { named.contains($0.name) }.map(\.item.transform))
+        #expect(places(.all) != scene.shownParts(at: Epoch.moment, exploded: .assembled).map(\.item.transform))
     }
 
     /// Every part the scene draws, with any options and every plate, the restored letters too,
@@ -103,6 +113,7 @@ import Renderer
         for refused in [["--parts"], ["--parts", "hide Strapp"], ["--parts", "Strap"]] {
             guard case .failure = parse(refused) else { Issue.record("accepted: \(refused)"); continue }
         }
+        #expect(parse(["--parts", "Strap"]) == .failure(CommandError(PartFilter.optionNeeds)))
         for other in [["--parts", "hide Strap"], ["--readout", "--parts", "hide Strap"],
                       ["--video", "a.mp4", "--from", "-204-05-12", "--to", "-204-06-12", "--parts", "hide Strap"]] {
             guard case .failure = LaunchOptions.parse(other) else { Issue.record("accepted: \(other)"); continue }
