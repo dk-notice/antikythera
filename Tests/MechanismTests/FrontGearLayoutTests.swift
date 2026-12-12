@@ -414,10 +414,15 @@ import Testing
             inside = tube.outside
         }
         #expect(abs(inside - FrontGearLayout.tubeSystemRadius) < 1e-9)
-        // The fixed tube is as wide as the mean Sun's and ends behind where that one starts.
-        #expect(FrontGearLayout.tubeBore(.fixed) > BackLayout.centralArborRadius)
-        #expect(FrontGearLayout.tubeRadius(.fixed) == FrontGearLayout.tubeRadius(.meanSun))
+        // The fixed tube, 8.7 mm across on the CT (step 46), is round the arbor with the mean
+        // Sun's play and ends behind where that one starts, so its width takes no room from
+        // the nine. Its square is filed from its round: the corners inside it, the flats
+        // outside its bore.
+        #expect(FrontGearLayout.tubeBore(.fixed) == FrontGearLayout.tubeBore(.meanSun))
         #expect(FrontGearLayout.fixedTubeEnd <= FrontGearLayout.tubeStart(.meanSun))
+        let square = FrontGearLayout.fixedPipeSquare
+        #expect(square / 2.0.squareRoot() <= FrontGearLayout.fixedPipeRadius && square / 2 > FrontGearLayout.tubeBore(.fixed))
+        #expect(FrontGearLayout.fixedPipeSquareStart > BackLayout.mainPlateFront && FrontGearLayout.fixedPipeSquareStart < FrontGearLayout.b1Front)
         // A gear on the axis has a hole for the tube it sits on, well inside its teeth: b1, b2 and
         // the fixed gears on the fixed tube's outside; the nodes' 48 round the mean Sun's tube,
         // inside its own.
@@ -426,10 +431,26 @@ import Testing
                      "fixed gear 49": FrontGearing.gear("fixed gear 49").spec.rootRadius]
         for (gear, root) in roots {
             let hole = FrontGearLayout.centralBore(of: gear) ?? 0
-            #expect(hole >= FrontGearLayout.tubeRadius(.fixed) && hole < root - 2, "\(gear)")
+            // b1 and b2 turn round the tube's round part; the fixed gears sit on its square.
+            let onIt = FrontGearLayout.onThePipesSquare.contains(gear) ? square / 2.0.squareRoot() : FrontGearLayout.fixedPipeRadius
+            #expect(hole >= onIt && hole < root - 2, "\(gear)")
         }
         let through48 = FrontGearLayout.centralBore(of: "Nodes output gear 48") ?? 0
         #expect(through48 > FrontGearLayout.tubeRadius(.meanSun) && through48 < FrontGearLayout.tubeRadius(.nodes))
+    }
+
+    /// b1's hub as Fragment A's CT has it (step 46): one large rivet through each spoke, wholly
+    /// inside the hub and clear of b1's hole round the fixed tube; the hub short of Spoke B's and
+    /// C's bearings.
+    @Test func theHubsRivetsAreInTheHubClearOfTheHole() {
+        let hub = FrontGearLayout.centralDiskRadius, rivet = FrontGearLayout.spokeRivetRadius
+        #expect(FrontGearLayout.spokeRivets.count == GearSpec.b1.spokes)
+        for point in FrontGearLayout.spokeRivets {
+            let out = point.distance(to: PlanePoint(x: 0, y: 0))
+            #expect(out - rivet > FrontGearLayout.centralDiskHole && out + rivet < hub)
+        }
+        for bearing in GearSpec.b1.bearings { #expect(bearing.radius - bearing.diameter / 2 > hub) }
+        #expect(FrontGearLayout.centralDiskHole >= FrontGearLayout.fixedPipeRadius)
     }
 
     @Test func nothingCollides() {

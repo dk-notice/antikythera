@@ -56,6 +56,11 @@ import Testing
         #expect(Crank.a1Center.front - Crank.a1.pitchRadius == 0)
         // b1's thickness covers the band where the teeth meet.
         #expect(Crank.a1.tipRadius - Crank.a1.pitchRadius < b1.thickness / 2)
+        // The block stands outside b1's tips by the band's height (step 46), and its socket,
+        // corner to corner, is inside the toothed band and no wider than the axle it is filed from.
+        #expect(Crank.socketSpan.lowerBound == Crank.tipsOut + Crank.bandHeight)
+        let corner = (Crank.socket.short * Crank.socket.short + Crank.socket.long * Crank.socket.long).squareRoot() / 2
+        #expect(corner < Crank.a1.rootRadius && corner <= Crank.axleRadius)
     }
 
     /// Everything on b1's front reaches less far from its axis than a1's tips stand, so it passes

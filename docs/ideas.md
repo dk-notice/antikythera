@@ -93,6 +93,14 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   - Wright expects the arbors behind the lower back dial "to have pivots working in holes both
     in the frame plate and in the dial plate" [W2005a]; the model holds only f by the back
     plate (owner, 2026-12-10). Noted only, not a request to reopen.
+- **The crank's handle as a choice** (owner, 2026-12-12): the knob on the axle's end is
+  hypothetical and its design should be looked at again, perhaps as a setting among the
+  alternative reconstructions with several published designs to pick from: a knob [J2017
+  p.54], a crank handle (Price took the Moon phase cylinder for a folding one [P1974 p.27],
+  which Wright rejects [W2005b note 42]), and whatever else the papers draw. To do first:
+  collect the designs and their sources. With it: the knob's size, 18 mm across on an axle now
+  10.8 mm across (step 46). It fits no planned step; nearest are step 50's reworked views and
+  the settings panel's "Alternative reconstructions".
 - **A count of the free "chosen" numbers at each merge** (owner, 2026-12-11: the chosen
   numbers as few as possible): a script that reports how many numbers marked chosen are free
   picks on surviving or reconstructed parts. A sort by reading (one pass, not reviewed, on

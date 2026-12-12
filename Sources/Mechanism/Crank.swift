@@ -36,10 +36,13 @@ public enum Crank {
     public static let faceWidth = 0.8  // chosen: not published (step 8c)
     /// How far the band stands beyond the block's inner face, to the teeth's tips.
     public static let bandHeight = 2.1  // [P1974 p.27], pre-CT
-    /// The hole through a1 on its axis, "a rectangular hole, 5.6 mm by 7.4 mm", "so that an axle
-    /// could be fitted without turning" [P1974 p.27]: "the keyway for the input" [FJ2012 §1.4.1].
-    /// Which way its long side lies is not published.
-    public static let socket = (short: 5.6, long: 7.4)  // [P1974 p.27], pre-CT
+    /// The hole through a1 on its axis, "a rectangular hole", "so that an axle could be fitted
+    /// without turning" [P1974 p.27]: "the keyway for the input" [FJ2012 §1.4.1]. On Fragment
+    /// A's CT it is 6.0 ± 0.15 by 9.0 ± 0.3 mm, where Price, measuring its mouth, has 5.6 by 7.4;
+    /// the CT's size is drawn (owner, 2026-12-12; docs/research.md, "The fittings on the CT").
+    /// Its long side lies along the plates' normal as a1 now lies in the fragment, which says
+    /// nothing of how it lay at any moment: here it lies along tooth 0.
+    public static let socket = (short: 6.0, long: 9.0)  // measured on the CT (ours, step 46)
 
     /// Turns of a1 for one turn of b1: 223/48, as their teeth mesh.
     public static let turnsPerB1Turn = Fraction(223, 48)  // [F2021-SI Table S8]
@@ -107,7 +110,12 @@ public enum Crank {
     public static var socketSpan: ClosedRange<Double> {
         (a1Center.out - a1.thickness / 2)...(a1Center.out + a1.thickness / 2)
     }
-    public static let axleRadius = 1.5  // chosen: not published (step 8c)
+    /// Its round part is lost. It is as wide as the socket's diagonal, 10.8 mm: a round shaft
+    /// filed down to the rectangle, as the fixed pipe's squared end is filed from its round
+    /// (8.7 mm across, the square's diagonal 8.5: `FrontGearLayout.fixedPipeRadius`). Price reasoned
+    /// the same way from his smaller hole: "such an axle would necessarily have a diameter
+    /// greater than 9.3 mm" [P1974 p.27] (recommended, owner OK'd, 2026-12-12).
+    public static let axleRadius = (socket.short * socket.short + socket.long * socket.long).squareRoot() / 2  // chosen (step 46)
     public static var axleSpan: ClosedRange<Double> {
         (a1Center.out + a1.thickness / 2)...(FrontLayout.plateWidth / 2 + 12.0)  // chosen: not published (step 8c)
     }

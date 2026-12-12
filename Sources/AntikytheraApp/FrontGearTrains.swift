@@ -81,10 +81,23 @@ struct FrontGearTrains {
                         ? SpokeLayout(rimInnerRadius: CircularPlateLayout.studHubRadius(planet), spokeWidth: 0, hubRadius: 0, count: 0)
                         : nil
                 } ?? SpokeLayout.ring(for: spec)
-                // A gear on the central axis has a hole for its tube (step 32).
-                let bore = FrontGearLayout.centralBore(of: spec.label)
-                mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: spokes, bore: bore))
-                outline = GearShape.outline(for: spec, spokes: spokes, bore: bore)
+                if FrontGearLayout.onThePipesSquare.contains(spec.label) {
+                    // A fixed gear is planted on the fixed tube's square (step 46): its hole is
+                    // that square, turned back by the angle the gear is drawn at, so it stays
+                    // square to the plate as the tube's is.
+                    var holed = GearShape.outline(for: spec, spokes: nil)
+                    let turn = FrontGearAngles.angle(of: spec.label, at: Epoch.moment), half = FrontGearLayout.fixedPipeSquare / 2
+                    holed.holes.append(Outline.rectangle(minX: -half, maxX: half, minY: -half, maxY: half).reversed().map {
+                        SIMD2($0.x * cos(turn) - $0.y * sin(turn), $0.x * sin(turn) + $0.y * cos(turn))
+                    })
+                    outline = holed
+                    mesh = try renderer.upload(Extrusion.mesh(of: outline, thickness: spec.thickness))
+                } else {
+                    // A gear on the central axis has a hole for its tube (step 32).
+                    let bore = FrontGearLayout.centralBore(of: spec.label)
+                    mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: spokes, bore: bore))
+                    outline = GearShape.outline(for: spec, spokes: spokes, bore: bore)
+                }
             }
             // A label keeps clear of what passes through its gear: its tube, its arbor, or for
             // Mercury's 72 and 89 the pipe they turn on.
@@ -231,18 +244,21 @@ struct FrontGearTrains {
         mercuryPipe = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.arborRadius, outer: FrontGearLayout.pipeRadius,
                                                                     thickness: pipe.span.upperBound - pipe.span.lowerBound)),
                            z: (pipe.span.lowerBound + pipe.span.upperBound) / 2, material: .paleBronze, name: "Mercury pipe")
-        tubes = try [FrontGearLayout.Tube.fixed, .mercury, .venus].map { tube in
-            let from = FrontGearLayout.tubeStart(tube)
-            let to = switch tube {
-            case .mercury: FrontDial.armMiddle("mercury")
-            case .venus: FrontDial.armMiddle("venus")
-            default: FrontGearLayout.fixedTubeEnd
-            }
+        var tubes = try [FrontGearLayout.Tube.mercury, .venus].map { tube in
+            let from = FrontGearLayout.tubeStart(tube), to = FrontDial.armMiddle(tube == .mercury ? "mercury" : "venus")
             return (tube, Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.tubeBore(tube),
                                                                         outer: FrontGearLayout.tubeRadius(tube), thickness: to - from)),
-                               // The fixed tube survives in Fragment A: bronze (step 45).
-                               z: (from + to) / 2, material: tube == .fixed ? .bronze : .paleBronze, name: Connections.tube(tube)))
+                               z: (from + to) / 2, material: .paleBronze, name: Connections.tube(tube)))
         }
+        // The fixed tube survives in Fragment A: bronze (step 45). Round from the Main Plate, then
+        // square on to its end, the square's sides along x and y, square to the plate (step 46).
+        let bore = FrontGearLayout.tubeBore(.fixed), squared = FrontGearLayout.fixedPipeSquareStart
+        let back = FrontGearLayout.tubeStart(.fixed), front = FrontGearLayout.fixedTubeEnd
+        let round = try renderer.upload(RingShape.mesh(inner: bore, outer: FrontGearLayout.fixedPipeRadius, thickness: squared - back))
+        let square = try renderer.upload(RingShape.square(side: FrontGearLayout.fixedPipeSquare, inner: bore, thickness: front - squared))
+        tubes += [(.fixed, Part(mesh: round, z: (back + squared) / 2, material: .bronze, name: Connections.tube(.fixed))),
+                  (.fixed, Part(mesh: square, z: (squared + front) / 2, material: .bronze, name: Connections.tube(.fixed)))]
+        self.tubes = tubes
     }
 
     /// A point on b1 unturned, in the frame the Strap and the D-plate are built in: y along the

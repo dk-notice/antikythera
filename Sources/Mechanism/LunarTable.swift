@@ -59,11 +59,12 @@ public enum LunarTable {
     /// "The two wheels are mounted on a stepped stud, so that they turn about different centres",
     /// "seen only by radiography" [W2005b p.61]: one stud planted in e3, its first step on k1's
     /// axis through k1, its second, smaller, on k2's axis through k2 and on into the bridge.
-    /// No source gives the steps' sizes: the second is as thick as a back arbor, and the first
-    /// wide enough for the second to stand wholly on its end, the two axes being 1.1 mm apart.
+    /// No source gives the steps' sizes. On Fragment A's CT the stud is 5.4 ± 0.2 mm across in
+    /// k1 and 2.6 ± 0.3 in k2, each centered on its gear (step 46), so the smaller stands wholly
+    /// on the larger's end, the two axes being 1.1 mm apart.
     public static let stud = "lunar table stud"
-    public static let studStepRadius = 1.0  // chosen: not published (step 46)
-    public static let studBaseRadius = studStepRadius + PinAndSlot.axisOffset.doubleValue + 0.1  // chosen (step 46)
+    public static let studBaseRadius = 2.7  // measured on the CT (ours, step 46)
+    public static let studStepRadius = 1.3  // measured on the CT (ours, step 46)
     /// The stud's two steps, Z values, back first: the base from e3's middle back to k1's back
     /// face, the step on from there through k2 to the bridge's back face.
     public static var studBaseSpan: ClosedRange<Double> { BackLayout.span(of: "k1").lowerBound...BackLayout.middle(of: "e3") }
@@ -72,11 +73,15 @@ public enum LunarTable {
     // MARK: What holds the table's parts (step 33)
 
     /// e3 and e4 are one piece [J2017 p.219]: e4, a toothed ring round e5 and k1, lies on e3's back
-    /// face. k2's arbor needs a bearing behind k2: "a bridge, since part of this survives along
-    /// with a pierced lug and pin for attachment to e3" [FJ2012 §2.4.3, Fig. 9]. No paper gives the
-    /// bridge's shape or sizes, so it is drawn as a strip a gap behind k2, from past k2's arbor
-    /// straight out to a lug standing on e4's rim, 2 mm inside its roots, outside everything that
-    /// turns on the table. Every size is chosen.
+    /// face. Over k2 lies a bridge: "part of this survives along with a pierced lug and pin for
+    /// attachment to e3" [FJ2012 §2.4.3, Fig. 9]. No paper gives its shape or sizes. On Fragment
+    /// A's CT a plate 1.0 ± 0.2 mm thick lies on k2's back face, at least 24 mm long along the
+    /// line from e through k and up to 7 mm wide where the fragment breaks, with a thicker lump
+    /// at its end towards e; it is too corroded to say more (step 46). Price saw it as "a cap
+    /// of radius ca. 9 mm" [P1974 p.35], which the CT does not bear out. So it is drawn as a
+    /// strip of the CT's width and thickness a gap behind k2, from past the stud straight out to
+    /// a lug standing on e4's rim, 2 mm inside its roots, outside everything that turns on the
+    /// table (owner, 2026-12-12). The lug's place and size and the gap are chosen.
     public static let lugDistance = GearSpec.back("e4")!.rootRadius - 2.0  // chosen (step 8e)
     /// The lug, a block: along the bridge (radial) and across it.
     public static let lugLength = 2.0, lugWidth = 2.4  // chosen (step 33)
@@ -89,7 +94,8 @@ public enum LunarTable {
     public static var k2BackFace: Double { BackLayout.span(of: "k2").lowerBound }
     /// The bridge: a strip a gap behind k2. The pin ends at k2's back face, so the strip passes
     /// behind it.
-    public static let bridgeGap = 0.2, bridgeThickness = 0.5, bridgeWidth = 2.4  // chosen (step 8e)
+    public static let bridgeGap = 0.2  // chosen (step 8e)
+    public static let bridgeThickness = 1.0, bridgeWidth = 7.0  // measured on the CT (ours, step 46)
     public static var bridgeSpan: ClosedRange<Double> {
         (k2BackFace - bridgeGap - bridgeThickness)...(k2BackFace - bridgeGap)
     }

@@ -152,7 +152,7 @@ final class MechanismScene {
             let span = BackLayout.shaft(of: axis)
             let name = Connections.shaft(axis.name)
             return (name,
-                    Part(mesh: try renderer.upload(ShaftShape.mesh(radius: BackLayout.shaftRadius,
+                    Part(mesh: try renderer.upload(ShaftShape.mesh(radius: BackLayout.shaftRadius(of: axis.name),
                                                                    length: span.upperBound - span.lowerBound)),
                          offset: SIMD3(Float(axis.position.x), Float(axis.position.y),
                                        Float((span.lowerBound + span.upperBound) / 2))),

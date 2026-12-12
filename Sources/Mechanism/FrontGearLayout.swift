@@ -275,16 +275,20 @@ public enum FrontGearLayout {
     }()
 
     /// The central disk that joins b1's spokes, and the rivet holding each spoke to it, together
-    /// 1.2 mm proud of b1's front [F2021-SI §6.2.2, Fig. S12]. Its size and the rivets' are not
-    /// published: a disk about as wide as Fig. S12's CT shows it, with a hole round the fixed
-    /// tube, and one rivet on each spoke's center line (chosen, step 16b).
-    public static let centralDiskRadius = 12.0  // chosen: not published (step 16b)
+    /// 1.2 mm proud of b1's front [F2021-SI §6.2.2, Fig. S12]. On Fragment A's CT the disk is
+    /// 15.5 ± 1.0 mm in radius, with one rivet hole 4.6 to 5.2 mm across in each spoke, 10.1 to
+    /// 11.7 mm from the axis; [F2021-SI Fig. S12b–c] shows the same. Price has "a circular
+    /// plate 18.2 mm in radius", the spokes fixed "by one large rivet each" [P1974 p.28]; the
+    /// CT's size is drawn (owner, 2026-12-12; docs/research.md, "The fittings on the CT"). Its
+    /// hole is b1's own (`centralBore`).
+    public static let centralDiskRadius = 15.5  // measured on the CT (ours, step 46)
+    public static var centralDiskHole: Double { b1BoreRadius }
     public static let centralDiskThickness = 0.8  // chosen: the rivet heads take the rest of the 1.2 mm (step 16b)
-    public static let centralDiskHole = tubeRadius(.fixed) + 0.3  // chosen (step 16b)
-    public static let spokeRivetRadius = 0.9  // chosen (step 16b)
+    public static let spokeRivetRadius = 2.4  // measured on the CT (ours, step 46): holes 4.6–5.2 across
+    public static let spokeRivetDistance = 10.9  // measured on the CT (ours, step 46): the four holes' mean
     /// Each spoke's rivet, through the disk into the spoke, its head standing to `stackBottom`.
     public static let spokeRivets: [PlanePoint] = (0..<GearSpec.b1.spokes).map {
-        center.moved(centralDiskRadius - 1.5, clockwiseFromTwelve: spokeDirection($0))  // chosen (step 16b)
+        center.moved(spokeRivetDistance, clockwiseFromTwelve: spokeDirection($0))
     }
 
     // MARK: Pins, disks and followers
@@ -384,7 +388,7 @@ public enum FrontGearLayout {
     /// Plate, through b2 and b1, which turn on it, to the 49: "mounted on a tube through b1, fixed
     /// to the Main Plate" [F2021-SI §6.2.6]; Wright has b1 turning on such a pipe [FJ2012 §3.5]),
     /// then each output's from its gear or follower forwards: the mean Sun's (on to b0, in front
-    /// of the fixed tube and as wide), the nodes', Mercury's and Venus's [F2021-SI §6.2.3]. The
+    /// of the fixed tube, the innermost of the nine), the nodes', Mercury's and Venus's [F2021-SI §6.2.3]. The
     /// Circular Plate's five go on outside Venus's (`CircularPlateLayout.Tube`). All are hollow
     /// (step 32).
     public enum Tube: Int, Sendable, CaseIterable {
@@ -406,20 +410,46 @@ public enum FrontGearLayout {
     /// tube's 8.8 mm, about 0.74 mm apart, so 0.24 mm clear between tubes (step 38).
     public static let tubeSpacing = (tubeSystemRadius - BackLayout.centralArborRadius) / Double(tubePlaces)
 
-    /// A tube's outside: the arbor's, then an even step for each tube out to it.
+    /// A tube's outside: the arbor's, then an even step for each tube out to it. The fixed
+    /// tube's is its own, measured (`fixedPipeRadius`).
     public static func tubeRadius(_ tube: Tube) -> Double {
-        BackLayout.centralArborRadius + tubeSpacing * Double(tube.place)
+        tube == .fixed ? fixedPipeRadius : BackLayout.centralArborRadius + tubeSpacing * Double(tube.place)
     }
-    /// A tube's inside: what it is round passes through here.
-    public static func tubeBore(_ tube: Tube) -> Double { tubeRadius(tube) - tubeWall }
+    /// A tube's inside: what it is round passes through here. The fixed tube's is the mean
+    /// Sun's, the innermost: the same play round the central arbor.
+    public static func tubeBore(_ tube: Tube) -> Double { tubeRadius(tube == .fixed ? .meanSun : tube) - tubeWall }
+
+    // MARK: The fixed tube's sizes (step 46)
+
+    /// The fixed tube, a pipe standing on the Main Plate: "b1 turns on a bearing attached to a
+    /// central pipe, fixed to the Main Plate, which ends in a squared boss" [FJ2012 §3,
+    /// reporting Wright], "a stationary boss with a squared upper end" which "indicates that at
+    /// least one fixed wheel was planted there" [W2005c p.2]. On Fragment A's CT it is round,
+    /// 8.7 ± 0.3 mm across, from the Main Plate to 0.5 mm behind b1's middle plane, and from
+    /// there forwards square, 6.0 ± 0.3 mm a side (the square filed from the round: its
+    /// diagonal is 8.5), its sides square to the plate's edges; b1's own hole is 9.3 mm across
+    /// and the arbor inside the pipe 4.2 (docs/research.md, "The fittings on the CT"). Price
+    /// has the square as "a 6.3 mm square hole" in b1's hub [P1974 p.28]. In the fragment the
+    /// square ends 0.8 mm in front of the hub; here it runs on to carry the fixed 51 and 49
+    /// [F2021-SI §6.2.6], each on a square hole (owner, 2026-12-12).
+    public static let fixedPipeRadius = 4.35      // measured on the CT (ours, step 46)
+    public static let fixedPipeSquare = 6.0       // measured on the CT (ours, step 46); 6.3 [P1974 p.28]
+    public static let b1BoreRadius = 4.65         // measured on the CT (ours, step 46)
+    /// Where the pipe turns from round to square.
+    public static let fixedPipeSquareStart = -0.5  // measured on the CT (ours, step 46)
+    /// The gears planted on the pipe's square, each with a square hole.
+    public static let onThePipesSquare: Set<String> = ["fixed gear 51", "fixed gear 49"]
 
     /// The hole through a gear on the central axis, for the tube it sits on or the one that
-    /// passes through it (step 32): b1 and b2 turn on the fixed tube, the fixed 51 and 49 are
-    /// mounted on it, and the nodes' 48 carries its own tube, whose bore lets the mean Sun's
+    /// passes through it (step 32): b1 and b2 turn on the fixed tube, b1 with the play the CT
+    /// shows; the fixed 51 and 49 are planted on its square (`onThePipesSquare`), and the nodes' 48 carries its own tube, whose bore lets the mean Sun's
     /// through. b3 is fixed on the solid arbor and has none.
     public static func centralBore(of gear: String) -> Double? {
         switch gear {
-        case "b1", "b2", "fixed gear 51", "fixed gear 49": tubeRadius(.fixed)
+        case "b1": b1BoreRadius
+        case "b2": fixedPipeRadius
+        // The circle their square hole lies in: the square's corners.
+        case "fixed gear 51", "fixed gear 49": fixedPipeSquare / 2.0.squareRoot()
         case "Nodes output gear 48": tubeBore(.nodes)
         default: nil
         }

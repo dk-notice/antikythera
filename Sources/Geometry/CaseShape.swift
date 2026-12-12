@@ -81,7 +81,7 @@ public enum CaseShape {
     }
 
     /// Half the side of the block round the crank's hole.
-    static let blockHalfSide = 3.0  // chosen (step 23a)
+    static var blockHalfSide: Double { Case.crankHoleRadius + 1.5 }  // chosen (step 23a; follows the hole, step 46)
 
     /// The Main Plate's two battens, along its side edges on its back.
     public static func battens() -> Mesh {
