@@ -213,6 +213,8 @@ The whole machine:
   - It reports the count of free "chosen" numbers on surviving and reconstructed parts, sorted
     as the count of 2026-12-11 was, before and after (recommended, owner OK'd, 2026-12-12;
     `docs/ideas.md`).
+  - It rescores [accuracy.md](accuracy.md) from what it found, measures 2 and 3 above all
+    (owner, 2026-12-12).
   - Redrawing the fittings from Price 1974 and Wright 2005 was agreed (owner, 2026-12-11) and
     became steps 46 and 47, before this audit.
 - **Two light sessions before step 49** (recommended, owner OK'd, 2026-12-11; split in two,

@@ -327,6 +327,7 @@ Changes to how we work that aren't specific to this project, to copy back into
 | `docs/how-it-works.md` | Terms, folders, layers |
 | `docs/howto.md` | Build and run, testing, writing a test, checking it works, reading by kind of step, docs for a step, checking a cleanup, undoing a step, batch-end checks, project additions |
 | `docs/testing.md` | What's tested and what isn't |
+| `docs/accuracy.md` | Four estimated scores of how accurate the model is (motion, parts, guesses, coverage), what would raise each and where to stop, with their history; rescored at step 48 and each batch's end (owner, 2026-12-12) |
 | `docs/ideas.md`, `docs/bugs.md`, `docs/tweaks.md` | Parked ideas, known bugs, tiny changes |
 | `ASSETS.md` | Outside material, its license, where the papers in `reference/` come from, and reading them |
 | `CHANGELOG.md` | What each version adds; its section is the release's notes |
