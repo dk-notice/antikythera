@@ -99,7 +99,8 @@ options (the lunar-day pointer by default).
   One train at a time follows both ([one-train.md](one-train.md)).
 - **Held only by a hypothetical part.** A part that survives or is reconstructed, held by a
   hypothetical one, is marked so. Hiding the hypothetical parts (`--hypothetical hidden`) leaves it
-  held by nothing drawn, which is allowed: b1, b2 and the central arbor (the fixed tube).
+  held by nothing drawn, which is allowed: b1, b2 and the central arbor (the fixed tube), and
+  q1 and the Moon phase sphere (the rod across the Moon phase cylinder's front).
 - **b1 and b2 turn on the fixed tube** [F2021-SI §6.2.6]; b3 is held by the central arbor, which
   turns with b3 and is held by the fixed tube.
 - `--connections` builds the scene at the epoch with every plate shown to learn which parts are

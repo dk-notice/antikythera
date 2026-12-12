@@ -9,6 +9,73 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## The mechanism
 
+- **Fittings from Price 1974 and Wright 2005** (2026-12-11, from a reading of [P1974] and
+  [W2005a–c]; the quotations were not checked a second time; **the parts audit, step 46: owner
+  asked, not yet agreed**, `docs/plan.md`). Parts drawn at chosen sizes that these describe:
+  - **a1:** drawn a disc 1.5 mm thick on a round axle 1.5 mm in radius (chosen). Price: "a
+    cylindrical block of radius 13.9 mm and thickness 7.0 mm, but the teeth project out an
+    additional 2.1 mm beyond the inner face", pierced "by a rectangular hole, 5.6 mm by 7.4 mm"
+    [P1974 p.27].
+  - **b1's central disk:** radius 12.0 mm (chosen, by eye on [F2021-SI Fig. S12]). Price: "The
+    hub is a circular plate 18.2 mm in radius, slightly larger than the gear B2 which it
+    covers", the spokes fixed under it "by one large rivet each" [P1974 p.28]. Check against
+    Fig. S12 first.
+  - **The square at b1's center:** Price reports "a 6.3 mm square hole" in the hub [P1974
+    p.28]; Wright "a stationary boss with a squared upper end" on axis b [W2005c]; FJ2012 has
+    b1 turn on "a central pipe, fixed to the Main Plate, which ends in a squared boss" [FJ2012
+    §3]. So the square is the fixed tube's end, about 6.3 mm across by Price's measure, and
+    the disk's hole stays round. The fixed tube has no squared end drawn (only
+    `FrontGearLayout.swift` was searched).
+  - **The lunar table's slot:** its outer end is drawn 11.5 mm from k2's axis (chosen; k2's
+    root radius is 13.1 mm). Wright: "clean-cut, parallel sides and a square end", and it "was
+    originally closed at the outer end; its present appearance is due to the loss of a small
+    piece that once closed the end of the slot and included the missing tooth" [W2005b
+    pp.59–60]. So it ran out to the rim.
+  - **The lunar table's stud:** drawn as two arbors, k1 and k2. Wright: "the two wheels are
+    mounted on a stepped stud, so that they turn about different centres" [W2005b].
+  - **The lunar table's bridge:** a strip 2.4 mm wide (chosen). Wright: "kept in place by the
+    guard piece that lies over them" [W2005b]; Price: "a retaining plate... preserved over the
+    latter wheel as a cap of radius ca. 9 mm" [P1974 p.35].
+  - **The pin:** round ("the circular trace of a pin" [W2005b]); no size published, so it
+    stays chosen.
+  - **The back arbors:** 1.0 mm in radius (chosen). Price: axles "of diameter 2-4 mm" [P1974
+    p.24]; m1's hole "2.7 mm square", o's arbor "about 4 mm in diameter" [P1974 p.36].
+  - **Not to adopt:** Price puts a1's axis "about 22 mm above the level of the front main
+    plate" [P1974 p.21], where the model's works out to 18.8 mm: it could unmesh a1 from b1,
+    and Price notes distortion there.
+  - **Not a conflict:** Price's "about 13 mm" or "12.5 mm" between the Main Plate and the back
+    plate; [F2021-SI §5.5.2]'s 8.0 mm gear stack supports the model and outranks him.
+
+  Surviving fittings these authors describe that the model may lack (only the first two were
+  checked against the code, by a quick search):
+  - A spacer under the turntable e3: "partial remains of a spacer support" at its top right
+    and "strips of a spacer underlying the turntable" [P1974 p.33].
+  - Blocks under the f, g and h gear pairs: f "on a small circular block", g on a "rather
+    thick square block", h and i on one large block "cut away and slotted to allow free passage
+    of G2 and cut at the back to give room for D2" [P1974 p.35].
+  - A bridge over pinion d1 "erected on a pair of rectangular supports which flank the small
+    wheel", its top lost, the supports "with their wedge and slot fittings" remaining; "a width
+    of 11.8 mm", "length to the outsides of the rectangular supports is 32.5 mm" [P1974 p.30].
+  - Wedge-and-pin fixings through the arbors of c, d and n, and holding e's toothed ring to the
+    turntable by "at least two, more probably four wedge and pin fittings evenly spaced" [P1974
+    pp.30, 33, 36].
+  - Bridges under the back spirals: a strip "rivetted to the center plate and the outside limb;
+    it has a width of 3-4 mm and a height of 3 mm", "a series of U-shaped sections" [P1974
+    p.15]; "attested by two surviving examples in the original" [W2005a].
+  - Washers where arbors bear in the plate: at axis o "probably a washer similar to those found
+    where other arbors take bearing in the plate" [W2005a].
+  - b1's clips' shape: "shaped like an h, seem to have been cut from blocks, are slotted so
+    that the drive wheel can just run freely, and have their long sides rivetted to the main
+    plate" [P1974 p.28]. No sizes.
+  - Wright expects the arbors behind the lower back dial "to have pivots working in holes both
+    in the frame plate and in the dial plate" [W2005a]; the model holds only f by the back
+    plate (owner, 2026-12-10). Noted only, not a request to reopen.
+- **A count of the free "chosen" numbers at each merge** (owner, 2026-12-11: the chosen
+  numbers as few as possible): a script that reports how many numbers marked chosen are free
+  picks on surviving or reconstructed parts. A first sort by reading (one pass, not reviewed,
+  on step 40's code): 284 chosen numbers, of which 115 free picks on real parts, 45 bounded by
+  a source or a fit, 88 on hypothetical parts and 36 the app's own (labels, English lettering,
+  cutaway, speeds); 105 further mentions in doc comments not sorted.
 - **k1 and k2 where the CT has them** (step 34, 2026-12-11; seen, not measured): on Fragment
   A's CT a 50-tooth gear inside e4's ring stands about 24 mm from e, where k1's axle is drawn
   at a chosen 26.0 mm (owner, 2026-12-06: the only place found where k2, 1.1 mm from k1, still

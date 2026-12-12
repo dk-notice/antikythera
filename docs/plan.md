@@ -171,6 +171,10 @@ The front half, from the back forwards:
   paper's choice for its 2012 model, not a measurement), the spiral pointers' full length
   (unpublished; chosen in step 35 to pass through the bracket and a millimeter on), and the calendar ring's one peg (IAM2016
   argues for one; no size is published).
+  - Noted (2026-12-11), to weigh in the proposal: FJ2012 §2.8 gives its planetary pointers as
+    "68.7 mm long, 2.0 mm wide and 1.2 mm thick" (`docs/research.md`, the dimensions table).
+    Under the reference set's rule 2 that outranks a measurement on Fig. 7; the front pointers
+    are 0.8 mm thick today, sizes chosen.
 - **43 — Carman & Di Cocco's moon-phase gears drawn** (owner, 2026-12-10: their setting exists,
   so v1.0 shouldn't ship it with no gears drawn). With them in the Moon's train, check that
   `--train moon --moon-phase carman-di-cocco` is titled "(hypothetical)" again: today the
@@ -210,6 +214,8 @@ The whole machine:
     from b3 to the Moon phase cylinder, classed by what survives of it: about 4.0 mm across in
     Fragment A [W2006 p.328]. Today reconstructed. Until the fixed tube is raised,
     `--connections` marks b1, b2 and the central arbor "held only by a hypothetical part".
+  - Noted (2026-12-11): Price reports a rectangular hole through a1, 5.6 mm by 7.4 mm
+    [P1974 p.27], which supports "only a1's socket survives" for the crank axle.
 - **46 — The parts audit** (owner, 2026-12-10): the review of 2026-12-10 done again on the
   finished batch: every part `--connections` lists, kind by kind (gears, shafts and tubes,
   linkages, frame, case and covers, indicators, markings), each number's source read from the
@@ -220,6 +226,13 @@ The whole machine:
     that was read by eye from a photograph or figure against Fragment A's CT, now in hand
     (`ASSETS.md`). Axis e stood on the wrong side from step 3a to step 30 because the review
     checked each number's source, not places against the fragment.
+  - Owner asked (2026-12-11), not yet agreed: redraw fittings from Price 1974 and Wright 2005
+    (a1's block, b1's central disk and the squared boss, the lunar table's slot, stud and guard
+    piece, the back arbors' sizes), and look for the surviving fittings those authors describe
+    that the model may lack. Still to settle: the sources' rank
+    ([research.md](research.md#the-reference-set-which-source-settles-a-part)) and each part's
+    clearances. The list, with page numbers: `docs/ideas.md`, "Fittings from Price 1974 and
+    Wright 2005".
 - **A light session before step 47** (recommended, owner OK'd, 2026-12-11), `/light-step`, not
   a numbered step: what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
   step 47": one-train view drawing a part's pins and rivets, and the docs pictures the front

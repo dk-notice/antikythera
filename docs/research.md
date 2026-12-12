@@ -671,6 +671,20 @@ that says something, and cite it:
    a render (the stepped ring heights in Fig. S24, say) is not copied.
 4. **Chosen**, marked `// chosen`.
 
+A published expert reading of the CT outranks this project's own reading of it (owner,
+2026-12-11): our own CT reading ("Depths and places on the CT") is the last resort before
+"chosen", and is marked as ours.
+
+Where Price 1974 and Wright's three 2005 papers (P1974, W2005a–c, below) rank is not decided.
+FJ2012 cites them for b1's spacers and clips, the lunar table's pin-and-slot and bridge, and the
+fixed pipe's squared boss, so they stand at one remove from F2021, as ASCE2014 does. Proposed
+(2026-12-11), not yet agreed: below a size scaled from a modern CT or photograph figure, above
+"chosen", tagged pre-CT, and used for shapes more than exact figures. Where Price's measurements
+can be checked they are usually within 0.5 mm but sometimes 1 to 2 mm large (b1's radius 63.0
+against 65.0; a spoke's lug 8.3 × 3.9 × 6.3 against FJ2012's 7.3 × 2.2 × 5.7), as measuring over
+corrosion would give. What they say that the model doesn't draw: `docs/ideas.md`, "Fittings
+from Price 1974 and Wright 2005".
+
 One number of F2021's is set aside as a misprint, so rule 2's paper is used in its place: f1's
 radii in Table S8 ("Surviving gears", above; owner, 2026-12-10, step 31).
 
@@ -723,7 +737,10 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 | V2025-ZOD | Voulgaris, "Reconstructing the Antikythera Mechanism's central front dial parts – division and placement of the zodiac dial ring", *Journal of Astronomical History and Heritage* 28(1):257–279 (2025); [arXiv:2505.08484](https://arxiv.org/abs/2505.08484) | Yes | Zodiac ring division and placement: step 3 (layout) |
 | CDC2016 | Carman & Di Cocco, "The Moon Phase Anomaly in the Antikythera Mechanism", [*ISAW Papers* 11](http://dlib.nyu.edu/awdl/isaw/isaw-papers/11/) (2016); open access, read online | – | Alternative moon-phase gearing: §3, a pin-and-slot whose pin distance and axis offset stand for the Earth–Sun and Earth–Moon distances, showing the half moon 3° from quadrature as Aristarchus held (step 6a) |
 | Almagest | Ptolemy, *Almagest*, tr. G. J. Toomer, *Ptolemy's Almagest* (Duckworth, 1984; Princeton, 1998). Cited by book and chapter; not in `reference/` | – (the parameters are facts) | III.4: Hipparchos' solar theory, eccentricity 2½ parts in 60 (1/24), apogee at Gemini 5½° (65.5°), for the true Sun; III.7: the era of Nabonassar, Thoth 1 = 26 February 747 BC, and of Philip, 424 Egyptian years later, for the Egyptian calendar (step 6a) |
-| P1974 | Price, *Gears from the Greeks* (1974) | – | Historical baseline |
+| P1974 | Price, "Gears from the Greeks", *Transactions of the American Philosophical Society* 64(7):1–70 (1974) | Yes | Historical baseline; the fittings pre-CT (rank not decided: "The reference set") |
+| W2005a | Wright, "Counting Months and Years: The Upper Back Dial of the Antikythera Mechanism", *Bulletin of the Scientific Instrument Society* 87:8–13 (2005) | Yes | The back dial's bridges and bearings (rank not decided) |
+| W2005b | Wright, "Epicyclic Gearing and the Antikythera Mechanism, Part II", *Antiquarian Horology* 29:51–63 (2005) | Yes | The lunar table's pin-and-slot, stud and guard piece (rank not decided) |
+| W2005c | Wright, "The Antikythera Mechanism: a New Gearing Scheme", *Bulletin of the Scientific Instrument Society* 85:2–7 (2005) | Yes | The fixed boss on axis b (rank not decided) |
 | SA2025 | Szigety & Arenas, "The Impact of Triangular-Toothed Gears on the Functionality of the Antikythera Mechanism", [arXiv:2504.00327](https://arxiv.org/abs/2504.00327) (preprint) | Yes | Triangular-teeth error and jamming |
 
 ### Reference data, scans and models
@@ -747,6 +764,14 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 None: every source in this list that the plan uses is in hand.
 
 ### Research notes behind this brief
+
+- **The papers in hand searched for unused measurements** (2026-12-11): every "mm" value in the
+  text of FJ2012, F2021-SI, IAM2016, W2006, ASCE2014 and J2017, about 500, checked against the
+  code and docs. Text only, not figures or image tables; F2008-SI, F2014, IJ2019 and CET2012
+  were not searched. Nothing unused but three small matches from FJ2012 (`docs/tweaks.md`:
+  the pillar pins' thickness and height, the small back pointers' tag). Not read in the new
+  sources: Price's chapters on the wreck, the zodiac scale's accuracy, the gear trains, the
+  inscriptions and the appendices; W2005a and W2005c were searched by keyword, not read through.
 
 - "Antikythera reconstructions compared" (report, with two addenda): comparison of reconstructions, test-data research, and the extractions from F2021-SI and the four later papers. All ratios in the brief were recomputed exactly with fractions during that research.
 - Values marked "computed" in the brief (cycle errors, ΔT) were calculated in that research from NASA formulas and modern mean periods; verify before hard-coding.
