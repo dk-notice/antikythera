@@ -111,10 +111,16 @@ public enum BackPlateInscription {
     /// (`lineSpacing(of:)`), only checked against (step 27g).
     static let notDrawn: Set<Int> = [0]
 
-    /// The letters' size and spacing as measured: 1.6 mm tall on Fragment A (2.0 on F, measured on
-    /// CT), a letter every 2.1 mm along the line [IAM2016 §4.4 vi]. The lines' spacing is each
-    /// block's own, fitted to the drawing (`lineSpacing(of:)`).
-    public static let letterHeight = 1.6  // [IAM2016 §4.4 vi]
+    /// The letters' size and spacing as measured: 1.6 mm tall on Fragment A and 2.0 on F,
+    /// measured on CT, a letter every 2.1 mm along the line [IAM2016 §4.4 vi]. So the upper block
+    /// (lines 0–18, Fragment A) is drawn 1.6 mm tall and the lower (19–36, Fragment F) 2.0 (until
+    /// step 50, every line 1.6). The lines' spacing is each block's own, fitted to the drawing
+    /// (`lineSpacing(of:)`).
+    public static let letterHeight = 1.6  // [IAM2016 §4.4 vi]: on Fragment A
+    public static let fragmentFLetterHeight = 2.0  // [IAM2016 §4.4 vi]: on Fragment F
+    public static func letterHeight(ofLine number: Int) -> Double {
+        blocks[1].contains(number) ? fragmentFLetterHeight : letterHeight
+    }
     public static let letterPitch = 2.1   // [IAM2016 §4.4 vi]
     /// How far the paragraphs' first lines stand out: one letter.
     static let ecthesisDepth = letterPitch  // chosen: not measured (step 25b)
@@ -126,9 +132,11 @@ public enum BackPlateInscription {
     /// 29): at the usual height (0.82) and the upper block's 2.47 mm spacing it stood 0.26 mm
     /// under the line above and read as underlining it (step 27g).
     static let barHeight = 0.585  // chosen (step 27g)
-    /// How far a bar's top stands above its letter's middle, its stroke 0.12 of the height thick
-    /// (`LetteringShape.barWidth`).
-    static let barTop = letterHeight * (barHeight + 0.06)  // as LetteringShape.barWidth (step 5c)
+    /// How far a bar's top stands above its letter's middle on line `number`, its stroke 0.12 of
+    /// the height thick (`LetteringShape.barWidth`).
+    static func barTop(ofLine number: Int) -> Double {
+        letterHeight(ofLine: number) * (barHeight + 0.06)  // as LetteringShape.barWidth (step 5c)
+    }
     /// The least gap between neighboring letters where a line is squeezed to fit its space.
     static let letterGap = 0.2  // chosen (step 25b)
 
@@ -210,7 +218,7 @@ public enum BackPlateInscription {
             letters(ofLine: line.number).filter(isDrawn).map { letter in
                 Lettering(text: String(letter.engraved), barred: letter.barred,
                           center: PlanePoint(x: line.start - (Double(letter.place) + 0.5) * line.pitch, y: line.y),
-                          upDegrees: 0, height: letterHeight, maxWidth: line.pitch - letterGap, barHeight: barHeight)
+                          upDegrees: 0, height: letterHeight(ofLine: line.number), maxWidth: line.pitch - letterGap, barHeight: barHeight)
             }
         }
     }
@@ -265,7 +273,9 @@ public enum BackPlateInscription {
     /// ink starts there.
     static let firstLetterInset = 0.45  // chosen: as `drawn`'s starts (step 27a), for English (step 27i)
 
-    /// The inscription in English (step 27i): each ordinary line one line of English, from where
+    /// The inscription in English (step 27i): each ordinary line one line of English, at the upper
+    /// block's 1.6 mm on both blocks (chosen, step 50: the English has no original size, and at
+    /// Fragment F's 2.0 mm its parentheses and semicolons reach the next line), from where
     /// its Greek line's first letter stands towards the plate's edge, in the same room
     /// (`placedLines`), fitted by `EnglishLettering.fitted`. The index rows stay Greek, letter by
     /// letter, as in `lettering`. Each line's `lost` letters are the ones the editors restore: the
@@ -276,7 +286,7 @@ public enum BackPlateInscription {
                 return letters(ofLine: line.number).filter(\.isNamed).map { letter in
                     Lettering(text: String(letter.engraved), barred: letter.barred,
                               center: PlanePoint(x: line.start - (Double(letter.place) + 0.5) * line.pitch, y: line.y),
-                              upDegrees: 0, height: letterHeight, maxWidth: line.pitch - letterGap, barHeight: barHeight)
+                              upDegrees: 0, height: letterHeight(ofLine: line.number), maxWidth: line.pitch - letterGap, barHeight: barHeight)
                         .losingAll(letter.isRestored)
                 }
             }
@@ -289,11 +299,12 @@ public enum BackPlateInscription {
     }
 
     /// The nearest to the dials a line at height `y` may start: `margin` from the dials' edge in
-    /// the band its letters fill, up to a bar's top on a line with one (`barTop`). Nil where no
+    /// the band its letters fill, up to a bar's top on a line with one (`barTop(ofLine:)`). Nil where no
     /// dial reaches that band.
     static func nearestStart(of number: Int, y: Double, edge: DialEdge) -> Double? {
-        let top = letters(ofLine: number).contains(where: \.barred) ? barTop : letterHeight / 2
-        return edge.leftmost(from: y - letterHeight / 2 - margin, to: y + top + margin).map { $0 - margin }
+        let height = letterHeight(ofLine: number)
+        let top = letters(ofLine: number).contains(where: \.barred) ? barTop(ofLine: number) : height / 2
+        return edge.leftmost(from: y - height / 2 - margin, to: y + top + margin).map { $0 - margin }
     }
 
     /// A line from `start`, its pitch the measured one or less, so its last place ends `margin`
