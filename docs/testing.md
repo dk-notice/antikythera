@@ -93,7 +93,7 @@ No tooth count, train ratio or pin distance differed from its source.
 **The Moon phase cylinder against Carman & Di Cocco** [CDC2016 §1], their CT sizes times the
 0.9 of their note 8, checked against the paper: of 25 sizes, 9 kept (Wright, F2021 or IAM2016
 give them, within 0.6 mm of CDC's), 12 chosen ones replaced in step 50 (owner OK'd,
-[moon-cylinder.md](features/moon-cylinder.md)), 4 left for batch 10 (q1 about 4.7 mm deep,
+[moon-cylinder.md](features/moon-cylinder.md)), 4 left for batch 7 (q1 about 4.7 mm deep,
 its window, the arbor's slot, its collar and pipe).
 
 **Dial readings against the 2021 papers:** F2021 and its supplement give no dated readings.

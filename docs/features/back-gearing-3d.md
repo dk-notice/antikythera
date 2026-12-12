@@ -185,7 +185,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   about 6 by 8 mm and 1.3 to 1.4 thick at the plate's end towards e instead, 15.0 mm from e and
   26° clockwise of the line through k1 seen from the front, at and behind the bridge's depth
   (14.7 to 16.1); a post from there to e3 would pass through k2 and its mesh with e6, so the
-  CT does not show what fixed the bridge down. Left as it is, for batch 10 (owner,
+  CT does not show what fixed the bridge down. Left as it is, for batch 7 (owner,
   2026-12-12, step 47). The lug's pin isn't drawn.
 - Not drawn, from Price 1974 and Wright 2005 (`docs/ideas.md`), each for want of a size or a
   place: the spacer under e3 ("strips of a spacer underlying the turntable" [P1974 p.33]; not
@@ -194,7 +194,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   the arbors of c, d and n and holding e4 to e3 [P1974 pp.30, 33, 36] (slots through c's and d's
   arbors seen on the CT, the wedges not) (recommended, owner OK'd, 2026-12-12, step 47).
 - The gears' holes are square on the CT where they show (l2 4.1 by 3.8 mm, m1 3.7 by 4.1, g1
-  about 4.0); the model's gears have round holes or none. For batch 10.
+  about 4.0); the model's gears have round holes or none. For batch 7.
 - Washers where the arbors bear in the Main Plate are not drawn: Wright expects one at o,
   "similar to those found where other arbors take bearing in the plate" [W2005a], and on the CT
   round features 6.8, 6.4 and 6.2 mm across stand at c, d and e; those at c and e lie within the

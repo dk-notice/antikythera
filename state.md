@@ -75,7 +75,7 @@ Keeping it short without losing anything:
     e4's inner edge at its measure (CT), the bridge over d1 with its supports measured on the CT
     first. Left as known limits (recommended, owner OK'd, 2026-12-12, each on its feature page):
     a1 at the CT's 12.0 mm (loose and tilted), the CT's lug over k2, the washers, the spiral
-    bridges, and the fittings without sizes; for batch 10, the lug and the square holes in the
+    bridges, and the fittings without sizes; for batch 7, the lug and the square holes in the
     gears (`docs/ideas.md`).
   - 48: no paper gives the crank's handle a shape or size (the designs found are in
     [research.md](docs/research.md#the-cranks-handle-in-the-papers)), so the knob is the owner's
@@ -100,8 +100,8 @@ Keeping it short without losing anything:
   Next: step 50, measured and tested: step 49's work order checked on the CT and drawn, each
   measurement committed as data with a test; its proposal asks about k2's slot (1.8 mm on the
   CT, wider than the tooth-root rule allows) and wood against the Main Plate's edge. Then two
-  light sessions (code, then pictures) and step 51's checks; then batch 7 (v1.0), "Ready for
-  release" (`docs/plan.md`). The light session before step 51 was split in two (recommended,
+  light sessions (code, then pictures) and step 51's checks; then batch 7 (v0.7), Fidelity II,
+  every part settled before batch 8 (v1.0), "Ready for release" (`docs/plan.md`). The light session before step 51 was split in two (recommended,
   owner OK'd, 2026-12-12).
   Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
   2026-12-10); batch 6 runs from step 28 to step 50 before its checks, far past the 3–5 rule, kept together as one fidelity
@@ -110,7 +110,7 @@ Keeping it short without losing anything:
   the front from the back forwards; then the case, the tags and an audit) and renumbered in
   whole numbers, every later step moving up (owner, 2026-12-10), and again when steps 33 and 38
   were added, and when step 41 was (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
-  it, or with one of the two light sessions planned before step 51 or the one before step 55,
+  it, or with one of the two light sessions planned before step 51 or the one before step 58,
   except the GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended,
   owner OK'd, 2026-12-11 and 2026-12-12).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
@@ -185,9 +185,10 @@ Only what a step in any area must respect, one line each, with who decided and w
     (step 3).
   - Plates: each can be shown or hidden, to see the gearing.
 - After v1.0: the web version, then Explained, then Real light; Real light without ray
-  tracing; age a setting, new or used (owner, 2026-12-10: `docs/plan.md`, batches 8, 9 and
-  11). A second fidelity batch between Explained and Real light, before the scans are fitted
-  (recommended, owner OK'd, 2026-12-12: `docs/plan.md`, batch 10).
+  tracing; age a setting, new or used (owner, 2026-12-10: `docs/plan.md`, batches 9, 10 and
+  11). A second fidelity batch (recommended, owner OK'd, 2026-12-12), moved to straight after
+  batch 6, before v1.0 and the web version, so every part is settled and locked before
+  anything is built on it; no hurry for v1.0 (owner, 2026-12-12: `docs/plan.md`, batch 7).
 - Tests (owner, 2026-12-10): a full run's tests within 60 s (`scripts/test.sh` warns above it);
   the suite reviewed for duplicate, low-value and slow tests at each batch end (`docs/howto.md`,
   "Tests still lean"); the shared testing workflow lives in the template.

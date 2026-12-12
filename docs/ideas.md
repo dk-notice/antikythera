@@ -11,7 +11,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 - **The Moon phase cylinder as Carman & Di Cocco measured it** (2026-12-11, step 43, from
   reading [CDC2016 §1] online; checked against the paper in step 49; **Planned: step 50**
-  draws the twelve sizes step 49's comparison chose, and batch 10 may take the rest:
+  draws the twelve sizes step 49's comparison chose, and batch 7 may take the rest:
   recommended, owner OK'd, 2026-12-12, [moon-cylinder.md](features/moon-cylinder.md)). The paper measures the piece on the CT, to a
   few tenths of a millimeter, where the model has Wright's sizes or chosen ones:
   the plate 1.4 mm thick and about 33.8 mm in radius, with a rim 7.1 mm high (built: 1.0, 30
@@ -42,7 +42,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   [W2005a], the bridges under the back spirals [P1974 p.15; W2005a], a1 at the CT's 12.0 mm and
   the CT's lug over k2 ([back-gearing-3d.md](features/back-gearing-3d.md),
   [back-dials-3d.md](features/back-dials-3d.md), [crank.md](features/crank.md)). Worth a second
-  look in batch 10, with the CT read part by part: the square holes in the gears (l2 4.1 by
+  look in batch 7, with the CT read part by part: the square holes in the gears (l2 4.1 by
   3.8 mm, m1 3.7 by 4.1, g1 about 4.0 on the CT), the lug over k2 and what fixed the bridge
   down, and whether the round features at c, d and e are bushes.
   - Noted only: Wright expects his conjectured arbor between n and o "to have pivots working
@@ -92,19 +92,19 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## Look
 
-- **M1 and M2 Macs** (**Planned: step 54**; owner, 2026-12-10): the studio light is a 32-bit
+- **M1 and M2 Macs** (**Planned: step 57**; owner, 2026-12-10): the studio light is a 32-bit
   float image the GPU must filter, which Apple lists for M3 and later only, so
   `StudioEnvironment` stops at launch on M1 and M2; converted to 16-bit on the GPU at launch, it
   works on all of them.
 
-- **Front and back side by side** (owner, 2026-12-10: parked; asked at batch 8's proposal,
-  once step 52's views are in use, recommended, owner OK'd, 2026-12-12): one
+- **Front and back side by side** (owner, 2026-12-10: parked; asked at batch 9's proposal,
+  once step 55's views are in use, recommended, owner OK'd, 2026-12-12): one
   window split in two, each half its own camera (Front left, Back right at first, each orbited
   where the pointer is), drawn as one picture with two viewports rather than two views, so
   `--render`, `--video` and the web version get it too; a `View → Front & Back` command. The real
   machine could never be seen from both sides at once.
 
-- **See-through parts** (**Planned: step 65**; owner asked, 2026-12-08): the renderer drawing parts translucent, so
+- **See-through parts** (**Planned: step 68**; owner asked, 2026-12-08): the renderer drawing parts translucent, so
   one train ([one-train.md](features/one-train.md)) shows with the rest ghosted around it, and the
   exploded and cutaway views (steps 19a, 19b) can show context too. Estimated at about one session
   as a small renderer step: see-through materials drawn after the solid ones, mixed with what's
@@ -112,7 +112,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   (McGuire & Bavoil 2013) to avoid ordering flicker, and the coverage the renderer keeps in alpha
   for smooth edges must be kept apart from the parts' own see-through amount. The ray tracer
   (not scheduled) would need its own.
-- **Screen callouts** (step 20b; owner, 2026-12-10: asked at batch 9's proposal, Explained,
+- **Screen callouts** (step 20b; owner, 2026-12-10: asked at batch 10's proposal, Explained,
   after guide mode; written into the plan there, recommended, owner OK'd, 2026-12-12): each part's name in screen-sized text beside it, joined to it by
   a leader line, as in a technical drawing: readable at any zoom, unlike the stamped gear labels
   ([labels.md](features/labels.md)), whose letters are 0.6 to 1 mm (up to 3 mm on the plates). With about 70 gears they would
@@ -134,7 +134,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   its index rows and new line with its 49-glyph scheme (cell 213 a barred Ω, 219 a hooked
   alpha, the "3" and "4" symbols gone [IJ2019 Table 5]). Its readings of the ordinary text lines
   are drawn since step 27d.
-- **Reading a cover on its own** (step 25c; owner, 2026-12-10: asked at batch 9's proposal,
+- **Reading a cover on its own** (step 25c; owner, 2026-12-10: asked at batch 10's proposal,
   Explained; written into the plan there, recommended, owner OK'd, 2026-12-12): the Back Cover Inscription faces the back plate, so
   from the front the gearing hides part of it, and from the back it can't be seen
   ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat drawing of a cover's
@@ -146,7 +146,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   a likely cursive omega in the Back Plate Inscription's line 4 (typed Ω by the edition). Drawing
   them would mean typing which form stands where, letter by letter, beyond the editions' text
   ([lettering.md](features/lettering.md)).
-- **Guide mode** (**Planned: step 63**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own
+- **Guide mode** (**Planned: step 66**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own
   color (front: calendar ring, zodiac, Moon, planets; back: Metonic, Games, Saros, Exeligmos) and
   shows a side panel with one explanation card per dial in the matching color, plus General help,
   the other side's description, and Close. Modeled on Skoulatos & Brandl's digital model, the help
@@ -155,10 +155,10 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   The cards' text is data the window shows, not text in UI code ("every action runs without the
   window"). Tone model: one short plain paragraph per dial, and a history timeline that could
   become an "about" card, as in [AUTH2019]; its wording is copyrighted, a model, not a source.
-- **Gear-train schematic** (**Planned: step 64**)**:** every train from b1 to each output as a flat diagram, as in Lin &
+- **Gear-train schematic** (**Planned: step 67**)**:** every train from b1 to each output as a flat diagram, as in Lin &
   Yan's models [BRU2020 Fig. 14]; an explanatory view beside the 3D model.
 - **Build the English and cover lettering only when first shown** (an outside review,
-  2026-12-10; **Planned: the light session before step 55**, recommended, owner OK'd,
+  2026-12-10; **Planned: the light session before step 58**, recommended, owner OK'd,
   2026-12-12):
   `MechanismScene.init` builds and uploads every inscription in both languages, about 2 s in all
   (`--render` takes ~2.4 s); building the English and the covers' letters the first time they are
@@ -175,7 +175,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 - Education piece: story, timeline, fun facts and images for lay readers. Sourced outline in
   docs/education/antikythera-education-outline.md (unverified; see its Status). Not scheduled;
-  its outline can feed step 63's cards (owner, 2026-12-07).
+  its outline can feed step 66's cards (owner, 2026-12-07).
 
 ## Not taken
 

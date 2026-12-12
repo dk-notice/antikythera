@@ -16,8 +16,8 @@ on.
 | Measure | Score | To raise it a lot | Where to stop |
 |---|---|---|---|
 | 1. Motion | 95 | Nothing published left to compare | Reached |
-| 2. Parts | 72 | Step 50, then batch 10 (Fidelity II) | About 85–90 |
-| 3. Guesses | 40 | Step 50, then batch 10 | About 70–75 |
+| 2. Parts | 72 | Step 50, then batch 7 (Fidelity II) | About 85–90 |
+| 3. Guesses | 40 | Step 50, then batch 7 | About 70–75 |
 | 4. Coverage | 50 | Steps 80 and 82, then steps 83 and 84 | About 75 |
 
 ### 1. Motion: what the dials read
@@ -57,9 +57,9 @@ the CT and the papers' figures. Raised two points for the firmer basis: no part 
 Price and Wright describe, those without a size or a place are not drawn (`docs/ideas.md`); teeth are even triangles,
 since nobody has published the real uneven dividing tooth by tooth.
 
-**To raise it:** step 50, one or two sessions, to about 78; then batch 10, Fidelity
+**To raise it:** step 50, one or two sessions, to about 78; then batch 7, Fidelity
 II, reading the CT part by part, perhaps five to ten sessions more, to about 85. Step 50 and
-batch 10 commit what they measure as data with tests, so it stays measured. **Stop at about 85–90:** the CT's
+batch 7 commit what they measure as data with tests, so it stays measured. **Stop at about 85–90:** the CT's
 resolution, corrosion and the parts that don't survive set the limit.
 
 ### 3. Guesses: how few numbers are free picks
@@ -79,7 +79,7 @@ damaged or lost that no source will ever give the number.
 
 **To raise it:** `scripts/count-chosen.py`'s count of the tags is in every step's report and
 merge message (since 2026-12-12), so each step's effect on them shows; step 50 replaces the
-picks a source gives (the Moon cylinder's twelve among them); then batch 10 works the ranked
+picks a source gives (the Moon cylinder's twelve among them); then batch 7 works the ranked
 list, to about 65. **Stop at about 70–75:** what is left then is
 picks where no evidence exists, and "chosen" is the honest answer for those.
 
