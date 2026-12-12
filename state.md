@@ -317,8 +317,8 @@ Changes to how we work that aren't specific to this project, to copy back into
   check the branch before the first commit. (In step 39 something switched the shared checkout
   back to `main` a minute after the step branch was made, so two commits landed on local
   `main`; found at the review, when the branch's diff was empty, and repaired by moving the
-  branch to them and `main` back to GitHub's. What switched it was not found: no script of the
-  project does. Claude's own reading of it, 2026-12-11.)
+  branch to them and `main` back to GitHub's. Another program open on the same folder had switched it (owner,
+  2026-12-11): no script of the project does. The fix is Claude's own reading, 2026-12-11.)
 
 ## Where things are
 
