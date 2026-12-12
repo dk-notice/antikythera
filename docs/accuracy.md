@@ -16,9 +16,9 @@ on.
 | Measure | Score | To raise it a lot | Where to stop |
 |---|---|---|---|
 | 1. Motion | 95 | Little left: about one session | About 97 |
-| 2. Parts | 70 | Steps 47 and 48, then batch 10 (Fidelity II) | About 85–90 |
-| 3. Guesses | 45 | Step 48, then batch 10 | About 70–75 |
-| 4. Coverage | 50 | Steps 78 and 80, then steps 81 and 82 | About 75 |
+| 2. Parts | 70 | Steps 47 and 49, then batch 10 (Fidelity II) | About 85–90 |
+| 3. Guesses | 45 | Step 49, then batch 10 | About 70–75 |
+| 4. Coverage | 50 | Steps 79 and 81, then steps 82 and 83 | About 75 |
 
 ### 1. Motion: what the dials read
 
@@ -52,8 +52,8 @@ steps 30 to 42; steps 28 to 46 then measured the back
 axes, depths, tubes, pointers and fittings on the CT and the papers' figures (`docs/plan.md`).
 
 **Short of 100:** places read by eye from a figure have not all been checked against the CT
-(axis e stood on the wrong side from step 3a to step 30 for that reason); the surviving fittings
-Price and Wright describe are not drawn yet (`docs/ideas.md`, step 47); teeth are even triangles,
+(axis e stood on the wrong side from step 3a to step 30 for that reason); of the surviving fittings
+Price and Wright describe, those without a size or a place are not drawn (`docs/ideas.md`); teeth are even triangles,
 since nobody has published the real uneven dividing tooth by tooth.
 
 **To raise it:** steps 47 and 49, two or three sessions, to about 80; then batch 10, Fidelity

@@ -244,7 +244,7 @@ The whole machine:
     to finish, and `--render --camera` for close-ups. The tools first, so the pictures after
     them get repeatable recipes.
   - **The second, pictures:** what `docs/tweaks.md` marks "Planned: the second light session
-    before step 50": the docs pictures steps 28 to 46 left stale (`layout-front.svg`,
+    before step 50": the docs pictures steps 28 to 47 left stale (`layout-front.svg`,
     `crank.png`, `ring-markings.png`, the front dial's pictures, the cutaway picture, and the
     rest listed there), so v0.6 ships with current pictures.
 - **50 — Batch-end checks and v0.6.**

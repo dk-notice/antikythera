@@ -88,7 +88,8 @@ arbors stay.
   1 mm square through it across the bridge, read as the wedge fitting. Drawn: the supports
   (`d1 bridge support`, surviving) at the CT's places and lengths and Price's width and overall
   length, both 2.2 mm tall; the top (`d1 bridge`, lost), a plate 1.0 mm thick 0.2 mm in front of
-  d1 (both chosen), with a leg down onto each insert. The inserts and slots aren't drawn apart. the back plate, the Dial Plate and the Parapegma
+  d1 (both chosen), with a leg down onto each insert. The inserts and slots aren't drawn apart.
+- **What holds the plates**: the Main Plate, the back plate, the Dial Plate and the Parapegma
   Plates were held by the wooden case [IAM2016 §1.1; FJ2012 §1.4.1; W2006 p.325], drawn since
   step 23a: the Main Plate on battens fixed to the case's sides ([case.md](case.md)).
 - **Drawing** (`MechanismScene`, `FrameShape`): the Main Plate is drawn in dark bronze so the

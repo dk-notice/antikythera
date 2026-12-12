@@ -220,8 +220,8 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   page: [back-plate-inscription.md](back-plate-inscription.md).
 - The strips riveted across the slots inside the back plate to hold each spiral in shape are not
   drawn: "a strip which is rivetted to the center plate and the outside limb; it has a width of
-  3-4 mm and a height of 3 mm" [P1974 p.15], "a series of U-shaped sections" on the lower dial,
-  "attested by two surviving examples" [W2005a]. No source gives where round the dial they stand,
+  3-4 mm and a height of 3 mm", and on the lower dial "a series of U-shaped sections" [P1974
+  p.15], "attested by two surviving examples" [W2005a]. No source gives where round the dial they stand,
   and 3 mm off the plate's inner face would cut into the back gears packed against it
   (recommended, owner OK'd, 2026-12-12, step 47).
 - How the original divided the shared strip at the junction isn't known; IAM2016's drawing,

@@ -18,7 +18,7 @@ bars are the back dials' pointers ([back-dials-3d.md](back-dials-3d.md)). In fro
 disc, and behind it b1, the only gear with spokes. The Metonic train runs up to n, with the Games dial's o1 and the
 hypothetical Callippic gears beside it at the top. The Saros and Exeligmos trains run down to g,
 h and i at the bottom. On e3, nearer the viewer, are e4's ring and inside it e6 and k2, the
-gear with the slot.*
+gear with the slot, which reaches over the ring's inner edge just behind it.*
 
 ## How to use it
 
@@ -108,8 +108,8 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   and on Fragment A's CT e3, the largest of them, is a whole disc across all of it that
   survives. A gear on the central axis has a hole for its tube. Until step 34 gears with roots
   of 12 mm or more were drawn with four chosen spokes, to show the gearing behind them.
-- **e4 is a toothed ring** (`GearSpec.back`, `SpokeLayout.ring`) on e3's back face, round e5,
-  k1 and k2. On the CT its inner edge is a circle round e, 40.2 to 41.1 mm out, so the rim is
+- **e4 is a toothed ring** (`GearSpec.back`, `SpokeLayout.ring`) on e3's back face, round e5
+  and k1, with k2 just behind it. On the CT its inner edge is a circle round e, 40.2 to 41.1 mm out, so the rim is
   about 8 mm wide inside the teeth (40.2 by the scan's scale; 41.1 counting 8.0 mm in from the
   published roots, since the scan reads e4's teeth 2% small). It is drawn 40.65 mm out, between
   the two. k2 reaches 41.1 mm from e, past that edge, so it stands a hair (0.02 mm) behind e4's
@@ -146,7 +146,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - Tests: `BackGearMeshTests` (meshing teeth never cross, the uneven train's meshes included,
   from 500 BC to AD 2097; `tableGearsHitNothing`, `tableGearsStandBesideTheGearsTheyMesh`,
   `tableFixingsHitNothing` for k1, k2, the pin, the bridge and the lug;
-  `theBlockBesideK1HitsNothing`;
+  `theBlockBesideK1HitsNothing` (the block clear of k1 and e5 inside e4's ring, its peg clear of k2, the bridge and other axes' gears);
   `k2AndItsClosingPieceMakeAWholeGear`;
   `onlyB1HasSpokesAndOnlyTheRingsAreOpen`), `LunarTableTests` (`pinStaysInItsSlot`,
   `b3FollowsTheMoonsLongitude`, e6's swing, `tableMeshesStandLoose`,
@@ -166,8 +166,8 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   h1, h2), with about 0.1 mm of slack. So the back plate stands 16.9 mm behind b1's middle, 16.2 ± 0.4
   on the CT.
 - The CT gives one depth for e5 and e6 together (13.2 to 14.2 mm); they are placed by e4, whose
-  ring they turn in, and stand shallower than that: e5's front face by 0.85 mm. k1 and k2,
-  likewise, about 0.6 and 0.8 mm shallower than on the CT (12.6 to 13.4 and 13.9 to 14.7). Moving
+  ring they turn in, and stand shallower than that: e5's front face by 0.85 mm. k1's and k2's
+  front faces likewise, by 0.3 and 0.8 mm (12.6 to 13.4 and 13.9 to 14.7 on the CT). Moving
   e5 and k1 back puts them in the depth of f2 and g1, a row behind them in the 2008 diagram,
   and the exploded view then puts the rows out of order (tried in step 47).
 - The 2021 animation spaces these gears more loosely than the fragment: e3 about 14.5 mm behind
@@ -198,8 +198,8 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - Washers where the arbors bear in the Main Plate are not drawn: Wright expects one at o,
   "similar to those found where other arbors take bearing in the plate" [W2005a], and on the CT
   round features 6.8, 6.4 and 6.2 mm across stand at c, d and e; those at c and e lie within the
-  plate's thickness, more like bushes set in it than washers on its face, and d's, 0.9 mm in
-  front of it, where d1 is drawn (recommended, owner OK'd, 2026-12-12, step 47).
+  plate's thickness, more like bushes set in it than washers on its face, and d's rim about
+  0.4 mm in front of it, in the depth d1 is drawn in (recommended, owner OK'd, 2026-12-12, step 47).
 - The Main Plate and the arbors' bearings: [frame.md](frame.md); what holds the plates:
   [case.md](case.md).
 - The slot's clearance (0.3 mm either side of the pin) and the pin's stick-out are wider than a

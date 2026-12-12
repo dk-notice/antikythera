@@ -407,10 +407,11 @@ d1, g2 and h2 are too small for the tooth fit; g2, h1 and h2 were placed on leve
   in front of it, a few pixels less near its back face, where its
   teeth's half-height is 480 pixels out (48.5 mm; pitch radius 49.5 published, so the scan
   reads e4 about 2% small). Counted in from the published roots the rim is 8.0 mm wide and its
-  inner edge 41.1 mm from e. Drawn at 41.4 mm since step 34, 0.3 mm outside that, to clear k2
-  where the model places it. Also at e4's depth, inside the ring: a 50-tooth gear about 24 mm
-  from e (k1 is drawn 26.0 mm out, chosen), and a rectangular block about 9 by 11 mm, about
-  27 mm from e, which none of the papers read here names. Neither was measured.
+  inner edge 41.1 mm from e. Drawn at 41.4 mm from step 34, 0.3 mm outside that, to clear k2,
+  and at 40.65 since step 47, with k2 a hair behind the ring. Also at e4's depth, inside the
+  ring: a 50-tooth gear about 24 mm from e, and a rectangular block. Both were measured later:
+  k1 25.9 mm from e by a tooth fit, and the block 13.0 by 9.4 mm, drawn in step 47 ("The
+  fittings on the CT").
 
 The slice pixels, the tools and the marked pictures are beside the scan, outside git
 (`reference/PAK2018-CT/places-check/`; step 34's three in `step34/`).
@@ -485,7 +486,7 @@ about 0.5 mm shallower than the model; d1's ring stands at (−9.5, −40.2) mm 
 | Direction | — | sides at 94.9° ± 2° clockwise from 12 seen from the front; the line through the supports' middles at 97.8° | 94.9° |
 | Supports' lengths along it | — | left 7.6 ± 0.4, right 9.2 ± 0.4 | the same |
 | Height off the plate | — | left 2.1 to 2.2 (front 0.3 mm below d1's); right 1.7, its front corroded | 2.2 both |
-| Fittings | "wedge and slot fittings" | in each support a square insert 4.3 by 4.4 mm (left), 4.2 by 4.4 (right), with a slot through it across the bridge, 0.9 to 1.2 mm along it and 1.0 to 1.1 deep, centered 1.3 mm behind the support's front; grey matter in the left slot, perhaps a wedge (not resolved) | the inserts as the top's feet; slots not drawn |
+| Fittings | "wedge and slot fittings" | in each support a square insert 4.3 by 4.4 mm (left), 4.2 by 4.4 (right), with a slot through it across the bridge, 0.9 to 1.2 mm along it and 1.0 to 1.1 deep, centered about 1 mm behind the left support's front; grey matter in the left slot, perhaps a wedge (not resolved) | the inserts as the top's feet; slots not drawn |
 | The top | "now lacking" | no trace; air over the right support and d1 | reconstructed, 1.0 mm thick, 0.2 mm in front of d1 (chosen) |
 
 Under each insert the plate shows a denser patch (left) or a ring 3.8 mm across (right), and a
