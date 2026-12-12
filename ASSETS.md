@@ -119,7 +119,8 @@ Plate built up part by part, then the dials), `02.mov` (50 s: the finished geari
 round, edge on at about 0:10 and 0:37) and `03.mov` (53 s: the whole machine pulled apart and
 closed again), each 4096 × 2570 pixels, 3.4 GB together; taken to be S1 to S3 in that order.
 License: CC BY-NC (Tony Freeth). Looked at, never copied in. All three are perspective views:
-they show which part goes where and in what order, not sizes. `reference/tools/frames.swift`
+they show which part goes where and in what order, not sizes. Read for the Circular Plate's layers in step 39
+([research.md](docs/research.md#dimensions-and-rendering-references)). `reference/tools/frames.swift`
 writes frames of a video as pictures.
 
 ## Reading the papers

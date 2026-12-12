@@ -98,18 +98,20 @@ public enum FrontGearing {
 
     /// Each superior planet's train behind the plate [F2021-SI Fig. S23]: the third gear on the
     /// 64's or the 52's arbor, the idler 40, the pin gear, then the slot gear and the equal output
-    /// gear at the center. No module is published. With every gear at 0.5 the three trains don't
-    /// fit in the five layers: the 52 and the 64 stand 27.25 and 30.25 mm out (step 7d), so the
-    /// gears on their arbors overlap the output gears at the center and the slot gears on the
-    /// spokes. Each pin must also stand inside its gear's root circle, which needs Jupiter's 43 and
-    /// Saturn's 68 at 0.39 and 0.43 or more. Mars's 38 and Jupiter's slot gear share a layer beside
-    /// the 64, which keeps those two small; the others are rounded up to what still leaves every
-    /// part at least 0.4 mm clear (found by a search, step 7e; `CircularPlateLayoutTests` checks nothing
-    /// touches): 0.38 to 0.50, against 0.42 to 0.58
-    /// for the surviving gears [F2021-SI Table S8].
+    /// gear at the center. No module is published; [F2021-SI Fig. S23a] draws them all at about
+    /// 0.5. At exactly 0.5 Saturn's slot gear reaches 0.25 mm past the plate's edge, and Mars's
+    /// 38, on the 64's arbor 30.25 mm out (step 7e), overlaps Saturn's output gear, whose layer it
+    /// shares (`CircularPlateLayout.pinLayer`). So Saturn's gears and Mars's small ones are a
+    /// little under: the largest, in steps of 0.01, that leave every part at least 0.4 mm clear
+    /// (a search, step 39; `CircularPlateLayoutTests` checks nothing touches); Saturn's 61 and 68,
+    /// in one layer, touch at 0.47. Mars's slot and
+    /// output gears are at 0.49 so its pin gear, out on Spoke C in a layer a1 reaches, passes
+    /// inside a1's teeth by 0.45 mm (`CrankTests/a1ClearsWhatTurnsOnB1`). All are inside the
+    /// surviving gears' 0.42 to 0.58 [F2021-SI Table S8]; until step 39 the layers of step 7e
+    /// kept Mars's train at 0.38 and Jupiter's slot and output gears at 0.40.
     static let superiorModules: [Planet.Name: (train: Double, output: Double)] = [
-        .mars: (0.38, 0.50), .jupiter: (0.48, 0.40), .saturn: (0.48, 0.48),
-    ]  // chosen: not published (step 7e)
+        .mars: (0.48, 0.49), .jupiter: (0.50, 0.50), .saturn: (0.46, 0.46),
+    ]  // chosen: not published (step 39)
 
     /// The gears of a superior planet's train, labelled by planet and teeth, the output gear as
     /// "output": "Mars 38", "Mars 40", "Mars 71", "Mars 80", "Mars output gear 80".
@@ -143,7 +145,7 @@ public enum FrontGearing {
                 GearSpec.hypothetical(labels.idler, train.teeth[3], pitch: Double(train.teeth[3]) * m.train / 2),
                 GearSpec.hypothetical(labels.pinGear, train.teeth[4], pitch: Double(train.teeth[4]) * m.train / 2),
                 GearSpec.hypothetical(labels.slotGear, out, pitch: Double(out) * m.output / 2),
-                GearSpec.hypothetical(labels.output, out, pitch: Double(out) * m.output / 2)]  // chosen modules (step 7e)
+                GearSpec.hypothetical(labels.output, out, pitch: Double(out) * m.output / 2)]  // chosen modules (step 39)
     }
 
     /// A superior planet's gears with their turns relative to b1. The slot gear and the output gear

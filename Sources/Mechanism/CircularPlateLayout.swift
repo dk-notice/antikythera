@@ -131,10 +131,11 @@ public enum CircularPlateLayout {
     }
 
     /// Which way the pin gear's axis stands from the slot gear's, degrees clockwise from 12 on b1
-    /// unturned: straight out along the spoke for Mars and Saturn; for Jupiter, whose 1.58 mm
-    /// hardly shows, the way that lets its idler clear Mars's 64 and 38 (chosen, step 7e).
+    /// unturned: straight out along its spoke, as [F2021-SI Fig. S23a] draws all three and its
+    /// caption says ("outputs aligned on the spokes of b1"). From step 7e until step 39 Jupiter's
+    /// was turned 235°: on the spoke, in that step's layers, its own 45 and 43 overlapped.
     public static func offsetDirection(_ planet: Planet.Name) -> Double {
-        FrontGearLayout.spokeDirection(spoke(planet)) + (planet == .jupiter ? 235 : 0)  // chosen (step 7e)
+        FrontGearLayout.spokeDirection(spoke(planet))  // [F2021-SI Fig. S23a, caption]
     }
 
     /// The pin gear's axis: the offset o from the slot gear's [F2021-SI Table S9].
@@ -143,7 +144,7 @@ public enum CircularPlateLayout {
     }
 
     /// The idler, where it meshes both the third gear and the pin gear, on the side that clears
-    /// the other trains (chosen, step 7e).
+    /// the other trains and the output tubes (chosen, step 7e; the same sides fit step 39's layers).
     static func idlerAxis(_ planet: Planet.Name) -> PlanePoint {
         let t = FrontGearing.superiorTrain(planet)
         let left = planet != .jupiter  // chosen (step 7e)
@@ -152,31 +153,36 @@ public enum CircularPlateLayout {
     }
 
     /// The layer of a planet's slot and output gears, and of its third gear, idler and pin gear.
-    /// The output tubes nest in the order of the rings, so the output gears go back to front from
-    /// the true Sun's follower: Mars, Jupiter, Saturn. The pin gear is next to its slot gear, and
-    /// Mars's must be in front of it (`studHubRadius`). Of the fourteen ways that leave, this is the
-    /// only one in which the trains fit at all (chosen, step 7e). Jupiter's and Saturn's pin gears share layer 4,
-    /// on opposite sides of the plate.
+    /// The order is the 2021 model's as far as it is known (step 39). The output tubes nest in the
+    /// order of the rings, so the output gears go back to front from the true Sun's follower: Mars,
+    /// Jupiter, Saturn [F2021-SI §6.2.3]. Each slot gear is on the Strap's side of its pin gear
+    /// [F2021 Fig. 6b], the pin gear at the plate on a wide hub, and Mars's 38 and Jupiter's 45
+    /// are stacked on the 64's arbor at the plate [F2021 Supplementary Video S1, 0:42 to 1:40,
+    /// which shows the order the parts go on, in perspective: not which layer each stands in].
+    /// Of the four ways those three rules leave in five layers, only this one fits (chosen, step 39; a search
+    /// over the pin gears' layers and the modules): Saturn's and Jupiter's small gears at the
+    /// plate, Mars's one layer back beside Saturn's slot and output gears, so Mars's and
+    /// Jupiter's pins each reach across a layer to their slot gears.
     public static func slotLayer(_ planet: Planet.Name) -> Int {
         switch planet {
         case .mars: 2
         case .jupiter: 3
-        default: 5
-        }  // chosen (step 7e)
+        default: 4
+        }  // order [F2021-SI §6.2.3]; layers chosen (step 39)
     }
 
     public static func pinLayer(_ planet: Planet.Name) -> Int {
         switch planet {
-        case .mars: 3
-        default: 4
-        }  // chosen (step 7e)
+        case .mars: 4
+        default: 5
+        }  // chosen (step 39)
     }
 
-    /// Each pin-and-slot pair turns on a stepped stud fixed to the plate: a hub for the gear nearer
-    /// the plate, and on the hub's end, the offset o away, a stud for the other. The hub must hold
-    /// the stud: o plus an arbor's radius plus 0.4 mm (chosen). The pin then has to clear the hub,
-    /// which only the pin gear's own hub allows for Mars, whose pin comes within d − o = 3.42 mm of
-    /// the slot gear's axis; Jupiter's and Saturn's come no nearer than 6.64 and 12.87 mm.
+    /// Each pin-and-slot pair turns on a stepped stud fixed to the plate: a hub for the pin gear,
+    /// the one nearer the plate, and on the hub's end, the offset o away, a stud for the slot
+    /// gear, as Video S1 shows them go on (Mars's pin gear a ring round its hub). The hub must
+    /// hold the stud: o plus an arbor's radius plus 0.4 mm (chosen). The pin, d from the hub's
+    /// axis, passes outside it: Mars's by 1.9 mm, Jupiter's by 5.1, Saturn's by 11.4.
     public static func studHubRadius(_ planet: Planet.Name) -> Double {
         Planet.Train.of(planet).baseDistance + FrontGearLayout.arborRadius + 0.4  // chosen (step 7e)
     }

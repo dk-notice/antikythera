@@ -483,13 +483,12 @@ surviving) agree. What differs or is open:
   Step 38 built the two joins a hair apart, 0.02 mm, which the exploded view's test accepts,
   and gave the D-plate the outline [F2021-SI Fig. S14] and [F2021 Fig. 5c] draw: round about
   r1's arbor, its sides straight in to a lobe for the idler's bearing.
-- **Jupiter's pin gear stands off its spoke.** "The eccentric pin-and-slot gears are arranged
+- **Jupiter's pin gear stood off its spoke.** "The eccentric pin-and-slot gears are arranged
   with their outputs aligned on the spokes of b1 to aid calibration" [F2021-SI Fig. S23,
   caption], and Fig. S23a draws the 43's axis on Spoke B's line, just outside the 65's, as it
-  does Mars's and Saturn's. The app turns Jupiter's 1.58 mm offset 235° round, so its idler
-  clears Mars's 64 and 38 (`CircularPlateLayout.offsetDirection`, chosen, step 7e): the 43's
-  axis is 1.3 mm off the spoke's line. Tried on the spoke and undone: Jupiter's 45 and 43
-  overlap by 0.21 mm (`CircularPlateLayoutTests/nothingCollides`), nothing else.
+  does Mars's and Saturn's. From step 7e the app turned Jupiter's 1.58 mm offset 235° round, so
+  its idler cleared Mars's 64 and 38; tried on the spoke in those layers, Jupiter's 45 and 43
+  overlapped by 0.21 mm. Step 39's layers put it on the spoke.
 - **The mean Sun's bar misses the block's hole.** The block on Spoke D is 5.0 mm high with
   its hole "centred 2.3 mm from bottom" [F2021-SI Fig. S12d], "pierced to accommodate a fixing
   pin", and the bar "bridges the fixed gears" [F2021-SI §6.2.6], whose tops are at least
@@ -569,7 +568,7 @@ Measured on \[IJ2019 Fig. 1\], the page rendered at 400 dpi and its blue lines t
 
 So the drawing's dial is about 2 mm smaller in radius than the model's and than IAM2016's measured range; its last strip is not narrower. Step 37 had planned to narrow the strip from this drawing and kept it instead (owner, 2026-12-11). Only the mark at 3 o'clock is seen on the fragments \[J2020 §2; IAM2016 pp.188–189, citing F2008-SI pp.39–40\]; Iversen draws all four without telling them apart.
 
-**The 2021 model's layers for the superior planets** (step 30: partly known)
+**The 2021 model's layers for the superior planets** (step 30; Video S1 read in step 39)
 
 The text gives the outputs' order from the Strap to the Circular Plate: true Sun, Mars, Jupiter,
 Saturn \[F2021-SI §6.2.3\]. \[F2021 Fig. 6b\], seen from the Strap's side, adds three things, read
@@ -582,10 +581,32 @@ from a render at the paper's resolution:
 - Each stud ends in a round boss with a pin through it across the stud, and the idlers turn on
   square-ended studs.
 
-The full order, layer by layer, would need Supplementary Video S1 ("how this 3D system is
-constructed"). It is in hand since 2026-12-11 as a screen recording (`ASSETS.md`) and has not
-been read for this yet: it adds the Circular Plate's gears planet by planet from about 0:40 to
-1:40 (step 39).
+Supplementary Video S1 ("how this 3D system is constructed"; a screen recording, `ASSETS.md`)
+adds the plate's gears part by part from 0:42 to 1:40. Read from frames one second apart
+(step 39, by eye; the view is in perspective and the plate turns as the parts go on):
+
+- 0:42 to 1:02: the gears on the arbors through the plate and the idlers go on at the plate,
+  then the true Sun's crank and a wide round boss for each pin gear.
+- 1:04 to 1:09: a pin gear goes on a boss as a ring round it, then its slot gear on top, with
+  the long pin through the slot. 1:11 to 1:13: an output gear goes on at the center, meshing it.
+- 1:15 to 1:24: the second planet the same way, its output gear arriving on its tube and
+  stacking on the first, smaller than it.
+- 1:25 to 1:32: the third: a ring with a hole much wider than the others' (Mars's 71 on its
+  7.58 mm hub, as the app has had it since step 7e), then a slot gear with a long slot (Mars's
+  80: its pin runs from 3.4 to 16.6 mm out).
+- 1:33 to 1:40: the true Sun's follower, last, over everything.
+- One square arbor carries gears of two trains (the 64's, with Mars's 38 and Jupiter's 45).
+- The captions over the first two are "Jupiter", then "Saturn". Going by size, the first train
+  is Saturn's (a large third gear, a small idler, a large pin gear under the largest slot gear:
+  61, 40, 68, 86) and the second Jupiter's (three small gears alike: 45, 40, 43), which also
+  agrees with the text's order and with the output gears' sizes, the larger nearer the plate.
+  So the captions are taken to be swapped, or to lead the parts they name.
+
+What it settles: every pin gear is between its slot gear and the plate, on a hub; the output
+gears stack from the plate as Saturn, Jupiter, Mars. What it doesn't: which of the five layers
+each pin gear stands in, and any size. Step 39 searched the four ways those rules leave and
+found one that fits, at modules 0.46 to 0.50 ([circular-plate.md](features/circular-plate.md)).
+Video S2's edge-on views (0:10, 0:37) were looked at and are too crowded to read layers from.
 
 ## Disputes and alternative reconstructions
 
@@ -628,7 +649,7 @@ Nothing below blocks the core: the gear engine, ratios, calibration and astronom
 | Freeth 2014 supporting information (Tables S1–S6, Note S4) | Index-letter tables and revised glyph-time readings for the eclipse tests | Now in hand \[F2014-SI\] |
 | Planet calibration values | Starting phases of the five planets | Not published as numbers. Done in step 7a from JPL's sky at the epoch: [planets](features/planets.md) |
 | Other reconstructions' tooth counts (Wright; Freeth & Jones 2012 front; Voulgaris Draconic gearing) | Only if alternatives are wanted | Wright's papers (paywalled: Antiquarian Horology 2003–07, Almagest 2013); \[FJ2012\] (have) for the 2012 front |
-| The 2021 model's layer order for the superior planets | Step 39's layers | Supplementary Video S1 of F2021 (CC BY-NC), in hand since 2026-12-11 as a screen recording (`ASSETS.md`) and not yet read for this; what Fig. 6b shows is above |
+| The 2021 model's layer order for the superior planets | Step 39's layers | Partly known: Supplementary Video S1 of F2021 (CC BY-NC; a screen recording, `ASSETS.md`) shows the order the parts go on, read in step 39 (above); which layer each pin gear stands in is not published |
 | Hypothetical back gears' modules | Exact drawing of n1–n3, p1–p2, m3, the Callippic gear | Choose modules that close each centre distance, as the 2021 authors do for theirs. Chosen in step 3a: [layout](features/layout.md) |
 
 ## Sources

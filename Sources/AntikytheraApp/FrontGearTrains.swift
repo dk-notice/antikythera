@@ -65,7 +65,7 @@ struct FrontGearTrains {
             let spec = gear.spec
             let mesh: MeshHandle, outline: Outline
             if let planet = slotGears[spec.label] {
-                // A slot gear on its stud's hub (Saturn's) has a bore for the hub.
+                // A slot gear on its stud's hub would have a bore for the hub (none since step 39).
                 let bore = CircularPlateLayout.pinGearIsOnHub(planet) ? nil : CircularPlateLayout.studHubRadius(planet)
                 mesh = try renderer.upload(GearShape.mesh(for: spec, slot: CircularPlateLayout.slot(planet),
                                                           width: CircularPlateLayout.slotWidth, bore: bore))
@@ -76,7 +76,7 @@ struct FrontGearTrains {
                 outline = FragmentDShape.gearOutline(spec)
             } else {
                 let spokes = pinGears[spec.label].map { planet in
-                    // A pin gear on its stud's hub (Mars's, Jupiter's) has a bore for the hub.
+                    // A pin gear on its stud's hub (all three since step 39) has a bore for the hub.
                     CircularPlateLayout.pinGearIsOnHub(planet)
                         ? SpokeLayout(rimInnerRadius: CircularPlateLayout.studHubRadius(planet), spokeWidth: 0, hubRadius: 0, count: 0)
                         : nil
