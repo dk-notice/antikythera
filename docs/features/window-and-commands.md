@@ -22,6 +22,9 @@ Everything it does can also be done without the window, or sent to a running win
 - `--connections` prints what drives and holds every drawn part ([connections.md](connections.md));
 - `--train <output>` prints one output's train, or with `--render` or `--video` draws only it
   ([one-train.md](one-train.md));
+- `--parts "hide <names>"` with `--render` leaves single parts out of the picture, or with `only` draws only them: a
+  debugging aid, with a `parts` command for a running window but no control in it
+  ([single-parts.md](single-parts.md));
 - `--version` prints the version and the credits;
 - `--control` makes the window listen for commands on a local socket, which `scripts/control.sh`
   sends.
@@ -126,7 +129,7 @@ value for that launch only, and isn't saved:
 scripts/control.sh defaults                      # "settings at their defaults"; the saved ones forgotten
 ```
 
-Not kept: the date (the window opens at the moment it starts, or `--date`), the camera, running, the one train shown, the exploded view, the cutaway,
+Not kept: the date (the window opens at the moment it starts, or `--date`), the camera, running, the one train shown, the single parts shown or hidden, the exploded view, the cutaway,
 whether the panel and the bar are shown, and a Sun distance typed without Return. The manual
 spiral pointer reset and leap step are kept as "by hand", but count as set right at the moment
 the window opens, as `--pointer-reset manual` does. Only the window reads the saved settings: `--render`, `--video`, `--readout` and the other
