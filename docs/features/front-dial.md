@@ -19,9 +19,9 @@ Draws the front dial as the 2021 model has it, moving with the date:
     the calendar;
   - the true Sun's ring with its "little golden sphere" and its pointer (hypothetical: the ring
     pale bronze, the pointer gray);
-  - the Moon pointer, on the cylinder's rim, and in the cylinder's edge a phase sphere 6 mm
-    across, half silver and half dark, that turns on an arbor along the pointer's radius to show
-    the phase;
+  - the Moon pointer, on the cylinder's rim, and at the cylinder's edge a phase sphere 6 mm
+    across, half silver and half dark, that turns on a rod along the pointer's radius to show
+    the phase (or, as a setting, in a hole there, on an arbor behind the disc);
   - the five planets' rings with their stones, and the optional Dragon Hand with the eclipse-limit
     triangles on the Sun's ring ([planets.md](planets.md));
   - the Age of the Moon scale on the Sun's ring and the planets' synodic marks and index letters
@@ -133,10 +133,12 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   true Sun ring has a little golden sphere with pointer" [F2021 Fig. 7]). Above the sphere, the
   parts that turn on the central axis and so must pass over the Sun's post: with the 354 ring
   the lunar-day pointer, with the Dragon Hand the hand, then the Moon phase cylinder with the
-  Moon pointer on its rim and the phase sphere in its edge, 25.2 mm out. The sphere is centered
-  on its arbor, which lies half sunk in the disc's inside face, so half of it shows above the
-  disc; q1 stands in the disc across the arbor, half of it below, and b0 lies below the disc,
-  inside the rim (step 16a; step 40). The Moon's parts stand so the lowest, the rim, is a gap
+  Moon pointer on its rim and the phase sphere at its edge, 25.2 mm out. The sphere is centered
+  on its arbor: by default the rod 2.85 mm above the disc's face, so the sphere stands on the
+  face, with q1 across the rod, mostly above the disc; with the arbor behind the disc
+  (`--moon-cylinder wright`) it lies half sunk in the disc's inside face, so half the sphere
+  shows above the disc through its hole and half of q1 is below. b0 lies below the disc,
+  inside the rim, in both (step 16a; step 40; step 41: [moon-cylinder.md](moon-cylinder.md)). The Moon's parts stand so the lowest, the rim, is a gap
   above the golden sphere. Each optional pointer lifts them until the rim clears it by a gap, so
   without them the stack is unchanged.
 - **Colors:** the hypothetical pointers that lie over the pale rings (the Sun's, the lunar-day
@@ -291,7 +293,9 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   vanished in the renders (step 7b).
 - The phase sphere centered on its arbor, sunk in its hole, not resting on top: an arbor that
   turns the sphere must pass through its center (step 16a). Since step 40 the hole is the
-  cylinder's and the arbor lies in the disc's inside face.
+  cylinder's and the arbor lies in the disc's inside face; since step 41 that is the setting
+  `--moon-cylinder wright`, and by default the sphere rests on the face, still centered on its
+  arbor, the rod across the front.
 - The lunar-day pointer's hub rides on the outermost tube passing up through it (the nodes' with
   the Dragon Hand, else the mean Sun's), not on a tube of its own, which would resize every tube
   in the nest; its train stays undrawn (owner, 2026-12-08).

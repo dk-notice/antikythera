@@ -162,8 +162,8 @@ import simd
 
     /// The rod across the cylinder's front (step 41): clear of the disc's face, its middle through
     /// the sphere's, the sphere resting on the face (no more than 0.2 mm into it) and wholly on
-    /// the drum, the rod inside q1's teeth, 3.7 mm across as [F2021 Fig. 7] draws it. With the
-    /// arbor behind the disc nothing rises.
+    /// the drum, the rod inside q1's teeth, b0 the front's gap under the disc. With the arbor
+    /// behind the disc nothing rises.
     @Test func rodOnTheFrontClearsTheFaceAndCarriesTheSphereOnIt() {
         typealias L = FrontDialLayout
         let aboveFace = L.phaseAxleRise(.rodOnFront) - L.moonCylinderDiscThickness
@@ -172,8 +172,8 @@ import simd
         #expect(sunk >= 0 && sunk < 0.2, "the sphere \(sunk) mm into the face")
         #expect(L.moonSphereRadiusOut + L.moonSphereDiameter / 2 < L.moonCylinderRadius)
         #expect(L.phaseRodRadius < L.moonSphereDiameter / 2 && L.phaseRodRadius < FrontGearing.q1.rootRadius)
-        #expect(abs(2 * L.phaseAxleRadius(.rodOnFront) - 3.7) < 1e-9)
-        #expect(L.phaseAxleRise(.arborBehind) == 0 && L.phaseAxleRadius(.arborBehind) == L.phaseAxleRadius)
+        #expect(L.b0UnderDisc == FrontDial.gap)
+        #expect(L.phaseAxleRise(.arborBehind) == 0)
     }
     /// Each display ring is held (step 28): its faces flush with the others', its hub on the end of
     /// its own tube (the hub's hole inside the tube, clear of the tube passing through it to the
@@ -226,7 +226,8 @@ import simd
     /// The Earth's dome (step 26c; a half sphere on a collar since step 40) stands on the Moon
     /// phase cylinder's face over q1, which comes up through the disc: the shell's inside a gap
     /// over every point of q1 and round the whole of q1's hole; its post, on the arbor's squared
-    /// end, clear of q1's teeth; the dome short of the phase sphere's hole. Its height under the
+    /// end, clear of q1's teeth; the dome short of the phase sphere and, with the arbor behind
+    /// the disc, of its hole; in both of the cylinder's arrangements. Its height under the
     /// Front Cover is `CoverClearanceTests`'.
     @Test(arguments: FrontDial.cylinders)
     func earthDomeClearsThePhaseGearingItCovers(_ cylinder: ReconstructionOptions.MoonCylinder) {

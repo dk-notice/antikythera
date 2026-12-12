@@ -3,13 +3,13 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--anchor faithful|<date>] [--control [<socket path>]]
 ///         opens the window, running from the date if --run says how fast (`Running.speed`),
 ///         with its Settings panel shown if --settings asks and its control bar hidden if --no-bar does;
 ///         starting from the settings saved at its last use (`SavedSettings`), the options given
 ///         here replacing them for this launch, or from the defaults with --defaults;
 ///         --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <w>x<h>]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--anchor faithful|<date>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
 ///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] … [--anchor faithful|<date>]
 ///         writes a movie of the date range (`Movie`): 10 seconds at 30 frames a second, 1920x1080
@@ -21,10 +21,10 @@ import Mechanism
 ///         cycle running at the date
 ///     Antikythera --version
 ///         prints the version and the credits (`AboutPanel`)
-///     Antikythera --connections [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
+///     Antikythera --connections [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off] [--moon-cylinder 2021|wright]
 ///         prints what drives and what holds every part drawn with those options, and the known
 ///         gaps (`ConnectionAudit`)
-///     Antikythera --train <output> [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
+///     Antikythera --train <output> [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off] [--moon-cylinder 2021|wright]
 ///         prints one output's train from the crank, with each part's teeth and turns (`TrainListing`)
 ///     Antikythera --layout <file.svg> [--face back|front] [--date <date>]
 ///         writes a flat drawing of one face (the back without --face), pointers at the date
@@ -51,7 +51,8 @@ import Mechanism
 /// pin gears were set at the epoch (whole-tooth by default), and whether the hypothetical Dragon
 /// Hand is fitted (on by default, as in the 2021 model).
 ///
-/// `--moon-cylinder 2021|wright` (the window, `--render`, `--video` and `--connections`) picks how
+/// `--moon-cylinder 2021|wright` (the window, `--render`, `--video`, `--connections` and `--train`
+/// on its own) picks how
 /// the Moon phase cylinder carries its sphere: the 2021 pictures' rod across the drum's front
 /// (the default), or the arbor behind the disc as Wright found it in Fragment C.
 ///
@@ -159,23 +160,22 @@ struct LaunchOptions: Equatable {
     var savedSettings = true
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [--train <output>|all] [--parts "only <names>"|"hide <names>"|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>] [--size <width>x<height>]
-               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--anchor faithful|<date>] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [--train <output>|all] [--parts "only <names>"|"hide <names>"|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--anchor faithful|<date>] [--size <width>x<height>]
+               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--anchor faithful|<date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
                Antikythera --layout <file.svg> --train <output> [--date <date>] [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
                Antikythera --version
-               Antikythera --connections [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
-               Antikythera --train <output> [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
+               Antikythera --connections [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off] [--moon-cylinder 2021|wright]
+               Antikythera --train <output> [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off] [--moon-cylinder 2021|wright]
         <output> is sun, date, moon, nodes, mercury, venus, mars, jupiter, saturn, metonic, saros, exeligmos, games or callippic
         <evidence> is [--evidence on|off] [--hypothetical shown|hidden]
         <reset> is --pointer-reset auto|manual [--last-reset <date>]
         <leap step> is --leap-step auto|manual [--last-leap-step <date>]
         <moon phase> is --moon-phase differential|carman-di-cocco [--sun-distance <2...1000>]
         <planets> is [--planet-calibration whole-tooth|exact] [--dragon-hand on|off]
-        --moon-cylinder 2021|wright is for the window, --render, --video and --connections
         dates are UT, Julian calendar before 1582-10-15: -204-05-12, 2026-12-06T18:30
         """
 
@@ -506,7 +506,7 @@ struct LaunchOptions: Equatable {
             return .failure(CommandError("\(option) is for the window, --render and --video"))
         }
         if (readout || glyphs || layout != nil) && arguments.contains("--moon-cylinder") {
-            return .failure(CommandError("--moon-cylinder is for the window, --render, --video and --connections"))
+            return .failure(CommandError("--moon-cylinder is for the window, --render, --video, --connections and --train on its own"))
         }
         if (glyphs || layout != nil) && arguments.contains("--pointer-reset") {
             return .failure(CommandError("--pointer-reset is for the window, --render, --video and --readout"))

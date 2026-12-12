@@ -43,9 +43,11 @@ import simd
         #expect(abs(reach - a) < 1e-4)
     }
 
-    /// The Moon phase cylinder (step 40): closed (touching pieces), 60 mm across, its disc in
-    /// front of z = 0 and its rim 6.3 mm behind it, with no material in the squared hole, q1's
-    /// hole or the sphere's hole; a collared dome reaches down by its collar. The spacer: closed,
+    /// The Moon phase cylinder (step 40) with the arbor behind its disc: closed (touching
+    /// pieces), 60 mm across, its disc in front of z = 0 and its rim 6.3 mm behind it, with no
+    /// material in the squared hole, q1's hole or the sphere's hole; with the rod on the front
+    /// (step 41), closed, its face whole where the sphere stands and nothing behind the disc but
+    /// the rim; a collared dome reaches down by its collar. The spacer: closed,
     /// between its radii, from the disc's back to its height, open over the arbor's side.
     @Test func moonCylinderIsClosedWithItsHolesAndRim() {
         typealias L = FrontDialLayout
@@ -56,7 +58,8 @@ import simd
         #expect(abs(Double(cylinder.positions.map(\.z).max()!) - L.moonCylinderDiscThickness) < 1e-5)
         #expect(abs(Double(cylinder.positions.map(\.z).min()!) + L.moonCylinderRimHeight) < 1e-5)
         // The disc's front face has no triangle over any hole's middle, and has one beside them.
-        func frontCovers(_ x: Double, _ y: Double) -> Bool {
+        func frontCovers(_ x: Double, _ y: Double, on other: Mesh? = nil) -> Bool {
+            let cylinder = other ?? cylinder
             let p = SIMD2(Float(x), Float(y)), top = Float(L.moonCylinderDiscThickness)
             return stride(from: 0, to: cylinder.indices.count, by: 3).contains { t in
                 let v = (0..<3).map { cylinder.positions[Int(cylinder.indices[t + $0])] }
@@ -78,20 +81,7 @@ import simd
         #expect(plain.positions.allSatisfy { $0.z > -1e-5 || Double(simd_length(SIMD2($0.x, $0.y))) > L.moonCylinderRadius - L.moonCylinderWall - 1e-4 })
         #expect(cylinder.positions.contains { $0.z < -1e-5 && Double(simd_length(SIMD2($0.x, $0.y))) < L.moonCheeksAlong.upperBound + 1 })
         #expect(abs(Double(plain.positions.map(\.z).min()!) + L.moonCylinderRimHeight) < 1e-5)
-        let whole = { (x: Double, y: Double) -> Bool in
-            // A point of the front face lies in some triangle of it: the face's area there.
-            let top = Float(L.moonCylinderDiscThickness), p = SIMD2(Float(x), Float(y))
-            return stride(from: 0, to: plain.indices.count, by: 3).contains { t in
-                let v = (0..<3).map { plain.positions[Int(plain.indices[t + $0])] }
-                guard v.allSatisfy({ abs($0.z - top) < 1e-5 }) else { return false }
-                let s = (0..<3).map { i -> Float in
-                    let q = SIMD2(v[i].x, v[i].y), r = SIMD2(v[(i + 1) % 3].x, v[(i + 1) % 3].y)
-                    return (r.x - q.x) * (p.y - q.y) - (r.y - q.y) * (p.x - q.x)
-                }
-                return s.allSatisfy { $0 >= 0 } || s.allSatisfy { $0 <= 0 }
-            }
-        }
-        #expect(whole(0, L.moonSphereRadiusOut) && !whole(0, 0) && !whole(0, L.q1Out))
+        #expect(frontCovers(0, L.moonSphereRadiusOut, on: plain) && !frontCovers(0, 0, on: plain) && !frontCovers(0, L.q1Out, on: plain))
 
         let collared = SphereShape.dome(radius: 12, height: 12, shell: 0.4, postRadius: 1.5, postBase: -0.5, collar: 1)
         #expect(collared.edgeProblems(touchingShells: true).isEmpty)

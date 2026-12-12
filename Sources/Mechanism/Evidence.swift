@@ -191,6 +191,10 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case earthDome
         /// The Moon phase cylinder: survives in Fragment C, with its three holes, its rim, and
         /// the two cheeks and cross-pin of the sphere's arbor [W2006 p.326; IAM2016 §3, p.73].
+        /// The class is the piece's, at its size, in both arrangements
+        /// (`ReconstructionOptions.MoonCylinder`): with the rod on the front the drum is drawn
+        /// without the round hole and the cheeks, and is still classed surviving (recommended,
+        /// owner OK'd, 2026-12-11, step 41).
         case moonCylinder
         /// The spacer on the cylinder's back: lost; the solder that held it survives as a
         /// part-circular trace [F2021-SI §5.5.2, Fig. S16d].

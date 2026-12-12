@@ -385,7 +385,7 @@ struct FrontDial {
             ($0, try renderer.upload(RingShape.mesh(inner: FrontGearLayout.tubeBore($0), outer: FrontGearLayout.tubeRadius($0), thickness: 1)))
         })
         let b0Spec = FrontGearing.gear("b0").spec
-        b0 = Part(mesh: try renderer.upload(GearShape.mesh(for: b0Spec, spokes: nil, bore: Self.b0Bore)), z: Self.b0Middle(.arborBehind), material: .paleBronze,
+        b0 = Part(mesh: try renderer.upload(GearShape.mesh(for: b0Spec, spokes: nil, bore: Self.b0Bore)), z: Self.b0Middle(.arborBehind), material: .paleBronze,  // its depth when drawn is the arrangement's (`items`)
                   name: "b0")
         q1 = try renderer.upload(CrownGearShape.mesh(for: FrontGearing.q1, faceWidth: FrontDialLayout.q1FaceWidth))
         // q1's teeth stand on its front: only its back, where its axle leaves, can carry a label,

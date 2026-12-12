@@ -83,9 +83,9 @@ import simd
     /// on a drum and a rod of other shapes, while the drum, its spacer and the Moon pointer stay
     /// where they are. The rod is its own part, hypothetical; the arbor behind is reconstructed.
     @Test func theRodOnTheFrontLiftsTheSphereAndItsGearing() throws {
-        let dial = try FrontDial(renderer: try FrameRenderer())
-        let rod = dial.items(at: Epoch.moment, options: .standard)
-        let behind = dial.items(at: Epoch.moment, options: ReconstructionOptions(moonCylinder: .arborBehind))
+        let scene = try SharedScene.get().scene
+        let rod = scene.parts(at: Epoch.moment, options: .standard)
+        let behind = scene.parts(at: Epoch.moment, options: ReconstructionOptions(moonCylinder: .arborBehind))
         func part(_ name: String, in items: [ScenePart]) throws -> DrawItem { try #require(items.first { $0.name == name }).item }
         func depth(_ item: DrawItem) -> Double { Double(item.transform.columns.3.z) }
         let pairs = [("Moon phase sphere", "Moon phase sphere"), ("q1", "q1"), ("b0", "b0"), (Connections.phaseRod, "Moon phase sphere arbor")]

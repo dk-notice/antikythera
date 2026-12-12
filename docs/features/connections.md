@@ -18,7 +18,7 @@ central arbor                           reconstructed         turns with b3     
 Main Plate                              survives              fixed                               Main Plate batten
 case                                    survives              fixed                               itself
 Mercury follower                        hypothetical          pin and slot: Mercury pin           Mercury output tube
-q1                                      survives, Fragment C  meshes with b0                      Moon phase sphere rod
+q1                                      survives, Fragment C  meshes with b0                      Moon phase sphere rod, held only by a hypothetical part
 …
 
 Known gaps: none

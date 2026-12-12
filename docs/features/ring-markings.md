@@ -139,7 +139,7 @@ was 7.0 mm high). The `dome` plates entry shows or hides it.
   strokes.
 - `FrontDialStackTests/earthDomeClearsThePhaseGearingItCovers`: the shell's
   inside 0.3 mm over every point of q1, the collar round q1's hole, the post beside q1's teeth,
-  the dome short of the phase sphere's hole. `FrontDialShapeTests/earthDomeIsClosedAndItsSize`. `CoverClearanceTests`: the dome
+  the dome short of the phase sphere and its hole, in both of the cylinder's arrangements. `FrontDialShapeTests/earthDomeIsClosedAndItsSize`. `CoverClearanceTests`: the dome
   under the Front Cover. `CutawayTests/everyDrawnMeshIsClosed`, `ConnectionAuditTests`.
 - Planting a wrong station formula failed `eachStationAndElongationFallsOnItsMark`, and putting the
   letters against the stones failed `RingMarkingsTests` (one-off, step 26c).

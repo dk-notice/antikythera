@@ -244,7 +244,9 @@ public enum FrontDialLayout {
     /// high around much of its edge" [W2006 p.326]. IAM2016 calls it the Moon Casing, "resembling
     /// the lid of a jar", its wall 1 mm thick [IAM2016 §3, pp.73–74]; Wright's sizes are the ones
     /// built (owner, 2026-12-10, step 30). The disc faces the front and the rim stands back
-    /// towards the dial; the phase device is inside, on the disc's back [W2006 Figs. 10, 11].
+    /// towards the dial; the phase device is inside, on the disc's back [W2006 Figs. 10, 11]
+    /// (with the rod on the front, step 41, only b0 is: q1 and the rod stand mostly above the
+    /// disc, under the dome).
     public static let moonCylinderRadius = 30.0     // [W2006 p.326]: about 60 mm across
     public static let moonCylinderRimHeight = 6.3   // [W2006 p.326]: above the disc's inside face
     public static let moonCylinderWall = 1.0        // [IAM2016 §3, p.73]
@@ -297,19 +299,23 @@ public enum FrontDialLayout {
     /// - On the front, the rod the 2021 pictures draw from under the dome to the sphere
     ///   [F2021 Figs. 6f, 7], its middle `phaseRodRise` above the inside face.
     public static let phaseAxleRadius = 0.3  // chosen: not published (step 16a)
-    /// The rod on the front: 3.7 mm across on [F2021 Fig. 7], 30 pixels where the dome's 12 mm
-    /// radius is 95 (step 41). [F2021 Fig. 6f] draws it thinner, about 2 mm; Fig. 7 is the figure
+    /// The rod on the front: about 3.7 mm across on [F2021 Fig. 7], 29 to 30 pixels where the
+    /// dome's 12 mm radius is 95, by eye (step 41). [F2021 Fig. 6f] draws it thinner, about 2 mm; Fig. 7 is the figure
     /// the front's other sizes are measured on.
     public static let phaseRodRadius = 1.85  // measured on [F2021 Fig. 7] (step 41)
     public static func phaseAxleRadius(_ cylinder: ReconstructionOptions.MoonCylinder) -> Double {
         cylinder == .rodOnFront ? phaseRodRadius : phaseAxleRadius
     }
+    /// The room b0 keeps under the disc with the rod on the front: the gap the front's parts keep
+    /// from each other (`FrontDial.gap`, which `FrontDialStackTests/b0ClearsTheHubsBelowIt` holds
+    /// it to).
+    public static let b0UnderDisc = 0.3  // chosen: the front's gap (step 41)
     /// How far the rod's middle stands above the disc's inside face: as high as b0, which q1
-    /// carries up with it, can go and still turn a gap (0.3 mm, `FrontDial.gap`) under the disc.
+    /// carries up with it, can go and still turn that gap under the disc.
     /// That is 3.85 mm, 2.85 mm above the disc's face: the 6 mm sphere on the rod's end stands
     /// 0.15 mm into the face (no seat is cut), and the rod runs 1.0 mm clear of it.
     public static var phaseRodRise: Double {
-        b0BelowAxle - FrontGearing.gear("b0").spec.thickness / 2 - 0.3  // chosen: the highest that fits (step 41)
+        b0BelowAxle - FrontGearing.gear("b0").spec.thickness / 2 - b0UnderDisc  // chosen: the highest that fits (step 41)
     }
     public static func phaseAxleRise(_ cylinder: ReconstructionOptions.MoonCylinder) -> Double {
         cylinder == .rodOnFront ? phaseRodRise : 0
@@ -334,8 +340,8 @@ public enum FrontDialLayout {
     /// The Moon's phase sphere, half silver and half dark, "about 6 mm" across [F2021-SI p.8], in
     /// the hole at the cylinder's edge, which touches the inner face of the rim [W2006 p.326]: its
     /// center the hole's (step 40; until then 20 mm out, chosen). With the rod on the front it
-    /// stands on the face at the same place: [F2021 Fig. 7] has it 28.8 mm out on a drum 68.7 mm
-    /// across, which is 25.1 mm on this one (step 41).
+    /// stands on the face at the same place: [F2021 Fig. 7] has it 28.8 mm out (228 pixels) on a
+    /// drum 68.5 mm across (271 pixels in radius), which is 25.2 mm on this one (step 41).
     public static let moonSphereDiameter = 6.0  // [F2021-SI p.8]
     public static var moonSphereRadiusOut: Double { moonCylinderRadius - moonCylinderWall - moonSphereHoleDiameter / 2 }
 

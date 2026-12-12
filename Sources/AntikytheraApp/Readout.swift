@@ -62,7 +62,6 @@ enum Readout {
         }
     }
 
-    /// "off", or "ascending node 266.0815°, descending 86.0815° (hypothetical)" (`DragonHand`).
     /// The Moon phase cylinder's arrangement in words (`ReconstructionOptions.MoonCylinder`).
     static func moonCylinder(_ cylinder: ReconstructionOptions.MoonCylinder) -> String {
         switch cylinder {
@@ -71,6 +70,7 @@ enum Readout {
         }
     }
 
+    /// "off", or "ascending node 266.0815°, descending 86.0815° (hypothetical)" (`DragonHand`).
     static func dragonHand(at moment: Moment, options: ReconstructionOptions) -> String {
         guard options.dragonHand else { return "off" }
         let hand = DragonHand(at: moment, options: options)
