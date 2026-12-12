@@ -82,29 +82,19 @@ Keeping it short without losing anything:
     design: fixed, a whole hand's grasp, turned and fluted, wood by default and bronze a setting
     (`knob wood|bronze`), not under the alternatives; the crank handle and the 2021 video's
     hand-wheel not drawn (owner, 2026-12-12: [crank.md](docs/features/crank.md)).
-  - 49: the parts audit, split at its proposal from step 50, the CT checks and measured data
-    (recommended, owner OK'd, 2026-12-12). 255 parts read; tags fixed, no part moved; its
-    table, the Moon cylinder against Carman & Di Cocco and the sorted count are in
-    [testing.md](docs/testing.md#the-parts-audit); the work order of steps 50 and 51 is under them in
-    `docs/plan.md`. Decided that day (recommended, owner OK'd): the front rings' radii kept,
-    agreeing with IAM2016 within its error ([layout.md](docs/features/layout.md)); the Main
-    Plate one 2.0 mm sheet from the CT ([frame.md](docs/features/frame.md)); the case's walls at
-    Price's 6.0 mm ([case.md](docs/features/case.md)) and twelve of Carman & Di Cocco's sizes
-    ([moon-cylinder.md](docs/features/moon-cylinder.md)), both drawn in step 50.
-    [accuracy.md](docs/accuracy.md) rescored: motion 95 (nothing left to compare), parts 72,
-    guesses 40 (the doc comments' free picks counted for the first time).
+  - 49: the parts audit, split at its proposal (recommended, owner OK'd, 2026-12-12). 255 parts
+    read; tags fixed, no part moved; its results in
+    [testing.md](docs/testing.md#the-parts-audit), the decisions it led to on their feature pages
+    (the front rings' radii, the Main Plate's single sheet, the case's walls, the Moon phase
+    cylinder's twelve sizes). [accuracy.md](docs/accuracy.md) rescored: motion 95, parts 72,
+    guesses 40.
   - Steps 36 and 38 to 47 left pictures for the second light session before step 52
     (`docs/tweaks.md`).
-  - 50: split at its proposal, the CT checks becoming step 51 and every later step moving up
-    one (recommended, owner OK'd, 2026-12-12). The sizes a source gives, drawn and measured on
-    the drawn parts (`PublishedSizesTests`): the front pins 1 mm, the Circular Plate's hole
-    40 mm, b1's disk 1.1 mm, the walls 6.0 mm and the battens against the Main Plate's edges,
-    the Metonic months 1.2 mm, Fragment F's lines 2.0 mm, twelve of the Moon phase cylinder's
-    sizes from Carman & Di Cocco times 0.9, k2's slot 1.64 mm. Decided that day (recommended,
-    owner OK'd): b0 keeps its mesh, so the sphere on the rod sits 0.41 mm into the thicker disc
-    ([moon-cylinder.md](docs/features/moon-cylinder.md)); the four reference pictures
-    re-approved (owner). The Dragon Hand's disc widened to 37.6 mm to stay 1 mm past the moved
-    spacer.
+  - 50: split at its proposal, the CT checks becoming step 51 (recommended, owner OK'd,
+    2026-12-12). The sizes a source gives, drawn and measured on the drawn parts
+    (`PublishedSizesTests`; what each is: `docs/plan.md`'s table). b0 keeps its mesh, so the
+    sphere on the rod sits 0.41 mm into the thicker disc (recommended, owner OK'd, 2026-12-12:
+    [moon-cylinder.md](docs/features/moon-cylinder.md)); four reference pictures re-approved (owner).
   The count of `chosen` tags is a script, `scripts/count-chosen.py`, its line in every report
   (light session, 2026-12-12; `docs/howto.md`, "Project additions").
   Next: step 51, the CT checks: step 49's places and depths checked on Fragment A's CT and
