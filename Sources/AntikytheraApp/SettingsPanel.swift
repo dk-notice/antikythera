@@ -5,16 +5,17 @@ import SwiftUI
 /// field is, so `SettingsPanelTests` can check that no option is left without a control. In the
 /// panel's order: the 2021 model's own settings first, then the alternatives.
 enum Setting: String, CaseIterable {
-    case leapStep, pointerReset, dragonHand, calendarRing, moonPhase, moonCylinder, planetCalibration, time
+    case leapStep, pointerReset, dragonHand, knob, calendarRing, moonPhase, moonCylinder, planetCalibration, time
 
     /// A group whose only 2021 choice is its default, every other choice departing from the 2021
     /// model: these go under "Alternative reconstructions", closed by default (owner, 2026-12-08).
     /// The others are ways of running the 2021 machine (by hand or not), or the Dragon Hand, which
-    /// the 2021 model offers as an option [F2021-SI §6.2.5].
+    /// the 2021 model offers as an option [F2021-SI §6.2.5], or the crank's knob, which no
+    /// reconstruction describes, so neither material departs from one (step 48).
     var isAlternative: Bool {
         switch self {
         case .calendarRing, .moonPhase, .moonCylinder, .planetCalibration, .time: true
-        case .leapStep, .pointerReset, .dragonHand: false
+        case .leapStep, .pointerReset, .dragonHand, .knob: false
         }
     }
 
@@ -28,7 +29,7 @@ enum Setting: String, CaseIterable {
         case .moonCylinder: return options.moonCylinder == standard.moonCylinder ? nil : "Fragment C's cylinder"
         case .planetCalibration: return options.planetCalibration == standard.planetCalibration ? nil : "exact calibration"
         case .time: return options.reanchor == nil ? nil : "re-anchored"
-        case .leapStep, .pointerReset, .dragonHand: return nil
+        case .leapStep, .pointerReset, .dragonHand, .knob: return nil
         }
     }
 }
@@ -236,6 +237,21 @@ struct SettingsPanel: View {
                 Text("Dragon Hand")
             } footer: {
                 note("The 2021 model's pointer for the Moon's nodes, with the eclipse-limit marks on the Sun's ring; its authors offer it as an option. Hypothetical: no physical evidence.")
+            }
+        case .knob:
+            Section {
+                Picker("Knob", selection: Binding(
+                    get: { viewer.options.knob },
+                    set: { run(.knob($0)) })) {
+                    Text("Turned wood").tag(ReconstructionOptions.KnobMaterial.wood)
+                    Text("Turned bronze").tag(ReconstructionOptions.KnobMaterial.bronze)
+                }
+                .pickerStyle(.radioGroup)
+                .labelsHidden()
+            } header: {
+                Text("Crank knob")
+            } footer: {
+                note("What the knob on the crank's axle is made of. Only the axle's socket in a1 survives, and no paper describes the knob; this one is designed for the app, the same shape in either material: fixed to the axle, big enough to grasp with the whole hand. Hypothetical.")
             }
         case .time:
             // Only a date shown from 3000 BC to AD 3000 can be an anchor (`Anchoring.years`): outside

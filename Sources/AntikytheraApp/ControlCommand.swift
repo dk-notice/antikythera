@@ -66,6 +66,8 @@ import Mechanism
 ///     moon-cylinder 2021|wright   how the Moon phase cylinder carries its sphere: the 2021
 ///                          pictures' rod across the front, or the arbor behind the disc as in
 ///                          Fragment C (`ReconstructionOptions.MoonCylinder`)
+///     knob wood|bronze     what the crank's hypothetical knob is made of
+///                          (`ReconstructionOptions.KnobMaterial`)
 ///     anchor faithful|<date>   run the gearing on from the epoch, or re-anchor the dials: set
 ///                          up again to the sky on that date (`Reanchor`)
 ///     defaults             every setting in the Settings panel back to its default, and the
@@ -122,6 +124,7 @@ enum ControlCommand: Equatable {
     /// True: fitted.
     case dragonHand(Bool)
     case moonCylinder(ReconstructionOptions.MoonCylinder)
+    case knob(ReconstructionOptions.KnobMaterial)
     /// Nil: faithful.
     case anchor(CalendarDate?)
     /// Every setting in the panel back to its default (Restore Defaults).
@@ -137,7 +140,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates front,back,circular,display,main,case,dome,front-cover,back-cover|none, evidence on|off, hypothetical shown|hidden, labels on|off, lettering greek|english, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates front,back,circular,display,main,case,dome,front-cover,back-cover|none, evidence on|off, hypothetical shown|hidden, labels on|off, lettering greek|english, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, knob wood|bronze, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -290,6 +293,11 @@ enum ControlCommand: Equatable {
                 return .failure(CommandError("moon-cylinder needs 2021 or wright"))
             }
             return .success(.moonCylinder(cylinder))
+        case "knob":
+            guard let material = LaunchOptions.knobMaterial(argument) else {
+                return .failure(CommandError("knob needs wood or bronze"))
+            }
+            return .success(.knob(material))
         case "anchor":
             if argument == "faithful" { return .success(.anchor(nil)) }
             guard let date = DateEntry.parse(argument) else {

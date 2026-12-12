@@ -3,13 +3,13 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--anchor faithful|<date>] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--control [<socket path>]]
 ///         opens the window, running from the date if --run says how fast (`Running.speed`),
 ///         with its Settings panel shown if --settings asks and its control bar hidden if --no-bar does;
 ///         starting from the settings saved at its last use (`SavedSettings`), the options given
 ///         here replacing them for this launch, or from the defaults with --defaults;
 ///         --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--anchor faithful|<date>] [--size <w>x<h>]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--size <w>x<h>]
 ///         draws one frame without a window and saves it
 ///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] … [--anchor faithful|<date>]
 ///         writes a movie of the date range (`Movie`): 10 seconds at 30 frames a second, 1920x1080
@@ -55,6 +55,10 @@ import Mechanism
 /// on its own) picks how
 /// the Moon phase cylinder carries its sphere: the 2021 pictures' rod across the drum's front
 /// (the default), or the arbor behind the disc as Wright found it in Fragment C.
+///
+/// `--knob wood|bronze` (the window, `--render` and `--video`) picks what the crank's knob is
+/// made of: turned wood (the default) or turned bronze, the same shape
+/// (`ReconstructionOptions.KnobMaterial`).
 ///
 /// `--anchor <date>` (the window, `--render`, `--video` and `--readout`) re-anchors the dials: set up again
 /// to the sky on that date (`Reanchor`); without it, or with `--anchor faithful`, they run faithfully from the epoch.
@@ -147,6 +151,7 @@ struct LaunchOptions: Equatable {
     var planetCalibration = ReconstructionOptions.standard.planetCalibration
     var dragonHand = ReconstructionOptions.standard.dragonHand
     var moonCylinder = ReconstructionOptions.standard.moonCylinder
+    var knob = ReconstructionOptions.standard.knob
     /// The date the dials are re-anchored to; nil: faithful.
     var anchor: CalendarDate?
     /// Days a second to run the window at from the start; nil: standing still.
@@ -160,9 +165,9 @@ struct LaunchOptions: Equatable {
     var savedSettings = true
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--anchor faithful|<date>] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [--train <output>|all] [--parts "only <names>"|"hide <names>"|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--anchor faithful|<date>] [--size <width>x<height>]
-               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--anchor faithful|<date>]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates front,back,circular,display,main,case,dome,front-cover,back-cover|none] [--train <output>|all] [--parts "only <names>"|"hide <names>"|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--size <width>x<height>]
+               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
@@ -399,6 +404,11 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--moon-cylinder needs 2021 or wright"))
                 }
                 options.moonCylinder = cylinder
+            case "--knob":
+                guard let text = rest.popFirst(), let material = knobMaterial(text) else {
+                    return .failure(CommandError("--knob needs wood or bronze"))
+                }
+                options.knob = material
             case "--anchor":
                 // `faithful` too, so a launch can undo a re-anchoring the window saved (step 12).
                 guard let text = rest.popFirst(), text == "faithful" || CalendarDate(text) != nil else {
@@ -508,6 +518,9 @@ struct LaunchOptions: Equatable {
         if (readout || glyphs || layout != nil) && arguments.contains("--moon-cylinder") {
             return .failure(CommandError("--moon-cylinder is for the window, --render, --video, --connections and --train on its own"))
         }
+        if (readout || glyphs || layout != nil) && arguments.contains("--knob") {
+            return .failure(CommandError("--knob is for the window, --render and --video"))
+        }
         if (glyphs || layout != nil) && arguments.contains("--pointer-reset") {
             return .failure(CommandError("--pointer-reset is for the window, --render, --video and --readout"))
         }
@@ -584,7 +597,7 @@ struct LaunchOptions: Equatable {
         ReconstructionOptions(pointerReset: manualPointerReset ? .manual(lastReset: lastReset?.moment ?? moment) : .automatic,
                               leapStep: manualLeapStep ? .manual(lastStep: lastLeapStep?.moment ?? moment) : .automatic,
                               moonPhase: moonPhase, calendarRing: calendarRing,
-                              planetCalibration: planetCalibration, dragonHand: dragonHand, moonCylinder: moonCylinder,
+                              planetCalibration: planetCalibration, dragonHand: dragonHand, moonCylinder: moonCylinder, knob: knob,
                               time: anchor.map { .reanchored(Anchoring.reanchor(at: $0.moment)) } ?? .faithful)
     }
 
@@ -603,6 +616,15 @@ struct LaunchOptions: Equatable {
         switch text {
         case "2021": .rodOnFront
         case "wright": .arborBehind
+        default: nil
+        }
+    }
+
+    /// `wood` or `bronze`; anything else nil. For `--knob` and the `knob` command.
+    static func knobMaterial(_ text: String) -> ReconstructionOptions.KnobMaterial? {
+        switch text {
+        case "wood": .wood
+        case "bronze": .bronze
         default: nil
         }
     }

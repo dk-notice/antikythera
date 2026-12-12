@@ -52,9 +52,15 @@ import Renderer
         let tinted = EvidenceView(tint: true).items(parts)
         #expect(tinted.count == parts.count)
         for (part, item) in zip(parts, tinted) {
-            // The case's wood keeps its color where it survives; the rails, reconstructed, are tinted (step 23a).
+            // The case's wood keeps its color where it survives; the rails, reconstructed, are tinted
+            // (step 23a), and so is the wooden knob, hypothetical (step 48).
             if part.item.material == .wood {
-                #expect(item.material == (part.evidence == .survives ? .wood : .blueSteel), "\(part.name)")
+                let expected: Material = switch part.evidence {
+                case .survives: .wood
+                case .reconstructed: .blueSteel
+                case .hypothetical: .paleBronze
+                }
+                #expect(item.material == expected, "\(part.name)")
                 continue
             }
             // Engraving keeps its own color where it survives, else its class's dark shade (step 27e).

@@ -91,7 +91,12 @@ import Testing
         #expect(Case.crankHoleRadius > Crank.axleRadius)
         #expect(Case.crankHole.y == 0 && Case.crankHole.z == Crank.a1Center.front)
         #expect(Case.depth.contains(Case.crankHole.z - Case.crankHoleRadius) && Case.depth.contains(Case.crankHole.z + Case.crankHoleRadius))
-        #expect(Crank.axleSpan.upperBound >= wall.upperBound + Self.clearance, "the knob clears the wall")
+        #expect(Crank.knobInnerFace >= wall.upperBound + Self.clearance, "the knob clears the wall")
+        #expect(Crank.axleSpan.upperBound > Crank.knobInnerFace + Crank.knobPinFromFace + Crank.knobPinRadius, "the pin passes through the axle")
+        #expect(Crank.axleSpan.upperBound < Crank.knobInnerFace + Crank.knobNeckLength, "the axle ends inside the neck")
+        // The knob, 40 mm across, stays within the box's depth, so it stands nowhere past its faces.
+        #expect(Case.depth.contains(Case.crankHole.z - Crank.knobRadius) && Case.depth.contains(Case.crankHole.z + Crank.knobRadius),
+                "the knob within the box's depth \(Case.depth), its axis at \(Case.crankHole.z)")
         #expect(Crank.a1Center.out + Crank.a1.thickness / 2 <= wall.lowerBound - Self.clearance, "a1 clears the wall")
     }
 

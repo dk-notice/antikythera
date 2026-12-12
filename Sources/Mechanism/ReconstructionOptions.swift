@@ -107,6 +107,18 @@ public struct ReconstructionOptions: Sendable, Equatable {
 
     public var moonCylinder: MoonCylinder
 
+    /// What the crank's knob is made of (`Crank`, "The knob"). The knob is hypothetical and no
+    /// paper describes it; its design is this project's (owner, 2026-12-12, step 48), turned on a
+    /// lathe in either material, the same shape. Only its look changes.
+    public enum KnobMaterial: Sendable, Hashable {
+        /// Turned wood, like the case (the default, owner, 2026-12-12).
+        case wood
+        /// Turned bronze, like the gearing.
+        case bronze
+    }
+
+    public var knob: KnobMaterial
+
     /// How the dials keep time with the sky.
     public enum Time: Sendable, Equatable {
         /// The gearing runs on from the epoch, set up once in 205 BC, drifting from the sky as the
@@ -127,7 +139,7 @@ public struct ReconstructionOptions: Sendable, Equatable {
     public init(pointerReset: PointerReset = .automatic, leapStep: LeapStep = .automatic,
                 moonPhase: MoonPhase = .differential, calendarRing: CalendarRingKind = .egyptian365,
                 planetCalibration: PlanetCalibration = .wholeTooth, dragonHand: Bool = true,
-                moonCylinder: MoonCylinder = .rodOnFront, time: Time = .faithful) {
+                moonCylinder: MoonCylinder = .rodOnFront, knob: KnobMaterial = .wood, time: Time = .faithful) {
         self.time = time
         self.pointerReset = pointerReset
         self.calendarRing = calendarRing
@@ -136,6 +148,7 @@ public struct ReconstructionOptions: Sendable, Equatable {
         self.planetCalibration = planetCalibration
         self.dragonHand = dragonHand
         self.moonCylinder = moonCylinder
+        self.knob = knob
     }
 
     /// Every option at its default: the pure 2021 model.

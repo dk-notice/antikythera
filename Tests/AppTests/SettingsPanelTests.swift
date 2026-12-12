@@ -28,6 +28,7 @@ import Renderer
         .planetCalibration: .planetCalibration(.exact),
         .moonCylinder: .moonCylinder(.arborBehind),
         .dragonHand: .dragonHand(false),
+        .knob: .knob(.bronze),
         .time: .anchor(CalendarDate(year: 2000, month: 1, day: 1)!),
     ]
 
