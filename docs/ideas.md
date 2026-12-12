@@ -38,7 +38,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   - **a1:** drawn a disc 1.5 mm thick on a round axle 1.5 mm in radius (chosen). Price: "a
     cylindrical block of radius 13.9 mm and thickness 7.0 mm, but the teeth project out an
     additional 2.1 mm beyond the inner face", pierced "by a rectangular hole, 5.6 mm by 7.4 mm"
-    [P1974 p.27].
+    [P1974 p.27]. The same page has the axle "necessarily" more than 9.3 mm across; the one
+    drawn is 3 mm across and round, so it could not be keyed in that hole (step 45's review).
   - **b1's central disk:** radius 12.0 mm (chosen, by eye on [F2021-SI Fig. S12]). Price: "The
     hub is a circular plate 18.2 mm in radius, slightly larger than the gear B2 which it
     covers", the spokes fixed under it "by one large rivet each" [P1974 p.28]. Check against

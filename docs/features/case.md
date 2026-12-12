@@ -26,7 +26,7 @@ the dials, as the evidence gives them:
 The case is shown by default, the covers hidden: shown, they hide the dials. The Back Cover
 carries its inscription on its inside face ([back-cover-inscription.md](back-cover-inscription.md));
 the Front Cover carries its inscription on its outside face ([front-cover-inscription.md](front-cover-inscription.md)). Wood survives in Fragments A, F and 14 [FJ2012 §1.4.1; W2006
-p.324–325], as do one batten, one catch, one Parapegma Plate bearing and one rivet. The box's
+p.324–325], as do one batten, one catch, one Parapegma Plate bearing and one rivet, the lower plate's. The box's
 shape is the 2021 model's, and the rails are this project's interpretation.
 
 ![The case from the front, with the front plates hidden](case.png)
@@ -96,7 +96,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     plate's dial-side edge. It starts 1.5 mm from the edge, leaving room for the catch
     bearings.
   - **Rivets:** one through the middle of each plate into its rail. The upper one is taken to
-    match the lower.
+    match the lower, and is named apart: "Parapegma rivet, lower plate" survives, "Parapegma
+    rivet" is reconstructed (step 45).
 - **The catches** (`Case.catches`, `CaseShape.dialPlateCatch`, `catchBearing`):
   - **Evidence:** the Dial Plate's surviving corner has a thumb button on the front, joined
     through a hole to a flat bolt on the back that slides a few millimeters in a bearing
@@ -157,7 +158,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   - The case holds the Back Cover's catches, and they hold the Back Cover. The Dial Plate holds
     the Front Cover's moulding, and the moulding the Front Cover.
 - **Evidence classes** (`Evidence.Part`):
-  - The wood, battens, rivets and both covers survive. Of the catches, only three do: the Dial
+  - The wood, battens, the lower plate's rivet and both covers survive; the upper plate's rivet is
+    reconstructed. Of the catches, only three do: the Dial
     Plate's lower left, the Parapegma Plate's upper right bearing, and the Back Cover's bottom
     right (Fragment F); the other three of each kind are reconstructed.
   - The rails and the Front Cover's moulding are reconstructed: Fragment 3 survives, but its

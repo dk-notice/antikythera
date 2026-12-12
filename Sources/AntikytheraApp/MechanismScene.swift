@@ -36,7 +36,9 @@ final class MechanismScene {
     /// The pin on k1 and the axles of k1 and k2: each mesh, its axis (by gear: the pin follows
     /// `LunarTable.pin`) and the depth of its middle.
     private let tableParts: [(on: String, mesh: MeshHandle, z: Float)]
-    private let shafts: [(name: String, part: Part)]
+    /// Each back shaft, pale when it carries only hypothetical gears (p's, the Callippic dial's:
+    /// step 45).
+    private let shafts: [(name: String, part: Part, material: Material)]
     /// k2's bridge and the lug it stands on, on e4's rim: each mesh and the depth of its middle (step 33).
     private let k2Bridge: Part, k2BridgeLug: Part
     /// Each plate's parts, what they're made of and their names (`Connections`): the back plate
@@ -139,11 +141,13 @@ final class MechanismScene {
         // draws it whole (step 32).
         shafts = try BackLayout.backShaftAxes.map { axis in
             let span = BackLayout.shaft(of: axis)
-            return (Connections.shaft(axis.name),
+            let name = Connections.shaft(axis.name)
+            return (name,
                     Part(mesh: try renderer.upload(ShaftShape.mesh(radius: BackLayout.shaftRadius,
                                                                    length: span.upperBound - span.lowerBound)),
                          offset: SIMD3(Float(axis.position.x), Float(axis.position.y),
-                                       Float((span.lowerBound + span.upperBound) / 2))))
+                                       Float((span.lowerBound + span.upperBound) / 2))),
+                    Connections.evidence(of: name) == .hypothetical ? Material.paleBronze : .bronze)
         }
         let backZ = Float(BackLayout.backPlateMiddle)
         let backPlate = Part(mesh: try renderer.upload(BackPlateShape.mesh()), offset: SIMD3(0, 0, backZ))
@@ -245,7 +249,7 @@ final class MechanismScene {
         let rivets = [1.0, -1.0].map { side in
             (Part(mesh: rivet, offset: SIMD3(Float(Case.rivet.x), Float(side * Case.rivet.y),
                                              Float((Case.rivetSpan.lowerBound + Case.rivetSpan.upperBound) / 2))),
-             Material.bronze, "Parapegma rivet")
+             Material.bronze, Connections.parapegmaRivet(lowerPlate: side < 0))
         }
         let catches = try Case.catches.flatMap { c in
             [(try placed(CaseShape.dialPlateCatch(c)), Material.bronze, Case.catchName(c)),
@@ -368,7 +372,7 @@ final class MechanismScene {
                                                                    turnedBy: LunarTable.tableAngle(at: moment)),
                                             material: .bronze), name))
         }
-        items += shafts.map { ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: .bronze),
+        items += shafts.map { ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: $0.material),
                                         $0.name) }
         items += pointers.items(at: moment, options: options)
         items += frontDial.items(at: moment, options: options)

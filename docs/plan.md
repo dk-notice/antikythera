@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 44 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 45 (evidence tags corrected); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 45 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 46 (the parts audit); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -170,22 +170,11 @@ The whole machine:
   since with the packed gears in their own layers the whole machine ran off the side view; and
   n3 and o1, drawn at e4's and f1's depth, stand in row 6's layer, not row 7's
   ([exploded-view.md](features/exploded-view.md), "Known limits").
-- **45 — Evidence tags corrected** (owner, 2026-12-10, from an outside review; after every
-  part exists in its final form, so no tag is set on a part a later step rebuilds): the crank
-  axle reconstructed (only a1's socket survives); the r1
-  arbor (Fragment D, F2021-SI §5.4), the fixed tube (F2021-SI §6.2.6) and the k1 pin
-  (FJ2012 Fig. 9) raised; arbor p and the Callippic arbor hypothetical; the two Parapegma rivets
-  named apart, only the one at the midpoint of PP2's upper edge (Fragment 20) surviving [IAM2016
-  §3.9]. Unchanged under the "any piece survives" rule: the pillars and the Exeligmos pointer. The
-  Metonic pointer's bracket and cap, on this list at first, were raised in step 35, which built them.
-  The back scales' dividers are split only if a source lists the surviving cells.
-  `evidence-view.md` updated with it.
-  - Claude proposed (2026-12-11), not yet agreed: the central arbor, since step 32 one part
-    from b3 to the Moon phase cylinder, classed by what survives of it: about 4.0 mm across in
-    Fragment A [W2006 p.328]. Today reconstructed. Until the fixed tube is raised,
-    `--connections` marks b1, b2 and the central arbor "held only by a hypothetical part".
-  - Noted (2026-12-11): Price reports a rectangular hole through a1, 5.6 mm by 7.4 mm
-    [P1974 p.27], which supports "only a1's socket survives" for the crank axle.
+- **45 — Evidence tags corrected** (owner, 2026-12-10, from an outside review): done (table
+  below). What it found: the r1 arbor was already raised in step 36; the fixed tube survives
+  rather than being inferred (Wright observed the pipe [FJ2012 §3.5]), so b1 and b2 are no
+  longer held by a hypothetical part; no source lists the back scales' surviving cells, so
+  their dividers stay whole ([evidence-view.md](features/evidence-view.md)).
 - **46 — The parts audit** (owner, 2026-12-10): the review of 2026-12-10 done again on the
   finished batch: every part `--connections` lists, kind by kind (gears, shafts and tubes,
   linkages, frame, case and covers, indicators, markings), each number's source read from the
@@ -532,6 +521,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 42 | The front pointers and stones at Fig. 7's sizes: the Moon pointer and the Dragon Hand 68.7 mm out, on the zodiac's degree strokes [FJ2012 §2.8]; the planets' stones 3.6 mm and the opposition stones 1.7 mm; the golden sphere 5 mm in a ring of 16 rays, a part of its own; the Sun's pointer from 35 mm; the Dragon Hand on a disc 36 mm across under the Moon phase cylinder; four arms to a ring ([front-dial.md](features/front-dial.md), [planets.md](features/planets.md)) |
 | 43 | Carman & Di Cocco's moon-phase gears drawn: an input gear on the mean Sun's tube, a pin gear and a slot gear on a stepped stud in the Moon phase cylinder, q1 turned round to face the sphere, in both of the cylinder's arrangements; the Moon's train and the connections run through them ([moon.md](features/moon.md), [moon-cylinder.md](features/moon-cylinder.md)) |
 | 44 | The case in the exploded view: the walls stay as a sleeve and the plates slide out with the wood that holds them (battens, ledge, rails), the Back Cover's bolts sliding back first; packed gears come apart in the 2008 diagram's rows; an arbor's free end keeps its length and Spoke D's block holds no layers together; every turning part but the crank checked against the case's wood; the two spiral pointers meeting at the slots' end left as a known limit ([exploded-view.md](features/exploded-view.md), [case.md](features/case.md)) |
+| 45 | Evidence tags corrected: the crank axle reconstructed (only a1's socket is left [FJ2012 §1.4.1; P1974 p.27]); the fixed tube [FJ2012 §3.5; F2021-SI §6.2.6], the central arbor [W2006 p.328] and k1's pin [FJ2012 Fig. 9] surviving; arbor p and the Callippic dial's arbor hypothetical, and pale; the Parapegma Plates' rivets named apart, only the lower plate's surviving [IAM2016 §3.9]. In the plain look the fixed tube is bronze ([evidence-view.md](features/evidence-view.md)) |
 
 ## Batch-end checks
 

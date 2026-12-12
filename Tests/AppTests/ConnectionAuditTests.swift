@@ -122,7 +122,7 @@ import Renderer
         }
     }
 
-    /// Hiding the hypothetical parts takes away some holders (the fixed tube b1 and b2 turn on): every part
+    /// Hiding the hypothetical parts takes away some holders (the 2021 rod q1 turns on): every part
     /// left whose holder is gone is one the audit marks as held by a hypothetical part.
     @Test func hidingHypotheticalPartsLeavesOnlyMarkedPartsUnheld() throws {
         let scene = try SharedScene.get().scene
@@ -137,9 +137,10 @@ import Renderer
                 unheld.insert(entry.part)
             }
         }
-        // b1 and b2 turn on the fixed tube, a hypothetical part. e4 is one piece with e3 and k2's
-        // bridge partly survives (step 33), so neither is left unheld any more.
-        #expect(unheld.isSuperset(of: ["b1", "b2"]) && unheld.isDisjoint(with: ["e4", "arbor k2"]))
+        // q1 turns on the 2021 pictures' rod, a hypothetical part (step 41). e4 is one piece with
+        // e3 and k2's bridge partly survives (step 33), and the fixed tube b1 and b2 turn on
+        // survives (step 45), so none of those is left unheld any more.
+        #expect(unheld.contains("q1") && unheld.isDisjoint(with: ["b1", "b2", "central arbor", "e4", "arbor k2"]))
     }
 
     /// The fixings on b1's spokes as the 2021 model has them [F2021-SI §5.4, §6.2.8]: Venus's
@@ -176,7 +177,8 @@ import Renderer
         for name in drawn { #expect(lines.contains { $0.hasPrefix(name + "  ") }, "no line for \(name)") }
         #expect(!lines.contains { $0.hasPrefix("Dragon Hand  ") }, "the Dragon Hand isn't drawn with --dragon-hand off")
         #expect(lines.contains { $0.hasPrefix("Not drawn with these options:") && $0.contains("Dragon Hand") })
-        #expect(lines.contains { $0.hasPrefix("b2  ") && $0.hasSuffix("held only by a hypothetical part") })
+        #expect(lines.contains { $0.hasPrefix("q1  ") && $0.hasSuffix("held only by a hypothetical part") })
+        #expect(lines.contains { $0.hasPrefix("b2  ") && $0.hasSuffix("fixed tube") }, "the fixed tube survives (step 45)")
         #expect(lines.contains { $0.hasPrefix("e4  ") && $0.hasSuffix("e3") })
         #expect(!lines.contains { $0.hasPrefix("  step 22:") }, "step 22's gaps are filled")
         #expect(!lines.contains { $0.hasPrefix("  step 23:") }, "step 23a's gaps are filled: the case holds the plates and the crank")

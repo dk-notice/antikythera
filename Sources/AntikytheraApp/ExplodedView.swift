@@ -114,7 +114,7 @@ struct ExplodedView: Equatable {
                           "pierced block": "b1", Connections.barPin: "b1", Connections.barFork: "mean Sun bar",
                           "Dial Plate catch": "Dial Plate", "Dial Plate catch, lower left": "Dial Plate",
                           "Parapegma catch bearing": "Parapegma Plate", "Parapegma catch bearing, upper right": "Parapegma Plate",
-                          "Parapegma rivet": "Parapegma Plate",
+                          "Parapegma rivet": "Parapegma Plate", "Parapegma rivet, lower plate": "Parapegma Plate",
                           "Metonic pointer bracket": "Metonic pointer", "Saros pointer bracket": "Saros pointer",
                           "Back Cover catch": "Back Cover", "Back Cover catch, bottom right": "Back Cover", "Front Cover moulding": "Front Cover",
                                    "q1": "Moon phase cylinder", "Moon phase sphere arbor": "Moon phase cylinder", "Moon phase sphere rod": "Moon phase cylinder", "Moon phase sphere": "Moon phase cylinder",

@@ -180,9 +180,10 @@ in the disc's inside face from q1 out to the sphere's center
 gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
 
 **Colors.** Pale bronze marks the hypothetical parts: the gears but r1, the arbors but r1's, Mercury's pipe,
-Venus's bracket, the planets' pins, followers, Mercury's disk, the bar, b0, the tubes and the
+Venus's bracket, the planets' pins, followers, Mercury's disk, the bar, b0, the tubes but the fixed one and the
 Strap. Bronze marks what survives: r1, Venus's disk, the D-plate, their arbor and rivets
-(Fragment D), Spoke D's block, Spoke C's raised flat and bearing ring, b1's central disk and rivets, the pillars,
+(Fragment D), Spoke D's block, Spoke C's raised flat and bearing ring, b1's central disk and rivets, the pillars, the fixed tube
+[FJ2012 §3.5; F2021-SI §6.2.6] (step 45),
 and q1 (Fragment C). The pillars' pins, the arbor's cross pin and the bar's pin are lost,
 reconstructed from their holes, and bronze too; the evidence view tints them blue.
 

@@ -7,8 +7,8 @@ it: four brackets whose lips hold down b1's teeth, and five bronze strips under 
 slides on. Behind the plate, a horseshoe-shaped spacer keeps d2 off it. Every arbor behind b1
 now runs into a bearing, and the fixed tube that carries the front's fixed gears stands on the
 Main Plate. The plate, the brackets and the spacers survive in Fragment A [F2021-SI §5.5.2,
-Fig. S16; FJ2012 §2.4.1; W2006 p.324–325]; the arbors are reconstructed, the fixed tube
-hypothetical, as before. Each position was measured on Fragment A's CT; the sizes are chosen where
+Fig. S16; FJ2012 §2.4.1; W2006 p.324–325]; the arbors are reconstructed (p's and the Callippic
+dial's hypothetical), and the fixed tube survives [FJ2012 §3.5; F2021-SI §6.2.6] (step 45). Each position was measured on Fragment A's CT; the sizes are chosen where
 the CT doesn't give them, as described below.
 
 ![The back gearing in front of the Main Plate](frame.png)

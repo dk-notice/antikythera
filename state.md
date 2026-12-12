@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 44 done, the case in the exploded view; next is step 45)
+Updated: 2026-12-11 (step 45 done, evidence tags corrected; next is step 46)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -109,7 +109,12 @@ Keeping it short without losing anything:
   two spiral pointers meeting where the slots end left as a known limit (owner, 2026-12-11:
   [exploded-view.md](docs/features/exploded-view.md), [case.md](docs/features/case.md),
   [back-dials-3d.md](docs/features/back-dials-3d.md)).
-  Next: step 45 (evidence tags corrected); then the rest of batch 6 and
+  Step 45 done: the crank axle reconstructed; the fixed tube, the central arbor and k1's
+  pin surviving; arbor p and the Callippic dial's arbor hypothetical and pale; the Parapegma
+  Plates' rivets named apart, the lower plate's surviving (owner, 2026-12-10; the central
+  arbor recommended, owner OK'd, 2026-12-11:
+  [evidence-view.md](docs/features/evidence-view.md)).
+  Next: step 46 (the parts audit); then the rest of batch 6 and
   batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Open with the owner, both for the parts audit (step 46), not yet agreed (`docs/plan.md`,
   `docs/ideas.md`): whether it redraws fittings from Price 1974 and Wright 2005 (asked
@@ -226,7 +231,11 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   (and a source for its class), and the App decides no class of its own. A part with no driver or
   holder drawn beside it lists a gap naming a later step, or no step for an owner's dated
   decision to leave it undrawn (the lunar-day pointer's train, owner, 2026-12-08)
-  (`ConnectionAuditTests`); a step that fills a gap deletes it. The plain look keeps its
+  (`ConnectionAuditTests`); a step that fills a gap deletes it. A surviving part is never held
+  by a hypothetical one, but q1 on the 2021 rod
+  (`EvidenceTests/noSurvivingPartIsHeldOnlyByAHypotheticalOne`); bronze is never hypothetical
+  and pale never surviving (`EvidenceViewTests/paleMeansHypotheticalAndBronzeMeansNot`), so a
+  changed class may change the plain material too. The plain look keeps its
   materials (evidence view: [evidence-view.md](docs/features/evidence-view.md)).
 - Every mesh the scene uploads must be closed (touching closed pieces allowed), since the cutaway
   draws each cut part's inside as its cut face: a new shape or part must keep
