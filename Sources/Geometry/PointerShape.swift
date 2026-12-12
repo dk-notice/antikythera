@@ -83,40 +83,6 @@ public enum PointerShape {
         return mesh
     }
 
-    /// The Moon pointer (`FrontDialLayout.moonPointer`) with the phase device's openings: a plate
-    /// for a hub with the opening q1 turns in (`q1Opening`, `moonHub`), the bar from it out to a
-    /// ring round the phase sphere (`moonSphereRing`), and the bar on beyond to its point.
-    public static func moonMesh() -> Mesh {
-        let pointer = FrontDialLayout.moonPointer, hub = FrontDialLayout.moonHub, opening = FrontDialLayout.q1Opening
-        let sphereRing = FrontDialLayout.moonSphereRing, out = FrontDialLayout.moonSphereRadiusOut
-        // The bars end inside the ring's wall, at its middle, so they meet it with no gap.
-        let wall = (sphereRing.lowerBound + sphereRing.upperBound) / 2
-        let plate = Outline.rectangle(minX: -hub.halfWidth, maxX: hub.halfWidth, minY: hub.along.lowerBound, maxY: hub.along.upperBound)
-        let hole = Outline.rectangle(minX: -opening.halfWidth, maxX: opening.halfWidth,
-                                     minY: opening.along.lowerBound, maxY: opening.along.upperBound)
-        var mesh = Extrusion.mesh(of: Outline(outer: plate, holes: [Array(hole.reversed())]), thickness: pointer.thickness)
-        let w = pointer.width / 2
-        mesh.append(Extrusion.mesh(of: Outline(outer: Outline.rectangle(minX: -w, maxX: w, minY: hub.along.upperBound - 0.1, maxY: out - wall)),
-                                   thickness: pointer.thickness))
-        mesh.append(ring(sphereRing, at: out, thickness: pointer.thickness))
-        mesh.append(bar(from: out + wall, to: pointer.to, width: pointer.width, thickness: pointer.thickness))
-        return mesh
-    }
-
-    /// The Moon's central disc (`FrontDialLayout.moonDiscRadius`), centered on z = 0, with the
-    /// opening q1 turns in and a round hole for the phase sphere, as the pointer's own.
-    public static func moonDiscMesh() -> Mesh {
-        let opening = FrontDialLayout.q1Opening, out = FrontDialLayout.moonSphereRadiusOut
-        let step = GearShape.maxArcStep * 4
-        let q1Hole = Outline.rectangle(minX: -opening.halfWidth, maxX: opening.halfWidth,
-                                       minY: opening.along.lowerBound, maxY: opening.along.upperBound)
-        let sphereHole = Outline.circle(radius: FrontDialLayout.moonSphereRing.lowerBound, maxStep: step).map { $0 + SIMD2(0, out) }
-        // A hole runs clockwise, the outer boundary counterclockwise (`Outline`).
-        return Extrusion.mesh(of: Outline(outer: Outline.circle(radius: FrontDialLayout.moonDiscRadius, maxStep: step),
-                                          holes: [Array(q1Hole.reversed()), Array(sphereHole.reversed())]),
-                              thickness: FrontDialLayout.moonDiscThickness)
-    }
-
     /// A round hub at the center: a solid disc.
     static func hubDisc(radius: Double, thickness: Double) -> Mesh {
         Extrusion.mesh(of: Outline(outer: Outline.circle(radius: radius, maxStep: GearShape.maxArcStep * 4)), thickness: thickness)

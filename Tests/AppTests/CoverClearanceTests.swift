@@ -46,6 +46,13 @@ import simd
                     let b = Self.box(part, renderer)
                     frontmost = max(frontmost, b.max.z)
                     backmost = min(backmost, b.min.z)
+                    // The moulding's wall slopes in under its hollow (step 40): whatever reaches
+                    // out that far on the front stays below the slope.
+                    let slopeInside = Case.mouldingOutside - Case.mouldingHollow - Case.mouldingWall
+                    let slopeFrom = FrontLayout.plateFront + Case.mouldingBand - Case.mouldingWall - 0.2
+                    if b.min.z > FrontLayout.plateFront, max(abs(b.min.x), abs(b.max.x), abs(b.min.y), abs(b.max.y)) > slopeInside - Self.clearance {
+                        #expect(b.max.z < slopeFrom - Self.clearance, "\(part.name) under the moulding's hollow")
+                    }
                     for c in catchBoxes where b.max.z > c.min.z && b.min.z < c.max.z {
                         besideACatch += 1
                         let apart = b.max.x <= c.min.x || b.min.x >= c.max.x || b.max.y <= c.min.y || b.min.y >= c.max.y

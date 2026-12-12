@@ -100,7 +100,11 @@ struct FrontDial {
     /// A ring's edges: a narrow gap, twice `displayClearance`, between each and the next.
     static func ringEdges(_ name: String) -> ClosedRange<Double> {
         let ring = FrontLayout.ring(name), c = FrontDialLayout.displayClearance
-        return (ring.innerRadius + c)...(ring.outerRadius - c)
+        // Mercury's ring reaches in to the Moon phase cylinder, which at Fragment C's 60 mm ends
+        // short of the 34.5 mm measured on [F2021 Fig. 7]'s drum; its stone and marks stay on
+        // the figure's band (owner, 2026-12-11, step 40).
+        let inner = name == "mercury" ? FrontDialLayout.moonCylinderRadius : ring.innerRadius
+        return (inner + c)...(ring.outerRadius - c)
     }
     /// Where the Date pointer's riser stands: on the middle of the open Date ring, under the pointer
     /// (chosen, step 28; it stood 0.5 mm out from the pointer's inner end on the whole disc).
@@ -126,18 +130,27 @@ struct FrontDial {
         dateMiddle + FrontDialLayout.datePointer.thickness / 2 + gap + FrontDialLayout.sunPointer.thickness / 2
     }
     static var sunSphereMiddle: Double { sunMiddle + FrontDialLayout.sunPointer.thickness / 2 + FrontDialLayout.sunSphereDiameter / 2 }
-    /// How far the Moon's parts reach below the phase sphere's axle: b0, under q1, the lowest.
+    /// How far the Moon's parts reach below the phase sphere's arbor, which lies in the cylinder's
+    /// inside face: the cylinder's rim, the lowest (step 40; until then b0, under q1), "such that,
+    /// with a reasonable working clearance between the two indicators, a spur wheel ... lies in
+    /// the right plane to engage the contrate wheel" [W2006 p.328].
     static var moonReach: Double {
-        max(FrontDialLayout.b0BelowAxle + FrontGearing.gear("b0").spec.thickness / 2, FrontGearing.q1.tipRadius,
-            FrontDialLayout.moonSphereDiameter / 2)
+        max(FrontDialLayout.moonCylinderRimHeight, FrontDialLayout.b0BelowAxle + FrontGearing.gear("b0").spec.thickness / 2,
+            FrontGearing.q1.tipRadius, FrontDialLayout.moonSphereDiameter / 2)
     }
-    static var moonMiddle: Double {
-        sunSphereTop + gap + moonReach - FrontDialLayout.moonPointer.thickness / 2
-    }
-    /// The phase sphere's axle, on the Moon pointer's front face (`FrontDialLayout.phaseAxleRadius`):
-    /// q1's center and the sphere's.
-    static var phaseAxleMiddle: Double { moonMiddle + FrontDialLayout.moonPointer.thickness / 2 }
+    /// The phase sphere's arbor, in the plane of the Moon phase cylinder's inside face
+    /// (`FrontDialLayout.phaseAxleRadius`): q1's center and the sphere's. The Moon's parts stand
+    /// so the lowest is a gap above the golden sphere.
+    static var phaseAxleMiddle: Double { sunSphereTop + gap + moonReach }
     static var moonSphereMiddle: Double { phaseAxleMiddle }
+    /// The cylinder's inside face and its disc's front face.
+    static var cylinderBack: Double { phaseAxleMiddle }
+    static var cylinderFront: Double { cylinderBack + FrontDialLayout.moonCylinderDiscThickness }
+    /// The Moon pointer, on the cylinder's rim, its front face flush with the disc's.
+    static var moonMiddle: Double { cylinderFront - FrontDialLayout.moonPointer.thickness / 2 }
+    /// The central arbor's squared end stands this far proud of the disc, under the dome (chosen,
+    /// step 40): the dome's post stands on it.
+    static let arborProud = 0.5
     /// The top of the golden sphere: the central parts above it pass over the Sun's post.
     static var sunSphereTop: Double { sunSphereMiddle + FrontDialLayout.sunSphereDiameter / 2 }
     /// The lunar-day pointer just over the golden sphere (step 8e: it was under the Sun's pointer).
@@ -212,7 +225,7 @@ struct FrontDial {
     /// golden sphere, the Moon pointer, the phase sphere's two halves, and the central arbor.
     private let datePointer: Part, dateRiser: Part, sunPointer: Part, sunPost: Part
     private let sunSphere: Part
-    private let moonPointer: Part, arbor: Part
+    private let moonPointer: Part, arbor: Part, arborEnd: Part
     /// The lunar-day pointer, with the 354 ring only, its hub riding on the nodes' tube with the
     /// Dragon Hand fitted, else on the mean Sun's (`FrontDialLayout.lunarDayHub`). Its train isn't
     /// drawn (owner, 2026-12-07).
@@ -226,9 +239,9 @@ struct FrontDial {
     /// b0's faces and q1's back, for their labels (step 20b).
     let gearFaces: [GearLabels.Face]
     private let halfSphere: MeshHandle
-    /// The Earth's dome, on its post on the Moon pointer's hub (step 26c), and the Moon's disc
-    /// (step 28).
-    private let earthDome: MeshHandle, moonDisc: MeshHandle
+    /// The Earth's dome on its collar, standing on the Moon phase cylinder (step 26c; step 40),
+    /// the cylinder (step 40; from step 28 a flat disc) and the lost spacer on its back.
+    private let earthDome: MeshHandle, moonCylinder: MeshHandle, moonSpacer: MeshHandle
 
     init(renderer: FrameRenderer) throws {
         let t = FrontLayout.plateThickness, sink = FrontDialLayout.ringThickness
@@ -331,21 +344,30 @@ struct FrontDial {
                           material: .darkPaleBronze, name: "true Sun pointer")
         sunSphere = Part(mesh: try renderer.upload(SphereShape.mesh(radius: FrontDialLayout.sunSphereDiameter / 2)),
                          z: Self.sunSphereMiddle, material: .gold, name: "little golden sphere")
-        moonPointer = Part(mesh: try renderer.upload(PointerShape.moonMesh()), z: Self.moonMiddle, material: .darkBronze,
-                           name: "Moon pointer")
+        moonPointer = Part(mesh: try renderer.upload(PointerShape.frontMesh(FrontDialLayout.moonPointer)), z: Self.moonMiddle,
+                           material: .darkBronze, name: "Moon pointer")
         lunarDayPointer = try Dictionary(uniqueKeysWithValues: [false, true].map { dragonHand in
             (dragonHand, Part(mesh: try renderer.upload(PointerShape.lunarDayMesh(hub: FrontDialLayout.lunarDayHub(dragonHand: dragonHand))),
                               z: Self.lunarDayMiddle, material: .darkPaleBronze, name: "lunar-day pointer"))
         })
-        let arborFrom = Self.arborBack, arborTo = Self.moonMiddle
+        // The arbor runs up to the cylinder's inside face; its squared end goes on through the
+        // disc's squared hole [W2006 p.328].
+        let arborFrom = Self.arborBack, arborTo = Self.cylinderBack
         arbor = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: BackLayout.centralArborRadius, length: arborTo - arborFrom)),
                      z: (arborFrom + arborTo) / 2, material: .bronze, name: "central arbor")
+        let endLength = FrontDialLayout.moonCylinderDiscThickness + Self.arborProud
+        arborEnd = Part(mesh: try renderer.upload(MoonCylinderShape.squaredEnd(length: endLength)), z: Self.cylinderBack + endLength / 2,
+                        material: .bronze, name: "central arbor")
         halfSphere = try renderer.upload(SphereShape.hemisphere(radius: FrontDialLayout.moonSphereDiameter / 2))
+        // The dome's rim stands on its collar, a ring as thick as the shell; its post reaches
+        // down past the collar to the arbor's end.
+        let collar = FrontDialLayout.earthDomeCollar
         earthDome = try renderer.upload(SphereShape.dome(radius: FrontDialLayout.earthDomeRadius, height: FrontDialLayout.earthDomeHeight,
                                                          shell: FrontDialLayout.earthDomeShell,
                                                          postRadius: FrontDialLayout.earthDomePostRadius,
-                                                         postBase: -FrontDialLayout.earthDomeRimLift))
-        moonDisc = try renderer.upload(PointerShape.moonDiscMesh())
+                                                         postBase: -(collar - Self.arborProud), collar: collar))
+        moonCylinder = try renderer.upload(MoonCylinderShape.mesh())
+        moonSpacer = try renderer.upload(MoonCylinderShape.spacer())
         unitTube = try Dictionary(uniqueKeysWithValues: [FrontGearLayout.Tube.meanSun, .nodes].map {
             ($0, try renderer.upload(RingShape.mesh(inner: FrontGearLayout.tubeBore($0), outer: FrontGearLayout.tubeRadius($0), thickness: 1)))
         })
@@ -433,17 +455,15 @@ struct FrontDial {
         return items
     }
 
-    /// The Earth's dome on the Moon pointer's hub and the Moon's disc under it, lifted with the
-    /// pointer: drawn with their own plates entry (`Plate.earthDome`), so hiding it shows the
-    /// phase gearing and the middle of the display they cover.
+    /// The Earth's dome on its collar, standing on the Moon phase cylinder's face and lifted with
+    /// it: drawn with its own plates entry (`Plate.earthDome`), so hiding it shows q1 where it
+    /// comes through the disc. The dome's own frame has z = 0 at its rim, the collar's top.
     func domeItems(at moment: Moment, options: ReconstructionOptions) -> [ScenePart] {
         let dials = FrontDials(at: moment, options: options)
         let lift = Self.lifts(lunarDay: dials.lunarDayPointer != nil, dragonHand: dials.dragonHand != nil).moon
-        let rim = Self.phaseAxleMiddle + lift + FrontDialLayout.earthDomeRimLift
+        let rim = Self.cylinderFront + lift + FrontDialLayout.earthDomeCollar
         return [ScenePart(DrawItem(mesh: earthDome, transform: Self.turned(dials: dials.moonPointer, z: rim),
-                                   material: .paleBronze), "Earth's dome"),
-                ScenePart(DrawItem(mesh: moonDisc, transform: Self.turned(dials: dials.moonPointer, z: Self.moonMiddle + lift),
-                                   material: .paleBronze), "Moon disc")]
+                                   material: .paleBronze), "Earth's dome")]
     }
 
     /// Each planet's stone [F2021-SI §2.3.2].
@@ -471,10 +491,16 @@ struct FrontDial {
             items.append(draw(dragonHand, Self.turned(dials: hand, z: dragonHand.z + lifts.dragonHand)))
         }
         items.append(draw(moonPointer, Self.turned(dials: dials.moonPointer, z: moonPointer.z + lift)))
-        // The central arbor reaches the Moon pointer, so it rises with the lift: stretched along z.
+        // The Moon phase cylinder on the arbor's squared end, and the spacer on its back.
+        let cylinder = Self.turned(dials: dials.moonPointer, z: Self.cylinderBack + lift)
+        items.append(ScenePart(DrawItem(mesh: moonCylinder, transform: cylinder, material: .bronze), "Moon phase cylinder"))
+        items.append(ScenePart(DrawItem(mesh: moonSpacer, transform: cylinder, material: .bronze), "Moon phase cylinder spacer"))
+        // The central arbor reaches the cylinder, so it rises with the lift: stretched along z.
+        // Its squared end turns with the cylinder.
         var arborPlace = Self.turned(dials: 0, z: arbor.z + lift / 2)
-        arborPlace.columns.2 *= Float((Self.moonMiddle + lift - Self.arborBack) / (Self.moonMiddle - Self.arborBack))
+        arborPlace.columns.2 *= Float((Self.cylinderBack + lift - Self.arborBack) / (Self.cylinderBack - Self.arborBack))
         items.append(draw(arbor, arborPlace))
+        items.append(draw(arborEnd, Self.turned(dials: dials.moonPointer, z: arborEnd.z + lift)))
         // The mean Sun's tube reaches b0 under the Moon pointer; the nodes' reaches the Dragon Hand.
         items.append(tube(.meanSun, from: FrontGearLayout.tubeStart(.meanSun), to: Self.b0Middle + lift))
         if dials.dragonHand != nil {

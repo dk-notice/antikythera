@@ -33,12 +33,12 @@ public enum Trains {
         }
 
         /// The parts it ends in; the train is everything they need to move. The Moon's ends in the
-        /// phase sphere, which brings in the Moon pointer that carries it.
+        /// Moon pointer and the phase sphere, which bring in the Moon phase cylinder that carries both.
         var ends: [String] {
             switch self {
             case .sun: ["little golden sphere"]
             case .date: ["Date pointer"]
-            case .moon: ["Moon phase sphere"]
+            case .moon: ["Moon pointer", "Moon phase sphere"]
             case .nodes: ["Dragon Hand"]
             case .mercury, .venus, .mars, .jupiter, .saturn:
                 [Connections.planetPart(planet!, "stone")]

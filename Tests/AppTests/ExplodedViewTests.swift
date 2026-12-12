@@ -136,7 +136,8 @@ import simd
         func lift(_ name: String, from anchor: String, in parts: [ScenePart]) -> Float {
             parts.first { $0.name == name }!.item.transform.columns.3.z - parts.first { $0.name == anchor }!.item.transform.columns.3.z
         }
-        for (name, anchor) in [("a1", "b1"), ("crank knob", "b1"), ("Moon phase sphere", "Moon pointer"), ("q1", "Moon pointer")] {
+        for (name, anchor) in [("a1", "b1"), ("crank knob", "b1"), ("Moon phase sphere", "Moon phase cylinder"), ("q1", "Moon phase cylinder"),
+                               ("Moon pointer", "Moon phase cylinder")] {
             #expect(abs(lift(name, from: anchor, in: apart) - lift(name, from: anchor, in: moon)) < 1e-3, "\(name)")
         }
     }

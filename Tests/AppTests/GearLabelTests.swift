@@ -203,17 +203,25 @@ import simd
         }
 
         /// Inside, by counting the crossings of a ray (Möller–Trumbore for each triangle the ray
-        /// can reach).
+        /// can reach). A ray that grazes an edge shared by two triangles can be counted once
+        /// where it should be twice (step 40: one point of b0's label against the Moon phase
+        /// cylinder's spacer), so a point found inside is confirmed with a second ray in another
+        /// direction, against every triangle: a point truly inside is inside along both.
         func contains(_ p: SIMD3<Float>) -> Bool {
             guard all(p .>= low), all(p .<= high) else { return false }
-            let direction = Self.direction
             let flat = Self.seenAlongTheRay(p)
             // The grid spans every triangle's outline, so a point off it crosses nothing; clamping
             // it to an edge cell only tests a few triangles that miss.
             let at = Self.index(of: flat, gridLow, cell, cells)
+            guard Self.crossings(from: p, along: Self.direction, grid[at.y * cells + at.x].lazy.map { triangles[$0] }) % 2 == 1 else { return false }
+            return Self.crossings(from: p, along: Self.secondDirection, triangles) % 2 == 1
+        }
+        static let secondDirection = simd_normalize(SIMD3<Float>(-0.3671, 0.6113, -0.7012))
+
+        static func crossings(from p: SIMD3<Float>, along direction: SIMD3<Float>,
+                              _ triangles: some Sequence<(SIMD3<Float>, SIMD3<Float>, SIMD3<Float>)>) -> Int {
             var crossings = 0
-            for index in grid[at.y * cells + at.x] {
-                let (a, b, c) = triangles[index]
+            for (a, b, c) in triangles {
                 let e1 = b - a, e2 = c - a
                 let h = simd_cross(direction, e2)
                 let det = simd_dot(e1, h)
@@ -226,7 +234,7 @@ import simd
                 if v < 0 || u + v > 1 { continue }
                 if simd_dot(e2, q) / det > 0 { crossings += 1 }
             }
-            return crossings % 2 == 1
+            return crossings
         }
     }
 }
