@@ -107,6 +107,12 @@ Used in step 30 to check where the back axes stand
 pixels each axis was read at, and two marked pictures) and the small viewers used, in
 `reference/tools/` (`ctview.swift` projects a range of slices with a pixel grid and marks).
 
+Used again in step 46 (2026-12-12), for the fittings Price 1974 and Wright 2005 describe
+([research.md](docs/research.md#dimensions-and-rendering-references), "The fittings on the
+CT"): `reference/PAK2018-CT/step46/` holds the readings (its `README.txt`) and the marked
+pictures, and `reference/tools/obl.swift`, written for it, draws oblique sections and profiles
+in millimeters.
+
 Used again in the research session of 2026-12-11, for the back layers' depths, b1's brackets,
 spacers and spokes, and f1's size ([research.md](docs/research.md#dimensions-and-rendering-references),
 "Depths and places on the CT"): `reference/PAK2018-CT/places-check/` holds the pixel readings

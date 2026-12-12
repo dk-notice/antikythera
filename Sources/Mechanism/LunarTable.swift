@@ -111,7 +111,7 @@ public enum LunarTable {
 
     // MARK: Where k1 and k2 are
 
-    /// The table's angle: e3's, radians clockwise seen from the front. k1's axle stands on e3,
+    /// The table's angle: e3's, radians clockwise seen from the front. The stud's base, k1's axis, stands on e3,
     /// a solid disc, straight up from e (12 o'clock) with e3 unturned.
     public static func tableAngle(at moment: Moment) -> Double {
         BackGearAngles.angle(of: "e3", at: moment)

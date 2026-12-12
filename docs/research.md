@@ -436,7 +436,7 @@ numbers corrected.
 | Their stud | "a stepped stud, so that they turn about different centres" \[W2005b p.61\]; no size | 5.4 ± 0.2 across in k1, 2.6 ± 0.3 in k2 | 5.4 and 2.6 (CT) |
 | k2's slot | "originally closed at the outer end" by "a small piece that ... included the missing tooth" \[W2005b p.61\] | runs out through the rim, one tooth missing, 1.8 ± 0.15 wide | open through the rim, 1.6 wide (a tooth's root is 1.65), the lost piece a part of its own |
 | What lies over k2 | "a cap of radius ca. 9 mm" \[P1974 p.35\]; a bridge, part surviving "with a pierced lug and pin" \[FJ2012 §2.4.3\] | a plate 1.0 ± 0.2 thick, at least 24 long and up to 7 wide at the break, a thicker lump at its end towards e; corroded, its outline unsure | a strip 7 wide and 1.0 thick to a lug on e4's rim (lug chosen) |
-| The back arbors | "in most cases" 2–4 mm \[P1974 p.24\]; o "about 4 mm" \[P1974 p.36\] | e's core 2.9 ± 0.3, f's 3.7 ± 0.2, the holes for l's and m's 3.5 and 3.2 ± 0.2; c, d, g, h, i not seen | e, f, l, m as measured; o 4.0 \[P1974\]; the rest 3.3, their mean (chosen) |
+| The back arbors | "in most cases" 2–4 mm \[P1974 p.24\]; o "about 4 mm" \[P1974 p.36\] | e's core 2.9 ± 0.3, f's 3.7 ± 0.2, the holes for l's and m's 3.5 and 3.2 ± 0.2; c, d, g, h, i not seen | e, f, l, m as measured; o 4.0 \[P1974\]; the rest 3.3, their mean (chosen), but p's and the Callippic dial's, hypothetical, still 2.0 |
 
 - **Where the CT and Price differ, the CT is drawn** (owner, 2026-12-12): a1's hole, the hub
   and what lies over k2. Price measured over corrosion and from outside; the hole shows whole

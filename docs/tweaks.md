@@ -116,7 +116,9 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   3 mm axle; `main-drive-wheel.png`, `front-gearing.png` and `single-parts.png` the smaller
   hub with small rivets and the round fixed tube; `back-gearing-3d.png`, `evidence-back.png`,
   `one-train.png`, `exploded-view.png` and `cutaway-view.png` the thin arbors, the narrow
-  bridge over k2 and the thin axle. To do: re-make each with its page's recipe, with the
+  bridge over k2 and the thin axle; `layout-train-moon.svg` lists "arbor k1" and "arbor k2",
+  now the lunar table stud; `circular-plate.png` and `circular-plate-gearing.png` the studs
+  without their pins. To do: re-make each with its page's recipe, with the
   entries above.
 - **One-train view leaves out a part's small fixings** (**Planned: the light session before step 49**; 2026-12-11, step 36's review): it draws a
   train's parts and what holds them (`Trains.drawn`), so nothing held by nobody else is drawn:

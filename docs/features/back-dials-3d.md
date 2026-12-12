@@ -143,7 +143,7 @@ the Metonic pointer in Fragment B and reconstructed in the paper's Fig. 5 [ASCE2
 the plate out:
 
 - *The shaft's end.* A round shaft 4.4 mm across from the plate, trimmed to a square tip 3.3 mm
-  a side. Inside the plate and the machine the shaft stays the 2 mm of every back arbor.
+  a side. Inside the plate and the machine the shaft is its arbor's 3.3 mm, the mean of the four back arbors measured on the CT (step 46).
 - *The head cap*, on the square tip: three cylinders, a narrow end (6.2 mm across), a wider
   middle segment (7.7 mm) and a disc 2.8 mm thick, cut to two flats 10.8 mm apart that face along
   the pointer. The disc's outer face has the four quarter-ring cavities the paper found on the CT
@@ -230,7 +230,8 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   cells reconstructed from the calendar's cycle are blue ([evidence-view.md](evidence-view.md)).
 - Through the slot you see whatever is behind the plate: gears, or the background.
 - The spiral pointers' shafts are 4.4 mm across only behind the plate; the plate's hole and the
-  arbor inside the machine stay 2 mm, a chosen size no source gives.
+  arbor inside the machine are 3.3 mm, chosen: the mean of the four back arbors measured on the
+  CT (step 46).
 - The two spiral pointers can meet where the two slots end: with the manual reset, both stop
   there until reset, and are drawn through each other, tips, arrow pins and the ends of their
   bars. Nothing published says what the original did there, so it is left (owner, 2026-12-11,

@@ -53,7 +53,8 @@ back's depths, needed only the spacers added to the joining kinds.
     would merge them, as k2's bridge and lug would k2 and e4).
   - **Crosswise parts** turn about an axis across b1's: the crank (a1, its axle and knob) and the
     phase device (q1, its axle and the phase sphere), which rides on the Moon phase cylinder, as
-    the Moon pointer and the cylinder's spacer do. They are named, with what they sit on, in
+    the Moon pointer and the cylinder's spacer do; and the pin across each superior planet's stud
+    end, which goes with the gear it keeps on. They are named, with what they sit on, in
     `ExplodedView.anchors`, with the other parts that move whole with what they are fixed to
     (below); any other part tilted across b1's axis counts as crosswise too, and moves with the
     depth of its own origin, as a named one does when what it sits on isn't drawn (the case's

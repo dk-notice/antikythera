@@ -46,7 +46,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   are exact, so teeth that mesh at the epoch mesh at every date. The pointers' starting readings
   (`Epoch`) are a separate choice, untouched.
 - **The Moon's uneven train** (`LunarTable`): e5 ~ k1 ⊕ k2 ~ e6, e6 + e1 on e's inner shaft,
-  e1 ~ b3 [F2006 Fig. 6; F2006-SN pp.20–22]. k1's axle stands on e3, 26.0 mm from e, straight up from e with e3 unturned
+  e1 ~ b3 [F2006 Fig. 6; F2006-SN pp.20–22]. The stud's base, k1's axis, stands on e3, 26.0 mm from e, straight up from e with e3 unturned
   (chosen); k2's 1.1 mm from k1's [F2006], straight out, away from e. That is the only way k2
   reaches e6: k2 ~ e6's pitch radii add up to 26.9 mm and e5 ~ k1's to 25.6, so k2's axis can be
   at most k1's distance + 1.1 mm from e. 26.0 mm leaves e5 ~ k1 0.40 mm loose and k2 ~ e6 0.20 mm.
@@ -71,7 +71,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   least 24 mm long and up to 7 mm wide, corroded (Price's "cap of radius ca. 9 mm" [P1974 p.35]
   is not borne out). It is drawn as a strip 7 mm wide and 1.0 mm thick, which no longer holds k2
   (the stud does),
-  0.2 mm behind k2 and the pin's end, from k2's arbor straight out to a lug, a block 2.0 by
+  0.2 mm behind k2 and the pin's end, from past the stud straight out to a lug, a block 2.0 by
   2.4 mm standing on e4's rim, 47.1 mm from e, 2 mm inside e4's roots, which runs forward past k2's
   edge to e4's back face (the lug's place and size and the gap chosen). Both are plain bronze, class survives.
 - **Depth** (`BackLayout.frontFaceDepths`, step 33): each gear has its own depth, and its
@@ -111,8 +111,8 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   18 mm apart, so n1's tips stop 0.1 mm short of it (14.2 mm from n).
 - **Shafts** (`BackLayout.shaft`, radius by axis `BackLayout.shaftRadius(of:)`): each its own width. Measured
   on Fragment A's CT, across: e 2.9, f 3.7, l 3.5, m 3.2 mm; o 4.0 mm [P1974 p.36]; p's and the
-  Callippic dial's 2.0 mm, hypothetical (p2 is too small for more); the rest (c, d, g, h, i), which
-  don't show, 3.3 mm, the mean of the four measured. b's, the central arbor, is 4.2 mm [FJ2012 §3.8; W2006
+  Callippic dial's 2.0 mm, hypothetical (p2 is too small for more); the rest, 3.3 mm, the mean of the
+  four measured: c, d, g, h and i, which don't show on the CT, and n, which Fragment A lacks. b's, the central arbor, is 4.2 mm [FJ2012 §3.8; W2006
   p.328; 4.2 ± 0.2 on the CT]: it starts at b3's
   middle and runs on forward as one shaft to the Moon phase cylinder ([front-dial.md](front-dial.md)).
   The axes with a back shaft of their own are `BackLayout.backShaftAxes` (all but b). Each runs from the middle of an axis's frontmost gear to

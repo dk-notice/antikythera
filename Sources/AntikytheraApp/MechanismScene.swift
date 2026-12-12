@@ -15,7 +15,7 @@ import simd
 /// (`BackLayout`) in its layer's plane; a shaft on every back axis; the Main Plate with what it
 /// holds (step 22), the back and front plates (shown by default), the front one carrying the zodiac and the calendar ring (`FrontDial`). The Moon's uneven train (`LunarTable`): k1 and k2 go
 /// round with the e3/e4 table, so their places are worked out for each moment; the pin on k1 and
-/// the short axles k1 and k2 turn on go round with them. The back dials' pointers
+/// the stepped stud k1 and k2 turn on go round with them. The back dials' pointers
 /// (`BackDialPointers`) and the front's central pointers (`FrontDial`) are drawn with or without
 /// the plates, the front's ring display and what rests on it with `Plate.display`, the Earth's
 /// dome with `Plate.earthDome`; the engraved
@@ -132,7 +132,7 @@ final class MechanismScene {
                           (LunarTable.stud, "k2", step.upperBound, step.lowerBound, LunarTable.studStepRadius)].map { name, on, front, back, radius in
             (name, on, try renderer.upload(ShaftShape.mesh(radius: radius, length: front - back)), Float((front + back) / 2))
         }
-        // What holds k2 (step 33): its bridge, a strip from past k2's arbor out to its lug, which
+        // What holds k2 (step 33): its bridge, a strip from past the stud out to its lug, which
         // stands on e4's rim, one piece with e3 [FJ2012 §2.4.3]. Drawn along +y from e, turned
         // with the table.
         let bridge = LunarTable.bridgeSpan, lug = LunarTable.lugSpan, w = LunarTable.bridgeWidth
