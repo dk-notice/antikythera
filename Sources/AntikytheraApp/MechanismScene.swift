@@ -42,6 +42,9 @@ final class MechanismScene {
     /// Each plate's parts, what they're made of and their names (`Connections`): the back plate
     /// carries its engraved scales, the Main Plate its spacers.
     private let plates: [Plate: [(part: Part, material: Material, name: String)]]
+    /// Each Back Cover catch's button and bolt, drawn with the Back Cover, with how far the bolt
+    /// slides back to leave its slot in the wall (the exploded view draws it back, step 44).
+    private let backCoverBolts: [(part: Part, name: String, back: SIMD3<Float>)]
     /// The four long inscriptions, each with its plate, in each language (steps 27i, 27j): its
     /// letters on the bronze, and the ones the editors restored, drawn only with the evidence
     /// view's tint on (step 27e), where they stand in the places the lost letters had.
@@ -250,6 +253,7 @@ final class MechanismScene {
         }
         plates = [.main: [(mainPlate, .darkBronze, "Main Plate"), (dSpacer, .bronze, "d2 spacer")] + spacers,
                   .woodenCase: [(try placed(CaseShape.box()), .wood, "case"),
+                                (try placed(CaseShape.ledge()), .wood, "Back Plate ledge"),
                                 (try placed(CaseShape.battens()), .wood, "Main Plate batten"),
                                 (try placed(CaseShape.rails()), .wood, "Parapegma rail")],
                   .back: [(backPlate, .bronze, "Back Plate"),
@@ -264,7 +268,11 @@ final class MechanismScene {
                   .frontCover: [(try placed(CaseShape.frontCover()), .bronze, "Front Cover"),
                                 (try placed(CaseShape.frontCoverMoulding()), .bronze, "Front Cover moulding")],
                   .backCover: [(try placed(CaseShape.backCover()), .bronze, "Back Cover")]
-                      + (try Case.backCoverCatches.map { (try placed(CaseShape.backCoverCatch($0)), .bronze, Case.backCoverCatchName($0)) })]
+                      + (try Case.backCoverCatches.map { (try placed(CaseShape.backCoverCatch($0).bearing), .bronze, Case.backCoverCatchName($0)) })]
+        // Drawn back, the bolt's end is level with the cover's edge, clear of the wall.
+        backCoverBolts = try Case.backCoverCatches.map {
+            (try placed(CaseShape.backCoverCatch($0).bolt), Case.backCoverCatchName($0), SIMD3(0, Float(-$0.side * Case.boltPast), 0))
+        }
         // Fitted clear of every part drawn, whatever the window shows (`PartLabels`), the restored
         // letters the tint adds included, so a label never covers them (step 27e), and the words
         // in either language (step 27h), so labels stay put when the language changes.
@@ -378,6 +386,14 @@ final class MechanismScene {
             items += plates[plate, default: []].map {
                 ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: $0.material),
                           $0.name)
+            }
+            if plate == .backCover {
+                items += backCoverBolts.map {
+                    var bolt = ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: .bronze),
+                                         $0.name)
+                    bolt.drawnBack = $0.back
+                    return bolt
+                }
             }
             func drawn(_ part: Part, _ name: String) -> ScenePart {
                 ScenePart(DrawItem(mesh: part.mesh, transform: Self.placed(part.offset, turnedBy: 0), material: .engraving), name)

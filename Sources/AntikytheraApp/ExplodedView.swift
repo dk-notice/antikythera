@@ -1,4 +1,5 @@
 import Foundation
+import Mechanism
 import Renderer
 import simd
 
@@ -9,21 +10,23 @@ import simd
 /// The layers are worked out from where the parts shown stand, never from fixed depths, so a
 /// moved layer (step 22's frame) or a single train (step 17) explodes without change:
 ///
-/// - **Layer parts** (gears, plates, pointers, spheres) each take up a span of depth. Spans that
-///   overlap make one layer.
+/// - **Layer parts** (gears, plates, pointers, spheres) each take up a span of depth. Parts that
+///   share most of their depth make one layer (`sharing`, step 44): gears that mesh stay
+///   together, and gears packed face to face and staggered, as Fragment A's are, come apart.
 /// - **Joining parts** (shafts, tubes, pillars, posts, pins: longer along their axis than wide,
 ///   or named as one of `joiningKinds`) run between layers. They don't make layers; they stretch
-///   so they still reach every layer they reached assembled.
+///   so they still reach every layer they met assembled, and an end that stands past the last
+///   of those keeps its length.
 /// - **Crosswise parts** (the crank, q1 and the phase device, turning about axes across b1's)
 ///   move, unstretched, with the layer part they sit on (`anchors`).
-/// - **The case and its fixings** (step 23a) move with what they belong to, also by `anchors`:
-///   the box, its battens and rails stay with b1, so the plates and gearing come out of it; the
-///   catches and rivets go with their plates.
+/// - **The case and its fixings** (steps 23a, 44) move with what they belong to, also by
+///   `anchors`: the walls stay round b1 as a sleeve, and the plates and gearing slide out of it
+///   front and back, each with the wood that holds it.
 ///
 /// The layer holding b1's center (the origin) stays put; each layer in front of it moves forward
-/// by `gap` × amount for every layer between, each behind it backward. Between two layers the
-/// depths are stretched evenly, so the map from assembled depth to exploded depth only ever
-/// rises, and no part passes another.
+/// by the amount × (`gap` and whatever depth it shared with the one behind), so that fully apart
+/// the gap is clear between them, each behind it backward. Layers
+/// are in the order of their back faces, so no layer passes another.
 struct ExplodedView: Equatable {
     /// How far apart: 0 assembled, 1 fully apart.
     var amount: Double
@@ -31,7 +34,23 @@ struct ExplodedView: Equatable {
     static let assembled = ExplodedView(amount: 0)
 
     /// The clear space added between neighboring layers when fully apart, in millimeters.
-    static let gap = 4.0  // chosen: not published (step 19a); the whole machine apart fits the side view
+    static let gap = 3.0  // chosen: not published (step 44; 4 until then): the whole machine apart fits the side view
+
+    /// Two layer parts share depth, and make one layer, when the depth they have in common is at
+    /// least this much of the thinner one's. Gears that mesh share all of it; of Fragment A's
+    /// staggered gears the nearest pair share 0.41 (g2 and h1 with h2 and i1), and the Back Plate
+    /// shares 0.50 of its depth with the spiral pointers, whose pins ride in its slots
+    /// (`ExplodedViewTests/backGearsComeApartInTheDiagramsRows` holds both).
+    static let sharing = 0.45  // chosen: not published (step 44)
+
+    /// A part thinner than this (millimeters) is a marking: engraved lines and letters, 0.06 mm
+    /// deep, 0.01 mm of it in the plate. It goes with what it is cut into, however little
+    /// depth the two share.
+    static let marking = 0.1  // chosen: not published (step 44)
+
+    /// The Back Cover's bolts are drawn back out of their slots over this much of the amount,
+    /// from 0, before the cover has left: within it they still stand in the wood.
+    static let boltsBackBy = 0.05  // chosen: not published (step 44)
 
     /// The window eases to a new amount over this many seconds per whole amount (0 to 1).
     static let secondsPerAmount = 1.0
@@ -43,21 +62,26 @@ struct ExplodedView: Equatable {
     /// each mesh's box in its own frame.
     func parts(_ parts: [ScenePart], bounds: (MeshHandle) -> (min: SIMD3<Float>, max: SIMD3<Float>)) -> [ScenePart] {
         guard amount != 0 else { return parts }
-        let shapes = parts.map { Self.shape(of: $0.item, named: $0.name, bounds: bounds($0.item.mesh)) }
-        let depths = Depths(layers: shapes.compactMap { if case .layer(let span) = $0 { span } else { nil } },
-                            shift: amount * Self.gap)
+        let solids = parts.map { Self.solid(of: $0.item, named: $0.name, bounds: bounds($0.item.mesh)) }
+        let depths = Depths(layers: solids.filter { if case .layer = $0.shape { true } else { false } },
+                            joining: solids.filter { if case .joining = $0.shape { true } else { false } }, amount: amount)
         // A crosswise part moves as the layer part it sits on does (the first of that name drawn),
-        // or, without it, with the depth of its own origin.
-        var anchors: [String: Shape] = [:]
-        for (part, shape) in zip(parts, shapes) where anchors[part.name] == nil { anchors[part.name] = shape }
-        return zip(parts, shapes).map { part, shape in
+        // or, without it, with its own depth.
+        var anchors: [String: Solid] = [:]
+        for (part, solid) in zip(parts, solids) where anchors[part.name] == nil { anchors[part.name] = solid }
+        return zip(parts, solids).map { part, solid in
             var part = part
-            var moved = shape
-            if case .crosswise = shape, let anchor = Self.anchors[part.name].flatMap({ anchors[$0] }),
-               case .layer = anchor {
+            var moved = solid
+            if case .crosswise = solid.shape, let anchor = Self.anchors[part.name].flatMap({ anchors[$0] }),
+               case .layer = anchor.shape {
                 moved = anchor
             }
-            part.item.transform = depths.stretch(moved) * part.item.transform
+            var change = depths.stretch(moved)
+            if let slide = part.drawnBack {
+                let done = Float(min(1, amount / Self.boltsBackBy))
+                change.columns.3 += SIMD4(slide * done, 0)
+            }
+            part.item.transform = change * part.item.transform
             return part
         }
     }
@@ -66,19 +90,28 @@ struct ExplodedView: Equatable {
     /// the phase device, the Moon pointer and the spacer ride on the Moon phase cylinder. A new crosswise part needs an entry
     /// (`ExplodedViewTests/everyCrosswisePartHasAnAnchor`).
     ///
-    /// The case's parts aren't crosswise, but move whole with a part too (step 23a). The box stays
-    /// with b1: the crank turns in its wall, and stretched, the wall's hole would slide off the
-    /// axle; so the plates and the gearing come out of it, front and back. Its battens and rails
-    /// stay in it; the Dial Plate's catches and the Parapegma Plates' rivets and catch bearings
-    /// go with their plates, rather than make thin layers of their own. The covers' catches and
+    /// The case's parts aren't crosswise, but move whole with a part too (steps 23a, 44). The
+    /// walls stay with b1, a sleeve: the crank turns in the right wall, and stretched, the wall's
+    /// hole would slide off the axle. Everything else slides out of the sleeve, front or back,
+    /// with the wood that holds it: the battens with the Main Plate, the back plate's ledge with
+    /// the back plate, the rails with the Parapegma Plates riveted to them. (Until step 44 the
+    /// battens and rails stayed, and the Main Plate went back through its battens into the
+    /// ledge.) The Dial Plate's catches and the Parapegma Plates' rivets and catch bearings go
+    /// with their plates, rather than make thin layers of their own. The covers' catches and
     /// moulding go with their covers (step 23b): the moulding reaches back past the front's
     /// pointers to the Dial Plate, and as a layer would hold them all together.
     ///
     /// A spiral pointer's bracket goes with its pointer (step 35): its sides stand past the bar
     /// towards the Back Cover, so as a joining part it would stretch into the space that opens
     /// there, and the bar would no longer pass through its holes.
+    ///
+    /// Spoke D's block stands 5 mm tall on b1, and the mean Sun's bar ends in a fork astride it,
+    /// as deep (step 38): as layers they held every gear between b1 and the bar together. The
+    /// block and its pin stay on b1, and the fork goes with its bar (step 44).
     static let anchors = ["a1": "b1", "crank axle": "b1", "crank knob": "b1",
-                          "case": "b1", "Main Plate batten": "b1", "Parapegma rail": "b1",
+                          "case": "b1", "Main Plate batten": "Main Plate", "Back Plate ledge": "Back Plate",
+                          "Parapegma rail": "Parapegma Plate",
+                          "pierced block": "b1", Connections.barPin: "b1", Connections.barFork: "mean Sun bar",
                           "Dial Plate catch": "Dial Plate", "Dial Plate catch, lower left": "Dial Plate",
                           "Parapegma catch bearing": "Parapegma Plate", "Parapegma catch bearing, upper right": "Parapegma Plate",
                           "Parapegma rivet": "Parapegma Plate",
@@ -94,22 +127,53 @@ struct ExplodedView: Equatable {
         case crosswise(at: Double)
     }
 
+    /// A part's shape with the box it fills seen along b1's axis (world x and y, millimeters):
+    /// a joining part meets only the layer parts whose boxes it crosses there.
+    struct Solid: Equatable {
+        var shape: Shape
+        var x: ClosedRange<Double>, y: ClosedRange<Double>
+
+        /// Whether the two boxes cross, seen along the axis: more than touch side by side.
+        func crosses(_ other: Solid) -> Bool {
+            min(x.upperBound, other.x.upperBound) - max(x.lowerBound, other.x.lowerBound) > Depths.touching
+                && min(y.upperBound, other.y.upperBound) - max(y.lowerBound, other.y.lowerBound) > Depths.touching
+        }
+    }
+
     static func shape(of item: DrawItem, named name: String, bounds: (min: SIMD3<Float>, max: SIMD3<Float>)) -> Shape {
+        solid(of: item, named: name, bounds: bounds).shape
+    }
+
+    static func solid(of item: DrawItem, named name: String, bounds b: (min: SIMD3<Float>, max: SIMD3<Float>)) -> Solid {
         let t = item.transform
         let origin = Double(t.columns.3.z)
-        // By name first: the phase sphere's own axis lies along b1's at every new and full moon.
-        if anchors[name] != nil { return .crosswise(at: origin) }
+        // The mesh's box, turned and moved to where the part is drawn.
+        let corners = (0..<8).map { i in
+            t * SIMD4<Float>(i & 1 == 0 ? b.min.x : b.max.x, i & 2 == 0 ? b.min.y : b.max.y, i & 4 == 0 ? b.min.z : b.max.z, 1)
+        }
+        let low = corners.reduce(SIMD4<Float>(repeating: .infinity)) { simd_min($0, $1) }
+        let high = corners.reduce(SIMD4<Float>(repeating: -.infinity)) { simd_max($0, $1) }
+        func solid(_ shape: Shape) -> Solid {
+            Solid(shape: shape, x: Double(low.x)...Double(high.x), y: Double(low.y)...Double(high.y))
+        }
         // A part turned only about b1's axis (or flipped to face the back, or stretched along
         // it) keeps its own z along the world's; anything else turns about an axis across it.
-        guard abs(t.columns.2.x) < 1e-4, abs(t.columns.2.y) < 1e-4, t.columns.2.z != 0 else { return .crosswise(at: origin) }
-        let ends = [Double(bounds.min.z), Double(bounds.max.z)].map { origin + Double(t.columns.2.z) * $0 }
+        let alongAxis = abs(t.columns.2.x) < 1e-4 && abs(t.columns.2.y) < 1e-4 && t.columns.2.z != 0
+        let ends = [Double(b.min.z), Double(b.max.z)].map { origin + Double(t.columns.2.z) * $0 }
         let span = ends.min()!...ends.max()!
+        // By name first: the phase sphere's own axis lies along b1's at every new and full moon.
+        // Without the part it sits on, it moves with the depth of its own origin; the case's
+        // wood, built in place with its origin at b1's, with its middle's.
+        if anchors[name] != nil {
+            return solid(.crosswise(at: alongAxis && !span.contains(origin) ? (span.lowerBound + span.upperBound) / 2 : origin))
+        }
+        guard alongAxis else { return solid(.crosswise(at: origin)) }
         // Sizes as drawn: some meshes are a unit length stretched by their transform (the tubes).
-        let size = bounds.max - bounds.min
+        let size = b.max - b.min
         let width = Double(max(size.x * simd_length(t.columns.0), size.y * simd_length(t.columns.1)))
         // A margin, so a sphere, as long as it is wide, isn't tipped either way by rounding.
         let long = span.upperBound - span.lowerBound > width + Depths.touching
-        return long || isJoining(name) ? .joining(span) : .layer(span)
+        return solid(long || isJoining(name) ? .joining(span) : .layer(span))
     }
 
     /// The kinds of part that join layers, by the last word of their names in `Connections`
@@ -125,69 +189,149 @@ struct ExplodedView: Equatable {
         return [words.first, words.last].contains { $0.map { joiningKinds.contains(String($0)) } ?? false }
     }
 
-    /// The map from assembled depth to exploded depth, from the layers' spans.
+    /// Where each depth goes when the parts come apart, from the layer parts drawn.
     struct Depths {
-        /// Each layer's span and how far it moves, from the back (lowest z) to the front.
+        /// Each layer's span (all its parts' together) and how far it moves, from the back
+        /// (lowest z) to the front. Two neighbors' spans may overlap assembled, by less than
+        /// `sharing`; apart, they are clear of each other.
         let layers: [(span: ClosedRange<Double>, shift: Double)]
+        /// Each layer part with the layer it is in.
+        private let members: [(solid: Solid, layer: Int)]
+        private let layerOf: [ClosedRange<Double>: Int]
+        /// The layers' spans cut where neighbors overlap, so every depth lies in one at most:
+        /// what a part that belongs to no layer is moved by (`depth`).
+        private let cores: [ClosedRange<Double>]
+        private let joining: [Solid]
 
         /// Depths closer than this (millimeters) touch: rounding to single precision moves a face
         /// by about a millionth of a millimeter.
         static let touching = 1e-3
 
-        init(layers spans: [ClosedRange<Double>], shift: Double) {
-            // Spans that overlap (by more than a rounding error) are one layer; spans that only
-            // touch stay two, so stacked gears come apart.
-            var merged: [ClosedRange<Double>] = []
-            for span in spans.sorted(by: { $0.lowerBound < $1.lowerBound }) {
-                if let last = merged.last, span.lowerBound < last.upperBound - Self.touching {
-                    merged[merged.count - 1] = last.lowerBound...max(last.upperBound, span.upperBound)
-                } else {
-                    merged.append(span)
-                }
+        /// Whether a layer part of span `part` shares depth with a layer of span `layer`.
+        static func share(_ part: ClosedRange<Double>, _ layer: ClosedRange<Double>) -> Bool {
+            let common = min(part.upperBound, layer.upperBound) - max(part.lowerBound, layer.lowerBound)
+            guard common > touching else { return false }
+            let thinner = min(part.upperBound - part.lowerBound, layer.upperBound - layer.lowerBound)
+            return thinner < ExplodedView.marking || common >= ExplodedView.sharing * thinner
+        }
+
+        init(layers parts: [Solid], joining: [Solid] = [], amount: Double) {
+            // From the back forward by their back faces, each part joins the layer before it if
+            // it shares depth with it, or starts the next. In that order a part wholly behind
+            // another is never in a layer in front of it, and a deep part (the Moon phase
+            // cylinder) comes before what stands inside its depth, which then goes with it.
+            func span(_ solid: Solid) -> ClosedRange<Double> {
+                if case .layer(let span) = solid.shape { span } else { 0...0 }
             }
-            // The layer holding the origin stays; failing that, the one nearest it.
-            let still = merged.indices.min(by: { Self.distance(merged[$0], 0) < Self.distance(merged[$1], 0) }) ?? 0
-            layers = merged.enumerated().map { ($1, Double($0 - still) * shift) }
+            let sorted = parts.sorted {
+                let a = span($0), b = span($1)
+                return (a.lowerBound, a.upperBound) < (b.lowerBound, b.upperBound)
+            }
+            var spans: [ClosedRange<Double>] = [], members: [(Solid, Int)] = [], layerOf: [ClosedRange<Double>: Int] = [:]
+            for part in sorted {
+                let s = span(part)
+                if let last = spans.last, Self.share(s, last) {
+                    spans[spans.count - 1] = min(last.lowerBound, s.lowerBound)...max(last.upperBound, s.upperBound)
+                } else {
+                    spans.append(s)
+                }
+                members.append((part, spans.count - 1))
+                layerOf[s] = spans.count - 1
+            }
+            var cores = spans
+            for k in cores.indices.dropFirst() where cores[k].lowerBound < cores[k - 1].upperBound {
+                let middle = (cores[k].lowerBound + cores[k - 1].upperBound) / 2
+                let cut = max(cores[k - 1].lowerBound, min(cores[k].upperBound, middle))
+                cores[k - 1] = cores[k - 1].lowerBound...cut
+                cores[k] = cut...cores[k].upperBound
+            }
+            // Each layer moves on from the one behind it by the gap and whatever depth the two
+            // shared, so fully apart the gap is clear between them. The layer holding the origin stays;
+            // failing that, the one nearest it.
+            var moved = [0.0]
+            for k in spans.indices.dropFirst() {
+                moved.append(moved[k - 1] + amount * (ExplodedView.gap + max(0, spans[k - 1].upperBound - spans[k].lowerBound)))
+            }
+            let still = cores.indices.min(by: { Self.distance(cores[$0], 0) < Self.distance(cores[$1], 0) }) ?? 0
+            layers = spans.indices.map { (spans[$0], moved[$0] - moved[still]) }
+            self.members = members
+            self.layerOf = layerOf
+            self.cores = cores
+            self.joining = joining
         }
 
         private static func distance(_ span: ClosedRange<Double>, _ z: Double) -> Double {
             span.contains(z) ? 0 : min(abs(span.lowerBound - z), abs(span.upperBound - z))
         }
 
-        /// Where depth `z` goes: moved with its layer, or between two layers stretched evenly.
+        /// Where depth `z` goes, for a part in no layer: moved with the layer it lies in, or
+        /// between two layers stretched evenly.
         func depth(_ z: Double) -> Double {
-            guard let first = layers.first, let last = layers.last else { return z }
-            if z <= first.span.upperBound { return z + first.shift }
-            if z >= last.span.lowerBound { return z + last.shift }
-            for (below, above) in zip(layers, layers.dropFirst()) {
-                if z <= below.span.upperBound { return z + below.shift }
-                if z < above.span.lowerBound {
-                    let from = below.span.upperBound, to = above.span.lowerBound
+            guard let first = cores.first, let last = cores.last else { return z }
+            if z <= first.upperBound { return z + layers[0].shift }
+            if z >= last.lowerBound { return z + layers[layers.count - 1].shift }
+            for k in cores.indices.dropLast() {
+                if z <= cores[k].upperBound { return z + layers[k].shift }
+                if z < cores[k + 1].lowerBound {
+                    let from = cores[k].upperBound, to = cores[k + 1].lowerBound
                     let fraction = (z - from) / (to - from)
-                    return z + below.shift + fraction * (above.shift - below.shift)
+                    return z + layers[k].shift + fraction * (layers[k + 1].shift - layers[k].shift)
                 }
             }
-            return z + last.shift
+            return z + layers[layers.count - 1].shift
         }
 
-        /// The world-space change that takes a part of this shape to its exploded depth: a move
-        /// along z, and for a joining part a stretch along z too.
-        func stretch(_ shape: Shape) -> simd_float4x4 {
+        /// The layers a joining part meets, with how far the parts it meets there reach: those
+        /// it reaches in depth (touching counts: a pillar stands on b1's face) and crosses seen
+        /// along the axis. A gear turning beside an arbor at the depth of the arbor's end isn't met.
+        private func met(by part: Solid, _ span: ClosedRange<Double>) -> (layers: ClosedRange<Int>, reach: ClosedRange<Double>)? {
+            var found: (layers: ClosedRange<Int>, reach: ClosedRange<Double>)?
+            for member in members {
+                guard case .layer(let other) = member.solid.shape, other.lowerBound <= span.upperBound + Self.touching,
+                      span.lowerBound <= other.upperBound + Self.touching, part.crosses(member.solid) else { continue }
+                let (l, r) = found ?? (member.layer...member.layer, other)
+                found = (min(l.lowerBound, member.layer)...max(l.upperBound, member.layer),
+                         min(r.lowerBound, other.lowerBound)...max(r.upperBound, other.upperBound))
+            }
+            return found
+        }
+
+        /// Whether a joining part's end at depth `z` is free: no other joining part is there.
+        private func isFree(_ part: Solid, endAt z: Double) -> Bool {
+            !joining.contains { other in
+                guard other != part, case .joining(let span) = other.shape else { return false }
+                return span.lowerBound <= z + Self.touching && z - Self.touching <= span.upperBound && part.crosses(other)
+            }
+        }
+
+        /// Where a joining part's two ends go. An end in or on a layer part it meets moves with
+        /// that part's layer: a pillar standing on b1 still stands on it. An end that stands
+        /// free past the last part it meets (an arbor's end through the Strap) moves with that
+        /// part's layer too, so it keeps its length. Any other end (one that carries another
+        /// joining part, a bracket's top under its arbor) goes by `depth`, as that part's does.
+        private func ends(of part: Solid, _ span: ClosedRange<Double>) -> (low: Double, high: Double) {
+            guard let met = met(by: part, span) else { return (depth(span.lowerBound), depth(span.upperBound)) }
+            let low = span.lowerBound >= met.reach.lowerBound - Self.touching || isFree(part, endAt: span.lowerBound)
+                ? span.lowerBound + layers[met.layers.lowerBound].shift : depth(span.lowerBound)
+            let high = span.upperBound <= met.reach.upperBound + Self.touching || isFree(part, endAt: span.upperBound)
+                ? span.upperBound + layers[met.layers.upperBound].shift : depth(span.upperBound)
+            // One end with a layer and the other by `depth` can cross where two layers shared
+            // depth assembled: then both go by `depth`, which never turns a part round.
+            return high >= low ? (low, high) : (depth(span.lowerBound), depth(span.upperBound))
+        }
+
+        /// The world-space change that takes a part to its exploded depth: a move along z, and
+        /// for a joining part a stretch along z too.
+        func stretch(_ part: Solid) -> simd_float4x4 {
             var change = matrix_identity_float4x4
-            switch shape {
+            switch part.shape {
             case .layer(let span):
-                // By its middle: its ends may touch the next layer.
                 let middle = (span.lowerBound + span.upperBound) / 2
-                change.columns.3.z = Float(depth(middle) - middle)
+                change.columns.3.z = Float(layerOf[span].map { layers[$0].shift } ?? depth(middle) - middle)
             case .crosswise(let z):
                 change.columns.3.z = Float(depth(z) - z)
             case .joining(let span):
-                // An end on a layer's face stays on it: a pillar standing on b1 still stands on it
-                // though the layer beside b1 begins at the same depth.
-                let below = layers.last { abs($0.span.upperBound - span.lowerBound) < Self.touching }
-                let above = layers.first { abs($0.span.lowerBound - span.upperBound) < Self.touching }
-                let low = below.map { $0.span.upperBound + $0.shift } ?? depth(span.lowerBound)
-                let high = above.map { $0.span.lowerBound + $0.shift } ?? depth(span.upperBound)
+                let (low, high) = ends(of: part, span)
                 let length = span.upperBound - span.lowerBound
                 let scale = length > 0 ? (high - low) / length : 1
                 change.columns.2.z = Float(scale)

@@ -46,6 +46,7 @@ import Renderer
             let table = Dictionary(Connections.all(options).map { ($0.part, $0) }, uniquingKeysWith: { first, _ in first })
             for output in Trains.Output.allCases where output.isFitted(options) {
                 let drawn = Trains.drawn(output, options: options)
+                #expect(drawn.contains("mean Sun bar") == drawn.contains(Connections.barFork), "\(output): the bar without its forked end")
                 for part in drawn {
                     guard let holder = table[part]?.heldBy else { continue }
                     #expect(drawn.contains(holder) || plates.contains(holder), "\(output): \(part) on \(holder), not drawn")

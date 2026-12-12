@@ -98,7 +98,7 @@ import Testing
     @Test(arguments: LetteringLanguage.allCases) func everyLetterIsOnTheCoverClearOfItsCatches(language: LetteringLanguage) {
         let cover = Case.backCover, clear = BackDialLayout.engravingClearance
         let catches = Case.backCoverCatches.map { c -> (ClosedRange<Double>, ClosedRange<Double>) in
-            let ps = CaseShape.backCoverCatch(c).positions
+            let pieces = CaseShape.backCoverCatch(c), ps = pieces.bearing.positions + pieces.bolt.positions
             return ((Double(ps.map(\.x).min()!) - clear)...(Double(ps.map(\.x).max()!) + clear),
                     (Double(ps.map(\.y).min()!) - clear)...(Double(ps.map(\.y).max()!) + clear))
         }

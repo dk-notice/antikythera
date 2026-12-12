@@ -46,6 +46,7 @@ public final class FrameRenderer {
     private var meshes: [GPUMesh] = []
     /// Each uploaded mesh's box in its own frame, by handle (`bounds(of:)`).
     private var meshBounds: [(min: SIMD3<Float>, max: SIMD3<Float>)] = []
+    private var meshReaches: [Float] = []
     /// The resolved high-range image for each target size in use, reused frame to frame.
     private var resolvedTargets: [SIMD2<Int>: MTLTexture] = [:]
 
@@ -87,6 +88,7 @@ public final class FrameRenderer {
     /// Copies a mesh to the GPU once; draw it by its handle in any later frame.
     public func upload(_ mesh: Mesh) throws -> MeshHandle {
         meshes.append(try GPUMesh(mesh, device: device))
+        meshReaches.append(mesh.positions.reduce(0) { max($0, simd_length(SIMD2($1.x, $1.y))) })
         meshBounds.append(mesh.positions.dropFirst().reduce((mesh.positions[0], mesh.positions[0])) {
             (simd_min($0.0, $1), simd_max($0.1, $1))
         })
@@ -97,6 +99,13 @@ public final class FrameRenderer {
     /// (step 19a) works out from it how deep each part is.
     public func bounds(of handle: MeshHandle) -> (min: SIMD3<Float>, max: SIMD3<Float>) {
         meshBounds[handle.index]
+    }
+
+    /// How far a mesh reaches from its own z axis (millimeters): the circle a part sweeps as it
+    /// turns about that axis, which its box overstates at the corners (step 44, the check of
+    /// the turning parts against the case).
+    public func reach(of handle: MeshHandle) -> Float {
+        meshReaches[handle.index]
     }
 
     /// Every mesh uploaded so far, by handle.

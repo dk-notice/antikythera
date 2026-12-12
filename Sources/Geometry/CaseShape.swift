@@ -3,28 +3,33 @@ import Mechanism
 import simd
 
 /// The case's parts as solids (`Case`, step 23a), each built where it stands in the scene, so it
-/// is drawn with no offset: the box (four walls, the right one with the crank's hole, and the
-/// back plate's ledge), the Main Plate's battens, the rails behind the Parapegma Plates, and the
+/// is drawn with no offset: the box (four walls, the right one with the crank's hole), the
+/// back plate's ledge, the Main Plate's battens, the rails behind the Parapegma Plates, and the
 /// Dial Plate's catches with their bearings on the Parapegma Plates; and the covers (step 23b):
 /// the Back Cover with its catches, and the Front Cover's plate and moulding. The rivets are
 /// shafts (`ShaftShape`).
 public enum CaseShape {
-    /// The box: top and bottom walls the whole width, with the slots the Back Cover's bolts run
-    /// into, the side walls between them, and the ledge inside in front of the back plate.
-    /// Touching closed solids.
+    /// The box's four walls: top and bottom the whole width, with the slots the Back Cover's
+    /// bolts run into, and the side walls between them. Touching closed solids.
     public static func box() -> Mesh {
         let o = Case.outside, i = Case.inside, depth = Case.depth
         var mesh = slottedWall(side: 1)
         mesh.append(slottedWall(side: -1))
         mesh.append(slab(x: o.minX...i.minX, y: i.minY...i.maxY, z: depth))
         mesh.append(rightWall())
+        return mesh
+    }
+
+    /// The ledge round the box's inside, in front of the back plate: a mesh of its own, so the
+    /// exploded view can take it out of the walls with the back plate (step 44).
+    public static func ledge() -> Mesh {
+        let i = Case.inside
         let ledge = Outline(outer: Outline.rectangle(minX: i.minX, maxX: i.maxX, minY: i.minY, maxY: i.maxY),
                             holes: [Outline.rectangle(minX: i.minX + Case.ledgeWidth, maxX: i.maxX - Case.ledgeWidth,
                                                       minY: i.minY + Case.ledgeWidth, maxY: i.maxY - Case.ledgeWidth).reversed()])
         let span = Case.ledgeSpan
-        mesh.append(Extrusion.mesh(of: ledge, thickness: span.upperBound - span.lowerBound)
-            .moved(by: SIMD3(0, 0, Float((span.lowerBound + span.upperBound) / 2))))
-        return mesh
+        return Extrusion.mesh(of: ledge, thickness: span.upperBound - span.lowerBound)
+            .moved(by: SIMD3(0, 0, Float((span.lowerBound + span.upperBound) / 2)))
     }
 
     /// The right wall, with the round hole the crank's axle turns in: plain slabs round a small
@@ -94,35 +99,41 @@ public enum CaseShape {
         return mesh
     }
 
+    /// A Back Cover catch: the same, its button on the cover's back face and its bolt on the inside
+    /// face, running past the cover's top or bottom edge into a slot in the wall. In two meshes
+    /// (step 44): the bearing's cheeks, fixed to the cover, and the button with its bolt, which
+    /// the exploded view slides back out of the slot.
+    public static func backCoverCatch(_ c: Case.Catch) -> (bearing: Mesh, bolt: Mesh) {
+        sliding(c, edge: Case.backCoverEdge(side: c.side), button: Case.backCoverButtonSpan, bolt: Case.backCoverBoltSpan)
+    }
+
     /// A Dial Plate catch: the thumb button on the plate's front, the bolt on its back reaching
     /// past the edge, and the bearing's cheeks either side of the bolt. The button's shaft, inside
     /// the plate, isn't drawn.
     public static func dialPlateCatch(_ c: Case.Catch) -> Mesh {
-        sliding(c, edge: c.side * Case.dialEdge, button: Case.buttonSpan, bolt: Case.boltSpan)
-    }
-
-    /// A Back Cover catch: the same, its button on the cover's back face and its bolt on the inside
-    /// face, running past the cover's top or bottom edge into a slot in the wall.
-    public static func backCoverCatch(_ c: Case.Catch) -> Mesh {
-        sliding(c, edge: Case.backCoverEdge(side: c.side), button: Case.backCoverButtonSpan, bolt: Case.backCoverBoltSpan)
+        let (bearing, bolt) = sliding(c, edge: c.side * Case.dialEdge, button: Case.buttonSpan, bolt: Case.boltSpan)
+        var mesh = bolt
+        mesh.append(bearing)
+        return mesh
     }
 
     /// A sliding catch on a plate's top edge (`c.side` +1) or bottom edge (−1), the edge at height
-    /// `edge`: the button and the bolt with its bearing's cheeks at their depths.
-    static func sliding(_ c: Case.Catch, edge: Double, button: ClosedRange<Double>, bolt: ClosedRange<Double>) -> Mesh {
+    /// `edge`: the bearing's cheeks, and the button and the bolt, at their depths.
+    static func sliding(_ c: Case.Catch, edge: Double, button: ClosedRange<Double>, bolt: ClosedRange<Double>) -> (bearing: Mesh, bolt: Mesh) {
         func y(_ fromEdge: Double, _ toEdge: Double) -> ClosedRange<Double> {
             // Distances in from the edge (negative: past it), turned into y.
             let a = edge - c.side * fromEdge, b = edge - c.side * toEdge
             return min(a, b)...max(a, b)
         }
-        var mesh = ShaftShape.mesh(radius: Case.buttonRadius, length: button.upperBound - button.lowerBound)
+        var sliding = ShaftShape.mesh(radius: Case.buttonRadius, length: button.upperBound - button.lowerBound)
             .moved(by: SIMD3(Float(c.x), Float(edge - c.side * Case.buttonFromEdge), Float((button.lowerBound + button.upperBound) / 2)))
         let w = Case.boltWidth / 2
-        mesh.append(slab(x: (c.x - w)...(c.x + w), y: y(Case.boltFromEdge, -Case.boltPast), z: bolt))
+        sliding.append(slab(x: (c.x - w)...(c.x + w), y: y(Case.boltFromEdge, -Case.boltPast), z: bolt))
+        var bearing = Mesh()
         for cheek in cheeks(c) {
-            mesh.append(slab(x: cheek, y: y(Case.dialBearing.upperBound, Case.dialBearing.lowerBound), z: bolt))
+            bearing.append(slab(x: cheek, y: y(Case.dialBearing.upperBound, Case.dialBearing.lowerBound), z: bolt))
         }
-        return mesh
+        return (bearing, sliding)
     }
 
     /// The Back Cover: a plain plate in the case's back.

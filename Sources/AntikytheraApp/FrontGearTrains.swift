@@ -190,7 +190,7 @@ struct FrontGearTrains {
         // The bar's end: a cheek either side of the block and the piece joining them over its
         // top, built at their depths (placed at z = 0). The pin, lost, is reconstructed from
         // the block's hole: bronze, as the pillars' pins.
-        barFork = Part(mesh: try renderer.upload(MeanSunBarShape.fork()), z: 0, material: .paleBronze, name: "mean Sun bar")
+        barFork = Part(mesh: try renderer.upload(MeanSunBarShape.fork()), z: 0, material: .paleBronze, name: Connections.barFork)
         barPin = Part(mesh: try renderer.upload(ShaftShape.crosswise(radius: FrontGearLayout.barPinDiameter / 2,
                                                                      length: FrontGearLayout.barPinLength)),
                       z: FrontGearLayout.barPinMiddle, material: .bronze, name: Connections.barPin)

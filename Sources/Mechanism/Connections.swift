@@ -125,6 +125,9 @@ public enum Connections {
     public static let r1ArborPin = "r1 arbor pin"
     /// The pin that fixes the mean Sun's bar to Spoke D's block (step 38).
     public static let barPin = "mean Sun bar pin"
+    /// The bar's forked end astride Spoke D's block: one piece with the bar, named apart since
+    /// it stands as deep as the block, across every layer between b1 and the bar (step 44).
+    public static let barFork = "mean Sun bar fork"
     public static let venusDiskRivet = "Venus disk rivet"
     public static let dPlateLetters = "D-plate letters"
     /// The retaining pin through a pillar's pierced end (step 36).
@@ -151,6 +154,9 @@ public enum Connections {
         // holders ends at it, or at a gap.
         part("case", .caseWood, .fixed, nil)
         part("Main Plate batten", .batten, .fixed, "case")
+        // The strip round the box's inside that the back plate sits against, part of the box:
+        // named apart so the exploded view can take it out with the back plate (step 44).
+        part("Back Plate ledge", .caseWood, .fixed, "case")
         part("Parapegma rail", .parapegmaRail, .fixed, "case")
         part("Parapegma rivet", .parapegmaRivet, .fixed, "Parapegma rail")
         // The catches: the surviving ones named apart from those taken the same (`Case.catchName`).
@@ -272,6 +278,7 @@ public enum Connections {
         part("mean Sun bar", .frontGearing, .turnsWith("pierced block"), "pierced block")
         // The bar's forked end is pinned through the block's hole [F2021-SI §6.2.6] (step 38).
         part(barPin, .blockPin, .turnsWith("pierced block"), "pierced block")
+        part(barFork, .frontGearing, .turnsWith("mean Sun bar"), "mean Sun bar")
         part("central arbor", .moonPointer, .turnsWith("b3"), tube(.fixed))
         part(tube(.meanSun), .frontGearing, .turnsWith("mean Sun bar"), "central arbor")
         part(tube(.nodes), .frontGearing, .turnsWith("Nodes output gear 48"), tube(.meanSun))

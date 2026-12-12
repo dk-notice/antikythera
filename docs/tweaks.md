@@ -91,7 +91,7 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
 - **Pictures from before step 38's moved pin gears** (**Planned: the light session before step
   46**; 2026-12-11, step 38): step 38 re-made `front-gearing.png` and `main-drive-wheel.png`.
   Not re-made, and not checked for how much they differ: the other pictures that show the
-  gearing between b1 and the Strap or the tubes (`exploded-view.png`, `cutaway-view.png`,
+  gearing between b1 and the Strap or the tubes (`cutaway-view.png`,
   `one-train.png`, `labels.png`, `layout-train-moon.svg`). To
   do: re-make each with its page's recipe. Step 39 re-made both `circular-plate` pictures and
   moved the superior planets' gears, which show in the same four pictures and in any drawing
@@ -102,7 +102,8 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   Not re-made: every picture that shows the front's middle or the Front Cover (`front-dial.png`,
   whose caption says so, `ring-markings.png`, `lunar-ring.png`, `planets.png`, `covers.png`,
   `case.png`, `evidence-dials.png`, `front-cover-inscription.png`, `labels.png`,
-  `exploded-view.png`, `cutaway-view.png`, `one-train.png`, `layout-train-moon.svg`, the
+  `cutaway-view.png`, `one-train.png`, `layout-train-moon.svg` (`exploded-view.png` was
+  re-made in step 44), the
   README's picture if it shows the front). To do: re-make each with its page's recipe.
 - **Pictures from before step 42's pointers, stones and rays** (**Planned: the light session
   before step 47**; 2026-12-11, step 42): no docs picture was re-made. Every picture of the

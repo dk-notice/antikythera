@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-11 (step 43 done, Carman & Di Cocco's moon-phase gears; template updated to 9bc78f9; next is step 44)
+Updated: 2026-12-11 (step 44 done, the case in the exploded view; next is step 45)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -57,16 +57,14 @@ Keeping it short without losing anything:
   published thicknesses over thinning gears to reach the CT's 16.2 ± 0.4, 2026-12-11); e3 and
   e4 one piece with k2's bridge on a lug
   ([back-gearing-3d.md](docs/features/back-gearing-3d.md), [frame.md](docs/features/frame.md)).
-  It left the exploded view separating the packed back gears in a few groups, which step 44
-  takes (owner, 2026-12-11). Step 34 done:
+  Step 34 done:
   every gear but b1 a solid disc; e4 a ring eased 0.3 mm to clear k2; f1 at Table S8's size,
   f 0.9 mm nearer e (owner, 2026-12-11: [back-gearing-3d.md](docs/features/back-gearing-3d.md),
   [layout.md](docs/features/layout.md)). It left two parked ideas (`docs/ideas.md`). Step 35 done: each
   spiral pointer on a head cap and bracket as ASCE2014 reconstructs the Metonic one, its tip
   turned down with the arrow pin; the Back Cover 9.1 mm behind the plate, following the
   brackets, so the case is 3.7 mm deeper; all three small pointers' hubs 5.4 mm (owner,
-  2026-12-11: [back-dials-3d.md](docs/features/back-dials-3d.md)). It left one bug, for step 44:
-  the two spiral pointers drawn through each other where the slots end (`docs/bugs.md`). Step 36
+  2026-12-11: [back-dials-3d.md](docs/features/back-dials-3d.md)). Step 36
   done: Spoke D's block, the pillars' pinned ends, Fragment D's arbor at the 2021 figure's
   size, "ME" on the D-plate, Spoke C's bearing ring (owner, 2026-12-11:
   [front-gearing.md](docs/features/front-gearing.md),
@@ -82,9 +80,8 @@ Keeping it short without losing anything:
   Iversen's drawing"). The back half's check passed: the full `scripts/test.sh` and a look at
   every reference picture. Step 38 done, the first of the front half: the gearing between b1 and the
   Strap at the 2021 figures' places and sizes, the nine tubes evenly spaced with 0.5 mm walls
-  (owner, 2026-12-11: [front-gearing.md](docs/features/front-gearing.md)). It left two
-  exploded-view bugs, proposed for step 44 and not yet agreed (`docs/bugs.md`,
-  `docs/plan.md`), and pictures for the light session before step 47 (`docs/tweaks.md`). Step 38a done: `parts only|hide|all` over the
+  (owner, 2026-12-11: [front-gearing.md](docs/features/front-gearing.md)). It left
+  pictures for the light session before step 47 (`docs/tweaks.md`). Step 38a done: `parts only|hide|all` over the
   control channel and `--parts` for `--render`, a debugging aid kept out of the window's panels
   and not saved (recommended, owner OK'd, 2026-12-11:
   [single-parts.md](docs/features/single-parts.md)); with it the D-plate was seen whole, its
@@ -106,7 +103,13 @@ Keeping it short without losing anything:
   Moon phase cylinder with their setting, q1 turned round to face the sphere, every size
   chosen since the paper gives none (proposal OK'd by the owner, 2026-12-11:
   [moon.md](docs/features/moon.md)).
-  Next: step 44 (the case in the exploded view); then the rest of batch 6 and
+  Step 44 done, the first of the whole machine: in the exploded view the case's walls stay as a
+  sleeve and each plate slides out with the wood that holds it, the Back Cover's bolts first
+  sliding back; packed gears come apart in the 2008 diagram's rows; 3 mm between layers; the
+  two spiral pointers meeting where the slots end left as a known limit (owner, 2026-12-11:
+  [exploded-view.md](docs/features/exploded-view.md), [case.md](docs/features/case.md),
+  [back-dials-3d.md](docs/features/back-dials-3d.md)).
+  Next: step 45 (evidence tags corrected); then the rest of batch 6 and
   batch 7 (v1.0), "Ready for release" (`docs/plan.md`).
   Open with the owner, both for the parts audit (step 46), not yet agreed (`docs/plan.md`,
   `docs/ideas.md`): whether it redraws fittings from Price 1974 and Wright 2005 (asked
@@ -121,8 +124,8 @@ Keeping it short without losing anything:
   were added, and when step 41 was (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
   it, or with the light session planned before step 47 or the one before step 51, except the
   GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended, owner
-  OK'd, 2026-12-11), and step 38's two exploded-view bugs, proposed for step 44, and three
-  small matches with FJ2012, proposed for that light session (`docs/tweaks.md`).
+  OK'd, 2026-12-11), and three small matches with FJ2012, proposed for that light session
+  (`docs/tweaks.md`).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
   gave steps 28, 29, 34, 35, 37 and 45; its b1 and Fragment D details are steps 32 and 36.
 - A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
@@ -255,7 +258,12 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   that draws parts of new names joins `PartLabels.optionSets`, or `parts only` won't know them.
 - A new shaft, tube or post no longer than it is wide needs its name's kind in
   `ExplodedView.joiningKinds`, or it becomes a layer and holds layers together in the exploded
-  view (nothing fails; look at a side view).
+  view (nothing fails; look at a side view). A change to the back gears' depths or the spiral
+  pointers' pins keeps `ExplodedViewTests/backGearsComeApartInTheDiagramsRows` passing (layers
+  form at 0.45 of shared depth; the nearest cases are 0.41 and 0.50). A piece named apart from
+  its part only so the exploded view can move it (the bar's fork) is added by hand in
+  `Trains.drawn`, or one-train view drops it (`OneTrainTests/nothingInATrainFloats` holds the
+  fork). A new piece of the case's wood joins `CoverClearanceTests.wood`.
 - The Strap's hole and the D-plate's bearing are cut over r1's axis wherever r1 stands
   (`FrontGearTrains.strapMesh`, `dPlateMesh`; `StrapHoleTests`), and the arbor's tip must end
   inside the Strap (`FragmentDTests`): a step that moves r1 or the Strap's depth keeps both

@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 43 done, the back half with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 44 (the case in the exploded view); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 44 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 45 (evidence tags corrected); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -88,7 +88,7 @@ The back half:
 - **33 — The back layers at the fragment's depths** (owner, 2026-12-11, from the CT pass):
   done (table below). What it found is in step 38 (a 0.02 mm hair between faces kept the
   labels and the exploded view's order test working) and step 44 (the exploded view no
-  longer separates the packed back gears).
+  longer separated the packed back gears; done there).
 - **34 — The back gears as found** (owner, 2026-12-10): done (table below). What it found: on
   the CT e4's rim is about 8 mm wide, not the 6 seen in passing, and a 50-tooth gear inside it
   stands about 24 mm from e, where k1 is drawn at a chosen 26.0; a block shows inside the ring
@@ -96,8 +96,9 @@ The back half:
   CT"). Neither is in a step.
 - **35 — The spiral pointers' cap and bracket** (owner, 2026-12-10): done (table below). What
   it found: the Back Cover stands 3.7 mm further back, so the case is that much deeper, before
-  step 44 checks its clearances; and the two spiral pointers can stand in the same place where
-  the slots end (`docs/bugs.md`), which step 44 takes.
+  step 44 checked its clearances; and the two spiral pointers can stand in the same place where
+  the slots end, left as a known limit in step 44
+  ([back-dials-3d.md](features/back-dials-3d.md)).
 - **36 — b1 and Fragment D in finer detail** (owner, 2026-12-10): done (table below). What it
   found: r1's arbor is 5.2 mm across on [F2021-SI Fig. S14], not the 1.2 mm chosen in step 7c,
   and its end needs a hole in the Strap; both follow r1's place, for step 38. Two things parked
@@ -116,7 +117,7 @@ The front half, from the back forwards:
 - **38 — The gearing between b1 and the Strap as the 2021 text has it** (owner, 2026-12-11,
   from the two research passes): done (table below). What it found: with the two joins a hair
   apart (0.02 mm, as step 33's back gears) the exploded view's order test passes, so its front
-  half was not reworked; step 44 still settles how packed layers come apart. Mercury's idler's
+  half was not reworked; step 44 settled how packed layers come apart. Mercury's idler's
   and pin gear's arbors now end 1.0 mm in front of the Strap, near Spoke B, inside the space of
   the Circular Plate's first layer, which step 39 left to the true Sun's follower
   (`CircularPlateLayoutTests/nothingCollides` has them). Other pictures that show
@@ -125,7 +126,7 @@ The front half, from the back forwards:
   D-plate's round end and its narrowing were seen from behind; its lobe end, the idler's
   bearing and the letters were not, until step 38a drew the plate alone: its whole outline, both
   holes and the letters, which read "ME" from the front; both exploded-view
-  bugs were seen (`docs/bugs.md`).
+  bugs were seen (fixed in step 44).
 - **39 — The superior planets' gears at their full size** (owner, 2026-12-10): done (table
   below). What it found: Video S1 shows the 2021 model's order (every slot gear on the Strap's
   side of its pin gear, Saturn's output nearest the plate), not the layer of each gear, and
@@ -163,23 +164,12 @@ The front half, from the back forwards:
 
 The whole machine:
 
-- **44 — The case in the exploded view** (owner, 2026-12-10: the two case bugs in `docs/bugs.md`,
-  from step 24's review): how the case comes apart, decided in the proposal, so the Main Plate no
-  longer passes through its battens nor the Back Cover's bolts through the walls, and the test that
-  no part passes another extended to the case's parts; and every turning part checked against the
-  case's walls, ledge and battens over `CoverClearanceTests`' dates and options.
-  With it (owner, 2026-12-11, from step 33): **the packed back gears pulled apart.** The view
-  separates parts by depth, and since step 33 the back gears share depth as in the fragment, so
-  the gearing behind the Main Plate comes apart in a few groups, not gear by gear. To settle in
-  the proposal: what separates gears that share depth (the 2008 diagram's rows,
-  `BackLayout.layers`, are at hand; the front's packed layers after step 38 need the same
-  answer), and how the arbors stretch between them. `exploded-view.md` and its picture redone.
-  With it too (recommended, owner OK'd, 2026-12-11; `docs/bugs.md`): the two spiral pointers,
-  which stand in the same place where the slots end while both wait for a reset. To settle in
-  the proposal: what the original did there (nothing published says), or a known limit.
-  - Claude proposed (2026-12-11, step 38's review), not yet agreed: with it, the two
-    exploded-view bugs step 38 left in `docs/bugs.md`: Mercury's arbors stretching past the
-    Strap, and Spoke D's block keeping the first three layers on b1 together.
+- **44 — The case in the exploded view** (owner, 2026-12-10): done (table below). What it
+  found: every turning part drawn but the crank is at least 0.3 mm from the case's wood at the
+  dates and options checked, so nothing moved; the gap between layers went from 4 mm to 3,
+  since with the packed gears in their own layers the whole machine ran off the side view; and
+  n3 and o1, drawn at e4's and f1's depth, stand in row 6's layer, not row 7's
+  ([exploded-view.md](features/exploded-view.md), "Known limits").
 - **45 — Evidence tags corrected** (owner, 2026-12-10, from an outside review; after every
   part exists in its final form, so no tag is set on a part a later step rebuilds): the crank
   axle reconstructed (only a1's socket survives); the r1
@@ -541,6 +531,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 41 | The Moon phase cylinder's two arrangements: by default the 2021 pictures' look, a rod 3.7 mm across from under the dome to the phase sphere on the drum's face, q1 and b0 3.85 mm higher to drive it; as a setting under Alternative reconstructions (`--moon-cylinder wright`), step 40's cylinder as Wright found it in Fragment C; the same 60 mm drum in both, the rod classed hypothetical ([moon-cylinder.md](features/moon-cylinder.md)) |
 | 42 | The front pointers and stones at Fig. 7's sizes: the Moon pointer and the Dragon Hand 68.7 mm out, on the zodiac's degree strokes [FJ2012 §2.8]; the planets' stones 3.6 mm and the opposition stones 1.7 mm; the golden sphere 5 mm in a ring of 16 rays, a part of its own; the Sun's pointer from 35 mm; the Dragon Hand on a disc 36 mm across under the Moon phase cylinder; four arms to a ring ([front-dial.md](features/front-dial.md), [planets.md](features/planets.md)) |
 | 43 | Carman & Di Cocco's moon-phase gears drawn: an input gear on the mean Sun's tube, a pin gear and a slot gear on a stepped stud in the Moon phase cylinder, q1 turned round to face the sphere, in both of the cylinder's arrangements; the Moon's train and the connections run through them ([moon.md](features/moon.md), [moon-cylinder.md](features/moon-cylinder.md)) |
+| 44 | The case in the exploded view: the walls stay as a sleeve and the plates slide out with the wood that holds them (battens, ledge, rails), the Back Cover's bolts sliding back first; packed gears come apart in the 2008 diagram's rows; an arbor's free end keeps its length and Spoke D's block holds no layers together; every turning part but the crank checked against the case's wood; the two spiral pointers meeting at the slots' end left as a known limit ([exploded-view.md](features/exploded-view.md), [case.md](features/case.md)) |
 
 ## Batch-end checks
 
