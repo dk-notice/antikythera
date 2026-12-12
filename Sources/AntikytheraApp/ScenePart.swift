@@ -1,5 +1,6 @@
 import Mechanism
 import Renderer
+import simd
 
 /// A part as the scene draws it, with its name in Mechanism's `Connections` (what drives it,
 /// what holds it) and how well it is attested (`Evidence`, from the same entry), so the evidence
@@ -11,6 +12,10 @@ struct ScenePart {
     /// A gear's label (step 20b), drawn where the gear is: in the same place, turned, exploded and
     /// left out with it.
     var label: MeshHandle?
+    /// For a catch's bolt: how far it slides to let go of what it is bolted into (world
+    /// millimeters). Always drawn engaged, but for the exploded view, which draws it back
+    /// before the Back Cover leaves the case (step 44).
+    var drawnBack: SIMD3<Float>?
 
     /// The label as drawn: the gear's place, a darker shade of its material (`GearLabels`).
     var labelItem: DrawItem? {

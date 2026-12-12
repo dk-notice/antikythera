@@ -19,16 +19,16 @@ import simd
     ]
     static let later = CalendarDate(year: -100, month: 3, day: 1)!.moment
 
-    /// Each part's shape and span, before and after exploding the same parts.
+    /// Each part's shape, span and box seen along the axis, before and after exploding the same parts.
     static func shapes(_ scene: MechanismScene, _ renderer: FrameRenderer, at moment: Moment, options: ReconstructionOptions,
-                       train: Trains.Output?, amount: Double) -> [(name: String, before: ExplodedView.Shape, after: ExplodedView.Shape)] {
+                       train: Trains.Output?, amount: Double) -> [(name: String, before: ExplodedView.Solid, after: ExplodedView.Solid)] {
         // With the tint, so the inscriptions' restored letters come apart too (step 27e).
         let parts = scene.shownParts(at: moment, plates: Set(Plate.allCases), options: options, evidence: EvidenceView(tint: true),
                                      train: train, exploded: .assembled)
         let exploded = ExplodedView(amount: amount).parts(parts, bounds: renderer.bounds)
         return zip(parts, exploded).map {
-            ($0.name, ExplodedView.shape(of: $0.item, named: $0.name, bounds: renderer.bounds(of: $0.item.mesh)),
-             ExplodedView.shape(of: $1.item, named: $1.name, bounds: renderer.bounds(of: $1.item.mesh)))
+            ($0.name, ExplodedView.solid(of: $0.item, named: $0.name, bounds: renderer.bounds(of: $0.item.mesh)),
+             ExplodedView.solid(of: $1.item, named: $1.name, bounds: renderer.bounds(of: $1.item.mesh)))
         }
     }
 
@@ -37,6 +37,18 @@ import simd
         case .layer(let span), .joining(let span): span
         case .crosswise: nil
         }
+    }
+
+    static func isLayer(_ solid: ExplodedView.Solid) -> Bool {
+        if case .layer = solid.shape { true } else { false }
+    }
+
+    /// The whole machine fully apart, every plate and cover shown: each part as assembled and as
+    /// moved, by name (the first of a name).
+    static func apart(_ scene: MechanismScene, _ renderer: FrameRenderer, options: ReconstructionOptions = .standard,
+                      amount: Double = 1) -> (assembled: [ScenePart], apart: [ScenePart]) {
+        let assembled = scene.shownParts(at: later, plates: Set(Plate.allCases), options: options, exploded: .assembled)
+        return (assembled, ExplodedView(amount: amount).parts(assembled, bounds: renderer.bounds))
     }
 
     /// Every part drawn at 0 is exactly where it is assembled.
@@ -59,14 +71,14 @@ import simd
                     let label = "\(train?.rawValue ?? "all"), \(options.moonPhase), \(options.calendarRing)"
                     let shapes = Self.shapes(scene, renderer, at: moment, options: options, train: train, amount: 1)
 
-                    let after = ExplodedView.Depths(layers: shapes.compactMap { if case .layer(let s) = $0.after { s } else { nil } }, shift: 0)
-                    let before = ExplodedView.Depths(layers: shapes.compactMap { if case .layer(let s) = $0.before { s } else { nil } }, shift: 0)
+                    let after = ExplodedView.Depths(layers: shapes.map(\.after).filter(Self.isLayer), amount: 0)
+                    let before = ExplodedView.Depths(layers: shapes.map(\.before).filter(Self.isLayer), amount: 0)
                     #expect(after.layers.count == before.layers.count, "\(label): layers merged or split")
                     for (a, b) in zip(after.layers, after.layers.dropFirst()) {
                         #expect(b.span.lowerBound - a.span.upperBound >= ExplodedView.gap - 1e-3, "\(label): layers \(a.span), \(b.span)")
                     }
 
-                    let spans = shapes.compactMap { s in Self.span(s.before).map { (s.name, $0, Self.span(s.after)!) } }
+                    let spans = shapes.compactMap { s in Self.span(s.before.shape).map { (s.name, $0, Self.span(s.after.shape)!, s.before) } }
                     for (i, p) in spans.enumerated() {
                         for q in spans[(i + 1)...] {
                             if p.1.upperBound <= q.1.lowerBound { #expect(p.2.upperBound <= q.2.lowerBound + 1e-3, "\(label): \(p.0) passed \(q.0)") }
@@ -74,12 +86,14 @@ import simd
                         }
                     }
                     for joining in shapes {
-                        guard case .joining(let was) = joining.before, case .joining(let now) = joining.after else { continue }
+                        guard case .joining(let was) = joining.before.shape, case .joining(let now) = joining.after.shape else { continue }
                         // Ends that touch count, within a rounding error: a post ends on its gear's face.
                         func reaches(_ a: ClosedRange<Double>, _ b: ClosedRange<Double>) -> Bool {
                             a.lowerBound <= b.upperBound + 1e-3 && b.lowerBound <= a.upperBound + 1e-3
                         }
-                        for other in spans where other.0 != joining.name && reaches(was, other.1) {
+                        // Only what it crosses seen along the axis: a gear turning beside an
+                        // arbor's end, at the same depth, isn't on it (step 44).
+                        for other in spans where other.0 != joining.name && reaches(was, other.1) && joining.before.crosses(other.3) {
                             #expect(reaches(now, other.2), "\(label): \(joining.name) no longer reaches \(other.0)")
                         }
                     }
@@ -161,27 +175,132 @@ import simd
         }
     }
 
-    /// The case stays where it is when the parts come apart (step 23a), with its battens and
-    /// rails: the crank's hole stays on the axle, and the plates and gearing come out of it front
-    /// and back. The catches and rivets go with their plates, and the plates do come out.
-    @Test func caseStaysAndItsFixingsGoWithTheirPlates() throws {
+    /// The case's walls stay where they are when the parts come apart, a sleeve round b1 and the
+    /// crank (steps 23a, 44), and the plates slide out of it front and back, each with the wood
+    /// and the fixings that hold it: the battens with the Main Plate, the ledge with the back
+    /// plate, the rails, rivets and bearings with the Parapegma Plates, the catches with the
+    /// Dial Plate and the Back Cover, the moulding with the Front Cover.
+    @Test func wallsStayAndEveryPlateTakesWhatHoldsIt() throws {
         let (renderer, scene) = try SharedScene.get()
-        let assembled = scene.shownParts(at: Self.later, plates: Set(Plate.allCases), exploded: .assembled)
-        let apart = ExplodedView(amount: 1).parts(assembled, bounds: renderer.bounds)
+        let (assembled, apart) = Self.apart(scene, renderer)
         func z(_ name: String, _ parts: [ScenePart]) -> Float { parts.first { $0.name == name }!.item.transform.columns.3.z }
-        for name in ["case", "Main Plate batten", "Parapegma rail", "a1", "crank axle"] {
+        for name in ["case", "a1", "crank axle"] {
             #expect(z(name, apart) == z(name, assembled), "\(name) stays")
         }
         #expect(z("Parapegma Plate", apart) > z("Parapegma Plate", assembled) + 1, "the front plates come out of the box")
         #expect(z("Back Plate", apart) < z("Back Plate", assembled) - 1, "the back plate comes out of the box")
+        #expect(z("Main Plate", apart) < z("Main Plate", assembled) - 1, "the Main Plate goes back")
         // The covers come off first, beyond the plates (step 23b).
         #expect(z("Front Cover", apart) - z("Front Cover", assembled) > z("Parapegma Plate", apart) - z("Parapegma Plate", assembled))
         #expect(z("Back Cover", apart) - z("Back Cover", assembled) < z("Back Plate", apart) - z("Back Plate", assembled))
-        for (name, plate) in [("Dial Plate catch", "Dial Plate"), ("Dial Plate catch, lower left", "Dial Plate"),
+        for (name, plate) in [("Main Plate batten", "Main Plate"), ("Back Plate ledge", "Back Plate"), ("Parapegma rail", "Parapegma Plate"),
+                              ("Dial Plate catch", "Dial Plate"), ("Dial Plate catch, lower left", "Dial Plate"),
                               ("Parapegma catch bearing", "Parapegma Plate"), ("Parapegma catch bearing, upper right", "Parapegma Plate"),
                               ("Parapegma rivet", "Parapegma Plate"),
                               ("Back Cover catch", "Back Cover"), ("Back Cover catch, bottom right", "Back Cover"), ("Front Cover moulding", "Front Cover")] {
             #expect(abs((z(name, apart) - z(plate, apart)) - (z(name, assembled) - z(plate, assembled))) < 1e-3, "\(name)")
+        }
+    }
+
+    /// Coming apart, nothing goes through the wood (step 44; until then the Main Plate went back
+    /// through its battens into the ledge, and the Back Cover's bolts through the walls behind
+    /// their slots). At each amount, no part stands inside a wall, the ledge, a batten or a rail
+    /// that it didn't stand in assembled (the crank's axle stays in its hole), and the Back
+    /// Cover's bolts, drawn back, are out of the walls.
+    @Test func nothingPassesThroughTheWoodComingApart() throws {
+        let (renderer, scene) = try SharedScene.get()
+        let wood: Set = ["case", "Back Plate ledge", "Main Plate batten", "Parapegma rail"]
+        for amount in [ExplodedView.boltsBackBy, 0.3, 1] {
+            let (assembled, apart) = Self.apart(scene, renderer, amount: amount)
+            func moved(_ name: String) -> Double {
+                Double(apart.first { $0.name == name }!.item.transform.columns.3.z - assembled.first { $0.name == name }!.item.transform.columns.3.z)
+            }
+            let before = CoverClearanceTests.wood(), after = CoverClearanceTests.wood(moved: moved)
+            var compared = 0
+            for (was, now) in zip(assembled, apart) where !wood.contains(was.name) {
+                let a = CoverClearanceTests.box(was, renderer), b = CoverClearanceTests.box(now, renderer)
+                for (old, new) in zip(before, after) {
+                    let wasIn = old.depth(in: a), isIn = new.depth(in: b)
+                    compared += 1
+                    if now.drawnBack != nil {
+                        #expect(isIn < 0.01, "\(now.name)'s bolt is \(isIn) mm into the \(new.name) at \(amount)")
+                    } else if wasIn < 0.01 {
+                        #expect(isIn < 0.01, "\(now.name) is \(isIn) mm into the \(new.name) at \(amount)")
+                    }
+                }
+            }
+            #expect(compared > 1000)
+        }
+    }
+
+    /// Fragment A's gears lie packed face to face and staggered, each sharing some depth with
+    /// its neighbors (step 33). Apart, the back gearing stands in as many layers as the 2008
+    /// diagram has rows [F2008-SI Fig. 14], in the rows' order: of two back gears, the one in
+    /// the higher row is never in front, two that mesh are at one depth, and two on one arbor
+    /// never are. (Not every gear is in its own row's layer: n3, o1 and m3, off Fragment A's
+    /// CT, are drawn at the depth of the gears they mesh with.) A plate's engraving, 0.01 mm
+    /// into it, still goes with the plate, and the spiral pointers, whose pins ride in the back
+    /// plate's slots, with the back plate.
+    @Test func backGearsComeApartInTheDiagramsRows() throws {
+        let (renderer, scene) = try SharedScene.get()
+        let (assembled, apart) = Self.apart(scene, renderer)
+        func moved(_ name: String) throws -> Double {
+            let i = try #require(assembled.firstIndex { $0.name == name }, "\(name) isn't drawn")
+            return Double(apart[i].item.transform.columns.3.z - assembled[i].item.transform.columns.3.z)
+        }
+        func together(_ a: Double, _ b: Double) -> Bool { abs(a - b) < 1e-3 }
+        let gears = try BackLayout.layers.map { (label: $0.key, row: $0.value, moved: try moved($0.key)) }
+        #expect(gears.count > 30)
+        for (i, g) in gears.enumerated() {
+            for h in gears[(i + 1)...] where g.row != h.row {
+                // A higher row is further back.
+                #expect((g.moved - h.moved) * Double(g.row - h.row) < 1e-3, "\(g.label) and \(h.label) changed places")
+                if g.label.first == h.label.first, g.label.count == 2, h.label.count == 2 {
+                    #expect(!together(g.moved, h.moved), "\(g.label) and \(h.label), on one arbor, stayed together")
+                }
+            }
+        }
+        var depths: [Double] = []
+        for depth in gears.map(\.moved).sorted() where depths.last.map({ !together($0, depth) }) ?? true { depths.append(depth) }
+        #expect(depths.count == Set(gears.map(\.row)).count, "\(depths.count) layers of back gears")
+        for (a, b) in zip(depths, depths.dropFirst()) { #expect(b - a >= ExplodedView.gap - 1e-3) }
+        var meshing = 0
+        for connection in Connections.all() {
+            guard case .meshesWith(let other) = connection.drive, let a = gears.first(where: { $0.label == connection.part }),
+                  let b = gears.first(where: { $0.label == other }) else { continue }
+            meshing += 1
+            #expect(together(a.moved, b.moved), "\(a.label) meshes with \(b.label)")
+        }
+        #expect(meshing > 10)
+        for name in ["back dial scales", "Back Plate Inscription", "Metonic pointer", "Saros pointer"] {
+            #expect(try together(moved(name), moved("Back Plate")), "\(name)")
+        }
+        #expect(try together(moved("Front Cover Inscription"), moved("Front Cover")))
+        #expect(try together(moved("Back Cover Inscription"), moved("Back Cover")))
+    }
+
+    /// An arbor's end that stands past the last part it meets keeps its length: Mercury's two
+    /// arbors end 1.0 mm in front of the Strap apart as assembled, though the true Sun's
+    /// follower turns beside them at that depth (step 38's bug). And Spoke D's block, 5 mm tall,
+    /// stays on b1 with its pin while the three layers of gears beside it come apart, the bar's
+    /// fork going with the bar (the other).
+    @Test func stubsKeepTheirLengthAndSpokeDsBlockHoldsNoLayerTogether() throws {
+        let (renderer, scene) = try SharedScene.get()
+        let (assembled, apart) = Self.apart(scene, renderer)
+        func box(_ name: String, _ parts: [ScenePart]) throws -> (min: SIMD3<Double>, max: SIMD3<Double>) {
+            CoverClearanceTests.box(try #require(parts.first { $0.name == name }, "\(name) isn't drawn"), renderer)
+        }
+        for arbor in [Connections.arbor("Mercury 40"), Connections.arbor("Mercury 20")] {
+            let was = try box(arbor, assembled).max.z - box("Strap", assembled).max.z
+            let now = try box(arbor, apart).max.z - box("Strap", apart).max.z
+            #expect(was > 0.5 && abs(now - was) < 1e-3, "\(arbor) ends \(now) mm past the Strap, \(was) assembled")
+        }
+        func moved(_ name: String) throws -> Double { try box(name, apart).min.z - box(name, assembled).min.z }
+        #expect(try moved("pierced block") == 0 && moved(Connections.barPin) == 0)
+        #expect(try abs(moved(Connections.barFork) - moved("mean Sun bar")) < 1e-3)
+        let layers = try ["b1", "Mercury 72", "Nodes 62", "mean Sun bar"].map(moved)
+        for (behind, front) in zip(layers, layers.dropFirst()) {
+            #expect(front - behind >= ExplodedView.gap - 1e-3, "b1, the 72, the 62 and the bar each a gap or more apart: \(layers)")
         }
     }
 

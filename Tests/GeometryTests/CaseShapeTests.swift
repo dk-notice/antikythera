@@ -43,7 +43,7 @@ import Testing
     @Test func eachBackCoverBoltEndsInItsWallsSlot() {
         let i = Case.inside
         for c in Case.backCoverCatches {
-            let b = Self.bounds(CaseShape.backCoverCatch(c))
+            let b = Self.bounds(CaseShape.backCoverCatch(c).bolt)
             if c.side > 0 {
                 #expect(b.max.y > Float(i.maxY) && b.max.y < Float(i.maxY + Case.slotDepth), "top bolt at x \(c.x) in its slot")
             } else {
