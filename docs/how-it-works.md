@@ -115,10 +115,10 @@ papers behind them), see [research.md](research.md).
 - **Sub-Plate:** a small fixed plate behind the Front Plate; the Circular Plate's fixed 56 is
   riveted to it, and the Date tube turns in it. A bar riveted to the Front Plate's back holds it
   (step 8e, our interpretation).
-- **Ring display:** the front's nested rings (the Moon's disc at the center, then the open
+- **Ring display:** the front's nested rings (the Moon phase cylinder over the center, then the open
   rings of Mercury, Venus, the true Sun, Mars, Jupiter, Saturn and the Date), each ring held by
   arms on its own output tube; `display` in the plates setting shows or hides the rings with
-  everything resting on them, `dome` the Moon's disc and the Earth's dome.
+  everything resting on them, `dome` the Earth's dome.
 - **Fixed gear, pin gear, follower (front):** each front train starts from a gear fixed at the
   center that b1 carries the train round; for Mercury and Venus the last gear (the pin gear)
   carries a pin on a disk, and a slotted arm pivoted on the center (the follower) tracks the pin

@@ -110,7 +110,7 @@ little is cut.
 - `onlyTheCentralArborAndWhatIsFixedOnItIsSolidOnTheAxis`: on the meshes as drawn, no triangle of
   any other part covers a point 0.4 mm off the axis, or any of four points just inside the
   arbor's surface (2.0 mm out), between the arbor's ends, with each option set. Only the central
-  arbor and what is fixed on it (b3, the Moon pointer, the Moon disc) may, so the cut shows the arbor
+  arbor and what is fixed on it (b3, the Moon phase cylinder) may, so the cut shows the arbor
   inside hollow tubes, not one part's metal across another's.
 
 `FrontDialStackTests/b0AndTheDragonHandHaveHolesForWhatPassesThrough` checks b0's and the
@@ -123,7 +123,7 @@ One-off checks:
   own depth (one-off, step 19b).
 - Faults planted to prove the axis test: the Circular Plate's tubes made solid, b1 and b2 without
   their holes, and the allowed list cut to the arbor alone. The test named the five outer tubes,
-  b1, b2, b3, the Moon pointer and the Moon disc (one-off, step 32).
+  b1, b2, b3, the Moon pointer and the Moon disc, as the parts then were (one-off, step 32).
 - The machine cut in half from the side (`--render … --view side --plates none --cutaway half
   --cut-angle 90`, at 7200x4500 and cropped to the axis): one hatched arbor from b3 to the Moon
   pointer inside thin-walled tubes, each gear's cut face stopping at its tube (one-off, step 32).

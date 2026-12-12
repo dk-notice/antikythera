@@ -161,7 +161,7 @@ taken the same at the top [IAM2016 §1.5 (8)]): 314.5 mm tall, from y = −164.5
 
 | Ring | From, to (mm) | Where it comes from |
 |---|---|---|
-| Moon (central disc) | 0 – 34.5 | measured on [F2021 Fig. 7] |
+| Moon (the drum on [F2021 Fig. 7]; the cylinder is drawn at Fragment C's 30.0, [moon-cylinder.md](moon-cylinder.md)) | 0 – 34.5 | measured on [F2021 Fig. 7] |
 | Mercury*, Venus* | 34.5 – 38.9, 38.9 – 43.7 | measured on [F2021 Fig. 7] |
 | Sun* (true Sun) | 43.7 – 49.9 | measured on [F2021 Fig. 7] |
 | Mars*, Jupiter*, Saturn* | 49.9 – 54.8, 54.8 – 59.6, 59.6 – 64.3 | measured on [F2021 Fig. 7] |

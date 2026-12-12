@@ -77,7 +77,7 @@ public enum FrontGearing {
     /// q1 it turns [F2021-SI §6.2.6], and q1's size, since a flat gear meshing a crown gear needs
     /// its tooth size and, with as many teeth, its radius (step 28).
     static let b0 = GearSpec.hypothetical("b0", 20, pitch: bevelPitch)  // [F2021-SI §6.2.6]; size q1's [F2006-SN Notes 3, p.14]
-    /// q1, the phase device's crown gear: 20 teeth [F2021-SI Table S8], set in the Moon pointer
+    /// q1, the phase device's crown gear: 20 teeth [F2021-SI Table S8], set in the Moon phase cylinder
     /// with its axle along it and its teeth facing the center [W2006; F2021-SI §6.2.4]. Its
     /// average outer radius is 5.3 ± 0.2 mm [F2006-SN Notes 3, p.14] (Table S8 gives none for a
     /// contrate gear): drawn at it, the tips at 5.3 mm (step 28).

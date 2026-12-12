@@ -96,6 +96,13 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   do: re-make each with its page's recipe. Step 39 re-made both `circular-plate` pictures and
   moved the superior planets' gears, which show in the same four pictures and in any drawing
   of Mars's, Jupiter's or Saturn's train.
+- **Pictures from before step 40's Moon phase cylinder and taller cover** (**Planned: the light
+  session before step 46**; 2026-12-11, step 40): step 40 made the two `moon-cylinder` pictures.
+  Not re-made: every picture that shows the front's middle or the Front Cover (`front-dial.png`,
+  whose caption says so, `ring-markings.png`, `lunar-ring.png`, `planets.png`, `covers.png`,
+  `case.png`, `evidence-dials.png`, `front-cover-inscription.png`, `labels.png`,
+  `exploded-view.png`, `cutaway-view.png`, `one-train.png`, `layout-train-moon.svg`, the
+  README's picture if it shows the front). To do: re-make each with its page's recipe.
 - **One-train view leaves out a part's small fixings** (**Planned: the light session before step 46**; 2026-12-11, step 36's review): it draws a
   train's parts and what holds them (`Trains.drawn`), so nothing held by nobody else is drawn:
   the pillars' retaining pins, the cross pin of r1's arbor, the pin through Spoke D's block (step 38), the rivets joining Venus's disk to

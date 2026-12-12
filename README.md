@@ -29,7 +29,7 @@ the first time, whether to open an app downloaded from the internet. What each v
 
 **Status:** an early preview (v0.5). The whole mechanism works, front and back, and the
 inscriptions are drawn: the Front Cover, Back Cover, Parapegma and Back Plate inscriptions, the
-dials' words and the planets' ring markings, with the Earth's dome over the Moon pointer's hub.
+dials' words and the planets' ring markings, with the Earth's dome on the Moon phase cylinder.
 What comes next: [the plan](docs/plan.md).
 
 ## What you'll see

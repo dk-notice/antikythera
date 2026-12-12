@@ -63,7 +63,7 @@ struct ExplodedView: Equatable {
     }
 
     /// What each crosswise part sits on, and so moves with: the crank meshes with b1's rim, and
-    /// the phase device rides on the Moon pointer. A new crosswise part needs an entry
+    /// the phase device, the Moon pointer and the spacer ride on the Moon phase cylinder. A new crosswise part needs an entry
     /// (`ExplodedViewTests/everyCrosswisePartHasAnAnchor`).
     ///
     /// The case's parts aren't crosswise, but move whole with a part too (step 23a). The box stays

@@ -179,9 +179,9 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         case trueSun
         /// The Date ring and pointer, carried on the Date tube: no source here says they survive.
         case datePointer
-        /// The Moon pointer, its phase sphere and the sphere's axle, and the central arbor: q1, the
-        /// phase device's crown gear, survives in Fragment C [W2006 pp.326–327], as do remains of the
-        /// Moon Casing [IAM2016 §3.2, p.74], but which pieces of these survive isn't confirmed here.
+        /// The Moon pointer, its phase sphere and the sphere's arbor, and the central arbor. The
+        /// pointer's part of the cylinder "is missing" [F2021-SI p.9], the sphere "has since fallen
+        /// out" [W2006 p.327]; q1 and the cylinder that held them survive (`moonCylinder`).
         case moonPointer
         /// The lunar-day pointer of the 354 ring [BTDR2020]: hypothetical, as its train.
         case lunarDayPointer

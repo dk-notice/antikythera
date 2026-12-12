@@ -9,9 +9,10 @@ import simd
 /// (`Plate.display`), the 2021 display's rings and everything resting on them: the planets'
 /// stones and synodic marks, the eclipse-limit triangles and the Age of the Moon scale, the Date
 /// pointer and the Sun's pointer on their posts, the golden sphere (`displayItems`); with its own
-/// plates entry, the Earth's dome on the Moon pointer's hub, which covers the phase gearing
-/// (`domeItems`, step 26c); and always, the parts on the central arbor and tubes: the Moon
-/// pointer and phase sphere, the lunar-day pointer, the Dragon Hand, b0 and q1 (`items`). Where
+/// plates entry, the Earth's dome on the Moon phase cylinder, which covers the phase gearing
+/// (`domeItems`, step 26c); and always, the parts on the central arbor and tubes: the Moon phase
+/// cylinder with its pointer and phase sphere, the lunar-day pointer, the Dragon Hand, b0 and q1
+/// (`items`). Where
 /// each turns to comes from Mechanism (`FrontDials`); this only draws them.
 ///
 /// Depths, back to front, all chosen (step 6b) but the sink's: the Dial Plate, its front face
@@ -26,11 +27,12 @@ import simd
 /// Sun's pointer on a post under the golden sphere, on the Sun's ring ("the true Sun ring has a
 /// little golden sphere with pointer" [F2021 Fig. 7]); then the parts that turn on the central
 /// axis and so pass over the Sun's post: with the 354 ring the lunar-day pointer, with the Dragon
-/// Hand the hand, then the Moon pointer carrying the phase device: q1 in its hub, turned by b0
-/// below it, and the phase sphere centered on q1's axle along the pointer (step 16a), so the
-/// sphere, q1 and b0 hang below the pointer. The Moon's parts stand so the lowest of them, b0, is a
-/// gap above the golden sphere; with either optional pointer they are lifted until it clears that
-/// pointer's hub by a gap (`lifts`), so the default stack is unchanged by either.
+/// Hand the hand, then the Moon phase cylinder of Fragment C (step 40), its disc to the front and
+/// its rim standing back: the Moon pointer on its rim, q1 in its disc, turned by b0 inside it,
+/// and the phase sphere in its edge hole, centered on q1's arbor along the pointer's radius
+/// (step 16a). The Moon's parts stand so the lowest of them, the rim, is a gap above the golden
+/// sphere; with either optional pointer they are lifted until it clears that pointer by a gap
+/// (`lifts`), so the stack without them is unchanged by either.
 @MainActor
 struct FrontDial {
     static let plateFront = FrontLayout.plateMiddle + FrontLayout.plateThickness / 2
@@ -168,7 +170,7 @@ struct FrontDial {
     static var b0Middle: Double { phaseAxleMiddle - FrontDialLayout.b0BelowAxle }
 
     /// How far the optional pointers lift what lies above them: the Dragon Hand by the lunar-day
-    /// pointer's room; the Moon's parts (pointer, phase sphere and its axle, b0, q1) until the
+    /// pointer's room; the Moon's parts (cylinder, pointer, phase sphere and its arbor, b0, q1) until the
     /// lowest of them (`moonReach`) is a gap clear of the highest optional pointer.
     static func lifts(lunarDay: Bool, dragonHand: Bool) -> (dragonHand: Double, moon: Double) {
         let lunar = lunarDay ? lunarLift : 0
@@ -222,7 +224,8 @@ struct FrontDial {
     private let oppositionStone: MeshHandle
     private let dragonHand: Part
     /// The pointers, the Date's and the Sun's each with a post joining it to its ring, the
-    /// golden sphere, the Moon pointer, the phase sphere's two halves, and the central arbor.
+    /// golden sphere, the Moon pointer, the phase sphere's two halves, and the central arbor with
+    /// its squared end in the Moon phase cylinder.
     private let datePointer: Part, dateRiser: Part, sunPointer: Part, sunPost: Part
     private let sunSphere: Part
     private let moonPointer: Part, arbor: Part, arborEnd: Part
@@ -233,8 +236,8 @@ struct FrontDial {
     /// The mean Sun's tube, from its bar to b0, and the nodes' from its 48 to the Dragon Hand: one
     /// millimeter long, stretched to reach (they rise with the lifts).
     private let unitTube: [FrontGearLayout.Tube: MeshHandle]
-    /// b0 on the mean Sun's tube and q1 in the Moon pointer, with the 2021 phase gearing only; the
-    /// phase sphere's axle along the pointer, always.
+    /// b0 on the mean Sun's tube and q1 in the Moon phase cylinder, with the 2021 phase gearing
+    /// only; the phase sphere's arbor along the pointer's radius, always.
     private let b0: Part, q1: MeshHandle, phaseAxle: MeshHandle
     /// b0's faces and q1's back, for their labels (step 20b).
     let gearFaces: [GearLabels.Face]
@@ -501,7 +504,7 @@ struct FrontDial {
         arborPlace.columns.2 *= Float((Self.cylinderBack + lift - Self.arborBack) / (Self.cylinderBack - Self.arborBack))
         items.append(draw(arbor, arborPlace))
         items.append(draw(arborEnd, Self.turned(dials: dials.moonPointer, z: arborEnd.z + lift)))
-        // The mean Sun's tube reaches b0 under the Moon pointer; the nodes' reaches the Dragon Hand.
+        // The mean Sun's tube reaches b0 inside the Moon phase cylinder; the nodes' reaches the Dragon Hand.
         items.append(tube(.meanSun, from: FrontGearLayout.tubeStart(.meanSun), to: Self.b0Middle + lift))
         if dials.dragonHand != nil {
             let handBack = Self.dragonMiddle + lifts.dragonHand - FrontDialLayout.dragonHand.thickness / 2
@@ -515,7 +518,7 @@ struct FrontDial {
         items.append(ScenePart(DrawItem(mesh: phaseAxle, transform: axlePlace, material: .bronze), "Moon phase sphere arbor"))
         if case .differential = options.moonPhase {
             // b0 turns with b1, its bar fixed to Spoke D (`FrontGearAngles`). q1 turns in the
-            // pointer's opening on the sphere's axle, its teeth towards the center, turned a
+            // cylinder's rectangular hole on the sphere's arbor, its teeth towards the center, turned a
             // quarter turn about x so its own axis lies along the pointer.
             let b0Degrees = FrontGearAngles.angle(of: "b0", at: moment, options: options) * 180 / .pi
             items.append(draw(b0, Self.turned(dials: b0Degrees, z: b0.z + lift)))

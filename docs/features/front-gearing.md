@@ -168,13 +168,13 @@ b2 and the fixed 51 and 49 as wide as the fixed tube's outside, the nodes' 48 as
 tube's bore (`FrontGearLayout.centralBore`). The mean Sun's tube runs on to b0 under the
 Moon pointer, the nodes' to the Dragon Hand.
 
-**b0 and q1.** q1, the 20-tooth crown gear found in Fragment C, sits in the Moon pointer with its
-axle along the pointer and its teeth facing the center [W2006; F2021-SI §6.2.4]. b0, 20 teeth on
-the mean Sun's tube [F2021-SI §6.2.6], meshes it from below. As the Moon pointer turns against the
-mean Sun, q1 turns the phase sphere by the Moon's phase. q1 turns in an opening cut in the
-pointer's hub, a plate 8.4 mm wide round the center (chosen), on the sphere's axle (0.6 mm across,
-chosen), which lies half sunk in the pointer's front face from q1 out to the sphere's center
-(step 16a). q1's turn is set from b0's angle and the pointer's, so a tip of q1 always sits in a
+**b0 and q1.** q1, the 20-tooth crown gear found in Fragment C, sits in the Moon phase cylinder
+with its axle along the Moon pointer's radius and its teeth facing the center [W2006; F2021-SI
+§6.2.4]. b0, 20 teeth on the mean Sun's tube [F2021-SI §6.2.6], meshes it from below, inside the
+cylinder. As the cylinder turns against the mean Sun, q1 turns the phase sphere by the Moon's
+phase. q1 turns in a rectangular hole in the cylinder's disc, on the sphere's arbor (0.6 mm
+across, chosen), which lies half sunk in the disc's inside face from q1 out to the sphere's center
+(step 16a; in the cylinder since step 40: [moon-cylinder.md](moon-cylinder.md)). q1's turn is set from b0's angle and the pointer's, so a tip of q1 always sits in a
 gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
 
 **Colors.** Pale bronze marks the hypothetical parts: the gears but r1, the arbors but r1's, Mercury's pipe,
@@ -200,8 +200,8 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   their square hole, and the D-plate), `Sources/Geometry/PiercedLugShape.swift` (Spoke D's block
   and the pillars' pierced ends), `Sources/Geometry/MeanSunBarShape.swift` (the bar's fork).
 - `Sources/Geometry/CrownGearShape.swift` (q1), `Sources/Geometry/FollowerShape.swift`,
-  `Sources/Geometry/PointerShape.swift` (`moonMesh`: the Moon pointer with q1's opening and the
-  sphere's ring); the phase device's sizes in `Sources/Mechanism/FrontDialLayout.swift`.
+  `Sources/Geometry/MoonCylinderShape.swift` (the cylinder with q1's hole and the sphere's);
+  the phase device's sizes in `Sources/Mechanism/FrontDialLayout.swift`.
 - `Sources/AntikytheraApp/FrontGearTrains.swift`: draws the pillars, Strap and gearing, and the
   fixings on b1's spokes with Spoke C's flat;
   `FrontDial.swift` draws b0, q1, the phase sphere's axle and the mean Sun's and nodes' tubes.

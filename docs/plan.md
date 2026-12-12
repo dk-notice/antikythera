@@ -5,7 +5,7 @@ result), committed. How a finished feature works, how it was checked and why it 
 is on its page in `docs/features/`; what a step did is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 39 done, the back half with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 40 (the Moon phase cylinder as Fragment C has it); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 40 done, the back half with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 41 (the front pointers and stones at Fig. 7's sizes); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -136,32 +136,16 @@ The front half, from the back forwards:
   - Claude proposed (2026-12-11), not yet agreed: each stud's end as [F2021 Fig. 6b] and Video
     S1 draw it, a boss with a pin across it, as the pillars' ends got in step 36. In no step;
     it would fit the light session before step 46 if small, or step 45's audit.
-- **40 — The Moon phase cylinder as Fragment C has it** (owner, 2026-12-10, noticed in step 28;
-  rewritten the same day from the text, under the reference set): today the sphere rides on the
-  Moon pointer, 20 mm out (`FrontDialLayout.moonSphereRadiusOut`, chosen at step 6b), and the
-  Moon disc is a flat 69 mm one measured on Fig. 7 that turns with the pointer. The 2021 text
-  has it the other way round: the cylinder carries the sphere and the pointer is attached to
-  the cylinder [F2021-SI pp.8–9], and the cylinder survives in Fragment C [W2006 p.326;
-  IAM2016 §3, pp.73–74]: a disc with a raised rim 1 mm thick, a 2.7 mm squared center hole, and
-  a 7.6 mm hole at the outer edge, touching the rim, where the sphere sat. So: the Moon disc
-  becomes that cylinder at Wright's size, about 60 mm across with a rim about 6.3 mm high
-  (owner, 2026-12-10, step 30), the sphere in its edge hole, the pointer fixed to the cylinder,
-  the phase axle and q1's place following; the Moon disc's evidence class raised from what
-  survives; the Earth's dome kept on it. With it, the Front Cover's moulding standing 38.3 mm
-  from the Dial Plate, Fragment 3's height as read in step 30 (owner, 2026-12-10; today 25.0 mm,
-  `Case.mouldingDepth`, chosen: the least that clears the dome). At 38.3 mm the cover has about
-  13 mm more room, enough for the cylinder's rim and for Fig. 7's taller dome, which reopens
-  "the dome only as tall as q1 needs" (owner, 2026-12-10, step 28) with a new reason, put to the
-  owner in the proposal. To settle there too: how the cylinder sits inside Mercury's ring
-  (today's inner edge, 34.5 mm, is measured on Fig. 7); and how wide the frame is, since its
-  section spreads about 28 mm at that height by [F2021-SI Fig. S5b]'s proportions, which round
-  the 128.8 mm plate would be about 185 mm, wider than the Dial Plate. The front pictures are
-  re-approved. Before step 42, so Carman & Di Cocco's gears are drawn to the sphere's final
-  place.
-  - **The spacer on the back of the cylinder** (owner, 2026-12-11, from the line-by-line
-    reading), between it and the Dragon Hand, whose soldered trace survives in Fragment C as
-    a part-circle round the axis [F2021-SI §5.5.2, Fig. S16d]. Its size isn't given: chosen
-    in the step.
+- **40 — The Moon phase cylinder as Fragment C has it** (owner, 2026-12-10): done (table
+  below). What it found: the cover frame's width was no problem, since Fragment 3's section runs
+  18.8 mm sideways when stood 38.3 mm high, the room there is; the frame is drawn as
+  [F2021-SI Fig. S5c] has it (owner, 2026-12-11: [case.md](features/case.md)). The 2021
+  pictures draw the sphere's arbor on the drum's front, where Wright found it behind the disc;
+  Wright's was built ([moon-cylinder.md](features/moon-cylinder.md)). The pictures that show
+  the front's middle or the Front Cover were not re-made (`docs/tweaks.md`, the light session
+  before step 46). For step 41: the cylinder's spacer runs 10.5 to 12.5 mm from the axis, so
+  the Dragon Hand's disc should reach past that. For step 42: Carman & Di Cocco's gears go
+  inside the cylinder, between its disc and its rim's edge.
 - **41 — The front pointers and stones at Fig. 7's sizes** (owner, 2026-12-10, from the review
   of the indicators): sizes and shapes the text doesn't give, measured on [F2021 Fig. 7] at the
   paper's full resolution, scaled by the dial's 81 mm edge (by eye, to about 0.5 mm; measured
@@ -554,6 +538,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 38 | The gearing between b1 and the Strap as the 2021 text has it: r1 over Spoke D and Mercury's 20 over Spoke B [F2021-SI Fig. S21a, Fig. S22 caption], Mercury's 89, 40 and 20 at module 0.51; the nine tubes spaced evenly to 8.8 mm with 0.5 mm walls; Venus's disk on r1 and the D-plate on the Strap, a hair apart [F2021-SI §5.4]; the D-plate round about r1 and narrowing to the idler's lobe [F2021-SI Fig. S14]; the mean Sun's bar forked astride Spoke D's block and pinned through its hole [F2021-SI §6.2.6; F2021 Fig. 5a]; Mercury's two arbors through the Strap [F2021-SI §6.2.8] ([front-gearing.md](features/front-gearing.md), [circular-plate.md](features/circular-plate.md)) |
 | 38a | Show or hide single parts, a debugging aid: `parts only\|hide\|all` over the control channel and `--parts` for `--render`, by the names `Connections` gives every drawn part; not in the window's panels, not kept between launches ([single-parts.md](features/single-parts.md)). The D-plate drawn alone: its outline, both holes and its letters seen. |
 | 39 | The superior planets' gears at their full size: the layers behind the Circular Plate in the 2021 model's order as Supplementary Video S1 shows it (each pin gear on a hub, nearer the plate than its slot gear; Saturn's pair turned round), Jupiter's pin gear on Spoke B, modules 0.46 to 0.50 where Mars's train had 0.38 and Jupiter's slot and output gears 0.40 ([circular-plate.md](features/circular-plate.md)) |
+| 40 | The Moon phase cylinder as Fragment C has it: a drum 60 mm across with a 6.3 mm rim on the central arbor's squared end, the phase sphere in its edge hole 25.2 mm out, the Moon pointer on its rim, q1 and the sphere's arbor between two cheeks inside, the lost spacer on its back; Mercury's ring widened to meet it; the Earth's dome a half sphere on a collar; the Front Cover's moulding 38.3 mm high and moulded as [F2021-SI Fig. S5c] draws it ([moon-cylinder.md](features/moon-cylinder.md), [case.md](features/case.md)). |
 
 ## Batch-end checks
 

@@ -131,14 +131,17 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     128.8 mm square, framed by a moulding like the one in Fragment 3, 38.3 mm high [F2021-SI
     §2.4.2, p.12]. Its profile and how it was held on aren't published.
   - **Drawn:** the plate, 128.8 mm square and 2 mm thick (the Back Cover's thickness), in the
-    moulding's opening, 0.5 mm behind the lip's face. The moulding: a 1.3 mm wall standing on the
-    Dial Plate round a 165 mm square (the Dial Plate's height), a 1.3 mm lip across the front
-    from the wall to the plate, and a 3 × 1 mm bead round the opening. Its lip stands 25 mm in front
-    of the Dial Plate, the bead 1 mm more. The tallest part on the front is the Earth's dome over
-    q1; with the 354 ring, whose lunar-day pointer lifts the Moon's parts, it stands 21.95 mm out,
-    so the plate is 0.55 mm clear of it (measured in `CoverClearanceTests`' scene, which keeps at
-    least 0.3 mm in its four option sets). Step 28 moved the moulding out 2 mm, from 23, for the
-    dome over q1 at its measured size: the least in whole millimeters (owner, 2026-12-10). The wall stands 0.2 mm outside the calendar ring's
+    moulding's opening, 0.5 mm behind the lip's face. The moulding stands 38.3 mm in front of the
+    Dial Plate, Fragment 3's height (step 40; 25 mm before, chosen), the bead 1 mm more. Its
+    shape is the reconstruction's in [F2021-SI Fig. S5c] (owner, 2026-12-11): a 1.3 mm wall
+    standing on the Dial Plate round a 165 mm square (the Dial Plate's height), a 1.3 mm lip
+    across the front from the wall to the plate, a 3 × 1 mm bead round the opening, and the
+    wall's outside moulded. From the Dial Plate forward: a flat band 21 mm high, a hollow that
+    steps in 4 mm, a narrow flat, and a round of 4 mm radius at the front edge (these four sizes
+    by eye on Fig. S5c, a perspective picture). Under the hollow the wall's inside slopes in too.
+    The tallest part on the front is the Earth's dome: with the Dragon Hand and the 354 ring's
+    lunar-day pointer both lifting the Moon's parts it stands 29.2 mm out, and the plate's back
+    35.8 mm (`CoverClearanceTests` keeps at least 0.3 mm in its four option sets). The wall stands 0.2 mm outside the calendar ring's
     sink, 0.7 mm outside the Dial Plate's thumb buttons, and outside every pointer's reach, so it
     covers the Dial Plate's catches: the cover comes off before the Dial Plate can.
 - **What holds what** (`Connections`):
@@ -240,8 +243,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 
 - Every size here is chosen except the inside (the plates'), the walls' 4 mm, the Back Cover's 2 mm
   thickness and the Front Cover's 128.8 mm side.
-- The Front Cover's moulding is plain slabs; Fragment 3's curved profile isn't drawn, and its
-  sizes are chosen. Nothing fixes the Front Cover to the Dial Plate: how it was held isn't known.
+- The Front Cover's moulding follows the picture in [F2021-SI Fig. S5c] by eye, not Fragment 3's
+  own section (Fig. S5b), and all its sizes but the 38.3 mm are chosen. Nothing fixes the Front Cover to the Dial Plate: how it was held isn't known.
 - The Back Cover is one plate; it may have been two [IAM2016 §5.1].
 - No nails, pins or corner joints are drawn; the walls are plain slabs.
 - The catches are always drawn engaged; they don't slide, and the covers don't open.
@@ -274,6 +277,13 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   from the top (`CaseShapeTests` checks the drawn meshes). The case and its fixings move in the
   exploded view by `ExplodedView.anchors`, never stretched
   (`ExplodedViewTests/caseStaysAndItsFixingsGoWithTheirPlates`).
+- The moulding stands 38.3 mm, read as how far the frame stands from the Dial Plate (owner,
+  2026-12-10, step 30), and its outside stays the Dial Plate's edge. Fragment 3's own section,
+  stood 38.3 mm high as printed in [F2021-SI Fig. S5b], runs 18.8 mm sideways from foot to tip
+  (measured in step 40), and the plate's edge is 18.1 mm in from the Dial Plate's here. The
+  28 mm that step 30 read off the same figure is the picture's whole width with the flared foot.
+- The moulding's shape is Fig. S5c's, the authors' reconstruction, not a trace of the corroded
+  section in Fig. S5b (owner, 2026-12-11, step 40).
 - The Front Cover's place is a fixed number in `Case` (`mouldingDepth`), not worked out from
   the parts; the Back Cover's follows the spiral pointers' brackets
   (`backCoverStandOff` is `SpiralPointerFixing.reach` and 0.3 mm, step 35). A change that makes
