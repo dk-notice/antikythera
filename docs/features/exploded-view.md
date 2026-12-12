@@ -106,6 +106,15 @@ back's depths, needed only the spacers added to the joining kinds.
   - Spoke D's block and its pin stay on b1, and the mean Sun's bar's fork, astride the block,
     goes with the bar (step 44). The block stands 5 mm tall and the fork as deep: as layers
     they held every gear between b1 and the bar together.
+- **Worked out once, kept while the date runs** (2026-12-12): the layout above is worked out
+  from the parts as they stand at the epoch, and each part keeps that move and stretch at every
+  date (`ExplodedView.Layout`, kept by `MechanismScene` until the plates, options, evidence
+  view, train or lettering change). Laid out afresh every frame, which layers a shaft meets
+  was judged by boxes that grow and shrink as parts turn (a disc's box is widest at 45°) or
+  ride round on b1 and the lunar table, so b1's brackets, a long pillar, the fixed gear's
+  rivets and the lunar table block's peg popped 1.5 to 3 mm back and forth while running.
+  Every move is along b1's axis, so a part turning about it keeps its depth and the same change
+  fits it at any angle; partly apart, each move and stretch is that fraction of the full one.
 - **The stretch** is a scale along the world's z axis multiplied onto the part's transform. The
   shader turns normals with the transform and normalizes them, which is exact for cylinders and
   boxes: their normals lie along the axis or across it.
@@ -153,6 +162,9 @@ back's depths, needed only the spacers added to the joining kinds.
   diagram but are drawn just behind m3, at e4's and f1's depth, so they stand in row 6's layer.
 - What stands inside a deep part's depth goes with it: Carman & Di Cocco's three gears stay in
   the Moon phase cylinder.
+- A shaft whose ends' layers the epoch's box test judged differently from another date's (one of
+  the parts above) keeps the epoch's choice: a pillar's end may stand 3 mm short of or past
+  where another date would put it, but it never changes while running.
 - Only parts on axes along b1's are pulled apart; the crank and the phase device move with b1 and
   the Moon phase cylinder, not along their own axes.
 - The case's walls stay with b1 and are not taken apart; the ledge, a strip of the same box,
