@@ -111,6 +111,13 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   stones, the bare golden sphere and three arms to a ring: the list in the entry above, with
   `front-gearing.png` and `circular-plate.png` if they show the rings' arms. To do: re-make
   each with its page's recipe, together with that entry's.
+- **Pictures from before step 46's fittings** (**Planned: the light session before step 49**;
+  2026-12-12, step 46): no docs picture was re-made. `crank.png` shows a1 as a thin disc on a
+  3 mm axle; `main-drive-wheel.png`, `front-gearing.png` and `single-parts.png` the smaller
+  hub with small rivets and the round fixed tube; `back-gearing-3d.png`, `evidence-back.png`,
+  `one-train.png`, `exploded-view.png` and `cutaway-view.png` the thin arbors, the narrow
+  bridge over k2 and the thin axle. To do: re-make each with its page's recipe, with the
+  entries above.
 - **One-train view leaves out a part's small fixings** (**Planned: the light session before step 49**; 2026-12-11, step 36's review): it draws a
   train's parts and what holds them (`Trains.drawn`), so nothing held by nobody else is drawn:
   the pillars' retaining pins, the cross pin of r1's arbor, the pin through Spoke D's block (step 38), the rivets joining Venus's disk to

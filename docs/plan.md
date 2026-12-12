@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 45 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 46 (fittings redrawn from Price 1974 and Wright 2005); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 46 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 47 (the surviving fittings the model lacks); it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -172,20 +172,20 @@ The whole machine:
   rather than being inferred (Wright observed the pipe [FJ2012 §3.5]), so b1 and b2 are no
   longer held by a hypothetical part; no source lists the back scales' surviving cells, so
   their dividers stay whole ([evidence-view.md](features/evidence-view.md)).
-- **46 — Fittings redrawn from Price 1974 and Wright 2005** (owner, 2026-12-11): a1 as
-  Price's block with its rectangular hole and a wider crank axle; b1's central disk; the fixed
-  tube's squared boss; k2's slot run to the rim; k1 and k2 on one stepped stud; the guard
-  piece's cap; the back arbors' widths; and the planet studs' pinned ends, as [F2021 Fig. 6b]
-  and Video S1 draw them, a boss with a pin across it, as the pillars' ends got in step 36
-  (recommended, owner OK'd, 2026-12-11). Each of Price's sizes is checked on Fragment A's CT
-  first; a part the CT does not show and only Price sizes (the cap, the arbors, the axle's
-  width) goes back to the owner rather than being built on Price alone (recommended, owner
-  OK'd, 2026-12-11). The list, with page numbers: `docs/ideas.md`, "Fittings from Price 1974
-  and Wright 2005".
+- **46 — Fittings redrawn from Price 1974 and Wright 2005** (owner, 2026-12-11): done (table
+  below). What it found: Fragment A's CT bears Price out on a1's thickness and teeth and on the
+  square at b1's center, and not on a1's hole, the hub or what lies over k2, where the CT's
+  sizes were drawn (owner, 2026-12-12); the fixed tube is 8.7 mm across, wider than the model
+  had it, and ends behind where the output tubes begin, so step 38's nine tubes stand
+  ([research.md](research.md#dimensions-and-rendering-references), "The fittings on the CT").
+  For step 47: what else the CT showed (a block inside e4's ring, square holes in the gears,
+  the lug's place, a1's place). The docs pictures that show the crank, the hub or the back
+  gearing were not re-made (`docs/tweaks.md`, the light session before step 49). The knob's
+  design is to be looked at again (owner, 2026-12-12: `docs/ideas.md`).
 - **47 — The surviving fittings the model lacks** (owner, 2026-12-11; to be proposed): the
   spacer under e3, the blocks under f, g and h, the bridge over d1, wedge-and-pin fixings, the
   bridges under the back spirals, washers at the bearings, b1's clips' shape; the owner picks
-  which are drawn. The list: `docs/ideas.md`, "Fittings from Price 1974 and Wright 2005".
+  which are drawn. The list: `docs/ideas.md`, "Surviving fittings the model lacks, from Price 1974 and Wright 2005".
 - **48 — The parts audit** (owner, 2026-12-10; after the fittings, owner, 2026-12-11, since its purpose is to confirm at the end that everything is where it should be): the review of 2026-12-10 done again on the
   finished batch: every part `--connections` lists, kind by kind (gears, shafts and tubes,
   linkages, frame, case and covers, indicators, markings), each number's source read from the
@@ -526,6 +526,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 43 | Carman & Di Cocco's moon-phase gears drawn: an input gear on the mean Sun's tube, a pin gear and a slot gear on a stepped stud in the Moon phase cylinder, q1 turned round to face the sphere, in both of the cylinder's arrangements; the Moon's train and the connections run through them ([moon.md](features/moon.md), [moon-cylinder.md](features/moon-cylinder.md)) |
 | 44 | The case in the exploded view: the walls stay as a sleeve and the plates slide out with the wood that holds them (battens, ledge, rails), the Back Cover's bolts sliding back first; packed gears come apart in the 2008 diagram's rows; an arbor's free end keeps its length and Spoke D's block holds no layers together; every turning part but the crank checked against the case's wood; the two spiral pointers meeting at the slots' end left as a known limit ([exploded-view.md](features/exploded-view.md), [case.md](features/case.md)) |
 | 45 | Evidence tags corrected: the crank axle reconstructed (only a1's socket is left [FJ2012 §1.4.1; P1974 p.27]); the fixed tube [FJ2012 §3.5; F2021-SI §6.2.6], the central arbor [W2006 p.328] and k1's pin [FJ2012 Fig. 9] surviving; arbor p and the Callippic dial's arbor hypothetical, and pale; the Parapegma Plates' rivets named apart, only the lower plate's surviving [IAM2016 §3.9]. In the plain look the fixed tube is bronze ([evidence-view.md](features/evidence-view.md)) |
+| 46 | Fittings redrawn from Price 1974 and Wright 2005, each measured first on Fragment A's CT: a1 a block 7.0 mm thick with its toothed band 2.1 mm proud [P1974 p.27] and a rectangular socket 6.0 by 9.0 mm (CT), the crank axle 10.8 mm across with its end in the socket; b1's hub 15.5 mm in radius with one large rivet a spoke (CT); the fixed tube 8.7 mm across, squared to 6.0 mm from just behind b1's middle [W2005c p.2; FJ2012 §3; CT], the fixed 51 and 49 on square holes; k2's slot open through its rim, the lost closing piece with its tooth a part of its own, and k1 and k2 on one stepped stud [W2005b p.61] 5.4 and 2.6 mm across (CT); k2's bridge 7 mm wide and 1.0 mm thick (CT); the back arbors e, f, l and m as the CT has them, o at 4 mm [P1974 p.36], the rest 3.3 mm; the superior planets' studs ending in a pin across [F2021 Fig. 6b] |
 
 ## Batch-end checks
 
