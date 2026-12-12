@@ -249,6 +249,12 @@ The whole machine:
     number, the paper's is used, since this project's own CT reading ranks below it
     ([research.md](research.md#the-reference-set-which-source-settles-a-part)).
   - It rescores [accuracy.md](accuracy.md)'s measure 2 from what steps 50 and 51 measured.
+  - Agreed at its proposal (recommended, owner OK'd, 2026-12-12): the Games dial (axis o) is
+    checked only if it is in Fragment A's scan; if not, its radius stays and its page says so.
+    The readings are taken by helpers; if more than about four parts need moving, the redraws
+    split off as a step of their own before they are built. Where this project's CT reading
+    clearly contradicts Price 1974, the owner decides each case when it is found (owner,
+    2026-12-12).
   - Step 49's work order (its audit: [testing.md](testing.md#the-parts-audit)). On Fragment
     A's CT: b1's four spoke widths (all drawn at Spoke C's 15.0 [FJ2012 §2.6]; Price has B and D
     17.3 [P1974 p.28]); the three surviving pillars' places and the Strap's 11° against them;
