@@ -119,11 +119,6 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   no pin). To do: also draw a part that is held by a drawn part and turns with it, and check
   `OneTrainTests` and the `one-train.png` picture.
   Step 40's Moon phase cylinder spacer is left out the same way (`--train moon`).
-- **Feature pages still have "How it was checked" and "Not checked"** (**Planned: the light
-  session before step 47**; 2026-12-11, template update `83828bd`; recommended, owner OK'd,
-  2026-12-11): the template dropped both sections, and 36 pages in `docs/features/` still have
-  them, no longer kept up. To do, per page: move the test files into "Files", move anything
-  still true from "Not checked" into "Known limits", then delete both sections.
 - **A capture can catch the window part-way through an easing** (2026-12-11, seen after step
   38): with the window behind other windows, `explode 1` then `capture` two seconds later gave
   a half-exploded picture; six seconds later it had settled. Until looked into, take a second
@@ -145,3 +140,10 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
 - **The small back pointers' thickness has a source** (proposed for the light session before step 47, not yet agreed; 2026-12-11, the same search):
   `BackDialLayout.pointerSize`'s 1.0 mm, tagged "chosen: not published", equals the Exeligmos
   pointer's "about 1.0 mm thick" [FJ2012 §2.8]. Only the tag needs the citation.
+- **A worktree session can't merge the way `/next-step` says** (2026-12-11, the light session
+  that folded the feature pages' old sections away): the skill has it run the two checks on its
+  branch and merge with `git -C <main checkout>`, but the guard's merge check reads the pass
+  records in the main checkout's `build/`, and the checks wrote theirs in the worktree's. That
+  session removed its worktree and landed from the main checkout instead (owner, 2026-12-11).
+  To do, in the shared template: either the guard also accepts the records of the worktree that
+  has the branch, or the skill says to land from the main checkout.

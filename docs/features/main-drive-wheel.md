@@ -74,46 +74,13 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
 - `Sources/Mechanism/FrontGearLayout.swift` (the central disk's and rivets' sizes) and
   `Sources/AntikytheraApp/FrontGearTrains.swift` (draws them and Spoke C's flat)
 
-## How it was checked
-
-- `MainDriveTests`: four turns in four Julian years exactly; a quarter turn in a quarter year;
-  negative turns before the epoch with the angle still in 0 to 360°; 2,600 years from the epoch,
-  one second after a whole number of turns, b1 stands exactly where it stood one second after
-  the epoch.
-- `FrontLayoutTests`: b1 at 16.53° at the epoch, and the Date pointer on the mean Sun at every
-  date tested.
-- `GearShapeTests`: a closed solid whose volume is its area times its thickness less Spoke A's
-  recess; 223 tips and roots on the published circles; spokes at 1, 4, 7 and 10 o'clock; every
-  feature of [F2021-SI Fig. S12] on metal and the two holes open; Spoke A's recess a forward-facing
-  floor of 10.5 × 10.3 mm, 1.1 mm down, centered 31.6 mm out at 1 o'clock
-  (`spokeAsFlatIsSunkIntoB1sFront`). With the recess left out of the mesh, both tests failed
-  (one-off, step 16b).
-- `GearShapeTests/spokeCsRingStandsOutPastTheSpokesSides`: what is drawn of the ring lies
-  outside the spoke's sides and inside the ring's circle, on both sides. Looked at from low in
-  front with the hypothetical parts hidden: the ring's side beside Spoke C's hole, a step below
-  the spoke's face (one-off, step 36).
-- `FrontGearLayoutTests/nothingCollides`: the central disk and its rivets clear of the spokes'
-  arbors and Spoke D's block, and below the first layer of gears.
-- The central disk and its four rivets looked at in the window, under the Strap, with the
-  hypothetical parts hidden (one-off, step 16b).
-- b1's rim measured roughly on Fragment A's photograph [F2021-SI Fig. S9], scaled by the 65.0 mm
-  tip: its inside at about 54 to 56.5 mm in three directions, against FJ2012's 56.0 (one-off, step 3b).
-- `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, 92 days after the epoch.
-- A 1° error planted in b1's angle made both reference images fail, with about 1.9% of pixels
-  changed against 0.2% allowed (one-off, step 1).
-- On Fragment A's CT, b1's 223 tooth tips fit a circle of 65.0 mm at the scan's scale; its
-  spokes stand at about 37°, 127°, 216° and 306° (±2°), 6° to 7° clockwise of the hours, at right
-  angles; Spoke B's hole is 27.1 mm out and Spoke C's 26.3; the rim's inner edge is 55 to 56 mm
-  out (one-off, research session of 2026-12-11:
-  [research.md](../research.md#dimensions-and-rendering-references), "Depths and places on the CT").
-- Rendered and looked at by eye at the epoch and a quarter year later, front and back: the
-  holed spokes move clockwise from the front, anticlockwise from the back (one-off, step 1).
-
-## Not checked
-
-- The hub's size against Fragment A.
-- `GearShapeTests` still checks Spoke C's raised flat at 14.2 mm wide [F2021-SI Fig. S12], where
-  FJ2012 §2.6 gives it the spoke's full 15.0 mm; the two sources differ by 0.8 mm.
+- Tests: `MainDriveTests` (b1's turns from the date, exact over 2,600 years),
+  `FrontLayoutTests` (b1 at 16.53° at the epoch, the Date pointer on the mean Sun),
+  `GearShapeTests` (a closed solid, teeth on the published circles, the spokes and every feature
+  of Fig. S12; `spokeAsFlatIsSunkIntoB1sFront`, `spokeCsRingStandsOutPastTheSpokesSides`),
+  `FrontGearLayoutTests/nothingCollides` (the central disk and rivets clear of the spokes' arbors
+  and Spoke D's block), `ReferenceImageTests` (front and back, 92 days after the epoch, in
+  `Tests/AppTests/References/`).
 
 ## Known limits
 
@@ -126,6 +93,9 @@ pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arb
 - The central disk's and rivets' sizes are chosen, not measured; the rivets show only as heads on
   the disk, not through the spokes.
 - The spoke openings have sharp corners.
+- Not verified: the hub's size against Fragment A.
+- Spoke C's raised flat is drawn and tested 14.2 mm wide [F2021-SI Fig. S12], where FJ2012 §2.6
+  gives it the spoke's full 15.0 mm; the two sources differ by 0.8 mm.
 
 ## Decisions
 

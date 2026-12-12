@@ -167,94 +167,19 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   `MechanismScene.swift`, `Plate.swift` (every plate shown by default except the two covers), `LaunchOptions.swift`
 - `Sources/Renderer/Material.swift` (`gold`, `silver`, `phaseDark`, `darkPaleBronze`)
 
-## How it was checked
-
-- `FrontDialTests`:
-  - the zodiac has a divider at each sign's longitude and a 3 mm stroke at every other degree,
-    starting from its inner edge (redefined in step 29: the strokes used to end at the calendar
-    scale);
-  - the calendar has dividers at days 0, 30, … 360, with Thoth 1 straight up;
-  - each name sits in the middle of its sector, inside its scale; Χηλαί and the three surviving
-    month names are where they belong;
-  - the 365 holes are a day mark apart, and from about 110 years before the epoch to 110 after, the peg
-    sits in a hole (in manual, checked at one moment); a leap step moves it back exactly one hole;
-  - the Date, Sun and Moon pointers equal the mean Sun, the true Sun and the Moon's longitude, and
-    the sphere's turn the phase, with both phase gearings;
-  - the Date pointer against the turned ring reads `CalendarRing`'s date, automatic and manual;
-  - the pointers reach their scales.
-- `FrontDialShapeTests`:
-  - the sphere and half sphere are closed and within 2% of a true sphere's volume;
-  - the sink floor is a ring less 365 holes, with no material inside any hole;
-  - Γ at the top of the dial isn't mirrored and has its top facing out, and a word reads
-    clockwise;
-  - every name stays inside its scale's strip and fits its sector.
-- `FrontDialStackTests`: every layer above the rings (the stones, the Date pointer, the
-  Sun's pointer with its sphere, the lunar-day pointer, the Dragon Hand, the Moon phase cylinder with
-  everything in it: b0, q1 and the phase sphere) clear of the next by a gap, in all four
-  combinations of the optional pointers; none lifted without them. `lunarDayHubRidesOnItsTube`:
-  the lunar-day pointer's bore just clear of the tube it rides on, with and without the Dragon Hand;
-  b0's and the Dragon Hand's holes clear of what passes through them (the tubes' bores read from the layout) and inside their own tube's
-  bore (`b0AndTheDragonHandHaveHolesForWhatPassesThrough`, step 19b).
-  `eachRingIsHeldByItsTubeAndClearsTheOnesInside` (step 28; it replaced step 8e's test of the
-  whole discs): the faces flush, a gap between neighbours, each tube inside the next one out's,
-  each hub on its own tube and clear of what passes through it, each ring's arms behind the rings
-  and arms inside it by 0.1 mm, the deepest clear of the sub-plate, and the Date pointer's riser
-  wholly on the Date ring. `moonReachCoversEveryPartBelowTheAxle`: the rim is the lowest of the
-  Moon's parts, and Mercury's ring starts just outside the cylinder.
-  `spacerRunsAHairAboveThePartBelow`: the cylinder's spacer.
-  `sunPostStandsWhereNothingElseReaches`: the rings inside the Sun's, every stone and the
-  Date pointer clear of the post's radius, the central pointers above the golden sphere.
-- `FrontDialTests/pointersReachTheirScales`, `dragonHandReachesTheZodiac`,
-  `sunRaysStandRoundTheSphere` and `FrontDialShapeTests/sunRaysAreAClosedStar`: the Moon
-  pointer and the Dragon Hand 68.7 mm out, on the zodiac's degree strokes; the rays round the
-  sphere, a closed star of 16 points.
-  `FrontDialStackTests/sunRaysLieInTheSunsLayerOnFourArmedRings`: the rays a gap above the Date
-  pointer and under the sphere's top; behind Venus's ring the mesh lies along four quarter
-  directions only.
-- `ReferenceImageTests` (its case `front-quarter-year`) and `front-lunar-ring`, the same date with
-  the 354 ring ([lunar-ring.md](lunar-ring.md)), re-approved with the planets' rings and stones
-  (owner, 2026-12-07); `front-dragon-hand` ([planets.md](planets.md)). All three re-approved
-  with step 42's pointers, stones and rays (owner, 2026-12-11).
-  The three front cases re-approved with the discs and the Sun's post (owner, 2026-12-07).
-  `front-quarter-year` and `front-dragon-hand` re-approved with the phase sphere on its axle,
-  where only the Moon pointer changed (owner, 2026-12-08).
-  The three front cases re-approved with the Earth's dome and the rings' markings (owner,
-  2026-12-09). The three re-approved with the open rings on their arms, the Moon's disc, the
-  taller dome and q1 at its measured size (owner, 2026-12-10, step 28).
-  The three re-approved with the zodiac turned the right way out, where only the zodiac ring and
-  one Parapegma line changed (owner, 2026-12-10, step 29).
-  The three re-approved with the Moon phase cylinder, the half-sphere dome and Mercury's wider
-  ring (owner, 2026-12-11, step 40). The three re-approved with the rod across the cylinder's
-  front (owner, 2026-12-11, step 41).
-  `ControlChannelTests/platesCommandShowsAndHidesThePlates` (every plate shown at
-  first except the two covers; from the front, hiding the display changes the frame) and `LaunchOptionsTests`
-  (`--render` takes `--leap-step` and `--moon-phase`; every plate but the two covers by default).
-- Rendered and looked at:
-  - the epoch: full moon, silver to the front, the Moon in Skorpios opposite the golden sphere
-    at 47°, the Date pointer on Pharmouthi;
-  - a new moon (15 days later): dark sphere, Moon pointer about 5° clockwise of the Sun's;
-  - first quarter: silver half towards the Sun, with both phase gearings; Carman & Di Cocco's 11°
-    more is hard to see on the 6 mm sphere, as F2021-SI §6.2.4 says;
-  - an angled view: nothing touches;
-  - `plates none` from the front: the gearing shows, the pointers stay (step 6b, before the display
-    became a plates entry; now the Date and Sun pointers go with it, the central parts stay);
-  - with the Dragon Hand and the 354 ring, at an angle: the hand and the lunar-day pointer pass
-    over the Sun's post and golden sphere (one-off, step 8e);
-  - the open rings from the front with the dome hidden: the arms and the gearing behind show
-    through the middle, as in Fig. 6f; with it shown, the Moon's disc covers them, as in Fig. 7;
-    and a side view cut in half: the dome standing over q1 (one-off, step 28);
-  - the ring two days behind against set right: it turned back two marks, the zodiac still
-    (one-off, step 6b).
-- The live window over the control channel: `date`, `camera`, `moon-phase carman-di-cocco 5`,
-  `leap-step manual`, `step-ring` and `capture`, each reply and frame as expected (one-off,
-  step 6b).
-
-## Not checked
-
-- The scales' layout against Fragment C's images: the strokes' side comes from IAM2016's words
-  (the groove at their exterior ends, the index letters outside them); the names' places and
-  reading direction were chosen from what the fragment and IAM2016 show, not measured.
-- How the dial looks to the eye at the window's normal size: the names are small (1.8 mm).
+- Tests: `FrontDialTests` (the scales' strokes, dividers and names in place, the peg always in a
+  hole and stepping one hole, each pointer and the sphere where Mechanism puts them, the Date
+  pointer reading the ring's date; `pointersReachTheirScales`, `dragonHandReachesTheZodiac`,
+  `sunRaysStandRoundTheSphere`), `FrontDialShapeTests` (closed spheres, the drilled sink floor,
+  names unmirrored and inside their sectors; `sunRaysAreAClosedStar`), `FrontDialStackTests`
+  (each layer above the rings a gap clear of the next with every combination of the optional
+  pointers; `lunarDayHubRidesOnItsTube`, `b0AndTheDragonHandHaveHolesForWhatPassesThrough`,
+  `eachRingIsHeldByItsTubeAndClearsTheOnesInside`, `moonReachCoversEveryPartBelowTheAxle`,
+  `spacerRunsAHairAboveThePartBelow`, `sunPostStandsWhereNothingElseReaches`,
+  `sunRaysLieInTheSunsLayerOnFourArmedRings`), `ReferenceImageTests` (`front-quarter-year`,
+  `front-lunar-ring`, `front-dragon-hand` in `Tests/AppTests/References/`),
+  `ControlChannelTests/platesCommandShowsAndHidesThePlates` and `LaunchOptionsTests` (the plates
+  shown by default; `--render` taking `--leap-step` and `--moon-phase`).
 
 ## Known limits
 
@@ -276,6 +201,12 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   its train isn't drawn ([front-gearing.md](front-gearing.md)).
 - **The scales are even,** as in 2021: the uneven zodiac is a parked idea.
 - **The 354-day lunar ring** and its pointer: [lunar-ring.md](lunar-ring.md).
+- Not verified: the scales' layout against Fragment C's images. The strokes' side comes from
+  IAM2016's words (the groove at their exterior ends, the index letters outside them); the
+  names' places and reading direction were chosen from what the fragment and IAM2016 show, not
+  measured.
+- Not verified: how the dial looks to the eye at the window's normal size, where the names are
+  small (1.8 mm).
 
 ## Decisions
 

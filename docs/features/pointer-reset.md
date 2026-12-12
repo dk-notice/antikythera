@@ -87,38 +87,11 @@ change of their own.
   `ControlCommand.swift` and `Viewer.swift` (`pointer-reset`, `reset`), `AntikytheraApp.swift`
   (the menu item, "Reset needed"), `Readout.swift` (the `pointer reset` line, "reset needed")
 
-## How it was checked
-
-- `PointerResetTests`:
-  - `automaticIsTheDefault`: at four moments years apart, passing automatic gives the same
-    readings as passing nothing, with no pointer stopped.
-  - `manualRunsFreelyWithinTheResetCycle`: within the reset's cycles, manual reads exactly as
-    automatic.
-  - `manualStopsAtTheOuterEndWhenTheCycleEnds`: half a day after the first of the two cycles
-    ends, that pointer is stopped at 235 (or 223) cells and the other still runs; 5,000 days after
-    both end, both are stopped, each follower at its slot's outer end.
-  - `manualStopsAtTheInnerEndBeforeTheResetCycle`: 8,000 days before the reset, both are stopped
-    at 0.
-  - `aResetPutsThePointersBackWhereTheGearingSays`: a reset past the end reads exactly as
-    automatic; a reset a day later in the same cycles changes nothing.
-- `ReadoutTests/theReadoutSaysWhichPointersNeedAReset`: the `pointer reset`, `metonic`, `saros`
-  and glyph lines with the Saros pointer stopped, then both, then before the reset; automatic says
-  so and never "reset needed".
-- `LaunchOptionsTests/pointerResetTakesAModeAndALastReset`: the options parsed, and seven misuses
-  refused.
-- `ControlChannelTests/pointerResetAndResetCommands`: over a socket, `reset` in automatic does
-  nothing, `pointer-reset manual` counts as reset now, a date past both cycles' end stops both
-  pointers and changes the frame, `reset` puts them back as automatic would, frame for frame.
-- Pictures looked at: 1 September 186 BC from the back, manual with the last reset at the start of
-  Metonic year 1 (both pointers parked at the slots' outer ends) and automatic (both back on their
-  inner turns); the live window driven through `pointer-reset manual`, `date`, `reset` and
-  `pointer-reset auto` over the control channel, each reply as expected (one-off, step 5c).
-
-## Not checked
-
-- The window's orange "Reset needed" line and the View → Reset Spiral Pointers menu item (enabled
-  only in manual): `capture` leaves out the window's text and menus, so these need checking by
-  hand.
+- Tests: `PointerResetTests` (automatic the default; manual free within the reset's cycle,
+  stopped at the outer end after it and the inner end before it; a reset back to the gearing),
+  `ReadoutTests/theReadoutSaysWhichPointersNeedAReset`,
+  `LaunchOptionsTests/pointerResetTakesAModeAndALastReset` (and its misuses refused),
+  `ControlChannelTests/pointerResetAndResetCommands`.
 
 ## Known limits
 
@@ -130,6 +103,9 @@ change of their own.
 - **Both pins at the meeting point.** The two slots meet at their outer ends, so with both pointers
   stopped there the two pins are drawn in the same place; on the original they would have
   collided.
+- Not verified by a test: the window's orange "Reset needed" line and the View → Reset Spiral
+  Pointers menu item (enabled only in manual). `capture` leaves out the window's text and menus,
+  so these need checking by hand.
 
 ## Decisions
 

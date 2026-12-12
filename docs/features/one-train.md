@@ -123,57 +123,14 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
   `LaunchOptions.swift`, `AntikytheraMain.swift`, `Movie.swift`, `SavedSettings.swift` (the train
   not kept), `SettingsPanel.swift` (`TrainPicker`), `AntikytheraApp.swift` (View →
   Show Train).
-- `Tests/MechanismTests/TrainsTests.swift`, `Tests/AppTests/OneTrainTests.swift`.
 
-## How it was checked
-
-`TrainsTests` (Mechanism):
-
-- `endsAtTheRateTheModelGives`: each output's turns, worked out link by link, equal the rate the
-  model already gives it: the back pointers their arbors' `BackGearing` rates, the Moon pointer
-  −e2's, the Dragon Hand `DragonHand.turnsPerYear`, Mercury's and Venus's rings one turn a year,
-  the superior planets' one turn less their synodic turns, the Sun and Date pointers one. Each is
-  marked "on average" exactly when a pin and slot is on its way.
-- `startsAtTheCrankAndFollowsTheDrives`: every train starts at the crank's knob, contains b1,
-  lists no part twice, and lists each part after what drives it, with three sets of options (the
-  defaults, without the Dragon Hand, Carman & Di Cocco's phase gearing).
-- `carriersAreInTheTrain`, `bearingsAndFixedHoldersAreLeftOut`: Mercury's arbor, pipe and the 51;
-  Mars's Circular Plate, long pillar, fixed 56, stud and hub; the Moon's e3/e4 table, b0 and q1 are in. Venus's
-  train has none of Mercury's; the Sun's none of the planets'; the Saros train has no e2, d1, c1
-  or arbor e, and the Moon's has e2, d1 and c1; no plate or fixed tube.
-- `crankAndPhaseSphereTurnAboutTheirOwnAxles`, `dependsOnTheOptions`, `hypotheticalTrains`.
-
-`OneTrainTests` (App):
-
-- `eachTrainDrawsExactlyItsParts`: every part of every train is drawn, and the scene with a train
-  picked draws exactly its parts and the shafts and tubes they turn on, with every set in
-  `OneTrainTests.optionSets` at two dates.
-- `nothingInATrainFloats`: every part drawn with a train is held by a part drawn with it, by the
-  back plate, the Main Plate, the sub-plate or the case, or by nothing drawn yet.
-- `trainCommand`: `train mars` changes the frame, `train all` gives back the same frame, bad names
-  are refused, the nodes' train is refused without the Dragon Hand and dropped when the hand is
-  taken off, `defaults` shows every part.
-- `renderDrawsTheTrainAskedFor`, `launchOptions` (the refusals among them),
-  `printsEachPartOfTheTrain`, `trainIsNotKeptBetweenLaunches`.
-
-Two one-off checks:
-
-- Making the front gears' mesh frame fixed instead of b1 failed `endsAtTheRateTheModelGives` for
-  the planets (one-off, step 17).
-- Renders of the Saros and Metonic trains from the back, the Mars, Moon and Venus trains from the
-  front, Mercury's from the side and Mars's from the back with and without plates were looked at.
-  A window was driven over the control channel (`train venus`, `capture`, `train nodes` refused
-  without the Dragon Hand, `train all`) (one-off, step 17).
-- `--train moon` and `--train saros` read: b1 on the fixed tube, b3 on the central arbor, and the
-  fixed tube drawn with the Saros train (one-off, step 32).
-- Every train rendered from the side, fully apart, without plates, and looked at: each gear on its
-  shaft or tube (one-off, after step 19a).
-
-## Not checked
-
-- How the picker and the View menu look and feel in the window.
-- Whether each train's parts are where they touch in 3D: that is the layout tests' business, as
-  for the connection audit.
+- Tests: `TrainsTests` (`endsAtTheRateTheModelGives`: each output's turns, link by link, at the
+  model's rate; `startsAtTheCrankAndFollowsTheDrives`, `carriersAreInTheTrain`,
+  `bearingsAndFixedHoldersAreLeftOut`, `crankAndPhaseSphereTurnAboutTheirOwnAxles`,
+  `dependsOnTheOptions`, `hypotheticalTrains`), `OneTrainTests` (`eachTrainDrawsExactlyItsParts`
+  with every set in `OneTrainTests.optionSets`, `nothingInATrainFloats`, `trainCommand`,
+  `renderDrawsTheTrainAskedFor`, `launchOptions`, `printsEachPartOfTheTrain`,
+  `trainIsNotKeptBetweenLaunches`).
 
 ## Known limits
 
@@ -184,6 +141,9 @@ Two one-off checks:
 - From the front, a planet's ring (and from either face, the Circular Plate) covers its gears; hide
   the plates or look from the side.
 - The plates and the case, which hold some of a train's parts, aren't drawn with it.
+- Not verified: how the picker and the View menu look and feel in the window.
+- The train tests don't check that a train's parts touch where they meet in 3D: that is the
+  layout tests' business, as for the connection audit.
 
 ## Decisions
 

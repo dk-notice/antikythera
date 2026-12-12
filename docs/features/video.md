@@ -108,39 +108,10 @@ second movie while one is being written.
 - `LaunchOptions.swift` (`--video`), `ControlCommand.swift` and `Viewer.swift` (`video`),
   `AntikytheraMain.swift`, `AntikytheraApp.swift` (the menu item, quitting mid-way).
 
-## How it was checked
-
-- `MovieTests`: frames run exactly from the start to the end date (also over 500 BC to AD 2100);
-  the frame count rounds, and a duration of 10²⁰ seconds is refused, not trapped; the orbit turns the camera evenly, and round the point the window was panned to; H.264, HEVC and ProRes movies have
-  their frames, size, codec (`avc1`, `hvc1`, `apcn`) and length; a PNG frame is byte for byte
-  `--render`'s picture at its moment and camera; an H.264 frame decodes to within 3/255 on
-  average of `--render`'s and is more than twice as far from another frame's; the caption
-  changes only the bottom of the frame; a cancelled movie leaves nothing, and an older file at
-  its path untouched; a folder path is refused; PNG frames need an empty folder; the `video`
-  command reads its words; the window writes from its own camera and refuses a second movie.
-- `LaunchOptionsTests`: `--video` takes its options and defaults, and refuses what it can't
-  make.
-- Faults planted: tagging the Rec.709 transfer curve, the frames' dates off by one frame, and
-  removing the old file before writing each made a test fail (one-off, step 9a).
-- From the command line: a 4-second 1280 × 720 H.264 movie of a year (120 frames) written in
-  under a second and read by `avmediainfo` as 4.000 s, H.264, 1280 × 720, 30 fps; PNG frames of
-  an orbiting back view looked at: the first at the start date, the last at the end date, the
-  camera round the side (one-off, step 9a).
-- In the window over the control channel: `video` wrote a 90-frame movie while `video status`
-  followed it, a second `video` was refused, and `video cancel` part way through a 1,800-frame
-  ProRes movie left no file (one-off, step 9a).
-
-- File → Export Video opened in the window at 205 BC May 12 and looked at in one screenshot: the
-  dates filled in (205 BC May 12 13:21:00 to 204 BC May 12 13:21:00), 10 seconds, 30, 1920 × 1080,
-  H.264, "As in the window", 0 turns, the caption ticked; Close closed it. A scripted quit was
-  refused while the sheet was open (one-off, step 9a).
-
-## Not checked
-
-- How the movies play in other players than QuickTime's decoder, and how the sheet feels to use.
-- Quitting the window mid-export was not tried by hand; the code path is the same cancel.
-- Exporting from the sheet itself (Export…, the save panel, the progress bar and Cancel): only
-  the `video` command it runs was driven.
+- Tests: `MovieTests` (frames exact from the start to the end date, the frame count, the orbit,
+  each format's frames, size and codec, a frame against `--render`'s, the caption, a cancelled or
+  unfinished movie, PNG frames needing an empty folder, the `video` command, the window's movie),
+  `LaunchOptionsTests` (`--video`'s options, defaults and refusals).
 
 ## Known limits
 
@@ -151,6 +122,10 @@ second movie while one is being written.
   file at the path is still untouched).
 - The caption shows the date only, not b1's angle or the window label's warnings.
 - No keyframed camera or date timeline (`docs/ideas.md`, Video).
+- Not verified: how the movies play in players other than QuickTime's decoder, and how the sheet
+  feels to use. Quitting the window mid-export wasn't tried by hand (the code path is the same
+  cancel). Exporting from the sheet itself (Export…, the save panel, the progress bar and Cancel)
+  isn't tested: only the `video` command it runs is.
 
 ## Decisions
 

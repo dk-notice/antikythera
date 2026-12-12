@@ -124,85 +124,17 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   `ControlCommand.swift`, `LaunchOptions.swift`, `AntikytheraApp.swift` (View → Plates, the label), `EvidenceView.swift` (the label's text)
 - `Sources/Renderer/Material.swift` (`paleBronze`)
 
-## How it was checked
-
-- `BackGearMeshTests/meshingTeethNeverCross`: at the epoch and 240 moments about 3,968 days apart
-  from 500 BC to AD 2097, no tooth tip of either gear of a meshing pair lies inside the other's
-  outline. It found n1's teeth cutting into m2's roots at 206 of the 241 moments, before n1's tips
-  were shortened.
-- The same test covers the uneven train's meshes: e5 ~ k1 and k2 ~ e6 with k1 and k2 where the
-  table has carried them, and b3 ~ e1.
-- `LunarTableTests`: the pin's center lies on k2's slot line, between its ends, at the epoch and
-  240 moments from 500 BC to AD 2097 (`pinStaysInItsSlot`); b3's turn since the epoch equals the
-  Moon pointer's to 1e-7° at the same moments (`b3FollowsTheMoonsLongitude`); e6 leads and lags
-  e2 by arcsin(1.1/9.6) within a month and is back after one anomalistic month; k2 1.1 mm from
-  k1, both meshes loose (at the first 20 of the moments); at the epoch the pin points away from
-  k2's axis, 9.6 + 1.1 mm from it (`atTheEpochThePinPointsAwayFromK2`); e1 turns with e6 and b3 against it.
-- `BackGearMeshTests/tableGearsHitNothing`: at the same moments k1 and k2 stay inside e4's ring
-  and clear of every gear of another axis and every shaft whose depth they share, and the pin
-  clears e6's teeth. `tableGearsStandBesideTheGearsTheyMesh`: k1 shares e5's depth and k2 e6's,
-  k1 behind e3, and k1 in front of k2 and of e6, e5 in front of k2.
-- `BackGearMeshTests/onlyB1HasSpokesAndOnlyTheRingsAreOpen`: no gear but b1 has spokes, and
-  only e4, the fixed 56 and the three output gears are rings.
-- `BackGearMeshTests/tableFixingsHitNothing`: the lug on e4's rim, outside k2's teeth, reaching
-  forward to e4's back face; the bridge a gap behind k2 and in front of the back plate; no gear
-  of another axis and no shaft but e's within the lug's circle at the bridge's and lug's depths,
-  and every other gear on e inside it.
-- `ReadoutTests`: the `moon train` line at the epoch.
-- `BackLayoutTests/gearsThatShareDepthAreApartUnlessTheyMesh`: for every pair of gears, two on
-  one arbor stand one behind the other (but e5 and e6, inside e4's ring); two that mesh share
-  at least half the thinner one's depth; two others whose depths overlap are apart in plan; two
-  that overlap in plan stand in the order of the 2008 diagram's rows; and all lie behind b1 and
-  in front of the back plate.
-- `BackLayoutTests/gearsStandAtTheirDepthsOnTheCT`: each of the 20 gears found on the CT is
-  within 0.65 mm of its depth there, but six, which stand 0.65 to 1.3 mm deeper ("Known
-  limits"); the Main Plate's faces within 0.3 mm, the back plate's between 16.2 and 17.0 mm.
-- `BackLayoutTests/frontPlatesStandInFrontOfThePillars`.
-- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: all four plates, the ring display
-  and the case shown at first, `plates none` changes the frame, `plates front,back,circular,display,main,case,dome`
-  brings back the same frame,
-  `plates side` is refused. `LaunchOptionsTests/allPlatesAreShownUnlessListed`, and refusals in
-  `refusesWhatItCantDo`.
-- `ReferenceImageTests`: front and back on 205 BC August 12, 13:21 UT, re-approved with the
-  Moon's uneven train, again in step 5b with the back plate shown, and in step 6b with the front
-  dial (owner, 2026-12-06), and in step 22 with the back 2.4 mm further away, in step 23a with the case round the plates, and
-  the back again in step 23b with its walls 7.4 mm behind the back plate (owner, 2026-12-08), and in step 33 with the back plate 6 mm nearer, and the back in step 34 with solid gears behind the spiral slots (owner, 2026-12-11).
-- e3 and e4 looked at on Fragment A's CT in slabs leveled to their own depths: e3 a whole disc
-  with no openings; e4 a ring, its inner edge 396 to 399 pixels (0.1011 mm each) from e over
-  115° at its middle depth and in front of it, and its teeth's half-height 480 pixels out
-  (one-off, step 34).
-- `--readout` at four dates from 205 BC to AD 1969 was identical before and after the gears
-  became solid and f1 smaller; the back and front with the plates hidden, the exploded view
-  and a labeled view rendered and looked at (one-off, step 34).
-- Each driven gear left at angle 0 instead of meshed: 10 pairs crossed, most at every moment; the
-  layer gap planted as −0.3 mm: the test that then kept the layers apart failed 61 times
-  (one-off, step 4a).
-- Rendered at 4800 × 3000 from the back and looked at close up: the teeth of each visible pair
-  sit in each other's gaps (one-off, step 4a).
-- The pin-and-slot's correction planted with its sign reversed: `pinStaysInItsSlot` and
-  `b3FollowsTheMoonsLongitude` failed; k2 planted 1.1 mm inward of k1: `pinStaysInItsSlot` and
-  `tableMeshesStandLoose` failed (one-off, step 4b).
-- Rendered at 4800 × 3000 from the back on 205 BC May 12, 19 and 26: k2's slot, with the pin in
-  it, moved half way round k2 over the two weeks, as half an anomalistic month should turn it.
-  At the window's normal size the pin and slot are faint in the plain lighting (one-off, step 4b).
-- The window over the control channel, from the back, May 12 and 26: the same movement in its
-  captures; `readout` printed the `moon train` line (one-off, step 4b).
-- The window driven over the control channel: a week after the epoch b1 and the Moon's gears had
-  turned; `plates back` covered the gearing and `plates none` uncovered it (one-off, step 4a).
-- With the faces in true contact, `GearLabelTests/everyLabelIsOnItsGearAndClearOfOthers` found 53
-  labels inside the next gear and `ExplodedViewTests/fullyApartEveryLayerIsClearAndEveryShaftStillReaches`
-  failed 12 times; with the faces 0.02 mm apart both pass (one-off, step 33).
-- Rendered from the side, the back, cut away and exploded, before and after, and looked at: the
-  back half thinner, the gears packed. A 5600 × 3600 frame from the back, cropped to the lunar
-  table, showed the bridge and its lug on e4's rim (one-off, step 33).
-
-## Not checked
-
-- The front plates' place against the CT of Fragment A.
-- Whether the gears smaller than e3 are solid on the CT: d2, m1, b2 and the l gears look so in passing; none was measured.
-- Whether the teeth's flanks cross while both tips stay in gaps: the test checks the tips only.
-- Where k1 and k2 really sit on e3, and the bridge's shape: chosen, not measured on the CT.
-- How View → Plates looks and feels: by hand.
+- Tests: `BackGearMeshTests` (meshing teeth never cross, the uneven train's meshes included,
+  from 500 BC to AD 2097; `tableGearsHitNothing`, `tableGearsStandBesideTheGearsTheyMesh`,
+  `tableFixingsHitNothing` for k1, k2, the pin, the bridge and the lug;
+  `onlyB1HasSpokesAndOnlyTheRingsAreOpen`), `LunarTableTests` (`pinStaysInItsSlot`,
+  `b3FollowsTheMoonsLongitude`, e6's swing, `tableMeshesStandLoose`,
+  `atTheEpochThePinPointsAwayFromK2`, e1 and b3 with e6), `BackLayoutTests`
+  (`gearsThatShareDepthAreApartUnlessTheyMesh`, `gearsStandAtTheirDepthsOnTheCT`,
+  `frontPlatesStandInFrontOfThePillars`), `ReadoutTests` (the `moon train` line),
+  `ControlChannelTests/platesCommandShowsAndHidesThePlates`,
+  `LaunchOptionsTests/allPlatesAreShownUnlessListed` and `refusesWhatItCantDo`,
+  `ReferenceImageTests` (front and back on 205 BC August 12, 13:21 UT).
 
 ## Known limits
 
@@ -239,6 +171,13 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   [circular-plate.md](circular-plate.md)).
 - Teeth are even triangles at each gear's own module; gears of slightly different module mesh at
   the line of centers, not perfectly all round.
+- At the window's normal size k2's pin and slot are faint in the plain lighting.
+- Not verified: the front plates' place against the CT of Fragment A.
+- Not verified: whether the gears smaller than e3 are solid on the CT; d2, m1, b2 and the l
+  gears look so in passing, and none was measured.
+- No test covers the teeth's flanks crossing while both tips stay in gaps: the mesh test checks
+  the tips only.
+- Not verified: how View → Plates looks and feels, by hand.
 
 ## Decisions
 
@@ -254,7 +193,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - The packing follows the fragment and the 2021 text, not the 2021 animation, which spaces
   these gears more loosely (owner, 2026-12-11).
 - n1's tips cut back to clear m2's shallow roots rather than moving n or m, whose places are
-  measured (step 4a).
+  measured; before, the mesh test found n1's teeth in m2's roots at 206 of 241 moments (step 4a).
 - Every gear but b1 solid: no paper gives another gear spokes, and e3 is a whole disc on the
   CT; e4 a ring with its inner edge from the CT, eased 0.3 mm for k2 (owner, 2026-12-11; step
   34). Step 4a had drawn four spokes for a root radius of 12 mm or more, to see through.

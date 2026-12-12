@@ -241,94 +241,16 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   SVG drawings; `TrainDrawing.swift`: one train's; `LaunchOptions.swift` (`--layout`, `--face`,
   `--train` with `--layout`)
 
-## How it was checked
-
-- `BackLayoutTests`: every mesh's axes stand their pitch radii plus 0.25 mm apart; the measured
-  distances (b–n 65, b–g 79.5, n–o 24.4) hold; each of the nine axes found on Fragment A's CT (m,
-  g, i, l, h, e, c, d, f) stands within 3.5 mm of its place there
-  (`axesStandWhereFragmentAsCTHasThem`; the furthest is d, 2.9 mm); each layout mesh turns its arbor at the rate
-  `BackGearing` gives, from the gear specs' teeth; no two gears that share depth overlap in plan
-  unless they mesh (`gearsThatShareDepthAreApartUnlessTheyMesh`); every shaft
-  (to the plate for a dial) passes clear of other gears; every gear, both slots and the small dials
-  lie on the plate; the small dials sit inside their spiral's innermost turn; the slots run on
-  without a step and their turns are a pitch apart; the two spirals end at one point; each dial
-  turns about its arbor's axis.
-- `BackPointerTests`: at the start of Metonic year 1 the Metonic, Games and Callippic pointers
-  point straight down and the Saros and Exeligmos pointers are between 1° and 10° apart [J2020
-  §5]; on 22 February 193 BC the Metonic pointer is early in cell 143 and the Exeligmos pointer
-  0° to 30° clockwise of its blank sector's middle [C2017].
-- `MetonicCalendarTests/gamesYearChangesAtTheTiltedDividers`: the Games year changes 30 to 31 days
-  after a quarter turn, not at it (checked at two of the four: year 4 to 1, and 2 to 3).
-- `LayoutDrawingTests`: the drawing is well-formed SVG with every axis, a divider at every cell
-  boundary of both spirals, the five pointers, a line of text for every glyph line and every other
-  inscription, a text for every letter of the Back Plate Inscription, and the 47 skipped-day runs. `LaunchOptionsTests` covers `--layout` and `--face`.
-- `FrontLayoutTests`: the rings in the published order, each starting where the last ends, the
-  outer edge 81 mm; the planets' and the true Sun's rings marked hypothetical; the zodiac and calendar in CE2019's proportions, the holes under the calendar
-  ring within IAM2016's 74.0 ± 3 mm; Chelai and Skorpios at the lower left; the Date pointer at
-  46.53° at the epoch and on the back gearing's mean Sun a quarter year later, in 500 BC and in
-  AD 2100; b1 at 16.53° at the epoch; the long pillars 45° from the spokes, every pillar's outer face on or inside
-  b1's root circle, its corners inside the tip circle, and its inner face on the rim; the short pillars in opposite pairs under the Strap, each pair's
-  middle 11° off its spoke; the Circular Plate over the long pillars, everything inside the Dial Plate.
-- `FrontLayoutDrawingTests`: the front drawing is well-formed SVG with every ring, the twelve
-  signs and 348 degree marks, the eight pillars, the Strap, the Date pointer, a pitch circle
-  for every gear in `FrontGearing.gears`, and a text for each of the Parapegma's letters and
-  index letters ([parapegma.md](parapegma.md)).
-- `TrainDrawingTests`:
-  - `drawsEachGearOfEveryTrainAndItsTable`: every train's drawing is well-formed SVG with a circle
-    or bar and a label for exactly its gears, and a table row for each part.
-  - `eachTrainIsOnTheFacesItsGearsAreOn`: the back dials on the back, the front outputs on the
-    front, the Moon on both, with b1 on both.
-  - `everyMeshInEveryTrainTouches`: the check on paper. Wherever a train has one gear meshing
-    another, the two drawn pitch circles are never nearer than their two radii and at most 0.5 mm
-    further apart. This holds with both moon-phase gearings at two dates. The layouts' 0.25 mm
-    allowance applies where nothing else fixes a place; measured and chosen places stand 0.2 to
-    0.4 mm: Venus's 51 ~ 44 (0.205), the nodes' 64 ~ 48 (0.232), k2 ~ e6 (0.20), e5 ~ k1
-    (0.40). Whether teeth engage is `BackGearMeshTests`' and `FrontGearMeshTests`'; a1 and q1
-    are `CrankMeshTests`' and `PhaseDeviceTests`'.
-  - `launchOptions`: `--layout --train` with the options it takes, and the refusals.
-- l1 moved 2 mm in the drawing failed `everyMeshInEveryTrainTouches` for each of the five back
-  dials' trains (one-off, step 18).
-- Every train's drawing was written from the built program and looked at, converted to PNG: Mars,
-  Mercury, the Moon and Saros at the epoch; the Sun, nodes, Jupiter, Venus and Games dial in
-  100 BC. Labels overprinted on near axes (k1 and k2, Mercury's 72 and 40) until the placement
-  above (one-off, step 18).
-- The back drawing written after the step was byte for byte the stored one (one-off, step 18).
-- The front drawing was looked at, rendered at the epoch and at the summer solstice of 205 BC
-  (June 26): the pointer in Tauros at 46.53° and at 90.33°, the start of Karkinos, with b1 at
-  60.33°; the long pillars at 3, 6, 9 and 12 o'clock at the epoch (one-off, step 3b).
-- The drawings above were looked at against F2008's Fig. 2: the Games dial right of n and the
-  Callippic left, the Exeligmos dial up and right of g, the Saros spiral starting at the top
-  (one-off, step 3a).
-- Carman's date read out: Metonic cell 143, 0.14 through (4.15 days into the month, its 5th day; Carman reads day 6),
-  Exeligmos 0.218 of a turn, 78.6° past zero against the blank sector's middle at 60° (one-off,
-  step 3a).
-- The layout as it was before step 31 (e to the left of b seen from the front, c at 150°, d on
-  its other side) failed `axesStandWhereFragmentAsCTHasThem` for e, c, d and f, and no other test
-  of `BackLayoutTests` (one-off, step 31).
-- With the axes moved, `--readout` at five dates from 500 BC to AD 2026 differed from before only
-  in its `moon train` line, the angles k1, k2, e6 and b3 are drawn at, which follow the direction
-  from b to e; every dial's reading was the same. The back was rendered with the plates hidden,
-  with labels, pulled apart and cut away, and the Saros train alone, and looked at (one-off,
-  step 31).
-- `ReferenceImageTests` back-quarter-year re-approved: the gears seen through the spiral slots
-  have moved (owner, 2026-12-11, step 31).
-- Planted faults: c at 100° instead of 150° failed the test that kept one layer's gears apart; the Games tilt
-  set to 0 failed `gamesYearChangesAtTheTiltedDividers`; the Saros start at 90° failed the
-  Metonic-year-1 pointer test and `theTwoSpiralsEndAtOnePoint` (one-off, step 3a).
-
-## Not checked
-
-- The Saros dial's four fiducial marks in the back drawing: no test counts them; the two stored
-  drawings were re-made and compared line by line with the old ones (step 37).
-- The train drawings in a web browser: they were looked at through macOS's own SVG reader only.
-  Beyond what the face drawings use, they use `<g transform>` groups, bold text and
-  `stroke-opacity`, all plain SVG 1.1.
-- The planet rings' radii against anything but the 2021 figure: they are the 2021 model's design.
-- The short pillars' exact places against Fragment A's photographs.
-- Axes n, o, p and the Callippic axis are in Fragment B or lost, and were not looked for on a
-  scan. The others were found by eye on a slice of Fragment A's scan (step 30, good to about
-  2 mm) and again by fitting each gear's teeth (2026-12-11, [research.md](../research.md#dimensions-and-rendering-references), "Depths and places on the CT"):
-  the two agree to about 1 mm, but for d.
+- Tests: `BackLayoutTests` (meshing distances, the measured distances, the plate, the spirals,
+  shafts clear of other gears; `axesStandWhereFragmentAsCTHasThem`,
+  `gearsThatShareDepthAreApartUnlessTheyMesh`, `theTwoSpiralsEndAtOnePoint`), `BackPointerTests`
+  (the pointers at the start of Metonic year 1 [J2020 §5] and on Carman's date [C2017]),
+  `MetonicCalendarTests/gamesYearChangesAtTheTiltedDividers`, `LayoutDrawingTests` and
+  `FrontLayoutDrawingTests` (the SVGs well formed, with what each face draws), `FrontLayoutTests`
+  (the rings, the zodiac's place, the Date pointer and b1's angle, the pillars, Strap and plates),
+  `TrainDrawingTests` (`drawsEachGearOfEveryTrainAndItsTable`, `eachTrainIsOnTheFacesItsGearsAreOn`,
+  `everyMeshInEveryTrainTouches`, `launchOptions`), `LaunchOptionsTests` (`--layout`, `--face`),
+  `ReferenceImageTests` (`back-quarter-year`, the gears seen through the slots).
 
 ## Known limits
 
@@ -362,6 +284,20 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   one axis lie inside one another. Each gear's layer, and the trains as a diagram, are later steps
   (the exploded view, step 19; the gear-train schematic, step 60).
 - A planet's opposition stone isn't marked in a train's drawing, only its stone.
+- On Carman's date, 22 February 193 BC [C2017], the Metonic pointer is 0.14 through cell 143,
+  4.15 days into the month, its 5th day, where Carman reads the 6th; the Exeligmos pointer is
+  0.218 of a turn, 78.6° past zero, against the blank sector's middle at 60°.
+- No test counts the Saros dial's four fiducial marks in the back drawing.
+- Not verified: the train drawings in a web browser; they were looked at through macOS's own SVG
+  reader only. Beyond what the face drawings use, they use `<g transform>` groups, bold text and
+  `stroke-opacity`, all plain SVG 1.1.
+- Not verified: the planet rings' radii against anything but the 2021 figure (they are the 2021
+  model's design), and the short pillars' exact places against Fragment A's photographs.
+- Axes n, o, p and the Callippic axis are in Fragment B or lost, and were not looked for on a
+  scan. The others were found by eye on a slice of Fragment A's scan (good to about 2 mm) and
+  again by fitting each gear's teeth
+  ([research.md](../research.md#dimensions-and-rendering-references), "Depths and places on the
+  CT"): the two agree to about 1 mm, but for d.
 
 ## Decisions
 
@@ -405,7 +341,10 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   table below, as long fractions beside each circle would bury the drawing (owner, 2026-12-08,
   step 18 proposal).
 - The check that a train's meshing gears touch allows 0 to 0.5 mm beyond the pitch radii, not
-  exactly the 0.25 mm allowance: measured and chosen places differ (step 18).
+  exactly the 0.25 mm allowance: measured and chosen places differ (step 18). Some pairs stand
+  0.2 to 0.4 mm beyond: Venus's 51 ~ 44 (0.205), the nodes' 64 ~ 48 (0.232), k2 ~ e6 (0.20),
+  e5 ~ k1 (0.40). Whether teeth engage is the mesh tests' business (`BackGearMeshTests`,
+  `FrontGearMeshTests`; a1 and q1 `CrankMeshTests` and `PhaseDeviceTests`).
 - A train's flat drawing (`TrainDrawing`) places each gear where the layouts do; a moved axis or
   a new mesh in a train must keep `TrainDrawingTests/everyMeshInEveryTrainTouches` passing (the
   two pitch circles 0 to 0.5 mm apart beyond their radii).

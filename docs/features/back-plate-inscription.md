@@ -174,86 +174,18 @@ launch and draws the one the setting picks.
 - `Sources/AntikytheraApp/LayoutDrawing.swift`: the letters in the `--layout` drawing
 - `Sources/Mechanism/Connections.swift`: the part's entry
 
-## How it was checked
-
-- `BackPlateInscriptionTests`:
-  - `eachLineShowsWhatSurvives`: every line's drawn letters are those IJ2019 prints outside its
-    brackets (the index rows: IAM2016), typed again separately in the test; bars only over Θ
-    (18), Π (29), Η and Ρ (36).
-  - `eachLetterStandsInItsPlace`: each surviving letter drawn once, in order, spaced by its line's
-    pitch times its places apart; lines 0 to 36 placed.
-  - `indexRowsNameSolarGlyphsTheDialDraws`: every letter of the five index rows names a glyph with
-    a solar prediction in the Eclipse Year Model the dial draws, each a different glyph (a letter
-    read without a bar may name the barred one, as a bar can wear away).
-  - `everyLetterIsOnThePlateClearOfTheDials`: every point of every letter and bar is 0.3 mm inside
-    the plate and outside both spirals' outer scale; the blocks in their spaces. Run in Greek
-    and English.
-  - `lettersDontTouch`: no two letters' boxes overlap, bars included; in English, no two lines'.
-  - `englishLinesStartWhereTheGreekDo`: each English line's ink starts `firstLetterInset` inside
-    its Greek line's start, at its Greek line's height; the index rows' Greek letters, in order.
-  - `englishLinesStayReadable`: no English line squeezed below 0.7 nor drawn below 85% of 1.6 mm.
-  - `theDialsClearanceBandReachesTheBarsTops`: the band a barred row keeps clear of the dials
-    (`BackPlateInscription.barTop`, Mechanism) reaches the top of each bar as drawn
-    (`LetteringShape.bar(over:)`, Geometry), so the two copies of the bar's proportions can't
-    drift apart unseen (step 37).
-  - `barsSitOverTheirOwnLetters`: each of the four bars, restored letters drawn too, is clear of
-    its own letter and at most half as far from it as from the line above (or, under a short
-    line, from where its letters would be).
-  - `linesKeepTheMeasuredSpacing`: each block evenly spaced at its fitted spacing, which lies
-    between the drawing's 2.3 mm and the edition's 3.0; no line squeezed below 0.7; the
-    paragraphs' first lines starting left of the next.
-  - `linesStandWhereTheDrawingPutsThem`: each block fitted to IJ2019 Fig. 1's lines (their
-    distances from the drawn heights add up to nothing), no line, line 0 included, more than
-    1.5 mm from its drawn height; each line starting where drawn, unless the dials hold it off
-    or a paragraph's first line moves for standing out.
-- `EnglishLetteringTests/bracketsMarkTheRestoredLetters`: a typed line's capitals, its brackets
-  taking no place, the letters inside them restored, `·` a blank.
-- `EnglishLetteringTests/backPlateLinesHaveIJ2019sTranslation`: every ordinary line and no index
-  row has English; line 0 wholly restored, line 16 wholly read, line 5's restored letters RTHEAST
-  and T.
-- `LetteringFontTests/englishLettersComeFromTheFontAsTheyAre`: the English lines' letters and
-  punctuation are the font's own glyphs.
-- `CutawayTests/everyDrawnMeshIsClosed`: draws each language, so the English parts' labels are
-  built and checked too.
-- `LayoutDrawingTests/drawingShowsEveryAxisCellAndPointer`: a text in the drawing for every letter,
-  and a barred Π.
-- `ReferenceImageTests` (`back-quarter-year`): re-approved with the inscription (step 25b), and
-  with the lines placed from the drawing (owner, 2026-12-09, step 27a); still within tolerance
-  after step 27g's spacing, so not re-approved.
-- Rendered from the back at 3000 × 3000 in Greek, English and English with the tint, and the
-  lower block captured in a live window (`--control`, `camera 180 0 110 -62 -132 0`): each English
-  line in its Greek line's place, the read words alone in the plain look, the restored letters
-  blue with the tint (NO*RTHEAST*, BO*UT TO*), the Greek unchanged; `lettering greek` switched
-  back in the window. At a first squeeze floor of 0.8, lines 7 and 10 were drawn at 1.42 and
-  1.46 mm and stood out from their neighbors, hence 0.7 (one-off, step 27i).
-- Rendered from the back at 4000 × 5000 before and after the fitted spacing: the upper block
-  tighter, each line clear of the dial; line 18's bar first read as underlining line 17, and
-  after it was lowered sits over its Θ. The lower block, outside the frame, was looked at in the
-  `--layout` drawing: evenly spaced, line 29 `2Π̄ΚΖΦ` (one-off, step 27g).
-- Fault planted: the bars back at 0.82; `barsSitOverTheirOwnLetters` failed (one-off, step 27g).
-- Rendered from the back at 4000 × 5000 with IJ2019's readings: the upper block's new letters
-  (line 1's ΗΓΟΥ, 3's ΑΙΝΟΝ, 7's ΜΕΣΑΙΤΟΔΕΧ, 10's ΑΣ) in place, clear of the dial; the lower
-  block was outside the frame and is covered by the tests only. `back-quarter-year` still
-  matched its reference within tolerance (one-off, step 27d).
-- Every line's letters and the feature page checked against IJ2019's edition and apparatus, and
-  the corrections made (one-off, step 27d).
-- Rendered from the back and compared by eye with IJ2019 Fig. 1: the straight margins at the
-  top of the upper block and the foot of the lower, the lines between following the dial
-  (one-off, step 27a).
-- Fault planted: every line started at the dials' margin instead of where drawn;
-  `linesStandWhereTheDrawingPutsThem` failed (one-off, step 27a).
-- Rendered from the back and drawn flat; the lines read the right way round, follow the dials'
-  curve and stay clear of the scale (one-off, step 25b).
-- Fault planted: Β in line 9 changed to Μ, a lunar-only glyph; `eachLineShowsWhatSurvives` and
-  `indexRowsNameSolarGlyphsTheDialDraws` failed (one-off, step 25b).
-
-## Not checked
-
-- The drawing against the bronze: Iversen's drawing is the only placement measured. The
-  edition's CT image of Fragment F (IAM2016 Fig. 4.4) is printed at 150 dpi, too coarse to
-  measure letters or lines on. The drawing's tighter spacing on Fragment A (2.3–2.7 mm against
-  the edition's mean of 3.0, which it says holds for both fragments) is unexplained; the drawing's
-  is used.
+- Tests: `BackPlateInscriptionTests` (each line's surviving letters against IJ2019, the index
+  rows against IAM2016, typed again in the test; each letter in its place;
+  `indexRowsNameSolarGlyphsTheDialDraws`; letters and bars on the plate clear of the dials and
+  not touching, in Greek and English; the English lines' starts and readability;
+  `barsSitOverTheirOwnLetters`; the fitted spacing; `linesStandWhereTheDrawingPutsThem`;
+  `theDialsClearanceBandReachesTheBarsTops`, which keeps Mechanism's `barTop` and Geometry's
+  `LetteringShape.bar(over:)`, two copies of the bar's proportions, together),
+  `EnglishLetteringTests/bracketsMarkTheRestoredLetters` and
+  `backPlateLinesHaveIJ2019sTranslation`, `LetteringFontTests/englishLettersComeFromTheFontAsTheyAre`,
+  `CutawayTests/everyDrawnMeshIsClosed` (both languages' labels),
+  `LayoutDrawingTests/drawingShowsEveryAxisCellAndPointer`, `ReferenceImageTests`
+  (`back-quarter-year`).
 
 ## Known limits
 
@@ -278,6 +210,10 @@ launch and draws the one the setting picks.
 - Letters are the Aegean font's capitals, all one height. Of the plate's own letter forms the
   hooked alpha (line 29) and the dotted Θ are drawn; the likely cursive omega of line 4 isn't, as
   the edition types it Ω ([lettering.md](lettering.md)).
+- Not verified: the drawing against the bronze. Iversen's drawing is the only placement
+  measured; the edition's CT image of Fragment F (IAM2016 Fig. 4.4) is printed at 150 dpi, too
+  coarse to measure letters or lines on. Why the drawing's spacing on Fragment A (2.3–2.7 mm) is
+  tighter than the edition's mean of 3.0, which it says holds for both fragments, is unexplained.
 
 ## Decisions
 

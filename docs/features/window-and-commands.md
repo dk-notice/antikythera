@@ -255,44 +255,10 @@ and orbits about the point panned to.
   in `Resources/`)
 - `scripts/control.sh`, `scripts/make-app.sh` (with `scripts/make-icon.swift`: [releases.md](releases.md))
 
-## How it was checked
-
-The tests by name, and what each covers, are in [docs/testing.md](../testing.md) (`AppTests`:
-`ControlChannelTests`, `LaunchOptionsTests`, `SavedSettingsTests`, `SettingsPanelTests`,
-`OrbitCameraTests`, `RunningTests`, `DateEntryTests`, `ReadoutTests`, `ReferenceImageTests`;
-and, in `MechanismTests`, `ReconstructionOptionsTests/defaultsArePure2021`). One-off checks:
-
-- Removing the SIGPIPE guard made `ControlChannelTests` crash the test run (one-off, step 1).
-- `build/Antikythera.app` driven with `scripts/control.sh`: readout, date, view, capture and a
-  refused view answered as expected; quitting removed the socket file; a second copy's
-  `--control` was refused; a client holding a connection open delayed the next command by 4.5 s
-  (one-off, step 1).
-- Adding an option to `ReconstructionOptions` without a group made `SettingsPanelTests` fail
-  (one-off, step 8b).
-- Removing the line that keeps the Dragon Hand made `SavedSettingsTests` fail (one-off, step 12).
-- Seven settings changed over the channel, the app quit and started again with
-  `--dragon-hand off`: the six others restored, the hand off and its saved value still `on`;
-  `--defaults` saved nothing; `defaults` emptied the preferences (one-off, step 12).
-- The bar, with computer use: its buttons, the date field following a run, `step`, `date` in
-  both forms, `run`, `stop`, a refused `run 0` and `now` (one-off, step 8a; a stuck date field
-  found and fixed).
-- The Settings panel, with computer use: options sent over the channel shown chosen, the Sun
-  distance, the two Now buttons and the 354 ring's lunar-day pointer (one-off, step 8b).
-- The Epoch button and the regrouped panel with its Alternative reconstructions row, with
-  computer use (one-off, 2026-12-08).
-- A pan over the control channel to the lower back dial, captured and orbited about it; a pan
-  past the limit replied with the target at 200 mm (one-off, pan step).
-- Used by hand in the window (owner, 2026-12-07): every button, the date field, the keys and
-  each speed worked.
-
-## Not checked
-
-- Clicking the Settings panel's controls other than the Alternative reconstructions row, Restore Defaults
-  among them, and how it looks and reads: by hand.
-- How dragging, shift-dragging, right-dragging, scrolling and pinching feel (the crank knob too), the date label's look ("Reset needed" and
-  "Calendar ring off" included), View → Plates, View → Reset Spiral Pointers and View → Step
-  Calendar Ring: by hand.
-- Whether the bronze and the studio light look right to the eye: by hand.
+- Tests (what each covers: [docs/testing.md](../testing.md)): `ControlChannelTests`,
+  `LaunchOptionsTests`, `SavedSettingsTests`, `SettingsPanelTests`, `OrbitCameraTests`,
+  `RunningTests`, `DateEntryTests`, `ReadoutTests`, `ReferenceImageTests`, and
+  `ReconstructionOptionsTests/defaultsArePure2021`.
 
 ## Known limits
 
@@ -304,13 +270,19 @@ and, in `MechanismTests`, `ReconstructionOptionsTests/defaultsArePure2021`). One
   same, and `--sun-distance` with Carman & Di Cocco saved still needs `--moon-phase
   carman-di-cocco`).
 - `--date` takes only the command-line form (`-204-05-12T13:21`): given at launch through `open
-  … --args`, `205 BC May 12 13:21` stopped the window opening (one-off, step 8a).
+  … --args`, `205 BC May 12 13:21` stopped the window opening (step 8a).
 - The date field reads the historians' form with the year first or last: `5 May 12` is read as
   AD 5 May 12, not 5 May AD 12. An era must stand next to the year, so `5 May 12 BC` is refused
   rather than read as 5 BC May 12 (step 14).
 - While running, the label and the date field are redrawn every frame.
 - The window draws every display refresh, even when nothing changes.
 - `capture` doesn't include the date label.
+- Not verified by a test, only by hand: clicking the Settings panel's controls other than the
+  Alternative reconstructions row (Restore Defaults among them), and how the panel looks and
+  reads; how dragging, shift-dragging, right-dragging, scrolling and pinching feel (the crank knob
+  too); the date label's look ("Reset needed" and "Calendar ring off" included); View → Plates,
+  View → Reset Spiral Pointers and View → Step Calendar Ring; whether the bronze and the studio
+  light look right to the eye.
 
 ## Decisions
 

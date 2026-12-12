@@ -62,39 +62,14 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
 - `Sources/Mechanism/GlyphMarks.swift`: `Lettering.thousandSign` and `Lettering.ovalTheta`.
 - `scripts/make-app.sh`: copies Geometry's bundle into the app; `scripts/make-release.sh` signs it.
 
-## How it was checked
-
-- `LetteringFontTests/everyEngravedLetterComesFromTheBundledFont`: the font is the bundled
-  file, version 6.14; every character the scene engraves, front and back, with either calendar
-  ring, is one of its glyphs, the whole alphabet but Θ among them; exactly the four drawn
-  letters are used.
-- `LetteringFontTests/theThousandSignIsWhereThePapersPutIt`: only in the Back Plate Inscription's line 29 and Saros cell 213.
-- `LetteringFontTests/theThousandSignIsAHookedAlpha`: one solid, no counter, a Λ's width and the
-  capitals' height, ink at the hook's place near the top left where a Λ has none, and the letters
-  after it where they stand after a Λ.
-- `LetteringFontTests/theSixIsAnEWithoutItsMiddleStroke`: one solid between the baseline and the
-  capitals' top, an Ε's width, no ink where Ε's middle stroke runs.
-- `LetteringFontTests/thetasHaveTheirEngraversForms`: the round Θ is a ring and a dot with no
-  ink between them; the oval is one solid with its counter cut in two, at most two thirds as wide.
-- `LetteringFontTests/onlyTheBackCoverHasTheOvalTheta`.
-- `BackPlateInscriptionTests/barsSitOverTheirOwnLetters`: each bar as drawn clear of its own
-  letters and nearer them than the line above; `GlyphMarkTests/barsSitOverTheirOwnLetters` the
-  same for the Saros dial's barred index letters, the Φ among them, whose bar rises
-  (`LetteringShape.barClearance`).
-- The placement and clearance tests of every inscription and dial (`BackInscriptionTests`,
-  `BackPlateInscriptionTests`, `BackCoverInscriptionTests`, `ParapegmaInscriptionTests`,
-  `FrontCoverInscriptionTests`, `RingMarkingsTests`, `GlyphMarkTests`) pass with the new letters.
-- `ReferenceImageTests`: the four stored pictures changed in the lettering only (0.8–1% of their
-  pixels) and were re-approved by the owner (2026-12-10).
-- Close-ups captured from the running app of line 29, cell 213, a skipped-day `ΚϚ` beside the Callippic dial, a Saros `Θ`,
-  the Back Cover's `ΟϚL ΙΘL` and the Front Cover's barred Φ, and looked at (one-off, step 27c).
-
-## Not checked
-
-- The drawn letters against the CT images: their shapes follow the editors' words, not
-  measurements of the plates.
-- The app on a Mac with Aegean installed: the font is made from the bundled file, so it
-  shouldn't matter, but no such Mac was tried.
+- Tests: `LetteringFontTests` (every engraved character a glyph of the bundled font, version
+  6.14; the four drawn letters' shapes and where each is used),
+  `BackPlateInscriptionTests/barsSitOverTheirOwnLetters` and
+  `GlyphMarkTests/barsSitOverTheirOwnLetters` (each bar clear of its letters, the Φ's raised),
+  the placement and clearance tests of every inscription and dial (`BackInscriptionTests`,
+  `BackCoverInscriptionTests`, `ParapegmaInscriptionTests`, `FrontCoverInscriptionTests`,
+  `RingMarkingsTests`), and `ReferenceImageTests` (the stored pictures in
+  `Tests/AppTests/References/` include the letters).
 
 ## Known limits
 
@@ -104,6 +79,10 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
 - All letters are their line's one height; the plates' letters vary in size.
 - The `--layout` SVG drawings write the letters as SVG text in Helvetica, so they show the digit
   `2`, a tailed `Ϛ` and a barred `Θ` ([layout.md](layout.md)).
+- Not verified: the drawn letters against the CT images. Their shapes follow the editors' words,
+  not measurements of the plates.
+- Not tried: the app on a Mac with Aegean installed. The font is made from the bundled file, so it
+  shouldn't matter.
 
 ## Decisions
 

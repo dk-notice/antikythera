@@ -76,40 +76,13 @@ overflow.
 - `Sources/AntikytheraApp/CrankKnob.swift`: the bar's knob
 - `Sources/Geometry/CrownGearShape.swift`: the crown gear's mesh
 
-## How it was checked
-
-- `CrankTests`: one year of b1 is exactly 223/48 turns of a1; one turn is exactly 17532/223 days
-  and `crank 1` then `-1` comes back exactly; the angle stays in one turn from 100,000 days before
-  the epoch to 840,000 after; where the teeth meet, a1's tip sits mid-gap of b1's at every date
-  tested (exact fractions); a1's teeth lie between b1's root and tip circles and its disc outside
-  b1's tips; every pillar's corner, and every gear, disk, arbor and bar on b1's front below a1's
-  top, reaches less far from b1's axis than a1's tips; a1's top stays below the Circular Plate.
-- `CrankMeshTests`: a1's drawn mesh, placed as the window places it, at 60 dates from 500 BC: every
-  tip in mesh (within b1's thickness and a tooth of 3 o'clock) sits between 0.4 and 0.6 of the
-  way across a gap of b1. With a1 at 13.6 mm and a 1.2 mm band, tips a tooth out sat at 0.38 and
-  0.62, in b1's teeth, so a1 was taken at the top of the measured range (one-off, step 8c).
-- `CrankKnobTests`: a whole circle dragged in 7, 360 or 5000 moves, either way and across the
-  knob's 6 o'clock, sends exactly one turn; moves smaller than a 720th add up.
-- `ControlChannelTests/crankAndSideView`: `crank 1`, `-1`, `0.25`, `1/4`, `-2/4` and `223` over
-  the socket (223 turns are exactly 48 years, b1 back where it was); `view side`; bad `crank`
-  commands refused; `crank 1/999999999989` twice, `1/99999989` and `1/7` from AD 2026, and odd
-  fractions from AD 999,999 December, leave the date on the crank's grid, with the readout and
-  scene computed. Without the rounding, and with the sum rounded instead of the shift, the test
-  crashed (one-off, step 9b). `LaunchOptionsTests`: `--view side`; `--face side` refused.
-- In the running window (one-off, step 8c): `view side`, `crank 0.25` and `capture` showed the
-  knob's grip turned about a quarter turn clockwise seen from the right, and `readout` said
-  `crank turns since epoch: 0.250000`; one read-only window screenshot showed the knob on the bar
-  between Now and the run buttons.
-- Used by hand in the window (owner, 2026-12-07): the knob, a drag across its middle, and the
-  Side view all worked well.
-- `ReferenceImageTests`: the four stored frames were drawn again with the crank at the right edge
-  (front) or left edge (back), and re-approved (owner, 2026-12-07). Without the crank the new
-  frames differed from the old in 30 pixels at the center, within the test's allowance (one-off,
-  step 8c).
-
-## Not checked
-
-- a1's place along b1's rim against Fragment A's CT, beyond "beside the pillars".
+- Tests: `CrankTests` (a1's 223/48 turns and 17532/223 days a turn, exactly; a1's tips mid-gap of
+  b1's where they meet; a1 clear of everything on b1's front and below the Circular Plate),
+  `CrankMeshTests` (a1's drawn mesh, placed as the window places it, its tips in b1's gaps),
+  `CrankKnobTests` (a whole circle dragged sends exactly one turn),
+  `ControlChannelTests/crankAndSideView` (`crank` over the socket, 223 turns being exactly 48
+  years; odd fractions staying on the crank's grid; `view side`), `LaunchOptionsTests`
+  (`--view side`), `ReferenceImageTests` (the stored frames, with the crank at their edge).
 
 ## Known limits
 
@@ -117,6 +90,7 @@ overflow.
 - The knob's shape is a guess: only the keyway survives.
 - a1's teeth are even triangles standing straight up from the face, as q1's are, not shaped to
   roll on b1's; a1's teeth a tooth or more from 3 o'clock drift from b1's gaps.
+- Not verified: a1's place along b1's rim against Fragment A's CT, beyond "beside the pillars".
 
 ## Decisions
 

@@ -50,6 +50,8 @@ index letter that survives:
 - **Solar glyph:** the new moon is within 20 EYu of a node point with the Moon north of the node,
   or within 7 EYu with the Moon south of it. Seen from the northern hemisphere, solar eclipses are
   lopsided that way. The Moon is north before the descending node and after the ascending one.
+  So cell 38 has no lunar glyph (the month before has one), cell 2 no solar one (8 EYu south),
+  and cell 31 has one (5 EYu south).
 - **Index letters:** given out in cell order, Α1 to Ω1, then Α2 to Ω2. The last three glyphs,
   after Ω2, survive nowhere; F2014's reconstruction numbers them 2, 3 and 4 [F2014-SI Fig. S10],
   and so do the readout and `--glyphs`. On the dial, the "2" is drawn as the symbol read in the
@@ -72,7 +74,9 @@ much sooner ([re-anchor.md](re-anchor.md)).
 `Tests/MechanismTests/Data/nasa-eclipses.csv`: 144 lunar and 145 solar eclipses. Each row has
 the time of greatest eclipse in Terrestrial Dynamical Time as NASA gives it, NASA's ΔT and the
 eclipse type. The tests convert to UT by UT = TD − ΔT. The script was run once and its output
-committed; the tests never use the network.
+committed; the tests never use the network. F2014's two synchronizing eclipses, the lunar one of
+208 BC February 16, 19:14 UT and the solar one of 207 BC July 17, 15:50 UT [F2014-SI Table S6],
+fall in cells 184 (a lunar glyph) and 201 (a solar glyph).
 
 ## Files
 
@@ -83,48 +87,13 @@ committed; the tests never use the network.
 - `scripts/fetch-eclipses.py` and `Tests/MechanismTests/Data/nasa-eclipses.csv`: NASA's canon
   for 210–149 BC
 
-## How it was checked
-
-- `EclipseGlyphsTests/theModelGeneratesF2014sTableCellByCell`: the rule gives exactly the 38 lunar
-  cells, 28 solar cells and 51 index letters of F2014's full table [F2014-SI Fig. S10], so also
-  the rule's exclusions: cell 38 (the month-after rule) and cell 2's solar prediction (8 EYu
-  south) left out, cell 31 (5 EYu south) kept.
-- `EclipseGlyphsTests/everySurvivingGlyphAndIndexLetterIsGenerated`: the 11 lunar and 11 solar
-  glyphs read on the fragments [F2014-SI Table S2], and the 17 index letters read there (red in
-  [F2014-SI Fig. S10]), are each generated in their cell.
-- `EclipseGlyphsTests/aGlyphsFullAndNewMoonAreWhereThePointerSaysTheyAre`: at the moments
-  computed for a glyph, the Saros pointer (`BackDials`, through the gearing) is exactly 17 and 36
-  of 38 units through the cell, in four cycles from −3 to 2.
-- `EclipseGlyphsTests/reanchoredAGlyphsFullAndNewMoonAreWhereThePointerSaysTheyAre`: the same,
-  re-anchored to 2026 December 7 (`ReanchorTests.fixedAnchor`), in cycles 123 to 125 and 0. With
-  the shift's sign flipped in `fullMoon`, it failed (one-off, step 10).
-- `EclipseRecordTests/everyGlyphOfTheFirstCycleButOneMatchesARealEclipseWithinADay`: in the
-  cycle starting at the epoch (205–187 BC), every lunar glyph has a NASA lunar eclipse, and every
-  solar glyph a NASA solar eclipse, within a day of the dial's moment. The exception is the
-  lunar glyph in cell 125, which has no eclipse within 20 days: F2014 found the same (below).
-- `EclipseRecordTests/theCanonCoversTheFirstSarosCycle`: NASA's file spans the whole first cycle.
-- `EclipseRecordTests/everyUmbralLunarEclipseOfTheFirstCycleHasAGlyph`: every partial or total
-  lunar eclipse of that cycle falls in a cell with a lunar glyph.
-- `EclipseRecordTests/theSynchronizingEclipsesFallInTheirGlyphsCells`: at the two eclipses F2014
-  takes as the dial's synchronizing eclipses, the lunar one of 208 BC February 16, 19:14 UT and
-  the solar one of 207 BC July 17, 15:50 UT [F2014-SI Table S6], the pointer is in cell 184 (a
-  lunar glyph) and cell 201 (a solar glyph), and NASA has each eclipse within a day.
-- `ReadoutTests` (the glyph lines, the next glyph past cell 223, `--glyphs`) and
-  `LaunchOptionsTests` (`--glyphs`, and the options it refuses).
-- In the first cycle the largest gap between a matched glyph's moment and NASA's greatest
-  eclipse is 0.58 days, and 10 of the 37 matched lunar glyphs match only a penumbral eclipse
-  (one-off, step 5a).
-- A planted fault, the descending node at 62 EYu instead of 66, failed the surviving-letters test
-  and both NASA tests (one-off, step 5a).
-- `--readout` at 208 BC February 16, and `readout` over the control channel after
-  `date -207-02-16T19:14`, both printed the glyph lines above (one-off, step 5a).
-
-## Not checked
-
-- Glyphs in cycles other than the first, against NASA. The canon file covers 210–149 BC only,
-  and F2014 makes its claim for the first cycle.
-- The index letter groups' inscriptions (what each letter's description says): F2014 reconstructs
-  them only in part.
+- Tests: `EclipseGlyphsTests` (the rule gives F2014's full table cell by cell [F2014-SI
+  Fig. S10] and every surviving glyph and index letter [F2014-SI Table S2]; each glyph's full and
+  new moon exactly where the Saros pointer says, faithful and re-anchored), `EclipseRecordTests`
+  (the first cycle's glyphs against NASA's canon within a day, but cell 125; every umbral lunar
+  eclipse of that cycle in a lunar glyph's cell; the canon covering the cycle; the synchronizing
+  eclipses in their cells), `ReadoutTests` (the glyph lines, `--glyphs`), `LaunchOptionsTests`
+  (`--glyphs` and the options it refuses).
 
 ## Known limits
 
@@ -139,6 +108,13 @@ committed; the tests never use the network.
   months again, but the glyphs themselves stay those of the cycles after 205 BC.
 - **No times.** The hours inscribed in the glyphs, and the "of the day" and "of the night" marks,
   come from F2014's separate ZigZag Model; that is parked in [ideas.md](../ideas.md).
+- Not verified: glyphs in cycles other than the first, against NASA. The canon file covers
+  210–149 BC only, and F2014 makes its claim for the first cycle.
+- The index letter groups' inscriptions (what each letter's description says) aren't checked:
+  F2014 reconstructs them only in part.
+- Against NASA's canon in the first cycle, the largest gap between a matched glyph's moment and
+  the greatest eclipse is 0.58 days, and 10 of the 37 matched lunar glyphs match only a
+  penumbral eclipse (step 5a).
 
 ## Decisions
 

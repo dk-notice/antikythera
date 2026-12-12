@@ -113,52 +113,14 @@ options (the lunar-day pointer by default).
 - `Sources/Mechanism/Connections.swift`: the table, the gaps, the names shared with the App.
 - `Sources/AntikytheraApp/ScenePart.swift`: a draw item with its name and class.
 - `Sources/AntikytheraApp/ConnectionAudit.swift`: the `--connections` text.
-- `Tests/AppTests/ConnectionAuditTests.swift`.
 
-## How it was checked
-
-`ConnectionAuditTests`, with every set of options that changes what is drawn
-(`ConnectionAuditTests.optionSets`): the defaults, the cylinder's arbor behind the disc, without
-the Dragon Hand, with the 354 ring, and with Carman & Di Cocco's phase gearing in both of the
-cylinder's arrangements. The scene tests draw each at the epoch and
-at 101 BC March 1; the chain tests read only the table; the hiding test draws the epoch; the
-printout test runs `--dragon-hand off`, and `--calendar-ring 354` for the unplanned gap:
-
-- `everyDrawnPartHasAnEntry` and `everyEntryIsDrawnWithSomeOptions`: the table and the scene agree
-  both ways, and no name is listed twice.
-- `everyDrawnPartIsDrivenAndHeldOrAKnownGap`: each driver and holder is drawn in the same scene,
-  and a missing one has a gap naming a later step or the owner's dated decision; only the case
-  has no holder and no gap.
-- `everyChainOfDrivesEndsAtTheCrankOrSomethingFixed`: drives never loop; a chain ends at something
-  fixed, at the crank's knob or the calendar ring (by hand), or at a known gap; b1's chain ends at
-  the knob.
-- `everyChainOfHoldersEndsAtTheCase`: holders never loop and end at the wooden case
-  ([case.md](case.md)), the one part that holds itself (step 23a).
-- `hidingHypotheticalPartsLeavesOnlyMarkedPartsUnheld`: with the hypothetical parts hidden, every
-  part that loses its holder is one the printout marks.
-- `spokeFixingsHoldWhatThe2021ModelSays`: Venus's arbor held by its bracket, on Spoke C's flat, on
-  b1; Mercury's arbor turning with b1, 72 and 89 on the pipe, 89 turning with it; the spoke rivets
-  on the central disk; no gap left for step 16. Mercury's arbor made to turn with its 72 failed it
-  (one-off, step 16b).
-- `EvidenceTests/eachSurvivingGearIsInItsFragment`: 27 surviving gears in Fragment A, o1, q1
-  and r1 in B, C and D, a lost gear in none.
-- `printsEveryDrawnPartAndItsGaps`: a row for each drawn part, the parts not drawn listed, the
-  marks and gaps printed, the unplanned gap last; other options refused.
-
-The tests were shown to catch three planted faults: a part drawn under a name the table lacks,
-the Dragon Hand's holder removed with no gap, and the mean Sun's bar made to turn with its own
-tube (a loop) (one-off, step 15). After step 32, `--connections` was read: b1 and b2 on the fixed
-tube, b3 on the central arbor, no "arbor b" (one-off, step 32). `--connections` was run with the defaults and with every
-alternative, and its gaps read against the plan's list for step 16 (one-off, step 15). Every
-reference image stayed the same, and so did every evidence class (`EvidenceViewTests`).
-
-## Not checked
-
-- Whether a part actually touches what holds it. The audit checks names, not places: "held by
-  arbor e" says nothing about where arbor e is. Places are the layout tests' business
-  (`BackLayoutTests`, `FrontGearLayoutTests`, `CircularPlateLayoutTests`, `FrontDialStackTests`).
-- Whether two gears said to mesh actually mesh. Meshing is `BackGearMeshTests`',
-  `FrontGearMeshTests`', `CrankMeshTests`' and `PhaseDeviceTests`' business.
+- Tests: `ConnectionAuditTests`, with every set of options that changes what is drawn
+  (`ConnectionAuditTests.optionSets`): the table and the scene agreeing both ways
+  (`everyDrawnPartHasAnEntry`, `everyEntryIsDrawnWithSomeOptions`), each driver and holder drawn
+  or a known gap (`everyDrawnPartIsDrivenAndHeldOrAKnownGap`), no loops
+  (`everyChainOfDrivesEndsAtTheCrankOrSomethingFixed`, `everyChainOfHoldersEndsAtTheCase`),
+  `hidingHypotheticalPartsLeavesOnlyMarkedPartsUnheld`, `spokeFixingsHoldWhatThe2021ModelSays`,
+  `printsEveryDrawnPartAndItsGaps`; `EvidenceTests/eachSurvivingGearIsInItsFragment`.
 
 ## Known limits
 
@@ -170,6 +132,11 @@ reference image stayed the same, and so did every evidence class (`EvidenceViewT
   meanwhile.
 - A gap can note a fixing that is incomplete though its holder is drawn; none does since step 16b,
   which drew Venus's bracket and Mercury's fixed arbor.
+- The audit checks names, not places: it doesn't check that a part touches what holds it ("held
+  by arbor e" says nothing about where arbor e is). Places are the layout tests' business
+  (`BackLayoutTests`, `FrontGearLayoutTests`, `CircularPlateLayoutTests`, `FrontDialStackTests`).
+- It doesn't check that two gears said to mesh actually mesh: that is `BackGearMeshTests`',
+  `FrontGearMeshTests`', `CrankMeshTests`' and `PhaseDeviceTests`' business.
 
 ## Decisions
 

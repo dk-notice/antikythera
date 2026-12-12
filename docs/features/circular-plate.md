@@ -178,60 +178,16 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   rivets' heads, the arbors and studs, the crank, the pins, the follower and the tubes. `FrontGearTrains.swift` draws the gears.
 - `Sources/AntikytheraApp/Plate.swift`: `circular` in the plates setting.
 
-## How it was checked
-
-- `FrontGearingTests/trueSunPinGearKeepsItsDirection`: the true Sun's 56 turns −1 relative to b1,
-  as `Sun.pinGearTurnsPerYear` has it, and stands at the same angle at 61 dates from 500 BC to
-  about AD 2065.
-- `FrontGearingTests/trueSunFollowerPointsWhereThePointerDoes`: at those dates the follower,
-  worked out from where its pin is, keeps the same angle to the true Sun's pointer within 1e-6°.
-- `FrontGearingTests/superiorPinGearsTurnAtThePeriodRelations`: each pin gear turns σ/Y relative
-  to the plate, the synodic angle's rate reversed; each output gear's mean the reverse.
-- `FrontGearingTests/superiorOutputPointsWhereTheRingDoes`: at those 61 dates each output gear,
-  worked out from where its pin is in the slot, keeps the same angle to its planet's ring within
-  1e-6°, with either planet calibration, faithful or re-anchored.
-- `FrontGearingTests/fixedGearsDontTurn` covers the fixed 56.
-- `CircularPlateLayoutTests`: the true Sun's 56 on Spoke D at 41.2 mm, with the 52 clockwise of
-  it; the 64 30.25 mm out, 136° from it; each slot gear on its spoke, each pin gear the offset o
-  from it, straight out along the spoke; the outputs in the order Mars, Jupiter, Saturn from the
-  follower, each slot gear on the Strap's side of its pin gear, every module within 0.42 to 0.58
-  (`superiorLayersFollowThe2021OrderAtSurvivingSizes`, step 39); each superior pin inside its gear's root circle and in its slot, 0.3 mm short of either
-  end, the slot pointing at the pin, the slot inside the teeth and clear of the stud or hub; the
-  front layer and sub-plate between the plate and the Front Plate, the five layers in the 9.7 mm;
-  the true Sun's pin inside its follower's slot and the follower within asin(1/24) of its gear's
-  direction at 401 dates; nothing touching what it shouldn't at those dates (gears, arbors,
-  studs, hubs, sub-plate, its bar and every rivet head, crank, pins, follower, tubes, the long
-  pillars and their tenons, the short pillars' tenons above the Strap); everything but the bar and
-  its rivets inside the plate's edge. `FrontGearLayoutTests/tubesNestRoundTheCentralArborOutToThePublishedRadius`
-  covers the nest from the arbor out to 8.8 mm, the Circular Plate's five included. `subPlateIsHeldByItsBar` (step 8e): the bar overlaps the
-  sub-plate, lies against the Front Plate's back face, at least 0.5 mm thick and a gap over every
-  long pillar's top; its rivets on the bar and on solid plate beyond the cutout, b1's teeth and the
-  Circular Plate; the 56's rivet heads 0.1 mm or more clear of the plate, between its bore and root.
-  Planting the bar flush on the pillars' tops made it fail (one-off, step 8e).
-- `FrontGearLayoutTests/meshingGearsAreTheirPitchRadiiApart` and `FrontGearMeshTests` cover every
-  mesh on the plate, the output gears' included.
-- `ControlChannelTests/platesCommandShowsAndHidesThePlates`: every plate (the Earth's dome too) shown at first except the two covers;
-  hiding the Circular Plate from the front changes the frame.
-- Four reference pictures re-approved in step 7d (owner, 2026-12-07), the three front ones again in
-  step 8e for the ring display's discs (owner, 2026-12-07) and in step 28 for its open rings; steps 7e and 39 left them unchanged,
-  the front plate covering this gearing.
-- The pin set on the wrong side of its gear (180° off) failed
-  `trueSunFollowerPointsWhereThePointerDoes`, the pointer wandering 6.3° from its follower
-  (one-off, step 7d).
-- The superior pins' direction set with the synodic angle's sign reversed failed
-  `superiorOutputPointsWhereTheRingDoes`: Mars's ring wandered 127° from its output gear,
-  Jupiter's 30°, Saturn's 17° (one-off, step 7e).
-- Looked at, in the window over the control channel: from the front and three quarters above with
-  the plate shown and hidden, edge on, and at 2000 March 20 (one-off, step 7d); the layers behind
-  the plate from two sides at the epoch and on 205 BC November 20, the gears turned and the pins in
-  their slots (one-off, step 7e).
-
-## Not checked
-
-- The gears' places against the 2021 model's own 3D model, which isn't published: only F2021
-  Fig. 6a and 6b, perspective renders, were measured.
-- The 2021 model's own modules for the superior planets, and which layer each of their gears
-  stands in: not published. Video S1 gives the order only.
+- Tests: `FrontGearingTests` (`trueSunPinGearKeepsItsDirection`,
+  `trueSunFollowerPointsWhereThePointerDoes`, `superiorPinGearsTurnAtThePeriodRelations`,
+  `superiorOutputPointsWhereTheRingDoes` with either calibration, `fixedGearsDontTurn`),
+  `CircularPlateLayoutTests` (the gears' places on their spokes, the layers and
+  `superiorLayersFollowThe2021OrderAtSurvivingSizes`, pins in their slots, `nothingCollides` at
+  401 dates, everything but the bar inside the plate's edge, `subPlateIsHeldByItsBar` with the
+  56's rivet heads), `FrontGearLayoutTests/tubesNestRoundTheCentralArborOutToThePublishedRadius`
+  and `meshingGearsAreTheirPitchRadiiApart`, `FrontGearMeshTests`,
+  `CrankTests/a1ClearsWhatTurnsOnB1`, `ControlChannelTests/platesCommandShowsAndHidesThePlates`,
+  `ReferenceImageTests` (the front plate covers this gearing in the front pictures).
 
 ## Known limits
 
@@ -250,6 +206,10 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   may avoid that with layers of its own that the video doesn't show.
 - The studs' ends are plain: [F2021 Fig. 6b] and Video S1 draw each ending in a boss with a pin
   across it.
+- Not verified: the gears' places against the 2021 model's own 3D model, which isn't published;
+  only F2021 Fig. 6a and 6b, perspective renders, were measured.
+- The 2021 model's own modules for the superior planets, and which layer each of their gears
+  stands in, aren't published: Video S1 gives the order only.
 
 ## Decisions
 
