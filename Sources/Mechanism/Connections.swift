@@ -232,6 +232,9 @@ public enum Connections {
         part("b1 bracket", .frameFitting, .fixed, "Main Plate")
         part("b1 spacer", .frameFitting, .fixed, "Main Plate")
         part("d2 spacer", .frameFitting, .fixed, "Main Plate")
+        // Over d1, a bridge on two supports keeps it on its arbor; its top is lost (step 47).
+        part(BridgeOverD1.support, .d1BridgeSupport, .fixed, "Main Plate")
+        part(BridgeOverD1.top, .lostD1Bridge, .fixed, BridgeOverD1.support)
         part("Back Plate", .backPlate, .fixed, "case")
         part("back dial scales", .backMarkings, .fixed, "Back Plate")
         part("eclipse glyphs", .backMarkings, .fixed, "Back Plate")

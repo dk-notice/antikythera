@@ -271,6 +271,19 @@ final class MechanismScene {
         }
         let arc = Frame.dSpacerArc
         let dSpacer = try strip(arc.from, arc.to, Frame.dSpacerRadii, Frame.dSpacerSpan, at: BackLayout.axis("d").position)
+        // The bridge over d1 (`BridgeOverD1`, step 47): its two supports on the plate, and its
+        // lost top with a leg down onto each support's insert, each built in place.
+        func bridgePiece(along: ClosedRange<Double>, across: ClosedRange<Double>, _ span: ClosedRange<Double>) throws -> Part {
+            let corners = BridgeOverD1.footprint(along: along, across: across).map { SIMD2($0.x, $0.y) }
+            return Part(mesh: try renderer.upload(Extrusion.mesh(of: Outline(outer: corners), thickness: span.upperBound - span.lowerBound)),
+                        offset: SIMD3(0, 0, Float((span.lowerBound + span.upperBound) / 2)))
+        }
+        let d1Bridge = try BridgeOverD1.supportSpans.map {
+            (try bridgePiece(along: $0, across: BridgeOverD1.acrossSpan, BridgeOverD1.supportSpan), Material.bronze, BridgeOverD1.support)
+        } + [(try bridgePiece(along: BridgeOverD1.alongSpan, across: BridgeOverD1.acrossSpan, BridgeOverD1.topSpan), Material.bronze, BridgeOverD1.top)]
+          + BridgeOverD1.insertSpans.map {
+            (try bridgePiece(along: $0, across: BridgeOverD1.insertAcross, BridgeOverD1.legSpan), Material.bronze, BridgeOverD1.top)
+        }
         // The case and what holds the plates in it (`Case`, step 23a), each mesh built in place;
         // the rivets, catches and catch bearings go with the front plates they fix.
         func placed(_ mesh: Mesh) throws -> Part { Part(mesh: try renderer.upload(mesh), offset: .zero) }
@@ -285,7 +298,7 @@ final class MechanismScene {
             [(try placed(CaseShape.dialPlateCatch(c)), Material.bronze, Case.catchName(c)),
              (try placed(CaseShape.catchBearing(c)), Material.bronze, Case.catchBearingName(c))]
         }
-        plates = [.main: [(mainPlate, .darkBronze, "Main Plate"), (dSpacer, .bronze, "d2 spacer")] + spacers,
+        plates = [.main: [(mainPlate, .darkBronze, "Main Plate"), (dSpacer, .bronze, "d2 spacer")] + spacers + d1Bridge,
                   .woodenCase: [(try placed(CaseShape.box()), .wood, "case"),
                                 (try placed(CaseShape.ledge()), .wood, "Back Plate ledge"),
                                 (try placed(CaseShape.battens()), .wood, "Main Plate batten"),
