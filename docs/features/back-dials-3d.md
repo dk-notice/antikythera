@@ -326,7 +326,10 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 - The spiral pointers' shafts are 4.4 mm across only behind the plate; the plate's hole and the
   arbor inside the machine stay 2 mm, a chosen size no source gives.
 - The two spiral pointers can meet where the two slots end: with the manual reset, both stop
-  there until reset, and are drawn through each other (`docs/bugs.md`).
+  there until reset, and are drawn through each other, tips, arrow pins and the ends of their
+  bars. Nothing published says what the original did there, so it is left (owner, 2026-12-11,
+  step 44). With the automatic reset it needs both cycles to end within about half a month of
+  each other.
 
 ## Decisions
 

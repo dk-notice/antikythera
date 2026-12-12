@@ -216,9 +216,9 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   ring they turn in, and stand shallower than that: e5's front face by 0.85 mm.
 - The 2021 animation spaces these gears more loosely than the fragment: e3 about 14.5 mm behind
   b1's back face in an edge-on frame of Video S2, 9.2 on the CT, 8.8 as drawn.
-- Packed gears don't come apart in the exploded view, which separates parts by depth: the back
-  gearing explodes into fewer groups than the 2008 diagram has rows
-  ([exploded-view.md](exploded-view.md); planned for step 44).
+- In the exploded view the packed gears come apart in the 2008 diagram's rows, but n3, o1 and
+  m3, drawn at the depth of the gears they mesh with, stand in a neighboring row's layer
+  ([exploded-view.md](exploded-view.md)).
 - e4's inner edge is drawn 0.3 mm outside the CT's 40.2 to 41.1 mm, to clear k2 where it is
   placed. On the CT a 50-tooth gear inside the ring stands about 24 mm from e, nearer than the
   26.0 mm chosen for k1; it was not measured.

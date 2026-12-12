@@ -51,13 +51,15 @@ scripts/control.sh plates back,front,circular,display,main,case,front-cover,back
 ```
 
 In the window: View → Plates → Case, Front Cover, Back Cover. Hiding the case hides the walls,
-the battens and the rails. The rivets and catches stay with the front plates. With the case
+the ledge, the battens and the rails. The rivets and catches stay with the front plates. With the case
 shown, the side view shows the right wall with the crank's knob, and hiding the case shows the
 gearing. The Front Cover goes with its moulding, the Back Cover with its catches; the slots for
 the Back Cover's bolts stay in the walls.
 
-In the exploded view the case stays where it is, with its battens and rails. The plates and the
-gearing come out of it, front and back, the covers furthest.
+In the exploded view the walls stay where they are, a sleeve round b1 and the crank. The plates
+and the gearing slide out of it, front and back, the covers furthest: the battens go with the
+Main Plate, the ledge with the back plate, the rails with the Parapegma Plates, and the Back
+Cover's bolts slide back out of their slots first ([exploded-view.md](exploded-view.md)).
 
 ## How it works
 
@@ -80,7 +82,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   - **Construction:** the top and bottom walls run the whole width, with the side walls between
     them.
 - **The back plate's ledge** (`Case.ledgeWidth`, `ledgeDepth`): a 3 mm square strip round the
-  inside of the walls, on the plate's front face.
+  inside of the walls, on the plate's front face. A part of its own, "Back Plate ledge", in the
+  same wood (step 44), so the exploded view can take it out with the back plate.
 - **The battens** (`Case.battenX`, `battenSpan`): 4 mm deep on the Main Plate's back. Each runs
   from 5 mm under the plate's side edge out to the wall, the box's whole height. Wright found
   one stuck to the plate's back along its surviving side, and puts them fixed to the case's sides
@@ -161,11 +164,15 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     place round the cover is the 2021 model's suggestion.
   - In the evidence view, wood keeps its color where it survives and turns blue where
     reconstructed (`EvidenceView.tinted`).
-- **The exploded view** (`ExplodedView.anchors`): the case, battens and rails stay with b1.
-  Stretched with the layers, the wall's hole would slide off the crank's axle. The catches,
+- **The exploded view** (`ExplodedView.anchors`): the walls stay with b1.
+  Stretched with the layers, the right wall's hole would slide off the crank's axle. The battens
+  go with the Main Plate, the ledge with the back plate and the rails with the Parapegma Plates
+  (step 44). The catches,
   catch bearings and rivets go with their plates, rather than making thin layers of their own.
   The covers' catches and moulding go with their covers: the moulding reaches from the Dial
-  Plate past the front's pointers, and as a layer would hold them all together.
+  Plate past the front's pointers, and as a layer would hold them all together. Each Back Cover
+  catch is drawn as two meshes of one name, its bearing and its button with the bolt
+  (`CaseShape.backCoverCatch`), so the bolt can slide back out of its slot.
 - **Drawing:** the box, battens and rails are `Plate.woodenCase` (`case` on the command line) in
   `Material.wood`, a matte brown chosen by eye. The rivets, catches and bearings are bronze,
   with the front plates. The covers are `Plate.frontCover` and `Plate.backCover`
@@ -210,7 +217,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   depths meet. `railsLieBeyondEverythingOnB1`.
 - `ConnectionAuditTests/everyChainOfHoldersEndsAtTheCase`; `printsEveryDrawnPartAndItsGaps` (no
   step-23 gaps left).
-- `ExplodedViewTests/caseStaysAndItsFixingsGoWithTheirPlates` (the covers' catches and moulding
+- `ExplodedViewTests/wallsStayAndEveryPlateTakesWhatHoldsIt` (the covers' catches and moulding
   with their covers, the covers coming out beyond the plates);
   `EvidenceViewTests/tintColorsEachMetalPartByItsClass` (the rails blue, the walls wood).
 - `CutawayTests/everyDrawnMeshIsClosed`, `GearLabelTests`, `PartLabelTests` with the case and the covers drawn;
@@ -237,9 +244,10 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 
 ## Not checked
 
-- Nothing checks that the front plates' parts behind them (catches, bearings, rails) clear the
-  gearing at every date: they lie beyond b1's reach, which `railsLieBeyondEverythingOnB1`
-  checks for the rails only.
+- Nothing checks that the front plates' catches and bearings clear the
+  gearing at every date: they lie beyond b1's reach. The rails are checked, from the numbers
+  (`railsLieBeyondEverythingOnB1`) and against every turning part drawn
+  (`CoverClearanceTests/nothingThatTurnsReachesTheWood`).
 
 ## Known limits
 
@@ -249,7 +257,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   own section (Fig. S5b), and all its sizes but the 38.3 mm are chosen. Nothing fixes the Front Cover to the Dial Plate: how it was held isn't known.
 - The Back Cover is one plate; it may have been two [IAM2016 §5.1].
 - No nails, pins or corner joints are drawn; the walls are plain slabs.
-- The catches are always drawn engaged; they don't slide, and the covers don't open.
+- The catches are always drawn engaged, and the covers don't open; only the exploded view
+  slides the Back Cover's bolts back.
 - The wood is one flat brown, with no grain.
 
 ## Decisions
@@ -259,7 +268,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 - The case shown by default, one more item under View → Plates (owner, 2026-12-08).
 - Rails behind the Parapegma Plates' dial-side edges, as the rivet at the middle of that edge
   needs wood behind it (step 23a).
-- The case stays put in the exploded view, so the crank stays in its hole (step 23a).
+- The walls stay put in the exploded view, so the crank stays in its hole (step 23a); the
+  ledge, battens and rails leave them with the plates they hold (owner, 2026-12-11, step 44).
 - A plate list saved before this step shows the case, as before step 22's did the Main Plate
   (step 23a).
 - The covers hidden by default, each its own item under View → Plates (owner, 2026-12-08). Not in
@@ -278,7 +288,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   center, 164.5 below): a case part at the bottom is placed from the bottom edge, never mirrored
   from the top (`CaseShapeTests` checks the drawn meshes). The case and its fixings move in the
   exploded view by `ExplodedView.anchors`, never stretched
-  (`ExplodedViewTests/caseStaysAndItsFixingsGoWithTheirPlates`).
+  (`ExplodedViewTests/wallsStayAndEveryPlateTakesWhatHoldsIt`), and a new piece of wood joins
+  `CoverClearanceTests.wood`, so the turning parts and the exploded view are checked against it.
 - The moulding stands 38.3 mm, read as how far the frame stands from the Dial Plate (owner,
   2026-12-10, step 30), and its outside stays the Dial Plate's edge. Fragment 3's own section,
   stood 38.3 mm high as printed in [F2021-SI Fig. S5b], runs 18.8 mm sideways from foot to tip

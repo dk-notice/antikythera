@@ -230,10 +230,6 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   nine layers "closely" in the 15.0 mm [F2021-SI §5.5.2, §6.2.2]; here the followers have layers
   of their own and every pair but the two joined ones stands 0.206 mm apart (owner, 2026-12-11).
 - The joined faces are a hair apart, 0.02 mm, not in contact.
-- In the exploded view Mercury's two arbors stretch on past the Strap to the Circular Plate's
-  first layer, whose depth their ends stand in, and Spoke D's block keeps the fixed gears, the
-  49 and 62 and the bar in one layer (both read from `ExplodedView`'s rules, not seen in a
-  picture; [bugs.md](../bugs.md)).
 - The D-plate's lobe, the bar's fork and pin, and how far Mercury's arbors stand in front of the
   Strap are chosen: the figures show each, no text sizes them. The idler's bearing in the lobe is
   1.3 mm across, for the 1.2 mm arbor chosen for it; Fig. S14 draws a wider hole.

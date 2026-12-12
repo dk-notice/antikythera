@@ -33,7 +33,7 @@ struct ExplodedView: Equatable {
     static let assembled = ExplodedView(amount: 0)
 
     /// The clear space added between neighboring layers when fully apart, in millimeters.
-    static let gap = 4.0  // chosen: not published (step 19a); the whole machine apart fits the side view
+    static let gap = 3.0  // chosen: not published (step 44; 4 until then): the whole machine apart fits the side view
 
     /// Two layer parts share depth, and make one layer, when the depth they have in common is at
     /// least this much of the thinner one's. Gears that mesh share all of it; of Fragment A's
