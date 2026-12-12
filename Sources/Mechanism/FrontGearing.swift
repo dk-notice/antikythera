@@ -65,7 +65,8 @@ public enum FrontGearing {
     static let venus44 = GearSpec.hypothetical("Venus 44", 44, pitch: 44 * 0.54 / 2)    // [F2021-SI p.36]
     static let venus34 = GearSpec.hypothetical("Venus 34", 34, pitch: 34 * 0.521 / 2)   // [F2021-SI p.36]
     static let venus26 = GearSpec.hypothetical("Venus 26", 26, pitch: 26 * 0.521 / 2)   // [F2021-SI p.36]
-    /// Fragment D's 63, Venus's pin gear [F2021-SI Table S8, §5.4].
+    /// Fragment D's 63, Venus's pin gear [F2021-SI Table S8, §5.4]. Table S8, from the CT, has it
+    /// 1.6 thick; the parameter list [F2021-SI p.36] and [FJ2012 §3.6.2] give 1.5.
     static let r1 = GearSpec.measured("r1", 63, tip: 16.9, root: 15.9, pitch: 16.4, thickness: 1.6, module: 0.521)  // [F2021-SI Table S8]
     /// The nodes' train, its modules adjusted so 62 + 64 turn in Spoke B's bearing at 27.0 mm and
     /// 48 comes back to the center [F2021-SI p.25].
@@ -88,13 +89,13 @@ public enum FrontGearing {
     /// to the sub-plate; the 52, shared by the true Sun and Saturn; the true Sun's 56. No module is
     /// published: all three measure about 0.5 on F2021 Fig. 6a (tip radii 14.2, 12.8 and about
     /// 14 mm on a 130 mm plate), the "standard module" [F2021-SI p.37].
-    static let fixed56 = GearSpec.hypothetical("fixed gear 56", 56, pitch: 56 * 0.5 / 2)          // measured on [F2021 Fig. 6a] (step 7d)
-    static let shared52 = GearSpec.hypothetical("gear 52", 52, pitch: 52 * 0.5 / 2)               // measured on [F2021 Fig. 6a] (step 7d)
-    static let trueSun56 = GearSpec.hypothetical("true Sun 56", 56, pitch: 56 * 0.5 / 2)     // measured on [F2021 Fig. 6a] (step 7d)
+    static let fixed56 = GearSpec.hypothetical("fixed gear 56", 56, pitch: 56 * 0.5 / 2)          // [F2021-SI p.37] "standard module"; F2021 Fig. 6a agrees (step 7d)
+    static let shared52 = GearSpec.hypothetical("gear 52", 52, pitch: 52 * 0.5 / 2)               // [F2021-SI p.37] "standard module"; F2021 Fig. 6a agrees (step 7d)
+    static let trueSun56 = GearSpec.hypothetical("true Sun 56", 56, pitch: 56 * 0.5 / 2)     // [F2021-SI p.37] "standard module"; F2021 Fig. 6a agrees (step 7d)
 
     /// The 64 that Mars and Jupiter share, in front of the plate [F2021 Fig. 6a]: module 0.5 as
     /// measured there for the other three (its tip radius about 16.5 mm on the figure).
-    static let shared64 = GearSpec.hypothetical("gear 64", 64, pitch: 64 * 0.5 / 2)  // measured on [F2021 Fig. 6a] (step 7e)
+    static let shared64 = GearSpec.hypothetical("gear 64", 64, pitch: 64 * 0.5 / 2)  // [F2021-SI p.37] "standard module"; F2021 Fig. 6a agrees (step 7e)
 
     /// Each superior planet's train behind the plate [F2021-SI Fig. S23]: the third gear on the
     /// 64's or the 52's arbor, the idler 40, the pin gear, then the slot gear and the equal output

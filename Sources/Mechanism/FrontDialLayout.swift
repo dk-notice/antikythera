@@ -191,14 +191,12 @@ public enum FrontDialLayout {
     }
 
     /// The peg's center on the ring, unturned: under Thoth's start, on the circle of holes.
-    public static let pegOnRing = PlanePoint(x: 0, y: FrontLayout.holeCircleRadius)
+    public static let pegOnRing = PlanePoint(x: 0, y: FrontLayout.holeCircleRadius)  // chosen: IAM2016 §3 (2) says only "somewhere" on the ring's back (step 6b)
 
     // MARK: The ring display, pointers and spheres
 
     /// The display's rings and the Dial Plate's cutout are apart by this much (chosen).
     public static let displayClearance = 0.1  // chosen: not published (step 6b)
-    /// The rings of the display are this thick, their faces flush with the Dial Plate's.
-    public static let displayRingThickness = 1.0  // chosen: not published (step 6b)
 
     /// A pointer: from `from` to `to` millimeters out from the center, `width` wide, `thickness`
     /// thick.
@@ -313,7 +311,7 @@ public enum FrontDialLayout {
     /// The rod on the front: about 3.7 mm across on [F2021 Fig. 7], 29 to 30 pixels where the
     /// dome's 12 mm radius is 95, by eye (step 41). [F2021 Fig. 6f] draws it thinner, about 2 mm; Fig. 7 is the figure
     /// the front's other sizes are measured on.
-    public static let phaseRodRadius = 1.85  // measured on [F2021 Fig. 7] (step 41)
+    public static let phaseRodRadius = 1.85  // chosen: as [F2021 Fig. 7] draws it (step 41)
     public static func phaseAxleRadius(_ cylinder: ReconstructionOptions.MoonCylinder) -> Double {
         cylinder == .rodOnFront ? phaseRodRadius : phaseAxleRadius
     }
@@ -386,7 +384,7 @@ public enum FrontDialLayout {
     /// shape is [F2021 Fig. 6f]'s, seen from the side: a half sphere on a short collar (owner,
     /// 2026-12-11, step 40; from step 28 it was 7 mm high, the lowest that covered q1, to keep the
     /// Front Cover close, which the moulding at Fragment 3's height no longer needs).
-    public static let earthDomeRadius = 12.0      // measured on [F2021 Fig. 7] (step 26c)
+    public static let earthDomeRadius = 12.0      // chosen: as [F2021 Fig. 7] draws it (step 26c)
     public static let earthDomeHeight = 12.0      // a half sphere, as [F2021 Fig. 6f] draws it (step 40)
     /// The collar under it, standing on the disc: by eye on [F2021 Fig. 6f].
     public static let earthDomeCollar = 1.0       // chosen: by eye on [F2021 Fig. 6f] (step 40)

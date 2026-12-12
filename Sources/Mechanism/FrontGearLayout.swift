@@ -109,7 +109,7 @@ public enum FrontGearLayout {
             switch self {
             case .fixedGears, .nodesInput, .nodesOutput, .mercuryGears: 1.3      // [FJ2012] mean thickness, as GearSpec.hypothetical
             case .venusGears: FrontGearing.r1.thickness                         // [F2021-SI Table S8]
-            case .venusDisk, .dPlate: 1.0                                       // [F2021-SI p.37]
+            case .venusDisk, .dPlate: 1.0                                       // [F2021-SI p.36]
             case .mercuryDisk: 1.0                                              // "the planetary disks" [F2021-SI §6.2.2]
             case .meanSunBar: 1.5                                               // chosen: not published (step 7c)
             case .mercuryFollower, .venusFollower: 0.8                          // chosen: not published (step 7c)
@@ -297,7 +297,7 @@ public enum FrontGearLayout {
     /// the gear's axis [F2021-SI Table S9]. Venus's disk is Fragment D's, 21.5 mm [F2021-SI p.37];
     /// Mercury's leaves the same margin, 1.5 mm, beyond its pin (chosen).
     public static func diskRadius(_ planet: Planet.Name) -> Double {
-        planet == .venus ? 21.5 : Planet.Train.of(planet).pinDistance + 1.5  // [F2021-SI p.37]; Mercury's chosen (step 7c)
+        planet == .venus ? 21.5 : Planet.Train.of(planet).pinDistance + 1.5  // [F2021-SI p.36]; Mercury's chosen (step 7c)
     }
     public static let pinRadius = 0.5  // chosen: not published (step 7c)
 

@@ -91,7 +91,7 @@ public enum Frame {
     }
 
     /// On the CT the five strips form one ring, end to end, 51 to 58 mm from b: under the inner
-    /// edge of b1's 7.8 mm rim [FJ2012 §2.6], which starts 56.0 mm out, and reaching inside it. The
+    /// edge of b1's 7.8 mm rim (its root, 63.8, less the 56.0 [FJ2012 §2.6] where it starts), and reaching inside it. The
     /// three riveted strips are 4 to 5 mm across, the two thinner ones 2 to 3.
     public static let wideStrip = 52.5...57.0   // 4 to 5 mm across, 51 to 58 mm out on the CT [PAK2018] (step 33)
     public static let thinStrip = 54.0...56.5   // 2 to 3 mm across on the CT [PAK2018] (step 33)

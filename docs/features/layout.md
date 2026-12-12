@@ -327,7 +327,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   74.0 mm hole circle alone (owner, 2026-12-06). Price's 62.5 mm zodiac edge is not used.
 - Planet ring radii measured on the 2021 display [F2021 Fig. 7], not spaced evenly (owner,
   2026-12-06).
-- The zodiac's 0° straight up, measured on [F2021 Fig. 7] (step 3b).
+- The zodiac's 0° straight up: Aries points "straight upwards" [IAM2016 §1, §3.9], and F2021 Fig. 7 agrees (step 3b; source found by the step 49 audit).
 - The Date pointer stands on b1 along Spoke A (chosen: not published); b1's angle follows from it
   so the pointer reads the mean Sun (owner, 2026-12-06).
 - Short pillars under the Strap's corners (step 3b), the Strap 11° anticlockwise of Spokes B and D,

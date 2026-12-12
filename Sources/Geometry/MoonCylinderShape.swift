@@ -38,10 +38,10 @@ public enum MoonCylinderShape {
         for side in [-1.0, 1.0] {
             mesh.append(box(x: min(side * inner, side * outer)...max(side * inner, side * outer), y: along, z: -L.moonCheekHeight...0))
         }
-        let quarter = (along.upperBound - along.lowerBound) / 4
+        let quarter = (along.upperBound - along.lowerBound) / 4  // chosen: the bridge spans the cheeks' middle half (step 40)
         mesh.append(box(x: -inner...inner, y: (along.lowerBound + quarter)...(along.upperBound - quarter),
-                        z: -L.moonCheekHeight...(-(L.phaseAxleRadius + 0.1))))
-        let pinAt = SIMD3<Float>(0, Float((along.lowerBound + along.upperBound) / 2), Float(-L.moonCheekHeight * 0.6))
+                        z: -L.moonCheekHeight...(-(L.phaseAxleRadius + 0.1))))  // chosen: 0.1 mm clear of the arbor (step 40)
+        let pinAt = SIMD3<Float>(0, Float((along.lowerBound + along.upperBound) / 2), Float(-L.moonCheekHeight * 0.6))  // chosen: the pin 0.6 of the way down, 0.5 mm proud each side (step 40)
         mesh.append(ShaftShape.crosswise(radius: L.moonCheekPinRadius, length: 2 * outer + 1).moved(by: pinAt))
         return mesh
     }

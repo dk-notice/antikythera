@@ -29,7 +29,7 @@ public enum LunarTable {
     /// k1 does it get that far. 26.0 mm leaves both meshes loose: 0.40 mm more than the pitch
     /// radii for e5 ~ k1, 0.20 mm for k2 ~ e6 (`BackLayout.meshAllowance` is 0.25), well within
     /// how closely F2006 could place these axes on the CT.
-    public static let k1Distance = 26.0  // chosen: not published (step 4b)
+    public static let k1Distance = 26.0  // chosen (step 4b; owner, 2026-12-06); 25.9 ± 0.25 on the CT (ours, step 46)
     /// k2's axis: straight out from k1's, away from e (`k1Distance`).
     public static let k2Distance = k1Distance + PinAndSlot.axisOffset.doubleValue  // [F2006 Fig. 6]
 
