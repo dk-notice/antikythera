@@ -34,6 +34,9 @@ import Mechanism
 ///     train <output>|all   draw only one output's train, from the crank to its pointer or ring
 ///                          (`Trains`): sun, date, moon, nodes, mercury, venus, mars, jupiter,
 ///                          saturn, metonic, saros, exeligmos, games, callippic; all draws every part
+///     parts all|only <names>|hide <names>   a debugging aid: draw only the parts named, or leave
+///                          them out, by the names `--connections` prints, with commas between
+///                          (`PartFilter`): `parts hide Strap, r1`; all draws every part again
 ///     explode <amount>     pull the parts apart along b1's axis, 0 (assembled) to 1 (fully apart):
 ///                          `0.5`; the window eases there over up to a second (`ExplodedView`)
 ///     cutaway off|half|quarter [<angle> [<open>]]   cut a wedge out along b1's axis (`Cutaway`):
@@ -98,6 +101,7 @@ enum ControlCommand: Equatable {
     case lettering(LetteringLanguage)
     /// Nil: every part.
     case train(Trains.Output?)
+    case parts(PartFilter)
     case explode(ExplodedView)
     /// Nil kind: closed (off). Nil angle: as it is. Nil open: fully open.
     case cutaway(kind: Cutaway.Kind?, angle: Double?, open: Double?)
@@ -129,7 +133,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates front,back,circular,display,main,case,dome,front-cover,back-cover|none, evidence on|off, hypothetical shown|hidden, labels on|off, lettering greek|english, train <output>|all, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates front,back,circular,display,main,case,dome,front-cover,back-cover|none, evidence on|off, hypothetical shown|hidden, labels on|off, lettering greek|english, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -226,6 +230,8 @@ enum ControlCommand: Equatable {
                 return .failure(CommandError("train needs all or one of \(Trains.Output.allCases.map(\.rawValue).joined(separator: ", "))"))
             }
             return .success(.train(output))
+        case "parts":
+            return PartFilter.parse(argument).map { .parts($0) }
         case "capture":
             guard argument.hasPrefix("/"), argument.hasSuffix(".png") else {
                 return .failure(CommandError("capture needs an absolute path ending in .png"))

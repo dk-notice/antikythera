@@ -20,6 +20,9 @@ final class Viewer {
     /// The one output whose train alone is drawn (`Trains`, step 17); nil draws every part. Not
     /// kept between launches: the window opens on the whole machine.
     var train: Trains.Output?
+    /// Which single parts are drawn (`PartFilter`, step 38a), a debugging aid. As the train, not
+    /// kept between launches.
+    var parts = PartFilter.all
     /// How far apart the parts are, or are easing to (`ExplodedView`, step 19a). As the train,
     /// not kept between launches: the window opens assembled.
     var exploded = ExplodedView.assembled
@@ -154,7 +157,7 @@ final class Viewer {
     /// The scene as the window draws it now.
     func currentScene() -> RenderScene {
         scene.scene(at: moment, camera: camera.camera, plates: plates, options: options, evidence: evidence,
-                    train: train, exploded: shownExploded, cutaway: shownCutaway, labels: labels, lettering: lettering)
+                    train: train, exploded: shownExploded, cutaway: shownCutaway, labels: labels, lettering: lettering, only: parts)
     }
 
     /// Runs one command and returns the reply: what it did, or the readout. A settings command
@@ -231,6 +234,16 @@ final class Viewer {
             if let output, !output.isFitted(options) { throw CommandError("the nodes' train needs the Dragon Hand fitted: dragon-hand on") }
             train = output
             return "train \(output?.rawValue ?? "all")"
+        case .parts(let filter):
+            parts = filter
+            // What the other settings draw, so the reply can say which names take nothing away
+            // or show nothing: a part of a hidden plate, or one outside the train shown.
+            let drawn = scene.shownParts(at: moment, plates: plates, options: options, evidence: evidence, train: train,
+                                         exploded: .assembled, lettering: lettering)
+            let left = drawn.filter(filter.shows).count
+            let missing = filter.names.filter { name in !drawn.contains { $0.name == name } }
+            let note = missing.isEmpty ? "" : "; not drawn now, whatever this says: \(missing.joined(separator: ", "))"
+            return "parts \(filter.text): \(left) of \(drawn.count) pieces drawn\(note)"
         case .explode(let target):
             easing = (shownExploded.amount, clock())
             exploded = target
@@ -296,6 +309,7 @@ final class Viewer {
             lettering = .greek
             plates = Plate.shownByDefault
             train = nil
+            parts = .all
             exploded = .assembled
             easing = nil
             cutaway = .closed

@@ -276,22 +276,23 @@ final class MechanismScene {
     func scene(at moment: Moment, camera: Camera, plates shown: Set<Plate> = Plate.shownByDefault,
                options: ReconstructionOptions = .standard, evidence: EvidenceView = .off,
                train: Trains.Output? = nil, exploded: ExplodedView = .assembled, cutaway: Cutaway = .closed,
-               labels: Bool = false, lettering: LetteringLanguage = .greek) -> RenderScene {
+               labels: Bool = false, lettering: LetteringLanguage = .greek, only filter: PartFilter = .all) -> RenderScene {
         RenderScene(camera: camera, items: evidence.items(shownParts(at: moment, plates: shown, options: options,
                                                                      evidence: evidence, train: train, exploded: exploded,
-                                                                     labels: labels, lettering: lettering)),
+                                                                     labels: labels, lettering: lettering, only: filter)),
                     cut: cutaway.cut)
     }
 
-    /// The parts drawn: one train's or all, less those the evidence view hides, pulled apart by
+    /// The parts drawn: one train's or all, less those the evidence view hides and those `filter`
+    /// leaves out (`PartFilter`, step 38a), pulled apart by
     /// the exploded view (step 19a) from the parts left, so a train explodes on its own layers;
     /// with `labels`, each gear carrying its label (step 20b).
     func shownParts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
                     options: ReconstructionOptions = .standard, evidence: EvidenceView = .off,
                     train: Trains.Output? = nil, exploded: ExplodedView, labels: Bool = false,
-                    lettering: LetteringLanguage = .greek) -> [ScenePart] {
+                    lettering: LetteringLanguage = .greek, only filter: PartFilter = .all) -> [ScenePart] {
         var parts = parts(at: moment, plates: shown, options: options, train: train, restored: evidence.tint,
-                          lettering: lettering).filter(evidence.shows)
+                          lettering: lettering).filter { evidence.shows($0) && filter.shows($0) }
         if labels { parts = labelled(parts) }
         return exploded.parts(parts, bounds: renderer.bounds)
     }

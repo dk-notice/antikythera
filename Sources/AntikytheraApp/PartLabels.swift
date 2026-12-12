@@ -22,7 +22,7 @@ final class PartLabels {
     /// is seen from: about the depth of the gearing on b1's front.
     static let view: Float = 20  // millimeters; chosen (step 20c)
     /// The settings that change which parts are drawn, besides the defaults.
-    static let optionSets: [ReconstructionOptions] = [
+    nonisolated static let optionSets: [ReconstructionOptions] = [
         .standard,
         ReconstructionOptions(calendarRing: .lunar354),
         ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio)),
