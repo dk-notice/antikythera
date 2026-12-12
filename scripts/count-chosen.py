@@ -13,6 +13,7 @@ What it counts:
 - A tag: a line whose `//` comment (not a `///` doc comment) holds the word "chosen". One tag can
   cover two numbers on its line (`ledgeWidth = 3.0, ledgeDepth = 3.0  // chosen`), so this counts
   tags, not numbers: at commit 7e37bdb it finds 299 where a count by reading found 305 numbers.
+  A few such comments are prose, not tags ("the colors chosen", a pointer to a tag elsewhere).
 - A doc mention: a `///` line holding "chosen" ("Every size here not tagged is chosen."). Counted
   apart, since one mention may cover any number of values; step 48 reads them.
 

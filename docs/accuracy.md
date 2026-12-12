@@ -75,8 +75,8 @@ with CT measurements after that count.
 **Short of 100:** the 117 free picks. A guess: about half of them are on parts so damaged or lost
 that no source will ever give the number.
 
-**To raise it:** `scripts/count-chosen.py` counts the tags at every merge (since
-2026-12-12), so each step's effect on them shows; step 48 sorts each against the reference set and looks for
+**To raise it:** `scripts/count-chosen.py`'s count of the tags is in every step's report and
+merge message (since 2026-12-12), so each step's effect on them shows; step 48 sorts each against the reference set and looks for
 untagged guesses; then batch 10 works the ranked list, to about 65. **Stop at about 70–75:** what is left then is
 picks where no evidence exists, and "chosen" is the honest answer for those.
 

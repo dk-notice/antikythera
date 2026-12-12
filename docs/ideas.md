@@ -86,8 +86,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   possible; **Planned: step 48**, sorting them by reading; recommended, owner OK'd,
   2026-12-12): how many numbers marked chosen are free picks on surviving or reconstructed parts.
   The tags are counted by `scripts/count-chosen.py` (2026-12-12), which sorts only what a script
-  can tell (the app's own, hypothetical parts named on the line) and leaves the rest unsorted
-  for step 48's reading. A sort by reading (one pass, not reviewed, on
+  can tell (the app's own files and lines, and hypothetical parts named in a line's comment or
+  declared name, or in a file of their own) and leaves the rest unsorted for step 48's reading. A sort by reading (one pass, not reviewed, on
   the code as step 46 began, commit `7e37bdb`, 2026-12-11): 305 chosen numbers, of which 117
   free picks on real parts, 46 bounded by a source or a fit, 102 on hypothetical parts and 40
   the app's own (labels, English lettering, cutaway, speeds); 114 further mentions in doc
