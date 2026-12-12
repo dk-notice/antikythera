@@ -44,15 +44,15 @@ import simd
     /// near the axis or one just inside the arbor's surface.
     @Test func onlyTheCentralArborAndWhatIsFixedOnItIsSolidOnTheAxis() throws {
         let (renderer, scene) = try SharedScene.get()
-        // b3 turns the arbor; the Moon pointer and its disc are on its end.
-        let fixedOnIt: Set = ["central arbor", "b3", "Moon pointer", "Moon disc"]
+        // b3 turns the arbor; the Moon phase cylinder is on its squared end.
+        let fixedOnIt: Set = ["central arbor", "b3", "Moon phase cylinder"]
         // The arbor's sides are flat, 24 to the turn: 0.95 of its radius is inside it all round.
         let inside = Float(BackLayout.centralArborRadius * 0.95)
         let probes: [SIMD2<Float>] = [SIMD2(0.35, 0.2)] + [0.3, 1.9, 3.7, 5.1].map { SIMD2(inside * cos($0), inside * sin($0)) }
         var crossing: Set<String> = []
         for options in ExplodedViewTests.optionSets {
             let lift = FrontDial.lifts(lunarDay: options.calendarRing == .lunar354, dragonHand: options.dragonHand).moon
-            let span = Float(FrontDial.arborBack)...Float(FrontDial.moonMiddle + lift)
+            let span = Float(FrontDial.arborBack)...Float(FrontDial.cylinderBack + lift)
             for part in scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options) where !fixedOnIt.contains(part.name) {
                 let mesh = renderer.uploadedMesh(part.item.mesh)
                 let at = mesh.positions.map { p -> SIMD3<Float> in

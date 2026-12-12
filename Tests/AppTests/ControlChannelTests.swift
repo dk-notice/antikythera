@@ -281,8 +281,8 @@ import Renderer
         #expect(try frame() != covered)
         _ = try await Self.send("plates front,back,circular,display,main,case", to: path)
         _ = try await Self.send("view front", to: path)
-        // The Earth's dome on its own (owner, 2026-12-09): from the front it covers the Moon
-        // pointer's hub, and hiding it shows the phase gearing.
+        // The Earth's dome on its own (owner, 2026-12-09): from the front it covers q1
+        // where it comes through the Moon phase cylinder's disc, and hiding it shows q1.
         let withoutDome = try frame()
         _ = try await Self.send("plates front,back,circular,display,main,case,dome", to: path)
         #expect(try frame() != withoutDome)

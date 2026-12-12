@@ -43,6 +43,60 @@ import simd
         #expect(abs(reach - a) < 1e-4)
     }
 
+    /// The Moon phase cylinder (step 40): closed (touching pieces), 60 mm across, its disc in
+    /// front of z = 0 and its rim 6.3 mm behind it, with no material in the squared hole, q1's
+    /// hole or the sphere's hole; a collared dome reaches down by its collar. The spacer: closed,
+    /// between its radii, from the disc's back to its height, open over the arbor's side.
+    @Test func moonCylinderIsClosedWithItsHolesAndRim() {
+        typealias L = FrontDialLayout
+        let cylinder = MoonCylinderShape.mesh()
+        #expect(cylinder.edgeProblems(touchingShells: true).isEmpty)
+        let reach = cylinder.positions.map { Double(simd_length(SIMD2($0.x, $0.y))) }.max()!
+        #expect(abs(reach - L.moonCylinderRadius) < 1e-4)
+        #expect(abs(Double(cylinder.positions.map(\.z).max()!) - L.moonCylinderDiscThickness) < 1e-5)
+        #expect(abs(Double(cylinder.positions.map(\.z).min()!) + L.moonCylinderRimHeight) < 1e-5)
+        // The disc's front face has no triangle over any hole's middle, and has one beside them.
+        func frontCovers(_ x: Double, _ y: Double) -> Bool {
+            let p = SIMD2(Float(x), Float(y)), top = Float(L.moonCylinderDiscThickness)
+            return stride(from: 0, to: cylinder.indices.count, by: 3).contains { t in
+                let v = (0..<3).map { cylinder.positions[Int(cylinder.indices[t + $0])] }
+                guard v.allSatisfy({ abs($0.z - top) < 1e-5 }) else { return false }
+                let a = SIMD2(v[0].x, v[0].y), b = SIMD2(v[1].x, v[1].y), c = SIMD2(v[2].x, v[2].y)
+                func side(_ p: SIMD2<Float>, _ q: SIMD2<Float>, _ r: SIMD2<Float>) -> Float { (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x) }
+                let s = [side(a, b, p), side(b, c, p), side(c, a, p)]
+                return s.allSatisfy { $0 >= 0 } || s.allSatisfy { $0 <= 0 }
+            }
+        }
+        #expect(!frontCovers(0, 0) && !frontCovers(0, L.q1Out) && !frontCovers(0, L.moonSphereRadiusOut))
+        #expect(!frontCovers(L.moonSphereHoleDiameter / 2 - 0.2, L.moonSphereRadiusOut))
+        #expect(frontCovers(0, -10) && frontCovers(15, 0) && frontCovers(L.moonSphereHoleDiameter / 2 + 0.2, L.moonSphereRadiusOut))
+
+        let collared = SphereShape.dome(radius: 12, height: 12, shell: 0.4, postRadius: 1.5, postBase: -0.5, collar: 1)
+        #expect(collared.edgeProblems(touchingShells: true).isEmpty)
+        #expect(abs(Double(collared.positions.map(\.z).min()!) + 1) < 1e-5)
+
+        let spacer = MoonCylinderShape.spacer()
+        #expect(spacer.edgeProblems().isEmpty)
+        let radii = spacer.positions.map { Double(simd_length(SIMD2($0.x, $0.y))) }
+        #expect(abs(radii.min()! - L.moonSpacerRadii.lowerBound) < 1e-3 && abs(radii.max()! - L.moonSpacerRadii.upperBound) < 1e-3)
+        #expect(abs(Double(spacer.positions.map(\.z).min()!) + L.moonSpacerHeight) < 1e-5 && spacer.positions.allSatisfy { $0.z <= 1e-5 })
+        // Nothing of it within the opening, a quarter turn about +y.
+        #expect(spacer.positions.allSatisfy { !($0.y > 0 && abs($0.x) < $0.y * 0.99) })
+        // Its end faces fill only the part-circle: none of their triangles lies over the axis
+        // or the opening (a point there is in a triangle seen from the front).
+        func covered(_ x: Float, _ y: Float) -> Bool {
+            stride(from: 0, to: spacer.indices.count, by: 3).contains { t in
+                let v = (0..<3).map { spacer.positions[Int(spacer.indices[t + $0])] }
+                func side(_ p: SIMD3<Float>, _ q: SIMD3<Float>) -> Float { (q.x - p.x) * (y - p.y) - (q.y - p.y) * (x - p.x) }
+                let s = [side(v[0], v[1]), side(v[1], v[2]), side(v[2], v[0])]
+                return s.allSatisfy { $0 > 1e-6 } || s.allSatisfy { $0 < -1e-6 }
+            }
+        }
+        let middle = Float((L.moonSpacerRadii.lowerBound + L.moonSpacerRadii.upperBound) / 2)
+        #expect(!covered(0, 0) && !covered(3, -2) && !covered(0, middle))
+        #expect(covered(0, -middle) && covered(middle, 0) && covered(-middle, 0))
+    }
+
     /// The Dragon Hand: its bar and hub closed (each edge shared by two faces), reaching to its
     /// length both ways, the Head's tip and the Tail's prongs.
     @Test func dragonHandIsClosedAndReachesBothWays() {

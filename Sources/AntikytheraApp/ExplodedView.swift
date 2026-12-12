@@ -63,7 +63,7 @@ struct ExplodedView: Equatable {
     }
 
     /// What each crosswise part sits on, and so moves with: the crank meshes with b1's rim, and
-    /// the phase device rides on the Moon pointer. A new crosswise part needs an entry
+    /// the phase device, the Moon pointer and the spacer ride on the Moon phase cylinder. A new crosswise part needs an entry
     /// (`ExplodedViewTests/everyCrosswisePartHasAnAnchor`).
     ///
     /// The case's parts aren't crosswise, but move whole with a part too (step 23a). The box stays
@@ -84,7 +84,8 @@ struct ExplodedView: Equatable {
                           "Parapegma rivet": "Parapegma Plate",
                           "Metonic pointer bracket": "Metonic pointer", "Saros pointer bracket": "Saros pointer",
                           "Back Cover catch": "Back Cover", "Back Cover catch, bottom right": "Back Cover", "Front Cover moulding": "Front Cover",
-                                   "q1": "Moon pointer", "Moon disc": "Moon pointer", "Moon phase sphere arbor": "Moon pointer", "Moon phase sphere": "Moon pointer"]
+                                   "q1": "Moon phase cylinder", "Moon phase sphere arbor": "Moon phase cylinder", "Moon phase sphere": "Moon phase cylinder",
+                          "Moon pointer": "Moon phase cylinder", "Moon phase cylinder spacer": "Moon phase cylinder"]
 
     /// How a part takes part in the explosion, with its span of depth (world z, millimeters).
     enum Shape: Equatable {

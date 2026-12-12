@@ -104,7 +104,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   18 mm apart, so n1's tips stop 0.1 mm short of it (14.2 mm from n).
 - **Shafts** (`BackLayout.shaft`, radius by axis `BackLayout.shaftRadius(of:)`): 1 mm in radius
   (chosen), except b's, the central arbor, 2.1 mm [FJ2012 §3.8; W2006 p.328]: it starts at b3's
-  middle and runs on forward as one shaft to the Moon pointer ([front-dial.md](front-dial.md)).
+  middle and runs on forward as one shaft to the Moon phase cylinder ([front-dial.md](front-dial.md)).
   The axes with a back shaft of their own are `BackLayout.backShaftAxes` (all but b). Each runs from the middle of an axis's frontmost gear to
   that of its backmost, or on to the back plate's middle for an axis that carries a dial's pointer,
   and always into the Main Plate's bearing, or for f the back plate's ([frame.md](frame.md)).
@@ -218,7 +218,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   b1's back face in an edge-on frame of Video S2, 9.2 on the CT, 8.8 as drawn.
 - Packed gears don't come apart in the exploded view, which separates parts by depth: the back
   gearing explodes into fewer groups than the 2008 diagram has rows
-  ([exploded-view.md](exploded-view.md); planned for step 43).
+  ([exploded-view.md](exploded-view.md); planned for step 44).
 - e4's inner edge is drawn 0.3 mm outside the CT's 40.2 to 41.1 mm, to clear k2 where it is
   placed. On the CT a 50-tooth gear inside the ring stands about 24 mm from e, nearer than the
   26.0 mm chosen for k1; it was not measured.

@@ -44,7 +44,7 @@ arbors stay.
   through it, and l and c end at its back face (as [F2008-SI Fig. 14] draws them). These five
   have holes drilled through the plate (`Frame.mainPlateHoles`, which returns axes), each as
   wide as its own shaft (`BackLayout.shaftRadius(of:)`): the hole at b is 2.1 mm in radius,
-  for the central arbor, one shaft 4.2 mm across from b3 to the Moon pointer
+  for the central arbor, one shaft 4.2 mm across from b3 to the Moon phase cylinder
   [FJ2012 §3.8; W2006 p.328: about 4.0 mm across in Fragment A]. The back shafts of the other
   axes are `BackLayout.backShaftAxes`; b has no back shaft of its own. An arbor whose gears are all
   behind the plate ends halfway into it, in a bearing that isn't drilled through. f's arbor is
@@ -83,7 +83,7 @@ arbors stay.
   All are shown or hidden with the `main` plate setting (`Plate.main`).
 - **Depth overall**: b1's back face is 15.55 mm from the back plate's front face.
   From the front plates' face to the back plate's back is 55.25 mm; the case, with room behind
-  for the Back Cover, is 66.35 mm deep, and about 91.4 mm with the Front Cover's moulding, against
+  for the Back Cover, is 66.35 mm deep, and about 104.7 mm with the Front Cover's moulding, against
   the "something more than 80 mm from front to back" [IAM2016 §1.1].
 
 ## Files

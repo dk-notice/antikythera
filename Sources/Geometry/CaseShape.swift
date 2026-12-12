@@ -1,5 +1,6 @@
 import Foundation
 import Mechanism
+import simd
 
 /// The case's parts as solids (`Case`, step 23a), each built where it stands in the scene, so it
 /// is drawn with no offset: the box (four walls, the right one with the crank's hole, and the
@@ -136,27 +137,83 @@ public enum CaseShape {
         return slab(x: -h...h, y: -h...h, z: Case.frontCoverSpan)
     }
 
-    /// The Front Cover's moulding: the wall standing on the Dial Plate round the outside (top and
-    /// bottom the whole width, the sides between), the lip across the front from the wall to the
-    /// plate's edge, and the bead round the opening.
+    /// The Front Cover's moulding (`Case`, "The Front Cover"): one section carried round the
+    /// square, mitred at the corners. The section, in (half-width from the dial's center, depth):
+    /// up the moulded outside from the Dial Plate (the band, the hollow, the narrow flat, the
+    /// round), in across the front to the bead round the opening, down the opening's edge, and
+    /// back out under the lip and down the wall's inside.
     public static func frontCoverMoulding() -> Mesh {
-        let o = Case.mouldingOutside, i = o - Case.mouldingWall, h = Case.frontCoverSide / 2, wall = Case.mouldingWallSpan
-        var mesh = slab(x: -o...o, y: i...o, z: wall)
-        mesh.append(slab(x: -o...o, y: -o...(-i), z: wall))
-        mesh.append(slab(x: -o...(-i), y: -i...i, z: wall))
-        mesh.append(slab(x: i...o, y: -i...i, z: wall))
-        let lip = Case.lipSpan
-        mesh.append(squareRing(outer: o, inner: h, z: lip))
-        mesh.append(squareRing(outer: h + Case.beadWidth, inner: h, z: lip.upperBound...(lip.upperBound + Case.beadHeight)))
-        return mesh
+        // The hollow and the round are shaded as curves between their ends. The section's points:
+        // 0 and 1 the band, 2...7 the hollow after its ledge at 1, 8...18 the round. The ends
+        // stay crisp: the ledge is a right angle, and a flat face whose edge took part in a
+        // curve's shading would look bent.
+        squareSweep(mouldingSection(), smoothAt: Set(2...6).union(9...17))
     }
 
-    /// A flat square ring centered on the dial.
-    static func squareRing(outer: Double, inner: Double, z: ClosedRange<Double>) -> Mesh {
-        let ring = Outline(outer: Outline.rectangle(minX: -outer, maxX: outer, minY: -outer, maxY: outer),
-                           holes: [Outline.rectangle(minX: -inner, maxX: inner, minY: -inner, maxY: inner).reversed()])
-        return Extrusion.mesh(of: ring, thickness: z.upperBound - z.lowerBound)
-            .moved(by: SIMD3(0, 0, Float((z.lowerBound + z.upperBound) / 2)))
+    /// The moulding's section, counterclockwise with the half-width to the right and the depth up.
+    static func mouldingSection() -> [SIMD2<Double>] {
+        let o = Case.mouldingOutside, h = Case.frontCoverSide / 2, back = Case.mouldingWallSpan.lowerBound, lip = Case.lipSpan
+        let hollow = Case.mouldingHollow, round = Case.mouldingRound, band = back + Case.mouldingBand
+        let stepped = o - hollow, roundMiddle = lip.upperBound - round
+        var section: [SIMD2<Double>] = [SIMD2(o, back), SIMD2(o, band)]
+        // The hollow: a quarter circle about a center outside the metal, level with its top.
+        for i in 1...6 {
+            let t = Double(i) / 6 * .pi / 2
+            section.append(SIMD2(o - hollow * sin(t), band + hollow * (1 - cos(t))))
+        }
+        // The narrow flat, then the round: a half circle bulging back out to the outside.
+        for i in 0...10 {
+            let t = -Double.pi / 2 + Double(i) / 10 * .pi
+            section.append(SIMD2(stepped + round * cos(t), roundMiddle + round * sin(t)))
+        }
+        // The front, in to the bead round the opening; the opening's edge; the lip's back; the
+        // wall's inside, sloping out under the hollow.
+        let inside = stepped - Case.mouldingWall
+        section += [SIMD2(h + Case.beadWidth, lip.upperBound), SIMD2(h + Case.beadWidth, lip.upperBound + Case.beadHeight),
+                    SIMD2(h, lip.upperBound + Case.beadHeight), SIMD2(h, lip.lowerBound), SIMD2(inside, lip.lowerBound),
+                    SIMD2(inside, band + hollow - Case.mouldingWall), SIMD2(o - Case.mouldingWall, back + Case.mouldingSlopeFrom),
+                    SIMD2(o - Case.mouldingWall, back)]
+        return section
+    }
+
+    /// A section carried round a square centered on the dial: each of its points, at half-width
+    /// `x` and depth `y`, becomes the four corners (±x, ±x) at that depth, and each of its edges
+    /// a flat face along each side. The section runs counterclockwise (half-width to the right,
+    /// depth up), so the faces look away from the metal. Closed if the section is. At the points
+    /// in `smoothAt` the two edges that meet are shaded as one curve.
+    static func squareSweep(_ section: [SIMD2<Double>], smoothAt: Set<Int> = []) -> Mesh {
+        let corners: [SIMD2<Double>] = [[1, 1], [-1, 1], [-1, -1], [1, -1]]
+        var mesh = Mesh()
+        let n = section.count
+        // Each edge's outward normal in the section's plane: its direction turned clockwise.
+        let outs = section.indices.map { k -> SIMD2<Double> in
+            let p = section[k], q = section[(k + 1) % n]
+            return simd_normalize(SIMD2(q.y - p.y, -(q.x - p.x)))
+        }
+        for k in section.indices {
+            let next = (k + 1) % n
+            let p = section[k], q = section[next]
+            let atP = smoothAt.contains(k) ? simd_normalize(outs[(k + n - 1) % n] + outs[k]) : outs[k]
+            let atQ = smoothAt.contains(next) ? simd_normalize(outs[k] + outs[next]) : outs[k]
+            for side in 0..<4 {
+                let c0 = corners[side], c1 = corners[(side + 1) % 4]
+                // The side between two corners faces the way their sum points.
+                let facing = simd_normalize(c0 + c1)
+                func normal(_ out: SIMD2<Double>) -> SIMD3<Float> { SIMD3(Float(facing.x * out.x), Float(facing.y * out.x), Float(out.y)) }
+                func point(_ c: SIMD2<Double>, _ s: SIMD2<Double>) -> SIMD3<Float> { SIMD3(Float(c.x * s.x), Float(c.y * s.x), Float(s.y)) }
+                let a = point(c0, p), b = point(c0, q), c = point(c1, q), d = point(c1, p)
+                // Wind each triangle so it faces along the edge's own normal.
+                let flip = simd_dot(simd_cross(b - a, c - a), normal(outs[k])) < 0
+                let v = [mesh.addVertex(a, normal: normal(atP)), mesh.addVertex(b, normal: normal(atQ)),
+                         mesh.addVertex(c, normal: normal(atQ)), mesh.addVertex(d, normal: normal(atP))]
+                if flip {
+                    mesh.addTriangle(v[0], v[2], v[1]); mesh.addTriangle(v[0], v[3], v[2])
+                } else {
+                    mesh.addTriangle(v[0], v[1], v[2]); mesh.addTriangle(v[0], v[2], v[3])
+                }
+            }
+        }
+        return mesh
     }
 
     /// The bearing on a Parapegma Plate's back that a catch's bolt runs into: cheeks either side

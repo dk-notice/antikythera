@@ -117,7 +117,7 @@ import simd
 
     /// Every part turning about an axis across b1's (the crank, the phase device) names the
     /// part it moves with, and that part is a layer part drawn with it; with the Moon's train
-    /// shown, the crank keeps its depth beside b1 and the phase sphere its height above the pointer.
+    /// shown, the crank keeps its depth beside b1 and the phase sphere its height on the cylinder.
     @Test func everyCrosswisePartHasAnAnchor() throws {
         let (renderer, scene) = try SharedScene.get()
         for options in Self.optionSets {
@@ -136,7 +136,8 @@ import simd
         func lift(_ name: String, from anchor: String, in parts: [ScenePart]) -> Float {
             parts.first { $0.name == name }!.item.transform.columns.3.z - parts.first { $0.name == anchor }!.item.transform.columns.3.z
         }
-        for (name, anchor) in [("a1", "b1"), ("crank knob", "b1"), ("Moon phase sphere", "Moon pointer"), ("q1", "Moon pointer")] {
+        for (name, anchor) in [("a1", "b1"), ("crank knob", "b1"), ("Moon phase sphere", "Moon phase cylinder"), ("q1", "Moon phase cylinder"),
+                               ("Moon pointer", "Moon phase cylinder")] {
             #expect(abs(lift(name, from: anchor, in: apart) - lift(name, from: anchor, in: moon)) < 1e-3, "\(name)")
         }
     }

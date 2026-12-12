@@ -49,7 +49,7 @@ back's depths, needed only the spacers added to the joining kinds.
     pillar's tenon; a spacer reaches past the gears between the Main Plate and b1, and as a layer
     would merge them, as k2's bridge and lug would k2 and e4).
   - **Crosswise parts** turn about an axis across b1's: the crank (a1, its axle and knob) and the
-    phase device (q1, its axle and the phase sphere; the Moon's disc rides with the Moon pointer too).
+    phase device (q1, its axle and the phase sphere), which rides on the Moon phase cylinder, as the Moon pointer and the cylinder's spacer do.
     They are named, with what they sit on, in
     `ExplodedView.anchors`, with the case's parts, the covers' fixings and the spiral
     pointers' brackets, which move whole with what they are fixed to (below); any other part tilted across b1's axis counts as crosswise
@@ -68,7 +68,7 @@ back's depths, needed only the spacers added to the joining kinds.
     end on a layer's face stays on that face, so a pillar standing on b1 still stands on it,
     though the next layer begins at the same depth.
   - A crosswise part moves with the part it sits on: the crank with b1, whose rim it meshes, and
-    the phase device with the Moon pointer. A crosswise part's own axis may lie along b1's for a
+    the phase device and the Moon pointer with the Moon phase cylinder. A crosswise part's own axis may lie along b1's for a
     moment (the phase sphere's at each new and full moon), so it is sorted by name first.
   - The case's parts move whole with a part too (step 23a): the box, its battens and rails stay
     with b1, so the crank stays in the wall's hole and the plates and gearing come out of the
@@ -115,7 +115,7 @@ back's depths, needed only the spacers added to the joining kinds.
 - `aTrainExplodesOnItsOwnLayers`: the Saros train apart is shallower than its parts placed as the
   whole machine apart places them.
 - `everyCrosswisePartHasAnAnchor`: every crosswise part names a layer part it moves with; in the
-  Moon's train the crank stays beside b1 and the phase sphere and q1 on the Moon pointer.
+  Moon's train the crank stays beside b1 and the phase sphere, q1 and the Moon pointer on the Moon phase cylinder.
 - `phaseSphereStaysCrosswiseAtNewMoon`: the phase sphere is crosswise even with its axis along b1's.
 - `caseStaysAndItsFixingsGoWithTheirPlates`: the case, battens, rails and crank don't move; the
   front and back plates come out; the catches, bearings and rivets keep their places on their
@@ -151,9 +151,9 @@ One-off checks:
 - Gears that share depth stay together. Since step 33 the back gears stand packed as in
   Fragment A, each sharing depth with gears beside it
   ([back-gearing-3d.md](back-gearing-3d.md), "Depth"), so the back gearing comes apart in
-  fewer groups than the 2008 diagram has rows (planned for step 43).
+  fewer groups than the 2008 diagram has rows (planned for step 44).
 - Only parts on axes along b1's are pulled apart; the crank and the phase device move with b1 and
-  the Moon pointer, not along their own axes, and the case with its battens and rails stays with b1.
+  the Moon phase cylinder, not along their own axes, and the case with its battens and rails stays with b1.
 - A stretched part with sloping faces (a rounded rivet head) is lit as if its faces sloped less.
 - From the front or back the change is hard to see; look from the side or at an angle.
 

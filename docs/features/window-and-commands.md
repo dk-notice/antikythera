@@ -87,7 +87,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Evidence | Tint by evidence; Hide hypothetical parts | `evidence on\|off`, `hypothetical shown\|hidden` |
 | Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
 | Lettering | The dials' words and the four long inscriptions in Greek or English ([english-lettering.md](english-lettering.md)) | `lettering greek\|english` |
-| Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome (with the Moon's disc under it) | `plates …` |
+| Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome | `plates …` |
 | (last) | Restore Defaults: every setting above back to its default, the saved ones forgotten | `defaults` |
 
 A setting changed over the control channel shows in the panel at once. Switching to Carman & Di

@@ -163,8 +163,8 @@ import Testing
             #expect(pointer.to > FrontLayout.calendarInner - FrontDialLayout.strokeLength + 2 && pointer.to < FrontLayout.calendarInner)
         }
         #expect(FrontDialLayout.datePointer.from > FrontLayout.ring("date").innerRadius)
-        // The sphere and the pointer's ring round it stay on the Moon's central disc.
-        #expect(FrontDialLayout.moonSphereRadiusOut + FrontDialLayout.moonSphereRing.upperBound < FrontLayout.ring("moon").outerRadius)
+        // The sphere's hole stays on the Moon phase cylinder's disc.
+        #expect(FrontDialLayout.moonSphereRadiusOut + FrontDialLayout.moonSphereHoleDiameter / 2 <= FrontDialLayout.moonCylinderRadius)
     }
 
     /// The eclipse-limit triangles on the true Sun's ring, in its pointer's frame: at 20 and 7 of

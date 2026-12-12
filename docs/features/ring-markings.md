@@ -16,8 +16,8 @@ Adds the 2021 model's engravings to the ring display, and the Earth's dome at it
   line of the Front Cover Inscription that describes the event
   ([front-cover-inscription.md](front-cover-inscription.md)). The 2021 authors call this indexing
   "not provable, as the beginning of the lines are lost" [F2021 p.10].
-- **The Earth's dome**: a bronze dome over the Moon pointer's hub, the pointer and its phase sphere
-  coming out from under it.
+- **The Earth's dome**: a bronze half sphere on the Moon phase cylinder's face, over the phase
+  gearing.
 
 ![The ring markings close up](ring-markings.png)
 
@@ -102,12 +102,11 @@ Sun pointer goes on to after the event, so Venus's Η and Κ flank its stone as 
 are 1.2 mm high, as the zodiac's index letters [IAM2016 §3 (2)].
 
 **The Earth's dome** (`FrontDialLayout.earthDome…`, `SphereShape.dome`): a hollow shell 0.4 mm
-thick, 12.0 mm in radius, on a post that stands on the Moon pointer's hub, so it turns with the
-pointer and covers the phase gearing (b0, q1). Its rim stands 0.6 mm above the pointer's face, a
-gap over the phase sphere's axle, which passes under it. It is 7.0 mm high from its rim, the
-lowest that covers q1 at its measured size (6.9 mm) by a gap, rounded up (step 28). Under it,
-the Moon's disc fills the display's middle ([front-dial.md](front-dial.md)); both go with the
-dome's plates entry.
+thick, 12.0 mm in radius, a half sphere 12.0 mm high on a collar 1.0 mm high that stands on the
+Moon phase cylinder's face ([moon-cylinder.md](moon-cylinder.md)), so it turns with the cylinder
+and covers q1 where it comes up through the disc. Its post stands on the central arbor's squared
+end. The shape is [F2021 Fig. 6f]'s, which shows the dome from the side (step 40; from step 28 it
+was 7.0 mm high). The `dome` plates entry shows or hides it.
 
 ## Files
 
@@ -115,7 +114,7 @@ dome's plates entry.
 - `Sources/Mechanism/AgeOfTheMoonScale.swift`: the day strokes and numbers, the Moon pointer's reading
 - `Sources/Mechanism/FrontDialLayout.swift`: the dome's sizes
 - `Sources/Geometry/FrontScalesShape.swift` (`ageOfTheMoon`, `synodicMark`), `SphereShape.swift` (`dome`)
-- `Sources/AntikytheraApp/FrontDial.swift`: each placed on its ring, the dome on the Moon pointer
+- `Sources/AntikytheraApp/FrontDial.swift`: each placed on its ring, the dome on the Moon phase cylinder
 - `Sources/Mechanism/Connections.swift`, `Evidence.swift`: the parts' entries and the dome's class
 
 ## How it was checked
@@ -138,9 +137,9 @@ dome's plates entry.
 - `RingMarkingsTests` (on the letters' real outlines): every letter on its ring, 0.2 mm clear of the
   stones, the strokes and the other letters, with both calibrations; each day's number between its
   strokes.
-- `FrontDialStackTests/earthDomeClearsThePhaseGearingItCovers`: the rim over the axle, the shell's
-  inside 0.3 mm over every point of q1, the post beside q1's teeth, the dome inside the phase
-  sphere's ring. `FrontDialShapeTests/earthDomeIsClosedAndItsSize`. `CoverClearanceTests`: the dome
+- `FrontDialStackTests/earthDomeClearsThePhaseGearingItCovers`: the shell's
+  inside 0.3 mm over every point of q1, the collar round q1's hole, the post beside q1's teeth,
+  the dome short of the phase sphere's hole. `FrontDialShapeTests/earthDomeIsClosedAndItsSize`. `CoverClearanceTests`: the dome
   under the Front Cover. `CutawayTests/everyDrawnMeshIsClosed`, `ConnectionAuditTests`.
 - Planting a wrong station formula failed `eachStationAndElongationFallsOnItsMark`, and putting the
   letters against the stones failed `RingMarkingsTests` (one-off, step 26c).
@@ -167,8 +166,8 @@ dome's plates entry.
   its eccentre's 2.39° early or late, differently each cycle.
 - **Mercury and Venus are read by eye.** The Sun pointer starts at the golden sphere on its own
   ring, outside theirs, as in Fig. 7.
-- **The dome is lower than Fig. 7's**, nearly a half sphere there: 7.0 mm high, just enough to
-  cover q1. Its radius is measured, its height, shell, post and how it is held are chosen.
+- **The dome's** radius is measured on Fig. 7 and its shape taken from Fig. 6f by eye; its collar's
+  height, shell, post and how it is held are chosen.
 - The marks are placed for the calibration in use: with the exact calibration or a re-anchor they
   move by up to a few degrees, as if engraved after that calibration.
 - Mercury's Α, Β and Γ index lost lines, and their events are inferred.
@@ -185,18 +184,19 @@ dome's plates entry.
   (Step 26c.)
 - The Age of the Moon scale divided by the mechanism's own month, numbers 1 to 29 between the
   strokes, at the ring's inner edge so the eclipse triangles keep the outer edge. (Step 26c.)
-- The Earth's dome on a post on the Moon pointer's hub, covering the phase gearing (step 26c);
-  7.0 mm high, only as tall as q1 at its measured size needs, the Front Cover moved out to suit,
-  rather than Fig. 7's half sphere (owner, 2026-12-10, step 28).
+- The Earth's dome covers the phase gearing (step 26c). A half sphere on a collar, as [F2021
+  Fig. 6f] draws it (owner, 2026-12-11, step 40). From step 28 it was 7.0 mm high, only as tall
+  as q1 needs, to keep the Front Cover close (owner, 2026-12-10); with the cover's moulding at
+  Fragment 3's 38.3 mm that reason went.
 - The dome shown or hidden by its own entry in the plates setting, `dome`, shown by default
-  (owner, 2026-12-09): a view choice, as the plates are, not a reconstruction option. The Moon's
-  disc goes with it (step 28).
+  (owner, 2026-12-09): a view choice, as the plates are, not a reconstruction option. It hides
+  only the dome: the Moon phase cylinder under it is always drawn (step 40).
 - The planet rings' synodic marks stand where turning the model finds each event, worked out in
   closed form from each train's geometry plus the ring's calibration turn (`SynodicScale.degrees`);
   a change to a train, a pin geometry or the calibration must keep `SynodicScaleTests` passing (the
   model run through three cycles lands on every mark), and a change to the rings, stones or letter
   sizes `RingMarkingsTests`. The Age of the Moon scale's day is `LunarRing.monthDays`'s share of
   the turn (`AgeOfTheMoonScaleTests`, two-sided).
-- The Earth's dome rides on the Moon pointer's hub, shown or hidden by its own plates entry
-  (`dome`, `SavedSettings.laterPlates`; owner, 2026-12-09), 7.0 mm high: a taller front stack must keep `CoverClearanceTests` and
+- The Earth's dome rides on the Moon phase cylinder, shown or hidden by its own plates entry
+  (`dome`, `SavedSettings.laterPlates`; owner, 2026-12-09): a taller front stack must keep `CoverClearanceTests` and
   `FrontDialStackTests/earthDomeClearsThePhaseGearingItCovers` passing (step 26c).

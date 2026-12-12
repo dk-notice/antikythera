@@ -31,8 +31,8 @@ the Strap ("soldered to the Strap") [F2021-SI §5.4], each drawn a hair apart, 0
 gaps share what is left, 0.206 mm each: above b1's central disk and between each other pair.
 F2021-SI counts nine
 layers there, the disks and the D-plate among them [F2021-SI §6.2.2]; the two more here are the
-followers, each in a layer of its own (chosen: the paper doesn't say where its followers lie). At the Moon pointer, b0 on the mean Sun's tube turns
-the crown gear q1 set in the pointer, which turns the phase sphere's axle [F2021-SI §6.2.6; W2006].
+followers, each in a layer of its own (chosen: the paper doesn't say where its followers lie). In the Moon phase cylinder, b0 on the mean Sun's tube turns
+the crown gear q1 set in the cylinder's disc, which turns the phase sphere's axle [F2021-SI §6.2.6; W2006].
 
 ## How to use it
 
@@ -158,23 +158,23 @@ and misses the other planet's gears.
 **The outputs nest** in the published order, from the back: mean Sun, nodes, Mercury, Venus
 [F2021-SI §6.2.3]. Each tube starts at its bar, gear or follower and runs forward round the one
 inside it, all hollow. At the middle is the central arbor, 4.2 mm across, one solid shaft from b3
-to the Moon pointer ([back-gearing-3d.md](back-gearing-3d.md)). Round it the nine tubes are spaced
+to the Moon phase cylinder ([back-gearing-3d.md](back-gearing-3d.md)). Round it the nine tubes are spaced
 evenly out to the Date tube's 8.8 mm [F2021-SI §3.4], 0.744 mm from one to the next, with 0.5 mm
 walls and 0.24 mm between them (chosen). Outside radii: the fixed tube and the mean Sun's tube
 2.84 mm, the nodes' 3.59, Mercury's 4.33, Venus's 5.08; the Circular Plate's five go on from
 there ([circular-plate.md](circular-plate.md)). Mercury's and Venus's tubes run on through the Strap to their rings, inside the Circular
 Plate's outputs ([circular-plate.md](circular-plate.md)). The gears on the axis have a hole: b1,
 b2 and the fixed 51 and 49 as wide as the fixed tube's outside, the nodes' 48 as wide as its own
-tube's bore (`FrontGearLayout.centralBore`). The mean Sun's tube runs on to b0 under the
-Moon pointer, the nodes' to the Dragon Hand.
+tube's bore (`FrontGearLayout.centralBore`). The mean Sun's tube runs on to b0 inside the
+Moon phase cylinder, the nodes' to the Dragon Hand.
 
-**b0 and q1.** q1, the 20-tooth crown gear found in Fragment C, sits in the Moon pointer with its
-axle along the pointer and its teeth facing the center [W2006; F2021-SI §6.2.4]. b0, 20 teeth on
-the mean Sun's tube [F2021-SI §6.2.6], meshes it from below. As the Moon pointer turns against the
-mean Sun, q1 turns the phase sphere by the Moon's phase. q1 turns in an opening cut in the
-pointer's hub, a plate 8.4 mm wide round the center (chosen), on the sphere's axle (0.6 mm across,
-chosen), which lies half sunk in the pointer's front face from q1 out to the sphere's center
-(step 16a). q1's turn is set from b0's angle and the pointer's, so a tip of q1 always sits in a
+**b0 and q1.** q1, the 20-tooth crown gear found in Fragment C, sits in the Moon phase cylinder
+with its axle along the Moon pointer's radius and its teeth facing the center [W2006; F2021-SI
+§6.2.4]. b0, 20 teeth on the mean Sun's tube [F2021-SI §6.2.6], meshes it from below, inside the
+cylinder. As the cylinder turns against the mean Sun, q1 turns the phase sphere by the Moon's
+phase. q1 turns in a rectangular hole in the cylinder's disc, on the sphere's arbor (0.6 mm
+across, chosen), which lies half sunk in the disc's inside face from q1 out to the sphere's center
+(step 16a; in the cylinder since step 40: [moon-cylinder.md](moon-cylinder.md)). q1's turn is set from b0's angle and the pointer's, so a tip of q1 always sits in a
 gap of b0's; 20 teeth each, so q1 turns as far as the pointer turns against b0.
 
 **Colors.** Pale bronze marks the hypothetical parts: the gears but r1, the arbors but r1's, Mercury's pipe,
@@ -200,8 +200,8 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   their square hole, and the D-plate), `Sources/Geometry/PiercedLugShape.swift` (Spoke D's block
   and the pillars' pierced ends), `Sources/Geometry/MeanSunBarShape.swift` (the bar's fork).
 - `Sources/Geometry/CrownGearShape.swift` (q1), `Sources/Geometry/FollowerShape.swift`,
-  `Sources/Geometry/PointerShape.swift` (`moonMesh`: the Moon pointer with q1's opening and the
-  sphere's ring); the phase device's sizes in `Sources/Mechanism/FrontDialLayout.swift`.
+  `Sources/Geometry/MoonCylinderShape.swift` (the cylinder with q1's hole and the sphere's);
+  the phase device's sizes in `Sources/Mechanism/FrontDialLayout.swift`.
 - `Sources/AntikytheraApp/FrontGearTrains.swift`: draws the pillars, Strap and gearing, and the
   fixings on b1's spokes with Spoke C's flat;
   `FrontDial.swift` draws b0, q1, the phase sphere's axle and the mean Sun's and nodes' tubes.
@@ -219,8 +219,8 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
 
 ## Known limits
 
-- With Carman & Di Cocco's phase setting b0 and q1 are hidden, and the mean Sun's tube ends under
-  the Moon pointer with nothing on it.
+- With Carman & Di Cocco's phase setting b0 and q1 are hidden, and the mean Sun's tube ends inside
+  the Moon phase cylinder with nothing on it.
 
 - The axle has no bearings, straps or groove drawn: it lies half sunk in the pointer's front face.
 - The layer order isn't the 2021 model's own, which isn't published: only its outputs' order
@@ -282,7 +282,7 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   in the D-plate. No paper gives the order (step 7c).
 - **51 ~ 72 at 0.25 mm beyond the pitch circles,** not the paper's 0.1 mm: with modules 0.53 and
   0.5 the teeth cross at 0.1. 72's module comes out 0.495 instead of about 0.500 (step 7c).
-- **q1 in the Moon pointer, b0 under it,** as W2006 finds the crown gear in Fragment C (step 7c),
+- **q1 in the Moon phase cylinder's disc (the Moon pointer's hub until step 40), b0 under it,** as W2006 finds the crown gear in Fragment C (step 7c),
   at its measured size since step 28: tips at 5.3 mm [F2006-SN Notes 3, p.14], a 4.82 mm pitch
   radius, and b0 the same, as a flat gear meshing a crown gear of as many teeth must be. Step 7c
   had chosen 2.9 mm to fit under the pointer; the larger pair lifts the Moon's parts about 2 mm

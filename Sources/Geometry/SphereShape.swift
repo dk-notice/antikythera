@@ -40,7 +40,8 @@ public enum SphereShape {
     /// z = 0 and `height` high at its crown, closed by the flat ring of its rim facing −z; and a
     /// post `postRadius` round up the middle from `postBase` (at or below the rim) to just inside the
     /// crown, which holds it. Two closed pieces, the post's top inside the shell's material.
-    public static func dome(radius: Double, height: Double, shell: Double, postRadius: Double, postBase: Double = 0) -> Mesh {
+    public static func dome(radius: Double, height: Double, shell: Double, postRadius: Double, postBase: Double = 0,
+                            collar: Double = 0) -> Mesh {
         let sphere = (radius * radius + height * height) / (2 * height)  // through the rim and the crown
         let center = height - sphere                                     // the sphere's center, below the rim
         let inner = sphere - shell
@@ -70,6 +71,10 @@ public enum SphereShape {
         // top lies in the shell's material.
         let top = center + (inner * inner - postRadius * postRadius).squareRoot() + shell / 2
         mesh.append(ShaftShape.mesh(radius: postRadius, length: top - postBase).moved(byZ: Float((top + postBase) / 2)))
+        // The collar under the rim: a ring as thick as the shell, from the rim down.
+        if collar > 0 {
+            mesh.append(RingShape.mesh(inner: radius - shell, outer: radius, thickness: collar).moved(byZ: Float(-collar / 2)))
+        }
         return mesh
     }
 

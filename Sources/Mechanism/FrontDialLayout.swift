@@ -229,90 +229,112 @@ public enum FrontDialLayout {
         let tube = FrontGearLayout.tubeRadius(dragonHand ? .nodes : .meanSun)
         return (tube + 0.1)...(tube + 1.1)  // chosen (step 16a)
     }
-    /// The Moon pointer, on the central arbor, from the center to the zodiac's boundary.
-    public static let moonPointer = Pointer(from: 0, to: boundary - 0.3, width: 2.0, thickness: 0.8)  // sizes chosen (step 6b)
+    /// The Moon pointer: "surely indicated by a pointer attached to the Moon phase cylinder,
+    /// though this part of the cylinder is missing" [F2021-SI pp.8–9]; "a finger fixed rigidly to
+    /// the rim of the disc, extending along the radius through the Moon globe" [W2006 p.328]. From
+    /// the middle of the rim's wall out to the zodiac's boundary (step 40; until then it ran from
+    /// the center and carried the sphere).
+    public static let moonPointer = Pointer(from: moonCylinderRadius - moonCylinderWall / 2, to: boundary - 0.3,
+                                            width: 2.0, thickness: 0.8)  // sizes chosen (step 6b)
 
-    // MARK: The phase device in the Moon pointer
+    // MARK: The Moon phase cylinder
 
-    /// q1, the phase device's crown gear, turns in an opening in the Moon pointer's hub on an axle
-    /// along the pointer, its teeth facing the center [W2006; F2021-SI §6.2.4], across a band
-    /// `q1FaceWidth` wide; b0 on the mean Sun's tube meshes it below the axle (step 7c).
+    /// The Moon phase cylinder, which survives in Fragment C: "a circular disc about 60 mm in
+    /// diameter with a squared central hole of side about 2.7 mm", with "a raised rim about 6.3 mm
+    /// high around much of its edge" [W2006 p.326]. IAM2016 calls it the Moon Casing, "resembling
+    /// the lid of a jar", its wall 1 mm thick [IAM2016 §3, pp.73–74]; Wright's sizes are the ones
+    /// built (owner, 2026-12-10, step 30). The disc faces the front and the rim stands back
+    /// towards the dial; the phase device is inside, on the disc's back [W2006 Figs. 10, 11].
+    public static let moonCylinderRadius = 30.0     // [W2006 p.326]: about 60 mm across
+    public static let moonCylinderRimHeight = 6.3   // [W2006 p.326]: above the disc's inside face
+    public static let moonCylinderWall = 1.0        // [IAM2016 §3, p.73]
+    /// The disc's own thickness isn't published: the wall's.
+    public static let moonCylinderDiscThickness = 1.0  // chosen: not published (step 40)
+    /// The squared hole at the center, on the central arbor's squared end [W2006 pp.326, 328].
+    public static let moonCylinderSquareHole = 2.7  // [W2006 p.326]
+    /// "At the outer end ... is a circular hole about 7.6 mm in diameter, which would have touched
+    /// the inner face of the rim", with a hemispherical hollow in the corrosion beneath it, where
+    /// the sphere sat [W2006 p.326].
+    public static let moonSphereHoleDiameter = 7.6  // [W2006 p.326]
+    /// "Between the two holes lie two raised cheeks about 2.5 mm apart, with a cross-pin fitted
+    /// through them. A piece of bronze lies between the cheeks and projects above them, perhaps
+    /// held in place by the pin" [W2006 p.326]: they hold the sphere's arbor down in its groove.
+    /// Only the gap is published; the cheeks' own sizes and place along the arbor are chosen.
+    public static let moonCheekGap = 2.5            // [W2006 p.326]
+    public static let moonCheekThickness = 1.5, moonCheekHeight = 2.0  // chosen: not published (step 40)
+    public static let moonCheeksAlong = 11.0...17.0  // chosen: not published (step 40)
+    public static let moonCheekPinRadius = 0.3      // chosen: not published (step 40)
+    /// The spacer soldered to the cylinder's back, lost: "the part-circular feature around the
+    /// central axis is evidence that there was a spacer attached here, which stabilized the Moon
+    /// phase cap and separated it from the next output—the Dragon Hand in our model" [F2021-SI
+    /// §5.5.2, Fig. S16d; W2006 p.328]. Its size isn't published: its radii by eye from Wright's
+    /// model [W2006 Fig. 11], open on the side of the sphere's arbor, a quarter turn wide.
+    public static let moonSpacerRadii = 10.5...12.5  // chosen: not published (step 40)
+    public static let moonSpacerOpening = 90.0       // degrees; chosen: not published (step 40)
+    /// How far it stands from the disc's back: past the rim, to a hair (0.02 mm, as between the
+    /// back gears' faces) from the part below, which is a gap (0.3 mm, `FrontDial.gap`) from the
+    /// rim (`FrontDialStackTests`).
+    public static let moonSpacerHeight = moonCylinderRimHeight + 0.28  // chosen (step 40)
+
+    // MARK: The phase device in the cylinder
+
+    /// q1, the phase device's crown gear, turns in a rectangular hole in the cylinder's disc, which
+    /// it "neatly filled" and "projects through" [W2006 p.326], on an arbor along the Moon pointer's
+    /// radius, its teeth facing the center [W2006 p.327; F2021-SI §6.2.4], across a band
+    /// `q1FaceWidth` wide; b0 on the mean Sun's tube meshes it below the arbor (step 7c).
     public static let q1FaceWidth = 1.0  // chosen: not published (step 7c)
     /// How far q1's middle stands out from the center along the pointer: its teeth's middle on b0's
     /// pitch circle.
     public static var q1Out: Double {
         FrontGearing.gear("b0").spec.pitchRadius + FrontGearing.q1.thickness / 2 + FrontGearing.q1.module
     }
-    /// The phase sphere's axle, which q1 turns: along the Moon pointer from q1's inner face out to
-    /// the sphere's center, half sunk in the pointer's front face (no groove drawn), so its middle is on
-    /// that face (chosen, step 16a). An axle turning the sphere passes through its center, so the
-    /// sphere's center is on it, and the pointer has a ring round the sphere's middle.
+    /// The phase sphere's arbor, which q1 turns: "an arbor which lay in a groove cut into the disc
+    /// between the two cheeks" [W2006 p.327], from q1's inner face out to the sphere's center,
+    /// half sunk in the disc's inside face (no groove drawn), so its middle is on that face. An
+    /// arbor turning the sphere passes through its center, so the sphere's center is in that
+    /// plane too: half of it shows above the disc through its hole.
     public static let phaseAxleRadius = 0.3  // chosen: not published (step 16a)
     public static var phaseAxleSpan: ClosedRange<Double> { (q1Out - FrontGearing.q1.thickness / 2)...moonSphereRadiusOut }
     /// How far b0's middle stands below the axle: at the middle of q1's band of teeth.
     public static var b0BelowAxle: Double { FrontGearing.q1.tipRadius - q1FaceWidth / 2 }
-    /// The clearance round q1 in its opening and round the sphere in its ring (chosen, step 16a).
+    /// The clearance round q1 in its hole (chosen, step 16a).
     public static let phaseClearance = 0.2  // chosen (step 16a)
-    /// The opening in the Moon pointer's hub q1 turns in, across the pointer (x) and along it (y):
-    /// round q1's disc and teeth where they pass through the pointer, a clearance all round.
+    /// The hole in the disc q1 turns in, across the pointer's radius (x) and along it (y): round
+    /// q1's disc and teeth where they pass through the disc, a clearance all round.
     public static var q1Opening: (halfWidth: Double, along: ClosedRange<Double>) {
         let q1 = FrontGearing.q1
         return (q1.tipRadius + phaseClearance,
                 (q1Out - q1.thickness / 2 - 2 * q1.module - phaseClearance)...(q1Out + q1.thickness / 2 + phaseClearance))
-    }
-    /// The Moon pointer's hub: a plate round the center and q1's opening, 0.8 mm beyond it on every
-    /// side, as far behind the center as in front of it (chosen, step 16a).
-    public static var moonHub: (halfWidth: Double, along: ClosedRange<Double>) {
-        let opening = q1Opening, rim = 0.8  // chosen (step 16a)
-        return (opening.halfWidth + rim, -(opening.halfWidth + rim)...(opening.along.upperBound + rim))
-    }
-    /// The ring in the Moon pointer round the phase sphere's middle: the pointer's slab lies just
-    /// behind the sphere's center, so the sphere's widest circle and a clearance, then a 0.8 mm wall
-    /// (chosen, step 16a).
-    public static var moonSphereRing: ClosedRange<Double> {
-        let inner = moonSphereDiameter / 2 + phaseClearance
-        return inner...(inner + 0.8)  // chosen (step 16a)
     }
 
     /// The true Sun's "little golden sphere" [F2021-SI p.5] on the middle of its ring.
     /// Its size isn't published. Hypothetical.
     public static let sunSphereDiameter = 3.0  // chosen: not published (step 6b)
     public static let sunSphereRadiusOut = (FrontLayout.ring("sun").innerRadius + FrontLayout.ring("sun").outerRadius) / 2
-    /// The Moon's phase sphere, half silver and half dark, "about 6 mm" across [F2021-SI p.8], on
-    /// its axle along the Moon pointer, inside the Moon's central disc.
+    /// The Moon's phase sphere, half silver and half dark, "about 6 mm" across [F2021-SI p.8], in
+    /// the hole at the cylinder's edge, which touches the inner face of the rim [W2006 p.326]: its
+    /// center the hole's (step 40; until then 20 mm out, chosen).
     public static let moonSphereDiameter = 6.0  // [F2021-SI p.8]
-    public static let moonSphereRadiusOut = 20.0  // chosen: not published (step 6b)
+    public static var moonSphereRadiusOut: Double { moonCylinderRadius - moonCylinderWall - moonSphereHoleDiameter / 2 }
 
-    // MARK: The Earth's dome and the Moon's disc
+    // MARK: The Earth's dome
 
-    /// The Moon's central disc: in [F2021 Fig. 7] a solid disc fills the display's middle inside
-    /// Mercury's ring, the dome on it and the Moon pointer coming off it, and in Fig. 6f the "Moon
-    /// position and phase mechanism" is that disc with the dome (step 28; until then Mercury's
-    /// whole disc filled the middle). Drawn as a flat disc turning with the Moon pointer, at its
-    /// depth, out to the central ring's edge less the display's clearance, with openings round q1
-    /// and the phase sphere. Hypothetical, as the dome: F2021 draws it but says nothing of it.
-    public static var moonDiscRadius: Double { FrontLayout.ring("moon").outerRadius - displayClearance }  // [F2021 Fig. 7] (step 3b's measure)
-    /// A hair thinner than the pointer, so the pointer's faces, over it, don't flicker with its.
-    public static var moonDiscThickness: Double { moonPointer.thickness - 0.02 }  // chosen (step 28)
-
-
-    /// "In the centre, the dome of the Earth" [F2021 Fig. 7], the Cosmos display's middle, over
-    /// the Moon pointer's hub, with the pointer and its phase sphere coming out from under it.
-    /// Hypothetical: F2021 draws it but says nothing of how it was made or held. Here a hollow
-    /// bronze shell on a post standing on the Moon pointer's hub, so it turns with the pointer
-    /// (round, the turning doesn't show) and covers the phase gearing in the hub (b0, q1).
-    /// Its radius is measured on [F2021 Fig. 7], 95 pixels against the central disc's 271 (34.5 mm,
-    /// `FrontLayout.planetRingEdges`). Fig. 7 draws it nearly a half sphere; here it is lower, just
-    /// high enough to cover q1 at its measured size (`FrontDialStackTests`: 6.9 mm is the lowest
-    /// that clears it by a gap), so the Front Cover moves out no further than it must (owner,
-    /// 2026-12-10, step 28).
+    /// "In the centre, the dome of the Earth" [F2021 Fig. 7], the Cosmos display's middle, on the
+    /// Moon phase cylinder's face, over q1 where it comes through the disc. (Wright fitted a
+    /// "decorative cap" there, a "conjectural restoration" that "hides and protects the contrate
+    /// wheel" [W2006 p.329].) Hypothetical: F2021 draws it but says nothing of how it was made or
+    /// held. Here a hollow bronze shell on a post standing on the central arbor's end, so it turns
+    /// with the cylinder (round, the turning doesn't show).
+    /// Its radius is measured on [F2021 Fig. 7], 95 pixels against the drum's 271 there. Its
+    /// shape is [F2021 Fig. 6f]'s, seen from the side: a half sphere on a short collar (owner,
+    /// 2026-12-11, step 40; from step 28 it was 7 mm high, the lowest that covered q1, to keep the
+    /// Front Cover close, which the moulding at Fragment 3's height no longer needs).
     public static let earthDomeRadius = 12.0      // measured on [F2021 Fig. 7] (step 26c)
-    public static let earthDomeHeight = 7.0       // chosen: the lowest that covers q1, rounded up (step 28)
+    public static let earthDomeHeight = 12.0      // a half sphere, as [F2021 Fig. 6f] draws it (step 40)
+    /// The collar under it, standing on the disc: by eye on [F2021 Fig. 6f].
+    public static let earthDomeCollar = 1.0       // chosen: by eye on [F2021 Fig. 6f] (step 40)
     public static let earthDomeShell = 0.4        // chosen (step 26c)
-    /// How far its rim stands above the Moon pointer's front face: clear of the phase sphere's axle,
-    /// which lies half sunk in that face and passes under the rim.
-    public static let earthDomeRimLift = 0.6      // chosen (step 26c)
-    /// Its post's radius, the central arbor's (chosen, step 26c).
+    /// Its post's radius (chosen, step 26c).
     public static let earthDomePostRadius = 1.5   // chosen (step 26c)
 
     // MARK: The planets' stones, the Dragon Hand and the eclipse limits

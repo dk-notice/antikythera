@@ -422,19 +422,21 @@ public enum Connections {
             }
         }
         part("Dragon Hand", .dragonHand, .turnsWith(tube(.nodes)), tube(.nodes))
-        // The phase device (step 16a): b0 on the mean Sun's tube turns q1 in the Moon pointer's
-        // hub, on the axle along the pointer that turns the phase sphere (the 2021 differential,
-        // `FrontGearing`). Under Carman & Di Cocco's gearing b0 and q1 aren't drawn, and nothing
-        // drawn turns the axle.
-        part("Moon pointer", .moonPointer, .turnsWith("central arbor"), "central arbor")
-        part("Earth's dome", .earthDome, .turnsWith("Moon pointer"), "Moon pointer")
-        part("Moon disc", .earthDome, .turnsWith("Moon pointer"), "Moon pointer")
+        // The Moon phase cylinder of Fragment C on the central arbor's squared end, the Moon
+        // pointer fixed to its rim (step 40). The phase device (step 16a) is in it: b0 on the mean
+        // Sun's tube turns q1 in the disc's rectangular hole, on the arbor along the pointer's
+        // radius that turns the phase sphere (the 2021 differential, `FrontGearing`). Under
+        // Carman & Di Cocco's gearing b0 and q1 aren't drawn, and nothing drawn turns the arbor.
+        part("Moon phase cylinder", .moonCylinder, .turnsWith("central arbor"), "central arbor")
+        part("Moon phase cylinder spacer", .moonCylinderSpacer, .turnsWith("Moon phase cylinder"), "Moon phase cylinder")
+        part("Moon pointer", .moonPointer, .turnsWith("Moon phase cylinder"), "Moon phase cylinder")
+        part("Earth's dome", .earthDome, .turnsWith("Moon phase cylinder"), "Moon phase cylinder")
         gear("q1", .meshesWith("b0"), "Moon phase sphere arbor")
         if case .differential = options.moonPhase {
-            part("Moon phase sphere arbor", .moonPointer, .turnsWith("q1"), "Moon pointer")
+            part("Moon phase sphere arbor", .moonPointer, .turnsWith("q1"), "Moon phase cylinder")
         } else {
-            part("Moon phase sphere arbor", .moonPointer, nil, "Moon pointer",
-                 [Gap("Carman & Di Cocco's gears from the mean Sun's tube to the sphere [CDC2016]", step: 32)])
+            part("Moon phase sphere arbor", .moonPointer, nil, "Moon phase cylinder",
+                 [Gap("Carman & Di Cocco's gears from the mean Sun's tube to the sphere [CDC2016]", step: 43)])
         }
         part("Moon phase sphere", .moonPointer, .turnsWith("Moon phase sphere arbor"), "Moon phase sphere arbor")
         // The lunar-day pointer's hub rides on the outermost tube passing up through it: the

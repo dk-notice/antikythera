@@ -78,22 +78,34 @@ import simd
         }
     }
 
-    /// The axle runs from q1 to the sphere's center, inside the pointer's ring round the sphere and
-    /// clear of the hub's opening; q1 turns in its opening clear of the hub, and the sphere in its
-    /// ring clear of the pointer.
+    /// The Moon phase cylinder as Fragment C has it [W2006 p.326]: the sphere's hole touches the
+    /// rim's inner face, and the sphere turns in it; the arbor runs from q1 to the sphere's
+    /// center, between the cheeks; q1 turns in its rectangular hole, which lies between the
+    /// squared hole at the center and the cheeks; the cheeks lie between q1's hole and the
+    /// sphere's; the Moon pointer starts in the rim's wall.
     @Test func q1AndTheSphereTurnInTheirOpenings() {
-        let q1 = FrontGearing.q1, opening = FrontDialLayout.q1Opening, hub = FrontDialLayout.moonHub
-        let axle = FrontDialLayout.phaseAxleSpan
-        #expect(axle.lowerBound > opening.along.lowerBound && axle.lowerBound < FrontDialLayout.q1Out)
-        #expect(axle.upperBound == FrontDialLayout.moonSphereRadiusOut)
-        // q1's disc and teeth across the pointer and along it, inside the opening with room to turn.
+        typealias L = FrontDialLayout
+        let q1 = FrontGearing.q1, opening = L.q1Opening, axle = L.phaseAxleSpan
+        let rimInside = L.moonCylinderRadius - L.moonCylinderWall
+        // The 7.6 mm hole touches the inner face of a 60 mm rim 1 mm thick: its center 25.2 mm out.
+        #expect(abs(L.moonSphereRadiusOut - 25.2) < 1e-9, "the hole touches the rim")
+        #expect(L.moonSphereDiameter < L.moonSphereHoleDiameter)
+        #expect(axle.lowerBound > opening.along.lowerBound && axle.lowerBound < L.q1Out)
+        #expect(axle.upperBound == L.moonSphereRadiusOut)
+        #expect(L.phaseAxleRadius < L.moonCheekGap / 2, "the arbor between the cheeks")
+        // q1's disc and teeth across the radius and along it, inside the hole with room to turn.
         #expect(q1.tipRadius < opening.halfWidth)
-        #expect(FrontDialLayout.q1Out - q1.thickness / 2 - 2 * q1.module > opening.along.lowerBound)
-        #expect(FrontDialLayout.q1Out + q1.thickness / 2 < opening.along.upperBound)
-        // The opening stays inside the hub, which holds the arbor at the center.
-        #expect(opening.halfWidth < hub.halfWidth && opening.along.upperBound < hub.along.upperBound)
-        #expect(opening.along.lowerBound > BackLayout.centralArborRadius && hub.along.lowerBound < -BackLayout.centralArborRadius)
-        // The sphere's widest circle inside its ring.
-        #expect(FrontDialLayout.moonSphereDiameter / 2 < FrontDialLayout.moonSphereRing.lowerBound)
+        #expect(L.q1Out - q1.thickness / 2 - 2 * q1.module > opening.along.lowerBound)
+        #expect(L.q1Out + q1.thickness / 2 < opening.along.upperBound)
+        // The squared hole, on the arbor's squared end, is the arbor's size corner to corner
+        // [W2006 p.328], and clear of q1's hole.
+        let diagonal = L.moonCylinderSquareHole * 2.0.squareRoot()
+        #expect(abs(diagonal - 2 * BackLayout.centralArborRadius) < 0.5)
+        #expect(opening.along.lowerBound - L.moonCylinderSquareHole / 2 > 0.5)
+        #expect(L.moonCheeksAlong.lowerBound - opening.along.upperBound > 0.5)
+        #expect(L.moonSphereRadiusOut - L.moonSphereHoleDiameter / 2 - L.moonCheeksAlong.upperBound > 0.5)
+        #expect(L.moonCheekHeight < L.moonCylinderRimHeight)
+        #expect(L.moonPointer.from > rimInside && L.moonPointer.from < L.moonCylinderRadius)
+        #expect(L.moonPointer.thickness <= L.moonCylinderDiscThickness)
     }
 }

@@ -125,9 +125,12 @@ import Renderer
     /// An H.264 frame decodes to `--render`'s picture within the encoder's loss, on average a
     /// couple of levels out of 255 (Foldscape measured about 1.7 at this quality). A movie tagged
     /// with the wrong color curve is off by far more in the mid-tones, and so is a frame a quarter
-    /// year away, so the check tells both apart.
+    /// year away, so the check tells both apart. The camera orbits half a turn over the movie
+    /// (step 40): seen from the front alone, the Moon phase cylinder and the taller dome cover so
+    /// much of what turns that the other frame came within 1.9 times the encoder's loss.
     @Test func h264FrameMatchesTheRenderedFrame() async throws {
-        let movie = Self.movie("match.mp4", frames: 6)
+        var movie = Self.movie("match.mp4", frames: 6)
+        movie.orbit = Fraction(1, 2)
         try await Self.write(movie)
         let generator = AVAssetImageGenerator(asset: AVURLAsset(url: URL(fileURLWithPath: movie.path)))
         generator.requestedTimeToleranceBefore = .zero

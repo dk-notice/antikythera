@@ -51,4 +51,40 @@ import Testing
             }
         }
     }
+
+    /// The Front Cover's moulding (step 40): one closed piece, from the Dial Plate to the bead
+    /// 38.3 mm and a bead's height in front of it, its outside the Dial Plate's height. Its
+    /// outside is moulded as [F2021-SI Fig. S5c] draws it: full width up the band, stepped in by
+    /// the hollow at the narrow flat, back out to full width at the round's middle. Inside, up to
+    /// where the wall slopes in under the hollow, nothing stands inside the wall's inner face,
+    /// so what turns on the dial has the room it had.
+    @Test func frontCoverMouldingIsClosedAndMoulded() {
+        let moulding = CaseShape.frontCoverMoulding()
+        #expect(moulding.edgeProblems().isEmpty)
+        let o = Case.mouldingOutside, back = FrontLayout.plateFront
+        let reach = moulding.positions.map { Double(max(abs($0.x), abs($0.y))) }
+        let depth = moulding.positions.map { Double($0.z) }
+        #expect(abs(reach.max()! - o) < 1e-4 && abs(reach.min()! - Case.frontCoverSide / 2) < 1e-4)
+        #expect(abs(depth.min()! - back) < 1e-4 && abs(depth.max()! - (back + 38.3 + Case.beadHeight)) < 1e-4)
+        // The section's outside at three depths: the widest point there.
+        func outside(at z: Double) -> Double {
+            let section = CaseShape.mouldingSection()
+            var widest = 0.0
+            for k in section.indices {
+                let p = section[k], q = section[(k + 1) % section.count]
+                guard (p.y - z) * (q.y - z) <= 0, p.y != q.y else { continue }
+                widest = max(widest, p.x + (q.x - p.x) * (z - p.y) / (q.y - p.y))
+            }
+            return widest
+        }
+        let flat = back + Case.mouldingBand + Case.mouldingHollow + 0.5
+        #expect(abs(outside(at: back + Case.mouldingBand / 2) - o) < 1e-9)
+        #expect(abs(outside(at: flat) - (o - Case.mouldingHollow)) < 1e-9)
+        #expect(abs(outside(at: back + Case.mouldingDepth - Case.mouldingRound) - o) < 1e-9)
+        #expect(flat < back + Case.mouldingDepth - 2 * Case.mouldingRound, "a narrow flat between the hollow and the round")
+        let slopeFrom = back + Case.mouldingSlopeFrom
+        for (r, z) in zip(reach, depth) where z < slopeFrom - 1e-4 {
+            #expect(r >= o - Case.mouldingWall - 1e-4)
+        }
+    }
 }
