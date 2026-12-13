@@ -2,7 +2,7 @@ import Testing
 @testable import AntikytheraApp
 import Geometry
 import Mechanism
-import Renderer
+@testable import Renderer
 
 /// The plates' and brackets' labels (step 20c): each part in `PartLabel.parts` labelled on each
 /// face it lists, with its whole text, the plates in larger letters. That each label is on its own
@@ -58,5 +58,29 @@ import Renderer
         _ = scene.labelled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases)))
         let labels = scene.partLabels.fitted.filter { $0.name == "Circular Plate" }
         #expect(!labels.isEmpty && labels.allSatisfy(\.round), "\(labels.map { ($0.seenFromBack, $0.round) })")
+    }
+
+    /// The labels come out the same on every run: each part's pieces fitted in the order the scene
+    /// first draws them, and the label meshes uploaded in the order they were fitted. Both once
+    /// came from a `Set` or a `Dictionary`, whose order changes from process to process, so the
+    /// label meshes got different handles on each launch (fixed in a light session, 2026-12-13).
+    @Test func labelsAreFittedAndUploadedInAFixedOrder() throws {
+        let scene = try SharedScene.get().scene
+        _ = scene.labelled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases)))
+        let fitted = scene.partLabels.fitted
+        let drawn = PartLabels.optionSets.flatMap { options in
+            PartLabels.moments.flatMap { scene.parts(at: $0, plates: Set(Plate.allCases), options: options, restored: true) }
+        }
+        func firstAppearances(_ meshes: [MeshHandle]) -> [MeshHandle] {
+            var seen: Set<MeshHandle> = []
+            return meshes.filter { seen.insert($0).inserted }
+        }
+        for entry in PartLabel.parts {
+            let pieces = firstAppearances(fitted.filter { $0.name == entry.name }.map(\.mesh))
+            let order = firstAppearances(drawn.filter { $0.name == entry.name }.map(\.item.mesh)).filter(pieces.contains)
+            #expect(pieces == order, "\(entry.name)")
+        }
+        let uploads = try firstAppearances(fitted.map(\.mesh)).map { try #require(scene.partLabels.mesh(for: $0)).index }
+        #expect(uploads == uploads.sorted(), "\(uploads)")
     }
 }
