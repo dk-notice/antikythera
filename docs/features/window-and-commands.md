@@ -26,6 +26,8 @@ Everything it does can also be done without the window, or sent to a running win
   debugging aid, with a `parts` command for a running window but no control in it
   ([single-parts.md](single-parts.md));
 - `--version` prints the version and the credits;
+- `--design-manifest` prints every drawn part's place, size, triangles and volume, the design
+  lock's manifest ([design-lock.md](design-lock.md));
 - `--control` makes the window listen for commands on a local socket, which `scripts/control.sh`
   sends.
 
