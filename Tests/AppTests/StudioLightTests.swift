@@ -13,8 +13,9 @@ import Testing
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         .appendingPathComponent("Sources/Renderer/Resources/studio_small_09_2k.hdr")
 
-    /// The image decoded by Core Graphics at `bits` per channel (16 or 32), floats, RGBA, as
-    /// `StudioImage.load` does.
+    /// The image decoded by Core Graphics at `bits` per channel (16 or 32), floats, RGBA, with
+    /// `StudioImage.load`'s settings (internal to the Renderer, which has no test target): a change
+    /// to those settings changes these too.
     static func decoded<Value: BinaryFloatingPoint>(as _: Value.Type, bits: Int) throws -> [Value] {
         let source = try #require(CGImageSourceCreateWithURL(studioFile as CFURL, nil))
         let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))

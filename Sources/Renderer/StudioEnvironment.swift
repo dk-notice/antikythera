@@ -128,10 +128,10 @@ struct PrefilterParameters {
 }
 
 /// The studio image as half floats, RGBA, linear RGB, top row straight up. Half floats lose
-/// nothing here: the file stores each pixel as an 8-bit mantissa per channel and a shared
-/// exponent, which half floats' 10-bit mantissas hold exactly, and its brightest lamp (548) is far
-/// below their largest value (65,504). Measured in step 57: every one of the 8.4 million values
-/// equals its 32-bit decode.
+/// nothing for this file: it stores 8-bit mantissas, which fit half floats' 10 bits, its brightest
+/// lamp (548) is far below their largest value (65,504), and none of its dim values falls below
+/// their range. Measured in step 57 (every one of the 8.4 million values equals its 32-bit decode)
+/// and held by `StudioLightTests`, whose decode copies this one's settings.
 struct StudioImage: Sendable {
     let width: Int
     let height: Int
