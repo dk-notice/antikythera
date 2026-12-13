@@ -348,7 +348,7 @@ final class MechanismScene {
                     train: Trains.Output? = nil, exploded: ExplodedView, labels: Bool = false,
                     lettering: LetteringLanguage = .greek, only filter: PartFilter = .all) -> [ScenePart] {
         func drawn(at moment: Moment) -> [ScenePart] {
-            self.parts(at: moment, plates: shown, options: options, train: train, restored: evidence.tint,
+            self.parts(at: moment, plates: shown, options: options, train: train, restored: evidence.restoresLetters,
                        lettering: lettering).filter(evidence.shows)
         }
         var parts = drawn(at: moment)

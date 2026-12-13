@@ -37,7 +37,7 @@ import Renderer
         let store = Store()
         let viewer = try Self.viewer(saving: store)
         for command: ControlCommand in [
-            .plates([.back, .circular]), .evidence(true), .hypothetical(false), .labels(true), .lettering(.english),
+            .plates([.back, .circular]), .colors(.evidence), .hypothetical(false), .labels(true), .lettering(.english),
             .pointerReset(manual: true), .leapStep(manual: true),
             .moonPhase(.carmanDiCocco(sunDistanceInMoonDistances: Fraction(12))), .calendarRing(.lunar354),
             .planetCalibration(.exact), .dragonHand(false), .moonCylinder(.arborBehind), .knob(.bronze),
@@ -116,7 +116,7 @@ import Renderer
         let store = Store()
         let viewer = try Self.viewer(saving: store)
         _ = try viewer.perform(.plates([]))
-        _ = try viewer.perform(.evidence(true))
+        _ = try viewer.perform(.colors(.evidence))
         _ = try viewer.perform(.calendarRing(.lunar354))
         _ = try viewer.perform(.moonPhase(.carmanDiCocco(sunDistanceInMoonDistances: Fraction(12))))
         #expect(try viewer.perform(.defaults) == "settings at their defaults")

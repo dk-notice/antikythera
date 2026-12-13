@@ -49,7 +49,7 @@ import Renderer
 
     @Test func tintColorsEachMetalPartByItsClass() throws {
         let parts = try Self.parts()
-        let tinted = EvidenceView(tint: true).items(parts)
+        let tinted = EvidenceView(colors: .evidence).items(parts)
         #expect(tinted.count == parts.count)
         for (part, item) in zip(parts, tinted) {
             // The case's wood keeps its color where it survives; the rails, reconstructed, are tinted
@@ -94,18 +94,39 @@ import Renderer
         #expect(zip(parts, tinted).contains { $0.name == "Back Plate Inscription" && $1.material == .engraving })
     }
 
-    /// The inscriptions' restored letters are drawn only with the tint on, one part for each
-    /// inscription, reconstructed; the plain look and the hiding switch alone don't add them
-    /// (step 27e).
-    @Test func restoredLettersOnlyWithTheTint() throws {
+    /// The Bronze look: every pale metal takes bronze's shade, light or dark, and nothing else
+    /// changes: engraving, wood, stones and spheres keep their own, so it is the plain look with
+    /// nothing marked hypothetical (step 55).
+    @Test func bronzeTurnsEveryPaleMetalBronzeAndNothingElse() throws {
+        let parts = try Self.parts()
+        let bronzed = EvidenceView(colors: .bronze).items(parts)
+        #expect(bronzed.count == parts.count)
+        for (part, item) in zip(parts, bronzed) {
+            let expected: Material = switch part.item.material {
+            case .paleBronze: .bronze
+            case .darkPaleBronze: .darkBronze
+            default: part.item.material
+            }
+            #expect(item.material == expected, "\(part.name)")
+        }
+        #expect(parts.contains { $0.item.material == .paleBronze } && parts.contains { $0.item.material == .darkPaleBronze })
+        #expect(!bronzed.contains { $0.material == .paleBronze || $0.material == .darkPaleBronze })
+    }
+
+    /// The inscriptions' restored letters are drawn in the Bronze and By Evidence looks, one part
+    /// for each inscription, reconstructed; the plain look, hiding or not, doesn't add them
+    /// (step 27e; Bronze since step 55).
+    @Test func restoredLettersInBronzeAndByEvidence() throws {
         let scene = try SharedScene.get().scene
         let restored = ["Back Plate Inscription, restored", "Parapegma Inscription, restored",
                         "Back Cover Inscription, restored", "Front Cover Inscription, restored"]
-        for evidence in [EvidenceView.off, EvidenceView(hidesHypothetical: true), EvidenceView(tint: true),
-                         EvidenceView(tint: true, hidesHypothetical: true)] {
-            let names = Set(scene.shownParts(at: Epoch.moment, plates: Set(Plate.allCases), evidence: evidence, exploded: .assembled).map(\.name))
-            #expect(names.isSuperset(of: restored) == evidence.tint, "\(evidence)")
-            #expect(names.isDisjoint(with: restored) == !evidence.tint, "\(evidence)")
+        for colors in EvidenceView.Colors.allCases {
+            for hides in [false, true] {
+                let evidence = EvidenceView(colors: colors, hidesHypothetical: hides)
+                let names = Set(scene.shownParts(at: Epoch.moment, plates: Set(Plate.allCases), evidence: evidence, exploded: .assembled).map(\.name))
+                #expect(names.isSuperset(of: restored) == (colors != .marked), "\(evidence)")
+                #expect(names.isDisjoint(with: restored) == (colors == .marked), "\(evidence)")
+            }
         }
         for name in restored { #expect(Connections.evidence(of: name) == .reconstructed, "\(name)") }
     }
@@ -117,7 +138,7 @@ import Renderer
         let halves = [("eclipse glyphs", Material.engraving), ("back dial inscriptions", .engraving),
                       ("Zodiac Scale", .engraving), ("Egyptian Calendar Scale", .engraving)]
         let parts = try Self.parts()
-        let tinted = EvidenceView(tint: true).items(parts)
+        let tinted = EvidenceView(colors: .evidence).items(parts)
         func drawn(_ name: String) -> [(ScenePart, DrawItem)] { zip(parts, tinted).filter { $0.0.name == name } }
         for (name, plain) in halves {
             let lost = name + ", reconstructed"
@@ -147,8 +168,8 @@ import Renderer
         #expect(Connections.evidence(of: Connections.parapegmaRivet(lowerPlate: true)) == .survives)
     }
 
-    /// `--render` draws with the evidence view asked for: tinted and evidence-only frames differ
-    /// from the plain one.
+    /// `--render` draws with the evidence view asked for: the By Evidence, Bronze and evidence-only
+    /// frames differ from the plain one.
     @Test func renderDrawsWithTheEvidenceViewAskedFor() throws {
         let (renderer, scene) = try SharedScene.get()
         func frame(_ arguments: String) throws -> [UInt8] {
@@ -156,8 +177,9 @@ import Renderer
             return try AntikytheraMain.frame(options, width: 160, height: 120, renderer: renderer, scene: scene).bgraBytes
         }
         let plain = try frame("")
-        #expect(try frame("--evidence on") != plain)
+        #expect(try frame("--colors evidence") != plain)
+        #expect(try frame("--colors bronze") != plain)
         #expect(try frame("--hypothetical hidden") != plain)
-        #expect(try frame("--evidence off --hypothetical shown") == plain)
+        #expect(try frame("--colors marked --hypothetical shown") == plain)
     }
 }

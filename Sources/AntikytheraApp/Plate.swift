@@ -68,6 +68,10 @@ enum Plate: String, CaseIterable, Comparable {
         return all.dropLast().joined(separator: ", ") + " and " + all.last! + ", or none"
     }
 
+    /// The usage line's list, `front,back,…|none`: from the cases, as `names` is, so no usage text
+    /// leaves a plate out (step 55: the dome was left out of some).
+    static var usageList: String { allCases.map(\.rawValue).joined(separator: ",") + "|none" }
+
     /// The set written as `set(from:)` reads it.
     static func text(_ plates: Set<Plate>) -> String {
         plates.isEmpty ? "none" : plates.sorted().map(\.rawValue).joined(separator: ",")

@@ -396,11 +396,11 @@ import Renderer
         #expect(try await Self.send("anchor faithful", to: path) == "anchor faithful\n")
         #expect(viewer.options == .standard)
         // The evidence view: tint and hide, then back.
-        #expect(try await Self.send("evidence on", to: path) == "evidence on\n")
+        #expect(try await Self.send("colors evidence", to: path) == "colors evidence\n")
         #expect(try await Self.send("hypothetical hidden", to: path) == "hypothetical hidden\n")
-        #expect(viewer.evidence == EvidenceView(tint: true, hidesHypothetical: true))
+        #expect(viewer.evidence == EvidenceView(colors: .evidence, hidesHypothetical: true))
         #expect(viewer.currentScene().items.count < viewer.scene.parts(at: viewer.moment, plates: viewer.plates).count)
-        #expect(try await Self.send("evidence off", to: path) == "evidence off\n")
+        #expect(try await Self.send("colors marked", to: path) == "colors marked\n")
         #expect(try await Self.send("hypothetical shown", to: path) == "hypothetical shown\n")
         #expect(viewer.evidence == .off)
         // Gear labels: each label one more item drawn, then back.
@@ -420,7 +420,7 @@ import Renderer
         for refused in ["anchor", "anchor someday", "anchor 3001-01-01", "anchor 3001 BC May 1", "leap-step sometimes", "step-ring now", "moon-phase", "moon-phase carman-di-cocco 1",
                         "moon-phase differential 19", "moon-phase wright", "calendar-ring", "calendar-ring 360",
                         "dragon-hand", "dragon-hand maybe", "moon-cylinder", "moon-cylinder 2006", "planet-calibration", "planet-calibration rounded",
-                        "evidence", "evidence maybe", "hypothetical", "hypothetical off", "labels", "labels maybe",
+                        "colors", "colors maybe", "evidence on", "hypothetical", "hypothetical off", "labels", "labels maybe",
                         "lettering", "lettering latin"] {
             #expect(try await Self.send(refused, to: path).hasPrefix("error"), "\(refused)")
         }

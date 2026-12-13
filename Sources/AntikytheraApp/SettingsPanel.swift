@@ -34,9 +34,11 @@ enum Setting: String, CaseIterable {
     }
 }
 
-/// The panel down the window's right side (an inspector, step 8b): every reconstruction option,
-/// each labelled hypothetical or a correction where it is one, the 2021 model's first and the
-/// alternatives in a section closed by default, then the one train shown, the exploded view, the cutaway, the evidence view, the labels and the plates. Every control
+/// The panel down the window's right side (an inspector, step 8b), in two tabs since step 55. View:
+/// the colors, the plates, the one train shown, the labels, the lettering, the exploded view and
+/// the cutaway. Mechanism: every reconstruction option, each labelled hypothetical or a correction
+/// where it is one, the 2021 model's first and the alternatives in a section closed by default.
+/// Every control
 /// sends a `ControlCommand` through `Viewer.perform`, as the control channel does, so a setting
 /// checked through the channel is the one a click makes.
 struct SettingsPanel: View {
@@ -50,6 +52,15 @@ struct SettingsPanel: View {
     @State private var showsAlternatives = false
 
     var body: some View {
+        TabView {
+            Tab("View", systemImage: "eye") { viewTab }
+            Tab("Mechanism", systemImage: "gearshape.2") { mechanismTab }
+        }
+        .controlSize(.small)
+    }
+
+    /// The reconstruction options, unchanged by the split into tabs (step 55).
+    private var mechanismTab: some View {
         Form {
             ForEach(Setting.allCases.filter { !$0.isAlternative }, id: \.self) { setting in
                 section(setting)
@@ -60,12 +71,70 @@ struct SettingsPanel: View {
                     section(setting)
                 }
             }
+            restoreDefaults
+        }
+        .formStyle(.grouped)
+    }
+
+    /// How the machine is shown: the colors, what is drawn, and the ways of looking inside, in the
+    /// View menu's order (step 55).
+    private var viewTab: some View {
+        Form {
+            Section {
+                Picker("Colors", selection: Binding(get: { viewer.evidence.colors }, set: { run(.colors($0)) })) {
+                    ForEach(EvidenceView.Colors.allCases, id: \.self) { colors in
+                        Text(colors.label).tag(colors)
+                            .disabled(colors == .marked && viewer.evidence.hidesHypothetical)
+                    }
+                }
+                .pickerStyle(.radioGroup)
+                .labelsHidden()
+                Toggle("Hide hypothetical parts", isOn: Binding(get: { viewer.evidence.hidesHypothetical },
+                                                                set: { run(.hypothetical(!$0)) }))
+            } header: {
+                Text("Colors")
+            } footer: {
+                note("Bronze: every part in bronze, as the machine might have looked new, with the letters the editors restore in the long inscriptions. Mark Hypothetical: hypothetical parts pale. By Evidence: bronze survives in the fragments, blue is lost but reconstructed from the evidence, pale is hypothetical. Hiding the hypothetical parts leaves only what the evidence supports.")
+            }
+            Section {
+                ForEach(Plate.allCases, id: \.self) { plate in
+                    Toggle(plate.label, isOn: Binding(
+                        get: { viewer.plates.contains(plate) },
+                        set: { on in
+                            var shown = viewer.plates
+                            if on { shown.insert(plate) } else { shown.remove(plate) }
+                            run(.plates(shown))
+                        }))
+                }
+            } header: {
+                Text("Show")
+            } footer: {
+                note("Hide a plate or the ring display to see the gearing behind it.")
+            }
             Section {
                 TrainPicker(viewer: viewer)
             } header: {
                 Text("One train")
             } footer: {
                 note("Only the parts that turn one pointer or ring, from the crank, everything else hidden. On the command line, --train <output> prints the same train with each part's teeth and turns.")
+            }
+            Section {
+                Toggle("Labels", isOn: Binding(get: { viewer.labels }, set: { run(.labels($0)) }))
+            } header: {
+                Text("Labels")
+            } footer: {
+                note("Stamps each gear's name, teeth and source round its rim, a modern mark: its fragment if it survives, recon. if lost but needed by the surviving gears, hyp. if hypothetical; and each plate's and bracket's name and source. Zoom in to read them.")
+            }
+            Section {
+                Picker("Dials' words", selection: Binding(get: { viewer.lettering }, set: { run(.lettering($0)) })) {
+                    Text("Greek").tag(LetteringLanguage.greek)
+                    Text("English").tag(LetteringLanguage.english)
+                }
+                .pickerStyle(.segmented)
+            } header: {
+                Text("Lettering")
+            } footer: {
+                note("Greek engraves the dials' words in capitals, as the plates have them. English engraves them as the edition translates them: numbers in digits, months spelled in Latin letters, the zodiac by what its Greek names mean (the Claws were not yet Libra). The four long inscriptions follow it, each in its editors' translation; the index letters, and lines the editors leave untranslated, stay Greek.")
             }
             Section {
                 Slider(value: Binding(get: { viewer.exploded.amount }, set: { run(.explode(ExplodedView(amount: $0))) }),
@@ -103,56 +172,18 @@ struct SettingsPanel: View {
             } footer: {
                 note("Cuts away half or a quarter along the main axis, to see the nested tubes from their gears to their rings; cut faces are hatched red, a modern mark. Facing turns the cut, clockwise from 12 o'clock seen from the front: 90° faces the side view. Opens with nothing cut at each launch.")
             }
-            Section {
-                Toggle("Tint by evidence", isOn: Binding(get: { viewer.evidence.tint }, set: { run(.evidence($0)) }))
-                Toggle("Hide hypothetical parts", isOn: Binding(get: { viewer.evidence.hidesHypothetical },
-                                                                set: { run(.hypothetical(!$0)) }))
-            } header: {
-                Text("Evidence")
-            } footer: {
-                note("Bronze survives in the fragments; blue is lost but reconstructed from the evidence; pale is hypothetical. Hiding the hypothetical parts leaves only what the evidence supports.")
-            }
-            Section {
-                Toggle("Labels", isOn: Binding(get: { viewer.labels }, set: { run(.labels($0)) }))
-            } header: {
-                Text("Labels")
-            } footer: {
-                note("Stamps each gear's name, teeth and source round its rim, a modern mark: its fragment if it survives, recon. if lost but needed by the surviving gears, hyp. if hypothetical; and each plate's and bracket's name and source. Zoom in to read them.")
-            }
-            Section {
-                Picker("Dials' words", selection: Binding(get: { viewer.lettering }, set: { run(.lettering($0)) })) {
-                    Text("Greek").tag(LetteringLanguage.greek)
-                    Text("English").tag(LetteringLanguage.english)
-                }
-                .pickerStyle(.segmented)
-            } header: {
-                Text("Lettering")
-            } footer: {
-                note("Greek engraves the dials' words in capitals, as the plates have them. English engraves them as the edition translates them: numbers in digits, months spelled in Latin letters, the zodiac by what its Greek names mean (the Claws were not yet Libra). The four long inscriptions follow it, each in its editors' translation; the index letters, and lines the editors leave untranslated, stay Greek.")
-            }
-            Section {
-                ForEach(Plate.allCases, id: \.self) { plate in
-                    Toggle(plate.label, isOn: Binding(
-                        get: { viewer.plates.contains(plate) },
-                        set: { on in
-                            var shown = viewer.plates
-                            if on { shown.insert(plate) } else { shown.remove(plate) }
-                            run(.plates(shown))
-                        }))
-                }
-            } header: {
-                Text("Show")
-            } footer: {
-                note("Hide a plate or the ring display to see the gearing behind it.")
-            }
-            Section {
-                Button("Restore Defaults") { run(.defaults) }
-            } footer: {
-                note("These settings are kept for the next launch. Options given on the command line count for that launch only; --defaults starts from the defaults and keeps nothing.")
-            }
+            restoreDefaults
         }
         .formStyle(.grouped)
-        .controlSize(.small)
+    }
+
+    /// Both tabs end with it: it restores every setting in the panel, view and mechanism alike.
+    private var restoreDefaults: some View {
+        Section {
+            Button("Restore Defaults") { run(.defaults) }
+        } footer: {
+            note("These settings are kept for the next launch. Options given on the command line count for that launch only; --defaults starts from the defaults and keeps nothing.")
+        }
     }
 
     @ViewBuilder private func section(_ setting: Setting) -> some View {

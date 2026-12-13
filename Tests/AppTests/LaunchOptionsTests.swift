@@ -138,11 +138,20 @@ import Mechanism
     /// The evidence view is off unless asked for, for the window, `--render` and `--video` alike.
     @Test func evidenceViewIsOffUnlessAskedFor() throws {
         #expect(try #require(parse("--render a.png")).evidence == .off)
-        #expect(try #require(parse("--render a.png --evidence on")).evidence == EvidenceView(tint: true))
+        #expect(try #require(parse("--render a.png --colors evidence")).evidence == EvidenceView(colors: .evidence))
         #expect(try #require(parse("--hypothetical hidden")).evidence == EvidenceView(hidesHypothetical: true))
-        #expect(try #require(parse("--video a.mp4 --from -204-05-12 --to -204-06-12 --evidence on --hypothetical hidden")).evidence
-                == EvidenceView(tint: true, hidesHypothetical: true))
-        #expect(try #require(parse("--evidence off --hypothetical shown")).evidence == .off)
+        #expect(try #require(parse("--video a.mp4 --from -204-05-12 --to -204-06-12 --colors evidence --hypothetical hidden")).evidence
+                == EvidenceView(colors: .evidence, hidesHypothetical: true))
+        #expect(try #require(parse("--colors marked --hypothetical shown")).evidence == .off)
+        #expect(try #require(parse("--render a.png --colors bronze")).evidence == EvidenceView(colors: .bronze))
+    }
+
+    /// Every usage text names every plate, the dome among them (step 55): the lists are built from
+    /// `Plate.allCases`, so a new plate can't be left out of them.
+    @Test func usageNamesEveryPlate() {
+        for usage in [LaunchOptions.usage, ControlCommand.usage] {
+            for plate in Plate.allCases { #expect(usage.contains(Plate.usageList) && Plate.usageList.contains(plate.rawValue), "\(plate)") }
+        }
     }
 
     /// The dials' words are Greek unless English is asked for, for the window, `--render` and
@@ -172,8 +181,8 @@ import Mechanism
                      "--layout a.svg --face side", "--layout a.svg --face", "--readout --face front",
                      "--plates side", "--plates", "--plates front,side", "--plates front,", "--readout --plates back",
                      "--layout a.svg --plates back", "--glyphs --readout", "--glyphs --view back",
-                     "--glyphs --plates back", "--evidence", "--evidence maybe", "--hypothetical off",
-                     "--readout --evidence on", "--glyphs --hypothetical hidden", "--layout a.svg --evidence on",
+                     "--glyphs --plates back", "--colors", "--colors maybe", "--evidence on", "--hypothetical off",
+                     "--readout --colors evidence", "--glyphs --hypothetical hidden", "--layout a.svg --colors evidence",
                      "--labels", "--labels maybe", "--readout --labels on", "--layout a.svg --labels on",
                      "--connections --labels on", "--train moon --labels on",
                      "--lettering", "--lettering latin", "--readout --lettering english", "--layout a.svg --lettering english",

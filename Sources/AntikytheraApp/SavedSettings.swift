@@ -29,7 +29,7 @@ struct SavedSettings {
 
     /// The command-line options kept, in the order they're read back. `--sun-distance` goes only
     /// with `--moon-phase carman-di-cocco`, so the two are kept and read back as a pair.
-    static let options = ["--plates", "--evidence", "--hypothetical", "--labels", "--lettering", "--pointer-reset", "--leap-step", "--moon-phase",
+    static let options = ["--plates", "--colors", "--hypothetical", "--labels", "--lettering", "--pointer-reset", "--leap-step", "--moon-phase",
                           "--calendar-ring", "--planet-calibration", "--dragon-hand", "--moon-cylinder", "--knob", "--anchor"]
 
     /// The saved settings as command-line arguments, leaving out those `given` names (the command
@@ -63,7 +63,7 @@ struct SavedSettings {
         case .plates(let shown):
             keep("--plates", Plate.text(shown))
             for (_, key) in Self.laterPlates { store.set(true, forKey: key) }
-        case .evidence(let tint): keep("--evidence", tint ? "on" : "off")
+        case .colors(let colors): keep("--colors", colors.rawValue)
         case .hypothetical(let shown): keep("--hypothetical", shown ? "shown" : "hidden")
         case .labels(let shown): keep("--labels", shown ? "on" : "off")
         case .lettering(let language): keep("--lettering", language.rawValue)

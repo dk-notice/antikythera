@@ -218,9 +218,9 @@ final class Viewer {
         case .plates(let shown):
             plates = shown
             return "plates \(Plate.text(shown))"
-        case .evidence(let tint):
-            evidence.tint = tint
-            return "evidence \(tint ? "on" : "off")"
+        case .colors(let colors):
+            evidence.colors = colors
+            return "colors \(colors.rawValue)"
         case .hypothetical(let shown):
             evidence.hidesHypothetical = !shown
             return "hypothetical \(shown ? "shown" : "hidden")"
