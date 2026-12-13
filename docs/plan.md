@@ -5,8 +5,8 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 52 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next are two light sessions and step 53's checks; it ends with
-`v0.6`; then batch 7, Fidelity II, which ends with `v0.7`; then batch 8, "Ready for release", which ends with `v1.0`.
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 52 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next are step 53, the design lock, a light session for the pictures, and step 54's checks; it ends with
+`v0.6`; then batch 7, "Ready for release", which ends with `v1.0`. The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place (step 53, below).
 
 ## How the batches work (Part 2)
 
@@ -22,17 +22,16 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
   the batches likewise (owner, 2026-12-10). Letters (`27k`) belong to steps already built.
 - **Tweaks and bugs:** one that belongs to a planned step is marked "Planned: step N" in
   `docs/tweaks.md` or `docs/bugs.md` and named in the step; the rest are done in light sessions
-  (`/light-step`): two are planned before v0.6's checks (step 53: code, then pictures) and one before v1.0's (step
-  60); a batch's proposal can add one before its own.
+  (`/light-step`): one is planned before v0.6's checks (step 54: the pictures) and one before v1.0's (step
+  58); a batch's proposal can add one before its own.
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
   release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
   public release: the whole machine, frame, case and inscriptions included (owner, 2026-12-08).
   Part 1 was first tagged `v1.0`, then renamed `v0.1`.
 - **Order** (owner, 2026-12-08, revised 2026-12-10): ship early; show how the parts work together;
-  finish the machine; settle every part in a second fidelity batch; then the release, the web
-  version, Explained, Real light, Film and the real sky (the fidelity batch added: recommended,
-  owner OK'd, 2026-12-12; moved before the release and the web version so no part moves once
-  they exist: owner, 2026-12-12). Why: the
+  finish the machine; lock the design; then the release, the web version, Explained, Real
+  light, Film and the real sky (the lock in place of a second fidelity batch, so no part moves
+  once the release and the web version exist: owner, 2026-12-12). Why: the
   release pipeline was the riskiest unknown and every batch ships through it; the frame moved
   every depth on the back, so what depends on where parts sit (the scans, the lighting, the
   guide's spotlights) comes after it; guide mode describes dials the inscriptions batch draws; the
@@ -59,12 +58,12 @@ last; then the front half from the back forwards: the gearing between b1 and the
 planets' gears behind the Circular Plate, the Moon phase
 cylinder and the cover in front of the dial, the cylinder's two arrangements, the pointers and stones, and the alternative
 moon-phase gears; then the whole machine: the case's clearances after the last part has moved,
-evidence tags after every part exists, and an audit to close. Before batch 8 because the credit
-line on exports (step 58) reads the evidence tags. Steps 28 to 52 before its checks, far past
+evidence tags after every part exists, and an audit to close. Before batch 7 because the credit
+line on exports (step 56) reads the evidence tags. Steps 28 to 52 before its checks, far past
 the 3–5 rule, kept together as one batch (owner, 2026-12-10), with a full `scripts/test.sh` run
 and a look at every reference picture after step 37, when the back half is done. Renumbered in
 whole numbers on 2026-12-10 (owner), and again on 2026-12-11 when the research passes added
-steps 33 and 38: that day's 33 to 36 became 34 to 37, and 37 and every later step moved up two. On 2026-12-11 again, after step 40, step 41 was added (owner) and every later step moved up one. On 2026-12-11 the fittings steps 46 and 47 were added before the audit (owner), and every later step moved up two. On 2026-12-12 batch 10, Fidelity II (steps 65–67), and steps 81 and 82 were added (recommended, owner OK'd): that day's 65 to 77 became 68 to 80, 78 became 83, and batches 10 to 12 became 11 to 13. On 2026-12-12 again step 47 was split at its proposal (recommended, owner OK'd): the crank's handle became step 48, and 48 and every later step moved up one. On 2026-12-12 again step 49 was split at its proposal (recommended, owner OK'd): the audit stays step 49, the CT checks and measured data became step 50, and every later step moved up one. On 2026-12-12 again Fidelity II moved from after Explained to straight after this batch (owner): it became batch 7 (steps 52–54, v0.7), that day's batches 7 to 9 became 8 to 10, their steps 52 to 66 became 55 to 69, and the later versions moved down one (v1.4 to v1.6 became v1.3 to v1.5). On 2026-12-12 again step 50 was split at its proposal (recommended, owner OK'd): the sizes from the papers stay step 50, the CT checks became step 51, and every later step moved up one. On 2026-12-12 again step 51's redraws were split off by its proposal's rule (recommended, owner OK'd): they became step 52, and that day's 52 and every later step moved up one.
+steps 33 and 38: that day's 33 to 36 became 34 to 37, and 37 and every later step moved up two. On 2026-12-11 again, after step 40, step 41 was added (owner) and every later step moved up one. On 2026-12-11 the fittings steps 46 and 47 were added before the audit (owner), and every later step moved up two. On 2026-12-12 batch 10, Fidelity II (steps 65–67), and steps 81 and 82 were added (recommended, owner OK'd): that day's 65 to 77 became 68 to 80, 78 became 83, and batches 10 to 12 became 11 to 13. On 2026-12-12 again step 47 was split at its proposal (recommended, owner OK'd): the crank's handle became step 48, and 48 and every later step moved up one. On 2026-12-12 again step 49 was split at its proposal (recommended, owner OK'd): the audit stays step 49, the CT checks and measured data became step 50, and every later step moved up one. On 2026-12-12 again Fidelity II moved from after Explained to straight after this batch (owner): it became batch 7 (steps 52–54, v0.7), that day's batches 7 to 9 became 8 to 10, their steps 52 to 66 became 55 to 69, and the later versions moved down one (v1.4 to v1.6 became v1.3 to v1.5). On 2026-12-12 again step 50 was split at its proposal (recommended, owner OK'd): the sizes from the papers stay step 50, the CT checks became step 51, and every later step moved up one. On 2026-12-12 again step 51's redraws were split off by its proposal's rule (recommended, owner OK'd): they became step 52, and that day's 52 and every later step moved up one. On 2026-12-12 again the design was locked (owner): Fidelity II (that day's batch 7, steps 54 to 56) and steps 84 to 86 were dropped, the lock became step 53 and the v0.6 checks step 54; that day's 57 to 83 became 55 to 81, 87 became 82, and batches 8 to 13 became 7 to 12.
 
 - **30 — The open numbers settled:** done (table below). What it found is in
   [research.md](research.md#dimensions-and-rendering-references) and in the steps that use it:
@@ -106,7 +105,7 @@ The back half:
   found: r1's arbor is 5.2 mm across on [F2021-SI Fig. S14], not the 1.2 mm chosen in step 7c,
   and its end needs a hole in the Strap; both follow r1's place, for step 38. Two things parked
   (`docs/tweaks.md`): no docs picture was re-made, which step 38 takes, and one-train view
-  leaves out the new pins and rivets, for the first light session before step 53.
+  leaves out the new pins and rivets, in `docs/ideas.md` since the design lock.
 - **37 — Back markings corrected** (owner, 2026-12-10): done (table below). What it found:
   Iversen's drawing has the Saros scale's last strip as wide as the others, and its whole dial
   about 2 mm smaller than the model's, so the strip was kept and the Back Plate Inscription's
@@ -124,7 +123,7 @@ The front half, from the back forwards:
   and pin gear's arbors now end 1.0 mm in front of the Strap, near Spoke B, inside the space of
   the Circular Plate's first layer, which step 39 left to the true Sun's follower
   (`CircularPlateLayoutTests/nothingCollides` has them). Other pictures that show
-  this gearing were not re-made (`docs/tweaks.md`, the second light session before step 53).
+  this gearing were not re-made (`docs/tweaks.md`, the light session before step 54).
   Looked at again after the merge (2026-12-11), one train at a time and exploded: the
   D-plate's round end and its narrowing were seen from behind; its lobe end, the idler's
   bearing and the letters were not, until step 38a drew the plate alone: its whole outline, both
@@ -136,15 +135,15 @@ The front half, from the back forwards:
   contradicts the layer this step was to try; in that order the gears fit at modules 0.46 to
   0.50 ([circular-plate.md](features/circular-plate.md),
   [research.md](research.md#dimensions-and-rendering-references)). The other pictures that show
-  this gearing were not re-made (`docs/tweaks.md`, the second light session before step 53).
+  this gearing were not re-made (`docs/tweaks.md`, the light session before step 54).
 - **40 — The Moon phase cylinder as Fragment C has it** (owner, 2026-12-10): done (table
   below). What it found: the cover frame's width was no problem, since Fragment 3's section runs
   18.8 mm sideways when stood 38.3 mm high, the room there is; the frame is drawn as
   [F2021-SI Fig. S5c] has it (owner, 2026-12-11: [case.md](features/case.md)). The 2021
   pictures draw the sphere's arbor on the drum's front, where Wright found it behind the disc;
   Wright's was built ([moon-cylinder.md](features/moon-cylinder.md)). The pictures that show
-  the front's middle or the Front Cover were not re-made (`docs/tweaks.md`, the second light
-  session before step 53). For step 43: Carman & Di Cocco's gears go
+  the front's middle or the Front Cover were not re-made (`docs/tweaks.md`, the light
+  session before step 54). For step 43: Carman & Di Cocco's gears go
   inside the cylinder, between its disc and its rim's edge.
 - **42 — The front pointers and stones at Fig. 7's sizes** (owner, 2026-12-10): done (table
   below). What it found: on Fig. 7 the Moon pointer and both ends of the Dragon Hand end
@@ -154,8 +153,8 @@ The front half, from the back forwards:
   hypothetical parts (stones, golden sphere, rays, disc) are tagged chosen, since a render
   ranks below every written source
   ([research.md](research.md#the-reference-set-which-source-settles-a-part)). The docs
-  pictures that show the front dial were not re-made (`docs/tweaks.md`, the second light
-  session before step 53).
+  pictures that show the front dial were not re-made (`docs/tweaks.md`, the light
+  session before step 54).
 - **43 — Carman & Di Cocco's moon-phase gears drawn** (owner, 2026-12-10): done (table
   below). What it found: the paper has q1 facing the sphere, as it lies in the fragment, and
   gives no sizes for its three added gears, which are chosen ([moon.md](features/moon.md)).
@@ -184,7 +183,7 @@ The whole machine:
   ([research.md](research.md#dimensions-and-rendering-references), "The fittings on the CT").
   For step 47: what else the CT showed (a block inside e4's ring, square holes in the gears,
   the lug's place, a1's place). The docs pictures that show the crank, the hub or the back
-  gearing were not re-made (`docs/tweaks.md`, the second light session before step 53). The
+  gearing were not re-made (`docs/tweaks.md`, the light session before step 54). The
   knob's design was looked at again in step 48.
 - **47 — The surviving fittings with measured sizes** (owner, 2026-12-11; split from the
   crank's handle at its proposal, recommended, owner OK'd, 2026-12-12): done (table below).
@@ -195,10 +194,10 @@ The whole machine:
   into the packed back gears; the bridge over d1's supports are on the CT at Price's sizes
   ([back-gearing-3d.md](features/back-gearing-3d.md), [frame.md](features/frame.md),
   [crank.md](features/crank.md); [research.md](research.md#dimensions-and-rendering-references),
-  "The bridge over d1 on the CT"). For batch 7: the lug and what fixed k2's bridge down, the
+  "The bridge over d1 on the CT"). Left out at the design lock (owner, 2026-12-12): the lug and what fixed k2's bridge down, the
   square holes in the gears, whether the round features at c, d and e are bushes
   (`docs/ideas.md`). The docs pictures that show the back gearing or the front of the Main
-  Plate were not re-made (`docs/tweaks.md`, the second light session before step 53).
+  Plate were not re-made (`docs/tweaks.md`, the light session before step 54).
 - **48 — The crank's handle** (owner, 2026-12-12; split from step 47, recommended, owner OK'd,
   2026-12-12): done (table below). What it found: no paper gives the handle a shape or a size;
   most authors expect a knob, a crank is allowed but thought less likely, and Price's folding
@@ -262,71 +261,45 @@ The whole machine:
   them; Spoke A's 25 mm reading (15.9) kept by FJ2012's 15.0, the test checking 35 and 45 mm.
   Found in building: the short pillar nearer b stands 56.0 mm out on the CT, inside FJ2012's
   rim, so it is moved out 2.2 mm onto the drawn rim (one more sign for the CT's 50.7 mm rim,
-  for batch 7); the brackets' uprights drawn 1.8 mm thick so the CT's rivets clear them; Fragment
+  not taken at the design lock); the brackets' uprights drawn 1.8 mm thick so the CT's rivets clear them; Fragment
   D's square's corners now stand past its 4.6 mm round section, as on the slices.
-- **Two light sessions before step 53** (recommended, owner OK'd, 2026-12-11; split in two,
-  recommended, owner OK'd, 2026-12-12), `/light-step`, not numbered steps, in this order:
-  - **The first, code:** what `docs/tweaks.md` marks "Planned: the first light session before
-    step 53": one-train view drawing a part's pins and rivets, `capture` waiting for an easing
-    to finish, and `--render --camera` for close-ups. The tools first, so the pictures after
-    them get repeatable recipes.
-  - **The second, pictures:** what `docs/tweaks.md` marks "Planned: the second light session
-    before step 53": the docs pictures steps 28 to 47 left stale (`layout-front.svg`,
-    `ring-markings.png`, the front dial's pictures, the cutaway picture, and the
-    rest listed there), so v0.6 ships with current pictures.
-- **53 — Batch-end checks and v0.6.**
+- **53 — The design lock** (owner, 2026-12-12, in place of the second fidelity batch): the
+  design as it stands frozen, so no later step moves a part. Fidelity's bar was no blatant
+  errors, then lock it down and stop fiddling (owner, 2026-12-12); the remaining guesses (291
+  `chosen` tags, `scripts/count-chosen.py`) stay as drawn, each already tagged as a choice.
+  - **Locked:** every tooth count, module and arbor; the trains, the epoch and the planets'
+    calibration; every arbor's place and every part's depth; every part's size and shape (gears,
+    tubes, arbors, spokes, plates, pillars, pins, rivets, bridges, blocks, pointers, the Moon
+    phase cylinder, the crank knob); the frame and the case; the dials' scales, spirals, cells,
+    glyphs and inscriptions with their letter sizes and places; the hypothetical parts as
+    designed; the list of fittings left out (each feature page's "Known limits"); and the
+    reconstruction options and their defaults (no option is added or removed).
+  - **Not locked:** materials, finishes, colors, lighting and age; labels, the camera, views,
+    the window and its controls; exports, the web version and everything else in the later
+    batches that draws the locked parts without changing them.
+  - **The lock itself:** a design manifest, one generated text file listing every drawn part's
+    key sizes and its place, with the source tag of each number; a test that fails when the
+    drawn model and the manifest differ, so a change is deliberate (re-approved as the reference
+    pictures are); a `design-lock` git tag; a rule in `CLAUDE.md`: a locked item changes only
+    for a blatant error (a collision, a wrong or missing part) by the owner's dated decision.
+    To settle in its proposal: what the manifest lists per part, so it catches a moved part
+    without a re-approval for every unrelated edit.
+- **A light session for the pictures** (recommended, owner OK'd, 2026-12-11; the code session
+  before it dropped at the lock, owner, 2026-12-12), `/light-step`, not a numbered step: what
+  `docs/tweaks.md` marks "Planned: the light session before step 54": the docs pictures steps 28
+  to 47 left stale (`layout-front.svg`, `ring-markings.png`, the front dial's pictures, the
+  cutaway picture, and the rest listed there), so v0.6 ships with current pictures of the locked
+  design.
+- **54 — Batch-end checks and v0.6,** kept lean (owner, 2026-12-12): the checks
+  `docs/howto.md` lists, no new work; anything they find that would change a locked item is
+  recorded as a known limit, not fixed, unless it is a blatant error.
 
-### Batch 7 (v0.7) — Fidelity II
-
-The guesses left after step 49, worked down by value (recommended, owner OK'd, 2026-12-12),
-straight after the first fidelity batch and before the release batch and the web version, so
-the parts are settled and locked before anything is built on them (owner, 2026-12-12: no hurry
-for v1.0; parts not moved about once the web version exists). Before Real light too, since step
-76 fits the fragments' scans to the final parts. Ends at the stopping rule in
-[accuracy.md](accuracy.md): when the next item would take a session for less than a point, or
-what is left has no evidence. Outlines; the batch's proposal settles the details.
-
-- **What counts as an error** (owner, 2026-12-12): the aim is no blatant error in the design
-  (a wrong part, shape or place, a collision, something missing). Differences of 1 to 3 mm
-  "really aren't that big of a deal", and under 1 mm on a corroded artifact is splitting hairs.
-  The "1 to 3 mm" was a casual remark, not a set number (owner, 2026-12-12); the aim is then to
-  lock the design down and stop fiddling. The exact tolerances are to be agreed with the owner,
-  and batch 7 re-planned to them, in a session of its own before batch 7 starts; the outline
-  below is not agreed until then.
-  - Proposed for that session (2026-12-12, not yet decided): blatant means off a source by more
-    than 2 mm *and* more than 5% of the part's size, since the evidence itself is uncertain by
-    about that much; parts with no evidence only have to fit, be held and fall within the
-    surviving parts' range. Batch 7 as four checks then a lock: the known differences settled;
-    places read by eye checked on the CT; an automatic test of every chosen size against the
-    surviving parts' range; a side-by-side look against the published photographs; then every
-    part's size and place frozen by a test, changed only for new evidence. Perhaps half the
-    chosen numbers have no evidence at all and stay chosen (`docs/accuracy.md`, measure 3).
-  - The 2021 renders and videos leave the Main Plate out and show a plain full-height case, so
-    they are no evidence for the frame or case (checked 2026-12-12).
-
-- **54 — The free picks ranked:** no code. Every chosen number on a surviving or reconstructed
-  part that step 49's count lists, ranked by how much it shows (a part seen from the front over
-  one hidden behind a plate) and by whether any evidence exists for it (the CT, a paper not yet
-  read, a scaled figure); the owner picks where the list is cut.
-  - Owner asked (2026-12-12), not yet agreed: the front display's rings and arms at a believable
-    thickness. Drawn 0.3 mm (rings) and 0.2 mm (arms), thinner than any surviving part (the
-    thinnest gears, e5 and k2, are 0.5 mm [F2021-SI Table S8]), so the seven stacked layers fit the
-    Dial Plate's 2 mm. To settle: how thick, and whether the display then stands proud of the
-    dial (about 3 mm at 0.8 and 0.6 mm) or the rings stop sharing one face depth.
-- **55 — The top of the list measured and drawn:** each pick above the cut measured on Fragment
-  A's CT or found in a source, drawn, and its measurement committed as data with a test, as
-  steps 50 to 52 do. Probably several steps; split when proposed, the later steps renumbered then.
-  A candidate for the list (step 52): b1's rim, whose inner edge the CT puts at 50.7 mm where
-  FJ2012's 56.0 is drawn; the surviving short pillar standing 56.0 mm out needs metal inside
-  56.0, so it is drawn 2.2 mm out from its place.
-- **56 — Batch-end checks and v0.7.**
-
-### Batch 8 (v1.0) — Ready for release
+### Batch 7 (v1.0) — Ready for release
 
 What's left before strangers use it (owner, 2026-12-10): clearer views, honest exports, no
 half-built setting, every Apple silicon Mac, then the checks and the first public release.
 
-- **57 — The views reworked** (owner, 2026-12-10), after 27h so it groups every view and
+- **55 — The views reworked** (owner, 2026-12-10), after 27h so it groups every view and
   setting there is:
   - **Colors: Bronze, Mark Hypothetical, By Evidence**, one choice replacing Tint by Evidence.
     Bronze is new: every part in bronze, the machine as it might have looked new, with a short
@@ -346,8 +319,8 @@ half-built setting, every Apple silicon Mac, then the checks and the first publi
   - With it, two tweaks (`docs/tweaks.md`): the Callippic pointer in `.darkPaleBronze` like the
     front's hypothetical pointers, and the dome in every list of plates, built from
     `Plate.allCases`.
-- **58 — Credit and disclosure on exports** (owner, 2026-12-09; before v1.0, owner, 2026-12-10,
-  as step 57's Bronze look shows hypothetical parts unmarked): a credit line under the date caption on `--render` stills and `--video` frames, up to three short lines, all generated from
+- **56 — Credit and disclosure on exports** (owner, 2026-12-09; before v1.0, owner, 2026-12-10,
+  as step 55's Bronze look shows hypothetical parts unmarked): a credit line under the date caption on `--render` stills and `--video` frames, up to three short lines, all generated from
   data:
   - always "Modern reconstruction (Freeth et al. 2021)", from one constant in Mechanism;
   - "Hypothetical: …" naming, by short group names kept with the evidence entries (planet
@@ -376,27 +349,27 @@ half-built setting, every Apple silicon Mac, then the checks and the first publi
   with no header (owner decided). Tests as for stills, plus: each picture output carries the
   credit by default and drops it with `--credit off`. With it, two tweaks (`docs/tweaks.md`): the
   About panel credits IJ2019's and IAM2016's translations and the Aegean font.
-- **59 — M1 and M2 Macs** (owner, 2026-12-10, reversing that morning's "not now" once the fix
+- **57 — M1 and M2 Macs** (owner, 2026-12-10, reversing that morning's "not now" once the fix
   turned out small): the studio light converted to 16-bit floats on the GPU at launch, so no
   32-bit float filtering is needed and `StudioEnvironment`'s M3-only guard goes; the same
-  16-bit image step 64 plans for the web. To settle in its proposal: whether the lamps' brightness
+  16-bit image step 62 plans for the web. To settle in its proposal: whether the lamps' brightness
   survives half floats (measure the image's brightest pixels; else sample it by hand from the
   32-bit copy). Checked here by forcing the 16-bit path on an M3-or-later Mac against the
   reference pictures, then on M1 and M2 Macs by testers the owner knows, with a signed build
   before v1.0. Then the README, `releases.md` and `CLAUDE.md` say Apple silicon again.
-- **A light session before step 60** (owner, 2026-12-10), `/light-step`, not a numbered step:
+- **A light session before step 58** (owner, 2026-12-10), `/light-step`, not a numbered step:
   what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
-  step 60" (US spellings, small hardening, the idle window's redrawing, the two label-ordering
+  step 58" (US spellings, small hardening, the idle window's redrawing, the two label-ordering
   bugs, lighter docs), and building the English and covers' lettering only when first shown
   (recommended, owner OK'd, 2026-12-12: `docs/ideas.md`). The GPU-error flake stays a watched bug, not
   reproduced.
-- **60 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
+- **58 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for
   the web version first (owner, 2026-12-10), with the architecture table's change in `CLAUDE.md`:
   - `ArchitectureTests` fails when Mechanism, ModernSky or Geometry uses an Apple-only framework
     (Foundation is fine). Today's uses are named exceptions, so the test passes: Core Text and
     Core Graphics in `LetteringShape` and `DrawnLetter`, and `simd` in seven Geometry files.
-    Step 62 empties the list.
+    Step 60 empties the list.
   - A `CLAUDE.md` rule for the Renderer: only Metal features WebGPU also has (no tile shaders or
     imageblocks, memoryless targets, programmable blending, mesh shaders, MetalFX or MPS).
   - Also from the outside review (2026-12-10): `ArchitectureTests` lists the frameworks Renderer
@@ -404,7 +377,7 @@ half-built setting, every Apple silicon Mac, then the checks and the first publi
     `NSDate` and `autoupdatingCurrent` as clock reads; `CFBundleVersion` counts up per release
     instead of always 1 (`scripts/make-app.sh`).
 
-### Batch 9 (v1.1) — The web version
+### Batch 8 (v1.1) — The web version
 
 Decided (owner, 2026-12-10): a web version of the same mechanism, in this repo (a `Web/` folder
 and a small Swift module exposing Mechanism and Geometry to JavaScript), not a branch or a second
@@ -416,48 +389,48 @@ does except video, before Real light starts. From then on a step is done when it
 and every merge builds and tests both. A Linux-only GitHub Actions check builds the web side on
 every push and publishes it to GitHub Pages on each merge to `main`; the Mac side keeps no CI.
 Outlines; the batch's proposal settles the details. Its proposal also asks (recommended,
-owner OK'd, 2026-12-12) whether front and back side by side is wanted, now that step 57's
+owner OK'd, 2026-12-12) whether front and back side by side is wanted, now that step 55's
 views are in use (`docs/ideas.md`).
 
-- **61 — Toolchain test:** the open-source Swift toolchain through swiftly with the Swift SDK for
+- **59 — Toolchain test:** the open-source Swift toolchain through swiftly with the Swift SDK for
   WebAssembly (with Foundation, not Embedded Swift), versions matching Xcode's Swift and pinned in
   `docs/howto.md`. Mechanism built to WebAssembly, `--readout`'s readings shown in a browser and
   compared with the Mac app's. The download's size measured. If it fails, stop and report: the
   rest of the batch depends on it.
-- **62 — Portable Geometry:** our own TrueType reader in Geometry for the bundled Aegean font
+- **60 — Portable Geometry:** our own TrueType reader in Geometry for the bundled Aegean font
   (cmap, loca/glyf with composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and
   Core Graphics; the fallback-font rescaling in `LetteringShape` removed (Aegean has every
   letter). Small helpers on the standard library's SIMD types in place of Apple's `simd`. Every
-  reference picture with letters re-approved with the owner. Step 60's exception list emptied.
-- **63 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
+  reference picture with letters re-approved with the owner. Step 58's exception list emptied.
+- **61 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
   as plain number arrays, and our own small WASI shim in JavaScript (no JavaScriptKit).
   The front dial's depth stack and `q1Spin` (`FrontDial.swift`, `BackDialPointers.swift`, about
   100 lines of chosen depths in the App) move to Mechanism or Geometry first, so the web side
   doesn't copy them (outside review, 2026-12-10).
-- **64 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
+- **62 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
   both look the same: checked against the Mac reference pictures within a stated tolerance, as
   two GPUs never match pixel for pixel. Our own mipmap pass, the studio image at 16-bit float,
   4× multisampling; a clear message where the browser has no WebGPU (no WebGL fallback).
   The uniform structs are written by hand in Swift and Metal (`FrameRenderer.swift`,
   `MeshShading.h`, `Shaders.metal`, `Environment.metal`) and WGSL would make a third copy: a
   test of their field offsets and sizes comes with it (outside review, 2026-12-10).
-- **65 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
+- **63 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
   Side, orbit, zoom and pan, in HTML matching the Mac app's bar. The Linux CI and GitHub Pages
   publishing set up, and `CLAUDE.md`'s "No CI" rule rewritten to match.
-- **66 — Catching up:** the Settings panel, the views (plates, evidence, one train,
+- **64 — Catching up:** the Settings panel, the views (plates, evidence, one train,
   exploded, cutaway, labels) and the rest of the commands, split into steps when proposed (the
   steps after it renumbered then). Video
   stays Mac-only (`docs/ideas.md`).
-- **67 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
+- **65 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
   sections and `docs/howto.md` (not into `/next-step`, which comes from the template).
 
-### Batch 10 (v1.2) — Explained
+### Batch 9 (v1.2) — Explained
 
 Right after the web version, so the public site explains its dials from early on (owner,
 2026-12-10). Its proposal also asks (recommended, owner OK'd, 2026-12-12) about two parked
 ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
 
-- **68 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
+- **66 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
   tinted its own color"): a side panel lists one card per dial, front (calendar ring, zodiac, Sun
   and Date pointer, Moon, planets, Parapegma) and back (Metonic, Saros, Games, Callippic marked
   hypothetical, Exeligmos), plus General help. Picking a card spotlights its dial (its parts in
@@ -474,62 +447,62 @@ ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
   Cover's text, live as the date moves, the lookup in Mechanism. To settle: summaries in our own
   words (the editions' translations are copyrighted), and how a mostly restored line shows
   that only some of its letters survive.
-- **69 — Gear-train schematic:** every train from b1 to each output as a flat diagram, from the
+- **67 — Gear-train schematic:** every train from b1 to each output as a flat diagram, from the
   same tooth counts as the model, in a panel and as an SVG from the command line. Builds on step
   18's single-train layout and step 17's text rather than doing them again.
-- **70 — See-through parts** (owner, 2026-12-10, from `docs/ideas.md`): the renderer drawing
-  parts translucent, so a spotlit dial (step 68) or one train shows with the rest ghosted round
+- **68 — See-through parts** (owner, 2026-12-10, from `docs/ideas.md`): the renderer drawing
+  parts translucent, so a spotlit dial (step 66) or one train shows with the rest ghosted round
   it, and the exploded and cutaway views can keep their context. See-through materials drawn
   after the solid ones; weighted blended order-independent transparency (McGuire & Bavoil 2013)
   where they overlap; the coverage kept in alpha for smooth edges kept apart from a part's own
   see-through amount. On both versions.
-- **71 — Batch-end checks and v1.2.**
+- **69 — Batch-end checks and v1.2.**
 
-### Batch 11 (v1.3) — Real light
+### Batch 10 (v1.3) — Real light
 
 Without ray tracing, so the Mac and web versions light the same (owner, 2026-12-10): WebGPU has
 no hardware ray tracing, and Lepine's ray tracer moved to "Not scheduled" as a possible Mac-only
 extra. Materials stay the renderer's color, metallic and roughness values, which both renderers
 share. Each step built on both versions. Five steps before its checks (six until b1's finer details moved to batch 6, now step 36).
 
-- **72 — Materials research:** what the parts were made of and how, added to
+- **70 — Materials research:** what the parts were made of and how, added to
   `docs/research.md` with source tags: the alloy (to check: Price 1974, a simple tin bronze,
   cold-worked; Voulgaris et al. 2018, three alloys of copper, tin and lead, and which parts of
   Fragment A differ), how plates and teeth were worked, the case's wood. The papers named here
   come from a planning chat and are checked before anything relies on them.
-- **73 — Lighting:** ambient occlusion with specular occlusion; a key light found from the
+- **71 — Lighting:** ambient occlusion with specular occlusion; a key light found from the
   studio image, with a soft shadow map (then `darkBronze`, which exists only because nothing
   casts shadows, reconsidered); a reflection capture from the mechanism's center, so bronze
   reflects bronze; many shifted frames combined for `--render` and video. Checked with it: gears
   lying face to face told apart by their edges (recommended, owner OK'd, 2026-12-12:
   `docs/ideas.md`).
-- **74 — Materials:** the bronze's color from published optical constants for step 72's alloy, not
+- **72 — Materials:** the bronze's color from published optical constants for step 70's alloy, not
   chosen by eye; finishes drawn by the shaders from how each part was made (plates hammered then
   scraped, teeth filed, oiled wood grain, lapis's gold veins, turquoise's matrix), in coordinates
   that turn with the part; no lathe marks, as the evidence is cold-worked sheet and hand-cut
   teeth; small per-part variation seeded from the part's name, stable for tests. No image files.
-- **75 — Age as a setting:** new (the default) and used: slight darkening in recesses and wear on
+- **73 — Age as a setting:** new (the default) and used: slight darkening in recesses and wear on
   edges, as a working instrument would have. Not "as found" (owner, 2026-12-06, confirmed
   2026-12-10: `docs/ideas.md`, "Not wanted").
-- **76 — The fragments' scans in place,** last so they are fitted to the final model and lit as
+- **74 — The fragments' scans in place,** last so they are fitted to the final model and lit as
   it is.
-- **77 — Batch-end checks and v1.3.**
+- **75 — Batch-end checks and v1.3.**
 
-### Batch 12 (v1.4) — Film
+### Batch 11 (v1.4) — Film
 
 Video files are Mac only: the web version gets none unless asked (owner, 2026-12-10;
 `docs/ideas.md`). The timeline and the guided tour run in both versions; the tour is here, not
-in Explained, as it is built on step 78 (owner, 2026-12-10).
+in Explained, as it is built on step 76 (owner, 2026-12-10).
 
-- **78 — A keyframed camera and date timeline** for videos.
-- **79 — The guided tour:** on step 78's timeline, the camera moving to each of step 68's
+- **76 — A keyframed camera and date timeline** for videos.
+- **77 — The guided tour:** on step 76's timeline, the camera moving to each of step 66's
   spotlit dials and the date run to show it working, also written as a movie (owner,
   2026-12-08).
-- **80 — Batch-end checks and v1.4.**
+- **78 — Batch-end checks and v1.4.**
 
-### Batch 13 (v1.5) — The real sky
+### Batch 12 (v1.5) — The real sky
 
-- **81 — True-sky overlay** (owner, 2026-12-10: wanted): ghost markers for where the Sun, Moon and
+- **79 — True-sky overlay** (owner, 2026-12-10: wanted): ghost markers for where the Sun, Moon and
   planets really were, beside the machine's pointers, labelled modern. From `ModernSky`'s formulas
   (Standish's planets, good to under 0.3° over 3000 BC to AD 3000 [S1992]) plus the Sun's and
   Moon's main periodic terms [M1998 ch.25, ch.47], not VSOP87 or ELP: the machine's errors are
@@ -538,18 +511,11 @@ in Explained, as it is built on step 78 (owner, 2026-12-10).
   machine minus sky, in degrees ("Sun +0.6°, Moon −1.9°"), labeled modern, beside the markers
   and on the command line (`--readout` with the overlay's option); none outside 3000 BC–AD 3000,
   as with Re-anchor (`Anchoring`). Tested within the error bands the sky tests already use.
-- **82 — Eclipse glyph times by the ZigZag Model.**
-- **83 — Modern aids for the viewer's location;** needs 81 (visibility) and 82 (glyph hours).
-- **84 — The uneven zodiac as a setting.**
-- **85 — Which other reconstructions can be built** (recommended, owner OK'd, 2026-12-12): no
-  code. For each published reconstruction the app lacks, whether its sources give enough to
-  build it: the Freeth & Jones 2012 front [FJ2012], Voulgaris et al.'s 178 BC epoch and their
-  draconic gearing, IJ2019's revised glyph scheme (`docs/ideas.md`), Wright's front. The owner
-  picks which are built.
-- **86 — The buildable ones as alternatives:** each under "Alternative reconstructions" with its
-  source, as the others are; split when proposed if more than one is picked.
-- **87 — Batch-end checks and v1.5.** Six steps before its checks, past the 3–5 rule: when the
-  batch is written out it splits in two.
+- **80 — Eclipse glyph times by the ZigZag Model.** Under the design lock the hours go in the
+  readout and labels; drawing them on the glyphs changes locked markings, so it needs the
+  owner's OK at this step's proposal.
+- **81 — Modern aids for the viewer's location;** needs 79 (visibility) and 80 (glyph hours).
+- **82 — Batch-end checks and v1.5.**
 
 ### Not scheduled
 
@@ -557,7 +523,8 @@ in Explained, as it is built on step 78 (owner, 2026-12-10).
   WebGPU has none): bronze reflecting bronze, the stones' sparkle; it would honor the cutaway
   defined in step 19b.
 - The education piece: writing, not the app.
-- Switchable reconstructions: blocked by data.
+- Switchable reconstructions and the uneven zodiac: not wanted, as they add parts and markings
+  to the locked design (owner, 2026-12-12).
 
 ## Finished steps
 

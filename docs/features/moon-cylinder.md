@@ -195,7 +195,7 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
   the rings (7.6 mm with the Dragon Hand), and nothing fills the middle below it.
 - **Four of Carman & Di Cocco's measurements are not drawn** [CDC2016 §1]: q1 about 4.7 mm
   deep in all, its window in the disc (four parts, the arbor's among them), the slot across the
-  arbor, and its collar and keeper pipe (batch 7, [ideas.md](../ideas.md)).
+  arbor, and its collar and keeper pipe (not drawn: the design locked, owner, 2026-12-12).
 - **In the exploded view b0, or Carman & Di Cocco's gears, stay inside the drum,** since they stand inside its depth
   ([exploded-view.md](exploded-view.md)).
 
@@ -205,7 +205,7 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
   §1] times the 0.9 of their note 8: the disc's thickness, the squared hole's 19.5° turn, the
   cheeks' width, height (with their holders), place along the arbor and cross-pin, the spacer's
   radii, center and opening, the arbor's tip beyond q1, the sphere's arbor, and q1's band of
-  teeth. Not taken for now (batch 7): q1 about 4.7 mm deep in all, its window in the disc, the
+  teeth. Not taken (the design locked since, owner, 2026-12-12): q1 about 4.7 mm deep in all, its window in the disc, the
   arbor's slot, its collar and pipe (recommended, owner OK'd, 2026-12-12, step 49's audit; drawn
   in step 50, `PublishedSizesTests/theMoonCylinderIsCarmanAndDiCoccos`; the comparison is in
   `docs/testing.md`, "The parts audit").
