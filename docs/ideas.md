@@ -29,44 +29,14 @@ worth keeping goes in the feature page's "Decisions".
     the lower back dial, though "the remains of these parts do not extend far enough to provide
     firm evidence" [W2005a]; the model holds only f by the back plate (owner, 2026-12-10). Not
     a request to reopen.
-- **Gears lying face to face are hard to tell apart** (step 34, 2026-12-11; **Planned: step
-  71**, checked with its lighting, recommended, owner OK'd, 2026-12-12): with every gear
-  but b1 solid and the same bronze, a gear on top of a larger one shows only by its edge from
-  straight behind. Possible: a darker line or soft shadow at a part's edge (contact shadows,
-  ambient occlusion), which batch 10, "Real light", may bring anyway.
 - **Restored index letters on the zodiac** (owner, 2026-12-10: parked, probably not wanted; from
   a review of the markings): only the 13 letters surviving on Fragment C are drawn. IAM2016 (§3,
   on the dates of the star events) says the Parapegma keeps complete degree numbers for five
   events in Aries, Taurus and Gemini (PP1 col. ii); a letter stands at its degree, so those
   could be drawn on the zodiac as restored. Not checked: whether each of those lines also keeps
   its index letter.
-- **Eclipse glyph times** (**Planned: step 80**) by the ZigZag Model [F2014; F2014-SI, in hand], tested to about
-  2.5 h rms.
-
-- **True-sky overlay** (**Planned: step 79**)**:** ghost markers on the front rings showing where the Sun, Moon and planets
-  really were on the chosen date, and optionally the real eclipses beside the Saros glyphs, so the
-  machine's errors are visible as it runs. Positions from `ModernSky` (step 8d), which the
-  architecture test forbids Mechanism to import: its Keplerian planets plus the Sun's and Moon's
-  main periodic terms, not VSOP87 or ELP (owner, 2026-12-10: the machine's errors are degrees). Before about 500 BC
-  the uncertainty in Earth's rotation (ΔT) blurs the Moon by a fraction of a degree (owner's
-  request, 2026-12-06).
-- **Modern aids for the viewer's location** (**Planned: step 81**; owner, 2026-12-07): a city-level location, typed in
-  or from macOS Location Services, never stored in the repository (it is public). It drives
-  clearly labelled modern aids, not the machine: the gearing computes geocentric directions, so
-  no dial or pointer changes with place. Dates and times in the local time zone (cheap); the
-  glyph hours for the viewer's longitude (modest); which predicted lunar eclipses were visible
-  there, the Moon above the horizon (needs more of `ModernSky`); the Parapegma's star dates for
-  the viewer's latitude, from step 26a's Parapegma. Solar eclipse visibility isn't worth it
-  (narrow tracks, eclipse geometry or NASA data for every date; only 210–149 BC is committed).
-  Rejected: making the machine itself "work for" a place; its calendar and games are Greek
-  customs, and recomputing them would make it a modern planetarium.
 
 ## Look
-
-- **M1 and M2 Macs** (**Planned: step 57**; owner, 2026-12-10): the studio light is a 32-bit
-  float image the GPU must filter, which Apple lists for M3 and later only, so
-  `StudioEnvironment` stops at launch on M1 and M2; converted to 16-bit on the GPU at launch, it
-  works on all of them.
 
 - **Front and back side by side** (owner, 2026-12-10: parked; asked at batch 8's proposal,
   once step 55's views are in use, recommended, owner OK'd, 2026-12-12): one
@@ -75,14 +45,6 @@ worth keeping goes in the feature page's "Decisions".
   `--render`, `--video` and the web version get it too; a `View → Front & Back` command. The real
   machine could never be seen from both sides at once.
 
-- **See-through parts** (**Planned: step 68**; owner asked, 2026-12-08): the renderer drawing parts translucent, so
-  one train ([one-train.md](features/one-train.md)) shows with the rest ghosted around it, and the
-  exploded and cutaway views (steps 19a, 19b) can show context too. Estimated at about one session
-  as a small renderer step: see-through materials drawn after the solid ones, mixed with what's
-  behind; overlapping see-through parts need weighted blended order-independent transparency
-  (McGuire & Bavoil 2013) to avoid ordering flicker, and the coverage the renderer keeps in alpha
-  for smooth edges must be kept apart from the parts' own see-through amount. The ray tracer
-  (not scheduled) would need its own.
 - **Screen callouts** (step 20b; owner, 2026-12-10: asked at batch 9's proposal, Explained,
   after guide mode; written into the plan there, recommended, owner OK'd, 2026-12-12): each part's name in screen-sized text beside it, joined to it by
   a leader line, as in a technical drawing: readable at any zoom, unlike the stamped gear labels
@@ -90,12 +52,6 @@ worth keeping goes in the feature page's "Decisions".
   crowd the view, so best for one train, or the parts near the pointer. The renderer has no 2D
   overlay yet; text drawn over the frame as the date caption is (`DateCaption`) is one way.
 - **Ray tracing** (not scheduled, Mac only: `docs/plan.md`, owner, 2026-12-10)**,** as in Lepine: bronze reflecting bronze, the stones' sparkle.
-- **Fragments in place:** the real fragments' scans (A, B, C, G-1, CC BY 4.0 [NYU-FRAG])
-  superimposed on the model where they belong, semi-transparent, aligned to their gears. Needs
-  each scan fitted into place; only those four fragments are scanned openly (owner's idea,
-  2026-12-06; **Planned: step 74**).
-- **Used patina** (**Planned: step 73**, the age setting's "used")**:** slight darkening in recesses and wear on edges, as a working instrument would
-  have; a material setting on the plain bronze.
 - **Reading a cover on its own** (step 25c; owner, 2026-12-10: asked at batch 9's proposal,
   Explained; written into the plan there, recommended, owner OK'd, 2026-12-12): the Back Cover Inscription faces the back plate, so
   from the front the gearing hides part of it, and from the back it can't be seen
@@ -108,28 +64,9 @@ worth keeping goes in the feature page's "Decisions".
   a likely cursive omega in the Back Plate Inscription's line 4 (typed Ω by the edition). Drawing
   them would mean typing which form stands where, letter by letter, beyond the editions' text
   ([lettering.md](features/lettering.md)).
-- **Guide mode** (**Planned: step 66**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own
-  color (front: calendar ring, zodiac, Moon, planets; back: Metonic, Games, Saros, Exeligmos) and
-  shows a side panel with one explanation card per dial in the matching color, plus General help,
-  the other side's description, and Close. Modeled on Skoulatos & Brandl's digital model, the help
-  menus the owner liked in [BRU2020 Figs. 12–13, PDF p.10]; its sidebar "Structure of the
-  Antikythera Mechanism" (PDF p.17) is a plain outline of the dials, a base for the cards' wording.
-  The cards' text is data the window shows, not text in UI code ("every action runs without the
-  window"). Tone model: one short plain paragraph per dial, and a history timeline that could
-  become an "about" card, as in [AUTH2019]; its wording is copyrighted, a model, not a source.
-- **Gear-train schematic** (**Planned: step 67**)**:** every train from b1 to each output as a flat diagram, as in Lin &
-  Yan's models [BRU2020 Fig. 14]; an explanatory view beside the 3D model.
-- **Build the English and cover lettering only when first shown** (an outside review,
-  2026-12-10; **Planned: the light session before step 58**, recommended, owner OK'd,
-  2026-12-12):
-  `MechanismScene.init` builds and uploads every inscription in both languages, about 2 s in all
-  (`--render` takes ~2.4 s); building the English and the covers' letters the first time they are
-  shown would make launch and `--render` faster, at the cost of a pause when first switched on.
 
 ## Video
 
-- **A keyframed camera and date timeline** (**Planned: step 76**) for videos, like Foldscape's
-  timeline (Part 1 has a fixed or orbiting camera).
 - **Video export in the web version** (owner, 2026-12-10: not now): movies made in the browser,
   with its own video encoder (WebCodecs); the Film batch stays Mac-only until asked.
 
@@ -165,70 +102,22 @@ Debugging and picture tools parked when the design was locked (owner, 2026-12-12
 ## Not taken
 
 Suggestions (from reviews, outside readers, earlier sessions) that were weighed and turned down,
-each with the reason, so they aren't raised again without a new one.
+so they aren't raised again without a new reason.
 
-- **Freeth's four-gear moon phase** as a setting: it gives exactly the two-gear output, so there
-  is nothing to see (owner, 2026-12-06). Carman & Di Cocco's version of it is a setting.
-- **Uneven tooth dividing:** the X-rays show it, but no paper gives it tooth by tooth, so it would
-  be invented (owner, 2026-12-06).
-- **One moment-rounding grid in Mechanism, used by runs, the crank and movie frames** (fresh-eyes
-  review, step 14): after the arithmetic was made to divide out common factors first, a moment
-  far finer than any grid the App uses works at AD 999,999
-  (`FractionTests/fineMomentsAtTheEndOfTheRangeDontOverflow`), so the grids no longer guard
-  against overflow and a shared one would add a rule without a need.
-- **`SavedSettingsTests` comparing the whole options value after a relaunch** (fresh-eyes review,
-  step 14): `SavedSettings.remember` now lists every command instead of a `default`, so the
-  compiler makes a new command be sorted there; the test's hand-kept list stays.
-- **Placing the lower rail, rivet, catch bearings and the moulding's bottom from the lower
-  Parapegma Plate's edge, with mesh checks** (fresh-eyes review, step 24): they are the top ones
-  mirrored, which is exact because the Dial Plate is defined centered on b1
-  (`FrontLayout.dialPlate`, ±(dialRadius + dialMargin)) and `CaseTests` checks its edges; the
-  bottom wall's fault came from the back plate, which isn't centered, and is now placed from its
-  own edge and checked as drawn (`CaseShapeTests`).
-- **Flicker along the case's slab seams in a cutaway** (fresh-eyes review, step 24, a 40%
-  suspicion): a cut through the top wall's slots, `--cutaway half --cut-angle 0`, rendered from
-  the front, shows no lines along the seams.
-- **IJ2019's English in its own file, as IAM2016's is** (fresh-eyes review, step 27k): its CC BY
-  4.0 license allows it inside MIT code with credit, which `BackPlateInscription.english` and
-  `ASSETS.md` give (owner, 2026-12-10, step 27i); only IAM2016's CC BY-NC text needs a file apart.
-- **Mercury's pin gear built like Fragment D's** (Claude's suggestion, step 36): the 2021 text
-  gives the two inferior planets "a similar design" [F2021-SI §6.2.8], but no source gives the
-  form of Mercury's, so a squared arbor, cross pin and rivets would be hypothetical throughout;
-  left out with step 38 (recommended, owner OK'd, 2026-12-11).
+- **Freeth's four-gear moon phase as a setting:** same output as the two-gear one (owner, 2026-12-06).
+- **Uneven tooth dividing:** no paper gives it tooth by tooth (owner, 2026-12-06).
+- **One moment-rounding grid shared by runs, the crank and movie frames:** overflow no longer needs it (fresh-eyes review, step 14).
+- **`SavedSettingsTests` comparing the whole options value:** the compiler already forces new commands into `remember` (fresh-eyes review, step 14).
+- **The lower rail and fittings placed from the lower Parapegma Plate's edge:** mirroring is exact, `CaseTests` checks it (fresh-eyes review, step 24).
+- **Flicker along the case's slab seams in a cutaway:** none seen when rendered (fresh-eyes review, step 24).
+- **IJ2019's English in its own file:** CC BY 4.0 allows it inside MIT code with credit (owner, 2026-12-10, step 27i).
+- **Mercury's pin gear built like Fragment D's:** no source gives its form (recommended, owner OK'd, 2026-12-11).
 
 ## Not wanted
 
-- **The whole reconstruction corroded "as found":** it would show something that never existed
-  and read as a green mess; the evidence view and the fragments in place tell the same story
-  honestly (owner, 2026-12-06; confirmed 2026-12-10, when the age setting was planned).
-- **A whole-face Front Cover** (owner, 2026-12-09: not wanted, step 26b): the Front Cover over
-  the whole front, the Parapegma Plates too, instead of the 2021 model's dial-only cover. The
-  inscription fits the 2021 cover: 49 lines at the measured 2.6 mm take about 127 mm of its
-  128.8 mm [F2021-SI §2.4.2; IAM2016 §6.2], and the surviving plate is about 115 mm wide. The
-  case for it is Voulgaris et al.'s reconstruction of about 125 lines of about 83 letters
-  [V2026-FCI], a preprint not peer reviewed; IAM2016 §6.1 leaves both sizes open.
-- **The rest of the Moon phase cylinder as Carman & Di Cocco measured it** (2026-12-11, step 43,
-  from reading [CDC2016 §1]; step 50 drew twelve of its sizes times the 0.9 of its note 8
-  ([moon-cylinder.md](features/moon-cylinder.md)); the rest not wanted, the design locked: owner, 2026-12-12). Not drawn: the contrate (q1) 5.2 mm long along its arbor, its teeth
-  1.7 mm high, where the model's q1 is a thin 0.8 mm disc; the window through the disc in four
-  parts, 1 mm for the arbor's tip, 5.7 by 11.5 mm for the contrate, 14.9 by 3.3 mm for the
-  arbor and 8.1 mm across for the ball (built: 2.2 by 11 mm for q1, no slot for the arbor,
-  Wright's 7.6 mm); the arbor squared where it carries the gear, with a collar 3.7 mm square and
-  a pin hole 0.8 mm across; the pipe that keeps the arbor, with wings; and the letter Τ by the
-  squared hole. Each times 0.9. With it: Freeth's own figures of the four gears [F2008-SI Fig.
-  14; FJ2012 Fig. 6], which step 43 did not read.
-- **Switchable reconstructions** (not wanted: it would add parts to the locked design, owner, 2026-12-12)**:** shared back gearing, different front modules (Freeth & Jones
-  2012, Wright, Voulgaris et al.'s draconic gearing). Blocked by data: only the 2021 front has an
-  open gear table ([research.md](research.md#disputes-and-alternative-reconstructions)).
-- **Uneven zodiac** as a setting (not wanted: it would change the locked markings, owner, 2026-12-12; Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
-  2021's even scale. ECT2010 (in hand) gives the measured zodiac marks against the calendar's
-  days (its Table 1) and a fit to Hipparchus's solar theory.
-- **IJ2019's reading of the Back Plate Inscription** (owner, 2026-12-09: IAM2016's index rows and glyph scheme kept; as an
-  alternative not wanted, the design locked, owner, 2026-12-12): Iversen
-  & Jones's newer edition [IJ2019] adds a line (its 20, a barred Δ) and reads a barred Ω before
-  the symbol in its line 31, and no Ψ in its line 38. The barred Ω is a glyph with only a lunar
-  prediction in F2014's Eclipse Year Model, which the dial draws; IJ2019 revises the glyph scheme
-  to match. Worth offering only with that revised scheme, as an alternative reconstruction:
-  its index rows and new line with its 49-glyph scheme (cell 213 a barred Ω, 219 a hooked
-  alpha, the "3" and "4" symbols gone [IJ2019 Table 5]). Its readings of the ordinary text lines
-  are drawn since step 27d.
+- **The whole reconstruction corroded "as found":** shows what never existed (owner, 2026-12-06; confirmed 2026-12-10).
+- **A whole-face Front Cover:** the inscription fits the 2021 cover ([front-cover-inscription.md](features/front-cover-inscription.md); owner, 2026-12-09).
+- **The rest of Carman & Di Cocco's Moon phase cylinder sizes:** the design is locked ([moon-cylinder.md](features/moon-cylinder.md); owner, 2026-12-12).
+- **Switchable reconstructions:** adds parts to the locked design; only the 2021 front has an open gear table (owner, 2026-12-12).
+- **Uneven zodiac as a setting** [ECT2010; CE2019]: changes the locked markings (owner, 2026-12-12).
+- **IJ2019's index rows and glyph scheme as an alternative:** the design is locked ([back-plate-inscription.md](features/back-plate-inscription.md); owner, 2026-12-09 and 2026-12-12).
