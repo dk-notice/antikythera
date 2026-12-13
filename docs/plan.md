@@ -74,14 +74,6 @@ the papers, gave steps 28, 29, 34, 35, 37 and 45.
 What's left before strangers use it (owner, 2026-12-10): clearer views, honest exports, no
 half-built setting, every Apple silicon Mac, then the checks and the first public release.
 
-- **57 — M1 and M2 Macs** (owner, 2026-12-10, reversing that morning's "not now" once the fix
-  turned out small): the studio light converted to 16-bit floats on the GPU at launch, so no
-  32-bit float filtering is needed and `StudioEnvironment`'s M3-only guard goes; the same
-  16-bit image step 62 plans for the web. To settle in its proposal: whether the lamps' brightness
-  survives half floats (measure the image's brightest pixels; else sample it by hand from the
-  32-bit copy). Checked here by forcing the 16-bit path on an M3-or-later Mac against the
-  reference pictures, then on M1 and M2 Macs by testers the owner knows, with a signed build
-  before v1.0. Then the README, `releases.md` and `CLAUDE.md` say Apple silicon again.
 - **A light session before step 58** (owner, 2026-12-10), `/light-step`, not a numbered step:
   what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
   step 58" (US spellings, small hardening, the idle window's redrawing, the two label-ordering
@@ -385,6 +377,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 54 | Batch-end checks, kept lean (owner, 2026-12-12): the code and docs changed since v0.5 read, two tests added from the review, `state.md` trimmed; `v0.6` released |
 | 55 | The views reworked: View → Colors (Bronze, with the restored letters; Mark Hypothetical, the default; By Evidence), `colors` and `--colors` in place of `evidence` and `--evidence`; the View menu in groups, a Mechanism menu, the Settings panel in View and Mechanism tabs; the Callippic pointer in the hypothetical pointers' dark shade; the dome in every plate list ([evidence-view.md](features/evidence-view.md), [window-and-commands.md](features/window-and-commands.md)) |
 | 56 | Credit on exports: every picture written (`--render`, `--video`, `capture`, `--layout`) carries "Modern reconstruction (Freeth et al. 2021)", the hypothetical groups it draws and the alternatives chosen with their sources, and its full record and settings in the file; `--credit on\|off`, a checkbox in Export Video; the About panel credits the translations and the Aegean font ([export-credit.md](features/export-credit.md)) |
+| 57 | M1 and M2 Macs: the studio light decoded as half floats (exactly, measured), which every Apple GPU filters, on every Mac alike; the M3-only guard gone; `StudioLightTests`; the docs say Apple silicon; `v0.7` a pre-release for M1 and M2 testers (recommended, owner OK'd, 2026-12-13; [window-and-commands.md](features/window-and-commands.md), [releases.md](features/releases.md)) |
 
 ## Batch-end checks
 

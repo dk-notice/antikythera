@@ -29,13 +29,10 @@ struct StudioEnvironment {
 
     init(device: MTLDevice, queue: MTLCommandQueue, library: MTLLibrary) throws {
         let image = try Self.studioImage.get()
-        // Full floats: the lamps are brighter than half floats would blur well, and converting
-        // two million pixels on the CPU is slow; every M3 or later filters 32-bit floats.
-        guard device.supports32BitFloatFiltering else {
-            throw RendererError.setupFailed("studio light: this GPU can't filter 32-bit float textures")
-        }
+        // Half floats, which every Apple GPU filters; 32-bit floats only M3 and later do, and
+        // nothing is lost (`StudioImage`).
         let sourceDescriptor = MTLTextureDescriptor.texture2DDescriptor(
-            pixelFormat: .rgba32Float, width: image.width, height: image.height, mipmapped: true)
+            pixelFormat: .rgba16Float, width: image.width, height: image.height, mipmapped: true)
         sourceDescriptor.usage = .shaderRead
         sourceDescriptor.storageMode = .shared
         let prefilteredDescriptor = MTLTextureDescriptor.texture2DDescriptor(
@@ -55,10 +52,10 @@ struct StudioEnvironment {
         }
         image.pixels.withUnsafeBytes { bytes in
             source.replace(region: MTLRegionMake2D(0, 0, image.width, image.height), mipmapLevel: 0,
-                           withBytes: bytes.baseAddress!, bytesPerRow: image.width * 16)
+                           withBytes: bytes.baseAddress!, bytesPerRow: image.width * 8)
         }
         let smallWidth = image.width >> Self.irradianceLevel, smallHeight = image.height >> Self.irradianceLevel
-        guard let small = device.makeBuffer(length: smallWidth * smallHeight * 16, options: .storageModeShared) else {
+        guard let small = device.makeBuffer(length: smallWidth * smallHeight * 8, options: .storageModeShared) else {
             throw RendererError.setupFailed("environment buffer")
         }
 
@@ -73,8 +70,8 @@ struct StudioEnvironment {
         blit.generateMipmaps(for: source)
         blit.copy(from: source, sourceSlice: 0, sourceLevel: Self.irradianceLevel,
                   sourceOrigin: MTLOrigin(), sourceSize: MTLSize(width: smallWidth, height: smallHeight, depth: 1),
-                  to: small, destinationOffset: 0, destinationBytesPerRow: smallWidth * 16,
-                  destinationBytesPerImage: smallWidth * smallHeight * 16)
+                  to: small, destinationOffset: 0, destinationBytesPerRow: smallWidth * 8,
+                  destinationBytesPerImage: smallWidth * smallHeight * 8)
         blit.endEncoding()
         guard let compute = commandBuffer.makeComputeCommandEncoder() else {
             throw RendererError.setupFailed("environment prefiltering")
@@ -112,9 +109,9 @@ struct StudioEnvironment {
 
         self.prefiltered = prefiltered
         self.dfg = dfg
-        let smallPixels = Array(UnsafeBufferPointer(
-            start: small.contents().bindMemory(to: Float.self, capacity: smallWidth * smallHeight * 4),
-            count: smallWidth * smallHeight * 4))
+        let smallPixels = UnsafeBufferPointer(
+            start: small.contents().bindMemory(to: Float16.self, capacity: smallWidth * smallHeight * 4),
+            count: smallWidth * smallHeight * 4).map(Float.init)
         self.irradiance = Self.irradianceTerms(smallPixels, width: smallWidth, height: smallHeight)
     }
 
@@ -130,11 +127,15 @@ struct PrefilterParameters {
     var sourceTexelSolidAngle: Float
 }
 
-/// The studio image as floats, RGBA, linear RGB, top row straight up.
+/// The studio image as half floats, RGBA, linear RGB, top row straight up. Half floats lose
+/// nothing for this file: it stores 8-bit mantissas, which fit half floats' 10 bits, its brightest
+/// lamp (548) is far below their largest value (65,504), and none of its dim values falls below
+/// their range. Measured in step 57 (every one of the 8.4 million values equals its 32-bit decode)
+/// and held by `StudioLightTests`, whose decode copies this one's settings.
 struct StudioImage: Sendable {
     let width: Int
     let height: Int
-    let pixels: [Float]
+    let pixels: [Float16]
 
     static func load() throws -> StudioImage {
         guard let url = Bundle.module.url(forResource: StudioEnvironment.resourceName, withExtension: "hdr"),
@@ -146,13 +147,13 @@ struct StudioImage: Sendable {
         let width = image.width, height = image.height
         // Extended linear sRGB keeps values above 1: the lamps are hundreds of times brighter
         // than the walls. A bitmap context's first row is the image's top.
-        var pixels = [Float](repeating: 0, count: width * height * 4)
+        var pixels = [Float16](repeating: 0, count: width * height * 4)
         let drawn = pixels.withUnsafeMutableBytes { buffer -> Bool in
             guard let context = CGContext(
-                data: buffer.baseAddress, width: width, height: height, bitsPerComponent: 32,
-                bytesPerRow: width * 16, space: space,
+                data: buffer.baseAddress, width: width, height: height, bitsPerComponent: 16,
+                bytesPerRow: width * 8, space: space,
                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.floatComponents.rawValue
-                    | CGBitmapInfo.byteOrder32Little.rawValue) else { return false }
+                    | CGBitmapInfo.byteOrder16Little.rawValue) else { return false }
             context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
             return true
         }

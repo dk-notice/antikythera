@@ -3,6 +3,19 @@
 What each version adds. `scripts/publish-release.sh` puts a version's section in its GitHub
 release notes.
 
+## v0.7
+
+A pre-release for testers with M1 and M2 Macs, on the way to v1.0. New since v0.6:
+
+- Runs on every Mac with Apple silicon, M1 and M2 included: the studio light is loaded as half
+  floats, which every Apple GPU can filter. Pictures look the same as before.
+- View → Colors: Bronze, Mark Hypothetical (the default) or By Evidence (`--colors`), in place
+  of View → Tint by Evidence (`--evidence`). The View menu is in groups, with a new Mechanism menu, and the
+  Settings panel has View and Mechanism tabs.
+- Every exported picture and movie carries a credit, "Modern reconstruction (Freeth et al.
+  2021)", naming the groups of hypothetical parts it shows and any alternatives chosen, with the full
+  record and settings inside the file (`--credit on|off`, and a checkbox in Export Video).
+
 ## v0.6
 
 Fidelity: every part checked against the published evidence and redrawn where it differed, then
