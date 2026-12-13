@@ -151,7 +151,7 @@ one, and it comes from Freeth 2014 [F2014], the same lead author.
 
 ### Saved settings
 
-Each reconstruction option, the colors and hiding the hypothetical parts, the labels, the lettering and the plates are kept for the next
+Each reconstruction option, the colors and hiding the hypothetical parts, the labels, the lettering, the ambient occlusion and the plates are kept for the next
 launch, however it was changed (the panel, the menus or the control
 channel). The window opens with them; an option given on the command line replaces its saved
 value for that launch only, and isn't saved:

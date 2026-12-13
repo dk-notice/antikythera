@@ -106,8 +106,9 @@ reads the clock, every folder under `Sources/` is in the table.
   `SettingsPanelTests`, `SavedSettingsTests`, `OrbitCameraTests`, `CrankKnobTests`,
   `IdleWindowTests`.
 - Pictures and files: `ReferenceImageTests` (stored frames), `StudioLightTests`,
-  `AmbientOcclusionTests` (occlusion only darkens, darkens gaps and leaves open faces; off is the
-  studio light alone; a supersampled still keeps one pass's brightness),
+  `AmbientOcclusionTests` (occlusion only darkens, darkens gaps and leaves open faces; an off
+  frame keeps nothing of an occluded one; `--render` follows `--occlusion`; a supersampled still
+  keeps one pass's brightness),
   `LayoutDrawingTests`, `FrontLayoutDrawingTests`, `TrainDrawingTests` (the `--layout` SVGs),
   `MovieTests`, `ExportCreditTests`.
 - Views: `ExplodedViewTests`, `CutawayTests` (every drawn mesh closed and facing out),

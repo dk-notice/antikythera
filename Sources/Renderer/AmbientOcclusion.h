@@ -47,8 +47,8 @@ static inline Occlusion occlusionAt(metal::float2 pixel, metal::float3 p, metal:
         metal::int2 s = metal::clamp(base + offset, metal::int2(0), halfSize - 1);
         metal::float4 tap = occlusion.read(metal::uint2(s));
         if (tap.y == 0) continue;
-        float near = (offset.x ? f.x : 1 - f.x) * (offset.y ? f.y : 1 - f.y) + 1e-3;
-        float w = near * metal::max(0.0, 1 - metal::abs(tap.y - d) / (0.02 * d));
+        float near = (offset.x ? f.x : 1 - f.x) * (offset.y ? f.y : 1 - f.y) + 1e-3;  // chosen in Lepine
+        float w = near * metal::max(0.0, 1 - metal::abs(tap.y - d) / (0.02 * d));  // 2%: chosen in Lepine
         sum += w * tap.xz;
         weights += w;
     }
@@ -61,5 +61,5 @@ static inline Occlusion occlusionAt(metal::float2 pixel, metal::float3 p, metal:
     // (roughness 0.2 and under) takes the open share of its mirror direction instead; between 0.2
     // and 0.6, a blend. Open (a = 1, mirror = 1), both are exactly 1, as without occlusion.
     float rough = metal::saturate(metal::pow(NoV + a, metal::exp2(-16 * roughness - 1)) - 1 + a);
-    return Occlusion{a, metal::mix(mirror, rough, metal::saturate((roughness - 0.2) / 0.4))};
+    return Occlusion{a, metal::mix(mirror, rough, metal::saturate((roughness - 0.2) / 0.4))};  // chosen in Lepine
 }

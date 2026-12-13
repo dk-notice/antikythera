@@ -2,8 +2,8 @@
 
 ## What it does
 
-The mechanism is lit by a photographed studio (Studio Small 09, [Window, render and
-commands](window-and-commands.md)). On top of that light:
+The mechanism is lit by a photographed studio, "Studio Small 09" by Sergej Majboroda (Poly Haven,
+CC0; `StudioEnvironment`, [Window, render and commands](window-and-commands.md)). On top of that light:
 
 - **Ambient occlusion** (step 59): where nearby parts close a point in, less of the studio reaches
   it. The gaps between gears, the roots of teeth, the spiral slots, the case's inner corners and
@@ -51,8 +51,9 @@ Adapted from Lepine's renderer, which has the same studio and material model.
   cone (about 6°) round the mirror direction that is open. Polished parts (roughness 0.2 and
   under) darken their reflection by it; rougher ones by Lagarde and de Rousiers's rule from the
   diffuse share (2014), with a blend between 0.2 and 0.6.
-- **Off** binds a one-pixel image that reads as open everywhere, so the same shader draws the
-  studio light alone, exactly as before step 59 (`offDrawsTheStudioLightAlone`).
+- **Off** binds a one-pixel image that reads as open everywhere: both shares are then exactly 1,
+  so the same shader draws the studio light alone, as before step 59. Nothing of an earlier
+  occluded frame carries over (`offDrawsTheStudioLightAlone`).
 - **Supersampling** (`Supersampling`): each pass shifts the camera's projection by a point of the
   Halton sequence (bases 2 and 3) within the pixel. Each pass is tone-mapped, then added into a
   half-float sum weighted by 1/8, and the sum is copied to the picture. Averaging after tone
@@ -74,7 +75,7 @@ Only Metal features WebGPU also has, so the web version can port it (`CLAUDE.md`
   `ControlCommand.swift` and `Viewer.swift`, the menu item in `AntikytheraApp.swift`, the
   panel's "Light" in `SettingsPanel.swift`, `SavedSettings.swift`, `ExportRecord.swift`; the
   passes for `--render` in `AntikytheraMain.frame` and for movies in `Movie.write`
-- Tests: `AmbientOcclusionTests`, `ReferenceImageTests` (the stored pictures, drawn with both),
+- Tests: `AmbientOcclusionTests` (with `renderFollowsTheOcclusionOption`), `ReferenceImageTests` (the stored pictures, drawn with both),
   `LaunchOptionsTests/occlusionIsOnUnlessTurnedOff`, `ControlChannelTests`,
   `SavedSettingsTests`, `ExportCreditTests`
 

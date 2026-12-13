@@ -61,6 +61,20 @@ import Renderer
                 == plain.bgraBytes)
     }
 
+    /// `--render` draws with occlusion unless `--occlusion off`, through the same option a movie
+    /// and the window read.
+    @Test func renderFollowsTheOcclusionOption() throws {
+        let (renderer, scene) = try SharedScene.get()
+        func frame(_ extra: [String]) throws -> [UInt8] {
+            var options = try LaunchOptions.parse(["--render", "a.png", "--view", "back", "--plates", "none"] + extra).get()
+            options.date = CalendarDate(Epoch.moment)
+            return try AntikytheraMain.frame(options, width: Self.size.width, height: Self.size.height,
+                                             renderer: renderer, scene: scene, passes: 1).bgraBytes
+        }
+        #expect(try frame(["--occlusion", "off"]) == (try Self.picture(occlusion: false)).bgraBytes)
+        #expect(try frame([]) == (try Self.picture(occlusion: true)).bgraBytes)
+    }
+
     /// A supersampled still is the average of its passes: as bright overall as one pass, and
     /// different only where the passes differ (edges, fine detail). A pass counted twice or left
     /// out, or the sum not divided by the passes, shifts the whole picture.

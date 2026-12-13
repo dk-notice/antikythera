@@ -68,7 +68,7 @@ static float distanceAt(float2 position, texture2d<float> distances, uint2 size)
     // x: (left, lower), y: (right, lower), z: (right, upper), w: (left, upper), image y down.
     float4 t = distances.gather(corners, (floor(g) + 1) / float2(size));
     float low = min(min(t.x, t.y), min(t.z, t.w)), high = max(max(t.x, t.y), max(t.z, t.w));
-    if (low == 0 || high - low > 0.02 * low) {
+    if (low == 0 || high - low > 0.02 * low) {  // 2%: chosen in Lepine
         float upper = f.x < 0.5 ? t.w : t.z, lower = f.x < 0.5 ? t.x : t.y;
         return f.y < 0.5 ? upper : lower;
     }
