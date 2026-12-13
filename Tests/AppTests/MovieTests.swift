@@ -34,7 +34,7 @@ import Renderer
     static func rendered(_ movie: Movie, frame index: Int) throws -> OffscreenImage {
         let (renderer, scene) = try SharedScene.get()
         return try renderer.renderOffscreen(scene.scene(at: movie.moment(ofFrame: index), camera: movie.camera(ofFrame: index).camera),
-                                            width: movie.width, height: movie.height)
+                                            width: movie.width, height: movie.height, passes: Supersampling.stillPasses)
     }
 
     static func bgra(_ image: CGImage) -> [UInt8] {

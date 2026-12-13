@@ -89,19 +89,21 @@ import Renderer
     /// for a still and a movie, every reconstruction option among them.
     @Test func recordedSettingsReadBackAsTheSameSettings() throws {
         let given = Self.parsed("--render x.png --date -100-03-01 --plates back,front --colors evidence --hypothetical hidden "
-            + "--labels on --lettering english --train venus --pointer-reset manual --last-reset -101-01-01 "
+            + "--labels on --lettering english --occlusion off --train venus --pointer-reset manual --last-reset -101-01-01 "
             + "--leap-step manual --moon-phase carman-di-cocco --sun-distance 40 --calendar-ring 354 "
             + "--planet-calibration exact --dragon-hand off --moon-cylinder wright --knob bronze --anchor 1900-01-01")
         let moment = given.moment
         let options = given.reconstruction(at: moment)
         let arguments = ExportRecord.arguments(plates: given.plates, evidence: given.evidence, labels: given.labels,
-                                               lettering: given.lettering, train: given.train, parts: given.parts, options: options)
+                                               lettering: given.lettering, train: given.train, parts: given.parts, options: options,
+                                               occlusion: given.occlusion)
         guard case .success(let back) = LaunchOptions.parse(["--render", "x.png", "--date", CalendarDate(moment).description] + arguments) else {
             Issue.record("\(arguments) didn't read back")
             return
         }
         #expect(back.reconstruction(at: moment) == options)
         #expect(back.plates == given.plates && back.evidence == given.evidence && back.labels && back.lettering == .english)
+        #expect(!back.occlusion)
         #expect(back.train == .venus)
 
         var movie = Movie(path: "/m.mp4", from: CalendarDate("-204-05-12")!.moment, to: CalendarDate("-203-05-12")!.moment,
@@ -125,7 +127,8 @@ import Renderer
         let plain = try renderer.renderOffscreen(scene.scene(at: Epoch.moment, camera: OrbitCamera(.front).camera), width: 320, height: 200)
         let record = ExportRecord.still(of: scene, at: Epoch.moment, camera: OrbitCamera(.front), width: 320, height: 200,
                                         plates: Plate.shownByDefault, options: .standard, evidence: .off, train: nil,
-                                        exploded: .assembled, cutaway: .closed, labels: false, lettering: .greek, parts: .all)
+                                        exploded: .assembled, cutaway: .closed, labels: false, lettering: .greek, parts: .all,
+                                        occlusion: true)
         let url = Self.folder.appendingPathComponent("still.png")
         try ExportRecord.writePNG(plain, to: url, record: record)
         let text = Self.pngText(url)

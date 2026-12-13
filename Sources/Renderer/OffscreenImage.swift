@@ -49,9 +49,9 @@ public struct OffscreenImage: Sendable {
 }
 
 extension FrameRenderer {
-    /// Renders `scene` into a texture of the given size and reads it back: drawn exactly as a
-    /// window draws it.
-    public func renderOffscreen(_ scene: RenderScene, width: Int, height: Int) throws -> OffscreenImage {
+    /// Renders `scene` into a texture of the given size and reads it back: with one pass, drawn
+    /// exactly as a window draws it; a still or a movie frame averages `Supersampling.stillPasses`.
+    public func renderOffscreen(_ scene: RenderScene, width: Int, height: Int, passes: Int = 1) throws -> OffscreenImage {
         let descriptor = MTLTextureDescriptor.texture2DDescriptor(
             pixelFormat: Self.colorPixelFormat, width: width, height: height, mipmapped: false)
         descriptor.usage = .renderTarget
@@ -59,7 +59,7 @@ extension FrameRenderer {
         guard let texture = device.makeTexture(descriptor: descriptor) else {
             throw RendererError.setupFailed("offscreen texture")
         }
-        let commandBuffer = try renderFrame(scene, into: texture)
+        let commandBuffer = try renderFrame(scene, into: texture, passes: passes)
         commandBuffer.waitUntilCompleted()
         if let error = commandBuffer.error {
             throw RendererError.gpuFailed(error.localizedDescription)

@@ -108,7 +108,7 @@ enum AntikytheraMain {
                 of: scene, at: moment, camera: OrbitCamera(options.view), width: width, height: height, plates: options.plates,
                 options: options.reconstruction(at: moment), evidence: options.evidence, train: options.train,
                 exploded: options.exploded, cutaway: options.cutaway, labels: options.labels, lettering: options.lettering,
-                parts: options.parts) : nil
+                parts: options.parts, occlusion: options.occlusion) : nil
             try ExportRecord.writePNG(image, to: url, record: record)
             print("Wrote \(width)x\(height) frame to \(url.path)")
             return 0
@@ -128,7 +128,8 @@ enum AntikytheraMain {
             let step = max(1, movie.frameCount / 10)
             try await movie.write(scene: scene, renderer: renderer, plates: options.plates,
                                   options: options.reconstruction(at: movie.from), evidence: options.evidence,
-                                  train: options.train, labels: options.labels, lettering: options.lettering) { done in
+                                  train: options.train, labels: options.labels, lettering: options.lettering,
+                                  occlusion: options.occlusion) { done in
                 if done % step == 0 || done == movie.frameCount { print("  \(done)/\(movie.frameCount) frames") }
             }
             print("Wrote \(movie.path)")
@@ -139,20 +140,22 @@ enum AntikytheraMain {
         }
     }
 
-    /// The frame `--render` writes; also how the reference-image tests draw. Tests pass a scene
-    /// already built over `renderer`, since building one takes about 2 s.
+    /// The frame `--render` writes, averaged over `Supersampling.stillPasses` shifted passes; also
+    /// how the reference-image tests draw. Tests pass a scene already built over `renderer`, since
+    /// building one takes about 2 s, and one pass where they look at single pixels, as the window
+    /// draws them.
     @MainActor
-    static func frame(_ options: LaunchOptions, width: Int, height: Int,
-                      renderer: FrameRenderer? = nil, scene: MechanismScene? = nil) throws -> OffscreenImage {
+    static func frame(_ options: LaunchOptions, width: Int, height: Int, renderer: FrameRenderer? = nil,
+                      scene: MechanismScene? = nil, passes: Int = Supersampling.stillPasses) throws -> OffscreenImage {
         precondition(scene == nil || renderer != nil, "a scene is drawn by the renderer it was built over")
         let renderer = try renderer ?? FrameRenderer()
         let scene = try scene ?? MechanismScene(renderer: renderer)
         let moment = options.moment
-        return try renderer.renderOffscreen(scene.scene(at: moment, camera: OrbitCamera(options.view).camera,
-                                                        plates: options.plates, options: options.reconstruction(at: moment),
-                                                        evidence: options.evidence, train: options.train,
-                                                        exploded: options.exploded, cutaway: options.cutaway,
-                                                        labels: options.labels, lettering: options.lettering, only: options.parts),
-                                            width: width, height: height)
+        var drawn = scene.scene(at: moment, camera: OrbitCamera(options.view).camera, plates: options.plates,
+                                options: options.reconstruction(at: moment), evidence: options.evidence, train: options.train,
+                                exploded: options.exploded, cutaway: options.cutaway, labels: options.labels,
+                                lettering: options.lettering, only: options.parts)
+        drawn.occlusion = options.occlusion
+        return try renderer.renderOffscreen(drawn, width: width, height: height, passes: passes)
     }
 }

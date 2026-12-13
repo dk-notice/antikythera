@@ -35,7 +35,7 @@ enum Setting: String, CaseIterable {
 }
 
 /// The panel down the window's right side (an inspector, step 8b), in two tabs since step 55. View:
-/// the colors, the plates, the one train shown, the labels, the lettering, the exploded view and
+/// the colors, the plates, the one train shown, the labels, the lettering, the light, the exploded view and
 /// the cutaway. Mechanism: every reconstruction option, each labeled hypothetical or a correction
 /// where it is one, the 2021 model's first and the alternatives in a section closed by default.
 /// Every control
@@ -135,6 +135,13 @@ struct SettingsPanel: View {
                 Text("Lettering")
             } footer: {
                 note("Greek engraves the dials' words in capitals, as the plates have them. English engraves them as the edition translates them: numbers in digits, months spelled in Latin letters, the zodiac by what its Greek names mean (the Claws were not yet Libra). The four long inscriptions follow it, each in its editors' translation; the index letters, and lines the editors leave untranslated, stay Greek.")
+            }
+            Section {
+                Toggle("Ambient occlusion", isOn: Binding(get: { viewer.occlusion }, set: { run(.occlusion($0)) }))
+            } header: {
+                Text("Light")
+            } footer: {
+                note("Darkens the light where nearby parts close a point in: the gaps between gears, the roots of teeth, the plate under a gear, so a gear lying on a larger one shows by its edge. Turn it off if the window stutters on a slower Mac.")
             }
             Section {
                 Slider(value: Binding(get: { viewer.exploded.amount }, set: { run(.explode(ExplodedView(amount: $0))) }),

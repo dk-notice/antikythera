@@ -107,7 +107,8 @@ import simd
         let viewer = Viewer(renderer: renderer, scene: scene, moment: CalendarDate("-204-05-12")!.moment, view: .side, plates: [])
         _ = try viewer.perform(.parts(.hidden(["Strap"])))
         let hidden = try frame(["--parts", "hide Strap"])
-        #expect(hidden == (try renderer.renderOffscreen(viewer.currentScene(), width: 160, height: 100).bgraBytes))
+        #expect(hidden == (try renderer.renderOffscreen(viewer.currentScene(), width: 160, height: 100,
+                                                        passes: Supersampling.stillPasses).bgraBytes))
         #expect(hidden != (try frame([])))
         #expect(try frame(["--parts", "all"]) == (try frame([])))
         for refused in [["--parts"], ["--parts", "hide Strapp"], ["--parts", "Strap"]] {

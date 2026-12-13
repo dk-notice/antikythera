@@ -17,6 +17,8 @@ final class Viewer {
     var labels: Bool
     /// The language the dials' words are engraved in (step 27h).
     var lettering: LetteringLanguage
+    /// Whether nearby parts darken the studio's light (`ScreenSpaceOcclusion`, step 59).
+    var occlusion = true
     /// The one output whose train alone is drawn (`Trains`, step 17); nil draws every part. Not
     /// kept between launches: the window opens on the whole machine.
     var train: Trains.Output?
@@ -176,8 +178,11 @@ final class Viewer {
 
     /// The scene as the window draws it now.
     func currentScene() -> RenderScene {
-        scene.scene(at: moment, camera: camera.camera, plates: plates, options: options, evidence: evidence,
-                    train: train, exploded: shownExploded, cutaway: shownCutaway, labels: labels, lettering: lettering, only: parts)
+        var drawn = scene.scene(at: moment, camera: camera.camera, plates: plates, options: options, evidence: evidence,
+                                train: train, exploded: shownExploded, cutaway: shownCutaway, labels: labels,
+                                lettering: lettering, only: parts)
+        drawn.occlusion = occlusion
+        return drawn
     }
 
     /// Runs one command and returns the reply: what it did, or the readout. A settings command
@@ -236,7 +241,7 @@ final class Viewer {
             let record = credit ? ExportRecord.still(
                 of: scene, at: moment, camera: camera, width: image.width, height: image.height, plates: plates,
                 options: options, evidence: evidence, train: train, exploded: shownExploded, cutaway: shownCutaway,
-                labels: labels, lettering: lettering, parts: parts) : nil
+                labels: labels, lettering: lettering, parts: parts, occlusion: occlusion) : nil
             try ExportRecord.writePNG(image, to: URL(fileURLWithPath: path), record: record)
             return "captured \(image.width)x\(image.height) to \(path)"
         case .plates(let shown):
@@ -254,6 +259,9 @@ final class Viewer {
         case .lettering(let language):
             lettering = language
             return "lettering \(language.rawValue)"
+        case .occlusion(let on):
+            occlusion = on
+            return "occlusion \(on ? "on" : "off")"
         case .train(let output):
             if let output, !output.isFitted(options) { throw CommandError("the nodes' train needs the Dragon Hand fitted: dragon-hand on") }
             train = output
@@ -337,6 +345,7 @@ final class Viewer {
             evidence = .off
             labels = false
             lettering = .greek
+            occlusion = true
             plates = Plate.shownByDefault
             train = nil
             parts = .all
@@ -372,11 +381,12 @@ final class Viewer {
     private func startVideo(_ movie: Movie) {
         let export = VideoExport(movie: movie)
         let (plates, options, evidence, train, labels, lettering) = (plates, options, evidence, train, labels, lettering)
+        let occlusion = occlusion
         video = export
         export.task = Task { [scene, renderer] in
             do {
                 try await movie.write(scene: scene, renderer: renderer, plates: plates, options: options, evidence: evidence,
-                                     train: train, labels: labels, lettering: lettering) { done in
+                                     train: train, labels: labels, lettering: lettering, occlusion: occlusion) { done in
                     export.framesDone = done
                 }
                 export.outcome = .finished

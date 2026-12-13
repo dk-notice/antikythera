@@ -417,11 +417,16 @@ import Renderer
         #expect(viewer.lettering == .english && englishMeshes.count == greekMeshes.count && englishMeshes != greekMeshes)
         #expect(try await Self.send("lettering greek", to: path) == "lettering greek\n")
         #expect(viewer.lettering == .greek && Set(viewer.currentScene().items.map(\.mesh)) == greekMeshes)
+        // Ambient occlusion (step 59): off and on again, in the scene the window draws.
+        #expect(try await Self.send("occlusion off", to: path) == "occlusion off\n")
+        #expect(!viewer.occlusion && !viewer.currentScene().occlusion)
+        #expect(try await Self.send("occlusion on", to: path) == "occlusion on\n")
+        #expect(viewer.occlusion && viewer.currentScene().occlusion)
         for refused in ["anchor", "anchor someday", "anchor 3001-01-01", "anchor 3001 BC May 1", "leap-step sometimes", "step-ring now", "moon-phase", "moon-phase carman-di-cocco 1",
                         "moon-phase differential 19", "moon-phase wright", "calendar-ring", "calendar-ring 360",
                         "dragon-hand", "dragon-hand maybe", "moon-cylinder", "moon-cylinder 2006", "planet-calibration", "planet-calibration rounded",
                         "colors", "colors maybe", "evidence on", "hypothetical", "hypothetical off", "labels", "labels maybe",
-                        "lettering", "lettering latin"] {
+                        "lettering", "lettering latin", "occlusion", "occlusion maybe"] {
             #expect(try await Self.send(refused, to: path).hasPrefix("error"), "\(refused)")
         }
     }
