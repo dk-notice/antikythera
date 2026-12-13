@@ -110,7 +110,9 @@ half-built setting, every Apple silicon Mac, then the checks and the first publi
     Bronze is new: every part in bronze, the machine as it might have looked new, with a short
     note in the window's corner while it is on ("Hypothetical parts shown in bronze") and the
     inscriptions' restored letters drawn, as a complete machine had them (owner, 2026-12-10,
-    widening that day's "restored letters with the tint only"). Mark Hypothetical, today's look,
+    widening that day's "restored letters with the tint only"); they are the restored-letter
+    meshes the tint already shows, in their places, so no letter moves (step 53's lock).
+    Mark Hypothetical, today's look,
     stays the default. By Evidence is today's three tints.
   - **Hypothetical Parts: Show or Hide**, as today; Mark Hypothetical greyed out while they are
     hidden, as it then looks the same as Bronze.
@@ -217,13 +219,17 @@ views are in use (`docs/ideas.md`).
 - **60 — Portable Geometry:** our own TrueType reader in Geometry for the bundled Aegean font
   (cmap, loca/glyf with composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and
   Core Graphics; the fallback-font rescaling in `LetteringShape` removed (Aegean has every
-  letter). Small helpers on the standard library's SIMD types in place of Apple's `simd`. Every
-  reference picture with letters re-approved with the owner. Step 58's exception list emptied.
+  letter). Small helpers on the standard library's SIMD types in place of Apple's `simd`. Under
+  the lock (step 53) the letters' outlines, sizes and places don't change: the design-lock test
+  passes with the manifest unchanged, and a letter that moves is a bug in the reader, not a
+  re-approval. A reference picture that differs only by rounding is shown to the owner before
+  it is re-approved. Step 58's exception list emptied.
 - **61 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
   as plain number arrays, and our own small WASI shim in JavaScript (no JavaScriptKit).
   The front dial's depth stack and `q1Spin` (`FrontDial.swift`, `BackDialPointers.swift`, about
   100 lines of chosen depths in the App) move to Mechanism or Geometry first, so the web side
-  doesn't copy them (outside review, 2026-12-10).
+  doesn't copy them (outside review, 2026-12-10); a move only, every depth the same, so the
+  design-lock test passes with the manifest unchanged.
 - **62 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
   both look the same: checked against the Mac reference pictures within a stated tolerance, as
   two GPUs never match pixel for pixel. Our own mipmap pass, the studio image at 16-bit float,
@@ -311,7 +317,9 @@ share. Each step built on both versions. Five steps before its checks (six until
 - **74 — The fragments' scans in place** (owner's idea, 2026-12-06)**,** last so they are fitted
   to the final model and lit as it is: the real fragments' scans (A, B, C, G-1, CC BY 4.0
   [NYU-FRAG], the only four scanned openly) superimposed where they belong, semi-transparent,
-  each fitted to its gears.
+  each fitted to its gears. The scans are fitted to the locked model, never the model to the
+  scans: where a scan disagrees with a drawn part, the difference is recorded as a known limit
+  on the part's feature page, unless the owner dates it a blatant error (step 53).
 - **75 — Batch-end checks and v1.3.**
 
 ### Batch 11 (v1.4) — Film
