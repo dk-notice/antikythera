@@ -9,7 +9,7 @@ import simd
 /// offscreen image.
 ///
 /// Adapted from Lepine's `FrameRenderer`: its studio-lit picture, with its screen-space ambient
-/// occlusion since step 59; its ray tracing, temporal antialiasing and depth of field are left
+/// occlusion since step 59 and its shadow maps since step 60; its ray tracing, temporal antialiasing and depth of field are left
 /// out. Edges are smoothed by 4× multisampling, which needs no history between frames, so a
 /// window frame and an offscreen picture of one pass are drawn exactly alike; stills and movie
 /// frames average several shifted passes (`Supersampling`).
@@ -37,10 +37,15 @@ public final class FrameRenderer {
 
     public let device: MTLDevice
     let commandQueue: MTLCommandQueue
-    private let meshPipeline: MTLRenderPipelineState
-    /// The same with a cut (`Cut`): its fragment function leaves out the removed wedge, which
-    /// costs the GPU its early depth test, so it is used only when something is cut.
-    private let cutPipeline: MTLRenderPipelineState
+    private let library: MTLLibrary
+    /// The studio-lit pipelines, by whether they cast shadows and whether something is cut. With
+    /// a cut (`Cut`) the fragment function leaves out the removed wedge, which costs the GPU its
+    /// early depth test, so it is used only when something is cut.
+    private let studioPipelines: [StudioPipeline: MTLRenderPipelineState]
+    private struct StudioPipeline: Hashable {
+        let shadows: Bool
+        let cut: Bool
+    }
     private let toneMapPipeline: MTLRenderPipelineState
     /// Tone mapping into the sum of a supersampled picture's passes, by additive blending, and
     /// the copy of that sum into the target.
@@ -49,6 +54,8 @@ public final class FrameRenderer {
     private let depthState: MTLDepthStencilState
     private let environment: StudioEnvironment
     private let occlusion: ScreenSpaceOcclusion
+    /// Made when shadows are first drawn: its maps take memory and its lights a moment to find.
+    private var shadowMaps: ShadowMaps?
     private var meshes: [GPUMesh] = []
     /// Each uploaded mesh's box in its own frame, by handle (`bounds(of:)`).
     private var meshBounds: [(min: SIMD3<Float>, max: SIMD3<Float>)] = []
@@ -69,14 +76,19 @@ public final class FrameRenderer {
         }
         // The .metal files are compiled at build time into this module's resource bundle.
         let library = try device.makeDefaultLibrary(bundle: Bundle.module)
-        let mesh = MTLRenderPipelineDescriptor()
-        mesh.vertexFunction = library.makeFunction(name: "meshVertex")
-        mesh.fragmentFunction = library.makeFunction(name: "meshFragment")
-        mesh.colorAttachments[0].pixelFormat = Self.scenePixelFormat
-        mesh.depthAttachmentPixelFormat = Self.depthPixelFormat
-        mesh.rasterSampleCount = Self.sampleCount
-        let cut = mesh.copy() as! MTLRenderPipelineDescriptor
-        cut.fragmentFunction = library.makeFunction(name: "meshCutFragment")
+        var studioPipelines: [StudioPipeline: MTLRenderPipelineState] = [:]
+        for shadows in [false, true] {
+            for cut in [false, true] {
+                let mesh = MTLRenderPipelineDescriptor()
+                mesh.vertexFunction = library.makeFunction(name: "meshVertex")
+                mesh.fragmentFunction = try ShadowMaps.studioFunction(cut ? "meshCutFragment" : "meshFragment",
+                                                                      castShadows: shadows, library: library)
+                mesh.colorAttachments[0].pixelFormat = Self.scenePixelFormat
+                mesh.depthAttachmentPixelFormat = Self.depthPixelFormat
+                mesh.rasterSampleCount = Self.sampleCount
+                studioPipelines[StudioPipeline(shadows: shadows, cut: cut)] = try device.makeRenderPipelineState(descriptor: mesh)
+            }
+        }
         let toneMap = MTLRenderPipelineDescriptor()
         toneMap.vertexFunction = library.makeFunction(name: "screenVertex")
         toneMap.fragmentFunction = library.makeFunction(name: "toneMapFragment")
@@ -98,8 +110,8 @@ public final class FrameRenderer {
         }
         self.device = device
         self.commandQueue = queue
-        self.meshPipeline = try device.makeRenderPipelineState(descriptor: mesh)
-        self.cutPipeline = try device.makeRenderPipelineState(descriptor: cut)
+        self.library = library
+        self.studioPipelines = studioPipelines
         self.toneMapPipeline = try device.makeRenderPipelineState(descriptor: toneMap)
         self.toneSumPipeline = try device.makeRenderPipelineState(descriptor: toneSum)
         self.supersampledPipeline = try device.makeRenderPipelineState(descriptor: supersampled)
@@ -143,8 +155,9 @@ public final class FrameRenderer {
     /// Draws `scene` into `target` (of `colorPixelFormat`) and commits it; with a `drawable`,
     /// presents it. Returns the command buffer, so a caller that reads the result can wait for it.
     ///
-    /// Each pass: with occlusion, the scene's distances are drawn at half size and the occlusion
-    /// estimated from them (`ScreenSpaceOcclusion`); the meshes are lit by the studio into a
+    /// With shadows, the shadow maps are drawn first if the parts moved (`ShadowMaps`). Each pass:
+    /// with occlusion, the scene's distances are drawn at half size and the occlusion estimated
+    /// from them (`ScreenSpaceOcclusion`); the meshes are lit by the studio into a
     /// multisampled high-range image, kept only in tile memory and resolved (averaged) as the pass
     /// ends; then one screen-covering triangle tone-maps the resolved light, blended over the
     /// background by how much of each pixel the parts cover. One pass is tone-mapped straight into
@@ -167,7 +180,20 @@ public final class FrameRenderer {
         }
         let aspectRatio = Float(width) / Float(max(height, 1))
         let viewProjection = scene.camera.projectionMatrix(aspectRatio: aspectRatio) * scene.camera.viewMatrix
+        var shadows: ShadowUniforms?
+        if scene.shadows {
+            if shadowMaps == nil { shadowMaps = try ShadowMaps(device: device, queue: commandQueue, library: library) }
+            let frame = FrameUniforms(viewProjection: viewProjection, cameraPosition: scene.camera.position,
+                                      environmentTurn: Self.environmentTurn,
+                                      prefilteredLevels: Float(StudioEnvironment.prefilteredLevels), cut: scene.cut)
+            shadows = try shadowMaps!.encode(scene, meshes: meshes, spheres: spheres(of: scene), frame: frame,
+                                             commandBuffer: commandBuffer)
+            // One pass keeps the sample pattern the same in every pixel; more turn it in each
+            // pixel, differently each pass, and average the noise away (CastShadows.h).
+            shadows!.turned = passes > 1 ? 1 : 0
+        }
         for pass in 0..<passes {
+            shadows?.seed = UInt32(pass)
             let shifted = Supersampling.shifted(viewProjection, by: Supersampling.offset(pass, of: passes),
                                                 width: width, height: height)
             var frame = FrameUniforms(
@@ -176,7 +202,7 @@ public final class FrameRenderer {
             let occluded = scene.occlusion
                 ? try encodeOcclusion(scene, frame: &frame, width: width, height: height, commandBuffer: commandBuffer)
                 : occlusion.open
-            try encodeLight(scene, frame: &frame, occlusion: occluded, samples: samples, depths: depths,
+            try encodeLight(scene, frame: &frame, occlusion: occluded, shadows: shadows, samples: samples, depths: depths,
                             resolved: resolved, width: width, height: height, commandBuffer: commandBuffer)
 
             let screenPass = MTLRenderPassDescriptor()
@@ -236,7 +262,7 @@ public final class FrameRenderer {
 
     /// The studio-lit pass: the meshes lit into the multisampled image, resolved into `resolved`.
     private func encodeLight(_ scene: RenderScene, frame: inout FrameUniforms, occlusion occluded: MTLTexture,
-                             samples: MTLTexture, depths: MTLTexture, resolved: MTLTexture, width: Int, height: Int,
+                             shadows: ShadowUniforms?, samples: MTLTexture, depths: MTLTexture, resolved: MTLTexture, width: Int, height: Int,
                              commandBuffer: MTLCommandBuffer) throws {
         let lightPass = MTLRenderPassDescriptor()
         lightPass.colorAttachments[0].texture = samples
@@ -253,7 +279,7 @@ public final class FrameRenderer {
         }
         var irradiance = environment.irradiance
         var targetSize = SIMD2(Float(width), Float(height))
-        encoder.setRenderPipelineState(scene.cut == nil ? meshPipeline : cutPipeline)
+        encoder.setRenderPipelineState(studioPipelines[StudioPipeline(shadows: shadows != nil, cut: scene.cut != nil)]!)
         encoder.setDepthStencilState(depthState)
         encoder.setFrontFacing(.counterClockwise)
         // Meshes are closed, so back faces are never seen, except through a cut, where they are
@@ -266,8 +292,32 @@ public final class FrameRenderer {
         encoder.setFragmentTexture(environment.prefiltered, index: 0)
         encoder.setFragmentTexture(environment.dfg, index: 1)
         encoder.setFragmentTexture(occluded, index: 2)
+        if var shadows, let shadowMaps {
+            var lightIrradiance = shadowMaps.irradiance
+            encoder.setFragmentBytes(&shadows, length: MemoryLayout<ShadowUniforms>.stride, index: 5)
+            encoder.setFragmentBytes(&lightIrradiance, length: MemoryLayout<SIMD4<Float>>.stride * lightIrradiance.count,
+                                     index: 6)
+            encoder.setFragmentTexture(shadowMaps.prefiltered, index: 3)
+            encoder.setFragmentTexture(shadowMaps.maps, index: 4)
+        }
         drawItems(scene, encoder: encoder)
         encoder.endEncoding()
+    }
+
+    /// A sphere round each item, in the world: its mesh's box, placed by the item's transform
+    /// (which may stretch it along z, in the exploded view).
+    private func spheres(of scene: RenderScene) -> [(center: SIMD3<Float>, radius: Float)] {
+        scene.items.map { item in
+            let box = meshBounds[item.mesh.index]
+            let corners = (0..<8).map { i -> SIMD3<Float> in
+                let corner = SIMD3(i & 1 == 0 ? box.min.x : box.max.x, i & 2 == 0 ? box.min.y : box.max.y,
+                                   i & 4 == 0 ? box.min.z : box.max.z)
+                let world = item.transform * SIMD4(corner, 1)
+                return SIMD3(world.x, world.y, world.z)
+            }
+            let center = corners.reduce(.zero, +) / 8
+            return (center, corners.map { simd_distance($0, center) }.max()!)
+        }
     }
 
     /// Every item of the scene, with its own transform and material.

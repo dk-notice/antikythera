@@ -10,6 +10,11 @@ CC0; `StudioEnvironment`, [Window, render and commands](window-and-commands.md))
   the plate under a gear go darker. A gear lying flat on a larger one shows by its edge, even
   from straight behind, where before both read as one bronze disc. A polished face loses the
   reflection that points into a gap and keeps the one that points past the part beside it.
+- **Shadows** (step 60): the studio's three brightest lights, its large softbox and two small
+  lamps, cast shadows. The softbox's shadows are broad and very soft, the lamps' sharper; a
+  shadow is softer the farther it falls from what casts it. The pointers shade the dial, the
+  Moon phase ball shades the plate beside it, a gear shades the plate or gear behind it. On a
+  polished part a shadow shows only where it hides the light's own reflection.
 - **Supersampled stills and movies** (step 59): `--render` and each movie frame are drawn 8
   times, each shifted by a fraction of a pixel, and averaged. Edges and fine lettering come out
   smooth, and the occlusion's dither pattern is averaged away. The window draws once a frame.
@@ -20,20 +25,26 @@ with occlusion: the gears on b1 were invisible without it.
 ![Without occlusion](lighting-occlusion-off.png)
 ![With occlusion](lighting-occlusion-on.png)
 
+The front at the epoch (`--render … --view front --date -204-05-12`), without and with shadows:
+
+![Without shadows](lighting-shadows-off.png)
+![With shadows](lighting-shadows-on.png)
+
 ## How to use it
 
-Ambient occlusion is on by default. To turn it off (on a Mac where the window stutters):
+Ambient occlusion and shadows are both on by default. To turn either off (on a Mac where the
+window stutters):
 
-- View → Ambient Occlusion, or the Settings panel's View tab, "Light";
-- `--occlusion off` for the window, `--render` and `--video`;
-- `scripts/control.sh occlusion off` for a running window.
+- View → Ambient Occlusion or View → Shadows, or the Settings panel's View tab, "Light";
+- `--occlusion off` or `--shadows off` for the window, `--render` and `--video`;
+- `scripts/control.sh occlusion off` or `scripts/control.sh shadows off` for a running window.
 
-The window keeps the choice between launches, and every exported picture and movie records it
-in its settings.
+The window keeps the choices between launches, and every exported picture and movie records
+them in its settings.
 
 ```
-.build/release/Antikythera --render gears.png --view back --plates none                   # with occlusion
-.build/release/Antikythera --render flat.png --view back --plates none --occlusion off    # the studio light alone
+.build/release/Antikythera --render gears.png --view back --plates none                   # occlusion and shadows
+.build/release/Antikythera --render flat.png --view back --plates none --occlusion off --shadows off   # the studio light alone
 ```
 
 ## How it works
@@ -54,41 +65,76 @@ Adapted from Lepine's renderer, which has the same studio and material model.
 - **Off** binds a one-pixel image that reads as open everywhere: both shares are then exactly 1,
   so the same shader draws the studio light alone, as before step 59. Nothing of an earlier
   occluded frame carries over (`offDrawsTheStudioLightAlone`).
+- **Shadow lights** (`ShadowLights`, copied from Lepine): the studio image's pixels brighter than
+  10 times its mean, grouped into connected patches; the three most powerful are the softbox and
+  the two lamps, and each takes all its pixels' light. For each the direction, the long and short
+  axes and half-widths across the sky, and its share of the diffuse light are worked out once.
+- **Shadow maps** (`ShadowMaps`, `ShadowMaps.metal`): each light draws the scene's depth, seen
+  along its direction, into a 4096² map spanning the scene's bounding sphere (438 mm across for
+  the whole machine, so a texel is about 0.11 mm), one render pass a light. The studio is fixed
+  to the world, so the maps are drawn again only when an item, its place or the cut changes:
+  orbiting costs nothing, cranking redraws them. With a cut, the removed wedge casts no shadow.
+- **Soft edges** (`CastShadows.h`): percentage-closer soft shadows (Fernando, NVIDIA, 2005), as in
+  Lepine. The mean depth of the blockers near a point gives their distance; that times the
+  light's width gives the edge's width, filtered with 32 samples on a Vogel spiral. The studio
+  pass takes each light's share away and gives it back as far as its map lets it reach, so in
+  the open the light is exactly the studio's. A reflection is shadowed only where the part of the
+  light it shows is blocked. The occlusion darkens only the rest of the studio's light: the shadow
+  lights' light is left to the maps.
+- **The sample pattern:** the window draws one pass with no history, so its spiral is the same
+  in every pixel, and nothing crawls over the shadows as the parts turn. A supersampled still or
+  movie frame turns the spiral in each pixel by interleaved gradient noise, differently in each of
+  its 8 passes, and the average smooths the edges further.
 - **Supersampling** (`Supersampling`): each pass shifts the camera's projection by a point of the
   Halton sequence (bases 2 and 3) within the pixel. Each pass is tone-mapped, then added into a
   half-float sum weighted by 1/8, and the sum is copied to the picture. Averaging after tone
   mapping blends a bright highlight's edge as the eye sees it. Every pass also keeps the 4×
   multisampling the window has.
-- **Cost**, measured on an M4 Max (step 59): occlusion adds about 0.4 ms of GPU time a frame at
-  2560 × 1600 and 0.7 ms at 3456 × 2160, roughly doubling a frame. A 4-second 1080p movie took
-  1.4 s to write against 1.0 s before.
+- **Cost**, measured on an M4 Max: occlusion adds about 0.4 ms of GPU time a frame at
+  2560 × 1600 and 0.7 ms at 3456 × 2160, roughly doubling a frame (step 59); a 4-second 1080p
+  movie took 1.4 s to write against 1.0 s before. Shadows add about 0.8 ms at 2560 × 1600 and
+  1.2 ms at 3456 × 2160 more, and about 0.35 ms on a frame whose parts moved, for drawing the
+  maps (step 60, the front view). The three maps take 192 MB of GPU memory, made when shadows are
+  first drawn and kept until the app quits: turning shadows off saves GPU time, not memory.
 
 Only Metal features WebGPU also has, so the web version can port it (`CLAUDE.md`,
-"Architecture"): render and compute passes, half-float textures, additive blending.
+"Architecture"): render and compute passes, half-float textures, additive blending, depth texture arrays drawn
+one slice a pass, and comparison samplers.
 
 ## Files
 
 - `Sources/Renderer/`: `ScreenSpaceOcclusion.swift`, `AmbientOcclusion.metal`,
-  `AmbientOcclusion.h`, `Supersampling.swift`; the passes in `FrameRenderer.swift`
-  (`renderFrame`'s `passes`), the shading in `Shaders.metal`; `RenderScene.occlusion`
-- `Sources/AntikytheraApp/`: `--occlusion` in `LaunchOptions.swift`, the `occlusion` command in
-  `ControlCommand.swift` and `Viewer.swift`, the menu item in `AntikytheraApp.swift`, the
-  panel's "Light" in `SettingsPanel.swift`, `SavedSettings.swift`, `ExportRecord.swift`; the
-  passes for `--render` in `AntikytheraMain.frame` and for movies in `Movie.write`
-- Tests: `AmbientOcclusionTests` (with `renderFollowsTheOcclusionOption`), `ReferenceImageTests` (the stored pictures, drawn with both),
-  `LaunchOptionsTests/occlusionIsOnUnlessTurnedOff`, `ControlChannelTests`,
-  `SavedSettingsTests`, `ExportCreditTests`
+  `AmbientOcclusion.h`, `Supersampling.swift`; `ShadowLights.swift`, `ShadowMaps.swift`,
+  `ShadowMaps.metal`, `CastShadows.h`, the lights' blur in `StudioEnvironment.prefilter`; the
+  passes in `FrameRenderer.swift` (`renderFrame`), the shading in `Shaders.metal`;
+  `RenderScene.occlusion`, `RenderScene.shadows`
+- `Sources/AntikytheraApp/`: `--occlusion` and `--shadows` in `LaunchOptions.swift`, the
+  `occlusion` and `shadows` commands in `ControlCommand.swift` and `Viewer.swift`, the menu items
+  in `AntikytheraApp.swift`, the panel's "Light" in `SettingsPanel.swift`, `SavedSettings.swift`,
+  `ExportRecord.swift`; the passes for `--render` in `AntikytheraMain.frame` and for movies in
+  `Movie.write`
+- Tests: `AmbientOcclusionTests` (with `renderFollowsTheOcclusionOption`, drawn without shadows),
+  `ShadowTests` (with `renderFollowsTheShadowsOption`), `ReferenceImageTests` (the stored pictures,
+  drawn with both, all bronze), `LaunchOptionsTests/occlusionIsOnUnlessTurnedOff`,
+  `LaunchOptionsTests/shadowsAreOnUnlessTurnedOff`, `ControlChannelTests`, `SavedSettingsTests`,
+  `ExportCreditTests`
 
 ## Known limits
 
 - Screen-space: only what the camera sees can occlude. A part hidden behind another, or outside
   the picture, darkens nothing, so occlusion can change a little as the camera turns.
-- No part shadows another from the studio's lamps, and no part reflects another: bronze reflects
-  the studio, never bronze. Shadows are step 60; reflections need ray tracing (`docs/ideas.md`).
+- No part reflects another: bronze reflects the studio, never bronze. Reflections need ray
+  tracing (`docs/ideas.md`). Only the three brightest lights cast shadows; the rest of the studio
+  is darkened by the occlusion alone.
+- In the window, zoomed in close, a wide soft edge shows faint bands, copies of the blocker's edge
+  from the fixed 32-sample pattern, and a lamp's sharp edge can show the map's 0.11 mm steps.
+  Stills and movies smooth both. Not checked by eye: whether a sharp edge flickers while
+  cranking, as a turning gear's outline crosses the map's texels.
 - At the whole machine's view a half-size pixel is about 1 mm, so gaps much under a millimeter
   show only when zoomed in.
 - Not seen on an M1: the 6 mm reach and the cost were judged on an M4 Max. The M1 estimate
-  (roughly 3 to 6 ms a frame at 2560 × 1600, from its GPU being 6 to 8 times slower) is a guess.
+  (occlusion roughly 3 to 6 ms a frame at 2560 × 1600, shadows about 5 to 6 ms more, from its GPU being
+  6 to 8 times slower) is a guess; the maps' 192 MB come out of an M1's shared memory.
 
 ## Decisions
 
@@ -103,6 +149,19 @@ Only Metal features WebGPU also has, so the web version can port it (`CLAUDE.md`
   bronze. The specular occlusion darkens blocked reflections instead.
 - **8 passes for stills and movies** (step 59, chosen): against 16, a 1920 × 1080 still differs
   by more than 3 levels a channel in 1.2% of its pixels, at three-quarters of the time.
+- **Shadow maps with percentage-closer soft shadows, not ray tracing** (step 60, adapted from
+  Lepine): the web version must cast the same shadows. Each light's map in a pass of its own, as
+  WebGPU can't choose the slice in a vertex shader.
+- **4096² maps** (step 60, chosen): at 2048 the window's close-ups showed the shadows' edges
+  stepped texel by texel. The bias, 0.02 mm, is Lepine's 0.005 mm scaled with the texel.
+- **One sample pattern for the window** (step 59's finding; recommended, owner OK'd,
+  2026-12-13): Lepine's spiral turned in each pixel suits passes that are averaged; in one pass
+  the noise would crawl over the shadows. 32 filter samples, not Lepine's 16, so the bands it
+  leaves are faint (step 60).
+- **No contact shadows** (step 60): the plan allowed them if gears lying face to face still read
+  as one disc; with the occlusion and the shadows together they don't (`camera 180 0 260`, plates
+  hidden), so none were added.
+- **A Shadows switch, on by default** (recommended, owner OK'd, 2026-12-13): for slower Macs.
 - **The window and `capture` draw one pass** (step 59): `capture` must show what the window does.
   A test that looks at single pixels of a `--render` picture draws one pass
   (`AntikytheraMain.frame(…, passes: 1)`, as `CutawayTests` does), or the averaged edges move it.

@@ -185,6 +185,17 @@ import Mechanism
         #expect(try #require(parse("--occlusion on")).occlusion)
     }
 
+    /// Shadows are on unless turned off (step 60), for the window, `--render` and `--video` alike,
+    /// and apart from the occlusion.
+    @Test func shadowsAreOnUnlessTurnedOff() throws {
+        #expect(try #require(parse("--render a.png")).shadows)
+        #expect(try #require(parse("--render a.png --shadows off")).shadows == false)
+        #expect(try #require(parse("--render a.png --shadows off")).occlusion)
+        #expect(try #require(parse("--shadows off")).shadows == false)
+        #expect(try #require(parse("--video a.mp4 --from -204-05-12 --to -204-06-12 --shadows off")).shadows == false)
+        #expect(try #require(parse("--shadows on")).shadows)
+    }
+
     @Test func refusesWhatItCantDo() {
         for line in ["--render", "--render a.png --readout", "--readout --control", "--date 2026-02-30",
                      "--view top", "--render a.png --size 0x10", "--render a.png --size 640", "--frobnicate",
@@ -199,7 +210,7 @@ import Mechanism
                      "--connections --labels on", "--train moon --labels on",
                      "--lettering", "--lettering latin", "--readout --lettering english", "--layout a.svg --lettering english",
                      "--glyphs --lettering english", "--occlusion", "--occlusion maybe", "--readout --occlusion off",
-                     "--layout a.svg --occlusion off"] {
+                     "--layout a.svg --occlusion off", "--shadows", "--shadows maybe", "--readout --shadows off"] {
             #expect(parse(line) == nil, "\(line)")
         }
     }

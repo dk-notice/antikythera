@@ -138,10 +138,11 @@ struct SettingsPanel: View {
             }
             Section {
                 Toggle("Ambient occlusion", isOn: Binding(get: { viewer.occlusion }, set: { run(.occlusion($0)) }))
+                Toggle("Shadows", isOn: Binding(get: { viewer.shadows }, set: { run(.shadows($0)) }))
             } header: {
                 Text("Light")
             } footer: {
-                note("Darkens the light where nearby parts close a point in: the gaps between gears, the roots of teeth, the plate under a gear, so a gear lying on a larger one shows by its edge. Turn it off if the window stutters on a slower Mac.")
+                note("Ambient occlusion darkens the light where nearby parts close a point in: the gaps between gears, the roots of teeth, the plate under a gear, so a gear lying on a larger one shows by its edge. Shadows are cast from the studio's softbox and two lamps, soft as wide lights cast them. Turn either off if the window stutters on a slower Mac.")
             }
             Section {
                 Slider(value: Binding(get: { viewer.exploded.amount }, set: { run(.explode(ExplodedView(amount: $0))) }),

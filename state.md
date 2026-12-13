@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (step 59 done)
+Updated: 2026-12-13 (step 60 done)
 
 Last workflow retro: 2026-12-12.
 
@@ -29,10 +29,12 @@ Keeping it short without losing anything:
 
 - Batch 7 (v0.7), "Ready for release", closed at step 57 when materials and light moved before
   the release (owner, 2026-12-13). Now: batch 8, "Materials and light" (`v0.8`, steps 58–63);
-  next is step 60, shadows; then batch 9, the release (`v1.0`, step 64) (`docs/plan.md`).
-- Step 59, ambient occlusion: done ([lighting.md](docs/features/lighting.md)). Split from the
-  lighting step: shadows are step 60, later steps renumbered by one; the reflection capture
-  dropped (owner, 2026-12-13). Not seen on an M1: the cost is measured on the M4 Max only.
+  next is step 61, materials (which now also reconsiders `darkBronze`); then batch 9, the
+  release (`v1.0`, step 64) (`docs/plan.md`).
+- Step 60, shadows: done ([lighting.md](docs/features/lighting.md)); the reference pictures are
+  drawn all bronze (owner, 2026-12-13). Not checked by eye: shimmer while cranking in the window.
+- Step 59, ambient occlusion: done ([lighting.md](docs/features/lighting.md)). Neither it nor
+  the shadows seen on an M1: costs measured on the M4 Max only.
 - Step 58, materials research: done. What the parts were made of is in `docs/research.md`,
   "Materials and workmanship"; step 61 was rewritten from it (measured colors, iron pins, turning
   rings on arbors only, every plate the same bronze).

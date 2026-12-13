@@ -33,7 +33,7 @@ Options: `--from` and `--to` (both needed, the command-line date form), `--durat
 `1/2`, `-1` too), `--caption on|off` (on), `--credit on|off` (on: the credit under the date
 and the record in the file, [export-credit.md](export-credit.md)), and every setting `--render` takes (`--plates`,
 `--pointer-reset` with `--last-reset`, `--leap-step` with `--last-leap-step`, `--moon-phase` with `--sun-distance`, `--calendar-ring`, `--planet-calibration`,
-`--dragon-hand`, `--moon-cylinder`, `--knob`, `--anchor`, `--train`, `--colors`, `--hypothetical`, `--labels`, `--lettering greek|english`, `--occlusion on|off`), and `--explode <amount>` or
+`--dragon-hand`, `--moon-cylinder`, `--knob`, `--anchor`, `--train`, `--colors`, `--hypothetical`, `--labels`, `--lettering greek|english`, `--occlusion on|off`, `--shadows on|off`), and `--explode <amount>` or
 `--explode <from>:<to>`: the parts pulled apart, or coming apart over the movie from its first frame to
 exactly its last ([exploded-view.md](exploded-view.md)), and `--cutaway half|quarter` with
 `--cut-angle <degrees>` and `--cut-open <amount>` or `--cut-open <from>:<to>`: a wedge cut away, or
@@ -84,7 +84,7 @@ second movie while one is being written.
   *orbit* × *i* ÷ *n* turns, so a whole number of turns loops without repeating a frame. It turns
   about the point the camera looks at: b1's center, or where the window was panned to.
 - **Drawing and encoding** (`Movie.write`, `MovieWriter`): each frame is drawn offscreen exactly
-  as `--render` draws it (8 shifted passes averaged, with ambient occlusion unless `--occlusion off`:
+  as `--render` draws it (8 shifted passes averaged, with ambient occlusion unless `--occlusion off` and shadows unless `--shadows off`:
   [lighting.md](lighting.md)), then the date caption and the credit added (`PictureCaption`), and handed straight to AVFoundation's
   encoder through a pixel-buffer adaptor (`MovieWriter.append` waits until the encoder is ready for each frame), or written as a PNG. The loop runs on the main
   actor and yields between frames, so the window stays usable. At 1280 × 720 a frame takes a few

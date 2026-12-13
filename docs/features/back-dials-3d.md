@@ -180,8 +180,9 @@ brackets' sides at 8.8 mm, the deepest part of the back, which the Back Cover re
 of ([case.md](case.md)).
 
 **Colors.** Pointers and the spiral pointers' brackets are a darker bronze than the plate
-(`Material.darkBronze`, but the hypothetical Callippic pointer's `darkPaleBronze`; the head caps, their pins and the shafts' ends are plain bronze): the renderer
-casts no shadows, and bronze on bronze showed only as a thin edge. Engraved lines are a dark
+(`Material.darkBronze`, but the hypothetical Callippic pointer's `darkPaleBronze`; the head caps, their pins and the shafts' ends are plain bronze): chosen when
+the renderer cast no shadows, and bronze on bronze showed only as a thin edge (step 61
+reconsiders it now that it does). Engraved lines are a dark
 matte brown (`Material.engraving`). Hypothetical parts are pale bronze, and the window's legend
 reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-view.md)).
 

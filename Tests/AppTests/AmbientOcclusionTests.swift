@@ -5,7 +5,7 @@ import Renderer
 
 /// The ambient occlusion (step 59, `ScreenSpaceOcclusion`) and the supersampled stills that came
 /// with it (`Supersampling`), on the back gearing with the plates off, where gears lie face to
-/// face (the step 34 case).
+/// face (the step 34 case). Drawn without shadows (step 60), so only the occlusion differs.
 @MainActor @Suite struct AmbientOcclusionTests {
     static let size = (width: 640, height: 400)
 
@@ -13,6 +13,7 @@ import Renderer
         let (renderer, scene) = try SharedScene.get()
         var drawn = scene.scene(at: Epoch.moment, camera: OrbitCamera(.back).camera, plates: [])
         drawn.occlusion = occlusion
+        drawn.shadows = false
         return try renderer.renderOffscreen(drawn, width: size.width, height: size.height, passes: passes)
     }
 
@@ -55,6 +56,7 @@ import Renderer
         let (renderer, scene) = try SharedScene.get()
         var drawn = scene.scene(at: Epoch.moment, camera: OrbitCamera(.back).camera, plates: [])
         drawn.occlusion = false
+        drawn.shadows = false
         // Drawn again after an occluded frame, which leaves its half-size images behind.
         _ = try Self.picture(occlusion: true)
         #expect(try renderer.renderOffscreen(drawn, width: Self.size.width, height: Self.size.height).bgraBytes
@@ -66,7 +68,7 @@ import Renderer
     @Test func renderFollowsTheOcclusionOption() throws {
         let (renderer, scene) = try SharedScene.get()
         func frame(_ extra: [String]) throws -> [UInt8] {
-            var options = try LaunchOptions.parse(["--render", "a.png", "--view", "back", "--plates", "none"] + extra).get()
+            var options = try LaunchOptions.parse(["--render", "a.png", "--view", "back", "--plates", "none", "--shadows", "off"] + extra).get()
             options.date = CalendarDate(Epoch.moment)
             return try AntikytheraMain.frame(options, width: Self.size.width, height: Self.size.height,
                                              renderer: renderer, scene: scene, passes: 1).bgraBytes

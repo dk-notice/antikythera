@@ -10,12 +10,15 @@ public struct RenderScene {
     public var cut: Cut?
     /// Whether nearby parts darken the studio's light (`ScreenSpaceOcclusion`, step 59).
     public var occlusion: Bool
+    /// Whether parts cast shadows from the studio's three brightest lights (`ShadowMaps`, step 60).
+    public var shadows: Bool
 
-    public init(camera: Camera, items: [DrawItem], cut: Cut? = nil, occlusion: Bool = true) {
+    public init(camera: Camera, items: [DrawItem], cut: Cut? = nil, occlusion: Bool = true, shadows: Bool = true) {
         self.camera = camera
         self.items = items
         self.cut = cut
         self.occlusion = occlusion
+        self.shadows = shadows
     }
 }
 
