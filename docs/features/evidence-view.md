@@ -192,7 +192,7 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 - A part that survives only in pieces is tinted whole, such as the back plate, the Main Plate, the
   Dial Plate (all but its sink's floor, split round the holes), the Parapegma Plates, the calendar ring, the pillars, the case and its battens, the
   catches, the covers, the Metonic and Exeligmos pointers. Showing exactly which pieces survive is the fragments' scans in place,
-  step 76 in [plan.md](../plan.md).
+  step 77 in [plan.md](../plan.md).
 - The back spirals' grooves and cell dividers keep their engraving color whole (classed surviving): no source found lists which
   cells of the scales survive (IAM2016 Table 4.5 boxes only the cells with glyphs read). Only their
   letters are split.

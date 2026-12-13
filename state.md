@@ -28,9 +28,9 @@ Keeping it short without losing anything:
 ## Now
 
 - Batch 7 (v0.7), "Ready for release", closed at step 57 when materials and light moved before
-  the release (owner, 2026-12-13). Now: batch 8, "Materials and light" (`v0.8`, steps 58–63);
+  the release (owner, 2026-12-13). Now: batch 8, "Materials and light" (`v0.8`, steps 58–64);
   next is step 61, materials (which now also reconsiders `darkBronze`); then batch 9, the
-  release (`v1.0`, step 64) (`docs/plan.md`).
+  release (`v1.0`, step 65) (`docs/plan.md`).
 - Step 60, shadows: done ([lighting.md](docs/features/lighting.md)); the reference pictures are
   drawn all bronze (owner, 2026-12-13). Not checked by eye: shimmer while cranking in the window.
 - Step 59, ambient occlusion: done ([lighting.md](docs/features/lighting.md)). Neither it nor
@@ -161,7 +161,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   the block beside k1 `theBlockBesideK1HitsNothing`; a gear or shaft moved in front of the Main
   Plate near d keeps `FrameTests/bridgeOverD1ClearsWhatTurnsBesideIt` passing.
 - The Renderer uses only Metal features WebGPU also has (`CLAUDE.md`, "Architecture", since
-  step 59), so step 68 can port it; a new pass or texture keeps to that list.
+  step 59), so step 69 can port it; a new pass or texture keeps to that list.
 - Every mesh the scene uploads must be closed (touching closed pieces allowed), since the cutaway
   draws each cut part's inside as its cut face, and every piece must face out (an outline's
   outer loop counterclockwise), or it lights as if seen from behind: a new shape or part must keep

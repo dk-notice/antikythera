@@ -74,7 +74,7 @@ worth keeping goes in the feature page's "Decisions".
 
 - Education piece: story, timeline, fun facts and images for lay readers. Sourced outline in
   docs/education/antikythera-education-outline.md (unverified; see its Status). Not scheduled;
-  its outline can feed step 72's cards (owner, 2026-12-07).
+  its outline can feed step 73's cards (owner, 2026-12-07).
 
 ## Tools
 
