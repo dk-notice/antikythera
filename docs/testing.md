@@ -68,7 +68,7 @@ reads the clock, every folder under `Sources/` is in the table.
   `CalendarDateTests` (Meeus both ways, every day 600 BC–AD 2200, the 1582 reform, typed forms
   and their refusals), `MainDriveTests`, `EpochTests`.
 - The trains: `BackGearingTests` and `FrontGearingTests` (each ratio against its period
-  relation), `TrainsTests` (each output's train from the crank, link by link), `CrankTests`
+  relation), `PlanetTests` (the planet trains, pin geometry and calibration), `TrainsTests` (each output's train from the crank, link by link), `CrankTests`
   (a1's turns and its clearances), `LunarTableTests` (k1/k2's pin and slot, e6's uneven turn).
 - The dials: `BackDialsTests` (each cycle closes), `MetonicCalendarTests` (the months and skipped
   days against the dial), `BackPointerTests`, `PointerResetTests`, `MoonTests`, `MoonPhaseTests`,
@@ -76,7 +76,7 @@ reads the clock, every folder under `Sources/` is in the table.
   `CalendarRingTests`, `LunarRingTests` (the 354-day ring), `DragonHandTests`, `FrontDialTests`,
   `SynodicScaleTests` and `AgeOfTheMoonScaleTests` (the ring marks where the motion puts them),
   `EclipseGlyphsTests` (F2014's 51 glyphs and every surviving one).
-- Against the sky, two-sided: `SkyTests` (Sun and Moon), `PlanetTests`, `PlanetSkyTests` and
+- Against the sky, two-sided: `SkyTests` (Sun and Moon), `PlanetSkyTests` and
   `PlanetRingSkyTests` (planets in both windows), `EclipseRecordTests` (NASA's canon),
   `ReanchorTests` and `ReanchorSkyTests` (re-anchored on the modern sky).
 - Layout and evidence: `BackLayoutTests`, `FrameTests`, `FrontLayoutTests`,
