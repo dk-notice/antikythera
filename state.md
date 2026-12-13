@@ -110,8 +110,8 @@ Keeping it short without losing anything:
   batch 7 (v1.0), "Ready for release" (`docs/plan.md`). The CT readings and pictures are in `reference/PAK2018-CT/step51/`
   (outside git; the tools' 2.2 GB volume is rebuilt with `reference/tools/mkvol.swift` in a
   scratch folder).
-  Batch 6's order, splits and renumbering (owner, 2026-12-10 and 2026-12-11) are in
-  `docs/plan.md`, batch 6. Every tweak and bug is marked with one of the light sessions planned
+  Batch 6's order (owner, 2026-12-10 and 2026-12-11) is in `docs/plan.md`, batch 6; its
+  renumberings in that file's git history. Every tweak and bug is marked with one of the light sessions planned
   before step 54 and step 58, or has moved into the step that takes it (`docs/plan.md`), except
   the GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended, owner
   OK'd, 2026-12-11 and 2026-12-12).

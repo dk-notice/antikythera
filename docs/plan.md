@@ -22,8 +22,8 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
   the batches likewise (owner, 2026-12-10). Letters (`27k`) belong to steps already built.
 - **Tweaks and bugs:** one that belongs to a planned step is marked "Planned: step N" in
   `docs/tweaks.md` or `docs/bugs.md` and named in the step; the rest are done in light sessions
-  (`/light-step`): one is planned before v0.6's checks (step 54: the pictures) and one before v1.0's (step
-  58); a batch's proposal can add one before its own.
+  (`/light-step`): one is planned before v0.6's checks (step 54), for the pictures, and one
+  before v1.0's (step 58); a batch's proposal can add one before its own.
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
   release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
   public release: the whole machine, frame, case and inscriptions included (owner, 2026-12-08).
@@ -43,13 +43,14 @@ Done: steps 25a–27k (table below), released as `v0.5`. Measured on the papers'
 NYU's PTMs, photographs or models: the editors' CT composites are better evidence, and the
 readings stay theirs (owner, 2026-12-09).
 
-## Later batches (outlines)
+## Current and later batches
 
 ### Batch 6 (v0.6) — Fidelity
 
 Every known difference between the drawn parts and the reference set
 ([research.md](research.md#the-reference-set-which-source-settles-a-part)), settled top to
-bottom, before the release batch (owner, 2026-12-10). The order builds up, so no step undoes an
+bottom, before the release batch (owner, 2026-12-10), down to no blatant errors; the rest stays
+as drawn at the lock (step 53). The order builds up, so no step undoes an
 earlier one (owner, 2026-12-10, after a review of all 226 parts in seven kinds; reordered the
 same day once step 30 found four back axes misplaced): the shared numbers first (step 30, done);
 then the back half, where things stand before what stands there: the axes, the shafts and tubes,
@@ -62,8 +63,8 @@ evidence tags after every part exists, and an audit to close. Before batch 7 bec
 line on exports (step 56) reads the evidence tags. Steps 28 to 52 before its checks, far past
 the 3–5 rule, kept together as one batch (owner, 2026-12-10), with a full `scripts/test.sh` run
 and a look at every reference picture after step 37, when the back half is done. Renumbered in
-whole numbers on 2026-12-10 (owner), and again on 2026-12-11 when the research passes added
-steps 33 and 38: that day's 33 to 36 became 34 to 37, and 37 and every later step moved up two. On 2026-12-11 again, after step 40, step 41 was added (owner) and every later step moved up one. On 2026-12-11 the fittings steps 46 and 47 were added before the audit (owner), and every later step moved up two. On 2026-12-12 batch 10, Fidelity II (steps 65–67), and steps 81 and 82 were added (recommended, owner OK'd): that day's 65 to 77 became 68 to 80, 78 became 83, and batches 10 to 12 became 11 to 13. On 2026-12-12 again step 47 was split at its proposal (recommended, owner OK'd): the crank's handle became step 48, and 48 and every later step moved up one. On 2026-12-12 again step 49 was split at its proposal (recommended, owner OK'd): the audit stays step 49, the CT checks and measured data became step 50, and every later step moved up one. On 2026-12-12 again Fidelity II moved from after Explained to straight after this batch (owner): it became batch 7 (steps 52–54, v0.7), that day's batches 7 to 9 became 8 to 10, their steps 52 to 66 became 55 to 69, and the later versions moved down one (v1.4 to v1.6 became v1.3 to v1.5). On 2026-12-12 again step 50 was split at its proposal (recommended, owner OK'd): the sizes from the papers stay step 50, the CT checks became step 51, and every later step moved up one. On 2026-12-12 again step 51's redraws were split off by its proposal's rule (recommended, owner OK'd): they became step 52, and that day's 52 and every later step moved up one. On 2026-12-12 again the design was locked (owner): Fidelity II (that day's batch 7, steps 54 to 56) and steps 84 to 86 were dropped, the lock became step 53 and the v0.6 checks step 54; that day's 57 to 83 became 55 to 81, 87 became 82, and batches 8 to 13 became 7 to 12.
+whole numbers as steps were split, added or dropped (2026-12-10 to 2026-12-12, each by the
+owner or recommended and owner OK'd); this file's git history records each renumbering.
 
 Steps 28 to 52 are done (table below); what each found is in its merge commit and on its
 feature pages.
@@ -110,7 +111,9 @@ half-built setting, every Apple silicon Mac, then the checks and the first publi
     Bronze is new: every part in bronze, the machine as it might have looked new, with a short
     note in the window's corner while it is on ("Hypothetical parts shown in bronze") and the
     inscriptions' restored letters drawn, as a complete machine had them (owner, 2026-12-10,
-    widening that day's "restored letters with the tint only"). Mark Hypothetical, today's look,
+    widening that day's "restored letters with the tint only"); they are the restored-letter
+    meshes the tint already shows, in their places, so no letter moves (step 53's lock).
+    Mark Hypothetical, today's look,
     stays the default. By Evidence is today's three tints.
   - **Hypothetical Parts: Show or Hide**, as today; Mark Hypothetical greyed out while they are
     hidden, as it then looks the same as Bronze.
@@ -217,13 +220,17 @@ views are in use (`docs/ideas.md`).
 - **60 — Portable Geometry:** our own TrueType reader in Geometry for the bundled Aegean font
   (cmap, loca/glyf with composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and
   Core Graphics; the fallback-font rescaling in `LetteringShape` removed (Aegean has every
-  letter). Small helpers on the standard library's SIMD types in place of Apple's `simd`. Every
-  reference picture with letters re-approved with the owner. Step 58's exception list emptied.
+  letter). Small helpers on the standard library's SIMD types in place of Apple's `simd`. Under
+  the lock (step 53) the letters' outlines, sizes and places don't change: the design-lock test
+  passes with the manifest unchanged, and a letter that moves is a bug in the reader, not a
+  re-approval. A reference picture that differs only by rounding is shown to the owner before
+  it is re-approved. Step 58's exception list emptied.
 - **61 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
   as plain number arrays, and our own small WASI shim in JavaScript (no JavaScriptKit).
   The front dial's depth stack and `q1Spin` (`FrontDial.swift`, `BackDialPointers.swift`, about
   100 lines of chosen depths in the App) move to Mechanism or Geometry first, so the web side
-  doesn't copy them (outside review, 2026-12-10).
+  doesn't copy them (outside review, 2026-12-10); a move only, every depth the same, so the
+  design-lock test passes with the manifest unchanged.
 - **62 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
   both look the same: checked against the Mac reference pictures within a stated tolerance, as
   two GPUs never match pixel for pixel. Our own mipmap pass, the studio image at 16-bit float,
@@ -286,7 +293,7 @@ ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
 Without ray tracing, so the Mac and web versions light the same (owner, 2026-12-10): WebGPU has
 no hardware ray tracing, and Lepine's ray tracer moved to "Not scheduled" as a possible Mac-only
 extra. Materials stay the renderer's color, metallic and roughness values, which both renderers
-share. Each step built on both versions. Five steps before its checks (six until b1's finer details moved to batch 6, now step 36).
+share. Each step built on both versions. Five steps before its checks.
 
 - **70 — Materials research:** what the parts were made of and how, added to
   `docs/research.md` with source tags: the alloy (to check: Price 1974, a simple tin bronze,
@@ -311,7 +318,9 @@ share. Each step built on both versions. Five steps before its checks (six until
 - **74 — The fragments' scans in place** (owner's idea, 2026-12-06)**,** last so they are fitted
   to the final model and lit as it is: the real fragments' scans (A, B, C, G-1, CC BY 4.0
   [NYU-FRAG], the only four scanned openly) superimposed where they belong, semi-transparent,
-  each fitted to its gears.
+  each fitted to its gears. The scans are fitted to the locked model, never the model to the
+  scans: where a scan disagrees with a drawn part, the difference is recorded as a known limit
+  on the part's feature page, unless the owner dates it a blatant error (step 53).
 - **75 — Batch-end checks and v1.3.**
 
 ### Batch 11 (v1.4) — Film
