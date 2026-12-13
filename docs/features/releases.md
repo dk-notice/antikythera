@@ -2,7 +2,7 @@
 
 ## What it does
 
-Turns a tagged version into a download that opens on any Mac with Apple silicon running the app's minimum macOS (15 after v0.7; 27 for v0.7 and earlier):
+Turns a tagged version into a download that opens on any Mac with Apple silicon running the app's minimum macOS (15 from v0.7.1; 27 for v0.7 and earlier):
 `Antikythera-v0.5.zip`, holding `Antikythera.app` signed with a Developer ID, notarized by Apple
 and stapled. The app carries its own icon (the front dial at the epoch) and its version, and a
 second script puts the zip on GitHub as a draft release.
@@ -98,7 +98,7 @@ Once per Mac, it needs:
 - Apple silicon only. M1 and M2 from v0.7 on, but not yet seen running on one: the tests run on
   an M4, so step 57 checked each GPU feature the renderer uses against Apple's tables, and v0.7
   is a pre-release for testers with M1 and M2 Macs.
-- macOS 15 or later after v0.7 (v0.7 and earlier need macOS 27), but not yet seen running on
+- macOS 15 or later from v0.7.1 (v0.7 and earlier need macOS 27), but not yet seen running on
   macOS 15: the build only proves no API newer than 15 is called; the tests run on macOS 27.
 - `CFBundleVersion` (the build number) is always 1; only the version changes between releases.
 - The icon's crop is measured on today's front view, not derived from the layout.
@@ -124,7 +124,8 @@ Once per Mac, it needs:
   in every release (step 14).
 - v0.7 is published as a GitHub pre-release (`gh release edit v0.7 --draft=false --prerelease`),
   for testers with M1 and M2 Macs before v1.0; the README's "latest release" link still opens
-  v0.6 until a full release follows (recommended, owner OK'd, 2026-12-13).
+  v0.6 until a full release follows (recommended, owner OK'd, 2026-12-13). v0.7.1, the first
+  built for macOS 15, is a pre-release too, for an M1 on macOS 15 (owner, 2026-12-13).
 - macOS 15 is the oldest supported, set in `Package.swift` and the app's `LSMinimumSystemVersion`
   (`scripts/make-app.sh`), so an M1 running macOS 15 can test it (owner, 2026-12-13). The only
   code newer than that was the movie writer's macOS 26 pixel-buffer receiver and the read-back's

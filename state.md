@@ -45,7 +45,8 @@ Keeping it short without losing anything:
   ([releases.md](docs/features/releases.md)); still to hear from them, and a failure goes in
   `docs/bugs.md`.
 - Light session, 2026-12-13: macOS 15 the minimum (owner, 2026-12-13), for an M1 on macOS 15
-  to test; not yet seen running there.
+  to test; `v0.7.1` a GitHub pre-release built for it; not yet seen running there, and a failure
+  goes in `docs/bugs.md`.
 - Next: the light session before step 58 (`/light-step`). Every tweak and bug is planned into a step or
   the light session before step 58, but the GPU-error flake, which is watched (`docs/bugs.md`,
   `docs/tweaks.md`).
