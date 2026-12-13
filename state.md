@@ -173,7 +173,8 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   the block beside k1 `theBlockBesideK1HitsNothing`; a gear or shaft moved in front of the Main
   Plate near d keeps `FrameTests/bridgeOverD1ClearsWhatTurnsBesideIt` passing.
 - Every mesh the scene uploads must be closed (touching closed pieces allowed), since the cutaway
-  draws each cut part's inside as its cut face: a new shape or part must keep
+  draws each cut part's inside as its cut face, and every piece must face out (an outline's
+  outer loop counterclockwise), or it lights as if seen from behind: a new shape or part must keep
   `CutawayTests/everyDrawnMeshIsClosed` passing.
 - Only the central arbor and what is fixed on it (b3, the Moon phase cylinder) is solid
   on the central axis: a new gear, hub, tube or plate round it needs a hole no narrower than
