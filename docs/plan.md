@@ -101,11 +101,6 @@ design lock: materials and lighting change, no part's shape, size or place
   lettering when first shown; the second, done 2026-12-13, did the US spellings, the small
   hardening and the lighter docs (recommended, owner OK'd, 2026-12-13). The GPU-error flake
   stays a watched bug, not reproduced.
-- **58 — Materials research:** what the parts were made of and how, added to
-  `docs/research.md` with source tags: the alloy (to check: Price 1974, a simple tin bronze,
-  cold-worked; Voulgaris et al. 2018, three alloys of copper, tin and lead, and which parts of
-  Fragment A differ), how plates and teeth were worked, the case's wood. The papers named here
-  come from a planning chat and are checked before anything relies on them.
 - **59 — Lighting:** ambient occlusion with specular occlusion; a key light found from the
   studio image, with a soft shadow map (then `darkBronze`, which exists only because nothing
   casts shadows, reconsidered); a reflection capture from the mechanism's center, so bronze
@@ -113,11 +108,19 @@ design lock: materials and lighting change, no part's shape, size or place
   lying face to face told apart (step 34, 2026-12-11; recommended, owner OK'd, 2026-12-12): with
   every gear but b1 solid and the same bronze, a gear on top of a larger one shows only by its
   edge from straight behind; the contact shadows and ambient occlusion should mark that edge.
-- **60 — Materials:** the bronze's color from published optical constants for step 58's alloy, not
-  chosen by eye; finishes drawn by the shaders from how each part was made (plates hammered then
-  scraped, teeth filed, oiled wood grain, lapis's gold veins, turquoise's matrix), in coordinates
-  that turn with the part; no lathe marks, as the evidence is cold-worked sheet and hand-cut
-  teeth; small per-part variation seeded from the part's name, stable for tests. No image files.
+- **60 — Materials:** the bronze's color from measured colors of polished copper-tin alloys at
+  4 and 6 % tin, bracketing the gears' bronze of about 5 % (Mödlinger et al. 2017), not chosen by
+  eye; no published optical constants exist for that alloy (step 58; recommended, owner OK'd,
+  2026-12-13). Every plate and cover the same bronze: the 15 % and tin-rich inscription
+  fragments are noted in `docs/research.md`, not drawn (owner, 2026-12-13). Pins dark iron and
+  soldered joints gray lead-tin, labeled an inference from the CT (Voulgaris et al. 2018;
+  recommended, owner OK'd, 2026-12-13). Finishes drawn by the shaders from how each part was
+  made (plates hammered then scraped, teeth filed, oiled wood grain, lapis's gold veins,
+  turquoise's matrix), in coordinates that turn with the part; faint turning rings on round
+  arbors and hubs only, as the arbors were turned between centers (Voulgaris et al. 2019),
+  while plates and gears are cold-worked sheet with hand-cut teeth (recommended, owner OK'd,
+  2026-12-13); small per-part variation seeded from the part's name, stable for tests. No image
+  files. What each part was made of: `docs/research.md`, "Materials and workmanship".
 - **61 — Age as a setting:** new (the default) and used: slight darkening in recesses and wear on
   edges, as a working instrument would have. Not "as found" (owner, 2026-12-06, confirmed
   2026-12-10: `docs/ideas.md`, "Not wanted").
@@ -400,6 +403,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 55 | The views reworked: View → Colors (Bronze, with the restored letters; Mark Hypothetical, the default; By Evidence), `colors` and `--colors` in place of `evidence` and `--evidence`; the View menu in groups, a Mechanism menu, the Settings panel in View and Mechanism tabs; the Callippic pointer in the hypothetical pointers' dark shade; the dome in every plate list ([evidence-view.md](features/evidence-view.md), [window-and-commands.md](features/window-and-commands.md)) |
 | 56 | Credit on exports: every picture written (`--render`, `--video`, `capture`, `--layout`) carries "Modern reconstruction (Freeth et al. 2021)", the hypothetical groups it draws and the alternatives chosen with their sources, and its full record and settings in the file; `--credit on\|off`, a checkbox in Export Video; the About panel credits the translations and the Aegean font ([export-credit.md](features/export-credit.md)) |
 | 57 | M1 and M2 Macs: the studio light decoded as half floats (exactly, measured), which every Apple GPU filters, on every Mac alike; the M3-only guard gone; `StudioLightTests`; the docs say Apple silicon; `v0.7` a pre-release for M1 and M2 testers (recommended, owner OK'd, 2026-12-13; [window-and-commands.md](features/window-and-commands.md), [releases.md](features/releases.md)) |
+| 58 | Materials research: the bronze (about 5 % tin, unleaded, hammered sheet annealed), the solder and iron pins, the turned arbors, the case's wood (species unknown) and measured colors of copper-tin alloys, with sources, in `docs/research.md`, "Materials and workmanship"; step 60 rewritten from it |
 
 ## Batch-end checks
 
