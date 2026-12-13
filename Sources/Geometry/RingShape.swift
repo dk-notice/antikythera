@@ -40,9 +40,10 @@ public enum RingShape {
             func bar(_ along: ClosedRange<Double>) -> Outline {
                 let a = degrees * .pi / 180
                 let out = SIMD2(sin(a), cos(a)), side = SIMD2(cos(a), -sin(a))  // clockwise from 12; side to its right
-                // Counterclockwise: back right, front right, front left, back left.
-                return Outline(outer: [out * along.lowerBound - side * half, out * along.upperBound - side * half,
-                                       out * along.upperBound + side * half, out * along.lowerBound + side * half])
+                // Counterclockwise, as `Outline` needs (traced clockwise the arm was inside-out and
+                // lit pale until 2026-12-13): inner right, outer right, outer left, inner left.
+                return Outline(outer: [out * along.lowerBound + side * half, out * along.upperBound + side * half,
+                                       out * along.upperBound - side * half, out * along.lowerBound - side * half])
             }
             mesh.append(Extrusion.mesh(of: bar(from...to), thickness: layer).moved(byZ: Float(-armDrop)))
             if armDrop > 0 {

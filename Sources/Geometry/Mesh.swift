@@ -77,4 +77,37 @@ extension Mesh {
         }
         return problems
     }
+    /// The volume of each piece that is inside-out, its triangles facing in (an outline traced
+    /// the wrong way round, as the planet rings' arms were until 2026-12-13): it lights as if
+    /// seen from behind. A piece is the triangles joined by shared corners, matched by position
+    /// as in `edgeProblems`; each piece's volume comes by the divergence theorem, negative when
+    /// it faces in. Empty means every piece faces out.
+    public func insideOutPieces() -> [Double] {
+        var piece: [Int] = []
+        func root(_ i: Int) -> Int {
+            var i = i
+            while piece[i] != i { piece[i] = piece[piece[i]]; i = piece[i] }
+            return i
+        }
+        var ids: [SIMD3<Int32>: Int] = [:]
+        let corner = indices.map { index -> Int in
+            let key = SIMD3<Int32>((positions[Int(index)] * 100_000).rounded(.toNearestOrEven))  // 10 nm grid
+            if let existing = ids[key] { return existing }
+            ids[key] = ids.count
+            piece.append(ids.count - 1)
+            return ids.count - 1
+        }
+        for t in 0..<triangleCount {
+            let a = root(corner[3 * t])
+            for k in 1..<3 { piece[root(corner[3 * t + k])] = a }
+        }
+        var volumes: [Int: Double] = [:]
+        for t in 0..<triangleCount {
+            let p = (0..<3).map { SIMD3<Double>(positions[Int(indices[3 * t + $0])]) }
+            let cross = SIMD3(p[1].y * p[2].z - p[1].z * p[2].y, p[1].z * p[2].x - p[1].x * p[2].z,
+                              p[1].x * p[2].y - p[1].y * p[2].x)
+            volumes[root(corner[3 * t]), default: 0] += (p[0] * cross).sum() / 6
+        }
+        return volumes.values.filter { $0 < -1e-9 }.sorted()
+    }
 }

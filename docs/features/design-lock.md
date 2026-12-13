@@ -43,7 +43,7 @@ scripts/test.sh DesignLockTests                               # compare it with 
 `--design-manifest` takes no other option: it always describes the lock's model. When the test
 fails it lists each changed part, the stored line and the drawn one, and writes the drawn
 model's manifest to `build/design-manifest.txt`. If the change is meant and the owner agrees
-(a blatant error fixed by the owner's dated decision, or a rename), copy that file over the
+(a blatant error fixed by the owner's dated decision, a rename, or a fix that changes only how a part is measured, as when the planet rings' inside-out arms were turned the right way out and their volume rose: owner, 2026-12-13), copy that file over the
 stored one and commit it with the change. A change shared by every setting is listed once,
 under the default.
 
@@ -63,8 +63,8 @@ What each number catches:
   part moved or resized. At the epoch, so a train that turns differently moves its parts' boxes
   too.
 - **The triangles:** a part re-cut, a tooth or a hole added or taken away.
-- **The volume** (the signed volume of the triangles, exact for a closed mesh, as every drawn
-  mesh is): a wall or hole changed inside the same box.
+- **The volume** (the signed volume of the triangles, exact for a closed mesh facing out, as every drawn
+  mesh is: `CutawayTests/everyDrawnMeshIsClosed`): a wall or hole changed inside the same box.
 
 The test reads the stored file back into tables, fills each section in from the default, and
 compares part by part: counts exactly, boxes and volume within 0.011 (a hundredth plus a little,

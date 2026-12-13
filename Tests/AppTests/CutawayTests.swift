@@ -10,6 +10,8 @@ import simd
     /// Every mesh the scene uploads is closed: one closed shell, or several touching (the drilled
     /// calendar ring's wedges). The cut relies on it: where a part is cut, the inside of its far
     /// wall shows through as the cut face, so a hole in a mesh would show as a hole in the cut face.
+    /// And every piece faces out: an inside-out one lights as if seen from behind (the planet
+    /// rings' arms showed pale until 2026-12-13).
     @Test func everyDrawnMeshIsClosed() throws {
         let renderer = try FrameRenderer()
         let scene = try MechanismScene(renderer: renderer)
@@ -34,6 +36,11 @@ import simd
             }
         }
         #expect(open.isEmpty, "\(open.count) open meshes:\n\(open.joined(separator: "\n"))")
+        let insideOut = renderer.uploadedHandles.compactMap { handle -> String? in
+            let pieces = renderer.uploadedMesh(handle).insideOutPieces()
+            return pieces.isEmpty ? nil : "\(names[handle] ?? "unnamed \(handle)"): \(pieces.count) pieces, e.g. \(pieces[0]) mm³"
+        }
+        #expect(insideOut.isEmpty, "\(insideOut.count) meshes with inside-out pieces:\n\(insideOut.joined(separator: "\n"))")
     }
 
     /// Along the central axis, only the central arbor and what is fixed on it is solid: every
