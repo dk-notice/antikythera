@@ -45,9 +45,20 @@ guard format == "PTM_FORMAT_RGB" || format == "PTM_FORMAT_LRGB" else {
     print("relight-ptm reads PTM_FORMAT_RGB and PTM_FORMAT_LRGB only, not \(format)")
     exit(1)
 }
-let width = Int(lines[2])!, height = Int(lines[3])!
-let scale = lines[4].split(separator: " ").map { Double($0)! }
-let bias = lines[5].split(separator: " ").map { Double($0)! }
+// The header's numbers, and the file long enough for the pixels it promises, checked before any
+// byte is read: a short or damaged file is refused, not read past its end.
+let scale = lines[4].split(separator: " ").compactMap { Double($0) }
+let bias = lines[5].split(separator: " ").compactMap { Double($0) }
+guard let width = Int(lines[2]), let height = Int(lines[3]), (1...100_000).contains(width),
+      (1...100_000).contains(height), scale.count == 6, bias.count == 6 else {
+    print("\(args[1]) has a damaged header: its size, scales or biases don't read")
+    exit(1)
+}
+let bytesPerPixel = format == "PTM_FORMAT_RGB" ? 3 * 6 : 6 + 3  // three polynomials, or one and a color
+guard data.count - offset >= width * height * bytesPerPixel else {
+    print("\(args[1]) is shorter than its header says: \(data.count - offset) bytes for \(width)x\(height) pixels")
+    exit(1)
+}
 let terms = [lu * lu, lv * lv, lu * lv, lu, lv, 1.0]
 
 /// One pixel's polynomial, its six coefficient bytes starting at `p`, under the light.
@@ -84,7 +95,13 @@ data.withUnsafeBytes { (raw: UnsafeRawBufferPointer) in
 }
 let context = CGContext(data: &out, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
                         space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
-let destination = CGImageDestinationCreateWithURL(URL(fileURLWithPath: args[2]) as CFURL, UTType.png.identifier as CFString, 1, nil)!
+guard let destination = CGImageDestinationCreateWithURL(URL(fileURLWithPath: args[2]) as CFURL, UTType.png.identifier as CFString, 1, nil) else {
+    print("couldn't write \(args[2])")
+    exit(1)
+}
 CGImageDestinationAddImage(destination, context.makeImage()!, nil)
-CGImageDestinationFinalize(destination)
+guard CGImageDestinationFinalize(destination) else {
+    print("couldn't write \(args[2])")
+    exit(1)
+}
 print("wrote \(width)x\(height)")
