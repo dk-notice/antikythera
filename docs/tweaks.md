@@ -13,5 +13,4 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   turns flaky.
 - **`ExportCreditTests` leaves its temporary folder** (2026-12-13, code review of the light
   session): `antikythera-credit-tests-<pid>` is never removed; give it `MovieTests`' cleanup (a
-  class whose `deinit` removes the folder). The user's temporary folder also holds about 324
-  `antikythera-movie-tests-*` folders from runs before `MovieTests` cleaned up.
+  class whose `deinit` removes the folder).
