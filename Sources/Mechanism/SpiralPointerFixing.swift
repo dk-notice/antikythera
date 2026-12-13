@@ -75,6 +75,15 @@ public enum SpiralPointerFixing {
     /// At its tip the bar turns down to the plate, as the section draws it: a block this long
     /// along the pointer, centered on the guiding pin, ending `standOff` from the plate.
     public static let tipLength = 2.4  // measured [ASCE2014 Fig. 5]
+    /// The guiding pin under the tip, running in the slot: a stem 0.75 ± 0.1 mm wide and 2.2 ±
+    /// 0.15 long from the tip's foot, centered under it, scaled on [ASCE2014 Fig. 5] by its own
+    /// 2.300, 3.300 and 1.500 (step 51; until step 52 a 1.0 mm square, 1.3 long, chosen). With
+    /// the tip `standOff` from the plate, it reaches 1.9 mm into the 2.0 mm plate's slot.
+    public static let guidingPinWidth = 0.75  // measured on [ASCE2014 Fig. 5] (step 51)
+    public static let guidingPinLength = 2.2  // measured on [ASCE2014 Fig. 5] (step 51)
+    /// How far the guiding pin reaches into the slot, below the plate's back face.
+    public static var guidingPinDepth: Double { guidingPinLength - standOff }
+
     /// The "horizontal arrow-shaped cylindrical pin ... for precisely pointing at the divisions",
     /// "right above the guiding pin" [ASCE2014 §2.1]: through the tip, pointing outwards, a
     /// cylinder ending in a cone.

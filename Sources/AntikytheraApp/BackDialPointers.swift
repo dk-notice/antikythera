@@ -25,8 +25,6 @@ struct BackDialPointers {
     /// The thickest small pointer, so none reaches into the plate or the spiral pointers.
     static let smallThickness = BackDialLayout.subsidiaryDials.map { BackDialLayout.pointerSize(of: $0).thickness }.max()!
     static var smallMiddle: Double { plateBack - gap - smallThickness / 2 }
-    /// The follower pin: 1.0 mm square in the 1.5 mm slot.
-    static let pinWidth = 1.0  // chosen: not published (step 5b)
 
     private let small: [(dial: BackDialLayout.SubsidiaryDial, mesh: MeshHandle)]
     private let spiral: MeshHandle
@@ -42,8 +40,9 @@ struct BackDialPointers {
                                                               tail: BackDialLayout.smallPointerTail,
                                                               hubRadius: BackDialLayout.smallPointerHubRadius)))
         }
-        spiral = try renderer.upload(PointerShape.spiralMesh(size: BackDialLayout.spiralPointer, pinWidth: Self.pinWidth,
-                                                             pinDepth: BackLayout.plateThickness / 2))
+        spiral = try renderer.upload(PointerShape.spiralMesh(size: BackDialLayout.spiralPointer,
+                                                             pinWidth: SpiralPointerFixing.guidingPinWidth,
+                                                             pinDepth: SpiralPointerFixing.guidingPinDepth))
         shaftEnds = try Dictionary(uniqueKeysWithValues: [BackDialLayout.metonic, BackDialLayout.saros].map {
             ($0.axis, try renderer.upload(SpiralPointerFixingShape.shaftEnd(onAxis: $0.axis)))
         })

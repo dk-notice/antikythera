@@ -6,10 +6,11 @@ import Testing
 /// supplement describes it [F2021-SI §5.4], its end and pin inside the Strap, and the rivets in
 /// the metal of both the disk and r1.
 @Suite struct FragmentDTests {
-    /// "This end of the arbor is smaller than the round central section": the square's corners
-    /// lie inside the round section, and the arbor changes from square to round inside the gear.
+    /// "This end of the arbor is smaller than the round central section": narrower across its
+    /// flats (on the paper's slices its corners reach a little past the round section, so they
+    /// aren't held inside it since step 52), and the arbor changes from square to round inside the gear.
     @Test func theSquaredEndIsCutFromTheRoundArbor() {
-        #expect(FragmentD.squareSide * 2.squareRoot() <= FragmentD.roundDiameter)
+        #expect(FragmentD.squareSide < FragmentD.roundDiameter)
         let gear = FrontGearLayoutTests.layerSpan(.venusGears), disk = FrontGearLayoutTests.layerSpan(.venusDisk)
         #expect(FragmentD.squareSpan.lowerBound == disk.lowerBound, "flush with the disk's back face")
         #expect(FragmentD.squareSpan.upperBound > gear.lowerBound && FragmentD.squareSpan.upperBound < gear.upperBound)

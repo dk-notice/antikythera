@@ -58,7 +58,7 @@ final class MechanismScene {
     /// The back dials' words, the eclipse glyphs' and the rest, in each language (step 27h):
     /// drawn with the back plate, in the language shown.
     private let backDialWords: [LetteringLanguage: [(part: Part, material: Material, name: String)]]
-    /// b1's brackets on the Main Plate: one mesh, and each bracket's turn from 12 o'clock (step 22).
+    /// b1's brackets on the Main Plate: each one's mesh, built at 12 o'clock, and its turn from there (step 22).
     private let brackets: [(mesh: MeshHandle, angle: Double)]
     /// The back dials' pointers, each with its dial's name, and where its middle sits front to
     /// back; placed for each moment (`BackDialPointers`).
@@ -259,8 +259,7 @@ final class MechanismScene {
         // The frame (`Frame`, step 22): the Main Plate, b1's brackets (each built at 12 o'clock
         // and turned to its place) and spacers, and the spacer under d2, all with the Main Plate.
         let mainPlate = Part(mesh: try renderer.upload(FrameShape.mainPlate()), offset: SIMD3(0, 0, Float(BackLayout.mainPlateMiddle)))
-        let b1Bracket = try renderer.upload(FrameShape.bracket())
-        brackets = Frame.brackets.map { (b1Bracket, $0.direction * .pi / 180) }
+        brackets = try Frame.brackets.map { (try renderer.upload(FrameShape.bracket($0)), $0.direction * .pi / 180) }
         func strip(_ from: Double, _ to: Double, _ radii: ClosedRange<Double>, _ span: ClosedRange<Double>,
                    at center: PlanePoint) throws -> Part {
             Part(mesh: try renderer.upload(FrameShape.strip(from: from, to: to, radii: radii, thickness: span.upperBound - span.lowerBound)),
@@ -270,7 +269,7 @@ final class MechanismScene {
             (try strip($0.from, $0.to, $0.radii, Frame.spacerSpan, at: BackLayout.axis("b").position), Material.bronze, "b1 spacer")
         }
         let arc = Frame.dSpacerArc
-        let dSpacer = try strip(arc.from, arc.to, Frame.dSpacerRadii, Frame.dSpacerSpan, at: BackLayout.axis("d").position)
+        let dSpacer = try strip(arc.from, arc.to, Frame.dSpacerRadii, Frame.dSpacerSpan, at: Frame.dSpacerCenter)
         // The bridge over d1 (`BridgeOverD1`, step 47): its two supports on the plate, and its
         // lost top with a leg down onto each support's insert, each built in place.
         func bridgePiece(along: ClosedRange<Double>, across: ClosedRange<Double>, _ span: ClosedRange<Double>) throws -> Part {

@@ -37,7 +37,7 @@ import Testing
                         - FrontGearLayout.spokeDirection(bearing.spoke).truncatingRemainder(dividingBy: 360)) < 1e-9, "\(name)")
             #expect(arbor.span.lowerBound <= -FrontGearLayout.b1Front + 1e-9, "\(name)'s arbor through b1")
             // The hole stays inside the spoke, with metal either side.
-            #expect(bearing.diameter < GearSpec.b1.spokeWidth! - 2, "\(name)")
+            #expect(bearing.diameter < GearSpec.b1.spokeWidth(bearing.spoke) - 2, "\(name)")
         }
     }
 

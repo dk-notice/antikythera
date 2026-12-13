@@ -144,7 +144,7 @@ import Testing
     /// brackets stand just outside b1: the rails behind the Parapegma Plates lie beyond all of
     /// them.
     @Test func railsLieBeyondEverythingOnB1() {
-        let reach = max(GearSpec.b1.tipRadius, FrontLayout.circularPlateRadius, Frame.bracketFoot.upperBound)
+        let reach = max(GearSpec.b1.tipRadius, FrontLayout.circularPlateRadius, Frame.brackets.map(\.footOuter).max()!)
         #expect(Case.railY.lowerBound - Case.bearingPast >= reach + Self.clearance)
     }
 }

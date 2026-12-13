@@ -28,12 +28,45 @@ import Mechanism
     }
 
     /// Spokes A to D at 1, 4, 7 and 10 o'clock seen from the front [F2021-SI §5.1]: metal along
-    /// each, open midway between them.
+    /// each, open midway between them, and each as wide as its own measure (B and D wider than A
+    /// and C since step 52), at the hub's end and the rim's.
     @Test func spokesPointAt1And4And7And10OClock() {
-        for hour in [1, 4, 7, 10] {
+        for (k, hour) in [1, 4, 7, 10].enumerated() {
             #expect(isMaterial(at: 20, hour: Double(hour)), "spoke at \(hour) o'clock")
             #expect(!isMaterial(at: 35, hour: Double(hour) + 1.5), "opening after \(hour) o'clock")
+            let half = GearSpec.b1.spokeWidth(k) / 2
+            for r in [12.0, 50.0] {
+                for side in [-1.0, 1.0] {
+                    #expect(isMaterial(spokePoint(r, hour: Double(hour), across: side * (half - 0.05))), "spoke \(k) at \(r) mm")
+                    #expect(!isMaterial(spokePoint(r, hour: Double(hour), across: side * (half + 0.05))), "spoke \(k) at \(r) mm")
+                }
+            }
         }
+    }
+
+    /// Each opening between the spokes is a simple loop: no two of its edges cross, so where two
+    /// sides meet outside the hub (B and D wider than A and C, step 52) the opening ends in their
+    /// corner, and the metal there is solid.
+    @Test func spokeOpeningsDontCrossThemselves() {
+        let openings = GearShape.windows(.b1, .b1)
+        for (k, loop) in openings.enumerated() {
+            let n = loop.count
+            for i in 0..<n {
+                for j in stride(from: i + 2, to: n, by: 1) where !(i == 0 && j == n - 1) {
+                    #expect(!Self.cross(loop[i], loop[(i + 1) % n], loop[j], loop[(j + 1) % n]), "opening \(k): edges \(i) and \(j)")
+                }
+            }
+        }
+        // Between Spokes A and B, on the line halfway, 10 mm out: inside where their sides meet.
+        #expect(isMaterial(at: 10, hour: 2.5))
+    }
+
+    /// Whether segments pq and rs cross at a point inside both.
+    static func cross(_ p: SIMD2<Double>, _ q: SIMD2<Double>, _ r: SIMD2<Double>, _ s: SIMD2<Double>) -> Bool {
+        func side(_ a: SIMD2<Double>, _ b: SIMD2<Double>, _ c: SIMD2<Double>) -> Double {
+            (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)
+        }
+        return side(p, q, r) * side(p, q, s) < -1e-12 && side(r, s, p) * side(r, s, q) < -1e-12
     }
 
     /// Each measured feature sits on metal (its corners, for the flats), and the round holes in
@@ -108,7 +141,7 @@ import Mechanism
     /// Spoke C's ring is wider than the spoke (step 36): what is drawn of it lies outside the
     /// spoke's sides and inside the ring's circle, both sides alike, and faces outwards.
     @Test func spokeCsRingStandsOutPastTheSpokesSides() throws {
-        let ring = GearSpec.spokeCRing, half = try #require(GearSpec.b1.spokeWidth) / 2
+        let ring = GearSpec.spokeCRing, half = GearSpec.b1.spokeWidth(2) / 2
         #expect(ring.diameter / 2 > half && ring.belowFront > 0 && ring.belowFront < GearSpec.b1.thickness)
         let ears = GearShape.ringEars(radius: ring.diameter / 2, spokeWidth: 2 * half, thickness: 1)
         for p in ears.positions {

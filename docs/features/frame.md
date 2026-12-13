@@ -59,10 +59,14 @@ arbors stay.
   from 12 o'clock seen from the front, measured on Fragment A's CT to ± 1.5°
   ([research.md](../research.md#dimensions-and-rendering-references), "Depths and places on the
   CT"; step 33). There is no spacer at the top, where m1 turns, and no bracket on the right,
-  where a1 meets b1. Each bracket is a foot riveted to the plate 0.4 mm outside b1's tips, 6 mm
-  wide and 6 mm deep, standing up past b1 (sizes chosen). A 1.0 mm lip on top reaches in over
-  b1's teeth to 0.4 mm outside its root circle. The lip clears the long pillars, whose outer
-  faces are flush with that circle, and a1's tips. Rivets aren't drawn.
+  where a1 meets b1. Each is "shaped like an h" [P1974 p.28], as the CT has it (step 52): a
+  foot 6.0 mm wide and 4.2 mm tall lying on the plate along the radius, from 0.4 mm outside
+  b1's tips out to its end on the CT (76.4, 72.4, 81.0 and 78.0 mm in the order above), with
+  the rivets the CT shows on its center line, 2.0 mm across (two each, one on the bracket at
+  66.5°); an upright 1.8 mm thick at the foot's inner end, standing up past b1; and on it a
+  1.4 mm lip reaching in over b1's teeth to 0.4 mm outside its root circle. The lip clears the
+  long pillars, whose outer faces are flush with that circle, and a1's tips. The lower-left
+  bracket's upright and lip are lost; drawn as the others'.
 - **b1's spacers** (`Frame.spacers`): five arcs in one ring, end to end, under the inner edge
   of b1's 7.8 mm rim and reaching inside it, as on the CT (51 to 58 mm from b there), from the
   Main Plate's front face to b1's back face (4.05 mm; 2.8 to 4 on the CT). The three riveted
@@ -73,9 +77,11 @@ arbors stay.
   (255°–310° and 280°–332°); since the strips lie in one ring, each pair is drawn meeting at
   the middle of its overlap. The upper-left strip stops at 329°, 3° short of its reading, to
   clear m1: at 332° it came within 0.3 mm of m1's teeth.
-- **d2's spacer** (`Frame.dSpacerRadii`, `dSpacerArc`): a ring 24.6–27.6 mm out from d, under
-  d2's rim, from the Main Plate's back face to d2's front face (1.42 mm). It is open 100° towards e, where
-  e1 turns beside it [F2021-SI Fig. S16c]. Its radii, the opening's width and its side are chosen.
+- **d2's spacer** (`Frame.dSpacerCenter`, `dSpacerRadii`, `dSpacerArc`): a flat ring under d2,
+  from the Main Plate's back face to d2's front face (1.42 mm), open towards e, where e1 turns
+  beside it [F2021-SI Fig. S16c]. As the CT has it (step 52): its edges are circles 16.5 and
+  24.9 mm round a center of its own, 2.9 mm from d towards 240°, and it is open 141°, the
+  opening's middle on the direction to e (44° on the CT, e at 41°).
 - **The bridge over d1** (`BridgeOverD1`, step 47): d1 "is fixed in place and retained
   against becoming disengaged [...] by means of a bridge which has been erected on a pair of
   rectangular supports which flank the small wheel. The top of the bridge is now lacking and only
@@ -126,15 +132,16 @@ arbors stay.
 
 - Where two spacers' readings on the CT overlap (5° on the right, 30° on the left), where they
   meet is chosen: the middle of the overlap. The lower spacer's ends are the least sure on the CT.
-- The brackets' sizes and the spacers' widths within their measured ranges are chosen. No
-  rivets are drawn. Step 51 measured the brackets on the CT: as wide as drawn
-  (`FragmentACTReadingsTests`), but each a block lying on the plate, its foot 8.5 to 16 mm long
-  with two rivets, an upright at its inner end and a lip reaching in to 60 to 63 mm, 1.2 to
-  1.7 mm thick, Price's "shaped like an h" [P1974 p.28]; drawn 6 mm, a lip to 64.2 mm, 1.0 mm
-  thick. Step 52 redraws them (docs/research.md, "The CT checks").
-- d2's spacer, measured in step 51, is 16.5 to 24.9 mm from a center of its own 2.9 mm from d,
-  open 141°, 1.7 mm thick; its thickness agrees (`FragmentACTReadingsTests`), the rest is
-  redrawn in step 52.
+- The spacers' widths within their measured ranges are chosen. The brackets' uprights are
+  drawn 1.8 mm thick and outside b1's tips, where the CT has them 2.3 to 5.4 mm thick with their
+  inner faces 63.9 to 65.0 mm from b, inside the tips (b1's own center has shifted 0.7 mm):
+  drawn thicker, they would cover the nearest rivets, which keep their CT places. The rivets
+  are 2.0 mm across (1.8 to 3.0 on the CT).
+- The brackets' lips stop at 64.2 mm, where on the CT they reach in to 59.8 to 62.6 mm, over
+  b1's rim: drawn so, the pillars standing on b1 would strike them as b1 turns. The fragment
+  may have bent them (recommended, owner OK'd, 2026-12-12, step 52).
+- d2's spacer is 1.42 mm thick where the CT reads 1.7 ± 0.3: the gap between the plate and d2
+  sets it.
 - The Main Plate's width keeps Wright's 158 mm [W2006 p.325], though its surviving side edge is
   76.6 ± 0.8 mm from the b–g line on the CT, which would make it about 153: a paper outranks this
   project's reading (recommended, owner OK'd, 2026-12-12, step 51). Its lower end is drawn at
@@ -165,6 +172,10 @@ arbors stay.
 - The Main Plate between m1 and m2, as [F2008-SI Fig. 14] and [F2021-SI Fig. S16f] show, not
   right behind b1 (step 22); at the depth Fragment A's CT has it, with b1's spacers and brackets
   where the CT has them (owner, 2026-12-11; step 33).
+- b1's brackets and d2's spacer as Fragment A's CT has them (step 51's readings, drawn in
+  step 52, measured on the drawn meshes by `CTRedrawsTests`), replacing chosen sizes; the
+  brackets' lips kept clear of the turning pillars, not as far in as the CT reads (recommended,
+  owner OK'd, 2026-12-12).
 - f's arbor held by the back plate, as [F2008-SI Fig. 14] draws it. Chosen in step 22, when d2
   turned in front of f and it couldn't reach the Main Plate; kept when step 31 moved the axes to
   the CT's places and d2 came to stand about 10 mm clear of f (owner, 2026-12-10).

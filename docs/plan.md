@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 51 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next is step 52 (the CT redraws); it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 52 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next are two light sessions and step 53's checks; it ends with
 `v0.6`; then batch 7, Fidelity II, which ends with `v0.7`; then batch 8, "Ready for release", which ends with `v1.0`.
 
 ## How the batches work (Part 2)
@@ -253,26 +253,17 @@ The whole machine:
   helpers; the redraws split off past about four parts; where this project's CT reading clearly
   contradicts Price 1974, the owner decides each case when it is found (owner, 2026-12-12;
   none did).
-- **52 — The CT redraws** (split from step 51, recommended, owner OK'd, 2026-12-12): the six
-  parts step 51 found differing from a choice or a lower-ranked source, each redrawn to its
-  reading and tested against it as data, with a tolerance as wide as the reading
-  ([research.md](research.md#dimensions-and-rendering-references), "The CT checks"):
-  - Spokes B and D at Price's 17.3 mm [P1974 p.28] (the CT reads D 15.8 to 16.8; B is
-    unreadable), A and C kept at 15.0; with a width for each spoke, A's test checks each of its
-    three readings at its own radius (± 0.4), not their mean with the taper as tolerance.
-  - Fragment D's arbor 4.6 mm round, its rivets 11.9 mm out and 2.0 mm across, scaled from
-    [F2021-SI Fig. S13]'s slices, over Fig. S14's computer model.
-  - The spiral pointers' guiding pin 0.75 mm wide and 2.2 mm long, centered under the tip, from
-    [ASCE2014 Fig. 5]'s dimensioned section.
-  - The two short pillars at Spoke B at their places on the CT, 12.6 mm apart, and the pair at
-    Spoke D mirrored (none survives there); what that does to the Strap's width (25.3 mm
-    [F2021-SI p.36], "based on the separation of the short pillars") and the gears under it is
-    settled at the step's proposal.
-  - b1's four brackets as the CT has them: a foot 8.5 to 16 mm long with two rivets, an upright
-    at its inner end and a lip reaching in to about 60 to 63 mm, 1.2 to 1.7 mm thick.
-  - The spacer under d2: 16.5 to 24.9 mm from a center of its own 2.9 mm from d, open 141°
-    towards e, 1.7 mm thick.
-  - It rescores [accuracy.md](accuracy.md)'s measure 2 from what steps 50 to 52 measured.
+- **52 — The CT redraws** (split from step 51, recommended, owner OK'd, 2026-12-12): done
+  (table below). The six parts step 51 found differing from a choice or a lower-ranked source,
+  each redrawn to its reading and measured on its drawn mesh (`CTRedrawsTests`) or its layout
+  (`FragmentACTReadingsTests`, `GearShapeTests`). Decided at its proposal (recommended, owner
+  OK'd, 2026-12-12): the Strap kept 25.3 mm wide [F2021-SI p.36], the pillars standing inside
+  it; the brackets' lips not as far in as the CT reads, where the turning pillars would strike
+  them; Spoke A's 25 mm reading (15.9) kept by FJ2012's 15.0, the test checking 35 and 45 mm.
+  Found in building: the short pillar nearer b stands 56.0 mm out on the CT, inside FJ2012's
+  rim, so it is moved out 2.2 mm onto the drawn rim (one more sign for the CT's 50.7 mm rim,
+  for batch 7); the brackets' uprights drawn 1.8 mm thick so the CT's rivets clear them; Fragment
+  D's square's corners now stand past its 4.6 mm round section, as on the slices.
 - **Two light sessions before step 53** (recommended, owner OK'd, 2026-12-11; split in two,
   recommended, owner OK'd, 2026-12-12), `/light-step`, not numbered steps, in this order:
   - **The first, code:** what `docs/tweaks.md` marks "Planned: the first light session before
@@ -295,6 +286,11 @@ for v1.0; parts not moved about once the web version exists). Before Real light 
 [accuracy.md](accuracy.md): when the next item would take a session for less than a point, or
 what is left has no evidence. Outlines; the batch's proposal settles the details.
 
+- Owner asked (2026-12-12), not yet agreed: whether the work is going in circles. Batch 6 grew
+  from 3–5 steps to 25, and its last steps each split at their proposal, for a point or two on
+  measure 2 at millimeter scale. Recommended at step 52: decide at this batch's proposal whether
+  it runs at all, or smaller (only parts a visitor sees, a fixed number of sessions).
+
 - **54 — The free picks ranked:** no code. Every chosen number on a surviving or reconstructed
   part that step 49's count lists, ranked by how much it shows (a part seen from the front over
   one hidden behind a plate) and by whether any evidence exists for it (the CT, a paper not yet
@@ -313,6 +309,9 @@ what is left has no evidence. Outlines; the batch's proposal settles the details
   [W2006 pp.324–325]; step 51 read the end on the CT 95.0 ± 1.0 mm below b, 15.5 mm below g,
   where it is drawn at 164.5 (chosen, as tall as the back plate). A case wall there would cut
   through the Saros dial, so what held the back plate below it is the open question.
+  A candidate for the list (step 52): b1's rim, whose inner edge the CT puts at 50.7 mm where
+  FJ2012's 56.0 is drawn; the surviving short pillar standing 56.0 mm out needs metal inside
+  56.0, so it is drawn 2.2 mm out from its place.
 - **56 — Batch-end checks and v0.7.**
 
 ### Batch 8 (v1.0) — Ready for release
@@ -650,6 +649,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 49 | The parts audit: 255 parts read against the reference set, kind by kind ([testing.md](testing.md#the-parts-audit)); sources found for numbers tagged by a render (the zodiac's zero [IAM2016 §3.2, §3.9], the front module [F2021-SI p.37], the plates' 2.0 mm [P1974 p.20]); sizes following a render tagged chosen; the Moon phase cylinder compared with Carman & Di Cocco's CT sizes, twelve chosen for step 50; the case's walls at Price's 6.0 mm and the Main Plate's single CT sheet decided; the chosen numbers sorted; accuracy rescored (recommended, owner OK'd, 2026-12-12) |
 | 50 | Sizes from the papers: the front pins 1 mm and the slots their minimum length plus 0.2 mm, the Circular Plate's hole 40 mm [FJ2012 §4.2]; b1's disk 1.1 mm (CT); the walls 6.0 mm [P1974 p.15] and the battens against the Main Plate's edges [W2006 p.324]; the Metonic months 1.2 mm [FJ2012 §1] and Fragment F's lines 2.0 mm [IAM2016 §4.4]; twelve of the Moon phase cylinder's sizes from Carman & Di Cocco's CT times 0.9 [CDC2016 §1]; k2's slot 1.64 mm; the sizes measured on the drawn parts (`PublishedSizesTests`) |
 | 51 | The CT checks, no part moved: step 49's list read on Fragment A's CT and published slices ("The CT checks" in research.md); what agrees tested as data (`FragmentACTReadingsTests`); six redraws split off as step 52, the Main Plate's lower end to batch 7, six readings that differ from a higher-ranked paper kept by the ranking; the Games dial not in the scan |
+| 52 | The CT redraws: Spokes B and D at Price's 17.3 mm; the short pillars at their places on Fragment A's CT, the Strap kept 25.3 mm; b1's brackets with their feet, rivets, uprights and 1.4 mm lips; the spacer under d2 round its own center, open 141°; Fragment D's arbor 4.6 mm round and rivets 11.9 mm out; the spiral pointers' guiding pin 0.75 × 2.2 mm (`CTRedrawsTests`; [frame.md](features/frame.md), [front-gearing.md](features/front-gearing.md), [main-drive-wheel.md](features/main-drive-wheel.md), [back-dials-3d.md](features/back-dials-3d.md)) |
 
 ## Batch-end checks
 

@@ -47,34 +47,62 @@ public enum Frame {
 
     // MARK: b1's brackets
 
-    /// A bracket riveted to the Main Plate's front face outside b1's teeth, standing up past b1's
-    /// rim; a lip on its top reaches in over b1's teeth and holds b1 down.
+    /// A bracket riveted to the Main Plate's front face outside b1's teeth, "shaped like an h"
+    /// [P1974 p.28]: a foot lying on the plate, along the radius, an upright at its inner end
+    /// standing beside b1's teeth, and a lip on the upright's top reaching in over b1's teeth,
+    /// holding b1 down. Its foot and rivets as Fragment A's CT has them (step 51,
+    /// docs/research.md, "The CT checks"; until step 52 a plain block with a lip, chosen).
     public struct Bracket: Sendable, Equatable {
         public let name: String
         /// Degrees clockwise from 12 o'clock, seen from the front: the bracket's middle.
         public let direction: Double
+        /// How far out from b1's center the foot ends.
+        public let footOuter: Double
+        /// The rivets through the foot, on its center line: each one's distance from b1's center.
+        public let rivets: [Double]
     }
 
     /// The four brackets, by their directions on Fragment A's CT (± 1.5°): upper left, right
-    /// above a1, right below it, lower left.
-    public static let brackets: [Bracket] = [303.5, 66.5, 116.0, 234.0].enumerated().map { k, direction in
-        Bracket(name: "b1 bracket \(k + 1)", direction: direction)  // measured on the CT [PAK2018] (step 33)
-    }
+    /// above a1, right below it, lower left. Each foot's outer end and its rivets as read on the
+    /// CT (the dense metal's end where the crust runs on); the one at 66.5° shows one rivet, its
+    /// second hole not seen. The lower left bracket's upright and lip are lost, drawn as the others'.
+    public static let brackets: [Bracket] = [
+        Bracket(name: "b1 bracket 1", direction: 303.5, footOuter: 76.4, rivets: [68.6, 73.6]),
+        Bracket(name: "b1 bracket 2", direction: 66.5, footOuter: 72.4, rivets: [69.2]),
+        Bracket(name: "b1 bracket 3", direction: 116.0, footOuter: 81.0, rivets: [73.6, 77.2]),
+        Bracket(name: "b1 bracket 4", direction: 234.0, footOuter: 78.0, rivets: [68.4, 74.4]),
+    ]  // directions measured on the CT [PAK2018] (step 33); feet and rivets (step 51)
 
-    /// Across the bracket (tangential): chosen.
-    public static let bracketWidth = 6.0  // chosen: not published (step 22)
-    /// The bracket's foot, out from b1's center: from 0.4 mm outside b1's tooth tips, 6 mm wide.
-    public static let bracketFoot = (GearSpec.b1.tipRadius + 0.4)...(GearSpec.b1.tipRadius + 6.4)  // chosen (step 22)
+    /// Across the bracket (tangential): 6.0 to 6.8 mm across the metal core on the CT.
+    public static let bracketWidth = 6.0  // measured on the CT [PAK2018] (step 51): 6.0–6.8
+    /// The upright, out from b1's center: from 0.4 mm outside b1's tooth tips, 1.8 mm thick, so
+    /// each rivet, at its place on the CT, clears it. On the CT the uprights' inner faces are
+    /// 63.9 to 65.0 mm from b, inside b1's tips where b1's own center has shifted 0.7 mm, and
+    /// they are 2.3 to 5.4 mm thick; drawn outside the tips, a thicker upright would cover the
+    /// nearest rivets (68.4 and 68.6 mm out).
+    public static let upright = (GearSpec.b1.tipRadius + 0.4)...(GearSpec.b1.tipRadius + 2.2)  // chosen to fit the CT's [PAK2018] rivets (step 52)
+    /// The foot's top above the Main Plate's front face: 4.0 to 4.4 mm on the CT.
+    public static let footHeight = 4.2  // measured on the CT [PAK2018] (step 51)
+    /// The rivets: 1.8 to 3.0 mm across on the CT, drawn 2.0 so the nearest clear the upright;
+    /// each head stands this far above the foot.
+    public static let rivetDiameter = 2.0  // within the CT's [PAK2018] 1.8–3.0 (step 51)
+    public static let rivetHead = 0.1      // chosen (step 52)
     /// The lip over b1's teeth reaches in to 0.4 mm outside b1's root circle, so it holds the teeth
     /// down and passes over the long pillars, whose outer faces are flush with that circle
-    /// (`FrontLayout.longPillars`), and over a1's tips (`Crank.tipsOut`).
+    /// (`FrontLayout.longPillars`), and over a1's tips (`Crank.tipsOut`). On the CT the lips
+    /// reach in to 59.8 to 62.6 mm, over b1's rim, where the pillars standing on b1 would strike
+    /// them as b1 turns: not drawn so (recommended, owner OK'd, 2026-12-12).
     public static let lipInner = GearSpec.b1.rootRadius + 0.4  // chosen (step 22)
-    public static let lipThickness = 1.0  // chosen: not published (step 22)
+    public static let lipThickness = 1.4  // measured on the CT [PAK2018] (step 51): 1.2–1.7
 
-    /// The foot's span front to back: from the Main Plate's front face to the lip's front.
-    public static var footSpan: ClosedRange<Double> { BackLayout.mainPlateFront...(FrontGearLayout.b1Front + lipThickness) }
+    /// The foot's span front to back: on the Main Plate's front face.
+    public static var footSpan: ClosedRange<Double> { BackLayout.mainPlateFront...(BackLayout.mainPlateFront + footHeight) }
+    /// The upright's span: from the Main Plate's front face to the lip's front.
+    public static var uprightSpan: ClosedRange<Double> { BackLayout.mainPlateFront...(FrontGearLayout.b1Front + lipThickness) }
     /// The lip's span: on b1's front face.
     public static var lipSpan: ClosedRange<Double> { FrontGearLayout.b1Front...(FrontGearLayout.b1Front + lipThickness) }
+    /// A rivet's span: through the foot, its head on the foot's top.
+    public static var rivetSpan: ClosedRange<Double> { BackLayout.mainPlateFront...(footSpan.upperBound + rivetHead) }
 
     // MARK: The spacers b1 slides on
 
@@ -116,18 +144,22 @@ public enum Frame {
     // MARK: The spacer under d2
 
     /// The part-circular spacer on axis d, between the Main Plate's back face and d2 [F2021-SI
-    /// Fig. S16c]: a ring under d2's rim, open towards e, where e1 turns close to it (the opening's
-    /// side and every size chosen).
-    public static let dSpacerRadii: ClosedRange<Double> = {
-        let d2 = GearSpec.back("d2")!
-        return (d2.rootRadius - 6.0)...(d2.rootRadius - 3.0)  // chosen (step 22)
-    }()
-    /// The opening, in degrees, centered on the direction from d to e.
-    public static let dSpacerOpening = 100.0  // chosen (step 22)
-    /// The spacer's ends, degrees clockwise from 12 seen from the front, the opening between them.
+    /// Fig. S16c]: a flat ring under d2, open towards e, where e1 turns close to it. As Fragment
+    /// A's CT has it (step 51, docs/research.md, "The CT checks"): its edges are circles 16.5 and
+    /// 24.9 mm round a center of its own, 2.9 mm from d towards 240°, and it is open 141°, the
+    /// opening's middle within 4° of the direction to e (until step 52 a ring 24.6 to 27.6 mm
+    /// round d, open 100°, chosen).
+    public static var dSpacerCenter: PlanePoint {
+        BackLayout.axis("d").position.moved(2.9, clockwiseFromTwelve: 240)  // measured on the CT [PAK2018] (step 51)
+    }
+    public static let dSpacerRadii: ClosedRange<Double> = 16.5...24.9  // measured on the CT [PAK2018] (step 51)
+    /// The opening, in degrees round the spacer's own center, centered on the direction to e.
+    public static let dSpacerOpening = 141.0  // measured on the CT [PAK2018] (step 51): 141 ± 3
+    /// The spacer's ends, degrees clockwise from 12 seen from the front round its own center,
+    /// the opening between them.
     public static var dSpacerArc: (from: Double, to: Double) {
-        let d = BackLayout.axis("d").position, e = BackLayout.axis("e").position
-        let towardsE = atan2(e.x - d.x, e.y - d.y) * 180 / .pi
+        let c = dSpacerCenter, e = BackLayout.axis("e").position
+        let towardsE = atan2(e.x - c.x, e.y - c.y) * 180 / .pi
         return (towardsE + dSpacerOpening / 2, towardsE + 360 - dSpacerOpening / 2)
     }
     /// From the Main Plate's back face to d2's front face.

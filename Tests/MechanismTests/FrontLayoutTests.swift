@@ -130,11 +130,12 @@ import Testing
             let fromSpoke = min(Self.degreesApart(bearing, 120), Self.degreesApart(bearing, 300))
             #expect(fromSpoke < 25, "\(pillar.name) \(fromSpoke)° from its spoke")
         }
-        // Each pair's middle is off its spoke, so the pair isn't symmetrical about it [FJ2012 §2.7.3].
+        // Each pair's middle is off its spoke, so the pair isn't symmetrical about it [FJ2012 §2.7.3]
+        // (how far off, on the CT: `FragmentACTReadingsTests`).
         for pair in [Array(pillars[0..<2]), Array(pillars[2..<4])] {
             let middle = PlanePoint(x: (pair[0].position.x + pair[1].position.x) / 2, y: (pair[0].position.y + pair[1].position.y) / 2)
             let bearing = atan2(middle.x, middle.y) * 180 / .pi
-            #expect(abs(min(Self.degreesApart(bearing, 120), Self.degreesApart(bearing, 300)) - 11) < 1e-9)
+            #expect(min(Self.degreesApart(bearing, 120), Self.degreesApart(bearing, 300)) > 2)
         }
         let spokeB = GearSpec.b1.firstSpoke * 180 / .pi + 90
         #expect(FrontLayout.strapDirection == spokeB - 11)

@@ -21,15 +21,22 @@ public enum FrameShape {
         }
     }
 
-    /// A bracket standing at 12 o'clock (+y), to be turned to its direction: its foot from the
-    /// Main Plate's front face up past b1, and the lip on top reaching in over b1's teeth. In the
-    /// frame's own depths (z as in the scene), so it is placed with no offset front to back.
-    /// Two touching solids.
-    public static func bracket() -> Mesh {
-        let w = Frame.bracketWidth / 2
-        var mesh = slab(minX: -w, maxX: w, minY: Frame.bracketFoot.lowerBound, maxY: Frame.bracketFoot.upperBound,
-                        span: Frame.footSpan)
-        mesh.append(slab(minX: -w, maxX: w, minY: Frame.lipInner, maxY: Frame.bracketFoot.lowerBound, span: Frame.lipSpan))
+    /// A bracket standing at 12 o'clock (+y), to be turned to its direction: its foot on the Main
+    /// Plate's front face, the upright at the foot's inner end up past b1, the lip on top
+    /// reaching in over b1's teeth, and the rivets through the foot. In the frame's own depths
+    /// (z as in the scene), so it is placed with no offset front to back. Touching and
+    /// overlapping closed solids.
+    public static func bracket(_ bracket: Frame.Bracket) -> Mesh {
+        let w = Frame.bracketWidth / 2, upright = Frame.upright
+        var mesh = slab(minX: -w, maxX: w, minY: upright.lowerBound, maxY: bracket.footOuter, span: Frame.footSpan)
+        mesh.append(slab(minX: -w, maxX: w, minY: upright.lowerBound, maxY: upright.upperBound, span: Frame.uprightSpan))
+        mesh.append(slab(minX: -w, maxX: w, minY: Frame.lipInner, maxY: upright.upperBound, span: Frame.lipSpan))
+        let span = Frame.rivetSpan
+        for r in bracket.rivets {
+            mesh.append(Extrusion.mesh(of: Outline(outer: Outline.circle(radius: Frame.rivetDiameter / 2, maxStep: 2 * Double.pi / 16)),
+                                       thickness: span.upperBound - span.lowerBound)
+                .moved(by: SIMD3(0, Float(r), Float((span.lowerBound + span.upperBound) / 2))))
+        }
         return mesh
     }
 

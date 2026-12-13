@@ -9,25 +9,31 @@ import Testing
 /// tolerance is the reading's own uncertainty. The parts that differ are redrawn in step 52 or
 /// kept by a higher-ranked source (their feature pages), so they are not here.
 @Suite struct FragmentACTReadingsTests {
-    /// Spokes A and C as wide as drawn: across the spoke in b1's own plane, A 15.9, 15.2 and
-    /// 14.6 mm (± 0.4) at 25, 35 and 45 mm from b, tapering outwards; C 14.7 ± 0.6 where it is
-    /// clean (22–26 and 36–38 mm). A's tolerance is its taper's half plus the reading's. B is
-    /// too corroded to read and D wider, both for step 52.
-    @Test func spokesAAndCAreAsWideAsOnTheCT() throws {
-        let width = try #require(GearSpec.b1.spokeWidth)
-        let onTheCT: [(spoke: String, width: Double, tolerance: Double)] = [
-            ("A", 15.2, 1.05), ("C", 14.7, 0.6),
+    /// Spokes A and C as wide as drawn, each reading at its own distance from b: across the spoke
+    /// in b1's own plane, A 15.2 and 14.6 mm (± 0.4) at 35 and 45 mm; C 14.7 ± 0.6 where it is
+    /// clean (22–26 and 36–38 mm). A's third reading, 15.9 ± 0.4 at 25 mm, is wider than
+    /// FJ2012's 15.0, which outranks it (step 52). B is too corroded to read; D reads 15.8 to
+    /// 16.8, under Price's 17.3, which is drawn (step 52: docs/features/main-drive-wheel.md).
+    @Test func spokesAAndCAreAsWideAsOnTheCT() {
+        let onTheCT: [(spoke: Int, radius: Double, width: Double, tolerance: Double)] = [
+            (0, 35, 15.2, 0.4), (0, 45, 14.6, 0.4), (2, 24, 14.7, 0.6), (2, 37, 14.7, 0.6),
         ]  // [PAK2018], step 51
         for found in onTheCT {
-            #expect(abs(width - found.width) <= found.tolerance, "Spoke \(found.spoke): drawn \(width), \(found.width) on the CT")
+            // A spoke is drawn as wide all along, so its width at any radius is its one width:
+            // this holds that width against each reading; the drawn outline's width is
+            // `GearShapeTests/spokesPointAt1And4And7And10OClock`'s.
+            let width = GearSpec.b1.spokeWidth(found.spoke)
+            // 15.0 against 14.6 ± 0.4 is on the band's edge: 1e-9 absorbs the rounding.
+            #expect(abs(width - found.width) <= found.tolerance + 1e-9,
+                    "spoke \(found.spoke) at \(found.radius) mm: drawn \(width), \(found.width) on the CT")
         }
     }
 
-    /// The Strap's 11° [F2021-SI p.37] against the short pillars that survive: the two at
-    /// Spoke B have their middle 9.7° ± 2° anticlockwise of the spoke on the CT, so the drawn
-    /// pair's middle stands within 2° of that. While the pillars stand under the Strap's corners
-    /// this moves with `FrontLayoutTests`' 11°; once step 52 puts them at their places on the CT,
-    /// it is what holds their direction.
+    /// The short pillars at Spoke B where the CT has them (step 52): their middle 9.7° ± 2°
+    /// anticlockwise of the spoke, as the Strap's 11° [F2021-SI p.37] has it, and 12.6 ± 0.4 mm
+    /// apart; the one nearer the spoke within 0.5 mm of its foot. The other is at its foot's
+    /// angle, but moved out onto the drawn rim (`FrontLayout.shortPillars`), so only its
+    /// direction is held.
     @Test func shortPillarsAtSpokeBMeetInTheCTsDirection() throws {
         let pair = FrontLayout.shortPillars.filter { $0.name.hasPrefix("short B") }
         try #require(pair.count == 2)
@@ -35,6 +41,12 @@ import Testing
         let direction = atan2(middle.x, middle.y) * 180 / .pi
         let anticlockwiseOfB = FrontGearLayout.spokeDirection(1) - direction
         #expect(abs(anticlockwiseOfB - 9.7) <= 2.0, "the pair's middle is \(anticlockwiseOfB)° from Spoke B")  // [PAK2018], step 51
+        let apart = pair[0].position.distance(to: pair[1].position)
+        #expect(abs(apart - 12.6) <= 0.4, "the pair is \(apart) mm apart")  // [PAK2018], step 51
+        let spokeB = FrontGearLayout.spokeDirection(1)
+        let foot = PlanePoint.origin.moved(59.5, clockwiseFromTwelve: spokeB - 3.9)  // [PAK2018], step 51
+        #expect(pair.contains { $0.position.distance(to: foot) <= 0.5 })
+        #expect(pair.contains { abs(spokeB - 15.9 - atan2($0.position.x, $0.position.y) * 180 / .pi) <= 1 })  // [PAK2018], step 51
     }
 
     /// The short pillars' section: the cleaner of the two at Spoke B is 4.8 ± 0.4 mm across the
