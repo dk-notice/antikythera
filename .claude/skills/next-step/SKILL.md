@@ -19,8 +19,7 @@ First, start from GitHub's latest (`CLAUDE.md`, "How we work"). Then, every step
 - The step's own section of `docs/plan.md` and the top of its part (how batches work).
   (`CLAUDE.md` is already in the session's context: don't read it again.)
 - The feature pages in `docs/features/` for the areas the step touches (their "Decisions" say why
-  things are as they are), the `docs/ideas.md` entries the step comes from (they often hold
-  measurements and sources), and `docs/bugs.md` for an open bug in the same area.
+  things are as they are), and `docs/bugs.md` for an open bug in the same area.
 - The code the step touches. Name the files you read in the plan.
 
 Only when the step is of that kind:
@@ -48,7 +47,7 @@ being built.
   itself is going is for `/workflow-retro`. Before proposing, challenge the step as written: is it still the
   right step, given what earlier steps found? Is there a simpler approach, or a standard technique
   the plan misses? Should an idea from `docs/ideas.md` join or replace part of it? What could go
-  wrong? Is anything in the plan, `state.md` or the rules now out of date? If the step's section
+  wrong? Does it add exposure (`CLAUDE.md`, "Exposure")? Is anything in the plan, `state.md` or the rules now out of date? If the step's section
   has an "Owner asked … not yet agreed" line, ask about each in the proposal as an open
   question, apart from the plan: "On Dec 10 you mentioned …: include it in this step?" Never
   present it as already agreed; delete the line if the owner says no or leaves it. Open the proposal with
@@ -105,7 +104,8 @@ Kind of session, from the arguments or the plan:
   in both. If a code fix changes what a doc says, fix that doc line too. Run the full tests again
   only if a fix touched anything but docs (`NOT_READ_BY_TESTS`, `docs/howto.md`, "Guards").
   Give `/code-review` its level: `high` for a feature step or a bug fix (`/light-step` uses
-  `medium`). `max` and `ultra` only when the owner asks: they cost much more.
+  `medium`). `max` and `ultra` only when the owner asks: they cost much more. A step that
+  touches a place listed under `CLAUDE.md`'s "Exposure" also gets `/security-review`.
 - Rewrite `state.md` (that list, its last items). Tell the owner in one line that `state.md` was
   updated. Commit.
 - **Land it:** `python3 scripts/land.py <branch> "Step NN: …"`, as a command of its own, on the branch

@@ -247,7 +247,7 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   1.3 mm across, for the 1.2 mm arbor chosen for it; Fig. S14 draws a wider hole.
 - Mercury's pin gear has a plain arbor and an unriveted disk, where Venus's has Fragment D's
   squared arbor, cross pin and rivets; the text gives the two "a similar design" [F2021-SI
-  §6.2.8] ([ideas.md](../ideas.md)).
+  §6.2.8] ([ideas.md](../ideas.md), "Not taken").
 - b0's and q1's teeth as solids aren't tested: the test checks q1's tips sit in b0's gaps, not
   that the crown's teeth never touch b0's away from the tips.
 - Venus's bracket is a plain post and arm: its shape isn't published. Spoke A's countersink

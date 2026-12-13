@@ -6,15 +6,6 @@ comment. They are done together in a `/light-step` session. An entry says what w
 commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md](ideas.md).
 <!-- template:end intro -->
 
-- **The About panel doesn't credit the English translations** (**Planned: step 56**; 2026-12-10, step 27k, seen in
-  v0.5's `--version`): it names the reconstruction, the studio light and Lepine, but not IJ2019's
-  (CC BY 4.0) or IAM2016's (CC BY-NC 4.0) translations the Lettering setting shows. To do: a line
-  for each in `AboutPanel`, as `ASSETS.md` credits them.
-- **The Callippic pointer is pale bronze** (**Planned: step 55**; 2026-12-08, step 21's outside review):
-  `BackDialPointers.swift`, `dial.isHypothetical ? .paleBronze : .darkBronze`, where the front's
-  hypothetical pointers (true Sun, Dragon Hand, lunar-day) are `.darkPaleBronze`. Readable as it
-  is (rendered at 205 BC August 25, plain and evidence view). To do: `.darkPaleBronze`, and show
-  the owner the changed `back-quarter-year` reference image before re-approving it.
 - **A doc picture shows the solid display discs** (**Planned: the light session before step 54**;
   2026-12-10, step 28): `ring-markings.png` was captured from the window with a camera, before
   step 28 opened the rings and added the Moon's disc and before step 29 turned the zodiac the
@@ -30,12 +21,6 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   gears with spokes: the window opened at a saved tall frame, and no command sets its size.
   To do: find a recipe that shows the case too,
   re-capture, and write the recipe under the picture.
-- **The dome is missing from some lists of plates** (**Planned: step 55**; 2026-12-10, docs tidy, widened by an outside
-  review; the app's usage and help and the Settings table got it in step 27k): `Plate.earthDome`
-  (`dome`) works, but `scripts/control.sh`'s help, `README.md`'s View bullet and
-  `docs/features/case.md`'s `control.sh` sample line still leave it out (its `--render` lines got it
-  in step 28). To do: add it there; better, build
-  the usage and help lists from `Plate.allCases` (as `Plate.names` already is).
 - **UK spellings to US** (**Planned: the light session before step 58**; owner, 2026-12-10: fix all, no automated check): about 140 places in
   code, tests and docs: moulding (also the part name "Front Cover moulding" and the identifiers
   `frontCoverMoulding`, `mouldingDepth`…), labelled, cancelled and cancelling (also the replies
@@ -62,9 +47,6 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
     `CGImageDestinationFinalize`; `control.sh` refuses `--socket` without a value and makes
     `video`'s path absolute as `capture`'s is; `make-release.sh` removes its temporary files in
     the `EXIT` trap.
-- **Credit the Aegean font in the About panel** (**Planned: step 56**; 2026-12-10, an outside review): it is public
-  domain, so no credit is required; the README credits it, and the panel credits the CC0 studio
-  light, so for consistency add George Douros's Aegean there.
 - **Lighter docs, as the template now asks** (**Planned: the light session before step 58**;
   2026-12-11, the template update to 896cfda): trim `docs/testing.md` to what each suite covers
   and doesn't, not each test's assertions; cut finished-step detail from `state.md`'s "Now" to
