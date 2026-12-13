@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-12 (step 51 done; next is step 52, the CT redraws)
+Updated: 2026-12-12 (step 52 done; next are the two light sessions before step 53)
 
 Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
 
@@ -30,7 +30,7 @@ Keeping it short without losing anything:
 - Batch 5 (v0.5), "Inscriptions" (steps 25a–27k), done and released: what each step built is in
   `docs/plan.md`'s finished-steps table and on the feature pages; the batch-end checks under
   "Batch-end checks" there.
-- Batch 6 (v0.6), "Fidelity", under way: steps 28 to 51 done. One line each; what each built,
+- Batch 6 (v0.6), "Fidelity", under way: steps 28 to 52 done. One line each; what each built,
   with its sizes, sources and dated decisions, is on its feature page and in `docs/plan.md`
   (its "What it found" line and the finished-steps table):
   - 28: q1 at its measured size, open planet rings on arms, the Moon's central disc, the Front
@@ -101,22 +101,21 @@ Keeping it short without losing anything:
     2026-12-12: `docs/plan.md`, step 51, and the feature pages).
   The count of `chosen` tags is a script, `scripts/count-chosen.py`, its line in every report
   (light session, 2026-12-12; `docs/howto.md`, "Project additions").
-  Next: step 52, the CT redraws (`docs/plan.md`), its readings and pictures in
-  `reference/PAK2018-CT/step51/` (outside git; the tools' 2.2 GB volume is rebuilt with
-  `reference/tools/mkvol.swift` in a scratch folder). Then two light sessions (code, then
-  pictures) and step 53's checks; then batch 7 (v0.7), Fidelity II, every part settled before
-  batch 8 (v1.0), "Ready for release" (`docs/plan.md`). The light session before step 53 was
-  split in two (recommended, owner OK'd, 2026-12-12).
-  Step 29 was split into 29–31 at its proposal and the later steps renumbered (owner,
-  2026-12-10); batch 6 runs from step 28 to step 52 before its checks, far past the 3–5 rule, kept together as one fidelity
-  batch that settles every known parts issue top to bottom. After step 30's finding it was
-  reordered to build up (axes, shafts and tubes, gears, pointers, b1's details, markings; then
-  the front from the back forwards; then the case, the tags and an audit) and renumbered in
-  whole numbers, every later step moving up (owner, 2026-12-10), and again when steps 33 and 38
-  were added, and when step 41 was (owner, 2026-12-11: `docs/plan.md`). Every tweak and bug is marked with the step that takes
-  it, or with one of the two light sessions planned before step 53 or the one before step 60,
-  except the GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended,
-  owner OK'd, 2026-12-11 and 2026-12-12).
+  - 52: six parts redrawn to their CT readings (`CTRedrawsTests`); the Strap kept 25.3 mm, the
+    brackets' lips short of the pillars, Spoke A's 25 mm reading kept by FJ2012 (recommended,
+    owner OK'd, 2026-12-12: `docs/plan.md`, step 52). accuracy.md: parts 75, guesses 41.
+  Next: two light sessions (code, then pictures: `docs/tweaks.md`), then step 53's checks and
+  v0.6; then batch 7 (v0.7), Fidelity II, before batch 8 (v1.0), "Ready for release"
+  (`docs/plan.md`). Batch 7's proposal first settles whether it runs, or smaller: the owner
+  asked whether the fidelity work is going in circles (2026-12-12, not yet agreed:
+  `docs/plan.md`, batch 7). The CT readings and pictures are in `reference/PAK2018-CT/step51/`
+  (outside git; the tools' 2.2 GB volume is rebuilt with `reference/tools/mkvol.swift` in a
+  scratch folder).
+  Batch 6's order, splits and renumbering (owner, 2026-12-10 and 2026-12-11) are in
+  `docs/plan.md`, batch 6. Every tweak and bug is marked with the step that takes it, or with one
+  of the two light sessions planned before step 53 or the one before step 60, except the
+  GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended, owner OK'd,
+  2026-12-11 and 2026-12-12).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
   gave steps 28, 29, 34, 35, 37 and 45; its b1 and Fragment D details are steps 32 and 36.
 - A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
@@ -316,7 +315,8 @@ later batches.
 
 ## Open questions
 
-None.
+- Whether batch 7 (Fidelity II) runs as planned, smaller, or not at all: settled at its
+  proposal (owner asked 2026-12-12; `docs/plan.md`, batch 7).
 
 ## Known limits
 
