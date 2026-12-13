@@ -77,22 +77,8 @@ struct StudioEnvironment {
             throw RendererError.setupFailed("environment prefiltering")
         }
         let threadgroup = MTLSize(width: 16, height: 16, depth: 1)
-        compute.setComputePipelineState(prefilterPipeline)
-        compute.setTexture(source, index: 0)
-        var views: [MTLTexture] = []  // kept alive until the GPU is done
-        for level in 0..<Self.prefilteredLevels {
-            guard let view = prefiltered.makeTextureView(
-                pixelFormat: .rgba16Float, textureType: .type2D, levels: level..<(level + 1), slices: 0..<1)
-            else { throw RendererError.setupFailed("environment level view") }
-            views.append(view)
-            var parameters = PrefilterParameters(
-                roughness: Float(level) / Float(Self.prefilteredLevels - 1), sampleCount: 512,
-                sourceTexelSolidAngle: 4 * .pi / Float(image.width * image.height))
-            compute.setTexture(view, index: 1)
-            compute.setBytes(&parameters, length: MemoryLayout<PrefilterParameters>.stride, index: 0)
-            compute.dispatchThreads(MTLSize(width: view.width, height: view.height, depth: 1),
-                                    threadsPerThreadgroup: threadgroup)
-        }
+        let views = try Self.encodePrefilter(source, into: prefiltered, slice: 0, pipeline: prefilterPipeline,
+                                             compute: compute)  // kept alive until the GPU is done
         compute.setComputePipelineState(dfgPipeline)
         compute.setTexture(dfg, index: 0)
         var dfgSamples: UInt32 = 1024
@@ -115,9 +101,75 @@ struct StudioEnvironment {
         self.irradiance = Self.irradianceTerms(smallPixels, width: smallWidth, height: smallHeight)
     }
 
+    /// Encodes the blur of `source` (mipmapped, laid out as the studio image) for every
+    /// roughness into slice `slice` of `target`, shaped as `prefiltered`. Returns the level
+    /// views, which must stay alive until the GPU is done.
+    static func encodePrefilter(_ source: MTLTexture, into target: MTLTexture, slice: Int,
+                                pipeline: MTLComputePipelineState,
+                                compute: MTLComputeCommandEncoder) throws -> [MTLTexture] {
+        compute.setComputePipelineState(pipeline)
+        compute.setTexture(source, index: 0)
+        var views: [MTLTexture] = []
+        for level in 0..<prefilteredLevels {
+            guard let view = target.makeTextureView(
+                pixelFormat: .rgba16Float, textureType: .type2D, levels: level..<(level + 1), slices: slice..<(slice + 1))
+            else { throw RendererError.setupFailed("environment level view") }
+            views.append(view)
+            var parameters = PrefilterParameters(
+                roughness: Float(level) / Float(prefilteredLevels - 1), sampleCount: 512,
+                sourceTexelSolidAngle: 4 * .pi / Float(source.width * source.height))
+            compute.setTexture(view, index: 1)
+            compute.setBytes(&parameters, length: MemoryLayout<PrefilterParameters>.stride, index: 0)
+            compute.dispatchThreads(MTLSize(width: view.width, height: view.height, depth: 1),
+                                    threadsPerThreadgroup: MTLSize(width: 16, height: 16, depth: 1))
+        }
+        return views
+    }
+
+    /// Blurs each of `images` (RGBA half floats laid out as the studio image) for every
+    /// roughness, as `prefiltered` is made, into its own slice of `target`, a 2D texture array
+    /// shaped as `prefiltered`: the shadow lights' shares (`ShadowMaps`). Waits for the GPU.
+    static func prefilter(_ images: [[Float16]], width: Int, height: Int, into target: MTLTexture,
+                          device: MTLDevice, queue: MTLCommandQueue, library: MTLLibrary) throws {
+        let sourceDescriptor = MTLTextureDescriptor.texture2DDescriptor(
+            pixelFormat: .rgba16Float, width: width, height: height, mipmapped: true)
+        sourceDescriptor.usage = .shaderRead
+        sourceDescriptor.storageMode = .shared
+        guard let function = library.makeFunction(name: "prefilterEnvironment"),
+              let commandBuffer = queue.makeCommandBuffer() else {
+            throw RendererError.setupFailed("light prefiltering")
+        }
+        let pipeline = try device.makeComputePipelineState(function: function)
+        var kept: [MTLTexture] = []
+        for (slice, pixels) in images.enumerated() {
+            guard let source = device.makeTexture(descriptor: sourceDescriptor),
+                  let blit = commandBuffer.makeBlitCommandEncoder() else {
+                throw RendererError.setupFailed("light prefiltering")
+            }
+            pixels.withUnsafeBytes { bytes in
+                source.replace(region: MTLRegionMake2D(0, 0, width, height), mipmapLevel: 0,
+                               withBytes: bytes.baseAddress!, bytesPerRow: width * 8)
+            }
+            blit.generateMipmaps(for: source)
+            blit.endEncoding()
+            guard let compute = commandBuffer.makeComputeCommandEncoder() else {
+                throw RendererError.setupFailed("light prefiltering")
+            }
+            kept.append(source)
+            kept += try encodePrefilter(source, into: target, slice: slice, pipeline: pipeline, compute: compute)
+            compute.endEncoding()
+        }
+        commandBuffer.commit()
+        commandBuffer.waitUntilCompleted()
+        if let error = commandBuffer.error { throw RendererError.gpuFailed(error.localizedDescription) }
+        withExtendedLifetime(kept) {}
+    }
+
     /// The studio image decoded once per process: every renderer (the tests make several)
     /// shares it.
     static let studioImage: Result<StudioImage, Error> = Result { try StudioImage.load() }
+    /// The lights that cast shadows (`ShadowLights`, step 60), split off once per process too.
+    static let shadowLights: Result<ShadowLights, Error> = Result { ShadowLights(try studioImage.get()) }
 }
 
 /// Twin of `PrefilterParameters` in Environment.metal.
@@ -194,6 +246,30 @@ extension StudioEnvironment {
                 }
             }
         }
+        return terms(fromSums: sums)
+    }
+
+    /// The same terms from single directions and their light (light times solid angle): one
+    /// shadow light's share (`ShadowLights`).
+    static func irradianceTerms(of samples: [(direction: SIMD3<Float>, light: SIMD3<Float>)]) -> [SIMD4<Float>] {
+        var sums = [SIMD3<Double>](repeating: .zero, count: 9)
+        for (d, l) in samples {
+            let x = Double(d.x), y = Double(d.y), z = Double(d.z)
+            let light = SIMD3<Double>(l)
+            sums[0] += light
+            sums[1] += light * y
+            sums[2] += light * z
+            sums[3] += light * x
+            sums[4] += light * (x * y)
+            sums[5] += light * (y * z)
+            sums[6] += light * (3 * z * z - 1)
+            sums[7] += light * (x * z)
+            sums[8] += light * (x * x - y * y)
+        }
+        return terms(fromSums: sums)
+    }
+
+    private static func terms(fromSums sums: [SIMD3<Double>]) -> [SIMD4<Float>] {
         // Basis constants squared (one for projecting, one for evaluating) times the cosine
         // lobe's weight per band (π, 2π/3, π/4), over π.
         let c0 = 0.282095, c1 = 0.488603, c2 = 1.092548, c3 = 0.315392, c4 = 0.546274

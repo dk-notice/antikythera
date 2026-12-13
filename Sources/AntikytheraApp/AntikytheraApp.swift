@@ -29,6 +29,7 @@ struct AntikytheraApp: App {
         viewer.barShown = options.bar
         viewer.credit = options.credit
         viewer.occlusion = options.occlusion
+        viewer.shadows = options.shadows
         if options.savedSettings { viewer.savedSettings = .app }
         return viewer
     }
@@ -110,6 +111,7 @@ private struct ViewMenu: View {
         Toggle("English Lettering", isOn: Binding(get: { viewer.lettering == .english },
                                                   set: { run(.lettering($0 ? .english : .greek)) }))
         Toggle("Ambient Occlusion", isOn: Binding(get: { viewer.occlusion }, set: { run(.occlusion($0)) }))
+        Toggle("Shadows", isOn: Binding(get: { viewer.shadows }, set: { run(.shadows($0)) }))
         Divider()
         Toggle("Exploded View", isOn: Binding(get: { viewer.exploded.amount > 0 },
                                               set: { run(.explode(ExplodedView(amount: $0 ? 1 : 0))) }))

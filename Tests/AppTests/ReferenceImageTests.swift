@@ -60,6 +60,9 @@ import Renderer
         options.view = testCase.view
         options.calendarRing = testCase.ring
         options.dragonHand = testCase.dragonHand
+        // All bronze (owner, 2026-12-13): the pictures show the light and the parts' places, and
+        // the pale look of hypothetical parts is held by `EvidenceViewTests`.
+        options.evidence.colors = .bronze
         let (renderer, scene) = try SharedScene.get()
         let image = try AntikytheraMain.frame(options, width: Self.size.width, height: Self.size.height,
                                               renderer: renderer, scene: scene)

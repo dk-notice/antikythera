@@ -3,15 +3,15 @@ import Mechanism
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--credit on|off] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--credit on|off] [--control [<socket path>]]
 ///         opens the window, running from the date if --run says how fast (`Running.speed`),
 ///         with its Settings panel shown if --settings asks and its control bar hidden if --no-bar does;
 ///         starting from the settings saved at its last use (`SavedSettings`), the options given
 ///         here replacing them for this launch, or from the defaults with --defaults;
 ///         --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--size <w>x<h>] [--credit on|off]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--size <w>x<h>] [--credit on|off]
 ///         draws one frame without a window and saves it
-///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [<reset>] … [--anchor faithful|<date>] [--credit on|off]
+///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [<reset>] … [--anchor faithful|<date>] [--credit on|off]
 ///         writes a movie of the date range (`Movie`): 10 seconds at 30 frames a second, 1920x1080
 ///         H.264 with the date caption, unless told otherwise; manual settings count as set right at --from
 ///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
@@ -78,6 +78,9 @@ import Mechanism
 /// `--occlusion on|off` (the window, `--render` and `--video`): nearby parts darken the studio's
 /// light (`ScreenSpaceOcclusion`, step 59); on by default, off for a slow Mac.
 ///
+/// `--shadows on|off` (the window, `--render` and `--video`): parts cast shadows from the
+/// studio's softbox and two lamps (`ShadowMaps`, step 60); on by default, off for a slow Mac.
+///
 /// `--lettering greek|english` (the window, `--render` and `--video`) engraves the dials' words
 /// and the four long inscriptions in Greek capitals, as the plates have them (the default), or in
 /// English (`EnglishLettering`, steps 27h, 27i, 27j).
@@ -140,6 +143,8 @@ struct LaunchOptions: Equatable {
     var lettering = LetteringLanguage.greek
     /// `--occlusion off`: no ambient occlusion (step 59); on by default.
     var occlusion = true
+    /// `--shadows off`: no cast shadows (step 60); on by default.
+    var shadows = true
     /// `--train <output>`: only that train drawn; nil, every part.
     var train: Trains.Output?
     /// `--parts`: the single parts drawn or left out (`PartFilter`); all by default.
@@ -180,9 +185,9 @@ struct LaunchOptions: Equatable {
     var savedSettings = true
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates \(Plate.usageList)] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--credit on|off] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates \(Plate.usageList)] [--train <output>|all] [--parts "only <names>"|"hide <names>"|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--size <width>x<height>] [--credit on|off]
-               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--credit on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates \(Plate.usageList)] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--credit on|off] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates \(Plate.usageList)] [--train <output>|all] [--parts "only <names>"|"hide <names>"|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--size <width>x<height>] [--credit on|off]
+               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--credit on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>] [--credit on|off]
@@ -379,6 +384,11 @@ struct LaunchOptions: Equatable {
                     return .failure(CommandError("--occlusion needs on or off"))
                 }
                 options.occlusion = on
+            case "--shadows":
+                guard let text = rest.popFirst(), let on = onOff(text) else {
+                    return .failure(CommandError("--shadows needs on or off"))
+                }
+                options.shadows = on
             case "--train":
                 guard let text = rest.popFirst(), text == "all" || Trains.Output(rawValue: text) != nil else {
                     return .failure(CommandError("--train needs all or one of \(Trains.Output.allCases.map(\.rawValue).joined(separator: ", "))"))
@@ -548,7 +558,7 @@ struct LaunchOptions: Equatable {
         if (readout || glyphs || layout != nil) && arguments.contains("--plates") {
             return .failure(CommandError("--plates is for the window, --render and --video"))
         }
-        if readout || glyphs || layout != nil, let option = ["--colors", "--hypothetical", "--labels", "--lettering", "--occlusion"].first(where: arguments.contains) {
+        if readout || glyphs || layout != nil, let option = ["--colors", "--hypothetical", "--labels", "--lettering", "--occlusion", "--shadows"].first(where: arguments.contains) {
             return .failure(CommandError("\(option) is for the window, --render and --video"))
         }
         if (readout || glyphs || layout != nil) && arguments.contains("--moon-cylinder") {

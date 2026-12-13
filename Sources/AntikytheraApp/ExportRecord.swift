@@ -77,7 +77,7 @@ struct ExportRecord: Equatable {
     static func still(of scene: MechanismScene, at moment: Moment, camera: OrbitCamera, width: Int, height: Int,
                       plates: Set<Plate>, options: ReconstructionOptions, evidence: EvidenceView, train: Trains.Output?,
                       exploded: ExplodedView, cutaway: Cutaway, labels: Bool, lettering: LetteringLanguage,
-                      parts: PartFilter, occlusion: Bool) -> ExportRecord {
+                      parts: PartFilter, occlusion: Bool, shadows: Bool) -> ExportRecord {
         let names = scene.shownParts(at: moment, plates: plates, options: options, evidence: evidence, train: train,
                                      exploded: exploded, lettering: lettering, only: parts).map(\.name)
         var settings = ["--date", CalendarDate(moment).description] + arguments(camera) + ["--size", "\(width)x\(height)"]
@@ -87,7 +87,7 @@ struct ExportRecord: Equatable {
                          "--cut-open", Ramp.text(cutaway.open)]
         }
         settings += arguments(plates: plates, evidence: evidence, labels: labels, lettering: lettering, train: train,
-                              parts: parts, options: options, occlusion: occlusion)
+                              parts: parts, options: options, occlusion: occlusion, shadows: shadows)
         return ExportRecord(settings: settings, dates: "\(CalendarDate(moment).description) UT",
                             credit: ExportCredit(drawn: names, options: options), camera: command(camera))
     }
@@ -106,11 +106,11 @@ struct ExportRecord: Equatable {
     /// depends on which defaults a later version has.
     static func arguments(plates: Set<Plate>, evidence: EvidenceView, labels: Bool, lettering: LetteringLanguage,
                           train: Trains.Output?, parts: PartFilter, options: ReconstructionOptions,
-                          occlusion: Bool) -> [String] {
+                          occlusion: Bool, shadows: Bool) -> [String] {
         var list = ["--plates", Plate.text(plates), "--colors", evidence.colors.rawValue,
                     "--hypothetical", evidence.hidesHypothetical ? "hidden" : "shown",
                     "--labels", labels ? "on" : "off", "--lettering", lettering.rawValue,
-                    "--occlusion", occlusion ? "on" : "off"]
+                    "--occlusion", occlusion ? "on" : "off", "--shadows", shadows ? "on" : "off"]
         if let train { list += ["--train", train.rawValue] }
         if parts != .all { list += ["--parts", parts.text] }
         return list + arguments(options)
