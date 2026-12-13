@@ -105,12 +105,12 @@ reads the clock, every folder under `Sources/` is in the table.
   `ControlChannelTests` (commands over a real socket, refusals, the socket's folder),
   `SettingsPanelTests`, `SavedSettingsTests`, `OrbitCameraTests`, `CrankKnobTests`,
   `IdleWindowTests`.
-- Pictures and files: `ReferenceImageTests` (stored frames), `StudioLightTests`,
+- Pictures and files: `ReferenceImageTests` (stored frames, all bronze since step 60: the pale
+  look of hypothetical parts is held by `EvidenceViewTests`), `StudioLightTests`,
   `AmbientOcclusionTests` (occlusion only darkens, darkens gaps and leaves open faces; an off
   frame keeps nothing of an occluded one; `--render` follows `--occlusion`; a supersampled still
   keeps one pass's brightness), `ShadowTests` (the studio's three shadow lights found where they
-  are; shadows only darken, and darken a fair share; an off frame keeps nothing of a shadowed
-  one; the maps are drawn again when the parts move; `--render` follows `--shadows`),
+  are; shadows only darken, and darken a fair share; the maps are drawn again when the parts move; `--render` follows `--shadows`),
   `LayoutDrawingTests`, `FrontLayoutDrawingTests`, `TrainDrawingTests` (the `--layout` SVGs),
   `MovieTests`, `ExportCreditTests`.
 - Views: `ExplodedViewTests`, `CutawayTests` (every drawn mesh closed and facing out),

@@ -14,7 +14,7 @@ final class ShadowMaps {
     /// whole machine in its case, so a texel is about 0.11 mm (0.06 mm with the plates hidden).
     /// Chosen (step 60): at 2048 a close-up in the window showed the shadows' edges stepped
     /// texel by texel. Three maps of 4096² 32-bit depths take 192 MB.
-    static let size = 4096
+    static let size = 4096  // chosen (step 60)
     /// How much nearer the light than the point a blocker must be, in millimeters.
     static let bias: Float = 0.02  // chosen (step 60): Lepine's 0.005 mm scaled with the texel
 
@@ -128,7 +128,7 @@ final class ShadowMaps {
             // CastShadows.h adds a normal offset.
             encoder.setFrontFacing(.clockwise)
             encoder.setCullMode(.back)
-            encoder.setDepthBias(0, slopeScale: 1.5, clamp: 0.01)
+            encoder.setDepthBias(0, slopeScale: 1.5, clamp: 0.01)  // chosen in Lepine
             var index = UInt32(light)
             encoder.setVertexBytes(&uniforms, length: MemoryLayout<ShadowUniforms>.stride, index: 1)
             encoder.setVertexBytes(&index, length: MemoryLayout<UInt32>.stride, index: 3)

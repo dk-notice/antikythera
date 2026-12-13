@@ -56,13 +56,6 @@ import Mechanism
         #expect(Double(darkened) / Double(changes.count) > 0.05, "\(darkened) of \(changes.count) darkened")
     }
 
-    /// Off, the picture is the studio light alone, as before step 60, even after a shadowed frame.
-    @Test func offDrawsWithoutShadows() throws {
-        let plain = try Self.picture(try Self.scene(shadows: false))
-        _ = try Self.picture(try Self.scene(shadows: true))
-        #expect(try Self.picture(try Self.scene(shadows: false)).bgraBytes == plain.bgraBytes)
-    }
-
     /// The maps are kept while the parts stay put, and drawn again when they move: a picture of
     /// the epoch drawn after one of another date is the same as the first, so no stale map is
     /// read. (The camera doesn't count: the studio is fixed to the world.)
@@ -74,7 +67,7 @@ import Mechanism
     }
 
     /// `--render` casts shadows unless `--shadows off`, through the same option a movie and the
-    /// window read.
+    /// window read; off, the picture is the studio light alone, even after a shadowed frame.
     @Test func renderFollowsTheShadowsOption() throws {
         let (renderer, scene) = try SharedScene.get()
         func frame(_ extra: [String]) throws -> [UInt8] {
@@ -84,7 +77,7 @@ import Mechanism
             return try AntikytheraMain.frame(options, width: Self.size.width, height: Self.size.height,
                                              renderer: renderer, scene: scene, passes: 1).bgraBytes
         }
-        #expect(try frame(["--shadows", "off"]) == (try Self.picture(try Self.scene(shadows: false))).bgraBytes)
         #expect(try frame([]) == (try Self.picture(try Self.scene(shadows: true))).bgraBytes)
+        #expect(try frame(["--shadows", "off"]) == (try Self.picture(try Self.scene(shadows: false))).bgraBytes)
     }
 }

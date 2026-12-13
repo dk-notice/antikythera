@@ -45,13 +45,13 @@ struct ShadowUniforms {
 // The blocker search looks for blockers up to this far from the point along the light, in mm:
 // a part further away casts so soft a shadow from the softbox that it hardly shows, and a wider
 // search misses thin blockers between its samples. And no further than this many texels.
-constant float farthestBlocker = 3;
-constant float largestSearchTexels = 32;
+constant float farthestBlocker = 3;          // chosen in Lepine
+constant float largestSearchTexels = 32;     // chosen in Lepine
 // Each search sample gathers four texels.
-constant int searchSamples = 16;
+constant int searchSamples = 16;             // chosen in Lepine
 // The edges' filter spreads no wider than this many texels: past it 16 samples are too sparse.
-constant float largestFilterTexels = 64;
-constant int filterSamples = 32;
+constant float largestFilterTexels = 64;     // chosen in Lepine
+constant int filterSamples = 32;             // chosen (step 60): Lepine's 16 banded in the window's one pass
 
 // Interleaved gradient noise: a value in [0, 1) that changes evenly from pixel to pixel.
 static inline float gradientNoise(metal::float2 pixel) {
@@ -94,7 +94,7 @@ static inline metal::float2 lightVisibility(constant ShadowLight &light, constan
     // Off the surface by a texel and a half, more where the light grazes it, so a surface
     // doesn't shadow itself between the map's texels.
     float texel = 1 / light.texelsPerMM;
-    float3 q = p + n * (1.5 * texel * min(sqrt(1 - facing * facing) / facing + 1, 4.0));
+    float3 q = p + n * (1.5 * texel * min(sqrt(1 - facing * facing) / facing + 1, 4.0));  // chosen in Lepine
     float4 m = light.toMap * float4(q, 1);
     if (any(m.xy < 0) || any(m.xy > 1)) return 1;
     float z = m.z - shadows.bias * light.depthPerMM;
