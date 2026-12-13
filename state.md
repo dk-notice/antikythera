@@ -2,7 +2,7 @@
 
 Updated: 2026-12-12 (step 52 done; next are the two light sessions before step 53)
 
-Last workflow retro: 2026-12-10 (the first; covered 2026-12-06 to 2026-12-10).
+Last workflow retro: 2026-12-12.
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -338,6 +338,10 @@ Changes to how we work that aren't specific to this project, to copy back into
   the main checkout.
 - A project's own count printed by `land.py` beside "Test cost" (recommended, owner OK'd,
   2026-12-12: here, `scripts/count-chosen.py`'s line): a hook in the shared script that runs a project script if one exists.
+- `/next-step`, before "Wrap up?": say if the step's findings change later steps, and propose
+  the plan change first (recommended, owner OK'd, 2026-12-12; in `CLAUDE.md` for now).
+- `CLAUDE.md`, "Testing": `scripts/test.sh` with nothing after it, no `| tail`, `;` or `&&`
+  (recommended, owner OK'd, 2026-12-12; in `CLAUDE.md` for now).
 
 ## Where things are
 

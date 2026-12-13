@@ -408,6 +408,8 @@ Nothing is removed without the owner's OK.
   only what a script can tell; `--detail` shows the count by module, file and class, and
   `--list CLASS` prints one class's tagged lines. A step
   that adds a guess shows it there.
+- **The accuracy scores:** every step's report says which score in `docs/accuracy.md` moved, by
+  how much and why, or "no score moved". A step that would move none says so in its proposal.
 
 ### Checking a cleanup
 
