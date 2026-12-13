@@ -105,10 +105,13 @@ Fragment D's, and so is the arbor that joins them, drawn as the supplement descr
 
 - The disk and r1 "have square holes at their centre matching squared sections on one end of the
   arbor". The arbor is 3.6 mm square from the disk's back face, where it ends flush, to the
-  middle of r1; round and no wider for the rest of r1; then 5.2 mm round through the D-plate,
-  which has a round hole for it (0.05 mm play, chosen). Both widths are measured roughly on
-  Fig. S14, scaled by the disk's 43.0 mm; the text gives none. Until step 36 the arbor was
-  1.2 mm, chosen.
+  middle of r1; round and no wider for the rest of r1; then 4.6 mm round through the D-plate,
+  which has a round hole for it (0.05 mm play, chosen). The text gives no width. The round
+  section is measured on the paper's CT slices [F2021-SI Fig. S13c–e], scaled by r1's 16.9 mm
+  tips (4.6 ± 0.3, step 51; drawn since step 52); the square on the 2021 model, Fig. S14, and
+  agrees with the slices' 3.5 ± 0.2. So the square's corners (5.1 mm apart) stand a little past
+  the round section, as on the slices. Until step 36 the arbor was 1.2 mm, chosen; until step 52
+  the round section was Fig. S14's 5.2.
 - Beyond the plate a cross pin, 0.8 mm across and 7.4 mm long, lies 0.15 mm clear of the plate's
   front ("a cross hole through the arbor where a pin would have held the plate in place"), and
   the tip is "finished in a shallow dome", 0.4 mm high. The pin is near what Fig. S14 draws
@@ -125,8 +128,9 @@ Fragment D's, and so is the arbor that joins them, drawn as the supplement descr
   round end reaches about 5 mm past the Strap's edge on one side
   (`FrontGearLayout.dPlateRoundRadius`, `FragmentDShape.plateOutline`).
 - Three rivets join the disk to r1 [FJ2012 §3.6.2: "three rivets ... pass through both disk and
-  gear"], 11.0 mm from the axis and 1.1 mm across as Fig. S14 draws them, their heads 0.1 mm
-  proud of each face (chosen), less than the gap the follower runs in.
+  gear"], 120° apart, 11.9 mm from the axis and 2.0 mm across as the slices show them (11.3 to
+  12.2 out, 1.8 to 2.2 across; until step 52 Fig. S14's 11.0 and 1.1), their heads 0.1 mm proud
+  of each face (chosen), less than the gap the follower runs in.
 - The letters "ME" are engraved on the D-plate's face against the Strap, the side the text says
   was soldered [F2021-SI §5.5.1]: 45 as a Greek numeral [FJ2012 §3.6.2], "45" with English
   lettering. 2.0 mm high, halfway between r1's bearing and the idler's, tops towards the idler
@@ -279,9 +283,11 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   `FragmentACTReadingsTests`).
 - **The pillars on Fragment A's CT** (step 51; docs/research.md, "The CT checks"): three stand,
   all at Spoke B, one long and two short, and a long one's 4 mm remnant lies between B and C.
-  The short pillars' section agrees (`FragmentACTReadingsTests`); their places, chosen under the
-  Strap's corners, stand 2 to 7 mm from the CT's and 20.3 mm apart where the CT's are 12.6, so
-  step 52 moves them. Kept by the ranking, a paper outranking this project's reading
+  The short pillars' section agrees (`FragmentACTReadingsTests`). Their places, chosen under the
+  Strap's corners until step 52 (20.3 mm apart), are the CT's since then: 3.9° and 15.9°
+  anticlockwise of Spoke B, 59.5 and 56.0 mm out, 12.6 mm apart; the nearer one to b is moved
+  out to 58.2 mm so it stands on the drawn rim, which begins at FJ2012's 56.0 (12.4 mm apart).
+  The pair at Spoke D, where none survives, is the B pair turned half round (step 52). Kept by the ranking, a paper outranking this project's reading
   (recommended, owner OK'd, 2026-12-12): the long pillar's 9.1 × 7.0 mm [F2021-SI §6.2.2]
   against the CT's 7.2 × 5.2, its place 45° from the spokes [FJ2012 §2.7.2] against the CT's
   4° off, and the short pillars' 20.4 mm [F2021-SI §6.2.2] against the CT's and FJ2012's 21.9.
@@ -330,18 +336,27 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
 - **The nine tubes hollow, spaced evenly from the 4.2 mm arbor to 8.8 mm, with 0.5 mm walls**
   as FJ2012's own model has [FJ2012 §3.8] (owner, 2026-12-11, step 38). From step 32 the inner
   four had 0.35 mm walls, to pass Venus's idler 26 where it stood until step 38.
-- **Fragment D's arbor at the sizes Fig. S14 draws,** 5.2 mm round and 3.6 mm square, in place
-  of a chosen 1.2 mm; three rivets, as FJ2012 counts them; the cross pin and the pillars' pins
+- **Fragment D's arbor at the sizes Fig. S14 draws,** 3.6 mm square, and round at the CT
+  slices' 4.6 mm since step 52 (5.2 on Fig. S14), in place of a chosen 1.2 mm; three rivets, as FJ2012 counts them; the cross pin and the pillars' pins
   drawn in their holes; "ME" engraved where the 2021 text puts it, though the Strap hides it
   (owner, 2026-12-11, step 36). The arbor is classed as surviving, with the rest of Fragment D;
   it was hypothetical with the other arbors. `FragmentDTests` and `StrapHoleTests` hold the fit;
   the Strap's hole follows r1's place.
   Checked in step 51 on [F2021-SI Fig. S13]'s CT slices, scaled by gear 63's 16.9 mm tips: the
   square agrees (3.5 ± 0.2, `FragmentACTReadingsTests`); the round is 4.6 ± 0.3 and the rivets
-  11.9 mm out and about 2.0 across, against Fig. S14's 11.0 and 1.1, so step 52 redraws them,
-  a scaled slice outranking a render. The cross pin has no scaled view.
+  11.9 mm out and about 2.0 across, against Fig. S14's 11.0 and 1.1, so step 52 redrew them,
+  a scaled slice outranking a render (`CTRedrawsTests`). With the round at 4.6 the square's
+  corners stand past it, as on the slices: `FragmentDTests` holds the square narrower across its
+  flats, no longer its corners inside the round. The cross pin has no scaled view.
 - **Mercury's arbor fixed, its gears on a pipe,** as F2021-SI §6.2.8 has it, not the arbor turning
   with its gears as from step 7c to 16a (step 16b).
+- **The Strap 25.3 mm wide,** the D-plate's measured width, which F2021-SI calls
+  "commensurate with the assumed width of the Strap, based on the separation of the short
+  pillars" [F2021-SI p.36]. The surviving pair on Fragment A's CT is closer: 12.6 mm between
+  centers, about 17.4 mm across their outer faces, and not laid out as two corners of a Strap end
+  (step 51). Kept at 25.3, with the pillars standing inside its outline, since the D-plate
+  soldered to it is that wide and the 2021 gears under it are laid out for it (recommended,
+  owner OK'd, 2026-12-12, step 52).
 - **The Strap is drawn pale:** none survives, only the short pillars it sat on (step 7c). Its
   evidence class is reconstructed, inferred from the pillars [F2021-SI §5.2]: the evidence view
   tints it blue ([evidence-view.md](evidence-view.md), step 11).

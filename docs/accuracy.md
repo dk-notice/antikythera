@@ -16,8 +16,8 @@ on.
 | Measure | Score | To raise it a lot | Where to stop |
 |---|---|---|---|
 | 1. Motion | 95 | Nothing published left to compare | Reached |
-| 2. Parts | 72 | Step 50, then batch 7 (Fidelity II) | About 85–90 |
-| 3. Guesses | 40 | Step 50, then batch 7 | About 70–75 |
+| 2. Parts | 75 | Batch 7 (Fidelity II) | About 85–90 |
+| 3. Guesses | 41 | Batch 7 | About 70–75 |
 | 4. Coverage | 50 | Steps 82 and 84, then steps 85 and 86 | About 75 |
 
 ### 1. Motion: what the dials read
@@ -50,15 +50,22 @@ been checked against Fragment A's CT.
 matched their sources outright and 35 differ by a dated owner decision; of 38 findings, 16 were
 tags fixed then and 3 decided, and 19 go to steps 50 and 51, none of them a tooth count, ratio or pin
 distance. Steps 28 to 48 had measured the back axes, depths, tubes, pointers and fittings on
-the CT and the papers' figures. Raised two points for the firmer basis: no part moved.
+the CT and the papers' figures. Raised two points for the firmer basis: no part moved. Then
+steps 50 to 52: the sizes a source gives drawn and measured on the drawn parts (step 50),
+step 49's list of places and sizes read on Fragment A's CT (step 51: what agrees tested as
+data), and six parts redrawn to their readings (step 52: Spokes B and D, the short pillars'
+places, b1's brackets, the spacer under d2, Fragment D's arbor and rivets, the guiding pin).
+Raised three points: the list of known differences is down to those a higher-ranked paper keeps,
+the Main Plate's lower end, and parts no reading reaches.
 
 **Short of 100:** places read by eye from a figure have not all been checked against the CT
 (axis e stood on the wrong side from step 3a to step 30 for that reason); of the surviving fittings
 Price and Wright describe, those without a size or a place are not drawn (`docs/ideas.md`); teeth are even triangles,
 since nobody has published the real uneven dividing tooth by tooth.
 
-**To raise it:** steps 50 to 52, three sessions, to about 78; then batch 7, Fidelity
-II, reading the CT part by part, perhaps five to ten sessions more, to about 85. Step 50 and
+**To raise it:** batch 7, Fidelity II, reading the CT part by part, perhaps five to ten
+sessions, to about 85 (steps 50 to 52 were expected to reach about 78 and reached 75: the
+readings that disagreed with a paper were kept, not drawn). Step 50 and
 batch 7 commit what they measure as data with tests, so it stays measured. **Stop at about 85–90:** the CT's
 resolution, corrosion and the parts that don't survive set the limit.
 
@@ -72,7 +79,8 @@ count against it.
 free picks on real parts, 28 bounded, 117 hypothetical, 36 the app's own; and, counted for the
 first time, about 54 more free numbers on real parts under doc comments ("every size here not
 tagged is chosen"). Lowered five points: the free picks are about 175, not the 117 the
-2026-12-11 count found without the doc comments.
+2026-12-11 count found without the doc comments. Steps 50 to 52 replaced picks with sources
+and readings (step 52: 295 tags to 291); raised one point.
 
 **Short of 100:** the free picks, about 175. A guess: about half of them are on parts so
 damaged or lost that no source will ever give the number.
@@ -110,3 +118,4 @@ are in paywalled papers, and some rival proposals are preprints not peer reviewe
 |---|---|---|---|---|---|---|
 | 2026-12-12 | 46 | 95 | 70 | 45 | 50 | First estimate, from the docs and the count of chosen numbers; no audit yet |
 | 2026-12-12 | 49 | 95 | 72 | 40 | 50 | The parts audit: readings compared, 255 parts read, the chosen tags and doc comments sorted |
+| 2026-12-12 | 52 | 95 | 75 | 41 | 50 | Steps 50 to 52: published sizes drawn, step 49's list read on the CT, six parts redrawn to their readings |

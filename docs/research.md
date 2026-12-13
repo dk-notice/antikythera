@@ -505,30 +505,33 @@ pictures are in `reference/PAK2018-CT/step51/` (outside git, `ASSETS.md`).
 
 | Part | Reading | Drawn when read | Outcome |
 |---|---|---|---|
-| Spoke A's width | 15.9, 15.2, 14.6 (± 0.4) at 25, 35, 45 mm out | 15.0 [FJ2012 §2.6] | agrees, tested |
-| Spoke B's width | unreadable: corrosion swells both edges, a void at 25–30 mm | 15.0 | 17.3 [P1974 p.28] in step 52 |
+| Spoke A's width | 15.9, 15.2, 14.6 (± 0.4) at 25, 35, 45 mm out | 15.0 [FJ2012 §2.6] | 35 and 45 mm agree, tested; 25 mm wider, FJ2012 kept |
+| Spoke B's width | unreadable: corrosion swells both edges, a void at 25–30 mm | 15.0 | 17.3 [P1974 p.28], drawn in step 52 |
 | Spoke C's width | 14.7 ± 0.6 at 22–26 and 36–38 mm; elsewhere corroded | 15.0 [FJ2012 §2.6] | agrees, tested |
-| Spoke D's width | 15.8, 16.5 (± 0.4), 16.8 (± 0.5) at 30, 35, 45 mm | 15.0 | 17.3 [P1974 p.28] in step 52 |
+| Spoke D's width | 15.8, 16.5 (± 0.4), 16.8 (± 0.5) at 30, 35, 45 mm | 15.0 | 17.3 [P1974 p.28], drawn in step 52 |
 | b1's rim, inner edge | 50.7 ± 0.5, wherever it is clean, in front of b1's middle as behind it, at least 15° from any spoke | 56.0, a 7.8 mm rim [FJ2012 §2.6] | FJ2012 kept |
 | Block on Spoke D | long side along the spoke, hole across it; 30.8 ± 0.2 out; 7.2 ± 0.3 long, no taper; 3.3 ± 0.3 across; 5.0 ± 0.3 high; hole 1.0 ± 0.3, 1.45 above the spoke's face | 31.8 out, 5.5 tapering to 5.0, 3.4, 5.0, hole 1.4 [F2021-SI Fig. S12d] | direction, height and depth agree, tested; length, place and hole kept at F2021-SI's (FJ2012's 7.3 matches the CT's length) |
 | Pillars standing | three, all at Spoke B: one long, two short; a long one's remnant, 4.1 mm high, between B and C (likely [F2021-SI Fig. S11g]'s) | four survive [F2021-SI p.31] | |
 | Long pillar | unturned 59.8 out at 70.9°; 7.2 ± 0.4 × 5.2 ± 0.5; 27.2 tall, broken | 60.3 at 75.0° (45° from the spokes [FJ2012 §2.7.2]); 9.1 × 7.0 [F2021-SI §6.2.2] | kept |
-| Short pillars at Spoke B | feet unturned at 56.0, 104.6° and 59.5, 116.6°; 12.6 ± 0.4 apart; sections 4.8 × 4.0 (± 0.4) and 6.0 × 4.8 (crusted); 21.9 ± 1.0 tall, narrowing at 16.8 | 60.2 at 99.3° and 118.7°, 20.3 apart (chosen); 5.0 × 4.4; 20.4 tall [F2021-SI §6.2.2], shoulder 16.2 | places in step 52; section tested; height kept (FJ2012 also has 21.9) |
+| Short pillars at Spoke B | feet unturned at 56.0, 104.6° and 59.5, 116.6°; 12.6 ± 0.4 apart; sections 4.8 × 4.0 (± 0.4) and 6.0 × 4.8 (crusted); 21.9 ± 1.0 tall, narrowing at 16.8 | 60.2 at 99.3° and 118.7°, 20.3 apart (chosen); 5.0 × 4.4; 20.4 tall [F2021-SI §6.2.2], shoulder 16.2 | places drawn in step 52 (the nearer to b moved out 2.2 mm onto the drawn rim); section tested; height kept (FJ2012 also has 21.9) |
 | The Strap's angle | the short pair's middle 9.7° ± 2° anticlockwise of Spoke B | 11° [F2021-SI p.37] | agrees, tested |
 | Main Plate's side edge | the left one, x −76.6 ± 0.8 from the b–g line, y +48 to −92, 1° off parallel; the corroded surface | x −79 (158 wide [W2006 p.325]) | Wright kept |
 | Main Plate's lower end | y −95.0 ± 1.0, an original rounded edge for 8 mm by the corner; elsewhere broken 1 to 8 mm higher | −164.5 (chosen) | batch 7 |
-| b1's brackets | core 6.2, 6.8, 6.2, 6.0 wide; foot 8.5 to 15.6 long from 63.6–65.4 out (the shortest at 66.5°); upright at its inner end; lip in to 59.8 to 62.6, 1.2 to 1.7 thick; two rivets each, 1.8–3.0 across (one in the first) | 6.0 wide, foot 6, lip to 64.2, 1.0 thick, no rivets (chosen) | width agrees, tested; the rest in step 52 |
-| Spacer under d2 | 16.5 to 24.9 from a center 2.9 mm from d (towards 240°); open 141° ± 3° centered on 44° (e at 41°); 1.7 ± 0.3 thick | 24.6 to 27.6 from d, open 100° towards e, 1.42 thick (chosen) | thickness agrees, tested; the rest in step 52 |
+| b1's brackets | core 6.2, 6.8, 6.2, 6.0 wide; foot 8.5 to 15.6 long from 63.6–65.4 out (the shortest at 66.5°); upright at its inner end; lip in to 59.8 to 62.6, 1.2 to 1.7 thick; two rivets each, 1.8–3.0 across (one in the first) | 6.0 wide, foot 6, lip to 64.2, 1.0 thick, no rivets (chosen) | width agrees, tested; foot, rivets and lip thickness drawn in step 52; lip's reach not (pillars pass under it) |
+| Spacer under d2 | 16.5 to 24.9 from a center 2.9 mm from d (towards 240°); open 141° ± 3° centered on 44° (e at 41°); 1.7 ± 0.3 thick | 24.6 to 27.6 from d, open 100° towards e, 1.42 thick (chosen) | thickness agrees, tested; the rest drawn in step 52 |
 | Exeligmos dial | a circular step in brightness inside the plate's back face, 12.2 ± 0.4 over half the dial, centered on i's hole within 1 mm; may be a corrosion edge | 12.9 [F2008 Fig. 2] | F2008 kept |
 | Games dial | not in the scan: the back plate survives only round g, i and h | 12.1 [F2008 Fig. 2] | unchecked |
-| Fragment D's arbor | round 4.6 ± 0.3, square end 3.5 ± 0.2 on [F2021-SI Fig. S13c–e], scaled by gear 63's 16.9 mm tips [F2021-SI p.36] | 5.2 and 3.6 [F2021-SI Fig. S14] | square agrees, tested; round in step 52 |
-| Fragment D's rivets | three, 120° apart, 11.9 out (11.3–12.2), 1.8 to 2.2 across | 11.0 out, 1.1 across [F2021-SI Fig. S14] | step 52 |
+| Fragment D's arbor | round 4.6 ± 0.3, square end 3.5 ± 0.2 on [F2021-SI Fig. S13c–e], scaled by gear 63's 16.9 mm tips [F2021-SI p.36] | 5.2 and 3.6 [F2021-SI Fig. S14] | square agrees, tested; round drawn in step 52 |
+| Fragment D's rivets | three, 120° apart, 11.9 out (11.3–12.2), 1.8 to 2.2 across | 11.0 out, 1.1 across [F2021-SI Fig. S14] | drawn in step 52 |
 | Fragment D's pin | no scaled view of it | 0.8 by 7.4 (chosen) | unchecked |
-| Spiral pointers' guiding pin | on [ASCE2014 Fig. 5], scaled by its own 2.300, 3.300 and 1.500: a stem 0.75 ± 0.1 wide and 2.2 ± 0.15 long, centered under the tip; Fig. 3 and [FJ2012 Fig. 24] don't show it | 1.0 square, 1.3 long (chosen) | step 52 |
+| Spiral pointers' guiding pin | on [ASCE2014 Fig. 5], scaled by its own 2.300, 3.300 and 1.500: a stem 0.75 ± 0.1 wide and 2.2 ± 0.15 long, centered under the tip; Fig. 3 and [FJ2012 Fig. 24] don't show it | 1.0 square, 1.3 long (chosen) | drawn in step 52 |
 | Arbors n and g behind the back plate | ASCE2014 gives no "4.4 mm": that was this project's reading of Fig. 5's shaft, which measures 4.6 to 4.8 | 3.3 through the plate (owner, 2026-12-11) | unchanged |
 
 Kept means a higher-ranked source gives the drawn number and the ranking keeps it
-(recommended, owner OK'd, 2026-12-12). The rim's 50.7 contradicts both FJ2012's 7.8 mm rim and
+(recommended, owner OK'd, 2026-12-12). What step 52 drew is measured on the drawn parts by
+`CTRedrawsTests`. Spoke A's 15.9 at 25 mm is wider than FJ2012's 15.0, which is kept; the
+brackets' lips reach in over b1's rim on the CT, where the pillars standing on b1 would strike
+them as it turns, so the lips stop outside the pillars (recommended, owner OK'd, 2026-12-12). The rim's 50.7 contradicts both FJ2012's 7.8 mm rim and
 the research session's reading of 55 to 56 above, which may have been the spacers' edge or a
 thicker part behind b1 (not checked). The Main Plate's lower end, if original, puts the case's
 wood [W2006 pp.324–325] across the Saros dial: batch 7 researches it (`docs/plan.md`, step 55).

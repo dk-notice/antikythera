@@ -199,7 +199,7 @@ exactly, from the same fractions as the back gearing's mean Sun.
 | Part | Numbers | Where they come from |
 |---|---|---|
 | Long pillars | four, 45° from the spokes; 32.0 mm tall, 27.5 to the shoulder, 9.1 × 7.0 mm | [FJ2012 §2.7.2, §4.2.2; F2021-SI §6.2.2]; outer face on b1's root circle: chosen |
-| Short pillars | four, in pairs near Spokes B and D; 20.4 mm tall, 16.2 to the shoulder, 5.0 × 4.4 mm | [FJ2012 §2.7.3, §4.2.1; F2021-SI §6.2.2]; one under each corner of the Strap: chosen |
+| Short pillars | four, in pairs near Spokes B and D; 20.4 mm tall, 16.2 to the shoulder, 5.0 × 4.4 mm; the B pair 3.9° and 15.9° anticlockwise of Spoke B, 59.5 and 58.2 mm out | [FJ2012 §2.7.3, §4.2.1; F2021-SI §6.2.2]; places on Fragment A's CT (step 51), the nearer moved out from 56.0 onto the rim; the D pair the B pair turned half round: chosen |
 | Strap | 123.0 × 25.3 mm, 1.6 mm thick, 11° anticlockwise of Spokes B and D | length [FJ2012 §4.2.1]; width as the D-plate [F2021-SI p.36]; 11° [F2021-SI p.37], side as [F2021-SI Fig. S21] |
 | Circular Plate | 65.0 mm radius, 2.0 mm thick, hole radius 20.0 mm | radius as the 2012 model's plate [FJ2012 §4.2.2]; thickness [F2021-SI §6.2.2]; hole [FJ2012 §4.2.2]: "Diameter of hole in centre 40.0 mm" (step 50; 9.0 before) |
 | Dial Plate | 170.5 mm wide, 1.5 mm of plate above and below the dial (4.25 mm at the sides) | [IAM2016 §1.5 (7–8)] |
@@ -276,10 +276,9 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   had them 18.3 mm apart.
 - k1 and k2 aren't in the back face's drawing: they turn with the e3/e4 table (`LunarTable`). A
   train's drawing shows them where the table has carried them.
-- With the Strap 11° off the spokes and as wide as the D-plate, one short pillar of each pair
-  stands about 1.3° from its spoke, on the spoke's end at the rim, where FJ2012 §2.7.3 suggests
-  the pillars were kept off the dovetail joints. The published numbers allow no other place under
-  the Strap's corners.
+- The short pillars stand inside the Strap's outline, not at its corners: on Fragment A's CT
+  the surviving pair is 12.6 mm apart, where a 25.3 mm Strap would put corners about 20 mm apart
+  ([front-gearing.md](front-gearing.md), step 52).
 - The front drawing shows the circle of holes, not the 365 holes, and not the calendar ring's
   rotation or the Sun and Moon pointers: those are in 3D ([front-dial.md](front-dial.md)), and
   neither the planets' rings nor their stones ([planets.md](planets.md)); a train's drawing shows
@@ -337,7 +336,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - The zodiac's 0° straight up: Aries points "straight upwards" [IAM2016 §3.2, §3.9], and F2021 Fig. 7 agrees (step 3b; source found by the step 49 audit).
 - The Date pointer stands on b1 along Spoke A (chosen: not published); b1's angle follows from it
   so the pointer reads the mean Sun (owner, 2026-12-06).
-- Short pillars under the Strap's corners (step 3b), the Strap 11° anticlockwise of Spokes B and D,
+- Short pillars where Fragment A's CT has them (step 52; under the Strap's corners from step 3b), the Strap 11° anticlockwise of Spokes B and D,
   its B end towards Spoke A, as [F2021-SI Fig. S21] draws it (step 7c; step 3b had chosen clockwise).
 - The front face's layout, as drawn here, approved (owner, 2026-12-06).
 - The back face's layout, as drawn here, approved (owner, 2026-12-06; again with axes e, c, d
