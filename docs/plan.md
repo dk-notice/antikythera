@@ -103,14 +103,19 @@ design lock: materials and lighting change, no part's shape, size or place
   stays a watched bug, not reproduced.
 - **60 — Shadows:** soft shadows from the studio's three bright lights (its softbox and two
   lamps, found in the studio image as Lepine's shadow lights are), with percentage-closer soft
-  shadow maps; then `darkBronze`, which exists only because nothing casts shadows, reconsidered.
-  Contact shadows should also mark the face-to-face gears' edges. The window has no temporal
-  averaging and draws one pass, so its soft shadows need a fixed sample pattern; Lepine's pattern
-  turned in each pixel suits only the stills' 8 passes, or the window's shadow edges shimmer
-  (step 59; recommended, owner OK'd, 2026-12-13).
+  shadow maps, drawn again only when the parts move (the studio is fixed to the world). A
+  Shadows switch beside Ambient Occlusion, on by default, for a slow Mac. Contact shadows for
+  the face-to-face gears' edges only if the maps and the occlusion leave them flat (recommended,
+  owner OK'd, 2026-12-13). The window has no temporal averaging and draws one pass, so its soft
+  shadows need a fixed sample pattern; Lepine's pattern turned in each pixel suits only the
+  stills' 8 passes, or the window's shadow edges shimmer (step 59; recommended, owner OK'd,
+  2026-12-13).
 - **61 — Materials:** the bronze's color from measured colors of polished copper-tin alloys at
   4 and 6 % tin, bracketing the gears' bronze of about 5 % (Mödlinger et al. 2017), not chosen by
   eye; no published optical constants exist for that alloy (step 58; recommended, owner OK'd,
+  2026-12-13). `darkBronze` (the Main Plate, the back and front pointers), which exists
+  only because nothing cast shadows, reconsidered here with the shadows in place, so the colors
+  and the stored pictures are judged once (moved from step 60: recommended, owner OK'd,
   2026-12-13). Every plate and cover the same bronze: the 15 % and tin-rich inscription
   fragments are noted in `docs/research.md`, not drawn (owner, 2026-12-13). Pins dark iron and
   soldered joints gray lead-tin, labeled an inference from the CT (Voulgaris et al. 2018;
