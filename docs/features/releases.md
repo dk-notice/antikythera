@@ -2,7 +2,7 @@
 
 ## What it does
 
-Turns a tagged version into a download that opens on any Mac with Apple silicon running macOS 15 or later:
+Turns a tagged version into a download that opens on any Mac with Apple silicon running the app's minimum macOS (15 after v0.7; 27 for v0.7 and earlier):
 `Antikythera-v0.5.zip`, holding `Antikythera.app` signed with a Developer ID, notarized by Apple
 and stapled. The app carries its own icon (the front dial at the epoch) and its version, and a
 second script puts the zip on GitHub as a draft release.
@@ -127,5 +127,6 @@ Once per Mac, it needs:
   v0.6 until a full release follows (recommended, owner OK'd, 2026-12-13).
 - macOS 15 is the oldest supported, set in `Package.swift` and the app's `LSMinimumSystemVersion`
   (`scripts/make-app.sh`), so an M1 running macOS 15 can test it (owner, 2026-12-13). The only
-  code newer than that was the movie writer's macOS 26 receiver, replaced by the older adaptor
-  and reader; a build at 15 is what checks it (an API newer than 15 fails to compile).
+  code newer than that was the movie writer's macOS 26 pixel-buffer receiver and the read-back's
+  output provider, replaced by `AVAssetWriterInputPixelBufferAdaptor` and
+  `AVAssetReaderTrackOutput.copyNextSampleBuffer`; a build at 15 is what checks it (an API newer than 15 fails to compile).

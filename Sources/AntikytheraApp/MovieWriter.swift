@@ -23,7 +23,7 @@ final class MovieWriter {
     private let writer: AVAssetWriter?
     private let input: AVAssetWriterInput?
     /// Feeds the encoder pixel buffers from its own pool. The older adaptor rather than macOS 26's
-    /// `PixelBufferReceiver`, so the app runs on macOS 15 (owner, 2026-12-13); `append` waits for
+    /// `PixelBufferReceiver`, so the app can target macOS 15 (owner, 2026-12-13); `append` waits for
     /// the input to be ready itself.
     private let adaptor: AVAssetWriterInputPixelBufferAdaptor?
     /// Each PNG frame's text chunks: the export's record.
