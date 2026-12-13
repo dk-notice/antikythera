@@ -818,7 +818,7 @@ The app draws every plate and cover the same bronze (owner, 2026-12-13).
   and the Lunar Disk" they conclude "many of the mechanical components" were shaped by
   rotation on a lathe \[V2019-MT §3.1\]. The center holes are evidence for the arbors only;
   for the gears and plates, Price's metallography says hammered sheet, sawn, filed and drilled.
-  So the app's choice (step 60) is narrower than the source: faint turning rings on round arbors
+  So the app's choice (step 61) is narrower than the source: faint turning rings on round arbors
   and hubs, none on gears and plates. All of this is the authors' reading of the CT and
   photographs, not a measurement of tool marks.
 - The rings' divisions were started from a faint scribed circle, drawn with a compass, on the
@@ -876,7 +876,7 @@ species. (Price's "elm wood" is from the ship, in his account of the wreck's dat
 
 **Bronze's color, measured**
 
-Step 60 takes the bronze's color from measurements, not by eye. The usable numbers are
+Step 61 takes the bronze's color from measurements, not by eye. The usable numbers are
 Mödlinger et al.'s: copper-tin alloys made from pure metals, chill-cast, cold-rolled, polished
 to 1 µm diamond, and measured at once with a Minolta CM-2600D spectrophotometer (integrating
 sphere, d:8 geometry, specular included, "SCI"), each value the mean of 7 to 10 readings; the
@@ -1037,13 +1037,13 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 | VVL2022 | Voulgaris, Mouratidis & Vossinakis, "The Initial Calibration Date of the Antikythera Mechanism after the Saros spiral mechanical Apokatastasis", [arXiv:2203.15045](https://arxiv.org/abs/2203.15045) (later published in *Almagest*) | Yes | Alternative 178 BC start |
 | V2018-DS | Voulgaris, Mouratidis & Vossinakis, "The dark shades of the Antikythera Mechanism", *Journal of Radioanalytical and Nuclear Chemistry* (2018), doi:10.1007/s10967-018-6255-9 | Yes | The metals: bronze, lead-tin solder, iron pins, read from X-ray absorption in the CT (materials) |
 | V2019-MT | Voulgaris, Mouratidis & Vossinakis, "Ancient machine tools for the construction of the Antikythera Mechanism parts", *Digital Applications in Archaeology and Cultural Heritage* 13:e00092 (2019), doi:10.1016/j.daach.2019.e00092 (accepted manuscript) | Yes | Turned arbors, conical center holes, the compass circle on the rings (workmanship) |
-| MKBB2017 | Mödlinger, Kuijpers, Braekmans & Berger, "Quantitative comparisons of the color of CuAs, CuSn, CuNi, and CuSb alloys", *Journal of Archaeological Science* 88:14–23 (2017), doi:10.1016/j.jas.2017.09.001 | Yes | Measured CIELAB color of copper-tin alloys by tin content (step 60) |
-| CZ2004 | Callet & Zymla, "Rendering of binary alloys: example and validation with bronze", in *Computer Vision and Graphics* (ICCVG 2004), *Computational Imaging and Vision* 32:469–476, Springer (2006), doi:10.1007/1-4020-4179-9_67 | Yes | Plotted n and k of copper, tin and three bronzes; color names by tin content (step 60) |
+| MKBB2017 | Mödlinger, Kuijpers, Braekmans & Berger, "Quantitative comparisons of the color of CuAs, CuSn, CuNi, and CuSb alloys", *Journal of Archaeological Science* 88:14–23 (2017), doi:10.1016/j.jas.2017.09.001 | Yes | Measured CIELAB color of copper-tin alloys by tin content (step 61) |
+| CZ2004 | Callet & Zymla, "Rendering of binary alloys: example and validation with bronze", in *Computer Vision and Graphics* (ICCVG 2004), *Computational Imaging and Vision* 32:469–476, Springer (2006), doi:10.1007/1-4020-4179-9_67 | Yes | Plotted n and k of copper, tin and three bronzes; color names by tin content (step 61) |
 | V2026 | Voulgaris et al., *Heritage* (28 Feb 2026) | – | No-planets reconstruction; critique of the Dragon Hand |
 | V2026-FCI / V2026-FCI-SM | Voulgaris, Papathanassiou, Mouratidis & Vossinakis, "Reconstructing the Antikythera Mechanism's Front Cover Plate Text and Predicting Planetary Positions and Phases", Research Square preprint (July 2026), doi:10.21203/rs.3.rs-10333250/v1, with supplementary material; not peer reviewed | Yes | Front Cover text: period relations Venus 289 in 462 years, Jupiter 315 in 344, Saturn 427 in 442 (as the 2021 trains), but Mercury 145 in 46 (2021: 1513 in 480): check in step 7. Planet phase tables (S7–S11), possible step-7 test data. Zodiac signs run clockwise (S6.2). Argues the planets were read from the text, not geared |
 | VAL2025 | Valamontes, "Reconstruction Model for the Antikythera Mechanism", v1.6.2 (Dec 2025), Kapodistrian Academy of Science; no sign of peer review | Yes | Optimization model predicting missing eclipse glyphs and index symbols. Step 5 at most, and only where a peer-reviewed source agrees |
-| BRU2020 | Bruderer, "The Antikythera Mechanism", *Communications of the ACM* 63(4) (2020), review article | Yes | Overview; Skoulatos & Brandl's help menus (Figs. 12–13) and Lin & Yan's train diagram (Fig. 14), models for the guide mode and a schematic view (docs/plan.md, steps 66 and 67) |
-| AUTH2019 | ASME Historic Mechanical Engineering Landmark brochure by the Thessaloniki research team (AUTH/UOM), National Archaeological Museum (2019); popular overview, not a primary source | Yes | No new numbers. Ideas only: an evidence-only preset, the guide cards' tone (docs/plan.md, step 66). Its Games dial omits Halieia, an older reading than the code's |
+| BRU2020 | Bruderer, "The Antikythera Mechanism", *Communications of the ACM* 63(4) (2020), review article | Yes | Overview; Skoulatos & Brandl's help menus (Figs. 12–13) and Lin & Yan's train diagram (Fig. 14), models for the guide mode and a schematic view (docs/plan.md, steps 72 and 73) |
+| AUTH2019 | ASME Historic Mechanical Engineering Landmark brochure by the Thessaloniki research team (AUTH/UOM), National Archaeological Museum (2019); popular overview, not a primary source | Yes | No new numbers. Ideas only: an evidence-only preset, the guide cards' tone (docs/plan.md, step 72). Its Games dial omits Halieia, an older reading than the code's |
 | W2006 | Wright, "The Antikythera Mechanism and the early history of the Moon-phase display", *Antiquarian Horology* 29(3):319–329 (2006) | Yes | The two-gear moon phase as first proposed: step 6 |
 | W2002 | Wright, "A Planetarium Display for the Antikythera Mechanism", *Horological Journal* 144(5):169–173 (2002), and later papers to 2013 | – | Epicyclic pointer reconstruction (counts paywalled) |
 | CET2012 | Carman, Thorndike & Evans, "On the pin-and-slot device of the Antikythera Mechanism, with a new application to the superior planets", *JHA* 43(1):93–116 (2012) | Yes | Indirect superior-planet mechanisms |
