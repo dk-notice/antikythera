@@ -2,7 +2,7 @@ import Foundation
 import Mechanism
 import Renderer
 
-/// Entry point: `--render`, `--video`, `--readout`, `--glyphs`, `--layout`, `--connections`, `--train` and `--version` run without a window and exit; anything else opens
+/// Entry point: `--render`, `--video`, `--readout`, `--glyphs`, `--layout`, `--connections`, `--train`, `--version` and `--design-manifest` run without a window and exit; anything else opens
 /// the window (`LaunchOptions` lists the options).
 @main
 enum AntikytheraMain {
@@ -23,6 +23,8 @@ enum AntikytheraMain {
             print(Readout.glyphs(at: options.moment))
         case .version:
             print(AboutPanel.text)
+        case .designManifest:
+            exit(MainActor.assumeIsolated { designManifest() })
         case .connections:
             exit(MainActor.assumeIsolated { ConnectionAudit.print(options.reconstruction(at: Epoch.moment)) })
         case .train(let output):
@@ -53,6 +55,20 @@ enum AntikytheraMain {
         case .window:
             AntikytheraApp.launchOptions = withSavedSettings(options)
             AntikytheraApp.main()
+        }
+    }
+
+    /// Prints the design manifest (`DesignManifest`). Returns the exit code.
+    @MainActor
+    static func designManifest() -> Int32 {
+        do {
+            let renderer = try FrameRenderer()
+            let scene = try MechanismScene(renderer: renderer)
+            print(DesignManifest.text(DesignManifest.tables(renderer: renderer, scene: scene)), terminator: "")
+            return 0
+        } catch {
+            report(error)
+            return 1
         }
     }
 
