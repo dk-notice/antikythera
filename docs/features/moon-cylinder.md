@@ -17,21 +17,27 @@ ways:
 
 *205 BC June 3, a waxing crescent, the default: the drum with the Earth's dome on it, the rod
 from under the dome to the phase sphere on the face, mostly dark, and the Moon pointer leaving the
-rim along the same radius. The rod is pale, as every hypothetical part.*
+rim along the same radius. The rod is pale, as every hypothetical part. From the window
+(`--control --defaults`, `date -204-06-03T06:00`, `view front`, `camera 35 -5 170 12 0 30`,
+`capture`), scaled to 1400 × 831.*
 
 ![The same with the dome hidden](moon-cylinder-rod.png)
 
-*The dome hidden: the crown gear q1 comes up through its hole in the disc and turns the rod.*
+*The dome hidden: the crown gear q1 comes up through its hole in the disc and turns the rod.
+(The same, after `plates back,front,circular,display,main,case`.)*
 
 ![The cylinder as Fragment C has it](moon-cylinder-wright.png)
 
-*The setting: the sphere in its hole at the edge, nothing else on the face.*
+*The setting: the sphere in its hole at the edge, nothing on the face but the dome. (The first
+picture's recipe, after `moon-cylinder wright`.)*
 
 ![The cylinder from behind](moon-cylinder-behind.png)
 
 *The setting from behind, with everything else hidden: the rim, the part-circle spacer, b0 on the
 mean Sun's tube meshing the crown gear q1, and the sphere's arbor running out between its two
-cheeks to the sphere.*
+cheeks to the sphere. (The same window after `parts only Moon phase cylinder, Moon phase
+cylinder spacer, b0, q1, Moon phase sphere arbor, Moon phase sphere, mean Sun output tube` and
+`camera 200 25 120 0 -8 30`, scaled to 1000 × 593.)*
 
 ## How to use it
 

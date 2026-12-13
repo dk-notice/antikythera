@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-12 (step 53 done: the design lock; next is the light session for the pictures)
+Updated: 2026-12-13 (the light session for the pictures done; next is step 54)
 
 Last workflow retro: 2026-12-12.
 
@@ -86,8 +86,6 @@ Keeping it short without losing anything:
     (the front rings' radii, the Main Plate's single sheet, the case's walls, the Moon phase
     cylinder's twelve sizes). [accuracy.md](docs/accuracy.md) rescored: motion 95, parts 72,
     guesses 40.
-  - Steps 36 and 38 to 47 left pictures for the light session before step 54
-    (`docs/tweaks.md`).
   - 50: split at its proposal, the CT checks becoming step 51 (recommended, owner OK'd,
     2026-12-12). The sizes a source gives, drawn and measured on the drawn parts
     (`PublishedSizesTests`; what each is: `docs/plan.md`'s table). b0 keeps its mesh, so the
@@ -107,13 +105,15 @@ Keeping it short without losing anything:
     other reconstructions dropped (`CLAUDE.md`, "Fidelity").
   - 53: the design lock, `DesignLockTests` against a generated manifest of every part
     ([design-lock.md](docs/features/design-lock.md)).
-  Next: a light session for the pictures (`docs/tweaks.md`), then step 54's lean checks and v0.6; then
+  - A light session (2026-12-13): every docs picture and layout drawing re-made for the locked
+    design, each with its recipe under it.
+  Next: step 54's lean checks and v0.6; then
   batch 7 (v1.0), "Ready for release" (`docs/plan.md`). The CT readings and pictures are in `reference/PAK2018-CT/step51/`
   (outside git; the tools' 2.2 GB volume is rebuilt with `reference/tools/mkvol.swift` in a
   scratch folder).
   Batch 6's order (owner, 2026-12-10 and 2026-12-11) is in `docs/plan.md`, batch 6; its
-  renumberings in that file's git history. Every tweak and bug is marked with one of the light sessions planned
-  before step 54 and step 58, or has moved into the step that takes it (`docs/plan.md`), except
+  renumberings in that file's git history. Every tweak and bug is marked with the light session planned
+  before step 58, or has moved into the step that takes it (`docs/plan.md`), except
   the GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended, owner
   OK'd, 2026-12-11 and 2026-12-12).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,

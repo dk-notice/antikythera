@@ -13,7 +13,9 @@ the epoch: b1 has turned about 90.7° since then, 107.2° from where Fragment A 
 spokes with round holes (B and C) stand at about half past 7 and half past 10, mostly under the
 solid gears on b1's front ([front-gearing.md](front-gearing.md)); the back gearing shows below
 b1 ([back-gearing-3d.md](back-gearing-3d.md)). The Moon
-pointer and its phase sphere, the Dragon Hand, and b0 and q1, on the central arbor and tubes, stay with the plates hidden.*
+pointer, the Moon phase cylinder with its rod and sphere, and the Dragon Hand, on the central
+arbor and tubes, stay with the plates hidden.
+(`--render main-drive-wheel.png --date -204-08-12T13:21 --view front --plates none --size 1200x750`.)*
 
 ## How to use it
 

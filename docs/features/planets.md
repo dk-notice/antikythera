@@ -17,8 +17,9 @@ in gray.
 *205 BC December 20, 00:54 UT: the new moon of the solar eclipse glyph in Saros cell 8. The Moon
 pointer, its sphere dark, covers the Sun's; the Dragon Hand's Head (the arrowhead, the ascending
 node) lies between the triangles, 11° from the Sun, inside the wider limit. Stones, inside out:
-Mercury turquoise (hidden under the pointers), Venus blue, Mars red, Jupiter white, Saturn black;
-the small stones opposite Mars, Jupiter and Saturn mark where the Sun stands at their oppositions.*
+Mercury turquoise (just past the Sun), Venus blue, Mars red, Jupiter white, Saturn black;
+the small stones opposite Mars, Jupiter and Saturn mark where the Sun stands at their oppositions.
+(`--render planets.png --date -204-12-20T00:54 --view front --size 1200x750`.)*
 
 ```
 $ .build/release/Antikythera --readout --date -204-05-12T13:21

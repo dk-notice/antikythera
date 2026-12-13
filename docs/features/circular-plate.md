@@ -15,6 +15,9 @@ survives.
 
 ![The gearing behind the Circular Plate at the epoch, the plate hidden](circular-plate-gearing.png)
 
+(`--render circular-plate.png --date -204-05-12T13:21 --view front --plates back,circular`, and
+`--plates back` for the second.)
+
 Front to back, from the Front Plate:
 
 | Depth | Parts | Thickness |
