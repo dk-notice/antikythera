@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (the second light session before step 58 done)
+Updated: 2026-12-13 (step 58 done)
 
 Last workflow retro: 2026-12-12.
 
@@ -28,10 +28,11 @@ Keeping it short without losing anything:
 ## Now
 
 - Batch 7 (v0.7), "Ready for release", closed at step 57 when materials and light moved before
-  the release (owner, 2026-12-13). Next: batch 8, "Materials and light" (`v0.8`, steps 58–62),
-  starting with step 58, then batch 9, the release (`v1.0`, step 63) (`docs/plan.md`).
-- Steps 55 (the views reworked), 56 (credit on exports) and 57 (M1 and M2 Macs): done
-  (`docs/plan.md`'s table).
+  the release (owner, 2026-12-13). Now: batch 8, "Materials and light" (`v0.8`, steps 58–62);
+  next is step 59, lighting; then batch 9, the release (`v1.0`, step 63) (`docs/plan.md`).
+- Step 58, materials research: done. What the parts were made of is in `docs/research.md`,
+  "Materials and workmanship"; step 60 was rewritten from it (measured colors, iron pins, turning
+  rings on arbors only, every plate the same bronze).
 - `v0.7` (M1 and M2) and `v0.7.1` (macOS 15) are GitHub pre-releases for testers, neither yet
   seen running there ([releases.md](docs/features/releases.md)); a failure goes in
   `docs/bugs.md`.

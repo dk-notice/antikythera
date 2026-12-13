@@ -242,13 +242,13 @@ The period-relation errors per synodic cycle and per year are tabulated for ever
 
 - Bronze throughout, gears and plates; pinned and riveted, with solder for some plates and spacers \[F2021-SI §5.5\].
 - Planet markers in the 2021 model are polished cabochon stones, following an ancient astrologer's board: Sun gold, Moon silver, Saturn obsidian, Mars reddish onyx, Venus lapis lazuli veined with gold, Mercury turquoise, Jupiter a whitish crystal-like stone \[F2021-SI §2.3.2\]. Small stones mark oppositions on the superior planet rings.
-- Two looks worth offering: the reconstruction as new (polished bronze, stones) and the fragments as found (corroded, green). For the second, the fragment scans below are the reference.
+- What the bronze, solder, pins and wood were and how they were worked: [Materials and workmanship](#materials-and-workmanship).
 
 **3D scans and models**
 
 | Item | Licence | Use |
 | --- | --- | --- |
-| Fragments A, B, C, G-1, photogrammetry OBJ (A. Jones, NYU Faculty Digital Archive) | CC BY 4.0 | Visual and scale reference for the "as found" look |
+| Fragments A, B, C, G-1, photogrammetry OBJ (A. Jones, NYU Faculty Digital Archive) | CC BY 4.0 | Visual and scale reference for the fragments (the "as found" look is not wanted: `docs/ideas.md`) |
 | Fragment A surface model from CT (A. Pakzad, Sketchfab) | CC BY 4.0 | Same |
 | Fragment A CT, scan A6 (Harvard Dataverse doi:10.7910/DVN/UCXZWU): 39 GB of zipped files; its JPEG slice stack (544 slices 100 µm apart, 674 MB) is in hand | CC0 1.0 on the dataset's page; its own read-me asks for CC BY and the credit "X-ray Data courtesy X-Tek Systems (now owned by Nikon Metrology), 2005" | Measuring arbor positions on the back (below, "The back axes on the CT") |
 | 2005 PTM surface images, 82 fragments (NYU) | No item licence shown | Reading the back dials' spiral geometry |
@@ -769,13 +769,139 @@ with a flat knurled knob; recent replicas with a large hand-wheel and rim peg, a
 video. Published and replica knobs run about 3 to 10 cm across, by eye. The knob drawn since step 48 is this project's design from that
 ([crank.md](features/crank.md)).
 
-Friction and lubrication: the gears lie face to face, and "in order to overcome friction, it is
-likely that the surfaces of the gears were highly polished and well lubricated" \[FJ2012 §2.4.1\];
-a 1.1 mm hole drilled outwards from a bearing ring set in one of b1's spokes is "possibly part of a lubrication
-system, though we advance this idea with some diffidence" \[FJ2012 §2.6\]. The 2021 team lists
-friction and lubrication as future research \[F2021-SI §5.5.3\]; ASCE2014 suggests grease in
-the cavities in a spiral pointer's cap, among other readings \[ASCE2014 note 12\]. No residue is
-reported. Nothing of this is drawn.
+## Materials and workmanship
+
+What the parts were made of and how they were worked, for the materials and finishes of
+batch 8. Every finding here comes from corroded fragments: Caley's sample held "no free metal", and
+Smith's two 1 mm bits only a partly metallic core 0.33–0.42 mm thick \[P1974 App. I, pp.63, 66\].
+
+**The bronze of the gears and plates**
+
+| Finding | Source |
+| --- | --- |
+| A simple tin bronze: copper with tin, "no other metals being present as more than the expected impurities"; no zinc, so not brass; no large amount of lead, unlike later Greek bronzes; not gilded | \[P1974 App. I, pp.63–66\] |
+| About 4.1 % tin, from Dambergis's analysis cited by Rediadis in 1910, though IAM2016 notes it was made on other finds from the wreck, not the mechanism | \[P1974 p.11, p.63\]; \[IAM2016 §2.3, p.59 and note 82\] |
+| Spectrograph (C. S. Smith, 1959, two debris samples): tin 1–10 %, "reasonable to suppose" about 5 %, agreeing with the microstructure; lead 0.3–0.6 %, arsenic 0.1, nickel 0.06–0.1, gold 0.04–0.06, iron 0.05; each figure good only to "±50 per cent" | \[P1974 Table 5, p.64\] |
+| Chemical test (E. R. Caley): copper the main metal, tin much less, iron less still; lead looked for and not found, by several tests | \[P1974 App. I, p.63\] |
+| Hardness 38–62 HV in the uncorroded core, which "suggest an annealed bronze containing less than 5 per cent tin"; a single alpha phase, no second phase (which appears above about 14 % tin in equilibrium) | \[P1974 App. I, p.66\] |
+| Voulgaris et al. restate Price's result as "Cu 95% and Sn 5% ± 50%" and work with 95/5 bronze, density 8.8 g/cm³ | \[V2018-DS Introduction, Table 1\] |
+| A newer surface analysis of small inscription fragments (P. Mitropoulos, University of Athens) found 85 % copper and 15 % tin, and also two "pewter-like" alloys mostly of tin, with less copper and lead: very soft, suited to engraving, not to parts that must be rigid. It is reported only through Zafeiropoulou 2012, an exhibition catalog | \[IAM2016 §2.3, p.59 and notes 84–85\] |
+
+Reading it: the gears and plates were a low-tin bronze, near 5 % tin, with almost no lead.
+Unleaded bronze suits sheet worked cold, which is why later, leaded Hellenistic bronze was not
+used \[IAM2016 note 83\]; \[V2018-DS\]. Whether some inscribed plates (the covers, the
+Back Plate) were a different, tin-rich alloy is open: Price's samples were "likely ... chiefly bits
+broken off the inscribed plates and the accretion layers", yet showed a low-tin bronze \[IAM2016 §2.3, p.59\], and the
+tin-rich finds are surface analyses of a few fragments, not published in full. At 15 % tin a
+bronze is paler and more golden than at 5 %; a tin-rich pewter-like plate would be gray.
+The app draws every plate and cover the same bronze (owner, 2026-12-13).
+
+**How the sheet and gears were worked**
+
+- Almost every part was cut from bronze sheet 2.0 to 2.3 mm thick; the Main Plate is two such
+  sheets laid together \[P1974 p.20\]. The sheet had been "worked fairly extensively, probably
+  by cold hammering with intermediate anneals and then finally annealed at about 500–600
+  Centigrade (a dull red heat)"; the grains are even, so not hot-hammered; a little cold work
+  after the anneal, "for example, in a final planishing operation or by the tracing tool used to
+  apply the inscriptions" \[P1974 App. I, p.66\]. (Planishing: smoothing a sheet with light,
+  overlapping hammer blows.)
+- The parts were then shaped "by sawing and filing and drilling" \[P1974 p.63\]. The teeth are
+  triangular, cut by hand ([Disputes](#disputes-and-alternative-reconstructions), "Mechanical
+  reliability").
+- **The arbors were turned.** Voulgaris et al. find conical center holes, of about 25°, at the
+  ends of many arbors (a, b inner, c, e inner, f, g, h, m, n, and z in Fragment C): the marks
+  of a bar held between two centers and turned while filed, probably driven by foot. Most
+  arbors, they measure, are about 5 mm across and 40 mm long (Price gives "in most cases 2–4
+  mm", above); e's output shaft is square, round and pentagonal along its length, all on one
+  center \[V2019-MT §3.1\]. Their lathe is modeled on the vertical one in the Petosiris tomb
+  painting, about 300 BC \[V2019-MT §2.3\]. They go further: from the round shapes of "gears
+  and the Lunar Disk" they conclude "many of the mechanical components" were shaped by
+  rotation on a lathe \[V2019-MT §3.1\]. The center holes are evidence for the arbors only;
+  for the gears and plates, Price's metallography says hammered sheet, sawn, filed and drilled.
+  So the app's choice (step 60) is narrower than the source: faint turning rings on round arbors
+  and hubs, none on gears and plates. All of this is the authors' reading of the CT and
+  photographs, not a measurement of tool marks.
+- The rings' divisions were started from a faint scribed circle, drawn with a compass, on the
+  Zodiac and Egyptian calendar rings \[V2019-MT §3.1\].
+- The lettering was engraved with a burin, a tool that removes metal: the CT shows no raised
+  ridges beside the grooves, as a hammered tracer would leave \[IAM2016 §2.3, p.59\].
+- Joints are pins, rivets, nails and sliding catches, "no screws or nuts and bolts" \[FJ2012
+  §2.4.1\], and solder \[P1974 p.28\]; \[V2018-DS\]. b1's four spokes are
+  mortised into the rim, soldered and riveted, and one broken spoke joint was repaired with a
+  riveted T-shaped plate \[P1974 p.28\]. (Price's other repair, a soldered tooth on k2
+  \[P1974 p.35\], is now read as k2's slot for the pin-and-slot \[W2005b p.61\].)
+
+**The other metals: solder and iron**
+
+From how strongly each part absorbs X-rays in the CT, Voulgaris et al. find two materials
+besides the corroded bronze \[V2018-DS\]:
+
+- **A lead-tin alloy**, darker in the CT than bronze. The spacers between gears on one axis
+  (k1 and k2, e5 and e6, c1 and c2) are made of it; and it is the solder that holds the
+  C-shaped spacer under d2, two of the five spacers under b1, a1's base and the spacer shared by
+  h1 and i1 to the Main Plate. They read it as soft-solder like Pliny's *tertiarium*, two parts
+  lead to one of tin. F2021-SI likewise names solder for two of b1's spacers and the
+  horseshoe-shaped spacer on d \[F2021-SI §5.5.2\]; it finds solder beads of very high X-ray
+  density, "suggesting lead content", on the curved plate behind the Zodiac scale in Fragment C,
+  and from them proposes that the D-plate, which shows no rivets or lugs, was soldered to the
+  Strap \[F2021-SI §5.5.1, Fig. S15\]. Price's 0.3–0.6 % lead may come from such joints
+  \[P1974 p.63\].
+- **Iron pins**: most pins look brighter than the gears in the CT, which fits rust, not bronze;
+  Price's trace of iron in one sample "may be due to the presence of a small pin of that
+  metal" \[P1974 p.63\]; \[V2018-DS\]. Only an inference from X-ray absorption.
+
+**Finish and lubrication**
+
+"In order to overcome friction, it is likely that the surfaces of the gears were highly
+polished and well lubricated", as the gears lie face to face \[FJ2012 §2.4.1\]; a 1.1 mm
+hole drilled outwards from a bearing ring set in one of b1's spokes is "possibly part of a
+lubrication system, though we advance this idea with some diffidence" \[FJ2012 §2.6\]. The
+2021 team lists friction and lubrication as future research \[F2021-SI §5.5.3\]; ASCE2014
+suggests grease in the cavities in a spiral pointer's cap, among other readings \[ASCE2014
+note 12\]. No residue is reported. Nothing of this is drawn.
+
+**Stones and precious metals**
+
+The 2021 model's planet markers: Sun gold, Moon silver, and polished cabochon stones for the
+rest (above, "Look and materials") \[F2021-SI §2.3.2\]. These follow Hellenistic jewelry and
+an astrologer's board; no marker survives.
+
+**The case's wood**
+
+A small part of the box and of a wooden sub-frame survive in Fragments A, F and 14 \[FJ2012
+§1.4.1\]; one piece of the wood, now largely gone, is seen in an early photograph \[W2006
+note 9\]. No paper names its
+species. (Price's "elm wood" is from the ship, in his account of the wreck's dating
+\[P1974 p.8\].) Any species drawn is chosen.
+
+**Bronze's color, measured**
+
+Step 60 takes the bronze's color from measurements, not by eye. The usable numbers are
+Mödlinger et al.'s: copper-tin alloys made from pure metals, chill-cast, cold-rolled, polished
+to 1 µm diamond, and measured at once with a Minolta CM-2600D spectrophotometer (integrating
+sphere, d:8 geometry, specular included, "SCI"), each value the mean of 7 to 10 readings; the
+illuminant and observer are not stated \[MKBB2017 §2, Table 1\]. CIELAB values (L* lightness,
+a* red, b* yellow):
+
+| Alloy (wt % tin) | L* | a* | b* | Relevance |
+| --- | --- | --- | --- | --- |
+| Copper | 87.9 | 14.3 | 15.6 | |
+| CuSn4 | 87.4 | 11.8 | 19.0 | brackets the gears' bronze, about 5 % |
+| CuSn6 | 89.0 | 9.4 | 18.6 | brackets the gears' bronze, about 5 % |
+| CuSn12.7 | 84.9 | 5.5 | 19.7 | brackets the 15 % plate fragments |
+| CuSn16.3 | 86.7 | 5.2 | 16.9 | brackets the 15 % plate fragments |
+| Tin | 92.0 | 0.4 | 3.3 | the tin-rich alloys' main metal |
+
+From 4 % tin up, the alloy turns less red and a little more yellow; up to about 16 % it is still
+seen as yellow, and past that it grays \[MKBB2017 §3.4\]. Their reflectance spectra (380–740 nm)
+are shown only as normalized plots. Other measurements found:
+
+- Callet & Zymla's complex refractive indices (n, k) for copper, tin and 10, 20 and 30 % tin
+  bronzes, by ellipsometry at 1 nm steps, are printed only as plots of the visible range, with
+  no 5 % alloy \[CZ2004 Fig. 1\]. They give the usual names: 0–5 % tin red, 5–15 % gold, above
+  15 % light gold, 30 % gray with a pink shade, above 32 % gray, tin white-silvery \[CZ2004 Table 2\]; and
+  roughness lightens and desaturates a metal's color \[CZ2004 §4.2\].
+- Pure copper's n and k are freely tabulated (Johnson & Christy 1972, on refractiveindex.info).
 
 ## Disputes and alternative reconstructions
 
@@ -909,6 +1035,10 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 | G2024 | Gautschy, "Lunar Calendar (Time Measurement)", *UCLA Encyclopedia of Egyptology* (2024). [eScholarship](https://escholarship.org/uc/item/4zq1z7q1) | Yes | Egyptian lunar month began at the Moon's morning invisibility, LD 1 on the new-moon day about 70% of the time; Papyrus Carlsberg 9's civil-based scheme, 309 lunar months in 25 civil years, 9 of them with 13 months: step 6c |
 | WB2024 | Woan & Bayley, "An improved calendar ring hole-count for the Antikythera mechanism", *Horological Journal* (27 June 2024); [arXiv:2403.00040](https://arxiv.org/abs/2403.00040) | Yes | 355.24 or 354.08 holes; 365 not plausible |
 | VVL2022 | Voulgaris, Mouratidis & Vossinakis, "The Initial Calibration Date of the Antikythera Mechanism after the Saros spiral mechanical Apokatastasis", [arXiv:2203.15045](https://arxiv.org/abs/2203.15045) (later published in *Almagest*) | Yes | Alternative 178 BC start |
+| V2018-DS | Voulgaris, Mouratidis & Vossinakis, "The dark shades of the Antikythera Mechanism", *Journal of Radioanalytical and Nuclear Chemistry* (2018), doi:10.1007/s10967-018-6255-9 | Yes | The metals: bronze, lead-tin solder, iron pins, read from X-ray absorption in the CT (materials) |
+| V2019-MT | Voulgaris, Mouratidis & Vossinakis, "Ancient machine tools for the construction of the Antikythera Mechanism parts", *Digital Applications in Archaeology and Cultural Heritage* 13:e00092 (2019), doi:10.1016/j.daach.2019.e00092 (accepted manuscript) | Yes | Turned arbors, conical center holes, the compass circle on the rings (workmanship) |
+| MKBB2017 | Mödlinger, Kuijpers, Braekmans & Berger, "Quantitative comparisons of the color of CuAs, CuSn, CuNi, and CuSb alloys", *Journal of Archaeological Science* 88:14–23 (2017), doi:10.1016/j.jas.2017.09.001 | Yes | Measured CIELAB color of copper-tin alloys by tin content (step 60) |
+| CZ2004 | Callet & Zymla, "Rendering of binary alloys: example and validation with bronze", in *Computer Vision and Graphics* (ICCVG 2004), *Computational Imaging and Vision* 32:469–476, Springer (2006), doi:10.1007/1-4020-4179-9_67 | Yes | Plotted n and k of copper, tin and three bronzes; color names by tin content (step 60) |
 | V2026 | Voulgaris et al., *Heritage* (28 Feb 2026) | – | No-planets reconstruction; critique of the Dragon Hand |
 | V2026-FCI / V2026-FCI-SM | Voulgaris, Papathanassiou, Mouratidis & Vossinakis, "Reconstructing the Antikythera Mechanism's Front Cover Plate Text and Predicting Planetary Positions and Phases", Research Square preprint (July 2026), doi:10.21203/rs.3.rs-10333250/v1, with supplementary material; not peer reviewed | Yes | Front Cover text: period relations Venus 289 in 462 years, Jupiter 315 in 344, Saturn 427 in 442 (as the 2021 trains), but Mercury 145 in 46 (2021: 1513 in 480): check in step 7. Planet phase tables (S7–S11), possible step-7 test data. Zodiac signs run clockwise (S6.2). Argues the planets were read from the text, not geared |
 | VAL2025 | Valamontes, "Reconstruction Model for the Antikythera Mechanism", v1.6.2 (Dec 2025), Kapodistrian Academy of Science; no sign of peer review | Yes | Optimization model predicting missing eclipse glyphs and index symbols. Step 5 at most, and only where a peer-reviewed source agrees |
@@ -940,7 +1070,7 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 | EM2006 | Espenak & Meeus, "Polynomial Expressions for Delta T", from the *Five Millennium Canon of Solar Eclipses* (NASA, 2006), [NASA](https://eclipse.gsfc.nasa.gov/SEhelp/deltatpoly2004.html), with its tables of historical and observed ΔT, [NASA](https://eclipse.gsfc.nasa.gov/SEhelp/deltat2004.html) | Public | ΔT for Re-anchor (`ModernSky`, step 8d) |
 | S1992 | Standish, "Keplerian Elements for Approximate Positions of the Major Planets" (JPL), Tables 2a and 2b for 3000 BC to AD 3000, [JPL](https://ssd.jpl.nasa.gov/planets/approx_pos.html) | Public | The planets' and the Earth's places for Re-anchor (`ModernSky`, step 8d) |
 | PAK2018 | Pakzad et al., improved CT of Fragment A, *PLOS ONE* (2018), [doi:10.1371/journal.pone.0207430](https://doi.org/10.1371/journal.pone.0207430); data [doi:10.7910/DVN/UCXZWU](https://doi.org/10.7910/DVN/UCXZWU) | Paper CC BY 4.0; dataset CC0 1.0 on its page, CC BY with a credit line in its read-me | Measuring back arbor positions (step 30) |
-| NYU-FRAG | A. Jones, photogrammetry models of Fragments A, B, C, G-1, [NYU Faculty Digital Archive](https://archive.nyu.edu/handle/2451/60402) | CC BY 4.0 | "As found" look, scale |
+| NYU-FRAG | A. Jones, photogrammetry models of Fragments A, B, C, G-1, [NYU Faculty Digital Archive](https://archive.nyu.edu/handle/2451/60402) | CC BY 4.0 | The fragments' shapes and scale |
 | NYU-PTM | 2005 HP PTM surface images, 82 fragments, [NYU](https://archive.nyu.edu/handle/2451/44191) | Not shown | Reading dial geometry |
 | SKF-A | Pakzad, Fragment A CT surface model, [Sketchfab](https://sketchfab.com/models/d7f48c8999c5406db1a9edba8a350a47) | CC BY 4.0 | Visual reference |
 | SHAM | Shambaugh, [SolidWorks CAD](https://theshamblog.com/cad-files-for-the-antikythera-mechanism/) (2014) | CC BY-NC-SA 4.0 | Cross-check only (2006/2012 model, known errors) |
