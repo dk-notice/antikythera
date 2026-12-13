@@ -18,7 +18,7 @@ on.
 | Measure | Score | To raise it a lot | Where to stop |
 |---|---|---|---|
 | 1. Motion | 95 | Nothing published left to compare | Reached |
-| 2. Parts | 75 | Batch 7 (Fidelity II) | About 85–90 |
+| 2. Parts | 76 | Batch 7 (Fidelity II) | About 85–90 |
 | 3. Guesses | 41 | Batch 7 | About 70–75 |
 | 4. Coverage | 50 | Steps 82 and 84, then steps 85 and 86 | About 75 |
 
@@ -58,7 +58,8 @@ step 49's list of places and sizes read on Fragment A's CT (step 51: what agrees
 data), and six parts redrawn to their readings (step 52: Spokes B and D, the short pillars'
 places, b1's brackets, the spacer under d2, Fragment D's arbor and rivets, the guiding pin).
 Raised three points: the list of known differences is down to those a higher-ranked paper keeps,
-the Main Plate's lower end, and parts no reading reaches.
+the Main Plate's lower end, and parts no reading reaches. Then a light step drew the Main
+Plate's lower end at the CT's 95 mm below b (it was 164.5, about 70 mm off): raised one point.
 
 **Short of 100:** places read by eye from a figure have not all been checked against the CT
 (axis e stood on the wrong side from step 3a to step 30 for that reason); of the surviving fittings
@@ -121,3 +122,4 @@ are in paywalled papers, and some rival proposals are preprints not peer reviewe
 | 2026-12-12 | 46 | 95 | 70 | 45 | 50 | First estimate, from the docs and the count of chosen numbers; no audit yet |
 | 2026-12-12 | 49 | 95 | 72 | 40 | 50 | The parts audit: readings compared, 255 parts read, the chosen tags and doc comments sorted |
 | 2026-12-12 | 52 | 95 | 75 | 41 | 50 | Steps 50 to 52: published sizes drawn, step 49's list read on the CT, six parts redrawn to their readings |
+| 2026-12-12 | 52 (light) | 95 | 76 | 41 | 50 | The Main Plate's lower end drawn at the CT's 95 mm below b, its top mirrored |

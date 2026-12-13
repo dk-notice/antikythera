@@ -38,8 +38,15 @@ arbors stay.
   b1's back face), and its back face 7.4 mm (step 33;
   [back-gearing-3d.md](back-gearing-3d.md), "Depth").
 - **Its size** (`Frame.mainPlate`): 158 mm wide, from its one surviving side edge and the midline
-  through the dials' arbors [W2006 p.325]. Height chosen: as tall as the back plate, so it carries
-  every back arbor. Thickness 2.0 mm, one sheet, as the CT has it (2.0 to 2.1 mm).
+  through the dials' arbors [W2006 p.325]. 190 mm tall, from 95.0 mm below b's axis to 95.0
+  above (`Frame.mainPlateBottom`, `mainPlateTop`), where the back plate runs from 164.5 below to
+  150 above. The lower end is where Fragment A's CT shows an original edge, 95.0 ± 1.0 mm below b
+  [PAK2018] (step 51; Price: "about 104.0 mm below the level of the main Axis B" [P1974 p.20];
+  Wright saw the original end [W2006 pp.324–325]). No source gives the top: it mirrors the
+  bottom, leaving arbor p (79.07 mm above b) about the margin the CT shows below g (15.5 mm).
+  Every back arbor's bearing is on the plate; h1 (axis h 86.15 mm below b, tip radius 13.7)
+  overhangs the lower end by about 4.9 mm. Thickness 2.0 mm, one sheet, as the CT has it (2.0 to
+  2.1 mm).
 - **Bearings** (`BackLayout.shaft`): every arbor runs into the Main Plate. Arbors b, d and m pass
   through it, and l and c end at its back face (as [F2008-SI Fig. 14] draws them). These five
   have holes drilled through the plate (`Frame.mainPlateHoles`, which returns axes), each as
@@ -144,10 +151,9 @@ arbors stay.
   sets it.
 - The Main Plate's width keeps Wright's 158 mm [W2006 p.325], though its surviving side edge is
   76.6 ± 0.8 mm from the b–g line on the CT, which would make it about 153: a paper outranks this
-  project's reading (recommended, owner OK'd, 2026-12-12, step 51). Its lower end is drawn at
-  the back plate's, 164.5 mm below b; the CT has an original end, as Wright found, 95.0 ± 1.0
-  mm below b, which with the case's wood against it would cross the Saros dial. Batch 7
-  researches it (`docs/plan.md`, step 55).
+  project's reading (recommended, owner OK'd, 2026-12-12, step 51). Its top, 95.0 mm above b,
+  is chosen. The wood Wright found against its lower end [W2006 pp.324–325] is not drawn: the
+  plate stands on its side battens alone, its ends short of the case's walls.
 - The bridge over d1: its top is lost, so its thickness, its gap over d1 and its legs are
   this project's; the supports' lateral offset on the CT (about 1.2 mm) and the right one's
   corroded height aren't drawn; whether the inserts run on through the plate as tenons isn't
@@ -164,6 +170,12 @@ arbors stay.
 
 ## Decisions
 
+- The Main Plate 95 mm above and below b, 190 mm tall; width kept at Wright's 158 mm
+  (recommended, owner OK'd, 2026-12-12).
+- Gears may overhang the Main Plate's edge; only the arbors need a bearing in it. h1 overhangs
+  the lower end by about 4.9 mm (owner, 2026-12-12).
+- Wright's wood against the plate's lower end is not drawn; the plate stands on the side
+  battens only (owner, 2026-12-12).
 - The Main Plate one sheet 2.0 mm thick, as Fragment A's CT has it (2.0 to 2.1 mm), not
   Price's two plates together, 4.0 to 4.6 mm [P1974 p.20] (recommended, owner OK'd,
   2026-12-12, step 49's audit).

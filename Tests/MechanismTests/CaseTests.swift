@@ -34,12 +34,14 @@ import Testing
         #expect(front.map(\.maxY).max() == Case.inside.maxY && front.map(\.minY).min() == Case.inside.minY)
     }
 
-    /// The Main Plate's ends reach the top and bottom walls, and a batten on its back under each
-    /// side edge reaches the side wall it is fixed to [W2006 p.324–325]. Beside each side edge the
-    /// batten fills the gap to the wall through the plate's whole thickness, so wood lies against
-    /// the edge as Wright found it [W2006 p.324]: nothing is left between plate and wall.
+    /// The Main Plate stands inside the case on its battens alone, its ends short of the top and
+    /// bottom walls (owner, 2026-12-12: no wood drawn against its lower end), and each batten runs
+    /// the plate's length, on its back under each side edge, out to the side wall it is fixed to
+    /// [W2006 p.324–325]. Beside each side edge the batten fills the gap to the wall through the
+    /// plate's whole thickness, so wood lies against the edge as Wright found it [W2006 p.324].
     @Test func mainPlateRestsOnBattensFixedToTheSides() {
-        #expect(Frame.mainPlate.maxY == Case.inside.maxY && Frame.mainPlate.minY == Case.inside.minY)
+        #expect(Frame.mainPlate.maxY < Case.inside.maxY && Frame.mainPlate.minY > Case.inside.minY, "ends short of the walls")
+        #expect(Case.battenY == Frame.mainPlate.minY...Frame.mainPlate.maxY, "the battens run the plate's length")
         #expect(Case.battenSpan.upperBound == BackLayout.mainPlateBack)
         #expect(Case.battenX.lowerBound < Frame.mainPlate.maxX, "under the plate")
         #expect(Case.battenX.upperBound == Case.inside.maxX, "against the wall")

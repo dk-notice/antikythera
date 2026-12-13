@@ -24,11 +24,21 @@ public enum Frame {
     /// through the dials' arbors [W2006 p.325].
     public static let mainPlateWidth = 158.0  // [W2006 p.325]
 
+    /// The Main Plate's lower end, below b's axis: the original end edge survives in Fragment A
+    /// [W2006 pp.324–325], and Price put it "about 104.0 mm below the level of the main Axis B"
+    /// [P1974 p.20]; drawn where the CT shows it.
+    public static let mainPlateBottom = -95.0  // measured on the CT (ours) [PAK2018] (step 51); [P1974 p.20] about 104 mm; original end seen [W2006 pp.324–325]
+    /// The Main Plate's upper end: no source gives it, so it mirrors the lower end. That leaves
+    /// arbor p (y 79.07) about the 15.5 mm margin the CT shows below g, and keeps the plate "much
+    /// shorter than the back dial plate" [P1974 p.20] but longer than the front dial.
+    public static let mainPlateTop = 95.0  // chosen: mirrors the CT's lower end; leaves arbor p (y 79.07) about the 15.5 mm margin the CT shows below g; [P1974 p.20] the plate "much shorter than the back dial plate" but longer than the front dial
+
     /// The Main Plate: a rectangle 158 mm wide, centered on the line b–n–g as the back plate is,
-    /// and as tall as the back plate, so it carries every back arbor (height chosen: only one
-    /// "small part of one end" survives [W2006 p.325]).
+    /// and 190 mm tall, centered on b's axis (recommended, owner OK'd, 2026-12-12). It carries
+    /// every back arbor's bearing; a gear may overhang its edge (h1 does, below; owner,
+    /// 2026-12-12).
     public static let mainPlate: (minX: Double, maxX: Double, minY: Double, maxY: Double) = (
-        -mainPlateWidth / 2, mainPlateWidth / 2, BackLayout.plate.minY, BackLayout.plate.maxY)  // height chosen (step 22)
+        -mainPlateWidth / 2, mainPlateWidth / 2, mainPlateBottom, mainPlateTop)
 
     /// The axes with a hole drilled through the Main Plate, each as wide as its shaft
     /// (`BackLayout.shaftRadius(of:)`): where an arbor passes through (b, d, m) or ends at the

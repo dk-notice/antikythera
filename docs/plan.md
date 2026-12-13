@@ -243,8 +243,8 @@ The whole machine:
   published slices by five helpers, each reading in
   [research.md](research.md#dimensions-and-rendering-references) ("The CT checks"). What it
   found: what agrees is tested as data (`FragmentACTReadingsTests`); seven parts differ from a
-  choice or a lower source, six of them redrawn in step 52 and the Main Plate's lower end left
-  for batch 7; six readings differ from a higher-ranked paper, which is kept (recommended,
+  choice or a lower source, six of them redrawn in step 52 and the Main Plate's lower end drawn
+  in a light step (2026-12-12); six readings differ from a higher-ranked paper, which is kept (recommended,
   owner OK'd, 2026-12-12: b1's rim, the long pillar, the short pillars' height, the block on
   Spoke D, the Main Plate's width, the Exeligmos dial; each on its feature page); the Games
   dial is not in the scan; "4.4 mm behind the plate" for arbors n and g was this project's own
@@ -304,12 +304,6 @@ what is left has no evidence. Outlines; the batch's proposal settles the details
 - **55 — The top of the list measured and drawn:** each pick above the cut measured on Fragment
   A's CT or found in a source, drawn, and its measurement committed as data with a test, as
   steps 50 to 52 do. Probably several steps; split when proposed, the later steps renumbered then.
-  Among them, settled by research first (recommended, owner OK'd, 2026-12-12, from step 51): the
-  Main Plate's lower end. Wright found its original margins along "much of one side edge and a
-  small part of one end, meeting at a square corner", and the case's wood against that end
-  [W2006 pp.324–325]; step 51 read the end on the CT 95.0 ± 1.0 mm below b, 15.5 mm below g,
-  where it is drawn at 164.5 (chosen, as tall as the back plate). A case wall there would cut
-  through the Saros dial, so what held the back plate below it is the open question.
   A candidate for the list (step 52): b1's rim, whose inner edge the CT puts at 50.7 mm where
   FJ2012's 56.0 is drawn; the surviving short pillar standing 56.0 mm out needs metal inside
   56.0, so it is drawn 2.2 mm out from its place.

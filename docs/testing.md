@@ -166,5 +166,6 @@ joined to the Strap; none was removed:
 
 Tests given a new name, old name first. `scripts/check-tests.py` reads these lines.
 
+- `everyGearLiesOnTheMainPlate` is now `backGearsStandOnThePlateAndMayOverhangItsEnds`: the shorter Main Plate carries every arbor, and h1 overhangs its lower end (owner, 2026-12-12).
 - `caseStaysAndItsFixingsGoWithTheirPlates` is now `wallsStayAndEveryPlateTakesWhatHoldsIt`: the battens and rails no longer stay with the case (step 44; owner, 2026-12-11).
 - `dragonHandReachesTheTriangles` is now `dragonHandReachesTheZodiac`: the hand reaches past the true Sun's ring to the zodiac's degree strokes (step 42; recommended, owner OK'd, 2026-12-11).

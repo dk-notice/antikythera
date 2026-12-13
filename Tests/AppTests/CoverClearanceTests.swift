@@ -82,7 +82,7 @@ import simd
             return Wood(name: name, x: x, y: y, z: (z.lowerBound + by)...(z.upperBound + by))
         }
         let wide = o.minX...o.maxX, tall = i.minY...i.maxY, across = i.minX...i.maxX
-        let battens = Case.battenX, rails = Case.railY
+        let battens = Case.battenX, battenY = Case.battenY, rails = Case.railY
         return [piece("top wall", wide, i.maxY...o.maxY, Case.depth, part: "case"),
                 piece("bottom wall", wide, o.minY...i.minY, Case.depth, part: "case"),
                 piece("left wall", o.minX...i.minX, tall, Case.depth, part: "case"),
@@ -91,10 +91,10 @@ import simd
                 piece("ledge's bottom", across, i.minY...(i.minY + w), Case.ledgeSpan, part: "Back Plate ledge"),
                 piece("ledge's left", i.minX...(i.minX + w), tall, Case.ledgeSpan, part: "Back Plate ledge"),
                 piece("ledge's right", (i.maxX - w)...i.maxX, tall, Case.ledgeSpan, part: "Back Plate ledge"),
-                piece("right batten", battens, tall, Case.battenSpan, part: "Main Plate batten"),
-                piece("left batten", -battens.upperBound...(-battens.lowerBound), tall, Case.battenSpan, part: "Main Plate batten"),
-                piece("right batten beside the plate", Case.battenEdgeX, tall, Case.battenEdgeSpan, part: "Main Plate batten"),
-                piece("left batten beside the plate", -Case.battenEdgeX.upperBound...(-Case.battenEdgeX.lowerBound), tall,
+                piece("right batten", battens, battenY, Case.battenSpan, part: "Main Plate batten"),
+                piece("left batten", -battens.upperBound...(-battens.lowerBound), battenY, Case.battenSpan, part: "Main Plate batten"),
+                piece("right batten beside the plate", Case.battenEdgeX, battenY, Case.battenEdgeSpan, part: "Main Plate batten"),
+                piece("left batten beside the plate", -Case.battenEdgeX.upperBound...(-Case.battenEdgeX.lowerBound), battenY,
                       Case.battenEdgeSpan, part: "Main Plate batten"),
                 piece("upper rail", across, rails, Case.railSpan, part: "Parapegma rail"),
                 piece("lower rail", across, -rails.upperBound...(-rails.lowerBound), Case.railSpan, part: "Parapegma rail")]

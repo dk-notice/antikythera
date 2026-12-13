@@ -14,7 +14,8 @@ import Foundation
 ///   ch.3 p.52]: drawn as the walls round its edges, running on behind it to hold the Back
 ///   Cover (step 23b), and a rebate's ledge in front of it, so it can't fall in.
 /// - **Main Plate:** on wooden battens along its side edges, fixed to the case's sides [W2006
-///   p.324–325]; its ends reach the top and bottom walls.
+///   p.324–325]; its ends stop short of the top and bottom walls, with no wood drawn against
+///   them (owner, 2026-12-12).
 /// - **Parapegma Plates:** "riveted to the wooden frame housing the gearwork", by rivets like the
 ///   one at the exact middle of the lower plate's upper edge [IAM2016 §3.9, Fragment 20]. That
 ///   rivet is in the middle of the front, so there was wood behind the plates' edges beside the
@@ -77,8 +78,11 @@ public enum Case {
     // MARK: The Main Plate's battens
 
     /// A batten under each side edge of the Main Plate, on its back face, from under the plate out
-    /// to the side wall it is fixed to, the box's whole height [W2006 p.324–325].
+    /// to the side wall it is fixed to, along the plate's whole length [W2006 p.324–325].
     public static let battenUnderPlate = 5.0, battenDepth = 4.0  // chosen: not published (step 23a)
+    /// The battens' extent up and down: the plate's length, since they carry it alone and its
+    /// ends stop short of the top and bottom walls.
+    public static var battenY: ClosedRange<Double> { Frame.mainPlate.minY...Frame.mainPlate.maxY }
     /// The right batten's extent across, seen from the front; the left one mirrors it.
     public static var battenX: ClosedRange<Double> { (Frame.mainPlate.maxX - battenUnderPlate)...inside.maxX }
     public static var battenSpan: ClosedRange<Double> { (BackLayout.mainPlateBack - battenDepth)...BackLayout.mainPlateBack }
