@@ -9,9 +9,9 @@ import simd
 /// the pixel.
 public enum Supersampling {
     /// Passes in a still (`--render`) and in each movie frame. The window draws one.
-    /// chosen: not published (step 59). Against 16 passes, a 1920 × 1080 still of the back differs
+    /// Against 16 passes, a 1920 × 1080 still of the back differs
     /// by more than 3 levels a channel in 1.2% of its pixels, and takes 0.53 s against 0.70 s.
-    public static let stillPasses = 8
+    public static let stillPasses = 8  // chosen (step 59)
 
     /// The shift of pass `index` of `count`, in pixels, each axis within ±0.5. A single pass is
     /// drawn at the pixel's center, as without supersampling.

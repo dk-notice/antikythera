@@ -106,6 +106,8 @@ reads the clock, every folder under `Sources/` is in the table.
   `SettingsPanelTests`, `SavedSettingsTests`, `OrbitCameraTests`, `CrankKnobTests`,
   `IdleWindowTests`.
 - Pictures and files: `ReferenceImageTests` (stored frames), `StudioLightTests`,
+  `AmbientOcclusionTests` (occlusion only darkens, darkens gaps and leaves open faces; off is the
+  studio light alone; a supersampled still keeps one pass's brightness),
   `LayoutDrawingTests`, `FrontLayoutDrawingTests`, `TrainDrawingTests` (the `--layout` SVGs),
   `MovieTests`, `ExportCreditTests`.
 - Views: `ExplodedViewTests`, `CutawayTests` (every drawn mesh closed and facing out),
@@ -115,11 +117,12 @@ reads the clock, every folder under `Sources/` is in the table.
   `FrontDialStackTests`, `StrapHoleTests`, `PublishedSizesTests` and `CTRedrawsTests` (sizes
   measured on the drawn meshes).
 
-`RendererTests` doesn't exist yet: the renderer is tested through `ReferenceImageTests`, and
+`RendererTests` doesn't exist yet: the renderer is tested through `ReferenceImageTests` and
+`AmbientOcclusionTests`, and
 `StudioLightTests` (in `AppTests`, reading the `.hdr` file by path) checks that half floats hold the
 studio image exactly, so M1 and M2 get the same studio light the tests use (the rounding in its
 blurred levels is checked only by `ReferenceImageTests`' tolerance). Not tested: an M1 or M2 itself (the
-tests run on an M4), how the window feels (dragging, zooming) and whether the look is right, which
+tests run on an M4), the window's frame rate with occlusion on, how the window feels (dragging, zooming) and whether the look is right, which
 are checked by hand ([howto.md](howto.md#checking-it-works)). The release scripts (signing,
 notarizing, the draft release) have no automated test: they need the owner's certificate and
 Apple's service, and are checked by running them ([releases.md](features/releases.md)).

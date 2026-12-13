@@ -88,11 +88,11 @@ static float3 slope(int2 pixel, int2 axis, float3 p, float d, texture2d<float> d
     return 0;
 }
 
-constant int sliceCount = 2;     // directions per pixel; the 4 × 4 block turns them 16 ways
-constant int stepsPerSide = 6;   // samples along each side of a slice
+constant int sliceCount = 2;     // chosen in Lepine: directions per pixel; the 4 × 4 block turns them 16 ways
+constant int stepsPerSide = 6;   // chosen in Lepine: samples along each side of a slice
 // The half-angle of the cone round the reflection whose open share darkens polished parts: about
 // 6°, so a reflection fades over a few degrees as it passes a horizon rather than switching.
-constant float mirrorCone = 0.1;
+constant float mirrorCone = 0.1;  // chosen in Lepine
 
 // One slice: the plane through the camera ray and a direction across the image, and in it the
 // highest surface on each side, as angles from the camera ray.
@@ -120,7 +120,7 @@ static Slice traceSlice(float2 screen, uint2 q, float3 position, float3 toCamera
     // A sample's weight falls from 1 to 0 over the last 30% of the reach (XeGTAO's falloff, which
     // spans 60%: that much left the floor beside a wall too light against ray tracing in Lepine), so a
     // part entering the reach doesn't switch the shade on at once.
-    float falloffFrom = u.radius * 0.7, falloffRange = u.radius * 0.3;
+    float falloffFrom = u.radius * 0.7, falloffRange = u.radius * 0.3;  // chosen in Lepine
     // Horizons start at the surface's own tangent plane, as cosines of their angle from the
     // camera ray.
     float lowCos0 = cos(slice.n + M_PI_2_F), lowCos1 = cos(slice.n - M_PI_2_F);
@@ -243,8 +243,8 @@ kernel void blurOcclusion(texture2d<float, access::read> input [[texture(0)]],
         int2 s = int2(q) + k * step;
         if (s.x < 0 || s.y < 0 || s.x >= width || s.y >= height) continue;
         float4 tap = input.read(uint2(s));
-        float sameSurface = max(0.0, 1 - abs(tap.y - center.y) / (0.02 * center.y));
-        float w = exp(-float(k * k) / 8) * sameSurface;  // Gaussian, σ = 2 samples
+        float sameSurface = max(0.0, 1 - abs(tap.y - center.y) / (0.02 * center.y));  // 2%: chosen in Lepine
+        float w = exp(-float(k * k) / 8) * sameSurface;  // Gaussian, σ = 2 samples: chosen in Lepine
         sum += w * tap.xz;
         weights += w;
     }

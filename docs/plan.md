@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.6 released. Batch 6, "Fidelity", done at step 54 (the design locked at 53; the docs pictures re-made in a light session, 2026-12-13); batch 7, "Ready for release", closed at step 57 (`v0.7`); next is batch 8, "Materials and light" (`v0.8`), then batch 9, the release (`v1.0`). The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
+**Status:** v0.1 to v0.6 released. Batch 6, "Fidelity", done at step 54 (the design locked at 53; the docs pictures re-made in a light session, 2026-12-13); batch 7, "Ready for release", closed at step 57 (`v0.7`); batch 8, "Materials and light" (`v0.8`), under way from step 58, then batch 9, the release (`v1.0`). The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
 
 ## How the batches work (Part 2)
 
@@ -86,12 +86,10 @@ look. Without ray tracing, so the web version can light the same later (owner, 2
 WebGPU has no hardware ray tracing, and Lepine's ray tracer stays under "Not scheduled" as a
 possible Mac-only extra. Built on the Mac only; step 68 ports it to WebGPU (recommended, owner
 OK'd, 2026-12-13). So that the port stays possible, materials stay the renderer's color,
-metallic and roughness values, and step 59 first adds a `CLAUDE.md` rule for the Renderer
-(moved here from step 64): only Metal features WebGPU also has (no tile shaders or imageblocks,
-programmable blending, mesh shaders, MetalFX or MPS; memoryless targets only where an ordinary
-texture gives the same picture, as the multisampled targets do since step 1: recommended, owner
-OK'd, 2026-12-13). Each step checks the
-window still moves smoothly on an M1 (shadows and ambient occlusion cost GPU time). Under the
+metallic and roughness values, and the Renderer uses only Metal features WebGPU also has (a
+`CLAUDE.md` rule since step 59, "Architecture"). Each step times its GPU cost on the M4 Max and
+estimates an M1's, as no M1 is at hand (shadows and ambient occlusion cost GPU time); View →
+Ambient Occlusion is the fallback on a slow Mac. Under the
 design lock: materials and lighting change, no part's shape, size or place
 ([design-lock.md](features/design-lock.md)). Five steps before its checks.
 
@@ -103,17 +101,6 @@ design lock: materials and lighting change, no part's shape, size or place
   lettering when first shown; the second, done 2026-12-13, did the US spellings, the small
   hardening and the lighter docs (recommended, owner OK'd, 2026-12-13). The GPU-error flake
   stays a watched bug, not reproduced.
-- **59 — Ambient occlusion:** the studio light darkened where nearby parts enclose a point,
-  with specular occlusion (a reflection that points into a gap goes dark), adapted from
-  Lepine's screen-space GTAO; a Settings switch to turn it off, on by default, for slower Macs;
-  many shifted frames combined for `--render` and video. Checked with it: gears lying face to
-  face told apart (step 34, 2026-12-11; recommended, owner OK'd, 2026-12-12): with every gear
-  but b1 solid and the same bronze, a gear on top of a larger one shows only by its edge from
-  straight behind; ambient occlusion should mark that edge. Split from the lighting step, and the
-  switch added (recommended, owner OK'd, 2026-12-13). The reflection capture from the
-  mechanism's center was dropped (owner, 2026-12-13): from there it sees only the inside of b1
-  and the plates, so every polished part would reflect the same close bronze; bronze reflecting
-  bronze needs ray tracing (`docs/ideas.md`).
 - **60 — Shadows:** soft shadows from the studio's three bright lights (its softbox and two
   lamps, found in the studio image as Lepine's shadow lights are), with percentage-closer soft
   shadow maps; then `darkBronze`, which exists only because nothing casts shadows, reconsidered.
@@ -414,6 +401,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 56 | Credit on exports: every picture written (`--render`, `--video`, `capture`, `--layout`) carries "Modern reconstruction (Freeth et al. 2021)", the hypothetical groups it draws and the alternatives chosen with their sources, and its full record and settings in the file; `--credit on\|off`, a checkbox in Export Video; the About panel credits the translations and the Aegean font ([export-credit.md](features/export-credit.md)) |
 | 57 | M1 and M2 Macs: the studio light decoded as half floats (exactly, measured), which every Apple GPU filters, on every Mac alike; the M3-only guard gone; `StudioLightTests`; the docs say Apple silicon; `v0.7` a pre-release for M1 and M2 testers (recommended, owner OK'd, 2026-12-13; [window-and-commands.md](features/window-and-commands.md), [releases.md](features/releases.md)) |
 | 58 | Materials research: the bronze (about 5 % tin, unleaded, hammered sheet annealed), the solder and iron pins, the turned arbors, the case's wood (species unknown) and measured colors of copper-tin alloys, with sources, in `docs/research.md`, "Materials and workmanship"; step 61 rewritten from it |
+| 59 | Ambient occlusion: screen-space GTAO with specular occlusion adapted from Lepine, 6 mm reach; on by default, off by View → Ambient Occlusion, the Settings panel, `--occlusion` or `occlusion` (recommended, owner OK'd, 2026-12-13); stills and movie frames averaged over 8 shifted passes; the gears face to face from behind told apart; split from the lighting step, shadows now step 60; the reflection capture dropped (owner, 2026-12-13) ([lighting.md](features/lighting.md)) |
 
 ## Batch-end checks
 

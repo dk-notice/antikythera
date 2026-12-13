@@ -84,10 +84,11 @@ second movie while one is being written.
   *orbit* × *i* ÷ *n* turns, so a whole number of turns loops without repeating a frame. It turns
   about the point the camera looks at: b1's center, or where the window was panned to.
 - **Drawing and encoding** (`Movie.write`, `MovieWriter`): each frame is drawn offscreen exactly
-  as `--render` draws it, then the date caption and the credit added (`PictureCaption`), and handed straight to AVFoundation's
+  as `--render` draws it (8 shifted passes averaged, with ambient occlusion unless `--occlusion off`:
+  [lighting.md](lighting.md)), then the date caption and the credit added (`PictureCaption`), and handed straight to AVFoundation's
   encoder through a pixel-buffer adaptor (`MovieWriter.append` waits until the encoder is ready for each frame), or written as a PNG. The loop runs on the main
   actor and yields between frames, so the window stays usable. At 1280 × 720 a frame takes a few
-  milliseconds: 120 frames in under a second.
+  milliseconds: 120 frames in about a second (1.2 s for the whole run, step 59).
 - **Color**: frames are sRGB. The movie is tagged Rec.709 primaries and matrix with the sRGB
   transfer curve, as Foldscape found shows the frames' own colors in QuickTime.
 - **Whole or absent**: a movie is written to a hidden `.<name>.partial.<ext>` beside its path,

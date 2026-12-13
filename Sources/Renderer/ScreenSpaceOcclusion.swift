@@ -12,12 +12,12 @@ final class ScreenSpaceOcclusion {
     /// ray-traced). Here the layers of gearing and the plates stand several millimeters apart, and
     /// at the whole machine's view a half-size pixel is about 1 mm, so 3 mm reached only two or
     /// three pixels and left the stacked gears under the Circular Plate flat.
-    /// chosen: not published (step 59), by comparing renders of the gearing at 3 and 6 mm.
-    static let radius: Float = 6
+    /// Set by comparing renders of the gearing at 3 and 6 mm.
+    static let radius: Float = 6  // chosen (step 59)
     /// The slices' reach in half-size pixels at most: up close the radius covers many pixels,
     /// and samples spread that far miss the GPU's caches; nearer occlusion is still found.
     /// Lepine's value.
-    static let largestPixelRadius: Float = 48
+    static let largestPixelRadius: Float = 48  // chosen in Lepine (its step 13b-2)
 
     let distancePipeline: MTLRenderPipelineState
     /// The same with a cut: leaves out the removed wedge and draws back faces, as the cutting
