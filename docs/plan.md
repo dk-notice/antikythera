@@ -22,8 +22,8 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
   the batches likewise (owner, 2026-12-10). Letters (`27k`) belong to steps already built.
 - **Tweaks and bugs:** one that belongs to a planned step is marked "Planned: step N" in
   `docs/tweaks.md` or `docs/bugs.md` and named in the step; the rest are done in light sessions
-  (`/light-step`): one is planned before v0.6's checks (step 54), for the pictures, and one
-  before v1.0's (step 58); a batch's proposal can add one before its own.
+  (`/light-step`): one is planned before v1.0's checks
+  (step 58); a batch's proposal can add one before its own.
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
   release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
   public release: the whole machine, frame, case and inscriptions included (owner, 2026-12-08).

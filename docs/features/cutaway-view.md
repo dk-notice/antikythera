@@ -15,8 +15,7 @@ them](cutaway-view.png)
 
 (The window, started with `--control --defaults`, with `epoch`, `train all`, `cutaway half 90`,
 `camera 70 15 200 0 -20 15`, then, a second or more later, once the cut has eased open,
-`capture`; the frame scaled to 960 × 570. `train all` draws every train but not the case, so
-only the cut Dial Plate and rails stand round the gearing.)
+`capture`; the frame scaled to 960 × 570.)
 
 The cut can be turned to any angle round the axis and eased open and closed. It works with
 everything else shown: one train ([one-train.md](one-train.md)), the exploded view
