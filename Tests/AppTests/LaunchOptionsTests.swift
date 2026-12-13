@@ -25,7 +25,8 @@ import Mechanism
         #expect(parse("")?.action == .window(controlPath: nil))
     }
 
-    /// `--version` prints the version and credits and does nothing else, so it stands alone.
+    /// `--version` prints the version and credits and does nothing else, so it stands alone; so
+    /// does `--design-manifest`.
     @Test func versionStandsAlone() {
         #expect(parse("--version")?.action == .version)
         #expect(parse("--version --readout") == nil)

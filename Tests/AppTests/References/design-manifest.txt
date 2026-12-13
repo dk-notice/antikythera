@@ -257,6 +257,134 @@ true Sun pin arm | 1 | -32.06 26.18 21.67 | -24.63 33.62 22.67 | 1440 | 42.26
 true Sun pointer | 2 | 25.17 23.16 36.55 | 54.43 50.35 39.75 | 108 | 52.83
 true Sun ring | 1 | -70.37 -70.37 35.65 | 70.37 70.37 36.55 | 2976 | 486.32
 
+## no Dragon Hand
+Dragon Hand | not drawn
+Earth's dome | 1 | -16.96 -16.96 52.61 | 16.96 16.96 65.61 | 3836 | 462.41
+Moon phase cylinder | 1 | -42.41 -42.41 45.05 | 42.41 42.41 52.61 | 1656 | 4679.32
+Moon phase cylinder spacer | 1 | -20.92 -20.92 44.77 | 18.12 18.27 51.35 | 4100 | 867.31
+Moon phase sphere | 2 | -22.53 -21.58 52.20 | -14.05 -13.10 58.20 | 2304 | 112.29
+Moon phase sphere rod | 1 | -19.56 -18.68 53.35 | -2.05 -1.81 57.05 | 92 | 219.18
+Moon pointer | 1 | -50.55 -47.99 51.79 | -20.72 -19.57 52.59 | 16 | 61.12
+Nodes 62 | not drawn
+Nodes 64 | not drawn
+Nodes arbor | not drawn
+Nodes output gear 48 | not drawn
+Nodes output tube | not drawn
+b0 | 1 | -6.59 -6.59 49.75 | 6.59 6.59 51.05 | 880 | 73.71
+central arbor | 2 | -2.42 -2.42 -8.15 | 2.42 2.42 53.11 | 104 | 827.59
+eclipse limits | not drawn
+fixed gear 49 | not drawn
+mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 50.40 | 1440 | 8.15
+q1 | 1 | -9.14 -9.17 48.35 | 1.56 1.99 62.05 | 1036 | 116.00
+
+## Wright's Moon phase cylinder
+Moon phase cylinder | 1 | -42.41 -42.41 46.15 | 42.41 42.41 53.71 | 1992 | 4744.36
+Moon phase sphere | 2 | -22.53 -21.58 49.64 | -14.05 -13.10 55.64 | 2304 | 112.29
+Moon phase sphere arbor | 1 | -18.81 -17.89 51.88 | -2.80 -2.60 53.40 | 92 | 37.48
+Moon phase sphere rod | not drawn
+b0 | 1 | -6.59 -6.59 47.19 | 6.59 6.59 48.49 | 880 | 73.71
+mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 47.84 | 1440 | 8.15
+q1 | 1 | -9.14 -9.17 45.79 | 1.56 1.99 59.49 | 1036 | 116.00
+
+## Wright's Moon phase cylinder + no Dragon Hand
+Dragon Hand | not drawn
+Earth's dome | 1 | -16.96 -16.96 52.61 | 16.96 16.96 65.61 | 3836 | 462.41
+Moon phase cylinder | 1 | -42.41 -42.41 45.05 | 42.41 42.41 52.61 | 1992 | 4744.36
+Moon phase cylinder spacer | 1 | -20.92 -20.92 44.77 | 18.12 18.27 51.35 | 4100 | 867.31
+Moon phase sphere | 2 | -22.53 -21.58 48.54 | -14.05 -13.10 54.54 | 2304 | 112.29
+Moon phase sphere arbor | 1 | -18.81 -17.89 50.78 | -2.80 -2.60 52.31 | 92 | 37.48
+Moon phase sphere rod | not drawn
+Moon pointer | 1 | -50.55 -47.99 51.79 | -20.72 -19.57 52.59 | 16 | 61.12
+Nodes 62 | not drawn
+Nodes 64 | not drawn
+Nodes arbor | not drawn
+Nodes output gear 48 | not drawn
+Nodes output tube | not drawn
+b0 | 1 | -6.59 -6.59 46.09 | 6.59 6.59 47.39 | 880 | 73.71
+central arbor | 2 | -2.42 -2.42 -8.15 | 2.42 2.42 53.11 | 104 | 827.59
+eclipse limits | not drawn
+fixed gear 49 | not drawn
+mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 46.74 | 1440 | 8.15
+q1 | 1 | -9.14 -9.17 44.69 | 1.56 1.99 58.39 | 1036 | 116.00
+
+## Carman & Di Cocco's moon phase
+Moon phase gear stud | 2 | -8.28 -7.98 50.10 | -6.78 -6.47 52.45 | 184 | 1.82
+Moon phase input gear | 1 | -7.14 -7.14 50.10 | 7.14 7.14 50.90 | 880 | 55.31
+Moon phase pin | 1 | -6.26 -9.44 50.50 | -5.41 -8.59 52.00 | 92 | 0.42
+Moon phase pin gear | 1 | -15.06 -14.84 50.10 | 0.08 0.30 50.90 | 880 | 66.71
+Moon phase slot gear | 1 | -15.07 -14.67 51.10 | -0.08 0.31 51.90 | 900 | 55.03
+Moon phase sphere rod | 1 | -19.56 -18.68 54.45 | -1.35 -1.15 58.15 | 92 | 219.18
+b0 | not drawn
+mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 50.50 | 1440 | 8.15
+q1 | 1 | -8.60 -8.60 50.24 | 1.02 1.42 62.36 | 1036 | 116.00
+
+## Carman & Di Cocco's moon phase + no Dragon Hand
+Dragon Hand | not drawn
+Earth's dome | 1 | -16.96 -16.96 52.61 | 16.96 16.96 65.61 | 3836 | 462.41
+Moon phase cylinder | 1 | -42.41 -42.41 45.05 | 42.41 42.41 52.61 | 1656 | 4679.32
+Moon phase cylinder spacer | 1 | -20.92 -20.92 44.77 | 18.12 18.27 51.35 | 4100 | 867.31
+Moon phase gear stud | 2 | -8.28 -7.98 49.00 | -6.78 -6.47 51.35 | 184 | 1.82
+Moon phase input gear | 1 | -7.14 -7.14 49.00 | 7.14 7.14 49.80 | 880 | 55.31
+Moon phase pin | 1 | -6.26 -9.44 49.40 | -5.41 -8.59 50.90 | 92 | 0.42
+Moon phase pin gear | 1 | -15.06 -14.84 49.00 | 0.08 0.30 49.80 | 880 | 66.71
+Moon phase slot gear | 1 | -15.07 -14.67 50.00 | -0.08 0.31 50.80 | 900 | 55.03
+Moon phase sphere | 2 | -22.53 -21.58 52.20 | -14.05 -13.10 58.20 | 2304 | 112.29
+Moon phase sphere rod | 1 | -19.56 -18.68 53.35 | -1.35 -1.15 57.05 | 92 | 219.18
+Moon pointer | 1 | -50.55 -47.99 51.79 | -20.72 -19.57 52.59 | 16 | 61.12
+Nodes 62 | not drawn
+Nodes 64 | not drawn
+Nodes arbor | not drawn
+Nodes output gear 48 | not drawn
+Nodes output tube | not drawn
+b0 | not drawn
+central arbor | 2 | -2.42 -2.42 -8.15 | 2.42 2.42 53.11 | 104 | 827.59
+eclipse limits | not drawn
+fixed gear 49 | not drawn
+mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 49.40 | 1440 | 8.15
+q1 | 1 | -8.60 -8.60 49.14 | 1.02 1.42 61.26 | 1036 | 116.00
+
+## Carman & Di Cocco's moon phase + Wright's Moon phase cylinder
+Moon phase cylinder | 1 | -42.41 -42.41 46.15 | 42.41 42.41 53.71 | 1992 | 4744.36
+Moon phase gear bridge | 1 | -11.14 -10.87 50.77 | -4.01 -3.49 51.37 | 12 | 9.91
+Moon phase gear stud | 2 | -8.28 -7.98 46.44 | -6.78 -6.47 50.77 | 184 | 3.36
+Moon phase input gear | 1 | -7.14 -7.14 46.44 | 7.14 7.14 47.24 | 880 | 55.31
+Moon phase pin | 1 | -6.26 -9.44 46.84 | -5.41 -8.59 48.34 | 92 | 0.42
+Moon phase pin gear | 1 | -15.06 -14.84 46.44 | 0.08 0.30 47.24 | 880 | 66.71
+Moon phase slot gear | 1 | -15.07 -14.67 47.44 | -0.08 0.31 48.24 | 900 | 55.03
+Moon phase sphere | 2 | -22.53 -21.58 49.64 | -14.05 -13.10 55.64 | 2304 | 112.29
+Moon phase sphere arbor | 1 | -18.81 -17.89 51.88 | -2.10 -1.93 53.40 | 92 | 37.48
+Moon phase sphere rod | not drawn
+b0 | not drawn
+mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 46.84 | 1440 | 8.15
+q1 | 1 | -8.60 -8.60 46.58 | 1.02 1.42 58.70 | 1036 | 116.00
+
+## Carman & Di Cocco's moon phase + Wright's Moon phase cylinder + no Dragon Hand
+Dragon Hand | not drawn
+Earth's dome | 1 | -16.96 -16.96 52.61 | 16.96 16.96 65.61 | 3836 | 462.41
+Moon phase cylinder | 1 | -42.41 -42.41 45.05 | 42.41 42.41 52.61 | 1992 | 4744.36
+Moon phase cylinder spacer | 1 | -20.92 -20.92 44.77 | 18.12 18.27 51.35 | 4100 | 867.31
+Moon phase gear bridge | 1 | -11.14 -10.87 49.67 | -4.01 -3.49 50.27 | 12 | 9.91
+Moon phase gear stud | 2 | -8.28 -7.98 45.34 | -6.78 -6.47 49.67 | 184 | 3.36
+Moon phase input gear | 1 | -7.14 -7.14 45.34 | 7.14 7.14 46.14 | 880 | 55.31
+Moon phase pin | 1 | -6.26 -9.44 45.74 | -5.41 -8.59 47.24 | 92 | 0.42
+Moon phase pin gear | 1 | -15.06 -14.84 45.34 | 0.08 0.30 46.14 | 880 | 66.71
+Moon phase slot gear | 1 | -15.07 -14.67 46.34 | -0.08 0.31 47.14 | 900 | 55.03
+Moon phase sphere | 2 | -22.53 -21.58 48.54 | -14.05 -13.10 54.54 | 2304 | 112.29
+Moon phase sphere arbor | 1 | -18.81 -17.89 50.78 | -2.10 -1.93 52.31 | 92 | 37.48
+Moon phase sphere rod | not drawn
+Moon pointer | 1 | -50.55 -47.99 51.79 | -20.72 -19.57 52.59 | 16 | 61.12
+Nodes 62 | not drawn
+Nodes 64 | not drawn
+Nodes arbor | not drawn
+Nodes output gear 48 | not drawn
+Nodes output tube | not drawn
+b0 | not drawn
+central arbor | 2 | -2.42 -2.42 -8.15 | 2.42 2.42 53.11 | 104 | 827.59
+eclipse limits | not drawn
+fixed gear 49 | not drawn
+mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 45.74 | 1440 | 8.15
+q1 | 1 | -8.60 -8.60 45.48 | 1.02 1.42 57.60 | 1036 | 116.00
+
 ## 354-day calendar ring
 Dial Plate | 3 | -85.25 -82.50 34.35 | 85.25 82.50 36.35 | 8656 | 22092.20
 Dial Plate holes, reconstructed | 1 | -81.00 -78.33 34.35 | 81.00 81.00 35.35 | 21840 | 2639.95
@@ -278,27 +406,157 @@ lunar-day pointer | 1 | -5.73 -5.74 45.05 | 24.37 75.25 45.85 | 376 | 113.35
 mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 52.60 | 1440 | 8.15
 q1 | 1 | -9.14 -9.17 50.55 | 1.56 1.99 64.25 | 1036 | 116.00
 
-## Carman & Di Cocco's moon phase
+## 354-day calendar ring + no Dragon Hand
+Dial Plate | 3 | -85.25 -82.50 34.35 | 85.25 82.50 36.35 | 8656 | 22092.20
+Dial Plate holes, reconstructed | 1 | -81.00 -78.33 34.35 | 81.00 81.00 35.35 | 21840 | 2639.95
+Dragon Hand | not drawn
+Egyptian Calendar Scale | 1 | 45.88 -60.04 36.34 | 81.02 36.15 36.40 | 3904 | 6.30
+Egyptian Calendar Scale, reconstructed | 1 | -81.02 -81.03 36.34 | 70.23 81.03 36.40 | 23060 | 22.20
+Egyptian calendar ring | 1 | -80.90 -80.90 35.35 | 80.90 80.90 36.35 | 1440 | 3474.72
+Egyptian calendar ring pin | 1 | -0.30 -76.49 34.35 | 0.30 -75.89 35.35 | 92 | 0.28
+Nodes 62 | not drawn
+Nodes 64 | not drawn
+Nodes arbor | not drawn
+Nodes output gear 48 | not drawn
+Nodes output tube | not drawn
+eclipse limits | not drawn
+fixed gear 49 | not drawn
+lunar-day pointer | 1 | -4.82 -4.83 45.05 | 23.65 75.05 45.85 | 376 | 110.57
+
+## 354-day calendar ring + Wright's Moon phase cylinder
+Dial Plate | 3 | -85.25 -82.50 34.35 | 85.25 82.50 36.35 | 8656 | 22092.20
+Dial Plate holes, reconstructed | 1 | -81.00 -78.33 34.35 | 81.00 81.00 35.35 | 21840 | 2639.95
+Dragon Hand | 1 | -69.82 -23.41 46.15 | 69.82 23.45 46.95 | 400 | 1009.36
+Earth's dome | 1 | -16.96 -16.96 54.81 | 16.96 16.96 67.81 | 3836 | 462.41
+Egyptian Calendar Scale | 1 | 45.88 -60.04 36.34 | 81.02 36.15 36.40 | 3904 | 6.30
+Egyptian Calendar Scale, reconstructed | 1 | -81.02 -81.03 36.34 | 70.23 81.03 36.40 | 23060 | 22.20
+Egyptian calendar ring | 1 | -80.90 -80.90 35.35 | 80.90 80.90 36.35 | 1440 | 3474.72
+Egyptian calendar ring pin | 1 | -0.30 -76.49 34.35 | 0.30 -75.89 35.35 | 92 | 0.28
+Moon phase cylinder | 1 | -42.41 -42.41 47.25 | 42.41 42.41 54.81 | 1992 | 4744.36
+Moon phase cylinder spacer | 1 | -20.92 -20.92 46.97 | 18.12 18.27 53.55 | 4100 | 867.31
+Moon phase sphere | 2 | -22.53 -21.58 50.74 | -14.05 -13.10 56.74 | 2304 | 112.29
+Moon phase sphere arbor | 1 | -18.81 -17.89 52.98 | -2.80 -2.60 54.51 | 92 | 37.48
+Moon phase sphere rod | not drawn
+Moon pointer | 1 | -50.55 -47.99 53.99 | -20.72 -19.57 54.79 | 16 | 61.12
+Nodes output tube | 1 | -3.59 -3.59 8.12 | 3.59 3.59 46.15 | 1440 | 10.49
+b0 | 1 | -6.59 -6.59 48.29 | 6.59 6.59 49.59 | 880 | 73.71
+central arbor | 2 | -2.42 -2.42 -8.15 | 2.42 2.42 55.31 | 104 | 827.59
+lunar-day pointer | 1 | -5.73 -5.74 45.05 | 24.37 75.25 45.85 | 376 | 113.35
+mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 48.94 | 1440 | 8.15
+q1 | 1 | -9.14 -9.17 46.89 | 1.56 1.99 60.59 | 1036 | 116.00
+
+## 354-day calendar ring + Wright's Moon phase cylinder + no Dragon Hand
+Dial Plate | 3 | -85.25 -82.50 34.35 | 85.25 82.50 36.35 | 8656 | 22092.20
+Dial Plate holes, reconstructed | 1 | -81.00 -78.33 34.35 | 81.00 81.00 35.35 | 21840 | 2639.95
+Dragon Hand | not drawn
+Egyptian Calendar Scale | 1 | 45.88 -60.04 36.34 | 81.02 36.15 36.40 | 3904 | 6.30
+Egyptian Calendar Scale, reconstructed | 1 | -81.02 -81.03 36.34 | 70.23 81.03 36.40 | 23060 | 22.20
+Egyptian calendar ring | 1 | -80.90 -80.90 35.35 | 80.90 80.90 36.35 | 1440 | 3474.72
+Egyptian calendar ring pin | 1 | -0.30 -76.49 34.35 | 0.30 -75.89 35.35 | 92 | 0.28
+Moon phase cylinder | 1 | -42.41 -42.41 46.15 | 42.41 42.41 53.71 | 1992 | 4744.36
+Moon phase sphere | 2 | -22.53 -21.58 49.64 | -14.05 -13.10 55.64 | 2304 | 112.29
+Moon phase sphere arbor | 1 | -18.81 -17.89 51.88 | -2.80 -2.60 53.40 | 92 | 37.48
+Moon phase sphere rod | not drawn
+Nodes 62 | not drawn
+Nodes 64 | not drawn
+Nodes arbor | not drawn
+Nodes output gear 48 | not drawn
+Nodes output tube | not drawn
+b0 | 1 | -6.59 -6.59 47.19 | 6.59 6.59 48.49 | 880 | 73.71
+eclipse limits | not drawn
+fixed gear 49 | not drawn
+lunar-day pointer | 1 | -4.82 -4.83 45.05 | 23.65 75.05 45.85 | 376 | 110.57
+mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 47.84 | 1440 | 8.15
+q1 | 1 | -9.14 -9.17 45.79 | 1.56 1.99 59.49 | 1036 | 116.00
+
+## 354-day calendar ring + Carman & Di Cocco's moon phase
+Dial Plate | 3 | -85.25 -82.50 34.35 | 85.25 82.50 36.35 | 8656 | 22092.20
+Dial Plate holes, reconstructed | 1 | -81.00 -78.33 34.35 | 81.00 81.00 35.35 | 21840 | 2639.95
+Dragon Hand | 1 | -69.82 -23.41 46.15 | 69.82 23.45 46.95 | 400 | 1009.36
+Earth's dome | 1 | -16.96 -16.96 54.81 | 16.96 16.96 67.81 | 3836 | 462.41
+Egyptian Calendar Scale | 1 | 45.88 -60.04 36.34 | 81.02 36.15 36.40 | 3904 | 6.30
+Egyptian Calendar Scale, reconstructed | 1 | -81.02 -81.03 36.34 | 70.23 81.03 36.40 | 23060 | 22.20
+Egyptian calendar ring | 1 | -80.90 -80.90 35.35 | 80.90 80.90 36.35 | 1440 | 3474.72
+Egyptian calendar ring pin | 1 | -0.30 -76.49 34.35 | 0.30 -75.89 35.35 | 92 | 0.28
+Moon phase cylinder | 1 | -42.41 -42.41 47.25 | 42.41 42.41 54.81 | 1656 | 4679.32
+Moon phase cylinder spacer | 1 | -20.92 -20.92 46.97 | 18.12 18.27 53.55 | 4100 | 867.31
+Moon phase gear stud | 2 | -8.28 -7.98 51.20 | -6.78 -6.47 53.55 | 184 | 1.82
+Moon phase input gear | 1 | -7.14 -7.14 51.20 | 7.14 7.14 52.00 | 880 | 55.31
+Moon phase pin | 1 | -6.26 -9.44 51.60 | -5.41 -8.59 53.10 | 92 | 0.42
+Moon phase pin gear | 1 | -15.06 -14.84 51.20 | 0.08 0.30 52.00 | 880 | 66.71
+Moon phase slot gear | 1 | -15.07 -14.67 52.20 | -0.08 0.31 53.00 | 900 | 55.03
+Moon phase sphere | 2 | -22.53 -21.58 54.40 | -14.05 -13.10 60.40 | 2304 | 112.29
+Moon phase sphere rod | 1 | -19.56 -18.68 55.55 | -1.35 -1.15 59.25 | 92 | 219.18
+Moon pointer | 1 | -50.55 -47.99 53.99 | -20.72 -19.57 54.79 | 16 | 61.12
+Nodes output tube | 1 | -3.59 -3.59 8.12 | 3.59 3.59 46.15 | 1440 | 10.49
+b0 | not drawn
+central arbor | 2 | -2.42 -2.42 -8.15 | 2.42 2.42 55.31 | 104 | 827.59
+lunar-day pointer | 1 | -5.73 -5.74 45.05 | 24.37 75.25 45.85 | 376 | 113.35
+mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 51.60 | 1440 | 8.15
+q1 | 1 | -8.60 -8.60 51.34 | 1.02 1.42 63.46 | 1036 | 116.00
+
+## 354-day calendar ring + Carman & Di Cocco's moon phase + no Dragon Hand
+Dial Plate | 3 | -85.25 -82.50 34.35 | 85.25 82.50 36.35 | 8656 | 22092.20
+Dial Plate holes, reconstructed | 1 | -81.00 -78.33 34.35 | 81.00 81.00 35.35 | 21840 | 2639.95
+Dragon Hand | not drawn
+Egyptian Calendar Scale | 1 | 45.88 -60.04 36.34 | 81.02 36.15 36.40 | 3904 | 6.30
+Egyptian Calendar Scale, reconstructed | 1 | -81.02 -81.03 36.34 | 70.23 81.03 36.40 | 23060 | 22.20
+Egyptian calendar ring | 1 | -80.90 -80.90 35.35 | 80.90 80.90 36.35 | 1440 | 3474.72
+Egyptian calendar ring pin | 1 | -0.30 -76.49 34.35 | 0.30 -75.89 35.35 | 92 | 0.28
 Moon phase gear stud | 2 | -8.28 -7.98 50.10 | -6.78 -6.47 52.45 | 184 | 1.82
 Moon phase input gear | 1 | -7.14 -7.14 50.10 | 7.14 7.14 50.90 | 880 | 55.31
 Moon phase pin | 1 | -6.26 -9.44 50.50 | -5.41 -8.59 52.00 | 92 | 0.42
 Moon phase pin gear | 1 | -15.06 -14.84 50.10 | 0.08 0.30 50.90 | 880 | 66.71
 Moon phase slot gear | 1 | -15.07 -14.67 51.10 | -0.08 0.31 51.90 | 900 | 55.03
 Moon phase sphere rod | 1 | -19.56 -18.68 54.45 | -1.35 -1.15 58.15 | 92 | 219.18
+Nodes 62 | not drawn
+Nodes 64 | not drawn
+Nodes arbor | not drawn
+Nodes output gear 48 | not drawn
+Nodes output tube | not drawn
 b0 | not drawn
+eclipse limits | not drawn
+fixed gear 49 | not drawn
+lunar-day pointer | 1 | -4.82 -4.83 45.05 | 23.65 75.05 45.85 | 376 | 110.57
 mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 50.50 | 1440 | 8.15
 q1 | 1 | -8.60 -8.60 50.24 | 1.02 1.42 62.36 | 1036 | 116.00
 
-## Wright's Moon phase cylinder
-Moon phase cylinder | 1 | -42.41 -42.41 46.15 | 42.41 42.41 53.71 | 1992 | 4744.36
-Moon phase sphere | 2 | -22.53 -21.58 49.64 | -14.05 -13.10 55.64 | 2304 | 112.29
-Moon phase sphere arbor | 1 | -18.81 -17.89 51.88 | -2.80 -2.60 53.40 | 92 | 37.48
+## 354-day calendar ring + Carman & Di Cocco's moon phase + Wright's Moon phase cylinder
+Dial Plate | 3 | -85.25 -82.50 34.35 | 85.25 82.50 36.35 | 8656 | 22092.20
+Dial Plate holes, reconstructed | 1 | -81.00 -78.33 34.35 | 81.00 81.00 35.35 | 21840 | 2639.95
+Dragon Hand | 1 | -69.82 -23.41 46.15 | 69.82 23.45 46.95 | 400 | 1009.36
+Earth's dome | 1 | -16.96 -16.96 54.81 | 16.96 16.96 67.81 | 3836 | 462.41
+Egyptian Calendar Scale | 1 | 45.88 -60.04 36.34 | 81.02 36.15 36.40 | 3904 | 6.30
+Egyptian Calendar Scale, reconstructed | 1 | -81.02 -81.03 36.34 | 70.23 81.03 36.40 | 23060 | 22.20
+Egyptian calendar ring | 1 | -80.90 -80.90 35.35 | 80.90 80.90 36.35 | 1440 | 3474.72
+Egyptian calendar ring pin | 1 | -0.30 -76.49 34.35 | 0.30 -75.89 35.35 | 92 | 0.28
+Moon phase cylinder | 1 | -42.41 -42.41 47.25 | 42.41 42.41 54.81 | 1992 | 4744.36
+Moon phase cylinder spacer | 1 | -20.92 -20.92 46.97 | 18.12 18.27 53.55 | 4100 | 867.31
+Moon phase gear bridge | 1 | -11.14 -10.87 51.87 | -4.01 -3.49 52.47 | 12 | 9.91
+Moon phase gear stud | 2 | -8.28 -7.98 47.54 | -6.78 -6.47 51.87 | 184 | 3.36
+Moon phase input gear | 1 | -7.14 -7.14 47.54 | 7.14 7.14 48.34 | 880 | 55.31
+Moon phase pin | 1 | -6.26 -9.44 47.94 | -5.41 -8.59 49.44 | 92 | 0.42
+Moon phase pin gear | 1 | -15.06 -14.84 47.54 | 0.08 0.30 48.34 | 880 | 66.71
+Moon phase slot gear | 1 | -15.07 -14.67 48.54 | -0.08 0.31 49.34 | 900 | 55.03
+Moon phase sphere | 2 | -22.53 -21.58 50.74 | -14.05 -13.10 56.74 | 2304 | 112.29
+Moon phase sphere arbor | 1 | -18.81 -17.89 52.98 | -2.10 -1.93 54.51 | 92 | 37.48
 Moon phase sphere rod | not drawn
-b0 | 1 | -6.59 -6.59 47.19 | 6.59 6.59 48.49 | 880 | 73.71
-mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 47.84 | 1440 | 8.15
-q1 | 1 | -9.14 -9.17 45.79 | 1.56 1.99 59.49 | 1036 | 116.00
+Moon pointer | 1 | -50.55 -47.99 53.99 | -20.72 -19.57 54.79 | 16 | 61.12
+Nodes output tube | 1 | -3.59 -3.59 8.12 | 3.59 3.59 46.15 | 1440 | 10.49
+b0 | not drawn
+central arbor | 2 | -2.42 -2.42 -8.15 | 2.42 2.42 55.31 | 104 | 827.59
+lunar-day pointer | 1 | -5.73 -5.74 45.05 | 24.37 75.25 45.85 | 376 | 113.35
+mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 47.94 | 1440 | 8.15
+q1 | 1 | -8.60 -8.60 47.68 | 1.02 1.42 59.80 | 1036 | 116.00
 
-## Carman & Di Cocco's moon phase in Wright's cylinder
+## 354-day calendar ring + Carman & Di Cocco's moon phase + Wright's Moon phase cylinder + no Dragon Hand
+Dial Plate | 3 | -85.25 -82.50 34.35 | 85.25 82.50 36.35 | 8656 | 22092.20
+Dial Plate holes, reconstructed | 1 | -81.00 -78.33 34.35 | 81.00 81.00 35.35 | 21840 | 2639.95
+Dragon Hand | not drawn
+Egyptian Calendar Scale | 1 | 45.88 -60.04 36.34 | 81.02 36.15 36.40 | 3904 | 6.30
+Egyptian Calendar Scale, reconstructed | 1 | -81.02 -81.03 36.34 | 70.23 81.03 36.40 | 23060 | 22.20
+Egyptian calendar ring | 1 | -80.90 -80.90 35.35 | 80.90 80.90 36.35 | 1440 | 3474.72
+Egyptian calendar ring pin | 1 | -0.30 -76.49 34.35 | 0.30 -75.89 35.35 | 92 | 0.28
 Moon phase cylinder | 1 | -42.41 -42.41 46.15 | 42.41 42.41 53.71 | 1992 | 4744.36
 Moon phase gear bridge | 1 | -11.14 -10.87 50.77 | -4.01 -3.49 51.37 | 12 | 9.91
 Moon phase gear stud | 2 | -8.28 -7.98 46.44 | -6.78 -6.47 50.77 | 184 | 3.36
@@ -309,29 +567,17 @@ Moon phase slot gear | 1 | -15.07 -14.67 47.44 | -0.08 0.31 48.24 | 900 | 55.03
 Moon phase sphere | 2 | -22.53 -21.58 49.64 | -14.05 -13.10 55.64 | 2304 | 112.29
 Moon phase sphere arbor | 1 | -18.81 -17.89 51.88 | -2.10 -1.93 53.40 | 92 | 37.48
 Moon phase sphere rod | not drawn
-b0 | not drawn
-mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 46.84 | 1440 | 8.15
-q1 | 1 | -8.60 -8.60 46.58 | 1.02 1.42 58.70 | 1036 | 116.00
-
-## no Dragon Hand
-Dragon Hand | not drawn
-Earth's dome | 1 | -16.96 -16.96 52.61 | 16.96 16.96 65.61 | 3836 | 462.41
-Moon phase cylinder | 1 | -42.41 -42.41 45.05 | 42.41 42.41 52.61 | 1656 | 4679.32
-Moon phase cylinder spacer | 1 | -20.92 -20.92 44.77 | 18.12 18.27 51.35 | 4100 | 867.31
-Moon phase sphere | 2 | -22.53 -21.58 52.20 | -14.05 -13.10 58.20 | 2304 | 112.29
-Moon phase sphere rod | 1 | -19.56 -18.68 53.35 | -2.05 -1.81 57.05 | 92 | 219.18
-Moon pointer | 1 | -50.55 -47.99 51.79 | -20.72 -19.57 52.59 | 16 | 61.12
 Nodes 62 | not drawn
 Nodes 64 | not drawn
 Nodes arbor | not drawn
 Nodes output gear 48 | not drawn
 Nodes output tube | not drawn
-b0 | 1 | -6.59 -6.59 49.75 | 6.59 6.59 51.05 | 880 | 73.71
-central arbor | 2 | -2.42 -2.42 -8.15 | 2.42 2.42 53.11 | 104 | 827.59
+b0 | not drawn
 eclipse limits | not drawn
 fixed gear 49 | not drawn
-mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 50.40 | 1440 | 8.15
-q1 | 1 | -9.14 -9.17 48.35 | 1.56 1.99 62.05 | 1036 | 116.00
+lunar-day pointer | 1 | -4.82 -4.83 45.05 | 23.65 75.05 45.85 | 376 | 110.57
+mean Sun output tube | 1 | -2.84 -2.84 6.52 | 2.84 2.84 46.84 | 1440 | 8.15
+q1 | 1 | -8.60 -8.60 46.58 | 1.02 1.42 58.70 | 1036 | 116.00
 
 ## English lettering
 Age of the Moon scale | 1 | -64.85 -64.76 36.54 | 64.80 64.88 36.60 | 13336 | 1.62

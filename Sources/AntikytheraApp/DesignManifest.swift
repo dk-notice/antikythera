@@ -15,9 +15,12 @@ import simd
 /// mesh, which every drawn mesh is (`CutawayTests/everyDrawnMeshIsClosed`).
 @MainActor
 enum DesignManifest {
-    /// A setting that draws parts the default doesn't, or draws them differently: each
-    /// `PartLabels.optionSets` entry (`DesignLockTests` checks none is missing), and English
-    /// lettering. Restored letters are drawn in every one, as they are locked too.
+    /// A setting that draws parts the default doesn't, or draws them differently: every
+    /// combination of the four options that change which parts are drawn or where (the
+    /// options can shift each other's parts: the front's stack rises by both the lunar ring's
+    /// and the Dragon Hand's lifts, `FrontDial.lifts`), so each `PartLabels.optionSets` entry
+    /// is among them (`DesignLockTests` checks); and English lettering. Restored letters are
+    /// drawn in every one, as they are locked too.
     struct Setting {
         let title: String
         let options: ReconstructionOptions
@@ -26,16 +29,23 @@ enum DesignManifest {
 
     static let settings: [Setting] = {
         let carmanDiCocco = ReconstructionOptions.MoonPhase.carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio)
-        return [
-            Setting(title: "default, Greek", options: .standard, lettering: .greek),
-            Setting(title: "354-day calendar ring", options: ReconstructionOptions(calendarRing: .lunar354), lettering: .greek),
-            Setting(title: "Carman & Di Cocco's moon phase", options: ReconstructionOptions(moonPhase: carmanDiCocco), lettering: .greek),
-            Setting(title: "Wright's Moon phase cylinder", options: ReconstructionOptions(moonCylinder: .arborBehind), lettering: .greek),
-            Setting(title: "Carman & Di Cocco's moon phase in Wright's cylinder",
-                    options: ReconstructionOptions(moonPhase: carmanDiCocco, moonCylinder: .arborBehind), lettering: .greek),
-            Setting(title: "no Dragon Hand", options: ReconstructionOptions(dragonHand: false), lettering: .greek),
-            Setting(title: "English lettering", options: .standard, lettering: .english),
-        ]
+        var result: [Setting] = []
+        for ring in [ReconstructionOptions.CalendarRingKind.egyptian365, .lunar354] {
+            for phase in [ReconstructionOptions.MoonPhase.differential, carmanDiCocco] {
+                for cylinder in [ReconstructionOptions.MoonCylinder.rodOnFront, .arborBehind] {
+                    for dragonHand in [true, false] {
+                        let options = ReconstructionOptions(moonPhase: phase, calendarRing: ring, dragonHand: dragonHand, moonCylinder: cylinder)
+                        let names = [ring == .lunar354 ? "354-day calendar ring" : nil,
+                                     phase == carmanDiCocco ? "Carman & Di Cocco's moon phase" : nil,
+                                     cylinder == .arborBehind ? "Wright's Moon phase cylinder" : nil,
+                                     dragonHand ? nil : "no Dragon Hand"].compactMap { $0 }
+                        result.append(Setting(title: names.isEmpty ? "default, Greek" : names.joined(separator: " + "),
+                                              options: options, lettering: .greek))
+                    }
+                }
+            }
+        }
+        return result + [Setting(title: "English lettering", options: .standard, lettering: .english)]
     }()
 
     /// One part name's line.
@@ -50,7 +60,7 @@ enum DesignManifest {
         func matches(_ other: Entry) -> Bool {
             pieces == other.pieces && triangles == other.triangles
                 && Swift.max(simd_reduce_max(abs(min - other.min)), simd_reduce_max(abs(max - other.max))) <= DesignManifest.slack
-                && abs(volume - other.volume) <= Swift.max(DesignManifest.slack, abs(volume) * 1e-6)
+                && abs(volume - other.volume) <= Swift.max(DesignManifest.slack, abs(volume) * DesignManifest.volumeSlack)
         }
 
         var text: String {
@@ -62,6 +72,9 @@ enum DesignManifest {
     /// How far a number may move before it counts as changed: a little over the file's rounding
     /// to 0.01, so a value that rounds the other way after a compiler update doesn't fail.
     nonisolated static let slack = 0.011  // millimeters (or mm³); chosen (step 53)
+    /// A large part's volume, printed to a hundredth of a mm³, may move by a millionth of itself:
+    /// summed from single-precision corners, its last digits are noise.
+    nonisolated static let volumeSlack = 1e-6  // chosen (step 53)
 
     /// The parts as drawn under one setting, by name.
     typealias Table = [String: Entry]

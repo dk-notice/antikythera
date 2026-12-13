@@ -29,7 +29,7 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   they are. A part name is a key in the code: rename with a script over quoted names, as step
   20a did, and run the full tests. The design manifest (step 53) lists parts by name, so the
   rename fails its test: re-approve the manifest for the renamed names only, after checking
-  that no size, place or source tag in it changed.
+  that no size, place, triangle count or volume in it changed.
 - **Small hardening, from an outside review** (**Planned: the light session before step 58**; 2026-12-10, each checked in the code; none seen
   failing):
   - `Shaders.metal`: `max(fwidth(c), 1e-6)` before the cut-face `smoothstep` (undefined when its

@@ -49,12 +49,13 @@ under the default.
 
 ## How it works
 
-`DesignManifest` draws the scene at the epoch (−204 May 12, 13:21 UT) with every plate and both
-covers shown and the inscriptions' restored letters on, and groups the drawn parts by name. The
+`DesignManifest` draws the scene at the epoch (−204 May 12, 13:21 UT) with every plate, the case,
+the Earth's dome and both covers shown and the inscriptions' restored letters on, and groups the drawn parts by name. The
 first section, "default, Greek", lists every part. Each later section is a setting that changes
-what is drawn, each entry of `PartLabels.optionSets` (the 354-day ring, Carman & Di Cocco's
-gears, Wright's cylinder, both together, no Dragon Hand) and English lettering, and lists only
-the lines that differ from the default, or "not drawn".
+what is drawn: every combination of the 354-day ring, Carman & Di Cocco's gears, Wright's
+cylinder and no Dragon Hand (combinations too, as one option can shift another's parts: the
+front's stack rises by both the lunar ring's lift and the Dragon Hand's), then English
+lettering. Each lists only the lines that differ from the default, or "not drawn".
 
 What each number catches:
 
@@ -69,7 +70,8 @@ The test reads the stored file back into tables, fills each section in from the 
 compares part by part: counts exactly, boxes and volume within 0.011 (a hundredth plus a little,
 so a number rounding the other way after a compiler update doesn't fail; a large part's volume
 within a millionth of itself). It also checks that every entry of `PartLabels.optionSets` has a
-section, so a new setting that draws new parts can't stay outside the lock.
+section, so a new setting that draws new parts can't stay outside the lock (a new
+option is added to the combinations by hand).
 
 ## Files
 
@@ -95,5 +97,5 @@ section, so a new setting that draws new parts can't stay outside the lock.
   to notice a change (recommended, owner OK'd, 2026-12-12, step 53).
 - The volume added to the box and triangle count, so a thicker wall or a wider hole with the
   same outline fails (recommended, owner OK'd, 2026-12-12, step 53).
-- Later settings list only what differs from the default, so the file stays near 350 lines and a
+- Later settings list only what differs from the default, so the file stays short and a
   change to one setting reads at a glance (step 53).

@@ -14,7 +14,8 @@ import Testing
     /// under every setting that changes what is drawn, so no part moves, grows or changes shape
     /// unnoticed. A failure lists each changed part, old and new, and writes the drawn model's
     /// manifest to build/design-manifest.txt: replace the stored one only after the owner has
-    /// seen the list and agreed (CLAUDE.md, "Fidelity"). About 1 s: seven scenes measured.
+    /// seen the list and agreed (CLAUDE.md, "Fidelity"). Over a second: seventeen settings measured,
+    /// each mesh read back from the GPU once.
     @Test func theDrawnModelMatchesTheApprovedManifest() throws {
         // A setting that changes which parts are drawn but isn't in the manifest would leave its
         // parts unlocked.
