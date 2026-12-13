@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (step 58 done)
+Updated: 2026-12-13 (step 59 done)
 
 Last workflow retro: 2026-12-12.
 
@@ -29,7 +29,10 @@ Keeping it short without losing anything:
 
 - Batch 7 (v0.7), "Ready for release", closed at step 57 when materials and light moved before
   the release (owner, 2026-12-13). Now: batch 8, "Materials and light" (`v0.8`, steps 58–63);
-  next is step 59, lighting; then batch 9, the release (`v1.0`, step 64) (`docs/plan.md`).
+  next is step 60, shadows; then batch 9, the release (`v1.0`, step 64) (`docs/plan.md`).
+- Step 59, ambient occlusion: done ([lighting.md](docs/features/lighting.md)). Split from the
+  lighting step: shadows are step 60, later steps renumbered by one; the reflection capture
+  dropped (owner, 2026-12-13). Not seen on an M1: the cost is measured on the M4 Max only.
 - Step 58, materials research: done. What the parts were made of is in `docs/research.md`,
   "Materials and workmanship"; step 61 was rewritten from it (measured colors, iron pins, turning
   rings on arbors only, every plate the same bronze).
@@ -155,6 +158,8 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   a change to the table's depths keeps `BackGearMeshTests/tableGearsHitNothing` passing, and
   the block beside k1 `theBlockBesideK1HitsNothing`; a gear or shaft moved in front of the Main
   Plate near d keeps `FrameTests/bridgeOverD1ClearsWhatTurnsBesideIt` passing.
+- The Renderer uses only Metal features WebGPU also has (`CLAUDE.md`, "Architecture", since
+  step 59), so step 68 can port it; a new pass or texture keeps to that list.
 - Every mesh the scene uploads must be closed (touching closed pieces allowed), since the cutaway
   draws each cut part's inside as its cut face, and every piece must face out (an outline's
   outer loop counterclockwise), or it lights as if seen from behind: a new shape or part must keep

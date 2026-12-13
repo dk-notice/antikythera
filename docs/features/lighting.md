@@ -103,3 +103,6 @@ Only Metal features WebGPU also has, so the web version can port it (`CLAUDE.md`
   bronze. The specular occlusion darkens blocked reflections instead.
 - **8 passes for stills and movies** (step 59, chosen): against 16, a 1920 × 1080 still differs
   by more than 3 levels a channel in 1.2% of its pixels, at three-quarters of the time.
+- **The window and `capture` draw one pass** (step 59): `capture` must show what the window does.
+  A test that looks at single pixels of a `--render` picture draws one pass
+  (`AntikytheraMain.frame(…, passes: 1)`, as `CutawayTests` does), or the averaged edges move it.
