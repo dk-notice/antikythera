@@ -438,6 +438,9 @@ import Renderer
                      "camera 1 2 x", "camera 1 2 nan", "camera 1 2 3 4", "camera 1 2 3 4 5 inf"] {
             #expect(try await Self.send(line, to: path).hasPrefix("error: "), "\(line)")
         }
+        // A line longer than the channel reads is refused whole, not cut off and run.
+        let long = "date 2026-12-06" + String(repeating: " ", count: ControlChannel.maxLineLength)
+        #expect(try await Self.send(long, to: path).hasPrefix("error: "))
         #expect(viewer.moment == Epoch.moment)
         // A client that hangs up before its reply (as a second window checking the path does)
         // once killed the app with SIGPIPE when the reply was written.

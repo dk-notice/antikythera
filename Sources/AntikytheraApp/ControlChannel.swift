@@ -24,7 +24,7 @@ final class ControlChannel: Sendable {
         return (folder.hasSuffix("/") ? folder : folder + "/") + "antikythera.sock"
     }
 
-    /// The longest command line read; anything longer is cut off and won't parse.
+    /// The longest command line read; a longer one is refused without being run.
     static let maxLineLength = 4096
 
     let path: String
@@ -33,9 +33,10 @@ final class ControlChannel: Sendable {
     /// later window has put at the same path.
     private let inode: ino_t
 
-    /// How long a connection may take to send its line before it is dropped, so a client that
-    /// connects and sends nothing can't hold up the commands after it.
-    static let readTimeout = timeval(tv_sec: 5, tv_usec: 0)
+    /// How long a connection may take to send its line, or to take its reply, before it is
+    /// dropped, so a client that connects and sends nothing, or never reads, can't hold up the
+    /// commands after it or a thread.
+    static let timeout = timeval(tv_sec: 5, tv_usec: 0)
 
     /// Starts listening at `path`, replacing a socket file left there by an earlier run (but not
     /// one another window is still listening on: that is refused), and
@@ -97,11 +98,13 @@ final class ControlChannel: Sendable {
                     if errno == EINTR { continue }
                     return  // closed: stop listening
                 }
-                var timeout = Self.readTimeout
+                var timeout = Self.timeout
                 setsockopt(connection, SOL_SOCKET, SO_RCVTIMEO, &timeout, socklen_t(MemoryLayout<timeval>.size))
+                setsockopt(connection, SOL_SOCKET, SO_SNDTIMEO, &timeout, socklen_t(MemoryLayout<timeval>.size))
                 let line = Self.readLine(connection)
                 Task {
-                    let reply = await respond(line)
+                    let reply = if let line { await respond(line) }
+                        else { "error: a line is at most \(Self.maxLineLength) bytes; nothing was run" }
                     Self.write(reply + "\n", to: connection)
                     Darwin.close(connection)
                 }
@@ -134,11 +137,13 @@ final class ControlChannel: Sendable {
         }
     }
 
-    /// Reads until a newline, the end of the input or the read timeout, whichever comes first.
-    private static func readLine(_ connection: Int32) -> String {
+    /// Reads until a newline, the end of the input or the read timeout, whichever comes first;
+    /// nil if the line runs past `maxLineLength`.
+    private static func readLine(_ connection: Int32) -> String? {
         var bytes: [UInt8] = []
         var byte: UInt8 = 0
-        while bytes.count < maxLineLength, read(connection, &byte, 1) == 1, byte != UInt8(ascii: "\n") {
+        while read(connection, &byte, 1) == 1, byte != UInt8(ascii: "\n") {
+            if bytes.count == maxLineLength { return nil }
             bytes.append(byte)
         }
         return String(decoding: bytes, as: UTF8.self)
