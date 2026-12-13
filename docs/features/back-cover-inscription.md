@@ -140,7 +140,7 @@ line's Greek letters stay where `lettering` puts them.
 
 ## Known limits
 
-- Restored letters show only in the evidence view's tint ([evidence-view.md](evidence-view.md)).
+- Restored letters show only in the Bronze and By Evidence looks ([evidence-view.md](evidence-view.md)).
 - Every letter has the same spacing, 2.2 mm; the measured lines range from 1.9 to 2.6 mm a
   letter [IAM2016 §5.2].
 - Letters are the Aegean font's capitals, all one height; of the engraver's own letter forms

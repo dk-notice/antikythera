@@ -93,8 +93,8 @@ struct EvidenceView: Equatable {
         }
     }
 
-    /// The window's key to the colors. Bronze always says so, as nothing in it marks what is
-    /// hypothetical.
+    /// The window's key to the colors. Bronze says so while they are shown, as nothing in it
+    /// marks what is hypothetical.
     var legend: String {
         switch (colors, hidesHypothetical) {
         case (.marked, false): "Pale and gray parts: hypothetical or inferred (View → Colors → By Evidence tells them apart)"

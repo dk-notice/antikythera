@@ -175,7 +175,7 @@ fitted is shared with the other inscriptions ([english-lettering.md](english-let
 
 ## Known limits
 
-- Restored letters show only in the evidence view's tint ([evidence-view.md](evidence-view.md));
+- Restored letters show only in the Bronze and By Evidence looks ([evidence-view.md](evidence-view.md));
   the other 29 index letters on the zodiac aren't drawn at all.
 - Fragment 28, which the edition leaves unplaced (in col. i or col. iv), isn't drawn.
 - Every line has one pitch, 3.0 mm or narrowed; the original's spacing varied from line to line.

@@ -11,7 +11,7 @@ colors, one of three looks, and whether the hypothetical parts are shown.
   letters the editors restore in the four long inscriptions, as a complete machine had them. Only
   the pale metals change: the wood, the stones, the golden Sun and the spheres keep their colors.
   Since nothing in it marks what is hypothetical, the window's corner says "Hypothetical parts
-  shown in bronze" while it is on.
+  shown in bronze" while it is on and they are shown ("Hypothetical parts hidden" when hidden).
 - **By Evidence** colors every part by its class:
   - **bronze**: it survives, at least in part, in the fragments (the 30 surviving gears, the back
     plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts with their arbor and rivets, Spoke D's block,
@@ -253,7 +253,7 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   bronze|marked|evidence` and `--colors` (recommended, owner OK'd, 2026-12-13); `evidence on|off`
   and `--evidence` were dropped, not kept as old spellings, as v1.0 is the first public release,
   and a tint saved by an earlier version is ignored. Bronze changes only the pale metals and
-  always says so in the corner, since nothing in it marks a hypothetical part. Mark Hypothetical
+  says so in the corner while they are shown, since nothing in it marks a hypothetical part. Mark Hypothetical
   is greyed out while hypothetical parts are hidden, as it then looks the same as Bronze but for
   the restored letters.
 - **The dials' markings by letter, from IAM2016** (step 27f): the edition's letter-by-letter

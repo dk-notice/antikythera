@@ -28,7 +28,7 @@ exception being on the Back Cover ([back-cover-inscription.md](back-cover-inscri
 **In English** (Lettering → English, step 27j), each line IAM2016 translates is its line of the
 translation [IAM2016 §6.4], drawn over its Greek, 1.7 mm tall
 ([english-lettering.md](english-lettering.md)). Words restored past a line's broken ends are
-drawn only by the tint, in blue:
+drawn only in the Bronze and By Evidence looks (in blue in By Evidence):
 
 | Line | IAM2016's translation | Drawn (plain) |
 |---|---|---|
@@ -158,7 +158,7 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
   Fragment G differently. Line 33, on Fragment 29, sets the margin, so by F2021's join Fragment
   G's lines would all stand about 4 mm further left on the cover, and Fragment 29's lines further
   right of them than drawn here, by up to about 10 mm (line 38).
-- Restored letters show only in the evidence view's tint ([evidence-view.md](evidence-view.md)).
+- Restored letters show only in the Bronze and By Evidence looks ([evidence-view.md](evidence-view.md)).
 - The English is 1.7 mm against the Greek's 2.0 mm, for its punctuation.
 - At 2.2 mm a letter the restored endings of lines 7, 9, 13 and 29 would run 3 to 8 mm past the
   2021 model's 128.8 mm cover, so those lines are narrowed to 92–97% of the pitch. The 2021 cover

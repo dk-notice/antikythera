@@ -8,7 +8,7 @@ scroll or pinch to zoom. A
 control bar along the bottom picks the face or the Side, moves the date, turns the crank
 ([crank.md](crank.md)) and runs the mechanism on by itself, and its Settings
 button opens a panel down the window's right side, in two tabs: View (the colors, the plates,
-the labels, the lettering and the ways of looking inside) and Mechanism (every reconstruction
+the one train shown, the labels, the lettering and the ways of looking inside) and Mechanism (every reconstruction
 option). The View menu has the same view settings, and the Mechanism menu the date and the
 machine's own actions (below). What is chosen there, but for one train, the exploded
 view and the cutaway, is kept for the next launch (below, "Saved settings").

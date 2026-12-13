@@ -11,7 +11,7 @@ final class Viewer {
     var camera: OrbitCamera
     /// Which plates are drawn (`Plate`).
     var plates: Set<Plate>
-    /// Whether parts are tinted by their evidence and hypothetical ones hidden (`EvidenceView`).
+    /// How parts are colored (`EvidenceView.Colors`) and whether hypothetical ones are hidden.
     var evidence: EvidenceView
     /// Whether each gear is drawn with its label (`GearLabels`, step 20b).
     var labels: Bool
