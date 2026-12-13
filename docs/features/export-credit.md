@@ -14,7 +14,8 @@ Alternatives: 354-day calendar ring [BTDR2020]
 - The first line is always there.
 - "Hypothetical" names the groups of hypothetical parts the picture actually draws. It is left
   out when none are drawn (`--hypothetical hidden`, say).
-- "Alternatives" names each choice that departs from the 2021 model, with its source. It is left
+- "Alternatives" names each choice that departs from the 2021 model, with its source where it
+  has one. It is left
   out for the 2021 model itself.
 
 The same text uncut, plus how to draw the picture again, goes inside the file as its record:
@@ -34,7 +35,9 @@ its colors and labels already mark what is hypothetical. The text outputs (`--re
 
 ## How to use it
 
-It is on by default. `--credit off` leaves out both the lines and the record:
+It is on by default. `--credit off` leaves out both the lines and the record. Given when the
+window opens, it covers only `capture`: a movie from the window has its own switch (`credit off`
+in the `video` command, the checkbox in File → Export Video).
 
 ```
 .build/release/Antikythera --render front.png --date -204-05-12                 # with the credit
@@ -49,8 +52,8 @@ File → Export Video has a "Credit line" checkbox, on by default.
 
 To read the record back:
 
-- A PNG: any tool that reads XMP metadata (exiftool, for one); the text is also plain in the file
-  (`strings file.png`).
+- A PNG: any tool that reads XMP metadata (exiftool, for one); `strings file.png` shows it too,
+  as one XML line with each line break written `&#xA;`.
 - A movie: `avmetareadwrite -o "$PWD/file.mp4"`.
 - An SVG: the `<metadata>` element near the top of the file.
 
@@ -71,8 +74,8 @@ carries a `HypotheticalGroup`:
 The line lists the groups in that order. For a still, the groups are taken from the parts the
 scene draws, after the plates, the train, the hidden hypothetical parts and `--parts` have
 chosen them. For a movie, they are taken once, from the first frame. For a drawing, they come from
-what the drawing shows. The back face shows the Callippic gears and dial. The front face shows
-the gearing on b1 and the Circular Plate. A train drawing shows its own train (with its crank
+what the drawing shows. The back face shows the Callippic gears and dial ("Callippic dial"). The front face shows the
+gearing on b1 and the Circular Plate, the nodes' train among it ("planets, Dragon Hand"). A train drawing shows its own train (with its crank
 knob), plus every other gear drawn pale on its faces.
 
 The departures come from `ReconstructionCredit.departures`, one per row of the table in
@@ -89,8 +92,8 @@ page is made taller to hold them.
 The record (`ExportRecord`) lists every setting as a command-line option, defaults included, in a
 form `LaunchOptions.parse` reads back. Where it is kept depends on the file:
 
-- A PNG keeps it as its description, which ImageIO writes as XMP in an `iTXt` chunk, with the
-  software in the PNG's Software field.
+- A PNG keeps it in the XMP that ImageIO writes as an `iTXt` chunk: the record as its
+  description, the software as its creator tool.
 - A movie keeps it as its description and software metadata items.
 - An SVG keeps it as plain text in `<metadata>`.
 

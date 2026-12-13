@@ -144,8 +144,7 @@ import Renderer
         #expect(ExportRecord.command(OrbitCamera(.back)) == nil)
     }
 
-    /// A movie keeps the record as metadata items, and draws the credit under the date; with
-    /// `credit` off, neither.
+    /// A movie keeps the record as metadata items; with `credit` off, none.
     @Test func aMovieKeepsItsRecord() async throws {
         try FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
         let (renderer, scene) = try SharedScene.get()

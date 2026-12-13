@@ -309,7 +309,8 @@ and orbits about the point panned to.
 - While running, the label and the date field are redrawn every frame.
 - The window draws every display refresh, even when nothing changes.
 - `capture` doesn't include the date label. It adds the credit and record of every exported
-  picture ([export-credit.md](export-credit.md)), unless the window was started with `--credit off`.
+  picture ([export-credit.md](export-credit.md)), unless the window was started with `--credit off` (which covers `capture` only, not the
+  window's movies).
 - Not verified by a test, only by hand: clicking the Settings panel's controls other than the
   Alternative reconstructions row (Restore Defaults among them), and how the panel and its two
   tabs look and read; how dragging, shift-dragging, right-dragging, scrolling and pinching feel (the crank knob

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (step 55: the views reworked)
+Updated: 2026-12-13 (step 56: credit on exports)
 
 Last workflow retro: 2026-12-12.
 
@@ -35,7 +35,11 @@ Keeping it short without losing anything:
   the View menu in groups, a Mechanism menu, the Settings panel in View and Mechanism tabs
   ([evidence-view.md](docs/features/evidence-view.md),
   [window-and-commands.md](docs/features/window-and-commands.md)).
-- Next: step 56, credit and disclosure on exports. Every tweak and bug is planned into a step or
+- Step 56, credit on exports, done: every picture written carries the 2021 credit, the
+  hypothetical groups drawn and the alternatives chosen, with the full record in the file
+  (`--credit on|off`; [export-credit.md](docs/features/export-credit.md)). A one-train picture
+  names its crank knob, which the plan hadn't expected.
+- Next: step 57, M1 and M2 Macs. Every tweak and bug is planned into a step or
   the light session before step 58, but the GPU-error flake, which is watched (`docs/bugs.md`,
   `docs/tweaks.md`).
 - The count of `chosen` tags is `scripts/count-chosen.py`, its line in every report
@@ -162,6 +166,11 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   on the central axis: a new gear, hub, tube or plate round it needs a hole no narrower than
   the arbor (`FrontGearLayout.centralBore` for a gear), or
   `CutawayTests/onlyTheCentralArborAndWhatIsFixedOnItIsSolidOnTheAxis` fails.
+- Every hypothetical part's `Connections` entry carries a `HypotheticalGroup`, the name the
+  export credit gives it (`ReconstructionCreditTests/everyHypotheticalPartHasAGroupAndNoOtherDoes`);
+  a new picture output adds the credit and record through `ExportRecord`
+  ([export-credit.md](docs/features/export-credit.md)), and a new departure from the 2021 model
+  gets a line in `ReconstructionCredit.departures`.
 - Every reconstruction switch is a field of `ReconstructionOptions`, passed in with the moment
   (`PointerResetTests`, `CalendarRingTests`, `MoonPhaseTests`), with a group in the Settings
   panel (`SettingsPanelTests`); a new option that changes which parts are drawn goes in
