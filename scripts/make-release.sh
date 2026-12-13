@@ -61,7 +61,8 @@ mkdir -p "$out"
 git worktree prune
 git worktree remove --force "$source" 2>/dev/null || rm -rf "$source"
 git worktree add --detach "$source" "$tag"
-trap 'git worktree remove --force "$source" 2>/dev/null' EXIT
+# On any exit, also the temporary upload and the Gatekeeper check's copy, if they were made.
+trap 'git worktree remove --force "$source" 2>/dev/null; rm -f "${upload:-}"; [ -z "${check:-}" ] || rm -rf "$check"' EXIT
 
 "$source/scripts/make-app.sh"
 app="$source/build/Antikythera.app"

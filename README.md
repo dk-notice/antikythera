@@ -12,7 +12,7 @@ Wojcik ("A Model of the Cosmos in the ancient Greek Antikythera Mechanism", *Sci
 11:5821), with the back-dial gearing of Freeth et al. 2006 and 2008 that it adopts. Every
 position is computed from the published tooth counts as exact fractions, so the model is wrong in
 exactly the ways the original was, no more and no less. Parts with no surviving evidence (the
-planet gearing, the Dragon Hand) are labelled hypothetical, and the evidence view tints every part
+planet gearing, the Dragon Hand) are labeled hypothetical, and the evidence view tints every part
 by whether it survives, is reconstructed from the evidence, or is hypothetical, or hides the
 hypothetical ones ([evidence view](docs/features/evidence-view.md)). Every part is generated from code; no
 outside models or images of the mechanism are included.
@@ -90,7 +90,7 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
   exploded view and the cutaway. Mechanism: every reconstruction option (the leap step, the
   spiral pointers' reset, the Dragon Hand and the crank knob, the 2021 model's; then, under
   Alternative reconstructions, closed at first, the calendar ring, the Moon phase gearing, the
-  Moon phase cylinder, the planets' calibration and faithful or re-anchored time), each labelled
+  Moon phase cylinder, the planets' calibration and faithful or re-anchored time), each labeled
   hypothetical or a correction where it is one. The window keeps the reconstruction options, the
   colors, the labels, the lettering and the plates for the next launch (the train, the exploded
   view and the cutaway open fresh); Restore Defaults puts them back.
@@ -133,7 +133,7 @@ Everything the window does also runs without it. With the downloaded app, the pr
 .build/release/Antikythera --glyphs --date -204-05-12      # every eclipse glyph on the Saros dial, with its dates
 .build/release/Antikythera --layout back.svg --date -204-08-25   # the back face's layout, as an SVG drawing
 .build/release/Antikythera --layout front.svg --face front --date -204-05-12   # the front face's layout, as an SVG drawing
-.build/release/Antikythera --layout moon.svg --train moon --date -204-05-12    # one train's gears drawn flat, labelled, with its table
+.build/release/Antikythera --layout moon.svg --train moon --date -204-05-12    # one train's gears drawn flat, labeled, with its table
 .build/release/Antikythera --connections                   # what drives and holds every part, and what isn't joined yet
 .build/release/Antikythera --train saros                   # the Saros dial's train from the crank, each gear's teeth and turns
 .build/release/Antikythera --render saros.png --view back --train saros   # ...drawn alone

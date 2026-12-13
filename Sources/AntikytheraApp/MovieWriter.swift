@@ -18,7 +18,7 @@ final class MovieWriter {
     /// Where the finished movie (or the PNG folder) goes.
     private let url: URL
     /// Where the movie is written until it checks out whole: beside `url`, hidden, so a failed,
-    /// cancelled or interrupted movie never replaces a good one.
+    /// canceled or interrupted movie never replaces a good one.
     private let partialURL: URL
     private let writer: AVAssetWriter?
     private let input: AVAssetWriterInput?

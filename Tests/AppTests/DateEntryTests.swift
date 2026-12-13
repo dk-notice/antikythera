@@ -32,7 +32,9 @@ import Mechanism
     @Test func refusesWhatIsNotADate() {
         for bad in ["", "205 BC", "205 BC Ma 12", "0 BC May 12", "205 BC AD May 12", "205 BC Mai 12",
                     "205 BC May 32", "206 BC Feb 29", "AD 1582 Oct 10", "205 BC May 12 25:00", "205 BC May 12 1:00",
-                    "May 205 BC", "205 BC May 12 13", "5 May 12 BC", "12 March 30 BC", "BC May 12 205"] {
+                    "May 205 BC", "205 BC May 12 13", "5 May 12 BC", "12 March 30 BC", "BC May 12 205",
+                    // A sign is not a digit, though `Int` reads "+5" as 5 (outside review, 2026-12-10).
+                    "205 BC May 12 +5:+3", "205 BC May +6", "+205 BC May 12"] {
             #expect(DateEntry.parse(bad) == nil, "\(bad)")
         }
     }

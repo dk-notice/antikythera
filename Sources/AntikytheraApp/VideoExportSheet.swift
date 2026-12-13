@@ -108,8 +108,8 @@ struct VideoExportSheet: View {
                     }
                 }
             }
-        case .cancelled:
-            Text("Cancelled: nothing was kept.")
+        case .canceled:
+            Text("Canceled: nothing was kept.")
         case .failed(let message):
             Text("Failed: \(message)").foregroundStyle(.red)
         }
@@ -147,7 +147,7 @@ struct VideoExportSheet: View {
         }
     }
 
-    /// The file (or, for PNG frames, the folder) to write, from a save panel; nil if cancelled.
+    /// The file (or, for PNG frames, the folder) to write, from a save panel; nil if canceled.
     private func savePath(suggesting name: String) -> String? {
         let panel = NSSavePanel()
         panel.canCreateDirectories = true
@@ -157,7 +157,8 @@ struct VideoExportSheet: View {
         } else {
             let ext = format == .prores ? "mov" : "mp4"
             panel.nameFieldStringValue = name + "." + ext
-            panel.allowedContentTypes = [format == .prores ? .quickTimeMovie : .mpeg4Movie]
+            // H.264 and HEVC go in either container, as `Movie` writes both; ProRes only in .mov.
+            panel.allowedContentTypes = format == .prores ? [.quickTimeMovie] : [.mpeg4Movie, .quickTimeMovie]
         }
         guard panel.runModal() == .OK, let url = panel.url else { return nil }
         return url.path

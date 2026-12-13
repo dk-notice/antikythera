@@ -31,7 +31,7 @@ import Mechanism
 ///         writes a flat drawing of one face (the back without --face), pointers at the date
 ///         (`LayoutDrawing`, `FrontLayoutDrawing`)
 ///     Antikythera --layout <file.svg> --train <output> [--date <date>] [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off] [--credit on|off]
-///         writes one output's train flat, on the face or faces its gears are on, each gear labelled,
+///         writes one output's train flat, on the face or faces its gears are on, each gear labeled,
 ///         with the table --train prints (`TrainDrawing`)
 ///
 /// `<reset>` is `--pointer-reset auto|manual` (the window, `--render`, `--video` and `--readout`): how the spiral pointers

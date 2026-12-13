@@ -17,8 +17,8 @@
 #   scripts/control.sh moon-phase carman-di-cocco 19   the phase gearing: differential, or
 #                                               carman-di-cocco [<sun distance>]
 #   scripts/control.sh calendar-ring 354        the calendar ring: 365 (2021) or 354 (lunar)
-#   scripts/control.sh video /tmp/a.mp4 from -204-05-12 to -203-05-12   write a movie (an absolute
-#                                               path); video status, video cancel
+#   scripts/control.sh video /tmp/a.mp4 from -204-05-12 to -203-05-12   write a movie (a relative
+#                                               path is made absolute); video status, video cancel
 #   scripts/control.sh --socket <path> ...      a window started with --control <path>
 #
 # The script passes any command on; the window knows them (ControlCommand.swift), and
@@ -31,6 +31,10 @@
 folder=$(getconf DARWIN_USER_TEMP_DIR)
 socket="${folder%/}/antikythera.sock"
 if [ "$1" = --socket ]; then
+    if [ -z "$2" ]; then
+        echo "usage: scripts/control.sh --socket <path> <command>: the path is missing" >&2
+        exit 2
+    fi
     socket=$2
     shift 2
 fi
@@ -43,13 +47,16 @@ if [ ! -S "$socket" ]; then
     exit 1
 fi
 
-# The window may run in another folder, so a capture's file is passed as an absolute path.
-if [ "$1" = capture ] && [ -n "$2" ]; then
-    case $2 in
-        /*) file=$2 ;;
-        *) file="$(pwd)/$2" ;;
+# The window may run in another folder, so a capture's or a video's file is passed as an
+# absolute path (`video status` and `video cancel` name no file).
+if { [ "$1" = capture ] || [ "$1" = video ]; } && [ -n "$2" ] && [ "$2" != status ] && [ "$2" != cancel ]; then
+    command=$1 file=$2
+    shift 2
+    case $file in
+        /*) ;;
+        *) file="$(pwd)/$file" ;;
     esac
-    set -- capture "$file"
+    set -- "$command" "$file" "$@"
 fi
 
 reply=$(printf '%s\n' "$*" | nc -U "$socket") || {

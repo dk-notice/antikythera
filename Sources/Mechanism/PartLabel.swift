@@ -1,4 +1,4 @@
-/// What the plates and brackets are labelled with, and on which faces (step 20c,
+/// What the plates and brackets are labeled with, and on which faces (step 20c,
 /// docs/features/labels.md): a straight maker's stamp naming the part and where it comes from,
 /// "Strap · recon.", "D-plate · survives", built from `Connections` like the gears' labels
 /// (`GearLabel`) and never typed in.
@@ -15,7 +15,7 @@ public enum PartLabel {
         public let front: Bool
         public let back: Bool
         public let isPlate: Bool
-        /// A round plate, labelled round its rim like a gear rather than in a straight line
+        /// A round plate, labeled round its rim like a gear rather than in a straight line
         /// (owner, 2026-12-08).
         public var isRound = false
     }

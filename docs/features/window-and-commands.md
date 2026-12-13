@@ -100,7 +100,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Group | Choices | Command |
 |---|---|---|
 | *View tab:* | | |
-| Colors | Bronze, Mark Hypothetical (greyed out while hypothetical parts are hidden), By Evidence; Hide hypothetical parts ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
+| Colors | Bronze, Mark Hypothetical (grayed out while hypothetical parts are hidden), By Evidence; Hide hypothetical parts ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
 | Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome | `plates …` |
 | One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
 | Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
@@ -117,7 +117,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Moon phase gearing | 2021 differential; Carman & Di Cocco (hypothetical), with the Sun distance (2 to 1000, read on Return) | `moon-phase …` |
 | Moon phase cylinder | Rod across the front (2021 model); Arbor behind the disc (Fragment C, Wright 2006) ([moon-cylinder.md](moon-cylinder.md)) | `moon-cylinder 2021\|wright` |
 | Planet calibration | Pin gears to a whole tooth (2021 model); Pin gears exactly (idealized) | `planet-calibration whole-tooth\|exact` |
-| Time | Faithful (2021 model); Re-anchored (modern sky), anchored to the date shown, with the anchor date and Re-anchor to Date Shown; for a date shown outside 3000 BC to AD 3000, Re-anchored greyed out while faithful and Re-anchor to Date Shown greyed out, with a note | `anchor faithful\|<date>` |
+| Time | Faithful (2021 model); Re-anchored (modern sky), anchored to the date shown, with the anchor date and Re-anchor to Date Shown; for a date shown outside 3000 BC to AD 3000, Re-anchored grayed out while faithful and Re-anchor to Date Shown grayed out, with a note | `anchor faithful\|<date>` |
 | (each tab's last) | Restore Defaults: every setting in both tabs back to its default, the saved ones forgotten | `defaults` |
 
 A setting changed over the control channel shows in the panel at once. Switching to Carman & Di
@@ -206,8 +206,8 @@ The commands are the ones in the tables above, plus `now`, `epoch`, `crank <turn
 full list is `ControlCommand.swift`. Each prints the window's reply, one line such as
 `date -0204-08-11 20:51:00` (one line per reading for `readout`; `run 30` answers `running 30 days a second from <date>`,
 `stop` `stopped at <date>` or `not running; date <date>`), or a line starting `error:`
-and exits 1. `capture` makes a relative file name absolute: the channel itself takes only an
-absolute path ending in `.png`. For a window started with `--control <path>`, add
+and exits 1. For `capture` and `video` it makes a relative file name absolute: the channel
+itself takes only an absolute path (ending in `.png` for a capture). For a window started with `--control <path>`, add
 `--socket <path>` before the command; `--control <path>` refuses a path that holds anything but
 a socket nobody is listening on, and leaves it alone. A socket left by a window stopped with
 `kill` is replaced by the next `--control`.
@@ -264,8 +264,8 @@ and orbits about the point panned to.
 - **Control channel** (`ControlChannel`): a Unix-domain socket, `antikythera.sock` in macOS's
   temporary folder for the user (`getconf DARWIN_USER_TEMP_DIR`, under `/var/folders/`, which
   no other user can open; not the shared `/tmp`), or the path after `--control`. One connection per command: a line in, a reply out. A
-  connection that sends nothing for 5 s is dropped; a client that hangs up early can't stop the
-  app; a second window can't take over a socket a window is still listening on.
+  connection that sends nothing for 5 s, or doesn't take its reply within 5 s, is dropped; a
+  line over 4,096 bytes is refused, not run; a client that hangs up early can't stop the app; a second window can't take over a socket a window is still listening on.
 - **Capture** draws the window's current scene again, offscreen, at the window's size in pixels
   (2560 × 1600 for a 1280 × 800 window on a Retina screen), through the same renderer: the same
   picture as the window, without the date label.

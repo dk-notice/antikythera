@@ -143,7 +143,7 @@ struct ExplodedView: Equatable {
     /// battens and rails stayed, and the Main Plate went back through its battens into the
     /// ledge.) The Dial Plate's catches and the Parapegma Plates' rivets and catch bearings go
     /// with their plates, rather than make thin layers of their own. The covers' catches and
-    /// moulding go with their covers (step 23b): the moulding reaches back past the front's
+    /// molding go with their covers (step 23b): the molding reaches back past the front's
     /// pointers to the Dial Plate, and as a layer would hold them all together.
     ///
     /// A spiral pointer's bracket goes with its pointer (step 35): its sides stand past the bar
@@ -161,7 +161,7 @@ struct ExplodedView: Equatable {
                           "Parapegma catch bearing": "Parapegma Plate", "Parapegma catch bearing, upper right": "Parapegma Plate",
                           "Parapegma rivet": "Parapegma Plate", "Parapegma rivet, lower plate": "Parapegma Plate",
                           "Metonic pointer bracket": "Metonic pointer", "Saros pointer bracket": "Saros pointer",
-                          "Back Cover catch": "Back Cover", "Back Cover catch, bottom right": "Back Cover", "Front Cover moulding": "Front Cover",
+                          "Back Cover catch": "Back Cover", "Back Cover catch, bottom right": "Back Cover", "Front Cover molding": "Front Cover",
                                    "q1": "Moon phase cylinder", "Moon phase sphere arbor": "Moon phase cylinder", "Moon phase sphere rod": "Moon phase cylinder", "Moon phase sphere": "Moon phase cylinder",
                           "Moon pointer": "Moon phase cylinder", "Moon phase cylinder spacer": "Moon phase cylinder"]
         .merging(studPinAnchors) { first, _ in first }

@@ -126,7 +126,7 @@ private struct ViewMenu: View {
 }
 
 /// The three looks as checked items, in the View menu and the Settings panel (step 55). Mark
-/// Hypothetical is greyed out while hypothetical parts are hidden, as it then looks like Bronze
+/// Hypothetical is grayed out while hypothetical parts are hidden, as it then looks like Bronze
 /// (owner, 2026-12-10).
 struct ColorsChoice: View {
     let viewer: Viewer

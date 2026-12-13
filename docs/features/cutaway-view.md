@@ -105,7 +105,7 @@ little is cut.
 - Where two solids overlap off the central axis (a tube's end inside the hub it is fixed to, such
   as the Dragon Hand's disc), the cut shows one patch across both, with the hatching of whichever is nearer.
 - Each part's pattern comes from its place in the list drawn, so it changes when the parts shown
-  change (one train, the evidence view's hidden parts); two neighbours can still get similar
+  change (one train, the evidence view's hidden parts); two neighbors can still get similar
   angles.
 - From exactly along the cut plane the cut faces are edge-on and hard to see.
 - No test covers the window's menu item and Settings panel controls, nor the look of the easing

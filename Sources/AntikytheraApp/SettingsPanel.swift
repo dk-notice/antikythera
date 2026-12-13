@@ -36,7 +36,7 @@ enum Setting: String, CaseIterable {
 
 /// The panel down the window's right side (an inspector, step 8b), in two tabs since step 55. View:
 /// the colors, the plates, the one train shown, the labels, the lettering, the exploded view and
-/// the cutaway. Mechanism: every reconstruction option, each labelled hypothetical or a correction
+/// the cutaway. Mechanism: every reconstruction option, each labeled hypothetical or a correction
 /// where it is one, the 2021 model's first and the alternatives in a section closed by default.
 /// Every control
 /// sends a `ControlCommand` through `Viewer.perform`, as the control channel does, so a setting
@@ -286,7 +286,7 @@ struct SettingsPanel: View {
             }
         case .time:
             // Only a date shown from 3000 BC to AD 3000 can be an anchor (`Anchoring.years`): outside
-            // it, Re-anchored and Re-anchor to Date Shown are greyed out and a note says why.
+            // it, Re-anchored and Re-anchor to Date Shown are grayed out and a note says why.
             let refusal = Anchoring.refusal(for: CalendarDate(viewer.moment))
             Section {
                 // Picking Re-anchored anchors to the date shown; picking it again keeps the anchor.
@@ -411,7 +411,7 @@ struct SettingsPanel: View {
     }
 
     private func run(_ command: ControlCommand) {
-        // These commands can't fail: the one that can, an anchor out of range, is greyed out first.
+        // These commands can't fail: the one that can, an anchor out of range, is grayed out first.
         _ = try? viewer.perform(command)
     }
 }

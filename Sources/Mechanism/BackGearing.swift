@@ -5,7 +5,7 @@ public struct Arbor: Sendable, Equatable {
     /// arbor is "callippic" and its gear "Callippic 60", never "q1", which names a real surviving gear (docs/research.md,
     /// "Pitfalls for the code").
     public let name: String
-    /// The gears on it, labelled; a hypothetical gear (no physical evidence) ends in "*".
+    /// The gears on it, labeled; a hypothetical gear (no physical evidence) ends in "*".
     public let gears: [String]
     /// Turns per turn of b1. Since b1 turns once per 365¼ days, also turns per (mechanism) year.
     public let rate: Fraction

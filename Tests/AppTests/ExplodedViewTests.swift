@@ -232,7 +232,7 @@ import simd
     /// crank (steps 23a, 44), and the plates slide out of it front and back, each with the wood
     /// and the fixings that hold it: the battens with the Main Plate, the ledge with the back
     /// plate, the rails, rivets and bearings with the Parapegma Plates, the catches with the
-    /// Dial Plate and the Back Cover, the moulding with the Front Cover.
+    /// Dial Plate and the Back Cover, the molding with the Front Cover.
     @Test func wallsStayAndEveryPlateTakesWhatHoldsIt() throws {
         let (renderer, scene) = try SharedScene.get()
         let (assembled, apart) = Self.apart(scene, renderer)
@@ -250,7 +250,7 @@ import simd
                               ("Dial Plate catch", "Dial Plate"), ("Dial Plate catch, lower left", "Dial Plate"),
                               ("Parapegma catch bearing", "Parapegma Plate"), ("Parapegma catch bearing, upper right", "Parapegma Plate"),
                               ("Parapegma rivet", "Parapegma Plate"), ("Parapegma rivet, lower plate", "Parapegma Plate"),
-                              ("Back Cover catch", "Back Cover"), ("Back Cover catch, bottom right", "Back Cover"), ("Front Cover moulding", "Front Cover")] {
+                              ("Back Cover catch", "Back Cover"), ("Back Cover catch, bottom right", "Back Cover"), ("Front Cover molding", "Front Cover")] {
             #expect(abs((z(name, apart) - z(plate, apart)) - (z(name, assembled) - z(plate, assembled))) < 1e-3, "\(name)")
         }
     }

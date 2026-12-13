@@ -6,7 +6,7 @@ import simd
 /// is drawn with no offset: the box (four walls, the right one with the crank's hole), the
 /// back plate's ledge, the Main Plate's battens, the rails behind the Parapegma Plates, and the
 /// Dial Plate's catches with their bearings on the Parapegma Plates; and the covers (step 23b):
-/// the Back Cover with its catches, and the Front Cover's plate and moulding. The rivets are
+/// the Back Cover with its catches, and the Front Cover's plate and molding. The rivets are
 /// shafts (`ShaftShape`).
 public enum CaseShape {
     /// The box's four walls: top and bottom the whole width, with the slots the Back Cover's
@@ -152,23 +152,23 @@ public enum CaseShape {
         return slab(x: -h...h, y: -h...h, z: Case.frontCoverSpan)
     }
 
-    /// The Front Cover's moulding (`Case`, "The Front Cover"): one section carried round the
+    /// The Front Cover's molding (`Case`, "The Front Cover"): one section carried round the
     /// square, mitred at the corners. The section, in (half-width from the dial's center, depth):
-    /// up the moulded outside from the Dial Plate (the band, the hollow, the narrow flat, the
+    /// up the molded outside from the Dial Plate (the band, the hollow, the narrow flat, the
     /// round), in across the front to the bead round the opening, down the opening's edge, and
     /// back out under the lip and down the wall's inside.
-    public static func frontCoverMoulding() -> Mesh {
+    public static func frontCoverMolding() -> Mesh {
         // The hollow and the round are shaded as curves between their ends. The section's points:
         // 0 and 1 the band, 2...7 the hollow after its ledge at 1, 8...18 the round. The ends
         // stay crisp: the ledge is a right angle, and a flat face whose edge took part in a
         // curve's shading would look bent.
-        squareSweep(mouldingSection(), smoothAt: Set(2...6).union(9...17))
+        squareSweep(moldingSection(), smoothAt: Set(2...6).union(9...17))
     }
 
-    /// The moulding's section, counterclockwise with the half-width to the right and the depth up.
-    static func mouldingSection() -> [SIMD2<Double>] {
-        let o = Case.mouldingOutside, h = Case.frontCoverSide / 2, back = Case.mouldingWallSpan.lowerBound, lip = Case.lipSpan
-        let hollow = Case.mouldingHollow, round = Case.mouldingRound, band = back + Case.mouldingBand
+    /// The molding's section, counterclockwise with the half-width to the right and the depth up.
+    static func moldingSection() -> [SIMD2<Double>] {
+        let o = Case.moldingOutside, h = Case.frontCoverSide / 2, back = Case.moldingWallSpan.lowerBound, lip = Case.lipSpan
+        let hollow = Case.moldingHollow, round = Case.moldingRound, band = back + Case.moldingBand
         let stepped = o - hollow, roundMiddle = lip.upperBound - round
         var section: [SIMD2<Double>] = [SIMD2(o, back), SIMD2(o, band)]
         // The hollow: a quarter circle about a center outside the metal, level with its top.
@@ -183,11 +183,11 @@ public enum CaseShape {
         }
         // The front, in to the bead round the opening; the opening's edge; the lip's back; the
         // wall's inside, sloping out under the hollow.
-        let inside = stepped - Case.mouldingWall
+        let inside = stepped - Case.moldingWall
         section += [SIMD2(h + Case.beadWidth, lip.upperBound), SIMD2(h + Case.beadWidth, lip.upperBound + Case.beadHeight),
                     SIMD2(h, lip.upperBound + Case.beadHeight), SIMD2(h, lip.lowerBound), SIMD2(inside, lip.lowerBound),
-                    SIMD2(inside, band + hollow - Case.mouldingWall), SIMD2(o - Case.mouldingWall, back + Case.mouldingSlopeFrom),
-                    SIMD2(o - Case.mouldingWall, back)]
+                    SIMD2(inside, band + hollow - Case.moldingWall), SIMD2(o - Case.moldingWall, back + Case.moldingSlopeFrom),
+                    SIMD2(o - Case.moldingWall, back)]
         return section
     }
 

@@ -21,7 +21,7 @@ import simd
         // built too (steps 27h, 27i, 27j). Every uploaded mesh is checked; this only names them.
         for options in ExplodedViewTests.optionSets {
             for language in LetteringLanguage.allCases {
-                for part in scene.labelled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options,
+                for part in scene.labeled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options,
                                                        restored: true, lettering: language)) {
                     names[part.item.mesh] = part.name
                     if let label = part.label { names[label] = "\(part.name)'s label" }
@@ -111,7 +111,7 @@ import simd
     /// whole machine cut in half has cut-colored pixels, the same picture uncut has none; cut but
     /// fully closed, it is the uncut picture exactly.
     @Test func cutFacesShowOnlyWhereSomethingIsCut() throws {
-        func parse(_ text: String) -> LaunchOptions { try! LaunchOptions.parse(text.split(separator: " ").map(String.init)).get() }
+        func parse(_ text: String) throws -> LaunchOptions { try LaunchOptions.parse(text.split(separator: " ").map(String.init)).get() }
         let (renderer, scene) = try SharedScene.get()
         func image(_ arguments: String) throws -> OffscreenImage {
             try AntikytheraMain.frame(parse("--render a.png --date -100-03-01 --view side " + arguments), width: 320, height: 200,
@@ -189,7 +189,9 @@ import simd
         }
         #expect(movie.cutaway(ofFrame: 0).open == 0 && movie.cutaway(ofFrame: 0).kind == .half)
         #expect(movie.cutaway(ofFrame: movie.frameCount - 1) == Cutaway(kind: .half, angle: 90, open: 1))
-        guard case .video(let uncut) = try parse("--video a.mp4 --from -204-05-12 --to -204-06-12").get().action else { return }
+        guard case .video(let uncut) = try parse("--video a.mp4 --from -204-05-12 --to -204-06-12").get().action else {
+            Issue.record("not a video"); return
+        }
         #expect(uncut.cutaway(ofFrame: uncut.frameCount - 1).cut == nil)
         guard case .video(let commanded, _) = try ControlCommand.parse("video /tmp/a.mp4 from -204-05-12 to -204-06-12 cutaway quarter 30 cut-open 1:0").get() else {
             Issue.record("not a video"); return
@@ -201,7 +203,7 @@ import simd
         _ = try viewer.perform(ControlCommand.parse("cutaway quarter 120").get())
         _ = try viewer.perform(ControlCommand.parse("video \(NSTemporaryDirectory())cut.mp4 from -204-05-12 to -204-05-13 seconds 1 fps 10 size 64x64").get())
         _ = try viewer.perform(.videoCancel)
-        await viewer.video?.task?.value  // the cancelled movie stops here, not in a later test
+        await viewer.video?.task?.value  // the canceled movie stops here, not in a later test
         #expect(viewer.video?.movie.cutaway(ofFrame: 0) == Cutaway(kind: .quarter, angle: 120, open: 1))
 
         for refused in ["--render a.png --cutaway half --cut-open 0:1", "--render a.png --cutaway third", "--render a.png --cutaway half --cut-angle 361",

@@ -3,7 +3,7 @@ import Testing
 @testable import Mechanism
 
 /// The covers (step 23b): the Back Cover in the case's back, held by its catches, and the 2021
-/// model's Front Cover in its moulding on the Dial Plate. That nothing drawn reaches either cover
+/// model's Front Cover in its molding on the Dial Plate. That nothing drawn reaches either cover
 /// is checked against the drawn scene (`CoverClearanceTests`).
 @Suite struct CoverTests {
     /// The Back Cover is "about two millimeters thick" [IAM2016 §5.1], fills the case's back
@@ -41,12 +41,12 @@ import Testing
     }
 
     /// The Front Cover is the 2021 model's 128.8 mm square plate over the dial, framed by a
-    /// moulding [F2021-SI §2.4.2]. The moulding's opening is the plate; its outside is the Dial
+    /// molding [F2021-SI §2.4.2]. The molding's opening is the plate; its outside is the Dial
     /// Plate's height, within its width; its wall stands outside the calendar ring and the Dial
     /// Plate's thumb buttons, so it touches neither, and outside every front pointer's reach.
-    @Test func frontCoverIsThe2021PlateInItsMoulding() {
+    @Test func frontCoverIsThe2021PlateInItsMolding() {
         #expect(Case.frontCoverSide == 128.8)
-        let o = Case.mouldingOutside, inner = o - Case.mouldingWall
+        let o = Case.moldingOutside, inner = o - Case.moldingWall
         #expect(o == FrontLayout.dialPlate.maxY && o < FrontLayout.dialPlate.maxX)
         #expect(inner > FrontLayout.dialRadius, "the wall outside the calendar ring's sink")
         for c in Case.catches {
@@ -56,7 +56,7 @@ import Testing
         let reaches = [FrontDialLayout.datePointer, FrontDialLayout.sunPointer, FrontDialLayout.lunarDayPointer,
                        FrontDialLayout.moonPointer, FrontDialLayout.dragonHand].map(\.to)
         #expect(reaches.allSatisfy { $0 < inner }, "every pointer turns inside the wall")
-        #expect(Case.mouldingWallSpan.lowerBound == FrontLayout.plateFront, "standing on the Dial Plate")
+        #expect(Case.moldingWallSpan.lowerBound == FrontLayout.plateFront, "standing on the Dial Plate")
         #expect(Case.frontCoverSpan.upperBound < Case.lipSpan.upperBound && Case.frontCoverSpan.upperBound > Case.lipSpan.lowerBound,
                 "the plate sits in the lip's opening")
     }

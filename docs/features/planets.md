@@ -224,7 +224,7 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   drawn only with the Dragon Hand (step 7b).
 - **The synodic scale marks and index letters** on the rings, drawn in step 26c after the Front
   Cover Inscription they index ([ring-markings.md](ring-markings.md)).
-- **The Dragon Hand fitted by default,** labelled hypothetical: the 2021 model is drawn and built
+- **The Dragon Hand fitted by default,** labeled hypothetical: the 2021 model is drawn and built
   with it [F2021 Fig. 5b; F2021-SI §6.2.3], though its authors offer it as "an option" with no
   physical evidence (owner, 2026-12-08; it was off by default from step 7a).
 - **The Dragon Hand set from the Eclipse Year Model,** so it agrees with the Saros dial's glyphs,

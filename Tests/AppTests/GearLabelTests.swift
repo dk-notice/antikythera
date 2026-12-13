@@ -6,7 +6,7 @@ import Mechanism
 import Renderer
 import simd
 
-/// Gear labels (step 20b): every gear labelled on each face that can carry one, the text from the
+/// Gear labels (step 20b): every gear labeled on each face that can carry one, the text from the
 /// data, each label on its own gear's metal and inside no other part, closed for the cutaway, and
 /// carried with its gear by the train, evidence and exploded views.
 @MainActor @Suite struct GearLabelTests {
@@ -14,17 +14,17 @@ import simd
 
     /// The gears too small for even their name, with the reason, so a change that loses a label
     /// shows here.
-    static let unlabelled: Set<String> = []  // none since step 28 drew b0 at q1's measured size
+    static let unlabeled: Set<String> = []  // none since step 28 drew b0 at q1's measured size
 
     /// Every gear drawn carries its whole mark, on both faces (a crown gear on its back), but the
     /// few too small; a part that isn't a gear carries none.
-    @Test func everyGearIsLabelledOnEachFace() throws {
+    @Test func everyGearIsLabeledOnEachFace() throws {
         let scene = try SharedScene.get().scene
         let faces = scene.labels.allFaces
         #expect(Set(faces.map(\.spec.label)) == Set(GearLabel.gears.map(\.label)), "every gear, and only gears, has a face to label")
         for face in faces {
             let labels = GearLabels.labels(for: face)
-            if Self.unlabelled.contains(face.spec.label) {
+            if Self.unlabeled.contains(face.spec.label) {
                 #expect(labels.isEmpty, "\(face.spec.label) now fits a label: take it off the list")
                 continue
             }
@@ -34,12 +34,12 @@ import simd
                 #expect(label.text == GearLabel.texts(for: face.spec)[0], "\(face.spec.label): \(label.text)")
             }
         }
-        let parts = scene.labelled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: .standard))
-        let gears = Set(GearLabel.gears.map(\.label)).subtracting(Self.unlabelled)
-        // The plates and brackets are labelled too (step 20c, `PartLabelTests`).
-        let labelled = parts.filter { $0.label != nil && PartLabel.entry($0.name) == nil }.map(\.name)
-        #expect(labelled.count == Set(labelled).count, "a gear labelled twice")
-        #expect(Set(labelled) == Set(parts.map(\.name)).intersection(gears))
+        let parts = scene.labeled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: .standard))
+        let gears = Set(GearLabel.gears.map(\.label)).subtracting(Self.unlabeled)
+        // The plates and brackets are labeled too (step 20c, `PartLabelTests`).
+        let labeled = parts.filter { $0.label != nil && PartLabel.entry($0.name) == nil }.map(\.name)
+        #expect(labeled.count == Set(labeled).count, "a gear labeled twice")
+        #expect(Set(labeled) == Set(parts.map(\.name)).intersection(gears))
     }
 
     /// The full text where the rim allows: on the large gears, the whole mark at the largest size.
@@ -66,7 +66,7 @@ import simd
         let cases = [(PartLabels.moments[0], ReconstructionOptions.standard)]
             + PartLabels.optionSets.map { (PartLabels.moments[1], $0) }
         for (moment, options) in cases {
-            let parts = scene.labelled(scene.parts(at: moment, plates: Set(Plate.allCases), options: options))
+            let parts = scene.labeled(scene.parts(at: moment, plates: Set(Plate.allCases), options: options))
             let solids = parts.map { Solid(renderer.uploadedMesh($0.item.mesh), $0.item.transform) }
             for (index, part) in parts.enumerated() {
                 guard let label = part.labelItem else { continue }
@@ -122,7 +122,7 @@ import simd
     @Test func labelsGoWithTheirGears() throws {
         let scene = try SharedScene.get().scene
         let camera = OrbitCamera(.back).camera
-        func labelled(_ items: [DrawItem], _ parts: [ScenePart]) -> [(gear: DrawItem, label: DrawItem)] {
+        func labeled(_ items: [DrawItem], _ parts: [ScenePart]) -> [(gear: DrawItem, label: DrawItem)] {
             let labels = Set(parts.compactMap(\.label))
             return zip(items, items.dropFirst()).filter { labels.contains($1.mesh) }.map { ($0, $1) }
         }
@@ -132,7 +132,7 @@ import simd
                                          exploded: ExplodedView(amount: 1), labels: true)
             let drawn = scene.scene(at: Self.later, camera: camera, plates: Set(Plate.allCases), evidence: evidence, train: train,
                                     exploded: ExplodedView(amount: 1), cutaway: Cutaway(kind: .half, angle: 90, open: 1), labels: true)
-            let pairs = labelled(drawn.items, parts)
+            let pairs = labeled(drawn.items, parts)
             let gears = parts.filter { $0.label != nil }
             #expect(pairs.count == gears.count && !pairs.isEmpty)
             for (gear, label) in pairs {
@@ -146,7 +146,7 @@ import simd
                 #expect(gears.allSatisfy { names.contains($0.name) } && gears.contains { $0.name == "e3" })
             }
         }
-        // Off, nothing labelled.
+        // Off, nothing labeled.
         #expect(scene.shownParts(at: Self.later, exploded: .assembled).allSatisfy { $0.label == nil })
     }
 

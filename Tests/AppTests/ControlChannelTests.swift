@@ -404,11 +404,11 @@ import Renderer
         #expect(try await Self.send("hypothetical shown", to: path) == "hypothetical shown\n")
         #expect(viewer.evidence == .off)
         // Gear labels: each label one more item drawn, then back.
-        let unlabelled = viewer.currentScene().items.count
+        let unlabeled = viewer.currentScene().items.count
         #expect(try await Self.send("labels on", to: path) == "labels on\n")
-        #expect(viewer.labels && viewer.currentScene().items.count > unlabelled)
+        #expect(viewer.labels && viewer.currentScene().items.count > unlabeled)
         #expect(try await Self.send("labels off", to: path) == "labels off\n")
-        #expect(!viewer.labels && viewer.currentScene().items.count == unlabelled)
+        #expect(!viewer.labels && viewer.currentScene().items.count == unlabeled)
         // Lettering (step 27h): as many parts drawn, the dials' words swapped for their English
         // meshes, then back.
         let greekMeshes = Set(viewer.currentScene().items.map(\.mesh))
@@ -438,6 +438,9 @@ import Renderer
                      "camera 1 2 x", "camera 1 2 nan", "camera 1 2 3 4", "camera 1 2 3 4 5 inf"] {
             #expect(try await Self.send(line, to: path).hasPrefix("error: "), "\(line)")
         }
+        // A line longer than the channel reads is refused whole, not cut off and run.
+        let long = "date 2026-12-06" + String(repeating: " ", count: ControlChannel.maxLineLength)
+        #expect(try await Self.send(long, to: path).hasPrefix("error: "))
         #expect(viewer.moment == Epoch.moment)
         // A client that hangs up before its reply (as a second window checking the path does)
         // once killed the app with SIGPIPE when the reply was written.

@@ -304,7 +304,7 @@ public enum ParapegmaInscription {
 
     /// The widest a letter may be: the degree's width at the letter's inner edge, less a stroke's
     /// engraved width and the clearance each side, so it stays in its own degree, clear of the
-    /// line its neighbour's stroke would draw if extended. `strokeWidth` is the engraving's (the
+    /// line its neighbor's stroke would draw if extended. `strokeWidth` is the engraving's (the
     /// App's).
     public static func indexLetterWidth(strokeWidth: Double) -> Double {
         let inner = indexLetterRadius - indexLetterHeight / 2

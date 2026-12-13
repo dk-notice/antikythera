@@ -60,11 +60,11 @@ Over the control channel (a window started with `--control`):
 
 ```
 scripts/control.sh video /tmp/year.mp4 from 205 BC May 12 13:21 to 204 BC May 12 seconds 20 orbit 1
-scripts/control.sh video status        # writing 120/600 frames to …, finished …, cancelled …: nothing kept, failed …: …, or no movie written yet
-scripts/control.sh video cancel        # cancelling …, or no movie is being written
+scripts/control.sh video status        # writing 120/600 frames to …, finished …, canceled …: nothing kept, failed …: …, or no movie written yet
+scripts/control.sh video cancel        # canceling …, or no movie is being written
 ```
 
-`video` takes an absolute path (without spaces), then `from` and `to` (any form the date field
+`video` takes an absolute path (without spaces; `scripts/control.sh` makes a relative one absolute), then `from` and `to` (any form the date field
 takes) and, in any order, `seconds`, `fps`, `format`, `size`, `view`, `orbit`, `caption`, `credit`, `explode`
 (an amount, or `0:1` to come apart over the movie), `cutaway` (`half` or `quarter`, then an angle,
 90 if left out, not the window's) and `cut-open` (with `cutaway`: an amount, 1 if left out, or `0:1`
@@ -111,7 +111,7 @@ second movie while one is being written.
   `AntikytheraMain.swift`, `AntikytheraApp.swift` (the menu item, quitting mid-way).
 
 - Tests: `MovieTests` (frames exact from the start to the end date, the frame count, the orbit,
-  each format's frames, size and codec, a frame against `--render`'s, the caption, a cancelled or
+  each format's frames, size and codec, a frame against `--render`'s, the caption, a canceled or
   unfinished movie, PNG frames needing an empty folder, the `video` command, the window's movie),
   `LaunchOptionsTests` (`--video`'s options, defaults and refusals).
 

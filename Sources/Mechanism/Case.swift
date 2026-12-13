@@ -41,7 +41,7 @@ import Foundation
 ///   the walls, which run back past the back plate to hold it; four catches, one in each corner,
 ///   their bolts in slots in the top and bottom walls.
 /// - **Front Cover:** the 2021 model's: a detachable plate over the dial only, 128.8 mm square,
-///   framed by a moulding like Fragment 3's [F2021-SI §2.4.2]. Drawn standing on the Dial Plate,
+///   framed by a molding like Fragment 3's [F2021-SI §2.4.2]. Drawn standing on the Dial Plate,
 ///   clear of every pointer; the frame's outside is the Dial Plate's height. How it was held on is
 ///   not known; it covers the Dial Plate's catches, so it comes off first.
 ///
@@ -232,39 +232,39 @@ public enum Case {
 
     /// The cover's plate, square, over the dial only [F2021-SI §2.4.2].
     public static let frontCoverSide = 128.8  // [F2021-SI §2.4.2, p.12]
-    /// The moulding round it: "In Fragment 3, there is a small section of decorative moulding
+    /// The molding round it: "In Fragment 3, there is a small section of decorative moulding
     /// 38.3 mm high ... We suggest that it might have framed the Front Cover" [F2021-SI p.12],
     /// read as how far the frame stands from the Dial Plate (owner, 2026-12-10, step 30). Its
     /// shape is the reconstruction's in [F2021-SI Fig. S5c] (owner, 2026-12-11, step 40): a wall
     /// standing on the Dial Plate at the frame's outside, a lip across the front from the wall to
-    /// the plate's edge with a bead round the opening, and the wall's outside moulded, from the
+    /// the plate's edge with a bead round the opening, and the wall's outside molded, from the
     /// Dial Plate forward: a broad flat band, a hollow stepping in, a narrow flat, and a round at
     /// the front edge. The frame's outside is the Dial Plate's height (165 mm), so the wall
     /// stands just outside the calendar ring and the Dial Plate's thumb buttons; Fragment 3's
     /// own section, stood 38.3 mm high as printed in Fig. S5b, runs 18.8 mm sideways from foot to
     /// tip, about the 18.1 mm from here to the plate's edge (measured in step 40).
-    public static var mouldingOutside: Double { FrontLayout.dialPlate.maxY }
-    public static let mouldingWall = 1.3, mouldingLip = 1.3  // chosen: not published (step 23b)
+    public static var moldingOutside: Double { FrontLayout.dialPlate.maxY }
+    public static let moldingWall = 1.3, moldingLip = 1.3  // chosen: not published (step 23b)
     public static let beadWidth = 3.0, beadHeight = 1.0  // chosen: not published (step 23b)
-    /// How far the moulding stands in front of the Dial Plate: Fragment 3's height (step 40; from
+    /// How far the molding stands in front of the Dial Plate: Fragment 3's height (step 40; from
     /// step 23b it was chosen, 25.0 mm at the last, the least that cleared the Earth's dome). The
     /// front's tallest part, the dome, stands well short of the cover's plate
     /// (`CoverClearanceTests` keeps at least 0.3 mm).
-    public static let mouldingDepth = 38.3  // [F2021-SI p.12]
-    /// The moulded outside, by eye on [F2021-SI Fig. S5c], a perspective picture: the flat band's
+    public static let moldingDepth = 38.3  // [F2021-SI p.12]
+    /// The molded outside, by eye on [F2021-SI Fig. S5c], a perspective picture: the flat band's
     /// height from the Dial Plate (a little over half the whole), the hollow's radius, which is
     /// also how far it steps in, and the front round's radius; the narrow flat is what is left
     /// between the hollow and the round.
-    public static let mouldingBand = 21.0, mouldingHollow = 4.0, mouldingRound = 4.0  // chosen: by eye on [F2021-SI Fig. S5c] (step 40)
+    public static let moldingBand = 21.0, moldingHollow = 4.0, moldingRound = 4.0  // chosen: by eye on [F2021-SI Fig. S5c] (step 40)
     /// Inside, the wall slopes in under the hollow, from this far in front of the Dial Plate: a
     /// little below the hollow's ledge, so the wall keeps its thickness round the hollow. Below
     /// it the wall's inside is straight, and what turns on the dial has the room it had.
-    public static var mouldingSlopeFrom: Double { mouldingBand - mouldingWall - 0.2 }  // chosen: not published (step 40)
-    /// The moulding's lip front to back, and the wall's.
+    public static var moldingSlopeFrom: Double { moldingBand - moldingWall - 0.2 }  // chosen: not published (step 40)
+    /// The molding's lip front to back, and the wall's.
     public static var lipSpan: ClosedRange<Double> {
-        (FrontLayout.plateFront + mouldingDepth - mouldingLip)...(FrontLayout.plateFront + mouldingDepth)
+        (FrontLayout.plateFront + moldingDepth - moldingLip)...(FrontLayout.plateFront + moldingDepth)
     }
-    public static var mouldingWallSpan: ClosedRange<Double> { FrontLayout.plateFront...lipSpan.lowerBound }
+    public static var moldingWallSpan: ClosedRange<Double> { FrontLayout.plateFront...lipSpan.lowerBound }
     /// The cover's plate sits in the lip's opening, its face a little behind the lip's.
     public static let plateRecess = 0.5  // chosen: not published (step 23b)
     public static var frontCoverSpan: ClosedRange<Double> {

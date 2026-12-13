@@ -120,7 +120,7 @@ that high), to lines 37–43 at the lower left on Fragment 29.
 **Drawing.** `FrontCoverInscription.lettering()` gives one `Lettering` per letter, read from the
 front, and the scene engraves them on the cover's outside face as the part "Front Cover
 Inscription" (`Connections`, the cover's evidence class). They stand 0.05 mm proud of the face,
-behind the moulding's lip.
+behind the molding's lip.
 
 **In English** (`FrontCoverInscription.englishLettering`, step 27j), each translated line
 (`IAM2016Translations.frontCover`) is one line of English from its Greek line's first read or
@@ -146,7 +146,7 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
   lines where measured; `longLinesAreNarrowedToFit`), `LongInscriptionEnglishTests` (the English
   lines' starts and sizes, the bracketed words restored, the untranslated lines in Greek),
   `CoverClearanceTests/everythingStaysClearOfTheCovers` (the letters 0.05 mm proud of the outside
-  face, behind the moulding's lip).
+  face, behind the molding's lip).
 
 ## Known limits
 

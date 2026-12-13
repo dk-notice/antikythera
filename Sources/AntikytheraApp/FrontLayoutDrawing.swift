@@ -88,8 +88,8 @@ enum FrontLayoutDrawing {
 
     /// The gearing that turns with b1 (`FrontGearing.gears`): the gears on b1's front and those
     /// on the Circular Plate, each as its pitch circle about its axis (`FrontGearLayout`), dashed
-    /// when hypothetical, labelled small. Gears sharing an axis share a label; the eight on b1's
-    /// own axis go unlabelled, as their names would run across the drawing (`--train` names them).
+    /// when hypothetical, labeled small. Gears sharing an axis share a label; the eight on b1's
+    /// own axis go unlabeled, as their names would run across the drawing (`--train` names them).
     static func frontGears(b1Degrees: Double) -> [String] {
         var lines: [String] = [], labels: [String: (at: PlanePoint, names: [String])] = [:]
         for gear in FrontGearing.gears.map(\.spec) {

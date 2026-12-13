@@ -180,13 +180,13 @@ public enum Connections {
         part("Back Cover Inscription, restored", .restoredText, .fixed, "Back Cover")
         part("Front Cover Inscription, restored", .restoredText, .fixed, "Front Cover")
         // The covers (step 23b): the Back Cover held by its catches, whose bolts run into slots
-        // in the case's walls; the Front Cover in its moulding, standing on the Dial Plate.
+        // in the case's walls; the Front Cover in its molding, standing on the Dial Plate.
         part("Back Cover", .backCover, .fixed, "Back Cover catch")
         part("Back Cover Inscription", .backCover, .fixed, "Back Cover")
         part("Back Cover catch, bottom right", .backCoverCatch, .fixed, "case")
         part("Back Cover catch", .lostCatch, .fixed, "case")
-        part("Front Cover", .frontCover, .fixed, "Front Cover moulding")
-        part("Front Cover moulding", .frontCoverMoulding, .fixed, "Dial Plate")
+        part("Front Cover", .frontCover, .fixed, "Front Cover molding")
+        part("Front Cover molding", .frontCoverMolding, .fixed, "Dial Plate")
         part("Front Cover Inscription", .frontCover, .fixed, "Front Cover")
 
         // The back: each arbor's first gear is driven by a mesh, the rest turn with it; each

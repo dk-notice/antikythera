@@ -17,7 +17,7 @@ Saros pointer](one-train.png)
 The outputs: `sun` (the true Sun's golden sphere and its rays), `date` (the Date pointer), `moon` (the Moon
 pointer and its phase sphere), `nodes` (the Dragon Hand, when fitted), `mercury`, `venus`, `mars`,
 `jupiter`, `saturn` (each ring with its stones), and the back dials `metonic`, `saros`, `exeligmos`,
-`games` and `callippic`. A train with a hypothetical gear is labelled "(hypothetical)": the planets',
+`games` and `callippic`. A train with a hypothetical gear is labeled "(hypothetical)": the planets',
 the nodes', the true Sun's, the Callippic dial's and the Moon's, whose phase device starts at b0 or at Carman & Di Cocco's
 input gear.
 
@@ -56,7 +56,7 @@ years.
 - As text: `--train <output>`, with `--moon-phase` (and `--sun-distance`), `--calendar-ring`,
   `--dragon-hand` and `--moon-cylinder`, the only options that change which parts there are.
 - As a flat drawing: `--layout <file.svg> --train <output>`, each gear's pitch circle where it
-  stands, labelled with its name and teeth, and the same table below
+  stands, labeled with its name and teeth, and the same table below
   ([layout.md](layout.md#how-it-works-one-train)).
 
 The train chosen in the window isn't kept between launches: the window opens on the whole machine.

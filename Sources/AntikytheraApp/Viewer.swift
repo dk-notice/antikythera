@@ -360,7 +360,7 @@ final class Viewer {
         case .videoCancel:
             guard let video, video.isWriting else { return "no movie is being written" }
             video.task?.cancel()
-            return "cancelling \(video.movie.path)"
+            return "canceling \(video.movie.path)"
         case .about:
             AboutPanel.showIfRunning()
             return AboutPanel.text
@@ -381,7 +381,7 @@ final class Viewer {
                 }
                 export.outcome = .finished
             } catch is CancellationError {
-                export.outcome = .cancelled
+                export.outcome = .canceled
             } catch {
                 export.outcome = .failed(String(describing: error))
             }

@@ -121,7 +121,7 @@ date.
   places rather than JPL's; nothing else moves.
 - **Anchor dates.** Only 3000 BC to AD 3000 (`Anchoring.years`), where Standish's elements hold;
   anything else is refused by `--anchor` and the `anchor` command. While the date shown is
-  outside, the Settings panel greys out the Time choice (when faithful) or Re-anchor to Date
+  outside, the Settings panel grays out the Time choice (when faithful) or Re-anchor to Date
   Shown (when re-anchored), with a note.
   Before 500 BC ΔT falls back to a long-term parabola.
 - **Glyphs.** The eclipse glyphs are engraved for the Saros cycles after 205 BC. Re-anchored, the
@@ -136,7 +136,7 @@ date.
   real apogee is near 103° today.
 - Not verified against JPL: anchor dates outside its two windows (205–150 BC, AD 1950–2004),
   which rest on ModernSky's published accuracy.
-- No test covers the Settings panel greying out the Time choices outside 3000 BC to AD 3000
+- No test covers the Settings panel graying out the Time choices outside 3000 BC to AD 3000
   (SwiftUI); the command it would send is refused (`ControlChannelTests`).
 
 ## Decisions

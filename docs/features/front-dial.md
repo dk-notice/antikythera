@@ -112,7 +112,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
 
 - **Open rings on arms** (step 28): F2021 describes "nested tubes with arms supporting the
   rings" (abstract) and F2021-SI "annular rings" (§6.4.1); Fig. 6f draws them open, arms behind.
-  Each ring is 0.3 mm thick, their faces flush, with a 0.2 mm gap between neighbours
+  Each ring is 0.3 mm thick, their faces flush, with a 0.2 mm gap between neighbors
   (`FrontDial.ringEdges`). Each hangs on four arms 1.5 mm wide, as [F2021 Fig. 5c, d] draw Venus's and Mercury's (step 42; three until then), from a hub on the end of its own
   tube (`FrontDial.hub`, its hole 0.1 mm clear of the tube passing through). A ring's arms pass
   behind every ring inside it, so they lie at staggered depths: Mercury's, the innermost, in its

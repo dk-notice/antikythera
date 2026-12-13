@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (the plan reordered: materials and light before v1.0)
+Updated: 2026-12-13 (the second light session before step 58 done)
 
 Last workflow retro: 2026-12-12.
 
@@ -28,36 +28,18 @@ Keeping it short without losing anything:
 ## Now
 
 - Batch 7 (v0.7), "Ready for release", closed at step 57 when materials and light moved before
-  the release (owner, 2026-12-13): next a light session, then batch 8, "Materials and light"
-  (`v0.8`, steps 58–62), then batch 9, the release (`v1.0`, step 63) (`docs/plan.md`).
-  Batch 6 (v0.6), "Fidelity", ended at step 54 with the design locked ([design-lock.md](docs/features/design-lock.md)); its record is
-  in `docs/plan.md`'s finished-steps table and [accuracy.md](docs/accuracy.md).
-- Step 55, the views reworked, done: View → Colors (Bronze, Mark Hypothetical, By Evidence;
-  `colors`, `--colors`, `evidence`/`--evidence` dropped: recommended, owner OK'd, 2026-12-13),
-  the View menu in groups, a Mechanism menu, the Settings panel in View and Mechanism tabs
-  ([evidence-view.md](docs/features/evidence-view.md),
-  [window-and-commands.md](docs/features/window-and-commands.md)).
-- Step 56, credit on exports, done: every picture written carries the 2021 credit, the
-  hypothetical groups drawn and the alternatives chosen, with the full record in the file
-  (`--credit on|off`; [export-credit.md](docs/features/export-credit.md)). A one-train picture
-  names its crank knob, which the plan hadn't expected.
-- Step 57, M1 and M2 Macs, done: the studio light decoded as half floats on every Mac
-  ([window-and-commands.md](docs/features/window-and-commands.md), Decisions); version 0.7.
-  `v0.7` released as a GitHub pre-release (2026-12-13) for testers with M1 and M2 Macs
-  ([releases.md](docs/features/releases.md)); still to hear from them, and a failure goes in
+  the release (owner, 2026-12-13). Next: batch 8, "Materials and light" (`v0.8`, steps 58–62),
+  starting with step 58, then batch 9, the release (`v1.0`, step 63) (`docs/plan.md`).
+- Steps 55 (the views reworked), 56 (credit on exports) and 57 (M1 and M2 Macs): done
+  (`docs/plan.md`'s table).
+- `v0.7` (M1 and M2) and `v0.7.1` (macOS 15) are GitHub pre-releases for testers, neither yet
+  seen running there ([releases.md](docs/features/releases.md)); a failure goes in
   `docs/bugs.md`.
-- Light session, 2026-12-13: macOS 15 the minimum (owner, 2026-12-13), for an M1 on macOS 15
-  to test; `v0.7.1` a GitHub pre-release built for it; not yet seen running there, and a failure
-  goes in `docs/bugs.md`.
-- Light session, 2026-12-13, the first half of the one before step 58: the labels in a fixed
-  order, the window idle when nothing moves, the lettering built when first drawn (`--render`
-  2.17 s → 0.44 s).
-- Next: the second light session before step 58 (`/light-step`): US spellings, small hardening,
-  lighter docs (`docs/tweaks.md`). The GPU-error flake stays watched (`docs/bugs.md`).
-- The count of `chosen` tags is `scripts/count-chosen.py`, its line in every report
-  (`docs/howto.md`, "Project additions").
-- Fragment A's CT readings and pictures are in `reference/PAK2018-CT/step51/`, outside git
-  ([research.md](docs/research.md), "The CT checks").
+- The two light sessions before step 58 are done (2026-12-13): labels in a fixed order, the idle
+  window, lettering built when first drawn; then US spellings, small hardening (one tweak kept:
+  `ControlChannelTests`' sleep) and lighter docs. The GPU-error flake stays watched
+  (`docs/bugs.md`).
+- Fragment A's CT readings and pictures are in `reference/PAK2018-CT/step51/`, outside git.
 
 ## Decisions that steer future work
 
@@ -74,15 +56,15 @@ Only what a step in any area must respect, one line each, with who decided and w
   view and the fragments in place (`docs/ideas.md`, "Not wanted").
 - Defaults agreed with the step-0 proposal (owner, 2026-12-06): time faithful (gears run on from
   the epoch), with Re-anchor as a setting; epoch 205 BC [F2014]; calendar ring 365 holes as the
-  2021 model has it, with 354 as a switch labelled a correction to the 2021 model [BTDR2020, WB2024];
-  planets on the 2021 rings, labelled hypothetical; planets calibrated at the epoch in
+  2021 model has it, with 354 as a switch labeled a correction to the 2021 model [BTDR2020, WB2024];
+  planets on the 2021 rings, labeled hypothetical; planets calibrated at the epoch in
   whole-tooth steps, exact as a setting;
   sky tests two-sided wherever the error band is sourced; the case in Part 2.
 - Pure 2021 (owner, 2026-12-08): every default is the model of Freeth et al. 2021 and its
   supplement; every other choice is an alternative, under "Alternative reconstructions" in the
   Settings panel, closed by default, and listed with its source in
   [window-and-commands.md](docs/features/window-and-commands.md#pure-2021-and-the-alternatives)
-  (`ReconstructionOptionsTests`). So the Dragon Hand is fitted by default, labelled hypothetical,
+  (`ReconstructionOptionsTests`). So the Dragon Hand is fitted by default, labeled hypothetical,
   and exact planet calibration is an idealization among the alternatives.
 - Reference set (owner, 2026-12-10; seven ranks since 2026-12-11, recommended, owner OK'd, as
   a side session reported it): a part's shape, size or place comes from F2021 and its

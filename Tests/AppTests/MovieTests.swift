@@ -9,10 +9,13 @@ import Renderer
 
 /// Movies (step 9a): their frames' moments and cameras, the files `--video` and the `video`
 /// command write, and that a frame is the picture `--render` draws at the same moment.
-@MainActor @Suite(.serialized) struct MovieTests {
+/// A class, not a struct, so each test's instance removes the temporary folder when it ends.
+@MainActor @Suite(.serialized) final class MovieTests {
     static let epoch = CalendarDate("-204-05-12T13:21")!.moment
     static let yearLater = CalendarDate("-203-05-12T13:21")!.moment
-    static let folder = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("antikythera-movie-tests-\(getpid())")
+    nonisolated static let folder = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("antikythera-movie-tests-\(getpid())")
+
+    deinit { try? FileManager.default.removeItem(at: Self.folder) }
 
     static func movie(_ name: String, format: Movie.Format = .h264, frames: Int = 6) -> Movie {
         Movie(path: folder.appendingPathComponent(name).path, from: epoch, to: yearLater,
@@ -162,9 +165,9 @@ import Renderer
         #expect(DateCaption.text(at: Self.epoch) == "-0204-05-12 13:21:00 UT · 205 BC")
     }
 
-    /// A failed or cancelled movie leaves nothing: here a PNG folder this writer made.
-    @Test func cancelledMovieLeavesNothing() async throws {
-        let movie = Self.movie("cancelled", format: .png, frames: 300)
+    /// A failed or canceled movie leaves nothing: here a PNG folder this writer made.
+    @Test func canceledMovieLeavesNothing() async throws {
+        let movie = Self.movie("canceled", format: .png, frames: 300)
         try FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
         let (renderer, scene) = try SharedScene.get()
         let task = Task {

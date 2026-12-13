@@ -132,7 +132,7 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
 ## Decisions
 
 - The true Sun's eccentricity and apogee are Hipparchos', 1/24 and 65.5° [Almagest III.4], since
-  F2021 doesn't publish the pin's offset; labelled hypothetical (owner, 2026-12-06, with the
+  F2021 doesn't publish the pin's offset; labeled hypothetical (owner, 2026-12-06, with the
   step-6a proposal).
 - The ring steps once every 1461 days, at the start of Callippic year 4 and every four years after:
   F2021's example of the first leap year (step 6a).

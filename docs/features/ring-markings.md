@@ -162,7 +162,7 @@ was 7.0 mm high). The `dome` plates entry shows or hides it.
   strokes, at the ring's inner edge so the eclipse triangles keep the outer edge. (Step 26c.)
 - The Earth's dome covers the phase gearing (step 26c). A half sphere on a collar, as [F2021
   Fig. 6f] draws it (owner, 2026-12-11, step 40). From step 28 it was 7.0 mm high, only as tall
-  as q1 needs, to keep the Front Cover close (owner, 2026-12-10); with the cover's moulding at
+  as q1 needs, to keep the Front Cover close (owner, 2026-12-10); with the cover's molding at
   Fragment 3's 38.3 mm that reason went.
 - The dome shown or hidden by its own entry in the plates setting, `dome`, shown by default
   (owner, 2026-12-09): a view choice, as the plates are, not a reconstruction option. It hides

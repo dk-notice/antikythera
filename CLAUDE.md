@@ -212,7 +212,8 @@ packages, so there is nothing for a dependency audit.
 
 - **Control channel** (`--control`, `Sources/AntikytheraApp/ControlChannel.swift`): a
   Unix-domain socket in the user's own temporary folder, not the shared /tmp; nothing listens on
-  the network. Lines are capped at 4,096 bytes and a silent connection is dropped after 5 s.
+  the network. A line over 4,096 bytes is refused, and a connection that sends nothing or doesn't read
+  its reply is dropped after 5 s.
 - **Reference data** (`scripts/fetch-sky.py`, `fetch-planets.py`, `fetch-eclipses.py`): JPL
   Horizons and NASA's eclipse pages, fetched by hand with Python's standard library; the output
   is committed after a look, and tests never touch the network.
@@ -253,7 +254,7 @@ packages, so there is nothing for a dependency audit.
   [docs/research.md](docs/research.md#sources) and the page or table: `// [F2021-SI Table S8]`.
   A number chosen rather than published says so: `// chosen: not published (step 3)`.
 - A hypothetical part (one with no physical evidence: the Dragon Hand, the planet trains, the
-  Callippic gearing) is marked so in code and labelled so in the app.
+  Callippic gearing) is marked so in code and labeled so in the app.
 - US spelling in user-facing text, docs and identifiers ("color", "center", "license") (owner,
   2026-12-06). `docs/research.md` keeps the research's own spelling.
 
