@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (step 54: batch 6 checked; v0.6)
+Updated: 2026-12-13 (step 55: the views reworked)
 
 Last workflow retro: 2026-12-12.
 
@@ -27,19 +27,17 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 6 (v0.6), "Fidelity" (steps 28–54), done: every part checked against the reference set,
-  redrawn where it differed, then the design locked at step 53 (`CLAUDE.md`, "Fidelity";
-  [design-lock.md](docs/features/design-lock.md)). What each step built, with its sources and
-  dated decisions, is in `docs/plan.md`'s finished-steps table, on its feature page and in its
-  merge commit; the batch-end checks under "Batch-end checks" there; the scores in
-  [accuracy.md](docs/accuracy.md).
-- Step 54: the batch-end checks, kept lean (owner, 2026-12-12), and v0.6, released on GitHub
-  2026-12-13. The code review and the
-  docs read covered only what changed since v0.5, since step 58 audits all of it; the outside
-  review was skipped (recommended, owner OK'd, 2026-12-13).
-- Next: batch 7 (v1.0), "Ready for release", from step 55 (`docs/plan.md`). Every tweak and bug
-  is planned into a step or the light session before step 58, but the GPU-error flake, which is
-  watched (`docs/bugs.md`, `docs/tweaks.md`).
+- Batch 7 (v1.0), "Ready for release" (`docs/plan.md`). Batch 6 (v0.6), "Fidelity", ended at
+  step 54 with the design locked ([design-lock.md](docs/features/design-lock.md)); its record is
+  in `docs/plan.md`'s finished-steps table and [accuracy.md](docs/accuracy.md).
+- Step 55, the views reworked, done: View → Colors (Bronze, Mark Hypothetical, By Evidence;
+  `colors`, `--colors`, `evidence`/`--evidence` dropped: recommended, owner OK'd, 2026-12-13),
+  the View menu in groups, a Mechanism menu, the Settings panel in View and Mechanism tabs
+  ([evidence-view.md](docs/features/evidence-view.md),
+  [window-and-commands.md](docs/features/window-and-commands.md)).
+- Next: step 56, credit and disclosure on exports. Every tweak and bug is planned into a step or
+  the light session before step 58, but the GPU-error flake, which is watched (`docs/bugs.md`,
+  `docs/tweaks.md`).
 - The count of `chosen` tags is `scripts/count-chosen.py`, its line in every report
   (`docs/howto.md`, "Project additions").
 - Fragment A's CT readings and pictures are in `reference/PAK2018-CT/step51/`, outside git
