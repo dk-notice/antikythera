@@ -41,6 +41,15 @@ import Renderer
         }
     }
 
+    /// The class table (`Connections.evidence(of:)`) is built from its own few option sets, apart
+    /// from `all(options)`: a part drawn only under another setting would be tinted hypothetical
+    /// without a word (batch-end review, step 54).
+    @Test func everyDrawnPartHasAClass() throws {
+        let drawn = try Self.drawn().reduce(into: Set<String>()) { $0.formUnion($1.names) }
+        let missing = drawn.filter { Connections.evidence(of: $0) == nil }
+        #expect(missing.isEmpty, "drawn but without a class: \(missing.sorted())")
+    }
+
     /// Two-way: an entry for a part that is never drawn is stale.
     @Test func everyEntryIsDrawnWithSomeOptions() throws {
         let drawn = try Self.drawn().reduce(into: Set<String>()) { $0.formUnion($1.names) }

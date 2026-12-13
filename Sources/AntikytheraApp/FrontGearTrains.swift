@@ -305,10 +305,10 @@ struct FrontGearTrains {
         for planet in [Planet.Name.mercury, .venus] {
             let gear = FrontGearing.pinGear(planet)!
             let c = FrontGearAngles.center(of: gear, at: moment)
-            items.append(placed(disks[planet]!, at: c, turnedBy: FrontGearAngles.angle(of: gear, at: moment)))
+            items.append(placed(disks[planet]!, at: c, turnedBy: FrontGearAngles.angle(of: gear, at: moment, options: options)))
             if planet == .venus {
                 for part in [r1Arbor, r1Pin, r1Rivets] {
-                    items.append(placed(part, at: c, turnedBy: FrontGearAngles.angle(of: gear, at: moment)))
+                    items.append(placed(part, at: c, turnedBy: FrontGearAngles.angle(of: gear, at: moment, options: options)))
                 }
             }
             let pin = FrontGearAngles.pin(planet, at: moment, options: options)

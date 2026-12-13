@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (the light session for the pictures done; next is step 54)
+Updated: 2026-12-13 (step 54: batch 6 checked; v0.6)
 
 Last workflow retro: 2026-12-12.
 
@@ -27,106 +27,22 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 5 (v0.5), "Inscriptions" (steps 25a–27k), done and released: what each step built is in
-  `docs/plan.md`'s finished-steps table and on the feature pages; the batch-end checks under
-  "Batch-end checks" there.
-- Batch 6 (v0.6), "Fidelity", under way: steps 28 to 52 done. One line each; what each built,
-  with its sizes, sources and dated decisions, is on its feature page and in `docs/plan.md`
-  (its "What it found" line and the finished-steps table):
-  - 28: q1 at its measured size, open planet rings on arms, the Moon's central disc, the Front
-    Cover 2 mm out. 29: the zodiac scale the right way out, the Front Cover and Parapegma
-    fixes. 30: research and decisions, no code (the central arbor, the Moon cylinder at
-    Wright's 60 mm, the moulding 38.3 mm: owner, 2026-12-10).
-  - 31: axes e, c, d and f at the CT's places; f's bearing kept in the back plate (owner,
-    2026-12-10: [layout.md](docs/features/layout.md), [frame.md](docs/features/frame.md)).
-    32: one central arbor, every tube hollow. Two research passes after it (owner,
-    2026-12-11; [research.md](docs/research.md#dimensions-and-rendering-references)); what
-    differed the owner agreed that day as steps 33 and 38 and items in later steps.
-  - 33: each back gear at its depth on the CT, fitted to the published thicknesses, which the
-    owner kept over thinning gears (2026-12-11:
-    [back-gearing-3d.md](docs/features/back-gearing-3d.md)). 34: every gear but b1 a solid
-    disc; it left two parked ideas (`docs/ideas.md`). 35: the spiral pointers' cap and
-    bracket, the Back Cover moved back with them
-    ([back-dials-3d.md](docs/features/back-dials-3d.md)). 36: Spoke D's block, the pillars'
-    pinned ends, Fragment D's arbor ([front-gearing.md](docs/features/front-gearing.md),
-    [main-drive-wheel.md](docs/features/main-drive-wheel.md)). 37: the back markings; the
-    Saros scale's last strip kept (owner, 2026-12-11).
-  - 38: the gearing between b1 and the Strap at the 2021 figures' places, the nine tubes
-    evenly spaced with 0.5 mm walls (owner, 2026-12-11). 38a: `parts only|hide|all`, a
-    debugging aid ([single-parts.md](docs/features/single-parts.md)); a later step that
-    changes a part others cover looks at it this way (`docs/howto.md`, "Checking it works").
-    39: the layers behind the Circular Plate in the 2021 model's order
-    ([circular-plate.md](docs/features/circular-plate.md)). 40 and 41: the Moon phase
-    cylinder as Wright found it, then the 2021 pictures' look as the default and Wright's a
-    setting (owner, 2026-12-11: [moon-cylinder.md](docs/features/moon-cylinder.md)). 42: the
-    front pointers and stones ([front-dial.md](docs/features/front-dial.md)). 43: Carman & Di
-    Cocco's phase gears drawn ([moon.md](docs/features/moon.md)).
-  - 44: the case in the exploded view; the two spiral pointers meeting where the slots end
-    left as a known limit (owner, 2026-12-11:
-    [exploded-view.md](docs/features/exploded-view.md)). 45: evidence tags corrected
-    ([evidence-view.md](docs/features/evidence-view.md)).
-  - 46: the fittings Price 1974 and Wright 2005 describe, each measured first on Fragment A's
-    CT (a1, b1's hub, the fixed tube, k2's slot and stud, the bridge over k2, the back arbors).
-  - 47: split at its proposal, the crank's handle becoming step 48 and every later step moving
-    up one (recommended, owner OK'd, 2026-12-12). The fittings with a measured size and place:
-    the pillar pins at FJ2012's 1.0 mm on their plates, the block beside k1 with its peg and
-    e4's inner edge at its measure (CT), the bridge over d1 with its supports measured on the CT
-    first. Left as known limits (recommended, owner OK'd, 2026-12-12, each on its feature page):
-    a1 at the CT's 12.0 mm (loose and tilted), the CT's lug over k2, the washers, the spiral
-    bridges, and the fittings without sizes; the lug and the square holes in the gears not
-    taken at the design lock (`docs/ideas.md`).
-  - 48: no paper gives the crank's handle a shape or size (the designs found are in
-    [research.md](docs/research.md#the-cranks-handle-in-the-papers)), so the knob is the owner's
-    design: fixed, a whole hand's grasp, turned and fluted, wood by default and bronze a setting
-    (`knob wood|bronze`), not under the alternatives; the crank handle and the 2021 video's
-    hand-wheel not drawn (owner, 2026-12-12: [crank.md](docs/features/crank.md)).
-  - 49: the parts audit, split at its proposal (recommended, owner OK'd, 2026-12-12). 255 parts
-    read; tags fixed, no part moved; its results in
-    [testing.md](docs/testing.md#the-parts-audit), the decisions it led to on their feature pages
-    (the front rings' radii, the Main Plate's single sheet, the case's walls, the Moon phase
-    cylinder's twelve sizes). [accuracy.md](docs/accuracy.md) rescored: motion 95, parts 72,
-    guesses 40.
-  - 50: split at its proposal, the CT checks becoming step 51 (recommended, owner OK'd,
-    2026-12-12). The sizes a source gives, drawn and measured on the drawn parts
-    (`PublishedSizesTests`; what each is: `docs/plan.md`'s table). b0 keeps its mesh, so the
-    sphere on the rod sits 0.41 mm into the thicker disc (recommended, owner OK'd, 2026-12-12:
-    [moon-cylinder.md](docs/features/moon-cylinder.md)); four reference pictures re-approved (owner).
-  - 51: the CT checks, no part moved (readings: research.md, "The CT checks"; what agrees:
-    `FragmentACTReadingsTests`). Six redraws split off as step 52, the Main Plate's lower end
-    drawn in a light step, six readings kept by a higher-ranked paper (recommended, owner OK'd,
-    2026-12-12: `docs/plan.md`, step 51, and the feature pages).
-  The count of `chosen` tags is a script, `scripts/count-chosen.py`, its line in every report
-  (light session, 2026-12-12; `docs/howto.md`, "Project additions").
-  - 52: six parts redrawn to their CT readings (`CTRedrawsTests`); the Strap kept 25.3 mm, the
-    brackets' lips short of the pillars, Spoke A's 25 mm reading kept by FJ2012 (recommended,
-    owner OK'd, 2026-12-12: `docs/plan.md`, step 52). accuracy.md: parts 75, guesses 41.
-  - The design locked (owner, 2026-12-12): no later step changes a part's shape, size or
-    place, the markings or the options; the second fidelity batch, the uneven zodiac and the
-    other reconstructions dropped (`CLAUDE.md`, "Fidelity").
-  - 53: the design lock, `DesignLockTests` against a generated manifest of every part
-    ([design-lock.md](docs/features/design-lock.md)).
-  - A light session (2026-12-13): every docs picture and layout drawing re-made for the locked
-    design, each with its recipe under it.
-  Next: step 54's lean checks and v0.6; then
-  batch 7 (v1.0), "Ready for release" (`docs/plan.md`). The CT readings and pictures are in `reference/PAK2018-CT/step51/`
-  (outside git; the tools' 2.2 GB volume is rebuilt with `reference/tools/mkvol.swift` in a
-  scratch folder).
-  Batch 6's order (owner, 2026-12-10 and 2026-12-11) is in `docs/plan.md`, batch 6; its
-  renumberings in that file's git history. Every tweak and bug is marked with the light session planned
-  before step 58, or has moved into the step that takes it (`docs/plan.md`), except
-  the GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended, owner
-  OK'd, 2026-12-11 and 2026-12-12).
-- An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
-  gave steps 28, 29, 34, 35, 37 and 45; its b1 and Fragment D details are steps 32 and 36.
-- A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
-  parts in seven kinds: gears, shafts and tubes, linkages, frame, case and covers, indicators,
-  markings): every tooth count, pin distance and surviving gear's size matched its source; what
-  it found wrong or open went to step 30 (the shared numbers and the chosen back axes, done) and
-  is in steps 31 (the four back axes, moved), 32 (tubes and arbors), 39 (the superior planets'
-  gears), 40 (the Moon cylinder, the moulding) and 42 (the front pointers and stones); step 49
-  repeated it as an audit.
-- A test-suite review (2026-12-10, not a numbered step): a full run 253.6 s to 19.7 s, eight
-  duplicates removed, a 60 s budget (`docs/testing.md`, "Keeping the suite lean").
+- Batch 6 (v0.6), "Fidelity" (steps 28–54), done: every part checked against the reference set,
+  redrawn where it differed, then the design locked at step 53 (`CLAUDE.md`, "Fidelity";
+  [design-lock.md](docs/features/design-lock.md)). What each step built, with its sources and
+  dated decisions, is in `docs/plan.md`'s finished-steps table, on its feature page and in its
+  merge commit; the batch-end checks under "Batch-end checks" there; the scores in
+  [accuracy.md](docs/accuracy.md).
+- Step 54: the batch-end checks, kept lean (owner, 2026-12-12), and v0.6. The code review and the
+  docs read covered only what changed since v0.5, since step 58 audits all of it; the outside
+  review was skipped (recommended, owner OK'd, 2026-12-13).
+- Next: batch 7 (v1.0), "Ready for release", from step 55 (`docs/plan.md`). Every tweak and bug
+  is planned into a step or the light session before step 58, but the GPU-error flake, which is
+  watched (`docs/bugs.md`, `docs/tweaks.md`).
+- The count of `chosen` tags is `scripts/count-chosen.py`, its line in every report
+  (`docs/howto.md`, "Project additions").
+- Fragment A's CT readings and pictures are in `reference/PAK2018-CT/step51/`, outside git
+  ([research.md](docs/research.md), "The CT checks").
 
 ## Decisions that steer future work
 

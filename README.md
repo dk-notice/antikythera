@@ -27,9 +27,10 @@ Apple silicon (M3 or later) and macOS 27 or later. The app is signed and notariz
 the first time, whether to open an app downloaded from the internet. What each version adds:
 [CHANGELOG.md](CHANGELOG.md).
 
-**Status:** an early preview (v0.5). The whole mechanism works, front and back, and the
+**Status:** an early preview (v0.6). The whole mechanism works, front and back, and the
 inscriptions are drawn: the Front Cover, Back Cover, Parapegma and Back Plate inscriptions, the
 dials' words and the planets' ring markings, with the Earth's dome on the Moon phase cylinder.
+Every part has been checked against the published evidence, and the design is locked.
 What comes next: [the plan](docs/plan.md).
 
 ## What you'll see

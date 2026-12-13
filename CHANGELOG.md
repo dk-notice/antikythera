@@ -3,6 +3,38 @@
 What each version adds. `scripts/publish-release.sh` puts a version's section in its GitHub
 release notes.
 
+## v0.6
+
+Fidelity: every part checked against the published evidence and redrawn where it differed, then
+the design locked. New since v0.5:
+
+- The back gearing where Fragment A's CT scan has it: arbors e, c, d and f moved to their places
+  on the scan, each back gear at its own depth, every gear but b1 a solid disc as found, and the
+  Main Plate and back plate at their measured depths.
+- Shafts and tubes at their sizes: one central arbor from b3 to the Moon pointer, every tube
+  hollow, and the gearing between b1 and the Strap where the 2021 paper puts it.
+- The superior planets' gears at full size, in the 2021 model's order behind the Circular Plate.
+- The front at Freeth's figure's sizes: the pointers and stones, the golden Sun in its rays, the
+  Dragon Hand on its disc, the zodiac scale the right way out, open planet rings on arms.
+- The Moon phase cylinder as Fragment C shows it, a 60 mm drum. By default it has the 2021
+  pictures' rod to the phase sphere. Wright's arrangement is a setting under Alternative
+  reconstructions (`--moon-cylinder wright`).
+- Carman & Di Cocco's moon-phase gears are drawn when their gearing is chosen.
+- Fittings measured on the CT or taken from Price and Wright: a1's block, b1's hub and
+  brackets, the fixed tube's square, k2's slot and stud, the bridges over k2 and d1, the pillar
+  pins, the spiral pointers' caps and brackets, Fragment D's arbor.
+- The crank has a knob: turned and fluted, wood by default, bronze as a setting (`knob
+  wood|bronze`). No paper describes one, so it is a design of this project's own.
+- The exploded view takes the case apart too: the plates slide out of the walls with the wood
+  that holds them.
+- Evidence classes corrected (surviving, reconstructed, hypothetical), so the evidence view
+  tints a few parts differently.
+- Show or hide single parts by name, a debugging aid: `parts only|hide|all` over the control
+  channel, `--parts` for `--render`.
+- The design is locked: `--design-manifest` writes every drawn part's place and size, and a
+  test fails if any changes ([design-lock.md](docs/features/design-lock.md)).
+  [accuracy.md](docs/accuracy.md) estimates how close the model is to the evidence.
+
 ## v0.5
 
 Inscriptions: the words the machine carries, in the engraver's letters, Greek or English. New

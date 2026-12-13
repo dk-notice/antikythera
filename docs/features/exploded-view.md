@@ -216,4 +216,5 @@ back's depths, needed only the spacers added to the joining kinds.
   entry was added; step 35).
 - Each part's depth is worked out from the parts drawn, never fixed depths. A new part turning
   about an axis across b1's needs an entry in `ExplodedView.anchors`
-  (`ExplodedViewTests/everyCrosswisePartHasAnAnchor`).
+  (`ExplodedViewTests/everyCrosswisePartHasAnAnchor`); every name there, key and value, is a
+  drawn part's (`everyAnchorNamesADrawnPart`), so a renamed part can't drop out of it unnoticed.

@@ -15,7 +15,9 @@ reconstruction a user can switch (`ReconstructionOptions`), passed into Mechanis
 The others: the calendar ring's leap step ([sun-and-calendar.md](sun-and-calendar.md)), the
 Moon phase gearing ([moon.md](moon.md)), the calendar ring, 365 or 354
 ([lunar-ring.md](lunar-ring.md)), the planets' calibration and the Dragon Hand
-([planets.md](planets.md)), the time, faithful or re-anchored ([re-anchor.md](re-anchor.md)).
+([planets.md](planets.md)), the time, faithful or re-anchored ([re-anchor.md](re-anchor.md)),
+the Moon phase cylinder's arrangement ([moon-cylinder.md](moon-cylinder.md)) and the crank's
+knob, wood or bronze ([crank.md](crank.md)).
 
 ## How to use it
 

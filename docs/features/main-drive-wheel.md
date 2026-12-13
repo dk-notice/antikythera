@@ -44,8 +44,8 @@ arbor and tubes, stay with the plates hidden.
   and 10 o'clock) 17.3 mm [P1974 p.28], each spoke its own width (`GearSpec.b1.spokeWidths`).
   The rim starts 56.0 mm from the axis, from FJ2012's measure of Spoke C's raised flat: "the
   full width of the spoke", 17.8 mm from 38.2 mm out "to the circumference ring" [FJ2012 §2.6].
-  The flat itself is drawn to the 2021 measure (below). The spokes' sides meet 10.6 to
-  11.5 mm out, outside the 9.0 mm hub (chosen), so each opening ends in that corner; until
+  The flat itself is drawn to the 2021 measure (below). The spokes' sides meet 11.45 mm
+  out (a 15.0 mm spoke beside a 17.3 mm one at each corner), outside the 9.0 mm hub (chosen), so each opening ends in that corner; until
   step 52 the openings' outlines crossed themselves there (`GearShapeTests`).
 - **The spokes' flats** (step 16b), `GearSpec.b1.flats` [F2021-SI Fig. S12a, c]: Spoke A's
   depressed flat, 10.5 mm across, 10.3 mm along and 1.1 mm deep, centered 31.6 mm out, is cut into

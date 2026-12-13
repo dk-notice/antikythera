@@ -5,8 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 53 done, the back and front halves with them, the design locked at 53 (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); the docs pictures re-made in a light session (2026-12-13); next are step 54's checks; it ends with
-`v0.6`; then batch 7, "Ready for release", which ends with `v1.0`. The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
+**Status:** v0.1 to v0.5 released, v0.6 at step 54. Batch 6, "Fidelity", done at step 54 (the design locked at 53; the docs pictures re-made in a light session, 2026-12-13); next is batch 7, "Ready for release", which ends with `v1.0`. The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
 
 ## How the batches work (Part 2)
 
@@ -66,12 +65,9 @@ and a look at every reference picture after step 37, when the back half is done.
 whole numbers as steps were split, added or dropped (2026-12-10 to 2026-12-12, each by the
 owner or recommended and owner OK'd); this file's git history records each renumbering.
 
-Steps 28 to 53 are done (table below); what each found is in its merge commit and on its
-feature pages.
-
-- **54 — Batch-end checks and v0.6,** kept lean (owner, 2026-12-12): the checks
-  `docs/howto.md` lists, no new work; anything they find that would change a locked item is
-  recorded as a known limit, not fixed, unless it is a blatant error.
+Steps 28 to 54 are done (table below); what each found is in its merge commit and on its
+feature pages. An outside review of fidelity to F2021 (2026-12-10), each finding checked against
+the papers, gave steps 28, 29, 34, 35, 37 and 45.
 
 ### Batch 7 (v1.0) — Ready for release
 
@@ -447,11 +443,23 @@ One line each; the feature page has the detail, the merge commit the record.
 | 51 | The CT checks, no part moved: step 49's list read on Fragment A's CT and published slices ("The CT checks" in research.md); what agrees tested as data (`FragmentACTReadingsTests`); six redraws split off as step 52, the Main Plate's lower end to batch 7 (drawn in a light step, 2026-12-12), six readings that differ from a higher-ranked paper kept by the ranking; the Games dial not in the scan |
 | 52 | The CT redraws: Spokes B and D at Price's 17.3 mm; the short pillars at their places on Fragment A's CT, the Strap kept 25.3 mm; b1's brackets with their feet, rivets, uprights and 1.4 mm lips; the spacer under d2 round its own center, open 141°; Fragment D's arbor 4.6 mm round and rivets 11.9 mm out; the spiral pointers' guiding pin 0.75 × 2.2 mm (`CTRedrawsTests`; [frame.md](features/frame.md), [front-gearing.md](features/front-gearing.md), [main-drive-wheel.md](features/main-drive-wheel.md), [back-dials-3d.md](features/back-dials-3d.md)) |
 | 53 | The design lock: every drawn part's place, size, triangles and volume in a generated manifest, at the epoch and under each setting that changes what is drawn (`--design-manifest`); `DesignLockTests` fails when the drawn model differs; the `design-lock` tag ([design-lock.md](features/design-lock.md)) |
+| 54 | Batch-end checks, kept lean (owner, 2026-12-12): the code and docs changed since v0.5 read, two tests added from the review, `state.md` trimmed; `v0.6` |
 
 ## Batch-end checks
 
 One line per batch: what came back and where it went. The detail is in each batch-end merge.
 
+- **Batch 6 (step 54, 2026-12-13):** kept lean: only what changed since v0.5 was read (step 58 audits
+  all of it), no outside review. Fresh-eyes code review, 8 points: 3 fixed (two tests, each
+  proven on a planted fault: every drawn part has an evidence class, every exploded-view anchor
+  names a drawn part; Venus's and Mercury's disks turned with the options passed in), 3 parked
+  under Tools in `docs/ideas.md` (one list of option sets; the design lock per piece and over
+  Carman & Di Cocco's ratio), 2 not taken. Docs read by 4 readers: 6 points, all corrected (four
+  depths and sizes left from earlier steps, a spoke corner, the options' list).
+  A full run 608 tests in 25.4 s, so no hunt for slow tests. `state.md` 370 → 286 lines (the
+  batch's step lines, already in the table and on the feature pages, cut; the outside review's
+  steps moved to batch 6's text); `plan.md` 480 → 488. Accuracy unchanged. The check of
+  the corrections found 4 more, all fixed (two slips in this line, the changelog's case depth).
 - **Batch 5 (step 27k, 2026-12-10):** code review of the code since v0.4, 7 points: 5 fixed (the
   month in Metonic cell 226 now has the edition's line breaks, with a test; one engraving width;
   no ligatures; two stale comments), 1 parked (the bar's proportions, `docs/ideas.md`), 1 half
