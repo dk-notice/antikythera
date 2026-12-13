@@ -5,8 +5,8 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 52 done, the back and front halves with them (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next are step 53, the design lock, a light session for the pictures, and step 54's checks; it ends with
-`v0.6`; then batch 7, "Ready for release", which ends with `v1.0`. The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place (step 53, below).
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 53 done, the back and front halves with them, the design locked at 53 (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next are a light session for the pictures and step 54's checks; it ends with
+`v0.6`; then batch 7, "Ready for release", which ends with `v1.0`. The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
 
 ## How the batches work (Part 2)
 
@@ -66,30 +66,9 @@ and a look at every reference picture after step 37, when the back half is done.
 whole numbers as steps were split, added or dropped (2026-12-10 to 2026-12-12, each by the
 owner or recommended and owner OK'd); this file's git history records each renumbering.
 
-Steps 28 to 52 are done (table below); what each found is in its merge commit and on its
+Steps 28 to 53 are done (table below); what each found is in its merge commit and on its
 feature pages.
 
-- **53 — The design lock** (owner, 2026-12-12, in place of the second fidelity batch): the
-  design as it stands frozen, so no later step moves a part. Fidelity's bar was no blatant
-  errors, then lock it down and stop fiddling (owner, 2026-12-12); the remaining guesses (291
-  `chosen` tags, `scripts/count-chosen.py`) stay as drawn, each already tagged as a choice.
-  - **Locked:** every tooth count, module and arbor; the trains, the epoch and the planets'
-    calibration; every arbor's place and every part's depth; every part's size and shape (gears,
-    tubes, arbors, spokes, plates, pillars, pins, rivets, bridges, blocks, pointers, the Moon
-    phase cylinder, the crank knob); the frame and the case; the dials' scales, spirals, cells,
-    glyphs and inscriptions with their letter sizes and places; the hypothetical parts as
-    designed; the list of fittings left out (each feature page's "Known limits"); and the
-    reconstruction options and their defaults (no option is added or removed).
-  - **Not locked:** materials, finishes, colors, lighting and age; labels, the camera, views,
-    the window and its controls; exports, the web version and everything else in the later
-    batches that draws the locked parts without changing them.
-  - **The lock itself:** a design manifest, one generated text file listing every drawn part's
-    key sizes and its place, with the source tag of each number; a test that fails when the
-    drawn model and the manifest differ, so a change is deliberate (re-approved as the reference
-    pictures are); a `design-lock` git tag; a rule in `CLAUDE.md`: a locked item changes only
-    for a blatant error (a collision, a wrong or missing part) by the owner's dated decision.
-    To settle in its proposal: what the manifest lists per part, so it catches a moved part
-    without a re-approval for every unrelated edit.
 - **A light session for the pictures** (recommended, owner OK'd, 2026-12-11; the code session
   before it dropped at the lock, owner, 2026-12-12), `/light-step`, not a numbered step: what
   `docs/tweaks.md` marks "Planned: the light session before step 54": the docs pictures steps 28
@@ -473,6 +452,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 50 | Sizes from the papers: the front pins 1 mm and the slots their minimum length plus 0.2 mm, the Circular Plate's hole 40 mm [FJ2012 §4.2]; b1's disk 1.1 mm (CT); the walls 6.0 mm [P1974 p.15] and the battens against the Main Plate's edges [W2006 p.324]; the Metonic months 1.2 mm [FJ2012 §1] and Fragment F's lines 2.0 mm [IAM2016 §4.4]; twelve of the Moon phase cylinder's sizes from Carman & Di Cocco's CT times 0.9 [CDC2016 §1]; k2's slot 1.64 mm; the sizes measured on the drawn parts (`PublishedSizesTests`) |
 | 51 | The CT checks, no part moved: step 49's list read on Fragment A's CT and published slices ("The CT checks" in research.md); what agrees tested as data (`FragmentACTReadingsTests`); six redraws split off as step 52, the Main Plate's lower end to batch 7 (drawn in a light step, 2026-12-12), six readings that differ from a higher-ranked paper kept by the ranking; the Games dial not in the scan |
 | 52 | The CT redraws: Spokes B and D at Price's 17.3 mm; the short pillars at their places on Fragment A's CT, the Strap kept 25.3 mm; b1's brackets with their feet, rivets, uprights and 1.4 mm lips; the spacer under d2 round its own center, open 141°; Fragment D's arbor 4.6 mm round and rivets 11.9 mm out; the spiral pointers' guiding pin 0.75 × 2.2 mm (`CTRedrawsTests`; [frame.md](features/frame.md), [front-gearing.md](features/front-gearing.md), [main-drive-wheel.md](features/main-drive-wheel.md), [back-dials-3d.md](features/back-dials-3d.md)) |
+| 53 | The design lock: every drawn part's place, size, triangles and volume in a generated manifest, at the epoch and under each setting that changes what is drawn (`--design-manifest`); `DesignLockTests` fails when the drawn model differs; the `design-lock` tag ([design-lock.md](features/design-lock.md)) |
 
 ## Batch-end checks
 

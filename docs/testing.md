@@ -42,6 +42,11 @@ The plan is four layers, from cheapest to strongest ([research.md](research.md#t
 Besides these: **architecture** (which module may import what), **geometry** (closed solids; in the layout, meshing distances and no overlaps; teeth that never cross), **reference images** of rendered frames, and the
 **commands** through the control channel.
 
+The **design lock** (`DesignLockTests`, [design-lock.md](features/design-lock.md)) compares every
+drawn part's box, triangles and volume, under each setting that changes what is drawn, with the
+approved manifest; like a reference image, a stored manifest is replaced only after a person has
+looked at the list of changes.
+
 A reference image that no longer matches writes the new frame and a difference image to
 `build/reference-images/`. Look at them; a stored image is replaced only after a person has looked at
 the new one.

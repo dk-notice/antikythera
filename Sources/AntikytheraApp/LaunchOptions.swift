@@ -21,6 +21,7 @@ import Mechanism
 ///         cycle running at the date
 ///     Antikythera --version
 ///         prints the version and the credits (`AboutPanel`)
+///     Antikythera --design-manifest
 ///     Antikythera --connections [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off] [--moon-cylinder 2021|wright]
 ///         prints what drives and what holds every part drawn with those options, and the known
 ///         gaps (`ConnectionAudit`)
@@ -110,6 +111,8 @@ struct LaunchOptions: Equatable {
         /// reconstruction options given, set as at its start (`reconstruction(at:)`).
         case video(Movie)
         case version
+        /// `--design-manifest`: the design lock's manifest as text (`DesignManifest`).
+        case designManifest
         case connections
         /// `--train <output>` on its own: the train as text.
         case train(Trains.Output)
@@ -173,6 +176,7 @@ struct LaunchOptions: Equatable {
                Antikythera --layout <file.svg> [--face back|front] [--date <date>]
                Antikythera --layout <file.svg> --train <output> [--date <date>] [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
                Antikythera --version
+               Antikythera --design-manifest
                Antikythera --connections [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off] [--moon-cylinder 2021|wright]
                Antikythera --train <output> [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off] [--moon-cylinder 2021|wright]
         <output> is sun, date, moon, nodes, mercury, venus, mars, jupiter, saturn, metonic, saros, exeligmos, games or callippic
@@ -190,6 +194,12 @@ struct LaunchOptions: Equatable {
         if arguments.contains("--version") {
             guard arguments == ["--version"] else { return .failure(CommandError("--version takes no other option")) }
             options.action = .version
+            return .success(options)
+        }
+        if arguments.contains("--design-manifest") {
+            // Always the epoch, every setting and plate: nothing else would make it the lock's.
+            guard arguments == ["--design-manifest"] else { return .failure(CommandError("--design-manifest takes no other option")) }
+            options.action = .designManifest
             return .success(options)
         }
         var render: String?

@@ -231,10 +231,11 @@ packages, so there is nothing for a dependency audit.
 - The bar is no blatant errors: a wrong part, shape or place, a collision, something missing.
   "1 to 3 mm is fine" was a casual remark, not a set number (owner, 2026-12-12); under 1 mm
   is not worth a step.
-- **The design is locked** (owner, 2026-12-12; `docs/plan.md`, step 53): no step changes a
+- **The design is locked** (owner, 2026-12-12; what is locked: `docs/features/design-lock.md`): no step changes a
   part's shape, size or place, the dials' markings, or the reconstruction options. Only
   materials, lighting, views and the like change. A blatant error is fixed only by the owner's
-  dated decision.
+  dated decision. `DesignLockTests` holds it: a failure there is re-approved only with the
+  owner, as a reference picture is ([design-lock.md](docs/features/design-lock.md)).
 
 ## Steps in this project
 

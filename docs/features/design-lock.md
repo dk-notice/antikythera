@@ -1,0 +1,101 @@
+# The design lock
+
+## What it does
+
+Freezes the drawn model. Every drawn part has one line in a stored manifest, and a test fails
+when the drawn model and the manifest differ: a part moved, grown, shrunk, re-cut or reshaped,
+a part added or gone. A change to the design is then deliberate, approved the way a reference
+picture is: a locked item changes only for a blatant error (a collision, a wrong or missing
+part) by the owner's dated decision (`CLAUDE.md`, "Fidelity"). The git tag `design-lock` marks
+the commit the lock started from. The lock replaced a second fidelity batch: the bar was no
+blatant errors, then stop (owner, 2026-12-12), so the remaining guesses stay as drawn, each
+tagged `chosen` in the code (`scripts/count-chosen.py` counts them).
+
+- **Locked:** every tooth count, module and arbor; the trains, the epoch and the planets'
+  calibration; every arbor's place and every part's depth; every part's size and shape (gears,
+  tubes, arbors, spokes, plates, pillars, pins, rivets, bridges, blocks, pointers, the Moon
+  phase cylinder, the crank knob); the frame and the case; the dials' scales, spirals, cells,
+  glyphs and inscriptions with their letter sizes and places; the hypothetical parts as
+  designed; the list of fittings left out (each feature page's "Known limits"); and the
+  reconstruction options and their defaults (no option is added or removed). The manifest holds
+  the drawn parts; the trains, epoch and options are held by the Mechanism tests and
+  `ReconstructionOptionsTests`.
+- **Not locked:** materials, finishes, colors, lighting and age; labels, the camera, views, the
+  window and its controls; exports, the web version and everything else that draws the locked
+  parts without changing them.
+
+A line of the manifest (`Tests/AppTests/References/design-manifest.txt`):
+
+```
+Callippic pointer | 1 | 21.48 55.44 -20.20 | 27.18 68.76 -19.20 | 192 | 42.67
+```
+
+The part's name as `--connections` prints it; how many pieces carry the name; the box round
+them, lowest and highest corner (x y z, millimeters); their triangles; their volume (mm³).
+
+## How to use it
+
+```
+.build/release/Antikythera --design-manifest > manifest.txt   # the drawn model's manifest
+scripts/test.sh DesignLockTests                               # compare it with the stored one
+```
+
+`--design-manifest` takes no other option: it always describes the lock's model. When the test
+fails it lists each changed part, the stored line and the drawn one, and writes the drawn
+model's manifest to `build/design-manifest.txt`. If the change is meant and the owner agrees
+(a blatant error fixed by the owner's dated decision, or a rename), copy that file over the
+stored one and commit it with the change. A change shared by every setting is listed once,
+under the default.
+
+## How it works
+
+`DesignManifest` draws the scene at the epoch (−204 May 12, 13:21 UT) with every plate, the case,
+the Earth's dome and both covers shown and the inscriptions' restored letters on, and groups the drawn parts by name. The
+first section, "default, Greek", lists every part. Each later section is a setting that changes
+what is drawn: every combination of the 354-day ring, Carman & Di Cocco's gears, Wright's
+cylinder and no Dragon Hand (combinations too, as one option can shift another's parts: the
+front's stack rises by both the lunar ring's lift and the Dragon Hand's), then English
+lettering. Each lists only the lines that differ from the default, or "not drawn".
+
+What each number catches:
+
+- **The box** (the mesh's own box carried to where it stands, its eight corners boxed again): a
+  part moved or resized. At the epoch, so a train that turns differently moves its parts' boxes
+  too.
+- **The triangles:** a part re-cut, a tooth or a hole added or taken away.
+- **The volume** (the signed volume of the triangles, exact for a closed mesh, as every drawn
+  mesh is): a wall or hole changed inside the same box.
+
+The test reads the stored file back into tables, fills each section in from the default, and
+compares part by part: counts exactly, boxes and volume within 0.011 (a hundredth plus a little,
+so a number rounding the other way after a compiler update doesn't fail; a large part's volume
+within a millionth of itself). It also checks that every entry of `PartLabels.optionSets` has a
+section, so a new setting that draws new parts can't stay outside the lock (a new
+option is added to the combinations by hand).
+
+## Files
+
+- `Sources/AntikytheraApp/DesignManifest.swift`: the settings, measuring, the text and reading it
+  back, the differences.
+- `Sources/AntikytheraApp/LaunchOptions.swift`, `AntikytheraMain.swift`: `--design-manifest`.
+- `Tests/AppTests/References/design-manifest.txt`: the approved manifest.
+- `Tests/AppTests/DesignLockTests.swift`; `LaunchOptionsTests/versionStandsAlone` (the option
+  stands alone).
+
+## Known limits
+
+- A change under 0.01 mm isn't caught (the owner's bar: under 1 mm isn't worth a step).
+- A part reshaped with the same box, triangle count and volume isn't caught.
+- Turning parts are measured at one moment: a train's ratio changed so that every part lands
+  where it stood at the epoch isn't caught here (the Mechanism tests hold the ratios).
+- Materials, colors, labels and views aren't in it, as they aren't locked.
+
+## Decisions
+
+- One generated line per part name, not a hand-written list of every size with its source tag:
+  the tags stay in the code's comments, where the parts audit checked them; the manifest only has
+  to notice a change (recommended, owner OK'd, 2026-12-12, step 53).
+- The volume added to the box and triangle count, so a thicker wall or a wider hole with the
+  same outline fails (recommended, owner OK'd, 2026-12-12, step 53).
+- Later settings list only what differs from the default, so the file stays short and a
+  change to one setting reads at a glance (step 53).

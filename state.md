@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-12 (step 52 done; design locked by the owner; next is step 53, the design lock)
+Updated: 2026-12-12 (step 53 done: the design lock; next is the light session for the pictures)
 
 Last workflow retro: 2026-12-12.
 
@@ -104,9 +104,10 @@ Keeping it short without losing anything:
     owner OK'd, 2026-12-12: `docs/plan.md`, step 52). accuracy.md: parts 75, guesses 41.
   - The design locked (owner, 2026-12-12): no later step changes a part's shape, size or
     place, the markings or the options; the second fidelity batch, the uneven zodiac and the
-    other reconstructions dropped (`CLAUDE.md`, "Fidelity"; `docs/plan.md`, step 53).
-  Next: step 53, the design lock (a manifest and a test that freeze the drawn model), then a
-  light session for the pictures (`docs/tweaks.md`), then step 54's lean checks and v0.6; then
+    other reconstructions dropped (`CLAUDE.md`, "Fidelity").
+  - 53: the design lock, `DesignLockTests` against a generated manifest of every part
+    ([design-lock.md](docs/features/design-lock.md)).
+  Next: a light session for the pictures (`docs/tweaks.md`), then step 54's lean checks and v0.6; then
   batch 7 (v1.0), "Ready for release" (`docs/plan.md`). The CT readings and pictures are in `reference/PAK2018-CT/step51/`
   (outside git; the tools' 2.2 GB volume is rebuilt with `reference/tools/mkvol.swift` in a
   scratch folder).
@@ -186,7 +187,7 @@ Only what a step in any area must respect, one line each, with who decided and w
   tracing; age a setting, new or used (owner, 2026-12-10: `docs/plan.md`, batches 8, 9 and
   10). The design locked before v1.0 and the web version, so no part moves once
   anything is built on it, in place of the second fidelity batch planned earlier that day
-  (owner, 2026-12-12: `docs/plan.md`, step 53).
+  (owner, 2026-12-12: [design-lock.md](docs/features/design-lock.md)).
 - Fidelity's bar (owner, 2026-12-12): no blatant errors, then lock the design. Locked: a
   locked item changes only for a blatant error, by the owner's dated decision (`CLAUDE.md`,
   "Fidelity").
@@ -313,8 +314,7 @@ later batches.
 
 ## Open questions
 
-- Step 53: what the design manifest lists per part, so it catches a moved part without a
-  re-approval for every unrelated edit (`docs/plan.md`, step 53).
+- None.
 
 ## Known limits
 
