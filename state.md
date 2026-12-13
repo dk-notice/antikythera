@@ -187,10 +187,8 @@ Only what a step in any area must respect, one line each, with who decided and w
   11). A second fidelity batch (recommended, owner OK'd, 2026-12-12), moved to straight after
   batch 6, before v1.0 and the web version, so every part is settled and locked before
   anything is built on it; no hurry for v1.0 (owner, 2026-12-12: `docs/plan.md`, batch 7).
-- Fidelity's bar (owner, 2026-12-12): no blatant errors in the design, then lock it down and
-  stop fiddling; under 1 mm is splitting hairs. "1 to 3 mm" was a casual remark, not a set
-  number (owner, 2026-12-12). Exact tolerances to be agreed in a session of their own, which
-  then re-plans batch 7 (`docs/plan.md`, batch 7).
+- Fidelity's bar (owner, 2026-12-12): no blatant errors, then lock the design; the
+  tolerances agreed in a session of their own (`docs/plan.md`, batch 7).
 - Tests (owner, 2026-12-10): a full run's tests within 60 s (`scripts/test.sh` warns above it);
   the suite reviewed for duplicate, low-value and slow tests at each batch end (`docs/howto.md`,
   "Tests still lean"); the shared testing workflow lives in the template.
@@ -315,17 +313,8 @@ later batches.
 ## Open questions
 
 - Fidelity's tolerances, then batch 7's plan: a session of its own before batch 7 (owner,
-  2026-12-12). No known difference from the CT over 5 mm is left. Proposed 2026-12-12, not yet
-  decided: blatant means off a source by more than 2 mm *and* more than 5% of the part's size
-  (the evidence itself is uncertain by about that much); parts with no evidence only have to
-  fit, be held and fall within the surviving parts' range. Batch 7 as four checks then a lock:
-  the known differences settled; places read by eye checked on the CT; an automatic test of
-  every chosen size against the surviving parts' range; a side-by-side look against the
-  published photographs; then every part's size and place frozen by a test, changed only for
-  new evidence. Of the 175 or so chosen numbers, perhaps half have no evidence at all and stay
-  chosen (`docs/accuracy.md`, measure 3).
-- The 2021 papers' renders and videos leave the Main Plate out and show a plain full-height
-  case: no evidence for the frame or case (checked 2026-12-12).
+  2026-12-12). No known difference from the CT over 5 mm is left. A tolerance and a
+  four-checks-then-lock plan are proposed for it, not yet decided (`docs/plan.md`, batch 7).
 
 ## Known limits
 

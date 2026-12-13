@@ -289,8 +289,20 @@ what is left has no evidence. Outlines; the batch's proposal settles the details
 - **What counts as an error** (owner, 2026-12-12): the aim is no blatant error in the design
   (a wrong part, shape or place, a collision, something missing). Differences of 1 to 3 mm
   "really aren't that big of a deal", and under 1 mm on a corroded artifact is splitting hairs.
-  The exact tolerances are to be agreed with the owner, and batch 7 re-planned to them, in a
-  session of its own before batch 7 starts; the outline below is not agreed until then.
+  The "1 to 3 mm" was a casual remark, not a set number (owner, 2026-12-12); the aim is then to
+  lock the design down and stop fiddling. The exact tolerances are to be agreed with the owner,
+  and batch 7 re-planned to them, in a session of its own before batch 7 starts; the outline
+  below is not agreed until then.
+  - Proposed for that session (2026-12-12, not yet decided): blatant means off a source by more
+    than 2 mm *and* more than 5% of the part's size, since the evidence itself is uncertain by
+    about that much; parts with no evidence only have to fit, be held and fall within the
+    surviving parts' range. Batch 7 as four checks then a lock: the known differences settled;
+    places read by eye checked on the CT; an automatic test of every chosen size against the
+    surviving parts' range; a side-by-side look against the published photographs; then every
+    part's size and place frozen by a test, changed only for new evidence. Perhaps half the
+    chosen numbers have no evidence at all and stay chosen (`docs/accuracy.md`, measure 3).
+  - The 2021 renders and videos leave the Main Plate out and show a plain full-height case, so
+    they are no evidence for the frame or case (checked 2026-12-12).
 
 - **54 — The free picks ranked:** no code. Every chosen number on a surviving or reconstructed
   part that step 49's count lists, ranked by how much it shows (a part seen from the front over
