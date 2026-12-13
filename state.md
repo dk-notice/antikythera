@@ -106,9 +106,8 @@ Keeping it short without losing anything:
     owner OK'd, 2026-12-12: `docs/plan.md`, step 52). accuracy.md: parts 75, guesses 41.
   Next: two light sessions (code, then pictures: `docs/tweaks.md`), then step 53's checks and
   v0.6; then batch 7 (v0.7), Fidelity II, before batch 8 (v1.0), "Ready for release"
-  (`docs/plan.md`). Batch 7's proposal first settles whether it runs, or smaller: the owner
-  asked whether the fidelity work is going in circles (2026-12-12, not yet agreed:
-  `docs/plan.md`, batch 7). The CT readings and pictures are in `reference/PAK2018-CT/step51/`
+  (`docs/plan.md`). Batch 7 is re-planned to the owner's bar: no blatant errors, 1 to 3 mm fine
+  (2026-12-12: `docs/plan.md`, batch 7). The CT readings and pictures are in `reference/PAK2018-CT/step51/`
   (outside git; the tools' 2.2 GB volume is rebuilt with `reference/tools/mkvol.swift` in a
   scratch folder).
   Batch 6's order, splits and renumbering (owner, 2026-12-10 and 2026-12-11) are in
@@ -192,6 +191,8 @@ Only what a step in any area must respect, one line each, with who decided and w
   11). A second fidelity batch (recommended, owner OK'd, 2026-12-12), moved to straight after
   batch 6, before v1.0 and the web version, so every part is settled and locked before
   anything is built on it; no hurry for v1.0 (owner, 2026-12-12: `docs/plan.md`, batch 7).
+- Fidelity's bar (owner, 2026-12-12): no blatant errors in the design; 1 to 3 mm from a source
+  is fine, under 1 mm not worth reading (`docs/plan.md`, batch 7).
 - Tests (owner, 2026-12-10): a full run's tests within 60 s (`scripts/test.sh` warns above it);
   the suite reviewed for duplicate, low-value and slow tests at each batch end (`docs/howto.md`,
   "Tests still lean"); the shared testing workflow lives in the template.
@@ -315,8 +316,8 @@ later batches.
 
 ## Open questions
 
-- Whether batch 7 (Fidelity II) runs as planned, smaller, or not at all: settled at its
-  proposal (owner asked 2026-12-12; `docs/plan.md`, batch 7).
+- Batch 7 (Fidelity II) re-planned to the blatant-errors bar (owner, 2026-12-12): its steps
+  are proposed again before it starts (`docs/plan.md`, batch 7).
 
 ## Known limits
 

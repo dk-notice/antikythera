@@ -286,10 +286,10 @@ for v1.0; parts not moved about once the web version exists). Before Real light 
 [accuracy.md](accuracy.md): when the next item would take a session for less than a point, or
 what is left has no evidence. Outlines; the batch's proposal settles the details.
 
-- Owner asked (2026-12-12), not yet agreed: whether the work is going in circles. Batch 6 grew
-  from 3–5 steps to 25, and its last steps each split at their proposal, for a point or two on
-  measure 2 at millimeter scale. Recommended at step 52: decide at this batch's proposal whether
-  it runs at all, or smaller (only parts a visitor sees, a fixed number of sessions).
+- **What counts as an error** (owner, 2026-12-12): a blatant one, not a millimeter. A part
+  that differs from its source by 1 to 3 mm is fine, and below 1 mm on a corroded artifact is
+  not worth reading; what matters is no blatant error in the design (a wrong part, shape or
+  place, a collision, something missing). Batch 7 is re-planned to that bar at its proposal.
 
 - **54 — The free picks ranked:** no code. Every chosen number on a surviving or reconstructed
   part that step 49's count lists, ranked by how much it shows (a part seen from the front over
