@@ -22,8 +22,8 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
   the batches likewise (owner, 2026-12-10). Letters (`27k`) belong to steps already built.
 - **Tweaks and bugs:** one that belongs to a planned step is marked "Planned: step N" in
   `docs/tweaks.md` or `docs/bugs.md` and named in the step; the rest are done in light sessions
-  (`/light-step`): one is planned before v0.6's checks (step 54: the pictures) and one before v1.0's (step
-  58); a batch's proposal can add one before its own.
+  (`/light-step`): one is planned before v0.6's checks (step 54), for the pictures, and one
+  before v1.0's (step 58); a batch's proposal can add one before its own.
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
   release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
   public release: the whole machine, frame, case and inscriptions included (owner, 2026-12-08).
@@ -43,13 +43,14 @@ Done: steps 25a–27k (table below), released as `v0.5`. Measured on the papers'
 NYU's PTMs, photographs or models: the editors' CT composites are better evidence, and the
 readings stay theirs (owner, 2026-12-09).
 
-## Later batches (outlines)
+## Current and later batches
 
 ### Batch 6 (v0.6) — Fidelity
 
 Every known difference between the drawn parts and the reference set
 ([research.md](research.md#the-reference-set-which-source-settles-a-part)), settled top to
-bottom, before the release batch (owner, 2026-12-10). The order builds up, so no step undoes an
+bottom, before the release batch (owner, 2026-12-10), down to no blatant errors; the rest stays
+as drawn at the lock (step 53). The order builds up, so no step undoes an
 earlier one (owner, 2026-12-10, after a review of all 226 parts in seven kinds; reordered the
 same day once step 30 found four back axes misplaced): the shared numbers first (step 30, done);
 then the back half, where things stand before what stands there: the axes, the shafts and tubes,
@@ -62,8 +63,8 @@ evidence tags after every part exists, and an audit to close. Before batch 7 bec
 line on exports (step 56) reads the evidence tags. Steps 28 to 52 before its checks, far past
 the 3–5 rule, kept together as one batch (owner, 2026-12-10), with a full `scripts/test.sh` run
 and a look at every reference picture after step 37, when the back half is done. Renumbered in
-whole numbers on 2026-12-10 (owner), and again on 2026-12-11 when the research passes added
-steps 33 and 38: that day's 33 to 36 became 34 to 37, and 37 and every later step moved up two. On 2026-12-11 again, after step 40, step 41 was added (owner) and every later step moved up one. On 2026-12-11 the fittings steps 46 and 47 were added before the audit (owner), and every later step moved up two. On 2026-12-12 batch 10, Fidelity II (steps 65–67), and steps 81 and 82 were added (recommended, owner OK'd): that day's 65 to 77 became 68 to 80, 78 became 83, and batches 10 to 12 became 11 to 13. On 2026-12-12 again step 47 was split at its proposal (recommended, owner OK'd): the crank's handle became step 48, and 48 and every later step moved up one. On 2026-12-12 again step 49 was split at its proposal (recommended, owner OK'd): the audit stays step 49, the CT checks and measured data became step 50, and every later step moved up one. On 2026-12-12 again Fidelity II moved from after Explained to straight after this batch (owner): it became batch 7 (steps 52–54, v0.7), that day's batches 7 to 9 became 8 to 10, their steps 52 to 66 became 55 to 69, and the later versions moved down one (v1.4 to v1.6 became v1.3 to v1.5). On 2026-12-12 again step 50 was split at its proposal (recommended, owner OK'd): the sizes from the papers stay step 50, the CT checks became step 51, and every later step moved up one. On 2026-12-12 again step 51's redraws were split off by its proposal's rule (recommended, owner OK'd): they became step 52, and that day's 52 and every later step moved up one. On 2026-12-12 again the design was locked (owner): Fidelity II (that day's batch 7, steps 54 to 56) and steps 84 to 86 were dropped, the lock became step 53 and the v0.6 checks step 54; that day's 57 to 83 became 55 to 81, 87 became 82, and batches 8 to 13 became 7 to 12.
+whole numbers as steps were split, added or dropped (2026-12-10 to 2026-12-12, each by the
+owner or recommended and owner OK'd); this file's git history records each renumbering.
 
 Steps 28 to 52 are done (table below); what each found is in its merge commit and on its
 feature pages.
@@ -292,7 +293,7 @@ ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
 Without ray tracing, so the Mac and web versions light the same (owner, 2026-12-10): WebGPU has
 no hardware ray tracing, and Lepine's ray tracer moved to "Not scheduled" as a possible Mac-only
 extra. Materials stay the renderer's color, metallic and roughness values, which both renderers
-share. Each step built on both versions. Five steps before its checks (six until b1's finer details moved to batch 6, now step 36).
+share. Each step built on both versions. Five steps before its checks.
 
 - **70 — Materials research:** what the parts were made of and how, added to
   `docs/research.md` with source tags: the alloy (to check: Price 1974, a simple tin bronze,
