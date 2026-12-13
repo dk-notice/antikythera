@@ -111,10 +111,10 @@ Keeping it short without losing anything:
   (outside git; the tools' 2.2 GB volume is rebuilt with `reference/tools/mkvol.swift` in a
   scratch folder).
   Batch 6's order, splits and renumbering (owner, 2026-12-10 and 2026-12-11) are in
-  `docs/plan.md`, batch 6. Every tweak and bug is marked with the step that takes it, or with one
-  of the light sessions planned before step 54 and step 58, except the
-  GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended, owner OK'd,
-  2026-12-11 and 2026-12-12).
+  `docs/plan.md`, batch 6. Every tweak and bug is marked with one of the light sessions planned
+  before step 54 and step 58, or has moved into the step that takes it (`docs/plan.md`), except
+  the GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended, owner
+  OK'd, 2026-12-11 and 2026-12-12).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
   gave steps 28, 29, 34, 35, 37 and 45; its b1 and Fragment D details are steps 32 and 36.
 - A review of every drawn part against the reference set (2026-12-10, not a numbered step; 226
