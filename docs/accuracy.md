@@ -119,3 +119,4 @@ reconstructions are not wanted, as they would add parts or markings to the locke
 | 2026-12-12 | 49 | 95 | 72 | 40 | 50 | The parts audit: readings compared, 255 parts read, the chosen tags and doc comments sorted |
 | 2026-12-12 | 52 | 95 | 75 | 41 | 50 | Steps 50 to 52: published sizes drawn, step 49's list read on the CT, six parts redrawn to their readings |
 | 2026-12-12 | 52 (light) | 95 | 76 | 41 | 50 | The Main Plate's lower end drawn at the CT's 95 mm below b, its top mirrored |
+| 2026-12-13 | 54 | 95 | 76 | 41 | 50 | Batch 6's end: no part moved since the light session after step 52 (the design locked), so no score moved |

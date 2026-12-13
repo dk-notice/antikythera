@@ -150,8 +150,8 @@ the plate out:
   the pointer. The disc's outer face has the four quarter-ring cavities the paper found on the CT
   and couldn't explain.
 - *The bracket:* a base under the disc, round the middle segment, and two upright sides against
-  the flats, 15 mm from end to end. Each side has two holes: the pointer slides through the
-  upper, larger one, resting 0.1 mm clear of the disc.
+  the flats, 14.9 mm from end to end. Each side has two holes: the pointer slides through the
+  upper, larger one, resting 0.11 mm clear of the disc.
 - *The pin:* a square pin, 1.5 mm a side, through the sides' lower holes and through the disc,
   fastening bracket to cap. Lost on the original.
 - *The tip:* the bar turns down to 0.3 mm from the plate in a block 2.4 mm long. The guiding pin
