@@ -97,7 +97,9 @@ import Testing
         #expect(CalendarDate(evening.description) == evening)
         #expect(CalendarDate("-0204-05-12 06:00:15")?.second == 15)
         for bad in ["", "2026-13-01", "2026-02-30", "2026-1-01", "2026-12-06T25:00", "12/06/2026",
-                    "2026-12-06T18", "+2026-12-06", "2026-12-06T18:30:00:00"] {
+                    "2026-12-06T18", "+2026-12-06", "2026-12-06T18:30:00:00",
+                    // Empty pieces around the separator are refused, not dropped (outside review, 2026-12-10).
+                    "T2026-12-06", "2026-12-06TTT", " 2026-12-06", "2026-12-06  18:30"] {
             #expect(CalendarDate(bad) == nil, "\(bad)")
         }
     }

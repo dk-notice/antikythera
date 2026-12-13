@@ -53,7 +53,8 @@ public struct CalendarDate: Sendable, Hashable, CustomStringConvertible {
     /// Parses `-204-05-12`, `2026-12-06T18:30` or `2026-12-06 18:30:15` (UT). Nil if it isn't a
     /// real date.
     public init?(_ text: String) {
-        let parts = text.split(whereSeparator: { $0 == "T" || $0 == " " })
+        // Empty pieces kept, so "T2026-12-06" or a doubled separator is refused, not read as midnight.
+        let parts = text.split(omittingEmptySubsequences: false, whereSeparator: { $0 == "T" || $0 == " " })
         guard (1...2).contains(parts.count) else { return nil }
         var datePart = parts[0]
         var sign = 1

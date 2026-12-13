@@ -23,6 +23,11 @@ enum DateEntry {
         return "\(year) \(month) \(date.day) " + String(format: "%02d:%02d:%02d", date.hour, date.minute, date.second)
     }
 
+    /// Digits only: `Int` alone would read "+5" as 5.
+    private static func isDigits(_ text: some StringProtocol) -> Bool {
+        !text.isEmpty && text.allSatisfy { $0.isASCII && $0.isNumber }
+    }
+
     private static let months = ["january", "february", "march", "april", "may", "june", "july",
                                  "august", "september", "october", "november", "december"]
 
@@ -34,7 +39,7 @@ enum DateEntry {
         var clock = [0, 0, 0]
         if let last = words.last, last.contains(":") {
             let parts = last.split(separator: ":", omittingEmptySubsequences: false)
-            guard (2...3).contains(parts.count), parts.allSatisfy({ $0.count == 2 }),
+            guard (2...3).contains(parts.count), parts.allSatisfy({ $0.count == 2 && isDigits($0) }),
                   case let numbers = parts.compactMap({ Int($0) }), numbers.count == parts.count else { return nil }
             clock = numbers + [0]
             words.removeLast()
@@ -53,7 +58,8 @@ enum DateEntry {
         // last two when it comes last. So `5 May 12 BC` (day first) is refused, not read as 5 BC
         // May 12 (fresh-eyes review, step 14).
         if let eraIndex, monthIndex == 1 ? eraIndex > 1 : eraIndex < 2 { return nil }
-        guard let written = Int(yearText), written >= 1, let day = Int(dayText) else { return nil }
+        guard isDigits(yearText), isDigits(dayText), let written = Int(yearText), written >= 1,
+              let day = Int(dayText) else { return nil }
         let year = era == "bc" || era == "bce" ? 1 - written : written
         return CalendarDate(year: year, month: month + 1, day: day, hour: clock[0], minute: clock[1], second: clock[2])
     }
