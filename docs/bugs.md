@@ -16,3 +16,12 @@ bugs: they are under "Known limits" on the feature's page in
   The next run passed all 202 tests; not reproduced. First guess: another process's GPU work faulted
   and macOS reset the GPU, discarding our command buffer. If it recurs, consider having
   `scripts/test.sh` say so plainly, or retrying a frame discarded as an "innocent victim".
+- **Gray spokes on the planets in the Bronze look** (2026-12-13, seen by the owner in the
+  window with View → Colors → Bronze): the spokes holding the planet discs still show gray.
+  Not yet reproduced: `--render --view front --colors bronze` at -204-05-12, with the plates
+  and with `--plates none`, showed no gray part (only the ring arms' inner tabs very pale,
+  which may be the light). First guess: a part whose material isn't `.paleBronze` or
+  `.darkPaleBronze` (`EvidenceView.bronzed` recolors only those two), or one drawn outside
+  `EvidenceView.items`; the ring arms (`FrontDial.armCount`) and the Mercury and Venus disks'
+  followers (`FrontGearTrains`) are the likeliest. To start: ask which view and zoom, then
+  `parts` to name the part.
