@@ -171,7 +171,9 @@ arbors stay.
 ## Decisions
 
 - The Main Plate 95 mm above and below b, 190 mm tall; width kept at Wright's 158 mm
-  (recommended, owner OK'd, 2026-12-12).
+  (recommended, owner OK'd, 2026-12-12). Its lower end at the CT's 95.0 mm over Price's about
+  104 [P1974 p.20], an exception to the ranking of sources (owner, 2026-12-12: "95 mm, the
+  CT").
 - Gears may overhang the Main Plate's edge; only the arbors need a bearing in it. h1 overhangs
   the lower end by about 4.9 mm (owner, 2026-12-12).
 - Wright's wood against the plate's lower end is not drawn; the plate stands on the side

@@ -858,8 +858,9 @@ take the first of these that says something, and cite it:
    as ours: a published expert reading of the CT outranks it (owner, 2026-12-11). One
    exception, part by part: where it clearly contradicts Price 1974, the CT's size is drawn
    for a1's socket, b1's hub and the bridge over k2 (owner, 2026-12-12; "The fittings on the
-   CT"), and for the Main Plate's 2.0 mm, a single sheet, not Price's double plate (owner,
-   2026-12-12, step 49). Carman & Di Cocco's CT measurements of the Moon phase cylinder
+   CT"), for the Main Plate's 2.0 mm, a single sheet, not Price's double plate (owner,
+   2026-12-12, step 49), and for the Main Plate's lower end, 95.0 mm on the CT over Price's
+   about 104 [P1974 p.20] (owner, 2026-12-12). Carman & Di Cocco's CT measurements of the Moon phase cylinder
    [CDC2016 §1], scaled by the 0.9 of their note 8, rank here too, for that piece's chosen
    sizes only (recommended, owner OK'd, 2026-12-12); elsewhere CDC2016 is background.
 7. **Chosen**, marked `// chosen`.
