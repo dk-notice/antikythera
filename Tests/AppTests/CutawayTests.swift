@@ -10,7 +10,7 @@ import simd
     /// Every mesh the scene uploads is closed: one closed shell, or several touching (the drilled
     /// calendar ring's wedges). The cut relies on it: where a part is cut, the inside of its far
     /// wall shows through as the cut face, so a hole in a mesh would show as a hole in the cut face.
-    /// And every piece faces out: an inside-out one lights as if seen from behind (the planet
+    /// And every piece faces out: an inside-out one lights as if seen from behind (the display
     /// rings' arms showed pale until 2026-12-13).
     @Test func everyDrawnMeshIsClosed() throws {
         let renderer = try FrameRenderer()

@@ -43,7 +43,7 @@ scripts/test.sh DesignLockTests                               # compare it with 
 `--design-manifest` takes no other option: it always describes the lock's model. When the test
 fails it lists each changed part, the stored line and the drawn one, and writes the drawn
 model's manifest to `build/design-manifest.txt`. If the change is meant and the owner agrees
-(a blatant error fixed by the owner's dated decision, a rename, or a fix that changes only how a part is measured, as when the planet rings' inside-out arms were turned the right way out and their volume rose: owner, 2026-12-13), copy that file over the
+(a blatant error fixed by the owner's dated decision, a rename, or a fix that changes only how a part is measured, as when the display rings' inside-out arms were turned the right way out and their volume rose: owner, 2026-12-13), copy that file over the
 stored one and commit it with the change. A change shared by every setting is listed once,
 under the default.
 

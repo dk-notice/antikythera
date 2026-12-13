@@ -79,7 +79,7 @@ extension Mesh {
     }
 
     /// The volume of each piece that is inside-out, its triangles facing in (an outline traced
-    /// the wrong way round, as the planet rings' arms were until 2026-12-13): it lights as if
+    /// the wrong way round, as the display rings' arms were until 2026-12-13): it lights as if
     /// seen from behind. A piece is the triangles joined by shared corners, matched by position
     /// as in `edgeProblems`; each piece's volume comes by the divergence theorem, negative when
     /// it faces in. Empty means every piece faces out. Its limit: an inside-out piece with a
