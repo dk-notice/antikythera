@@ -2,9 +2,17 @@
 
 ## What it does
 
-It shows how much of the machine is evidence and how much is reconstruction. Two switches:
+It shows how much of the machine is evidence and how much is reconstruction. Two settings: the
+colors, one of three looks, and whether the hypothetical parts are shown.
 
-- **Tint by evidence** colors every part by its class:
+- **Mark Hypothetical**, the default, is the plain look: what is hypothetical or inferred pale,
+  the rest bronze, the inscriptions as they survive.
+- **Bronze** draws every part in bronze, the machine as it might have looked new, and adds the
+  letters the editors restore in the four long inscriptions, as a complete machine had them. Only
+  the pale metals change: the wood, the stones, the golden Sun and the spheres keep their colors.
+  Since nothing in it marks what is hypothetical, the window's corner says "Hypothetical parts
+  shown in bronze" while it is on.
+- **By Evidence** colors every part by its class:
   - **bronze**: it survives, at least in part, in the fragments (the 30 surviving gears, the back
     plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts with their arbor and rivets, Spoke D's block,
     b1's central disk and spoke rivets, Spoke C's raised flat and bearing ring, the Main Plate with b1's brackets
@@ -25,13 +33,13 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
 
   The engraving takes its part's class too: surviving markings keep their dark engraving color,
   the hypothetical ones (the planet rings' marks, the true Sun's eclipse limits) turn gray. And the
-  tint adds the letters the editors restore in the four long inscriptions (the Back Plate
+  look adds the letters the editors restore in the four long inscriptions (the Back Plate
   Inscription, its wholly lost line 0 included, the Back Cover's, the Front Cover's and the
   Parapegma), in dark blue, each in the place the lost letter had, beside the surviving ones; in
   English, each inscription's restored words as its translation brackets them (steps 27i, 27j).
-  Without the tint they aren't drawn.
+  Bronze draws the same letters in plain engraving; Mark Hypothetical leaves them out.
 
-  The dials' markings, always drawn whole, show with the tint what survives on the fragments,
+  The dials' markings, always drawn whole, show in this look what survives on the fragments,
   letter by letter and stroke by stroke: the letters the editions read keep their dark engraving,
   the dials' other letters and the front scales' other strokes are dark blue (the back spirals'
   lines stay as they are: Known limits). On the back, the Metonic months and years read on Fragment B (75 cells, many only in
@@ -43,35 +51,39 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
   the calendar ring's day marks from Pachon 3 to Epeiph 21 with the names ΠΑΧΩΝ, ΠΑΥΝΙ and
   ΕΠΕΙΦ; and the floor round the 81 holes that show in the CT under the ring (blue steel round
   the rest).
-- **Hide hypothetical parts** (the evidence-only preset) leaves every pale part out. The front is
+- **Hypothetical Parts: Hide** (the evidence-only preset) leaves every pale part out. The front is
   left with the fixed tube and the central arbor, the Date ring and pointer and the Moon phase cylinder with its pointer and sphere;
   on the back, arbor p and the Callippic dial's arbor go with their gears. This is how the Thessaloniki team's
   models show the machine: only what is proven [AUTH2019].
 
-The two work together or apart. With both off every part has its plain material.
+The two work together or apart. While the hypothetical parts are hidden, Mark Hypothetical is
+greyed out in the menu and the panel: with nothing pale left it would look like Bronze without
+the restored letters.
 
 ![The back with the plates hidden, tinted](evidence-back.png)
 
-(`--render evidence-back.png --date -204-05-12 --view back --plates front,circular,display --evidence on --size 800x600`.)
+(`--render evidence-back.png --date -204-05-12 --view back --plates front,circular,display --colors evidence --size 800x600`.)
 
 ![The back dials tinted: the readings dark, the rest blue](evidence-dials.png)
 
 (Captured from the window, started with `--control --defaults --date -204-05-12`: `view back`,
-`evidence on`, `camera 180 25 400 0 -30 0`, `capture <absolute path.png>`; the frame cropped to 4:3 about its
+`colors evidence`, `camera 180 25 400 0 -30 0`, `capture <absolute path.png>`; the frame cropped to 4:3 about its
 middle and scaled to 800 × 600.)
 
 ## How to use it
 
-- In the window: View → Tint by Evidence and View → Hide Hypothetical Parts, or the Evidence group
-  in the Settings panel. The label in the corner gives the key.
-- The command line, for the window, `--render` and `--video`: `--evidence on|off` and
-  `--hypothetical shown|hidden`.
+- In the window: View → Colors (Bronze, Mark Hypothetical, By Evidence) and View → Hypothetical
+  Parts (Show, Hide), or the Colors group in the Settings panel's View tab. The label in the
+  corner gives the key.
+- The command line, for the window, `--render` and `--video`: `--colors bronze|marked|evidence`
+  and `--hypothetical shown|hidden`.
 
   ```
-  .build/release/Antikythera --render evidence.png --date -204-05-12 --view back --plates front,circular,display --evidence on
-  .build/release/Antikythera --render proven.png --date -204-05-12 --evidence on --hypothetical hidden
+  .build/release/Antikythera --render evidence.png --date -204-05-12 --view back --plates front,circular,display --colors evidence
+  .build/release/Antikythera --render proven.png --date -204-05-12 --colors evidence --hypothetical hidden
+  .build/release/Antikythera --render new.png --date -204-05-12 --colors bronze
   ```
-- The control channel: `evidence on|off` and `hypothetical shown|hidden`.
+- The control channel: `colors bronze|marked|evidence` and `hypothetical shown|hidden`.
 
 ## How it works
 
@@ -79,8 +91,9 @@ Every drawn part is a `ScenePart`: its draw item, its name and its class (`Evide
 takes from its name's entry in Mechanism's `Connections` ([connections.md](connections.md)); a
 name missing there counts as hypothetical, and `ConnectionAuditTests` fails. The scene builds the
 full list of parts. `EvidenceView` then turns it into draw items: it drops the hypothetical ones
-if they are hidden, and with the tint on it swaps each metal material, and the wood of parts
-that don't survive, for its class's color: the surviving case keeps its wood, the reconstructed
+if they are hidden, then recolors by the look chosen (`EvidenceView.Colors`). Bronze swaps pale
+bronze for bronze and dark pale bronze for dark bronze, and nothing else. By Evidence swaps each
+metal material, and the wood of parts that don't survive, for its class's color: the surviving case keeps its wood, the reconstructed
 rails turn blue steel. A dark pointer gets the class's dark shade, so it still shows against its
 plate.
 
@@ -112,7 +125,7 @@ own:
   - **One Parapegma rivet survives,** the lower plate's, in Fragment 20 [IAM2016 §3.9]
     ("Parapegma rivet, lower plate"); the upper plate's ("Parapegma rivet") is reconstructed.
 
-The tint gives a reconstructed or hypothetical engraving its class's dark shade (dark blue steel,
+By Evidence gives a reconstructed or hypothetical engraving its class's dark shade (dark blue steel,
 dark pale bronze) and leaves a surviving one, the stones, the golden sphere with its rays and the phase sphere in
 their own colors.
 
@@ -120,8 +133,8 @@ The restored letters: each inscription types a restored letter as a small letter
 (`InscriptionLetter.isRestored`), and its `lettering(drawing:)` lays out either its surviving
 letters or its restored ones, in capitals, in the same places. The scene builds one mesh of
 restored letters per inscription ("Back Plate Inscription, restored" and so on, classed
-reconstructed in `Connections`) and adds it only when the tint is on
-(`MechanismScene.parts(restored:)`). The plate labels are fitted clear of them either way.
+reconstructed in `Connections`) and adds it in the Bronze and By Evidence looks
+(`EvidenceView.restoresLetters`, `MechanismScene.parts(restored:)`). The plate labels are fitted clear of them either way.
 
 The dials' markings (step 27f): `MarkingEvidence` holds the editions' readings, typed as the
 long inscriptions are (a capital read, a small letter restored, all of a cell's lines run
@@ -148,7 +161,8 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   each other kind of part with its class and source.
 - `Sources/AntikytheraApp/ScenePart.swift`: a draw item with its name and class.
 - `Sources/Mechanism/Connections.swift`: each drawn part's name with its class (step 15).
-- `Sources/AntikytheraApp/EvidenceView.swift`: the two switches, the tint and the legend.
+- `Sources/AntikytheraApp/EvidenceView.swift`: the three looks (`Colors`), hiding, the recoloring and the legend.
+- `Sources/AntikytheraApp/AntikytheraApp.swift`: View → Colors and View → Hypothetical Parts (`ColorsChoice`); the panel's Colors group is in `SettingsPanel.swift`.
 - `Sources/Renderer/Material.swift`: `blueSteel` and `darkBlueSteel`.
 - `Sources/Mechanism/MarkingEvidence.swift`: the dials' readings and the front's surviving
   stretches, with their sources (step 27f); `Lettering.lost` in `GlyphMarks.swift`, and
@@ -160,15 +174,17 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 - Tests: `EvidenceTests` (the 30 surviving gears, only m3, n1 and n3 reconstructed among the
   gears, the named parts' classes, arbors, nothing surviving held by a hypothetical part but q1 on
   the 2021 rod), `EvidenceViewTests` (bronze never hypothetical and pale never surviving, hiding
-  drops exactly the hypothetical parts, the tint's colors and engraving shades;
-  `theSurvivingRivetIsTheLowerPlates`, `restoredLettersOnlyWithTheTint`,
+  drops exactly the hypothetical parts, By Evidence's colors and engraving shades, Bronze's
+  `bronzeTurnsEveryPaleMetalBronzeAndNothingElse`;
+  `theSurvivingRivetIsTheLowerPlates`, `restoredLettersInBronzeAndByEvidence`,
   `lostMarkingsShowBlueWithTheTint`), `MarkingEvidenceTests` (each reading the letters the model
   engraves there; the front's surviving stretches and 81 holes), `MarkingSplitTests` (the
   surviving and lost halves make the whole line), `ConnectionAuditTests` (the catches named
   apart); with the restored letters too: each inscription's `eachLetterStandsInItsPlace` and
   clearance tests, `LetteringFontTests`, `CutawayTests/everyDrawnMeshIsClosed`, the exploded
   view's layer test; the switches: `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands`,
-  `LaunchOptionsTests/evidenceViewIsOffUnlessAskedFor` and `refusesWhatItCantDo`;
+  `LaunchOptionsTests/evidenceViewIsOffUnlessAskedFor` and `refusesWhatItCantDo`,
+  `EvidenceViewTests/renderDrawsWithTheEvidenceViewAskedFor`, `SavedSettingsTests`;
   `ReferenceImageTests` (the plain look unchanged).
 
 ## Known limits
@@ -203,7 +219,8 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   hypothetical parts hidden the rod goes, and q1 and the sphere are left held by nothing; under
   Carman & Di Cocco's gearing their gears go too, and nothing drawn turns q1. The Moon pointer and the phase sphere are classed reconstructed: the pointer's part
   of the cylinder is missing [F2021-SI p.9] and the sphere has fallen out [W2006 p.327].
-- Not verified by hand: the colors by eye on a real screen, and the menu and panel toggles.
+- Not verified by a test: the View menu's and the panel's items, and Mark Hypothetical greyed
+  out while the hypothetical parts are hidden (looked at in the window at step 55).
 - No part's class is checked against the fragments themselves: the classes come from the
   sources cited in `Evidence.swift`, not from the CT scans.
 
@@ -218,8 +235,8 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   indicated", stay hypothetical. The Strap, the Circular Plate and the Date tube are
   reconstructed, not hypothetical [F2021-SI §5.2], so hiding the hypothetical parts doesn't leave
   the Date ring floating with nothing holding it.
-- **The plain look is unchanged** (step 11): every part keeps its Part 1 material, and only the
-  tint uses the classes, so no stored reference image changed. Two exceptions since step 45,
+- **The plain look is unchanged** (step 11): every part keeps its Part 1 material, and only
+  By Evidence uses the classes, so no stored reference image changed. Two exceptions since step 45,
   which bronze never being hypothetical and pale never surviving force
   (`EvidenceViewTests/paleMeansHypotheticalAndBronzeMeansNot`): the fixed tube is bronze, and
   arbor p and the Callippic dial's arbor are pale.
@@ -227,8 +244,18 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   review; step 45): the classes listed under "How it works". The central arbor is classed by
   the piece Wright measured (recommended, owner OK'd, 2026-12-11). The pillars and the
   Exeligmos pointer were looked at and left, under the "any piece survives" rule.
-- **Restored letters only with the tint** (owner, 2026-12-10): the plain look shows what survives; the tint adds the editions' restorations in blue, the class "reconstructed". A lost
-  letter nobody restores stays blank. (Step 27e.)
+- **Restored letters in Bronze and By Evidence** (owner, 2026-12-10): the plain look shows what
+  survives; By Evidence adds the editions' restorations in blue, the class "reconstructed"
+  (step 27e), and Bronze in plain engraving, as a complete machine had them (step 55). A lost
+  letter nobody restores stays blank.
+- **Three looks in one choice** (owner, 2026-12-10; step 55): Bronze, Mark Hypothetical (the
+  default) and By Evidence replace the tint's on/off switch. The command is `colors
+  bronze|marked|evidence` and `--colors` (recommended, owner OK'd, 2026-12-13); `evidence on|off`
+  and `--evidence` were dropped, not kept as old spellings, as v1.0 is the first public release,
+  and a tint saved by an earlier version is ignored. Bronze changes only the pale metals and
+  always says so in the corner, since nothing in it marks a hypothetical part. Mark Hypothetical
+  is greyed out while hypothetical parts are hidden, as it then looks the same as Bronze but for
+  the restored letters.
 - **The dials' markings by letter, from IAM2016** (step 27f): the edition's letter-by-letter
   readings [IAM2016 §3.4, §4.4] rather than J2020 Table 3's cell ranges, so a half-read month is
   half blue. The plain look keeps the dials complete (owner, 2026-12-10): unlike the long
@@ -238,18 +265,18 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   edition calls "suitably positioned", is not counted as surviving. The Back Cover's bottom right
   catch stays surviving though IAM2016 §5.2 doubts the piece is the cover's.
 - The four long inscriptions type restored letters as small letters; `lettering(drawing:)` lays
-  out the surviving ones (the plain look) or the restored ones, which the scene draws only with
-  the tint (`MechanismScene.parts(restored:)`). The long inscriptions' English marks its
+  out the surviving ones (the plain look) or the restored ones, which the scene draws only in
+  the Bronze and By Evidence looks (`MechanismScene.parts(restored:)`). The long inscriptions' English marks its
   restored letters by the translations' brackets (`EnglishLettering.typed`) as each line's `lost`
   letters, drawn apart by `LetteringShape.Letters` (steps 27i, 27j). A change to an inscription's text or placement
   must keep its tests passing for both (`eachLetterStandsInItsPlace`, the clearance tests over
-  `\.isNamed`) and `EvidenceViewTests/restoredLettersOnlyWithTheTint`.
+  `\.isNamed`) and `EvidenceViewTests/restoredLettersInBronzeAndByEvidence`.
 - Which dial markings survive is `MarkingEvidence` (IAM2016's readings, CE2019's stretches); each
   `Lettering` carries its lost places and each marking is drawn as two parts, "…" and "…,
   reconstructed", always in one material. A change to a cell's, glyph's or name's text, or to the
   Metonic calendar or the glyph scheme, must keep `MarkingEvidenceTests` passing (each reading the
   model's letters there), and a change to lettering layout `MarkingSplitTests` (the halves make
   the whole line).
-- The view (`EvidenceView`, a view setting like the plates) tints and hides by the class each
+- The view (`EvidenceView`, a view setting like the plates) recolors and hides by the class each
   part takes from its `Connections` entry (`EvidenceTests`, `EvidenceViewTests`), engraving by its
   part's class too (step 27e).

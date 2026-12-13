@@ -7,8 +7,10 @@ the date and b1's angle in the bottom left corner. Drag to orbit, shift-drag or 
 scroll or pinch to zoom. A
 control bar along the bottom picks the face or the Side, moves the date, turns the crank
 ([crank.md](crank.md)) and runs the mechanism on by itself, and its Settings
-button opens a panel down the window's right side with every reconstruction option, the evidence
-view, the labels, the lettering and the plates (below). What is chosen there, but for one train, the exploded
+button opens a panel down the window's right side, in two tabs: View (the colors, the plates,
+the labels, the lettering and the ways of looking inside) and Mechanism (every reconstruction
+option). The View menu has the same view settings, and the Mechanism menu the date and the
+machine's own actions (below). What is chosen there, but for one train, the exploded
 view and the cutaway, is kept for the next launch (below, "Saved settings").
 Everything it does can also be done without the window, or sent to a running window:
 
@@ -55,6 +57,26 @@ prints (`LaunchOptions.usage`).
 | Settings (⌃⌘I, View → Show Settings) | show or hide the Settings panel | none: `--settings` at launch |
 | View → Hide Control Bar (⌥⌘B) | hide or show the bar itself; the date label stays at the bottom left, the menus and keys still work, and the bar comes back at the next launch | none: `--no-bar` at launch |
 
+### The menus
+
+The View menu holds how the machine is seen, in groups; the Mechanism menu, actions on the machine
+itself (step 55). Every item runs the command beside it.
+
+| Menu | Items | Commands |
+|---|---|---|
+| View | Front (⌘1), Back (⌘2), Side (⌘3) | `view front\|back\|side` |
+| View | Colors: Bronze, Mark Hypothetical, By Evidence; Hypothetical Parts: Show, Hide ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
+| View | Plates, Show Train, Labels (⌥⌘L), English Lettering | `plates …`, `train …`, `labels on\|off`, `lettering greek\|english` |
+| View | Exploded View (⌥⌘X), Cutaway (⌥⌘K) | `explode 1\|0`, `cutaway half\|off` |
+| View | Show Settings (⌃⌘I), Hide Control Bar (⌥⌘B) | none |
+| Mechanism | Now, Epoch | `now`, `epoch` |
+| Mechanism | Day, Month and Year Back and Forward | `step ±1 day\|month\|year` |
+| Mechanism | Run or Stop, at the last speed | `run <last speed>`, `stop` |
+| Mechanism | Reset Spiral Pointers (⇧⌘R), Step Calendar Ring, each enabled only by hand | `reset`, `step-ring` |
+
+The Mechanism menu's steps and Run have no keys of their own: the arrows and space above do them
+in the window, and a menu key would take the arrows from the date field.
+
 The keys work whatever was clicked last, except while a text field (the date field, the Sun distance, the Export Video sheet's) is being
 typed in. A day
 step moves exactly one day; a month or year step keeps the day and time, a day the month lacks
@@ -67,14 +89,25 @@ there. Far past the latest year the gear trains' 128-bit arithmetic would overfl
 
 ### The Settings panel
 
-One group for each reconstruction option, then the one train shown, the exploded view, the cutaway, the evidence view, the labels, the lettering and the plates, in this order, each with a line saying what it is and
-where it comes from; every control runs the command beside it. The 2021 model's own settings come
-first; the groups whose every other choice departs from it are under **Alternative
+Two tabs (step 55). **View**: the colors, the plates, the one train shown, the labels, the
+lettering, the exploded view and the cutaway, in the View menu's order. **Mechanism**: one group
+for each reconstruction option. Each group has a line saying what it is and where it comes from;
+every control runs the command beside it. Both tabs end with Restore Defaults. In the Mechanism
+tab the 2021 model's own settings come first; the groups whose every other choice departs from it are under **Alternative
 reconstructions**, a row closed at each launch that opens and closes with a click. While closed, it
 names any alternative in use in orange ("In use: 354 ring, re-anchored"), so none is on unseen:
 
 | Group | Choices | Command |
 |---|---|---|
+| *View tab:* | | |
+| Colors | Bronze, Mark Hypothetical (greyed out while hypothetical parts are hidden), By Evidence; Hide hypothetical parts ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
+| Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome | `plates …` |
+| One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
+| Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
+| Lettering | The dials' words and the four long inscriptions in Greek or English ([english-lettering.md](english-lettering.md)) | `lettering greek\|english` |
+| Exploded view | A slider from Assembled to Exploded ([exploded-view.md](exploded-view.md)); not kept between launches | `explode <0 to 1>` |
+| Cutaway | Cut: None, Half or Quarter; Facing, 0° to 360° in 15° steps ([cutaway-view.md](cutaway-view.md)); not kept between launches | `cutaway off\|half\|quarter [<angle> [<0 to 1>]]` |
+| *Mechanism tab:* | | |
 | Leap step | Automatic; By hand, with Set Ring Right Now | `leap-step auto\|manual`, `step-ring` |
 | Spiral pointers' reset | Automatic; By hand, with Reset Spiral Pointers Now | `pointer-reset auto\|manual`, `reset` |
 | Dragon Hand | Fitted (hypothetical) | `dragon-hand on\|off` |
@@ -85,14 +118,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Moon phase cylinder | Rod across the front (2021 model); Arbor behind the disc (Fragment C, Wright 2006) ([moon-cylinder.md](moon-cylinder.md)) | `moon-cylinder 2021\|wright` |
 | Planet calibration | Pin gears to a whole tooth (2021 model); Pin gears exactly (idealized) | `planet-calibration whole-tooth\|exact` |
 | Time | Faithful (2021 model); Re-anchored (modern sky), anchored to the date shown, with the anchor date and Re-anchor to Date Shown; for a date shown outside 3000 BC to AD 3000, Re-anchored greyed out while faithful and Re-anchor to Date Shown greyed out, with a note | `anchor faithful\|<date>` |
-| One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
-| Exploded view | A slider from Assembled to Exploded ([exploded-view.md](exploded-view.md)); not kept between launches | `explode <0 to 1>` |
-| Cutaway | Cut: None, Half or Quarter; Facing, 0° to 360° in 15° steps ([cutaway-view.md](cutaway-view.md)); not kept between launches | `cutaway off\|half\|quarter [<angle> [<0 to 1>]]` |
-| Evidence | Tint by evidence; Hide hypothetical parts | `evidence on\|off`, `hypothetical shown\|hidden` |
-| Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
-| Lettering | The dials' words and the four long inscriptions in Greek or English ([english-lettering.md](english-lettering.md)) | `lettering greek\|english` |
-| Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome | `plates …` |
-| (last) | Restore Defaults: every setting above back to its default, the saved ones forgotten | `defaults` |
+| (each tab's last) | Restore Defaults: every setting in both tabs back to its default, the saved ones forgotten | `defaults` |
 
 A setting changed over the control channel shows in the panel at once. Switching to Carman & Di
 Cocco starts at Aristarchus's 19, and picking it again keeps the distance in use; a Sun distance
@@ -124,8 +150,8 @@ one, and it comes from Freeth 2014 [F2014], the same lead author.
 
 ### Saved settings
 
-Each reconstruction option, the evidence view, the labels, the lettering and the plates are kept for the next
-launch, however it was changed (the panel, the View menu or the control
+Each reconstruction option, the colors and hiding the hypothetical parts, the labels, the lettering and the plates are kept for the next
+launch, however it was changed (the panel, the menus or the control
 channel). The window opens with them; an option given on the command line replaces its saved
 value for that launch only, and isn't saved:
 
@@ -248,7 +274,7 @@ and orbits about the point panned to.
 - `Sources/AntikytheraApp/`: `AntikytheraMain.swift` (entry), `LaunchOptions.swift`,
   `AntikytheraApp.swift` (window, date label), `MechanismView.swift`, `Viewer.swift`,
   `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismScene.swift`, `Plate.swift`,
-  `ControlBar.swift` (the bar), `CrankKnob.swift` (its crank knob), `SettingsPanel.swift` (the panel), `SavedSettings.swift` (settings kept between launches), `DateKeys.swift` (the keys), `DateEntry.swift` (typed dates),
+  `ControlBar.swift` (the bar), the menus in `AntikytheraApp.swift` (`ViewMenu`, `MechanismMenu`), `CrankKnob.swift` (its crank knob), `SettingsPanel.swift` (the panel), `SavedSettings.swift` (settings kept between launches), `DateKeys.swift` (the keys), `DateEntry.swift` (typed dates),
   `Running.swift`,
   `Readout.swift`, `LayoutDrawing.swift`, `FrontLayoutDrawing.swift` and `TrainDrawing.swift` (`--layout`),
   `AboutPanel.swift` (the version, the About panel, `--version`), `ConnectionAudit.swift`
@@ -283,10 +309,10 @@ and orbits about the point panned to.
 - The window draws every display refresh, even when nothing changes.
 - `capture` doesn't include the date label.
 - Not verified by a test, only by hand: clicking the Settings panel's controls other than the
-  Alternative reconstructions row (Restore Defaults among them), and how the panel looks and
-  reads; how dragging, shift-dragging, right-dragging, scrolling and pinching feel (the crank knob
-  too); the date label's look ("Reset needed" and "Calendar ring off" included); View → Plates,
-  View → Reset Spiral Pointers and View → Step Calendar Ring; whether the bronze and the studio
+  Alternative reconstructions row (Restore Defaults among them), and how the panel and its two
+  tabs look and read; how dragging, shift-dragging, right-dragging, scrolling and pinching feel (the crank knob
+  too); the date label's look ("Reset needed" and "Calendar ring off" included); the View and
+  Mechanism menus' items (each runs a command the tests cover); whether the bronze and the studio
   light look right to the eye.
 
 ## Decisions
@@ -313,6 +339,12 @@ and orbits about the point panned to.
   be looked at without clicking. Hiding the control bar is the same kind of switch, with
   `--no-bar` at launch; the Settings button stays on the bar, and with the bar hidden the panel
   is reached by View → Show Settings or ⌃⌘I, the shortcut Foldscape uses (owner, 2026-12-07).
+- **Two menus and two tabs** (owner, 2026-12-10; step 55): the View menu holds how the machine is
+  seen, in groups (faces; colors and hypothetical parts; what is drawn; the ways inside; the
+  window's panel and bar), and a Mechanism menu the actions on the machine (the date, running,
+  the hand resets). The Settings panel splits the same way, View and Mechanism, the reconstruction
+  options unchanged. The Mechanism menu gives the steps and Run no keys, so the date field keeps
+  its arrows.
 - Only Lepine's plain studio-lit drawing is adapted; its ray tracing, ambient occlusion and depth
   of field wait for Part 2 (owner, 2026-12-06).
 - Edges smoothed by 4× multisampling rather than Lepine's temporal antialiasing: it needs no
