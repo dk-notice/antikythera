@@ -205,7 +205,8 @@ the same commit, with the owner's OK.
   reading only fills a gap no source covers, and never overrides a source without the owner's OK
   (owner, 2026-12-11).
 - The bar is no blatant errors: a wrong part, shape or place, a collision, something missing.
-  1 to 3 mm off a source is fine; under 1 mm is not worth a step (owner, 2026-12-12). Until the
+  "1 to 3 mm is fine" was a casual remark, not a set number (owner, 2026-12-12); under 1 mm
+  is not worth a step. Until the
   tolerances session sets numbers (`docs/plan.md`, batch 7), a proposal whose changes are under
   1 mm says so and recommends skipping them.
 
