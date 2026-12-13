@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (light session: labels, idle window, lettering)
+Updated: 2026-12-13 (the plan reordered: materials and light before v1.0)
 
 Last workflow retro: 2026-12-12.
 
@@ -27,8 +27,10 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 7 (v1.0), "Ready for release" (`docs/plan.md`). Batch 6 (v0.6), "Fidelity", ended at
-  step 54 with the design locked ([design-lock.md](docs/features/design-lock.md)); its record is
+- Batch 7 (v0.7), "Ready for release", closed at step 57 when materials and light moved before
+  the release (owner, 2026-12-13): next a light session, then batch 8, "Materials and light"
+  (`v0.8`, steps 58–62), then batch 9, the release (`v1.0`, step 63) (`docs/plan.md`).
+  Batch 6 (v0.6), "Fidelity", ended at step 54 with the design locked ([design-lock.md](docs/features/design-lock.md)); its record is
   in `docs/plan.md`'s finished-steps table and [accuracy.md](docs/accuracy.md).
 - Step 55, the views reworked, done: View → Colors (Bronze, Mark Hypothetical, By Evidence;
   `colors`, `--colors`, `evidence`/`--evidence` dropped: recommended, owner OK'd, 2026-12-13),
@@ -112,9 +114,10 @@ Only what a step in any area must respect, one line each, with who decided and w
   - Arbor and dial positions: measured where the evidence is clear, chosen where not, each marked
     (step 3).
   - Plates: each can be shown or hidden, to see the gearing.
-- After v1.0: the web version, then Explained, then Real light; Real light without ray
-  tracing; age a setting, new or used (owner, 2026-12-10: `docs/plan.md`, batches 8, 9 and
-  10). The design locked before v1.0 and the web version, so no part moves once
+- After v1.0: the web version, then Explained (owner, 2026-12-10: `docs/plan.md`, batches 10
+  and 11). Materials and light without ray tracing, age a setting, new or used (owner,
+  2026-12-10), moved before v1.0 (owner, 2026-12-13: batch 8), built on the Mac and ported in
+  the web version's renderer step; the fragments' scans stay after Explained (batch 12). The design locked before v1.0 and the web version, so no part moves once
   anything is built on it, in place of the second fidelity batch planned earlier that day
   (owner, 2026-12-12: [design-lock.md](docs/features/design-lock.md)).
 - Fidelity's bar (owner, 2026-12-12): no blatant errors, then lock the design. Locked: a

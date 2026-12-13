@@ -139,7 +139,7 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
   `--train` doesn't list them: they drive and carry nothing, so no chain reaches them
   (`Trains.drawn` adds them by hand).
 - Parts not in the train are hidden, not dimmed: the renderer draws nothing see-through. A ghosted
-  look is step 68 in [plan.md](../plan.md).
+  look is step 73 in [plan.md](../plan.md).
 - A back pointer is shown without its dial's scale: the back scales are one part on the back plate,
   which no train carries. The same holds for the front dial's scales.
 - From the front, a planet's ring (and from either face, the Circular Plate) covers its gears; hide

@@ -38,21 +38,21 @@ worth keeping goes in the feature page's "Decisions".
 
 ## Look
 
-- **Front and back side by side** (owner, 2026-12-10: parked; asked at batch 8's proposal,
+- **Front and back side by side** (owner, 2026-12-10: parked; asked at batch 10's proposal,
   once step 55's views are in use, recommended, owner OK'd, 2026-12-12): one
   window split in two, each half its own camera (Front left, Back right at first, each orbited
   where the pointer is), drawn as one picture with two viewports rather than two views, so
   `--render`, `--video` and the web version get it too; a `View → Front & Back` command. The real
   machine could never be seen from both sides at once.
 
-- **Screen callouts** (step 20b; owner, 2026-12-10: asked at batch 9's proposal, Explained,
+- **Screen callouts** (step 20b; owner, 2026-12-10: asked at batch 11's proposal, Explained,
   after guide mode; written into the plan there, recommended, owner OK'd, 2026-12-12): each part's name in screen-sized text beside it, joined to it by
   a leader line, as in a technical drawing: readable at any zoom, unlike the stamped gear labels
   ([labels.md](features/labels.md)), whose letters are 0.6 to 1 mm (up to 3 mm on the plates). With about 70 gears they would
   crowd the view, so best for one train, or the parts near the pointer. The renderer has no 2D
   overlay yet; text drawn over the frame as the date caption is (`DateCaption`) is one way.
 - **Ray tracing** (not scheduled, Mac only: `docs/plan.md`, owner, 2026-12-10)**,** as in Lepine: bronze reflecting bronze, the stones' sparkle.
-- **Reading a cover on its own** (step 25c; owner, 2026-12-10: asked at batch 9's proposal,
+- **Reading a cover on its own** (step 25c; owner, 2026-12-10: asked at batch 11's proposal,
   Explained; written into the plan there, recommended, owner OK'd, 2026-12-12): the Back Cover Inscription faces the back plate, so
   from the front the gearing hides part of it, and from the back it can't be seen
   ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat drawing of a cover's
@@ -74,7 +74,7 @@ worth keeping goes in the feature page's "Decisions".
 
 - Education piece: story, timeline, fun facts and images for lay readers. Sourced outline in
   docs/education/antikythera-education-outline.md (unverified; see its Status). Not scheduled;
-  its outline can feed step 66's cards (owner, 2026-12-07).
+  its outline can feed step 71's cards (owner, 2026-12-07).
 
 ## Tools
 
