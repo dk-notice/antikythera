@@ -2,7 +2,7 @@
 
 ## What it does
 
-Turns a tagged version into a download that opens on any Mac with Apple silicon (M3 or later) running macOS 27:
+Turns a tagged version into a download that opens on any Mac with Apple silicon running macOS 27:
 `Antikythera-v0.5.zip`, holding `Antikythera.app` signed with a Developer ID, notarized by Apple
 and stapled. The app carries its own icon (the front dial at the epoch) and its version, and a
 second script puts the zip on GitHub as a draft release.
@@ -95,7 +95,9 @@ Once per Mac, it needs:
 
 ## Known limits
 
-- Apple silicon M3 or later only: the studio light needs a GPU that filters 32-bit float textures, which Apple lists for M3 and later only (`StudioEnvironment`), so the app stops at launch on M1 and M2 (planned: step 57). macOS 27 or later.
+- Apple silicon and macOS 27 or later only. M1 and M2 from v0.7 on, but not yet seen running on
+  one: the tests run on an M4, so step 57 checked each GPU feature the renderer uses against
+  Apple's tables, and v0.7 is a pre-release for testers with M1 and M2 Macs.
 - `CFBundleVersion` (the build number) is always 1; only the version changes between releases.
 - The icon's crop is measured on today's front view, not derived from the layout.
 - A downloaded copy still gets macOS's one-time "downloaded from the internet" question on first
@@ -118,3 +120,6 @@ Once per Mac, it needs:
 - What a version adds is written in `CHANGELOG.md`, the common place for it, and
   `publish-release.sh` copies that section into the notes; text in the script itself would repeat
   in every release (step 14).
+- v0.7 is published as a GitHub pre-release (`gh release edit v0.7 --draft=false --prerelease`),
+  for testers with M1 and M2 Macs before v1.0; the README's "latest release" link still opens
+  v0.6 until a full release follows (recommended, owner OK'd, 2026-12-13).
