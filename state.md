@@ -44,6 +44,8 @@ Keeping it short without losing anything:
   `v0.7` released as a GitHub pre-release (2026-12-13) for testers with M1 and M2 Macs
   ([releases.md](docs/features/releases.md)); still to hear from them, and a failure goes in
   `docs/bugs.md`.
+- Light session, 2026-12-13: macOS 15 the minimum (owner, 2026-12-13), for an M1 on macOS 15
+  to test; not yet seen running there.
 - Next: the light session before step 58 (`/light-step`). Every tweak and bug is planned into a step or
   the light session before step 58, but the GPU-error flake, which is watched (`docs/bugs.md`,
   `docs/tweaks.md`).
@@ -252,7 +254,7 @@ Each feature page's "Known limits" holds them; the ones a stranger meets first:
 [frame.md](docs/features/frame.md) (the frame's sizes chosen), [circular-plate.md](docs/features/circular-plate.md)
 (modules chosen to fit), [re-anchor.md](docs/features/re-anchor.md),
 [evidence-view.md](docs/features/evidence-view.md), [releases.md](docs/features/releases.md)
-(Apple silicon and macOS 27 only), [video.md](docs/features/video.md),
+(Apple silicon and macOS 15 or later; neither M1 nor macOS 15 yet seen running), [video.md](docs/features/video.md),
 [window-and-commands.md](docs/features/window-and-commands.md).
 
 ## Workflow changes to upstream

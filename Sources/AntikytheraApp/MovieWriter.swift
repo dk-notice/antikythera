@@ -22,8 +22,10 @@ final class MovieWriter {
     private let partialURL: URL
     private let writer: AVAssetWriter?
     private let input: AVAssetWriterInput?
-    /// macOS 27's way to feed the encoder: `append` waits until it is ready.
-    private let receiver: AVAssetWriterInput.PixelBufferReceiver?
+    /// Feeds the encoder pixel buffers from its own pool. The older adaptor rather than macOS 26's
+    /// `PixelBufferReceiver`, so the app can target macOS 15 (owner, 2026-12-13); `append` waits for
+    /// the input to be ready itself.
+    private let adaptor: AVAssetWriterInputPixelBufferAdaptor?
     /// Each PNG frame's text chunks: the export's record.
     private let pngText: [String: String]
     /// PNG frames written so far, removed if the sequence fails.
@@ -43,7 +45,7 @@ final class MovieWriter {
         var isFolder: ObjCBool = false
         let exists = FileManager.default.fileExists(atPath: url.path, isDirectory: &isFolder)
         guard let codec = Self.codec(movie.format) else {
-            writer = nil; input = nil; receiver = nil
+            writer = nil; input = nil; adaptor = nil
             if exists {
                 guard isFolder.boolValue else { throw CommandError("\(url.path) is a file, not a folder") }
                 guard try FileManager.default.contentsOfDirectory(atPath: url.path).filter({ !$0.hasPrefix(".") }).isEmpty else {
@@ -67,37 +69,51 @@ final class MovieWriter {
         if let record { writer.metadata = record.movieMetadata }
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
         guard writer.canAdd(input) else { throw CommandError("the movie couldn't be written (unsupported settings)") }
-        let receiver = writer.inputPixelBufferReceiver(for: input, pixelBufferAttributes: CVPixelBufferCreationAttributes(
-            pixelFormatType: CVPixelFormatType(rawValue: kCVPixelFormatType_32BGRA),
-            size: CVImageSize(width: movie.width, height: movie.height)))
-        do {
-            try writer.start()
-        } catch {
-            throw CommandError("the movie couldn't be started (\(error.localizedDescription))")
+        input.expectsMediaDataInRealTime = false
+        writer.add(input)
+        let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [
+            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+            kCVPixelBufferWidthKey as String: movie.width,
+            kCVPixelBufferHeightKey as String: movie.height,
+        ])
+        guard writer.startWriting() else {
+            throw CommandError("the movie couldn't be started (\(writer.error?.localizedDescription ?? "unknown"))")
         }
         writer.startSession(atSourceTime: .zero)
         self.writer = writer
         self.input = input
-        self.receiver = receiver
+        self.adaptor = adaptor
     }
 
     /// Adds frame `index`, shown from `index ÷ frame rate` seconds.
     func append(_ image: OffscreenImage, index: Int) async throws {
-        guard let receiver else {
+        guard let writer, let input, let adaptor else {
             let frame = url.appendingPathComponent(Self.pngName(index))
             try image.writePNG(to: frame, text: pngText)
             written.append(frame)
             return
         }
-        let buffer = try pixelBuffer(image, pool: receiver.pixelBufferPool)
-        try await receiver.append(buffer, with: CMTime(value: Int64(index), timescale: CMTimeScale(movie.framesPerSecond)))
+        // The encoder takes frames at its own pace: wait until it's ready, giving up if it failed
+        // (a failed writer is never ready again).
+        while !input.isReadyForMoreMediaData {
+            guard writer.status == .writing else { throw Self.failure(writer) }
+            try await Task.sleep(for: .milliseconds(1))
+        }
+        let buffer = try pixelBuffer(image, pool: adaptor.pixelBufferPool)
+        guard adaptor.append(buffer, withPresentationTime: CMTime(value: Int64(index), timescale: CMTimeScale(movie.framesPerSecond))) else {
+            throw Self.failure(writer)
+        }
+    }
+
+    private static func failure(_ writer: AVAssetWriter) -> CommandError {
+        CommandError("the movie couldn't be written (\(writer.error?.localizedDescription ?? "unknown"))")
     }
 
     /// Ends the movie at frames ÷ rate, so the last frame lasts a whole frame, and checks it
     /// reads back whole.
     func finish() async throws {
-        guard let writer, let receiver else { return }
-        receiver.finish()
+        guard let writer, let input else { return }
+        input.markAsFinished()
         writer.endSession(atSourceTime: CMTime(value: Int64(movie.frameCount), timescale: CMTimeScale(movie.framesPerSecond)))
         await writer.finishWriting()
         guard writer.status == .completed else {
@@ -169,11 +185,13 @@ final class MovieWriter {
 
     /// One frame copied into a pixel buffer tagged like the movie, so the encoder's RGB → YCbCr
     /// step uses the Rec.709 matrix and no curve conversion. The frame's bytes are already BGRA.
-    private func pixelBuffer(_ image: OffscreenImage, pool: CVMutablePixelBuffer.Pool?) throws -> CVReadOnlyPixelBuffer {
-        guard let pool else { throw CommandError("the movie couldn't be written (no pixel buffer)") }
-        let made = try pool.makeMutablePixelBuffer()
-        try made.withUnsafeBuffer { buffer in try Self.copy(image, into: buffer) }
-        return CVReadOnlyPixelBuffer(made)
+    private func pixelBuffer(_ image: OffscreenImage, pool: CVPixelBufferPool?) throws -> CVPixelBuffer {
+        var made: CVPixelBuffer?
+        guard let pool, CVPixelBufferPoolCreatePixelBuffer(nil, pool, &made) == kCVReturnSuccess, let made else {
+            throw CommandError("the movie couldn't be written (no pixel buffer)")
+        }
+        try Self.copy(image, into: made)
+        return made
     }
 
     private static func copy(_ image: OffscreenImage, into buffer: CVPixelBuffer) throws {
@@ -203,11 +221,18 @@ final class MovieWriter {
         }
         let reader = try AVAssetReader(asset: asset)
         let output = AVAssetReaderTrackOutput(track: track, outputSettings: nil)
-        let provider = reader.outputProvider(for: output)
-        try reader.start()
+        guard reader.canAdd(output) else { throw CommandError("the finished movie can't be read") }
+        reader.add(output)
+        guard reader.startReading() else {
+            throw CommandError("the finished movie can't be read (\(reader.error?.localizedDescription ?? "unknown"))")
+        }
         var count = 0
-        while let sample = try await provider.next() {
-            count += sample.withUnsafeSampleBuffer { CMSampleBufferGetNumSamples($0) }
+        while let sample = output.copyNextSampleBuffer() {
+            count += CMSampleBufferGetNumSamples(sample)
+        }
+        // nil means the end or a failure; a failure part-way must not pass as a short count.
+        guard reader.status == .completed else {
+            throw CommandError("the finished movie can't be read (\(reader.error?.localizedDescription ?? "unknown"))")
         }
         guard count == frames else {
             throw CommandError("the finished movie holds \(count) of \(frames) frames")
