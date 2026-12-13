@@ -10,7 +10,10 @@ import simd
 /// where the parts are: they are drawn again only when an item, its place or the cut changes,
 /// not when the camera moves.
 final class ShadowMaps {
-    /// Texels across each map. The map spans the scene's bounding sphere.
+    /// Texels across each map. The map spans the scene's bounding sphere: 438 mm across for the
+    /// whole machine in its case, so a texel is about 0.11 mm (0.06 mm with the plates hidden).
+    /// Chosen (step 60): at 2048 a close-up in the window showed the shadows' edges stepped
+    /// texel by texel. Three maps of 4096² 32-bit depths take 192 MB.
     static let size = 4096
     /// How much nearer the light than the point a blocker must be, in millimeters.
     static let bias: Float = 0.02  // chosen (step 60): Lepine's 0.005 mm scaled with the texel
