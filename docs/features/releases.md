@@ -9,9 +9,9 @@ second script puts the zip on GitHub as a draft release.
 
 ![The app icon](app-icon.png)
 
-(A 256-pixel copy of the icon, made in step 13 and not regenerated: `scripts/make-app.sh` makes
-the real icon afresh at every run, in `build/icon/`, so a change to the front view needs this
-copy made again from it.)
+(A 256-pixel copy of the icon, last made before v0.6: `scripts/make-app.sh` makes the real icon
+afresh at every run, in `build/icon/`, so a change to the front view needs this copy made again
+from it: `sips -z 256 256 build/icon/icon.png --out docs/features/app-icon.png`.)
 
 ## How to use it
 

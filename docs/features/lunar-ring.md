@@ -21,7 +21,8 @@ would be a lunar calendar, not the Egyptian civil year.
 *205 BC May 28, 12:00 UT, the day after a mean new moon. The gray lunar-day pointer has just
 passed the line between ΦΑΜΕΝΩΘ and ΦΑΡΜΟΥΘΙ: it reads Pharmouthi 1. The Moon pointer stands about
 18° past the Date pointer, with the phase sphere's dark half to the front; inside them, the planets'
-stones on their rings ([planets.md](planets.md)).*
+stones on their rings ([planets.md](planets.md)).
+(`--render lunar-ring.png --date -204-05-28T12:00 --view front --calendar-ring 354 --size 1200x750`.)*
 
 ```
 $ .build/release/Antikythera --readout --date -204-05-28T12:00 --calendar-ring 354

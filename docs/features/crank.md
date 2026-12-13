@@ -14,7 +14,8 @@ setting. You turn it with a knob on the control bar or the
 *The crank seen from the right, in front, at the epoch, 205 BC May 12, 13:21 UT, with the case
 hidden (cropped): the fluted wooden knob on its neck, the pin's end just showing, the axle, and behind it
 a1, its teeth meeting b1's. Made in the window with `--defaults --plates
-back,front,circular,display,main`, then `view side`, `camera 50 15 170 88 0 10` and `capture`.*
+back,front,circular,display,main`, then `view side`, `camera 50 15 170 88 0 10` and `capture`; of its 4080 × 2422 frame, a
+2110-pixel square at x 1329, y 222 kept and scaled to 600 × 600.*
 
 ## How to use it
 

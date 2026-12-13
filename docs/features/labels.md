@@ -9,6 +9,8 @@ back faces from behind, their front faces from in front.
 
 ![The Saros train from the back, pulled apart: "f2 · 30 · Frag. A" on f2's face, "f1 · 53 · Frag. A" and "g1 · 54 · Frag. A" on their rims](labels.png)
 
+(The command below at 3840 × 2400, cropped to 960 × 600 at x 1225, y 1590.)
+
 The text comes from the model's own data, never typed in:
 
 | Label | Means |
@@ -27,7 +29,10 @@ plates, the Strap and the D-plate (up to 3 mm, readable without zooming close): 
 `k2 bridge · survives`. A rectangular plate or a bracket has its label in a straight line; the round
 plates (the Circular Plate and the Sub-Plate) have theirs round the rim, like a gear.
 
-![The Circular Plate from the front, "Circular Plate · recon." round its rim; "gear 64 · hyp." on a gear in front of it](plate-labels.png)
+![The Circular Plate from the front, "Circular Plate · recon." round its rim at 6 o'clock; "Sub-Plate bar · hyp." on the bar in front of it](plate-labels.png)
+
+(`--render plates.png --date -204-05-12T13:21 --view front --plates back,circular --labels on
+--size 5120x3200`, cropped to 1400 × 840 at x 1560, y 1800.)
 
 | Part | Faces labelled |
 |---|---|

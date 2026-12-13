@@ -13,9 +13,10 @@ the parts can be seen coming apart.
 ![The whole machine fully apart, seen from the right side: the back plate and the back gearing
 in their rows on the right, the Main Plate and b1 in the middle, the gearing on b1's front, the
 Circular Plate and the front plate on the left, joined by stretched pillars and shafts; the case
-hidden, as its walls stay put and would hide the middle](exploded-view.png)
+hidden, as its walls stay put and would hide the middle, and the crank's knob, which would stand
+in front of b1](exploded-view.png)
 
-(`--render exploded-view.png --date -100-03-01 --view side --explode 1 --plates back,front,circular,display,main --size 960x600`.)
+(`--render exploded-view.png --date -100-03-01 --view side --explode 1 --plates back,front,circular,display,main --parts "hide crank knob" --size 960x600`.)
 
 It works with everything else shown: one train ([one-train.md](one-train.md)) explodes on its
 own layers, so it stays compact, and the plates, evidence view and date work as usual. The parts

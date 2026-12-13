@@ -36,9 +36,10 @@ Draws the front dial as the 2021 model has it, moving with the date:
 sphere's silver half to the front, opposite the golden sphere at 47° (Tauros 17°). The Date pointer's
 tip, just past the Sun's, is on Pharmouthi 2. The planets' stones: Mercury's turquoise beyond
 the golden sphere, Venus, Mars, Jupiter and Saturn bunched past the Sun; their small opposition
-stones on the far side. A flat Moon disc fills the middle, the Earth's dome at its center, the open
-rings round it; the narrow bronze Date ring is outermost. (Taken before step 40: the middle is
-now the Moon phase cylinder, [moon-cylinder.md](moon-cylinder.md).)*
+stones on the far side. The Moon phase cylinder fills the middle, the Earth's dome on its face and
+the rod running from under the dome to the phase sphere ([moon-cylinder.md](moon-cylinder.md)),
+the open rings round it; the narrow bronze Date ring is outermost.
+(`--render front-dial.png --date -204-05-12T13:21 --view front --size 1200x750`.)*
 
 ## How to use it
 

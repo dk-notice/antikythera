@@ -6,21 +6,6 @@ comment. They are done together in a `/light-step` session. An entry says what w
 commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md](ideas.md).
 <!-- template:end intro -->
 
-- **A doc picture shows the solid display discs** (**Planned: the light session before step 54**;
-  2026-12-10, step 28): `ring-markings.png` was captured from the window with a camera, before
-  step 28 opened the rings and added the Moon's disc and before step 29 turned the zodiac the
-  right way out (`parapegma.png` was re-captured then; `exploded-view.png`, the other picture
-  this entry named, was re-rendered in step 31). To do: re-capture it with the recipe its page
-  gives (or find one), and look that the caption still holds.
-- **The cutaway picture is from before the case** (**Planned: the light session before step 54**; 2026-12-09, step 24's docs check):
-  `docs/features/cutaway-view.png` was made in step 19b with the recipe `train all`, `cutaway
-  half 90`, `camera 70 15 110 0 0 15`, `capture`. Steps 31, 32, 33 and 35 re-captured it with that recipe
-  at the epoch (the window's frame scaled to 960 × 570), for the moved back gears, the hollow
-  tubes, the packed back layers and step 34's solid gears: it frames the center tubes,
-  with the Earth's dome and without the case. Step 34 did not re-capture it, so it still shows
-  gears with spokes: the window opened at a saved tall frame, and no command sets its size.
-  To do: find a recipe that shows the case too,
-  re-capture, and write the recipe under the picture.
 - **UK spellings to US** (**Planned: the light session before step 58**; owner, 2026-12-10: fix all, no automated check): about 140 places in
   code, tests and docs: moulding (also the part name "Front Cover moulding" and the identifiers
   `frontCoverMoulding`, `mouldingDepth`…), labelled, cancelled and cancelling (also the replies
@@ -55,54 +40,3 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   one line a step at most, after checking each fact is on its feature page or in
   `docs/plan.md`; then lower `STATE_LIMIT` in `scripts/check-docs.py` from 28,000 towards the
   template's 16,000, once the file fits.
-- **A docs picture is out of date** (**Planned: the light session before step 54**;
-  2026-12-10, step 31, noticed while regenerating the back's pictures):
-  `docs/features/layout-front.svg` predates steps 28 and 29 (q1's circle is drawn 2.90 mm in
-  radius, not 4.82, and the Parapegma's letters have moved since). Fix: `--layout front.svg --face
-  front --date -204-05-12T13:21`.
-- **Pictures from before step 32's wider arbor and tubes** (**Planned: the light session before
-  step 54**; 2026-12-11, step 32): step 32 re-made the pictures where its change shows
-  (`main-drive-wheel`, `front-gearing`, `back-gearing-3d`, `frame`, `exploded-view`,
-  `cutaway-view`, the Moon train's layout drawing). Left as they were, the difference being a
-  few pixels at the center (the central arbor's end 4.2 mm across where arbor b's was 2 mm, the
-  inner rings' hubs a little wider): `one-train.png` (a window capture; its page gives no
-  recipe), `labels.png`, both `circular-plate` pictures and the front
-  dial's pictures (`evidence-back.png` was re-made in step 33). Step 33's packed back gears
-  show in `one-train.png` and `labels.png` too. Step 34 re-made `one-train.png` (its recipe is
-  now under it), `labels.png` (the page's command, cropped by eye) and both `circular-plate`
-  pictures. To do: re-make the front dial's pictures.
-- **Pictures from before step 38's moved pin gears** (**Planned: the light session before step
-  54**; 2026-12-11, step 38): step 38 re-made `front-gearing.png` and `main-drive-wheel.png`.
-  Not re-made, and not checked for how much they differ: the other pictures that show the
-  gearing between b1 and the Strap or the tubes (`cutaway-view.png`,
-  `one-train.png`, `labels.png`, `layout-train-moon.svg`). To
-  do: re-make each with its page's recipe. Step 39 re-made both `circular-plate` pictures and
-  moved the superior planets' gears, which show in the same four pictures and in any drawing
-  of Mars's, Jupiter's or Saturn's train.
-- **Pictures from before step 40's Moon phase cylinder and taller cover** (**Planned: the light
-  session before step 54**; 2026-12-11, step 40): step 40 made the two `moon-cylinder` pictures, and step 41 the cylinder's four (the rod across
-  the front is now the default, so every picture below shows the older arrangement too).
-  Not re-made: every picture that shows the front's middle or the Front Cover (`front-dial.png`,
-  whose caption says so, `ring-markings.png`, `lunar-ring.png`, `planets.png`, `covers.png`,
-  `case.png`, `evidence-dials.png`, `front-cover-inscription.png`, `labels.png`,
-  `cutaway-view.png`, `one-train.png`, `layout-train-moon.svg` (`exploded-view.png` was
-  re-made in step 44), the
-  README's picture if it shows the front). To do: re-make each with its page's recipe.
-- **Pictures from before step 42's pointers, stones and rays** (**Planned: the light
-  session before step 54**; 2026-12-11, step 42): no docs picture was re-made. Every picture of the
-  front dial shows the shorter Dragon Hand, the Moon pointer across the zodiac, the smaller
-  stones, the bare golden sphere and three arms to a ring: the list in the entry above, with
-  `front-gearing.png` and `circular-plate.png` if they show the rings' arms. To do: re-make
-  each with its page's recipe, together with that entry's.
-- **Pictures from before step 46's fittings** (**Planned: the light session before step 54**;
-  2026-12-12, step 46): no docs picture was re-made (`crank.png` was in step 48).
-  `main-drive-wheel.png`, `front-gearing.png` and `single-parts.png` the smaller
-  hub with small rivets and the round fixed tube; `back-gearing-3d.png`, `evidence-back.png`,
-  `one-train.png`, `exploded-view.png` and `cutaway-view.png` the thin arbors, the narrow
-  bridge over k2 and the thin axle; `layout-train-moon.svg` lists "arbor k1" and "arbor k2",
-  now the lunar table stud; `circular-plate.png` and `circular-plate-gearing.png` the studs
-  without their pins. Step 47 (2026-12-12) re-made none either: `back-gearing-3d.png`
-  and the pictures above that show the back gearing or the Main Plate's front lack
-  the block beside k1, e4's measured inner edge and the bridge over d1; the front pictures show
-  the pillar pins 0.9 mm and off the plate. To do: re-make each with its page's recipe, with the
-  entries above.

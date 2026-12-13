@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 53 done, the back and front halves with them, the design locked at 53 (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); next are a light session for the pictures and step 54's checks; it ends with
+**Status:** v0.1 to v0.5 released. Batch 6, "Fidelity", under way: steps 28 to 53 done, the back and front halves with them, the design locked at 53 (two research passes on 2026-12-11 between steps 32 and 33, whose findings the owner agreed as steps 33 and 38 and items in later steps); the docs pictures re-made in a light session (2026-12-13); next are step 54's checks; it ends with
 `v0.6`; then batch 7, "Ready for release", which ends with `v1.0`. The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
 
 ## How the batches work (Part 2)
@@ -22,8 +22,8 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
   the batches likewise (owner, 2026-12-10). Letters (`27k`) belong to steps already built.
 - **Tweaks and bugs:** one that belongs to a planned step is marked "Planned: step N" in
   `docs/tweaks.md` or `docs/bugs.md` and named in the step; the rest are done in light sessions
-  (`/light-step`): one is planned before v0.6's checks (step 54), for the pictures, and one
-  before v1.0's (step 58); a batch's proposal can add one before its own.
+  (`/light-step`): one is planned before v1.0's checks
+  (step 58); a batch's proposal can add one before its own.
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
   release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
   public release: the whole machine, frame, case and inscriptions included (owner, 2026-12-08).
@@ -69,12 +69,6 @@ owner or recommended and owner OK'd); this file's git history records each renum
 Steps 28 to 53 are done (table below); what each found is in its merge commit and on its
 feature pages.
 
-- **A light session for the pictures** (recommended, owner OK'd, 2026-12-11; the code session
-  before it dropped at the lock, owner, 2026-12-12), `/light-step`, not a numbered step: what
-  `docs/tweaks.md` marks "Planned: the light session before step 54": the docs pictures steps 28
-  to 47 left stale (`layout-front.svg`, `ring-markings.png`, the front dial's pictures, the
-  cutaway picture, and the rest listed there), so v0.6 ships with current pictures of the locked
-  design.
 - **54 — Batch-end checks and v0.6,** kept lean (owner, 2026-12-12): the checks
   `docs/howto.md` lists, no new work; anything they find that would change a locked item is
   recorded as a known limit, not fixed, unless it is a blatant error.

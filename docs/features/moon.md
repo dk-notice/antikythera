@@ -123,7 +123,7 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   scripts/control.sh moon-cylinder wright
   scripts/control.sh plates none
   scripts/control.sh parts only Moon phase cylinder, Moon phase sphere, Moon phase sphere arbor, q1, Moon phase slot gear, Moon phase pin, Moon phase gear stud, Moon phase gear bridge
-  scripts/control.sh camera 120 -30 38 3.6 -9.8 50
+  scripts/control.sh camera 120 -30 40 3.6 -9.8 50
   ```
 - **Starting position:** at FM1 the Moon is full and at apogee, so the pointer stands opposite the
   mean Sun, at 46.53° + 180° = 226.53°, with no correction (`Epoch.moonLongitude`). The mean phase
