@@ -108,13 +108,16 @@ public enum GearShape {
     /// The openings between the spokes, each a clockwise loop (a hole). A spoke is a straight bar
     /// of even width along a radius, so each side of an opening is a straight line parallel to its
     /// spoke, half that spoke's width off the spoke's center line. At radius r that line is
-    /// asin(halfWidth / r) round from the spoke's center line.
+    /// asin(halfWidth / r) round from the spoke's center line. Where two neighbouring sides meet
+    /// outside the hub (b1's four wide spokes round its 9 mm hub), the opening ends in that
+    /// corner; otherwise in an arc of the hub.
     static func windows(_ gear: GearSpec, _ spokes: SpokeLayout) -> [[SIMD2<Double>]] {
         let count = spokes.count ?? gear.spokes
         // No spokes: a toothed ring, open inside its rim.
         guard count > 0 else {
             return [Outline.hole(radius: spokes.rimInnerRadius, maxStep: maxArcStep)]
         }
+        precondition(spokes.spokeWidths.count == count, "\(gear.label): \(count) spokes but \(spokes.spokeWidths.count) widths")
         let (hub, rim) = (spokes.hubRadius, spokes.rimInnerRadius)
         return (0..<count).map { k in
             // Spoke k is anticlockwise of the opening (angles here run anticlockwise), so the
@@ -126,8 +129,15 @@ public enum GearShape {
             // Counterclockwise round the opening: out along the following spoke, round the rim,
             // in along spoke k, back round the hub; then reversed into a hole.
             let rimArc = arc(radius: rim, from: following + asin(nextHalf / rim), to: first - asin(half / rim))
-            let hubArc = arc(radius: hub, from: first - asin(half / hub), to: following + asin(nextHalf / hub))
-            return Array((rimArc + hubArc).reversed())
+            // Spoke k's side: p · (sin a, −cos a) = half, a = first; the following spoke's:
+            // p · (−sin b, cos b) = nextHalf, b = following. Solved for the point on both.
+            let (a1, b1, a2, b2) = (sin(first), -cos(first), -sin(following), cos(following))
+            let det = a1 * b2 - a2 * b1
+            let corner = SIMD2((half * b2 - nextHalf * b1) / det, (a1 * nextHalf - a2 * half) / det)
+            let inner = simd_length(corner) > hub
+                ? [corner]
+                : arc(radius: hub, from: first - asin(half / hub), to: following + asin(nextHalf / hub))
+            return Array((rimArc + inner).reversed())
         }
     }
 

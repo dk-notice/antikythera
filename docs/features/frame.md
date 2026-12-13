@@ -134,7 +134,7 @@ arbors stay.
   meet is chosen: the middle of the overlap. The lower spacer's ends are the least sure on the CT.
 - The spacers' widths within their measured ranges are chosen. The brackets' uprights are
   drawn 1.8 mm thick and outside b1's tips, where the CT has them 2.3 to 5.4 mm thick with their
-  inner faces 63.9 to 65.4 mm from b, inside the tips (b1's own center has shifted 0.7 mm):
+  inner faces 63.9 to 65.0 mm from b, inside the tips (b1's own center has shifted 0.7 mm):
   drawn thicker, they would cover the nearest rivets, which keep their CT places. The rivets
   are 2.0 mm across (1.8 to 3.0 on the CT).
 - The brackets' lips stop at 64.2 mm, where on the CT they reach in to 59.8 to 62.6 mm, over

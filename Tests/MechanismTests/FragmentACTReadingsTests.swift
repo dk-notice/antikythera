@@ -19,7 +19,9 @@ import Testing
             (0, 35, 15.2, 0.4), (0, 45, 14.6, 0.4), (2, 24, 14.7, 0.6), (2, 37, 14.7, 0.6),
         ]  // [PAK2018], step 51
         for found in onTheCT {
-            // A spoke is drawn as wide all along, so its width at any radius is its one width.
+            // A spoke is drawn as wide all along, so its width at any radius is its one width:
+            // this holds that width against each reading; the drawn outline's width is
+            // `GearShapeTests/spokesPointAt1And4And7And10OClock`'s.
             let width = GearSpec.b1.spokeWidth(found.spoke)
             // 15.0 against 14.6 ± 0.4 is on the band's edge: 1e-9 absorbs the rounding.
             #expect(abs(width - found.width) <= found.tolerance + 1e-9,

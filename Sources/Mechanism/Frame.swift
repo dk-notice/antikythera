@@ -64,8 +64,8 @@ public enum Frame {
 
     /// The four brackets, by their directions on Fragment A's CT (± 1.5°): upper left, right
     /// above a1, right below it, lower left. Each foot's outer end and its rivets as read on the
-    /// CT (the dense metal's end where the crust runs on); the first shows one rivet, the second
-    /// hole not seen. The lower left bracket's upright and lip are lost, drawn as the others'.
+    /// CT (the dense metal's end where the crust runs on); the one at 66.5° shows one rivet, its
+    /// second hole not seen. The lower left bracket's upright and lip are lost, drawn as the others'.
     public static let brackets: [Bracket] = [
         Bracket(name: "b1 bracket 1", direction: 303.5, footOuter: 76.4, rivets: [68.6, 73.6]),
         Bracket(name: "b1 bracket 2", direction: 66.5, footOuter: 72.4, rivets: [69.2]),
@@ -77,7 +77,7 @@ public enum Frame {
     public static let bracketWidth = 6.0  // measured on the CT [PAK2018] (step 51): 6.0–6.8
     /// The upright, out from b1's center: from 0.4 mm outside b1's tooth tips, 1.8 mm thick, so
     /// each rivet, at its place on the CT, clears it. On the CT the uprights' inner faces are
-    /// 63.9 to 65.4 mm from b, inside b1's tips where b1's own center has shifted 0.7 mm, and
+    /// 63.9 to 65.0 mm from b, inside b1's tips where b1's own center has shifted 0.7 mm, and
     /// they are 2.3 to 5.4 mm thick; drawn outside the tips, a thicker upright would cover the
     /// nearest rivets (68.4 and 68.6 mm out).
     public static let upright = (GearSpec.b1.tipRadius + 0.4)...(GearSpec.b1.tipRadius + 2.2)  // chosen to fit the CT's [PAK2018] rivets (step 52)

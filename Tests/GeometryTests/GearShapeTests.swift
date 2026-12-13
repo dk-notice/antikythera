@@ -44,6 +44,31 @@ import Mechanism
         }
     }
 
+    /// Each opening between the spokes is a simple loop: no two of its edges cross, so where two
+    /// sides meet outside the hub (B and D wider than A and C, step 52) the opening ends in their
+    /// corner, and the metal there is solid.
+    @Test func spokeOpeningsDontCrossThemselves() {
+        let openings = GearShape.windows(.b1, .b1)
+        for (k, loop) in openings.enumerated() {
+            let n = loop.count
+            for i in 0..<n {
+                for j in stride(from: i + 2, to: n, by: 1) where !(i == 0 && j == n - 1) {
+                    #expect(!Self.cross(loop[i], loop[(i + 1) % n], loop[j], loop[(j + 1) % n]), "opening \(k): edges \(i) and \(j)")
+                }
+            }
+        }
+        // Between Spokes A and B, on the line halfway, 10 mm out: inside where their sides meet.
+        #expect(isMaterial(at: 10, hour: 2.5))
+    }
+
+    /// Whether segments pq and rs cross at a point inside both.
+    static func cross(_ p: SIMD2<Double>, _ q: SIMD2<Double>, _ r: SIMD2<Double>, _ s: SIMD2<Double>) -> Bool {
+        func side(_ a: SIMD2<Double>, _ b: SIMD2<Double>, _ c: SIMD2<Double>) -> Double {
+            (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)
+        }
+        return side(p, q, r) * side(p, q, s) < -1e-12 && side(r, s, p) * side(r, s, q) < -1e-12
+    }
+
     /// Each measured feature sits on metal (its corners, for the flats), and the round holes in
     /// Spokes B and C are open [F2021-SI Fig. S12].
     @Test func everyMeasuredSpokeFeatureHasASpokeUnderIt() {
