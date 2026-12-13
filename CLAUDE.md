@@ -199,6 +199,21 @@ when a folder under `Sources/` isn't in the table. A failure there means the cha
 place, not that the test is wrong. A new folder or layer is added to the table and to the test in
 the same commit, with the owner's OK.
 
+## Fidelity
+
+- A published expert reading (of the CT, of a fragment) outranks the project's own. Our own CT
+  reading only fills a gap no source covers, and never overrides a source without the owner's OK
+  (owner, 2026-12-11).
+- The bar is no blatant errors: a wrong part, shape or place, a collision, something missing.
+  1 to 3 mm off a source is fine; under 1 mm is not worth a step (owner, 2026-12-12). Until the
+  tolerances session sets numbers (`docs/plan.md`, batch 7), a proposal whose changes are under
+  1 mm says so and recommends skipping them.
+
+## Steps in this project
+
+- Before asking "Wrap up this session?", say whether what the step found changes any later step
+  (its order, size or need). If it does, propose the change to `docs/plan.md` first.
+
 ## Code style for this project
 
 - Swift: Apple's API design guidelines for naming. Gears use their 2021 labels from [F2021-SI]
@@ -216,6 +231,8 @@ the same commit, with the owner's OK.
 
 ## Testing in this project
 
+- Run `scripts/test.sh` with nothing after it (no `| tail`, `;` or `&&`): its summary is already
+  short, and the guard blocks a chained run.
 - No CI (owner, 2026-12-06): GitHub's Macs are slow, virtual and have no real GPU, as found in
   Lepine. `scripts/test.sh` on the Mac before each merge is the check.
 - Tests use Swift Testing (`import Testing`), not XCTest, one test target per module
