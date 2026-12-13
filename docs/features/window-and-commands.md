@@ -207,7 +207,7 @@ full list is `ControlCommand.swift`. Each prints the window's reply, one line su
 `date -0204-08-11 20:51:00` (one line per reading for `readout`; `run 30` answers `running 30 days a second from <date>`,
 `stop` `stopped at <date>` or `not running; date <date>`), or a line starting `error:`
 and exits 1. For `capture` and `video` it makes a relative file name absolute: the channel
-itself takes only an absolute path. For a window started with `--control <path>`, add
+itself takes only an absolute path (ending in `.png` for a capture). For a window started with `--control <path>`, add
 `--socket <path>` before the command; `--control <path>` refuses a path that holds anything but
 a socket nobody is listening on, and leaves it alone. A socket left by a window stopped with
 `kill` is replaced by the next `--control`.
