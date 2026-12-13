@@ -374,7 +374,7 @@ and orbits about the point panned to.
   connection didn't stop a hung-up client killing the app (step 1).
 - Lepine's studio turn (1.0 rad) and exposure (1.15) are kept as they were chosen there (step 1).
 - The studio light is decoded as half floats, which every Apple GPU filters, on every Mac alike, so
-  the reference pictures test what an M1 draws (step 57). Lepine's 32-bit floats only M3 and later
+  every Mac lights the parts from the same image the reference pictures were made with (step 57). Lepine's 32-bit floats only M3 and later
   filter. The image itself loses nothing: the `.hdr` file's 8-bit mantissas fit half floats exactly
   and its brightest lamp is 548, against half floats' 65,504 (`StudioLightTests`, which fails if a
   new studio image doesn't fit). Its blurred levels are averaged in half floats, so pictures

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (step 56: credit on exports)
+Updated: 2026-12-13 (step 57: M1 and M2 Macs)
 
 Last workflow retro: 2026-12-12.
 
@@ -39,7 +39,12 @@ Keeping it short without losing anything:
   hypothetical groups drawn and the alternatives chosen, with the full record in the file
   (`--credit on|off`; [export-credit.md](docs/features/export-credit.md)). A one-train picture
   names its crank knob, which the plan hadn't expected.
-- Next: step 57, M1 and M2 Macs. Every tweak and bug is planned into a step or
+- Step 57, M1 and M2 Macs, done: the studio light decoded as half floats on every Mac
+  ([window-and-commands.md](docs/features/window-and-commands.md), Decisions); version 0.7.
+  Still to do by the owner: tag and release `v0.7` as a GitHub pre-release for testers with M1
+  and M2 Macs ([releases.md](docs/features/releases.md)); their result goes in `docs/bugs.md`
+  if it fails.
+- Next: the light session before step 58 (`/light-step`). Every tweak and bug is planned into a step or
   the light session before step 58, but the GPU-error flake, which is watched (`docs/bugs.md`,
   `docs/tweaks.md`).
 - The count of `chosen` tags is `scripts/count-chosen.py`, its line in every report

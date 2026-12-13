@@ -23,7 +23,9 @@ outside models or images of the mechanism are included.
 
 **[The latest release](https://github.com/dk-notice/antikythera/releases/latest)**: download
 `Antikythera-v….zip`, open it, and move `Antikythera.app` to Applications. It needs a Mac with
-Apple silicon and macOS 27 or later (v0.6 and earlier: M3 or later). The app is signed and notarized by Apple, so macOS asks once,
+Apple silicon and macOS 27 or later. On an M1 or M2, take the
+[v0.7 pre-release](https://github.com/dk-notice/antikythera/releases/tag/v0.7): v0.6 and earlier
+need an M3 or later. The app is signed and notarized by Apple, so macOS asks once,
 the first time, whether to open an app downloaded from the internet. What each version adds:
 [CHANGELOG.md](CHANGELOG.md).
 
