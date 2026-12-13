@@ -16,11 +16,3 @@ bugs: they are under "Known limits" on the feature's page in
   The next run passed all 202 tests; not reproduced. First guess: another process's GPU work faulted
   and macOS reset the GPU, discarding our command buffer. If it recurs, consider having
   `scripts/test.sh` say so plainly, or retrying a frame discarded as an "innocent victim".
-- **The window redraws 120 times a second while nothing moves** (**Planned: the light session before step 58**; 2026-12-10, an outside review,
-  checked in the code): `MechanismView.swift` sets `preferredFramesPerSecond = 120` and never
-  pauses, so `draw(in:)` rebuilds the scene and renders both passes (4× multisampled, then tone)
-  every frame even when the date is stopped and the camera still. Nothing looks wrong; it keeps
-  the GPU busy and costs a laptop's battery. Not measured. Fix: `enableSetNeedsDisplay = true`
-  and `isPaused = true` when idle; draw continuously only while running, cranking, orbiting or
-  while an exploded-view or cutaway ease is under way, and ask for one frame on any other
-  change to the viewer. Check that running, dragging and the eases stay smooth.

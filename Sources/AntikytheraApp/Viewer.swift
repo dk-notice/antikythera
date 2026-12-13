@@ -144,14 +144,31 @@ final class Viewer {
         return shown
     }
 
+    /// Whether the picture changes by itself from one frame to the next: while the date runs, or
+    /// while the exploded view or the cutaway eases. The window draws on every display refresh
+    /// only then, and otherwise only when something it shows changes (`MechanismView`; light
+    /// session, 2026-12-13).
+    var isMoving: Bool {
+        running != nil
+            || progress(to: exploded.amount, from: easing, secondsPerAmount: ExplodedView.secondsPerAmount) < 1
+            || progress(to: cutaway.open, from: cutEasing, secondsPerAmount: Cutaway.secondsPerAmount) < 1
+    }
+
+    /// How far through an ease to `target` is, from 0 to 1, by the window's clock; 1 with none.
+    private func progress(to target: Double, from easing: (from: Double, startedAt: ContinuousClock.Instant)?,
+                          secondsPerAmount: Double) -> Double {
+        guard let easing else { return 1 }
+        let seconds = abs(target - easing.from) * secondsPerAmount
+        let elapsed = clock() - easing.startedAt
+        return min(1, (Double(elapsed.components.seconds) + Double(elapsed.components.attoseconds) * 1e-18) / max(seconds, 1e-9))
+    }
+
     /// An amount on its way to `target` from where an ease started, over `secondsPerAmount` a
     /// whole amount, by the window's clock.
     private func eased(to target: Double, from easing: (from: Double, startedAt: ContinuousClock.Instant)?,
                        secondsPerAmount: Double) -> Double {
         guard let easing else { return target }
-        let seconds = abs(target - easing.from) * secondsPerAmount
-        let elapsed = clock() - easing.startedAt
-        let t = (Double(elapsed.components.seconds) + Double(elapsed.components.attoseconds) * 1e-18) / max(seconds, 1e-9)
+        let t = progress(to: target, from: easing, secondsPerAmount: secondsPerAmount)
         guard t < 1 else { return target }
         let smooth = t * t * (3 - 2 * t)  // smoothstep: starts and stops gently
         return easing.from + (target - easing.from) * smooth

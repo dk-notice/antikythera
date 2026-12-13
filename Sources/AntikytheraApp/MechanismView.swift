@@ -1,10 +1,13 @@
 import MetalKit
+import Observation
 import Renderer
 import SwiftUI
 
-/// The Metal view that fills the window, drawn by the `FrameRenderer` on every display refresh at
-/// the viewer's moment and camera. Drag to orbit, shift- or right-drag to pan, scroll or pinch to
-/// zoom. Adapted from Lepine.
+/// The Metal view that fills the window, drawn by the `FrameRenderer` at the viewer's moment and
+/// camera: on every display refresh while something moves by itself (`Viewer.isMoving`), and
+/// otherwise once for each change to what the viewer shows, so a still window leaves the GPU idle
+/// (light session, 2026-12-13; it once drew 120 times a second regardless). Drag to orbit, shift-
+/// or right-drag to pan, scroll or pinch to zoom. Adapted from Lepine.
 struct MechanismView: NSViewRepresentable {
     let viewer: Viewer
 
@@ -108,16 +111,28 @@ final class WindowRenderer: NSObject, MTKViewDelegate {
         self.viewer = viewer
     }
 
-    func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {}
+    func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {
+        view.needsDisplay = true
+    }
 
     func draw(in view: MTKView) {
         guard let drawable = view.currentDrawable else { return }
         let texture = drawable.texture
         viewer.drawableSize = (texture.width, texture.height)
         viewer.advance()
+        // Whatever of the viewer this frame reads, a change to it asks for the next frame. The
+        // ask comes as the change is made, before it is finished, so the frame is drawn after.
+        let (scene, moving) = withObservationTracking {
+            (viewer.currentScene(), viewer.isMoving)
+        } onChange: { [weak view] in
+            Task { @MainActor in view?.needsDisplay = true }
+        }
+        // Drawn on the display's timer while something moves, else only when asked
+        // (`needsDisplay`): MTKView's two modes.
+        view.isPaused = !moving
+        view.enableSetNeedsDisplay = !moving
         do {
-            try viewer.renderer.renderFrame(viewer.currentScene(),
-                                            into: texture, drawable: drawable)
+            try viewer.renderer.renderFrame(scene, into: texture, drawable: drawable)
             loggedError = nil
         } catch {
             let text = "\(error)"

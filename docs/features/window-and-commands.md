@@ -307,7 +307,6 @@ and orbits about the point panned to.
   AD 5 May 12, not 5 May AD 12. An era must stand next to the year, so `5 May 12 BC` is refused
   rather than read as 5 BC May 12 (step 14).
 - While running, the label and the date field are redrawn every frame.
-- The window draws every display refresh, even when nothing changes.
 - `capture` doesn't include the date label. It adds the credit and record of every exported
   picture ([export-credit.md](export-credit.md)), unless the window was started with `--credit off` (which covers `capture` only, not the
   window's movies).
@@ -320,6 +319,13 @@ and orbits about the point panned to.
 
 ## Decisions
 
+- **The window draws only when its picture changes** (light session, 2026-12-13): on every
+  display refresh while the date runs or the exploded view or cutaway eases (`Viewer.isMoving`),
+  and otherwise once for each change to what the viewer shows, found by observing what each frame
+  reads (`MechanismView`). Idle, the window used 33% of a core before and 0% after (M4 Max);
+  `IdleWindowTests` checks when the viewer counts as moving. A new animation that changes the
+  picture without a command must be counted in `Viewer.isMoving`, or the window stops at its
+  first frame.
 - Every action runs without the window, from the command line or over the control channel, a
   local socket driven by `scripts/control.sh`; no MCP server (owner, 2026-12-06).
 - The Settings panel is a side panel in the window (an inspector), not macOS's separate Settings
