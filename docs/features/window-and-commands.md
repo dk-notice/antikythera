@@ -181,8 +181,9 @@ command-line outputs never do: each draws or prints what its command line says, 
 scripts/make-app.sh && open build/Antikythera.app            # as an ordinary Mac app, with its icon
 ```
 
-Antikythera → About Antikythera shows the version, what the app is, the credits with links, and
-the license, with the app's icon when it runs as `build/Antikythera.app` (the bare program has
+Antikythera → About Antikythera shows the version, what the app is, the credits with links (the
+2021 reconstruction, the two editions whose English translations the Lettering setting shows,
+the Aegean font, the studio light, Lepine), and the license, with the app's icon when it runs as `build/Antikythera.app` (the bare program has
 none). The version is written once, in `AboutPanel.version`: copied into the app's Info.plist,
 and a release's tag is checked against it ([releases.md](releases.md)).
 
@@ -194,7 +195,7 @@ scripts/control.sh step -1 month             # step: a whole number of days, mon
 scripts/control.sh run 30                    # run on at 30 days a second (negative: backwards); stop stops it
 scripts/control.sh camera 30 20 400          # orbit and zoom: yaw°, pitch°, distance in mm; three more numbers pan
 scripts/control.sh plates back               # which plates to draw; by default all but the two covers
-scripts/control.sh capture frame.png         # save the window's frame
+scripts/control.sh capture frame.png         # save the window's frame, with the credit (--credit off at launch: without)
 scripts/control.sh readout                   # as --readout prints it
 scripts/control.sh defaults                  # every setting back to its default, the saved ones forgotten
 ```
@@ -307,7 +308,9 @@ and orbits about the point panned to.
   rather than read as 5 BC May 12 (step 14).
 - While running, the label and the date field are redrawn every frame.
 - The window draws every display refresh, even when nothing changes.
-- `capture` doesn't include the date label.
+- `capture` doesn't include the date label. It adds the credit and record of every exported
+  picture ([export-credit.md](export-credit.md)), unless the window was started with `--credit off` (which covers `capture` only, not the
+  window's movies).
 - Not verified by a test, only by hand: clicking the Settings panel's controls other than the
   Alternative reconstructions row (Restore Defaults among them), and how the panel and its two
   tabs look and read; how dragging, shift-dragging, right-dragging, scrolling and pinching feel (the crank knob

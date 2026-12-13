@@ -142,7 +142,9 @@ scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from 
 The settings for the readout, pictures and movies are `--calendar-ring`, `--leap-step`,
 `--pointer-reset`, `--moon-phase`, `--planet-calibration`, `--dragon-hand` and `--anchor` (with their
 companions `--last-leap-step`, `--last-reset` and `--sun-distance`);
-pictures and movies also take `--moon-cylinder`, `--knob`, `--plates`, `--train`, `--explode`, `--cutaway`, `--colors`, `--hypothetical`, `--labels` and `--lettering`, and pictures `--parts` ([single parts](docs/features/single-parts.md)). Options given at launch count for that launch only;
+pictures and movies also take `--moon-cylinder`, `--knob`, `--plates`, `--train`, `--explode`, `--cutaway`, `--colors`, `--hypothetical`, `--labels` and `--lettering`, and pictures `--parts` ([single parts](docs/features/single-parts.md)). Every picture, movie
+and drawing carries a short credit (whose reconstruction, which parts shown are hypothetical) and
+its full settings in the file; `--credit off` leaves them out ([credit on exports](docs/features/export-credit.md)). Options given at launch count for that launch only;
 `--defaults` opens the window with the defaults and keeps nothing
 ([commands](docs/features/window-and-commands.md)).
 

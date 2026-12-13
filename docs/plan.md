@@ -74,39 +74,6 @@ the papers, gave steps 28, 29, 34, 35, 37 and 45.
 What's left before strangers use it (owner, 2026-12-10): clearer views, honest exports, no
 half-built setting, every Apple silicon Mac, then the checks and the first public release.
 
-- **56 — Credit and disclosure on exports** (owner, 2026-12-09; before v1.0, owner, 2026-12-10,
-  as step 55's Bronze look shows hypothetical parts unmarked): a credit line under the date caption on `--render` stills and `--video` frames, up to three short lines, all generated from
-  data:
-  - always "Modern reconstruction (Freeth et al. 2021)", from one constant in Mechanism;
-  - "Hypothetical: …" naming, by short group names kept with the evidence entries (planet
-    gearing, Dragon Hand, Callippic dial…), the hypothetical parts actually drawn in the export
-    after plates, train and `--hypothetical hidden`, decided once per export, not per frame;
-  - each option that differs from `ReconstructionOptions.standard` with its source tag ("with
-    354-day calendar ring [BTDR2020]"), plus re-anchoring.
-
-  Its own switch `--credit on|off` (on), separate from `--caption`, a checkbox in the Export
-  Video sheet and an option of the `video` command. Each line about 60 characters at most, then
-  "+N more". Not shown in the window (the evidence view does that). The full record in the file's
-  metadata: PNG text chunks and MP4 metadata items (AVFoundation): app version, commit (written
-  in by `make-app.sh`/`make-release.sh`; a plain `swift build` records "commit: unknown", owner
-  agreed), every setting in its command-line form, the date or range, and the full uncut text.
-  Tests: text built from evidence data and options; the hypothetical line exactly when a
-  hypothetical part is drawn (default on; off with `--hypothetical hidden`; off for `--train
-  metonic`; on for `--train callippic`); every non-default option named with its tag (a test over
-  all options); metadata round-trips for a still and a short video.
-
-  It covers the other picture outputs too, pictures only (owner, 2026-12-09): `--layout` SVG
-  drawings (back, front, one train) get the credit as a small text line in a corner, its
-  "Hypothetical" line from what the drawing shows (the Callippic dial on the back, the planet
-  trains), plus the full record in an SVG `<metadata>` element; the control channel's `capture`
-  gets the same line and PNG text chunks as `--render`. `--credit off` turns it off for all of
-  them. The text outputs (`--readout`, `--glyphs`, `--connections`, `--train` text) stay plain,
-  with no header (owner decided). Tests as for stills, plus: each picture output carries the
-  credit by default and drops it with `--credit off`. With it, the About panel (`AboutPanel`)
-  credits what `ASSETS.md` credits and it doesn't yet: IJ2019's (CC BY 4.0) and IAM2016's (CC
-  BY-NC 4.0) translations, which the Lettering setting shows (2026-12-10, seen in v0.5's
-  `--version`), and George Douros's Aegean font, public domain, so not required, but the panel
-  credits the CC0 studio light (2026-12-10, an outside review).
 - **57 — M1 and M2 Macs** (owner, 2026-12-10, reversing that morning's "not now" once the fix
   turned out small): the studio light converted to 16-bit floats on the GPU at launch, so no
   32-bit float filtering is needed and `StudioEnvironment`'s M3-only guard goes; the same
@@ -417,6 +384,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 53 | The design lock: every drawn part's place, size, triangles and volume in a generated manifest, at the epoch and under each setting that changes what is drawn (`--design-manifest`); `DesignLockTests` fails when the drawn model differs; the `design-lock` tag ([design-lock.md](features/design-lock.md)) |
 | 54 | Batch-end checks, kept lean (owner, 2026-12-12): the code and docs changed since v0.5 read, two tests added from the review, `state.md` trimmed; `v0.6` released |
 | 55 | The views reworked: View → Colors (Bronze, with the restored letters; Mark Hypothetical, the default; By Evidence), `colors` and `--colors` in place of `evidence` and `--evidence`; the View menu in groups, a Mechanism menu, the Settings panel in View and Mechanism tabs; the Callippic pointer in the hypothetical pointers' dark shade; the dome in every plate list ([evidence-view.md](features/evidence-view.md), [window-and-commands.md](features/window-and-commands.md)) |
+| 56 | Credit on exports: every picture written (`--render`, `--video`, `capture`, `--layout`) carries "Modern reconstruction (Freeth et al. 2021)", the hypothetical groups it draws and the alternatives chosen with their sources, and its full record and settings in the file; `--credit on\|off`, a checkbox in Export Video; the About panel credits the translations and the Aegean font ([export-credit.md](features/export-credit.md)) |
 
 ## Batch-end checks
 

@@ -34,10 +34,11 @@ enum AntikytheraMain {
             do {
                 let moment = options.moment
                 if let train = options.train {
-                    try TrainDrawing.svg(train, at: moment, options: options.reconstruction(at: moment))!.write(to: url, atomically: true, encoding: .utf8)
+                    try TrainDrawing.svg(train, at: moment, options: options.reconstruction(at: moment), credit: options.credit)!.write(to: url, atomically: true, encoding: .utf8)
                     print("Wrote the \(train.rawValue) train's layout to \(url.path)")
                 } else {
-                    let svg = face == .front ? FrontLayoutDrawing.svg(at: moment) : LayoutDrawing.svg(at: moment)
+                    let svg = face == .front ? FrontLayoutDrawing.svg(at: moment, credit: options.credit)
+                        : LayoutDrawing.svg(at: moment, credit: options.credit)
                     try svg.write(to: url, atomically: true, encoding: .utf8)
                     print("Wrote the \(face.rawValue) face's layout to \(url.path)")
                 }
@@ -88,13 +89,27 @@ enum AntikytheraMain {
         return combined
     }
 
-    /// Draws one frame offscreen, exactly as the window would, and writes it. Returns the exit code.
+    /// Draws one frame offscreen, exactly as the window would, and writes it with its credit and
+    /// record (`ExportRecord`, step 56) unless `--credit off`. Returns the exit code. Tests pass a
+    /// scene already built over `renderer`, as for `frame`.
     @MainActor
-    static func render(_ options: LaunchOptions, to path: String, width: Int, height: Int) -> Int32 {
+    static func render(_ options: LaunchOptions, to path: String, width: Int, height: Int,
+                       renderer: FrameRenderer? = nil, scene: MechanismScene? = nil) -> Int32 {
+        // "Now" read once, so the picture and its record show the same second.
+        var options = options
+        if options.date == nil { options.date = CalendarDate(options.moment) }
         do {
-            let image = try frame(options, width: width, height: height)
+            let renderer = try renderer ?? FrameRenderer()
+            let scene = try scene ?? MechanismScene(renderer: renderer)
+            let image = try frame(options, width: width, height: height, renderer: renderer, scene: scene)
             let url = URL(fileURLWithPath: path)
-            try image.writePNG(to: url)
+            let moment = options.moment
+            let record = options.credit ? ExportRecord.still(
+                of: scene, at: moment, camera: OrbitCamera(options.view), width: width, height: height, plates: options.plates,
+                options: options.reconstruction(at: moment), evidence: options.evidence, train: options.train,
+                exploded: options.exploded, cutaway: options.cutaway, labels: options.labels, lettering: options.lettering,
+                parts: options.parts) : nil
+            try ExportRecord.writePNG(image, to: url, record: record)
             print("Wrote \(width)x\(height) frame to \(url.path)")
             return 0
         } catch {

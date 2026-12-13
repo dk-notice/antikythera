@@ -22,6 +22,12 @@ enum AboutPanel {
         with the back gearing of the Antikythera Mechanism Research Project (2006, 2008). Every \
         other source is listed in the project's research notes.
 
+        English lettering: the editors' translations of the inscriptions, the Back Plate's from \
+        A. Iversen and A. Jones, [Archive for History of Exact Sciences 73](https://archive.nyu.edu/bitstream/2451/48012/2/Iversen%20and%20Jones%202019%20BPI%20AHES.pdf) \
+        (2019), CC BY 4.0; the Back Cover's, Front Cover's and Parapegma's from \
+        [Almagest 7(1)](https://archive.nyu.edu/handle/2451/71597) (2016), CC BY-NC 4.0.
+
+        Greek letters: the Aegean font by George Douros, free for any use. \
         Studio lighting: "Studio Small 09" by Sergej Majboroda, [Poly Haven](https://polyhaven.com/a/studio_small_09), CC0. \
         Renderer adapted from [Lepine](https://github.com/dk-notice/lepine).
 

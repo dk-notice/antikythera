@@ -18,7 +18,8 @@ enum FrontLayoutDrawing {
     static let signs = ["Krios", "Tauros", "Didymoi", "Karkinos", "Leon", "Parthenos",
                         "Chelai", "Skorpios", "Toxotes", "Aigokeros", "Hydrochoos", "Ichthyes"]
 
-    static func svg(at moment: Moment) -> String {
+    /// The front face's drawing, with the credit and record (step 56) unless `credit` is false.
+    static func svg(at moment: Moment, credit: Bool = true) -> String {
         let minX = -FrontLayout.plateWidth / 2, maxX = FrontLayout.plateWidth / 2
         let minY = FrontLayout.lowerParapegmaPlate.minY, maxY = FrontLayout.upperParapegmaPlate.maxY
         let width = maxX - minX + 2 * border, height = maxY - minY + 2 * border + 14
@@ -58,7 +59,11 @@ enum FrontLayoutDrawing {
             body.append(##"<text x="\##(f(minX))" y="\##(f(-minY + 5 + 4 * Double(row)))" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">\##(LayoutDrawing.escaped(line))</text>"##)
         }
 
-        return LayoutDrawing.document(origin: (f(minX - border), f(-maxY - border)), width: width, height: height, body: body)
+        // What it shows that may be hypothetical: the gears on b1 and the Circular Plate (the
+        // planets' rings, dashed, are the same group as their gears).
+        let names = FrontGearing.gears.map(\.spec.label)
+        return LayoutDrawing.document(origin: (f(minX - border), f(-maxY - border)), width: width, height: height, body: body,
+                                      record: credit ? LayoutDrawing.record(of: names, at: moment, settings: ["--face", "front"]) : nil)
     }
 
     /// What lies behind the dial and turns with b1: its tip circle, the Circular Plate and its

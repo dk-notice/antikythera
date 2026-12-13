@@ -30,7 +30,8 @@ From the command line:
 Options: `--from` and `--to` (both needed, the command-line date form), `--duration <seconds>`
 (10), `--fps <1…120>` (30), `--format h264|hevc|prores|png` (h264), `--size <w>x<h>`
 (1920x1080; even for every format but PNG), `--view front|back|side` (front), `--orbit <turns>` (0;
-`1/2`, `-1` too), `--caption on|off` (on), and every setting `--render` takes (`--plates`,
+`1/2`, `-1` too), `--caption on|off` (on), `--credit on|off` (on: the credit under the date
+and the record in the file, [export-credit.md](export-credit.md)), and every setting `--render` takes (`--plates`,
 `--pointer-reset` with `--last-reset`, `--leap-step` with `--last-leap-step`, `--moon-phase` with `--sun-distance`, `--calendar-ring`, `--planet-calibration`,
 `--dragon-hand`, `--moon-cylinder`, `--knob`, `--anchor`, `--train`, `--colors`, `--hypothetical`, `--labels`, `--lettering greek|english`), and `--explode <amount>` or
 `--explode <from>:<to>`: the parts pulled apart, or coming apart over the movie from its first frame to
@@ -50,7 +51,7 @@ and the `video` command they show up after the reply `writing …`, as `video st
 
 In the window, File → Export Video (⌘E) opens a sheet with the dates (filled in with the date
 shown and a year later), seconds, frames a second, size, format, camera ("As in the window", panned too, or a
-named view), turns round and the date caption; the sheet offers 24, 30 or 60 frames a second and
+named view), turns round, the date caption and the credit line; the sheet offers 24, 30 or 60 frames a second and
 1280 × 720, 1920 × 1080 or 3840 × 2160 (other rates and sizes: the command line or `video`). Export… asks where to save, then the sheet shows
 the frames done and a Cancel button. The window can be used meanwhile; changes made in it don't
 reach the movie, which is drawn with the settings, plates, exploded view and cutaway shown when it started.
@@ -64,7 +65,7 @@ scripts/control.sh video cancel        # cancelling …, or no movie is being wr
 ```
 
 `video` takes an absolute path (without spaces), then `from` and `to` (any form the date field
-takes) and, in any order, `seconds`, `fps`, `format`, `size`, `view`, `orbit`, `caption`, `explode`
+takes) and, in any order, `seconds`, `fps`, `format`, `size`, `view`, `orbit`, `caption`, `credit`, `explode`
 (an amount, or `0:1` to come apart over the movie), `cutaway` (`half` or `quarter`, then an angle,
 90 if left out, not the window's) and `cut-open` (with `cutaway`: an amount, 1 if left out, or `0:1`
 to open over the movie). Without `view` the movie starts from the window's camera;
@@ -83,7 +84,7 @@ second movie while one is being written.
   *orbit* × *i* ÷ *n* turns, so a whole number of turns loops without repeating a frame. It turns
   about the point the camera looks at: b1's center, or where the window was panned to.
 - **Drawing and encoding** (`Movie.write`, `MovieWriter`): each frame is drawn offscreen exactly
-  as `--render` draws it, the caption added (`DateCaption`), and handed straight to AVFoundation's
+  as `--render` draws it, then the date caption and the credit added (`PictureCaption`), and handed straight to AVFoundation's
   encoder through macOS 27's pixel-buffer receiver, or written as a PNG. The loop runs on the main
   actor and yields between frames, so the window stays usable. At 1280 × 720 a frame takes a few
   milliseconds: 120 frames in under a second.
@@ -101,7 +102,8 @@ second movie while one is being written.
 - `Sources/AntikytheraApp/Movie.swift`: a movie's dates, length, size, format, camera and
   caption; each frame's moment and camera; what can't be made; the frame loop.
 - `Sources/AntikytheraApp/MovieWriter.swift`: AVFoundation or PNG output, the read-back check.
-- `Sources/AntikytheraApp/DateCaption.swift`: the date drawn on a frame.
+- `Sources/AntikytheraApp/DateCaption.swift`: the date's text; `PictureCaption.swift` draws it
+  with the credit ([export-credit.md](export-credit.md)).
 - `Sources/AntikytheraApp/VideoExport.swift`: a window's movie in progress, for `video status`
   and the sheet.
 - `Sources/AntikytheraApp/VideoExportSheet.swift`: File → Export Video.
@@ -133,8 +135,8 @@ second movie while one is being written.
   milliseconds, not seconds (step 9a, owner, 2026-12-07).
 - Four formats, all 8-bit (H.264, HEVC, ProRes 422, PNG); Foldscape's 10-bit HEVC and 16-bit
   frames would add nothing to 8-bit frames (step 9a, owner, 2026-12-07).
-- The date caption is on by default, `--caption off` to leave frames as `--render` draws them
-  (step 9a, owner, 2026-12-07).
+- The date caption is on by default, `--caption off` to leave it out (step 9a, owner,
+  2026-12-07). The credit is a switch of its own, `--credit` (step 56).
 - An end date before the start date makes a movie that runs backwards, as the window can run
   backwards; it isn't refused (step 9a).
 - The window's movie uses the settings and plates shown when it starts; changing them meanwhile

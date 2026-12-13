@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="730.00" height="1362.00" viewBox="-91.25 -156.00 182.50 340.50">
-<rect x="-91.25" y="-156.00" width="182.50" height="340.50" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="730.00" height="1384.40" viewBox="-91.25 -156.00 182.50 346.10">
+<metadata>
+Modern reconstruction (Freeth et al. 2021)
+Hypothetical: planets, Dragon Hand
+Software: Antikythera 0.6, commit 4d9341f4ccf8
+Date: -0204-05-12 13:21:00 UT
+Settings: --date "-0204-05-12 13:21:00" --face front
+</metadata>
+<rect x="-91.25" y="-156.00" width="182.50" height="346.10" fill="#ffffff"/>
 <rect x="-85.25" y="-150.00" width="170.50" height="67.50" fill="#f4ecd8" stroke="#6b5a3a" stroke-width="0.4"/>
 <text x="-82.25" y="-116.25" font-family="Helvetica, Arial, sans-serif" font-size="3.00" fill="#6b5a3a">upper parapegma plate</text>
 <rect x="-85.25" y="-82.50" width="170.50" height="165.00" fill="#f4ecd8" stroke="#6b5a3a" stroke-width="0.4"/>
@@ -775,4 +782,6 @@
 <circle cx="0" cy="0" r="0.9" fill="#222"/>
 <text x="-85.25" y="169.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Front face seen from the front, -0204-05-12 13:21:00 UT. Red: the Date pointer (mean Sun), 46.53°.</text>
 <text x="-85.25" y="173.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Gray: b1's teeth circle, the Circular Plate, the Strap, the pillars and the gears' pitch circles, turned with b1. Dashed: hypothetical (the 2021 planets' and true Sun's rings, and every gear but r1).</text>
+<text class="credit" x="-85.25" y="184.30" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#777">Modern reconstruction (Freeth et al. 2021)</text>
+<text class="credit" x="-85.25" y="187.10" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#777">Hypothetical: planets, Dragon Hand</text>
 </svg>

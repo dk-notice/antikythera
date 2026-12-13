@@ -16,7 +16,8 @@ import Renderer
 
     static func movie(_ name: String, format: Movie.Format = .h264, frames: Int = 6) -> Movie {
         Movie(path: folder.appendingPathComponent(name).path, from: epoch, to: yearLater,
-              duration: Fraction(Int128(frames), 30), width: 320, height: 200, format: format, caption: false)
+              duration: Fraction(Int128(frames), 30), width: 320, height: 200, format: format, caption: false,
+              credit: false)
     }
 
     static func write(_ movie: Movie) async throws {
@@ -153,7 +154,7 @@ import Renderer
     @Test func captionIsDrawnInTheCornerOnly() throws {
         let movie = Self.movie("caption.mp4")
         let plain = try Self.rendered(movie, frame: 0)
-        let captioned = DateCaption.drawn(on: plain, at: movie.moment(ofFrame: 0))
+        let captioned = PictureCaption.drawn(on: plain, date: DateCaption.text(at: movie.moment(ofFrame: 0)), credit: [])
         let row = plain.width * 4
         let topHalf = 0..<(plain.height / 2 * row)
         #expect(Array(captioned.bgraBytes[topHalf]) == Array(plain.bgraBytes[topHalf]))

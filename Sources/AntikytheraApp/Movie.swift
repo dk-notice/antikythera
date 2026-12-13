@@ -56,6 +56,8 @@ struct Movie: Equatable {
     var orbit = Fraction(0)
     /// The date drawn in the bottom left corner (`DateCaption`).
     var caption = true
+    /// The credit under it and the record in the file (`ExportCredit`, `ExportRecord`, step 56).
+    var credit = true
     /// How far apart the parts are over the movie (`ExplodedView`, step 19a); nil: as the window
     /// shows them when it writes the movie, or assembled from the command line.
     var explode: Ramp?
@@ -140,6 +142,22 @@ struct Movie: Equatable {
         return nil
     }
 
+    /// The movie's own settings as `--video` takes them, for its record (`ExportRecord`).
+    var arguments: [String] {
+        func ramp(_ ramp: Ramp) -> String { ramp.from == ramp.to ? Ramp.text(ramp.from) : "\(Ramp.text(ramp.from)):\(Ramp.text(ramp.to))" }
+        var list = ["--from", CalendarDate(from).description, "--to", CalendarDate(to).description,
+                    "--duration", String(format: "%g", duration.doubleValue), "--fps", String(framesPerSecond),
+                    "--format", format.rawValue, "--size", "\(width)x\(height)"] + ExportRecord.arguments(camera)
+        if orbit != Fraction(0) { list += ["--orbit", String(format: "%g", orbit.doubleValue)] }
+        list += ["--caption", caption ? "on" : "off", "--credit", credit ? "on" : "off"]
+        if let explode { list += ["--explode", ramp(explode)] }
+        if let cutaway, (cutOpen ?? .still(0)) != .still(0) {
+            list += ["--cutaway", cutaway.kind.rawValue, "--cut-angle", String(format: "%g", cutaway.angle),
+                     "--cut-open", ramp(cutOpen ?? .still(1))]
+        }
+        return list
+    }
+
     /// One line for replies and the dialog: "300 frames (10 s at 30 a second), 1920x1080 H.264".
     var summary: String {
         "\(frameCount) frames (\(duration.doubleValue.formatted()) s at \(framesPerSecond) a second), \(width)x\(height) \(format.label)"
@@ -156,7 +174,17 @@ extension Movie {
                evidence: EvidenceView = .off, train: Trains.Output? = nil, labels: Bool = false,
                lettering: LetteringLanguage = .greek, progress: (Int) -> Void = { _ in }) async throws {
         if let problem { throw problem }
-        let output = try MovieWriter(self)
+        // The credit is decided once, from the parts drawn at the first frame: a movie shows the
+        // same parts throughout.
+        let names = scene.shownParts(at: from, plates: plates, options: options, evidence: evidence, train: train,
+                                     exploded: exploded(ofFrame: 0), lettering: lettering).map(\.name)
+        let credit = ExportCredit(drawn: names, options: options)
+        let record = ExportRecord(settings: arguments + ExportRecord.arguments(plates: plates, evidence: evidence, labels: labels,
+                                                                               lettering: lettering, train: train, parts: .all,
+                                                                               options: options),
+                                  dates: "\(CalendarDate(from).description) UT to \(CalendarDate(to).description) UT", credit: credit,
+                                  camera: ExportRecord.command(camera))
+        let output = try MovieWriter(self, record: self.credit ? record : nil)
         do {
             for index in 0..<frameCount {
                 try Task.checkCancellation()
@@ -166,7 +194,8 @@ extension Movie {
                                 evidence: evidence, train: train, exploded: exploded(ofFrame: index),
                                 cutaway: cutaway(ofFrame: index), labels: labels, lettering: lettering),
                     width: width, height: height)
-                if caption { image = DateCaption.drawn(on: image, at: moment) }
+                image = PictureCaption.drawn(on: image, date: caption ? DateCaption.text(at: moment) : nil,
+                                             credit: self.credit ? credit.lines : [])
                 try await output.append(image, index: index)
                 progress(index + 1)
                 await Task.yield()

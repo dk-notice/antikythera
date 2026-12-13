@@ -426,7 +426,8 @@ repository):
 - The command line's outputs, compared byte for byte: `--readout` at both ends of the date range
   and with each option, `--glyphs`, `--connections`, `--train` for every output, `--layout` for both
   faces and every train, and `--render` of each view, the plates hidden, exploded, cut away, the
-  evidence view and one train. Renders and SVGs come out byte-identical run to run on the same Mac;
+  evidence view and one train, with `--credit off` (a record names the commit the app was built
+  from). Renders and SVGs come out byte-identical run to run on the same Mac;
   the "Wrote … to <path>" lines need the path blanked.
 - A throwaway test that writes every drawn part's name, class, transform and material bits, and a
   hash of every uploaded mesh, for several moments, option sets, explode amounts, evidence views and

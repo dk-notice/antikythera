@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="732.00" height="1362.00" viewBox="-91.50 -156.00 183.00 340.50">
-<rect x="-91.50" y="-156.00" width="183.00" height="340.50" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="732.00" height="1384.40" viewBox="-91.50 -156.00 183.00 346.10">
+<metadata>
+Modern reconstruction (Freeth et al. 2021)
+Hypothetical: Callippic dial
+Software: Antikythera 0.6, commit 4d9341f4ccf8
+Date: -0204-08-25 12:00:00 UT
+Settings: --date "-0204-08-25 12:00:00" --face back
+</metadata>
+<rect x="-91.50" y="-156.00" width="183.00" height="346.10" fill="#ffffff"/>
 <rect x="-85.50" y="-150.00" width="171.00" height="314.50" fill="#f4ecd8" stroke="#6b5a3a" stroke-width="0.4"/>
 <circle cx="16.89" cy="86.15" r="3.40" fill="none" stroke="#9a9a9a" stroke-width="0.25"/>
 <text x="18.76" y="84.04" font-family="Helvetica, Arial, sans-serif" font-size="2.20" fill="#7a7a7a">h2</text>
@@ -1620,4 +1627,6 @@
 <line class="pointer" x1="25.30" y1="71.90" x2="31.48" y2="62.07" stroke="#c0261d" stroke-width="0.50" stroke-linecap="round"/>
 <text x="-85.50" y="169.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Back face seen from the back, -0204-08-25 12:00:00 UT. Red: pointers.</text>
 <text x="-85.50" y="173.50" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">Gray: pitch circles of the gears behind the plate (dashed: hypothetical). Dots: axes (filled: measured; hollow: chosen).</text>
+<text class="credit" x="-85.50" y="184.30" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#777">Modern reconstruction (Freeth et al. 2021)</text>
+<text class="credit" x="-85.50" y="187.10" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#777">Hypothetical: Callippic dial</text>
 </svg>

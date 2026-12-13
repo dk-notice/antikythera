@@ -75,7 +75,7 @@ import Mechanism
 ///                          saved settings forgotten (`SavedSettings`)
 ///     video <path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png]
 ///                          [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off]
-///                          [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle>]]
+///                          [credit on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle>]]
 ///                          [cut-open <amount>|<from>:<to>]
 ///                          write a movie of the date range (`Movie`) with the settings and
 ///                          plates shown, from the window's camera unless a view is named, as far
@@ -140,7 +140,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates \(Plate.usageList), colors bronze|marked|evidence, hypothetical shown|hidden, labels on|off, lettering greek|english, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, knob wood|bronze, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates \(Plate.usageList), colors bronze|marked|evidence, hypothetical shown|hidden, labels on|off, lettering greek|english, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, knob wood|bronze, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [credit on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -322,7 +322,7 @@ enum ControlCommand: Equatable {
 
 extension ControlCommand {
     /// The words `video` takes after its path, each followed by its value.
-    private static let videoWords: Set<String> = ["from", "to", "seconds", "fps", "format", "size", "view", "orbit", "caption", "explode", "cutaway", "cut-open"]
+    private static let videoWords: Set<String> = ["from", "to", "seconds", "fps", "format", "size", "view", "orbit", "caption", "credit", "explode", "cutaway", "cut-open"]
 
     /// `video`'s movie. Its words may come in any order; a date's value runs to the next word,
     /// so `from 205 BC May 12 to 204 BC May 12` reads as two dates.
@@ -390,6 +390,12 @@ extension ControlCommand {
                 return .failure(CommandError("video's caption must be on or off"))
             }
             movie.caption = shown
+        }
+        if let text = values["credit"] {
+            guard let shown = LaunchOptions.onOff(text) else {
+                return .failure(CommandError("video's credit must be on or off"))
+            }
+            movie.credit = shown
         }
         if let text = values["explode"] {
             guard let ramp = Ramp(text) else {

@@ -15,7 +15,8 @@
 #
 # The icon is rendered by the app itself: the front dial at the epoch, cut out as a disc by
 # scripts/make-icon.swift and packed into AppIcon.icns by iconutil. The version comes from
-# AboutPanel.version, so it is written in one place.
+# AboutPanel.version, so it is written in one place; the commit, from git, goes in Info.plist's
+# AntikytheraCommit for the exports' records.
 
 cd "$(dirname "$0")/.." || exit 1
 set -e
@@ -32,10 +33,15 @@ cp -R "$products/Antikythera_Renderer.bundle" "$products/Antikythera_Geometry.bu
 version=$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' Sources/AntikytheraApp/AboutPanel.swift)
 [ -n "$version" ] || { echo "No version found in Sources/AntikytheraApp/AboutPanel.swift"; exit 1; }
 
+# The commit built, which every exported picture records (`ExportRecord`, step 56), marked when
+# the checkout had changes not committed.
+commit=$(git rev-parse --short=12 HEAD 2>/dev/null || echo unknown)
+if [ "$commit" != unknown ] && [ -n "$(git status --porcelain 2>/dev/null)" ]; then commit="$commit+uncommitted"; fi
+
 icon=build/icon
 rm -rf "$icon"
 mkdir -p "$icon/AppIcon.iconset"
-"$products/Antikythera" --render "$icon/render.png" --size 2048x2048 --view front --date -204-05-12T13:21 >/dev/null
+"$products/Antikythera" --render "$icon/render.png" --size 2048x2048 --view front --date -204-05-12T13:21 --credit off >/dev/null
 swift scripts/make-icon.swift "$icon/render.png" "$icon/icon.png"
 for size in 16 32 128 256 512; do
     sips -z $size $size "$icon/icon.png" --out "$icon/AppIcon.iconset/icon_${size}x${size}.png" >/dev/null
@@ -44,7 +50,7 @@ for size in 16 32 128 256 512; do
 done
 iconutil -c icns "$icon/AppIcon.iconset" -o "$app/Contents/Resources/AppIcon.icns"
 
-# Unquoted PLIST so $version is filled in: any other $ or backtick added below must be escaped.
+# Unquoted PLIST so $version and $commit are filled in: any other $ or backtick added below must be escaped.
 cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -62,6 +68,8 @@ cat > "$app/Contents/Info.plist" <<PLIST
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
     <string>$version</string>
+    <key>AntikytheraCommit</key>
+    <string>$commit</string>
     <key>CFBundleVersion</key>
     <string>1</string>
     <key>LSMinimumSystemVersion</key>

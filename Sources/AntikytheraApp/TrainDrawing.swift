@@ -94,7 +94,8 @@ enum TrainDrawing {
         return circles
     }
 
-    static func svg(_ output: Trains.Output, at moment: Moment, options: ReconstructionOptions) -> String? {
+    /// The train's drawing, with the credit and record (step 56) unless `credit` is false.
+    static func svg(_ output: Trains.Output, at moment: Moment, options: ReconstructionOptions, credit: Bool = true) -> String? {
         guard let chain = Trains.chain(output, options: options) else { return nil }
         let circles = gearCircles(output, at: moment, options: options)
         let gap = 10.0, border = LayoutDrawing.border
@@ -155,10 +156,25 @@ enum TrainDrawing {
             y += rowHeight
         }
 
-        return LayoutDrawing.document(origin: ("0", "0"), width: width, height: height, body: body)
+        // The credit names what the drawing shows: the train, and the other gears drawn pale on
+        // its faces, so a back train's drawing names the Callippic gears it shows pale.
+        var names = Trains.drawn(output, options: options)
+        if panels.contains(where: { $0.face == .back }) { names.formUnion(LayoutDrawing.backNames.filter { GearSpec.back($0) != nil }) }
+        if panels.contains(where: { $0.face == .front }) { names.formUnion(fittedFrontGears(options).map(\.spec.label)) }
+        // Only the options `--layout --train` takes.
+        let settings = ["--train", output.rawValue]
+            + ExportRecord.arguments(options, only: ["--moon-phase", "--sun-distance", "--calendar-ring", "--dragon-hand"])
+        return LayoutDrawing.document(origin: ("0", "0"), width: width, height: height, body: body,
+                                      record: credit ? LayoutDrawing.record(of: names, at: moment, options: options, settings: settings) : nil)
     }
 
     // MARK: The faces
+
+    /// The gears on b1 and the Circular Plate fitted with these options: the nodes' only with the
+    /// Dragon Hand, b0 only with the 2021 phase device.
+    static func fittedFrontGears(_ options: ReconstructionOptions) -> [FrontGearing.Gear] {
+        FrontGearing.gears.filter { ($0.group != .nodes || options.dragonHand) && ($0.spec.label != "b0" || options.moonPhase == .differential) }
+    }
 
     /// The back plate, the other back gears pale, and for a back dial its scale and pointer.
     static func backFace(_ output: Trains.Output, _ circles: [GearCircle], at moment: Moment, options: ReconstructionOptions) -> [String] {
@@ -194,7 +210,7 @@ enum TrainDrawing {
         let inTrain = Set(circles.map(\.label))
         // Only the gears fitted with these options, as the 3D scene draws them: the nodes' with the
         // Dragon Hand, b0 with the 2021 phase gearing (`FrontGearTrains`, `FrontDial`).
-        let fitted = FrontGearing.gears.filter { ($0.group != .nodes || options.dragonHand) && ($0.spec.label != "b0" || options.moonPhase == .differential) }
+        let fitted = fittedFrontGears(options)
         for gear in fitted.map(\.spec) where !inTrain.contains(gear.label) {
             lines.append(paleCircle(page(FrontGearLayout.center(of: gear.label).turned(b1Degrees), .front), gear.pitchRadius))
         }
