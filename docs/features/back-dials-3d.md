@@ -73,7 +73,7 @@ part of their own, "Saros fiducial marks, reconstructed", blue with the evidence
 
 **Engraving.** The renderer has no textures, so each engraved line is a thin dark strip,
 0.25 mm wide, lying 0.05 mm proud of the plate (`EngravingShape`). The Callippic dial's lines
-are pale, like its pointer.
+are pale; its pointer is the darker gray of the hypothetical pointers (`darkPaleBronze`, step 55).
 
 **Glyph marks.** Each glyph is drawn as lines of letters, top to bottom: Σ if lunar, Η if
 solar, then the index letter at the bottom [F2014 p.5] (`BackDialLayout.glyphMark`). The papers
@@ -180,7 +180,7 @@ brackets' sides at 8.8 mm, the deepest part of the back, which the Back Cover re
 of ([case.md](case.md)).
 
 **Colors.** Pointers and the spiral pointers' brackets are a darker bronze than the plate
-(`Material.darkBronze`; the head caps, their pins and the shafts' ends are plain bronze): the renderer
+(`Material.darkBronze`, but the hypothetical Callippic pointer's `darkPaleBronze`; the head caps, their pins and the shafts' ends are plain bronze): the renderer
 casts no shadows, and bronze on bronze showed only as a thin edge. Engraved lines are a dark
 matte brown (`Material.engraving`). Hypothetical parts are pale bronze, and the window's legend
 reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-view.md)).

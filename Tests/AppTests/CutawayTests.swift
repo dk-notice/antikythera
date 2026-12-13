@@ -127,7 +127,7 @@ import simd
         let uncut = try image("")
         #expect(cutPixels(uncut) == 0)
         #expect(cutPixels(try image("--cutaway half")) > 1000)
-        #expect(cutPixels(try image("--cutaway quarter --cut-angle 45 --plates none --evidence on")) > 100)
+        #expect(cutPixels(try image("--cutaway quarter --cut-angle 45 --plates none --colors evidence")) > 100)
         #expect(try image("--cutaway half --cut-open 0").bgraBytes == uncut.bgraBytes)
     }
 

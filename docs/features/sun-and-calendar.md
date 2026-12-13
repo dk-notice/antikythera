@@ -50,7 +50,7 @@ scripts/control.sh leap-step auto
 
 The replies: `leap-step manual, last set -0204-05-12 13:21:00 UT`, `calendar ring set right at
 -0194-09-01 00:00:00 UT`, `leap-step automatic`, and in automatic `leap step is automatic: the
-ring steps by itself`. View → Step Calendar Ring does what `step-ring` does, and an orange line
+ring steps by itself`. Mechanism → Step Calendar Ring does what `step-ring` does, and an orange line
 under the date says how many days the ring is off.
 
 ## How it works
@@ -126,7 +126,7 @@ begins on the plate, in day marks clockwise from 12 o'clock (365 to the turn).
 - The Egyptian day is taken from midnight UT. It began at dawn, and Alexandria is about 2 hours
   ahead of UT, so near the turn of a day the readout can name the day before or after.
 - Not verified by a test: the window's orange line saying how far the ring is off and the
-  View → Step Calendar Ring menu item (enabled only in manual). `capture` leaves out the window's
+  Mechanism → Step Calendar Ring menu item (enabled only in manual). `capture` leaves out the window's
   text and menus, so these need checking by hand.
 
 ## Decisions

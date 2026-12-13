@@ -54,7 +54,7 @@ scripts/control.sh step-ring            # make the intercalations due: set the r
 
 Replies: `calendar-ring 354 days, lunar (Budiselic et al. 2020, supported by Woan & Bayley 2024:
 a correction to the 2021 model)`, and `calendar-ring 365 days, Egyptian civil (2021 model)`. Under the manual setting, an
-orange line in the window's corner says how many months the ring is off. View → Step Calendar Ring
+orange line in the window's corner says how many months the ring is off. Mechanism → Step Calendar Ring
 does what `step-ring` does.
 
 The by-hand setting (`--leap-step`, `leap-step`, `step-ring`) is one setting for whichever ring is

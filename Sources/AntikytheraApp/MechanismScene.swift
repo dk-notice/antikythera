@@ -52,8 +52,8 @@ final class MechanismScene {
     /// slides back to leave its slot in the wall (the exploded view draws it back, step 44).
     private let backCoverBolts: [(part: Part, name: String, back: SIMD3<Float>)]
     /// The four long inscriptions, each with its plate, in each language (steps 27i, 27j): its
-    /// letters on the bronze, and the ones the editors restored, drawn only with the evidence
-    /// view's tint on (step 27e), where they stand in the places the lost letters had.
+    /// letters on the bronze, and the ones the editors restored, drawn only in the Bronze and By
+    /// Evidence looks (`EvidenceView.restoresLetters`, steps 27e, 55), where they stand in the places the lost letters had.
     private let inscriptions: [Plate: (name: String, parts: [LetteringLanguage: (plain: Part, restored: Part)])]
     /// The back dials' words, the eclipse glyphs' and the rest, in each language (step 27h):
     /// drawn with the back plate, in the language shown.
@@ -223,7 +223,7 @@ final class MechanismScene {
         }
         backDialWords = words
         // The long inscriptions, each in Greek (its read letters, and its restored ones for the
-        // tint, step 27e) and in English, the editions' translations (steps 27i, 27j), whose lines
+        // Bronze and By Evidence looks, steps 27e, 55) and in English, the editions' translations (steps 27i, 27j), whose lines
         // carry their restored letters as `lost`.
         func inscription(_ name: String, z: Double, greek: ((InscriptionLetter) -> Bool) -> [Lettering],
                          english: ((String, Double) -> ClosedRange<Double>) -> [Lettering]) throws
@@ -348,7 +348,7 @@ final class MechanismScene {
                     train: Trains.Output? = nil, exploded: ExplodedView, labels: Bool = false,
                     lettering: LetteringLanguage = .greek, only filter: PartFilter = .all) -> [ScenePart] {
         func drawn(at moment: Moment) -> [ScenePart] {
-            self.parts(at: moment, plates: shown, options: options, train: train, restored: evidence.tint,
+            self.parts(at: moment, plates: shown, options: options, train: train, restored: evidence.restoresLetters,
                        lettering: lettering).filter(evidence.shows)
         }
         var parts = drawn(at: moment)
@@ -403,7 +403,7 @@ final class MechanismScene {
     private var trainParts: (train: Trains.Output, options: ReconstructionOptions, names: Set<String>)?
 
     /// Every part drawn at `moment`, with its class; with `restored`, the inscriptions' restored
-    /// letters too (the evidence view's tint, step 27e); the dials' words in `lettering` (step 27h).
+    /// letters too (the Bronze and By Evidence looks, steps 27e, 55); the dials' words in `lettering` (step 27h).
     func parts(at moment: Moment, plates shown: Set<Plate> = Plate.shownByDefault,
                options: ReconstructionOptions = .standard, restored: Bool = false,
                lettering: LetteringLanguage = .greek) -> [ScenePart] {

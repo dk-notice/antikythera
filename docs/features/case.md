@@ -47,7 +47,7 @@ the plate in its moulding over the dial, the Parapegma Plates open above and bel
 .build/release/Antikythera --render side.png --view side --plates back,front,circular,display,main                         # the gearing from the side, case hidden
 scripts/control.sh plates back,front,circular,display,main                                                                # a running window: hide the case
 .build/release/Antikythera --render covers.png --date -204-08-12T13:21 --view front --plates back,front,circular,display,main,case,dome,front-cover --size 960x600   # the second picture
-scripts/control.sh plates back,front,circular,display,main,case,front-cover,back-cover                                    # a running window: both covers on
+scripts/control.sh plates back,front,circular,display,main,case,dome,front-cover,back-cover                               # a running window: both covers on
 ```
 
 In the window: View → Plates → Case, Front Cover, Back Cover. Hiding the case hides the walls,

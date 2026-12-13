@@ -24,9 +24,10 @@ import Mechanism
 ///                          millimeters, and the point looked at in millimeters from b1's center
 ///                          (b1's center if left out; what dragging, scrolling and shift-dragging
 ///                          in the window do)
-///     plates <list>|none   which plates to draw: front, back, circular, display, main, case, front-cover, back-cover, comma-separated
-///     evidence on|off      tint every part by its evidence: survives, reconstructed or
-///                          hypothetical (`EvidenceView`)
+///     plates <list>|none   which plates to draw, comma-separated (`Plate.names`)
+///     colors bronze|marked|evidence   every part in bronze, hypothetical parts pale (the
+///                          default), or every part by its evidence: survives, reconstructed or
+///                          hypothetical (`EvidenceView.Colors`)
 ///     hypothetical shown|hidden   draw or leave out every hypothetical part (the evidence-only
 ///                          preset)
 ///     labels on|off        stamp each gear's, plate's and bracket's name and source on it (`GearLabels`, `PartLabels`)
@@ -97,8 +98,7 @@ enum ControlCommand: Equatable {
     case view(OrbitCamera.View)
     case camera(OrbitCamera)
     case plates(Set<Plate>)
-    /// True: tinted.
-    case evidence(Bool)
+    case colors(EvidenceView.Colors)
     /// True: shown.
     case hypothetical(Bool)
     /// True: each gear labelled.
@@ -140,7 +140,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates front,back,circular,display,main,case,dome,front-cover,back-cover|none, evidence on|off, hypothetical shown|hidden, labels on|off, lettering greek|english, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, knob wood|bronze, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates \(Plate.usageList), colors bronze|marked|evidence, hypothetical shown|hidden, labels on|off, lettering greek|english, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, knob wood|bronze, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -197,11 +197,11 @@ enum ControlCommand: Equatable {
                 return .failure(CommandError("plates needs a list of \(Plate.names)"))
             }
             return .success(.plates(plates))
-        case "evidence":
-            guard let tint = LaunchOptions.onOff(argument) else {
-                return .failure(CommandError("evidence needs on or off"))
+        case "colors":
+            guard let colors = EvidenceView.Colors(rawValue: argument) else {
+                return .failure(CommandError("colors needs bronze, marked or evidence"))
             }
-            return .success(.evidence(tint))
+            return .success(.colors(colors))
         case "hypothetical":
             guard let shown = LaunchOptions.shownHidden(argument) else {
                 return .failure(CommandError("hypothetical needs shown or hidden"))

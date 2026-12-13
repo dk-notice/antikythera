@@ -93,7 +93,7 @@ The Front Cover's English is 1.7 mm, not the Greek's 2.0: its lines are 0.6 mm a
 comma's tail (0.32 of the capitals' height below them) over a parenthesis (0.17 above) on the next
 line touches at 2.0 (`FrontCoverInscription.englishLetterHeight`). Mechanism can't read fonts, so
 the scene passes in `LetteringShape.inkExtent`. `MechanismScene` builds all four inscriptions in
-both languages at launch, with their restored letters for the tint, and draws the language the
+both languages at launch, with their restored letters for the Bronze and By Evidence looks, and draws the language the
 setting picks.
 
 **The English is the editions'**, with only these changes, each in a comment by its table:

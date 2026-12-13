@@ -74,34 +74,6 @@ the papers, gave steps 28, 29, 34, 35, 37 and 45.
 What's left before strangers use it (owner, 2026-12-10): clearer views, honest exports, no
 half-built setting, every Apple silicon Mac, then the checks and the first public release.
 
-- **55 — The views reworked** (owner, 2026-12-10), after 27h so it groups every view and
-  setting there is:
-  - **Colors: Bronze, Mark Hypothetical, By Evidence**, one choice replacing Tint by Evidence.
-    Bronze is new: every part in bronze, the machine as it might have looked new, with a short
-    note in the window's corner while it is on ("Hypothetical parts shown in bronze") and the
-    inscriptions' restored letters drawn, as a complete machine had them (owner, 2026-12-10,
-    widening that day's "restored letters with the tint only"); they are the restored-letter
-    meshes the tint already shows, in their places, so no letter moves (step 53's lock).
-    Mark Hypothetical, today's look,
-    stays the default. By Evidence is today's three tints.
-  - **Hypothetical Parts: Show or Hide**, as today; Mark Hypothetical greyed out while they are
-    hidden, as it then looks the same as Bronze.
-  - **The View menu in groups:** Front, Back and Side (⌘1–⌘3); Colors and Hypothetical Parts;
-    Plates, One Train, Labels; Exploded View, Cutaway; the Settings panel and the control bar.
-  - **A Mechanism menu** for actions on the machine, out of the View menu: Now, Epoch, a day,
-    month or year back and forward, run and stop, Reset Spiral Pointers, Step Calendar Ring.
-  - **The Settings panel in two tabs,** View and Mechanism (the reconstruction options, unchanged).
-  - Each a command, on the command line and the control channel too; to settle in its proposal:
-    the `colors` command's name and what becomes of `evidence on|off` and `--evidence`.
-  - With it, two small fixes:
-    - The Callippic pointer (2026-12-08, step 21's outside review): `BackDialPointers.swift`
-      draws it `.paleBronze`, where the front's hypothetical pointers (true Sun, Dragon Hand,
-      lunar-day) are `.darkPaleBronze`. Make it `.darkPaleBronze`, and show the owner the changed
-      `back-quarter-year` reference image before re-approving it.
-    - The dome in every list of plates (2026-12-10, docs tidy and an outside review):
-      `Plate.earthDome` (`dome`) works, but `scripts/control.sh`'s help, `README.md`'s View
-      bullet and `docs/features/case.md`'s `control.sh` sample line leave it out. Build the
-      usage and help lists from `Plate.allCases`, as `Plate.names` already is.
 - **56 — Credit and disclosure on exports** (owner, 2026-12-09; before v1.0, owner, 2026-12-10,
   as step 55's Bronze look shows hypothetical parts unmarked): a credit line under the date caption on `--render` stills and `--video` frames, up to three short lines, all generated from
   data:
@@ -444,6 +416,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 52 | The CT redraws: Spokes B and D at Price's 17.3 mm; the short pillars at their places on Fragment A's CT, the Strap kept 25.3 mm; b1's brackets with their feet, rivets, uprights and 1.4 mm lips; the spacer under d2 round its own center, open 141°; Fragment D's arbor 4.6 mm round and rivets 11.9 mm out; the spiral pointers' guiding pin 0.75 × 2.2 mm (`CTRedrawsTests`; [frame.md](features/frame.md), [front-gearing.md](features/front-gearing.md), [main-drive-wheel.md](features/main-drive-wheel.md), [back-dials-3d.md](features/back-dials-3d.md)) |
 | 53 | The design lock: every drawn part's place, size, triangles and volume in a generated manifest, at the epoch and under each setting that changes what is drawn (`--design-manifest`); `DesignLockTests` fails when the drawn model differs; the `design-lock` tag ([design-lock.md](features/design-lock.md)) |
 | 54 | Batch-end checks, kept lean (owner, 2026-12-12): the code and docs changed since v0.5 read, two tests added from the review, `state.md` trimmed; `v0.6` released |
+| 55 | The views reworked: View → Colors (Bronze, with the restored letters; Mark Hypothetical, the default; By Evidence), `colors` and `--colors` in place of `evidence` and `--evidence`; the View menu in groups, a Mechanism menu, the Settings panel in View and Mechanism tabs; the Callippic pointer in the hypothetical pointers' dark shade; the dome in every plate list ([evidence-view.md](features/evidence-view.md), [window-and-commands.md](features/window-and-commands.md)) |
 
 ## Batch-end checks
 

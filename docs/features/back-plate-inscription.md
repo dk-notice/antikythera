@@ -47,8 +47,8 @@ Where IJ2019 corrects the engraver (line 10's Θραικί⟨ου⟩ for the pla
 **In English** (Lettering → English, step 27i), each ordinary line is the matching line of
 IJ2019's translation [IJ2019 §2.2, pp.476–477], drawn where its Greek line stands. The translation
 breaks words where the Greek lines break, so the English does too. As in Greek, the plain look
-draws only what the edition reads, and the tint adds the letters it restores (its square
-brackets) in blue:
+draws only what the edition reads; By Evidence adds the letters it restores (its square
+brackets) in blue, and Bronze in plain engraving:
 
 | Line | IJ2019's translation | Drawn (plain) |
 |---|---|---|
@@ -190,7 +190,7 @@ launch and draws the one the setting picks.
 
 ## Known limits
 
-- The restored letters show only in the evidence view's tint ([evidence-view.md](evidence-view.md)).
+- The restored letters show only in the Bronze and By Evidence looks ([evidence-view.md](evidence-view.md)).
   The lost lunar paragraphs on the plate's left side and upper right corner aren't drawn: no
   edition restores them.
 - In English, a line's read and restored words are as the translation brackets them, which needn't
@@ -226,9 +226,9 @@ launch and draws the one the setting picks.
   from its edition and apparatus, pp. 476–483; where it corrects the engraver's wording, the
   plate's letters are drawn. (Step 27d.)
 - Only surviving letters drawn in the plain look, each in its own place, gaps as wide as the
-  restorations; the evidence view's tint adds the restored letters in those gaps (step 27e).
+  restorations; By Evidence adds the restored letters in those gaps (step 27e), and Bronze too (step 55).
   (Step 25b.)
-- Line 0 typed with IJ2019's restoration, drawn only by the tint, placed a spacing above line 1 at
+- Line 0 typed with IJ2019's restoration, drawn only in the Bronze and By Evidence looks, placed a spacing above line 1 at
   the block's fitted spacing, and starting at line 1's drawn start, from which it stands out
   (owner, 2026-12-10; steps 27e, 27g).
 - Lines placed from Iversen's drawing [IJ2019 Fig. 1]: each line's start as drawn, held off the

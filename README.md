@@ -82,21 +82,32 @@ out; steps the date a day, a month or a year either way; takes a typed date (`20
 days); and runs the mechanism on, forwards or backwards, from an hour to a year a second. Keys:
 ←/→ a day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, shift-drag or right-drag to pan, scroll or pinch to zoom.
 
-- **Settings:** the bar's Settings button, or View → Show Settings (⌃⌘I), opens a panel with
-  every reconstruction option (the leap step, the spiral pointers' reset and the Dragon Hand, the
-  2021 model's; then, under Alternative reconstructions, closed at first, the calendar ring, the
-  Moon phase gearing, the Moon phase cylinder, the planets' calibration and faithful or re-anchored time), one train shown
-  alone, the exploded view, the cutaway, the evidence view, the labels, the lettering and the
-  plates, each labelled hypothetical or a correction where it is one. The window keeps the
-  reconstruction options, the evidence view, the labels, the lettering and the plates for the next launch (the train, the
-  exploded view and the cutaway open fresh); Restore Defaults puts them back.
-- **By hand:** with the spiral pointers' reset or the calendar ring's leap step set to manual,
-  View → Reset Spiral Pointers (⇧⌘R) and View → Step Calendar Ring do what the original's user
-  did; the date label says when one is due.
-- **View:** View → Plates shows or hides the front and back plates, the Circular Plate, the Main
-  Plate, the front's ring display and the case, and puts on the Front and Back Covers; View → Tint by Evidence colors each part bronze (survives), blue
-  (reconstructed) or pale (hypothetical), and adds the inscriptions' restored letters in blue; View → Hide Hypothetical Parts leaves only what the
-  evidence supports; View → Show Train shows one output's train alone, from the crank; View → Exploded View (⌥⌘X) pulls the layers apart; View → Cutaway (⌥⌘K) cuts a wedge away (half at first); View → Labels (⌥⌘L) stamps each gear's name, teeth and source on it, and each plate's and bracket's name and source; View → English Lettering engraves the dials' words and the four long inscriptions in English, as the editions translate them ([lettering](docs/features/english-lettering.md)); View → Hide Control Bar (⌥⌘B) clears the view.
+- **Settings:** the bar's Settings button, or View → Show Settings (⌃⌘I), opens a panel in two
+  tabs. View: the colors, the plates, one train shown alone, the labels, the lettering, the
+  exploded view and the cutaway. Mechanism: every reconstruction option (the leap step, the
+  spiral pointers' reset, the Dragon Hand and the crank knob, the 2021 model's; then, under
+  Alternative reconstructions, closed at first, the calendar ring, the Moon phase gearing, the
+  Moon phase cylinder, the planets' calibration and faithful or re-anchored time), each labelled
+  hypothetical or a correction where it is one. The window keeps the reconstruction options, the
+  colors, the labels, the lettering and the plates for the next launch (the train, the exploded
+  view and the cutaway open fresh); Restore Defaults puts them back.
+- **Mechanism menu:** Now, Epoch, a day, month or year back or forward, Run or Stop. With the
+  spiral pointers' reset or the calendar ring's leap step set to manual, Mechanism → Reset Spiral
+  Pointers (⇧⌘R) and Mechanism → Step Calendar Ring do what the original's user did; the date
+  label says when one is due.
+- **View menu:** Front, Back and Side (⌘1–⌘3). View → Colors picks Bronze (every part in bronze,
+  as the machine might have looked new, with the inscriptions' restored letters), Mark
+  Hypothetical (hypothetical parts pale, the default) or By Evidence (bronze survives, blue is
+  reconstructed, pale is hypothetical, the restored letters in blue); View → Hypothetical Parts →
+  Hide leaves only what the evidence supports. View → Plates shows or hides the front and back
+  plates, the Circular Plate, the Main Plate, the front's ring display, the case and the Earth's
+  dome, and puts on the Front and Back Covers; View → Show Train shows one output's train alone,
+  from the crank; View → Labels (⌥⌘L) stamps each gear's name, teeth and source on it, and each
+  plate's and bracket's name and source; View → English Lettering engraves the dials' words and
+  the four long inscriptions in English, as the editions translate them
+  ([lettering](docs/features/english-lettering.md)); View → Exploded View (⌥⌘X) pulls the layers
+  apart; View → Cutaway (⌥⌘K) cuts a wedge away (half at first); View → Hide Control Bar (⌥⌘B)
+  clears the view.
 - **Movies:** File → Export Video (⌘E) makes a movie of a date range ([Video](docs/features/video.md)).
 
 Dates are UT, on the Julian calendar before 15 October 1582; years are astronomical (205 BC is
@@ -131,7 +142,7 @@ scripts/control.sh date 2026-12-06T18:30                   # ...sent to it from 
 The settings for the readout, pictures and movies are `--calendar-ring`, `--leap-step`,
 `--pointer-reset`, `--moon-phase`, `--planet-calibration`, `--dragon-hand` and `--anchor` (with their
 companions `--last-leap-step`, `--last-reset` and `--sun-distance`);
-pictures and movies also take `--moon-cylinder`, `--knob`, `--plates`, `--train`, `--explode`, `--cutaway`, `--evidence`, `--hypothetical`, `--labels` and `--lettering`, and pictures `--parts` ([single parts](docs/features/single-parts.md)). Options given at launch count for that launch only;
+pictures and movies also take `--moon-cylinder`, `--knob`, `--plates`, `--train`, `--explode`, `--cutaway`, `--colors`, `--hypothetical`, `--labels` and `--lettering`, and pictures `--parts` ([single parts](docs/features/single-parts.md)). Options given at launch count for that launch only;
 `--defaults` opens the window with the defaults and keeps nothing
 ([commands](docs/features/window-and-commands.md)).
 

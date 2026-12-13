@@ -135,7 +135,7 @@ papers behind them), see [research.md](research.md).
   (the planet trains, the Dragon Hand, the Callippic gearing).
 - **Evidence class:** each drawn part is one of three (`Evidence`): it **survives** (some of it is
   in the fragments), it is **reconstructed** (lost, but the evidence requires it, such as m3, n1
-  and n3, or the Strap), or it is **hypothetical**. The evidence view tints or hides parts by class
+  and n3, or the Strap), or it is **hypothetical**. The evidence view colors parts by class (By Evidence) or hides the hypothetical ones
   ([features/evidence-view.md](features/evidence-view.md)).
 - **Connection:** what drives a drawn part (fixed, by hand, a meshing gear, a part it turns with,
   a pin in its slot) and what holds it, by the part's name (`Connections`); where nothing drawn

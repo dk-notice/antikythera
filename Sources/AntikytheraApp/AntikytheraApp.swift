@@ -75,36 +75,97 @@ struct AntikytheraApp: App {
                 }
             }
             CommandGroup(after: .toolbar) {
-                if case .success(let viewer) = viewer {
-                    Button(viewer.settingsShown ? "Hide Settings" : "Show Settings") { viewer.settingsShown.toggle() }
-                        .keyboardShortcut("i", modifiers: [.command, .control])
-                    Button(viewer.barShown ? "Hide Control Bar" : "Show Control Bar") { viewer.barShown.toggle() }
-                        .keyboardShortcut("b", modifiers: [.command, .option])
-                    PlatesMenu(viewer: viewer)
-                    Menu("Show Train") { TrainPicker(viewer: viewer).pickerStyle(.inline).labelsHidden() }
-                    Toggle("Exploded View", isOn: Binding(get: { viewer.exploded.amount > 0 },
-                                                          set: { _ = try? viewer.perform(.explode(ExplodedView(amount: $0 ? 1 : 0))) }))
-                        .keyboardShortcut("x", modifiers: [.command, .option])
-                    Toggle("Cutaway", isOn: Binding(get: { viewer.cutaway.open > 0 },
-                                                    set: { _ = try? viewer.perform(.cutaway(kind: $0 ? viewer.cutaway.kind : nil, angle: nil, open: nil)) }))
-                        .keyboardShortcut("k", modifiers: [.command, .option])
-                    Toggle("Tint by Evidence", isOn: Binding(get: { viewer.evidence.tint },
-                                                             set: { _ = try? viewer.perform(.evidence($0)) }))
-                    Toggle("Hide Hypothetical Parts", isOn: Binding(get: { viewer.evidence.hidesHypothetical },
-                                                                    set: { _ = try? viewer.perform(.hypothetical(!$0)) }))
-                    Toggle("Labels", isOn: Binding(get: { viewer.labels }, set: { _ = try? viewer.perform(.labels($0)) }))
-                        .keyboardShortcut("l", modifiers: [.command, .option])
-                    Toggle("English Lettering", isOn: Binding(get: { viewer.lettering == .english },
-                                                              set: { _ = try? viewer.perform(.lettering($0 ? .english : .greek)) }))
-                    Button("Reset Spiral Pointers") { _ = try? viewer.perform(.reset) }
-                        .keyboardShortcut("r", modifiers: [.command, .shift])
-                        .disabled(viewer.options.pointerReset == .automatic)
-                    Button("Step Calendar Ring") { _ = try? viewer.perform(.stepRing) }
-                        .disabled(viewer.options.leapStep == .automatic)
-                }
+                if case .success(let viewer) = viewer { ViewMenu(viewer: viewer) }
+            }
+            CommandMenu("Mechanism") {
+                if case .success(let viewer) = viewer { MechanismMenu(viewer: viewer) }
             }
         }
     }
+}
+
+/// The View menu's own items, in groups (step 55): the faces; how parts are colored and whether
+/// the hypothetical ones show; what is drawn; the two ways of looking inside; the window's panel
+/// and bar. Each item runs a command through `Viewer.perform`, as the control channel does.
+private struct ViewMenu: View {
+    let viewer: Viewer
+
+    var body: some View {
+        Button("Front") { run(.view(.front)) }.keyboardShortcut("1", modifiers: .command)
+        Button("Back") { run(.view(.back)) }.keyboardShortcut("2", modifiers: .command)
+        Button("Side") { run(.view(.side)) }.keyboardShortcut("3", modifiers: .command)
+        Divider()
+        Menu("Colors") { ColorsChoice(viewer: viewer) }
+        Menu("Hypothetical Parts") {
+            Toggle("Show", isOn: Binding(get: { !viewer.evidence.hidesHypothetical }, set: { _ in run(.hypothetical(true)) }))
+            Toggle("Hide", isOn: Binding(get: { viewer.evidence.hidesHypothetical }, set: { _ in run(.hypothetical(false)) }))
+        }
+        Divider()
+        PlatesMenu(viewer: viewer)
+        Menu("Show Train") { TrainPicker(viewer: viewer).pickerStyle(.inline).labelsHidden() }
+        Toggle("Labels", isOn: Binding(get: { viewer.labels }, set: { run(.labels($0)) }))
+            .keyboardShortcut("l", modifiers: [.command, .option])
+        Toggle("English Lettering", isOn: Binding(get: { viewer.lettering == .english },
+                                                  set: { run(.lettering($0 ? .english : .greek)) }))
+        Divider()
+        Toggle("Exploded View", isOn: Binding(get: { viewer.exploded.amount > 0 },
+                                              set: { run(.explode(ExplodedView(amount: $0 ? 1 : 0))) }))
+            .keyboardShortcut("x", modifiers: [.command, .option])
+        Toggle("Cutaway", isOn: Binding(get: { viewer.cutaway.open > 0 },
+                                        set: { run(.cutaway(kind: $0 ? viewer.cutaway.kind : nil, angle: nil, open: nil)) }))
+            .keyboardShortcut("k", modifiers: [.command, .option])
+        Divider()
+        Button(viewer.settingsShown ? "Hide Settings" : "Show Settings") { viewer.settingsShown.toggle() }
+            .keyboardShortcut("i", modifiers: [.command, .control])
+        Button(viewer.barShown ? "Hide Control Bar" : "Show Control Bar") { viewer.barShown.toggle() }
+            .keyboardShortcut("b", modifiers: [.command, .option])
+    }
+
+    private func run(_ command: ControlCommand) { _ = try? viewer.perform(command) }
+}
+
+/// The three looks as checked items, in the View menu and the Settings panel (step 55). Mark
+/// Hypothetical is greyed out while hypothetical parts are hidden, as it then looks like Bronze
+/// (owner, 2026-12-10).
+struct ColorsChoice: View {
+    let viewer: Viewer
+
+    var body: some View {
+        ForEach(EvidenceView.Colors.allCases, id: \.self) { colors in
+            Toggle(colors.label, isOn: Binding(get: { viewer.evidence.colors == colors },
+                                               set: { _ in _ = try? viewer.perform(.colors(colors)) }))
+                .disabled(colors == .marked && viewer.evidence.hidesHypothetical)
+        }
+    }
+}
+
+/// The Mechanism menu (step 55): actions on the machine rather than on the view. The arrow keys
+/// and space do the day and month steps and Run/Stop in the window (`DateKeys`); the menu gives
+/// them no key of its own, so typing in the date field keeps its arrows.
+private struct MechanismMenu: View {
+    let viewer: Viewer
+
+    var body: some View {
+        Button("Now") { run(.now) }
+        Button("Epoch") { run(.epoch) }
+        Divider()
+        ForEach([ControlCommand.StepUnit.day, .month, .year], id: \.self) { unit in
+            Button("\(unit.rawValue.capitalized) Back") { run(.step(count: -1, unit: unit)) }
+            Button("\(unit.rawValue.capitalized) Forward") { run(.step(count: 1, unit: unit)) }
+        }
+        Divider()
+        Button(viewer.running == nil ? "Run" : "Stop") {
+            run(viewer.running == nil ? .run(daysPerSecond: viewer.speed) : .stop)
+        }
+        Divider()
+        Button("Reset Spiral Pointers") { run(.reset) }
+            .keyboardShortcut("r", modifiers: [.command, .shift])
+            .disabled(viewer.options.pointerReset == .automatic)
+        Button("Step Calendar Ring") { run(.stepRing) }
+            .disabled(viewer.options.leapStep == .automatic)
+    }
+
+    private func run(_ command: ControlCommand) { _ = try? viewer.perform(command) }
 }
 
 /// View → Plates: a checkbox for each plate. Each click runs the `plates` command, as the control
@@ -141,15 +202,15 @@ private struct MomentLabel: View {
             // Cut, not rounded, so 359.999° never reads 360.00°.
             Text("b1 \(String(format: "%.2f", (degrees * 100).rounded(.down) / 100))°")
             if let waiting = Self.resetNeeded(viewer.dials) {
-                Text("Reset needed: \(waiting) (View → Reset Spiral Pointers)")
+                Text("Reset needed: \(waiting) (Mechanism → Reset Spiral Pointers)")
                     .foregroundStyle(.orange)
             }
             if viewer.options.calendarRing == .egyptian365, viewer.calendarRing.stepsDue != 0 {
-                Text("Calendar ring off by \(abs(viewer.calendarRing.stepsDue)) day(s) (View → Step Calendar Ring)")
+                Text("Calendar ring off by \(abs(viewer.calendarRing.stepsDue)) day(s) (Mechanism → Step Calendar Ring)")
                     .foregroundStyle(.orange)
             }
             if viewer.options.calendarRing == .lunar354, viewer.lunarRing.intercalationsDue != 0 {
-                Text("Lunar ring off by \(abs(viewer.lunarRing.intercalationsDue)) month(s) (View → Step Calendar Ring)")
+                Text("Lunar ring off by \(abs(viewer.lunarRing.intercalationsDue)) month(s) (Mechanism → Step Calendar Ring)")
                     .foregroundStyle(.orange)
             }
             if let train = viewer.train {

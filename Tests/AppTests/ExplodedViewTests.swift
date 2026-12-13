@@ -23,7 +23,7 @@ import simd
     static func shapes(_ scene: MechanismScene, _ renderer: FrameRenderer, at moment: Moment, options: ReconstructionOptions,
                        train: Trains.Output?, amount: Double) -> [(name: String, before: ExplodedView.Solid, after: ExplodedView.Solid, stretch: Float)] {
         // With the tint, so the inscriptions' restored letters come apart too (step 27e).
-        let parts = scene.shownParts(at: moment, plates: Set(Plate.allCases), options: options, evidence: EvidenceView(tint: true),
+        let parts = scene.shownParts(at: moment, plates: Set(Plate.allCases), options: options, evidence: EvidenceView(colors: .evidence),
                                      train: train, exploded: .assembled)
         let exploded = ExplodedView(amount: amount).parts(parts, bounds: renderer.bounds)
         return zip(parts, exploded).map {
