@@ -66,7 +66,7 @@ itself (step 55). Every item runs the command beside it.
 |---|---|---|
 | View | Front (⌘1), Back (⌘2), Side (⌘3) | `view front\|back\|side` |
 | View | Colors: Bronze, Mark Hypothetical, By Evidence; Hypothetical Parts: Show, Hide ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
-| View | Plates, Show Train, Labels (⌥⌘L), English Lettering, Ambient Occlusion ([lighting.md](lighting.md)) | `plates …`, `train …`, `labels on\|off`, `lettering greek\|english`, `occlusion on\|off` |
+| View | Plates, Show Train, Labels (⌥⌘L), English Lettering, Ambient Occlusion, Shadows ([lighting.md](lighting.md)) | `plates …`, `train …`, `labels on\|off`, `lettering greek\|english`, `occlusion on\|off`, `shadows on\|off` |
 | View | Exploded View (⌥⌘X), Cutaway (⌥⌘K), the cut last picked (half at first) | `explode 1\|0`, `cutaway <last kind>\|off` |
 | View | Show Settings (⌃⌘I), Hide Control Bar (⌥⌘B) | none |
 | Mechanism | Now, Epoch | `now`, `epoch` |
@@ -105,7 +105,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
 | Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
 | Lettering | The dials' words and the four long inscriptions in Greek or English ([english-lettering.md](english-lettering.md)) | `lettering greek\|english` |
-| Light | Ambient occlusion, on by default ([lighting.md](lighting.md)) | `occlusion on\|off` |
+| Light | Ambient occlusion and Shadows, both on by default ([lighting.md](lighting.md)) | `occlusion on\|off`, `shadows on\|off` |
 | Exploded view | A slider from Assembled to Exploded ([exploded-view.md](exploded-view.md)); not kept between launches | `explode <0 to 1>` |
 | Cutaway | Cut: None, Half or Quarter; Facing, 0° to 360° in 15° steps ([cutaway-view.md](cutaway-view.md)); not kept between launches | `cutaway off\|half\|quarter [<angle> [<0 to 1>]]` |
 | *Mechanism tab:* | | |
@@ -151,7 +151,7 @@ one, and it comes from Freeth 2014 [F2014], the same lead author.
 
 ### Saved settings
 
-Each reconstruction option, the colors and hiding the hypothetical parts, the labels, the lettering, the ambient occlusion and the plates are kept for the next
+Each reconstruction option, the colors and hiding the hypothetical parts, the labels, the lettering, the ambient occlusion, the shadows and the plates are kept for the next
 launch, however it was changed (the panel, the menus or the control
 channel). The window opens with them; an option given on the command line replaces its saved
 value for that launch only, and isn't saved:
@@ -253,11 +253,11 @@ and orbits about the point panned to.
   `Viewer.perform`: dragging, panning and scrolling send `camera`, and the control channel sends any of
   them. `--render` and the window draw through the same `MechanismScene` and `FrameRenderer`.
 - **Drawing** (`FrameRenderer`, adapted from Lepine): each part is lit by the studio image, as
-  image-based lighting with Filament's material model, darkened by ambient occlusion
-  ([lighting.md](lighting.md)), into a high-range image with 4 samples a pixel; the samples are
+  image-based lighting with Filament's material model, darkened by ambient occlusion and shadowed
+  from the studio's three brightest lights ([lighting.md](lighting.md)), into a high-range image with 4 samples a pixel; the samples are
   averaged, tone-mapped (Khronos PBR Neutral) and blended over a dark gray background by how much
   of the pixel the parts cover. `--render` averages 8 such pictures, each shifted within the
-  pixel; the window and `capture` draw one. No part shadows or reflects another. Lepine's ray
+  pixel; the window and `capture` draw one. No part reflects another. Lepine's ray
   tracing and depth of field were left out.
 - **Bronze** (`Material.bronze`): a metal of sRGB base color (0.74, 0.52, 0.30), roughness 0.3,
   chosen by eye. Hypothetical parts are `Material.paleBronze`, sRGB (0.70, 0.66, 0.60), roughness
@@ -285,7 +285,7 @@ and orbits about the point panned to.
   (`--connections`: [connections.md](connections.md))
 - `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`, `Material.swift`,
   `Camera.swift`, `OffscreenImage.swift`, `RenderScene.swift`, `GPUMesh.swift`, `Cut.swift` (the
-  cutaway's cut), the ambient occlusion and supersampling ([lighting.md](lighting.md)), and the studio
+  cutaway's cut), the ambient occlusion, shadows and supersampling ([lighting.md](lighting.md)), and the studio
   light (`StudioEnvironment.swift`, `Environment.metal`, `EnvironmentMapping.h`, the `.hdr` file
   in `Resources/`)
 - `scripts/control.sh`, `scripts/make-app.sh` (with `scripts/make-icon.swift`: [releases.md](releases.md))
@@ -358,7 +358,7 @@ and orbits about the point panned to.
   the hand resets). The Settings panel splits the same way, View and Mechanism, the reconstruction
   options unchanged. The Mechanism menu gives the steps and Run no keys, so the date field keeps
   its arrows.
-- Lepine's studio-lit drawing and its ambient occlusion are adapted; its ray tracing and depth of
+- Lepine's studio-lit drawing, its ambient occlusion and its shadow maps are adapted; its ray tracing and depth of
   field are not (owner, 2026-12-06; ray tracing under "Not scheduled" in `docs/plan.md`).
 - Edges smoothed by 4× multisampling rather than Lepine's temporal antialiasing: it needs no
   history between frames, so a window frame and `capture` are drawn the same way (step 1); a

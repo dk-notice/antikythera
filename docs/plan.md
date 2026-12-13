@@ -89,7 +89,7 @@ OK'd, 2026-12-13). So that the port stays possible, materials stay the renderer'
 metallic and roughness values, and the Renderer uses only Metal features WebGPU also has (a
 `CLAUDE.md` rule since step 59, "Architecture"). Each step times its GPU cost on the M4 Max and
 estimates an M1's, as no M1 is at hand (shadows and ambient occlusion cost GPU time); View →
-Ambient Occlusion is the fallback on a slow Mac. Under the
+Ambient Occlusion and View → Shadows are the fallbacks on a slow Mac. Under the
 design lock: materials and lighting change, no part's shape, size or place
 ([design-lock.md](features/design-lock.md)). Five steps before its checks.
 
@@ -101,15 +101,6 @@ design lock: materials and lighting change, no part's shape, size or place
   lettering when first shown; the second, done 2026-12-13, did the US spellings, the small
   hardening and the lighter docs (recommended, owner OK'd, 2026-12-13). The GPU-error flake
   stays a watched bug, not reproduced.
-- **60 — Shadows:** soft shadows from the studio's three bright lights (its softbox and two
-  lamps, found in the studio image as Lepine's shadow lights are), with percentage-closer soft
-  shadow maps, drawn again only when the parts move (the studio is fixed to the world). A
-  Shadows switch beside Ambient Occlusion, on by default, for a slow Mac. Contact shadows for
-  the face-to-face gears' edges only if the maps and the occlusion leave them flat (recommended,
-  owner OK'd, 2026-12-13). The window has no temporal averaging and draws one pass, so its soft
-  shadows need a fixed sample pattern; Lepine's pattern turned in each pixel suits only the
-  stills' 8 passes, or the window's shadow edges shimmer (step 59; recommended, owner OK'd,
-  2026-12-13).
 - **61 — Materials:** the bronze's color from measured colors of polished copper-tin alloys at
   4 and 6 % tin, bracketing the gears' bronze of about 5 % (Mödlinger et al. 2017), not chosen by
   eye; no published optical constants exist for that alloy (step 58; recommended, owner OK'd,
@@ -410,6 +401,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 57 | M1 and M2 Macs: the studio light decoded as half floats (exactly, measured), which every Apple GPU filters, on every Mac alike; the M3-only guard gone; `StudioLightTests`; the docs say Apple silicon; `v0.7` a pre-release for M1 and M2 testers (recommended, owner OK'd, 2026-12-13; [window-and-commands.md](features/window-and-commands.md), [releases.md](features/releases.md)) |
 | 58 | Materials research: the bronze (about 5 % tin, unleaded, hammered sheet annealed), the solder and iron pins, the turned arbors, the case's wood (species unknown) and measured colors of copper-tin alloys, with sources, in `docs/research.md`, "Materials and workmanship"; step 61 rewritten from it |
 | 59 | Ambient occlusion: screen-space GTAO with specular occlusion adapted from Lepine, 6 mm reach; on by default, off by View → Ambient Occlusion, the Settings panel, `--occlusion` or `occlusion` (recommended, owner OK'd, 2026-12-13); stills and movie frames averaged over 8 shifted passes; the gears face to face from behind told apart; split from the lighting step, shadows now step 60; the reflection capture dropped (owner, 2026-12-13) ([lighting.md](features/lighting.md)) |
+| 60 | Shadows: the studio's softbox and two lamps cast soft shadows by 4096² shadow maps with percentage-closer soft edges, adapted from Lepine; maps drawn again only when the parts move; one sample pattern in the window, turned per pixel in stills; on by default, off by View → Shadows, the Settings panel, `--shadows` or `shadows`; no contact shadows needed; dark bronze moved to step 61 (recommended, owner OK'd, 2026-12-13); the reference pictures drawn all bronze (owner, 2026-12-13) ([lighting.md](features/lighting.md)) |
 
 ## Batch-end checks
 
