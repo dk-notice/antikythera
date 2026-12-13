@@ -13,8 +13,8 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 Part 1 (steps 1–9) built a first working version; Part 2 improves it in batches.
 
 - **Batches:** themed batches of 3–5 steps, chosen with the owner from their wishes and
-  `docs/ideas.md` (marked "Planned: step N" there) and written here before they're built. After
-  a batch, the owner uses the result for a while; then the next batch's outline is re-read with
+  `docs/ideas.md` (a chosen idea moves here with its details, and leaves that file) and written
+  here before they're built. After a batch, the owner uses the result for a while; then the next batch's outline is re-read with
   them and adjusted. Later batches are outlines: their step numbers may change when written out.
 - **Numbering:** whole numbers, counting on from the last finished step; a finished step keeps
   its number. When a planned step splits, or one is added or moved, the plan's unbuilt steps are
