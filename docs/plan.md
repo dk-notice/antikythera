@@ -454,11 +454,12 @@ One line per batch: what came back and where it went. The detail is in each batc
   proven on a planted fault: every drawn part has an evidence class, every exploded-view anchor
   names a drawn part; Venus's and Mercury's disks turned with the options passed in), 3 parked
   under Tools in `docs/ideas.md` (one list of option sets; the design lock per piece and over
-  Carman & Di Cocco's ratio), 2 not taken. Docs read by 4 readers: 6 points, all corrected (three
-  depths and sizes left from before steps 42, 50 and 52, a spoke corner, the options' list).
+  Carman & Di Cocco's ratio), 2 not taken. Docs read by 4 readers: 6 points, all corrected (four
+  depths and sizes left from earlier steps, a spoke corner, the options' list).
   A full run 608 tests in 25.4 s, so no hunt for slow tests. `state.md` 370 → 286 lines (the
   batch's step lines, already in the table and on the feature pages, cut; the outside review's
-  steps moved to batch 6's text); `plan.md` 480 → 478. Accuracy unchanged. CORRECTIONS
+  steps moved to batch 6's text); `plan.md` 480 → 488. Accuracy unchanged. The check of
+  the corrections found 4 more, all fixed (two slips in this line, the changelog's case depth).
 - **Batch 5 (step 27k, 2026-12-10):** code review of the code since v0.4, 7 points: 5 fixed (the
   month in Metonic cell 226 now has the edition's line breaks, with a test; one engraving width;
   no ligatures; two stale comments), 1 parked (the bar's proportions, `docs/ideas.md`), 1 half

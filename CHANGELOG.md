@@ -10,7 +10,7 @@ the design locked. New since v0.5:
 
 - The back gearing where Fragment A's CT scan has it: arbors e, c, d and f moved to their places
   on the scan, each back gear at its own depth, every gear but b1 a solid disc as found, and the
-  Main Plate and back plate at their measured depths (the case is 6 mm shallower).
+  Main Plate and back plate at their measured depths.
 - Shafts and tubes at their sizes: one central arbor from b3 to the Moon pointer, every tube
   hollow, and the gearing between b1 and the Strap where the 2021 paper puts it.
 - The superior planets' gears at full size, in the 2021 model's order behind the Circular Plate.
