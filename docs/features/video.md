@@ -123,7 +123,7 @@ second movie while one is being written.
 - Stopping `--video` with Ctrl-C leaves its hidden `.<name>.partial.<ext>` file behind (an older
   file at the path is still untouched).
 - The caption shows the date only, not b1's angle or the window label's warnings.
-- No keyframed camera or date timeline (planned: `docs/plan.md`, step 76).
+- No keyframed camera or date timeline (planned: `docs/plan.md`, step 77).
 - Not verified: how the movies play in players other than QuickTime's decoder, and how the sheet
   feels to use. Quitting the window mid-export wasn't tried by hand (the code path is the same
   cancel). Exporting from the sheet itself (Export…, the save panel, the progress bar and Cancel)

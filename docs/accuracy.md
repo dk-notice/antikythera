@@ -20,7 +20,7 @@ had already reached its limit.
 | 1. Motion | 95 | Nothing published left to compare | Reached |
 | 2. Parts | 76 | Nothing: the design is locked | Stopped (design lock) |
 | 3. Guesses | 41 | Nothing: the design is locked | Stopped (design lock) |
-| 4. Coverage | 50 | Step 80 (the ZigZag eclipse times) | About 55 |
+| 4. Coverage | 50 | Step 81 (the ZigZag eclipse times) | About 55 |
 
 ### 1. Motion: what the dials read
 
@@ -103,11 +103,11 @@ phase cylinder as Wright found it. Exact planet calibration, re-anchored time an
 off are the app's own options, not other reconstructions, so they don't count here
 ([window-and-commands.md](features/window-and-commands.md#pure-2021-and-the-alternatives)).
 
-**Short of 100:** the ZigZag eclipse times (planned, step 80), the uneven zodiac, IJ2019's revised glyph scheme (`docs/ideas.md`), and the other front reconstructions:
+**Short of 100:** the ZigZag eclipse times (planned, step 81), the uneven zodiac, IJ2019's revised glyph scheme (`docs/ideas.md`), and the other front reconstructions:
 Wright's, Freeth & Jones 2012, Voulgaris et al.'s draconic gearing
 ([research.md](research.md#disputes-and-alternative-reconstructions)).
 
-**To raise it:** step 80, the ZigZag eclipse times. The uneven zodiac and the other
+**To raise it:** step 81, the ZigZag eclipse times. The uneven zodiac and the other
 reconstructions are not wanted, as they would add parts or markings to the locked design
 (owner, 2026-12-12). **Stop at about 55.**
 

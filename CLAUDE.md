@@ -219,7 +219,7 @@ packages, so there is nothing for a dependency audit.
 - **PTM reader** (`scripts/relight-ptm.swift`): our own reader for NYU's polynomial texture maps,
   run by hand on files from that archive. An accepted exception to "no decoder of our own"
   (recommended, owner OK'd, 2026-12-12): a research tool, not part of the app.
-- **Fonts:** read by Core Text today. Step 60's own TrueType reader for the bundled Aegean font
+- **Fonts:** read by Core Text today. Step 65's own TrueType reader for the bundled Aegean font
   is allowed (owner, 2026-12-12: "it's a font, let's be realistic about the risks"): the font
   ships with the app and never comes from a user.
 

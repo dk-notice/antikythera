@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.6 released. Batch 6, "Fidelity", done at step 54 (the design locked at 53; the docs pictures re-made in a light session, 2026-12-13); next is batch 7, "Ready for release", which ends with `v1.0`. The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
+**Status:** v0.1 to v0.6 released. Batch 6, "Fidelity", done at step 54 (the design locked at 53; the docs pictures re-made in a light session, 2026-12-13); batch 7, "Ready for release", closed at step 57 (`v0.7`); next is a light session, then batch 8, "Materials and light" (`v0.8`), then batch 9, the release (`v1.0`). The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
 
 ## How the batches work (Part 2)
 
@@ -21,16 +21,17 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
   the batches likewise (owner, 2026-12-10). Letters (`27k`) belong to steps already built.
 - **Tweaks and bugs:** one that belongs to a planned step is marked "Planned: step N" in
   `docs/tweaks.md` or `docs/bugs.md` and named in the step; the rest are done in light sessions
-  (`/light-step`): one is planned before v1.0's checks
-  (step 58); a batch's proposal can add one before its own.
+  (`/light-step`): one is planned before step 58; a batch's proposal can add one before its own.
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
   release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
   public release: the whole machine, frame, case and inscriptions included (owner, 2026-12-08).
   Part 1 was first tagged `v1.0`, then renamed `v0.1`.
-- **Order** (owner, 2026-12-08, revised 2026-12-10): ship early; show how the parts work together;
-  finish the machine; lock the design; then the release, the web version, Explained, Real
-  light, Film and the real sky (the lock in place of a second fidelity batch, so no part moves
-  once the release and the web version exist: owner, 2026-12-12). Why: the
+- **Order** (owner, 2026-12-08, revised 2026-12-10 and 2026-12-13): ship early; show how the
+  parts work together; finish the machine; lock the design; then materials and light, the
+  release, the web version, Explained, the fragments' scans, Film and the real sky (the lock in
+  place of a second fidelity batch, so no part moves once the release and the web version
+  exist: owner, 2026-12-12; materials and light before the release, so it and the web version
+  start from the finished look: owner, 2026-12-13). Why: the
   release pipeline was the riskiest unknown and every batch ships through it; the frame moved
   every depth on the back, so what depends on where parts sit (the scans, the lighting, the
   guide's spotlights) comes after it; guide mode describes dials the inscriptions batch draws; the
@@ -69,10 +70,28 @@ Steps 28 to 54 are done (table below); what each found is in its merge commit an
 feature pages. An outside review of fidelity to F2021 (2026-12-10), each finding checked against
 the papers, gave steps 28, 29, 34, 35, 37 and 45.
 
-### Batch 7 (v1.0) — Ready for release
+### Batch 7 (v0.7) — Ready for release
 
-What's left before strangers use it (owner, 2026-12-10): clearer views, honest exports, no
-half-built setting, every Apple silicon Mac, then the checks and the first public release.
+What was left before strangers use it (owner, 2026-12-10): clearer views, honest exports, no
+half-built setting, every Apple silicon Mac. Steps 55 to 57 are done (table below), shipped as
+the `v0.7` and `v0.7.1` pre-releases. The batch closed there when materials and lighting moved
+before the release (owner, 2026-12-13); its checks and `v1.0` became batch 9, and its
+batch-end checks fold into batch 8's.
+
+### Batch 8 (v0.8) — Materials and light
+
+Moved before the release and the web version (owner, 2026-12-13), from the "Real light" batch
+that came after them, so the first public release and the web version start from the finished
+look. Without ray tracing, so the web version can light the same later (owner, 2026-12-10):
+WebGPU has no hardware ray tracing, and Lepine's ray tracer stays under "Not scheduled" as a
+possible Mac-only extra. Built on the Mac only; step 67 ports it to WebGPU (recommended, owner
+OK'd, 2026-12-13). So that the port stays possible, materials stay the renderer's color,
+metallic and roughness values, and step 59 first adds a `CLAUDE.md` rule for the Renderer
+(moved here from step 63): only Metal features WebGPU also has (no tile shaders or imageblocks,
+memoryless targets, programmable blending, mesh shaders, MetalFX or MPS). Each step checks the
+window still moves smoothly on an M1 (shadows and ambient occlusion cost GPU time). Under the
+design lock: materials and lighting change, no part's shape, size or place
+([design-lock.md](features/design-lock.md)). Four steps before its checks.
 
 - **A light session before step 58** (owner, 2026-12-10), `/light-step`, not a numbered step:
   what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
@@ -80,22 +99,46 @@ half-built setting, every Apple silicon Mac, then the checks and the first publi
   bugs, lighter docs). Split in two (recommended, owner OK'd, 2026-12-13): the first, done
   2026-12-13, fixed the two label-ordering bugs, the idle window's redrawing and built the
   lettering when first shown; the second does the US spellings, the small hardening and the
-  lighter docs. The GPU-error flake stays a watched bug, not reproduced.
-- **58 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
+  lighter docs, before this batch (recommended, owner OK'd, 2026-12-13). The GPU-error flake
+  stays a watched bug, not reproduced.
+- **58 — Materials research:** what the parts were made of and how, added to
+  `docs/research.md` with source tags: the alloy (to check: Price 1974, a simple tin bronze,
+  cold-worked; Voulgaris et al. 2018, three alloys of copper, tin and lead, and which parts of
+  Fragment A differ), how plates and teeth were worked, the case's wood. The papers named here
+  come from a planning chat and are checked before anything relies on them.
+- **59 — Lighting:** ambient occlusion with specular occlusion; a key light found from the
+  studio image, with a soft shadow map (then `darkBronze`, which exists only because nothing
+  casts shadows, reconsidered); a reflection capture from the mechanism's center, so bronze
+  reflects bronze; many shifted frames combined for `--render` and video. Checked with it: gears
+  lying face to face told apart (step 34, 2026-12-11; recommended, owner OK'd, 2026-12-12): with
+  every gear but b1 solid and the same bronze, a gear on top of a larger one shows only by its
+  edge from straight behind; the contact shadows and ambient occlusion should mark that edge.
+- **60 — Materials:** the bronze's color from published optical constants for step 58's alloy, not
+  chosen by eye; finishes drawn by the shaders from how each part was made (plates hammered then
+  scraped, teeth filed, oiled wood grain, lapis's gold veins, turquoise's matrix), in coordinates
+  that turn with the part; no lathe marks, as the evidence is cold-worked sheet and hand-cut
+  teeth; small per-part variation seeded from the part's name, stable for tests. No image files.
+- **61 — Age as a setting:** new (the default) and used: slight darkening in recesses and wear on
+  edges, as a working instrument would have. Not "as found" (owner, 2026-12-06, confirmed
+  2026-12-10: `docs/ideas.md`, "Not wanted").
+- **62 — Batch-end checks and v0.8**, a pre-release, covering batch 7 too.
+
+### Batch 9 (v1.0) — Release
+
+- **63 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for
-  the web version first (owner, 2026-12-10), with the architecture table's change in `CLAUDE.md`:
+  the web version first (owner, 2026-12-10), with the architecture table's change in `CLAUDE.md`
+  (the third, the Renderer's, comes in step 59):
   - `ArchitectureTests` fails when Mechanism, ModernSky or Geometry uses an Apple-only framework
     (Foundation is fine). Today's uses are named exceptions, so the test passes: Core Text and
     Core Graphics in `LetteringShape` and `DrawnLetter`, and `simd` in seven Geometry files.
-    Step 60 empties the list.
-  - A `CLAUDE.md` rule for the Renderer: only Metal features WebGPU also has (no tile shaders or
-    imageblocks, memoryless targets, programmable blending, mesh shaders, MetalFX or MPS).
+    Step 65 empties the list.
   - Also from the outside review (2026-12-10): `ArchitectureTests` lists the frameworks Renderer
     may import (today any but AppKit, SwiftUI and AVFoundation pass), and catches `Date.init()`,
     `NSDate` and `autoupdatingCurrent` as clock reads; `CFBundleVersion` counts up per release
     instead of always 1 (`scripts/make-app.sh`).
 
-### Batch 8 (v1.1) — The web version
+### Batch 10 (v1.1) — The web version
 
 Decided (owner, 2026-12-10): a web version of the same mechanism, in this repo (a `Web/` folder
 and a small Swift module exposing Mechanism and Geometry to JavaScript), not a branch or a second
@@ -103,56 +146,57 @@ repo. The Mac app stays the main product and stays dependency-free, C libraries 
 side uses no JavaScript libraries either. Six steps before its checks, past the 3–5 rule: when
 the batch is written out, it splits in two or a step moves.
 The first release is a viewer; the batch ends with the web version doing everything the Mac app
-does except video, before Real light starts. From then on a step is done when it works in both,
+does except video. From then on a step is done when it works in both,
 and every merge builds and tests both. A Linux-only GitHub Actions check builds the web side on
 every push and publishes it to GitHub Pages on each merge to `main`; the Mac side keeps no CI.
 Outlines; the batch's proposal settles the details. Its proposal also asks (recommended,
 owner OK'd, 2026-12-12) whether front and back side by side is wanted, now that step 55's
 views are in use (`docs/ideas.md`).
 
-- **59 — Toolchain test:** the open-source Swift toolchain through swiftly with the Swift SDK for
+- **64 — Toolchain test:** the open-source Swift toolchain through swiftly with the Swift SDK for
   WebAssembly (with Foundation, not Embedded Swift), versions matching Xcode's Swift and pinned in
   `docs/howto.md`. Mechanism built to WebAssembly, `--readout`'s readings shown in a browser and
   compared with the Mac app's. The download's size measured. If it fails, stop and report: the
   rest of the batch depends on it.
-- **60 — Portable Geometry:** our own TrueType reader in Geometry for the bundled Aegean font
+- **65 — Portable Geometry:** our own TrueType reader in Geometry for the bundled Aegean font
   (cmap, loca/glyf with composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and
   Core Graphics; the fallback-font rescaling in `LetteringShape` removed (Aegean has every
   letter). Small helpers on the standard library's SIMD types in place of Apple's `simd`. Under
   the lock (step 53) the letters' outlines, sizes and places don't change: the design-lock test
   passes with the manifest unchanged, and a letter that moves is a bug in the reader, not a
   re-approval. A reference picture that differs only by rounding is shown to the owner before
-  it is re-approved. Step 58's exception list emptied.
-- **61 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
+  it is re-approved. Step 63's exception list emptied.
+- **66 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
   as plain number arrays, and our own small WASI shim in JavaScript (no JavaScriptKit).
   The front dial's depth stack and `q1Spin` (`FrontDial.swift`, `BackDialPointers.swift`, about
   100 lines of chosen depths in the App) move to Mechanism or Geometry first, so the web side
   doesn't copy them (outside review, 2026-12-10); a move only, every depth the same, so the
   design-lock test passes with the manifest unchanged.
-- **62 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
+- **67 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
   both look the same: checked against the Mac reference pictures within a stated tolerance, as
   two GPUs never match pixel for pixel. Our own mipmap pass, the studio image at 16-bit float,
   4× multisampling; a clear message where the browser has no WebGPU (no WebGL fallback).
+  It ports batch 8's lighting, materials and age setting too, as the reference pictures show them.
   The uniform structs are written by hand in Swift and Metal (`FrameRenderer.swift`,
   `MeshShading.h`, `Shaders.metal`, `Environment.metal`) and WGSL would make a third copy: a
   test of their field offsets and sizes comes with it (outside review, 2026-12-10).
-- **63 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
+- **68 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
   Side, orbit, zoom and pan, in HTML matching the Mac app's bar. The Linux CI and GitHub Pages
   publishing set up, and `CLAUDE.md`'s "No CI" rule rewritten to match.
-- **64 — Catching up:** the Settings panel, the views (plates, evidence, one train,
+- **69 — Catching up:** the Settings panel, the views (plates, evidence, one train,
   exploded, cutaway, labels) and the rest of the commands, split into steps when proposed (the
   steps after it renumbered then). Video
   stays Mac-only (`docs/ideas.md`).
-- **65 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
+- **70 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
   sections and `docs/howto.md` (not into `/next-step`, which comes from the template).
 
-### Batch 9 (v1.2) — Explained
+### Batch 11 (v1.2) — Explained
 
 Right after the web version, so the public site explains its dials from early on (owner,
 2026-12-10). Its proposal also asks (recommended, owner OK'd, 2026-12-12) about two parked
 ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
 
-- **66 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
+- **71 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
   tinted its own color"): a side panel lists one card per dial, front (calendar ring, zodiac, Sun
   and Date pointer, Moon, planets, Parapegma) and back (Metonic, Saros, Games, Callippic marked
   hypothetical, Exeligmos), plus General help. Picking a card spotlights its dial (its parts in
@@ -174,69 +218,49 @@ ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
   Cover's text, live as the date moves, the lookup in Mechanism. To settle: summaries in our own
   words (the editions' translations are copyrighted), and how a mostly restored line shows
   that only some of its letters survive.
-- **67 — Gear-train schematic:** every train from b1 to each output as a flat diagram, as in Lin
+- **72 — Gear-train schematic:** every train from b1 to each output as a flat diagram, as in Lin
   & Yan's models [BRU2020 Fig. 14], from the same tooth counts as the model, in a panel and as an SVG from the command line. Builds on step
   18's single-train layout and step 17's text rather than doing them again.
-- **68 — See-through parts** (owner asked, 2026-12-08; planned, owner, 2026-12-10): the renderer drawing
-  parts translucent, so a spotlit dial (step 66) or one train shows with the rest ghosted round
+- **73 — See-through parts** (owner asked, 2026-12-08; planned, owner, 2026-12-10): the renderer drawing
+  parts translucent, so a spotlit dial (step 71) or one train shows with the rest ghosted round
   it, and the exploded and cutaway views can keep their context. See-through materials drawn
   after the solid ones; weighted blended order-independent transparency (McGuire & Bavoil 2013)
   where they overlap; the coverage kept in alpha for smooth edges kept apart from a part's own
   see-through amount. On both versions. Estimated at about one session. The ray tracer (not
   scheduled) would need its own.
-- **69 — Batch-end checks and v1.2.**
+- **74 — Batch-end checks and v1.2.**
 
-### Batch 10 (v1.3) — Real light
+### Batch 12 (v1.3) — The fragments' scans
 
-Without ray tracing, so the Mac and web versions light the same (owner, 2026-12-10): WebGPU has
-no hardware ray tracing, and Lepine's ray tracer moved to "Not scheduled" as a possible Mac-only
-extra. Materials stay the renderer's color, metallic and roughness values, which both renderers
-share. Each step built on both versions. Five steps before its checks.
+What was left of "Real light" when its materials and lighting moved before v1.0 (owner,
+2026-12-13). One step before its checks, under the 3–5 rule: when written out it grows or
+joins a neighbor. Reading scans other people made is new exposure, the owner's call at its
+proposal (`CLAUDE.md`, "Exposure").
 
-- **70 — Materials research:** what the parts were made of and how, added to
-  `docs/research.md` with source tags: the alloy (to check: Price 1974, a simple tin bronze,
-  cold-worked; Voulgaris et al. 2018, three alloys of copper, tin and lead, and which parts of
-  Fragment A differ), how plates and teeth were worked, the case's wood. The papers named here
-  come from a planning chat and are checked before anything relies on them.
-- **71 — Lighting:** ambient occlusion with specular occlusion; a key light found from the
-  studio image, with a soft shadow map (then `darkBronze`, which exists only because nothing
-  casts shadows, reconsidered); a reflection capture from the mechanism's center, so bronze
-  reflects bronze; many shifted frames combined for `--render` and video. Checked with it: gears
-  lying face to face told apart (step 34, 2026-12-11; recommended, owner OK'd, 2026-12-12): with
-  every gear but b1 solid and the same bronze, a gear on top of a larger one shows only by its
-  edge from straight behind; the contact shadows and ambient occlusion should mark that edge.
-- **72 — Materials:** the bronze's color from published optical constants for step 70's alloy, not
-  chosen by eye; finishes drawn by the shaders from how each part was made (plates hammered then
-  scraped, teeth filed, oiled wood grain, lapis's gold veins, turquoise's matrix), in coordinates
-  that turn with the part; no lathe marks, as the evidence is cold-worked sheet and hand-cut
-  teeth; small per-part variation seeded from the part's name, stable for tests. No image files.
-- **73 — Age as a setting:** new (the default) and used: slight darkening in recesses and wear on
-  edges, as a working instrument would have. Not "as found" (owner, 2026-12-06, confirmed
-  2026-12-10: `docs/ideas.md`, "Not wanted").
-- **74 — The fragments' scans in place** (owner's idea, 2026-12-06)**,** last so they are fitted
-  to the final model and lit as it is: the real fragments' scans (A, B, C, G-1, CC BY 4.0
+- **75 — The fragments' scans in place** (owner's idea, 2026-12-06)**,** after the lighting so
+  they are fitted to the final model and lit as it is: the real fragments' scans (A, B, C, G-1, CC BY 4.0
   [NYU-FRAG], the only four scanned openly) superimposed where they belong, semi-transparent,
   each fitted to its gears. The scans are fitted to the locked model, never the model to the
   scans: where a scan disagrees with a drawn part, the difference is recorded as a known limit
   on the part's feature page, unless the owner dates it a blatant error (step 53).
-- **75 — Batch-end checks and v1.3.**
+- **76 — Batch-end checks and v1.3.**
 
-### Batch 11 (v1.4) — Film
+### Batch 13 (v1.4) — Film
 
 Video files are Mac only: the web version gets none unless asked (owner, 2026-12-10;
 `docs/ideas.md`). The timeline and the guided tour run in both versions; the tour is here, not
-in Explained, as it is built on step 76 (owner, 2026-12-10).
+in Explained, as it is built on step 77 (owner, 2026-12-10).
 
-- **76 — A keyframed camera and date timeline** for videos, like Foldscape's timeline (today's
+- **77 — A keyframed camera and date timeline** for videos, like Foldscape's timeline (today's
   videos have a fixed or orbiting camera).
-- **77 — The guided tour:** on step 76's timeline, the camera moving to each of step 66's
+- **78 — The guided tour:** on step 77's timeline, the camera moving to each of step 71's
   spotlit dials and the date run to show it working, also written as a movie (owner,
   2026-12-08).
-- **78 — Batch-end checks and v1.4.**
+- **79 — Batch-end checks and v1.4.**
 
-### Batch 12 (v1.5) — The real sky
+### Batch 14 (v1.5) — The real sky
 
-- **79 — True-sky overlay** (owner's request, 2026-12-06; owner, 2026-12-10: wanted): ghost
+- **80 — True-sky overlay** (owner's request, 2026-12-06; owner, 2026-12-10: wanted): ghost
   markers on the front rings for where the Sun, Moon and planets really were, beside the
   machine's pointers, labelled modern, and optionally the real eclipses beside the Saros glyphs,
   so the machine's errors show as it runs. `ModernSky` only, which Mechanism may not import. From `ModernSky`'s formulas
@@ -248,12 +272,12 @@ in Explained, as it is built on step 76 (owner, 2026-12-10).
   machine minus sky, in degrees ("Sun +0.6°, Moon −1.9°"), labeled modern, beside the markers
   and on the command line (`--readout` with the overlay's option); none outside 3000 BC–AD 3000,
   as with Re-anchor (`Anchoring`). Tested within the error bands the sky tests already use.
-- **80 — Eclipse glyph times by the ZigZag Model** [F2014; F2014-SI, in hand], tested to about
+- **81 — Eclipse glyph times by the ZigZag Model** [F2014; F2014-SI, in hand], tested to about
   2.5 h rms. Under the design lock the hours go in the
   readout and labels; drawing them on the glyphs changes locked markings, so it needs the
   owner's OK at this step's proposal.
-- **81 — Modern aids for the viewer's location** (owner, 2026-12-07); needs 79 (visibility) and
-  80 (glyph hours). A city-level location, typed in or from macOS Location Services, never stored
+- **82 — Modern aids for the viewer's location** (owner, 2026-12-07); needs 80 (visibility) and
+  81 (glyph hours). A city-level location, typed in or from macOS Location Services, never stored
   in the repository (it is public). It drives clearly labelled modern aids, not the machine: the
   gearing computes geocentric directions, so no dial or pointer changes with place. Dates and
   times in the local time zone (cheap); the glyph hours for the viewer's longitude (modest);
@@ -262,7 +286,7 @@ in Explained, as it is built on step 76 (owner, 2026-12-10).
   isn't worth it (narrow tracks; only 210–149 BC is committed). Not taken: making the machine
   itself "work for" a place; its calendar and games are Greek customs, and recomputing them
   would make it a modern planetarium.
-- **82 — Batch-end checks and v1.5.**
+- **83 — Batch-end checks and v1.5.**
 
 ### Not scheduled
 
@@ -381,7 +405,7 @@ One line each; the feature page has the detail, the merge commit the record.
 
 One line per batch: what came back and where it went. The detail is in each batch-end merge.
 
-- **Batch 6 (step 54, 2026-12-13):** kept lean: only what changed since v0.5 was read (step 58 audits
+- **Batch 6 (step 54, 2026-12-13):** kept lean: only what changed since v0.5 was read (step 63 audits
   all of it), no outside review. Fresh-eyes code review, 8 points: 3 fixed (two tests, each
   proven on a planted fault: every drawn part has an evidence class, every exploded-view anchor
   names a drawn part; Venus's and Mercury's disks turned with the options passed in), 3 parked
