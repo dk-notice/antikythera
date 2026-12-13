@@ -124,7 +124,7 @@ arbors stay.
   `ExplodedView.swift` (spacers join layers)
 
 - Tests: `FrameTests` (the plate between m1 and m2; every arbor held by it but f's; each arbor
-  clear of other gears along its whole length; every gear on the plate; the brackets over b1's
+  clear of other gears along its whole length; every back gear's axis on the plate and within its width, only h1 overhanging its lower end (about 4.9 mm); the brackets over b1's
   teeth and clear of the pillars and a1; the spacers in one ring where the CT has them, each
   bracket within 1.5° of its CT direction; spacers and brackets clear of the gears in front of
   the plate, d2's spacer clear of e1, the bridge over d1 clear of d1, c1, c2, b1 and its
