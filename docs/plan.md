@@ -511,7 +511,9 @@ in Explained, as it is built on step 76 (owner, 2026-12-10).
   machine minus sky, in degrees ("Sun +0.6°, Moon −1.9°"), labeled modern, beside the markers
   and on the command line (`--readout` with the overlay's option); none outside 3000 BC–AD 3000,
   as with Re-anchor (`Anchoring`). Tested within the error bands the sky tests already use.
-- **80 — Eclipse glyph times by the ZigZag Model.**
+- **80 — Eclipse glyph times by the ZigZag Model.** Under the design lock the hours go in the
+  readout and labels; drawing them on the glyphs changes locked markings, so it needs the
+  owner's OK at this step's proposal.
 - **81 — Modern aids for the viewer's location;** needs 79 (visibility) and 80 (glyph hours).
 - **82 — Batch-end checks and v1.5.**
 

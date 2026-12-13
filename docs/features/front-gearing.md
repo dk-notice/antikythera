@@ -262,7 +262,7 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
   wasn't looked at. FJ2012 §3.6.2 reads them on the gear and the disk instead; the 2021 text is followed.
 - One-train view draws a train's parts and what holds them, so it leaves out the pillars' pins,
   the arbor's cross pin, the bar's pin, the rivets and the letters, though it shows their holes
-  ([tweaks.md](../tweaks.md)).
+  ([ideas.md](../ideas.md), "Tools").
 - Calibrating a pin gear by whole teeth re-meshes it on the original; here the pin moves on its
   disk and the gear's teeth stay put.
 - The Circular Plate and the true Sun's gearing are on their own page

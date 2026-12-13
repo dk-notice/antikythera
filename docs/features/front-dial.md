@@ -200,7 +200,7 @@ nested inside one another, inside out Moon, Mercury, Venus, true Sun, Mars, Jupi
   across: [moon-cylinder.md](moon-cylinder.md).
 - **The lunar-day pointer** (354 ring) rides on the tube passing up through it, but nothing drawn turns it:
   its train isn't drawn ([front-gearing.md](front-gearing.md)).
-- **The scales are even,** as in 2021: the uneven zodiac is a parked idea.
+- **The scales are even,** as in 2021: the uneven zodiac is not wanted since the design lock (owner, 2026-12-12).
 - **The 354-day lunar ring** and its pointer: [lunar-ring.md](lunar-ring.md).
 - Not verified: the scales' layout against Fragment C's images. The strokes' side comes from
   IAM2016's words (the groove at their exterior ends, the index letters outside them); the

@@ -220,8 +220,8 @@ launch and draws the one the setting picks.
 
 - The index rows IAM2016's, not IJ2019's (owner, 2026-12-09): IJ2019 reads a barred Ω before
   the symbol in its line 31, a glyph with only a lunar prediction in the Eclipse Year Model the
-  dial draws; its new index row (its line 20) isn't added either. IJ2019's glyph scheme is parked
-  in `docs/ideas.md`. (Step 25b.)
+  dial draws; its new index row (its line 20) isn't added either. IJ2019's glyph scheme, as an
+  alternative, was not taken up at the design lock (`docs/ideas.md`, "Not wanted"). (Step 25b.)
 - The ordinary lines IJ2019's, the newer readings from the CT and PTMs (owner, 2026-12-09), read
   from its edition and apparatus, pp. 476–483; where it corrects the engraver's wording, the
   plate's letters are drawn. (Step 27d.)
