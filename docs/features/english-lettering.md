@@ -66,9 +66,11 @@ scripts/control.sh lettering english
   middle, toward the next turn's slot. Greek lines are short and never touch it, but wider English
   ones would. In English, `cellLettering(cornersInside:)` narrows each cell line until its top
   corners keep `engravingClearance` from the slot.
-- **The scene builds both.** `FrontDial` and `MechanismScene` build every dial word's mesh in both
-  languages at launch, and draw the one the setting picks, so switching is instant. Plate labels
-  are fitted clear of both, so they don't move when the language changes.
+- **Each language built when first drawn.** `FrontDial` builds the front dials' words in both
+  languages at launch; `MechanismScene` builds the back dials' words in a language the first time
+  it is drawn, so the first switch to English pauses briefly and later ones are instant. Plate
+  labels are fitted clear of both, so they don't move when the language changes (turning labels
+  on builds both).
 
 **The long inscriptions in English** (steps 27i, 27j). Each translation is typed line for line,
 keyed by the code's line numbers: `BackPlateInscription.english` (IJ2019, CC BY 4.0) and
@@ -92,9 +94,11 @@ restore, `·` a blank for text the edition leaves open or doesn't translate (its
 The Front Cover's English is 1.7 mm, not the Greek's 2.0: its lines are 0.6 mm apart, and a
 comma's tail (0.32 of the capitals' height below them) over a parenthesis (0.17 above) on the next
 line touches at 2.0 (`FrontCoverInscription.englishLetterHeight`). Mechanism can't read fonts, so
-the scene passes in `LetteringShape.inkExtent`. `MechanismScene` builds all four inscriptions in
-both languages at launch, with their restored letters for the Bronze and By Evidence looks, and draws the language the
-setting picks.
+the scene passes in `LetteringShape.inkExtent`. `MechanismScene` builds each of the four inscriptions in
+a language the first time it is drawn, with its restored letters for the Bronze and By Evidence
+looks: the English and the covers' are seldom shown, and building every inscription in both
+languages took most of `--render`'s time (2.17 s before, 0.44 s after, the default front view,
+measured 2026-12-13).
 
 **The English is the editions'**, with only these changes, each in a comment by its table:
 
@@ -155,8 +159,8 @@ setting picks.
 - Words don't stand over the Greek words they translate, only lines over lines: English word
   order and length differ.
 - The layout drawings (`--layout`) are Greek only.
-- Both languages' meshes for the dials' words and the four long inscriptions are built at launch, twice what Greek alone needs
-  (launch time not measured).
+- The first switch to English, or the first time a cover or the labels are shown, pauses while
+  that lettering is built (not measured on its own).
 - Not verified by hand: how the Settings panel's segmented control and the View menu item look
   and feel, and whether the English reads well at a normal viewing distance.
 - Not verified by eye: the Back Cover's Part I in English, mostly behind the gearing in renders

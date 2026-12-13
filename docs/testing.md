@@ -17,7 +17,7 @@ Tests took 19.7 s: ModernSkyTests 0.0 s, MechanismTests 6.0 s, GeometryTests 1.7
   in a full run's log a main-actor test's time includes its wait, so time a slow suite alone
   (`scripts/test.sh <Suite>`).
 - **One scene:** an App test that only reads the renderer and scene takes them from
-  `SharedScene.get()` (`Tests/AppTests/SharedScene.swift`); building one costs about 2 s. A test
+  `SharedScene.get()` (`Tests/AppTests/SharedScene.swift`); building one costs about 0.4 s, its lettering built only when first drawn. A test
   that reads the renderer's upload list builds its own (`CutawayTests/everyDrawnMeshIsClosed`).
 - **Over budget, or at a batch end:** `docs/howto.md`, "Tests still lean"; a test is removed
   only with the owner's OK (below).
