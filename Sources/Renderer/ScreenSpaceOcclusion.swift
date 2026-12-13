@@ -9,9 +9,10 @@ import simd
 final class ScreenSpaceOcclusion {
     /// How far a surface can occlude a point, in millimeters. Lepine's 3 mm was set there against
     /// a ray-traced still of a watch movement (the floor beside a 1 mm wall 12% darker against 14%
-    /// ray-traced). Here gears lie 0.5 to 2 mm apart, as in a watch, but the plates stand farther
-    /// off, and at the whole machine's view a half-size pixel is about 1 mm.
-    /// chosen: not published (step 59), Lepine's value kept after comparing renders at 3 and 6 mm.
+    /// ray-traced). Here the layers of gearing and the plates stand several millimeters apart, and
+    /// at the whole machine's view a half-size pixel is about 1 mm, so 3 mm reached only two or
+    /// three pixels and left the stacked gears under the Circular Plate flat.
+    /// chosen: not published (step 59), by comparing renders of the gearing at 3 and 6 mm.
     static let radius: Float = 6
     /// The slices' reach in half-size pixels at most: up close the radius covers many pixels,
     /// and samples spread that far miss the GPU's caches; nearer occlusion is still found.
