@@ -157,7 +157,8 @@ struct VideoExportSheet: View {
         } else {
             let ext = format == .prores ? "mov" : "mp4"
             panel.nameFieldStringValue = name + "." + ext
-            panel.allowedContentTypes = [format == .prores ? .quickTimeMovie : .mpeg4Movie]
+            // H.264 and HEVC go in either container, as `Movie` writes both; ProRes only in .mov.
+            panel.allowedContentTypes = format == .prores ? [.quickTimeMovie] : [.mpeg4Movie, .quickTimeMovie]
         }
         guard panel.runModal() == .OK, let url = panel.url else { return nil }
         return url.path

@@ -41,7 +41,7 @@ static float3 studioLight(float3 p, float3 normal, float roughness, constant Fra
     // among the microfacets, which keeps rough metals from going dark.
     float2 dfg = dfgTable.sample(table, float2(NoV, roughness)).xy;
     float3 reflected = mix(dfg.xxx, dfg.yyy, f0);
-    float3 energyCompensation = 1 + f0 * (1 / dfg.y - 1);
+    float3 energyCompensation = 1 + f0 * (1 / max(dfg.y, 1e-4) - 1);  // a zero entry would give infinity
     float lod = roughness * (frame.prefilteredLevels - 1);
     float3 specular = reflected * energyCompensation
         * prefiltered.sample(environment, equirectFromDirection(inStudio(r, frame.environmentTurn)), level(lod)).rgb;
@@ -98,7 +98,7 @@ fragment float4 meshCutFragment(Fragment in [[stage_in]], bool frontFacing [[fro
     float3 across = cross(normal, frame.cutAxis);
     float u = dot(q - frame.cutPoint, frame.cutAxis), v = dot(q - frame.cutPoint, across);
     float c = (u * cos(draw.cutHatch) + v * sin(draw.cutHatch)) / frame.hatchSpacing;
-    float w = fwidth(c);
+    float w = max(fwidth(c), 1e-6);  // smoothstep is undefined when its two edges are equal
 
     if (dot(p - frame.cutPoint, n0) > 0 && dot(p - frame.cutPoint, n1) > 0) discard_fragment();
     if (frontFacing) return float4(studioLight(p, in.normal, roughness, frame, draw, irradianceTerms, prefiltered, dfgTable), 1);
