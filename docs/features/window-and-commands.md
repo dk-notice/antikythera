@@ -310,7 +310,8 @@ and orbits about the point panned to.
 - `capture` doesn't include the date label. It adds the credit and record of every exported
   picture ([export-credit.md](export-credit.md)), unless the window was started with `--credit off` (which covers `capture` only, not the
   window's movies).
-- Not verified by a test, only by hand: clicking the Settings panel's controls other than the
+- Not verified by a test, only by hand: the idle window drawing again after a change (checked
+  2026-12-13: view, lettering and explode reached the screen); clicking the Settings panel's controls other than the
   Alternative reconstructions row (Restore Defaults among them), and how the panel and its two
   tabs look and read; how dragging, shift-dragging, right-dragging, scrolling and pinching feel (the crank knob
   too); the date label's look ("Reset needed" and "Calendar ring off" included); the View and

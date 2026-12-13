@@ -116,7 +116,12 @@ final class WindowRenderer: NSObject, MTKViewDelegate {
     }
 
     func draw(in view: MTKView) {
-        guard let drawable = view.currentDrawable else { return }
+        guard let drawable = view.currentDrawable else {
+            // No frame drawn means no change is watched below: ask again, or an idle window
+            // would keep its old picture through every later change (found in review).
+            Task { @MainActor [weak view] in view?.needsDisplay = true }
+            return
+        }
         let texture = drawable.texture
         viewer.drawableSize = (texture.width, texture.height)
         viewer.advance()
