@@ -9,9 +9,13 @@ import Testing
     static let data = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         .appendingPathComponent("MechanismTests/Data")
 
-    static func rows(_ file: String) -> [[Double]] {
-        guard let text = try? String(contentsOf: data.appendingPathComponent(file), encoding: .utf8) else { return [] }
-        return text.split(whereSeparator: \.isNewline).dropFirst().map { $0.split(separator: ",").map { Double($0) ?? .nan } }
+    /// The file's rows after its header, each required to have `columns` values, so a missing or
+    /// short file fails the test instead of trapping on an index.
+    static func rows(_ file: String, columns: Int) throws -> [[Double]] {
+        let text = try String(contentsOf: data.appendingPathComponent(file), encoding: .utf8)
+        let rows = text.split(whereSeparator: \.isNewline).dropFirst().map { $0.split(separator: ",").map { Double($0) ?? .nan } }
+        try #require(!rows.isEmpty && rows.allSatisfy { $0.count == columns }, "\(file)")
+        return rows
     }
 
     /// a − b in degrees, in −180 ..< 180.
@@ -73,9 +77,9 @@ import Testing
     /// Over 205–150 BC the true Sun swings about its mean by the equation of center, which
     /// averages out over whole years: JPL's Sun less the mean Sun averages to the aberration,
     /// −0.006°. Leaving out ΔT (3.6 hours then) would put it 0.15° off.
-    @Test func meanSunIsTheSkysAverageIn200BC() {
-        let rows = Self.rows("jpl-sun-moon.csv")
-        #expect(rows.count > 10_000)
+    @Test func meanSunIsTheSkysAverageIn200BC() throws {
+        let rows = try Self.rows("jpl-sun-moon.csv", columns: 3)
+        try #require(rows.count > 10_000)
         let mean = rows.map { Self.difference($0[1], SunAndMoon(julianDayUT: $0[0]).meanSunLongitude) }.reduce(0, +) / Double(rows.count)
         #expect(abs(mean - -0.0057) < 0.02)
     }
@@ -84,9 +88,9 @@ import Testing
     /// of the mean anomaly: the offset near zero, and the equation of center 6.289° sin M′ at the
     /// right phase [M1998 ch.47]. A wrong ΔT moves the offset by 0.55° an hour; a wrong anomaly
     /// turns the harmonic into the cosine.
-    @Test func meanMoonAndItsAnomalyMatchTheSkyIn200BC() {
+    @Test func meanMoonAndItsAnomalyMatchTheSkyIn200BC() throws {
         var x: [[Double]] = [], y: [Double] = []
-        for row in Self.rows("jpl-sun-moon.csv") {
+        for row in try Self.rows("jpl-sun-moon.csv", columns: 3) {
             let mean = SunAndMoon(julianDayUT: row[0])
             let m = mean.moonAnomaly * .pi / 180
             x.append([1, sin(m), cos(m)])
@@ -107,9 +111,9 @@ import Testing
     /// for the Earth, always the same way), which Standish's don't. Bound: one and a half times
     /// Standish's figure, at least a minute of arc, plus 0.01° (chosen). A wrong coefficient
     /// moves a planet by degrees.
-    @Test func planetsHeliocentricMatchJPLInBothWindows() {
-        let rows = Self.rows("jpl-planets.csv")
-        #expect(rows.count > 3_000)
+    @Test func planetsHeliocentricMatchJPLInBothWindows() throws {
+        let rows = try Self.rows("jpl-planets.csv", columns: 7)
+        try #require(rows.count > 3_000)
         let bodies: [(PlanetOrbits.Body, column: Int, arcseconds: Double)] = [
             (.earth, 1, 40), (.mercury, 2, 20), (.venus, 3, 40), (.mars, 4, 100), (.jupiter, 5, 600), (.saturn, 6, 1000),
         ]  // [S1992, accuracy for 3000 BC – AD 3000]
@@ -124,11 +128,11 @@ import Testing
     /// (`Data/jpl-planets-epoch.csv`). Seen from the Earth the heliocentric errors grow by up to
     /// the ratio of the distances, and the ecliptic's own tilt since J2000 adds up to 0.05°: within
     /// 0.4° (chosen bound).
-    @Test func planetsAtTheEpochMatchJPL() {
+    @Test func planetsAtTheEpochMatchJPL() throws {
         let epoch = 1_646_679.0 + 81.0 / 1440  // −204 May 12, 13:21 UT: 1 h 21 min after the day's noon
-        let rows = Self.rows("jpl-planets-epoch.csv")
+        let rows = try Self.rows("jpl-planets-epoch.csv", columns: 3)
         let bodies: [PlanetOrbits.Body] = [.mercury, .venus, .mars, .jupiter, .saturn]
-        #expect(rows.count == bodies.count)
+        try #require(rows.count == bodies.count)
         for (body, row) in zip(bodies, rows) {
             #expect(abs(Self.difference(PlanetOrbits.synodicAngle(body, julianDayUT: epoch), row[1])) < 0.4, "\(body) synodic angle")
             #expect(abs(Self.difference(PlanetOrbits.geocentricLongitude(body, julianDayUT: epoch), row[2])) < 0.4, "\(body) longitude")

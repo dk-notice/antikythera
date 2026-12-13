@@ -9,10 +9,13 @@ import Renderer
 
 /// Movies (step 9a): their frames' moments and cameras, the files `--video` and the `video`
 /// command write, and that a frame is the picture `--render` draws at the same moment.
-@MainActor @Suite(.serialized) struct MovieTests {
+/// A class, not a struct, so each test's instance removes the temporary folder when it ends.
+@MainActor @Suite(.serialized) final class MovieTests {
     static let epoch = CalendarDate("-204-05-12T13:21")!.moment
     static let yearLater = CalendarDate("-203-05-12T13:21")!.moment
-    static let folder = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("antikythera-movie-tests-\(getpid())")
+    nonisolated static let folder = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("antikythera-movie-tests-\(getpid())")
+
+    deinit { try? FileManager.default.removeItem(at: Self.folder) }
 
     static func movie(_ name: String, format: Movie.Format = .h264, frames: Int = 6) -> Movie {
         Movie(path: folder.appendingPathComponent(name).path, from: epoch, to: yearLater,

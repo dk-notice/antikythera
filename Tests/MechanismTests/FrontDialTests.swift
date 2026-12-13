@@ -102,7 +102,7 @@ import Testing
     /// The 354 ring: 354 holes a mark apart, the peg always in one, and the lunar-day pointer
     /// against the turned ring's marks reading what `LunarRing` reads; no lunar-day pointer with
     /// the 365 ring.
-    @Test func lunarRingSitsInAHoleAndIsRead() {
+    @Test func lunarRingSitsInAHoleAndIsRead() throws {
         let lunar = ReconstructionOptions(calendarRing: .lunar354)
         let holes = FrontDialLayout.holeDegrees(.lunar354)
         #expect(holes.count == 354)
@@ -114,7 +114,7 @@ import Testing
             let moment = Epoch.moment.adding(days: Fraction(days))
             let dials = FrontDials(at: moment, options: lunar)
             #expect(holes.contains { Self.angleApart($0, dials.calendarRing) < 1e-6 }, "\(days) days from the epoch")
-            let pointer = try! #require(dials.lunarDayPointer)
+            let pointer = try #require(dials.lunarDayPointer)
             let marks = FrontDials.degrees(pointer - dials.calendarRing) * 354 / 360
             let reading = LunarRing(at: moment, options: lunar).reading.doubleValue
             #expect(abs(marks - reading) < 1e-6 || abs(abs(marks - reading) - 354) < 1e-6, "\(days) days")

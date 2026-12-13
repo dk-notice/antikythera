@@ -111,7 +111,7 @@ import simd
     /// whole machine cut in half has cut-colored pixels, the same picture uncut has none; cut but
     /// fully closed, it is the uncut picture exactly.
     @Test func cutFacesShowOnlyWhereSomethingIsCut() throws {
-        func parse(_ text: String) -> LaunchOptions { try! LaunchOptions.parse(text.split(separator: " ").map(String.init)).get() }
+        func parse(_ text: String) throws -> LaunchOptions { try LaunchOptions.parse(text.split(separator: " ").map(String.init)).get() }
         let (renderer, scene) = try SharedScene.get()
         func image(_ arguments: String) throws -> OffscreenImage {
             try AntikytheraMain.frame(parse("--render a.png --date -100-03-01 --view side " + arguments), width: 320, height: 200,
@@ -189,7 +189,9 @@ import simd
         }
         #expect(movie.cutaway(ofFrame: 0).open == 0 && movie.cutaway(ofFrame: 0).kind == .half)
         #expect(movie.cutaway(ofFrame: movie.frameCount - 1) == Cutaway(kind: .half, angle: 90, open: 1))
-        guard case .video(let uncut) = try parse("--video a.mp4 --from -204-05-12 --to -204-06-12").get().action else { return }
+        guard case .video(let uncut) = try parse("--video a.mp4 --from -204-05-12 --to -204-06-12").get().action else {
+            Issue.record("not a video"); return
+        }
         #expect(uncut.cutaway(ofFrame: uncut.frameCount - 1).cut == nil)
         guard case .video(let commanded, _) = try ControlCommand.parse("video /tmp/a.mp4 from -204-05-12 to -204-06-12 cutaway quarter 30 cut-open 1:0").get() else {
             Issue.record("not a video"); return
