@@ -3,6 +3,13 @@
 What each version adds. `scripts/publish-release.sh` puts a version's section in its GitHub
 release notes.
 
+## v0.7.1
+
+A pre-release for testers on macOS 15, on the way to v1.0. New since v0.7:
+
+- Runs on macOS 15 or later, not only macOS 27: movies are written with AVFoundation tools
+  that macOS 15 has. Movies come out the same as before. Not yet tried on macOS 15.
+
 ## v0.7
 
 A pre-release for testers with M1 and M2 Macs, on the way to v1.0. New since v0.6:
