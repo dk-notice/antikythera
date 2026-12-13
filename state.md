@@ -97,7 +97,7 @@ Keeping it short without losing anything:
     [moon-cylinder.md](docs/features/moon-cylinder.md)); four reference pictures re-approved (owner).
   - 51: the CT checks, no part moved (readings: research.md, "The CT checks"; what agrees:
     `FragmentACTReadingsTests`). Six redraws split off as step 52, the Main Plate's lower end
-    to batch 7's step 55, six readings kept by a higher-ranked paper (recommended, owner OK'd,
+    drawn in a light step, six readings kept by a higher-ranked paper (recommended, owner OK'd,
     2026-12-12: `docs/plan.md`, step 51, and the feature pages).
   The count of `chosen` tags is a script, `scripts/count-chosen.py`, its line in every report
   (light session, 2026-12-12; `docs/howto.md`, "Project additions").
@@ -314,7 +314,7 @@ later batches.
 ## Open questions
 
 - Fidelity's tolerances, then batch 7's plan: a session of its own before batch 7 (owner,
-  2026-12-12). The Main Plate's lower end, ~70 mm off the CT, is the only known difference over 5 mm.
+  2026-12-12). No known difference from the CT over 5 mm is left.
 
 ## Known limits
 

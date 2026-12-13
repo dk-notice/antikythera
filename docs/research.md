@@ -516,7 +516,7 @@ pictures are in `reference/PAK2018-CT/step51/` (outside git, `ASSETS.md`).
 | Short pillars at Spoke B | feet unturned at 56.0, 104.6° and 59.5, 116.6°; 12.6 ± 0.4 apart; sections 4.8 × 4.0 (± 0.4) and 6.0 × 4.8 (crusted); 21.9 ± 1.0 tall, narrowing at 16.8 | 60.2 at 99.3° and 118.7°, 20.3 apart (chosen); 5.0 × 4.4; 20.4 tall [F2021-SI §6.2.2], shoulder 16.2 | places drawn in step 52 (the nearer to b moved out 2.2 mm onto the drawn rim); section tested; height kept (FJ2012 also has 21.9) |
 | The Strap's angle | the short pair's middle 9.7° ± 2° anticlockwise of Spoke B | 11° [F2021-SI p.37] | agrees, tested |
 | Main Plate's side edge | the left one, x −76.6 ± 0.8 from the b–g line, y +48 to −92, 1° off parallel; the corroded surface | x −79 (158 wide [W2006 p.325]) | Wright kept |
-| Main Plate's lower end | y −95.0 ± 1.0, an original rounded edge for 8 mm by the corner; elsewhere broken 1 to 8 mm higher | −164.5 (chosen) | batch 7 |
+| Main Plate's lower end | y −95.0 ± 1.0, an original rounded edge for 8 mm by the corner; elsewhere broken 1 to 8 mm higher | −164.5 (chosen) | −95.0, drawn (light step, 2026-12-12) |
 | b1's brackets | core 6.2, 6.8, 6.2, 6.0 wide; foot 8.5 to 15.6 long from 63.6–65.4 out (the shortest at 66.5°); upright at its inner end; lip in to 59.8 to 62.6, 1.2 to 1.7 thick; two rivets each, 1.8–3.0 across (one in the first) | 6.0 wide, foot 6, lip to 64.2, 1.0 thick, no rivets (chosen) | width agrees, tested; foot, rivets and lip thickness drawn in step 52; lip's reach not (pillars pass under it) |
 | Spacer under d2 | 16.5 to 24.9 from a center 2.9 mm from d (towards 240°); open 141° ± 3° centered on 44° (e at 41°); 1.7 ± 0.3 thick | 24.6 to 27.6 from d, open 100° towards e, 1.42 thick (chosen) | thickness agrees, tested; the rest drawn in step 52 |
 | Exeligmos dial | a circular step in brightness inside the plate's back face, 12.2 ± 0.4 over half the dial, centered on i's hole within 1 mm; may be a corrosion edge | 12.9 [F2008 Fig. 2] | F2008 kept |
@@ -533,8 +533,9 @@ Kept means a higher-ranked source gives the drawn number and the ranking keeps i
 brackets' lips reach in over b1's rim on the CT, where the pillars standing on b1 would strike
 them as it turns, so the lips stop outside the pillars (recommended, owner OK'd, 2026-12-12). The rim's 50.7 contradicts both FJ2012's 7.8 mm rim and
 the research session's reading of 55 to 56 above, which may have been the spacers' edge or a
-thicker part behind b1 (not checked). The Main Plate's lower end, if original, puts the case's
-wood [W2006 pp.324–325] across the Saros dial: batch 7 researches it (`docs/plan.md`, step 55).
+thicker part behind b1 (not checked). The Main Plate's lower end is drawn at the CT's −95.0;
+the case's wood Wright found against it [W2006 pp.324–325], which would cross the Saros dial,
+is not drawn (owner, 2026-12-12).
 
 **Mercury's and Venus's gears in the 2021 figures** (research session, 2026-12-11)
 
@@ -857,8 +858,9 @@ take the first of these that says something, and cite it:
    as ours: a published expert reading of the CT outranks it (owner, 2026-12-11). One
    exception, part by part: where it clearly contradicts Price 1974, the CT's size is drawn
    for a1's socket, b1's hub and the bridge over k2 (owner, 2026-12-12; "The fittings on the
-   CT"), and for the Main Plate's 2.0 mm, a single sheet, not Price's double plate (owner,
-   2026-12-12, step 49). Carman & Di Cocco's CT measurements of the Moon phase cylinder
+   CT"), for the Main Plate's 2.0 mm, a single sheet, not Price's double plate (owner,
+   2026-12-12, step 49), and for the Main Plate's lower end, 95.0 mm on the CT over Price's
+   about 104 [P1974 p.20] (owner, 2026-12-12). Carman & Di Cocco's CT measurements of the Moon phase cylinder
    [CDC2016 §1], scaled by the 0.9 of their note 8, rank here too, for that piece's chosen
    sizes only (recommended, owner OK'd, 2026-12-12); elsewhere CDC2016 is background.
 7. **Chosen**, marked `// chosen`.

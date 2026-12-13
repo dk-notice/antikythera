@@ -243,8 +243,8 @@ The whole machine:
   published slices by five helpers, each reading in
   [research.md](research.md#dimensions-and-rendering-references) ("The CT checks"). What it
   found: what agrees is tested as data (`FragmentACTReadingsTests`); seven parts differ from a
-  choice or a lower source, six of them redrawn in step 52 and the Main Plate's lower end left
-  for batch 7; six readings differ from a higher-ranked paper, which is kept (recommended,
+  choice or a lower source, six of them redrawn in step 52 and the Main Plate's lower end drawn
+  in a light step (2026-12-12); six readings differ from a higher-ranked paper, which is kept (recommended,
   owner OK'd, 2026-12-12: b1's rim, the long pillar, the short pillars' height, the block on
   Spoke D, the Main Plate's width, the Exeligmos dial; each on its feature page); the Games
   dial is not in the scan; "4.4 mm behind the plate" for arbors n and g was this project's own
@@ -304,12 +304,6 @@ what is left has no evidence. Outlines; the batch's proposal settles the details
 - **55 — The top of the list measured and drawn:** each pick above the cut measured on Fragment
   A's CT or found in a source, drawn, and its measurement committed as data with a test, as
   steps 50 to 52 do. Probably several steps; split when proposed, the later steps renumbered then.
-  Among them, settled by research first (recommended, owner OK'd, 2026-12-12, from step 51): the
-  Main Plate's lower end. Wright found its original margins along "much of one side edge and a
-  small part of one end, meeting at a square corner", and the case's wood against that end
-  [W2006 pp.324–325]; step 51 read the end on the CT 95.0 ± 1.0 mm below b, 15.5 mm below g,
-  where it is drawn at 164.5 (chosen, as tall as the back plate). A case wall there would cut
-  through the Saros dial, so what held the back plate below it is the open question.
   A candidate for the list (step 52): b1's rim, whose inner edge the CT puts at 50.7 mm where
   FJ2012's 56.0 is drawn; the surviving short pillar standing 56.0 mm out needs metal inside
   56.0, so it is drawn 2.2 mm out from its place.
@@ -649,7 +643,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 48 | The crank's knob: a turned, fluted knob 40 mm across on a neck, pinned to the axle, in a pale wood by default and bronze as a setting (`knob wood|bronze`), designed by the owner as no paper describes one; the published designs and the notes on friction and lubrication collected in research.md (owner, 2026-12-12) |
 | 49 | The parts audit: 255 parts read against the reference set, kind by kind ([testing.md](testing.md#the-parts-audit)); sources found for numbers tagged by a render (the zodiac's zero [IAM2016 §3.2, §3.9], the front module [F2021-SI p.37], the plates' 2.0 mm [P1974 p.20]); sizes following a render tagged chosen; the Moon phase cylinder compared with Carman & Di Cocco's CT sizes, twelve chosen for step 50; the case's walls at Price's 6.0 mm and the Main Plate's single CT sheet decided; the chosen numbers sorted; accuracy rescored (recommended, owner OK'd, 2026-12-12) |
 | 50 | Sizes from the papers: the front pins 1 mm and the slots their minimum length plus 0.2 mm, the Circular Plate's hole 40 mm [FJ2012 §4.2]; b1's disk 1.1 mm (CT); the walls 6.0 mm [P1974 p.15] and the battens against the Main Plate's edges [W2006 p.324]; the Metonic months 1.2 mm [FJ2012 §1] and Fragment F's lines 2.0 mm [IAM2016 §4.4]; twelve of the Moon phase cylinder's sizes from Carman & Di Cocco's CT times 0.9 [CDC2016 §1]; k2's slot 1.64 mm; the sizes measured on the drawn parts (`PublishedSizesTests`) |
-| 51 | The CT checks, no part moved: step 49's list read on Fragment A's CT and published slices ("The CT checks" in research.md); what agrees tested as data (`FragmentACTReadingsTests`); six redraws split off as step 52, the Main Plate's lower end to batch 7, six readings that differ from a higher-ranked paper kept by the ranking; the Games dial not in the scan |
+| 51 | The CT checks, no part moved: step 49's list read on Fragment A's CT and published slices ("The CT checks" in research.md); what agrees tested as data (`FragmentACTReadingsTests`); six redraws split off as step 52, the Main Plate's lower end to batch 7 (drawn in a light step, 2026-12-12), six readings that differ from a higher-ranked paper kept by the ranking; the Games dial not in the scan |
 | 52 | The CT redraws: Spokes B and D at Price's 17.3 mm; the short pillars at their places on Fragment A's CT, the Strap kept 25.3 mm; b1's brackets with their feet, rivets, uprights and 1.4 mm lips; the spacer under d2 round its own center, open 141°; Fragment D's arbor 4.6 mm round and rivets 11.9 mm out; the spiral pointers' guiding pin 0.75 × 2.2 mm (`CTRedrawsTests`; [frame.md](features/frame.md), [front-gearing.md](features/front-gearing.md), [main-drive-wheel.md](features/main-drive-wheel.md), [back-dials-3d.md](features/back-dials-3d.md)) |
 
 ## Batch-end checks

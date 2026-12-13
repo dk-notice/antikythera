@@ -86,7 +86,7 @@ public enum CaseShape {
     /// The Main Plate's two battens, along its side edges on its back, each rising beside the
     /// plate's edge to its front face (`Case.battenEdgeX`).
     public static func battens() -> Mesh {
-        let x = Case.battenX, edge = Case.battenEdgeX, y = Case.inside.minY...Case.inside.maxY
+        let x = Case.battenX, edge = Case.battenEdgeX, y = Case.battenY
         var mesh = Mesh()
         for (back, beside) in [(x, edge), (-x.upperBound...(-x.lowerBound), -edge.upperBound...(-edge.lowerBound))] {
             mesh.append(slab(x: back, y: y, z: Case.battenSpan))

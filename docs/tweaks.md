@@ -117,8 +117,8 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   `one-train.png`, `exploded-view.png` and `cutaway-view.png` the thin arbors, the narrow
   bridge over k2 and the thin axle; `layout-train-moon.svg` lists "arbor k1" and "arbor k2",
   now the lunar table stud; `circular-plate.png` and `circular-plate-gearing.png` the studs
-  without their pins. Step 47 (2026-12-12) re-made none either: `back-gearing-3d.png`,
-  `frame.png` and the pictures above that show the back gearing or the Main Plate's front lack
+  without their pins. Step 47 (2026-12-12) re-made none either: `back-gearing-3d.png`
+  and the pictures above that show the back gearing or the Main Plate's front lack
   the block beside k1, e4's measured inner edge and the bridge over d1; the front pictures show
   the pillar pins 0.9 mm and off the plate. To do: re-make each with its page's recipe, with the
   entries above.

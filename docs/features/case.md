@@ -85,13 +85,15 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   inside of the walls, on the plate's front face. A part of its own, "Back Plate ledge", in the
   same wood (step 44), so the exploded view can take it out with the back plate.
 - **The battens** (`Case.battenX`, `battenSpan`): 4 mm deep on the Main Plate's back. Each runs
-  from 5 mm under the plate's side edge out to the wall, the box's whole height. Wright found
+  from 5 mm under the plate's side edge out to the wall, the plate's whole length
+  (`Case.battenY`, 95 mm above and below b). Wright found
   one stuck to the plate's back along its surviving side, and puts them fixed to the case's sides
   [W2006 p.324–325]. Beyond the plate's edge each batten rises to the plate's front face
   (`Case.battenEdgeX`, `battenEdgeSpan`), so the plate sits in a rebate and wood lies against
   its side edge out to the wall, as Wright found "one piece lying against the preserved side
   edge" of a "close-fitting rectangular case" [W2006 p.324] (step 50). The Main Plate's ends
-  reach the top and bottom walls.
+  stop short of the top and bottom walls, with no wood against them (owner, 2026-12-12), though
+  Wright found wood against its lower end [W2006 pp.324–325].
 - **The rails** (`Case.railY`, `railSpan`, `rivet`):
   - **Evidence:** the Parapegma Plates were "riveted to the wooden frame housing the gearwork",
     and Fragment 20's rivet was at the exact middle of the lower plate's upper edge [IAM2016

@@ -99,13 +99,21 @@ import Testing
         }
     }
 
-    /// Every back gear lies on the Main Plate, which is narrower than the back plate.
-    @Test func everyGearLiesOnTheMainPlate() {
+    /// Every back gear's axis stands on the Main Plate, which is narrower and shorter than the back
+    /// plate, and every gear lies within its width. A gear may overhang its ends, since only the
+    /// arbor needs a bearing in it (owner, 2026-12-12): today only h1, below, by about 4.9 mm.
+    @Test func backGearsStandOnThePlateAndMayOverhangItsEnds() {
         let m = Frame.mainPlate
+        var overhanging: [String: Double] = [:]
         for label in BackLayout.layers.keys {
             let c = BackLayout.center(of: label), r = GearSpec.back(label)!.tipRadius
-            #expect(c.x - r > m.minX && c.x + r < m.maxX && c.y - r > m.minY && c.y + r < m.maxY, "\(label)")
+            #expect(c.x - r > m.minX && c.x + r < m.maxX, "\(label) past the plate's side edge")
+            #expect(c.y > m.minY && c.y < m.maxY, "\(label)'s axis off the plate")
+            let past = max(m.minY - (c.y - r), (c.y + r) - m.maxY)
+            if past > 0 { overhanging[label] = past }
         }
+        #expect(Set(overhanging.keys) == ["h1"], "\(overhanging)")
+        #expect(abs((overhanging["h1"] ?? 0) - 4.9) < 0.3, "h1 overhangs the lower end about 4.9 mm")
     }
 
     /// The brackets' lips reach in over b1's teeth, from outside its tips to inside them but
