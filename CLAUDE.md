@@ -192,7 +192,7 @@ except ModernSky: it imports no module, and only App imports it.
   dials are seen from the back, so their pointers' signs flip there.
 - **Units:** millimeters for lengths, radians for angles in code, days for time. The center of b1
   is the origin; +Z points from the back face towards the front face.
-- Platform: macOS 27 or later on Apple silicon, M1 included (owner, 2026-12-10; the studio light in half floats since step 57), Swift 6 language mode with strict concurrency.
+- Platform: macOS 15 or later on Apple silicon, M1 included (owner, 2026-12-10; macOS 15 since owner, 2026-12-13, to test on an M1 running it; the studio light in half floats since step 57; no API newer than macOS 15 without the owner's OK), Swift 6 language mode with strict concurrency.
   Metal 3 API, as in Lepine. No third-party dependencies without the owner's OK: Apple frameworks
   only (video through AVFoundation, no ffmpeg).
 - Outside material: see `ASSETS.md`. Published numbers go into the code with their source tag;

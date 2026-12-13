@@ -85,7 +85,7 @@ second movie while one is being written.
   about the point the camera looks at: b1's center, or where the window was panned to.
 - **Drawing and encoding** (`Movie.write`, `MovieWriter`): each frame is drawn offscreen exactly
   as `--render` draws it, then the date caption and the credit added (`PictureCaption`), and handed straight to AVFoundation's
-  encoder through macOS 27's pixel-buffer receiver, or written as a PNG. The loop runs on the main
+  encoder through AVFoundation's pixel-buffer adaptor, which waits until the encoder is ready, or written as a PNG. The loop runs on the main
   actor and yields between frames, so the window stays usable. At 1280 × 720 a frame takes a few
   milliseconds: 120 frames in under a second.
 - **Color**: frames are sRGB. The movie is tagged Rec.709 primaries and matrix with the sRGB
