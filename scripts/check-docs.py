@@ -12,7 +12,8 @@ EXTRA_EXTENSIONS = set()
 # Names the docs mention that aren't repository files (inside a user's document, on another machine).
 IGNORE = set()
 # state.md's largest size in bytes (check 4): every session reads it in full (owner, 2026-12-10).
-STATE_LIMIT = 28_000
+# 22,000 since 2026-12-13: "Now" cut to a line a step; the rest is rules, which aren't cut to fit.
+STATE_LIMIT = 22_000
 
 # template:start main
 """Mechanical checks on the docs: things a script can settle exactly, so readers needn't.

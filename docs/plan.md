@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.6 released. Batch 6, "Fidelity", done at step 54 (the design locked at 53; the docs pictures re-made in a light session, 2026-12-13); batch 7, "Ready for release", closed at step 57 (`v0.7`); next is a light session, then batch 8, "Materials and light" (`v0.8`), then batch 9, the release (`v1.0`). The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
+**Status:** v0.1 to v0.6 released. Batch 6, "Fidelity", done at step 54 (the design locked at 53; the docs pictures re-made in a light session, 2026-12-13); batch 7, "Ready for release", closed at step 57 (`v0.7`); next is batch 8, "Materials and light" (`v0.8`), then batch 9, the release (`v1.0`). The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
 
 ## How the batches work (Part 2)
 
@@ -98,8 +98,8 @@ design lock: materials and lighting change, no part's shape, size or place
   step 58" (US spellings, small hardening, the idle window's redrawing, the two label-ordering
   bugs, lighter docs). Split in two (recommended, owner OK'd, 2026-12-13): the first, done
   2026-12-13, fixed the two label-ordering bugs, the idle window's redrawing and built the
-  lettering when first shown; the second does the US spellings, the small hardening and the
-  lighter docs, before this batch (recommended, owner OK'd, 2026-12-13). The GPU-error flake
+  lettering when first shown; the second, done 2026-12-13, did the US spellings, the small
+  hardening and the lighter docs (recommended, owner OK'd, 2026-12-13). The GPU-error flake
   stays a watched bug, not reproduced.
 - **58 — Materials research:** what the parts were made of and how, added to
   `docs/research.md` with source tags: the alloy (to check: Price 1974, a simple tin bronze,
