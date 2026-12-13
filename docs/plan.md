@@ -104,7 +104,10 @@ design lock: materials and lighting change, no part's shape, size or place
 - **60 — Shadows:** soft shadows from the studio's three bright lights (its softbox and two
   lamps, found in the studio image as Lepine's shadow lights are), with percentage-closer soft
   shadow maps; then `darkBronze`, which exists only because nothing casts shadows, reconsidered.
-  Contact shadows should also mark the face-to-face gears' edges.
+  Contact shadows should also mark the face-to-face gears' edges. The window has no temporal
+  averaging and draws one pass, so its soft shadows need a fixed sample pattern; Lepine's pattern
+  turned in each pixel suits only the stills' 8 passes, or the window's shadow edges shimmer
+  (step 59; recommended, owner OK'd, 2026-12-13).
 - **61 — Materials:** the bronze's color from measured colors of polished copper-tin alloys at
   4 and 6 % tin, bracketing the gears' bronze of about 5 % (Mödlinger et al. 2017), not chosen by
   eye; no published optical constants exist for that alloy (step 58; recommended, owner OK'd,
