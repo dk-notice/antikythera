@@ -16,6 +16,9 @@ struct ExportRecord: Equatable {
     /// "2026-12-13 00:00:00 UT", or a movie's "-0204-05-12 00:00:00 UT to -0203-05-12 00:00:00 UT".
     var dates: String
     var credit: ExportCredit
+    /// The window's camera when it is none of the three views, as the control channel's `camera`
+    /// command sets it: no launch option can, so it stays out of `settings`, which read back.
+    var camera: String? = nil
 
     /// The commit the app was built from: written into the app's Info.plist by
     /// `scripts/make-app.sh` (and so by `make-release.sh`); a plain `swift build` has none.
@@ -38,7 +41,7 @@ struct ExportRecord: Equatable {
         Software: \(Self.software)
         Date: \(dates)
         Settings: \(settingsLine)
-        """
+        """ + (camera.map { "\nCamera: \($0)" } ?? "")
     }
 
     /// The record as PNG text chunks, keyed by ImageIO's PNG keys (`OffscreenImage.writePNG`): the
@@ -86,7 +89,7 @@ struct ExportRecord: Equatable {
         settings += arguments(plates: plates, evidence: evidence, labels: labels, lettering: lettering, train: train,
                               parts: parts, options: options)
         return ExportRecord(settings: settings, dates: "\(CalendarDate(moment).description) UT",
-                            credit: ExportCredit(drawn: names, options: options))
+                            credit: ExportCredit(drawn: names, options: options), camera: command(camera))
     }
 
     /// Writes `image` as a PNG with the credit drawn in its corner and this record in its text
@@ -146,11 +149,20 @@ struct ExportRecord: Equatable {
         return list
     }
 
-    /// The camera, as `--view` when it is one of the three views, else as the control channel's
-    /// `camera` command would set it.
+    /// The camera as `--view`, when it is one of the three views; else nothing (`command`).
     static func arguments(_ camera: OrbitCamera) -> [String] {
-        if let view = OrbitCamera.View.allCases.first(where: { OrbitCamera($0) == camera }) { return ["--view", view.rawValue] }
-        return ["camera", String(format: "%.2f %.2f %.1f %.1f %.1f %.1f", camera.yaw * 180 / .pi, camera.pitch * 180 / .pi,
-                                 camera.distance, camera.target.x, camera.target.y, camera.target.z)]
+        view(of: camera).map { ["--view", $0.rawValue] } ?? []
+    }
+
+    /// The control channel's `camera` command that sets a camera none of the three views is; nil
+    /// for a view.
+    static func command(_ camera: OrbitCamera) -> String? {
+        guard view(of: camera) == nil else { return nil }
+        return String(format: "camera %.2f %.2f %.1f %.1f %.1f %.1f", camera.yaw * 180 / .pi, camera.pitch * 180 / .pi,
+                      camera.distance, camera.target.x, camera.target.y, camera.target.z)
+    }
+
+    private static func view(of camera: OrbitCamera) -> OrbitCamera.View? {
+        OrbitCamera.View.allCases.first { OrbitCamera($0) == camera }
     }
 }

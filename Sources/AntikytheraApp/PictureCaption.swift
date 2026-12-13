@@ -20,7 +20,7 @@ enum PictureCaption {
                                               | CGImageAlphaInfo.premultipliedFirst.rawValue)
             else { return }
             let dateSize = max(10, (height / 40).rounded())
-            let creditSize = max(8, (height / 60).rounded())
+            let creditSize = max(8, (height / 60).rounded())  // chosen: not published (step 56)
             func attributed(_ text: String, _ font: NSFont) -> NSAttributedString {
                 let shadow = NSShadow()
                 shadow.shadowColor = NSColor.black.withAlphaComponent(0.8)

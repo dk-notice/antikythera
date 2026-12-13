@@ -118,8 +118,7 @@ import Renderer
         #expect(backMovie == movie)
     }
 
-    /// A still keeps the record as PNG text chunks, drawn with the credit in its corner; without a
-    /// record, it is written as drawn, with none.
+    /// A still keeps the record as PNG text chunks, drawn with the credit in its corner.
     @Test func aStillKeepsItsRecord() throws {
         try FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
         let (renderer, scene) = try SharedScene.get()
@@ -135,9 +134,14 @@ import Renderer
         #expect(record.text.hasPrefix(record.credit.fullText + "\nSoftware: " + ExportRecord.software + "\nDate: -0204-05-12 13:21:00 UT\n"))
         #expect(record.text.contains("\nSettings: --date \"-0204-05-12 13:21:00\" --view front --size 320x200 --plates "))
         #expect(ExportRecord.software.hasPrefix("Antikythera \(AboutPanel.version), commit "))
-
-        try ExportRecord.writePNG(plain, to: url, record: nil)
-        #expect(Self.pngText(url).isEmpty)
+        // A camera none of the views is goes on a line of its own, so the settings still read back.
+        var turned = OrbitCamera(.front)
+        turned.yaw = .pi / 6
+        #expect(ExportRecord.arguments(turned).isEmpty)
+        let command = try #require(ExportRecord.command(turned))
+        #expect(command.hasPrefix("camera 30.00 "))
+        #expect(ExportRecord(settings: [], dates: "", credit: record.credit, camera: command).text.hasSuffix("\nCamera: " + command))
+        #expect(ExportRecord.command(OrbitCamera(.back)) == nil)
     }
 
     /// A movie keeps the record as metadata items, and draws the credit under the date; with

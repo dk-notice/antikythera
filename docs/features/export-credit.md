@@ -94,8 +94,9 @@ form `LaunchOptions.parse` reads back. Where it is kept depends on the file:
 - A movie keeps it as its description and software metadata items.
 - An SVG keeps it as plain text in `<metadata>`.
 
-The window's camera, if it isn't one of the three views, is written as the control channel's
-`camera` command. The commit comes from the app's `Info.plist` (`AntikytheraCommit`), which
+The window's camera, if it isn't one of the three views, can't be a launch option, so it goes on
+a `Camera:` line of its own as the control channel's `camera` command, and the settings still
+read back. The commit comes from the app's `Info.plist` (`AntikytheraCommit`), which
 `scripts/make-app.sh` writes from git, marked `+uncommitted` when the checkout had changes. A
 plain `swift build` has no `Info.plist`, so its record says "commit unknown".
 

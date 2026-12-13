@@ -18,7 +18,7 @@ struct ExportCredit: Equatable {
     let lines: [String]
     let fullText: String
 
-    static let lineLength = 60
+    static let lineLength = 60  // chosen: not published (step 56, the plan's "about 60 characters")
 
     /// The credit for a picture showing the hypothetical parts of `groups`, drawn with `options`.
     init(hypothetical groups: Set<HypotheticalGroup>, options: ReconstructionOptions) {

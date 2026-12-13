@@ -9,9 +9,9 @@ import Mechanism
 ///         starting from the settings saved at its last use (`SavedSettings`), the options given
 ///         here replacing them for this launch, or from the defaults with --defaults;
 ///         --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--size <w>x<h>]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--size <w>x<h>] [--credit on|off]
 ///         draws one frame without a window and saves it
-///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] … [--anchor faithful|<date>]
+///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [--labels on|off] [--lettering greek|english] [<reset>] … [--anchor faithful|<date>] [--credit on|off]
 ///         writes a movie of the date range (`Movie`): 10 seconds at 30 frames a second, 1920x1080
 ///         H.264 with the date caption, unless told otherwise; manual settings count as set right at --from
 ///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
@@ -27,10 +27,10 @@ import Mechanism
 ///         gaps (`ConnectionAudit`)
 ///     Antikythera --train <output> [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off] [--moon-cylinder 2021|wright]
 ///         prints one output's train from the crank, with each part's teeth and turns (`TrainListing`)
-///     Antikythera --layout <file.svg> [--face back|front] [--date <date>]
+///     Antikythera --layout <file.svg> [--face back|front] [--date <date>] [--credit on|off]
 ///         writes a flat drawing of one face (the back without --face), pointers at the date
 ///         (`LayoutDrawing`, `FrontLayoutDrawing`)
-///     Antikythera --layout <file.svg> --train <output> [--date <date>] [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off]
+///     Antikythera --layout <file.svg> --train <output> [--date <date>] [<moon phase>] [--calendar-ring 365|354] [--dragon-hand on|off] [--credit on|off]
 ///         writes one output's train flat, on the face or faces its gears are on, each gear labelled,
 ///         with the table --train prints (`TrainDrawing`)
 ///

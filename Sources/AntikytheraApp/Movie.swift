@@ -182,7 +182,8 @@ extension Movie {
         let record = ExportRecord(settings: arguments + ExportRecord.arguments(plates: plates, evidence: evidence, labels: labels,
                                                                                lettering: lettering, train: train, parts: .all,
                                                                                options: options),
-                                  dates: "\(CalendarDate(from).description) UT to \(CalendarDate(to).description) UT", credit: credit)
+                                  dates: "\(CalendarDate(from).description) UT to \(CalendarDate(to).description) UT", credit: credit,
+                                  camera: ExportRecord.command(camera))
         let output = try MovieWriter(self, record: self.credit ? record : nil)
         do {
             for index in 0..<frameCount {

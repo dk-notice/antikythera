@@ -36,7 +36,7 @@ version=$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' Sources/AntikytheraA
 # The commit built, which every exported picture records (`ExportRecord`, step 56), marked when
 # the checkout had changes not committed.
 commit=$(git rev-parse --short=12 HEAD 2>/dev/null || echo unknown)
-if [ "$commit" != unknown ] && ! git diff --quiet HEAD 2>/dev/null; then commit="$commit+uncommitted"; fi
+if [ "$commit" != unknown ] && [ -n "$(git status --porcelain 2>/dev/null)" ]; then commit="$commit+uncommitted"; fi
 
 icon=build/icon
 rm -rf "$icon"

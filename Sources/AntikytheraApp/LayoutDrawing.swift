@@ -88,7 +88,7 @@ enum LayoutDrawing {
     static func document(origin: (x: String, y: String), width: Double, height: Double, body: [String],
                          record: ExportRecord? = nil) -> String {
         let lines = record?.credit.lines ?? []
-        let lineHeight = 2.8, height = height + Double(lines.count) * lineHeight
+        let lineHeight = 2.8, height = height + Double(lines.count) * lineHeight  // mm, for 2.2 mm text; chosen: not published (step 56)
         let left = Double(origin.x)! + border, bottom = Double(origin.y)! + height - border / 2
         let credit = lines.enumerated().map { row, line in
             ##"<text class="credit" x="\##(f(left))" y="\##(f(bottom - Double(lines.count - 1 - row) * lineHeight))" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#777">\##(escaped(line))</text>"##
