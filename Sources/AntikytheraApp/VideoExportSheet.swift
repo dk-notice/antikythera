@@ -2,7 +2,7 @@ import AppKit
 import Mechanism
 import SwiftUI
 
-/// File → Export Video (⌘E): the movie's dates, length, size, format, camera and caption, then a
+/// File → Export Video (⌘E): the movie's dates, length, size, format, camera, caption and credit, then a
 /// save panel, then the `video` command, so the sheet makes exactly the movie the control channel
 /// would (step 9a). While it writes, the sheet shows its progress and a Cancel button (`video
 /// cancel`); the window can still be used, but its changes don't reach the movie.
@@ -19,6 +19,7 @@ struct VideoExportSheet: View {
     @State private var view: OrbitCamera.View?
     @State private var orbit = 0.0
     @State private var caption = true
+    @State private var credit = true
     /// Why the last Export was refused.
     @State private var problem: String?
 
@@ -76,6 +77,8 @@ struct VideoExportSheet: View {
             TextField("Turns round", value: $orbit, format: .number)
                 .help("How many times the camera circles the mechanism during the movie; 0 keeps it still")
             Toggle("Date caption", isOn: $caption)
+            Toggle("Credit line", isOn: $credit)
+                .help("Under the date: who reconstructed it, which parts shown are hypothetical, and any alternative chosen; with it, the full record goes in the file")
         }
         .help("Dates in UT: \(DateEntry.example)")
     }
@@ -130,7 +133,7 @@ struct VideoExportSheet: View {
         var movie = Movie(path: "/" + format.rawValue + (format == .png ? "" : ".mov"), from: from.moment, to: to.moment,
                           duration: Self.exact(seconds), framesPerSecond: framesPerSecond,
                           width: size.width, height: size.height, format: format, orbit: Self.exact(orbit),
-                          caption: caption)
+                          caption: caption, credit: credit)
         if let early = movie.problem {
             problem = early.description
             return

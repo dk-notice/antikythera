@@ -59,6 +59,9 @@ final class Viewer {
                                             height: AntikytheraApp.defaultSize.height)
     /// The app's monotonic clock, which a run is timed by; a test sets its own.
     @ObservationIgnored var clock: () -> ContinuousClock.Instant = { .now }
+    /// Whether `capture` draws the credit and keeps the record (`--credit`, step 56); not a
+    /// setting of the window, which never shows the credit, so not kept between launches.
+    @ObservationIgnored var credit = true
     @ObservationIgnored let renderer: FrameRenderer
     @ObservationIgnored let scene: MechanismScene
 
@@ -213,7 +216,11 @@ final class Viewer {
         case .capture(let path):
             let image = try renderer.renderOffscreen(currentScene(),
                                                      width: drawableSize.width, height: drawableSize.height)
-            try image.writePNG(to: URL(fileURLWithPath: path))
+            let record = credit ? ExportRecord.still(
+                of: scene, at: moment, camera: camera, width: image.width, height: image.height, plates: plates,
+                options: options, evidence: evidence, train: train, exploded: shownExploded, cutaway: shownCutaway,
+                labels: labels, lettering: lettering, parts: parts) : nil
+            try ExportRecord.writePNG(image, to: URL(fileURLWithPath: path), record: record)
             return "captured \(image.width)x\(image.height) to \(path)"
         case .plates(let shown):
             plates = shown

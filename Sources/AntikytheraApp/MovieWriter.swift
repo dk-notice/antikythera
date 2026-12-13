@@ -24,6 +24,8 @@ final class MovieWriter {
     private let input: AVAssetWriterInput?
     /// macOS 27's way to feed the encoder: `append` waits until it is ready.
     private let receiver: AVAssetWriterInput.PixelBufferReceiver?
+    /// Each PNG frame's text chunks: the export's record.
+    private let pngText: [String: String]
     /// PNG frames written so far, removed if the sequence fails.
     private var written: [URL] = []
     /// Whether this writer made the PNG folder, so a failure removes it too.
@@ -31,8 +33,10 @@ final class MovieWriter {
 
     /// Opens the output. A movie file already at the path is replaced only once the new one is
     /// finished; a PNG sequence needs a new or empty folder, so frames of two runs never mix.
-    init(_ movie: Movie) throws {
+    /// `record` (step 56), if any, goes into the movie file's metadata, or each PNG frame's text.
+    init(_ movie: Movie, record: ExportRecord? = nil) throws {
         self.movie = movie
+        pngText = record?.pngText ?? [:]
         url = URL(fileURLWithPath: movie.path)
         partialURL = url.deletingLastPathComponent()
             .appendingPathComponent(".\(url.deletingPathExtension().lastPathComponent).partial.\(url.pathExtension)")
@@ -60,6 +64,7 @@ final class MovieWriter {
         guard writer.canApply(outputSettings: settings, forMediaType: .video) else {
             throw CommandError("\(movie.width)x\(movie.height) is too big for \(movie.format.label)")
         }
+        if let record { writer.metadata = record.movieMetadata }
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
         guard writer.canAdd(input) else { throw CommandError("the movie couldn't be written (unsupported settings)") }
         let receiver = writer.inputPixelBufferReceiver(for: input, pixelBufferAttributes: CVPixelBufferCreationAttributes(
@@ -80,7 +85,7 @@ final class MovieWriter {
     func append(_ image: OffscreenImage, index: Int) async throws {
         guard let receiver else {
             let frame = url.appendingPathComponent(Self.pngName(index))
-            try image.writePNG(to: frame)
+            try image.writePNG(to: frame, text: pngText)
             written.append(frame)
             return
         }

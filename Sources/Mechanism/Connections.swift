@@ -76,6 +76,9 @@ public enum Connections {
         public let drive: Drive?
         public let heldBy: String?
         public let gaps: [Gap]
+        /// The short name an export's credit gives it, for a hypothetical part; nil for the rest
+        /// (`HypotheticalGroup`, step 56).
+        public let group: HypotheticalGroup?
     }
 
     // MARK: Names shared with the App
@@ -142,14 +145,15 @@ public enum Connections {
     /// phase sphere and what Mercury's tube turns on. Every part is listed whether drawn or not.
     public static func all(_ options: ReconstructionOptions = .standard) -> [Connection] {
         var list: [Connection] = []
-        func add(_ part: String, _ evidence: Evidence, _ drive: Drive?, _ heldBy: String?, _ gaps: [Gap] = []) {
-            list.append(Connection(part: part, evidence: evidence, drive: drive, heldBy: heldBy, gaps: gaps))
+        func add(_ part: String, _ evidence: Evidence, _ drive: Drive?, _ heldBy: String?, _ gaps: [Gap], group: HypotheticalGroup?) {
+            list.append(Connection(part: part, evidence: evidence, drive: drive, heldBy: heldBy, gaps: gaps,
+                                   group: evidence == .hypothetical ? group : nil))
         }
-        func gear(_ label: String, _ drive: Drive?, _ heldBy: String?, _ gaps: [Gap] = []) {
-            add(label, Evidence.gear(label), drive, heldBy, gaps)
+        func gear(_ label: String, _ drive: Drive?, _ heldBy: String?, _ gaps: [Gap] = [], group: HypotheticalGroup? = nil) {
+            add(label, Evidence.gear(label), drive, heldBy, gaps, group: group ?? HypotheticalGroup.ofGear(label))
         }
         func part(_ name: String, _ kind: Evidence.Part, _ drive: Drive?, _ heldBy: String?, _ gaps: [Gap] = []) {
-            add(name, Evidence.part(kind), drive, heldBy, gaps)
+            add(name, Evidence.part(kind), drive, heldBy, gaps, group: HypotheticalGroup.of(kind, named: name))
         }
         // The wooden case holds the plates (`Case`, step 23a): no source shows metal joining them
         // (owner, 2026-12-08, step 22). It is the one part that holds itself: every chain of
@@ -471,10 +475,10 @@ public enum Connections {
         gear("q1", .meshesWith(differential ? "b0" : A.slotGear), arbor)
         part(arbor, arborClass, .turnsWith("q1"), "Moon phase cylinder")
         if !differential {
-            gear(A.inputGear, .turnsWith(tube(.meanSun)), tube(.meanSun))
-            gear(A.pinGear, .meshesWith(A.inputGear), A.stud)
+            gear(A.inputGear, .turnsWith(tube(.meanSun)), tube(.meanSun), group: .phaseGears)
+            gear(A.pinGear, .meshesWith(A.inputGear), A.stud, group: .phaseGears)
             part(A.pin, .phaseAnomaly, .turnsWith(A.pinGear), A.pinGear)
-            gear(A.slotGear, .pinAndSlot(A.pin), A.stud)
+            gear(A.slotGear, .pinAndSlot(A.pin), A.stud, group: .phaseGears)
             part(A.stud, .phaseAnomaly, .turnsWith("Moon phase cylinder"), rod ? "Moon phase cylinder" : A.bridge)
             if !rod { part(A.bridge, .phaseAnomaly, .turnsWith("Moon phase cylinder"), "Moon phase cylinder") }
         }
@@ -489,7 +493,11 @@ public enum Connections {
     }
 
     /// Each part's class, by name; nil for a name not in the table.
-    public static func evidence(of part: String) -> Evidence? { classes[part] }
+    public static func evidence(of part: String) -> Evidence? { classes[part]?.evidence }
+
+    /// A hypothetical part's group for the export credit, by name; nil for a part that isn't
+    /// hypothetical, or a name not in the table.
+    public static func group(of part: String) -> HypotheticalGroup? { classes[part]?.group }
 
     /// The rod across the Moon phase cylinder's front (`ReconstructionOptions.MoonCylinder`).
     public static let phaseRod = "Moon phase sphere rod"
@@ -498,9 +506,9 @@ public enum Connections {
 
     /// From the defaults and the settings that draw parts of other names: the sphere's arbor
     /// behind the disc, and Carman & Di Cocco's phase gears, with their bridge on the cheeks there.
-    private static let classes: [String: Evidence] = Dictionary(
+    private static let classes: [String: (evidence: Evidence, group: HypotheticalGroup?)] = Dictionary(
         (all() + all(ReconstructionOptions(moonCylinder: .arborBehind))
             + all(ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio),
                                         moonCylinder: .arborBehind)))
-            .map { ($0.part, $0.evidence) }, uniquingKeysWith: { first, _ in first })
+            .map { ($0.part, ($0.evidence, $0.group)) }, uniquingKeysWith: { first, _ in first })
 }

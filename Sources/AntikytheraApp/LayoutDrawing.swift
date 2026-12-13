@@ -13,7 +13,8 @@ enum LayoutDrawing {
     /// Millimeters of paper around the plate.
     static let border = 6.0
 
-    static func svg(at moment: Moment) -> String {
+    /// The back face's drawing, with the credit and record (step 56) unless `credit` is false.
+    static func svg(at moment: Moment, credit: Bool = true) -> String {
         let plate = BackLayout.plate
         let width = plate.maxX - plate.minX + 2 * border
         let height = plate.maxY - plate.minY + 2 * border + 14
@@ -62,17 +63,41 @@ enum LayoutDrawing {
             body.append(##"<text x="\##(f(-plate.maxX))" y="\##(f(-plate.minY + 5 + 4 * Double(row)))" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#222">\##(escaped(line))</text>"##)
         }
 
-        return document(origin: (f(-plate.maxX - border), f(-plate.maxY - border)), width: width, height: height, body: body)
+        return document(origin: (f(-plate.maxX - border), f(-plate.maxY - border)), width: width, height: height, body: body,
+                        record: credit ? record(of: backNames, at: moment, settings: ["--face", "back"]) : nil)
+    }
+
+    /// The parts the back face's drawing shows, for its credit: every gear behind the plate, the
+    /// Callippic dial's among them, and the dials with their pointers.
+    static var backNames: [String] {
+        Array(BackLayout.layers.keys) + ["Callippic Scale"] + BackDialLayout.subsidiaryDials.map { Connections.pointer($0.name) }
+    }
+
+    /// A drawing's record (`ExportRecord`): its credit from the parts it shows, drawn with `options`,
+    /// and its settings as `--layout` takes them after the date.
+    static func record(of names: some Sequence<String>, at moment: Moment, options: ReconstructionOptions = .standard,
+                       settings: [String]) -> ExportRecord {
+        ExportRecord(settings: ["--date", CalendarDate(moment).description] + settings,
+                     dates: "\(CalendarDate(moment).description) UT", credit: ExportCredit(drawn: names, options: options))
     }
 
     /// The SVG file round a drawing's `body` (this one's, the front's and a train's): 4 pixels a
     /// millimeter on white, its view `width` by `height` millimeters from `origin`, as written.
-    static func document(origin: (x: String, y: String), width: Double, height: Double, body: [String]) -> String {
-        """
+    /// With a `record` (step 56), its credit is added in small gray lines in the bottom left
+    /// corner, the page made taller to hold them, and the whole record goes in `<metadata>`.
+    static func document(origin: (x: String, y: String), width: Double, height: Double, body: [String],
+                         record: ExportRecord? = nil) -> String {
+        let lines = record?.credit.lines ?? []
+        let lineHeight = 2.8, height = height + Double(lines.count) * lineHeight
+        let left = Double(origin.x)! + border, bottom = Double(origin.y)! + height - border / 2
+        let credit = lines.enumerated().map { row, line in
+            ##"<text class="credit" x="\##(f(left))" y="\##(f(bottom - Double(lines.count - 1 - row) * lineHeight))" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#777">\##(escaped(line))</text>"##
+        }
+        return """
         <?xml version="1.0" encoding="UTF-8"?>
         <svg xmlns="http://www.w3.org/2000/svg" width="\(f(width * 4))" height="\(f(height * 4))" viewBox="\(origin.x) \(origin.y) \(f(width)) \(f(height))">
-        <rect x="\(origin.x)" y="\(origin.y)" width="\(f(width))" height="\(f(height))" fill="#ffffff"/>
-        \(body.joined(separator: "\n"))
+        \(record.map { $0.svgMetadata + "\n" } ?? "")<rect x="\(origin.x)" y="\(origin.y)" width="\(f(width))" height="\(f(height))" fill="#ffffff"/>
+        \((body + credit).joined(separator: "\n"))
         </svg>
 
         """

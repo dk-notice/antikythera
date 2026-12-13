@@ -26,7 +26,9 @@ public struct OffscreenImage: Sendable {
         return (bgraBytes[i + 2], bgraBytes[i + 1], bgraBytes[i], bgraBytes[i + 3])
     }
 
-    public func writePNG(to url: URL) throws {
+    /// Writes the image as a PNG, with `text` as its text chunks, keyed by ImageIO's PNG keys
+    /// (`kCGImagePropertyPNGDescription`…): an export's record (step 56).
+    public func writePNG(to url: URL, text: [String: String] = [:]) throws {
         guard let provider = CGDataProvider(data: Data(bgraBytes) as CFData),
               let colorSpace = CGColorSpace(name: CGColorSpace.sRGB),
               let image = CGImage(
@@ -38,7 +40,8 @@ public struct OffscreenImage: Sendable {
               let destination = CGImageDestinationCreateWithURL(
                   url as CFURL, UTType.png.identifier as CFString, 1, nil)
         else { throw RendererError.imageWriteFailed(url.path) }
-        CGImageDestinationAddImage(destination, image, nil)
+        let properties = text.isEmpty ? nil : [kCGImagePropertyPNGDictionary: text] as CFDictionary
+        CGImageDestinationAddImage(destination, image, properties)
         guard CGImageDestinationFinalize(destination) else {
             throw RendererError.imageWriteFailed(url.path)
         }
