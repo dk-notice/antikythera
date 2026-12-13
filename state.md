@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-12 (step 52 done; next are the two light sessions before step 53)
+Updated: 2026-12-12 (step 52 done; design locked by the owner; next is step 53, the design lock)
 
 Last workflow retro: 2026-12-12.
 
@@ -65,8 +65,6 @@ Keeping it short without losing anything:
     left as a known limit (owner, 2026-12-11:
     [exploded-view.md](docs/features/exploded-view.md)). 45: evidence tags corrected
     ([evidence-view.md](docs/features/evidence-view.md)).
-  - Steps 36 and 38 to 46 left tweaks for the first light session before step 53
-    (`docs/tweaks.md`).
   - 46: the fittings Price 1974 and Wright 2005 describe, each measured first on Fragment A's
     CT (a1, b1's hub, the fixed tube, k2's slot and stud, the bridge over k2, the back arbors).
   - 47: split at its proposal, the crank's handle becoming step 48 and every later step moving
@@ -75,8 +73,8 @@ Keeping it short without losing anything:
     e4's inner edge at its measure (CT), the bridge over d1 with its supports measured on the CT
     first. Left as known limits (recommended, owner OK'd, 2026-12-12, each on its feature page):
     a1 at the CT's 12.0 mm (loose and tilted), the CT's lug over k2, the washers, the spiral
-    bridges, and the fittings without sizes; for batch 7, the lug and the square holes in the
-    gears (`docs/ideas.md`).
+    bridges, and the fittings without sizes; the lug and the square holes in the gears not
+    taken at the design lock (`docs/ideas.md`).
   - 48: no paper gives the crank's handle a shape or size (the designs found are in
     [research.md](docs/research.md#the-cranks-handle-in-the-papers)), so the knob is the owner's
     design: fixed, a whole hand's grasp, turned and fluted, wood by default and bronze a setting
@@ -88,7 +86,7 @@ Keeping it short without losing anything:
     (the front rings' radii, the Main Plate's single sheet, the case's walls, the Moon phase
     cylinder's twelve sizes). [accuracy.md](docs/accuracy.md) rescored: motion 95, parts 72,
     guesses 40.
-  - Steps 36 and 38 to 47 left pictures for the second light session before step 53
+  - Steps 36 and 38 to 47 left pictures for the light session before step 54
     (`docs/tweaks.md`).
   - 50: split at its proposal, the CT checks becoming step 51 (recommended, owner OK'd,
     2026-12-12). The sizes a source gives, drawn and measured on the drawn parts
@@ -104,15 +102,17 @@ Keeping it short without losing anything:
   - 52: six parts redrawn to their CT readings (`CTRedrawsTests`); the Strap kept 25.3 mm, the
     brackets' lips short of the pillars, Spoke A's 25 mm reading kept by FJ2012 (recommended,
     owner OK'd, 2026-12-12: `docs/plan.md`, step 52). accuracy.md: parts 75, guesses 41.
-  Next: two light sessions (code, then pictures: `docs/tweaks.md`), then step 53's checks and
-  v0.6; then batch 7 (v0.7), Fidelity II, before batch 8 (v1.0), "Ready for release"
-  (`docs/plan.md`). Batch 7 is re-planned after a session that agrees the tolerances (owner,
-  2026-12-12: `docs/plan.md`, batch 7). The CT readings and pictures are in `reference/PAK2018-CT/step51/`
+  - The design locked (owner, 2026-12-12): no later step changes a part's shape, size or
+    place, the markings or the options; the second fidelity batch, the uneven zodiac and the
+    other reconstructions dropped (`CLAUDE.md`, "Fidelity"; `docs/plan.md`, step 53).
+  Next: step 53, the design lock (a manifest and a test that freeze the drawn model), then a
+  light session for the pictures (`docs/tweaks.md`), then step 54's lean checks and v0.6; then
+  batch 7 (v1.0), "Ready for release" (`docs/plan.md`). The CT readings and pictures are in `reference/PAK2018-CT/step51/`
   (outside git; the tools' 2.2 GB volume is rebuilt with `reference/tools/mkvol.swift` in a
   scratch folder).
   Batch 6's order, splits and renumbering (owner, 2026-12-10 and 2026-12-11) are in
   `docs/plan.md`, batch 6. Every tweak and bug is marked with the step that takes it, or with one
-  of the two light sessions planned before step 53 or the one before step 60, except the
+  of the light sessions planned before step 54 and step 58, except the
   GPU-error flake, which is watched (`docs/bugs.md`, `docs/tweaks.md`; recommended, owner OK'd,
   2026-12-11 and 2026-12-12).
 - An outside review of fidelity to F2021 (2026-12-10), each finding checked against the papers,
@@ -173,8 +173,8 @@ Only what a step in any area must respect, one line each, with who decided and w
     [CDC2016] as a setting, its Earth–Moon : Earth–Sun ratio defaulting to Aristarchus's 19:1,
     its gears drawn since step 43.
     Freeth's four-gear version (same output as two gears) is not offered.
-  - Zodiac: even 360° scale, as in 2021. Uneven (solar anomaly) is planned as a setting,
-    step 84, from the zodiac marks measured in [ECT2010] (in hand).
+  - Zodiac: even 360° scale, as in 2021. The uneven scale as a setting was dropped at the
+    design lock (owner, 2026-12-12: `docs/ideas.md`, "Not wanted").
   - Spiral pointers at the end of their spirals: reset automatically by default; "manual" shows
     "reset needed" and a control, as on the original.
   - Calendar ring in leap years: steps back a day automatically by default; manual as a setting.
@@ -183,12 +183,13 @@ Only what a step in any area must respect, one line each, with who decided and w
     (step 3).
   - Plates: each can be shown or hidden, to see the gearing.
 - After v1.0: the web version, then Explained, then Real light; Real light without ray
-  tracing; age a setting, new or used (owner, 2026-12-10: `docs/plan.md`, batches 9, 10 and
-  11). A second fidelity batch (recommended, owner OK'd, 2026-12-12), moved to straight after
-  batch 6, before v1.0 and the web version, so every part is settled and locked before
-  anything is built on it; no hurry for v1.0 (owner, 2026-12-12: `docs/plan.md`, batch 7).
-- Fidelity's bar (owner, 2026-12-12): no blatant errors, then lock the design; the
-  tolerances agreed in a session of their own (`docs/plan.md`, batch 7).
+  tracing; age a setting, new or used (owner, 2026-12-10: `docs/plan.md`, batches 8, 9 and
+  10). The design locked before v1.0 and the web version, so no part moves once
+  anything is built on it, in place of the second fidelity batch planned earlier that day
+  (owner, 2026-12-12: `docs/plan.md`, step 53).
+- Fidelity's bar (owner, 2026-12-12): no blatant errors, then lock the design. Locked: a
+  locked item changes only for a blatant error, by the owner's dated decision (`CLAUDE.md`,
+  "Fidelity").
 - Tests (owner, 2026-12-10): a full run's tests within 60 s (`scripts/test.sh` warns above it);
   the suite reviewed for duplicate, low-value and slow tests at each batch end (`docs/howto.md`,
   "Tests still lean"); the shared testing workflow lives in the template.
@@ -312,9 +313,8 @@ later batches.
 
 ## Open questions
 
-- Fidelity's tolerances, then batch 7's plan: a session of its own before batch 7 (owner,
-  2026-12-12). No known difference from the CT over 5 mm is left. A tolerance and a
-  four-checks-then-lock plan are proposed for it, not yet decided (`docs/plan.md`, batch 7).
+- Step 53: what the design manifest lists per part, so it catches a moved part without a
+  re-approval for every unrelated edit (`docs/plan.md`, step 53).
 
 ## Known limits
 

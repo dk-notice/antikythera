@@ -9,17 +9,6 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## The mechanism
 
-- **The rest of the Moon phase cylinder as Carman & Di Cocco measured it** (2026-12-11, step 43,
-  from reading [CDC2016 §1]; step 50 drew twelve of its sizes times the 0.9 of its note 8
-  ([moon-cylinder.md](features/moon-cylinder.md)); batch 7 may take the rest: recommended,
-  owner OK'd, 2026-12-12). Not drawn: the contrate (q1) 5.2 mm long along its arbor, its teeth
-  1.7 mm high, where the model's q1 is a thin 0.8 mm disc; the window through the disc in four
-  parts, 1 mm for the arbor's tip, 5.7 by 11.5 mm for the contrate, 14.9 by 3.3 mm for the
-  arbor and 8.1 mm across for the ball (built: 2.2 by 11 mm for q1, no slot for the arbor,
-  Wright's 7.6 mm); the arbor squared where it carries the gear, with a collar 3.7 mm square and
-  a pin hole 0.8 mm across; the pipe that keeps the arbor, with wings; and the letter Τ by the
-  squared hole. Each times 0.9. With it: Freeth's own figures of the four gears [F2008-SI Fig.
-  14; FJ2012 Fig. 6], which step 43 did not read.
 - **Surviving fittings the model lacks, from Price 1974 and Wright 2005** (2026-12-11, from a
   reading of [P1974] and [W2005a–c]; step 47 drew those with a measured size and a place, and
   left the rest, each as a known limit on its feature page, recommended, owner OK'd,
@@ -29,8 +18,8 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   [P1974 pp.30, 33, 36], b1's h-shaped clips [P1974 p.28] (no sizes: [frame.md](features/frame.md)), the washers at the plate's bearings
   [W2005a], the bridges under the back spirals [P1974 p.15; W2005a], a1 at the CT's 12.0 mm and
   the CT's lug over k2 ([back-gearing-3d.md](features/back-gearing-3d.md),
-  [back-dials-3d.md](features/back-dials-3d.md), [crank.md](features/crank.md)). Worth a second
-  look in batch 7, with the CT read part by part: the square holes in the gears (l2 4.1 by
+  [back-dials-3d.md](features/back-dials-3d.md), [crank.md](features/crank.md)). Not taken
+  further, the design locked (owner, 2026-12-12): the square holes in the gears (l2 4.1 by
   3.8 mm, m1 3.7 by 4.1, g1 about 4.0 on the CT), the lug over k2 and what fixed the bridge
   down, and whether the round features at c, d and e are bushes.
   - Noted only: Wright expects his conjectured arbor between n and o "to have pivots working
@@ -39,35 +28,27 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
     firm evidence" [W2005a]; the model holds only f by the back plate (owner, 2026-12-10). Not
     a request to reopen.
 - **Gears lying face to face are hard to tell apart** (step 34, 2026-12-11; **Planned: step
-  73**, checked with its lighting, recommended, owner OK'd, 2026-12-12): with every gear
+  71**, checked with its lighting, recommended, owner OK'd, 2026-12-12): with every gear
   but b1 solid and the same bronze, a gear on top of a larger one shows only by its edge from
   straight behind. Possible: a darker line or soft shadow at a part's edge (contact shadows,
-  ambient occlusion), which batch 11, "Real light", may bring anyway.
+  ambient occlusion), which batch 10, "Real light", may bring anyway.
 - **Restored index letters on the zodiac** (owner, 2026-12-10: parked, probably not wanted; from
   a review of the markings): only the 13 letters surviving on Fragment C are drawn. IAM2016 (§3,
   on the dates of the star events) says the Parapegma keeps complete degree numbers for five
   events in Aries, Taurus and Gemini (PP1 col. ii); a letter stands at its degree, so those
   could be drawn on the zodiac as restored. Not checked: whether each of those lines also keeps
   its index letter.
-- **Switchable reconstructions** (**Planned: step 85** looks at which can be built,
-  recommended, owner OK'd, 2026-12-12)**:** shared back gearing, different front modules (Freeth & Jones
-  2012, Wright, Voulgaris et al.'s draconic gearing). Blocked by data: only the 2021 front has an
-  open gear table ([research.md](research.md#disputes-and-alternative-reconstructions)). Kept
-  parked, in case a full table is published (owner, 2026-12-10).
-- **Uneven zodiac** as a setting (**Planned: step 84**; Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
-  2021's even scale. ECT2010 (in hand) gives the measured zodiac marks against the calendar's
-  days (its Table 1) and a fit to Hipparchus's solar theory.
-- **Eclipse glyph times** (**Planned: step 82**) by the ZigZag Model [F2014; F2014-SI, in hand], tested to about
+- **Eclipse glyph times** (**Planned: step 80**) by the ZigZag Model [F2014; F2014-SI, in hand], tested to about
   2.5 h rms.
 
-- **True-sky overlay** (**Planned: step 81**)**:** ghost markers on the front rings showing where the Sun, Moon and planets
+- **True-sky overlay** (**Planned: step 79**)**:** ghost markers on the front rings showing where the Sun, Moon and planets
   really were on the chosen date, and optionally the real eclipses beside the Saros glyphs, so the
   machine's errors are visible as it runs. Positions from `ModernSky` (step 8d), which the
   architecture test forbids Mechanism to import: its Keplerian planets plus the Sun's and Moon's
   main periodic terms, not VSOP87 or ELP (owner, 2026-12-10: the machine's errors are degrees). Before about 500 BC
   the uncertainty in Earth's rotation (ΔT) blurs the Moon by a fraction of a degree (owner's
   request, 2026-12-06).
-- **Modern aids for the viewer's location** (**Planned: step 83**; owner, 2026-12-07): a city-level location, typed in
+- **Modern aids for the viewer's location** (**Planned: step 81**; owner, 2026-12-07): a city-level location, typed in
   or from macOS Location Services, never stored in the repository (it is public). It drives
   clearly labelled modern aids, not the machine: the gearing computes geocentric directions, so
   no dial or pointer changes with place. Dates and times in the local time zone (cheap); the
@@ -80,19 +61,19 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## Look
 
-- **M1 and M2 Macs** (**Planned: step 59**; owner, 2026-12-10): the studio light is a 32-bit
+- **M1 and M2 Macs** (**Planned: step 57**; owner, 2026-12-10): the studio light is a 32-bit
   float image the GPU must filter, which Apple lists for M3 and later only, so
   `StudioEnvironment` stops at launch on M1 and M2; converted to 16-bit on the GPU at launch, it
   works on all of them.
 
-- **Front and back side by side** (owner, 2026-12-10: parked; asked at batch 9's proposal,
-  once step 57's views are in use, recommended, owner OK'd, 2026-12-12): one
+- **Front and back side by side** (owner, 2026-12-10: parked; asked at batch 8's proposal,
+  once step 55's views are in use, recommended, owner OK'd, 2026-12-12): one
   window split in two, each half its own camera (Front left, Back right at first, each orbited
   where the pointer is), drawn as one picture with two viewports rather than two views, so
   `--render`, `--video` and the web version get it too; a `View → Front & Back` command. The real
   machine could never be seen from both sides at once.
 
-- **See-through parts** (**Planned: step 70**; owner asked, 2026-12-08): the renderer drawing parts translucent, so
+- **See-through parts** (**Planned: step 68**; owner asked, 2026-12-08): the renderer drawing parts translucent, so
   one train ([one-train.md](features/one-train.md)) shows with the rest ghosted around it, and the
   exploded and cutaway views (steps 19a, 19b) can show context too. Estimated at about one session
   as a small renderer step: see-through materials drawn after the solid ones, mixed with what's
@@ -100,7 +81,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   (McGuire & Bavoil 2013) to avoid ordering flicker, and the coverage the renderer keeps in alpha
   for smooth edges must be kept apart from the parts' own see-through amount. The ray tracer
   (not scheduled) would need its own.
-- **Screen callouts** (step 20b; owner, 2026-12-10: asked at batch 10's proposal, Explained,
+- **Screen callouts** (step 20b; owner, 2026-12-10: asked at batch 9's proposal, Explained,
   after guide mode; written into the plan there, recommended, owner OK'd, 2026-12-12): each part's name in screen-sized text beside it, joined to it by
   a leader line, as in a technical drawing: readable at any zoom, unlike the stamped gear labels
   ([labels.md](features/labels.md)), whose letters are 0.6 to 1 mm (up to 3 mm on the plates). With about 70 gears they would
@@ -110,19 +91,10 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 - **Fragments in place:** the real fragments' scans (A, B, C, G-1, CC BY 4.0 [NYU-FRAG])
   superimposed on the model where they belong, semi-transparent, aligned to their gears. Needs
   each scan fitted into place; only those four fragments are scanned openly (owner's idea,
-  2026-12-06; **Planned: step 76**).
-- **Used patina** (**Planned: step 75**, the age setting's "used")**:** slight darkening in recesses and wear on edges, as a working instrument would
+  2026-12-06; **Planned: step 74**).
+- **Used patina** (**Planned: step 73**, the age setting's "used")**:** slight darkening in recesses and wear on edges, as a working instrument would
   have; a material setting on the plain bronze.
-- **IJ2019's reading of the Back Plate Inscription** (owner, 2026-12-09: IAM2016's index rows and glyph scheme kept;
-  **Planned: step 85** weighs it as an alternative, recommended, owner OK'd, 2026-12-12): Iversen
-  & Jones's newer edition [IJ2019] adds a line (its 20, a barred Δ) and reads a barred Ω before
-  the symbol in its line 31, and no Ψ in its line 38. The barred Ω is a glyph with only a lunar
-  prediction in F2014's Eclipse Year Model, which the dial draws; IJ2019 revises the glyph scheme
-  to match. Worth offering only with that revised scheme, as an alternative reconstruction:
-  its index rows and new line with its 49-glyph scheme (cell 213 a barred Ω, 219 a hooked
-  alpha, the "3" and "4" symbols gone [IJ2019 Table 5]). Its readings of the ordinary text lines
-  are drawn since step 27d.
-- **Reading a cover on its own** (step 25c; owner, 2026-12-10: asked at batch 10's proposal,
+- **Reading a cover on its own** (step 25c; owner, 2026-12-10: asked at batch 9's proposal,
   Explained; written into the plan there, recommended, owner OK'd, 2026-12-12): the Back Cover Inscription faces the back plate, so
   from the front the gearing hides part of it, and from the back it can't be seen
   ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat drawing of a cover's
@@ -134,7 +106,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   a likely cursive omega in the Back Plate Inscription's line 4 (typed Ω by the edition). Drawing
   them would mean typing which form stands where, letter by letter, beyond the editions' text
   ([lettering.md](features/lettering.md)).
-- **Guide mode** (**Planned: step 68**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own
+- **Guide mode** (**Planned: step 66**, as a spotlight and cards; owner, 2026-12-06: would like): a help mode that tints each dial region its own
   color (front: calendar ring, zodiac, Moon, planets; back: Metonic, Games, Saros, Exeligmos) and
   shows a side panel with one explanation card per dial in the matching color, plus General help,
   the other side's description, and Close. Modeled on Skoulatos & Brandl's digital model, the help
@@ -143,10 +115,10 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
   The cards' text is data the window shows, not text in UI code ("every action runs without the
   window"). Tone model: one short plain paragraph per dial, and a history timeline that could
   become an "about" card, as in [AUTH2019]; its wording is copyrighted, a model, not a source.
-- **Gear-train schematic** (**Planned: step 69**)**:** every train from b1 to each output as a flat diagram, as in Lin &
+- **Gear-train schematic** (**Planned: step 67**)**:** every train from b1 to each output as a flat diagram, as in Lin &
   Yan's models [BRU2020 Fig. 14]; an explanatory view beside the 3D model.
 - **Build the English and cover lettering only when first shown** (an outside review,
-  2026-12-10; **Planned: the light session before step 60**, recommended, owner OK'd,
+  2026-12-10; **Planned: the light session before step 58**, recommended, owner OK'd,
   2026-12-12):
   `MechanismScene.init` builds and uploads every inscription in both languages, about 2 s in all
   (`--render` takes ~2.4 s); building the English and the covers' letters the first time they are
@@ -154,7 +126,7 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 ## Video
 
-- **A keyframed camera and date timeline** (**Planned: step 78**) for videos, like Foldscape's
+- **A keyframed camera and date timeline** (**Planned: step 76**) for videos, like Foldscape's
   timeline (Part 1 has a fixed or orbiting camera).
 - **Video export in the web version** (owner, 2026-12-10: not now): movies made in the browser,
   with its own video encoder (WebCodecs); the Film batch stays Mac-only until asked.
@@ -163,7 +135,30 @@ Ideas promoted into the plan are marked **Planned: step N**; built ideas are del
 
 - Education piece: story, timeline, fun facts and images for lay readers. Sourced outline in
   docs/education/antikythera-education-outline.md (unverified; see its Status). Not scheduled;
-  its outline can feed step 68's cards (owner, 2026-12-07).
+  its outline can feed step 66's cards (owner, 2026-12-07).
+
+## Tools
+
+Debugging and picture tools parked when the design was locked (owner, 2026-12-12).
+
+- **One-train view leaves out a part's small fixings** (tools session dropped at the design lock, owner, 2026-12-12; 2026-12-11, step 36's review): it draws a
+  train's parts and what holds them (`Trains.drawn`), so nothing held by nobody else is drawn:
+  the pillars' retaining pins, the cross pin of r1's arbor, the pin through Spoke D's block (step 38), the rivets joining Venus's disk to
+  r1, the D-plate's letters, Spoke C's bearing ring, and, since step 16b, b1's central disk and
+  spoke rivets. Their holes show empty (`train venus`: the Strap's hole with the arbor's tip and
+  no pin). To do: also draw a part that is held by a drawn part and turns with it, and check
+  `OneTrainTests` and the `one-train.png` picture.
+  Step 40's Moon phase cylinder spacer is left out the same way (`--train moon`).
+- **A capture can catch the window part-way through an easing** (tools session dropped at the design lock, owner, 2026-12-12; 2026-12-11, seen after step
+  38): with the window behind other windows, `explode 1` then `capture` two seconds later gave
+  a half-exploded picture; six seconds later it had settled. Until looked into, take a second
+  capture and compare. To do: find out whether a hidden window eases slower than its second,
+  and either make `capture` wait for the easing or say so in `docs/howto.md`, "Checking it
+  works".
+- **`--render` can't look closely at a part** (tools session dropped at the design lock, owner, 2026-12-12; 2026-12-11, step 38a's check): it takes `--view front|back|side` only, so a
+  close-up of one small part (the D-plate's letters, 2 mm high) needs a window, `camera` and
+  `capture`. To do: a `--camera <yaw> <pitch> <distance> [<x> <y> <z>]` option for `--render`,
+  read as the `camera` command is.
 
 ## Not taken
 
@@ -210,3 +205,28 @@ each with the reason, so they aren't raised again without a new one.
   128.8 mm [F2021-SI §2.4.2; IAM2016 §6.2], and the surviving plate is about 115 mm wide. The
   case for it is Voulgaris et al.'s reconstruction of about 125 lines of about 83 letters
   [V2026-FCI], a preprint not peer reviewed; IAM2016 §6.1 leaves both sizes open.
+- **The rest of the Moon phase cylinder as Carman & Di Cocco measured it** (2026-12-11, step 43,
+  from reading [CDC2016 §1]; step 50 drew twelve of its sizes times the 0.9 of its note 8
+  ([moon-cylinder.md](features/moon-cylinder.md)); the rest not wanted, the design locked: owner, 2026-12-12). Not drawn: the contrate (q1) 5.2 mm long along its arbor, its teeth
+  1.7 mm high, where the model's q1 is a thin 0.8 mm disc; the window through the disc in four
+  parts, 1 mm for the arbor's tip, 5.7 by 11.5 mm for the contrate, 14.9 by 3.3 mm for the
+  arbor and 8.1 mm across for the ball (built: 2.2 by 11 mm for q1, no slot for the arbor,
+  Wright's 7.6 mm); the arbor squared where it carries the gear, with a collar 3.7 mm square and
+  a pin hole 0.8 mm across; the pipe that keeps the arbor, with wings; and the letter Τ by the
+  squared hole. Each times 0.9. With it: Freeth's own figures of the four gears [F2008-SI Fig.
+  14; FJ2012 Fig. 6], which step 43 did not read.
+- **Switchable reconstructions** (not wanted: it would add parts to the locked design, owner, 2026-12-12)**:** shared back gearing, different front modules (Freeth & Jones
+  2012, Wright, Voulgaris et al.'s draconic gearing). Blocked by data: only the 2021 front has an
+  open gear table ([research.md](research.md#disputes-and-alternative-reconstructions)).
+- **Uneven zodiac** as a setting (not wanted: it would change the locked markings, owner, 2026-12-12; Evans, Carman & Thorndike 2010; Carman & Evans 2019), against
+  2021's even scale. ECT2010 (in hand) gives the measured zodiac marks against the calendar's
+  days (its Table 1) and a fit to Hipparchus's solar theory.
+- **IJ2019's reading of the Back Plate Inscription** (owner, 2026-12-09: IAM2016's index rows and glyph scheme kept; as an
+  alternative not wanted, the design locked, owner, 2026-12-12): Iversen
+  & Jones's newer edition [IJ2019] adds a line (its 20, a barred Δ) and reads a barred Ω before
+  the symbol in its line 31, and no Ψ in its line 38. The barred Ω is a glyph with only a lunar
+  prediction in F2014's Eclipse Year Model, which the dial draws; IJ2019 revises the glyph scheme
+  to match. Worth offering only with that revised scheme, as an alternative reconstruction:
+  its index rows and new line with its 49-glyph scheme (cell 213 a barred Ω, 219 a hooked
+  alpha, the "3" and "4" symbols gone [IJ2019 Table 5]). Its readings of the ordinary text lines
+  are drawn since step 27d.

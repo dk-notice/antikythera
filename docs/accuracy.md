@@ -9,18 +9,18 @@ to the history at the end.
 **When to stop raising a score:** when the next item would take a session and raise its measure
 by less than a point, or what is left has no evidence to go on. For measure 2, the aim is no
 blatant errors: 1 to 3 mm from a source is not a big deal and under 1 mm is splitting hairs
-(owner, 2026-12-12); the exact tolerances are to be agreed before batch 7. The "Stop at" levels below are
-where that is expected to happen, rough guesses to be revised as later steps give more to go
-on.
+(owner, 2026-12-12). The design was locked (owner, 2026-12-12; step 53 freezes it with a test), so measures 2, 3
+and 4 stop where they stand: no later step changes a part or adds an alternative. Measure 1
+had already reached its limit.
 
 ## The scores
 
 | Measure | Score | To raise it a lot | Where to stop |
 |---|---|---|---|
 | 1. Motion | 95 | Nothing published left to compare | Reached |
-| 2. Parts | 76 | Batch 7 (Fidelity II) | About 85–90 |
-| 3. Guesses | 41 | Batch 7 | About 70–75 |
-| 4. Coverage | 50 | Steps 82 and 84, then steps 85 and 86 | About 75 |
+| 2. Parts | 76 | Nothing: the design is locked | Stopped (design lock) |
+| 3. Guesses | 41 | Nothing: the design is locked | Stopped (design lock) |
+| 4. Coverage | 50 | Step 80 (the ZigZag eclipse times) | About 55 |
 
 ### 1. Motion: what the dials read
 
@@ -66,11 +66,9 @@ Plate's lower end at the CT's 95 mm below b (it was 164.5, about 70 mm off): rai
 Price and Wright describe, those without a size or a place are not drawn (`docs/ideas.md`); teeth are even triangles,
 since nobody has published the real uneven dividing tooth by tooth.
 
-**To raise it:** batch 7, Fidelity II, reading the CT part by part, perhaps five to ten
-sessions, to about 85 (steps 50 to 52 were expected to reach about 78 and reached 75: the
-readings that disagreed with a paper were kept, not drawn). Step 50 and
-batch 7 commit what they measure as data with tests, so it stays measured. **Stop at about 85–90:** the CT's
-resolution, corrosion and the parts that don't survive set the limit.
+**Stopped at 76:** the design was locked (owner, 2026-12-12; step 53) in place of a second
+fidelity batch that would have read the CT part by part. What steps 50 to 52 measured stays
+committed as data with tests.
 
 ### 3. Guesses: how few numbers are free picks
 
@@ -90,9 +88,9 @@ damaged or lost that no source will ever give the number.
 
 **To raise it:** `scripts/count-chosen.py`'s count of the tags is in every step's report and
 merge message (since 2026-12-12), so each step's effect on them shows; step 50 replaces the
-picks a source gives (the Moon cylinder's twelve among them); then batch 7 works the ranked
-list, to about 65. **Stop at about 70–75:** what is left then is
-picks where no evidence exists, and "chosen" is the honest answer for those.
+picks a source gives (the Moon cylinder's twelve among them). **Stopped at 41:** the design was locked
+(owner, 2026-12-12; step 53); the free picks left stay tagged `chosen`, the honest answer for
+each.
 
 ### 4. Coverage: the range of published research
 
@@ -105,15 +103,13 @@ phase cylinder as Wright found it. Exact planet calibration, re-anchored time an
 off are the app's own options, not other reconstructions, so they don't count here
 ([window-and-commands.md](features/window-and-commands.md#pure-2021-and-the-alternatives)).
 
-**Short of 100:** the uneven zodiac (planned, step 84), the ZigZag eclipse times (planned, step
-82), IJ2019's revised glyph scheme (`docs/ideas.md`), and the other front reconstructions:
+**Short of 100:** the ZigZag eclipse times (planned, step 80), the uneven zodiac, IJ2019's revised glyph scheme (`docs/ideas.md`), and the other front reconstructions:
 Wright's, Freeth & Jones 2012, Voulgaris et al.'s draconic gearing
 ([research.md](research.md#disputes-and-alternative-reconstructions)).
 
-**To raise it:** steps 82 and 84, two or three sessions, to about 65; then step 85 finds which
-other reconstructions can be built (IJ2019's glyph scheme, Voulgaris et al.'s epoch, the
-Freeth & Jones 2012 front) and step 86 builds them, one to three sessions. **Stop at about 75:** only the 2021 front has a complete open gear table; Wright's counts
-are in paywalled papers, and some rival proposals are preprints not peer reviewed.
+**To raise it:** step 80, the ZigZag eclipse times. The uneven zodiac and the other
+reconstructions are not wanted, as they would add parts or markings to the locked design
+(owner, 2026-12-12). **Stop at about 55.**
 
 ## History
 
