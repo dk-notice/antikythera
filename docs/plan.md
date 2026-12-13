@@ -117,9 +117,9 @@ design lock: materials and lighting change, no part's shape, size or place
   recommended, owner OK'd, 2026-12-13). Finishes drawn by the shaders from how each part was
   made (plates hammered then scraped, teeth filed, oiled wood grain, lapis's gold veins,
   turquoise's matrix), in coordinates that turn with the part; faint turning rings on round
-  arbors and hubs only, as the arbors were turned between centers (Voulgaris et al. 2019),
-  while plates and gears are cold-worked sheet with hand-cut teeth (recommended, owner OK'd,
-  2026-12-13); small per-part variation seeded from the part's name, stable for tests. No image
+  arbors and hubs only, where center holes show they were turned (Voulgaris et al. 2019, who
+  think the gears were turned too; Price's metallography says hammered sheet, sawn and filed)
+  (recommended, owner OK'd, 2026-12-13); small per-part variation seeded from the part's name, stable for tests. No image
   files. What each part was made of: `docs/research.md`, "Materials and workmanship".
 - **61 — Age as a setting:** new (the default) and used: slight darkening in recesses and wear on
   edges, as a working instrument would have. Not "as found" (owner, 2026-12-06, confirmed

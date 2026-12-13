@@ -248,7 +248,7 @@ The period-relation errors per synodic cycle and per year are tabulated for ever
 
 | Item | Licence | Use |
 | --- | --- | --- |
-| Fragments A, B, C, G-1, photogrammetry OBJ (A. Jones, NYU Faculty Digital Archive) | CC BY 4.0 | Visual and scale reference for the "as found" look |
+| Fragments A, B, C, G-1, photogrammetry OBJ (A. Jones, NYU Faculty Digital Archive) | CC BY 4.0 | Visual and scale reference for the fragments (the "as found" look is not wanted: `docs/ideas.md`) |
 | Fragment A surface model from CT (A. Pakzad, Sketchfab) | CC BY 4.0 | Same |
 | Fragment A CT, scan A6 (Harvard Dataverse doi:10.7910/DVN/UCXZWU): 39 GB of zipped files; its JPEG slice stack (544 slices 100 µm apart, 674 MB) is in hand | CC0 1.0 on the dataset's page; its own read-me asks for CC BY and the credit "X-ray Data courtesy X-Tek Systems (now owned by Nikon Metrology), 2005" | Measuring arbor positions on the back (below, "The back axes on the CT") |
 | 2005 PTM surface images, 82 fragments (NYU) | No item licence shown | Reading the back dials' spiral geometry |
@@ -426,9 +426,9 @@ numbers corrected.
 
 | Fitting | Published | On the CT | Drawn |
 |---|---|---|---|
-| a1's body | "a cylindrical block of radius 13.9 mm and thickness 7.0 mm" \[P1974 pp.27–28\] | 7.3 ± 0.3 mm thick; 13.0 ± 0.3 in radius as solid metal, 13.6 with its crust | 7.0 thick \[P1974\]; 13.8 to the tips, as before \[F2006-SN\] |
-| a1's teeth | "project out an additional 2.1 mm beyond the inner face" \[P1974 pp.27–28\] | 1.85 ± 0.25 | 2.1 \[P1974\] |
-| a1's hole | "a rectangular hole, 5.6 mm by 7.4 mm" \[P1974 pp.27–28\] | rectangular, 6.0 ± 0.15 by 9.0 ± 0.3 | 6.0 by 9.0 (CT) |
+| a1's body | "a cylindrical block of radius 13.9 mm and thickness 7.0 mm" \[P1974 p.27\] | 7.3 ± 0.3 mm thick; 13.0 ± 0.3 in radius as solid metal, 13.6 with its crust | 7.0 thick \[P1974\]; 13.8 to the tips, as before \[F2006-SN\] |
+| a1's teeth | "project out an additional 2.1 mm beyond the inner face" \[P1974 p.27\] | 1.85 ± 0.25 | 2.1 \[P1974\] |
+| a1's hole | "a rectangular hole, 5.6 mm by 7.4 mm" \[P1974 p.27\] | rectangular, 6.0 ± 0.15 by 9.0 ± 0.3 | 6.0 by 9.0 (CT) |
 | b1's hub | "a circular plate 18.2 mm in radius" \[P1974 p.28\] | 15.5 ± 1.0 in radius, 1.1 ± 0.3 thick | 15.5 (CT) |
 | The spokes' rivets | "one large rivet each" \[P1974 p.28\] | one hole in each spoke, 4.6 to 5.2 across, 10.1 to 11.7 from b; no heads left | 4.8 across, 10.9 out (CT) |
 | The square at b1's center | "a 6.3 mm square hole", "its diagonals aligned in the spoke directions" \[P1974 p.28\]; "a stationary boss with a squared upper end" \[W2005c p.2\] | 6.0 ± 0.3 a side, its sides square to the plate, corners 8° ± 3° off the spokes as b1 now lies; square from 0.5 mm behind b1's middle forwards to 0.8 mm in front of the hub | 6.0 (CT), from 0.5 mm behind b1's middle on to the fixed 49 |
@@ -436,7 +436,7 @@ numbers corrected.
 | k1 and k2 | axes 1.1 mm apart \[F2006 Fig. 6\] | 25.9 and 27.0 ± 0.25 from e, 1.10 ± 0.10 apart | 26.0 and 27.1, as before |
 | Their stud | "a stepped stud, so that they turn about different centres" \[W2005b p.61\]; no size | 5.4 ± 0.2 across in k1, 2.6 ± 0.3 in k2 | 5.4 and 2.6 (CT) |
 | k2's slot | "originally closed at the outer end" by "a small piece that ... included the missing tooth" \[W2005b p.61\] | runs out through the rim, one tooth missing, 1.8 ± 0.15 wide | open through the rim, 1.64 wide since step 50 (a tooth's root is 1.645), the lost piece a part of its own |
-| What lies over k2 | "a cap of radius ca. 9 mm" \[P1974 pp.34–35\]; a bridge, part surviving "with a pierced lug and pin" \[FJ2012 §2.4.3\] | a plate 1.0 ± 0.2 thick, at least 24 long and up to 7 wide at the break, a thicker lump at its end towards e; corroded, its outline unsure | a strip 7 wide and 1.0 thick to a lug on e4's rim (lug chosen) |
+| What lies over k2 | "a cap of radius ca. 9 mm" \[P1974 p.35\]; a bridge, part surviving "with a pierced lug and pin" \[FJ2012 §2.4.3\] | a plate 1.0 ± 0.2 thick, at least 24 long and up to 7 wide at the break, a thicker lump at its end towards e; corroded, its outline unsure | a strip 7 wide and 1.0 thick to a lug on e4's rim (lug chosen) |
 | The back arbors | "in most cases" 2–4 mm \[P1974 p.24\]; o "about 4 mm" \[P1974 p.36\] | e's core 2.9 ± 0.3, f's 3.7 ± 0.2, the holes for l's and m's 3.5 and 3.2 ± 0.2; c, d, g, h, i not seen | e, f, l, m as measured; o 4.0 \[P1974\]; the rest 3.3, their mean (chosen), but p's and the Callippic dial's, hypothetical, still 2.0 |
 
 - **Where the CT and Price differ, the CT is drawn** (owner, 2026-12-12): a1's hole, the hub
@@ -772,26 +772,26 @@ video. Published and replica knobs run about 3 to 10 cm across, by eye. The knob
 ## Materials and workmanship
 
 What the parts were made of and how they were worked, for the materials and finishes of
-batch 8. Every finding here comes from corroded fragments: no metal of the mechanism survives
-unaltered beyond a few tenths of a millimeter in a core sample \[P1974 App. I, p.66\].
+batch 8. Every finding here comes from corroded fragments: Caley's sample held "no free metal", and
+Smith's two 1 mm bits only a partly metallic core 0.33–0.42 mm thick \[P1974 App. I, pp.63, 66\].
 
 **The bronze of the gears and plates**
 
 | Finding | Source |
 | --- | --- |
 | A simple tin bronze: copper with tin, "no other metals being present as more than the expected impurities"; no zinc, so not brass; no large amount of lead, unlike later Greek bronzes; not gilded | \[P1974 App. I, pp.63–66\] |
-| About 4.1 % tin, from Dambergis's analysis cited by Rediadis in 1910, though IAM2016 notes it was made on other finds from the wreck, not the mechanism | \[P1974 p.10, p.63\]; \[IAM2016 §2.3, p.59 and note 82\] |
-| Spectrograph (C. S. Smith, 1959, two debris samples): tin 1–10 %, "reasonable to suppose" about 5 %, agreeing with the microstructure; lead 0.3–0.6 %, arsenic 0.1, nickel 0.06–0.1, gold 0.04–0.06, iron 0.05; each figure good only to about ±50 % (the scan reads "450 per cent"; V2018-DS reads ±50 %) | \[P1974 Table 5, p.64\] |
+| About 4.1 % tin, from Dambergis's analysis cited by Rediadis in 1910, though IAM2016 notes it was made on other finds from the wreck, not the mechanism | \[P1974 p.11, p.63\]; \[IAM2016 §2.3, p.59 and note 82\] |
+| Spectrograph (C. S. Smith, 1959, two debris samples): tin 1–10 %, "reasonable to suppose" about 5 %, agreeing with the microstructure; lead 0.3–0.6 %, arsenic 0.1, nickel 0.06–0.1, gold 0.04–0.06, iron 0.05; each figure good only to "±50 per cent" | \[P1974 Table 5, p.64\] |
 | Chemical test (E. R. Caley): copper the main metal, tin much less, iron less still; lead looked for and not found, by several tests | \[P1974 App. I, p.63\] |
 | Hardness 38–62 HV in the uncorroded core, which "suggest an annealed bronze containing less than 5 per cent tin"; a single alpha phase, no second phase (which appears above about 14 % tin in equilibrium) | \[P1974 App. I, p.66\] |
-| Voulgaris et al. restate Price's result as "Cu 95% and Sn 5% ± 50%" and work with 95/5 bronze, density 8.8 g/cm³ | \[V2018-DS Table 1\] |
+| Voulgaris et al. restate Price's result as "Cu 95% and Sn 5% ± 50%" and work with 95/5 bronze, density 8.8 g/cm³ | \[V2018-DS Introduction, Table 1\] |
 | A newer surface analysis of small inscription fragments (P. Mitropoulos, University of Athens) found 85 % copper and 15 % tin, and also two "pewter-like" alloys mostly of tin, with less copper and lead: very soft, suited to engraving, not to parts that must be rigid. It is reported only through Zafeiropoulou 2012, an exhibition catalog | \[IAM2016 §2.3, p.59 and notes 84–85\] |
 
 Reading it: the gears and plates were a low-tin bronze, near 5 % tin, with almost no lead.
 Unleaded bronze suits sheet worked cold, which is why later, leaded Hellenistic bronze was not
 used \[IAM2016 note 83\]; \[V2018-DS\]. Whether some inscribed plates (the covers, the
-Back Plate) were a different, tin-rich alloy is open: Price's samples were "chiefly bits
-broken off the inscribed plates" yet showed a low-tin bronze \[IAM2016 §2.3, p.59\], and the
+Back Plate) were a different, tin-rich alloy is open: Price's samples were "likely ... chiefly bits
+broken off the inscribed plates and the accretion layers", yet showed a low-tin bronze \[IAM2016 §2.3, p.59\], and the
 tin-rich finds are surface analyses of a few fragments, not published in full. At 15 % tin a
 bronze is paler and more golden than at 5 %; a tin-rich pewter-like plate would be gray.
 The app draws every plate and cover the same bronze (owner, 2026-12-13).
@@ -810,32 +810,42 @@ The app draws every plate and cover the same bronze (owner, 2026-12-13).
   reliability").
 - **The arbors were turned.** Voulgaris et al. find conical center holes, of about 25°, at the
   ends of many arbors (a, b inner, c, e inner, f, g, h, m, n, and z in Fragment C): the marks
-  of a bar held between two centers and turned while filed, on a lathe like the vertical one in
-  the Petosiris tomb painting (about 300 BC). Most arbors are about 5 mm across and 40 mm long;
-  e's output shaft is square, round and pentagonal along its length, all on one center
-  \[V2019-MT §3.1\]. So round arbors and hubs may show fine turning rings; flat parts, cut
-  from sheet, would not. This is the authors' reading of the CT and photographs, not a
-  measurement of tool marks.
+  of a bar held between two centers and turned while filed, probably driven by foot. Most
+  arbors, they measure, are about 5 mm across and 40 mm long (Price gives "in most cases 2–4
+  mm", above); e's output shaft is square, round and pentagonal along its length, all on one
+  center \[V2019-MT §3.1\]. Their lathe is modeled on the vertical one in the Petosiris tomb
+  painting, about 300 BC \[V2019-MT §2.3\]. They go further: from the round shapes of "gears
+  and the Lunar Disk" they conclude "many of the mechanical components" were shaped by
+  rotation on a lathe \[V2019-MT §3.1\]. The center holes are evidence for the arbors only;
+  for the gears and plates, Price's metallography says hammered sheet, sawn, filed and drilled.
+  So the app's choice (step 60) is narrower than the source: faint turning rings on round arbors
+  and hubs, none on gears and plates. All of this is the authors' reading of the CT and
+  photographs, not a measurement of tool marks.
 - The rings' divisions were started from a faint scribed circle, drawn with a compass, on the
   Zodiac and Egyptian calendar rings \[V2019-MT §3.1\].
 - The lettering was engraved with a burin, a tool that removes metal: the CT shows no raised
   ridges beside the grooves, as a hammered tracer would leave \[IAM2016 §2.3, p.59\].
-- Joints are pins, rivets and solder; no screws \[FJ2012 §2.4.1\]. b1's four spokes are
+- Joints are pins, rivets, nails and sliding catches, "no screws or nuts and bolts" \[FJ2012
+  §2.4.1\], and solder \[P1974 p.28\]; \[V2018-DS\]. b1's four spokes are
   mortised into the rim, soldered and riveted, and one broken spoke joint was repaired with a
-  riveted T-shaped plate \[P1974 pp.27–28\]. (Price's other repair, a soldered tooth on k2
-  \[P1974 pp.34–35\], is now read as k2's slot for the pin-and-slot \[F2006\].)
+  riveted T-shaped plate \[P1974 p.28\]. (Price's other repair, a soldered tooth on k2
+  \[P1974 p.35\], is now read as k2's slot for the pin-and-slot \[W2005b p.61\].)
 
 **The other metals: solder and iron**
 
 From how strongly each part absorbs X-rays in the CT, Voulgaris et al. find two materials
 besides the corroded bronze \[V2018-DS\]:
 
-- **A lead-tin solder**, darker in the CT than bronze: some spacers (the ones between k1 and k2,
-  e5 and e6, c1 and c2, the C-shaped one under d2), two of the five spacers under b1, and the
-  base of a1 are held to the Main Plate by it; they read it as soft-solder like Pliny's
-  *tertiarium*, two parts lead to one of tin. F2021-SI likewise argues the D-plate was soldered
-  to the Strap, from solder beads of "density, suggesting lead content" \[F2021-SI §5.5, Fig.
-  S15\]. Price's 0.3–0.6 % lead may come from such joints \[P1974 p.63\].
+- **A lead-tin alloy**, darker in the CT than bronze. The spacers between gears on one axis
+  (k1 and k2, e5 and e6, c1 and c2) are made of it; and it is the solder that holds the
+  C-shaped spacer under d2, two of the five spacers under b1, a1's base and the spacer shared by
+  h1 and i1 to the Main Plate. They read it as soft-solder like Pliny's *tertiarium*, two parts
+  lead to one of tin. F2021-SI likewise names solder for two of b1's spacers and the
+  horseshoe-shaped spacer on d \[F2021-SI §5.5.2\]; it finds solder beads of very high X-ray
+  density, "suggesting lead content", on the curved plate behind the Zodiac scale in Fragment C,
+  and from them proposes that the D-plate, which shows no rivets or lugs, was soldered to the
+  Strap \[F2021-SI §5.5.1, Fig. S15\]. Price's 0.3–0.6 % lead may come from such joints
+  \[P1974 p.63\].
 - **Iron pins**: most pins look brighter than the gears in the CT, which fits rust, not bronze;
   Price's trace of iron in one sample "may be due to the presence of a small pin of that
   metal" \[P1974 p.63\]; \[V2018-DS\]. Only an inference from X-ray absorption.
@@ -889,7 +899,7 @@ are shown only as normalized plots. Other measurements found:
 - Callet & Zymla's complex refractive indices (n, k) for copper, tin and 10, 20 and 30 % tin
   bronzes, by ellipsometry at 1 nm steps, are printed only as plots of the visible range, with
   no 5 % alloy \[CZ2004 Fig. 1\]. They give the usual names: 0–5 % tin red, 5–15 % gold, above
-  15 % light gold, 30 % gray with a pink shade, tin white-silvery \[CZ2004 Table 2\]; and
+  15 % light gold, 30 % gray with a pink shade, above 32 % gray, tin white-silvery \[CZ2004 Table 2\]; and
   roughness lightens and desaturates a metal's color \[CZ2004 §4.2\].
 - Pure copper's n and k are freely tabulated (Johnson & Christy 1972, on refractiveindex.info).
 
@@ -1060,7 +1070,7 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 | EM2006 | Espenak & Meeus, "Polynomial Expressions for Delta T", from the *Five Millennium Canon of Solar Eclipses* (NASA, 2006), [NASA](https://eclipse.gsfc.nasa.gov/SEhelp/deltatpoly2004.html), with its tables of historical and observed ΔT, [NASA](https://eclipse.gsfc.nasa.gov/SEhelp/deltat2004.html) | Public | ΔT for Re-anchor (`ModernSky`, step 8d) |
 | S1992 | Standish, "Keplerian Elements for Approximate Positions of the Major Planets" (JPL), Tables 2a and 2b for 3000 BC to AD 3000, [JPL](https://ssd.jpl.nasa.gov/planets/approx_pos.html) | Public | The planets' and the Earth's places for Re-anchor (`ModernSky`, step 8d) |
 | PAK2018 | Pakzad et al., improved CT of Fragment A, *PLOS ONE* (2018), [doi:10.1371/journal.pone.0207430](https://doi.org/10.1371/journal.pone.0207430); data [doi:10.7910/DVN/UCXZWU](https://doi.org/10.7910/DVN/UCXZWU) | Paper CC BY 4.0; dataset CC0 1.0 on its page, CC BY with a credit line in its read-me | Measuring back arbor positions (step 30) |
-| NYU-FRAG | A. Jones, photogrammetry models of Fragments A, B, C, G-1, [NYU Faculty Digital Archive](https://archive.nyu.edu/handle/2451/60402) | CC BY 4.0 | "As found" look, scale |
+| NYU-FRAG | A. Jones, photogrammetry models of Fragments A, B, C, G-1, [NYU Faculty Digital Archive](https://archive.nyu.edu/handle/2451/60402) | CC BY 4.0 | The fragments' shapes and scale |
 | NYU-PTM | 2005 HP PTM surface images, 82 fragments, [NYU](https://archive.nyu.edu/handle/2451/44191) | Not shown | Reading dial geometry |
 | SKF-A | Pakzad, Fragment A CT surface model, [Sketchfab](https://sketchfab.com/models/d7f48c8999c5406db1a9edba8a350a47) | CC BY 4.0 | Visual reference |
 | SHAM | Shambaugh, [SolidWorks CAD](https://theshamblog.com/cad-files-for-the-antikythera-mechanism/) (2014) | CC BY-NC-SA 4.0 | Cross-check only (2006/2012 model, known errors) |
