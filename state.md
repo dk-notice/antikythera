@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (step 57: M1 and M2 Macs)
+Updated: 2026-12-13 (light session: labels, idle window, lettering)
 
 Last workflow retro: 2026-12-12.
 
@@ -47,9 +47,11 @@ Keeping it short without losing anything:
 - Light session, 2026-12-13: macOS 15 the minimum (owner, 2026-12-13), for an M1 on macOS 15
   to test; `v0.7.1` a GitHub pre-release built for it; not yet seen running there, and a failure
   goes in `docs/bugs.md`.
-- Next: the light session before step 58 (`/light-step`). Every tweak and bug is planned into a step or
-  the light session before step 58, but the GPU-error flake, which is watched (`docs/bugs.md`,
-  `docs/tweaks.md`).
+- Light session, 2026-12-13, the first half of the one before step 58: the labels in a fixed
+  order, the window idle when nothing moves, the lettering built when first drawn (`--render`
+  2.17 s → 0.44 s).
+- Next: the second light session before step 58 (`/light-step`): US spellings, small hardening,
+  lighter docs (`docs/tweaks.md`). The GPU-error flake stays watched (`docs/bugs.md`).
 - The count of `chosen` tags is `scripts/count-chosen.py`, its line in every report
   (`docs/howto.md`, "Project additions").
 - Fragment A's CT readings and pictures are in `reference/PAK2018-CT/step51/`, outside git

@@ -72,7 +72,12 @@ final class PartLabels {
     private func build() {
         fitted = Self.fit(renderer: renderer, scene: scene)
         var meshes: [MeshHandle: MeshHandle] = [:]
-        for (mesh, labels) in Dictionary(grouping: fitted, by: \.mesh) {
+        // In the order fitted, not the dictionary's, which changes from process to process: the
+        // label meshes get the same handles on every launch.
+        let groups = Dictionary(grouping: fitted, by: \.mesh)
+        var seen: Set<MeshHandle> = []
+        for mesh in fitted.map(\.mesh) where seen.insert(mesh).inserted {
+            let labels = groups[mesh]!
             // Each face's labels at that face's own depth, so a mesh not centered on z = 0 still
             // carries them on its faces.
             let bounds = renderer.bounds(of: mesh)
@@ -109,7 +114,11 @@ final class PartLabels {
             func area(_ handle: MeshHandle) -> Double {
                 sides.flatMap { PartLabelShape.face(of: mesh(handle), back: $0) }.reduce(0) { $0 + abs(cross($1.1 - $1.0, $1.2 - $1.0)) / 2 }
             }
-            let pieces = Set(snapshots.flatMap { $0 }.filter { $0.name == entry.name }.map(\.item.mesh)).map { ($0, area($0)) }
+            // In the order the scene first draws them, so the labels are fitted in the same order
+            // on every run.
+            var seen: Set<MeshHandle> = []
+            let pieces = snapshots.flatMap { $0 }.filter { $0.name == entry.name }.map(\.item.mesh)
+                .filter { seen.insert($0).inserted }.map { ($0, area($0)) }
             guard let largest = pieces.map(\.1).max() else { continue }
             for (handle, size) in pieces where size >= largest / 2 {
                 let bounds = renderer.bounds(of: handle)

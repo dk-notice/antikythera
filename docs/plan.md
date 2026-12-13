@@ -77,12 +77,10 @@ half-built setting, every Apple silicon Mac, then the checks and the first publi
 - **A light session before step 58** (owner, 2026-12-10), `/light-step`, not a numbered step:
   what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
   step 58" (US spellings, small hardening, the idle window's redrawing, the two label-ordering
-  bugs, lighter docs), and building the English and covers' lettering only when first shown
-  (an outside review, 2026-12-10; recommended, owner OK'd, 2026-12-12): `MechanismScene.init`
-  builds and uploads every inscription in both languages, about 2 s in all (`--render` takes
-  about 2.4 s); building the English and the covers' letters when first shown makes launch and
-  `--render` faster, at the cost of a pause when first switched on. The GPU-error flake stays a watched bug, not
-  reproduced.
+  bugs, lighter docs). Split in two (recommended, owner OK'd, 2026-12-13): the first, done
+  2026-12-13, fixed the two label-ordering bugs, the idle window's redrawing and built the
+  lettering when first shown; the second does the US spellings, the small hardening and the
+  lighter docs. The GPU-error flake stays a watched bug, not reproduced.
 - **58 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for
   the web version first (owner, 2026-12-10), with the architecture table's change in `CLAUDE.md`:

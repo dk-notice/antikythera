@@ -1,3 +1,4 @@
+import Foundation
 import Geometry
 import Mechanism
 import Renderer
@@ -54,10 +55,20 @@ final class MechanismScene {
     /// The four long inscriptions, each with its plate, in each language (steps 27i, 27j): its
     /// letters on the bronze, and the ones the editors restored, drawn only in the Bronze and By
     /// Evidence looks (`EvidenceView.restoresLetters`, steps 27e, 55), where they stand in the places the lost letters had.
-    private let inscriptions: [Plate: (name: String, parts: [LetteringLanguage: (plain: Part, restored: Part)])]
+    /// Each is built the first time it is drawn (`inscription(on:in:)`), not with the scene: the
+    /// English and the covers' are seldom shown, and building every inscription in both
+    /// languages took most of the scene's 2 s (light session, 2026-12-13).
+    private let inscriptions: [Plate: (name: String, build: @MainActor (LetteringLanguage) throws -> (plain: Part, restored: Part))]
+    /// The inscriptions built so far, by plate and language.
+    private var builtInscriptions: [Plate: [LetteringLanguage: (plain: Part, restored: Part)]] = [:]
     /// The back dials' words, the eclipse glyphs' and the rest, in each language (step 27h):
-    /// drawn with the back plate, in the language shown.
-    private let backDialWords: [LetteringLanguage: [(part: Part, material: Material, name: String)]]
+    /// drawn with the back plate, in the language shown; each language built the first time it is
+    /// drawn, as the inscriptions are.
+    private let buildBackDialWords: @MainActor (LetteringLanguage) throws -> [(part: Part, material: Material, name: String)]
+    /// The back dials' words built so far, by language.
+    private var builtBackDialWords: [LetteringLanguage: [(part: Part, material: Material, name: String)]] = [:]
+    /// The lettering that couldn't be uploaded, logged once each and not tried again.
+    private var failedLettering: Set<String> = []
     /// b1's brackets on the Main Plate: each one's mesh, built at 12 o'clock, and its turn from there (step 22).
     private let brackets: [(mesh: MeshHandle, angle: Double)]
     /// The back dials' pointers, each with its dial's name, and where its middle sits front to
@@ -199,6 +210,11 @@ final class MechanismScene {
         func lettering(_ letters: [Lettering], z: Double) throws -> Part {
             Part(mesh: try renderer.upload(LetteringShape.mesh(letters, depth: BackDialPointers.engravingDepth)), offset: SIMD3(0, 0, Float(z)))
         }
+        // The English translations' lines carry their restored letters as `lost`: drawn one kind at a time.
+        func lettering(_ lines: [Lettering], z: Double, drawing letters: LetteringShape.Letters) throws -> Part {
+            Part(mesh: try renderer.upload(LetteringShape.mesh(lines, depth: BackDialPointers.engravingDepth, drawing: letters)),
+                 offset: SIMD3(0, 0, Float(z)))
+        }
         frontDial = try FrontDial(renderer: renderer)
         frontGears = try FrontGearTrains(renderer: renderer)
         circularPlate = try CircularPlate(renderer: renderer)
@@ -212,29 +228,29 @@ final class MechanismScene {
         // The eclipse glyphs in their Saros cells (`BackDialLayout.glyphMark`), and the other back
         // inscriptions (step 25a): months, years, skipped days, the small dials' words; in each
         // language (step 27h).
-        var words: [LetteringLanguage: [(part: Part, material: Material, name: String)]] = [:]
-        for language in LetteringLanguage.allCases {
+        buildBackDialWords = { language in
             let glyphs = EclipseGlyphs.all.flatMap { BackDialLayout.glyphMark($0, language) }
             let inscriptions = BackDialLayout.dialInscriptions(language)
-            words[language] = [(try dialLettering(glyphs, .surviving), .engraving, "eclipse glyphs"),
-                               (try dialLettering(glyphs, .lost), .engraving, "eclipse glyphs, reconstructed"),
-                               (try dialLettering(inscriptions, .surviving), .engraving, "back dial inscriptions"),
-                               (try dialLettering(inscriptions, .lost), .engraving, "back dial inscriptions, reconstructed")]
+            return [(try dialLettering(glyphs, .surviving), .engraving, "eclipse glyphs"),
+                    (try dialLettering(glyphs, .lost), .engraving, "eclipse glyphs, reconstructed"),
+                    (try dialLettering(inscriptions, .surviving), .engraving, "back dial inscriptions"),
+                    (try dialLettering(inscriptions, .lost), .engraving, "back dial inscriptions, reconstructed")]
         }
-        backDialWords = words
         // The long inscriptions, each in Greek (its read letters, and its restored ones for the
         // Bronze and By Evidence looks, steps 27e, 55) and in English, the editions' translations (steps 27i, 27j), whose lines
         // carry their restored letters as `lost`.
-        func inscription(_ name: String, z: Double, greek: ((InscriptionLetter) -> Bool) -> [Lettering],
-                         english: ((String, Double) -> ClosedRange<Double>) -> [Lettering]) throws
-            -> (name: String, parts: [LetteringLanguage: (plain: Part, restored: Part)]) {
-            let lines = english { LetteringShape.inkExtent(of: $0, height: $1) }
-            func part(_ letters: LetteringShape.Letters) throws -> Part {
-                Part(mesh: try renderer.upload(LetteringShape.mesh(lines, depth: BackDialPointers.engravingDepth, drawing: letters)),
-                     offset: SIMD3(0, 0, Float(z)))
-            }
-            return (name, [.greek: (try lettering(greek(\.survives), z: z), try lettering(greek(\.isRestored), z: z)),
-                           .english: (try part(.surviving), try part(.lost))])
+        func inscription(_ name: String, z: Double, greek: @escaping ((InscriptionLetter) -> Bool) -> [Lettering],
+                         english: @escaping ((String, Double) -> ClosedRange<Double>) -> [Lettering])
+            -> (name: String, build: @MainActor (LetteringLanguage) throws -> (plain: Part, restored: Part)) {
+            (name, { language in
+                switch language {
+                case .greek:
+                    return (try lettering(greek(\.survives), z: z), try lettering(greek(\.isRestored), z: z))
+                case .english:
+                    let lines = english { LetteringShape.inkExtent(of: $0, height: $1) }
+                    return (try lettering(lines, z: z, drawing: .surviving), try lettering(lines, z: z, drawing: .lost))
+                }
+            })
         }
         // The Back Cover Inscription on the cover's inside face, read from the front (step 25c),
         // standing off the face towards the back plate as the back plate's letters stand off its
@@ -246,13 +262,13 @@ final class MechanismScene {
         let backCoverZ = Case.backCoverSpan.upperBound + BackLayout.backPlateBack - BackDialPointers.engravingMiddle
         let frontCoverZ = Case.frontCoverSpan.upperBound + BackDialPointers.engravingDepth / 2 - 0.01
         inscriptions = [
-            .back: try inscription("Back Plate Inscription", z: BackDialPointers.engravingMiddle,
+            .back: inscription("Back Plate Inscription", z: BackDialPointers.engravingMiddle,
                                    greek: { BackPlateInscription.lettering(drawing: $0) }, english: BackPlateInscription.englishLettering),
-            .front: try inscription("Parapegma Inscription", z: FrontDial.engravingMiddle,
+            .front: inscription("Parapegma Inscription", z: FrontDial.engravingMiddle,
                                     greek: { ParapegmaInscription.lettering(drawing: $0) }, english: ParapegmaInscription.englishLettering),
-            .backCover: try inscription("Back Cover Inscription", z: backCoverZ,
+            .backCover: inscription("Back Cover Inscription", z: backCoverZ,
                                         greek: { BackCoverInscription.lettering(drawing: $0) }, english: BackCoverInscription.englishLettering),
-            .frontCover: try inscription("Front Cover Inscription", z: frontCoverZ,
+            .frontCover: inscription("Front Cover Inscription", z: frontCoverZ,
                                          greek: { FrontCoverInscription.lettering(drawing: $0) }, english: FrontCoverInscription.englishLettering),
         ]
         labels = GearLabels(renderer: renderer, faces: gearFaces + frontGears.gearFaces + frontDial.gearFaces + crank.gearFaces)
@@ -470,17 +486,49 @@ final class MechanismScene {
             func drawn(_ part: Part, _ name: String) -> ScenePart {
                 ScenePart(DrawItem(mesh: part.mesh, transform: Self.placed(part.offset, turnedBy: 0), material: .engraving), name)
             }
-            let inscription = inscriptions[plate]
-            if let inscription { items.append(drawn(inscription.parts[lettering]!.plain, inscription.name)) }
+            let inscription = inscriptions[plate].flatMap { found in self.inscription(on: plate, in: lettering).map { (found.name, $0) } }
+            if let (name, parts) = inscription { items.append(drawn(parts.plain, name)) }
             if plate == .back {
-                items += backDialWords[lettering]!.map {
+                items += backDialWords(in: lettering).map {
                     ScenePart(DrawItem(mesh: $0.part.mesh, transform: Self.placed($0.part.offset, turnedBy: 0), material: $0.material),
                               $0.name)
                 }
             }
-            if restored, let inscription { items.append(drawn(inscription.parts[lettering]!.restored, inscription.name + ", restored")) }
+            if restored, let (name, parts) = inscription { items.append(drawn(parts.restored, name + ", restored")) }
         }
         return items
+    }
+
+    /// The long inscription on `plate` in `language`, built and uploaded the first time it is
+    /// asked for; nil for a plate with none, or one the GPU couldn't take (left off and logged
+    /// once, as a label is).
+    private func inscription(on plate: Plate, in language: LetteringLanguage) -> (plain: Part, restored: Part)? {
+        if let built = builtInscriptions[plate]?[language] { return built }
+        guard let inscription = inscriptions[plate] else { return nil }
+        guard let built = buildOnce("\(inscription.name) in \(language)", { try inscription.build(language) }) else { return nil }
+        builtInscriptions[plate, default: [:]][language] = built
+        return built
+    }
+
+    /// The back dials' words in `language`, built and uploaded the first time they are asked for;
+    /// none if the GPU couldn't take them, as `inscription(on:in:)`.
+    private func backDialWords(in language: LetteringLanguage) -> [(part: Part, material: Material, name: String)] {
+        if let built = builtBackDialWords[language] { return built }
+        guard let built = buildOnce("the back dials' words in \(language)", { try buildBackDialWords(language) }) else { return [] }
+        builtBackDialWords[language] = built
+        return built
+    }
+
+    /// Builds some lettering, or logs why it couldn't be and doesn't try again.
+    private func buildOnce<Built>(_ what: String, _ build: () throws -> Built) -> Built? {
+        guard !failedLettering.contains(what) else { return nil }
+        do {
+            return try build()
+        } catch {
+            failedLettering.insert(what)
+            NSLog("Antikythera: \(what) left off: \(error)")
+            return nil
+        }
     }
 
     /// A part turned about its own +Z axis by `angle`, clockwise seen from the front, then moved to

@@ -155,8 +155,8 @@ both blocks (on Fragment F's 2.0 mm, its parentheses and semicolons would reach 
 `EnglishLettering.squeezeFloor` (0.7, the dials' English floor); a line that would need more is drawn
 smaller instead. None does: the tightest, line 7, is squeezed to 71%. Mechanism can't read
 fonts, so the scene passes in `LetteringShape.inkExtent`, the font's measure of a line's ink. The
-index rows keep their Greek letters in their places. The scene builds both languages' meshes at
-launch and draws the one the setting picks.
+index rows keep their Greek letters in their places. The scene builds each language's meshes the
+first time that language is drawn ([english-lettering.md](english-lettering.md)).
 
 ## Files
 

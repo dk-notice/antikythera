@@ -155,14 +155,15 @@ public enum PartLabelShape {
             var best: (distance: Double, point: SIMD2<Double>)?
             // Rows outward from the middle's, stopping once a row is farther than the best so far
             // (a row `step` away is at least `step - 1` cells from the middle).
-            // Places tried every `spacing` cells (`candidateSpacing`) on fine grids.
+            // Places tried every `spacing` cells (`candidateSpacing`) on fine grids. The row below
+            // before the row above, so a tie between them goes the same way on every run.
             let spacing = max(1, Int((PartLabelShape.candidateSpacing / cell).rounded(.down)))
             let middleRow = Int(((middle.y - origin.y) / cell).rounded(.down))
             let reach = max(middleRow - jRange.lowerBound, jRange.upperBound - 1 - middleRow)
             for step in stride(from: 0, through: max(0, reach), by: spacing) {
                 let dy = Double(max(0, step - 1)) * cell
                 if let best, dy * dy >= best.distance { break }
-                for j in Set([middleRow - step, middleRow + step]) where jRange.contains(j) {
+                for j in (step == 0 ? [middleRow] : [middleRow - step, middleRow + step]) where jRange.contains(j) {
                     for i in stride(from: iRange.lowerBound, to: iRange.upperBound, by: spacing)
                     where count(i + li, j + lj, i + hi_ + 1, j + hj + 1) == 0 {
                         let p = origin + SIMD2(Double(i) + 0.5, Double(j) + 0.5) * cell
