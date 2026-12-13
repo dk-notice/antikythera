@@ -31,6 +31,10 @@ import Mechanism
         #expect(parse("--version --readout") == nil)
         #expect(parse("--date -204-05-12 --version") == nil)
         #expect(AboutPanel.text.hasPrefix("Antikythera \(AboutPanel.version)\n"))
+        // So does `--design-manifest`: a date or setting would make it describe another model
+        // than the lock's (step 53).
+        #expect(parse("--design-manifest")?.action == .designManifest)
+        #expect(parse("--design-manifest --date -204-05-12") == nil)
         // Links are written out in the plain text, the GitHub one by its address alone.
         #expect(AboutPanel.text.contains("Scientific Reports 11:5821 (https://doi.org/10.1038/s41598-021-84310-w)"))
         #expect(AboutPanel.text.contains("\ngithub.com/dk-notice/antikythera\n"))

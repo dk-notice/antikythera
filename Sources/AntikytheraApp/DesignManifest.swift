@@ -176,8 +176,10 @@ enum DesignManifest {
     /// drawn model matches the manifest.
     static func differences(stored: [Table], drawn: [Table]) -> [String] {
         var result: [String] = []
-        for (setting, (old, new)) in zip(settings, zip(stored, drawn)) {
+        for (index, (setting, (old, new))) in zip(settings, zip(stored, drawn)).enumerated() {
             for name in Set(old.keys).union(new.keys).sorted() {
+                // A change the default shows too is listed once, under the default.
+                if index > 0, old[name] == stored[0][name], new[name] == drawn[0][name] { continue }
                 switch (old[name], new[name]) {
                 case let (a?, b?) where !a.matches(b):
                     result.append("\(setting.title): \(name)\n  was \(a.text)\n  now \(b.text)")
