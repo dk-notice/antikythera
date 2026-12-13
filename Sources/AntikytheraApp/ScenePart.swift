@@ -22,8 +22,8 @@ struct ScenePart {
         label.map { DrawItem(mesh: $0, transform: item.transform, material: GearLabels.material(on: item.material)) }
     }
 
-    /// A name missing from `Connections` is drawn as hypothetical, the most cautious class, and
-    /// fails `ConnectionAuditTests`.
+    /// A name missing from `Connections`' class table is drawn as hypothetical, the most cautious
+    /// class, and fails `ConnectionAuditTests/everyDrawnPartHasAClass`.
     init(_ item: DrawItem, _ name: String) {
         self.item = item
         self.name = name

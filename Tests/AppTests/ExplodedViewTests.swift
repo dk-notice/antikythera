@@ -202,6 +202,16 @@ import simd
         }
     }
 
+    /// `anchors` names parts by their strings: a renamed part would drop out of it, and the
+    /// exploded view change, with nothing failing (batch-end review, step 54).
+    @Test func everyAnchorNamesADrawnPart() throws {
+        let drawn = try ConnectionAuditTests.drawn().reduce(into: Set<String>()) { $0.formUnion($1.names) }
+        for (part, anchor) in ExplodedView.anchors {
+            #expect(drawn.contains(part), "\(part) is not drawn")
+            #expect(drawn.contains(anchor), "\(part)'s anchor \(anchor) is not drawn")
+        }
+    }
+
     /// A spiral pointer's bracket stands past the bar towards the Back Cover (step 35). As a
     /// joining part it would stretch into the space that opens before the cover, and its holes
     /// would leave the bar: it moves whole with its pointer instead.

@@ -80,6 +80,19 @@ worth keeping goes in the feature page's "Decisions".
 
 Debugging and picture tools parked when the design was locked (owner, 2026-12-12).
 
+- **One list of the option sets that change what is drawn** (fresh-eyes review, step 54): six
+  lists are kept by hand (`PartLabels.optionSets`, `Connections.classes`,
+  `DesignManifest.settings`, and the tests' in `ConnectionAuditTests`, `ExplodedViewTests` and
+  `CoverClearanceTests`), so a new setting that draws new parts can be missed in one of them.
+  Since step 54 `ConnectionAuditTests/everyDrawnPartHasAClass` catches the class table's gap. To
+  do: one list in Mechanism that all six read. Fits the step that next adds such a setting.
+- **The design lock per piece** (fresh-eyes review, step 54): the manifest has one line per
+  part name, merging its pieces into one box, triangle count and volume, so one piece moved
+  inside the others' box (the Dial Plate's sink floor, the lower phase-gear stud) passes. It
+  also locks Carman & Di Cocco's gears only at the 19:1 ratio, though their pin gear's axis moves
+  with it. To do: a line per piece (or each piece's center), and the far end of the ratio's
+  range as a setting; the manifest re-approved with the owner.
+
 - **One-train view leaves out a part's small fixings** (tools session dropped at the design lock, owner, 2026-12-12; 2026-12-11, step 36's review): it draws a
   train's parts and what holds them (`Trains.drawn`), so nothing held by nobody else is drawn:
   the pillars' retaining pins, the cross pin of r1's arbor, the pin through Spoke D's block (step 38), the rivets joining Venus's disk to
@@ -112,6 +125,8 @@ so they aren't raised again without a new reason.
 - **Flicker along the case's slab seams in a cutaway:** none seen when rendered (fresh-eyes review, step 24).
 - **IJ2019's English in its own file:** CC BY 4.0 allows it inside MIT code with credit (owner, 2026-12-10, step 27i).
 - **Mercury's pin gear built like Fragment D's:** no source gives its form (recommended, owner OK'd, 2026-12-11).
+- **Carman & Di Cocco's pin gear turned through exact fractions:** its 1:1 with the input gear is published [CDC2016 §3], so the wrapped angle can't jump (fresh-eyes review, step 54).
+- **The front's depths (`FrontDial.lifts`, `cylinderBack`) moved into Mechanism:** the design is locked and `DesignLockTests` holds every depth (fresh-eyes review, step 54).
 
 ## Not wanted
 

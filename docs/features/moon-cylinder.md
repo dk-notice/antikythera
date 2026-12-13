@@ -155,7 +155,7 @@ has no cheeks, from the disc's back.
 **Depths.** The rim is the lowest of the Moon's parts. It stands 0.3 mm above the golden sphere,
 or above the Dragon Hand or the lunar-day pointer when they are fitted
 (`FrontDial.moonReach`, `FrontDial.lifts`). With the Dragon Hand (the default) the disc's face is
-17.1 mm in front of the Dial Plate and the dome's top 30.1 mm.
+17.4 mm in front of the Dial Plate and the dome's top 30.4 mm.
 
 **Evidence.** The cylinder is drawn as surviving in both arrangements: the piece and its size
 are Fragment C's. The spacer, the pointer and the sphere are reconstructed, the dome hypothetical.
@@ -197,8 +197,8 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
   owner OK'd, 2026-12-12).
 - **The rod's thickness is Fig. 7's,** 3.7 mm; Fig. 6f draws it nearer 2 mm.
 - **Nothing holds the cylinder on the arbor** but the squared end; Wright's model has a cotter.
-- **Seen at a low angle, the gearing shows under the rim:** the drum's rim stands 6.5 to 8.7 mm above
-  the rings (7.6 mm with the Dragon Hand), and nothing fills the middle below it.
+- **Seen at a low angle, the gearing shows under the rim:** the drum's rim stands 8.5 to 10.7 mm above
+  the rings (9.6 mm with the Dragon Hand), and nothing fills the middle below it.
 - **Four of Carman & Di Cocco's measurements are not drawn** [CDC2016 §1]: q1 about 4.7 mm
   deep in all, its window in the disc (four parts, the arbor's among them), the slot across the
   arbor, and its collar and keeper pipe (not drawn: the design locked, owner, 2026-12-12).

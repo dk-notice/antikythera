@@ -117,7 +117,8 @@ options (the lunar-day pointer by default).
 
 - Tests: `ConnectionAuditTests`, with every set of options that changes what is drawn
   (`ConnectionAuditTests.optionSets`): the table and the scene agreeing both ways
-  (`everyDrawnPartHasAnEntry`, `everyEntryIsDrawnWithSomeOptions`), each driver and holder drawn
+  (`everyDrawnPartHasAnEntry`, `everyEntryIsDrawnWithSomeOptions`), every drawn part given a class
+  (`everyDrawnPartHasAClass`), each driver and holder drawn
   or a known gap (`everyDrawnPartIsDrivenAndHeldOrAKnownGap`), no loops
   (`everyChainOfDrivesEndsAtTheCrankOrSomethingFixed`, `everyChainOfHoldersEndsAtTheCase`),
   `hidingHypotheticalPartsLeavesOnlyMarkedPartsUnheld`, `spokeFixingsHoldWhatThe2021ModelSays`,
@@ -129,7 +130,7 @@ options (the lunar-day pointer by default).
   ([frame.md](frame.md)), and the case has the crank's hole in its right wall and the slots for the
   Back Cover's bolts ([case.md](case.md)); the Strap and the D-plate have holes for r1's arbor, the Strap for Mercury's two arbors and the D-plate for the idler 26's, and the pillars' ends and Spoke D's block are pierced ([front-gearing.md](front-gearing.md)); none are drawn for studs, tenons, rivets or the catches' thumb buttons.
 - A part drawn under a name missing from the table shows as hypothetical (pale in the evidence
-  tint, hidden by `--hypothetical hidden`) until it is added; `ConnectionAuditTests` fails
+  tint, hidden by `--hypothetical hidden`) until it is added; `ConnectionAuditTests/everyDrawnPartHasAClass` fails
   meanwhile.
 - A gap can note a fixing that is incomplete though its holder is drawn; none does since step 16b,
   which drew Venus's bracket and Mercury's fixed arbor.
