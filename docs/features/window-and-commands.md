@@ -67,7 +67,7 @@ itself (step 55). Every item runs the command beside it.
 | View | Front (⌘1), Back (⌘2), Side (⌘3) | `view front\|back\|side` |
 | View | Colors: Bronze, Mark Hypothetical, By Evidence; Hypothetical Parts: Show, Hide ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
 | View | Plates, Show Train, Labels (⌥⌘L), English Lettering | `plates …`, `train …`, `labels on\|off`, `lettering greek\|english` |
-| View | Exploded View (⌥⌘X), Cutaway (⌥⌘K) | `explode 1\|0`, `cutaway half\|off` |
+| View | Exploded View (⌥⌘X), Cutaway (⌥⌘K), the cut last picked (half at first) | `explode 1\|0`, `cutaway <last kind>\|off` |
 | View | Show Settings (⌃⌘I), Hide Control Bar (⌥⌘B) | none |
 | Mechanism | Now, Epoch | `now`, `epoch` |
 | Mechanism | Day, Month and Year Back and Forward | `step ±1 day\|month\|year` |

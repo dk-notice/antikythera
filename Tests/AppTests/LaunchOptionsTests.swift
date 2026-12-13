@@ -148,9 +148,12 @@ import Mechanism
 
     /// Every usage text names every plate, the dome among them (step 55): the lists are built from
     /// `Plate.allCases`, so a new plate can't be left out of them.
-    @Test func usageNamesEveryPlate() {
+    @Test func usageNamesEveryPlate() throws {
+        // Each text's list after "plates ", read back up to "|none", names exactly the plates.
         for usage in [LaunchOptions.usage, ControlCommand.usage] {
-            for plate in Plate.allCases { #expect(usage.contains(Plate.usageList) && Plate.usageList.contains(plate.rawValue), "\(plate)") }
+            let list = try #require(usage.range(of: "plates ").map { usage[$0.upperBound...] })
+            let names = try #require(list.range(of: "|none").map { list[..<$0.lowerBound] })
+            #expect(Set(names.split(separator: ",").map(String.init)) == Set(Plate.allCases.map(\.rawValue)))
         }
     }
 
