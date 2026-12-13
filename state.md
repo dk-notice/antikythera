@@ -33,7 +33,8 @@ Keeping it short without losing anything:
   dated decisions, is in `docs/plan.md`'s finished-steps table, on its feature page and in its
   merge commit; the batch-end checks under "Batch-end checks" there; the scores in
   [accuracy.md](docs/accuracy.md).
-- Step 54: the batch-end checks, kept lean (owner, 2026-12-12), and v0.6. The code review and the
+- Step 54: the batch-end checks, kept lean (owner, 2026-12-12), and v0.6, released on GitHub
+  2026-12-13. The code review and the
   docs read covered only what changed since v0.5, since step 58 audits all of it; the outside
   review was skipped (recommended, owner OK'd, 2026-12-13).
 - Next: batch 7 (v1.0), "Ready for release", from step 55 (`docs/plan.md`). Every tweak and bug
