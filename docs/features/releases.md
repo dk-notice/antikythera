@@ -53,9 +53,11 @@ Once per Mac, it needs:
   tagged code and nothing uncommitted. The worktree is removed at the end, even on failure.
 - **The version** is written once, `AboutPanel.version`. `make-app.sh` copies it into the
   Info.plist, the About panel and `--version` show it, and `make-release.sh` refuses a tag that
-  isn't `v` plus that version.
+  isn't `v` plus that version. `make-app.sh` also writes the commit it builds from into the
+  Info.plist (`AntikytheraCommit`, marked `+uncommitted` when the checkout had changes), which
+  every exported picture's record names ([export-credit.md](export-credit.md)).
 - **The icon.** `make-app.sh` renders the front at the epoch (`--render --view front --size
-  2048x2048 --date -204-05-12T13:21`); `scripts/make-icon.swift` cuts out the dial as a disc on
+  2048x2048 --date -204-05-12T13:21 --credit off`); `scripts/make-icon.swift` cuts out the dial as a disc on
   the window's dark background, inside macOS's 824-point rounded square on a 1024 canvas; `sips`
   and `iconutil` make `AppIcon.icns`. A disc, because the plate around the dial is a trapezoid in
   the front view's perspective. The square cut out of the render is measured on it (center 0.5,

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1452.00" height="1931.28" viewBox="0 0 363.00 482.82">
-<rect x="0" y="0" width="363.00" height="482.82" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1452.00" height="1953.68" viewBox="0 0 363.00 488.42">
+<metadata>
+Modern reconstruction (Freeth et al. 2021)
+Hypothetical: planets, Dragon Hand, Callippic dial, crank knob, dial details
+Software: Antikythera 0.6, commit 4d9341f4ccf8
+Date: -0204-05-12 13:21:00 UT
+Settings: --date "-0204-05-12 13:21:00" --train moon --moon-phase differential --calendar-ring 365 --dragon-hand on
+</metadata>
+<rect x="0" y="0" width="363.00" height="488.42" fill="#ffffff"/>
 <g class="face-back" transform="translate(91.50 162.00)">
 <text x="-85.50" y="-152.50" font-family="Helvetica, Arial, sans-serif" font-size="3.00" fill="#222">Back face, seen from the back</text>
 <rect x="-85.50" y="-150.00" width="171.00" height="314.50" fill="#f4ecd8" stroke="#6b5a3a" stroke-width="0.4"/>
@@ -370,4 +377,6 @@
 <text class="train-cell" x="131.28" y="468.34" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">-235/19 (-12.3684)</text>
 <text class="train-cell" x="162.96" y="468.34" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">29.53</text>
 <text class="train-cell" x="181.68" y="468.34" font-family="Menlo, Courier, monospace" font-size="2.40" fill="#222">relative to the Moon pointer, on average</text>
+<text class="credit" x="6.00" y="482.62" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#777">Modern reconstruction (Freeth et al. 2021)</text>
+<text class="credit" x="6.00" y="485.42" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#777">Hypothetical: planets, Dragon Hand, Callippic dial, +2 more</text>
 </svg>

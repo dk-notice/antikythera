@@ -56,7 +56,8 @@ turns the phase sphere, and the Moon pointer in red. Below, the table `--train m
 ```
 
 writes the drawing as an SVG file, pointers at the date (without `--date`, now; without
-`--face`, the back). Open it in a browser or any image viewer. The numbers themselves are in
+`--face`, the back), with the credit in small lines at its bottom left and the full record in its
+`<metadata>`, unless `--credit off` ([export-credit.md](export-credit.md)). Open it in a browser or any image viewer. The numbers themselves are in
 `BackLayout` and `BackDialLayout` for the back, `FrontLayout` for the front.
 
 ```
