@@ -106,8 +106,8 @@ Keeping it short without losing anything:
     owner OK'd, 2026-12-12: `docs/plan.md`, step 52). accuracy.md: parts 75, guesses 41.
   Next: two light sessions (code, then pictures: `docs/tweaks.md`), then step 53's checks and
   v0.6; then batch 7 (v0.7), Fidelity II, before batch 8 (v1.0), "Ready for release"
-  (`docs/plan.md`). Batch 7 is re-planned to the owner's bar: no blatant errors, 1 to 3 mm fine
-  (2026-12-12: `docs/plan.md`, batch 7). The CT readings and pictures are in `reference/PAK2018-CT/step51/`
+  (`docs/plan.md`). Batch 7 is re-planned after a session that agrees the tolerances (owner,
+  2026-12-12: `docs/plan.md`, batch 7). The CT readings and pictures are in `reference/PAK2018-CT/step51/`
   (outside git; the tools' 2.2 GB volume is rebuilt with `reference/tools/mkvol.swift` in a
   scratch folder).
   Batch 6's order, splits and renumbering (owner, 2026-12-10 and 2026-12-11) are in
@@ -124,12 +124,8 @@ Keeping it short without losing anything:
   is in steps 31 (the four back axes, moved), 32 (tubes and arbors), 39 (the superior planets'
   gears), 40 (the Moon cylinder, the moulding) and 42 (the front pointers and stones); step 49
   repeated it as an audit.
-- A test-suite review (2026-12-10, not a numbered step): a full run's tests 253.6 s to 19.7 s
-  (one shared scene for the App tests, a faster label test), eight duplicate tests removed,
-  `scripts/test.sh` with its own build folder, one run at a time and a 60 s budget
-  (`docs/testing.md`, "Keeping the suite lean"). The workflow half (when to run what, the guard
-  accepting a push when nothing tested changed, the "Tests still lean" batch-end check) came in
-  with the template update of 2026-12-10.
+- A test-suite review (2026-12-10, not a numbered step): a full run 253.6 s to 19.7 s, eight
+  duplicates removed, a 60 s budget (`docs/testing.md`, "Keeping the suite lean").
 
 ## Decisions that steer future work
 
@@ -192,7 +188,8 @@ Only what a step in any area must respect, one line each, with who decided and w
   batch 6, before v1.0 and the web version, so every part is settled and locked before
   anything is built on it; no hurry for v1.0 (owner, 2026-12-12: `docs/plan.md`, batch 7).
 - Fidelity's bar (owner, 2026-12-12): no blatant errors in the design; 1 to 3 mm from a source
-  is fine, under 1 mm not worth reading (`docs/plan.md`, batch 7).
+  isn't a big deal, under 1 mm is splitting hairs. Exact tolerances to be agreed in a session of
+  their own, which then re-plans batch 7 (`docs/plan.md`, batch 7).
 - Tests (owner, 2026-12-10): a full run's tests within 60 s (`scripts/test.sh` warns above it);
   the suite reviewed for duplicate, low-value and slow tests at each batch end (`docs/howto.md`,
   "Tests still lean"); the shared testing workflow lives in the template.
@@ -316,8 +313,8 @@ later batches.
 
 ## Open questions
 
-- Batch 7 (Fidelity II) re-planned to the blatant-errors bar (owner, 2026-12-12): its steps
-  are proposed again before it starts (`docs/plan.md`, batch 7).
+- Fidelity's tolerances, then batch 7's plan: a session of its own before batch 7 (owner,
+  2026-12-12). The Main Plate's lower end, ~70 mm off the CT, is the only known difference over 5 mm.
 
 ## Known limits
 

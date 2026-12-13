@@ -286,10 +286,11 @@ for v1.0; parts not moved about once the web version exists). Before Real light 
 [accuracy.md](accuracy.md): when the next item would take a session for less than a point, or
 what is left has no evidence. Outlines; the batch's proposal settles the details.
 
-- **What counts as an error** (owner, 2026-12-12): a blatant one, not a millimeter. A part
-  that differs from its source by 1 to 3 mm is fine, and below 1 mm on a corroded artifact is
-  not worth reading; what matters is no blatant error in the design (a wrong part, shape or
-  place, a collision, something missing). Batch 7 is re-planned to that bar at its proposal.
+- **What counts as an error** (owner, 2026-12-12): the aim is no blatant error in the design
+  (a wrong part, shape or place, a collision, something missing). Differences of 1 to 3 mm
+  "really aren't that big of a deal", and under 1 mm on a corroded artifact is splitting hairs.
+  The exact tolerances are to be agreed with the owner, and batch 7 re-planned to them, in a
+  session of its own before batch 7 starts; the outline below is not agreed until then.
 
 - **54 — The free picks ranked:** no code. Every chosen number on a surviving or reconstructed
   part that step 49's count lists, ranked by how much it shows (a part seen from the front over

@@ -7,9 +7,9 @@ and at every batch's end checks (`docs/howto.md`, "Project-specific checks"), wi
 to the history at the end.
 
 **When to stop raising a score:** when the next item would take a session and raise its measure
-by less than a point, or what is left has no evidence to go on. For measure 2, a difference of
-1 to 3 mm from a source is not worth a step, and below 1 mm is not worth reading: only blatant
-errors are (owner, 2026-12-12). The "Stop at" levels below are
+by less than a point, or what is left has no evidence to go on. For measure 2, the aim is no
+blatant errors: 1 to 3 mm from a source is not a big deal and under 1 mm is splitting hairs
+(owner, 2026-12-12); the exact tolerances are to be agreed before batch 7. The "Stop at" levels below are
 where that is expected to happen, rough guesses to be revised as later steps give more to go
 on.
 
