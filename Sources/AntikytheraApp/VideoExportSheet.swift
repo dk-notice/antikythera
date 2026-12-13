@@ -108,8 +108,8 @@ struct VideoExportSheet: View {
                     }
                 }
             }
-        case .cancelled:
-            Text("Cancelled: nothing was kept.")
+        case .canceled:
+            Text("Canceled: nothing was kept.")
         case .failed(let message):
             Text("Failed: \(message)").foregroundStyle(.red)
         }
@@ -147,7 +147,7 @@ struct VideoExportSheet: View {
         }
     }
 
-    /// The file (or, for PNG frames, the folder) to write, from a save panel; nil if cancelled.
+    /// The file (or, for PNG frames, the folder) to write, from a save panel; nil if canceled.
     private func savePath(suggesting name: String) -> String? {
         let panel = NSSavePanel()
         panel.canCreateDirectories = true

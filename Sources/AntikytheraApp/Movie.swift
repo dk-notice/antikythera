@@ -166,7 +166,7 @@ struct Movie: Equatable {
 
 extension Movie {
     /// Draws every frame and writes the movie, reporting each frame done to `progress`.
-    /// Cancelling the task stops it, and on any failure what was written is removed: a movie is
+    /// Canceling the task stops it, and on any failure what was written is removed: a movie is
     /// either whole or absent. On the main actor, as the scene is; each frame takes milliseconds,
     /// and the loop yields between frames so a window stays responsive.
     @MainActor

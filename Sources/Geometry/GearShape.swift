@@ -108,7 +108,7 @@ public enum GearShape {
     /// The openings between the spokes, each a clockwise loop (a hole). A spoke is a straight bar
     /// of even width along a radius, so each side of an opening is a straight line parallel to its
     /// spoke, half that spoke's width off the spoke's center line. At radius r that line is
-    /// asin(halfWidth / r) round from the spoke's center line. Where two neighbouring sides meet
+    /// asin(halfWidth / r) round from the spoke's center line. Where two neighboring sides meet
     /// outside the hub (b1's four wide spokes round its 9 mm hub), the opening ends in that
     /// corner; otherwise in an arc of the hub.
     static func windows(_ gear: GearSpec, _ spokes: SpokeLayout) -> [[SIMD2<Double>]] {

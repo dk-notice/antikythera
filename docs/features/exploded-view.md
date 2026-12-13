@@ -95,7 +95,7 @@ back's depths, needed only the spacers added to the joining kinds.
     wood that holds it: the battens with the Main Plate, the back plate's ledge with the back
     plate, the rails with the Parapegma Plates riveted to them. The Dial Plate's catches and the
     Parapegma Plates' rivets and catch bearings go with their plates, the Back Cover's catches
-    with the Back Cover, and the Front Cover's moulding with the Front Cover, since as a layer
+    with the Back Cover, and the Front Cover's molding with the Front Cover, since as a layer
     it would span the front's pointers (step 23b).
   - **The Back Cover's bolts** are drawn back out of their slots in the walls over the first
     0.05 of the amount (`ExplodedView.boltsBackBy`): each slides 1.2 mm along the cover, until

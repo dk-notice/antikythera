@@ -71,7 +71,7 @@ About 2,700 years in one table, oldest first, ready to draw. Each row's source i
 | 2021 | UCL publishes the full model of the planets | [UCL news](https://www.ucl.ac.uk/news/2021/mar/experts-recreate-mechanical-cosmos-worlds-first-computer) |
 | 2022 | Head of the colossal Herakles found | [Hyperallergic](https://hyperallergic.com/742282/massive-head-of-hercules-pulled-from-historic-shipwreck/) |
 | 2024 | Calendar ring put at 354 holes; second wreck confirmed | [Glasgow](https://www.gla.ac.uk/news/archiveofnews/2024/june/headline_1086643_en.html) |
-| 2025 | Hull planks raised; 2021–2025 programme ends | [Archaeology 2025](https://archaeology.org/news/2025/07/11/new-discoveries-from-famed-antikythera-shipwreck/) |
+| 2025 | Hull planks raised; 2021–2025 program ends | [Archaeology 2025](https://archaeology.org/news/2025/07/11/new-discoveries-from-famed-antikythera-shipwreck/) |
 | Nov 2026 | Study argues the site holds at least two ships | [Greek Reporter](https://greekreporter.com/2026/11/24/greece-antikythera-wreck-site-ancient-ship/) |
 
 ## The wreck and its discovery, 1900–1902
@@ -112,14 +112,14 @@ The ship sank around 70–60 BC carrying dozens of statues and luxury goods from
 **The people aboard**
 
 - Cousteau's team found remains of four people. [Woods Hole](https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/antikythera-shipwreck/)
-- In August 2016 a skeleton of a young man (late teens to early 20s) was found under half a metre of potsherds. The team nicknamed him **Pamphilos**, after a name scratched on a wine cup from the wreck. [Nature 2016](https://link.springer.com/article/10.1038/537462a); [CORDIS](https://cordis.europa.eu/article/id/120305-trending-science-antikythera-shipwreck-yields-human-skeleton)
+- In August 2016 a skeleton of a young man (late teens to early 20s) was found under half a meter of potsherds. The team nicknamed him **Pamphilos**, after a name scratched on a wine cup from the wreck. [Nature 2016](https://link.springer.com/article/10.1038/537462a); [CORDIS](https://cordis.europa.eu/article/id/120305-trending-science-antikythera-shipwreck-yields-human-skeleton)
 
 **The ship, its route and destination**
 
 - **Size.** Woods Hole estimates a ship of about 180 ft (55 m), "enormous" for its time; the lecture says 30–40 m. [Woods Hole, Oceanus](https://www.whoi.edu/oceanus/feature/a-luxury-laden-shipwreck-from-65-b-c/)
 - **Built shell-first, of elm and oak**, from hull planks raised in 2025. [Archaeology magazine 2025](https://archaeology.org/news/2025/07/11/new-discoveries-from-famed-antikythera-shipwreck/)
-- **Where from.** Pottery and coins point to the eastern Aegean and Asia Minor (Pergamon, Ephesus, Kos, Rhodes). The 2025 statue study favours a Cycladic port. [Cambridge 2025](https://www.cambridge.org/core/product/B9C19CBB7626F931B26FA93A480BD7EE/core-reader)
-- **The lead analysis** the lecture cites (Greek-built, not Italian): no source found yet. Woods Hole said in 2015 the lead would be analysed; check Marchant's book and the Return to Antikythera publications. [Woods Hole](https://www.whoi.edu/?p=25175)
+- **Where from.** Pottery and coins point to the eastern Aegean and Asia Minor (Pergamon, Ephesus, Kos, Rhodes). The 2025 statue study favors a Cycladic port. [Cambridge 2025](https://www.cambridge.org/core/product/B9C19CBB7626F931B26FA93A480BD7EE/core-reader)
+- **The lead analysis** the lecture cites (Greek-built, not Italian): no source found yet. Woods Hole said in 2015 the lead would be analyzed; check Marchant's book and the Return to Antikythera publications. [Woods Hole](https://www.whoi.edu/?p=25175)
 - **Where to: open question.** Older view: Rome or Italy, loot or a commission. The lecture: possibly a Greek ship bound for northwest Greece. The 2025 statue study: statues probably taken from a Greek gymnasion for a public building, not an Italian villa. [Cambridge 2025](https://www.cambridge.org/core/product/B9C19CBB7626F931B26FA93A480BD7EE/core-reader); [Cambridge blog](https://www.cambridge.org/core/blog/2025/10/08/the-statues-from-the-antikythera-shipwreck-125-years-later/)
 - **Two ships, not one.** A second wreck about 200 m away was confirmed in 2024; a November 2026 study argues the site holds at least two ships. [Greek Reporter, Nov 2026](https://greekreporter.com/2026/11/24/greece-antikythera-wreck-site-ancient-ship/) (find the paper itself: Ogloblin Ramirez, *International Journal of Nautical Archaeology*)
 
@@ -168,7 +168,7 @@ Turning one crank drove a calendar, a model of the sky, a sports schedule and an
 - **The Parapegma**: an alphabetically indexed list of yearly star risings and settings, keyed by letters on the zodiac (the lecture's "Vega rises in the evening" and similar). [Almagest 7.1 contents](https://www.brepolsonline.net/toc/almagest/2016/7/1); [Bitsakis & Jones, IAM 3 (PDF)](https://archive.nyu.edu/handle/2451/71597)
 - **Sun, Moon and Moon phase**: a half-silvered ball turned to show the phase. [Scientific American 2009](https://www.scientificamerican.com/article/decoding-an-ancient-computer/)
 - **The planets**: the inscriptions confirm all five were shown; the gearing is lost and reconstructed (2021 model, below). [Freeth et al. 2021, *Scientific Reports*](https://pmc.ncbi.nlm.nih.gov/articles/PMC7955085)
-- **A model of the cosmos too.** The lecture cites Jones: coloured balls on the pointers, possibly at different distances, so the dial doubled as a God's-eye view of the Greek cosmos. The 2021 model uses rings with coloured stone markers. [Freeth et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7955085); [The Past](https://the-past.com/feature/the-antikythera-mechanism/)
+- **A model of the cosmos too.** The lecture cites Jones: colored balls on the pointers, possibly at different distances, so the dial doubled as a God's-eye view of the Greek cosmos. The 2021 model uses rings with colored stone markers. [Freeth et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7955085); [The Past](https://the-past.com/feature/the-antikythera-mechanism/)
 
 **The back: calendars and eclipses**
 
@@ -177,7 +177,7 @@ Turning one crank drove a calendar, a model of the sky, a sports schedule and an
 - **The Games dial.** A small four-year dial, long thought to be the 76-year Callippic cycle. In 2008 it turned out to list athletic games: the four Panhellenic games (Olympia, Pythia, Isthmia, Nemea), the Naa at Dodona and very probably the Halieia at Rhodes (identified by Paul Iversen). Jones: "of no scientific interest... of human, social interest." [Nature news 2008](https://www.nature.com/news/2008/080730/full/454561a.html); [IAM 4 (PDF)](https://archive.nyu.edu/bitstream/2451/71597/9/IAM%206%20anastasiou-et-al-2016-the-back-dial-and-back-plate-inscriptions.pdf); [Iversen (PDF)](https://archive.nyu.edu/jspui/bitstream/2451/61288/47/02.%20Iversen.pdf); [Scientific American 2008](https://www.scientificamerican.com/article/antikythera-mechanism-eclipse-olympics/)
 - **Lower spiral: the Saros eclipse dial.** Four turns, 223 cells, a Babylonian cycle. About 51 cells carried glyphs: lunar or solar eclipse possible, the hour, and an index letter. [Freeth 2019, *Palgrave Communications*](https://link.springer.com/article/10.1057/s41599-018-0210-9)
 - **Exeligmos dial**: three sectors that correct the eclipse times for each repeat of the Saros (each repeat falls about 8 hours later). [Iversen & Jones 2019](https://link.springer.com/article/10.1007/s00407-019-00229-9)
-- **Colours and winds.** The index letters lead to text on eclipse directions, size and colour. The authors call it the only Greco-Roman source suggesting eclipse colours could be predicted, possibly linked with astrology; the directions may be about winds. [IAM 4 (PDF)](https://archive.nyu.edu/bitstream/2451/71597/9/IAM%206%20anastasiou-et-al-2016-the-back-dial-and-back-plate-inscriptions.pdf); [Smithsonian 2016](https://www.smithsonianmag.com/science-nature/sand-producing-powers-of-parrotfish-180959335/)
+- **Colors and winds.** The index letters lead to text on eclipse directions, size and color. The authors call it the only Greco-Roman source suggesting eclipse colors could be predicted, possibly linked with astrology; the directions may be about winds. [IAM 4 (PDF)](https://archive.nyu.edu/bitstream/2451/71597/9/IAM%206%20anastasiou-et-al-2016-the-back-dial-and-back-plate-inscriptions.pdf); [Smithsonian 2016](https://www.smithsonianmag.com/science-nature/sand-producing-powers-of-parrotfish-180959335/)
 
 **Inside: the pin-and-slot**
 
@@ -252,7 +252,7 @@ Each is sourced in the section named in brackets.
 7. **The X-ray machine came to the mechanism**: an 8-tonne CT scanner, the "BladeRunner", shipped to Athens because the fragments were too fragile to travel. (Decoding)
 8. **A piece was found in the museum, not the sea, in 2005.** Fragment F turned up in the bronze stores and held part of the eclipse dial. (Decoding)
 9. **It had a sports dial.** One dial tracked the Olympics and five other games, including small local ones at Dodona and Rhodes. (What it did)
-10. **It predicted eclipse colours.** No science could; it is the only Greco-Roman source that suggests anyone tried. (What it did)
+10. **It predicted eclipse colors.** No science could; it is the only Greco-Roman source that suggests anyone tried. (What it did)
 11. **Its calendar ring may be a lunar year.** Physicists who hunt gravitational waves used the same statistics to count its missing holes: about 354, not 365. (What has changed)
 12. **A YouTuber started that discovery.** Chris Budiselic measured the holes while building a replica. (What has changed)
 13. **Its statues were antiques even then.** The bronze Youth was about 270 years old when the ship sank. (The ship)
@@ -265,16 +265,16 @@ Each is sourced in the section named in brackets.
 
 ## Images: where to find each and what you may do with it
 
-The best free material is public-domain 1903–1905 photos, the research project's open data and a CC BY 3D model of Fragment A. One legal point matters more than any single licence: Greek law (Law 4858/2021, art. 46) requires Ministry of Culture permission, and usually a fee, to reproduce images of Greek antiquities for commercial use, whoever took the photo. A free, non-commercial educational site is treated differently, but ask the National Archaeological Museum before publishing. [Nikolarea, ILN IP Insider 2025](https://www.ilnipinsider.com/2025/02/greek-monuments-in-advertising/); [Springer article on the law (PDF)](https://link.springer.com/content/pdf/10.1007/s11196-023-10027-w.pdf); [NAM e-book image request form](https://nam.culture.gr/wp-content/uploads/2025/09/aitisi_ebook_EN.doc)
+The best free material is public-domain 1903–1905 photos, the research project's open data and a CC BY 3D model of Fragment A. One legal point matters more than any single license: Greek law (Law 4858/2021, art. 46) requires Ministry of Culture permission, and usually a fee, to reproduce images of Greek antiquities for commercial use, whoever took the photo. A free, non-commercial educational site is treated differently, but ask the National Archaeological Museum before publishing. [Nikolarea, ILN IP Insider 2025](https://www.ilnipinsider.com/2025/02/greek-monuments-in-advertising/); [Springer article on the law (PDF)](https://link.springer.com/content/pdf/10.1007/s11196-023-10027-w.pdf); [NAM e-book image request form](https://nam.culture.gr/wp-content/uploads/2025/09/aitisi_ebook_EN.doc)
 
-| Image in the lecture | Where to get it | Licence or permission |
+| Image in the lecture | Where to get it | License or permission |
 | --- | --- | --- |
 | Fragment A, front (the four-spoked wheel) | [Wikimedia Commons, Marsyas](https://en.wikipedia.org/wiki/File:NAMA_Machine_d%27Anticyth%C3%A8re_1.jpg); [Commons, Logg Tandy (3,664 px)](<https://wiki.kidzsearch.com/wiki/File:Antikythera_Fragment_A_(Front).webp>) | CC BY 2.5 or BY-SA 3.0; CC BY-SA 4.0. Greek permission rule applies |
 | Fragments A–D as first photographed, 1903 and 1905 | [NYU: Svoronos photos](https://archive.nyu.edu/handle/2451/59968); [NYU: Rehm photos](https://archive.nyu.edu/handle/2451/59970) | Public domain |
 | Fragment A in 3D | [NYU: Jones 3D model](https://archive.nyu.edu/handle/2451/60402) | CC BY 4.0: usable in your app with credit |
 | Relit surfaces (PTM) of every fragment | [NYU: AMRP PTMs](https://archive.nyu.edu/handle/2451/44449) | Open Database License |
 | CT slice animation | X-Tek/Nikon Metrology, via AMRP; one still in [Jones, BBC Science Focus](https://www.sciencefocus.com/space/the-antikythera-mechanism-the-ancient-greek-computer-that-mapped-the-stars) | Ask Nikon Metrology or the AMRP |
-| 2021 model figures and video | [Freeth et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7955085); [video on Vimeo](https://vimeo.com/518734183) | Paper is open access: check its licence line (*Scientific Reports* normally uses CC BY 4.0). Video copyright Tony Freeth |
+| 2021 model figures and video | [Freeth et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC7955085); [video on Vimeo](https://vimeo.com/518734183) | Paper is open access: check its license line (*Scientific Reports* normally uses CC BY 4.0). Video copyright Tony Freeth |
 | Sponge divers' boats, 1900–1901 | Reproduced in [Wikipedia](https://en.wikipedia.org/wiki/Antikythera_wreck) and Woods Hole's [history page](https://antikythera.whoi.edu/history) | Probably public domain by age; confirm on the file page |
 | Antikythera Youth | [Smarthistory, Steven Zucker](https://smarthistory.org/the-antikythera-shipwreck) | CC BY-NC-SA 2.0; Greek permission rule applies |
 | Philosopher head | [Wikimedia Commons](https://en.wikipedia.org/wiki/File:Antikythera_philosopher.JPG) | Check the file page; Greek permission rule applies |

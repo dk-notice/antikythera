@@ -89,7 +89,7 @@ public enum Trains {
     }
 
     /// Whether a gear in the output's train is hypothetical, so the train is (`CLAUDE.md`: a
-    /// hypothetical part is labelled so in the app): the planets', the nodes', the true Sun's,
+    /// hypothetical part is labeled so in the app): the planets', the nodes', the true Sun's,
     /// the Callippic dial's and the Moon's, whose phase device takes its turns from b0 or, as a
     /// setting, through Carman & Di Cocco's three gears.
     public static func isHypothetical(_ output: Output, options: ReconstructionOptions = .standard) -> Bool {

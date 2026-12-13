@@ -50,7 +50,7 @@ final class PartLabels {
     private let renderer: FrameRenderer
     /// Every part drawn with the given settings at a moment, with the given plates shown.
     private let scene: Scene
-    /// Each labelled part's label mesh, by the part's mesh; nil until built.
+    /// Each labeled part's label mesh, by the part's mesh; nil until built.
     private var built: [MeshHandle: MeshHandle]?
     /// What was fitted, for the tests.
     private(set) var fitted: [Fitted] = []
@@ -89,10 +89,10 @@ final class PartLabels {
         built = meshes
     }
 
-    /// The labels fitted to every labelled part's faces.
+    /// The labels fitted to every labeled part's faces.
     static func fit(renderer: FrameRenderer, scene: Scene) -> [Fitted] {
         // Every drawn part, at each moment and with each set of options: each snapshot is measured
-        // in the labelled part's frame at that same moment, as a plate turning with b1 carries
+        // in the labeled part's frame at that same moment, as a plate turning with b1 carries
         // what stands on it round with it.
         let snapshots = optionSets.flatMap { options in moments.map { scene($0, options, Set(Plate.allCases)) } }
         // The parts the plate switches show and hide: none hides a label, since each can be
@@ -109,7 +109,7 @@ final class PartLabels {
         for entry in PartLabel.parts {
             let sides = [(false, entry.front), (true, entry.back)].filter(\.1).map(\.0)
             // A part drawn as several pieces (the Dial Plate's frame and its ring, a bracket's arm
-            // and post) is labelled on its large pieces only: each whose faces are at least half
+            // and post) is labeled on its large pieces only: each whose faces are at least half
             // the largest's.
             func area(_ handle: MeshHandle) -> Double {
                 sides.flatMap { PartLabelShape.face(of: mesh(handle), back: $0) }.reduce(0) { $0 + abs(cross($1.1 - $1.0, $1.2 - $1.0)) / 2 }
@@ -142,7 +142,7 @@ final class PartLabels {
                     for parts in snapshots {
                         guard let at = parts.first(where: { $0.item.mesh == handle })?.item.transform else { continue }
                         // Its own mesh is left out wherever it is drawn: the same piece at another
-                        // place is the same part (pieces sharing a mesh aren't labelled).
+                        // place is the same part (pieces sharing a mesh aren't labeled).
                         for other in parts where other.item.mesh != handle {
                             let toFace = at.inverse * other.item.transform
                             let zs = corners(renderer.bounds(of: other.item.mesh)).map { (toFace * SIMD4($0, 1)).z }

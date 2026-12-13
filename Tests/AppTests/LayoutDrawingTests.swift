@@ -13,7 +13,7 @@ import Mechanism
         #expect(parser.parse(), "\(parser.parserError.map { "\($0)" } ?? "")")
     }
 
-    /// Every axis is labelled, each spiral has a divider at every cell boundary but its last, and the five
+    /// Every axis is labeled, each spiral has a divider at every cell boundary but its last, and the five
     /// back pointers are drawn in red.
     @Test func drawingShowsEveryAxisCellAndPointer() {
         for axis in BackLayout.axes {

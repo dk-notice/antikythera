@@ -212,7 +212,7 @@ exactly, from the same fractions as the back gearing's mean Sun.
 
 - **Each gear of the train** as its pitch circle about its axis where it stands at the date, bronze,
   dashed when hypothetical by its evidence class (`Evidence.gear`: m3, n1 and n3 are lost but
-  reconstructed, so drawn solid), labelled "name · teeth". Back gears stand where `BackLayout` puts them
+  reconstructed, so drawn solid), labeled "name · teeth". Back gears stand where `BackLayout` puts them
   (k1 and k2 where the e3/e4 table has carried them, `LunarTable`); front gears where
   `FrontGearLayout` puts them on b1, turned with b1. a1 and q1 turn on axles lying across the face
   (the crank's, the Moon pointer's), so they show edge on, as a bar. b1 and a1, which start every
@@ -284,7 +284,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   rotation or the Sun and Moon pointers: those are in 3D ([front-dial.md](front-dial.md)), and
   neither the planets' rings nor their stones ([planets.md](planets.md)); a train's drawing shows
   its own output's pointer, or ring and stone. The eight gears on b1's own axis are
-  unlabelled, their names running across the drawing; a train's drawing names them.
+  unlabeled, their names running across the drawing; a train's drawing names them.
 - A train's drawing shows pitch circles, not teeth, and not which layer a gear turns in: gears on
   one axis lie inside one another. Each gear's layer, and the trains as a diagram, are later steps
   (the exploded view, step 19; the gear-train schematic, step 72).
@@ -343,7 +343,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - The back face's layout, as drawn here, approved (owner, 2026-12-06; again with axes e, c, d
   and f moved, owner, 2026-12-11, step 31).
 - One train's drawing picks its face from the train, the Moon's both side by side, and `--face`
-  is refused with `--train`; each gear is labelled with its name and teeth (the teeth once:
+  is refused with `--train`; each gear is labeled with its name and teeth (the teeth once:
   "Mercury 72", whose name holds them, step 20a), and the turns go in the
   table below, as long fractions beside each circle would bury the drawing (owner, 2026-12-08,
   step 18 proposal).

@@ -101,7 +101,7 @@ enum ControlCommand: Equatable {
     case colors(EvidenceView.Colors)
     /// True: shown.
     case hypothetical(Bool)
-    /// True: each gear labelled.
+    /// True: each gear labeled.
     case labels(Bool)
     case lettering(LetteringLanguage)
     /// Nil: every part.

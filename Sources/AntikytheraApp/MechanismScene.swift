@@ -328,7 +328,7 @@ final class MechanismScene {
                   .front: parapegmaPlates + rivets + catches,
                   // The covers (step 23b), each built in place.
                   .frontCover: [(try placed(CaseShape.frontCover()), .bronze, "Front Cover"),
-                                (try placed(CaseShape.frontCoverMoulding()), .bronze, "Front Cover moulding")],
+                                (try placed(CaseShape.frontCoverMolding()), .bronze, "Front Cover molding")],
                   .backCover: [(try placed(CaseShape.backCover()), .bronze, "Back Cover")]
                       + (try Case.backCoverCatches.map { (try placed(CaseShape.backCoverCatch($0).bearing), .bronze, Case.backCoverCatchName($0)) })]
         // Drawn back, the bolt's end is level with the cover's edge, clear of the wall.
@@ -368,7 +368,7 @@ final class MechanismScene {
                        lettering: lettering).filter(evidence.shows)
         }
         var parts = drawn(at: moment)
-        if labels { parts = labelled(parts) }
+        if labels { parts = labeled(parts) }
         guard exploded.amount != 0 else { return parts.filter(filter.shows) }
         let key = ExplodedKey(plates: shown, options: options, evidence: evidence, train: train, lettering: lettering)
         if explodedLayout?.key != key {
@@ -389,7 +389,7 @@ final class MechanismScene {
 
     /// The parts with each gear's label on it (`GearLabels`), and each plate's and bracket's
     /// (`PartLabels`).
-    func labelled(_ parts: [ScenePart]) -> [ScenePart] {
+    func labeled(_ parts: [ScenePart]) -> [ScenePart] {
         parts.map { part in
             var part = part
             part.label = labels.mesh(for: part.item.mesh)

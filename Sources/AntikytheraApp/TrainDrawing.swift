@@ -3,7 +3,7 @@ import Mechanism
 
 /// What `--layout <file.svg> --train <output>` writes: one output's train drawn flat, on the face
 /// or faces its gears are on, at a moment (step 18, docs/features/layout.md). Each gear of the
-/// train is its pitch circle about its axis, labelled with its name and teeth; below, the same
+/// train is its pitch circle about its axis, labeled with its name and teeth; below, the same
 /// table `--train` prints (`TrainListing.rows`). Every number is Mechanism's: the train from
 /// `Trains`, the places from the layouts (`BackLayout`, `LunarTable`, `FrontGearLayout`,
 /// `FrontDialLayout`, `Crank`), so the drawing is a check on paper that a train's gears do meet.

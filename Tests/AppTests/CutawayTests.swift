@@ -21,7 +21,7 @@ import simd
         // built too (steps 27h, 27i, 27j). Every uploaded mesh is checked; this only names them.
         for options in ExplodedViewTests.optionSets {
             for language in LetteringLanguage.allCases {
-                for part in scene.labelled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options,
+                for part in scene.labeled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options,
                                                        restored: true, lettering: language)) {
                     names[part.item.mesh] = part.name
                     if let label = part.label { names[label] = "\(part.name)'s label" }
@@ -201,7 +201,7 @@ import simd
         _ = try viewer.perform(ControlCommand.parse("cutaway quarter 120").get())
         _ = try viewer.perform(ControlCommand.parse("video \(NSTemporaryDirectory())cut.mp4 from -204-05-12 to -204-05-13 seconds 1 fps 10 size 64x64").get())
         _ = try viewer.perform(.videoCancel)
-        await viewer.video?.task?.value  // the cancelled movie stops here, not in a later test
+        await viewer.video?.task?.value  // the canceled movie stops here, not in a later test
         #expect(viewer.video?.movie.cutaway(ofFrame: 0) == Cutaway(kind: .quarter, angle: 120, open: 1))
 
         for refused in ["--render a.png --cutaway half --cut-open 0:1", "--render a.png --cutaway third", "--render a.png --cutaway half --cut-angle 361",

@@ -11,7 +11,7 @@ import Mechanism
     static let optionSets = [ReconstructionOptions.standard, ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: Fraction(19)))]
 
     /// Every train's drawing is well-formed SVG with a circle (or edge-on bar) for exactly the
-    /// gears of its train, each labelled with its name and teeth, and a table row for each part.
+    /// gears of its train, each labeled with its name and teeth, and a table row for each part.
     @Test func drawsEachGearOfEveryTrainAndItsTable() throws {
         for output in Trains.Output.allCases {
             let chain = try #require(Trains.chain(output))

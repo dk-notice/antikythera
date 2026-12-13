@@ -150,7 +150,7 @@ Dragon Hand fitted, else the mean Sun's (step 16a); its train isn't drawn, so no
 
 ## Decisions
 
-- The 365 ring stays the default; 354 is a switch labelled a correction to the 2021 model
+- The 365 ring stays the default; 354 is a switch labeled a correction to the 2021 model
   (owner, 2026-12-06). The label names Budiselic et al. 2020 and Woan & Bayley 2024 and no longer
   says "published after 2021": BTDR2020 came out in December 2020, before the 2021 paper (owner,
   2026-12-06).

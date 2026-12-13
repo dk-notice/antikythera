@@ -253,7 +253,7 @@ packages, so there is nothing for a dependency audit.
   [docs/research.md](docs/research.md#sources) and the page or table: `// [F2021-SI Table S8]`.
   A number chosen rather than published says so: `// chosen: not published (step 3)`.
 - A hypothetical part (one with no physical evidence: the Dragon Hand, the planet trains, the
-  Callippic gearing) is marked so in code and labelled so in the app.
+  Callippic gearing) is marked so in code and labeled so in the app.
 - US spelling in user-facing text, docs and identifiers ("color", "center", "license") (owner,
   2026-12-06). `docs/research.md` keeps the research's own spelling.
 

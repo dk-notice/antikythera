@@ -6,15 +6,6 @@ comment. They are done together in a `/light-step` session. An entry says what w
 commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md](ideas.md).
 <!-- template:end intro -->
 
-- **UK spellings to US** (**Planned: the light session before step 58**; owner, 2026-12-10: fix all, no automated check): about 140 places in
-  code, tests and docs: moulding (also the part name "Front Cover moulding" and the identifiers
-  `frontCoverMoulding`, `mouldingDepth`…), labelled, cancelled and cancelling (also the replies
-  "cancelled …" and "Cancelled: nothing was kept."), greyed, licence, colour; `CLAUDE.md`'s own
-  "labelled" too. Leave `docs/research.md` and quotations from the papers (F2021's "centre") as
-  they are. A part name is a key in the code: rename with a script over quoted names, as step
-  20a did, and run the full tests. The design manifest (step 53) lists parts by name, so the
-  rename fails its test: re-approve the manifest for the renamed names only, after checking
-  that no size, place, triangle count or volume in it changed.
 - **Small hardening, from an outside review** (**Planned: the light session before step 58**; 2026-12-10, each checked in the code; none seen
   failing):
   - `Shaders.metal`: `max(fwidth(c), 1e-6)` before the cut-face `smoothstep` (undefined when its
@@ -27,7 +18,7 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   - `VideoExportSheet`'s save panel offers only .mp4 for H.264 and HEVC, though `Movie` writes
     .mov too.
   - Tests: `CutawayTests` (an `Issue.record` in the `guard case .video` else, and wait for the
-    cancelled video's task), `try!` to `try` in `FrontDialTests` and `CutawayTests`,
+    canceled video's task), `try!` to `try` in `FrontDialTests` and `CutawayTests`,
     `MovieTests` removes its temp folder, `ModernSkyTests` `#require`s rows before indexing,
     `ControlChannelTests`' fixed 200 ms sleep.
   - Scripts: `relight-ptm.swift` checks the file's length against its header and the result of

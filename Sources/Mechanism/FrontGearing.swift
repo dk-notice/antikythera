@@ -114,7 +114,7 @@ public enum FrontGearing {
         .mars: (0.48, 0.49), .jupiter: (0.50, 0.50), .saturn: (0.46, 0.46),
     ]  // chosen: not published (step 39)
 
-    /// The gears of a superior planet's train, labelled by planet and teeth, the output gear as
+    /// The gears of a superior planet's train, labeled by planet and teeth, the output gear as
     /// "output": "Mars 38", "Mars 40", "Mars 71", "Mars 80", "Mars output gear 80".
     public struct SuperiorTrain: Sendable, Equatable {
         public let planet: Planet.Name

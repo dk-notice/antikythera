@@ -20,7 +20,7 @@ the dials, as the evidence gives them:
   the back dials by their pointers, as the cover was found [IAM2016 §5.1]. A sliding catch in
   each corner bolts it into a slot in the top or bottom wall.
 - **The Front Cover:** the 2021 model's: a 128.8 mm square bronze plate over the dial only, in a
-  bronze moulding standing on the Dial Plate, clear of every pointer [F2021-SI §2.4.2]. The
+  bronze molding standing on the Dial Plate, clear of every pointer [F2021-SI §2.4.2]. The
   Parapegma Plates above and below stay open.
 
 The case is shown by default, the covers hidden: shown, they hide the dials. The Back Cover
@@ -38,7 +38,7 @@ battens run down the sides of the Main Plate behind. The knob is outside the rig
 ![The Front Cover over the dial](covers.png)
 
 *The same moment with the Front Cover shown (`--plates back,front,circular,display,main,case,dome,front-cover`):
-the plate in its moulding over the dial, the Parapegma Plates open above and below.*
+the plate in its molding over the dial, the Parapegma Plates open above and below.*
 
 ## How to use it
 
@@ -53,7 +53,7 @@ scripts/control.sh plates back,front,circular,display,main,case,dome,front-cover
 In the window: View → Plates → Case, Front Cover, Back Cover. Hiding the case hides the walls,
 the ledge, the battens and the rails. The rivets and catches stay with the front plates. With the case
 shown, the side view shows the right wall with the crank's knob, and hiding the case shows the
-gearing. The Front Cover goes with its moulding, the Back Cover with its catches; the slots for
+gearing. The Front Cover goes with its molding, the Back Cover with its catches; the slots for
 the Back Cover's bolts stay in the walls.
 
 In the exploded view the walls stay where they are, a sleeve round b1 and the crank. The plates
@@ -135,18 +135,18 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     the cover's sides, the buttons on its back face and the bolts on its inside face, each bolt
     1.2 mm past the cover's edge into a slot 1.15 mm deep in the top or bottom wall. The walls are
     built as slabs round the slots (`CaseShape.slottedWall`).
-- **The Front Cover** (`Case.frontCoverSide`, `frontCoverSpan`, `mouldingOutside`, `mouldingDepth`):
+- **The Front Cover** (`Case.frontCoverSide`, `frontCoverSpan`, `moldingOutside`, `moldingDepth`):
   - **Evidence:** the Front Cover's plate and inscription survive in Fragment G and small
     fragments [IAM2016 §6.1]. The 2021 authors propose a detachable plate over the dial only,
-    128.8 mm square, framed by a moulding like the one in Fragment 3, 38.3 mm high [F2021-SI
+    128.8 mm square, framed by a molding like the one in Fragment 3, 38.3 mm high [F2021-SI
     §2.4.2, p.12]. Its profile and how it was held on aren't published.
   - **Drawn:** the plate, 128.8 mm square and 2 mm thick (the Back Cover's thickness), in the
-    moulding's opening, 0.5 mm behind the lip's face. The moulding stands 38.3 mm in front of the
+    molding's opening, 0.5 mm behind the lip's face. The molding stands 38.3 mm in front of the
     Dial Plate, Fragment 3's height (step 40; 25 mm before, chosen), the bead 1 mm more. Its
     shape is the reconstruction's in [F2021-SI Fig. S5c] (owner, 2026-12-11): a 1.3 mm wall
     standing on the Dial Plate round a 165 mm square (the Dial Plate's height), a 1.3 mm lip
     across the front from the wall to the plate, a 3 × 1 mm bead round the opening, and the
-    wall's outside moulded. From the Dial Plate forward: a flat band 21 mm high, a hollow that
+    wall's outside molded. From the Dial Plate forward: a flat band 21 mm high, a hollow that
     steps in 4 mm, a narrow flat, and a round of 4 mm radius at the front edge (these four sizes
     by eye on Fig. S5c, a perspective picture). Under the hollow the wall's inside slopes in too.
     The tallest part on the front is the Earth's dome: with the Dragon Hand and the 354 ring's
@@ -162,13 +162,13 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   - The Parapegma Plates hold the catch bearings, the bearings the catches, and the catches the
     Dial Plate.
   - The case holds the Back Cover's catches, and they hold the Back Cover. The Dial Plate holds
-    the Front Cover's moulding, and the moulding the Front Cover.
+    the Front Cover's molding, and the molding the Front Cover.
 - **Evidence classes** (`Evidence.Part`):
   - The wood, battens, the lower plate's rivet and both covers survive; the upper plate's rivet is
     reconstructed. Of the catches, only three do: the Dial
     Plate's lower left, the Parapegma Plate's upper right bearing, and the Back Cover's bottom
     right (Fragment F); the other three of each kind are reconstructed.
-  - The rails and the Front Cover's moulding are reconstructed: Fragment 3 survives, but its
+  - The rails and the Front Cover's molding are reconstructed: Fragment 3 survives, but its
     place round the cover is the 2021 model's suggestion.
   - In the evidence view, wood keeps its color where it survives and turns blue where
     reconstructed (`EvidenceView.tinted`).
@@ -177,7 +177,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   go with the Main Plate, the ledge with the back plate and the rails with the Parapegma Plates
   (step 44). The catches,
   catch bearings and rivets go with their plates, rather than making thin layers of their own.
-  The covers' catches and moulding go with their covers: the moulding reaches from the Dial
+  The covers' catches and molding go with their covers: the molding reaches from the Dial
   Plate past the front's pointers, and as a layer would hold them all together. Each Back Cover
   catch is drawn as two meshes of one name, its bearing and its button with the bolt
   (`CaseShape.backCoverCatch`), so the bolt can slide back out of its slot.
@@ -201,8 +201,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 - Tests: `CaseTests` (the outside within the published estimates, each plate held: rebate,
   battens, rails and rivets, catches; the crank's hole; `nothingThatTurnsTouchesTheWood`,
   `railsLieBeyondEverythingOnB1`), `CaseShapeTests` (the drawn box and its slots, the bottom
-  placed from the bottom edge, `frontCoverMouldingIsClosedAndMoulded`), `CoverTests` (the Back
-  Cover filling the back and held by its catches, `frontCoverIsThe2021PlateInItsMoulding`),
+  placed from the bottom edge, `frontCoverMoldingIsClosedAndMolded`), `CoverTests` (the Back
+  Cover filling the back and held by its catches, `frontCoverIsThe2021PlateInItsMolding`),
   `CoverClearanceTests/nothingThatTurnsReachesTheWood` and `everythingStaysClearOfTheCovers` (at
   40 dates in four option sets), `ExplodedViewTests/nothingPassesThroughTheWoodComingApart` and
   `wallsStayAndEveryPlateTakesWhatHoldsIt`, `ConnectionAuditTests/everyChainOfHoldersEndsAtTheCase`
@@ -216,7 +216,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 
 - Every size here is chosen except the inside (the plates'), the walls' 6 mm, the Back Cover's 2 mm
   thickness and the Front Cover's 128.8 mm side.
-- The Front Cover's moulding follows the picture in [F2021-SI Fig. S5c] by eye, not Fragment 3's
+- The Front Cover's molding follows the picture in [F2021-SI Fig. S5c] by eye, not Fragment 3's
   own section (Fig. S5b), and all its sizes but the 38.3 mm are chosen. Nothing fixes the Front Cover to the Dial Plate: how it was held isn't known.
 - The Back Cover is one plate; it may have been two [IAM2016 §5.1].
 - No nails, pins or corner joints are drawn; the walls are plain slabs.
@@ -263,14 +263,14 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   exploded view by `ExplodedView.anchors`, never stretched
   (`ExplodedViewTests/wallsStayAndEveryPlateTakesWhatHoldsIt`), and a new piece of wood joins
   `CoverClearanceTests.wood`, so the turning parts and the exploded view are checked against it.
-- The moulding stands 38.3 mm, read as how far the frame stands from the Dial Plate (owner,
+- The molding stands 38.3 mm, read as how far the frame stands from the Dial Plate (owner,
   2026-12-10, step 30), and its outside stays the Dial Plate's edge. Fragment 3's own section,
   stood 38.3 mm high as printed in [F2021-SI Fig. S5b], runs 18.8 mm sideways from foot to tip
   (measured in step 40), and the plate's edge is 18.1 mm in from the Dial Plate's here. The
   28 mm that step 30 read off the same figure is the picture's whole width with the flared foot.
-- The moulding's shape is Fig. S5c's, the authors' reconstruction, not a trace of the corroded
+- The molding's shape is Fig. S5c's, the authors' reconstruction, not a trace of the corroded
   section in Fig. S5b (owner, 2026-12-11, step 40).
-- The Front Cover's place is a fixed number in `Case` (`mouldingDepth`), not worked out from
+- The Front Cover's place is a fixed number in `Case` (`moldingDepth`), not worked out from
   the parts; the Back Cover's follows the spiral pointers' brackets
   (`backCoverStandOff` is `SpiralPointerFixing.reach` and 0.3 mm, step 35). A change that makes
   the front's stack taller, another back part deeper than the brackets or a pointer longer

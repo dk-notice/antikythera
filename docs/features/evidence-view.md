@@ -24,7 +24,7 @@ colors, one of three looks, and whether the hypothetical parts are shown.
   - **blue steel**: it is lost, but the evidence requires it (m3, n1 and n3, the Strap and the
     Circular Plate, the arbors behind b1, the piece that closed k2's slot, the crank's axle, the upper Parapegma Plate's rivet, the Saros and Games pointers, the Saros pointer's head cap,
     bracket and arbor's end and both brackets' pins, the pillars' retaining pins, the cross pin of Fragment D's arbor and the pin through Spoke D's block, the calendar ring's peg, the Date tube, the Date and Moon pointers, the Moon phase cylinder's spacer, the rails behind the Parapegma
-    Plates, the top of the bridge over d1, the Front Cover's moulding, the other catches and bearings, the inscriptions'
+    Plates, the top of the bridge over d1, the Front Cover's molding, the other catches and bearings, the inscriptions'
     restored letters, the dials' lost markings and the sink's floor round the lost holes);
   - **pale**: it is hypothetical, with no physical evidence (the planets' and the true Sun's
     gearing and rings with their arbors and tubes, the Dragon Hand, the Callippic gearing with its two arbors, the
@@ -57,7 +57,7 @@ colors, one of three looks, and whether the hypothetical parts are shown.
   models show the machine: only what is proven [AUTH2019].
 
 The two work together or apart. While the hypothetical parts are hidden, Mark Hypothetical is
-greyed out in the menu and the panel: with nothing pale left it would look like Bronze without
+grayed out in the menu and the panel: with nothing pale left it would look like Bronze without
 the restored letters.
 
 ![The back with the plates hidden, tinted](evidence-back.png)
@@ -219,7 +219,7 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   hypothetical parts hidden the rod goes, and q1 and the sphere are left held by nothing; under
   Carman & Di Cocco's gearing their gears go too, and nothing drawn turns q1. The Moon pointer and the phase sphere are classed reconstructed: the pointer's part
   of the cylinder is missing [F2021-SI p.9] and the sphere has fallen out [W2006 p.327].
-- Not verified by a test: the View menu's and the panel's items, and Mark Hypothetical greyed
+- Not verified by a test: the View menu's and the panel's items, and Mark Hypothetical grayed
   out while the hypothetical parts are hidden (looked at in the window at step 55).
 - No part's class is checked against the fragments themselves: the classes come from the
   sources cited in `Evidence.swift`, not from the CT scans.
@@ -254,7 +254,7 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   and `--evidence` were dropped, not kept as old spellings, as v1.0 is the first public release,
   and a tint saved by an earlier version is ignored. Bronze changes only the pale metals and
   says so in the corner while they are shown, since nothing in it marks a hypothetical part. Mark Hypothetical
-  is greyed out while hypothetical parts are hidden, as it then looks the same as Bronze but for
+  is grayed out while hypothetical parts are hidden, as it then looks the same as Bronze but for
   the restored letters.
 - **The dials' markings by letter, from IAM2016** (step 27f): the edition's letter-by-letter
   readings [IAM2016 §3.4, §4.4] rather than J2020 Table 3's cell ranges, so a half-read month is

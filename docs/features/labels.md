@@ -34,7 +34,7 @@ plates (the Circular Plate and the Sub-Plate) have theirs round the rim, like a 
 (`--render plates.png --date -204-05-12T13:21 --view front --plates back,circular --labels on
 --size 5120x3200`, cropped to 1400 × 840 at x 1560, y 1800.)
 
-| Part | Faces labelled |
+| Part | Faces labeled |
 |---|---|
 | Back Plate | front (the one facing the gearing; the back carries the dials) |
 | Dial Plate, both Parapegma Plates | back (the front carries the dial and, later, the inscriptions) |
@@ -79,8 +79,8 @@ shade of its part's tint.
   9 o'clock; the first that fits is kept. A label sweeps at most half way round its gear.
 - **The faces.** A flat gear is fitted on each face on its own; the back face's letters are
   mirrored so they read from behind. A crown gear (a1, q1) has teeth standing on its front, so only
-  its back is labelled. The fixed 56 lies against the Sub-Plate it is riveted to, so only its back
-  is labelled; b1 slides on its spacers, so only its front is (step 22); e4 lies on e3's back
+  its back is labeled. The fixed 56 lies against the Sub-Plate it is riveted to, so only its back
+  is labeled; b1 slides on its spacers, so only its front is (step 22); e4 lies on e3's back
   face, one piece with it, so only its back is (step 33). The other back gears' faces stand
   0.02 mm apart, room for both labels ([back-gearing-3d.md](back-gearing-3d.md), "Depth").
 - **The inlay** is a slab 0.05 mm thick, its top 0.01 mm proud of the face and the rest sunk into
@@ -113,25 +113,25 @@ shade of its part's tint.
 ## Files
 
 - `Sources/Mechanism/GearLabel.swift`: a gear's text. `Sources/Mechanism/PartLabel.swift`: the
-  plates and brackets labelled, their faces and text.
+  plates and brackets labeled, their faces and text.
 - `Sources/Geometry/GearLabelShape.swift`: the fit round a rim and the inlay's mesh;
   `GearShape.outline` gives the face it is fitted to. `Sources/Geometry/PartLabelShape.swift`: the
   straight fit on a face's grid.
 - `Sources/AntikytheraApp/GearLabels.swift`: each gear's face, the labels built and uploaded, the
   darker material. `Sources/AntikytheraApp/PartLabels.swift`: each plate's and bracket's face, what
   stands on it and in front of it, the labels built and uploaded. `ScenePart.label`;
-  `MechanismScene.labelled`.
+  `MechanismScene.labeled`.
 - The switch: `LaunchOptions` (`--labels`), passed on by `AntikytheraMain` (`--render`,
   `--video`) and `Movie.write`, `ControlCommand` (`labels`), `Viewer.labels`,
   `SavedSettings`, `SettingsPanel`, the View menu in `AntikytheraApp`.
 
 - Tests: `GearLabelTextTests` (`everyLabelComesFromTheGearsData`,
   `eachPartLabelSaysNameAndSource`: the text from the model's data), `GearLabelTests`
-  (`everyGearIsLabelledOnEachFace`, `largeGearsCarryTheWholeMark`,
+  (`everyGearIsLabeledOnEachFace`, `largeGearsCarryTheWholeMark`,
   `everyLabelIsOnItsGearAndClearOfOthers`: on its own metal and inside no other part, plates' and
   brackets' labels too, with every option set; `labelsGoWithTheirGears`: one train, evidence,
-  exploded and cutaway), `PartLabelTests` (`everyListedFaceIsLabelled`,
-  `largePlatesCarryLargeLetters`, `circularPlateIsLabelledRoundItsRim`),
+  exploded and cutaway), `PartLabelTests` (`everyListedFaceIsLabeled`,
+  `largePlatesCarryLargeLetters`, `circularPlateIsLabeledRoundItsRim`),
   `CutawayTests/everyDrawnMeshIsClosed` (the labels' meshes closed), and the switch:
   `LaunchOptionsTests/labelsAreOffUnlessAskedFor`, `refusesWhatItCantDo`, `ControlChannelTests`
   (`labels on` and `off`), `SavedSettingsTests/everySettingComesBackAtTheNextLaunch`.
@@ -168,7 +168,7 @@ shade of its part's tint.
 - Kept between launches, off by default, like the evidence view (owner, 2026-12-08).
 - Inlaid, 0.04 mm sunk and 0.01 mm proud, not standing on the face: a part pressed against the
   face hides it rather than being pierced by it (step 20b).
-- Plates and long flat brackets labelled too, on the faces that look onto the gearing only; up to
+- Plates and long flat brackets labeled too, on the faces that look onto the gearing only; up to
   3 mm letters on the plates (owner, 2026-12-08, step 20c proposal). The round plates round their
   rim, like a gear (owner, 2026-12-08).
 - A plate's label is placed where it can be seen before anywhere else on its face, as one buried
@@ -184,9 +184,9 @@ shade of its part's tint.
   gear's face, must keep `GearLabelTests` passing (each label on its own metal, inside no other
   part); a face pressed against something gets no label (`GearLabels.Face.faces`, as the fixed
   56's front). No gear is too small for one since step 28 drew b0 at q1's measured size
-  (`GearLabelTests.unlabelled`, empty, lists any that are).
-- The plates and brackets labelled, and on which faces, are listed in `PartLabel`; `PartLabels`
+  (`GearLabelTests.unlabeled`, empty, lists any that are).
+- The plates and brackets labeled, and on which faces, are listed in `PartLabel`; `PartLabels`
   finds what stands on and in front of each face from the drawn scene, at `PartLabels.moments`
   with each of `PartLabels.optionSets` (the label tests use the same lists). A part added against
-  a labelled face must keep `PartLabelTests` and
+  a labeled face must keep `PartLabelTests` and
   `GearLabelTests/everyLabelIsOnItsGearAndClearOfOthers` passing.

@@ -423,7 +423,7 @@ public enum FrontDialLayout {
     /// Its radius is measured on [F2021 Fig. 7], 95 pixels against the drum's 271 there. Its
     /// shape is [F2021 Fig. 6f]'s, seen from the side: a half sphere on a short collar (owner,
     /// 2026-12-11, step 40; from step 28 it was 7 mm high, the lowest that covered q1, to keep the
-    /// Front Cover close, which the moulding at Fragment 3's height no longer needs).
+    /// Front Cover close, which the molding at Fragment 3's height no longer needs).
     public static let earthDomeRadius = 12.0      // chosen: as [F2021 Fig. 7] draws it (step 26c)
     public static let earthDomeHeight = 12.0      // a half sphere, as [F2021 Fig. 6f] draws it (step 40)
     /// The collar under it, standing on the disc: by eye on [F2021 Fig. 6f].

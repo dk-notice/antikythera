@@ -148,9 +148,9 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
         /// The Front Cover's plate, with its inscription: Fragment G and small fragments
         /// [IAM2016 §6.1].
         case frontCover
-        /// The moulding round the Front Cover: Fragment 3 survives, but framing the cover is the
+        /// The molding round the Front Cover: Fragment 3 survives, but framing the cover is the
         /// 2021 model's suggestion [F2021-SI §2.4.2].
-        case frontCoverMoulding
+        case frontCoverMolding
 
         // The front plates and b1.
         /// The Dial Plate round the dial, with the zodiac and the calendar ring's sink: Fragment C,
@@ -252,7 +252,7 @@ public enum Evidence: Sendable, Equatable, CaseIterable {
              .backPlate, .mainPlate, .frameFitting, .d1BridgeSupport, .backMarkings, .metonicPointer, .metonicPointerFixing, .exeligmosPointer, .dialPlate, .calendarRing, .parapegmaPlate, .pillar,
              .fragmentD, .spokeDBlock, .spokeFixing, .lunarTableFixing, .lunarTableStud, .lunarTableBlock, .lunarPin, .fixedTube, .centralArbor, .moonCylinder:
             .survives
-        case .parapegmaRail, .lostParapegmaRivet, .crankAxle, .lostCatch, .restoredText, .lostMarkings, .frontCoverMoulding, .backArbor, .lostSlotPiece, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .pillarPin, .fragmentDPin, .blockPin, .strap, .circularPlate, .dateTube,
+        case .parapegmaRail, .lostParapegmaRivet, .crankAxle, .lostCatch, .restoredText, .lostMarkings, .frontCoverMolding, .backArbor, .lostSlotPiece, .sarosPointer, .lostPointerFixing, .smallPointer, .calendarRingPeg, .pillarPin, .fragmentDPin, .blockPin, .strap, .circularPlate, .dateTube,
              .datePointer, .moonPointer, .moonCylinderSpacer, .lostD1Bridge:
             .reconstructed
         case .callippicScale, .callippicPointer, .callippicArbor, .crankKnob, .frontGearing, .planetRing, .trueSun,

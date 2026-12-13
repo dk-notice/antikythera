@@ -123,7 +123,7 @@ import Testing
         #expect(Connections.all(carman).allSatisfy { $0.gaps.allSatisfy { $0.step != 43 } })
     }
 
-    /// The trains with a hypothetical gear are labelled so: the planets', the nodes', the true
+    /// The trains with a hypothetical gear are labeled so: the planets', the nodes', the true
     /// Sun's, the Callippic dial's, and the Moon's through b0 (through Carman & Di Cocco's gears:
     /// `dependsOnTheOptions`); the back dials' through the
     /// surviving or reconstructed gears are not, nor the Date pointer's, on b1.

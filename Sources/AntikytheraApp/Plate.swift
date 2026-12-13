@@ -16,7 +16,7 @@
 /// Parapegma Plates' rivets, the Dial Plate's catches and their bearings) go with the front plate.
 ///
 /// And the covers (step 23b), hidden by default, since shown they hide the dials (owner,
-/// 2026-12-08): the Front Cover with its moulding, and the Back Cover with its catches. The
+/// 2026-12-08): the Front Cover with its molding, and the Back Cover with its catches. The
 /// slots in the case's walls the Back Cover's bolts run into stay with the case.
 ///
 /// And the Earth's dome on the Moon phase cylinder (step 26c; the cylinder itself is always

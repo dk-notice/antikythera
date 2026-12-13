@@ -82,7 +82,7 @@ import Testing
     }
 
     /// Every point of every letter is on the cover's plate, the margin in from its left and
-    /// right edges and inside its top and bottom ones, where the moulding's opening shows it.
+    /// right edges and inside its top and bottom ones, where the molding's opening shows it.
     /// In English too (step 27j).
     @Test(arguments: LetteringLanguage.allCases) func everyLetterIsOnTheCover(language: LetteringLanguage) {
         let half = Case.frontCoverSide / 2

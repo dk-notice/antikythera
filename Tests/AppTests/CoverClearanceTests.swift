@@ -13,7 +13,7 @@ import simd
     static let clearance = 0.3
     /// Within this of the deepest back pointer: "held apart" by them [IAM2016 §5.1].
     static let heldOff = 1.0
-    static let coverParts: Set = ["case", "Front Cover", "Front Cover moulding", "Back Cover", "Back Cover catch", "Back Cover catch, bottom right", "Back Cover Inscription",
+    static let coverParts: Set = ["case", "Front Cover", "Front Cover molding", "Back Cover", "Back Cover catch", "Back Cover catch, bottom right", "Back Cover Inscription",
                                    "Front Cover Inscription"]
     static let optionSets: [ReconstructionOptions] = [
         .standard,
@@ -137,14 +137,14 @@ import simd
                 let b = Self.box(part, renderer)
                 frontmost = max(frontmost, b.max.z)
                 backmost = min(backmost, b.min.z)
-                // The moulding's wall slopes in under its hollow (step 40): a part on the
+                // The molding's wall slopes in under its hollow (step 40): a part on the
                 // front tall enough to reach the slope stays inside where the slope ends.
-                let slopeInside = Case.mouldingOutside - Case.mouldingHollow - Case.mouldingWall
-                let slopeFrom = FrontLayout.plateFront + Case.mouldingSlopeFrom
+                let slopeInside = Case.moldingOutside - Case.moldingHollow - Case.moldingWall
+                let slopeFrom = FrontLayout.plateFront + Case.moldingSlopeFrom
                 if b.min.z > FrontLayout.plateFront, b.max.z > slopeFrom - Self.clearance {
                     besideTheSlope += 1
                     let reach = max(abs(b.min.x), abs(b.max.x), abs(b.min.y), abs(b.max.y))
-                    #expect(reach < slopeInside - Self.clearance, "\(part.name) reaches the moulding's sloping wall")
+                    #expect(reach < slopeInside - Self.clearance, "\(part.name) reaches the molding's sloping wall")
                 }
                 for c in catchBoxes where b.max.z > c.min.z && b.min.z < c.max.z {
                     besideACatch += 1
@@ -154,7 +154,7 @@ import simd
             }
         }
         #expect(besideACatch > 0, "some part turns at the catches' depth, so the check compares something")
-        #expect(besideTheSlope > 0, "some front part stands as high as the moulding's slope, so the check compares something")
+        #expect(besideTheSlope > 0, "some front part stands as high as the molding's slope, so the check compares something")
         #expect(frontmost <= Case.frontCoverSpan.lowerBound - Self.clearance, "the front's tallest part at \(frontmost)")
         let gap = backmost - Case.backCoverSpan.upperBound
         #expect(gap >= Self.clearance - 1e-4 && gap <= Self.heldOff, "the Back Cover \(gap) mm from the deepest back part")
@@ -165,14 +165,14 @@ import simd
         let lettersGap = backmost - Self.box(letters, renderer).max.z
         #expect(lettersGap >= Self.clearance - 0.05 - 1e-4, "the Back Cover Inscription \(lettersGap) mm from the deepest back part")
         // The Front Cover Inscription's letters stand 0.05 mm proud of the cover's outside face
-        // (step 26b), set into it, and behind the moulding's lip, so nothing in front reaches them.
+        // (step 26b), set into it, and behind the molding's lip, so nothing in front reaches them.
         let front = try #require(scene.parts(at: Epoch.moment, plates: [.frontCover], options: .standard)
             .first { $0.name == "Front Cover Inscription" })
         let frontBox = Self.box(front, renderer)
         #expect(frontBox.min.z < Case.frontCoverSpan.upperBound && frontBox.min.z > Case.frontCoverSpan.lowerBound,
                 "the Front Cover Inscription's back at \(frontBox.min.z), not set into the cover")
         #expect(abs(frontBox.max.z - (Case.frontCoverSpan.upperBound + 0.05)) < 1e-3, "the letters' face at \(frontBox.max.z)")
-        #expect(frontBox.max.z < Case.lipSpan.upperBound, "the letters stand past the moulding's lip")
+        #expect(frontBox.max.z < Case.lipSpan.upperBound, "the letters stand past the molding's lip")
     }
 
     /// Each spiral pointer as drawn stands on its fixing (step 35): the cap behind the plate, the

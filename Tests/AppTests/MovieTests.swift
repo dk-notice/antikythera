@@ -162,9 +162,9 @@ import Renderer
         #expect(DateCaption.text(at: Self.epoch) == "-0204-05-12 13:21:00 UT · 205 BC")
     }
 
-    /// A failed or cancelled movie leaves nothing: here a PNG folder this writer made.
-    @Test func cancelledMovieLeavesNothing() async throws {
-        let movie = Self.movie("cancelled", format: .png, frames: 300)
+    /// A failed or canceled movie leaves nothing: here a PNG folder this writer made.
+    @Test func canceledMovieLeavesNothing() async throws {
+        let movie = Self.movie("canceled", format: .png, frames: 300)
         try FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
         let (renderer, scene) = try SharedScene.get()
         let task = Task {

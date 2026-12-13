@@ -110,7 +110,7 @@ arbors stay.
   All are shown or hidden with the `main` plate setting (`Plate.main`).
 - **Depth overall**: b1's back face is 15.55 mm from the back plate's front face.
   From the front plates' face to the back plate's back is 55.25 mm; the case, with room behind
-  for the Back Cover, is 66.35 mm deep, and about 104.7 mm with the Front Cover's moulding, against
+  for the Back Cover, is 66.35 mm deep, and about 104.7 mm with the Front Cover's molding, against
   the "something more than 80 mm from front to back" [IAM2016 §1.1].
 
 ## Files

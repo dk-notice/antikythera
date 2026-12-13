@@ -100,7 +100,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Group | Choices | Command |
 |---|---|---|
 | *View tab:* | | |
-| Colors | Bronze, Mark Hypothetical (greyed out while hypothetical parts are hidden), By Evidence; Hide hypothetical parts ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
+| Colors | Bronze, Mark Hypothetical (grayed out while hypothetical parts are hidden), By Evidence; Hide hypothetical parts ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
 | Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome | `plates …` |
 | One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
 | Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |
@@ -117,7 +117,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Moon phase gearing | 2021 differential; Carman & Di Cocco (hypothetical), with the Sun distance (2 to 1000, read on Return) | `moon-phase …` |
 | Moon phase cylinder | Rod across the front (2021 model); Arbor behind the disc (Fragment C, Wright 2006) ([moon-cylinder.md](moon-cylinder.md)) | `moon-cylinder 2021\|wright` |
 | Planet calibration | Pin gears to a whole tooth (2021 model); Pin gears exactly (idealized) | `planet-calibration whole-tooth\|exact` |
-| Time | Faithful (2021 model); Re-anchored (modern sky), anchored to the date shown, with the anchor date and Re-anchor to Date Shown; for a date shown outside 3000 BC to AD 3000, Re-anchored greyed out while faithful and Re-anchor to Date Shown greyed out, with a note | `anchor faithful\|<date>` |
+| Time | Faithful (2021 model); Re-anchored (modern sky), anchored to the date shown, with the anchor date and Re-anchor to Date Shown; for a date shown outside 3000 BC to AD 3000, Re-anchored grayed out while faithful and Re-anchor to Date Shown grayed out, with a note | `anchor faithful\|<date>` |
 | (each tab's last) | Restore Defaults: every setting in both tabs back to its default, the saved ones forgotten | `defaults` |
 
 A setting changed over the control channel shows in the panel at once. Switching to Carman & Di

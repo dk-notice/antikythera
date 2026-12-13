@@ -5,7 +5,7 @@ import Observation
 @MainActor @Observable
 final class VideoExport {
     enum Outcome: Equatable {
-        case finished, cancelled
+        case finished, canceled
         case failed(String)
     }
 
@@ -23,7 +23,7 @@ final class VideoExport {
         switch outcome {
         case nil: "writing \(framesDone)/\(movie.frameCount) frames to \(movie.path)"
         case .finished: "finished \(movie.path)"
-        case .cancelled: "cancelled \(movie.path): nothing kept"
+        case .canceled: "canceled \(movie.path): nothing kept"
         case .failed(let message): "failed \(movie.path): \(message)"
         }
     }

@@ -404,11 +404,11 @@ import Renderer
         #expect(try await Self.send("hypothetical shown", to: path) == "hypothetical shown\n")
         #expect(viewer.evidence == .off)
         // Gear labels: each label one more item drawn, then back.
-        let unlabelled = viewer.currentScene().items.count
+        let unlabeled = viewer.currentScene().items.count
         #expect(try await Self.send("labels on", to: path) == "labels on\n")
-        #expect(viewer.labels && viewer.currentScene().items.count > unlabelled)
+        #expect(viewer.labels && viewer.currentScene().items.count > unlabeled)
         #expect(try await Self.send("labels off", to: path) == "labels off\n")
-        #expect(!viewer.labels && viewer.currentScene().items.count == unlabelled)
+        #expect(!viewer.labels && viewer.currentScene().items.count == unlabeled)
         // Lettering (step 27h): as many parts drawn, the dials' words swapped for their English
         // meshes, then back.
         let greekMeshes = Set(viewer.currentScene().items.map(\.mesh))

@@ -89,7 +89,7 @@ Frame and case: what holds the mechanism together. New since v0.3:
   sliding catches, and the crank's axle through the right wall.
 - The covers, hidden by default (View → Plates): the Back Cover held off the back dials by their
   pointers, on sliding catches into the walls, and the 2021 model's Front Cover over the dial in
-  its moulding. Both are blank until their inscriptions are drawn.
+  its molding. Both are blank until their inscriptions are drawn.
 - Every chain of holders now ends at the case: `--connections` names what holds each plate.
 - Checked: the planets' rings against where JPL puts each planet in the sky, in 205–150 BC and
   AD 1950–2004, each wrong by just what circles leave out of real orbits.
@@ -97,7 +97,7 @@ Frame and case: what holds the mechanism together. New since v0.3:
 ## v0.3
 
 How it fits together: every part shown with what drives it and what holds it, one train at a
-time, pulled apart or cut open, and labelled with the papers' names. New since v0.2:
+time, pulled apart or cut open, and labeled with the papers' names. New since v0.2:
 
 - One train at a time: View → Show Train shows only what turns one pointer, ring or sphere, from
   the crank; `--train` prints it with each gear's teeth and turns, and `--layout --train` draws

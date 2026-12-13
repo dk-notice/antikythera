@@ -142,7 +142,7 @@ Exeligmos pointer a little clockwise of its blank sector's middle).
 - The day within the month assumes the month's days share its cell evenly; the gearing turns
   the pointer evenly through mean months of about 29.53 days, so it is a reading, not something
   the dial shows.
-- The Callippic period's extra skipped day every 76 years [IAM2016 §4.5] isn't modelled: the
+- The Callippic period's extra skipped day every 76 years [IAM2016 §4.5] isn't modeled: the
   inscriptions don't say which day.
 - The surviving months fit other intercalation patterns too: every intercalary year but 11 could
   move by a year (5 for 6, 10 for 9, 13 for 14, 2 for 1 or 3, 16 or 18 for 17); 1, 3, 6, 9, 11,
