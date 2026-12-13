@@ -109,13 +109,15 @@ import simd
 
     /// Cut faces show in the cut's own red, which nothing else drawn comes near: a picture of the
     /// whole machine cut in half has cut-colored pixels, the same picture uncut has none; cut but
-    /// fully closed, it is the uncut picture exactly.
+    /// fully closed, it is the uncut picture exactly. Drawn in one pass, as the window draws: a
+    /// still's shifted passes (step 59) blend the thin cut faces seen from the side with what is
+    /// beside them, which halves the pixels left at the fill's own color.
     @Test func cutFacesShowOnlyWhereSomethingIsCut() throws {
         func parse(_ text: String) throws -> LaunchOptions { try LaunchOptions.parse(text.split(separator: " ").map(String.init)).get() }
         let (renderer, scene) = try SharedScene.get()
         func image(_ arguments: String) throws -> OffscreenImage {
             try AntikytheraMain.frame(parse("--render a.png --date -100-03-01 --view side " + arguments), width: 320, height: 200,
-                                      renderer: renderer, scene: scene)
+                                      renderer: renderer, scene: scene, passes: 1)
         }
         // Within a few levels of either fill, as a cut face's pixels away from its hatching lines
         // and edges are.

@@ -32,6 +32,7 @@ import Mechanism
 ///                          preset)
 ///     labels on|off        stamp each gear's, plate's and bracket's name and source on it (`GearLabels`, `PartLabels`)
 ///     lettering greek|english  engrave the dials' words and the four long inscriptions in Greek or English
+///     occlusion on|off     nearby parts darken the studio's light (`ScreenSpaceOcclusion`); off for a slow Mac
 ///     train <output>|all   draw only one output's train, from the crank to its pointer or ring
 ///                          (`Trains`): sun, date, moon, nodes, mercury, venus, mars, jupiter,
 ///                          saturn, metonic, saros, exeligmos, games, callippic; all draws every part
@@ -104,6 +105,8 @@ enum ControlCommand: Equatable {
     /// True: each gear labeled.
     case labels(Bool)
     case lettering(LetteringLanguage)
+    /// True: nearby parts darken the light (step 59).
+    case occlusion(Bool)
     /// Nil: every part.
     case train(Trains.Output?)
     case parts(PartFilter)
@@ -140,7 +143,7 @@ enum ControlCommand: Equatable {
         case day, month, year
     }
 
-    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates \(Plate.usageList), colors bronze|marked|evidence, hypothetical shown|hidden, labels on|off, lettering greek|english, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, knob wood|bronze, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [credit on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
+    static let usage = "commands: date <date>, step <n> day|month|year, now, epoch, run <days a second>, stop, crank <turns>, view front|back|side, camera <yaw°> <pitch°> <distance mm> [<x> <y> <z> mm], plates \(Plate.usageList), colors bronze|marked|evidence, hypothetical shown|hidden, labels on|off, lettering greek|english, occlusion on|off, train <output>|all, parts all|only <names>|hide <names>, explode <0 to 1>, cutaway off|half|quarter [<angle°> [<0 to 1>]], capture <absolute path.png>, readout, pointer-reset auto|manual, reset, leap-step auto|manual, step-ring, moon-phase differential|carman-di-cocco [<sun distance>], calendar-ring 365|354, planet-calibration whole-tooth|exact, dragon-hand on|off, moon-cylinder 2021|wright, knob wood|bronze, anchor faithful|<date>, defaults, video <absolute path> from <date> to <date> [seconds <n>] [fps <n>] [format h264|hevc|prores|png] [size <w>x<h>] [view front|back|side] [orbit <turns>] [caption on|off] [credit on|off] [explode <amount>|<from>:<to>] [cutaway half|quarter [<angle°>]] [cut-open <amount>|<from>:<to>], video status, video cancel, about"
 
     /// The command a line asks for, or why it can't be run.
     static func parse(_ line: String) -> Result<ControlCommand, CommandError> {
@@ -217,6 +220,11 @@ enum ControlCommand: Equatable {
                 return .failure(CommandError("lettering needs greek or english"))
             }
             return .success(.lettering(language))
+        case "occlusion":
+            guard let on = LaunchOptions.onOff(argument) else {
+                return .failure(CommandError("occlusion needs on or off"))
+            }
+            return .success(.occlusion(on))
         case "explode":
             guard let ramp = Ramp(argument), ramp.from == ramp.to else {
                 return .failure(CommandError("explode needs an amount from 0 (assembled) to 1 (fully apart): e.g. explode 0.5"))

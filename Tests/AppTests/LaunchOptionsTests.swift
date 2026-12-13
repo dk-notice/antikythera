@@ -176,6 +176,15 @@ import Mechanism
         #expect(try #require(parse("--labels off")).labels == false)
     }
 
+    /// Ambient occlusion is on unless turned off (step 59), for the window, `--render` and `--video` alike.
+    @Test func occlusionIsOnUnlessTurnedOff() throws {
+        #expect(try #require(parse("--render a.png")).occlusion)
+        #expect(try #require(parse("--render a.png --occlusion off")).occlusion == false)
+        #expect(try #require(parse("--occlusion off")).occlusion == false)
+        #expect(try #require(parse("--video a.mp4 --from -204-05-12 --to -204-06-12 --occlusion off")).occlusion == false)
+        #expect(try #require(parse("--occlusion on")).occlusion)
+    }
+
     @Test func refusesWhatItCantDo() {
         for line in ["--render", "--render a.png --readout", "--readout --control", "--date 2026-02-30",
                      "--view top", "--render a.png --size 0x10", "--render a.png --size 640", "--frobnicate",
@@ -189,7 +198,8 @@ import Mechanism
                      "--labels", "--labels maybe", "--readout --labels on", "--layout a.svg --labels on",
                      "--connections --labels on", "--train moon --labels on",
                      "--lettering", "--lettering latin", "--readout --lettering english", "--layout a.svg --lettering english",
-                     "--glyphs --lettering english"] {
+                     "--glyphs --lettering english", "--occlusion", "--occlusion maybe", "--readout --occlusion off",
+                     "--layout a.svg --occlusion off"] {
             #expect(parse(line) == nil, "\(line)")
         }
     }

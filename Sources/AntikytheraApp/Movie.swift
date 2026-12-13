@@ -172,7 +172,8 @@ extension Movie {
     @MainActor
     func write(scene: MechanismScene, renderer: FrameRenderer, plates: Set<Plate>, options: ReconstructionOptions,
                evidence: EvidenceView = .off, train: Trains.Output? = nil, labels: Bool = false,
-               lettering: LetteringLanguage = .greek, progress: (Int) -> Void = { _ in }) async throws {
+               lettering: LetteringLanguage = .greek, occlusion: Bool = true,
+               progress: (Int) -> Void = { _ in }) async throws {
         if let problem { throw problem }
         // The credit is decided once, from the parts drawn at the first frame: a movie shows the
         // same parts throughout.
@@ -181,7 +182,7 @@ extension Movie {
         let credit = ExportCredit(drawn: names, options: options)
         let record = ExportRecord(settings: arguments + ExportRecord.arguments(plates: plates, evidence: evidence, labels: labels,
                                                                                lettering: lettering, train: train, parts: .all,
-                                                                               options: options),
+                                                                               options: options, occlusion: occlusion),
                                   dates: "\(CalendarDate(from).description) UT to \(CalendarDate(to).description) UT", credit: credit,
                                   camera: ExportRecord.command(camera))
         let output = try MovieWriter(self, record: self.credit ? record : nil)
@@ -189,11 +190,12 @@ extension Movie {
             for index in 0..<frameCount {
                 try Task.checkCancellation()
                 let moment = moment(ofFrame: index)
-                var image = try renderer.renderOffscreen(
-                    scene.scene(at: moment, camera: camera(ofFrame: index).camera, plates: plates, options: options,
-                                evidence: evidence, train: train, exploded: exploded(ofFrame: index),
-                                cutaway: cutaway(ofFrame: index), labels: labels, lettering: lettering),
-                    width: width, height: height)
+                var drawn = scene.scene(at: moment, camera: camera(ofFrame: index).camera, plates: plates, options: options,
+                                        evidence: evidence, train: train, exploded: exploded(ofFrame: index),
+                                        cutaway: cutaway(ofFrame: index), labels: labels, lettering: lettering)
+                drawn.occlusion = occlusion
+                var image = try renderer.renderOffscreen(drawn, width: width, height: height,
+                                                         passes: Supersampling.stillPasses)
                 image = PictureCaption.drawn(on: image, date: caption ? DateCaption.text(at: moment) : nil,
                                              credit: self.credit ? credit.lines : [])
                 try await output.append(image, index: index)

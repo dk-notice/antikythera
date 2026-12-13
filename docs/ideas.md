@@ -51,7 +51,7 @@ worth keeping goes in the feature page's "Decisions".
   ([labels.md](features/labels.md)), whose letters are 0.6 to 1 mm (up to 3 mm on the plates). With about 70 gears they would
   crowd the view, so best for one train, or the parts near the pointer. The renderer has no 2D
   overlay yet; text drawn over the frame as the date caption is (`DateCaption`) is one way.
-- **Ray tracing** (not scheduled, Mac only: `docs/plan.md`, owner, 2026-12-10)**,** as in Lepine: bronze reflecting bronze, the stones' sparkle.
+- **Ray tracing** (not scheduled, Mac only: `docs/plan.md`, owner, 2026-12-10)**,** as in Lepine: bronze reflecting bronze, the stones' sparkle. The only way to get it: a reflection capture from the mechanism's center was planned for step 59 and dropped (owner, 2026-12-13), since from there it sees only the inside of b1 and the plates.
 - **Reading a cover on its own** (step 25c; owner, 2026-12-10: asked at batch 11's proposal,
   Explained; written into the plan there, recommended, owner OK'd, 2026-12-12): the Back Cover Inscription faces the back plate, so
   from the front the gearing hides part of it, and from the back it can't be seen
@@ -74,7 +74,7 @@ worth keeping goes in the feature page's "Decisions".
 
 - Education piece: story, timeline, fun facts and images for lay readers. Sourced outline in
   docs/education/antikythera-education-outline.md (unverified; see its Status). Not scheduled;
-  its outline can feed step 71's cards (owner, 2026-12-07).
+  its outline can feed step 72's cards (owner, 2026-12-07).
 
 ## Tools
 

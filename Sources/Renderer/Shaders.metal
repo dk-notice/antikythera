@@ -3,10 +3,12 @@
 //
 // The materials follow Filament's standard model (google.github.io/filament/Filament.md.html):
 // base color, metallic, roughness and reflectance; the light is image-based only, the
-// environment prefiltered by Environment.metal. No part shadows or reflects another.
+// environment prefiltered by Environment.metal. No part reflects another; nearby parts darken
+// the studio's light by screen-space ambient occlusion (AmbientOcclusion.metal, step 59).
 #include <metal_stdlib>
 #include "EnvironmentMapping.h"
 #include "MeshShading.h"
+#include "AmbientOcclusion.h"
 using namespace metal;
 
 vertex Fragment meshVertex(uint id [[vertex_id]],
@@ -24,8 +26,14 @@ vertex Fragment meshVertex(uint id [[vertex_id]],
 
 // The studio's light reflected from a surface at `p` facing `n`, in the scene's own units, with
 // the roughness already filtered (`filteredRoughness`): its screen derivatives must be taken
-// before any fragment of the quad is discarded or branches away.
-static float3 studioLight(float3 p, float3 normal, float roughness, constant FrameUniforms &frame, constant DrawUniforms &draw,
+// before any fragment of the quad is discarded or branches away. Diffuse and specular apart, so
+// the ambient occlusion can darken each its own way.
+struct StudioLight {
+    float3 diffuse;
+    float3 specular;
+};
+
+static StudioLight studioLight(float3 p, float3 normal, float roughness, constant FrameUniforms &frame, constant DrawUniforms &draw,
                           constant float4 *irradianceTerms, texture2d<float> prefiltered, texture2d<float> dfgTable) {
     constexpr sampler environment(filter::linear, mip_filter::linear, s_address::repeat, t_address::clamp_to_edge);
     constexpr sampler table(filter::linear, address::clamp_to_edge);
@@ -46,7 +54,16 @@ static float3 studioLight(float3 p, float3 normal, float roughness, constant Fra
     float3 specular = reflected * energyCompensation
         * prefiltered.sample(environment, equirectFromDirection(inStudio(r, frame.environmentTurn)), level(lod)).rgb;
     float3 diffuse = albedo * (1 - reflected) * irradiance(inStudio(n, frame.environmentTurn), irradianceTerms);
-    return diffuse + specular;
+    return StudioLight{diffuse, specular};
+}
+
+// The studio's light at a fragment, darkened by the ambient occlusion read at its pixel.
+static float3 occludedLight(float4 position, float3 p, float3 normal, float roughness, constant FrameUniforms &frame,
+                            constant DrawUniforms &draw, constant float4 *irradianceTerms, texture2d<float> prefiltered,
+                            texture2d<float> dfgTable, texture2d<float, access::read> occlusion, float2 targetSize) {
+    StudioLight light = studioLight(p, normal, roughness, frame, draw, irradianceTerms, prefiltered, dfgTable);
+    Occlusion o = occlusionAt(position.xy, p, normalize(normal), roughness, frame.cameraPosition, occlusion, targetSize);
+    return light.diffuse * o.diffuse + light.specular * o.specular;
 }
 
 // Light in the scene's own units; alpha 1 marks a covered sample, so after the multisample
@@ -55,10 +72,13 @@ fragment float4 meshFragment(Fragment in [[stage_in]],
                              constant FrameUniforms &frame [[buffer(1)]],
                              constant DrawUniforms &draw [[buffer(2)]],
                              constant float4 *irradianceTerms [[buffer(3)]],
+                             constant float2 &targetSize [[buffer(4)]],
                              texture2d<float> prefiltered [[texture(0)]],
-                             texture2d<float> dfgTable [[texture(1)]]) {
+                             texture2d<float> dfgTable [[texture(1)]],
+                             texture2d<float, access::read> occlusion [[texture(2)]]) {
     float roughness = clampedRoughness(filteredRoughness(draw.roughness, normalize(in.normal)));
-    return float4(studioLight(in.worldPosition, in.normal, roughness, frame, draw, irradianceTerms, prefiltered, dfgTable), 1);
+    return float4(occludedLight(in.position, in.worldPosition, in.normal, roughness, frame, draw, irradianceTerms,
+                                prefiltered, dfgTable, occlusion, targetSize), 1);
 }
 
 // The same with a cut (Cut.swift, step 19b), drawn with back faces not culled. What lies in the
@@ -71,8 +91,10 @@ fragment float4 meshCutFragment(Fragment in [[stage_in]], bool frontFacing [[fro
                                    constant FrameUniforms &frame [[buffer(1)]],
                                    constant DrawUniforms &draw [[buffer(2)]],
                                    constant float4 *irradianceTerms [[buffer(3)]],
+                                   constant float2 &targetSize [[buffer(4)]],
                                    texture2d<float> prefiltered [[texture(0)]],
-                                   texture2d<float> dfgTable [[texture(1)]]) {
+                                   texture2d<float> dfgTable [[texture(1)]],
+                                   texture2d<float, access::read> occlusion [[texture(2)]]) {
     // Everything that takes screen derivatives comes first, while every fragment of the 2×2
     // quad is still running: after a discard or a branch they are undefined.
     float roughness = clampedRoughness(filteredRoughness(draw.roughness, normalize(in.normal)));
@@ -101,7 +123,10 @@ fragment float4 meshCutFragment(Fragment in [[stage_in]], bool frontFacing [[fro
     float w = max(fwidth(c), 1e-6);  // smoothstep is undefined when its two edges are equal
 
     if (dot(p - frame.cutPoint, n0) > 0 && dot(p - frame.cutPoint, n1) > 0) discard_fragment();
-    if (frontFacing) return float4(studioLight(p, in.normal, roughness, frame, draw, irradianceTerms, prefiltered, dfgTable), 1);
+    if (frontFacing) {
+        return float4(occludedLight(in.position, p, in.normal, roughness, frame, draw, irradianceTerms, prefiltered,
+                                    dfgTable, occlusion, targetSize), 1);
+    }
 
     // The lines smoothed over a pixel, and faded out as they close in: full strength down to
     // 5 pixels apart, gone at about 3.3.
@@ -128,6 +153,7 @@ vertex ScreenFragment screenVertex(uint id [[vertex_id]]) {
 
 struct ToneUniforms {
     float exposure;
+    float weight;       // this pass's share of a supersampled picture (Supersampling.swift); 1 for one pass
     float3 background;  // linear RGB, shown where nothing was drawn
 };
 
@@ -156,7 +182,15 @@ fragment float4 toneMapFragment(ScreenFragment in [[stage_in]],
                                 texture2d<float, access::read> scene [[texture(0)]],
                                 constant ToneUniforms &tone [[buffer(0)]]) {
     float4 light = scene.read(uint2(in.position.xy));
-    if (light.a <= 0) return float4(tone.background, 1);
+    if (light.a <= 0) return float4(tone.background * tone.weight, tone.weight);
     float3 parts = pbrNeutral(max(light.rgb / light.a, 0.0) * tone.exposure);
-    return float4(mix(tone.background, parts, min(light.a, 1.0)), 1);
+    return float4(mix(tone.background, parts, min(light.a, 1.0)) * tone.weight, tone.weight);
+}
+
+// A supersampled picture's passes, tone-mapped and summed by blending (each weighted by its
+// share), copied into the sRGB target. Averaged after tone mapping, so an edge between a bright
+// highlight and the background blends as the eye sees it, not as the light adds up.
+fragment float4 supersampledFragment(ScreenFragment in [[stage_in]],
+                                     texture2d<float, access::read> sum [[texture(0)]]) {
+    return float4(sum.read(uint2(in.position.xy)).rgb, 1);
 }

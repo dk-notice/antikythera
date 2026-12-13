@@ -1,0 +1,92 @@
+import Testing
+@testable import AntikytheraApp
+import Mechanism
+import Renderer
+
+/// The ambient occlusion (step 59, `ScreenSpaceOcclusion`) and the supersampled stills that came
+/// with it (`Supersampling`), on the back gearing with the plates off, where gears lie face to
+/// face (the step 34 case).
+@MainActor @Suite struct AmbientOcclusionTests {
+    static let size = (width: 640, height: 400)
+
+    static func picture(occlusion: Bool, passes: Int = 1) throws -> OffscreenImage {
+        let (renderer, scene) = try SharedScene.get()
+        var drawn = scene.scene(at: Epoch.moment, camera: OrbitCamera(.back).camera, plates: [])
+        drawn.occlusion = occlusion
+        return try renderer.renderOffscreen(drawn, width: size.width, height: size.height, passes: passes)
+    }
+
+    /// The brightest channel's change at each pixel the parts cover (not the background), from
+    /// `before` to `after`, in 8-bit levels.
+    static func changes(from before: OffscreenImage, to after: OffscreenImage) -> [Int] {
+        let background = FrameRenderer.backgroundSRGB
+        var found: [Int] = []
+        for y in 0..<before.height {
+            for x in 0..<before.width {
+                let a = before.pixel(x: x, y: y), b = after.pixel(x: x, y: y)
+                if (a.red, a.green, a.blue) == background { continue }
+                found.append(Int(max(b.red, b.green, b.blue)) - Int(max(a.red, a.green, a.blue)))
+            }
+        }
+        return found
+    }
+
+    /// Occlusion only takes light away, takes it where parts close a point in, and leaves open
+    /// faces as they were. Without the gaps darkened the step's purpose is lost; with open faces
+    /// darkened too (a bad normal, the background read as a surface), the whole machine dims.
+    @Test func darkensTheGapsAndLeavesOpenFacesAlone() throws {
+        let plain = try Self.picture(occlusion: false)
+        let occluded = try Self.picture(occlusion: true)
+        let changes = Self.changes(from: plain, to: occluded)
+        #expect(changes.count > 10_000)
+        // One level for rounding: the light is darkened before tone mapping, which keeps order.
+        #expect(changes.max()! <= 1, "a pixel got brighter with occlusion")
+        let darkened = changes.filter { $0 < -4 }.count
+        let unchanged = changes.filter { abs($0) <= 1 }.count
+        // Measured at 640 × 400 (step 59): 8.6% of the covered pixels darkened by over 4 levels,
+        // 78% within a level; the limits are about half those margins.
+        #expect(Double(darkened) / Double(changes.count) > 0.04, "\(darkened) of \(changes.count) darkened")
+        #expect(Double(unchanged) / Double(changes.count) > 0.6, "\(unchanged) of \(changes.count) unchanged")
+    }
+
+    /// Off, nothing is darkened: the picture is the studio light alone, as before step 59.
+    @Test func offDrawsTheStudioLightAlone() throws {
+        let plain = try Self.picture(occlusion: false)
+        let (renderer, scene) = try SharedScene.get()
+        var drawn = scene.scene(at: Epoch.moment, camera: OrbitCamera(.back).camera, plates: [])
+        drawn.occlusion = false
+        // Drawn again after an occluded frame, which leaves its half-size images behind.
+        _ = try Self.picture(occlusion: true)
+        #expect(try renderer.renderOffscreen(drawn, width: Self.size.width, height: Self.size.height).bgraBytes
+                == plain.bgraBytes)
+    }
+
+    /// `--render` draws with occlusion unless `--occlusion off`, through the same option a movie
+    /// and the window read.
+    @Test func renderFollowsTheOcclusionOption() throws {
+        let (renderer, scene) = try SharedScene.get()
+        func frame(_ extra: [String]) throws -> [UInt8] {
+            var options = try LaunchOptions.parse(["--render", "a.png", "--view", "back", "--plates", "none"] + extra).get()
+            options.date = CalendarDate(Epoch.moment)
+            return try AntikytheraMain.frame(options, width: Self.size.width, height: Self.size.height,
+                                             renderer: renderer, scene: scene, passes: 1).bgraBytes
+        }
+        #expect(try frame(["--occlusion", "off"]) == (try Self.picture(occlusion: false)).bgraBytes)
+        #expect(try frame([]) == (try Self.picture(occlusion: true)).bgraBytes)
+    }
+
+    /// A supersampled still is the average of its passes: as bright overall as one pass, and
+    /// different only where the passes differ (edges, fine detail). A pass counted twice or left
+    /// out, or the sum not divided by the passes, shifts the whole picture.
+    @Test func supersampledStillKeepsTheBrightness() throws {
+        let one = try Self.picture(occlusion: true)
+        let many = try Self.picture(occlusion: true, passes: Supersampling.stillPasses)
+        #expect(one.bgraBytes != many.bgraBytes)
+        func mean(_ image: OffscreenImage) -> Double {
+            Double(image.bgraBytes.enumerated().filter { $0.offset % 4 != 3 }.reduce(0) { $0 + Int($1.element) })
+                / Double(image.width * image.height * 3)
+        }
+        // Measured at 640 × 400 (step 59): the means differ by 0.08 levels.
+        #expect(abs(mean(one) - mean(many)) < 1, "\(mean(one)) against \(mean(many))")
+    }
+}

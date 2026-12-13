@@ -8,10 +8,11 @@ import simd
 /// uploaded meshes, and draws a `RenderScene` into any texture: a window's drawable or an
 /// offscreen image.
 ///
-/// Adapted from Lepine's `FrameRenderer`, keeping only its plain studio-lit picture; its ray
-/// tracing, ambient occlusion, temporal antialiasing and depth of field are left for Part 2.
-/// Edges are smoothed by 4× multisampling instead, which needs no history between frames, so a
-/// window frame and an offscreen still are drawn exactly alike.
+/// Adapted from Lepine's `FrameRenderer`: its studio-lit picture, with its screen-space ambient
+/// occlusion since step 59; its ray tracing, temporal antialiasing and depth of field are left
+/// out. Edges are smoothed by 4× multisampling, which needs no history between frames, so a
+/// window frame and an offscreen picture of one pass are drawn exactly alike; stills and movie
+/// frames average several shifted passes (`Supersampling`).
 public final class FrameRenderer {
     /// Both the window and offscreen images use an sRGB format, so the GPU works in linear color
     /// and converts on write.
@@ -41,14 +42,24 @@ public final class FrameRenderer {
     /// costs the GPU its early depth test, so it is used only when something is cut.
     private let cutPipeline: MTLRenderPipelineState
     private let toneMapPipeline: MTLRenderPipelineState
+    /// Tone mapping into the sum of a supersampled picture's passes, by additive blending, and
+    /// the copy of that sum into the target.
+    private let toneSumPipeline: MTLRenderPipelineState
+    private let supersampledPipeline: MTLRenderPipelineState
     private let depthState: MTLDepthStencilState
     private let environment: StudioEnvironment
+    private let occlusion: ScreenSpaceOcclusion
     private var meshes: [GPUMesh] = []
     /// Each uploaded mesh's box in its own frame, by handle (`bounds(of:)`).
     private var meshBounds: [(min: SIMD3<Float>, max: SIMD3<Float>)] = []
     private var meshReaches: [Float] = []
     /// The resolved high-range image for each target size in use, reused frame to frame.
     private var resolvedTargets: [SIMD2<Int>: MTLTexture] = [:]
+    /// The sum of a supersampled picture's passes, by target size.
+    private var sumTargets: [SIMD2<Int>: MTLTexture] = [:]
+    /// The pixel format of the passes' sum: half floats, which every Apple GPU (and WebGPU) can
+    /// blend into; eight or sixteen shares of a value up to 1 keep it within a 10-bit step.
+    static let sumPixelFormat = MTLPixelFormat.rgba16Float
 
     public init() throws {
         guard let device = MTLCreateSystemDefaultDevice() else { throw RendererError.noMetalDevice }
@@ -70,6 +81,15 @@ public final class FrameRenderer {
         toneMap.vertexFunction = library.makeFunction(name: "screenVertex")
         toneMap.fragmentFunction = library.makeFunction(name: "toneMapFragment")
         toneMap.colorAttachments[0].pixelFormat = Self.colorPixelFormat
+        let toneSum = toneMap.copy() as! MTLRenderPipelineDescriptor
+        toneSum.colorAttachments[0].pixelFormat = Self.sumPixelFormat
+        toneSum.colorAttachments[0].isBlendingEnabled = true
+        toneSum.colorAttachments[0].sourceRGBBlendFactor = .one
+        toneSum.colorAttachments[0].destinationRGBBlendFactor = .one
+        toneSum.colorAttachments[0].sourceAlphaBlendFactor = .one
+        toneSum.colorAttachments[0].destinationAlphaBlendFactor = .one
+        let supersampled = toneMap.copy() as! MTLRenderPipelineDescriptor
+        supersampled.fragmentFunction = library.makeFunction(name: "supersampledFragment")
         let depth = MTLDepthStencilDescriptor()
         depth.depthCompareFunction = .less
         depth.isDepthWriteEnabled = true
@@ -81,8 +101,11 @@ public final class FrameRenderer {
         self.meshPipeline = try device.makeRenderPipelineState(descriptor: mesh)
         self.cutPipeline = try device.makeRenderPipelineState(descriptor: cut)
         self.toneMapPipeline = try device.makeRenderPipelineState(descriptor: toneMap)
+        self.toneSumPipeline = try device.makeRenderPipelineState(descriptor: toneSum)
+        self.supersampledPipeline = try device.makeRenderPipelineState(descriptor: supersampled)
         self.depthState = depthState
         self.environment = try StudioEnvironment(device: device, queue: queue, library: library)
+        self.occlusion = try ScreenSpaceOcclusion(device: device, library: library)
     }
 
     /// Copies a mesh to the GPU once; draw it by its handle in any later frame.
@@ -120,13 +143,17 @@ public final class FrameRenderer {
     /// Draws `scene` into `target` (of `colorPixelFormat`) and commits it; with a `drawable`,
     /// presents it. Returns the command buffer, so a caller that reads the result can wait for it.
     ///
-    /// Two passes: the meshes are lit by the studio into a multisampled high-range image, kept
-    /// only in tile memory and resolved (averaged) as the pass ends; then one screen-covering
-    /// triangle tone-maps the resolved light into `target`, blended over the background by how
-    /// much of each pixel the parts cover.
+    /// Each pass: with occlusion, the scene's distances are drawn at half size and the occlusion
+    /// estimated from them (`ScreenSpaceOcclusion`); the meshes are lit by the studio into a
+    /// multisampled high-range image, kept only in tile memory and resolved (averaged) as the pass
+    /// ends; then one screen-covering triangle tone-maps the resolved light, blended over the
+    /// background by how much of each pixel the parts cover. One pass is tone-mapped straight into
+    /// `target`; with more (`Supersampling`), each is shifted within the pixel and added into a
+    /// sum, copied into `target` at the end.
     @discardableResult
     public func renderFrame(_ scene: RenderScene, into target: MTLTexture,
-                            drawable: MTLDrawable? = nil) throws -> MTLCommandBuffer {
+                            drawable: MTLDrawable? = nil, passes: Int = 1) throws -> MTLCommandBuffer {
+        precondition(passes >= 1, "a picture needs at least one pass")
         for item in scene.items {
             let problems = item.material.problems
             guard problems.isEmpty else { throw RendererError.badMaterial(problems.joined(separator: "; ")) }
@@ -134,10 +161,83 @@ public final class FrameRenderer {
         let width = target.width, height = target.height
         let resolved = try resolvedTarget(width: width, height: height)
         let (samples, depths) = try multisampleTargets(width: width, height: height)
+        let sum = passes > 1 ? try sumTarget(width: width, height: height) : nil
         guard let commandBuffer = commandQueue.makeCommandBuffer() else {
             throw RendererError.setupFailed("command buffer")
         }
+        let aspectRatio = Float(width) / Float(max(height, 1))
+        let viewProjection = scene.camera.projectionMatrix(aspectRatio: aspectRatio) * scene.camera.viewMatrix
+        for pass in 0..<passes {
+            let shifted = Supersampling.shifted(viewProjection, by: Supersampling.offset(pass, of: passes),
+                                                width: width, height: height)
+            var frame = FrameUniforms(
+                viewProjection: shifted, cameraPosition: scene.camera.position, environmentTurn: Self.environmentTurn,
+                prefilteredLevels: Float(StudioEnvironment.prefilteredLevels), cut: scene.cut)
+            let occluded = scene.occlusion
+                ? try encodeOcclusion(scene, frame: &frame, width: width, height: height, commandBuffer: commandBuffer)
+                : occlusion.open
+            try encodeLight(scene, frame: &frame, occlusion: occluded, samples: samples, depths: depths,
+                            resolved: resolved, width: width, height: height, commandBuffer: commandBuffer)
 
+            let screenPass = MTLRenderPassDescriptor()
+            screenPass.colorAttachments[0].texture = sum ?? target
+            // One pass writes every pixel; a sum starts from zero and adds each pass.
+            screenPass.colorAttachments[0].loadAction = sum == nil ? .dontCare : (pass == 0 ? .clear : .load)
+            screenPass.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 0)
+            screenPass.colorAttachments[0].storeAction = .store
+            guard let toneEncoder = commandBuffer.makeRenderCommandEncoder(descriptor: screenPass) else {
+                throw RendererError.setupFailed("tone-mapping encoder")
+            }
+            var tone = ToneUniforms(exposure: Self.exposure, weight: 1 / Float(passes), background: Self.backgroundLinear)
+            toneEncoder.setRenderPipelineState(sum == nil ? toneMapPipeline : toneSumPipeline)
+            toneEncoder.setFragmentTexture(resolved, index: 0)
+            toneEncoder.setFragmentBytes(&tone, length: MemoryLayout<ToneUniforms>.stride, index: 0)
+            toneEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+            toneEncoder.endEncoding()
+        }
+        if let sum {
+            let copyPass = MTLRenderPassDescriptor()
+            copyPass.colorAttachments[0].texture = target
+            copyPass.colorAttachments[0].loadAction = .dontCare  // every pixel is written
+            copyPass.colorAttachments[0].storeAction = .store
+            guard let copyEncoder = commandBuffer.makeRenderCommandEncoder(descriptor: copyPass) else {
+                throw RendererError.setupFailed("supersampling encoder")
+            }
+            copyEncoder.setRenderPipelineState(supersampledPipeline)
+            copyEncoder.setFragmentTexture(sum, index: 0)
+            copyEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+            copyEncoder.endEncoding()
+        }
+
+        if let drawable { commandBuffer.present(drawable) }
+        commandBuffer.commit()
+        return commandBuffer
+    }
+
+    /// Draws the scene's distances at half size and encodes the occlusion's estimate and blur;
+    /// returns the occlusion for the studio-lit pass.
+    private func encodeOcclusion(_ scene: RenderScene, frame: inout FrameUniforms, width: Int, height: Int,
+                                 commandBuffer: MTLCommandBuffer) throws -> MTLTexture {
+        guard let encoder = commandBuffer.makeRenderCommandEncoder(
+            descriptor: try occlusion.distancePass(width: width, height: height)) else {
+            throw RendererError.setupFailed("distance encoder")
+        }
+        encoder.setRenderPipelineState(scene.cut == nil ? occlusion.distancePipeline : occlusion.cutDistancePipeline)
+        encoder.setDepthStencilState(depthState)
+        encoder.setFrontFacing(.counterClockwise)
+        encoder.setCullMode(scene.cut == nil ? .back : .none)
+        encoder.setVertexBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 1)
+        encoder.setFragmentBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 1)
+        drawItems(scene, encoder: encoder)
+        encoder.endEncoding()
+        return try occlusion.encode(camera: scene.camera, viewProjection: frame.viewProjection, width: width,
+                                    height: height, commandBuffer: commandBuffer)
+    }
+
+    /// The studio-lit pass: the meshes lit into the multisampled image, resolved into `resolved`.
+    private func encodeLight(_ scene: RenderScene, frame: inout FrameUniforms, occlusion occluded: MTLTexture,
+                             samples: MTLTexture, depths: MTLTexture, resolved: MTLTexture, width: Int, height: Int,
+                             commandBuffer: MTLCommandBuffer) throws {
         let lightPass = MTLRenderPassDescriptor()
         lightPass.colorAttachments[0].texture = samples
         lightPass.colorAttachments[0].resolveTexture = resolved
@@ -151,12 +251,8 @@ public final class FrameRenderer {
         guard let encoder = commandBuffer.makeRenderCommandEncoder(descriptor: lightPass) else {
             throw RendererError.setupFailed("render encoder")
         }
-        let aspectRatio = Float(width) / Float(max(height, 1))
-        var frame = FrameUniforms(
-            viewProjection: scene.camera.projectionMatrix(aspectRatio: aspectRatio) * scene.camera.viewMatrix,
-            cameraPosition: scene.camera.position, environmentTurn: Self.environmentTurn,
-            prefilteredLevels: Float(StudioEnvironment.prefilteredLevels), cut: scene.cut)
         var irradiance = environment.irradiance
+        var targetSize = SIMD2(Float(width), Float(height))
         encoder.setRenderPipelineState(scene.cut == nil ? meshPipeline : cutPipeline)
         encoder.setDepthStencilState(depthState)
         encoder.setFrontFacing(.counterClockwise)
@@ -166,8 +262,16 @@ public final class FrameRenderer {
         encoder.setVertexBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 1)
         encoder.setFragmentBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 1)
         encoder.setFragmentBytes(&irradiance, length: MemoryLayout<SIMD4<Float>>.stride * irradiance.count, index: 3)
+        encoder.setFragmentBytes(&targetSize, length: MemoryLayout<SIMD2<Float>>.stride, index: 4)
         encoder.setFragmentTexture(environment.prefiltered, index: 0)
         encoder.setFragmentTexture(environment.dfg, index: 1)
+        encoder.setFragmentTexture(occluded, index: 2)
+        drawItems(scene, encoder: encoder)
+        encoder.endEncoding()
+    }
+
+    /// Every item of the scene, with its own transform and material.
+    private func drawItems(_ scene: RenderScene, encoder: MTLRenderCommandEncoder) {
         for (index, item) in scene.items.enumerated() {
             let mesh = meshes[item.mesh.index]
             var draw = DrawUniforms(model: item.transform, material: item.material, cutPattern: Cut.pattern(ofItem: index))
@@ -177,25 +281,22 @@ public final class FrameRenderer {
             encoder.drawIndexedPrimitives(type: .triangle, indexCount: mesh.indexCount, indexType: .uint32,
                                           indexBuffer: mesh.indices, indexBufferOffset: 0)
         }
-        encoder.endEncoding()
+    }
 
-        let screenPass = MTLRenderPassDescriptor()
-        screenPass.colorAttachments[0].texture = target
-        screenPass.colorAttachments[0].loadAction = .dontCare  // every pixel is written
-        screenPass.colorAttachments[0].storeAction = .store
-        guard let toneEncoder = commandBuffer.makeRenderCommandEncoder(descriptor: screenPass) else {
-            throw RendererError.setupFailed("tone-mapping encoder")
+    /// The sum of a supersampled picture's passes for a target of this size, made on first use.
+    private func sumTarget(width: Int, height: Int) throws -> MTLTexture {
+        let size = SIMD2(width, height)
+        if let texture = sumTargets[size] { return texture }
+        if sumTargets.count >= 4 { sumTargets.removeAll() }
+        let descriptor = MTLTextureDescriptor.texture2DDescriptor(
+            pixelFormat: Self.sumPixelFormat, width: width, height: height, mipmapped: false)
+        descriptor.usage = [.renderTarget, .shaderRead]
+        descriptor.storageMode = .private
+        guard let texture = device.makeTexture(descriptor: descriptor) else {
+            throw RendererError.setupFailed("supersampling texture")
         }
-        var tone = ToneUniforms(exposure: Self.exposure, background: Self.backgroundLinear)
-        toneEncoder.setRenderPipelineState(toneMapPipeline)
-        toneEncoder.setFragmentTexture(resolved, index: 0)
-        toneEncoder.setFragmentBytes(&tone, length: MemoryLayout<ToneUniforms>.stride, index: 0)
-        toneEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
-        toneEncoder.endEncoding()
-
-        if let drawable { commandBuffer.present(drawable) }
-        commandBuffer.commit()
-        return commandBuffer
+        sumTargets[size] = texture
+        return texture
     }
 
     /// The resolved high-range image for a target of this size, made on first use. A window
@@ -309,6 +410,7 @@ struct DrawUniforms {
 
 struct ToneUniforms {
     var exposure: Float
+    var weight: Float
     var background: SIMD3<Float>
 }
 

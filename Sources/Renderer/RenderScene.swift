@@ -8,11 +8,14 @@ public struct RenderScene {
     public var items: [DrawItem]
     /// What is cut away, if anything (`Cut`, step 19b).
     public var cut: Cut?
+    /// Whether nearby parts darken the studio's light (`ScreenSpaceOcclusion`, step 59).
+    public var occlusion: Bool
 
-    public init(camera: Camera, items: [DrawItem], cut: Cut? = nil) {
+    public init(camera: Camera, items: [DrawItem], cut: Cut? = nil, occlusion: Bool = true) {
         self.camera = camera
         self.items = items
         self.cut = cut
+        self.occlusion = occlusion
     }
 }
 
