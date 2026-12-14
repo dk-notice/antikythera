@@ -39,6 +39,10 @@ struct Surface {
     float metallic;
     float roughness;          // perceptual, before filtering
     float reflectance;
+    // How strongly the ambient occlusion darkens this surface: its open share raised to this
+    // power. 1 as the occlusion is; more for used bronze, whose recesses hold dirt and darker
+    // tarnish (Age.swift, step 63).
+    float recess;
 };
 
 // --- Hashing and noise --------------------------------------------------------------------------
@@ -151,6 +155,30 @@ static inline float latewood(metal::float3 p, metal::float3 axis, float ringSpac
     return band * shown(ringSpacing, pixel);
 }
 
+// --- Age ----------------------------------------------------------------------------------------
+
+// Used bronze (Age.swift, step 63): years of handling on top of the toned color the part is
+// given. Its toning is uneven, blotches darker and lighter where hands held it or it stayed dry
+// (chosen: about 5 mm and 1.5 mm across, ±12 %); its edges and teeth, the sides along its axis
+// where fingers and meshing teeth rub, show the brighter metal under the toning, unevenly
+// (chosen: 35 to 75 % of the way to the new bronze); and its recesses are darker, by the
+// ambient occlusion taken squared (chosen). Drawn whether or not the finishes are, as age is
+// the part's color, not a mark of how it was made.
+static inline void wearSurface(thread Surface &s, constant DrawUniforms &draw, metal::float3 objectPosition,
+                               metal::float3 objectNormal, float pixel) {
+    uint seed = draw.finishSeed ^ 0x2545f491u;
+    metal::float3 q = slanted(objectPosition);
+    float blotch = (valueNoise(q / 5.0, seed) + 0.5 * valueNoise(q / 1.5, seed ^ 0x1b873593u)) / 1.5;
+    s.baseColor = metal::saturate(s.baseColor * (1 + 0.24 * (blotch - 0.5) * shown(5.0, pixel)));
+    metal::float3 on = metal::normalize(objectNormal);
+    if (metal::abs(on.z) < 0.5) {
+        float rub = 0.35 + 0.4 * valueNoise(objectPosition / 2.0, seed ^ 0x85ebca6bu);
+        s.baseColor = metal::mix(s.baseColor, draw.rubbedColor, rub);
+        s.roughness -= 0.1 * rub;
+    }
+    s.recess = 2;
+}
+
 // --- The finish ---------------------------------------------------------------------------------
 
 // The surface at a fragment, as finished. Takes screen derivatives (fwidth), so it runs before
@@ -165,11 +193,16 @@ static inline Surface finishedSurface(constant DrawUniforms &draw, metal::float3
     s.metallic = draw.metallic;
     s.roughness = draw.roughness;
     s.reflectance = draw.reflectance;
+    s.recess = 1;
     // Millimeters a pixel covers on the part, along its longer side. (The length of fwidth, the
     // obvious measure, adds both sides and all three axes: about twice as much, which hid marks
     // still several pixels across.)
     float pixel = metal::max(metal::length(metal::dfdx(objectPosition)), metal::length(metal::dfdy(objectPosition)));
-    if (draw.finish == finishPlain) return s;
+    if (draw.worn != 0) wearSurface(s, draw, objectPosition, objectNormal, pixel);
+    if (draw.finish == finishPlain) {
+        s.roughness = metal::saturate(s.roughness);
+        return s;
+    }
 
     uint seed = draw.finishSeed;
     metal::float3 on = metal::normalize(objectNormal);

@@ -31,6 +31,7 @@ struct AntikytheraApp: App {
         viewer.occlusion = options.occlusion
         viewer.shadows = options.shadows
         viewer.finishes = options.finishes
+        viewer.age = options.age
         if options.savedSettings { viewer.savedSettings = .app }
         return viewer
     }
@@ -114,6 +115,12 @@ private struct ViewMenu: View {
         Toggle("Ambient Occlusion", isOn: Binding(get: { viewer.occlusion }, set: { run(.occlusion($0)) }))
         Toggle("Shadows", isOn: Binding(get: { viewer.shadows }, set: { run(.shadows($0)) }))
         Toggle("Finishes", isOn: Binding(get: { viewer.finishes }, set: { run(.finishes($0)) }))
+        Menu("Age") {
+            Picker("Age", selection: Binding(get: { viewer.age }, set: { run(.age($0)) })) {
+                ForEach(Age.allCases, id: \.self) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.inline).labelsHidden()
+        }
         Divider()
         Toggle("Exploded View", isOn: Binding(get: { viewer.exploded.amount > 0 },
                                               set: { run(.explode(ExplodedView(amount: $0 ? 1 : 0))) }))

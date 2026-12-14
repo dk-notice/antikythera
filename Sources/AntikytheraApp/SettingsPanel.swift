@@ -1,4 +1,5 @@
 import Mechanism
+import Renderer
 import SwiftUI
 
 /// One group of the Settings panel: one for each field of `ReconstructionOptions`, named as the
@@ -140,10 +141,13 @@ struct SettingsPanel: View {
                 Toggle("Ambient occlusion", isOn: Binding(get: { viewer.occlusion }, set: { run(.occlusion($0)) }))
                 Toggle("Shadows", isOn: Binding(get: { viewer.shadows }, set: { run(.shadows($0)) }))
                 Toggle("Finishes", isOn: Binding(get: { viewer.finishes }, set: { run(.finishes($0)) }))
+                Picker("Age", selection: Binding(get: { viewer.age }, set: { run(.age($0)) })) {
+                    ForEach(Age.allCases, id: \.self) { Text($0.title).tag($0) }
+                }
             } header: {
                 Text("Light")
             } footer: {
-                note("Ambient occlusion darkens the light where nearby parts close a point in: the gaps between gears, the roots of teeth, the plate under a gear, so a gear lying on a larger one shows by its edge. Shadows are cast from the studio's softbox and two lamps, soft as wide lights cast them. Finishes draw the marks of how each part was made: hammer dents and scraper strokes on the plates, file marks on the teeth, turning rings on the arbors, the case's grain and the stones' veins. Turn any off if the window stutters on a slower Mac.")
+                note("Ambient occlusion darkens the light where nearby parts close a point in: the gaps between gears, the roots of teeth, the plate under a gear, so a gear lying on a larger one shows by its edge. Shadows are cast from the studio's softbox and two lamps, soft as wide lights cast them. Finishes draw the marks of how each part was made: hammer dents and scraper strokes on the plates, file marks on the teeth, turning rings on the arbors, the case's grain and the stones' veins. Turn any off if the window stutters on a slower Mac. Age is how old the bronze looks: new, lightly toned as within weeks of polishing; just polished, the measured color of fresh bronze; or used, toned brown like a handled coin, rubbed bright on its edges and teeth and darker in its recesses.")
             }
             Section {
                 Slider(value: Binding(get: { viewer.exploded.amount }, set: { run(.explode(ExplodedView(amount: $0))) }),

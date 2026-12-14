@@ -23,6 +23,8 @@ final class Viewer {
     var shadows = true
     /// Whether each part is drawn with the marks of how it was made (`Finish`, step 62).
     var finishes = true
+    /// How old the bronze looks (`Age`, step 63).
+    var age = Age.new
     /// The one output whose train alone is drawn (`Trains`, step 17); nil draws every part. Not
     /// kept between launches: the window opens on the whole machine.
     var train: Trains.Output?
@@ -188,6 +190,7 @@ final class Viewer {
         drawn.occlusion = occlusion
         drawn.shadows = shadows
         drawn.finishes = finishes
+        drawn.age = age
         return drawn
     }
 
@@ -248,7 +251,7 @@ final class Viewer {
                 of: scene, at: moment, camera: camera, width: image.width, height: image.height, plates: plates,
                 options: options, evidence: evidence, train: train, exploded: shownExploded, cutaway: shownCutaway,
                 labels: labels, lettering: lettering, parts: parts, occlusion: occlusion, shadows: shadows,
-                finishes: finishes) : nil
+                finishes: finishes, age: age) : nil
             try ExportRecord.writePNG(image, to: URL(fileURLWithPath: path), record: record)
             return "captured \(image.width)x\(image.height) to \(path)"
         case .plates(let shown):
@@ -275,6 +278,9 @@ final class Viewer {
         case .finishes(let on):
             finishes = on
             return "finishes \(on ? "on" : "off")"
+        case .age(let age):
+            self.age = age
+            return "age \(age.rawValue)"
         case .train(let output):
             if let output, !output.isFitted(options) { throw CommandError("the nodes' train needs the Dragon Hand fitted: dragon-hand on") }
             train = output
@@ -361,6 +367,7 @@ final class Viewer {
             occlusion = true
             shadows = true
             finishes = true
+            age = .new
             plates = Plate.shownByDefault
             train = nil
             parts = .all
@@ -396,13 +403,13 @@ final class Viewer {
     private func startVideo(_ movie: Movie) {
         let export = VideoExport(movie: movie)
         let (plates, options, evidence, train, labels, lettering) = (plates, options, evidence, train, labels, lettering)
-        let (occlusion, shadows, finishes) = (occlusion, shadows, finishes)
+        let (occlusion, shadows, finishes, age) = (occlusion, shadows, finishes, age)
         video = export
         export.task = Task { [scene, renderer] in
             do {
                 try await movie.write(scene: scene, renderer: renderer, plates: plates, options: options, evidence: evidence,
                                      train: train, labels: labels, lettering: lettering, occlusion: occlusion, shadows: shadows,
-                                     finishes: finishes) { done in
+                                     finishes: finishes, age: age) { done in
                     export.framesDone = done
                 }
                 export.outcome = .finished

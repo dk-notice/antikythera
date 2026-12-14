@@ -432,11 +432,16 @@ import Renderer
         #expect(!viewer.finishes && !viewer.currentScene().finishes && viewer.currentScene().shadows)
         #expect(try await Self.send("finishes on", to: path) == "finishes on\n")
         #expect(viewer.finishes && viewer.currentScene().finishes)
+        // Age (step 63): each in turn, in the scene the window draws, then back to new.
+        for age in ["polished", "used", "new"] {
+            #expect(try await Self.send("age \(age)", to: path) == "age \(age)\n")
+            #expect(viewer.age.rawValue == age && viewer.currentScene().age.rawValue == age)
+        }
         for refused in ["anchor", "anchor someday", "anchor 3001-01-01", "anchor 3001 BC May 1", "leap-step sometimes", "step-ring now", "moon-phase", "moon-phase carman-di-cocco 1",
                         "moon-phase differential 19", "moon-phase wright", "calendar-ring", "calendar-ring 360",
                         "dragon-hand", "dragon-hand maybe", "moon-cylinder", "moon-cylinder 2006", "planet-calibration", "planet-calibration rounded",
                         "colors", "colors maybe", "evidence on", "hypothetical", "hypothetical off", "labels", "labels maybe",
-                        "lettering", "lettering latin", "occlusion", "occlusion maybe", "shadows", "shadows maybe", "finishes", "finishes maybe"] {
+                        "lettering", "lettering latin", "occlusion", "occlusion maybe", "shadows", "shadows maybe", "finishes", "finishes maybe", "age", "age old"] {
             #expect(try await Self.send(refused, to: path).hasPrefix("error"), "\(refused)")
         }
     }
