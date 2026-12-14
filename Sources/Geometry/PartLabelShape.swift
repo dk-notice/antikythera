@@ -20,7 +20,7 @@ public enum PartLabelShape {
     /// read without zooming close (owner, 2026-12-08, step 20c proposal). Down to 0.5 mm since the
     /// labels' font became Routed Gothic Narrow, about a fifth wider than DIN Condensed: the
     /// Sub-Plate's front, its only labeled face, kept "· hyp." only at 0.5 (step 69).
-    public static let plateHeights = [3.0, 2.0, 1.5] + GearLabelShape.heights + [0.5]  // chosen (step 20c; 0.5, step 69)
+    public static let plateHeights = [3.0, 2.0, 1.5] + GearLabelShape.heights + [0.5]  // chosen (step 20c); 0.5 (owner, 2026-12-14, step 69)
     /// A bracket or bar takes the gears' stamps.
     public static let bracketHeights = GearLabelShape.heights
     /// The finest and coarsest cells: fine enough on a bracket a few millimeters wide, coarse
