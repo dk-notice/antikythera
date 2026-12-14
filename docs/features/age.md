@@ -1,0 +1,91 @@
+# Age
+
+## What it does
+
+Shows the bronze at one of three ages:
+
+| Age | Looks like | Bronze, sRGB |
+|---|---|---|
+| **New** (the default) | Lightly toned, the pale gold bronze takes within weeks of polishing ([materials.md](materials.md)) | 0.94, 0.75, 0.54 |
+| **Just polished** | The measured color of freshly polished 4–6 % tin bronze [MKBB2017 Table 1]: a pale salmon, like a new copper cent | 1.00, 0.84, 0.73 |
+| **Used** | Toned brown, like a handled cent; flat faces a little blotchy; edges and teeth rubbed bright; recesses darker | 0.68, 0.50, 0.35 |
+
+Only the plain bronze ages: the gears, plates, rings and arbors. The dark bronze of the
+pointers and the Main Plate keeps the pointers readable against their plates, pale still means
+hypothetical, and iron, wood, gold, silver and the stones keep their colors. In the Bronze and
+By Evidence looks, every part drawn in plain bronze ages too.
+
+Not "as found": the corroded look of the fragments is not wanted ([ideas.md](../ideas.md), "Not
+wanted").
+
+## How to use it
+
+**View → Age**, or the Settings panel's Light group. The choice is kept between launches.
+
+```
+.build/release/Antikythera --render used.png --view back --age used
+scripts/control.sh age polished          # the same in a running window
+```
+
+`--age new|polished|used` works for the window, `--render` and `--video`, and a picture's
+record names it.
+
+## How it works
+
+- **A look, not a reconstruction option.** `Age` (Renderer) is a field of `RenderScene`, like
+  the occlusion and finishes switches, not of `ReconstructionOptions`: it changes no part, no
+  reading and nothing the design lock holds.
+- **Swapped at drawing time.** `FrameRenderer` passes each item's material through
+  `Age.aged(_:)`, which returns `Material.polishedBronze` or `Material.usedBronze` for exactly
+  `Material.bronze` and anything else unchanged. Used also marks the item worn
+  (`DrawUniforms.worn`, with the new bronze as `rubbedColor`).
+- **Used bronze's wear** (`wearSurface` in `Finishes.h`), worked out per pixel in the part's own
+  frame, as the finishes are:
+  - blotchy toning: smooth noise at about 5 mm and 1.5 mm brightens or darkens the color by up
+    to ±12 %, fading out where a blotch is under a few pixels across;
+  - rubbed edges: on sides along the part's axis (gear teeth, plate edges, arbors' sides), the
+    color is drawn 35 to 75 % of the way back to the new bronze, and a little smoother;
+  - darker recesses: the ambient occlusion's open share is squared (`Surface.recess`), so gaps
+    between gears and the plate under them darken more than in New.
+- Drawn whether or not the finishes are on: age is the part's color, not a mark of how it was
+  made.
+- **Cost:** a few noise reads per pixel of used bronze. A whole 2560 × 1600 render took
+  0.54–0.55 s in New and Used alike on an M4 Max.
+
+## Files
+
+- `Sources/Renderer/Age.swift` (`Age`, `Material.polishedBronze`, `Material.usedBronze`),
+  `Finishes.h` (`wearSurface`, `Surface.recess`), `Shaders.metal` (the recess in
+  `occludedLight`), `MeshShading.h` and `FrameRenderer.swift` (`DrawUniforms.worn`,
+  `rubbedColor`), `RenderScene.swift` (`RenderScene.age`)
+- The switch: `ControlCommand.swift`, `Viewer.swift`, `LaunchOptions.swift`,
+  `SavedSettings.swift`, `AntikytheraApp.swift` (View → Age), `SettingsPanel.swift`,
+  `ExportRecord.swift`, `Movie.swift`, `AntikytheraMain.swift`
+- Tests: `AgeTests`, and the switch in `ControlChannelTests`, `LaunchOptionsTests`,
+  `SavedSettingsTests`, `ExportCreditTests`
+
+## Known limits
+
+- Used's color and all its wear are chosen by eye. The brown is step 1's bronze, which drew like
+  a cent toned towards brown, made a little duller. Only Just polished's color is measured.
+- The darker recesses come from the ambient occlusion: with View → Ambient Occlusion off, Used
+  keeps its brown and its rubbed edges but its recesses are no darker than New's.
+- Every side along a part's axis counts as rubbed, inside holes and slots too; where the wear
+  really fell on the machine isn't known.
+- With finishes off, every part shares one blotch pattern in its own frame (the finish's seed
+  is what sets each part's pattern apart).
+- Used parts in the Bronze look include the hypothetical ones, drawn in plain bronze there.
+
+## Decisions
+
+- **Three ages: new, just polished, used** (recommended, owner OK'd, 2026-12-13); not "as found"
+  (owner, 2026-12-06, confirmed 2026-12-10).
+- **Recesses darkened through the ambient occlusion** (recommended, owner OK'd, 2026-12-13),
+  rather than each gear's tooth roots worked out from its shape: cheaper, and it reaches every
+  recess; lost when occlusion is off.
+- **Only plain bronze ages** (step 63): the dark bronze's job is contrast, the pale's is to mark
+  hypothetical parts, and both keep it at every age.
+- **Just polished as rough as new** (step 63): at 0.22, smoother, it mirrored more of the dark
+  studio and drew darker overall than New, the opposite of freshly bright.
+- **Used duller than step 1's color** (step 63, after a look): sRGB (0.74, 0.52, 0.30) drew orange,
+  and the pointers lost their contrast against the Back Plate.

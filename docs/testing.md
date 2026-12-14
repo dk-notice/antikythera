@@ -116,6 +116,8 @@ reads the clock, every folder under `Sources/` is in the table.
   way every launch; the marks move with their parts; faint in a whole view; the switch overrides
   every part's own finish; no wood grain on wood tinted to a metal By Evidence; each board of the case's wood has one
   grain along its longest side, its boards covering every face of its part without overlapping),
+  `AgeTests` (only plain bronze ages, and only used bronze is worn; the back draws paler and pinker just
+  polished, darker and browner used),
   `LayoutDrawingTests`, `FrontLayoutDrawingTests`, `TrainDrawingTests` (the `--layout` SVGs),
   `MovieTests`, `ExportCreditTests`.
 - Views: `ExplodedViewTests`, `CutawayTests` (every drawn mesh closed and facing out),
@@ -127,7 +129,7 @@ reads the clock, every folder under `Sources/` is in the table.
   measured on the drawn meshes).
 
 `RendererTests` doesn't exist yet: the renderer is tested through `ReferenceImageTests`,
-`AmbientOcclusionTests`, `ShadowTests` and `FinishTests`, and
+`AmbientOcclusionTests`, `ShadowTests`, `FinishTests` and `AgeTests`, and
 `StudioLightTests` (in `AppTests`, reading the `.hdr` file by path) checks that half floats hold the
 studio image exactly, so M1 and M2 get the same studio light the tests use (the rounding in its
 blurred levels is checked only by `ReferenceImageTests`' tolerance). Not tested: an M1 or M2 itself (the
