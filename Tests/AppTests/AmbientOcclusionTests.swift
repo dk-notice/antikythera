@@ -110,6 +110,28 @@ import Renderer
         #expect(darkened > 0.036, "\(darkened * 100)% darkened")
     }
 
+    /// The occlusion sees the cut: through a half cutaway, the gears it lays open, face to face,
+    /// are darkened in their gaps, and nothing gets brighter. Drawn from the uncut parts (the
+    /// occlusion pass without the cut), the occlusion reads the distances of surfaces the cut
+    /// removed, and what shows through the opening is hardly darkened at all.
+    @Test func occlusionSeesTheCut() throws {
+        let (renderer, scene) = try SharedScene.get()
+        func picture(occlusion: Bool) throws -> OffscreenImage {
+            var drawn = scene.scene(at: Epoch.moment, camera: OrbitCamera(.side).camera,
+                                    cutaway: Cutaway(kind: .half, angle: 90, open: 1))
+            drawn.occlusion = occlusion
+            drawn.shadows = false
+            return try renderer.renderOffscreen(drawn, width: 320, height: 200)
+        }
+        let changes = Self.changes(from: try picture(occlusion: false), to: try picture(occlusion: true))
+        let darkened = Double(changes.filter { $0 < -4 }.count) / Double(changes.count)
+        #expect(changes.max()! <= 1, "a pixel got brighter with occlusion")
+        // Measured at 320 × 200 (step 66): 8.8% of the covered pixels darkened by over 4 levels
+        // (uncut, the same view: 0.36%); with the occlusion pass drawn uncut, 0.57%. The limit
+        // is about halfway.
+        #expect(darkened > 0.04, "\(darkened * 100)% darkened")
+    }
+
     /// A polished metal for `reflectionsAreOccludedAtASlant`: under roughness 0.2 the reflection
     /// is occluded by its own cone alone.
     static let mirror = Material.metal(Material.linear(fromSRGB: [0.9, 0.9, 0.9]), roughness: 0.1)
