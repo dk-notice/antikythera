@@ -8,24 +8,24 @@
 /// square-root estimate, and its cross product fuses multiplies and adds, neither of which every
 /// platform has. Only meshes' normals and a few unit directions are Floats.
 
-func dot<T: BinaryFloatingPoint & SIMDScalar>(_ a: SIMD2<T>, _ b: SIMD2<T>) -> T {
+public func dot<T: BinaryFloatingPoint & SIMDScalar>(_ a: SIMD2<T>, _ b: SIMD2<T>) -> T {
     a.x * b.x + a.y * b.y
 }
 
-func dot<T: BinaryFloatingPoint & SIMDScalar>(_ a: SIMD3<T>, _ b: SIMD3<T>) -> T {
+public func dot<T: BinaryFloatingPoint & SIMDScalar>(_ a: SIMD3<T>, _ b: SIMD3<T>) -> T {
     a.x * b.x + a.y * b.y + a.z * b.z
 }
 
-func cross<T: BinaryFloatingPoint & SIMDScalar>(_ a: SIMD3<T>, _ b: SIMD3<T>) -> SIMD3<T> {
+public func cross<T: BinaryFloatingPoint & SIMDScalar>(_ a: SIMD3<T>, _ b: SIMD3<T>) -> SIMD3<T> {
     SIMD3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x)
 }
 
-func lengthSquared<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD2<T>) -> T { dot(v, v) }
-func lengthSquared<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD3<T>) -> T { dot(v, v) }
-func length<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD2<T>) -> T { dot(v, v).squareRoot() }
-func length<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD3<T>) -> T { dot(v, v).squareRoot() }
+public func lengthSquared<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD2<T>) -> T { dot(v, v) }
+public func lengthSquared<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD3<T>) -> T { dot(v, v) }
+public func length<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD2<T>) -> T { dot(v, v).squareRoot() }
+public func length<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD3<T>) -> T { dot(v, v).squareRoot() }
 
 /// `v` scaled to length 1, as `v` times the reciprocal of its length: a zero vector gives NaNs,
 /// as `simd_normalize` does.
-func normalize<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD2<T>) -> SIMD2<T> { v * (1 / length(v)) }
-func normalize<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD3<T>) -> SIMD3<T> { v * (1 / length(v)) }
+public func normalize<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD2<T>) -> SIMD2<T> { v * (1 / length(v)) }
+public func normalize<T: BinaryFloatingPoint & SIMDScalar>(_ v: SIMD3<T>) -> SIMD3<T> { v * (1 / length(v)) }

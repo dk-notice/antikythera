@@ -1,5 +1,6 @@
 import Foundation
 import Mechanism
+import Scene
 import Renderer
 
 /// The Settings panel's choices kept for the next launch (step 12): every reconstruction option,

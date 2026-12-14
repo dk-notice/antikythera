@@ -1,4 +1,5 @@
 @testable import AntikytheraApp
+import Scene
 import Renderer
 
 /// One renderer and one scene for every App test that only reads them. Building a scene uploads

@@ -1,14 +1,13 @@
 import Mechanism
-import Renderer
 
 /// How the scene shows the evidence (step 11; three looks since step 55): a view setting, like
 /// the plates shown, not a reconstruction option, since it moves nothing (owner, 2026-12-07). By
 /// default the scene looks as it always has: pale for what is hypothetical, and for the three lost
 /// gears m3, n1 and n3 and the plates the pillars carried, inferred but drawn pale since Part 1;
 /// bronze for the rest.
-struct EvidenceView: Equatable {
+public struct EvidenceView: Equatable, Sendable {
     /// How parts are colored (owner, 2026-12-10: one choice replacing the tint's switch).
-    enum Colors: String, CaseIterable {
+    public enum Colors: String, CaseIterable, Sendable {
         /// Every part in bronze, the machine as it might have looked new, the inscriptions' restored
         /// letters drawn, as a complete machine had them.
         case bronze
@@ -19,7 +18,7 @@ struct EvidenceView: Equatable {
         case evidence
 
         /// The name in the View menu and the Settings panel.
-        var label: String {
+        public var label: String {
             switch self {
             case .bronze: "Bronze"
             case .marked: "Mark Hypothetical"
@@ -28,20 +27,25 @@ struct EvidenceView: Equatable {
         }
     }
 
-    var colors = Colors.marked
+    public var colors: Colors
     /// The evidence-only preset: every hypothetical part left out, as the Thessaloniki team's
     /// models include only what is proven [AUTH2019].
-    var hidesHypothetical = false
+    public var hidesHypothetical: Bool
 
-    static let off = EvidenceView()
+    public init(colors: Colors = .marked, hidesHypothetical: Bool = false) {
+        self.colors = colors
+        self.hidesHypothetical = hidesHypothetical
+    }
+
+    public static let off = EvidenceView()
 
     /// Whether the inscriptions' restored letters are drawn: in every look but the plain one, which
     /// shows the bronze as it survives (step 27e; Bronze too since step 55).
-    var restoresLetters: Bool { colors != .marked }
+    public var restoresLetters: Bool { colors != .marked }
 
     /// The draw items for these parts, each followed by its label if it has one: the
     /// hypothetical ones dropped if hidden, each recolored by the look chosen.
-    func items(_ parts: [ScenePart]) -> [DrawItem] {
+    public func items(_ parts: [ScenePart]) -> [DrawItem] {
         parts.flatMap { part -> [DrawItem] in
             guard shows(part) else { return [] }
             var part = part
@@ -61,7 +65,7 @@ struct EvidenceView: Equatable {
     }
 
     /// Whether the part is drawn: not if it is hypothetical and those are hidden.
-    func shows(_ part: ScenePart) -> Bool {
+    public func shows(_ part: ScenePart) -> Bool {
         !(hidesHypothetical && part.evidence == .hypothetical)
     }
 
@@ -72,7 +76,7 @@ struct EvidenceView: Equatable {
     /// which say what they are. The case's wood keeps its color where it survives and takes the others'
     /// where not, so the reconstructed rails show apart from the surviving walls (step 23a); the knob's
     /// turned wood, hypothetical, takes the others' too (step 48).
-    static func tinted(_ material: Material, _ evidence: Evidence) -> Material {
+    public static func tinted(_ material: Material, _ evidence: Evidence) -> Material {
         let dark: Bool
         switch material {
         case .wood where evidence == .survives: return .wood
@@ -91,7 +95,7 @@ struct EvidenceView: Equatable {
 
     /// In the Bronze look the pale metals take their metal's shades (pale iron, iron); everything else (engraving, wood,
     /// stones, the spheres) keeps its own, as the plain look draws it.
-    static func bronzed(_ material: Material) -> Material {
+    public static func bronzed(_ material: Material) -> Material {
         switch material {
         case .paleBronze: .bronze
         case .darkPaleBronze: .darkBronze
@@ -102,7 +106,7 @@ struct EvidenceView: Equatable {
 
     /// The window's key to the colors. Bronze says so while they are shown, as nothing in it
     /// marks what is hypothetical.
-    var legend: String {
+    public var legend: String {
         switch (colors, hidesHypothetical) {
         case (.marked, false): "Pale and gray parts: hypothetical or inferred (View → Colors → By Evidence tells them apart)"
         // Hidden, Mark Hypothetical still draws the inferred parts (m3, n1, n3, the Strap, the

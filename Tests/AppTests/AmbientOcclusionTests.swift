@@ -3,6 +3,7 @@ import Testing
 @testable import AntikytheraApp
 import Geometry
 import Mechanism
+import Scene
 import Renderer
 
 /// The ambient occlusion (step 59, `ScreenSpaceOcclusion`) and the supersampled stills that came

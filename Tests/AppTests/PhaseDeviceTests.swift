@@ -1,6 +1,7 @@
 import Foundation
 import Geometry
 import Mechanism
+import Scene
 import Renderer
 import Testing
 import simd
@@ -35,8 +36,8 @@ import simd
         var checked = 0
         for moment in Self.moments {
             let items = dial.items(at: moment, options: options)
-            let q1Place = try #require(items.first { $0.name == "q1" }).item.transform
-            let b0Place = try #require(items.first { $0.name == "b0" }).item.transform
+            let q1Place = try #require(items.first { $0.name == "q1" }).item.matrix
+            let b0Place = try #require(items.first { $0.name == "b0" }).item.matrix
             let b0Middle = Double(b0Place.columns.3.z)
             // b0's tooth 0, unturned along +y, is turned to this angle, clockwise from 12.
             let tooth0 = b0Place * SIMD4(0, 1, 0, 0)
@@ -88,7 +89,7 @@ import simd
         let rod = scene.parts(at: Epoch.moment, options: .standard)
         let behind = scene.parts(at: Epoch.moment, options: ReconstructionOptions(moonCylinder: .arborBehind))
         func part(_ name: String, in items: [ScenePart]) throws -> DrawItem { try #require(items.first { $0.name == name }).item }
-        func depth(_ item: DrawItem) -> Double { Double(item.transform.columns.3.z) }
+        func depth(_ item: DrawItem) -> Double { Double(item.matrix.columns.3.z) }
         let pairs = [("Moon phase sphere", "Moon phase sphere"), ("q1", "q1"), ("b0", "b0"), (Connections.phaseRod, "Moon phase sphere arbor")]
         for (onFront, atBack) in pairs {
             let rise = depth(try part(onFront, in: rod)) - depth(try part(atBack, in: behind))
@@ -97,7 +98,7 @@ import simd
         }
         #expect(abs(FrontDialLayout.phaseRodRise - 3.85) < 1e-9)
         for name in ["Moon phase cylinder", "Moon phase cylinder spacer", "Moon pointer"] {
-            #expect(try part(name, in: rod).transform == part(name, in: behind).transform, "\(name)")
+            #expect(try part(name, in: rod).matrix == part(name, in: behind).matrix, "\(name)")
         }
         #expect(try part("Moon phase cylinder", in: rod).mesh != part("Moon phase cylinder", in: behind).mesh)
         #expect(try part(Connections.phaseRod, in: rod).mesh != part("Moon phase sphere arbor", in: behind).mesh)
@@ -171,7 +172,7 @@ import simd
         var checked = 0
         for moment in Self.moments {
             let items = scene.parts(at: moment, options: options)
-            func place(_ name: String) throws -> simd_float4x4 { try #require(items.first { $0.name == name }, "\(name)").item.transform }
+            func place(_ name: String) throws -> simd_float4x4 { try #require(items.first { $0.name == name }, "\(name)").item.matrix }
             let input = try place(A.inputGear), pinGear = try place(A.pinGear), slotGear = try place(A.slotGear)
             // The input gear's teeth past the line of centers and the pin gear's past it the
             // other way add to half a tooth: tip to gap (`BackGearAngles.meshingAngle`).
@@ -214,7 +215,7 @@ import simd
         typealias A = MoonPhaseAnomaly
         let items = try SharedScene.get().scene.parts(at: Epoch.moment, options: Self.carman(cylinder))
         func all(_ name: String) -> [DrawItem] { items.filter { $0.name == name }.map(\.item) }
-        func depth(_ name: String) throws -> Double { Double(try #require(all(name).first, "\(name)").transform.columns.3.z) }
+        func depth(_ name: String) throws -> Double { Double(try #require(all(name).first, "\(name)").matrix.columns.3.z) }
         for name in [A.inputGear, A.pinGear, A.slotGear] {
             #expect(all(name).count == 1 && all(name)[0].material == .paleBronze, "\(name)")
             #expect(Connections.evidence(of: name) == .hypothetical)
@@ -223,17 +224,17 @@ import simd
         #expect(all(A.stud).count == 2 && all(A.bridge).count == (cylinder == .arborBehind ? 1 : 0) && all("b0").isEmpty)
         #expect(Connections.evidence(of: A.stud) == .hypothetical && Connections.evidence(of: A.bridge) == .hypothetical)
         #expect(all("q1").count == 1 && all("q1")[0].material == .bronze && Connections.evidence(of: "q1") == .survives)
-        let q1 = all("q1")[0].transform.columns.3
+        let q1 = all("q1")[0].matrix.columns.3
         #expect(abs(Double(simd_length(SIMD2(q1.x, q1.y))) - A.q1Out) < 1e-4)
         let inside = try depth("Moon phase cylinder"), half = A.thickness / 2
         #expect(try depth(A.inputGear) == depth(A.pinGear))
         #expect(try depth(A.slotGear) - depth(A.pinGear) > 2 * half)
         #expect(try inside - (depth(A.slotGear) + half) > FrontDial.gap - 1e-4, "the slot gear under the disc")
         #expect(try depth(A.pinGear) - half > inside - FrontDialLayout.moonCylinderRimHeight, "the pin gear above the rim's edge")
-        let tube = try #require(all(Connections.tube(.meanSun)).first).transform
+        let tube = try #require(all(Connections.tube(.meanSun)).first).matrix
         #expect(abs(Double(tube.columns.3.z + tube.columns.2.z / 2) - (try depth(A.inputGear))) < 1e-4, "the tube ends in the input gear")
         // The stud hangs from the disc's back, or from the bridge on the cheeks.
-        let studTop = all(A.stud).map { Double($0.transform.columns.3.z) }.max()! + (FrontDial.anomalyStudTop(cylinder) - FrontDial.anomalyStudStep) / 2
+        let studTop = all(A.stud).map { Double($0.matrix.columns.3.z) }.max()! + (FrontDial.anomalyStudTop(cylinder) - FrontDial.anomalyStudStep) / 2
         let holder = cylinder == .rodOnFront ? inside : try depth(A.bridge) - A.bridgeThickness / 2
         #expect(abs(studTop - holder) < 1e-4, "the stud's top \(studTop - holder) mm from what holds it")
     }

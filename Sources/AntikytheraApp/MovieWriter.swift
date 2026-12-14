@@ -1,6 +1,7 @@
 import AVFoundation
 import CoreVideo
 import Foundation
+import Scene
 import Renderer
 
 /// Writes a `Movie`'s frames as they are drawn: into a movie file with AVFoundation's hardware

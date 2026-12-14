@@ -1,6 +1,7 @@
 import Foundation
 import Geometry
 import Mechanism
+import Scene
 import Renderer
 import Testing
 import simd
@@ -53,7 +54,7 @@ import simd
         #expect(woodLooks == [Material.turnedWood, Material.paleBronze])
         #expect(bronzeLooks == [Material.paleBronze, Material.paleBronze])
         let woodMeshes: [MeshHandle] = wood.map(\.mesh), bronzeMeshes: [MeshHandle] = bronze.map(\.mesh)
-        let woodPlaces: [simd_float4x4] = wood.map(\.transform), bronzePlaces: [simd_float4x4] = bronze.map(\.transform)
+        let woodPlaces: [simd_float4x4] = wood.map(\.matrix), bronzePlaces: [simd_float4x4] = bronze.map(\.matrix)
         #expect(woodMeshes == bronzeMeshes)
         #expect(woodPlaces == bronzePlaces)
         #expect(ReconstructionOptions.standard.knob == .wood)

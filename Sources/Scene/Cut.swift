@@ -1,4 +1,4 @@
-import simd
+import Geometry
 
 /// A cut through the scene (step 19b): everything in the wedge between two planes that meet
 /// along one line is left out, and where a part is cut, its inside shows as a flat, hatched cut
@@ -19,13 +19,13 @@ public struct Cut: Equatable, Sendable {
 
     public init(point: SIMD3<Float>, axis: SIMD3<Float>, normals: (SIMD3<Float>, SIMD3<Float>)) {
         self.point = point
-        self.axis = simd_normalize(axis)
-        self.normals = (simd_normalize(normals.0), simd_normalize(normals.1))
+        self.axis = normalize(axis)
+        self.normals = (normalize(normals.0), normalize(normals.1))
     }
 
     /// Whether a point is left out: on the removed side of both planes.
     public func removes(_ p: SIMD3<Float>) -> Bool {
-        simd_dot(p - point, normals.0) > 0 && simd_dot(p - point, normals.1) > 0
+        dot(p - point, normals.0) > 0 && dot(p - point, normals.1) > 0
     }
 
     public static func == (a: Cut, b: Cut) -> Bool {

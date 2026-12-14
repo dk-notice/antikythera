@@ -3,6 +3,7 @@ import Mechanism
 import simd
 import Testing
 @testable import AntikytheraApp
+import Scene
 
 /// The parts step 52 redrew to their readings (docs/research.md, "The CT checks"), measured on
 /// the meshes as drawn, in each part's own frame, so a part drawn from some other number fails

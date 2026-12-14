@@ -2,6 +2,7 @@ import Foundation
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 import Renderer
 import simd
 
@@ -29,7 +30,7 @@ import simd
         return zip(parts, exploded).map {
             ($0.name, ExplodedView.solid(of: $0.item, named: $0.name, bounds: renderer.bounds(of: $0.item.mesh)),
              ExplodedView.solid(of: $1.item, named: $1.name, bounds: renderer.bounds(of: $1.item.mesh)),
-             $1.item.transform.columns.2.z / $0.item.transform.columns.2.z)
+             $1.item.matrix.columns.2.z / $0.item.matrix.columns.2.z)
         }
     }
 
@@ -57,7 +58,7 @@ import simd
         let scene = try SharedScene.get().scene
         let parts = scene.parts(at: Self.later, plates: Set(Plate.allCases), options: .standard, train: nil)
         let shown = scene.shownParts(at: Self.later, plates: Set(Plate.allCases), train: nil, exploded: .assembled)
-        #expect(parts.map(\.item.transform) == shown.map(\.item.transform))
+        #expect(parts.map(\.item.matrix) == shown.map(\.item.matrix))
     }
 
     /// Fully apart, with the whole machine and with each train: the layers (spans of layer parts
@@ -155,7 +156,7 @@ import simd
         let half = ExplodedView(amount: 0.5).parts(parts, bounds: renderer.bounds)
         let full = ExplodedView(amount: 1).parts(parts, bounds: renderer.bounds)
         for (p, (h, f)) in zip(parts, zip(half, full)) {
-            let (z0, zh, z1) = (p.item.transform.columns.3.z, h.item.transform.columns.3.z, f.item.transform.columns.3.z)
+            let (z0, zh, z1) = (p.item.matrix.columns.3.z, h.item.matrix.columns.3.z, f.item.matrix.columns.3.z)
             #expect(abs(zh - (z0 + z1) / 2) < 1e-3, "\(p.name)")
         }
     }
@@ -194,7 +195,7 @@ import simd
         let moon = scene.shownParts(at: Self.later, plates: Set(Plate.allCases), train: .moon, exploded: .assembled)
         let apart = ExplodedView(amount: 1).parts(moon, bounds: renderer.bounds)
         func lift(_ name: String, from anchor: String, in parts: [ScenePart]) -> Float {
-            parts.first { $0.name == name }!.item.transform.columns.3.z - parts.first { $0.name == anchor }!.item.transform.columns.3.z
+            parts.first { $0.name == name }!.item.matrix.columns.3.z - parts.first { $0.name == anchor }!.item.matrix.columns.3.z
         }
         for (name, anchor) in [("a1", "b1"), ("crank knob", "b1"), ("Moon phase sphere", "Moon phase cylinder"), ("q1", "Moon phase cylinder"),
                                ("Moon pointer", "Moon phase cylinder")] {
@@ -219,10 +220,10 @@ import simd
         let (renderer, scene) = try SharedScene.get()
         let assembled = scene.shownParts(at: Self.later, plates: Set(Plate.allCases), exploded: .assembled)
         let apart = ExplodedView(amount: 1).parts(assembled, bounds: renderer.bounds)
-        func z(_ name: String, in parts: [ScenePart]) -> Float { parts.first { $0.name == name }!.item.transform.columns.3.z }
+        func z(_ name: String, in parts: [ScenePart]) -> Float { parts.first { $0.name == name }!.item.matrix.columns.3.z }
         for spiral in [BackDialLayout.metonic, BackDialLayout.saros] {
             let bracket = Connections.pointerBracket(spiral.name), pointer = Connections.pointer(spiral.name)
-            let moved = apart.first { $0.name == bracket }!.item.transform
+            let moved = apart.first { $0.name == bracket }!.item.matrix
             #expect(abs(moved.columns.2.z - 1) < 1e-6, "the \(spiral.name) bracket is stretched")
             #expect(abs((z(bracket, in: apart) - z(pointer, in: apart)) - (z(bracket, in: assembled) - z(pointer, in: assembled))) < 1e-3)
         }
@@ -236,7 +237,7 @@ import simd
     @Test func wallsStayAndEveryPlateTakesWhatHoldsIt() throws {
         let (renderer, scene) = try SharedScene.get()
         let (assembled, apart) = Self.apart(scene, renderer)
-        func z(_ name: String, _ parts: [ScenePart]) -> Float { parts.first { $0.name == name }!.item.transform.columns.3.z }
+        func z(_ name: String, _ parts: [ScenePart]) -> Float { parts.first { $0.name == name }!.item.matrix.columns.3.z }
         for name in ["case", "a1", "crank axle"] {
             #expect(z(name, apart) == z(name, assembled), "\(name) stays")
         }
@@ -268,7 +269,7 @@ import simd
         for amount in [ExplodedView.boltsBackBy, 0.3, 1] {
             let (assembled, apart) = Self.apart(scene, renderer, amount: amount)
             func moved(_ name: String) -> Double {
-                Double(apart.first { $0.name == name }!.item.transform.columns.3.z - assembled.first { $0.name == name }!.item.transform.columns.3.z)
+                Double(apart.first { $0.name == name }!.item.matrix.columns.3.z - assembled.first { $0.name == name }!.item.matrix.columns.3.z)
             }
             let before = CoverClearanceTests.wood(), after = CoverClearanceTests.wood(moved: moved)
             var compared = 0
@@ -301,7 +302,7 @@ import simd
         let (assembled, apart) = Self.apart(scene, renderer)
         func moved(_ name: String) throws -> Double {
             let i = try #require(assembled.firstIndex { $0.name == name }, "\(name) isn't drawn")
-            return Double(apart[i].item.transform.columns.3.z - assembled[i].item.transform.columns.3.z)
+            return Double(apart[i].item.matrix.columns.3.z - assembled[i].item.matrix.columns.3.z)
         }
         func together(_ a: Double, _ b: Double) -> Bool { abs(a - b) < 1e-3 }
         let gears = try BackLayout.layers.map { (label: $0.key, row: $0.value, moved: try moved($0.key)) }
@@ -437,8 +438,8 @@ import simd
         for part in scene.parts(at: Self.later, plates: Set(Plate.allCases), options: .standard, train: .moon)
         where part.name == "Moon phase sphere" {
             var item = part.item
-            item.transform = matrix_identity_float4x4
-            item.transform.columns.3.z = 50
+            item.matrix = matrix_identity_float4x4
+            item.matrix.columns.3.z = 50
             #expect(ExplodedView.shape(of: item, named: part.name, bounds: renderer.bounds(of: item.mesh)) == .crosswise(at: 50))
         }
     }

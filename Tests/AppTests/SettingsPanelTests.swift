@@ -1,6 +1,7 @@
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 import Renderer
 
 /// The Settings panel covers every reconstruction option, and each of its commands changes only

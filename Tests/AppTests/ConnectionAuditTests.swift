@@ -1,6 +1,7 @@
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 import Renderer
 
 /// The connection audit (step 15): every part the scene draws has an entry in `Connections`

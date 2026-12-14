@@ -25,10 +25,14 @@ import Testing
         // (`VectorMath`), since step 70. The letters' outlines are baked from the fonts by our own
         // reader in a script (`BakedFont`), not Core Text.
         "Geometry": Rule(allowed: cMath.union(["Mechanism"])),
-        // Drawing: knows meshes and materials, not gears, and has no window of its own. Ported by
-        // hand to WebGPU (step 75), so no Apple framework past Metal and writing images.
+        // What is drawn, platform-neutral (step 71): materials, finishes, the camera, the draw items
+        // and the views' choices. Built for the web version too, so as Geometry: only the C
+        // library's math, no Foundation and not Apple's simd (its own `Transform`).
+        "Scene": Rule(allowed: cMath.union(["Mechanism", "Geometry"])),
+        // Drawing Scene's draw items with Metal; no window of its own. Ported by hand to WebGPU
+        // (step 75), so no Apple framework past Metal and writing images.
         "Renderer": Rule(allowed: ["Foundation", "Metal", "simd", "CoreGraphics", "ImageIO",
-                                   "UniformTypeIdentifiers", "Geometry"]),
+                                   "UniformTypeIdentifiers", "Geometry", "Scene"]),
         // Connects the others.
         "AntikytheraApp": Rule(allowed: nil),
     ]

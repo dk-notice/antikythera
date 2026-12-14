@@ -22,13 +22,13 @@
 /// And the Earth's dome on the Moon phase cylinder (step 26c; the cylinder itself is always
 /// drawn, step 40), which hides q1 where it comes through the cylinder's disc: shown by default, as the 2021 model has it, and switched on its own (owner,
 /// 2026-12-09), not with the ring display.
-enum Plate: String, CaseIterable, Comparable {
+public enum Plate: String, CaseIterable, Comparable, Sendable {
     case front, back, circular, display, main
     case woodenCase = "case"
     case frontCover = "front-cover", backCover = "back-cover"
     case earthDome = "dome"
 
-    static func < (a: Plate, b: Plate) -> Bool { a.rawValue < b.rawValue }
+    public static func < (a: Plate, b: Plate) -> Bool { a.rawValue < b.rawValue }
 
     /// The front and back plates, which carry the dials: the back plate since step 5b (owner, 2026-12-06), the
     /// front since step 6b put the zodiac and calendar ring on it (owner, 2026-12-06). Hidden,
@@ -36,10 +36,10 @@ enum Plate: String, CaseIterable, Comparable {
     /// The Circular Plate too, since it was drawn (owner, 2026-12-07).
     /// The ring display too, since it was made of discs (step 8e). The Main Plate too (step 22).
     /// The case too (owner, 2026-12-08, step 23a). The Earth's dome too (owner, 2026-12-09).
-    static let shownByDefault: Set<Plate> = [.back, .front, .circular, .display, .main, .woodenCase, .earthDome]
+    public static let shownByDefault: Set<Plate> = [.back, .front, .circular, .display, .main, .woodenCase, .earthDome]
 
     /// Its name in the View menu and the Settings panel.
-    var label: String {
+    public var label: String {
         switch self {
         case .front: "Front plate"
         case .back: "Back plate"
@@ -54,7 +54,7 @@ enum Plate: String, CaseIterable, Comparable {
     }
 
     /// A list such as `front,back,circular,display,main,case`, or `none`; nil if a name is unknown.
-    static func set(from text: String) -> Set<Plate>? {
+    public static func set(from text: String) -> Set<Plate>? {
         if text == "none" { return [] }
         let plates = text.split(separator: ",", omittingEmptySubsequences: false).map { Plate(rawValue: String($0)) }
         guard !plates.isEmpty, plates.allSatisfy({ $0 != nil }) else { return nil }
@@ -63,17 +63,17 @@ enum Plate: String, CaseIterable, Comparable {
 
     /// The names `set(from:)` takes, for a refusal's message: from the cases, so a new plate is
     /// never left out of it (step 24).
-    static var names: String {
+    public static var names: String {
         let all = allCases.map(\.rawValue)
         return all.dropLast().joined(separator: ", ") + " and " + all.last! + ", or none"
     }
 
     /// The usage line's list, `front,back,…|none`: from the cases, as `names` is, so no usage text
     /// leaves a plate out (step 55: the dome was left out of some).
-    static var usageList: String { allCases.map(\.rawValue).joined(separator: ",") + "|none" }
+    public static var usageList: String { allCases.map(\.rawValue).joined(separator: ",") + "|none" }
 
     /// The set written as `set(from:)` reads it.
-    static func text(_ plates: Set<Plate>) -> String {
+    public static func text(_ plates: Set<Plate>) -> String {
         plates.isEmpty ? "none" : plates.sorted().map(\.rawValue).joined(separator: ",")
     }
 }

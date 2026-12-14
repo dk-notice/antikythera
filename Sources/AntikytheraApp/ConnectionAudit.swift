@@ -1,5 +1,6 @@
 import Foundation
 import Mechanism
+import Scene
 import Renderer
 
 /// `--connections`: the connection audit (step 15, docs/features/connections.md) as text. Every

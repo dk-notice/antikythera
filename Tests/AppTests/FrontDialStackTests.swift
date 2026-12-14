@@ -1,6 +1,7 @@
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 import Renderer
 import Geometry
 import simd

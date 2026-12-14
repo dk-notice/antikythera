@@ -1,5 +1,6 @@
 import MetalKit
 import Observation
+import Scene
 import Renderer
 import SwiftUI
 

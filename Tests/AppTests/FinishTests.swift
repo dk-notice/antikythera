@@ -3,6 +3,7 @@ import simd
 @testable import AntikytheraApp
 import Geometry
 import Mechanism
+import Scene
 @testable import Renderer
 
 /// The finishes (step 62, `Finish`, `Finishes.h`, `PartFinish`): each part drawn with the marks
@@ -24,7 +25,7 @@ import Mechanism
         drawn.finishes = finishes
         drawn.camera.position += offset
         drawn.camera.target += offset
-        for i in drawn.items.indices { drawn.items[i].transform.columns.3 += SIMD4(offset, 0) }
+        for i in drawn.items.indices { drawn.items[i].matrix.columns.3 += SIMD4(offset, 0) }
         return try renderer.renderOffscreen(drawn, width: size.width, height: size.height)
     }
 

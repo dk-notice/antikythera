@@ -5,6 +5,7 @@ import ImageIO
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 import Renderer
 
 /// Movies (step 9a): their frames' moments and cameras, the files `--video` and the `video`

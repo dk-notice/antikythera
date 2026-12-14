@@ -1,5 +1,3 @@
-import simd
-
 /// How old the bronze looks (step 63): a look, like the finishes, not a reconstruction choice, so
 /// it changes no part's shape and nothing Mechanism computes. Only `Material.bronze` ages: the
 /// dark bronze keeps the pointers readable against their plates, pale still means hypothetical,

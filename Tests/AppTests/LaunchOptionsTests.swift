@@ -1,5 +1,6 @@
 import Testing
 @testable import AntikytheraApp
+import Scene
 import Mechanism
 
 /// The command line: which action it asks for, and the mistakes it refuses rather than guessing.

@@ -1,5 +1,10 @@
-import Foundation
-import simd
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// How a surface reflects light, in the parameters of Filament's standard material model
 /// (google.github.io/filament/Filament.md.html, "Parameterization"): a base color, how metallic it

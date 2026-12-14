@@ -2,6 +2,7 @@ import Testing
 import simd
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 @testable import Renderer
 
 /// Cast shadows (step 60, `ShadowMaps`, `ShadowLights`): the studio's softbox and two lamps

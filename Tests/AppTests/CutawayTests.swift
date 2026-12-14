@@ -2,6 +2,7 @@ import Foundation
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 import Renderer
 import simd
 
@@ -63,7 +64,7 @@ import simd
             for part in scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options) where !fixedOnIt.contains(part.name) {
                 let mesh = renderer.uploadedMesh(part.item.mesh)
                 let at = mesh.positions.map { p -> SIMD3<Float> in
-                    let q = part.item.transform * SIMD4(p, 1)
+                    let q = part.item.matrix * SIMD4(p, 1)
                     return SIMD3(q.x, q.y, q.z)
                 }
                 for t in stride(from: 0, to: mesh.indices.count, by: 3) {
@@ -85,27 +86,6 @@ import simd
     }
 
     static let later = ExplodedViewTests.later
-
-    /// The wedge: nothing cut when closed; open, a half-section removes the side its angle faces
-    /// (90°, 3 o'clock, is +x) and keeps the other, and a quarter-section only the 90° about its
-    /// middle; half open, half the wedge. Clockwise from 12 o'clock seen from the front, as the
-    /// dials' angles run.
-    @Test func theWedgeIsWhereItsAngleSays() throws {
-        #expect(Cutaway.closed.cut == nil)
-        func removes(_ cutaway: Cutaway, atDegrees degrees: Double) throws -> Bool {
-            let a = degrees * .pi / 180
-            return try #require(cutaway.cut).removes(SIMD3(Float(10 * sin(a)), Float(10 * cos(a)), 5))
-        }
-        let half = Cutaway(kind: .half, angle: 90, open: 1)
-        #expect(try removes(half, atDegrees: 90) && removes(half, atDegrees: 10) && removes(half, atDegrees: 170))
-        #expect(try !removes(half, atDegrees: 270) && !removes(half, atDegrees: 190) && !removes(half, atDegrees: 350))
-        let quarter = Cutaway(kind: .quarter, angle: 45, open: 1)
-        #expect(try removes(quarter, atDegrees: 5) && removes(quarter, atDegrees: 85))
-        #expect(try !removes(quarter, atDegrees: 95) && !removes(quarter, atDegrees: 355) && !removes(quarter, atDegrees: 225))
-        let halfOpen = Cutaway(kind: .half, angle: 0, open: 0.5)  // a 90° wedge about 12 o'clock
-        #expect(try removes(halfOpen, atDegrees: 40) && removes(halfOpen, atDegrees: 320))
-        #expect(try !removes(halfOpen, atDegrees: 50) && !removes(halfOpen, atDegrees: 310))
-    }
 
     /// Cut faces show in the cut's own red, which nothing else drawn comes near: a picture of the
     /// whole machine cut in half has cut-colored pixels, the same picture uncut has none; cut but

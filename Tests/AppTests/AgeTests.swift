@@ -1,29 +1,13 @@
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 @testable import Renderer
 
 /// The bronze's age (step 63, `Age`): freshly polished, lightly toned or used. A look only: it recolors the
-/// plain bronze and leaves every other material, every part and every reading alone.
+/// plain bronze and leaves every other material, every part and every reading alone. Which
+/// materials age is tested in Scene's `AgeColorTests`; these draw it.
 @MainActor @Suite struct AgeTests {
-    /// Only plain bronze ages, and only used bronze is worn: the dark bronze keeps the pointers
-    /// readable, pale still means hypothetical, and iron, wood and the stones keep their colors.
-    @Test func onlyPlainBronzeAges() {
-        let others: [Material] = [.paleBronze, .darkBronze, .darkPaleBronze, .iron, .paleIron, .blueSteel, .darkBlueSteel,
-                                  .engraving, .wood, .turnedWood, .gold, .silver, .phaseDark, .turquoise, .lapisLazuli,
-                                  .redOnyx, .whiteCrystal, .obsidian]
-        for age in Age.allCases {
-            for material in others {
-                let aged = age.aged(material)
-                #expect(aged.material == material && !aged.worn, "\(age) changed \(material)")
-            }
-        }
-        #expect(Age.toned.aged(.bronze) == (Material.bronze, false))
-        #expect(Age.polished.aged(.bronze) == (Material.polishedBronze, false))
-        #expect(Age.used.aged(.bronze) == (Material.usedBronze, true))
-        #expect(Material.polishedBronze.problems.isEmpty && Material.usedBronze.problems.isEmpty)
-    }
-
     /// The back, drawn without occlusion, shadows or finishes, so only the age differs: its mean
     /// color over the parts. Mostly the Back Plate's bronze.
     static func meanColor(_ age: Age) throws -> SIMD3<Double> {

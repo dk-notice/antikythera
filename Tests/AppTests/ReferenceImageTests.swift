@@ -4,6 +4,7 @@ import ImageIO
 import Testing
 @testable import AntikytheraApp
 import Mechanism
+import Scene
 import Renderer
 
 /// The whole scene as `--render` draws it (`AntikytheraMain.frame`), compared with stored

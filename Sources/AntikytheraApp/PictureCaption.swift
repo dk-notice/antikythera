@@ -1,5 +1,6 @@
 import AppKit
 import CoreGraphics
+import Scene
 import Renderer
 
 /// The words drawn into a picture's bottom left corner: a movie frame's date (`DateCaption`,

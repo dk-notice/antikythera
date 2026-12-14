@@ -35,7 +35,7 @@ import simd
         for moment in [Epoch.moment, CalendarDate("-100-03-01")!.moment] {
             for part in scene.parts(at: moment) where FrontGearLayout.onThePipesSquare.contains(part.name) {
                 let mesh = renderer.uploadedMesh(part.item.mesh)
-                let near = mesh.positions.map { part.item.transform * SIMD4($0, 1) }.filter { simd_length(SIMD2($0.x, $0.y)) < 5 }
+                let near = mesh.positions.map { part.item.matrix * SIMD4($0, 1) }.filter { simd_length(SIMD2($0.x, $0.y)) < 5 }
                 #expect(!near.isEmpty, "\(part.name) has no hole")
                 for p in near {
                     #expect(abs(abs(p.x) - half) < 1e-3 && abs(abs(p.y) - half) < 1e-3, "\(part.name): a hole corner at \(p.x), \(p.y)")
