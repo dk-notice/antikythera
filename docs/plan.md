@@ -6,13 +6,9 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 (`git log --grep "Step 7c"`).
 
 **Status:** batches 1 to 9 done, `v1.0` released (the first full release). Batch 10, the
-portable core, under way: step 68 done (the toolchain, Mechanism and ModernSky in WebAssembly
-with no Foundation); step 69 done (our own font reader, the labels in Routed Gothic Narrow);
-step 70 done (baked letter outlines, no Foundation or `simd` in Geometry); step 71 done (the
-Scene module's foundation); step 72 done (the parts placed in Scene); step 73 done (the core in
-WebAssembly, checked against the Mac); next, step 74, batch-end checks and `v1.0.1`. Then batch
-11, the web version. Both
-re-read with the owner on 2026-12-14. The
+portable core, under way: steps 68 to 73 done (finished-steps table); next, two light sessions,
+then step 74, batch-end checks and `v1.0.1`. Then batch 11, the web version. Both re-read with
+the owner on 2026-12-14. The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
 
@@ -28,10 +24,12 @@ Part 1 (steps 0–9b) built a first working version; Part 2 improves it in batch
   here before they're built. After a batch, the owner uses the result for a while; then the next
   batch's outline is re-read with them and adjusted. Later batches are outlines: their step
   numbers may change when written out.
-- **Numbering:** whole numbers, counting on from the last finished step; a finished step keeps
-  its number. When a planned step splits, or one is added or moved, the plan's unbuilt steps are
-  renumbered in order (with every "step N" that points at them) rather than given a letter, and
-  the batches likewise (owner, 2026-12-10). Letters (`27k`) belong to steps already built.
+- **Numbering:** whole numbers, counting on from the last finished step; a step keeps its
+  number once given. When a planned step splits, the new part takes a letter (`71b`); a step
+  added between two others takes a letter too; later steps and batches are never renumbered, so
+  no "step N" in the docs or code goes stale (recommended, owner OK'd, 2026-12-14; replaces
+  renumbering, owner 2026-12-10: the splits at steps 65 and 71 each left stale step numbers
+  across the docs and code comments).
 - **Open questions:** what a step's proposal must settle is listed under the step as "To
   settle", including any "Owner asked (date), not yet agreed" line (`CLAUDE.md`, "Nothing
   outside the step gets built").
@@ -98,6 +96,17 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 10 (v1.0.1) — The portable core
 
+- **Light session — the docs rewritten to the new rules** (workflow retro, recommended, owner
+  OK'd, 2026-12-14; `docs/howto.md`, "Project additions", "Docs for a step"): every feature
+  page's "Files" as main types and test suites, not paths; facts said once and linked;
+  `docs/how-it-works.md`'s folder table by each module's job; `docs/testing.md` by test groups.
+  No fact lost: a page's decisions, limits and sources stay. Before step 74, whose docs read
+  then checks the result.
+- **Light session — the movie flake and a compare script** (same retro): find and fix the
+  `MovieTests` flake (`docs/bugs.md`, seen in steps 67 and 72); write
+  `scripts/compare-outputs.sh`, recording before a change and comparing after, from
+  "Checking a cleanup" (`docs/howto.md`), which five sessions wrote by hand (steps 64, 70, 71,
+  72 and a light session).
 - **74 — Batch-end checks and v1.0.1:** the Mac release, its new labels its visible change.
 
 ### Batch 11 (v1.1) — The web version

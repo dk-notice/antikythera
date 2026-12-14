@@ -219,6 +219,46 @@ if template_script.exists() and (root / ".template-lock.json").exists():
 
 # Project-specific checks go here; report each problem with report(path, line_no, message).
 
+# Type names: a capitalized name in backticks on a feature page, in how-it-works.md or in
+# testing.md (`FrontDial`, `Readout.written`, `DesignLockTests/x`) must be declared in the code,
+# be a source file's or module's name, or be listed in NOT_OUR_TYPES. Feature pages name types
+# rather than list files (workflow retro, 2026-12-14), so a renamed or deleted type is caught
+# here rather than by the fact-check agent. Words in capitals (`DIFFERS`) and paths are skipped.
+NOT_OUR_TYPES = {
+    "String", "MainActor", "RuntimeError", "FoundationEssentials", "AppIcon", "Resources",
+    "AVAssetWriterInputPixelBufferAdaptor", "AVAssetReaderTrackOutput", "CFBundleVersion",
+    "LSMinimumSystemVersion", "NSHumanReadableCopyright", "AntikytheraCommit", "Antikythera",
+    "Strap", "Mercury", "Nodes",   # words in the --connections output, not types
+    "RendererTests",               # named as not existing yet
+}
+declaration = re.compile(r"\b(?:struct|enum|class|protocol|actor|typealias|extension|func|case|"
+                         r"let|var|const|function)\s+([A-Z][A-Za-z0-9]*)")
+declared = set(NOT_OUR_TYPES)
+for f in files:
+    if f.exists() and f.suffix in (".swift", ".js", ".mjs", ".metal", ".h"):
+        declared |= set(declaration.findall(f.read_text(encoding="utf-8", errors="ignore")))
+        declared.add(f.stem)
+declared |= {p.split("/")[1] for p in existing
+             if p.startswith(("Sources/", "Tests/")) and p.count("/") > 1}   # modules
+type_pages = [root / "docs" / "how-it-works.md", root / "docs" / "testing.md"] + sorted(
+    (root / "docs" / "features").glob("*.md"))
+for md in type_pages:
+    if md.name in NOT_CURRENT:
+        continue
+    for no, line in lines_outside_code(md):
+        for text in re.findall(r"`([^`\s]+)`", line):
+            m = re.match(r"([A-Z][A-Za-z0-9]*)([./(]|$)", text)
+            if not m or m.group(1).isupper() or len(m.group(1)) < 2:
+                continue
+            head, after = m.groups()
+            is_path = after == "/" and head in top_level
+            is_file = after == "." and text.rsplit(".", 1)[-1] in EXTENSIONS | {"plist"}
+            if is_path or is_file:
+                continue   # check 2's business
+            if head not in declared and head not in names:
+                report(md, no, f"names `{head}`, which no code declares (renamed? add it to "
+                       "NOT_OUR_TYPES if it isn't ours)")
+
 # The README's Status line names the version AboutPanel.version gives (the release checklist's
 # step 1, docs/features/releases.md): v0.5 went out with the README still saying v0.4.
 about = (root / "Sources" / "AntikytheraApp" / "AboutPanel.swift").read_text(encoding="utf-8")
