@@ -8,9 +8,12 @@ import Renderer
 
 /// The credit and record on exported pictures (step 56): the lines built from the evidence data
 /// and the options, the hypothetical line exactly when a hypothetical part is drawn, the settings
-/// written so they read back, and the record kept in a PNG, a movie and an SVG.
-@MainActor @Suite(.serialized) struct ExportCreditTests {
-    static let folder = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("antikythera-credit-tests-\(getpid())")
+/// written so they read back, and the record kept in a PNG, a movie and an SVG. A class, not a
+/// struct, so each test's instance removes the temporary folder when it ends, as `MovieTests` does.
+@MainActor @Suite(.serialized) final class ExportCreditTests {
+    nonisolated static let folder = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("antikythera-credit-tests-\(getpid())")
+
+    deinit { try? FileManager.default.removeItem(at: Self.folder) }
 
     static func credit(_ options: LaunchOptions) throws -> ExportCredit {
         let scene = try SharedScene.get().scene

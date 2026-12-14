@@ -45,4 +45,44 @@ import Testing
         // the format.
         #expect(DesignManifest.tables(from: text).map { DesignManifest.differences(stored: $0, drawn: drawn) } == [])
     }
+
+    /// The comparison itself, on a made-up manifest: a part moved by more than the slack, one
+    /// re-cut, one whose volume changed, one gone and one new are each listed, under the setting
+    /// they changed in; a move within the slack, and a change the default shows too, repeated in
+    /// a later setting, are not. Without it, a `differences` that found nothing would pass the
+    /// test above whatever the model did.
+    @Test func differencesListEachKindOfChange() {
+        let gear = DesignManifest.Entry(pieces: 1, min: [-10, -10, 0], max: [10, 10, 2], triangles: 400, volume: 600)
+        let plate = DesignManifest.Entry(pieces: 1, min: [-50, -50, -1], max: [50, 50, 0], triangles: 12, volume: 10_000)
+        let stored = Array(repeating: ["gear": gear, "plate": plate, "pin": gear], count: DesignManifest.settings.count)
+        var drawn = stored
+        let last = drawn.count - 1
+        let lastTitle = DesignManifest.settings[last].title
+
+        var moved = gear
+        moved.min.x += 0.02
+        var nudged = plate
+        nudged.max.y += 0.005  // within the slack: the file's rounding, not a change
+        for i in drawn.indices { drawn[i]["gear"] = moved; drawn[i]["plate"] = nudged }
+        var recut = gear
+        recut.triangles += 2
+        drawn[last]["pin"] = recut
+        #expect(DesignManifest.differences(stored: stored, drawn: drawn)
+                == ["default, Greek: gear\n  was \(gear.text)\n  now \(moved.text)",
+                    "\(lastTitle): pin\n  was \(gear.text)\n  now \(recut.text)"])
+
+        var hollowed = plate
+        hollowed.volume -= 1
+        drawn = stored
+        drawn[0]["plate"] = hollowed
+        drawn[0]["pin"] = nil
+        drawn[0]["arm"] = gear
+        let listed = DesignManifest.differences(stored: stored, drawn: drawn)
+        #expect(listed.contains("default, Greek: plate\n  was \(plate.text)\n  now \(hollowed.text)"))
+        #expect(listed.contains("default, Greek: pin no longer drawn"))
+        #expect(listed.contains("default, Greek: arm new: \(gear.text)"))
+        // Changed in the default only: the other settings draw what they always did, so nothing more.
+        #expect(listed.count == 3, "\(listed)")
+        #expect(DesignManifest.differences(stored: stored, drawn: stored).isEmpty)
+    }
 }
