@@ -26,14 +26,6 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   `docs/features/` (the README's is a reference picture, already re-drawn) was drawn before the lightly toned bronze and the iron pins.
   Re-make them once the look settles, after step 62's finishes and step 63's age. Planned:
   step 64.
-- **Inscription comments and one unread trace** (Gemini review, checked on the papers
-  2026-12-13). Planned: the hardening light session before step 64. Back Cover II line 14
-  (`BackCoverInscription.swift`) lacks the trailing `·` of IAM2016's unread trace (`v ε ̣[`,
-  p. 235): add it (it draws nothing; recommended, owner OK'd, 2026-12-13) and undot the ε in its
-  comment. `IAM2016Translations.swift`'s note on dropped "…" says "at a line's end": make it
-  "either end". `BackDialInscriptions.swift`'s `readMonthLines` comment says every surviving
-  cell keeps the edition's line breaks: only cell 226 does. `BackPlateInscription.swift` line
-  8's comment dots μ, which IJ2019 undots.
 - **The control socket takes the umask's permissions** (Gemini review, 2026-12-13): with
   `--control /tmp/…` the socket file isn't `0600`. Planned: the hardening light session
   before step 64: `chmod` it after `bind`; `close()` uses `stat` where `init` uses `lstat`.

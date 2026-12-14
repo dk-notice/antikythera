@@ -20,15 +20,6 @@ bugs: they are under "Known limits" on the feature's page in
 From an outside review by Gemini (of commit ca73a00), each checked against the code on
 2026-12-13. Planned: the hardening light session before step 64 (`docs/plan.md`):
 
-- **The About panel credits "A. Iversen and A. Jones"** (`AboutPanel.swift`, also `--version`):
-  IJ2019's first author is Paul Iversen ("P. Iversen").
-- **The license line says plain MIT** (`AboutPanel.swift`, `LICENSE`), though the app compiles
-  in IAM2016's CC BY-NC 4.0 translations and IJ2019's CC BY 4.0 one. Decided (recommended,
-  owner OK'd, 2026-12-13): MIT for the code, the translations' licenses stated as exceptions:
-  a note appended to `LICENSE`; the About panel's line "Code: MIT License. Inscription
-  translations: CC BY 4.0 (Iversen & Jones 2019) and CC BY-NC 4.0 (Almagest 2016); see
-  credits."; IJ2019's text named in the README's license paragraph and both texts in
-  `ASSETS.md`'s "In the repository" table.
 - **The control channel runs a partial line and can be held by a slow client**
   (`ControlChannel.swift`): the read loop stops alike on a newline, end of file or the 5 s
   timeout and runs what it has; the timeout restarts at every byte, so a client sending one

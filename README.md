@@ -191,7 +191,9 @@ project. The studio light is "Studio Small 09" by Sergej Majboroda (Poly Haven, 
 Greek letters are cut in George Douros's Aegean font ("free for any use"). Built with
 [Claude Code](https://claude.com/claude-code).
 
-Code: MIT license ([LICENSE](LICENSE)), except the English text in
-`Sources/Mechanism/IAM2016Translations.swift`: the editors' translations from IAM2016, CC BY-NC 4.0,
-credited in that file and in [ASSETS.md](ASSETS.md); two test files quote a few of its lines, with the
-same notice at their top.
+Code: MIT license ([LICENSE](LICENSE)), except the editors' English translations of the
+inscriptions, each under its own license and credited where it is: the Back Plate's, by Iversen &
+Jones (2019), CC BY 4.0, in `BackPlateInscription.english`
+(`Sources/Mechanism/BackPlateInscription.swift`); the Back Cover's, Front Cover's and Parapegma's,
+from IAM2016, CC BY-NC 4.0, in `Sources/Mechanism/IAM2016Translations.swift` (two test files quote
+a few of its lines, with the same notice at their top). Both are listed in [ASSETS.md](ASSETS.md).

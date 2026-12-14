@@ -16,7 +16,7 @@ import Foundation
 /// - `···` stands for the edition's "…" inside a line (text it doesn't translate, left blank),
 ///   and for a lost word or numeral it leaves open ("[…]", "[nn]");
 /// - the edition's "]" and "[" at a line's ends, where the plate breaks off, are left out, and a
-///   "…" at a line's end too: nothing follows it on the line;
+///   "…" at either end too: nothing precedes or follows it on the line;
 /// - a line the edition translates only as "…" has no entry: its surviving Greek letters stay
 ///   Greek in English mode (owner, 2026-12-10).
 /// The words are the edition's, spelling included ("travelling"): a quotation keeps its own
