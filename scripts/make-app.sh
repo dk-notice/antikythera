@@ -16,7 +16,12 @@
 # The icon is rendered by the app itself: the front dial at the epoch, cut out as a disc by
 # scripts/make-icon.swift and packed into AppIcon.icns by iconutil. The version comes from
 # AboutPanel.version, so it is written in one place; the commit, from git, goes in Info.plist's
-# AntikytheraCommit for the exports' records.
+# AntikytheraCommit for the exports' records. The build number (CFBundleVersion) is the count of
+# commits, so each release's is higher than the last's; the copyright line is AboutPanel.copyright.
+#
+# Before signing it checks that the program is arm64 only and that neither it nor the shaders
+# (default.metallib) need a macOS newer than LSMinimumSystemVersion: an SDK or toolchain update
+# can raise either silently, and the app would then refuse to open on an older Mac.
 
 cd "$(dirname "$0")/.." || exit 1
 set -e
@@ -32,6 +37,13 @@ cp -R "$products/Antikythera_Renderer.bundle" "$products/Antikythera_Geometry.bu
 
 version=$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' Sources/AntikytheraApp/AboutPanel.swift)
 [ -n "$version" ] || { echo "No version found in Sources/AntikytheraApp/AboutPanel.swift"; exit 1; }
+# XML-escaped, since the line holds an "&".
+copyright=$(sed -n 's/.*static let copyright = "\(.*\)".*/\1/p' Sources/AntikytheraApp/AboutPanel.swift \
+    | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')
+[ -n "$copyright" ] || { echo "No copyright found in Sources/AntikytheraApp/AboutPanel.swift"; exit 1; }
+build=$(git rev-list --count HEAD 2>/dev/null || echo 0)
+[ "$build" -gt 0 ] || { echo "No git history to number the build from"; exit 1; }
+minimum=15.0
 
 # The commit built, which every exported picture records (`ExportRecord`, step 56), marked when
 # the checkout had changes not committed.
@@ -50,7 +62,7 @@ for size in 16 32 128 256 512; do
 done
 iconutil -c icns "$icon/AppIcon.iconset" -o "$app/Contents/Resources/AppIcon.icns"
 
-# Unquoted PLIST so $version and $commit are filled in: any other $ or backtick added below must be escaped.
+# Unquoted PLIST so $version, $commit, $build, $copyright and $minimum are filled in: any other $ or backtick added below must be escaped.
 cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -71,9 +83,11 @@ cat > "$app/Contents/Info.plist" <<PLIST
     <key>AntikytheraCommit</key>
     <string>$commit</string>
     <key>CFBundleVersion</key>
-    <string>1</string>
+    <string>$build</string>
+    <key>NSHumanReadableCopyright</key>
+    <string>$copyright</string>
     <key>LSMinimumSystemVersion</key>
-    <string>15.0</string>
+    <string>$minimum</string>
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSPrincipalClass</key>
@@ -81,6 +95,24 @@ cat > "$app/Contents/Info.plist" <<PLIST
 </dict>
 </plist>
 PLIST
+
+# The program: arm64 only, minimum macOS from its LC_BUILD_VERSION.
+archs=$(lipo -archs "$app/Contents/MacOS/Antikythera")
+[ "$archs" = arm64 ] || { echo "The program is built for '$archs', not arm64 only"; exit 1; }
+needs=$(otool -l "$app/Contents/MacOS/Antikythera" | awk '/LC_BUILD_VERSION/ { found = 1 } found && $1 == "minos" { print $2; exit }')
+# The shaders: a 64-bit macOS library whose platform version is the macOS it needs.
+library="$app/Contents/Resources/Antikythera_Renderer.bundle/Contents/Resources/default.metallib"
+header=$(xcrun metal-readobj --file-headers "$library")
+echo "$header" | grep -q "Arch64Bit: Yes" && echo "$header" | grep -q "Platform: METALLIB_PLATFORM_MACOS" \
+    || { echo "$library is not a 64-bit macOS shader library"; exit 1; }
+shaders=$(echo "$header" | awk '$1 == "PlatformMajor:" { major = $2 } $1 == "PlatformMinor:" { minor = $2 } END { print major "." minor }')
+for part in "program $needs" "shaders $shaders"; do
+    set -- $part
+    # Newer than the minimum when it sorts after it as a version (sort -V).
+    if [ -z "$2" ] || [ "$(printf '%s\n%s\n' "$minimum" "$2" | sort -V | tail -1)" != "$minimum" ]; then
+        echo "The $1 needs macOS '$2', newer than LSMinimumSystemVersion $minimum"; exit 1
+    fi
+done
 
 codesign --force --sign - "$app" >/dev/null
 echo "Made $app"
