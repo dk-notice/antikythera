@@ -600,7 +600,7 @@ surviving) agree. What differs or is open:
   left) were tried and undone: nothing collided; the tests that hold a gap under the Strap
   failed as meant (`FrontGearLayoutTests/layersFitBetweenB1AndTheStrap`,
   `venusBracketStandsOnSpokeCsFlatAndHoldsItsArbor`), the D-plate's front lost its label
-  (`PartLabelTests/everyListedFaceIsLabelled`), and the exploded view's order test failed
+  (`PartLabelTests/everyListedFaceIsLabeled`), and the exploded view's order test failed
   throughout (`ExplodedViewTests/fullyApartEveryLayerIsClearAndEveryShaftStillReaches`).
   Step 38 built the two joins a hair apart, 0.02 mm, which the exploded view's test accepts,
   and gave the D-plate the outline [F2021-SI Fig. S14] and [F2021 Fig. 5c] draw: round about
@@ -794,7 +794,8 @@ Back Plate) were a different, tin-rich alloy is open: Price's samples were "like
 broken off the inscribed plates and the accretion layers", yet showed a low-tin bronze \[IAM2016 §2.3, p.59\], and the
 tin-rich finds are surface analyses of a few fragments, not published in full. At 15 % tin a
 bronze is paler and more golden than at 5 %; a tin-rich pewter-like plate would be gray.
-The app draws every plate and cover the same bronze (owner, 2026-12-13).
+The app draws every plate and cover the same alloy (owner, 2026-12-13); the Main Plate and the
+pointers are drawn a darker bronze.
 
 **How the sheet and gears were worked**
 
@@ -905,9 +906,9 @@ are shown only as normalized plots. Other measurements found:
 
 Drawn as a metal's reflectance, the measured 4–6 % color is a pale salmon, like a copper cent
 days from the mint: a freshly polished surface, which real bronze keeps only for days or weeks
-before the first toning. The app draws the bronze lightly toned instead, matched to
-photographs of uncirculated 95/5 bronze US cents (owner, 2026-12-13), and keeps the measured
-color for the Age setting's freshly polished look (step 63): [materials.md](features/materials.md).
+before the first toning. The app's Lightly Toned bronze is matched to photographs of
+uncirculated 95/5 bronze US cents (owner, 2026-12-13); the default age, Used, is browner, and the
+measured color is kept for Freshly Polished (step 63): [materials.md](features/materials.md).
 
 ## Disputes and alternative reconstructions
 

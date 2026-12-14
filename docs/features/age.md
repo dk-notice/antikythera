@@ -36,16 +36,16 @@ record names it.
   the occlusion and finishes switches, not of `ReconstructionOptions`: it changes no part, no
   reading and nothing the design lock holds.
 - **Swapped at drawing time.** `FrameRenderer` passes each item's material through
-  `Age.aged(_:)`, which returns `Material.polishedBronze` or `Material.usedBronze` for exactly
-  `Material.bronze` and anything else unchanged. Used also marks the item worn
-  (`DrawUniforms.worn`, with the new bronze as `rubbedColor`).
+  `Age.aged(_:)`, which returns `Material.polishedBronze` or `Material.usedBronze`, and whether the part is
+  worn, for exactly `Material.bronze`, and anything else unchanged. Used also marks the item worn
+  (`DrawUniforms.worn`, with the Lightly Toned bronze as `rubbedColor`).
 - **Used bronze's wear** (`wearSurface` in `Finishes.h`), worked out per pixel in the part's own
   frame, as the finishes are:
   - blotchy toning: smooth noise at about 5 mm and 1.5 mm brightens or darkens the color by up
     to ±12 %, each size fading out where it is under a few pixels across, so far views and
     turning gears don't sparkle;
   - rubbed edges: on sides along the part's axis (gear teeth, plate edges, arbors' sides), the
-    color is drawn 35 to 75 % of the way back to the new bronze, and a little smoother; its
+    color is drawn 35 to 75 % of the way back to the Lightly Toned bronze, and a little smoother; its
     unevenness fades to the middle, 55 %, where it is under a few pixels;
   - darker recesses: the ambient occlusion's open share is squared (`Surface.recess`), so gaps
     between gears and the plate under them darken more than when lightly toned.
@@ -87,7 +87,8 @@ record names it.
   rather than each gear's tooth roots worked out from its shape: cheaper, and it reaches every
   recess; lost when occlusion is off.
 - **Only plain bronze ages** (step 63): the dark bronze's job is contrast, the pale's is to mark
-  hypothetical parts, and both keep it at every age.
+  hypothetical parts, and both keep it at every age. A part meant to age is drawn in
+  `Material.bronze` (`AgeTests/onlyPlainBronzeAges`).
 - **Used the default** (owner, 2026-12-13), in the window, `--render` and `--video`.
   `RenderScene`'s own default stays lightly toned, the bronze as `Material` gives it, so the
   tests that measure the light (`AmbientOcclusionTests`, `ShadowTests`, `FinishTests`) and the

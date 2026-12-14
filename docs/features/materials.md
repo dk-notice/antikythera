@@ -18,7 +18,7 @@ Gives each part the color of what it was made of, from the research in
   parts, the engraving's dark brown, the case's wood, the knob's boxwood, the golden sphere, the
   silvered Moon and the planets' stones.
 
-Every plate and cover is the same bronze: the 15 % tin and tin-rich inscription fragments are
+Every plate and cover is the same alloy (the Main Plate drawn dark bronze): the 15 % tin and tin-rich inscription fragments are
 noted in `research.md`, not drawn (owner, 2026-12-13). Solder isn't drawn (Known limits).
 
 ## How to use it
@@ -72,6 +72,8 @@ hypothetical, so a new pin can't be left bronze.
 
 ## Decisions
 
+- **A part named "… pin" is drawn iron** (`ScenePart.isPin`,
+  `EvidenceViewTests/pinsAndOnlyPinsAreIron`), pale if hypothetical.
 - **Lightly toned, not freshly polished** (owner, 2026-12-13): the measured fresh color drew a
   pale salmon that real bronze keeps only for days or weeks; the pale gold of uncirculated cents
   shows the machine in use. The Age setting offers the fresh color, and a used one, the app's default since step 63 ([age.md](age.md)).

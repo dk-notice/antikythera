@@ -19,13 +19,17 @@ CC0; `StudioEnvironment`, [Window, render and commands](window-and-commands.md))
   times, each shifted by a fraction of a pixel, and averaged. Edges and fine lettering come out
   smooth. The window draws once a frame.
 
-Gears face to face seen from straight behind, the plates hidden (`camera 180 0 260`), without and
-with occlusion: the gears on b1 were invisible without it.
+Gears face to face seen from straight behind, the plates hidden, shadows off (the window with
+`--control --defaults --credit off`, `date 2026-12-13T22:45`, `plates none`, `shadows off`,
+`camera 180 0 260`, `capture` with `occlusion off`, then `occlusion on`; of the 4080 × 2420
+frame, 1562 × 937 at x 1281, y 783, scaled to 750 × 450), without and with occlusion: the gears
+on b1 were invisible without it.
 
 ![Without occlusion](lighting-occlusion-off.png)
 ![With occlusion](lighting-occlusion-on.png)
 
-The front at the epoch (`--render … --view front --date -204-05-12`), without and with shadows:
+The front at the epoch (`--render … --view front --date -204-05-12 --shadows off|on --credit off`, scaled to
+750 × 468), without and with shadows:
 
 ![Without shadows](lighting-shadows-off.png)
 ![With shadows](lighting-shadows-on.png)
@@ -130,8 +134,9 @@ one slice a pass, and comparison samplers.
   is darkened by the occlusion alone.
 - In the window, zoomed in close, a wide soft edge shows faint bands, copies of the blocker's edge
   from the fixed 32-sample pattern, and a lamp's sharp edge can show the map's 0.11 mm steps.
-  Stills and movies smooth both. Not checked by eye: whether a sharp edge flickers while
-  cranking, as a turning gear's outline crosses the map's texels.
+  Stills and movies smooth the bands; a still zoomed in as close still shows the steps
+  ([labels.png](labels.png), a 960 × 600 crop of a 3840 × 2400 render, round g1 and the Saros
+  pointer's bracket). Cranking in the window showed no flicker the owner noticed (2026-12-13).
 - At the whole machine's view a half-size pixel is about 1 mm, so gaps much under a millimeter
   show only when zoomed in.
 - Not seen on an M1: the 6 mm reach and the cost were judged on an M4 Max. The M1 estimate

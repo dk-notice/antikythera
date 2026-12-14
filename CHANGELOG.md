@@ -3,6 +3,25 @@
 What each version adds. `scripts/publish-release.sh` puts a version's section in its GitHub
 release notes.
 
+## v0.8
+
+Materials and light, a pre-release on the way to v1.0. New since v0.7.1:
+
+- Ambient occlusion: corners, gaps between gears and recesses darken where little light reaches
+  (View → Ambient Occlusion, `--occlusion`).
+- Shadows: the studio's softbox and lamps cast soft shadows (View → Shadows, `--shadows`).
+- The bronze in colors drawn from the research: a lightly toned tin bronze, the pointers and
+  Main Plate darker, every pin iron.
+- Finishes: faint marks of how each part was made, planished and scraped plates, filed teeth,
+  turned arbors, the wood's grain (View → Finishes, `--finishes`).
+- Age: freshly polished, lightly toned, or used, the default, with rubbed edges and darker
+  recesses (View → Age, `--age`).
+- Fixes from an outside review: the control channel refuses partial or slow lines, Export Video's
+  cancel really cancels, a video path may hold spaces, and the About panel credits the
+  translations and the font, with their licenses.
+- Each of these settings is kept for the next launch. Runs on any Mac with Apple silicon and
+  macOS 15 or later; not yet tried on an M1 or on macOS 15.
+
 ## v0.7.1
 
 A pre-release for testers on macOS 15, on the way to v1.0. New since v0.7:

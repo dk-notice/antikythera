@@ -273,8 +273,8 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   [front-dial.md](front-dial.md)), which turn with the rings.
 - The chosen axes stand where their gears' sizes put them, up to 2.9 mm from where step 30 read
   them on the CT (d). The tooth fit of 2026-12-11 puts d at −9.5, −40.0, 2.8 mm from where it is
-  drawn, and c and d 15.6 mm apart, as c2's and d1's pitch radii give (16.1); step 30's by-eye d
-  had them 18.3 mm apart.
+  drawn, and c and d 15.6 mm apart; the drawing has them 16.35 mm apart (c2's and d1's pitch radii,
+  16.1, and a 0.25 mm mesh allowance); step 30's by-eye d had them 18.3 mm apart.
 - k1 and k2 aren't in the back face's drawing: they turn with the e3/e4 table (`LunarTable`). A
   train's drawing shows them where the table has carried them.
 - The short pillars stand inside the Strap's outline, not at its corners: on Fragment A's CT
@@ -286,8 +286,9 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   its own output's pointer, or ring and stone. The eight gears on b1's own axis are
   unlabeled, their names running across the drawing; a train's drawing names them.
 - A train's drawing shows pitch circles, not teeth, and not which layer a gear turns in: gears on
-  one axis lie inside one another. Each gear's layer, and the trains as a diagram, are later steps
-  (the exploded view, step 19; the gear-train schematic, step 74).
+  one axis lie inside one another. The exploded view shows the layers
+  ([exploded-view.md](exploded-view.md)); the trains as a diagram are a later step (the
+  gear-train schematic, step 74).
 - A planet's opposition stone isn't marked in a train's drawing, only its stone.
 - On Carman's date, 22 February 193 BC [C2017], the Metonic pointer is 0.14 through cell 143,
   4.15 days into the month, its 5th day, where Carman reads the 6th; the Exeligmos pointer is

@@ -117,6 +117,27 @@ Debugging and picture tools parked when the design was locked (owner, 2026-12-12
   close-up of one small part (the D-plate's letters, 2 mm high) needs a window, `camera` and
   `capture`. To do: a `--camera <yaw> <pitch> <distance> [<x> <y> <z>]` option for `--render`,
   read as the `camera` command is.
+- **One value for the look** (fresh-eyes review, step 64): occlusion, shadows, finishes and age
+  are copied field by field in `Viewer`, `AntikytheraMain.frame`, `Movie.write`,
+  `Viewer.startVideo`, `ExportRecord.arguments`, `LaunchOptions` and `SavedSettings`, and
+  `RenderScene` defaults to `.toned` where the app defaults to `.used`; a new path that forgets one
+  draws another look than its record claims. To do: one `Look` value in the Renderer, passed
+  whole. Since step 64, `SavedSettingsTests/restoreDefaultsForgetsEverything` holds Restore
+  Defaults to a launch's look. Fits the step that next adds a look setting, or step 69's port.
+- **The Swift and Metal twin structs unchecked** (fresh-eyes review, step 64): `FrameUniforms`,
+  `DrawUniforms`, `ShadowLight`, `ShadowUniforms` and `OcclusionUniforms` match their `.h`
+  twins only by comment (sizes matched by hand, step 64); a field added on one side shifts the
+  rest, and a misread `worn` or `seed` changes pixels too little for the picture tests. To do: a
+  compute kernel that writes each struct's `sizeof` and `offsetof`, compared with
+  `MemoryLayout`. Fits step 65's stricter tests or step 69.
+- **Behavior keyed on exact material values** (fresh-eyes review, step 64): `Age.aged`,
+  `PartFinish.kind`, `EvidenceView.tinted` and `bronzed`, and `GearLabels.material` compare
+  materials by `==`, so a bronze with a retuned roughness would not age, take a finish or tint.
+  To do: a kind field on `Material`, or a `Material.all` list each switch is tested against.
+- **Lettering that fails to build is left out of exports silently** (fresh-eyes review, step
+  64): `MechanismScene` logs a failed inscription once and draws on; `--render`, `capture` and
+  `--video` succeed with the record claiming every setting. Never seen (the font ships with the
+  app). To do: offscreen exports fail, or say so, when `failedLettering` isn't empty.
 
 ## Not taken
 

@@ -26,7 +26,7 @@ day's cell, Γ, of the Age of the Moon scale that starts at the golden sphere: 2
 moon, the phase sphere a thin crescent. Venus's stone (blue) has Η and Κ either side, its
 conjunctions; Mercury's (turquoise) Α and Δ. Their strokes: Β, Γ, Ε, Ζ (Mercury) and Θ, Ι, Λ, Μ
 (Venus). Mars's stone (red) has Ξ, its conjunction; Jupiter's and Saturn's opposition stones Υ
-and Ω. From the window (`--control --defaults`, `date -203-02-20`, `view front`,
+and Ω. From the window (`--control --defaults --credit off`, `date -203-02-20`, `view front`,
 `camera 0 0 170 -22 22 40`, `capture`), scaled to 1200 × 712.*
 
 ## How to use it

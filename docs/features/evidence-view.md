@@ -63,11 +63,11 @@ Circular Plate and the Date tube), so it differs from Bronze in more than the re
 
 ![The back with the plates hidden, tinted](evidence-back.png)
 
-(`--render evidence-back.png --date -204-05-12 --view back --plates front,circular,display --colors evidence --size 800x600`.)
+(`--render evidence-back.png --date -204-05-12 --view back --plates front,circular,display --colors evidence --size 800x600 --credit off`.)
 
 ![The back dials tinted: the readings dark, the rest blue](evidence-dials.png)
 
-(Captured from the window, started with `--control --defaults --date -204-05-12`: `view back`,
+(Captured from the window, started with `--control --defaults --credit off --date -204-05-12`: `view back`,
 `colors evidence`, `camera 180 25 400 0 -30 0`, `capture <absolute path.png>`; the frame cropped to 4:3 about its
 middle and scaled to 800 × 600.)
 

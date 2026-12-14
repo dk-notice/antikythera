@@ -122,8 +122,17 @@ import Renderer
         _ = try viewer.perform(.colors(.evidence))
         _ = try viewer.perform(.calendarRing(.lunar354))
         _ = try viewer.perform(.moonPhase(.carmanDiCocco(sunDistanceInMoonDistances: Fraction(12))))
+        _ = try viewer.perform(.occlusion(false))
+        _ = try viewer.perform(.shadows(false))
+        _ = try viewer.perform(.finishes(false))
+        _ = try viewer.perform(.age(.polished))
         #expect(try viewer.perform(.defaults) == "settings at their defaults")
         #expect(viewer.options == .standard && viewer.evidence == .off && viewer.plates == Plate.shownByDefault)
+        // The look comes back as a launch with no options has it: the window's and the command
+        // line's defaults are written in two places (fresh-eyes review, step 64).
+        let launch = try LaunchOptions.parse([]).get()
+        #expect(viewer.occlusion == launch.occlusion && viewer.shadows == launch.shadows
+                && viewer.finishes == launch.finishes && viewer.age == launch.age)
         #expect(store.saved.arguments(except: []).isEmpty)
         #expect(try ControlCommand.parse("defaults").get() == .defaults)
     }

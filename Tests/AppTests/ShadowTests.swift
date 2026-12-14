@@ -57,11 +57,19 @@ import Mechanism
     }
 
     /// The maps are kept while the parts stay put, and drawn again when they move: a picture of
-    /// the epoch drawn after one of another date is the same as the first, so no stale map is
-    /// read. (The camera doesn't count: the studio is fixed to the world.)
+    /// another date drawn straight after the epoch's is the same as one drawn with fresh maps, so
+    /// no stale map is read, and the epoch again is the same as the first. (The camera doesn't
+    /// count: the studio is fixed to the world.) Comparing with fresh maps matters: the pointers
+    /// move in the main pass, so a later picture differs from the epoch's even with stale maps
+    /// (fresh-eyes review, step 64).
     @Test func mapsFollowThePartsWhenTheyMove() throws {
+        let (renderer, _) = try SharedScene.get()
+        let laterMoment = CalendarDate("-203-06-20")!.moment
         let epoch = try Self.picture(try Self.scene(shadows: true))
-        let later = try Self.picture(try Self.scene(shadows: true, at: CalendarDate("-203-06-20")!.moment))
+        let later = try Self.picture(try Self.scene(shadows: true, at: laterMoment))
+        renderer.letGoOfShadowMaps()
+        let laterFresh = try Self.picture(try Self.scene(shadows: true, at: laterMoment))
+        #expect(later.bgraBytes == laterFresh.bgraBytes, "the maps weren't drawn again when the parts moved")
         #expect(later.bgraBytes != epoch.bgraBytes)
         #expect(try Self.picture(try Self.scene(shadows: true)).bgraBytes == epoch.bgraBytes)
     }

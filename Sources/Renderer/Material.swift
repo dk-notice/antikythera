@@ -91,7 +91,7 @@ public struct Material: Sendable, Equatable {
     /// The planets' polished stones, as the Astrologer's Board lays them out [F2021-SI §2.3.2]:
     /// Hermes (Mercury) turquoise, Aphrodite (Venus) lapis lazuli, Ares (Mars) reddish onyx, Zeus
     /// (Jupiter) a whitish crystalline stone, Kronos (Saturn) obsidian. Polished non-metals; the
-    /// colors chosen by eye (step 7b). Lapis's gold veins aren't drawn.
+    /// colors chosen by eye (step 7b). Lapis's gold flecks come from its finish (`Finishes.h`).
     public static let turquoise = stone(linear(fromSRGB: [0.25, 0.72, 0.68]))
     public static let lapisLazuli = stone(linear(fromSRGB: [0.12, 0.20, 0.58]))
     public static let redOnyx = stone(linear(fromSRGB: [0.62, 0.16, 0.10]))

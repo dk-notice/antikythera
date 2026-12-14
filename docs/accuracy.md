@@ -2,14 +2,14 @@
 
 Four scores out of 100, one for each part of "is this model right?". They are estimates, made by
 reading the project's docs, tests and research notes, not measurements: each says what it rests
-on. They were rescored at step 49 (the parts audit) and are rescored at step 52 (measure 2)
-and at every batch's end checks (`docs/howto.md`, "Project-specific checks"), with a row added
+on. They were rescored at step 49 (the parts audit) and step 52 (measure 2), and are rescored
+at every batch's end checks (`docs/howto.md`, "Project-specific checks"), with a row added
 to the history at the end.
 
 **When to stop raising a score:** when the next item would take a session and raise its measure
 by less than a point, or what is left has no evidence to go on. For measure 2, the aim is no
 blatant errors: 1 to 3 mm from a source is not a big deal and under 1 mm is splitting hairs
-(owner, 2026-12-12). The design was locked (owner, 2026-12-12; step 53 freezes it with a test), so measures 2, 3
+(owner, 2026-12-12). The design was locked (owner, 2026-12-12; step 53 froze it with a test), so measures 2, 3
 and 4 stop where they stand: no later step changes a part or adds an alternative. Measure 1
 had already reached its limit.
 
@@ -87,7 +87,7 @@ and readings (step 52: 295 tags to 291); raised one point.
 damaged or lost that no source will ever give the number.
 
 **To raise it:** `scripts/count-chosen.py`'s count of the tags is in every step's report and
-merge message (since 2026-12-12), so each step's effect on them shows; step 50 replaces the
+merge message (since 2026-12-12), so each step's effect on them shows; step 50 replaced the
 picks a source gives (the Moon cylinder's twelve among them). **Stopped at 41:** the design was locked
 (owner, 2026-12-12; step 53); the free picks left stay tagged `chosen`, the honest answer for
 each.
@@ -120,3 +120,4 @@ reconstructions are not wanted, as they would add parts or markings to the locke
 | 2026-12-12 | 52 | 95 | 75 | 41 | 50 | Steps 50 to 52: published sizes drawn, step 49's list read on the CT, six parts redrawn to their readings |
 | 2026-12-12 | 52 (light) | 95 | 76 | 41 | 50 | The Main Plate's lower end drawn at the CT's 95 mm below b, its top mirrored |
 | 2026-12-13 | 54 | 95 | 76 | 41 | 50 | Batch 6's end: no part moved since the light session after step 52 (the design locked), so no score moved |
+| 2026-12-13 | 64 | 95 | 76 | 41 | 50 | Batches 7 and 8's end: views, exports, materials and light changed, no part's shape, size or place, and no motion, so no score moved |

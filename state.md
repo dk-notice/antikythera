@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (hardening light session done)
+Updated: 2026-12-13 (step 64 done: batch 8 closed, v0.8)
 
 Last workflow retro: 2026-12-12.
 
@@ -27,13 +27,11 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 8, "Materials and light" (`v0.8`, steps 58–64): next, step 64, the batch's checks
-  (both light sessions from Gemini's review of ca73a00 are done); then batch 9, the release
-  (`v1.0`, step 65) (`docs/plan.md`).
-- Steps 58–63 done (`docs/plan.md`'s table); Used the default age (owner, 2026-12-13). Not
-  checked by eye: shimmer while cranking, the Used look; nothing of batch 8 seen on an M1.
-- `v0.7` (M1 and M2) and `v0.7.1` (macOS 15) are GitHub pre-releases, neither yet seen
-  running there ([releases.md](docs/features/releases.md)); a failure goes in `docs/bugs.md`.
+- Batch 8, "Materials and light", done at step 64 (`v0.8`, a pre-release). Next: batch 9, the
+  release, step 65 (`v1.0`) (`docs/plan.md`).
+- Looked at by the owner in the window (2026-12-13): shimmer while cranking, the Used look.
+  Nothing of v0.7 to v0.8 yet seen on an M1 or on macOS 15
+  ([releases.md](docs/features/releases.md)); a failure there goes in `docs/bugs.md`.
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/step51/`, outside git.
 
 ## Decisions that steer future work
@@ -126,7 +124,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   and scales and the systems capitalized as most papers write them, generic parts lowercase), a plain
   descriptive one for what this project added; the scheme is in
   [connections.md](docs/features/connections.md). A gear label is also its key in the code, so a
-  rename runs through every module and test (step 20a did it with a script over quoted names).
+  rename runs through every module and test.
 - Every drawn part carries a name from Mechanism's `Connections`, with what drives it and what
   holds it, and takes its evidence class (`Evidence`) from that entry; a new part gets an entry
   (and a source for its class), and the App decides no class of its own. A part with no driver or
@@ -149,9 +147,8 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   a change to the table's depths keeps `BackGearMeshTests/tableGearsHitNothing` passing, and
   the block beside k1 `theBlockBesideK1HitsNothing`; a gear or shaft moved in front of the Main
   Plate near d keeps `FrameTests/bridgeOverD1ClearsWhatTurnsBesideIt` passing.
-- The Renderer uses only Metal features WebGPU also has (`CLAUDE.md`, "Architecture", since
-  step 59), so step 69 can port it; a new pass or texture keeps to that list.
-- Only `Material.bronze` ages (`AgeTests/onlyPlainBronzeAges`): a part meant to age is drawn in it.
+- The Renderer uses only Metal features WebGPU also has (`CLAUDE.md`, "Architecture"), so
+  step 69 can port it; a new pass or texture keeps to that list (no test yet: step 65).
 - A part's finish follows its material and its name's last word (`PartFinish`), with its axis
   along its own z: a round part not named rod, arbor, tube or hub, or built crosswise, gets
   the wrong marks, and nothing fails ([finishes.md](docs/features/finishes.md)).
@@ -163,7 +160,6 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   on the central axis: a new gear, hub, tube or plate round it needs a hole no narrower than
   the arbor (`FrontGearLayout.centralBore` for a gear), or
   `CutawayTests/onlyTheCentralArborAndWhatIsFixedOnItIsSolidOnTheAxis` fails.
-- A part named "… pin" is drawn iron (`ScenePart.isPin`, `EvidenceViewTests/pinsAndOnlyPinsAreIron`).
 - Every hypothetical part's `Connections` entry carries a `HypotheticalGroup`, the name the
   export credit gives it (`ReconstructionCreditTests/everyHypotheticalPartHasAGroupAndNoOtherDoes`);
   a new picture output adds the credit and record through `ExportRecord`
@@ -188,7 +184,8 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   `IAM2016Translations` (step 27j), whose CC BY-NC text stays in that file alone.
 - A part put inside the Moon phase cylinder, or a change to q1's size, its hole or the rim's
   height, keeps `MoonPhaseAnomalyTests/gearsFitInsideTheCylinder` passing: Carman & Di
-  Cocco's lower gears pass 0.1 mm under q1's edge and 0.1 mm above the rim's edge. A setting
+  Cocco's lower gears must pass at least 0.1 mm under q1's edge and above the rim's edge
+  ([moon-cylinder.md](docs/features/moon-cylinder.md) has the drawn gaps). A setting
   that draws parts of new names joins `PartLabels.optionSets`, or `parts only` won't know them.
 - A new shaft, tube or post no longer than it is wide needs its name's kind in
   `ExplodedView.joiningKinds`, or it becomes a layer and holds layers together in the exploded
@@ -245,7 +242,7 @@ Each feature page's "Known limits" holds them; the ones a stranger meets first:
 [frame.md](docs/features/frame.md) (the frame's sizes chosen), [circular-plate.md](docs/features/circular-plate.md)
 (modules chosen to fit), [re-anchor.md](docs/features/re-anchor.md),
 [evidence-view.md](docs/features/evidence-view.md), [releases.md](docs/features/releases.md)
-(Apple silicon and macOS 15 or later; neither M1 nor macOS 15 yet seen running), [video.md](docs/features/video.md),
+(Apple silicon, macOS 15 or later), [video.md](docs/features/video.md),
 [window-and-commands.md](docs/features/window-and-commands.md).
 
 ## Workflow changes to upstream

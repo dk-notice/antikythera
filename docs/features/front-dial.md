@@ -39,7 +39,7 @@ the golden sphere, Venus, Mars, Jupiter and Saturn bunched past the Sun; their s
 stones on the far side. The Moon phase cylinder fills the middle, the Earth's dome on its face and
 the rod running from under the dome to the phase sphere ([moon-cylinder.md](moon-cylinder.md)),
 the open rings round it; the narrow bronze Date ring is outermost.
-(`--render front-dial.png --date -204-05-12T13:21 --view front --size 1200x750`.)*
+(`--render front-dial.png --date -204-05-12T13:21 --view front --size 1200x750 --credit off`.)*
 
 ## How to use it
 

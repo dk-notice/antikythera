@@ -15,7 +15,7 @@ solid gears on b1's front ([front-gearing.md](front-gearing.md)); the back geari
 b1 ([back-gearing-3d.md](back-gearing-3d.md)). The Moon
 pointer, the Moon phase cylinder with its rod and sphere, and the Dragon Hand, on the central
 arbor and tubes, stay with the plates hidden.
-(`--render main-drive-wheel.png --date -204-08-12T13:21 --view front --plates none --size 1200x750`.)*
+(`--render main-drive-wheel.png --date -204-08-12T13:21 --view front --plates none --size 1200x750 --credit off`.)*
 
 ## How to use it
 

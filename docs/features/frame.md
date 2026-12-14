@@ -19,7 +19,7 @@ The back gears turn in front of the darker plate. The pale gears at the top are 
 ## How to use it
 
 ```
-.build/release/Antikythera --render frame.png --date -204-08-12T13:21 --view back --plates main   # the picture above
+.build/release/Antikythera --render frame.png --date -204-08-12T13:21 --view back --plates main --credit off   # the picture above
 .build/release/Antikythera --render side.png --view side --plates main,back --explode 1          # b1, the plate and the back gearing apart
 scripts/control.sh plates back,front,circular,display,case                                       # a running window: hide the Main Plate
 ```

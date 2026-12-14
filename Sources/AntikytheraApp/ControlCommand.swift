@@ -86,8 +86,8 @@ import Renderer
 ///                          plates shown, from the window's camera unless a view is named, as far
 ///                          apart and as cut as the window shows the parts unless explode or
 ///                          cutaway is given; replies
-///                          at once and works on while the window runs. The path can't hold a
-///                          space: words are split on spaces
+///                          at once and works on while the window runs. The path may hold
+///                          spaces; it runs to the first of the words above
 ///     video status         how far the movie has got, or how it ended
 ///     video cancel         stop it, removing what was written
 ///     about                the version and credits, as `--version` prints them; the window

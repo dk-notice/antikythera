@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.6 released. Batch 6, "Fidelity", done at step 54 (the design locked at 53; the docs pictures re-made in a light session, 2026-12-13); batch 7, "Ready for release", closed at step 57 (`v0.7`); batch 8, "Materials and light" (`v0.8`), under way from step 58, then batch 9, the release (`v1.0`). The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
+**Status:** v0.1 to v0.6 released, v0.7, v0.7.1 and v0.8 as pre-releases. Batch 6, "Fidelity", done at step 54 (the design locked at 53); batch 7, "Ready for release", closed at step 57 (`v0.7`); batch 8, "Materials and light", done at step 64 (`v0.8`); next, batch 9, the release (`v1.0`). The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
 
 ## How the batches work (Part 2)
 
@@ -80,45 +80,13 @@ batch-end checks fold into batch 8's.
 
 ### Batch 8 (v0.8) — Materials and light
 
-Moved before the release and the web version (owner, 2026-12-13), from the "Real light" batch
-that came after them, so the first public release and the web version start from the finished
-look. Without ray tracing, so the web version can light the same later (owner, 2026-12-10):
-WebGPU has no hardware ray tracing, and Lepine's ray tracer stays under "Not scheduled" as a
-possible Mac-only extra. Built on the Mac only; step 69 ports it to WebGPU (recommended, owner
-OK'd, 2026-12-13). So that the port stays possible, materials stay the renderer's color,
-metallic and roughness values, and the Renderer uses only Metal features WebGPU also has (a
-`CLAUDE.md` rule since step 59, "Architecture"). Each step times its GPU cost on the M4 Max and
-estimates an M1's, as no M1 is at hand (shadows and ambient occlusion cost GPU time); View →
-Ambient Occlusion and View → Shadows are the fallbacks on a slow Mac. Under the
-design lock: materials and lighting change, no part's shape, size or place
-([design-lock.md](features/design-lock.md)). Six steps before its checks.
-
-- **A light session before step 58** (owner, 2026-12-10), `/light-step`, not a numbered step:
-  what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
-  step 58" (US spellings, small hardening, the idle window's redrawing, the two label-ordering
-  bugs, lighter docs). Split in two (recommended, owner OK'd, 2026-12-13): the first, done
-  2026-12-13, fixed the two label-ordering bugs, the idle window's redrawing and built the
-  lettering when first shown; the second, done 2026-12-13, did the US spellings, the small
-  hardening and the lighter docs (recommended, owner OK'd, 2026-12-13). The GPU-error flake
-  stays a watched bug, not reproduced.
-- **Two light sessions before step 64**, from an outside review by another AI model (Gemini,
-  of commit ca73a00, checked against the code 2026-12-13; scheduled so, recommended, owner OK'd,
-  2026-12-13), each `/light-step`, not a numbered step, doing the entries marked for it in
-  `docs/bugs.md` and `docs/tweaks.md`, first so step 64's pictures are made once:
-  - **Renderer fixes**, done 2026-12-13: the specular occlusion clamped at 45°, the WebGPU
-    features the Renderer used against its rule, the shadow maps kept after Shadows is off,
-    GPU errors in the window unreported, the crown gears' flank normals. The occlusion pattern
-    shared by every pass was measured and left as it is: the blur already removes it
-    (recommended, owner OK'd, 2026-12-13; [lighting.md](features/lighting.md)).
-  - **Hardening**, done 2026-12-13: the About panel's credit and license line (P. Iversen; MIT
-    with the translations' licenses as exceptions, recommended, owner OK'd, 2026-12-13), the
-    control channel's partial lines, slow clients and socket mode, `video cancel`, a video path
-    with spaces and `control.sh`'s exit code, Mark Hypothetical kept enabled with hypothetical
-    parts hidden (recommended, owner OK'd, 2026-12-13), the lunar ring's "(repeated)" label,
-    inscription comments and Back Cover II line 14's unread trace.
-- **64 — Batch-end checks and v0.8**, a pre-release, covering batch 7 too; the docs pictures
-  re-made in the new materials, the README's download advice and settings lists, and stale
-  doc lines (`docs/tweaks.md`).
+Moved before the release and the web version (owner, 2026-12-13), so both start from the
+finished look; without ray tracing, so the web version can light the same (owner, 2026-12-10),
+and with only Metal features WebGPU also has (a `CLAUDE.md` rule since step 59), so step 69 can
+port it. Steps 58 to 64 are done (table below), with three light sessions between them (the
+first before step 58; two from an outside review by Gemini before step 64), shipped as the
+`v0.8` pre-release. Materials and lighting changed; no part's shape, size or place
+([design-lock.md](features/design-lock.md)).
 
 ### Batch 9 (v1.0) — Release
 
@@ -184,6 +152,10 @@ views are in use (`docs/ideas.md`).
   as a reference picture is, not taken as a bug. The gear and part labels use the system font
   DIN Condensed (`GearLabelShape.fontName`), which can't be shipped: the web build needs a
   bundled, openly licensed font (the owner's OK; labels aren't in the manifest).
+  Owner asked (2026-12-13), not yet agreed: NormStroke (github.com/octycs/norm-stroke, CC0,
+  ISO 3098 Type B technical lettering) as that font. To settle: it is single-stroke, so its
+  centerlines must be stroked into outlines for the inlaid labels; whether its glyphs cover
+  "·" and the labels' other characters; how it reads at the labels' 0.6 to 1.0 mm.
   `Triangulation`'s fallback ear can come out inverted on a near-flat reflex corner, more
   likely with raw font outlines: check it then.
 - **68 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
@@ -433,11 +405,23 @@ One line each; the feature page has the detail, the merge commit the record.
 | 61 | Colors: the bronze lightly toned, the pale gold of uncirculated 95/5 bronze cents, matched to their photographs, not the measured freshly polished color, which drew pale salmon (owner, 2026-12-13); dark bronze kept on the pointers and the Main Plate, as the gears vanished into it with shadows on (the pointers recommended, owner OK'd, 2026-12-13); every pin iron, pale if hypothetical; solder not drawn; the plan split, finishes now step 62 (recommended, owner OK'd, 2026-12-13) ([materials.md](features/materials.md)) |
 | 62 | Finishes: faint marks of how each part was made, drawn by the shaders in the part's own frame and seeded from its name (planished and scraped plates, filed edges and teeth, turned arbors, tubes and hubs, filed pins, the case's and knob's grain, lapis's pyrite, turquoise's matrix); subtle, and View → Finishes to turn them off (recommended, owner OK'd, 2026-12-13); the stored test pictures re-made (owner OK'd, 2026-12-13) ([finishes.md](features/finishes.md)) |
 | 63 | Age as a setting: freshly polished (the measured fresh color), lightly toned (step 61's bronze) or used, the default (owner, 2026-12-13) (toned brown, blotchy faces, edges and teeth rubbed bright, recesses darker through the ambient occlusion) (recommended, owner OK'd, 2026-12-13); only plain bronze ages; View → Age, `--age`, `age` ([age.md](features/age.md)) |
+| 64 | Batch-end checks covering batches 7 and 8: the docs pictures re-made in the new materials, the README's download link pointed at v0.8, the docs read, a fresh-eyes review (4 fixed, 4 parked), `v0.8` a pre-release |
 
 ## Batch-end checks
 
 One line per batch: what came back and where it went. The detail is in each batch-end merge.
 
+- **Batch 8 (step 64, 2026-12-13), covering batch 7:** kept lean: the code and docs changed
+  since v0.6 read, no outside review (Gemini's of the same day was done in two light sessions).
+  Fresh-eyes code review, 8 points: 4 fixed (the shadow-map test compared with fresh maps and
+  Restore Defaults' look with a launch's, each proven on a planted fault; the maps drawn again
+  after a failed GPU buffer; the control channel's listener closed by its own thread;
+  `Finish.boards` capped), 4 parked under Tools in `docs/ideas.md` (one value for the look; the
+  Swift and Metal structs' layout; materials matched by value; lettering failing silently).
+  Docs read by 4 readers: 17 places corrected, history wording left. All 34 docs pictures
+  re-made, their recipes given `--credit off`. A full run 654 tests in 28.0 s, so no hunt for
+  slow tests. `state.md` 298 → 295 lines (the Now lines, two rules moved to their pages'
+  Decisions with their tests); `plan.md` 477 → 457 (batch 8's section). Accuracy unchanged.
 - **Batch 6 (step 54, 2026-12-13):** kept lean: only what changed since v0.5 was read (step 65 audits
   all of it), no outside review. Fresh-eyes code review, 8 points: 3 fixed (two tests, each
   proven on a planted fault: every drawn part has an evidence class, every exploded-view anchor

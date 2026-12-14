@@ -14,7 +14,7 @@ evidence) and the three lost gears the surviving trains force (m3, n1, n3, class
 ![The mechanism from the back, 92 days after the epoch](back-gearing-3d.png)
 
 *From the back, 205 BC August 12, 13:21 UT, the back plate left out (`--render back-gearing-3d.png --date -204-08-12T13:21 --view back
---plates none --size 640x400`); the dark
+--plates none --size 640x400 --credit off`); the dark
 bars are the back dials' pointers ([back-dials-3d.md](back-dials-3d.md)). In front is e3, the 223-tooth Saros gear, a solid
 disc, and behind it b1, the only gear with spokes. The Metonic train runs up to n, with the Games dial's o1 and the
 hypothetical Callippic gears beside it at the top. The Saros and Exeligmos trains run down to g,

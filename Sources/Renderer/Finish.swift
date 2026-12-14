@@ -46,7 +46,7 @@ public struct Finish: Sendable, Equatable {
     /// board's grain runs along its longest side (`grain(of:)`) on all its faces, so the stripes
     /// carry round its edges as on sawn wood. A point takes the board it lies in; with no boards,
     /// or outside them all, the grain runs along x, or up on faces looking along x.
-    public var boards: [Box]
+    public private(set) var boards: [Box]
 
     /// As many boards as the shader takes (`DrawUniforms` in MeshShading.h): the case's walls are
     /// four, its ledge's strips four.
