@@ -21,6 +21,8 @@ final class Viewer {
     var occlusion = true
     /// Whether parts cast shadows from the studio's brightest lights (`ShadowMaps`, step 60).
     var shadows = true
+    /// Whether each part is drawn with the marks of how it was made (`Finish`, step 62).
+    var finishes = true
     /// The one output whose train alone is drawn (`Trains`, step 17); nil draws every part. Not
     /// kept between launches: the window opens on the whole machine.
     var train: Trains.Output?
@@ -185,6 +187,7 @@ final class Viewer {
                                 lettering: lettering, only: parts)
         drawn.occlusion = occlusion
         drawn.shadows = shadows
+        drawn.finishes = finishes
         return drawn
     }
 
@@ -244,7 +247,8 @@ final class Viewer {
             let record = credit ? ExportRecord.still(
                 of: scene, at: moment, camera: camera, width: image.width, height: image.height, plates: plates,
                 options: options, evidence: evidence, train: train, exploded: shownExploded, cutaway: shownCutaway,
-                labels: labels, lettering: lettering, parts: parts, occlusion: occlusion, shadows: shadows) : nil
+                labels: labels, lettering: lettering, parts: parts, occlusion: occlusion, shadows: shadows,
+                finishes: finishes) : nil
             try ExportRecord.writePNG(image, to: URL(fileURLWithPath: path), record: record)
             return "captured \(image.width)x\(image.height) to \(path)"
         case .plates(let shown):
@@ -268,6 +272,9 @@ final class Viewer {
         case .shadows(let on):
             shadows = on
             return "shadows \(on ? "on" : "off")"
+        case .finishes(let on):
+            finishes = on
+            return "finishes \(on ? "on" : "off")"
         case .train(let output):
             if let output, !output.isFitted(options) { throw CommandError("the nodes' train needs the Dragon Hand fitted: dragon-hand on") }
             train = output
@@ -353,6 +360,7 @@ final class Viewer {
             lettering = .greek
             occlusion = true
             shadows = true
+            finishes = true
             plates = Plate.shownByDefault
             train = nil
             parts = .all
@@ -388,12 +396,13 @@ final class Viewer {
     private func startVideo(_ movie: Movie) {
         let export = VideoExport(movie: movie)
         let (plates, options, evidence, train, labels, lettering) = (plates, options, evidence, train, labels, lettering)
-        let (occlusion, shadows) = (occlusion, shadows)
+        let (occlusion, shadows, finishes) = (occlusion, shadows, finishes)
         video = export
         export.task = Task { [scene, renderer] in
             do {
                 try await movie.write(scene: scene, renderer: renderer, plates: plates, options: options, evidence: evidence,
-                                     train: train, labels: labels, lettering: lettering, occlusion: occlusion, shadows: shadows) { done in
+                                     train: train, labels: labels, lettering: lettering, occlusion: occlusion, shadows: shadows,
+                                     finishes: finishes) { done in
                     export.framesDone = done
                 }
                 export.outcome = .finished

@@ -108,7 +108,7 @@ enum AntikytheraMain {
                 of: scene, at: moment, camera: OrbitCamera(options.view), width: width, height: height, plates: options.plates,
                 options: options.reconstruction(at: moment), evidence: options.evidence, train: options.train,
                 exploded: options.exploded, cutaway: options.cutaway, labels: options.labels, lettering: options.lettering,
-                parts: options.parts, occlusion: options.occlusion, shadows: options.shadows) : nil
+                parts: options.parts, occlusion: options.occlusion, shadows: options.shadows, finishes: options.finishes) : nil
             try ExportRecord.writePNG(image, to: url, record: record)
             print("Wrote \(width)x\(height) frame to \(url.path)")
             return 0
@@ -129,7 +129,7 @@ enum AntikytheraMain {
             try await movie.write(scene: scene, renderer: renderer, plates: options.plates,
                                   options: options.reconstruction(at: movie.from), evidence: options.evidence,
                                   train: options.train, labels: options.labels, lettering: options.lettering,
-                                  occlusion: options.occlusion, shadows: options.shadows) { done in
+                                  occlusion: options.occlusion, shadows: options.shadows, finishes: options.finishes) { done in
                 if done % step == 0 || done == movie.frameCount { print("  \(done)/\(movie.frameCount) frames") }
             }
             print("Wrote \(movie.path)")
@@ -157,6 +157,7 @@ enum AntikytheraMain {
                                 lettering: options.lettering, only: options.parts)
         drawn.occlusion = options.occlusion
         drawn.shadows = options.shadows
+        drawn.finishes = options.finishes
         return try renderer.renderOffscreen(drawn, width: width, height: height, passes: passes)
     }
 }

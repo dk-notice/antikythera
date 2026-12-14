@@ -29,6 +29,15 @@ struct ScenePart {
         self.name = name
         self.evidence = Connections.evidence(of: name) ?? .hypothetical
         if Self.isPin(name) { self.item.material = evidence == .hypothetical ? .paleIron : .iron }
+        self.item.finish = PartFinish.finish(of: name, material: self.item.material)
+    }
+
+    /// This part turned on a lathe, where its name doesn't say so: a follower's hub, named for
+    /// the follower it belongs to (`PartFinish`).
+    func turned() -> ScenePart {
+        var part = self
+        part.item.finish = Finish(.turned, seededBy: name)
+        return part
     }
 
     /// Every pin is iron (`Material.iron`, step 61), set here rather than where each is built, so

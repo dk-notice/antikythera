@@ -324,7 +324,8 @@ public final class FrameRenderer {
     private func drawItems(_ scene: RenderScene, encoder: MTLRenderCommandEncoder) {
         for (index, item) in scene.items.enumerated() {
             let mesh = meshes[item.mesh.index]
-            var draw = DrawUniforms(model: item.transform, material: item.material, cutPattern: Cut.pattern(ofItem: index))
+            var draw = DrawUniforms(model: item.transform, material: item.material, cutPattern: Cut.pattern(ofItem: index),
+                                    finish: scene.finishes ? item.finish : .plain)
             encoder.setVertexBuffer(mesh.vertices, offset: 0, index: 0)
             encoder.setVertexBytes(&draw, length: MemoryLayout<DrawUniforms>.stride, index: 2)
             encoder.setFragmentBytes(&draw, length: MemoryLayout<DrawUniforms>.stride, index: 2)
@@ -447,14 +448,18 @@ struct DrawUniforms {
     var reflectance: Float
     var cutHatch: Float
     var cutFill: Float
+    var finish: UInt32
+    var finishSeed: UInt32
 
-    init(model: simd_float4x4, material: Material, cutPattern: (hatch: Float, fill: Float)) {
+    init(model: simd_float4x4, material: Material, cutPattern: (hatch: Float, fill: Float), finish: Finish = .plain) {
         self.model = model
         baseColor = material.baseColor
         metallic = material.metallic
         roughness = material.roughness
         reflectance = material.reflectance
         (cutHatch, cutFill) = cutPattern
+        self.finish = finish.kind.rawValue
+        finishSeed = finish.seed
     }
 }
 

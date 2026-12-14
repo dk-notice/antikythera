@@ -1,6 +1,6 @@
 // The mesh vertex layout, the per-frame and per-draw uniforms, and Filament's material rules
 // (google.github.io/filament/Filament.md.html, "Parameterization"), used by Shaders.metal.
-// Adapted from Lepine's, without its finishes, blued steel and ray tracing.
+// Adapted from Lepine's, without its blued steel and ray tracing; finishes are in Finishes.h.
 //
 // The structs must match their Swift twins in FrameRenderer.swift field for field (float3 takes
 // 16 bytes on both sides).
@@ -35,12 +35,17 @@ struct DrawUniforms {
     float reflectance;
     float cutHatch;          // the cut face's hatching angle from the cut's axis, radians
     float cutFill;           // which of the two cut fills, 0 or 1
+    uint finish;             // a FinishKind (Finishes.h), finishPlain when finishes are off
+    uint finishSeed;         // shifts the finish's pattern, part by part
 };
 
 struct Fragment {
     float4 position [[position]];
     metal::float3 worldPosition;
     metal::float3 normal;
+    // In the part's own frame, where its finish is laid out (Finishes.h), so the marks turn with it.
+    metal::float3 objectPosition;
+    metal::float3 objectNormal;
 };
 
 // A world direction in the studio's own frame (the studio turned by `turn` about +Y).

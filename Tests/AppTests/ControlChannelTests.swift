@@ -427,11 +427,16 @@ import Renderer
         #expect(!viewer.shadows && !viewer.currentScene().shadows && viewer.currentScene().occlusion)
         #expect(try await Self.send("shadows on", to: path) == "shadows on\n")
         #expect(viewer.shadows && viewer.currentScene().shadows)
+        // Finishes (step 62), likewise.
+        #expect(try await Self.send("finishes off", to: path) == "finishes off\n")
+        #expect(!viewer.finishes && !viewer.currentScene().finishes && viewer.currentScene().shadows)
+        #expect(try await Self.send("finishes on", to: path) == "finishes on\n")
+        #expect(viewer.finishes && viewer.currentScene().finishes)
         for refused in ["anchor", "anchor someday", "anchor 3001-01-01", "anchor 3001 BC May 1", "leap-step sometimes", "step-ring now", "moon-phase", "moon-phase carman-di-cocco 1",
                         "moon-phase differential 19", "moon-phase wright", "calendar-ring", "calendar-ring 360",
                         "dragon-hand", "dragon-hand maybe", "moon-cylinder", "moon-cylinder 2006", "planet-calibration", "planet-calibration rounded",
                         "colors", "colors maybe", "evidence on", "hypothetical", "hypothetical off", "labels", "labels maybe",
-                        "lettering", "lettering latin", "occlusion", "occlusion maybe", "shadows", "shadows maybe"] {
+                        "lettering", "lettering latin", "occlusion", "occlusion maybe", "shadows", "shadows maybe", "finishes", "finishes maybe"] {
             #expect(try await Self.send(refused, to: path).hasPrefix("error"), "\(refused)")
         }
     }

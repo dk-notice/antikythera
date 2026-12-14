@@ -1,4 +1,5 @@
-// Shaders for drawing meshes: physically based materials lit by the studio environment, drawn
+// Shaders for drawing meshes: physically based materials, finished as each part was made
+// (Finishes.h, step 62), lit by the studio environment, drawn
 // into a high-range image, then tone-mapped to the screen. Adapted from Lepine's studio-lit path.
 //
 // The materials follow Filament's standard model (google.github.io/filament/Filament.md.html):
@@ -11,6 +12,7 @@
 #include "MeshShading.h"
 #include "AmbientOcclusion.h"
 #include "CastShadows.h"
+#include "Finishes.h"
 using namespace metal;
 
 vertex Fragment meshVertex(uint id [[vertex_id]],
@@ -23,6 +25,8 @@ vertex Fragment meshVertex(uint id [[vertex_id]],
     out.position = frame.viewProjection * world;
     out.worldPosition = world.xyz;
     out.normal = (draw.model * float4(float3(v.normal), 0)).xyz;
+    out.objectPosition = float3(v.position);
+    out.objectNormal = float3(v.normal);
     return out;
 }
 
@@ -46,18 +50,18 @@ struct ShadowInputs {
     depth2d_array<float> maps;
 };
 
-static StudioLight studioLight(float4 position, float3 p, float3 normal, float roughness, constant FrameUniforms &frame,
-                               constant DrawUniforms &draw, constant float4 *irradianceTerms, texture2d<float> prefiltered,
+static StudioLight studioLight(float4 position, float3 p, Surface surface, float roughness, constant FrameUniforms &frame,
+                               constant float4 *irradianceTerms, texture2d<float> prefiltered,
                                texture2d<float> dfgTable, ShadowInputs shadows) {
     constexpr sampler environment(filter::linear, mip_filter::linear, s_address::repeat, t_address::clamp_to_edge);
     constexpr sampler table(filter::linear, address::clamp_to_edge);
-    float3 n = normalize(normal);
+    float3 n = surface.normal;
     float3 v = normalize(frame.cameraPosition - p);
     float NoV = max(dot(n, v), 1e-4);
 
-    float3 r = reflect(-v, n);
-    float3 f0 = specularColor(draw.baseColor, draw.metallic, draw.reflectance);
-    float3 albedo = diffuseColor(draw.baseColor, draw.metallic);
+    float3 r = specularDirection(n, v, surface, roughness);
+    float3 f0 = specularColor(surface.baseColor, surface.metallic, surface.reflectance);
+    float3 albedo = diffuseColor(surface.baseColor, surface.metallic);
 
     // Split-sum specular with Filament's energy compensation for light scattered more than once
     // among the microfacets, which keeps rough metals from going dark.
@@ -68,7 +72,7 @@ static StudioLight studioLight(float4 position, float3 p, float3 normal, float r
     float3 specular = reflected * energyCompensation
         * prefiltered.sample(environment, equirectFromDirection(inStudio(r, frame.environmentTurn)), level(lod)).rgb;
     float3 facing = inStudio(n, frame.environmentTurn);
-    float2 mirrored = equirectFromDirection(inStudio(r, frame.environmentTurn));
+    float2 mirrored = equirectFromDirection(inStudio(r, frame.environmentTurn));  // bent by any grooves
     float3 diffuse = albedo * (1 - reflected) * irradiance(facing, irradianceTerms);
     StudioLight light{diffuse, specular, 0};
     if (castShadows) {
@@ -94,11 +98,11 @@ static StudioLight studioLight(float4 position, float3 p, float3 normal, float r
 // The studio's light at a fragment, darkened by the ambient occlusion read at its pixel. The
 // shadow lights' light is left to their maps: the occlusion stands for the rest of the studio,
 // the soft light from everywhere.
-static float3 occludedLight(float4 position, float3 p, float3 normal, float roughness, constant FrameUniforms &frame,
-                            constant DrawUniforms &draw, constant float4 *irradianceTerms, texture2d<float> prefiltered,
+static float3 occludedLight(float4 position, float3 p, float3 normal, Surface surface, float roughness,
+                            constant FrameUniforms &frame, constant float4 *irradianceTerms, texture2d<float> prefiltered,
                             texture2d<float> dfgTable, texture2d<float, access::read> occlusion, float2 targetSize,
                             ShadowInputs shadows) {
-    StudioLight light = studioLight(position, p, normal, roughness, frame, draw, irradianceTerms, prefiltered, dfgTable,
+    StudioLight light = studioLight(position, p, surface, roughness, frame, irradianceTerms, prefiltered, dfgTable,
                                     shadows);
     Occlusion o = occlusionAt(position.xy, p, normalize(normal), roughness, frame.cameraPosition, occlusion, targetSize);
     return light.diffuse * o.diffuse + light.specular * o.specular + light.direct;
@@ -118,8 +122,9 @@ fragment float4 meshFragment(Fragment in [[stage_in]],
                              constant float4 *lightIrradiance [[buffer(6), function_constant(castShadows)]],
                              texture2d_array<float> lightPrefiltered [[texture(3), function_constant(castShadows)]],
                              depth2d_array<float> shadowMaps [[texture(4), function_constant(castShadows)]]) {
-    float roughness = clampedRoughness(filteredRoughness(draw.roughness, normalize(in.normal)));
-    return float4(occludedLight(in.position, in.worldPosition, in.normal, roughness, frame, draw, irradianceTerms,
+    Surface surface = finishedSurface(draw, in.normal, in.objectPosition, in.objectNormal);
+    float roughness = clampedRoughness(filteredRoughness(surface.roughness, normalize(in.normal)));
+    return float4(occludedLight(in.position, in.worldPosition, in.normal, surface, roughness, frame, irradianceTerms,
                                 prefiltered, dfgTable, occlusion, targetSize,
                                 ShadowInputs{&shadowUniforms, lightIrradiance, lightPrefiltered, shadowMaps}), 1);
 }
@@ -144,7 +149,8 @@ fragment float4 meshCutFragment(Fragment in [[stage_in]], bool frontFacing [[fro
                                    depth2d_array<float> shadowMaps [[texture(4), function_constant(castShadows)]]) {
     // Everything that takes screen derivatives comes first, while every fragment of the 2×2
     // quad is still running: after a discard or a branch they are undefined.
-    float roughness = clampedRoughness(filteredRoughness(draw.roughness, normalize(in.normal)));
+    Surface surface = finishedSurface(draw, in.normal, in.objectPosition, in.objectNormal);
+    float roughness = clampedRoughness(filteredRoughness(surface.roughness, normalize(in.normal)));
     float3 p = in.worldPosition;
     float3 n0 = frame.cutNormal0, n1 = frame.cutNormal1;
     // Where the ray last crossed a plane on the wedge's boundary before reaching this point.
@@ -171,7 +177,7 @@ fragment float4 meshCutFragment(Fragment in [[stage_in]], bool frontFacing [[fro
 
     if (dot(p - frame.cutPoint, n0) > 0 && dot(p - frame.cutPoint, n1) > 0) discard_fragment();
     if (frontFacing) {
-        return float4(occludedLight(in.position, p, in.normal, roughness, frame, draw, irradianceTerms, prefiltered,
+        return float4(occludedLight(in.position, p, in.normal, surface, roughness, frame, irradianceTerms, prefiltered,
                                     dfgTable, occlusion, targetSize,
                                     ShadowInputs{&shadowUniforms, lightIrradiance, lightPrefiltered, shadowMaps}), 1);
     }
