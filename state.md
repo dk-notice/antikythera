@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (step 69 done: our own font reader, the labels in Routed Gothic Narrow; step 70 next)
+Updated: 2026-12-14 (step 70 done: baked letter outlines, no Foundation or `simd` in Geometry; step 71 next)
 
 Last workflow retro: 2026-12-13.
 
@@ -39,9 +39,10 @@ Keeping it short without losing anything:
   Greek letters as computed outlines (design manifest re-approved, owner, 2026-12-14), the
   labels in Routed Gothic Narrow, plates' labels down to 0.5 mm (owner, 2026-12-14)
   ([lettering.md](docs/features/lettering.md), [labels.md](docs/features/labels.md)).
-- Next: step 70, baked letter outlines, then Foundation and `simd` out of Geometry (moved there
-  from step 69, recommended, owner OK'd, 2026-12-14); the labels' baked font named "Antikythera
-  Labels" (owner, 2026-12-14: `docs/plan.md`, batch 10).
+- Step 70 done: both fonts' outlines baked into Geometry by `scripts/bake-fonts.sh`, the fonts
+  kept unshipped in `fonts/`, the labels' as "Antikythera Labels"; Foundation and `simd` out of
+  Geometry ([lettering.md](docs/features/lettering.md)).
+- Next: step 71, the Scene module (`docs/plan.md`, batch 10).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work
@@ -118,10 +119,11 @@ Only what a step in any area must respect, one line each, with who decided and w
 Only the project-wide ones. Each feature's own rules, with the tests that enforce them, are in
 its page's Decisions (`docs/features/`); read the page before changing that feature.
 
-- Mechanism and ModernSky import no Foundation, only the C library's math (`Darwin`, `Glibc`,
-  `WASILibc`), so the WebAssembly build stays small (owner, 2026-12-14;
-  `ArchitectureTests`). Mechanism's numbers are written out by its `Readout`, not
-  `String(format:)`; Geometry and Scene follow at steps 70 and 71.
+- Mechanism, ModernSky and Geometry import no Foundation, only the C library's math (`Darwin`,
+  `Glibc`, `WASILibc`), so the WebAssembly build stays small (owner, 2026-12-14;
+  `ArchitectureTests`); Geometry uses `VectorMath` on the standard library's SIMD types, not
+  Apple's `simd`. Mechanism's numbers are written out by its `Readout`, not `String(format:)`;
+  Scene follows from its start at step 71.
 - Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `Viewer.earliest`,
   `Viewer.latest`); a run's moments are on the millisecond and a crank's on `Crank.momentGrid`.
   A new way of moving the date keeps its moments in range and on a fixed grid: Mechanism's
@@ -181,10 +183,12 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   `SavedSettingsTests/everySettingComesBackAtTheNextLaunch` (nothing fails without it). A new
   plate setting shown by default goes in `SavedSettings.laterPlates`, so lists saved before it
   show it; one hidden by default (the covers) stays out of it.
-- Letters come from our own `TrueTypeFont`, with no fallback font: a character missing from its
-  font stops the app. A new label or engraved character must be in Aegean (or drawn,
-  `DrawnLetter`) or in Routed Gothic Narrow (`LetteringFontTests`,
-  `TrueTypeFontTests/everyLabelCharacterIsInTheLabelsFont`).
+- Letters come from the baked outlines (`BakedFont`), with no fallback font: a character outside
+  the baked ranges stops the app. A new label or engraved character must be baked from Aegean
+  (or drawn, `DrawnLetter`) or from Routed Gothic Narrow (`LetteringFontTests`,
+  `TrueTypeFontTests/everyLabelCharacterIsInTheLabelsFont`); after changing `fonts/` or
+  `scripts/fonts/`, run `scripts/bake-fonts.sh`, and `scripts/bake-fonts.sh --check` before
+  merging: no test notices stale baked files ([lettering.md](docs/features/lettering.md)).
 - Every word engraved on a dial takes a `LetteringLanguage` and has its English, placed by its
   Greek line (`Lettering.saying`); a new one joins `LetteringFontTests.everyEnglishLine` and the
   placement tests' English runs ([english-lettering.md](docs/features/english-lettering.md)).

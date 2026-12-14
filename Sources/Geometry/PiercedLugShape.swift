@@ -1,4 +1,3 @@
-import Foundation
 
 /// A lug standing on a flat surface with a round hole through it from side to side, for a pin:
 /// Spoke D's block on b1, tapered [F2021-SI Fig. S12d], and the pierced end of each pillar

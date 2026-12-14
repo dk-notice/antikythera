@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 import Mechanism
 
 /// The parts that carry a spiral pointer on its shaft (`SpiralPointerFixing`, step 35): the

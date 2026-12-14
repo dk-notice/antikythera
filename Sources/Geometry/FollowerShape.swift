@@ -1,4 +1,3 @@
-import Foundation
 import Mechanism
 
 /// A planet's slotted follower (`FrontGearLayout.Follower`): an arm along +y from its hub's edge

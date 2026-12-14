@@ -1,4 +1,3 @@
-import simd
 
 /// A triangle mesh, ready to hand to the renderer: one position and one normal per vertex, three
 /// indices per triangle, counterclockwise seen from outside. Millimeters, in the part's own frame.
@@ -43,7 +42,7 @@ public struct Mesh: Sendable {
     /// The box round its points.
     public var bounds: Box {
         positions.reduce(Box(min: SIMD3(repeating: .infinity), max: SIMD3(repeating: -.infinity))) {
-            Box(min: simd_min($0.min, $1), max: simd_max($0.max, $1))
+            Box(min: pointwiseMin($0.min, $1), max: pointwiseMax($0.max, $1))
         }
     }
 

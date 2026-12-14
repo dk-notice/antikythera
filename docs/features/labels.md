@@ -69,9 +69,10 @@ shade of its part's tint.
   evidence view tints it by. `GearLabel.texts` gives up to three lengths, longest first (two where the name already gives the
   teeth, as `Mercury 72`).
 - **The fit** is Geometry's `GearLabelShape.fit`. The letters' outlines come from Routed Gothic
-  Narrow (`Sources/Geometry/Resources/routed-gothic-narrow.ttf`, bundled with its license),
-  read by the project's own TrueType reader as the engraved Greek is
-  ([lettering.md](lettering.md)), kerning included. They run clockwise round a circle, tops outward, the highest point
+  Narrow (`fonts/routed-gothic-narrow.ttf`), baked with its kerning by the project's own
+  TrueType reader as the engraved Greek is ([lettering.md](lettering.md)) and shipped as
+  "Antikythera Labels" (`Sources/Geometry/AntikytheraLabelsOutlines.swift`): OFL 1.1 reserves the
+  font's name to unmodified copies, and the app carries the license. They run clockwise round a circle, tops outward, the highest point
   0.25 mm inside the edge of the metal: the teeth's roots, or a crown gear's rim. A placement fits when every point along every letter's outline
   (at most 0.05 mm apart) is on metal with 0.25 mm to spare: inside the roots, clear of every hole
   in the face (spoke openings, slots, bores) and of what passes through the center. Nothing standing
@@ -117,8 +118,10 @@ shade of its part's tint.
 
 - `Sources/Mechanism/GearLabel.swift`: a gear's text. `Sources/Mechanism/PartLabel.swift`: the
   plates and brackets labeled, their faces and text.
-- `Sources/Geometry/Resources/routed-gothic-narrow.ttf` and `routed-gothic-LICENSE.md`: the
-  labels' font, unchanged, and its license.
+- `fonts/routed-gothic-narrow.ttf` and `fonts/routed-gothic-LICENSE.md`: the labels' font,
+  unchanged and not shipped, and its license, copied into the app by `scripts/make-app.sh`.
+  `Sources/Geometry/AntikytheraLabelsOutlines.swift`: its outlines as baked
+  (`scripts/bake-fonts.sh`).
 - `Sources/Geometry/GearLabelShape.swift`: the labels' font, the fit round a rim and the inlay's mesh;
   `GearShape.outline` gives the face it is fitted to. `Sources/Geometry/PartLabelShape.swift`: the
   straight fit on a face's grid.
@@ -207,3 +210,7 @@ shade of its part's tint.
   with each of `PartLabels.optionSets` (the label tests use the same lists). A part added against
   a labeled face must keep `PartLabelTests` and
   `GearLabelTests/everyLabelIsOnItsGearAndClearOfOthers` passing.
+- **Baked as "Antikythera Labels"** (owner, 2026-12-14; step 70): the app ships Routed Gothic
+  Narrow's outlines baked, a modified copy under OFL 1.1, which reserves the name "Routed
+  Gothic"; the copyright and license go in `LICENSE`, the About panel's credits and the app's
+  copy of `fonts/routed-gothic-LICENSE.md` in its Resources folder (`scripts/make-app.sh`).

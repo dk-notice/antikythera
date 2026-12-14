@@ -1,4 +1,3 @@
-import Foundation
 import Mechanism
 
 /// The forked end of the mean Sun's bar, astride Spoke D's block (`FrontGearLayout.barFork`,

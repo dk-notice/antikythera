@@ -1,12 +1,10 @@
-import Foundation
-
 /// A TrueType font file, read for what engraving letters needs: which glyph draws a character
 /// (`cmap`), its outline (`glyf` through `loca`, composite glyphs included), how far it moves the
 /// pen (`hmtx`), the pairs set closer or wider (the old `kern` table), and the capitals' height
-/// (`OS/2`). Replaces Core Text (step 69), so the letters can be drawn where Apple's frameworks
-/// don't exist (the web version).
+/// (`OS/2`). Written at step 69 to replace Core Text; since step 70 it runs only in the bake
+/// script (`scripts/bake-fonts.sh`), which writes the outlines Geometry draws from (`BakedFont`).
 ///
-/// Only fonts bundled with the app are read, never one a user supplies (`CLAUDE.md`, "Exposure"),
+/// Only the two fonts in `fonts/` are read, never one a user supplies (`CLAUDE.md`, "Exposure"),
 /// so a malformed file is a programming error and stops with a message, not a recoverable error.
 /// Layout tables (`GSUB`, `GPOS`) aren't read: the two fonts drawn have no positioning that
 /// changes the engraved lines (Aegean's `GPOS` holds none; Routed Gothic Narrow has only `kern`),
@@ -23,7 +21,7 @@ struct TrueTypeFont: Sendable {
         var onCurve: Bool
     }
 
-    /// The bundled file's name, without its extension: which font this is.
+    /// The file's name, without its extension: which font this is.
     let name: String
     let unitsPerEm: Double
     /// The font's own version (`head` `fontRevision`), as 6.14.
@@ -36,16 +34,6 @@ struct TrueTypeFont: Sendable {
     private let advances: [Double]        // `hmtx`, one per glyph
     private let characterGlyphs: [UInt32: UInt16]
     private let kerning: [UInt32: Double]  // (left << 16 | right) → adjustment, font units
-
-    /// The font bundled with this module as `<resource>.ttf`. Foundation finds the bundle until
-    /// step 70 bakes the outlines and the font files leave the module.
-    init(resource: String) {
-        guard let url = Bundle.module.url(forResource: resource, withExtension: "ttf"),
-              let data = try? Data(contentsOf: url) else {
-            preconditionFailure("\(resource).ttf is missing from Geometry's resources or can't be read")
-        }
-        self.init(name: resource, bytes: [UInt8](data))
-    }
 
     init(name: String, bytes: [UInt8]) {
         self.name = name
@@ -94,6 +82,9 @@ struct TrueTypeFont: Sendable {
         characterGlyphs = Self.readCharacterMap(bytes, table("cmap"))
         kerning = tables["kern"].map { Self.readKerning(bytes, $0) } ?? [:]
     }
+
+    /// Every character the font draws, and the glyph that draws it.
+    var characterMap: [UInt32: UInt16] { characterGlyphs }
 
     /// The glyph that draws `scalar`, or nil if the font has none.
     func glyph(for scalar: Unicode.Scalar) -> UInt16? {

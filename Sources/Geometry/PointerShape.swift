@@ -1,6 +1,11 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 import Mechanism
-import simd
 
 /// The dials' pointers, in their own frame: lying in x, y, pointing along +y (12 o'clock
 /// unturned, seen from the front), centered on z = 0 front to back, +z towards the front.
@@ -35,7 +40,7 @@ public enum PointerShape {
         var mesh = Mesh()
         let back = mesh.addVertex(SIMD3(0, y0, z), normal: [0, -1, 0])
         // The cone's surface leans forward by its half angle.
-        let lean = simd_normalize(SIMD2(Float(Fixing.arrowPinCone), r))
+        let lean = normalize(SIMD2(Float(Fixing.arrowPinCone), r))
         for i in 0..<steps {
             let a = around(i), b = around(i + 1)
             func point(_ d: SIMD3<Float>, _ y: Float) -> SIMD3<Float> { SIMD3(r * d.x, y, z + r * d.z) }
@@ -48,7 +53,7 @@ public enum PointerShape {
             mesh.addTriangle(a0, b1, b0)
             mesh.addTriangle(a0, a1, b1)
             // The cone, to its point.
-            let middle = simd_normalize(a + b)
+            let middle = normalize(a + b)
             let c0 = mesh.addVertex(point(a, y1), normal: SIMD3(lean.x * a.x, lean.y, lean.x * a.z))
             let c1 = mesh.addVertex(point(b, y1), normal: SIMD3(lean.x * b.x, lean.y, lean.x * b.z))
             let apex = mesh.addVertex(SIMD3(0, y2, z), normal: SIMD3(lean.x * middle.x, lean.y, lean.x * middle.z))

@@ -1,5 +1,4 @@
 import Foundation
-import simd
 import Testing
 @testable import Geometry
 import Mechanism
@@ -21,7 +20,7 @@ import Mechanism
 
     /// 223 tips on the tip circle, 223 roots on the root circle [F2021-SI Table S8].
     @Test func b1HasItsPublishedTeeth() {
-        let radii = outline.outer.map { simd_length($0) }
+        let radii = outline.outer.map { length($0) }
         #expect(radii.filter { abs($0 - GearSpec.b1.tipRadius) < 1e-9 }.count == 223)
         #expect(radii.filter { abs($0 - GearSpec.b1.rootRadius) < 1e-9 }.count == 223)
         #expect(radii.count == 446)
@@ -101,14 +100,14 @@ import Mechanism
         for t in 0..<mesh.triangleCount {
             let c = (0..<3).map { mesh.positions[Int(mesh.indices[3 * t + $0])] }
             guard c.allSatisfy({ abs($0.z - floorZ) < 1e-4 }) else { continue }
-            let normal = simd_cross(c[1] - c[0], c[2] - c[0])
+            let normal = Geometry.cross(c[1] - c[0], c[2] - c[0])
             #expect(normal.z > 0, "the floor faces forwards")
             let a = Double(MeshChecks.triangleArea(mesh, t))
             area += a
             weighted += a * SIMD2(Double(c[0].x + c[1].x + c[2].x), Double(c[0].y + c[1].y + c[2].y)) / 3
         }
         #expect(abs(area - 10.5 * 10.3) < 1e-3)
-        #expect(simd_length(weighted / area - spokePoint(31.6, hour: 1)) < 1e-3)
+        #expect(length(weighted / area - spokePoint(31.6, hour: 1)) < 1e-3)
     }
 
     /// A point `r` from the axis towards `hour` o'clock seen from the front, moved `across`
@@ -145,7 +144,7 @@ import Mechanism
         #expect(ring.diameter / 2 > half && ring.belowFront > 0 && ring.belowFront < GearSpec.b1.thickness)
         let ears = GearShape.ringEars(radius: ring.diameter / 2, spokeWidth: 2 * half, thickness: 1)
         for p in ears.positions {
-            #expect(abs(Double(p.x)) >= half - 1e-4 && Double(simd_length(SIMD2(p.x, p.y))) <= ring.diameter / 2 + 1e-4)
+            #expect(abs(Double(p.x)) >= half - 1e-4 && Double(length(SIMD2(p.x, p.y))) <= ring.diameter / 2 + 1e-4)
         }
         #expect(ears.positions.contains { $0.x > 0 } && ears.positions.contains { $0.x < 0 })
         // Two segments of the circle: r² (θ − sin θ) / 2 each, a little less with flat sides.

@@ -1,5 +1,10 @@
-import Foundation
-import simd
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// Pushes a flat outline out into a solid slab, from z = -thickness/2 to +thickness/2: a top
 /// and bottom face, and a side wall along every loop. Copied from Lepine.
@@ -58,15 +63,15 @@ public enum Extrusion {
     private static func addSideWall(of loop: [SIMD2<Double>], from zBottom: Float, to zTop: Float, to mesh: inout Mesh) {
         let n = loop.count
         let edgeNormals = (0..<n).map { i -> SIMD2<Double> in
-            let d = simd_normalize(loop[(i + 1) % n] - loop[i])
+            let d = normalize(loop[(i + 1) % n] - loop[i])
             return SIMD2(d.y, -d.x)
         }
         // The normal each edge uses at its start and its end: shared with the neighboring edge
         // where the corner is gentle, the edge's own where it is sharp.
         func cornerNormal(at i: Int, for edge: Int) -> SIMD2<Double> {
             let before = edgeNormals[(i + n - 1) % n], after = edgeNormals[i]
-            let turn = acos(max(-1, min(1, simd_dot(before, after))))
-            return turn < creaseAngle ? simd_normalize(before + after) : edgeNormals[edge]
+            let turn = acos(max(-1, min(1, dot(before, after))))
+            return turn < creaseAngle ? normalize(before + after) : edgeNormals[edge]
         }
         for i in 0..<n {
             let j = (i + 1) % n

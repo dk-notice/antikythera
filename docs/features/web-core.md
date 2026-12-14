@@ -56,8 +56,9 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
 - **First load:** compiling takes 18 ms in Node and under 0.1 s in Chrome (fetch and compile of
   the unstripped 61 MB file from this Mac), so the download is what counts: 2.75 MB is about
   0.9 s at 25 Mbit/s. The studio light (`studio_small_09_2k.hdr`, 4.6 MB gzipped) adds about
-  1.5 s when step 74 loads it. No font file is loaded: from step 70 the letters ship as baked
-  outlines, far smaller than Aegean's 1.3 MB gzipped.
+  1.5 s when step 74 loads it. No font file is loaded: since step 70 the letters ship as baked
+  outlines compiled into Geometry, whole character ranges ([lettering.md](lettering.md)) but far
+  smaller than Aegean's 1.3 MB gzipped.
 
 ## Files
 
@@ -69,7 +70,7 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
 - `Sources/Mechanism/Readout.swift`: the readout's text and its decimal writing.
 - `Sources/AntikytheraApp/MomentFromClock.swift`: the system clock's date as a moment.
 - `Package.swift`: the `Mechanism` and `ModernSky` library products.
-- `Tests/ArchitectureTests/ArchitectureTests.swift` (no Foundation in Mechanism or ModernSky),
+- `Tests/ArchitectureTests/ArchitectureTests.swift` (no Foundation in Mechanism, ModernSky or Geometry),
   `Tests/MechanismTests/ReadoutDecimalsTests.swift`, `Tests/AppTests/ReadoutTests.swift`.
 
 ## Known limits
@@ -78,8 +79,8 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
   it part of a check and step 75 runs it in CI.
 - The probe prints the default options only. Re-anchoring needs the App's `Anchoring`, which
   step 72's exports take over.
-- Only Mechanism and ModernSky are portable so far. Geometry reads its fonts with its own reader
-  since step 69, but still uses Foundation and `simd` (step 70).
+- Mechanism, ModernSky and, since step 70, Geometry build without Foundation or `simd`; only
+  Mechanism and ModernSky are built to WebAssembly so far (Geometry from step 72).
 - Load times are estimates from size and a local fetch, not a measurement over a real network.
 
 ## Decisions

@@ -1,4 +1,3 @@
-import Foundation
 import Mechanism
 
 /// The Sun's rays (`FrontDialLayout.sunRaysOutline`): a flat star round the little golden sphere,

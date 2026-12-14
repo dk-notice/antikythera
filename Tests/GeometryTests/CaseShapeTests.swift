@@ -1,4 +1,3 @@
-import simd
 import Testing
 @testable import Geometry
 @testable import Mechanism
@@ -10,7 +9,7 @@ import Testing
     /// The extent of a mesh's points: (min, max).
     static func bounds(_ mesh: Mesh) -> (min: SIMD3<Float>, max: SIMD3<Float>) {
         mesh.positions.reduce((SIMD3<Float>(repeating: .infinity), SIMD3<Float>(repeating: -.infinity))) {
-            (simd_min($0.0, $1), simd_max($0.1, $1))
+            (pointwiseMin($0.0, $1), pointwiseMax($0.1, $1))
         }
     }
 

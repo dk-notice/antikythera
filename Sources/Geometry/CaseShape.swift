@@ -1,6 +1,11 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 import Mechanism
-import simd
 
 /// The case's parts as solids (`Case`, step 23a), each built where it stands in the scene, so it
 /// is drawn with no offset: the box (four walls, the right one with the crank's hole), the
@@ -237,22 +242,22 @@ public enum CaseShape {
         // Each edge's outward normal in the section's plane: its direction turned clockwise.
         let outs = section.indices.map { k -> SIMD2<Double> in
             let p = section[k], q = section[(k + 1) % n]
-            return simd_normalize(SIMD2(q.y - p.y, -(q.x - p.x)))
+            return normalize(SIMD2(q.y - p.y, -(q.x - p.x)))
         }
         for k in section.indices {
             let next = (k + 1) % n
             let p = section[k], q = section[next]
-            let atP = smoothAt.contains(k) ? simd_normalize(outs[(k + n - 1) % n] + outs[k]) : outs[k]
-            let atQ = smoothAt.contains(next) ? simd_normalize(outs[k] + outs[next]) : outs[k]
+            let atP = smoothAt.contains(k) ? normalize(outs[(k + n - 1) % n] + outs[k]) : outs[k]
+            let atQ = smoothAt.contains(next) ? normalize(outs[k] + outs[next]) : outs[k]
             for side in 0..<4 {
                 let c0 = corners[side], c1 = corners[(side + 1) % 4]
                 // The side between two corners faces the way their sum points.
-                let facing = simd_normalize(c0 + c1)
+                let facing = normalize(c0 + c1)
                 func normal(_ out: SIMD2<Double>) -> SIMD3<Float> { SIMD3(Float(facing.x * out.x), Float(facing.y * out.x), Float(out.y)) }
                 func point(_ c: SIMD2<Double>, _ s: SIMD2<Double>) -> SIMD3<Float> { SIMD3(Float(c.x * s.x), Float(c.y * s.x), Float(s.y)) }
                 let a = point(c0, p), b = point(c0, q), c = point(c1, q), d = point(c1, p)
                 // Wind each triangle so it faces along the edge's own normal.
-                let flip = simd_dot(simd_cross(b - a, c - a), normal(outs[k])) < 0
+                let flip = dot(cross(b - a, c - a), normal(outs[k])) < 0
                 let v = [mesh.addVertex(a, normal: normal(atP)), mesh.addVertex(b, normal: normal(atQ)),
                          mesh.addVertex(c, normal: normal(atQ)), mesh.addVertex(d, normal: normal(atP))]
                 if flip {

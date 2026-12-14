@@ -1,6 +1,11 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 import Mechanism
-import simd
 
 /// A crown (contrate) gear: a disc with its teeth standing up from one face along its edge, not
 /// round its rim, so it meshes a spur gear whose axis is square to its own: q1, the Moon phase
@@ -40,9 +45,9 @@ public enum CrownGearShape {
             // walls, and its floor.
             addQuad(point(i, inner), point(i, outer), point(j, outer), point(j, inner), outward: [0, 0, 1], to: &mesh)
             let a = down(point(i, outer)), b = down(point(j, outer))
-            addQuad(a, b, point(j, outer), point(i, outer), outward: simd_normalize(SIMD3(a.x + b.x, a.y + b.y, 0)), to: &mesh)
+            addQuad(a, b, point(j, outer), point(i, outer), outward: normalize(SIMD3(a.x + b.x, a.y + b.y, 0)), to: &mesh)
             let c = down(point(i, inner)), d = down(point(j, inner))
-            addQuad(c, d, point(j, inner), point(i, inner), outward: -simd_normalize(SIMD3(c.x + d.x, c.y + d.y, 0)), to: &mesh)
+            addQuad(c, d, point(j, inner), point(i, inner), outward: -normalize(SIMD3(c.x + d.x, c.y + d.y, 0)), to: &mesh)
             addQuad(c, a, b, d, outward: [0, 0, -1], to: &mesh)
         }
         return mesh
@@ -53,10 +58,10 @@ public enum CrownGearShape {
     /// takes its own normal: one shared normal lit q1's flanks up to 14° off.
     static func addQuad(_ a: SIMD3<Float>, _ b: SIMD3<Float>, _ c: SIMD3<Float>, _ d: SIMD3<Float>,
                         outward: SIMD3<Float>, to mesh: inout Mesh) {
-        let corners = simd_dot(simd_cross(b - a, c - a), outward) >= 0 ? [a, b, c, d] : [a, d, c, b]
+        let corners = dot(cross(b - a, c - a), outward) >= 0 ? [a, b, c, d] : [a, d, c, b]
         for triangle in [[corners[0], corners[1], corners[2]], [corners[0], corners[2], corners[3]]] {
-            let normal = simd_cross(triangle[1] - triangle[0], triangle[2] - triangle[0])
-            let unit = simd_length(normal) > 0 ? simd_normalize(normal) : outward
+            let normal = cross(triangle[1] - triangle[0], triangle[2] - triangle[0])
+            let unit = length(normal) > 0 ? normalize(normal) : outward
             let v = triangle.map { mesh.addVertex($0, normal: unit) }
             mesh.addTriangle(v[0], v[1], v[2])
         }

@@ -1,5 +1,3 @@
-import Foundation
-import simd
 import Mechanism
 
 /// A gear's label (step 20b, docs/features/labels.md): its text (`GearLabel`) stamped round the
@@ -14,10 +12,11 @@ import Mechanism
 public enum GearLabelShape {
     /// Routed Gothic Narrow (Darren Embry, SIL OFL 1.1; `ASSETS.md`), Leroy-style technical
     /// lettering: plain and clearly modern, unlike the Aegean of the Greek glyphs
-    /// (`LetteringShape`); narrow, so more fits on a thin rim. Bundled with this module, as
-    /// DIN Condensed, its font until step 69, comes with macOS and can't be shipped (owner,
-    /// 2026-12-14).
-    static let font = TrueTypeFont(resource: "routed-gothic-narrow")
+    /// (`LetteringShape`); narrow, so more fits on a thin rim. Shipped with the app, as DIN
+    /// Condensed, its font until step 69, comes with macOS and can't be shipped (owner,
+    /// 2026-12-14); baked as "Antikythera Labels" (step 70), the name OFL 1.1 asks of a modified
+    /// copy.
+    static let font = BakedFont.antikytheraLabels
     /// The capitals' heights tried, largest first, millimeters: one size where the rim allows, as
     /// a set of stamps would be, smaller only on thin rims.
     public static let heights = [1.0, 0.8, 0.6]  // chosen: not published (step 20b)
@@ -61,7 +60,7 @@ public enum GearLabelShape {
         var boxes: [(min: SIMD2<Double>, max: SIMD2<Double>)] = []
         for hole in holes {
             var low = SIMD2<Double>(repeating: .infinity), high = SIMD2<Double>(repeating: -.infinity)
-            for p in hole { low = simd_min(low, p); high = simd_max(high, p) }
+            for p in hole { low = pointwiseMin(low, p); high = pointwiseMax(high, p) }
             boxes.append((low - margin, high + margin))
         }
         func near(_ p: SIMD2<Double>) -> [[SIMD2<Double>]] {
@@ -94,8 +93,8 @@ public enum GearLabelShape {
                     // keep-out boxes, step 20c).
                     let letters = placed.map { $0.map { SIMD2($0.x, $0.y) } }
                     let all = letters.flatMap { $0 }
-                    let lo = all.reduce(SIMD2(repeating: Double.infinity)) { simd_min($0, $1) }
-                    let hi = all.reduce(SIMD2(repeating: -Double.infinity)) { simd_max($0, $1) }
+                    let lo = all.reduce(SIMD2(repeating: Double.infinity)) { pointwiseMin($0, $1) }
+                    let hi = all.reduce(SIMD2(repeating: -Double.infinity)) { pointwiseMax($0, $1) }
                     func inLetter(_ p: SIMD2<Double>) -> Bool {
                         guard p.x >= lo.x, p.x <= hi.x, p.y >= lo.y, p.y <= hi.y else { return false }
                         return letters.contains { LetteringShape.contains($0, p) }

@@ -8,7 +8,8 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 **Status:** batches 1 to 9 done, `v1.0` released (the first full release). Batch 10, the
 portable core, under way: step 68 done (the toolchain, Mechanism and ModernSky in WebAssembly
 with no Foundation); step 69 done (our own font reader, the labels in Routed Gothic Narrow);
-next, step 70, baked letter outlines. Then batch 11, the web version. Both
+step 70 done (baked letter outlines, no Foundation or `simd` in Geometry); next, step 71, the
+Scene module. Then batch 11, the web version. Both
 re-read with the owner on 2026-12-14. The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
@@ -75,15 +76,15 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   20.3 MB gzipped with Foundation and 2.75 MB without, so Foundation leaves all four portable
   modules, with only the C library's math in its place: Mechanism and ModernSky at step 68
   (owner, 2026-12-14), Geometry at step 70, Scene from its start at step 71. No font file
-  ships: both fonts' outlines are baked at build time (step 70).
+  ships: both fonts' outlines are baked by a script and committed (step 70).
 - A sixth module, Scene, platform-neutral (no Apple framework, no Metal), between Geometry and
   Renderer, App and the web exports: `CLAUDE.md`'s table and `ArchitectureTests` change with it.
 - The gear and part labels move to Routed Gothic Narrow (Darren Embry, SIL OFL 1.1, Leroy-style
   technical lettering), read by the same reader as Aegean (owner, 2026-12-14); NormStroke
   (single-stroke) is not taken.
 - Both fonts ship as baked outlines, not font files: a script reads the full fonts on the
-  developer's Mac and writes only the letters the labels and inscriptions use (owner,
-  2026-12-14). The baked labels' font is named "Antikythera Labels", as OFL 1.1 reserves the
+  developer's Mac and writes their outlines (owner, 2026-12-14): whole character ranges, not
+  only the letters used today (recommended, owner OK'd, 2026-12-14). The baked labels' font is named "Antikythera Labels", as OFL 1.1 reserves the
   name "Routed Gothic" to unmodified copies (owner, 2026-12-14).
 - The studio light ships as the raw `.hdr`, decoded in JavaScript and prefiltered on the GPU
   as on the Mac; pre-baked lighting is parked unless a cold load feels slow (`docs/ideas.md`).
@@ -91,26 +92,6 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 10 (v1.0.1) — The portable core
 
-- **70 — Baked letter outlines:** a script (`scripts/`, Swift, using step 69's reader) reads
-  Aegean and Routed Gothic Narrow from an unshipped folder and writes the outlines of only the
-  characters the code engraves or labels into a small data file per font, which Geometry reads
-  in place of a font file; the fonts' files leave `Package.swift`'s resources. The labels' data
-  is named "Antikythera Labels", derived from Routed Gothic Narrow, OFL 1.1 (the license and
-  credit in `LICENSE`, `ASSETS.md` and the About panel, as the inscriptions' are).
-  - A test that every character any label or inscription draws (in every language and option
-    set) is in the baked data, so a new label can't lose a letter.
-  - Under the lock: the design-lock manifest unchanged, and the reference pictures identical.
-  - The "Fonts" line under `CLAUDE.md`'s Exposure rewritten: the reader then runs only in the
-    script, on files in the repository, never in the app or the website.
-  - The web side (steps 72 and 74) loads no font: no font bytes passed into WebAssembly.
-  - Then Foundation and `simd` leave Geometry (moved from step 69, recommended, owner OK'd,
-    2026-12-14): small helpers on the standard library's SIMD types in place of Apple's `simd`
-    (which also clears `GeometryTests`' `simd` for Linux), the C library's math in place of
-    Foundation, as Mechanism since step 68 (`ArchitectureTests`' `cMath`): Foundation alone
-    made the WASM file 20 MB ([web-core.md](features/web-core.md)). Step 65's exception list
-    emptied.
-  - To settle: where the full fonts are kept (a folder `Package.swift` doesn't bundle, in git,
-    with their licenses), and the data file's form (plain numbers, read with Foundation gone).
 - **71 — The Scene module:** a Mac-only refactor. `Sources/Scene/` added to `CLAUDE.md`'s table
   and `ArchitectureTests` in the same commit. Moved into it: `Material`, `Finish`, `Age`, `Cut`
   and `Camera` from Renderer; from the App, placing every part for a moment (the front dial's
@@ -419,6 +400,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 67 | Batch-end checks and v1.0: every doc read against the code, a fresh-eyes review, `v1.0` released |
 | 68 | The toolchain and size gate: Swift 6.4.2 for WebAssembly, the readout in a browser matching `--readout`; Foundation out of Mechanism and ModernSky (20.3 MB to 2.75 MB) ([web-core.md](features/web-core.md)) |
 | 69 | Portable Geometry: our own TrueType reader in place of Core Text and Core Graphics (every ordinary letter point for point as before), the four drawn letters as computed outlines (manifest re-approved), the labels in Routed Gothic Narrow; Foundation and `simd` moved to step 70 ([lettering.md](features/lettering.md), [labels.md](features/labels.md)) |
+| 70 | Baked letter outlines: both fonts' outlines compiled into Geometry by `scripts/bake-fonts.sh`, no font file shipped, the labels' as "Antikythera Labels"; Foundation and `simd` out of Geometry ([lettering.md](features/lettering.md)) |
 
 ## Batch-end checks
 

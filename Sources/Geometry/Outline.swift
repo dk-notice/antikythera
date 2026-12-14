@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// A flat shape: one outer boundary and any number of holes, in the XY plane, in millimeters.
 /// Gears and plates are built as an outline pushed out to a thickness (`Extrusion`). Copied from
