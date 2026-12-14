@@ -33,7 +33,8 @@ Part 1 (steps 0–9b) built a first working version; Part 2 improves it in batch
   `docs/tweaks.md` or `docs/bugs.md` and named in the step; the rest are done in light sessions
   (`/light-step`); a batch's proposal can add one before its own.
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
-  release of the signed, notarized app ([releases.md](features/releases.md)).
+  release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
+  public release: the whole machine, frame, case and inscriptions included (owner, 2026-12-08).
 - **Order** (owner, 2026-12-08, revised 2026-12-10, 2026-12-12 and 2026-12-13): ship early; show
   how the parts work together; finish the machine; lock the design; materials and light; the
   release; then the web version, Explained, the fragments' scans, Film and the real sky. Why:
@@ -75,7 +76,7 @@ step 55's views are in use (`docs/ideas.md`).
   (cmap, loca/glyf with composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and
   Core Graphics; the fallback-font rescaling in `LetteringShape` removed (Aegean has every
   letter). Small helpers on the standard library's SIMD types in place of Apple's `simd`. Under
-  the lock the letters' outlines, sizes and places don't change: the design-lock test passes
+  the lock (step 53) the letters' outlines, sizes and places don't change: the design-lock test passes
   with the manifest unchanged, and a letter that moves is a bug in the reader, not a
   re-approval. A reference picture that differs only by rounding is shown to the owner before
   it is re-approved. Step 65's exception list emptied.
@@ -254,8 +255,8 @@ One line each; the steps are in the next table, the record in each batch-end mer
 | 4 | The frame and the case | 21b–24 | `v0.4` | |
 | 5 | Inscriptions | 25a–27k | `v0.5` | Measured on the papers' figures and drawings, not NYU's PTMs, photographs or models: the editors' CT composites are better evidence, and the readings stay theirs (owner, 2026-12-09) |
 | 6 | Fidelity | 28–54 | `v0.6` | Every known difference from the reference set settled, down to no blatant errors, then the design locked (step 53). Kept as one batch, far past the 3–5 rule (owner, 2026-12-10). An outside review of fidelity to F2021 (2026-12-10) gave steps 28, 29, 34, 35, 37 and 45 |
-| 7 | Ready for release | 55–57 | `v0.7`, `v0.7.1` (pre-releases) | Clearer views, honest exports, every Apple silicon Mac. Closed early when materials and light moved before the release (owner, 2026-12-13) |
-| 8 | Materials and light | 58–64 | `v0.8` (pre-release) | Without ray tracing and with only Metal features WebGPU has, so the web version lights the same; three light sessions between its steps; no part's shape, size or place changed |
+| 7 | Ready for release | 55–57 | `v0.7`, `v0.7.1` (pre-releases) | Clearer views, honest exports, every Apple silicon Mac. Closed early when materials and light moved before the release (owner, 2026-12-13); its batch-end checks folded into batch 8's |
+| 8 | Materials and light | 58–64 | `v0.8` (pre-release) | Without ray tracing and with only Metal features WebGPU has, so the web version lights the same; three light sessions between its steps; no part's shape, size or place changed; `v0.8` seen working on an M1 with macOS 15 |
 | 9 | The release | 65–67 | `v1.0` | The first full release, seen working on an M1 with macOS 15 (owner, 2026-12-14). Step 65 split in three (recommended, owner OK'd, 2026-12-13) |
 
 ## Finished steps
