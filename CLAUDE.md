@@ -163,12 +163,12 @@ covers:
 
 Fixed means a session doesn't change it without the owner's OK. One Swift package, five modules.
 Each may import only the modules above it in this table, and only the frameworks its row allows,
-except ModernSky: it imports no module, and only App imports it.
+except ModernSky: it imports no module, and within the package only App imports it (the WebAssembly probe in `Web/` uses it too).
 
 | Module | Folder | Rules |
 |---|---|---|
-| Mechanism | `Sources/Mechanism/` | The reconstruction as numbers: every gear's tooth count, module and arbor; the trains as exact fractions; the epoch and calibration; and, for a given moment, the angle of every arbor and the reading of every dial (Metonic month, Saros cell and eclipse glyph, Moon phase, planet longitudes). Foundation only: no Metal, AppKit or SwiftUI. Never reads the system clock: the moment is an input. The single source of truth for what turns and how far. |
-| ModernSky | `Sources/ModernSky/` | The modern sky's formulas, for Re-anchor only: ΔT, the mean Sun and Moon, the planets' orbits (owner, 2026-12-07). Foundation only; imports no module. Mechanism never imports it, so the sky tests can still catch a modern ephemeris slipped into the model; the App turns its numbers into Mechanism's options. |
+| Mechanism | `Sources/Mechanism/` | The reconstruction as numbers: every gear's tooth count, module and arbor; the trains as exact fractions; the epoch and calibration; and, for a given moment, the angle of every arbor and the reading of every dial (Metonic month, Saros cell and eclipse glyph, Moon phase, planet longitudes), and the readout's text. No Foundation, only the C library's math (`Darwin`, `Glibc`, `WASILibc`), so its WebAssembly build stays small (owner, 2026-12-14); no Metal, AppKit or SwiftUI. Never reads the system clock: the moment is an input. The single source of truth for what turns and how far. |
+| ModernSky | `Sources/ModernSky/` | The modern sky's formulas, for Re-anchor only: ΔT, the mean Sun and Moon, the planets' orbits (owner, 2026-12-07). No Foundation, only the C library's math, as Mechanism; imports no module. Mechanism never imports it, so the sky tests can still catch a modern ephemeris slipped into the model; the App turns its numbers into Mechanism's options. |
 | Geometry | `Sources/Geometry/` | Turns Mechanism's specs into triangle meshes: triangular teeth, plates, pillars, dial rings, spirals, pointers. Foundation only, so the web version builds it (owner, 2026-12-10); today's Core Text, Core Graphics (letter outlines) and `simd` are named exceptions, file by file, until step 69. Meshes are built once, not per frame. |
 | Renderer | `Sources/Renderer/` | Metal: GPU buffers, shaders, materials, lighting, drawing a frame, rendering offscreen to an image. Adapted from Lepine's renderer. Knows meshes, transforms and materials, not gears. Imports only Foundation, Metal, `simd`, Geometry, and Core Graphics, ImageIO and UniformTypeIdentifiers for writing images. |
 | App | `Sources/AntikytheraApp/` | The window, the date and crank controls, the camera, the command-line options (`--render`, `--readout`, `--video`, `--control`) and the control channel, and movie writing (AVFoundation). Connects the others; holds no astronomy of its own. |
@@ -220,6 +220,9 @@ packages, so there is nothing for a dependency audit.
   the network; the socket file is the user's alone (`0600`). A line over 4,096 bytes, or one not
   whole (newline included) within 5 s of being accepted, is refused and not run, and a connection that
   doesn't read its reply is dropped after 5 s.
+- **Local probe page** (step 68): `python3 -m http.server 8765 --bind 127.0.0.1`, run by hand
+  to view `Web/readout-probe/` and stopped after use; loopback only, not part of the app (in the
+  step-68 plan the owner approved, 2026-12-14).
 - **Reference data** (`scripts/fetch-sky.py`, `fetch-planets.py`, `fetch-eclipses.py`): JPL
   Horizons and NASA's eclipse pages, fetched by hand with Python's standard library; the output
   is committed after a look, and tests never touch the network.

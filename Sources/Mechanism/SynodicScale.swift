@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// The planet rings' synodic scale and its index letters, as the 2021 model proposes them
 /// [F2021 pp.10–12, Figs. 7, 8]. Hypothetical: "this indexing scheme is not provable, as the

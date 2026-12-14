@@ -25,6 +25,29 @@ change: after the merge, on `main`, build with `swift build -c release` and give
 runs the built program (`.build/release/Antikythera …` with its full path), not `swift run`, which
 makes them wait for a build.
 
+### WebAssembly toolchain
+
+The web side builds with the open-source Swift toolchain, pinned to Xcode's Swift version
+(6.4.2 with Xcode 27.2), and swift.org's Swift SDK for WebAssembly of the same version. Installed
+once, for the user only, with no password:
+
+```
+curl -O https://download.swift.org/swiftly/darwin/swiftly.pkg
+installer -pkg swiftly.pkg -target CurrentUserHomeDirectory
+~/.swiftly/bin/swiftly init --no-modify-profile --skip-install --assume-yes
+~/.swiftly/bin/swiftly install 6.4.2
+~/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift sdk install \
+    https://download.swift.org/swift-6.4.2-release/wasm-sdk/swift-6.4.2-RELEASE/swift-6.4.2-RELEASE_wasm.artifactbundle.tar.gz \
+    --checksum 83baca83553f8c443cda7b84800912e6e709c3acd2e7ebf277794ca5836c0da5
+```
+
+`--no-modify-profile` keeps Xcode's `swift` first on the path, so `scripts/test.sh` and
+`swift build` still use Xcode. The web scripts call the toolchain by its full path
+(`Web/readout-probe/build.sh`). A new Xcode with a new Swift version moves both pins together:
+the version in `build.sh` and the lines above, with the new SDK's checksum (verify its `.sig`
+with swift.org's keys, `https://www.swift.org/keys/all-keys.asc`). Building and checking the
+probe: [web-core.md](features/web-core.md).
+
 ## Tests
 
 Always `scripts/test.sh` (`CLAUDE.md`, "Testing"):

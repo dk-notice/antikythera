@@ -120,7 +120,8 @@ Dragon Hand fitted, else the mean Sun's (step 16a); its train isn't drawn, so no
   size).
 - `Sources/Geometry/FrontScalesShape.swift`; `Sources/AntikytheraApp/FrontDial.swift`.
 - `Sources/AntikytheraApp/LaunchOptions.swift` (`--calendar-ring`), `ControlCommand.swift` and
-  `Viewer.swift` (`calendar-ring`), `Readout.swift`, `AntikytheraApp.swift` (the orange line).
+  `Viewer.swift` (`calendar-ring`), `AntikytheraApp.swift` (the orange line);
+  `Sources/Mechanism/Readout.swift`.
 
 - Tests: `LunarRingTests` (the train's 235/228, month starts at mean new moons, naming, the
   pointer within half a mark of each month's start from 500 BC to AD 2100, the ring's 29- and

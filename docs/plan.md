@@ -5,8 +5,9 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`).
 
-**Status:** batches 1 to 9 done, `v1.0` released (the first full release). Next: batch 10, the
-portable core (step 68, the toolchain and size gate), then batch 11, the web version; both
+**Status:** batches 1 to 9 done, `v1.0` released (the first full release). Batch 10, the
+portable core, under way: step 68 done (the toolchain, Mechanism and ModernSky in WebAssembly
+with no Foundation); next, step 69, portable Geometry. Then batch 11, the web version. Both
 re-read with the owner on 2026-12-14. The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
@@ -68,10 +69,12 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 - Split in two batches: batch 10 makes the core portable and checks it in WebAssembly, the Mac
   app the only thing shipped (`v1.0.1`, as the labels' font changes); batch 11 is the WebGPU
   viewer, published first, then the Settings and views caught up (`v1.1`).
-- Standard Swift with Foundation first, not Embedded Swift. Above 10 MB compressed for the
-  WASM file (owner, 2026-12-14, raised from an earlier 3 MB: a few seconds' load is fine, and
-  the studio light and Aegean already make about 8 MB), Foundation leaves Mechanism, ModernSky, Geometry and Scene (C math, the fonts' bytes
-  passed in), still standard Swift. Aegean is loaded lazily on the web, as on the Mac.
+- Standard Swift, not Embedded Swift. The WASM file's limit is 10 MB compressed (owner,
+  2026-12-14, raised from an earlier 3 MB: a few seconds' load is fine). Step 68 measured
+  20.3 MB gzipped with Foundation and 2.75 MB without, so Foundation leaves all four portable
+  modules, with only the C library's math in its place: Mechanism and ModernSky at step 68
+  (owner, 2026-12-14), Geometry at step 69, Scene from its start at step 70 (the fonts' bytes
+  passed in). Aegean is loaded lazily on the web, as on the Mac.
 - A sixth module, Scene, platform-neutral (no Apple framework, no Metal), between Geometry and
   Renderer, App and the web exports: `CLAUDE.md`'s table and `ArchitectureTests` change with it.
 - The gear and part labels move to a bundled, openly licensed outline condensed TrueType font
@@ -82,23 +85,14 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 10 (v1.0.1) — The portable core
 
-- **68 — Toolchain and size gate:** the open-source Swift toolchain through swiftly with the
-  Swift SDK for WebAssembly (with Foundation), versions matching Xcode's Swift and pinned in
-  `docs/howto.md`. Mechanism and ModernSky built to WebAssembly, `--readout`'s readings shown in
-  a browser and compared with the Mac app's. Measured: the WASM file's compressed size with
-  `import Foundation` and, if the code allows, with only `FoundationEssentials` (a guess: most
-  of Foundation's size is its international-text data), and the whole first load's time on an
-  ordinary connection. Above 10 MB, a step is inserted after this one to take Foundation out of
-  the four portable modules (the plan's later steps renumbered). The toolchain was checked
-  available on 2026-12-14: swift.org publishes the WebAssembly SDK, the macOS toolchain and the
-  Ubuntu 24.04 toolchain for exactly 6.4.2, Xcode's Swift. If the toolchain fails, stop and report: both batches
-  depend on it.
 - **69 — Portable Geometry:** our own TrueType reader in Geometry (cmap, loca/glyf with
   composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and Core Graphics, for
   Aegean and the labels' new font; the fallback-font rescaling in `LetteringShape` removed (Aegean
   has every letter). Small helpers on the standard library's SIMD types in place of Apple's
   `simd` (which also clears `GeometryTests`' Core Text and `simd` for Linux). Step 65's
-  exception list emptied.
+  exception list emptied. Foundation out of Geometry too, the C library's math only, as
+  Mechanism since step 68 (`ArchitectureTests`' `cMath`): Foundation alone made the WASM file
+  20 MB ([web-core.md](features/web-core.md)).
   - Under the lock (step 53) Aegean's letters don't change: the design-lock test passes with
     the manifest unchanged, except the glyphs below, and a letter that moves is a bug in the
     reader. A reference picture that differs only by rounding is shown to the owner before
@@ -122,13 +116,15 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   `ReferenceImageTests` pass unchanged. The Renderer then imports Scene, so its row's "not
   gears" is rewritten. A `Tests/SceneTests/` target comes with it (one test target per module),
   holding the moved tests that need no Metal, so step 74's Linux CI has Scene tests to run;
-  `DesignLockTests` and `ReferenceImageTests` are in `Tests/AppTests/` today.
+  `DesignLockTests` and `ReferenceImageTests` are in `Tests/AppTests/` today. Scene imports no
+  Foundation, only the C library's math, as Mechanism (step 68).
   To settle: the nine App files involved total 2,653 lines (`FrontDial` 679, `MechanismScene`
   542, `ExplodedView` 399, `FrontGearTrains` 347 and smaller ones); if more than about 1,500 move,
   the step splits when proposed.
 - **71 — The core in WebAssembly:** an exports module (`@_expose(wasm)`, its own row in the
   table) passing meshes and readings as plain number arrays, and our own small WASI shim in
-  JavaScript (no JavaScriptKit). Mechanism, ModernSky, Geometry and Scene exposed. Checked: the
+  JavaScript (no JavaScriptKit), grown from step 68's `Web/readout-probe/wasi.js`. Mechanism,
+  ModernSky, Geometry and Scene exposed. Checked: the
   WASM's design manifest matches `Tests/AppTests/References/design-manifest.txt`, and its
   readout the Mac's.
   To settle: what runs the WASM in the check, Node (no npm packages) or Chrome headless.
@@ -161,6 +157,8 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   indicator. The Linux CI: the WASM built, `swift test` on Mechanism, ModernSky, Geometry and
   Scene, the WASM's readout and design manifest compared, the uniform offsets checked, and
   GitHub Pages published on each merge to `main`. `CLAUDE.md`'s "No CI" rule rewritten to match.
+  `ReadoutTests`' tests that need no App move to `MechanismTests` first, so the Linux CI covers
+  Mechanism's `Readout` (step 68's review: two of them use the App's `Anchoring`).
 - **75 — Settings caught up:** the Settings panel and every reconstruction option, Re-anchor and
   the rest of the commands. Settings kept in localStorage as `SavedSettings` keeps them on the
   Mac, with Restore Defaults; shareable URL parameters override them for that visit, as
@@ -416,6 +414,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 65 | Rules for the web version in `ArchitectureTests` and `make-app.sh` ([releases.md](features/releases.md)) |
 | 66 | Stricter tests, each proven on a planted fault |
 | 67 | Batch-end checks and v1.0: every doc read against the code, a fresh-eyes review, `v1.0` released |
+| 68 | The toolchain and size gate: Swift 6.4.2 for WebAssembly, the readout in a browser matching `--readout`; Foundation out of Mechanism and ModernSky (20.3 MB to 2.75 MB) ([web-core.md](features/web-core.md)) |
 
 ## Batch-end checks
 

@@ -52,6 +52,10 @@ A reference image that no longer matches writes the new frame and a difference i
 `build/reference-images/`. Look at them; a stored image is replaced only after a person has looked at
 the new one.
 
+**The WebAssembly readout** is compared with the Mac's `--readout` by hand, with
+`Web/readout-probe/compare.mjs` on six dates ([web-core.md](features/web-core.md)). No test runs
+it until step 71, and no CI until step 74.
+
 ## What each area's tests cover
 
 One line per suite: what it guards, not each assertion. The test files' doc comments give the
@@ -60,8 +64,8 @@ numbers and sources.
 **ModernSkyTests:** ΔT against NASA's tables; the mean Sun, Moon, anomaly and node against
 Meeus's examples and JPL's Sun and Moon in 205–150 BC; Standish's planets against JPL.
 
-**ArchitectureTests:** each module imports only what `CLAUDE.md`'s table allows (Mechanism,
-ModernSky and Geometry Foundation only, Geometry's Core Text, Core Graphics and `simd` named file
+**ArchitectureTests:** each module imports only what `CLAUDE.md`'s table allows (Mechanism
+and ModernSky the C library's math only, no Foundation; Geometry Foundation only, Geometry's Core Text, Core Graphics and `simd` named file
 by file, an exception no longer used failing), Mechanism never reads the clock, the shaders use
 nothing WebGPU lacks, nor does the Renderer's Swift set it up
 (`shadersUseOnlyWhatWebGPUHas`), every folder under `Sources/` is in the
@@ -72,7 +76,8 @@ clock read, each WebGPU gap.
 
 - Time and arithmetic: `FractionTests` (exact fractions, no overflow at AD 999,999),
   `CalendarDateTests` (Meeus both ways, every day 600 BC–AD 2200, the 1582 reform, typed forms
-  and their refusals), `MainDriveTests`, `EpochTests`.
+  and their refusals), `MainDriveTests`, `EpochTests`, `ReadoutDecimalsTests` (the readout's
+  own decimal writing, which replaced `String(format:)`).
 - The trains: `BackGearingTests` and `FrontGearingTests` (each ratio against its period
   relation), `PlanetTests` (the planet trains, pin geometry and calibration), `TrainsTests` (each output's train from the crank, link by link), `CrankTests`
   (a1's turns and its clearances), `LunarTableTests` (k1/k2's pin and slot, e6's uneven turn).

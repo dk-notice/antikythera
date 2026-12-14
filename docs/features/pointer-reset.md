@@ -87,7 +87,7 @@ change of their own.
 - `Sources/Mechanism/BackDials.swift`: `spiralReading`, `SpiralStop`, `metonicStop`, `sarosStop`
 - `Sources/AntikytheraApp/LaunchOptions.swift` (`--pointer-reset`, `--last-reset`),
   `ControlCommand.swift` and `Viewer.swift` (`pointer-reset`, `reset`), `AntikytheraApp.swift`
-  (the menu item, "Reset needed"), `Readout.swift` (the `pointer reset` line, "reset needed")
+  (the menu item, "Reset needed"), `Sources/Mechanism/Readout.swift` (the `pointer reset` line, "reset needed")
 
 - Tests: `PointerResetTests` (automatic the default; manual free within the reset's cycle,
   stopped at the outer end after it and the inner end before it; a reset back to the gearing),

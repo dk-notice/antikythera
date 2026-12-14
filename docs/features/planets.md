@@ -161,7 +161,7 @@ So on 7 December 2026, calibrated exactly, the rings read 7° (Mercury) to 32° 
   `darkPaleBronze`); `Sources/AntikytheraApp/FrontDial.swift` (the rings, stones, hand and
   triangles placed for a moment)
 - `Sources/AntikytheraApp/LaunchOptions.swift` (`--planet-calibration`, `--dragon-hand`),
-  `ControlCommand.swift` and `Viewer.swift` (`planet-calibration`, `dragon-hand`), `Readout.swift`
+  `ControlCommand.swift` and `Viewer.swift` (`planet-calibration`, `dragon-hand`); `Sources/Mechanism/Readout.swift`
   (the planet and `dragon hand` lines)
 - `scripts/fetch-planets.py`, `Tests/MechanismTests/Data/jpl-planets.csv`,
   `jpl-planets-geocentric.csv` and `jpl-planets-epoch.csv`

@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// Which of the dials' markings survive on the fragments, for the evidence view (step 27f): the
 /// letters the editions read on the back dials [IAM2016 §4.4] and the front dial [IAM2016 §3.4],

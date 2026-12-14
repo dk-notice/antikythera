@@ -1,5 +1,3 @@
-import Foundation
-
 /// One output's train: every part that turns it, from the crank's knob to its pointer or ring
 /// (step 17, docs/features/one-train.md). Worked out from `Connections`, never typed in a second
 /// time, so a train can't disagree with the connection audit.

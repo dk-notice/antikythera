@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// A point on the plane of the plates, millimeters from b1's center, seen from the front: +x to
 /// the right, +y up (CLAUDE.md, "Units"). Seen from the back, x flips.

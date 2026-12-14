@@ -1,5 +1,3 @@
-import Foundation
-
 /// The mean Sun and the mean Moon by modern theory: where each would be if it moved evenly, as
 /// the mechanism's gearing makes them move. Polynomials in T, Julian centuries of TT from J2000
 /// (`DeltaT.centuriesTT`), referred to the mean equinox of date [M1998 ch.25, ch.47].

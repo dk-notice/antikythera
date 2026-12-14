@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// The bridge over pinion d1, in front of the Main Plate (step 47): "the pinion is fixed in place
 /// and retained against becoming disengaged by a small displacement by means of a bridge which

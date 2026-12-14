@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// Where the Circular Plate and its gearing sit: the plate on the long pillars' shoulders; the one
 /// layer of gears in front of it, the fixed 56 among them riveted to the sub-plate; the five

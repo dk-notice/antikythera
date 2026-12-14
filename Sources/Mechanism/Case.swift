@@ -1,5 +1,3 @@
-import Foundation
-
 /// The wooden case and what holds each plate in it (step 23a, docs/features/case.md).
 ///
 /// The 2021 model's case is a simple box: its front and back faces are the plates' size, with the

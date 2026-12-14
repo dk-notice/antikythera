@@ -8,7 +8,6 @@
 // (https://archive.nyu.edu/handle/2451/71597). Typed in for the Lettering setting, with the
 // changes listed above each table; no commercial use. See ASSETS.md.
 
-import Foundation
 
 /// IAM2016's English for three of the long inscriptions, line for line as it prints them, keyed
 /// by the code's line numbers (step 27j). Typed as `EnglishLettering.typed` reads them:

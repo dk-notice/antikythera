@@ -286,7 +286,7 @@ and orbits about the point panned to.
   `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismScene.swift`, `Plate.swift`,
   `ControlBar.swift` (the bar), the menus in `AntikytheraApp.swift` (`ViewMenu`, `MechanismMenu`), `CrankKnob.swift` (its crank knob), `SettingsPanel.swift` (the panel), `SavedSettings.swift` (settings kept between launches), `DateKeys.swift` (the keys), `DateEntry.swift` (typed dates),
   `Running.swift`,
-  `Readout.swift`, `LayoutDrawing.swift`, `FrontLayoutDrawing.swift` and `TrainDrawing.swift` (`--layout`),
+  `MomentFromClock.swift` (the clock's date as a moment), `LayoutDrawing.swift`, `FrontLayoutDrawing.swift` and `TrainDrawing.swift` (`--layout`),
   `AboutPanel.swift` (the version, the About panel, `--version`), `ConnectionAudit.swift`
   (`--connections`: [connections.md](connections.md))
 - `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`, `Material.swift`,

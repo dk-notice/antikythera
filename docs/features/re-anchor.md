@@ -95,7 +95,7 @@ date.
 - `Sources/ModernSky/`: `DeltaT`, `SunAndMoon`, `PlanetOrbits`, `SkyMotion`
 - `Sources/AntikytheraApp/Anchoring.swift`: ModernSky's numbers handed to Mechanism
 - `Sources/AntikytheraApp/SettingsPanel.swift` (the Time group), `ControlCommand.swift`
-  (`anchor`), `LaunchOptions.swift` (`--anchor`), `Readout.swift` (`time:`)
+  (`anchor`), `LaunchOptions.swift` (`--anchor`); `Sources/Mechanism/Readout.swift` (`time:`)
 - `Tests/MechanismTests/Data/jpl-sun-moon-modern.csv`: JPL's Sun and Moon for AD 1950–2004,
   fetched by `scripts/fetch-sky.py`
 

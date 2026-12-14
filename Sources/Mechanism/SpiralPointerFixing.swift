@@ -1,5 +1,3 @@
-import Foundation
-
 /// How a spiral pointer is carried on its shaft, as found at the hub end of the Metonic pointer in
 /// Fragment B [ASCE2014 §2.1, Figs. 4–5] (step 35). The shaft ends in a square tip; a head cap of
 /// three stepped cylinders sits on it, the widest a disc cut to two flats; a bracket (a base and

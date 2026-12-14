@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// Carman & Di Cocco's Moon phase device as drawn (step 43, docs/features/moon.md): the gears
 /// that turn the phase sphere when `ReconstructionOptions.MoonPhase.carmanDiCocco` is set.

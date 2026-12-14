@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// The front face as numbers: the radius of every ring of the front dial, where the zodiac's 0°
 /// stands on the plate, which way the Date pointer stands on b1, the pillars on b1, the Strap

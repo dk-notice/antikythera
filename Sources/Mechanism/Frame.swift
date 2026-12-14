@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// The frame the gearing is planted on (step 22): the Main Plate between b1 and the back gearing,
 /// what holds b1 against it, and the spacer under d2. Its depth among the back gears is
