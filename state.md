@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (step 70 done: baked letter outlines, no Foundation or `simd` in Geometry; step 71 next)
+Updated: 2026-12-14 (step 71 done: the Scene module's foundation; step 72 next)
 
 Last workflow retro: 2026-12-13.
 
@@ -42,7 +42,11 @@ Keeping it short without losing anything:
 - Step 70 done: both fonts' outlines baked into Geometry by `scripts/bake-fonts.sh`, the fonts
   kept unshipped in `fonts/`, the labels' as "Antikythera Labels"; Foundation and `simd` out of
   Geometry ([lettering.md](docs/features/lettering.md)).
-- Next: step 71, the Scene module (`docs/plan.md`, batch 10).
+- Step 71 done: a sixth module, Scene, platform-neutral, holding the materials, finishes, age,
+  cut, camera, draw items (its own `Transform`) and the views' choices; `SceneTests`. Split
+  when proposed: over 3,000 lines move in all (recommended, owner OK'd, 2026-12-14); later
+  steps renumbered, batch 11 now 75–79 ([web-core.md](docs/features/web-core.md)).
+- Next: step 72, the parts placed in Scene (`docs/plan.md`, batch 10).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work
@@ -119,11 +123,12 @@ Only what a step in any area must respect, one line each, with who decided and w
 Only the project-wide ones. Each feature's own rules, with the tests that enforce them, are in
 its page's Decisions (`docs/features/`); read the page before changing that feature.
 
-- Mechanism, ModernSky and Geometry import no Foundation, only the C library's math (`Darwin`,
-  `Glibc`, `WASILibc`), so the WebAssembly build stays small (owner, 2026-12-14;
-  `ArchitectureTests`); Geometry uses `VectorMath` on the standard library's SIMD types, not
-  Apple's `simd`. Mechanism's numbers are written out by its `Readout`, not `String(format:)`;
-  Scene follows from its start at step 71.
+- Mechanism, ModernSky, Geometry and Scene import no Foundation, only the C library's math
+  (`Darwin`, `Glibc`, `WASILibc`), so the WebAssembly build stays small (owner, 2026-12-14;
+  `ArchitectureTests`); Geometry and Scene use `VectorMath` on the standard library's SIMD
+  types, not Apple's `simd`, and Scene its own `Transform`. Mechanism's numbers are written out
+  by its `Readout`, not `String(format:)`; a Scene type's text for commands stays in the App
+  (`CutawayText`).
 - Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `Viewer.earliest`,
   `Viewer.latest`); a run's moments are on the millisecond and a crank's on `Crank.momentGrid`.
   A new way of moving the date keeps its moments in range and on a fixed grid: Mechanism's

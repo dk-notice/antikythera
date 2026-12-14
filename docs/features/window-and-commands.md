@@ -283,7 +283,7 @@ and orbits about the point panned to.
 
 - `Sources/AntikytheraApp/`: `AntikytheraMain.swift` (entry), `LaunchOptions.swift`,
   `AntikytheraApp.swift` (window, date label), `MechanismView.swift`, `Viewer.swift`,
-  `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismScene.swift`, `Plate.swift`,
+  `ControlCommand.swift`, `ControlChannel.swift`, `OrbitCamera.swift`, `MechanismScene.swift`,
   `ControlBar.swift` (the bar), the menus in `AntikytheraApp.swift` (`ViewMenu`, `MechanismMenu`), `CrankKnob.swift` (its crank knob), `SettingsPanel.swift` (the panel), `SavedSettings.swift` (settings kept between launches), `DateKeys.swift` (the keys), `DateEntry.swift` (typed dates),
   `Running.swift`,
   `MomentFromClock.swift` (the clock's date as a moment), `LayoutDrawing.swift`, `FrontLayoutDrawing.swift` and `TrainDrawing.swift` (`--layout`),

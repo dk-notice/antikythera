@@ -247,7 +247,7 @@ in Explained, as it is built on step 86 (owner, 2026-12-10).
   To settle: drawing them on the glyphs changes locked markings, so it needs the owner's OK at
   this step's proposal.
 - **91 — Modern aids for the viewer's location** (owner, 2026-12-07); needs 89 (the modern sky)
-  and 88 (glyph hours). A city-level location, typed in or from macOS Location Services, never
+  and 90 (glyph hours). A city-level location, typed in or from macOS Location Services, never
   stored in the repository (it is public). It drives clearly labeled modern aids, not the
   machine: the gearing computes geocentric directions, so no dial or pointer changes with place.
   - Taken: dates and times in the local time zone (cheap); the glyph hours for the viewer's

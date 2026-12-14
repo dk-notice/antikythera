@@ -47,7 +47,7 @@ little is cut.
 
 ## How it works
 
-- **The cut is data** (`Cut`, in the Renderer): a line (b1's axis) and two planes through it, each
+- **The cut is data** (`Cut`, in Scene): a line (b1's axis) and two planes through it, each
   with a normal pointing into the wedge. A point is removed when it is on the normal side of both.
   Equal normals make one plane, a half-section. The App's `Cutaway` turns a kind, an angle and an
   amount open into this; a ray tracer, if one is built, can take the same value.

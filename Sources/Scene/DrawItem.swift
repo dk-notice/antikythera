@@ -20,7 +20,9 @@ public struct DrawItem: Sendable {
     }
 }
 
-/// A mesh the renderer holds, by its place in the renderer's list (`FrameRenderer.upload`).
+/// A mesh the renderer holds, by its place in the renderer's list. Only an upload hands one out
+/// (`FrameRenderer.upload`); a handle made up from a number may index past the list and stop
+/// the app when drawn. Its initializer is public for the Renderer, in another module.
 public struct MeshHandle: Hashable, Sendable {
     public let index: Int
 

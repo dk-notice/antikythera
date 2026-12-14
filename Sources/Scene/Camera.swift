@@ -1,6 +1,6 @@
 /// Where the scene is seen from: a perspective camera looking at a target. Millimeters and
 /// radians, in the mechanism's frame (CLAUDE.md, "Units"). Copied from Lepine, without depth of
-/// field. Its matrices are the Renderer's (`CameraMatrices`), since their depth range is Metal's.
+/// field. Its matrices are the Renderer's (`CameraMatrices.swift`), since their depth range is Metal's.
 public struct Camera: Sendable, Equatable {
     public var position: SIMD3<Float>
     public var target: SIMD3<Float>

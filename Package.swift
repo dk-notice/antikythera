@@ -32,7 +32,8 @@ let package = Package(
         // Reads MechanismTests' JPL data by path.
         .testTarget(name: "ModernSkyTests", dependencies: ["ModernSky"]),
         .testTarget(name: "GeometryTests", dependencies: ["Geometry", "Mechanism"]),
-        // What Scene decides with no GPU: materials, finishes, the evidence view, the cut.
+        // What Scene decides with no GPU: the bronze's age and the cutaway's wedge so far; the
+        // tests of the drawn parts join it when step 72 moves the placing into Scene.
         .testTarget(name: "SceneTests", dependencies: ["Scene", "Geometry", "Mechanism"]),
         // The whole app as `--render`, `--readout` and the control channel run it. Stored
         // reference images are read from References/ by path, not bundled.

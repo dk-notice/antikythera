@@ -103,7 +103,7 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
   is drawn, between Geometry and the Renderer. Its own `Transform` stores the sixteen Floats of
   a part's place and is copied to and from Apple's `simd_float4x4` exactly; until step 72 every
   transform is still built with `simd` in the App, so no part moves by a bit. The camera's
-  matrices stay in the Renderer (`CameraMatrices`), as their depth range is Metal's.
+  matrices stay in the Renderer (`CameraMatrices.swift`), as their depth range is Metal's.
 - **The cut's normals through Geometry's `normalize`** (step 71), not Apple's: in a quarter
   cutaway seen from the side, 313 of 480,000 pixels along edges lying on the cut plane changed,
   by up to 34 of 255, and no test's tolerance noticed. Matching Apple's last bit would mean

@@ -127,7 +127,7 @@ below), after the train and the evidence view have chosen them, never from fixed
 - `Sources/AntikytheraApp/ExplodedView.swift`: the kinds, the layers, the joining parts' ends and the anchors;
   `Ramp.swift`: the amount's text and the movie's ramp, shared with the cutaway ([cutaway-view.md](cutaway-view.md)).
 - `Sources/AntikytheraApp/MechanismScene.swift` (`shownParts`, the Back Cover's bolts),
-  `ScenePart.swift` (`drawnBack`), `FrontGearTrains.swift` (the bar's fork under its own name),
+  `Sources/Scene/ScenePart.swift` (`drawnBack`), `Sources/AntikytheraApp/FrontGearTrains.swift` (the bar's fork under its own name),
   `Sources/Mechanism/Connections.swift` (`barFork`, "Back Plate ledge"), `Trains.swift`
   (one train draws the fork with the bar), `Sources/Renderer/FrameRenderer.swift`
   (`bounds(of:)`; `reach(of:)`, for the tests' swept circles), `Sources/Scene/DrawItem.swift` (`DrawItem.transform` allows a stretch),

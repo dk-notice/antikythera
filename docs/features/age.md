@@ -32,7 +32,7 @@ record names it.
 
 ## How it works
 
-- **A look, not a reconstruction option.** `Age` (Renderer) is a field of `RenderScene`, like
+- **A look, not a reconstruction option.** `Age` (Scene) is a field of `RenderScene`, like
   the occlusion and finishes switches, not of `ReconstructionOptions`: it changes no part, no
   reading and nothing the design lock holds.
 - **Swapped at drawing time.** `FrameRenderer` passes each item's material through

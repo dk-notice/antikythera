@@ -140,8 +140,9 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   `FrontLayout.swift` (the front plates' place); `GearSpec.swift` (n1's tip)
 - `Sources/Geometry/GearShape.swift` (`SpokeLayout.ring`: e4 and the other rings; k2's slot), `PlateShape.swift`,
   `ShaftShape.swift`
-- `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift`; `Viewer.swift`,
-  `ControlCommand.swift`, `LaunchOptions.swift`, `AntikytheraApp.swift` (View → Plates, the label), `EvidenceView.swift` (the label's text)
+- `Sources/AntikytheraApp/MechanismScene.swift`, `Viewer.swift`, `ControlCommand.swift`,
+  `LaunchOptions.swift`, `AntikytheraApp.swift` (View → Plates, the label)
+- `Sources/Scene/Plate.swift`, `EvidenceView.swift` (the label's text)
 - `Sources/Scene/Material.swift` (`paleBronze`)
 
 - Tests: `BackGearMeshTests` (meshing teeth never cross, the uneven train's meshes included,
