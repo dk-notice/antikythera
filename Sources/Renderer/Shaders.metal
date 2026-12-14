@@ -65,7 +65,8 @@ static StudioLight studioLight(float4 position, float3 p, Surface surface, float
 
     // Split-sum specular with Filament's energy compensation for light scattered more than once
     // among the microfacets, which keeps rough metals from going dark.
-    float2 dfg = dfgTable.sample(table, float2(NoV, roughness)).xy;
+    // Level given: inside the studio light's branches WGSL refuses an implicit level (step 69).
+    float2 dfg = dfgTable.sample(table, float2(NoV, roughness), level(0)).xy;
     float3 reflected = mix(dfg.xxx, dfg.yyy, f0);
     float3 energyCompensation = 1 + f0 * (1 / max(dfg.y, 1e-4) - 1);  // a zero entry would give infinity
     float lod = roughness * (frame.prefilteredLevels - 1);

@@ -24,12 +24,6 @@ From an outside review by Gemini (of commit ca73a00), each checked against the c
   `acos(saturate(dot(reflected, toCamera)))`): `saturate` also clamps the low end, so a
   polished part seen at a slant misses occluders farther back and its reflection stays lit.
   Fix: `clamp(…, -1, 1)`; the reference pictures that change are shown to the owner.
-- **The Renderer uses four features WebGPU lacks**, against `CLAUDE.md`'s rule:
-  `address::clamp_to_zero` (`AmbientOcclusion.metal`, use a bounds check); an `rg16Float`
-  storage texture (`StudioEnvironment.swift`, written in `Environment.metal`: use
-  `rgba16Float`); `dfgTable.sample` (`Shaders.metal`) and `maps.sample_compare`
-  (`CastShadows.h`, since step 60) with implicit level of detail inside branches, which WGSL
-  refuses (give the level: the pictures stay the same).
 - **The supersampling passes reuse one occlusion pattern**: the spin and jitter come from the
   half-size pixel, and a pass's shift is a quarter of one, so only the blur averages the
   pattern; `Supersampling.swift`'s comment says the passes smooth it. Fix: add the pass index
