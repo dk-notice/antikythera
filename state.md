@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (step 63 done)
+Updated: 2026-12-13 (Gemini review planned in)
 
 Last workflow retro: 2026-12-12.
 
@@ -27,20 +27,13 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 7 (v0.7), "Ready for release", closed at step 57 when materials and light moved before
-  the release (owner, 2026-12-13). Now: batch 8, "Materials and light" (`v0.8`, steps 58–64);
-  next is step 64, the batch's checks; then batch 9, the release (`v1.0`, step 65)
-  (`docs/plan.md`).
-- Steps 61–63, colors, finishes and age: done ([materials.md](docs/features/materials.md),
-  [finishes.md](docs/features/finishes.md), [age.md](docs/features/age.md)); Used the
-  default (owner, 2026-12-13); shimmer while
-  cranking and the Used look not checked by eye.
-- Steps 59–60, occlusion and shadows: done ([lighting.md](docs/features/lighting.md)); with
-  the finishes, not seen on an M1.
-- Step 58, materials research: done (`docs/research.md`, "Materials and workmanship").
+- Batch 8, "Materials and light" (`v0.8`, steps 58–64): next, two light sessions from
+  Gemini's review of ca73a00 (renderer fixes, hardening), then step 64, the batch's checks;
+  then batch 9, the release (`v1.0`, step 65) (`docs/plan.md`).
+- Steps 58–63 done (`docs/plan.md`'s table); Used the default age (owner, 2026-12-13). Not
+  checked by eye: shimmer while cranking, the Used look; nothing of batch 8 seen on an M1.
 - `v0.7` (M1 and M2) and `v0.7.1` (macOS 15) are GitHub pre-releases, neither yet seen
   running there ([releases.md](docs/features/releases.md)); a failure goes in `docs/bugs.md`.
-- The GPU-error flake stays watched (`docs/bugs.md`).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/step51/`, outside git.
 
 ## Decisions that steer future work
@@ -98,12 +91,12 @@ Only what a step in any area must respect, one line each, with who decided and w
   - Arbor and dial positions: measured where the evidence is clear, chosen where not, each marked
     (step 3).
   - Plates: each can be shown or hidden, to see the gearing.
-- After v1.0: the web version, then Explained (owner, 2026-12-10: `docs/plan.md`, batches 10
-  and 11). Materials and light without ray tracing, age a setting, new or used (owner,
-  2026-12-10), moved before v1.0 (owner, 2026-12-13: batch 8), built on the Mac and ported in
-  the web version's renderer step; the fragments' scans stay after Explained (batch 12). The design locked before v1.0 and the web version, so no part moves once
-  anything is built on it, in place of the second fidelity batch planned earlier that day
-  (owner, 2026-12-12: [design-lock.md](docs/features/design-lock.md)).
+- Batch order (owner, 2026-12-08, 2026-12-10, 2026-12-12, 2026-12-13): `docs/plan.md`,
+  "Order": the design locked, then materials and light (no ray tracing, so the web version
+  lights the same), `v1.0`, the web version, Explained, the scans
+  ([design-lock.md](docs/features/design-lock.md)).
+- License: MIT for the code; the inscription translations' CC BY 4.0 and CC BY-NC 4.0 stated
+  as exceptions in `LICENSE`, the About panel and the README (recommended, owner OK'd, 2026-12-13).
 - Fidelity's bar (owner, 2026-12-12): no blatant errors, then lock the design. Locked: a
   locked item changes only for a blatant error, by the owner's dated decision (`CLAUDE.md`,
   "Fidelity").
@@ -271,6 +264,12 @@ Changes to how we work that aren't specific to this project, to copy back into
   the plan change first (recommended, owner OK'd, 2026-12-12; in `CLAUDE.md` for now).
 - `CLAUDE.md`, "Testing": `scripts/test.sh` with nothing after it, no `| tail`, `;` or `&&`
   (recommended, owner OK'd, 2026-12-12; in `CLAUDE.md` for now).
+
+- Script gaps from Gemini's review (recommended, owner OK'd, 2026-12-13): `guard.py` passes
+  `|| true`, `&`, `xcrun swift test`, and fails open on a `<<\EOF` body with an apostrophe;
+  blocks `commit -am "-n"`. `check-tests.py` misses `Suite/test` in docs and
+  `.enabled(if: false)`; `check-docs.py`, indented fences; `land.py` doesn't fetch first and
+  hides `check_push`'s message.
 
 ## Where things are
 
