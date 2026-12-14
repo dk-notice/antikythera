@@ -57,8 +57,8 @@ readout, the number of parts and meshes, and how long the scene took to build.
 - **WebCore** (`Sources/WebCore/`), a module of the main package, holds the functions JavaScript
   calls. Each is marked `@_expose(wasm)` and `@_cdecl`, which name it in the WebAssembly file's
   exports. On the Mac those marks do nothing, so the module builds there with the rest and
-  `WebCoreTests` run in `scripts/test.sh`. It imports Mechanism, ModernSky, Geometry and Scene,
-  and no Foundation.
+  `WebCoreTests` run in `scripts/test.sh`. It imports Mechanism, Geometry and Scene, and no
+  Foundation; it may import ModernSky (step 77's Re-anchor), and depends on it already.
 - **The wrapper package** (`Web/core/Package.swift`) links WebCore into `core.wasm` as a
   "reactor": a library JavaScript calls into, rather than a program that runs and exits. It is a
   package of its own, so the Mac app's package gains no WebAssembly-only linker flags.
@@ -87,7 +87,7 @@ readout, the number of parts and meshes, and how long the scene took to build.
 
   | Build | Raw | gzip -9 |
   |---|---|---|
-  | `core.wasm`: Mechanism, ModernSky, Geometry, Scene, WebCore | 11.9 MB | 3.24 MB |
+  | `core.wasm`: Mechanism, Geometry, Scene, WebCore | 11.9 MB | 3.24 MB |
   | Step 68's probe, Mechanism and ModernSky only | 10.2 MB | 2.75 MB |
   | Step 68's probe with full Foundation | 61.1 MB | 20.3 MB |
   | An empty Swift program, for scale | 7.2 MB | 1.9 MB |
@@ -122,7 +122,8 @@ readout, the number of parts and meshes, and how long the scene took to build.
 - Checked in Node only. The page was opened by hand in the desktop app's built-in browser, but no check drives a
   browser until step 75.
 - No Re-anchor. Re-anchoring needs the App's `Anchoring` to turn ModernSky's sky into Mechanism's
-  options; step 77 brings it over. ModernSky is linked into the file but nothing calls it yet.
+  options; step 77 brings it over. Nothing in WebCore imports ModernSky yet: it is
+  built with the core, but nothing calls it, so no check runs it in WebAssembly until then.
 - The exports cover what the check and step 75 need: a date as text (not yet a moment on the
   crank's grid), the parts as `MechanismScene.parts` gives them (no labels, exploded view, one
   train or parts filter: steps 76 to 78).

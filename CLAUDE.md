@@ -163,7 +163,7 @@ covers:
 
 Fixed means a session doesn't change it without the owner's OK. One Swift package, seven modules.
 Each may import only the modules above it in this table, and only the frameworks its row allows,
-except ModernSky: it imports no module, and within the package only App and WebCore import it.
+except ModernSky: it imports no module, and within the package only App imports it, and WebCore may (step 77's Re-anchor).
 
 | Module | Folder | Rules |
 |---|---|---|
@@ -172,7 +172,7 @@ except ModernSky: it imports no module, and within the package only App and WebC
 | Geometry | `Sources/Geometry/` | Turns Mechanism's specs into triangle meshes: triangular teeth, plates, pillars, dial rings, spirals, pointers. No Foundation, only the C library's math, as Mechanism, so the web version builds it (owner, 2026-12-10; Foundation and `simd` out since step 70). Letter outlines are baked from the fonts in `fonts/` by `scripts/bake-fonts.sh`, not read from a font file or Core Text (step 70). Meshes are built once, not per frame. |
 | Scene | `Sources/Scene/` | What is drawn, with no platform of its own (step 71): materials, finishes, the bronze's age, the cut, the camera, the draw items and their transforms, and the views' choices (plates shown, the evidence view, the cutaway, each part's finish); every mesh in one numbered list (`MeshList`) that a renderer copies to its GPU, and every part placed for a moment (step 72). No Foundation, only the C library's math, as Mechanism, and not Apple's `simd` (its own `Transform`, Geometry's `VectorMath`), so the web version builds it. |
 | Renderer | `Sources/Renderer/` | Metal: GPU buffers, shaders, lighting, drawing Scene's draw items, rendering offscreen to an image. Adapted from Lepine's renderer. Knows meshes, transforms and materials, and no gear by name. Imports only Foundation, Metal, `simd`, Geometry, Scene, and Core Graphics, ImageIO and UniformTypeIdentifiers for writing images. |
-| WebCore | `Sources/WebCore/` | What JavaScript calls (step 73): the readout, the meshes, the parts placed for a moment and the design manifest, as plain numbers and text through the WebAssembly memory, each input range-checked. Imports Mechanism, ModernSky, Geometry and Scene, and no Foundation, only the C library's math. Built to WebAssembly by `Web/core/`; on the Mac it builds and does nothing. Nothing in the package imports it. |
+| WebCore | `Sources/WebCore/` | What JavaScript calls (step 73): the readout, the meshes, the parts placed for a moment and the design manifest, as plain numbers and text through the WebAssembly memory, each input range-checked. Imports Mechanism, Geometry and Scene, and may import ModernSky; no Foundation, only the C library's math. Built to WebAssembly by `Web/core/`; on the Mac it builds and does nothing. No other module imports it. |
 | App | `Sources/AntikytheraApp/` | The window, the date and crank controls, the camera, the command-line options (`--render`, `--readout`, `--video`, `--control`) and the control channel, and movie writing (AVFoundation). Connects the others; holds no astronomy of its own. |
 
 - **Every action runs without the window** (owner, 2026-12-06). Each thing a user can do in the

@@ -9,11 +9,9 @@ import Testing
     static let moment = CalendarDate("2026-12-14")!.moment
     static let standard: [Int32] = [0, 0, 0, 365, 0, 1, 0, 0]
 
-    @Test func theStandardCodesAreThe2021Model() throws {
-        #expect(try OptionCodes.options(Self.standard, at: Self.moment).get() == .standard)
-    }
-
+    /// Every case compares all eight options, so the standard codes are checked in each.
     @Test func eachCodeChangesOnlyItsOwnOption() throws {
+        #expect(try OptionCodes.options(Self.standard, at: Self.moment).get() == .standard)
         let changed: [(code: Int, value: Int32, expected: ReconstructionOptions)] = [
             (0, 1, ReconstructionOptions(pointerReset: .manual(lastReset: Self.moment))),
             (1, 1, ReconstructionOptions(leapStep: .manual(lastStep: Self.moment))),

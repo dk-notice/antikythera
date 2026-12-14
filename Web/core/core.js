@@ -51,7 +51,10 @@ class Core {
     }
 
     // Builds every mesh; call once before meshes, parts or the manifest.
-    buildScene() { this.#text(this.x.wc_build_scene()); }
+    buildScene() {
+        this.#text(this.x.wc_build_scene());
+        this.#noComplaints();
+    }
 
     meshCount() { return this.x.wc_mesh_count(); }
 
@@ -79,6 +82,7 @@ class Core {
         const all = new Float32Array(this.#copy(4, count * PART_STRIDE * 4));
         const ints = new Int32Array(all.buffer);
         this.#check(this.x.wc_part_names());
+        this.#noComplaints();
         const names = this.#answerText().split('\n');
         const parts = [];
         for (let i = 0; i < count; i++) {
@@ -126,6 +130,16 @@ class Core {
     // first is in `this.output[2]`, and the core can't be called again after it.)
     #check(code) {
         if (code !== 0) throw new CoreError(this.#answerText());
+    }
+
+    // Scene writes to standard error only what it had to leave out (lettering it couldn't
+    // build: `MechanismScene.buildOnce`), so anything there means parts are missing.
+    #noComplaints() {
+        if (this.output[2]) {
+            const complaint = this.output[2];
+            this.output[2] = '';
+            throw new CoreError(complaint.trimEnd());
+        }
     }
 
     #text(code) {

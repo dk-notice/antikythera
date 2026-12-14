@@ -52,13 +52,20 @@ async function load() {
     window.coreTimes = { load: seconds, scene: (performance.now() - built) / 1000 };
 }
 
+// Each mesh's triangle count, read once: copying a mesh out of the core is the slow part.
+const triangleCounts = new Map();
+function triangles(mesh) {
+    if (!triangleCounts.has(mesh)) triangleCounts.set(mesh, core.mesh(mesh).indices.length / 3);
+    return triangleCounts.get(mesh);
+}
+
 function read(date) {
     output.textContent = core.readout(date);
     const parts = core.parts(date);
-    let triangles = 0;
-    for (const mesh of new Set(parts.map(p => p.mesh))) triangles += core.mesh(mesh).indices.length / 3;
+    let total = 0;
+    for (const mesh of new Set(parts.map(p => p.mesh))) total += triangles(mesh);
     scene.textContent = `Scene built in ${window.coreTimes.scene.toFixed(2)} s: ${parts.length} parts drawn with the default plates, ` +
-        `${core.meshCount()} meshes, ${triangles.toLocaleString('en-US')} triangles in the meshes they use.`;
+        `${core.meshCount()} meshes, ${total.toLocaleString('en-US')} triangles in the meshes they use.`;
 }
 
 document.getElementById('form').addEventListener('submit', event => {

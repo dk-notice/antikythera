@@ -26,7 +26,7 @@ public func wcFree(_ pointer: UnsafeMutableRawPointer?) {
 @_expose(wasm, "wc_answer")
 @_cdecl("wc_answer")
 public func wcAnswer() -> UnsafeRawPointer? {
-    Handoff.answer.withUnsafeBytes { $0.baseAddress }
+    UnsafeRawPointer(Handoff.answer.baseAddress)
 }
 
 /// The last answer's length in bytes.

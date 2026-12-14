@@ -1,11 +1,13 @@
 /// How numbers and text cross between Swift and JavaScript (step 73). JavaScript sees only the
 /// WebAssembly file's memory, a flat run of bytes: it writes an input there (in a block it asked
-/// for with `wc_alloc`), calls an export, and reads the answer from the block `result` points
-/// to, `resultLength` bytes long, until the next call replaces it. Every answer is little-endian
+/// for with `wc_alloc`), calls an export, and reads the answer from the block `wc_answer` points
+/// to, `wc_answer_length` bytes long, until the next call replaces it. Every answer is little-endian
 /// 32-bit words (`UInt32`, `Int32`, `Float`) or UTF-8 text, as `wc_*`'s comments say.
 enum Handoff {
-    /// The last answer, kept alive until the next call replaces it.
-    nonisolated(unsafe) static var answer: [UInt8] = []
+    /// The last answer, in a block of its own that stays where it is until the next answer
+    /// frees it: JavaScript reads it by address after the call returns, so it can't live in an
+    /// array, whose bytes Swift promises only inside `withUnsafeBytes`.
+    nonisolated(unsafe) static var answer = UnsafeMutableRawBufferPointer(start: nil, count: 0)
 
     /// The text JavaScript wrote at `pointer`, `length` bytes of UTF-8.
     static func text(at pointer: UnsafeRawPointer?, length: Int32) -> String {
@@ -19,9 +21,16 @@ enum Handoff {
         return (0..<Int(count)).map { pointer.loadUnaligned(fromByteOffset: 4 * $0, as: Int32.self) }
     }
 
+    /// Bytes as the answer, replacing the last one.
+    static func answer(bytes: some Collection<UInt8>) {
+        answer.deallocate()
+        answer = UnsafeMutableRawBufferPointer.allocate(byteCount: bytes.count, alignment: 8)
+        answer.copyBytes(from: bytes)
+    }
+
     /// Text as the answer.
     static func answer(_ text: String) {
-        answer = Array(text.utf8)
+        answer(bytes: Array(text.utf8))
     }
 
     /// Words as the answer: each `UInt32` as it is, each `Float` by its bits, little-endian as
@@ -35,6 +44,6 @@ enum Handoff {
             bytes.append(UInt8(truncatingIfNeeded: word >> 16))
             bytes.append(UInt8(truncatingIfNeeded: word >> 24))
         }
-        answer = bytes
+        answer(bytes: bytes)
     }
 }
