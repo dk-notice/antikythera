@@ -205,8 +205,8 @@ import simd
         #expect(checked >= 60)
     }
 
-    /// What the setting draws, in both arrangements: the three gears, the pin and the stud's two
-    /// lengths, pale as hypothetical parts, with the bridge only where the drum has cheeks; q1,
+    /// What the setting draws, in both arrangements: the three gears, the pin (iron, step 61) and
+    /// the stud's two lengths, pale as hypothetical parts, with the bridge only where the drum has cheeks; q1,
     /// still Fragment C's, nearer the center; no b0; the mean Sun's tube up to the input gear;
     /// the slot gear over the pin gear, both between the disc and the rim's edge.
     @Test(arguments: FrontDial.cylinders)
@@ -215,10 +215,11 @@ import simd
         let items = try SharedScene.get().scene.parts(at: Epoch.moment, options: Self.carman(cylinder))
         func all(_ name: String) -> [DrawItem] { items.filter { $0.name == name }.map(\.item) }
         func depth(_ name: String) throws -> Double { Double(try #require(all(name).first, "\(name)").transform.columns.3.z) }
-        for name in [A.inputGear, A.pinGear, A.slotGear, A.pin] {
+        for name in [A.inputGear, A.pinGear, A.slotGear] {
             #expect(all(name).count == 1 && all(name)[0].material == .paleBronze, "\(name)")
             #expect(Connections.evidence(of: name) == .hypothetical)
         }
+        #expect(all(A.pin).count == 1 && all(A.pin)[0].material == .paleIron && Connections.evidence(of: A.pin) == .hypothetical)
         #expect(all(A.stud).count == 2 && all(A.bridge).count == (cylinder == .arborBehind ? 1 : 0) && all("b0").isEmpty)
         #expect(Connections.evidence(of: A.stud) == .hypothetical && Connections.evidence(of: A.bridge) == .hypothetical)
         #expect(all("q1").count == 1 && all("q1")[0].material == .bronze && Connections.evidence(of: "q1") == .survives)

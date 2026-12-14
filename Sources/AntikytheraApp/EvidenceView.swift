@@ -72,7 +72,7 @@ struct EvidenceView: Equatable {
         case .wood where evidence == .survives: return .wood
         case .engraving where evidence == .survives: return .engraving
         case .engraving: dark = true
-        case .bronze, .paleBronze, .wood, .turnedWood: dark = false
+        case .bronze, .paleBronze, .iron, .paleIron, .wood, .turnedWood: dark = false
         case .darkBronze, .darkPaleBronze: dark = true
         default: return material
         }
@@ -83,12 +83,13 @@ struct EvidenceView: Equatable {
         }
     }
 
-    /// In the Bronze look the pale metals take bronze's shades; everything else (engraving, wood,
+    /// In the Bronze look the pale metals take their metal's shades (pale iron, iron); everything else (engraving, wood,
     /// stones, the spheres) keeps its own, as the plain look draws it.
     static func bronzed(_ material: Material) -> Material {
         switch material {
         case .paleBronze: .bronze
         case .darkPaleBronze: .darkBronze
+        case .paleIron: .iron
         default: material
         }
     }

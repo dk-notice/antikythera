@@ -27,11 +27,13 @@ import Renderer
         var paleReconstructed = 0
         for part in try Self.parts() {
             switch part.item.material {
-            case .bronze, .darkBronze:
+            case .bronze, .darkBronze, .iron:
                 #expect(part.evidence != .hypothetical)
             case .paleBronze, .darkPaleBronze:
                 #expect(part.evidence != .survives)
                 if part.evidence == .reconstructed { paleReconstructed += 1 }
+            case .paleIron:
+                #expect(part.evidence == .hypothetical)
             default: break
             }
         }
@@ -74,7 +76,7 @@ import Renderer
                 #expect(item.material == expected, "\(part.name)")
                 continue
             }
-            let metal: [Material] = [.bronze, .paleBronze, .darkBronze, .darkPaleBronze]
+            let metal: [Material] = [.bronze, .paleBronze, .darkBronze, .darkPaleBronze, .iron, .paleIron]
             guard metal.contains(part.item.material) else {
                 #expect(item.material == part.item.material)  // stones, spheres keep their own
                 continue
@@ -105,12 +107,25 @@ import Renderer
             let expected: Material = switch part.item.material {
             case .paleBronze: .bronze
             case .darkPaleBronze: .darkBronze
+            case .paleIron: .iron
             default: part.item.material
             }
             #expect(item.material == expected, "\(part.name)")
         }
         #expect(parts.contains { $0.item.material == .paleBronze } && parts.contains { $0.item.material == .darkPaleBronze })
-        #expect(!bronzed.contains { $0.material == .paleBronze || $0.material == .darkPaleBronze })
+        #expect(!bronzed.contains { $0.material == .paleBronze || $0.material == .darkPaleBronze || $0.material == .paleIron })
+    }
+
+    /// Every pin is iron, pale only where it is hypothetical (step 61), and nothing else is: the
+    /// k1 pin survives, the pillars' pins are reconstructed, the planets' pins hypothetical.
+    @Test func pinsAndOnlyPinsAreIron() throws {
+        let parts = try Self.parts()
+        for part in parts {
+            let iron = part.item.material == .iron || part.item.material == .paleIron
+            #expect(iron == ScenePart.isPin(part.name), "\(part.name)")
+            if iron { #expect((part.item.material == .paleIron) == (part.evidence == .hypothetical), "\(part.name)") }
+        }
+        for name in ["k1 pin", "long pillar pin", "Mars pin"] { #expect(parts.contains { $0.name == name }, "\(name)") }
     }
 
     /// The inscriptions' restored letters are drawn in the Bronze and By Evidence looks, one part
