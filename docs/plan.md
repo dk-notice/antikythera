@@ -152,6 +152,10 @@ views are in use (`docs/ideas.md`).
   as a reference picture is, not taken as a bug. The gear and part labels use the system font
   DIN Condensed (`GearLabelShape.fontName`), which can't be shipped: the web build needs a
   bundled, openly licensed font (the owner's OK; labels aren't in the manifest).
+  Owner asked (2026-12-13), not yet agreed: NormStroke (github.com/octycs/norm-stroke, CC0,
+  ISO 3098 Type B technical lettering) as that font. To settle: it is single-stroke, so its
+  centerlines must be stroked into outlines for the inlaid labels; whether its glyphs cover
+  "·" and the labels' other characters; how it reads at the labels' 0.6 to 1.0 mm.
   `Triangulation`'s fallback ear can come out inverted on a near-flat reflex corner, more
   likely with raw font outlines: check it then.
 - **68 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
