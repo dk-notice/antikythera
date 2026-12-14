@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import AntikytheraApp
 import Mechanism
-import Scene
+@testable import Scene
 import Renderer
 import simd
 
@@ -24,8 +24,8 @@ import simd
     ]
 
     /// A part's box in the world: its mesh's box turned and moved by its transform.
-    static func box(_ part: ScenePart, _ renderer: FrameRenderer) -> (min: SIMD3<Double>, max: SIMD3<Double>) {
-        let b = renderer.bounds(of: part.item.mesh)
+    static func box(_ part: ScenePart, _ meshes: MeshList) -> (min: SIMD3<Double>, max: SIMD3<Double>) {
+        let b = meshes.bounds(of: part.item.mesh)
         let corners = (0..<8).map { i in
             part.item.matrix * SIMD4<Float>(i & 1 == 0 ? b.min.x : b.max.x, i & 2 == 0 ? b.min.y : b.max.y, i & 4 == 0 ? b.min.z : b.max.z, 1)
         }
@@ -38,10 +38,10 @@ import simd
     /// its own axis (`FrameRenderer.reach`): a box alone overstates a turned gear at its corners.
     /// Both hold the part: a spiral pointer slides through its axis as it turns, so its circle
     /// is far too big, and its box counts.
-    static func sweptBox(_ part: ScenePart, _ renderer: FrameRenderer) -> (min: SIMD3<Double>, max: SIMD3<Double>) {
-        let box = Self.box(part, renderer), t = part.item.matrix
+    static func sweptBox(_ part: ScenePart, _ meshes: MeshList) -> (min: SIMD3<Double>, max: SIMD3<Double>) {
+        let box = Self.box(part, meshes), t = part.item.matrix
         guard abs(t.columns.2.x) < 1e-4, abs(t.columns.2.y) < 1e-4 else { return box }
-        let reach = Double(renderer.reach(of: part.item.mesh) * simd_length(t.columns.0))
+        let reach = Double(meshes.reach(of: part.item.mesh) * simd_length(t.columns.0))
         let x = Double(t.columns.3.x), y = Double(t.columns.3.y)
         return (simd_max(box.min, SIMD3(x - reach, y - reach, box.min.z)), simd_min(box.max, SIMD3(x + reach, y + reach, box.max.z)))
     }
@@ -116,7 +116,7 @@ import simd
             let turning = Set(Connections.all(options).filter { $0.drive != .fixed }.map(\.part))
                 .subtracting(["a1", "crank axle", "crank knob"])
             for part in parts where turning.contains(part.name) {
-                let box = Self.sweptBox(part, renderer)
+                let box = Self.sweptBox(part, scene.meshes)
                 compared += 1
                 for piece in wood {
                     let reach = piece.depth(in: box, clearance: Self.clearance)
@@ -131,11 +131,11 @@ import simd
         let (renderer, scene) = try SharedScene.get()
         let catches = scene.parts(at: Epoch.moment, plates: [.backCover], options: .standard).filter { $0.name.hasPrefix("Back Cover catch") }
         #expect(catches.count == 8, "each of the four catches in two pieces: its bearing, and its button and bolt")
-        let catchBoxes = catches.map { Self.box($0, renderer) }
+        let catchBoxes = catches.map { Self.box($0, scene.meshes) }
         var frontmost = -Double.infinity, backmost = Double.infinity, besideACatch = 0, besideTheSlope = 0
         for (_, parts) in Self.partsAtEveryDate(scene) {
             for part in parts where !Self.coverParts.contains(part.name) {
-                let b = Self.box(part, renderer)
+                let b = Self.box(part, scene.meshes)
                 frontmost = max(frontmost, b.max.z)
                 backmost = min(backmost, b.min.z)
                 // The molding's wall slopes in under its hollow (step 40): a part on the
@@ -163,13 +163,13 @@ import simd
         // towards the pointers (step 25c), so they are 0.05 mm nearer than the face.
         let letters = try #require(scene.parts(at: Epoch.moment, plates: [.backCover], options: .standard)
             .first { $0.name == "Back Cover Inscription" })
-        let lettersGap = backmost - Self.box(letters, renderer).max.z
+        let lettersGap = backmost - Self.box(letters, scene.meshes).max.z
         #expect(lettersGap >= Self.clearance - 0.05 - 1e-4, "the Back Cover Inscription \(lettersGap) mm from the deepest back part")
         // The Front Cover Inscription's letters stand 0.05 mm proud of the cover's outside face
         // (step 26b), set into it, and behind the molding's lip, so nothing in front reaches them.
         let front = try #require(scene.parts(at: Epoch.moment, plates: [.frontCover], options: .standard)
             .first { $0.name == "Front Cover Inscription" })
-        let frontBox = Self.box(front, renderer)
+        let frontBox = Self.box(front, scene.meshes)
         #expect(frontBox.min.z < Case.frontCoverSpan.upperBound && frontBox.min.z > Case.frontCoverSpan.lowerBound,
                 "the Front Cover Inscription's back at \(frontBox.min.z), not set into the cover")
         #expect(abs(frontBox.max.z - (Case.frontCoverSpan.upperBound + 0.05)) < 1e-3, "the letters' face at \(frontBox.max.z)")
@@ -185,7 +185,7 @@ import simd
         let plateBack = BackLayout.backPlateBack
         for spiral in [BackDialLayout.metonic, BackDialLayout.saros] {
             func box(_ name: String) throws -> (min: SIMD3<Double>, max: SIMD3<Double>) {
-                Self.box(try #require(parts.first { $0.name == name }, "\(name) isn't drawn"), renderer)
+                Self.box(try #require(parts.first { $0.name == name }, "\(name) isn't drawn"), scene.meshes)
             }
             let cap = try box(Connections.pointerHeadCap(spiral.name)), bracket = try box(Connections.pointerBracket(spiral.name))
             let pointer = try box(Connections.pointer(spiral.name)), pin = try box(Connections.pointerBracketPin(spiral.name))

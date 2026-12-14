@@ -1,8 +1,5 @@
 import Geometry
 import Mechanism
-import Scene
-import Renderer
-import simd
 
 /// The gearing on b1's front, placed for a moment: the pillars and the Strap; the gears of the
 /// Dragon Hand's, Mercury's and Venus's trains (`FrontGearing`); the arbors, the pin gears' disks
@@ -21,7 +18,7 @@ import simd
 /// reconstructed from their holes and bronze too (step 36). The Dragon Hand's train
 /// is drawn only when the hand is fitted.
 @MainActor
-struct FrontGearTrains {
+public struct FrontGearTrains {
     private struct Part {
         let mesh: MeshHandle
         let z: Double
@@ -56,7 +53,7 @@ struct FrontGearTrains {
     /// On the central axis, still or turning: drawn unturned.
     private let tubes: [(tube: FrontGearLayout.Tube, part: Part)]
 
-    init(renderer: FrameRenderer) throws {
+    init(meshes: MeshList) throws {
         // A superior planet's slot gear has its slot cut along tooth 0; its pin gear is a solid
         // disc, so the pin near its rim stands on metal (step 7e).
         let slotGears = Dictionary(uniqueKeysWithValues: FrontGearing.superiorPlanets.map { (FrontGearing.superiorTrain($0).slotGear, $0) })
@@ -68,12 +65,12 @@ struct FrontGearTrains {
             if let planet = slotGears[spec.label] {
                 // A slot gear on its stud's hub would have a bore for the hub (none since step 39).
                 let bore = CircularPlateLayout.pinGearIsOnHub(planet) ? nil : CircularPlateLayout.studHubRadius(planet)
-                mesh = try renderer.upload(GearShape.mesh(for: spec, slot: CircularPlateLayout.slot(planet),
+                mesh = try meshes.add(GearShape.mesh(for: spec, slot: CircularPlateLayout.slot(planet),
                                                           width: CircularPlateLayout.slotWidth, bore: bore))
                 outline = GearShape.outline(for: spec, slot: CircularPlateLayout.slot(planet), width: CircularPlateLayout.slotWidth, bore: bore)
             } else if spec.label == "r1" {
                 // Fragment D's gear has a square hole for its arbor's squared end (step 36).
-                mesh = try renderer.upload(FragmentDShape.gear(spec))
+                mesh = try meshes.add(FragmentDShape.gear(spec))
                 outline = FragmentDShape.gearOutline(spec)
             } else {
                 let spokes = pinGears[spec.label].map { planet in
@@ -90,11 +87,11 @@ struct FrontGearTrains {
                     let half = FrontGearLayout.fixedPipeSquare / 2
                     holed.holes.append(Outline.rectangle(minX: -half, maxX: half, minY: -half, maxY: half).reversed())
                     outline = holed
-                    mesh = try renderer.upload(Extrusion.mesh(of: outline, thickness: spec.thickness))
+                    mesh = try meshes.add(Extrusion.mesh(of: outline, thickness: spec.thickness))
                 } else {
                     // A gear on the central axis has a hole for its tube (step 32).
                     let bore = FrontGearLayout.centralBore(of: spec.label)
-                    mesh = try renderer.upload(GearShape.mesh(for: spec, spokes: spokes, bore: bore))
+                    mesh = try meshes.add(GearShape.mesh(for: spec, spokes: spokes, bore: bore))
                     outline = GearShape.outline(for: spec, spokes: spokes, bore: bore)
                 }
             }
@@ -115,7 +112,7 @@ struct FrontGearTrains {
         self.gearFaces = gearFaces
         // r1's arbor is Fragment D's, drawn with its pin and rivets below.
         arbors = try FrontGearLayout.arbors.filter { $0.name != "r1" }.map { arbor in
-            (arbor, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.radius(ofArbor: arbor.name),
+            (arbor, Part(mesh: try meshes.add(ShaftShape.mesh(radius: FrontGearLayout.radius(ofArbor: arbor.name),
                                                                    length: arbor.span.upperBound - arbor.span.lowerBound)),
                          z: (arbor.span.lowerBound + arbor.span.upperBound) / 2, material: .paleBronze, name: Connections.arbor(arbor.name)))
         }
@@ -127,20 +124,20 @@ struct FrontGearTrains {
             let disk = planet == .venus
                 ? FragmentDShape.disk(radius: FrontGearLayout.diskRadius(planet), thickness: diskLayer.thickness)
                 : RingShape.mesh(inner: FrontGearLayout.arborRadius, outer: FrontGearLayout.diskRadius(planet), thickness: diskLayer.thickness)
-            disks[planet] = Part(mesh: try renderer.upload(disk),
+            disks[planet] = Part(mesh: try meshes.add(disk),
                                  z: FrontGearLayout.middle(of: diskLayer), material: planet == .venus ? .bronze : .paleBronze,
                                  name: Connections.planetPart(planet, "disk"))
             // The pin reaches from the disk's back face to the follower's.
             let from = FrontGearLayout.middle(of: followerLayer) - followerLayer.thickness / 2
             let to = FrontGearLayout.middle(of: diskLayer) - diskLayer.thickness / 2
-            pins[planet] = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.pinRadius, length: to - from)),
+            pins[planet] = Part(mesh: try meshes.add(ShaftShape.mesh(radius: FrontGearLayout.pinRadius, length: to - from)),
                                 z: (from + to) / 2, material: .paleBronze, name: Connections.planetPart(planet, "pin"))
             let follower = FrontGearLayout.follower(planet)
             let tube: FrontGearLayout.Tube = planet == .venus ? .venus : .mercury
             followers[planet] = (
-                Part(mesh: try renderer.upload(FollowerShape.arm(follower, thickness: followerLayer.thickness)),
+                Part(mesh: try meshes.add(FollowerShape.arm(follower, thickness: followerLayer.thickness)),
                      z: FrontGearLayout.middle(of: followerLayer), material: .paleBronze, name: Connections.planetPart(planet, "follower")),
-                Part(mesh: try renderer.upload(FollowerShape.hub(follower, tubeRadius: FrontGearLayout.tubeRadius(tube),
+                Part(mesh: try meshes.add(FollowerShape.hub(follower, tubeRadius: FrontGearLayout.tubeRadius(tube),
                                                                  thickness: followerLayer.thickness)),
                      z: FrontGearLayout.middle(of: followerLayer), material: .paleBronze, name: Connections.planetPart(planet, "follower")))
         }
@@ -149,9 +146,9 @@ struct FrontGearTrains {
         self.followers = followers
         // Fragment D's arbor and the three rivets survive: bronze. Its cross pin is reconstructed
         // from the hole. All three are built at their depths, so they are placed at z = 0.
-        r1Arbor = Part(mesh: try renderer.upload(FragmentDShape.arbor()), z: 0, material: .bronze, name: Connections.arbor("r1"))
-        r1Pin = Part(mesh: try renderer.upload(FragmentDShape.pin()), z: 0, material: .bronze, name: Connections.r1ArborPin)
-        r1Rivets = Part(mesh: try renderer.upload(FragmentDShape.rivets()), z: 0, material: .bronze, name: Connections.venusDiskRivet)
+        r1Arbor = Part(mesh: try meshes.add(FragmentDShape.arbor()), z: 0, material: .bronze, name: Connections.arbor("r1"))
+        r1Pin = Part(mesh: try meshes.add(FragmentDShape.pin()), z: 0, material: .bronze, name: Connections.r1ArborPin)
+        r1Rivets = Part(mesh: try meshes.add(FragmentDShape.rivets()), z: 0, material: .bronze, name: Connections.venusDiskRivet)
 
         // The pillars: the full section up to the shoulder the plate sits on, then a tenon through
         // the plate, its end pierced for the retaining pin that holds the plate down
@@ -160,14 +157,14 @@ struct FrontGearTrains {
         let longCount = FrontLayout.longPillars.count
         pillars = try (FrontLayout.longPillars + FrontLayout.shortPillars).enumerated().map { index, pillar in
             let name = index < longCount ? "long pillar" : "short pillar"
-            let body = try renderer.upload(PlateShape.mesh(minX: -pillar.width / 2, maxX: pillar.width / 2, minY: -pillar.depth / 2,
+            let body = try meshes.add(PlateShape.mesh(minX: -pillar.width / 2, maxX: pillar.width / 2, minY: -pillar.depth / 2,
                                                            maxY: pillar.depth / 2, thickness: pillar.shoulderHeight))
             let tenonHeight = pillar.height - pillar.shoulderHeight
-            let tenon = try renderer.upload(PiercedLugShape.mesh(baseLength: pillar.tenonDepth, topLength: pillar.tenonDepth,
+            let tenon = try meshes.add(PiercedLugShape.mesh(baseLength: pillar.tenonDepth, topLength: pillar.tenonDepth,
                                                                  depth: pillar.tenonWidth, height: tenonHeight,
                                                                  holeDiameter: FrontLayout.pillarPinHole,
                                                                  holeHeight: pillar.pinHoleHeight - pillar.shoulderHeight))
-            let pin = try renderer.upload(ShaftShape.crosswise(radius: FrontLayout.pillarPinDiameter / 2, length: pillar.pinLength))
+            let pin = try meshes.add(ShaftShape.crosswise(radius: FrontLayout.pillarPinDiameter / 2, length: pillar.pinLength))
             return (pillar.position, [Part(mesh: body, z: b1Front + pillar.shoulderHeight / 2, material: .bronze, name: name),
                                       Part(mesh: tenon, z: b1Front + pillar.shoulderHeight + tenonHeight / 2, material: .bronze,
                                            name: name),
@@ -177,13 +174,13 @@ struct FrontGearTrains {
         // The Strap has a hole over the end of r1's arbor, whose tip and pin end inside it, and
         // Fragment D's plate (bronze) the round hole the arbor turns in (step 36).
         let r1 = FrontGearLayout.center(of: "r1")
-        strap = Part(mesh: try renderer.upload(Self.strapMesh(holeOver: r1)),
+        strap = Part(mesh: try meshes.add(Self.strapMesh(holeOver: r1)),
                      z: FrontGearLayout.strapMiddle, material: .paleBronze, name: "Strap")
-        dPlate = Part(mesh: try renderer.upload(Self.dPlateMesh(bearingAt: r1)),
+        dPlate = Part(mesh: try meshes.add(Self.dPlateMesh(bearingAt: r1)),
                       z: FrontGearLayout.middle(of: .dPlate), material: .bronze, name: "D-plate")
         let engraved = BackDialPointers.engravingDepth
         dPlateLetters = try Dictionary(uniqueKeysWithValues: LetteringLanguage.allCases.map { language in
-            (language, Part(mesh: try renderer.upload(LetteringShape.mesh([FragmentD.letters(language)], depth: engraved)),
+            (language, Part(mesh: try meshes.add(LetteringShape.mesh([FragmentD.letters(language)], depth: engraved)),
                             // Sunk into the face but for 0.01 mm, half the hair between the
                             // plate and the Strap soldered over it (step 38; until then they
                             // stood 0.05 mm proud, as the dials' engraving does).
@@ -192,60 +189,60 @@ struct FrontGearTrains {
         })
         let barLayer = FrontGearLayout.Layer.meanSunBar
         let hubRadius = FrontGearLayout.tubeRadius(.meanSun) + 1.0  // chosen (step 7c)
-        bar = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -FrontGearLayout.barWidth / 2, maxX: FrontGearLayout.barWidth / 2,
+        bar = Part(mesh: try meshes.add(PlateShape.mesh(minX: -FrontGearLayout.barWidth / 2, maxX: FrontGearLayout.barWidth / 2,
                                                              minY: hubRadius - 0.5, maxY: FrontGearLayout.barFork.along.lowerBound,
                                                              thickness: barLayer.thickness)),
                    z: FrontGearLayout.middle(of: barLayer), material: .paleBronze, name: "mean Sun bar")
-        barHub = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.tubeRadius(.meanSun), outer: hubRadius,
+        barHub = Part(mesh: try meshes.add(RingShape.mesh(inner: FrontGearLayout.tubeRadius(.meanSun), outer: hubRadius,
                                                                thickness: barLayer.thickness)),
                       z: FrontGearLayout.middle(of: barLayer), material: .paleBronze, name: "mean Sun bar")
         // The bar's end: a cheek either side of the block and the piece joining them over its
         // top, built at their depths (placed at z = 0). The pin, lost, is reconstructed from
         // the block's hole: bronze, as the pillars' pins.
-        barFork = Part(mesh: try renderer.upload(MeanSunBarShape.fork()), z: 0, material: .paleBronze, name: Connections.barFork)
-        barPin = Part(mesh: try renderer.upload(ShaftShape.crosswise(radius: FrontGearLayout.barPinDiameter / 2,
+        barFork = Part(mesh: try meshes.add(MeanSunBarShape.fork()), z: 0, material: .paleBronze, name: Connections.barFork)
+        barPin = Part(mesh: try meshes.add(ShaftShape.crosswise(radius: FrontGearLayout.barPinDiameter / 2,
                                                                      length: FrontGearLayout.barPinLength)),
                       z: FrontGearLayout.barPinMiddle, material: .bronze, name: Connections.barPin)
         // Spoke D's block survives: bronze. Its length runs along the spoke, its hole across.
         let size = FrontGearLayout.blockSize, hole = FrontGearLayout.blockHole
-        block = Part(mesh: try renderer.upload(PiercedLugShape.mesh(baseLength: size.length, topLength: size.topLength, depth: size.depth,
+        block = Part(mesh: try meshes.add(PiercedLugShape.mesh(baseLength: size.length, topLength: size.topLength, depth: size.depth,
                                                                     height: size.height, holeDiameter: hole.diameter,
                                                                     holeHeight: hole.height)),
                      z: b1Front + size.height / 2, material: .bronze, name: "pierced block")
         // b1's central disk and its rivets, and Spoke C's flat, survive: bronze. The bracket
         // and Mercury's pipe are part of hypothetical trains: pale.
         let disk = FrontGearLayout.centralDiskThickness, rivetHeight = FrontGearLayout.stackBottom - b1Front
-        centralDisk = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.centralDiskHole,
+        centralDisk = Part(mesh: try meshes.add(RingShape.mesh(inner: FrontGearLayout.centralDiskHole,
                                                                     outer: FrontGearLayout.centralDiskRadius, thickness: disk)),
                            z: b1Front + disk / 2, material: .bronze, name: "central disk")
-        spokeRivet = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.spokeRivetRadius, length: rivetHeight)),
+        spokeRivet = Part(mesh: try meshes.add(ShaftShape.mesh(radius: FrontGearLayout.spokeRivetRadius, length: rivetHeight)),
                           z: b1Front + rivetHeight / 2, material: .bronze, name: "spoke rivet")
         let flat = FrontGearLayout.flat(onSpoke: 2)
-        spokeCFlat = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -flat.width / 2, maxX: flat.width / 2, minY: -flat.length / 2,
+        spokeCFlat = Part(mesh: try meshes.add(PlateShape.mesh(minX: -flat.width / 2, maxX: flat.width / 2, minY: -flat.length / 2,
                                                                     maxY: flat.length / 2, thickness: flat.height)),
                           z: b1Front + flat.height / 2, material: .bronze, name: "raised flat area")
         // The ring Spoke C's hole sits in is wider than the spoke: its two sides show, from the
         // back of b1 to 0.6 mm below its front [FJ2012 §2.6] (step 36).
         let ring = GearSpec.spokeCRing, ringDepth = GearSpec.b1.thickness - ring.belowFront
-        spokeCRing = Part(mesh: try renderer.upload(GearShape.ringEars(radius: ring.diameter / 2, spokeWidth: GearSpec.b1.spokeWidth(2),
+        spokeCRing = Part(mesh: try meshes.add(GearShape.ringEars(radius: ring.diameter / 2, spokeWidth: GearSpec.b1.spokeWidth(2),
                                                                        thickness: ringDepth)),
                           z: -b1Front + ringDepth / 2, material: .bronze, name: "Spoke C bearing ring")
         let bracket = FrontGearLayout.venusBracket
         let side = bracket.postSide / 2, postLength = bracket.postSpan.upperBound - bracket.postSpan.lowerBound
-        bracketPost = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -side, maxX: side, minY: -side, maxY: side, thickness: postLength)),
+        bracketPost = Part(mesh: try meshes.add(PlateShape.mesh(minX: -side, maxX: side, minY: -side, maxY: side, thickness: postLength)),
                            z: (bracket.postSpan.lowerBound + bracket.postSpan.upperBound) / 2, material: .paleBronze, name: "Venus bracket")
         let armWidth = bracket.armWidth / 2
-        bracketArm = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -armWidth, maxX: armWidth, minY: bracket.arm.lowerBound,
+        bracketArm = Part(mesh: try meshes.add(PlateShape.mesh(minX: -armWidth, maxX: armWidth, minY: bracket.arm.lowerBound,
                                                                     maxY: bracket.arm.upperBound,
                                                                     thickness: bracket.armSpan.upperBound - bracket.armSpan.lowerBound)),
                           z: (bracket.armSpan.lowerBound + bracket.armSpan.upperBound) / 2, material: .paleBronze, name: "Venus bracket")
         let pipe = FrontGearLayout.mercuryPipe
-        mercuryPipe = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.arborRadius, outer: FrontGearLayout.pipeRadius,
+        mercuryPipe = Part(mesh: try meshes.add(RingShape.mesh(inner: FrontGearLayout.arborRadius, outer: FrontGearLayout.pipeRadius,
                                                                     thickness: pipe.span.upperBound - pipe.span.lowerBound)),
                            z: (pipe.span.lowerBound + pipe.span.upperBound) / 2, material: .paleBronze, name: "Mercury pipe")
         var tubes = try [FrontGearLayout.Tube.mercury, .venus].map { tube in
             let from = FrontGearLayout.tubeStart(tube), to = FrontDial.armMiddle(tube == .mercury ? "mercury" : "venus")
-            return (tube, Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.tubeBore(tube),
+            return (tube, Part(mesh: try meshes.add(RingShape.mesh(inner: FrontGearLayout.tubeBore(tube),
                                                                         outer: FrontGearLayout.tubeRadius(tube), thickness: to - from)),
                                z: (from + to) / 2, material: .paleBronze, name: Connections.tube(tube)))
         }
@@ -253,8 +250,8 @@ struct FrontGearTrains {
         // square on to its end, the square's sides along x and y, square to the plate (step 46).
         let bore = FrontGearLayout.tubeBore(.fixed), squared = FrontGearLayout.fixedPipeSquareStart
         let back = FrontGearLayout.tubeStart(.fixed), front = FrontGearLayout.fixedTubeEnd
-        let round = try renderer.upload(RingShape.mesh(inner: bore, outer: FrontGearLayout.fixedPipeRadius, thickness: squared - back))
-        let square = try renderer.upload(RingShape.square(side: FrontGearLayout.fixedPipeSquare, inner: bore, thickness: front - squared))
+        let round = try meshes.add(RingShape.mesh(inner: bore, outer: FrontGearLayout.fixedPipeRadius, thickness: squared - back))
+        let square = try meshes.add(RingShape.square(side: FrontGearLayout.fixedPipeSquare, inner: bore, thickness: front - squared))
         tubes += [(.fixed, Part(mesh: round, z: (back + squared) / 2, material: .bronze, name: Connections.tube(.fixed))),
                   (.fixed, Part(mesh: square, z: (squared + front) / 2, material: .bronze, name: Connections.tube(.fixed)))]
         self.tubes = tubes

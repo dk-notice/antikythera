@@ -64,9 +64,8 @@ enum AntikytheraMain {
     @MainActor
     static func designManifest() -> Int32 {
         do {
-            let renderer = try FrameRenderer()
-            let scene = try MechanismScene(renderer: renderer)
-            print(DesignManifest.text(DesignManifest.tables(renderer: renderer, scene: scene)), terminator: "")
+            let scene = try MechanismScene()
+            print(DesignManifest.text(of: scene), terminator: "")
             return 0
         } catch {
             report(error)
@@ -101,7 +100,7 @@ enum AntikytheraMain {
         if options.date == nil { options.date = CalendarDate(options.moment) }
         do {
             let renderer = try renderer ?? FrameRenderer()
-            let scene = try scene ?? MechanismScene(renderer: renderer)
+            let scene = try scene ?? MechanismScene()
             let image = try frame(options, width: width, height: height, renderer: renderer, scene: scene)
             let url = URL(fileURLWithPath: path)
             let moment = options.moment
@@ -124,7 +123,7 @@ enum AntikytheraMain {
     static func video(_ movie: Movie, _ options: LaunchOptions) async -> Int32 {
         do {
             let renderer = try FrameRenderer()
-            let scene = try MechanismScene(renderer: renderer)
+            let scene = try MechanismScene()
             print("Writing \(movie.summary) to \(movie.path)")
             let step = max(1, movie.frameCount / 10)
             try await movie.write(scene: scene, renderer: renderer, plates: options.plates,
@@ -150,7 +149,7 @@ enum AntikytheraMain {
                       scene: MechanismScene? = nil, passes: Int = Supersampling.stillPasses) throws -> OffscreenImage {
         precondition(scene == nil || renderer != nil, "a scene is drawn by the renderer it was built over")
         let renderer = try renderer ?? FrameRenderer()
-        let scene = try scene ?? MechanismScene(renderer: renderer)
+        let scene = try scene ?? MechanismScene()
         let moment = options.moment
         var drawn = scene.scene(at: moment, camera: OrbitCamera(options.view).camera, plates: options.plates,
                                 options: options.reconstruction(at: moment), evidence: options.evidence, train: options.train,

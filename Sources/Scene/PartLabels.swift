@@ -1,8 +1,5 @@
 import Geometry
 import Mechanism
-import Scene
-import Renderer
-import simd
 
 /// The plates' and brackets' labels (step 20c, docs/features/labels.md): each part in
 /// `PartLabel.parts` stamped on the faces that look onto the gearing, its text from Mechanism,
@@ -14,7 +11,7 @@ import simd
 /// to within `reach` of the face, in the face's frame, at two moments and with each set of options
 /// that changes which parts are drawn, so a part that only some settings draw is kept clear of too.
 @MainActor
-final class PartLabels {
+public final class PartLabels {
     /// How near a face another part must come to count as standing on it: more than the label's
     /// inlay reaches either way (`GearLabelShape.thickness`), less than the narrowest gap between
     /// layers.
@@ -23,7 +20,7 @@ final class PartLabels {
     /// is seen from: about the depth of the gearing on b1's front.
     static let view: Float = 20  // millimeters; chosen (step 20c)
     /// The settings that change which parts are drawn, besides the defaults.
-    nonisolated static let optionSets: [ReconstructionOptions] = [
+    public nonisolated static let optionSets: [ReconstructionOptions] = [
         .standard,
         ReconstructionOptions(calendarRing: .lunar354),
         ReconstructionOptions(moonPhase: .carmanDiCocco(sunDistanceInMoonDistances: ReconstructionOptions.aristarchusDistanceRatio)),
@@ -48,7 +45,7 @@ final class PartLabels {
         let round: Bool
     }
 
-    private let renderer: FrameRenderer
+    private let meshes: MeshList
     /// Every part drawn with the given settings at a moment, with the given plates shown.
     private let scene: Scene
     /// Each labeled part's label mesh, by the part's mesh; nil until built.
@@ -58,8 +55,8 @@ final class PartLabels {
 
     typealias Scene = (Moment, ReconstructionOptions, Set<Plate>) -> [ScenePart]
 
-    init(renderer: FrameRenderer, scene: @escaping Scene) {
-        self.renderer = renderer
+    init(meshes: MeshList, scene: @escaping Scene) {
+        self.meshes = meshes
         self.scene = scene
     }
 
@@ -69,10 +66,10 @@ final class PartLabels {
         return built?[partMesh]
     }
 
-    /// Every label fitted and uploaded. A label the GPU can't take is left off, as a gear's is.
+    /// Every label fitted and built. A label whose mesh is refused is left off, as a gear's is.
     private func build() {
-        fitted = Self.fit(renderer: renderer, scene: scene)
-        var meshes: [MeshHandle: MeshHandle] = [:]
+        fitted = Self.fit(meshes: meshes, scene: scene)
+        var inlays: [MeshHandle: MeshHandle] = [:]
         // In the order fitted, not the dictionary's, which changes from process to process: the
         // label meshes get the same handles on every launch.
         let groups = Dictionary(grouping: fitted, by: \.mesh)
@@ -81,17 +78,17 @@ final class PartLabels {
             let labels = groups[mesh]!
             // Each face's labels at that face's own depth, so a mesh not centered on z = 0 still
             // carries them on its faces.
-            let bounds = renderer.bounds(of: mesh)
+            let bounds = meshes.bounds(of: mesh)
             let inlay = GearLabelShape.mesh(labels.map { ($0.seenFromBack, $0.label) }, front: Double(bounds.max.z), back: Double(bounds.min.z))
-            if let handle = try? renderer.upload(inlay) {
-                meshes[mesh] = handle
+            if let handle = try? meshes.add(inlay) {
+                inlays[mesh] = handle
             }
         }
-        built = meshes
+        built = inlays
     }
 
     /// The labels fitted to every labeled part's faces.
-    static func fit(renderer: FrameRenderer, scene: Scene) -> [Fitted] {
+    static func fit(meshes: MeshList, scene: Scene) -> [Fitted] {
         // Every drawn part, at each moment and with each set of options: each snapshot is measured
         // in the labeled part's frame at that same moment, as a plate turning with b1 carries
         // what stands on it round with it.
@@ -99,13 +96,7 @@ final class PartLabels {
         // The parts the plate switches show and hide: none hides a label, since each can be
         // hidden, and when shown hides everything behind it anyway.
         let switched = Set(snapshots[0].map(\.name)).subtracting(scene(moments[0], optionSets[0], []).map(\.name))
-        var meshes: [MeshHandle: Mesh] = [:]
-        func mesh(_ handle: MeshHandle) -> Mesh {
-            if let mesh = meshes[handle] { return mesh }
-            let mesh = renderer.uploadedMesh(handle)
-            meshes[handle] = mesh
-            return mesh
-        }
+        func mesh(_ handle: MeshHandle) -> Mesh { meshes[handle] }
         var result: [Fitted] = []
         for entry in PartLabel.parts {
             let sides = [(false, entry.front), (true, entry.back)].filter(\.1).map(\.0)
@@ -122,7 +113,7 @@ final class PartLabels {
                 .filter { seen.insert($0).inserted }.map { ($0, area($0)) }
             guard let largest = pieces.map(\.1).max() else { continue }
             for (handle, size) in pieces where size >= largest / 2 {
-                let bounds = renderer.bounds(of: handle)
+                let bounds = meshes.bounds(of: handle)
                 for back in sides {
                     let level = back ? bounds.min.z : bounds.max.z
                     // What touches the face, which the label must stay clear of; and what stands
@@ -135,18 +126,18 @@ final class PartLabels {
                     // mesh each, round every plate in it) would leave a round fit no room at all,
                     // so its own triangles are kept out instead (found in step 24's review).
                     var touchingRound: [[SIMD2<Double>]] = []
-                    let own = renderer.bounds(of: handle)
+                    let own = meshes.bounds(of: handle)
                     let faceReach = Double(max(-own.min.x, own.max.x, -own.min.y, own.max.y))
                     // A part in the same place against the face in several snapshots is laid
                     // down once.
-                    var seen: [(MeshHandle, simd_float4x4)] = []
+                    var seen: [(MeshHandle, Transform)] = []
                     for parts in snapshots {
-                        guard let at = parts.first(where: { $0.item.mesh == handle })?.item.matrix else { continue }
+                        guard let at = parts.first(where: { $0.item.mesh == handle })?.item.transform else { continue }
                         // Its own mesh is left out wherever it is drawn: the same piece at another
                         // place is the same part (pieces sharing a mesh aren't labeled).
                         for other in parts where other.item.mesh != handle {
-                            let toFace = at.inverse * other.item.matrix
-                            let zs = corners(renderer.bounds(of: other.item.mesh)).map { (toFace * SIMD4($0, 1)).z }
+                            let toFace = at.inverse * other.item.transform
+                            let zs = corners(meshes.bounds(of: other.item.mesh)).map { (toFace * SIMD4($0, 1)).z }
                             let low = zs.min()!, high = zs.max()!
                             let touches = low <= level + reach && high >= level - reach
                             let hides = !touches && !switched.contains(other.name)
@@ -155,7 +146,7 @@ final class PartLabels {
                             seen.append((other.item.mesh, toFace))
                             // Its box seen from the face: enough to keep a label out from behind
                             // it, and quick.
-                            let box = renderer.bounds(of: other.item.mesh)
+                            let box = meshes.bounds(of: other.item.mesh)
                             let quad = [SIMD2(box.min.x, box.min.y), SIMD2(box.max.x, box.min.y), SIMD2(box.max.x, box.max.y),
                                         SIMD2(box.min.x, box.max.y)].map { p -> SIMD2<Double> in
                                 let w = toFace * SIMD4(p.x, p.y, 0, 1)

@@ -13,7 +13,7 @@ enum ConnectionAudit {
     @MainActor
     static func print(_ options: ReconstructionOptions) -> Int32 {
         do {
-            let scene = try MechanismScene(renderer: try FrameRenderer())
+            let scene = try MechanismScene()
             Swift.print(text(options: options, drawn: drawn(by: scene, options: options)))
             return 0
         } catch {

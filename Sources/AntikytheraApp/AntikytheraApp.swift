@@ -21,7 +21,7 @@ struct AntikytheraApp: App {
         let renderer = try FrameRenderer()
         let options = AntikytheraApp.launchOptions
         let moment = options.moment
-        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(renderer: renderer),
+        let viewer = Viewer(renderer: renderer, scene: try MechanismScene(),
                             moment: moment, view: options.view, plates: options.plates,
                             options: options.reconstruction(at: moment), evidence: options.evidence, labels: options.labels,
                             lettering: options.lettering)

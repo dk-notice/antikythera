@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import AntikytheraApp
 import Mechanism
-import Scene
+@testable import Scene
 import Renderer
 import simd
 

@@ -1,8 +1,8 @@
 import Geometry
 import Metal
 
-/// A mesh's vertices and triangle indices in GPU buffers, uploaded once and never changed. Copied
-/// from Lepine.
+/// A mesh's vertices and triangle indices in GPU buffers, copied once from Scene's `MeshList`
+/// and never changed. Copied from Lepine.
 struct GPUMesh {
     let vertices: MTLBuffer
     let indices: MTLBuffer
@@ -35,20 +35,5 @@ struct GPUMesh {
         self.vertices = vertices
         self.indices = indices
         self.indexCount = mesh.indices.count
-    }
-
-    /// The mesh back from the buffers (shared memory on Apple silicon), for checks.
-    func readBack() -> Mesh {
-        let vertexCount = vertices.length / Self.vertexStride
-        let floats = vertices.contents().bindMemory(to: Float.self, capacity: vertexCount * 6)
-        var mesh = Mesh()
-        for v in 0..<vertexCount {
-            let f = floats + v * 6
-            mesh.positions.append(SIMD3(f[0], f[1], f[2]))
-            mesh.normals.append(SIMD3(f[3], f[4], f[5]))
-        }
-        let index = indices.contents().bindMemory(to: UInt32.self, capacity: indexCount)
-        mesh.indices = Array(UnsafeBufferPointer(start: index, count: indexCount))
-        return mesh
     }
 }

@@ -1,7 +1,7 @@
 import Testing
 @testable import AntikytheraApp
 import Mechanism
-import Scene
+@testable import Scene
 import Renderer
 import Geometry
 import simd
@@ -89,7 +89,7 @@ import simd
     /// The Dragon Hand and the eclipse-limit triangles are drawn only when the hand is fitted: the
     /// hand and the nodes' tube that carries it with the central parts, the triangles with the display.
     @Test func handAndTrianglesOnlyWhenFitted() throws {
-        let dial = try FrontDial(renderer: try FrameRenderer())
+        let dial = try FrontDial(meshes: MeshList())
         let moment = try #require(CalendarDate("-204-12-20T00:54")).moment
         var bare = ReconstructionOptions.standard
         bare.dragonHand = false

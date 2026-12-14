@@ -1,7 +1,7 @@
 import Foundation
 import Geometry
 import Mechanism
-import Scene
+@testable import Scene
 import Renderer
 import Testing
 import simd
