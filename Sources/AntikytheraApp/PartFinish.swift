@@ -39,7 +39,7 @@ enum PartFinish {
     }
 
     /// Round rods turned on a lathe, by the last word of their names.
-    static let turnedKinds: Set = ["arbor", "tube", "pipe", "rod", "stud", "axle", "knob", "peg"]
+    static let turnedKinds: Set = ["arbor", "tube", "pipe", "rod", "stud", "axle", "knob", "peg", "hub"]
     /// The broad sheets, scraped flat, by the last word of their names: "Back Plate", "Sub-Plate",
     /// "Front Cover", "Egyptian calendar ring".
     static let scrapedKinds: Set = ["Plate", "Sub-Plate", "Cover", "ring"]

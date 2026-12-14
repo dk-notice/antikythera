@@ -113,8 +113,8 @@ reads the clock, every folder under `Sources/` is in the table.
   keeps one pass's brightness), `ShadowTests` (the studio's three shadow lights found where they
   are; shadows only darken, and darken a fair share; the maps are drawn again when the parts move; `--render` follows `--shadows`),
   `FinishTests` (each part takes the finish of how it was made, seeded from its name the same
-  way every launch; the marks move with their parts; faint in a whole view, and off draws the
-  plain look exactly),
+  way every launch; the marks move with their parts; faint in a whole view; the switch overrides
+  every part's own finish; no wood grain on wood tinted to a metal By Evidence),
   `LayoutDrawingTests`, `FrontLayoutDrawingTests`, `TrainDrawingTests` (the `--layout` SVGs),
   `MovieTests`, `ExportCreditTests`.
 - Views: `ExplodedViewTests`, `CutawayTests` (every drawn mesh closed and facing out),

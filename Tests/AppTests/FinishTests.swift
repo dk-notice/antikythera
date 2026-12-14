@@ -43,7 +43,11 @@ import Mechanism
         #expect(kinds("crank knob") == [.turnedWood, .turned])
         #expect(kinds("Venus stone") == [.lapis] && kinds("Mercury stone") == [.turquoise])
         #expect(kinds("little golden sphere") == [.plain])
+        // By Evidence tints the reconstructed wood blue steel: no grain on a metal.
+        let tinted = EvidenceView(colors: .evidence).items(parts)
+        #expect(!tinted.contains { $0.material.metallic > 0.5 && [.wood, .turnedWood].contains($0.finish.kind) })
         #expect(kinds("Venus follower") == [.sheet, .turned])
+        #expect(kinds("Mars hub") == [.turned])
         let arbors = parts.filter { $0.name.hasSuffix(" arbor") }, pins = parts.filter { ScenePart.isPin($0.name) }
         #expect(!arbors.isEmpty && arbors.allSatisfy { $0.item.finish.kind == .turned })
         #expect(!pins.isEmpty && pins.allSatisfy { $0.item.finish.kind == .filed })
@@ -72,8 +76,8 @@ import Mechanism
     }
 
     /// Faint, as agreed (owner, 2026-12-13: clear close up, barely there in a whole view): on
-    /// both faces the finishes change many pixels a little and few by much. Off, every part is
-    /// drawn plain, exactly as before step 62.
+    /// both faces the finishes change many pixels a little and few by much. Off, the switch
+    /// overrides every part's own finish: the same picture as every part given none.
     @Test func finishesAreFaintInAWholeView() throws {
         for view in [OrbitCamera.View.front, .back] {
             let plain = try Self.picture(view, finishes: false)

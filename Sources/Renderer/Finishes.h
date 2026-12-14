@@ -147,7 +147,7 @@ static inline float latewood(metal::float3 p, metal::float3 axis, float ringSpac
     // The rings wander a little along the log and round it.
     float warp = 2.5 * ringSpacing * (valueNoise(across * 0.08 + axis * (along * 0.01), seed) - 0.5);
     float ring = (metal::length(across) + warp) / ringSpacing;
-    float band = metal::smoothstep(0.55, 0.85, ring - metal::floor(ring));
+    float band = metal::smoothstep(0.55, 0.85, ring - metal::floor(ring));  // chosen: latewood, a third of a ring
     return band * shown(ringSpacing, pixel);
 }
 
@@ -211,7 +211,7 @@ static inline Surface finishedSurface(constant DrawUniforms &draw, metal::float3
                 // about 20°). A slant drawn block by block drew a checkerboard (step 62).
                 float slant = valueNoise(objectPosition / 2.0, seed) - 0.5;
                 grooves = metal::normalize(metal::float3(0, 0, 1) + 0.7 * slant * round);
-                anisotropy = 0.35;
+                anisotropy = 0.35;  // chosen (step 62)
             }
             break;
         }
@@ -220,21 +220,21 @@ static inline Surface finishedSurface(constant DrawUniforms &draw, metal::float3
                 // Turned while filed between centers [V2019-MT §3.1]: grooves round the axis, and
                 // faint rings along it where the tool's pressure varied (chosen: 0.3 mm apart).
                 grooves = round;
-                anisotropy = 0.45;
+                anisotropy = 0.45;  // chosen (step 62)
                 float ring = valueNoise(metal::float3(objectPosition.z / 0.3, 0.5, 0.5), seed);
                 s.roughness += 0.12 * (ring - 0.5) * shown(0.3, pixel);
             } else if (face) {
                 // An end: circles round the center, fading out where they grow too small.
                 float r = metal::length(objectPosition.xy);
                 grooves = r > 0 ? metal::float3(-objectPosition.y, objectPosition.x, 0) / r : metal::float3(1, 0, 0);
-                anisotropy = 0.45 * metal::smoothstep(0.0, 0.3, r);
+                anisotropy = 0.45 * metal::smoothstep(0.0, 0.3, r);  // chosen (step 62)
             }
             break;
         }
         case finishFiled: {
             if (side) {
                 grooves = metal::float3(0, 0, 1);
-                anisotropy = 0.5;
+                anisotropy = 0.5;  // chosen (step 62)
             }
             break;
         }
@@ -255,7 +255,7 @@ static inline Surface finishedSurface(constant DrawUniforms &draw, metal::float3
             float streaks = (knob ? 0.03 : 0.10) * (streak - 0.5) * shown(0.25, pixel);
             s.baseColor = metal::saturate(s.baseColor * (1 - darker * late + streaks));
             // Oiled: smoother than bare wood, and the latewood smoother still.
-            s.roughness = draw.roughness - 0.15 - 0.05 * late;
+            s.roughness = draw.roughness - 0.15 - 0.05 * late;  // chosen (step 62)
             break;
         }
         case finishLapis: {
@@ -264,7 +264,7 @@ static inline Surface finishedSurface(constant DrawUniforms &draw, metal::float3
             // blue a little uneven.
             float fleck = fleckNear(objectPosition, 0.7, 0.12, seed);
             float tone = valueNoise(objectPosition / 0.8, seed ^ 0x1234u);
-            s.baseColor = metal::saturate(s.baseColor * (0.85 + 0.3 * tone));
+            s.baseColor = metal::saturate(s.baseColor * (0.85 + 0.3 * tone));  // chosen: ±15 %
             float gold = fleck * shown(0.25, pixel);
             s.baseColor = metal::mix(s.baseColor, metal::float3(1.0, 0.56, 0.11), gold);  // gold, sRGB (1.00, 0.78, 0.36)
             s.metallic = metal::mix(s.metallic, 1.0, gold);
@@ -278,8 +278,8 @@ static inline Surface finishedSurface(constant DrawUniforms &draw, metal::float3
                          + 0.5 * valueNoise(slanted(slanted(objectPosition)) / 0.25, seed ^ 0x51ed27u)) / 1.5;
             float vein = metal::abs(web - 0.5);
             float tone = valueNoise(objectPosition / 1.0, seed ^ 0x1234u);
-            s.baseColor = metal::saturate(s.baseColor * (0.9 + 0.2 * tone));
-            float matrix = (1 - metal::smoothstep(0.02, 0.05, vein)) * shown(0.3, pixel);
+            s.baseColor = metal::saturate(s.baseColor * (0.9 + 0.2 * tone));  // chosen: ±10 %
+            float matrix = (1 - metal::smoothstep(0.02, 0.05, vein)) * shown(0.3, pixel);  // chosen: vein width
             s.baseColor = metal::mix(s.baseColor, metal::float3(0.07, 0.04, 0.02), matrix);  // sRGB (0.30, 0.22, 0.14)
             s.roughness = metal::mix(s.roughness, 0.5, matrix);
             break;
@@ -289,8 +289,8 @@ static inline Surface finishedSurface(constant DrawUniforms &draw, metal::float3
     s.roughness = metal::saturate(s.roughness);
 
     if (metal::any(tilt != 0)) {
-        // A dish's tilt in the face's plane, the same way on either face: the slope is the
-        // dish's, and the face's own normal (±z) points out of it.
+        // The noise's tilt added in the face's plane to its own normal (±z): on the front face a
+        // hollow, on the back the same field raised. Random either way, so left as it is.
         metal::float3 tilted = metal::normalize(on + metal::float3(tilt, 0));
         s.normal = metal::normalize((draw.model * metal::float4(tilted, 0)).xyz);
     }
