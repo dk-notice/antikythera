@@ -59,7 +59,8 @@ Adapted from Lepine's renderer, which has the same studio and material model.
   surface smooths it. The studio-lit pass then reads it (`occlusionAt` in `AmbientOcclusion.h`):
   the diffuse light is multiplied by the open share.
 - **Specular occlusion:** one more direction, along the reflection, gives the share of a narrow
-  cone (about 6°) round the mirror direction that is open. Polished parts (roughness 0.2 and
+  cone (about 6°) round the mirror direction that is open, at any slant
+  (`reflectionsAreOccludedAtASlant`). Polished parts (roughness 0.2 and
   under) darken their reflection by it; rougher ones by Lagarde and de Rousiers's rule from the
   diffuse share (2014), with a blend between 0.2 and 0.6.
 - **Off** binds a one-pixel image that reads as open everywhere: both shares are then exactly 1,

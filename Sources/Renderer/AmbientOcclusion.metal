@@ -226,7 +226,9 @@ kernel void estimateOcclusion(texture2d<float> distances [[texture(0)]],
     if (length_squared(screen) > 1e-8) {  // otherwise the reflection is the camera ray: open
         Slice slice = traceSlice(normalize(screen), q, position, toCamera, normal, pixelRadius, jitter,
                                  distances, size, u);
-        float r = acos(saturate(dot(reflected, toCamera)));  // on side 0 by construction
+        // The reflection's angle from the camera ray, on side 0 by construction: 0 to π. A slant
+        // past 45° from the normal puts it past π/2, so it isn't clamped there (Gemini review).
+        float r = acos(clamp(dot(reflected, toCamera), -1.0, 1.0));
         mirror = saturate((min(r + mirrorCone, slice.h0) - max(r - mirrorCone, slice.h1)) / (2 * mirrorCone));
     }
     occlusion.write(float4(visibility, d, mirror, 0), q);

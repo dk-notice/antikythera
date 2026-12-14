@@ -18,14 +18,7 @@ bugs: they are under "Known limits" on the feature's page in
   `scripts/test.sh` say so plainly, or retrying a frame discarded as an "innocent victim".
 
 From an outside review by Gemini (of commit ca73a00), each checked against the code on
-2026-12-13. Planned: the renderer light session before step 64 (`docs/plan.md`):
-
-- **Specular occlusion stops at 45°** (`AmbientOcclusion.metal`, the reflection cone's
-  `acos(saturate(dot(reflected, toCamera)))`): `saturate` also clamps the low end, so a
-  polished part seen at a slant misses occluders farther back and its reflection stays lit.
-  Fix: `clamp(…, -1, 1)`; the reference pictures that change are shown to the owner.
-
-Planned: the hardening light session before step 64:
+2026-12-13. Planned: the hardening light session before step 64 (`docs/plan.md`):
 
 - **The About panel credits "A. Iversen and A. Jones"** (`AboutPanel.swift`, also `--version`):
   IJ2019's first author is Paul Iversen ("P. Iversen").

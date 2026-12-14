@@ -110,7 +110,8 @@ reads the clock, every folder under `Sources/` is in the table.
 - Pictures and files: `ReferenceImageTests` (stored frames, all bronze since step 60: the pale
   look of hypothetical parts is held by `EvidenceViewTests`), `StudioLightTests`,
   `AmbientOcclusionTests` (occlusion only darkens, darkens gaps and leaves open faces, drawn in
-  step 59's bronze, which its limits were measured in; an off
+  step 59's bronze, which its limits were measured in; a polished face's reflection occluded
+  when seen past 45°, the spiral grooves' walls; an off
   frame keeps nothing of an occluded one; `--render` follows `--occlusion`; a supersampled still
   keeps one pass's brightness), `ShadowTests` (the studio's three shadow lights found where they
   are; shadows only darken, and darken a fair share; the maps are drawn again when the parts move, and let go when shadows go off; `--render` follows `--shadows`),
