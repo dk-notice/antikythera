@@ -112,6 +112,10 @@ final class MovieWriter {
     /// Ends the movie at frames ÷ rate, so the last frame lasts a whole frame, and checks it
     /// reads back whole.
     func finish() async throws {
+        // A cancel can come with the last frame, after the frame loop's last check, or while the
+        // movie finishes: checked here, and again just before the file is replaced, so a movie
+        // `video cancel` was told to stop never replaces anything.
+        try Task.checkCancellation()
         guard let writer, let input else { return }
         input.markAsFinished()
         writer.endSession(atSourceTime: CMTime(value: Int64(movie.frameCount), timescale: CMTimeScale(movie.framesPerSecond)))
@@ -120,6 +124,7 @@ final class MovieWriter {
             throw CommandError("the movie didn't finish (\(writer.error?.localizedDescription ?? "unknown"))")
         }
         try await Self.check(partialURL, frames: movie.frameCount)
+        try Task.checkCancellation()
         _ = try FileManager.default.replaceItemAt(url, withItemAt: partialURL)
     }
 

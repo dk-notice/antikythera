@@ -27,12 +27,6 @@ From an outside review by Gemini (of commit ca73a00), each checked against the c
   per line, a line without its newline dropped, `EINTR` retried; make the timeout settable so
   a test can check both in a fraction of a second. `CLAUDE.md`'s Exposure line ("dropped after
   5 s") is wrong until then: correct it in the same commit.
-- **`video cancel` replies "canceling…" for a movie that then finishes**
-  (`MovieWriter.finish`): a cancel during the last frames' read-back or the finish still
-  replaces the file and ends finished. Check cancellation before `replaceItemAt`.
-- **The `video` command can't take a path with a space** (`ControlCommand.swift`, it splits
-  on spaces; `capture` takes the rest of the line), and `scripts/control.sh` exits 0 on an
-  empty reply (a dropped connection).
 - **Hiding hypothetical parts greys out "Mark Hypothetical" while it's chosen**
   (`AntikytheraApp.swift`, `SettingsPanel.swift`): the code assumes Mark Hypothetical with
   hypothetical parts hidden looks like Bronze, but it still draws the inferred gears (m3, n1,

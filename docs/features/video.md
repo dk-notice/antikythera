@@ -64,7 +64,9 @@ scripts/control.sh video status        # writing 120/600 frames to …, finished
 scripts/control.sh video cancel        # canceling …, or no movie is being written
 ```
 
-`video` takes an absolute path (without spaces; `scripts/control.sh` makes a relative one absolute), then `from` and `to` (any form the date field
+`video` takes an absolute path (it runs to the first of the words below, so it may hold spaces but
+not one of those words on its own: `video /tmp/my movie.mp4 from …`; `scripts/control.sh` makes a
+relative one absolute, quoted if it has spaces), then `from` and `to` (any form the date field
 takes) and, in any order, `seconds`, `fps`, `format`, `size`, `view`, `orbit`, `caption`, `credit`, `explode`
 (an amount, or `0:1` to come apart over the movie), `cutaway` (`half` or `quarter`, then an angle,
 90 if left out, not the window's) and `cut-open` (with `cutaway`: an amount, 1 if left out, or `0:1`
@@ -94,7 +96,8 @@ second movie while one is being written.
 - **Whole or absent**: a movie is written to a hidden `.<name>.partial.<ext>` beside its path,
   read back to its end to count its frames, and only then put in place, replacing any file there.
   A failure, `video cancel` or quitting the window mid-way removes the partial file and leaves an
-  older file at the path untouched. PNG frames go only into a new folder (its parent must exist)
+  older file at the path untouched; a cancel that comes with the last frame or while the movie
+  finishes still cancels, checked again just before the file is put in place. PNG frames go only into a new folder (its parent must exist)
   or an empty one (hidden files aside); a failure removes the frames written (and the folder, if
   it was made).
 
@@ -113,7 +116,7 @@ second movie while one is being written.
 
 - Tests: `MovieTests` (frames exact from the start to the end date, the frame count, the orbit,
   each format's frames, size and codec, a frame against `--render`'s, the caption, a canceled or
-  unfinished movie, PNG frames needing an empty folder, the `video` command, the window's movie),
+  unfinished movie, one canceled with its last frame, PNG frames needing an empty folder, the `video` command and a path with spaces, the window's movie),
   `LaunchOptionsTests` (`--video`'s options, defaults and refusals).
 
 ## Known limits

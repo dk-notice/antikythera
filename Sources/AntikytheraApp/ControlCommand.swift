@@ -358,10 +358,19 @@ extension ControlCommand {
     private static let videoWords: Set<String> = ["from", "to", "seconds", "fps", "format", "size", "view", "orbit", "caption", "credit", "explode", "cutaway", "cut-open"]
 
     /// `video`'s movie. Its words may come in any order; a date's value runs to the next word,
-    /// so `from 205 BC May 12 to 204 BC May 12` reads as two dates.
+    /// so `from 205 BC May 12 to 204 BC May 12` reads as two dates. The path, too, runs to the
+    /// first of its words, so it may hold spaces (`/tmp/my movie.mp4`), but not a word of its own
+    /// standing alone between spaces.
     private static func video(_ argument: String) -> Result<(movie: Movie, view: OrbitCamera.View?), CommandError> {
-        var tokens = argument.split(separator: " ").map(String.init)[...]
-        guard let path = tokens.popFirst(), path.hasPrefix("/") else {
+        // Split keeping empty pieces, so a path's double space survives; the words after it
+        // don't care how many spaces stand between them.
+        var tokens = argument.split(separator: " ", omittingEmptySubsequences: false).map(String.init)[...]
+        var pathWords: [String] = []
+        while let next = tokens.first, !videoWords.contains(next) { pathWords.append(next); tokens.removeFirst() }
+        tokens = tokens.filter { !$0.isEmpty }[...]
+        var path = pathWords.joined(separator: " ")
+        while path.last == " " { path.removeLast() }
+        guard path.hasPrefix("/") else {
             return .failure(CommandError("video needs an absolute path, then from <date> to <date>"))
         }
         var values: [String: String] = [:]

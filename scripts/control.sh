@@ -18,14 +18,15 @@
 #                                               carman-di-cocco [<sun distance>]
 #   scripts/control.sh calendar-ring 354        the calendar ring: 365 (2021) or 354 (lunar)
 #   scripts/control.sh video /tmp/a.mp4 from -204-05-12 to -203-05-12   write a movie (a relative
-#                                               path is made absolute); video status, video cancel
+#                                               path is made absolute; quoted, it may hold spaces);
+#                                               video status, video cancel
 #   scripts/control.sh --socket <path> ...      a window started with --control <path>
 #
 # The script passes any command on; the window knows them (ControlCommand.swift), and
 # docs/features/window-and-commands.md describes each.
 #
-# Exit code 0 if the window did it; 1 if it refused (the reply starts "error:") or no window is
-# listening. The channel is a Unix-domain socket (ControlChannel.swift), reached with macOS's nc.
+# Exit code 0 if the window did it; 1 if it refused (the reply starts "error:"), no window is
+# listening, or the connection was dropped without a reply. The channel is a Unix-domain socket (ControlChannel.swift), reached with macOS's nc.
 
 # The window's default socket, in macOS's temporary folder for this user (ControlChannel.defaultPath).
 folder=$(getconf DARWIN_USER_TEMP_DIR)
@@ -63,6 +64,12 @@ reply=$(printf '%s\n' "$*" | nc -U "$socket") || {
     echo "Couldn't reach the window at $socket." >&2
     exit 1
 }
+# Every command has a reply, so none means the connection was dropped (the window quit, or
+# refused a line that didn't arrive whole in time).
+if [ -z "$reply" ]; then
+    echo "No reply from the window at $socket: the connection was dropped." >&2
+    exit 1
+fi
 echo "$reply"
 case $reply in
     error:*) exit 1 ;;
