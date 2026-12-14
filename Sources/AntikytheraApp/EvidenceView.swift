@@ -48,7 +48,13 @@ struct EvidenceView: Equatable {
             switch colors {
             case .marked: break
             case .bronze: part.item.material = Self.bronzed(part.item.material)
-            case .evidence: part.item.material = Self.tinted(part.item.material, part.evidence)
+            case .evidence:
+                part.item.material = Self.tinted(part.item.material, part.evidence)
+                // Wood tinted to a class's metal (the reconstructed rails, the knob) loses its
+                // grain: grain on blue steel reads as neither (step 62).
+                if part.item.material.metallic > 0.5, [.wood, .turnedWood].contains(part.item.finish.kind) {
+                    part.item.finish.kind = .plain
+                }
             }
             return [part.item] + (part.labelItem.map { [$0] } ?? [])
         }

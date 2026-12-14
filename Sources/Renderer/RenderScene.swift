@@ -12,13 +12,17 @@ public struct RenderScene {
     public var occlusion: Bool
     /// Whether parts cast shadows from the studio's three brightest lights (`ShadowMaps`, step 60).
     public var shadows: Bool
+    /// Whether each part's finish is drawn (`Finish`, step 62); off, every part is drawn plain.
+    public var finishes: Bool
 
-    public init(camera: Camera, items: [DrawItem], cut: Cut? = nil, occlusion: Bool = true, shadows: Bool = true) {
+    public init(camera: Camera, items: [DrawItem], cut: Cut? = nil, occlusion: Bool = true, shadows: Bool = true,
+                finishes: Bool = true) {
         self.camera = camera
         self.items = items
         self.cut = cut
         self.occlusion = occlusion
         self.shadows = shadows
+        self.finishes = finishes
     }
 }
 
@@ -30,11 +34,14 @@ public struct DrawItem {
     /// across it, as on a cylinder.
     public var transform: simd_float4x4
     public var material: Material
+    /// How the part was made, drawn as marks on its surface (step 62).
+    public var finish: Finish
 
-    public init(mesh: MeshHandle, transform: simd_float4x4, material: Material) {
+    public init(mesh: MeshHandle, transform: simd_float4x4, material: Material, finish: Finish = .plain) {
         self.mesh = mesh
         self.transform = transform
         self.material = material
+        self.finish = finish
     }
 }
 

@@ -314,9 +314,8 @@ struct FrontGearTrains {
             let pin = FrontGearAngles.pin(planet, at: moment, options: options)
             items.append(placed(pins[planet]!, at: pin, turnedBy: 0))
             let direction = FrontGearAngles.follower(planet, at: moment, options: options) * .pi / 180
-            for part in [followers[planet]!.arm, followers[planet]!.hub] {
-                items.append(placed(part, at: origin, turnedBy: direction))
-            }
+            items.append(placed(followers[planet]!.arm, at: origin, turnedBy: direction))
+            items.append(placed(followers[planet]!.hub, at: origin, turnedBy: direction).turned())
         }
         for pillar in pillars {
             // Each pillar's depth runs along its radius.
@@ -329,7 +328,7 @@ struct FrontGearTrains {
         let spokeD = FrontGearLayout.spokeDirection(3)
         items.append(onB1(origin, bar, turned: spokeD))
         items.append(onB1(origin, barFork, turned: spokeD))
-        items.append(onB1(origin, barHub))
+        items.append(onB1(origin, barHub).turned())
         items.append(onB1(FrontGearLayout.meanSunBlock, barPin, turned: spokeD))
         items.append(onB1(FrontGearLayout.meanSunBlock, block, turned: spokeD))
         items += tubes.map { onB1(origin, $0.part) }

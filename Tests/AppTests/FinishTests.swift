@@ -1,0 +1,101 @@
+import Testing
+import simd
+@testable import AntikytheraApp
+import Mechanism
+@testable import Renderer
+
+/// The finishes (step 62, `Finish`, `Finishes.h`, `PartFinish`): each part drawn with the marks
+/// of how it was made, laid out in its own frame, seeded from its name. Drawn without occlusion
+/// and shadows, so only the finishes differ.
+@MainActor @Suite struct FinishTests {
+    static let size = (width: 640, height: 400)
+
+    /// Every part drawn at the epoch, with every plate shown, the covers too.
+    static func parts() throws -> [ScenePart] {
+        try SharedScene.get().scene.shownParts(at: Epoch.moment, plates: Set(Plate.allCases), exploded: .assembled)
+    }
+
+    static func picture(_ view: OrbitCamera.View, finishes: Bool, moved offset: SIMD3<Float> = .zero) throws -> OffscreenImage {
+        let (renderer, scene) = try SharedScene.get()
+        var drawn = scene.scene(at: Epoch.moment, camera: OrbitCamera(view).camera)
+        drawn.occlusion = false
+        drawn.shadows = false
+        drawn.finishes = finishes
+        drawn.camera.position += offset
+        drawn.camera.target += offset
+        for i in drawn.items.indices { drawn.items[i].transform.columns.3 += SIMD4(offset, 0) }
+        return try renderer.renderOffscreen(drawn, width: size.width, height: size.height)
+    }
+
+    /// Each part takes the finish of how it was made, read from its material and name, so a new
+    /// part gets one unlisted: a plate scraped, a gear only planished, an arbor turned, a pin
+    /// filed, the case's grain, the stones' veins, the engraving and the golden sphere plain.
+    /// A follower's hub, named for its follower, is turned, its arm sheet.
+    @Test func everyPartTakesTheFinishOfHowItWasMade() throws {
+        let parts = try Self.parts()
+        func kinds(_ name: String) -> Set<Finish.Kind> { Set(parts.filter { $0.name == name }.map(\.item.finish.kind)) }
+        for name in ["Back Plate", "Dial Plate", "Main Plate", "Front Cover", "Strap", "Egyptian calendar ring"] {
+            #expect(kinds(name) == [.scrapedSheet], "\(name)")
+        }
+        for name in ["b1", "e3", "Metonic pointer"] { #expect(kinds(name) == [.sheet], "\(name)") }
+        #expect(kinds("case") == [.wood])
+        // The knob's pin is drawn as part of the knob, under its name: turned bronze.
+        #expect(kinds("crank knob") == [.turnedWood, .turned])
+        #expect(kinds("Venus stone") == [.lapis] && kinds("Mercury stone") == [.turquoise])
+        #expect(kinds("little golden sphere") == [.plain])
+        // By Evidence tints the reconstructed wood blue steel: no grain on a metal.
+        let tinted = EvidenceView(colors: .evidence).items(parts)
+        #expect(!tinted.contains { $0.material.metallic > 0.5 && [.wood, .turnedWood].contains($0.finish.kind) })
+        #expect(kinds("Venus follower") == [.sheet, .turned])
+        #expect(kinds("Mars hub") == [.turned])
+        let arbors = parts.filter { $0.name.hasSuffix(" arbor") }, pins = parts.filter { ScenePart.isPin($0.name) }
+        #expect(!arbors.isEmpty && arbors.allSatisfy { $0.item.finish.kind == .turned })
+        #expect(!pins.isEmpty && pins.allSatisfy { $0.item.finish.kind == .filed })
+        #expect(parts.filter { $0.item.material == .engraving }.allSatisfy { $0.item.finish.kind == .plain })
+        // A part's marks come from its name the same way on every launch and Mac (Swift's own
+        // hashValue changes with each launch): FNV-1a of "b1", worked out by hand.
+        #expect(parts.first { $0.name == "b1" }?.item.finish.seed == 2_351_703_228)
+        #expect(Finish.seed(for: "b1") != Finish.seed(for: "b2"))
+    }
+
+    /// The marks are laid out in each part's own frame, so they turn and move with it: the whole
+    /// scene moved, camera and all, draws the same picture, finishes and all. Laid out in the
+    /// world instead, each part would slide under its marks as it turned.
+    @Test func finishesMoveWithTheirParts() throws {
+        func changed(finishes: Bool) throws -> (count: Int, of: Int) {
+            let here = try Self.picture(.back, finishes: finishes)
+            let moved = try Self.picture(.back, finishes: finishes, moved: [37, -21, 5])
+            let changes = AmbientOcclusionTests.changes(from: here, to: moved)
+            return (changes.filter { abs($0) > 2 }.count, changes.count)
+        }
+        // Moving the scene shifts its edges by a fraction of a pixel, finished or not: 220 of
+        // 151,000 pixels with finishes, 189 without (measured, step 62). Marks laid out in the world
+        // changed tens of thousands.
+        let finished = try changed(finishes: true), plain = try changed(finishes: false)
+        #expect(finished.count <= plain.count + finished.of / 1000, "\(finished.count) changed, \(plain.count) plain")
+    }
+
+    /// Faint, as agreed (owner, 2026-12-13: clear close up, barely there in a whole view): on
+    /// both faces the finishes change many pixels a little and few by much. Off, the switch
+    /// overrides every part's own finish: the same picture as every part given none.
+    @Test func finishesAreFaintInAWholeView() throws {
+        for view in [OrbitCamera.View.front, .back] {
+            let plain = try Self.picture(view, finishes: false)
+            let finished = try Self.picture(view, finishes: true)
+            let changes = AmbientOcclusionTests.changes(from: plain, to: finished).map(abs)
+            let changed = changes.filter { $0 > 2 }.count, strong = changes.filter { $0 > 20 }.count
+            #expect(Double(changed) / Double(changes.count) > 0.2, "\(view): \(changed) of \(changes.count) changed")
+            // Measured at 640 × 400 (step 62): 43% (front) and 58% (back) changed by over 2
+            // levels, 0.5% and 1.7% by over 20; the limits are about half and twice that. Hammer
+            // dents four times as deep changed 5.6% of the back by over 20.
+            #expect(Double(strong) / Double(changes.count) < 0.035, "\(view): \(strong) of \(changes.count) changed by over 20")
+        }
+        let (renderer, scene) = try SharedScene.get()
+        var drawn = scene.scene(at: Epoch.moment, camera: OrbitCamera(.back).camera)
+        drawn.occlusion = false
+        drawn.shadows = false
+        for i in drawn.items.indices { drawn.items[i].finish = .plain }
+        let allPlain = try renderer.renderOffscreen(drawn, width: Self.size.width, height: Self.size.height)
+        #expect(allPlain.bgraBytes == (try Self.picture(.back, finishes: false)).bgraBytes)
+    }
+}

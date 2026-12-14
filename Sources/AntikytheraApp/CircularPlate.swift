@@ -111,7 +111,7 @@ struct CircularPlate {
         items.append(item(crank, "true Sun pin arm", at: FrontGearAngles.center(of: "true Sun 56", at: moment)))
         items.append(item(pin, "true Sun pin", at: FrontGearAngles.trueSunPin(at: moment)))
         let follower = FrontGearAngles.trueSunFollower(at: moment) * .pi / 180
-        items += [item(arm, "true Sun follower", turnedBy: follower), item(hub, "true Sun follower", turnedBy: follower)]
+        items += [item(arm, "true Sun follower", turnedBy: follower), item(hub, "true Sun follower", turnedBy: follower).turned()]
         items += superiorPins.map {
             item($0.part, Connections.planetPart($0.planet, "pin"), at: FrontGearAngles.superiorPin($0.planet, at: moment, options: options))
         }

@@ -112,6 +112,9 @@ reads the clock, every folder under `Sources/` is in the table.
   frame keeps nothing of an occluded one; `--render` follows `--occlusion`; a supersampled still
   keeps one pass's brightness), `ShadowTests` (the studio's three shadow lights found where they
   are; shadows only darken, and darken a fair share; the maps are drawn again when the parts move; `--render` follows `--shadows`),
+  `FinishTests` (each part takes the finish of how it was made, seeded from its name the same
+  way every launch; the marks move with their parts; faint in a whole view; the switch overrides
+  every part's own finish; no wood grain on wood tinted to a metal By Evidence),
   `LayoutDrawingTests`, `FrontLayoutDrawingTests`, `TrainDrawingTests` (the `--layout` SVGs),
   `MovieTests`, `ExportCreditTests`.
 - Views: `ExplodedViewTests`, `CutawayTests` (every drawn mesh closed and facing out),
@@ -123,11 +126,11 @@ reads the clock, every folder under `Sources/` is in the table.
   measured on the drawn meshes).
 
 `RendererTests` doesn't exist yet: the renderer is tested through `ReferenceImageTests`,
-`AmbientOcclusionTests` and `ShadowTests`, and
+`AmbientOcclusionTests`, `ShadowTests` and `FinishTests`, and
 `StudioLightTests` (in `AppTests`, reading the `.hdr` file by path) checks that half floats hold the
 studio image exactly, so M1 and M2 get the same studio light the tests use (the rounding in its
 blurred levels is checked only by `ReferenceImageTests`' tolerance). Not tested: an M1 or M2 itself (the
-tests run on an M4), the window's frame rate with occlusion and shadows on, whether shadow edges flicker while cranking, how the window feels (dragging, zooming) and whether the look is right, which
+tests run on an M4), the window's frame rate with occlusion, shadows and finishes on, whether shadow edges or finishes flicker while cranking, whether each finish looks like what it stands for, how the window feels (dragging, zooming) and whether the look is right, which
 are checked by hand ([howto.md](howto.md#checking-it-works)). The release scripts (signing,
 notarizing, the draft release) have no automated test: they need the owner's certificate and
 Apple's service, and are checked by running them ([releases.md](features/releases.md)).

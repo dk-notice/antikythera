@@ -101,13 +101,6 @@ design lock: materials and lighting change, no part's shape, size or place
   lettering when first shown; the second, done 2026-12-13, did the US spellings, the small
   hardening and the lighter docs (recommended, owner OK'd, 2026-12-13). The GPU-error flake
   stays a watched bug, not reproduced.
-- **62 — Finishes:** drawn by the shaders from how each part was made (plates hammered then
-  scraped, teeth filed, oiled wood grain, lapis's gold veins, turquoise's matrix), in
-  coordinates that turn with the part; faint turning rings on round arbors and hubs only, where
-  center holes show they were turned (Voulgaris et al. 2019, who think the gears were turned
-  too; Price's metallography says hammered sheet, sawn and filed) (recommended, owner OK'd,
-  2026-12-13); small per-part variation seeded from the part's name, stable for tests. No image
-  files. What each part was made of: `docs/research.md`, "Materials and workmanship".
 - **63 — Age as a setting:** new (the default, step 61's lightly toned bronze), just polished
   (the measured color of freshly polished 4–6 % tin bronze, Mödlinger et al. 2017) and used
   (toned toward brown, like a handled cent, with slight darkening in recesses and wear on
@@ -397,6 +390,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 59 | Ambient occlusion: screen-space GTAO with specular occlusion adapted from Lepine, 6 mm reach; on by default, off by View → Ambient Occlusion, the Settings panel, `--occlusion` or `occlusion` (recommended, owner OK'd, 2026-12-13); stills and movie frames averaged over 8 shifted passes; the gears face to face from behind told apart; split from the lighting step, shadows now step 60; the reflection capture dropped (owner, 2026-12-13) ([lighting.md](features/lighting.md)) |
 | 60 | Shadows: the studio's softbox and two lamps cast soft shadows by 4096² shadow maps with percentage-closer soft edges, adapted from Lepine; maps drawn again only when the parts move; one sample pattern in the window, turned per pixel in stills; on by default, off by View → Shadows, the Settings panel, `--shadows` or `shadows`; no contact shadows needed; dark bronze moved to step 61 (recommended, owner OK'd, 2026-12-13); the reference pictures drawn all bronze (owner, 2026-12-13) ([lighting.md](features/lighting.md)) |
 | 61 | Colors: the bronze lightly toned, the pale gold of uncirculated 95/5 bronze cents, matched to their photographs, not the measured freshly polished color, which drew pale salmon (owner, 2026-12-13); dark bronze kept on the pointers and the Main Plate, as the gears vanished into it with shadows on (the pointers recommended, owner OK'd, 2026-12-13); every pin iron, pale if hypothetical; solder not drawn; the plan split, finishes now step 62 (recommended, owner OK'd, 2026-12-13) ([materials.md](features/materials.md)) |
+| 62 | Finishes: faint marks of how each part was made, drawn by the shaders in the part's own frame and seeded from its name (planished and scraped plates, filed edges and teeth, turned arbors, tubes and hubs, filed pins, the case's and knob's grain, lapis's pyrite, turquoise's matrix); subtle, and View → Finishes to turn them off (recommended, owner OK'd, 2026-12-13); the stored test pictures re-made (owner OK'd, 2026-12-13) ([finishes.md](features/finishes.md)) |
 
 ## Batch-end checks
 
