@@ -45,8 +45,7 @@ Reading them:
   is at the event; the letter names the line of the Front Cover Inscription about it. At a planet's
   stone the event is a conjunction; at an opposition stone, the opposition. The Sun pointer
   crosses every planet's ring: outward from its sphere over Mars's, Jupiter's and Saturn's, and
-  inward over Venus's and Mercury's to 35 mm from the center (step 42; until then it started
-  at the sphere).
+  inward over Venus's and Mercury's to 35 mm from the center.
 
 The dome has its own entry in the plates setting, Earth's dome (View → Plates or the Settings
 panel in the window, `dome` in `--plates` or the `plates` command). Hidden, it shows the phase
@@ -115,8 +114,7 @@ each).
 thick, 12.0 mm in radius, a half sphere 12.0 mm high on a collar 1.0 mm high that stands on the
 Moon phase cylinder's face ([moon-cylinder.md](moon-cylinder.md)), so it turns with the cylinder
 and covers q1 where it comes up through the disc. Its post stands on the central arbor's squared
-end. The shape is [F2021 Fig. 6f]'s, which shows the dome from the side (step 40; from step 28 it
-was 7.0 mm high). The `dome` plates entry shows or hides it.
+end. The shape is [F2021 Fig. 6f]'s, which shows the dome from the side. The `dome` plates entry shows or hides it.
 
 ## Files
 
@@ -161,9 +159,7 @@ was 7.0 mm high). The `dome` plates entry shows or hides it.
 - The Age of the Moon scale divided by the mechanism's own month, numbers 1 to 29 between the
   strokes, at the ring's inner edge so the eclipse triangles keep the outer edge. (Step 26c.)
 - The Earth's dome covers the phase gearing (step 26c). A half sphere on a collar, as [F2021
-  Fig. 6f] draws it (owner, 2026-12-11, step 40). From step 28 it was 7.0 mm high, only as tall
-  as q1 needs, to keep the Front Cover close (owner, 2026-12-10); with the cover's molding at
-  Fragment 3's 38.3 mm that reason went.
+  Fig. 6f] draws it (owner, 2026-12-11).
 - The dome shown or hidden by its own entry in the plates setting, `dome`, shown by default
   (owner, 2026-12-09): a view choice, as the plates are, not a reconstruction option. It hides
   only the dome: the Moon phase cylinder under it is always drawn (step 40).

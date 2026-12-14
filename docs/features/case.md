@@ -76,8 +76,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     180 × 330 mm [IAM2016 §1.1], 184 mm wide [FJ2012 §2.3.1], 315 × 190 × 100 mm, "uncertain"
     [F2006].
   - **Depth:** front to back the walls run from the Back Cover's back face to the front plates'
-    front face, 66.35 mm: 11.1 mm behind the back plate, for the Back Cover (step 23b; 7.4 mm
-    before step 35 stood the spiral pointers on their caps). The Front
+    front face, 66.35 mm: 11.1 mm behind the back plate, for the Back Cover (step 23b). The Front
     Cover stands beyond the front.
   - **Construction:** the top and bottom walls run the whole width, with the side walls between
     them.
@@ -119,7 +118,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     `catchBearingName`; step 27e). The Back Cover's bottom right catch seen from the back,
     Fragment F's, is named apart the same way (`Case.backCoverCatchName`).
 - **The crank's hole** (`Case.crankHole`, `crankHoleRadius`): on a1's axis, its radius 0.2 mm larger
-  than the axle's (axle 5.4 mm, hole 5.6 mm). It is cut in a small square block of the right wall, so that the hole's many thin
+  than the axle's (radii: axle 5.4 mm, hole 5.6 mm). It is cut in a small square block of the right wall, so that the hole's many thin
   triangles stay in the block. A ray along one long, thin triangle's edge was counted twice by
   `GearLabelTests`' inside check, which then found a label "inside the case".
 - **The Back Cover** (`Case.backCover`, `backCoverSpan`, `backCoverCatches`):
@@ -130,8 +129,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     §5.2 notes that piece bears no inscription and may come from another plate.
   - **Drawn:** the box's inside less 0.25 mm all round, 2 mm thick, its inside face 9.1 mm
     behind the back plate: 0.3 mm clear of the deepest back part, the tops of the spiral
-    pointers' brackets, 8.8 mm behind it (5.4 and 5.1 mm before step 35 stood the pointers on
-    their caps, [back-dials-3d.md](back-dials-3d.md)). Four catches, built as the Dial Plate's (`CaseShape.sliding`), 8 mm in from
+    pointers' brackets, 8.8 mm behind it ([back-dials-3d.md](back-dials-3d.md)). Four catches, built as the Dial Plate's (`CaseShape.sliding`), 8 mm in from
     the cover's sides, the buttons on its back face and the bolts on its inside face, each bolt
     1.2 mm past the cover's edge into a slot 1.15 mm deep in the top or bottom wall. The walls are
     built as slabs round the slots (`CaseShape.slottedWall`).
@@ -142,7 +140,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     §2.4.2, p.12]. Its profile and how it was held on aren't published.
   - **Drawn:** the plate, 128.8 mm square and 2 mm thick (the Back Cover's thickness), in the
     molding's opening, 0.5 mm behind the lip's face. The molding stands 38.3 mm in front of the
-    Dial Plate, Fragment 3's height (step 40; 25 mm before, chosen), the bead 1 mm more. Its
+    Dial Plate, Fragment 3's height (step 40), the bead 1 mm more. Its
     shape is the reconstruction's in [F2021-SI Fig. S5c] (owner, 2026-12-11): a 1.3 mm wall
     standing on the Dial Plate round a 165 mm square (the Dial Plate's height), a 1.3 mm lip
     across the front from the wall to the plate, a 3 × 1 mm bead round the opening, and the
@@ -150,7 +148,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     steps in 4 mm, a narrow flat, and a round of 4 mm radius at the front edge (these four sizes
     by eye on Fig. S5c, a perspective picture). Under the hollow the wall's inside slopes in too.
     The tallest part on the front is the Earth's dome: with the Dragon Hand and the 354 ring's
-    lunar-day pointer both lifting the Moon's parts it stands 31.2 mm out, and the plate's back
+    lunar-day pointer both lifting the Moon's parts it stands 31.46 mm out from the Dial Plate's front face, and the plate's back
     35.8 mm (`CoverClearanceTests` keeps at least 0.3 mm in its four option sets). The wall stands 0.2 mm outside the calendar ring's
     sink, 0.7 mm outside the Dial Plate's thumb buttons, and outside every pointer's reach, so it
     covers the Dial Plate's catches: the cover comes off before the Dial Plate can.
@@ -215,7 +213,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
 ## Known limits
 
 - Every size here is chosen except the inside (the plates'), the walls' 6 mm, the Back Cover's 2 mm
-  thickness and the Front Cover's 128.8 mm side.
+  thickness, the Front Cover's 128.8 mm side and its molding's 38.3 mm height [F2021-SI p.12].
 - The Front Cover's molding follows the picture in [F2021-SI Fig. S5c] by eye, not Fragment 3's
   own section (Fig. S5b), and all its sizes but the 38.3 mm are chosen. Nothing fixes the Front Cover to the Dial Plate: how it was held isn't known.
 - The Back Cover is one plate; it may have been two [IAM2016 §5.1].
@@ -242,8 +240,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   needs wood behind it (step 23a).
 - The walls stay put in the exploded view, so the crank stays in its hole (step 23a); the
   ledge, battens and rails leave them with the plates they hold (owner, 2026-12-11, step 44).
-- A plate list saved before this step shows the case, as before step 22's did the Main Plate
-  (step 23a).
+- A plate list saved before the case existed shows it.
 - The covers hidden by default, each its own item under View → Plates (owner, 2026-12-08). Not in
   `SavedSettings.laterPlates`, which would show them to anyone with an older saved list.
 - The Back Cover held off by the pointers, in the case's back, the walls running on behind the

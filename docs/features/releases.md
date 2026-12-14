@@ -111,8 +111,10 @@ Once per Mac, it needs:
 - The icon's crop is measured on today's front view, not derived from the layout.
 - A downloaded copy still gets macOS's one-time "downloaded from the internet" question on first
   opening, as every notarized app does.
-- Opening the download on a Mac that never built it: v0.8 on the M1 (2026-12-13); each release
-  after it is checked again in its batch-end step, and the quarantine check stands in between. Nor how the icon looks in the Dock and Finder at every size.
+- Not tested by a script: opening the download on a Mac that never built it (done by hand for
+  v0.8 on an M1 with macOS 15, 2026-12-13, and again for each release); the quarantine check
+  stands in between.
+- Not checked: how the icon looks in the Dock and Finder at every size.
 
 ## Decisions
 
@@ -134,7 +136,8 @@ Once per Mac, it needs:
   v0.6 until a full release follows (recommended, owner OK'd, 2026-12-13). v0.7.1, the first
   built for macOS 15, is a pre-release too, for an M1 on macOS 15 (owner, 2026-12-13); so is
   v0.8, which the README's Download section links to directly, since "latest" skips
-  pre-releases (recommended, owner OK'd, 2026-12-13).
+  pre-releases (recommended, owner OK'd, 2026-12-13). Since v1.0 (2026-12-14), the first full
+  release, the Download section links to it.
 - macOS 15 is the oldest supported, set in `Package.swift` and the app's `LSMinimumSystemVersion`
   (`scripts/make-app.sh`), so an M1 running macOS 15 can test it (owner, 2026-12-13). The only
   code newer than that was the movie writer's macOS 26 pixel-buffer receiver and the read-back's

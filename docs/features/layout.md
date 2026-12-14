@@ -271,10 +271,10 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - The front face's drawing shows the ring display's rings as circles only, with the Date pointer: not their stones, the Sun's and
   Moon's pointers, synodic marks, Age of the Moon scale or the Earth's dome (step 26c,
   [front-dial.md](front-dial.md)), which turn with the rings.
-- The chosen axes stand where their gears' sizes put them, up to 2.9 mm from where step 30 read
-  them on the CT (d). The tooth fit of 2026-12-11 puts d at −9.5, −40.0, 2.8 mm from where it is
-  drawn, and c and d 15.6 mm apart; the drawing has them 16.35 mm apart (c2's and d1's pitch radii,
-  16.1, and a 0.25 mm mesh allowance); step 30's by-eye d had them 18.3 mm apart.
+- The chosen axes stand where their gears' sizes put them, up to 2.9 mm from where the CT puts
+  them (d). The CT's tooth fit puts d at −9.5, −40.0 mm, 2.8 mm from where it is drawn, and c
+  and d 15.6 mm apart; the drawing has them 16.35 mm apart (c2's and d1's pitch radii, 16.1, and
+  a 0.25 mm mesh allowance).
 - k1 and k2 aren't in the back face's drawing: they turn with the e3/e4 table (`LunarTable`). A
   train's drawing shows them where the table has carried them.
 - The short pillars stand inside the Strap's outline, not at its corners: on Fragment A's CT
@@ -308,19 +308,18 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 ## Decisions
 
 - Arbor positions follow from six measured axes and the meshes, with a 0.25 mm allowance on every
-  mesh [F2021-SI p.25] (step 3a). Where two places fit, the side is the one Fragment A's CT shows
-  [PAK2018], not one read off a photograph: step 3a read e's side from [FJ2012 Fig. 1] and had it,
-  and c and d with it, on the wrong side of b until the CT was measured in step 30 (owner,
-  2026-12-10; step 31). The places still come from the gears' sizes: the CT was read to about
+  mesh [F2021-SI p.25]. Where two places fit, the side is the one Fragment A's CT shows
+  [PAK2018], not one read off a photograph such as [FJ2012 Fig. 1], which is easy to read the
+  wrong way round for e, and so for c and d (owner, 2026-12-10). The places still come from the gears' sizes: the CT was read to about
   2 mm only. `BackLayoutTests/axesStandWhereFragmentAsCTHasThem` holds them within 3.5 mm.
-- c's free direction is 193° clockwise from 12 o'clock seen from the front, measured on the CT
-  (step 31; 150°, the middle of the clear directions, before).
+- c's free direction is 193° clockwise from 12 o'clock seen from the front, as measured on the CT
+  [PAK2018], not the middle of the clear directions.
 - f1 is drawn at [F2021-SI Table S8]'s size with its two radii read the other way round: tips
   13.6 mm, roots 12.9, pitch 13.2, module 0.499. The table prints the outer radius as 12.9 and
   the inner as 13.6; its own pitch and module fit the swap. On Fragment A's CT f1's tips are
   13.5 to 13.8 mm out and e and f 62.3 mm apart; drawn, they are 62.95 (49.5 + 13.2 and the
-  mesh allowance). Step 31 had drawn the 2006 table's larger size (tips 14.6 mm [F2006-SN
-  Notes 3, p.14]) before the CT was read for it (owner, 2026-12-11; step 34).
+  mesh allowance). The 2006 table's larger size (tips 14.6 mm [F2006-SN Notes 3, p.14]) is not
+  used (owner, 2026-12-11).
 - Saros starts at the top, as J2020 §2 and IAM2016's radii (left half larger) require, not at the
   bottom as F2006 had it (step 3a).
 - Both spirals' outer half circles are 72.25 mm, inside IAM2016's ranges, so the slots end at one

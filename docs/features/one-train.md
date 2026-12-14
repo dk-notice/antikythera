@@ -134,10 +134,11 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
 
 ## Known limits
 
-- The Moon's train is drawn with the bridge over k2, its lug, e4's ring and the piece that
-  closed k2's slot, and each superior planet's with the pin across its stud's end, but
-  `--train` doesn't list them: they drive and carry nothing, so no chain reaches them
-  (`Trains.drawn` adds them by hand).
+- Some parts are drawn with a train but `--train` doesn't list them: they drive and carry
+  nothing, so no chain reaches them, and `Trains.drawn` adds them by hand. With the mean Sun
+  bar, its fork; with k2, the bridge over k2, its lug, e4's ring and the piece that closed k2's
+  slot; with d1, the bridge over d1 (support and top); with e3, the block beside k1 and its peg;
+  with each superior planet's stud, the pin across its end.
 - Parts not in the train are hidden, not dimmed: the renderer draws nothing see-through. A ghosted
   look is step 77 in [plan.md](../plan.md).
 - A back pointer is shown without its dial's scale: the back scales are one part on the back plate,

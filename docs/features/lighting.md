@@ -53,7 +53,7 @@ them in its settings.
 
 ## How it works
 
-Adapted from Lepine's renderer, which has the same studio and material model.
+Adapted from the renderer of [Lepine](https://github.com/dk-notice/lepine), a sister project, which has the same studio and material model.
 
 - **Ambient occlusion** (`ScreenSpaceOcclusion`, `AmbientOcclusion.metal`): screen-space
   "ground-truth ambient occlusion" (GTAO, Jimenez et al. 2016, laid out as Intel's XeGTAO). Each
@@ -137,7 +137,7 @@ one slice a pass, and comparison samplers.
   from the fixed 32-sample pattern, and a lamp's sharp edge can show the map's 0.11 mm steps.
   Stills and movies smooth the bands; a still zoomed in as close still shows the steps
   ([labels.png](labels.png), a 960 × 600 crop of a 3840 × 2400 render, round g1 and the Saros
-  pointer's bracket). Cranking in the window showed no flicker the owner noticed (2026-12-13).
+  pointer's bracket). Cranking in the window showed no flicker in a check by eye (2026-12-13).
 - Only a surface within the 6 mm reach of a point occludes it, fading from 4.2 mm (`traceSlice`
   in `AmbientOcclusion.metal`). Seen from straight above, a wall taller than about 6 mm darkens
   nothing at its foot: only its top shows, and that is out of reach; seen at a slant, its face

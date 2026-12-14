@@ -37,7 +37,7 @@ plates (the Circular Plate and the Sub-Plate) have theirs round the rim, like a 
 | Part | Faces labeled |
 |---|---|
 | Back Plate | front (the one facing the gearing; the back carries the dials) |
-| Dial Plate, both Parapegma Plates | back (the front carries the dial and, later, the inscriptions) |
+| Dial Plate, both Parapegma Plates | back (the front carries the dials and the inscriptions) |
 | Circular Plate, Strap, D-plate, Sub-Plate bar, Venus bracket, k2 bridge, mean Sun bar, true Sun pin arm | both |
 | Sub-Plate | front only (both are listed): the fixed 56, gear 52, gear 64 and the true Sun's 56 lie against its back |
 
@@ -162,9 +162,9 @@ shade of its part's tint.
   when the lettering changes ([english-lettering.md](english-lettering.md), step 27h).
 - A maker's mark round the rim, in DIN Condensed Bold, a dark inlay of the gear's own metal, on
   both faces, the text shortened where it can't fit (owner, 2026-12-08, step 20b proposal).
-- Label tests (one per face, text from the data, on its own metal, inside no other part) replace
-  the first plan's test that every part has a name, a train and a source, since plates belong to
-  no train and no part holds sources (owner, 2026-12-08).
+- Label tests check one label per face, its text from the data, on its own metal, inside no
+  other part; plates belong to no train and no part holds sources, so no test asks for those
+  (owner, 2026-12-08).
 - Kept between launches, off by default, like the evidence view (owner, 2026-12-08).
 - Inlaid, 0.04 mm sunk and 0.01 mm proud, not standing on the face: a part pressed against the
   face hides it rather than being pierced by it (step 20b).

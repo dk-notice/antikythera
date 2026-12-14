@@ -11,7 +11,7 @@ Gives each part the color of what it was made of, from the research in
   Used age by default, toned brown ([age.md](age.md)).
 - **Dark bronze:** the pointers and the Main Plate, so a pointer reads against its plate and the
   gears against the plate behind them.
-- **Iron** (step 61): every pin drawn as a part of its own, as most pins show brighter than the gears in the CT, which fits
+- **Iron** (step 61): every pin drawn as a part of its own (not the crank knob's, below), as most pins show brighter than the gears in the CT, which fits
   rust [V2018-DS]. Hypothetical pins (the planets' and their studs', the true Sun's, the Moon phase device's)
   are a pale iron.
 - **The rest**, unchanged from earlier steps and chosen by eye: pale bronze for hypothetical

@@ -77,7 +77,7 @@ by one (a fit, a clearance). Numbers on hypothetical parts and the app's own (la
 count against it.
 
 **On:** step 49's sort by reading ([testing.md](testing.md#the-parts-audit)): of 302 tags, 120
-free picks on real parts, 28 bounded, 117 hypothetical, 36 the app's own; and, counted for the
+free picks on real parts, 28 bounded, 117 hypothetical, 36 the app's own, 1 not a tag; and, counted for the
 first time, about 54 more free numbers on real parts under doc comments ("every size here not
 tagged is chosen"). Lowered five points: the free picks are about 175, not the 117 the
 2026-12-11 count found without the doc comments. Steps 50 to 52 replaced picks with sources
@@ -121,3 +121,4 @@ reconstructions are not wanted, as they would add parts or markings to the locke
 | 2026-12-12 | 52 (light) | 95 | 76 | 41 | 50 | The Main Plate's lower end drawn at the CT's 95 mm below b, its top mirrored |
 | 2026-12-13 | 54 | 95 | 76 | 41 | 50 | Batch 6's end: no part moved since the light session after step 52 (the design locked), so no score moved |
 | 2026-12-13 | 64 | 95 | 76 | 41 | 50 | Batches 7 and 8's end: views, exports, materials and light changed, no part's shape, size or place, and no motion, so no score moved |
+| 2026-12-14 | 67 | 95 | 76 | 41 | 50 | Batch 9's end (v1.0): rules, tests and docs changed, no part and no motion, so no score moved |

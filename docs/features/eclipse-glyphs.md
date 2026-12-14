@@ -122,7 +122,7 @@ fall in cells 184 (a lunar glyph) and 201 (a solar glyph).
   against the rule's source and the sky (step 5a).
 - The three glyphs after Ω2 are labeled 2, 3 and 4, as F2014 reconstructs them; none survives
   (step 5a). On the dial the 3 and 4 are not engraved: cells 214 and 219 keep their Σ and Η with
-  no index line (owner, 2026-12-10, reopening that morning's "stay digits"; step 37;
+  no index line (owner, 2026-12-10;
   `GlyphMarkTests/eachMarkSaysWhatItsGlyphSays`). The readout and `--glyphs` still name them.
 - The test against NASA expects the one known miss (cell 125), so it also fails if the model
   becomes more accurate than the original (step 5a).

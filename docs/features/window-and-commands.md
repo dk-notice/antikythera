@@ -91,7 +91,7 @@ there. Far past the latest year the gear trains' 128-bit arithmetic would overfl
 ### The Settings panel
 
 Two tabs (step 55). **View**: the colors, the plates, the one train shown, the labels, the
-lettering, the exploded view and the cutaway, in the View menu's order. **Mechanism**: one group
+lettering, the light, the exploded view and the cutaway, in the View menu's order. **Mechanism**: one group
 for each reconstruction option. Each group has a line saying what it is and where it comes from;
 every control runs the command beside it. Both tabs end with Restore Defaults. In the Mechanism
 tab the 2021 model's own settings come first; the groups whose every other choice departs from it are under **Alternative
@@ -330,7 +330,7 @@ and orbits about the point panned to.
 
 ## Decisions
 
-- **The window draws only when its picture changes** (light session, 2026-12-13): on every
+- **The window draws only when its picture changes** (2026-12-13): on every
   display refresh while the date runs or the exploded view or cutaway eases (`Viewer.isMoving`),
   and otherwise once for each change to what the viewer shows, found by observing what each frame
   reads (`MechanismView`). Idle, the window used 33% of a core before and 0% after (M4 Max);

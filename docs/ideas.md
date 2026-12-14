@@ -138,6 +138,18 @@ Debugging and picture tools parked when the design was locked (owner, 2026-12-12
   64): `MechanismScene` logs a failed inscription once and draws on; `--render`, `capture` and
   `--video` succeed with the record claiming every setting. Never seen (the font ships with the
   app). To do: offscreen exports fail, or say so, when `failedLettering` isn't empty.
+- **Options defaulted to `.standard` in Mechanism's public calls** (fresh-eyes review, step
+  67): `BackGearAngles.angle`, `BackDials`, `FrontDials`, `Moon`, `Sun`, `Planet`, `DragonHand`,
+  `CalendarRing` and `LunarRing` take `options:` with a default, and `MechanismScene` calls
+  `BackGearAngles.angle(of:at:)` without one. Harmless while no fixed-axis back gear depends on
+  an option; if one ever does, the drawing stays faithful while the readout is re-anchored. To
+  do: no defaults, `.standard` written where it is meant.
+- **The mean Sun and the Date pointer's shift by separate routes** (fresh-eyes review, step 67):
+  `MainDrive`, `BackDials` and `Planet.gearedMeanSun` each compute the mean Sun, and the
+  re-anchor shift `dateHoles × 360/365` is written in `FrontDials`, `BackDials` and
+  `CalendarRing`. Today they agree (the sky and dial tests); a change in one place could let the
+  planets or the ring drift from the Date pointer with only `FrontDialTests` comparing them.
+  To do: one `meanSunLongitude(at:)` and one shift, used everywhere.
 
 ## Not taken
 

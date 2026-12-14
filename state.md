@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (step 66 done: stricter tests)
+Updated: 2026-12-14 (step 67 done: batch-end checks, v1.0 tagged)
 
 Last workflow retro: 2026-12-13.
 
@@ -27,14 +27,12 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 9, the release (`v1.0`), split in three (recommended, owner OK'd, 2026-12-13). Steps 65
-  (rules for the web version) and 66 (stricter tests, each proven on a planted fault) done.
-  Next: step 67, the batch-end checks and `v1.0` (`docs/plan.md`).
-- v0.8 seen working on the owner's M1 with macOS 15 (owner, 2026-12-13). Step 67 tries the
-  v1.0 download there again.
-- For v1.0's `CHANGELOG.md` section: the build number now counts up, and Finder's Get Info
-  shows the copyright line (step 65).
-- Fragment A's CT readings and pictures: `reference/PAK2018-CT/step51/`, outside git.
+- Batch 9, the release, is done: steps 65 to 67 (`docs/plan.md`). `v1.0` is tagged, built and
+  notarized, and on GitHub as a draft until the owner has opened the download on the M1 with
+  macOS 15; then it is published as the first full release.
+- Next: batch 10, the web version (`docs/plan.md`), after the owner has used v1.0 a while and
+  its outline is re-read with them.
+- Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work
 

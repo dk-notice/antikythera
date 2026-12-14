@@ -93,7 +93,7 @@ stopped by the manual reset reads "none until the pointer is reset".
 
 Each published starting condition, turned into the reading it requires. The gearing ties only the
 dials' rates: when the machine was put together each mesh could be engaged at any tooth, so each
-pointer's start can be set on its own to within a tooth's step (step 4a picks the teeth). What can
+pointer's start can be set on its own to within a tooth's step (which teeth: [back-gearing-3d.md](back-gearing-3d.md)). What can
 conflict is time: conditions on dials that count the same months or years must name moments that
 agree. All of them do. The two that can be compared with the sky are both within the sources'
 own ranges.

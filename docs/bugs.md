@@ -16,3 +16,19 @@ bugs: they are under "Known limits" on the feature's page in
   The next run passed all 202 tests; not reproduced. First guess: another process's GPU work faulted
   and macOS reset the GPU, discarding our command buffer. If it recurs, consider having
   `scripts/test.sh` say so plainly, or retrying a frame discarded as an "innocent victim".
+- **`MovieTests/windowWritesAMovieFromItsCamera` failed once in a full run** (2026-12-14, step
+  67, a quiet checkout on the step branch): the movie's frame 1 didn't match the same frame
+  rendered afresh (`MovieTests.swift`, the last `#expect`). It passed alone and in the next full
+  run; not reproduced. First guess: the movie is drawn on a background task from the shared
+  scene (`SharedScene.get()`) while another `@MainActor` App test changes that scene's state.
+- **A movie from the window ignores the single-parts filter** (2026-12-14, fresh-eyes review,
+  step 67; read in the code, not run): after `parts hide Strap`, `capture` leaves the Strap out
+  but `video` draws it, and its record says `parts: .all` (`Viewer.startVideo`, `Movie.write`
+  takes no filter). Fix: pass the filter through, with the record; it fits "One value for the
+  look" in `docs/ideas.md`.
+- **A record's manual reset and leap step are rounded to the second** (2026-12-14, fresh-eyes
+  review, step 67; read in the code, not run): `ExportRecord` writes `--last-reset` and
+  `--last-leap-step` as `CalendarDate(...).description`, while the window's moments sit on a
+  finer grid (`Crank.momentGrid`, `Running`). A reset made within half a second after a spiral's
+  end can replay as before it, so the replayed picture shows the pointer stopped where the
+  original showed it running. Fix: write the moment exactly (milliseconds, as `--date` reads).

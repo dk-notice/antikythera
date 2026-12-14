@@ -13,8 +13,8 @@ the font doesn't have are drawn instead, from the editors' descriptions [IAM2016
 | `Θ` | A circle with a central dot | Everywhere but the Back Cover: the inscriptions, the dials' names, the Saros index letters, Venus's synodic mark |
 | `Θ` on the Back Cover | A narrow oval with a cross stroke (typed `ϴ` in its lettering) | The Back Cover Inscription |
 
-The bars (over the Back Plate's index letters and the Back Cover's one numeral) are drawn as
-before (`LetteringShape`), and a bar rises to clear a letter taller than the capitals: Aegean's Φ
+The bars (over the Back Plate's index letters, the Saros glyphs' index letters and the Back Cover's one numeral) are drawn by
+`LetteringShape`, and a bar rises to clear a letter taller than the capitals: Aegean's Φ
 stands about 7% above and below them.
 
 With the Lettering setting on English ([english-lettering.md](english-lettering.md)), the dials'
@@ -65,7 +65,7 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
 - Tests: `LetteringFontTests` (every engraved character a glyph of the bundled font, version
   6.14; the four drawn letters' shapes and where each is used),
   `BackPlateInscriptionTests/barsSitOverTheirOwnLetters` and
-  `GlyphMarkTests/barsSitOverTheirOwnLetters` (each bar clear of its letters, the Φ's raised),
+  `GlyphMarkTests/barsSitOverTheirOwnLetters` (each bar over its own letter and nearer it than the line above),
   the placement and clearance tests of every inscription and dial (`BackInscriptionTests`,
   `BackCoverInscriptionTests`, `ParapegmaInscriptionTests`, `FrontCoverInscriptionTests`,
   `RingMarkingsTests`), and `ReferenceImageTests` (the stored pictures in
@@ -89,7 +89,7 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
 - **Aegean, bundled** (owner, 2026-12-09): its capitals are monoline and epigraphic, and it has
   Ϲ, Ϛ and ω; licensed "free for any use" (`ASSETS.md`). Made from the bundled file, not looked
   up by name (step 27c's review). The SVG drawings keep Helvetica (owner, 2026-12-10).
-- **The four letters drawn** (owner, 2026-12-10): the hooked alpha (planned), the 6 and both
+- **The four letters drawn** (owner, 2026-12-10): the hooked alpha, the 6 and both
   thetas, after IAM2016 §2.4's descriptions. Freeth 2014's `3` and `4` are not engraved: their
   shapes are unknown, so their place in Saros cells 214 and 219 is left blank (owner,
   2026-12-10, step 37; [eclipse-glyphs.md](eclipse-glyphs.md)).

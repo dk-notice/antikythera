@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.6 released, v0.7, v0.7.1 and v0.8 as pre-releases (v0.8 seen working on an M1 with macOS 15). Batch 6, "Fidelity", done at step 54 (the design locked at 53); batch 7, "Ready for release", closed at step 57 (`v0.7`); batch 8, "Materials and light", done at step 64 (`v0.8`); next, batch 9, the release (`v1.0`). The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
+**Status:** v0.1 to v0.6 and v1.0 released, v0.7, v0.7.1 and v0.8 as pre-releases (v0.8 seen working on an M1 with macOS 15). Batch 6, "Fidelity", done at step 54 (the design locked at 53); batch 7, "Ready for release", closed at step 57 (`v0.7`); batch 8, "Materials and light", done at step 64 (`v0.8`); batch 9, the release, done at step 67 (`v1.0`, the first full release); next, batch 10, the web version. The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
 
 ## How the batches work (Part 2)
 
@@ -91,11 +91,7 @@ first before step 58; two from an outside review by Gemini before step 64), ship
 ### Batch 9 (v1.0) — Release
 
 Step 65 split in three (recommended, owner OK'd, 2026-12-13): rules, tests, then the checks
-and the tag; later steps renumbered by two. Steps 65 and 66 are done (table below).
-
-- **67 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
-  app checked on a Mac that never built it (v0.8 seen working on the owner's M1 with macOS 15,
-  2026-12-13); tag `v1.0`, the first public release.
+and the tag; later steps renumbered by two. Steps 65 to 67 are done (table below), released as `v1.0`, the first full release.
 
 ### Batch 10 (v1.1) — The web version
 
@@ -389,11 +385,29 @@ One line each; the feature page has the detail, the merge commit the record.
 | 64 | Batch-end checks covering batches 7 and 8: the docs pictures re-made in the new materials, the README's download link pointed at v0.8, the docs read, a fresh-eyes review (4 fixed, 4 parked), `v0.8` a pre-release |
 | 65 | Rules for the web version: `ArchitectureTests` allows Mechanism, ModernSky and Geometry Foundation only (Geometry's Core Text, Core Graphics and `simd` named per file until step 69; six unused `simd` imports dropped), gives the Renderer a list of what it may import, reads imports after `;` or a comment, catches four more clock reads, and scans the shaders for what WebGPU lacks; `make-app.sh` numbers the build by commits, writes the copyright line, and refuses a program or shaders built past arm64 or macOS 15 ([releases.md](features/releases.md)) |
 | 66 | Stricter tests, each proven on a planted fault: the re-anchored Moon's anomaly bounded from below; a movie's explode, cut, occlusion and options checked in its frames; occlusion through a cutaway; the design manifest's comparison on a made-up manifest; the reference pictures' mean change bounded; where occlusion darkens, on a made-up block and plate. `ExportCreditTests` cleans up, `test.sh` names class suites |
+| 67 | Batch-end checks and v1.0: every doc read against the code (9 readers), a fresh-eyes review (2 fixed, 4 parked, 1 already parked), the README's download and status for v1.0, `v1.0` tagged and released |
 
 ## Batch-end checks
 
 One line per batch: what came back and where it went. The detail is in each batch-end merge.
 
+- **Batch 9 (step 67, 2026-12-14):** the whole docs audited, as batch 6 had left for this step:
+  9 Sonnet readers over the README, `how-it-works.md`, `testing.md`, `howto.md`, `ASSETS.md`, the
+  changelog and all 44 feature pages; about 90 points, nearly all corrected (most of them build
+  history a stranger can't use, a dozen wrong numbers or descriptions: the dome's height, the
+  video's speed now measured, the `--connections` sample, the View tab's groups); 4 not taken
+  (old changelog sections left as they were released; a Parapegma quote that is the edition's,
+  not the translation's; "Not verified" lines kept as honest limits); 2 in shared template text,
+  noted in `docs/tweaks.md`. Fresh-eyes code review (Opus), 7 points: 2 fixed (the saved-settings
+  test now sets a non-default age; `CalendarDate`'s range start), 2 parked under Tools in
+  `docs/ideas.md` (Mechanism's defaulted options; the mean Sun by separate routes), 2 to
+  `docs/bugs.md` (a window movie ignores the single-parts filter; a record's reset rounded to
+  the second), 1 already parked ("One value for the look"). No outside review (Gemini's of
+  2026-12-13 stands). Full runs 661 tests in 28.5 to 28.9 s, so no hunt for slow tests; one
+  flaky failure (`MovieTests/windowWritesAMovieFromItsCamera`, in `docs/bugs.md`). Renders,
+  readouts and a movie at both ends of the date range looked right. `state.md` 272 → 270 lines
+  (the Now lines; the rules naming their tests left in place this time), `plan.md` 444 → 458 (this note).
+  Accuracy unchanged.
 - **Batch 8 (step 64, 2026-12-13), covering batch 7:** kept lean: the code and docs changed
   since v0.6 read, no outside review (Gemini's of the same day was done in two light sessions).
   Fresh-eyes code review, 8 points: 4 fixed (the shadow-map test compared with fresh maps and

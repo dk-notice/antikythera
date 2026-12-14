@@ -171,8 +171,8 @@ line's Greek letters stay where `lettering` puts them.
   2021 authors revise: Part I line 26's uncertain ε is engraved as their uncertain α, "to match
   the word Παρά" [F2021-SI p.6] (recommended, owner OK'd, 2026-12-11). The line's English stays
   IAM2016's translation.
-- Only surviving letters drawn, each in its own place, as the Back Plate Inscription's, so a later
-  evidence view can add the restored ones in place. (Step 25c.)
+- Only surviving letters drawn, each in its own place, as the Back Plate Inscription's, so the Bronze and By Evidence looks
+  add the restored ones in place. (Step 25c.)
 - The lines are placed from the Exeligmos dial's center (`i`) and the cover's left edge
   (`BackCoverInscription.placedLines`), read from the front; a change to the cover, its catches
   or axis i must keep `BackCoverInscriptionTests` passing, and the letters, 0.05 mm proud of the

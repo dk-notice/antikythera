@@ -6,6 +6,8 @@ Lists every part the scene draws with what drives it and what holds it, so nothi
 floats or turns by itself. `--connections` prints it:
 
 ```
+What drives and holds each part drawn, every plate shown (docs/features/connections.md)
+
 Part                                    Class                 Driven by                               Held by
 b1                                      survives, Fragment A  meshes with a1                          fixed tube
 b2                                      survives, Fragment A  turns with b1                           fixed tube
@@ -22,13 +24,19 @@ q1                                      survives, Fragment C  meshes with b0    
 …
 
 Known gaps: none
+
+Not drawn with these options: Parapegma Inscription, restored, Back Plate Inscription, restored, Back Cover Inscription, restored, Front Cover Inscription, restored, lunar-day pointer
 ```
 
-With `--calendar-ring 354`, "Known gaps: none" becomes a list with one line, a gap the owner
-decided to leave:
+With `--calendar-ring 354`, "Known gaps: none" becomes "Known gaps, by the step that adds what is missing:"
+with one line under it, a gap the owner decided to leave (and the "Not drawn" line names only
+the restored inscriptions):
 
 ```
+Known gaps, by the step that adds what is missing:
   not planned: its train from b1 [BTDR2020 part 2] (left undrawn, owner, 2026-12-07): lunar-day pointer
+
+Not drawn with these options: Parapegma Inscription, restored, Back Plate Inscription, restored, Back Cover Inscription, restored, Front Cover Inscription, restored
 ```
 
 Each part either has a driver and a holder that are drawn beside it, or it lists a gap naming the
@@ -102,7 +110,7 @@ options (the lunar-day pointer by default).
 - **Held only by a hypothetical part.** A part that survives or is reconstructed, held by a
   hypothetical one, is marked so. Hiding the hypothetical parts (`--hypothetical hidden`) leaves it
   held by nothing drawn, which is allowed: q1 and the Moon phase sphere (the rod across the
-  Moon phase cylinder's front). Until step 45 b1, b2 and the central arbor were too, on the
+  Moon phase cylinder's front). By contrast, b1, b2 and the central arbor are held by the
   fixed tube, which survives ([evidence-view.md](evidence-view.md)).
 - **b1 and b2 turn on the fixed tube** [F2021-SI §6.2.6]; b3 is held by the central arbor, which
   turns with b3 and is held by the fixed tube.
@@ -132,8 +140,7 @@ options (the lunar-day pointer by default).
 - A part drawn under a name missing from the table shows as hypothetical (pale in the evidence
   tint, hidden by `--hypothetical hidden`) until it is added; `ConnectionAuditTests/everyDrawnPartHasAClass` fails
   meanwhile.
-- A gap can note a fixing that is incomplete though its holder is drawn; none does since step 16b,
-  which drew Venus's bracket and Mercury's fixed arbor.
+- A gap can note a fixing that is incomplete though its holder is drawn; none does now.
 - The audit checks names, not places: it doesn't check that a part touches what holds it ("held
   by arbor e" says nothing about where arbor e is). Places are the layout tests' business
   (`BackLayoutTests`, `FrontGearLayoutTests`, `CircularPlateLayoutTests`, `FrontDialStackTests`).

@@ -23,7 +23,7 @@ The same text uncut, plus how to draw the picture again, goes inside the file as
 ```
 Modern reconstruction (Freeth et al. 2021)
 Hypothetical: planets, Dragon Hand, Callippic dial, crank knob, dial details
-Software: Antikythera 0.6, commit 4d9341f4ccf8
+Software: Antikythera 1.0, commit 4d9341f4ccf8
 Date: -0204-05-12 00:00:00 UT
 Settings: --date "-0204-05-12 00:00:00" --view front --size 1280x800 --plates back,case,… --anchor faithful
 ```
