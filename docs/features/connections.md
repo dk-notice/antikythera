@@ -29,12 +29,14 @@ Not drawn with these options: Parapegma Inscription, restored, Back Plate Inscri
 ```
 
 With `--calendar-ring 354`, "Known gaps: none" becomes "Known gaps, by the step that adds what is missing:"
-with one line under it, a gap the owner decided to leave (and the "Not drawn" line no longer
-names the lunar-day pointer):
+with one line under it, a gap the owner decided to leave (and the "Not drawn" line names only
+the restored inscriptions):
 
 ```
 Known gaps, by the step that adds what is missing:
   not planned: its train from b1 [BTDR2020 part 2] (left undrawn, owner, 2026-12-07): lunar-day pointer
+
+Not drawn with these options: Parapegma Inscription, restored, Back Plate Inscription, restored, Back Cover Inscription, restored, Front Cover Inscription, restored
 ```
 
 Each part either has a driver and a holder that are drawn beside it, or it lists a gap naming the
@@ -108,7 +110,7 @@ options (the lunar-day pointer by default).
 - **Held only by a hypothetical part.** A part that survives or is reconstructed, held by a
   hypothetical one, is marked so. Hiding the hypothetical parts (`--hypothetical hidden`) leaves it
   held by nothing drawn, which is allowed: q1 and the Moon phase sphere (the rod across the
-  Moon phase cylinder's front). b1, b2 and the central arbor are held by the
+  Moon phase cylinder's front). By contrast, b1, b2 and the central arbor are held by the
   fixed tube, which survives ([evidence-view.md](evidence-view.md)).
 - **b1 and b2 turn on the fixed tube** [F2021-SI §6.2.6]; b3 is held by the central arbor, which
   turns with b3 and is held by the fixed tube.

@@ -242,9 +242,9 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
 - Every gear but b1 solid: no paper gives another gear spokes, and e3 is a whole disc on the
   CT; e4 a ring with its inner edge from the CT (owner, 2026-12-11), drawn 40.65 mm out so k2
   stands a hair behind it.
-- Hypothetical gears in pale bronze, with a line in the window's label saying what it means
-  ("Pale and gray parts" in the window's label, as the Callippic dial is pale and the front's
-  hypothetical pointers gray).
+- Hypothetical gears in pale bronze, with the window's label "Pale and gray parts"
+  saying what it means (the Callippic dial is pale too, and the front's hypothetical pointers
+  gray).
 - The named views 400 mm from b1, to fit the gearing.
 - k2's axis straight out from k1's, k1 26.0 mm from e: the only arrangement in which k2, 1.1 mm
   from k1 [F2006], still meshes e6; it leaves e5 ~ k1 0.40 mm and k2 ~ e6 0.20 mm loose

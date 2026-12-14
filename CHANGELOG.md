@@ -13,8 +13,8 @@ them. Runs on any Mac with Apple silicon (M1 and later) and macOS 15 or later.
 
 New since v0.6, the last full release (the v0.7 to v0.8 pre-releases, below, in detail):
 
-- Runs on every Mac with Apple silicon and macOS 15 or later, seen working on an M1 with
-  macOS 15.
+- Runs on every Mac with Apple silicon and macOS 15 or later (v0.8 was seen working on an M1
+  with macOS 15).
 - Materials and light: ambient occlusion, soft shadows, bronze colors drawn from the research
   with iron pins, faint marks of how each part was made, and a choice of age (View menu).
 - View → Colors: Bronze, Mark Hypothetical or By Evidence; a Mechanism menu; the Settings panel
@@ -23,6 +23,8 @@ New since v0.6, the last full release (the v0.7 to v0.8 pre-releases, below, in 
   hypothetical parts it shows, with the full record inside the file.
 - The About panel credits the inscriptions' translations and the font, with their licenses;
   Finder's Get Info shows the copyright line, and the build number counts up with each version.
+- Fixes from an outside review: the control channel refuses partial or slow lines, Export
+  Video's cancel really cancels, and a video path may hold spaces.
 
 ## v0.8
 

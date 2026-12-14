@@ -312,8 +312,8 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
   [PAK2018], not one read off a photograph such as [FJ2012 Fig. 1], which is easy to read the
   wrong way round for e, and so for c and d (owner, 2026-12-10). The places still come from the gears' sizes: the CT was read to about
   2 mm only. `BackLayoutTests/axesStandWhereFragmentAsCTHasThem` holds them within 3.5 mm.
-- c's free direction is 193° clockwise from 12 o'clock seen from the front, measured on the CT
-  (measured, not the middle of the clear directions).
+- c's free direction is 193° clockwise from 12 o'clock seen from the front, as measured on the CT
+  [PAK2018], not the middle of the clear directions.
 - f1 is drawn at [F2021-SI Table S8]'s size with its two radii read the other way round: tips
   13.6 mm, roots 12.9, pitch 13.2, module 0.499. The table prints the outer radius as 12.9 and
   the inner as 13.6; its own pitch and module fit the swap. On Fragment A's CT f1's tips are

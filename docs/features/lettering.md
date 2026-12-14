@@ -13,8 +13,8 @@ the font doesn't have are drawn instead, from the editors' descriptions [IAM2016
 | `Θ` | A circle with a central dot | Everywhere but the Back Cover: the inscriptions, the dials' names, the Saros index letters, Venus's synodic mark |
 | `Θ` on the Back Cover | A narrow oval with a cross stroke (typed `ϴ` in its lettering) | The Back Cover Inscription |
 
-The bars (over the Back Plate's index letters, the Saros glyphs' index letters and the Back Cover's one numeral) are drawn as
-before (`LetteringShape`), and a bar rises to clear a letter taller than the capitals: Aegean's Φ
+The bars (over the Back Plate's index letters, the Saros glyphs' index letters and the Back Cover's one numeral) are drawn by
+`LetteringShape`, and a bar rises to clear a letter taller than the capitals: Aegean's Φ
 stands about 7% above and below them.
 
 With the Lettering setting on English ([english-lettering.md](english-lettering.md)), the dials'

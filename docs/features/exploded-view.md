@@ -197,7 +197,7 @@ below), after the train and the evidence view have chosen them, never from fixed
   `ExplodedViewTests/backGearsComeApartInTheDiagramsRows` to keep passing.
 - The case comes apart as a sleeve (owner, 2026-12-11, step 44, over hiding the case when
   apart): the walls stay, and the battens, ledge and rails go with the plates they hold; the
-  Back Cover's bolts slide back first.
+  Back Cover's bolts slide back first
   (`ExplodedViewTests/nothingPassesThroughTheWoodComingApart`).
 - A joining part's free end keeps its length, and Spoke D's block, its pin and the bar's fork
   move whole by `ExplodedView.anchors` (step 44, step 38's two bugs).

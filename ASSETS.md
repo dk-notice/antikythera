@@ -118,7 +118,8 @@ Also used for the fittings Price 1974 and Wright 2005 describe, the supports of 
 d1, the back layers' depths, b1's brackets, spacers and spokes, f1's size, the pillars, the Main
 Plate's edges and the Exeligmos dial ([research.md](docs/research.md#dimensions-and-rendering-references)).
 Each check's pixel readings (a `README.txt`) and marked pictures are in a folder of its own under
-`reference/PAK2018-CT/`, and the small tools written for them are in `reference/tools/`
+`reference/PAK2018-CT/` (`step46/`, `step47/`, `step51/`, `places-check/`; `step51/` also holds
+its scripts and, in `published/`, the papers' figures measured for it), and the small tools written for them are in `reference/tools/`
 (`teeth.swift` finds a gear by its tooth count; `obl.swift`, `ctplane.swift`, `polar.swift` and
 `reslice.swift` draw oblique sections, leveled slabs, unwrapped views and profiles in
 millimeters; `mkvol.swift` joins the slices into one 2.2 GB volume, made in a scratch folder and
