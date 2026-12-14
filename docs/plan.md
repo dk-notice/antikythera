@@ -89,6 +89,10 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 - The studio light ships as the raw `.hdr`, decoded in JavaScript and prefiltered on the GPU
   as on the Mac; pre-baked lighting is parked unless a cold load feels slow (`docs/ideas.md`).
 - Front and back side by side stays parked (`docs/ideas.md`).
+- Re-confirmed (owner, 2026-12-14): the web version as planned, no JavaScript libraries.
+  Stopping at the Mac app, and drawing the web version with Three.js over the WebAssembly core,
+  were considered and declined: the Mac-only start was deliberate, and now that others may be
+  interested the web version is wanted.
 
 ### Batch 10 (v1.0.1) — The portable core
 
