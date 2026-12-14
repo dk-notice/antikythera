@@ -23,9 +23,3 @@ bugs: they are under "Known limits" on the feature's page in
   and the grain doesn't carry round a corner as real boards' does. Reproduced in close-ups. Fix:
   give each board its own grain axis (its longest side), which needs telling the case's boards
   apart, by position or by splitting the mesh (the design manifest counts pieces).
-- **The window quit at launch, twice, with no message** (2026-12-13, after step 62's merge):
-  `.build/release/Antikythera` from a terminal returned to the prompt at once, exit code 0, with
-  no other copy running; the saved settings had Finishes off. A few minutes later the same
-  command opened the window every time (4 of 4), and with the same settings given on the command
-  line. Not reproduced. First guess: the window failed to restore its saved place (saved tiled
-  by the app) and the app quit when no window was left.
