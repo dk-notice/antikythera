@@ -86,7 +86,7 @@ The letters' tops face outward: the Saros pointer turns clockwise, and the dials
 are written so they read forward in time [IAM2016 p.174]. Letters are 1.4 mm tall, lines 1.9 mm
 apart, centered in the cell's strip of scale on the line through the middle of the cell (chosen:
 the inscriptions beside the dials average 1.6 mm, 2.5 mm apart [F2014 p.2], which would fill the
-6.7 mm strip with three lines). Each letter's outline comes from the Aegean font, read by the project's own font reader
+6.7 mm strip with three lines). Each letter's outline is baked from the Aegean font
 ([lettering.md](lettering.md)),
 its curves cut into pieces at most 0.05 mm long, and is filled and laid on the plate like the
 lines (`LetteringShape`). The original glyphs also give the hour of the eclipse; that waits for

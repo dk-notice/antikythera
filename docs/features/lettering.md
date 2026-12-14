@@ -107,14 +107,14 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
 - Not verified: the drawn letters against the CT images. Their shapes follow the editors' words,
   not measurements of the plates.
 - Only ASCII and the Greek block are baked from Aegean: a letter outside them needs
-  `scripts/fonts/main.swift` widened and a re-bake (the tests above name the missing one).
+  `scripts/fonts/main.swift` widened and a re-bake (`LetteringFontTests` name the missing one; in the app it stops with a message).
 - The reader reads only what these two fonts use: no `GSUB` or `GPOS` (substitutions, mark
   positioning, OpenType kerning), no hinting, no composite glyph placed by matching points (it
   stops with a message). A font that needs any of them would be drawn wrong or not at all.
 
 ## Decisions
 
-- **Aegean, shipped with the app** (owner, 2026-12-09): its capitals are monoline and
+- **Aegean, for the engraved letters** (owner, 2026-12-09; its outlines baked since step 70): its capitals are monoline and
   epigraphic, and it has Ϲ, Ϛ and ω; licensed "free for any use" (`ASSETS.md`). Made from its
   own outlines, not looked up by name (step 27c's review). The SVG drawings keep Helvetica (owner, 2026-12-10).
 - **The four letters drawn** (owner, 2026-12-10): the hooked alpha, the 6 and both

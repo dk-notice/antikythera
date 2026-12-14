@@ -141,8 +141,8 @@ Debugging and picture tools parked when the design was locked (owner, 2026-12-12
   To do: a kind field on `Material`, or a `Material.all` list each switch is tested against.
 - **Lettering that fails to build is left out of exports silently** (fresh-eyes review, step
   64): `MechanismScene` logs a failed inscription once and draws on; `--render`, `capture` and
-  `--video` succeed with the record claiming every setting. Never seen (the font ships with the
-  app). To do: offscreen exports fail, or say so, when `failedLettering` isn't empty.
+  `--video` succeed with the record claiming every setting. Never seen (the fonts are compiled
+  in). To do: offscreen exports fail, or say so, when `failedLettering` isn't empty.
 - **Options defaulted to `.standard` in Mechanism's public calls** (fresh-eyes review, step
   67): `BackGearAngles.angle`, `BackDials`, `FrontDials`, `Moon`, `Sun`, `Planet`, `DragonHand`,
   `CalendarRing` and `LunarRing` take `options:` with a default, and `MechanismScene` calls

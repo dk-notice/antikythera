@@ -6,8 +6,7 @@
 /// Doubles the results are the same to the last bit (checked on random vectors when written).
 /// Floats differ in the last bit or two: Apple's normalize starts from the chip's quick
 /// square-root estimate, and its cross product fuses multiplies and adds, neither of which every
-/// platform has. Only meshes' normals and a few unit directions are Floats; the design manifest
-/// and the reference pictures came out unchanged.
+/// platform has. Only meshes' normals and a few unit directions are Floats.
 
 func dot<T: BinaryFloatingPoint & SIMDScalar>(_ a: SIMD2<T>, _ b: SIMD2<T>) -> T {
     a.x * b.x + a.y * b.y

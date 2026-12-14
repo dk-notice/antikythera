@@ -76,15 +76,15 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   20.3 MB gzipped with Foundation and 2.75 MB without, so Foundation leaves all four portable
   modules, with only the C library's math in its place: Mechanism and ModernSky at step 68
   (owner, 2026-12-14), Geometry at step 70, Scene from its start at step 71. No font file
-  ships: both fonts' outlines are baked at build time (step 70).
+  ships: both fonts' outlines are baked by a script and committed (step 70).
 - A sixth module, Scene, platform-neutral (no Apple framework, no Metal), between Geometry and
   Renderer, App and the web exports: `CLAUDE.md`'s table and `ArchitectureTests` change with it.
 - The gear and part labels move to Routed Gothic Narrow (Darren Embry, SIL OFL 1.1, Leroy-style
   technical lettering), read by the same reader as Aegean (owner, 2026-12-14); NormStroke
   (single-stroke) is not taken.
 - Both fonts ship as baked outlines, not font files: a script reads the full fonts on the
-  developer's Mac and writes only the letters the labels and inscriptions use (owner,
-  2026-12-14). The baked labels' font is named "Antikythera Labels", as OFL 1.1 reserves the
+  developer's Mac and writes their outlines (owner, 2026-12-14): whole character ranges, not
+  only the letters used today (recommended, owner OK'd, 2026-12-14). The baked labels' font is named "Antikythera Labels", as OFL 1.1 reserves the
   name "Routed Gothic" to unmodified copies (owner, 2026-12-14).
 - The studio light ships as the raw `.hdr`, decoded in JavaScript and prefiltered on the GPU
   as on the Mac; pre-baked lighting is parked unless a cold load feels slow (`docs/ideas.md`).
@@ -400,7 +400,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 67 | Batch-end checks and v1.0: every doc read against the code, a fresh-eyes review, `v1.0` released |
 | 68 | The toolchain and size gate: Swift 6.4.2 for WebAssembly, the readout in a browser matching `--readout`; Foundation out of Mechanism and ModernSky (20.3 MB to 2.75 MB) ([web-core.md](features/web-core.md)) |
 | 69 | Portable Geometry: our own TrueType reader in place of Core Text and Core Graphics (every ordinary letter point for point as before), the four drawn letters as computed outlines (manifest re-approved), the labels in Routed Gothic Narrow; Foundation and `simd` moved to step 70 ([lettering.md](features/lettering.md), [labels.md](features/labels.md)) |
-| 70 | Baked letter outlines: both fonts' outlines compiled into Geometry by `scripts/bake-fonts.sh`, no font file shipped, the labels' as "Antikythera Labels"; Foundation and `simd` out of Geometry; every picture byte for byte as before ([lettering.md](features/lettering.md)) |
+| 70 | Baked letter outlines: both fonts' outlines compiled into Geometry by `scripts/bake-fonts.sh`, no font file shipped, the labels' as "Antikythera Labels"; Foundation and `simd` out of Geometry ([lettering.md](features/lettering.md)) |
 
 ## Batch-end checks
 

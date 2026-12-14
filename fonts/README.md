@@ -2,7 +2,8 @@
 
 The two fonts the app's letters come from. Neither ships with the app or the website:
 `scripts/bake-fonts.sh` reads them with our own TrueType reader (`scripts/fonts/`) and writes
-only the characters the app may draw into `Sources/Geometry/AegeanOutlines.swift` and
+the character ranges the app draws from (ASCII and Greek; for the labels ASCII, Latin-1 and
+punctuation) into `Sources/Geometry/AegeanOutlines.swift` and
 `Sources/Geometry/AntikytheraLabelsOutlines.swift`.
 
 | File | Font | License |

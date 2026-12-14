@@ -3,7 +3,7 @@ import Foundation
 import Testing
 @testable import Geometry
 
-/// The engraved letters' font (`LetteringShape.fontName`, bundled with Geometry) and the letters
+/// The engraved letters' font (`LetteringShape.fontName`, its outlines baked into Geometry) and the letters
 /// drawn in the engraver's own forms (`DrawnLetter`, step 27c): the hooked alpha for the papers'
 /// "2", the 6 and the two thetas.
 @Suite struct LetteringFontTests {
@@ -56,7 +56,7 @@ import Testing
                 "English \(english), Greek forms \(engravers)")
     }
 
-    /// The engraved letters' font is the baked Aegean (version 6.14, whatever is installed), and
+    /// The engraved letters' font is the baked Aegean (version 6.14, whatever Aegean is installed), and
     /// every character the scene engraves is one of its baked glyphs, so no letter is lost. The drawn letters are all used, and drawn, not taken from the font.
     @Test func everyEngravedLetterComesFromTheBundledFont() {
         let font = LetteringShape.aegean

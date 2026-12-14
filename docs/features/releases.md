@@ -71,7 +71,7 @@ Once per Mac, it needs:
   and `iconutil` make `AppIcon.icns`. A disc, because the plate around the dial is a trapezoid in
   the front view's perspective. The square cut out of the render is measured on it (center 0.5,
   0.467 of the width from the top left, half-width 0.43): a change to the front camera moves it.
-- **Signing.** Every resource bundle first (the renderer's, Geometry's font), then the app, which seals it, with the
+- **Signing.** The renderer's resource bundle first, then the app, which seals it, with the
   hardened runtime (which notarization requires) and a secure timestamp. The certificate is chosen
   by its hash, so a renewed certificate with the same name as the old one is not ambiguous;
   `IDENTITY` picks one when there are several. The signed app must pass `codesign --verify --strict

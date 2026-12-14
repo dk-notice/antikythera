@@ -57,8 +57,8 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
   the unstripped 61 MB file from this Mac), so the download is what counts: 2.75 MB is about
   0.9 s at 25 Mbit/s. The studio light (`studio_small_09_2k.hdr`, 4.6 MB gzipped) adds about
   1.5 s when step 74 loads it. No font file is loaded: since step 70 the letters ship as baked
-  outlines compiled into Geometry, only the characters drawn (`scripts/bake-fonts.sh` prints
-  their size), far smaller than Aegean's 1.3 MB gzipped.
+  outlines compiled into Geometry, whole character ranges ([lettering.md](lettering.md)) but far
+  smaller than Aegean's 1.3 MB gzipped.
 
 ## Files
 
@@ -70,7 +70,7 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
 - `Sources/Mechanism/Readout.swift`: the readout's text and its decimal writing.
 - `Sources/AntikytheraApp/MomentFromClock.swift`: the system clock's date as a moment.
 - `Package.swift`: the `Mechanism` and `ModernSky` library products.
-- `Tests/ArchitectureTests/ArchitectureTests.swift` (no Foundation in Mechanism or ModernSky),
+- `Tests/ArchitectureTests/ArchitectureTests.swift` (no Foundation in Mechanism, ModernSky or Geometry),
   `Tests/MechanismTests/ReadoutDecimalsTests.swift`, `Tests/AppTests/ReadoutTests.swift`.
 
 ## Known limits

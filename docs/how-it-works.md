@@ -163,5 +163,5 @@ papers behind them), see [research.md](research.md).
 
 Mechanism → Geometry → Renderer → App, each using only those before it, except that the
 Renderer knows meshes, not gears, so it never imports Mechanism (`CLAUDE.md`, "Architecture
-(fixed)"; `ArchitectureTests`). ModernSky stands apart: only the App uses it, to re-anchor. Mechanism and ModernSky import no Foundation, only the C library's math, so they build to WebAssembly at 2.75 MB gzipped ([web-core.md](features/web-core.md)). A moment flows in at the App (from the command line, the control channel or the window's bar); Mechanism turns it into the angle of every arbor and the reading of every
+(fixed)"; `ArchitectureTests`). ModernSky stands apart: only the App uses it, to re-anchor. Mechanism and ModernSky import no Foundation, only the C library's math, so they build to WebAssembly at 2.75 MB gzipped; Geometry likewise since step 70 ([web-core.md](features/web-core.md)). A moment flows in at the App (from the command line, the control channel or the window's bar); Mechanism turns it into the angle of every arbor and the reading of every
 dial; Geometry's meshes, built once, are placed at those angles; the Renderer draws them.
