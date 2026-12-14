@@ -138,14 +138,15 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   - Shadow maps sized from WebGPU's `device.limits`: 4096 where it fits, as on the Mac, else
     2048.
   - A test of the uniform structs' field offsets and sizes across Swift, Metal and WGSL
-    (`FrameRenderer.swift`, `MeshShading.h`, `Shaders.metal`, `Environment.metal`). Five fields
+    (`FrameRenderer.swift`, `MeshShading.h`, `Shaders.metal`, `Environment.metal`,
+    `AmbientOcclusion.h`, `ScreenSpaceOcclusion.swift`). Five fields
     follow a `float3` (in `FrameUniforms`, `DrawUniforms`, `OcclusionUniforms`): Metal puts them
     at +16, WGSL at +12 (Gemini review, 2026-12-13).
   - A local Chrome check on the Mac, with no npm (no `package.json`, no `node_modules`),
     comparing WebGPU renders with the Mac reference pictures within a stated tolerance (two GPUs
     never match pixel for pixel), at 4096 shadows; run before merging any WebGPU change and
     written into `docs/howto.md`.
-  - The six code comments that still say "step 71" for this port (four Renderer files,
+  - The five code comments that still say "step 71" for this port (four Renderer files,
     `ArchitectureTests`) renumbered to 73.
 - **74 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
   Side, orbit, zoom and pan, in HTML matching the Mac app's bar; mouse and touch through
