@@ -325,8 +325,9 @@ public final class FrameRenderer {
         for (index, item) in scene.items.enumerated() {
             let mesh = meshes[item.mesh.index]
             let (material, worn) = scene.age.aged(item.material)
+            // Finishes off still keep each part's seed, so used bronze's blotches differ part by part.
             var draw = DrawUniforms(model: item.transform, material: material, cutPattern: Cut.pattern(ofItem: index),
-                                    finish: scene.finishes ? item.finish : .plain, worn: worn)
+                                    finish: scene.finishes ? item.finish : Finish(.plain, seed: item.finish.seed), worn: worn)
             encoder.setVertexBuffer(mesh.vertices, offset: 0, index: 0)
             encoder.setVertexBytes(&draw, length: MemoryLayout<DrawUniforms>.stride, index: 2)
             encoder.setFragmentBytes(&draw, length: MemoryLayout<DrawUniforms>.stride, index: 2)

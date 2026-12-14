@@ -58,4 +58,23 @@ import Mechanism
         #expect(brightness(polished) > brightness(new), "polished \(polished), new \(new)")
         #expect(brightness(used) < brightness(new) * 0.9, "used \(used), new \(new)")
     }
+
+    /// Used bronze is more than its brown: drawn in the used color but with no wear (the color
+    /// set on the parts directly, at age new), its rubbed edges, blotches and darker recesses are
+    /// gone, so the two pictures differ, the edges lighter and the recesses darker.
+    @Test func usedBronzeShowsWear() throws {
+        let (renderer, scene) = try SharedScene.get()
+        var drawn = scene.scene(at: Epoch.moment, camera: OrbitCamera(.back).camera, plates: [.main])
+        drawn.shadows = false
+        drawn.finishes = false
+        var unworn = drawn
+        for i in unworn.items.indices where unworn.items[i].material == .bronze { unworn.items[i].material = .usedBronze }
+        drawn.age = .used
+        let worn = try renderer.renderOffscreen(drawn, width: 640, height: 400)
+        let plain = try renderer.renderOffscreen(unworn, width: 640, height: 400)
+        let changes = AmbientOcclusionTests.changes(from: plain, to: worn)
+        let lighter = changes.filter { $0 > 4 }.count, darker = changes.filter { $0 < -4 }.count
+        #expect(Double(lighter) / Double(changes.count) > 0.01, "\(lighter) of \(changes.count) lighter")
+        #expect(Double(darker) / Double(changes.count) > 0.01, "\(darker) of \(changes.count) darker")
+    }
 }

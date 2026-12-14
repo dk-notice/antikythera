@@ -289,7 +289,7 @@ and orbits about the point panned to.
 - `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`, `Material.swift`,
   `Camera.swift`, `OffscreenImage.swift`, `RenderScene.swift`, `GPUMesh.swift`, `Cut.swift` (the
   cutaway's cut), the ambient occlusion, shadows and supersampling ([lighting.md](lighting.md)), the finishes
-  (`Finish.swift`, `Finishes.h`: [finishes.md](finishes.md)), and the studio
+  (`Finish.swift`, `Finishes.h`: [finishes.md](finishes.md)), the age (`Age.swift`: [age.md](age.md)), and the studio
   light (`StudioEnvironment.swift`, `Environment.metal`, `EnvironmentMapping.h`, the `.hdr` file
   in `Resources/`)
 - `scripts/control.sh`, `scripts/make-app.sh` (with `scripts/make-icon.swift`: [releases.md](releases.md))

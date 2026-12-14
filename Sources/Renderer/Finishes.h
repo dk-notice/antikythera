@@ -168,11 +168,14 @@ static inline void wearSurface(thread Surface &s, constant DrawUniforms &draw, m
                                metal::float3 objectNormal, float pixel) {
     uint seed = draw.finishSeed ^ 0x2545f491u;
     metal::float3 q = slanted(objectPosition);
-    float blotch = (valueNoise(q / 5.0, seed) + 0.5 * valueNoise(q / 1.5, seed ^ 0x1b873593u)) / 1.5;
-    s.baseColor = metal::saturate(s.baseColor * (1 + 0.24 * (blotch - 0.5) * shown(5.0, pixel)));
+    // Each size fades out on its own where it grows smaller than a few pixels, so a far view
+    // doesn't sparkle (as every finish's mark does).
+    float blotch = ((valueNoise(q / 5.0, seed) - 0.5) * shown(5.0, pixel)
+                    + 0.5 * (valueNoise(q / 1.5, seed ^ 0x1b873593u) - 0.5) * shown(1.5, pixel)) / 1.5;
+    s.baseColor = metal::saturate(s.baseColor * (1 + 0.24 * blotch));
     metal::float3 on = metal::normalize(objectNormal);
     if (metal::abs(on.z) < 0.5) {
-        float rub = 0.35 + 0.4 * valueNoise(objectPosition / 2.0, seed ^ 0x85ebca6bu);
+        float rub = 0.55 + 0.4 * (valueNoise(objectPosition / 2.0, seed ^ 0x85ebca6bu) - 0.5) * shown(2.0, pixel);
         s.baseColor = metal::mix(s.baseColor, draw.rubbedColor, rub);
         s.roughness -= 0.1 * rub;
     }

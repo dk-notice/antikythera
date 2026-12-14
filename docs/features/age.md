@@ -8,7 +8,7 @@ Shows the bronze at one of three ages:
 |---|---|---|
 | **New** (the default) | Lightly toned, the pale gold bronze takes within weeks of polishing ([materials.md](materials.md)) | 0.94, 0.75, 0.54 |
 | **Just polished** | The measured color of freshly polished 4–6 % tin bronze [MKBB2017 Table 1]: a pale salmon, like a new copper cent | 1.00, 0.84, 0.73 |
-| **Used** | Toned brown, like a handled cent; flat faces a little blotchy; edges and teeth rubbed bright; recesses darker | 0.68, 0.50, 0.35 |
+| **Used** | Toned brown, like a handled cent, a little blotchy; edges and teeth rubbed bright; recesses darker | 0.68, 0.50, 0.35 |
 
 Only the plain bronze ages: the gears, plates, rings and arbors. The dark bronze of the
 pointers and the Main Plate keeps the pointers readable against their plates, pale still means
@@ -42,13 +42,16 @@ record names it.
 - **Used bronze's wear** (`wearSurface` in `Finishes.h`), worked out per pixel in the part's own
   frame, as the finishes are:
   - blotchy toning: smooth noise at about 5 mm and 1.5 mm brightens or darkens the color by up
-    to ±12 %, fading out where a blotch is under a few pixels across;
+    to ±12 %, each size fading out where it is under a few pixels across, so far views and
+    turning gears don't sparkle;
   - rubbed edges: on sides along the part's axis (gear teeth, plate edges, arbors' sides), the
-    color is drawn 35 to 75 % of the way back to the new bronze, and a little smoother;
+    color is drawn 35 to 75 % of the way back to the new bronze, and a little smoother; its
+    unevenness fades to the middle, 55 %, where it is under a few pixels;
   - darker recesses: the ambient occlusion's open share is squared (`Surface.recess`), so gaps
     between gears and the plate under them darken more than in New.
 - Drawn whether or not the finishes are on: age is the part's color, not a mark of how it was
-  made.
+  made. With finishes off, each part keeps its finish's seed, so its blotches differ from its
+  neighbors'.
 - **Cost:** a few noise reads per pixel of used bronze. A whole 2560 × 1600 render took
   0.54–0.55 s in New and Used alike on an M4 Max.
 
@@ -72,8 +75,6 @@ record names it.
   keeps its brown and its rubbed edges but its recesses are no darker than New's.
 - Every side along a part's axis counts as rubbed, inside holes and slots too; where the wear
   really fell on the machine isn't known.
-- With finishes off, every part shares one blotch pattern in its own frame (the finish's seed
-  is what sets each part's pattern apart).
 - Used parts in the Bronze look include the hypothetical ones, drawn in plain bronze there.
 
 ## Decisions

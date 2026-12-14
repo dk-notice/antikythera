@@ -23,7 +23,7 @@ public enum Age: String, Sendable, CaseIterable {
     }
 
     /// The material a part is drawn in at this age, and whether it shows wear (`Finishes.h`,
-    /// `wornSurface`). Only plain bronze changes.
+    /// `wearSurface`). Only plain bronze changes.
     public func aged(_ material: Material) -> (material: Material, worn: Bool) {
         guard material == .bronze else { return (material, false) }
         switch self {
@@ -39,11 +39,11 @@ extension Material {
     /// [MKBB2017 Table 1], sRGB (1.00, 0.84, 0.73) taken as a metal's reflectance. As rough as
     /// the toned bronze: a smoother 0.22 mirrored more of the dark studio and drew the plates
     /// darker overall, not freshly bright (step 63).
-    public static let polishedBronze = metal(linear(fromSRGB: [1.00, 0.84, 0.73]), roughness: 0.3)
+    public static let polishedBronze = metal(linear(fromSRGB: [1.00, 0.84, 0.73]), roughness: 0.3)  // roughness chosen (step 63)
 
-    /// Bronze handled for years: the brown of a circulated cent of the same alloy. sRGB (0.74,
-    /// 0.52, 0.30) is the color chosen by eye in step 1, which drew like a cent toned towards
-    /// brown (step 61, `materials.md`); a little rougher than the new bronze. Chosen, not
-    /// measured (step 63).
-    public static let usedBronze = metal(linear(fromSRGB: [0.68, 0.50, 0.35]), roughness: 0.38)
+    /// Bronze handled for years: the brown of a circulated cent of the same alloy. Step 1's color
+    /// by eye, sRGB (0.74, 0.52, 0.30), drew like a cent toned towards brown (step 61,
+    /// `materials.md`), but here drew orange and took the pointers' contrast against the Back
+    /// Plate, so it is made duller; a little rougher than the new bronze. Chosen, not measured.
+    public static let usedBronze = metal(linear(fromSRGB: [0.68, 0.50, 0.35]), roughness: 0.38)  // chosen (step 63)
 }
