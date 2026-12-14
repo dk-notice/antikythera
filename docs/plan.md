@@ -9,8 +9,9 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 portable core, under way: step 68 done (the toolchain, Mechanism and ModernSky in WebAssembly
 with no Foundation); step 69 done (our own font reader, the labels in Routed Gothic Narrow);
 step 70 done (baked letter outlines, no Foundation or `simd` in Geometry); step 71 done (the
-Scene module's foundation); step 72 done (the parts placed in Scene); next, step 73, the core in
-WebAssembly. Then batch 11, the web version. Both
+Scene module's foundation); step 72 done (the parts placed in Scene); step 73 done (the core in
+WebAssembly, checked against the Mac); next, step 74, batch-end checks and `v1.0.1`. Then batch
+11, the web version. Both
 re-read with the owner on 2026-12-14. The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
@@ -97,13 +98,6 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 10 (v1.0.1) — The portable core
 
-- **73 — The core in WebAssembly:** an exports module (`@_expose(wasm)`, its own row in the
-  table) passing meshes and readings as plain number arrays, and our own small WASI shim in
-  JavaScript (no JavaScriptKit), grown from step 68's `Web/readout-probe/wasi.js`. Mechanism,
-  ModernSky, Geometry and Scene exposed. Checked: the
-  WASM's design manifest matches `Tests/SceneTests/References/design-manifest.txt`, and its
-  readout the Mac's.
-  To settle: what runs the WASM in the check, Node (no npm packages) or Chrome headless.
 - **74 — Batch-end checks and v1.0.1:** the Mac release, its new labels its visible change.
 
 ### Batch 11 (v1.1) — The web version
@@ -128,8 +122,9 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 - **76 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
   Side, orbit, zoom and pan, in HTML matching the Mac app's bar; mouse and touch through
   PointerEvent, laid out for the desktop first. The meshes built in a Web Worker, with a loading
-  indicator. The Linux CI: the WASM built, `swift test` on Mechanism, ModernSky, Geometry and
-  Scene, the WASM's readout and design manifest compared, the uniform offsets checked, and
+  indicator. The Linux CI: the WASM built, `swift test` on Mechanism, ModernSky, Geometry,
+  Scene and WebCore, `Web/core/check.mjs` run (its readout half needs the Mac app's `--readout`:
+  compare with stored output instead), the uniform offsets checked, and
   GitHub Pages published on each merge to `main`. `CLAUDE.md`'s "No CI" rule rewritten to match.
   `ReadoutTests`' tests that need no App move to `MechanismTests` first, so the Linux CI covers
   Mechanism's `Readout` (step 68's review: two of them use the App's `Anchoring`).
@@ -137,7 +132,10 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   closed meshes, the exploded view, labels, clearances) move to `SceneTests`, so the Linux CI
   covers the parts' placing (recommended, owner OK'd, 2026-12-14).
 - **77 — Settings caught up:** the Settings panel and every reconstruction option, Re-anchor and
-  the rest of the commands. Settings kept in localStorage as `SavedSettings` keeps them on the
+  the rest of the commands. Re-anchor needs the App's `Anchoring` (ModernSky's sky turned into
+  Mechanism's options) where WebCore can call it: WebCore may import ModernSky since step 73;
+  where `Anchoring` lives is settled in this step's proposal. Pointer reset and leap step set by
+  hand at another date than the one shown (`--last-reset`) are not in WebCore's options yet. Settings kept in localStorage as `SavedSettings` keeps them on the
   Mac, with Restore Defaults; shareable URL parameters override them for that visit, as
   command-line options do on the Mac (`CLAUDE.md`, "Exposure").
 - **78 — Views caught up:** plates, evidence, one train, exploded, cutaway and labels. Video
@@ -396,6 +394,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 70 | Baked letter outlines: both fonts' outlines compiled into Geometry by `scripts/bake-fonts.sh`, no font file shipped, the labels' as "Antikythera Labels"; Foundation and `simd` out of Geometry ([lettering.md](features/lettering.md)) |
 | 71 | The Scene module's foundation: materials, finishes, age, cut, camera, draw items and the views' choices moved out of the Renderer and App into a platform-neutral module, with its own `Transform`; `SceneTests`; the step split, 72 placing the parts ([web-core.md](features/web-core.md)) |
 | 72 | The parts placed in Scene: every part's place for a moment, the exploded view, the labels, the parts filter and the design manifest moved from the App; Scene's `MeshList` numbers every mesh and the renderer copies it to the GPU; `Transform` with Apple's turns to the last bit; `DesignLockTests` in `SceneTests`, with no GPU ([web-core.md](features/web-core.md)) |
+| 73 | The core in WebAssembly: WebCore, a seventh module, hands the readout, meshes, parts and design manifest to JavaScript; `Web/core/` builds one 3.24 MB (gzipped) file and `check.sh` compares it with the Mac; step 68's probe folded in ([web-core.md](features/web-core.md)) |
 
 ## Batch-end checks
 

@@ -2,10 +2,16 @@
 
 ## What it does
 
-Mechanism and ModernSky, the modules that compute every reading, build to WebAssembly and run in
-a browser. A probe page shows the readout for a typed date, the same text the Mac app's
-`--readout --date` prints, computed by the same Swift code. This is the first part of the web
-version (`docs/plan.md`, batches 10 and 11). Geometry and the scene follow in steps 69 to 73.
+Mechanism, Geometry and Scene, the modules that compute every reading and build and place every
+part, run in a browser as one WebAssembly file, `core.wasm`. JavaScript calls it for:
+
+- the readout for a date and options, the same text the Mac app's `--readout --date` prints;
+- every mesh, as arrays of points, normals and triangles;
+- every part drawn at a date, with its mesh, place, material, finish and evidence class;
+- the design manifest, as `--design-manifest` prints it.
+
+A check compares all of it with the Mac app. A small page shows the readout and the scene's size
+for a typed date. Nothing is drawn yet: the WebGPU renderer is step 75 (`docs/plan.md`, batch 11).
 
 ## How to use it
 
@@ -13,92 +19,146 @@ Install the toolchain once ([howto.md](../howto.md#webassembly-toolchain)), then
 repository root:
 
 ```
-Web/readout-probe/build.sh                     # Web/readout-probe/.build/probe.wasm
-swift build -c release                         # the Mac app, to compare with
-node Web/readout-probe/compare.mjs             # each date's readout against --readout
-python3 -m http.server 8765 --bind 127.0.0.1 --directory Web/readout-probe
+Web/core/check.sh                              # builds core.wasm and the Mac app, then compares them
+python3 -m http.server 8765 --bind 127.0.0.1 --directory Web/core
 ```
 
-Then open `http://127.0.0.1:8765/` and type a date in the app's form (`-204-05-12`,
-`2000-01-01T12:00`). Node has to be installed, but no npm packages are used.
-`compare.mjs` prints `same` or `DIFFERS` for each of six dates: the epoch, an eclipse in the
-Saros dial's first cycle, J2000, a recent date, and both ends of the date range. It also prints
-the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
+`check.sh` runs `Web/core/build.sh` (which writes `Web/core/.build/core.wasm`), builds the Mac app
+with `swift build -c release`, then `node Web/core/check.mjs`. Node has to be installed, but no npm
+packages are used. It prints `same` or `DIFFERS` for each comparison and exits 1 if any differs:
+
+```
+readout -204-05-12                                       same
+...
+design manifest, written in WebAssembly                  same
+arrays: 333 parts, 312 meshes, against the manifest      same  252 names
+core.wasm: 11.9 MB, 3.24 MB gzipped, limit 10 MB         same
+```
+
+- **Readout:** six dates with the default options (the epoch, an eclipse in the Saros dial's
+  first cycle, J2000, a recent date, both ends of the date range), then three dates with every
+  readout option changed from its default, each against `--readout` with the matching flags,
+  character for character.
+- **Design manifest:** the text the core writes, against
+  `Tests/SceneTests/References/design-manifest.txt`, character for character.
+- **Arrays:** what a renderer will read. Every part's piece count, box, triangle count and volume
+  are worked out in JavaScript from the exported parts and meshes. They must match the stored
+  manifest's first section within the manifest's own slack (0.011 mm, and a millionth of a large
+  volume).
+- **Size:** fails above 10 MB gzipped.
+
+Run it before merging any change to Mechanism, ModernSky, Geometry, Scene or WebCore
+([howto.md](../howto.md#checking-the-portable-core)). The page, at `http://127.0.0.1:8765/` while
+the server runs, takes a date in the app's form (`-204-05-12`, `2000-01-01T12:00`). It shows the
+readout, the number of parts and meshes, and how long the scene took to build.
 
 ## How it works
 
-- **The probe** (`Web/readout-probe/`) is a separate Swift package that uses the main package's
-  `Mechanism` and `ModernSky` library products, so the Mac app's package gains no target. Its
-  `main.swift` prints `Readout.text` for its argument's date, then one line from `DeltaT`.
-- **`Readout` lives in Mechanism**, not the App, so both builds print exactly the same text. The
-  one App-only part, turning the system clock's date into a moment, is in the App's
-  `MomentFromClock.swift`.
-- **No Foundation** in Mechanism or ModernSky: only the C library's math functions, imported as
-  `Darwin` on the Mac, `Glibc` on Linux and `WASILibc` in WebAssembly. `Readout` writes its
-  decimals itself: an exact whole count of the last decimal place, written out with the point
-  (`Readout.written`).
+- **WebCore** (`Sources/WebCore/`), a module of the main package, holds the functions JavaScript
+  calls. Each is marked `@_expose(wasm)` and `@_cdecl`, which name it in the WebAssembly file's
+  exports. On the Mac those marks do nothing, so the module builds there with the rest and
+  `WebCoreTests` run in `scripts/test.sh`. It imports Mechanism, ModernSky, Geometry and Scene,
+  and no Foundation.
+- **The wrapper package** (`Web/core/Package.swift`) links WebCore into `core.wasm` as a
+  "reactor": a library JavaScript calls into, rather than a program that runs and exits. It is a
+  package of its own, so the Mac app's package gains no WebAssembly-only linker flags.
+- **Only numbers and text cross** (`Handoff`). JavaScript writes an input (a date's text, the
+  options' numbers) into a block it asked for with `wc_alloc`. It calls an export, then reads the
+  answer from `wc_answer`, `wc_answer_length` bytes long. Each export returns 0 when it answered,
+  and 1 when it refused, the answer then being the reason as text.
+- **The layouts:**
+  - A mesh (`MeshWords`) is its vertex and index counts, then its points, normals and indices,
+    ready for GPU buffers.
+  - A part (`PartWords`) is a fixed run of 52 words: mesh, label, evidence class, sixteen-number
+    transform, material, finish and up to four wood boards. The parts' names come in a second call,
+    one a line.
+  - The options (`OptionCodes`) are eight whole numbers in a fixed order, each range-checked, so
+    a value out of range is refused rather than read as the nearest setting. The plates shown are
+    one bit each.
+- **`core.js`** is the only JavaScript that knows those layouts. The page, `check.mjs` and the
+  renderer to come read plain objects from it (`readout`, `buildScene`, `mesh`, `parts`,
+  `designManifest`).
 - **`wasi.js`** is our own small WASI layer (WASI is the system interface Swift's WebAssembly
-  programs call). It passes the date in, collects what the program prints, and gives the clock
-  and random bytes. Every file or directory call is refused, so the probe can read
-  nothing from the machine. The page and `compare.mjs` share it, so the comparison checks the
-  same code the page runs.
-- **Measured sizes** (Swift 6.4.2, `-c release`, debug info stripped by `build.sh`):
+  programs call). It collects what the core prints and gives the clock and random bytes. Every
+  file or directory call is refused, so the core can read nothing from the machine.
+- **The scene is main-actor code**, as the Mac's window calls it. A page has one thread and every
+  call arrives on it, so the exports enter it with `MainActor.assumeIsolated`.
+- **Measured** (Swift 6.4.2, `-c release`, debug info stripped by `build.sh`, on this Mac):
 
-  | Build | Raw | gzip -9 | Brotli 11 |
-  |---|---|---|---|
-  | With full Foundation (before this step) | 61.1 MB | 20.3 MB | 13.3 MB |
-  | No Foundation (now) | 10.2 MB | 2.75 MB | 1.9 MB |
-  | An empty Swift program, for scale | 7.2 MB | 1.9 MB | |
+  | Build | Raw | gzip -9 |
+  |---|---|---|
+  | `core.wasm`: Mechanism, ModernSky, Geometry, Scene, WebCore | 11.9 MB | 3.24 MB |
+  | Step 68's probe, Mechanism and ModernSky only | 10.2 MB | 2.75 MB |
+  | Step 68's probe with full Foundation | 61.1 MB | 20.3 MB |
+  | An empty Swift program, for scale | 7.2 MB | 1.9 MB |
 
-  The 18 MB difference is Foundation's international-text data, pulled in by
-  `String(format:)` alone. `FoundationEssentials` measured the same as no Foundation (2.75 MB),
-  but it lacks `String(format:)` too, so it saved no work.
-- **First load:** compiling takes 18 ms in Node and under 0.1 s in Chrome (fetch and compile of
-  the unstripped 61 MB file from this Mac), so the download is what counts: 2.75 MB is about
-  0.9 s at 25 Mbit/s. The studio light (`studio_small_09_2k.hdr`, 4.6 MB gzipped) adds about
-  1.5 s when step 75 loads it. No font file is loaded: since step 70 the letters ship as baked
-  outlines compiled into Geometry, whole character ranges ([lettering.md](lettering.md)) but far
-  smaller than Aegean's 1.3 MB gzipped.
+  The 18 MB Foundation cost is its international-text data, pulled in by `String(format:)` alone.
+  In Node, building the scene takes about 0.16 s and writing the manifest about 1.5 s. In the
+  in-app browser, fetching and compiling the file from this Mac took 0.03 s and building the scene
+  0.17 s. 3.24 MB is about 1 s to download at 25 Mbit/s. The studio light
+  (`studio_small_09_2k.hdr`, 4.6 MB gzipped) adds about 1.5 s when step 75 loads it.
 
 ## Files
 
-- `Web/readout-probe/Package.swift`, `Web/readout-probe/Sources/ReadoutProbe/main.swift`: the
-  probe.
-- `Web/readout-probe/build.sh`: builds with the pinned toolchain and strips debug info.
-- `Web/readout-probe/wasi.js`: the WASI layer; `index.html`: the page; `compare.mjs`: the
-  comparison with `--readout`.
+- `Sources/WebCore/Exports.swift`: the exported functions. `Handoff.swift`: how answers cross.
+  `MeshWords.swift`, `PartWords.swift`: the layouts. `OptionCodes.swift`: the options' numbers.
+- `Web/core/Package.swift`, `Web/core/Sources/AntikytheraCore/main.swift`: the wrapper package.
+- `Web/core/build.sh`: builds with the pinned toolchain and strips debug info. `check.sh`: builds
+  both sides and runs `check.mjs`, the comparison.
+- `Web/core/core.js`: the exports as JavaScript functions. `wasi.js`: the WASI layer.
+  `index.html`: the page.
 - `Sources/Mechanism/Readout.swift`: the readout's text and its decimal writing.
-- `Sources/AntikytheraApp/MomentFromClock.swift`: the system clock's date as a moment.
-- `Package.swift`: the `Mechanism` and `ModernSky` library products.
-- `Tests/ArchitectureTests/ArchitectureTests.swift` (no Foundation in Mechanism, ModernSky, Geometry or Scene),
-  `Tests/MechanismTests/ReadoutDecimalsTests.swift`, `Tests/AppTests/ReadoutTests.swift`.
+  `Sources/AntikytheraApp/MomentFromClock.swift`: the system clock's date as a moment, the one
+  App-only part of the readout.
+- `Package.swift`: the `WebCore` target and library product.
+- `Tests/WebCoreTests/OptionCodesTests.swift`, `Tests/ArchitectureTests/ArchitectureTests.swift`
+  (no Foundation in the portable modules or WebCore), `Tests/MechanismTests/ReadoutDecimalsTests.swift`,
+  `Tests/AppTests/ReadoutTests.swift`.
 
 ## Known limits
 
-- The comparison with the Mac is run by hand. No test runs the WebAssembly build. Step 73 makes
-  it part of a check and step 76 runs it in CI.
-- The probe prints the default options only. Re-anchoring needs the App's `Anchoring`, which
-  step 73's exports take over.
-- Mechanism, ModernSky, Geometry (since step 70) and Scene (since step 71) build without
-  Foundation or `simd`; only Mechanism and ModernSky run in WebAssembly so far. Scene, with
-  Geometry, was built to WebAssembly by hand at step 72 and compiled; nothing runs it there
-  until step 73, and no test builds it.
-- Load times are estimates from size and a local fetch, not a measurement over a real network.
+- `check.sh` is run by hand: `scripts/test.sh` doesn't run it, as it needs the WebAssembly
+  toolchain and a release build of both sides. Step 76's CI runs it on every push.
+- Checked in Node only. The page was opened by hand in the desktop app's built-in browser, but no check drives a
+  browser until step 75.
+- No Re-anchor. Re-anchoring needs the App's `Anchoring` to turn ModernSky's sky into Mechanism's
+  options; step 77 brings it over. ModernSky is linked into the file but nothing calls it yet.
+- The exports cover what the check and step 75 need: a date as text (not yet a moment on the
+  crank's grid), the parts as `MechanismScene.parts` gives them (no labels, exploded view, one
+  train or parts filter: steps 76 to 78).
+- A trap, Swift stopping on a broken precondition, ends the core: JavaScript gets WebAssembly's
+  `RuntimeError` and must load the file again.
+- Load times are from this Mac, not a measurement over a real network.
 
 ## Decisions
 
-- **No Foundation, only the C library's math, in Mechanism and ModernSky** (owner, 2026-12-14,
-  step 68): full Foundation made the WebAssembly file 20.3 MB gzipped, over the 10 MB limit.
+- **No Foundation, only the C library's math, in every portable module** (owner, 2026-12-14,
+  step 68): full Foundation made the file 20.3 MB gzipped, over the 10 MB limit.
   `FoundationEssentials` was rejected: it is no smaller, and it doesn't exist on the Mac, so a
-  Foundation-only call would pass the Mac build unseen. Done in this step rather than an
-  inserted one, as the change was small (owner, 2026-12-14).
-- **Exact decimals, not `printf`** (step 68): the Julian day and turns since the epoch are now
-  rounded from their exact fractions, a half rounding up. On 2 of 300 sampled dates (a Julian
-  day exactly halfway at the fifth decimal) this prints one digit higher than `printf` did,
-  which rounded the nearest binary number, a hair below. The dials' readings are cut, as
-  before, and unchanged.
-- **The probe is its own package** (step 68), not a target of the main package, so the Mac app's
-  `Package.swift` gains no target and `ArchitectureTests`' folder check is untouched.
+  Foundation-only call would pass the Mac build unseen.
+- **Exact decimals, not `printf`** (step 68): the Julian day and turns since the epoch are rounded
+  from their exact fractions, a half rounding up. On 2 of 300 sampled dates (a Julian day exactly
+  halfway at the fifth decimal) this prints one digit higher than `printf` did. The dials'
+  readings are cut, as before, and unchanged.
+- **WebCore, a seventh module** (step 73, in the plan the owner approved, 2026-12-14): the
+  exports live in the main package, so `ArchitectureTests` holds their imports and a Mac test
+  covers their input checks. Only the reactor's link flags live in the wrapper package.
+- **Our own exports and WASI layer, not JavaScriptKit** (step 73, as planned): plain numbers
+  and text through memory, so `core.js` is the one place that knows the layout and nothing outside
+  the repository is loaded.
+- **The check runs in Node, not headless Chrome** (recommended, owner OK'd, 2026-12-14): already
+  installed, no npm packages, the same JavaScript engine, and the Linux CI can run it as it is.
+  Chrome matters once something is drawn (step 75).
+- **The check outside `scripts/test.sh`** (recommended, owner OK'd, 2026-12-14): it needs the
+  separate toolchain and a slow release build. It is run before merging a change to the portable
+  modules, and by CI from step 76.
+- **The readout probe folded into the core** (recommended, owner OK'd, 2026-12-14): step 68's
+  probe folder was deleted; one WebAssembly file, so two builds of the same modules can't
+  drift apart.
+- **Arrays checked from JavaScript as well as the manifest** (step 73): the manifest written in
+  WebAssembly proves the Swift runs the same; the boxes and volumes recomputed from the exported
+  arrays prove what a renderer will read is right. A box moved by 0.02 mm in the stored manifest
+  failed both.
 - **Scene, a sixth module** (step 71; split in two, recommended, owner OK'd, 2026-12-14): what
   is drawn, between Geometry and the Renderer. Its own `Transform` stores the sixteen Floats of
   a part's place and is copied to and from Apple's `simd_float4x4` exactly. The camera's
@@ -112,14 +172,13 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
   parts with the same code. Scene builds every mesh into a numbered list (`MeshList`); the Mac's
   renderer copies what was added since its last frame to the GPU, so a handle names the same
   mesh on both sides, and anything that measures meshes (the manifest, the exploded view, the
-  labels) needs no GPU. `--design-manifest` now builds no renderer at all.
+  labels) needs no GPU. `--design-manifest` builds no renderer at all.
 - **Apple's turns to the last bit** (step 72): `Transform`'s turns and products copy `simd`'s
   header formulas with the multiply-adds Apple's compiler fuses, found once by comparing 20,000
   random quaternions entry by entry; plain Swift arithmetic differed in about 40% of turns.
   `TransformTests` holds it on the Mac: 1,457 angles about each axis, their products and a point
-  carried, bit for bit. With them, ten `--render` pictures (front, back, side, exploded, cutaway, labels,
-  English, evidence, one train, Carman & Di Cocco with Wright's cylinder) and the design manifest
-  came out byte for byte as before the move. The inverse (`PartLabels` only) is our own.
+  carried, bit for bit. With them, ten `--render` pictures and the design manifest came out byte
+  for byte as before the move. The inverse (`PartLabels` only) is our own.
 - **Toolchain:** the open-source Swift 6.4.2 through swiftly, the version Xcode 27.2 ships,
   with swift.org's WebAssembly SDK for the same version (step 68). Xcode's `swift` stays the
   default, so `scripts/test.sh` is unaffected.

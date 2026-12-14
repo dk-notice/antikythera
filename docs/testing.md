@@ -6,7 +6,7 @@
 forms. The full log is `build/test.log`. A full run ends with the tests' time per target:
 
 ```
-Tests took 30.6 s: SceneTests 0.0 s, ModernSkyTests 0.0 s, MechanismTests 8.2 s, GeometryTests 1.6 s, ArchitectureTests 0.3 s, AppTests 20.5 s.
+Tests took 31.5 s: WebCoreTests 0.0 s, SceneTests 2.2 s, ModernSkyTests 0.0 s, MechanismTests 8.0 s, GeometryTests 1.5 s, ArchitectureTests 0.3 s, AppTests 19.5 s.
 ```
 
 ## Keeping the suite lean
@@ -52,9 +52,11 @@ A reference image that no longer matches writes the new frame and a difference i
 `build/reference-images/`. Look at them; a stored image is replaced only after a person has looked at
 the new one.
 
-**The WebAssembly readout** is compared with the Mac's `--readout` by hand, with
-`Web/readout-probe/compare.mjs` on six dates ([web-core.md](features/web-core.md)). No test runs
-it until step 73, and no CI until step 76.
+**The WebAssembly build** is compared with the Mac by `Web/core/check.sh`, run by hand before
+merging a change to the portable modules: the readout on nine dates and option sets, the design
+manifest, and every part's box, triangles and volume recomputed in JavaScript from the exported
+arrays ([web-core.md](features/web-core.md)). `scripts/test.sh` doesn't run it (it needs the
+WebAssembly toolchain); CI does from step 76.
 
 ## What each area's tests cover
 
@@ -125,6 +127,10 @@ to the last bit on the Mac; the inverse undoes a place), `DesignLockTests` (the 
 against the approved manifest, and the manifest's numbers written as `printf` writes them).
 Most tests of the drawn parts still run in AppTests, on the shared scene and its renderer
 (`SharedScene`); many only read the scene's meshes and could move here.
+
+**WebCoreTests**, the exports' inputs (step 73): `OptionCodesTests` (each option's number reaches
+its own option, and a number out of range, too many or too few is refused). What crosses to
+JavaScript is checked by `Web/core/check.sh`, not here.
 
 **AppTests**, the app as a user drives it:
 
