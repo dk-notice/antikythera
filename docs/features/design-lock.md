@@ -99,3 +99,48 @@ option is added to the combinations by hand).
   same outline fails (recommended, owner OK'd, 2026-12-12, step 53).
 - Later settings list only what differs from the default, so the file stays short and a
   change to one setting reads at a glance (step 53).
+
+### Rules for changing a locked part
+
+The design lock means no step changes these parts, so these rules matter only when the owner's
+dated decision fixes a blatant error in one. Each names the test that holds it.
+
+- Each back arbor has its own width (`BackLayout.shaftRadius(of:)`; `BackLayout.shaftRadius`
+  is only the unmeasured ones'): a new hole, stub or label clearance reads the axis's own, and
+  a wider arbor keeps `BackLayoutTests/noArborPassesThroughAGearOnAnotherAxis` passing. The
+  fixed tube's width is its own too, not the innermost output tube's (`fixedPipeRadius`); a
+  gear planted on its square joins `FrontGearLayout.onThePipesSquare`
+  (`StrapHoleTests/theFixedGearsSquareHolesSitOnTheTubesSquare`). k2's slot through the rim
+  may be no wider than a tooth's root (`GearShape.slotMouth` traps).
+- k2 reaches past e4's inner edge, drawn at its measure since step 47, so it stands behind e4:
+  a change to the table's depths keeps `BackGearMeshTests/tableGearsHitNothing` passing, and
+  the block beside k1 `theBlockBesideK1HitsNothing`; a gear or shaft moved in front of the Main
+  Plate near d keeps `FrameTests/bridgeOverD1ClearsWhatTurnsBesideIt` passing.
+- A part put inside the Moon phase cylinder, or a change to q1's size, its hole or the rim's
+  height, keeps `MoonPhaseAnomalyTests/gearsFitInsideTheCylinder` passing: Carman & Di
+  Cocco's lower gears must pass at least 0.1 mm under q1's edge and above the rim's edge
+  ([moon-cylinder.md](moon-cylinder.md) has the drawn gaps). A setting
+  that draws parts of new names joins `PartLabels.optionSets`, or `parts only` won't know them.
+- A new shaft, tube or post no longer than it is wide needs its name's kind in
+  `ExplodedView.joiningKinds`, or it becomes a layer and holds layers together in the exploded
+  view (nothing fails; look at a side view). A change to the back gears' depths or the spiral
+  pointers' pins keeps `ExplodedViewTests/backGearsComeApartInTheDiagramsRows` passing (layers
+  form at 0.45 of shared depth; the nearest cases are 0.41 and 0.50). A piece named apart from
+  its part only so the exploded view can move it (the bar's fork) is added by hand in
+  `Trains.drawn`, or one-train view drops it (`OneTrainTests/nothingInATrainFloats` holds the
+  fork); so is a part that keeps another on and carries nothing (the bridge over k2, the
+  studs' pins). A new piece of the case's wood joins `CoverClearanceTests.wood`.
+- The Strap's hole and the D-plate's bearing are cut over r1's axis wherever r1 stands
+  (`FrontGearTrains.strapMesh`, `dPlateMesh`; `StrapHoleTests`), and the arbor's tip must end
+  inside the Strap (`FragmentDTests`): a step that moves r1 or the Strap's depth keeps both
+  passing. The D-plate's lobe follows the idler 26, and the Strap has a hole for each arbor in
+  `FrontGearLayout.strapBearings`, whose ends stand in front of it: a part put in the Circular
+  Plate's first layer keeps `CircularPlateLayoutTests/nothingCollides` passing. A new pin or rivet on a part in a collision test joins that test's parts
+  (`CircularPlateLayoutTests.parts` has the pillars' pins).
+- Behind the Circular Plate the superior planets' layers keep the 2021 order and their modules
+  the surviving gears' range (`CircularPlateLayoutTests/superiorLayersFollowThe2021OrderAtSurvivingSizes`),
+  and Mars's pin gear, in a layer a1 reaches, stays inside a1's teeth
+  (`CrankTests/a1ClearsWhatTurnsOnB1`): a part moved into layers 2 to 5 makes room some other way.
+- A new back part deeper than the spiral pointers' brackets must move the Back Cover with it:
+  the cover's place is `SpiralPointerFixing.reach` and 0.3 mm (`CoverClearanceTests` fails
+  otherwise).

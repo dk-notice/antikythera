@@ -418,6 +418,13 @@ Nothing is removed without the owner's OK.
 - **The accuracy scores:** every step's report says which score in `docs/accuracy.md` moved, by
   how much and why, or "no score moved". A step that would move none says so in its proposal.
 
+### Outside review (optional)
+
+- Before checking its points, find which commit the review read (its date, or a file or line it
+  quotes) and count the commits since: `git log --oneline <commit>..main | wc -l`. A point about
+  code that has changed since is checked against today's code, not dropped unread. Gemini's
+  review of 2026-12-13 had read a copy 39 commits old.
+
 ### Checking a cleanup
 
 What to record before and after (the cleanup before step 23 used all three; none is kept in the
