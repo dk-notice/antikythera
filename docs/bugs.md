@@ -39,8 +39,3 @@ From an outside review by Gemini (of commit ca73a00), each checked against the c
   n3) pale and leaves out the restored letters; the legend says the same for both, and
   `evidence-view.md` ("nothing pale left") is wrong. Keep the choice enabled and the legend
   and page true.
-- **The lunar ring's readout calls the wrong month "(repeated)"** (`LunarRing.isRepeatedMonth`,
-  354-day ring only): ring months start up to half a mark from the new moon, so for up to about
-  12 h at each end of an intercalary month the readout names the neighbor month "(repeated)"
-  (about 9 times in 25 years; text readout only). Gate it on the ring's month being the civil
-  month that repeats.

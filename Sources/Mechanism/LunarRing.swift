@@ -29,7 +29,8 @@ public struct LunarRing: Sendable, Equatable {
     /// The day of that month the pointer reads, 1 ... 30.
     public let day: Int
     /// The lunation running now (counted from the reference new moon) repeats the previous one's
-    /// name, and the ring has been turned for it: an intercalary month. Under the manual setting
+    /// name, the ring has been turned for it, and the pointer reads that name: an intercalary
+    /// month. Under the manual setting
     /// an intercalation not yet made is no repeat: the ring, still behind, shows the next name. A
     /// ring set after the date shown (`intercalationsDue` below 0) already holds the turn.
     public let isRepeatedMonth: Bool
@@ -60,8 +61,12 @@ public struct LunarRing: Sendable, Equatable {
         reading = onRing
         month = index + 1
         day = Int((onRing - Fraction(Self.monthStarts[index])).floor) + 1
-        isRepeatedMonth = Self.civilMonth(lunation, shift: shift) == Self.civilMonth(lunation - 1, shift: shift)
-            && intercalationsDue <= 0
+        // The pointer meets a month's start up to half a mark from its new moon, so near either
+        // end of an intercalary lunation the ring may still read the month before, or already
+        // the next: only the repeated month itself is called so.
+        let civil = Self.civilMonth(lunation, shift: shift)
+        isRepeatedMonth = civil == Self.civilMonth(lunation - 1, shift: shift)
+            && intercalationsDue <= 0 && index == Int(((civil % 12) + 12) % 12)
     }
 
     /// The month's name on the ring.
