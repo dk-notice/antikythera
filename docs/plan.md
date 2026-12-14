@@ -73,12 +73,17 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   2026-12-14, raised from an earlier 3 MB: a few seconds' load is fine). Step 68 measured
   20.3 MB gzipped with Foundation and 2.75 MB without, so Foundation leaves all four portable
   modules, with only the C library's math in its place: Mechanism and ModernSky at step 68
-  (owner, 2026-12-14), Geometry at step 69, Scene from its start at step 70 (the fonts' bytes
-  passed in). Aegean is loaded lazily on the web, as on the Mac.
+  (owner, 2026-12-14), Geometry at step 69, Scene from its start at step 71. No font file
+  ships: both fonts' outlines are baked at build time (step 70).
 - A sixth module, Scene, platform-neutral (no Apple framework, no Metal), between Geometry and
   Renderer, App and the web exports: `CLAUDE.md`'s table and `ArchitectureTests` change with it.
-- The gear and part labels move to a bundled, openly licensed outline condensed TrueType font
-  read by the same reader as Aegean; NormStroke (single-stroke) is not taken.
+- The gear and part labels move to Routed Gothic Narrow (Darren Embry, SIL OFL 1.1, Leroy-style
+  technical lettering), read by the same reader as Aegean (owner, 2026-12-14); NormStroke
+  (single-stroke) is not taken.
+- Both fonts ship as baked outlines, not font files: a script reads the full fonts on the
+  developer's Mac and writes only the letters the labels and inscriptions use (owner,
+  2026-12-14). The baked labels' font is named "Antikythera Labels", as OFL 1.1 reserves the
+  name "Routed Gothic" to unmodified copies (owner, 2026-12-14).
 - The studio light ships as the raw `.hdr`, decoded in JavaScript and prefiltered on the GPU
   as on the Mac; pre-baked lighting is parked unless a cold load feels slow (`docs/ideas.md`).
 - Front and back side by side stays parked (`docs/ideas.md`).
@@ -102,37 +107,52 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
     Aegean's Ο plus a circle. Their manifest lines are re-approved once with the owner, and the
     change recorded as a dated decision in [design-lock.md](features/design-lock.md).
   - The labels' font (`GearLabelShape.fontName`, today the system's DIN Condensed, which can't
-    be shipped) replaced by a bundled OFL 1.1 outline condensed TrueType font; the label
-    reference pictures shown to the owner.
-  - To settle: which font (D-DIN Condensed or Barlow Condensed, say): its glyphs cover "·" and
-    the labels' other characters, and it reads at the labels' 0.6 to 1.0 mm. `Triangulation`'s
-    fallback ear can come out inverted on a near-flat reflex corner, more likely with raw font
-    outlines: check it then.
-- **70 — The Scene module:** a Mac-only refactor. `Sources/Scene/` added to `CLAUDE.md`'s table
+    be shipped) replaced by Routed Gothic Narrow (`routed-gothic-narrow.ttf` from
+    `dse/routed-gothic`, unmodified, with its OFL 1.1 license; credited in `ASSETS.md`); the
+    label reference pictures shown to the owner (owner, 2026-12-14).
+  - To check: its file is filled outlines, not a centerline font; it covers "·" (its coverage
+    table lists U+00B7) and the labels' other characters; it reads at the labels' 0.6 to 1.0 mm
+    and the labels still fit their spaces. `Triangulation`'s fallback ear can come out inverted
+    on a near-flat reflex corner, more likely with raw font outlines: check it then.
+- **70 — Baked letter outlines:** a script (`scripts/`, Swift, using step 69's reader) reads
+  Aegean and Routed Gothic Narrow from an unshipped folder and writes the outlines of only the
+  characters the code engraves or labels into a small data file per font, which Geometry reads
+  in place of a font file; the fonts' files leave `Package.swift`'s resources. The labels' data
+  is named "Antikythera Labels", derived from Routed Gothic Narrow, OFL 1.1 (the license and
+  credit in `LICENSE`, `ASSETS.md` and the About panel, as the inscriptions' are).
+  - A test that every character any label or inscription draws (in every language and option
+    set) is in the baked data, so a new label can't lose a letter.
+  - Under the lock: the design-lock manifest unchanged, and the reference pictures identical.
+  - The "Fonts" line under `CLAUDE.md`'s Exposure rewritten: the reader then runs only in the
+    script, on files in the repository, never in the app or the website.
+  - The web side (steps 72 and 74) loads no font: no font bytes passed into WebAssembly.
+  - To settle: where the full fonts are kept (a folder `Package.swift` doesn't bundle, in git,
+    with their licenses), and the data file's form (plain numbers, read with Foundation gone).
+- **71 — The Scene module:** a Mac-only refactor. `Sources/Scene/` added to `CLAUDE.md`'s table
   and `ArchitectureTests` in the same commit. Moved into it: `Material`, `Finish`, `Age`, `Cut`
   and `Camera` from Renderer; from the App, placing every part for a moment (the front dial's
   Z-stacks, `q1Spin`), `ExplodedView`, `EvidenceView`, `PartFinish`, `GearLabels`, `PartLabels`
   and `DesignManifest`, separated from the Metal uploads. A move only: `DesignLockTests` and
   `ReferenceImageTests` pass unchanged. The Renderer then imports Scene, so its row's "not
   gears" is rewritten. A `Tests/SceneTests/` target comes with it (one test target per module),
-  holding the moved tests that need no Metal, so step 74's Linux CI has Scene tests to run;
+  holding the moved tests that need no Metal, so step 75's Linux CI has Scene tests to run;
   `DesignLockTests` and `ReferenceImageTests` are in `Tests/AppTests/` today. Scene imports no
   Foundation, only the C library's math, as Mechanism (step 68).
   To settle: the nine App files involved total 2,653 lines (`FrontDial` 679, `MechanismScene`
   542, `ExplodedView` 399, `FrontGearTrains` 347 and smaller ones); if more than about 1,500 move,
   the step splits when proposed.
-- **71 — The core in WebAssembly:** an exports module (`@_expose(wasm)`, its own row in the
+- **72 — The core in WebAssembly:** an exports module (`@_expose(wasm)`, its own row in the
   table) passing meshes and readings as plain number arrays, and our own small WASI shim in
   JavaScript (no JavaScriptKit), grown from step 68's `Web/readout-probe/wasi.js`. Mechanism,
   ModernSky, Geometry and Scene exposed. Checked: the
   WASM's design manifest matches `Tests/AppTests/References/design-manifest.txt`, and its
   readout the Mac's.
   To settle: what runs the WASM in the check, Node (no npm packages) or Chrome headless.
-- **72 — Batch-end checks and v1.0.1:** the Mac release, its new labels its visible change.
+- **73 — Batch-end checks and v1.0.1:** the Mac release, its new labels its visible change.
 
 ### Batch 11 (v1.1) — The web version
 
-- **73 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
+- **74 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
   both look the same. Our own mipmap pass, the studio image at 16-bit float, 4× multisampling; a
   clear message where the browser has no WebGPU (no WebGL fallback). It ports batch 8's
   lighting, materials and age setting too.
@@ -150,8 +170,8 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
     never match pixel for pixel), at 4096 shadows; run before merging any WebGPU change and
     written into `docs/howto.md`.
   - The five code comments that still say "step 71" for this port (four Renderer files,
-    `ArchitectureTests`) renumbered to 73.
-- **74 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
+    `ArchitectureTests`) renumbered to 74.
+- **75 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
   Side, orbit, zoom and pan, in HTML matching the Mac app's bar; mouse and touch through
   PointerEvent, laid out for the desktop first. The meshes built in a Web Worker, with a loading
   indicator. The Linux CI: the WASM built, `swift test` on Mechanism, ModernSky, Geometry and
@@ -159,13 +179,13 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   GitHub Pages published on each merge to `main`. `CLAUDE.md`'s "No CI" rule rewritten to match.
   `ReadoutTests`' tests that need no App move to `MechanismTests` first, so the Linux CI covers
   Mechanism's `Readout` (step 68's review: two of them use the App's `Anchoring`).
-- **75 — Settings caught up:** the Settings panel and every reconstruction option, Re-anchor and
+- **76 — Settings caught up:** the Settings panel and every reconstruction option, Re-anchor and
   the rest of the commands. Settings kept in localStorage as `SavedSettings` keeps them on the
   Mac, with Restore Defaults; shareable URL parameters override them for that visit, as
   command-line options do on the Mac (`CLAUDE.md`, "Exposure").
-- **76 — Views caught up:** plates, evidence, one train, exploded, cutaway and labels. Video
+- **77 — Views caught up:** plates, evidence, one train, exploded, cutaway and labels. Video
   stays Mac-only (`docs/ideas.md`).
-- **77 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
+- **78 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
   sections and `docs/howto.md` (not into `/next-step`, which comes from the template).
 
 ## Later batches

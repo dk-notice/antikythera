@@ -47,7 +47,7 @@ worth keeping goes in the feature page's "Decisions".
 
 - **Pre-baked studio light for the web** (owner, 2026-12-14: parked): the studio image's
   prefiltered levels computed once on the Mac and shipped, in place of the raw `.hdr` decoded
-  and prefiltered in the browser (step 73). Taken up only if the web version's cold load feels
+  and prefiltered in the browser (step 74). Taken up only if the web version's cold load feels
   slow.
 
 - **Screen callouts** (step 20b; owner, 2026-12-10: asked at batch 12's proposal, Explained,
@@ -128,13 +128,13 @@ Debugging and picture tools parked when the design was locked (owner, 2026-12-12
   `RenderScene` defaults to `.toned` where the app defaults to `.used`; a new path that forgets one
   draws another look than its record claims. To do: one `Look` value in the Renderer, passed
   whole. Since step 64, `SavedSettingsTests/restoreDefaultsForgetsEverything` holds Restore
-  Defaults to a launch's look. Fits the step that next adds a look setting, or step 73's port.
+  Defaults to a launch's look. Fits the step that next adds a look setting, or step 74's port.
 - **The Swift and Metal twin structs unchecked** (fresh-eyes review, step 64): `FrameUniforms`,
   `DrawUniforms`, `ShadowLight`, `ShadowUniforms` and `OcclusionUniforms` match their `.h`
   twins only by comment (sizes matched by hand, step 64); a field added on one side shifts the
   rest, and a misread `worn` or `seed` changes pixels too little for the picture tests. To do: a
   compute kernel that writes each struct's `sizeof` and `offsetof`, compared with
-  `MemoryLayout`. Fits step 73, whose offsets test covers WGSL too.
+  `MemoryLayout`. Fits step 74, whose offsets test covers WGSL too.
 - **Behavior keyed on exact material values** (fresh-eyes review, step 64): `Age.aged`,
   `PartFinish.kind`, `EvidenceView.tinted` and `bronzed`, and `GearLabels.material` compare
   materials by `==`, so a bronze with a retuned roughness would not age, take a finish or tint.

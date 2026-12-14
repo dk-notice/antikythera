@@ -5,7 +5,7 @@
 Mechanism and ModernSky, the modules that compute every reading, build to WebAssembly and run in
 a browser. A probe page shows the readout for a typed date, the same text the Mac app's
 `--readout --date` prints, computed by the same Swift code. This is the first part of the web
-version (`docs/plan.md`, batches 10 and 11). Geometry and the scene follow in steps 69 to 71.
+version (`docs/plan.md`, batches 10 and 11). Geometry and the scene follow in steps 69 to 72.
 
 ## How to use it
 
@@ -56,7 +56,8 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
 - **First load:** compiling takes 18 ms in Node and under 0.1 s in Chrome (fetch and compile of
   the unstripped 61 MB file from this Mac), so the download is what counts: 2.75 MB is about
   0.9 s at 25 Mbit/s. The studio light (`studio_small_09_2k.hdr`, 4.6 MB gzipped) adds about
-  1.5 s when step 73 loads it, and Aegean (1.3 MB gzipped) loads only when lettering is drawn.
+  1.5 s when step 74 loads it. No font file is loaded: from step 70 the letters ship as baked
+  outlines, far smaller than Aegean's 1.3 MB gzipped.
 
 ## Files
 
@@ -73,10 +74,10 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
 
 ## Known limits
 
-- The comparison with the Mac is run by hand. No test runs the WebAssembly build. Step 71 makes
-  it part of a check and step 74 runs it in CI.
+- The comparison with the Mac is run by hand. No test runs the WebAssembly build. Step 72 makes
+  it part of a check and step 75 runs it in CI.
 - The probe prints the default options only. Re-anchoring needs the App's `Anchoring`, which
-  step 71's exports take over.
+  step 72's exports take over.
 - Only Mechanism and ModernSky are portable so far. Geometry still uses Foundation, Core Text,
   Core Graphics and `simd` (step 69).
 - Load times are estimates from size and a local fetch, not a measurement over a real network.

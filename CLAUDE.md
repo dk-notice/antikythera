@@ -195,7 +195,7 @@ except ModernSky: it imports no module, and within the package only App imports 
   is the origin; +Z points from the back face towards the front face.
 - Platform: macOS 15 or later on Apple silicon, M1 included (owner, 2026-12-10; macOS 15 since owner, 2026-12-13, to test on an M1 running it; the studio light in half floats since step 57; no API newer than macOS 15 without the owner's OK), Swift 6 language mode with strict concurrency.
   Metal 3 API, as in Lepine. The Renderer uses only Metal features WebGPU also has, so the web
-  version can port it (step 73): no tile shaders or imageblocks, programmable blending, mesh
+  version can port it (step 74): no tile shaders or imageblocks, programmable blending, mesh
   shaders, MetalFX or MPS; a memoryless target only where an ordinary texture gives the same
   picture (recommended, owner OK'd, 2026-12-13). No third-party dependencies without the owner's OK: Apple frameworks
   only (video through AVFoundation, no ffmpeg).
@@ -231,12 +231,13 @@ packages, so there is nothing for a dependency audit.
   (recommended, owner OK'd, 2026-12-12): a research tool, not part of the app.
 - **Fonts:** read by Core Text today. Step 69's own TrueType reader for the bundled Aegean font
   is allowed (owner, 2026-12-12: "it's a font, let's be realistic about the risks"): the font
-  ships with the app and never comes from a user; so is the labels' bundled condensed font
-  (owner, 2026-12-14).
-- **Studio light on the web** (step 73): our own RGBE decoder in JavaScript for the bundled
+  ships with the app and never comes from a user; so is the labels' Routed Gothic Narrow
+  (owner, 2026-12-14). From step 70 both ship as baked outlines, and the reader runs only in
+  a build script (owner, 2026-12-14).
+- **Studio light on the web** (step 74): our own RGBE decoder in JavaScript for the bundled
   `studio_small_09_2k.hdr`, accepted as the font reader is (recommended, owner OK'd,
   2026-12-14): the file ships with the site and never comes from a user.
-- **URL parameters on the web** (step 75): a shared link's settings are input someone else
+- **URL parameters on the web** (step 76): a shared link's settings are input someone else
   wrote. Each value is range-checked as the control channel's are, unknown keys are ignored,
   and nothing from the URL is inserted into the page as HTML (recommended, owner OK'd,
   2026-12-14).

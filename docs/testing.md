@@ -54,7 +54,7 @@ the new one.
 
 **The WebAssembly readout** is compared with the Mac's `--readout` by hand, with
 `Web/readout-probe/compare.mjs` on six dates ([web-core.md](features/web-core.md)). No test runs
-it until step 71, and no CI until step 74.
+it until step 72, and no CI until step 75.
 
 ## What each area's tests cover
 

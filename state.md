@@ -35,6 +35,8 @@ Keeping it short without losing anything:
 - Step 68 done: Mechanism and ModernSky in WebAssembly, the readout in a browser matching
   `--readout`, 2.75 MB gzipped once Foundation left them (it was 20.3 MB)
   ([web-core.md](docs/features/web-core.md)). Next: step 69, portable Geometry.
+- The labels' font will be Routed Gothic Narrow, and from step 70 both fonts ship as baked
+  outlines, the labels' named "Antikythera Labels" (owner, 2026-12-14: `docs/plan.md`, batch 10).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work
@@ -114,7 +116,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 - Mechanism and ModernSky import no Foundation, only the C library's math (`Darwin`, `Glibc`,
   `WASILibc`), so the WebAssembly build stays small (owner, 2026-12-14;
   `ArchitectureTests`). Mechanism's numbers are written out by its `Readout`, not
-  `String(format:)`; Geometry and Scene follow at steps 69 and 70.
+  `String(format:)`; Geometry and Scene follow at steps 69 and 71.
 - Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `Viewer.earliest`,
   `Viewer.latest`); a run's moments are on the millisecond and a crank's on `Crank.momentGrid`.
   A new way of moving the date keeps its moments in range and on a fixed grid: Mechanism's
@@ -145,7 +147,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   changed class may change the plain material too. The plain look keeps its
   materials (evidence view: [evidence-view.md](docs/features/evidence-view.md)).
 - The Renderer uses only Metal features WebGPU also has (`CLAUDE.md`, "Architecture"), so
-  step 73 can port it; a new pass or texture keeps to that list
+  step 74 can port it; a new pass or texture keeps to that list
   (`ArchitectureTests/shadersUseOnlyWhatWebGPUHas` reads the shaders and the Renderer's Swift;
   no test covers memoryless targets).
 - A part's finish follows its material and its name's last word (`PartFinish`), with its axis
