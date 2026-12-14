@@ -47,6 +47,21 @@ import Renderer
         #expect(EvidenceView.off.items(parts).map(\.material) == parts.map(\.item.material))
     }
 
+    /// Hidden, Mark Hypothetical still draws pale parts, all inferred and none gray, unlike Bronze:
+    /// so it stays a choice of its own, and its legend says what the pale parts are.
+    @Test func markedWithHypotheticalHiddenIsNotBronze() throws {
+        let parts = try Self.parts()
+        let marked = EvidenceView(colors: .marked, hidesHypothetical: true)
+        let bronze = EvidenceView(colors: .bronze, hidesHypothetical: true)
+        let shown = parts.filter { $0.evidence != .hypothetical }
+        let pale = zip(shown, marked.items(parts)).filter { $0.1.material == .paleBronze }
+        #expect(!pale.isEmpty && pale.allSatisfy { $0.0.evidence == .reconstructed })
+        #expect(!marked.items(parts).contains { $0.material == .darkPaleBronze })
+        #expect(marked.items(parts).map(\.material) != bronze.items(parts).map(\.material))
+        #expect(marked.legend.hasPrefix("Pale parts: inferred, not hypothetical"))
+        #expect(marked.legend != bronze.legend)
+    }
+
     @Test func tintColorsEachMetalPartByItsClass() throws {
         let parts = try Self.parts()
         let tinted = EvidenceView(colors: .evidence).items(parts)

@@ -100,7 +100,7 @@ names any alternative in use in orange ("In use: 354 ring, re-anchored"), so non
 | Group | Choices | Command |
 |---|---|---|
 | *View tab:* | | |
-| Colors | Bronze, Mark Hypothetical (grayed out while hypothetical parts are hidden), By Evidence; Hide hypothetical parts ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
+| Colors | Bronze, Mark Hypothetical, By Evidence; Hide hypothetical parts ([evidence-view.md](evidence-view.md)) | `colors bronze\|marked\|evidence`, `hypothetical shown\|hidden` |
 | Show | Front plate, Back plate, Circular Plate, Ring display, Main Plate, Case, Front Cover, Back Cover, Earth's dome | `plates …` |
 | One train | All parts, or one output's train ([one-train.md](one-train.md)); not kept between launches | `train <output>\|all` |
 | Labels | Gear, plate and bracket labels ([labels.md](labels.md)) | `labels on\|off` |

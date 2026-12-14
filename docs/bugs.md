@@ -16,13 +16,3 @@ bugs: they are under "Known limits" on the feature's page in
   The next run passed all 202 tests; not reproduced. First guess: another process's GPU work faulted
   and macOS reset the GPU, discarding our command buffer. If it recurs, consider having
   `scripts/test.sh` say so plainly, or retrying a frame discarded as an "innocent victim".
-
-From an outside review by Gemini (of commit ca73a00), each checked against the code on
-2026-12-13. Planned: the hardening light session before step 64 (`docs/plan.md`):
-
-- **Hiding hypothetical parts greys out "Mark Hypothetical" while it's chosen**
-  (`AntikytheraApp.swift`, `SettingsPanel.swift`): the code assumes Mark Hypothetical with
-  hypothetical parts hidden looks like Bronze, but it still draws the inferred gears (m3, n1,
-  n3) pale and leaves out the restored letters; the legend says the same for both, and
-  `evidence-view.md` ("nothing pale left") is wrong. Keep the choice enabled and the legend
-  and page true.

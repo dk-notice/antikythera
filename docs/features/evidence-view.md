@@ -12,6 +12,8 @@ colors, one of three looks, and whether the hypothetical parts are shown.
   the pale metals change (pale iron to iron): the wood, the stones, the golden Sun and the spheres keep their colors.
   Since nothing in it marks what is hypothetical, the window's corner says "Hypothetical parts
   shown in bronze" while it is on and they are shown ("Hypothetical parts hidden" when hidden).
+  With the hypothetical parts hidden, Mark Hypothetical's corner says the pale parts left are
+  inferred, not hypothetical.
 - **By Evidence** colors every part by its class:
   - **bronze**: it survives, at least in part, in the fragments (the 30 surviving gears, the back
     plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts with their arbor and rivets, Spoke D's block,
@@ -56,9 +58,9 @@ colors, one of three looks, and whether the hypothetical parts are shown.
   on the back, arbor p and the Callippic dial's arbor go with their gears. This is how the Thessaloniki team's
   models show the machine: only what is proven [AUTH2019].
 
-The two work together or apart. While the hypothetical parts are hidden, Mark Hypothetical is
-grayed out in the menu and the panel: with nothing pale left it would look like Bronze without
-the restored letters.
+The two work together or apart, all three looks with the hypothetical parts shown or hidden.
+Hidden, Mark Hypothetical still draws the inferred parts pale (m3, n1, n3, the Strap, the
+Circular Plate and the Date tube), so it differs from Bronze in more than the restored letters.
 
 ![The back with the plates hidden, tinted](evidence-back.png)
 
@@ -220,8 +222,8 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   hypothetical parts hidden the rod goes, and q1 and the sphere are left held by nothing; under
   Carman & Di Cocco's gearing their gears go too, and nothing drawn turns q1. The Moon pointer and the phase sphere are classed reconstructed: the pointer's part
   of the cylinder is missing [F2021-SI p.9] and the sphere has fallen out [W2006 p.327].
-- Not verified by a test: the View menu's and the panel's items, and Mark Hypothetical grayed
-  out while the hypothetical parts are hidden (looked at in the window at step 55).
+- Not verified by a test: the View menu's and the panel's items (looked at in the window at
+  step 55).
 - No part's class is checked against the fragments themselves: the classes come from the
   sources cited in `Evidence.swift`, not from the CT scans.
 
@@ -255,8 +257,9 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
   and `--evidence` were dropped, not kept as old spellings, as v1.0 is the first public release,
   and a tint saved by an earlier version is ignored. Bronze changes only the pale metals and
   says so in the corner while they are shown, since nothing in it marks a hypothetical part. Mark Hypothetical
-  is grayed out while hypothetical parts are hidden, as it then looks the same as Bronze but for
-  the restored letters.
+  stays enabled while hypothetical parts are hidden (recommended, owner OK'd, 2026-12-13): it was
+  grayed out from 2026-12-10 as looking the same as Bronze but for the restored letters, but it
+  still draws the inferred parts pale.
 - **The dials' markings by letter, from IAM2016** (step 27f): the edition's letter-by-letter
   readings [IAM2016 §3.4, §4.4] rather than J2020 Table 3's cell ranges, so a half-read month is
   half blue. The plain look keeps the dials complete (owner, 2026-12-10): unlike the long
