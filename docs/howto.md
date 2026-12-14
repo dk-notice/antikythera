@@ -399,7 +399,7 @@ Nothing is removed without the owner's OK.
   was met at `v0.1` and is in git history.
 - **Accuracy rescored:** each of the four scores in [accuracy.md](accuracy.md) re-estimated
   from what the batch changed, its "On" and "Short of 100" lines rewritten to match, and a row
-  added to its history. Step 50 rescores measure 2 too.
+  added to its history.
 
 ## Project additions
 
@@ -431,6 +431,6 @@ repository):
   the "Wrote … to <path>" lines need the path blanked.
 - A throwaway test that writes every drawn part's name, class, transform and material bits, and a
   hash of every uploaded mesh, for several moments, option sets, explode amounts, evidence views and
-  labels. Compare with each mesh handle replaced by its mesh's hash: the plate labels' handles
-  change from run to run (`docs/bugs.md`).
+  labels. Compare with each mesh handle replaced by its mesh's hash, so the comparison doesn't
+  depend on upload order.
 - The full `scripts/test.sh`, the same test count, all passing.

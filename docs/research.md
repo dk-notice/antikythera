@@ -600,7 +600,7 @@ surviving) agree. What differs or is open:
   left) were tried and undone: nothing collided; the tests that hold a gap under the Strap
   failed as meant (`FrontGearLayoutTests/layersFitBetweenB1AndTheStrap`,
   `venusBracketStandsOnSpokeCsFlatAndHoldsItsArbor`), the D-plate's front lost its label
-  (`PartLabelTests/everyListedFaceIsLabelled`), and the exploded view's order test failed
+  (`PartLabelTests/everyListedFaceIsLabeled`), and the exploded view's order test failed
   throughout (`ExplodedViewTests/fullyApartEveryLayerIsClearAndEveryShaftStillReaches`).
   Step 38 built the two joins a hair apart, 0.02 mm, which the exploded view's test accepts,
   and gave the D-plate the outline [F2021-SI Fig. S14] and [F2021 Fig. 5c] draw: round about

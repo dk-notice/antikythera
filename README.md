@@ -21,12 +21,11 @@ outside models or images of the mechanism are included.
 
 ## Download
 
-**[The latest release](https://github.com/dk-notice/antikythera/releases/latest)**: download
-`Antikythera-v….zip`, open it, and move `Antikythera.app` to Applications. It needs a Mac with
-Apple silicon. v0.7.1 is built for macOS 15 or later (not yet tried on 15); v0.7 and earlier
-need macOS 27. On macOS 15 or on an M1 or M2, take the
-[v0.7.1 pre-release](https://github.com/dk-notice/antikythera/releases/tag/v0.7.1): v0.6 and
-earlier need an M3 or later. The app is signed and notarized by Apple, so macOS asks once,
+**[The v0.8 pre-release](https://github.com/dk-notice/antikythera/releases/tag/v0.8)**: download
+`Antikythera-v0.8.zip`, open it, and move `Antikythera.app` to Applications. It runs on any Mac
+with Apple silicon and macOS 15 or later (not yet tried on an M1 or on macOS 15). GitHub's
+"Latest" release is still v0.6, which needs an M3 or later and macOS 27: take v0.8 instead,
+until v1.0. The app is signed and notarized by Apple, so macOS asks once,
 the first time, whether to open an app downloaded from the internet. What each version adds:
 [CHANGELOG.md](CHANGELOG.md).
 
@@ -86,13 +85,15 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
 ←/→ a day, ⇧←/⇧→ a month, space runs or stops. Drag to orbit, shift-drag or right-drag to pan, scroll or pinch to zoom.
 
 - **Settings:** the bar's Settings button, or View → Show Settings (⌃⌘I), opens a panel in two
-  tabs. View: the colors, the plates, one train shown alone, the labels, the lettering, the
-  exploded view and the cutaway. Mechanism: every reconstruction option (the leap step, the
+  tabs. View: the colors and hiding the hypothetical parts, the plates, one train shown alone,
+  the labels, the lettering, the light (ambient occlusion, shadows, finishes and the bronze's
+  age), the exploded view and the cutaway. Mechanism: every reconstruction option (the leap step, the
   spiral pointers' reset, the Dragon Hand and the crank knob, the 2021 model's; then, under
   Alternative reconstructions, closed at first, the calendar ring, the Moon phase gearing, the
   Moon phase cylinder, the planets' calibration and faithful or re-anchored time), each labeled
   hypothetical or a correction where it is one. The window keeps the reconstruction options, the
-  colors, the labels, the lettering and the plates for the next launch (the train, the exploded
+  colors and hiding the hypothetical parts, the labels, the lettering, the light settings and
+  the plates for the next launch (the train, the exploded
   view and the cutaway open fresh); Restore Defaults puts them back.
 - **Mechanism menu:** Now, Epoch, a day, month or year back or forward, Run or Stop. With the
   spiral pointers' reset or the calendar ring's leap step set to manual, Mechanism → Reset Spiral
