@@ -57,7 +57,9 @@ names it.
 - **Procedural.** Everything is integer hashing (pcg3d, Jarzynski and Olano 2020) and smooth
   value noise: no image files, sharp at any zoom, and only arithmetic WebGPU has too.
 - **Seeded from the name.** `Finish.seed(for:)` is FNV-1a over the part's name, the same on every
-  launch and Mac (Swift's `hashValue` changes with each launch).
+  launch and Mac (Swift's `hashValue` changes with each launch). A plate flush beside another in
+  one face takes that plate's name instead (`PartFinish.scrapedWith`: the Parapegma Plate takes
+  the Dial Plate's), so both carry one stroke direction, color and polish.
 - **Fading with distance.** Each patterned mark (hammer hollows, turning rings, grain, flecks,
   veins) fades out when it covers fewer than about 4 pixels and is gone below 2, so a far view
   stays calm and a turning part doesn't shimmer. The grooves' stretched reflections don't fade:
@@ -123,5 +125,8 @@ names it.
 - **One grain per board, along its longest side** (bug fix, 2026-12-13, after the owner saw a
   side wall's edges grained across its face): boards given as boxes rather than the case split
   into a draw item per board, which would change the design lock's piece counts.
+- **Plates flush in one face scraped together** (owner, 2026-12-13, after seeing a seam where the
+  Parapegma Plate meets the Dial Plate): each with its own seed, their scraper strokes ran at
+  different angles and a glancing light jumped across the joint.
 - **One switch, on by default** (recommended, owner OK'd, 2026-12-13), beside Ambient Occlusion
   and Shadows, as the fallback on a slow Mac.

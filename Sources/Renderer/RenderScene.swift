@@ -14,11 +14,12 @@ public struct RenderScene {
     public var shadows: Bool
     /// Whether each part's finish is drawn (`Finish`, step 62); off, every part is drawn plain.
     public var finishes: Bool
-    /// How old the bronze looks (`Age`, step 63).
+    /// How old the bronze looks (`Age`, step 63). Lightly toned unless set: the bronze as
+    /// `Material` gives it. The app's own default is used (`LaunchOptions.age`).
     public var age: Age
 
     public init(camera: Camera, items: [DrawItem], cut: Cut? = nil, occlusion: Bool = true, shadows: Bool = true,
-                finishes: Bool = true, age: Age = .new) {
+                finishes: Bool = true, age: Age = .toned) {
         self.camera = camera
         self.items = items
         self.cut = cut

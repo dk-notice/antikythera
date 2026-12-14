@@ -4,15 +4,15 @@ import Renderer
 
 /// What the command line asks for:
 ///
-///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age new|polished|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--credit on|off] [--control [<socket path>]]
+///     Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--credit on|off] [--control [<socket path>]]
 ///         opens the window, running from the date if --run says how fast (`Running.speed`),
 ///         with its Settings panel shown if --settings asks and its control bar hidden if --no-bar does;
 ///         starting from the settings saved at its last use (`SavedSettings`), the options given
 ///         here replacing them for this launch, or from the defaults with --defaults;
 ///         --control also listens for commands (`ControlChannel`)
-///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age new|polished|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--size <w>x<h>] [--credit on|off]
+///     Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates <list>] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--size <w>x<h>] [--credit on|off]
 ///         draws one frame without a window and saves it
-///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age new|polished|used] [<reset>] … [--anchor faithful|<date>] [--credit on|off]
+///     Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <n>] [--format h264|hevc|prores|png] [--view …] [--orbit <turns>] [--caption on|off] [--size <w>x<h>] [--plates …] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [<reset>] … [--anchor faithful|<date>] [--credit on|off]
 ///         writes a movie of the date range (`Movie`): 10 seconds at 30 frames a second, 1920x1080
 ///         H.264 with the date caption, unless told otherwise; manual settings count as set right at --from
 ///     Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
@@ -85,8 +85,8 @@ import Renderer
 /// `--finishes on|off` (the window, `--render` and `--video`): each part drawn with the marks of
 /// how it was made (`Finish`, step 62); on by default, off for a slow Mac.
 ///
-/// `--age new|polished|used` (the window, `--render` and `--video`): how old the bronze looks
-/// (`Age`, step 63); new by default.
+/// `--age polished|toned|used` (the window, `--render` and `--video`): how old the bronze looks
+/// (`Age`, step 63); used by default (owner, 2026-12-13).
 ///
 /// `--lettering greek|english` (the window, `--render` and `--video`) engraves the dials' words
 /// and the four long inscriptions in Greek capitals, as the plates have them (the default), or in
@@ -154,8 +154,8 @@ struct LaunchOptions: Equatable {
     var shadows = true
     /// `--finishes off`: every part drawn plain (step 62); on by default.
     var finishes = true
-    /// `--age`: how old the bronze looks (step 63); new by default.
-    var age = Age.new
+    /// `--age`: how old the bronze looks (step 63); used by default (owner, 2026-12-13).
+    var age = Age.used
     /// `--train <output>`: only that train drawn; nil, every part.
     var train: Trains.Output?
     /// `--parts`: the single parts drawn or left out (`PartFilter`); all by default.
@@ -196,9 +196,9 @@ struct LaunchOptions: Equatable {
     var savedSettings = true
 
     static let usage = """
-        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates \(Plate.usageList)] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age new|polished|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--credit on|off] [--control [<socket path>]]
-               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates \(Plate.usageList)] [--train <output>|all] [--parts "only <names>"|"hide <names>"|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age new|polished|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--size <width>x<height>] [--credit on|off]
-               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--credit on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age new|polished|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>]
+        usage: Antikythera [--date <date>] [--run <days a second>] [--settings] [--no-bar] [--defaults] [--view front|back|side] [--plates \(Plate.usageList)] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--credit on|off] [--control [<socket path>]]
+               Antikythera --render <file.png> [--date <date>] [--view front|back|side] [--plates \(Plate.usageList)] [--train <output>|all] [--parts "only <names>"|"hide <names>"|all] [--explode <0 to 1>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <0 to 1>]] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>] [--size <width>x<height>] [--credit on|off]
+               Antikythera --video <file.mp4|file.mov|folder> --from <date> --to <date> [--duration <seconds>] [--fps <1...120>] [--format h264|hevc|prores|png] [--view front|back|side] [--orbit <turns>] [--caption on|off] [--credit on|off] [--size <width>x<height>] [--plates …] [--train <output>|all] [--explode <amount>|<from>:<to>] [--cutaway half|quarter [--cut-angle <degrees>] [--cut-open <amount>|<from>:<to>]] [<evidence>] [--labels on|off] [--lettering greek|english] [--occlusion on|off] [--shadows on|off] [--finishes on|off] [--age polished|toned|used] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--moon-cylinder 2021|wright] [--knob wood|bronze] [--anchor faithful|<date>]
                Antikythera --readout [--date <date>] [<reset>] [<leap step>] [<moon phase>] [--calendar-ring 365|354] [<planets>] [--anchor faithful|<date>]
                Antikythera --glyphs [--date <date>]
                Antikythera --layout <file.svg> [--face back|front] [--date <date>] [--credit on|off]
@@ -407,7 +407,7 @@ struct LaunchOptions: Equatable {
                 options.finishes = on
             case "--age":
                 guard let text = rest.popFirst(), let age = Age(rawValue: text) else {
-                    return .failure(CommandError("--age needs new, polished or used"))
+                    return .failure(CommandError("--age needs polished, toned or used"))
                 }
                 options.age = age
             case "--train":

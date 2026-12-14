@@ -63,6 +63,8 @@ import Renderer
         // All bronze (owner, 2026-12-13): the pictures show the light and the parts' places, and
         // the pale look of hypothetical parts is held by `EvidenceViewTests`.
         options.evidence.colors = .bronze
+        // Lightly toned, the bronze they were approved in (step 62), not the app's default, used.
+        options.age = .toned
         let (renderer, scene) = try SharedScene.get()
         let image = try AntikytheraMain.frame(options, width: Self.size.width, height: Self.size.height,
                                               renderer: renderer, scene: scene)

@@ -7,7 +7,8 @@ Gives each part the color of what it was made of, from the research in
 
 - **Bronze** (step 61): the gears, plates and pointers are a low-tin bronze, about 5 % tin
   [P1974 Table 5]. They are drawn lightly toned, the pale gold such bronze takes within weeks of
-  polishing, as the machine looked in use.
+  polishing, as the machine looked in use. That is the Lightly Toned age; the app draws the
+  Used age by default, toned brown ([age.md](age.md)).
 - **Dark bronze:** the pointers and the Main Plate, so a pointer reads against its plate and the
   gears against the plate behind them.
 - **Iron** (step 61): every pin drawn as a part of its own, as most pins show brighter than the gears in the CT, which fits
@@ -73,7 +74,7 @@ hypothetical, so a new pin can't be left bronze.
 
 - **Lightly toned, not freshly polished** (owner, 2026-12-13): the measured fresh color drew a
   pale salmon that real bronze keeps only for days or weeks; the pale gold of uncirculated cents
-  shows the machine in use. The Age setting offers the fresh color, and a used one ([age.md](age.md)).
+  shows the machine in use. The Age setting offers the fresh color, and a used one, the app's default since step 63 ([age.md](age.md)).
 - **Dark bronze kept on the pointers and the Main Plate** (the pointers recommended, owner OK'd, 2026-12-13; the Main Plate step 61, after a look): drawn in plain bronze with
   shadows on, b1 and the back gears vanished into the Main Plate and the back pointers into the
   Back Plate.

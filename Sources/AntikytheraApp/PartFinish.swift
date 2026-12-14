@@ -20,8 +20,15 @@ import Renderer
 enum PartFinish {
     static func finish(of name: String, material: Material) -> Finish {
         let kind = kind(of: name, material: material)
-        return Finish(kind, seededBy: name, boards: kind == .wood ? boards[name] ?? [] : [])
+        return Finish(kind, seededBy: scrapedWith[name] ?? name, boards: kind == .wood ? boards[name] ?? [] : [])
     }
+
+    /// Plates that lie flush beside another in one face, scraped true with it once assembled: each
+    /// takes the other's seed, so the scraper strokes run one way across both and both share one
+    /// color and polish. Each its own, the strokes' angles differed and a glancing light jumped
+    /// across the joint (owner, 2026-12-13, after a look at the front). Both plates are built in
+    /// the same frame, so the hammer dents run on across the joint too.
+    static let scrapedWith = ["Parapegma Plate": "Dial Plate"]
 
     /// The wooden parts' boards, by name (`CaseShape`), each built in place as the scene draws it,
     /// so their boxes are in the part's own frame: each board's grain along its longest side.

@@ -114,7 +114,7 @@ reads the clock, every folder under `Sources/` is in the table.
   are; shadows only darken, and darken a fair share; the maps are drawn again when the parts move; `--render` follows `--shadows`),
   `FinishTests` (each part takes the finish of how it was made, seeded from its name the same
   way every launch; the marks move with their parts; faint in a whole view; the switch overrides
-  every part's own finish; no wood grain on wood tinted to a metal By Evidence; each board of the case's wood has one
+  every part's own finish; the Parapegma Plate scraped with the Dial Plate; no wood grain on wood tinted to a metal By Evidence; each board of the case's wood has one
   grain along its longest side, its boards covering every face of its part without overlapping),
   `AgeTests` (only plain bronze ages, and only used bronze is worn; the back draws paler and pinker just
   polished, darker and browner used),
@@ -245,6 +245,7 @@ Tests given a new name, old name first. `scripts/check-tests.py` reads these lin
 - `everyGearIsLabelledOnEachFace` is now `everyGearIsLabeledOnEachFace`: US spelling (owner, 2026-12-10).
 - `cancelledMovieLeavesNothing` is now `canceledMovieLeavesNothing`: US spelling (owner, 2026-12-10).
 - `everyListedFaceIsLabelled` is now `everyListedFaceIsLabeled`: US spelling (owner, 2026-12-10).
+- `ageIsNewUnlessChosen` is now `ageIsUsedUnlessChosen`: Used became the default age (owner, 2026-12-13).
 - `circularPlateIsLabelledRoundItsRim` is now `circularPlateIsLabeledRoundItsRim`: US spelling (owner, 2026-12-10).
 - `frontCoverMouldingIsClosedAndMoulded` is now `frontCoverMoldingIsClosedAndMolded`: US spelling (owner, 2026-12-10).
 - `frontCoverIsThe2021PlateInItsMoulding` is now `frontCoverIsThe2021PlateInItsMolding`: US spelling (owner, 2026-12-10).

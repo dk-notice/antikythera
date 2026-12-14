@@ -4,11 +4,15 @@ import simd
 /// it changes no part's shape and nothing Mechanism computes. Only `Material.bronze` ages: the
 /// dark bronze keeps the pointers readable against their plates, pale still means hypothetical,
 /// and iron, wood, gold, silver and the stones keep their own colors.
+///
+/// In order of age, youngest first: freshly polished is the newest the metal can be, and lighter
+/// than the toned bronze it becomes within weeks (owner, 2026-12-13: "new" for the toned look
+/// read as if polished bronze were lighter than new).
 public enum Age: String, Sendable, CaseIterable {
-    /// Lightly toned, as within weeks of polishing: the default look since step 61.
-    case new
     /// Freshly polished: the measured color [MKBB2017 Table 1], a pale salmon like a new cent.
     case polished
+    /// Lightly toned, as within weeks of polishing: step 61's bronze.
+    case toned
     /// A working instrument's bronze: toned towards brown, like a handled cent, its flat faces a
     /// little blotchy, its edges and teeth rubbed bright, its recesses darker.
     case used
@@ -16,8 +20,8 @@ public enum Age: String, Sendable, CaseIterable {
     /// The name shown in the menu and the Settings panel.
     public var title: String {
         switch self {
-        case .new: "New"
-        case .polished: "Just Polished"
+        case .polished: "Freshly Polished"
+        case .toned: "Lightly Toned"
         case .used: "Used"
         }
     }
@@ -27,7 +31,7 @@ public enum Age: String, Sendable, CaseIterable {
     public func aged(_ material: Material) -> (material: Material, worn: Bool) {
         guard material == .bronze else { return (material, false) }
         switch self {
-        case .new: return (material, false)
+        case .toned: return (material, false)
         case .polished: return (Material.polishedBronze, false)
         case .used: return (Material.usedBronze, true)
         }

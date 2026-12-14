@@ -33,8 +33,9 @@ import Renderer
     /// The frame `--render` draws for a movie's frame: its moment, its camera.
     static func rendered(_ movie: Movie, frame index: Int) throws -> OffscreenImage {
         let (renderer, scene) = try SharedScene.get()
-        return try renderer.renderOffscreen(scene.scene(at: movie.moment(ofFrame: index), camera: movie.camera(ofFrame: index).camera),
-                                            width: movie.width, height: movie.height, passes: Supersampling.stillPasses)
+        var drawn = scene.scene(at: movie.moment(ofFrame: index), camera: movie.camera(ofFrame: index).camera)
+        drawn.age = .used  // a movie's default, as the window's
+        return try renderer.renderOffscreen(drawn, width: movie.width, height: movie.height, passes: Supersampling.stillPasses)
     }
 
     static func bgra(_ image: CGImage) -> [UInt8] {

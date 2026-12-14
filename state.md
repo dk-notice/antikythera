@@ -32,7 +32,8 @@ Keeping it short without losing anything:
   next is step 64, the batch's checks; then batch 9, the release (`v1.0`, step 65)
   (`docs/plan.md`).
 - Steps 61–63, colors, finishes and age: done ([materials.md](docs/features/materials.md),
-  [finishes.md](docs/features/finishes.md), [age.md](docs/features/age.md)); shimmer while
+  [finishes.md](docs/features/finishes.md), [age.md](docs/features/age.md)); Used the
+  default (owner, 2026-12-13); shimmer while
   cranking and the Used look not checked by eye.
 - Steps 59–60, occlusion and shadows: done ([lighting.md](docs/features/lighting.md)); with
   the finishes, not seen on an M1.
