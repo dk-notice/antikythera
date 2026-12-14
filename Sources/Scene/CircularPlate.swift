@@ -1,8 +1,5 @@
 import Geometry
 import Mechanism
-import Scene
-import Renderer
-import simd
 
 /// The Circular Plate and what it carries apart from gears, placed for a moment: the plate on the
 /// long pillars (shown or hidden with the plates, `Plate.circular`); the fixed sub-plate behind
@@ -18,7 +15,7 @@ import simd
 /// but the plate itself, inferred from the long pillars, and the Date tube on it, which carries the
 /// Date ring: reconstructed (`Evidence.Part.circularPlate`, `.dateTube`).
 @MainActor
-struct CircularPlate {
+public struct CircularPlate {
     private struct Part {
         let mesh: MeshHandle
         let z: Double
@@ -39,53 +36,53 @@ struct CircularPlate {
     /// The pin across the end of each superior planet's stud (`CircularPlateLayout.studPinMiddle`).
     private let studPins: [(planet: Planet.Name, part: Part)]
 
-    init(renderer: FrameRenderer) throws {
+    init(meshes: MeshList) throws {
         let layout = CircularPlateLayout.self
-        plate = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontLayout.circularPlateHole, outer: FrontLayout.circularPlateRadius,
+        plate = Part(mesh: try meshes.add(RingShape.mesh(inner: FrontLayout.circularPlateHole, outer: FrontLayout.circularPlateRadius,
                                                               thickness: FrontLayout.circularPlateThickness)),
                      z: layout.plateMiddle)
         let sub = layout.subPlateSpan
-        subPlate = Part(mesh: try renderer.upload(RingShape.mesh(inner: layout.boreRadius, outer: layout.subPlateRadius,
+        subPlate = Part(mesh: try meshes.add(RingShape.mesh(inner: layout.boreRadius, outer: layout.subPlateRadius,
                                                                  thickness: sub.upperBound - sub.lowerBound)),
                         z: (sub.lowerBound + sub.upperBound) / 2)
         let barSpan = layout.subPlateBarSpan, reach = layout.subPlateBarReach
-        subPlateBar = Part(mesh: try renderer.upload(PlateShape.mesh(minX: -layout.subPlateBarWidth / 2, maxX: layout.subPlateBarWidth / 2,
+        subPlateBar = Part(mesh: try meshes.add(PlateShape.mesh(minX: -layout.subPlateBarWidth / 2, maxX: layout.subPlateBarWidth / 2,
                                                                      minY: reach.lowerBound, maxY: reach.upperBound,
                                                                      thickness: barSpan.upperBound - barSpan.lowerBound)),
                            z: (barSpan.lowerBound + barSpan.upperBound) / 2)
-        rivetHead = try renderer.upload(SphereShape.cabochon(diameter: layout.rivetHeadDiameter, height: layout.rivetHeadHeight))
+        rivetHead = try meshes.add(SphereShape.cabochon(diameter: layout.rivetHeadDiameter, height: layout.rivetHeadHeight))
         barRivetZ = barSpan.lowerBound
         fixed56RivetZ = layout.fixed56Back
         arbors = try layout.arbors.map { arbor in
-            (Connections.arbor(arbor.name), arbor.position, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: layout.radius(of: arbor),
+            (Connections.arbor(arbor.name), arbor.position, Part(mesh: try meshes.add(ShaftShape.mesh(radius: layout.radius(of: arbor),
                                                                             length: arbor.span.upperBound - arbor.span.lowerBound)),
                                   z: (arbor.span.lowerBound + arbor.span.upperBound) / 2))
         }
         let crankMiddle = layout.layerMiddle(layout.crankLayer), followerMiddle = layout.layerMiddle(layout.followerLayer)
-        crank = Part(mesh: try renderer.upload(RingShape.mesh(inner: FrontGearLayout.arborRadius, outer: layout.crankRadius,
+        crank = Part(mesh: try meshes.add(RingShape.mesh(inner: FrontGearLayout.arborRadius, outer: layout.crankRadius,
                                                               thickness: layout.crankThickness)),
                      z: crankMiddle)
         // The pin reaches from the crank's back face to the follower's.
         let from = followerMiddle - layout.followerThickness / 2, to = crankMiddle - layout.crankThickness / 2
-        pin = Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.pinRadius, length: to - from)), z: (from + to) / 2)
+        pin = Part(mesh: try meshes.add(ShaftShape.mesh(radius: FrontGearLayout.pinRadius, length: to - from)), z: (from + to) / 2)
         let follower = layout.follower
-        arm = Part(mesh: try renderer.upload(FollowerShape.arm(follower, thickness: layout.followerThickness)), z: followerMiddle)
-        hub = Part(mesh: try renderer.upload(FollowerShape.hub(follower, tubeRadius: layout.tubeRadius(.trueSun),
+        arm = Part(mesh: try meshes.add(FollowerShape.arm(follower, thickness: layout.followerThickness)), z: followerMiddle)
+        hub = Part(mesh: try meshes.add(FollowerShape.hub(follower, tubeRadius: layout.tubeRadius(.trueSun),
                                                                thickness: layout.followerThickness)),
                    z: followerMiddle)
         superiorPins = try FrontGearing.superiorPlanets.map { planet in
             let span = layout.pinSpan(planet)
-            return (planet, Part(mesh: try renderer.upload(ShaftShape.mesh(radius: FrontGearLayout.pinRadius, length: span.upperBound - span.lowerBound)),
+            return (planet, Part(mesh: try meshes.add(ShaftShape.mesh(radius: FrontGearLayout.pinRadius, length: span.upperBound - span.lowerBound)),
                                  z: (span.lowerBound + span.upperBound) / 2))
         }
         // The pin across each stud's end, lying flat (step 46): drawn along y, turned to its direction.
-        let studPin = try renderer.upload(ShaftShape.crosswise(radius: layout.studPinRadius, length: layout.studPinLength))
+        let studPin = try meshes.add(ShaftShape.crosswise(radius: layout.studPinRadius, length: layout.studPinLength))
         studPins = FrontGearing.superiorPlanets.map { ($0, Part(mesh: studPin, z: layout.studPinMiddle($0))) }
         let rings: [CircularPlateLayout.Tube: String] = [.trueSun: "sun", .mars: "mars", .jupiter: "jupiter", .saturn: "saturn", .date: "date"]
         tubes = try CircularPlateLayout.Tube.allCases.map { tube in
             let ring = rings[tube]!
             let start = layout.tubeStart(tube), end = FrontDial.armMiddle(ring)
-            return (tube, Part(mesh: try renderer.upload(RingShape.mesh(inner: layout.tubeBore(tube), outer: layout.tubeRadius(tube),
+            return (tube, Part(mesh: try meshes.add(RingShape.mesh(inner: layout.tubeBore(tube), outer: layout.tubeRadius(tube),
                                                                         thickness: end - start)),
                                z: (start + end) / 2))
         }
@@ -99,7 +96,7 @@ struct CircularPlate {
         }
         var items = [item(subPlate, "Sub-Plate"), item(subPlateBar, "Sub-Plate bar", turnedBy: CircularPlateLayout.subPlateBarDirection * .pi / 180)]
         // The rivets' heads face back: each dome turned over about x.
-        let facingBack = simd_float4x4(simd_quatf(angle: .pi, axis: [1, 0, 0]))
+        let facingBack = Transform(turn: .pi, about: [1, 0, 0])
         for (points, z, name) in [(CircularPlateLayout.subPlateBarRivets, barRivetZ, "Sub-Plate bar rivet"),
                                   (CircularPlateLayout.fixed56Rivets, fixed56RivetZ, "fixed gear 56 rivet")] {
             items += points.map {

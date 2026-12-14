@@ -1,7 +1,7 @@
 import Foundation
 import Geometry
 import Mechanism
-import Scene
+@testable import Scene
 import Renderer
 import Testing
 import simd
@@ -22,7 +22,7 @@ import simd
     /// taken at the middle of q1's band of teeth, where b0's pitch circle meets it.
     @Test(arguments: [ReconstructionOptions.CalendarRingKind.egyptian365, .lunar354])
     func q1sTipsSitInB0sGaps(_ ring: ReconstructionOptions.CalendarRingKind) throws {
-        let dial = try FrontDial(renderer: try FrameRenderer())
+        let dial = try FrontDial(meshes: MeshList())
         var options = ReconstructionOptions.standard
         options.calendarRing = ring
         let q1 = FrontGearing.q1, b0 = FrontGearing.gear("b0").spec

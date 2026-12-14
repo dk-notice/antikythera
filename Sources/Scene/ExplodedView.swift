@@ -1,8 +1,5 @@
-import Foundation
+import Geometry
 import Mechanism
-import Scene
-import Renderer
-import simd
 
 /// The exploded view (step 19a, docs/features/exploded-view.md): the parts pulled apart along
 /// b1's axis, so each layer stands at its own depth with clear space round it. An amount from 0
@@ -28,11 +25,15 @@ import simd
 /// by the amount × (`gap` and whatever depth it shared with the one behind), so that fully apart
 /// the gap is clear between them, each behind it backward. Layers
 /// are in the order of their back faces, so no layer passes another.
-struct ExplodedView: Equatable {
+public struct ExplodedView: Equatable, Sendable {
     /// How far apart: 0 assembled, 1 fully apart.
-    var amount: Double
+    public var amount: Double
 
-    static let assembled = ExplodedView(amount: 0)
+    public init(amount: Double) {
+        self.amount = amount
+    }
+
+    public static let assembled = ExplodedView(amount: 0)
 
     /// The clear space added between neighboring layers when fully apart, in millimeters.
     static let gap = 3.0  // chosen: not published (step 44; 4 until then): the whole machine apart fits the side view
@@ -54,10 +55,10 @@ struct ExplodedView: Equatable {
     static let boltsBackBy = 0.05  // chosen: not published (step 44)
 
     /// The window eases to a new amount over this many seconds per whole amount (0 to 1).
-    static let secondsPerAmount = 1.0
+    public static let secondsPerAmount = 1.0
 
-    /// The amounts there are.
-    static let amounts = Ramp.amounts
+    /// The amounts there are, as for the App's `Ramp`.
+    public static let amounts = 0.0...1.0
 
     /// The parts, each moved (and a joining part stretched) to its exploded depth, laid out from
     /// these same parts. `bounds` gives each mesh's box in its own frame.
@@ -80,14 +81,14 @@ struct ExplodedView: Equatable {
         return zip(parts, layout.changes).map { part, full in
             var part = part
             // Every move and stretch grows in step with the amount (`Layout`).
-            var change = matrix_identity_float4x4
+            var change = Transform.identity
             change.columns.2.z = 1 + a * (full.columns.2.z - 1)
             change.columns.3.z = a * full.columns.3.z
             if let slide = part.drawnBack {
                 let done = Float(min(1, amount / Self.boltsBackBy))
                 change.columns.3 += SIMD4(slide * done, 0)
             }
-            part.item.matrix = change * part.item.matrix
+            part.item.transform = change * part.item.transform
             return part
         }
     }
@@ -106,7 +107,7 @@ struct ExplodedView: Equatable {
     /// turning about it keeps its depth, and the same change fits it at any angle.
     struct Layout {
         let names: [String]
-        let changes: [simd_float4x4]
+        let changes: [Transform]
 
         init(_ parts: [ScenePart], bounds: (MeshHandle) -> (min: SIMD3<Float>, max: SIMD3<Float>)) {
             let solids = parts.map { ExplodedView.solid(of: $0.item, named: $0.name, bounds: bounds($0.item.mesh)) }
@@ -202,14 +203,14 @@ struct ExplodedView: Equatable {
     }
 
     static func solid(of item: DrawItem, named name: String, bounds b: (min: SIMD3<Float>, max: SIMD3<Float>)) -> Solid {
-        let t = item.matrix
+        let t = item.transform
         let origin = Double(t.columns.3.z)
         // The mesh's box, turned and moved to where the part is drawn.
         let corners = (0..<8).map { i in
             t * SIMD4<Float>(i & 1 == 0 ? b.min.x : b.max.x, i & 2 == 0 ? b.min.y : b.max.y, i & 4 == 0 ? b.min.z : b.max.z, 1)
         }
-        let low = corners.reduce(SIMD4<Float>(repeating: .infinity)) { simd_min($0, $1) }
-        let high = corners.reduce(SIMD4<Float>(repeating: -.infinity)) { simd_max($0, $1) }
+        let low = corners.reduce(SIMD4<Float>(repeating: .infinity)) { pointwiseMin($0, $1) }
+        let high = corners.reduce(SIMD4<Float>(repeating: -.infinity)) { pointwiseMax($0, $1) }
         func solid(_ shape: Shape) -> Solid {
             Solid(shape: shape, x: Double(low.x)...Double(high.x), y: Double(low.y)...Double(high.y))
         }
@@ -227,7 +228,7 @@ struct ExplodedView: Equatable {
         guard alongAxis else { return solid(.crosswise(at: origin)) }
         // Sizes as drawn: some meshes are a unit length stretched by their transform (the tubes).
         let size = b.max - b.min
-        let width = Double(max(size.x * simd_length(t.columns.0), size.y * simd_length(t.columns.1)))
+        let width = Double(max(size.x * length(SIMD3(t.columns.0.x, t.columns.0.y, t.columns.0.z)), size.y * length(SIMD3(t.columns.1.x, t.columns.1.y, t.columns.1.z))))
         // A margin, so a sphere, as long as it is wide, isn't tipped either way by rounding.
         let long = span.upperBound - span.lowerBound > width + Depths.touching
         return solid(long || isJoining(name) ? .joining(span) : .layer(span))
@@ -379,8 +380,8 @@ struct ExplodedView: Equatable {
 
         /// The world-space change that takes a part to its exploded depth: a move along z, and
         /// for a joining part a stretch along z too.
-        func stretch(_ part: Solid) -> simd_float4x4 {
-            var change = matrix_identity_float4x4
+        func stretch(_ part: Solid) -> Transform {
+            var change = Transform.identity
             switch part.shape {
             case .layer(let span):
                 let middle = (span.lowerBound + span.upperBound) / 2

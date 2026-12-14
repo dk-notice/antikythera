@@ -170,10 +170,10 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
   `Connections.swift`, `Evidence.swift` (`moonCylinder`, `moonCylinderSpacer`, `phaseRod`),
   `Trains.swift` (the Moon's train ends in the pointer and the sphere)
 - `Sources/Geometry/MoonCylinderShape.swift`, `SphereShape.swift` (`dome`, with its collar)
-- `Sources/AntikytheraApp/FrontDial.swift` (the depths; the cylinder, spacer and arbor's end
-  drawn with the central parts), `ExplodedView.swift` (`anchors`); the setting in
-  `LaunchOptions.swift`, `ControlCommand.swift`, `Viewer.swift`, `SettingsPanel.swift` and
-  `SavedSettings.swift`
+- `Sources/Scene/FrontDial.swift` (the depths; the cylinder, spacer and arbor's end
+  drawn with the central parts), `Sources/Scene/ExplodedView.swift` (`anchors`); the setting in
+  `Sources/AntikytheraApp/LaunchOptions.swift`, `Sources/AntikytheraApp/ControlCommand.swift`, `Sources/AntikytheraApp/Viewer.swift`, `Sources/AntikytheraApp/SettingsPanel.swift` and
+  `Sources/AntikytheraApp/SavedSettings.swift`
 - `Tests/AppTests/FrontDialStackTests.swift`, `PhaseDeviceTests.swift`
   (`theRodOnTheFrontLiftsTheSphereAndItsGearing`), `CutawayTests.swift`,
   `GearLabelTests.swift`, `ExplodedViewTests.swift`, and the settings' tests

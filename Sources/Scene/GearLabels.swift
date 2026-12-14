@@ -1,15 +1,13 @@
 import Geometry
 import Mechanism
-import Scene
-import Renderer
 
 /// Every gear's label (step 20b, docs/features/labels.md): its text from Mechanism's `GearLabel`,
-/// fitted to each face by Geometry's `GearLabelShape`, uploaded the first time labels are shown
+/// fitted to each face by Geometry's `GearLabelShape`, built the first time labels are shown
 /// (they are off by default, so a window that never shows them never builds them). A label is
 /// drawn with its gear (`ScenePart.label`), in the same place, so it turns, explodes, is cut and is
 /// left out with it.
 @MainActor
-final class GearLabels {
+public final class GearLabels {
     /// A gear's face as the scene draws it, which its labels are fitted to.
     struct Face {
         /// The gear's own mesh, by which its draw item is found.
@@ -34,13 +32,13 @@ final class GearLabels {
         }
     }
 
-    private let renderer: FrameRenderer
+    private let meshes: MeshList
     private let faces: [MeshHandle: Face]
     /// Each gear's label mesh once built; nil where no text fits either face.
     private var built: [MeshHandle: MeshHandle?] = [:]
 
-    init(renderer: FrameRenderer, faces: [Face]) {
-        self.renderer = renderer
+    init(meshes: MeshList, faces: [Face]) {
+        self.meshes = meshes
         self.faces = Dictionary(uniqueKeysWithValues: faces.map { ($0.mesh, $0) })
     }
 
@@ -53,7 +51,7 @@ final class GearLabels {
         if let mesh = built[gearMesh] { return mesh }
         guard let face = faces[gearMesh] else { return nil }
         let labels = Self.labels(for: face)
-        let handle = labels.isEmpty ? nil : try? renderer.upload(GearLabelShape.mesh(labels, face: face.spec.thickness / 2))
+        let handle = labels.isEmpty ? nil : try? meshes.add(GearLabelShape.mesh(labels, face: face.spec.thickness / 2))
         built[gearMesh] = handle
         return handle
     }

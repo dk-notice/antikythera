@@ -1,7 +1,7 @@
 import Foundation
 import Geometry
 import Mechanism
-import Scene
+@testable import Scene
 import Renderer
 import simd
 import Testing
@@ -14,12 +14,12 @@ import Testing
     /// Every vertex of the mesh drawn for each part named, in the part's own frame: the scene's
     /// parts are listed once for all of them.
     static func vertices(of names: [String], options: ReconstructionOptions = .standard) throws -> [String: [SIMD3<Float>]] {
-        let (renderer, scene) = try SharedScene.get()
+        let scene = try SharedScene.get().scene
         let parts = scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options)
         var found: [String: [SIMD3<Float>]] = [:]
         for name in names {
             let part = try #require(parts.first { $0.name == name }, "\(name) isn't drawn")
-            found[name] = renderer.uploadedMesh(part.item.mesh).positions
+            found[name] = scene.meshes[part.item.mesh].positions
         }
         return found
     }

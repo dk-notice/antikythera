@@ -2,7 +2,7 @@ import Testing
 @testable import AntikytheraApp
 import Geometry
 import Mechanism
-import Scene
+@testable import Scene
 @testable import Renderer
 
 /// The plates' and brackets' labels (step 20c): each part in `PartLabel.parts` labeled on each
@@ -62,7 +62,7 @@ import Scene
     }
 
     /// The labels come out the same on every run: each part's pieces fitted in the order the scene
-    /// first draws them, and the label meshes uploaded in the order they were fitted. Both once
+    /// first draws them, and the label meshes added to the mesh list in the order they were fitted. Both once
     /// came from a `Set` or a `Dictionary`, whose order changes from process to process, so the
     /// label meshes got different handles on each launch (fixed in a light session, 2026-12-13).
     @Test func labelsAreFittedAndUploadedInAFixedOrder() throws {

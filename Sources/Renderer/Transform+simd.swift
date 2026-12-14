@@ -2,8 +2,9 @@ import Scene
 import simd
 
 /// Scene's `Transform` and Apple's `simd_float4x4` hold the same sixteen Floats by columns, so
-/// each turns into the other exactly, with no arithmetic. The Renderer draws with Apple's type,
-/// and the App still builds every transform with it until step 72 moves the placement into Scene.
+/// each turns into the other exactly, with no arithmetic. The Renderer draws with Apple's type;
+/// Scene places every part with its own (step 72), and the App's camera and tests still use
+/// Apple's.
 extension Transform {
     public init(_ matrix: simd_float4x4) {
         self.init(columns: matrix.columns)

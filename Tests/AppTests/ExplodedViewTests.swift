@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import AntikytheraApp
 import Mechanism
-import Scene
+@testable import Scene
 import Renderer
 import simd
 
@@ -21,15 +21,15 @@ import simd
     static let later = CalendarDate(year: -100, month: 3, day: 1)!.moment
 
     /// Each part's shape, span and box seen along the axis, before and after exploding the same parts.
-    static func shapes(_ scene: MechanismScene, _ renderer: FrameRenderer, at moment: Moment, options: ReconstructionOptions,
+    static func shapes(_ scene: MechanismScene, at moment: Moment, options: ReconstructionOptions,
                        train: Trains.Output?, amount: Double) -> [(name: String, before: ExplodedView.Solid, after: ExplodedView.Solid, stretch: Float)] {
         // With the tint, so the inscriptions' restored letters come apart too (step 27e).
         let parts = scene.shownParts(at: moment, plates: Set(Plate.allCases), options: options, evidence: EvidenceView(colors: .evidence),
                                      train: train, exploded: .assembled)
-        let exploded = ExplodedView(amount: amount).parts(parts, bounds: renderer.bounds)
+        let exploded = ExplodedView(amount: amount).parts(parts, bounds: scene.meshes.bounds)
         return zip(parts, exploded).map {
-            ($0.name, ExplodedView.solid(of: $0.item, named: $0.name, bounds: renderer.bounds(of: $0.item.mesh)),
-             ExplodedView.solid(of: $1.item, named: $1.name, bounds: renderer.bounds(of: $1.item.mesh)),
+            ($0.name, ExplodedView.solid(of: $0.item, named: $0.name, bounds: scene.meshes.bounds(of: $0.item.mesh)),
+             ExplodedView.solid(of: $1.item, named: $1.name, bounds: scene.meshes.bounds(of: $1.item.mesh)),
              $1.item.matrix.columns.2.z / $0.item.matrix.columns.2.z)
         }
     }
@@ -47,10 +47,10 @@ import simd
 
     /// The whole machine fully apart, every plate and cover shown: each part as assembled and as
     /// moved, by name (the first of a name).
-    static func apart(_ scene: MechanismScene, _ renderer: FrameRenderer, options: ReconstructionOptions = .standard,
+    static func apart(_ scene: MechanismScene, options: ReconstructionOptions = .standard,
                       amount: Double = 1) -> (assembled: [ScenePart], apart: [ScenePart]) {
         let assembled = scene.shownParts(at: later, plates: Set(Plate.allCases), options: options, exploded: .assembled)
-        return (assembled, ExplodedView(amount: amount).parts(assembled, bounds: renderer.bounds))
+        return (assembled, ExplodedView(amount: amount).parts(assembled, bounds: scene.meshes.bounds))
     }
 
     /// Every part drawn at 0 is exactly where it is assembled.
@@ -71,7 +71,7 @@ import simd
             for moment in [Epoch.moment, Self.later] {
                 for train in [nil] + Trains.Output.allCases.filter({ $0.isFitted(options) }) {
                     let label = "\(train?.rawValue ?? "all"), \(options.moonPhase), \(options.calendarRing)"
-                    let shapes = Self.shapes(scene, renderer, at: moment, options: options, train: train, amount: 1)
+                    let shapes = Self.shapes(scene, at: moment, options: options, train: train, amount: 1)
 
                     let after = ExplodedView.Depths(layers: shapes.map(\.after).filter(Self.isLayer), amount: 0)
                     let before = ExplodedView.Depths(layers: shapes.map(\.before).filter(Self.isLayer), amount: 0)
@@ -118,7 +118,7 @@ import simd
     @Test func noPartJumpsAsTheDateRuns() throws {
         let (renderer, scene) = try SharedScene.get()
         func span(_ part: ScenePart) -> ClosedRange<Double> {
-            switch ExplodedView.shape(of: part.item, named: part.name, bounds: renderer.bounds(of: part.item.mesh)) {
+            switch ExplodedView.shape(of: part.item, named: part.name, bounds: scene.meshes.bounds(of: part.item.mesh)) {
             case .layer(let r), .joining(let r): r
             case .crosswise(let z): z...z
             }
@@ -153,8 +153,8 @@ import simd
     @Test func halfwayIsHalfway() throws {
         let (renderer, scene) = try SharedScene.get()
         let parts = scene.parts(at: Self.later, plates: Set(Plate.allCases), options: .standard, train: nil)
-        let half = ExplodedView(amount: 0.5).parts(parts, bounds: renderer.bounds)
-        let full = ExplodedView(amount: 1).parts(parts, bounds: renderer.bounds)
+        let half = ExplodedView(amount: 0.5).parts(parts, bounds: scene.meshes.bounds)
+        let full = ExplodedView(amount: 1).parts(parts, bounds: scene.meshes.bounds)
         for (p, (h, f)) in zip(parts, zip(half, full)) {
             let (z0, zh, z1) = (p.item.matrix.columns.3.z, h.item.matrix.columns.3.z, f.item.matrix.columns.3.z)
             #expect(abs(zh - (z0 + z1) / 2) < 1e-3, "\(p.name)")
@@ -170,7 +170,7 @@ import simd
         let saros = scene.shownParts(at: Self.later, plates: Set(Plate.allCases), train: .saros, exploded: apart)
         let names = Set(saros.map(\.name))
         func depth(_ parts: [ScenePart]) -> Double {
-            let spans = parts.compactMap { Self.span(ExplodedView.shape(of: $0.item, named: $0.name, bounds: renderer.bounds(of: $0.item.mesh))) }
+            let spans = parts.compactMap { Self.span(ExplodedView.shape(of: $0.item, named: $0.name, bounds: scene.meshes.bounds(of: $0.item.mesh))) }
             return spans.map(\.upperBound).max()! - spans.map(\.lowerBound).min()!
         }
         #expect(depth(saros) < depth(whole.filter { names.contains($0.name) }))
@@ -183,17 +183,17 @@ import simd
         let (renderer, scene) = try SharedScene.get()
         for options in Self.optionSets {
             let parts = scene.parts(at: Self.later, plates: Set(Plate.allCases), options: options, train: nil)
-            let shapes = Dictionary(parts.map { ($0.name, ExplodedView.shape(of: $0.item, named: $0.name, bounds: renderer.bounds(of: $0.item.mesh))) },
+            let shapes = Dictionary(parts.map { ($0.name, ExplodedView.shape(of: $0.item, named: $0.name, bounds: scene.meshes.bounds(of: $0.item.mesh))) },
                                     uniquingKeysWith: { first, _ in first })
             for part in parts {
-                guard case .crosswise = ExplodedView.shape(of: part.item, named: part.name, bounds: renderer.bounds(of: part.item.mesh)) else { continue }
+                guard case .crosswise = ExplodedView.shape(of: part.item, named: part.name, bounds: scene.meshes.bounds(of: part.item.mesh)) else { continue }
                 let anchor = ExplodedView.anchors[part.name]
                 #expect(anchor != nil, "\(part.name) has no anchor")
                 if let anchor, case .layer = shapes[anchor] {} else { #expect(Bool(false), "\(part.name)'s anchor \(anchor ?? "") isn't a layer part") }
             }
         }
         let moon = scene.shownParts(at: Self.later, plates: Set(Plate.allCases), train: .moon, exploded: .assembled)
-        let apart = ExplodedView(amount: 1).parts(moon, bounds: renderer.bounds)
+        let apart = ExplodedView(amount: 1).parts(moon, bounds: scene.meshes.bounds)
         func lift(_ name: String, from anchor: String, in parts: [ScenePart]) -> Float {
             parts.first { $0.name == name }!.item.matrix.columns.3.z - parts.first { $0.name == anchor }!.item.matrix.columns.3.z
         }
@@ -219,7 +219,7 @@ import simd
     @Test func spiralPointerBracketsMoveWholeWithTheirPointers() throws {
         let (renderer, scene) = try SharedScene.get()
         let assembled = scene.shownParts(at: Self.later, plates: Set(Plate.allCases), exploded: .assembled)
-        let apart = ExplodedView(amount: 1).parts(assembled, bounds: renderer.bounds)
+        let apart = ExplodedView(amount: 1).parts(assembled, bounds: scene.meshes.bounds)
         func z(_ name: String, in parts: [ScenePart]) -> Float { parts.first { $0.name == name }!.item.matrix.columns.3.z }
         for spiral in [BackDialLayout.metonic, BackDialLayout.saros] {
             let bracket = Connections.pointerBracket(spiral.name), pointer = Connections.pointer(spiral.name)
@@ -236,7 +236,7 @@ import simd
     /// Dial Plate and the Back Cover, the molding with the Front Cover.
     @Test func wallsStayAndEveryPlateTakesWhatHoldsIt() throws {
         let (renderer, scene) = try SharedScene.get()
-        let (assembled, apart) = Self.apart(scene, renderer)
+        let (assembled, apart) = Self.apart(scene)
         func z(_ name: String, _ parts: [ScenePart]) -> Float { parts.first { $0.name == name }!.item.matrix.columns.3.z }
         for name in ["case", "a1", "crank axle"] {
             #expect(z(name, apart) == z(name, assembled), "\(name) stays")
@@ -267,14 +267,14 @@ import simd
         let (renderer, scene) = try SharedScene.get()
         let wood: Set = ["case", "Back Plate ledge", "Main Plate batten", "Parapegma rail"]
         for amount in [ExplodedView.boltsBackBy, 0.3, 1] {
-            let (assembled, apart) = Self.apart(scene, renderer, amount: amount)
+            let (assembled, apart) = Self.apart(scene, amount: amount)
             func moved(_ name: String) -> Double {
                 Double(apart.first { $0.name == name }!.item.matrix.columns.3.z - assembled.first { $0.name == name }!.item.matrix.columns.3.z)
             }
             let before = CoverClearanceTests.wood(), after = CoverClearanceTests.wood(moved: moved)
             var compared = 0
             for (was, now) in zip(assembled, apart) where !wood.contains(was.name) {
-                let a = CoverClearanceTests.sweptBox(was, renderer), b = CoverClearanceTests.sweptBox(now, renderer)
+                let a = CoverClearanceTests.sweptBox(was, scene.meshes), b = CoverClearanceTests.sweptBox(now, scene.meshes)
                 for (old, new) in zip(before, after) {
                     let wasIn = old.depth(in: a), isIn = new.depth(in: b)
                     compared += 1
@@ -299,7 +299,7 @@ import simd
     /// plate's slots, with the back plate.
     @Test func backGearsComeApartInTheDiagramsRows() throws {
         let (renderer, scene) = try SharedScene.get()
-        let (assembled, apart) = Self.apart(scene, renderer)
+        let (assembled, apart) = Self.apart(scene)
         func moved(_ name: String) throws -> Double {
             let i = try #require(assembled.firstIndex { $0.name == name }, "\(name) isn't drawn")
             return Double(apart[i].item.matrix.columns.3.z - assembled[i].item.matrix.columns.3.z)
@@ -342,9 +342,9 @@ import simd
     /// fork going with the bar (the other).
     @Test func stubsKeepTheirLengthAndSpokeDsBlockHoldsNoLayerTogether() throws {
         let (renderer, scene) = try SharedScene.get()
-        let (assembled, apart) = Self.apart(scene, renderer)
+        let (assembled, apart) = Self.apart(scene)
         func box(_ name: String, _ parts: [ScenePart]) throws -> (min: SIMD3<Double>, max: SIMD3<Double>) {
-            CoverClearanceTests.box(try #require(parts.first { $0.name == name }, "\(name) isn't drawn"), renderer)
+            CoverClearanceTests.box(try #require(parts.first { $0.name == name }, "\(name) isn't drawn"), scene.meshes)
         }
         for arbor in [Connections.arbor("Mercury 40"), Connections.arbor("Mercury 20")] {
             let was = try box(arbor, assembled).max.z - box("Strap", assembled).max.z
@@ -440,7 +440,7 @@ import simd
             var item = part.item
             item.matrix = matrix_identity_float4x4
             item.matrix.columns.3.z = 50
-            #expect(ExplodedView.shape(of: item, named: part.name, bounds: renderer.bounds(of: item.mesh)) == .crosswise(at: 50))
+            #expect(ExplodedView.shape(of: item, named: part.name, bounds: scene.meshes.bounds(of: item.mesh)) == .crosswise(at: 50))
         }
     }
 }

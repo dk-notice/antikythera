@@ -120,7 +120,7 @@ arbors stay.
   (the fixed tube's start); `BridgeOverD1.swift`; `Connections.swift`, `Evidence.swift`
   (`mainPlate`, `frameFitting`, `d1BridgeSupport`, `lostD1Bridge`)
 - `Sources/Geometry/FrameShape.swift`; `BackPlateShape.swift` (the arbor holes)
-- `Sources/AntikytheraApp/MechanismScene.swift`, `SavedSettings.swift`, `ExplodedView.swift`
+- `Sources/Scene/MechanismScene.swift`, `Sources/AntikytheraApp/SavedSettings.swift`, `Sources/Scene/ExplodedView.swift`
   (spacers join layers); `Sources/Scene/Plate.swift` (`main`)
 
 - Tests: `FrameTests` (the plate between m1 and m2; every arbor held by it but f's; each arbor

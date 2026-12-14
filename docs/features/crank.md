@@ -91,7 +91,7 @@ overflow.
 ## Files
 
 - `Sources/Mechanism/Crank.swift`: a1, its turns, the date per turn, the parts' places and sizes
-- `Sources/AntikytheraApp/CrankParts.swift`: a1, the axle, the knob and its pin placed for a moment
+- `Sources/Scene/CrankParts.swift`: a1, the axle, the knob and its pin placed for a moment
 - `Sources/Geometry/TurnedShape.swift`: a profile spun round its axis, the knob's mesh
 - `Sources/AntikytheraApp/CrankKnob.swift`: the bar's knob
 - `Sources/Geometry/CrownGearShape.swift`: the crown gear's mesh

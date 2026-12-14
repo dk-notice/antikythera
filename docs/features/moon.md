@@ -141,8 +141,8 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   places, and where each stands at a moment), with their entries in `Connections.swift`,
   `Evidence.swift` (`phaseAnomaly`), `Trains.swift` and `GearLabel.swift`
 - `Sources/Mechanism/Readout.swift`; `Sources/AntikytheraApp/LaunchOptions.swift` (`--moon-phase`,
-  `--sun-distance`), `ControlCommand.swift` and `Viewer.swift` (`moon-phase`); `FrontDial.swift`
-  (the gears drawn in the cylinder), `TrainDrawing.swift`, `PartLabels.swift` (`optionSets`)
+  `--sun-distance`), `ControlCommand.swift` and `Viewer.swift` (`moon-phase`), `TrainDrawing.swift`;
+  `Sources/Scene/FrontDial.swift` (the gears drawn in the cylinder), `Sources/Scene/PartLabels.swift` (`optionSets`)
 
 - Tests: `MoonTests` (the pin-and-slot's swing, the start at FM1, the mean motion, the phase
   names), `MoonPhaseTests` (the differential by default; Carman & Di Cocco's half moon 3.0° from

@@ -1,9 +1,5 @@
-import Foundation
 import Geometry
 import Mechanism
-import Scene
-import Renderer
-import simd
 
 /// The design lock (step 53, docs/features/design-lock.md): one line per drawn part name, with
 /// how many pieces carry the name, the box round them where they stand, their triangles and
@@ -15,7 +11,7 @@ import simd
 /// hole changed inside the same box. The volume is what the mesh encloses, exact for a closed
 /// mesh, which every drawn mesh is (`CutawayTests/everyDrawnMeshIsClosed`).
 @MainActor
-enum DesignManifest {
+public enum DesignManifest {
     /// A setting that draws parts the default doesn't, or draws them differently: every
     /// combination of the four options that change which parts are drawn or where (the
     /// options can shift each other's parts: the front's stack rises by both the lunar ring's
@@ -60,14 +56,42 @@ enum DesignManifest {
         /// The same within the file's rounding: boxes and volume to a hundredth, counts exactly.
         func matches(_ other: Entry) -> Bool {
             pieces == other.pieces && triangles == other.triangles
-                && Swift.max(simd_reduce_max(abs(min - other.min)), simd_reduce_max(abs(max - other.max))) <= DesignManifest.slack
+                && (0..<3).allSatisfy { i in abs(min[i] - other.min[i]) <= DesignManifest.slack && abs(max[i] - other.max[i]) <= DesignManifest.slack }
                 && abs(volume - other.volume) <= Swift.max(DesignManifest.slack, abs(volume) * DesignManifest.volumeSlack)
         }
 
         var text: String {
-            func xyz(_ v: SIMD3<Double>) -> String { [v.x, v.y, v.z].map { String(format: "%.2f", $0) }.joined(separator: " ") }
-            return "\(pieces) | \(xyz(min)) | \(xyz(max)) | \(triangles) | \(String(format: "%.2f", volume))"
+            func xyz(_ v: SIMD3<Double>) -> String { [v.x, v.y, v.z].map(DesignManifest.twoPlaces).joined(separator: " ") }
+            return "\(pieces) | \(xyz(min)) | \(xyz(max)) | \(triangles) | \(DesignManifest.twoPlaces(volume))"
         }
+    }
+
+    /// A number to two decimal places exactly as C's `printf("%.2f")` writes it, which the stored
+    /// manifest was written with before step 72 moved it out of Foundation: the exact binary value
+    /// rounded, an exact half to the even hundredth (0.125 → "0.12"), and a minus sign kept on
+    /// what rounds to zero ("-0.00").
+    nonisolated static func twoPlaces(_ x: Double) -> String {
+        let sign = x.sign == .minus ? "-" : ""
+        let a = Swift.abs(x)
+        // Beyond about 10¹⁶ the hundredths overflow 128 bits; no manifest number comes near.
+        guard a.isFinite, a < 1e16 else { return "\(x)" }
+        var hundredths: UInt128 = 0
+        if a.isNormal {
+            // a = significand × 2^shift exactly; the significand times 100 fits in 60 bits.
+            let significand = UInt128(a.significandBitPattern | 1 << UInt64(Double.significandBitCount))
+            let shift = Int(a.exponent) - Double.significandBitCount
+            let scaled = significand * 100
+            if shift >= 0 {
+                hundredths = scaled << shift
+            } else if -shift < 127 {
+                let k = -shift
+                hundredths = scaled >> k
+                let rest = scaled & ((1 << k) - 1), half: UInt128 = 1 << (k - 1)
+                if rest > half || (rest == half && hundredths % 2 == 1) { hundredths += 1 }
+            }
+        }
+        let cents = hundredths % 100
+        return "\(sign)\(hundredths / 100).\(cents < 10 ? "0" : "")\(cents)"
     }
 
     /// How far a number may move before it counts as changed: a little over the file's rounding
@@ -82,11 +106,12 @@ enum DesignManifest {
 
     /// Every setting's table, in `settings`' order, measured at the epoch with every plate and
     /// cover shown. The epoch, so a train that turns wrong also moves its parts' boxes.
-    static func tables(renderer: FrameRenderer, scene: MechanismScene) -> [Table] {
-        var meshes: [MeshHandle: (triangles: Int, volume: Double)] = [:]
+    static func tables(scene: MechanismScene) -> [Table] {
+        let meshes = scene.meshes
+        var known: [MeshHandle: (triangles: Int, volume: Double)] = [:]
         func measure(_ handle: MeshHandle) -> (triangles: Int, volume: Double) {
-            if let known = meshes[handle] { return known }
-            let mesh = renderer.uploadedMesh(handle)
+            if let measured = known[handle] { return measured }
+            let mesh = meshes[handle]
             var volume = 0.0
             for t in stride(from: 0, to: mesh.indices.count, by: 3) {
                 let a = SIMD3<Double>(mesh.positions[Int(mesh.indices[t])])
@@ -95,7 +120,7 @@ enum DesignManifest {
                 volume += dot(a, cross(b, c)) / 6
             }
             let measured = (mesh.triangleCount, volume)
-            meshes[handle] = measured
+            known[handle] = measured
             return measured
         }
         return settings.map { setting in
@@ -104,19 +129,19 @@ enum DesignManifest {
                                     restored: true, lettering: setting.lettering) {
                 // The box of the mesh's own box where it stands: a turned part's is a little
                 // larger than its own, the same at every run.
-                let own = renderer.bounds(of: part.item.mesh)
+                let own = meshes.bounds(of: part.item.mesh)
                 let corners = (0..<8).map { i -> SIMD3<Double> in
                     let p = SIMD3(i & 1 == 0 ? own.min.x : own.max.x, i & 2 == 0 ? own.min.y : own.max.y, i & 4 == 0 ? own.min.z : own.max.z)
-                    let q = part.item.matrix * SIMD4(p, 1)
+                    let q = part.item.transform * SIMD4(p, 1)
                     return SIMD3<Double>(SIMD3(q.x, q.y, q.z))
                 }
-                let low = corners.dropFirst().reduce(corners[0]) { simd_min($0, $1) }
-                let high = corners.dropFirst().reduce(corners[0]) { simd_max($0, $1) }
+                let low = corners.dropFirst().reduce(corners[0]) { pointwiseMin($0, $1) }
+                let high = corners.dropFirst().reduce(corners[0]) { pointwiseMax($0, $1) }
                 let (triangles, volume) = measure(part.item.mesh)
                 if var entry = table[part.name] {
                     entry.pieces += 1
-                    entry.min = simd_min(entry.min, low)
-                    entry.max = simd_max(entry.max, high)
+                    entry.min = pointwiseMin(entry.min, low)
+                    entry.max = pointwiseMax(entry.max, high)
                     entry.triangles += triangles
                     entry.volume += volume
                     table[part.name] = entry
@@ -134,6 +159,11 @@ enum DesignManifest {
         # name | pieces | box min x y z | box max x y z | triangles | volume
         # Millimeters and mm³. The first section lists every part; each later one only what differs from it.
         """
+
+    /// The manifest of `scene` as text, as `--design-manifest` prints it.
+    public static func text(of scene: MechanismScene) -> String {
+        text(tables(scene: scene))
+    }
 
     /// The manifest as text: the first setting in full, each other only where it differs.
     static func text(_ tables: [Table]) -> String {
@@ -165,7 +195,7 @@ enum DesignManifest {
                 sections.append((String(line.dropFirst(3)), [:], []))
                 continue
             }
-            let fields = line.components(separatedBy: " | ")
+            let fields = line.split(separator: " | ", omittingEmptySubsequences: false).map(String.init)
             guard !sections.isEmpty, let name = fields.first else { return nil }
             if fields.count == 2, fields[1] == "not drawn" {
                 sections[sections.count - 1].gone.insert(name)

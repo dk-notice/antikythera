@@ -17,9 +17,9 @@ import Scene
         let onTheCT: [(foot: Double, rivets: [Double])] = [
             (76.4, [68.6, 73.6]), (72.4, [69.2]), (81.0, [73.6, 77.2]), (78.0, [68.4, 74.4]),
         ]  // [PAK2018], step 51: at 303.5°, 66.5°, 116° and 234°
-        let (renderer, scene) = try SharedScene.get()
+        let scene = try SharedScene.get().scene
         let drawn = scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: .standard)
-            .filter { $0.name == "b1 bracket" }.map { renderer.uploadedMesh($0.item.mesh).positions }
+            .filter { $0.name == "b1 bracket" }.map { scene.meshes[$0.item.mesh].positions }
         #expect(drawn.count == onTheCT.count)
         let plate = Float(BackLayout.mainPlateFront)
         for bracket in drawn {

@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import AntikytheraApp
+@testable import Scene
 
 /// The design lock (step 53, docs/features/design-lock.md).
 @MainActor @Suite struct DesignLockTests {
@@ -14,8 +14,8 @@ import Testing
     /// under every setting that changes what is drawn, so no part moves, grows or changes shape
     /// unnoticed. A failure lists each changed part, old and new, and writes the drawn model's
     /// manifest to build/design-manifest.txt: replace the stored one only after the owner has
-    /// seen the list and agreed (CLAUDE.md, "Fidelity"). Over a second: seventeen settings measured,
-    /// each mesh read back from the GPU once.
+    /// seen the list and agreed (CLAUDE.md, "Fidelity"). Seventeen settings measured, with no GPU
+    /// (since step 72: the meshes are Scene's own).
     @Test func theDrawnModelMatchesTheApprovedManifest() throws {
         // A setting that changes which parts are drawn but isn't in the manifest would leave its
         // parts unlocked.
@@ -23,8 +23,7 @@ import Testing
             #expect(DesignManifest.settings.contains { $0.options == options && $0.lettering == .greek },
                     "PartLabels.optionSets has a setting DesignManifest.settings lacks: \(options)")
         }
-        let (renderer, scene) = try SharedScene.get()
-        let drawn = DesignManifest.tables(renderer: renderer, scene: scene)
+        let drawn = DesignManifest.tables(scene: try MechanismScene())
         let text = DesignManifest.text(drawn)
         let storedText = try? String(contentsOf: Self.stored, encoding: .utf8)
         let stored = storedText.flatMap(DesignManifest.tables(from:))
@@ -84,5 +83,17 @@ import Testing
         // Changed in the default only: the other settings draw what they always did, so nothing more.
         #expect(listed.count == 3, "\(listed)")
         #expect(DesignManifest.differences(stored: stored, drawn: stored).isEmpty)
+    }
+
+    /// The manifest writes its numbers as C's `printf("%.2f")` did before step 72 took it out of
+    /// Foundation, so the stored file reads the same: exact halves to the even hundredth, a
+    /// minus kept on what rounds to zero, and values from a manifest's range.
+    @Test func numbersAreWrittenAsPrintfWroteThem() {
+        let halves = (0..<400).map { Double($0) / 8 }  // 0.125, 0.375 …: exact ties
+        let samples = halves + [0, 1e-300, 0.004999, 0.005, 0.015, 0.025, 1.005, 2.675, 99.995, 123456.785, 3_000_000.125]
+            + (0..<2000).map { Double($0) * 0.3711 - 300 }
+        for x in samples + samples.map(-) {
+            #expect(DesignManifest.twoPlaces(x) == String(format: "%.2f", x), "\(x)")
+        }
     }
 }

@@ -170,7 +170,7 @@ first time that language is drawn ([english-lettering.md](english-lettering.md))
 - `Sources/Mechanism/InscriptionLetter.swift`: reading a typed line into letters' places, shared
   with the Back Cover Inscription ([back-cover-inscription.md](back-cover-inscription.md)), the
   Front Cover Inscription and the Parapegma Inscription
-- `Sources/AntikytheraApp/MechanismScene.swift`: the engraved letters on the back plate, in
+- `Sources/Scene/MechanismScene.swift`: the engraved letters on the back plate, in
   each language
 - `Sources/AntikytheraApp/LayoutDrawing.swift`: the letters in the `--layout` drawing
 - `Sources/Mechanism/Connections.swift`: the part's entry

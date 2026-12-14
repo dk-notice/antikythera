@@ -119,9 +119,9 @@ Plate and its ring, so from either face the plate or the ring covers them: hide 
   which trains are hypothetical.
 - `Sources/AntikytheraApp/TrainListing.swift`: the `--train` text, its rows (which the flat
   drawing reuses) and the labels.
-- `Sources/AntikytheraApp/MechanismScene.swift`, `Viewer.swift`, `ControlCommand.swift`,
-  `LaunchOptions.swift`, `AntikytheraMain.swift`, `Movie.swift`, `SavedSettings.swift` (the train
-  not kept), `SettingsPanel.swift` (`TrainPicker`), `AntikytheraApp.swift` (View →
+- `Sources/Scene/MechanismScene.swift`, `Sources/AntikytheraApp/Viewer.swift`, `Sources/AntikytheraApp/ControlCommand.swift`,
+  `Sources/AntikytheraApp/LaunchOptions.swift`, `Sources/AntikytheraApp/AntikytheraMain.swift`, `Sources/AntikytheraApp/Movie.swift`, `Sources/AntikytheraApp/SavedSettings.swift` (the train
+  not kept), `Sources/AntikytheraApp/SettingsPanel.swift` (`TrainPicker`), `Sources/AntikytheraApp/AntikytheraApp.swift` (View →
   Show Train).
 
 - Tests: `TrainsTests` (`endsAtTheRateTheModelGives`: each output's turns, link by link, at the

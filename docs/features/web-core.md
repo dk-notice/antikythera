@@ -80,9 +80,9 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
 - The probe prints the default options only. Re-anchoring needs the App's `Anchoring`, which
   step 73's exports take over.
 - Mechanism, ModernSky, Geometry (since step 70) and Scene (since step 71) build without
-  Foundation or `simd`; only Mechanism and ModernSky are built to WebAssembly so far (Geometry
-  and Scene from step 73). Scene holds the materials, the camera and the views' choices; the
-  parts' placing joins it at step 72.
+  Foundation or `simd`; only Mechanism and ModernSky run in WebAssembly so far. Scene, with
+  Geometry, was built to WebAssembly by hand at step 72 and compiled; nothing runs it there
+  until step 73, and no test builds it.
 - Load times are estimates from size and a local fetch, not a measurement over a real network.
 
 ## Decisions
@@ -101,13 +101,25 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
   `Package.swift` gains no target and `ArchitectureTests`' folder check is untouched.
 - **Scene, a sixth module** (step 71; split in two, recommended, owner OK'd, 2026-12-14): what
   is drawn, between Geometry and the Renderer. Its own `Transform` stores the sixteen Floats of
-  a part's place and is copied to and from Apple's `simd_float4x4` exactly; until step 72 every
-  transform is still built with `simd` in the App, so no part moves by a bit. The camera's
+  a part's place and is copied to and from Apple's `simd_float4x4` exactly. The camera's
   matrices stay in the Renderer (`CameraMatrices.swift`), as their depth range is Metal's.
 - **The cut's normals through Geometry's `normalize`** (step 71), not Apple's: in a quarter
   cutaway seen from the side, 313 of 480,000 pixels along edges lying on the cut plane changed,
   by up to 34 of 255, and no test's tolerance noticed. Matching Apple's last bit would mean
-  copying its chip's square-root estimate; step 72's turns face the same choice.
+  copying its chip's square-root estimate.
+- **The parts placed in Scene** (step 72): every part's place for a moment, the exploded view,
+  the labels and the design manifest moved from the App, so the web version places the same
+  parts with the same code. Scene builds every mesh into a numbered list (`MeshList`); the Mac's
+  renderer copies what was added since its last frame to the GPU, so a handle names the same
+  mesh on both sides, and anything that measures meshes (the manifest, the exploded view, the
+  labels) needs no GPU. `--design-manifest` now builds no renderer at all.
+- **Apple's turns to the last bit** (step 72): `Transform`'s turns and products copy `simd`'s
+  header formulas with the multiply-adds Apple's compiler fuses, found once by comparing 20,000
+  random quaternions entry by entry; plain Swift arithmetic differed in about 40% of turns.
+  `TransformTests` holds it on the Mac: 1,457 angles about each axis, their products and a point
+  carried, bit for bit. With them, ten `--render` pictures (front, back, side, exploded, cutaway, labels,
+  English, evidence, one train, Carman & Di Cocco with Wright's cylinder) and the design manifest
+  came out byte for byte as before the move. The inverse (`PartLabels` only) is our own.
 - **Toolchain:** the open-source Swift 6.4.2 through swiftly, the version Xcode 27.2 ships,
   with swift.org's WebAssembly SDK for the same version (step 68). Xcode's `swift` stays the
   default, so `scripts/test.sh` is unaffected.

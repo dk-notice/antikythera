@@ -1,8 +1,5 @@
 import Geometry
 import Mechanism
-import Scene
-import Renderer
-import simd
 
 /// The five back pointers, placed for a moment: each small dial's pointer turning on its axis,
 /// and each spiral pointer with its guiding pin in the slot, at the turn its reading is in
@@ -15,7 +12,7 @@ import simd
 /// at `SpiralPointerFixing`'s heights from the plate, the bars well behind the small pointers,
 /// their tips turned down to the plate and their pins reaching into the slot to its middle.
 @MainActor
-struct BackDialPointers {
+public struct BackDialPointers {
     static let plateBack = BackLayout.backPlateBack
     static let gap = 0.3  // chosen: not published (step 5b)
 
@@ -35,21 +32,21 @@ struct BackDialPointers {
     private let bracket: MeshHandle
     private let bracketPin: MeshHandle
 
-    init(renderer: FrameRenderer) throws {
+    init(meshes: MeshList) throws {
         small = try BackDialLayout.subsidiaryDials.map { dial in
-            (dial, try renderer.upload(PointerShape.smallMesh(size: BackDialLayout.pointerSize(of: dial),
+            (dial, try meshes.add(PointerShape.smallMesh(size: BackDialLayout.pointerSize(of: dial),
                                                               tail: BackDialLayout.smallPointerTail,
                                                               hubRadius: BackDialLayout.smallPointerHubRadius)))
         }
-        spiral = try renderer.upload(PointerShape.spiralMesh(size: BackDialLayout.spiralPointer,
+        spiral = try meshes.add(PointerShape.spiralMesh(size: BackDialLayout.spiralPointer,
                                                              pinWidth: SpiralPointerFixing.guidingPinWidth,
                                                              pinDepth: SpiralPointerFixing.guidingPinDepth))
         shaftEnds = try Dictionary(uniqueKeysWithValues: [BackDialLayout.metonic, BackDialLayout.saros].map {
-            ($0.axis, try renderer.upload(SpiralPointerFixingShape.shaftEnd(onAxis: $0.axis)))
+            ($0.axis, try meshes.add(SpiralPointerFixingShape.shaftEnd(onAxis: $0.axis)))
         })
-        headCap = try renderer.upload(SpiralPointerFixingShape.headCap())
-        bracket = try renderer.upload(SpiralPointerFixingShape.bracket())
-        bracketPin = try renderer.upload(SpiralPointerFixingShape.pin())
+        headCap = try meshes.add(SpiralPointerFixingShape.headCap())
+        bracket = try meshes.add(SpiralPointerFixingShape.bracket())
+        bracketPin = try meshes.add(SpiralPointerFixingShape.pin())
     }
 
     func items(at moment: Moment, options: ReconstructionOptions) -> [ScenePart] {
@@ -81,7 +78,7 @@ struct BackDialPointers {
 
     /// A pointer's mesh (pointing +y unturned) turned to a dial angle, degrees clockwise from 12
     /// seen from the back, which is anticlockwise seen from the front, and moved to `point`.
-    static func placed(_ point: PlanePoint, z: Double, dialAngle: Double) -> simd_float4x4 {
+    static func placed(_ point: PlanePoint, z: Double, dialAngle: Double) -> Transform {
         MechanismScene.placed(SIMD3(Float(point.x), Float(point.y), Float(z)), turnedBy: -dialAngle * .pi / 180)
     }
 }

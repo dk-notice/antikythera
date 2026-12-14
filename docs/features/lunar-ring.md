@@ -118,7 +118,7 @@ Dragon Hand fitted, else the mean Sun's (step 16a); its train isn't drawn, so no
 - `Sources/Mechanism/ReconstructionOptions.swift` (`calendarRing`), `FrontDials.swift`
   (`lunarDayPointer`), `FrontDialLayout.swift` (marks, names and holes by ring kind, the pointer's
   size).
-- `Sources/Geometry/FrontScalesShape.swift`; `Sources/AntikytheraApp/FrontDial.swift`.
+- `Sources/Geometry/FrontScalesShape.swift`; `Sources/Scene/FrontDial.swift`.
 - `Sources/AntikytheraApp/LaunchOptions.swift` (`--calendar-ring`), `ControlCommand.swift` and
   `Viewer.swift` (`calendar-ring`), `AntikytheraApp.swift` (the orange line);
   `Sources/Mechanism/Readout.swift`.

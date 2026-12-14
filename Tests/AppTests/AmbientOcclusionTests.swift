@@ -73,13 +73,14 @@ import Renderer
     @Test func darkeningFallsAtTheFootOfAWall() throws {
         // A renderer of its own: the shared one is only read (`SharedScene`).
         let renderer = try FrameRenderer()
-        let plate = try renderer.upload(PlateShape.mesh(minX: -60, maxX: 60, minY: -60, maxY: 60, thickness: 2))
-        let block = try renderer.upload(PlateShape.mesh(minX: -15, maxX: 15, minY: -15, maxY: 15, thickness: 3))
+        let meshes = MeshList()
+        let plate = try meshes.add(PlateShape.mesh(minX: -60, maxX: 60, minY: -60, maxY: 60, thickness: 2))
+        let block = try meshes.add(PlateShape.mesh(minX: -15, maxX: 15, minY: -15, maxY: 15, thickness: 3))
         let matte = Material.metal(Material.linear(fromSRGB: [0.74, 0.52, 0.30]), roughness: 0.6)
         let distance: Float = 400, side = 320
         let camera = Camera(position: [0, 0, distance], target: .zero, fieldOfView: Float(OrbitCamera.fieldOfView), near: 1, far: 2000)
         func picture(occlusion: Bool) throws -> OffscreenImage {
-            var drawn = RenderScene(camera: camera, items: [
+            var drawn = RenderScene(meshes: meshes, camera: camera, items: [
                 DrawItem(mesh: plate, transform: matrix_identity_float4x4, material: matte),
                 DrawItem(mesh: block, transform: simd_float4x4(columns: ([1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 2.5, 1])), material: matte),
             ])

@@ -6,7 +6,7 @@ import simd
 
 /// Draws frames with Metal (the Metal 3 API: `MTLCommandQueue` and `MTLCommandBuffer`; see
 /// CLAUDE.md, "Architecture"). Owns the device, the command queue, the shader pipelines and the
-/// uploaded meshes, and draws a `RenderScene` into any texture: a window's drawable or an
+/// GPU's copy of the scene's meshes (Scene's `MeshList`), and draws a `RenderScene` into any texture: a window's drawable or an
 /// offscreen image.
 ///
 /// Adapted from Lepine's `FrameRenderer`: its studio-lit picture, with its screen-space ambient
@@ -69,10 +69,11 @@ public final class FrameRenderer {
     public func letGoOfShadowMaps() {
         shadowMaps = nil
     }
+    /// The GPU's copy of a scene's `MeshList`, in its order, so a handle indexes both; and the
+    /// list it copies, held so its address can't be reused by another list while remembered. A
+    /// frame from another list (a test's own scene, say) starts the copy anew.
     private var meshes: [GPUMesh] = []
-    /// Each uploaded mesh's box in its own frame, by handle (`bounds(of:)`).
-    private var meshBounds: [(min: SIMD3<Float>, max: SIMD3<Float>)] = []
-    private var meshReaches: [Float] = []
+    private var copied: MeshList?
     /// The resolved high-range image for each target size in use, reused frame to frame.
     private var resolvedTargets: [SIMD2<Int>: MTLTexture] = [:]
     /// The sum of a supersampled picture's passes, by target size.
@@ -133,36 +134,18 @@ public final class FrameRenderer {
         self.occlusion = try ScreenSpaceOcclusion(device: device, library: library)
     }
 
-    /// Copies a mesh to the GPU once; draw it by its handle in any later frame.
-    public func upload(_ mesh: Mesh) throws -> MeshHandle {
-        meshes.append(try GPUMesh(mesh, device: device))
-        meshReaches.append(mesh.positions.reduce(0) { max($0, simd_length(SIMD2($1.x, $1.y))) })
-        meshBounds.append(mesh.positions.dropFirst().reduce((mesh.positions[0], mesh.positions[0])) {
-            (simd_min($0.0, $1), simd_max($0.1, $1))
-        })
-        return MeshHandle(index: meshes.count - 1)
-    }
-
-    /// The smallest box round a mesh, in its own frame (millimeters): the exploded view
-    /// (step 19a) works out from it how deep each part is.
-    public func bounds(of handle: MeshHandle) -> (min: SIMD3<Float>, max: SIMD3<Float>) {
-        meshBounds[handle.index]
-    }
-
-    /// How far a mesh reaches from its own z axis (millimeters): the circle a part sweeps as it
-    /// turns about that axis, which its box overstates at the corners (step 44, the check of
-    /// the turning parts against the case).
-    public func reach(of handle: MeshHandle) -> Float {
-        meshReaches[handle.index]
-    }
-
-    /// Every mesh uploaded so far, by handle.
-    public var uploadedHandles: [MeshHandle] { meshes.indices.map { MeshHandle(index: $0) } }
-
-    /// A mesh read back from its GPU buffers, as uploaded: for checks such as the cutaway's need
-    /// for closed meshes (step 19b). Slow; not for drawing.
-    public func uploadedMesh(_ handle: MeshHandle) -> Mesh {
-        meshes[handle.index].readBack()
+    /// Copies to the GPU the meshes added to `list` since the last frame (step 72): each mesh
+    /// is copied once, when it is first drawn, and drawn by its handle from then on.
+    private func catchUp(with list: MeshList) throws {
+        if copied !== list {
+            meshes = []
+            copied = list
+            // The shadow maps are kept by mesh index, which names another mesh in another list.
+            shadowMaps = nil
+        }
+        while meshes.count < list.count {
+            meshes.append(try GPUMesh(list[MeshHandle(index: meshes.count)], device: device))
+        }
     }
 
     /// Draws `scene` into `target` (of `colorPixelFormat`) and commits it; with a `drawable`,
@@ -185,6 +168,7 @@ public final class FrameRenderer {
                             drawable: MTLDrawable? = nil, passes: Int = 1,
                             completed: (@Sendable (RendererError?) -> Void)? = nil) throws -> MTLCommandBuffer {
         precondition(passes >= 1, "a picture needs at least one pass")
+        try catchUp(with: scene.meshes)
         for item in scene.items {
             let problems = item.material.problems
             guard problems.isEmpty else { throw RendererError.badMaterial(problems.joined(separator: "; ")) }
@@ -331,7 +315,7 @@ public final class FrameRenderer {
     /// (which may stretch it along z, in the exploded view).
     private func spheres(of scene: RenderScene) -> [(center: SIMD3<Float>, radius: Float)] {
         scene.items.map { item in
-            let box = meshBounds[item.mesh.index]
+            let box = scene.meshes.bounds(of: item.mesh)
             let corners = (0..<8).map { i -> SIMD3<Float> in
                 let corner = SIMD3(i & 1 == 0 ? box.min.x : box.max.x, i & 2 == 0 ? box.min.y : box.max.y,
                                    i & 4 == 0 ? box.min.z : box.max.z)

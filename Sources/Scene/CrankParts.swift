@@ -1,8 +1,5 @@
 import Geometry
 import Mechanism
-import Scene
-import Renderer
-import simd
 
 /// The crank as drawn: the crown gear a1 at b1's 3 o'clock with its teeth towards b1's center, the
 /// axle out of the box's right side, and the knob on its end, all turning with a1
@@ -13,7 +10,7 @@ import simd
 /// wood, or pale bronze as the setting has it, pale as hypothetical (CLAUDE.md, "Code style for this project"), and so is
 /// its pin (`ReconstructionOptions.KnobMaterial`, step 48).
 @MainActor
-struct CrankParts {
+public struct CrankParts {
     private let a1: MeshHandle, axle: MeshHandle, axleEnd: MeshHandle, knob: MeshHandle, knobPin: MeshHandle
 
     /// a1: Price's block with the toothed band standing proud of its inner face and the
@@ -32,8 +29,8 @@ struct CrankParts {
     /// a1's flat back face, away from b1, for its label (step 20b): its teeth stand on its front.
     let gearFaces: [GearLabels.Face]
 
-    init(renderer: FrameRenderer) throws {
-        a1 = try renderer.upload(Self.a1Mesh)
+    init(meshes: MeshList) throws {
+        a1 = try meshes.add(Self.a1Mesh)
         // The label keeps off the socket and the axle's end in it, corner to corner.
         let socket = Crank.socket
         let corner = (socket.short * socket.short + socket.long * socket.long).squareRoot() / 2
@@ -41,11 +38,11 @@ struct CrankParts {
         a1Face.faces = [true]
         gearFaces = [a1Face]
         let span = Crank.axleSpan
-        axle = try renderer.upload(ShaftShape.mesh(radius: Crank.axleRadius, length: span.upperBound - span.lowerBound))
-        axleEnd = try renderer.upload(PlateShape.mesh(minX: -socket.short / 2, maxX: socket.short / 2,
+        axle = try meshes.add(ShaftShape.mesh(radius: Crank.axleRadius, length: span.upperBound - span.lowerBound))
+        axleEnd = try meshes.add(PlateShape.mesh(minX: -socket.short / 2, maxX: socket.short / 2,
                                                       minY: -socket.long / 2, maxY: socket.long / 2, thickness: Crank.a1.thickness))
-        knob = try renderer.upload(Self.knobMesh)
-        knobPin = try renderer.upload(ShaftShape.crosswise(radius: Crank.knobPinRadius,
+        knob = try meshes.add(Self.knobMesh)
+        knobPin = try meshes.add(ShaftShape.crosswise(radius: Crank.knobPinRadius,
                                                            length: 2 * (Crank.knobNeckRadius + Crank.knobPinProud)))
     }
 
@@ -55,12 +52,12 @@ struct CrankParts {
     /// a1's teeth rising towards +z and tooth 0 at +y; so a turn counterclockwise about its own z
     /// is clockwise seen from the right, as `Crank.angle` counts, and with a1 unturned tooth 24 is
     /// at the bottom, where the teeth meet b1's.
-    nonisolated static func placement(out: Double, along: Double = 0, at moment: Moment) -> simd_float4x4 {
-        let facingB1 = simd_float4x4(columns: (SIMD4(0, -1, 0, 0), SIMD4(0, 0, 1, 0), SIMD4(-1, 0, 0, 0), SIMD4(0, 0, 0, 1)))
-        let spin = simd_float4x4(simd_quatf(angle: Float(Crank.angle(at: moment)), axis: [0, 0, 1]))
+    nonisolated static func placement(out: Double, along: Double = 0, at moment: Moment) -> Transform {
+        let facingB1 = Transform(columns: (SIMD4(0, -1, 0, 0), SIMD4(0, 0, 1, 0), SIMD4(-1, 0, 0, 0), SIMD4(0, 0, 0, 1)))
+        let spin = Transform(turn: Float(Crank.angle(at: moment)), about: [0, 0, 1])
         var place = facingB1 * spin
         place.columns.3 = SIMD4(Float(out), 0, Float(Crank.a1Center.front), 1)
-        var shift = matrix_identity_float4x4
+        var shift = Transform.identity
         shift.columns.3 = SIMD4(0, 0, Float(along), 1)
         return place * shift
     }

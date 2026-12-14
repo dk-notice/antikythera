@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (step 71 done: the Scene module's foundation; step 72 next)
+Updated: 2026-12-14 (step 72 done: the parts placed in Scene; step 73 next)
 
 Last workflow retro: 2026-12-13.
 
@@ -42,11 +42,11 @@ Keeping it short without losing anything:
 - Step 70 done: both fonts' outlines baked into Geometry by `scripts/bake-fonts.sh`, the fonts
   kept unshipped in `fonts/`, the labels' as "Antikythera Labels"; Foundation and `simd` out of
   Geometry ([lettering.md](docs/features/lettering.md)).
-- Step 71 done: a sixth module, Scene, platform-neutral, holding the materials, finishes, age,
-  cut, camera, draw items (its own `Transform`) and the views' choices; `SceneTests`. Split
-  when proposed: over 3,000 lines move in all (recommended, owner OK'd, 2026-12-14); later
-  steps renumbered, batch 11 now 75–79 ([web-core.md](docs/features/web-core.md)).
-- Next: step 72, the parts placed in Scene (`docs/plan.md`, batch 10).
+- Step 71 done: Scene, a sixth module, platform-neutral; split from 72 (recommended, owner
+  OK'd, 2026-12-14) ([web-core.md](docs/features/web-core.md)).
+- Step 72 done: the parts placed in Scene, meshes in its `MeshList`; pictures and manifest
+  byte-identical ([web-core.md](docs/features/web-core.md)).
+- Next: step 73, the core in WebAssembly (`docs/plan.md`, batch 10).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work
@@ -126,7 +126,9 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 - Mechanism, ModernSky, Geometry and Scene import no Foundation, only the C library's math
   (`Darwin`, `Glibc`, `WASILibc`), so the WebAssembly build stays small (owner, 2026-12-14;
   `ArchitectureTests`); Geometry and Scene use `VectorMath` on the standard library's SIMD
-  types, not Apple's `simd`, and Scene its own `Transform`. Mechanism's numbers are written out
+  types, not Apple's `simd`, and Scene its own `Transform`, whose turns and products are Apple's
+  formulas to the last bit (`TransformTests`): a new turn or product goes through it, or pictures
+  shift by a pixel unnoticed. Mechanism's numbers are written out
   by its `Readout`, not `String(format:)`; a Scene type's text for commands stays in the App
   (`CutawayText`).
 - Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `Viewer.earliest`,
@@ -147,6 +149,8 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   descriptive one for what this project added; the scheme is in
   [connections.md](docs/features/connections.md). A gear label is also its key in the code, so a
   rename runs through every module and test.
+- Every mesh goes into the scene's `MeshList` (`MeshList.add`); the renderer copies the list
+  as it grows, so nothing uploads a mesh any other way.
 - Every drawn part carries a name from Mechanism's `Connections`, with what drives it and what
   holds it, and takes its evidence class (`Evidence`) from that entry; a new part gets an entry
   (and a source for its class), and the App decides no class of its own. A part with no driver or
@@ -165,7 +169,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 - A part's finish follows its material and its name's last word (`PartFinish`), with its axis
   along its own z: a round part not named rod, arbor, tube or hub, or built crosswise, gets
   the wrong marks, and nothing fails ([finishes.md](docs/features/finishes.md)).
-- Every mesh the scene uploads must be closed (touching closed pieces allowed), since the cutaway
+- Every mesh the scene builds must be closed (touching closed pieces allowed), since the cutaway
   draws each cut part's inside as its cut face, and every piece must face out (an outline's
   outer loop counterclockwise), or it lights as if seen from behind: a new shape or part must keep
   `CutawayTests/everyDrawnMeshIsClosed` passing.

@@ -2,24 +2,23 @@ import Foundation
 import Testing
 @testable import AntikytheraApp
 import Mechanism
-import Scene
+@testable import Scene
 import Renderer
 import simd
 
 /// The cutaway view (step 19b).
 @MainActor @Suite struct CutawayTests {
-    /// Every mesh the scene uploads is closed: one closed shell, or several touching (the drilled
+    /// Every mesh the scene builds is closed: one closed shell, or several touching (the drilled
     /// calendar ring's wedges). The cut relies on it: where a part is cut, the inside of its far
     /// wall shows through as the cut face, so a hole in a mesh would show as a hole in the cut face.
     /// And every piece faces out: an inside-out one lights as if seen from behind (the display
     /// rings' arms showed pale until 2026-12-13).
     @Test func everyDrawnMeshIsClosed() throws {
-        let renderer = try FrameRenderer()
-        let scene = try MechanismScene(renderer: renderer)
+        let scene = try MechanismScene()
         var names: [MeshHandle: String] = [:]
         // With the labels, so theirs are built and checked too (step 20b), the inscriptions'
         // restored letters (step 27e), and in each language, so the English parts' labels are
-        // built too (steps 27h, 27i, 27j). Every uploaded mesh is checked; this only names them.
+        // built too (steps 27h, 27i, 27j). Every mesh in the scene's list is checked; this only names them.
         for options in ExplodedViewTests.optionSets {
             for language in LetteringLanguage.allCases {
                 for part in scene.labeled(scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options,
@@ -30,15 +29,15 @@ import simd
             }
         }
         var open: [String] = []
-        for handle in renderer.uploadedHandles {
-            let problems = renderer.uploadedMesh(handle).edgeProblems(touchingShells: true)
+        for handle in scene.meshes.handles {
+            let problems = scene.meshes[handle].edgeProblems(touchingShells: true)
             if !problems.isEmpty {
                 open.append("\(names[handle] ?? "unnamed \(handle)"): \(problems.count) open edges, e.g. \(problems[0])")
             }
         }
         #expect(open.isEmpty, "\(open.count) open meshes:\n\(open.joined(separator: "\n"))")
-        let insideOut = renderer.uploadedHandles.compactMap { handle -> String? in
-            let pieces = renderer.uploadedMesh(handle).insideOutPieces()
+        let insideOut = scene.meshes.handles.compactMap { handle -> String? in
+            let pieces = scene.meshes[handle].insideOutPieces()
             return pieces.isEmpty ? nil : "\(names[handle] ?? "unnamed \(handle)"): \(pieces.count) pieces, e.g. \(pieces[0]) mm³"
         }
         #expect(insideOut.isEmpty, "\(insideOut.count) meshes with inside-out pieces:\n\(insideOut.joined(separator: "\n"))")
@@ -62,7 +61,7 @@ import simd
             let lift = FrontDial.lifts(lunarDay: options.calendarRing == .lunar354, dragonHand: options.dragonHand).moon
             let span = Float(FrontDial.arborBack)...Float(FrontDial.cylinderBack + lift)
             for part in scene.parts(at: Epoch.moment, plates: Set(Plate.allCases), options: options) where !fixedOnIt.contains(part.name) {
-                let mesh = renderer.uploadedMesh(part.item.mesh)
+                let mesh = scene.meshes[part.item.mesh]
                 let at = mesh.positions.map { p -> SIMD3<Float> in
                     let q = part.item.matrix * SIMD4(p, 1)
                     return SIMD3(q.x, q.y, q.z)

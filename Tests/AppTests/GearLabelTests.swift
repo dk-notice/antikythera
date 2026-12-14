@@ -3,7 +3,7 @@ import Testing
 @testable import AntikytheraApp
 import Geometry
 import Mechanism
-import Scene
+@testable import Scene
 import Renderer
 import simd
 
@@ -59,7 +59,7 @@ import simd
     /// gear's metal, and every point of its top, standing just proud of the face, is inside no
     /// other drawn part. With each set of options that changes which parts are drawn.
     @Test func everyLabelIsOnItsGearAndClearOfOthers() throws {
-        let (renderer, scene) = try SharedScene.get()
+        let scene = try SharedScene.get().scene
         var problems: [String] = []
         // The defaults at two moments; each other set of options once, as it changes only which
         // parts are drawn.
@@ -68,10 +68,10 @@ import simd
             + PartLabels.optionSets.map { (PartLabels.moments[1], $0) }
         for (moment, options) in cases {
             let parts = scene.labeled(scene.parts(at: moment, plates: Set(Plate.allCases), options: options))
-            let solids = parts.map { Solid(renderer.uploadedMesh($0.item.mesh), $0.item.matrix) }
+            let solids = parts.map { Solid(scene.meshes[$0.item.mesh], $0.item.matrix) }
             for (index, part) in parts.enumerated() {
                 guard let label = part.labelItem else { continue }
-                let mesh = renderer.uploadedMesh(label.mesh)
+                let mesh = scene.meshes[label.mesh]
                 // Each face's slab: its top stands 0.01 mm proud at the label's greatest depth
                 // from the gear's middle; the rest is sunk into the gear.
                 let top = mesh.positions.map { abs($0.z) }.max()!

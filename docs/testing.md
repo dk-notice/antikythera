@@ -19,7 +19,7 @@ Tests took 30.6 s: SceneTests 0.0 s, ModernSkyTests 0.0 s, MechanismTests 8.2 s,
   (`scripts/test.sh <Suite>`).
 - **One scene:** an App test that only reads the renderer and scene takes them from
   `SharedScene.get()` (`Tests/AppTests/SharedScene.swift`); building one costs about 0.4 s, its lettering built only when first drawn. A test
-  that reads the renderer's upload list builds its own (`CutawayTests/everyDrawnMeshIsClosed`).
+  that reads the scene's whole mesh list builds its own (`CutawayTests/everyDrawnMeshIsClosed`).
 - **Over budget, or at a batch end:** `docs/howto.md`, "Tests still lean"; a test is removed
   only with the owner's OK (below).
 
@@ -118,10 +118,13 @@ clock read, each WebGPU gap.
   runs only in `scripts/bake-fonts.sh`; its output is what the tests read, and
   `scripts/bake-fonts.sh --check` says whether the committed files still match the fonts.
 
-**SceneTests**, what Scene decides with no GPU (step 71): `AgeColorTests` (only plain bronze
-ages, and only used bronze is worn), `CutawayWedgeTests` (where the cut's wedge falls for its
-kind, angle and opening). The tests that read the drawn parts stay in AppTests until step 72
-moves the placement into Scene.
+**SceneTests**, what Scene decides with no GPU (steps 71, 72): `AgeColorTests` (only plain
+bronze ages, and only used bronze is worn), `CutawayWedgeTests` (where the cut's wedge falls for
+its kind, angle and opening), `TransformTests` (turns, products and points match Apple's `simd`
+to the last bit on the Mac; the inverse undoes a place), `DesignLockTests` (the drawn model
+against the approved manifest, and the manifest's numbers written as `printf` writes them).
+Most tests of the drawn parts still run in AppTests, on the shared scene and its renderer
+(`SharedScene`); many only read the scene's meshes and could move here.
 
 **AppTests**, the app as a user drives it:
 
