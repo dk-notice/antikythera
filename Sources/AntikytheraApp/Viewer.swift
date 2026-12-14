@@ -24,7 +24,7 @@ final class Viewer {
     /// Whether each part is drawn with the marks of how it was made (`Finish`, step 62).
     var finishes = true
     /// How old the bronze looks (`Age`, step 63).
-    var age = Age.new
+    var age = Age.used
     /// The one output whose train alone is drawn (`Trains`, step 17); nil draws every part. Not
     /// kept between launches: the window opens on the whole machine.
     var train: Trains.Output?
@@ -367,7 +367,7 @@ final class Viewer {
             occlusion = true
             shadows = true
             finishes = true
-            age = .new
+            age = .used
             plates = Plate.shownByDefault
             train = nil
             parts = .all

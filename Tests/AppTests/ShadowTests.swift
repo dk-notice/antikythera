@@ -72,7 +72,7 @@ import Mechanism
         let (renderer, scene) = try SharedScene.get()
         func frame(_ extra: [String]) throws -> [UInt8] {
             var options = try LaunchOptions.parse(["--render", "a.png", "--view", "back", "--plates", "none",
-                                                   "--occlusion", "off"] + extra).get()
+                                                   "--occlusion", "off", "--age", "toned"] + extra).get()
             options.date = CalendarDate(Epoch.moment)
             return try AntikytheraMain.frame(options, width: Self.size.width, height: Self.size.height,
                                              renderer: renderer, scene: scene, passes: 1).bgraBytes

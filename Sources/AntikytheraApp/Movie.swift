@@ -173,7 +173,7 @@ extension Movie {
     func write(scene: MechanismScene, renderer: FrameRenderer, plates: Set<Plate>, options: ReconstructionOptions,
                evidence: EvidenceView = .off, train: Trains.Output? = nil, labels: Bool = false,
                lettering: LetteringLanguage = .greek, occlusion: Bool = true, shadows: Bool = true, finishes: Bool = true,
-               age: Age = .new,
+               age: Age = .used,
                progress: (Int) -> Void = { _ in }) async throws {
         if let problem { throw problem }
         // The credit is decided once, from the parts drawn at the first frame: a movie shows the

@@ -113,7 +113,7 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
   three brightest lights, both on by default ([lighting](docs/features/lighting.md)); View →
   Finishes draws the marks of how each part was made: hammered and scraped plates, filed teeth,
   turned arbors, the case's grain ([finishes](docs/features/finishes.md)); View → Age shows the bronze
-  new, just polished or used ([age](docs/features/age.md)); View → Exploded View (⌥⌘X) pulls the layers
+  freshly polished, lightly toned or used, the default ([age](docs/features/age.md)); View → Exploded View (⌥⌘X) pulls the layers
   apart; View → Cutaway (⌥⌘K) cuts a wedge away (half at first); View → Hide Control Bar (⌥⌘B)
   clears the view.
 - **Movies:** File → Export Video (⌘E) makes a movie of a date range ([Video](docs/features/video.md)).

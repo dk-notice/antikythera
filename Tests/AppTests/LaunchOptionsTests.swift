@@ -207,11 +207,11 @@ import Mechanism
         #expect(try #require(parse("--finishes on")).finishes)
     }
 
-    /// The bronze is new unless another age is chosen (step 63), for the window, `--render` and
-    /// `--video` alike.
-    @Test func ageIsNewUnlessChosen() throws {
-        #expect(try #require(parse("--render a.png")).age == .new)
-        #expect(try #require(parse("--render a.png --age used")).age == .used)
+    /// The bronze is used unless another age is chosen (step 63; used the default, owner,
+    /// 2026-12-13), for the window, `--render` and `--video` alike.
+    @Test func ageIsUsedUnlessChosen() throws {
+        #expect(try #require(parse("--render a.png")).age == .used)
+        #expect(try #require(parse("--render a.png --age toned")).age == .toned)
         #expect(try #require(parse("--age polished")).age == .polished)
         #expect(try #require(parse("--video a.mp4 --from -204-05-12 --to -204-06-12 --age used")).age == .used)
     }
