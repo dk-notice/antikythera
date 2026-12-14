@@ -47,8 +47,9 @@ import Renderer
     static let channelTolerance = 24
     static let allowedChangedFraction = 0.002
     /// And the whole picture may change by at most this much on average, per channel (out of 255),
-    /// so a shift too even to move any pixel past `channelTolerance` still fails: the exposure
-    /// raised 6% moved the average 1.6 levels and no pixel past 24. Today's pictures differ from
+    /// background included, so a broad shift too even to move any pixel past `channelTolerance`
+    /// still fails: the exposure raised 6% moved the average 1.6 levels and no pixel past 24. A
+    /// shift of one small part, a twentieth of the picture by 15 levels, passes both. Today's pictures differ from
     /// the stored ones by 0.19 to 0.30 (step 66). Chosen: three times that.
     static let allowedMeanChange = 1.0
 

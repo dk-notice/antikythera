@@ -62,15 +62,16 @@ import Renderer
     }
 
     /// Where the darkening falls, on a made-up scene that can't change with the design: a block
-    /// 30 mm square and 3 mm tall standing on a plate, seen from straight above. (Not taller: a
-    /// neighbor more than 2% of the distance nearer the camera doesn't occlude, `AmbientOcclusion.h`,
-    /// so a 20 mm wall seen from 400 mm darkens nothing.) The plate is darkened in a strip along
+    /// 30 mm square and 3 mm tall standing on a plate, seen from straight above. (Not taller:
+    /// from above only the block's top shows, and a top beyond the 6 mm reach, `traceSlice` in
+    /// `AmbientOcclusion.metal`, darkens nothing.) The plate is darkened in a strip along
     /// each side of the block's foot, where the block's wall closes it in, and left as it was on
     /// the block's top and well away from the block. An occlusion read shifted or smeared across
     /// the picture can darken as much in all, but in the wrong places, and
     /// `darkensTheGapsAndLeavesOpenFacesAlone` counts only how much.
     @Test func darkeningFallsAtTheFootOfAWall() throws {
-        let (renderer, _) = try SharedScene.get()
+        // A renderer of its own: the shared one is only read (`SharedScene`).
+        let renderer = try FrameRenderer()
         let plate = try renderer.upload(PlateShape.mesh(minX: -60, maxX: 60, minY: -60, maxY: 60, thickness: 2))
         let block = try renderer.upload(PlateShape.mesh(minX: -15, maxX: 15, minY: -15, maxY: 15, thickness: 3))
         let matte = Material.metal(Material.linear(fromSRGB: [0.74, 0.52, 0.30]), roughness: 0.6)
