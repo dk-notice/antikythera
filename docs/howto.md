@@ -422,8 +422,8 @@ Nothing is removed without the owner's OK.
 
 - Before checking its points, find which commit the review read (its date, or a file or line it
   quotes) and count the commits since: `git log --oneline <commit>..main | wc -l`. A point about
-  code that has changed since is checked against today's code, not dropped unread. Gemini's
-  review of 2026-12-13 had read a copy 39 commits old.
+  code that has changed since is checked against today's code, not dropped unread: a review
+  can read a copy dozens of commits old.
 
 ### Checking a cleanup
 

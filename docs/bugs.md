@@ -16,3 +16,8 @@ bugs: they are under "Known limits" on the feature's page in
   The next run passed all 202 tests; not reproduced. First guess: another process's GPU work faulted
   and macOS reset the GPU, discarding our command buffer. If it recurs, consider having
   `scripts/test.sh` say so plainly, or retrying a frame discarded as an "innocent victim".
+- **`MovieTests/windowWritesAMovieFromItsCamera` failed once in a full run** (2026-12-14, step
+  67, a quiet checkout on the step branch): the movie's frame 1 didn't match the same frame
+  rendered afresh (`MovieTests.swift`, the last `#expect`). It passed alone and in the next full
+  run; not reproduced. First guess: the movie is drawn on a background task from the shared
+  scene (`SharedScene.get()`) while another `@MainActor` App test changes that scene's state.

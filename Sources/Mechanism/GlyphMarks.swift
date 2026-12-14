@@ -117,7 +117,7 @@ extension BackDialLayout {
     /// The capital letters' height in a glyph. The inscriptions beside the dials average 1.6 mm,
     /// 2.5 mm apart [F2014 p.2], but three lines that size (Σ, Η and the index letter) would fill
     /// the Saros scale's 6.7 mm strip between turns, so the glyphs are drawn a little smaller. The
-    /// original glyphs also carry the hour, left out here (the ZigZag Model is parked).
+    /// original glyphs also carry the hour, left out here (the ZigZag Model's hours are a later step).
     public static let glyphLetterHeight = 1.4  // chosen: between [FJ2012 §1]'s 1.2 mm on the spirals and [F2014 p.2]'s 1.6 (step 5c)
     /// From one line's middle to the next.
     public static let glyphLineSpacing = 1.9  // chosen: under [F2014 p.2]'s 2.5 mm (step 5c)

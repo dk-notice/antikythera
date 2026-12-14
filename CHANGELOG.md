@@ -3,6 +3,27 @@
 What each version adds. `scripts/publish-release.sh` puts a version's section in its GitHub
 release notes.
 
+## v1.0
+
+The first full release. A working 3D model of the Antikythera Mechanism as Freeth et al.
+reconstructed it in 2021: pick a date, or turn the crank, and every gear, pointer and dial, front
+and back, moves to where the ancient machine would put it, computed from the published tooth
+counts. Hypothetical parts are labeled so, and the inscriptions are drawn with English beside
+them. Runs on any Mac with Apple silicon (M1 and later) and macOS 15 or later.
+
+New since v0.6, the last full release (the v0.7 to v0.8 pre-releases, below, in detail):
+
+- Runs on every Mac with Apple silicon and macOS 15 or later, seen working on an M1 with
+  macOS 15.
+- Materials and light: ambient occlusion, soft shadows, bronze colors drawn from the research
+  with iron pins, faint marks of how each part was made, and a choice of age (View menu).
+- View → Colors: Bronze, Mark Hypothetical or By Evidence; a Mechanism menu; the Settings panel
+  in View and Mechanism tabs. Every setting is kept for the next launch.
+- Every exported picture and movie carries a credit naming the reconstruction and the
+  hypothetical parts it shows, with the full record inside the file.
+- The About panel credits the inscriptions' translations and the font, with their licenses;
+  Finder's Get Info shows the copyright line, and the build number counts up with each version.
+
 ## v0.8
 
 Materials and light, a pre-release on the way to v1.0. New since v0.7.1:
