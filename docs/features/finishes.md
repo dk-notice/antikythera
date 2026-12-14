@@ -75,13 +75,13 @@ names it.
 
 ## Files
 
-- `Sources/Renderer/Finish.swift` (`Finish`, its kinds and seed), `Finishes.h` (the marks and
-  `finishedSurface`), `Shaders.metal` (lighting with the finished surface), `MeshShading.h`
-  (`DrawUniforms.finish`, the part-frame position), `RenderScene.swift` (`DrawItem.finish`,
-  `RenderScene.finishes`), `FrameRenderer.swift`
+- `Sources/Scene/Finish.swift` (`Finish`, its kinds and seed), `DrawItem.swift` (`DrawItem.finish`)
+- `Sources/Renderer/Finishes.h` (the marks and `finishedSurface`), `Shaders.metal` (lighting
+  with the finished surface), `MeshShading.h` (`DrawUniforms.finish`, the part-frame position),
+  `RenderScene.swift` (`RenderScene.finishes`), `FrameRenderer.swift`
 - `Sources/Geometry/CaseShape.swift` (the boards), `Mesh.swift` (`Box`, `Mesh.bounds`)
-- `Sources/AntikytheraApp/PartFinish.swift` (`boards`), `ScenePart.swift` (`turned()`), and the switch in
-  `ControlCommand.swift`, `Viewer.swift`, `LaunchOptions.swift`, `SavedSettings.swift`,
+- `Sources/Scene/PartFinish.swift` (`boards`), `ScenePart.swift` (`turned()`)
+- The switch: `Sources/AntikytheraApp/ControlCommand.swift`, `Viewer.swift`, `LaunchOptions.swift`, `SavedSettings.swift`,
   `AntikytheraApp.swift`, `SettingsPanel.swift`, `ExportRecord.swift`, `Movie.swift`
 - Tests: `FinishTests`, `ReferenceImageTests` (the stored pictures, finished), and the switch in
   `ControlChannelTests`, `LaunchOptionsTests`, `SavedSettingsTests`, `ExportCreditTests`

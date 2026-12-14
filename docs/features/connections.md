@@ -120,7 +120,7 @@ options (the lunar-day pointer by default).
 ## Files
 
 - `Sources/Mechanism/Connections.swift`: the table, the gaps, the names shared with the App.
-- `Sources/AntikytheraApp/ScenePart.swift`: a draw item with its name and class.
+- `Sources/Scene/ScenePart.swift`: a draw item with its name and class.
 - `Sources/AntikytheraApp/ConnectionAudit.swift`: the `--connections` text.
 
 - Tests: `ConnectionAuditTests`, with every set of options that changes what is drawn

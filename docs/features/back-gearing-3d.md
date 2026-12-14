@@ -142,7 +142,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   `ShaftShape.swift`
 - `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift`; `Viewer.swift`,
   `ControlCommand.swift`, `LaunchOptions.swift`, `AntikytheraApp.swift` (View → Plates, the label), `EvidenceView.swift` (the label's text)
-- `Sources/Renderer/Material.swift` (`paleBronze`)
+- `Sources/Scene/Material.swift` (`paleBronze`)
 
 - Tests: `BackGearMeshTests` (meshing teeth never cross, the uneven train's meshes included,
   from 500 BC to AD 2097; `tableGearsHitNothing`, `tableGearsStandBesideTheGearsTheyMesh`,

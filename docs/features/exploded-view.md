@@ -130,7 +130,7 @@ below), after the train and the evidence view have chosen them, never from fixed
   `ScenePart.swift` (`drawnBack`), `FrontGearTrains.swift` (the bar's fork under its own name),
   `Sources/Mechanism/Connections.swift` (`barFork`, "Back Plate ledge"), `Trains.swift`
   (one train draws the fork with the bar), `Sources/Renderer/FrameRenderer.swift`
-  (`bounds(of:)`; `reach(of:)`, for the tests' swept circles), `Sources/Renderer/RenderScene.swift` (`DrawItem.transform` allows a stretch),
+  (`bounds(of:)`; `reach(of:)`, for the tests' swept circles), `Sources/Scene/DrawItem.swift` (`DrawItem.transform` allows a stretch),
   `Sources/Geometry/CaseShape.swift` (the ledge and each Back Cover catch's two meshes).
 - `Sources/AntikytheraApp/Viewer.swift` (the `explode` command and the easing),
   `ControlCommand.swift`, `LaunchOptions.swift`, `AntikytheraMain.swift`, `Movie.swift`,

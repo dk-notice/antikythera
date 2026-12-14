@@ -161,11 +161,11 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 
 - `Sources/Mechanism/Evidence.swift`: the three classes, the surviving and forced gears, and
   each other kind of part with its class and source.
-- `Sources/AntikytheraApp/ScenePart.swift`: a draw item with its name and class.
+- `Sources/Scene/ScenePart.swift`: a draw item with its name and class.
 - `Sources/Mechanism/Connections.swift`: each drawn part's name with its class (step 15).
-- `Sources/AntikytheraApp/EvidenceView.swift`: the three looks (`Colors`), hiding, the recoloring and the legend.
+- `Sources/Scene/EvidenceView.swift`: the three looks (`Colors`), hiding, the recoloring and the legend.
 - `Sources/AntikytheraApp/AntikytheraApp.swift`: View → Colors and View → Hypothetical Parts (`ColorsChoice`); the panel's Colors group is in `SettingsPanel.swift`.
-- `Sources/Renderer/Material.swift`: `blueSteel` and `darkBlueSteel`.
+- `Sources/Scene/Material.swift`: `blueSteel` and `darkBlueSteel`.
 - `Sources/Mechanism/MarkingEvidence.swift`: the dials' readings and the front's surviving
   stretches, with their sources (step 27f); `Lettering.lost` in `GlyphMarks.swift`, and
   `LetteringShape.Letters` for drawing a line's surviving or lost letters.

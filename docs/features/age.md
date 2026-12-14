@@ -57,8 +57,8 @@ record names it.
 
 ## Files
 
-- `Sources/Renderer/Age.swift` (`Age`, `Material.polishedBronze`, `Material.usedBronze`),
-  `Finishes.h` (`wearSurface`, `Surface.recess`), `Shaders.metal` (the recess in
+- `Sources/Scene/Age.swift` (`Age`, `Material.polishedBronze`, `Material.usedBronze`)
+- `Sources/Renderer/Finishes.h` (`wearSurface`, `Surface.recess`), `Shaders.metal` (the recess in
   `occludedLight`), `MeshShading.h` and `FrameRenderer.swift` (`DrawUniforms.worn`,
   `rubbedColor`), `RenderScene.swift` (`RenderScene.age`)
 - The switch: `ControlCommand.swift`, `Viewer.swift`, `LaunchOptions.swift`,

@@ -136,7 +136,7 @@ Debugging and picture tools parked when the design was locked (owner, 2026-12-12
   compute kernel that writes each struct's `sizeof` and `offsetof`, compared with
   `MemoryLayout`. Fits step 75, whose offsets test covers WGSL too.
 - **Behavior keyed on exact material values** (fresh-eyes review, step 64): `Age.aged`,
-  `PartFinish.kind`, `EvidenceView.tinted` and `bronzed`, and `GearLabels.material` compare
+  `PartFinish.kind`, `EvidenceView.tinted` and `bronzed`, and `ScenePart.labelMaterial` compare
   materials by `==`, so a bronze with a retuned roughness would not age, take a finish or tint.
   To do: a kind field on `Material`, or a `Material.all` list each switch is tested against.
 - **Lettering that fails to build is left out of exports silently** (fresh-eyes review, step

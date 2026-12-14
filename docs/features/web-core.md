@@ -5,7 +5,7 @@
 Mechanism and ModernSky, the modules that compute every reading, build to WebAssembly and run in
 a browser. A probe page shows the readout for a typed date, the same text the Mac app's
 `--readout --date` prints, computed by the same Swift code. This is the first part of the web
-version (`docs/plan.md`, batches 10 and 11). Geometry and the scene follow in steps 69 to 72.
+version (`docs/plan.md`, batches 10 and 11). Geometry and the scene follow in steps 69 to 73.
 
 ## How to use it
 
@@ -70,7 +70,7 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
 - `Sources/Mechanism/Readout.swift`: the readout's text and its decimal writing.
 - `Sources/AntikytheraApp/MomentFromClock.swift`: the system clock's date as a moment.
 - `Package.swift`: the `Mechanism` and `ModernSky` library products.
-- `Tests/ArchitectureTests/ArchitectureTests.swift` (no Foundation in Mechanism, ModernSky or Geometry),
+- `Tests/ArchitectureTests/ArchitectureTests.swift` (no Foundation in Mechanism, ModernSky, Geometry or Scene),
   `Tests/MechanismTests/ReadoutDecimalsTests.swift`, `Tests/AppTests/ReadoutTests.swift`.
 
 ## Known limits
@@ -79,8 +79,10 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
   it part of a check and step 76 runs it in CI.
 - The probe prints the default options only. Re-anchoring needs the App's `Anchoring`, which
   step 73's exports take over.
-- Mechanism, ModernSky and, since step 70, Geometry build without Foundation or `simd`; only
-  Mechanism and ModernSky are built to WebAssembly so far (Geometry from step 73).
+- Mechanism, ModernSky, Geometry (since step 70) and Scene (since step 71) build without
+  Foundation or `simd`; only Mechanism and ModernSky are built to WebAssembly so far (Geometry
+  and Scene from step 73). Scene holds the materials, the camera and the views' choices; the
+  parts' placing joins it at step 72.
 - Load times are estimates from size and a local fetch, not a measurement over a real network.
 
 ## Decisions
@@ -97,6 +99,15 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
   before, and unchanged.
 - **The probe is its own package** (step 68), not a target of the main package, so the Mac app's
   `Package.swift` gains no target and `ArchitectureTests`' folder check is untouched.
+- **Scene, a sixth module** (step 71; split in two, recommended, owner OK'd, 2026-12-14): what
+  is drawn, between Geometry and the Renderer. Its own `Transform` stores the sixteen Floats of
+  a part's place and is copied to and from Apple's `simd_float4x4` exactly; until step 72 every
+  transform is still built with `simd` in the App, so no part moves by a bit. The camera's
+  matrices stay in the Renderer (`CameraMatrices`), as their depth range is Metal's.
+- **The cut's normals through Geometry's `normalize`** (step 71), not Apple's: in a quarter
+  cutaway seen from the side, 313 of 480,000 pixels along edges lying on the cut plane changed,
+  by up to 34 of 255, and no test's tolerance noticed. Matching Apple's last bit would mean
+  copying its chip's square-root estimate; step 72's turns face the same choice.
 - **Toolchain:** the open-source Swift 6.4.2 through swiftly, the version Xcode 27.2 ships,
   with swift.org's WebAssembly SDK for the same version (step 68). Xcode's `swift` stays the
   default, so `scripts/test.sh` is unaffected.

@@ -8,8 +8,8 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 **Status:** batches 1 to 9 done, `v1.0` released (the first full release). Batch 10, the
 portable core, under way: step 68 done (the toolchain, Mechanism and ModernSky in WebAssembly
 with no Foundation); step 69 done (our own font reader, the labels in Routed Gothic Narrow);
-step 70 done (baked letter outlines, no Foundation or `simd` in Geometry); next, step 71, the
-Scene module. Then batch 11, the web version. Both
+step 70 done (baked letter outlines, no Foundation or `simd` in Geometry); step 71 done (the
+Scene module's foundation); next, step 72, the parts placed in Scene. Then batch 11, the web version. Both
 re-read with the owner on 2026-12-14. The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
@@ -96,24 +96,15 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 10 (v1.0.1) — The portable core
 
-- **71 — The Scene module, its foundation:** a Mac-only refactor. `Sources/Scene/` added to
-  `CLAUDE.md`'s table and `ArchitectureTests` in the same commit, with a `Tests/SceneTests/`
-  target (one test target per module) holding the moved tests that need no Metal, so step 76's
-  Linux CI has Scene tests to run. Scene imports no Foundation, only the C library's math, as
-  Mechanism (step 68), and not Apple's `simd`: its own 4×4 transform, written as Apple's
-  formulas are, as Geometry's `VectorMath` (step 70). Moved into it: `Material`, `Finish`,
-  `Age`, `Cut`, `Camera` and the draw item from the Renderer, and from the App the small files
-  that need only those (`EvidenceView`, `PartFinish`, `Plate`, `ScenePart`, the cutaway's
-  settings, `GearLabels`' material). The Renderer then imports Scene, so its row's "not gears"
-  is rewritten. A move only: `DesignLockTests` and `ReferenceImageTests` pass unchanged.
-  Split from the planned single step when proposed: over 3,000 lines move in all (recommended,
-  owner OK'd, 2026-12-14).
 - **72 — The Scene module, the parts placed:** from the App, placing every part for a moment
   (`MechanismScene`, `FrontDial` with its Z-stacks and `q1Spin`, `FrontGearTrains`,
   `CircularPlate`, `CrankParts`, `BackDialPointers`), `ExplodedView`, `PartLabels` and
   `DesignManifest`, separated from the Metal uploads: Scene builds a numbered list of meshes
   and the Renderer uploads the list, so the design manifest is computed with no GPU and
-  `DesignLockTests` can join `SceneTests`. A move only, as step 71.
+  `DesignLockTests` can join `SceneTests`. A move only, as step 71. Scene's `Transform` gains
+  the turns and products the placing needs, written as Apple's formulas; where its Floats
+  differ from Apple's in the last bit (the cut's normals did at step 71, `web-core.md`), the
+  pictures are compared before and after, and the design manifest must match.
 - **73 — The core in WebAssembly:** an exports module (`@_expose(wasm)`, its own row in the
   table) passing meshes and readings as plain number arrays, and our own small WASI shim in
   JavaScript (no JavaScriptKit), grown from step 68's `Web/readout-probe/wasi.js`. Mechanism,
@@ -408,6 +399,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 68 | The toolchain and size gate: Swift 6.4.2 for WebAssembly, the readout in a browser matching `--readout`; Foundation out of Mechanism and ModernSky (20.3 MB to 2.75 MB) ([web-core.md](features/web-core.md)) |
 | 69 | Portable Geometry: our own TrueType reader in place of Core Text and Core Graphics (every ordinary letter point for point as before), the four drawn letters as computed outlines (manifest re-approved), the labels in Routed Gothic Narrow; Foundation and `simd` moved to step 70 ([lettering.md](features/lettering.md), [labels.md](features/labels.md)) |
 | 70 | Baked letter outlines: both fonts' outlines compiled into Geometry by `scripts/bake-fonts.sh`, no font file shipped, the labels' as "Antikythera Labels"; Foundation and `simd` out of Geometry ([lettering.md](features/lettering.md)) |
+| 71 | The Scene module's foundation: materials, finishes, age, cut, camera, draw items and the views' choices moved out of the Renderer and App into a platform-neutral module, with its own `Transform`; `SceneTests`; the step split, 72 placing the parts ([web-core.md](features/web-core.md)) |
 
 ## Batch-end checks
 

@@ -202,7 +202,7 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   `SpiralPointerFixingShape.swift`: the shaft's end, the head cap, the bracket and the pin
 - `Sources/AntikytheraApp/BackDialPointers.swift`: placing the pointers for a moment, the depths
 - `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift`: the plate's parts and its default
-- `Sources/Renderer/Material.swift`: `darkBronze`, `engraving`
+- `Sources/Scene/Material.swift`: `darkBronze`, `engraving`
 
 - Tests: `BackScaleTests` (the follower in the slot under the pointer and back to the inner turn
   when a cycle ends, the cell lines clear of the slots and spanning their strip, the spiral

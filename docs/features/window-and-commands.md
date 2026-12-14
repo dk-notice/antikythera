@@ -289,10 +289,14 @@ and orbits about the point panned to.
   `MomentFromClock.swift` (the clock's date as a moment), `LayoutDrawing.swift`, `FrontLayoutDrawing.swift` and `TrainDrawing.swift` (`--layout`),
   `AboutPanel.swift` (the version, the About panel, `--version`), `ConnectionAudit.swift`
   (`--connections`: [connections.md](connections.md))
-- `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`, `Material.swift`,
-  `Camera.swift`, `OffscreenImage.swift`, `RenderScene.swift`, `GPUMesh.swift`, `Cut.swift` (the
-  cutaway's cut), the ambient occlusion, shadows and supersampling ([lighting.md](lighting.md)), the finishes
-  (`Finish.swift`, `Finishes.h`: [finishes.md](finishes.md)), the age (`Age.swift`: [age.md](age.md)), and the studio
+- `Sources/Scene/`: what is drawn, with no platform of its own: `Material.swift`, `Camera.swift`,
+  `DrawItem.swift`, `Transform.swift`, `Cut.swift` (the cutaway's cut), `Finish.swift`,
+  `Age.swift`, and the views' choices (`Plate.swift`, `EvidenceView.swift`, `Cutaway.swift`,
+  `PartFinish.swift`, `ScenePart.swift`)
+- `Sources/Renderer/`: `FrameRenderer.swift`, `Shaders.metal`, `MeshShading.h`,
+  `CameraMatrices.swift`, `Transform+simd.swift`, `OffscreenImage.swift`, `RenderScene.swift`,
+  `GPUMesh.swift`, the ambient occlusion, shadows and supersampling ([lighting.md](lighting.md)), the finishes
+  (`Finishes.h`: [finishes.md](finishes.md)), the age ([age.md](age.md)), and the studio
   light (`StudioEnvironment.swift`, `Environment.metal`, `EnvironmentMapping.h`, the `.hdr` file
   in `Resources/`)
 - `scripts/control.sh`, `scripts/make-app.sh` (with `scripts/make-icon.swift`: [releases.md](releases.md))

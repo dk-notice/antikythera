@@ -190,7 +190,7 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
   `BackLayout.swift` (`backPlateFront`, `backPlateBack`); `FrontLayout.swift` (`plateFront`,
   `plateBack`)
 - `Sources/Geometry/CaseShape.swift`
-- `Sources/Renderer/Material.swift` (`wood`); `FrameRenderer.swift` (`reach(of:)`: the circle a
+- `Sources/Scene/Material.swift` (`wood`); `FrameRenderer.swift` (`reach(of:)`: the circle a
   turning part sweeps, for the checks against the wood)
 - `Tests/AppTests/CoverClearanceTests.swift` (`wood`: the case's wood as boxes; `sweptBox`)
 - `Sources/AntikytheraApp/MechanismScene.swift`, `Plate.swift` (`woodenCase`, `frontCover`, `backCover`),
