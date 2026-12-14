@@ -1,6 +1,5 @@
 import Foundation
 import Mechanism
-import simd
 
 /// The Moon phase cylinder of Fragment C (`FrontDialLayout`, "The Moon phase cylinder") in its
 /// own frame: the Moon pointer's radius along +y, z = 0 on the disc's inside (back) face, +z

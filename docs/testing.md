@@ -60,8 +60,12 @@ numbers and sources.
 **ModernSkyTests:** ΔT against NASA's tables; the mean Sun, Moon, anomaly and node against
 Meeus's examples and JPL's Sun and Moon in 205–150 BC; Standish's planets against JPL.
 
-**ArchitectureTests:** each module imports only what `CLAUDE.md`'s table allows, Mechanism never
-reads the clock, every folder under `Sources/` is in the table.
+**ArchitectureTests:** each module imports only what `CLAUDE.md`'s table allows (Mechanism,
+ModernSky and Geometry Foundation only, Geometry's Core Text, Core Graphics and `simd` named file
+by file, an exception no longer used failing), Mechanism never reads the clock, the shaders use
+nothing WebGPU lacks (`shadersUseOnlyWhatWebGPUHas`), every folder under `Sources/` is in the
+table. Each check's own reader is tested on planted text: imports after `;` or a comment, each
+clock read, each WebGPU gap.
 
 **MechanismTests**, the model as numbers:
 
