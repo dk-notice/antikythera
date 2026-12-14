@@ -89,8 +89,9 @@ second movie while one is being written.
   as `--render` draws it (8 shifted passes averaged, with ambient occlusion unless `--occlusion off` and shadows unless `--shadows off`:
   [lighting.md](lighting.md)), then the date caption and the credit added (`PictureCaption`), and handed straight to AVFoundation's
   encoder through a pixel-buffer adaptor (`MovieWriter.append` waits until the encoder is ready for each frame), or written as a PNG. The loop runs on the main
-  actor and yields between frames, so the window stays usable. At 1280 × 720 a frame takes a few
-  milliseconds: 120 frames in about a second (1.2 s for the whole run, step 59).
+  actor and yields between frames, so the window stays usable. At 1280 × 720, eight passes with
+  shadows, a frame takes about 10 ms: 300 frames in 3.7 s for the whole run, launch included (an M4
+  Max, 2026-12-14).
 - **Color**: frames are sRGB. The movie is tagged Rec.709 primaries and matrix with the sRGB
   transfer curve, as Foldscape found shows the frames' own colors in QuickTime.
 - **Whole or absent**: a movie is written to a hidden `.<name>.partial.<ext>` beside its path,
@@ -122,8 +123,7 @@ second movie while one is being written.
 
 ## Known limits
 
-- 8-bit only: no 10-bit HEVC or 16-bit frames until the renderer draws more than 8 bits (Part 2's
-  ray tracing).
+- 8-bit only: no 10-bit HEVC or 16-bit frames until the renderer draws more than 8 bits.
 - The control channel's `video` path can't hold one of the command's own words (`from`, `to`,
   `fps`, …) standing alone between spaces.
 - Stopping `--video` with Ctrl-C leaves its hidden `.<name>.partial.<ext>` file behind (an older

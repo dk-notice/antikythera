@@ -111,8 +111,10 @@ Once per Mac, it needs:
 - The icon's crop is measured on today's front view, not derived from the layout.
 - A downloaded copy still gets macOS's one-time "downloaded from the internet" question on first
   opening, as every notarized app does.
-- Opening the download on a Mac that never built it: v0.8 on the M1 (2026-12-13); each release
-  after it is checked again in its batch-end step, and the quarantine check stands in between. Nor how the icon looks in the Dock and Finder at every size.
+- Not tested by a script: opening the download on a Mac that never built it (done by hand for
+  v0.8 on an M1 with macOS 15, 2026-12-13, and again for each release); the quarantine check
+  stands in between.
+- Not checked: how the icon looks in the Dock and Finder at every size.
 
 ## Decisions
 
