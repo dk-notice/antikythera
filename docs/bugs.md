@@ -16,10 +16,3 @@ bugs: they are under "Known limits" on the feature's page in
   The next run passed all 202 tests; not reproduced. First guess: another process's GPU work faulted
   and macOS reset the GPU, discarding our command buffer. If it recurs, consider having
   `scripts/test.sh` say so plainly, or retrying a frame discarded as an "innocent victim".
-- **The case's wood grain doesn't follow each board** (2026-12-13, owner, after step 62): the
-  grain's direction is picked per face, not per board (`Finishes.h`, wood: along x, or up on
-  faces looking along x), and the whole case is one mesh. So a board's edge shows grain at right
-  angles to its face (the side walls' front and top edges run along x while their faces run up),
-  and the grain doesn't carry round a corner as real boards' does. Reproduced in close-ups. Fix:
-  give each board its own grain axis (its longest side), which needs telling the case's boards
-  apart, by position or by splitting the mesh (the design manifest counts pieces).

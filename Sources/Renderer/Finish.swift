@@ -1,3 +1,6 @@
+import Geometry
+import simd
+
 /// How a part was made, which the shaders draw as faint marks on its surface (step 62): hammer
 /// dents and scraper strokes on sheet, file marks on edges, turning rings round an axis, the grain
 /// of wood and the veins of stone. Worked out per pixel from the point's place in the part's own
@@ -39,15 +42,34 @@ public struct Finish: Sendable, Equatable {
     /// shades each part's color and roughness very slightly, as no two sheets came out alike.
     public var seed: UInt32
 
-    public init(_ kind: Kind, seed: UInt32) {
+    /// For wood: the part's separate boards, as boxes in its own frame, at most `maxBoards`. Each
+    /// board's grain runs along its longest side (`grain(of:)`) on all its faces, so the stripes
+    /// carry round its edges as on sawn wood. A point takes the board it lies in; with no boards,
+    /// or outside them all, the grain runs along x, or up on faces looking along x.
+    public var boards: [Box]
+
+    /// As many boards as the shader takes (`DrawUniforms` in MeshShading.h): the case's walls are
+    /// four, its ledge's strips four.
+    public static let maxBoards = 4
+
+    public init(_ kind: Kind, seed: UInt32, boards: [Box] = []) {
+        precondition(boards.count <= Self.maxBoards, "at most \(Self.maxBoards) boards")
         self.kind = kind
         self.seed = seed
+        self.boards = boards
     }
 
     /// Seeded from the part's name, so every drawing of a part carries the same marks, run to run
     /// and Mac to Mac (Swift's own `hashValue` changes with every launch).
-    public init(_ kind: Kind, seededBy name: String) {
-        self.init(kind, seed: Self.seed(for: name))
+    public init(_ kind: Kind, seededBy name: String, boards: [Box] = []) {
+        self.init(kind, seed: Self.seed(for: name), boards: boards)
+    }
+
+    /// A board's grain: along its longest side, as boards are sawn along the trunk.
+    public static func grain(of board: Box) -> SIMD3<Float> {
+        let size = board.max - board.min
+        if size.x >= size.y && size.x >= size.z { return SIMD3(1, 0, 0) }
+        return size.y >= size.z ? SIMD3(0, 1, 0) : SIMD3(0, 0, 1)
     }
 
     public static let plain = Finish(.plain, seed: 0)

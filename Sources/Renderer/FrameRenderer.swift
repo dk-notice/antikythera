@@ -450,6 +450,11 @@ struct DrawUniforms {
     var cutFill: Float
     var finish: UInt32
     var finishSeed: UInt32
+    // The finish's boards (`Finish.boards`), `Finish.maxBoards` of them, the first `boardCount` used.
+    var boardCount: UInt32 = 0
+    var boardMin: (SIMD3<Float>, SIMD3<Float>, SIMD3<Float>, SIMD3<Float>) = (.zero, .zero, .zero, .zero)
+    var boardMax: (SIMD3<Float>, SIMD3<Float>, SIMD3<Float>, SIMD3<Float>) = (.zero, .zero, .zero, .zero)
+    var boardGrain: (SIMD3<Float>, SIMD3<Float>, SIMD3<Float>, SIMD3<Float>) = (.zero, .zero, .zero, .zero)
 
     init(model: simd_float4x4, material: Material, cutPattern: (hatch: Float, fill: Float), finish: Finish = .plain) {
         self.model = model
@@ -460,6 +465,15 @@ struct DrawUniforms {
         (cutHatch, cutFill) = cutPattern
         self.finish = finish.kind.rawValue
         finishSeed = finish.seed
+        boardCount = UInt32(finish.boards.count)
+        // Swift has no fixed arrays to hand Metal: written through a pointer into each tuple.
+        for (i, board) in finish.boards.enumerated() {
+            withUnsafeMutableBytes(of: &boardMin) { $0.storeBytes(of: board.min, toByteOffset: i * 16, as: SIMD3<Float>.self) }
+            withUnsafeMutableBytes(of: &boardMax) { $0.storeBytes(of: board.max, toByteOffset: i * 16, as: SIMD3<Float>.self) }
+            withUnsafeMutableBytes(of: &boardGrain) {
+                $0.storeBytes(of: Finish.grain(of: board), toByteOffset: i * 16, as: SIMD3<Float>.self)
+            }
+        }
     }
 }
 

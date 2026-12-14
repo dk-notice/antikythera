@@ -240,11 +240,26 @@ static inline Surface finishedSurface(constant DrawUniforms &draw, metal::float3
         }
         case finishWood:
         case finishTurnedWood: {
-            // A board's grain runs along the box's length (x), but on the faces looking along it
-            // (the end walls), where it runs up (y). The knob was turned along its grain (z).
+            // A board's grain runs along it, the same on all its faces, so the stripes carry round
+            // its edges as on sawn wood: the board the point lies in gives it (Finish.boards).
+            // Without one, along x, or up on faces looking along x. The knob was turned along its
+            // grain (z).
             bool knob = draw.finish == finishTurnedWood;
-            metal::float3 axis = knob ? metal::float3(0, 0, 1)
-                                      : (metal::abs(on.x) > 0.7 ? metal::float3(0, 1, 0) : metal::float3(1, 0, 0));
+            metal::float3 axis = metal::abs(on.x) > 0.7 ? metal::float3(0, 1, 0) : metal::float3(1, 0, 0);
+            if (knob) axis = metal::float3(0, 0, 1);
+            // The board the point is deepest in: the least of how far it lies outside each box
+            // (negative inside), so a point on the face where two boards touch takes either, not
+            // neither. Each board its own piece of the log, so its stripes differ from its neighbor's.
+            float nearest = 0.5;  // chosen: mm a point may lie outside a board, for rounding
+            for (uint i = 0; i < metal::min(draw.boardCount, 4u); i++) {
+                metal::float3 outside = metal::max(draw.boardMin[i] - objectPosition, objectPosition - draw.boardMax[i]);
+                float distance = metal::max(outside.x, metal::max(outside.y, outside.z));
+                if (distance < nearest) {
+                    nearest = distance;
+                    axis = draw.boardGrain[i];
+                    seed = draw.finishSeed ^ (0x27d4eb2du * (i + 1));
+                }
+            }
             float spacing = knob ? 0.6 : 1.8;  // chosen: mm between rings; boxwood is close-grained
             float late = latewood(objectPosition, axis, spacing, knob ? 4 : 120, pixel, seed);  // chosen
             float darker = knob ? 0.12 : 0.30;  // chosen: how much darker latewood is

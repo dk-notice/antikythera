@@ -1,3 +1,5 @@
+import simd
+
 /// A triangle mesh, ready to hand to the renderer: one position and one normal per vertex, three
 /// indices per triangle, counterclockwise seen from outside. Millimeters, in the part's own frame.
 ///
@@ -36,6 +38,13 @@ public struct Mesh: Sendable {
         positions += other.positions
         normals += other.normals
         indices += other.indices.map { $0 + offset }
+    }
+
+    /// The box round its points.
+    public var bounds: Box {
+        positions.reduce(Box(min: SIMD3(repeating: .infinity), max: SIMD3(repeating: -.infinity))) {
+            Box(min: simd_min($0.min, $1), max: simd_max($0.max, $1))
+        }
     }
 
     /// The same mesh moved along z.
@@ -112,5 +121,16 @@ extension Mesh {
             volumes[root(corner[3 * t]), default: 0] += (p[0] * cross).sum() / 6
         }
         return volumes.values.filter { $0 < -1e-9 }.sorted()
+    }
+}
+
+/// A box along the axes, from its least corner to its greatest: millimeters.
+public struct Box: Sendable, Equatable {
+    public var min: SIMD3<Float>
+    public var max: SIMD3<Float>
+
+    public init(min: SIMD3<Float>, max: SIMD3<Float>) {
+        self.min = min
+        self.max = max
     }
 }

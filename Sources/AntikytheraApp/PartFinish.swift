@@ -1,3 +1,4 @@
+import Geometry
 import Renderer
 
 /// Which finish each drawn part takes (`Finish`, step 62), from how it was made
@@ -18,8 +19,15 @@ import Renderer
 /// - The rest plain: engraving (cut lines), the polished gold, silver and stones.
 enum PartFinish {
     static func finish(of name: String, material: Material) -> Finish {
-        Finish(kind(of: name, material: material), seededBy: name)
+        let kind = kind(of: name, material: material)
+        return Finish(kind, seededBy: name, boards: kind == .wood ? boards[name] ?? [] : [])
     }
+
+    /// The wooden parts' boards, by name (`CaseShape`), each built in place as the scene draws it,
+    /// so their boxes are in the part's own frame: each board's grain along its longest side.
+    static let boards: [String: [Box]] = ["case": CaseShape.boxBoards(), "Back Plate ledge": CaseShape.ledgeBoards(),
+                                          "Main Plate batten": CaseShape.battenBoards(),
+                                          "Parapegma rail": CaseShape.railBoards()]
 
     static func kind(of name: String, material: Material) -> Finish.Kind {
         switch material {

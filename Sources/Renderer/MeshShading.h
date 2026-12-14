@@ -37,6 +37,11 @@ struct DrawUniforms {
     float cutFill;           // which of the two cut fills, 0 or 1
     uint finish;             // a FinishKind (Finishes.h), finishPlain when finishes are off
     uint finishSeed;         // shifts the finish's pattern, part by part
+    // Wood's boards in the part's frame (Finish.boards): the first boardCount of the four used.
+    uint boardCount;
+    metal::float3 boardMin[4];
+    metal::float3 boardMax[4];
+    metal::float3 boardGrain[4];  // along each board's longest side, unit length
 };
 
 struct Fragment {
