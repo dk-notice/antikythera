@@ -9,6 +9,9 @@ let package = Package(
     platforms: [.macOS("15.0")],
     products: [
         .executable(name: "Antikythera", targets: ["AntikytheraApp"]),
+        // The portable modules, for the WebAssembly probe in Web/readout-probe/ (step 68).
+        .library(name: "Mechanism", targets: ["Mechanism"]),
+        .library(name: "ModernSky", targets: ["ModernSky"]),
     ],
     targets: [
         .target(name: "Mechanism"),
