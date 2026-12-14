@@ -61,4 +61,4 @@ For the terms and how the code is laid out, see [how-it-works.md](../how-it-work
 | [Window, render and commands](window-and-commands.md) | The window, `--render`, `--readout`, the control channel, the studio-lit bronze; the About panel and `--version` |
 | [Releases](releases.md) | The app icon and version; a tagged version built, signed with a Developer ID, notarized, stapled and checked as a download (`scripts/make-release.sh`); a draft GitHub release (`scripts/publish-release.sh`) |
 | [The design lock](design-lock.md) | Every drawn part's place, size, triangles and volume in a stored manifest (`--design-manifest`); a test fails when the drawn model differs from it |
-| [The core in WebAssembly](web-core.md) | Mechanism and ModernSky built to WebAssembly with no Foundation; the readout probe page, its WASI layer and the comparison with `--readout`; the measured sizes |
+| [The core in WebAssembly](web-core.md) | Mechanism, Geometry and Scene in one WebAssembly file with no Foundation: WebCore's exports (readout, meshes, parts, manifest), `core.js` and its WASI layer, the page, the check against the Mac, the measured sizes |

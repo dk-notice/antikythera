@@ -1,5 +1,5 @@
 // swift-tools-version: 6.2
-// Antikythera: one package, six modules. Each may import only the modules listed before it
+// Antikythera: one package, seven modules. Each may import only the modules listed before it
 // (CLAUDE.md, "Architecture (fixed)"); ArchitectureTests also checks which Apple frameworks each
 // may use.
 import PackageDescription
@@ -9,9 +9,8 @@ let package = Package(
     platforms: [.macOS("15.0")],
     products: [
         .executable(name: "Antikythera", targets: ["AntikytheraApp"]),
-        // The portable modules, for the WebAssembly probe in Web/readout-probe/ (step 68).
-        .library(name: "Mechanism", targets: ["Mechanism"]),
-        .library(name: "ModernSky", targets: ["ModernSky"]),
+        // The portable core's exports, built to WebAssembly by Web/core/ (step 73).
+        .library(name: "WebCore", targets: ["WebCore"]),
     ],
     targets: [
         .target(name: "Mechanism"),
@@ -26,6 +25,9 @@ let package = Package(
         // The studio image lighting the scene is copied into the module's bundle as it is.
         .target(name: "Renderer", dependencies: ["Geometry", "Scene"],
                 resources: [.copy("Resources/studio_small_09_2k.hdr")]),
+        // What JavaScript calls: Mechanism, Geometry and Scene's results as plain numbers and
+        // text (step 73). Built on the Mac too, where its exports do nothing.
+        .target(name: "WebCore", dependencies: ["Mechanism", "ModernSky", "Geometry", "Scene"]),
         .executableTarget(name: "AntikytheraApp", dependencies: ["Mechanism", "ModernSky", "Geometry", "Scene", "Renderer"]),
         // NASA's eclipse canon and JPL's Sun and Moon (Data/) are read by path, not bundled.
         .testTarget(name: "MechanismTests", dependencies: ["Mechanism", "ModernSky"], exclude: ["Data"]),
@@ -39,6 +41,8 @@ let package = Package(
         // reference images are read from References/ by path, not bundled.
         .testTarget(name: "AppTests", dependencies: ["AntikytheraApp", "Mechanism", "ModernSky", "Scene", "Renderer"],
                     exclude: ["References"]),
+        // The options' codes JavaScript passes the core (step 73).
+        .testTarget(name: "WebCoreTests", dependencies: ["WebCore", "Mechanism"]),
         // Reads the source files as text; depends on no module.
         .testTarget(name: "ArchitectureTests"),
     ],

@@ -161,9 +161,9 @@ covers:
 
 ## Architecture (fixed)
 
-Fixed means a session doesn't change it without the owner's OK. One Swift package, six modules.
+Fixed means a session doesn't change it without the owner's OK. One Swift package, seven modules.
 Each may import only the modules above it in this table, and only the frameworks its row allows,
-except ModernSky: it imports no module, and within the package only App imports it (the WebAssembly probe in `Web/` uses it too).
+except ModernSky: it imports no module, and within the package only App imports it, and WebCore may (step 77's Re-anchor).
 
 | Module | Folder | Rules |
 |---|---|---|
@@ -172,6 +172,7 @@ except ModernSky: it imports no module, and within the package only App imports 
 | Geometry | `Sources/Geometry/` | Turns Mechanism's specs into triangle meshes: triangular teeth, plates, pillars, dial rings, spirals, pointers. No Foundation, only the C library's math, as Mechanism, so the web version builds it (owner, 2026-12-10; Foundation and `simd` out since step 70). Letter outlines are baked from the fonts in `fonts/` by `scripts/bake-fonts.sh`, not read from a font file or Core Text (step 70). Meshes are built once, not per frame. |
 | Scene | `Sources/Scene/` | What is drawn, with no platform of its own (step 71): materials, finishes, the bronze's age, the cut, the camera, the draw items and their transforms, and the views' choices (plates shown, the evidence view, the cutaway, each part's finish); every mesh in one numbered list (`MeshList`) that a renderer copies to its GPU, and every part placed for a moment (step 72). No Foundation, only the C library's math, as Mechanism, and not Apple's `simd` (its own `Transform`, Geometry's `VectorMath`), so the web version builds it. |
 | Renderer | `Sources/Renderer/` | Metal: GPU buffers, shaders, lighting, drawing Scene's draw items, rendering offscreen to an image. Adapted from Lepine's renderer. Knows meshes, transforms and materials, and no gear by name. Imports only Foundation, Metal, `simd`, Geometry, Scene, and Core Graphics, ImageIO and UniformTypeIdentifiers for writing images. |
+| WebCore | `Sources/WebCore/` | What JavaScript calls (step 73): the readout, the meshes, the parts placed for a moment and the design manifest, as plain numbers and text through the WebAssembly memory, each input range-checked. Imports Mechanism, Geometry and Scene, and may import ModernSky; no Foundation, only the C library's math. Built to WebAssembly by `Web/core/`; on the Mac it builds and does nothing. No other module imports it. |
 | App | `Sources/AntikytheraApp/` | The window, the date and crank controls, the camera, the command-line options (`--render`, `--readout`, `--video`, `--control`) and the control channel, and movie writing (AVFoundation). Connects the others; holds no astronomy of its own. |
 
 - **Every action runs without the window** (owner, 2026-12-06). Each thing a user can do in the
@@ -220,8 +221,8 @@ packages, so there is nothing for a dependency audit.
   the network; the socket file is the user's alone (`0600`). A line over 4,096 bytes, or one not
   whole (newline included) within 5 s of being accepted, is refused and not run, and a connection that
   doesn't read its reply is dropped after 5 s.
-- **Local probe page** (step 68): `python3 -m http.server 8765 --bind 127.0.0.1`, run by hand
-  to view `Web/readout-probe/` and stopped after use; loopback only, not part of the app (in the
+- **Local probe page** (step 68; `Web/core/` since step 73): `python3 -m http.server 8765 --bind 127.0.0.1`, run by hand
+  to view `Web/core/` and stopped after use; loopback only, not part of the app (in the
   step-68 plan the owner approved, 2026-12-14).
 - **Reference data** (`scripts/fetch-sky.py`, `fetch-planets.py`, `fetch-eclipses.py`): JPL
   Horizons and NASA's eclipse pages, fetched by hand with Python's standard library; the output

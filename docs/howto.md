@@ -44,10 +44,10 @@ installer -pkg swiftly.pkg -target CurrentUserHomeDirectory
 
 `--no-modify-profile` keeps Xcode's `swift` first on the path, so `scripts/test.sh` and
 `swift build` still use Xcode. The web scripts call the toolchain by its full path
-(`Web/readout-probe/build.sh`). A new Xcode with a new Swift version moves both pins together:
+(`Web/core/build.sh`). A new Xcode with a new Swift version moves both pins together:
 the version in `build.sh` and the lines above, with the new SDK's checksum (verify its `.sig`
 with swift.org's keys, `https://www.swift.org/keys/all-keys.asc`). Building and checking the
-probe: [web-core.md](features/web-core.md).
+core: [web-core.md](features/web-core.md).
 
 ## Tests
 
@@ -77,7 +77,7 @@ build output outside `build/`. There is no CI: [testing.md](testing.md#no-ci).
 
 - Swift Testing (`import Testing`, `@Test`, `#expect`), not XCTest.
 - Tests live in `Tests/<Module>Tests/`, one test target per module (`MechanismTests`,
-  `ModernSkyTests`, `GeometryTests` and `AppTests`, which reaches the app with
+  `ModernSkyTests`, `GeometryTests`, `SceneTests`, `WebCoreTests` and `AppTests`, which reaches the app with
   `@testable import AntikytheraApp`; Renderer has none yet), plus `ArchitectureTests`. One `@Suite` per concept, named
   after it (`BackDialsTests`).
 - Test functions are named as a sentence in lowerCamelCase: `sarosClosesAfter223Months`.
@@ -143,6 +143,8 @@ look is right to the eye. List those for the owner to try by hand.
 
 <!-- This project's own list, read by /next-step on top of its general one: a kind of step and the
 sections it should read first. E.g. "A shader change: 'Timing a shader change'". Empty is fine. -->
+
+- A change to Mechanism, ModernSky, Geometry, Scene or WebCore: "Checking the portable core".
 
 <!-- template:start procedures -->
 <!-- Shared by every project made from the template; /update-from-template replaces it. This
@@ -430,6 +432,14 @@ Nothing is removed without the owner's OK.
 <!-- This project's own steps for the shared procedures above, under the procedure's name: e.g.
 "### Docs for a step" (pictures to regenerate, an extra doc to update), "### Checking a cleanup"
 (this project's reference outputs), "### Undoing a step" (an extra build step). Empty is fine. -->
+
+### Checking the portable core
+
+Before merging a change to Mechanism, ModernSky, Geometry, Scene or WebCore, run
+`Web/core/check.sh` as a command of its own and read its result: the WebAssembly build's readout,
+design manifest and arrays against the Mac's ([web-core.md](features/web-core.md)). A `DIFFERS`
+is looked at like a failed reference comparison. Only Mac-only code changed (Renderer, App): not
+needed.
 
 ### Docs for a step
 
