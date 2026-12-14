@@ -21,7 +21,7 @@ Part 1 (steps 1–9) built a first working version; Part 2 improves it in batche
   the batches likewise (owner, 2026-12-10). Letters (`27k`) belong to steps already built.
 - **Tweaks and bugs:** one that belongs to a planned step is marked "Planned: step N" in
   `docs/tweaks.md` or `docs/bugs.md` and named in the step; the rest are done in light sessions
-  (`/light-step`): one is planned before step 58; a batch's proposal can add one before its own.
+  (`/light-step`); a batch's proposal can add one before its own (two are planned before step 64).
 - **Versions:** each batch ends with batch-end checks (`docs/howto.md`), a tag and a GitHub
   release of the signed, notarized app ([releases.md](features/releases.md)). `v1.0` is the first
   public release: the whole machine, frame, case and inscriptions included (owner, 2026-12-08).
@@ -101,8 +101,22 @@ design lock: materials and lighting change, no part's shape, size or place
   lettering when first shown; the second, done 2026-12-13, did the US spellings, the small
   hardening and the lighter docs (recommended, owner OK'd, 2026-12-13). The GPU-error flake
   stays a watched bug, not reproduced.
+- **Two light sessions before step 64**, from an outside review by another AI model (Gemini,
+  of commit ca73a00, checked against the code 2026-12-13; scheduled so, recommended, owner OK'd,
+  2026-12-13), each `/light-step`, not a numbered step, doing the entries marked for it in
+  `docs/bugs.md` and `docs/tweaks.md`, first so step 64's pictures are made once:
+  - **Renderer fixes:** the specular occlusion clamped at 45°, the WebGPU features the
+    Renderer uses against its rule, the occlusion pattern the same in every pass, the shadow
+    maps kept after Shadows is off, GPU errors in the window unreported, the crown gears'
+    flank normals. The reference pictures that change are shown to the owner.
+  - **Hardening:** the About panel's credit and license line (P. Iversen; MIT with the
+    translations' licenses as exceptions, recommended, owner OK'd, 2026-12-13), the control
+    channel's partial lines and slow clients, `video cancel`, the hidden-hypothetical colors
+    choice, the lunar ring's "(repeated)" label, inscription comments and Back Cover II
+    line 14's unread trace.
 - **64 — Batch-end checks and v0.8**, a pre-release, covering batch 7 too; the docs pictures
-  re-made in the new materials (`docs/tweaks.md`).
+  re-made in the new materials, the README's download advice and settings lists, and stale
+  doc lines (`docs/tweaks.md`).
 
 ### Batch 9 (v1.0) — Release
 
@@ -112,12 +126,25 @@ design lock: materials and lighting change, no part's shape, size or place
   (the third, the Renderer's, came in step 59):
   - `ArchitectureTests` fails when Mechanism, ModernSky or Geometry uses an Apple-only framework
     (Foundation is fine). Today's uses are named exceptions, so the test passes: Core Text and
-    Core Graphics in `LetteringShape` and `DrawnLetter`, and `simd` in seven Geometry files.
-    Step 67 empties the list.
+    Core Graphics in `LetteringShape` and `DrawnLetter`, and `simd` in 18 Geometry files (12
+    call it; six import it unused: drop those). Step 67 empties the list.
   - Also from the outside review (2026-12-10): `ArchitectureTests` lists the frameworks Renderer
     may import (today any but AppKit, SwiftUI and AVFoundation pass), and catches `Date.init()`,
     `NSDate` and `autoupdatingCurrent` as clock reads; `CFBundleVersion` counts up per release
     instead of always 1 (`scripts/make-app.sh`).
+  - From the Gemini review (2026-12-13): `ArchitectureTests` also scans the `.metal` files for
+    features WebGPU lacks (tile shaders, imageblocks, mesh shaders), finds an import after `;`
+    or a comment, and counts `timespec_get` as a clock read; `make-app.sh` writes
+    `NSHumanReadableCopyright` (the About panel's license line) and checks the binary and
+    `default.metallib` are arm64 with minimum macOS 15 (`otool -l`).
+  - Tests made stricter (Gemini review, 2026-12-13), each proven on a planted fault:
+    `ReanchorSkyTests` gets the lower bound on the Moon's anomaly that `SkyTests` has
+    (`> 0.25`); `MovieTests` renders a movie with explode, cutaway, occlusion off and a
+    non-default option (today dropping any of them in `Movie.write` passes); a cutaway with
+    occlusion on and off; `DesignLockTests` runs `DesignManifest.differences` on a changed
+    manifest; `ReferenceImageTests` also bounds the whole picture's mean change (a uniform
+    shift under 24 levels passes today); `AmbientOcclusionTests` checks where the darkening
+    falls, not only how much.
 
 ### Batch 10 (v1.1) — The web version
 
@@ -147,12 +174,27 @@ views are in use (`docs/ideas.md`).
   passes with the manifest unchanged, and a letter that moves is a bug in the reader, not a
   re-approval. A reference picture that differs only by rounding is shown to the owner before
   it is re-approved. Step 65's exception list emptied.
+  Two gaps the Gemini review found (2026-12-13), for the step's proposal: `DrawnLetter`'s four
+  engraver's forms (`.thousandSign`, `.six`, `.ovalTheta`, `.dottedTheta`) use Core Graphics'
+  stroking and shape intersection, which a font reader doesn't replace: draw their outlines
+  ourselves or keep them as stored outlines; a stroker of our own won't match Apple's
+  vertices, so their triangle counts may change and the manifest is then shown to the owner
+  as a reference picture is, not taken as a bug. The gear and part labels use the system font
+  DIN Condensed (`GearLabelShape.fontName`), which can't be shipped: the web build needs a
+  bundled, openly licensed font (the owner's OK; labels aren't in the manifest).
+  `Triangulation`'s fallback ear can come out inverted on a near-flat reflex corner, more
+  likely with raw font outlines: check it then.
 - **68 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
   as plain number arrays, and our own small WASI shim in JavaScript (no JavaScriptKit).
   The front dial's depth stack and `q1Spin` (`FrontDial.swift`, `BackDialPointers.swift`, about
   100 lines of chosen depths in the App) move to Mechanism or Geometry first, so the web side
   doesn't copy them (outside review, 2026-12-10); a move only, every depth the same, so the
-  design-lock test passes with the manifest unchanged.
+  design-lock test passes with the manifest unchanged. Bigger than that (Gemini review,
+  measured 2026-12-13): placing every part for a moment and the exploded view's layers live
+  in the App too, mixed with the Metal uploads (`FrontDial` 679 lines, `MechanismScene` 542,
+  `ExplodedView` 399, `FrontGearTrains` 347, `CircularPlate` 125, `CrankParts` 85); about
+  1,000–1,500 lines to separate from the uploads, so this step likely splits when the batch
+  is written out.
 - **69 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
   both look the same: checked against the Mac reference pictures within a stated tolerance, as
   two GPUs never match pixel for pixel. Our own mipmap pass, the studio image at 16-bit float,
@@ -160,7 +202,9 @@ views are in use (`docs/ideas.md`).
   It ports batch 8's lighting, materials and age setting too, as the reference pictures show them.
   The uniform structs are written by hand in Swift and Metal (`FrameRenderer.swift`,
   `MeshShading.h`, `Shaders.metal`, `Environment.metal`) and WGSL would make a third copy: a
-  test of their field offsets and sizes comes with it (outside review, 2026-12-10).
+  test of their field offsets and sizes comes with it (outside review, 2026-12-10). Five
+  fields follow a `float3` (in `FrameUniforms`, `DrawUniforms`, `OcclusionUniforms`): Metal
+  puts them at +16, WGSL at +12 (Gemini review, 2026-12-13).
 - **70 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
   Side, orbit, zoom and pan, in HTML matching the Mac app's bar. The Linux CI and GitHub Pages
   publishing set up, and `CLAUDE.md`'s "No CI" rule rewritten to match.

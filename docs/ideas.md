@@ -65,6 +65,12 @@ worth keeping goes in the feature page's "Decisions".
   them would mean typing which form stands where, letter by letter, beyond the editions' text
   ([lettering.md](features/lettering.md)).
 
+- **Reversed-Z depth, or a nearer near plane** (Gemini review, 2026-12-13): with near 1 mm and
+  far 5000 mm (`OrbitCamera.swift`) one depth step is 0.05 mm, the engravings' relief, at
+  916 mm, and 0.09 mm at the farthest zoom (1200 mm), where a pixel is about 0.4 mm and the
+  lines are already below a pixel. No z-fighting seen. Reversed-Z works in WebGPU too; worth it
+  only if something flickers far out.
+
 ## Video
 
 - **Video export in the web version** (owner, 2026-12-10: not now): movies made in the browser,
@@ -127,6 +133,21 @@ so they aren't raised again without a new reason.
 - **Mercury's pin gear built like Fragment D's:** no source gives its form (recommended, owner OK'd, 2026-12-11).
 - **Carman & Di Cocco's pin gear turned through exact fractions:** its 1:1 with the input gear is published [CDC2016 §3], so the wrapped angle can't jump (fresh-eyes review, step 54).
 - **The front's depths (`FrontDial.lifts`, `cylinderBack`) moved into Mechanism:** the design is locked and `DesignLockTests` holds every depth (fresh-eyes review, step 54).
+- **From the Gemini review (2026-12-13), checked against the code and not taken** (recommended, owner OK'd, 2026-12-13):
+  the movie export freezing the window (it yields every frame, so the window at most
+  stutters); `--credit off` ignored by movies (by design, `export-credit.md`); option values
+  starting `--`, ModernSky outside 3000 BC–AD 3000, the Sun–Moon ratio at 0 or 1, and superior
+  planets' elongation angles (none reachable from any input); per-frame texture churn
+  (memoryless targets, caches bounded at four sizes); the offscreen size guard (callers have
+  it); `capture`'s single pass (documented); `Fraction` at `Int128.min` (unreachable); the
+  depth-normal `slope()` threshold (the blur and 2% upsampling filter hide it); the turned
+  and drilled parts' normals (invisible); `Movie.arguments`' `%g` (frames round the same).
+- **The Moon cylinder spacer's segment count** (`MoonCylinderShape.spacer()` mixes radians and
+  mm, about 15× the triangles): looks the same, and fixing it re-approves the locked manifest
+  (recommended, owner OK'd, 2026-12-13).
+- **Front Cover line 31's half-letter blanks and Metonic cells 41, 43 and 139's line breaks as
+  the edition has them** (IAM2016's apparatus; the code follows its main text and the turn
+  rule): not blatant errors, and they move locked letters (recommended, owner OK'd, 2026-12-13).
 
 ## Not wanted
 
