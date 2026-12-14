@@ -83,7 +83,7 @@ the design locked. New since v0.5:
 - Fittings measured on the CT or taken from Price and Wright: a1's block, b1's hub and
   brackets, the fixed tube's square, k2's slot and stud, the bridges over k2 and d1, the pillar
   pins, the spiral pointers' caps and brackets, Fragment D's arbor.
-- The crank has a knob: turned and fluted, wood by default, bronze as a setting (`knob
+- The crank has a knob: turned and fluted, wood by default, bronze as a setting (`--knob
   wood|bronze`). No paper describes one, so it is a design of this project's own.
 - The exploded view takes the case apart too: the plates slide out of the walls with the wood
   that holds them.

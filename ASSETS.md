@@ -114,30 +114,15 @@ Used in step 30 to check where the back axes stand
 pixels each axis was read at, and two marked pictures) and the small viewers used, in
 `reference/tools/` (`ctview.swift` projects a range of slices with a pixel grid and marks).
 
-Used again in step 46 (2026-12-12), for the fittings Price 1974 and Wright 2005 describe
-([research.md](docs/research.md#dimensions-and-rendering-references), "The fittings on the
-CT"): `reference/PAK2018-CT/step46/` holds the readings (its `README.txt`) and the marked
-pictures, and `reference/tools/obl.swift`, written for it, draws oblique sections and profiles
-in millimeters.
-
-Used again in step 47 (2026-12-12), for the supports of the bridge over d1
-([research.md](docs/research.md#dimensions-and-rendering-references), "The bridge over d1 on
-the CT"): `reference/PAK2018-CT/step47/` holds the readings (its `README.txt`) and the marked
-pictures.
-
-Used again in step 51 (2026-12-12), for the CT checks: the spokes, the pillars, the Main Plate's
-edges, b1's brackets, the spacer under d2 and the Exeligmos dial
-([research.md](docs/research.md#dimensions-and-rendering-references), "The CT checks"):
-`reference/PAK2018-CT/step51/` holds one folder of readings (its `README.txt`), scripts and
-marked pictures per group, and `published/` the figures of the papers measured for it.
-
-Used again in the research session of 2026-12-11, for the back layers' depths, b1's brackets,
-spacers and spokes, and f1's size ([research.md](docs/research.md#dimensions-and-rendering-references),
-"Depths and places on the CT"): `reference/PAK2018-CT/places-check/` holds the pixel readings
-(its `README.txt`) and the marked pictures, and `reference/tools/` the tools written for it (`teeth.swift` finds a gear
-by its tooth count; `ctplane.swift`, `polar.swift` and `reslice.swift` draw leveled slabs,
-unwrapped views and sections; `mkvol.swift` joins the slices into one 2.2 GB volume for them,
-made in a scratch folder and not kept).
+Also used for the fittings Price 1974 and Wright 2005 describe, the supports of the bridge over
+d1, the back layers' depths, b1's brackets, spacers and spokes, f1's size, the pillars, the Main
+Plate's edges and the Exeligmos dial ([research.md](docs/research.md#dimensions-and-rendering-references)).
+Each check's pixel readings (a `README.txt`) and marked pictures are in a folder of its own under
+`reference/PAK2018-CT/`, and the small tools written for them are in `reference/tools/`
+(`teeth.swift` finds a gear by its tooth count; `obl.swift`, `ctplane.swift`, `polar.swift` and
+`reslice.swift` draw oblique sections, leveled slabs, unwrapped views and profiles in
+millimeters; `mkvol.swift` joins the slices into one 2.2 GB volume, made in a scratch folder and
+not kept).
 
 ## The 2021 paper's videos, kept for looking (not in git)
 
