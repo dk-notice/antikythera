@@ -247,7 +247,7 @@ Changes to how we work that aren't specific to this project, to copy back into
 
 | Doc | Holds |
 |---|---|
-| `docs/plan.md` | How the batches work, the current batch's unfinished steps, later batches, a one-line table of finished steps, one line per batch-end check |
+| `docs/plan.md` | How the batches work, the next batch's steps with what each proposal must settle, later batches, tables of finished batches and finished steps (one line each), one note per batch-end check |
 | `docs/education/` | An outline for teaching material about the mechanism |
 | `docs/history.md` | A timeline of the mechanism's discovery, imaging and decoding, with sources |
 | `docs/research.md` | The research brief: the reconstruction, gear tables, epoch, eclipse model, tests, disputes, gaps, and the sources every tag in the code points to |
