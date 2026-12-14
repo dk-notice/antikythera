@@ -149,8 +149,8 @@ one slice a pass, and comparison samplers.
   light the same, and WebGPU has no hardware ray tracing.
 - **A 6 mm reach** (step 59, chosen): at Lepine's 3 mm, set there for a watch, the stacked gears
   under the Circular Plate stayed flat at the whole machine's view.
-- **An off switch, on by default** (recommended, owner OK'd, 2026-12-13): for slower Macs, the
-  M1 not yet seen running.
+- **An off switch, on by default** (recommended, owner OK'd, 2026-12-13): for slower Macs; v0.8 ran on
+  an M1 with macOS 15 (2026-12-13), its speed there not measured.
 - **No reflection capture** (owner, 2026-12-13): one captured from the mechanism's center sees
   only the inside of b1 and the plates, so every polished part would reflect the same close
   bronze. The specular occlusion darkens blocked reflections instead.

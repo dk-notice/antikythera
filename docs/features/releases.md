@@ -55,7 +55,15 @@ Once per Mac, it needs:
   Info.plist, the About panel and `--version` show it, and `make-release.sh` refuses a tag that
   isn't `v` plus that version. `make-app.sh` also writes the commit it builds from into the
   Info.plist (`AntikytheraCommit`, marked `+uncommitted` when the checkout had changes), which
-  every exported picture's record names ([export-credit.md](export-credit.md)).
+  every exported picture's record names ([export-credit.md](export-credit.md)). The build number
+  (`CFBundleVersion`) is the count of commits (`git rev-list --count HEAD`), and the copyright
+  line Finder's Get Info shows (`NSHumanReadableCopyright`) is `AboutPanel.copyright`, the About
+  panel's.
+- **The target check.** Before signing, `make-app.sh` refuses an app whose program isn't arm64
+  only (`lipo -archs`), or whose program or shaders need a macOS newer than
+  `LSMinimumSystemVersion` (15.0): the program's `minos` from `otool -l`, the shader library's
+  platform version from `xcrun metal-readobj --file-headers`. An SDK or Xcode update can raise
+  either without a warning, and the app would then refuse to open on an older Mac.
 - **The icon.** `make-app.sh` renders the front at the epoch (`--render --view front --size
   2048x2048 --date -204-05-12T13:21 --credit off`); `scripts/make-icon.swift` cuts out the dial as a disc on
   the window's dark background, inside macOS's 824-point rounded square on a 1024 canvas; `sips`
@@ -95,17 +103,15 @@ Once per Mac, it needs:
 
 ## Known limits
 
-- Apple silicon only. M1 and M2 from v0.7 on, but not yet seen running on one: the tests run on
-  an M4, so step 57 checked each GPU feature the renderer uses against Apple's tables, and v0.7
-  and later are pre-releases for testers with M1 and M2 Macs until v1.0.
-- macOS 15 or later from v0.7.1 (v0.7 and earlier need macOS 27), but not yet seen running on
-  macOS 15: the build only proves no API newer than 15 is called; the tests run on macOS 27.
-- `CFBundleVersion` (the build number) is always 1; only the version changes between releases.
+- Apple silicon only, M1 and later from v0.7 on; macOS 15 or later from v0.7.1 (v0.7 and
+  earlier need macOS 27). v0.8 was seen working on an M1 with macOS 15 (2026-12-13); the tests
+  run only on an M4 with macOS 27, so a later change that breaks the M1 or macOS 15 is caught
+  only by trying a release there.
 - The icon's crop is measured on today's front view, not derived from the layout.
 - A downloaded copy still gets macOS's one-time "downloaded from the internet" question on first
   opening, as every notarized app does.
-- Not verified: opening the download on a Mac that never built it (planned for step 67); the
-  quarantine check stands in for it. Nor how the icon looks in the Dock and Finder at every size.
+- Opening the download on a Mac that never built it: v0.8 on the M1 (2026-12-13); each release
+  after it is checked again in its batch-end step, and the quarantine check stands in between. Nor how the icon looks in the Dock and Finder at every size.
 
 ## Decisions
 
@@ -133,3 +139,7 @@ Once per Mac, it needs:
   code newer than that was the movie writer's macOS 26 pixel-buffer receiver and the read-back's
   output provider, replaced by `AVAssetWriterInputPixelBufferAdaptor` and
   `AVAssetReaderTrackOutput.copyNextSampleBuffer`; a build at 15 is what checks it (an API newer than 15 fails to compile).
+- The build number is the count of commits (step 65, from the outside review of 2026-12-10): it
+  rises with every release built from a later commit, needs nothing kept by hand, and a release
+  built again from the same tag gets the same number. Deriving it from the version ("1.0" → 100)
+  was the alternative, but 1.1 and 1.10 would both be 110.

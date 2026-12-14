@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.6 released, v0.7, v0.7.1 and v0.8 as pre-releases. Batch 6, "Fidelity", done at step 54 (the design locked at 53); batch 7, "Ready for release", closed at step 57 (`v0.7`); batch 8, "Materials and light", done at step 64 (`v0.8`); next, batch 9, the release (`v1.0`). The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
+**Status:** v0.1 to v0.6 released, v0.7, v0.7.1 and v0.8 as pre-releases (v0.8 seen working on an M1 with macOS 15). Batch 6, "Fidelity", done at step 54 (the design locked at 53); batch 7, "Ready for release", closed at step 57 (`v0.7`); batch 8, "Materials and light", done at step 64 (`v0.8`); next, batch 9, the release (`v1.0`). The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
 
 ## How the batches work (Part 2)
 
@@ -91,23 +91,8 @@ first before step 58; two from an outside review by Gemini before step 64), ship
 ### Batch 9 (v1.0) — Release
 
 Step 65 split in three (recommended, owner OK'd, 2026-12-13): rules, tests, then the checks
-and the tag; later steps renumbered by two.
+and the tag; later steps renumbered by two. Step 65 is done (table below).
 
-- **65 — Rules for the web version** (owner, 2026-12-10), with the architecture table's change
-  in `CLAUDE.md` (the third rule, the Renderer's, came in step 59):
-  - `ArchitectureTests` fails when Mechanism, ModernSky or Geometry uses an Apple-only framework
-    (Foundation is fine). Today's uses are named exceptions, so the test passes: Core Text and
-    Core Graphics in `LetteringShape` and `DrawnLetter`, and `simd` in 18 Geometry files (12
-    call it; six import it unused: drop those). Step 69 empties the list.
-  - Also from the outside review (2026-12-10): `ArchitectureTests` lists the frameworks Renderer
-    may import (today any but AppKit, SwiftUI and AVFoundation pass), and catches `Date.init()`,
-    `NSDate` and `autoupdatingCurrent` as clock reads; `CFBundleVersion` counts up per release
-    instead of always 1 (`scripts/make-app.sh`).
-  - From the Gemini review (2026-12-13): `ArchitectureTests` also scans the `.metal` files for
-    features WebGPU lacks (tile shaders, imageblocks, mesh shaders), finds an import after `;`
-    or a comment, and counts `timespec_get` as a clock read; `make-app.sh` writes
-    `NSHumanReadableCopyright` (the About panel's license line) and checks the binary and
-    `default.metallib` are arm64 with minimum macOS 15 (`otool -l`).
 - **66 — Stricter tests** (Gemini review, 2026-12-13), each proven on a planted fault:
   `ReanchorSkyTests` gets the lower bound on the Moon's anomaly that `SkyTests` has
   (`> 0.25`); `MovieTests` renders a movie with explode, cutaway, occlusion off and a
@@ -411,6 +396,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 62 | Finishes: faint marks of how each part was made, drawn by the shaders in the part's own frame and seeded from its name (planished and scraped plates, filed edges and teeth, turned arbors, tubes and hubs, filed pins, the case's and knob's grain, lapis's pyrite, turquoise's matrix); subtle, and View → Finishes to turn them off (recommended, owner OK'd, 2026-12-13); the stored test pictures re-made (owner OK'd, 2026-12-13) ([finishes.md](features/finishes.md)) |
 | 63 | Age as a setting: freshly polished (the measured fresh color), lightly toned (step 61's bronze) or used, the default (owner, 2026-12-13) (toned brown, blotchy faces, edges and teeth rubbed bright, recesses darker through the ambient occlusion) (recommended, owner OK'd, 2026-12-13); only plain bronze ages; View → Age, `--age`, `age` ([age.md](features/age.md)) |
 | 64 | Batch-end checks covering batches 7 and 8: the docs pictures re-made in the new materials, the README's download link pointed at v0.8, the docs read, a fresh-eyes review (4 fixed, 4 parked), `v0.8` a pre-release |
+| 65 | Rules for the web version: `ArchitectureTests` allows Mechanism, ModernSky and Geometry Foundation only (Geometry's Core Text, Core Graphics and `simd` named per file until step 69; six unused `simd` imports dropped), gives the Renderer a list of what it may import, reads imports after `;` or a comment, catches four more clock reads, and scans the shaders for what WebGPU lacks; `make-app.sh` numbers the build by commits, writes the copyright line, and refuses a program or shaders built past arm64 or macOS 15 ([releases.md](features/releases.md)) |
 
 ## Batch-end checks
 

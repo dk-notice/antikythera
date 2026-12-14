@@ -23,7 +23,7 @@ outside models or images of the mechanism are included.
 
 **[The v0.8 pre-release](https://github.com/dk-notice/antikythera/releases/tag/v0.8)**: download
 `Antikythera-v0.8.zip`, open it, and move `Antikythera.app` to Applications. It runs on any Mac
-with Apple silicon and macOS 15 or later (not yet tried on an M1 or on macOS 15). GitHub's
+with Apple silicon and macOS 15 or later (seen working on an M1 with macOS 15). GitHub's
 "Latest" release is still v0.6, which needs an M3 or later and macOS 27: take v0.8 instead,
 until v1.0. The app is signed and notarized by Apple, so macOS asks once,
 the first time, whether to open an app downloaded from the internet. What each version adds:

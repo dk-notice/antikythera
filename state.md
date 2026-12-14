@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (step 64 done: batch 8 closed, v0.8)
+Updated: 2026-12-13 (step 65 done: rules for the web version)
 
 Last workflow retro: 2026-12-13.
 
@@ -27,11 +27,13 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 8, "Materials and light", done at step 64 (`v0.8`, a pre-release). Next: batch 9, the
-  release, step 65 (`v1.0`) (`docs/plan.md`).
-- Looked at by the owner in the window (2026-12-13): shimmer while cranking, the Used look.
-  Nothing of v0.7 to v0.8 yet seen on an M1 or on macOS 15
-  ([releases.md](docs/features/releases.md)); a failure there goes in `docs/bugs.md`.
+- Batch 9, the release (`v1.0`), split in three (recommended, owner OK'd, 2026-12-13). Step 65,
+  rules for the web version, done. Next: step 66, stricter tests; then step 67, the batch-end
+  checks and `v1.0` (`docs/plan.md`).
+- v0.8 seen working on the owner's M1 with macOS 15 (owner, 2026-12-13). Step 67 tries the
+  v1.0 download there again.
+- For v1.0's `CHANGELOG.md` section: the build number now counts up, and Finder's Get Info
+  shows the copyright line (step 65).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/step51/`, outside git.
 
 ## Decisions that steer future work
