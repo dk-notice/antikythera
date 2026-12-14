@@ -100,14 +100,13 @@ the modern readings [IAM2016 §4.4], in capitals without accents:
   it: `ΚΡΑ / ΝΕΙ / ΟΣ` on turns 1 to 3, `ΚΡΑ / ΝΕΙΟΣ` on the wider turns 4 and 5, where the dial
   has both forms. The first month of each year has the year above it: an L-shaped year sign and
   the number, `LΑ` to `LΙΘ`. Lines are 1.2 mm tall, the back spiral dials' "about 1.2 mm"
-  [FJ2012 §1] (step 50; 1.4, the glyphs', before), and 1.6 mm apart (chosen: 0.4 mm between
-  lines, as before). A line wider than its cell between the dividers,
+  [FJ2012 §1], and 1.6 mm apart (chosen: 0.4 mm between lines). A line wider than its cell between the dividers,
   less 0.3 mm each side, is squeezed along its length to fit (`Lettering.maxWidth`); on the
   innermost turn most are. Placed and turned as the glyphs are, tops facing out. Beside the
   junction a cell keeps only its half of the shared strip: it takes its month's shortest form
   read on the dial (`ΛΑΝΟΤΡΟ / ΠΙΟΣ`, cell 226), and its letters and line spacing shrink together
   to fit (`cellLettering`, which the glyphs use too).
-- *Skipped days.* Each turn of 47 months has 22 of 29 days: in each, one day number of the
+- *Skipped days.* Each turn of 47 months has 22 months of 29 days: in each, one day number of the
   count 1 to 30 is skipped, the same on every turn, a skip every 64 or 65 days of the count
   (`MetonicCalendar.skippedDayByRadius`, IAM2016's Table 4.2; 8 of its 22 numerals survive).
   The cell lines run on 2.1 mm inside the innermost turn (chosen: "slightly inside" [J2020 §2]),
@@ -157,8 +156,7 @@ the plate out:
 - *The tip:* the bar turns down to 0.3 mm from the plate in a block 2.4 mm long. The guiding pin
   under its middle is a square stem 0.75 mm wide and 2.2 mm long, reaching 1.9 mm into the 2.0 mm
   plate's 1.5 mm slot, as [ASCE2014 Fig. 5]'s section draws it, scaled by its own dimensions
-  (`SpiralPointerFixing.guidingPinWidth`, `guidingPinLength`; read in step 51, drawn since
-  step 52; until then 1.0 mm square and 1.3 long, chosen). The arrow
+  (`SpiralPointerFixing.guidingPinWidth`, `guidingPinLength`). The arrow
   pin, 0.9 mm across, points outwards from the block just above the plate, ending in a cone
   1.75 mm out.
 
@@ -261,18 +259,16 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 
 - The Metonic months' letters at Freeth & Jones's 1.2 mm for the back spiral dials [FJ2012 §1],
   not the glyphs' 1.4; the glyphs keep 1.4, between that and the 1.6 mm of the inscriptions
-  beside the dials [F2014 p.2] (step 49's audit; step 50,
-  `PublishedSizesTests/theBackLettersAreTheirMeasuredSizes`).
+  beside the dials [F2014 p.2] (`PublishedSizesTests/theBackLettersAreTheirMeasuredSizes`).
 
 - The back plate and the front plate are shown by default (owner, 2026-12-06;
   [front-dial.md](front-dial.md)).
-- The small pointers' tails end a millimeter past their hubs, 3.7 mm from the axis, as they
-  did before the hubs took the surviving one's 5.4 mm (recommended, owner OK'd, 2026-12-11).
+- The small pointers' tails end a millimeter past their hubs (hub radius + 1 mm), 3.7 mm from
+  the axis (recommended, owner OK'd, 2026-12-11).
 - The two slots cut as one continuous hole, since the layout makes their ends meet (step 5b).
-- The scale outside the slot, the last strip as wide as the others [IAM2016 p.140] (step 5b).
-  Kept in step 37 (owner, 2026-12-11): a narrower last strip was planned, to give the Back Plate
-  Inscription's lines 20 and 22 room, but Iversen's drawing has it as wide as the others
-  ([back-plate-inscription.md](back-plate-inscription.md), "Known limits").
+- The scale outside the slot, the last strip as wide as the others [IAM2016 p.140], as Iversen's
+  drawing has it (owner, 2026-12-11; [back-plate-inscription.md](back-plate-inscription.md),
+  "Known limits").
 - The Saros dial's fiducial marks: all four drawn, the one at 3 o'clock as surviving and the
   three presumed ones as lost markings (owner, 2026-12-11, step 37); 6.5 mm long as on [IJ2019
   Fig. 1], the one at 3 o'clock cut short of the Exeligmos dial rather than the dial moved
@@ -289,12 +285,11 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   turned-down tip, arrow pin (owner, 2026-12-10; step 35). F2021 says nothing of how they are
   built; ASCE2014 is the only source that does. Sizes not dimensioned there are measured on its
   Fig. 5 section, so every height is in `SpiralPointerFixing` and the Back Cover's place follows
-  from it (`Case.backCoverStandOff`): it stands 9.1 mm behind the plate, 3.7 mm more than before.
+  from it (`Case.backCoverStandOff`): it stands 9.1 mm behind the plate.
   The disc's cavities are drawn because they were found on the CT (owner, 2026-12-11). The
   shaft is drawn 4.4 mm across from the plate out only (owner, 2026-12-11).
 - All three small pointers' hubs 5.4 mm across, the lost Games and Callippic ones copied from
-  the Exeligmos pointer's, the only one that survives (owner, 2026-12-11, step 35), rather than
-  the Exeligmos hub alone as first planned.
+  the Exeligmos pointer's, the only one that survives (owner, 2026-12-11).
 - Pointers in a darker bronze, engraved lines as dark strips laid on the plate: no shadows or
   textures in the renderer (step 5b).
 - Glyphs marked as their Greek letters rather than symbols (owner, 2026-12-06); the second

@@ -52,7 +52,7 @@ colors, one of three looks, and whether the hypothetical parts are shown.
   the calendar ring's day marks from Pachon 3 to Epeiph 21 with the names ΠΑΧΩΝ, ΠΑΥΝΙ and
   ΕΠΕΙΦ; and the floor round the 81 holes that show in the CT under the ring (blue steel round
   the rest).
-- **Hypothetical Parts: Hide** (the evidence-only preset) leaves every pale part out. The front is
+- **Hypothetical Parts: Hide** (the evidence-only preset) leaves every hypothetical part out. The front is
   left with the fixed tube and the central arbor, the Date ring and pointer and the Moon phase cylinder with its pointer and sphere;
   on the back, arbor p and the Callippic dial's arbor go with their gears. This is how the Thessaloniki team's
   models show the machine: only what is proven [AUTH2019].

@@ -21,7 +21,7 @@ tagged `chosen` in the code (`scripts/count-chosen.py` counts them).
   the drawn parts; the trains, epoch and options are held by the Mechanism tests and
   `ReconstructionOptionsTests`.
 - **Not locked:** materials, finishes, colors, lighting and age; labels, the camera, views, the
-  window and its controls; exports, the web version and everything else that draws the locked
+  window and its controls; exports, the web version (not built yet; it will be built on the locked design) and everything else that draws the locked
   parts without changing them.
 
 A line of the manifest (`Tests/AppTests/References/design-manifest.txt`):

@@ -4,7 +4,7 @@
 ///
 /// Conversion to and from Julian days follows Meeus's method [M1998 ch.7], worked in whole numbers
 /// so it is exact: his constants 365.25 and 30.6001 become 1461/4 and 306001/10000. Valid from
-/// Julian day 0 (4713 BC) to the end of AD 999,999 (`latestYear`).
+/// 1 January 4713 BC, 0h (Julian day −0.5), to the end of AD 999,999 (`latestYear`).
 public struct CalendarDate: Sendable, Hashable, CustomStringConvertible {
     public let year: Int
     public let month: Int
@@ -15,7 +15,7 @@ public struct CalendarDate: Sendable, Hashable, CustomStringConvertible {
 
     /// Nil unless it is a real date and time: a month 1...12, a day that month has (29 February
     /// only in leap years), a time from 00:00:00 to 23:59:59, not in the ten days dropped in
-    /// October 1582, not before Julian day 0 and not after `latestYear`.
+    /// October 1582, not before 1 January 4713 BC and not after `latestYear`.
     public init?(year: Int, month: Int, day: Int, hour: Int = 0, minute: Int = 0, second: Int = 0) {
         guard (1...12).contains(month), (0..<24).contains(hour), (0..<60).contains(minute),
               (0..<60).contains(second), (-4712...Self.latestYear).contains(year) else { return nil }
@@ -91,7 +91,7 @@ public struct CalendarDate: Sendable, Hashable, CustomStringConvertible {
     /// The same day and time a number of calendar months later (negative: earlier); a year is 12.
     /// A day the month lacks becomes its last (31 January + 1 month is 28 or 29 February), and a
     /// day dropped in October 1582 becomes the 15th, the first day that exists after it. Nil
-    /// before Julian day 0 or after `latestYear`.
+    /// before 1 January 4713 BC or after `latestYear`.
     public func adding(months: Int) -> CalendarDate? {
         // Months counted from January of year 0, so BC years divide the same way as AD ones.
         // In 128 bits, so a huge count can't overflow before the year is refused.

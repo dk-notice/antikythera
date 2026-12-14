@@ -192,8 +192,8 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
   ([evidence-view.md](evidence-view.md)).
 - **The rod passes through the dome's wall** with no notch cut for it, and nothing holds its
   outer end; [F2021 Fig. 6f] draws a small lug by the sphere, which isn't drawn.
-- **The sphere on the face has no seat cut:** its lowest 0.41 mm overlaps the disc, since step
-  50 thickened the disc to 1.26 mm and kept b0's mesh, and so the rod's height (recommended,
+- **The sphere on the face has no seat cut:** its lowest 0.41 mm overlaps the disc, because the
+  disc is 1.26 mm thick while b0's mesh, and so the rod's height, are unchanged (recommended,
   owner OK'd, 2026-12-12).
 - **The rod's thickness is Fig. 7's,** 3.7 mm; Fig. 6f draws it nearer 2 mm.
 - **Nothing holds the cylinder on the arbor** but the squared end; Wright's model has a cotter.
@@ -207,25 +207,24 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
 
 ## Decisions
 
-- Twelve chosen sizes replaced by Carman & Di Cocco's CT measurements of the piece [CDC2016
-  §1] times the 0.9 of their note 8: the disc's thickness, the squared hole's 19.5° turn, the
+- Twelve sizes are Carman & Di Cocco's CT measurements of the piece [CDC2016
+  §1] times the 0.9 of their note 8, not chosen: the disc's thickness, the squared hole's 19.5° turn, the
   cheeks' width, height (with their holders), place along the arbor and cross-pin, the spacer's
   radii, center and opening, the arbor's tip beyond q1, the sphere's arbor, and q1's band of
   teeth. Not taken (the design locked since, owner, 2026-12-12): q1 about 4.7 mm deep in all, its window in the disc, the
-  arbor's slot, its collar and pipe (recommended, owner OK'd, 2026-12-12, step 49's audit; drawn
-  in step 50, `PublishedSizesTests/theMoonCylinderIsCarmanAndDiCoccos`; the comparison is in
+  arbor's slot, its collar and pipe (recommended, owner OK'd, 2026-12-12;
+  `PublishedSizesTests/theMoonCylinderIsCarmanAndDiCoccos`; the comparison is in
   `docs/testing.md`, "The parts audit").
-- b0 meshes q1's wider band at its old place, 0.5 mm in from q1's tips, not the band's middle,
+- b0 meshes q1's wider band 0.5 mm in from q1's tips, not the band's middle,
   so the rod on the front keeps its rise (3.85 mm above the inside face), its clearance over the
   thicker disc 0.74 mm; the sphere on
   the rod sits 0.41 mm into the face (recommended, owner OK'd, 2026-12-12, step 50).
 - The cylinder at Wright's 60 mm and 6.3 mm, not IAM2016's 65 and 7 or the 69 mm of the 2021
-  pictures (owner, 2026-12-10, step 30; built in step 40).
+  pictures (owner, 2026-12-10).
 - The sphere's arbor behind the disc, in its groove between the cheeks, as Wright describes the
   fragment; the 2021 pictures draw a rod across the disc's front, which their text doesn't
-  mention. The cited paper's words outrank a render (recommended, owner OK'd, 2026-12-11,
-  step 40). On seeing it the owner chose the 2021 look for the default and this arrangement
-  for a setting (owner, 2026-12-11; built in step 41).
+  mention. The cited paper's words outrank a render (recommended, owner OK'd, 2026-12-11).
+  The 2021 look is the default and Wright's arrangement a setting (owner, 2026-12-11).
 - The default follows the 2021 pictures for this part, where the reference-set rule
   otherwise doesn't copy a render for a shape the text doesn't describe (step 42's rays, disc
   and four arms are the other exceptions: [research.md](../research.md#the-reference-set-which-source-settles-a-part)): no other model shows
@@ -240,13 +239,13 @@ groove behind the disc and nothing on the front ([evidence-view.md](evidence-vie
   `rodOnTheFrontClearsTheFaceAndCarriesTheSphereOnIt`): a change to b0's or q1's size moves the
   sphere against the face.
 - The Moon pointer fixed to the rim and the sphere at the edge (in the edge hole, with the arbor
-  behind the disc) [F2021-SI pp.8–9; W2006 p.328]. Until step 40 the pointer ran from the center and carried the sphere 20 mm out.
+  behind the disc) [F2021-SI pp.8–9; W2006 p.328].
 - Mercury's ring widened inward to meet the 60 mm drum, its stone and marks left where Fig. 7
   has them, not a 4.4 mm open slot round the drum (owner, 2026-12-11, step 40).
 - The spacer between the cylinder and the Dragon Hand (owner, 2026-12-11), a hair above the part
   below it: the one place on the front where a part stands closer than the 0.3 mm gap.
 - The cylinder is always drawn, with the pointer and sphere fixed to it; the `dome` plates entry
-  hides only the dome. Until step 40 it hid the flat Moon disc too (step 40).
+  hides only the dome.
 - The Moon's parts hang from `FrontDial.cylinderBack`, the disc's inside face, down to
   `moonReach`, the rim (the sphere's arbor is `phaseAxleMiddle`, 0.19 mm in front of that face
   (`phaseArborSunk`) or, as the rod, 3.85 mm above it); a new part inside the drum must stay above the rim's edge, and a change

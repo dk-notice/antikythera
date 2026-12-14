@@ -106,10 +106,9 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   cutout holds the front dial's ring display ([front-dial.md](front-dial.md)). From the front plates' face to the back
   plate's back is 55.25 mm, inside the case's "something more than 80 mm from front to back"
   [IAM2016 §1.1].
-- **Solid gears** (step 34): no gear but b1 has spokes. No paper gives any other gear spokes,
+- **Solid gears**: no gear but b1 has spokes. No paper gives any other gear spokes,
   and on Fragment A's CT e3, the largest of them, is a whole disc across all of it that
-  survives. A gear on the central axis has a hole for its tube. Until step 34 gears with roots
-  of 12 mm or more were drawn with four chosen spokes, to show the gearing behind them.
+  survives. A gear on the central axis has a hole for its tube.
 - **e4 is a toothed ring** (`GearSpec.back`, `SpokeLayout.ring`) on e3's back face, round e5
   and k1, with k2 just behind it. On the CT its inner edge is a circle round e, 40.2 to 41.1 mm out, so the rim is
   about 8 mm wide inside the teeth (40.2 by the scan's scale; 41.1 counting 8.0 mm in from the
@@ -171,7 +170,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   ring they turn in, and stand shallower than that: e5's front face by 0.85 mm. k1's and k2's
   front faces likewise, by 0.3 and 0.8 mm (12.6 to 13.4 and 13.9 to 14.7 on the CT). Moving
   e5 and k1 back puts them in the depth of f2 and g1, a row behind them in the 2008 diagram,
-  and the exploded view then puts the rows out of order (tried in step 47).
+  and the exploded view then puts the rows out of order (tried and not taken).
 - The 2021 animation spaces these gears more loosely than the fragment: e3 about 14.5 mm behind
   b1's back face in an edge-on frame of Video S2, 9.2 on the CT, 8.8 as drawn.
 - In the exploded view the packed gears come apart in the 2008 diagram's rows, but n3 and o1,
@@ -206,7 +205,7 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   [case.md](case.md).
 - The slot's clearance (0.3 mm either side of the pin) and the pin's stick-out are wider than a
   working part's, so the pin shows; the motion uses the published 1.1 and 9.6 mm only.
-- The Parapegma Plates are plain slabs (Part 2). Only the Main Plate and the back plate have holes
+- The Parapegma Plates are plain slabs with no holes for arbors. Only the Main Plate and the back plate have holes
   for the arbors ([frame.md](frame.md)).
 - The front gearing is on its own pages ([front-gearing.md](front-gearing.md),
   [circular-plate.md](circular-plate.md)).
@@ -231,22 +230,22 @@ Main Plate ([frame.md](frame.md)), the front's ring display, the case, the Earth
   set them (owner, 2026-12-06).
 - Every plate is shown by default except the two covers (`Plate.shownByDefault`).
 - Each back gear at its own depth, from Fragment A's CT, with its published thickness, faces
-  0.02 mm apart; the layers of step 4a (each as thick as its thickest gear, 0.4 mm apart) stood
-  the back plate 22.95 mm behind b1's middle, 6 mm too deep (step 33). The plates 2.0 mm (step 4a).
+  0.02 mm apart, not layers each as thick as its thickest gear (that stood the back plate 22.95 mm
+  behind b1's middle, 6 mm too deep). The plates are 2.0 mm thick.
 - The published thicknesses [F2021-SI Table S8] are kept, so the back plate stands at 16.9 mm,
   rather than thinning gears to reach the CT's 16.2 mm: the reference set puts published
   numbers first (owner, 2026-12-11).
 - The packing follows the fragment and the 2021 text, not the 2021 animation, which spaces
   these gears more loosely (owner, 2026-12-11).
 - n1's tips cut back to clear m2's shallow roots rather than moving n or m, whose places are
-  measured; before, the mesh test found n1's teeth in m2's roots at 206 of 241 moments (step 4a).
+  measured; without the cut the mesh test finds n1's teeth in m2's roots at 206 of 241 moments.
 - Every gear but b1 solid: no paper gives another gear spokes, and e3 is a whole disc on the
-  CT; e4 a ring with its inner edge from the CT (owner, 2026-12-11; step 34), eased 0.3 mm for
-  k2 until step 47 stood k2 a hair behind it. Step 4a had drawn four spokes for a root radius of
-  12 mm or more, to see through.
+  CT; e4 a ring with its inner edge from the CT (owner, 2026-12-11), drawn 40.65 mm out so k2
+  stands a hair behind it.
 - Hypothetical gears in pale bronze, with a line in the window's label saying what it means
-  (step 4a); since step 5b the label says "Pale parts", as the Callippic dial is pale too, and since step 7b "Pale and gray parts", for the front's gray hypothetical pointers.
-- The named views 400 mm from b1, to fit the gearing (step 4a).
+  ("Pale and gray parts" in the window's label, as the Callippic dial is pale and the front's
+  hypothetical pointers gray).
+- The named views 400 mm from b1, to fit the gearing.
 - k2's axis straight out from k1's, k1 26.0 mm from e: the only arrangement in which k2, 1.1 mm
   from k1 [F2006], still meshes e6; it leaves e5 ~ k1 0.40 mm and k2 ~ e6 0.20 mm loose
   (owner, 2026-12-06).

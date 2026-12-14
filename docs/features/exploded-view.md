@@ -42,8 +42,7 @@ camera and the far ones go away, so little looks different.
 ## How it works
 
 `ExplodedView` works out each part's new depth from the parts drawn (as they stand at the epoch,
-below), after the train and the evidence view have chosen them, never from fixed depths, so step 22's frame, which moved the
-back's depths, needed only the spacers added to the joining kinds.
+below), after the train and the evidence view have chosen them, never from fixed depths.
 
 - **Each part is sorted into one of three kinds**, from its transform and its mesh's box (which the
   renderer keeps for every mesh it uploads):
@@ -68,9 +67,7 @@ back's depths, needed only the spacers added to the joining kinds.
   back gears, packed face to face and staggered ([back-gearing-3d.md](back-gearing-3d.md),
   "Depth"), share less (0.41 at most), so they come apart in as many layers as the 2008 diagram
   has rows [F2008-SI Fig. 14]. A part less than 0.1 mm deep is a marking (engraved lines and
-  letters) and goes with the plate it is cut into, however little they share. Until step 44
-  any two parts whose depths overlapped were one layer, which chained the back gearing into a
-  few groups.
+  letters) and goes with the plate it is cut into, however little they share.
 - **How far each layer moves:** the layer holding b1's center (or failing that the one nearest
   it) stays put. Each layer in front of it moves on from the layer behind by the amount ×
   (3 mm plus whatever depth the two shared assembled), so fully apart 3 mm is clear between
@@ -110,10 +107,7 @@ back's depths, needed only the spacers added to the joining kinds.
 - **Worked out once, kept while the date runs** (2026-12-12): the layout above is worked out
   from the parts as they stand at the epoch, and each part keeps that move and stretch at every
   date (`ExplodedView.Layout`, kept by `MechanismScene` until the plates, options, evidence
-  view, train or lettering change). Laid out afresh every frame, which layers a shaft meets
-  was judged by boxes that grow and shrink as parts turn (a disc's box is widest at 45°) or
-  ride round on b1 and the lunar table, so b1's brackets, a long pillar, the fixed gear's
-  rivets and the lunar table block's peg popped 1.5 to 3 mm back and forth while running.
+  view, train or lettering change), because boxes of turning parts change size with the angle.
   Every move is along b1's axis, so a part turning about it keeps its depth and the same change
   fits it at any angle; partly apart, each move and stretch is that fraction of the full one.
   Parts that don't match the kept layout one for one by name are laid out afresh
@@ -203,8 +197,7 @@ back's depths, needed only the spacers added to the joining kinds.
   `ExplodedViewTests/backGearsComeApartInTheDiagramsRows` to keep passing.
 - The case comes apart as a sleeve (owner, 2026-12-11, step 44, over hiding the case when
   apart): the walls stay, and the battens, ledge and rails go with the plates they hold; the
-  Back Cover's bolts slide back first. Until then the Main Plate passed through its battens
-  into the ledge and the bolts through the walls
+  Back Cover's bolts slide back first.
   (`ExplodedViewTests/nothingPassesThroughTheWoodComingApart`).
 - A joining part's free end keeps its length, and Spoke D's block, its pin and the bar's fork
   move whole by `ExplodedView.anchors` (step 44, step 38's two bugs).
