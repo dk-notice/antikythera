@@ -104,8 +104,10 @@ final class OrbitingMTKView: MTKView {
 @MainActor
 final class WindowRenderer: NSObject, MTKViewDelegate {
     let viewer: Viewer
-    /// The render error last logged, so a failure repeated every frame is logged once.
+    /// The render error last logged, so a failure repeated every frame is logged once; the
+    /// GPU's apart, as it arrives after the frame that set up its work had already worked.
     private var loggedError: String?
+    private var loggedGPUError: String?
 
     init(viewer: Viewer) {
         self.viewer = viewer
@@ -137,14 +139,25 @@ final class WindowRenderer: NSObject, MTKViewDelegate {
         view.isPaused = !moving
         view.enableSetNeedsDisplay = !moving
         do {
-            try viewer.renderer.renderFrame(scene, into: texture, drawable: drawable)
-            loggedError = nil
-        } catch {
-            let text = "\(error)"
-            if text != loggedError {
-                NSLog("Antikythera: \(text) (logged once while it repeats)")
-                loggedError = text
+            // The GPU finishes the frame later: a frame it drops (a fault, a GPU reset) is
+            // reported then, or the window would just keep its old picture with no word why.
+            try viewer.renderer.renderFrame(scene, into: texture, drawable: drawable) { [weak self] error in
+                Task { @MainActor in self?.report(error, from: \.loggedGPUError) }
             }
+            report(nil, from: \.loggedError)
+        } catch {
+            report(error, from: \.loggedError)
+        }
+    }
+
+    /// Logs `error` unless it is the one last logged from the same place; nil (a frame that
+    /// worked) clears it, so the next failure is logged again.
+    private func report(_ error: (any Error)?, from last: ReferenceWritableKeyPath<WindowRenderer, String?>) {
+        guard let error else { self[keyPath: last] = nil; return }
+        let text = "\(error)"
+        if text != self[keyPath: last] {
+            NSLog("Antikythera: \(text) (logged once while it repeats)")
+            self[keyPath: last] = text
         }
     }
 }

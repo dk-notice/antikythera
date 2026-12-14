@@ -166,9 +166,14 @@ public final class FrameRenderer {
     /// background by how much of each pixel the parts cover. One pass is tone-mapped straight into
     /// `target`; with more (`Supersampling`), each is shifted within the pixel and added into a
     /// sum, copied into `target` at the end.
+    ///
+    /// `completed`, if given, is called once the GPU has finished the frame, with the GPU's error
+    /// if it couldn't (on Metal's thread): a caller that doesn't wait, as the window doesn't,
+    /// otherwise never learns that a frame was dropped.
     @discardableResult
     public func renderFrame(_ scene: RenderScene, into target: MTLTexture,
-                            drawable: MTLDrawable? = nil, passes: Int = 1) throws -> MTLCommandBuffer {
+                            drawable: MTLDrawable? = nil, passes: Int = 1,
+                            completed: (@Sendable (RendererError?) -> Void)? = nil) throws -> MTLCommandBuffer {
         precondition(passes >= 1, "a picture needs at least one pass")
         for item in scene.items {
             let problems = item.material.problems
@@ -241,6 +246,11 @@ public final class FrameRenderer {
         }
 
         if let drawable { commandBuffer.present(drawable) }
+        if let completed {
+            commandBuffer.addCompletedHandler { buffer in
+                completed(buffer.error.map { RendererError.gpuFailed($0.localizedDescription) })
+            }
+        }
         commandBuffer.commit()
         return commandBuffer
     }
