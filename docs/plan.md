@@ -133,6 +133,9 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   GitHub Pages published on each merge to `main`. `CLAUDE.md`'s "No CI" rule rewritten to match.
   `ReadoutTests`' tests that need no App move to `MechanismTests` first, so the Linux CI covers
   Mechanism's `Readout` (step 68's review: two of them use the App's `Anchoring`).
+  Likewise the App tests that only read the scene's meshes and parts (no GPU since step 72:
+  closed meshes, the exploded view, labels, clearances) move to `SceneTests`, so the Linux CI
+  covers the parts' placing (recommended, owner OK'd, 2026-12-14).
 - **77 — Settings caught up:** the Settings panel and every reconstruction option, Re-anchor and
   the rest of the commands. Settings kept in localStorage as `SavedSettings` keeps them on the
   Mac, with Restore Defaults; shareable URL parameters override them for that visit, as
