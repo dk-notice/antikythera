@@ -195,7 +195,7 @@ except ModernSky: it imports no module, and only App imports it.
   is the origin; +Z points from the back face towards the front face.
 - Platform: macOS 15 or later on Apple silicon, M1 included (owner, 2026-12-10; macOS 15 since owner, 2026-12-13, to test on an M1 running it; the studio light in half floats since step 57; no API newer than macOS 15 without the owner's OK), Swift 6 language mode with strict concurrency.
   Metal 3 API, as in Lepine. The Renderer uses only Metal features WebGPU also has, so the web
-  version can port it (step 69): no tile shaders or imageblocks, programmable blending, mesh
+  version can port it (step 71): no tile shaders or imageblocks, programmable blending, mesh
   shaders, MetalFX or MPS; a memoryless target only where an ordinary texture gives the same
   picture (recommended, owner OK'd, 2026-12-13). No third-party dependencies without the owner's OK: Apple frameworks
   only (video through AVFoundation, no ffmpeg).
@@ -225,7 +225,7 @@ packages, so there is nothing for a dependency audit.
 - **PTM reader** (`scripts/relight-ptm.swift`): our own reader for NYU's polynomial texture maps,
   run by hand on files from that archive. An accepted exception to "no decoder of our own"
   (recommended, owner OK'd, 2026-12-12): a research tool, not part of the app.
-- **Fonts:** read by Core Text today. Step 67's own TrueType reader for the bundled Aegean font
+- **Fonts:** read by Core Text today. Step 69's own TrueType reader for the bundled Aegean font
   is allowed (owner, 2026-12-12: "it's a font, let's be realistic about the risks"): the font
   ships with the app and never comes from a user.
 

@@ -62,7 +62,7 @@ static float3 pointAt(int2 pixel, float distance, uint2 size, constant Occlusion
 // floor seen at an angle. At an outline (a pixel of background, or the four more than 2% apart)
 // the nearest pixel is taken instead, so no sample floats between a part and what lies behind it.
 // A pixel off the image reads as background (0). Read with a bounds check, not a sampler that
-// clamps to zero, which WebGPU lacks (step 69 ports this).
+// clamps to zero, which WebGPU lacks (step 71 ports this).
 static float distanceOf(int2 pixel, texture2d<float> distances, uint2 size) {
     if (any(pixel < 0) || any(pixel >= int2(size))) return 0;
     return distances.read(uint2(pixel)).x;

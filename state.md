@@ -137,7 +137,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   changed class may change the plain material too. The plain look keeps its
   materials (evidence view: [evidence-view.md](docs/features/evidence-view.md)).
 - The Renderer uses only Metal features WebGPU also has (`CLAUDE.md`, "Architecture"), so
-  step 69 can port it; a new pass or texture keeps to that list (no test yet: step 65).
+  step 71 can port it; a new pass or texture keeps to that list (no test yet: step 65).
 - A part's finish follows its material and its name's last word (`PartFinish`), with its axis
   along its own z: a round part not named rod, arbor, tube or hub, or built crosswise, gets
   the wrong marks, and nothing fails ([finishes.md](docs/features/finishes.md)).
