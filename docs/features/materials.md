@@ -18,7 +18,7 @@ Gives each part the color of what it was made of, from the research in
   parts, the engraving's dark brown, the case's wood, the knob's boxwood, the golden sphere, the
   silvered Moon and the planets' stones.
 
-Every plate and cover is the same bronze: the 15 % tin and tin-rich inscription fragments are
+Every plate and cover is the same alloy (the Main Plate drawn dark bronze): the 15 % tin and tin-rich inscription fragments are
 noted in `research.md`, not drawn (owner, 2026-12-13). Solder isn't drawn (Known limits).
 
 ## How to use it

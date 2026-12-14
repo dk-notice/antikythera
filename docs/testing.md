@@ -13,7 +13,8 @@ Tests took 19.7 s: ModernSkyTests 0.0 s, MechanismTests 6.0 s, GeometryTests 1.7
 
 - **Budget:** a full run's tests take at most 60 s (owner, 2026-12-10); `scripts/test.sh` warns
   above it. Measured 2026-12-10: 253.6 s before the test-suite review, 19.7 s after.
-- **The App tests run one after another** (their suites are `@MainActor`), so their time adds up;
+- **The scene-building App tests run one after another** (their suites are `@MainActor`), so
+  their time adds up;
   in a full run's log a main-actor test's time includes its wait, so time a slow suite alone
   (`scripts/test.sh <Suite>`).
 - **One scene:** an App test that only reads the renderer and scene takes them from

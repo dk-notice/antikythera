@@ -33,7 +33,7 @@ Options: `--from` and `--to` (both needed, the command-line date form), `--durat
 `1/2`, `-1` too), `--caption on|off` (on), `--credit on|off` (on: the credit under the date
 and the record in the file, [export-credit.md](export-credit.md)), and every setting `--render` takes (`--plates`,
 `--pointer-reset` with `--last-reset`, `--leap-step` with `--last-leap-step`, `--moon-phase` with `--sun-distance`, `--calendar-ring`, `--planet-calibration`,
-`--dragon-hand`, `--moon-cylinder`, `--knob`, `--anchor`, `--train`, `--colors`, `--hypothetical`, `--labels`, `--lettering greek|english`, `--occlusion on|off`, `--shadows on|off`), and `--explode <amount>` or
+`--dragon-hand`, `--moon-cylinder`, `--knob`, `--anchor`, `--train`, `--colors`, `--hypothetical`, `--labels`, `--lettering greek|english`, `--occlusion on|off`, `--shadows on|off`, `--finishes on|off`, `--age polished|toned|used`), and `--explode <amount>` or
 `--explode <from>:<to>`: the parts pulled apart, or coming apart over the movie from its first frame to
 exactly its last ([exploded-view.md](exploded-view.md)), and `--cutaway half|quarter` with
 `--cut-angle <degrees>` and `--cut-open <amount>` or `--cut-open <from>:<to>`: a wedge cut away, or
@@ -123,7 +123,8 @@ second movie while one is being written.
 
 - 8-bit only: no 10-bit HEVC or 16-bit frames until the renderer draws more than 8 bits (Part 2's
   ray tracing).
-- The control channel's `video` path can't contain a space.
+- The control channel's `video` path can't hold one of the command's own words (`from`, `to`,
+  `fps`, …) standing alone between spaces.
 - Stopping `--video` with Ctrl-C leaves its hidden `.<name>.partial.<ext>` file behind (an older
   file at the path is still untouched).
 - The caption shows the date only, not b1's angle or the window label's warnings.

@@ -97,7 +97,7 @@ Once per Mac, it needs:
 
 - Apple silicon only. M1 and M2 from v0.7 on, but not yet seen running on one: the tests run on
   an M4, so step 57 checked each GPU feature the renderer uses against Apple's tables, and v0.7
-  is a pre-release for testers with M1 and M2 Macs.
+  and later are pre-releases for testers with M1 and M2 Macs until v1.0.
 - macOS 15 or later from v0.7.1 (v0.7 and earlier need macOS 27), but not yet seen running on
   macOS 15: the build only proves no API newer than 15 is called; the tests run on macOS 27.
 - `CFBundleVersion` (the build number) is always 1; only the version changes between releases.
@@ -125,7 +125,9 @@ Once per Mac, it needs:
 - v0.7 is published as a GitHub pre-release (`gh release edit v0.7 --draft=false --prerelease`),
   for testers with M1 and M2 Macs before v1.0; the README's "latest release" link still opens
   v0.6 until a full release follows (recommended, owner OK'd, 2026-12-13). v0.7.1, the first
-  built for macOS 15, is a pre-release too, for an M1 on macOS 15 (owner, 2026-12-13).
+  built for macOS 15, is a pre-release too, for an M1 on macOS 15 (owner, 2026-12-13); so is
+  v0.8, which the README's Download section links to directly, since "latest" skips
+  pre-releases (recommended, owner OK'd, 2026-12-13).
 - macOS 15 is the oldest supported, set in `Package.swift` and the app's `LSMinimumSystemVersion`
   (`scripts/make-app.sh`), so an M1 running macOS 15 can test it (owner, 2026-12-13). The only
   code newer than that was the movie writer's macOS 26 pixel-buffer receiver and the read-back's

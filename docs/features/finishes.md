@@ -122,10 +122,10 @@ names it.
 - **Kept apart from the material** (step 62): `DrawItem.finish`, not a field of `Material`, so
   the evidence view's recoloring keeps each part's finish (but wood tinted to a metal By
   Evidence loses its grain), and finishes off draws the plain look of step 61.
-- **One grain per board, along its longest side** (bug fix, 2026-12-13, after the owner saw a
-  side wall's edges grained across its face): boards given as boxes rather than the case split
+- **One grain per board, along its longest side** (bug fix, 2026-12-13: a side wall's edges
+  were grained across its face): boards given as boxes rather than the case split
   into a draw item per board, which would change the design lock's piece counts.
-- **Plates flush in one face scraped together** (owner, 2026-12-13, after seeing a seam where the
+- **Plates flush in one face scraped together** (owner, 2026-12-13: a seam showed where the
   Parapegma Plate meets the Dial Plate): each with its own seed, their scraper strokes ran at
   different angles and a glancing light jumped across the joint.
 - **One switch, on by default** (recommended, owner OK'd, 2026-12-13), beside Ambient Occlusion
