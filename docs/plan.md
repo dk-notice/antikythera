@@ -68,8 +68,9 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 - Split in two batches: batch 10 makes the core portable and checks it in WebAssembly, the Mac
   app the only thing shipped (`v1.0.1`, as the labels' font changes); batch 11 is the WebGPU
   viewer, published first, then the Settings and views caught up (`v1.1`).
-- Standard Swift with Foundation first, not Embedded Swift. Above 3 MB compressed for the WASM
-  file, Foundation leaves Mechanism, ModernSky, Geometry and Scene (C math, the fonts' bytes
+- Standard Swift with Foundation first, not Embedded Swift. Above 10 MB compressed for the
+  WASM file (owner, 2026-12-14, raised from an earlier 3 MB: a few seconds' load is fine, and
+  the studio light and Aegean already make about 8 MB), Foundation leaves Mechanism, ModernSky, Geometry and Scene (C math, the fonts' bytes
   passed in), still standard Swift. Aegean is loaded lazily on the web, as on the Mac.
 - A sixth module, Scene, platform-neutral (no Apple framework, no Metal), between Geometry and
   Renderer, App and the web exports: `CLAUDE.md`'s table and `ArchitectureTests` change with it.
@@ -84,9 +85,13 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 - **68 — Toolchain and size gate:** the open-source Swift toolchain through swiftly with the
   Swift SDK for WebAssembly (with Foundation), versions matching Xcode's Swift and pinned in
   `docs/howto.md`. Mechanism and ModernSky built to WebAssembly, `--readout`'s readings shown in
-  a browser and compared with the Mac app's, the WASM file's compressed size measured. Above
-  3 MB, a step is inserted after this one to take Foundation out of the four portable modules
-  (the plan's later steps renumbered). If the toolchain fails, stop and report: both batches
+  a browser and compared with the Mac app's. Measured: the WASM file's compressed size with
+  `import Foundation` and, if the code allows, with only `FoundationEssentials` (a guess: most
+  of Foundation's size is its international-text data), and the whole first load's time on an
+  ordinary connection. Above 10 MB, a step is inserted after this one to take Foundation out of
+  the four portable modules (the plan's later steps renumbered). The toolchain was checked
+  available on 2026-12-14: swift.org publishes the WebAssembly SDK, the macOS toolchain and the
+  Ubuntu 24.04 toolchain for exactly 6.4.2, Xcode's Swift. If the toolchain fails, stop and report: both batches
   depend on it.
 - **69 — Portable Geometry:** our own TrueType reader in Geometry (cmap, loca/glyf with
   composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and Core Graphics, for
@@ -115,8 +120,10 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   Z-stacks, `q1Spin`), `ExplodedView`, `EvidenceView`, `PartFinish`, `GearLabels`, `PartLabels`
   and `DesignManifest`, separated from the Metal uploads. A move only: `DesignLockTests` and
   `ReferenceImageTests` pass unchanged. The Renderer then imports Scene, so its row's "not
-  gears" is rewritten.
-  To settle: the App files involved total about 2,900 lines (`FrontDial` 679, `MechanismScene`
+  gears" is rewritten. A `Tests/SceneTests/` target comes with it (one test target per module),
+  holding the moved tests that need no Metal, so step 74's Linux CI has Scene tests to run;
+  `DesignLockTests` and `ReferenceImageTests` are in `Tests/AppTests/` today.
+  To settle: the nine App files involved total 2,653 lines (`FrontDial` 679, `MechanismScene`
   542, `ExplodedView` 399, `FrontGearTrains` 347 and smaller ones); if more than about 1,500 move,
   the step splits when proposed.
 - **71 — The core in WebAssembly:** an exports module (`@_expose(wasm)`, its own row in the
