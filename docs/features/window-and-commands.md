@@ -270,7 +270,7 @@ and orbits about the point panned to.
 - **Control channel** (`ControlChannel`): a Unix-domain socket, `antikythera.sock` in macOS's
   temporary folder for the user (`getconf DARWIN_USER_TEMP_DIR`, under `/var/folders/`, which
   no other user can open; not the shared `/tmp`), or the path after `--control`. One connection per command: a line in, a reply out. A
-  line must arrive whole, newline included, within 5 s of connecting (one deadline for the line,
+  line must arrive whole, newline included, within 5 s of being accepted (one deadline for the line,
   however its bytes trickle in), or it is refused and nothing runs, as is a line cut off by the
   client hanging up; a client that doesn't take its reply within 5 s is dropped; a line over 4,096
   bytes is refused, not run; the socket file is the user's alone (`0600`), whatever the umask; a client that hangs up early can't stop the app; a second window can't take over a socket a window is still listening on.

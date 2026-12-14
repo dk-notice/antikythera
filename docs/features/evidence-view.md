@@ -6,14 +6,13 @@ It shows how much of the machine is evidence and how much is reconstruction. Two
 colors, one of three looks, and whether the hypothetical parts are shown.
 
 - **Mark Hypothetical**, the default, is the plain look: what is hypothetical or inferred pale,
-  the rest bronze, the inscriptions as they survive.
+  the rest bronze, the inscriptions as they survive. With the hypothetical parts hidden, the
+  window's corner says the pale parts left are inferred, not hypothetical.
 - **Bronze** draws every metal part in bronze (the pins iron), the machine as it might have looked new, and adds the
   letters the editors restore in the four long inscriptions, as a complete machine had them. Only
   the pale metals change (pale iron to iron): the wood, the stones, the golden Sun and the spheres keep their colors.
   Since nothing in it marks what is hypothetical, the window's corner says "Hypothetical parts
   shown in bronze" while it is on and they are shown ("Hypothetical parts hidden" when hidden).
-  With the hypothetical parts hidden, Mark Hypothetical's corner says the pale parts left are
-  inferred, not hypothetical.
 - **By Evidence** colors every part by its class:
   - **bronze**: it survives, at least in part, in the fragments (the 30 surviving gears, the back
     plate, the Dial Plate, the calendar ring, the pillars, Fragment D's parts with their arbor and rivets, Spoke D's block,

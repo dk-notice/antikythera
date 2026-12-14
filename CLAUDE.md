@@ -3,7 +3,8 @@
 Antikythera is a macOS app (Swift and Metal) that shows the Antikythera Mechanism as Freeth et
 al. reconstructed it in 2021: pick a date, and every gear, pointer and dial, front and back, moves
 to where the ancient machine would put it, computed from the published tooth counts. Open source
-(MIT license, `LICENSE`), in a public GitHub repository. The research behind it, with every
+(code under the MIT license; the inscriptions' translations keep their own, `LICENSE`), in a
+public GitHub repository. The research behind it, with every
 source tag the code cites, is [docs/research.md](docs/research.md).
 
 <!-- template:start rules -->
@@ -216,7 +217,7 @@ packages, so there is nothing for a dependency audit.
 - **Control channel** (`--control`, `Sources/AntikytheraApp/ControlChannel.swift`): a
   Unix-domain socket in the user's own temporary folder, not the shared /tmp; nothing listens on
   the network; the socket file is the user's alone (`0600`). A line over 4,096 bytes, or one not
-  whole (newline included) within 5 s of connecting, is refused and not run, and a connection that
+  whole (newline included) within 5 s of being accepted, is refused and not run, and a connection that
   doesn't read its reply is dropped after 5 s.
 - **Reference data** (`scripts/fetch-sky.py`, `fetch-planets.py`, `fetch-eclipses.py`): JPL
   Horizons and NASA's eclipse pages, fetched by hand with Python's standard library; the output

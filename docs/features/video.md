@@ -66,7 +66,7 @@ scripts/control.sh video cancel        # canceling …, or no movie is being wri
 
 `video` takes an absolute path (it runs to the first of the words below, so it may hold spaces but
 not one of those words on its own: `video /tmp/my movie.mp4 from …`; `scripts/control.sh` makes a
-relative one absolute, quoted if it has spaces), then `from` and `to` (any form the date field
+relative one absolute; quote it if it has spaces), then `from` and `to` (any form the date field
 takes) and, in any order, `seconds`, `fps`, `format`, `size`, `view`, `orbit`, `caption`, `credit`, `explode`
 (an amount, or `0:1` to come apart over the movie), `cutaway` (`half` or `quarter`, then an angle,
 90 if left out, not the window's) and `cut-open` (with `cutaway`: an amount, 1 if left out, or `0:1`
