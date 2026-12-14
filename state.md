@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (step 72 done: the parts placed in Scene; step 73 next)
+Updated: 2026-12-14 (step 73 done: the core in WebAssembly; step 74 next)
 
 Last workflow retro: 2026-12-13.
 
@@ -32,21 +32,12 @@ Keeping it short without losing anything:
   macOS 15 (owner, 2026-12-14).
 - Batch 10, the portable core (`v1.0.1`), under way; then batch 11, the web version (`v1.1`).
   Both re-read with the owner and written out (owner, 2026-12-14: `docs/plan.md`).
-- Step 68 done: Mechanism and ModernSky in WebAssembly, the readout in a browser matching
-  `--readout`, 2.75 MB gzipped once Foundation left them (it was 20.3 MB)
-  ([web-core.md](docs/features/web-core.md)).
-- Step 69 done: our own TrueType reader in place of Core Text and Core Graphics, the four drawn
-  Greek letters as computed outlines (design manifest re-approved, owner, 2026-12-14), the
-  labels in Routed Gothic Narrow, plates' labels down to 0.5 mm (owner, 2026-12-14)
-  ([lettering.md](docs/features/lettering.md), [labels.md](docs/features/labels.md)).
-- Step 70 done: both fonts' outlines baked into Geometry by `scripts/bake-fonts.sh`, the fonts
-  kept unshipped in `fonts/`, the labels' as "Antikythera Labels"; Foundation and `simd` out of
-  Geometry ([lettering.md](docs/features/lettering.md)).
-- Step 71 done: Scene, a sixth module, platform-neutral; split from 72 (recommended, owner
-  OK'd, 2026-12-14) ([web-core.md](docs/features/web-core.md)).
-- Step 72 done: the parts placed in Scene, meshes in its `MeshList`; pictures and manifest
-  byte-identical ([web-core.md](docs/features/web-core.md)).
-- Next: step 73, the core in WebAssembly (`docs/plan.md`, batch 10).
+- Steps 68 to 73 done ([web-core.md](docs/features/web-core.md), [lettering.md](docs/features/lettering.md),
+  [labels.md](docs/features/labels.md)): no Foundation in the portable modules; our own font
+  reader, outlines baked, labels in Routed Gothic Narrow; Scene, a sixth module, placing every
+  part; WebCore, a seventh, handing it all to JavaScript, checked against the Mac by
+  `Web/core/check.sh` (3.24 MB gzipped).
+- Next: step 74, batch-end checks and `v1.0.1` (`docs/plan.md`, batch 10).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work
@@ -149,6 +140,10 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   descriptive one for what this project added; the scheme is in
   [connections.md](docs/features/connections.md). A gear label is also its key in the code, so a
   rename runs through every module and test.
+- A change to Mechanism, ModernSky, Geometry, Scene or WebCore runs `Web/core/check.sh` before
+  merging (`docs/howto.md`, "Checking the portable core"): `scripts/test.sh` doesn't build the
+  WebAssembly side, so a Foundation call or a layout change in WebCore passes it unseen until
+  step 76's CI. A change to `PartWords`' or `MeshWords`' layout changes `core.js` with it.
 - Every mesh goes into the scene's `MeshList` (`MeshList.add`); the renderer copies the list
   as it grows, so nothing uploads a mesh any other way.
 - Every drawn part carries a name from Mechanism's `Connections`, with what drives it and what
@@ -299,7 +294,7 @@ Changes to how we work that aren't specific to this project, to copy back into
 - Xcode 27.2 (Swift 6.4.2) at `/Applications/Xcode.app`, with its Metal toolchain.
 - The open-source Swift 6.4.2 (swiftly, not on the shell's path) and its WebAssembly SDK, for
   the web side ([howto.md](docs/howto.md#webassembly-toolchain)). Node 26 (Homebrew) runs
-  `Web/readout-probe/compare.mjs`.
+  `Web/core/check.mjs`.
 - `gh` signed in to GitHub as `dk-notice`.
 - `reference/papers/` holds the PDFs listed in `ASSETS.md`; a fresh clone needs them downloaded
   again by hand.
