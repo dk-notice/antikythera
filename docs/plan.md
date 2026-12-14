@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.6 and v1.0 released, v0.7, v0.7.1 and v0.8 as pre-releases (v0.8 seen working on an M1 with macOS 15). Batch 6, "Fidelity", done at step 54 (the design locked at 53); batch 7, "Ready for release", closed at step 57 (`v0.7`); batch 8, "Materials and light", done at step 64 (`v0.8`); batch 9, the release, done at step 67 (`v1.0`, the first full release); next, batch 10, the web version. The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
+**Status:** v0.1 to v0.6 and v1.0 released, v0.7, v0.7.1 and v0.8 as pre-releases (v0.8 and v1.0 seen working on an M1 with macOS 15). Batch 6, "Fidelity", done at step 54 (the design locked at 53); batch 7, "Ready for release", closed at step 57 (`v0.7`); batch 8, "Materials and light", done at step 64 (`v0.8`); batch 9, the release, done at step 67 (`v1.0`, the first full release); next, batch 10, the web version. The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
 
 ## How the batches work (Part 2)
 

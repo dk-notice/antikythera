@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (step 67 done: batch-end checks, v1.0 tagged)
+Updated: 2026-12-14 (step 67 done: batch-end checks, v1.0 published)
 
 Last workflow retro: 2026-12-13.
 
@@ -27,9 +27,9 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 9, the release, is done: steps 65 to 67 (`docs/plan.md`). `v1.0` is tagged, built and
-  notarized, and on GitHub as a draft until the owner has opened the download on the M1 with
-  macOS 15; then it is published as the first full release.
+- Batch 9, the release, is done: steps 65 to 67 (`docs/plan.md`). `v1.0` is published, the
+  first full release and GitHub's "Latest", after the owner opened the download on the M1 with
+  macOS 15 (owner, 2026-12-14).
 - Next: batch 10, the web version (`docs/plan.md`), after the owner has used v1.0 a while and
   its outline is re-read with them.
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
