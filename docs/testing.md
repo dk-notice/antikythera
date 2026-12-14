@@ -245,6 +245,7 @@ Tests given a new name, old name first. `scripts/check-tests.py` reads these lin
 - `everyGearIsLabelledOnEachFace` is now `everyGearIsLabeledOnEachFace`: US spelling (owner, 2026-12-10).
 - `cancelledMovieLeavesNothing` is now `canceledMovieLeavesNothing`: US spelling (owner, 2026-12-10).
 - `everyListedFaceIsLabelled` is now `everyListedFaceIsLabeled`: US spelling (owner, 2026-12-10).
+- `ageIsNewUnlessChosen` is now `ageIsUsedUnlessChosen`: Used became the default age (owner, 2026-12-13).
 - `circularPlateIsLabelledRoundItsRim` is now `circularPlateIsLabeledRoundItsRim`: US spelling (owner, 2026-12-10).
 - `frontCoverMouldingIsClosedAndMoulded` is now `frontCoverMoldingIsClosedAndMolded`: US spelling (owner, 2026-12-10).
 - `frontCoverIsThe2021PlateInItsMoulding` is now `frontCoverIsThe2021PlateInItsMolding`: US spelling (owner, 2026-12-10).
