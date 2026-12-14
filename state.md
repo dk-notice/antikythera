@@ -2,7 +2,7 @@
 
 Updated: 2026-12-13 (step 64 done: batch 8 closed, v0.8)
 
-Last workflow retro: 2026-12-12.
+Last workflow retro: 2026-12-13.
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -136,17 +136,6 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   and pale never surviving (`EvidenceViewTests/paleMeansHypotheticalAndBronzeMeansNot`), so a
   changed class may change the plain material too. The plain look keeps its
   materials (evidence view: [evidence-view.md](docs/features/evidence-view.md)).
-- Each back arbor has its own width (`BackLayout.shaftRadius(of:)`; `BackLayout.shaftRadius`
-  is only the unmeasured ones'): a new hole, stub or label clearance reads the axis's own, and
-  a wider arbor keeps `BackLayoutTests/noArborPassesThroughAGearOnAnotherAxis` passing. The
-  fixed tube's width is its own too, not the innermost output tube's (`fixedPipeRadius`); a
-  gear planted on its square joins `FrontGearLayout.onThePipesSquare`
-  (`StrapHoleTests/theFixedGearsSquareHolesSitOnTheTubesSquare`). k2's slot through the rim
-  may be no wider than a tooth's root (`GearShape.slotMouth` traps).
-- k2 reaches past e4's inner edge, drawn at its measure since step 47, so it stands behind e4:
-  a change to the table's depths keeps `BackGearMeshTests/tableGearsHitNothing` passing, and
-  the block beside k1 `theBlockBesideK1HitsNothing`; a gear or shaft moved in front of the Main
-  Plate near d keeps `FrameTests/bridgeOverD1ClearsWhatTurnsBesideIt` passing.
 - The Renderer uses only Metal features WebGPU also has (`CLAUDE.md`, "Architecture"), so
   step 69 can port it; a new pass or texture keeps to that list (no test yet: step 65).
 - A part's finish follows its material and its name's last word (`PartFinish`), with its axis
@@ -182,34 +171,10 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   line's start (`BackPlateInscription.englishLettering`, step 27i), the edition's brackets read by
   `EnglishLettering.typed`, placed by `EnglishLettering.fitted`; the other three likewise from
   `IAM2016Translations` (step 27j), whose CC BY-NC text stays in that file alone.
-- A part put inside the Moon phase cylinder, or a change to q1's size, its hole or the rim's
-  height, keeps `MoonPhaseAnomalyTests/gearsFitInsideTheCylinder` passing: Carman & Di
-  Cocco's lower gears must pass at least 0.1 mm under q1's edge and above the rim's edge
-  ([moon-cylinder.md](docs/features/moon-cylinder.md) has the drawn gaps). A setting
-  that draws parts of new names joins `PartLabels.optionSets`, or `parts only` won't know them.
-- A new shaft, tube or post no longer than it is wide needs its name's kind in
-  `ExplodedView.joiningKinds`, or it becomes a layer and holds layers together in the exploded
-  view (nothing fails; look at a side view). A change to the back gears' depths or the spiral
-  pointers' pins keeps `ExplodedViewTests/backGearsComeApartInTheDiagramsRows` passing (layers
-  form at 0.45 of shared depth; the nearest cases are 0.41 and 0.50). A piece named apart from
-  its part only so the exploded view can move it (the bar's fork) is added by hand in
-  `Trains.drawn`, or one-train view drops it (`OneTrainTests/nothingInATrainFloats` holds the
-  fork); so is a part that keeps another on and carries nothing (the bridge over k2, the
-  studs' pins). A new piece of the case's wood joins `CoverClearanceTests.wood`.
-- The Strap's hole and the D-plate's bearing are cut over r1's axis wherever r1 stands
-  (`FrontGearTrains.strapMesh`, `dPlateMesh`; `StrapHoleTests`), and the arbor's tip must end
-  inside the Strap (`FragmentDTests`): a step that moves r1 or the Strap's depth keeps both
-  passing. The D-plate's lobe follows the idler 26, and the Strap has a hole for each arbor in
-  `FrontGearLayout.strapBearings`, whose ends stand in front of it: a part put in the Circular
-  Plate's first layer keeps `CircularPlateLayoutTests/nothingCollides` passing. A new pin or rivet on a part in a collision test joins that test's parts
-  (`CircularPlateLayoutTests.parts` has the pillars' pins).
-- Behind the Circular Plate the superior planets' layers keep the 2021 order and their modules
-  the surviving gears' range (`CircularPlateLayoutTests/superiorLayersFollowThe2021OrderAtSurvivingSizes`),
-  and Mars's pin gear, in a layer a1 reaches, stays inside a1's teeth
-  (`CrankTests/a1ClearsWhatTurnsOnB1`): a part moved into layers 2 to 5 makes room some other way.
-- A new back part deeper than the spiral pointers' brackets must move the Back Cover with it:
-  the cover's place is `SpiralPointerFixing.reach` and 0.3 mm (`CoverClearanceTests` fails
-  otherwise).
+- A blatant-error fix to a locked part (`CLAUDE.md`, "Fidelity") first reads the geometry rules
+  in [design-lock.md](docs/features/design-lock.md#rules-for-changing-a-locked-part): arbor
+  widths, k2 behind e4, the Moon phase cylinder's inside, the Strap over r1, the superior
+  layers, the Back Cover's depth, short shafts in the exploded view.
 - Reference data is committed in `Tests/MechanismTests/Data/` and refetched only with its script:
   NASA's eclipse canon with `scripts/fetch-eclipses.py`, JPL's Sun and Moon with
   `scripts/fetch-sky.py`, JPL's planets with `scripts/fetch-planets.py`.
@@ -250,6 +215,14 @@ Each feature page's "Known limits" holds them; the ones a stranger meets first:
 Changes to how we work that aren't specific to this project, to copy back into
 `dk-notice/claude-project-template`. Delete a line once it's been copied.
 
+- `/next-step`: when the plan's next item is a light session, start `/light-step` directly
+  instead of asking (recommended, owner OK'd, 2026-12-13; here in `CLAUDE.md`, "Steps in this
+  project", until the template has it).
+- `/light-step` and `/update-from-template`: the `land.py` line says "as a command of its own",
+  as `/next-step`'s does (recommended, owner OK'd, 2026-12-13: the guard blocked `land.py | tail`
+  in six such sessions in one day).
+- `docs/howto.md`, "Outside review": first find which commit the review read and count the
+  commits since (recommended, owner OK'd, 2026-12-13; here under "Project additions").
 - A worktree session can't land the way `/next-step` says (owner, 2026-12-11: that session
   landed from the main checkout instead): the guard's merge check reads the pass records in the
   main checkout's `build/`, but a worktree's checks write theirs in its own. Either the guard

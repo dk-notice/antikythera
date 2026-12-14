@@ -237,6 +237,9 @@ packages, so there is nothing for a dependency audit.
 - The bar is no blatant errors: a wrong part, shape or place, a collision, something missing.
   "1 to 3 mm is fine" was a casual remark, not a set number (owner, 2026-12-12); under 1 mm
   is not worth a step.
+- Our own tests and thresholds are not evidence. When a source contradicts one, say so and
+  propose changing the test; never offer it as a reason the source must be wrong (recommended,
+  owner OK'd, 2026-12-13: a gear-on-plate test of ours was offered against the CT's plate size).
 - **The design is locked** (owner, 2026-12-12; what is locked: `docs/features/design-lock.md`): no step changes a
   part's shape, size or place, the dials' markings, or the reconstruction options. Only
   materials, lighting, views and the like change. A blatant error is fixed only by the owner's
@@ -247,6 +250,9 @@ packages, so there is nothing for a dependency audit.
 
 - Before asking "Wrap up this session?", say whether what the step found changes any later step
   (its order, size or need). If it does, propose the change to `docs/plan.md` first.
+- When `/next-step` finds that the plan's next item is a light session, start `/light-step`
+  directly instead of asking: its menu is where the owner chooses (recommended, owner OK'd,
+  2026-12-13; asked and answered "yes" four times in one day).
 
 ## Code style for this project
 
