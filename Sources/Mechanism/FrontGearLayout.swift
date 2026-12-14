@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// Where the gearing on b1's front sits: each gear's axis on b1 unturned (it turns with b1), the
 /// layers front to back between b1 and the Strap, and the parts that aren't gears (the mean Sun's

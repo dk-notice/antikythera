@@ -1,5 +1,3 @@
-import Foundation
-
 /// The Parapegma Inscription: a star calendar engraved on the two Parapegma Plates above and below
 /// the front dial, and the index letters beside the zodiac's degree marks that point to its lines
 /// [IAM2016 §3]. It listed 42 events in the Sun's year: the Sun entering each sign, the solstices

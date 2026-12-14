@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// Where each part of the gearing on b1's front stands at a moment: every gear's angle, the
 /// inferior planets' pins and the followers that track them, the true Sun's pin and follower, and

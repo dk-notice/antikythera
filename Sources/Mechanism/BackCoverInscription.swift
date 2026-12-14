@@ -1,5 +1,3 @@
-import Foundation
-
 /// The Back Cover Inscription: a description of the mechanism's dials and pointers, engraved on
 /// the inside face of the Back Cover, the right way up and read from the front once the cover is
 /// off [IAM2016 §5.1]. What survives is two runs of lines, from towards their beginnings (left

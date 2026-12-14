@@ -1,5 +1,3 @@
-import Foundation
-
 /// The real sky's motion between two moments and the planets' places at the second: what
 /// re-anchoring the mechanism needs (Mechanism's `Reanchor.Sky`). Motions in degrees, unwrapped.
 public struct SkyMotion: Sendable {

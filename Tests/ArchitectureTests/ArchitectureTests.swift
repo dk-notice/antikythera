@@ -16,11 +16,13 @@ import Testing
     }
 
     static let rules: [String: Rule] = [
-        // Plain Swift: the numbers and the date arithmetic. No graphics, no interface.
-        "Mechanism": Rule(allowed: ["Foundation"]),
+        // Plain Swift: the numbers and the date arithmetic. No graphics, no interface, and no
+        // Foundation, only the C library's math (sin, cos, atan2) under its three platform names:
+        // Foundation's international-text data made the WebAssembly build 20 MB (step 68).
+        "Mechanism": Rule(allowed: cMath),
         // The modern sky's formulas, used only to re-anchor the dials. Mechanism may not import it,
         // so the sky tests still catch a modern ephemeris slipped into the model.
-        "ModernSky": Rule(allowed: ["Foundation"]),
+        "ModernSky": Rule(allowed: cMath),
         // Shapes from numbers. Portable, so the web version builds it: Foundation only, but for
         // today's letter outlines (Core Text, Core Graphics) and Apple's vector functions (simd).
         "Geometry": Rule(allowed: ["Foundation", "Mechanism"], exceptions: geometryExceptions),
@@ -31,6 +33,10 @@ import Testing
         // Connects the others.
         "AntikytheraApp": Rule(allowed: nil),
     ]
+
+    /// The C library, where the math functions live: Darwin on the Mac, Glibc on Linux, WASILibc
+    /// in WebAssembly.
+    static let cMath: Set<String> = ["Darwin", "Glibc", "WASILibc"]
 
     /// Keyed by file name alone: Geometry has no subfolders. One added would need the path here.
     static let geometryExceptions: [String: Set<String>] = {

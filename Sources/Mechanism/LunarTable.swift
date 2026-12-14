@@ -1,5 +1,3 @@
-import Foundation
-
 /// The Moon's uneven train on and around the e3/e4 table: e5 (on e2's arbor) turns k1, which rides
 /// on the table; a pin on k1 drives k2 through a radial slot (`PinAndSlot`); k2 turns e6, which
 /// shares the inner shaft of axis e with e1; e1 turns b3 on b's axis, which carries the Moon to

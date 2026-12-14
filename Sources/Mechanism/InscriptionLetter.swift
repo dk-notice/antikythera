@@ -1,5 +1,3 @@
-import Foundation
-
 /// One letter's place along a line of an inscription, as an edition reads it: what it is, whether
 /// barred, and its place from the line's start. The plate inscriptions (`BackPlateInscription`,
 /// `BackCoverInscription`) type each line as one character per place: a capital for a letter

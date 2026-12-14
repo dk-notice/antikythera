@@ -1,5 +1,3 @@
-import Foundation
-
 /// What `--readout` and the control channel's `readout` print: the moment and every dial's
 /// reading, as plain text, one `name: value` per line, so a script or a test can pick out a line.
 /// Each back dial reads both by name (as its inscriptions would) and by position. It lives in
@@ -15,11 +13,11 @@ public enum Readout {
         let month = dials.metonicMonth
         return """
             date: \(date) UT (\(calendar) calendar, \(date.historicalYear))
-            julian day: \(String(format: "%.5f", moment.julianDay.doubleValue))
-            b1 turns since epoch: \(String(format: "%.6f", MainDrive.turns(at: moment).doubleValue))
+            julian day: \(rounded(moment.julianDay, places: 5))
+            b1 turns since epoch: \(rounded(MainDrive.turns(at: moment), places: 6))
             b1 angle: \(angle(degrees))° clockwise from the front
             time: \(time(options.time))
-            crank turns since epoch: \(String(format: "%.6f", Crank.turnsSinceEpoch(at: moment).doubleValue)) (a1 at \(angle(Crank.angle(at: moment) * 180 / .pi))° clockwise from the right)
+            crank turns since epoch: \(rounded(Crank.turnsSinceEpoch(at: moment), places: 6)) (a1 at \(angle(Crank.angle(at: moment) * 180 / .pi))° clockwise from the right)
             mean sun longitude: \(decimal(dials.meanSunLongitude, places: 4))°
             true sun longitude: \(angle(sun.longitude))° (mean \(decimal(sun.meanLongitude, places: 4))°, eccentre \(signed(sun.anomalyCorrection))°; hypothetical)
             \(calendarLines(at: moment, options: options))
@@ -232,14 +230,13 @@ public enum Readout {
 
     /// Degrees to 4 places, cut like the dials so 359.99999° never reads 360.0000°.
     public static func angle(_ degrees: Double) -> String {
-        let cut = (degrees * 10_000).rounded(.down) / 10_000
-        return String(format: "%.4f", cut)
+        written(Int128((degrees * 10_000).rounded(.down)), places: 4)
     }
 
     /// A correction with its sign: "+3.2000", "-6.5000", cut towards zero.
     public static func signed(_ degrees: Double) -> String {
-        let cut = (degrees * 10_000).rounded(.towardZero) / 10_000
-        return String(format: "%+.4f", cut == 0 ? 0 : cut)
+        let cut = Int128((degrees * 10_000).rounded(.towardZero))
+        return (cut < 0 ? "" : "+") + written(cut, places: 4)
     }
 
     /// "cell 1 of 223, 0.4474 through": cells are numbered from 1, as on the dial. A pointer
@@ -256,9 +253,29 @@ public enum Readout {
     /// Cut, not rounded, to `places` decimals: a pointer a hair before the end of a cell reads
     /// 0.9999 through it, never 1.0000.
     public static func decimal(_ value: Fraction, places: Int) -> String {
+        written((value * Fraction(scale(places))).floor, places: places)
+    }
+
+    /// Rounded to the nearest `places`-th decimal, a half rounding up, worked out on the exact
+    /// fraction: for numbers that are no dial's reading (the Julian day, turns since the epoch).
+    static func rounded(_ value: Fraction, places: Int) -> String {
+        written((value * Fraction(scale(places)) + Fraction(1, 2)).floor, places: places)
+    }
+
+    /// `units`, counted in `places`-th decimals, written out: (-1523, 6) is "-0.001523". Our own
+    /// in place of Foundation's printf-style formatting, which would pull all of Foundation's
+    /// international-text data into the WebAssembly build (step 68, docs/features/web-core.md).
+    static func written(_ units: Int128, places: Int) -> String {
+        let digits = String(units.magnitude)
+        let padded = String(repeating: "0", count: max(0, places + 1 - digits.count)) + digits
+        let point = padded.index(padded.endIndex, offsetBy: -places)
+        let number = places == 0 ? padded : padded[..<point] + "." + padded[point...]
+        return (units < 0 ? "-" : "") + number
+    }
+
+    static func scale(_ places: Int) -> Int128 {
         var scale: Int128 = 1
         for _ in 0..<places { scale *= 10 }
-        let cut = Double((value * Fraction(scale)).floor) / Double(scale)
-        return String(format: "%.\(places)f", cut)
+        return scale
     }
 }

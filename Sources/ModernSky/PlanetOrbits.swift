@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// The five planets' and the Earth's places by Keplerian orbits whose elements change slowly with
 /// time: Standish's approximate positions, fitted to JPL's ephemeris for 3000 BC to AD 3000, good

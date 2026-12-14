@@ -1,5 +1,3 @@
-import Foundation
-
 /// What drives each drawn part and what holds it (step 15, docs/features/connections.md): one
 /// entry per part the scene draws, by the part's name (a gear by its label, "arbor e", "Mercury
 /// follower", "Moon pointer"). Every part the App draws carries one of these names, and takes its
@@ -400,7 +398,7 @@ public enum Connections {
                 part(name, .frontGearing, .turnsWith(arbor.name), "Circular Plate")
             } else if arbor.name.hasSuffix(" stud") {
                 // The offset stud stands on its hub (`CircularPlateLayout.arbors`).
-                part(name, .frontGearing, .turnsWith("Circular Plate"), arbor.name.replacingOccurrences(of: " stud", with: " hub"))
+                part(name, .frontGearing, .turnsWith("Circular Plate"), arbor.name.replacing(" stud", with: " hub"))
                 // The pin across the stud's end, which keeps its gear on (step 46).
                 part("\(name) pin", .frontGearing, .turnsWith(name), name)
             } else {

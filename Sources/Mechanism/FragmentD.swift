@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// Fragment D's arbor and rivets as the 2021 supplement describes them [F2021-SI §5.4, Fig. S14]
 /// (step 36): r1 and Venus's disk are "riveted together and have square holes at their centre

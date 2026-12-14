@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// ΔT, the difference between the uniform time the sky's formulas run on (Terrestrial Time) and
 /// Universal Time, which follows the Earth's slowing rotation: about 3.6 hours in 205 BC, about

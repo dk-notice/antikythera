@@ -1,5 +1,3 @@
-import Foundation
-
 /// The Front Cover Inscription: the planets' synodic cycles, their stations, risings and the days
 /// between them, in the same order as the Back Cover Inscription's [IAM2016 §6.1; F2021-SI
 /// §2.4.1], engraved on the outside face of the Front Cover, upright, so it reads with the cover

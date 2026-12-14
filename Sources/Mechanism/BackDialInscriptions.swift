@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// The back dials' inscriptions besides the eclipse glyphs (`BackDialLayout.glyphMark`): the
 /// Metonic months and year numbers in their cells, the skipped days inside the innermost turn,

@@ -1,5 +1,3 @@
-import Foundation
-
 /// Which language the dials' words are engraved in: Greek capitals as the plate has them (the
 /// default), or English (step 27h, owner, 2026-12-10). A setting of how the machine is shown, not
 /// of the reconstruction, so it is passed beside the options, not in them. The four long

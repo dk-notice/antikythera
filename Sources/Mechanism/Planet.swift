@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// A planet at a moment, as the 2021 model's gearing shows it on its ring. Hypothetical: no
 /// planet gear survives, except perhaps Venus's 63 in Fragment D [F2021-SI §5].

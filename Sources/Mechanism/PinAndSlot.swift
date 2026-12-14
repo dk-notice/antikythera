@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// The lunar pin-and-slot on the e3/e4 table: k1 carries a pin that runs in a radial slot on k2,
 /// and k2's axis is set slightly off k1's. k1 turns evenly, so k2, following the pin, runs fast

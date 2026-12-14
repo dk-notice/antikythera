@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// Where each gear behind b1 that turns about a fixed axis stands at a moment: its arbor's exact
 /// turns (`BackGearing`) plus the angle the gear was fixed to its arbor at.

@@ -1,5 +1,3 @@
-import Foundation
-
 /// The Back Plate Inscription: the eclipse descriptions engraved on the back plate to the right
 /// of the Saros dial (seen from the back), each paragraph saying from which direction "they"
 /// start, veer about and end up, how large and of what color, and followed by a row of index

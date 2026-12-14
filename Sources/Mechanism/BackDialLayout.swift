@@ -1,4 +1,10 @@
-import Foundation
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(WASILibc)
+import WASILibc
+#endif
 
 /// The back dials' shapes on the plate: the two spirals, the three small dials, and which way
 /// each pointer stands for a moment. Angles here are as the dials are read, from the back:

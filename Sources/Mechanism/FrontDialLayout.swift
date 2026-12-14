@@ -1,5 +1,3 @@
-import Foundation
-
 /// The front dial's scales as engraved, and the sizes of what turns over them: the zodiac's
 /// degree marks and sign names on the Dial Plate, the calendar ring's day marks and month names,
 /// the holes under the ring and its peg, and the 2021 ring display's Date ring, true Sun ring,
