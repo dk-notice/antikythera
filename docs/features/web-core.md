@@ -78,8 +78,8 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
   it part of a check and step 75 runs it in CI.
 - The probe prints the default options only. Re-anchoring needs the App's `Anchoring`, which
   step 72's exports take over.
-- Only Mechanism and ModernSky are portable so far. Geometry still uses Foundation, Core Text,
-  Core Graphics and `simd` (step 69).
+- Only Mechanism and ModernSky are portable so far. Geometry reads its fonts with its own reader
+  since step 69, but still uses Foundation and `simd` (step 70).
 - Load times are estimates from size and a local fetch, not a measurement over a real network.
 
 ## Decisions

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (step 68 done: the core in WebAssembly, Foundation out of Mechanism and ModernSky; step 69 next)
+Updated: 2026-12-14 (step 69 done: our own font reader, the labels in Routed Gothic Narrow; step 70 next)
 
 Last workflow retro: 2026-12-13.
 
@@ -34,9 +34,14 @@ Keeping it short without losing anything:
   Both re-read with the owner and written out (owner, 2026-12-14: `docs/plan.md`).
 - Step 68 done: Mechanism and ModernSky in WebAssembly, the readout in a browser matching
   `--readout`, 2.75 MB gzipped once Foundation left them (it was 20.3 MB)
-  ([web-core.md](docs/features/web-core.md)). Next: step 69, portable Geometry.
-- The labels' font will be Routed Gothic Narrow, and from step 70 both fonts ship as baked
-  outlines, the labels' named "Antikythera Labels" (owner, 2026-12-14: `docs/plan.md`, batch 10).
+  ([web-core.md](docs/features/web-core.md)).
+- Step 69 done: our own TrueType reader in place of Core Text and Core Graphics, the four drawn
+  Greek letters as computed outlines (design manifest re-approved, owner, 2026-12-14), the
+  labels in Routed Gothic Narrow, plates' labels down to 0.5 mm (owner, 2026-12-14)
+  ([lettering.md](docs/features/lettering.md), [labels.md](docs/features/labels.md)).
+- Next: step 70, baked letter outlines, then Foundation and `simd` out of Geometry (moved there
+  from step 69, recommended, owner OK'd, 2026-12-14); the labels' baked font named "Antikythera
+  Labels" (owner, 2026-12-14: `docs/plan.md`, batch 10).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work
@@ -116,7 +121,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 - Mechanism and ModernSky import no Foundation, only the C library's math (`Darwin`, `Glibc`,
   `WASILibc`), so the WebAssembly build stays small (owner, 2026-12-14;
   `ArchitectureTests`). Mechanism's numbers are written out by its `Readout`, not
-  `String(format:)`; Geometry and Scene follow at steps 69 and 71.
+  `String(format:)`; Geometry and Scene follow at steps 70 and 71.
 - Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `Viewer.earliest`,
   `Viewer.latest`); a run's moments are on the millisecond and a crank's on `Crank.momentGrid`.
   A new way of moving the date keeps its moments in range and on a fixed grid: Mechanism's
@@ -176,6 +181,10 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   `SavedSettingsTests/everySettingComesBackAtTheNextLaunch` (nothing fails without it). A new
   plate setting shown by default goes in `SavedSettings.laterPlates`, so lists saved before it
   show it; one hidden by default (the covers) stays out of it.
+- Letters come from our own `TrueTypeFont`, with no fallback font: a character missing from its
+  font stops the app. A new label or engraved character must be in Aegean (or drawn,
+  `DrawnLetter`) or in Routed Gothic Narrow (`LetteringFontTests`,
+  `TrueTypeFontTests/everyLabelCharacterIsInTheLabelsFont`).
 - Every word engraved on a dial takes a `LetteringLanguage` and has its English, placed by its
   Greek line (`Lettering.saying`); a new one joins `LetteringFontTests.everyEnglishLine` and the
   placement tests' English runs ([english-lettering.md](docs/features/english-lettering.md)).

@@ -65,7 +65,7 @@ numbers and sources.
 Meeus's examples and JPL's Sun and Moon in 205–150 BC; Standish's planets against JPL.
 
 **ArchitectureTests:** each module imports only what `CLAUDE.md`'s table allows (Mechanism
-and ModernSky the C library's math only, no Foundation; Geometry Foundation only, Geometry's Core Text, Core Graphics and `simd` named file
+and ModernSky the C library's math only, no Foundation; Geometry Foundation only, Geometry's `simd` named file
 by file, an exception no longer used failing), Mechanism never reads the clock, the shaders use
 nothing WebGPU lacks, nor does the Renderer's Swift set it up
 (`shadersUseOnlyWhatWebGPUHas`), every folder under `Sources/` is in the
@@ -111,6 +111,11 @@ clock read, each WebGPU gap.
   `BackInscriptionTests`, `BackPlateInscriptionTests`, `BackCoverInscriptionTests`,
   `FrontCoverInscriptionTests`, `ParapegmaInscriptionTests`, `LongInscriptionEnglishTests`,
   `RingMarkingsTests`.
+- Our own font reader against what Core Text gave when it took over (step 69: then all 15,629
+  engraved letter loops matched point for point, a one-off check): `TrueTypeFontTests`, with
+  Core Text's numbers stored, so it needs no Apple framework (sizes, advances, the boxes of a
+  simple and a composite glyph, kerning, a contour of control points only, every label character
+  in the labels' font).
 
 **AppTests**, the app as a user drives it:
 

@@ -10,8 +10,8 @@ import Testing
     /// CLAUDE.md's table.
     struct Rule {
         let allowed: Set<String>?
-        /// Apple-only frameworks a portable module still uses, by file. Each is to go (step 69,
-        /// Portable Geometry), and an entry the file no longer needs fails, so the list only shrinks.
+        /// Apple-only frameworks a portable module still uses, by file. Each is to go (step 70,
+        /// with Foundation), and an entry the file no longer needs fails, so the list only shrinks.
         var exceptions: [String: Set<String>] = [:]
     }
 
@@ -24,7 +24,8 @@ import Testing
         // so the sky tests still catch a modern ephemeris slipped into the model.
         "ModernSky": Rule(allowed: cMath),
         // Shapes from numbers. Portable, so the web version builds it: Foundation only, but for
-        // today's letter outlines (Core Text, Core Graphics) and Apple's vector functions (simd).
+        // Apple's vector functions (simd). The letters' outlines come from our own font reader
+        // (`TrueTypeFont`), not Core Text, since step 69.
         "Geometry": Rule(allowed: ["Foundation", "Mechanism"], exceptions: geometryExceptions),
         // Drawing: knows meshes and materials, not gears, and has no window of its own. Ported by
         // hand to WebGPU (step 71), so no Apple framework past Metal and writing images.
@@ -40,10 +41,7 @@ import Testing
 
     /// Keyed by file name alone: Geometry has no subfolders. One added would need the path here.
     static let geometryExceptions: [String: Set<String>] = {
-        var list: [String: Set<String>] = [
-            "LetteringShape.swift": ["CoreGraphics", "CoreText"],
-            "DrawnLetter.swift": ["CoreGraphics", "CoreText"],
-        ]
+        var list: [String: Set<String>] = [:]
         for file in ["CaseShape", "CrownGearShape", "Extrusion", "FragmentDShape", "GearLabelShape",
                      "GearShape", "Mesh", "PartLabelShape", "PointerShape", "SphereShape",
                      "Triangulation", "TurnedShape"] {

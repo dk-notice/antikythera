@@ -7,7 +7,8 @@ is on its page in `docs/features/`; what a step did and how it was checked is in
 
 **Status:** batches 1 to 9 done, `v1.0` released (the first full release). Batch 10, the
 portable core, under way: step 68 done (the toolchain, Mechanism and ModernSky in WebAssembly
-with no Foundation); next, step 69, portable Geometry. Then batch 11, the web version. Both
+with no Foundation); step 69 done (our own font reader, the labels in Routed Gothic Narrow);
+next, step 70, baked letter outlines. Then batch 11, the web version. Both
 re-read with the owner on 2026-12-14. The
 design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape,
 size or place ([design-lock.md](features/design-lock.md)).
@@ -73,7 +74,7 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   2026-12-14, raised from an earlier 3 MB: a few seconds' load is fine). Step 68 measured
   20.3 MB gzipped with Foundation and 2.75 MB without, so Foundation leaves all four portable
   modules, with only the C library's math in its place: Mechanism and ModernSky at step 68
-  (owner, 2026-12-14), Geometry at step 69, Scene from its start at step 71. No font file
+  (owner, 2026-12-14), Geometry at step 70, Scene from its start at step 71. No font file
   ships: both fonts' outlines are baked at build time (step 70).
 - A sixth module, Scene, platform-neutral (no Apple framework, no Metal), between Geometry and
   Renderer, App and the web exports: `CLAUDE.md`'s table and `ArchitectureTests` change with it.
@@ -90,30 +91,6 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
 
 ### Batch 10 (v1.0.1) — The portable core
 
-- **69 — Portable Geometry:** our own TrueType reader in Geometry (cmap, loca/glyf with
-  composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and Core Graphics, for
-  Aegean and the labels' new font; the fallback-font rescaling in `LetteringShape` removed (Aegean
-  has every letter). Small helpers on the standard library's SIMD types in place of Apple's
-  `simd` (which also clears `GeometryTests`' Core Text and `simd` for Linux). Step 65's
-  exception list emptied. Foundation out of Geometry too, the C library's math only, as
-  Mechanism since step 68 (`ArchitectureTests`' `cMath`): Foundation alone made the WASM file
-  20 MB ([web-core.md](features/web-core.md)).
-  - Under the lock (step 53) Aegean's letters don't change: the design-lock test passes with
-    the manifest unchanged, except the glyphs below, and a letter that moves is a bug in the
-    reader. A reference picture that differs only by rounding is shown to the owner before
-    it is re-approved.
-  - `DrawnLetter`'s `.thousandSign`, `.six` and `.ovalTheta` drawn as closed contours worked out
-    in code, in place of Core Graphics' stroking and shape intersection; `.dottedTheta` as
-    Aegean's Ο plus a circle. Their manifest lines are re-approved once with the owner, and the
-    change recorded as a dated decision in [design-lock.md](features/design-lock.md).
-  - The labels' font (`GearLabelShape.fontName`, today the system's DIN Condensed, which can't
-    be shipped) replaced by Routed Gothic Narrow (`routed-gothic-narrow.ttf` from
-    `dse/routed-gothic`, unmodified, with its OFL 1.1 license; credited in `ASSETS.md`); the
-    label reference pictures shown to the owner (owner, 2026-12-14).
-  - To check: its file is filled outlines, not a centerline font; it covers "·" (its coverage
-    table lists U+00B7) and the labels' other characters; it reads at the labels' 0.6 to 1.0 mm
-    and the labels still fit their spaces. `Triangulation`'s fallback ear can come out inverted
-    on a near-flat reflex corner, more likely with raw font outlines: check it then.
 - **70 — Baked letter outlines:** a script (`scripts/`, Swift, using step 69's reader) reads
   Aegean and Routed Gothic Narrow from an unshipped folder and writes the outlines of only the
   characters the code engraves or labels into a small data file per font, which Geometry reads
@@ -126,6 +103,12 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   - The "Fonts" line under `CLAUDE.md`'s Exposure rewritten: the reader then runs only in the
     script, on files in the repository, never in the app or the website.
   - The web side (steps 72 and 74) loads no font: no font bytes passed into WebAssembly.
+  - Then Foundation and `simd` leave Geometry (moved from step 69, recommended, owner OK'd,
+    2026-12-14): small helpers on the standard library's SIMD types in place of Apple's `simd`
+    (which also clears `GeometryTests`' `simd` for Linux), the C library's math in place of
+    Foundation, as Mechanism since step 68 (`ArchitectureTests`' `cMath`): Foundation alone
+    made the WASM file 20 MB ([web-core.md](features/web-core.md)). Step 65's exception list
+    emptied.
   - To settle: where the full fonts are kept (a folder `Package.swift` doesn't bundle, in git,
     with their licenses), and the data file's form (plain numbers, read with Foundation gone).
 - **71 — The Scene module:** a Mac-only refactor. `Sources/Scene/` added to `CLAUDE.md`'s table
@@ -435,6 +418,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 66 | Stricter tests, each proven on a planted fault |
 | 67 | Batch-end checks and v1.0: every doc read against the code, a fresh-eyes review, `v1.0` released |
 | 68 | The toolchain and size gate: Swift 6.4.2 for WebAssembly, the readout in a browser matching `--readout`; Foundation out of Mechanism and ModernSky (20.3 MB to 2.75 MB) ([web-core.md](features/web-core.md)) |
+| 69 | Portable Geometry: our own TrueType reader in place of Core Text and Core Graphics (every ordinary letter point for point as before), the four drawn letters as computed outlines (manifest re-approved), the labels in Routed Gothic Narrow; Foundation and `simd` moved to step 70 ([lettering.md](features/lettering.md), [labels.md](features/labels.md)) |
 
 ## Batch-end checks
 

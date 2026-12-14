@@ -1,10 +1,8 @@
-import CoreGraphics
-import CoreText
 import Foundation
 import Mechanism
 
 /// Engraved letters on a plate (`Lettering`), as one mesh in plate millimeters: each letter's
-/// outline from the Aegean font through Core Text, flattened into straight pieces and filled, a
+/// outline from the Aegean font (`TrueTypeFont`), flattened into straight pieces and filled, a
 /// slab `depth` thick centered on z = 0, laid on the plate like the engraved lines
 /// (`EngravingShape`). A barred line gets a bar over it, as an engraved strip. A few letters the
 /// engraver cut in forms the font lacks are drawn instead (`DrawnLetter`).
@@ -17,22 +15,9 @@ public enum LetteringShape {
     /// Aegean installed on the Mac, perhaps another version, can neither clash with it nor stand
     /// in for it.
     public static let fontName = "Aegean"
-    /// The bundled font file's description, read once. Core Text's font descriptors are immutable
-    /// and safe to share between threads (Apple's Core Text Programming Guide, "Font Descriptors"),
-    /// though the type isn't marked `Sendable`.
-    nonisolated(unsafe) static let aegean: CTFontDescriptor = {
-        guard let url = Bundle.module.url(forResource: "Aegean", withExtension: "ttf"),
-              let descriptors = CTFontManagerCreateFontDescriptorsFromURL(url as CFURL) as? [CTFontDescriptor],
-              let descriptor = descriptors.first else {
-            preconditionFailure("Aegean.ttf is missing from Geometry's resources or can't be read")
-        }
-        return descriptor
-    }()
+    /// The bundled font file, read once.
+    static let aegean = TrueTypeFont(resource: "Aegean")
 
-    /// A font at `size` points: the bundled Aegean for `fontName`, any other by its name.
-    static func font(_ name: String, size: Double) -> CTFont {
-        name == fontName ? CTFontCreateWithFontDescriptor(aegean, size, nil) : CTFontCreateWithName(name as CFString, size, nil)
-    }
     /// The bar over a barred line: its stroke and the height of its middle, as fractions of the
     /// capitals' height, so it sits just clear of their tops (at 0.5).
     static let barWidth = 0.12   // chosen: not published (step 5c)
@@ -72,10 +57,10 @@ public enum LetteringShape {
         return mesh
     }
 
-    /// The line's letters as filled outlines on the plate, in `font` (a PostScript name): all of
-    /// them, or only the surviving or lost ones, laid out and squeezed as the whole line.
-    public static func outlines(of line: Lettering, font: String = fontName, drawing letters: Letters = .all) -> [Outline] {
-        let glyphs = letterGlyphs(line.text, height: line.height, font: font, engraversForms: line.language == .greek)
+    /// The line's letters as filled outlines on the plate: all of them, or only the surviving or
+    /// lost ones, laid out and squeezed as the whole line.
+    public static func outlines(of line: Lettering, drawing letters: Letters = .all) -> [Outline] {
+        let glyphs = letterGlyphs(line.text, height: line.height, engraversForms: line.language == .greek)
         let all = fitted(glyphs.map(\.loops).flatMap { $0 }, to: line.maxWidth)
         // Pick the requested letters' loops out of the fitted whole, glyph by glyph.
         var next = all.makeIterator()
@@ -118,122 +103,46 @@ public enum LetteringShape {
 
     /// The letters' outlines in the text's own frame, millimeters: x along the line, y up, the
     /// origin halfway along and halfway up the capitals. Each loop is a closed run of points.
-    static func letterLoops(_ text: String, height: Double, font fontName: String = fontName,
+    static func letterLoops(_ text: String, height: Double, font: TrueTypeFont = aegean,
                             engraversForms: Bool = true) -> [[SIMD2<Double>]] {
-        letterGlyphs(text, height: height, font: fontName, engraversForms: engraversForms).flatMap(\.loops)
+        letterGlyphs(text, height: height, font: font, engraversForms: engraversForms).flatMap(\.loops)
     }
 
     /// The same loops glyph by glyph, each with its letter's place in the text (0-based, in
     /// characters), in the order laid out. Without `engraversForms` (an English line, whose 2 is
-    /// a digit, not the papers' thousand sign) every letter comes from the font.
-    static func letterGlyphs(_ text: String, height: Double, font fontName: String = fontName,
+    /// a digit, not the papers' thousand sign) every letter comes from the font. Each letter is
+    /// set after the last by its advance and the font's kerning between the two, as Core Text set
+    /// them before step 69, with no ligatures: each letter is cut on its own, and each glyph must
+    /// map back to one letter's place for the evidence view's tint.
+    static func letterGlyphs(_ text: String, height: Double, font: TrueTypeFont = aegean,
                              engraversForms: Bool = true) -> [(place: Int, loops: [[SIMD2<Double>]])] {
-        let unit = Self.font(fontName, size: 1)
-        let font = Self.font(fontName, size: height / CTFontGetCapHeight(unit))
-        // A drawn letter is laid out as its stand-in, then drawn in the stand-in's place, found by
-        // its UTF-16 offset, which is what Core Text's string indices count (a drawn letter and its
-        // stand-in are one unit each, so the offsets agree).
-        var drawn: [Int: DrawnLetter] = [:]
-        var letterAt: [Int: Int] = [:]  // UTF-16 offset → the letter's place in characters
-        var place = 0
-        for (k, character) in text.enumerated() {
-            if fontName == Self.fontName, engraversForms, let letter = DrawnLetter(character) { drawn[place] = letter }
-            letterAt[place] = k
-            place += character.utf16.count
-        }
-        let laidOut = drawn.isEmpty ? text : String(text.map { engraversForms ? DrawnLetter($0)?.standIn ?? $0 : $0 })
-        // No ligatures: each letter is cut on its own, and each glyph must map back to one letter's
-        // place for the evidence view's tint.
-        let attributed = NSAttributedString(string: laidOut, attributes: [.init(kCTFontAttributeName as String): font,
-                                                                          .init(kCTLigatureAttributeName as String): 0])
-        let ctLine = CTLineCreateWithAttributedString(attributed)
-        let width = CTLineGetTypographicBounds(ctLine, nil, nil, nil)
-        let offset = SIMD2(-width / 2, -CTFontGetCapHeight(font) / 2)
-        var glyphsOut: [(place: Int, loops: [[SIMD2<Double>]])] = []
-        for run in CTLineGetGlyphRuns(ctLine) as! [CTRun] {
-            let count = CTRunGetGlyphCount(run)
-            var glyphs = [CGGlyph](repeating: 0, count: count)
-            var positions = [CGPoint](repeating: .zero, count: count)
-            var indices = [CFIndex](repeating: 0, count: count)
-            CTRunGetGlyphs(run, CFRange(location: 0, length: count), &glyphs)
-            CTRunGetPositions(run, CFRange(location: 0, length: count), &positions)
-            CTRunGetStringIndices(run, CFRange(location: 0, length: count), &indices)
-            let runFont = (CTRunGetAttributes(run) as NSDictionary)[kCTFontAttributeName as String] as! CTFont
-            let isFallback = CTFontCopyPostScriptName(runFont) != CTFontCopyPostScriptName(font)
-            for ((glyph, position), index) in zip(zip(glyphs, positions), indices) {
-                let shift = SIMD2(Double(position.x), Double(position.y)) + offset
-                guard let letterPlace = letterAt[index] else { preconditionFailure("a glyph not at a letter's start in \(text)") }
-                if let letter = drawn[index] {
-                    glyphsOut.append((letterPlace, letter.loops(in: runFont, replacing: glyph).map { $0.map { $0 + shift } }))
-                    continue
+        let scale = height / font.capHeight  // font units to millimeters
+        // A drawn letter is laid out as its stand-in, then drawn in the stand-in's place.
+        let drawsForms = engraversForms && font.name == fontName
+        var laidOut: [(place: Int, glyph: UInt16, drawn: DrawnLetter?)] = []
+        for (place, character) in text.enumerated() {
+            let drawn = drawsForms ? DrawnLetter(character) : nil
+            for scalar in String(drawn?.standIn ?? character).unicodeScalars {
+                guard let glyph = font.glyph(for: scalar) else {
+                    preconditionFailure("\(font.name) has no letter \(character) (in \(text))")
                 }
-                guard let path = CTFontCreatePathForGlyph(runFont, glyph, nil) else { continue }
-                var glyphLoops = flatten(path)
-                // A letter from another font whose top stands above the capitals is scaled down
-                // about its foot to their height, as the plate's numerals stand no taller than its
-                // letters (J2020 writes 16 as ΙC). Aegean has every letter the plates use, so
-                // this guards only against a letter added later that it lacks.
-                let top = glyphLoops.flatMap { $0 }.map(\.y).max() ?? 0
-                let cap = CTFontGetCapHeight(font)
-                if isFallback, top > cap * 1.02 {  // chosen: a fallback letter 2% over the capitals is scaled (step 25a)
-                    glyphLoops = glyphLoops.map { $0.map { $0 * (cap / top) } }
-                }
-                glyphsOut.append((letterPlace, glyphLoops.map { $0.map { $0 + shift } }))
+                laidOut.append((place, glyph, drawn))
             }
         }
-        return glyphsOut
-    }
-
-    /// A path's closed loops as runs of points, its curves cut into short straight pieces.
-    static func flatten(_ path: CGPath) -> [[SIMD2<Double>]] {
-        var loops: [[SIMD2<Double>]] = []
-        var current: [SIMD2<Double>] = []
-        func point(_ p: CGPoint) -> SIMD2<Double> { SIMD2(Double(p.x), Double(p.y)) }
-        func curve(_ control: [SIMD2<Double>]) {
-            guard let start = current.last, let end = control.last else { return }
-            let all = [start] + control
-            var length = 0.0
-            for (a, b) in zip(all, all.dropFirst()) { length += ((b - a) * (b - a)).sum().squareRoot() }
-            let steps = max(2, Int((length / maxCurveStep).rounded(.up)))
-            for i in 1...steps {
-                let t = Double(i) / Double(steps)
-                // de Casteljau: repeatedly interpolate between neighboring control points.
-                var level = all
-                while level.count > 1 { level = zip(level, level.dropFirst()).map { $0 + ($1 - $0) * t } }
-                current.append(i == steps ? end : level[0])
-            }
+        var pens: [Double] = [], pen = 0.0
+        for (i, letter) in laidOut.enumerated() {
+            if i > 0 { pen += font.kerning(between: laidOut[i - 1].glyph, and: letter.glyph) }
+            pens.append(pen)
+            pen += font.advance(of: letter.glyph)
         }
-        func close() {
-            if current.count > 1, current.first == current.last { current.removeLast() }
-            if current.count >= 3 { loops.append(current) }
-            current = []
+        let offset = SIMD2(-pen * scale / 2, -height / 2)
+        // A glyph with no outline (a space) moves the pen and draws nothing.
+        return zip(laidOut, pens).compactMap { letter, pen in
+            let shift = SIMD2(pen * scale, 0) + offset
+            let loops = letter.drawn?.loops(in: font, scale: scale, replacing: letter.glyph)
+                ?? CurvePath.loops(of: font.contours(of: letter.glyph), scale: scale, maxStep: maxCurveStep)
+            return loops.isEmpty ? nil : (letter.place, loops.map { $0.map { $0 + shift } })
         }
-        path.applyWithBlock { element in
-            let e = element.pointee
-            switch e.type {
-            case .moveToPoint:
-                close()
-                current = [point(e.points[0])]
-            case .addLineToPoint:
-                current.append(point(e.points[0]))
-            case .addQuadCurveToPoint:
-                curve([point(e.points[0]), point(e.points[1])])
-            case .addCurveToPoint:
-                curve([point(e.points[0]), point(e.points[1]), point(e.points[2])])
-            case .closeSubpath:
-                close()
-            @unknown default:
-                break
-            }
-        }
-        close()
-        // Drop repeated points, which would give the triangulation zero-length edges.
-        return loops.map { loop in
-            loop.enumerated().filter { i, p in
-                let next = loop[(i + 1) % loop.count]
-                return ((next - p) * (next - p)).sum() > 1e-12
-            }.map(\.element)
-        }.filter { $0.count >= 3 }
     }
 
     /// A point of the text's frame on the plate. A straight line read from the back: x runs to

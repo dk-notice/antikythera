@@ -99,6 +99,11 @@ option is added to the combinations by hand).
   same outline fails (recommended, owner OK'd, 2026-12-12, step 53).
 - Later settings list only what differs from the default, so the file stays short and a
   change to one setting reads at a glance (step 53).
+- **The drawn letters re-approved** (owner, 2026-12-14, step 69): when the project's own font
+  reader replaced Core Text and Core Graphics, the four drawn letters (the thousand sign, the 6,
+  both thetas) were worked out as closed outlines in code. Eleven lettering lines changed in
+  triangle count or volume (by up to 0.02 mm³), no box moved, and the owner approved the new
+  manifest after seeing the letters side by side ([lettering.md](lettering.md)).
 
 ### Rules for changing a locked part
 
