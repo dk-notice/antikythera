@@ -38,21 +38,26 @@ worth keeping goes in the feature page's "Decisions".
 
 ## Look
 
-- **Front and back side by side** (owner, 2026-12-10: parked; asked at batch 10's proposal,
-  once step 55's views are in use, recommended, owner OK'd, 2026-12-12): one
+- **Front and back side by side** (owner, 2026-12-10: parked; asked at the web batches'
+  re-read and kept parked, not in batches 10 or 11, owner, 2026-12-14): one
   window split in two, each half its own camera (Front left, Back right at first, each orbited
   where the pointer is), drawn as one picture with two viewports rather than two views, so
   `--render`, `--video` and the web version get it too; a `View → Front & Back` command. The real
   machine could never be seen from both sides at once.
 
-- **Screen callouts** (step 20b; owner, 2026-12-10: asked at batch 11's proposal, Explained,
+- **Pre-baked studio light for the web** (owner, 2026-12-14: parked): the studio image's
+  prefiltered levels computed once on the Mac and shipped, in place of the raw `.hdr` decoded
+  and prefiltered in the browser (step 73). Taken up only if the web version's cold load feels
+  slow.
+
+- **Screen callouts** (step 20b; owner, 2026-12-10: asked at batch 12's proposal, Explained,
   after guide mode; written into the plan there, recommended, owner OK'd, 2026-12-12): each part's name in screen-sized text beside it, joined to it by
   a leader line, as in a technical drawing: readable at any zoom, unlike the stamped gear labels
   ([labels.md](features/labels.md)), whose letters are 0.6 to 1 mm (up to 3 mm on the plates). With about 70 gears they would
   crowd the view, so best for one train, or the parts near the pointer. The renderer has no 2D
   overlay yet; text drawn over the frame as the date caption is (`DateCaption`) is one way.
 - **Ray tracing** (not scheduled, Mac only: `docs/plan.md`, owner, 2026-12-10)**,** as in Lepine: bronze reflecting bronze, the stones' sparkle. The only way to get it: a reflection capture from the mechanism's center was planned for step 59 and dropped (owner, 2026-12-13), since from there it sees only the inside of b1 and the plates.
-- **Reading a cover on its own** (step 25c; owner, 2026-12-10: asked at batch 11's proposal,
+- **Reading a cover on its own** (step 25c; owner, 2026-12-10: asked at batch 12's proposal,
   Explained; written into the plan there, recommended, owner OK'd, 2026-12-12): the Back Cover Inscription faces the back plate, so
   from the front the gearing hides part of it, and from the back it can't be seen
   ([back-cover-inscription.md](features/back-cover-inscription.md)). A flat drawing of a cover's
@@ -80,7 +85,7 @@ worth keeping goes in the feature page's "Decisions".
 
 - Education piece: story, timeline, fun facts and images for lay readers. Sourced outline in
   docs/education/antikythera-education-outline.md (unverified; see its Status). Not scheduled;
-  its outline can feed step 75's cards (owner, 2026-12-07).
+  its outline can feed step 78's cards (owner, 2026-12-07).
 
 ## Tools
 
@@ -123,13 +128,13 @@ Debugging and picture tools parked when the design was locked (owner, 2026-12-12
   `RenderScene` defaults to `.toned` where the app defaults to `.used`; a new path that forgets one
   draws another look than its record claims. To do: one `Look` value in the Renderer, passed
   whole. Since step 64, `SavedSettingsTests/restoreDefaultsForgetsEverything` holds Restore
-  Defaults to a launch's look. Fits the step that next adds a look setting, or step 71's port.
+  Defaults to a launch's look. Fits the step that next adds a look setting, or step 73's port.
 - **The Swift and Metal twin structs unchecked** (fresh-eyes review, step 64): `FrameUniforms`,
   `DrawUniforms`, `ShadowLight`, `ShadowUniforms` and `OcclusionUniforms` match their `.h`
   twins only by comment (sizes matched by hand, step 64); a field added on one side shifts the
   rest, and a misread `worn` or `seed` changes pixels too little for the picture tests. To do: a
   compute kernel that writes each struct's `sizeof` and `offsetof`, compared with
-  `MemoryLayout`. Fits step 66's stricter tests or step 71.
+  `MemoryLayout`. Fits step 73, whose offsets test covers WGSL too.
 - **Behavior keyed on exact material values** (fresh-eyes review, step 64): `Age.aged`,
   `PartFinish.kind`, `EvidenceView.tinted` and `bronzed`, and `GearLabels.material` compare
   materials by `==`, so a bronze with a retuned roughness would not age, take a finish or tint.

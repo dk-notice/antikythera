@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (step 67 done: batch-end checks, v1.0 published)
+Updated: 2026-12-14 (batches 10 and 11 written out with the owner; step 68 next)
 
 Last workflow retro: 2026-12-13.
 
@@ -30,8 +30,9 @@ Keeping it short without losing anything:
 - Batch 9, the release, is done: steps 65 to 67 (`docs/plan.md`). `v1.0` is published, the
   first full release and GitHub's "Latest", after the owner opened the download on the M1 with
   macOS 15 (owner, 2026-12-14).
-- Next: batch 10, the web version (`docs/plan.md`), after the owner has used v1.0 a while and
-  its outline is re-read with them.
+- Next: batch 10, the portable core (`v1.0.1`), starting with step 68, the toolchain and size
+  gate; then batch 11, the web version (`v1.1`). Both re-read with the owner and written out
+  (owner, 2026-12-14: `docs/plan.md`).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work
@@ -89,9 +90,10 @@ Only what a step in any area must respect, one line each, with who decided and w
   - Arbor and dial positions: measured where the evidence is clear, chosen where not, each marked
     (step 3).
   - Plates: each can be shown or hidden, to see the gearing.
-- Batch order (owner, 2026-12-08, 2026-12-10, 2026-12-12, 2026-12-13): `docs/plan.md`,
+- Batch order (owner, 2026-12-08, 2026-12-10, 2026-12-12, 2026-12-13, 2026-12-14): `docs/plan.md`,
   "Order": the design locked, then materials and light (no ray tracing, so the web version
-  lights the same), `v1.0`, the web version, Explained, the scans
+  lights the same), `v1.0`, the portable core and the web version (split in two batches,
+  owner, 2026-12-14), Explained, the scans
   ([design-lock.md](docs/features/design-lock.md)).
 - License: MIT for the code; the inscription translations' CC BY 4.0 and CC BY-NC 4.0 stated
   as exceptions in `LICENSE`, the About panel and the README (recommended, owner OK'd, 2026-12-13).
@@ -137,7 +139,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   changed class may change the plain material too. The plain look keeps its
   materials (evidence view: [evidence-view.md](docs/features/evidence-view.md)).
 - The Renderer uses only Metal features WebGPU also has (`CLAUDE.md`, "Architecture"), so
-  step 71 can port it; a new pass or texture keeps to that list
+  step 73 can port it; a new pass or texture keeps to that list
   (`ArchitectureTests/shadersUseOnlyWhatWebGPUHas` reads the shaders and the Renderer's Swift;
   no test covers memoryless targets).
 - A part's finish follows its material and its name's last word (`PartFinish`), with its axis
