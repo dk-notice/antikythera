@@ -152,7 +152,7 @@ if [ -z "$filter" ] && [ -z "$debug" ]; then
                  /Test run with/ { match($0, /after [0-9.]+ seconds/); print substr($0, RSTART + 6, RLENGTH - 14), suite; suite = "" }' "$log")
     while read -r seconds suite; do
         [ -n "$seconds" ] || continue
-        target=$(grep -rlE "struct $suite\b" Tests | head -n 1 | cut -d/ -f2)
+        target=$(grep -rlE "(struct|class) $suite\b" Tests | head -n 1 | cut -d/ -f2)
         total=$(echo "$total + $seconds" | bc)
         list="$list${list:+, }${target:-?} $(printf '%.1f' "$seconds") s"
     done <<EOF

@@ -83,12 +83,16 @@ import Testing
     /// Re-anchored, the mean Moon is as far off the real one as it was at the epoch (within 0.1°,
     /// chosen: ΔT's uncertainty in 200 BC, 330 s [EM2006], is 0.05° of the Moon's motion), and
     /// its anomaly as nearly in step, give or take half a tooth of k1, at most 6.3° × sin 3.6° ≈
-    /// 0.4° more (`SkyTests/moonsAnomalyIsNearlyInStep`). Faithful, it is a hundred degrees behind.
+    /// 0.4° more (`SkyTests/moonsAnomalyIsNearlyInStep`), and no nearer than the difference in
+    /// the anomaly's size, which re-anchoring can't change: closer, a modern Moon has slipped in
+    /// (measured, step 66: 1.16°; with a modern anomaly planted in re-anchored time, 0.001°).
+    /// Faithful, it is a hundred degrees behind.
     @Test func moonIsAsRightAsAtTheEpoch() {
         let epoch = Self.moonFit(SkyTests.rows, from: Epoch.moment, .standard)
         let anchored = Self.moonFit(Self.rows, from: Self.anchorDate, Self.reanchored)
         #expect(abs(anchored.offset - epoch.offset) < 0.1)
         #expect(anchored.anomaly < 1.65 + 0.4)
+        #expect(anchored.anomaly > 0.25)  // at least 6.57° − 6.29°, as `SkyTests` bounds it
         #expect(abs(Self.moonFit(Self.rows, from: Self.anchorDate, .standard).offset) > 50)
     }
 

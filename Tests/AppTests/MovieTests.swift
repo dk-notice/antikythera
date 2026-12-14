@@ -147,6 +147,37 @@ import Renderer
         #expect(otherFrame > error * 2, "\(otherFrame) vs \(error)")
     }
 
+    /// A movie's own settings reach every frame: a PNG frame of a movie exploded, cut, without
+    /// occlusion and with the 354-day ring is exactly that picture drawn by hand, and each setting
+    /// left out changes the picture, so `Movie.write` dropping any one of them fails here. Seen
+    /// from three quarters, where the cut, the layers apart and the front's ring all show.
+    @Test func everySettingReachesTheFrames() async throws {
+        var movie = Self.movie("settings", format: .png, frames: 2)
+        movie.camera = OrbitCamera(yaw: 0.7, pitch: 0.35, distance: 300)
+        movie.explode = .still(0.5)
+        movie.cutaway = Cutaway(kind: .half, angle: 90, open: 0)
+        movie.cutOpen = .still(1)
+        let lunar = ReconstructionOptions(calendarRing: .lunar354)
+        try FileManager.default.createDirectory(at: Self.folder, withIntermediateDirectories: true)
+        let (renderer, scene) = try SharedScene.get()
+        try await movie.write(scene: scene, renderer: renderer, plates: Plate.shownByDefault, options: lunar, occlusion: false)
+
+        func drawn(options: ReconstructionOptions = lunar, exploded: Double = 0.5, cut: Double = 1, occlusion: Bool = false) throws -> [UInt8] {
+            var drawn = scene.scene(at: movie.moment(ofFrame: 1), camera: movie.camera.camera, options: options,
+                                    exploded: ExplodedView(amount: exploded), cutaway: Cutaway(kind: .half, angle: 90, open: cut))
+            drawn.occlusion = occlusion
+            drawn.age = .used
+            return try renderer.renderOffscreen(drawn, width: movie.width, height: movie.height, passes: Supersampling.stillPasses).bgraBytes
+        }
+        let expected = try drawn()
+        let url = URL(fileURLWithPath: movie.path).appendingPathComponent(MovieWriter.pngName(1))
+        #expect(ReferenceImageTests.readBGRA(url, width: movie.width, height: movie.height) == expected)
+        #expect(try drawn(options: .standard) != expected, "the 354-day ring changes nothing seen")
+        #expect(try drawn(exploded: 0) != expected, "the exploded view changes nothing seen")
+        #expect(try drawn(cut: 0) != expected, "the cut changes nothing seen")
+        #expect(try drawn(occlusion: true) != expected, "occlusion changes nothing seen")
+    }
+
     /// The mean difference per color channel, out of 255.
     static func meanError(_ a: [UInt8], _ b: [UInt8]) -> Double {
         var total = 0

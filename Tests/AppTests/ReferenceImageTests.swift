@@ -46,6 +46,12 @@ import Renderer
     /// (Lepine's values).
     static let channelTolerance = 24
     static let allowedChangedFraction = 0.002
+    /// And the whole picture may change by at most this much on average, per channel (out of 255),
+    /// background included, so a broad shift too even to move any pixel past `channelTolerance`
+    /// still fails: the exposure raised 6% moved the average 1.6 levels and no pixel past 24. A
+    /// shift of one small part, a twentieth of the picture by 15 levels, passes both. Today's pictures differ from
+    /// the stored ones by 0.19 to 0.30 (step 66). Chosen: three times that.
+    static let allowedMeanChange = 1.0
 
     static let referenceFolder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
         .appendingPathComponent("References")
@@ -79,21 +85,25 @@ import Renderer
         }
 
         var changed = 0
+        var total = 0
         var difference = [UInt8](repeating: 0, count: image.bgraBytes.count)
         for pixel in 0..<(image.width * image.height) {
             let i = pixel * 4
-            let delta = (0..<3).map { abs(Int(image.bgraBytes[i + $0]) - Int(reference[i + $0])) }.max()!
+            let deltas = (0..<3).map { abs(Int(image.bgraBytes[i + $0]) - Int(reference[i + $0])) }
+            let delta = deltas.max()!
             if delta > Self.channelTolerance { changed += 1 }
+            total += deltas.reduce(0, +)
             // Difference image: white where they differ, scaled up so small changes show.
             let shade = UInt8(min(255, delta * 4))
             difference[i] = shade; difference[i + 1] = shade; difference[i + 2] = shade; difference[i + 3] = 255
         }
         let fraction = Double(changed) / Double(image.width * image.height)
-        if fraction > Self.allowedChangedFraction {
+        let meanChange = Double(total) / Double(image.width * image.height * 3)
+        if fraction > Self.allowedChangedFraction || meanChange > Self.allowedMeanChange {
             try image.writePNG(to: actualURL)
             try OffscreenImage(width: image.width, height: image.height, bgraBytes: difference)
                 .writePNG(to: Self.outputFolder.appendingPathComponent("\(testCase.name)-difference.png"))
-            Issue.record("\(testCase.name): \(changed) pixels (\(String(format: "%.2f", fraction * 100))%) differ from the reference. Look at \(actualURL.path) and its -difference.png.")
+            Issue.record("\(testCase.name): \(changed) pixels (\(String(format: "%.2f", fraction * 100))%) differ from the reference, the whole picture by \(String(format: "%.2f", meanChange)) levels on average. Look at \(actualURL.path) and its -difference.png.")
         }
     }
 

@@ -1,5 +1,7 @@
+import simd
 import Testing
 @testable import AntikytheraApp
+import Geometry
 import Mechanism
 import Renderer
 
@@ -59,6 +61,60 @@ import Renderer
         #expect(Double(unchanged) / Double(changes.count) > 0.6, "\(unchanged) of \(changes.count) unchanged")
     }
 
+    /// Where the darkening falls, on a made-up scene that can't change with the design: a block
+    /// 30 mm square and 3 mm tall standing on a plate, seen from straight above. (Not taller:
+    /// from above only the block's top shows, and a top beyond the 6 mm reach, `traceSlice` in
+    /// `AmbientOcclusion.metal`, darkens nothing.) The plate is darkened in a strip along
+    /// each side of the block's foot, where the block's wall closes it in, and left as it was on
+    /// the block's top and well away from the block. An occlusion read shifted or smeared across
+    /// the picture can darken as much in all, but in the wrong places, and
+    /// `darkensTheGapsAndLeavesOpenFacesAlone` counts only how much.
+    @Test func darkeningFallsAtTheFootOfAWall() throws {
+        // A renderer of its own: the shared one is only read (`SharedScene`).
+        let renderer = try FrameRenderer()
+        let plate = try renderer.upload(PlateShape.mesh(minX: -60, maxX: 60, minY: -60, maxY: 60, thickness: 2))
+        let block = try renderer.upload(PlateShape.mesh(minX: -15, maxX: 15, minY: -15, maxY: 15, thickness: 3))
+        let matte = Material.metal(Material.linear(fromSRGB: [0.74, 0.52, 0.30]), roughness: 0.6)
+        let distance: Float = 400, side = 320
+        let camera = Camera(position: [0, 0, distance], target: .zero, fieldOfView: Float(OrbitCamera.fieldOfView), near: 1, far: 2000)
+        func picture(occlusion: Bool) throws -> OffscreenImage {
+            var drawn = RenderScene(camera: camera, items: [
+                DrawItem(mesh: plate, transform: matrix_identity_float4x4, material: matte),
+                DrawItem(mesh: block, transform: simd_float4x4(columns: ([1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 2.5, 1])), material: matte),
+            ])
+            drawn.occlusion = occlusion
+            drawn.shadows = false
+            return try renderer.renderOffscreen(drawn, width: side, height: side)
+        }
+        let plain = try picture(occlusion: false), occluded = try picture(occlusion: true)
+        // The mean change of the brightest channel over the pixels showing the points x, y (mm) at
+        // height z, by a pinhole camera straight above; image y runs down.
+        func meanChange(x: ClosedRange<Double>, y: ClosedRange<Double>, z: Double) -> Double {
+            let scale = Double(side) / 2 / (Double(distance) - z) / tan(OrbitCamera.fieldOfView / 2)
+            func px(_ mm: Double) -> Int { Int((Double(side) / 2 + mm * scale).rounded()) }
+            var total = 0, count = 0
+            for row in px(-y.upperBound)...px(-y.lowerBound) {
+                for column in px(x.lowerBound)...px(x.upperBound) {
+                    let a = plain.pixel(x: column, y: row), b = occluded.pixel(x: column, y: row)
+                    total += Int(max(b.red, b.green, b.blue)) - Int(max(a.red, a.green, a.blue))
+                    count += 1
+                }
+            }
+            return Double(total) / Double(count)
+        }
+        let strips = [meanChange(x: 15.5...18, y: -10...10, z: 1), meanChange(x: -18 ... -15.5, y: -10...10, z: 1),
+                      meanChange(x: -10...10, y: 15.5...18, z: 1), meanChange(x: -10...10, y: -18 ... -15.5, z: 1)]
+        let top = meanChange(x: -12...12, y: -12...12, z: 4)
+        let away = [meanChange(x: 35...50, y: -10...10, z: 1), meanChange(x: -50 ... -35, y: -10...10, z: 1),
+                    meanChange(x: -10...10, y: 35...50, z: 1), meanChange(x: -10...10, y: -50 ... -35, z: 1)]
+        // Measured at 320 × 320 (step 66): the strips 6.9 to 8.5 levels darker, the top 0.55, the
+        // plate away from the block under 0.02. With the occlusion read 12 pixels to the side,
+        // two strips 0 and the top 2.3. The limits are about halfway; away, chosen.
+        #expect(strips.allSatisfy { $0 < -3.5 }, "strips: \(strips)")
+        #expect(top > -1.4, "top: \(top)")
+        #expect(away.allSatisfy { $0 > -0.5 }, "away: \(away)")
+    }
+
     /// Off, nothing is darkened: the picture is the studio light alone, as before step 59.
     @Test func offDrawsTheStudioLightAlone() throws {
         let plain = try Self.picture(occlusion: false)
@@ -108,6 +164,28 @@ import Renderer
         // Measured at 640 × 400 (2026-12-13): 3.83% of the covered pixels darkened by over 8
         // levels; 3.35% with the angle clamped. The limit is halfway.
         #expect(darkened > 0.036, "\(darkened * 100)% darkened")
+    }
+
+    /// The occlusion sees the cut: through a half cutaway, the gears it lays open, face to face,
+    /// are darkened in their gaps, and nothing gets brighter. Drawn from the uncut parts (the
+    /// occlusion pass without the cut), the occlusion reads the distances of surfaces the cut
+    /// removed, and what shows through the opening is hardly darkened at all.
+    @Test func occlusionSeesTheCut() throws {
+        let (renderer, scene) = try SharedScene.get()
+        func picture(occlusion: Bool) throws -> OffscreenImage {
+            var drawn = scene.scene(at: Epoch.moment, camera: OrbitCamera(.side).camera,
+                                    cutaway: Cutaway(kind: .half, angle: 90, open: 1))
+            drawn.occlusion = occlusion
+            drawn.shadows = false
+            return try renderer.renderOffscreen(drawn, width: 320, height: 200)
+        }
+        let changes = Self.changes(from: try picture(occlusion: false), to: try picture(occlusion: true))
+        let darkened = Double(changes.filter { $0 < -4 }.count) / Double(changes.count)
+        #expect(changes.max()! <= 1, "a pixel got brighter with occlusion")
+        // Measured at 320 × 200 (step 66): 8.8% of the covered pixels darkened by over 4 levels
+        // (uncut, the same view: 0.36%); with the occlusion pass drawn uncut, 0.57%. The limit
+        // is about halfway.
+        #expect(darkened > 0.04, "\(darkened * 100)% darkened")
     }
 
     /// A polished metal for `reflectionsAreOccludedAtASlant`: under roughness 0.2 the reflection

@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (step 65 done: rules for the web version)
+Updated: 2026-12-13 (step 66 done: stricter tests)
 
 Last workflow retro: 2026-12-13.
 
@@ -27,9 +27,9 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 9, the release (`v1.0`), split in three (recommended, owner OK'd, 2026-12-13). Step 65,
-  rules for the web version, done. Next: step 66, stricter tests; then step 67, the batch-end
-  checks and `v1.0` (`docs/plan.md`).
+- Batch 9, the release (`v1.0`), split in three (recommended, owner OK'd, 2026-12-13). Steps 65
+  (rules for the web version) and 66 (stricter tests, each proven on a planted fault) done.
+  Next: step 67, the batch-end checks and `v1.0` (`docs/plan.md`).
 - v0.8 seen working on the owner's M1 with macOS 15 (owner, 2026-12-13). Step 67 tries the
   v1.0 download there again.
 - For v1.0's `CHANGELOG.md` section: the build number now counts up, and Finder's Get Info

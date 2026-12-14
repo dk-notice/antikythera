@@ -119,7 +119,8 @@ one slice a pass, and comparison samplers.
   in `AntikytheraApp.swift`, the panel's "Light" in `SettingsPanel.swift`, `SavedSettings.swift`,
   `ExportRecord.swift`; the passes for `--render` in `AntikytheraMain.frame` and for movies in
   `Movie.write`
-- Tests: `AmbientOcclusionTests` (with `renderFollowsTheOcclusionOption`, drawn without shadows),
+- Tests: `AmbientOcclusionTests` (with `renderFollowsTheOcclusionOption`, drawn without shadows;
+  `darkeningFallsAtTheFootOfAWall` on a made-up block and plate, `occlusionSeesTheCut`),
   `ShadowTests` (with `renderFollowsTheShadowsOption`), `ReferenceImageTests` (the stored pictures,
   drawn with both, all bronze), `LaunchOptionsTests/occlusionIsOnUnlessTurnedOff`,
   `LaunchOptionsTests/shadowsAreOnUnlessTurnedOff`, `ControlChannelTests`, `SavedSettingsTests`,
@@ -137,6 +138,11 @@ one slice a pass, and comparison samplers.
   Stills and movies smooth the bands; a still zoomed in as close still shows the steps
   ([labels.png](labels.png), a 960 × 600 crop of a 3840 × 2400 render, round g1 and the Saros
   pointer's bracket). Cranking in the window showed no flicker the owner noticed (2026-12-13).
+- Only a surface within the 6 mm reach of a point occludes it, fading from 4.2 mm (`traceSlice`
+  in `AmbientOcclusion.metal`). Seen from straight above, a wall taller than about 6 mm darkens
+  nothing at its foot: only its top shows, and that is out of reach; seen at a slant, its face
+  is in reach and does. The gaps between gears and plates are a few millimeters, within it
+  (`darkeningFallsAtTheFootOfAWall`, step 66).
 - At the whole machine's view a half-size pixel is about 1 mm, so gaps much under a millimeter
   show only when zoomed in.
 - Not seen on an M1: the 6 mm reach and the cost were judged on an M4 Max. The M1 estimate
