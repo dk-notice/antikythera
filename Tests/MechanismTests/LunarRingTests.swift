@@ -69,12 +69,14 @@ import Testing
     }
 
     /// The ring moves only when a month's name repeats, forward by 29 and 30 holes in turn, and the
-    /// peg is always in a hole.
+    /// peg is always in a hole. Each lunation is read a day in, past the half mark by which the
+    /// pointer may still be in the month before (`onlyTheRepeatedMonthIsCalledRepeated`).
     @Test func ringTurnsAMonthAtEachIntercalation() {
-        var previous = LunarRing(at: LunarRing.monthStart(Self.lunations.lowerBound), options: Self.lunar)
+        func dayIn(_ n: Int128) -> Moment { LunarRing.monthStart(n).adding(days: Fraction(1)) }
+        var previous = LunarRing(at: dayIn(Self.lunations.lowerBound), options: Self.lunar)
         var lastMove = 0
         for n in Self.lunations.dropFirst() {
-            let ring = LunarRing(at: LunarRing.monthStart(n), options: Self.lunar)
+            let ring = LunarRing(at: dayIn(n), options: Self.lunar)
             #expect((0..<354).contains(ring.start))
             let move = (ring.start - previous.start + 354) % 354
             if ring.isRepeatedMonth {
@@ -131,6 +133,29 @@ import Testing
         let made = LunarRing(at: now, options: ReconstructionOptions(
             leapStep: .manual(lastStep: now), calendarRing: .lunar354))
         #expect(made.isRepeatedMonth)
+    }
+
+    /// "(repeated)" names only the month that repeats. The pointer meets a month's start up to
+    /// half a mark from its new moon, so for some hours at each end of an intercalary lunation
+    /// it still reads the month before or already the next: those hours are no repeat. Checked
+    /// hour by hour across both ends of every intercalary month from 500 BC to AD 2100.
+    @Test func onlyTheRepeatedMonthIsCalledRepeated() {
+        var straddling = 0
+        for n in Self.lunations.dropFirst() where LunarRing.civilMonth(n) == LunarRing.civilMonth(n - 1) {
+            let repeated = Int(LunarRing.civilMonth(n).modulo12) + 1
+            for edge in [LunarRing.monthStart(n), LunarRing.monthStart(n + 1)] {
+                for hour in -14...14 {
+                    let ring = LunarRing(at: edge.adding(days: Fraction(Int128(hour), 24)), options: Self.lunar)
+                    if ring.isRepeatedMonth { #expect(ring.month == repeated) }
+                    if LunarRing.lunation(at: edge.adding(days: Fraction(Int128(hour), 24))) == n && ring.month != repeated {
+                        straddling += 1
+                    }
+                }
+            }
+        }
+        // The case the test is for does happen: some hours of an intercalary lunation read
+        // another month.
+        #expect(straddling > 0)
     }
 
     /// The pointer reads a day of a month: 1 to 30, and no more than its month's length.

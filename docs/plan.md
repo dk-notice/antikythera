@@ -110,11 +110,12 @@ design lock: materials and lighting change, no part's shape, size or place
     GPU errors in the window unreported, the crown gears' flank normals. The occlusion pattern
     shared by every pass was measured and left as it is: the blur already removes it
     (recommended, owner OK'd, 2026-12-13; [lighting.md](features/lighting.md)).
-  - **Hardening:** the About panel's credit and license line (P. Iversen; MIT with the
-    translations' licenses as exceptions, recommended, owner OK'd, 2026-12-13), the control
-    channel's partial lines and slow clients, `video cancel`, the hidden-hypothetical colors
-    choice, the lunar ring's "(repeated)" label, inscription comments and Back Cover II
-    line 14's unread trace.
+  - **Hardening**, done 2026-12-13: the About panel's credit and license line (P. Iversen; MIT
+    with the translations' licenses as exceptions, recommended, owner OK'd, 2026-12-13), the
+    control channel's partial lines, slow clients and socket mode, `video cancel`, a video path
+    with spaces and `control.sh`'s exit code, Mark Hypothetical kept enabled with hypothetical
+    parts hidden (recommended, owner OK'd, 2026-12-13), the lunar ring's "(repeated)" label,
+    inscription comments and Back Cover II line 14's unread trace.
 - **64 — Batch-end checks and v0.8**, a pre-release, covering batch 7 too; the docs pictures
   re-made in the new materials, the README's download advice and settings lists, and stale
   doc lines (`docs/tweaks.md`).

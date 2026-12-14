@@ -23,7 +23,7 @@ enum AboutPanel {
         other source is listed in the project's research notes.
 
         English lettering: the editors' translations of the inscriptions, the Back Plate's from \
-        A. Iversen and A. Jones, [Archive for History of Exact Sciences 73](https://archive.nyu.edu/bitstream/2451/48012/2/Iversen%20and%20Jones%202019%20BPI%20AHES.pdf) \
+        P. Iversen and A. Jones, [Archive for History of Exact Sciences 73](https://archive.nyu.edu/bitstream/2451/48012/2/Iversen%20and%20Jones%202019%20BPI%20AHES.pdf) \
         (2019), CC BY 4.0; the Back Cover's, Front Cover's and Parapegma's from \
         [Almagest 7(1)](https://archive.nyu.edu/handle/2451/71597) (2016), CC BY-NC 4.0.
 
@@ -34,8 +34,10 @@ enum AboutPanel {
         [github.com/dk-notice/antikythera](https://github.com/dk-notice/antikythera)
         """
 
-    /// The copyright line, as in `LICENSE`.
-    nonisolated static let copyright = "© 2026 dk-notice. MIT License."
+    /// The copyright and license line, as in `LICENSE`: the code is MIT, but the app compiles in
+    /// the editors' translations, each under its own license (decided in the light session of
+    /// 2026-12-13: recommended, owner OK'd).
+    nonisolated static let copyright = "© 2026 dk-notice. Code: MIT License. Inscription translations: CC BY 4.0 (Iversen & Jones 2019) and CC BY-NC 4.0 (Almagest 2016); see credits."
 
     /// `--version`'s text: the version, then the credits as plain text, links written out.
     nonisolated static var text: String {

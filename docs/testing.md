@@ -104,7 +104,8 @@ reads the clock, every folder under `Sources/` is in the table.
 **AppTests**, the app as a user drives it:
 
 - Commands and options: `LaunchOptionsTests`, `DateEntryTests`, `RunningTests`, `ReadoutTests`,
-  `ControlChannelTests` (commands over a real socket, refusals, the socket's folder),
+  `ControlChannelTests` (commands over a real socket, refusals, only whole lines in time run,
+  the socket's folder and its `0600` mode),
   `SettingsPanelTests`, `SavedSettingsTests`, `OrbitCameraTests`, `CrankKnobTests`,
   `IdleWindowTests`.
 - Pictures and files: `ReferenceImageTests` (stored frames, all bronze since step 60: the pale

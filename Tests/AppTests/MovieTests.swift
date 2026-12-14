@@ -186,6 +186,14 @@ import Renderer
         guard case .video(let movie, let view) = command else { Issue.record("not a video"); return }
         #expect(movie.from == Self.epoch && movie.to == CalendarDate("-203-05-12")!.moment)
         #expect(movie.format == .prores && movie.orbit == Fraction(1) && view == .side)
+        // The path runs to the first of the command's words, spaces and all (double ones too).
+        for path in ["/tmp/my movie.mov", "/tmp/a  b/c d.mp4"] {
+            guard case .video(let spaced, _) = try ControlCommand.parse("video \(path) from 205 BC May 12  to 204 BC May 12").get() else {
+                Issue.record("not a video"); return
+            }
+            #expect(spaced.path == path)
+            #expect(spaced.from == CalendarDate("-204-05-12")!.moment && spaced.to == CalendarDate("-203-05-12")!.moment)
+        }
         for bad in ["video a.mp4 from -204-05-12 to -203-05-12",                 // not absolute
                     "video /tmp/a.mp4 from -204-05-12",                          // no end
                     "video /tmp/a.mp4 from -204-05-12 to -203-05-12 speed 2",    // unknown word
@@ -227,6 +235,19 @@ import Renderer
         }
         await #expect(throws: CancellationError.self) { try await task.value }
         #expect(try Data(contentsOf: URL(fileURLWithPath: movie.path)) == old)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: Self.folder.path).filter { $0.contains("partial") }.isEmpty)
+
+        // A cancel that comes with the last frame, after the loop's last check, still cancels:
+        // `video cancel` must not reply "canceling" for a movie that then replaces the file.
+        let late = Self.movie("kept-late.mp4", frames: 3)
+        try old.write(to: URL(fileURLWithPath: late.path))
+        let lateTask = Task {
+            try await late.write(scene: scene, renderer: renderer, plates: Plate.shownByDefault, options: .standard) { done in
+                if done == 3 { withUnsafeCurrentTask { $0?.cancel() } }
+            }
+        }
+        await #expect(throws: CancellationError.self) { try await lateTask.value }
+        #expect(try Data(contentsOf: URL(fileURLWithPath: late.path)) == old)
         #expect(try FileManager.default.contentsOfDirectory(atPath: Self.folder.path).filter { $0.contains("partial") }.isEmpty)
 
         let folderPath = Self.folder.appendingPathComponent("a-folder.mov")

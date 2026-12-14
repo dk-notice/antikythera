@@ -62,7 +62,9 @@ shown. Its "last set" moment is shared: `step-ring` on one ring also counts as s
 
 The readout's lines with the 354 ring: `egyptian date` is the civil date, which no pointer then
 shows. `lunar ring` is what the lunar-day pointer reads, with "(repeated)" in an intercalary
-month once the ring has been turned for it (under the manual setting, a ring still behind shows
+month once the ring has been turned for it, and only while the pointer reads the repeated name:
+the pointer meets a month's start up to half a mark (about 12 hours) from its new moon, so the first
+or last hours of an intercalary lunation can read the neighbor month, without "(repeated)" (under the manual setting, a ring still behind shows
 the next name instead, and the readout says an intercalation is needed). `calendar ring` gives the hole Thoth's start sits over, a whole number. With the 365 ring,
 `calendar ring` keeps its 2021 form (`Thoth 1 at <x> day marks …`).
 
@@ -122,7 +124,8 @@ Dragon Hand fitted, else the mean Sun's (step 16a); its train isn't drawn, so no
 
 - Tests: `LunarRingTests` (the train's 235/228, month starts at mean new moons, naming, the
   pointer within half a mark of each month's start from 500 BC to AD 2100, the ring's 29- and
-  30-hole moves, 8 or 9 repeats in 25 civil years, the manual setting),
+  30-hole moves, 8 or 9 repeats in 25 civil years, "(repeated)" only on the repeated month hour by
+  hour at each end of every intercalary month, the manual setting),
   `ReanchorTests/lunarRingKeepsTheBackDialsMonthsAndTheCivilNames`,
   `FrontDialTests/lunarRingSitsInAHoleAndIsRead` (the holes, the peg, the pointer reading
   `LunarRing`), `ControlChannelTests/leapStepStepRingAndMoonPhaseCommands` and

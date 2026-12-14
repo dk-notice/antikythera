@@ -19,3 +19,17 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Exceptions: the English translations of the inscriptions that the app compiles in are not
+under the MIT License above. Each keeps its own license and credit:
+
+- The Back Plate Inscription's translation, in `Sources/Mechanism/BackPlateInscription.swift`
+  (`english`): P. Iversen and A. Jones, "The Back Plate Inscription and eclipse scheme of the
+  Antikythera Mechanism revisited", Archive for History of Exact Sciences 73 (2019), 469-511.
+  CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+- The Back Cover's, Front Cover's and Parapegma's translations, in
+  `Sources/Mechanism/IAM2016Translations.swift`, and the lines of them quoted in two test files:
+  "The Inscriptions of the Antikythera Mechanism", Almagest 7(1) (2016). CC BY-NC 4.0
+  (https://creativecommons.org/licenses/by-nc/4.0/).

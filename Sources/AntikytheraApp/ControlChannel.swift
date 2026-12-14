@@ -33,16 +33,19 @@ final class ControlChannel: Sendable {
     /// later window has put at the same path.
     private let inode: ino_t
 
-    /// How long a connection may take to send its line, or to take its reply, before it is
-    /// dropped, so a client that connects and sends nothing, or never reads, can't hold up the
-    /// commands after it or a thread.
-    static let timeout = timeval(tv_sec: 5, tv_usec: 0)
+    /// How long a connection may take to send its whole line, newline included, and then to take
+    /// each write of its reply, before it is dropped: one deadline for the line, not one per
+    /// byte, so a client that connects and sends nothing, sends a byte at a time, or never reads
+    /// can't hold up the commands after it (lines are read on the accepting thread) or a thread.
+    static let defaultTimeout = Duration.seconds(5)
 
     /// Starts listening at `path`, replacing a socket file left there by an earlier run (but not
     /// one another window is still listening on: that is refused), and
     /// hands each line received to `respond`, which runs wherever it likes (the window's commands
-    /// run on the main actor) and returns the reply.
-    init(path: String, respond: @escaping @Sendable (String) async -> String) throws {
+    /// run on the main actor) and returns the reply. `timeout` is settable so a test can check
+    /// it in a fraction of a second.
+    init(path: String, timeout: Duration = defaultTimeout,
+         respond: @escaping @Sendable (String) async -> String) throws {
         var address = sockaddr_un()
         address.sun_family = sa_family_t(AF_UNIX)
         let capacity = MemoryLayout.size(ofValue: address.sun_path)
@@ -78,13 +81,17 @@ final class ControlChannel: Sendable {
                 bind(listener, $0, socklen_t(MemoryLayout<sockaddr_un>.size))
             }
         }
-        guard bound == 0, listen(listener, 8) == 0 else {
+        // The socket file takes the umask's permissions when bound, so with `--control /tmp/…`
+        // other users could connect: made the owner's alone before anyone can connect (a
+        // connection needs listen, which comes after).
+        guard bound == 0, chmod(path, 0o600) == 0, listen(listener, 8) == 0 else {
             let error = Self.lastError
+            if bound == 0 { unlink(path) }  // the file this bind made, not left as litter
             Darwin.close(listener)
             throw CommandError("couldn't listen at \(path): \(error)")
         }
         var status = stat()
-        stat(path, &status)
+        lstat(path, &status)
         self.path = path
         self.listener = listener
         self.inode = status.st_ino
@@ -98,13 +105,15 @@ final class ControlChannel: Sendable {
                     if errno == EINTR { continue }
                     return  // closed: stop listening
                 }
-                var timeout = Self.timeout
-                setsockopt(connection, SOL_SOCKET, SO_RCVTIMEO, &timeout, socklen_t(MemoryLayout<timeval>.size))
-                setsockopt(connection, SOL_SOCKET, SO_SNDTIMEO, &timeout, socklen_t(MemoryLayout<timeval>.size))
-                let line = Self.readLine(connection)
+                var sendTimeout = Self.socketTimeout(timeout)
+                setsockopt(connection, SOL_SOCKET, SO_SNDTIMEO, &sendTimeout, socklen_t(MemoryLayout<timeval>.size))
+                let line = Self.readLine(connection, until: .now + timeout)
                 Task {
-                    let reply = if let line { await respond(line) }
-                        else { "error: a line is at most \(Self.maxLineLength) bytes; nothing was run" }
+                    let reply = switch line {
+                    case .line(let text): await respond(text)
+                    case .tooLong: "error: a line is at most \(Self.maxLineLength) bytes; nothing was run"
+                    case .unfinished: "error: a line must end with a newline, and arrive whole within \(timeout); nothing was run"
+                    }
                     Self.write(reply + "\n", to: connection)
                     Darwin.close(connection)
                 }
@@ -121,7 +130,7 @@ final class ControlChannel: Sendable {
         shutdown(listener, SHUT_RDWR)
         Darwin.close(listener)
         var status = stat()
-        if stat(path, &status) == 0 && status.st_ino == inode { unlink(path) }
+        if lstat(path, &status) == 0 && status.st_ino == inode { unlink(path) }
     }
 
     /// Whether a running program answers at the socket address.
@@ -137,16 +146,41 @@ final class ControlChannel: Sendable {
         }
     }
 
-    /// Reads until a newline, the end of the input or the read timeout, whichever comes first;
-    /// nil if the line runs past `maxLineLength`.
-    private static func readLine(_ connection: Int32) -> String? {
+    /// What a connection sent: a whole line, one longer than `maxLineLength`, or one that ended
+    /// (the client hung up) or ran out of time before its newline. Only a whole line is run: a
+    /// cut-off command could do something else than the one meant (`date 2026-12-1` for
+    /// `date 2026-12-14`).
+    private enum Received {
+        case line(String)
+        case tooLong
+        case unfinished
+    }
+
+    /// Reads up to a newline, by `deadline` at the latest: each read waits only for the time
+    /// left, so the deadline holds for the whole line however the bytes trickle in.
+    private static func readLine(_ connection: Int32, until deadline: ContinuousClock.Instant) -> Received {
         var bytes: [UInt8] = []
         var byte: UInt8 = 0
-        while read(connection, &byte, 1) == 1, byte != UInt8(ascii: "\n") {
-            if bytes.count == maxLineLength { return nil }
+        while true {
+            let left = deadline - .now
+            guard left > .zero else { return .unfinished }
+            var wait = socketTimeout(left)
+            setsockopt(connection, SOL_SOCKET, SO_RCVTIMEO, &wait, socklen_t(MemoryLayout<timeval>.size))
+            let count = read(connection, &byte, 1)
+            if count < 0 && errno == EINTR { continue }
+            guard count == 1 else { return .unfinished }  // the end of the input, the timeout or an error
+            if byte == UInt8(ascii: "\n") { return .line(String(decoding: bytes, as: UTF8.self)) }
+            if bytes.count == maxLineLength { return .tooLong }
             bytes.append(byte)
         }
-        return String(decoding: bytes, as: UTF8.self)
+    }
+
+    /// A duration as a socket timeout, at least a microsecond: a zero timeval means "wait for
+    /// ever".
+    private static func socketTimeout(_ duration: Duration) -> timeval {
+        let (seconds, attoseconds) = duration.components
+        let microseconds = max(Int64(seconds) * 1_000_000 + attoseconds / 1_000_000_000_000, 1)
+        return timeval(tv_sec: Int(microseconds / 1_000_000), tv_usec: Int32(microseconds % 1_000_000))
     }
 
     private static func write(_ text: String, to connection: Int32) {

@@ -41,6 +41,16 @@ import Mechanism
         #expect(AboutPanel.text.contains("\ngithub.com/dk-notice/antikythera\n"))
     }
 
+    /// The credits name IJ2019's first author rightly (Paul Iversen), and the license line says
+    /// the translations aren't MIT: each keeps its own license, as `LICENSE` ends by saying.
+    @Test func creditsAndLicenseLine() {
+        #expect(AboutPanel.text.contains("P. Iversen and A. Jones"))
+        #expect(!AboutPanel.text.contains("A. Iversen"))
+        #expect(AboutPanel.copyright.contains("Code: MIT License"))
+        #expect(AboutPanel.copyright.contains("CC BY 4.0 (Iversen & Jones 2019)"))
+        #expect(AboutPanel.copyright.contains("CC BY-NC 4.0 (Almagest 2016)"))
+    }
+
     @Test func layoutTakesAFileAndADate() throws {
         let options = try #require(parse("--layout back.svg --date -204-08-25"))
         #expect(options.action == .layout(path: "back.svg", face: .back))

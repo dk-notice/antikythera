@@ -85,7 +85,6 @@ struct SettingsPanel: View {
                 Picker("Colors", selection: Binding(get: { viewer.evidence.colors }, set: { run(.colors($0)) })) {
                     ForEach(EvidenceView.Colors.allCases, id: \.self) { colors in
                         Text(colors.label).tag(colors)
-                            .disabled(colors == .marked && viewer.evidence.hidesHypothetical)
                     }
                 }
                 .pickerStyle(.radioGroup)
@@ -95,7 +94,7 @@ struct SettingsPanel: View {
             } header: {
                 Text("Colors")
             } footer: {
-                note("Bronze: every part in bronze, as the machine might have looked new, with the letters the editors restore in the long inscriptions. Mark Hypothetical: hypothetical parts pale. By Evidence: bronze survives in the fragments, blue is lost but reconstructed from the evidence, pale is hypothetical. Hiding the hypothetical parts leaves only what the evidence supports.")
+                note("Bronze: every part in bronze, as the machine might have looked new, with the letters the editors restore in the long inscriptions. Mark Hypothetical: hypothetical parts pale, and the inferred parts too, even with the hypothetical ones hidden. By Evidence: bronze survives in the fragments, blue is lost but reconstructed from the evidence, pale is hypothetical. Hiding the hypothetical parts leaves only what the evidence supports.")
             }
             Section {
                 ForEach(Plate.allCases, id: \.self) { plate in

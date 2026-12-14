@@ -138,9 +138,10 @@ private struct ViewMenu: View {
     private func run(_ command: ControlCommand) { _ = try? viewer.perform(command) }
 }
 
-/// The three looks as checked items, in the View menu and the Settings panel (step 55). Mark
-/// Hypothetical is grayed out while hypothetical parts are hidden, as it then looks like Bronze
-/// (owner, 2026-12-10).
+/// The three looks as checked items, in the View menu and the Settings panel (step 55). All three
+/// stay enabled while hypothetical parts are hidden: Mark Hypothetical then still draws the
+/// inferred parts pale and leaves out the restored letters, so it isn't Bronze (it was grayed out
+/// from 2026-12-10 on that belief; enabled again, recommended, owner OK'd, 2026-12-13).
 struct ColorsChoice: View {
     let viewer: Viewer
 
@@ -148,7 +149,6 @@ struct ColorsChoice: View {
         ForEach(EvidenceView.Colors.allCases, id: \.self) { colors in
             Toggle(colors.label, isOn: Binding(get: { viewer.evidence.colors == colors },
                                                set: { _ in _ = try? viewer.perform(.colors(colors)) }))
-                .disabled(colors == .marked && viewer.evidence.hidesHypothetical)
         }
     }
 }

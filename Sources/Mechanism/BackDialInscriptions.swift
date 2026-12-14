@@ -46,8 +46,9 @@ extension BackDialLayout {
     /// [IAM2016 §4.4 i].
     public static let shortMonthLines = [3: ["ΛΑΝΟΤΡΟ", "ΠΙΟΣ"]]  // [IAM2016 §4.4 i, cell 226]
 
-    /// A cell whose month the edition reads with its own line breaks keeps them, whatever its
-    /// turn's rule: cell 226, on turn 5, is engraved Λανοτρό|πιος, not the wide turns' three lines.
+    /// The one cell that keeps the edition's line breaks over its turn's rule: cell 226, on turn
+    /// 5, is engraved Λανοτρό|πιος, not the wide turns' three lines. Every other cell, read or
+    /// not, is split by its turn's rule.
     public static let readMonthLines = [226: ["ΛΑΝΟΤΡΟ", "ΠΙΟΣ"]]  // [IAM2016 §4.4 i, cell 226]
 
     /// The sign for "year" before a year number, an L-shaped mark (the edition's "(ἔτος)", which
