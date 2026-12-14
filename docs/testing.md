@@ -52,6 +52,10 @@ A reference image that no longer matches writes the new frame and a difference i
 `build/reference-images/`. Look at them; a stored image is replaced only after a person has looked at
 the new one.
 
+**The WebAssembly readout** is compared with the Mac's `--readout` by hand, with
+`Web/readout-probe/compare.mjs` on six dates ([web-core.md](features/web-core.md)). No test runs
+it until step 71, and no CI until step 74.
+
 ## What each area's tests cover
 
 One line per suite: what it guards, not each assertion. The test files' doc comments give the
@@ -60,8 +64,8 @@ numbers and sources.
 **ModernSkyTests:** ΔT against NASA's tables; the mean Sun, Moon, anomaly and node against
 Meeus's examples and JPL's Sun and Moon in 205–150 BC; Standish's planets against JPL.
 
-**ArchitectureTests:** each module imports only what `CLAUDE.md`'s table allows (Mechanism,
-ModernSky and Geometry Foundation only, Geometry's Core Text, Core Graphics and `simd` named file
+**ArchitectureTests:** each module imports only what `CLAUDE.md`'s table allows (Mechanism
+and ModernSky the C library's math only, no Foundation; Geometry Foundation only, Geometry's Core Text, Core Graphics and `simd` named file
 by file, an exception no longer used failing), Mechanism never reads the clock, the shaders use
 nothing WebGPU lacks, nor does the Renderer's Swift set it up
 (`shadersUseOnlyWhatWebGPUHas`), every folder under `Sources/` is in the

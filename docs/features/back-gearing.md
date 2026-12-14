@@ -120,7 +120,7 @@ Exeligmos pointer a little clockwise of its blank sector's middle).
 
 - `Sources/Mechanism/BackGearing.swift` (`Arbor`, `BackGearing`), `BackDials.swift` (positions and
   readings by name), `MetonicCalendar.swift`, `Epoch.swift`, `Fraction.swift` (`modulo`)
-- `Sources/AntikytheraApp/Readout.swift`
+- `Sources/Mechanism/Readout.swift`
 
 - Tests: `BackGearingTests` (each pointer's rate against its period relation, 239 anomalistic
   months per Saros [F2006], which arbors are hypothetical, no "q1"), `EpochTests` (each row of

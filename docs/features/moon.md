@@ -140,7 +140,7 @@ carman-di-cocco 12`, `scripts/control.sh moon-phase differential`; the replies a
   `sunDistanceRange`); `MoonPhaseAnomaly.swift` (Carman & Di Cocco's gears: names, sizes,
   places, and where each stands at a moment), with their entries in `Connections.swift`,
   `Evidence.swift` (`phaseAnomaly`), `Trains.swift` and `GearLabel.swift`
-- `Sources/AntikytheraApp/Readout.swift`; `LaunchOptions.swift` (`--moon-phase`,
+- `Sources/Mechanism/Readout.swift`; `Sources/AntikytheraApp/LaunchOptions.swift` (`--moon-phase`,
   `--sun-distance`), `ControlCommand.swift` and `Viewer.swift` (`moon-phase`); `FrontDial.swift`
   (the gears drawn in the cylinder), `TrainDrawing.swift`, `PartLabels.swift` (`optionSets`)
 

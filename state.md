@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-14 (batches 10 and 11 written out with the owner; step 68 next)
+Updated: 2026-12-14 (step 68 done: the core in WebAssembly, Foundation out of Mechanism and ModernSky; step 69 next)
 
 Last workflow retro: 2026-12-13.
 
@@ -30,9 +30,11 @@ Keeping it short without losing anything:
 - Batch 9, the release, is done: steps 65 to 67 (`docs/plan.md`). `v1.0` is published, the
   first full release and GitHub's "Latest", after the owner opened the download on the M1 with
   macOS 15 (owner, 2026-12-14).
-- Next: batch 10, the portable core (`v1.0.1`), starting with step 68, the toolchain and size
-  gate; then batch 11, the web version (`v1.1`). Both re-read with the owner and written out
-  (owner, 2026-12-14: `docs/plan.md`).
+- Batch 10, the portable core (`v1.0.1`), under way; then batch 11, the web version (`v1.1`).
+  Both re-read with the owner and written out (owner, 2026-12-14: `docs/plan.md`).
+- Step 68 done: Mechanism and ModernSky in WebAssembly, the readout in a browser matching
+  `--readout`, 2.75 MB gzipped once Foundation left them (it was 20.3 MB)
+  ([web-core.md](docs/features/web-core.md)). Next: step 69, portable Geometry.
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work
@@ -109,6 +111,10 @@ Only what a step in any area must respect, one line each, with who decided and w
 Only the project-wide ones. Each feature's own rules, with the tests that enforce them, are in
 its page's Decisions (`docs/features/`); read the page before changing that feature.
 
+- Mechanism and ModernSky import no Foundation, only the C library's math (`Darwin`, `Glibc`,
+  `WASILibc`), so the WebAssembly build stays small (owner, 2026-12-14;
+  `ArchitectureTests`). Their numbers are written out by Mechanism's `Readout`, not
+  `String(format:)`; Geometry and Scene follow at steps 69 and 70.
 - Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `Viewer.earliest`,
   `Viewer.latest`); a run's moments are on the millisecond and a crank's on `Crank.momentGrid`.
   A new way of moving the date keeps its moments in range and on a fixed grid: Mechanism's
@@ -267,6 +273,9 @@ Changes to how we work that aren't specific to this project, to copy back into
 
 - Owner's machine: MacBook Pro, M4 Max, macOS 27.0.
 - Xcode 27.2 (Swift 6.4.2) at `/Applications/Xcode.app`, with its Metal toolchain.
+- The open-source Swift 6.4.2 (swiftly, not on the shell's path) and its WebAssembly SDK, for
+  the web side ([howto.md](docs/howto.md#webassembly-toolchain)). Node 26 (Homebrew) runs
+  `Web/readout-probe/compare.mjs`.
 - `gh` signed in to GitHub as `dk-notice`.
 - `reference/papers/` holds the PDFs listed in `ASSETS.md`; a fresh clone needs them downloaded
   again by hand.

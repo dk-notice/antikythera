@@ -82,7 +82,7 @@ fall in cells 184 (a lunar glyph) and 201 (a solar glyph).
 
 - `Sources/Mechanism/EclipseGlyphs.swift`: the rule, the 51 glyphs (`EclipseGlyphs.all`), and
   each glyph's full and new moon in a given Saros cycle, faithful or re-anchored
-- `Sources/AntikytheraApp/Readout.swift`: the two `saros glyph` lines of `--readout`, and
+- `Sources/Mechanism/Readout.swift`: the two `saros glyph` lines of `--readout`, and
   `--glyphs`; `LaunchOptions.swift` parses `--glyphs`
 - `scripts/fetch-eclipses.py` and `Tests/MechanismTests/Data/nasa-eclipses.csv`: NASA's canon
   for 210–149 BC
