@@ -23,9 +23,9 @@ On 2026 December 7, 12:00 UT, from `--readout`:
 ## How to use it
 
 In the window, open Settings (⌃⌘I), open **Alternative reconstructions**, and pick
-**Re-anchored** under **Time**. The dials are set to
+**Re-anchored (modern sky)** under **Time**. The dials are set to
 the sky on the date shown. **Re-anchor to Date Shown** sets them again on whatever date the bar
-now shows. **Faithful** goes back. From the command line and a script:
+now shows. **Faithful (2021 model)** goes back. From the command line and a script:
 
 ```
 .build/release/Antikythera --readout --date 2026-12-07T12:00 --anchor 2026-12-07T12:00

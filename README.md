@@ -21,15 +21,13 @@ outside models or images of the mechanism are included.
 
 ## Download
 
-**[The v0.8 pre-release](https://github.com/dk-notice/antikythera/releases/tag/v0.8)**: download
-`Antikythera-v0.8.zip`, open it, and move `Antikythera.app` to Applications. It runs on any Mac
-with Apple silicon and macOS 15 or later (seen working on an M1 with macOS 15). GitHub's
-"Latest" release is still v0.6, which needs an M3 or later and macOS 27: take v0.8 instead,
-until v1.0. The app is signed and notarized by Apple, so macOS asks once,
-the first time, whether to open an app downloaded from the internet. What each version adds:
-[CHANGELOG.md](CHANGELOG.md).
+**[Antikythera v1.0](https://github.com/dk-notice/antikythera/releases/tag/v1.0)**: download
+`Antikythera-v1.0.zip`, open it, and move `Antikythera.app` to Applications. It runs on any Mac
+with Apple silicon (M1 and later) and macOS 15 or later. The app is signed and notarized by
+Apple, so macOS asks once, the first time, whether to open an app downloaded from the internet.
+What each version adds: [CHANGELOG.md](CHANGELOG.md).
 
-**Status:** an early preview (v0.8). The whole mechanism works, front and back, and the
+**Status:** the first full release (v1.0). The whole mechanism works, front and back, and the
 inscriptions are drawn: the Front Cover, Back Cover, Parapegma and Back Plate inscriptions, the
 dials' words and the planets' ring markings, with the Earth's dome on the Moon phase cylinder.
 Every part has been checked against the published evidence, and the design is locked.
