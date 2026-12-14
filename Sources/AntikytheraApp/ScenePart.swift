@@ -32,6 +32,7 @@ struct ScenePart {
     }
 
     /// Every pin is iron (`Material.iron`, step 61), set here rather than where each is built, so
-    /// a new pin can't be left bronze. A pin is named as one: "k1 pin", "long pillar pin".
+    /// a new pin can't be left bronze. A pin is named as one: "k1 pin", "long pillar pin". The
+    /// crank knob's pin is drawn as part of the knob, named for it, and stays pale bronze.
     static func isPin(_ name: String) -> Bool { name.hasSuffix(" pin") }
 }

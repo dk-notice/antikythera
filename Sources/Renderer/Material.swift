@@ -53,9 +53,8 @@ public struct Material: Sendable, Equatable {
     public static let darkPaleBronze = metal(linear(fromSRGB: [0.36, 0.34, 0.31]), roughness: 0.4)
 
     /// The pins: iron, as most pins show brighter than the gears in the CT, which fits rust
-    /// [V2018-DS]; an inference from X-ray absorption only. Forged and filed, not polished: darker
-    /// than polished iron's reflectance, linear (0.56, 0.57, 0.58) in Filament's table of metals.
-    /// Chosen (step 61).
+    /// [V2018-DS]; an inference from X-ray absorption only. Forged and filed, not polished, so
+    /// darker than polished iron. Chosen (step 61).
     public static let iron = metal(linear(fromSRGB: [0.42, 0.42, 0.43]), roughness: 0.45)
 
     /// Hypothetical pins: iron washed out to a pale gray, as pale bronze is for the other

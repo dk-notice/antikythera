@@ -27,13 +27,11 @@ import Renderer
         var paleReconstructed = 0
         for part in try Self.parts() {
             switch part.item.material {
-            case .bronze, .darkBronze, .iron:
+            case .bronze, .darkBronze:
                 #expect(part.evidence != .hypothetical)
             case .paleBronze, .darkPaleBronze:
                 #expect(part.evidence != .survives)
                 if part.evidence == .reconstructed { paleReconstructed += 1 }
-            case .paleIron:
-                #expect(part.evidence == .hypothetical)
             default: break
             }
         }

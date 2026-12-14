@@ -10,7 +10,7 @@ Gives each part the color of what it was made of, from the research in
   polishing, as the machine looked in use.
 - **Dark bronze:** the pointers and the Main Plate, so a pointer reads against its plate and the
   gears against the plate behind them.
-- **Iron** (step 61): every pin, as most pins show brighter than the gears in the CT, which fits
+- **Iron** (step 61): every pin drawn as a part of its own, as most pins show brighter than the gears in the CT, which fits
   rust [V2018-DS]. Hypothetical pins (the planets', the true Sun's) are a pale iron.
 - **The rest**, unchanged from earlier steps and chosen by eye: pale bronze for hypothetical
   parts, the engraving's dark brown, the case's wood, the knob's boxwood, the golden sphere, the
@@ -62,6 +62,8 @@ hypothetical, so a new pin can't be left bronze.
 - Solder isn't drawn: no drawn part is solder (the lead-tin spacers between gears and the solder
   joints [V2018-DS] aren't drawn parts), and adding them would break the design lock.
 - The dark bronze, iron and pale iron are chosen, for reading against the plates.
+- The crank knob's pin is drawn as part of the knob ("crank knob"), so it stays pale bronze
+  rather than pale iron.
 - No finish yet: every surface is smooth. Hammer, file and turning marks are step 62.
 
 ## Decisions
