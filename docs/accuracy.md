@@ -120,3 +120,4 @@ reconstructions are not wanted, as they would add parts or markings to the locke
 | 2026-12-12 | 52 | 95 | 75 | 41 | 50 | Steps 50 to 52: published sizes drawn, step 49's list read on the CT, six parts redrawn to their readings |
 | 2026-12-12 | 52 (light) | 95 | 76 | 41 | 50 | The Main Plate's lower end drawn at the CT's 95 mm below b, its top mirrored |
 | 2026-12-13 | 54 | 95 | 76 | 41 | 50 | Batch 6's end: no part moved since the light session after step 52 (the design locked), so no score moved |
+| 2026-12-13 | 64 | 95 | 76 | 41 | 50 | Batches 7 and 8's end: views, exports, materials and light changed, no part's shape, size or place, and no motion, so no score moved |

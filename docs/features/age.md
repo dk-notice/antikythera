@@ -87,7 +87,8 @@ record names it.
   rather than each gear's tooth roots worked out from its shape: cheaper, and it reaches every
   recess; lost when occlusion is off.
 - **Only plain bronze ages** (step 63): the dark bronze's job is contrast, the pale's is to mark
-  hypothetical parts, and both keep it at every age.
+  hypothetical parts, and both keep it at every age. A part meant to age is drawn in
+  `Material.bronze` (`AgeTests/onlyPlainBronzeAges`).
 - **Used the default** (owner, 2026-12-13), in the window, `--render` and `--video`.
   `RenderScene`'s own default stays lightly toned, the bronze as `Material` gives it, so the
   tests that measure the light (`AmbientOcclusionTests`, `ShadowTests`, `FinishTests`) and the
