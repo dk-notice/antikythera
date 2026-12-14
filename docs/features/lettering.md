@@ -35,16 +35,27 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
 ## How it works
 
 - **The font** is `Sources/Geometry/Resources/Aegean.ttf`, copied into Geometry's resource
-  bundle (`Antikythera_Geometry.bundle` in the app). `LetteringShape` makes every font it uses
-  from that file's descriptor (`LetteringShape.aegean`), never by name, so an Aegean installed on
-  the Mac can't stand in for it or clash with it. The gear and plate labels keep their own font
-  (DIN Condensed, [labels.md](labels.md)).
+  bundle (`Antikythera_Geometry.bundle` in the app) and read by our own TrueType reader
+  (`TrueTypeFont`, step 69), not by Core Text: the outlines (`glyf`, composite glyphs included),
+  which glyph draws which character (`cmap`), each letter's advance (`hmtx`), the capitals'
+  height (`OS/2`) and kerning (the old `kern` table; Aegean has none). An Aegean installed on the
+  Mac is never looked at. The gear and plate labels have their own font (Routed Gothic Narrow,
+  [labels.md](labels.md)), read the same way.
+- **Laying out a line** (`LetteringShape.letterGlyphs`): each letter set after the last by its
+  advance plus the pair's kerning, no ligatures; the line centered on its typographic width and
+  its capitals' middle. Curves are cut into straight pieces at most 0.05 mm long, measured along
+  their control points (`CurvePath`); a contour of control points only (a round letter can be
+  drawn so) starts halfway between its first two. When the reader replaced Core Text, every
+  ordinary letter the scene engraves came out point for point as before.
 - **Drawn letters** (`DrawnLetter`): each is laid out as a stand-in letter of the font (Λ for the
   thousand sign, Ε for the 6, Ο for both thetas), so it takes that letter's room in its line and
   the letters after it stand where they would. Its outline then replaces the stand-in's: strokes
-  as wide as the font's Ι, run along the described shape, stroked by Core Graphics, merged where
-  they cross and cut flat at the baseline and the capitals' top. The dotted Θ is the font's own Ο
-  with a dot two strokes across filled in its counter.
+  as wide as the font's Ι, run along the described shape, square-ended and mitered, cut flat at
+  the baseline and the capitals' top, worked out in code as closed outlines (step 69; Core
+  Graphics stroked them before). The thousand sign is one outline, its descending stroke starting
+  where it leaves the ascending stroke's edge; the oval Θ is a ring whose two edges are the
+  centerline oval moved out and in by half a stroke, its counter split by the bar. The dotted Θ
+  is the font's own Ο with a dot two strokes across filled in its counter.
 - **What is typed stays the papers' text.** The Mechanism module keeps `2`, `Ϛ` and `Θ` as the
   editions print them (`Lettering.thousandSign`); only the Back Cover's lettering hands its
   thetas over as `Lettering.ovalTheta`, since only that inscription's engraver cut them so.
@@ -56,6 +67,9 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
 ## Files
 
 - `Sources/Geometry/Resources/Aegean.ttf`: the font, unchanged.
+- `Sources/Geometry/TrueTypeFont.swift`: reading a font file.
+- `Sources/Geometry/CurvePath.swift`: curves cut into straight pieces, a glyph's contours into
+  loops.
 - `Sources/Geometry/LetteringShape.swift`: the font from the bundled file, laying out a line,
   the bars.
 - `Sources/Geometry/DrawnLetter.swift`: the four drawn letters.
@@ -63,7 +77,9 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
 - `scripts/make-app.sh`: copies Geometry's bundle into the app; `scripts/make-release.sh` signs it.
 
 - Tests: `LetteringFontTests` (every engraved character a glyph of the bundled font, version
-  6.14; the four drawn letters' shapes and where each is used),
+  6.14; the four drawn letters' shapes and where each is used), `TrueTypeFontTests` (the reader
+  against numbers Core Text gave: sizes, advances, boxes of simple and composite glyphs, kerning,
+  a contour of control points only),
   `BackPlateInscriptionTests/barsSitOverTheirOwnLetters` and
   `GlyphMarkTests/barsSitOverTheirOwnLetters` (each bar over its own letter and nearer it than the line above),
   the placement and clearance tests of every inscription and dial (`BackInscriptionTests`,
@@ -81,8 +97,9 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
   `2`, a tailed `Ϛ` and a barred `Θ` ([layout.md](layout.md)).
 - Not verified: the drawn letters against the CT images. Their shapes follow the editors' words,
   not measurements of the plates.
-- Not tried: the app on a Mac with Aegean installed. The font is made from the bundled file, so it
-  shouldn't matter.
+- The reader reads only what these two fonts use: no `GSUB` or `GPOS` (substitutions, mark
+  positioning, OpenType kerning), no hinting, no composite glyph placed by matching points (it
+  stops with a message). A font that needs any of them would be drawn wrong or not at all.
 
 ## Decisions
 
@@ -98,9 +115,15 @@ scripts/control.sh camera 180 0 45 69.8 -51.0 -25
   Front Cover's barred Φ that called for it lost its bar in step 29, and the Saros dial's
   barred Φ has it).
 - Every engraved Greek letter is made from the bundled `Aegean.ttf` (`LetteringShape.aegean`),
-  never a font looked up by name; the papers' `2`, `Ϛ` and `Θ` stay typed as the editions print
+  read by our own `TrueTypeFont`, never Core Text or a font looked up by name (step 69, so the
+  web version can draw them; a missing character stops with a message, no fallback font); the papers' `2`, `Ϛ` and `Θ` stay typed as the editions print
   them and are drawn by `DrawnLetter` (the Back Cover's thetas handed over as
   `Lettering.ovalTheta`). A new character in any lettering must be a glyph of the font or a drawn
   letter (`LetteringFontTests`), and a bar clears the letters under it
   (`LetteringShape.barClearance`; owner, 2026-12-10: Aegean's tall Φ kept). The app bundle carries
   Geometry's resource bundle (`scripts/make-app.sh`).
+- **The drawn letters as computed outlines** (step 69; the design manifest's lettering lines
+  re-approved, owner, 2026-12-14): the same strokes Core Graphics stroked, worked out in code.
+  It also fixed two faults Core Graphics had left: the 6 at 1.2 mm
+  came out with a thin, slanting upright, and at 2 mm and larger with its outer corners cut off;
+  the thousand sign lost a small nub where its strokes met.

@@ -68,9 +68,10 @@ shade of its part's tint.
   surviving gear, else `recon.` or `hyp.` from its class in `Connections`, the same class the
   evidence view tints it by. `GearLabel.texts` gives up to three lengths, longest first (two where the name already gives the
   teeth, as `Mercury 72`).
-- **The fit** is Geometry's `GearLabelShape.fit`. The letters' outlines come from Core Text in
-  DIN Condensed Bold (it ships with macOS), the same text-as-geometry route as the eclipse glyphs
-  (`LetteringShape`). They run clockwise round a circle, tops outward, the highest point
+- **The fit** is Geometry's `GearLabelShape.fit`. The letters' outlines come from Routed Gothic
+  Narrow (`Sources/Geometry/Resources/routed-gothic-narrow.ttf`, bundled with its license),
+  read by the project's own TrueType reader as the engraved Greek is
+  ([lettering.md](lettering.md)), kerning included. They run clockwise round a circle, tops outward, the highest point
   0.25 mm inside the edge of the metal: the teeth's roots, or a crown gear's rim. A placement fits when every point along every letter's outline
   (at most 0.05 mm apart) is on metal with 0.25 mm to spare: inside the roots, clear of every hole
   in the face (spoke openings, slots, bores) and of what passes through the center. Nothing standing
@@ -93,7 +94,9 @@ shade of its part's tint.
   changes which parts are drawn. Geometry's `PartLabelShape` lays the face and those parts on a
   grid of square cells (0.05 to 0.2 mm, about 500 across the face within those limits) and places the letters' box,
   with the 0.25 mm margin, where every cell under it is free, nearest the middle of the face,
-  along the face's longer side first. A round plate is fitted round its rim by `GearLabelShape`
+  along the face's longer side first. A plate's capitals are tried at 3, 2 and 1.5 mm, then the
+  gears' 1.0, 0.8 and 0.6, then 0.5 (step 69: the Sub-Plate's front needs it for its whole
+  text); a bracket's at the gears' sizes. A round plate is fitted round its rim by `GearLabelShape`
   first, with the parts standing on it as boxes to keep clear of (a part whose box lies round the
   whole face, as the case's does, by its own triangles instead), tried both ways below; only where
   the rim has no room either way (the Sub-Plate's front, crossed by its bar) does it get a
@@ -114,7 +117,9 @@ shade of its part's tint.
 
 - `Sources/Mechanism/GearLabel.swift`: a gear's text. `Sources/Mechanism/PartLabel.swift`: the
   plates and brackets labeled, their faces and text.
-- `Sources/Geometry/GearLabelShape.swift`: the fit round a rim and the inlay's mesh;
+- `Sources/Geometry/Resources/routed-gothic-narrow.ttf` and `routed-gothic-LICENSE.md`: the
+  labels' font, unchanged, and its license.
+- `Sources/Geometry/GearLabelShape.swift`: the labels' font, the fit round a rim and the inlay's mesh;
   `GearShape.outline` gives the face it is fitted to. `Sources/Geometry/PartLabelShape.swift`: the
   straight fit on a face's grid.
 - `Sources/AntikytheraApp/GearLabels.swift`: each gear's face, the labels built and uploaded, the
@@ -132,7 +137,9 @@ shade of its part's tint.
   brackets' labels too, with every option set; `labelsGoWithTheirGears`: one train, evidence,
   exploded and cutaway), `PartLabelTests` (`everyListedFaceIsLabeled`,
   `largePlatesCarryLargeLetters`, `circularPlateIsLabeledRoundItsRim`),
-  `CutawayTests/everyDrawnMeshIsClosed` (the labels' meshes closed), and the switch:
+  `CutawayTests/everyDrawnMeshIsClosed` (the labels' meshes closed),
+  `TrueTypeFontTests/labelsFontKernsAsCoreTextDid` and `everyLabelCharacterIsInTheLabelsFont`
+  (the font), and the switch:
   `LaunchOptionsTests/labelsAreOffUnlessAskedFor`, `refusesWhatItCantDo`, `ControlChannelTests`
   (`labels on` and `off`), `SavedSettingsTests/everySettingComesBackAtTheNextLaunch`.
 
@@ -160,8 +167,15 @@ shade of its part's tint.
 
 - The plates' labels are fitted clear of the dials' words in both languages, so a label stays put
   when the lettering changes ([english-lettering.md](english-lettering.md), step 27h).
-- A maker's mark round the rim, in DIN Condensed Bold, a dark inlay of the gear's own metal, on
-  both faces, the text shortened where it can't fit (owner, 2026-12-08, step 20b proposal).
+- A maker's mark round the rim, a dark inlay of the gear's own metal, on both faces, the text
+  shortened where it can't fit (owner, 2026-12-08, step 20b proposal).
+- **Routed Gothic Narrow** (owner, 2026-12-14): Leroy-style technical lettering by Darren Embry,
+  SIL OFL 1.1, so it can ship in the app and on the web; DIN Condensed Bold, the font from step
+  20b, comes with macOS and can't. It sets text about a fifth wider than DIN Condensed, so when
+  it came in (step 69) eight faces' labels went down one size (the three Moon phase gears of
+  Carman & Di Cocco's train to 0.6 mm, the Circular Plate's front and the D-plate's back to
+  2 mm), and the plates may go down to 0.5 mm, so the Sub-Plate's front, its only labeled face,
+  keeps "· hyp."
 - Label tests check one label per face, its text from the data, on its own metal, inside no
   other part; plates belong to no train and no part holds sources, so no test asks for those
   (owner, 2026-12-08).

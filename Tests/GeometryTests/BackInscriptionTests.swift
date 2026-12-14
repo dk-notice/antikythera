@@ -262,7 +262,7 @@ import Testing
         #expect(BackDialLayout.greekNumeral(16) == "ΙϚ" && BackDialLayout.greekNumeral(23) == "ΚΓ" && BackDialLayout.greekNumeral(30) == "Λ")
     }
 
-    /// The letters new to the back are closed solids, Ϛ (from a fallback font, no taller than the
+    /// The letters new to the back are closed solids, Ϛ (drawn, `DrawnLetter`, no taller than the
     /// capitals) among them; and a line wider than its limit is squeezed to it, a narrower one
     /// left alone.
     @Test func newLettersAreSolidsAndLongLinesAreSqueezed() {
@@ -272,7 +272,7 @@ import Testing
             #expect(MeshChecks.edgeProblems(LetteringShape.mesh([line], depth: 0.06)).isEmpty, "\(text)")
             #expect(!LetteringShape.outlines(of: line).isEmpty, "\(text)")
         }
-        // Ϛ comes from a fallback font, its top scaled down to the capitals' (0.7 above the middle).
+        // Ϛ is drawn standing no taller than the capitals (0.7 above the middle).
         let stigma = points([Lettering(text: "Ϛ", barred: false, center: center, upDegrees: 0, height: 1.4)]).map(\.y)
         #expect(stigma.max()! < 0.7 + 0.03)
         func width(_ maxWidth: Double?) -> Double {
