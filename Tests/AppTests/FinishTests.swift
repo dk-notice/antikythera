@@ -98,6 +98,16 @@ import Mechanism
         #expect(walls.map { Finish.grain(of: $0) } == [SIMD3(1, 0, 0), SIMD3(1, 0, 0), SIMD3(0, 1, 0), SIMD3(0, 1, 0)])
     }
 
+    /// The Parapegma Plate lies flush beside the Dial Plate, scraped with it: one seed for both,
+    /// so their strokes, color and polish don't jump at the joint (owner, 2026-12-13).
+    @Test func plateFlushBesideTheDialPlateSharesItsScraping() throws {
+        let parts = try Self.parts()
+        func finishes(_ name: String) -> Set<UInt32> { Set(parts.filter { $0.name == name }.map(\.item.finish.seed)) }
+        #expect(!finishes("Parapegma Plate").isEmpty)
+        #expect(finishes("Parapegma Plate") == finishes("Dial Plate"))
+        #expect(finishes("Back Plate") != finishes("Dial Plate"))
+    }
+
     /// The marks are laid out in each part's own frame, so they turn and move with it: the whole
     /// scene moved, camera and all, draws the same picture, finishes and all. Laid out in the
     /// world instead, each part would slide under its marks as it turned.
