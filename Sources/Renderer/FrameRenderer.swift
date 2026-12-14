@@ -54,11 +54,20 @@ public final class FrameRenderer {
     private let depthState: MTLDepthStencilState
     private let environment: StudioEnvironment
     private let occlusion: ScreenSpaceOcclusion
-    /// Made when a frame is drawn with shadows, and let go when one is drawn without: its maps
-    /// take 192 MB, a lot on an 8 GB Mac, and take only a moment to make again.
+    /// Made when a frame is drawn with shadows, and let go when the window's Shadows goes off
+    /// (`letGoOfShadowMaps`): its maps take 192 MB, a lot on an 8 GB Mac, and take only a
+    /// moment to make again.
     private var shadowMaps: ShadowMaps?
     /// Whether the shadow maps are held now (a test's view of `shadowMaps`).
     var holdsShadowMaps: Bool { shadowMaps != nil }
+
+    /// Lets the shadow maps go until a frame is next drawn with shadows. Called when the Shadows
+    /// setting goes off, not on every frame drawn without them: a movie written from the window
+    /// shares this renderer and may draw with the other setting, and alternating frames would
+    /// make the maps anew each time. A command buffer still in flight keeps its own hold on them.
+    public func letGoOfShadowMaps() {
+        shadowMaps = nil
+    }
     private var meshes: [GPUMesh] = []
     /// Each uploaded mesh's box in its own frame, by handle (`bounds(of:)`).
     private var meshBounds: [(min: SIMD3<Float>, max: SIMD3<Float>)] = []
@@ -199,8 +208,6 @@ public final class FrameRenderer {
             // One pass keeps the sample pattern the same in every pixel; more turn it in each
             // pixel, differently each pass, and average the noise away (CastShadows.h).
             shadows!.turned = passes > 1 ? 1 : 0
-        } else {
-            shadowMaps = nil  // a command buffer still in flight keeps its own hold on the maps
         }
         for pass in 0..<passes {
             shadows?.seed = UInt32(pass)

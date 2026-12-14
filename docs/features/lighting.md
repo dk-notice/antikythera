@@ -96,7 +96,8 @@ Adapted from Lepine's renderer, which has the same studio and material model.
   movie took 1.4 s to write against 1.0 s before. Shadows add about 0.8 ms at 2560 × 1600 and
   1.2 ms at 3456 × 2160 more, and about 0.35 ms on a frame whose parts moved, for drawing the
   maps (step 60, the front view). The three maps take 192 MB of GPU memory, made when a frame is
-  drawn with shadows and let go when one is drawn without, so turning shadows off saves both.
+  drawn with shadows and let go when the window's Shadows goes off, so turning it off saves
+  both.
 
 Only Metal features WebGPU also has, so the web version can port it (`CLAUDE.md`,
 "Architecture"): render and compute passes, half-float textures, additive blending, depth texture arrays drawn
