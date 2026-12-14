@@ -259,8 +259,10 @@ and orbits about the point panned to.
   of the pixel the parts cover. `--render` averages 8 such pictures, each shifted within the
   pixel; the window and `capture` draw one. No part reflects another. Lepine's ray
   tracing and depth of field were left out.
-- **Bronze** (`Material.bronze`): a metal of sRGB base color (0.74, 0.52, 0.30), roughness 0.3,
-  chosen by eye. Hypothetical parts are `Material.paleBronze`, sRGB (0.70, 0.66, 0.60), roughness
+- **Bronze** (`Material.bronze`): a metal of sRGB base color (0.94, 0.75, 0.54), roughness 0.3,
+  lightly toned bronze matched to photographs of uncirculated 95/5 bronze cents; the pins are
+  `Material.iron`, sRGB (0.42, 0.42, 0.43), roughness 0.45, pale iron if hypothetical
+  ([materials.md](materials.md)). Hypothetical parts are `Material.paleBronze`, sRGB (0.70, 0.66, 0.60), roughness
   0.45, also chosen by eye; hypothetical front pointers over the pale rings are
   `Material.darkPaleBronze`, a gray of sRGB (0.36, 0.34, 0.31), roughness 0.4; the date label's
   last line says what the pale and gray parts are.

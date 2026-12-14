@@ -84,14 +84,14 @@ Moved before the release and the web version (owner, 2026-12-13), from the "Real
 that came after them, so the first public release and the web version start from the finished
 look. Without ray tracing, so the web version can light the same later (owner, 2026-12-10):
 WebGPU has no hardware ray tracing, and Lepine's ray tracer stays under "Not scheduled" as a
-possible Mac-only extra. Built on the Mac only; step 68 ports it to WebGPU (recommended, owner
+possible Mac-only extra. Built on the Mac only; step 69 ports it to WebGPU (recommended, owner
 OK'd, 2026-12-13). So that the port stays possible, materials stay the renderer's color,
 metallic and roughness values, and the Renderer uses only Metal features WebGPU also has (a
 `CLAUDE.md` rule since step 59, "Architecture"). Each step times its GPU cost on the M4 Max and
 estimates an M1's, as no M1 is at hand (shadows and ambient occlusion cost GPU time); View →
 Ambient Occlusion and View → Shadows are the fallbacks on a slow Mac. Under the
 design lock: materials and lighting change, no part's shape, size or place
-([design-lock.md](features/design-lock.md)). Five steps before its checks.
+([design-lock.md](features/design-lock.md)). Six steps before its checks.
 
 - **A light session before step 58** (owner, 2026-12-10), `/light-step`, not a numbered step:
   what's left in `docs/tweaks.md` and `docs/bugs.md` marked "Planned: the light session before
@@ -101,37 +101,31 @@ design lock: materials and lighting change, no part's shape, size or place
   lettering when first shown; the second, done 2026-12-13, did the US spellings, the small
   hardening and the lighter docs (recommended, owner OK'd, 2026-12-13). The GPU-error flake
   stays a watched bug, not reproduced.
-- **61 — Materials:** the bronze's color from measured colors of polished copper-tin alloys at
-  4 and 6 % tin, bracketing the gears' bronze of about 5 % (Mödlinger et al. 2017), not chosen by
-  eye; no published optical constants exist for that alloy (step 58; recommended, owner OK'd,
-  2026-12-13). `darkBronze` (the Main Plate, the back and front pointers), which exists
-  only because nothing cast shadows, reconsidered here with the shadows in place, so the colors
-  and the stored pictures are judged once (moved from step 60: recommended, owner OK'd,
-  2026-12-13). Every plate and cover the same bronze: the 15 % and tin-rich inscription
-  fragments are noted in `docs/research.md`, not drawn (owner, 2026-12-13). Pins dark iron and
-  soldered joints gray lead-tin, labeled an inference from the CT (Voulgaris et al. 2018;
-  recommended, owner OK'd, 2026-12-13). Finishes drawn by the shaders from how each part was
-  made (plates hammered then scraped, teeth filed, oiled wood grain, lapis's gold veins,
-  turquoise's matrix), in coordinates that turn with the part; faint turning rings on round
-  arbors and hubs only, where center holes show they were turned (Voulgaris et al. 2019, who
-  think the gears were turned too; Price's metallography says hammered sheet, sawn and filed)
-  (recommended, owner OK'd, 2026-12-13); small per-part variation seeded from the part's name, stable for tests. No image
+- **62 — Finishes:** drawn by the shaders from how each part was made (plates hammered then
+  scraped, teeth filed, oiled wood grain, lapis's gold veins, turquoise's matrix), in
+  coordinates that turn with the part; faint turning rings on round arbors and hubs only, where
+  center holes show they were turned (Voulgaris et al. 2019, who think the gears were turned
+  too; Price's metallography says hammered sheet, sawn and filed) (recommended, owner OK'd,
+  2026-12-13); small per-part variation seeded from the part's name, stable for tests. No image
   files. What each part was made of: `docs/research.md`, "Materials and workmanship".
-- **62 — Age as a setting:** new (the default) and used: slight darkening in recesses and wear on
-  edges, as a working instrument would have. Not "as found" (owner, 2026-12-06, confirmed
+- **63 — Age as a setting:** new (the default, step 61's lightly toned bronze), just polished
+  (the measured color of freshly polished 4–6 % tin bronze, Mödlinger et al. 2017) and used
+  (toned toward brown, like a handled cent, with slight darkening in recesses and wear on
+  edges, as a working instrument would have) (recommended, owner OK'd, 2026-12-13). Not "as found" (owner, 2026-12-06, confirmed
   2026-12-10: `docs/ideas.md`, "Not wanted").
-- **63 — Batch-end checks and v0.8**, a pre-release, covering batch 7 too.
+- **64 — Batch-end checks and v0.8**, a pre-release, covering batch 7 too; the docs pictures
+  re-made in the new materials (`docs/tweaks.md`).
 
 ### Batch 9 (v1.0) — Release
 
-- **64 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
+- **65 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for
   the web version first (owner, 2026-12-10), with the architecture table's change in `CLAUDE.md`
   (the third, the Renderer's, came in step 59):
   - `ArchitectureTests` fails when Mechanism, ModernSky or Geometry uses an Apple-only framework
     (Foundation is fine). Today's uses are named exceptions, so the test passes: Core Text and
     Core Graphics in `LetteringShape` and `DrawnLetter`, and `simd` in seven Geometry files.
-    Step 66 empties the list.
+    Step 67 empties the list.
   - Also from the outside review (2026-12-10): `ArchitectureTests` lists the frameworks Renderer
     may import (today any but AppKit, SwiftUI and AVFoundation pass), and catches `Date.init()`,
     `NSDate` and `autoupdatingCurrent` as clock reads; `CFBundleVersion` counts up per release
@@ -152,26 +146,26 @@ Outlines; the batch's proposal settles the details. Its proposal also asks (reco
 owner OK'd, 2026-12-12) whether front and back side by side is wanted, now that step 55's
 views are in use (`docs/ideas.md`).
 
-- **65 — Toolchain test:** the open-source Swift toolchain through swiftly with the Swift SDK for
+- **66 — Toolchain test:** the open-source Swift toolchain through swiftly with the Swift SDK for
   WebAssembly (with Foundation, not Embedded Swift), versions matching Xcode's Swift and pinned in
   `docs/howto.md`. Mechanism built to WebAssembly, `--readout`'s readings shown in a browser and
   compared with the Mac app's. The download's size measured. If it fails, stop and report: the
   rest of the batch depends on it.
-- **66 — Portable Geometry:** our own TrueType reader in Geometry for the bundled Aegean font
+- **67 — Portable Geometry:** our own TrueType reader in Geometry for the bundled Aegean font
   (cmap, loca/glyf with composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and
   Core Graphics; the fallback-font rescaling in `LetteringShape` removed (Aegean has every
   letter). Small helpers on the standard library's SIMD types in place of Apple's `simd`. Under
   the lock (step 53) the letters' outlines, sizes and places don't change: the design-lock test
   passes with the manifest unchanged, and a letter that moves is a bug in the reader, not a
   re-approval. A reference picture that differs only by rounding is shown to the owner before
-  it is re-approved. Step 64's exception list emptied.
-- **67 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
+  it is re-approved. Step 65's exception list emptied.
+- **68 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
   as plain number arrays, and our own small WASI shim in JavaScript (no JavaScriptKit).
   The front dial's depth stack and `q1Spin` (`FrontDial.swift`, `BackDialPointers.swift`, about
   100 lines of chosen depths in the App) move to Mechanism or Geometry first, so the web side
   doesn't copy them (outside review, 2026-12-10); a move only, every depth the same, so the
   design-lock test passes with the manifest unchanged.
-- **68 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
+- **69 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
   both look the same: checked against the Mac reference pictures within a stated tolerance, as
   two GPUs never match pixel for pixel. Our own mipmap pass, the studio image at 16-bit float,
   4× multisampling; a clear message where the browser has no WebGPU (no WebGL fallback).
@@ -179,14 +173,14 @@ views are in use (`docs/ideas.md`).
   The uniform structs are written by hand in Swift and Metal (`FrameRenderer.swift`,
   `MeshShading.h`, `Shaders.metal`, `Environment.metal`) and WGSL would make a third copy: a
   test of their field offsets and sizes comes with it (outside review, 2026-12-10).
-- **69 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
+- **70 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
   Side, orbit, zoom and pan, in HTML matching the Mac app's bar. The Linux CI and GitHub Pages
   publishing set up, and `CLAUDE.md`'s "No CI" rule rewritten to match.
-- **70 — Catching up:** the Settings panel, the views (plates, evidence, one train,
+- **71 — Catching up:** the Settings panel, the views (plates, evidence, one train,
   exploded, cutaway, labels) and the rest of the commands, split into steps when proposed (the
   steps after it renumbered then). Video
   stays Mac-only (`docs/ideas.md`).
-- **71 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
+- **72 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
   sections and `docs/howto.md` (not into `/next-step`, which comes from the template).
 
 ### Batch 11 (v1.2) — Explained
@@ -195,7 +189,7 @@ Right after the web version, so the public site explains its dials from early on
 2026-12-10). Its proposal also asks (recommended, owner OK'd, 2026-12-12) about two parked
 ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
 
-- **72 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
+- **73 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
   tinted its own color"): a side panel lists one card per dial, front (calendar ring, zodiac, Sun
   and Date pointer, Moon, planets, Parapegma) and back (Metonic, Saros, Games, Callippic marked
   hypothetical, Exeligmos), plus General help. Picking a card spotlights its dial (its parts in
@@ -217,17 +211,17 @@ ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
   Cover's text, live as the date moves, the lookup in Mechanism. To settle: summaries in our own
   words (the editions' translations are copyrighted), and how a mostly restored line shows
   that only some of its letters survive.
-- **73 — Gear-train schematic:** every train from b1 to each output as a flat diagram, as in Lin
+- **74 — Gear-train schematic:** every train from b1 to each output as a flat diagram, as in Lin
   & Yan's models [BRU2020 Fig. 14], from the same tooth counts as the model, in a panel and as an SVG from the command line. Builds on step
   18's single-train layout and step 17's text rather than doing them again.
-- **74 — See-through parts** (owner asked, 2026-12-08; planned, owner, 2026-12-10): the renderer drawing
-  parts translucent, so a spotlit dial (step 72) or one train shows with the rest ghosted round
+- **75 — See-through parts** (owner asked, 2026-12-08; planned, owner, 2026-12-10): the renderer drawing
+  parts translucent, so a spotlit dial (step 73) or one train shows with the rest ghosted round
   it, and the exploded and cutaway views can keep their context. See-through materials drawn
   after the solid ones; weighted blended order-independent transparency (McGuire & Bavoil 2013)
   where they overlap; the coverage kept in alpha for smooth edges kept apart from a part's own
   see-through amount. On both versions. Estimated at about one session. The ray tracer (not
   scheduled) would need its own.
-- **75 — Batch-end checks and v1.2.**
+- **76 — Batch-end checks and v1.2.**
 
 ### Batch 12 (v1.3) — The fragments' scans
 
@@ -236,30 +230,30 @@ What was left of "Real light" when its materials and lighting moved before v1.0 
 joins a neighbor. Reading scans other people made is new exposure, the owner's call at its
 proposal (`CLAUDE.md`, "Exposure").
 
-- **76 — The fragments' scans in place** (owner's idea, 2026-12-06)**,** after the lighting so
+- **77 — The fragments' scans in place** (owner's idea, 2026-12-06)**,** after the lighting so
   they are fitted to the final model and lit as it is: the real fragments' scans (A, B, C, G-1, CC BY 4.0
   [NYU-FRAG], the only four scanned openly) superimposed where they belong, semi-transparent,
   each fitted to its gears. The scans are fitted to the locked model, never the model to the
   scans: where a scan disagrees with a drawn part, the difference is recorded as a known limit
   on the part's feature page, unless the owner dates it a blatant error (step 53).
-- **77 — Batch-end checks and v1.3.**
+- **78 — Batch-end checks and v1.3.**
 
 ### Batch 13 (v1.4) — Film
 
 Video files are Mac only: the web version gets none unless asked (owner, 2026-12-10;
 `docs/ideas.md`). The timeline and the guided tour run in both versions; the tour is here, not
-in Explained, as it is built on step 78 (owner, 2026-12-10).
+in Explained, as it is built on step 79 (owner, 2026-12-10).
 
-- **78 — A keyframed camera and date timeline** for videos, like Foldscape's timeline (today's
+- **79 — A keyframed camera and date timeline** for videos, like Foldscape's timeline (today's
   videos have a fixed or orbiting camera).
-- **79 — The guided tour:** on step 78's timeline, the camera moving to each of step 72's
+- **80 — The guided tour:** on step 79's timeline, the camera moving to each of step 73's
   spotlit dials and the date run to show it working, also written as a movie (owner,
   2026-12-08).
-- **80 — Batch-end checks and v1.4.**
+- **81 — Batch-end checks and v1.4.**
 
 ### Batch 14 (v1.5) — The real sky
 
-- **81 — True-sky overlay** (owner's request, 2026-12-06; owner, 2026-12-10: wanted): ghost
+- **82 — True-sky overlay** (owner's request, 2026-12-06; owner, 2026-12-10: wanted): ghost
   markers on the front rings for where the Sun, Moon and planets really were, beside the
   machine's pointers, labeled modern, and optionally the real eclipses beside the Saros glyphs,
   so the machine's errors show as it runs. `ModernSky` only, which Mechanism may not import. From `ModernSky`'s formulas
@@ -271,7 +265,7 @@ in Explained, as it is built on step 78 (owner, 2026-12-10).
   machine minus sky, in degrees ("Sun +0.6°, Moon −1.9°"), labeled modern, beside the markers
   and on the command line (`--readout` with the overlay's option); none outside 3000 BC–AD 3000,
   as with Re-anchor (`Anchoring`). Tested within the error bands the sky tests already use.
-- **82 — Eclipse glyph times by the ZigZag Model** [F2014; F2014-SI, in hand], tested to about
+- **83 — Eclipse glyph times by the ZigZag Model** [F2014; F2014-SI, in hand], tested to about
   2.5 h rms. Under the design lock the hours go in the
   readout and labels; drawing them on the glyphs changes locked markings, so it needs the
   owner's OK at this step's proposal.
@@ -402,12 +396,13 @@ One line each; the feature page has the detail, the merge commit the record.
 | 58 | Materials research: the bronze (about 5 % tin, unleaded, hammered sheet annealed), the solder and iron pins, the turned arbors, the case's wood (species unknown) and measured colors of copper-tin alloys, with sources, in `docs/research.md`, "Materials and workmanship"; step 61 rewritten from it |
 | 59 | Ambient occlusion: screen-space GTAO with specular occlusion adapted from Lepine, 6 mm reach; on by default, off by View → Ambient Occlusion, the Settings panel, `--occlusion` or `occlusion` (recommended, owner OK'd, 2026-12-13); stills and movie frames averaged over 8 shifted passes; the gears face to face from behind told apart; split from the lighting step, shadows now step 60; the reflection capture dropped (owner, 2026-12-13) ([lighting.md](features/lighting.md)) |
 | 60 | Shadows: the studio's softbox and two lamps cast soft shadows by 4096² shadow maps with percentage-closer soft edges, adapted from Lepine; maps drawn again only when the parts move; one sample pattern in the window, turned per pixel in stills; on by default, off by View → Shadows, the Settings panel, `--shadows` or `shadows`; no contact shadows needed; dark bronze moved to step 61 (recommended, owner OK'd, 2026-12-13); the reference pictures drawn all bronze (owner, 2026-12-13) ([lighting.md](features/lighting.md)) |
+| 61 | Colors: the bronze lightly toned, the pale gold of uncirculated 95/5 bronze cents, matched to their photographs, not the measured freshly polished color, which drew pale salmon (owner, 2026-12-13); dark bronze kept on the pointers and the Main Plate, as the gears vanished into it with shadows on (the pointers recommended, owner OK'd, 2026-12-13); every pin iron, pale if hypothetical; solder not drawn; the plan split, finishes now step 62 (recommended, owner OK'd, 2026-12-13) ([materials.md](features/materials.md)) |
 
 ## Batch-end checks
 
 One line per batch: what came back and where it went. The detail is in each batch-end merge.
 
-- **Batch 6 (step 54, 2026-12-13):** kept lean: only what changed since v0.5 was read (step 64 audits
+- **Batch 6 (step 54, 2026-12-13):** kept lean: only what changed since v0.5 was read (step 65 audits
   all of it), no outside review. Fresh-eyes code review, 8 points: 3 fixed (two tests, each
   proven on a planted fault: every drawn part has an evidence class, every exploded-view anchor
   names a drawn part; Venus's and Mercury's disks turned with the options passed in), 3 parked

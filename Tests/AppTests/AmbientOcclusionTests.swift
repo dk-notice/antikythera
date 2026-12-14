@@ -9,13 +9,22 @@ import Renderer
 @MainActor @Suite struct AmbientOcclusionTests {
     static let size = (width: 640, height: 400)
 
-    static func picture(occlusion: Bool, passes: Int = 1) throws -> OffscreenImage {
+    /// The back gearing at the epoch; `bronze`, if given, stands in for the app's bronze.
+    static func picture(occlusion: Bool, passes: Int = 1, bronze: Material? = nil) throws -> OffscreenImage {
         let (renderer, scene) = try SharedScene.get()
         var drawn = scene.scene(at: Epoch.moment, camera: OrbitCamera(.back).camera, plates: [])
         drawn.occlusion = occlusion
         drawn.shadows = false
+        if let bronze {
+            for i in drawn.items.indices where drawn.items[i].material == .bronze { drawn.items[i].material = bronze }
+        }
         return try renderer.renderOffscreen(drawn, width: size.width, height: size.height, passes: passes)
     }
+
+    /// The bronze the limits below were measured in (step 59), kept here so a new color for the
+    /// app's bronze can't move them (step 61's lighter bronze darkened 3.8% of the pixels, not
+    /// 8.6%; owner, 2026-12-13). The test is about the occlusion, not the color.
+    static let measuredBronze = Material.metal(Material.linear(fromSRGB: [0.74, 0.52, 0.30]), roughness: 0.3)
 
     /// The brightest channel's change at each pixel the parts cover (not the background), from
     /// `before` to `after`, in 8-bit levels.
@@ -36,8 +45,8 @@ import Renderer
     /// faces as they were. Without the gaps darkened the step's purpose is lost; with open faces
     /// darkened too (a bad normal, the background read as a surface), the whole machine dims.
     @Test func darkensTheGapsAndLeavesOpenFacesAlone() throws {
-        let plain = try Self.picture(occlusion: false)
-        let occluded = try Self.picture(occlusion: true)
+        let plain = try Self.picture(occlusion: false, bronze: Self.measuredBronze)
+        let occluded = try Self.picture(occlusion: true, bronze: Self.measuredBronze)
         let changes = Self.changes(from: plain, to: occluded)
         #expect(changes.count > 10_000)
         // One level for rounding: the light is darkened before tone mapping, which keeps order.

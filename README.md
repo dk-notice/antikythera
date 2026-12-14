@@ -98,7 +98,7 @@ days); and runs the mechanism on, forwards or backwards, from an hour to a year 
   spiral pointers' reset or the calendar ring's leap step set to manual, Mechanism → Reset Spiral
   Pointers (⇧⌘R) and Mechanism → Step Calendar Ring do what the original's user did; the date
   label says when one is due.
-- **View menu:** Front, Back and Side (⌘1–⌘3). View → Colors picks Bronze (every part in bronze,
+- **View menu:** Front, Back and Side (⌘1–⌘3). View → Colors picks Bronze (every metal part in bronze, the pins iron,
   as the machine might have looked new, with the inscriptions' restored letters), Mark
   Hypothetical (hypothetical parts pale, the default) or By Evidence (bronze survives, blue is
   reconstructed, pale is hypothetical, the restored letters in blue); View → Hypothetical Parts →

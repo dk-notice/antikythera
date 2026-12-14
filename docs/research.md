@@ -818,7 +818,7 @@ The app draws every plate and cover the same bronze (owner, 2026-12-13).
   and the Lunar Disk" they conclude "many of the mechanical components" were shaped by
   rotation on a lathe \[V2019-MT §3.1\]. The center holes are evidence for the arbors only;
   for the gears and plates, Price's metallography says hammered sheet, sawn, filed and drilled.
-  So the app's choice (step 61) is narrower than the source: faint turning rings on round arbors
+  So the app's choice (step 62) is narrower than the source: faint turning rings on round arbors
   and hubs, none on gears and plates. All of this is the authors' reading of the CT and
   photographs, not a measurement of tool marks.
 - The rings' divisions were started from a faint scribed circle, drawn with a compass, on the
@@ -876,7 +876,7 @@ species. (Price's "elm wood" is from the ship, in his account of the wreck's dat
 
 **Bronze's color, measured**
 
-Step 61 takes the bronze's color from measurements, not by eye. The usable numbers are
+Step 61 started from these measurements. The usable numbers are
 Mödlinger et al.'s: copper-tin alloys made from pure metals, chill-cast, cold-rolled, polished
 to 1 µm diamond, and measured at once with a Minolta CM-2600D spectrophotometer (integrating
 sphere, d:8 geometry, specular included, "SCI"), each value the mean of 7 to 10 readings; the
@@ -902,6 +902,12 @@ are shown only as normalized plots. Other measurements found:
   15 % light gold, 30 % gray with a pink shade, above 32 % gray, tin white-silvery \[CZ2004 Table 2\]; and
   roughness lightens and desaturates a metal's color \[CZ2004 §4.2\].
 - Pure copper's n and k are freely tabulated (Johnson & Christy 1972, on refractiveindex.info).
+
+Drawn as a metal's reflectance, the measured 4–6 % color is a pale salmon, like a copper cent
+days from the mint: a freshly polished surface, which real bronze keeps only for days or weeks
+before the first toning. The app draws the bronze lightly toned instead, matched to
+photographs of uncirculated 95/5 bronze US cents (owner, 2026-12-13), and keeps the measured
+color for the Age setting's freshly polished look (step 63): [materials.md](features/materials.md).
 
 ## Disputes and alternative reconstructions
 
@@ -1042,8 +1048,8 @@ Tags used in the brief. "Have" = a copy of the PDF is kept with the project's re
 | V2026 | Voulgaris et al., *Heritage* (28 Feb 2026) | – | No-planets reconstruction; critique of the Dragon Hand |
 | V2026-FCI / V2026-FCI-SM | Voulgaris, Papathanassiou, Mouratidis & Vossinakis, "Reconstructing the Antikythera Mechanism's Front Cover Plate Text and Predicting Planetary Positions and Phases", Research Square preprint (July 2026), doi:10.21203/rs.3.rs-10333250/v1, with supplementary material; not peer reviewed | Yes | Front Cover text: period relations Venus 289 in 462 years, Jupiter 315 in 344, Saturn 427 in 442 (as the 2021 trains), but Mercury 145 in 46 (2021: 1513 in 480): check in step 7. Planet phase tables (S7–S11), possible step-7 test data. Zodiac signs run clockwise (S6.2). Argues the planets were read from the text, not geared |
 | VAL2025 | Valamontes, "Reconstruction Model for the Antikythera Mechanism", v1.6.2 (Dec 2025), Kapodistrian Academy of Science; no sign of peer review | Yes | Optimization model predicting missing eclipse glyphs and index symbols. Step 5 at most, and only where a peer-reviewed source agrees |
-| BRU2020 | Bruderer, "The Antikythera Mechanism", *Communications of the ACM* 63(4) (2020), review article | Yes | Overview; Skoulatos & Brandl's help menus (Figs. 12–13) and Lin & Yan's train diagram (Fig. 14), models for the guide mode and a schematic view (docs/plan.md, steps 72 and 73) |
-| AUTH2019 | ASME Historic Mechanical Engineering Landmark brochure by the Thessaloniki research team (AUTH/UOM), National Archaeological Museum (2019); popular overview, not a primary source | Yes | No new numbers. Ideas only: an evidence-only preset, the guide cards' tone (docs/plan.md, step 72). Its Games dial omits Halieia, an older reading than the code's |
+| BRU2020 | Bruderer, "The Antikythera Mechanism", *Communications of the ACM* 63(4) (2020), review article | Yes | Overview; Skoulatos & Brandl's help menus (Figs. 12–13) and Lin & Yan's train diagram (Fig. 14), models for the guide mode and a schematic view (docs/plan.md, steps 73 and 74) |
+| AUTH2019 | ASME Historic Mechanical Engineering Landmark brochure by the Thessaloniki research team (AUTH/UOM), National Archaeological Museum (2019); popular overview, not a primary source | Yes | No new numbers. Ideas only: an evidence-only preset, the guide cards' tone (docs/plan.md, step 73). Its Games dial omits Halieia, an older reading than the code's |
 | W2006 | Wright, "The Antikythera Mechanism and the early history of the Moon-phase display", *Antiquarian Horology* 29(3):319–329 (2006) | Yes | The two-gear moon phase as first proposed: step 6 |
 | W2002 | Wright, "A Planetarium Display for the Antikythera Mechanism", *Horological Journal* 144(5):169–173 (2002), and later papers to 2013 | – | Epicyclic pointer reconstruction (counts paywalled) |
 | CET2012 | Carman, Thorndike & Evans, "On the pin-and-slot device of the Antikythera Mechanism, with a new application to the superior planets", *JHA* 43(1):93–116 (2012) | Yes | Indirect superior-planet mechanisms |

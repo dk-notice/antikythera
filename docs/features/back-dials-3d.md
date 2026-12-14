@@ -90,7 +90,7 @@ the inscriptions beside the dials average 1.6 mm, 2.5 mm apart [F2014 p.2], whic
 ([lettering.md](lettering.md)),
 its curves cut into pieces at most 0.05 mm long, and is filled and laid on the plate like the
 lines (`LetteringShape`). The original glyphs also give the hour of the eclipse; that waits for
-the ZigZag Model (step 82). The flat `--layout` drawing writes the
+the ZigZag Model (step 83). The flat `--layout` drawing writes the
 same lines as SVG text.
 
 **The dials' other inscriptions** (`BackDialInscriptions.swift`, step 25a), what each says from
@@ -180,9 +180,10 @@ brackets' sides at 8.8 mm, the deepest part of the back, which the Back Cover re
 of ([case.md](case.md)).
 
 **Colors.** Pointers and the spiral pointers' brackets are a darker bronze than the plate
-(`Material.darkBronze`, but the hypothetical Callippic pointer's `darkPaleBronze`; the head caps, their pins and the shafts' ends are plain bronze): chosen when
-the renderer cast no shadows, and bronze on bronze showed only as a thin edge (step 61
-reconsiders it now that it does). Engraved lines are a dark
+(`Material.darkBronze`, but the hypothetical Callippic pointer's `darkPaleBronze`; the head caps and the shafts' ends are plain bronze, the pins iron): chosen when
+the renderer cast no shadows, and bronze on bronze showed only as a thin edge, and kept with
+shadows, without which the back pointers vanish into the Back Plate (step 61,
+[materials.md](materials.md)). Engraved lines are a dark
 matte brown (`Material.engraving`). Hypothetical parts are pale bronze, and the window's legend
 reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-view.md)).
 
@@ -221,7 +222,7 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
 
 ## Known limits
 
-- The glyphs' hours wait for step 82. The Back Plate Inscription beside the Saros dial has its own
+- The glyphs' hours wait for step 83. The Back Plate Inscription beside the Saros dial has its own
   page: [back-plate-inscription.md](back-plate-inscription.md).
 - The strips riveted across the slots inside the back plate to hold each spiral in shape are not
   drawn: "a strip which is rivetted to the center plate and the outside limb; it has a width of

@@ -7,9 +7,9 @@ colors, one of three looks, and whether the hypothetical parts are shown.
 
 - **Mark Hypothetical**, the default, is the plain look: what is hypothetical or inferred pale,
   the rest bronze, the inscriptions as they survive.
-- **Bronze** draws every part in bronze, the machine as it might have looked new, and adds the
+- **Bronze** draws every metal part in bronze (the pins iron), the machine as it might have looked new, and adds the
   letters the editors restore in the four long inscriptions, as a complete machine had them. Only
-  the pale metals change: the wood, the stones, the golden Sun and the spheres keep their colors.
+  the pale metals change (pale iron to iron): the wood, the stones, the golden Sun and the spheres keep their colors.
   Since nothing in it marks what is hypothetical, the window's corner says "Hypothetical parts
   shown in bronze" while it is on and they are shown ("Hypothetical parts hidden" when hidden).
 - **By Evidence** colors every part by its class:
@@ -92,8 +92,9 @@ takes from its name's entry in Mechanism's `Connections` ([connections.md](conne
 name missing there counts as hypothetical, and `ConnectionAuditTests` fails. The scene builds the
 full list of parts. `EvidenceView` then turns it into draw items: it drops the hypothetical ones
 if they are hidden, then recolors by the look chosen (`EvidenceView.Colors`). Bronze swaps pale
-bronze for bronze and dark pale bronze for dark bronze, and nothing else. By Evidence swaps each
-metal material, and the wood of parts that don't survive, for its class's color: the surviving case keeps its wood, the reconstructed
+bronze for bronze, dark pale bronze for dark bronze and pale iron for iron (the pins,
+[materials.md](materials.md)), and nothing else. By Evidence swaps each
+metal material, iron included, and the wood of parts that don't survive, for its class's color: the surviving case keeps its wood, the reconstructed
 rails turn blue steel. A dark pointer gets the class's dark shade, so it still shows against its
 plate.
 
@@ -192,7 +193,7 @@ are "Saros fiducial marks, reconstructed" [J2020 §2] (step 37).
 - A part that survives only in pieces is tinted whole, such as the back plate, the Main Plate, the
   Dial Plate (all but its sink's floor, split round the holes), the Parapegma Plates, the calendar ring, the pillars, the case and its battens, the
   catches, the covers, the Metonic and Exeligmos pointers. Showing exactly which pieces survive is the fragments' scans in place,
-  step 76 in [plan.md](../plan.md).
+  step 77 in [plan.md](../plan.md).
 - The back spirals' grooves and cell dividers keep their engraving color whole (classed surviving): no source found lists which
   cells of the scales survive (IAM2016 Table 4.5 boxes only the cells with glyphs read). Only their
   letters are split.

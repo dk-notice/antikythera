@@ -27,25 +27,39 @@ public struct Material: Sendable, Equatable {
         Material(baseColor: color, metallic: 1, roughness: roughness)
     }
 
-    /// Bronze as newly made and polished, not as found: the plain look of Part 1. Chosen by eye,
-    /// not measured (step 1): a golden brown, darker and less pink than Filament's copper, sRGB
-    /// (0.95, 0.64, 0.54); sRGB (0.89, 0.69, 0.47) and (0.80, 0.58, 0.36) were tried and looked
-    /// pale and peach-colored in the studio light.
-    public static let bronze = metal(linear(fromSRGB: [0.74, 0.52, 0.30]), roughness: 0.3)
+    /// Bronze lightly toned, as it is within weeks of polishing: the pale gold of uncirculated
+    /// 95/5 bronze cents, the gears' alloy [MKBB2017] [P1974 Table 5]. Freshly polished, a 4–6 %
+    /// tin bronze measures CIELAB about (88, 11, 19) [MKBB2017 Table 1], sRGB (1.00, 0.84, 0.73)
+    /// as a metal's reflectance, which draws pale salmon, like a new copper cent; the color chosen
+    /// by eye before step 61, sRGB (0.74, 0.52, 0.30), drew like a cent toned towards brown. This
+    /// value was set so the plates draw in the studio as the photographed pale-gold cents look,
+    /// their median about sRGB (242, 195, 141) of 255 (owner, 2026-12-13): chosen against
+    /// photographs, not measured (step 61).
+    public static let bronze = metal(linear(fromSRGB: [0.94, 0.75, 0.54]), roughness: 0.3)
 
     /// Bronze washed out towards gray, for parts the app shows as hypothetical: the same metal, so
     /// the scene reads as one machine, but plainly a different part. Chosen by eye (step 4a).
     public static let paleBronze = metal(linear(fromSRGB: [0.70, 0.66, 0.60]), roughness: 0.45)
 
-    /// The back dials' pointers: a darker bronze, so a pointer reads against the plate it lies on.
-    /// The renderer casts no shadows, and bronze on bronze otherwise shows only as a thin edge.
-    /// Chosen by eye (step 5b).
+    /// The pointers and the Main Plate: a darker bronze, so a pointer reads against the plate it
+    /// lies on and the gears against the plate behind them. Chosen by eye (step 5b); still needed
+    /// with shadows (step 61): in the plain bronze, b1 and the back gears vanished into the Main
+    /// Plate, and the back pointers into the Back Plate.
     public static let darkBronze = metal(linear(fromSRGB: [0.40, 0.25, 0.12]), roughness: 0.35)
 
     /// Hypothetical pointers that lie over pale parts (the front's true Sun, Dragon Hand and
     /// lunar-day pointers over the planets' rings): pale bronze darkened, a gray that reads against
     /// pale bronze as dark bronze does against bronze. Chosen by eye (step 7b).
     public static let darkPaleBronze = metal(linear(fromSRGB: [0.36, 0.34, 0.31]), roughness: 0.4)
+
+    /// The pins: iron, as most pins show brighter than the gears in the CT, which fits rust
+    /// [V2018-DS]; an inference from X-ray absorption only. Forged and filed, not polished, so
+    /// darker than polished iron. Chosen (step 61).
+    public static let iron = metal(linear(fromSRGB: [0.42, 0.42, 0.43]), roughness: 0.45)
+
+    /// Hypothetical pins: iron washed out to a pale gray, as pale bronze is for the other
+    /// hypothetical parts. Chosen (step 61).
+    public static let paleIron = metal(linear(fromSRGB: [0.70, 0.70, 0.70]), roughness: 0.5)
 
     /// The evidence view's tint for parts reconstructed but lost: a blue-gray steel, plainly not
     /// bronze, and its darker shade for pointers. Chosen by eye (step 11).
