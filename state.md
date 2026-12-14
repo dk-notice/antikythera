@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (Gemini review planned in)
+Updated: 2026-12-13 (renderer light session done)
 
 Last workflow retro: 2026-12-12.
 
@@ -27,9 +27,9 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 8, "Materials and light" (`v0.8`, steps 58–64): next, two light sessions from
-  Gemini's review of ca73a00 (renderer fixes, hardening), then step 64, the batch's checks;
-  then batch 9, the release (`v1.0`, step 65) (`docs/plan.md`).
+- Batch 8, "Materials and light" (`v0.8`, steps 58–64): next, the hardening light session
+  from Gemini's review of ca73a00 (the renderer one is done), then step 64, the batch's
+  checks; then batch 9, the release (`v1.0`, step 65) (`docs/plan.md`).
 - Steps 58–63 done (`docs/plan.md`'s table); Used the default age (owner, 2026-12-13). Not
   checked by eye: shimmer while cranking, the Used look; nothing of batch 8 seen on an M1.
 - `v0.7` (M1 and M2) and `v0.7.1` (macOS 15) are GitHub pre-releases, neither yet seen
