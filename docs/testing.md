@@ -63,7 +63,8 @@ Meeus's examples and JPL's Sun and Moon in 205–150 BC; Standish's planets agai
 **ArchitectureTests:** each module imports only what `CLAUDE.md`'s table allows (Mechanism,
 ModernSky and Geometry Foundation only, Geometry's Core Text, Core Graphics and `simd` named file
 by file, an exception no longer used failing), Mechanism never reads the clock, the shaders use
-nothing WebGPU lacks (`shadersUseOnlyWhatWebGPUHas`), every folder under `Sources/` is in the
+nothing WebGPU lacks, nor does the Renderer's Swift set it up
+(`shadersUseOnlyWhatWebGPUHas`), every folder under `Sources/` is in the
 table. Each check's own reader is tested on planted text: imports after `;` or a comment, each
 clock read, each WebGPU gap.
 

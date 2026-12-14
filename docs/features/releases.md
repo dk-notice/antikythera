@@ -56,11 +56,12 @@ Once per Mac, it needs:
   isn't `v` plus that version. `make-app.sh` also writes the commit it builds from into the
   Info.plist (`AntikytheraCommit`, marked `+uncommitted` when the checkout had changes), which
   every exported picture's record names ([export-credit.md](export-credit.md)). The build number
-  (`CFBundleVersion`) is the count of commits (`git rev-list --count HEAD`), and the copyright
+  (`CFBundleVersion`) is the count of commits (`git rev-list --count HEAD`; 1 without git
+  history, as in GitHub's "Download ZIP"), and the copyright
   line Finder's Get Info shows (`NSHumanReadableCopyright`) is `AboutPanel.copyright`, the About
   panel's.
 - **The target check.** Before signing, `make-app.sh` refuses an app whose program isn't arm64
-  only (`lipo -archs`), or whose program or shaders need a macOS newer than
+  only (`lipo -archs`), whose shaders aren't a 64-bit macOS library, or whose program or shaders need a macOS newer than
   `LSMinimumSystemVersion` (15.0): the program's `minos` from `otool -l`, the shader library's
   platform version from `xcrun metal-readobj --file-headers`. An SDK or Xcode update can raise
   either without a warning, and the app would then refuse to open on an older Mac.

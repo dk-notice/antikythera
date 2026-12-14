@@ -19,8 +19,8 @@
 # AntikytheraCommit for the exports' records. The build number (CFBundleVersion) is the count of
 # commits, so each release's is higher than the last's; the copyright line is AboutPanel.copyright.
 #
-# Before signing it checks that the program is arm64 only and that neither it nor the shaders
-# (default.metallib) need a macOS newer than LSMinimumSystemVersion: an SDK or toolchain update
+# Before signing it checks that the program is arm64 only, that the shaders (default.metallib)
+# are a 64-bit macOS library, and that neither needs a macOS newer than LSMinimumSystemVersion: an SDK or toolchain update
 # can raise either silently, and the app would then refuse to open on an older Mac.
 
 cd "$(dirname "$0")/.." || exit 1
@@ -41,8 +41,12 @@ version=$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' Sources/AntikytheraA
 copyright=$(sed -n 's/.*static let copyright = "\(.*\)".*/\1/p' Sources/AntikytheraApp/AboutPanel.swift \
     | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')
 [ -n "$copyright" ] || { echo "No copyright found in Sources/AntikytheraApp/AboutPanel.swift"; exit 1; }
-build=$(git rev-list --count HEAD 2>/dev/null || echo 0)
-[ "$build" -gt 0 ] || { echo "No git history to number the build from"; exit 1; }
+# Without git history (GitHub's "Download ZIP") the build is numbered 1; a shallow clone counts
+# only the commits it has. Releases are built from a full checkout's tag, so neither affects them.
+build=$(git rev-list --count HEAD 2>/dev/null || echo 1)
+if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = true ]; then
+    echo "Note: a shallow clone, so the build number ($build) counts only the commits it has"
+fi
 minimum=15.0
 
 # The commit built, which every exported picture records (`ExportRecord`, step 56), marked when

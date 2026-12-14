@@ -32,6 +32,7 @@ import Testing
         "AntikytheraApp": Rule(allowed: nil),
     ]
 
+    /// Keyed by file name alone: Geometry has no subfolders. One added would need the path here.
     static let geometryExceptions: [String: Set<String>] = {
         var list: [String: Set<String>] = [
             "LetteringShape.swift": ["CoreGraphics", "CoreText"],
@@ -54,12 +55,22 @@ import Testing
                              "TimeZone.current", "autoupdatingCurrent"]
 
     /// Shader features Metal has and WebGPU lacks (CLAUDE.md, "Architecture"), as they appear in
-    /// the code with spaces removed. Memoryless targets, MetalFX and MPS are Swift-side: the
-    /// Renderer's import list keeps out the last two.
+    /// the code with spaces removed. MetalFX and MPS are kept out by the Renderer's import list;
+    /// memoryless targets are allowed where an ordinary texture gives the same picture, which no
+    /// text check can tell, so nothing tests them.
     static let webGPULacks = [
         "imageblock": "imageblocks", "threads_per_tile": "tile shaders",
         "[[mesh]]": "mesh shaders", "[[object]]": "mesh shaders", "mesh_grid_properties": "mesh shaders",
         "object_data": "mesh shaders", "metal::mesh<": "mesh shaders", "raster_order_group": "raster order groups",
+    ]
+
+    /// The same features set up from Swift: a tile or mesh pipeline can run a plain `kernel` or
+    /// vertex function, with no tell-tale attribute in the shader.
+    static let webGPULacksInSwift = [
+        "TileRenderPipeline": "tile shaders", "dispatchThreadsPerTile": "tile shaders",
+        "imageblockSample": "imageblocks", "MeshRenderPipeline": "mesh shaders",
+        "drawMeshThreadgroups": "mesh shaders", "drawMeshThreads": "mesh shaders",
+        "rasterOrderGroup": "raster order groups",
     ]
 
     static let sources = URL(fileURLWithPath: #filePath)
@@ -74,11 +85,14 @@ import Testing
         return walker.compactMap { $0 as? URL }.filter { extensions.contains($0.pathExtension) }
     }
 
-    /// The code without its comments, each replaced by a space, so a commented-out import or
-    /// clock read doesn't count and one after a comment (`/* … */ import AppKit`) does. A `/*` or
-    /// `//` inside a string literal would hide what follows it; none is in the sources.
+    /// The code without its comments and one-line string literals, each replaced by a space, so a
+    /// commented-out import or clock read doesn't count, one after a comment (`/* … */ import
+    /// AppKit`) does, and a `"/*"` or `"http://"` in a string doesn't hide the code after it.
+    /// Strings go first, so a quote inside a comment can pair with one in the code; that only
+    /// shows more code, never hides it. A nested block comment ends at its first `*/`, likewise.
     static func withoutComments(_ text: String) -> String {
-        text.replacing(#/\/\*[\s\S]*?\*\/|\/\/[^\n]*/#, with: " ")
+        text.replacing(#/"(?:[^"\\\n]|\\.)*"/#, with: " ")
+            .replacing(#/\/\*[\s\S]*?\*\/|\/\/[^\n]*/#, with: " ")
     }
 
     /// The modules a file imports: `import X`, `@preconcurrency import X`, `import struct X.Y`,
@@ -99,6 +113,11 @@ import Testing
     /// The WebGPU-lacking features a shader file uses. Programmable blending (reading the color
     /// already drawn) is a `[[color(n)]]` among a fragment function's parameters; in an output
     /// struct it is only where the color goes.
+    static func webGPUGaps(inSwift code: String) -> [String] {
+        let code = withoutComments(code)
+        return Set(webGPULacksInSwift.filter { code.contains($0.key) }.map(\.value)).sorted()
+    }
+
     static func webGPUGaps(in shader: String) -> [String] {
         let code = withoutComments(shader).filter { !$0.isWhitespace }
         var gaps = webGPULacks.filter { code.contains($0.key) }.map(\.value)
@@ -155,6 +174,10 @@ import Testing
                 #expect(gaps.isEmpty, "\(module)/\(file.lastPathComponent) uses \(gaps), which WebGPU lacks")
             }
         }
+        for file in try Self.files(in: "Renderer") {
+            let gaps = Self.webGPUGaps(inSwift: try String(contentsOf: file, encoding: .utf8))
+            #expect(gaps.isEmpty, "Renderer/\(file.lastPathComponent) sets up \(gaps), which WebGPU lacks")
+        }
         #expect(found > 0, "Expected the Renderer's shaders under \(Self.sources.path)")
     }
 
@@ -183,8 +206,10 @@ import Testing
             timespec_get(&t, TIME_UTC)
             // Date() in a comment is fine
             /* so is Date.now */
+            let glob = "Data/*.csv", site = "https://example.org", quote = "say \\"/*\\""
+            let d = Date()
             """
-        #expect(Self.clockReads(in: text) == ["Date.init()", "NSDate", "timespec_get", "autoupdatingCurrent"])
+        #expect(Self.clockReads(in: text) == ["Date()", "Date.init()", "NSDate", "timespec_get", "autoupdatingCurrent"])
     }
 
     @Test func shaderCheckFindsWhatWebGPULacks() {
@@ -202,5 +227,8 @@ import Testing
         #expect(Self.webGPUGaps(in: blend) == ["programmable blending"])
         let order = "fragment void f(texture2d<float, access::read_write> t [[texture(0), raster_order_group(0)]]) {}"
         #expect(Self.webGPUGaps(in: order) == ["raster order groups"])
+        #expect(Self.webGPUGaps(inSwift: "encoder.dispatchThreadsPerTile(size)") == ["tile shaders"])
+        #expect(Self.webGPUGaps(inSwift: "let d = MTLMeshRenderPipelineDescriptor()") == ["mesh shaders"])
+        #expect(Self.webGPUGaps(inSwift: "// dispatchThreadsPerTile in a comment\nlet s = \"drawMeshThreadgroups\"").isEmpty)
     }
 }
