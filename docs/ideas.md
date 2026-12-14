@@ -80,7 +80,7 @@ worth keeping goes in the feature page's "Decisions".
 
 - Education piece: story, timeline, fun facts and images for lay readers. Sourced outline in
   docs/education/antikythera-education-outline.md (unverified; see its Status). Not scheduled;
-  its outline can feed step 73's cards (owner, 2026-12-07).
+  its outline can feed step 75's cards (owner, 2026-12-07).
 
 ## Tools
 
@@ -123,13 +123,13 @@ Debugging and picture tools parked when the design was locked (owner, 2026-12-12
   `RenderScene` defaults to `.toned` where the app defaults to `.used`; a new path that forgets one
   draws another look than its record claims. To do: one `Look` value in the Renderer, passed
   whole. Since step 64, `SavedSettingsTests/restoreDefaultsForgetsEverything` holds Restore
-  Defaults to a launch's look. Fits the step that next adds a look setting, or step 69's port.
+  Defaults to a launch's look. Fits the step that next adds a look setting, or step 71's port.
 - **The Swift and Metal twin structs unchecked** (fresh-eyes review, step 64): `FrameUniforms`,
   `DrawUniforms`, `ShadowLight`, `ShadowUniforms` and `OcclusionUniforms` match their `.h`
   twins only by comment (sizes matched by hand, step 64); a field added on one side shifts the
   rest, and a misread `worn` or `seed` changes pixels too little for the picture tests. To do: a
   compute kernel that writes each struct's `sizeof` and `offsetof`, compared with
-  `MemoryLayout`. Fits step 65's stricter tests or step 69.
+  `MemoryLayout`. Fits step 66's stricter tests or step 71.
 - **Behavior keyed on exact material values** (fresh-eyes review, step 64): `Age.aged`,
   `PartFinish.kind`, `EvidenceView.tinted` and `bronzed`, and `GearLabels.material` compare
   materials by `==`, so a bronze with a retuned roughness would not age, take a finish or tint.

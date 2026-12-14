@@ -5,7 +5,7 @@ result), committed. How a finished feature works, which tests guard it and why i
 is on its page in `docs/features/`; what a step did and how it was checked is in its merge commit
 (`git log --grep "Step 7c"`). Finished steps are in the table at the end.
 
-**Status:** v0.1 to v0.6 released, v0.7, v0.7.1 and v0.8 as pre-releases. Batch 6, "Fidelity", done at step 54 (the design locked at 53); batch 7, "Ready for release", closed at step 57 (`v0.7`); batch 8, "Materials and light", done at step 64 (`v0.8`); next, batch 9, the release (`v1.0`). The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
+**Status:** v0.1 to v0.6 released, v0.7, v0.7.1 and v0.8 as pre-releases (v0.8 seen working on an M1 with macOS 15). Batch 6, "Fidelity", done at step 54 (the design locked at 53); batch 7, "Ready for release", closed at step 57 (`v0.7`); batch 8, "Materials and light", done at step 64 (`v0.8`); next, batch 9, the release (`v1.0`). The design is locked from step 53 on (owner, 2026-12-12): no later step changes a part's shape, size or place ([design-lock.md](features/design-lock.md)).
 
 ## How the batches work (Part 2)
 
@@ -82,7 +82,7 @@ batch-end checks fold into batch 8's.
 
 Moved before the release and the web version (owner, 2026-12-13), so both start from the
 finished look; without ray tracing, so the web version can light the same (owner, 2026-12-10),
-and with only Metal features WebGPU also has (a `CLAUDE.md` rule since step 59), so step 69 can
+and with only Metal features WebGPU also has (a `CLAUDE.md` rule since step 59), so step 71 can
 port it. Steps 58 to 64 are done (table below), with three light sessions between them (the
 first before step 58; two from an outside review by Gemini before step 64), shipped as the
 `v0.8` pre-release. Materials and lighting changed; no part's shape, size or place
@@ -90,31 +90,21 @@ first before step 58; two from an outside review by Gemini before step 64), ship
 
 ### Batch 9 (v1.0) — Release
 
-- **65 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
-  app checked on a Mac that never built it; tag `v1.0`, the first public release. Two rules for
-  the web version first (owner, 2026-12-10), with the architecture table's change in `CLAUDE.md`
-  (the third, the Renderer's, came in step 59):
-  - `ArchitectureTests` fails when Mechanism, ModernSky or Geometry uses an Apple-only framework
-    (Foundation is fine). Today's uses are named exceptions, so the test passes: Core Text and
-    Core Graphics in `LetteringShape` and `DrawnLetter`, and `simd` in 18 Geometry files (12
-    call it; six import it unused: drop those). Step 67 empties the list.
-  - Also from the outside review (2026-12-10): `ArchitectureTests` lists the frameworks Renderer
-    may import (today any but AppKit, SwiftUI and AVFoundation pass), and catches `Date.init()`,
-    `NSDate` and `autoupdatingCurrent` as clock reads; `CFBundleVersion` counts up per release
-    instead of always 1 (`scripts/make-app.sh`).
-  - From the Gemini review (2026-12-13): `ArchitectureTests` also scans the `.metal` files for
-    features WebGPU lacks (tile shaders, imageblocks, mesh shaders), finds an import after `;`
-    or a comment, and counts `timespec_get` as a clock read; `make-app.sh` writes
-    `NSHumanReadableCopyright` (the About panel's license line) and checks the binary and
-    `default.metallib` are arm64 with minimum macOS 15 (`otool -l`).
-  - Tests made stricter (Gemini review, 2026-12-13), each proven on a planted fault:
-    `ReanchorSkyTests` gets the lower bound on the Moon's anomaly that `SkyTests` has
-    (`> 0.25`); `MovieTests` renders a movie with explode, cutaway, occlusion off and a
-    non-default option (today dropping any of them in `Movie.write` passes); a cutaway with
-    occlusion on and off; `DesignLockTests` runs `DesignManifest.differences` on a changed
-    manifest; `ReferenceImageTests` also bounds the whole picture's mean change (a uniform
-    shift under 24 levels passes today); `AmbientOcclusionTests` checks where the darkening
-    falls, not only how much.
+Step 65 split in three (recommended, owner OK'd, 2026-12-13): rules, tests, then the checks
+and the tag; later steps renumbered by two. Step 65 is done (table below).
+
+- **66 — Stricter tests** (Gemini review, 2026-12-13), each proven on a planted fault:
+  `ReanchorSkyTests` gets the lower bound on the Moon's anomaly that `SkyTests` has
+  (`> 0.25`); `MovieTests` renders a movie with explode, cutaway, occlusion off and a
+  non-default option (today dropping any of them in `Movie.write` passes); a cutaway with
+  occlusion on and off; `DesignLockTests` runs `DesignManifest.differences` on a changed
+  manifest; `ReferenceImageTests` also bounds the whole picture's mean change (a uniform
+  shift under 24 levels passes today); `AmbientOcclusionTests` checks where the darkening
+  falls, not only how much. With two test-tooling tweaks (Planned: step 66 in
+  `docs/tweaks.md`): `ExportCreditTests`' leftover folder, `test.sh`'s `?` for a class suite.
+- **67 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
+  app checked on a Mac that never built it (v0.8 seen working on the owner's M1 with macOS 15,
+  2026-12-13); tag `v1.0`, the first public release.
 
 ### Batch 10 (v1.1) — The web version
 
@@ -131,12 +121,12 @@ Outlines; the batch's proposal settles the details. Its proposal also asks (reco
 owner OK'd, 2026-12-12) whether front and back side by side is wanted, now that step 55's
 views are in use (`docs/ideas.md`).
 
-- **66 — Toolchain test:** the open-source Swift toolchain through swiftly with the Swift SDK for
+- **68 — Toolchain test:** the open-source Swift toolchain through swiftly with the Swift SDK for
   WebAssembly (with Foundation, not Embedded Swift), versions matching Xcode's Swift and pinned in
   `docs/howto.md`. Mechanism built to WebAssembly, `--readout`'s readings shown in a browser and
   compared with the Mac app's. The download's size measured. If it fails, stop and report: the
   rest of the batch depends on it.
-- **67 — Portable Geometry:** our own TrueType reader in Geometry for the bundled Aegean font
+- **69 — Portable Geometry:** our own TrueType reader in Geometry for the bundled Aegean font
   (cmap, loca/glyf with composite glyphs, hmtx, head, OS/2 cap height), replacing Core Text and
   Core Graphics; the fallback-font rescaling in `LetteringShape` removed (Aegean has every
   letter). Small helpers on the standard library's SIMD types in place of Apple's `simd`. Under
@@ -158,7 +148,7 @@ views are in use (`docs/ideas.md`).
   "·" and the labels' other characters; how it reads at the labels' 0.6 to 1.0 mm.
   `Triangulation`'s fallback ear can come out inverted on a near-flat reflex corner, more
   likely with raw font outlines: check it then.
-- **68 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
+- **70 — The core in the browser:** an exports file (`@_expose(wasm)`) passing meshes and readings
   as plain number arrays, and our own small WASI shim in JavaScript (no JavaScriptKit).
   The front dial's depth stack and `q1Spin` (`FrontDial.swift`, `BackDialPointers.swift`, about
   100 lines of chosen depths in the App) move to Mechanism or Geometry first, so the web side
@@ -169,7 +159,7 @@ views are in use (`docs/ideas.md`).
   `ExplodedView` 399, `FrontGearTrains` 347, `CircularPlate` 125, `CrankParts` 85); about
   1,000–1,500 lines to separate from the uploads, so this step likely splits when the batch
   is written out.
-- **69 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
+- **71 — The renderer in WebGPU:** our Metal renderer ported by hand to WGSL (not Three.js), so
   both look the same: checked against the Mac reference pictures within a stated tolerance, as
   two GPUs never match pixel for pixel. Our own mipmap pass, the studio image at 16-bit float,
   4× multisampling; a clear message where the browser has no WebGPU (no WebGL fallback).
@@ -179,14 +169,14 @@ views are in use (`docs/ideas.md`).
   test of their field offsets and sizes comes with it (outside review, 2026-12-10). Five
   fields follow a `float3` (in `FrameUniforms`, `DrawUniforms`, `OcclusionUniforms`): Metal
   puts them at +16, WGSL at +12 (Gemini review, 2026-12-13).
-- **70 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
+- **72 — The viewer, published:** the mechanism with the date field, the crank, Front, Back and
   Side, orbit, zoom and pan, in HTML matching the Mac app's bar. The Linux CI and GitHub Pages
   publishing set up, and `CLAUDE.md`'s "No CI" rule rewritten to match.
-- **71 — Catching up:** the Settings panel, the views (plates, evidence, one train,
+- **73 — Catching up:** the Settings panel, the views (plates, evidence, one train,
   exploded, cutaway, labels) and the rest of the commands, split into steps when proposed (the
   steps after it renumbered then). Video
   stays Mac-only (`docs/ideas.md`).
-- **72 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
+- **74 — Batch-end checks and v1.1:** the two tracks written into `CLAUDE.md`'s project
   sections and `docs/howto.md` (not into `/next-step`, which comes from the template).
 
 ### Batch 11 (v1.2) — Explained
@@ -195,7 +185,7 @@ Right after the web version, so the public site explains its dials from early on
 2026-12-10). Its proposal also asks (recommended, owner OK'd, 2026-12-12) about two parked
 ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
 
-- **73 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
+- **75 — Guide mode:** a spotlight and cards (owner, 2026-12-08, replacing "each dial region
   tinted its own color"): a side panel lists one card per dial, front (calendar ring, zodiac, Sun
   and Date pointer, Moon, planets, Parapegma) and back (Metonic, Saros, Games, Callippic marked
   hypothetical, Exeligmos), plus General help. Picking a card spotlights its dial (its parts in
@@ -217,17 +207,17 @@ ideas: screen callouts, and reading a cover on its own (`docs/ideas.md`).
   Cover's text, live as the date moves, the lookup in Mechanism. To settle: summaries in our own
   words (the editions' translations are copyrighted), and how a mostly restored line shows
   that only some of its letters survive.
-- **74 — Gear-train schematic:** every train from b1 to each output as a flat diagram, as in Lin
+- **76 — Gear-train schematic:** every train from b1 to each output as a flat diagram, as in Lin
   & Yan's models [BRU2020 Fig. 14], from the same tooth counts as the model, in a panel and as an SVG from the command line. Builds on step
   18's single-train layout and step 17's text rather than doing them again.
-- **75 — See-through parts** (owner asked, 2026-12-08; planned, owner, 2026-12-10): the renderer drawing
-  parts translucent, so a spotlit dial (step 73) or one train shows with the rest ghosted round
+- **77 — See-through parts** (owner asked, 2026-12-08; planned, owner, 2026-12-10): the renderer drawing
+  parts translucent, so a spotlit dial (step 75) or one train shows with the rest ghosted round
   it, and the exploded and cutaway views can keep their context. See-through materials drawn
   after the solid ones; weighted blended order-independent transparency (McGuire & Bavoil 2013)
   where they overlap; the coverage kept in alpha for smooth edges kept apart from a part's own
   see-through amount. On both versions. Estimated at about one session. The ray tracer (not
   scheduled) would need its own.
-- **76 — Batch-end checks and v1.2.**
+- **78 — Batch-end checks and v1.2.**
 
 ### Batch 12 (v1.3) — The fragments' scans
 
@@ -236,30 +226,30 @@ What was left of "Real light" when its materials and lighting moved before v1.0 
 joins a neighbor. Reading scans other people made is new exposure, the owner's call at its
 proposal (`CLAUDE.md`, "Exposure").
 
-- **77 — The fragments' scans in place** (owner's idea, 2026-12-06)**,** after the lighting so
+- **79 — The fragments' scans in place** (owner's idea, 2026-12-06)**,** after the lighting so
   they are fitted to the final model and lit as it is: the real fragments' scans (A, B, C, G-1, CC BY 4.0
   [NYU-FRAG], the only four scanned openly) superimposed where they belong, semi-transparent,
   each fitted to its gears. The scans are fitted to the locked model, never the model to the
   scans: where a scan disagrees with a drawn part, the difference is recorded as a known limit
   on the part's feature page, unless the owner dates it a blatant error (step 53).
-- **78 — Batch-end checks and v1.3.**
+- **80 — Batch-end checks and v1.3.**
 
 ### Batch 13 (v1.4) — Film
 
 Video files are Mac only: the web version gets none unless asked (owner, 2026-12-10;
 `docs/ideas.md`). The timeline and the guided tour run in both versions; the tour is here, not
-in Explained, as it is built on step 79 (owner, 2026-12-10).
+in Explained, as it is built on step 81 (owner, 2026-12-10).
 
-- **79 — A keyframed camera and date timeline** for videos, like Foldscape's timeline (today's
+- **81 — A keyframed camera and date timeline** for videos, like Foldscape's timeline (today's
   videos have a fixed or orbiting camera).
-- **80 — The guided tour:** on step 79's timeline, the camera moving to each of step 73's
+- **82 — The guided tour:** on step 81's timeline, the camera moving to each of step 75's
   spotlit dials and the date run to show it working, also written as a movie (owner,
   2026-12-08).
-- **81 — Batch-end checks and v1.4.**
+- **83 — Batch-end checks and v1.4.**
 
 ### Batch 14 (v1.5) — The real sky
 
-- **82 — True-sky overlay** (owner's request, 2026-12-06; owner, 2026-12-10: wanted): ghost
+- **84 — True-sky overlay** (owner's request, 2026-12-06; owner, 2026-12-10: wanted): ghost
   markers on the front rings for where the Sun, Moon and planets really were, beside the
   machine's pointers, labeled modern, and optionally the real eclipses beside the Saros glyphs,
   so the machine's errors show as it runs. `ModernSky` only, which Mechanism may not import. From `ModernSky`'s formulas
@@ -271,12 +261,12 @@ in Explained, as it is built on step 79 (owner, 2026-12-10).
   machine minus sky, in degrees ("Sun +0.6°, Moon −1.9°"), labeled modern, beside the markers
   and on the command line (`--readout` with the overlay's option); none outside 3000 BC–AD 3000,
   as with Re-anchor (`Anchoring`). Tested within the error bands the sky tests already use.
-- **83 — Eclipse glyph times by the ZigZag Model** [F2014; F2014-SI, in hand], tested to about
+- **85 — Eclipse glyph times by the ZigZag Model** [F2014; F2014-SI, in hand], tested to about
   2.5 h rms. Under the design lock the hours go in the
   readout and labels; drawing them on the glyphs changes locked markings, so it needs the
   owner's OK at this step's proposal.
-- **83 — Modern aids for the viewer's location** (owner, 2026-12-07); needs 81 (visibility) and
-  82 (glyph hours). A city-level location, typed in or from macOS Location Services, never stored
+- **86 — Modern aids for the viewer's location** (owner, 2026-12-07); needs 84 (the modern sky) and
+  85 (glyph hours). A city-level location, typed in or from macOS Location Services, never stored
   in the repository (it is public). It drives clearly labeled modern aids, not the machine: the
   gearing computes geocentric directions, so no dial or pointer changes with place. Dates and
   times in the local time zone (cheap); the glyph hours for the viewer's longitude (modest);
@@ -285,7 +275,7 @@ in Explained, as it is built on step 79 (owner, 2026-12-10).
   isn't worth it (narrow tracks; only 210–149 BC is committed). Not taken: making the machine
   itself "work for" a place; its calendar and games are Greek customs, and recomputing them
   would make it a modern planetarium.
-- **84 — Batch-end checks and v1.5.**
+- **87 — Batch-end checks and v1.5.**
 
 ### Not scheduled
 
@@ -406,6 +396,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 62 | Finishes: faint marks of how each part was made, drawn by the shaders in the part's own frame and seeded from its name (planished and scraped plates, filed edges and teeth, turned arbors, tubes and hubs, filed pins, the case's and knob's grain, lapis's pyrite, turquoise's matrix); subtle, and View → Finishes to turn them off (recommended, owner OK'd, 2026-12-13); the stored test pictures re-made (owner OK'd, 2026-12-13) ([finishes.md](features/finishes.md)) |
 | 63 | Age as a setting: freshly polished (the measured fresh color), lightly toned (step 61's bronze) or used, the default (owner, 2026-12-13) (toned brown, blotchy faces, edges and teeth rubbed bright, recesses darker through the ambient occlusion) (recommended, owner OK'd, 2026-12-13); only plain bronze ages; View → Age, `--age`, `age` ([age.md](features/age.md)) |
 | 64 | Batch-end checks covering batches 7 and 8: the docs pictures re-made in the new materials, the README's download link pointed at v0.8, the docs read, a fresh-eyes review (4 fixed, 4 parked), `v0.8` a pre-release |
+| 65 | Rules for the web version: `ArchitectureTests` allows Mechanism, ModernSky and Geometry Foundation only (Geometry's Core Text, Core Graphics and `simd` named per file until step 69; six unused `simd` imports dropped), gives the Renderer a list of what it may import, reads imports after `;` or a comment, catches four more clock reads, and scans the shaders for what WebGPU lacks; `make-app.sh` numbers the build by commits, writes the copyright line, and refuses a program or shaders built past arm64 or macOS 15 ([releases.md](features/releases.md)) |
 
 ## Batch-end checks
 
@@ -422,7 +413,7 @@ One line per batch: what came back and where it went. The detail is in each batc
   re-made, their recipes given `--credit off`. A full run 654 tests in 28.0 s, so no hunt for
   slow tests. `state.md` 298 → 295 lines (the Now lines, two rules moved to their pages'
   Decisions with their tests); `plan.md` 477 → 457 (batch 8's section). Accuracy unchanged.
-- **Batch 6 (step 54, 2026-12-13):** kept lean: only what changed since v0.5 was read (step 65 audits
+- **Batch 6 (step 54, 2026-12-13):** kept lean: only what changed since v0.5 was read (step 67 audits
   all of it), no outside review. Fresh-eyes code review, 8 points: 3 fixed (two tests, each
   proven on a planted fault: every drawn part has an evidence class, every exploded-view anchor
   names a drawn part; Venus's and Mercury's disks turned with the options passed in), 3 parked

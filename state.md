@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (step 64 done: batch 8 closed, v0.8)
+Updated: 2026-12-13 (step 65 done: rules for the web version)
 
 Last workflow retro: 2026-12-13.
 
@@ -27,11 +27,13 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 8, "Materials and light", done at step 64 (`v0.8`, a pre-release). Next: batch 9, the
-  release, step 65 (`v1.0`) (`docs/plan.md`).
-- Looked at by the owner in the window (2026-12-13): shimmer while cranking, the Used look.
-  Nothing of v0.7 to v0.8 yet seen on an M1 or on macOS 15
-  ([releases.md](docs/features/releases.md)); a failure there goes in `docs/bugs.md`.
+- Batch 9, the release (`v1.0`), split in three (recommended, owner OK'd, 2026-12-13). Step 65,
+  rules for the web version, done. Next: step 66, stricter tests; then step 67, the batch-end
+  checks and `v1.0` (`docs/plan.md`).
+- v0.8 seen working on the owner's M1 with macOS 15 (owner, 2026-12-13). Step 67 tries the
+  v1.0 download there again.
+- For v1.0's `CHANGELOG.md` section: the build number now counts up, and Finder's Get Info
+  shows the copyright line (step 65).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/step51/`, outside git.
 
 ## Decisions that steer future work
@@ -137,7 +139,9 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   changed class may change the plain material too. The plain look keeps its
   materials (evidence view: [evidence-view.md](docs/features/evidence-view.md)).
 - The Renderer uses only Metal features WebGPU also has (`CLAUDE.md`, "Architecture"), so
-  step 69 can port it; a new pass or texture keeps to that list (no test yet: step 65).
+  step 71 can port it; a new pass or texture keeps to that list
+  (`ArchitectureTests/shadersUseOnlyWhatWebGPUHas` reads the shaders and the Renderer's Swift;
+  no test covers memoryless targets).
 - A part's finish follows its material and its name's last word (`PartFinish`), with its axis
   along its own z: a round part not named rod, arbor, tube or hub, or built crosswise, gets
   the wrong marks, and nothing fails ([finishes.md](docs/features/finishes.md)).

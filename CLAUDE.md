@@ -169,8 +169,8 @@ except ModernSky: it imports no module, and only App imports it.
 |---|---|---|
 | Mechanism | `Sources/Mechanism/` | The reconstruction as numbers: every gear's tooth count, module and arbor; the trains as exact fractions; the epoch and calibration; and, for a given moment, the angle of every arbor and the reading of every dial (Metonic month, Saros cell and eclipse glyph, Moon phase, planet longitudes). Foundation only: no Metal, AppKit or SwiftUI. Never reads the system clock: the moment is an input. The single source of truth for what turns and how far. |
 | ModernSky | `Sources/ModernSky/` | The modern sky's formulas, for Re-anchor only: ΔT, the mean Sun and Moon, the planets' orbits (owner, 2026-12-07). Foundation only; imports no module. Mechanism never imports it, so the sky tests can still catch a modern ephemeris slipped into the model; the App turns its numbers into Mechanism's options. |
-| Geometry | `Sources/Geometry/` | Turns Mechanism's specs into triangle meshes: triangular teeth, plates, pillars, dial rings, spirals, pointers. Foundation, simd, Core Graphics and Core Text (letter outlines) only. Meshes are built once, not per frame. |
-| Renderer | `Sources/Renderer/` | Metal: GPU buffers, shaders, materials, lighting, drawing a frame, rendering offscreen to an image. Adapted from Lepine's renderer. Knows meshes, transforms and materials, not gears. No AppKit, SwiftUI or AVFoundation. |
+| Geometry | `Sources/Geometry/` | Turns Mechanism's specs into triangle meshes: triangular teeth, plates, pillars, dial rings, spirals, pointers. Foundation only, so the web version builds it (owner, 2026-12-10); today's Core Text, Core Graphics (letter outlines) and `simd` are named exceptions, file by file, until step 69. Meshes are built once, not per frame. |
+| Renderer | `Sources/Renderer/` | Metal: GPU buffers, shaders, materials, lighting, drawing a frame, rendering offscreen to an image. Adapted from Lepine's renderer. Knows meshes, transforms and materials, not gears. Imports only Foundation, Metal, `simd`, Geometry, and Core Graphics, ImageIO and UniformTypeIdentifiers for writing images. |
 | App | `Sources/AntikytheraApp/` | The window, the date and crank controls, the camera, the command-line options (`--render`, `--readout`, `--video`, `--control`) and the control channel, and movie writing (AVFoundation). Connects the others; holds no astronomy of its own. |
 
 - **Every action runs without the window** (owner, 2026-12-06). Each thing a user can do in the
@@ -195,7 +195,7 @@ except ModernSky: it imports no module, and only App imports it.
   is the origin; +Z points from the back face towards the front face.
 - Platform: macOS 15 or later on Apple silicon, M1 included (owner, 2026-12-10; macOS 15 since owner, 2026-12-13, to test on an M1 running it; the studio light in half floats since step 57; no API newer than macOS 15 without the owner's OK), Swift 6 language mode with strict concurrency.
   Metal 3 API, as in Lepine. The Renderer uses only Metal features WebGPU also has, so the web
-  version can port it (step 69): no tile shaders or imageblocks, programmable blending, mesh
+  version can port it (step 71): no tile shaders or imageblocks, programmable blending, mesh
   shaders, MetalFX or MPS; a memoryless target only where an ordinary texture gives the same
   picture (recommended, owner OK'd, 2026-12-13). No third-party dependencies without the owner's OK: Apple frameworks
   only (video through AVFoundation, no ffmpeg).
@@ -204,7 +204,8 @@ except ModernSky: it imports no module, and only App imports it.
   `reference/` (ignored by git).
 
 The table's rules are enforced by `Tests/ArchitectureTests/ArchitectureTests.swift`: it fails when
-a module imports a module or framework its row forbids, when Mechanism reads the system clock, or
+a module imports a module or framework its row doesn't allow (or keeps an exception it no longer
+needs), when Mechanism reads the system clock, when a shader uses a feature WebGPU lacks, or
 when a folder under `Sources/` isn't in the table. A failure there means the change is in the wrong
 place, not that the test is wrong. A new folder or layer is added to the table and to the test in
 the same commit, with the owner's OK.
@@ -225,7 +226,7 @@ packages, so there is nothing for a dependency audit.
 - **PTM reader** (`scripts/relight-ptm.swift`): our own reader for NYU's polynomial texture maps,
   run by hand on files from that archive. An accepted exception to "no decoder of our own"
   (recommended, owner OK'd, 2026-12-12): a research tool, not part of the app.
-- **Fonts:** read by Core Text today. Step 67's own TrueType reader for the bundled Aegean font
+- **Fonts:** read by Core Text today. Step 69's own TrueType reader for the bundled Aegean font
   is allowed (owner, 2026-12-12: "it's a font, let's be realistic about the risks"): the font
   ships with the app and never comes from a user.
 

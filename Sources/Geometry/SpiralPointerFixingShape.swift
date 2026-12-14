@@ -1,6 +1,5 @@
 import Foundation
 import Mechanism
-import simd
 
 /// The parts that carry a spiral pointer on its shaft (`SpiralPointerFixing`, step 35): the
 /// shaft's end, the head cap, the bracket and its pin, each a closed solid. All in one frame, so

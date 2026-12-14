@@ -1,6 +1,5 @@
 import Foundation
 import Mechanism
-import simd
 
 /// The Sun's rays (`FrontDialLayout.sunRaysOutline`): a flat star round the little golden sphere,
 /// as [F2021 Fig. 7] draws it, centered on the origin in x, y and on z = 0 front to back; the
