@@ -118,8 +118,8 @@ All of it is in `Case` (Mechanism), drawn by `CaseShape` (Geometry), the rivets 
     right", so the evidence view shows them bronze and the other three of each blue (`Case.catchName`,
     `catchBearingName`; step 27e). The Back Cover's bottom right catch seen from the back,
     Fragment F's, is named apart the same way (`Case.backCoverCatchName`).
-- **The crank's hole** (`Case.crankHole`, `crankHoleRadius`): on a1's axis, 0.2 mm wider than
-  the axle in radius (5.6 mm). It is cut in a small square block of the right wall, so that the hole's many thin
+- **The crank's hole** (`Case.crankHole`, `crankHoleRadius`): on a1's axis, its radius 0.2 mm larger
+  than the axle's (axle 5.4 mm, hole 5.6 mm). It is cut in a small square block of the right wall, so that the hole's many thin
   triangles stay in the block. A ray along one long, thin triangle's edge was counted twice by
   `GearLabelTests`' inside check, which then found a label "inside the case".
 - **The Back Cover** (`Case.backCover`, `backCoverSpan`, `backCoverCatches`):
