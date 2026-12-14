@@ -66,7 +66,7 @@ hypothetical, so a new pin can't be left bronze.
 - The dark bronze, iron and pale iron are chosen, for reading against the plates.
 - The crank knob's pin is drawn as part of the knob ("crank knob"), so it stays pale bronze
   rather than pale iron.
-- No finish yet: every surface is smooth. Hammer, file and turning marks are step 62.
+- The marks of how each part was made are drawn over these colors: [finishes.md](finishes.md).
 
 ## Decisions
 
