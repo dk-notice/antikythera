@@ -16,3 +16,9 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   Add `.h` to the extensions it scans; the count rises by those tags. Also (Gemini review,
   2026-12-13): `DesignManifest.swift`, `ExportCredit.swift` and `PictureCaption.swift` are
   missing from `APP_OWN`, so their four tags count as unsorted.
+- **Shared howto text to fix in the template** (2026-12-14, step 67's docs audit): the guard's
+  table in "Guards" leaves out that `scripts/land.py` followed by `|`, `&&`, `;` or a new line is
+  blocked too (guard.py's header says so); "Docs for a step" and "Helpers" each keep a sentence
+  of history ("in the project this workflow came from…", "cost 57% less…"). The block is
+  shared, so `scripts/check-docs.py` refuses an edit here: the fix goes to the template, with
+  the owner's OK, and comes back with `/update-from-template`.
