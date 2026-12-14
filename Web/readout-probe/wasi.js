@@ -1,6 +1,6 @@
 // Just enough of WASI (preview 1, the system interface Swift's WebAssembly programs call) to run
 // the readout probe: arguments in, standard output and standard error out, the clock and random
-// bytes. Every other call (files, directories, polling) answers "not supported", so the probe can
+// bytes. Every other call (files, directories, polling) is refused, so the probe can
 // read nothing from the machine it runs on. Shared by index.html (the browser) and compare.mjs
 // (Node), so the comparison checks the same code the page runs. No libraries.
 

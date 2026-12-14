@@ -230,11 +230,14 @@ public enum Readout {
 
     /// Degrees to 4 places, cut like the dials so 359.99999° never reads 360.0000°.
     public static func angle(_ degrees: Double) -> String {
-        written(Int128((degrees * 10_000).rounded(.down)), places: 4)
+        guard degrees.isFinite else { return "\(degrees)" }
+        return written(Int128((degrees * 10_000).rounded(.down)), places: 4)
     }
 
     /// A correction with its sign: "+3.2000", "-6.5000", cut towards zero.
     public static func signed(_ degrees: Double) -> String {
+        // A broken formula's NaN reads "nan", as printf printed it, rather than trapping.
+        guard degrees.isFinite else { return "\(degrees)" }
         let cut = Int128((degrees * 10_000).rounded(.towardZero))
         return (cut < 0 ? "" : "+") + written(cut, places: 4)
     }
@@ -258,14 +261,14 @@ public enum Readout {
 
     /// Rounded to the nearest `places`-th decimal, a half rounding up, worked out on the exact
     /// fraction: for numbers that are no dial's reading (the Julian day, turns since the epoch).
-    static func rounded(_ value: Fraction, places: Int) -> String {
+    public static func rounded(_ value: Fraction, places: Int) -> String {
         written((value * Fraction(scale(places)) + Fraction(1, 2)).floor, places: places)
     }
 
     /// `units`, counted in `places`-th decimals, written out: (-1523, 6) is "-0.001523". Our own
     /// in place of Foundation's printf-style formatting, which would pull all of Foundation's
     /// international-text data into the WebAssembly build (step 68, docs/features/web-core.md).
-    static func written(_ units: Int128, places: Int) -> String {
+    public static func written(_ units: Int128, places: Int) -> String {
         let digits = String(units.magnitude)
         let padded = String(repeating: "0", count: max(0, places + 1 - digits.count)) + digits
         let point = padded.index(padded.endIndex, offsetBy: -places)

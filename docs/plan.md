@@ -157,6 +157,8 @@ lines and the stale comments: recommended, owner OK'd, 2026-12-14):
   indicator. The Linux CI: the WASM built, `swift test` on Mechanism, ModernSky, Geometry and
   Scene, the WASM's readout and design manifest compared, the uniform offsets checked, and
   GitHub Pages published on each merge to `main`. `CLAUDE.md`'s "No CI" rule rewritten to match.
+  `ReadoutTests`' tests that need no App move to `MechanismTests` first, so the Linux CI covers
+  Mechanism's `Readout` (step 68's review: two of them use the App's `Anchoring`).
 - **75 — Settings caught up:** the Settings panel and every reconstruction option, Re-anchor and
   the rest of the commands. Settings kept in localStorage as `SavedSettings` keeps them on the
   Mac, with Restore Defaults; shareable URL parameters override them for that visit, as

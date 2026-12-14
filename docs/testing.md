@@ -76,7 +76,8 @@ clock read, each WebGPU gap.
 
 - Time and arithmetic: `FractionTests` (exact fractions, no overflow at AD 999,999),
   `CalendarDateTests` (Meeus both ways, every day 600 BC–AD 2200, the 1582 reform, typed forms
-  and their refusals), `MainDriveTests`, `EpochTests`.
+  and their refusals), `MainDriveTests`, `EpochTests`, `ReadoutDecimalsTests` (the readout's
+  own decimal writing, which replaced `String(format:)`).
 - The trains: `BackGearingTests` and `FrontGearingTests` (each ratio against its period
   relation), `PlanetTests` (the planet trains, pin geometry and calibration), `TrainsTests` (each output's train from the crank, link by link), `CrankTests`
   (a1's turns and its clearances), `LunarTableTests` (k1/k2's pin and slot, e6's uneven turn).

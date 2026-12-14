@@ -163,7 +163,7 @@ covers:
 
 Fixed means a session doesn't change it without the owner's OK. One Swift package, five modules.
 Each may import only the modules above it in this table, and only the frameworks its row allows,
-except ModernSky: it imports no module, and only App imports it.
+except ModernSky: it imports no module, and within the package only App imports it (the WebAssembly probe in `Web/` uses it too).
 
 | Module | Folder | Rules |
 |---|---|---|
@@ -220,6 +220,9 @@ packages, so there is nothing for a dependency audit.
   the network; the socket file is the user's alone (`0600`). A line over 4,096 bytes, or one not
   whole (newline included) within 5 s of being accepted, is refused and not run, and a connection that
   doesn't read its reply is dropped after 5 s.
+- **Local probe page** (step 68): `python3 -m http.server 8765 --bind 127.0.0.1`, run by hand
+  to view `Web/readout-probe/` and stopped after use; loopback only, not part of the app (in the
+  step-68 plan the owner approved, 2026-12-14).
 - **Reference data** (`scripts/fetch-sky.py`, `fetch-planets.py`, `fetch-eclipses.py`): JPL
   Horizons and NASA's eclipse pages, fetched by hand with Python's standard library; the output
   is committed after a look, and tests never touch the network.

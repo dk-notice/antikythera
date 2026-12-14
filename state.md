@@ -113,7 +113,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
 
 - Mechanism and ModernSky import no Foundation, only the C library's math (`Darwin`, `Glibc`,
   `WASILibc`), so the WebAssembly build stays small (owner, 2026-12-14;
-  `ArchitectureTests`). Their numbers are written out by Mechanism's `Readout`, not
+  `ArchitectureTests`). Mechanism's numbers are written out by its `Readout`, not
   `String(format:)`; Geometry and Scene follow at steps 69 and 70.
 - Dates run from 4713 BC to the end of AD 999,999 (`CalendarDate.latestYear`, `Viewer.earliest`,
   `Viewer.latest`); a run's moments are on the millisecond and a crank's on `Crank.momentGrid`.

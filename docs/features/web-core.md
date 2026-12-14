@@ -39,7 +39,7 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
   (`Readout.written`).
 - **`wasi.js`** is our own small WASI layer (WASI is the system interface Swift's WebAssembly
   programs call). It passes the date in, collects what the program prints, and gives the clock
-  and random bytes. Every file or directory call answers "not supported", so the probe can read
+  and random bytes. Every file or directory call is refused, so the probe can read
   nothing from the machine. The page and `compare.mjs` share it, so the comparison checks the
   same code the page runs.
 - **Measured sizes** (Swift 6.4.2, `-c release`, debug info stripped by `build.sh`):
@@ -69,7 +69,7 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
 - `Sources/AntikytheraApp/MomentFromClock.swift`: the system clock's date as a moment.
 - `Package.swift`: the `Mechanism` and `ModernSky` library products.
 - `Tests/ArchitectureTests/ArchitectureTests.swift` (no Foundation in Mechanism or ModernSky),
-  `Tests/AppTests/ReadoutTests.swift`.
+  `Tests/MechanismTests/ReadoutDecimalsTests.swift`, `Tests/AppTests/ReadoutTests.swift`.
 
 ## Known limits
 

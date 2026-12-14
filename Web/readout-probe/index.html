@@ -39,8 +39,11 @@ let module;
 async function load() {
     const started = performance.now();
     const response = await fetch('.build/probe.wasm', { cache: 'no-store' });
-    const size = Number(response.headers.get('content-length'));
-    module = await WebAssembly.compileStreaming(response);
+    // The file's own length, not Content-Length, which a compressing server leaves out or
+    // gives as the compressed size.
+    const bytes = await response.arrayBuffer();
+    const size = bytes.byteLength;
+    module = await WebAssembly.compile(bytes);
     const seconds = (performance.now() - started) / 1000;
     status.textContent = `probe.wasm: ${(size / 1e6).toFixed(1)} MB, fetched and compiled in ${seconds.toFixed(2)} s (from this Mac, so no network time).`;
     window.probeLoadSeconds = seconds;
@@ -53,7 +56,8 @@ async function read(date) {
 
 document.getElementById('form').addEventListener('submit', event => {
     event.preventDefault();
-    read(document.getElementById('date').value.trim());
+    read(document.getElementById('date').value.trim())
+        .catch(error => { output.textContent = `Failed: ${error.message}`; });
 });
 
 try {
