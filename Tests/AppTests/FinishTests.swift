@@ -1,6 +1,7 @@
 import Testing
 import simd
 @testable import AntikytheraApp
+import Geometry
 import Mechanism
 @testable import Renderer
 
@@ -56,6 +57,45 @@ import Mechanism
         // hashValue changes with each launch): FNV-1a of "b1", worked out by hand.
         #expect(parts.first { $0.name == "b1" }?.item.finish.seed == 2_351_703_228)
         #expect(Finish.seed(for: "b1") != Finish.seed(for: "b2"))
+    }
+
+    /// Each board of the case's wood has one grain, along its longest side, on all its faces,
+    /// as sawn wood does: the shader takes it from the board a point lies in (`Finish.boards`).
+    /// Each wooden part is one mesh, so its boards must cover all of it and not overlap, or a face
+    /// would fall back to a grain of its own, the fault the owner saw: a side wall's grain running
+    /// up its face but across its front and top edges (2026-12-13).
+    @Test func everyBoardHasOneGrainAlongItsLongestSide() throws {
+        let wooden = try Self.parts().filter { $0.item.finish.kind == .wood }
+        let meshes = ["case": CaseShape.box(), "Back Plate ledge": CaseShape.ledge(),
+                      "Main Plate batten": CaseShape.battens(), "Parapegma rail": CaseShape.rails()]
+        #expect(Set(wooden.map(\.name)) == Set(meshes.keys), "every wooden part drawn has its boards here")
+        for part in wooden {
+            let boards = part.item.finish.boards, mesh = try #require(meshes[part.name])
+            #expect(!boards.isEmpty, "\(part.name) has boards")
+            // Every face lies in a board (to 0.01 mm), so none falls back to the per-face grain.
+            let tolerance: Float = 0.01
+            for t in 0..<mesh.triangleCount {
+                let corners = (0..<3).map { mesh.positions[Int(mesh.indices[3 * t + $0])] }
+                let center = corners.reduce(.zero, +) / 3
+                let inBoard = boards.contains { all(center .>= $0.min - tolerance) && all(center .<= $0.max + tolerance) }
+                #expect(inBoard, "\(part.name): triangle \(t) at \(center) lies in no board")
+                if !inBoard { break }
+            }
+            // Boards touch but don't overlap, so a point never lies deep in two.
+            for (a, first) in boards.enumerated() {
+                for second in boards[(a + 1)...] {
+                    let overlap = simd_min(first.max, second.max) - simd_max(first.min, second.min)
+                    #expect(overlap.min() <= tolerance, "\(part.name): boards overlap")
+                }
+                // The grain along the board's longest side.
+                let size = first.max - first.min, grain = Finish.grain(of: first)
+                #expect(simd_dot(size, grain) == size.max(), "\(part.name): board \(a) grain \(grain), size \(size)")
+            }
+        }
+        // The box's side walls run up, its top and bottom across: one grain for each whole wall,
+        // its front and top edges included.
+        let walls = try #require(wooden.first { $0.name == "case" }).item.finish.boards
+        #expect(walls.map { Finish.grain(of: $0) } == [SIMD3(1, 0, 0), SIMD3(1, 0, 0), SIMD3(0, 1, 0), SIMD3(0, 1, 0)])
     }
 
     /// The marks are laid out in each part's own frame, so they turn and move with it: the whole

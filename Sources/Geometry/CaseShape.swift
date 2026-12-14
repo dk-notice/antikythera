@@ -11,13 +11,44 @@ import simd
 public enum CaseShape {
     /// The box's four walls: top and bottom the whole width, with the slots the Back Cover's
     /// bolts run into, and the side walls between them. Touching closed solids.
-    public static func box() -> Mesh {
+    public static func box() -> Mesh { joined(boxWalls()) }
+
+    /// The box's walls, each one board: top, bottom, left, right.
+    static func boxWalls() -> [Mesh] {
         let o = Case.outside, i = Case.inside, depth = Case.depth
-        var mesh = slottedWall(side: 1)
-        mesh.append(slottedWall(side: -1))
-        mesh.append(slab(x: o.minX...i.minX, y: i.minY...i.maxY, z: depth))
-        mesh.append(rightWall())
-        return mesh
+        return [slottedWall(side: 1), slottedWall(side: -1), slab(x: o.minX...i.minX, y: i.minY...i.maxY, z: depth), rightWall()]
+    }
+
+    // The boards of the wooden parts: each separate piece of wood as a box round it, in the
+    // scene's frame like the solids. Each part is drawn as one mesh (the design manifest counts
+    // pieces by name), so the finish is told where its boards are, and runs each board's grain
+    // along its longest side on every face, round its edges too (`Finish.Board`). A wall is built
+    // from several slabs (round its slots, round the crank's hole), but it is one board.
+
+    /// The box's four walls.
+    public static func boxBoards() -> [Box] { boxWalls().map(\.bounds) }
+
+    /// The ledge's four strips: top and bottom the whole width, the sides between them. Drawn as
+    /// one frame, so its strips are given as boxes.
+    public static func ledgeBoards() -> [Box] {
+        let i = Case.inside, w = Case.ledgeWidth, span = Case.ledgeSpan
+        func box(_ x: ClosedRange<Double>, _ y: ClosedRange<Double>) -> Box {
+            Box(min: SIMD3(Float(x.lowerBound), Float(y.lowerBound), Float(span.lowerBound)),
+                max: SIMD3(Float(x.upperBound), Float(y.upperBound), Float(span.upperBound)))
+        }
+        return [box(i.minX...i.maxX, (i.maxY - w)...i.maxY), box(i.minX...i.maxX, i.minY...(i.minY + w)),
+                box(i.minX...(i.minX + w), (i.minY + w)...(i.maxY - w)), box((i.maxX - w)...i.maxX, (i.minY + w)...(i.maxY - w))]
+    }
+
+    /// The two battens, each one board with the strip that rises beside the plate's edge.
+    public static func battenBoards() -> [Box] { battenPieces().map(\.bounds) }
+
+    /// The two rails.
+    public static func railBoards() -> [Box] { railPieces().map(\.bounds) }
+
+    /// Meshes drawn as one.
+    static func joined(_ meshes: [Mesh]) -> Mesh {
+        meshes.reduce(into: Mesh()) { $0.append($1) }
     }
 
     /// The ledge round the box's inside, in front of the back plate: a mesh of its own, so the
@@ -85,22 +116,25 @@ public enum CaseShape {
 
     /// The Main Plate's two battens, along its side edges on its back, each rising beside the
     /// plate's edge to its front face (`Case.battenEdgeX`).
-    public static func battens() -> Mesh {
+    public static func battens() -> Mesh { joined(battenPieces()) }
+
+    /// Each batten, right then left.
+    static func battenPieces() -> [Mesh] {
         let x = Case.battenX, edge = Case.battenEdgeX, y = Case.battenY
-        var mesh = Mesh()
-        for (back, beside) in [(x, edge), (-x.upperBound...(-x.lowerBound), -edge.upperBound...(-edge.lowerBound))] {
-            mesh.append(slab(x: back, y: y, z: Case.battenSpan))
-            mesh.append(slab(x: beside, y: y, z: Case.battenEdgeSpan))
+        return [(x, edge), (-x.upperBound...(-x.lowerBound), -edge.upperBound...(-edge.lowerBound))].map { back, beside in
+            var batten = slab(x: back, y: y, z: Case.battenSpan)
+            batten.append(slab(x: beside, y: y, z: Case.battenEdgeSpan))
+            return batten
         }
-        return mesh
     }
 
     /// The rails across the box behind the Parapegma Plates' dial-side edges, above and below.
-    public static func rails() -> Mesh {
+    public static func rails() -> Mesh { joined(railPieces()) }
+
+    /// Each rail, upper then lower.
+    static func railPieces() -> [Mesh] {
         let x = Case.inside.minX...Case.inside.maxX, y = Case.railY
-        var mesh = slab(x: x, y: y, z: Case.railSpan)
-        mesh.append(slab(x: x, y: -y.upperBound...(-y.lowerBound), z: Case.railSpan))
-        return mesh
+        return [slab(x: x, y: y, z: Case.railSpan), slab(x: x, y: -y.upperBound...(-y.lowerBound), z: Case.railSpan)]
     }
 
     /// A Back Cover catch: the same, its button on the cover's back face and its bolt on the inside
