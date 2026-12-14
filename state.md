@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-12-13 (step 60 done)
+Updated: 2026-12-13 (step 61 done)
 
 Last workflow retro: 2026-12-12.
 
@@ -29,15 +29,19 @@ Keeping it short without losing anything:
 
 - Batch 7 (v0.7), "Ready for release", closed at step 57 when materials and light moved before
   the release (owner, 2026-12-13). Now: batch 8, "Materials and light" (`v0.8`, steps 58–64);
-  next is step 61, materials (which now also reconsiders `darkBronze`); then batch 9, the
-  release (`v1.0`, step 65) (`docs/plan.md`).
+  next is step 62, finishes (hammer, file, grain and turning marks drawn by the shaders); then
+  63, age (new, just polished, used); then batch 9, the release (`v1.0`, step 65)
+  (`docs/plan.md`).
+- Step 61, colors: done ([materials.md](docs/features/materials.md)). The bronze is lightly
+  toned, matched to photographs of uncirculated 95/5 cents; the measured fresh color waits for
+  step 63's "just polished". Pins iron; dark bronze kept. The docs pictures still show the old
+  bronze, re-made at step 64 (`docs/tweaks.md`).
 - Step 60, shadows: done ([lighting.md](docs/features/lighting.md)); the reference pictures are
   drawn all bronze (owner, 2026-12-13). Not checked by eye: shimmer while cranking in the window.
 - Step 59, ambient occlusion: done ([lighting.md](docs/features/lighting.md)). Neither it nor
   the shadows seen on an M1: costs measured on the M4 Max only.
 - Step 58, materials research: done. What the parts were made of is in `docs/research.md`,
-  "Materials and workmanship"; step 61 was rewritten from it (measured colors, iron pins, turning
-  rings on arbors only, every plate the same bronze).
+  "Materials and workmanship"; steps 61–63 were written from it.
 - `v0.7` (M1 and M2) and `v0.7.1` (macOS 15) are GitHub pre-releases for testers, neither yet
   seen running there ([releases.md](docs/features/releases.md)); a failure goes in
   `docs/bugs.md`.
@@ -170,6 +174,9 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   on the central axis: a new gear, hub, tube or plate round it needs a hole no narrower than
   the arbor (`FrontGearLayout.centralBore` for a gear), or
   `CutawayTests/onlyTheCentralArborAndWhatIsFixedOnItIsSolidOnTheAxis` fails.
+- A part whose name ends in " pin" is drawn iron, pale iron if hypothetical, whatever material
+  it was built with (`ScenePart.isPin`; `EvidenceViewTests/pinsAndOnlyPinsAreIron`): a new pin
+  takes such a name, and a new part that isn't a pin doesn't.
 - Every hypothetical part's `Connections` entry carries a `HypotheticalGroup`, the name the
   export credit gives it (`ReconstructionCreditTests/everyHypotheticalPartHasAGroupAndNoOtherDoes`);
   a new picture output adds the credit and record through `ExportRecord`

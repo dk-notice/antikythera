@@ -11,7 +11,8 @@ Gives each part the color of what it was made of, from the research in
 - **Dark bronze:** the pointers and the Main Plate, so a pointer reads against its plate and the
   gears against the plate behind them.
 - **Iron** (step 61): every pin drawn as a part of its own, as most pins show brighter than the gears in the CT, which fits
-  rust [V2018-DS]. Hypothetical pins (the planets', the true Sun's) are a pale iron.
+  rust [V2018-DS]. Hypothetical pins (the planets' and their studs', the true Sun's, the Moon phase device's)
+  are a pale iron.
 - **The rest**, unchanged from earlier steps and chosen by eye: pale bronze for hypothetical
   parts, the engraving's dark brown, the case's wood, the knob's boxwood, the golden sphere, the
   silvered Moon and the planets' stones.
@@ -52,7 +53,8 @@ hypothetical, so a new pin can't be left bronze.
 - `Sources/Renderer/Material.swift`: every material, with its source or "chosen"
 - `Sources/AntikytheraApp/ScenePart.swift` (`isPin`), `EvidenceView.swift` (iron in the looks)
 - Tests: `EvidenceViewTests` (with `pinsAndOnlyPinsAreIron`), `PhaseDeviceTests`,
-  `ReferenceImageTests` (the stored pictures, in the Bronze look)
+  `ReferenceImageTests` (the stored pictures, in the Bronze look), `AmbientOcclusionTests` (drawn
+  in step 59's bronze)
 
 ## Known limits
 
@@ -71,10 +73,10 @@ hypothetical, so a new pin can't be left bronze.
 - **Lightly toned, not freshly polished** (owner, 2026-12-13): the measured fresh color drew a
   pale salmon that real bronze keeps only for days or weeks; the pale gold of uncirculated cents
   shows the machine in use. The Age setting (step 63) offers the fresh color.
-- **Dark bronze kept on the pointers and the Main Plate** (step 61): drawn in plain bronze with
+- **Dark bronze kept on the pointers and the Main Plate** (the pointers recommended, owner OK'd, 2026-12-13; the Main Plate step 61, after a look): drawn in plain bronze with
   shadows on, b1 and the back gears vanished into the Main Plate and the back pointers into the
   Back Plate.
-- **The engraving unchanged** (step 61): on the paler bronze the Back Plate Inscription reads as
+- **The engraving unchanged** (step 61, chosen after a look): on the paler bronze the Back Plate Inscription reads as
   before, compared at 1920 × 1200.
 - **Hypothetical pins pale iron** (recommended, owner OK'd, 2026-12-13): pale still means
   hypothetical, whatever the metal.

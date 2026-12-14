@@ -7,9 +7,9 @@ colors, one of three looks, and whether the hypothetical parts are shown.
 
 - **Mark Hypothetical**, the default, is the plain look: what is hypothetical or inferred pale,
   the rest bronze, the inscriptions as they survive.
-- **Bronze** draws every part in bronze, the machine as it might have looked new, and adds the
+- **Bronze** draws every metal part in bronze (the pins iron), the machine as it might have looked new, and adds the
   letters the editors restore in the four long inscriptions, as a complete machine had them. Only
-  the pale metals change: the wood, the stones, the golden Sun and the spheres keep their colors.
+  the pale metals change (pale iron to iron): the wood, the stones, the golden Sun and the spheres keep their colors.
   Since nothing in it marks what is hypothetical, the window's corner says "Hypothetical parts
   shown in bronze" while it is on and they are shown ("Hypothetical parts hidden" when hidden).
 - **By Evidence** colors every part by its class:
