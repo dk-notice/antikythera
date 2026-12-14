@@ -288,7 +288,7 @@ Labels on the same or nearby axes would overprint, so each tries the places roun
 - A train's drawing shows pitch circles, not teeth, and not which layer a gear turns in: gears on
   one axis lie inside one another. The exploded view shows the layers
   ([exploded-view.md](exploded-view.md)); the trains as a diagram are a later step (the
-  gear-train schematic, step 79).
+  gear-train schematic, step 81).
 - A planet's opposition stone isn't marked in a train's drawing, only its stone.
 - On Carman's date, 22 February 193 BC [C2017], the Metonic pointer is 0.14 through cell 143,
   4.15 days into the month, its 5th day, where Carman reads the 6th; the Exeligmos pointer is

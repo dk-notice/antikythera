@@ -56,7 +56,7 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
 - **First load:** compiling takes 18 ms in Node and under 0.1 s in Chrome (fetch and compile of
   the unstripped 61 MB file from this Mac), so the download is what counts: 2.75 MB is about
   0.9 s at 25 Mbit/s. The studio light (`studio_small_09_2k.hdr`, 4.6 MB gzipped) adds about
-  1.5 s when step 74 loads it. No font file is loaded: since step 70 the letters ship as baked
+  1.5 s when step 75 loads it. No font file is loaded: since step 70 the letters ship as baked
   outlines compiled into Geometry, whole character ranges ([lettering.md](lettering.md)) but far
   smaller than Aegean's 1.3 MB gzipped.
 
@@ -75,12 +75,12 @@ the probe's one ModernSky line (ΔT) and exits 1 if any date differs.
 
 ## Known limits
 
-- The comparison with the Mac is run by hand. No test runs the WebAssembly build. Step 72 makes
-  it part of a check and step 75 runs it in CI.
+- The comparison with the Mac is run by hand. No test runs the WebAssembly build. Step 73 makes
+  it part of a check and step 76 runs it in CI.
 - The probe prints the default options only. Re-anchoring needs the App's `Anchoring`, which
-  step 72's exports take over.
+  step 73's exports take over.
 - Mechanism, ModernSky and, since step 70, Geometry build without Foundation or `simd`; only
-  Mechanism and ModernSky are built to WebAssembly so far (Geometry from step 72).
+  Mechanism and ModernSky are built to WebAssembly so far (Geometry from step 73).
 - Load times are estimates from size and a local fetch, not a measurement over a real network.
 
 ## Decisions

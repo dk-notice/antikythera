@@ -26,7 +26,7 @@ import Testing
         // reader in a script (`BakedFont`), not Core Text.
         "Geometry": Rule(allowed: cMath.union(["Mechanism"])),
         // Drawing: knows meshes and materials, not gears, and has no window of its own. Ported by
-        // hand to WebGPU (step 71), so no Apple framework past Metal and writing images.
+        // hand to WebGPU (step 75), so no Apple framework past Metal and writing images.
         "Renderer": Rule(allowed: ["Foundation", "Metal", "simd", "CoreGraphics", "ImageIO",
                                    "UniformTypeIdentifiers", "Geometry"]),
         // Connects the others.

@@ -128,7 +128,7 @@ static inline metal::float2 lightVisibility(constant ShadowLight &light, constan
     float reach = (z - blockers / count) / light.depthPerMM * light.texelsPerMM;
 
     // Level 0 given (the maps have one): WGSL's comparison sampling inside a branch or loop
-    // takes only a fixed level (textureSampleCompareLevel), and the web version (step 71) ports this.
+    // takes only a fixed level (textureSampleCompareLevel), and the web version (step 75) ports this.
     constexpr sampler compare(filter::linear, address::clamp_to_edge, compare_func::less_equal);
     // Diffuse: the whole light's disc at the blockers' distance.
     float2 radius = clamp(light.spread * reach, 1.0, largestFilterTexels);

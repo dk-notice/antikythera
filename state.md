@@ -154,7 +154,7 @@ its page's Decisions (`docs/features/`); read the page before changing that feat
   changed class may change the plain material too. The plain look keeps its
   materials (evidence view: [evidence-view.md](docs/features/evidence-view.md)).
 - The Renderer uses only Metal features WebGPU also has (`CLAUDE.md`, "Architecture"), so
-  step 74 can port it; a new pass or texture keeps to that list
+  step 75 can port it; a new pass or texture keeps to that list
   (`ArchitectureTests/shadersUseOnlyWhatWebGPUHas` reads the shaders and the Renderer's Swift;
   no test covers memoryless targets).
 - A part's finish follows its material and its name's last word (`PartFinish`), with its axis
