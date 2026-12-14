@@ -26,9 +26,6 @@ commit that makes it. Bugs are in [bugs.md](bugs.md); bigger ideas in [ideas.md]
   `docs/features/` (the README's is a reference picture, already re-drawn) was drawn before the lightly toned bronze and the iron pins.
   Re-make them once the look settles, after step 62's finishes and step 63's age. Planned:
   step 64.
-- **The control socket takes the umask's permissions** (Gemini review, 2026-12-13): with
-  `--control /tmp/…` the socket file isn't `0600`. Planned: the hardening light session
-  before step 64: `chmod` it after `bind`; `close()` uses `stat` where `init` uses `lstat`.
 - **README's download advice and settings lists** (Gemini review, 2026-12-13). Planned:
   step 64. "Latest" is v0.6, which needs macOS 27, and only macOS 15 or M1/M2 users are sent to
   v0.7.1, so a macOS 26 user on an M3 or M4 gets an app that won't run. The README's Settings

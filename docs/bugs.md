@@ -20,13 +20,6 @@ bugs: they are under "Known limits" on the feature's page in
 From an outside review by Gemini (of commit ca73a00), each checked against the code on
 2026-12-13. Planned: the hardening light session before step 64 (`docs/plan.md`):
 
-- **The control channel runs a partial line and can be held by a slow client**
-  (`ControlChannel.swift`): the read loop stops alike on a newline, end of file or the 5 s
-  timeout and runs what it has; the timeout restarts at every byte, so a client sending one
-  byte every 4 s holds the channel (it reads on the accept thread) for hours. Fix: one deadline
-  per line, a line without its newline dropped, `EINTR` retried; make the timeout settable so
-  a test can check both in a fraction of a second. `CLAUDE.md`'s Exposure line ("dropped after
-  5 s") is wrong until then: correct it in the same commit.
 - **Hiding hypothetical parts greys out "Mark Hypothetical" while it's chosen**
   (`AntikytheraApp.swift`, `SettingsPanel.swift`): the code assumes Mark Hypothetical with
   hypothetical parts hidden looks like Bronze, but it still draws the inferred gears (m3, n1,

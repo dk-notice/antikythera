@@ -469,6 +469,74 @@ import Renderer
         #expect(try await Self.send("date 2026-12-06", to: path) == "date 2026-12-06 00:00:00\n")
     }
 
+    /// Sends `chunks` one at a time, `gap` apart, then (with `hangUp`) ends its side, and returns
+    /// what comes back: a client that trickles its line in, or never finishes it.
+    nonisolated static func trickle(_ chunks: [String], gap: Duration, hangUp: Bool, to path: String) async throws -> String {
+        try await Task.detached {
+            let fd = socket(AF_UNIX, SOCK_STREAM, 0)
+            guard fd >= 0 else { throw CommandError("socket") }
+            defer { close(fd) }
+            var address = sockaddr_un()
+            address.sun_family = sa_family_t(AF_UNIX)
+            withUnsafeMutableBytes(of: &address.sun_path) { buffer in
+                buffer.copyBytes(from: path.utf8)
+                buffer[path.utf8.count] = 0
+            }
+            let connected = withUnsafePointer(to: &address) {
+                $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                    connect(fd, $0, socklen_t(MemoryLayout<sockaddr_un>.size))
+                }
+            }
+            guard connected == 0 else { throw CommandError("connect: \(String(cString: strerror(errno)))") }
+            for chunk in chunks {
+                // A write after the channel gave up fails, and that's the point: stop sending.
+                guard Array(chunk.utf8).withUnsafeBytes({ write(fd, $0.baseAddress, $0.count) }) > 0 else { break }
+                try await Task.sleep(for: gap)
+            }
+            if hangUp { shutdown(fd, SHUT_WR) }
+            var reply: [UInt8] = []
+            var buffer = [UInt8](repeating: 0, count: 4096)
+            while true {
+                let n = read(fd, &buffer, buffer.count)
+                if n <= 0 { break }
+                reply += buffer[..<n]
+            }
+            return String(decoding: reply, as: UTF8.self)
+        }.value
+    }
+
+    /// Only a whole line is run: one cut off by the client hanging up is refused, and so is one
+    /// that trickles in a byte at a time past the deadline, which holds for the whole line, not
+    /// each byte. Then the channel takes the next command as usual.
+    @Test func runsOnlyWholeLinesInTime() async throws {
+        let path = "/tmp/antikythera-test-\(getpid())-whole.sock"
+        let channel = try ControlChannel(path: path, timeout: .milliseconds(300)) { line in "ran \(line)" }
+        defer { channel.close() }
+
+        let cut = try await Self.trickle(["date 2026-12-1"], gap: .zero, hangUp: true, to: path)
+        #expect(cut.hasPrefix("error: a line must end with a newline"))
+        let started = ContinuousClock.now
+        let slow = try await Self.trickle("date 2026-12-14\n".map(String.init), gap: .milliseconds(50), hangUp: false, to: path)
+        #expect(slow.hasPrefix("error: a line must end with a newline"))
+        #expect(ContinuousClock.now - started < .milliseconds(1500))  // 16 bytes at 50 ms would be 800 ms
+        // Sent in pieces but in time, the line runs.
+        #expect(try await Self.trickle(["da", "te 1\n"], gap: .milliseconds(20), hangUp: false, to: path) == "ran date 1\n")
+        #expect(try await Self.send("readout", to: path) == "ran readout\n")
+    }
+
+    /// The socket file is the owner's alone, whatever the umask: with `--control /tmp/…` no
+    /// other user can connect.
+    @Test func socketIsTheOwnersAlone() throws {
+        let path = "/tmp/antikythera-test-\(getpid())-mode.sock"
+        let old = umask(0o022)
+        defer { umask(old) }
+        let channel = try ControlChannel(path: path) { _ in "" }
+        defer { channel.close() }
+        var status = stat()
+        #expect(lstat(path, &status) == 0)
+        #expect(status.st_mode & 0o777 == 0o600)
+    }
+
     /// A second channel at a path where one is listening is refused, rather than taking the
     /// socket file over, and the first keeps working.
     @Test func secondChannelAtTheSamePathIsRefused() async throws {

@@ -215,8 +215,9 @@ packages, so there is nothing for a dependency audit.
 
 - **Control channel** (`--control`, `Sources/AntikytheraApp/ControlChannel.swift`): a
   Unix-domain socket in the user's own temporary folder, not the shared /tmp; nothing listens on
-  the network. A line over 4,096 bytes is refused, and a connection that sends nothing or doesn't read
-  its reply is dropped after 5 s.
+  the network; the socket file is the user's alone (`0600`). A line over 4,096 bytes, or one not
+  whole (newline included) within 5 s of connecting, is refused and not run, and a connection that
+  doesn't read its reply is dropped after 5 s.
 - **Reference data** (`scripts/fetch-sky.py`, `fetch-planets.py`, `fetch-eclipses.py`): JPL
   Horizons and NASA's eclipse pages, fetched by hand with Python's standard library; the output
   is committed after a look, and tests never touch the network.
