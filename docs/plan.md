@@ -91,17 +91,8 @@ first before step 58; two from an outside review by Gemini before step 64), ship
 ### Batch 9 (v1.0) — Release
 
 Step 65 split in three (recommended, owner OK'd, 2026-12-13): rules, tests, then the checks
-and the tag; later steps renumbered by two. Step 65 is done (table below).
+and the tag; later steps renumbered by two. Steps 65 and 66 are done (table below).
 
-- **66 — Stricter tests** (Gemini review, 2026-12-13), each proven on a planted fault:
-  `ReanchorSkyTests` gets the lower bound on the Moon's anomaly that `SkyTests` has
-  (`> 0.25`); `MovieTests` renders a movie with explode, cutaway, occlusion off and a
-  non-default option (today dropping any of them in `Movie.write` passes); a cutaway with
-  occlusion on and off; `DesignLockTests` runs `DesignManifest.differences` on a changed
-  manifest; `ReferenceImageTests` also bounds the whole picture's mean change (a uniform
-  shift under 24 levels passes today); `AmbientOcclusionTests` checks where the darkening
-  falls, not only how much. With two test-tooling tweaks (Planned: step 66 in
-  `docs/tweaks.md`): `ExportCreditTests`' leftover folder, `test.sh`'s `?` for a class suite.
 - **67 — Batch-end checks and v1.0:** a full docs audit, a fresh-eyes review, and the downloaded
   app checked on a Mac that never built it (v0.8 seen working on the owner's M1 with macOS 15,
   2026-12-13); tag `v1.0`, the first public release.
@@ -397,6 +388,7 @@ One line each; the feature page has the detail, the merge commit the record.
 | 63 | Age as a setting: freshly polished (the measured fresh color), lightly toned (step 61's bronze) or used, the default (owner, 2026-12-13) (toned brown, blotchy faces, edges and teeth rubbed bright, recesses darker through the ambient occlusion) (recommended, owner OK'd, 2026-12-13); only plain bronze ages; View → Age, `--age`, `age` ([age.md](features/age.md)) |
 | 64 | Batch-end checks covering batches 7 and 8: the docs pictures re-made in the new materials, the README's download link pointed at v0.8, the docs read, a fresh-eyes review (4 fixed, 4 parked), `v0.8` a pre-release |
 | 65 | Rules for the web version: `ArchitectureTests` allows Mechanism, ModernSky and Geometry Foundation only (Geometry's Core Text, Core Graphics and `simd` named per file until step 69; six unused `simd` imports dropped), gives the Renderer a list of what it may import, reads imports after `;` or a comment, catches four more clock reads, and scans the shaders for what WebGPU lacks; `make-app.sh` numbers the build by commits, writes the copyright line, and refuses a program or shaders built past arm64 or macOS 15 ([releases.md](features/releases.md)) |
+| 66 | Stricter tests, each proven on a planted fault: the re-anchored Moon's anomaly bounded from below; a movie's explode, cut, occlusion and options checked in its frames; occlusion through a cutaway; the design manifest's comparison on a made-up manifest; the reference pictures' mean change bounded; where occlusion darkens, on a made-up block and plate. `ExportCreditTests` cleans up, `test.sh` names class suites |
 
 ## Batch-end checks
 

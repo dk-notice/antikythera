@@ -46,7 +46,7 @@ Besides these: **architecture** (which module may import what), **geometry** (cl
 The **design lock** (`DesignLockTests`, [design-lock.md](features/design-lock.md)) compares every
 drawn part's box, triangles and volume, under each setting that changes what is drawn, with the
 approved manifest; like a reference image, a stored manifest is replaced only after a person has
-looked at the list of changes.
+looked at the list of changes. The comparison itself is checked on a made-up manifest.
 
 A reference image that no longer matches writes the new frame and a difference image to
 `build/reference-images/`. Look at them; a stored image is replaced only after a person has looked at
@@ -115,13 +115,15 @@ clock read, each WebGPU gap.
   `SettingsPanelTests`, `SavedSettingsTests`, `OrbitCameraTests`, `CrankKnobTests`,
   `IdleWindowTests`.
 - Pictures and files: `ReferenceImageTests` (stored frames, all bronze since step 60: the pale
-  look of hypothetical parts is held by `EvidenceViewTests`), `StudioLightTests`,
+  look of hypothetical parts is held by `EvidenceViewTests`; a pixel's change and the whole
+  picture's mean change both bounded), `StudioLightTests`,
   `AmbientOcclusionTests` (occlusion only darkens, darkens gaps and leaves open faces, drawn in
   step 59's bronze, which its limits were measured in; with every part a mirror metal, the
   back view darkened in over 3.6% of its pixels, halfway between the angle clamped at 90°
   (3.35%) and not (3.83%); an off
   frame keeps nothing of an occluded one; `--render` follows `--occlusion`; a supersampled still
-  keeps one pass's brightness), `ShadowTests` (the studio's three shadow lights found where they
+  keeps one pass's brightness; where the darkening falls, on a made-up block on a plate; the
+  occlusion seeing a cutaway), `ShadowTests` (the studio's three shadow lights found where they
   are; shadows only darken, and darken a fair share; the maps are drawn again when the parts move, and let go when the window's Shadows goes off; `--render` follows `--shadows`),
   `FinishTests` (each part takes the finish of how it was made, seeded from its name the same
   way every launch; the marks move with their parts; faint in a whole view; the switch overrides
@@ -130,7 +132,7 @@ clock read, each WebGPU gap.
   `AgeTests` (only plain bronze ages, and only used bronze is worn; the back draws paler and pinker just
   polished, darker and browner used),
   `LayoutDrawingTests`, `FrontLayoutDrawingTests`, `TrainDrawingTests` (the `--layout` SVGs),
-  `MovieTests`, `ExportCreditTests`.
+  `MovieTests` (each movie setting reaches its frames), `ExportCreditTests`.
 - Views: `ExplodedViewTests`, `CutawayTests` (every drawn mesh closed and facing out),
   `OneTrainTests`, `PartFilterTests`, `EvidenceViewTests` (the looks, and every pin iron, pale only
   where hypothetical), `GearLabelTests`, `PartLabelTests`.
