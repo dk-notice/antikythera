@@ -1,9 +1,9 @@
 #!/bin/bash
-# Builds the readout probe to WebAssembly with the open-source toolchain pinned in docs/howto.md
+# Builds the portable core to WebAssembly with the open-source toolchain pinned in docs/howto.md
 # ("WebAssembly toolchain"), then strips the debug information a browser never uses:
-# Web/readout-probe/.build/probe.wasm, which index.html and compare.mjs load.
+# Web/core/.build/core.wasm, which the page and check.mjs load.
 #
-#   Web/readout-probe/build.sh
+#   Web/core/build.sh
 set -euo pipefail
 cd "$(dirname "$0")"
 VERSION=6.4.2
@@ -14,5 +14,5 @@ if [ ! -x "$TOOLCHAIN/swift" ]; then
     exit 1
 fi
 "$TOOLCHAIN/swift" build -c release --swift-sdk "$SDK"
-"$TOOLCHAIN/llvm-objcopy" --strip-debug .build/release/ReadoutProbe.wasm .build/probe.wasm
-echo "$(pwd)/.build/probe.wasm: $(wc -c < .build/probe.wasm | tr -d ' ') bytes, $(gzip -9 -c .build/probe.wasm | wc -c | tr -d ' ') gzipped"
+"$TOOLCHAIN/llvm-objcopy" --strip-debug .build/release/AntikytheraCore.wasm .build/core.wasm
+echo "$(pwd)/.build/core.wasm: $(wc -c < .build/core.wasm | tr -d ' ') bytes, $(gzip -9 -c .build/core.wasm | wc -c | tr -d ' ') gzipped"

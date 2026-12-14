@@ -33,6 +33,9 @@ import Testing
         // (step 75), so no Apple framework past Metal and writing images.
         "Renderer": Rule(allowed: ["Foundation", "Metal", "simd", "CoreGraphics", "ImageIO",
                                    "UniformTypeIdentifiers", "Geometry", "Scene"]),
+        // What JavaScript calls (step 73): the portable modules' results as plain numbers and
+        // text. Built to WebAssembly, so as Scene: only the C library's math, no Foundation.
+        "WebCore": Rule(allowed: cMath.union(["Mechanism", "ModernSky", "Geometry", "Scene"])),
         // Connects the others.
         "AntikytheraApp": Rule(allowed: nil),
     ]

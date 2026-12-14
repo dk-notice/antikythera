@@ -1,0 +1,152 @@
+// The portable core in JavaScript (step 73): loads core.wasm once and wraps WebCore's exports
+// (Sources/WebCore/Exports.swift) as plain functions. Everything crosses as numbers and text
+// through the WebAssembly memory (Handoff.swift says how); this file is the only place that
+// knows the layout, so the page, check.mjs and the renderer to come read objects, not words.
+// No libraries; the same file runs in Node and in a browser.
+
+import { wasiImports, Exit } from './wasi.js';
+
+// The plates, in the order of their bits (`Plate.allCases` in Sources/Scene/Plate.swift).
+export const PLATES = ['front', 'back', 'circular', 'display', 'main', 'case', 'front-cover', 'back-cover', 'dome'];
+// Every plate shown, and the ones the window shows at first (`Plate.shownByDefault`).
+export const ALL_PLATES = (1 << PLATES.length) - 1;
+export const DEFAULT_PLATES = plateBits(['front', 'back', 'circular', 'display', 'main', 'case', 'dome']);
+// The options' codes for the pure 2021 model (`OptionCodes` in Sources/WebCore/OptionCodes.swift
+// says what each number means).
+export const STANDARD_OPTIONS = [0, 0, 0, 365, 0, 1, 0, 0];
+export const EVIDENCE = ['survives', 'reconstructed', 'hypothetical'];
+// Words a part takes in wc_parts's answer (`PartWords.stride`).
+const PART_STRIDE = 28 + 6 * 4;
+
+export function plateBits(names) {
+    return names.reduce((bits, name) => {
+        const i = PLATES.indexOf(name);
+        if (i < 0) throw new Error(`no plate ${name}`);
+        return bits | 1 << i;
+    }, 0);
+}
+
+export class CoreError extends Error {}
+
+// Loads the core from its compiled module (WebAssembly.compile of core.wasm's bytes).
+export async function loadCore(module) {
+    const output = { 1: '', 2: '' };
+    let memory;
+    const instance = await WebAssembly.instantiate(module, wasiImports(module, () => memory, output));
+    memory = instance.exports.memory;
+    instance.exports._initialize();
+    return new Core(instance.exports, memory, output);
+}
+
+class Core {
+    constructor(exports, memory, output) {
+        this.x = exports;
+        this.memory = memory;
+        this.output = output;
+    }
+
+    // The readout `--readout --date <date>` prints with these options' codes.
+    readout(date, options = STANDARD_OPTIONS) {
+        return this.#withInputs(date, options, (d, dl, o, ol) => this.#text(this.x.wc_readout(d, dl, o, ol)));
+    }
+
+    // Builds every mesh; call once before meshes, parts or the manifest.
+    buildScene() { this.#text(this.x.wc_build_scene()); }
+
+    meshCount() { return this.x.wc_mesh_count(); }
+
+    // One mesh: { positions, normals } as Float32Arrays (x y z per vertex), indices a Uint32Array.
+    mesh(index) {
+        this.#check(this.x.wc_mesh(index));
+        const words = this.#words();
+        const vertices = words.getUint32(0, true), indices = words.getUint32(4, true);
+        const floats = (start, count) => new Float32Array(this.#copy(start, count * 4));
+        return {
+            positions: floats(8, vertices * 3),
+            normals: floats(8 + vertices * 12, vertices * 3),
+            indices: new Uint32Array(this.#copy(8 + vertices * 24, indices * 4)),
+        };
+    }
+
+    // Every part drawn at `date`: { name, mesh, label, evidence, transform (16 floats, column
+    // by column), material { baseColor, metallic, roughness, reflectance }, finish { kind, seed,
+    // boards } }.
+    parts(date, { options = STANDARD_OPTIONS, plates = DEFAULT_PLATES, restored = false, english = false } = {}) {
+        this.#withInputs(date, options, (d, dl, o, ol) =>
+            this.#check(this.x.wc_parts(d, dl, o, ol, plates, restored ? 1 : 0, english ? 1 : 0)));
+        const words = this.#words();
+        const count = words.getUint32(0, true);
+        const all = new Float32Array(this.#copy(4, count * PART_STRIDE * 4));
+        const ints = new Int32Array(all.buffer);
+        this.#check(this.x.wc_part_names());
+        const names = this.#answerText().split('\n');
+        const parts = [];
+        for (let i = 0; i < count; i++) {
+            const at = i * PART_STRIDE;
+            const boards = [];
+            for (let b = 0; b < ints[at + 27]; b++) {
+                const s = at + 28 + 6 * b;
+                boards.push({ min: [...all.subarray(s, s + 3)], max: [...all.subarray(s + 3, s + 6)] });
+            }
+            parts.push({
+                name: names[i],
+                mesh: ints[at],
+                label: ints[at + 1] < 0 ? null : ints[at + 1],
+                evidence: EVIDENCE[ints[at + 2]],
+                transform: all.slice(at + 3, at + 19),
+                material: { baseColor: [...all.subarray(at + 19, at + 22)], metallic: all[at + 22],
+                            roughness: all[at + 23], reflectance: all[at + 24] },
+                finish: { kind: ints[at + 25], seed: ints[at + 26] >>> 0, boards },
+            });
+        }
+        return parts;
+    }
+
+    // The design manifest, as `--design-manifest` prints it.
+    designManifest() { return this.#text(this.x.wc_design_manifest()); }
+
+    // Writes the date's text and the options' numbers into the core's memory, runs `call` with
+    // their places and lengths, and frees them.
+    #withInputs(date, options, call) {
+        const text = new TextEncoder().encode(date);
+        const d = this.x.wc_alloc(text.length), o = this.x.wc_alloc(options.length * 4);
+        try {
+            new Uint8Array(this.memory.buffer, d, text.length).set(text);
+            const view = new DataView(this.memory.buffer);
+            options.forEach((n, i) => view.setInt32(o + 4 * i, n, true));
+            return call(d, text.length, o, options.length);
+        } finally {
+            this.x.wc_free(d);
+            this.x.wc_free(o);
+        }
+    }
+
+    // A refusal (1) becomes a CoreError with the core's reason. (A trap, Swift stopping on a
+    // broken precondition, is thrown by WebAssembly itself as a RuntimeError; what Swift printed
+    // first is in `this.output[2]`, and the core can't be called again after it.)
+    #check(code) {
+        if (code !== 0) throw new CoreError(this.#answerText());
+    }
+
+    #text(code) {
+        this.#check(code);
+        return this.#answerText();
+    }
+
+    #answerText() {
+        return new TextDecoder().decode(this.#copy(0, this.x.wc_answer_length()));
+    }
+
+    #words() {
+        return new DataView(this.#copy(0, Math.min(this.x.wc_answer_length(), 8)));
+    }
+
+    // `length` bytes of the last answer from `start`, copied out of the core's memory, which the
+    // next call may move or overwrite.
+    #copy(start, length) {
+        const at = this.x.wc_answer();
+        return this.memory.buffer.slice(at + start, at + start + length);
+    }
+}
+
+export { Exit };

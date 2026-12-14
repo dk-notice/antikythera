@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Readout probe</title>
+<title>Portable core</title>
 <style>
     :root { color-scheme: light dark; --text: #1d1d1f; --muted: #6e6e73; --back: #fbfbfd; --panel: #f0f0f3; }
     @media (prefers-color-scheme: dark) { :root { --text: #f5f5f7; --muted: #a1a1a6; --back: #161618; --panel: #232326; } }
@@ -15,54 +15,61 @@
     input { font: inherit; padding: .3rem .5rem; min-width: 14rem; }
     button { font: inherit; padding: .3rem .9rem; }
     pre { background: var(--panel); padding: 1rem; border-radius: 6px; overflow-x: auto; font-size: 13px; }
-    #status { font-size: 13px; }
+    #status, #scene { font-size: 13px; }
 </style>
 </head>
 <body>
-<h1>Readout probe</h1>
-<p>Mechanism and ModernSky compiled to WebAssembly, printing what the Mac app's
-<code>--readout --date</code> prints (step 68). A date is the app's form: <code>-204-05-12</code>,
-<code>2000-01-01T12:00</code>.</p>
+<h1>Portable core</h1>
+<p>Mechanism, Geometry and Scene compiled to WebAssembly (step 73). The readout is what the Mac
+app's <code>--readout --date</code> prints; below it, the scene the web version will draw, built in
+the browser. A date is the app's form: <code>-204-05-12</code>, <code>2000-01-01T12:00</code>.</p>
 <form id="form">
     <input id="date" value="-204-05-12" aria-label="Date" autocomplete="off" spellcheck="false">
     <button>Read</button>
 </form>
 <p id="status">Loading…</p>
+<p id="scene"></p>
 <pre id="output"></pre>
 <script type="module">
-import { runCommand } from './wasi.js';
+import { loadCore } from './core.js';
 
 const status = document.getElementById('status');
+const scene = document.getElementById('scene');
 const output = document.getElementById('output');
-let module;
+let core;
 
 async function load() {
     const started = performance.now();
-    const response = await fetch('.build/probe.wasm', { cache: 'no-store' });
+    const response = await fetch('.build/core.wasm', { cache: 'no-store' });
     // The file's own length, not Content-Length, which a compressing server leaves out or
     // gives as the compressed size.
     const bytes = await response.arrayBuffer();
-    const size = bytes.byteLength;
-    module = await WebAssembly.compile(bytes);
+    core = await loadCore(await WebAssembly.compile(bytes));
     const seconds = (performance.now() - started) / 1000;
-    status.textContent = `probe.wasm: ${(size / 1e6).toFixed(1)} MB, fetched and compiled in ${seconds.toFixed(2)} s (from this Mac, so no network time).`;
-    window.probeLoadSeconds = seconds;
+    status.textContent = `core.wasm: ${(bytes.byteLength / 1e6).toFixed(1)} MB, fetched and compiled in ${seconds.toFixed(2)} s (from this Mac, so no network time).`;
+    const built = performance.now();
+    core.buildScene();
+    window.coreTimes = { load: seconds, scene: (performance.now() - built) / 1000 };
 }
 
-async function read(date) {
-    const { stdout, stderr } = await runCommand(module, [date]);
-    output.textContent = stdout + stderr;
+function read(date) {
+    output.textContent = core.readout(date);
+    const parts = core.parts(date);
+    let triangles = 0;
+    for (const mesh of new Set(parts.map(p => p.mesh))) triangles += core.mesh(mesh).indices.length / 3;
+    scene.textContent = `Scene built in ${window.coreTimes.scene.toFixed(2)} s: ${parts.length} parts drawn with the default plates, ` +
+        `${core.meshCount()} meshes, ${triangles.toLocaleString('en-US')} triangles in the meshes they use.`;
 }
 
 document.getElementById('form').addEventListener('submit', event => {
     event.preventDefault();
-    read(document.getElementById('date').value.trim())
-        .catch(error => { output.textContent = `Failed: ${error.message}`; });
+    try { read(document.getElementById('date').value.trim()); }
+    catch (error) { output.textContent = `Refused: ${error.message}`; }
 });
 
 try {
     await load();
-    await read(document.getElementById('date').value);
+    read(document.getElementById('date').value);
 } catch (error) {
     status.textContent = `Failed: ${error.message}`;
 }
