@@ -172,13 +172,16 @@ shade of its part's tint.
 - **Routed Gothic Narrow** (owner, 2026-12-14): Leroy-style technical lettering by Darren Embry,
   SIL OFL 1.1, so it can ship in the app and on the web; DIN Condensed Bold, the font from step
   20b, comes with macOS and can't. It sets text about a fifth wider than DIN Condensed, so when
-  it came in (step 69) eight faces' labels went down one size (the three Moon phase gears of
-  Carman & Di Cocco's train to 0.6 mm, the Circular Plate's front and the D-plate's back to
-  2 mm), and the plates may go down to 0.5 mm, so the Sub-Plate's front, its only labeled face,
+  it came in (step 69) eight faces' labels went down one size (both faces of the three Moon phase
+  gears of Carman & Di Cocco's train to 0.6 mm, the Circular Plate's front and the D-plate's back
+  to 2 mm), and the plates may go down to 0.5 mm, so the Sub-Plate's front, its only labeled face,
   keeps "· hyp."
 - Label tests check one label per face, its text from the data, on its own metal, inside no
   other part; plates belong to no train and no part holds sources, so no test asks for those
   (owner, 2026-12-08).
+- A label point counts as off its gear's metal, or inside another part, only when two rays in
+  different directions agree: one ray grazing an edge two triangles share miscounts (step 40,
+  inside another part; step 69, off f1's metal at a point 12.2 mm from its center).
 - Kept between launches, off by default, like the evidence view (owner, 2026-12-08).
 - Inlaid, 0.04 mm sunk and 0.01 mm proud, not standing on the face: a part pressed against the
   face hides it rather than being pierced by it (step 20b).

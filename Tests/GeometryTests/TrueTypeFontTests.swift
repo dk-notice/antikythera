@@ -4,7 +4,7 @@ import Testing
 
 /// Our own TrueType reader (`TrueTypeFont`, step 69), which replaced Core Text. The numbers were
 /// read from Core Text when the reader was written (2026-12-14) and are kept here as they were, so
-/// these tests need no Apple framework: when the reader took over, all 15,629 letter outlines the
+/// these tests need no Apple framework: when the reader took over, all 15,629 letter loops the
 /// scene engraves came out point for point as Core Text's, the four drawn letters apart.
 @Suite struct TrueTypeFontTests {
     /// Aegean's size, capitals' height and version, and three letters' advances and boxes as Core
@@ -28,14 +28,15 @@ import Testing
     }
 
     /// The labels' font's kerning, as Core Text set the pairs: "AV" 76 units closer than the two
-    /// letters' advances, "To" 102. Laid out, V starts that much nearer A.
+    /// letters' advances, "To" 102, and a pair it doesn't list, "AA", none. Laid out, V starts that
+    /// much nearer A.
     @Test func labelsFontKernsAsCoreTextDid() throws {
         let font = GearLabelShape.font
         #expect(font.unitsPerEm == 1024 && font.capHeight == 736)
         func glyph(_ scalar: Unicode.Scalar) throws -> UInt16 { try #require(font.glyph(for: scalar)) }
         #expect(font.kerning(between: try glyph("A"), and: try glyph("V")) == -76)
         #expect(font.kerning(between: try glyph("T"), and: try glyph("o")) == -102)
-        #expect(font.kerning(between: try glyph("V"), and: try glyph("A")) == font.kerning(between: try glyph("A"), and: try glyph("V")))
+        #expect(font.kerning(between: try glyph("A"), and: try glyph("A")) == 0)
 
         // A and V each span 29 to 522 units in a 550-unit advance; laid out at 1 mm capitals.
         let height = 1.0, scale = height / font.capHeight

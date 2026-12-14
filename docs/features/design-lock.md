@@ -102,7 +102,7 @@ option is added to the combinations by hand).
 - **The drawn letters re-approved** (owner, 2026-12-14, step 69): when the project's own font
   reader replaced Core Text and Core Graphics, the four drawn letters (the thousand sign, the 6,
   both thetas) were worked out as closed outlines in code. Eleven lettering lines changed in
-  triangle count and by up to 0.02 mm³ in volume, no box moved, and the owner approved the new
+  triangle count or volume (by up to 0.02 mm³), no box moved, and the owner approved the new
   manifest after seeing the letters side by side ([lettering.md](lettering.md)).
 
 ### Rules for changing a locked part

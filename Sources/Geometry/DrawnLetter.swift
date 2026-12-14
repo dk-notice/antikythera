@@ -131,7 +131,7 @@ enum DrawnLetter {
         }
         // Pieces no longer than `step` on the outer edge, the longest.
         let perimeter = 2 * Double.pi * (((a + s / 2) * (a + s / 2) + (b + s / 2) * (b + s / 2)) / 2).squareRoot()
-        let count = max(16, Int((perimeter / step).rounded(.up)))
+        let count = max(16, Int((perimeter / step).rounded(.up)))  // chosen: at least 16 points round a tiny oval (step 69)
         let outer = (0..<count).map { point(2 * .pi * Double($0) / Double(count), s / 2) }
         // Where the inner edge meets the bar's top, by halving: from 0 (at half height) to π/2 (top).
         var low = 0.0, high = Double.pi / 2
@@ -140,7 +140,7 @@ enum DrawnLetter {
             if point(t, -s / 2).y < 0.5 + s / 2 { low = t } else { high = t }
         }
         let start = (low + high) / 2, span = Double.pi - 2 * start
-        let pieces = max(8, count / 2)
+        let pieces = max(8, count / 2)  // chosen: each half of the counter, half the ring's points (step 69)
         let upper = (0...pieces).map { point(start + span * Double($0) / Double(pieces), -s / 2) }
         let lower = upper.map { SIMD2($0.x, 1 - $0.y) }  // the oval is symmetric about half height
         return [outer, upper, lower]

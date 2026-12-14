@@ -112,7 +112,7 @@ clock read, each WebGPU gap.
   `FrontCoverInscriptionTests`, `ParapegmaInscriptionTests`, `LongInscriptionEnglishTests`,
   `RingMarkingsTests`.
 - Our own font reader against what Core Text gave when it took over (step 69: then all 15,629
-  engraved letter outlines matched point for point, a one-off check): `TrueTypeFontTests`, with
+  engraved letter loops matched point for point, a one-off check): `TrueTypeFontTests`, with
   Core Text's numbers stored, so it needs no Apple framework (sizes, advances, the boxes of a
   simple and a composite glyph, kerning, a contour of control points only, every label character
   in the labels' font).

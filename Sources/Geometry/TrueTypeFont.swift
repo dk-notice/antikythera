@@ -182,6 +182,9 @@ struct TrueTypeFont: Sendable {
             let flags = reader.uint16(), component = reader.uint16()
             let wordArguments = flags & 0x0001 != 0, offsets = flags & 0x0002 != 0
             precondition(offsets, "a composite glyph placed by matching points, which the reader doesn't do")
+            // Whether a scaled component's offset is scaled too (0x0800) differs between Apple and
+            // Microsoft; neither font drawn sets it, so the reader doesn't guess.
+            precondition(flags & 0x0800 == 0, "a composite glyph whose offset is scaled, which the reader doesn't do")
             let dx = Double(wordArguments ? Int(reader.int16()) : Int(Int8(bitPattern: reader.uint8())))
             let dy = Double(wordArguments ? Int(reader.int16()) : Int(Int8(bitPattern: reader.uint8())))
             // The component's 2×2 transform, 2.14 fixed point: one scale, two, or the whole matrix.
