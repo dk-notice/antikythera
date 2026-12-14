@@ -86,6 +86,7 @@ final class ControlChannel: Sendable {
         // connection needs listen, which comes after).
         guard bound == 0, chmod(path, 0o600) == 0, listen(listener, 8) == 0 else {
             let error = Self.lastError
+            if bound == 0 { unlink(path) }  // the file this bind made, not left as litter
             Darwin.close(listener)
             throw CommandError("couldn't listen at \(path): \(error)")
         }
@@ -111,7 +112,7 @@ final class ControlChannel: Sendable {
                     let reply = switch line {
                     case .line(let text): await respond(text)
                     case .tooLong: "error: a line is at most \(Self.maxLineLength) bytes; nothing was run"
-                    case .unfinished: "error: a line must end with a newline within \(timeout); nothing was run"
+                    case .unfinished: "error: a line must end with a newline, and arrive whole within \(timeout); nothing was run"
                     }
                     Self.write(reply + "\n", to: connection)
                     Darwin.close(connection)

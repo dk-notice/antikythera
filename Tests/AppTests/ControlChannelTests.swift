@@ -516,9 +516,11 @@ import Renderer
         let cut = try await Self.trickle(["date 2026-12-1"], gap: .zero, hangUp: true, to: path)
         #expect(cut.hasPrefix("error: a line must end with a newline"))
         let started = ContinuousClock.now
-        let slow = try await Self.trickle("date 2026-12-14\n".map(String.init), gap: .milliseconds(50), hangUp: false, to: path)
+        // 16 bytes 100 ms apart: each well inside the timeout, the whole line not. A timeout per
+        // byte would wait the full 1.6 s and then run it.
+        let slow = try await Self.trickle("date 2026-12-14\n".map(String.init), gap: .milliseconds(100), hangUp: false, to: path)
         #expect(slow.hasPrefix("error: a line must end with a newline"))
-        #expect(ContinuousClock.now - started < .milliseconds(1500))  // 16 bytes at 50 ms would be 800 ms
+        #expect(ContinuousClock.now - started < .milliseconds(1200))
         // Sent in pieces but in time, the line runs.
         #expect(try await Self.trickle(["da", "te 1\n"], gap: .milliseconds(20), hangUp: false, to: path) == "ran date 1\n")
         #expect(try await Self.send("readout", to: path) == "ran readout\n")

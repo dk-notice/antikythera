@@ -64,8 +64,8 @@ reply=$(printf '%s\n' "$*" | nc -U "$socket") || {
     echo "Couldn't reach the window at $socket." >&2
     exit 1
 }
-# Every command has a reply, so none means the connection was dropped (the window quit, or
-# refused a line that didn't arrive whole in time).
+# Every command has a reply, even a refused one, so none means the connection was dropped
+# (the window quit or crashed mid-command).
 if [ -z "$reply" ]; then
     echo "No reply from the window at $socket: the connection was dropped." >&2
     exit 1
