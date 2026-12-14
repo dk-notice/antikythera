@@ -187,7 +187,9 @@ The reconstruction and its numbers come from the papers listed in
 Antikythera Mechanism Research Project and of the UCL Antikythera Research Team. The rendering
 and gear-engine approach come from [Lepine](https://github.com/dk-notice/lepine), a sister
 project. The studio light is "Studio Small 09" by Sergej Majboroda (Poly Haven, CC0). The engraved
-Greek letters are cut in George Douros's Aegean font ("free for any use"). Built with
+Greek letters are cut in George Douros's Aegean font ("free for any use"); the labels are in
+Darren Embry's Routed Gothic Narrow, shipped as "Antikythera Labels" (SIL Open Font License 1.1).
+Both fonts are in [fonts/](fonts/README.md), baked into the code by `scripts/bake-fonts.sh`. Built with
 [Claude Code](https://claude.com/claude-code).
 
 Code: MIT license ([LICENSE](LICENSE)), except the editors' English translations of the
@@ -195,4 +197,5 @@ inscriptions, each under its own license and credited where it is: the Back Plat
 Jones (2019), CC BY 4.0, in `BackPlateInscription.english`
 (`Sources/Mechanism/BackPlateInscription.swift`); the Back Cover's, Front Cover's and Parapegma's,
 from IAM2016, CC BY-NC 4.0, in `Sources/Mechanism/IAM2016Translations.swift` (two test files quote
-a few of its lines, with the same notice at their top). Both are listed in [ASSETS.md](ASSETS.md).
+a few of its lines, with the same notice at their top); and the labels' outlines, under the SIL
+Open Font License 1.1 (`fonts/routed-gothic-LICENSE.md`). All are listed in [ASSETS.md](ASSETS.md).

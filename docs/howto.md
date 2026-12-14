@@ -16,6 +16,7 @@ swift build -c release                         # an optimized build
 .build/release/Antikythera --control           # the window, listening for scripts/control.sh
 scripts/make-app.sh                            # build/Antikythera.app, for open or Finder
 scripts/make-release.sh v0.2                   # a signed, notarized zip of a tagged version (features/releases.md)
+scripts/bake-fonts.sh                          # after changing a font in fonts/: its outlines into Geometry (features/lettering.md)
 ```
 
 All the options: [Window, render and commands](features/window-and-commands.md). `swift build` builds into

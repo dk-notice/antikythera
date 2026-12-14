@@ -65,8 +65,7 @@ numbers and sources.
 Meeus's examples and JPL's Sun and Moon in 205–150 BC; Standish's planets against JPL.
 
 **ArchitectureTests:** each module imports only what `CLAUDE.md`'s table allows (Mechanism
-and ModernSky the C library's math only, no Foundation; Geometry Foundation only, Geometry's `simd` named file
-by file, an exception no longer used failing), Mechanism never reads the clock, the shaders use
+and Geometry the C library's math only, no Foundation, and no `simd` in Geometry), Mechanism never reads the clock, the shaders use
 nothing WebGPU lacks, nor does the Renderer's Swift set it up
 (`shadersUseOnlyWhatWebGPUHas`), every folder under `Sources/` is in the
 table. Each check's own reader is tested on planted text: imports after `;` or a comment, each
@@ -107,15 +106,17 @@ clock read, each WebGPU gap.
   `CrownGearShapeTests`.
 - Teeth never cross at 241 moments: `BackGearMeshTests`, `FrontGearMeshTests`.
 - Lettering in its place and clear of everything: `GlyphMarkTests`, `MarkingSplitTests`,
-  `FrontDialWordsTests`, `LetteringFontTests` (every character from the bundled font),
+  `FrontDialWordsTests`, `LetteringFontTests` (every character engraved, in Greek and in English, from the baked font),
   `BackInscriptionTests`, `BackPlateInscriptionTests`, `BackCoverInscriptionTests`,
   `FrontCoverInscriptionTests`, `ParapegmaInscriptionTests`, `LongInscriptionEnglishTests`,
   `RingMarkingsTests`.
-- Our own font reader against what Core Text gave when it took over (step 69: then all 15,629
-  engraved letter loops matched point for point, a one-off check): `TrueTypeFontTests`, with
-  Core Text's numbers stored, so it needs no Apple framework (sizes, advances, the boxes of a
-  simple and a composite glyph, kerning, a contour of control points only, every label character
-  in the labels' font).
+- The baked outlines (step 70) against what Core Text gave when our own reader took over
+  (step 69: then all 15,629 engraved letter loops matched point for point, a one-off check):
+  `TrueTypeFontTests`, with Core Text's numbers stored, so it needs no Apple framework (sizes,
+  advances, the boxes of a simple and a composite glyph, kerning, a contour of control points
+  only, every label character in the labels' baked font). Not tested: the reader itself, which
+  runs only in `scripts/bake-fonts.sh`; its output is what the tests read, and
+  `scripts/bake-fonts.sh --check` says whether the committed files still match the fonts.
 
 **AppTests**, the app as a user drives it:
 

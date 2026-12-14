@@ -169,7 +169,7 @@ except ModernSky: it imports no module, and within the package only App imports 
 |---|---|---|
 | Mechanism | `Sources/Mechanism/` | The reconstruction as numbers: every gear's tooth count, module and arbor; the trains as exact fractions; the epoch and calibration; and, for a given moment, the angle of every arbor and the reading of every dial (Metonic month, Saros cell and eclipse glyph, Moon phase, planet longitudes), and the readout's text. No Foundation, only the C library's math (`Darwin`, `Glibc`, `WASILibc`), so its WebAssembly build stays small (owner, 2026-12-14); no Metal, AppKit or SwiftUI. Never reads the system clock: the moment is an input. The single source of truth for what turns and how far. |
 | ModernSky | `Sources/ModernSky/` | The modern sky's formulas, for Re-anchor only: ΔT, the mean Sun and Moon, the planets' orbits (owner, 2026-12-07). No Foundation, only the C library's math, as Mechanism; imports no module. Mechanism never imports it, so the sky tests can still catch a modern ephemeris slipped into the model; the App turns its numbers into Mechanism's options. |
-| Geometry | `Sources/Geometry/` | Turns Mechanism's specs into triangle meshes: triangular teeth, plates, pillars, dial rings, spirals, pointers. Foundation only, so the web version builds it (owner, 2026-12-10); today's `simd` is a named exception, file by file, until step 70, when Foundation leaves too. Letter outlines come from our own font reader, not Core Text (step 69). Meshes are built once, not per frame. |
+| Geometry | `Sources/Geometry/` | Turns Mechanism's specs into triangle meshes: triangular teeth, plates, pillars, dial rings, spirals, pointers. No Foundation, only the C library's math, as Mechanism, so the web version builds it (owner, 2026-12-10; Foundation and `simd` out since step 70). Letter outlines are baked from the fonts in `fonts/` by `scripts/bake-fonts.sh`, not read from a font file or Core Text (step 70). Meshes are built once, not per frame. |
 | Renderer | `Sources/Renderer/` | Metal: GPU buffers, shaders, materials, lighting, drawing a frame, rendering offscreen to an image. Adapted from Lepine's renderer. Knows meshes, transforms and materials, not gears. Imports only Foundation, Metal, `simd`, Geometry, and Core Graphics, ImageIO and UniformTypeIdentifiers for writing images. |
 | App | `Sources/AntikytheraApp/` | The window, the date and crank controls, the camera, the command-line options (`--render`, `--readout`, `--video`, `--control`) and the control channel, and movie writing (AVFoundation). Connects the others; holds no astronomy of its own. |
 
@@ -204,8 +204,7 @@ except ModernSky: it imports no module, and within the package only App imports 
   `reference/` (ignored by git).
 
 The table's rules are enforced by `Tests/ArchitectureTests/ArchitectureTests.swift`: it fails when
-a module imports a module or framework its row doesn't allow (or keeps an exception it no longer
-needs), when Mechanism reads the system clock, when a shader uses a feature WebGPU lacks, or
+a module imports a module or framework its row doesn't allow, when Mechanism reads the system clock, when a shader uses a feature WebGPU lacks, or
 when a folder under `Sources/` isn't in the table. A failure there means the change is in the wrong
 place, not that the test is wrong. A new folder or layer is added to the table and to the test in
 the same commit, with the owner's OK.
@@ -229,11 +228,12 @@ packages, so there is nothing for a dependency audit.
 - **PTM reader** (`scripts/relight-ptm.swift`): our own reader for NYU's polynomial texture maps,
   run by hand on files from that archive. An accepted exception to "no decoder of our own"
   (recommended, owner OK'd, 2026-12-12): a research tool, not part of the app.
-- **Fonts:** our own TrueType reader (`Sources/Geometry/TrueTypeFont.swift`, step 69) reads the
-  two bundled fonts, Aegean and the labels' Routed Gothic Narrow, allowed (owner, 2026-12-12:
-  "it's a font, let's be realistic about the risks"; the labels' font, owner, 2026-12-14): they
-  ship with the app and never come from a user. From step 70 both ship as baked outlines, and
-  the reader runs only in a build script (owner, 2026-12-14).
+- **Fonts:** our own TrueType reader (`scripts/fonts/TrueTypeFont.swift`, step 69) reads the
+  two fonts in `fonts/`, Aegean and the labels' Routed Gothic Narrow, allowed (owner, 2026-12-12:
+  "it's a font, let's be realistic about the risks"; the labels' font, owner, 2026-12-14). Since
+  step 70 it runs only in `scripts/bake-fonts.sh`, by hand, on those two files in the
+  repository: the app and the website ship baked outlines and read no font file (owner,
+  2026-12-14).
 - **Studio light on the web** (step 74): our own RGBE decoder in JavaScript for the bundled
   `studio_small_09_2k.hdr`, accepted as the font reader is (recommended, owner OK'd,
   2026-12-14): the file ships with the site and never comes from a user.
