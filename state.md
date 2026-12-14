@@ -1,8 +1,8 @@
 # State
 
-Updated: 2026-12-14 (step 73 done: the core in WebAssembly; step 74 next)
+Updated: 2026-12-14 (workflow retro; two light sessions, then step 74)
 
-Last workflow retro: 2026-12-13.
+Last workflow retro: 2026-12-14.
 
 <!-- template:start state-rules -->
 A current snapshot, rewritten at the end of every step, never appended to. How a feature behaves
@@ -27,17 +27,13 @@ Keeping it short without losing anything:
 
 ## Now
 
-- Batch 9, the release, is done: steps 65 to 67 (`docs/plan.md`). `v1.0` is published, the
-  first full release and GitHub's "Latest", after the owner opened the download on the M1 with
-  macOS 15 (owner, 2026-12-14).
+- `v1.0` is published (batch 9; `docs/plan.md`, finished batches).
 - Batch 10, the portable core (`v1.0.1`), under way; then batch 11, the web version (`v1.1`).
   Both re-read with the owner and written out (owner, 2026-12-14: `docs/plan.md`).
-- Steps 68 to 73 done ([web-core.md](docs/features/web-core.md), [lettering.md](docs/features/lettering.md),
-  [labels.md](docs/features/labels.md)): no Foundation in the portable modules; our own font
-  reader, outlines baked, labels in Routed Gothic Narrow; Scene, a sixth module, placing every
-  part; WebCore, a seventh, handing it all to JavaScript, checked against the Mac by
-  `Web/core/check.sh` (3.24 MB gzipped).
-- Next: step 74, batch-end checks and `v1.0.1` (`docs/plan.md`, batch 10).
+- Steps 68 to 73 done (`docs/plan.md`, finished steps).
+- Next: two light sessions (the docs rewritten to the retro's rules; the movie flake and
+  `scripts/compare-outputs.sh`), then step 74, batch-end checks and `v1.0.1` (`docs/plan.md`,
+  batch 10).
 - Fragment A's CT readings and pictures: `reference/PAK2018-CT/`, outside git ([ASSETS.md](ASSETS.md)).
 
 ## Decisions that steer future work
@@ -269,6 +265,15 @@ Changes to how we work that aren't specific to this project, to copy back into
   blocks `commit -am "-n"`. `check-tests.py` misses `Suite/test` in docs and
   `.enabled(if: false)`; `check-docs.py`, indented fences; `land.py` doesn't fetch first and
   hides `check_push`'s message.
+- Docs cheaper to keep (workflow retro, recommended, owner OK'd, 2026-12-14; here in
+  `docs/howto.md`, "Project additions", "Docs for a step", until the template has it):
+  `_template.md`'s "Files" names main types and test suites, not paths; facts said once;
+  how-it-works by module job, testing.md by test group; the fact-check brief checks claims and
+  stale descriptions, not names; a step's record in its merge message and plan row only.
+- `check-docs.py`: a capitalized name in backticks must be declared in the code (here in its
+  project section; recommended, owner OK'd, 2026-12-14).
+- `docs/plan.md`'s numbering: a split step takes a letter, later steps are never renumbered
+  (recommended, owner OK'd, 2026-12-14).
 
 ## Where things are
 

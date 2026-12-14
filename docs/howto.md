@@ -443,6 +443,32 @@ needed.
 
 ### Docs for a step
 
+The docs record what each part does, how to use it, the decisions and their reasons, and the
+known limits; detail that only restates the code, or must be re-edited whenever code moves, is
+not wanted (owner, 2026-12-14). In this project these replace the shared list's wording where
+they differ (workflow retro, recommended, owner OK'd, 2026-12-14):
+
+- **Feature pages** center on "What it does", "How to use it", "Known limits" and "Decisions".
+  "How it works" keeps what the code can't say: sources, reasons, traps, the idea in a few lines.
+  "Files" names the main types and their modules in plain words, not a list of paths: "placed
+  by `FrontDial` and `FrontGearTrains`, in Scene; shaped by `FrontScalesShape`, in Geometry".
+  Tests by suite (`FrontDialTests`), not test by test. A file is named only where a reader
+  needs it to find something (a script, a reference image's folder). In steps 68, 71 and 72,
+  43 of 59 feature-page edits changed only a file list. `scripts/check-docs.py` flags a type
+  name no code declares.
+- **Say a fact once,** on the page it belongs to, and link to it from the others. Step 70's
+  fact-check found one fact ("the font is bundled") stale on five pages.
+- **`docs/how-it-works.md`'s folder table:** one or two sentences per module on its job, not a
+  list of its types. **`docs/testing.md`:** the test groups by what they guard and what they
+  don't, not test by test.
+- **The fact-check agent's brief** (the shared list, item 7): check each new or changed claim,
+  decision and description against the code, and search the other docs for passages that still
+  describe the changed thing the old way. It doesn't check that paths, types or tests exist:
+  `scripts/check-docs.py` and `scripts/check-tests.py` do. It runs whenever a step changed a doc
+  beyond `plan.md`, `state.md`, `tweaks.md`, `bugs.md` or `ideas.md`.
+- **A step's record** is its merge message (what was built and how it was checked) and its row
+  in `docs/plan.md`'s finished-steps table. The plan's **Status** and `state.md`'s "Now" say only
+  which steps of the batch are done and what's next, pointing at that table.
 - **The count of chosen numbers:** every step's and light session's report and merge message
   carry `scripts/count-chosen.py`'s line, run on the branch before landing (it compares with
   `main`), beside check-tests' "Test cost". It counts the `chosen` tags in `Sources/` and sorts
