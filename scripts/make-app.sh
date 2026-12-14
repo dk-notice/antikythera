@@ -110,7 +110,7 @@ for part in "program $needs" "shaders $shaders"; do
     set -- $part
     # Newer than the minimum when it sorts after it as a version (sort -V).
     if [ -z "$2" ] || [ "$(printf '%s\n%s\n' "$minimum" "$2" | sort -V | tail -1)" != "$minimum" ]; then
-        echo "The $1 needs macOS '$2', newer than LSMinimumSystemVersion $minimum"; exit 1
+        echo "Built for macOS '$2' ($1), newer than LSMinimumSystemVersion $minimum"; exit 1
     fi
 done
 
