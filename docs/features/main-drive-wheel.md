@@ -76,9 +76,9 @@ arbor and tubes, stay with the plates hidden.
 - `Sources/Mechanism/MainDrive.swift`, `GearSpec.swift`
 - `Sources/Geometry/GearShape.swift` (with `SpokeLayout`), and from Lepine `Outline.swift`,
   `Triangulation.swift`, `Extrusion.swift`, `Mesh.swift`
-- `Sources/AntikytheraApp/MechanismScene.swift`: places b1 at its angle
+- `Sources/Scene/MechanismScene.swift`: places b1 at its angle
 - `Sources/Mechanism/FrontGearLayout.swift` (the central disk's and rivets' sizes) and
-  `Sources/AntikytheraApp/FrontGearTrains.swift` (draws them and Spoke C's flat)
+  `Sources/Scene/FrontGearTrains.swift` (draws them and Spoke C's flat)
 
 - Tests: `MainDriveTests` (b1's turns from the date, exact over 2,600 years),
   `FrontLayoutTests` (b1 at 16.53° at the epoch, the Date pointer on the mean Sun),

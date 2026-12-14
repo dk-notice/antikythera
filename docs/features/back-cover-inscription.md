@@ -127,7 +127,7 @@ line's Greek letters stay where `lettering` puts them.
   shared with `BackPlateInscription`, `FrontCoverInscription` and `ParapegmaInscription`
 - `Sources/Mechanism/GlyphMarks.swift`: `Lettering`, with straight lines read from the front
 - `Sources/Geometry/LetteringShape.swift`: drawing a straight line read from the front
-- `Sources/AntikytheraApp/MechanismScene.swift`: the engraved letters on the Back Cover
+- `Sources/Scene/MechanismScene.swift`: the engraved letters on the Back Cover
 - `Sources/Mechanism/Connections.swift`: the part's entry
 - `Sources/Mechanism/IAM2016Translations.swift`: the English (CC BY-NC 4.0, step 27j)
 

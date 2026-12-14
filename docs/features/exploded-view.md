@@ -44,8 +44,8 @@ camera and the far ones go away, so little looks different.
 `ExplodedView` works out each part's new depth from the parts drawn (as they stand at the epoch,
 below), after the train and the evidence view have chosen them, never from fixed depths.
 
-- **Each part is sorted into one of three kinds**, from its transform and its mesh's box (which the
-  renderer keeps for every mesh it uploads):
+- **Each part is sorted into one of three kinds**, from its transform and its mesh's box (which
+  Scene's `MeshList` keeps for every mesh):
   - **Joining parts** run between layers: anything longer along b1's axis than it is wide, as
     drawn, or named as a shaft, arbor, tube, pillar, post, pin, stud, pipe, axle, peg, hub,
     bracket, rivet, spacer, bridge or lug (some are no longer than they are wide, such as a
@@ -124,11 +124,11 @@ below), after the train and the evidence view have chosen them, never from fixed
 
 ## Files
 
-- `Sources/AntikytheraApp/ExplodedView.swift`: the kinds, the layers, the joining parts' ends and the anchors;
-  `Ramp.swift`: the amount's text and the movie's ramp, shared with the cutaway ([cutaway-view.md](cutaway-view.md)).
-- `Sources/AntikytheraApp/MechanismScene.swift` (`shownParts`, the Back Cover's bolts),
-  `Sources/Scene/ScenePart.swift` (`drawnBack`), `Sources/AntikytheraApp/FrontGearTrains.swift` (the bar's fork under its own name),
-  `Sources/Mechanism/Connections.swift` (`barFork`, "Back Plate ledge"), `Trains.swift`
+- `Sources/Scene/ExplodedView.swift`: the kinds, the layers, the joining parts' ends and the anchors;
+  `Sources/AntikytheraApp/Ramp.swift`: the amount's text and the movie's ramp, shared with the cutaway ([cutaway-view.md](cutaway-view.md)).
+- `Sources/Scene/MechanismScene.swift` (`shownParts`, the Back Cover's bolts),
+  `Sources/Scene/ScenePart.swift` (`drawnBack`), `Sources/Scene/FrontGearTrains.swift` (the bar's fork under its own name),
+  `Sources/Mechanism/Connections.swift` (`barFork`, "Back Plate ledge"), `Sources/Mechanism/Trains.swift`
   (one train draws the fork with the bar), `Sources/Renderer/FrameRenderer.swift`
   (`bounds(of:)`; `reach(of:)`, for the tests' swept circles), `Sources/Scene/DrawItem.swift` (`DrawItem.transform` allows a stretch),
   `Sources/Geometry/CaseShape.swift` (the ledge and each Back Cover catch's two meshes).

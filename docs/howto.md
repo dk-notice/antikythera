@@ -461,7 +461,7 @@ repository):
   from). Renders and SVGs come out byte-identical run to run on the same Mac;
   the "Wrote … to <path>" lines need the path blanked.
 - A throwaway test that writes every drawn part's name, class, transform and material bits, and a
-  hash of every uploaded mesh, for several moments, option sets, explode amounts, evidence views and
-  labels. Compare with each mesh handle replaced by its mesh's hash, so the comparison doesn't
-  depend on upload order.
+  hash of every mesh in the scene's `MeshList`, for several moments, option sets, explode amounts,
+  evidence views and labels. Compare with each mesh handle replaced by its mesh's hash, so the
+  comparison doesn't depend on the list's order.
 - The full `scripts/test.sh`, the same test count, all passing.

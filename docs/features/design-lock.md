@@ -24,7 +24,7 @@ tagged `chosen` in the code (`scripts/count-chosen.py` counts them).
   window and its controls; exports, the web version (not built yet; it will be built on the locked design) and everything else that draws the locked
   parts without changing them.
 
-A line of the manifest (`Tests/AppTests/References/design-manifest.txt`):
+A line of the manifest (`Tests/SceneTests/References/design-manifest.txt`):
 
 ```
 Callippic pointer | 1 | 21.48 55.44 -20.20 | 27.18 68.76 -19.20 | 192 | 42.67
@@ -73,13 +73,17 @@ within a millionth of itself). It also checks that every entry of `PartLabels.op
 section, so a new setting that draws new parts can't stay outside the lock (a new
 option is added to the combinations by hand).
 
+Everything is measured from Scene's own meshes, with no GPU (since step 72), so the test runs in
+`SceneTests` and the web version can compute the same manifest. The numbers are written as C's
+`printf("%.2f")` writes them (`DesignManifest.twoPlaces`), as the stored file was.
+
 ## Files
 
-- `Sources/AntikytheraApp/DesignManifest.swift`: the settings, measuring, the text and reading it
+- `Sources/Scene/DesignManifest.swift`: the settings, measuring, the text and reading it
   back, the differences.
 - `Sources/AntikytheraApp/LaunchOptions.swift`, `AntikytheraMain.swift`: `--design-manifest`.
-- `Tests/AppTests/References/design-manifest.txt`: the approved manifest.
-- `Tests/AppTests/DesignLockTests.swift`; `LaunchOptionsTests/versionStandsAlone` (the option
+- `Tests/SceneTests/References/design-manifest.txt`: the approved manifest.
+- `Tests/SceneTests/DesignLockTests.swift`; `LaunchOptionsTests/versionStandsAlone` (the option
   stands alone).
 
 ## Known limits
@@ -104,6 +108,11 @@ option is added to the combinations by hand).
   both thetas) were worked out as closed outlines in code. Eleven lettering lines changed in
   triangle count or volume (by up to 0.02 mm³), no box moved, and the owner approved the new
   manifest after seeing the letters side by side ([lettering.md](lettering.md)).
+- **Measured without Foundation or a GPU** (step 72): the manifest moved into Scene with the
+  placing, its numbers written by Scene's own exact two-decimal writer in place of Foundation's
+  `String(format:)`, rounding exact halves to even as `printf` does
+  (`DesignLockTests/numbersAreWrittenAsPrintfWroteThem`). The stored manifest is unchanged:
+  `--design-manifest` printed it byte for byte before and after.
 
 ### Rules for changing a locked part
 

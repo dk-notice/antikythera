@@ -200,8 +200,8 @@ reads "Pale and gray parts: hypothetical or inferred" ([evidence view](evidence-
   dials' words, and where each goes; `MetonicCalendar.swift`: the skipped days
 - `Sources/Geometry/PointerShape.swift`: the pointers' meshes;
   `SpiralPointerFixingShape.swift`: the shaft's end, the head cap, the bracket and the pin
-- `Sources/AntikytheraApp/BackDialPointers.swift`: placing the pointers for a moment, the depths
-- `Sources/AntikytheraApp/MechanismScene.swift`, `Sources/Scene/Plate.swift`: the plate's parts and its default
+- `Sources/Scene/BackDialPointers.swift`: placing the pointers for a moment, the depths
+- `Sources/Scene/MechanismScene.swift`, `Sources/Scene/Plate.swift`: the plate's parts and its default
 - `Sources/Scene/Material.swift`: `darkBronze`, `engraving`
 
 - Tests: `BackScaleTests` (the follower in the slot under the pointer and back to the inner turn

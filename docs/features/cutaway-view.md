@@ -79,8 +79,8 @@ little is cut.
 
 - `Sources/Scene/Cut.swift`: the cut, its colors, hatching spacing and per-item pattern.
 - `Sources/Renderer/Shaders.metal` (`meshCutFragment`), `MeshShading.h` (the uniforms),
-  `FrameRenderer.swift` (the cut pipeline, culling, `beforeToneMapping`, `uploadedMesh`),
-  `RenderScene.swift` (`cut`), `GPUMesh.swift` (`readBack`).
+  `FrameRenderer.swift` (the cut pipeline, culling, `beforeToneMapping`),
+  `RenderScene.swift` (`cut`); the meshes the closed-mesh test reads are Scene's (`MeshList`).
 - `Sources/Scene/Cutaway.swift`: kind, angle, amount open, the wedge's planes;
   `Sources/AntikytheraApp/CutawayText.swift`: how commands and replies write it.
 - `Sources/AntikytheraApp/Ramp.swift`: a 0-to-1 amount over a movie.

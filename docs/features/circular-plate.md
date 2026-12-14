@@ -184,8 +184,8 @@ tube. Mercury's and Venus's tubes run on from the Strap to their rings too.
   `CircularPlateLayout`.
 - `Sources/Geometry/GearShape.swift`: the fixed 56 and the output gears drawn as solid rings round
   their holes; the slot gears with their slots.
-- `Sources/AntikytheraApp/CircularPlate.swift`: draws the plate, the sub-plate, its bar and the
-  rivets' heads, the arbors and studs, the crank, the pins, the follower and the tubes. `FrontGearTrains.swift` draws the gears.
+- `Sources/Scene/CircularPlate.swift`: draws the plate, the sub-plate, its bar and the
+  rivets' heads, the arbors and studs, the crank, the pins, the follower and the tubes. `Sources/Scene/FrontGearTrains.swift` draws the gears.
 - `Sources/Scene/Plate.swift`: `circular` in the plates setting.
 
 - Tests: `FrontGearingTests` (`trueSunPinGearKeepsItsDirection`,

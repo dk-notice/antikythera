@@ -125,9 +125,9 @@ shade of its part's tint.
 - `Sources/Geometry/GearLabelShape.swift`: the labels' font, the fit round a rim and the inlay's mesh;
   `GearShape.outline` gives the face it is fitted to. `Sources/Geometry/PartLabelShape.swift`: the
   straight fit on a face's grid.
-- `Sources/AntikytheraApp/GearLabels.swift`: each gear's face, the labels built and uploaded, the
-  darker material. `Sources/AntikytheraApp/PartLabels.swift`: each plate's and bracket's face, what
-  stands on it and in front of it, the labels built and uploaded. `ScenePart.label`;
+- `Sources/Scene/GearLabels.swift`: each gear's face, the labels built the first time they are shown, the
+  darker material. `Sources/Scene/PartLabels.swift`: each plate's and bracket's face, what
+  stands on it and in front of it, the labels built. `ScenePart.label`;
   `MechanismScene.labeled`.
 - The switch: `LaunchOptions` (`--labels`), passed on by `AntikytheraMain` (`--render`,
   `--video`) and `Movie.write`, `ControlCommand` (`labels`), `Viewer.labels`,

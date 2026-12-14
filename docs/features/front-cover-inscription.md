@@ -135,7 +135,7 @@ line is fitted is shared with the other inscriptions ([english-lettering.md](eng
 - `Sources/Mechanism/FrontCoverInscription.swift`: the text, the sizes, the measured offsets,
   where each line goes
 - `Sources/Geometry/LetteringShape.swift`: the letters drawn in Aegean
-- `Sources/AntikytheraApp/MechanismScene.swift`: the engraved letters on the Front Cover
+- `Sources/Scene/MechanismScene.swift`: the engraved letters on the Front Cover
 - `Sources/Mechanism/Connections.swift`: the part's entry
 - `Sources/Mechanism/IAM2016Translations.swift`: the English (CC BY-NC 4.0, step 27j)
 - `scripts/relight-ptm.swift`: relights NYU's PTMs of the fragments ([ASSETS.md](../../ASSETS.md))

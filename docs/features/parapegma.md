@@ -160,7 +160,7 @@ fitted is shared with the other inscriptions ([english-lettering.md](english-let
 - `Sources/Mechanism/GlyphMarks.swift`: `Lettering`'s curved line read from the front, with a
   width limit
 - `Sources/Geometry/FrontScalesShape.swift`: the index letters on the zodiac
-- `Sources/AntikytheraApp/MechanismScene.swift`: the engraved letters on the plates
+- `Sources/Scene/MechanismScene.swift`: the engraved letters on the plates
 - `Sources/AntikytheraApp/FrontLayoutDrawing.swift`: both in the flat drawing
 - `Sources/Mechanism/Connections.swift`: the part's entry
 - `Sources/Mechanism/IAM2016Translations.swift`: the English (CC BY-NC 4.0, step 27j)

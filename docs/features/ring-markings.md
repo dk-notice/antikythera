@@ -122,7 +122,7 @@ end. The shape is [F2021 Fig. 6f]'s, which shows the dome from the side. The `do
 - `Sources/Mechanism/AgeOfTheMoonScale.swift`: the day strokes and numbers, the Moon pointer's reading
 - `Sources/Mechanism/FrontDialLayout.swift`: the dome's sizes
 - `Sources/Geometry/FrontScalesShape.swift` (`ageOfTheMoon`, `synodicMark`), `SphereShape.swift` (`dome`)
-- `Sources/AntikytheraApp/FrontDial.swift`: each placed on its ring, the dome on the Moon phase cylinder
+- `Sources/Scene/FrontDial.swift`: each placed on its ring, the dome on the Moon phase cylinder
 - `Sources/Mechanism/Connections.swift`, `Evidence.swift`: the parts' entries and the dome's class
 
 - Tests: `SynodicScaleTests` (`eachStationAndElongationFallsOnItsMark`: the model run through

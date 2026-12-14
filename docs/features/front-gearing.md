@@ -218,9 +218,9 @@ reconstructed from their holes, and bronze too; the evidence view tints them blu
 - `Sources/Geometry/CrownGearShape.swift` (q1), `Sources/Geometry/FollowerShape.swift`,
   `Sources/Geometry/MoonCylinderShape.swift` (the cylinder with q1's hole and the sphere's);
   the phase device's sizes in `Sources/Mechanism/FrontDialLayout.swift`.
-- `Sources/AntikytheraApp/FrontGearTrains.swift`: draws the pillars, Strap and gearing, and the
+- `Sources/Scene/FrontGearTrains.swift`: draws the pillars, Strap and gearing, and the
   fixings on b1's spokes with Spoke C's flat;
-  `FrontDial.swift` draws b0, q1, the phase sphere's axle and the mean Sun's and nodes' tubes.
+  `Sources/Scene/FrontDial.swift` draws b0, q1, the phase sphere's axle and the mean Sun's and nodes' tubes.
 
 - Tests: `FrontGearingTests` (the trains' rates, each follower agreeing with its ring),
   `FrontGearLayoutTests` (bearings and pin gears in their places, the layers and the two joins,

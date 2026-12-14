@@ -50,9 +50,9 @@ Hiding a part doesn't change the date, the gearing or any reading: the part is o
 
 ## Files
 
-- `Sources/AntikytheraApp/PartFilter.swift`: the filter, its text and how a list of names is read.
-- `Sources/AntikytheraApp/MechanismScene.swift` (`shownParts`), `Viewer.swift`,
-  `ControlCommand.swift`, `LaunchOptions.swift`, `AntikytheraMain.swift`, `SavedSettings.swift`
+- `Sources/Scene/PartFilter.swift`: the filter; `Sources/AntikytheraApp/PartFilterText.swift`: its text and how a list of names is read.
+- `Sources/Scene/MechanismScene.swift` (`shownParts`), `Sources/AntikytheraApp/Viewer.swift`,
+  `Sources/AntikytheraApp/ControlCommand.swift`, `Sources/AntikytheraApp/LaunchOptions.swift`, `Sources/AntikytheraApp/AntikytheraMain.swift`, `Sources/AntikytheraApp/SavedSettings.swift`
   (not kept).
 - `Tests/AppTests/PartFilterTests.swift`.
 
